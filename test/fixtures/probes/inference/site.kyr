@@ -1,6 +1,6 @@
 Module inference "What is read, set against what is known" {
   Place town "the town" is settlement.
-  Place office "the Courant's office" is room within town at 0, 0.
+  Place office "the Courant's office" is room within town.
   Company party "You" of 1 at office.
   // What the company knows already: Kittiwake's account of the night the barque came in.
   Discovery memory "Kittiwake saw the barque come in at two in the morning, showing no lights." { Known by party. }

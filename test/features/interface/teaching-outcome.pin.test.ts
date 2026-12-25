@@ -14,7 +14,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // wants a collar: mending it wakes her rule, which says where her trade is to be learned (Eluned Cadwgan's, the mage's
 // walk: taught, and never blue); asking her about the weather teaches nothing; asking her name tells a fact outright.
 const stall = `
-  Place square "the square" is room at 0, 0 outdoors.
+  Place square "the square" is room outdoors.
   Company party "You" of 1 at square.
   Relation shown(group).
   Entity trade_open: fact "The tinker says anyone who can mend a lamp can learn the rest at her bench.".

@@ -8,10 +8,10 @@ import { MenuTree, type Told } from '../../src/frame/menu-tree';
 // stair's way that moves no one, and LensKept had counted it the lens's own way out, so "To the cross-chamber", the
 // four's way out, was on no row of the lens.
 const world = `
-  Place mine "the old mine" is site at 0, 0.
-  Place yard "the shaft bottom" is room within mine at 0, 0 underground.
-  Place haulage "the haulage" is room within mine at 1, 0 underground.
-  Place drift "the drift" is room within mine at 0, 1 underground.
+  Place mine "the old mine" is site.
+  Place yard "the shaft bottom" is room within mine underground.
+  Place haulage "the haulage" is room within mine underground.
+  Place drift "the drift" is room within mine underground.
   Passage run "the haulage way" is passage between yard and haulage.
   Passage up "the drift way" is passage between yard and drift.
   Person pumpers "the pump's dwellers" at haulage { Role "what lives by the pump". Species rat. Numbers 2. Level 1. Temperament savage. }

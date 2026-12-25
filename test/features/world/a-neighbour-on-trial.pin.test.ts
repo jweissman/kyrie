@@ -12,8 +12,8 @@ import { GoldBreach } from '../../support/gold-breach';
 // (GoldBreach).
 describe('a neighbour on trial, staged', () => {
   const town = (given = '') => `Module t "A carters' town" {
-  Place carts "Hobley" is settlement at 0, 0.
-  Place square "the green" is room within carts at 1, 1 outdoors.
+  Place carts "Hobley" is settlement.
+  Place square "the green" is room within carts outdoors.
   Company party "You" of 1 at square.
   Person agnes "Agnes" at square { Role "the keeper of the shrine". Peaceable. Pronouns she. }
   Initially Set quantity(party, gold) to 10.

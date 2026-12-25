@@ -15,8 +15,8 @@ import { Doable } from '../../src/presentation/doable';
 // Pressed, it is told as taking up an aim, and which, never as the deed (the owner, 28 December: "make _what_ your
 // aim?").
 const world = (aim: string) => `
-  Place house "the customs-house" is room at 0, 0.
-  Place landing "the landing" is room at 1, 0 outdoors.
+  Place house "the customs-house" is room.
+  Place landing "the landing" is room outdoors.
   Passage door "the door" is path between house and landing.
   Company party "You" of 1 at house.
   Person owain "Owain" at landing { Role "a drover". Ancestry human. Peaceable. Pronouns he. }
@@ -64,7 +64,7 @@ describe('the row that takes up an aim worded as a question', () => {
 // for one intention, the aim's words cut at its first comma and matched to a row only where they were the same
 // (OR-8069).
 const asked = `
-  Place house "the customs-house" is room at 0, 0.
+  Place house "the customs-house" is room.
   Company party "You" of 1 at house.
   Person owain "Owain" at house { Role "a drover". Ancestry human. Peaceable. Pronouns he. }
   Entity drove_known: fact "The drove came down by the pens.".

@@ -14,7 +14,7 @@ const words = { chest: 'a stone chest with three carved bosses', chestseen: 'A s
   force: 'It takes an hour, and the lid comes off in two pieces. What the chest held is crushed under it.',
   picklabel: 'Feel behind the bosses for the catch', pick: 'The lid swings up.', pickno: 'The bosses spring back.' };
 const world = [
-  'Place f "the foot of the stair" is room at 0, 0.', 'Place b "the hall of the bones" is room at 0, 1.',
+  'Place f "the foot of the stair" is room.', 'Place b "the hall of the bones" is room.',
   ...DeepRooms.section('order', { ...words, id: 'f_order', room: 'f', friezeroom: 'b' }),
   'Item f_order_gift "a hand mirror" is hand_mirror in f_order.',
   'Company party "You" of 1 at f.', 'Goal false.',
@@ -35,7 +35,7 @@ describe('Character › The warrior\'s first hour', () => {
   // back-stone's beetles, three of them, fought through by the company's own tactics.
   it('sweeps and cleaves in the barrow\'s fight', async () => {
     const t = await Tiny.start(`
-      Place back "the back-stone" is room at 0, 0.
+      Place back "the back-stone" is room.
       ${[1, 2, 3].map(n => `Person b${n} "a vicious beetle" at back { Role "a beetle among the bones". Species beetle. }`)
         .join('\n')}
       Company party "You" of 1 at back.

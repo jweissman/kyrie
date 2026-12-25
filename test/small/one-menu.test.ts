@@ -14,9 +14,9 @@ import { MenuCensus } from '../support/menu-census';
 // turned to from the rail; every row of the scene stands on one of them, so nothing is out of reach, and nothing is
 // drawn beside the menu. test/one-menu-census and test/page-census hold the same over the census walks.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 0, 1 outdoors.
-  Place kitchen "the kitchen" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place kitchen "the kitchen" is room.
   Passage gate "the yard gate" is path between yard and lane.
   Passage door "the back door" is path between yard and kitchen.
   Thing well "the well" at yard { State full "The well is full.". Change draw "Draw a bucket" from full to full. }

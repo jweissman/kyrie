@@ -23,9 +23,9 @@ import { PlayerView } from '../../src/presentation/player-view';
 // player class"). The engine's question says the way back as its last row and as PlaceAsked.back, which the terminal
 // types as back and the runner lists as page.back.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 0, 1 outdoors.
-  Place kitchen "the kitchen" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place kitchen "the kitchen" is room.
   Passage gate "the yard gate" is path between yard and lane.
   Passage door "the back door" is path between yard and kitchen.
   Thing well "the well" at yard { State full "The well is full.". Change draw "Draw a bucket" from full to full. }

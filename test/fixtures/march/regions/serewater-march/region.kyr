@@ -2,10 +2,10 @@ Module serewater_march "The Serewater March" {
   Description "Reedwake, a wool-and-barge town on the flooding Serewater; the willow floodplain between it and the hills; and the chalk downs above, where the sheep of Chalkcross graze.".
 
   Place march "The Serewater March" is region.
-  Place reedwake_town "Reedwake" is settlement within march at 0, 1.
-  Place reedlands "Willow floodplain" is wilderness within march at 1, 1.
-  Place downs "the Chalk downs" is wilderness within march at 1, 0.
-  Place chalkcross "Chalkcross" is settlement within march at 2, 0.
+  Place reedwake_town "Reedwake" is settlement within march.
+  Place reedlands "Willow floodplain" is wilderness within march.
+  Place downs "the Chalk downs" is wilderness within march.
+  Place chalkcross "Chalkcross" is settlement within march.
   Place fold "The Fold" is building within chalkcross.
   Place oar "The Returning Oar" is building within reedwake_town.
   Place shop "Nera's shop" is building within reedwake_town.
@@ -13,16 +13,16 @@ Module serewater_march "The Serewater March" {
   Place ferry_house "The ferry house" is building within reedwake_town.
   Place salvage_house "The salvage office" is building within reedwake_town.
 
-  Place quay "Reedwake quay" is room within reedwake_town at 1, 1.
-  Place taproom "the Oar's taproom" is room within oar at 1, 0.
-  Place shop_floor "Nera's shop floor" is room within shop at 2, 1.
-  Place shrine "the shrine" is room within shrine_house at 1, 2.
-  Place ferry_room "the ferry house" is room within ferry_house at 0, 1.
-  Place salvage_office "the salvage office" is room within salvage_house at 2, 2.
-  Place causeway "Willow causeway" is room within reedlands at 0, 1.
-  Place ridge "Chalk ridge" is room within downs at 0, 1.
-  Place cross_green "Chalkcross green" is room within chalkcross at 0, 1.
-  Place fold_room "the Fold's taproom" is room within fold at 0, 0.
+  Place quay "Reedwake quay" is room within reedwake_town.
+  Place taproom "the Oar's taproom" is room within oar.
+  Place shop_floor "Nera's shop floor" is room within shop.
+  Place shrine "the shrine" is room within shrine_house.
+  Place ferry_room "the ferry house" is room within ferry_house.
+  Place salvage_office "the salvage office" is room within salvage_house.
+  Place causeway "Willow causeway" is room within reedlands.
+  Place ridge "Chalk ridge" is room within downs.
+  Place cross_green "Chalkcross green" is room within chalkcross.
+  Place fold_room "the Fold's taproom" is room within fold.
 
   Passage oar_door "the Oar's door" is door between taproom and quay.
   Passage shop_door "Nera's shop door" is door between shop_floor and quay.

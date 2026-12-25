@@ -7,7 +7,7 @@ import { Played } from './support/played';
 describe('a rule written once', () => {
   it('happens the first time its condition holds, and not again while it holds', async () => {
     const kyr = `Module p "Once" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Measure rung(group). Measure tolled(group).
         Rule bell when watch(clock) >= 1 once says "A bell rings once." { Increase rung(party) by 1. }
         Rule toll when watch(clock) >= 1 { Increase tolled(party) by 1. } }`;

@@ -8,8 +8,8 @@ import { ModuleWriter } from 'kyr-lang';
 // parchment in the press"). Where no one would, the frontier is said as before.
 const hall = `
   Place town "Hythe" is settlement.
-  Place hall "the hall" is room within town at 0, 0 indoors.
-  Place muniments "the muniment room" is room within town at 1, 0 indoors.
+  Place hall "the hall" is room within town indoors.
+  Place muniments "the muniment room" is room within town indoors.
   Passage door "the press-door" is door between hall and muniments.
   Company party "You" of 1 at hall.
   Person steward "the steward" at hall {

@@ -6,36 +6,36 @@ Module circus "Wapshott's Peregrine Circus" {
   // useful or foolish in each. It is reached only by the brig Sundial, from the fair town's quay once Sir Gervase has
   // chartered her (voyage.kyr).
   Place sarn "The Isle of Sarn" is region.
-  Place s_shore "the Progress's shore" is wilderness within sarn at 1, 3.
-  Place s_delta "the mangrove delta" is wilderness within sarn at 0, 2.
-  Place s_forest "the cycad forest" is wilderness within sarn at 1, 2.
-  Place s_plain "the fern plain" is wilderness within sarn at 2, 1.
-  Place s_basin "the steam basin" is wilderness within sarn at 1, 0.
-  Place s_cliffs "the nesting cliffs" is wilderness within sarn at 3, 2.
+  Place s_shore "the Progress's shore" is wilderness within sarn.
+  Place s_delta "the mangrove delta" is wilderness within sarn.
+  Place s_forest "the cycad forest" is wilderness within sarn.
+  Place s_plain "the fern plain" is wilderness within sarn.
+  Place s_basin "the steam basin" is wilderness within sarn.
+  Place s_cliffs "the nesting cliffs" is wilderness within sarn.
   Place pavilion_house "the Preserve-house" is building within s_shore.
 
-  Place landing "the Progress's landing" is room within s_shore at 1, 3 outdoors.
-  Place cage_row "the cage-row" is room within s_shore at 2, 3 outdoors.
-  Place preserve_hall "the Preserve-house hall" is room within pavilion_house at 1, 2.
-  Place delta_edge "the edge of the delta" is room within s_delta at 0, 3 outdoors.
-  Place egg_beds "the egg-beds" is room within s_delta at 0, 2 outdoors.
-  Place harrow_camp "Captain Harrow's camp" is room within s_delta at 0, 1 outdoors.
-  Place channels "the black channels" is room within s_delta at 1, 1 outdoors.
-  Place forest_edge "the cycad forest's edge" is room within s_forest at 1, 2 outdoors.
-  Place cycad_aisle "the cycad aisle" is room within s_forest at 2, 2 outdoors.
-  Place hook_den "the hook-claws' hollow" is room within s_forest at 2, 1 outdoors.
-  Place kingsfoil_hollow "the sheltered hollow" is room within s_forest at 3, 1 outdoors.
-  Place plain_south "the southern fern plain" is room within s_plain at 2, 2 outdoors.
-  Place plain_mid "the middle of the fern plain" is room within s_plain at 2, 1 outdoors.
-  Place lake_shore "the lake shore" is room within s_plain at 3, 0 outdoors.
-  Place plain_ridge "the ridge above the plain" is room within s_plain at 1, 1 outdoors.
-  Place tyrant_hollow "the tyrant's hollow" is room within s_plain at 2, 0 outdoors.
-  Place basin_rim "the rim of the steam basin" is room within s_basin at 1, 1 outdoors.
-  Place bone_beds "the bone-beds" is room within s_basin at 1, 0 outdoors.
-  Place tar_pits "the tar-pits" is room within s_basin at 0, 0 outdoors.
-  Place cliff_foot "the foot of the nesting cliffs" is room within s_cliffs at 3, 3 outdoors.
-  Place ledges "the nesting ledges" is room within s_cliffs at 3, 2 outdoors.
-  Place cliff_top "the top of the cliffs" is room within s_cliffs at 3, 1 outdoors.
+  Place landing "the Progress's landing" is room within s_shore outdoors.
+  Place cage_row "the cage-row" is room within s_shore outdoors.
+  Place preserve_hall "the Preserve-house hall" is room within pavilion_house.
+  Place delta_edge "the edge of the delta" is room within s_delta outdoors.
+  Place egg_beds "the egg-beds" is room within s_delta outdoors.
+  Place harrow_camp "Captain Harrow's camp" is room within s_delta outdoors.
+  Place channels "the black channels" is room within s_delta outdoors.
+  Place forest_edge "the cycad forest's edge" is room within s_forest outdoors.
+  Place cycad_aisle "the cycad aisle" is room within s_forest outdoors.
+  Place hook_den "the hook-claws' hollow" is room within s_forest outdoors.
+  Place kingsfoil_hollow "the sheltered hollow" is room within s_forest outdoors.
+  Place plain_south "the southern fern plain" is room within s_plain outdoors.
+  Place plain_mid "the middle of the fern plain" is room within s_plain outdoors.
+  Place lake_shore "the lake shore" is room within s_plain outdoors.
+  Place plain_ridge "the ridge above the plain" is room within s_plain outdoors.
+  Place tyrant_hollow "the tyrant's hollow" is room within s_plain outdoors.
+  Place basin_rim "the rim of the steam basin" is room within s_basin outdoors.
+  Place bone_beds "the bone-beds" is room within s_basin outdoors.
+  Place tar_pits "the tar-pits" is room within s_basin outdoors.
+  Place cliff_foot "the foot of the nesting cliffs" is room within s_cliffs outdoors.
+  Place ledges "the nesting ledges" is room within s_cliffs outdoors.
+  Place cliff_top "the top of the cliffs" is room within s_cliffs outdoors.
 
   // The gangways belong to voyage.kyr.
   Passage landing_row "the cage-row" is path between landing and cage_row taking 5 minutes.

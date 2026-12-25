@@ -11,7 +11,7 @@ import { Membership } from '../../src/campaign/membership';
 // one more might come). The engine holds it (Membership.fits), whether or not the author's act asks for room.
 const member = (n: string) => ({ name: n, raceId: 'human' as const, classId: 'warrior' as const });
 const ways = (numbers: number, company: number) => `
-  Place taproom "the taproom" is room at 0, 0.
+  Place taproom "the taproom" is room.
   Company party "You" of ${company} at taproom.
   Person hired "the sellsword" at taproom { Role "a sword for hire". Ancestry human. Calling warrior. Peaceable. Numbers ${numbers}. }
   Initially Assert willing(hired, party). Initially Set hire(hired) to 2. Initially Set quantity(party, gold) to 10.

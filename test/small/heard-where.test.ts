@@ -9,9 +9,9 @@ import { AuthorLint } from '../../src/cli/author-lint';
 // someone being in a room and asks nothing of the company is advice in kyrie lint (UNT-216).
 const town = (at: string) => `
   Place town "Hythe" is settlement.
-  Place street "the high street" is room within town at 0, 0 outdoors.
-  Place inn "the taproom" is room within town at 1, 0 indoors.
-  Place mill "the mill" is room within town at 5, 5 indoors.
+  Place street "the high street" is room within town outdoors.
+  Place inn "the taproom" is room within town indoors.
+  Place mill "the mill" is room within town indoors.
   Passage door "the inn door" is door between street and inn.
   Passage lane "the mill lane" is path between street and mill.
   Company party "You" of 1 at ${at}.

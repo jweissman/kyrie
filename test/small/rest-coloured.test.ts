@@ -17,7 +17,7 @@ import { Glanced } from '../support/glanced';
 // for, had drawn them plain (123 rows at the drove road).
 const rooms = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
 const lane = `
-  Place lane "the lane" is room at 0, 0 outdoors.
+  Place lane "the lane" is room outdoors.
   ${rooms.map(id => `
   Place ${id} "the ${id} yard" is room outdoors.
   Passage to_${id} "the way to the ${id} yard" is path between lane and ${id}.

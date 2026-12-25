@@ -19,7 +19,7 @@ const given = (by: (n: number, joined: boolean) => Trial) => {
 };
 const met = async () => {
   const t = await Tiny.start(`
-    Place hall "the hall" is room at 0, 0 underground.
+    Place hall "the hall" is room underground.
     Person rats "the rats" at hall { Role "rats". Species rat. Numbers 3. Level 1. Temperament savage. Lair hall. }
     Company party "You" of 1 at hall.
     Goal false.`, { horizon: ['inhabitants', 'canon'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });

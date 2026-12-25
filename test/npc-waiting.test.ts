@@ -15,7 +15,7 @@ class Walker {
   static readonly flips = Array.from({ length: 12 }, (_, i) => i + 1);
   static readonly site = `Module ag "Agency probe" {
   Place field "Field" is wilderness.
-  Place room "Room" is room within field at 0, 0.
+  Place room "Room" is room within field.
   Company party "You" of 1 at room.
   ${Walker.flips.map(i => `Relation f${i}().`).join(' ')}
   Relation gate_open(). Relation home(group).

@@ -1,20 +1,20 @@
 Module thrume "Thrume" {
-  Place hushc "Hush" is settlement within fells at 2, 0.
+  Place hushc "Hush" is settlement within fells.
   Place lull_house "House Lull" is building within hushc.
   Place pallor_house "House Pallor" is building within hushc.
   Place spire "the Abbess's spire" is building within hushc.
   Place grey_library "the Silent Library" is building within hushc.
-  Place hush_gate "the gate of Hush" is room within hushc at 0, 1.
-  Place hand_street "the Street of Hands" is room within hushc at 1, 1.
-  Place thrall_market "the Thrall-Market" is room within hushc at 1, 2.
-  Place lull_hall "the hall of House Lull" is room within lull_house at 2, 2.
-  Place pallor_hall "the hall of House Pallor" is room within pallor_house at 0, 2.
-  Place library_hall "the Silent Library" is room within grey_library at 0, 0.
+  Place hush_gate "the gate of Hush" is room within hushc.
+  Place hand_street "the Street of Hands" is room within hushc.
+  Place thrall_market "the Thrall-Market" is room within hushc.
+  Place lull_hall "the hall of House Lull" is room within lull_house.
+  Place pallor_hall "the hall of House Pallor" is room within pallor_house.
+  Place library_hall "the Silent Library" is room within grey_library.
   Initially Assert library(library_hall).
-  Place choir "the Choir" is room within hushc at 2, 1.
-  Place spire_foot "the foot of the spire" is room within spire at 1, 0.
-  Place spire_top "the Abbess's room" is room within spire at 2, 0.
-  Place throat_head "the head of the long throat" is room within hushc at 3, 1.
+  Place choir "the Choir" is room within hushc.
+  Place spire_foot "the foot of the spire" is room within spire.
+  Place spire_top "the Abbess's room" is room within spire.
+  Place throat_head "the head of the long throat" is room within hushc.
   Passage hush_in "the gate of Hush" is arch between hush_approach and hush_gate taking 10 minutes.
   Passage hand_way "the Street of Hands" is path between hush_gate and hand_street taking 10 minutes.
   Passage market_way "the market steps" is path between hand_street and thrall_market taking 10 minutes.

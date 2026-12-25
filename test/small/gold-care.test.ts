@@ -13,11 +13,11 @@ const healer = `Person ruth "Ruth Coll" at green {
     Role "herbwife". Ancestry human. Peaceable. Pronouns she. Offers healing "stitching and a poultice" for 2 coin.
   }`;
 const wood = (town: boolean, herbwife = false) => `
-  ${town ? 'Place town "Hythe" is settlement.\n  Place green "the green" is room within town at 0, 0 outdoors.' : ''}
+  ${town ? 'Place town "Hythe" is settlement.\n  Place green "the green" is room within town outdoors.' : ''}
   ${herbwife ? healer : ''}
   Initially Set quantity(party, gold) to 10.
-  Place wood "the wood" is room at 1, 0 outdoors.
-  Place far "the far end of the path" is room at 2, 0 outdoors.
+  Place wood "the wood" is room outdoors.
+  Place far "the far end of the path" is room outdoors.
   ${town ? 'Passage home_road "the road to the green" is road between green and wood taking 10 minutes.' : ''}
   Passage on_path "the path on" is path between wood and far taking 10 minutes.
   Company party "You" of 2 at wood.
@@ -114,10 +114,10 @@ describe('the gold with one of the company down', () => {
 // the company down); and where its step is the way out of a site, it is among the four, not last of the rest (Leaving:
 // out of the barrow with Wenna down, the way up had never been offered the gold-follower).
 const mound = `
-  Place town "Hythe" is settlement. Place green "the green" is room within town at 0, 0 outdoors.
-  Place moor "the moor" is wilderness. Place heath "the heath" is room within moor at 1, 0 outdoors.
-  Place mound "the mound" is site within moor. Place hall "the long hall" is room within mound at 2, 0.
-  Place crypt "the crypt" is room within mound at 3, 0.
+  Place town "Hythe" is settlement. Place green "the green" is room within town outdoors.
+  Place moor "the moor" is wilderness. Place heath "the heath" is room within moor outdoors.
+  Place mound "the mound" is site within moor. Place hall "the long hall" is room within mound.
+  Place crypt "the crypt" is room within mound.
   Passage home_road "the road to the green" is road between green and heath taking 10 minutes.
   Passage mound_door "the mound's door" is path between heath and hall taking 5 minutes.
   Passage crypt_way "the crypt way" is path between hall and crypt.

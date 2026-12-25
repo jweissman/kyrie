@@ -31,24 +31,24 @@ const act = (t: Tiny, name: string) => offered(t).find(id => id.startsWith(`${na
 const told = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
 const number = (t: Tiny, name: string, ...args: string[]) => t.world.number(ModuleWriter.call(name, ...args));
 const inn = `
-  Place inn "the inn" is room at 0, 0 indoors.
+  Place inn "the inn" is room indoors.
   Company party "You" of 1 at inn. Initially Set quantity(party, gold) to 5.
   Person branwen "Branwen" at inn { Profession innkeeper. Peaceable. }
   Initially Assert hearsTalk(branwen, inn, inn_talk).
   Person pedlar "Odo" at inn { Role "a pedlar". Peaceable. }
   Goal false.`;
 const shop = `
-  Place town "Ley" is settlement. Place shop "the shop" is room within town at 0, 0 indoors.
+  Place town "Ley" is settlement. Place shop "the shop" is room within town indoors.
   Company party "You" of 1 at shop. Initially Set quantity(party, gold) to 5.
   Person wat "Wat" at shop { Role "a chandler". Peaceable. Sells lamp_oil for 3 coin from 6. }
   Entity wat_word: fact "'Trade is poor,' says {?g}.". Initially Assert firstWord(wat, wat_word).
   Initially Assert hearsTalk(wat, town, shop_talk). Initially Set quantity(wat, gold) to 20.
   Goal false.`;
-const moor = 'Place moor "the moor" is wilderness at 0, 0. Company party "You" of 1 at moor. Goal false.';
+const moor = 'Place moor "the moor" is wilderness. Company party "You" of 1 at moor. Goal false.';
 
 // A company of one with this at heart, and someone willing in the hall beside them.
 const two = (role: string, more = '') => Tiny.start(`
-  Place hall "the hall" is room at 0, 0 indoors. Place lane "the lane" is room at 1, 0 outdoors.
+  Place hall "the hall" is room indoors. Place lane "the lane" is room outdoors.
   Passage gate "the door" is path between hall and lane. Initially Assert restful(hall).
   Company party "You" of 1 at hall.
   Person hob "Hob" at hall { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
@@ -139,7 +139,7 @@ describe('what a person is at heart', () => {
   });
   it('lets a field marshal draw out a band next door, and wait for it', async () => {
     const den = (role: string) => begun(`
-      Place yard "the yard" is room at 0, 0 outdoors. Place barn "the barn" is room at 1, 0 indoors.
+      Place yard "the yard" is room outdoors. Place barn "the barn" is room indoors.
       Passage gate "the barn door" is door between yard and barn.
       Company party "You" of 1 at yard.
       Person sons "the footpads" at barn { Role "footpad". Ancestry human. Calling warrior. Level 1. Numbers 2. Temperament savage. }

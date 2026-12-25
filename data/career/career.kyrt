@@ -58,7 +58,7 @@ Module career_lair "The Rì's dragon" {
 Module career_warden "The royal game-warden" {
   Entity party: group "You".
   Place city "the city" is settlement. Place heart "the heart of the city" is room.
-  Place office "the royal game-warden's office, under the Tower of the Teulu" is room within city at 9, 9 indoors.
+  Place office "the royal game-warden's office, under the Tower of the Teulu" is room within city indoors.
   Passage office_door "the game-warden's door" is door between heart and office.
   Entity commission: fact "The commission". Entity slain: fact "The dragon slain".
   Entity knighted: fact "Knighted". Entity paid: fact "Paid".

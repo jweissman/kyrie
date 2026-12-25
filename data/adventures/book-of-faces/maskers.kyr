@@ -26,7 +26,7 @@ Module ombra "The Book of Faces" {
   Observe mk_cellar_niche at cast_cellar when true "In the middle of the long wall, at the height of a face, there is a niche with a lampblacked bracket and nothing in it. The plate under it has been rubbed out and rewritten so often that the slate has gone thin; it says THE FITTER. It is the one empty place on forty thousand shelves." teaches mk_empty_niche.
   // The drying-loft above the mask-shop is Slee's counting-house by night (thief.kyr); the stair is ours.
   Place mk_attic "the attic of the mask-shop" is level within mask_shop.
-  Place mk_loft "the drying-loft over the mask-shop" is room within mk_attic at 2, 0 indoors.
+  Place mk_loft "the drying-loft over the mask-shop" is room within mk_attic indoors.
   Passage mk_loft_stair "the drying-loft stair" is stair between mask_shop_floor and mk_loft.
   // ── Madame Pavane ─────────────────────────────────────────────────────────────────────────────────────────────────
   // Sixty-one, vain of her craft, cold, and wanting only to be seen as an artist. She came down the delta road

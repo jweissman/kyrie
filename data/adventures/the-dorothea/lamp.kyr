@@ -2,16 +2,16 @@ Module dorothea "The Dorothea" {
   // The Pharos is the chimney of a lamp-engine of the Mathematical Age; the Aeneans found it, learned to start it, fenced it
   // and wrote law about it. Its plaque is their claim to have built it, and is to be read as their claim.
   // ── The way down: shut by a seal while the ring stood ──────────────────────────────────────────────────────────────
-  Place oil_store "the oil store under the tower" is room within pharos_site at 0, 1.
-  Place lamp_below "the Lamp Below" is site within skerrow at 3, 0.
-  Place lb_head "the foot of the trap stair" is room within lamp_below at 0, 0.
-  Place lb_stair "the black stair" is room within lamp_below at 0, 1.
-  Place lb_gate "the keepers' gate" is room within lamp_below at 0, 2.
-  Place lb_ledge "the ledge over the wheel-floor" is room within lamp_below at 1, 2.
-  Place lb_far "the far side of the wheel-floor" is room within lamp_below at 2, 2.
-  Place lb_crawl "the tally-crawl" is room within lamp_below at 1, 3.
-  Place lb_gallery "the keepers' gallery" is room within lamp_below at 2, 3.
-  Place lb_well "the lens-well" is room within lamp_below at 3, 3.
+  Place oil_store "the oil store under the tower" is room within pharos_site.
+  Place lamp_below "the Lamp Below" is site within skerrow.
+  Place lb_head "the foot of the trap stair" is room within lamp_below.
+  Place lb_stair "the black stair" is room within lamp_below.
+  Place lb_gate "the keepers' gate" is room within lamp_below.
+  Place lb_ledge "the ledge over the wheel-floor" is room within lamp_below.
+  Place lb_far "the far side of the wheel-floor" is room within lamp_below.
+  Place lb_crawl "the tally-crawl" is room within lamp_below.
+  Place lb_gallery "the keepers' gallery" is room within lamp_below.
+  Place lb_well "the lens-well" is room within lamp_below.
   Passage oil_door "the oil store door" is door between pharos_foot and oil_store.
   Passage trap_stair "the trap in the oil store floor" is stair between oil_store and lb_head
     opening when ringFallen(party) "A trap, two planks wide, in the oil store's floor, under a hasp and a House padlock with a key and a ring cut in it. Marren Kestle will not so much as look at it. 'A seal is only brass that everyone has agreed to be afraid of,' she said when you asked. 'And that one is the ring's. A Kestle doesn't cross the ring.'".

@@ -2,7 +2,7 @@ Module bound_howe "The Bound Howe" {
   // ---- The Spade-Company's foreman, and the things a thief, a scholar, a cleric, a ranger and a warrior see in the howe's week.
   Relation foreman_paid(). Relation household_laid(). Relation iron_caps_laid().
 
-  Place rival_camp "the Lantern Company's camp" is room within ridge at 1, 2 outdoors.
+  Place rival_camp "the Lantern Company's camp" is room within ridge outdoors.
   Passage rival_way "the path to the Lantern Company's camp" is path between ring and rival_camp taking 15 minutes.
 
   // ---- The foreman: tired, funny, in debt. She counts everything, because it is the only thing in the camp that stays the same.

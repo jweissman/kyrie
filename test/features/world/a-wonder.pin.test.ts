@@ -10,7 +10,7 @@ import { PlaySession } from '../../../src/session/play-session';
 // any quest, and the same on a return and in a replay.
 const kyr = (wonder = 'Wonder natural rare for aesthetic, scientific "A seam of pale stone takes in your light.".')
   : string => `
-  Place hall "the hall" is room at 0, 0 underground. Place cave "the cave" is room at 1, 0 underground.
+  Place hall "the hall" is room underground. Place cave "the cave" is room underground.
   Passage tunnel "the tunnel" is passage between hall and cave.
   Initially Assert unlit(cave).
   Company party "You" of 1 at hall.
@@ -61,7 +61,7 @@ describe('World › A wonder', () => {
     await expect(Tiny.start(kyr('Wonder lucky rare for aesthetic "x".'))).rejects.toThrow(/whence/);
     await expect(Tiny.start(kyr('Wonder natural common for aesthetic "x".'))).rejects.toThrow(/how rare/);
     await expect(Tiny.start(kyr('Wonder natural rare for magic "x".'))).rejects.toThrow(/what it is for/);
-    await expect(Tiny.start(`Place hall "the hall" is room at 0, 0. Company party "You" of 1 at hall.
+    await expect(Tiny.start(`Place hall "the hall" is room. Company party "You" of 1 at hall.
       Thing stone "the stone" at hall { State still "A stone.". Wonder natural rare for aesthetic "x". }`))
       .rejects.toThrow(/affords nothing/);
   });

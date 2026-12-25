@@ -5,10 +5,10 @@ Module calamy "A Parliament of Books" {
   // the Hexagon's two books lead there; neither is joined to its plane's threshold.
   Place furnace_city "the furnace-city of the damned" is region within outer_cthell elsewhere.
   Place terraces "the terraces of the Mount" is region within outer_exalted elsewhere.
-  Place cthelll "the Bronze Citadel" is wilderness within furnace_city at 0, 0 elsewhere.
-  Place mount "the Mount of the Exalted" is wilderness within terraces at 0, 0 elsewhere.
-  Place cthelll_gate "the Gate of the Bronze Citadel" is room within cthelll at 0, 0.
-  Place celestia_terrace "the lowest terrace of the Mount" is room within mount at 0, 0.
+  Place cthelll "the Bronze Citadel" is wilderness within furnace_city elsewhere.
+  Place mount "the Mount of the Exalted" is wilderness within terraces elsewhere.
+  Place cthelll_gate "the Gate of the Bronze Citadel" is room within cthelll.
+  Place celestia_terrace "the lowest terrace of the Mount" is room within mount.
   // ── The Bronze Citadel, on Cthelll. ──
   Observe cthelll_scene at cthelll_gate when true "A hall of iron counters under a sky like a stove's inside, a clerk writing at each, and the sound is a fire's. Once an hour a far bell rings and every clerk turns a page at once. The worst of it is that it is orderly." teaches cthelll_known.
   Discovery cthelll_known "In the Bronze Citadel clerks write, read and strike out every name signed in bad faith, every night, for ever.".

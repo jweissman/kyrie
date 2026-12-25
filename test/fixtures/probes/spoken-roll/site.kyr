@@ -1,6 +1,6 @@
 Module spokenroll "Will, and the cold hearth" {
   Place farm "the farm" is settlement.
-  Place house "the house-place" is room within farm at 0, 0.
+  Place house "the house-place" is room within farm.
   Company party "You" of 1 at house.
   Person will "Will Scaife" at house { Role "a farmer keeping a vigil". Peaceable. Pronouns he. }
   Relation consented(group). Relation tried(group).

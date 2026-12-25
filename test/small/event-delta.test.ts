@@ -12,8 +12,8 @@ import { Tiny } from '../support/tiny';
 // engine and the player no one reads the text back: only a history restored (a game taken up again, a checkpoint put
 // back) is read from its words, once (EventDelta.of, WorldChange.delta), and the diagnostics read their reports' words.
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place gate "the gate" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place gate "the gate" is room outdoors.
   Company party "You" of 1 at yard.
   Action drive(actor: group) "Drive the beasts on" { Requires at(actor, yard). Time 1.
     On success { Set quantity(actor, gold) to 1. Retract at(actor, yard). Assert at(actor, gate). } Result "The beasts go in at a run.". }

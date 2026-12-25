@@ -13,10 +13,10 @@ import { LeadsOn } from '../../src/presentation/leads-on';
 // A mine of one hall with things in it to do, a way out, and so many ways on.
 const names = ['the winze', 'the race', 'the old stope', 'the ore bin', 'the stores', 'the sump', 'the flue'];
 const mine = (ways: number) => `
-  Place fell "the fell" is room at 0, 0 outdoors.
-  Place works "the old works" is site at 1, 0.
-  Place hall "the hall" is room within works at 1, 0 underground.
-  ${names.slice(0, ways).map((n, i) => `Place way${i} "${n}" is room within works at ${i}, 2 underground.
+  Place fell "the fell" is room outdoors.
+  Place works "the old works" is site.
+  Place hall "the hall" is room within works underground.
+  ${names.slice(0, ways).map((n, i) => `Place way${i} "${n}" is room within works underground.
   Passage to${i} "the cutting" is path between hall and way${i}.`).join('\n  ')}
   Passage mouth "the mouth" is path between fell and hall.
   Thing pail "a pail" at hall { State dry "A dry pail.". State wet "A wet pail.". Change dip "Dip the pail" from dry to wet. }
@@ -116,9 +116,9 @@ describe('the ways on from a room of a site', () => {
   // A town's page is its people's and its trades' first, its ways a lens away: the hired hand's row on a town's green
   // had given its place to the way up to the old stones beside it.
   it('take no row of a town\'s streets', async () => {
-    const t = await Page.in(1, mine(1).replace('Place fell "the fell" is room at 0, 0 outdoors.',
-      `Place town "the town" is settlement at 0, 0.
-  Place fell "the green" is room within town at 0, 0 outdoors.`));
+    const t = await Page.in(1, mine(1).replace('Place fell "the fell" is room outdoors.',
+      `Place town "the town" is settlement.
+  Place fell "the green" is room within town outdoors.`));
     expect(t.glance.onward).toHaveLength(1);
     await t.perform('go(t__mouth,t__fell)');
     expect(t.screen.exits.map(e => e.destination.name)).toEqual(['the hall']);

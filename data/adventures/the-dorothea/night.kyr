@@ -34,8 +34,8 @@ Module dorothea "The Dorothea" {
   // Marren said it is for whoever is out there tonight. On the second night someone is: Jory's eldest, fourteen, has
   // gone out in the boat for the pots at the turn of the weather. If the lamp is lit he is brought home by it, and
   // that is the whole of the lamp. If it is dark, a company that is awake can do something about it, in four ways.
-  Place off_skerrow "the black water off Skerrow" is room within lane at 4, 0.
-  Place kestle_house "Jory Kestle's house" is room within hamlet at 2, 1.
+  Place off_skerrow "the black water off Skerrow" is room within lane.
+  Place kestle_house "Jory Kestle's house" is room within hamlet.
   Passage kestle_door "Jory Kestle's door" is door between green and kestle_house.
   Relation stormOn(group). Relation wenOut(group). Relation wenSafe(group). Relation wenLost(group). Relation beaconLit(group). Relation shipLit(group).
   Action light_beacon "Build a beacon of the island's driftwood and oil on the hill" at hill_path {

@@ -8,8 +8,8 @@ import { Typography } from '../../src/presentation/typography';
 // of the act's telling missing from one client is a difference. Three cases, as the continuity census met them on its
 // gold walk: a drove driven to the pens for its coin, a hand hired for coin, a reward for a word that moves no one.
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place pens "the pens" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place pens "the pens" is room outdoors.
   Company party "You" of 1 at yard.
   Initially Set quantity(party, gold) to 10.
   Action drive(actor: group) "Drive the beasts to the pens" { Requires at(actor, yard). Time 1.

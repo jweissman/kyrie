@@ -4,7 +4,7 @@ Module quittance "Quittance" {
   // fourteen coin. The nine names on the NEXT board die slowly, three at a time (days 3, 5 and 7), until the fund is
   // home. The treasurer takes the night boat at eight on the evening of day 2 (watch 216; day(clock) is 1 on the first morning, so
   // the fire of the second night is in the small hours of day 3, watch 240 to 300) unless she has been found.
-  Place pm_garret "the garret over the oven-yard" is room within wards at 2, 0.
+  Place pm_garret "the garret over the oven-yard" is room within wards.
   Passage pm_garret_way "the oven-yard stair" is passage between salt_lane and pm_garret hidden until pm_garret_known.
   Measure pm_dying(group).
   Initially Set pm_dying(wardsfolk) to 9.

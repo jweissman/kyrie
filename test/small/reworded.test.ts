@@ -43,8 +43,8 @@ describe('reworded, the game the same', () => {
   it('knows what opens a way, and why it is shut, by what they are of', () => {
     const m = ModuleParser.parse(`Module c "C" { Kind place. Kind passage. Relation state(passage, place). Relation sung(place).
       Relation unopened(passage). Relation connects(passage, place, place). Relation within(place, place).
-      Place town "the town" is settlement. Place green "the green" is room within town at 0, 0.
-      Place vault "the vault" is room within town at 1, 0.
+      Place town "the town" is settlement. Place green "the green" is room within town.
+      Place vault "the vault" is room within town.
       Passage flap "the flap" between green and vault opening when sung(vault) "It is laced." opening when sung(green) "It is late.".
       Rule bell__opens when sung(green) { Assert sung(vault). }
       Observe cat__shut beside flap when sung(green) "A cat sits by it.". }`);
@@ -79,8 +79,8 @@ describe('reworded, the game the same', () => {
     expect(await waited(closed)).toEqual([0, 1, 2, 3].map(() => ['t__linger', false]));
   });
   // A band beyond the way, savage, and a rider who comes to stand beside it once the bell is rung.
-  const mine = `Place yard "the yard" is room at 0, 0 underground.
-    Place haulage "the haulage" is room at 1, 0 underground.
+  const mine = `Place yard "the yard" is room underground.
+    Place haulage "the haulage" is room underground.
     Passage run "the haulage way" is passage between yard and haulage.
     Person pumpers "the pump's dwellers" at haulage { Role "what lives by the pump". Species rat. Numbers 2. Level 1. Temperament savage. }
     Person rider "The rider" nowhere { Role "a rider". Ancestry human. Level 1. Arrives at haulage when rung(yard). }
@@ -114,7 +114,7 @@ describe('reworded, the game the same', () => {
     expect(renamed.rules.filter(x => !x.say && !BegunRules.fires(x))).toHaveLength(1);
   });
   it('knows whose an aim and a line are by what installed them, not the front of their ids', async () => {
-    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0. Company party "You" of 1 at yard.
+    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
       Observe gull at yard when true "A gull stands on the wall.".
       Objective home when true "Get home.". Goal false.`, { horizon: [] });
     const { objectives, observations } = t.campaign.module;
@@ -147,7 +147,7 @@ describe('reworded, the game the same', () => {
 });
 describe('installed, the game the same whatever it is called', () => {
   it('knows an author\'s own relation by what installed it, and a country\'s surveys by what they are declared as', async () => {
-    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0. Place crown "the crown" is room at 1, 0.
+    const t = await Tiny.start(`Place yard "the yard" is room. Place crown "the crown" is room.
       Relation surveyed(group, place). Relation raised(place).
       Rule up when at(party, ?p) and surveyed(party, ?p) { Assert raised(crown). }
       Company party "You" of 1 at yard. Initially Assert surveyed(party, crown).
@@ -174,14 +174,14 @@ describe('installed, the game the same whatever it is called', () => {
       .toEqual(['heave']);
   });
   it('says who someone is apart from their name, a comma in it or none', async () => {
-    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0. Company party "You" of 1 at yard.
+    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
       Person rook "Rook" at yard { Role "a sentry". Ancestry human. Level 1. }
       Person band "Three, in grey" at yard { Ancestry human. Level 1. } Goal false.`, { horizon: ['conflict'] });
     expect(PlayerView.observe(t.campaign).present.filter(p => p.type === 'group').map(p => [p.name, p.role]))
       .toEqual([['Rook, a sentry', 'a sentry'], ['Three, in grey', undefined]]);
   });
   it('tells again no line its response quotes, and any other whose words are only like it', async () => {
-    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+    const t = await Tiny.start(`Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
       Person king "the king" at yard { Role "a king". Species revenant. Level 1. Temperament territorial. Lair yard. }
       Relation shouted(group). Relation echoed(group).
       Action shout(actor: group) "Shout" { Requires able(actor) and company(actor). Time 0.

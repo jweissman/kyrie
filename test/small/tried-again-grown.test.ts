@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 // try is its own draw (RandomStreams.command), and each takes its hour. A try that is no aim's step, failed, is done,
 // and not led with again for nothing, until the company is more than it was (cold play 5's 10, CL-33: Gesk hired).
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Relation lifted(group).
   Person carter "Hew" at yard { Role "a carter". Ancestry human. Peaceable. Pronouns he. }

@@ -9,7 +9,7 @@ import { Played } from './support/played';
 class Reserved {
   static start(body: string) {
     const kyr = `Module p "Reserved" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard. ${body} }`;
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard. ${body} }`;
     return Tiny.start(kyr, { seed: 'rn', horizon: [] }).then(t => t.session);
   }
 }

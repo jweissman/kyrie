@@ -31,7 +31,7 @@ const source = new OverlayBundleSource(NodeBundleSource.shared, {
   'kind-keys/heir.kyr': 'Module heir "Heir" {\n  Kind made "made" like token.\n}',
   'kind-keys/module.json': JSON.stringify({ version: 1, source: 'heir.kyr', rules: ['world'] }),
   'kind-keys/own.kyr': 'Module own "Own" {\n  Kind own_ox "an ox of its own" is treasure worth 2.\n'
-    + '  Place yard "the yard" is room at 0, 0 outdoors.\n  Item ox "an ox" is own_ox at yard.\n'
+    + '  Place yard "the yard" is room outdoors.\n  Item ox "an ox" is own_ox at yard.\n'
     + '  Action take(actor: group) "Take an ox" { Time 1. On success { Give own_ox to actor. } }\n}',
   'kind-keys/own.json': JSON.stringify({ version: 1, source: 'own.kyr', rules: ['world'] }) });
 const compiled = async (vocabulary: VocabularyContext) => ((await ModuleBundle.load(

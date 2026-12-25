@@ -1,6 +1,6 @@
 Module talkers "A dog run down, and a raven with something to say" {
   Place strand "the strand" is wilderness.
-  Place flats "the flats" is room within strand at 0, 0 outdoors.
+  Place flats "the flats" is room within strand outdoors.
   Company party "You" of 1 at flats.
   Species ship_dog "a ship's dog" like dog temperament wary
     described "A big black water-dog.".

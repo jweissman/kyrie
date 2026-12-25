@@ -1,7 +1,7 @@
 Module arrival "A hollow come to, a remark made in it, and a chair the Watching ravels" {
   Place moor "the moor" is wilderness.
-  Place brow "the brow" is room within moor at 0, 0 outdoors.
-  Place hollow "the hollow" is room within moor at 1, 0 outdoors.
+  Place brow "the brow" is room within moor outdoors.
+  Place hollow "the hollow" is room within moor outdoors.
   Passage path "the path" between brow and hollow.
   Company party "You" of 1 at brow.
   Thing chair "a chair" at hollow {

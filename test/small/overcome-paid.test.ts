@@ -5,8 +5,8 @@ import { Tiny } from '../support/tiny';
 // overcome): talked round, or faced down, as it lets the company be; never again if it comes to blows after; and one
 // lied to, let by for a night, or gone round, nothing. Seeds chosen for the roll each answer needs.
 const kyr = `
-  Place hall "the hall" is room at 0, 0.
-  Place den "the den" is room at 1, 0.
+  Place hall "the hall" is room.
+  Place den "the den" is room.
   Passage arch "the arch" is doorway between hall and den taking 1 minute.
   Company party "You" of 1 at den.
   Person gang "the gang" at den { Role "two cutpurses". Ancestry human. Calling commoner. Level 1. Numbers 2.

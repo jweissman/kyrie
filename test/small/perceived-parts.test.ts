@@ -9,7 +9,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 // it carries and its members by their records, each by what it read of the world (KeptParts), the snapshot assembled
 // fresh each revision; held by the oracle, every perception worked out whole beside its parts' assembly.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Observe well at yard when true "A well stands in the middle of the yard.".
   Goal false.`;
@@ -32,7 +32,7 @@ describe('the perception in parts', () => {
     expect(PlayerView.observe(c).knowledge.some(k => k.placed)).toBe(false);
     const { source, campaign } = SingleModule.source(`
       Entity party: group "The company".
-      Place hill "the hill" is room at 0, 0 outdoors.
+      Place hill "the hill" is room outdoors.
       Entity spire: fact "The spire stands to the east".
       Initially Assert established(spire). Initially Assert knows(party, spire).
       Observe east at hill view sight east near "the spire" when true "The spire stands to the east." teaches spire.

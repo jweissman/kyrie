@@ -9,10 +9,10 @@ Module ombra "The Book of Faces" {
   // ── Buildings and rooms of my own ─────────────────────────────────────────────────────────────────────────────────
   Place ps_lodgings "the Post-lodgings" is building within post_sleeve.
   Place ps_bakehouse "the Wet Post bakehouse" is building within post_sleeve.
-  Place dlo_office "the Postmaster's room" is room within post_office at 3, 1 indoors.
-  Place dlo_roof "the Dead Letter Office's roof" is room within post_roofs at 2, 0 outdoors.
-  Place ps_stair "the Post-lodgings stair" is room within ps_lodgings at 0, 0 indoors.
-  Place ps_bake_floor "the bakehouse floor" is room within ps_bakehouse at 0, 0 indoors.
+  Place dlo_office "the Postmaster's room" is room within post_office indoors.
+  Place dlo_roof "the Dead Letter Office's roof" is room within post_roofs outdoors.
+  Place ps_stair "the Post-lodgings stair" is room within ps_lodgings indoors.
+  Place ps_bake_floor "the bakehouse floor" is room within ps_bakehouse indoors.
   Passage ps_office_door "the Postmaster's door" is doorway between dlo_counter and dlo_office.
   Passage ps_roof_way "the sweeps' ladder" is ladder between post_street and dlo_roof.
   Passage ps_stair_door "the lodgings door" is door between post_street and ps_stair.

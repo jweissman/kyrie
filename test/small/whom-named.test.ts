@@ -10,9 +10,9 @@ import { SceneModel } from '../../src/presentation/scene';
 // a road out and the merchant's shop, with others in it (OR-7494: kite had drawn a whole country for it).
 const town = `
   Place hythe "Hythe" is settlement.
-  Place green "the green" is room within hythe at 1, 0 outdoors.
-  Place shop "the general store" is room within hythe at 0, 0 indoors.
-  Place road "the road out" is room at 3, 0 outdoors.
+  Place green "the green" is room within hythe outdoors.
+  Place shop "the general store" is room within hythe indoors.
+  Place road "the road out" is room outdoors.
   Passage shopdoor "the store's door" is door between green and shop.
   Passage lane "the lane out" is path between green and road.
   Person drover "a drover" at road { Role "a drover". Ancestry human. Peaceable. Pronouns he. }

@@ -21,14 +21,14 @@ describe('with a danger at hand', () => {
     expect([on([]), on([band])]).toEqual(['rest(party)', undefined]);
   });
   it('no other band is led to be drawn out, nor fills the four, and one is with none at hand', async () => {
-    const t = await Tiny.start('  Place cave "the cave" is room at 0, 0 underground.\n  Company party "You" of 1 at cave.\n  Goal false.', { horizon: [] });
+    const t = await Tiny.start('  Place cave "the cave" is room underground.\n  Company party "You" of 1 at cave.\n  Goal false.', { horizon: [] });
     const held = (people: Screen['people']) => Stranded.hold(t.campaign, { ...t.screen, people },
       [cand('draw_out(dead)', { does: 'draw_out' }), cand('take(cup)', { does: 'take' })]).map(c => [c.held, c.passed]);
     expect(held([band])).toEqual([[true, true], [undefined, undefined]]);
     expect(held([])).toEqual([[undefined, undefined], [undefined, undefined]]);
   });
   it('a snare that would fell any of the company is not led over, unless its aim is there', async () => {
-    const t = await Tiny.start('  Place cave "the cave" is room at 0, 0 underground.\n  Place hall "the hall" is room at 1, 0 underground.\n'
+    const t = await Tiny.start('  Place cave "the cave" is room underground.\n  Place hall "the hall" is room underground.\n'
       + '  Passage arch "the arch" is path between cave and hall.\n  Company party "You" of 1 at cave.\n  Goal false.', { horizon: [] });
     const [way] = t.screen.exits, most = Math.max(...t.screen.party.map(m => m.hp));
     const held = (harm: number, whys: Candidate['whys']) => Stranded.hold(t.campaign,

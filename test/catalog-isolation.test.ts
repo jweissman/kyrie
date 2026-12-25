@@ -17,7 +17,7 @@ class Two {
     const files: Record<string, string> = {};
     for (const dir of ['a', 'b']) {
       files[`det/${dir}/site.kyr`] = `Module det${dir} "Det ${dir}" { Place field "Field" is wilderness.
-        Place room "Room" is room within field at 0, 0. Company party "You" of 1 at room. ${kinds(dir)} }`;
+        Place room "Room" is room within field. Company party "You" of 1 at room. ${kinds(dir)} }`;
       files[`det/${dir}/module.json`] = JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],
         exports: { party: 'party' } });
       files[`det/${dir}.campaign.json`] = JSON.stringify({ version: 1, name: dir, modules: [{ id: 'p', bundle: `${dir}/module.json` }],

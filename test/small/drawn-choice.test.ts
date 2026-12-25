@@ -8,8 +8,8 @@ import { CampaignLint } from '../../src/cli/campaign-lint';
 // engine-written probe's gloat), stays a warning (MT-02: of 221 warnings over a1, iscoed and kite, 127 were stagings
 // not drawn, and hid the rest).
 const green = (rule: string) => `
-  Place green_a "the first green" is room at 0, 0.
-  Place green_b "the second green" is room at 1, 0.
+  Place green_a "the first green" is room.
+  Place green_b "the second green" is room.
   Passage lane "the lane" is path between green_a and green_b.
   Company party "You" of 1 at green_a.
   Relation flashpoint(place). Relation office_built().
@@ -51,7 +51,7 @@ describe('a staging the draw did not choose', () => {
   // herb-wife's errand, expects(mother, party)) is a choice made at creation (the fever's mother_sent).
   it('is said of an alternative the draw left false beside one it chose, and of a life not begun', async () => {
     const den = `
-  Place den "the den" is room at 0, 0.
+  Place den "the den" is room.
   Company party "You" of 1 at den.
   Entity beasts: group "the beasts". Entity mother: group "the mother".
   Relation wild(group). Relation unquiet(group). Relation stubborn(group). Relation driven(group).

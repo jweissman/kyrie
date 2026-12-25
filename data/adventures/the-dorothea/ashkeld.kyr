@@ -1,11 +1,11 @@
 Module dorothea "The Dorothea" {
   Place ashkeld "Ashkeld" is region.
-  Place ashkeld_village "the boiling-houses" is settlement within ashkeld at 0, 0.
-  Place ashkeld_cone "the cone" is wilderness within ashkeld at 1, 0.
-  Place ashkeld_beach "Ashkeld's black beach" is room within ashkeld_village at 0, 1.
-  Place ashkeld_springs "the hot springs" is room within ashkeld_village at 1, 1.
-  Place ashkeld_works "the sulphur-house" is room within ashkeld_village at 2, 0.
-  Place ashkeld_rim "the crater rim" is room within ashkeld_cone at 0, 0.
+  Place ashkeld_village "the boiling-houses" is settlement within ashkeld.
+  Place ashkeld_cone "the cone" is wilderness within ashkeld.
+  Place ashkeld_beach "Ashkeld's black beach" is room within ashkeld_village.
+  Place ashkeld_springs "the hot springs" is room within ashkeld_village.
+  Place ashkeld_works "the sulphur-house" is room within ashkeld_village.
+  Place ashkeld_rim "the crater rim" is room within ashkeld_cone.
   Passage beach_way "the beach road" is path between ashkeld_beach and ashkeld_springs taking 10 minutes.
   Passage works_way "the ash track" is path between ashkeld_springs and ashkeld_works taking 10 minutes.
   Passage rim_way "the path up the cone" is path between ashkeld_works and ashkeld_rim taking 1 hour.

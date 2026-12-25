@@ -14,8 +14,8 @@ import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 // page, the terminal and the Spectrum alike; and on two bell-ropes in the same dark, the one heard told, the one seen
 // not.
 const passage = `
-  Place passage "the dark passage" is room at 0, 0 underground.
-  Place guardroom "the guardroom" is room at 1, 0 underground.
+  Place passage "the dark passage" is room underground.
+  Place guardroom "the guardroom" is room underground.
   Passage oak "the oak door" is door between passage and guardroom.
   Company party "You" of 1 at passage.
   Initially Assert unlit(passage). Initially Assert unlit(guardroom).

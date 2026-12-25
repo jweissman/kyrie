@@ -1,16 +1,16 @@
 Module lowwater "Low Water" {
   Place interval_plane "the Interval" is plane.
   Place interval "the still water" is region within interval_plane.
-  Place interval_wild "the still water" is wilderness within interval at 0, 0.
-  Place still_water "the still water" is room within interval_wild at 0, 0 outdoors.
-  Place far_bowl "the Bowl in the water" is room within interval_wild at 1, 0 outdoors.
-  Place mirror_city "Ammerlin in the water" is settlement within interval at 1, 0.
-  Place mirror_rim "the Rim in the water" is room within mirror_city at 0, 0 outdoors.
-  Place mirror_square "the square in the water" is room within mirror_city at 0, 1 outdoors.
-  Place mirror_sounding "the Sounding in the water" is room within mirror_city at 1, 1.
-  Place mirror_office "the Office in the water" is room within mirror_city at 2, 1.
-  Place mirror_ward "the Ward in the water" is room within mirror_city at 0, 2 outdoors.
-  Place stair_foot "the foot of the stair that goes up" is room within mirror_city at 1, 2 outdoors.
+  Place interval_wild "the still water" is wilderness within interval.
+  Place still_water "the still water" is room within interval_wild outdoors.
+  Place far_bowl "the Bowl in the water" is room within interval_wild outdoors.
+  Place mirror_city "Ammerlin in the water" is settlement within interval.
+  Place mirror_rim "the Rim in the water" is room within mirror_city outdoors.
+  Place mirror_square "the square in the water" is room within mirror_city outdoors.
+  Place mirror_sounding "the Sounding in the water" is room within mirror_city.
+  Place mirror_office "the Office in the water" is room within mirror_city.
+  Place mirror_ward "the Ward in the water" is room within mirror_city outdoors.
+  Place stair_foot "the foot of the stair that goes up" is room within mirror_city outdoors.
   // Two ways in: the round door when the count is whole and the door unheld; and the Mere itself, at night, for a
   // company carrying the Lector's bell, following the Reflected down.
   Passage last_door "the round door" is doorway between last_door_room and still_water

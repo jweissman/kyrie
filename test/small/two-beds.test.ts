@@ -9,7 +9,7 @@ import { Runner } from '../../src/cli/runner';
 // so the runner died on the first act and the page could not draw the shrine. Working for a bed that is given anyway
 // is no bargain: they are offered for the bed that is let.
 const shrine = (free: boolean) => `
-  Place shrine "the shrine" is room at 0, 0 indoors.
+  Place shrine "the shrine" is room indoors.
   Company party "You" of 1 at shrine. Initially Set quantity(party, gold) to 5.
   Person keeper "Branwen" at shrine { Profession priest. Peaceable.
     Offers lodging "a pallet by the fire" for 1 coin. }

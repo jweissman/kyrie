@@ -6,7 +6,7 @@ import { Tiny } from '../support/tiny';
 // and food eaten is the day's meal, mending no wound.
 const shrine = `
   Place vale "the vale" is settlement.
-  Place shrine "the shrine" is room within vale at 0, 0 outdoors.
+  Place shrine "the shrine" is room within vale outdoors.
   Initially Assert restful(shrine).
   Company party "You" of 1 at shrine.
   Kind loaf "bread and cheese" like ale worth 0 described "A heel of loaf and a piece of hard white cheese." using { Heal (1d4) health to ally. }.

@@ -11,9 +11,9 @@ import type { Operator } from 'kyr-lang';
 // the sound loose: a spell cast at a thing, or one used in a fight. Fire is not heard, a room further off does not
 // hear, and the sound is gone once heard.
 const world = `
-  Place cellar "the cellar" is room at 0, 0 underground.
-  Place yard "the yard" is room at 1, 0.
-  Place loft "the loft" is room at 2, 0.
+  Place cellar "the cellar" is room underground.
+  Place yard "the yard" is room.
+  Place loft "the loft" is room.
   Passage stair "the cellar stair" is stair between cellar and yard.
   Passage ladder "the loft ladder" is ladder between yard and loft.
   Person dogs "the yard dogs" at yard { Role "the dogs that keep the yard". Species dog. Numbers 2. Level 1. Temperament territorial. }

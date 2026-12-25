@@ -5,14 +5,14 @@ import { Tiny } from '../support/tiny';
 // no way known goes to, and round a known way that is shut. For the bottom of s0's barrow the forecourt had led
 // nothing, two rooms past the long passage unseen, and a company went in and out of it three times (OR-11175).
 const works = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place works "the old workings" is site at 1, 0.
-  Place stair "the stair foot" is room within works at 1, 0 underground.
-  Place hall "the hall" is room within works at 2, 0 underground.
-  Place store "the store" is room within works at 3, 0 underground.
-  Place cell "the cell" is room within works at 4, 0 underground.
-  Place nook "the nook" is room within works at 2, 1 underground.
-  Place pit "the pit" is room within works at 2, 2 underground.
+  Place yard "the yard" is room outdoors.
+  Place works "the old workings" is site.
+  Place stair "the stair foot" is room within works underground.
+  Place hall "the hall" is room within works underground.
+  Place store "the store" is room within works underground.
+  Place cell "the cell" is room within works underground.
+  Place nook "the nook" is room within works underground.
+  Place pit "the pit" is room within works underground.
   Passage steps "the steps" is stair between yard and stair.
   Passage gallery "the gallery" is path between stair and hall.
   Passage arch "the arch" is path between hall and store.

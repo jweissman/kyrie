@@ -12,7 +12,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // knows where the ford is, a ferryman who trusts the company, and a stranger who does not.
 const hythe = `
   Place hythe "Hythe" is settlement.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
+  Place green "the green" is room within hythe outdoors.
   Company party "You" of 1 at green.
   Entity ford_known: fact "where the old ford is". Initially Assert established(ford_known).
   Entity flood: fact "that the river is in flood". Initially Assert established(flood).

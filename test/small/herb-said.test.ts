@@ -6,7 +6,7 @@ import type { Act } from '../../src/presentation/screen-types';
 // herb-wife and gathered from the willows had said nothing of the fever it breaks.
 const bank = `
   Place vale "the vale" is settlement.
-  Place bank "the river bank" is room within vale at 0, 0 outdoors.
+  Place bank "the river bank" is room within vale outdoors.
   Company party "You" of 1 at bank.
   Thing willows "the willows" at bank is scenery { State leaning "Willows lean out over the water.". }
   Initially Assert grows(willows).

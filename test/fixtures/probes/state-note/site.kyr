@@ -1,8 +1,8 @@
 Module p "Probe: a state said as words" {
   Description "A sluice with a wheel, wound up or down.".
   Place yard "The yard" is region.
-  Place town "Town" is settlement within yard at 0, 0.
-  Place lock "the lock" is room within town at 0, 0 outdoors.
+  Place town "Town" is settlement within yard.
+  Place lock "the lock" is room within town outdoors.
   Company party "Your company" of 1 at lock.
   Thing sluice "the sluice" at lock {
     State wound_down "The sluice is wound down.".

@@ -2,14 +2,14 @@ Module season "The Patient Star" {
   // The Granaries' landward rooms, and the Hour: Tamaun's lowest level, 130 to 210 metres down, flooded outside the
   // mantle the Late Sun has boiled dry, and 40 to 60 degrees inside it (Tamaun, H1 to H6).
   Place hour "the Hour" is level within tamaun.
-  Place watch_room "the Watch Room" is room within granaries at 0, 0 underground.
-  Place steam_top "the head of the Steam Stair" is room within granaries at 2, 0 underground.
-  Place listening_hall "the Waiting Hall" is room within hour at 1, 0 underground.
-  Place hot_gallery "the hot gallery" is room within hour at 1, 1 underground.
-  Place last_hour "the Last Hour" is room within hour at 0, 1 underground.
-  Place coverers_works "the Coverers' Works" is room within hour at 2, 1 underground.
-  Place stair_wall "the Wall of the Stair" is room within hour at 3, 1 underground.
-  Place courses_face "the Courses" is room within hour at 1, 2 underground.
+  Place watch_room "the Watch Room" is room within granaries underground.
+  Place steam_top "the head of the Steam Stair" is room within granaries underground.
+  Place listening_hall "the Waiting Hall" is room within hour underground.
+  Place hot_gallery "the hot gallery" is room within hour underground.
+  Place last_hour "the Last Hour" is room within hour underground.
+  Place coverers_works "the Coverers' Works" is room within hour underground.
+  Place stair_wall "the Wall of the Stair" is room within hour underground.
+  Place courses_face "the Courses" is room within hour underground.
   Passage watch_door "the Watch Room arch" is arch between ring and watch_room.
   Passage to_steam "the passage to the Steam Stair" is passage between ring and steam_top taking 3 minutes.
   Passage steam_stair "the Steam Stair" is stair between steam_top and listening_hall taking 20 minutes.

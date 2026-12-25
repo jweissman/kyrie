@@ -7,14 +7,14 @@ import { Tiny } from '../support/tiny';
 // a rune across the quick way back, it went on into the next room, whose gold led straight back to the hall
 // (impatient-presser-v3-4, P78 and P79).
 const works = `
-  Place wood "the wood" is site at 0, 0.
-  Place shaft "the air shaft" is room within wood at 0, 0 outdoors.
-  Place workings "the workings" is site at 1, 0.
-  Place level "the haulage way" is room within workings at 1, 0 underground.
-  Place hall "the hall" is room within workings at 2, 0 underground.
-  Place bottom "the shaft bottom" is room within workings at 2, 1 underground.
-  Place long "the long level" is room within workings at 3, 0 underground.
-  Place deep "the flooded gallery" is room within workings at 4, 0 underground.
+  Place wood "the wood" is site.
+  Place shaft "the air shaft" is room within wood outdoors.
+  Place workings "the workings" is site.
+  Place level "the haulage way" is room within workings underground.
+  Place hall "the hall" is room within workings underground.
+  Place bottom "the shaft bottom" is room within workings underground.
+  Place long "the long level" is room within workings underground.
+  Place deep "the flooded gallery" is room within workings underground.
   Passage rungs "the rungs" is path between shaft and level.
   Passage quick "the arch" is path between level and hall.
   Passage round "the drift" is path between level and bottom taking 10 minutes.

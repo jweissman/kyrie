@@ -12,7 +12,7 @@ class LetGo {
   static readonly party = [{ name: 'Aud', raceId: 'human' as const, classId: 'warrior' as const }];
   // A topic that teaches, so that the frame foresees what an act would teach (Knowing, Outcome.foreseen).
   static readonly kyr = `
-    Place yard "the yard" is room at 0, 0 outdoors.
+    Place yard "the yard" is room outdoors.
     Company party "You" of 1 at yard.
     Goal false.
     Person ned "Ned Rook" at yard { Role "the ostler". Ancestry human. Peaceable. Pronouns he. }

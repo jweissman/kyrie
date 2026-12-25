@@ -1,7 +1,7 @@
 Module arrives "Wolves on the sledge road" {
   Place reach "the Reach" is wilderness.
-  Place road "the sledge road" is room within reach at 0, 0 outdoors.
-  Place downs "the downs" is room within reach at 3, 3 outdoors.
+  Place road "the sledge road" is room within reach outdoors.
+  Place downs "the downs" is room within reach outdoors.
   Passage track "the track up to the downs" is path between road and downs taking 20 minutes.
   Company party "You" of 1 at road.
   Person wolves "the wolves off the downs" at downs {

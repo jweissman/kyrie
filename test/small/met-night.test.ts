@@ -55,7 +55,7 @@ describe('what led lives meet, read every night', () => {
   // What a life stood beside and did not fight (OR-11105): an animal seen in the open, a beast that warned it off.
   it('reads the kinds that stand where a life stands, a group by its members, people apart', async () => {
     const t = await Tiny.start(`
-      Place stones "the fallen stones" is room at 0, 0 outdoors.
+      Place stones "the fallen stones" is room outdoors.
       Company party "You" of 1 at stones.
       Person beast "a rhinoceros" at stones { Role "a grey beast". Species rhino. Lair stones. }
       Person hinds "two hinds" at stones { Role "two hinds". Species deer. Numbers 2. Lair stones. }

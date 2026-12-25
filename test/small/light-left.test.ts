@@ -6,7 +6,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // search with no word before). Not barred: another light may be lit. Said as the light giving out, never a trap (cold
 // play 3, CL-16: "Search here" in the rats' nest marked danger and trap, and the torch guttered).
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0 underground.
+  Place cellar "the cellar" is room underground.
   Company party "You" of 1 at cellar.
   Initially Assert unlit(cellar).`;
 const search = (t: Tiny) => ScreenModel.build(t.campaign).camp.find(a => a.does === 'search');

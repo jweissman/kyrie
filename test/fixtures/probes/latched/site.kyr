@@ -2,8 +2,8 @@ Module latched "A falcon's stoop, seen from the roof" {
   // The Book of Faces' cisterns 10 (BOF-27): a rule that teaches by being heard on the roof, written once, is used up
   // wherever the company is; one latched on what it teaches, or asking for the company there, waits to be heard.
   Place cisterns "the cisterns" is building.
-  Place roof "the cistern roof" is room within cisterns at 0, 0 outdoors.
-  Place pool "the pool below" is room within cisterns at 0, 1.
+  Place roof "the cistern roof" is room within cisterns outdoors.
+  Place pool "the pool below" is room within cisterns.
   Passage stair "the roof stair" is stair between roof and pool.
   Company party "You" of 1 at pool.
   Entity hawk_known: fact "where the falcon stoops".

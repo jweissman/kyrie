@@ -11,16 +11,16 @@ import { Tiny } from '../support/tiny';
 // town it set out from, the shop never entered (CompanyRecall.shop, OR-881). The rope bought, the foot is the way up
 // again, never spent (AimLeads.spent), and the gold goes in and up.
 const tower = `
-  Place town "Holm" is settlement at 0, 0.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place shop "the chandlery" is room within town at 1, 0 indoors.
+  Place town "Holm" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place shop "the chandlery" is room within town indoors.
   Passage shop_door "the chandlery door" is door between green and shop.
-  Place fell "the fell" is wilderness at 0, 2.
-  Place foot "the foot of the tower" is room within fell at 0, 2 outdoors.
+  Place fell "the fell" is wilderness.
+  Place foot "the foot of the tower" is room within fell outdoors.
   Passage track "the fell track" is path between green and foot taking 30 minutes.
-  Place spire "the tower" is site within fell at 0, 3.
-  Place floor "the floor of the tower" is room within spire at 0, 3 indoors.
-  Place top "the ring-room" is room within spire at 0, 4 indoors.
+  Place spire "the tower" is site within fell.
+  Place floor "the floor of the tower" is room within spire indoors.
+  Place top "the ring-room" is room within spire indoors.
   Passage up "the broken stair to the door" is steps between foot and floor needing climbing or rope.
   Passage spiral "the stair in the wall" is stair between floor and top.
   Person nest "Nest" at shop { Role "a chandler". Peaceable. Pronouns she. Sells rope for 2 coin from 3. }

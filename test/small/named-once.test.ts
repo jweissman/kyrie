@@ -50,8 +50,8 @@ describe('a band a generated place is written with', () => {
 // And played, not staged (CL-37's remainder): the company comes down into the rats' cellar, the glance names them as
 // they are come to, and what they do in the same telling is theirs as They, never their name again.
 const cellar = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place cellar "the cellar under the corn-store" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place cellar "the cellar under the corn-store" is room.
   Passage hatch "the hatch" is path between yard and cellar.
   Company party "You" of 1 at yard.
   Person rats "the rats under the corn-store" at cellar { Role "rats". Species rat. Numbers 3. Level 1.

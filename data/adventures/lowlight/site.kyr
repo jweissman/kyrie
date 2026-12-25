@@ -1,21 +1,21 @@
 Module lowlight "Act Three at Lowlight" {
   Place country "the Pellmouth country" is region within imbar.
-  Place stair "Samphire Stair" is settlement within country at 0, 0.
-  Place flats "the Pellmouth Flats" is wilderness within country at 1, 0.
-  Place playhouse "Lowlight Playhouse" is site within country at 2, 0.
+  Place stair "Samphire Stair" is settlement within country.
+  Place flats "the Pellmouth Flats" is wilderness within country.
+  Place playhouse "Lowlight Playhouse" is site within country.
   Place under "under the stage" is level within playhouse.
-  Place road "the Stair road" is room within stair at 0, 0 outdoors.
-  Place market "the Ebb market" is room within stair at 1, 0 outdoors.
-  Place rope "the end of the rope" is room within stair at 2, 0 outdoors.
-  Place soft "the soft sand" is room within flats at 2, 0 outdoors.
-  Place ribs "the ribbed sand" is room within flats at 0, 0 outdoors.
-  Place tideline "the edge of the sea" is room within flats at 1, 0 outdoors.
-  Place forecourt "the Playhouse forecourt" is room within playhouse at 0, 0 outdoors.
-  Place pit "the pit" is room within playhouse at 1, 0.
-  Place boards "the stage" is room within playhouse at 2, 0.
-  Place green_room "the green room" is room within playhouse at 2, 1.
-  Place prompt_box "the prompter's box" is room within playhouse at 1, 1.
-  Place kitchen "the kitchen under the stage" is room within under at 2, 0.
+  Place road "the Stair road" is room within stair outdoors.
+  Place market "the Ebb market" is room within stair outdoors.
+  Place rope "the end of the rope" is room within stair outdoors.
+  Place soft "the soft sand" is room within flats outdoors.
+  Place ribs "the ribbed sand" is room within flats outdoors.
+  Place tideline "the edge of the sea" is room within flats outdoors.
+  Place forecourt "the Playhouse forecourt" is room within playhouse outdoors.
+  Place pit "the pit" is room within playhouse.
+  Place boards "the stage" is room within playhouse.
+  Place green_room "the green room" is room within playhouse.
+  Place prompt_box "the prompter's box" is room within playhouse.
+  Place kitchen "the kitchen under the stage" is room within under.
   Passage lane "the lantern lane" is path between road and market taking 5 minutes.
   Passage stair_steps "the Stair" is steps between market and rope.
   Passage soft_in "the straight way over the sand" is path between rope and soft taking 25 minutes.

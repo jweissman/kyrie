@@ -7,8 +7,8 @@ import { Tiny } from '../support/tiny';
 // The aim's rules in their one order (AimOrder, DR-429): each is asked by its name, once, and the first with an answer
 // gives it, so that which of two that would both answer wins is read in the list and nowhere else.
 const road = `
-  Place road "the road" is room at 0, 0 outdoors.
-  Place gate "the gate" is room at 0, 1 outdoors.
+  Place road "the road" is room outdoors.
+  Place gate "the gate" is room outdoors.
   Passage track "the track" is path between road and gate.
   Company party "You" of 1 at road.
   Objective on when not been(party, gate) toward gate "Go to {gate}.".

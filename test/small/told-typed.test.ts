@@ -16,7 +16,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // the face it needed (ExchangeLine.roll), what was learned as learned (Exchange.noted, by kind), so that the page reads
 // those fields and never the words. A plea at a gate, failed and then made, and what it teaches.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Person wat "Wat" at yard { Role "the gatekeeper". Ancestry human. Peaceable. Pronouns he. }
   Company party "You" of 1 at yard.
   Relation opened(group).
@@ -41,7 +41,7 @@ class Gate {
 describe('what came of an act, typed', () => {
   it('binds identical warnings to the person whose warning the rule used', async () => {
     const t = await start(`
-      Place gate "the gate" is room at 0, 0.
+      Place gate "the gate" is room.
       Company party "You" of 1 at gate.
       Person nell "Nell" at gate { Role "keeper". Ancestry human. Peaceable.
         Warns "'Hold!' is cut in the stone.", "'Wait!'" said by nell. }
@@ -62,7 +62,7 @@ describe('what came of an act, typed', () => {
   });
   it('carries the speaker of a rule through installation and a change of words', async () => {
     const t = await Tiny.start(`
-      Place gate "the gate" is room at 0, 0.
+      Place gate "the gate" is room.
       Company party "You" of 1 at gate.
       Person nell "Nell" at gate { Role "keeper". Ancestry human. Peaceable. }
       Relation rang(group).
@@ -78,7 +78,7 @@ describe('what came of an act, typed', () => {
   });
   it('keeps each event speaker even when words coincide and the stage direction quotes a sign', async () => {
     const t = await Tiny.start(`
-      Place gate "the gate" is room at 0, 0.
+      Place gate "the gate" is room.
       Company party "You" of 1 at gate.
       Person nell "Nell" at gate { Role "keeper". Ancestry human. Peaceable. }
       Person robin "Robin" at gate { Role "porter". Ancestry human. Peaceable. }

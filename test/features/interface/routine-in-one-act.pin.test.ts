@@ -15,7 +15,7 @@ const ask = async (r: Runner, line: object) => {
   return said;
 };
 const stone = `
-  Place stone "the back-stone" is room at 0, 0.
+  Place stone "the back-stone" is room.
   Company party "You" of 2 at stone.
   Item compass "an antique compass" is antique_compass at stone.
   Item crown "a broken crown" is broken_crown at stone.
@@ -23,7 +23,7 @@ const stone = `
   Observe stone_scene at stone when true "A cold room under the stones.".
   Goal false.`;
 const shop = `
-  Place shop "the shop" is room at 0, 0 indoors.
+  Place shop "the shop" is room indoors.
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
     Sells lantern for 7 coin from 2. Sells torch for 1 coin from 6. Sells crowbar for 3 coin from 1. }
   Company party "You" of 1 at shop.

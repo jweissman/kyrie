@@ -14,7 +14,7 @@ const piece = (kind: 'Topic' | 'Action', id: string) => {
 describe('a frightened prisoner gives the company a question', () => {
   it('opens the existing kindness and coercion choices without giving trivia or loot', async () => {
     const t = await Tiny.start(`
-      Place yard "the cellar" is room at 0, 0 outdoors.
+      Place yard "the cellar" is room outdoors.
       Company party "You" of 1 at yard.
       Person lowes "Kit Lowes" at yard { Role "a captured scout". Peaceable. }
       Relation heldScout(group). Relation lowesAsked(group).

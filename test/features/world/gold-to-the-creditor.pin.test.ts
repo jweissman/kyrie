@@ -11,7 +11,7 @@ import type { Frame } from '../../../src/creation/protocol';
 // page was gold, and Back to the talk bore nothing. Back now bears what is to be said beside the trade, so the gold
 // goes on from the counter to the paying, in every client's question (the terminal's, here, as the page's).
 const store = `
-  Place shop "the store" is room at 0, 0 indoors.
+  Place shop "the store" is room indoors.
   Company party "You" of 1 at shop. Initially Set quantity(party, gold) to 60.
   Person creditor "Cedric" at shop { Profession innkeeper. Peaceable.
     Offers lodging "a bed and supper" for 3 coin. }

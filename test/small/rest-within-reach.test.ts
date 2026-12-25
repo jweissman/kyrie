@@ -9,10 +9,10 @@ import type { Frame } from '../../src/creation/protocol';
 // reached from its first by the rows a player presses (Something else…, a kind's row, More…, Back), never only in a
 // lens. At a yard first come to, where every way leads somewhere not yet seen, and again once one of them is known.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 0, 1 outdoors.
-  Place kitchen "the kitchen" is room at 1, 0.
-  Place byre "the byre" is room at 1, 1.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place kitchen "the kitchen" is room.
+  Place byre "the byre" is room.
   Passage gate "the yard gate" is path between yard and lane.
   Passage door "the back door" is path between yard and kitchen.
   Passage arch "the byre arch" is path between yard and byre.

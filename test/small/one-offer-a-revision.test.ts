@@ -11,7 +11,7 @@ import { Played } from '../support/played';
 // screen's marks had asked the campaign again for each person shown; now the page's whole frame asks it once, and
 // presentation never asks it for itself.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person ama "Ama" at yard { Role "a carter". Peaceable. }
   Person bo "Bo" at yard { Role "a smith". Peaceable. }

@@ -10,8 +10,8 @@ import { KyrLint } from '../../src/cli/kyr-lint';
 // thing it acts on, a rule that asks where someone is of one who is nowhere and never comes, and a module's own name
 // beside a shared one, said with the name it became. Advice (R42's a warning, as it was): none fails a lint.
 const house = (tie: string, move: string) => `
-  Place hall "the hall" is room at 0, 0 indoors.
-  Place landing "the landing" is room at 1, 0 indoors.
+  Place hall "the hall" is room indoors.
+  Place landing "the landing" is room indoors.
   Passage arch "the arch" is path between hall and landing.
   Company party "You" of 1 at landing.
   Person ghost "the ghost" nowhere { Role "a ghost". }

@@ -15,7 +15,7 @@ import { RuntimeCapabilities } from '../src/campaign/runtime-capabilities';
 describe('a shared declaration checked beside a module', () => {
   const module = (more: string) => `Module besideshared "Beside the shared rules" {
   Place field "a field" is wilderness.
-  Place barley "the barley" is room within field at 0, 0.
+  Place barley "the barley" is room within field.
   Company party "You" of 1 at barley.${more}
 }`;
   const start = async (dir: string, text: string) => {
@@ -32,7 +32,7 @@ describe('a shared declaration checked beside a module', () => {
     const dir = mkdtempSync(join(tmpdir(), 'kyrie-beside-'));
     try {
       expect((await start(dir, module(''))).campaign.module.actions.length).toBeGreaterThan(0);
-      const site = module('\n  Place site "the old site" is room within field at 1, 0.');
+      const site = module('\n  Place site "the old site" is room within field.');
       await expect(start(dir, site)).rejects.toThrow(/Parameter shadows entity site/);
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }, 60000);

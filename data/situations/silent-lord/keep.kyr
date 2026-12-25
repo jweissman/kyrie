@@ -36,34 +36,34 @@ Module silent_lord "The silent lord" {
   Initially Set feastDay(house) to 12.
 
   // ---- The keep: three levels, nineteen rooms.
-  Place hold "The keep" is site within land at 2, 1. Initially Assert landform(hold, land_tower).
+  Place hold "The keep" is site within land. Initially Assert landform(hold, land_tower).
   Place ward_l "The outer ward" is level within hold.
   Place keep_l "The keep itself" is level within hold.
   Place below_l "Below the keep" is level within hold.
   // Up the stairs from the hall (MT-11: the stairs had gone nowhere higher): the solar and the guest chamber.
   Place upper_l "The top of the keep" is level within hold.
 
-  Place gatehouse "the gatehouse" is room within ward_l at 1, 2 indoors.
-  Place ward "the ward" is room within ward_l at 1, 1 outdoors.
-  Place kennels "the kennels and mews" is room within ward_l at 0, 0 outdoors.
-  Place walk "the wall-walk" is room within ward_l at 1, 0 outdoors.
-  Place stables "the stables" is room within ward_l at 2, 0 indoors.
-  Place armoury "the armoury" is room within ward_l at 0, 1 indoors.
-  Place granary "the granary" is room within ward_l at 2, 1 indoors.
+  Place gatehouse "the gatehouse" is room within ward_l indoors.
+  Place ward "the ward" is room within ward_l outdoors.
+  Place kennels "the kennels and mews" is room within ward_l outdoors.
+  Place walk "the wall-walk" is room within ward_l outdoors.
+  Place stables "the stables" is room within ward_l indoors.
+  Place armoury "the armoury" is room within ward_l indoors.
+  Place granary "the granary" is room within ward_l indoors.
 
-  Place hall "the great hall" is room within keep_l at 1, 1 indoors.
-  Place kitchen "the kitchen" is room within keep_l at 0, 1 indoors.
-  Place chapel "the chapel" is room within keep_l at 2, 1 indoors.
-  Place chancery "the chancery" is room within keep_l at 2, 0 indoors.
-  Place solar "the lord's solar" is room within upper_l at 1, 0 indoors.
-  Place guest "the guest chamber" is room within upper_l at 0, 0 indoors.
+  Place hall "the great hall" is room within keep_l indoors.
+  Place kitchen "the kitchen" is room within keep_l indoors.
+  Place chapel "the chapel" is room within keep_l indoors.
+  Place chancery "the chancery" is room within keep_l indoors.
+  Place solar "the lord's solar" is room within upper_l indoors.
+  Place guest "the guest chamber" is room within upper_l indoors.
 
-  Place undercroft "the undercroft" is room within below_l at 1, 1 underground.
-  Place strongroom "the strong-room" is room within below_l at 0, 1 underground.
-  Place crypt "the crypt" is room within below_l at 2, 1 underground.
-  Place oubliette "the oubliette" is room within below_l at 1, 0 underground.
-  Place vault "the old vault" is room within below_l at 2, 0 underground.
-  Place drain "the drain" is room within below_l at 3, 0 underground.
+  Place undercroft "the undercroft" is room within below_l underground.
+  Place strongroom "the strong-room" is room within below_l underground.
+  Place crypt "the crypt" is room within below_l underground.
+  Place oubliette "the oubliette" is room within below_l underground.
+  Place vault "the old vault" is room within below_l underground.
+  Place drain "the drain" is room within below_l underground.
   Initially Assert unlit(undercroft). Initially Assert unlit(strongroom). Initially Assert unlit(crypt).
   Initially Assert unlit(oubliette). Initially Assert unlit(vault). Initially Assert unlit(drain).
 

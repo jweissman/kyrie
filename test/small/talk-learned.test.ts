@@ -8,7 +8,7 @@ import type { Choice } from '../../src/presentation/choice-list';
 // exchange's noted, by kind), not by the words its note begins with ("Noted: ", "Borne out: "): AR-05, text
 // inference in the page. A miller who says why the wheel stopped.
 const mill = `
-  Place mill "the mill" is room at 0, 0.
+  Place mill "the mill" is room.
   Company party "You" of 1 at mill.
   Person tam "Tam" at mill { Role "a miller". Ancestry human. Peaceable. Pronouns he. }
   Entity stopped: fact "The wheel was stopped on purpose, with a wedge.".

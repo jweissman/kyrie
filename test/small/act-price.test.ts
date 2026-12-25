@@ -8,7 +8,7 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 // (scripts/kyr-price.ts) says so where an act wrote both, each file proved to make what it made; the hand-written
 // price guards counted, and the count may only fall.
 const module = (act: string) => `Module t "T" {
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Entity tess: person "Tess".
 ${act}
   Goal false.

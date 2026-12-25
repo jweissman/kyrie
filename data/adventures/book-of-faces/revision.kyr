@@ -11,8 +11,8 @@ Module ombra "The Book of Faces" {
   // city; three small pieces of the Row's own history; links outward by item and by world event.
   // ── Places ────────────────────────────────────────────────────────────────────────────────────────────────────────
   Place rv_cellars "the Collegium's cellars" is level within collegium.
-  Place rv_landing "the foot of the assay stair" is room within rv_cellars at 0, 0 underground.
-  Place rv_assay "the assay cellar" is room within rv_cellars at 1, 0 underground.
+  Place rv_landing "the foot of the assay stair" is room within rv_cellars underground.
+  Place rv_assay "the assay cellar" is room within rv_cellars underground.
   Passage rv_stair_way "the assay stair behind the Frame" is steps between collegium_study and rv_landing taking 3 minutes.
   Passage rv_pound_door "the Pound's door" is door between rv_landing and rv_assay.
   Observe rv_hooks_scene at collegium_hall when true "By the door, over the pegs of wooden hands, a rail of twelve brass hooks, each with a brass tag. Eleven tags are engraved with a name and a number, and the hooks under them are polished by thumbs; the twelfth hook is bare, has no tag, and is the only thing in the hall that somebody has oiled. The hall smells of iron-gall ink, wet wool and the tallow of a hundred slates being wiped. Every student, going out, presses a wet thumb to the slate by the door. A Moth of about nine, asked, says it is so the slate will know you again. It is wiped every hour.".

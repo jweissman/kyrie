@@ -4,34 +4,34 @@ Module corrow "Let One Remember" {
   Place glass_level "the Glass Floor" is level within well.
   Place underfloor "the Underfloor" is level within well.
   Place low_road "the low road" is level within well.
-  Place fourth_gate "the Fourth Gate" is room within registry_level at 0, 0 underground.
-  Place counting_house "the counting-houses" is room within registry_level at 1, 0 underground.
-  Place evidence_gallery "the evidence gallery" is room within registry_level at 1, 1 underground.
-  Place contract_archive "the contract archive" is room within registry_level at 2, 0 underground.
-  Place lowest_gallery "the lowest gallery" is room within registry_level at 0, 1 underground.
-  Place forge_gallery "the third Forge gallery" is room within ring_level at 0, 0 underground.
-  Place gaol_ring "the Gaol ring" is room within ring_level at 1, 0 underground.
-  Place inner_cell "an inner cell of the Gaol" is room within ring_level at 2, 0 underground.
-  Place ring_spill "the collapsed east side" is room within ring_level at 1, 1 underground.
-  Place floor_edge "the edge of the Glass Floor" is room within glass_level at 0, 0 outdoors.
-  Place diggings "the Diggings" is room within glass_level at 1, 0 outdoors.
-  Place trough "the trough" is room within glass_level at 2, 0 outdoors.
-  Place chimed_springs "the Chimed's springs" is room within glass_level at 2, 1 underground.
-  Place breach_foot "under the Breach" is room within underfloor at 0, 0 underground.
-  Place lamplighter "Lamplighter's Camp" is room within underfloor at 1, 0 underground.
-  Place silver_sump "the neck of the sump" is room within underfloor at 0, 1 underground.
-  Place underfloor_river "the Underfloor river" is room within underfloor at 1, 1 underground.
-  Place road_head "the head of the low road" is room within low_road at 0, 0 underground.
-  Place first_mark "the first way-mark" is room within low_road at 1, 0 underground.
-  Place second_mark "the second way-mark" is room within low_road at 2, 0 underground seen as "the left-hand passage" until second_mark_found.
-  Place fork "the Fork" is room within low_road at 3, 0 underground seen as "the right-hand passage" until fork_found.
-  Place third_mark "the third way-mark" is room within low_road at 3, 1 underground.
-  Place seam "the Seam" is room within low_road at 4, 1 underground seen as "the left-hand passage" until seam_found.
-  Place sump_one "a sump with no air" is room within low_road at 1, 1 underground seen as "the right-hand passage" until sump_one_found.
-  Place sump_two "a sump with no air" is room within low_road at 2, 1 underground seen as "the left-hand passage" until sump_two_found.
-  Place sump_three "a sump with no air" is room within low_road at 3, 2 underground seen as "the right-hand passage" until sump_three_found.
-  Place root "the Root" is room within low_road at 4, 0 underground.
-  Place bright_galleries "the bright galleries" is room within low_road at 5, 0 underground.
+  Place fourth_gate "the Fourth Gate" is room within registry_level underground.
+  Place counting_house "the counting-houses" is room within registry_level underground.
+  Place evidence_gallery "the evidence gallery" is room within registry_level underground.
+  Place contract_archive "the contract archive" is room within registry_level underground.
+  Place lowest_gallery "the lowest gallery" is room within registry_level underground.
+  Place forge_gallery "the third Forge gallery" is room within ring_level underground.
+  Place gaol_ring "the Gaol ring" is room within ring_level underground.
+  Place inner_cell "an inner cell of the Gaol" is room within ring_level underground.
+  Place ring_spill "the collapsed east side" is room within ring_level underground.
+  Place floor_edge "the edge of the Glass Floor" is room within glass_level outdoors.
+  Place diggings "the Diggings" is room within glass_level outdoors.
+  Place trough "the trough" is room within glass_level outdoors.
+  Place chimed_springs "the Chimed's springs" is room within glass_level underground.
+  Place breach_foot "under the Breach" is room within underfloor underground.
+  Place lamplighter "Lamplighter's Camp" is room within underfloor underground.
+  Place silver_sump "the neck of the sump" is room within underfloor underground.
+  Place underfloor_river "the Underfloor river" is room within underfloor underground.
+  Place road_head "the head of the low road" is room within low_road underground.
+  Place first_mark "the first way-mark" is room within low_road underground.
+  Place second_mark "the second way-mark" is room within low_road underground seen as "the left-hand passage" until second_mark_found.
+  Place fork "the Fork" is room within low_road underground seen as "the right-hand passage" until fork_found.
+  Place third_mark "the third way-mark" is room within low_road underground.
+  Place seam "the Seam" is room within low_road underground seen as "the left-hand passage" until seam_found.
+  Place sump_one "a sump with no air" is room within low_road underground seen as "the right-hand passage" until sump_one_found.
+  Place sump_two "a sump with no air" is room within low_road underground seen as "the left-hand passage" until sump_two_found.
+  Place sump_three "a sump with no air" is room within low_road underground seen as "the right-hand passage" until sump_three_found.
+  Place root "the Root" is room within low_road underground.
+  Place bright_galleries "the bright galleries" is room within low_road underground.
   Initially Assert unlit(lowest_gallery). Initially Assert unlit(forge_gallery). Initially Assert unlit(gaol_ring).
   Initially Assert unlit(inner_cell). Initially Assert unlit(ring_spill). Initially Assert unlit(breach_foot).
   Initially Assert unlit(lamplighter). Initially Assert unlit(silver_sump). Initially Assert unlit(underfloor_river).

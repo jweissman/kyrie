@@ -5,10 +5,10 @@ Module circus "Wapshott's Peregrine Circus" {
   // paid enough not to say so; a naturalist with a contract; a showman who cannot be seen to be afraid. The days are
   // told in three scenes: the clauses read aloud, the storm, the calm.
   Place sundial "The brig Sundial" is region.
-  Place ship "the brig Sundial" is wilderness within sundial at 0, 0.
-  Place deck "the Sundial's deck" is room within ship at 0, 0 outdoors.
-  Place hold "the Sundial's hold" is room within ship at 1, 0.
-  Place great_cabin "the great cabin" is room within ship at 2, 0.
+  Place ship "the brig Sundial" is wilderness within sundial.
+  Place deck "the Sundial's deck" is room within ship outdoors.
+  Place hold "the Sundial's hold" is room within ship.
+  Place great_cabin "the great cabin" is room within ship.
   Relation berthA(concern). Relation berthS(concern). Relation atSea(concern). Relation outward(concern). Relation homeward(concern).
   Relation stormOn(concern). Relation stormDone(concern). Relation calmDone(concern). Relation lashed(group). Relation clausesRead(concern).
   Relation colonelCovered(concern). Relation colonelNamedFear(concern). Relation vanceKnown(concern). Relation billieSat(concern).

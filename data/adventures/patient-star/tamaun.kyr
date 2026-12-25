@@ -4,20 +4,20 @@ Module season "Hold One Season" {
   Place gallery "the West Gallery" is level within tamaun.
   Place shallows "the Shallows" is level within tamaun.
   Place granaries "the Granaries" is level within tamaun.
-  Place well_foot "the foot of the North Well" is room within gallery at 0, 0 underground.
-  Place before_neck "the West Gallery, at the Neck" is room within gallery at 1, 0 underground.
-  Place west_gate "the West Gate" is room within shallows at 0, 1 underground.
-  Place road_north "the Mirror Road, north stretch" is room within shallows at 1, 0 underground.
-  Place lamp_chamber "the third lamp-chamber" is room within shallows at 2, 0 underground.
-  Place road_south "the Mirror Road, south stretch" is room within shallows at 1, 2 underground.
-  Place bunks "the Bunks" is room within shallows at 0, 2 underground.
-  Place plate_hall "the Plate Hall" is room within shallows at 2, 2 underground.
-  Place ring "the Granary Ring" is room within granaries at 1, 1 underground.
-  Place vault "the ninth vault" is room within granaries at 1, 0 underground.
-  Place fox_vault "the fourth vault" is room within granaries at 2, 1 underground.
-  Place waking_ward "the Waking Ward" is room within granaries at 0, 1 underground.
-  Place flood_line "the Flood Line" is room within granaries at 1, 2 underground.
-  Place sluice_head "the Sluice" is room within granaries at 2, 2 underground.
+  Place well_foot "the foot of the North Well" is room within gallery underground.
+  Place before_neck "the West Gallery, at the Neck" is room within gallery underground.
+  Place west_gate "the West Gate" is room within shallows underground.
+  Place road_north "the Mirror Road, north stretch" is room within shallows underground.
+  Place lamp_chamber "the third lamp-chamber" is room within shallows underground.
+  Place road_south "the Mirror Road, south stretch" is room within shallows underground.
+  Place bunks "the Bunks" is room within shallows underground.
+  Place plate_hall "the Plate Hall" is room within shallows underground.
+  Place ring "the Granary Ring" is room within granaries underground.
+  Place vault "the ninth vault" is room within granaries underground.
+  Place fox_vault "the fourth vault" is room within granaries underground.
+  Place waking_ward "the Waking Ward" is room within granaries underground.
+  Place flood_line "the Flood Line" is room within granaries underground.
+  Place sluice_head "the Sluice" is room within granaries underground.
   Passage well_stair "the North Well stair" is stair between well_head and well_foot.
   Passage west_gallery "the West Gallery" is tunnel between well_foot and before_neck taking 3 hours.
   Passage neck "the Neck" is crawl between before_neck and west_gate taking 20 minutes.

@@ -23,9 +23,9 @@ const aims = {
   guardWritten: 'state(rail, hanging) and not lit(leads)', guardNamed: 'hanging() and not lit(leads)',
 };
 const gatehouse = `
-  Place gate "the gate" is settlement at 0, 0.
-  Place road "the gate road" is room within gate at 0, 0 outdoors.
-  Place leads "the leads" is room within gate at 0, 1 outdoors.
+  Place gate "the gate" is settlement.
+  Place road "the gate road" is room within gate outdoors.
+  Place leads "the leads" is room within gate outdoors.
   Passage stair "the gate stair" is path between road and leads.
   Company party "You" of 1 at leads.
   Person ned "Ned" at leads { Role "a ferryman". Peaceable. }

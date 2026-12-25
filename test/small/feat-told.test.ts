@@ -8,8 +8,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // "hung open on its hasp", the capability acknowledged and the act skipped. Now a sentence of how it went, from the
 // voice tables (data/voice/feat.json), before what it came to; picking with care, forcing loud.
 const store = `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place store "the corn-store" is room at 1, 0 indoors.
+  Place lane "the lane" is room outdoors.
+  Place store "the corn-store" is room indoors.
   Passage door "the corn-store door" is door between lane and store.
   Thing lock "the padlock" on door {
     State locked blocking "".
@@ -69,7 +69,7 @@ describe('a calling\'s own act', () => {
 // freed "You set your shoulder to it" while Tam carried Aled's iron bar, a crowbar, that a notebook said would free it.
 describe('a change made with a tool carried', () => {
   const wheel = `
-    Place head "the shaft head" is room at 0, 0.
+    Place head "the shaft head" is room.
     Thing wheel "the winding wheel" at head {
       State seized "The wheel is seized.".
       State turning "The wheel turns.".

@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['probing', 'belongings', 'making'], ...options });
 
 const yard = (body: string, size = 1) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of ${size} at yard.
   ${body}
   Goal false.`;

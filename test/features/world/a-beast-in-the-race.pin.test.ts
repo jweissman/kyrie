@@ -10,8 +10,8 @@ import { GoldBreach } from '../../support/gold-breach';
 // him; given up to him; and left, taken by him or starved. At every move the gold keeps its contract (GoldBreach).
 describe('a beast in the race, staged', () => {
   const town = (given = '') => `Module t "A mill town" {
-  Place mill_town "Pendle" is settlement at 0, 0.
-  Place square "the green" is room within mill_town at 1, 1 outdoors.
+  Place mill_town "Pendle" is settlement.
+  Place square "the green" is room within mill_town outdoors.
   Company party "You" of 1 at square.
   Person tam "Tam" at square { Role "the keeper of the house on the green". Peaceable. Pronouns he. }
   Initially Set quantity(party, gold) to 10.

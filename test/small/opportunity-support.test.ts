@@ -12,8 +12,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // worth a look at Porthalen's landing at the first frame, its pushing and listening plain); and a thing read and a
 // slate wiped, the lane's (see blue-truthful). The probe's walks (a1 and kite, 25 turns): 49 of 130 led openers.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place store "the store" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place store "the store" is room.
   Passage door "the store door" is door between yard and store.
   Thing lock "a padlock" on door { State locked blocking "A padlock holds the store door shut.". }
   Thing cart "a cart in the ditch" at yard {
@@ -24,7 +24,7 @@ const yard = `
   Company party "You" of 1 at yard.
   Goal false.`;
 const lane = `
-  Place lane "the lane" is room at 0, 0 outdoors.
+  Place lane "the lane" is room outdoors.
   Thing tablet "a wax tablet in a wooden case" at lane {
     State shut "A wax tablet in a wooden case lies on the step, its wax scratched in rows.".
     State read "Rows of notches: so many oaks, felled by night.".

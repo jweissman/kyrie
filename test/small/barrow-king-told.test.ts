@@ -8,8 +8,8 @@ import { Played } from '../support/played';
 // escapable (decision 4): he warns from his seat and waits out the watch, the attack is marked before it is chosen,
 // and the steps back down are offered. His high chamber in miniature.
 const howe = `
-  Place flutes "the fluted hall" is room at 0, 0 underground.
-  Place throne "the high chamber" is room at 1, 0 underground.
+  Place flutes "the fluted hall" is room underground.
+  Place throne "the high chamber" is room underground.
   Passage high "the steps up" is steps between flutes and throne.
   Company party "You" of 1 at flutes.
   Person king "the barrow-king" at throne {

@@ -10,9 +10,9 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // ambience, as Wrackham's day-3 stage: not told on day 1, told when the company comes back to the green on day 3, and
 // not told again on the next return, as seen; a sign beside it is told each time, as before.
 const town = `
-  Place town "the town" is settlement at 0, 0.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place lane "the lane" is room within town at 1, 0 outdoors.
+  Place town "the town" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place lane "the lane" is room within town outdoors.
   Passage lane_end "the lane's end" is path between green and lane taking 5 minutes.
   Company party "You" of 1 at green.
   Observe green_scene at green as fixture when true "A green with a well, and lanes going off it. Geese graze the far side of it. A cart stands by the smithy with its shafts up. Smoke goes straight up from every chimney.".

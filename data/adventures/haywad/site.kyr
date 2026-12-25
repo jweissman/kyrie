@@ -1,20 +1,20 @@
 Module haywad "A Whale on Skelder Moor" {
   Place country "Skelder Moor" is region within imbar.
-  Place stranding "Stranding" is settlement within country at 0, 0.
-  Place dowager "the Dowager" is site within country at 1, 0.
+  Place stranding "Stranding" is settlement within country.
+  Place dowager "the Dowager" is site within country.
   Place blowhole "the Blowhole" is building within stranding.
   Place works "the Trying-Works" is building within stranding.
   Place chapel "Jonah's Rest" is building within stranding.
-  Place road "the end of the Skelder road" is room within stranding at 0, 0 outdoors.
-  Place row "Ribside Row" is room within stranding at 1, 0 outdoors.
-  Place back "the Dowager's back" is room within stranding at 2, 0 outdoors.
-  Place walk "Moult's rope-walk" is room within stranding at 3, 0 outdoors.
-  Place taproom "the Blowhole's taproom" is room within blowhole at 1, 1.
-  Place vats "the vat-room of the Trying-Works" is room within works at 0, 1.
-  Place nave "the nave of Jonah's Rest" is room within chapel at 2, 1.
-  Place throat "the Sieve" is room within dowager at 0, 0.
-  Place airs "the Airs" is room within dowager at 1, 0.
-  Place wound "the Hurt" is room within dowager at 2, 0.
+  Place road "the end of the Skelder road" is room within stranding outdoors.
+  Place row "Ribside Row" is room within stranding outdoors.
+  Place back "the Dowager's back" is room within stranding outdoors.
+  Place walk "Moult's rope-walk" is room within stranding outdoors.
+  Place taproom "the Blowhole's taproom" is room within blowhole.
+  Place vats "the vat-room of the Trying-Works" is room within works.
+  Place nave "the nave of Jonah's Rest" is room within chapel.
+  Place throat "the Sieve" is room within dowager.
+  Place airs "the Airs" is room within dowager.
+  Place wound "the Hurt" is room within dowager.
   Passage road_in "the Skelder road" is path between road and row taking 10 minutes.
   Passage flank_ladder "the rope ladder up the flank" is ladder between row and back.
   Passage tail_path "the tail path" is path between row and walk taking 10 minutes.

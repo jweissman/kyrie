@@ -1,8 +1,8 @@
 Module admitted "A gate a rule opens" {
   Place court "the outer court" is settlement.
-  Place lane "the lane" is room within court at 0, 0.
-  Place porch "the porch" is room within court at 1, 0.
-  Place hall "the hall" is room within court at 2, 0.
+  Place lane "the lane" is room within court.
+  Place porch "the porch" is room within court.
+  Place hall "the hall" is room within court.
   Company party "You" of 1 at lane.
   Passage walk "the walk" is path between lane and porch.
   // The gate's opening is declared before the rule that admits the company (Low Water's 1, What Tessary Owes' W10).

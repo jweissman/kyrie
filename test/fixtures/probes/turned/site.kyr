@@ -2,7 +2,7 @@ Module turned "Skell's sons, at their dice" {
   // Quittance's bg 9 (QTC-A09): a crew that lets the company be turns on it when a stealthy act fails, in its own
   // words, and the act's Otherwise is told as well.
   Place wharf "the wharf" is settlement.
-  Place shed "the net shed" is room within wharf at 0, 0.
+  Place shed "the net shed" is room within wharf.
   Company party "You" of 1 at shed.
   Person sons "Skell's sons" at shed { Role "three brothers at dice". Ancestry human. Numbers 3. Temperament territorial.
     Warns "Skell's sons are on their feet, and the dice are in a pocket.".

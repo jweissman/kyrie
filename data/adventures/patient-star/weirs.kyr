@@ -1,20 +1,20 @@
 Module season "The Patient Star" {
   // The Weirs on the Cranewater, the Old Landing that comes out of the lake in winter, and the name-tomb cliff.
-  Place weirs "the Weirs" is settlement within ghessil at 6, 0.
-  Place landing "the Old Landing" is site within ghessil at 7, 0.
-  Place cliff "the name-tomb cliff" is site within ghessil at 2, 3.
-  Place weirs_shore "the Weirs" is room within weirs at 0, 0 outdoors.
-  Place counter_platform "the Counter's platform" is room within weirs at 1, 0 outdoors.
-  Place lio_house "Lio's family's house" is room within weirs at 0, 1.
-  Place mudflat "the east shore mudflat" is room within landing at 0, 0 outdoors.
-  Place landing_steps "the drowned steps" is room within landing at 1, 0 outdoors.
-  Place landing_hall "the roofless hall" is room within landing at 2, 0 outdoors.
-  Place landing_side "the sealed side room" is room within landing at 2, 1.
-  Place cliff_foot "the foot of the west cliff" is room within cliff at 0, 0 outdoors.
-  Place lower_niches "the lower name-tombs" is room within cliff at 0, 1 outdoors.
-  Place upper_cliff "the glassing cliff" is room within cliff at 0, 2 outdoors.
-  Place niche_211 "niche 211" is room within cliff at 1, 2.
-  Place dane_tomb "an empty name-tomb" is room within cliff at 1, 1.
+  Place weirs "the Weirs" is settlement within ghessil.
+  Place landing "the Old Landing" is site within ghessil.
+  Place cliff "the name-tomb cliff" is site within ghessil.
+  Place weirs_shore "the Weirs" is room within weirs outdoors.
+  Place counter_platform "the Counter's platform" is room within weirs outdoors.
+  Place lio_house "Lio's family's house" is room within weirs.
+  Place mudflat "the east shore mudflat" is room within landing outdoors.
+  Place landing_steps "the drowned steps" is room within landing outdoors.
+  Place landing_hall "the roofless hall" is room within landing outdoors.
+  Place landing_side "the sealed side room" is room within landing.
+  Place cliff_foot "the foot of the west cliff" is room within cliff outdoors.
+  Place lower_niches "the lower name-tombs" is room within cliff outdoors.
+  Place upper_cliff "the glassing cliff" is room within cliff outdoors.
+  Place niche_211 "niche 211" is room within cliff.
+  Place dane_tomb "an empty name-tomb" is room within cliff.
   // Two days through the fog belt from New Orrel; rime from Frost to Thaw.
   Passage fog_road "the fog road" is road between no_gate and weirs_shore taking 2 days.
   Passage platform_ladder "the Counter's ladder" is path between weirs_shore and counter_platform.

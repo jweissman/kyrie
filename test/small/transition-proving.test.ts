@@ -57,7 +57,7 @@ describe('a World act as a transition', () => {
 // The counterweight (the owner's sev-0 of 30 November, test/small/means-apart): the kernel's change of a thing
 // (data/rules/passages.kyr's change_thing) given this change, done by brawn or by a crowbar as one transition.
 const stair = `
-  Place top "the stair-head" is room at 0, 0 indoors.
+  Place top "the stair-head" is room indoors.
   Thing gear "the portal stone's counterweight" at top {
     State seized "The counterweight hangs jammed in its slot.".
     State turning "The counterweight runs free in its slot.".

@@ -19,7 +19,7 @@ import type { MemberRow } from '../../../src/presentation/screen-types';
 // charge prepared, says what); a cantrip is `cantrip`, a
 // first-level spell `spell` with level 1; a spell of a level the member has no slot for is in the not-yet group; the
 // difficulty shown is the one a cast rolls against; the slots are circles in ink, and each skill says its check.
-const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.';
+const yard = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.';
 const life = (classId: string, raceId: string, level = 1) => Tiny.start(yard, { horizon: [], party: [{ name: 'Averil',
   raceId, classId, level, backgroundId: 'sage' }] });
 // The fight's hand for the member's first turn against one foe at the yard: every act it offers (Battle.usable).

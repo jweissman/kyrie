@@ -7,7 +7,7 @@ import type { CreatureStore } from '../../src/creature-store';
 // company could still tend (Aled Hale hanged from his wheel while he lay in the company, "Tend Aled Hale" the gold).
 // The world holds dead for the killed alone: one of the company is dead when the care rules slay them.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person hob "Hob" at yard { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
   Initially Assert willing(hob, party). Initially Set hire(hob) to 0.

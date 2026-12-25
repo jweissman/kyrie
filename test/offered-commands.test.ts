@@ -11,7 +11,7 @@ describe('an action the rules offer', () => {
   it('can be done by its id, though the page folds it into another alike', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'cand/site.kyr': `Module cand "Candles" { Place field "Field" is wilderness.
-        Place room "Room" is room within field at 0, 0. Company party "You" of 1 at room.
+        Place room "Room" is room within field. Company party "You" of 1 at room.
         Item candle_a "a candle" is candle at room. Item candle_b "a candle" is candle at room. }`,
       'cand/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],
         exports: { party: 'party' } }),

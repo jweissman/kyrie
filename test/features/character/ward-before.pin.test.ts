@@ -8,8 +8,8 @@ import { Tiny } from '../../support/tiny';
 // can raise a lasting ward on the one who plays who bears none, the page leads it first; raised, the way on is led.
 // Any calling's ward (FieldUse.safe, and harder to hit), never a mystic's alone; a calling with none is led on as ever.
 const world = `
-  Place top "the back-stone" is room at 0, 0 underground 1 down.
-  Place foot "the foot of the stair" is room at 1, 0 underground 2 down.
+  Place top "the back-stone" is room underground 1 down.
+  Place foot "the foot of the stair" is room underground 2 down.
   Passage stair "the stair" is stair between top and foot.
   Company party "You" of 1 at top.
   Goal false.`;

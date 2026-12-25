@@ -9,12 +9,12 @@ Module growing_room "A room that grows" {
   Entity buyer: group "the buyer".
 
   // ── The room, and the rooms it grows (the tables name them, and what each holds, by the country) ───────────────
-  Place field "the flattened barley" is room within wood at 2, 2 outdoors.
-  Place glass "the glass room" is building within wood at 2, 3.
-  Place glass_room "the glass room" is room within glass at 0, 0 indoors.
-  Place first "the hall of coats" is room within glass at 1, 0 indoors.
-  Place second "the cup shelf" is room within glass at 1, 1 indoors.
-  Place third "the root cellar" is room within glass at 0, 1 indoors.
+  Place field "the flattened barley" is room within wood outdoors.
+  Place glass "the glass room" is building within wood.
+  Place glass_room "the glass room" is room within glass indoors.
+  Place first "the hall of coats" is room within glass indoors.
+  Place second "the cup shelf" is room within glass indoors.
+  Place third "the root cellar" is room within glass indoors.
   Passage field_path "the line across the field" is path between edge and field taking 10 minutes hidden until glass_seen.
   Passage small_door "the small door" is door between field and glass_room.
   Passage first_door "the new door at the back" is door between glass_room and first hidden until grew_first.

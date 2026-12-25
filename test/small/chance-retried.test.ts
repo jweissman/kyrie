@@ -6,7 +6,7 @@ import { Tiny } from '../support/tiny';
 // even chance", had failed three times running on the reference journey and come up on the fourth, which is luck,
 // not a key that never moves (a key without the attempt in it would have failed every time, and the row's odds would
 // have lied). Twenty tries of one even-chance act come out both ways, and the same seed plays them the same again.
-const kyr = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+const kyr = `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
   Measure heaved(group).
   Action heave(actor: group, site: place) "Heave at the stone" {
     Requires able(actor) and at(actor, site).

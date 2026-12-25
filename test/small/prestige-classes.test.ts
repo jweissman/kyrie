@@ -10,7 +10,7 @@ import { Canon } from '../../src/canon/canon';
 // trait of the catalog's prestige category, which a foe carries in its kit (`Trait bandit.`) and a life may earn. A
 // bandit feints and is quicker to the fight; a beaststalker holds a beast and takes the high ground; a scavenger runs
 // rather than die for salvage; the scavengermaster, a paragon, commands its band and no lock keeps it out.
-const room = 'Place p "the toll" is room at 0, 0.\nCompany party "You" of 1 at p.\nGoal false.';
+const room = 'Place p "the toll" is room.\nCompany party "You" of 1 at p.\nGoal false.';
 const fighter = async (calling: string, traits: string[], level = 6) => {
   const party = [{ name: 'Mawr', raceId: 'human', classId: calling, level, traits }];
   const t = await Tiny.start(room, { horizon: [], party: party as never });

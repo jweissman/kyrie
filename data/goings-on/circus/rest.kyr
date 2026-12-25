@@ -9,18 +9,18 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "'The King's Rest,' says {keeper_b}. 'Where the old kings stopped, when they went round. Three hundred years since anybody stopped there but rooks.' {keeper_b} wipes a cup. 'Old Jabez Orme keeps it. Keeps it from what, nobody knows. He sweeps it. His father swept it, and his father's father, back to the last king. Comes down for bread on Saturdays and won't take it for nothing, pays in rooks' eggs.' A pause. 'Go up if you like. He'll be glad. He's always glad, which is the sad part.'".
     On discuss { Assert knows(actor, rest_heard). }
   }
-  Place rest_gate "the gatehouse of the King's Rest" is room within town_b at 7, 0.
-  Place gate_tower "the top of the gatehouse tower" is room within town_b at 7, 1.
-  Place beast_yard "the Beast Yard" is room within town_b at 8, 0.
-  Place warm_house "the Warm-House" is room within town_b at 9, 0 indoors.
-  Place revels_hall "the Revels Hall" is room within town_b at 8, 2.
-  Place keeper_lodge "the Keeper's Lodge" is room within town_b at 7, 2 indoors.
-  Place rest_chapel "the chapel of the Rest" is room within town_b at 9, 2 indoors.
-  Place tober_r "the Long Court of the King's Rest" is room within town_b at 8, 1.
-  Place ring_r "the big top" is room within town_b at 9, 1 indoors.
-  Place yard_r "the backyard of the circus" is room within town_b at 10, 1.
-  Place wagons_r "the ring of living-wagons" is room within town_b at 10, 0.
-  Place beasts_r "the menagerie tent" is room within town_b at 10, 2 indoors.
+  Place rest_gate "the gatehouse of the King's Rest" is room within town_b.
+  Place gate_tower "the top of the gatehouse tower" is room within town_b.
+  Place beast_yard "the Beast Yard" is room within town_b.
+  Place warm_house "the Warm-House" is room within town_b indoors.
+  Place revels_hall "the Revels Hall" is room within town_b.
+  Place keeper_lodge "the Keeper's Lodge" is room within town_b indoors.
+  Place rest_chapel "the chapel of the Rest" is room within town_b indoors.
+  Place tober_r "the Long Court of the King's Rest" is room within town_b.
+  Place ring_r "the big top" is room within town_b indoors.
+  Place yard_r "the backyard of the circus" is room within town_b.
+  Place wagons_r "the ring of living-wagons" is room within town_b.
+  Place beasts_r "the menagerie tent" is room within town_b indoors.
   Passage hill_road "the hill road to the King's Rest" is road between edge_b and rest_gate taking 40 minutes hidden until rest_heard.
   Passage tower_stair "the broken gatehouse stair" is path between rest_gate and gate_tower taking 5 minutes needing climbing or rope.
   Passage gate_arch "the arch of the gatehouse" is arch between rest_gate and tober_r.

@@ -7,7 +7,7 @@ import { Journey } from '../src/session/journey';
 // The Imbar author's friction 8 (M19-96): `Time <measure>.` waited as many watches as the measure held, but `Time
 // ferry(party) + 2.` did not parse. A command's Time is any value, worked out as it is begun; the other forms stand.
 const site = `Module tv "Waiting" { Place hill "the Hill" is settlement.
-  Place quay "the quay" is room within hill at 0, 0 outdoors. Company party "You" of 1 at quay.
+  Place quay "the quay" is room within hill outdoors. Company party "You" of 1 at quay.
   Measure ferry(group). Relation waited(group).
   Initially Set ferry(party) to 3.
   Action wait_ferry(actor: group, site: place) "Wait for the ferry" {

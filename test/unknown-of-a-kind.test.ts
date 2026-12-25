@@ -9,7 +9,7 @@ describe('an unknown one of a kind', () => {
   it('is refused with the kind\'s members named', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'mn/site.kyr': `Module mn "Manners" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Person nan "Nan" at yard { Peaceable. Manner gentle. } }`,
       'mn/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],
         exports: { party: 'party' } }),

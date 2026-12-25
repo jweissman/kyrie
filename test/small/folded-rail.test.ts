@@ -16,7 +16,7 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // diamond (the owner's playtest, 13 December, OR-8423: unfolded whenever lit, it had never absorbed them). The diamond
 // drawn only with a lens that adds a row to the menu (the owner's play of 28 November, OR-2108: Rail.drawn).
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.`;
 const wenna = (more: { level?: number; perk?: string } = {}) => ({ name: 'Wenna', raceId: 'human', classId: 'warrior',
   level: 1, backgroundId: 'soldier', ...more });

@@ -1,6 +1,6 @@
 Module lapses "A court whose first matter lapses" {
   Place town "Skeel" is settlement.
-  Place loft "the court loft" is room within town at 0, 0.
+  Place loft "the court loft" is room within town.
   Company party "You" of 1 at loft.
   Relation decided(matter).
   Occasion court "the Court" at loft when watch(clock) >= 1 {

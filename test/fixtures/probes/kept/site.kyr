@@ -1,5 +1,5 @@
 Module kept "A heart lifted from its socket, and one a thief takes" {
-  Place hall "the hall" is room at 0, 0 indoors.
+  Place hall "the hall" is room indoors.
   Company party "You" of 1 at hall.
   Person thief "a thief" at hall { Role "a thief". Ancestry human. }
   Kind heart_kind "a stone heart" is treasure worth 1 weighing 1 described "A heart of grey stone.".

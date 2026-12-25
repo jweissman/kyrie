@@ -1,7 +1,7 @@
 Module dorothea "The Dorothea" {
-  Place holm "Wrack Holm" is wilderness within portness at 3, 0.
-  Place holm_beach "the Holm's beach" is room within holm at 0, 0.
-  Place holm_stump "the lamp-stump" is room within holm at 1, 0.
+  Place holm "Wrack Holm" is wilderness within portness.
+  Place holm_beach "the Holm's beach" is room within holm.
+  Place holm_stump "the lamp-stump" is room within holm.
   // The tide is a number the clock keeps: twelve hours round, seventy-two watches, and the causeway is dry for the five
   // hours (thirty watches) in the middle of the ebb. Anyone on the Holm when it closes waits for the next.
   Entity tide: scenery "the tide over the Wrack Road.".

@@ -7,8 +7,8 @@ import { Tiny } from '../support/tiny';
 // the key carried is held as the keyholder's word is (NP-19, OR-743's said vs held): the world said the door opened by
 // the key in hand ("Unlock the cellar door with the black key"), and the menu offered it to the shoulder beside it.
 const store = (held: string) => `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place store "the corn-store" is room at 1, 0 indoors.
+  Place green "the green" is room outdoors.
+  Place store "the corn-store" is room indoors.
   Passage door "the corn-store door" is door between green and store.
   Thing lock "the corn-store padlock" on door {
     State locked blocking "".
@@ -33,8 +33,8 @@ describe('a lock whose key is in hand', () => {
   });
   it('is not offered to be forced where the key is carried, and is offered its key', async () => {
     const door = (held: string) => `
-      Place head "the stair head" is room at 0, 0 indoors.
-      Place cellar "the cellar" is room at 1, 0 underground 1 down.
+      Place head "the stair head" is room indoors.
+      Place cellar "the cellar" is room underground 1 down.
       Passage stair "the cellar stair" is stair between head and cellar.
       Thing gate "the cellar door" on stair {
         State shut blocking "A black iron door is shut, with a bird for a keyhole.".
@@ -60,8 +60,8 @@ describe('a lock whose key is in hand', () => {
   // wall it leaves barring still) hides nothing (the howe's face: test/bound-howe-week).
   it('is offered to be forced where what is held only changes it without opening it', async () => {
     const face = `
-      Place cut "the cutting" is room at 0, 0 outdoors.
-      Place hall "the hall" is room at 1, 0 underground 1 down.
+      Place cut "the cutting" is room outdoors.
+      Place hall "the hall" is room underground 1 down.
       Passage gap "the way through the face" is passage between cut and hall.
       Thing wall "the face" on gap {
         State thin blocking "The face rings when struck.".

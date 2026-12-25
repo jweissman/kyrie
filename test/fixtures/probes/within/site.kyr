@@ -1,8 +1,8 @@
 Module within "News that waits for the company" {
   Place city "the city" is settlement.
-  Place square "the square" is room within city at 0, 0.
+  Place square "the square" is room within city.
   Place drowned "the drowned city" is site.
-  Place stair_foot "the foot of the sea-stair" is room within drowned at 0, 0 underground.
+  Place stair_foot "the foot of the sea-stair" is room within drowned underground.
   Company party "You" of 1 at stair_foot.
   Passage sea_stair "the sea-stair" is stair between stair_foot and square.
   Entity board: group "the Board".

@@ -10,7 +10,7 @@ import { SceneModel } from '../../src/presentation/scene';
 // bind (Speaker recruit: Operator.addressee), as an authored act `with` someone is; the census counts what is still
 // said outside a talk, and the rules' own acts left outside it each say why. Its count on s0: test/consequence-census.
 const inn = `
-  Place taproom "the taproom" is room at 0, 0.
+  Place taproom "the taproom" is room.
   Company party "You" of 1 at taproom.
   Person cyril "Cyril" at taproom { Role "a scholar for hire". Ancestry human. Calling cleric. Peaceable. Pronouns she. }
   Person nell "Nell Arkle" at taproom { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }

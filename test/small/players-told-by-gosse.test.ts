@@ -7,9 +7,9 @@ import { Alone } from '../support/alone';
 // Company is played alone, had made it ask). Before he is asked, the town's talk of the players still waits.
 const host = `
   Place town "Hythe" is settlement.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place taproom "the taproom" is room within town at 1, 0.
-  Place shrine "the shrine" is room within town at 0, 1.
+  Place green "the green" is room within town outdoors.
+  Place taproom "the taproom" is room within town.
+  Place shrine "the shrine" is room within town.
   Person keeper "Mag" at taproom { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns she. }
   Person priest "Father Ned" at shrine { Role "the priest". Ancestry human. Peaceable. Pronouns he. }
   Person trader "Wat" at green { Role "a merchant". Ancestry human. Peaceable. Pronouns he. }

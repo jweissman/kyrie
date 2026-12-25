@@ -11,7 +11,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // behaviour on as little world as it needs. A behaviour not yet had is an `it.failing` proof ("missing: …") or, where
 // no proof is written yet, an `it.todo` ("unwritten: …"); `bun scripts/feature-pins.ts` reads them into the matrix.
 const gate = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Person wat "Wat" at yard { Role "the gatekeeper". Ancestry human. Peaceable. Pronouns he. }
   Company party "You" of 1 at yard.
   Relation opened(group).

@@ -7,8 +7,8 @@ import { ConsequenceCensus } from '../../src/cli/consequence-census';
 // door opened by a flag the way in reads (local); an oar handed over by a flag nothing reads (private); a gate that
 // swings open in words alone (absent); a lesson resolved by the rules, whose writes the census cannot see (opaque).
 // Told things claim nothing: what Ferry says of the river's past, and a door opened in someone's quoted words.
-const yard = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
-  Place shed "the shed" is room at 1, 0.
+const yard = `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
+  Place shed "the shed" is room.
   Person sal "Sal" at yard { Role "a teacher". Ancestry human. Peaceable. Pronouns she. }
   Person ferry "Ferry" at yard { Role "a ferryman". Ancestry human. Peaceable. Pronouns he. }
   Relation shedOpen(). Relation oarAsked(group).

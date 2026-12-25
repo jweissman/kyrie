@@ -12,7 +12,7 @@ import { Played } from '../support/played';
 // line said in the fights just before (Barks.interval) is not said again, in the fight after a save as in the next;
 // another of its kind, or nothing, is said instead. Three dens of rats in a row, a company of three, a save between.
 const dens = [0, 1, 2].map(i => `
-  Place den${i} "the ${['first', 'second', 'third'][i]} den" is room at ${i + 1}, 0 outdoors.
+  Place den${i} "the ${['first', 'second', 'third'][i]} den" is room outdoors.
   Person rats${i} "the rats" at den${i} { Role "rats, fat and bold". Species rat. Numbers 6. Level 1. Lair den${i}. }`)
   .join('');
 const world = `${dens}

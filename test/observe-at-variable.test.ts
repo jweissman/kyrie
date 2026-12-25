@@ -12,7 +12,7 @@ describe('an observation at a place its condition finds', () => {
   it('is told there and nowhere else', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'oa/site.kyr': `Module oa "At" { Place field "Field" is wilderness. Relation pitched(place).
-        Place yard "the yard" is room within field at 0, 0. Place lane "the lane" is room within field at 1, 0.
+        Place yard "the yard" is room within field. Place lane "the lane" is room within field.
         Passage gap "a gap" between yard and lane. Company party "You" of 1 at yard.
         Initially Assert pitched(lane).
         Observe tents at ?g when pitched(?g) "Striped tents stand in {?g}.". }`,
@@ -31,7 +31,7 @@ describe('an observation at a place its condition finds', () => {
     const start = async (where: string) => {
       const source = new OverlayBundleSource(NodeBundleSource.shared, {
         'oh/site.kyr': `Module oh "Near" { Place field "Field" is wilderness. Relation juggler(group). Relation rung(place).
-          Place yard "the yard" is room within field at 0, 0. Place lane "the lane" is room within field at 1, 0.
+          Place yard "the yard" is room within field. Place lane "the lane" is room within field.
           Passage gap "a gap" between yard and lane. Company party "You" of 1 at yard.
           Person nan "Nan" at ${where} { Peaceable. } Initially Assert juggler(nan).
           Action ring(actor: group, site: place) "Ring the bell" { Requires at(actor, site) and not rung(field).

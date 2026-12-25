@@ -17,15 +17,15 @@ export class StandingTown {
   static kyr(keeper: Nature, edit: (lines: string) => string = x => x, coin = 30): string {
     const merchant = StandingTown.nature('inspector'), innkeeper = StandingTown.nature('crafter', 'artisan');
     return [
-      'Place oak "Oakhythe" is settlement at 0, 0.',
-      'Place oak_green "the green" is room within oak at 1, 1 outdoors.',
-      'Place oak_shrine "the shrine of Lugh" is room within oak at 0, 1 indoors.',
+      'Place oak "Oakhythe" is settlement.',
+      'Place oak_green "the green" is room within oak outdoors.',
+      'Place oak_shrine "the shrine of Lugh" is room within oak indoors.',
       'Passage oak_shrine_door "the shrine\'s doorway" is doorway between oak_shrine and oak_green.',
-      'Place oak_shop "Levan\'s store" is room within oak at 2, 1 indoors.',
+      'Place oak_shop "Levan\'s store" is room within oak indoors.',
       'Passage oak_shop_door "Levan\'s door" is door between oak_shop and oak_green.',
-      'Place oak_taproom "Finnan\'s house" is room within oak at 1, 0 indoors.',
+      'Place oak_taproom "Finnan\'s house" is room within oak indoors.',
       'Passage oak_inn_door "Finnan\'s door" is door between oak_taproom and oak_green.',
-      'Place oak_ud "the stair under the fallen stones" is room within oak at 1, 7 underground.',
+      'Place oak_ud "the stair under the fallen stones" is room within oak underground.',
       'Passage oak_down "the steps down" is steps between oak_green and oak_ud.',
       'Person oak_priest "Samwise" at oak_shrine { Role "priestess of Lugh". Ancestry human. Calling cleric. Peaceable. Pronouns she. }',
       'Person oak_merchant "Levan" at oak_shop { Role "keeper of the store". Ancestry human. Peaceable. Pronouns she. Sells rations for 2 coin from 8. Sells lamp_oil for 1 coin from 6. Sells rope for 1 coin from 4. }',

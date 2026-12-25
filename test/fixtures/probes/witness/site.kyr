@@ -1,10 +1,10 @@
 Module witness "What happens beside the company" {
   Place house "the climbing-house" is site.
-  Place hall "the hall" is room within house at 0, 0.
-  Place yard "the yard" is room within house at 1, 0 outdoors.
-  Place loft "the loft" is room within house at 2, 0.
-  Place nexus "the Nexus" is room within house at 0, 1.
-  Place cellar "the cellar" is room within house at 1, 1 underground.
+  Place hall "the hall" is room within house.
+  Place yard "the yard" is room within house outdoors.
+  Place loft "the loft" is room within house.
+  Place nexus "the Nexus" is room within house.
+  Place cellar "the cellar" is room within house underground.
   Passage hall_yard "the hall door" is door between hall and yard.
   Passage cellar_steps "the cellar steps" is stair between hall and cellar.
   Company party "You" of 1 at hall.

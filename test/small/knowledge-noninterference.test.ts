@@ -10,8 +10,8 @@ import { EntityCard } from '../../src/ui/entity-card';
 // company learns it or sees it, they may differ. Each case is a pair of fragments, played alike.
 const party = [{ name: 'Aud', raceId: 'human' as const, classId: 'warrior' as const }];
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place shed "the shed" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place shed "the shed" is room.
   Passage door "the shed door" is path between yard and shed.
   Company party "You" of 1 at yard.
   Goal false.`;
@@ -56,7 +56,7 @@ describe('two worlds the company cannot tell apart', () => {
     const known = `
       Entity cellar_told: fact "There is a trapdoor under the straw in the shed.".`;
     const trap = `
-      Place cellar "the root cellar" is room at 1, 1 underground.
+      Place cellar "the root cellar" is room underground.
       Passage hatch "the trapdoor" is path between shed and cellar.
       Initially Assert revealedBy(hatch, cellar_told).
       Item lamp "a horn lamp" is lantern at cellar.`;

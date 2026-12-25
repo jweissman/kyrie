@@ -1,6 +1,6 @@
 Module reckoning "A ferryman who doubles his fare" {
   Place ring "a river town" is settlement.
-  Place stair "the ferry stair" is room within ring at 0, 0.
+  Place stair "the ferry stair" is room within ring.
   Company party "You" of 1 at stair.
   Measure fare(group). Measure owed(group).
   Initially Set fare(party) to 3.

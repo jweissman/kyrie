@@ -9,9 +9,9 @@ import { KnownWays } from '../../src/presentation/known-ways';
 // one world to the next while nothing it read is written, and is the query worked out whole (the eager oracle). A
 // green, a lane off it and a corn-store whose padlock wants lockwork, which no one has.
 const store = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 0, 1 outdoors.
-  Place store "the corn-store" is room at 1, 0 indoors.
+  Place green "the green" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place store "the corn-store" is room indoors.
   Passage track "the track" is path between green and lane.
   Passage door "the corn-store door" is door between green and store.
   Thing lock "the corn-store padlock" on door {

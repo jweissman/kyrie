@@ -1,19 +1,19 @@
 Module hexworth "A Voice for Hexworth" {
   Place country "the Hexworth country" is region within imbar.
-  Place hexworth "Hexworth" is settlement within country at 1, 1.
-  Place edge "the Sour Edge" is wilderness within country at 1, 0.
-  Place wood "Brome's wood" is wilderness within country at 2, 1.
+  Place hexworth "Hexworth" is settlement within country.
+  Place edge "the Sour Edge" is wilderness within country.
+  Place wood "Brome's wood" is wilderness within country.
   Place foundry "Ludlam's foundry" is building within hexworth.
   Place chapel "the chapel of Saint Odwin" is building within hexworth.
   Place brewhouse "Orlop's brewhouse" is building within hexworth.
-  Place approach "the Hexworth road" is room within hexworth at 0, 1 outdoors.
-  Place square "the square" is room within hexworth at 1, 1 outdoors.
-  Place yard "the foundry yard" is room within foundry at 0, 0.
-  Place shed "the casting shed" is room within foundry at 1, 0.
-  Place nave "the chapel" is room within chapel at 0, 0.
-  Place taproom "the brewhouse" is room within brewhouse at 0, 0.
-  Place stile "the last stile" is room within edge at 0, 0 outdoors.
-  Place clamp "the charcoal burn" is room within wood at 0, 0 outdoors.
+  Place approach "the Hexworth road" is room within hexworth outdoors.
+  Place square "the square" is room within hexworth outdoors.
+  Place yard "the foundry yard" is room within foundry.
+  Place shed "the casting shed" is room within foundry.
+  Place nave "the chapel" is room within chapel.
+  Place taproom "the brewhouse" is room within brewhouse.
+  Place stile "the last stile" is room within edge outdoors.
+  Place clamp "the charcoal burn" is room within wood outdoors.
   Passage town_gate "the Hexworth road" is road between approach and square taking 10 minutes.
   Passage yard_gate "the foundry gate" is gate between square and yard.
   Passage shed_door "the casting-shed door" is door between yard and shed.

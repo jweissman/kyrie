@@ -10,7 +10,7 @@ import type { Frame } from '../../src/creation/protocol';
 // press that opened her talk (the person's row under "Talk: who is here", pressed to ask what the debt was for) paid
 // fifty coin of fifty-one, unchosen. Paying is a row the player chooses inside the talk, said with its price.
 const store = `
-  Place shop "the store" is room at 0, 0.
+  Place shop "the store" is room.
   Company party "You" of 1 at shop.
   Person keeper "Myriil" at shop { Role "a store-keeper". Ancestry human. Peaceable. Pronouns she. }
   Entity loan: debt "What you owe".
@@ -26,7 +26,7 @@ const store = `
 // the keeper", asked once, on a new life's road into town) is chosen with them before the player, not said as the talk
 // opens nor what the talk is called by.
 const road = `
-  Place road "the road" is room at 0, 0.
+  Place road "the road" is room.
   Company party "You" of 1 at road.
   Relation answered(group).
   Person boy "the boy" at road { Role "a boy down in the bracken". Ancestry human. Peaceable. Pronouns he. }

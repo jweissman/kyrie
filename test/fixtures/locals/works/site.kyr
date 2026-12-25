@@ -1,7 +1,7 @@
 Module works "The Moonglass Works" {
   Description "A glass-works where the old mere was drained: the same names as the mere's, meaning other things, to show that one adventure's kinds do not leak into another's.".
   Place yard "the glass-works yard" is settlement.
-  Place floor "the grinding floor" is room within yard at 0, 0.
+  Place floor "the grinding floor" is room within yard.
   Company party "You" of 1 at floor.
   // Here moonglass is the works' own make: a lens for a lamp, not a shard to sell.
   Kind moonglass "a moonglass lens" like lantern described "A lens of ground glass in a brass ring: the works' own make, fitted to lamps.".

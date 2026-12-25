@@ -20,10 +20,10 @@ class Ledge {
       .filter(s => s.group !== 'left').flatMap(s => KyrTemplates.fill(s.lines, values));
     const kyr = `Module p "The ledge" {
       Place field "Field" is wilderness.
-      Place house "the Company's house" is room within field at 0, 0.
-      Place ledge "the ledge" is room within field at 1, 0.
-      Place far "the far gallery" is room within field at 2, 0.
-      Place bottom "the bottom" is room within field at 3, 0.
+      Place house "the Company's house" is room within field.
+      Place ledge "the ledge" is room within field.
+      Place far "the far gallery" is room within field.
+      Place bottom "the bottom" is room within field.
       Passage stair "the stair" between house and ledge. Passage on "a gallery" between ledge and far.
       Passage down "a shaft" between far and bottom. Place elsewhere "somewhere else" is room.
       Company party "You" of 1 at ledge.

@@ -5,14 +5,14 @@ Module tessary "What Tessary Owes" {
   // tradition, not a narrator's fact. See doc/adventures/what-tessary-owes/03-revised-design.md (archived: docs-prune-2026-12-28).)
   Place holding_plane "the Holding" is plane.
   Place white_floor "the white floor" is region within holding_plane.
-  Place holding "the Holding" is site within white_floor at 0, 0.
-  Place threshold "the threshold of the Holding" is room within holding at 0, 0 outdoors.
-  Place sheaves "the field of sheaves" is room within holding at 1, 0 outdoors.
-  Place folded_lake "the folded lake" is room within holding at 2, 0 outdoors.
-  Place notary_desk "the Notary's desk" is room within holding at 0, 1 outdoors.
-  Place tags "the avenue of tags" is room within holding at 1, 1 outdoors.
-  Place ranks "the Ranks" is room within holding at 1, 2 outdoors.
-  Place far_edge "the far edge" is room within holding at 2, 2 outdoors.
+  Place holding "the Holding" is site within white_floor.
+  Place threshold "the threshold of the Holding" is room within holding outdoors.
+  Place sheaves "the field of sheaves" is room within holding outdoors.
+  Place folded_lake "the folded lake" is room within holding outdoors.
+  Place notary_desk "the Notary's desk" is room within holding outdoors.
+  Place tags "the avenue of tags" is room within holding outdoors.
+  Place ranks "the Ranks" is room within holding outdoors.
+  Place far_edge "the far edge" is room within holding outdoors.
   // The Door stands open on the night of the Settlement; at other times only to the Valuer and whoever goes with
   // them, or to whomever the Comptroller admits.
   Relation holdingAdmits(group).

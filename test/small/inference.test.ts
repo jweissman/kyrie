@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 // act, offered once every fact it rests on is known and never again once drawn; what it teaches drawn as knowledge on
 // the row beforehand, and gone after; and its record keeping what the conclusion rests on, through a save.
 const label = 'Put the two accounts side by side';
-const world = `Place study "the chart-room" is room at 0, 0 indoors. Company party "You" of 1 at study.
+const world = `Place study "the chart-room" is room indoors. Company party "You" of 1 at study.
   Person mara "Mara" at study { Role "the clerk". Ancestry human. Peaceable. Pronouns she. }
   Discovery clay "The broken jars carry the orchard's green clay.".
   Discovery tide "That clay was seen at the lower quay only on the two low tides.".

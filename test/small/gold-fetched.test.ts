@@ -5,13 +5,13 @@ import { Tiny } from '../support/tiny';
 // (ProcessSupplies.fetched; OR-11102): the levy's clerk would pay for the old king's torc, and with no torc in hand the
 // aim had led to him, who had said so, and back to him from every door of the town.
 const town = (leads: string) => `
-  Place town "Glenwatch" is settlement at 0, 0.
-  Place green "the market-place" is room within town at 0, 0 outdoors.
-  Place forge "the forge" is room within town at 1, 0 indoors.
-  Place foot "the foot of the hill" is room within town at 0, 1 outdoors.
+  Place town "Glenwatch" is settlement.
+  Place green "the market-place" is room within town outdoors.
+  Place forge "the forge" is room within town indoors.
+  Place foot "the foot of the hill" is room within town outdoors.
   Place mound "the old king's mound" is site within town.
-  Place mouth "the mouth of the mound" is room within mound at 0, 0 outdoors.
-  Place chamber "the high chamber" is room within mound at 0, 1 indoors.
+  Place mouth "the mouth of the mound" is room within mound outdoors.
+  Place chamber "the high chamber" is room within mound indoors.
   Passage forgedoor "the forge door" is doorway between green and forge.
   Passage hill "the hill path" is path between green and foot.
   Passage sheepway "the sheep-way" is path between foot and mouth.

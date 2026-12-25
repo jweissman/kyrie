@@ -27,18 +27,18 @@ Module corrow "The Road the Star Came Down" {
   // ordinary anchor holds two days. A Keld never tires: a Keld cannot forget.
   Place margin "the Margin" is plane.
   Place grey_country "the grey country" is region within margin.
-  Place grey_near "the grey shore" is wilderness within grey_country at 0, 1.
-  Place hollow "Keld Hollow" is settlement within grey_country at 1, 0.
-  Place grey_far "the grey further in" is wilderness within grey_country at 2, 1.
-  Place grey_shore "the grey shore" is room within grey_near at 0, 0 outdoors.
-  Place drifts "the drifts" is room within grey_near at 1, 0 outdoors.
-  Place hollow_lanes "the lanes of Keld Hollow" is room within hollow at 0, 0 outdoors.
-  Place reeve_house "the reeve's house" is room within hollow at 1, 0.
-  Place far_field "the far field" is room within hollow at 0, 1 outdoors.
-  Place grey_library "the untitled library" is room within grey_far at 0, 0.
-  Place mountain_place "the mountain's place" is room within grey_far at 1, 0 outdoors.
-  Place short_grey_fog "the fog of 2604" is room within grey_far at 0, 1 outdoors.
-  Place unsaid_court "the gathering" is room within grey_far at 2, 0 outdoors.
+  Place grey_near "the grey shore" is wilderness within grey_country.
+  Place hollow "Keld Hollow" is settlement within grey_country.
+  Place grey_far "the grey further in" is wilderness within grey_country.
+  Place grey_shore "the grey shore" is room within grey_near outdoors.
+  Place drifts "the drifts" is room within grey_near outdoors.
+  Place hollow_lanes "the lanes of Keld Hollow" is room within hollow outdoors.
+  Place reeve_house "the reeve's house" is room within hollow.
+  Place far_field "the far field" is room within hollow outdoors.
+  Place grey_library "the untitled library" is room within grey_far.
+  Place mountain_place "the mountain's place" is room within grey_far outdoors.
+  Place short_grey_fog "the fog of 2604" is room within grey_far outdoors.
+  Place unsaid_court "the gathering" is room within grey_far outdoors.
   Relation riteArranged(group). Measure anchorDays(place). Measure nextAnchor(place). Relation inMargin(place).
   Relation crossing(group). Relation stranded(group).
   Initially Assert inMargin(grey_shore). Initially Assert inMargin(drifts). Initially Assert inMargin(hollow_lanes).

@@ -2,10 +2,10 @@ Module hollins "Behind the Wainscot" {
   // ── The Lady's room ───────────────────────────────────────────────────────────────────────────────────────────────
   // Along the landing, the room she was born in: the bed, the bedside table with her glass and her medicine and her
   // purse, and the dressing table, on which Mrs Pyecroft lives in a hatbox. The Bishop sleeps on the counterpane by day.
-  Place bedroom_floor "the floor of the Lady's room" is room within first_floor at 2, 1.
-  Place bedside "the bedside table" is room within first_floor at 3, 1.
-  Place counterpane "the counterpane" is room within first_floor at 3, 0.
-  Place hatbox "Mrs Pyecroft's hatbox" is room within first_floor at 2, 0.
+  Place bedroom_floor "the floor of the Lady's room" is room within first_floor.
+  Place bedside "the bedside table" is room within first_floor.
+  Place counterpane "the counterpane" is room within first_floor.
+  Place hatbox "Mrs Pyecroft's hatbox" is room within first_floor.
   Passage bedroom_door "the door of the Lady's room" is passage between landing and bedroom_floor taking 10 minutes.
   Passage bedside_leg "the bedside table's leg" is steps between bedroom_floor and bedside taking 10 minutes.
   Passage bed_valance "the valance, up onto the bed" is steps between bedroom_floor and counterpane taking 10 minutes.

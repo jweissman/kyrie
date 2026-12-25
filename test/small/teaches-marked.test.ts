@@ -15,7 +15,7 @@ import { Attested_ } from '../support/attested';
 // merchant who sells a lantern and has heard where the old quarry's key is (OR-7494: kahitude's merchant had drawn
 // a whole country for it).
 const shop = `
-  Place shop "the store" is room at 0, 0.
+  Place shop "the store" is room.
   Person tuck "Tuck" at shop { Role "a merchant". Ancestry human. Peaceable. Pronouns he.
     Sells lantern for 7 coin from 2. }
   Entity key_where: fact "The quarry key hangs in the corn-store.".

@@ -17,7 +17,7 @@ import { CharacterPage } from '../../../web/reader/character-page';
 // each quality's modifier as a signed figure and its graded word, both from one score; each save the SRD's way, its
 // quality short and its figure; no persona quarter holds a word for a quality's faculty, the quality's own word
 // standing for it (OR-7999: "INTELLIGENCE dense" beside "Mental incisive"); the armour figure is the one a fight reads.
-const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.';
+const yard = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.';
 const mage = () => Tiny.start(yard, { horizon: [], party: [{ name: 'Averil', raceId: 'elf', classId: 'mage', level: 1,
   backgroundId: 'sage' }] });
 

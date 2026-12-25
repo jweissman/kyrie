@@ -5,8 +5,8 @@ import { ChoiceList } from '../../src/presentation/choice-list';
 // The pack shows the light that burns and the oil kept for it (OR-6187, split from FH-14): a torch lit is spent from
 // the pack and a lantern lit stood there as if cold, the light said only in the provisions.
 const cellar = `
-  Place shop "the shop" is room at 0, 0.
-  Place cellar "the cellar" is room at 1, 0 underground.
+  Place shop "the shop" is room.
+  Place cellar "the cellar" is room underground.
   Passage stair "the stair" is passage between shop and cellar.
   Initially Assert unlit(cellar).
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.

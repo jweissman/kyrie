@@ -12,10 +12,10 @@ it('installs the counting glass in the actual generated Numbered House bundle', 
   const source = new OverlayBundleSource(base, {
     'glass-test/region.kyr': `Module region "The approaches" {
       Place land "the country" is region.
-      Place outside "the approach" is site within land at 0, 0.
-      Place village "the town" is settlement within land at 1, 0.
-      Place shrine "the shrine" is room within village at 1, 0 indoors.
-      Place taproom "the taproom" is room within village at 0, 0 indoors.
+      Place outside "the approach" is site within land.
+      Place village "the town" is settlement within land.
+      Place shrine "the shrine" is room within village indoors.
+      Place taproom "the taproom" is room within village indoors.
       Company party "You" of 1 at outside.
       Person keeper "the keeper" at outside { Role "a keeper". Species human. Level 1. Peaceable. }
     }`,
@@ -35,9 +35,9 @@ it('installs the counting glass in the actual generated Numbered House bundle', 
 });
 
 it('earns a permanent structural sense at a true wonder, then discovers a real maintenance way without the glass', async () => {
-  const t = await Tiny.start(`Place quiet "the Quiet Floor" is room at 0, 0 indoors.
-    Place cliff "the cliff chamber" is room at 1, 0 outdoors.
-    Place refuge "the maintenance refuge" is room at 2, 0 indoors.
+  const t = await Tiny.start(`Place quiet "the Quiet Floor" is room indoors.
+    Place cliff "the cliff chamber" is room outdoors.
+    Place refuge "the maintenance refuge" is room indoors.
     Company party "You" of 1 at quiet.
     Person steward "the Host" at quiet { Role "a steward". Species automaton. Level 1. Peaceable. }
     Entity house: thing "the House". Measure hum(entity). Measure humAt(entity).

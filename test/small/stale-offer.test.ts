@@ -10,7 +10,7 @@ import type { Frame } from '../../src/creation/protocol';
 // An offer is of the frame it was made in (OR-10374): sent back with that frame's revision, one the game has moved on
 // from is refused, though its act be still a legal one, and nothing is done; an older client, or a driver that says no
 // revision, is taken at now's.
-const yard = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+const yard = `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
   Action pat(actor: group) "Pat the dog" { Requires at(actor, yard). Result "He leans on you.". }
   Action whistle(actor: group) "Whistle for the dog" { Requires at(actor, yard). Result "He looks up.". }`;
 const start = () => Tiny.start(yard, { horizon: [] });

@@ -9,7 +9,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // offer is drawn and says so, is not offered as a command, and no one already in the company is dropped.
 const names = ['cyril', 'dara', 'emer', 'fenn'];
 const inn = `
-  Place taproom "the taproom" is room at 0, 0.
+  Place taproom "the taproom" is room.
   Company party "You" of 1 at taproom.
   ${names.map(n => `Person ${n} "${n[0]!.toUpperCase()}${n.slice(1)}" at taproom { Role "a sword for hire". Ancestry human. Calling warrior. Peaceable. Pronouns she. }
   Initially Assert willing(${n}, party). Initially Set hire(${n}) to 0.`).join('\n  ')}`;

@@ -16,7 +16,7 @@ Module quittance "Quittance" {
   Discovery an_cray_mother "Pennington Cray's mother did the almshouse linen, and lies on the third terrace of Mortmain under a stone with no brass plate.".
   Discovery an_quill_annuity "The Sovereign's Life Office pays a second annuity, quarterly since the Burning, to 'the household of Honora Quill', on a named life that is left blank.".
   // ── The places I add ────────────────────────────────────────────────────────────────────────────────────
-  Place an_terrace "the third terrace" is room within mort at 0, 2 outdoors.
+  Place an_terrace "the third terrace" is room within mort outdoors.
   Passage an_row_terrace "the lawn steps" is path between annuity_row and an_terrace taking 3 minutes.
   Observe an_terrace_scene at an_terrace when true "A lawn of old graves, all of them with their brass plates; the Sovereign's sun, the year and a number. Under a yew one stone has none. The sun on it has been scratched in with a nail, by someone small, and gone over with a nail since, now and then, by someone larger.".
   Observe an_terrace_grave at an_terrace when true "A pressed bunch of rosemary lies on the stone with no plate. It is not the season for rosemary. Somebody keeps it here, and somebody changes it." teaches an_cray_mother.

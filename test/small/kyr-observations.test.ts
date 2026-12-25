@@ -67,9 +67,9 @@ describe('the reference interpreter reading observations', () => {
   it('is the host\'s reading, within an area, beside a way from one end, at each of a variable place, and near a thing',
     async () => {
     const t = await Tiny.start(`
-      Place keep "the keep" is site at 0, 0 outdoors.
-      Place hall "the hall" is room within keep at 0, 0 indoors.
-      Place yard "the yard" is room within keep at 1, 0 outdoors.
+      Place keep "the keep" is site outdoors.
+      Place hall "the hall" is room within keep indoors.
+      Place yard "the yard" is room within keep outdoors.
       Passage arch "the arch" is path between hall and yard.
       Company party "You" of 1 at hall.
       Relation candled(place).

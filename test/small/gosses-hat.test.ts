@@ -10,8 +10,8 @@ import type { Journey } from '../../src/session/journey';
 // (hat_gone, which Pentrice's rep_wood reads: his hat over his ear in the wood only where he has one).
 const host = `
   Place town "Hythe" is settlement.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place shrine "the shrine" is room within town at 0, 1.
+  Place green "the green" is room within town outdoors.
+  Place shrine "the shrine" is room within town.
   Person keeper "Mag" at green { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns she. }
   Person priest "Father Ned" at shrine { Role "the priest". Ancestry human. Peaceable. Pronouns he. }
   Person trader "Wat" at shrine { Role "a merchant". Ancestry human. Peaceable. Pronouns he. }

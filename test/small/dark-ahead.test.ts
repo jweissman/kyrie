@@ -5,8 +5,8 @@ import { Tiny } from '../support/tiny';
 // ranger whose candle had burned down was led down into the dark cellar and back up four times over (the laboratory's
 // lost turns, Gate 1).
 const store = `
-  Place store "the corn-store" is room at 0, 0 indoors.
-  Place cellar "the cellar" is room at 0, 1 underground.
+  Place store "the corn-store" is room indoors.
+  Place cellar "the cellar" is room underground.
   Passage trapdoor "the trapdoor" is stair between store and cellar.
   Initially Assert unlit(cellar).
   Company party "You" of 1 at store.
@@ -40,7 +40,7 @@ describe('the way into the dark, with nothing to see by', () => {
   });
   it('leads by whoever sells a light', async () => {
     const t = await Tiny.start(`${store.replace('Goal false.', '')}
-      Place shop "the chandler's" is room at 1, 0 indoors.
+      Place shop "the chandler's" is room indoors.
       Passage shop_door "the chandler's door" is door between store and shop.
       Person nell "Nell" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she. Sells candle for 1 coin from 9. }
       Goal false.`, { horizon: ['services', 'inhabitants'] });
@@ -58,10 +58,10 @@ describe('the way into the dark, with nothing to see by', () => {
   it('leads out through the dark, from the dark', async () => {
     const t = await Tiny.start(`
       Place town "Lowmouth" is settlement.
-      Place green "the landing" is room within town at 1, 0 outdoors.
-      Place shop "Mik's salt-house" is room within town at 0, 0 indoors.
-      Place cellar "the cellar" is room within town at 1, 1 underground 1 down.
-      Place under "the undercroft" is room within town at 1, 2 underground 2 down.
+      Place green "the landing" is room within town outdoors.
+      Place shop "Mik's salt-house" is room within town indoors.
+      Place cellar "the cellar" is room within town underground 1 down.
+      Place under "the undercroft" is room within town underground 2 down.
       Passage shop_door "the shop door" is door between green and shop.
       Passage stair "the stair" is stair between green and cellar.
       Passage arch "the arch" is passage between cellar and under.
@@ -81,10 +81,10 @@ describe('the way into the dark, with nothing to see by', () => {
   it('leads to the light-seller across the town', async () => {
     const t = await Tiny.start(`
       Place town "Lowmouth" is settlement.
-      Place green "the landing" is room within town at 1, 0 outdoors.
-      Place store "the corn-store" is room within town at 0, 0 indoors.
-      Place shop "the chandler's" is room within town at 2, 0 indoors.
-      Place cellar "the cellar" is room within town at 0, 1 underground.
+      Place green "the landing" is room within town outdoors.
+      Place store "the corn-store" is room within town indoors.
+      Place shop "the chandler's" is room within town indoors.
+      Place cellar "the cellar" is room within town underground.
       Passage store_door "the store door" is door between green and store.
       Passage shop_door "the chandler's door" is door between green and shop.
       Passage trapdoor "the trapdoor" is stair between store and cellar.
@@ -105,12 +105,12 @@ describe('the way into the dark, with nothing to see by', () => {
   it('leads out toward the town from the mouth of the dark', async () => {
     const t = await Tiny.start(`
       Place town "Lowmouth" is settlement.
-      Place green "the landing" is room within town at 5, 0 outdoors.
-      Place road "the cart road" is room at 3, 0 outdoors.
-      Place mine "the old workings" is site at 0, 0.
-      Place mouth "the mouth" is room within mine at 0, 0 outdoors.
-      Place adit "the adit" is room within mine at 0, 1 underground.
-      Place stope "the stope" is room within mine at 0, 2 underground.
+      Place green "the landing" is room within town outdoors.
+      Place road "the cart road" is room outdoors.
+      Place mine "the old workings" is site.
+      Place mouth "the mouth" is room within mine outdoors.
+      Place adit "the adit" is room within mine underground.
+      Place stope "the stope" is room within mine underground.
       Passage cart "the ruts" is path between green and road.
       Passage track "the track" is path between road and mouth.
       Passage timber "the timbers" is passage between mouth and adit.

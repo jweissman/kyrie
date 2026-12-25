@@ -8,8 +8,8 @@ import { Tiny } from '../support/tiny';
 // been, journey receipts no longer set upon where they had. A fragment: a lane out of a town onto a road, walked after
 // a short wait and after a long one, the same morning, in a dozen worlds; beside it the same roll on the watch's die.
 const lane = `
-  Place town "the town" is room at 0, 0 outdoors.
-  Place road "the road" is room at 1, 0 outdoors.
+  Place town "the town" is room outdoors.
+  Place road "the road" is room outdoors.
   Passage lane "the lane" is road between town and road.
   Company party "You" of 1 at town.
   Relation fated(place). Relation chanced(place).

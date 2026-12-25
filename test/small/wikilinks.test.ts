@@ -27,7 +27,7 @@ title: The Harbour
 cast: ama (the harbourmaster)
 ---
 \`\`\`kyr
-Place quay "the quay" is room at 0, 0 outdoors.
+Place quay "the quay" is room outdoors.
 Person ama "Ama Venn" at quay { Role "the harbourmaster". Pronouns she. Peaceable. }
 \`\`\`
 SCENE talk with ama

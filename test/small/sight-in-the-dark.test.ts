@@ -13,7 +13,7 @@ import { ModuleWriter } from 'kyr-lang';
 // the corpus, a line written to be told only in the dark (its condition requires benighted) is heard or felt, never
 // seen: the barrow's dark rooms, the ledge under the fallen stones, the undercroft's first frame.
 const vault = `
-  Place vault "the vault" is room at 0, 0 underground.
+  Place vault "the vault" is room underground.
   Company party "You" of 1 at vault.
   Initially Assert unlit(vault).
   Observe vault_scene at vault when true "Painted kings walk the vault's walls.".

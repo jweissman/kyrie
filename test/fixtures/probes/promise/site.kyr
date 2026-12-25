@@ -1,6 +1,6 @@
 Module promising "A promise to the Comptroller" {
   Place ossel "Ossel" is settlement.
-  Place office "the Comptroller's office" is room within ossel at 0, 0.
+  Place office "the Comptroller's office" is room within ossel.
   Company party "You" of 1 at office.
   Person comptroller "Comptroller Vane" at office { Role "the Comptroller of the Balance". Peaceable. Pronouns he. Wants map. }
   Relation forsworn(group). Relation trusted(group).

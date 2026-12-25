@@ -10,7 +10,7 @@ describe('the author lint', () => {
   it('says a tame greeting is said on arrival, a measure lowered unasked, a bare first place, and nothing to grow by', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'al/site.kyr': `Module al "Bare" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Person tib "Tib" at yard { Species cat. Temperament tame. Greets "Tib winds round your legs.". }
         Relation over(place). Ending done "Done" when over(yard) "It is over.". Measure regard(group).
         Action sulk(actor: group, site: place) "Sulk" { Requires at(actor, site). On success { Decrease regard(tib) by 1. } } }`,
@@ -26,7 +26,7 @@ describe('the author lint', () => {
   it('says a line near a thing on a way is never told', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'nw/site.kyr': `Module nw "Near a way" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Place lane "the lane" is room within field at 1, 0.
+        Place yard "the yard" is room within field. Place lane "the lane" is room within field.
         Passage gate "the gate" is gate between yard and lane. Company party "You" of 1 at yard.
         Thing bar "the bar" on gate { State down blocking "A bar is down across the gate.". State up "The bar is up.".
           Change lift "Lift the bar" from down to up. }

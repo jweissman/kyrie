@@ -27,10 +27,10 @@ const robbers = { ancestry: 'human', calling: 'thief', count: 1, label: 'the rob
   temperament: 'wary', bargains: false };
 const content = [{ room: top[1]!, guide: 'mob', dwellers: { id: 'rats', level: 1, group: rats } }] as DeepContent[];
 const purpose = { dwellers: [{ depth: 0, groups: [rats, robbers] }] } as unknown as DeepPurpose;
-const kyr = [`  Place mouth "the mouth" is room at 0, 0.`, `  Place hall "the hall" is room at 1, 0.`,
-  `  Place outside "outside" is room at 0, 5.`, `  Relation deepLevelOf(place, place).`,
+const kyr = [`  Place mouth "the mouth" is room.`, `  Place hall "the hall" is room.`,
+  `  Place outside "outside" is room.`, `  Relation deepLevelOf(place, place).`,
   ...['mouth', 'hall'].map(r => `  Initially Assert deepLevelOf(${r}, pit_top).`),
-  `  Place pit_top "the top" is room at 5, 5.`,
+  `  Place pit_top "the top" is room.`,
   `  Passage out "the way in" is tunnel between outside and mouth taking 1 minute.`,
   `  Passage mouth_hall "the passage" is tunnel between mouth and hall taking 2 minutes.`,
   `  Company party "You" of 1 at hall.`,

@@ -1,9 +1,9 @@
 Module lowwater "Low Water" {
-  Place lock_stair "the lock stair" is room within ammerlin at 1, 3 outdoors.
-  Place ninth_lock "the Ninth Lock" is room within ammerlin at 1, 4 outdoors.
+  Place lock_stair "the lock stair" is room within ammerlin outdoors.
+  Place ninth_lock "the Ninth Lock" is room within ammerlin outdoors.
   Place lock_house "the lock-house" is building within ammerlin.
-  Place piet_room "the keeper's room" is room within lock_house at 0, 0.
-  Place intake_culvert "the intake culvert" is room within undercroft at 0, 0 underground.
+  Place piet_room "the keeper's room" is room within lock_house.
+  Place intake_culvert "the intake culvert" is room within undercroft underground.
   Passage third_stair "the Stair, from the Dyers' Walk down the Nine Locks" is steps between dyers_walk and lock_stair taking 20 minutes.
   Passage ninth_steps "the steps to the Ninth Lock" is steps between lock_stair and ninth_lock.
   Passage keeper_door "the lock-house door" is door between ninth_lock and piet_room.

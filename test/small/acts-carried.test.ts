@@ -6,8 +6,8 @@ import { PlayerView } from '../../src/presentation/player-view';
 // (ChoiceGrouping, Choice.act) and a journey gives it to the session (Journey.offer), which never has to find the act
 // again from the row's id through the frame (PlayerView.resolve, kept for the old transcripts' keys).
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place barn "the barn" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place barn "the barn" is room.
   Passage door "a door" is path between yard and barn.
   Company party "You" of 1 at yard.
   Action drive(actor: group) "Drive the beasts on" { Requires at(actor, yard). Time 1.

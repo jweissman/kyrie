@@ -16,7 +16,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // one command and bear one mark; the session says the word once the talk is open (FourAsks).
 // Setting-independent: a kitchen, a brother with two things to ask, on the kernel.
 const kitchen = `
-  Place kitchen "the kitchen" is room at 0, 0 indoors.
+  Place kitchen "the kitchen" is room indoors.
   Company party "You" of 1 at kitchen.
   Person brother "Wat" at kitchen { Role "your brother". Ancestry human. Peaceable. Pronouns he. }
   Initially Assert kin(party, brother).
@@ -35,7 +35,7 @@ const asked = (t: Tiny) => {
 // A girl with a bow on the green, with something to tell and willing to come along: her talk is led for the asking
 // to come (the awkward world's Wenna, test/support/hythe.ts).
 const green = `
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
   Person wenna "Wenna" at green { Role "a girl with a bow". Ancestry human. Peaceable. Pronouns she. }
   Entity mill_burned: fact "The mill at the ford burned in the spring.".
@@ -50,7 +50,7 @@ const green = `
   Goal false.`;
 // Someone who looks the company over as it comes up, and has a question of her own for it.
 const porch = `
-  Place porch "the porch" is room at 0, 0 outdoors.
+  Place porch "the porch" is room outdoors.
   Company party "You" of 1 at porch.
   Person nell "Nell" at porch { Role "your aunt". Ancestry human. Peaceable. Pronouns she. }
   Relation looked(group).

@@ -13,7 +13,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // More…, and a drawer with a blue question is a blue likeness: the likeness had been only what the glance led with,
 // and those it did not lead with were plain over drawers of blue questions (the warrior's walk, every turn).
 const green = `
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
   ${['ana', 'bel', 'cai', 'dun', 'eda', 'fen'].map((p, i) => `
   Person ${p} "${p.toUpperCase()}" at green { Role "a neighbour". Ancestry human. Peaceable. Pronouns she. }

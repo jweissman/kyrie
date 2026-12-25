@@ -4,19 +4,19 @@ Module tessary "What Tessary Owes" {
   // rooms that weigh whoever stands in them, and at the bottom the Balance, which makes a sworn promise binding in the
   // prima materium. The Scruples keep it. They were the drowned city's clerks; a thousand years beside the Balance have
   // made them pale, long-lived, unable to lie, and ruled like paper. Each pledged their name to it at birth.
-  Place strongrooms "the Strongrooms" is site within ossel at 2, 0.
+  Place strongrooms "the Strongrooms" is site within ossel.
   Place sr_head "the stair-head" is level within strongrooms.
   Place sr_halls "the halls of the Scruples" is level within strongrooms.
   Place sr_deep "the deep rooms" is level within strongrooms.
-  Place long_stair "the head of the Long Stair" is room within sr_head at 1, 0 underground.
-  Place antechamber "the Antechamber of Weights" is room within sr_halls at 1, 0 underground.
-  Place clerks_hall "the Hall of Clerks" is room within sr_halls at 1, 1 underground.
-  Place archive "the Archive of Instruments" is room within sr_halls at 0, 1 underground.
-  Place defaults_room "the Room of Defaults" is room within sr_halls at 0, 2 underground.
-  Place dormitory "the standing dormitory" is room within sr_halls at 2, 1 underground.
-  Place comptroller_office "the Comptroller's office" is room within sr_halls at 1, 2 underground.
-  Place gallery "the Gallery of Pans" is room within sr_deep at 1, 0 underground.
-  Place weighing_chamber "the Weighing Chamber" is room within sr_deep at 1, 1 underground.
+  Place long_stair "the head of the Long Stair" is room within sr_head underground.
+  Place antechamber "the Antechamber of Weights" is room within sr_halls underground.
+  Place clerks_hall "the Hall of Clerks" is room within sr_halls underground.
+  Place archive "the Archive of Instruments" is room within sr_halls underground.
+  Place defaults_room "the Room of Defaults" is room within sr_halls underground.
+  Place dormitory "the standing dormitory" is room within sr_halls underground.
+  Place comptroller_office "the Comptroller's office" is room within sr_halls underground.
+  Place gallery "the Gallery of Pans" is room within sr_deep underground.
+  Place weighing_chamber "the Weighing Chamber" is room within sr_deep underground.
   Passage long_stair_way "the Long Stair" is stair between long_stair and antechamber taking 20 minutes.
   Passage ante_door "the inner door of the Antechamber" is doorway between antechamber and clerks_hall.
   Passage archive_arch "the archive arch" is arch between clerks_hall and archive.

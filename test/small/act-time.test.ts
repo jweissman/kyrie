@@ -23,9 +23,9 @@ const woods = readFileSync('data/generation/town/woods.kyrt', 'utf8').split('\n'
 const from = woods.findIndex(l => l.startsWith('  Entity {t}_rite_asks')), to = woods.findIndex(l => /^ {2}Riddle /.test(l));
 const rite = woods.slice(from, woods.indexOf('  }', to) + 1).join('\n').replaceAll('{{t}_priest}', 'Mother Ash')
   .replaceAll('{t}_', '').replaceAll('{w}_', 'barrow_').replaceAll('{site}', 'the barrow');
-const shrine = `Place shrine "the shrine" is room at 0, 0. Company party "You" of 1 at shrine.
+const shrine = `Place shrine "the shrine" is room. Company party "You" of 1 at shrine.
   Person priest "Mother Ash" at shrine { Role "the shrine-keeper". Ancestry human. Peaceable. Pronouns she. }
-  Place wood_stones "the fallen stones" is room at 5, 0.
+  Place wood_stones "the fallen stones" is room.
   Entity wood_stones_known: fact "the stones". Entity barrow_named: fact "the barrow". Entity wood_door: fact "a door".
   Entity wood_mark: fact "a mark". Initially Assert established(wood_stones_known).
   Initially Assert knows(party, wood_stones_known).

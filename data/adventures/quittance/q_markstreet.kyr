@@ -23,8 +23,8 @@ Module quittance "Quittance" {
   Query ms_open() means state(ms_house, ms_whole) or state(ms_house, ms_alight).
   // ── Places: the house itself ────────────────────────────────────────────────────────────────────────────
   Place ms_nine_b "Number Nine, Mark Street" is building within brick.
-  Place ms_front "the front room of Number Nine" is room within ms_nine_b at 0, 0.
-  Place ms_kitchen "the kitchen of Number Nine" is room within ms_nine_b at 0, 1.
+  Place ms_front "the front room of Number Nine" is room within ms_nine_b.
+  Place ms_kitchen "the kitchen of Number Nine" is room within ms_nine_b.
   Passage ms_front_door "the front door of Number Nine" is door between mark_street and ms_front.
   Passage ms_kitchen_door "the kitchen door of Number Nine" is door between nine_yard and ms_kitchen.
   Passage ms_hall "the passage through the house" is passage between ms_kitchen and ms_front.

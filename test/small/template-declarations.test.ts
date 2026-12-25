@@ -97,8 +97,8 @@ describe('declarations that share a line', () => {
 
 describe('a work already written as declarations', () => {
   it('reads rooms and passages without parsing a fresh script and still parses any loose Kyr', () => {
-    const lines = ['  Place {w}_in "the porch" is room at 0, 0 outdoors.',
-      '  Place {w}_out "the gate" is room at 1, 0 outdoors.',
+    const lines = ['  Place {w}_in "the porch" is room outdoors.',
+      '  Place {w}_out "the gate" is room outdoors.',
       '  Passage {w}_walk "the walk" is path between {w}_in and {w}_out.'];
     const made = filled(lines, { w: 'w12' }), vocabulary = VocabularyContext.none.fork();
     expect(made.every(l => ModuleSource.is(l))).toBe(true);
@@ -111,7 +111,7 @@ describe('a work already written as declarations', () => {
       expect(work.module.entities).toEqual(plain.module.entities);
       expect(work.module.initial).toEqual(plain.module.initial);
       expect(parse).not.toHaveBeenCalled();
-      const mixed = WrittenKyr.of([...made, '  Place tower "the tower" is room at 2, 0.'], vocabulary);
+      const mixed = WrittenKyr.of([...made, '  Place tower "the tower" is room.'], vocabulary);
       expect(mixed.rooms()).toContain('tower');
       expect(parse).toHaveBeenCalledTimes(1);
     } finally { parse.mockRestore(); }

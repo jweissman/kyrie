@@ -6,8 +6,8 @@ import { Runner } from '../../src/cli/runner';
 // One resolution from the offer to rows that can be done (mission-22/doable-design.md, TB-12). A door on the way into
 // a hall, with a word that opens it: the scene offers the tries at the speaking door, each a row of its own.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place hall "the hall" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place hall "the hall" is room indoors.
   Passage gate "the gate" is door between yard and hall.
   Company party "You" of 1 at yard.
   Thing door "the speaking door" on gate { State shut blocking "A door of dark wood, with a mouth carved in it.".

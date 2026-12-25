@@ -1,21 +1,21 @@
 Module thrume "Thrume" {
-  Place scree "the scree road" is wilderness within fells at 0, 1.
-  Place hold "the Shoulder Hall" is site within fells at 1, 1.
-  Place glacier "the Shoulder glacier" is wilderness within fells at 1, 0.
+  Place scree "the scree road" is wilderness within fells.
+  Place hold "the Shoulder Hall" is site within fells.
+  Place glacier "the Shoulder glacier" is wilderness within fells.
   Place cellars "the glacier cellars" is level within hold.
-  Place scree_road "the top of the scree road" is room within scree at 0, 0.
-  Place gate_yard "the gate-yard" is room within hold at 1, 2.
-  Place kennels "the wolf-pens" is room within hold at 0, 2.
-  Place long_hall "the long hall" is room within hold at 1, 1.
-  Place thane_seat "the high seat" is room within hold at 1, 0.
-  Place hearth "the mothers' hearth" is room within hold at 0, 1.
-  Place barracks "the young bloods' house" is room within hold at 2, 1.
-  Place pens "the thrall-pens" is room within hold at 2, 2.
-  Place midden "the midden under the pens" is room within glacier at 2, 1.
-  Place glacier_foot "the glacier's foot" is room within glacier at 1, 1.
-  Place ice_cellar "the ice cellar" is room within cellars at 1, 0.
-  Place cage_room "the cage of ice" is room within cellars at 2, 0.
-  Place stair_head "the head of the Keepers' Stair" is room within cellars at 0, 0.
+  Place scree_road "the top of the scree road" is room within scree.
+  Place gate_yard "the gate-yard" is room within hold.
+  Place kennels "the wolf-pens" is room within hold.
+  Place long_hall "the long hall" is room within hold.
+  Place thane_seat "the high seat" is room within hold.
+  Place hearth "the mothers' hearth" is room within hold.
+  Place barracks "the young bloods' house" is room within hold.
+  Place pens "the thrall-pens" is room within hold.
+  Place midden "the midden under the pens" is room within glacier.
+  Place glacier_foot "the glacier's foot" is room within glacier.
+  Place ice_cellar "the ice cellar" is room within cellars.
+  Place cage_room "the cage of ice" is room within cellars.
+  Place stair_head "the head of the Keepers' Stair" is room within cellars.
   Initially Assert unlit(ice_cellar). Initially Assert unlit(cage_room). Initially Assert unlit(stair_head).
   Passage scree_climb "the last of the scree" is path between scree_road and gate_yard taking 30 minutes.
   Passage kennel_gate "the wolf-pen gate" is gate between gate_yard and kennels.

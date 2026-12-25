@@ -5,9 +5,9 @@ import { Tiny } from '../support/tiny';
 // it again with the bond intact. The probe's finding: an animal is led as an escort (acceptsEscort, following), not
 // enlisted as a member, and the bond (petted, tolerates) is a fact of the world that outlasts the parting.
 const country = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
-  Place field "the far field" is room at 2, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place field "the far field" is room outdoors.
   Passage gate "the gate" is path between yard and lane. Passage stile "the stile" is path between lane and field.
   Company party "You" of 1 at yard.
   Person bran "Bran" at yard { Role "a bay gelding". Species horse. Peaceable. Pronouns he. }

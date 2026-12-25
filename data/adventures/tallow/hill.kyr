@@ -4,11 +4,11 @@ Module tallow "Tallow Deep" {
   // The hill, from the village outward and downward. Four ways in: the Day-Level adit and the Rising (the foot), the
   // Swallow (the upland), and the Calx Way (the west road, buried).
   Place edge "Tallow Edge" is region within imbar.
-  Place foot "the foot of the Edge" is wilderness within edge at 1, 2.
-  Place swallet "Swallet" is settlement within edge at 1, 1.
-  Place upland "the Tallow upland" is wilderness within edge at 1, 0.
-  Place westway "the Tallow road" is wilderness within edge at 0, 1.
-  Place deep "Tallow Deep" is site within edge at 2, 1.
+  Place foot "the foot of the Edge" is wilderness within edge.
+  Place swallet "Swallet" is settlement within edge.
+  Place upland "the Tallow upland" is wilderness within edge.
+  Place westway "the Tallow road" is wilderness within edge.
+  Place deep "Tallow Deep" is site within edge.
   Place inn "the Chandler's Arms" is building within swallet.
   Place assay "the assay house" is building within swallet.
   Place store "Usk's store" is building within swallet.
@@ -20,60 +20,60 @@ Module tallow "Tallow Deep" {
   Place l5 "the foot of the Bore" is level within deep underground.
 
   // Above ground.
-  Place road "the Swallet road" is room within foot at 0, 0 outdoors.
-  Place lane "Swallet lane" is room within swallet at 0, 1 outdoors.
-  Place green "Swallet green" is room within swallet at 1, 1 outdoors.
-  Place taproom "the Chandler's Arms" is room within inn at 2, 0.
-  Place counter "the assayer's counter" is room within assay at 2, 2.
-  Place shop "Usk's store" is room within store at 0, 2.
-  Place bank "the bank below the Rising" is room within foot at 1, 0 outdoors.
-  Place rising_mouth "the mouth of the Rising" is room within foot at 2, 0 outdoors.
-  Place garden "the Brasiers' garden" is room within foot at 1, 1 outdoors.
-  Place adit_mouth "the Day-Level portal" is room within foot at 1, 2 outdoors.
-  Place upland_track "the upland track" is room within upland at 1, 2 outdoors.
-  Place scrub "the heather scrub" is room within upland at 1, 1 outdoors.
-  Place swallow_rim "the rim of the Swallow" is room within upland at 1, 0 outdoors.
-  Place west_end "the west road's end" is room within westway at 0, 1 outdoors.
-  Place calx_portal "the buried portal" is room within westway at 0, 0 outdoors.
+  Place road "the Swallet road" is room within foot outdoors.
+  Place lane "Swallet lane" is room within swallet outdoors.
+  Place green "Swallet green" is room within swallet outdoors.
+  Place taproom "the Chandler's Arms" is room within inn.
+  Place counter "the assayer's counter" is room within assay.
+  Place shop "Usk's store" is room within store.
+  Place bank "the bank below the Rising" is room within foot outdoors.
+  Place rising_mouth "the mouth of the Rising" is room within foot outdoors.
+  Place garden "the Brasiers' garden" is room within foot outdoors.
+  Place adit_mouth "the Day-Level portal" is room within foot outdoors.
+  Place upland_track "the upland track" is room within upland outdoors.
+  Place scrub "the heather scrub" is room within upland outdoors.
+  Place swallow_rim "the rim of the Swallow" is room within upland outdoors.
+  Place west_end "the west road's end" is room within westway outdoors.
+  Place calx_portal "the buried portal" is room within westway outdoors.
 
   // The Day-Level: the Brasiers' Company's works, sixty years gone.
-  Place adit "the adit" is room within l1 at 0, 1.
-  Place drift "the long drift" is room within l1 at 1, 1.
-  Place tally_room "the Tally-Room" is room within l1 at 2, 1.
-  Place smithy "the Company smithy" is room within l1 at 2, 0.
-  Place stores "the old stores" is room within l1 at 2, 2.
-  Place counting "the Company's counting-house" is room within l1 at 3, 1.
-  Place winding "the winding-house" is room within l1 at 4, 1.
-  Place rising_gallery "the Rising Gallery" is room within l1 at 0, 3.
-  Place bat_chimney "the bat chimney" is room within l1 at 1, 3.
+  Place adit "the adit" is room within l1.
+  Place drift "the long drift" is room within l1.
+  Place tally_room "the Tally-Room" is room within l1.
+  Place smithy "the Company smithy" is room within l1.
+  Place stores "the old stores" is room within l1.
+  Place counting "the Company's counting-house" is room within l1.
+  Place winding "the winding-house" is room within l1.
+  Place rising_gallery "the Rising Gallery" is room within l1.
+  Place bat_chimney "the bat chimney" is room within l1.
 
   // The Conduit: the Aenean waterworks.
-  Place settling "the Settling Cistern" is room within l2 at 0, 2.
-  Place aenean_walk "the Aenean service walk" is room within l2 at 1, 2.
-  Place spider_gallery "the Spider Gallery" is room within l2 at 2, 2.
-  Place upper_conduit "the Upper Conduit" is room within l2 at 3, 2.
-  Place swallow_foot "the foot of the Swallow" is room within l2 at 4, 2.
-  Place sluice_house "the sluice-house" is room within l2 at 3, 1.
-  Place shaft_head "the head of the Blind Shaft" is room within l2 at 4, 0.
+  Place settling "the Settling Cistern" is room within l2.
+  Place aenean_walk "the Aenean service walk" is room within l2.
+  Place spider_gallery "the Spider Gallery" is room within l2.
+  Place upper_conduit "the Upper Conduit" is room within l2.
+  Place swallow_foot "the foot of the Swallow" is room within l2.
+  Place sluice_house "the sluice-house" is room within l2.
+  Place shaft_head "the head of the Blind Shaft" is room within l2.
 
   // The Cistern: a hall for a river to settle in, and what the miners found in it.
-  Place sump "the sump of the Blind Shaft" is room within l3 at 4, 0.
-  Place north_walk "the north walk" is room within l3 at 3, 0.
-  Place foremans_office "the Foreman's office" is room within l3 at 2, 0.
-  Place cistern_hall "the Cistern Hall" is room within l3 at 2, 2.
-  Place south_landing "the south landing" is room within l3 at 0, 3.
-  Place tally_wall "the Tally-Wall" is room within l3 at 0, 1.
-  Place the_cap "the Cap" is room within l3 at 3, 3.
+  Place sump "the sump of the Blind Shaft" is room within l3.
+  Place north_walk "the north walk" is room within l3.
+  Place foremans_office "the Foreman's office" is room within l3.
+  Place cistern_hall "the Cistern Hall" is room within l3.
+  Place south_landing "the south landing" is room within l3.
+  Place tally_wall "the Tally-Wall" is room within l3.
+  Place the_cap "the Cap" is room within l3.
 
   // The Bore: older than the Cistern, and not for water.
-  Place breach "the Brasiers' Breach" is room within l4 at 3, 0.
-  Place ossuary "the Ossuary" is room within l4 at 4, 0.
-  Place gate_house "the gate-house of the Calx Way" is room within l4 at 5, 0.
-  Place gear_hall "the Gear-Hall" is room within l5 at 3, 3.
-  Place quiet_gallery "the Quiet Gallery" is room within l5 at 2, 4.
-  Place dial_room "the Dial" is room within l5 at 1, 4.
-  Place calx_inner "the inside of the buried portal" is room within l4 at 7, 0.
-  Place calx_way "the Calx Way" is room within l4 at 6, 0.
+  Place breach "the Brasiers' Breach" is room within l4.
+  Place ossuary "the Ossuary" is room within l4.
+  Place gate_house "the gate-house of the Calx Way" is room within l4.
+  Place gear_hall "the Gear-Hall" is room within l5.
+  Place quiet_gallery "the Quiet Gallery" is room within l5.
+  Place dial_room "the Dial" is room within l5.
+  Place calx_inner "the inside of the buried portal" is room within l4.
+  Place calx_way "the Calx Way" is room within l4.
 
   Initially Assert unlit(adit). Initially Assert unlit(drift). Initially Assert unlit(smithy). Initially Assert unlit(stores).
   Initially Assert unlit(counting). Initially Assert unlit(winding). Initially Assert unlit(rising_gallery).

@@ -9,8 +9,8 @@ import { Tiny } from '../support/tiny';
 // topic never offered, with nothing failed. Here the world's rules throw from the second act on: the walk says the
 // error, with the step and the act it came on, and the reach line and its detail say it as an error.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place barn "the barn" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place barn "the barn" is room.
   Passage door "the barn door" is door between yard and barn taking 1 minutes.
   Company party "You" of 1 at yard.
   Goal false.`;

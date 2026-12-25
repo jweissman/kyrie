@@ -15,9 +15,9 @@ import { Doable } from '../../src/presentation/doable';
 // terminal leads with the very four the engine offers. A yard with a well, a dog, a carter, a gate and a door, and a
 // bare loft.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 0, 1 outdoors.
-  Place kitchen "the kitchen" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place kitchen "the kitchen" is room.
   Passage gate "the yard gate" is path between yard and lane.
   Passage door "the back door" is path between yard and kitchen.
   Thing well "the well" at yard { State full "The well is full.". Change draw "Draw a bucket" from full to full. }
@@ -80,7 +80,7 @@ describe('the scene\'s offer', () => {
   // Where there is less, what there is, and nothing made up; one wait among the four while there is anything else to
   // do, its other lengths the Wait lens's ("Wait" beside "Wait an hour" was one choice told twice: M22's review).
   it('offers what there is where there is less, nothing made up, and one wait beside the rest', async () => {
-    const t = await Tiny.start(`Place loft "the loft" is room at 0, 0. Company party "You" of 1 at loft.`, { horizon: ['probing', 'services'] });
+    const t = await Tiny.start(`Place loft "the loft" is room. Company party "You" of 1 at loft.`, { horizon: ['probing', 'services'] });
     const offer = t.glance.offer!, legal = PlayerView.choices(t.campaign).length;
     expect(offer.primary.length).toBeGreaterThan(0);
     expect(offer.primary.length).toBeLessThanOrEqual(Math.min(4, legal));

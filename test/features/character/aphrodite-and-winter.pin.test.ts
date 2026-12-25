@@ -9,7 +9,7 @@ import type { Creature } from '../../../src/creature';
 // assets/winter.png). Each is a charm of the catalog (data/catalog/items/arcana.json) as the three are: a quality one
 // higher carried and two worn, and a technique lent once a day at a cost in blood. Its price and its gift are Kyr's
 // (data/rules/arcana.kyr), each proved in a fragment on the arcana's own horizon (as the-black-cards.pin).
-const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Place lane "the lane" is room at 1, 0 outdoors. '
+const yard = 'Place yard "the yard" is room outdoors. Place lane "the lane" is room outdoors. '
   + 'Passage gate "the gate" is door between yard and lane. Company party "You" of 1 at yard. Goal false.';
 const one = (gear: string[]) => [{ name: 'Aud', raceId: 'human' as const, classId: 'warrior' as const, gear }];
 async function holding(gear: string[], more = '') {

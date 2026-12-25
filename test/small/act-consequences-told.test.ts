@@ -8,8 +8,8 @@ import { ActConsequences } from '../../src/campaign/act-consequences';
 // own sentence where no line of the engine's told them (ToldConsequences): a thing come into the company, coin gained,
 // someone joining. A thing a resolution took is told by its own line, once.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place nowhere "nowhere" is room at 9, 9 indoors.
+  Place yard "the yard" is room outdoors.
+  Place nowhere "nowhere" is room indoors.
   Company party "You" of 1 at yard.
   Kind bone_comb "a bone comb" is treasure worth 2 weighing 1.
   Item comb "a bone comb" is bone_comb at yard.
@@ -58,8 +58,8 @@ describe('what an act did, told (OR-8131)', () => {
       'You gather a bone comb and a purse of fourteen silver pennies.']);
   });
   const gate = (dropped: string) => `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place close "the close" is room at 1, 0 outdoors.
+  Place green "the green" is room outdoors.
+  Place close "the close" is room outdoors.
   Passage gate "the lych-gate" is gate between green and close.
   Company party "You" of 1 at green.
   Thing rope "the rope across the gate" on gate {

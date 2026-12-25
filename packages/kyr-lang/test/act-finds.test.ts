@@ -6,7 +6,7 @@ import { ActFinds, KyrInterpreter, World } from 'kyr-lang';
 // which variable. The reference's reading; the host's is held to the same in test/small/at-moves.
 class Found {
   static readonly module = (KyrInterpreter.check(`Module w "W" {
-    Kind thing. Relation lit(place). Place hall "the hall" is room at 0, 0. Place yard "the yard" is room at 1, 0.
+    Kind thing. Relation lit(place). Place hall "the hall" is room. Place yard "the yard" is room.
     Entity lamp: thing "a lamp". Company party "You" of 1 at hall. Initially Assert at(lamp, hall).
     Action take(actor: group) "Take the lamp" { Requires at(lamp, ?p). On success { Retract at(lamp, ?p). } }
     Action light(actor: group) "Light both" { On success { Assert lit(hall). Assert lit(yard). } }

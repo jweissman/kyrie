@@ -1,7 +1,7 @@
 Module chapter "A country beyond, with an ending of its own" {
   Entity party: group "Your company".
   Place beyond "the country beyond" is wilderness.
-  Place shrine "the shrine" is room within beyond at 0, 0.
+  Place shrine "the shrine" is room within beyond.
   Place yard_in "where the road comes in" is room.
   Passage road_in "the road in" is path between yard_in and shrine taking 10 minutes.
   Thing bell "the shrine bell" at shrine {

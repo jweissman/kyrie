@@ -13,8 +13,8 @@ import { Tiny } from '../support/tiny';
 // world, and a town word goes to from it: its merchant hears it, a day after, as it ended.
 class Milled {
   static start(near = ''): Promise<Tiny> {
-    return Tiny.start(`Place ley "Ley" is settlement. Place ley_green "the green" is room within ley at 0, 0 outdoors.
-  Place mill "the mill on the brook" is room at 2, 0 outdoors.
+    return Tiny.start(`Place ley "Ley" is settlement. Place ley_green "the green" is room within ley outdoors.
+  Place mill "the mill on the brook" is room outdoors.
   Passage brook_way "the brook path" is path between ley_green and mill taking 5 minutes.
   Person miller "Abel" at mill { Role "a miller". Peaceable. }
   Person rose "Rose" at ley_green { Role "a merchant". Peaceable. Pronouns she. }

@@ -12,7 +12,7 @@ import type { CampaignEvent } from '../../src/record/command-event';
 // Morrow's own words name him without his role ("Captain Morrow"), so it was neither found nor let go: it is found
 // by the rule's actual assertion of assails, regardless of binding order or how the band is named.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Person sentry "Captain Rook, a sentry" at yard { Role "a sentry". Ancestry human. Calling warrior. Level 1.
     Temperament territorial. Lair yard. Warns "Rook turns, his spear already out.".
     Comes "Rook comes at you across the cobbles.". }

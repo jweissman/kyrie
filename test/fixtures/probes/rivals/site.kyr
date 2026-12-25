@@ -1,6 +1,6 @@
 Module rivals "Endings that hold at once" {
   Place tower "the bell tower" is site.
-  Place belfry "the belfry" is room within tower at 0, 0.
+  Place belfry "the belfry" is room within tower.
   Company party "You" of 1 at belfry.
   Thing lantern "the lantern" at belfry {
     State unlit "A lantern hangs unlit from a hook.".

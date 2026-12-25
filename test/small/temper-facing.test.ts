@@ -11,9 +11,9 @@ import { Tiny } from '../support/tiny';
 // scripts/performance/asks-oracle.ts held the golden walk's record, the lazy placements' and five lives led by the
 // page byte for byte.
 const world = `
-  Place yard "the yard" is room at 0, 0 underground.
-  Place hall "the hall" is room at 1, 0 underground.
-  Place den "the den" is room at 2, 0 underground.
+  Place yard "the yard" is room underground.
+  Place hall "the hall" is room underground.
+  Place den "the den" is room underground.
   Passage arch "the arch" is passage between yard and hall.
   Passage crawl "the crawl" is passage between hall and den.
   Person rats "the rats" at hall { Role "what lives here". Species rat. Numbers 2. Level 1. Temperament savage. }
@@ -74,9 +74,9 @@ const band = (id: string, at: string) => `
     Temperament territorial. }
   Initially Assert bargains(${id}). Initially Assert plea(${id}, no_fight).`;
 const begging = (far: number) => `
-  Place yard "the yard" is room at 0, 0.
-  Place hall "the hall" is room at 1, 0.
-  Place den "the den" is room at 2, 0.
+  Place yard "the yard" is room.
+  Place hall "the hall" is room.
+  Place den "the den" is room.
   Passage arch "the arch" is doorway between yard and hall taking 1 minute.
   Passage crawl "the crawl" is doorway between hall and den taking 1 minute.
   Entity no_fight: fact "'No fight,' says one of them. 'You pass.'".

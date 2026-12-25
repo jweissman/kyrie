@@ -8,30 +8,30 @@ Module censer_hill "Censer Hill" {
   Entity custody_writ: fact "A custody writ".
   Entity reading_the_dead: capability "Reading the dead".
 
-  Place censer_hill "Censer Hill foundry" is site within march at 2, 1.
+  Place censer_hill "Censer Hill foundry" is site within march.
   Place works "The bell foundry" is level within censer_hill.
   Place refuge "The flood refuge" is level within censer_hill.
   Place ossuary "The ossuary" is level within censer_hill.
 
-  Place yard "Foundry yard" is room within censer_hill at 0, 0.
-  Place drain_mouth "Drain mouth" is room within censer_hill at 0, 2.
-  Place vestibule "Surveyor's vestibule" is room within works at 1, 0.
-  Place workshop "Bell workshop" is room within works at 1, 1.
-  Place stores "Dry stores" is room within works at 2, 0.
-  Place boiler "The valve chamber" is room within works at 2, 1.
-  Place gallery "Casting gallery" is room within works at 1, 2.
-  Place hoist "Hoist room" is room within works at 2, 2.
-  Place hall "Flood hall" is room within refuge at 1, 1.
-  Place landing "Hoist landing" is room within refuge at 2, 2.
-  Place kitchen "Refuge kitchen" is room within refuge at 1, 2.
-  Place name_room "Name room" is room within refuge at 0, 2.
-  Place sluice "Sluice walk" is room within refuge at 1, 0.
-  Place lower "Limestone stair" is room within ossuary at 1, 0.
-  Place crypt "Family crypt" is room within ossuary at 0, 1.
-  Place court "Custodian's court" is room within ossuary at 1, 1.
-  Place vault "Named vault" is room within ossuary at 1, 2.
-  Place founders "Founders' gallery" is room within ossuary at 2, 1.
-  Place chalk "Chalk fault" is room within ossuary at 2, 0.
+  Place yard "Foundry yard" is room within censer_hill.
+  Place drain_mouth "Drain mouth" is room within censer_hill.
+  Place vestibule "Surveyor's vestibule" is room within works.
+  Place workshop "Bell workshop" is room within works.
+  Place stores "Dry stores" is room within works.
+  Place boiler "The valve chamber" is room within works.
+  Place gallery "Casting gallery" is room within works.
+  Place hoist "Hoist room" is room within works.
+  Place hall "Flood hall" is room within refuge.
+  Place landing "Hoist landing" is room within refuge.
+  Place kitchen "Refuge kitchen" is room within refuge.
+  Place name_room "Name room" is room within refuge.
+  Place sluice "Sluice walk" is room within refuge.
+  Place lower "Limestone stair" is room within ossuary.
+  Place crypt "Family crypt" is room within ossuary.
+  Place court "Custodian's court" is room within ossuary.
+  Place vault "Named vault" is room within ossuary.
+  Place founders "Founders' gallery" is room within ossuary.
+  Place chalk "Chalk fault" is room within ossuary.
 
   Initially Assert unlit(hall). Initially Assert unlit(landing). Initially Assert unlit(kitchen). Initially Assert unlit(name_room).
   Initially Assert unlit(sluice). Initially Assert unlit(lower). Initially Assert unlit(crypt). Initially Assert unlit(court).

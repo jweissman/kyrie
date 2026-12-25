@@ -13,7 +13,7 @@ import { LooseCoin } from '../support/loose-coin';
 // where they lie, not behind a look at them (a thing's Change and a closer look had made a page of two rows); pressed
 // once, the coin is the company's, and how much is told at once.
 const vault = [`
-  Place vault "the vault" is room at 0, 0 indoors.
+  Place vault "the vault" is room indoors.
   Company party "You" of 1 at vault.
   Goal false.`, ...DeepRooms.coins('vault', 9)].join('\n');
 const gold = (t: Tiny) => t.world.number(ModuleWriter.call('quantity', 'party', 'gold'));

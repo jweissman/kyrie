@@ -13,8 +13,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // a place and a perception of its own, its knowledge passed on rejoining or by an act. Not to be made green by a case
 // for owls.
 const keep = `
-  Place gate "outside the gate" is room at 0, 0 outdoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
+  Place gate "outside the gate" is room outdoors.
+  Place yard "the yard" is room outdoors.
   Passage wall "the wall" is door between gate and yard.
   Thing gatedoor "the yard gate" on wall { State barred blocking "The yard gate is barred from within.". }
   Company party "You" of 1 at gate.

@@ -3,20 +3,20 @@ Module latethunder "The Late Thunder" {
   // thunder did not follow. Sound has walked down the Long Field since, a yard at a time, and will reach Brattle green on the
   // third evening. The light of the bolt still stands in the oak, and in it a girl.
   Place country "the Brattle Cleugh" is region within imbar.
-  Place cleugh_road "the Cleugh road" is wilderness within country at 0, 0.
-  Place brattle "Brattle" is settlement within country at 0, 1.
-  Place long_field_site "the Long Field" is wilderness within country at 1, 1.
-  Place rise "Cairn Rise" is site within country at 1, 2. Initially Assert landform(rise, land_barrow).
+  Place cleugh_road "the Cleugh road" is wilderness within country.
+  Place brattle "Brattle" is settlement within country.
+  Place long_field_site "the Long Field" is wilderness within country.
+  Place rise "Cairn Rise" is site within country. Initially Assert landform(rise, land_barrow).
   Place dry_ear "the Dry Ear" is building within brattle.
   Place mill "Ashgrove's mill" is building within brattle.
   Place belfry "St Merewen's belfry" is building within brattle.
-  Place road "the end of the Cleugh road" is room within cleugh_road at 0, 0 outdoors.
-  Place green "Brattle green" is room within brattle at 1, 1 outdoors.
-  Place taproom "the taproom of the Dry Ear" is room within dry_ear at 0, 1.
-  Place mill_floor "the mill floor" is room within mill at 2, 1.
-  Place ringing_chamber "the ringing chamber" is room within belfry at 1, 0.
-  Place long_field "the Long Field" is room within long_field_site at 0, 0 outdoors.
-  Place oak "the Hanging Oak" is room within rise at 0, 0 outdoors.
+  Place road "the end of the Cleugh road" is room within cleugh_road outdoors.
+  Place green "Brattle green" is room within brattle outdoors.
+  Place taproom "the taproom of the Dry Ear" is room within dry_ear.
+  Place mill_floor "the mill floor" is room within mill.
+  Place ringing_chamber "the ringing chamber" is room within belfry.
+  Place long_field "the Long Field" is room within long_field_site outdoors.
+  Place oak "the Hanging Oak" is room within rise outdoors.
   Passage coming_in "the last of the Cleugh road" is road between road and green taking 10 minutes.
   Passage dry_ear_door "the Dry Ear's door" is door between green and taproom.
   Passage mill_door "the mill door" is door between green and mill_floor.

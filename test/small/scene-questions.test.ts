@@ -49,7 +49,7 @@ OSK (CONT'D). Down the hoist with you, then.
 `;
 const lowered = (text: string): string => SceneLowering.texts([{ file: 'loft.scene', text }], phrases)[0]!.kyr;
 const body = (kyr: string): string => kyr.trimEnd().split('\n').slice(1, -1).join('\n');
-const prelude = 'Place loft "the loft" is room at 0, 0. Place yard "the yard" is room at 1, 0 outdoors.\n'
+const prelude = 'Place loft "the loft" is room. Place yard "the yard" is room outdoors.\n'
   + 'Company party "You" of 1 at loft.';
 const refused = (text: string): string => {
   try { lowered(text); } catch (e) { return (e as Error).message; }

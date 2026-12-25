@@ -19,10 +19,10 @@ const breach = (t: Tiny) => GoldBreach.of(t.campaign, t.glance, t.screen);
 // The commoner's living, in small (data/standing/labour): the store hires by day, the house wants wood split at any
 // hour. From the green after dark the gold had led into the store, and in the store there was nothing for the aim.
 const town = `
-  Place town "Holm" is settlement at 0, 0.
-  Place yard "the yard" is room within town at 0, 0 outdoors.
-  Place shop "the store" is room within town at 1, 0 indoors.
-  Place inn "the inn" is room within town at 0, 1 indoors.
+  Place town "Holm" is settlement.
+  Place yard "the yard" is room within town outdoors.
+  Place shop "the store" is room within town indoors.
+  Place inn "the inn" is room within town indoors.
   Passage door "the store's door" is door between yard and shop.
   Passage inn_door "the inn's door" is door between yard and inn.
   Company party "You" of 1 at yard. Initially Set quantity(party, gold) to 5.
@@ -73,13 +73,13 @@ describe('work to be had at certain hours', () => {
 // Work taken in a room of the barrow under the woods, the stair to it never been down, and hidden till the stones over
 // it are seen: five lives of twenty had stood about the town, some forty turns each, told that nothing bore on it.
 const woods = (hidden = '', aim = 'Objective aim when not been(party, back) toward back "Clear the beetles out of the back-stone.".') => `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place edge "the edge of the woods" is room at 1, 0 outdoors.
-  Place stones "the fallen stones" is room at 2, 0 outdoors.
-  Place stair "the stair under the stones" is room at 2, 1 underground 1 down.
-  Place barrow "the barrow" is site at 3, 1.
-  Place mouth "the forecourt" is room within barrow at 0, 0 underground 1 down.
-  Place back "the back-stone" is room within barrow at 1, 0 underground 1 down.
+  Place green "the green" is room outdoors.
+  Place edge "the edge of the woods" is room outdoors.
+  Place stones "the fallen stones" is room outdoors.
+  Place stair "the stair under the stones" is room underground 1 down.
+  Place barrow "the barrow" is site.
+  Place mouth "the forecourt" is room within barrow underground 1 down.
+  Place back "the back-stone" is room within barrow underground 1 down.
   Passage path "the path" is path between green and edge.
   Passage ride "the old ride" is path between edge and stones.
   Passage steps "the steps between the stones" is stair between stones and stair hidden until door.
@@ -119,7 +119,7 @@ describe('an aim in a place no known way comes to', () => {
 
 // The heir's debt: no act meets it, only the day and the coin in the purse then.
 describe('an aim that ends on a day', () => {
-  const debt = (coin: number) => `Place yard "the yard" is room at 0, 0 outdoors.
+  const debt = (coin: number) => `Place yard "the yard" is room outdoors.
     Company party "You" of 1 at yard. Initially Set quantity(party, gold) to ${coin}.
     Relation called(group).
     Event met when watch(clock) >= 576 and not called(party) and quantity(party, gold) >= 100 "He is paid." then {
@@ -137,7 +137,7 @@ describe('an aim that ends on a day', () => {
 
 // A thing to be mended before a day is no wait for that day: the sea-gate of Iscoed, before the spring tide.
 it('says no day to wait for where something else would end the aim', async () => {
-  const t = (await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors. Place gate "the sea-gate" is room at 1, 0 outdoors.
+  const t = (await Tiny.start(`Place yard "the yard" is room outdoors. Place gate "the sea-gate" is room outdoors.
     Company party "You" of 1 at yard. Relation mended(group). Relation flooded(group).
     Action mend(actor: group, site: place) "Mend the gate" {
       Requires able(actor) and at(actor, site) and at(actor, gate). On success { Assert mended(actor). } }
@@ -151,11 +151,11 @@ it('says no day to wait for where something else would end the aim', async () =>
 // dead end of it, where the page had said the site was still to be explored, or nothing at all.
 describe('an aim in a site whose way on is held', () => {
   const hold = `
-    Place moor "the moor" is room at 0, 0 outdoors.
-    Place hold "the old hold" is site at 1, 0.
-    Place hall "the hall" is room within hold at 0, 0 indoors.
-    Place recess "the recess" is room within hold at 0, 1 indoors.
-    Place den "the den" is room within hold at 1, 0 indoors.
+    Place moor "the moor" is room outdoors.
+    Place hold "the old hold" is site.
+    Place hall "the hall" is room within hold indoors.
+    Place recess "the recess" is room within hold indoors.
+    Place den "the den" is room within hold indoors.
     Passage arch "the arch" is door between moor and hall.
     Passage niche "the niche" is doorway between hall and recess.
     Passage gap "the gap" is doorway between hall and den.

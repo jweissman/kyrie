@@ -22,7 +22,7 @@ import type { Choice } from '../../src/presentation/choice-list';
 // What still asks is its likeness, pressed: the engine's focus (focus:ask, the session's own, no time), its acts the
 // rows of the place's question with Back fourth and what it is said above them, drawn in the resting scene.
 const table = `
-  Place parlour "the parlour" is room at 0, 0.
+  Place parlour "the parlour" is room.
   Company party "You" of 1 at parlour.
   Thing cards "the cards on the table" at parlour {
     State dealt "The cards lie dealt.". State turned "One more card is turned.". State gathered "The cards are gathered.".
@@ -77,7 +77,7 @@ describe('a thing of several acts, looked at', () => {
   }, 60000);
   // An animal's likeness opened a page of the page's own (its acts are rows of the scene, and no row looks at it).
   it('is asked by the likeness of an animal, its acts the rows', async () => {
-    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+    const t = await Tiny.start(`Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
       Person fly "Fly" at yard { Role "the yard dog". Species dog. Peaceable. } Goal false.`, { horizon: ['inhabitants'] });
     const fly = framed(t).question!.resting!.scene.subjects.find(x => x.kind === 'animal')!;
     expect(fly.choices.length).toBeGreaterThan(0);

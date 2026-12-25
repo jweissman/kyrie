@@ -7,12 +7,12 @@ import { Tiny } from '../support/tiny';
 // however its fight would go, the snare is still the step (the goblins of talirawe's adit).
 type Temper = 'savage' | 'wary';
 const works = (beset?: Temper) => `
-  Place moor "the moor" is room at 0, 0 outdoors.
-  Place works "the workings" is site at 0, 1.
-  Place mouth "the mouth" is room within works at 0, 1 outdoors.
-  Place shaft "the shaft bottom" is room within works at 0, 2 indoors.
-  Place hall "the hall" is room within works at 0, 3 indoors.
-  Place den "the den" is room within works at 1, 2 indoors.
+  Place moor "the moor" is room outdoors.
+  Place works "the workings" is site.
+  Place mouth "the mouth" is room within works outdoors.
+  Place shaft "the shaft bottom" is room within works indoors.
+  Place hall "the hall" is room within works indoors.
+  Place den "the den" is room within works indoors.
   Passage track "the track" is path between moor and mouth.
   Passage way_in "the way in" is path between mouth and shaft.
   Passage run "the run" is path between shaft and hall.

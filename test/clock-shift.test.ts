@@ -29,7 +29,7 @@ class Late {
   }
   // A module of timers, read every way (see the last case).
   static readonly files: Record<string, string> = {
-    'cs/a/site.kyr': `Module a "A" { Place field "Field" is wilderness. Place room "Room" is room within field at 0, 0.
+    'cs/a/site.kyr': `Module a "A" { Place field "Field" is wilderness. Place room "Room" is room within field.
       Company party "You" of 1 at room. Goal false. }`,
     'cs/a/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'] }),
     'cs/b/site.kyr': `Module b "B" { Place yard "Yard" is site.

@@ -8,8 +8,8 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // words, the charge never having gone off. The world's warning holds only while the company stays (inhabitants.kyr's
 // temper_let_go): said so, and kept: stood against, it goes off at once; gone from, it is let go.
 const crossing = `
-  Place yard "the crossing" is room at 0, 0.
-  Place lane "the lane" is room at 1, 0.
+  Place yard "the crossing" is room.
+  Place lane "the lane" is room.
   Passage arch "the arch" is path between lane and yard taking 15 minutes.
   Company party "You" of 1 at lane.
   Person charge "a blasting charge" at yard { Role "a charge". Device bomb. Level 1. Temperament obedient. Lair yard. }

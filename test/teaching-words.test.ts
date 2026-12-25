@@ -15,7 +15,7 @@ describe('a rule that teaches as it speaks', () => {
   it('is told in its own words, the fact noted for the journal', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'tq/site.kyr': `Module tq "Teach" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Entity bell_rang: fact "The bell of the yard rang at the first hour, once.".
         Rule bell when watch(clock) >= 1 and not knows(party, bell_rang)
           says "Somewhere across the yard a bell rings, once." teaches bell_rang { } }`,

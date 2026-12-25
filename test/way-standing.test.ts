@@ -20,7 +20,7 @@ describe('who is there in the dark', () => {
   it('is heard, and nothing is shown of how hurt or how hardy they are', async () => {
     const { OverlayBundleSource } = await import('../src/campaign/overlay-bundle-source');
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
-      'dark/site.kyr': `Module dark "In the dark" { Place hill "the hill" is site. Place cave "the cave" is room within hill at 0, 0.
+      'dark/site.kyr': `Module dark "In the dark" { Place hill "the hill" is site. Place cave "the cave" is room within hill.
         Company party "You" of 1 at cave. Initially Assert unlit(cave).
         Person goblins "the goblins" at cave { Role "goblins at their fire". Species goblin. Numbers 3. Peaceable. } }`,
       'dark/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],

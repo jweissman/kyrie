@@ -30,7 +30,7 @@ describe('a row witnessed by what its mark was made of', () => {
 // promise broken wherever the save was made): kept where it struck, and on the one roll else.
 describe('a risk run, judged by the one roll a copy of the world replays', () => {
   const cellar = (against: number) => Tiny.start(`
-    Place cellar "the cellar" is room at 0, 0.
+    Place cellar "the cellar" is room.
     Hazard fall "A fall on the steps" means { Deal (1) physical damage to ally unless dexterity save against (${against}). }
     Action climb(actor: group, whoever: member) "Climb the broken steps; {whoever} goes first" {
       Requires able(actor) and at(actor, cellar) and memberOf(whoever, actor) and awake(whoever).

@@ -22,9 +22,9 @@ describe('World › Environmental interaction and puzzles', () => {
   // The shape of Iscoed's sea-gate (data/goings-on/iscoed-gate): a key and a slate in one room; a door in another that
   // opens only to the key, and only at the hour the slate tells, when the sea's weight is off it.
   const works = `
-  Place cell "the tide-room" is room at 0, 0.
-  Place gallery "the gallery" is room at 1, 0.
-  Place beyond "the undercroft" is room at 2, 0.
+  Place cell "the tide-room" is room.
+  Place gallery "the gallery" is room.
+  Place beyond "the undercroft" is room.
   Company party "You" of 1 at cell.
   Kind key_kind "a bronze key" is gear worth 1 weighing 1 described "A key with a wave on its bow.".
   Kind slate_kind "a tide-slate" is document teaching tides worth 1 weighing 1 described "The water is low at four.".

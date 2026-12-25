@@ -16,10 +16,10 @@ import { Runner } from '../../src/cli/runner';
 // with, saying who told of it, and the four where it was told do not move under it; and a place told of that no
 // known way reaches breaks the telling's contract.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place court "the well-court" is room at 0, 1 outdoors.
-  Place lane "the tanners' lane" is room at 1, 1 outdoors.
-  Place vault "the sealed vault" is room at 5, 5.
+  Place yard "the yard" is room outdoors.
+  Place court "the well-court" is room outdoors.
+  Place lane "the tanners' lane" is room outdoors.
+  Place vault "the sealed vault" is room.
   Passage arch "the arch" is path between yard and court.
   Passage alley "the alley" is path between court and lane.
   Company party "You" of 1 at yard.

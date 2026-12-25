@@ -15,8 +15,8 @@ title: The Harbour
 cast: ama (the harbourmaster)
 ---
 \`\`\`kyr
-Place quay "the quay" is room at 0, 0 outdoors.
-Place loft "the sail-loft" is room at 1, 0 indoors.
+Place quay "the quay" is room outdoors.
+Place loft "the sail-loft" is room indoors.
 Person ama "Ama Venn" at quay { Role "the harbourmaster". Pronouns she. Peaceable. }
 Relation paid(group).
 \`\`\`

@@ -6,8 +6,8 @@ import { Played } from '../support/played';
 // company had "set out from the still water off the quay in the full of the afternoon, the road pale with dust", the
 // travel voice's setting out read for a road whatever the passage. A ferry puts out; a road is walked.
 const mere = (kind: string) => `
-  Place quay "the quay" is room at 0, 0 outdoors.
-  Place far "the far shore" is room at 3, 0 outdoors.
+  Place quay "the quay" is room outdoors.
+  Place far "the far shore" is room outdoors.
   Passage crossing "the water to the far shore" is ${kind} between quay and far taking 1 hour.
   Company party "You" of 1 at quay.
   Goal false.`;

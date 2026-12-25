@@ -9,7 +9,7 @@ import { Played } from './support/played';
 // hold a room sings, once an evening, for what the room throws. In a taproom of its own (OR-9510: it had drawn kite
 // and stood in its first town's taproom), the host letting a bed as an inn's keeper does.
 const taproom = `
-  Place taproom "the taproom" is room at 0, 0 indoors.
+  Place taproom "the taproom" is room indoors.
   Company party "You" of 1 at taproom.
   Person keeper "Wat" at taproom { Profession innkeeper. Peaceable.
     Offers lodging "a bed upstairs" for 2 coin. }

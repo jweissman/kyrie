@@ -2,21 +2,21 @@ Module corrow "Let One Remember" {
   Place cookhouse "the cookhouse" is building within hornwake.
   Place watch_hut_b "the Horn Watch" is building within hornwake.
   Place pavilion_b "the Hartmark pavilion" is building within hornwake.
-  Place horn_foot "the horn" is room within hornwake at 1, 0.
-  Place hoist_feet "the hoist-feet" is room within hornwake at 2, 0.
-  Place wagons "the wagon horseshoe" is room within hornwake at 1, 1.
-  Place tail "the tail" is room within hornwake at 0, 0.
-  Place cook_room "the cookhouse" is room within cookhouse at 0, 1.
-  Place watch_hut "the Horn Watch hut" is room within watch_hut_b at 2, 1.
-  Place pavilion "the Hartmark pavilion" is room within pavilion_b at 1, 2.
-  Place askew_gate "the gate of the Askew farm" is room within plateau at 1, 2.
-  Place hesk_yard "the farm below Hesk Dene" is room within plateau at 1, 1.
-  Place toppled "the toppled stations" is room within plateau at 2, 1.
-  Place furrow "the furrow" is room within plateau at 1, 0.
-  Place socket_south "the south shore of the Socket" is room within socket_country at 1, 1.
-  Place survey_station "the Lusk survey station" is room within socket_country at 0, 1.
-  Place socket_shelf "the bollard shelf" is room within socket_country at 1, 0.
-  Place socket_north "the north shore of the Socket" is room within socket_country at 2, 0.
+  Place horn_foot "the horn" is room within hornwake.
+  Place hoist_feet "the hoist-feet" is room within hornwake.
+  Place wagons "the wagon horseshoe" is room within hornwake.
+  Place tail "the tail" is room within hornwake.
+  Place cook_room "the cookhouse" is room within cookhouse.
+  Place watch_hut "the Horn Watch hut" is room within watch_hut_b.
+  Place pavilion "the Hartmark pavilion" is room within pavilion_b.
+  Place askew_gate "the gate of the Askew farm" is room within plateau.
+  Place hesk_yard "the farm below Hesk Dene" is room within plateau.
+  Place toppled "the toppled stations" is room within plateau.
+  Place furrow "the furrow" is room within plateau.
+  Place socket_south "the south shore of the Socket" is room within socket_country.
+  Place survey_station "the Lusk survey station" is room within socket_country.
+  Place socket_shelf "the bollard shelf" is room within socket_country.
+  Place socket_north "the north shore of the Socket" is room within socket_country.
   Passage furrow_road "the furrow road" is track between furrow_end and askew_gate taking 40 minutes.
   Passage drove_to_hesk "the drove road past Hesk Dene" is track between askew_gate and hesk_yard taking 90 minutes.
   Passage hesk_to_furrow "the furrow north of Hesk Dene" is track between hesk_yard and furrow running north taking 30 minutes.
@@ -204,10 +204,10 @@ Module corrow "Let One Remember" {
   Place wet_level "the wet" is level within chain.
   Place swing_level "the swing" is level within chain.
   Place cradle_level "the cradles" is level within chain.
-  Place runners_reach "the runners' reach" is room within reach_level at 0, 3 outdoors.
-  Place wet_cradle "a Concord rest-cradle in the cloud" is room within wet_level at 0, 2 outdoors.
-  Place the_swing "the swing" is room within swing_level at 0, 1 outdoors.
-  Place cable_cradles "the cable-cradles" is room within cradle_level at 0, 0 outdoors.
+  Place runners_reach "the runners' reach" is room within reach_level outdoors.
+  Place wet_cradle "a Concord rest-cradle in the cloud" is room within wet_level outdoors.
+  Place the_swing "the swing" is room within swing_level outdoors.
+  Place cable_cradles "the cable-cradles" is room within cradle_level outdoors.
   Passage tail_climb "the lowest loops of the Chain" is ladder between horn_foot and runners_reach taking 6 hours needing rope or climbing_harness opening when not lost(hightown) and not crashed(hightown) "There is no Chain going up from here any more.".
   Passage wet_climb "the links in the cloud" is ladder between runners_reach and wet_cradle taking 12 hours needing rope or climbing_harness.
   Passage swing_climb "the swinging links" is ladder between wet_cradle and the_swing taking 12 hours needing rope or climbing_harness.

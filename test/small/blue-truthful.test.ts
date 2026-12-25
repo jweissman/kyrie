@@ -8,8 +8,8 @@ import type { Promoted } from '../../src/presentation/glance-types';
 // authored reading whose success asserts no `knows` of its own, drawn only "worth a look" though its author wrote what
 // it teaches (`Observe … as reading when state(tablet, read) … teaches`: the dead man's tablet, audit 12).
 const lane = `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place bailey "the bailey" is room at 1, 0 outdoors.
+  Place lane "the lane" is room outdoors.
+  Place bailey "the bailey" is room outdoors.
   Passage gate "the gate" is path between lane and bailey.
   Thing portcullis "the portcullis" on gate {
     State down blocking "The portcullis is down across the gate.".

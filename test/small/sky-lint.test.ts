@@ -5,8 +5,8 @@ import { CampaignLint } from '../../src/cli/campaign-lint';
 // Prose that tells the sky under the ground is for its author to look at (NP-01: daylight in old workings, "sunny"
 // in a crypt): kyrie lint says so, as advice, and says nothing of the same words under the open sky.
 const workings = `
-  Place fell "the fellside" is room at 0, 0 outdoors.
-  Place adit "the old adit" is room at 1, 0 underground.
+  Place fell "the fellside" is room outdoors.
+  Place adit "the old adit" is room underground.
   Passage mouth "the adit mouth" is path between fell and adit.
   Company party "You" of 1 at fell.
   Observe fell_scene at fell when true "Sunlight on the heather, and the adit's mouth below.".
@@ -24,7 +24,7 @@ describe('the sky, under the ground', () => {
   // a line or a thing's state that tells it without asking the sky is advice; asking the sky, or the sky's own line,
   // is not.
   it('is advice where the weather is told without asking a sky that changes', async () => {
-    const green = `Place green "the green" is room at 0, 0 outdoors. Company party "You" of 1 at green.
+    const green = `Place green "the green" is room outdoors. Company party "You" of 1 at green.
       Thing sky "the sky" at green is scenery { State weather_fair "Fair.". State weather_rainy "Rain.". }
       Thing dog "the old dog" at green { State lying "An old dog lies in the sun by the wall.". }
       Observe warm at green when state(sky, weather_fair) "The sun is warm on the wall.".

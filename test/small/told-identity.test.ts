@@ -9,7 +9,7 @@ import { ToldWalk } from '../support/told-walk';
 // contract's inert; an event of the world's told again as new in its first words (OR-10201) is retold, by the rule's
 // identity kept in the history, unless its rule says other words each time after the first.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Relation rung(group).
   Action stare(actor: group) "Stare at the wall" { Requires at(actor, yard). Time 0. }

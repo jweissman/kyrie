@@ -9,7 +9,7 @@ import { Doable } from '../../src/presentation/doable';
 // runner's rows as the page's menu, never among the place's rows; and done from there as before.
 const hall = `
   Place vale "the vale" is settlement.
-  Place hall "the bone hall" is room within vale at 0, 0 outdoors.
+  Place hall "the bone hall" is room within vale outdoors.
   Company party "You" of 1 at hall.
   Thing casket "a casket" at hall { State open_c "A casket stands open on a ledge of bone.". Holds. }
   Goal false.`;

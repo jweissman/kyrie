@@ -4,23 +4,23 @@ Module windfall "Windfall" {
   // The fen country's last dry ground. The orchard stands in the Ash Field behind Hythe, the Gault lies to the south, and at the
   // end of the causeway the old sea-gate holds a mere's worth of fresh water behind a wheel nobody has turned in nine years.
   Place country "the Saltings" is region within imbar.
-  Place bank "the sea-bank" is wilderness within country at 0, 0.
-  Place hythe "Hythe" is settlement within country at 0, 1.
-  Place ash_field "the Ash Field" is wilderness within country at 1, 1.
-  Place gault "the Gault" is wilderness within country at 0, 2.
-  Place seagate "the old sea-gate" is site within country at 0, 3. Initially Assert landform(seagate, land_gate).
+  Place bank "the sea-bank" is wilderness within country.
+  Place hythe "Hythe" is settlement within country.
+  Place ash_field "the Ash Field" is wilderness within country.
+  Place gault "the Gault" is wilderness within country.
+  Place seagate "the old sea-gate" is site within country. Initially Assert landform(seagate, land_gate).
 
   Place spare_bucket "the Spare Bucket" is building within hythe.
   Place kirk "St Aldith's" is site within hythe.
 
-  Place road "the sea-bank road" is room within bank at 0, 0.
-  Place commons "Hythe commons" is room within hythe at 1, 1 outdoors.
-  Place taproom "the Spare Bucket's taproom" is room within spare_bucket at 0, 0.
-  Place yard "the churchyard" is room within kirk at 2, 1 outdoors.
-  Place lane "the sunk lane" is room within ash_field at 0, 0.
-  Place orchard "the Wardens' Orchard" is room within ash_field at 1, 0.
-  Place landing "the sea-gate landing" is room within seagate at 0, 0 outdoors.
-  Place sluice_house "the sluice-house" is room within seagate at 1, 0.
+  Place road "the sea-bank road" is room within bank.
+  Place commons "Hythe commons" is room within hythe outdoors.
+  Place taproom "the Spare Bucket's taproom" is room within spare_bucket.
+  Place yard "the churchyard" is room within kirk outdoors.
+  Place lane "the sunk lane" is room within ash_field.
+  Place orchard "the Wardens' Orchard" is room within ash_field.
+  Place landing "the sea-gate landing" is room within seagate outdoors.
+  Place sluice_house "the sluice-house" is room within seagate.
 
   Passage coming_in "the last of the sea-bank road" is road between road and commons taking 20 minutes.
   Passage bucket_door "the Spare Bucket's door" is door between commons and taproom.

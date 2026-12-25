@@ -13,7 +13,7 @@ const quiet = (party: Partial<MemberRow>[]) => Guidance.shown({ props: { query: 
 describe('the quiet game\'s guidance', () => {
   it('is shown to a company with a cleric by calling, and not for a word in a line', async () => {
     const t = await Tiny.start(`
-      Place yard "the yard" is room at 0, 0 outdoors.
+      Place yard "the yard" is room outdoors.
       Company party "You" of 1 at yard.
       Goal false.`, { horizon: [], party: [{ name: 'Wenna', raceId: 'human', classId: 'cleric' }] });
     expect(t.screen.party.map(m => m.calling)).toEqual(['cleric']);

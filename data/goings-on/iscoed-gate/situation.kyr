@@ -20,9 +20,9 @@ Module gate "The last sea-gate" {
   Relation saltWritten(group).
 
   Kind pawl_kind "the sea-gate's pawl" is gear worth 6 weighing 6 described "A tooth of bronze-shod iron as long as a forearm, curved to fit a ratchet, with a hole through its heel where a pin went. The Water-Wardens' mark, a wave inside a ring, is cut into its face.".
-  Place bank "the sea-bank at {hamlet}" is room within hamlet at 4, 0.
-  Place gatehouse "the Wardens' gatehouse" is room within hamlet at 5, 0 indoors.
-  Place well "the gate-well, under the gatehouse" is room within hamlet at 5, 1.
+  Place bank "the sea-bank at {hamlet}" is room within hamlet.
+  Place gatehouse "the Wardens' gatehouse" is room within hamlet indoors.
+  Place well "the gate-well, under the gatehouse" is room within hamlet.
   Passage bank_path "the path along the sea-bank" is passage between hamletgreen and bank.
   Passage gate_door "the gatehouse door" is door between bank and gatehouse.
   Passage well_ladder "the iron ladder down the gate-well" is ladder between gatehouse and well.
@@ -208,10 +208,10 @@ Module gate "The last sea-gate" {
   // sluice-key and only at low water, when the sea's weight is off it; the tide-room has both the key and the table
   // that says when. The eels in the gallery hunt the running water, and lie stranded on the silt at the ebb.
   Relation offstage(entity).
-  Place gallery "the sluice gallery" is room within hamlet at 5, 2.
-  Place tideroom "the wardens' tide-room" is room within hamlet at 6, 2.
-  Place store "the smugglers' store, behind the chain" is room within hamlet at 4, 2.
-  Place undercroft "the wardens' undercroft" is room within hamlet at 5, 3.
+  Place gallery "the sluice gallery" is room within hamlet.
+  Place tideroom "the wardens' tide-room" is room within hamlet.
+  Place store "the smugglers' store, behind the chain" is room within hamlet.
+  Place undercroft "the wardens' undercroft" is room within hamlet.
   Initially Assert unlit(gallery). Initially Assert unlit(tideroom). Initially Assert unlit(store). Initially Assert unlit(undercroft).
   Passage well_culvert "the culvert along the chain" is passage between well and gallery taking 10 minutes.
   Passage tide_arch "a low arch out of the water" is doorway between gallery and tideroom.
@@ -291,9 +291,9 @@ Module gate "The last sea-gate" {
     Result "Gwil spits on his palm and shakes on it, and walks you down to the water to show you how she poles: stand at the stern, push off the bottom, never against the bank. 'She'll go anywhere there's a hand of water,' he says. 'The cuts, the meres. The old channel to the drowned mere, if you want to see the bell.'".
     On success { Decrease quantity(actor, gold) by 30. Assert boated(actor). }
   }
-  Place sluicecut "the sluice-cut, by water" is room within hamlet at 3, 1.
-  Place mere "the drowned mere" is room within hamlet at 1, 4 outdoors.
-  Place chapel "the drowned chapel in the drowned mere" is room within hamlet at 0, 4.
+  Place sluicecut "the sluice-cut, by water" is room within hamlet.
+  Place mere "the drowned mere" is room within hamlet outdoors.
+  Place chapel "the drowned chapel in the drowned mere" is room within hamlet.
   Initially Assert unlit(chapel).
   Passage bank_cut "the fen-boat, down the sluice-cut" is passage between bank and sluicecut taking 20 minutes opening when boated(party) "There is no way down the sluice-cut but by water, and you have no boat.".
   Passage cut_store "the water-gate under the ledge" is passage between sluicecut and store opening when boated(party) "".

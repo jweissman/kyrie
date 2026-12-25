@@ -9,7 +9,7 @@ import { Tiny } from '../support/tiny';
 // dominion's owes, with a day it is due by (dueBy); past it and still owed, called in, and the creditor deals no more
 // with the debtor until it is paid. Owed and paid in a script's words (`Garrick owes you twelve coin`, `Garrick pays
 // what he owes`), never a private latch. On the kernel and dominion alone.
-const shop = `Place shop "the shop" is room at 0, 0. Company party "You" of 1 at shop.
+const shop = `Place shop "the shop" is room. Company party "You" of 1 at shop.
 Person merchant "the merchant" at shop { Role "a merchant". Peaceable. Pronouns she. }
 Initially Assert inDebtTo(party, merchant). Initially Set owes(party, merchant) to 10. Initially Set dueBy(party, merchant) to 120.
 Initially Set quantity(party, gold) to 12.
@@ -32,7 +32,7 @@ SCENE THE TAPROOM at taproom
     GARRICK. Twelve, as I swore. (Garrick pays what he owes) -> back
 `;
 const taproom = `
-  Place taproom "the taproom" is room at 0, 0. Company party "You" of 1 at taproom.
+  Place taproom "the taproom" is room. Company party "You" of 1 at taproom.
   Person garrick "Garrick Thorne" at taproom { Role "an old hero". Peaceable. Pronouns he. }
   Goal false.`;
 const refused = (t: Tiny) => t.world.test(ModuleWriter.call('refusesService', 't__merchant', 'party'));

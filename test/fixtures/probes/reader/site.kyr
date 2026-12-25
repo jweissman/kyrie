@@ -3,7 +3,7 @@ Module reader "Teshen reads the old script" {
   // capability, granted by what she carries, and every carving that needs it is read by the company while she is
   // with it: no action of its own for each ("Ask Teshen to read …").
   Place halls "the halls" is wilderness.
-  Place fork "the fork" is room within halls at 0, 0.
+  Place fork "the fork" is room within halls.
   Company party "You" of 1 at fork.
   Entity link_script: capability "Reading link-script".
   Kind script_primer "a primer of link-script" is document granting link_script described "Teshen's own primer, thumbed soft.".

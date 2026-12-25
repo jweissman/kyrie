@@ -1,11 +1,11 @@
 Module dorothea "The Dorothea" {
   Place antlers "the Antlers" is region.
-  Place antler_camp "the harvest camp" is settlement within antlers at 0, 0.
-  Place stacks "the Great Stack" is wilderness within antlers at 1, 0.
-  Place antler_ledge "the Antlers' ledge" is room within antler_camp at 0, 1.
-  Place hut_room "the harvest hut" is room within antler_camp at 1, 0.
-  Place stack_foot "the foot of the Great Stack" is room within stacks at 0, 0.
-  Place stack_top "the top of the Great Stack" is room within stacks at 1, 0.
+  Place antler_camp "the harvest camp" is settlement within antlers.
+  Place stacks "the Great Stack" is wilderness within antlers.
+  Place antler_ledge "the Antlers' ledge" is room within antler_camp.
+  Place hut_room "the harvest hut" is room within antler_camp.
+  Place stack_foot "the foot of the Great Stack" is room within stacks.
+  Place stack_top "the top of the Great Stack" is room within stacks.
   Passage ledge_way "the ledge path" is path between antler_ledge and hut_room taking 10 minutes.
   Passage stack_way "the path round the stack-foot" is path between hut_room and stack_foot taking 20 minutes.
   Passage stack_ladder "the rope ladder" is ladder between stack_foot and stack_top

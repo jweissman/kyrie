@@ -9,10 +9,10 @@ import { AimWaits } from '../../src/presentation/aim-waits';
 // and the player followed it there four times to find nothing to do. The hire wants the company not weary and the day
 // not dark (labour.kyr's hire_store); read of that requirement, the aim waits, says so, and the bed leads.
 const town = `
-  Place town "Holm" is settlement at 0, 0.
-  Place yard "the yard" is room within town at 0, 0 outdoors.
-  Place shop "the store" is room within town at 1, 0 indoors.
-  Place inn "the inn" is room within town at 0, 1 indoors.
+  Place town "Holm" is settlement.
+  Place yard "the yard" is room within town outdoors.
+  Place shop "the store" is room within town indoors.
+  Place inn "the inn" is room within town indoors.
   Passage door "the store's door" is door between yard and shop.
   Passage inn_door "the inn's door" is door between yard and inn.
   Company party "You" of 1 at yard. Initially Set quantity(party, gold) to 5.
@@ -57,9 +57,9 @@ describe('an aim whose every act is refused now', () => {
 // walks a mourner up to). Its place had led, and round it everything not yet seen.
 const leads = town.replace('Objective living when wages(party) < 20 toward shop "Earn your living at the store.".', `
   Place gate "the gate" is building within town.
-  Place roof "the leads" is room within gate at 2, 0 outdoors.
-  Place arch "the arch" is room within town at 1, 1 outdoors.
-  Place sill "the river sill" is room within town at 2, 1 outdoors.
+  Place roof "the leads" is room within gate outdoors.
+  Place arch "the arch" is room within town outdoors.
+  Place sill "the river sill" is room within town outdoors.
   Passage under "the arch way" is path between yard and arch. Passage out "the sill way" is path between arch and sill.
   Person sergeant "Gault" at arch { Peaceable. }
   Relation down(group).
@@ -91,7 +91,7 @@ describe('an aim done only where somebody brings the company', () => {
 // but unwise now. Weary, with a bed to be had, the bed leads before the way out to the barrow, and says why; rested,
 // the way out leads as ever. A company only ready to spend a development is not weary, and is not led to bed.
 const barrow = town.replace('Objective living when wages(party) < 20 toward shop "Earn your living at the store.".',
-  `Place mound "the barrow's mouth" is room at 2, 0 outdoors.
+  `Place mound "the barrow's mouth" is room outdoors.
   Passage track "the track to the barrow" is path between yard and mound.
   Relation delved(group).
   Objective delve when not delved(party) toward mound "Go down into the barrow.".`);

@@ -9,8 +9,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // What a screen shows must be something the game keeps (Promises; CO-07's pedlar, "someone is here", who could not be
 // spoken to). Asked of the screen's own rows, by what they carry.
 const yard = (who: string) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage gate "the gate" is path between yard and lane.
   Company party "You" of 1 at yard.
   ${who}`;

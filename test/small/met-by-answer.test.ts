@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // a question asked before any greeting, and spoken to next said "'I don't know you,' says Gek, and waits to be told
 // why she should."
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person gek "Gek" at yard { Role "merchant". Ancestry human. Peaceable. Pronouns she. Manner proud. }
   Entity job: fact "Gek wants the rats gone.".

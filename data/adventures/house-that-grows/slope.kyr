@@ -3,9 +3,9 @@ Module hhg "The House That Grows" {
   // a house for two and a half thousand years) is missing and is never read out. The price of reading it is that
   // whoever answers the knocking becomes the next to be asked.
   // ---- Places ----
-  Place slope "the Slope" is room within decks at 0, 2 indoors.
-  Place front_hall "the front hall" is room within decks at 0, 3 indoors.
-  Place the_sill "the sill of the front door" is room within keel at 2, 3 outdoors.
+  Place slope "the Slope" is room within decks indoors.
+  Place front_hall "the front hall" is room within decks indoors.
+  Place the_sill "the sill of the front door" is room within keel outdoors.
   // The Long Hall runs downhill to the Slope on its own floor: the one way in the house that is not a dream-door, which
   // is why the knocking can always be heard from it.
   Passage hall_slope "the downhill end of the Long Hall" is passage between long_hall and slope.

@@ -42,7 +42,7 @@ describe('a question led with', () => {
   it('is the row\'s title for every client, and asking it is the question whole', async () => {
     const t = await Tiny.start(`
       Place vale "the vale" is settlement.
-      Place verge "the verge" is room within vale at 0, 0 outdoors.
+      Place verge "the verge" is room within vale outdoors.
       Company party "You" of 1 at verge.
       Person carter "the wagoner" at verge { Role "a wagoner with a wheel in the ditch". Ancestry human. Peaceable. Pronouns he. }
       Entity mill_burned: fact "The mill at the ford burned in the spring, and nobody knows who lit it.".
@@ -64,7 +64,7 @@ describe('a question led with', () => {
   it('names whom it asks once, and keeps the question whole', async () => {
     const t = await Tiny.start(`
       Place vale "Oakhythe" is settlement.
-      Place verge "the herb-garden" is room within vale at 0, 0 outdoors.
+      Place verge "the herb-garden" is room within vale outdoors.
       Company party "You" of 1 at verge.
       Person finnan "Finnan" at verge { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }
       Person gosse "Absalom Gosse" at verge { Role "a ringleader". Ancestry human. Peaceable. Pronouns he. }

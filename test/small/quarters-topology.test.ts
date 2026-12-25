@@ -12,25 +12,25 @@ import { ModuleSource } from 'kyr-lang';
 const t = 's1', town = { id: t, name: 'Lowmouth' } as unknown as Region['settlements'][number];
 const region = { settlements: [town] } as unknown as Region;
 const body = [
-  `  Place ${t} "Lowmouth" is settlement within region at 1, 1.`,
-  `  Place ${t}_green "the landing at Lowmouth" is room within ${t} at 1, 1.`,
+  `  Place ${t} "Lowmouth" is settlement within region.`,
+  `  Place ${t}_green "the landing at Lowmouth" is room within ${t}.`,
   `  Place ${t}_inn "the Lucky Phoenix" is building within ${t}.`,
-  `  Place ${t}_shrine "the shrine of Nodens" is room within ${t} at 0, 1.`,
+  `  Place ${t}_shrine "the shrine of Nodens" is room within ${t}.`,
   `  Passage ${t}_shrine_door "the shrine porch" is doorway between ${t}_shrine and ${t}_green.`,
-  ...['shop', 'chandlery', 'herbs'].flatMap(r => [`  Place ${t}_${r} "the ${r}" is room within ${t} at 2, 1.`,
+  ...['shop', 'chandlery', 'herbs'].flatMap(r => [`  Place ${t}_${r} "the ${r}" is room within ${t}.`,
     `  Passage ${t}_${r}_door "the ${r} door" is door between ${t}_${r} and ${t}_green.`]),
-  ...['waterside', 'fields'].flatMap(r => [`  Place ${t}_${r} "the ${r}" is room within ${t} at 3, 1.`,
+  ...['waterside', 'fields'].flatMap(r => [`  Place ${t}_${r} "the ${r}" is room within ${t}.`,
     `  Passage ${t}_${r}_way "the way to the ${r}" is path between ${t}_green and ${t}_${r}.`]),
-  `  Place ${t}_sheds "the boat-sheds" is room within ${t} at 3, 2.`,
+  `  Place ${t}_sheds "the boat-sheds" is room within ${t}.`,
   `  Passage ${t}_sheds_way "the door of the boat-sheds" is door between ${t}_green and ${t}_sheds.`,
-  `  Place ${t}_drill "the drill-yard" is room within ${t} at 3, 2.`,
+  `  Place ${t}_drill "the drill-yard" is room within ${t}.`,
   `  Passage ${t}_drill_gate "the yard gate" is door between ${t}_drill and ${t}_green.`];
 const company = [
-  `  Place ${t}_u_store "the old corn-store" is room within ${t} at 0, 1 indoors.`,
+  `  Place ${t}_u_store "the old corn-store" is room within ${t} indoors.`,
   `  Passage ${t}_u_store_door "the corn-store door" is door between ${t}_green and ${t}_u_store.`,
-  `  Place ${t}_u_yard "the churchyard" is room within ${t} at 1, 2 outdoors.`,
+  `  Place ${t}_u_yard "the churchyard" is room within ${t} outdoors.`,
   `  Passage ${t}_u_yard_gate "the lych-gate" is gate between ${t}_green and ${t}_u_yard.`,
-  `  Place ${t}_manor_front "the forecourt of Lowmouth Hall" is room within ${t}_manor at 1, 1 outdoors.`,
+  `  Place ${t}_manor_front "the forecourt of Lowmouth Hall" is room within ${t}_manor outdoors.`,
   `  Passage ${t}_manor_avenue "the avenue" is path between ${t}_green and ${t}_manor_front taking 10 minutes.`];
 // Each passage's two sides, by its id.
 const sides = (lines: string[]) => Object.fromEntries(lines.flatMap(l =>

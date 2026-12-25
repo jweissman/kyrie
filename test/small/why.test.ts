@@ -111,7 +111,7 @@ describe('kyrie inspect --why', () => {
   });
   it('names the generator whose template wrote a line of generated Kyr, the most particular first', () => {
     // (A townsperson is a value since OR-8067, its generator in its provenance: a gate's land is still a template's.)
-    expect(WhyWriter.of('  Place gate_longman_land "the marches of Merrowdale" is wilderness within region at 3, 4.'))
+    expect(WhyWriter.of('  Place gate_longman_land "the marches of Merrowdale" is wilderness within region.'))
       .toEqual([expect.stringMatching(/^src\/world\/region-gates\.ts:\d+$/)]);
     expect(WhyWriter.of('Topic s1_u_rats_job_ask with s1_merchant "Ask {s1_merchant} about the rats in the corn-store"'
       + ' when (toldMatter(s1_merchant, actor) or knows(actor, s1_u_notice) or been(actor, s1_u_store)) and not s1_u_given(s1_u_rats_job)'

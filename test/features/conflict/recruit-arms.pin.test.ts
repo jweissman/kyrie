@@ -11,8 +11,8 @@ import { Played } from '../../support/played';
 // taproom carries her calling's arms in hand; taken on, she fights with them, never her fists, and her weapon's sale
 // at the counter is asked about first, in the runner as on the page.
 const inn = `
-  Place taproom "the taproom" is room at 0, 0 indoors.
-  Place den "the den" is room at 1, 0 outdoors.
+  Place taproom "the taproom" is room indoors.
+  Place den "the den" is room outdoors.
   Passage track "the track" is path between taproom and den.
   Company party "You" of 1 at taproom.
   Person thea "Thea" at taproom { Role "a soldier paid off". Ancestry human. Calling warrior. Level 1. Peaceable.

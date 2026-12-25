@@ -16,12 +16,12 @@ Module theemptyseat "The Empty Seat" {
   Place harp_tower "the Harp Tower" is building within ward.
   Place scales_tower "the Tower of the Scales" is building within ward.
   Place teulu_tower "the Tower of the Teulu" is building within ward.
-  Place oath_hall "the oath hall" is room within ri_tower at 0, 0.
-  Place palace_kitchen "the palace kitchen" is room within ri_tower at 0, 0.
-  Place song_hall "the song hall" is room within harp_tower at 0, 0.
+  Place oath_hall "the oath hall" is room within ri_tower.
+  Place palace_kitchen "the palace kitchen" is room within ri_tower.
+  Place song_hall "the song hall" is room within harp_tower.
   Place guild_house "the Venturing Guild safehouse by the north wall" is building within ward.
-  Place guild_hall "the safehouse hall" is room within guild_house at 0, 0.
-  Place counting_room "the sealed counting room" is room within scales_tower at 0, 0.
+  Place guild_hall "the safehouse hall" is room within guild_house.
+  Place counting_room "the sealed counting room" is room within scales_tower.
 
   Initially Assert seatOf(tower_of_the_ri, ri_tower).
   Initially Assert seatOf(tower_of_doors, doors_tower).

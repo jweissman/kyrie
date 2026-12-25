@@ -7,7 +7,7 @@ import { Tiny } from './support/tiny';
 // a mage taught a lesson was told by the fee in the mentor's purse. hasCalling and learned say them.
 class Callings {
   static readonly module = `Module ca "Callings" { Place field "Field" is wilderness.
-      Place yard "the yard" is room within field at 0, 0. Company party "You" of 2 at yard.
+      Place yard "the yard" is room within field. Company party "You" of 2 at yard.
       Action sigil(actor: group, site: place) "Read the sigil" {
         Requires at(actor, site) and memberOf(?m, actor) and hasCalling(?m, calling_mage). Result "It reads.". }
       Action bout(actor: group, site: place) "Finish the bout" {

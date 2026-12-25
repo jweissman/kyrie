@@ -1,9 +1,9 @@
 Module wolf_yard "A yard with two wolves" {
   Description "A test fixture: a walled yard, a company and two hungry wolves.".
   Place country "The fixture country" is region.
-  Place farm "The farm" is site within country at 0, 0.
-  Place yard "the walled yard" is room within farm at 0, 0.
-  Place byre "the byre" is room within farm at 1, 0.
+  Place farm "The farm" is site within country.
+  Place yard "the walled yard" is room within farm.
+  Place byre "the byre" is room within farm.
   Passage byre_door "the byre door" is door between yard and byre.
   Company party "The company" of 2 at yard.
   Initially Set quantity(party, gold) to 4. Initially Set quantity(party, rations) to 1.

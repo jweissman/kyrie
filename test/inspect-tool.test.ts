@@ -43,7 +43,7 @@ describe('kyrie inspect', () => {
   it('says when what a choice does cannot be done: a count taken below nothing', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'pay/site.kyr': `Module pay "Pay" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Action pay(actor: group, site: place) "Pay thirty coin for the horse" { Requires at(actor, site).
           On success { Decrease quantity(actor, gold) by 30. } Result "Paid.". } }`,
       'pay/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],

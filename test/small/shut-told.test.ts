@@ -12,8 +12,8 @@ import { Tiny } from '../support/tiny';
 // thing on the way that a key or a bar would change.
 const close = `
   Place field "Field" is wilderness.
-  Place yard "the yard" is room within field at 0, 0. Place close "the Close" is room within field at 1, 0.
-  Place gaol "the gaol" is room within field at 2, 0.
+  Place yard "the yard" is room within field. Place close "the Close" is room within field.
+  Place gaol "the gaol" is room within field.
   Passage gate "the Close gate" is door between yard and close.
   Passage gaol_door "the gaol door" is door between close and gaol opening when false "Visitors between ten and four.".
   Company party "You" of 1 at yard.`;

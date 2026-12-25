@@ -3,18 +3,18 @@ Module glassfall "The Night of the Glassfall" {
   // old Strewn glass, and every thirty-one years the wind off the Room lets down a Fall: thread and bead, humming, over
   // the Catchfield. Each bead holds a voice that spoke there the last time, and drops again where its speaker stood.
   Place country "the Lee of the Strewn" is region within imbar.
-  Place cinder "the cinder road" is wilderness within country at 0, 0.
-  Place cullet "Cullet" is settlement within country at 0, 1.
-  Place catchland "the Catchfield" is wilderness within country at 1, 1.
+  Place cinder "the cinder road" is wilderness within country.
+  Place cullet "Cullet" is settlement within country.
+  Place catchland "the Catchfield" is wilderness within country.
   Place annealing "the annealing-house" is building within cullet.
   Place sarks "the Sarks' shed" is building within cullet.
   Place wardcell "the Fall cellars" is site within cullet.
-  Place road "the cinder road" is room within cinder at 0, 0 outdoors.
-  Place square "the square of Cullet" is room within cullet at 1, 1 outdoors.
-  Place floor "the annealing-house floor" is room within annealing at 0, 0.
-  Place shed "the grinding-shed" is room within sarks at 0, 0.
-  Place fall_cellar "the Fall cellars" is room within wardcell at 0, 0 underground.
-  Place catch "the Catchfield" is room within catchland at 0, 0 outdoors.
+  Place road "the cinder road" is room within cinder outdoors.
+  Place square "the square of Cullet" is room within cullet outdoors.
+  Place floor "the annealing-house floor" is room within annealing.
+  Place shed "the grinding-shed" is room within sarks.
+  Place fall_cellar "the Fall cellars" is room within wardcell underground.
+  Place catch "the Catchfield" is room within catchland outdoors.
   Passage coming_in "the last of the cinder road" is road between road and square taking 20 minutes.
   Passage anneal_door "the annealing-house door" is door between square and floor.
   Passage shed_door "the Sarks' door" is door between square and shed.

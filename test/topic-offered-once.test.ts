@@ -14,7 +14,7 @@ class Topics {
   static async start(): Promise<PlaySession> {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'to/site.kyr': `Module to "Topics" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Person hob "Hob" at yard { Peaceable. Greets "'Evening,' says Hob.". }
         Topic pole with hob "Ask Hob what he is doing with that pole" when true { Says "'Lamps,' says Hob.". } }`,
       'to/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],

@@ -8,8 +8,8 @@ import { Tiny } from '../support/tiny';
 // (OR-11240: it had told its Result and left her where she was). The sentences of doc/dev/authoring.md (§3, Actions)
 // are these cases.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place barn "the barn" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place barn "the barn" is room.
   Passage door "the barn door" is door between yard and barn.
   Company party "You" of 1 at yard.
   Person nan "Nan" at yard { Role "a drover". Ancestry human. Peaceable. Pronouns she. }

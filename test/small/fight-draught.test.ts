@@ -6,7 +6,7 @@ import { RunnerFind } from '../support/runner-find';
 // What the company carries to use up is offered in a fight, to the runner's players as on the page (cold play 3,
 // CL-14: a warrior died in the vault with the priest's two healing draughts in her pack, never offered).
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0.
+  Place cellar "the cellar" is room.
   Person priest "the priest" at cellar { Role "a priest". Ancestry human. Peaceable. Pronouns she. }
   Topic gift with priest "Ask the priest for the bottles" when true once {
     Says "'For after,' she says.". On discuss { Give 2 minor_healing_potion to actor. } }

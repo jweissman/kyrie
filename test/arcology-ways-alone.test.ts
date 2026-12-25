@@ -8,12 +8,12 @@ import type { Journey } from '../src/session/journey';
 // each drawn kahitude for a room of the House (test/arcology-ways); what needs the country itself (the arch by the
 // brook a placement binds, the town's shrine and its priest) stays there.
 const host = `
-  Place upland "the moor" is wilderness at 0, 0.
-  Place below "below the House" is room within upland at 0, 0 outdoors.
+  Place upland "the moor" is wilderness.
+  Place below "below the House" is room within upland outdoors.
   Place town "Hythe" is settlement.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place taproom "the taproom" is room within town at 1, 0.
-  Place shrine "the shrine" is room within town at 0, 1.
+  Place green "the green" is room within town outdoors.
+  Place taproom "the taproom" is room within town.
+  Place shrine "the shrine" is room within town.
   Person innkeeper "Mag" at taproom { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns she. }
   Company party "You" of 1 at green.`;
 class House {

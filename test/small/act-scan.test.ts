@@ -14,8 +14,8 @@ import { CommandRefused } from '../../src/campaign/command-refused';
 // what it is there to find: two offers of one public id, and a throw in performing an act. The counterweight of the
 // sev-0 is here, needing brawn or crowbar, with the crowbar given as the scan gives every means.
 const stair = `
-  Place top "the stair-head" is room at 0, 0 indoors.
-  Place foot "the stair-foot" is room at 1, 0 indoors.
+  Place top "the stair-head" is room indoors.
+  Place foot "the stair-foot" is room indoors.
   Thing gear "the portal stone's counterweight" at top {
     State seized "The counterweight hangs jammed in its slot.".
     State turning "The counterweight runs free in its slot.".
@@ -30,8 +30,8 @@ const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }];
 // Character" did nothing, the hand's moves behind a look at the cards): a game of shells at a stall, sat down to, its
 // moves done at the stall, left by laying the shells down or by walking off.
 const shells = `
-  Place stall "the shell-stall" is room at 0, 0 indoors.
-  Place lane "the lane" is room at 1, 0 indoors.
+  Place stall "the shell-stall" is room indoors.
+  Place lane "the lane" is room indoors.
   Passage lanegate "the way out" is door between stall and lane taking 1 minutes.
   Thing game "the shells on the board" at stall {
     State idle "Three shells lie on the board.".

@@ -8,7 +8,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // slashing damage (0 HP left)" had been told as it fell, every creature drawn as of the company: the owner, 7
 // November), and no engine's words ("(roll 10)": NP-07). Two wolves in a den, fought until it ends, over a few seeds.
 const den = `
-  Place den "the den" is room at 0, 0 outdoors.
+  Place den "the den" is room outdoors.
   Company party "You" of 1 at den.
   Person wolf "a grey wolf" at den { Role "a wolf that lairs here". Species wolf. Numbers 2. }
   Goal false.`;

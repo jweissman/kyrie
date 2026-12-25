@@ -6,7 +6,7 @@ import { AsWritten } from '../../scripts/census/standing/as-written';
 // a few lines of Kyr: found where nothing conditions it, and not where the line reads what the act changes. The corpus
 // is held by test/standing-words-census.
 const mill = `
-  Place pit "the pit" is room at 0, 0. Place yard "the yard" is room at 0, 1.
+  Place pit "the pit" is room. Place yard "the yard" is room.
   Company party "You" of 1 at pit.
   Person wenna "Wenna Hale" at pit { Role "the miller's daughter". Peaceable. Pronouns she. }
   Person aled "Aled Hale" at yard { Role "the miller". Peaceable. Pronouns he. }
@@ -68,7 +68,7 @@ describe('the census of words that do not know the world', () => {
     expect(shapes(says("'There is a notice by the well,' says Wenna. 'Or ask at the inn.'"))).toEqual(['nowhere work notice',
       'nowhere work inn']);
     expect(shapes(`Thing rungs "the ladder" at pit { State up "Up.". } ${says("'Go down by the ladder, or by the chain, hand over hand.'")}`)).toEqual(['nowhere work chain']);
-    expect(shapes(`Place house "the Lucky Dragon" is room at 1, 1. ${says("'Ask at {house}.'")}`)).toEqual([]);
-    expect(shapes(`Place house "the inn" is room at 1, 1. ${says("'Ask at the inn.'")}`)).toEqual([]);
+    expect(shapes(`Place house "the Lucky Dragon" is room. ${says("'Ask at {house}.'")}`)).toEqual([]);
+    expect(shapes(`Place house "the inn" is room. ${says("'Ask at the inn.'")}`)).toEqual([]);
   });
 });

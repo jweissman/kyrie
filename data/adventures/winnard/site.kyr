@@ -1,21 +1,21 @@
 Module winnard "The Fair on Old Winnard" {
   Place slakes "the Hexam Slakes" is region within imbar.
-  Place ebbscar "Ebbscar" is settlement within slakes at 0, 0.
-  Place mud "the Slake" is wilderness within slakes at 1, 0.
-  Place winnard "Old Winnard" is site within slakes at 2, 0.
+  Place ebbscar "Ebbscar" is settlement within slakes.
+  Place mud "the Slake" is wilderness within slakes.
+  Place winnard "Old Winnard" is site within slakes.
   Place nursery "the underside" is level within winnard.
-  Place road "the Ebbscar road" is room within ebbscar at 0, 0 outdoors.
-  Place hard "the Ebbscar hard" is room within ebbscar at 1, 0 outdoors.
-  Place stakes "the stake causeway" is room within mud at 0, 0 outdoors.
-  Place flat "the seaward flat" is room within mud at 1, 0 outdoors.
-  Place foot "the Foot" is room within winnard at 0, 1 outdoors.
-  Place fairway "the Fairway" is room within winnard at 1, 1 outdoors.
-  Place pitch "Thorne's pearl pitch" is room within winnard at 1, 0 outdoors.
-  Place tents "the showfolk's tents" is room within winnard at 1, 2 outdoors.
-  Place brass "the bandstand" is room within winnard at 2, 1 outdoors.
-  Place crown "the Hilltop" is room within winnard at 3, 1 outdoors.
-  Place brow "the Brow" is room within winnard at 4, 1 outdoors.
-  Place gullet "the Nursery" is room within nursery at 1, 1.
+  Place road "the Ebbscar road" is room within ebbscar outdoors.
+  Place hard "the Ebbscar hard" is room within ebbscar outdoors.
+  Place stakes "the stake causeway" is room within mud outdoors.
+  Place flat "the seaward flat" is room within mud outdoors.
+  Place foot "the Foot" is room within winnard outdoors.
+  Place fairway "the Fairway" is room within winnard outdoors.
+  Place pitch "Thorne's pearl pitch" is room within winnard outdoors.
+  Place tents "the showfolk's tents" is room within winnard outdoors.
+  Place brass "the bandstand" is room within winnard outdoors.
+  Place crown "the Hilltop" is room within winnard outdoors.
+  Place brow "the Brow" is room within winnard outdoors.
+  Place gullet "the Nursery" is room within nursery.
   Passage hard_way "the shingle to the hard" is path between road and hard taking 5 minutes.
   Passage causeway "the stake causeway" is path between hard and stakes taking 20 minutes.
   Passage stake_end "the foot of the causeway" is path between stakes and foot taking 10 minutes.

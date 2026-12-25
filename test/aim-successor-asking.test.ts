@@ -15,9 +15,9 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // where the company saw her before it set out (where she is is the company's to know: OR-881).
 const oxen = `
   Place hythe "Hythe" is settlement.
-  Place hearth "the drover's kitchen" is room within hythe at 0, 0.
-  Place lane "the lane at Hythe" is room within hythe at 1, 0 outdoors.
-  Place den "the den" is room at 2, 0 outdoors.
+  Place hearth "the drover's kitchen" is room within hythe.
+  Place lane "the lane at Hythe" is room within hythe outdoors.
+  Place den "the den" is room outdoors.
   Passage kitchen_door "the kitchen door" is door between hearth and lane.
   Passage track "the track to the den" is path between lane and den.
   Company party "You" of 1 at den.
@@ -37,7 +37,7 @@ const oxen = `
   Goal false.`;
 // Two aims held, one seen through: the other is offered, to be followed, and is not.
 const two = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Thing well "the well" at yard { State foul "The well is foul.". State clean "The well is clean.".
     Change clean "Clear the well" from foul to clean. }
@@ -46,8 +46,8 @@ const two = `
   Goal false.`;
 // None held, a thing known that leads to a place not yet been to: the way there is offered.
 const lead = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place tower "the lone tower" is room at 3, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place tower "the lone tower" is room outdoors.
   Passage track "the long track" is path between yard and tower.
   Company party "You" of 1 at yard.
   Entity green_light: fact "A green light burns at night in the lone tower.".
@@ -59,8 +59,8 @@ const lead = `
 // None held and nothing known to lead anywhere, but someone here who would tell of somewhere: the asking is offered
 // (round 12's T24-18: after the town's jobs, nothing pulled).
 const telling = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place tower "the lone tower" is room at 3, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place tower "the lone tower" is room outdoors.
   Passage track "the long track" is path between yard and tower.
   Company party "You" of 1 at yard.
   Person keeper "Eamon" at yard { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns he. }
@@ -112,9 +112,9 @@ describe('what pulls after an aim', () => {
     const things = ['cart', 'trough', 'gate', 'post'].map(n => `Thing ${n} "the ${n}" at yard {
       State whole "The ${n} is whole.". State shaken "The ${n} is shaken.". Change shaken "Shake the ${n}" from whole to shaken. }`);
     // The tower two rooms off, in the same town: a walk about it, and so on no page of the place's own.
-    const town = lead.replace('Place yard "the yard" is room at 0, 0 outdoors.', `Place hythe "Hythe" is settlement.
-      Place yard "the yard" is room within hythe at 0, 0 outdoors. Place lane "the lane" is room within hythe at 1, 0 outdoors.`)
-      .replace('is room at 3, 0 outdoors', 'is room within hythe at 3, 0 outdoors')
+    const town = lead.replace('Place yard "the yard" is room outdoors.', `Place hythe "Hythe" is settlement.
+      Place yard "the yard" is room within hythe outdoors. Place lane "the lane" is room within hythe outdoors.`)
+      .replace('is room outdoors', 'is room within hythe outdoors')
       .replace('is path between yard and tower.', `is path between lane and tower.
       Passage gap "the gap" is path between yard and lane.`);
     const t = await start(town.replace('Goal false.', `${things.join('\n')}\n  Goal false.`));

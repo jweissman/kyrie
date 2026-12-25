@@ -7,7 +7,7 @@ import { RuntimeCapabilities } from '../../src/campaign/runtime-capabilities';
 // act, rule and observation had been checked whole again. Passed only where each lookup the check made answers as it
 // did, by the same rule; refused, where one does not, in the words of a check that never met it (the oracle's).
 const kyr = (n: number) => `Module m "m" {
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Entity bell: fact "A bell.".
   Relation rung(entity).

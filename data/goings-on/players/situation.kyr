@@ -87,7 +87,7 @@ Module players "The players on the green" {
   Discovery lem_owed "Lem Coyle is owed four months' wages, four coin, and Hepzibah Dimmock has it written down." { Known by hepzibah. }
 
   // ── Lem, at the lime-kiln ───────────────────────────────────────────────────────────────────────────────────────
-  Place kiln "the old lime-kiln on the common" is room within town at 2, 2.
+  Place kiln "the old lime-kiln on the common" is room within town.
   Passage common_path "the path across the common" is path between edge and kiln taking 20 minutes hidden until lem_where.
   Observe kiln_scene at kiln when true "A squat old kiln of blackened stone at the end of the common, with a hawthorn growing out of its top. The fire-hole is big enough to sit in out of the wind.".
   Person lem "Lem Coyle" at kiln {

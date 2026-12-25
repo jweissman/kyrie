@@ -1,16 +1,16 @@
 Module tailrace "The Calf in the Tail-Race" {
   Place shore "the Tolt shore" is region within imbar.
-  Place tolt "Tolt" is settlement within shore at 0, 0.
-  Place bar_land "the loch bar" is wilderness within shore at 1, 0.
+  Place tolt "Tolt" is settlement within shore.
+  Place bar_land "the loch bar" is wilderness within shore.
   Place ladle_inn "the Ladle" is building within tolt.
-  Place road "the loch road" is room within tolt at 0, 0 outdoors.
-  Place hard "the hard" is room within tolt at 1, 0 outdoors.
-  Place yard "Thord's mill-yard" is room within tolt at 2, 0 outdoors.
-  Place tailrace "the tail-race" is room within tolt at 2, 1 outdoors.
-  Place sill "the weir-sill" is room within tolt at 3, 1 outdoors.
-  Place meadow "Ulkin's salt-meadow" is room within tolt at 3, 2 outdoors.
-  Place taproom "the taproom of the Ladle" is room within ladle_inn at 1, 1.
-  Place bar_head "the bar-head" is room within bar_land at 0, 0 outdoors.
+  Place road "the loch road" is room within tolt outdoors.
+  Place hard "the hard" is room within tolt outdoors.
+  Place yard "Thord's mill-yard" is room within tolt outdoors.
+  Place tailrace "the tail-race" is room within tolt outdoors.
+  Place sill "the weir-sill" is room within tolt outdoors.
+  Place meadow "Ulkin's salt-meadow" is room within tolt outdoors.
+  Place taproom "the taproom of the Ladle" is room within ladle_inn.
+  Place bar_head "the bar-head" is room within bar_land outdoors.
   Passage track_down "the track down to the hard" is path between road and hard taking 10 minutes.
   Passage mill_gate "the mill gate" is gate between hard and yard.
   Passage race_steps "the steps down to the tail-race" is steps between yard and tailrace.

@@ -1,6 +1,6 @@
 Module arcology "The Numbered House" {
-  Place moon "the Moon" is site within land at 4, 4.
-  Place moon_shelf "the lunar landing ground" is room within moon at 0, 0 outdoors.
+  Place moon "the Moon" is site within land.
+  Place moon_shelf "the lunar landing ground" is room within moon outdoors.
 
   Passage lunar_flight "the six-day flight to the Moon" is path between landing and moon_shelf taking 6 days
     opening when state(ship, ready).

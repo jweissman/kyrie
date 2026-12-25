@@ -1,7 +1,7 @@
 Module lines "A nave and its tablets" {
   Place town "Hessel" is settlement.
-  Place porch "the porch" is room within town at 0, 0 outdoors.
-  Place nave "the nave" is room within town at 1, 0.
+  Place porch "the porch" is room within town outdoors.
+  Place nave "the nave" is room within town.
   Passage nave_door "the west door" is door between porch and nave.
   Company party "You" of 1 at porch.
   Thing tablets "the tablets" at nave {

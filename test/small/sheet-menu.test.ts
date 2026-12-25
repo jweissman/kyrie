@@ -18,7 +18,7 @@ import { Tiny } from '../support/tiny';
 // they are never hidden by a fold or a scroll"; an absurd number of options may scroll within the component): every
 // page of the character's menu, walked from its first through every row that turns to another, for one alone and for a
 // company of four, a mystic with spells to prepare among them.
-const yard = (n: number) => `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of ${n} at yard.`;
+const yard = (n: number) => `Place yard "the yard" is room outdoors. Company party "You" of ${n} at yard.`;
 const people = [{ name: 'Averil', raceId: 'elf', classId: 'mage', level: 3, gear: ['torch', 'rope', 'ring_of_minor_protection'] },
   { name: 'Brock', raceId: 'human', classId: 'warrior' }, { name: 'Cole', raceId: 'human', classId: 'ranger' },
   { name: 'Dori', raceId: 'dwarf', classId: 'cleric' }];

@@ -22,9 +22,9 @@ class Signs {
   Kind landkind. Relation landform(place, landkind).
   Entity land_gate: landkind "gate". Entity land_river: landkind "river".
   Place land "the land" is region.
-  Place gate_site "the Warden's gate" is site within land at 0, 0.
-  Place bridge "Oakhurst Tower" is site within land at 1, 0.
-  Place keep "the old keep" is site within land at 0, 1.
+  Place gate_site "the Warden's gate" is site within land.
+  Place bridge "Oakhurst Tower" is site within land.
+  Place keep "the old keep" is site within land.
   Initially Assert landform(gate_site, land_gate). Initially Assert landform(bridge, land_river).
   Goal false.
 }`;

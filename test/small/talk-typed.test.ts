@@ -14,7 +14,7 @@ import type { Screen } from '../../src/presentation/screen-types';
 // again"; a note of an aim carries the aim's id, and a place's own aim folded into another is known by that id among
 // the held aim's `folds`, not by its words among the held aim's `about`.
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Person rai "Raistrick" at yard { Role "the keeper of the book". Ancestry human. Peaceable. Pronouns he.
     Greets "'The book stays shut,' says Raistrick.". }
   Company party "You" of 1 at yard.

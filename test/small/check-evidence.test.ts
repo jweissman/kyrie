@@ -55,7 +55,7 @@ class Crossed {
   }
   // (the language alone, below)
   static readonly kyr = `Module m "m" {
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Entity bell: fact "A bell.".
   Relation rung(entity).

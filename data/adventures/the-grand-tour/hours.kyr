@@ -102,15 +102,15 @@ Module sennet "The Grand Tour" {
   // ── The Slack ────────────────────────────────────────────────────────────────────────────────────────────────────
   Place slack "the Slack" is plane.
   Place slack_region "the Slack" is region within slack.
-  Place descent "the black stair" is wilderness within slack_region at 0, 0.
-  Place berth "the Quay of Hours" is site within slack_region at 1, 0.
-  Place remainder_site "the Remainder" is site within slack_region at 2, 0.
-  Place shaft_head "the foot of the black stair" is room within descent at 0, 0.
-  Place hours_quay "the Quay of Hours" is room within berth at 0, 0 outdoors.
-  Place rem_deck "the Remainder's deck" is room within remainder_site at 0, 0 outdoors.
-  Place rem_count "the count-room" is room within remainder_site at 1, 0 indoors.
-  Place rem_watch "the watch-room" is room within remainder_site at 0, 1 indoors.
-  Place rem_hold "the hold of remainders" is room within remainder_site at 1, 1 indoors.
+  Place descent "the black stair" is wilderness within slack_region.
+  Place berth "the Quay of Hours" is site within slack_region.
+  Place remainder_site "the Remainder" is site within slack_region.
+  Place shaft_head "the foot of the black stair" is room within descent.
+  Place hours_quay "the Quay of Hours" is room within berth outdoors.
+  Place rem_deck "the Remainder's deck" is room within remainder_site outdoors.
+  Place rem_count "the count-room" is room within remainder_site indoors.
+  Place rem_watch "the watch-room" is room within remainder_site indoors.
+  Place rem_hold "the hold of remainders" is room within remainder_site indoors.
   Passage slack_descend "the way down to the quay" is steps between shaft_head and hours_quay taking 20 minutes.
   Passage rem_stair "the count-room stair" is passage between rem_deck and rem_count.
   Passage rem_hatch "the watch-room hatch" is door between rem_deck and rem_watch.

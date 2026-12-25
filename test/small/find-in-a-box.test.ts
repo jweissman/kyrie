@@ -9,10 +9,10 @@ import type { Frame } from '../../src/creation/protocol';
 // "People ›". The gloves' row was on the sixth page, after a row for each thing carried that could be put in the pack,
 // and the player and the judge both took it that no row took them up).
 const winze = `
-  Place head "the winze head" is room at 0, 0 indoors.
-  Place foot "the winze foot" is room at 1, 0 indoors.
-  Place crossing "the crossing" is room at 0, 1 indoors.
-  Place vent "the vent" is room at 1, 1 indoors.
+  Place head "the winze head" is room indoors.
+  Place foot "the winze foot" is room indoors.
+  Place crossing "the crossing" is room indoors.
+  Place vent "the vent" is room indoors.
   Passage winze "the winze" is path between head and foot.
   Passage drift "the drift" is path between head and crossing.
   Passage rungs "the rungs" is path between head and vent.

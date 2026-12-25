@@ -11,7 +11,7 @@ import type { PlaySession } from '../../src/session/play-session';
 // press waiting half a second after a country was taken up. A press heard after a step leaves the rest to it; with
 // none, everyone the world holds has their painting before a page shows any of them (OR-5350).
 describe('what the next page reads, worked out ahead', () => {
-  const yard = 'Place aheadyard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at aheadyard.';
+  const yard = 'Place aheadyard "the yard" is room outdoors. Company party "You" of 1 at aheadyard.';
   // The world's first holdings just taken up (PlaySession.soon), and nothing charged.
   const taken = (s: PlaySession) => ({ campaign: s.campaign, soon: () => Promise.resolve(true),
     charging: () => () => undefined }) as unknown as PlaySession;

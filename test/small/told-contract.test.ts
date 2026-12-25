@@ -20,8 +20,8 @@ import type { CreatureStore } from '../../src/creature-store';
 // act): a change of note told by a line made from what covers it, never by its words; no one drawn here whom the world
 // has elsewhere or dead; and a row's promise (a bout, a forecast, a thing taken) held to what its act did.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage gate "the gate" is path between yard and lane.
   Company party "You" of 1 at yard.
   Person tam "Tam" at yard { Role "a carter". Ancestry human. Peaceable. Pronouns he. }

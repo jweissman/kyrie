@@ -8,12 +8,12 @@ import { Tiny } from '../support/tiny';
 // and the green for the rest of 200 moves. The step's first leg is the known way's, read from the same itinerary.
 const country = `
   Place town "Brookland" is settlement.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place edge "the wood's edge" is room at 1, 0 outdoors.
-  Place ride "the old ride" is room at 2, 0 outdoors.
-  Place field "the flattened barley" is room at 1, 1 outdoors.
+  Place green "the green" is room within town outdoors.
+  Place edge "the wood's edge" is room outdoors.
+  Place ride "the old ride" is room outdoors.
+  Place field "the flattened barley" is room outdoors.
   Place barrow "the barrow under the beeches" is site.
-  Place mouth "the barrow's mouth" is room within barrow at 3, 0 outdoors.
+  Place mouth "the barrow's mouth" is room within barrow outdoors.
   Passage path "the path up into the old woods" is path between green and edge.
   Passage barley "the barley's gap" is path between edge and field.
   Passage into "the old ride under the trees" is path between edge and ride.

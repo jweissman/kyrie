@@ -10,7 +10,7 @@ import { Pursuit } from '../src/session/pursuit';
 // followed while the sale still waited. The player's own choice resumed, never one they had not made: the rumours
 // heard as the boat is fetched (two, so neither is its one next part) are not followed for them.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Relation sold(group). Relation fetched(group). Relation heard(group).
   Objective sale when not sold(party) "Help with the sale.".

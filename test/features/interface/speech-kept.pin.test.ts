@@ -17,7 +17,7 @@ import { Played } from '../../support/played';
 // its speaker and the turn of the history that caused it, never worked out again by a client: saved, restored and
 // gone on from, it reads the same, and nothing is told twice.
 const green = `
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
   Person aster "Aster" at green { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }
   Topic aster_burners with aster "Ask Aster about the burners" when true once {

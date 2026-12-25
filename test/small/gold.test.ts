@@ -11,13 +11,13 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // Gold goes only by ways the company knows (Glance.toward): a place two unseen ways off is not pointed at.
 const world = `
   Place reedham "Reedham" is settlement.
-  Place yard "the inn-yard" is room within reedham at 0, 0 outdoors.
-  Place lane "the lane" is room within reedham at 1, 0 outdoors.
-  Place bridge "the bridge over the Reed" is room within reedham at 0, 1 outdoors.
+  Place yard "the inn-yard" is room within reedham outdoors.
+  Place lane "the lane" is room within reedham outdoors.
+  Place bridge "the bridge over the Reed" is room within reedham outdoors.
   Passage yard_lane "the gate" is path between yard and lane.
   Passage yard_bridge "the bridge road" is path between yard and bridge.
-  Place barrow "Lacrimerecs" is site at 2, 0.
-  Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
+  Place barrow "Lacrimerecs" is site.
+  Place mouth "a door of stone in a long mound" is room within barrow outdoors.
   Passage yard_mouth "the fen track" is path between yard and mouth.
   Company party "You" of 1 at yard.
   Objective father when true "Your father went out by {bridge} with the cart.".

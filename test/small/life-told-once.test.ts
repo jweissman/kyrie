@@ -9,8 +9,8 @@ import { Typography } from '../../src/presentation/typography';
 // sentence wherever the paragraph held it otherwise than as one whole line. The stair of woods.kyrt and vault.kyrt,
 // its two sounds in the dark.
 const stair = `
-  Place top "the fallen stones" is room at 0, 0 outdoors.
-  Place stair "the stair under the fallen stones" is room at 0, 1 underground 4 down.
+  Place top "the fallen stones" is room outdoors.
+  Place stair "the stair under the fallen stones" is room underground 4 down.
   Passage slot "the slot between the stones" is stair between top and stair.
   Initially Assert unlit(stair).
   Company party "You" of 1 at top.

@@ -7,9 +7,9 @@ import { RegionEncounters } from '../../../src/world/region-encounters';
 // uncovered by a sign and by asking, played to an ending, and kept by the world, not by the prose.
 const day = RegionEncounters.watchesADay;
 const town = (situation: string, more: Record<string, string> = {}) => [
-  'Place s1 "Wrackham" is settlement at 0, 0.',
-  'Place s1_green "the green" is room within s1 at 1, 1 outdoors.',
-  'Place s1_taproom "the taproom" is room within s1 at 1, 0.',
+  'Place s1 "Wrackham" is settlement.',
+  'Place s1_green "the green" is room within s1 outdoors.',
+  'Place s1_taproom "the taproom" is room within s1.',
   'Passage s1_door "the taproom door" is door between s1_taproom and s1_green.',
   'Person s1_innkeeper "Tilda" at s1_taproom { Role "who keeps the house". Peaceable. }',
   ...RegionEncounters.write(situation, { s: 's1', town: 'Wrackham', start: `${day}`, moon: `${3 * day}`,

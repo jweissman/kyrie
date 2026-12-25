@@ -9,9 +9,9 @@ Module dorothea "The Dorothea" {
   Measure sawAbroad(entity). Measure ringUntil(entity). Measure lastSaw(entity).
   Relation ringHome(group). Relation ringFallen(group). Relation loftKnown(group). Relation storeKnown(group). Relation deskLooked(group).
   Place store_house "the bonded store" is building within harbour.
-  Place bonded_store "the bonded store behind Garrick's" is room within store_house at 3, 1.
+  Place bonded_store "the bonded store behind Garrick's" is room within store_house.
   Place boiling_house "the boiling-house" is building within ness_town.
-  Place ring_loft "the boiling-house loft" is room within boiling_house at 3, 1.
+  Place ring_loft "the boiling-house loft" is room within boiling_house.
   Discovery store_seen "A lading hatch under the quay's edge opens, at low water, on a store behind Garrick's chandlery that has no door on the street." { Found by searching quay. }
   Discovery loft_seen "Over the boiling-house at Port Ness there is a loft with a lamp in it, and a ladder that is drawn up when the House's boat is out." { Found by searching ness_quay. }
   Passage store_door "the plank door behind the chandler's racks" is door between shop and bonded_store hidden until lieutenant_named.

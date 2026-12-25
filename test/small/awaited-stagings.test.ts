@@ -43,7 +43,7 @@ class Well {
   static readonly id = 'tdry';
   static start(when = ' when run(party)'): Promise<Tiny> {
     return Tiny.start(`Module t "A farm" {
-  Place yard "the yard" is room at 0, 0 outdoors. Place green "the well-green" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors. Place green "the well-green" is room outdoors.
   Passage lane "the lane" is path between yard and green taking 5 minutes.
   Company party "You" of 1 at yard.
   Person nan "Nan Pell" at yard { Role "a farmer". Ancestry human. Peaceable. Pronouns she. }

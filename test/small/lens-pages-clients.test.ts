@@ -13,7 +13,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // runner had listed its acts flat. Now each lists the page the question asks, in its words and order, and its More…
 // turns to the next page as the page's does. On a fragment: a yard with six people in it, the people lens six talks.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   ${['Wat', 'Ann', 'Bob', 'Cid', 'Dee', 'Eda'].map(n => `Person ${n.toLowerCase()} "${n}" at yard { Role "a neighbour". Ancestry human. Peaceable. Pronouns he. }
   Topic w${n.toLowerCase()} with ${n.toLowerCase()} "Ask ${n} about the weather" when true { Says "'Rain by noon,' says ${n}.". }`).join('\n  ')}

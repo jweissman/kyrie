@@ -9,7 +9,7 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // scene by what its act does, that it teaches the company what it does not yet know (Act.teaches, the engine's), never
 // by "Read " at the head of its label. Read, it teaches nothing more and is offered no longer.
 const world = `
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
   Entity jobs: fact "The miller wants his weir cleared.".
   Action study(actor: group) "Study the notice on the well-post" {

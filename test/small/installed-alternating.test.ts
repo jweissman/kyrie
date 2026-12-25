@@ -10,7 +10,7 @@ import type { Condition } from '../../src/rules/catalog-schema';
 // own installation; each plays as it plays alone; a condition only one installation defines is that campaign's alone;
 // and two installations' operations under way at once each ask their own through their awaits.
 const shop = `
-  Place shop "the shop" is room at 0, 0.
+  Place shop "the shop" is room.
   Company party "You" of 1 at shop.
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
     Sells torch for 1 coin from 6. Sells candle for 1 coin from 6. }

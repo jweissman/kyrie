@@ -7,8 +7,8 @@ import { Tiny } from '../support/tiny';
 // another rule on it was freed, and freeing it then threw in the first watch's rules. The author's path's Wellspring
 // (test/author-path) had stopped at its first step, its one topic never offered. Wellspring's own module, walked.
 const well = `
-  Place road "the road into town" is room at 0, 0 outdoors.
-  Place square "the square" is room at 1, 0 outdoors.
+  Place road "the road into town" is room outdoors.
+  Place square "the square" is room outdoors.
   Passage gate "the town gate" is road between road and square taking 10 minutes.
   Company party "You" of 1 at road.
   Person mary "Mary Coyle" at square { Role "a woman at the well". Pronouns she. Peaceable. }

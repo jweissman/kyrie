@@ -10,7 +10,7 @@ import { Told } from '../../web/reader/stage/told';
 // own (Foregone), its blows and its end had every one been dropped from the place's telling, as a fight held on its
 // page is (told there), and the place came back with nothing said. A warrior of the tenth level and a rat in a cellar.
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0.
+  Place cellar "the cellar" is room.
   Observe c at cellar when true "A low cellar, barrels along one wall.".
   Person foe "a rat" at cellar { Role "what is in the cellar". Species rat. }
   Company party "You" of 1 at cellar.`;

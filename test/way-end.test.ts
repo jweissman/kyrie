@@ -13,7 +13,7 @@ describe('one end of a way', () => {
   it('tells what is on the way, and beside it, only to a company at that end', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'we/site.kyr': `Module we "Ends" { Place field "Field" is wilderness.
-        Place bank "the near bank" is room within field at 0, 0. Place far "the far bank" is room within field at 1, 0.
+        Place bank "the near bank" is room within field. Place far "the far bank" is room within field.
         Passage ford "the ford" is ford between bank and far. Company party "You" of 1 at bank.
         Thing step "the deep step" on ford from far { State there "A deep step drops away under the water on this side.". }
         Observe sign beside ford from bank when true "A post by the water says FORD.". }`,
@@ -44,7 +44,7 @@ describe('one end of a way', () => {
   it('shuts against one end only, by day, and lets out whoever is inside', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'ke/site.kyr': `Module ke "The kitchen" { Place row "Counting Row" is settlement.
-        Place street "the street" is room within row at 0, 0 outdoors. Place kitchen "the night kitchen" is room within row at 1, 0.
+        Place street "the street" is room within row outdoors. Place kitchen "the night kitchen" is room within row.
         Passage kitchen_door "the kitchen door" is door between street and kitchen. Company party "You" of 1 at kitchen.
         Thing bolt "the kitchen door's bolt" on kitchen_door from street {
           State drawn blocking "The kitchen door is bolted from inside: the Assessor bakes by night.". State back "The door is on the latch.". }

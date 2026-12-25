@@ -12,7 +12,7 @@ import { SkyOpen } from '../../web/reader/stage/sky-open';
 // in place of the painting, the moon by the engine's age of it (Instrument.phase), and its reading in the head, the
 // sign's emblem only for one who reads the stars; put away by the next act. A field on the fifth of Haysel at dusk.
 const field = `
-  Place field "the stubble field" is room at 0, 0 outdoors.
+  Place field "the stubble field" is room outdoors.
   Company party "You" of 1 at field.`;
 const at = (calling: string) => Tiny.start(field, { horizon: ['probing'],
   party: [{ name: 'Wat', raceId: 'human', classId: calling }], calendar: { year: 1312, month: 6, day: 5 } });

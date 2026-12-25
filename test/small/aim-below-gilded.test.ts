@@ -6,10 +6,10 @@ import { Tiny } from '../support/tiny';
 // to the stones runs from, the slot between the stones being no way the company knew; an aim toward the stones
 // themselves had led there. The way down from the place above is known as the aim names the place below.
 const ride = (to: string) => `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
-  Place stones "the fallen stones" is room at 2, 0 outdoors.
-  Place stair "the stair under the stones" is room at 2, 1 underground 2 down.
+  Place green "the green" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place stones "the fallen stones" is room outdoors.
+  Place stair "the stair under the stones" is room underground 2 down.
   Passage gate "the field gate" is path between green and lane.
   Passage ride "the old ride" is path between lane and stones.
   Passage slot "the slot between the stones" is stair between stones and stair.

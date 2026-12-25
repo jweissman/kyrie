@@ -8,11 +8,11 @@ import type { Frame } from '../../src/creation/protocol';
 // it says where it goes, it stands last of the four, and it goes on back. It had been the room the company was last
 // in, so that followed from a dead end, and followed again, it led into the dead end.
 const house = `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place hall "the hall" is room at 0, 1 indoors.
-  Place stair "the long stair" is room at 0, 2 indoors.
-  Place loft "the loft" is room at 0, 3 indoors.
-  Place attic "the attic" is room at 1, 2 indoors.
+  Place lane "the lane" is room outdoors.
+  Place hall "the hall" is room indoors.
+  Place stair "the long stair" is room indoors.
+  Place loft "the loft" is room indoors.
+  Place attic "the attic" is room indoors.
   Passage door "the street door" is path between lane and hall.
   Passage steps "the steps" is path between hall and stair.
   Passage ladder "the ladder" is path between stair and loft.
@@ -68,15 +68,15 @@ describe('the way back', () => {
   // (OR-8560): the way all the way out, where it is the one step back, is that row alone.
   it('is not drawn a second time as the way all the way out of a site', async () => {
     const t = await Tiny.start(`
-      Place vale "the vale" is settlement. Place green "the green" is room within vale at 0, 0 outdoors.
-      Place wood "the wood" is site within vale at 0, 4.
-      Place eaves "the edge of the wood" is room within wood at 0, 0 outdoors.
-      Place ride "the old ride" is room within wood at 1, 0 outdoors.
+      Place vale "the vale" is settlement. Place green "the green" is room within vale outdoors.
+      Place wood "the wood" is site within vale.
+      Place eaves "the edge of the wood" is room within wood outdoors.
+      Place ride "the old ride" is room within wood outdoors.
       Passage up "the path up" is path between green and eaves taking 15 minutes.
       Passage on "the ride in" is path between eaves and ride taking 30 minutes.
-      Place ford "the ford" is room within wood at 2, 0 outdoors.
-      Place glade "the glade" is room within wood at 0, 1 outdoors.
-      Place bank "the bank" is room within wood at 1, 1 outdoors.
+      Place ford "the ford" is room within wood outdoors.
+      Place glade "the glade" is room within wood outdoors.
+      Place bank "the bank" is room within wood outdoors.
       Passage down "the way down" is path between eaves and ford taking 30 minutes.
       Passage deer "the deer path" is path between eaves and glade taking 30 minutes.
       Passage ditch "the ditch" is path between eaves and bank taking 30 minutes.

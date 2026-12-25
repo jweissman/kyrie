@@ -7,11 +7,11 @@ import { Tiny } from '../support/tiny';
 // the place is shut) against what the aim waits on, or against what the way to its place opens by; never of its words.
 // Sixways itself is walked by its gold in test/features/world/the-town-leads-out.pin.
 const shore = `
-  Place shore "Ness" is settlement at 0, 0.
-  Place quay "the quay" is room within shore at 0, 0 outdoors.
-  Place inn "the inn" is room within shore at 0, 1 indoors.
-  Place sands "the sands' edge" is room within shore at 1, 0 outdoors.
-  Place isle "the isle" is room at 2, 0 outdoors.
+  Place shore "Ness" is settlement.
+  Place quay "the quay" is room within shore outdoors.
+  Place inn "the inn" is room within shore indoors.
+  Place sands "the sands' edge" is room within shore outdoors.
+  Place isle "the isle" is room outdoors.
   Passage door "the inn's door" is door between quay and inn.
   Passage slip "the slip" is path between quay and sands.
   Passage causeway "the causeway" is path between sands and isle taking 10 minutes
@@ -79,9 +79,9 @@ describe('an aim whose place opens only at its hour', () => {
 // seventh day, and from the first the gold had led to the empty Moot Hall, said there that nothing could be done, and
 // led back to it from wherever the company went: twelve times in a hundred and sixty moves.
 const hearing = `
-  Place town "Holm" is settlement at 0, 0.
-  Place yard "the yard" is room within town at 0, 0 outdoors.
-  Place hall "the hall" is room within town at 1, 0 indoors.
+  Place town "Holm" is settlement.
+  Place yard "the yard" is room within town outdoors.
+  Place hall "the hall" is room within town indoors.
   Passage door "the hall's door" is door between yard and hall.
   Company party "You" of 1 at yard.
   Relation sitting(place). Relation heard(group). Measure sits(place). Initially Set sits(hall) to 336.

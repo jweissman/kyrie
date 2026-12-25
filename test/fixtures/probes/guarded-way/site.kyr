@@ -1,7 +1,7 @@
 Module guard "Rats over the drain" {
   Place sewer "the sewers" is site.
-  Place sump "the sump" is room within sewer at 0, 0.
-  Place drain "the plunge drain" is room within sewer at 1, 0.
+  Place sump "the sump" is room within sewer.
+  Place drain "the plunge drain" is room within sewer.
   Passage drain_way "the plunge drain" is passage between sump and drain.
   Company party "You" of 1 at sump.
   Person rats "the drain rats" at sump {

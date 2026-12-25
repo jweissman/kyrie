@@ -6,7 +6,7 @@ import { Tiny } from '../support/tiny';
 // had slowed by its quarters, 55 to 219 ms). Six days of waiting in one yard, an hour at a time, each hour's act and
 // the page after it read whole, counted by what is asked of the world rather than by the clock: the sixth day asks no
 // more than the second.
-const yard = `Place longyard "the long yard" is room at 0, 0 outdoors.
+const yard = `Place longyard "the long yard" is room outdoors.
   Thing gate "the gate" at longyard { State fast "The gate is made fast.". State loose "The gate stands loose.".
     Change push "Push the gate" from fast to loose. }
   Person keeper "Huw" at longyard { Role "the yard's keeper". Peaceable. }

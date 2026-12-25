@@ -7,9 +7,9 @@ import { Tiny } from '../support/tiny';
 const start: typeof Tiny.start = (kyr, options = {}) =>
   Tiny.start(kyr, { horizon: ['inhabitants', 'people', 'services'], ...options });
 const camp = (more = '') => `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place camp "the camp" is room at 1, 0 outdoors.
-  Place shaft "the shaft" is room at 2, 0 outdoors.
+  Place green "the green" is room outdoors.
+  Place camp "the camp" is room outdoors.
+  Place shaft "the shaft" is room outdoors.
   Passage lane "the lane" is path between green and camp.
   Passage plank "the plank" is path between camp and shaft.
   Company party "You" of 1 at green.

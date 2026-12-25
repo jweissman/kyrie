@@ -8,7 +8,7 @@ import type { MemberRow } from '../../src/presentation/screen-types';
 // back as the character page reads it (the body plan, the pack). Cheap: a move and its reading in milliseconds.
 export type Move = { command: string; label: string };
 export class InventoryMwe {
-  static readonly yard = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 2 at yard.';
+  static readonly yard = 'Place yard "the yard" is room outdoors. Company party "You" of 2 at yard.';
   // A warrior with two rings, a light and rope; a mage with an amulet, a cloak and her book.
   static readonly company = [
     { name: 'Averil', raceId: 'human', classId: 'warrior', weapon: 'longsword', armor: 'leather',

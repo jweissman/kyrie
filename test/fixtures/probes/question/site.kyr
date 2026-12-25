@@ -1,6 +1,6 @@
 Module question "Callow's question" {
   Place fair "the frost fair" is settlement.
-  Place booths "the booths" is room within fair at 0, 0 outdoors.
+  Place booths "the booths" is room within fair outdoors.
   Company party "You" of 1 at booths.
   Person callow "Magister Callow" at booths { Role "a preacher of the Flow". Peaceable. Pronouns he. }
   Relation bound(group).

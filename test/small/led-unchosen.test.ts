@@ -13,9 +13,9 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // Never the followed aim's own step: the gold stays continuous to its destination.
 const town = `
   Place town "Lowmouth" is settlement.
-  Place green "the landing" is room within town at 1, 0 outdoors.
-  Place shop "Mik's salt-house" is room within town at 0, 0 indoors.
-  Place chapel "the chapel" is room within town at 2, 0 indoors.
+  Place green "the landing" is room within town outdoors.
+  Place shop "Mik's salt-house" is room within town indoors.
+  Place chapel "the chapel" is room within town indoors.
   Passage shop_door "the shop door" is door between green and shop.
   Passage chapel_door "the chapel door" is door between green and chapel.
   Company party "You" of 1 at green.
@@ -58,9 +58,9 @@ describe('a row led and passed over', () => {
   });
   it('gives even the first ordinary way a rest after repeated choices in place, keeping a way out', async () => {
     const t = await start(`
-      Place hall "the hall" is room at 0, 0 indoors.
-      Place yard "the yard" is room at 1, 0 outdoors.
-      Place tower "the tower" is room at 2, 0 indoors.
+      Place hall "the hall" is room indoors.
+      Place yard "the yard" is room outdoors.
+      Place tower "the tower" is room indoors.
       Passage gate "the gate" is door between hall and yard.
       Passage stair "the stair" is door between hall and tower.
       Company party "You" of 1 at hall.
@@ -79,10 +79,10 @@ describe('a row led and passed over', () => {
   });
   it('never takes the followed aim\'s own step out of the four', async () => {
     const t = await start(`
-      Place cellar "the cellar" is room at 0, 0 indoors.
-      Place runs "the rat-runs" is room at 1, 0 indoors.
+      Place cellar "the cellar" is room indoors.
+      Place runs "the rat-runs" is room indoors.
       Passage hole "a hole in the wall" is crawl between cellar and runs.
-      Place yard "the yard" is room at 2, 0 outdoors.
+      Place yard "the yard" is room outdoors.
       Passage door "the door" is door between cellar and yard.
       Company party "You" of 1 at cellar.
       Person rats "the rats" at runs { Role "rats". Species rat. Numbers 2. Level 1. Temperament territorial. Lair runs. }
@@ -108,9 +108,9 @@ describe('a row led and passed over', () => {
   // church green had stood unchosen in the four eight turns, three people spoken with meanwhile (OR-10723).
   it('counts turning to someone the four led with, and not the next thing asked of the same one', async () => {
     const t = await start(`
-      Place green "the green" is room at 0, 0 outdoors.
-      Place chapel "the chapel" is room at 1, 0 indoors.
-      Place barn "the barn" is room at 0, 1 indoors.
+      Place green "the green" is room outdoors.
+      Place chapel "the chapel" is room indoors.
+      Place barn "the barn" is room indoors.
       Passage chapel_door "the chapel door" is door between green and chapel.
       Passage barn_door "the barn door" is door between green and barn.
       Company party "You" of 1 at green.

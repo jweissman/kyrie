@@ -2,9 +2,9 @@ Module lowwater "Low Water" {
   // The Bowl: the city on its four terraces, the bed of the Mere the water has given up, the works under it, and a
   // place that is not on any map of the Bowl.
   Place bowl "the Bowl of Ammerlin" is region.
-  Place ammerlin "Ammerlin" is settlement within bowl at 1, 0.
-  Place merebed "the bed of the Mere" is wilderness within bowl at 1, 1.
-  Place undercroft "the Undercroft" is site within bowl at 1, 2.
+  Place ammerlin "Ammerlin" is settlement within bowl.
+  Place merebed "the bed of the Mere" is wilderness within bowl.
+  Place undercroft "the Undercroft" is site within bowl.
   Initially Assert terrain(bowl, hills).
   // A place the company has been and left is familiar: it is told again in a line, not in full.
   Relation familiar(place).

@@ -11,7 +11,7 @@ import { Canon } from '../../../src/canon/canon';
 // kobolds) is shown by the portrait its people's record names (data/catalog/ancestries.json), as a pack of wolves is by
 // the wolf's.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person gesk "Gesk" at yard { Role "a guide through the reeds". Ancestry lizardfolk. Calling warrior. Peaceable. Pronouns he. }
   Person ilse "Ilse" at yard { Role "a weaver". Ancestry elf. Peaceable. Pronouns she. }

@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // would have written out on every rule, act and observation in it (Gosse's Company's night had written its scene's
 // guard 113 times); so play is what it was, and what is written within it may neither say the guard again nor deny it.
 // A bell rung in the first scene, then bowed to in the second.
-const body = (bell: string) => `Place yard "the yard" is room at 0, 0 outdoors.
+const body = (bell: string) => `Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Measure scene(entity). Relation rung(entity). Relation bowed(entity). Entity bell: entity "the bell".
   ${bell}`;

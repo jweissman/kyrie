@@ -1,9 +1,9 @@
 Module company "Who comes with you, who stays, and who sleeps" {
   Place field "Haddo's barley" is wilderness.
-  Place barley "the flattened barley" is room within field at 0, 0.
-  Place bedroom "the glass bedroom" is room within field at 1, 0 indoors.
+  Place barley "the flattened barley" is room within field.
+  Place bedroom "the glass bedroom" is room within field indoors.
   Place keel "the Keel" is site.
-  Place long_hall "the Long Hall" is room within keel at 0, 0.
+  Place long_hall "the Long Hall" is room within keel.
   Passage small_door "the small door" is door between barley and bedroom.
   Company party "You" of 1 at barley.
 

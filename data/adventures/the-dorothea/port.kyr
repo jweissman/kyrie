@@ -4,17 +4,17 @@ Module dorothea "The Dorothea" {
   // at a place: the quay, then the Sound, open water, the Combs, the roads of Skerrow. The company, aboard, goes about
   // her deck and does not leave her; where she is, is a fact of the world, and the clock moves her.
   Place tolleth "Tolleth" is region.
-  Place harbour "Tolleth harbour" is settlement within tolleth at 0, 0.
-  Place road_wild "the Tolleth road" is wilderness within tolleth at 0, 1.
-  Place road_end "the end of the coast road" is room within road_wild at 0, 0.
+  Place harbour "Tolleth harbour" is settlement within tolleth.
+  Place road_wild "the Tolleth road" is wilderness within tolleth.
+  Place road_end "the end of the coast road" is room within road_wild.
   Place anchor_inn "the Anchor and Hope" is building within harbour.
   Place chandlery "Garrick's chandlery" is building within harbour.
   Place office "the harbourmaster's office" is building within harbour.
-  Place quay "Tolleth quay" is room within harbour at 1, 1.
-  Place taproom "the Anchor and Hope" is room within anchor_inn at 0, 1.
-  Place shop "Garrick's chandlery" is room within chandlery at 2, 1.
-  Place harbourmaster "the harbourmaster's office" is room within office at 1, 0.
-  Place nowhere "nowhere" is room within road_wild at 9, 9.
+  Place quay "Tolleth quay" is room within harbour.
+  Place taproom "the Anchor and Hope" is room within anchor_inn.
+  Place shop "Garrick's chandlery" is room within chandlery.
+  Place harbourmaster "the harbourmaster's office" is room within office.
+  Place nowhere "nowhere" is room within road_wild.
   Passage coast_road "the coast road" is road between road_end and quay taking 30 minutes.
   Passage inn_door "the Anchor's door" is door between quay and taproom.
   Passage shop_door "Garrick's door" is door between quay and shop.

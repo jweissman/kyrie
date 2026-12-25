@@ -2,12 +2,12 @@ Module hollins "Behind the Wainscot" {
   // ── The kitchen ───────────────────────────────────────────────────────────────────────────────────────────────────
   // Through the green baize door off the Hall: the kitchen, with the cold range, the stone sink under its dripping tap,
   // the pantry door (the Jarmen's gate), the cellar steps, and the dumbwaiter in its shaft to the floor above.
-  Place kitchen_floor "the kitchen floor" is room within ground_floor at 3, 3.
-  Place sink "the stone sink" is room within ground_floor at 3, 4.
-  Place pantry_gate "the Pantry door" is room within ground_floor at 4, 4.
-  Place pantry "the Jarl's hall in the Pantry" is room within ground_floor at 5, 4.
-  Place pantry_back "the back of the Pantry" is room within ground_floor at 6, 4.
-  Place kitchen_garden "the kitchen garden" is room within grounds at 0, 0.
+  Place kitchen_floor "the kitchen floor" is room within ground_floor.
+  Place sink "the stone sink" is room within ground_floor.
+  Place pantry_gate "the Pantry door" is room within ground_floor.
+  Place pantry "the Jarl's hall in the Pantry" is room within ground_floor.
+  Place pantry_back "the back of the Pantry" is room within ground_floor.
+  Place kitchen_garden "the kitchen garden" is room within grounds.
   Passage baize_door "the baize door to the kitchen" is passage between hall_flags and kitchen_floor taking 10 minutes.
   Passage kitchen_wallway "the wall-way to the kitchen" is passage between bell_walk and kitchen_floor taking 10 minutes.
   Passage sink_rope "the rope up to the Sink" is steps between kitchen_floor and sink taking 5 minutes.

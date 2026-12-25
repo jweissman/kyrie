@@ -29,7 +29,7 @@ describe('Character › Stat checks woven into narrative moments', () => {
   // OB-11: a check inside a conversation, its outcome told in the speaker's own words.
   it('a question put in conversation is a check, its outcome said by the one asked', async () => {
     const gate = `
-      Place yard "the yard" is room at 0, 0 outdoors.
+      Place yard "the yard" is room outdoors.
       Person wat "Wat" at yard { Role "the gatekeeper". Ancestry human. Peaceable. Pronouns he. }
       Company party "You" of 1 at yard.
       Relation opened(group).

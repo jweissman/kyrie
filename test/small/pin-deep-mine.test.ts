@@ -9,8 +9,8 @@ import { Journey } from '../../src/session/journey';
 // place as it left it: the vein worked, the ore gone, what was learned still known. Through the player's own acts.
 const mine = `
   Place mine "the old mine" is site.
-  Place head "the pit-head" is room within mine at 0, 0 outdoors.
-  Place stope "the stope" is room within mine at 0, 1 underground.
+  Place head "the pit-head" is room within mine outdoors.
+  Place stope "the stope" is room within mine underground.
   Passage shaft "the shaft" is shaft between head and stope.
   Company party "You" of 1 at head.
   Kind ore_lump "a lump of star-iron" like cell_key worth 20.

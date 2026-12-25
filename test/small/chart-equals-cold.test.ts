@@ -17,20 +17,20 @@ import type { Campaign } from '../../src/campaign/campaign';
 // besides (PresenterNode.oracle); and the chart is drawn again for fewer commands than the walk took.
 const fen = `
   Place region "the Reedlands" is region.
-  Place t0 "the near fen" is wilderness within region at 0, 0.
-  Place t1 "the fen about Hythe" is wilderness within region at 1, 0.
-  Place t2 "the far fen" is wilderness within region at 2, 0.
-  Place t3 "the salt marsh" is wilderness within region at 3, 0.
-  Place hythe "Hythe" is settlement within region at 1, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place lane "Tanners' Lane" is room within hythe at 1, 0 outdoors.
-  Place yard "the tanyard" is room within hythe at 2, 0 outdoors.
+  Place t0 "the near fen" is wilderness within region.
+  Place t1 "the fen about Hythe" is wilderness within region.
+  Place t2 "the far fen" is wilderness within region.
+  Place t3 "the salt marsh" is wilderness within region.
+  Place hythe "Hythe" is settlement within region.
+  Place green "the green" is room within hythe outdoors.
+  Place lane "Tanners' Lane" is room within hythe outdoors.
+  Place yard "the tanyard" is room within hythe outdoors.
   Passage green_lane "the lane's end" is path between green and lane.
   Passage lane_yard "the yard gate" is path between lane and yard.
-  Place barrow "Lacrimerecs" is site within region at 0, 0.
-  Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
-  Place ashby "Ashby" is settlement within region at 3, 0.
-  Place cross "Ashby cross" is room within ashby at 0, 0 outdoors.
+  Place barrow "Lacrimerecs" is site within region.
+  Place mouth "a door of stone in a long mound" is room within barrow outdoors.
+  Place ashby "Ashby" is settlement within region.
+  Place cross "Ashby cross" is room within ashby outdoors.
   Passage green_out "the town's end" is path between green and t1.
   Passage t1_t0 "the fen" is path between t1 and t0.
   Passage t1_t2 "the causeway" is path between t1 and t2.

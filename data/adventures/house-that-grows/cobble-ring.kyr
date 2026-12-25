@@ -7,23 +7,23 @@ Module hhg "The House That Grows" {
   // The Strewnfield, as much of it as this story needs: Cobble Ring, Haddo's barley on its east lip, the causeway
   // to Lowmere, and the city overhead, whose underside is the Keel.
   Place strewnfield "the Strewnfield" is region.
-  Place ring "Cobble Ring" is settlement within strewnfield at 1, 1.
-  Place barley_field "Haddo's barley" is wilderness within strewnfield at 2, 1.
-  Place causeway_country "the causeway to Lowmere" is wilderness within strewnfield at 0, 1.
-  Place lowmere "Lowmere" is settlement within strewnfield at 0, 2.
-  Place keel "the Keel" is site within strewnfield at 1, 0.
+  Place ring "Cobble Ring" is settlement within strewnfield.
+  Place barley_field "Haddo's barley" is wilderness within strewnfield.
+  Place causeway_country "the causeway to Lowmere" is wilderness within strewnfield.
+  Place lowmere "Lowmere" is settlement within strewnfield.
+  Place keel "the Keel" is site within strewnfield.
   Place kezu_house "Kezu's house" is building within ring.
   Place hall "the sleeping-hall" is building within ring.
   Place reeve_house "the reeve's house" is building within ring.
-  Place rim "the rim of Cobble Ring" is room within ring at 1, 0.
-  Place pond_side "the pond causeway" is room within ring at 1, 1.
-  Place kezu_kitchen "Kezu's kitchen" is room within kezu_house at 0, 1.
+  Place rim "the rim of Cobble Ring" is room within ring.
+  Place pond_side "the pond causeway" is room within ring.
+  Place kezu_kitchen "Kezu's kitchen" is room within kezu_house.
   Place kezu_upper "Kezu's loft" is level within kezu_house.
-  Place kezu_loft "Kezu's watch-loft" is room within kezu_upper at 0, 0.
-  Place kezu_bed "Kezu's sleeping-room" is room within kezu_house at 0, 2.
-  Place hall_floor "the common sleeping-hall" is room within hall at 2, 1.
-  Place reeve_room "the reeve's room" is room within reeve_house at 1, 2.
-  Place east_lip "the east lip" is room within ring at 2, 0.
+  Place kezu_loft "Kezu's watch-loft" is room within kezu_upper.
+  Place kezu_bed "Kezu's sleeping-room" is room within kezu_house.
+  Place hall_floor "the common sleeping-hall" is room within hall.
+  Place reeve_room "the reeve's room" is room within reeve_house.
+  Place east_lip "the east lip" is room within ring.
   Passage rim_steps "the rim steps" is steps between rim and pond_side.
   Passage kezu_door "Kezu's door" is door between pond_side and kezu_kitchen.
   Passage loft_ladder "the loft ladder" is ladder between kezu_kitchen and kezu_loft.

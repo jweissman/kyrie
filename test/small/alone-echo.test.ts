@@ -7,7 +7,7 @@ import { Played } from '../support/played';
 // What one who came alone did is echoed without saying it was for them (CO-10, the cold playtest's "You collect a
 // garnet for Hild", Hild being the one collecting it); a company of two still says for whom.
 const vault = (n: number) => `
-  Place vault "the vault" is room at 0, 0 indoors.
+  Place vault "the vault" is room indoors.
   Company party "You" of ${n} at vault.
   Item garnet "a jewelled box" is jeweled_box at vault.`;
 class Took {

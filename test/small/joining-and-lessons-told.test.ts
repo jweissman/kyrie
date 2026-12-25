@@ -11,7 +11,7 @@ import type { CampaignEvent } from '../../src/record/command-event';
 const lines = (t: Tiny) => t.leaf.exchange?.lines.map(l => l.text) ?? [];
 const act = async (t: Tiny, does: string) => t.perform(t.campaign.offered().find(o => o.id.startsWith(does))!.id);
 const inn = `
-  Place taproom "the taproom" is room at 0, 0.
+  Place taproom "the taproom" is room.
   Company party "You" of 1 at taproom.
   Person cyril "Cyril" at taproom { Role "a scholar for hire". Ancestry human. Calling cleric. Peaceable. Pronouns she. }
   Initially Assert willing(cyril, party). Initially Set hire(cyril) to 0.
@@ -44,7 +44,7 @@ describe('whoever joins the company, told once (OR-8574)', () => {
   });
 });
 const hall = `
-  Place hall "the hall" is room at 0, 0 indoors.
+  Place hall "the hall" is room indoors.
   Company party "You" of 1 at hall.
   Hazard glass_power "The star-glass" means "Teach meteor_swarm to ally.".
   Thing glass "the star-glass" at hall is scenery {

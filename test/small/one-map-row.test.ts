@@ -14,12 +14,12 @@ import { MenuTree } from '../../src/frame/menu-tree';
 // leaving the hex.
 const fen = `
   Place region "the Reedlands" is region.
-  Place t0 "the near fen" is wilderness within region at 0, 0.
-  Place t1 "the fen about Hythe" is wilderness within region at 1, 0.
-  Place hythe "Hythe" is settlement within region at 1, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place barrow "Lacrimerecs" is site within region at 0, 0.
-  Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
+  Place t0 "the near fen" is wilderness within region.
+  Place t1 "the fen about Hythe" is wilderness within region.
+  Place hythe "Hythe" is settlement within region.
+  Place green "the green" is room within hythe outdoors.
+  Place barrow "Lacrimerecs" is site within region.
+  Place mouth "a door of stone in a long mound" is room within barrow outdoors.
   Entity heard: fact "a long mound out in the near fen".
   Initially Assert established(heard). Initially Assert leadsTo(heard, barrow).
   Initially Assert knows(party, heard).
@@ -32,10 +32,10 @@ const fen = `
 // Out on the moor past the town's own hex, the one way on the way back over into it.
 const moor = `
   Place region "the Reedlands" is region.
-  Place t0 "the fen about Hythe" is wilderness within region at 0, 0.
-  Place t1 "the high moor" is wilderness within region at 1, 0.
-  Place hythe "Hythe" is settlement within region at 0, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
+  Place t0 "the fen about Hythe" is wilderness within region.
+  Place t1 "the high moor" is wilderness within region.
+  Place hythe "Hythe" is settlement within region.
+  Place green "the green" is room within hythe outdoors.
   Passage green_out "the town's end" is path between green and t0.
   Passage t0_t1 "the moor road" is path between t0 and t1.
   Company party "You" of 1 at green.

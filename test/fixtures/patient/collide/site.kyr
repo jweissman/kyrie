@@ -1,6 +1,6 @@
 Module collide "Two things, each with a change of the same name" {
   Place hall "the Plate Hall" is site.
-  Place racks "the racks" is room within hall at 0, 0 underground.
+  Place racks "the racks" is room within hall underground.
   Company party "You" of 1 at racks.
   Thing tally "a granary plate" at racks {
     State silent "A granary plate stands in its rack.". State playing "A clerk counts jars.".

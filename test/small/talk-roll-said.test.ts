@@ -13,7 +13,7 @@ import { Played } from '../support/played';
 // (the Book's Story). Out of a conversation the dice still wait for a look, on the page and in the runner alike
 // (ToldLines).
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Person wat "Wat" at yard { Role "the gatekeeper". Ancestry human. Peaceable. Pronouns he. }
   Company party "You" of 1 at yard.
   Relation opened(group).

@@ -1,20 +1,20 @@
 Module eelbell "The Eel Bell" {
   Place washes "the Quillet washes" is region within imbar.
-  Place quillet "Quillet" is settlement within washes at 0, 0.
-  Place weirs_land "Quillet weirs" is wilderness within washes at 1, 0.
-  Place ridge_land "the charcoal ridge" is wilderness within washes at 0, 1.
-  Place gate_site "the Warden's gate" is site within washes at 1, 1. Initially Assert landform(gate_site, land_gate).
+  Place quillet "Quillet" is settlement within washes.
+  Place weirs_land "Quillet weirs" is wilderness within washes.
+  Place ridge_land "the charcoal ridge" is wilderness within washes.
+  Place gate_site "the Warden's gate" is site within washes. Initially Assert landform(gate_site, land_gate).
   Place inn "the Two Weirs" is building within quillet.
-  Place road "the sea-bank road" is room within quillet at 0, 0 outdoors.
-  Place staithe "the staithe" is room within quillet at 1, 0 outdoors.
-  Place green "the church green" is room within quillet at 2, 0 outdoors.
-  Place taproom "the taproom of the Two Weirs" is room within inn at 1, 1.
-  Place cottage "Maudlin Greave's cottage" is room within quillet at 1, 1.
-  Place weirs "the eel-weirs" is room within weirs_land at 0, 0 outdoors.
-  Place old_mouth "the older mouth" is room within weirs_land at 1, 0 outdoors.
-  Place clearing "the charcoal clamp" is room within ridge_land at 0, 0 outdoors.
-  Place gate_foot "the foot of the sea-gate tower" is room within gate_site at 0, 0 outdoors.
-  Place loft "the bell loft" is room within gate_site at 1, 0.
+  Place road "the sea-bank road" is room within quillet outdoors.
+  Place staithe "the staithe" is room within quillet outdoors.
+  Place green "the church green" is room within quillet outdoors.
+  Place taproom "the taproom of the Two Weirs" is room within inn.
+  Place cottage "Maudlin Greave's cottage" is room within quillet.
+  Place weirs "the eel-weirs" is room within weirs_land outdoors.
+  Place old_mouth "the older mouth" is room within weirs_land outdoors.
+  Place clearing "the charcoal clamp" is room within ridge_land outdoors.
+  Place gate_foot "the foot of the sea-gate tower" is room within gate_site outdoors.
+  Place loft "the bell loft" is room within gate_site.
   Passage bank_way "the sea-bank road" is road between road and staithe taking 10 minutes.
   Passage green_way "the lane to the church green" is path between staithe and green taking 10 minutes.
   Passage inn_door "the Two Weirs' door" is door between staithe and taproom.

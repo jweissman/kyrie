@@ -6,7 +6,7 @@ import { Guarded } from '../../src/presentation/guarded';
 describe('a keeper beyond the company, said', () => {
   it('is said as many where the band is', async () => {
     const t = await Tiny.start(`
-      Place yard "the yard" is room at 0, 0.
+      Place yard "the yard" is room.
       Company party "You" of 1 at yard.
       Person wolves "the wolves" at yard { Role "grey wolves". Species wolf. Level 1. Numbers 3. Pronouns they. }
       Person boar "the boar" at yard { Role "a boar". Species boar. Level 1. }

@@ -8,8 +8,8 @@ import { ActionPresentation } from '../../src/presentation/action-presentation';
 // and every act with it; drawn-first and two-beds were the same class before). Lowered once for each means, the same
 // words twice were refused; now the same words are offered once, and acts of other words are each told apart.
 const stair = `
-  Place top "the stair-head" is room at 0, 0 indoors.
-  Place foot "the stair-foot" is room at 1, 0 indoors.
+  Place top "the stair-head" is room indoors.
+  Place foot "the stair-foot" is room indoors.
   Thing gear "the portal stone's counterweight" at top {
     State seized "The counterweight hangs jammed in its slot.".
     State turning "The counterweight runs free in its slot.".

@@ -1,14 +1,14 @@
 Module leaving "The Leaving Supper" {
   Place country "the Haddle country" is region within imbar.
-  Place town "Haddle Cross" is settlement within country at 0, 0.
+  Place town "Haddle Cross" is settlement within country.
   Place bell "the Bell and Barrow" is building within town.
-  Place road "the Pelham road" is room within town at 0, 0 outdoors.
-  Place square "the market square" is room within town at 1, 0 outdoors.
-  Place kitchen "the kitchen of the Bell and Barrow" is room within bell at 1, 1.
-  Place camp "the Company's camp on the glebe" is room within town at 2, 0 outdoors.
-  Place garden "Imke Salter's garden" is room within town at 1, 2 outdoors.
-  Place mill "Nettlefold's mill" is room within town at 0, 1 outdoors.
-  Place weir "the eel-weir" is room within town at 0, 2 outdoors.
+  Place road "the Pelham road" is room within town outdoors.
+  Place square "the market square" is room within town outdoors.
+  Place kitchen "the kitchen of the Bell and Barrow" is room within bell.
+  Place camp "the Company's camp on the glebe" is room within town outdoors.
+  Place garden "Imke Salter's garden" is room within town outdoors.
+  Place mill "Nettlefold's mill" is room within town outdoors.
+  Place weir "the eel-weir" is room within town outdoors.
   Passage gate "the town gate" is road between road and square taking 10 minutes.
   Passage kitchen_door "the kitchen door" is door between square and kitchen.
   Passage glebe_way "the path to the glebe" is path between square and camp taking 5 minutes.

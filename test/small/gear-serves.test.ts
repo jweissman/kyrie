@@ -13,7 +13,7 @@ const start = (kyr: string) => Tiny.start(`${kyr}\n  Company party "You" of 1 at
 const commands = (t: Tiny) => t.journey.choices().map(c => c.command);
 const take = async (t: Tiny) => t.perform(commands(t).find(c => c?.startsWith('take_item('))!);
 const beacon = (thing: string) => `
-  Place yard "the beacon yard" is room at 0, 0 outdoors.
+  Place yard "the beacon yard" is room outdoors.
   Thing beacon "the beacon" at yard {
     State out "The beacon's basket is full of dry furze, and cold.".
     State lit "The beacon burns.".
@@ -27,8 +27,8 @@ const beacon = (thing: string) => `
   Rule webs_catch when tried(webs, burning) and state(webs, whole) { Assert state(webs, burnt). }
   ${thing}`;
 const shaft = (thing: string) => `
-  Place yard "the rim of the well" is room at 0, 0 outdoors.
-  Place foot "the foot of the well" is room at 0, 1 underground.
+  Place yard "the rim of the well" is room outdoors.
+  Place foot "the foot of the well" is room underground.
   Passage drop "the well shaft" is shaft between yard and foot needing rope.
   Thing props "the leaning props" at yard {
     State loose "The props lean, and grit runs down between them.".
@@ -71,15 +71,15 @@ describe('a thing that does the work of what is asked', () => {
   });
   it('is what the page leads to where it is sold, and says so of itself', async () => {
     const t = (await Tiny.start(`
-  Place town "Holm" is settlement at 0, 0.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place shop "the chandlery" is room within town at 1, 0 indoors.
+  Place town "Holm" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place shop "the chandlery" is room within town indoors.
   Passage shop_door "the chandlery door" is door between green and shop.
-  Place fell "the fell" is wilderness at 0, 2.
-  Place rim "the rim of the pot" is room within fell at 0, 2 outdoors.
+  Place fell "the fell" is wilderness.
+  Place rim "the rim of the pot" is room within fell outdoors.
   Passage track "the fell track" is path between green and rim taking 30 minutes.
-  Place pot "the pot" is site within fell at 0, 3.
-  Place foot "the foot of the pot" is room within pot at 0, 3 underground.
+  Place pot "the pot" is site within fell.
+  Place foot "the foot of the pot" is room within pot underground.
   Passage drop "the pitch" is shaft between rim and foot needing rope.
   Person nest "Nest" at shop { Role "a chandler". Peaceable. Pronouns she. Sells climbing_harness for 2 coin from 1. }
   Initially Set quantity(party, gold) to 5.

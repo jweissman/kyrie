@@ -10,7 +10,7 @@ import type { PlaySession } from '../../src/session/play-session';
 // Walked.fought answers each of the company's turns with its own tactics, as a player who lets them fight on
 // would; an act that never settles fails the walk, saying which. A fragment cellar and its rats.
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0 indoors.
+  Place cellar "the cellar" is room indoors.
   Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 2. Level 1. Lair cellar. }
   Company party "You" of 1 at cellar.`;
 const hosted = async () => {

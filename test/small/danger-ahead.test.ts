@@ -9,8 +9,8 @@ import { DangerSense } from '../../src/presentation/danger-sense';
 // if the company stood there), the turn into the room plays none, and its mark is the one it is when nothing was
 // played ahead; in the dark, where the fight is another, too.
 const world = (lit: boolean) => `
-  Place hall "the hall" is room at 0, 0 underground.
-  Place lair "the side chamber" is room at 1, 0 underground.
+  Place hall "the hall" is room underground.
+  Place lair "the side chamber" is room underground.
   Passage arch "the arch" is passage between hall and lair.
   ${lit ? '' : 'Initially Assert unlit(lair). Initially Assert unlit(hall).'}
   Person rats "the rats" at lair { Role "rats". Species rat. Numbers 3. Level 1. Temperament territorial. Lair lair. }

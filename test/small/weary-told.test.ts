@@ -7,7 +7,7 @@ import { LastingTold } from '../../src/presentation/lasting-told';
 // "It is a long time since you slept" landed in the middle of the Ash-reeve's visit). A tower to climb, the company
 // awake as long as it can be before weariness comes on (OR-7494: kite's shrine had drawn a whole country for it).
 const tower = `
-  Place yard "the shrine yard" is room at 0, 0 outdoors.
+  Place yard "the shrine yard" is room outdoors.
   Company party "You" of 1 at yard.
   Action climb "Climb the tower and look out" at yard {
     Result "The country lies open to the hills. The way down is the stair you came up.".

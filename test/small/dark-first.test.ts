@@ -4,8 +4,8 @@ import { Tiny } from '../support/tiny';
 // In the dark, the light first, before any danger (the laboratory, 15 November: beside the beetles in the dark the
 // four had led with "Attack", the lantern second, and a blind walker took the first and died).
 const face = `
-  Place gallery "the gallery" is room at 0, 0 underground.
-  Place face "the working face" is room at 1, 0 underground.
+  Place gallery "the gallery" is room underground.
+  Place face "the working face" is room underground.
   Passage cut "the cutting" is passage between gallery and face.
   Initially Assert unlit(gallery). Initially Assert unlit(face).
   Company party "You" of 1 at gallery.

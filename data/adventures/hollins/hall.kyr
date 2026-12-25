@@ -2,14 +2,14 @@ Module hollins "Behind the Wainscot" {
   // ── The doorstep and the Slot ─────────────────────────────────────────────────────────────────────────────────────
   // Hob's rope ladder goes up the face of the step from the street; at the top, the letterbox, whose brass flap is
   // propped open with a wedge, and a rope ladder down the inside into the drift of three centuries of letters.
-  Place step_top "the top of the doorstep" is room within hollins at 0, 1 outdoors.
-  Place slot_inside "the inside of the Slot" is room within ground_floor at 0, 0.
-  Place letterdrift "the Letterdrift" is room within ground_floor at 1, 0.
-  Place hall_flags "the Hall floor" is room within ground_floor at 2, 1.
-  Place clock_foot "the foot of the Long Clock" is room within ground_floor at 3, 1.
-  Place clock_case "inside the Long Clock" is room within ground_floor at 3, 0.
-  Place clock_hood "the works of the Long Clock" is room within ground_floor at 4, 0.
-  Place stair_foot "the foot of the Stair" is room within ground_floor at 2, 2.
+  Place step_top "the top of the doorstep" is room within hollins outdoors.
+  Place slot_inside "the inside of the Slot" is room within ground_floor.
+  Place letterdrift "the Letterdrift" is room within ground_floor.
+  Place hall_flags "the Hall floor" is room within ground_floor.
+  Place clock_foot "the foot of the Long Clock" is room within ground_floor.
+  Place clock_case "inside the Long Clock" is room within ground_floor.
+  Place clock_hood "the works of the Long Clock" is room within ground_floor.
+  Place stair_foot "the foot of the Stair" is room within ground_floor.
   Passage step_ladder "Hob's ladder up the doorstep" is ladder between bs_street and step_top taking 10 minutes.
   Passage the_slot "the Slot" is crawl between step_top and slot_inside taking 2 minutes.
   Passage drift_ladder "the rope ladder down into the drift" is steps between slot_inside and letterdrift.

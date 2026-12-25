@@ -9,7 +9,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 // a company's check to the one of it best placed to make it (Checks.maker): so the roll stays hers, and the row says so
 // before it is chosen, its odds hers ("· Wenna tries it · likely"). The roll's own line names her as it is made.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Person wat "Wat" at yard { Role "the gatekeeper". Ancestry human. Peaceable. Pronouns he. }
   Company party "You" of 2 at yard.
   Relation opened(group).
@@ -22,8 +22,8 @@ const yard = `
   }`;
 // Morrow in his yard, warning the company off, and a word put to him that takes the last of his patience.
 const held = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage gate "the gate" is path between lane and yard.
   Person morrow "Captain Morrow" at yard { Role "a sell-sword". Ancestry human. Calling warrior. Temperament territorial. Lair yard. }
   Company party "You" of 1 at lane.

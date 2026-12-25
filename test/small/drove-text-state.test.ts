@@ -8,8 +8,8 @@ import type { Journey } from '../../src/session/journey';
 // The drove alone on a host of a few lines (see Alone); what the country binds stays in test/drove-reeve.
 const host = `
   Place town "Porthalen" is settlement.
-  Place green "the landing" is room within town at 0, 0 outdoors.
-  Place taproom "the taproom" is room within town at 1, 0.
+  Place green "the landing" is room within town outdoors.
+  Place taproom "the taproom" is room within town.
   Person keeper "Mag" at taproom { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns she. }
   Company party "You" of 1 at green.`;
 class Drove {

@@ -7,9 +7,9 @@ import { LightLint } from '../../src/cli/light-lint';
 // words where the world keeps no dark, a lamp the company lit (asking of the place's light), and a lamp that once
 // burned (the smoke of old lamps, told) are not.
 const vault = `
-  Place yard "the churchyard" is room at 0, 0 outdoors.
-  Place vault "the sealed vault" is room at 1, 0 underground 1 down.
-  Place chapel "the chapel" is room at 0, 1 indoors.
+  Place yard "the churchyard" is room outdoors.
+  Place vault "the sealed vault" is room underground 1 down.
+  Place chapel "the chapel" is room indoors.
   Passage stair "the vault stair" is stair between yard and vault.
   Company party "You" of 1 at yard.
   Initially Assert unlit(vault).

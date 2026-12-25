@@ -9,8 +9,8 @@ import { Consequence } from 'kyr-lang';
 
 const site: Site = { id: 'ruin', name: 'the deep workings', kind: 'mine', hours: 1,
   work: { plan: 'deep', art: 'deep', deep: true, made: 'The Second Stair' } };
-const start = `Place yard "the yard" is room at 0, 0 outdoors.
-  Place ruin "the deep workings" is room at 1, 0 outdoors.
+const start = `Place yard "the yard" is room outdoors.
+  Place ruin "the deep workings" is room outdoors.
   Company party "You" of 1 at yard.
   Person keeper "the keeper" at yard { Role "an innkeeper". Species human. Level 1. Peaceable. }
   Discovery ruin_found "The deep workings lie east of the yard.".

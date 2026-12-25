@@ -1,6 +1,6 @@
 Module p "A pedlar at a fair, who has not said her name" {
   Place town "the town" is settlement.
-  Place fair "the fair" is room within town at 0, 0 outdoors.
+  Place fair "the fair" is room within town outdoors.
   Company party "You" of 1 at fair.
   Entity ursel_name: fact "The pedlar in the grey shawl is Ursel Cobb.".
   // Until she says who she is, she is what she looks like.

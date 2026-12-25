@@ -69,7 +69,7 @@ describe('Conflict › A band answered more ways than one', () => {
   // temper_bargains, the deep's newcomers: DeepTime): met by a company with one in it of a higher level, it says so
   // and lets the company by, so words, not blows, answer it; met by one it is a match for, it warns as before.
   it('bargains, outmatched, and lets the company by; a match for the company, warns as before', async () => {
-    const kyr = [`  Place hall "the hall" is room at 0, 0.`, `  Place den "the den" is room at 1, 0.`,
+    const kyr = [`  Place hall "the hall" is room.`, `  Place den "the den" is room.`,
       `  Passage arch "the arch" is doorway between hall and den taking 1 minute.`, `  Company party "You" of 1 at hall.`,
       `  Person gang "the gang" at den { Role "two cutpurses". Ancestry human. Calling thief. Level 1. Numbers 2.`
         + ` Temperament territorial. }`, `  Initially Assert bargains(gang).`,

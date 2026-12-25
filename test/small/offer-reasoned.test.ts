@@ -10,8 +10,8 @@ import type { Promoted, Why } from '../../src/presentation/glance-types';
 // talks, daylight torches, preparing spells), and in the study's tiny square, the aim followed, a reasoned act that
 // Promotion's two-talk cap had passed over (listening to the crowd) gave way to "Wait a while" (report §5.3).
 const square = `
-  Place square "the market square" is room at 0, 0 outdoors.
-  Place lockup "the lockup" is room at 1, 0.
+  Place square "the market square" is room outdoors.
+  Place lockup "the lockup" is room.
   Passage lockdoor "the lockup door" is door between square and lockup.
   Company party "You" of 1 at square.
   Person reeve "Odda" at square { Role "the reeve". Ancestry human. Peaceable. Pronouns she. }
@@ -63,7 +63,7 @@ describe('the four, by reason', () => {
     expect(four.filter(o => o.type === 'wait')).toEqual([]);
   });
   it('keeps one wait where waiting is all there is to do', async () => {
-    const t = await Tiny.start(`Place loft "the loft" is room at 0, 0. Company party "You" of 1 at loft.`, { horizon: ['services'] });
+    const t = await Tiny.start(`Place loft "the loft" is room. Company party "You" of 1 at loft.`, { horizon: ['services'] });
     expect(t.glance.offer!.primary.filter(o => o.type === 'wait')).toHaveLength(1);
   });
 });

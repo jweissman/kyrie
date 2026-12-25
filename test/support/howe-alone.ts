@@ -10,15 +10,15 @@ import type { Journey } from '../../src/session/journey';
 // green, taproom and shrine); its first town tells of it too. The seed is one whose draw sealed the howe from within,
 // as a1's did (`HoweAlone.fate` says which).
 const host = (size: number) => `
-  Place land "the downs" is wilderness at 0, 0.
-  Place outside "below the howe" is room within land at 0, 0 outdoors.
+  Place land "the downs" is wilderness.
+  Place outside "below the howe" is room within land outdoors.
   Place town "Barrowby" is settlement.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place taproom "the taproom" is room within town at 1, 0.
-  Place shrine "the shrine" is room within town at 0, 1.
+  Place green "the green" is room within town outdoors.
+  Place taproom "the taproom" is room within town.
+  Place shrine "the shrine" is room within town.
   Place first "Hythe" is settlement.
-  Place first_green "the green at Hythe" is room within first at 0, 0 outdoors.
-  Place first_taproom "the taproom at Hythe" is room within first at 1, 0.
+  Place first_green "the green at Hythe" is room within first outdoors.
+  Place first_taproom "the taproom at Hythe" is room within first.
   Person keeper "Mag" at taproom { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns she. }
   Person priest "Father Odo" at shrine { Role "the priest". Ancestry human. Peaceable. Pronouns he. }
   Person first_keeper "Wat" at first_taproom { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns he. }

@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // person was made exactly as `Species <kind>` made them, so `Device wolf` was a wolf and `Species turret` a turret.
 // Now it is a claim the catalog checks: a device is one it keeps (data/catalog/devices.json), and a creature is never
 // written as one.
-const hall = (body: string) => `Place hall "the hall" is room at 0, 0. Company party "You" of 1 at hall.
+const hall = (body: string) => `Place hall "the hall" is room. Company party "You" of 1 at hall.
   Person engine "the engine" at hall { Role "an engine of the makers". ${body} Level 2. }`;
 const start = (body: string) => Tiny.start(hall(body), { horizon: ['conflict'] });
 describe('a device claimed by its author', () => {

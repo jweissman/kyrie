@@ -7,7 +7,7 @@ import { Played } from '../support/played';
 describe('a greeting', () => {
   // Bound and troubled both, since OR-10875: nobody held turns away or goes back to anything.
   it('from one penned is a troubled one, and of someone held, whatever their manner', async () => {
-    const t = await Tiny.start(`Place pens "the pens" is room at 0, 0 indoors.
+    const t = await Tiny.start(`Place pens "the pens" is room indoors.
       Company party "You" of 1 at pens.
       Person boy "the shepherd's boy" at pens { Role "a boy taken off the farms". Ancestry human. Peaceable.
         State penned "A boy sits among the stolen sheep with his hands tied, trying not to cry.".

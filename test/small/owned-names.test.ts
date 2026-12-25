@@ -7,7 +7,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // the weir life's own aunt's lease said as a kind of thing); a catalog's heading, every word capitalized, is a kind
 // like any other ("a healer's kit").
 const weir = `
-  Place hut "the hut" is room at 0, 0.
+  Place hut "the hut" is room.
   Company party "You" of 1 at hut.
   Kind lease_kind "Tegwen's lease" is document worth 0 weighing 1 described "A strip of parchment, much folded.".
   Item lease_scroll "Tegwen's lease" is lease_kind at hut.

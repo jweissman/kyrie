@@ -11,8 +11,8 @@ import { GoldBreach } from '../../support/gold-breach';
 // move the gold keeps its contract (GoldBreach).
 describe('a toll on the crossing, staged', () => {
   const town = (given = '') => `Module t "A road town" {
-  Place road_town "Amble" is settlement at 0, 0.
-  Place square "the green" is room within road_town at 1, 1 outdoors.
+  Place road_town "Amble" is settlement.
+  Place square "the green" is room within road_town outdoors.
   Company party "You" of 1 at square.
   Person hesk "Hesk" at square { Role "the trader the carriers bring to". Peaceable. Pronouns he. }
   Initially Set quantity(party, gold) to 10.

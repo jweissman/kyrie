@@ -1,24 +1,24 @@
 Module goingbank "The Going Bank" {
   Place country "the Gape country" is region within imbar.
-  Place lip "Tarrow Lip" is settlement within country at 0, 0.
-  Place span "the Plait" is site within country at 1, 0.
-  Place ketter "Ketter" is settlement within country at 2, 0.
-  Place wall "the west wall of the Gape" is site within country at 1, 1.
+  Place lip "Tarrow Lip" is settlement within country.
+  Place span "the Plait" is site within country.
+  Place ketter "Ketter" is settlement within country.
+  Place wall "the west wall of the Gape" is site within country.
   Place loft_bld "the plaiters' loft" is building within lip.
   Place inn "the Long Pull" is building within lip.
-  Place road "the road up to Tarrow Lip" is room within lip at 0, 0 outdoors.
-  Place lip_end "the windlass and toll-board" is room within lip at 1, 0 outdoors.
-  Place kite_barn "Halloway's barn" is room within lip at 1, 1 outdoors.
-  Place loft "the plaiters' loft" is room within loft_bld at 0, 0.
-  Place taproom "the Long Pull's taproom" is room within inn at 0, 0.
-  Place seam "the ledge above the Grudge" is room within wall at 0, 0.
-  Place plait_west "the west stub of the Plait" is room within span at 0, 0 outdoors.
-  Place join "the Join" is room within span at 1, 0 outdoors.
-  Place plait_east "the east stub of the Plait" is room within span at 2, 0 outdoors.
-  Place landing "Ketter landing" is room within ketter at 0, 0 outdoors.
-  Place green "Ketter green" is room within ketter at 1, 0 outdoors.
-  Place drum_ridge "the drum-stone" is room within ketter at 1, 1 outdoors.
-  Place churchyard "the leaning church" is room within ketter at 2, 0 outdoors.
+  Place road "the road up to Tarrow Lip" is room within lip outdoors.
+  Place lip_end "the windlass and toll-board" is room within lip outdoors.
+  Place kite_barn "Halloway's barn" is room within lip outdoors.
+  Place loft "the plaiters' loft" is room within loft_bld.
+  Place taproom "the Long Pull's taproom" is room within inn.
+  Place seam "the ledge above the Grudge" is room within wall.
+  Place plait_west "the west stub of the Plait" is room within span outdoors.
+  Place join "the Join" is room within span outdoors.
+  Place plait_east "the east stub of the Plait" is room within span outdoors.
+  Place landing "Ketter landing" is room within ketter outdoors.
+  Place green "Ketter green" is room within ketter outdoors.
+  Place drum_ridge "the drum-stone" is room within ketter outdoors.
+  Place churchyard "the leaning church" is room within ketter outdoors.
   Passage lip_road "the last of the road" is road between road and lip_end taking 10 minutes.
   Passage loft_door "the loft door" is door between lip_end and loft.
   Passage inn_door "the Long Pull's door" is door between lip_end and taproom.

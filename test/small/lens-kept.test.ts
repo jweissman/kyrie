@@ -20,8 +20,8 @@ import type { Candidate } from '../../src/presentation/promotion';
 // open, in the four's places (Lensed.kept), and is no part of the lens's own mark. Read on the page as it draws each
 // lens (GlanceStage.Lens over MenuModel's menu), headlessly, at every lens the rail opens.
 const adit = `
-  Place adit "the old adit" is room at 0, 0 underground.
-  Place drift "the drift" is room at 1, 0 underground.
+  Place adit "the old adit" is room underground.
+  Place drift "the drift" is room underground.
   Passage upway "the way up" is passage between adit and drift.
   Company party "You" of 1 at adit.
   Person badger "an old boar badger" at adit { Role "a badger". Species badger. Level 1. }
@@ -82,9 +82,9 @@ describe('a lens opened', () => {
 // of the market. Kept above every lens (LensKept): the scene's own act, what the last act opened, and a way out where
 // the lens draws none; held over every turn of the told walk (LensWay), as every client draws a lens.
 const pit = `
-  Place pit "the pit" is room at 0, 0 underground.
-  Place lane "the lane" is room at 1, 0 outdoors.
-  Place shrine "the shrine" is room at 2, 0 outdoors.
+  Place pit "the pit" is room underground.
+  Place lane "the lane" is room outdoors.
+  Place shrine "the shrine" is room outdoors.
   Passage gate "the shrine gate" is path between lane and shrine.
   Company party "You" of 1 at pit.
   Person wenna "Wenna" at pit { Role "a miller's daughter". Ancestry human. Peaceable. Pronouns she. }

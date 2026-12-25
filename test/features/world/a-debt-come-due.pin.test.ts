@@ -11,8 +11,8 @@ import { GoldBreach } from '../../support/gold-breach';
 // keeps its contract (GoldBreach).
 describe('a debt come due, staged', () => {
   const town = (given = '') => `Module t "A market town" {
-  Place mart "Hollin" is settlement at 0, 0.
-  Place square "the green" is room within mart at 1, 1 outdoors.
+  Place mart "Hollin" is settlement.
+  Place square "the green" is room within mart outdoors.
   Company party "You" of 1 at square.
   Person wenna "Wenna" at square { Role "the keeper of the store, who keeps the measures". Peaceable. Pronouns she. }
   Initially Set quantity(party, gold) to 10.

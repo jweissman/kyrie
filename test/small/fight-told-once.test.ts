@@ -8,7 +8,7 @@ import { RunnerFight } from '../../src/cli/runner-fight';
 // become "the first rat", the damage and the experience beside it; the page's host had not (EngineHost.unfought).
 // Rats that hold (territorial): of a wary pair, the second runs at the first's fall more often than not (OR-1396).
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0 indoors.
+  Place cellar "the cellar" is room indoors.
   Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 2. Level 1. Lair cellar.
     Temperament territorial. }
   Company party "You" of 1 at cellar.`;

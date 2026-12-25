@@ -58,8 +58,8 @@ describe('gear used against a foe', () => {
   });
   it('is sold as gear, never listed among a town\'s remedies', async () => {
     const t = await Tiny.start(`
-  Place town "Holm" is settlement at 0, 0.
-  Place shop "the chandlery" is room within town at 0, 0 indoors.
+  Place town "Holm" is settlement.
+  Place shop "the chandlery" is room within town indoors.
   Person nest "Nest" at shop { Role "a chandler". Peaceable. Pronouns she.
     Sells caltrops for 1 coin from 2. Sells fishing_net for 3 coin from 1. Sells bandages for 1 coin from 2. }
   Company party "You" of 1 at shop.

@@ -9,7 +9,7 @@ import { SceneModel } from '../../src/presentation/scene';
 // led "Talk to the Gaffer", and the talk held nothing but attacking him. A ledge, a hob chief, and a question that
 // opens once he tolerates the company.
 const ledge = `
-  Place ledge "the high ledge" is room at 0, 0 indoors.
+  Place ledge "the high ledge" is room indoors.
   Company party "You" of 1 at ledge.
   Person gaffer "the Gaffer" at ledge { Role "the hobs' chief". Species goblin. Lair ledge. }
   Topic terms with gaffer "Ask the Gaffer what it would take" when tolerates(gaffer, party) once {

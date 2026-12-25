@@ -1,10 +1,10 @@
 Module lowwater "Low Water" {
   Place sounding "the Sounding" is building within ammerlin.
-  Place nave "the Sounding's nave" is room within sounding at 0, 0.
+  Place nave "the Sounding's nave" is room within sounding.
   Place loft_level "the loft" is level within sounding.
-  Place choir_loft "the choir loft" is room within loft_level at 0, 0.
-  Place cantor_room "the Cantor's room" is room within sounding at 0, 1.
-  Place bell_well "the bell-well" is room within sounding at 1, 1.
+  Place choir_loft "the choir loft" is room within loft_level.
+  Place cantor_room "the Cantor's room" is room within sounding.
+  Place bell_well "the bell-well" is room within sounding.
   Passage sounding_door "the Sounding's great door" is door between measures_square and nave.
   Passage loft_stair "the loft stair" is stair between nave and choir_loft.
   Passage cantor_door "the Cantor's door" is door between nave and cantor_room.

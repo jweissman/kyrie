@@ -15,8 +15,8 @@ import { Tiny } from '../support/tiny';
 // and the way to it are brought by an effect the spec declares (Mason), since no author's form asks for one yet.
 class Mason {
   static readonly yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage ramp "the ramp" is path between yard and lane taking 1 minutes.
   Company party "You" of 1 at yard.
   Person ama "Ama" at yard { Role "a mason". Peaceable. }

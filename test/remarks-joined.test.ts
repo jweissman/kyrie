@@ -7,7 +7,7 @@ import { Tiny } from './support/tiny';
 describe('a remark of one who has joined', () => {
   it('is said where it belongs', async () => {
     const kyr = `Module p "Joined" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Place lane "the lane" is room within field at 1, 0.
+        Place yard "the yard" is room within field. Place lane "the lane" is room within field.
         Passage gap "a gap" between yard and lane. Company party "You" of 1 at yard.
         Person ida "Ida" at yard { Ancestry human. Class warrior. Peaceable.
           Remarks at lane "'I was born in this lane,' says Ida.". }

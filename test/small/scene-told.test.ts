@@ -12,7 +12,7 @@ import { Played } from '../support/played';
 // third (ZxPlay.told). The question asks it at the place (Question.told), part by part, and every client draws it as
 // it is. Setting-independent: a yard on the kernel.
 const yard = `
-  Place yard "the mill yard" is room at 0, 0 outdoors.
+  Place yard "the mill yard" is room outdoors.
   Observe beaten at yard when true "The yard is beaten earth, and sacks are stacked by the mill door.".
   Company party "You" of 1 at yard.
   Person bask "Bask" at yard { Role "a corn-factor". Ancestry human. Peaceable. Pronouns he. }

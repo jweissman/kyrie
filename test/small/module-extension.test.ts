@@ -15,7 +15,7 @@ import { Digest } from '../../src/session/digest';
 // for (party), and the part's declaration completes it; a line the part tells instead of the host's is lowered on the
 // host's as it joins.
 const host = `Module host "Host" {
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Relation lit(entity). Measure coins(entity).
   Rule warmed when at(party, green) and not lit(green) says "The green is warm." { Assert lit(green). }
   Observe hatch at green when true "A hatch in the grass, shut.".
@@ -23,7 +23,7 @@ const host = `Module host "Host" {
 }`;
 const stand = 'Module host "Host" { Entity party: group "Your company". Goal false. }';
 const part = `Module host "Host" {
-  Place cellar "the cellar" is room within green at 0, 1 indoors.
+  Place cellar "the cellar" is room within green indoors.
   Passage stair "the cellar stair" is stair between green and cellar taking 1 minute.
   Initially Assert lit(cellar). Initially Set coins(cellar) to (3d6).
   Observe hatch_open at green instead of hatch when been(party, cellar) "The hatch stands open on the cellar stair.".
@@ -32,7 +32,7 @@ const part = `Module host "Host" {
   Goal false.
 }`;
 const shed = `Module host "Host" {
-  Place shed "the shed" is room within green at 1, 0 indoors.
+  Place shed "the shed" is room within green indoors.
   Passage shed_door "the shed door" is door between green and shed.
   Initially Set coins(shed) to 2.
   Rule shed_found when at(party, shed) and lit(cellar) says "Dust and old sacks." { Assert lit(shed). }
@@ -83,7 +83,7 @@ describe('a module installed as a part of another', () => {
       'parts/shore.json': JSON.stringify({ version: 1, source: ['shore.kyr'], rules: ['world'] }),
       'parts/shore.kyr': `Module shore "Shore" {
         Entity skerry: landkind "the reef". Entity reef_news: fact "The reef is awash.".
-        Place sands "the sands" is room at 0, 0 outdoors.
+        Place sands "the sands" is room outdoors.
         Goal false.
       }` });
     const shared = () => c.module.entities.filter(e => ['landkind', 'perk', 'tradeclass', 'degree'].includes(e.type)
@@ -106,9 +106,9 @@ describe('a module installed as a part of another', () => {
     const book = new OverlayBundleSource(source, {
       'parts/map.json': own('map.kyr'), 'parts/book.json': own('book.kyr', {
         width: 1, height: 1, cover: 'g', rivers: [], roads: {}, parts: {}, places: { bay: 0 } }),
-      'parts/map.kyr': 'Module isle "Isle" { Place bay "the bay" is room at 0, 0 outdoors. '
+      'parts/map.kyr': 'Module isle "Isle" { Place bay "the bay" is room outdoors. '
         + 'Objective aim when true "Find the bay.". Goal false. }',
-      'parts/book.kyr': 'Module isle "Isle" { Place bay "the bay" is room at 0, 0 outdoors. '
+      'parts/book.kyr': 'Module isle "Isle" { Place bay "the bay" is room outdoors. '
         + 'Objective aim when true "Find the bay.". Goal true. }' });
     await start.install({ id: 'isle', bundle: book.resolve('parts/map.json'), chapter: true, head: true }, book);
     const c = Campaign.restore(JSON.parse(JSON.stringify(start.save())));

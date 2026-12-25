@@ -2,12 +2,12 @@ Module muster "The Long Muster's Road" {
   Description "Three days of broken Aenean road over the Hesper Fells, from Kell Ford to the valley of the Last Cohort.".
 
   Place fells "the Hesper Fells" is region within imbar.
-  Place kell "Kell Ford" is settlement within fells at 0, 4.
-  Place lowroads "the three roads of the first day" is wilderness within fells at 0, 3.
-  Place heights "the heights of the second day" is wilderness within fells at 1, 2.
-  Place viaduct "the Great Viaduct" is wilderness within fells at 2, 2.
-  Place passland "the Giant's Pass" is wilderness within fells at 3, 1.
-  Place cohort "the valley of the Last Cohort" is settlement within fells at 4, 0.
+  Place kell "Kell Ford" is settlement within fells.
+  Place lowroads "the three roads of the first day" is wilderness within fells.
+  Place heights "the heights of the second day" is wilderness within fells.
+  Place viaduct "the Great Viaduct" is wilderness within fells.
+  Place passland "the Giant's Pass" is wilderness within fells.
+  Place cohort "the valley of the Last Cohort" is settlement within fells.
   Place septimus "the Mansio Septimus" is building within lowroads.
   Place octavius "the Mansio Octavius" is building within heights.
   Place lastfire "the Last Fire" is building within kell.
@@ -18,66 +18,66 @@ Module muster "The Long Muster's Road" {
   Place prefect_h "the Prefect's house" is building within cohort.
 
   // Kell Ford.
-  Place road "the Kell road" is room within kell at 0, 0 outdoors.
-  Place green "Kell green" is room within kell at 1, 0 outdoors.
-  Place taproom "the Last Fire" is room within lastfire at 2, 0.
-  Place counter "Pryor's counter" is room within kellstore at 1, 1.
+  Place road "the Kell road" is room within kell outdoors.
+  Place green "Kell green" is room within kell outdoors.
+  Place taproom "the Last Fire" is room within lastfire.
+  Place counter "Pryor's counter" is room within kellstore.
   // Day one.
-  Place gorge1 "the Low Road gorge" is room within lowroads at 0, 0 outdoors.
-  Place gorge2 "the flooded bend" is room within lowroads at 0, 1 outdoors.
-  Place causeway1 "the head of the Old Causeway" is room within lowroads at 1, 0 outdoors.
-  Place causeway2 "the long middle of the causeway" is room within lowroads at 1, 1 outdoors.
-  Place causeway3 "the end of the causeway" is room within lowroads at 1, 2 outdoors.
-  Place track1 "the goatherds' track" is room within lowroads at 2, 0 outdoors.
-  Place track2 "the steep of the track" is room within lowroads at 2, 1 outdoors.
-  Place septimus_hall "the Mansio Septimus" is room within septimus at 3, 3.
+  Place gorge1 "the Low Road gorge" is room within lowroads outdoors.
+  Place gorge2 "the flooded bend" is room within lowroads outdoors.
+  Place causeway1 "the head of the Old Causeway" is room within lowroads outdoors.
+  Place causeway2 "the long middle of the causeway" is room within lowroads outdoors.
+  Place causeway3 "the end of the causeway" is room within lowroads outdoors.
+  Place track1 "the goatherds' track" is room within lowroads outdoors.
+  Place track2 "the steep of the track" is room within lowroads outdoors.
+  Place septimus_hall "the Mansio Septimus" is room within septimus.
   // Day two.
-  Place high1 "the foot of the High Road" is room within heights at 0, 0 outdoors.
-  Place high2 "the open stretch of the High Road" is room within heights at 0, 1 outdoors.
-  Place eyrie "the wyvern's eyrie" is room within heights at 1, 1 outdoors.
-  Place gallery1 "the mouth of the Gallery" is room within heights at 2, 0 outdoors.
-  Place gallery2 "the dark of the Gallery" is room within heights at 2, 1 underground.
-  Place gallery3 "the Third Arch" is room within heights at 2, 2 underground.
-  Place ledge1 "the Ledge" is room within heights at 3, 0 outdoors.
-  Place ledge2 "the end of the Ledge" is room within heights at 3, 1 outdoors.
-  Place octavius_hall "the Mansio Octavius" is room within octavius at 1, 3.
+  Place high1 "the foot of the High Road" is room within heights outdoors.
+  Place high2 "the open stretch of the High Road" is room within heights outdoors.
+  Place eyrie "the wyvern's eyrie" is room within heights outdoors.
+  Place gallery1 "the mouth of the Gallery" is room within heights outdoors.
+  Place gallery2 "the dark of the Gallery" is room within heights underground.
+  Place gallery3 "the Third Arch" is room within heights underground.
+  Place ledge1 "the Ledge" is room within heights outdoors.
+  Place ledge2 "the end of the Ledge" is room within heights outdoors.
+  Place octavius_hall "the Mansio Octavius" is room within octavius.
   // Day three.
-  Place via_n "the north head of the Viaduct" is room within viaduct at 0, 0 outdoors.
-  Place parapet "the parapet of the fifth arch" is room within viaduct at 1, 0 outdoors.
-  Place river_n "the river beneath the Viaduct, north bank" is room within viaduct at 0, 1 outdoors.
-  Place river_s "the river beneath the Viaduct, south bank" is room within viaduct at 0, 2 outdoors.
-  Place rubble "the fallen arch" is room within viaduct at 1, 1 outdoors.
-  Place via_s "the south abutment" is room within viaduct at 1, 3 outdoors.
-  Place eagle "the Mansio of the Eagle" is room within viaduct at 2, 3 outdoors.
-  Place bog "the cloudberry bog" is room within viaduct at 3, 2 outdoors.
-  Place hollow "the sheltered hollow" is room within viaduct at 3, 3 outdoors.
+  Place via_n "the north head of the Viaduct" is room within viaduct outdoors.
+  Place parapet "the parapet of the fifth arch" is room within viaduct outdoors.
+  Place river_n "the river beneath the Viaduct, north bank" is room within viaduct outdoors.
+  Place river_s "the river beneath the Viaduct, south bank" is room within viaduct outdoors.
+  Place rubble "the fallen arch" is room within viaduct outdoors.
+  Place via_s "the south abutment" is room within viaduct outdoors.
+  Place eagle "the Mansio of the Eagle" is room within viaduct outdoors.
+  Place bog "the cloudberry bog" is room within viaduct outdoors.
+  Place hollow "the sheltered hollow" is room within viaduct outdoors.
   // Day four.
-  Place pass_n "the foot of the Giant's Pass" is room within passland at 0, 0 outdoors.
-  Place roadhouse "the road-house" is room within passland at 1, 0 outdoors.
-  Place goat_path "the goat path above the road-house" is room within passland at 1, 1 outdoors.
-  Place pass_s "the head of the descent" is room within passland at 2, 0 outdoors.
+  Place pass_n "the foot of the Giant's Pass" is room within passland outdoors.
+  Place roadhouse "the road-house" is room within passland outdoors.
+  Place goat_path "the goat path above the road-house" is room within passland outdoors.
+  Place pass_s "the head of the descent" is room within passland outdoors.
   // Day five: the Cohort.
-  Place descent "the Long Descent" is room within passland at 3, 0 outdoors.
-  Place gate "the gate of the Last Cohort" is room within cohort at 0, 0 outdoors.
-  Place forum "the forum" is room within cohort at 1, 0 outdoors.
-  Place praetorium_hall "the Praetorium" is room within praetorium at 2, 0.
-  Place barracks "the barracks yard" is room within cohort at 1, 1 outdoors.
-  Place granary "the granary" is room within cohort at 0, 2.
-  Place apothecary "the apothecary" is room within apothecary_h at 2, 2.
-  Place archive "the Archive" is room within archive_h at 3, 1.
-  Place prefect_room "the Prefect's room" is room within prefect_h at 3, 0.
-  Place shrine "the shrine of the Eagle" is room within cohort at 2, 1.
-  Place terraces "the vineyard terraces" is room within cohort at 0, 1 outdoors.
-  Place schola "the Cohort's schola" is room within cohort at 4, 1.
-  Place salt_market "the salt-market" is room within cohort at 4, 0 outdoors.
-  Place pistrina "the pistrina" is room within cohort at 3, 2.
-  Place wall_walk "the wall-walk" is room within cohort at 0, 3 outdoors.
-  Place sending_gate "the Sending gate" is room within cohort at 1, 3 outdoors.
-  Place tally_yard "the Tally-yard" is room within cohort at 2, 2 outdoors.
-  Place gold_cellar "the old farm under the terraces" is room within cohort at 0, 4.
+  Place descent "the Long Descent" is room within passland outdoors.
+  Place gate "the gate of the Last Cohort" is room within cohort outdoors.
+  Place forum "the forum" is room within cohort outdoors.
+  Place praetorium_hall "the Praetorium" is room within praetorium.
+  Place barracks "the barracks yard" is room within cohort outdoors.
+  Place granary "the granary" is room within cohort.
+  Place apothecary "the apothecary" is room within apothecary_h.
+  Place archive "the Archive" is room within archive_h.
+  Place prefect_room "the Prefect's room" is room within prefect_h.
+  Place shrine "the shrine of the Eagle" is room within cohort.
+  Place terraces "the vineyard terraces" is room within cohort outdoors.
+  Place schola "the Cohort's schola" is room within cohort.
+  Place salt_market "the salt-market" is room within cohort outdoors.
+  Place pistrina "the pistrina" is room within cohort.
+  Place wall_walk "the wall-walk" is room within cohort outdoors.
+  Place sending_gate "the Sending gate" is room within cohort outdoors.
+  Place tally_yard "the Tally-yard" is room within cohort outdoors.
+  Place gold_cellar "the old farm under the terraces" is room within cohort.
 
   Relation exposed(place).
-  Place nowhere "the place gifts come from" is room within lowroads at 9, 9.
+  Place nowhere "the place gifts come from" is room within lowroads.
   Initially Assert exposed(gorge1). Initially Assert exposed(gorge2). Initially Assert exposed(causeway1).
   Initially Assert exposed(causeway2). Initially Assert exposed(causeway3). Initially Assert exposed(track1).
   Initially Assert exposed(track2). Initially Assert exposed(high1). Initially Assert exposed(high2).

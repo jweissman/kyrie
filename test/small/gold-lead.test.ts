@@ -12,9 +12,9 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // green who wants willow bark, a waterman who knows where it grows, and the willows at the ford.
 const fever = `
   Place hythe "Hythe" is settlement.
-  Place green "the green at Hythe" is room within hythe at 0, 0 outdoors.
-  Place water "the waterside at Hythe" is room within hythe at 1, 0 outdoors.
-  Place ford "the ford below Hythe" is room within hythe at 2, 0 outdoors.
+  Place green "the green at Hythe" is room within hythe outdoors.
+  Place water "the waterside at Hythe" is room within hythe outdoors.
+  Place ford "the ford below Hythe" is room within hythe outdoors.
   Passage lane "the lane to the water" is path between green and water.
   Passage bank "the bank path" is path between water and ford.
   Company party "You" of 1 at green.

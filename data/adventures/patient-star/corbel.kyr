@@ -1,24 +1,24 @@
 Module season "The Patient Star" {
   // The Standing Cloud and the Corbel (Tier III): a fastness two kilometres tall lowering itself down the pillar of
   // light, point first, built of moments taken from other worlds. Its tip is three kilometres above the Pit.
-  Place sky "the Standing Cloud" is wilderness within ghessil at 8, 0.
-  Place corbel_site "the Corbel" is site within ghessil at 3, 4.
-  Place cloud_base "the bottom of the Standing Cloud" is room within sky at 0, 2 outdoors.
-  Place thick_low "the Thick, low" is room within sky at 0, 1 outdoors.
-  Place thick_high "the Thick, high" is room within sky at 0, 0 outdoors.
-  Place crane_rest "a held crane, halfway up the filament" is room within sky at 1, 1 outdoors.
+  Place sky "the Standing Cloud" is wilderness within ghessil.
+  Place corbel_site "the Corbel" is site within ghessil.
+  Place cloud_base "the bottom of the Standing Cloud" is room within sky outdoors.
+  Place thick_low "the Thick, low" is room within sky outdoors.
+  Place thick_high "the Thick, high" is room within sky outdoors.
+  Place crane_rest "a held crane, halfway up the filament" is room within sky outdoors.
   Place c_low "the Corbel's lower reach" is level within corbel_site.
   Place c_mid "the Corbel's middle reach" is level within corbel_site.
   Place c_high "the Corbel's upper reach" is level within corbel_site.
-  Place lintel_room "the Lintel" is room within c_low at 0, 0.
-  Place weathers "the Hall of Weathers" is room within c_low at 1, 0.
-  Place sea_far "the far side of the upright sea" is room within c_low at 2, 0.
-  Place procession "the Procession" is room within c_mid at 0, 0.
-  Place dormitory "the Dormitory" is room within c_mid at 1, 0.
-  Place offers "the Offers" is room within c_mid at 2, 0.
-  Place rail "the Rail" is room within c_high at 0, 0.
-  Place interlocutor_room "the Interlocutor's chamber" is room within c_high at 1, 0.
-  Place seam "the Selvage" is room within c_high at 2, 0 outdoors.
+  Place lintel_room "the Lintel" is room within c_low.
+  Place weathers "the Hall of Weathers" is room within c_low.
+  Place sea_far "the far side of the upright sea" is room within c_low.
+  Place procession "the Procession" is room within c_mid.
+  Place dormitory "the Dormitory" is room within c_mid.
+  Place offers "the Offers" is room within c_mid.
+  Place rail "the Rail" is room within c_high.
+  Place interlocutor_room "the Interlocutor's chamber" is room within c_high.
+  Place seam "the Selvage" is room within c_high outdoors.
   // Up the filament: three kilometres of direct light, resting on held cranes; in full felt about eight points by
   // the top.
   Passage filament_low "the filament, the lower half" is path between pit_floor and crane_rest taking 16 hours needing rope or climbing.

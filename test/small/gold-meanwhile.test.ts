@@ -6,12 +6,12 @@ import { AimGrown } from '../../src/presentation/aim-grown';
 // leads to the one or the other (OR-11106): s4's mage, the goblins in the adit beyond her, had gone forty moves about
 // the woods with nothing led toward her aim, the empty carts at Myriil's house held all the while.
 const country = `
-  Place town "Holm" is settlement at 0, 0.
-  Place yard "the yard" is room within town at 0, 0 outdoors.
-  Place smithy "the smithy" is room within town at 1, 1 indoors.
-  Place barrow "the barrow" is site at 2, 0.
-  Place mouth "the barrow's mouth" is room within barrow at 2, 0 outdoors.
-  Place hall "the hall of bones" is room within barrow at 2, 1 indoors.
+  Place town "Holm" is settlement.
+  Place yard "the yard" is room within town outdoors.
+  Place smithy "the smithy" is room within town indoors.
+  Place barrow "the barrow" is site.
+  Place mouth "the barrow's mouth" is room within barrow outdoors.
+  Place hall "the hall of bones" is room within barrow indoors.
   Passage smithy_door "the smithy door" is door between yard and smithy.
   Passage track "the track to the barrow" is path between yard and mouth.
   Passage stair "the stair" is path between mouth and hall.
@@ -37,7 +37,7 @@ describe('an aim beyond the company as it stands', () => {
     expect(gold(t)).toEqual([]);
   }, 30000);
   it('leads home from nowhere that has a way not yet taken led from it', async () => {
-    const t = await at('Place side "the robing-room" is room within barrow at 3, 0 indoors. '
+    const t = await at('Place side "the robing-room" is room within barrow indoors. '
       + 'Passage arch "the low arch" is door between mouth and side.');
     // The dead met in their hall and left there: the aim waits, and the side room is still to be gone to.
     await t.play('To the hall of bones');

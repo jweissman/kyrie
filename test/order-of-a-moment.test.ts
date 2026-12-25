@@ -21,7 +21,7 @@ describe('the order of a moment', () => {
   it('makes a timed action\'s changes as it begins, takes no time for talk, and rises a stamped measure once a watch',
     async () => {
       const t = await Tiny.start(`Module p "Order" { Place field "Field" is wilderness.
-          Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+          Place yard "the yard" is room within field. Company party "You" of 1 at yard.
           Relation sawn(group). Measure heat(group). Measure heatAt(group). Measure said(group).
           Person tom "Tom" at yard { Peaceable. }
           Topic weather with tom "Ask Tom about the weather" when true { Says "'Wet,' says Tom.". }

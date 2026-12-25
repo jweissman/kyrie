@@ -10,8 +10,8 @@ export class Reopened {
   readonly host = new EngineHost(m => { if (m.kind === 'saved') { this.posted.push(m); } });
   static async begun() {
     const t = await Tiny.start(`
-      Place lane "the lane" is room at 0, 0 outdoors.
-      Place hall "the hall" is room at 1, 0.
+      Place lane "the lane" is room outdoors.
+      Place hall "the hall" is room.
       Passage door "the door" is door between lane and hall taking 2 minutes.
       Company party "You" of 1 at lane.
       Action peg "Take a lantern from the peg" at hall {

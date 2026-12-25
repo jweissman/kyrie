@@ -3,9 +3,9 @@ Module knight "A good turn that opens a door" {
   // thrown on the road; helped, he is in the company's debt, and his gate opens to it; in his hall, the family plate.
   // A pedlar on the road tells of the plate, so the same chain can be seen by a company that knows and one that does not.
   Place road "the manor road" is settlement.
-  Place verge "the verge of the road" is room within road at 0, 0.
-  Place gatehouse "the manor gate" is room within road at 1, 0.
-  Place hall "the manor hall" is room within road at 2, 0.
+  Place verge "the verge of the road" is room within road.
+  Place gatehouse "the manor gate" is room within road.
+  Place hall "the manor hall" is room within road.
   Company party "You" of 1 at verge.
   Passage lane "the lane" is path between verge and gatehouse.
   Relation obliged(group).

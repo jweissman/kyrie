@@ -1,8 +1,8 @@
 Module lowwater "Low Water" {
-  Place ward_landing "the Ward landing" is room within ammerlin at 1, 5 outdoors.
-  Place tench_row "Tench Row" is room within ammerlin at 2, 5 outdoors.
-  Place dov_yard "Dov Vant's yard" is room within ammerlin at 3, 5 outdoors.
-  Place ward_well "the Ward well" is room within ammerlin at 0, 5 outdoors.
+  Place ward_landing "the Ward landing" is room within ammerlin outdoors.
+  Place tench_row "Tench Row" is room within ammerlin outdoors.
+  Place dov_yard "Dov Vant's yard" is room within ammerlin outdoors.
+  Place ward_well "the Ward well" is room within ammerlin outdoors.
   Passage ward_steps "the Ward steps, below the Nine Locks" is steps between lock_stair and ward_landing taking 15 minutes.
   Passage row_way "the way along Tench Row" is path between ward_landing and tench_row taking 3 minutes.
   Passage yard_way "Dov Vant's gate" is gate between tench_row and dov_yard.
@@ -86,7 +86,7 @@ Module lowwater "Low Water" {
     Result "Isaura takes the warrant out of her coat and reads it aloud, all of it, in the voice of the Office, to the end, including the seal. The bailiffs listen. When she has finished the biggest of them says, 'Right,' and they go back up the Ward steps. Dov looks at his sister as if he had never seen her before.".
   }
   Place office_below "under the Office" is level within office.
-  Place office_cells "the Office cells" is room within office_below at 0, 0.
+  Place office_cells "the Office cells" is room within office_below.
   Passage cells_stair "the stair down to the cells" is stair between office_hall and office_cells.
   Relation released(group).
   Relation reconciled(group).

@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 // Gilbert Thorne, his leg broken, "comes, and stays near enough to touch", and then "Look after yourself";
 // careful-reader-v3-8, #33, #38: Wenna, waist-deep behind the grille, "works on until you speak").
 const world = `
-  Place hall "the hall" is room at 0, 0 indoors.
+  Place hall "the hall" is room indoors.
   Company party "You" of 1 at hall.
   Person gilbert "Gilbert Thorne" at hall { Role "a delver". Ancestry human. Peaceable. Pronouns he. Manner compassionate. }
   Topic gilbert_come with gilbert "Ask Gilbert to come with you" when hobbled(gilbert) and not following(gilbert, party) {

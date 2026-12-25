@@ -1,11 +1,11 @@
 Module romance "The Rose of Orlane" {
   Entity seat_witness: fact "Maelin Vale will bring Saint Arda's words to Dun Rì; the court has quoted the steel and cut out the open hand.".
   Place summermark "the Summermark" is region within imbar.
-  Place orlane "Orlane" is settlement within summermark at 0, 0.
-  Place rose_road "the rose road" is room within orlane at 0, 0 outdoors.
-  Place bridge "the bridge of swords" is room within orlane at 1, 0 outdoors.
-  Place high_valley "the high valley" is wilderness within summermark at 0, 1.
-  Place abbey_gate "the gate of Saint Arda's" is room within high_valley at 0, 0 outdoors.
+  Place orlane "Orlane" is settlement within summermark.
+  Place rose_road "the rose road" is room within orlane outdoors.
+  Place bridge "the bridge of swords" is room within orlane outdoors.
+  Place high_valley "the high valley" is wilderness within summermark.
+  Place abbey_gate "the gate of Saint Arda's" is room within high_valley outdoors.
   Passage road_to_bridge "the road to the bridge" is road between rose_road and bridge taking 20 minutes.
   Passage bridge_to_abbey "the pilgrim road into the high valley" is road between bridge and abbey_gate taking 2 hours.
   Discovery dragon_tale "The red dragon Avarrax has taken Saint Arda's abbey. It keeps the abbey bell and every treasure carried up the hill. Three treasure-seekers who went after the bell are alive in its undercroft.".

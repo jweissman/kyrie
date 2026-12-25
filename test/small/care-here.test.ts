@@ -12,12 +12,12 @@ import { BannerClaims } from '../support/banner-claims';
 // the priestess there sold a pallet and a dressing, two pages deep under Something else… › Trade. Her talk was led for
 // her pallet (weary), and the gold's reading of the care knew only a talk led for a dressing.
 const shrine = `
-  Place shrine "the shrine" is room at 0, 0.
+  Place shrine "the shrine" is room.
   Person ruth "Ruth Coll" at shrine {
     Role "priestess". Ancestry human. Peaceable. Pronouns she. Offers healing "a dressing, and a prayer said over it" for 2 coin.
     Offers lodging "a pallet by the fire" for 1 coin.
   }
-  Place far "the far end of the path" is room at 1, 0 outdoors.
+  Place far "the far end of the path" is room outdoors.
   Passage on_path "the path on" is path between shrine and far taking 10 minutes.
   Company party "You" of 2 at shrine.
   Initially Set quantity(party, gold) to 10.
@@ -43,7 +43,7 @@ const down = async (world = shrine, seed = 'shock0'): Promise<Tiny> => {
 
 // The shrine with a pallet and no dressing, the company not weary; within a town, or by the wayside as it was.
 const pallet = shrine.replace(/Offers healing [^\n]*/, '').replace(/Initially Assert weary.*/, '');
-const town = pallet.replace('room at 0, 0', 'room within holm at 0, 0')
+const town = pallet.replace('room', 'room within holm')
   .replace('Place shrine', 'Place holm "Holm" is settlement. Place shrine');
 const wenna = (t: Tiny) => t.campaign.readout.creatures.find(c => c.name === 'Wenna')!.state;
 describe('the care to be had here', () => {
@@ -64,7 +64,7 @@ describe('the care to be had here', () => {
   it('is not a camp with nobody to tend them: they may die of it', async () => {
     const fates = new Set<boolean>();
     for (const seed of ['shock0', 'shock1', 'shock2', 'shock3', 'shock4', 'shock5']) {
-      const t = await down(pallet.replace('room at 0, 0', 'room at 0, 0 outdoors'), seed);
+      const t = await down(pallet.replace('room', 'room outdoors'), seed);
       await t.perform(t.campaign.offered().find(o => o.schema === 'camp')!.id);
       fates.add(wenna(t).conditions.some(c => c.id === 'slain'));
     }

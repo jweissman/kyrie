@@ -28,7 +28,7 @@ describe('a row is made with words and something it does, opens, or says it cann
   });
   it('gives a shut act its reason, in a tiny world: a sack that cannot be stolen says why', async () => {
     const t = await Tiny.start(`
-      Place road "the road" is room at 0, 0 outdoors.
+      Place road "the road" is room outdoors.
       Thing cart "a cart in the ditch" at road {
         State stuck "A cart lies with one wheel in the ditch.".
         State out "The cart stands on the road again.".

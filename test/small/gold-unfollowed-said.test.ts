@@ -11,9 +11,9 @@ import { GoldBreach } from '../support/gold-breach';
 // one whose errand is done, sees none; the glance says so (a frontier), never a silent stop. With nothing held at all
 // it says nothing (GoldBreach: no aim followed nor held, no continuance).
 const path = (held: boolean) => `
-  Place wood "the wood" is room at 0, 0 outdoors.
-  Place far "the far end of the path" is room at 1, 0 outdoors.
-  Place stones "the old stones" is room at 2, 0 outdoors.
+  Place wood "the wood" is room outdoors.
+  Place far "the far end of the path" is room outdoors.
+  Place stones "the old stones" is room outdoors.
   Passage on_path "the path on" is path between wood and far taking 10 minutes.
   Passage stone_path "the path to the stones" is path between far and stones taking 10 minutes.
   Company party "You" of 1 at wood.

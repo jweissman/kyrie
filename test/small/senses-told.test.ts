@@ -11,7 +11,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // so every client draws the same lines. The first-hour scene it is proved on: the boar's wallow in the old woods,
 // whose reek is smelled in the dark where its mud is not seen.
 const wallow = `
-  Place wallow "the boar's wallow" is room at 0, 0 underground.
+  Place wallow "the boar's wallow" is room underground.
   Company party "You" of 1 at wallow.
   Initially Assert unlit(wallow).
   Observe wallow_scene at wallow as fixture when true "A sunk place of mud among alders.".

@@ -13,8 +13,8 @@ class Country {
   // The lines a generated country stages its favours by (data/generation/scenes/fellows.kyrt), as they are written.
   static readonly drawn = KyrTemplates.group(RegionFellows.template, 'favours', {}, 'fellows').join('\n');
   static start(stages: string, seed = 'a'): Promise<Tiny> {
-    return Tiny.start(`Place inn "the inn" is room at 0, 0. Place green "the green" is room at 1, 0 outdoors.
-  Place moor "the moor" is room at 2, 0 outdoors. Place mine "the mine" is room at 3, 0.
+    return Tiny.start(`Place inn "the inn" is room. Place green "the green" is room outdoors.
+  Place moor "the moor" is room outdoors. Place mine "the mine" is room.
   Passage door "the door" is path between inn and green taking 1 minute.
   Passage lane "the lane" is path between green and moor taking 10 minutes.
   Passage adit "the adit" is path between moor and mine taking 10 minutes.

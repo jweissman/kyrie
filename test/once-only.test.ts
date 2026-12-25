@@ -8,7 +8,7 @@ import { Journey } from '../src/session/journey';
 describe('a topic put once only', () => {
   it('is not offered again, where one put once is', async () => {
     const t = await Tiny.start(`Module oo "Once only" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Person robin "Robin Tull" at yard { Role "a drover". Ancestry human. Peaceable. Pronouns he. }
         Entity why: fact "why Robin will not go home". Entity road: fact "the road".
         Topic robin_why with robin "Ask Robin Tull why he will not go home" when true once only {

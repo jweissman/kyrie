@@ -10,10 +10,10 @@ Module pentrice "Gosse's Company" {
   // entertained (the Dream). The company is the company: its people stand in these places as they stood in the Sparrow.
   // Doc: doc/adventures/anthology/the-repertory.md (archived: docs-prune-2026-12-28).
   Place wend "the Fourways Circuit" is region.
-  Place wend_area "the Fourways country" is wilderness within wend at 1, 1.
-  Place wend_cross "the Fourways" is room within wend_area at 1, 1 outdoors.
+  Place wend_area "the Fourways country" is wilderness within wend.
+  Place wend_cross "the Fourways" is room within wend_area outdoors.
   Place wend_inn "the Drum and Whistle" is building within wend_area.
-  Place wend_taproom "the Drum and Whistle's taproom" is room within wend_inn at 1, 2.
+  Place wend_taproom "the Drum and Whistle's taproom" is room within wend_inn.
   Passage wend_road "the Fourways road" is road between river_gate and wend_cross taking 1 hour
     opening when commandOn(rierdan) and commandDay(rierdan) > day(clock) "The Fourways road goes out under the gate, but the Wick is lit tonight, or the King's Players have not yet been given leave to go on it.".
   Passage wend_door "the inn door" is door between wend_cross and wend_taproom.

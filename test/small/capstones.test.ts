@@ -33,7 +33,7 @@ describe('the capstone map', () => {
     // 2044 ms on a runner); that is no probe's own cost, so it is paid before the probes are timed.
     // The first probe once untimed (its world reads a thing, a discovery and a search, which the barest world does not:
     // scene still took 3.4 s on a runner after that, 20 November); and a runner's own budget, as test/act-budget's.
-    await start('Place hall "the hall" is room at 0, 0 indoors.\n  Company party "You" of 1 at hall.\n  Goal false.');
+    await start('Place hall "the hall" is room indoors.\n  Company party "You" of 1 at hall.\n  Goal false.');
     await Probes.by.scene!();
     const off: string[] = [];
     let total = 0;

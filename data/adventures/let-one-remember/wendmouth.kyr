@@ -3,14 +3,14 @@ Module corrow "Let One Remember" {
   Place consulate_b "the Lusk consulate" is building within wendmouth.
   Place ninepan_b "the Ninepan House" is building within wendmouth.
   Place coyle_b "the Coyle house" is building within wendmouth.
-  Place valley_road "the valley road below Wendhead" is room within wendmouth at 1, 0.
-  Place well_square "the well square" is room within wendmouth at 1, 1.
-  Place quay "the quay" is room within wendmouth at 2, 2.
-  Place cemetery "the cemetery on the ridge" is room within wendmouth at 0, 1.
-  Place courtroom "the Keepstone Court" is room within court_b at 0, 2.
-  Place consulate "the Lusk consulate" is room within consulate_b at 1, 2.
-  Place counting_room "the Ninepan counting-room" is room within ninepan_b at 2, 1.
-  Place coyle_kitchen "the Coyle house" is room within coyle_b at 0, 0.
+  Place valley_road "the valley road below Wendhead" is room within wendmouth.
+  Place well_square "the well square" is room within wendmouth.
+  Place quay "the quay" is room within wendmouth.
+  Place cemetery "the cemetery on the ridge" is room within wendmouth.
+  Place courtroom "the Keepstone Court" is room within court_b.
+  Place consulate "the Lusk consulate" is room within consulate_b.
+  Place counting_room "the Ninepan counting-room" is room within ninepan_b.
+  Place coyle_kitchen "the Coyle house" is room within coyle_b.
   Passage valley_way "the valley road" is road between wend_bridge and valley_road taking 2 hours.
   Passage into_town "the bridge into town" is bridge between valley_road and well_square taking 10 minutes.
   Passage quay_lane "the quay lane" is path between well_square and quay.

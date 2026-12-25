@@ -12,7 +12,7 @@ import type { OracleDecision } from '../../src/presentation/oracle';
 describe('the crystal ball\'s time for an act that opens a fight', () => {
   it('is to its first frame, not to the fight\'s end', async () => {
     const t = await Tiny.start(`
-      Place cellar "the cellar" is room at 0, 0 indoors.
+      Place cellar "the cellar" is room indoors.
       Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 2. Level 1. Lair cellar. }
       Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }], seed: 'tiny', horizon: ['inhabitants'] });
     let framed = 0, opening: Extract<Message, { kind: 'frame' }> | undefined;

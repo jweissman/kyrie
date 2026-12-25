@@ -10,12 +10,12 @@ import { Journey } from '../../src/session/journey';
 const halls = `
   Place region "the catchment" is region.
   Place distant "the distant country" is region.
-  Place town "the town" is settlement within region at 0, 0.
-  Place far_town "the far town" is settlement within distant at 0, 0.
-  Place hall "the west hall" is room within town at 0, 0 outdoors.
-  Place east "the east hall" is room within town at 1, 0 outdoors.
-  Place vault "the old vault" is room within town at 2, 0 outdoors.
-  Place far_vault "the far vault" is room within far_town at 0, 0 outdoors.
+  Place town "the town" is settlement within region.
+  Place far_town "the far town" is settlement within distant.
+  Place hall "the west hall" is room within town outdoors.
+  Place east "the east hall" is room within town outdoors.
+  Place vault "the old vault" is room within town outdoors.
+  Place far_vault "the far vault" is room within far_town outdoors.
   Company party "You" of 1 at hall.
   Person westkeeper "Westkeeper" at hall { Role "a Guild surveyor". Peaceable. }
   Person eastkeeper "Eastkeeper" at east { Role "a Guild surveyor". Peaceable. }
@@ -70,8 +70,8 @@ describe('world-backed Venturing Guild surveys', () => {
       'single/guild-new/site.kyr': `Module fresh "A newly realised site" {
         Entity party: group "Your company".
         Place district "the new district" is region.
-        Place ruin "the new ruin" is site within district at 0, 0.
-        Place cellar "the new cellar" is room within ruin at 0, 0 outdoors.
+        Place ruin "the new ruin" is site within district.
+        Place cellar "the new cellar" is room within ruin outdoors.
         Discovery writing "A mathematical proof cut into a brass disk." { Found by searching cellar. }
         Item disk "the new brass disk" is map at cellar hidden until writing.
         Initially Assert wonder(disk, writing). Initially Assert wonderFrom(disk, from_technological).

@@ -12,8 +12,8 @@ import { LedUnchosen } from '../../src/presentation/led-unchosen';
 const bell = `Thing bell "the shrine bell" at shrine { State hung "A bell hangs over the door.". State rung "The bell still hums.".
     Change ring "Ring the shrine bell" from hung to rung. }`;
 const shrine = (feature: string) => `
-  Place shrine "the shrine" is room at 0, 0.
-  Place store "the store" is room at 1, 0.
+  Place shrine "the shrine" is room.
+  Place store "the store" is room.
   Passage door "the store door" is path between shrine and store.
   Company party "You" of 1 at shrine.
   Person day "Dayereth" at shrine { Role "the priestess". Ancestry human. Peaceable. Pronouns she. }
@@ -36,7 +36,7 @@ describe('a way led beside a talk', () => {
   });
   it('counts only decisions on the scene toward resting its first ordinary way', async () => {
     const t = await Tiny.start(shrine(
-      'Place yard "the yard" is room at 2, 0. Passage path "the path" is path between shrine and yard.'), {
+      'Place yard "the yard" is room. Passage path "the path" is path between shrine and yard.'), {
       horizon: ['probing'], party: [{ name: 'Sibyl', raceId: 'human', classId: 'warrior' }],
     });
     const first = () => t.glance.offer!.primary[0]?.label;

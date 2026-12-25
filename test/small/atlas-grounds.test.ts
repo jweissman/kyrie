@@ -18,8 +18,8 @@ import type { Promoted } from '../../src/presentation/glance-types';
 // perhaps that and no more, and so is the way to them (the owner's declared reach, Perception: a possible companion a
 // place off, for anyone).
 const world = (ground: string) => `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place taproom "the taproom" is room at 1, 0.
+  Place green "the green" is room outdoors.
+  Place taproom "the taproom" is room.
   Passage bell "the Bell's door" is door between green and taproom.
   Company party "You" of 1 at green.
   Entity named: fact "The barrow lies under the beeches".
@@ -123,7 +123,7 @@ describe('a coloured claim\'s grounds', () => {
       Observe tablet${i}_learned at lane of tablet${i} as reading when state(tablet${i}, read) "The count of oak cut by night." teaches oak${i}.`)
       .join('');
     const start = (n: number) => Tiny.start(`
-      Place lane "the lane" is room at 0, 0 outdoors.${tablets(n)}
+      Place lane "the lane" is room outdoors.${tablets(n)}
       Company party "You" of 1 at lane.
       Goal false.`, { horizon: ['canon', 'probing'],
       party: [{ name: 'Oswy', raceId: 'human', classId: 'warrior', perk: 'keen_eyed' }] });

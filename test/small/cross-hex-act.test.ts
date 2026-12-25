@@ -22,8 +22,8 @@ import { Played } from '../support/played';
 class Fen {
   static readonly land = `
     Place region "the Reedlands" is region.
-    Place t0 "the near fen" is wilderness within region at 0, 0.
-    Place t1 "the far fen" is wilderness within region at 1, 0.
+    Place t0 "the near fen" is wilderness within region.
+    Place t1 "the far fen" is wilderness within region.
     Place quay "the quay" is room within t0 outdoors.
     Place shed "the boat-shed" is room within t0 indoors.
     Place bank "the far bank" is room within t1 outdoors.
@@ -46,7 +46,7 @@ describe('an act that would cross into another hex', () => {
   it('offers the way off trail and back from its effects, even under another name', async () => {
     const t = await Tiny.start(`
       Place region "The fens" is region.
-      Place t0 "The marsh" is wilderness within region at 0, 0.
+      Place t0 "The marsh" is wilderness within region.
       Place ford "The ford" is room within t0 outdoors.
       Place fog "In the fog" is room within t0 outdoors.
       Company party "You" of 1 at ford.

@@ -1,8 +1,8 @@
 Module home "The house you grew up in" {
   Place farm "Hollin farm" is settlement.
-  Place yard "the yard" is room within farm at 0, 0.
-  Place kitchen "the kitchen" is room within farm at 1, 0 indoors.
-  Place lane "the lane" is room within farm at 0, 1.
+  Place yard "the yard" is room within farm.
+  Place kitchen "the kitchen" is room within farm indoors.
+  Place lane "the lane" is room within farm.
   Passage back_door "the back door" is door between yard and kitchen.
   Passage gate "the yard gate" is gate between yard and lane.
   Company party "You" of 1 at lane.

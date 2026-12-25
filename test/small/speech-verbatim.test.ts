@@ -14,7 +14,7 @@ import { ZxPages } from '../../web/reader/spectrum/zx-pages';
 // brother.’"), while the terminal (drawing the glance) told it whole: two clients cut a speech the third said. A line
 // that holds speech is told whole by the engine, for all three; a talk's answer is the same words in each.
 const words = '‘Mind the ford. It took my brother.’';
-const kyr = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+const kyr = `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
   Person hale "Hale" at yard { Role "a fisherman". Ancestry human. Peaceable. Pronouns he. }
   Observe hale_nets near hale when true "Hale looks up from his nets. 'Mind the ford. It took my brother.'".
   Entity ford: fact "the ford".

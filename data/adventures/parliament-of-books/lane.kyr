@@ -23,7 +23,7 @@ Module calamy "A Parliament of Books" {
   Rule crake_to_bed when (hour(clock) >= 22 or hour(clock) < 7) and at(crake, crake_front) { Assert at(crake, crake_bed). Assert asleep(crake). }
   Rule crake_up when hour(clock) >= 7 and hour(clock) < 22 and at(crake, crake_bed) and not crakeTaken(crake) and not crakeHidden(crake) { Assert at(crake, crake_front). Retract asleep(crake). }
   Place crake_upper "Crake's upper floor" is level within crakes.
-  Place crake_bed "Crake's bedroom" is room within crake_upper at 4, 1.
+  Place crake_bed "Crake's bedroom" is room within crake_upper.
   Passage crake_stair "the stair behind the curtain" is stair between crake_parlour and crake_bed.
   // The raid, if Corvell has called it: the fifth night, at eleven.
   Rule raid_comes when raidCalled(lantern_yard) and day(clock) == 5 and hour(clock) == 23 and not crakeTaken(crake) and not raidDone(lantern_yard) and not raidStood(lantern_yard) {
@@ -33,6 +33,6 @@ Module calamy "A Parliament of Books" {
     says "Lanterns in Lantern Yard, men in the Imprimatur's grey, a warrant read aloud. They break the shutters, bring Crake out in his nightshirt with a cat under each arm, and carry the window's books off by the armful." {
     Assert crakeTaken(crake). Assert at(crake, imp_cells). Retract asleep(crake). Assert state(crake_lock, locked).
     Retract at(place_ribbon, crake_parlour). Assert at(place_ribbon, rhule_room). }
-  Place imp_cells "the Imprimatur's cellar" is room within imprimatur at 3, 3.
+  Place imp_cells "the Imprimatur's cellar" is room within imprimatur.
   Passage cells_stair "the cellar steps" is steps between imp_office and imp_cells.
 }

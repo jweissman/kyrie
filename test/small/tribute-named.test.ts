@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // "Pay … the price named" took no coin and said it was paid. Where the price is set, the coin paid is that price.
 const wharf = (tribute: string) => `Module t "The toll" {
   Place wharf "the wharf" is settlement.
-  Place shed "the net shed" is room within wharf at 0, 0.
+  Place shed "the net shed" is room within wharf.
   Company party "You" of 1 at shed.
   Person sons "Skell's sons" at shed { Role "three brothers at dice". Ancestry human. Numbers 3.
     Temperament proud. Warns "Abel looks up from the dice, and the other two stand.". }

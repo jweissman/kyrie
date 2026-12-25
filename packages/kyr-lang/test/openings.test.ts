@@ -6,8 +6,8 @@ import { ModuleParser, World } from 'kyr-lang';
 class Flap {
   static readonly module = ModuleParser.parse(`Module c "C" { Kind place. Kind passage. Relation pitched(place). Relation showing(place).
     Relation unopened(passage). Relation connects(passage, place, place). Relation within(place, place).
-    Place town "the town" is settlement. Place ground "the ground" is room within town at 0, 0.
-    Place top "the big top" is room within town at 1, 0.
+    Place town "the town" is settlement. Place ground "the ground" is room within town.
+    Place top "the big top" is room within town.
     Passage flap "the flap" between ground and top
       opening when pitched(top) "The big top is not here; the circus has gone on."
       opening when not showing(top) "The flap is laced: the show is on.". }`);

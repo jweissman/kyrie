@@ -10,7 +10,7 @@ import { Played } from '../support/played';
 // so a game kept and opened again goes on from it; an answer that has changed is told as it is, and one asked for
 // after a day is told whole again. Honoria, her tea-shop, and the larder she counts.
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Person hon "Honoria" at yard { Role "the cook". Ancestry human. Peaceable. Pronouns she. }
   Company party "You" of 1 at yard.
   Measure larder(entity).

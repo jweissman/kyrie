@@ -1,12 +1,12 @@
 Module lowwater "Low Water" {
-  Place measures_square "Measures Square" is room within ammerlin at 1, 1 outdoors.
+  Place measures_square "Measures Square" is room within ammerlin outdoors.
   Place office "the Office of Measures" is building within ammerlin.
-  Place office_hall "the hall of the Office" is room within office at 0, 0.
-  Place registrar_room "the Registrar's room" is room within office at 1, 0.
-  Place ledger_room "the ledger room" is room within office at 0, 1.
-  Place moot_hall "the Moot Hall" is room within office at 1, 1.
+  Place office_hall "the hall of the Office" is room within office.
+  Place registrar_room "the Registrar's room" is room within office.
+  Place ledger_room "the ledger room" is room within office.
+  Place moot_hall "the Moot Hall" is room within office.
   Place inn "the Full Measure" is building within ammerlin.
-  Place taproom "the Full Measure's taproom" is room within inn at 0, 0.
+  Place taproom "the Full Measure's taproom" is room within inn.
   Passage first_stair "the Stair, from the Rim to Measures Terrace" is steps between rim_head and measures_square taking 15 minutes.
   Passage office_door "the Office door" is door between measures_square and office_hall.
   Passage registrar_door "the Registrar's door" is door between office_hall and registrar_room.

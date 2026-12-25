@@ -11,14 +11,14 @@ import { CompanyRecall } from '../../src/presentation/company-recall';
 // door to the market, the mill beyond it, and a back door to its yard, where the road to Brightford comes in.
 const towns = (start: string) => `
   Place brightford "Brightford" is settlement.
-  Place bf_green "Brightford green" is room within brightford at 0, 0 outdoors.
-  Place forge "Glen's forge" is room within brightford at 0, 1 indoors.
+  Place bf_green "Brightford green" is room within brightford outdoors.
+  Place forge "Glen's forge" is room within brightford indoors.
   Place millholm "Millholm" is settlement.
-  Place market "Millholm market" is room within millholm at 3, 0 outdoors.
-  Place yard "the Plough's yard" is room within millholm at 3, 1 outdoors.
-  Place mill "the mill" is room within millholm at 4, 0 indoors.
+  Place market "Millholm market" is room within millholm outdoors.
+  Place yard "the Plough's yard" is room within millholm outdoors.
+  Place mill "the mill" is room within millholm indoors.
   Place plough "the Plough" is building within millholm.
-  Place taproom "the Plough's taproom" is room within plough at 3, 0 indoors.
+  Place taproom "the Plough's taproom" is room within plough indoors.
   Passage forge_door "the forge door" is door between bf_green and forge.
   Passage road "the road" is road between bf_green and yard.
   Passage front "the front door" is door between taproom and market.
@@ -77,16 +77,16 @@ describe('the gold toward someone the aim names', () => {
 // which Odo can tell of, and its net loft up a stair not yet found.
 const reedlands = `
   Place shire "the Reedlands" is region.
-  Place hythe "Hythe" is settlement within shire at 0, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
+  Place hythe "Hythe" is settlement within shire.
+  Place green "the green" is room within hythe outdoors.
   Place inn "the Reed Inn" is building within hythe.
-  Place taproom "the Reed Inn's taproom" is room within inn at 0, 0 indoors.
+  Place taproom "the Reed Inn's taproom" is room within inn indoors.
   Passage inn_door "the inn door" is door between green and taproom.
-  Place ashby "Ashby" is settlement within shire at 2, 0.
-  Place cross "Ashby cross" is room within ashby at 0, 0 outdoors.
-  Place calder "Calder" is settlement within shire at 4, 0.
-  Place quay "Calder quay" is room within calder at 0, 0 outdoors.
-  Place loft "the net loft" is room within calder at 0, 1 indoors.
+  Place ashby "Ashby" is settlement within shire.
+  Place cross "Ashby cross" is room within ashby outdoors.
+  Place calder "Calder" is settlement within shire.
+  Place quay "Calder quay" is room within calder outdoors.
+  Place loft "the net loft" is room within calder indoors.
   Passage loft_stair "the loft stair" is stair between quay and loft hidden until loft_known.
   Entity loft_known: fact "A stair goes up to the net loft.".
   Passage fen_road "the fen road" is road between green and cross taking 2 hours.

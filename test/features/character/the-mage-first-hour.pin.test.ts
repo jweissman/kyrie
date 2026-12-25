@@ -7,7 +7,7 @@ import { Tiny } from '../../support/tiny';
 // fight on whoever is to carry it, from one of the day's two first-level slots, and the dark is no longer the
 // company's. A warrior has no such spell to cast. On the kernel, care and the canon (the spells), in a fragment.
 const world = [
-  'Place s "the stair under the fallen stones" is room at 0, 0 underground.',
+  'Place s "the stair under the fallen stones" is room underground.',
   'Initially Assert unlit(s).',
   'Company party "You" of 1 at s.', 'Goal false.',
 ].join('\n');

@@ -1,8 +1,8 @@
 Module standing "Ways as the rules have them" {
   Place field "a field" is wilderness.
-  Place yard "the yard" is room within field at 0, 0.
-  Place cellar "the cellar" is room within field at 1, 0.
-  Place byre "the byre" is room within field at 0, 1.
+  Place yard "the yard" is room within field.
+  Place cellar "the cellar" is room within field.
+  Place byre "the byre" is room within field.
   Passage hatch "the cellar hatch" is passage between yard and cellar.
   Passage byre_door "the byre door" is passage between yard and byre.
   Company party "You" of 1 at yard.

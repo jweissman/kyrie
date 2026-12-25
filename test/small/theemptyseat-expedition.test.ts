@@ -13,12 +13,12 @@ const source = readFileSync('data/goings-on/theemptyseat/expedition.kyr', 'utf8'
 const body = source.slice(source.indexOf('{') + 1, source.lastIndexOf('}'));
 const fixture = (occupied = true, kept = true) => `
   Place city "the city" is region within imbar.
-  Place ward "the ward" is settlement within city at 0, 0.
+  Place ward "the ward" is settlement within city.
   Place doors_tower "the Tower of Doors" is building within ward.
-  Place palace_kitchen "the palace kitchen" is room within ward at 0, 0 indoors.
-  Place guild_hall "the safehouse hall" is room within ward at 0, 0 indoors.
-  Place north_gate "the north gate" is room within ward at 0, 0 outdoors.
-  Place travellers_room "the travellers' room" is room within ward at 0, 0 indoors.
+  Place palace_kitchen "the palace kitchen" is room within ward indoors.
+  Place guild_hall "the safehouse hall" is room within ward indoors.
+  Place north_gate "the north gate" is room within ward outdoors.
+  Place travellers_room "the travellers' room" is room within ward indoors.
   Passage kitchen_lane "the kitchen lane" is path between guild_hall and palace_kitchen.
   Company party "You" of 1 at guild_hall.
   Person guildkeeper "Hest" at guild_hall { Role "keeper". Peaceable. }

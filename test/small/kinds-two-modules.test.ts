@@ -9,10 +9,10 @@ import { ModuleBundle } from '../../src/campaign/module-bundle';
 // next country of kite, and its install was refused). A module's own kind is its installation's, as its places are:
 // the first keeps the name, and one another module has given to something else is the later installation's own,
 // under its installation's name; each module's acts read its own.
-const first = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+const first = `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
   Kind purse_kind "a purse for the creditor" is gear worth 0 weighing 1 described "Heavy, and sewn shut.".
   Item purse "a purse" is purse_kind at yard.`;
-const second = `Module wages "Wages" { Place mill "the mill" is room at 1, 0 outdoors.
+const second = `Module wages "Wages" { Place mill "the mill" is room outdoors.
   Kind purse_kind "a purse of wages" is gear worth 30 weighing 0 described "Thirty coin, for the wages.".
   Item wages_purse "a purse of wages" is purse_kind at mill. }`;
 const source = new OverlayBundleSource(NodeBundleSource.shared, {
@@ -41,8 +41,8 @@ describe('two modules of one campaign, one kind\'s name', () => {
 describe('two campaigns of one process, one kind\'s name', () => {
   it('begins the second after the first, and the first plays on with its own', async () => {
     const a = await Tiny.start(first, { horizon: ['belongings'], seed: 'kinds-two-a' });
-    const b = await Tiny.start(second.replace('Module wages', 'Module b').replace('at 1, 0 outdoors.',
-      'at 0, 0 outdoors. Company party "You" of 1 at mill.'), { horizon: ['belongings'], seed: 'kinds-two-b' });
+    const b = await Tiny.start(second.replace('Module wages', 'Module b').replace('outdoors.',
+      'outdoors. Company party "You" of 1 at mill.'), { horizon: ['belongings'], seed: 'kinds-two-b' });
     expect(b.campaign.catalog.find('purse_kind')?.name).toBe('a purse of wages');
     await a.play('Wait a while');
     expect(a.campaign.catalog.find('purse_kind')?.name).toBe('a purse for the creditor');

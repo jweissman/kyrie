@@ -14,14 +14,14 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // the town); a place in a known stretch beside it, across that stretch. test/small/own-hex holds the page's side.
 const fen = `
   Place region "the Reedlands" is region.
-  Place t0 "the near fen" is wilderness within region at 0, 0.
-  Place t1 "the fen about Hythe" is wilderness within region at 1, 0.
-  Place t2 "the far fen" is wilderness within region at 2, 0.
-  Place hythe "Hythe" is settlement within region at 1, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place circus "the circus ground" is room within hythe at 2, 0 outdoors.
-  Place barrow "Lacrimerecs" is site within region at 0, 0.
-  Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
+  Place t0 "the near fen" is wilderness within region.
+  Place t1 "the fen about Hythe" is wilderness within region.
+  Place t2 "the far fen" is wilderness within region.
+  Place hythe "Hythe" is settlement within region.
+  Place green "the green" is room within hythe outdoors.
+  Place circus "the circus ground" is room within hythe outdoors.
+  Place barrow "Lacrimerecs" is site within region.
+  Place mouth "a door of stone in a long mound" is room within barrow outdoors.
   Entity heard: fact "a circus behind the mill, and a long mound out in the near fen".
   Initially Assert established(heard). Initially Assert leadsTo(heard, circus). Initially Assert leadsTo(heard, barrow).
   Initially Assert knows(party, heard).

@@ -11,7 +11,7 @@ describe('a hazard that strikes a member', () => {
   it('lands on that member, and on no other', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'sm/site.kyr': `Module sm "Strikes" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 2 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 2 at yard.
         Hazard dart "A dart from the lock" means "Deal (3) physical damage to ally.". Relation tried(group).
         Action pick(actor: group, site: place) "Pick the lock" { Requires at(actor, site) and not tried(actor).
           On success { Assert tried(actor). } Result "Click.". }

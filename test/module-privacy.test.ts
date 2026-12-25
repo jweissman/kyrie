@@ -10,8 +10,8 @@ import { ModuleWriter } from 'kyr-lang';
 // id of another's, which was dropped unsaid. Such a file is now the module's own, read as its sources are.
 class Privacy {
   static readonly files: Record<string, string> = {
-    'ns/a/site.kyr': `Module a "A" { Place field "Field" is wilderness. Place room "Room" is room within field at 0, 0.
-      Place nook "Nook" is room within field at 1, 0. Company party "You" of 1 at room.
+    'ns/a/site.kyr': `Module a "A" { Place field "Field" is wilderness. Place room "Room" is room within field.
+      Place nook "Nook" is room within field. Company party "You" of 1 at room.
       Relation secret(place). Initially Assert secret(nook). Goal false. }`,
     'ns/a/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'] }),
     'ns/b/site.kyr': 'Module b "B" { Place yard "Yard" is site. Goal false. }',

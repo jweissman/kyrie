@@ -13,14 +13,14 @@ import type { Settlement } from '../../src/world/region-writer';
 // (RegionRoom.reference), which had stood on the seventh page of a talk and been said nowhere.
 const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] as never;
 const town = [
-  'Place n "Oakhythe" is settlement at 0, 0.',
-  'Place n_green "the green" is room within n at 1, 1 outdoors.',
-  'Place n_taproom "Finnan\'s house" is room within n at 1, 0 indoors.',
+  'Place n "Oakhythe" is settlement.',
+  'Place n_green "the green" is room within n outdoors.',
+  'Place n_taproom "Finnan\'s house" is room within n indoors.',
   'Passage n_inn_door "Finnan\'s door" is door between n_taproom and n_green.',
-  'Place n_hostel "the hostel" is room within n at 2, 1 indoors.',
+  'Place n_hostel "the hostel" is room within n indoors.',
   'Passage n_hostel_door "the hostel door" is door between n_hostel and n_green.',
-  'Place n_wood "the old woods" is site within n at 0, 4.',
-  'Place n_ud "the stair under the fallen stones" is room within n at 1, 7 underground 4 down.',
+  'Place n_wood "the old woods" is site within n.',
+  'Place n_ud "the stair under the fallen stones" is room within n underground 4 down.',
   'Passage n_wood_down "the steps down" is steps between n_green and n_ud.',
   'Person n_innkeeper "Finnan" at n_taproom { Role "woodwright". Ancestry human. Peaceable. }',
   'Person n_samwise "Samwise" at n_hostel { Role "hosteller". Ancestry human. Peaceable. Offers lodging "a pallet" for 1 coin. }',
@@ -31,8 +31,8 @@ const town = [
 // The night's band as the country's own table writes it, about a stretch of open ground.
 const sections = KyrTemplates.parse(roving).sections, night = sections.find(s => s.group === 'night')!;
 const wild = [
-  'Place heath "the heath" is region at 0, 0 outdoors.', 'Place downs "the downs" is region at 1, 0 outdoors.',
-  'Place den "the den" is region at 2, 0 outdoors.',
+  'Place heath "the heath" is region outdoors.', 'Place downs "the downs" is region outdoors.',
+  'Place den "the den" is region outdoors.',
   'Passage track "the track" is path between heath and downs.', 'Passage scrape "the scrape" is path between downs and den.',
   'Relation roved(group). Relation comesAs(group, fact).', ...KyrTemplates.declared(sections.find(s => s.group === 'country')!.lines, {}, 'roving'),
   'Initially Assert roams(pack, heath).',

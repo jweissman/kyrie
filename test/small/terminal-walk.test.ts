@@ -11,8 +11,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // part of it, the place's own telling, the commands (the owner, 14 November: TM-01, TM-02). The real output, by
 // bin/kyrie's own terminal in the process.
 const farm = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place kitchen "the kitchen" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place kitchen "the kitchen" is room.
   Passage door "the back door" is door between yard and kitchen.
   Company party "You" of 1 at yard.
   Person wat "Wat" at kitchen { Role "your brother". Ancestry human. Peaceable. Pronouns he. }

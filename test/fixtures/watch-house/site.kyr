@@ -1,10 +1,10 @@
 Module watch_house "The watch-house" {
   Description "A walled watch-house: a sentry on the gate who falls on anyone who comes in without the word, and a patrol that hunts intruders through the yard.".
   Place compound "The watch-house" is site.
-  Place lane "the lane outside" is room within compound at 0, 0.
-  Place gatehouse "the gatehouse" is room within compound at 1, 0.
-  Place yard "the yard" is room within compound at 2, 0.
-  Place barracks "the barracks" is room within compound at 2, 1.
+  Place lane "the lane outside" is room within compound.
+  Place gatehouse "the gatehouse" is room within compound.
+  Place yard "the yard" is room within compound.
+  Place barracks "the barracks" is room within compound.
   Passage gate "the gate" is gate between lane and gatehouse.
   Passage arch "the inner arch" is arch between gatehouse and yard.
   Passage barracks_door "the barracks door" is door between yard and barracks.

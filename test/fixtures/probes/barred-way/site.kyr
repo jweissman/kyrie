@@ -1,7 +1,7 @@
 Module barredway "A gate with a portcullis down across it" {
   Place field "a field" is wilderness.
-  Place lane "the lane" is room within field at 0, 0 outdoors.
-  Place bailey "the bailey" is room within field at 1, 0 outdoors.
+  Place lane "the lane" is room within field outdoors.
+  Place bailey "the bailey" is room within field outdoors.
   Passage gate "the gate passage" is path between lane and bailey taking 2 minutes.
   Company party "You" of 1 at lane.
   Thing portcullis "the portcullis" on gate {

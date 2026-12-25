@@ -1,7 +1,7 @@
 Module selm "Star-stone falls upward" {
   Place flutes "the Flutes" is wilderness.
-  Place bore "the mouth of Flute 114" is room within flutes at 0, 0.
-  Place sky "the sky" is room within flutes at 1, 0.
+  Place bore "the mouth of Flute 114" is room within flutes.
+  Place sky "the sky" is room within flutes.
   Company party "You" of 1 at bore.
   // Selm: star-stone, which falls upward. A pack with selm in it weighs less.
   Kind selm_stone "a fist of selm" is treasure worth 12 weighing -2.

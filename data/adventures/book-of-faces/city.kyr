@@ -12,15 +12,15 @@ Module ombra "The Book of Faces" {
   // Every room here is owned by the file named in its comment; the owner writes its scene (Observe) and its people.
   Place ombra_delta "the Delta of Ombra" is region.
   Initially Assert terrain(ombra_delta, marsh).
-  Place delta_road "the delta road" is wilderness within ombra_delta at 3, 2.
-  Place gate_sleeve "the Gate of Strangers" is settlement within ombra_delta at 3, 1.
-  Place post_sleeve "the Wet Post" is settlement within ombra_delta at 3, 0.
-  Place chapel_sleeve "Chapel Island" is settlement within ombra_delta at 2, 0.
-  Place row_sleeve "Counting Row" is settlement within ombra_delta at 2, 1.
-  Place maskers_sleeve "Maskers' Lane" is settlement within ombra_delta at 1, 1.
-  Place hill_sleeve "Quiet Hill" is settlement within ombra_delta at 1, 0.
-  Place drip_sleeve "the Drip" is settlement within ombra_delta at 0, 1.
-  Place heronry "the Heronry" is wilderness within ombra_delta at 0, 0.
+  Place delta_road "the delta road" is wilderness within ombra_delta.
+  Place gate_sleeve "the Gate of Strangers" is settlement within ombra_delta.
+  Place post_sleeve "the Wet Post" is settlement within ombra_delta.
+  Place chapel_sleeve "Chapel Island" is settlement within ombra_delta.
+  Place row_sleeve "Counting Row" is settlement within ombra_delta.
+  Place maskers_sleeve "Maskers' Lane" is settlement within ombra_delta.
+  Place hill_sleeve "Quiet Hill" is settlement within ombra_delta.
+  Place drip_sleeve "the Drip" is settlement within ombra_delta.
+  Place heronry "the Heronry" is wilderness within ombra_delta.
   Place cisterns "the cisterns under the Drip" is site within drip_sleeve.
   Place duelling_stair "the Duelling Stair" is site within hill_sleeve.
 
@@ -71,91 +71,91 @@ Module ombra "The Book of Faces" {
 
   // ── Rooms ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   // The delta road and the Gate of Strangers (gate.kyr)
-  Place offstage "elsewhere in Ombra" is room within delta_road at 5, 5.
-  Place road_end "the end of the delta road" is room within delta_road at 0, 0 outdoors.
-  Place customs_steps "the Customs Steps" is room within gate_sleeve at 0, 1 outdoors.
-  Place gate_square "Strangers' Square" is room within gate_sleeve at 1, 1 outdoors.
-  Place gate_hall "the Gatehouse hall" is room within gatehouse at 1, 0 indoors.
-  Place hospice_hall "the Hospice hall" is room within hospice at 2, 1 indoors.
-  Place hospice_dorm "the Hospice dormitory" is room within hospice at 2, 2 indoors.
-  Place annex_counter "the Wardrobe Annex" is room within annex at 0, 0 indoors.
+  Place offstage "elsewhere in Ombra" is room within delta_road.
+  Place road_end "the end of the delta road" is room within delta_road outdoors.
+  Place customs_steps "the Customs Steps" is room within gate_sleeve outdoors.
+  Place gate_square "Strangers' Square" is room within gate_sleeve outdoors.
+  Place gate_hall "the Gatehouse hall" is room within gatehouse indoors.
+  Place hospice_hall "the Hospice hall" is room within hospice indoors.
+  Place hospice_dorm "the Hospice dormitory" is room within hospice indoors.
+  Place annex_counter "the Wardrobe Annex" is room within annex indoors.
   // Maskers' Lane (maskers.kyr)
-  Place maskers_lane "Maskers' Lane" is room within maskers_sleeve at 1, 1 outdoors.
-  Place maskers_roof "the Maskers' roofs" is room within roofs_level at 1, 0 outdoors.
-  Place fitting_room "Madame Pavane's fitting-room" is room within pavane_house at 0, 1 indoors.
-  Place pavane_parlour "Madame Pavane's parlour" is room within pavane_house at 0, 2 indoors.
-  Place cast_cellar "the Wall of Faces" is room within pavane_cellars at 0, 3 underground.
-  Place mask_shop_floor "the mask-shop" is room within mask_shop at 2, 1 indoors.
-  Place stage_pit "the pit of the Wet Stage" is room within wet_stage at 3, 1 indoors.
-  Place stage_green_room "the green room of the Wet Stage" is room within wet_stage at 3, 2 indoors.
-  Place stage_flies "the flies of the Wet Stage" is room within flies_level at 3, 0 indoors.
+  Place maskers_lane "Maskers' Lane" is room within maskers_sleeve outdoors.
+  Place maskers_roof "the Maskers' roofs" is room within roofs_level outdoors.
+  Place fitting_room "Madame Pavane's fitting-room" is room within pavane_house indoors.
+  Place pavane_parlour "Madame Pavane's parlour" is room within pavane_house indoors.
+  Place cast_cellar "the Wall of Faces" is room within pavane_cellars underground.
+  Place mask_shop_floor "the mask-shop" is room within mask_shop indoors.
+  Place stage_pit "the pit of the Wet Stage" is room within wet_stage indoors.
+  Place stage_green_room "the green room of the Wet Stage" is room within wet_stage indoors.
+  Place stage_flies "the flies of the Wet Stage" is room within flies_level indoors.
   // Counting Row (counting.kyr)
-  Place row_street "Counting Row" is room within row_sleeve at 1, 1 outdoors.
-  Place row_quay "the Row quay" is room within row_sleeve at 0, 1 outdoors.
-  Place exchange_floor "the floor of the Exchange" is room within exchange at 2, 1 indoors.
-  Place weights_floor "the Hall of Weights" is room within weights_hall at 1, 0 indoors.
-  Place standard_room "the Standard Room" is room within weights_hall at 1, 2 indoors.
-  Place locks_office "the Warden of Locks' office" is room within locks_house at 3, 1 indoors.
-  Place locks_strongroom "the Lock-tax strongroom" is room within locks_house at 3, 2 indoors.
-  Place collegium_hall "the hall of the Collegium of Measures" is room within collegium at 4, 1 indoors.
-  Place collegium_study "the Collegium's workroom" is room within collegium at 4, 2 indoors.
-  Place coffee_room "the Tally Coffee-house" is room within coffee_house at 2, 0 indoors.
-  Place candid_room "the Candid Reading-room" is room within candid_house at 0, 2 indoors.
+  Place row_street "Counting Row" is room within row_sleeve outdoors.
+  Place row_quay "the Row quay" is room within row_sleeve outdoors.
+  Place exchange_floor "the floor of the Exchange" is room within exchange indoors.
+  Place weights_floor "the Hall of Weights" is room within weights_hall indoors.
+  Place standard_room "the Standard Room" is room within weights_hall indoors.
+  Place locks_office "the Warden of Locks' office" is room within locks_house indoors.
+  Place locks_strongroom "the Lock-tax strongroom" is room within locks_house indoors.
+  Place collegium_hall "the hall of the Collegium of Measures" is room within collegium indoors.
+  Place collegium_study "the Collegium's workroom" is room within collegium indoors.
+  Place coffee_room "the Tally Coffee-house" is room within coffee_house indoors.
+  Place candid_room "the Candid Reading-room" is room within candid_house indoors.
   // The Wet Post (post.kyr)
-  Place post_street "the Wet Post" is room within post_sleeve at 1, 1 outdoors.
-  Place arcade "the letter-writers' arcade" is room within post_sleeve at 0, 1 outdoors.
-  Place dlo_counter "the Dead Letter Office" is room within post_office at 2, 1 indoors.
-  Place dlo_sorting "the sorting-hall" is room within post_office at 2, 2 indoors.
-  Place dlo_furnace "the burning-room" is room within post_office at 2, 3 indoors.
-  Place loft_floor "the pigeon loft" is room within loft at 3, 1 indoors.
-  Place loft_roof "the loft roof" is room within post_roofs at 3, 0 outdoors.
+  Place post_street "the Wet Post" is room within post_sleeve outdoors.
+  Place arcade "the letter-writers' arcade" is room within post_sleeve outdoors.
+  Place dlo_counter "the Dead Letter Office" is room within post_office indoors.
+  Place dlo_sorting "the sorting-hall" is room within post_office indoors.
+  Place dlo_furnace "the burning-room" is room within post_office indoors.
+  Place loft_floor "the pigeon loft" is room within loft indoors.
+  Place loft_roof "the loft roof" is room within post_roofs outdoors.
   // The Drip (drip.kyr)
-  Place drip_landing "the Drip landing" is room within drip_sleeve at 1, 1 outdoors.
-  Place bread_market "the Drip bread-market" is room within drip_sleeve at 2, 1 outdoors.
-  Place umbrella_row "Umbrella Row" is room within drip_sleeve at 2, 0 outdoors.
-  Place ostler_shop "Ostler's umbrella-shop" is room within ostler_house at 3, 0 indoors.
-  Place penhallow_shop "Penhallow's umbrella-shop" is room within penhallow_house at 1, 0 indoors.
-  Place lamp_yard "the Lamp-Trimmers' yard" is room within drip_sleeve at 0, 1 outdoors.
-  Place eel_pond "the eel-pond" is room within drip_sleeve at 0, 2 outdoors.
-  Place rain_hall_floor "the Rain-Wives' hall" is room within rain_hall at 3, 1 indoors.
-  Place soup_room "the Anonymous Saint's kitchen" is room within soup_kitchen at 2, 2 indoors.
-  Place lisbet_room "the sempstresses' loft" is room within lisbet_house at 1, 2 indoors.
-  Place cistern_steps "the cistern steps" is room within drip_sleeve at 1, 3 outdoors.
-  Place cooperage_floor "Hobb's cooperage" is room within cooperage at 3, 2 indoors.
+  Place drip_landing "the Drip landing" is room within drip_sleeve outdoors.
+  Place bread_market "the Drip bread-market" is room within drip_sleeve outdoors.
+  Place umbrella_row "Umbrella Row" is room within drip_sleeve outdoors.
+  Place ostler_shop "Ostler's umbrella-shop" is room within ostler_house indoors.
+  Place penhallow_shop "Penhallow's umbrella-shop" is room within penhallow_house indoors.
+  Place lamp_yard "the Lamp-Trimmers' yard" is room within drip_sleeve outdoors.
+  Place eel_pond "the eel-pond" is room within drip_sleeve outdoors.
+  Place rain_hall_floor "the Rain-Wives' hall" is room within rain_hall indoors.
+  Place soup_room "the Anonymous Saint's kitchen" is room within soup_kitchen indoors.
+  Place lisbet_room "the sempstresses' loft" is room within lisbet_house indoors.
+  Place cistern_steps "the cistern steps" is room within drip_sleeve outdoors.
+  Place cooperage_floor "Hobb's cooperage" is room within cooperage indoors.
   // The cisterns (cisterns.kyr)
-  Place cistern_head "the foot of the cistern steps" is room within cisterns at 0, 0 underground.
-  Place cistern_hall "the lamp-oil cistern" is room within cisterns at 1, 0 underground.
-  Place lamp_boys_den "the lamp-boys' den" is room within cisterns at 2, 0 underground.
-  Place drain_mouth "the mouth of the Ninefold Drain" is room within cisterns at 1, 1 underground.
-  Place pump_chamber "the Aenean pump-chamber" is room within pump_level at 1, 2 underground.
-  Place urn_cellar "the cellar under the Urn Hall" is room within cellar_level at 1, 3 underground.
+  Place cistern_head "the foot of the cistern steps" is room within cisterns underground.
+  Place cistern_hall "the lamp-oil cistern" is room within cisterns underground.
+  Place lamp_boys_den "the lamp-boys' den" is room within cisterns underground.
+  Place drain_mouth "the mouth of the Ninefold Drain" is room within cisterns underground.
+  Place pump_chamber "the Aenean pump-chamber" is room within pump_level underground.
+  Place urn_cellar "the cellar under the Urn Hall" is room within cellar_level underground.
   // The Heronry (heronry.kyr)
-  Place heronry_edge "the Heronry's edge" is room within heronry at 0, 0 outdoors.
-  Place reed_path "the reed path" is room within heronry at 1, 0 outdoors.
-  Place heron_pool "the heron pool" is room within heronry at 2, 0 outdoors.
+  Place heronry_edge "the Heronry's edge" is room within heronry outdoors.
+  Place reed_path "the reed path" is room within heronry outdoors.
+  Place heron_pool "the heron pool" is room within heronry outdoors.
   // Quiet Hill (hill.kyr; the Stair's landings are the Gauntlet's, warrior.kyr)
-  Place hill_foot "the foot of the Duelling Stair" is room within hill_sleeve at 0, 3 outdoors.
-  Place stair_top "the head of the Duelling Stair" is room within duelling_stair at 0, 0 outdoors.
-  Place hill_quay "the Hill's water-gate" is room within hill_sleeve at 1, 3 outdoors.
-  Place hill_terrace "the Terrace of the Fourteen" is room within hill_sleeve at 1, 1 outdoors.
-  Place tarn_hall "the hall of the Palazzo Tarn" is room within palazzo_tarn at 2, 1 indoors.
-  Place tarn_dining "the great dining-room of the Palazzo Tarn" is room within palazzo_tarn at 2, 2 indoors.
-  Place tarn_study "the Contessa's study" is room within palazzo_tarn at 2, 0 indoors.
-  Place venn_hall "the hall of the Palazzo Venn" is room within palazzo_venn at 0, 1 indoors.
-  Place venn_gallery "the Venn gallery of portraits" is room within palazzo_venn at 0, 2 indoors.
-  Place seconds_yard "the yard of the Seconds' Guild" is room within seconds_hall at 3, 1 indoors.
+  Place hill_foot "the foot of the Duelling Stair" is room within hill_sleeve outdoors.
+  Place stair_top "the head of the Duelling Stair" is room within duelling_stair outdoors.
+  Place hill_quay "the Hill's water-gate" is room within hill_sleeve outdoors.
+  Place hill_terrace "the Terrace of the Fourteen" is room within hill_sleeve outdoors.
+  Place tarn_hall "the hall of the Palazzo Tarn" is room within palazzo_tarn indoors.
+  Place tarn_dining "the great dining-room of the Palazzo Tarn" is room within palazzo_tarn indoors.
+  Place tarn_study "the Contessa's study" is room within palazzo_tarn indoors.
+  Place venn_hall "the hall of the Palazzo Venn" is room within palazzo_venn indoors.
+  Place venn_gallery "the Venn gallery of portraits" is room within palazzo_venn indoors.
+  Place seconds_yard "the yard of the Seconds' Guild" is room within seconds_hall indoors.
   // Chapel Island (chapel.kyr)
-  Place chapel_steps "the Chapel steps" is room within chapel_sleeve at 1, 1 outdoors.
-  Place nave "the nave of the Chapel of the Bare Face" is room within chapel at 1, 0 indoors.
-  Place lamp_room "the lamp-room" is room within chapel at 2, 0 indoors.
-  Place bier_room "the bier-room" is room within chapel at 2, 1 indoors.
-  Place registry "the Registry of the Concord" is room within chapel at 1, 2 indoors.
-  Place urn_hall "the Urn Hall" is room within chapel_depths at 1, 3 underground.
-  Place vestry "the vestry" is room within chapel at 0, 0 indoors.
-  Place confessionals "the confessionals" is room within chapel at 0, 1 indoors.
-  Place cloister_garth "the cloister garth" is room within cloister at 3, 1 outdoors.
-  Place brothers_cells "the Brothers' cells" is room within cloister at 3, 2 indoors.
-  Place refectory "the Brothers' refectory" is room within cloister at 4, 1 indoors.
+  Place chapel_steps "the Chapel steps" is room within chapel_sleeve outdoors.
+  Place nave "the nave of the Chapel of the Bare Face" is room within chapel indoors.
+  Place lamp_room "the lamp-room" is room within chapel indoors.
+  Place bier_room "the bier-room" is room within chapel indoors.
+  Place registry "the Registry of the Concord" is room within chapel indoors.
+  Place urn_hall "the Urn Hall" is room within chapel_depths underground.
+  Place vestry "the vestry" is room within chapel indoors.
+  Place confessionals "the confessionals" is room within chapel indoors.
+  Place cloister_garth "the cloister garth" is room within cloister outdoors.
+  Place brothers_cells "the Brothers' cells" is room within cloister indoors.
+  Place refectory "the Brothers' refectory" is room within cloister indoors.
 
   // ── Ways ──────────────────────────────────────────────────────────────────────────────────────────────────────────
   // The road in and the Gate of Strangers.

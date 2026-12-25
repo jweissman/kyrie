@@ -15,14 +15,14 @@ const layout: DeepLayout = { site: 's', levels: [], links: [{ id: 'arch', a: 'ha
   name: 'the arch', minutes: 2 }] };
 const lines = DeepSounds.lines(layout, { id: 'spiders', room: 'lair', temperament: 'ambush' }).join('\n');
 const world = `
-  Place stair "the stair-foot" is room at 0, 0 underground.
-  Place hall "the hall" is room at 1, 0 underground.
-  Place lair "the side chamber" is room at 2, 0 underground.
-  Place far "the far gallery" is room at 3, 0 underground.
+  Place stair "the stair-foot" is room underground.
+  Place hall "the hall" is room underground.
+  Place lair "the side chamber" is room underground.
+  Place far "the far gallery" is room underground.
   Passage steps "the steps" is passage between stair and hall.
   Passage arch "the arch" is passage between hall and lair.
   Passage gallery "the gallery" is passage between lair and far.
-  Place den "a crack in the rock" is room at 9, 9 underground.
+  Place den "a crack in the rock" is room underground.
   Person spiders "the spiders" at den { Role "spiders". Species spider. Numbers 2. Level 1. Temperament ambush. Lair lair. }
   Company party "You" of 1 at stair.
 ${lines}

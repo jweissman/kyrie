@@ -1,7 +1,7 @@
 Module leaves "A carrier who leaves a company that wakes the held" {
   Place glass "the glass" is wilderness.
-  Place cord "the holders' cord" is room within glass at 0, 0 outdoors.
-  Place field "the held field" is room within glass at 1, 0 outdoors.
+  Place cord "the holders' cord" is room within glass outdoors.
+  Place field "the held field" is room within glass outdoors.
   Passage onto "the edge of the glass" is path between cord and field.
   Company party "You" of 1 at cord.
   Person mirel "Mirel" at cord {

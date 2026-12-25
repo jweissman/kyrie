@@ -1,11 +1,11 @@
 Module lowwater "Low Water" {
-  Place rim_road "the north road, at the Rim" is room within ammerlin at 0, 0 outdoors.
-  Place rim_head "the head of the Stair" is room within ammerlin at 1, 0 outdoors.
-  Place rim_gauge "the Rim Gauge" is room within ammerlin at 2, 0 outdoors.
-  Place fulling_mills "the fulling mills" is room within ammerlin at 3, 0 outdoors.
+  Place rim_road "the north road, at the Rim" is room within ammerlin outdoors.
+  Place rim_head "the head of the Stair" is room within ammerlin outdoors.
+  Place rim_gauge "the Rim Gauge" is room within ammerlin outdoors.
+  Place fulling_mills "the fulling mills" is room within ammerlin outdoors.
   Place counting_house "the Guild counting-house" is building within ammerlin.
-  Place quill_outer "the counting-house floor" is room within counting_house at 0, 0.
-  Place quill_room "Harrow Quill's counting-room" is room within counting_house at 1, 0.
+  Place quill_outer "the counting-house floor" is room within counting_house.
+  Place quill_room "Harrow Quill's counting-room" is room within counting_house.
   Passage rim_gate "the Rim gate" is gate between rim_road and rim_head.
   Passage gauge_walk "the walk along the Rim" is path between rim_head and rim_gauge taking 10 minutes.
   Passage channel_walk "the Channel towpath" is path between rim_gauge and fulling_mills taking 10 minutes.

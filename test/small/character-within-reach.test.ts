@@ -14,7 +14,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // mark of the rail's, which holds the lenses behind their diamond, and the compass; the aim opens the page the aims are
 // kept on, the notes where the journal is earned.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.`;
 const framed = (t: Tiny, shown: string[] = []) =>
   ({ leaf: t.leaf, screen: { ...t.screen, surfaces: shown } }) as Asided;

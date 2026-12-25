@@ -7,15 +7,15 @@ Module hume "Half the Hive" {
   // edge, near the road from the lowlands. No plane is declared: the canonical Imbar is not on main (friction.md).
   Place hume_wold "the Wold of Hume" is region.
   Initially Assert terrain(hume_wold, hills).
-  Place wold_edge "the Wold's edge" is wilderness within hume_wold at 0, 3.
-  Place smoke_end "Smoke End" is settlement within hume_wold at 1, 3.
-  Place hume_brow "Hume Brow" is settlement within hume_wold at 1, 2.
-  Place high_wold "the High Wold" is wilderness within hume_wold at 1, 1.
-  Place gallowtree "the Gallowtree" is site within hume_wold at 0, 1.
-  Place chalk_dell "the Chalk Dell" is site within hume_wold at 2, 2.
-  Place larkhill "Larkhill" is site within hume_wold at 0, 2.
-  Place heather_moor "the heather moor" is wilderness within hume_wold at 2, 1.
-  Place far_brow "the Far Brow" is site within hume_wold at 3, 0.
+  Place wold_edge "the Wold's edge" is wilderness within hume_wold.
+  Place smoke_end "Smoke End" is settlement within hume_wold.
+  Place hume_brow "Hume Brow" is settlement within hume_wold.
+  Place high_wold "the High Wold" is wilderness within hume_wold.
+  Place gallowtree "the Gallowtree" is site within hume_wold.
+  Place chalk_dell "the Chalk Dell" is site within hume_wold.
+  Place larkhill "Larkhill" is site within hume_wold.
+  Place heather_moor "the heather moor" is wilderness within hume_wold.
+  Place far_brow "the Far Brow" is site within hume_wold.
   Initially Assert landform(high_wold, land_wood).
   // ── Buildings ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Place rest_house "the Smoker's Rest" is building within smoke_end.
@@ -30,51 +30,51 @@ Module hume "Half the Hive" {
   Place chantry "the chantry at Larkhill" is building within larkhill.
   // ── Rooms ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   // The Wold's edge, where the drove road comes up from the march
-  Place drove_end "the drove road at the Wold's edge" is room within wold_edge at 0, 1 outdoors.
-  Place larkhill_lane "the lane to Larkhill" is room within wold_edge at 0, 0 outdoors.
+  Place drove_end "the drove road at the Wold's edge" is room within wold_edge outdoors.
+  Place larkhill_lane "the lane to Larkhill" is room within wold_edge outdoors.
   // Smoke End, at the mouth of the gorge
-  Place smoke_street "Smoke End" is room within smoke_end at 1, 1 outdoors.
-  Place taproom "the taproom of the Smoker's Rest" is room within rest_house at 0, 1 indoors.
-  Place nell_shop "Nell Quarrie's shop" is room within quarrie_house at 1, 0 indoors.
-  Place forge "Thorle's smithy" is room within thorle_house at 2, 1 indoors.
-  Place leavers_yard "the Leavers' Market" is room within smoke_end at 1, 2 outdoors.
+  Place smoke_street "Smoke End" is room within smoke_end outdoors.
+  Place taproom "the taproom of the Smoker's Rest" is room within rest_house indoors.
+  Place nell_shop "Nell Quarrie's shop" is room within quarrie_house indoors.
+  Place forge "Thorle's smithy" is room within thorle_house indoors.
+  Place leavers_yard "the Leavers' Market" is room within smoke_end outdoors.
   // Hume Brow: the gorge floor under the Comb, and the Comb
-  Place gorge_path "the gorge path" is room within hume_brow at 0, 3 outdoors.
-  Place apron "the Apron" is room within hume_brow at 0, 2 outdoors.
-  Place scenting_room "the Scenting House" is room within scenting_house at 1, 2 indoors.
-  Place brood_gallery "the Brood gallery" is room within brood at 0, 1 indoors.
-  Place wax_gallery "the Waxwrights' gallery" is room within brood at 1, 1 indoors.
-  Place royal_gallery "the royal gallery" is room within brood at 0, 0 indoors.
-  Place dancing_hall "the Dancing Hall" is room within brood at 2, 0 indoors.
-  Place mellor_cell "the Mellors' cell" is room within brood at 2, 1 indoors.
-  Place honey_vaults "the honey vaults" is room within stores at 0, 0 indoors.
-  Place capped_gallery "the Capped Gallery" is room within stores at 1, 0 indoors.
-  Place mothers_chamber "the Mother's Chamber" is room within crown at 0, 0 indoors.
-  Place drones_gallery "the Drones' Gallery" is room within crown at 1, 0 indoors.
+  Place gorge_path "the gorge path" is room within hume_brow outdoors.
+  Place apron "the Apron" is room within hume_brow outdoors.
+  Place scenting_room "the Scenting House" is room within scenting_house indoors.
+  Place brood_gallery "the Brood gallery" is room within brood indoors.
+  Place wax_gallery "the Waxwrights' gallery" is room within brood indoors.
+  Place royal_gallery "the royal gallery" is room within brood indoors.
+  Place dancing_hall "the Dancing Hall" is room within brood indoors.
+  Place mellor_cell "the Mellors' cell" is room within brood indoors.
+  Place honey_vaults "the honey vaults" is room within stores indoors.
+  Place capped_gallery "the Capped Gallery" is room within stores indoors.
+  Place mothers_chamber "the Mother's Chamber" is room within crown indoors.
+  Place drones_gallery "the Drones' Gallery" is room within crown indoors.
   // The High Wold: the linden wood, the Toot above the gorge
-  Place linden_wood "the linden wood" is room within high_wold at 0, 1 outdoors.
-  Place honey_oak "the honey linden" is room within high_wold at 1, 1 outdoors.
-  Place toot "the Toot" is room within high_wold at 1, 0 outdoors.
+  Place linden_wood "the linden wood" is room within high_wold outdoors.
+  Place honey_oak "the honey linden" is room within high_wold outdoors.
+  Place toot "the Toot" is room within high_wold outdoors.
   // The Gallowtree, on its knoll
-  Place gallow_knoll "the Gallowtree's knoll" is room within gallowtree at 0, 1 outdoors.
-  Place gallow_hollow "the hollow of the Gallowtree" is room within gallow_trunk at 0, 0 indoors.
+  Place gallow_knoll "the Gallowtree's knoll" is room within gallowtree outdoors.
+  Place gallow_hollow "the hollow of the Gallowtree" is room within gallow_trunk indoors.
   // The Chalk Dell
-  Place dell_rim "the rim of the Chalk Dell" is room within chalk_dell at 0, 0 outdoors.
-  Place dell_floor "the floor of the Chalk Dell" is room within chalk_dell at 0, 1 outdoors.
-  Place sett_mouth "the cave in the chalk" is room within chalk_dell at 1, 1 outdoors.
+  Place dell_rim "the rim of the Chalk Dell" is room within chalk_dell outdoors.
+  Place dell_floor "the floor of the Chalk Dell" is room within chalk_dell outdoors.
+  Place sett_mouth "the cave in the chalk" is room within chalk_dell outdoors.
   // Larkhill
-  Place chantry_yard "the chantry yard at Larkhill" is room within larkhill at 0, 1 outdoors.
-  Place chantry_nave "the chantry at Larkhill" is room within chantry at 0, 0 indoors.
-  Place corve_study "Squire Corve's study" is room within chantry at 1, 0 indoors.
+  Place chantry_yard "the chantry yard at Larkhill" is room within larkhill outdoors.
+  Place chantry_nave "the chantry at Larkhill" is room within chantry indoors.
+  Place corve_study "Squire Corve's study" is room within chantry indoors.
   // The heather moor
-  Place moor_edge "the edge of the heather moor" is room within heather_moor at 0, 1 outdoors.
-  Place black_crag "the black crag" is room within heather_moor at 1, 0 outdoors.
-  Place bothy "the shepherds' bothy" is room within heather_moor at 1, 2 outdoors.
+  Place moor_edge "the edge of the heather moor" is room within heather_moor outdoors.
+  Place black_crag "the black crag" is room within heather_moor outdoors.
+  Place bothy "the shepherds' bothy" is room within heather_moor outdoors.
   // The Far Brow
-  Place far_ledge "the ledge under the Far Brow" is room within far_brow at 0, 0 outdoors.
-  Place far_hollow "the hollow under the Far Brow" is room within far_brow at 1, 0 outdoors.
+  Place far_ledge "the ledge under the Far Brow" is room within far_brow outdoors.
+  Place far_hollow "the hollow under the Far Brow" is room within far_brow outdoors.
   // Where what is not yet anywhere waits.
-  Place limbo "nowhere" is room within wold_edge at 9, 9.
+  Place limbo "nowhere" is room within wold_edge.
   // ── Passages ──────────────────────────────────────────────────────────────────────────────────────────────────────
   Passage drove_climb "the drove road" is road between drove_end and smoke_street taking 30 minutes.
   Passage lark_turn "the Larkhill lane" is track between drove_end and larkhill_lane taking 1 hour.

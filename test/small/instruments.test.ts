@@ -11,8 +11,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // provisions are counted exactly, and bear on the moment as night comes on. A field on the fifth of Haysel at dusk,
 // a barn beside it, and a mage and a warrior to read the sky.
 const field = `
-  Place field "the stubble field" is room at 0, 0 outdoors.
-  Place barn "the barn" is room at 1, 0.
+  Place field "the stubble field" is room outdoors.
+  Place barn "the barn" is room.
   Passage door "the barn door" is path between field and barn.
   Company party "You" of 1 at field.`;
 const at = (calling: string) => start(field, { party: [{ name: 'Wat', raceId: 'human', classId: calling }],

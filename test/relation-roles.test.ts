@@ -13,7 +13,7 @@ class Roles {
   static source(body: string): OverlayBundleSource {
     return new OverlayBundleSource(NodeBundleSource.shared, {
       'rr/site.kyr': `Module rr "Roles" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard. ${body} }`,
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard. ${body} }`,
       'rr/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],
         exports: { party: 'party' } }),
       'rr.campaign.json': JSON.stringify({ version: 1, name: 'rr', modules: [{ id: 'p', bundle: 'rr/module.json' }],

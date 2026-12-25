@@ -26,7 +26,7 @@ describe('a cloak', () => {
   });
   it('is put on from the pack, as any thing worn is', async () => {
     const t = await Tiny.start(`
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Item wrap "a cloak" is cloak at yard.
   Company party "You" of 1 at yard.
   Goal false.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'fighter' }], horizon: ['belongings'] });

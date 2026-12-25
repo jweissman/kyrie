@@ -8,8 +8,8 @@ import { LedAgain } from '../../src/presentation/led-again';
 // warning as well as an act on a danger, was led for reasons only one of which it kept. Once round is allowed, as for
 // anything led (see LedAgain): a fresh try.
 const ossuary = `
-  Place stair "the crypt stair" is room at 0, 0 indoors.
-  Place ossuary "the ossuary" is room at 1, 0 indoors.
+  Place stair "the crypt stair" is room indoors.
+  Place ossuary "the ossuary" is room indoors.
   Passage steps "the steps" is path between stair and ossuary.
   Company party "You" of 1 at ossuary.
   Person raiser "the man with the black candle" at ossuary {

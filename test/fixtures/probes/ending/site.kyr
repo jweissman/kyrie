@@ -1,6 +1,6 @@
 Module ending "A gate, and how the story ends" {
   Place pass "the pass" is wilderness.
-  Place gatehouse "the gatehouse" is room within pass at 0, 0.
+  Place gatehouse "the gatehouse" is room within pass.
   Company party "You" of 1 at gatehouse.
   Thing lever "the gate lever" at gatehouse {
     State down "An iron lever stands in its slot, down.".

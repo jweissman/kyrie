@@ -9,7 +9,7 @@ import type { Creature } from '../../../src/creature';
 // while it is held, never a number: both are Kyr's (data/rules/arcana.kyr), and only a card whose two halves hold is
 // dealt at the making (CardDraw). Five of them proved here, each against the same fragment without it, on the arcana's
 // own horizon: the gift changes what the company can do, and so does the drawback.
-const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Place lane "the lane" is room at 1, 0 outdoors. '
+const yard = 'Place yard "the yard" is room outdoors. Place lane "the lane" is room outdoors. '
   + 'Passage gate "the gate" is door between yard and lane.';
 const party = (n: number, classId: 'warrior' | 'thief', gear: string[]) => Array.from({ length: n }, (_, i) => ({
   name: ['Aud', 'Bryn', 'Cael'][i]!, raceId: 'human' as const, classId, ...i ? {} : { gear } }));

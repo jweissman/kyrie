@@ -8,7 +8,7 @@ import { Journey } from '../src/session/journey';
 // in by `On failure { Assert at(pinmen, pantry). }`, the room written out again in each act that could fail there.
 // `Bring pinmen.` brings them to where the one who acts stands; `Bring watch to party.` to another, from a rule.
 const site = `Module br "Brought" { Place hill "the Hill" is settlement.
-  Place yard "the yard" is room within hill at 0, 0 outdoors. Place pantry "the pantry" is room within hill at 1, 0.
+  Place yard "the yard" is room within hill outdoors. Place pantry "the pantry" is room within hill.
   Passage pantry_door "the pantry door" is door between yard and pantry.
   Company party "You" of 1 at yard.
   Person pinmen "the pin-men" nowhere { Role "the Jarl's pin-men". Ancestry human. Calling warrior. Level 1.

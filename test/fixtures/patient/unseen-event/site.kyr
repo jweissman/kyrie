@@ -1,7 +1,7 @@
 Module unseenevent "A man who wakes in the next room" {
   Place hall "the Granaries" is site.
-  Place ring "the Ring" is room within hall at 0, 0.
-  Place vault "the vault" is room within hall at 1, 0.
+  Place ring "the Ring" is room within hall.
+  Place vault "the vault" is room within hall.
   Passage door "the vault doorway" is doorway between ring and vault.
   Company party "You" of 1 at ring.
   Person garret "Garret" at vault { Role "a cutter". Ancestry human. Peaceable. }

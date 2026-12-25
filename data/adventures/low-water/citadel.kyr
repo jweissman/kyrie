@@ -1,16 +1,16 @@
 Module lowwater "Low Water" {
   Place citadel_plane "the outer dark" is plane.
   Place outer_dark "the outer dark" is region within citadel_plane.
-  Place dark_wild "the outer dark" is wilderness within outer_dark at 0, 0.
-  Place dark_landing "the top of the stair" is room within dark_wild at 0, 0 outdoors.
-  Place glass_citadel "the Glass Citadel" is settlement within outer_dark at 1, 0.
-  Place glass_gate "the glass gate" is room within glass_citadel at 0, 0 outdoors.
-  Place hall_receipts "the hall of receipts" is room within glass_citadel at 1, 0.
-  Place model_hall "the hall of the nine circles" is room within glass_citadel at 2, 0.
-  Place auditor_seat "the seat of the Auditor" is room within glass_citadel at 3, 0.
+  Place dark_wild "the outer dark" is wilderness within outer_dark.
+  Place dark_landing "the top of the stair" is room within dark_wild outdoors.
+  Place glass_citadel "the Glass Citadel" is settlement within outer_dark.
+  Place glass_gate "the glass gate" is room within glass_citadel outdoors.
+  Place hall_receipts "the hall of receipts" is room within glass_citadel.
+  Place model_hall "the hall of the nine circles" is room within glass_citadel.
+  Place auditor_seat "the seat of the Auditor" is room within glass_citadel.
   // Where the heart sits: behind the grille of the ninth arch, which opens only on a count that is whole and a door
   // that is held.
-  Place ninth_socket "the ninth socket" is room within wheels_level at 8, 1 underground.
+  Place ninth_socket "the ninth socket" is room within wheels_level underground.
   Passage up_stair "the stair that goes up" is path between stair_foot and dark_landing taking 60 minutes.
   Passage to_glass_gate "the glass road" is path between dark_landing and glass_gate taking 20 minutes.
   Passage gate_in "the glass gate" is doorway between glass_gate and hall_receipts

@@ -17,8 +17,8 @@ import { SceneRail } from '../../web/reader/stage/scene-rail';
 // derivation of its own. Now it is the fold of each folded lens's own pip (RailMarks.diamond), the page's and the
 // Spectrum's alike, and drawn so on the page.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage gate "the gate" is path between yard and lane.
   Company party "You" of 1 at yard.
   Kind bone_comb "a bone comb" is treasure worth 2 weighing 1.

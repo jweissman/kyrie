@@ -54,7 +54,7 @@ Module calamy "A Parliament of Books" {
   Discovery jonah_licence "Jonah Pellow's night licence lapsed; the fee to renew it went on his daughter's indentures.".
   Observe ferry_licensed at ferry_stairs when licensed(jonah) "The chalk is gone from Jonah Pellow's board, and under PENNY A HEAD he has painted, very neatly, NIGHTS ALSO.".
   // By night, with his licence, Jonah takes the company over to the Water Gate stairs under the Close, and back.
-  Place watergate "the Water Gate stairs" is room within close at 0, 3 outdoors.
+  Place watergate "the Water Gate stairs" is room within close outdoors.
   Passage water_close "the Water Gate" is gate between watergate and close_green taking 3 minutes.
   Passage night_ferry "Jonah's ferry" is ferry between ferry_stairs and watergate taking 15 minutes
     opening when licensed(jonah) or not dark() "Jonah Pellow's boat is tied up; without his licence he will not go out after dark.".

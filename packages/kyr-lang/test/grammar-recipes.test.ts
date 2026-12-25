@@ -16,7 +16,7 @@ describe('the grammars loaded from their recipes', () => {
     }
   });
   it('read Kyr as the sources did', () => {
-    const m = ModuleParser.parse('Module m "M" { Place yard "the yard" is room at 0, 0 outdoors. Goal false. }');
+    const m = ModuleParser.parse('Module m "M" { Place yard "the yard" is room outdoors. Goal false. }');
     expect(m.entities.map(e => e.id)).toContain('yard');
   });
   it('stand base first, each on the one below and knowing none above', () => {

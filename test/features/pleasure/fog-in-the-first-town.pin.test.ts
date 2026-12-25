@@ -186,7 +186,7 @@ describe('World › The Wizard of the Wicks', () => {
     const kit = KyrTemplates.fill(door.lines, { t: 'town' }).join('\n');
     const t = await Tiny.start(`
       Place town "the town" is settlement.
-      Place town_green "the green" is room within town at 0, 0 outdoors.
+      Place town_green "the green" is room within town outdoors.
       Company party "You" of 1 at town_wk_shop.
       ${kit}
       Goal false.`);

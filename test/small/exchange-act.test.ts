@@ -9,7 +9,7 @@ import { CharacterPage } from '../../web/reader/character-page';
 describe('the act an exchange tells', () => {
   it('is named, and the sheet\'s are actions of the rules', async () => {
     const t = await Tiny.start(`
-      Place adit "the old adit" is room at 0, 0 underground.
+      Place adit "the old adit" is room underground.
       Company party "You" of 1 at adit.
       Initially Assert unlit(adit).
       Goal false.`, { horizon: ['belongings'] });

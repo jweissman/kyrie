@@ -4,7 +4,7 @@ Module hall "The drovers' hall at the pass" {
   Place town "The market at the pass" is settlement.
   Place green "The market" is room.
   Relation welcomed(group). Relation hallWarned(group).
-  Place hall "the drovers' hall" is room within town at 6, 5.
+  Place hall "the drovers' hall" is room within town.
   Passage hall_door "the drovers' hall door" is door between green and hall.
   Observe hall_sign at green as sign when not welcomed(party) "Under the wall of the pass a long low hall has its doors open on a yard full of empty pens, and a board over the door with a bullock painted on it, very badly.".
   Observe hall_scene at hall when true "A hall the length of a barn with a fire down its middle and sleeping-benches along both walls, hung with wet cloaks. On the beam over the fire every drove that has gone down the road this year is cut as a notch, and beside the last few notches a mark like a flame.".

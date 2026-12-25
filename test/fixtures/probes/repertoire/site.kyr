@@ -1,7 +1,7 @@
 Module repertoire "A parrot with something to say" {
   // Quittance's wk 2 (QTC-A35): a talking bird's repertoire, said in order and round again, in one rule.
   Place shop "the shop" is wilderness.
-  Place counter "the counter" is room within shop at 0, 0.
+  Place counter "the counter" is room within shop.
   Company party "You" of 1 at counter.
   Species grey_parrot "a grey parrot" like hen temperament tame described "A grey parrot with a red tail.".
   Person fusby "Fusby" at counter { Role "the shop's parrot". Species grey_parrot. Peaceable. Pronouns he. }

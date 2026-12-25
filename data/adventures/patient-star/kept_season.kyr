@@ -20,7 +20,7 @@ Module season "Hold One Season" {
   Use voice(lintel_room, calling_mage,
     "{?m} stands with the flat of a hand toward the black wall. 'No spell has ever been laid on this,' {?m} says. 'It is not cast. It is built: a courser laid a course, and then a courser laid the next.' A frown, correcting a figure. 'I would say. One cannot dispel a masonry. One can only unlay it from the other end.'") as voice_lintel.
   // ── The twelfth vault ───────────────────────────────────────────────────────────────────────────────────────────
-  Place twelfth_vault "the twelfth vault" is room within granaries at 3, 1 underground.
+  Place twelfth_vault "the twelfth vault" is room within granaries underground.
   Passage twelfth_door "a vault door with no number" is doorway between ring and twelfth_vault
     opening when sawSecondBolt(party) "A door of lime-washed stone with no number over it, and the second bolt up in the lintel.".
   Observe twelfth_scene at twelfth_vault when true "A vault like the others and not like them: no jars, no beam, no shutter. A stool, a tally-board the length of a man's arm, scored with strokes, and a clerk in a belted Seridane coat sitting on the stool with a bronze stick lifted in his right hand, one word from the end of a sentence. He is not held in the light. He is kept, like the dog in the First Course, and he has no temperature.".

@@ -14,8 +14,8 @@ import type { PlaySession } from '../../src/session/play-session';
 // each of the company's turns and is answered by the tactics. Every frame's telling is the one before it, grown at its
 // end; its round never goes back; the king's last blow is among the thane's fight's telling.
 const howe = `
-  Place flutes "the fluted hall" is room at 0, 0 underground.
-  Place throne "the high chamber" is room at 1, 0 underground.
+  Place flutes "the fluted hall" is room underground.
+  Place throne "the high chamber" is room underground.
   Passage high "the steps up" is steps between flutes and throne.
   Company party "You" of 1 at flutes.
   Person king "the barrow-king" at throne {

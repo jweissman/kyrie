@@ -1,6 +1,6 @@
 Module revelation "A mirror that shows the room as it was, and a drawer of letters" {
   Place hall "Ashby" is settlement.
-  Place parlour "the parlour" is room within hall at 0, 0.
+  Place parlour "the parlour" is room within hall.
   Company party "You" of 1 at parlour.
   Entity truth: fact "Who drowned the miller".
   Entity letters_read: fact "What the letters say".

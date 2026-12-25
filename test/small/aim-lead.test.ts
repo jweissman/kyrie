@@ -11,11 +11,11 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // nothing said the speaking door was the step: the old writing is read in the hall beyond it (PB-16b). The record says
 // so without gilding the door's grave words (the lead's ruling, 15 November; test/speaking-door-business).
 const hold = `
-  Place moor "the moor" is wilderness at 0, 0.
-  Place lane "the drove lane" is room within moor at 0, 1 outdoors.
-  Place porch "the porch of the hold" is room within moor at 0, 0 outdoors.
-  Place hold "the old hold" is site within moor at 1, 0.
-  Place hall "the carved hall" is room within hold at 1, 0 indoors.
+  Place moor "the moor" is wilderness.
+  Place lane "the drove lane" is room within moor outdoors.
+  Place porch "the porch of the hold" is room within moor outdoors.
+  Place hold "the old hold" is site within moor.
+  Place hall "the carved hall" is room within hold indoors.
   Passage track "the track" is path between lane and porch.
   Passage arch "the arch" is door between porch and hall.
   Company party "You" of 1 at lane.
@@ -30,9 +30,9 @@ const hold = `
   Goal false.`;
 const green = `
   Place hythe "Hythe" is settlement.
-  Place green "the green at Hythe" is room within hythe at 0, 0 outdoors.
-  Place yard "the churchyard" is room within hythe at 1, 1 outdoors.
-  Place crypt "the crypt" is room within hythe at 1, 2 underground 1 down.
+  Place green "the green at Hythe" is room within hythe outdoors.
+  Place yard "the churchyard" is room within hythe outdoors.
+  Place crypt "the crypt" is room within hythe underground 1 down.
   Passage gate "the lych-gate" is gate between green and yard.
   Passage stair "the crypt stair" is stair between yard and crypt.
   Company party "You" of 1 at green.
@@ -48,12 +48,12 @@ const head = hold.replace(/Observe carving[^\n]*\n\s*Objective writing[^\n]*/,
 // An aim to go through a place (EX-03: to explore it, as such): it waits on having been in each of its rooms, and its
 // gold goes room by room, back through the hall from a side room, until it is done.
 const survey = `
-  Place moor "the moor" is wilderness at 0, 0.
-  Place porch "the porch of the hold" is room within moor at 0, 0 outdoors.
-  Place hold "the old hold" is site within moor at 1, 0.
-  Place hall "the carved hall" is room within hold at 1, 0 indoors.
-  Place well "the well-room" is room within hold at 2, 0 indoors.
-  Place store "the store" is room within hold at 1, 1 indoors.
+  Place moor "the moor" is wilderness.
+  Place porch "the porch of the hold" is room within moor outdoors.
+  Place hold "the old hold" is site within moor.
+  Place hall "the carved hall" is room within hold indoors.
+  Place well "the well-room" is room within hold indoors.
+  Place store "the store" is room within hold indoors.
   Passage arch "the arch" is door between porch and hall.
   Passage low "the low door" is door between hall and well.
   Passage side "the side door" is door between hall and store.
@@ -63,11 +63,11 @@ const survey = `
 
 // Works found by either of two ways in: found by one, the other is no step of an aim held once they are found.
 const found = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place lane "the back lane" is room at 0, 1 outdoors.
-  Place works "the old workings" is site at 0, 2.
-  Place pit "the pit" is room within works at 0, 2 indoors.
-  Place den "the den" is room within works at 0, 3 indoors.
+  Place green "the green" is room outdoors.
+  Place lane "the back lane" is room outdoors.
+  Place works "the old workings" is site.
+  Place pit "the pit" is room within works indoors.
+  Place den "the den" is room within works indoors.
   Passage street "the street" is path between green and lane.
   Passage mouth "the mouth" is door between lane and pit.
   Passage crack "the crack" is door between pit and den.

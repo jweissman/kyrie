@@ -17,7 +17,7 @@ import { PersonaStory, type PersonaShown } from '../../src/presentation/persona-
 // figure, nor a word for a quality's faculty (OR-7999). Their wealth is the company's coin and their sway its
 // station, where the world holds one. The SRD six and names are drawn as before (OR-7420 derives them).
 const place = (of: number, station = '') => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of ${of} at yard.${station ? `\n  Initially Assert stationOf(party, ${station}).` : ''}
   Goal false.`;
 const table = join(import.meta.dir, '../../data/generation/tables/persona.json');

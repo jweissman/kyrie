@@ -9,8 +9,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 describe('Interface › Save and load', () => {
   it('keeps where the company stands, the hour and what it has done, across a save', async () => {
     const t = await start(`
-      Place lane "the lane" is room at 0, 0 outdoors.
-      Place hall "the hall" is room at 1, 0.
+      Place lane "the lane" is room outdoors.
+      Place hall "the hall" is room.
       Passage door "the door" is door between lane and hall taking 2 minutes.
       Company party "You" of 1 at lane.`);
     await t.play('To the hall');

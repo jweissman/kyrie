@@ -5,14 +5,14 @@ import { Tiny } from '../support/tiny';
 // before the ways on to the unseen (OR-10869; test/gold-rounds-c, a warrior of talirawe: at the adit's mouth, told to
 // ask Thamior in the town, she had been led back in, out again, in again, and then nowhere).
 const row = (more = '') => `
-  Place holm "Holm" is settlement at 0, 0.
-  Place green "the green" is room within holm at 0, 0 outdoors.
-  Place workings "the workings" is site at 0, 2.
-  Place mouth "the adit mouth" is room within workings at 0, 2 outdoors.
-  Place adit "the adit" is room within workings at 0, 3 underground.
-  Place stope "the stope" is room within workings at 0, 4 underground.
-  Place hall "the troll's hall" is room within workings at 1, 3 underground.
-  Place ford "the ford" is room at 0, 1 outdoors.
+  Place holm "Holm" is settlement.
+  Place green "the green" is room within holm outdoors.
+  Place workings "the workings" is site.
+  Place mouth "the adit mouth" is room within workings outdoors.
+  Place adit "the adit" is room within workings underground.
+  Place stope "the stope" is room within workings underground.
+  Place hall "the troll's hall" is room within workings underground.
+  Place ford "the ford" is room outdoors.
   Passage lane "the lane" is path between green and ford taking 10 minutes.
   Passage track "the track" is path between ford and mouth taking 10 minutes.
   Passage way_in "the way in" is path between mouth and adit.

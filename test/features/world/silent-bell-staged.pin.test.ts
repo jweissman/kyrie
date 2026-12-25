@@ -6,7 +6,7 @@ import { Tiny } from '../../support/tiny';
 // the country (Given terrain), drawn by the staging's identity.
 describe('the Silent Bell, staged', () => {
   const town = (given = '') => `Module t "A fen town" {
-  Place staithe "the staithe" is room at 0, 0 outdoors.
+  Place staithe "the staithe" is room outdoors.
   Company party "You" of 1 at staithe.
   Person sount "Perpetua Sount" at staithe { Role "a bell-founder". }
   Stage bell_night "the night the bell must ring" of silent-bell at staithe {

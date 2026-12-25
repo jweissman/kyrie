@@ -2,15 +2,15 @@ Module corrow "Let One Remember" {
   Place hightown_rock "the rock of Hightown" is site within hightown.
   Place summit "the summit of Hightown" is level within hightown_rock.
   Place under_summit "the halls under the summit" is level within hightown_rock.
-  Place hoist_house "the hoist-house on the rim" is room within summit at 2, 2.
-  Place rim_walk "the rim and the nets" is room within summit at 1, 2 outdoors.
-  Place terraces "the terraces" is room within summit at 1, 1 outdoors.
-  Place cradle_gallery "the cradle gallery" is room within under_summit at 0, 2 underground.
-  Place unasked_chapel "the Unasked chapel" is room within summit at 2, 1.
-  Place grounders_hall "the Grounders' hall" is room within under_summit at 0, 1 underground.
-  Place charge_hall "the hall of the Charge" is room within summit at 1, 0 outdoors.
-  Place archive_outer "the archive's outer room" is room within under_summit at 2, 0 underground.
-  Place sealed_room "the sealed room" is room within under_summit at 3, 0 underground.
+  Place hoist_house "the hoist-house on the rim" is room within summit.
+  Place rim_walk "the rim and the nets" is room within summit outdoors.
+  Place terraces "the terraces" is room within summit outdoors.
+  Place cradle_gallery "the cradle gallery" is room within under_summit underground.
+  Place unasked_chapel "the Unasked chapel" is room within summit.
+  Place grounders_hall "the Grounders' hall" is room within under_summit underground.
+  Place charge_hall "the hall of the Charge" is room within summit outdoors.
+  Place archive_outer "the archive's outer room" is room within under_summit underground.
+  Place sealed_room "the sealed room" is room within under_summit underground.
   Passage hoist_door "the hoist-house door" is door between hoist_house and rim_walk.
   Passage rim_steps "the terrace steps" is steps between rim_walk and terraces.
   Passage chapel_porch "the chapel porch" is doorway between terraces and unasked_chapel.

@@ -123,9 +123,9 @@ describe('fewer questions, the same answers', () => {
 describe('the lines perceived where the company stands (OR-9101)', () => {
   it('are those every line asked would give, in the module\'s order, at, within, beside and near', async () => {
     const t = await Tiny.start(`
-      Place keep "the keep" is site at 0, 0 outdoors.
-      Place hall "the hall" is room within keep at 0, 0 indoors.
-      Place yard "the yard" is room within keep at 1, 0 outdoors.
+      Place keep "the keep" is site outdoors.
+      Place hall "the hall" is room within keep indoors.
+      Place yard "the yard" is room within keep outdoors.
       Passage arch "the arch" is path between hall and yard.
       Company party "You" of 1 at hall.
       Person keeper "Oda" at hall { Role "the keeper". Ancestry human. Peaceable. Pronouns she. }

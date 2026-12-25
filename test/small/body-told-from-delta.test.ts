@@ -20,8 +20,8 @@ import { BodyConsequences } from '../../src/campaign/body-consequences';
 // construction; and the telling's contract reads each from the delta in general (BodyContract): an experience, mana
 // change with no line is untold; and the purses hold what their count says.
 const den = `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place den "the den" is room at 1, 0 outdoors.
+  Place lane "the lane" is room outdoors.
+  Place den "the den" is room outdoors.
   Passage track "the track" is path between lane and den.
   Company party "You" of 1 at lane.
   Person rats "the rats" at den { Role "rats, fat and bold". Species rat. Numbers 2. Level 1. Lair den. }
@@ -80,7 +80,7 @@ describe('the body told from the command\'s delta', () => {
 // by the part's own heal where it leaves them where the command did ("Sibyl recovers 4 HP (5 HP)."), else told by the
 // engine with the amount and where it leaves them; and the contract holds it in general, whatever moved them.
 const herbs = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person ysolde "Ysolde" at yard { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }
   Topic herbs with ysolde "Ask Ysolde for herbs" when true once {

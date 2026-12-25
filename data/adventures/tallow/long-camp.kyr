@@ -1,5 +1,5 @@
 Module tallow "Tallow Deep" {
-  Place lc_gnoll_shelter "the shelter of the returning" is room within lc_battle_land at 1, 0 outdoors.
+  Place lc_gnoll_shelter "the shelter of the returning" is room within lc_battle_land outdoors.
   Passage lc_gnoll_path "the path between the fallen spears" is path between lc_battlefield and lc_gnoll_shelter taking 10 minutes.
   Discovery lc_gnoll_story "Rill came to the field looking for her sister Tavi, whose face she saw among the returning fighters.".
   Relation lcGnollFed(group).

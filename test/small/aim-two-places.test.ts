@@ -4,10 +4,10 @@ import { Tiny } from '../support/tiny';
 // An aim that names two places, from the first of them: what it wants is the other, and where no way to it is known the
 // page says so, as it does of an aim that names one (OR-10565). It had said that nothing there would further the aim.
 const town = `
-  Place town "Ness" is settlement at 0, 0.
-  Place inn "the inn" is room within town at 0, 0 indoors.
-  Place quay "the quay" is room within town at 1, 0 outdoors.
-  Place mill "the mill" is room within town at 2, 0 indoors.
+  Place town "Ness" is settlement.
+  Place inn "the inn" is room within town indoors.
+  Place quay "the quay" is room within town outdoors.
+  Place mill "the mill" is room within town indoors.
   Passage door "the inn's door" is door between inn and quay.
   Passage race "the race path" is path between quay and mill.
   Company party "You" of 1 at inn.

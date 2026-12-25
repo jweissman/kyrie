@@ -43,7 +43,7 @@ describe('an adventure that names what the shared rules name', () => {
     try {
       cpSync(resolve(import.meta.dir, 'fixtures/probes/shadow'), dir, { recursive: true });
       writeFileSync(join(dir, 'site.kyr'), ['Module every "Every name its own" {', '  Place field "a field" is wilderness.',
-        '  Place barley "the barley" is room within field at 0, 0.', '  Company party "You" of 1 at barley.',
+        '  Place barley "the barley" is room within field.', '  Company party "You" of 1 at barley.',
         '  Thing gate "a gate" at barley { State shut blocking "The gate is shut.". State open "The gate stands open.".',
         '    Change open "Open the gate" from shut to open. }', '  Item ox "a little ox" is simple_ring at barley.',
         '  Observe quiet at barley when true "The barley is quiet.".',

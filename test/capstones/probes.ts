@@ -26,8 +26,8 @@ const text = (...dirs: string[]) => dirs.flatMap(d => existsSync(join(root, d)) 
 const found = (re: RegExp, ...dirs: string[]) => re.test(text(...dirs));
 
 const hall = `
-  Place hall "the hall" is room at 0, 0 indoors.
-  Place cellar "the cellar" is room at 1, 0 indoors.
+  Place hall "the hall" is room indoors.
+  Place cellar "the cellar" is room indoors.
   Passage stair "the stair" is door between hall and cellar.
   Company party "You" of 1 at hall.
   Thing chest "an old chest" at hall { State shut "An old chest stands against the wall.". }

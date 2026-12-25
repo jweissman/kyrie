@@ -16,8 +16,8 @@ import { ProseProvenance } from '../../src/cli/prose-provenance';
 // same acts played again under changed code kept apart from the capture and compared with it.
 const yard = `
   Place hythe "Hythe" is settlement.
-  Place green "the green at Hythe" is room within hythe at 0, 0 outdoors.
-  Place byre "the byre" is room within hythe at 1, 0 indoors.
+  Place green "the green at Hythe" is room within hythe outdoors.
+  Place byre "the byre" is room within hythe indoors.
   Passage gate "the byre door" is door between green and byre.
   Company party "You" of 1 at green.
   Observe green_seen at green when true "A green with a well in the middle of it, and geese on the grass.".

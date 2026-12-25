@@ -18,8 +18,8 @@ export class Pastime {
   }
   // Written in Kyr at the place `spot`: a brick staged there, or a generator's own lines.
   static async written(kyr: string[], o: Met = {}): Promise<Pastime> {
-    const tiny = await Tiny.start([`Place spot "the spot" is room at 1, 0 ${o.outdoors ? 'outdoors' : 'indoors'}.`,
-      'Place road "the road" is room at 0, 0 outdoors.',
+    const tiny = await Tiny.start([`Place spot "the spot" is room ${o.outdoors ? 'outdoors' : 'indoors'}.`,
+      'Place road "the road" is room outdoors.',
       'Passage road_way "the road" is path between spot and road taking 5 minutes.',
       'Person nell "Nell Rook" at spot { Role "the innkeeper". Peaceable. Pronouns she. Ancestry human. }',
       ...o.friend ? ['Person tam "Tam Reed" at spot { Role "a carter". Peaceable. Pronouns he. Ancestry human. }',

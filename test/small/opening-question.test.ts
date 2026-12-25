@@ -12,7 +12,7 @@ import { Played } from '../support/played';
 // each with its command), which every client draws and sends as they are. The painted page had counted the pages itself
 // (AppState.prologue), and the Spectrum had read its count. Setting-independent: a yard on the kernel, an ostler met.
 const yard = `
-  Place yard "the yard" is room at 0, 0.
+  Place yard "the yard" is room.
   Person ostler "the ostler" at yard { Role "ostler, who keeps the yard". }
   Company party "You" of 1 at yard.
   Goal false.`;

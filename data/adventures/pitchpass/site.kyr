@@ -1,14 +1,14 @@
 Module pitchpass "The Pitch of the Glass" {
   Place country "the Organ Stair country" is region within imbar.
-  Place stairfoot "Stairfoot" is settlement within country at 0, 0.
-  Place stair "the Organ Stair" is wilderness within country at 1, 0.
-  Place road "the carriers' road" is room within stairfoot at 0, 0 outdoors.
-  Place yard "the yard of the Mule and Mirror" is room within stairfoot at 1, 0 outdoors.
-  Place turns "the Seven Turns" is room within stair at 0, 0 outdoors.
-  Place cairn "Lintern's cairn" is room within stair at 1, 0 outdoors.
-  Place cut_mouth "the mouth of the Cut" is room within stair at 2, 0 outdoors.
-  Place ledge "the Shelf" is room within stair at 3, 0 outdoors.
-  Place saddle "the Cold Saddle" is room within stair at 4, 0 outdoors.
+  Place stairfoot "Stairfoot" is settlement within country.
+  Place stair "the Organ Stair" is wilderness within country.
+  Place road "the carriers' road" is room within stairfoot outdoors.
+  Place yard "the yard of the Mule and Mirror" is room within stairfoot outdoors.
+  Place turns "the Seven Turns" is room within stair outdoors.
+  Place cairn "Lintern's cairn" is room within stair outdoors.
+  Place cut_mouth "the mouth of the Cut" is room within stair outdoors.
+  Place ledge "the Shelf" is room within stair outdoors.
+  Place saddle "the Cold Saddle" is room within stair outdoors.
   Passage yard_gate "the yard gate" is gate between road and yard.
   Passage turns_path "the Seven Turns" is path between yard and turns taking 2 hours.
   Passage cairn_path "the upper turns" is path between turns and cairn taking 2 hours.

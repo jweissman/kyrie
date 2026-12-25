@@ -19,7 +19,7 @@ let moved = 0;
 describe('a blow in a fight', () => {
   it.each(['tiny', 'tiny2', 'tiny3'])('is answered before its standing is reckoned, and the standing sent after (%s)', async seed => {
     const t = await Tiny.start(`
-      Place cellar "the cellar" is room at 0, 0 indoors.
+      Place cellar "the cellar" is room indoors.
       Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 6. Level 1. Lair cellar. }
       Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }], seed });
     const posts: { frame: Frame; reckoned: number }[] = [], reckon = spyOn(DangerSense, 'of');
@@ -48,7 +48,7 @@ describe('a blow in a fight', () => {
   // first with what is known, and the moment is reckoned after it, the frame sent again.
   it('opens before its moment is reckoned, the moment sent after', async () => {
     const t = await Tiny.start(`
-      Place cellar "the cellar" is room at 0, 0 indoors.
+      Place cellar "the cellar" is room indoors.
       Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 6. Level 1. Lair cellar. }
       Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }], seed: 'tiny' });
     const posts: { frame: Frame; reckoned: number }[] = [], reckon = spyOn(DangerSense, 'of');

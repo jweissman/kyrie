@@ -16,8 +16,8 @@ import { Doable, type Row } from '../../src/presentation/doable';
 // not to look like one, and the dark way down. The spell is the calling's own or one of the first three it is given;
 // no place names it.
 const hour = (of: number) => `
-  Place hall "the hall" is room at 0, 0 underground 1 down.
-  Place foot "the foot of the stair" is room at 1, 0 underground 2 down.
+  Place hall "the hall" is room underground 1 down.
+  Place foot "the foot of the stair" is room underground 2 down.
   Passage stair "the stair" is stair between hall and foot.
   Company party "You" of ${of} at hall.
   Thing stone "a standing stone" at hall { State standing "A standing stone, letters cut across it.". }
@@ -50,7 +50,7 @@ const live = (t: Tiny, words: RegExp) => rows(t, words).filter(r => r.does).map(
 // One hurt on the road and whoever is with him, as data/origins/prologue.kyrt has the woodcutter and her brother; and a
 // boat, whose seams want the same skill and no healing.
 const road = () => `
-  Place road "the road in" is room at 0, 0 outdoors.
+  Place road "the road in" is room outdoors.
   Company party "You" of 1 at road.
   Person sister "the woodcutter" at road { Role "a woodcutter". Peaceable. }
   Person brother "her brother" at road { Role "a man on a door". Peaceable.
@@ -126,11 +126,11 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
   });
   it('the ward led first stands on the page itself, though every other row of it is a way on', async () => {
     const t = await as('mage', 'abjurer', undefined, of => `
-      Place fell "the fell" is room at 0, 0 outdoors. Place works "the old works" is site at 1, 0.
-      Place hall "the hall" is room within works at 1, 0 underground 1 down.
-      Place race "the race" is room within works at 0, 2 underground.
-      Place stope "the old stope" is room within works at 1, 2 underground.
-      Place foot "the foot of the stair" is room within works at 2, 2 underground 2 down.
+      Place fell "the fell" is room outdoors. Place works "the old works" is site.
+      Place hall "the hall" is room within works underground 1 down.
+      Place race "the race" is room within works underground.
+      Place stope "the old stope" is room within works underground.
+      Place foot "the foot of the stair" is room within works underground 2 down.
       Passage mouth "the mouth" is path between fell and hall. Passage cutting "the cutting" is path between hall and race.
       Passage level "the level" is path between hall and stope. Passage stair "the stair" is stair between hall and foot.
       Company party "You" of ${of} at fell. Goal false.`);

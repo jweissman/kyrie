@@ -7,10 +7,10 @@ import { Tiny } from '../support/tiny';
 class Troubled {
   // A green with a shrine off it, a mill and a hut on the road; the priest knows of the mill, the seller of the hut.
   static start(more = '', at = 'road'): Promise<Tiny> {
-    return Tiny.start(`Place ley "Ley" is settlement. Place green "the green" is room within ley at 0, 0 outdoors.
-  Place shrine "the shrine" is room within ley at 0, 1.
-  Place road "the road" is room at 1, 0 outdoors.
-  Place mill "the mill" is room at 2, 0 outdoors. Place hut "the hut" is room at 3, 0 outdoors.
+    return Tiny.start(`Place ley "Ley" is settlement. Place green "the green" is room within ley outdoors.
+  Place shrine "the shrine" is room within ley.
+  Place road "the road" is room outdoors.
+  Place mill "the mill" is room outdoors. Place hut "the hut" is room outdoors.
   Passage door "the shrine door" is path between green and shrine taking 1 minutes.
   Passage lane "the lane" is path between green and road taking 5 minutes.
   Passage beck "the beck path" is path between road and mill taking 5 minutes.
@@ -74,7 +74,7 @@ describe('a trouble somebody knows of', () => {
   // A journey set out on is not stopped to be called to (Travel.aside): the trouble is told of the green gone by, and
   // is there to be taken up where the journey ends.
   it('is told on the way, and stops no journey', async () => {
-    const t = await Troubled.start(`Place hill "the hill" is room at 0, 2 outdoors.
+    const t = await Troubled.start(`Place hill "the hill" is room outdoors.
       Passage climb "the hill path" is path between green and hill taking 5 minutes.
       Initially Assert been(party, mill).`);
     await t.play('To the green', 'To the hill', 'To the green', 'To the road');

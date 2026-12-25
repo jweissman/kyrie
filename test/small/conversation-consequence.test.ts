@@ -3,7 +3,7 @@ import { Consequence, WorldReceipts } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
 const hall = `
-  Place hall "the hall" is room at 0, 0 outdoors.
+  Place hall "the hall" is room outdoors.
   Company party "You" of 1 at hall.
   Person keeper "Nell" at hall { Role "keeper". Ancestry human. Peaceable. }
   Relation admitted(group).
@@ -39,7 +39,7 @@ describe('conversations that open a consequential answer', () => {
   });
   it('does not mistake its own recall for a new consequence', async () => {
     const t = await Tiny.start(`
-      Place hall "the hall" is room at 0, 0 outdoors.
+      Place hall "the hall" is room outdoors.
       Company party "You" of 1 at hall.
       Person keeper "Nell" at hall { Role "keeper". Ancestry human. Peaceable. }
       Topic weather with keeper "Ask Nell about the weather" when true once {
@@ -52,7 +52,7 @@ describe('conversations that open a consequential answer', () => {
   });
   it('lets the site keeper repeat directions after the first question, until the company arrives', async () => {
     const t = await Tiny.start(`${hall}
-      Place mill "the mill" is room at 1, 0 outdoors.
+      Place mill "the mill" is room outdoors.
       Topic mill_asked with keeper "Ask Nell about the mill" when true once only { Says "'North.'". }
       Topic mill_asked_again with keeper "Ask Nell the way again" when done(mill_asked) and not been(party, mill) {
         Says "'North.'".
@@ -64,7 +64,7 @@ describe('conversations that open a consequential answer', () => {
   });
   it('counts a failed attempt when spending the try opens another course of action', async () => {
     const t = await Tiny.start(`
-      Place hall "the hall" is room at 0, 0 outdoors.
+      Place hall "the hall" is room outdoors.
       Company party "You" of 1 at hall.
       Relation opened(group).
       Action plead(actor: group) "Try to persuade the porter" {

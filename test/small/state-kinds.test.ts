@@ -10,7 +10,7 @@ import { Tiny } from '../support/tiny';
 const start: typeof Tiny.start = (kyr, options = {}) =>
   Tiny.start(kyr, { horizon: ['probing', 'belongings', 'making'], ...options });
 const yard = (body: string) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   ${body}
   Goal false.`;
@@ -82,8 +82,8 @@ describe('What a thing is, by its state (OR-10601)', () => {
     const den = readFileSync('data/situations/den/extras.kyr', 'utf8');
     const words = den.slice(den.indexOf('  Item find_broken_dagger'), den.indexOf('  Item find_cloth_pouch'));
     const t = await start(`
-      Place road "the road" is room at 0, 0 outdoors.
-      Place smithy "the smithy" is room at 1, 0 indoors.
+      Place road "the road" is room outdoors.
+      Place smithy "the smithy" is room indoors.
       Passage door "the smithy door" is door between road and smithy.
       Company party "You" of 1 at road. Initially Set quantity(party, gold) to 5.
       Person smith "Aud" at smithy { Role "a smith". Ancestry human. Peaceable. Pronouns she. }

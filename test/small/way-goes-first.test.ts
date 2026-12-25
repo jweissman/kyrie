@@ -27,8 +27,8 @@ class Page {
 // going risks is said under it when it is chosen once, as anywhere else.
 // The unquiet tower's drowned cellar and its flooded drift (OR-7494: kite had drawn a whole country for it).
 const cellar = `
-  Place cistern "the drowned cellar" is room at 1, 1 underground.
-  Place strongroom "the garrison strongroom" is room at 0, 1 underground.
+  Place cistern "the drowned cellar" is room underground.
+  Place strongroom "the garrison strongroom" is room underground.
   Passage drift "the flooded drift" is crawl between cistern and strongroom.
   Company party "You" of 2 at cistern.
   Hazard black_water "Black water" means { Deal (1d6) physical damage to ally unless constitution save against (12). }

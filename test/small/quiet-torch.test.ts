@@ -8,7 +8,7 @@ import { Tiny } from '../support/tiny';
 // write it back. In the dark it burns, watch by watch. What the hour leaves is the same as every watch run whole
 // (QuietWatches.afresh) leaves; the journeys are held to that by test/quiet-watches.
 const green = (unlit: boolean) => `
-  Place green "the green" is room at 0, 0.
+  Place green "the green" is room.
   Company party "You" of 1 at green.
   ${unlit ? 'Initially Assert unlit(green).' : ''}
   Goal false.`;

@@ -15,7 +15,7 @@ import type { MemberRow } from '../../src/presentation/screen-types';
 // from one score (QualityRow.mod, the check's; said, its graded word), the same before act II and after (the sheet
 // no longer reads the figures earned); the page draws the modifier large with the word under it, never the score
 // beside the word (the score is the quality's focus, read on a press).
-const rooms = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.';
+const rooms = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.';
 const company = (level: number) => Tiny.start(rooms, { horizon: [], party: [{ name: 'Wenna', raceId: 'human',
   classId: 'warrior', level, backgroundId: 'soldier' }] });
 const signed = (n: number) => `${n >= 0 ? '+' : '−'}${Math.abs(n)}`;

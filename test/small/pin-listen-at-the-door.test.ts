@@ -9,10 +9,10 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // it wants no light. What is heard here is the author's, said as the world stands; what the pin finds about hearing
 // itself is in paragon-pins.md.
 const passage = (goblins: boolean) => `
-  Place passage "the dark passage" is room at 0, 0 underground.
-  Place guardroom "the guardroom" is room at 1, 0 underground.
-  Place stair "the stair" is room at 0, 1 underground.
-  Place den "the den" is room at 2, 0 underground.
+  Place passage "the dark passage" is room underground.
+  Place guardroom "the guardroom" is room underground.
+  Place stair "the stair" is room underground.
+  Place den "the den" is room underground.
   Passage oak "the oak door" is door between passage and guardroom.
   Passage steps "the steps" is path between passage and stair.
   Company party "You" of 1 at passage.

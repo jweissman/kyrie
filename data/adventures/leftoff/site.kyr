@@ -1,20 +1,20 @@
 Module leftoff "A Hill Left Off" {
   Description "Aberdoon, on the Doon, where three winters ago a hill was scraped off the commote's Sheet, and the valley has been losing hold of the people on it since.".
   Place doon "the Doon commote" is region within imbar.
-  Place aberdoon "Aberdoon" is settlement within doon at 0, 0.
-  Place bannow_land "Moel Bannow" is wilderness within doon at 1, 0.
+  Place aberdoon "Aberdoon" is settlement within doon.
+  Place bannow_land "Moel Bannow" is wilderness within doon.
   Place inn "the Two Cups" is building within aberdoon.
   Place chart_hall "the chart-house" is building within aberdoon.
   Place chapel_house "the chapel" is building within aberdoon.
-  Place road "the Doon road at the bend" is room within aberdoon at 0, 0 outdoors.
-  Place green "Aberdoon green" is room within aberdoon at 1, 0 outdoors.
-  Place taproom "the taproom of the Two Cups" is room within inn at 1, 1.
-  Place chapel "the chapel of Saint Cynog" is room within chapel_house at 2, 0.
-  Place chart_room "the chart-room" is room within chart_hall at 1, 2.
-  Place doon_stone "the Doon stone" is room within aberdoon at 2, 2 outdoors.
-  Place stile "the stile at the foot of Bannow" is room within aberdoon at 0, 1 outdoors.
-  Place crugwen "Crugwen" is room within bannow_land at 0, 0 outdoors.
-  Place bell_barn "the bell-barn" is room within bannow_land at 1, 0.
+  Place road "the Doon road at the bend" is room within aberdoon outdoors.
+  Place green "Aberdoon green" is room within aberdoon outdoors.
+  Place taproom "the taproom of the Two Cups" is room within inn.
+  Place chapel "the chapel of Saint Cynog" is room within chapel_house.
+  Place chart_room "the chart-room" is room within chart_hall.
+  Place doon_stone "the Doon stone" is room within aberdoon outdoors.
+  Place stile "the stile at the foot of Bannow" is room within aberdoon outdoors.
+  Place crugwen "Crugwen" is room within bannow_land outdoors.
+  Place bell_barn "the bell-barn" is room within bannow_land.
   Passage green_way "the track into Aberdoon" is path between road and green taking 10 minutes.
   Passage inn_door "the door of the Two Cups" is door between green and taproom.
   Passage chapel_path "the chapel path" is door between green and chapel taking 5 minutes.

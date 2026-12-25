@@ -9,8 +9,8 @@ import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 class ShowPip {
   static source = new OverlayBundleSource(NodeBundleSource.shared, {
     'sp/site.kyr': `Module sp "Pip" { Place town "the town" is settlement.
-      Place lane "the lane" is room within town at 0, 0. Place gap "the Gap" is room within town at 1, 0.
-      Place pit "the pit" is room within town at 0, 1.
+      Place lane "the lane" is room within town. Place gap "the Gap" is room within town.
+      Place pit "the pit" is room within town.
       Passage a "the way" between lane and gap. Passage b "the steps" between lane and pit.
       Company party "You" of 1 at lane. Relation wrong(place). Initially Assert wrong(pit).
       Person pip "Pip" at lane { Peaceable. Uses go. }

@@ -17,10 +17,10 @@ const region = WorldAssembler.region('s0', [0, 0]), town = ReferenceSettlement.o
 const lines = RegionBounds.lines(region, town), sides = RegionBounds.sides(region, town);
 const hex = `
   Place region "the country" is region.
-  Place ${about} "the country about ${town.name}" is wilderness within region at 1, 0.
-  Place ${town.id} "${town.name}" is settlement within region at 1, 0.
-  Place green "the green" is room within ${town.id} at 0, 0 outdoors.
-  Place loft "the loft" is room within ${town.id} at 1, 0.
+  Place ${about} "the country about ${town.name}" is wilderness within region.
+  Place ${town.id} "${town.name}" is settlement within region.
+  Place green "the green" is room within ${town.id} outdoors.
+  Place loft "the loft" is room within ${town.id}.
   Passage green_out "the town's end" is path between green and ${about}.
   Passage stair "the stair" is stair between green and loft.
   Person ${Surveyors.id(town)} "${Surveyors.named(region, town).name}" at loft { Role "who draws the maps". Ancestry human. Peaceable. Pronouns he. }

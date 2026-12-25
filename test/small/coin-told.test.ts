@@ -6,8 +6,8 @@ import { Runner } from '../../src/cli/runner';
 // restocked rats warned the company off, and no line said why). The world's words that came with the purse changing
 // are a change, never held back for the arrival's room as its other tellings are (RuleWords.paying, SceneBudget).
 const charnel = `
-  Place ossuary "the ossuary" is room at 0, 0 underground.
-  Place charnel "the charnel passage" is room at 1, 0 underground.
+  Place ossuary "the ossuary" is room underground.
+  Place charnel "the charnel passage" is room underground.
   Passage arch "the low arch" is passage between ossuary and charnel.
   Company party "You" of 1 at ossuary.
   Person rats "the rats in the charnel passage" at charnel { Role "lean rats". Species rat. Numbers 3. Level 1. Temperament territorial. Lair charnel. }

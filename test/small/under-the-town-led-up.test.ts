@@ -10,13 +10,13 @@ import { Pursuit } from '../../src/session/pursuit';
 // above, the workings under them, the crypt's stair up to the churchyard locked, and the way back up by the adit.
 const town = `
   Place vale "the vale" is region.
-  Place mere "Mere" is settlement within vale at 0, 0.
-  Place green "the green" is room within mere at 0, 0 outdoors.
-  Place yard "the churchyard" is room within mere at 1, 0 outdoors.
-  Place shrine "the shrine" is room within mere at 2, 0 indoors.
-  Place adit "the adit" is room within mere at 0, 1 underground 1 down.
-  Place hall "the bone hall" is room within mere at 1, 1 underground 1 down.
-  Place crypt "the crypt" is room within mere at 1, 2 underground 1 down.
+  Place mere "Mere" is settlement within vale.
+  Place green "the green" is room within mere outdoors.
+  Place yard "the churchyard" is room within mere outdoors.
+  Place shrine "the shrine" is room within mere indoors.
+  Place adit "the adit" is room within mere underground 1 down.
+  Place hall "the bone hall" is room within mere underground 1 down.
+  Place crypt "the crypt" is room within mere underground 1 down.
   Passage lane "the lane" is path between green and yard.
   Passage porch "the porch" is door between yard and shrine.
   Passage mouth "the adit mouth" is stair between green and adit.

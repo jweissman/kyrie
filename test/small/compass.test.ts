@@ -11,13 +11,13 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // the road, known of, which is somewhere to set out for from outside.
 const keep = `
   Place keep "the keep" is site.
-  Place door "the keep's door" is room at 0, 0 outdoors.
-  Place gate "the gate-passage" is room within keep at 0, 1 indoors.
-  Place hall "the hall" is room within keep at 0, 2 indoors.
-  Place cellar "the cellar" is room within keep at 0, 3 underground 1 down.
-  Place road "the road" is room at 1, 0 outdoors.
+  Place door "the keep's door" is room outdoors.
+  Place gate "the gate-passage" is room within keep indoors.
+  Place hall "the hall" is room within keep indoors.
+  Place cellar "the cellar" is room within keep underground 1 down.
+  Place road "the road" is room outdoors.
   Place town "Hythe" is settlement.
-  Place lane "the lane at Hythe" is room within town at 2, 0 outdoors.
+  Place lane "the lane at Hythe" is room within town outdoors.
   Passage gateway "the gate" is path between door and gate.
   Passage arch "the inner arch" is path between gate and hall.
   Passage stair "the cellar stair" is path between hall and cellar.
@@ -71,8 +71,8 @@ describe('the compass inside', () => {
   it('keeps the way back in sight inside a building', async () => {
     const t = await start(`
       Place town "Hythe" is settlement.
-      Place lane "the lane" is room within town at 0, 0 outdoors.
-      Place taproom "the taproom" is room within town at 1, 0 indoors.
+      Place lane "the lane" is room within town outdoors.
+      Place taproom "the taproom" is room within town indoors.
       Passage inn_door "the inn door" is door between lane and taproom.
       Company party "You" of 1 at lane.
       Goal false.`);

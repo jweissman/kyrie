@@ -1,5 +1,5 @@
 Module pains "A debt of one pain, and six knelt for" {
-  Place steps "the Minster steps" is room at 0, 0 outdoors.
+  Place steps "the Minster steps" is room outdoors.
   Company party "You" of 1 at steps.
   Measure pains(group).
   Initially Set pains(party) to 1.

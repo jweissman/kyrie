@@ -39,8 +39,8 @@ export class LookbookRows {
   // A fight, in a world of its own: two of a company against three wolves, one of the company bitten and bleeding, one
   // hidden, and a wolf blinded by the first act.
   static readonly brawl = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place byre "the byre" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place byre "the byre" is room indoors.
   Passage door "the byre door" is doorway between yard and byre.
   Company party "You" of 2 at yard.
   Person wolves "the wolves" at yard { Role "wolves come down from the hill". Species wolf. Numbers 3. Level 1. Lair yard. }

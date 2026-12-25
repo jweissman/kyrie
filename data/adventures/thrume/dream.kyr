@@ -1,13 +1,13 @@
 Module thrume "Thrume" {
   Place dreamsky "the sky of Before" is region.
-  Place palace "the Palace of Before" is site within dreamsky at 0, 0.
+  Place palace "the Palace of Before" is site within dreamsky.
   Place courts_low "the lower courts" is level within palace.
   Place courts_high "the high courts" is level within palace.
-  Place cloud_landing "the cloud landing" is room within courts_low at 0, 0.
-  Place slaying_gallery "the Gallery of the Slaying" is room within courts_low at 1, 0.
-  Place grey_orchard "the Grey Orchard" is room within courts_low at 0, 1.
-  Place feast_hall "the Hall of the Feast" is room within courts_high at 0, 0.
-  Place eye_tower "the Eye-Tower" is room within courts_high at 1, 0.
+  Place cloud_landing "the cloud landing" is room within courts_low.
+  Place slaying_gallery "the Gallery of the Slaying" is room within courts_low.
+  Place grey_orchard "the Grey Orchard" is room within courts_low.
+  Place feast_hall "the Hall of the Feast" is room within courts_high.
+  Place eye_tower "the Eye-Tower" is room within courts_high.
   Passage gallery_cloud "the cloud walk" is passage between cloud_landing and slaying_gallery taking 10 minutes.
   Passage orchard_cloud "the orchard walk" is passage between cloud_landing and grey_orchard taking 10 minutes.
   Passage cloud_stair "the cloud-stair" is stair between cloud_landing and feast_hall taking 20 minutes

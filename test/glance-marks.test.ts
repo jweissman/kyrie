@@ -13,9 +13,9 @@ import { Pursuit } from '../src/session/pursuit';
 // foot, and goblins there.
 class Pipe {
   static start() {
-    const body = `Place start "the gallery" is room within field at 0, 0 outdoors.
-      Place top "the top of the pipe" is room within field at 1, 0 outdoors.
-      Place bottom "the bottom of the pipe" is room within field at 2, 0 outdoors.
+    const body = `Place start "the gallery" is room within field outdoors.
+      Place top "the top of the pipe" is room within field outdoors.
+      Place bottom "the bottom of the pipe" is room within field outdoors.
       Passage stair "the stair" is path between start and top.
       Passage pipe "the great pipe" is path between top and bottom one way.
       Company party "You" of 2 at start.

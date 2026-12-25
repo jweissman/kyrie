@@ -8,14 +8,14 @@ import { Tiny } from '../../support/tiny';
 // up where it comes up out of the ground into one, and out only where it leaves at the same depth. The reference
 // woods' stair as RegionWoods and the deep sites lay it: the stones a room of the woods, the stair's head a room under
 // the town four storeys down, and the barrow a site of its own beyond it.
-const kyr = ['Place nm "Newmeet" is settlement at 0, 0.',
-  'Place wood "the old woods above Newmeet" is site within nm at 0, 4.',
-  'Place ride "the old ride" is room within wood at 1, 1 outdoors.',
-  'Place stones "the fallen stones under the beeches" is room within wood at 1, 0 outdoors.',
-  'Place head "the stair under the fallen stones" is room within nm at 1, 7 underground 4 down.',
-  'Place dead "the barrow under the old woods" is site within nm at 2, 7.',
+const kyr = ['Place nm "Newmeet" is settlement.',
+  'Place wood "the old woods above Newmeet" is site within nm.',
+  'Place ride "the old ride" is room within wood outdoors.',
+  'Place stones "the fallen stones under the beeches" is room within wood outdoors.',
+  'Place head "the stair under the fallen stones" is room within nm underground 4 down.',
+  'Place dead "the barrow under the old woods" is site within nm.',
   'Place adit "the adit level" is level within dead.',
-  'Place mouth "the adit mouth" is room within adit at 0, 1 underground.',
+  'Place mouth "the adit mouth" is room within adit underground.',
   'Passage slope "the slope up to the stones" is path between ride and stones taking 30 minutes.',
   'Passage slot "the dark slot between the fallen stones" is stair between stones and head.',
   'Passage in "the way in" is tunnel between head and mouth taking 2 minutes.',

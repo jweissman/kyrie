@@ -1,8 +1,8 @@
 Module errand "Webb walks to Keld" {
   Place dale "the dale" is wilderness.
-  Place yard "Webb's yard" is room within dale at 0, 0 outdoors.
-  Place lane "the lane to Keld" is room within dale at 1, 0 outdoors.
-  Place keld "Keld" is room within dale at 2, 0 outdoors.
+  Place yard "Webb's yard" is room within dale outdoors.
+  Place lane "the lane to Keld" is room within dale outdoors.
+  Place keld "Keld" is room within dale outdoors.
   Passage yard_lane "the yard gate" is path between yard and lane taking 30 minutes.
   Passage lane_keld "the lane" is path between lane and keld taking 30 minutes.
   Company party "You" of 1 at yard.

@@ -1,6 +1,6 @@
 Module occasion "The Landing on the ice" {
   Place fair "the frost fair" is settlement.
-  Place quay "the Reeve's quay" is room within fair at 0, 0 outdoors.
+  Place quay "the Reeve's quay" is room within fair outdoors.
   Company party "You" of 1 at quay.
   Relation decided(matter).
   // Two matters taken up in order: the first until it is decided or its half-hour is up, the second for its half-hour.

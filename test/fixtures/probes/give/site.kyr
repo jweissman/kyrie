@@ -1,8 +1,8 @@
 Module give "A coat held out, a weight-stone paid, and a fire to sit by" {
   Place town "the town" is settlement.
   Place house "Nan's house" is building within town.
-  Place kitchen "Nan's kitchen" is room within house at 0, 0.
-  Place lane "the lane" is room within town at 1, 0 outdoors.
+  Place kitchen "Nan's kitchen" is room within house.
+  Place lane "the lane" is room within town outdoors.
   Passage door "Nan's door" between kitchen and lane.
   Company party "You" of 1 at kitchen.
   Person nan "Nan" at kitchen { Role "a net-mender". Ancestry human. Peaceable. }

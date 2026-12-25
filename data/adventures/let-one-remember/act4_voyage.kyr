@@ -62,7 +62,7 @@ Module corrow "The Road the Star Came Down" {
   Observe no_needle near party when not carries(party, needle) and underWay(hightown) and leg(hightown) == 2 "In the cloud sea every way looks the same. Without the horn there is nothing to tell north-north-east from any other way.".
   // ── The Gate of Being ────────────────────────────────────────────────────────────────────────────────────────────
   // The Virina divided the planes so that each power might have its own room. One of them keeps this door.
-  Place gate_edge "the Gate of Being" is room within summit at 3, 2 outdoors.
+  Place gate_edge "the Gate of Being" is room within summit outdoors.
   Passage gangway "the gangway over the rim" is passage between rim_walk and gate_edge
     opening when leg(hightown) == 4 "Over the rim there is only sky.".
   Discovery one_rule "What the Coyle keepers said, and the old prayer sang: one walks the road, always one. Never two: every other who knows where the jewel is draws the star faster. Never none: a jewel no mind knows slips into the plane it binds, and the plane comes undone.".

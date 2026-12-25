@@ -9,9 +9,9 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // from the chapel nothing led back to Mik for the rest of the walk (the laboratory's lost turns, Gate 1).
 const town = `
   Place town "Lowmouth" is settlement.
-  Place green "the landing" is room within town at 1, 0 outdoors.
-  Place shop "Mik's salt-house" is room within town at 0, 0 indoors.
-  Place chapel "the chapel" is room within town at 2, 0 indoors.
+  Place green "the landing" is room within town outdoors.
+  Place shop "Mik's salt-house" is room within town indoors.
+  Place chapel "the chapel" is room within town indoors.
   Passage shop_door "the shop door" is door between green and shop.
   Passage chapel_door "the chapel door" is door between green and chapel.
   Company party "You" of 1 at green.
@@ -38,8 +38,8 @@ describe('a place gone through doing nothing', () => {
   // Fled back up from the rats' run, the way down to them is still the aim's while they stand (the laboratory).
   it('leads back down to whoever the aim names, still standing where the company has been', async () => {
     const t = await start(`
-      Place cellar "the cellar" is room at 0, 0 indoors.
-      Place runs "the rat-runs" is room at 1, 0 indoors.
+      Place cellar "the cellar" is room indoors.
+      Place runs "the rat-runs" is room indoors.
       Passage hole "a hole in the wall" is crawl between cellar and runs.
       Company party "You" of 1 at cellar.
       Person rats "the rats" at runs { Role "rats". Species rat. Numbers 2. Level 1. Temperament territorial. Lair runs. }

@@ -12,10 +12,10 @@ const says = (t: Tiny) => JSON.stringify(t.leaf);
 const isles = (law: string) => `
   Entity open_sky: law "the open sky" ${law}.
   Place air "the upper air" is region.
-  Place isles "the isles" is wilderness within air at 0, 0.
-  Place upper "Mero" is room within isles at 0, 0 outdoors.
-  Place beside "Little Mero" is room within isles at 1, 0 outdoors.
-  Place lower "Nacre" is room within isles at 0, 1 outdoors 1 down.
+  Place isles "the isles" is wilderness within air.
+  Place upper "Mero" is room within isles outdoors.
+  Place beside "Little Mero" is room within isles outdoors.
+  Place lower "Nacre" is room within isles outdoors 1 down.
   Initially Assert law(isles, open_sky).
   Passage fall "the waterfall" is drift between upper and lower.
   Passage bridge "the rope bridge" is bridge between upper and beside.
@@ -50,8 +50,8 @@ describe('A kind of place (OR-10605)', () => {
     const t = await start([`Module t "T" {
       Entity showground: law "a showground" opening when pitched(?place) "The show has gone on.".
       Relation pitched(place). Relation admitted(group).
-      Place green "the green" is room at 0, 0 outdoors.
-      Place ring "the ring" is room at 1, 0 outdoors. Place yard "the yard" is room at 1, 1 outdoors.
+      Place green "the green" is room outdoors.
+      Place ring "the ring" is room outdoors. Place yard "the yard" is room outdoors.
       Initially Assert law(ring, showground). Initially Assert law(yard, showground). Initially Assert pitched(yard).
       Company party "You" of 1 at green.
       Thing bill "the bill" at green { State whole "A bill is pasted up.". State torn "The bill is torn.".
@@ -73,8 +73,8 @@ describe('A kind of place (OR-10605)', () => {
     const t = await start(`
       Entity drowned: law "under the water" needing breath going to drowned.
       Entity breath: capability "Breath under water".
-      Place stair "the stair" is room at 0, 0 outdoors. Place street "the drowned street" is room at 1, 0.
-      Place church "the drowned church" is room at 2, 0.
+      Place stair "the stair" is room outdoors. Place street "the drowned street" is room.
+      Place church "the drowned church" is room.
       Initially Assert law(street, drowned). Initially Assert law(church, drowned).
       Passage steps "the steps" is path between stair and street.
       Passage door "the church door" is path between street and church.

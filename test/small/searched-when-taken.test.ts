@@ -6,7 +6,7 @@ import { Tiny } from '../support/tiny';
 // thrown back in the pit, it kept its bow, its armour, the iron bar and the silver, though it had been told once "They
 // took your gear").
 const world = `
-  Place hall "the hall" is room at 0, 0 indoors.
+  Place hall "the hall" is room indoors.
   Company party "You" of 2 at hall.
   Person captor "Captain Reeve" at hall { Role "a captain". Ancestry human. Calling warrior. Level 4. Peaceable. }
   Item sack "the sack of silver" is toll_silver nowhere. Initially Assert handed(sack, party).

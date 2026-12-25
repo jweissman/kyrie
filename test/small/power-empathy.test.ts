@@ -7,7 +7,7 @@ import type { CreatureStore } from '../../src/creature-store';
 // then known, and what they would tell of it opens (a Topic on knows). It is the telepath's, not the seer's; it wants
 // a point to pay with; and it is no move in a fight (Ability.world: test/small/power-mind-thrust).
 const taproom = [
-  'Place p "the taproom" is room at 0, 0.',
+  'Place p "the taproom" is room.',
   'Person tilda "Tilda" at p { Role "a dealer in skins". Peaceable. }',
   'Entity uneasy: fact "Tilda is uneasy about the ring under the bench.".',
   'Initially Assert feels(tilda, uneasy).',

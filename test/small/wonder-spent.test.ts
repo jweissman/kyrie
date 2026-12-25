@@ -5,8 +5,8 @@ import { Tiny } from '../support/tiny';
 // (OR-2431, DR-369), by what its act does: a try made before that writes nothing of its own and teaches nothing not
 // known.
 const start = (thing: string) => Tiny.start(`
-  Place fallen "the fallen stones" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place fallen "the fallen stones" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage gate "the gate" is path between fallen and lane.
   Company party "You" of 1 at fallen.
   ${thing}

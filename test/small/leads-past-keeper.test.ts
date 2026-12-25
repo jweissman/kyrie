@@ -7,11 +7,11 @@ import { Tiny } from '../support/tiny';
 // fallen stones and up again, round. LeadsOn had asked only of the unseen place itself; it asks of every place on the
 // way. Gatesend: every way about the sea-bank been along, the gate-well's conger met, the sea-gate's chamber beyond.
 const gate = (keeper: string) => `
-  Place hamlet "Gatesend" is settlement at 0, 0.
-  Place bank "the sea-bank" is room within hamlet at 0, 0 outdoors.
-  Place gatehouse "the gatehouse" is room within hamlet at 0, 1 indoors.
-  Place well "the gate-well" is room within hamlet at 0, 2.
-  Place chamber "the sea-gate's chamber" is room at 0, 3.
+  Place hamlet "Gatesend" is settlement.
+  Place bank "the sea-bank" is room within hamlet outdoors.
+  Place gatehouse "the gatehouse" is room within hamlet indoors.
+  Place well "the gate-well" is room within hamlet.
+  Place chamber "the sea-gate's chamber" is room.
   Passage gatedoor "the gatehouse door" is door between bank and gatehouse.
   Passage rungs "the iron rungs" is stair between gatehouse and well.
   Passage sluice "the sluice" is path between well and chamber.

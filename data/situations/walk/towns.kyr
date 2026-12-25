@@ -3,8 +3,8 @@ Module walk "The Walk of the Milestones" {
   // ---- The first town: the camp, the Station, the green's chalk and notice, and the band that comes on its day.
   // Each is told only once the Walk has changed it: as it always was, a line said nothing on the first green, and the
   // post's stray cow had stood under a notice nailed to the same post (M20's integration of this branch).
-  Place camp_a "The Walkers' camp" is room within town_a at 3, 1.
-  Place station_a "The Station" is room within town_a at 4, 1.
+  Place camp_a "The Walkers' camp" is room within town_a.
+  Place station_a "The Station" is room within town_a.
   Passage gate_a "the camp gate" is door between edge_a and camp_a.
   Passage arch_a "the Station arch" is door between camp_a and station_a.
   Thing gate_bar_a "the camp gate's bar" on gate_a {
@@ -32,8 +32,8 @@ Module walk "The Walk of the Milestones" {
   Observe stone_view at ?p as feature when walkStation(?p) "The Station is a roofed rest beside an old milestone: three posts and a slate roof, a stone bench, and the milestone itself, a squat grey column with the Office's wheel cut in the top and a number cut below it that was recut, in a newer hand, over an older number. Ash from a hundred small fires lies in the bench's corners.".
 
   // ---- The second town: the camp, the Station, the green's chalk and notice, and the band that comes on its day.
-  Place camp_b "The Walkers' camp" is room within town_b at 3, 1.
-  Place station_b "The Station" is room within town_b at 4, 1.
+  Place camp_b "The Walkers' camp" is room within town_b.
+  Place station_b "The Station" is room within town_b.
   Passage gate_b "the camp gate" is door between edge_b and camp_b.
   Passage arch_b "the Station arch" is door between camp_b and station_b.
   Thing gate_bar_b "the camp gate's bar" on gate_b {
@@ -56,8 +56,8 @@ Module walk "The Walk of the Milestones" {
   Initially Assert state(shrine_door_b, open).
 
   // ---- The third town: the camp, the Station, the green's chalk and notice, and the band that comes on its day.
-  Place camp_c "The Walkers' camp" is room within town_c at 3, 1.
-  Place station_c "The Station" is room within town_c at 4, 1.
+  Place camp_c "The Walkers' camp" is room within town_c.
+  Place station_c "The Station" is room within town_c.
   Passage gate_c "the camp gate" is door between edge_c and camp_c.
   Passage arch_c "the Station arch" is door between camp_c and station_c.
   Thing gate_bar_c "the camp gate's bar" on gate_c {
@@ -80,8 +80,8 @@ Module walk "The Walk of the Milestones" {
   Initially Assert state(shrine_door_c, open).
 
   // ---- The fourth town: the camp, the Station, the green's chalk and notice, and the band that comes on its day.
-  Place camp_d "The Walkers' camp" is room within town_d at 3, 1.
-  Place station_d "The Station" is room within town_d at 4, 1.
+  Place camp_d "The Walkers' camp" is room within town_d.
+  Place station_d "The Station" is room within town_d.
   Passage gate_d "the camp gate" is door between edge_d and camp_d.
   Passage arch_d "the Station arch" is door between camp_d and station_d.
   Thing gate_bar_d "the camp gate's bar" on gate_d {

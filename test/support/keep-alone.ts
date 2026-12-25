@@ -9,14 +9,14 @@ import type { Journey } from '../../src/session/journey';
 // gate on its ground, a walk across the country) stays with Keep (support/keep.ts). The host's green is the first
 // town's, where the levy is cried (`gossip`); its taproom, shrine and Farham's green are the imports of those names.
 const host = `
-  Place land "the downs" is wilderness at 0, 0.
-  Place outside "below the keep" is room within land at 0, 0 outdoors.
+  Place land "the downs" is wilderness.
+  Place outside "below the keep" is room within land outdoors.
   Place town "Hythe" is settlement.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place taproom "the taproom" is room within town at 1, 0.
-  Place shrine "the shrine" is room within town at 0, 1.
+  Place green "the green" is room within town outdoors.
+  Place taproom "the taproom" is room within town.
+  Place shrine "the shrine" is room within town.
   Place far "Farham" is settlement.
-  Place far_green "the green at Farham" is room within far at 0, 0 outdoors.
+  Place far_green "the green at Farham" is room within far outdoors.
   Person keeper "Mag" at taproom { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns she. }
   Person priest "Father Odo" at shrine { Role "the priest". Ancestry human. Peaceable. Pronouns he. }
   Person trader "Wat" at green { Role "a merchant". Ancestry human. Peaceable. Pronouns he. }

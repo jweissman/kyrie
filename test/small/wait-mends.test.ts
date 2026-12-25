@@ -9,7 +9,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // Waiting mends no one, and the waits say so where they are offered (FH-14: waiting healed nothing, and nothing said
 // it would not); rest is what mends (care.kyr's own Description says what).
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.`;
 describe('a wait', () => {
   it('says it mends no wound, and mends none', async () => {

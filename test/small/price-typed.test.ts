@@ -11,7 +11,7 @@ import { join } from 'node:path';
 // out of its words: ChoiceList had parsed " — N coin" off the label, ChoicePrice "N coin" off the note. What is too
 // dear for the purse is the trade's own field (priced.dear: TradeQuestion), as before.
 const inn = (fee: number) => `
-  Place taproom "the taproom" is room at 0, 0.
+  Place taproom "the taproom" is room.
   Company party "You" of 1 at taproom.
   Person cyril "Cyril" at taproom { Role "a scholar for hire". Ancestry human. Calling cleric. Peaceable. Pronouns she. }
   Initially Assert willing(cyril, party). Initially Set hire(cyril) to ${fee}.`;

@@ -9,9 +9,9 @@ import { AimMet } from '../../src/presentation/aim-met';
 // the aim was gone with nothing said: another aim had arisen in the same press, so that neither was followed, and there
 // was no gold for ten presses (impatient-presser-v3-4, P113).
 const shaft = `
-  Place lane "the lane" is room at 0, 1 outdoors.
-  Place top "the head of the shaft" is room at 0, 0 outdoors.
-  Place foot "the workings" is room at 1, 0 underground.
+  Place lane "the lane" is room outdoors.
+  Place top "the head of the shaft" is room outdoors.
+  Place foot "the workings" is room underground.
   Passage path "the path" is path between lane and top.
   Passage rungs "the rungs" is path between top and foot.
   Entity story: fact "What she went down for".
@@ -58,7 +58,7 @@ describe('an aim met', () => {
   // taught her of, back down the barrow, and died there (OR-8125). Out of the town the aim it opened is followed still.
   it('is followed on into no other in the town, where its word to an adventure is held', async () => {
     const led = (within: string) => `Module region "the country" {
-      Place streamhold "Streamhold" is settlement at 2, 0.
+      Place streamhold "Streamhold" is settlement.
       ${shaft.replace('the shaft" is room', `the shaft" is room${within}`)}
       Objective gate_lull_lead_asking when true toward lane "Ask on {lane} about the Lull.".
     }`;

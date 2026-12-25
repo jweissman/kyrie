@@ -8,14 +8,14 @@ import { Glanced } from '../support/glanced';
 // out without him, was led back down to him, and there the page led nowhere.
 // Out of the cave is one walk, over rooms the company came in by (OR-11318), and then home by the road.
 const pens = `
-  Place town "Grassland" is settlement at 0, 0.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place wild "the fells" is wilderness at 1, 0.
-  Place hill "the hill" is room within wild at 0, 0 outdoors.
+  Place town "Grassland" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place wild "the fells" is wilderness.
+  Place hill "the hill" is room within wild outdoors.
   Place cave "the cave" is site within wild.
-  Place mouth "the cave mouth" is room within cave at 0, 0 indoors.
-  Place pit "the captives' pit" is room within cave at 1, 0 indoors.
-  Place ledge "the high ledge" is room within cave at 0, 1 indoors.
+  Place mouth "the cave mouth" is room within cave indoors.
+  Place pit "the captives' pit" is room within cave indoors.
+  Place ledge "the high ledge" is room within cave indoors.
   Passage road "the town road" is road between green and hill.
   Passage hole "the hole" is path between hill and mouth.
   Passage rope "the rope" is path between mouth and pit.

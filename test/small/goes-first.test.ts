@@ -7,8 +7,8 @@ import type { CreatureStore } from '../../src/creature-store';
 // one row where what it would do is said alike whoever goes first, the most whole of the company named on it; where it
 // would do one of them worse than another (it could kill one, and only hurt the other), each is asked.
 const arch = (deal: number) => `
-  Place fore "the forecourt" is room at 0, 0.
-  Place long "the long passage" is room at 1, 0.
+  Place fore "the forecourt" is room.
+  Place long "the long passage" is room.
   Hazard dart "a poisoned dart" means "Deal (${deal}) physical damage to ally.".
   Passage arch "the low arch" between fore and long.
   Thing rune "the glowing rune" on arch {

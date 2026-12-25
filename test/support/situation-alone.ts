@@ -13,7 +13,7 @@ export class SituationAlone {
   private static town(role: string): string { return /^(first|far)_/.exec(role)?.[1] ?? 'town'; }
   private static room(role: string): string { return role === 'gossip' ? 'green' : role; }
   static host(roles: string[], size: number): string {
-    const lines = ['Place land "the downs" is wilderness at 0, 0.', 'Place outside "below it" is room within land at 0, 0 outdoors.'];
+    const lines = ['Place land "the downs" is wilderness.', 'Place outside "below it" is room within land outdoors.'];
     const rooms = new Set(['green', ...roles.filter(r => /(green|gossip|taproom|shrine)$/.test(r)).map(r => this.room(r))]);
     for (const r of roles) {
       if (/keeper$/.test(r)) { rooms.add(r.replace(/keeper$/, 'taproom')); }

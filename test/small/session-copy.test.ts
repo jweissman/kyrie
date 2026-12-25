@@ -7,8 +7,8 @@ import { Tiny } from '../support/tiny';
 // then draws) is its own: what is done in the copy is not done in the game it was copied from, and the game goes on
 // as if no copy had been made, to the same world as one never copied.
 const kyr = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place barn "the barn" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place barn "the barn" is room.
   Passage door "the barn door" is door between yard and barn.
   Person ada "Ada" at yard { Role "a carter". Ancestry human. Peaceable. Pronouns she. }
   Topic ada_road with ada "Ask Ada about the road" when true once { Says "'Muddy,' says Ada.".

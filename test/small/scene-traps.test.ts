@@ -62,7 +62,7 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
   // Seeing is knowing (Perceptions.witness), but a life's first page is shown before any act has perceived it: what
   // it shows teaches at the first act, which had told the line again with what came of it (TaughtSigns).
   it('tells a line that teaches once, though the page it was shown on taught nothing until the first act', async () => {
-    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0. Company party "You" of 1 at yard.
+    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
       Entity poisoned: fact "The well in the yard is poisoned.". Entity warned: fact "The reeve has been warned.".
       Relation rang(group).
       Observe notice at yard when true "A notice is nailed to the well-post: the water is bad." teaches poisoned.

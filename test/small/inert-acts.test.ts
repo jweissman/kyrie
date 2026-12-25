@@ -10,7 +10,7 @@ import { AuthorLint } from '../../src/cli/author-lint';
 // to a baseline that can only fall: a few set-pieces are the author's (the seals sung to on the skerry), and the
 // plotting stays tight. A yard with a dog in it shows each kind; kyrie lint gives an act of them as advice. Every
 // authored adventure read whole against the baseline is test/inert-acts-corpus-1 to 4 (a part each, for CI's shards).
-const yard = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+const yard = `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
   Entity dog: entity "the dog". Entity cat: entity "the cat".
   Relation stroked(entity). Relation sung(entity). Relation fed(entity). Measure regard(entity).
   Action pat(actor: group) "Pat the dog" { Requires at(actor, yard). Result "He leans on you.". }
@@ -33,7 +33,7 @@ describe('acts that change nothing that matters', () => {
     expect(l.findings[1]!.message).toMatch(/Action t__stroke writes only what nothing asks after \(t__stroked\)/);
   });
   it('records a speaker as acquainted on every topic, even when its check fails', async () => {
-    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+    const t = await Tiny.start(`Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
       Person bran "Bran" at yard { Role "a hearer". Peaceable. }
       Topic ask with bran "Ask Bran the way" when true { Resolve check(actor, woodcraft, dc_hard).
         Says "North.". Otherwise "He does not know.". } Goal false.`, { horizon: [], seed: 'topic-memory' });

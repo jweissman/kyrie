@@ -50,8 +50,8 @@ describe('small pleasures dealt about a country', () => {
     expect(first.filter(l => !l.includes('day(clock) >= 2'))).toEqual([]);
   });
   it('are begun on a road by a company that stops there, and by none that goes by', async () => {
-    const t = await Tiny.start(['Place inn "the inn" is room at 2, 0 indoors.', 'Place r_way "the road" is room at 1, 0 outdoors.',
-      'Place mill "the mill" is room at 0, 0 outdoors.', 'Passage out "the road" is path between inn and r_way taking 1 hours.',
+    const t = await Tiny.start(['Place inn "the inn" is room indoors.', 'Place r_way "the road" is room outdoors.',
+      'Place mill "the mill" is room outdoors.', 'Passage out "the road" is path between inn and r_way taking 1 hours.',
       'Passage on "the road" is path between r_way and mill taking 1 hours.', 'Company party "You" of 1 at inn.',
       ...RegionPastimes.written({ at: 'r_way', brick: 'nine-ducklings', ground: 'lane', hour: 'day' })].join('\n'),
     { horizon: ['bonds', 'belongings', 'inhabitants', 'care', 'probing', 'needs'], seed: 'road' });

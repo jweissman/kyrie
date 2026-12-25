@@ -14,7 +14,7 @@ import type { Frame } from '../../src/creation/protocol';
 // asks, so the question says it armed and a press again does it, for every client (the engine host's handling here).
 const square = `
   Place town "the old town" is settlement.
-  Place square "the square" is room within town at 0, 0 outdoors.
+  Place square "the square" is room within town outdoors.
   Company party "You" of 1 at square.
   Thing statue "the founder's statue" at square {
     State whole "The founder's statue stands in the square, worn smooth by hands.".

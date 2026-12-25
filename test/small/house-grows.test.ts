@@ -15,9 +15,9 @@ import { Tiny } from '../support/tiny';
 class Finnans {
   static readonly drawn = HouseKit.draw('house', { made: 'hall', room: 'hearth_room' }, [{ made: 'loft', room: 'loft_room' }]);
   static readonly kyr = `
-  Place town "Oakhythe" is settlement at 0, 0.
-  Place hall "Finnan's house" is room within town at 1, 0 indoors.
-  Place loft "the loft" is room within town at 0, 0 indoors.
+  Place town "Oakhythe" is settlement.
+  Place hall "Finnan's house" is room within town indoors.
+  Place loft "the loft" is room within town indoors.
   Passage ladder "the ladder" is steps between ${this.drawn.hosts.loft} and loft.
   Entity house: homestead "Finnan's house".
   Person finnan "Finnan" at hall { Role "herb-wife". Ancestry human. Peaceable. }

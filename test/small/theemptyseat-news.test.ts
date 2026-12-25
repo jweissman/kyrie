@@ -12,8 +12,8 @@ import templates from '../../data/goings-on/theemptyseat/templates.json';
 
 const directory = 'single/seat-news-proof';
 const body = `Module village "A village hearing the city" {
-  Place green "the village green" is room at 0, 0 outdoors.
-  Place court "the city courtyard" is room at 1, 0 outdoors.
+  Place green "the village green" is room outdoors.
+  Place court "the city courtyard" is room outdoors.
   Passage road "the road" is path between green and court.
   Company party "You" of 1 at green.
   Person keeper "Nell" at green { Role "the innkeeper". Peaceable. }

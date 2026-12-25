@@ -1,6 +1,6 @@
 Module grave "A statue that can be broken, once" {
   Place old_town "the old town" is settlement.
-  Place square "the square" is room within old_town at 0, 0 outdoors.
+  Place square "the square" is room within old_town outdoors.
   Company party "You" of 1 at square.
   Thing statue "the founder's statue" at square {
     State whole "The founder's statue stands in the square, worn smooth by hands.".

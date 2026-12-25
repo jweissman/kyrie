@@ -7,8 +7,8 @@ import { Undertakings } from '../../src/presentation/undertakings';
 // being a decision said in its note; taken up, it is followed, and no row the glance leads with or offers begins with
 // a label of a kind ("Follow:", "Talk:", "Go:").
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage gate "the gate" is path between yard and lane.
   Company party "You" of 1 at yard.
   Person wat "Wat" at yard { Role "a carter". Ancestry human. Peaceable. Pronouns he. }

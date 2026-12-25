@@ -9,7 +9,7 @@ import { Fighting } from '../../src/rules/fighting';
 // point, the seer (or a companion) sees each blow a moment before it falls for an hour (forewarned, kept beyond a
 // fight): one harder to hit, a point better at every save, as the fight reads them; gone when the hour is. Cast as any
 // ward is, by care's field_spell, on the kernel and care alone.
-const room = 'Place p "the barrow\'s stair" is room at 0, 0.\nCompany party "You" of 1 at p.\nGoal false.';
+const room = 'Place p "the barrow\'s stair" is room.\nCompany party "You" of 1 at p.\nGoal false.';
 const as = (way: string) => [{ name: 'Aud', raceId: 'human', classId: 'mystic', traits: [way] }];
 const foresee = 'field_spell(t__member_party_1,defensive_precognition,t__member_party_1)';
 const commands = (t: Tiny) => t.journey.choices().map(c => c.command);

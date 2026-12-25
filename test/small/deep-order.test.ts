@@ -23,8 +23,8 @@ const kinds = Object.values(purpose.valuables ?? {}).flat().map(v => `  Kind ${v
 const world = `
 ${kinds}
   Place b "the barrow" is site. Place halls "the halls" is level within b.
-  Place crypt "the crypt" is room within halls at 0, 1 underground.
-  Place hall "the long hall" is room within halls at 1, 1 underground.
+  Place crypt "the crypt" is room within halls underground.
+  Place hall "the long hall" is room within halls underground.
   Passage arch "the arch" is passage between crypt and hall.
   Company party "You" of 1 at crypt.
 ${lines}

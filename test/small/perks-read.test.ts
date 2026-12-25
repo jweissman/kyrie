@@ -26,14 +26,14 @@ const tolerated = (t: Tiny) => t.world.test({ kind: 'call', name: 'tolerates', a
 const told = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
 
 const pass = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard. Initially Set quantity(party, gold) to 60.
   Person sons "the footpads" at yard { Role "footpad". Ancestry human. Calling warrior. Level 1. Numbers 3. Temperament territorial. }
   Goal false.`;
 const words = ['talk_round', 'face_down', 'pass_off', 'pay_way', 'dare'];
 const at = (t: Tiny) => acts(t).filter(a => words.includes(a)).sort();
 const inn = `
-  Place inn "the inn" is room at 0, 0 indoors.
+  Place inn "the inn" is room indoors.
   Company party "You" of 1 at inn. Initially Set quantity(party, gold) to 5.
   Person keeper "Branwen" at inn { Profession innkeeper. Peaceable. Offers lodging "a bed in the loft" for 4 coin. Sells lamp_oil for 3 coin from 6. }
   Goal false.`;
@@ -126,7 +126,7 @@ describe('the perks the rules read', () => {
     expect(acts(t)).toContain('recruit');
   });
   it('Iron Gut: a night without sleep does not tell on them, and does on whoever is with them', async () => {
-    const road = `Place moor "the moor" is wilderness at 0, 0. Company party "You" of 2 at moor.
+    const road = `Place moor "the moor" is wilderness. Company party "You" of 2 at moor.
       Initially Assert sleeps(party). Goal false.`;
     const awake = async (beside: number, watches: number, hungry = false) => {
       const t = await held(beside ? road : road.replace('of 2', 'of 1'), ['iron_gut'], ['needs'], { beside });

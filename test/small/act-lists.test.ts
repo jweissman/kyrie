@@ -7,10 +7,10 @@ import { Tiny } from '../support/tiny';
 // visited, for a page of few rows and for one of many, in the same world.
 const things = 14;
 const kyr = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place green "the green" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Place town "Hythe" is settlement.
-  Place yard "the yard" is room within town at 2, 0 outdoors.
+  Place yard "the yard" is room within town outdoors.
   Entity market: quarter "the market".
   Initially Assert inQuarter(yard, market). Initially Assert heartOf(market, yard).
   Passage lane_way "the lane end" is path between green and lane.
@@ -18,7 +18,7 @@ const kyr = `
   ${[...Array(things).keys()].map(i => `Thing chest${i} "chest ${i}" at yard {
     State shut "Chest ${i} stands shut.". State open "Chest ${i} stands open.".
     Change open${i} "Force the lid of chest ${i}" from shut to open needing brawn. }
-    Place house${i} "house ${i}" is room within town at 3, ${i} indoors.
+    Place house${i} "house ${i}" is room within town indoors.
     Passage door${i} "the door of house ${i}" is door between yard and house${i}.`).join('\n')}
   Company party "You" of 1 at green.
   Goal false.`;

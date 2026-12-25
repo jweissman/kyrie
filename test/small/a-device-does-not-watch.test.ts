@@ -4,8 +4,8 @@ import { Tiny } from '../support/tiny';
 // A device's warning in words a device has (OR-1863): a1's crossing had told of a blasting charge "is watching you. In
 // 10 minutes it will be on you", a beast's words. A device goes off; a beast watches.
 const crossing = (who: string) => `
-  Place yard "the crossing" is room at 0, 0.
-  Place lane "the lane" is room at 1, 0.
+  Place yard "the crossing" is room.
+  Place lane "the lane" is room.
   Passage arch "the arch" is path between lane and yard.
   Company party "You" of 1 at lane.
   ${who}

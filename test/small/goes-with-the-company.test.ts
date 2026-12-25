@@ -12,9 +12,9 @@ import type { Command } from '../../src/model';
 // presser of 28 December, impatient-presser-v3-4, P88: Gilbert Thorne, his leg broken, led out of the old workings,
 // was left at the foot of the stair with the wood golem the company fled, and no page spoke of him again).
 const stair = `
-  Place hall "the hall" is room at 0, 0 outdoors.
-  Place stair "the foot of the stair" is room at 1, 0 outdoors.
-  Place cave "the drowned cave" is room at 2, 0 outdoors.
+  Place hall "the hall" is room outdoors.
+  Place stair "the foot of the stair" is room outdoors.
+  Place cave "the drowned cave" is room outdoors.
   Passage steps "the stair" is path between hall and stair.
   Company party "You" of 1 at hall.
   Person gil "Gilbert Thorne" at hall { Role "a delver". Ancestry human. Peaceable. Pronouns he. }
@@ -27,10 +27,10 @@ const stair = `
     Retract at(gil, hall). Assert at(gil, stair). Retract swept(hall). }
   Goal false.`;
 const shaft = `
-  Place gallery "the gallery" is room at 0, 0 underground.
-  Place bottom "the shaft bottom" is room at 1, 0 underground.
-  Place green "the green" is room at 2, 0 outdoors.
-  Place lane "the lane" is room at 3, 0 outdoors.
+  Place gallery "the gallery" is room underground.
+  Place bottom "the shaft bottom" is room underground.
+  Place green "the green" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage drift "the drift" is path between gallery and bottom.
   Passage rungs "the rungs" is path between bottom and green.
   Passage gate "the gate" is path between green and lane.

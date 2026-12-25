@@ -22,7 +22,7 @@ const hand = (at: boolean, away: string[], words: string[] = []) => FightHand.of
 const rows = (h: ReturnType<typeof hand>, level: string) => h.levels[level]?.[0]?.rows.map(r => r.id);
 const fight = async (): Promise<Frame> => {
   const t = await Tiny.start(`
-      Place cellar "the cellar" is room at 0, 0 indoors.
+      Place cellar "the cellar" is room indoors.
       Person band "the rats" at cellar { Role "rats". Species rat. Numbers 2. Level 1. Lair cellar. }
       Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'mage' }] });
   const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });

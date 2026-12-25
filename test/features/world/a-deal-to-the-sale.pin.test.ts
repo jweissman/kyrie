@@ -15,7 +15,7 @@ import type { Frame } from '../../../src/creation/protocol';
 // is marked, a trader with both sides to them asks which first (DR-268, OR-9745).
 const store = (carried: string, more = '') => `
   Place vale "the vale" is settlement.
-  Place shop "the store" is room within vale at 0, 0 indoors.
+  Place shop "the store" is room within vale indoors.
   Company party "You" of 1 at shop.
   Initially Set quantity(party, gold) to 10.
   Person levan "Levan" at shop { Role "a storekeeper". Ancestry human. Peaceable. Pronouns she. Sells torch for 1 coin from 6. }

@@ -7,7 +7,7 @@ import { CampaignLint } from '../../src/cli/campaign-lint';
 // repertoire or a knowledge, and an "I will" given to what the company asks of someone must make a promise or an
 // intention the world keeps. A yard with a teacher and a ferryman shows each, kept and not; kyrie lint gives the ones
 // not kept as advice.
-const yard = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+const yard = `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
   Person sal "Sal" at yard { Role "a teacher". Ancestry human. Peaceable. Pronouns she. }
   Person ferry "Ferry" at yard { Role "a ferryman". Ancestry human. Peaceable. Pronouns he. }
   Entity knot_known: fact "A bowline is tied with the rabbit and the tree.".

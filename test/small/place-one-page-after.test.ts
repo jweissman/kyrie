@@ -14,14 +14,14 @@ import type { Frame } from '../../src/creation/protocol';
 // of the square's; the four are the engine's offer as before.
 const town = `
   Place town "Ash" is settlement.
-  Place square "the square" is room within town at 0, 0 outdoors.
-  Place lane "the lane" is room within town at 1, 0 outdoors.
-  Place yard "the back yard" is room within town at 2, 0 outdoors.
-  Place shrine "the shrine" is room within town at 0, 1 indoors.
-  Place smithy "the smithy" is room within town at 0, 2 indoors.
-  Place byre "the byre" is room within town at 1, 1 indoors.
-  Place loft "the loft" is room within town at 1, 2 indoors.
-  Place quay "the quay" is room within town at 2, 1 outdoors.
+  Place square "the square" is room within town outdoors.
+  Place lane "the lane" is room within town outdoors.
+  Place yard "the back yard" is room within town outdoors.
+  Place shrine "the shrine" is room within town indoors.
+  Place smithy "the smithy" is room within town indoors.
+  Place byre "the byre" is room within town indoors.
+  Place loft "the loft" is room within town indoors.
+  Place quay "the quay" is room within town outdoors.
   Passage lane_way "the lane" is path between square and lane.
   Passage yard_gate "the yard gate" is path between lane and yard.
   Passage shrine_door "the shrine door" is door between square and shrine.

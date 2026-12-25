@@ -16,19 +16,19 @@ import { Tiny } from '../support/tiny';
 // Holm: the green; the old woods within it, their edge, the fallen stones and a root cellar; under the stones a stair,
 // and below the stair a working, a short seam from the cellar down to the stair.
 const holm = (deep: boolean) => `
-  Place town "Holm" is settlement at 0, 0.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place woods "the old woods" is site within town at 0, 1.
-  Place edge "the edge of the woods" is room within woods at 0, 1 outdoors.
-  Place stones "the fallen stones" is room within woods at 0, 2 outdoors.
-  Place cellar "the root cellar" is room within woods at 1, 2 indoors.
-  Place stair "the stair under the stones" is room within town at 0, 3 underground 1 down.
+  Place town "Holm" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place woods "the old woods" is site within town.
+  Place edge "the edge of the woods" is room within woods outdoors.
+  Place stones "the fallen stones" is room within woods outdoors.
+  Place cellar "the root cellar" is room within woods indoors.
+  Place stair "the stair under the stones" is room within town underground 1 down.
   Passage woodpath "the path into the woods" is path between green and edge taking 20 minutes.
   Passage ride "the ride" is path between edge and stones taking 10 minutes.
   Passage barley "the line of flattened barley" is path between edge and cellar taking 10 minutes.
   Passage slot "the dark slot between the stones" is stair between stones and stair taking 2 minutes.
   Passage seam "the seam in the cellar floor" is stair between cellar and stair taking 2 minutes.
-  ${deep ? `Place working "the deep working" is room within town at 0, 4 underground 2 down.
+  ${deep ? `Place working "the deep working" is room within town underground 2 down.
   Passage adit "the adit" is path between stair and working.` : ''}
   Company party "You" of 1 at green.
   Goal false.`;
@@ -46,7 +46,7 @@ const led = (t: Tiny) => t.glance.acts.map(a => `${a.why} ${a.label}`);
 describe('the way out of a site walked through', () => {
   it('remembers a posted lead only after seeing its sign, independent of the post’s name', async () => {
     const t = await Tiny.start(`
-      Place town "Holm" is settlement at 0, 0.
+      Place town "Holm" is settlement.
       Place green "the green" is room within town outdoors.
       Place jetty "the jetty" is room within town outdoors.
       Passage lane "the lane" is path between green and jetty.

@@ -6,7 +6,7 @@ import type { CreatureStore } from '../../src/creature-store';
 // she died of a casket's trap, through to the end). The one order there is (people.kyr: hold_here) asks one who can
 // hear it.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person hob "Hob" at yard { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
   Initially Assert willing(hob, party). Initially Set hire(hob) to 0.

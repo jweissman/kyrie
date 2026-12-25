@@ -10,8 +10,8 @@ import { PlayerView } from '../../src/presentation/player-view';
 // for the census and /health; one row had taken every row with it ("Ambiguous public command": the page could not be
 // drawn at all). Under bun test it is strict, the throw the spec's to see, as it was.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place byre "the byre" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place byre "the byre" is room indoors.
   Passage door "the byre door" is door between yard and byre.
   Company party "You" of 1 at yard.
   Goal false.`;

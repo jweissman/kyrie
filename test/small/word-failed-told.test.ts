@@ -8,7 +8,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // the robbers' captain, asked and refused, "dropped straight into a fight with no line saying it failed"). Warning the
 // footpads off and failing, its own words had been put over by "The footpads come at you!", and the roll unsaid.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person sons "the footpads" at yard { Role "footpad". Ancestry human. Calling warrior. Level 1. Numbers 3. Temperament territorial. }`;
 const party = [{ name: 'Aud', raceId: 'human', classId: 'mage' }];

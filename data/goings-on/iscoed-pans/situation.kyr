@@ -30,9 +30,9 @@ Module pans "The cold pans" {
   Entity salt_lost: fact "{trader}'s brine spoiled for want of fuel, and the season's salt with it.".
 
   Kind fuel_sack_kind "a sack of charcoal" is gear worth 1 weighing 20 described "A sack of charcoal from the ridge, black to the touch and lighter than it looks, tied at the neck with a twist of reed.".
-  Place boiling "the boiling-house behind the salt-house" is room within town at 5, 5.
+  Place boiling "the boiling-house behind the salt-house" is room within town.
   Passage boiling_door "the door to the boiling-house" is door between shop and boiling.
-  Place staithe "the staithe at {fuelvillage}" is room within fuelvillage at 3, 6.
+  Place staithe "the staithe at {fuelvillage}" is room within fuelvillage.
   Passage staithe_lane "the lane down to the staithe" is passage between fuelgreen and staithe.
   Item sacks "two sacks of charcoal" is fuel_sack_kind at staithe.
 

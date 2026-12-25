@@ -13,12 +13,12 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // hold in miniature: come in as a guest past the gate, up to the ledge and down again, and the hobs turned on it.
 const hold = `
   Place fell "the fell" is wilderness.
-  Place moor "the open moor" is room within fell at 0, 0 outdoors.
-  Place hold "the hobs' hold" is site within fell at 1, 0.
-  Place mouth "the cave mouth" is room within hold at 0, 0 underground.
-  Place cavern "the smoky cavern" is room within hold at 1, 0 underground.
-  Place ledge "the high ledge" is room within hold at 2, 0 underground.
-  Place cache "a dry side-cave" is room within hold at 1, 1 underground.
+  Place moor "the open moor" is room within fell outdoors.
+  Place hold "the hobs' hold" is site within fell.
+  Place mouth "the cave mouth" is room within hold underground.
+  Place cavern "the smoky cavern" is room within hold underground.
+  Place ledge "the high ledge" is room within hold underground.
+  Place cache "a dry side-cave" is room within hold underground.
   Passage brambles "the brambles across the cave mouth" is path between moor and mouth.
   Passage throat "the throat of the cave" is path between mouth and cavern.
   Passage log "a notched log" is path between cavern and ledge.

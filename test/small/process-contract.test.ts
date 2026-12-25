@@ -47,8 +47,8 @@ describe('the allotment and its one process', () => {
 
 // A yard to be got out of: a dog to be quietened, its gate the core, and the lane beyond; the key to the gate hidden
 // until the loose stone is seen; and a promise made to the keeper.
-const yard = `Place yard "the yard" is room at 0, 0 outdoors. Place lane "the lane" is room at 1, 0 outdoors.
-  Place shed "the shed" is room at 0, 1 indoors.
+const yard = `Place yard "the yard" is room outdoors. Place lane "the lane" is room outdoors.
+  Place shed "the shed" is room indoors.
   Passage out "the gate" is passage between yard and lane opening when open(gate) "The gate is shut.".
   Passage lean "the shed door" is door between yard and shed.
   Company party "You" of 1 at yard.
@@ -96,7 +96,7 @@ describe('a tiny yard\'s processes', () => {
 });
 
 // A deed that wants lore to be read, for one who has none, and the clerk who would read it aloud until asked.
-const press = `Place hall "the hall" is room at 0, 0 indoors. Place store "the store" is room at 1, 0 indoors.
+const press = `Place hall "the hall" is room indoors. Place store "the store" is room indoors.
   Passage door "the store door" is door between hall and store.
   Company party "You" of 1 at hall.
   Person clerk "the clerk" at hall { Role "the hall's clerk". Ancestry human. Pronouns she. Peaceable. }
@@ -124,7 +124,7 @@ describe('a fact seen only in what the company cannot read', () => {
 
 // Work for hire at a mill, wanted neither tired nor by night, the miller by; and wood to be split at the house at any
 // hour, once.
-const work = `Place mill "the mill" is room at 0, 0 indoors. Place house "the house" is room at 1, 0 indoors.
+const work = `Place mill "the mill" is room indoors. Place house "the house" is room indoors.
   Passage door "the lane" is door between mill and house.
   Company party "You" of 1 at mill.
   Person miller "the miller" at mill { Role "the miller". Ancestry human. Peaceable. }
@@ -151,8 +151,8 @@ describe('the acts that would further an aim', () => {
 
 // A sexton who wants a shovel: one is on a shelf, and others are left at the ford, which no one has yet said. And a
 // coil of rope hidden until the porter tells of it, who will not while a dog is up.
-const spade = `Place cot "the cot" is room at 0, 0 indoors. Place ford "the ford" is room at 1, 0 outdoors.
-  Place shop "the shop" is room at 0, 1 indoors.
+const spade = `Place cot "the cot" is room indoors. Place ford "the ford" is room outdoors.
+  Place shop "the shop" is room indoors.
   Passage lane "the lane" is path between cot and ford. Passage step "the step" is door between cot and shop.
   Company party "You" of 1 at cot.
   Person sexton "the sexton" at cot { Role "a sexton". Ancestry human. Peaceable. Wants shovel. }
@@ -197,7 +197,7 @@ describe('what would further an aim, had elsewhere', () => {
 });
 
 // A year's apprenticeship: so many days' work, two things to be learnt, and a flag to be shown in the yard by day.
-const term = `Place loft "the loft" is room at 0, 0 indoors. Place yard "the yard" is room at 1, 0 outdoors.
+const term = `Place loft "the loft" is room indoors. Place yard "the yard" is room outdoors.
   Passage steps "the steps" is door between loft and yard.
   Company party "You" of 1 at loft.
   Relation shown(). Relation murk(). Measure days(group).
@@ -228,7 +228,7 @@ describe('what an aim is made of, counts, and comes true by', () => {
 
 // Who keeps a room, and what answers them (Keepers; OR-10487): a conger that warns the company off a well, a rite that
 // lays it for whoever has read the rite, and a hand on the bank who warns no one.
-const well = `Place bank "the bank" is room at 0, 0 outdoors. Place well "the well" is room at 0, 1.
+const well = `Place bank "the bank" is room outdoors. Place well "the well" is room.
   Passage rungs "the rungs" is stair between bank and well.
   Company party "You" of 1 at bank.
   Person hand "Nan" at bank { Role "a hand". Ancestry human. Peaceable. Pronouns she. }
@@ -255,7 +255,7 @@ describe('a room\'s keeper', () => {
 // nothing would further it, beside a traveller who would have come for the asking.
 describe('an aim that waits on a companion', () => {
   it('is furthered by asking one along who is not yet willing, and then by taking them on', async () => {
-    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors.
+    const t = await Tiny.start(`Place yard "the yard" is room outdoors.
       Person thea "Thea" at yard { Role "a traveller". Ancestry human. Calling warrior. Peaceable. Pronouns she. }
       Initially Set hire(thea) to 0.
       Topic brings with thea "Ask {thea} whether she would come along" when true once {

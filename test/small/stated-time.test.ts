@@ -11,8 +11,8 @@ import { ActionTime } from '../../src/time/action-time';
 // its own (ticks taken for minutes). A wrong measure of an act's time moves all three alike, and is not caught here.
 const crypt = `
   Place house "the house" is settlement.
-  Place hall "the hall" is room within house at 0, 0.
-  Place crypt "the crypt" is room within house at 1, 0 underground.
+  Place hall "the hall" is room within house.
+  Place crypt "the crypt" is room within house underground.
   Passage stair "the crypt stair" is stair between hall and crypt.
   Company party "You" of 1 at crypt.
   Discovery bones "Under the slab, a cache of finger-bones." { Found by searching crypt. }

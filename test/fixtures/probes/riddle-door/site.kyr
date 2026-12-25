@@ -1,7 +1,7 @@
 Module riddledoor "A speaking door across a way in" {
   Place field "a field" is wilderness.
-  Place lane "the lane" is room within field at 0, 0 outdoors.
-  Place hall "the hall" is room within field at 1, 0.
+  Place lane "the lane" is room within field outdoors.
+  Place hall "the hall" is room within field.
   Passage door_in "the way in" is path between lane and hall taking 2 minutes.
   Company party "You" of 1 at lane.
   Hazard cold "the breath of the stone" means "Deal (1d6) cold damage to ally unless constitution save against (11).".

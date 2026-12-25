@@ -1,28 +1,28 @@
 Module overexall "Over Exall" {
   // The whale lies along the ridge: its chin on the steeple of St Ebba's, its belly over the Cross, its tail past the Edge.
   Place brack "the Brackmoor" is region within imbar.
-  Place edge "the Edge" is wilderness within brack at 0, 0.
-  Place exall "Exall" is settlement within brack at 0, 1.
-  Place lodger_site "the Lodger" is site within brack at 1, 1.
+  Place edge "the Edge" is wilderness within brack.
+  Place exall "Exall" is settlement within brack.
+  Place lodger_site "the Lodger" is site within brack.
   Place tarpaulin "the Tarpaulin" is building within exall.
   Place bakehouse "Elley's bakehouse" is building within exall.
   Place cottage "Dorcas Scarth's cottage" is building within exall.
   Place kirk "St Ebba's" is site within exall.
   Place steeple "the steeple" is level within kirk.
-  Place road "the Edge road" is room within edge at 0, 0 outdoors.
-  Place field "the Windlass Field" is room within edge at 1, 0 outdoors.
-  Place cross "the Cross" is room within exall at 1, 1 outdoors.
-  Place row "the Pits" is room within exall at 2, 1 outdoors.
-  Place stack "the peat-stack" is room within exall at 1, 2 outdoors.
-  Place taproom "the Tarpaulin's taproom" is room within tarpaulin at 0, 0.
-  Place loft "the pigeon loft" is room within tarpaulin at 0, 1.
-  Place oven "the bakehouse" is room within bakehouse at 0, 0.
-  Place bedroom "Dorcas Scarth's room" is room within cottage at 0, 0.
-  Place foot "the foot of the steeple" is room within kirk at 0, 0.
-  Place bell_chamber "the bell-chamber" is room within steeple at 0, 0.
-  Place ledge "the jaw-ledge" is room within steeple at 1, 0 outdoors.
-  Place back "the Lodger's back" is room within lodger_site at 0, 0 outdoors.
-  Place shoulder "the Lodger's shoulder" is room within lodger_site at 1, 0 outdoors.
+  Place road "the Edge road" is room within edge outdoors.
+  Place field "the Windlass Field" is room within edge outdoors.
+  Place cross "the Cross" is room within exall outdoors.
+  Place row "the Pits" is room within exall outdoors.
+  Place stack "the peat-stack" is room within exall outdoors.
+  Place taproom "the Tarpaulin's taproom" is room within tarpaulin.
+  Place loft "the pigeon loft" is room within tarpaulin.
+  Place oven "the bakehouse" is room within bakehouse.
+  Place bedroom "Dorcas Scarth's room" is room within cottage.
+  Place foot "the foot of the steeple" is room within kirk.
+  Place bell_chamber "the bell-chamber" is room within steeple.
+  Place ledge "the jaw-ledge" is room within steeple outdoors.
+  Place back "the Lodger's back" is room within lodger_site outdoors.
+  Place shoulder "the Lodger's shoulder" is room within lodger_site outdoors.
   Passage way_in "the last of the Edge road" is road between road and cross taking 20 minutes.
   Passage field_path "the track along the Edge" is path between road and field taking 10 minutes.
   Passage tarp_door "the Tarpaulin's door" is door between cross and taproom.

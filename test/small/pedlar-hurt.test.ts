@@ -13,8 +13,8 @@ const section = template.split(/^--- road pedlar/m)[1]!;
 const own = [/ {2}Person pedlar [\s\S]*?\n {2}\}\n/, / {2}Rule pedlar_bound [^\n]*\n/].map(r => r.exec(section)![0])
   .join('').replaceAll('{approach}', 'road').replaceAll('{inn}', 'inn').replaceAll('{folk}', 'human');
 const road = `
-  Place road "the road in" is room at 0, 0 outdoors.
-  Place inn "the inn" is room at 1, 0 indoors.
+  Place road "the road in" is room outdoors.
+  Place inn "the inn" is room indoors.
   Passage gate "the gate" is path between road and inn.
   Company party "You" of 1 at road.
   Relation thanked(group).

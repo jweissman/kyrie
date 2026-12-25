@@ -9,8 +9,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // with nothing new; a wait, a rest and a buy done twice over are offered as before, present, with no condition, and
 // the place they are done in is not idle for them.
 const shop = `
-  Place shop "the shop" is room at 0, 0.
-  Place inn "the inn" is room at 1, 0.
+  Place shop "the shop" is room.
+  Place inn "the inn" is room.
   Passage door "the door" is door between shop and inn.
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she. Sells torch for 1 coin from 6. }
   Company party "You" of 1 at shop.

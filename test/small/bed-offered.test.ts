@@ -4,8 +4,8 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
 
 const shrine = `
-  Place market "the market" is room at 1, 0 outdoors.
-  Place shrine "the shrine" is room at 0, 0.
+  Place market "the market" is room outdoors.
+  Place shrine "the shrine" is room.
   Passage lane "the lane" is path between shrine and market taking 2 minutes.
   Person ruth "Ruth Coll" at shrine {
     Role "priestess". Ancestry human. Peaceable. Pronouns she.

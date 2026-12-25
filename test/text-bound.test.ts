@@ -13,7 +13,7 @@ class Text {
   static start(body: string) {
     const files: Record<string, string> = {
       'tv/site.kyr': `Module tv "Text" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard. ${body} }`,
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard. ${body} }`,
       'tv/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],
         exports: { party: 'party' } }),
       'tv.campaign.json': JSON.stringify({ version: 1, name: 'tv', modules: [{ id: 'p', bundle: 'tv/module.json' }],

@@ -6,8 +6,8 @@ import { Tiny } from '../support/tiny';
 // dead before he came at the company: M21's playability list, PL-04; the owner, 11 November, the rats' end told three
 // ways). Coming back later, the fallen still lie where they fell. One den and a wolf in it.
 const den = `
-  Place fell "the fellside" is room at 0, 0 outdoors.
-  Place lair "the den" is room at 1, 0 outdoors.
+  Place fell "the fellside" is room outdoors.
+  Place lair "the den" is room outdoors.
   Passage mouth "the den mouth" is path between fell and lair.
   Company party "You" of 1 at lair.
   Person wolf "a grey wolf" at lair { Role "a wolf that lairs here". Species wolf. }

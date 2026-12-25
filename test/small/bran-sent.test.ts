@@ -19,7 +19,7 @@ const beyond: Placement = { scenario: 'brynach-hall', instance: 'brynach-hall', 
   modules: ['xm1y0hall'], carriers: {}, rid: 'xm1y0' };
 const first = `Module drove "Porthalen" {
   Place town "the market at the pass" is settlement.
-  Place green "the market" is room within town at 5, 5.
+  Place green "the market" is room within town.
   Entity road_west: fact "The drove road goes west up the pass to Caer Brynach.".
   Company party "You" of 1 at green.
   Goal false.

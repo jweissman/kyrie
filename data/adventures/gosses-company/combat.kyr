@@ -7,7 +7,7 @@ Module pentrice_danger "Gosse's Company: the dogs and the weir" {
   // the drowned Bishop's Mill and charge two crowns for the stones. Pay, talk, face them down, name the Gullet, or
   // cross before dark; beaten, you are thrown in the Arle. The night the Gullet walks the weir, they are not seen again.
   // ── The bear-garden by night ──────────────────────────────────────────────────────────────────────────────────
-  Place kennels "the kennels behind the bear-garden" is room within bear_garden at 1, 0.
+  Place kennels "the kennels behind the bear-garden" is room within bear_garden.
   Initially Assert takesPrisoners(mastiffs).
   Relation bowleLet(group). Relation dogsLoosed(group). Relation dogsHushed(group).
   // Bowle sleeps over the kennels; the dogs run the ring at night.
@@ -36,7 +36,7 @@ Module pentrice_danger "Gosse's Company: the dogs and the weir" {
   Rule bitten_told at soke_lane when bitten(pentrice) and watch(clock) > cameRound(pentrice)
     says "Bowle whistled, once, and the dogs let go. You come round on the cobbles of Soke Lane with Bowle standing over you, wiping his hands. 'Stray,' he says, 'found loose in the Liberty,' and goes back in. You are bitten in three places. Patience is in her pen again, and the padlock is a new one." { Retract bitten(pentrice). }
   // ── The weir stones ───────────────────────────────────────────────────────────────────────────────────────────
-  Place weir_mill "under the drowned Bishop's Mill" is room within pentrice at 2, 4.
+  Place weir_mill "under the drowned Bishop's Mill" is room within pentrice.
   Initially Set tribute(weir_rats) to 2. Initially Assert takesPrisoners(weir_rats).
   Relation ratsGone(group). Relation gulletSent(group).
   Query ratNight() means hour(clock) >= 20 or hour(clock) < 2.

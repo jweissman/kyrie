@@ -1,8 +1,8 @@
 Module light "The margin of the Clear Fields" {
   Place heath "the heath" is wilderness.
-  Place cord "the holders' cord" is room within heath at 0, 0 outdoors.
-  Place margin "the margin of the glass" is room within heath at 1, 0 outdoors.
-  Place deep "two hundred paces into the glass" is room within heath at 2, 0 outdoors.
+  Place cord "the holders' cord" is room within heath outdoors.
+  Place margin "the margin of the glass" is room within heath outdoors.
+  Place deep "two hundred paces into the glass" is room within heath outdoors.
   Passage onto "the edge of the glass" is path between cord and margin taking 10 minutes.
   Passage inward "the glass" is path between margin and deep taking 20 minutes.
   Company party "You" of 1 at cord.

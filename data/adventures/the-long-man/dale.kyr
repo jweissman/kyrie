@@ -6,36 +6,36 @@ Module longman "The Long Man" {
   }
   // The dale, north to south: Hollow Water, the Long Man across the dale's throat, the low fields, Merrow.
   Place dale "Merrowdale" is region.
-  Place hollow "Hollow Water" is wilderness within dale at 1, 0.
-  Place long_man "the Long Man" is site within dale at 1, 1.
-  Place fields "the low fields" is wilderness within dale at 1, 2.
-  Place merrow "Merrow" is settlement within dale at 0, 2.
-  Place south "the south road" is wilderness within dale at 0, 3.
+  Place hollow "Hollow Water" is wilderness within dale.
+  Place long_man "the Long Man" is site within dale.
+  Place fields "the low fields" is wilderness within dale.
+  Place merrow "Merrow" is settlement within dale.
+  Place south "the south road" is wilderness within dale.
   Place inn "the Drowned Ox" is building within merrow.
   Place chapel "the Chapel of the Ford" is building within merrow.
   Place mill "Teller's mill" is building within merrow.
   Place cottage "Gammer Coller's cottage" is building within merrow.
   Place hall "the Hall" is building within merrow.
-  Place road_end "the end of the south road" is room within south at 0, 0.
-  Place green "Merrow green" is room within merrow at 1, 2.
-  Place taproom "the Drowned Ox" is room within inn at 1, 3.
-  Place nave "the chapel" is room within chapel at 0, 2.
-  Place vestry "the vestry" is room within chapel at 0, 3.
-  Place millhouse "the millhouse" is room within mill at 2, 2.
-  Place reeve_room "Gammer Coller's kitchen" is room within cottage at 0, 1.
+  Place road_end "the end of the south road" is room within south.
+  Place green "Merrow green" is room within merrow.
+  Place taproom "the Drowned Ox" is room within inn.
+  Place nave "the chapel" is room within chapel.
+  Place vestry "the vestry" is room within chapel.
+  Place millhouse "the millhouse" is room within mill.
+  Place reeve_room "Gammer Coller's kitchen" is room within cottage.
   Place hall_floor "the Hall" is level within hall.
   Place undercroft "the Hall's undercroft" is level within hall.
-  Place yard "the Hall yard" is room within merrow at 1, 0.
-  Place study "the steward's study" is room within hall_floor at 0, 0.
-  Place chamber "the steward's bedchamber" is room within hall_floor at 1, 0.
-  Place cellar "the Hall cellar" is room within undercroft at 2, 0.
-  Place race "the mill race" is room within merrow at 2, 1.
-  Place low_field "the low field" is room within fields at 0, 1.
-  Place springs "the Weeping Springs" is room within fields at 0, 0.
-  Place landing "the mill landing" is room within fields at 1, 1.
-  Place hollow_door "the Hollow Door" is room within fields at 1, 0.
+  Place yard "the Hall yard" is room within merrow.
+  Place study "the steward's study" is room within hall_floor.
+  Place chamber "the steward's bedchamber" is room within hall_floor.
+  Place cellar "the Hall cellar" is room within undercroft.
+  Place race "the mill race" is room within merrow.
+  Place low_field "the low field" is room within fields.
+  Place springs "the Weeping Springs" is room within fields.
+  Place landing "the mill landing" is room within fields.
+  Place hollow_door "the Hollow Door" is room within fields.
   // Where people go who have left the dale: downriver on the barge.
-  Place downriver "downriver" is room within south at 1, 0.
+  Place downriver "downriver" is room within south.
   Passage south_road "the south road" is road between road_end and green taking 30 minutes.
   Passage ox_door "the Ox's door" is door between green and taproom.
   Passage chapel_porch "the chapel porch" is doorway between green and nave.

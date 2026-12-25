@@ -7,7 +7,7 @@ import { ToldLines } from '../../src/presentation/told-lines';
 // held for a deliberate look with the dice; and something done where the company stands is told alone, the place it
 // said on coming here held, not told again over it. A yard with a pump in it.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Thing pump "the pump" at yard {
     State dry "A pump stands by the wall, its handle up. The yard is cobbled and swept. Hens pick at the gate.".

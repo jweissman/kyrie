@@ -7,9 +7,9 @@ import { Tiny } from '../support/tiny';
 // at the bottom. With no other way up, the chute is not led; with a rope carried, the climb back is a way out, and the
 // chute is led as any way not yet taken.
 const shaft = (rope: string) => `
-  Place top "the top of the shaft" is room at 0, 0 underground.
-  Place pit "the bottom of the shaft" is room at 1, 0 underground.
-  Place gallery "the gallery" is room at 0, 1 underground.
+  Place top "the top of the shaft" is room underground.
+  Place pit "the bottom of the shaft" is room underground.
+  Place gallery "the gallery" is room underground.
   Passage chute "the chute" is shaft between top and pit one way.
   Passage wall "the rough wall" is climb between pit and top needing climbing or rope.
   Passage stair "the stair" is passage between top and gallery.
@@ -49,9 +49,9 @@ describe('a drop into ground with no way out', () => {
 // shaft's head across his way home, and nothing led; and a thief was led down past the burned men, up for a bed, and
 // down past them again, eight times over (25 December).
 const gate = (at: string) => `
-  Place head "the head of the stair" is room at 0, 0 underground.
-  Place foot "the foot of the stair" is room at 1, 0 underground.
-  Place hall "the hall" is room at 0, 1 underground.
+  Place head "the head of the stair" is room underground.
+  Place foot "the foot of the stair" is room underground.
+  Place hall "the hall" is room underground.
   Passage stair "the stair" is stair between head and foot.
   Passage lane "the way back" is passage between head and hall.
   Person ashen "the burned men" at head { Role "three of the dead". Species ghoul. Numbers 3. Level 2. Temperament territorial.

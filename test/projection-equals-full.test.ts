@@ -75,7 +75,7 @@ describe('what is kept from world to world, against working it out afresh', () =
     expect(KeptReading.holds(moved, kept)).toBe(false);
   });
   it('finds near the company, read at once, just what each thing\'s own test of nearness finds', async () => {
-    const t = await Tiny.start('Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.');
+    const t = await Tiny.start('Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.');
     const c = t.journey.session.campaign, actor = c.playerActor!, at = c.world.one('at', actor)!;
     const facts = [['memberOf', 'm1', actor], ['ownedItem', 'lamp', 'm1'], ['travelsWith', 'dog', 'guide'],
       ['at', 'guide', at], ['inside', 'coin', 'box'], ['at', 'box', at], ['inside', 'gem', 'chest'], ['at', 'chest', at],
@@ -95,8 +95,8 @@ describe('what is kept from world to world, against working it out afresh', () =
   // What a skill would open is told of a way once the company has been at its foot, which the log says, not the
   // world (Openings: KeptParts' from).
   it('agrees as the company comes to the foot of a way it cannot yet climb', async () => {
-    const kyr = `Place lane "the lane" is room. Place foot "the foot of the tower" is room at 0, 0 outdoors.
-      Place top "the top of the tower" is room at 0, 1 outdoors.
+    const kyr = `Place lane "the lane" is room. Place foot "the foot of the tower" is room outdoors.
+      Place top "the top of the tower" is room outdoors.
       Passage track "the track up from the lane" is path between lane and foot.
       Passage stair "the broken stair" is climb between foot and top needing climbing or rope.
       Company party "You" of 1 at lane.`;

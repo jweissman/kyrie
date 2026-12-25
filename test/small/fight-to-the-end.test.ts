@@ -13,7 +13,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // `auto` played routine blows turn by turn, the whole table printed each time). A warrior of the third level and six
 // rats (four are foregone, his turns no longer spent on what he learns later, OR-10497): its first turn is asked.
 const cellar = () => start(`
-  Place cellar "the cellar" is room at 0, 0.
+  Place cellar "the cellar" is room.
   Person foe "a rat" at cellar { Role "what is in the cellar". Species rat. Numbers 6. }
   Company party "You" of 1 at cellar.`, { party: [{ name: 'Wat', raceId: 'human', classId: 'warrior', level: 3 }] });
 const play = async (t: Tiny, answers: string[]) => {

@@ -1,25 +1,25 @@
 Module weatherdrove "The Weather Drove" {
   // Wickering and its three outposts: the drove camp on the common, the Gillyflower House on the ridge, the pans on the flats.
   Place country "the Sere country" is region within imbar.
-  Place wickering "Wickering" is settlement within country at 1, 1.
-  Place sere_road "the Sere road" is wilderness within country at 1, 0.
-  Place common "Wickering common" is wilderness within country at 0, 1.
-  Place ridge "the Gillyflower ridge" is site within country at 2, 0.
-  Place flats "the Skewes pans" is site within country at 2, 2.
+  Place wickering "Wickering" is settlement within country.
+  Place sere_road "the Sere road" is wilderness within country.
+  Place common "Wickering common" is wilderness within country.
+  Place ridge "the Gillyflower ridge" is site within country.
+  Place flats "the Skewes pans" is site within country.
   Place dry_dog_inn "the Dry Dog" is building within wickering.
   Place glasshouse "the Gillyflower House" is building within ridge.
-  Place road "the salt road above Wickering" is room within sere_road at 0, 0 outdoors.
-  Place cistern "the cistern square" is room within wickering at 1, 1 outdoors.
-  Place taproom "the Dry Dog's taproom" is room within dry_dog_inn at 0, 0.
-  Place gun_ground "the gun-ground" is room within wickering at 2, 1 outdoors.
-  Place drove_camp "the drove camp" is room within common at 0, 0 outdoors.
-  Place pen "the empty pen" is room within common at 1, 0 outdoors.
-  Place terrace "the lemon terrace" is room within ridge at 0, 0 outdoors.
-  Place hall "the glass hall" is room within glasshouse at 0, 0.
-  Place gallery "the gallery" is room within glasshouse at 1, 0.
-  Place pan_house "the pan-house" is room within flats at 0, 0.
-  Place heaps "the salt heaps" is room within flats at 1, 0 outdoors.
-  Place east_ridge "the east ridge" is room within flats at 2, 0 outdoors.
+  Place road "the salt road above Wickering" is room within sere_road outdoors.
+  Place cistern "the cistern square" is room within wickering outdoors.
+  Place taproom "the Dry Dog's taproom" is room within dry_dog_inn.
+  Place gun_ground "the gun-ground" is room within wickering outdoors.
+  Place drove_camp "the drove camp" is room within common outdoors.
+  Place pen "the empty pen" is room within common outdoors.
+  Place terrace "the lemon terrace" is room within ridge outdoors.
+  Place hall "the glass hall" is room within glasshouse.
+  Place gallery "the gallery" is room within glasshouse.
+  Place pan_house "the pan-house" is room within flats.
+  Place heaps "the salt heaps" is room within flats outdoors.
+  Place east_ridge "the east ridge" is room within flats outdoors.
   Passage salt_road "the salt road" is road between road and cistern taking 20 minutes.
   Passage dog_door "the Dry Dog's door" is door between cistern and taproom.
   Passage gun_lane "the lane to the lower wall" is path between cistern and gun_ground taking 5 minutes.

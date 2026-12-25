@@ -10,7 +10,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // "An hour", "Until dark", "And watch, until something changes"), and "Give" one of "one coin" and "one ration"; the
 // store's Buy stays a list of its wares.
 const shop = `
-  Place shop "the shop" is room at 0, 0.
+  Place shop "the shop" is room.
   Company party "You" of 1 at shop.
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
     Sells torch for 1 coin from 6. Sells candle for 1 coin from 6. }

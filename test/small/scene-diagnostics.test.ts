@@ -119,7 +119,7 @@ describe('a scene script\'s diagnostics', () => {
   // An act a talk or an event has no line for (`Time 3.`), refused at its line, never dropped (OR-8402).
   it('refuses time spent in a talk or an event, which it had dropped unsaid', () => {
     const cell = (page: string[]) => SceneLowering.texts([{ file: 'cellk.scene', text: ['---', 'id: cellk',
-      'cast: moll (Moll)', '---', 'SCENE cellk at cell', '```kyr', 'Place cell "the cell" is room at 0, 0 indoors.',
+      'cast: moll (Moll)', '---', 'SCENE cellk at cell', '```kyr', 'Place cell "the cell" is room indoors.',
       '```', '*A cell.*', '* Wait', '    *Still.* (Time 2.)', ...page.length ? ['---', ...page] : []].join('\n') }], phrases);
     expect(() => cell(['SCENE talk at cell with moll', '> Ask Moll', 'MOLL. Hm. (Time 3.)']))
       .toThrow(/^cellk\.scene:15:\d+: \(Time 3\) is no act of a talk, which takes no time\n/);

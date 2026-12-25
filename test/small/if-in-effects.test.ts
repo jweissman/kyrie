@@ -10,7 +10,7 @@ import { ModuleCompiler, ModuleParser, ModuleWriter, type Module } from 'kyr-lan
 // set by an act and two rules answering it. Each reaches the same world as its ladder; a guard is bound as its rule
 // is; it is written back as it was read; and one that reads what a change above it writes, outside its own block, is
 // refused where it is written.
-const yard = (lit: boolean, rest: string) => `Place yard "the yard" is room at 0, 0 outdoors.
+const yard = (lit: boolean, rest: string) => `Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Relation lit(entity). Relation peering(group). Relation heard(group). Measure owls(group).
   Entity lamp: entity "the lamp".

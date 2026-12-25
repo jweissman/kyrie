@@ -11,7 +11,7 @@ import { HostTransitions } from '../../src/campaign/host-transitions';
 // (HostTransitions.oracle): the acts offered and the world after each are the same. test/host-transitions-golden holds
 // it over the golden walk.
 const stair = `
-  Place top "the stair-head" is room at 0, 0 indoors.
+  Place top "the stair-head" is room indoors.
   Thing gear "the portal stone's counterweight" at top {
     State seized "The counterweight hangs jammed in its slot.".
     State turning "The counterweight runs free in its slot.".

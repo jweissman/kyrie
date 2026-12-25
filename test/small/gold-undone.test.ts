@@ -7,9 +7,9 @@ import { Tiny } from '../support/tiny';
 // as long as something undoes it. And the rail cut is a rail that hangs nobody: a state holds one value at a time, so
 // what makes it so ends what the aim waits to see ended (ProcessActs.displaces).
 const gatehouse = `
-  Place gate "the gate" is settlement at 0, 0.
-  Place road "the gate road" is room within gate at 0, 0 outdoors.
-  Place leads "the leads" is room within gate at 0, 1 outdoors.
+  Place gate "the gate" is settlement.
+  Place road "the gate road" is room within gate outdoors.
+  Place leads "the leads" is room within gate outdoors.
   Passage stair "the gate stair" is path between road and leads.
   Company party "You" of 1 at road.
   Thing rail "the river rail" at leads { State hanging "Three men hang under it.". State cut "It is bare.". }

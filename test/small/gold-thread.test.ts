@@ -12,11 +12,11 @@ import { Tiny } from '../support/tiny';
 // AimAdvances counts the search had passed while the page never led with it).
 const murkweard = `
   Place ferris "Ferris" is settlement.
-  Place inn "the inn-yard at Ferris" is room within ferris at 0, 0 outdoors.
+  Place inn "the inn-yard at Ferris" is room within ferris outdoors.
   Place keep "Murkweard" is site.
-  Place door "the door of Murkweard" is room within keep at 0, 0 outdoors.
-  Place gate "the gate-passage" is room within keep at 1, 0.
-  Place walk "the wall-walk" is room within keep at 2, 0 outdoors.
+  Place door "the door of Murkweard" is room within keep outdoors.
+  Place gate "the gate-passage" is room within keep.
+  Place walk "the wall-walk" is room within keep outdoors.
   Passage road "the moor road" is path between inn and door taking 1 hour.
   Passage gateway "the gateway" is door between door and gate.
   Passage stair "the wall stair" is stair between gate and walk.

@@ -8,8 +8,8 @@ import { ModuleWriter } from 'kyr-lang';
 // (the last sea-gate's boat, let through under the reeve's eyes or not: four acts, now two). The same row, taken with
 // the reeve come out to the gate and without her: she sees it and says so only where she was there to see it.
 const gate = (reeve: string) => `
-  Place gatehouse "the gatehouse" is room at 0, 0 indoors.
-  Place green "the green" is room at 1, 0 outdoors.
+  Place gatehouse "the gatehouse" is room indoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at gatehouse.
   Person annis "the reeve" at ${reeve} { Role "the reeve". Ancestry human. Peaceable. Pronouns she. }
   Relation letThrough(group). Relation reeveSaw(group).

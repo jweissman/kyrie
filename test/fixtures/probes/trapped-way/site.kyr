@@ -1,7 +1,7 @@
 Module trappedway "A way with something laid across it" {
   Place field "a field" is wilderness.
-  Place yard "the yard" is room within field at 0, 0.
-  Place shed "the shed" is room within field at 1, 0.
+  Place yard "the yard" is room within field.
+  Place shed "the shed" is room within field.
   Passage gate "the gate" is path between yard and shed taking 2 minutes.
   Company party "You" of 1 at yard.
   // A wire across the gate, as the deep sites lay their traps: looked at closely, it is understood; understood, it

@@ -10,9 +10,9 @@ import { Played } from '../support/played';
 // goes on into the next, and fights again; and the game is the same kept and opened, and played again from its
 // commands. Two galleries with a wolf in each; test/weary-fights.test.ts keeps the same in wren's workings.
 const galleries = `
-  Place fell "the fellside" is room at 0, 0 outdoors.
-  Place first "the first gallery" is room at 1, 0 underground.
-  Place second "the second gallery" is room at 2, 0 underground.
+  Place fell "the fellside" is room outdoors.
+  Place first "the first gallery" is room underground.
+  Place second "the second gallery" is room underground.
   Passage mouth "the adit mouth" is path between fell and first.
   Passage crossing "the crossing" is path between first and second.
   Company party "You" of 1 at fell.

@@ -17,11 +17,11 @@ class Woods {
       .flatMap(s => KyrTemplates.fill(s.lines, values));
     const kyr = `Module p "The woods" {
       Place field "Field" is wilderness.
-      Place oak_taproom "the taproom" is room within field at 0, 0.
-      Place oak_green "the green" is room within field at 1, 0.
-      Place oak_wood_wallow "the boar's wallow" is room within field at 2, 0.
-      Place oak_wood_burners "the burners' clearing" is room within field at 3, 0.
-      Place stair "the stair" is room within field at 4, 0. Place elsewhere "somewhere else" is room.
+      Place oak_taproom "the taproom" is room within field.
+      Place oak_green "the green" is room within field.
+      Place oak_wood_wallow "the boar's wallow" is room within field.
+      Place oak_wood_burners "the burners' clearing" is room within field.
+      Place stair "the stair" is room within field. Place elsewhere "somewhere else" is room.
       Passage door "the door" between oak_taproom and oak_green. Passage path "the path" between oak_green and oak_wood_wallow.
       Passage track "the track" between oak_wood_wallow and oak_wood_burners.
       Passage steps "the steps" between oak_wood_burners and stair.

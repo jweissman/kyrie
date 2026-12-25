@@ -12,10 +12,10 @@ import { PlaySession } from '../../src/session/play-session';
 // says inside of what they bear, and every surface that draws a mark is judged by it.
 // within: the places in a town, whose ways are walks about it; or none, each a way of the open country.
 const lanes = (within: string) => `
-  Place town "Weir" is settlement at 0, 0.
-  Place yard "the yard" is room ${within} at 0, 0 outdoors.
-  Place lane "the lane" is room ${within} at 1, 0 outdoors.
-  Place mill "the mill" is room ${within} at 2, 0 outdoors.
+  Place town "Weir" is settlement.
+  Place yard "the yard" is room ${within} outdoors.
+  Place lane "the lane" is room ${within} outdoors.
+  Place mill "the mill" is room ${within} outdoors.
   Passage gate "the gate" is path between yard and lane.
   Passage weir "the weir" is path between lane and mill.
   Company party "You" of 1 at yard.

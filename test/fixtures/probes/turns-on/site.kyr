@@ -1,6 +1,6 @@
 Module turns "A drover the company insults" {
   Place hythe "Hythe" is settlement.
-  Place yard "the drovers' yard" is room within hythe at 0, 0 outdoors.
+  Place yard "the drovers' yard" is room within hythe outdoors.
   Company party "You" of 1 at yard.
   Person ruff "Ruff" at yard { Role "a drover with a cudgel". Ancestry human. Calling warrior. Level 1. Temperament territorial. Lair yard. Pronouns he. }
   Initially Assert tolerates(ruff, party).

@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 // schema, so the golden walk's groundings asked again are as they were (test/reads-census: a second schema, put_on,
 // had asked thirty more).
 const loft = `
-  Place loft "the loft" is room at 0, 0 indoors.
+  Place loft "the loft" is room indoors.
   Company party "You" of 1 at loft.
   Thing shelf "the shelf over the bed" at loft { State bare "A shelf runs over the bed.". }
   Thing chest "the chest at the foot of the bed" at loft { State shut_c "A chest stands at the foot of the bed.". }

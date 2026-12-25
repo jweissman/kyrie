@@ -8,11 +8,11 @@ import type { Screen } from '../../src/presentation/screen-types';
 // (AimStops, LedAgain.stopped; OR-11102): the levy's clerk wanted a torc nobody had, and from every shop of the town
 // the gold went back to his market-place, where the page said each time that nothing bore on the aim.
 const town = `
-  Place town "Glenwatch" is settlement at 0, 0.
-  Place green "the market-place" is room within town at 0, 0 outdoors.
-  Place forge "the forge" is room within town at 1, 0 indoors.
-  Place store "the store" is room within town at 0, 1 indoors.
-  Place loft "the loft" is room within town at 0, 2 indoors.
+  Place town "Glenwatch" is settlement.
+  Place green "the market-place" is room within town outdoors.
+  Place forge "the forge" is room within town indoors.
+  Place store "the store" is room within town indoors.
+  Place loft "the loft" is room within town indoors.
   Passage forgedoor "the forge door" is doorway between green and forge.
   Passage storedoor "the store door" is doorway between green and store.
   Passage ladder "the ladder" is stair between store and loft.
@@ -30,12 +30,12 @@ const town = `
 const start = async () => (await Tiny.start(town, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
 // The clerk out on a bridge past the town, the aim's place the gatehouse on it, which no way the company knows goes up
 // to: at Wrayford every new street had led back to the bridge's end, eleven times in a cleric's last thirty moves.
-const bridge = town.replace('  Passage forgedoor', `  Place bridge "Glenwatch Bridge" is settlement at 1, 0.
-  Place end "the bridge end" is room within bridge at 0, 0 outdoors.
+const bridge = town.replace('  Passage forgedoor', `  Place bridge "Glenwatch Bridge" is settlement.
+  Place end "the bridge end" is room within bridge outdoors.
   Passage causeway "the causeway" is road between green and end taking 10 minutes.
   Passage forgedoor`).replace('Person clerk "the clerk" at green', 'Person clerk "the clerk" at end').replace('toward clerk', 'toward house')
   .replace('  Passage causeway', `  Place house "the gatehouse" is building within bridge.
-  Place leads "the gatehouse leads" is room within house at 1, 0 outdoors.
+  Place leads "the gatehouse leads" is room within house outdoors.
   Passage causeway`);
 describe('an aim that has come to a stop', () => {
   it('is not led back to where it stopped, and says so', async () => {

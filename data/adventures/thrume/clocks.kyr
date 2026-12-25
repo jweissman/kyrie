@@ -1,9 +1,9 @@
 Module thrume "Thrume" {
   // The country. The fells are the titan's body; everything but the dream and the Between is inside them or on them.
   Place fells "the Thrume country" is region.
-  Place lowroad "the salt road" is wilderness within fells at 0, 3.
-  Place saltgrave "Saltgrave" is settlement within fells at 1, 3.
-  Place fellside "the fellside" is wilderness within fells at 1, 2.
+  Place lowroad "the salt road" is wilderness within fells.
+  Place saltgrave "Saltgrave" is settlement within fells.
+  Place fellside "the fellside" is wilderness within fells.
   // Three clocks run under everything.
   // Thrume's stirring: two now; one more each morning the Margravine's overseer cuts; at six the ground shakes, at
   // ten he wakes.

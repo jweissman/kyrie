@@ -2,25 +2,25 @@ Module skellfold "Skellfold and the high quarry" {
   Description "A slate-quarrying hamlet under the fell, and the old workings above it, in the first week of snow.".
 
   Place fells "The Skell fells" is region.
-  Place hamlet "Skellfold" is settlement within fells at 0, 0.
-  Place fellside "The fellside" is wilderness within fells at 1, 0.
-  Place quarry "Skellfold high quarry" is site within fells at 2, 0.
+  Place hamlet "Skellfold" is settlement within fells.
+  Place fellside "The fellside" is wilderness within fells.
+  Place quarry "Skellfold high quarry" is site within fells.
   Place workings "The old workings" is level within quarry.
   Place deep "The lower gallery" is level within quarry.
   Place cottage "Marrit's cottage" is building within hamlet.
   Place chapel_house "The fell chapel" is building within hamlet.
-  Place cottage_room "the cottage" is room within cottage at 0, 0.
-  Place chapel "the fell chapel" is room within chapel_house at 2, 0.
-  Place green "Skellfold green" is room within hamlet at 1, 0.
-  Place lane_foot "the foot of the beck lane" is room within fellside at 0, 1.
-  Place fell_track "the shepherds' track" is room within fellside at 0, 0.
-  Place quarry_floor "the quarry floor" is room within quarry at 0, 1.
-  Place smithy "the quarry smithy" is room within quarry at 0, 0.
-  Place adit "the adit mouth" is room within workings at 1, 1.
-  Place upper_gallery "the upper gallery" is room within workings at 2, 1.
-  Place incline_top "the head of the tub incline" is room within workings at 1, 2.
-  Place lower_gallery "the lower gallery" is room within deep at 2, 2.
-  Place drowned_drift "the drowned drift" is room within deep at 3, 2.
+  Place cottage_room "the cottage" is room within cottage.
+  Place chapel "the fell chapel" is room within chapel_house.
+  Place green "Skellfold green" is room within hamlet.
+  Place lane_foot "the foot of the beck lane" is room within fellside.
+  Place fell_track "the shepherds' track" is room within fellside.
+  Place quarry_floor "the quarry floor" is room within quarry.
+  Place smithy "the quarry smithy" is room within quarry.
+  Place adit "the adit mouth" is room within workings.
+  Place upper_gallery "the upper gallery" is room within workings.
+  Place incline_top "the head of the tub incline" is room within workings.
+  Place lower_gallery "the lower gallery" is room within deep.
+  Place drowned_drift "the drowned drift" is room within deep.
 
   Passage cottage_door "the cottage door" is door between cottage_room and green.
   Passage chapel_door "the chapel door" is door between chapel and green.

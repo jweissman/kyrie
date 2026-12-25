@@ -11,7 +11,7 @@ describe('a condition on holding a kind of the catalog\'s', () => {
   it('is read, and offered to one who holds it', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'hd/site.kyr': `Module hd "Held" { Place field "Field" is wilderness.
-        Place cellar "the cellar" is room within field at 0, 0. Company party "You" of 1 at cellar.
+        Place cellar "the cellar" is room within field. Company party "You" of 1 at cellar.
         Action read_wall(actor: group, site: place) "Read the writing on the wall by candlelight" {
           Requires at(actor, site) and holding(actor, candle). Result "It says nothing kind.". } }`,
       'hd/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],

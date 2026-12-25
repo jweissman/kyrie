@@ -11,7 +11,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // (RunnerFidelity: it brings its change) holds. (This had pinned the producer as the thing's `wonder_…` id, which only
 // the generators write; the marvel is now typed, as its author declares it: AT-01, test/small/marvel-typed.)
 const glade = `
-  Place glade "the glade" is room at 0, 0 outdoors.
+  Place glade "the glade" is room outdoors.
   Company party "You" of 1 at glade.
   Thing wonder_stone "a standing stone humming" at glade is scenery {
     Marvel.
@@ -24,7 +24,7 @@ const glade = `
 // A marvel of more than one act: each is a row of the scene (DR-397), and the one that meets it bears what its likeness
 // does (the adit's seam, kept by kindling it: OR-10745, seen when the two were folded under the seam's own row).
 const drift = `
-  Place drift "the old drift" is room at 0, 0.
+  Place drift "the old drift" is room.
   Company party "You" of 1 at drift.
   Thing seam "a seam of pale ore" at drift is scenery {
     Marvel.

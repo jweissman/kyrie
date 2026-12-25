@@ -9,7 +9,7 @@ import type { Aspect } from '../../src/presentation/glance-types';
 // What keeps a mark's promise is said once, by the setting's Atlas (Keeps, data/rules/atlas.mercy), in the kinds of
 // thing the engine types as coming of an act (ActAnswers); every judge of a promise reads that (OR-10740, DR-369).
 const world = `
-  Place glade "the glade" is room at 0, 0 outdoors.
+  Place glade "the glade" is room outdoors.
   Company party "You" of 1 at glade.
   Initially Set quantity(party, gold) to 9.
   Thing gate "a wicket gate" at glade is scenery { State shut "A wicket gate, shut.". State open "A wicket gate, open.". }

@@ -4,13 +4,13 @@ import { Tiny } from '../support/tiny';
 // Out in the country with no aim followed, and every way on from here taken, the way toward a town leads (OR-11106):
 // kite's cleric, the drover's oxen avenged, had gone to and fro on a fell till the page led nowhere.
 const country = `
-  Place town "Brookfast" is settlement at 0, 0.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place wild "the fells" is wilderness at 1, 0.
-  Place lane "the lane" is room within wild at 0, 0 outdoors.
-  Place fell "the fell" is room within wild at 1, 0 outdoors.
-  Place hut "the summer hut" is room within wild at 2, 0 outdoors.
-  Place den "the den" is room within wild at 1, 1 outdoors.
+  Place town "Brookfast" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place wild "the fells" is wilderness.
+  Place lane "the lane" is room within wild outdoors.
+  Place fell "the fell" is room within wild outdoors.
+  Place hut "the summer hut" is room within wild outdoors.
+  Place den "the den" is room within wild outdoors.
   Passage out "the town road" is road between green and lane.
   Passage up "the fell path" is path between lane and fell.
   Passage on "the hut path" is path between fell and hut.
@@ -34,17 +34,17 @@ describe('with no aim, out in the country', () => {
 // stone of Joygate's round hall beyond him, was led out of it, and from the road below straight back to Joygate, whose
 // other way in, the raiders' cave, was all the page read of the place: nine times in forty moves.
 const hill = `
-  Place town "Brookfast" is settlement at 0, 0.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place wild "the fells" is wilderness at 1, 0.
-  Place road "the hill road" is room within wild at 0, 0 outdoors.
-  Place gate "Joygate" is room within wild at 1, 0 outdoors.
+  Place town "Brookfast" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place wild "the fells" is wilderness.
+  Place road "the hill road" is room within wild outdoors.
+  Place gate "Joygate" is room within wild outdoors.
   Place barrow "the old hall" is site within wild.
-  Place porch "the porch" is room within barrow at 0, 0 indoors.
-  Place round "the round hall" is room within barrow at 1, 0 indoors.
-  Place inner "the inner room" is room within barrow at 2, 0 indoors.
+  Place porch "the porch" is room within barrow indoors.
+  Place round "the round hall" is room within barrow indoors.
+  Place inner "the inner room" is room within barrow indoors.
   Place cave "the raiders' cave" is site within wild.
-  Place mouth "the cave mouth" is room within cave at 0, 0 indoors.
+  Place mouth "the cave mouth" is room within cave indoors.
   Passage out "the town road" is road between green and road.
   Passage up "the hill path" is path between road and gate.
   Passage in "the old door" is doorway between gate and porch.

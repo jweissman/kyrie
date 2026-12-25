@@ -20,9 +20,9 @@ import { Tiny } from '../support/tiny';
 // ("view in journal" next to Your aim perhaps)"). The engine says which words are a link and to whom or where
 // (AimNamed), and makes the page each opens (KnownEntry); a client draws both and finds no name itself.
 const town = `
-  Place elmham "Elmham" is settlement at 0, 0.
-  Place square "the market square" is room within elmham at 0, 0 outdoors.
-  Place mill "Dunmill" is room at 4, 0 outdoors.
+  Place elmham "Elmham" is settlement.
+  Place square "the market square" is room within elmham outdoors.
+  Place mill "Dunmill" is room outdoors.
   Passage road "the mill road" is path between square and mill.
   Company party "You" of 1 at square.
   Person owain "Owain" at square { Role "a drover". Ancestry human. Peaceable. Pronouns he. }

@@ -8,11 +8,11 @@ import { Doable } from '../../src/presentation/doable';
 // own words now, for every client (the runner, the terminal, the page). A town of three rooms off its green, the
 // company come back to the green from the far end.
 const town = `
-  Place town "the town" is settlement at 0, 0.
-  Place green "the green" is room within town at 1, 1 outdoors.
-  Place inn "the inn" is room within town at 1, 0.
-  Place lane "the lane" is room within town at 2, 1 outdoors.
-  Place mill "the mill" is room within town at 3, 1.
+  Place town "the town" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place inn "the inn" is room within town.
+  Place lane "the lane" is room within town outdoors.
+  Place mill "the mill" is room within town.
   Passage inn_door "the inn's door" is door between inn and green.
   Passage lane_end "the lane's end" is path between green and lane.
   Passage mill_door "the mill's door" is door between lane and mill.

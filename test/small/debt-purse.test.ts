@@ -10,8 +10,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // waited on by selling (ProcessWaits.coin), never by every reward. An inn, an old man who would be walked home, a road.
 const inn = `
   Place vale "the vale" is settlement.
-  Place inn "the taproom" is room within vale at 0, 0 indoors.
-  Place lane "the lane" is room within vale at 1, 0 outdoors.
+  Place inn "the taproom" is room within vale indoors.
+  Place lane "the lane" is room within vale outdoors.
   Passage door "the inn door" is door between inn and lane.
   Company party "You" of 1 at inn.
   Person old "Osmund" at inn { Role "an old man with a stick". Ancestry human. Peaceable. Pronouns he. }
@@ -22,7 +22,7 @@ const inn = `
 
 // A den cleared, with the coin among the bones (data/situations/den): the search is the dead beasts' act.
 const den = `
-  Place howe "Marsh Howe" is room at 0, 0 outdoors.
+  Place howe "Marsh Howe" is room outdoors.
   Company party "You" of 1 at howe.
   Relation looted(group).
   Person beasts "the rats" at howe { Role "rats, fat and bold". Species rat. Numbers 1. Level 1. Lair howe. }
@@ -37,7 +37,7 @@ const den = `
 // ring come to lie there later, to be taken up (OR-1504).
 const store = `
   Place vale "the vale" is settlement.
-  Place shop "the store" is room within vale at 0, 0 indoors.
+  Place shop "the store" is room within vale indoors.
   Company party "You" of 1 at shop.
   Person levan "Levan" at shop { Role "a storekeeper". Ancestry human. Peaceable. Pronouns she. Sells torch for 1 coin from 6. }
   Initially Assert buysValuables(levan). Initially Set purse(levan) to 600. Initially Set quantity(levan, gold) to 600.

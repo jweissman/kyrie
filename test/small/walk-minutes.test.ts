@@ -11,11 +11,11 @@ import { Played } from '../support/played';
 // whole country for it).
 const town = `
   Place hythe "Hythe" is settlement.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place lane "the lane" is room within hythe at 1, 0 outdoors.
-  Place quay "the quay" is room within hythe at 2, 0 outdoors.
-  Place mill "the mill" is room within hythe at 3, 1 outdoors.
-  Place smithy "the smithy" is room within hythe at 5, 2 outdoors.
+  Place green "the green" is room within hythe outdoors.
+  Place lane "the lane" is room within hythe outdoors.
+  Place quay "the quay" is room within hythe outdoors.
+  Place mill "the mill" is room within hythe outdoors.
+  Place smithy "the smithy" is room within hythe outdoors.
   Passage a "the green's edge" is path between green and lane.
   Passage b "the quay steps" is path between lane and quay.
   Passage c "the mill race" is path between quay and mill.

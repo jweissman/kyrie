@@ -4,10 +4,10 @@ Module hollins "Behind the Wainscot" {
   // on the house's doorstep, under its iron boot-scraper. Hollins stands over the village like a hill with windows.
   // Round the north side of the house the lane goes to the kitchen garden and the coal-hole.
   Place hollins_country "the Hollins country" is region.
-  Place moor "Scrape Moor" is wilderness within hollins_country at 0, 1.
-  Place bootscrape "Bootscrape" is settlement within hollins_country at 1, 1.
-  Place grounds "the grounds of Hollins" is wilderness within hollins_country at 2, 0.
-  Place hollins "Hollins" is settlement within hollins_country at 2, 1.
+  Place moor "Scrape Moor" is wilderness within hollins_country.
+  Place bootscrape "Bootscrape" is settlement within hollins_country.
+  Place grounds "the grounds of Hollins" is wilderness within hollins_country.
+  Place hollins "Hollins" is settlement within hollins_country.
   Initially Assert terrain(hollins_country, hills).
   // The house is twelve times the size of a house. Its rooms are countries; the places a company can stand in are
   // the places its people stand in: a ledge, a shelf, the space behind a skirting board.

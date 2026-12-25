@@ -15,9 +15,9 @@ import { Played } from '../support/played';
 // turned to or done lets it go. In a fight, within the battle's turn, the focus alone holds it (PlaySession.arm).
 // Setting-independent: a one-way chute on the kernel.
 const shaft = `
-  Place top "the top of the shaft" is room at 0, 0 underground.
-  Place pit "the bottom of the shaft" is room at 1, 0 underground.
-  Place gallery "the gallery" is room at 0, 1 underground.
+  Place top "the top of the shaft" is room underground.
+  Place pit "the bottom of the shaft" is room underground.
+  Place gallery "the gallery" is room underground.
   Passage chute "the chute" is shaft between top and pit one way.
   Passage stair "the stair" is passage between top and gallery.
   Company party "You" of 1 at top.

@@ -5,8 +5,8 @@ import { Tiny } from '../support/tiny';
 // oubliette's pit, lit, the grate bolted above, "The compass" was pressed and nothing changed, its Go opening on no way
 // to take. Every way shut, there is no compass; a way opened, there is.
 const pit = `
-  Place pit "the pit" is room at 0, 0 underground 1 down.
-  Place cellar "the cellar" is room at 1, 0 underground 1 down.
+  Place pit "the pit" is room underground 1 down.
+  Place cellar "the cellar" is room underground 1 down.
   Passage grate "the grate" is door between pit and cellar.
   Company party "You" of 1 at pit.
   Thing bolt "the bolt" on grate {

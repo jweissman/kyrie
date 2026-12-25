@@ -20,9 +20,9 @@ links: [{ id: 'run', a: 'court', b: 'passage', kind: 'passage', name: 'the low r
 const lines = DeepSounds.lines(layout, { id: 'dead', room: 'court', temperament: 'savage', kind: 'undead' });
 const at = (place: string) => lines.filter(l => new RegExp(`^ {2}Observe dead_\\w+ at ${place} `).test(l));
 const world = `
-  Place stair "the stair" is room at 0, 0 underground.
-  Place court "the forecourt" is room at 1, 0 underground.
-  Place passage "the long passage" is room at 2, 0 underground.
+  Place stair "the stair" is room underground.
+  Place court "the forecourt" is room underground.
+  Place passage "the long passage" is room underground.
   Passage way_in "the way in" is tunnel between stair and court.
   Passage run "the low run" is passage between court and passage.
   Person dead "the dead of the mound" at court { Role "the restless dead". Species zombie. Numbers 3. Level 1. Temperament savage. Lair court. }

@@ -5,9 +5,9 @@ import { Tiny } from '../support/tiny';
 // first"): from its top, by a company that can see, what lies below and whether anything moves there, once; a way
 // that comes back up asks no look, nor does a company in the dark.
 const pit = (below: string) => `
-  Place top "the top of the shaft" is room at 0, 0 underground.
-  Place pit "the bottom of the shaft" is room at 1, 0 underground.
-  Place gallery "the gallery" is room at 0, 1 underground.
+  Place top "the top of the shaft" is room underground.
+  Place pit "the bottom of the shaft" is room underground.
+  Place gallery "the gallery" is room underground.
   Passage chute "the chute" is shaft between top and pit one way.
   Passage stair "the stair" is passage between top and gallery.
   Company party "You" of 1 at top.

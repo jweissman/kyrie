@@ -13,9 +13,9 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // go to.
 const hythe = `
   Place hythe "Hythe" is settlement.
-  Place green "the green at Hythe" is room within hythe at 0, 0 outdoors.
-  Place plot "the plot by the stream" is room within hythe at 1, 0 outdoors.
-  Place market "the market" is room within hythe at 0, 1 outdoors.
+  Place green "the green at Hythe" is room within hythe outdoors.
+  Place plot "the plot by the stream" is room within hythe outdoors.
+  Place market "the market" is room within hythe outdoors.
   Passage footpath "the footpath" is door between green and plot.
   Passage lane "the market lane" is door between green and market.
   Company party "You" of 1 at green.

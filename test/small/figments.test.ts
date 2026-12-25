@@ -6,8 +6,8 @@ import { Tiny } from '../support/tiny';
 // sense it fools, it is just as it seems. The SRD's illusions are this ladder: ghost sound fools hearing, silent image
 // sight, minor image both, major image every sense.
 const kyr = (fools: string) => `
-  Place hall "the hall" is room at 0, 0.
-  Place beyond "the room beyond" is room at 1, 0.
+  Place hall "the hall" is room.
+  Place beyond "the room beyond" is room.
   Company party "You" of 1 at hall.
   Entity wall: fact "a wall of dressed stone".
   Initially Assert at(wall, hall). ${fools}

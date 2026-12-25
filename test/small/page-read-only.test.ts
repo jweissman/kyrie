@@ -10,9 +10,9 @@ import { LedUnchosen } from '../../src/presentation/led-unchosen';
 // player still reads, tells it as an opening, and had put rows no page had drawn into that memory in place of those the
 // player saw; which it was turned on whether the reading ahead came through before the next press.
 const row = `
-  Place hall "the hall" is room at 0, 0 indoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
-  Place tower "the tower" is room at 2, 0 indoors.
+  Place hall "the hall" is room indoors.
+  Place yard "the yard" is room outdoors.
+  Place tower "the tower" is room indoors.
   Passage gate "the gate" is door between hall and yard.
   Passage stair "the stair" is door between hall and tower.
   Company party "You" of 1 at hall.

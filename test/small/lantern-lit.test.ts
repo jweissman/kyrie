@@ -12,8 +12,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // offered as a light, the provisions saying "1 torch, 2 candles to spare"): the sale, the pack and the provisions
 // say it wants oil; with a flask of oil it is filled and lit in the dark, first.
 const shop = `
-  Place shop "the shop" is room at 0, 0.
-  Place cellar "the cellar" is room at 1, 0 underground.
+  Place shop "the shop" is room.
+  Place cellar "the cellar" is room underground.
   Passage stair "the stair" is passage between shop and cellar.
   Initially Assert unlit(cellar).
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.

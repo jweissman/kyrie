@@ -1,11 +1,11 @@
 Module counting_house "A counting-house with a strongroom" {
   Description "A test fixture for the clerk and the key: a clerk with the strongroom key in his coat, a desk, a porter who serves him, a strongroom whose lock only that key opens, a back door barred on the inside, and a dog in the yard.".
   Place country "The fixture country" is region.
-  Place town "the town" is settlement within country at 0, 0.
-  Place street "the street" is room within town at 0, 0.
-  Place office "the counting-house" is room within town at 1, 0.
-  Place strongroom "the strongroom" is room within town at 2, 0.
-  Place yard "the yard" is room within town at 1, 1.
+  Place town "the town" is settlement within country.
+  Place street "the street" is room within town.
+  Place office "the counting-house" is room within town.
+  Place strongroom "the strongroom" is room within town.
+  Place yard "the yard" is room within town.
   Passage front_door "the front door" is door between street and office.
   Passage strong_door "the strongroom door" is door between office and strongroom.
   Passage back_door "the back door" is door between yard and office.

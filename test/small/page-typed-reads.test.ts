@@ -55,7 +55,7 @@ describe('the page reads the engine\'s fields, not its words', () => {
   // Each slot of prepared spells has what could be prepared in place of it beside it: the swap whose acts put that
   // spell out (Choice.instead, prepare_spell's outgoing), never the group whose words begin "In place of <its name> (".
   it('sets each swap beside the slot whose spell it puts out', async () => {
-    const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.';
+    const yard = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.';
     for (const level of [1, 5]) {
       const t = await Tiny.start(yard, { horizon: ['care'], party: [{ name: 'Averil', raceId: 'elf', classId: 'mage', level,
         backgroundId: 'sage' }] });

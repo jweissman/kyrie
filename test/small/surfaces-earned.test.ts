@@ -22,7 +22,7 @@ import type { RailLens } from '../../src/presentation/glance-types';
 // after act I (OR-1880).
 // The screen says what is earned (Screen.surfaces), and a save from before earning was said is brought up to date,
 // not refused.
-const rooms = 'Place yard "the yard" is room at 0, 0 outdoors. Place books "the reading room" is room at 1, 0. '
+const rooms = 'Place yard "the yard" is room outdoors. Place books "the reading room" is room. '
   + 'Passage door "the door" is door between yard and books. Initially Assert library(books). '
   + 'Company party "You" of 1 at yard.';
 const earned = (t: Tiny) => t.world.related('earned', 'party').map(r => r.args[1]).sort();

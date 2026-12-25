@@ -9,7 +9,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { pages:
 // the world after it, not the page of each hour, spend half as long on the wait. A shearing yard where the bell is
 // rung in the fourth hour, the old shearer dies in the fifth, and the cart comes in at the end.
 const yard = `
-  Place yard "the shearing yard" is room at 0, 0 outdoors.
+  Place yard "the shearing yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person gaffer "the Gaffer" at yard { Role "the old shearer". Ancestry human. Peaceable. Pronouns he. }
   Event bell near gaffer when watch(clock) >= 20 "The bell is rung for the shearers.".

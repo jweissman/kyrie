@@ -14,8 +14,8 @@ import { Played } from '../support/played';
 // over forty years of silver under the race; and the shop where the mother candle is).
 const hall = `
   Place town "the town" is settlement.
-  Place hall "the cloth-hall" is room within town at 0, 0 indoors.
-  Place store "the back store, behind the bales" is room within town at 1, 0 indoors.
+  Place hall "the cloth-hall" is room within town indoors.
+  Place store "the back store, behind the bales" is room within town indoors.
   Passage door "the door" is door between hall and store.
   Company party "You" of 1 at hall.
   Entity tally: fact "A tally-stick is pushed into a crack behind the bales, notched for a debt nobody has paid.".

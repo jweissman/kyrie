@@ -8,7 +8,7 @@ import { ChoiceList } from '../../src/presentation/choice-list';
 // the command's spelling, and a choice that had dropped it had left those readers reading nothing.
 const hall = `
   Place vale "the vale" is settlement.
-  Place hall "the bone hall" is room within vale at 0, 0 outdoors.
+  Place hall "the bone hall" is room within vale outdoors.
   Company party "You" of 1 at hall.
   Thing casket "a casket" at hall { State open_c "A casket stands open on a ledge of bone.". Holds. }
   Goal false.`;

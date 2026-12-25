@@ -9,7 +9,7 @@ import type { Leaf } from '../../src/presentation/narrator';
 // only the sentences the opening told are left out, the rest of a line kept; and where nothing of the place is left,
 // its own distinctive line, else the first of its telling not told, else its first sentence. Proved on the engine's
 // telling, which every client draws (the page, the terminal, the Spectrum: SceneTold, OR-2413).
-const world = `Place green "the green" is room at 0, 0 outdoors. Company party "You" of 1 at green.`;
+const world = `Place green "the green" is room outdoors. Company party "You" of 1 at green.`;
 const told = (parts: ToldPart[]) => parts.flatMap(p => p.kind === 'setting' || p.kind === 'place' ? p.lines : []);
 const scene = async (situation: string[], beats: string[], sight?: string) => {
   const t = await Tiny.start(world, { horizon: [] }), leaf: Leaf = {

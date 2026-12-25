@@ -17,7 +17,7 @@ import { CharacterCarries } from '../../../web/reader/character-carries';
 // has its cell in the body plan, in the body's order; a ring worn fills one of two ring cells, two fill both; the worn
 // cells and the pack's things in use are the same set; how much is carried is what the rules read; and a torch put
 // out in daylight is said as carried, with what is left of it, never as lit (OR-8008), lit again somewhere unlit.
-const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.';
+const yard = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.';
 const life = () => Tiny.start(yard, { horizon: [], party: [{ name: 'Averil', raceId: 'human', classId: 'warrior',
   weapon: 'longsword', armor: 'leather', gear: ['ring_of_minor_protection', 'ring_of_minor_strength', 'torch', 'rope'] }] });
 type Life = Awaited<ReturnType<typeof life>>;

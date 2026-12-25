@@ -12,17 +12,17 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // again by the way it opens. A keep's mouth on the moor, its breach a climb into the bailey; a chandler at the lane,
 // walked through on the way.
 const keep = `
-  Place moor "the moor" is wilderness at 0, 0.
-  Place lane "the lane" is room within moor at 0, 1 outdoors.
-  Place mouth "before the keep's gate" is room within moor at 0, 0 outdoors.
-  Place keep "the keep" is site within moor at 1, 0.
-  Place bailey "the bailey" is room within keep at 1, 0 outdoors.
+  Place moor "the moor" is wilderness.
+  Place lane "the lane" is room within moor outdoors.
+  Place mouth "before the keep's gate" is room within moor outdoors.
+  Place keep "the keep" is site within moor.
+  Place bailey "the bailey" is room within keep outdoors.
   Passage track "the track" is path between lane and mouth.
   Passage breach "a breach in the curtain wall" is climb between mouth and bailey needing climbing or rope.
   Person nest "Nest" at lane { Role "a chandler". Peaceable. Pronouns she. Sells rope for 2 coin from 3. }
   Initially Set quantity(party, gold) to 5.
   Objective spoil when quantity(party, gold) < 50 toward mouth "Find what could pay your debt: the keep, perhaps.".
-  Place bailey_store "the store" is room within keep at 2, 0 indoors.
+  Place bailey_store "the store" is room within keep indoors.
   Passage store_door "the store door" is door between bailey and bailey_store.
   Company party "You" of 1 at lane.
   Goal false.`;

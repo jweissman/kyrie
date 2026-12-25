@@ -4,8 +4,8 @@ import { Tiny } from '../support/tiny';
 // What is needed knows what the company can do: in the dark with a torch in the pack, "No light" beside "light the
 // torch" had the player arbitrate between the two (the blind playtest, 13 November). Said as it is, and lit, not said.
 const hall = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place hall "the dark hall" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place hall "the dark hall" is room indoors.
   Passage door "the hall door" is door between yard and hall.
   Initially Assert unlit(hall).
   Company party "You" of 1 at yard.

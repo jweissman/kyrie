@@ -8,7 +8,7 @@ import { RuntimeCapabilities } from '../../src/campaign/runtime-capabilities';
 // own. Passed only where each lookup answers as it did and the capabilities are the same by content; refused, where a
 // lookup does not, in the words of a check that never met it (the oracle's).
 const kyr = (n: number) => `Module m "m" {
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Entity bell: fact "A bell.".
   Relation rung(entity).

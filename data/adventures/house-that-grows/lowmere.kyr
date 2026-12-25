@@ -1,8 +1,8 @@
 Module hhg "The House That Grows" {
-  Place causeway "the crater causeway" is room within causeway_country at 0, 0.
-  Place pond_arc "Lowmere's pond arc" is room within lowmere at 1, 1.
+  Place causeway "the crater causeway" is room within causeway_country.
+  Place pond_arc "Lowmere's pond arc" is room within lowmere.
   Place sennu_house "the house with the red door" is building within lowmere.
-  Place sennu_kitchen "a cord-weaver's kitchen" is room within sennu_house at 1, 2.
+  Place sennu_kitchen "a cord-weaver's kitchen" is room within sennu_house.
   Passage west_road "the west causeway" is causeway between rim and causeway running west taking 2 hours.
   Passage lowmere_road "the causeway into Lowmere" is causeway between causeway and pond_arc taking 2 hours.
   Passage red_door "the red door" is door between pond_arc and sennu_kitchen.
@@ -14,6 +14,6 @@ Module hhg "The House That Grows" {
     Assert reunited(quill).
   }
   Relation reunited(group).
-  Place offstage "elsewhere" is site within strewnfield at 3, 3.
-  Place nowhere "nowhere" is room within offstage at 0, 0.
+  Place offstage "elsewhere" is site within strewnfield.
+  Place nowhere "nowhere" is room within offstage.
 }

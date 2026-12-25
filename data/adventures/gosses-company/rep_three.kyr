@@ -8,12 +8,12 @@ Module pentrice "Gosse's Company" {
   // gave the Salt-Wives one line about a Marshal; this is the other half of the shape: the prediction that is made
   // true by the people sent to check it.
   // c2 = complicity: the count of things the company did that the prophecy needed.
-  Place moor "the Cairnholt moor" is wilderness within wend at 3, 0.
-  Place moor_cairns "the Three Cairns" is room within moor at 0, 1 outdoors.
-  Place ck_yard "Cairnholt's yard" is room within moor at 1, 1 outdoors.
-  Place ck_hall "Cairnholt's hall" is room within moor at 2, 1.
-  Place ck_stair "the keep stair" is room within moor at 2, 0.
-  Place ck_chamber "the Warden's chamber" is room within moor at 3, 0.
+  Place moor "the Cairnholt moor" is wilderness within wend.
+  Place moor_cairns "the Three Cairns" is room within moor outdoors.
+  Place ck_yard "Cairnholt's yard" is room within moor outdoors.
+  Place ck_hall "Cairnholt's hall" is room within moor.
+  Place ck_stair "the keep stair" is room within moor.
+  Place ck_chamber "the Warden's chamber" is room within moor.
   Passage mo_yard "the peat track to the keep" is path between moor_cairns and ck_yard taking 30 minutes.
   Passage ck_door "the hall door" is door between ck_yard and ck_hall.
   Passage ck_up "the keep stair" is path between ck_hall and ck_stair.

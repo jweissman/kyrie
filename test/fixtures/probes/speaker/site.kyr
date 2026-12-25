@@ -1,7 +1,7 @@
 Module speaker "A priest who answers, while able" {
   Place parish "the parish" is settlement.
-  Place shrine "the shrine" is room within parish at 0, 0.
-  Place vestry "the vestry" is room within parish at 1, 0.
+  Place shrine "the shrine" is room within parish.
+  Place vestry "the vestry" is room within parish.
   Passage vestry_door "the vestry door" is door between shrine and vestry.
   Company party "You" of 1 at shrine.
   Person priest "Brother Anselm" at shrine {

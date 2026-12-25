@@ -82,7 +82,7 @@ describe('the one who buys what the wild gives', () => {
   // the room of that name in the deep below, and never found her (OR-11210). It is her mother she sends them to look
   // for: the bell, she is sure, went off in a tinker's sack (data/situations/missing-bell).
   it('makes an aim of where to look, whose gold goes to the stair and to the search, past a room called its foot', async () => {
-    const t = await bound('Place oak_low "the foot of the stair" is room within oak at 1, 8 underground. '
+    const t = await bound('Place oak_low "the foot of the stair" is room within oak underground. '
       + 'Passage oak_lower "the lower steps" is steps between oak_ud and oak_low.');
     await t.play('^Say you go better alone');
     await down(t, '>t__oak_low', '>t__oak_ud');

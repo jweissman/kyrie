@@ -140,7 +140,7 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // ── Captain Harrow, his men, and a debt ───────────────────────────────────────────────────────────────────────
-  Place wreck_camp "the Coldharbour camp" is room within s_delta at 1, 2 outdoors.
+  Place wreck_camp "the Coldharbour camp" is room within s_delta outdoors.
   Passage delta_wreck "the tide-line track" is path between delta_edge and wreck_camp taking 20 minutes.
   Topic harrow_story with harrow "Ask Captain Harrow how he came to Sarn" when knows(actor, harrow_known) and not harrowStory(wapshotts) once {
     Says "'I kept lions for Cordelia Sallow for twelve years,' says Harrow. 'I lost one. Not to a bite; to a draught. She dismissed me with a month's wages and a reference, and the reference was true, which is worse.' He nods at the four men at their mugs. 'They were my stable lads. They came with me because they are owed. I shall pay them out of the first calf.' He does not look at them. 'Tell me honestly. Would you leave four men on a beach for a principle?'".

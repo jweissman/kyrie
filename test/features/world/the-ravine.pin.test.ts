@@ -17,9 +17,9 @@ import { GoldBreach } from '../../support/gold-breach';
 // what the House is counting toward.
 describe('the ravine, staged', () => {
   const ruin = (given = '') => `Module t "A ruin the ground gave way in" {
-  Place floor "the foot of the cut" is room at 0, 0 underground.
-  Place gallery "the engine gallery" is room at 0, 1 underground.
-  Place landing "the landing" is room at 0, 2 outdoors.
+  Place floor "the foot of the cut" is room underground.
+  Place gallery "the engine gallery" is room underground.
+  Place landing "the landing" is room outdoors.
   Initially Assert unlit(floor).
   Company party "You" of 1 at floor.
   Person mab "Mab" nowhere { Role "a salvager who fell with you". Pronouns she. Peaceable. Ancestry human. Calling thief. }
@@ -140,9 +140,9 @@ ${given}  }
 // he takes it. At every move the gold keeps its contract (GoldBreach).
 describe("the ravine's knot", () => {
   const ruin = `Module t "A ruin the ground gave way in" {
-  Place floor "the foot of the cut" is room at 0, 0 underground.
-  Place gallery "the engine gallery" is room at 0, 1 underground.
-  Place landing "the lip" is room at 0, 2 outdoors.
+  Place floor "the foot of the cut" is room underground.
+  Place gallery "the engine gallery" is room underground.
+  Place landing "the lip" is room outdoors.
   Initially Assert unlit(floor).
   Company party "You" of 1 at floor.
   Person mab "Mab" nowhere { Role "a salvager who fell with you". Pronouns she. Peaceable. Ancestry human. Calling thief. }

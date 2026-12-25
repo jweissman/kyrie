@@ -7,7 +7,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 // it had known the roll by its words, "… is here." or "Here are …", and so dropped an author's own line that ended so
 // (AR-05: text inference in the page).
 const yard = `
-  Place yard "the mill yard" is room at 0, 0 outdoors.
+  Place yard "the mill yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person bask "Bask" at yard { Role "a corn-factor". Ancestry human. Peaceable. Pronouns he. }
   Thing cart "the miller's cart" at yard { State waiting "The miller's cart is here.". }

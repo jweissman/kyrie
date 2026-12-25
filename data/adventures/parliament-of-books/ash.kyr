@@ -1,9 +1,9 @@
 Module calamy "A Parliament of Books" {
   // ── The Cinderfield: the underside of the Commonplace. ──
-  Place cinder_country "the Cinderfield" is wilderness within commonplace at 0, 3 elsewhere.
-  Place char_edge "the burned edge" is room within cinder_country at 0, 0.
-  Place cinderfield "the Cinderfield" is room within cinder_country at 0, 1.
-  Place hearth "Pardoe's hearth" is room within cinder_country at 0, 2.
+  Place cinder_country "the Cinderfield" is wilderness within commonplace elsewhere.
+  Place char_edge "the burned edge" is room within cinder_country.
+  Place cinderfield "the Cinderfield" is room within cinder_country.
+  Place hearth "Pardoe's hearth" is room within cinder_country.
   Initially Assert planeRoom(char_edge). Initially Assert planeRoom(cinderfield). Initially Assert planeRoom(hearth).
   Passage burned_edge "the burned edge of the Foxing" is path between foxing_deep and char_edge taking 20 minutes.
   Passage ash_road "a road of ash" is path between char_edge and cinderfield taking 20 minutes.

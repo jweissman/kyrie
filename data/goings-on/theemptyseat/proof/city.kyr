@@ -5,8 +5,8 @@ Module seat_city "Dun Rìerdan, for the proof" {
   // drawing a world. In a world the chapter is laid over that city (data/scenarios/empty-seat.scenario.json); this
   // module is installed nowhere else.
   Place city "Dun Rìerdan" is region within imbar.
-  Place ward "the seven-tower ward" is settlement within city at 0, 0.
-  Place square "the bell square" is room within ward at 0, 0 outdoors.
+  Place ward "the seven-tower ward" is settlement within city.
+  Place square "the bell square" is room within ward outdoors.
   Initially Assert seatOf(dun_ri, ward).
   Company party "Your company" of 1 at square.
   Initially Set quantity(party, gold) to 10. Initially Set quantity(party, rations) to 2.

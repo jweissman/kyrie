@@ -21,7 +21,7 @@ const fight = async (kyr: string): Promise<Frame> => {
 describe('foes in their likenesses', () => {
   it('stand large where every foe has one', async () => {
     const f = await fight(`
-      Place cellar "the cellar" is room at 0, 0 indoors.
+      Place cellar "the cellar" is room indoors.
       Person band "the rats" at cellar { Role "rats". Species rat. Numbers 2. Level 1. Lair cellar. }
       Company party "You" of 1 at cellar.`);
     expect(f.combat!.foes.every(x => !!x.face)).toBe(true);

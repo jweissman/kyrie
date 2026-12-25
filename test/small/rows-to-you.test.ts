@@ -71,7 +71,7 @@ describe('a row of the one who plays', () => {
 });
 
 const yard = (n: number) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of ${n} at yard.
   Kind pin_kind "a cloak pin" is treasure worth 2 weighing 1.
   Item pin "your sister's cloak pin" is pin_kind at yard.
@@ -120,14 +120,14 @@ describe('the rows of a page', () => {
     expect(labels.filter(l => /Sibyl/.test(l))).toEqual([]);
   });
   it('light a torch in the dark: the player\'s own said as it is, a companion\'s by who carries it', async () => {
-    const dark = yard(2).replace('is room at 0, 0 outdoors.', 'is room at 0, 0 underground.\n  Initially Assert unlit(yard).');
+    const dark = yard(2).replace('is room outdoors.', 'is room underground.\n  Initially Assert unlit(yard).');
     const t = await Tiny.start(dark, { horizon: ['belongings', 'care'], party: [Rows.sibyl, Rows.bran] });
     const lights = Rows.of(t).filter(c => c.id.startsWith('light:')).map(c => c.label);
     expect(lights).toEqual(['Light a candle', 'Bran: light a torch']);
   });
   it('and the tallies of a fight say "you" of the one who plays, a card alone called by its name (OR-10998)', async () => {
     const t = await Tiny.start(`
-      Place yard "the yard" is room at 0, 0 outdoors.
+      Place yard "the yard" is room outdoors.
       Company party "You" of 2 at yard.
       Person goblins "the goblins" at yard { Role "raiders". Species goblin. Numbers 5. Level 1. Temperament territorial. Lair yard. }
       Goal false.`, { horizon: ['inhabitants'], party: [Rows.sibyl, Rows.bran].map(m => ({ ...m, level: 3 })) });

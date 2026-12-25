@@ -7,8 +7,8 @@ tags: crime, recruitment
 ---
 SCENE street-debts at street
 ```kyr
-Place street "the street" is room at 0, 0 outdoors.
-Place alley "the alley" is room at 1, 0 outdoors.
+Place street "the street" is room outdoors.
+Place alley "the alley" is room outdoors.
 Passage gap "the gap between the houses" between street and alley.
 Company party "You" of 1 at street.
 Kind flower "a flower" is gear worth 1 weighing 0.

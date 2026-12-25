@@ -7,9 +7,9 @@ import { Tiny } from '../support/tiny';
 // went to the parley for standing at the aim's place. A door with a box under its stone, and three dangers watching it,
 // the boar warning the company off (an engagement: what is in front of it is answered first, OR-163).
 const door = `
-  Place moor "the moor" is room at 0, 0 outdoors.
-  Place keep "Gefeohtgaet" is site at 1, 0.
-  Place gate "the door of Gefeohtgaet" is room within keep at 0, 0 outdoors.
+  Place moor "the moor" is room outdoors.
+  Place keep "Gefeohtgaet" is site.
+  Place gate "the door of Gefeohtgaet" is room within keep outdoors.
   Passage track "the moor track" is path between moor and gate.
   Company party "You" of 1 at moor.
   Person rats "the rats in the gate" at gate { Role "rats, watching". Species rat. Numbers 2. Level 1. Lair gate. }

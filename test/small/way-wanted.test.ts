@@ -4,7 +4,7 @@ import { Tiny } from '../support/tiny';
 
 // Which way an act goes for an aim, and not only what it touches (Bearing; OR-11125, OR-11256): a bard's page had led
 // her to put her sister's pin back in the casket she had it from, and to take it out again, each a step of the aim.
-const yard = `Place hall "the hall" is room at 0, 0 indoors. Place yard "the yard" is room at 1, 0 outdoors.
+const yard = `Place hall "the hall" is room indoors. Place yard "the yard" is room outdoors.
   Passage door "the yard door" is door between hall and yard.
   Company party "You" of 1 at hall.
   Entity pin: entity "the pin". Entity casket: entity "the casket".

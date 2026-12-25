@@ -101,7 +101,7 @@ Module tallow "Tallow Deep" {
   Kind cook_book "Elspeth Noakes's receipt book" is document teaching cook_known_fact described "A fat book of receipts, greasy, tied with a bootlace, kept by the Company's cook. In the margins she has written who ate what.".
   Discovery cook_known_fact "The Company's cook wrote in the margin of every dinner who had taken seconds and who had not. Against the Foreman: Mr Carr does not eat when he is afraid. Against the night of the breaking-in: fifteen plates laid. Fourteen cold.".
   Item cook_book_item "Elspeth Noakes's receipt book" is cook_book at bothy hidden until cook_stone_seen.
-  Place bothy "the Brasiers' bothy" is room within foot at 0, 1 outdoors.
+  Place bothy "the Brasiers' bothy" is room within foot outdoors.
   Passage bothy_door "the bothy door" is door between garden and bothy.
   Discovery cook_stone_seen "Under the foxglove, a cook's stone; behind it, her bothy.".
   Observe cook_taught at garden when state(cook_stone, lying) "Under the foxglove a flat stone is cut with a spoon and a pot." teaches cook_stone_seen.

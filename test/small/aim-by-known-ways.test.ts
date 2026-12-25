@@ -6,9 +6,9 @@ import { Tiny } from '../support/tiny';
 // undercroft is: an arch hidden in the far wall until a fact is known, and the long way round by a cellar and its
 // trapdoor, walked once. Unfound, the arch is no way and the gold leads round by the cellar; found, it is the step.
 const undercroft = (found: boolean) => `
-  Place crypt "the undercroft" is room at 0, 0.
-  Place shrine "the shrine" is room at 1, 0.
-  Place cellar "the cellar" is room at 0, 1.
+  Place crypt "the undercroft" is room.
+  Place shrine "the shrine" is room.
+  Place cellar "the cellar" is room.
   Entity arch_found: fact "An arch is hidden in the far wall of the undercroft.".
   Passage arch "the arch in the far wall" is path between crypt and shrine hidden until arch_found.
   Passage door "the low door" is path between crypt and cellar.

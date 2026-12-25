@@ -2,7 +2,7 @@ Module season "The Patient Star" {
   // The Undersun (Tier II): an inverted citadel beneath the Late Sun, 300 metres across at its crown and 700 deep,
   // narrowing to a drilling tip. Every room is a moment cut from the plateau's past. Five rules: a room is a moment;
   // touch gives time; speech is laid; course-light doses; the name is the plan.
-  Place undersun "the Undersun" is site within ghessil at 5, 1.
+  Place undersun "the Undersun" is site within ghessil.
   Place crown "the Crown" is level within undersun.
   Place reach "the Seridane Reach" is level within undersun.
   Place silent_reach "the Silent Reach" is level within undersun.
@@ -11,28 +11,28 @@ Module season "The Patient Star" {
   Place shaft_foot "the foot of the shaft" is level within undersun.
   Place lreach "the Listeners' Reach" is level within undersun.
   Place tip "the Tip" is level within undersun.
-  Place crown_entry "where the Courses broke through" is room within crown at 1, 0 underground.
-  Place fall_chamber "the Fall" is room within crown at 0, 0 underground.
-  Place fire_heart "the heart of the fire" is room within crown at 0, 1 underground.
-  Place first_course "the First Course" is room within crown at 2, 0 underground.
-  Place burning_wood "the Burning Wood" is room within crown at 1, 1 underground.
-  Place crown_foot "the foot of the Crown" is room within crown at 1, 2 underground.
-  Place reach_head "the head of the Seridane Reach" is room within reach at 1, 0 underground.
-  Place granary_noon "the Granary at Noon" is room within reach at 0, 0 underground.
-  Place schism "the Council of the Schism" is room within reach at 2, 0 underground.
-  Place riot_hall "the Riot Hall" is room within reach at 1, 1 underground.
-  Place bathhouse "the Bathhouse" is room within reach at 0, 1 underground.
-  Place quarried "the Quarried Gallery" is room within reach at 2, 1 underground.
-  Place reach_foot "the foot of the Seridane Reach" is room within reach at 1, 2 underground.
-  Place shaft_top "the top of the shaft" is room within silent_reach at 0, 0 underground.
-  Place plumb_mouth "the Plumb's mouth" is room within shaft_600 at 0, 1 underground.
-  Place saro_stair "the top of Saro's stair" is room within shaft_700 at 0, 2 underground.
-  Place shaft_bottom "the bottom of the shaft" is room within shaft_foot at 0, 3 underground.
-  Place lreach_head "the head of the Listeners' Reach" is room within lreach at 1, 0 underground.
-  Place breach_moment "the Breach, stopped" is room within lreach at 0, 0 underground.
-  Place keystone_gallery "the Keystone Gallery" is room within lreach at 2, 0 underground.
-  Place fair_moment "the Fair" is room within lreach at 1, 1 underground.
-  Place tip_dome "the Tip" is room within tip at 0, 0 underground.
+  Place crown_entry "where the Courses broke through" is room within crown underground.
+  Place fall_chamber "the Fall" is room within crown underground.
+  Place fire_heart "the heart of the fire" is room within crown underground.
+  Place first_course "the First Course" is room within crown underground.
+  Place burning_wood "the Burning Wood" is room within crown underground.
+  Place crown_foot "the foot of the Crown" is room within crown underground.
+  Place reach_head "the head of the Seridane Reach" is room within reach underground.
+  Place granary_noon "the Granary at Noon" is room within reach underground.
+  Place schism "the Council of the Schism" is room within reach underground.
+  Place riot_hall "the Riot Hall" is room within reach underground.
+  Place bathhouse "the Bathhouse" is room within reach underground.
+  Place quarried "the Quarried Gallery" is room within reach underground.
+  Place reach_foot "the foot of the Seridane Reach" is room within reach underground.
+  Place shaft_top "the top of the shaft" is room within silent_reach underground.
+  Place plumb_mouth "the Plumb's mouth" is room within shaft_600 underground.
+  Place saro_stair "the top of Saro's stair" is room within shaft_700 underground.
+  Place shaft_bottom "the bottom of the shaft" is room within shaft_foot underground.
+  Place lreach_head "the head of the Listeners' Reach" is room within lreach underground.
+  Place breach_moment "the Breach, stopped" is room within lreach underground.
+  Place keystone_gallery "the Keystone Gallery" is room within lreach underground.
+  Place fair_moment "the Fair" is room within lreach underground.
+  Place tip_dome "the Tip" is room within tip underground.
   // Course-light: every room of the Undersun is direct light for dose, and every room is laid.
   Initially Assert litGround(crown_entry). Initially Assert litGround(fall_chamber). Initially Assert litGround(fire_heart).
   Initially Assert litGround(first_course). Initially Assert litGround(burning_wood). Initially Assert litGround(crown_foot).

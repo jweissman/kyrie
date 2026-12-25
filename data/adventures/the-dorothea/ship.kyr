@@ -8,27 +8,27 @@ Module dorothea "The Dorothea" {
   Place reach "the Near Reach" is region.
   Initially Assert terrain(reach, archipelago).
   Entity land_sea: landkind "open water". Entity land_reef: landkind "reef".
-  Place sound "the Sound" is wilderness within reach at 0, 1.
-  Place open_sea "open water" is wilderness within reach at 1, 1.
-  Place ness_roads "Port Ness roads" is wilderness within reach at 2, 2.
-  Place antler_race "the Antlers' race" is wilderness within reach at 3, 0.
-  Place teeth "the Combs" is wilderness within reach at 3, 1.
-  Place roads "Skerrow roads" is wilderness within reach at 4, 1.
+  Place sound "the Sound" is wilderness within reach.
+  Place open_sea "open water" is wilderness within reach.
+  Place ness_roads "Port Ness roads" is wilderness within reach.
+  Place antler_race "the Antlers' race" is wilderness within reach.
+  Place teeth "the Combs" is wilderness within reach.
+  Place roads "Skerrow roads" is wilderness within reach.
   Initially Assert landform(sound, land_sea). Initially Assert landform(open_sea, land_sea).
   Initially Assert landform(teeth, land_reef). Initially Assert landform(antler_race, land_peak).
   // The far calls lie off this chart (Ashkeld three days out, Mangrow five: a chart of them would be a hundred and
   // eighty cells wide), in a sea of their own that nobody walks to.
   Place sea "the Skerrow passage" is region.
-  Place lane "the passage" is wilderness within sea at 0, 0.
-  Place ashkeld_roads "Ashkeld roads" is room within lane at 7, 0.
-  Place mangrow_roads "Mangrow roads" is room within lane at 8, 0.
+  Place lane "the passage" is wilderness within sea.
+  Place ashkeld_roads "Ashkeld roads" is room within lane.
+  Place mangrow_roads "Mangrow roads" is room within lane.
   Place ship_region "the ketch Dorothea" is region.
-  Place hull_site "the Dorothea" is site within ship_region at 0, 0.
-  Place deck "the Dorothea's waist" is room within hull_site at 1, 1.
-  Place helm "the quarterdeck" is room within hull_site at 2, 1.
-  Place cabin "the captain's cabin" is room within hull_site at 3, 1.
-  Place forecastle "the forecastle" is room within hull_site at 0, 1.
-  Place hold "the hold" is room within hull_site at 1, 2.
+  Place hull_site "the Dorothea" is site within ship_region.
+  Place deck "the Dorothea's waist" is room within hull_site.
+  Place helm "the quarterdeck" is room within hull_site.
+  Place cabin "the captain's cabin" is room within hull_site.
+  Place forecastle "the forecastle" is room within hull_site.
+  Place hold "the hold" is room within hull_site.
   Passage ladder_aft "the ladder to the quarterdeck" is ladder between deck and helm.
   Passage cabin_door "the cabin door" is door between helm and cabin.
   Passage fore_hatch "the forecastle hatch" is door between deck and forecastle.

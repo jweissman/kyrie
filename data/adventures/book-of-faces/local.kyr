@@ -51,10 +51,10 @@ Module ombra "The Book of Faces" {
   // Lyle's booth is behind her stall in the arcade; Cosimo has a room over the umbrella-shops; and the Swap puts two
   // masks in a boat in the middle of the Cuff, which is a room for one night.
   Place lc_booth_house "the letter-writer's booth" is building within post_sleeve.
-  Place lc_booth "the letter-writer's booth" is room within lc_booth_house at 0, 0 indoors.
+  Place lc_booth "the letter-writer's booth" is room within lc_booth_house indoors.
   Place lc_dray_house "the lodging over Penhallow's" is building within drip_sleeve.
-  Place lc_dray_room "the room under the slates" is room within lc_dray_house at 4, 0 indoors.
-  Place lc_cuff "the middle of the Cuff" is room within drip_sleeve at 3, 4 outdoors.
+  Place lc_dray_room "the room under the slates" is room within lc_dray_house indoors.
+  Place lc_cuff "the middle of the Cuff" is room within drip_sleeve outdoors.
   Passage lc_booth_door "the booth's curtain" is doorway between arcade and lc_booth.
   Passage lc_dray_stair "the stair to the lodging" is stair between umbrella_row and lc_dray_room.
   Passage lc_cuff_way "the Swap ferry" is ferry between drip_landing and lc_cuff opening when lcBoatOut() "A ferry-stage with a chain across it, and a board: THE SWAP. FOR PAIRS ONLY, AT THE NINTH BELL OF THE FIFTH DAY.".

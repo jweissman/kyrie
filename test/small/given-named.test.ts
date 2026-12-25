@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // not the catalog's "Lantern". Review A's lantern, given for the rats, was filled twice over, "Wynn fills Lantern and
 // lights it." and "Wynn fills a lantern and lights it.", the act's words and its telling naming it two ways (T24-17).
 const adit = `
-  Place adit "the old adit" is room at 0, 0 underground.
+  Place adit "the old adit" is room underground.
   Initially Assert unlit(adit).
   Company party "You" of 1 at adit.
   Person bask "Bask" at adit { Role "a corn-factor". Ancestry human. Peaceable. Pronouns he. }
@@ -25,7 +25,7 @@ describe('a thing given', () => {
   });
   it('keeps the oil ready in daylight and burns it when the company enters the dark', async () => {
     const t = await Tiny.start(adit + `
-      Place green "the green" is room at 1, 0 outdoors.
+      Place green "the green" is room outdoors.
       Passage path "the adit path" is path between adit and green.`, { horizon: ['belongings', 'canon'] });
     await t.play('^Ask Bask for the lantern', '>green');
     const fill = t.journey.choices().find(c => c.command.startsWith('light_lamp('))!;

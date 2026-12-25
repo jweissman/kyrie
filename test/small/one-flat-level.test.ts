@@ -9,8 +9,8 @@ import type { Frame } from '../../src/creation/protocol';
 // place of a small walk (a thing with acts of its own, someone to talk to, a way with something in it), no row the
 // resting scene's frame holds carries rows of its own; a thing looked at and someone talked to are pages of their own.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place hall "the hall" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place hall "the hall" is room indoors.
   Passage arch "the arch" is door between yard and hall.
   Thing ring "the bronze ring" at yard {
     State loose "A bronze ring lies in the grass.". State turned "The bronze ring lies turned over.".

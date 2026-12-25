@@ -8,7 +8,7 @@ import { Tiny } from '../support/tiny';
 // endings, and its words as prose (what is seen, what rules say, what an act tells) and dialogue (what people say),
 // each text a page of sentences; only the work's own declarations, never the shared rules. A kitchen shows each kind.
 const kitchen = `
-  Place kitchen "the kitchen" is room at 0, 0 indoors. Place yard "the yard" is room at 1, 0 outdoors.
+  Place kitchen "the kitchen" is room indoors. Place yard "the yard" is room outdoors.
   Company party "You" of 1 at kitchen.
   Person brother "Wat" at kitchen { Role "your brother". Ancestry human. Peaceable. Pronouns he. }
   Topic father with brother "Ask Wat about Father" when true {

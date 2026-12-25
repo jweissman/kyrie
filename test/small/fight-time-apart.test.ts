@@ -11,7 +11,7 @@ import type { Frame } from '../../src/creation/protocol';
 describe('an act\'s engine time, with a fight in it', () => {
   it('leaves out the time the fight waited on the player', async () => {
     const t = await Tiny.start(`
-      Place cellar "the cellar" is room at 0, 0 indoors.
+      Place cellar "the cellar" is room indoors.
       Person band "the rats" at cellar { Role "rats". Species rat. Numbers 2. Level 1. Lair cellar. }
       Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' } as never] });
     const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });

@@ -12,7 +12,7 @@ class Guard {
   static start(body: string) {
     const files: Record<string, string> = {
       'wg/site.kyr': `Module wg "Write guard" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard. ${body} }`,
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard. ${body} }`,
       'wg/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],
         exports: { party: 'party' } }),
       'wg.campaign.json': JSON.stringify({ version: 1, name: 'wg', modules: [{ id: 'p', bundle: 'wg/module.json' }],

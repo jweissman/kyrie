@@ -24,8 +24,8 @@ import type { Leaf } from '../../src/presentation/fold';
 // title is its own intent. Every client reads them: the page draws the intent on a phone and says the rest on a second
 // look; the terminal prints the intent of a long row and says the rest on asking ("about 2").
 const world = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place taproom "the taproom" is room at 1, 0.
+  Place green "the green" is room outdoors.
+  Place taproom "the taproom" is room.
   Passage bell "the Bell's door" is door between green and taproom.
   Company party "You" of 1 at green.
   Entity rumour: fact "Something old is under the beeches".

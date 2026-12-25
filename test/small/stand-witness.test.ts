@@ -11,9 +11,9 @@ import { Obituary } from '../../src/narrative/obituary';
 // seen only after dark, had warned and come on at mid-afternoon, and the death page had said "as you went to wait a
 // while". A level-1 thief, by day: grey shapes seen by day warn; lights seen only after dark neither warn nor fall on.
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place dome "the dome" is room at 1, 0 outdoors.
-  Place graves "the empty graves" is room at 0, 1 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place dome "the dome" is room outdoors.
+  Place graves "the empty graves" is room outdoors.
   Passage path "the path up" is path between yard and dome.
   Passage lane "the lane" is path between yard and graves.
   Person day "the grey shapes" at dome { Role "grey shapes that walk the dome by day". Species wolf. Numbers 2. Level 2.

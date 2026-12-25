@@ -1,18 +1,18 @@
 Module skirl "The Skirl" {
   Place country "the Skirl country" is region within imbar.
-  Place gorsedown "Gorsedown" is settlement within country at 0, 0.
-  Place skirl "the Skirl" is wilderness within country at 1, 0.
-  Place hallamsey "Hallamsey" is settlement within country at 2, 0.
+  Place gorsedown "Gorsedown" is settlement within country.
+  Place skirl "the Skirl" is wilderness within country.
+  Place hallamsey "Hallamsey" is settlement within country.
   Place house "the cantor's house" is building within gorsedown.
-  Place road "the road into Gorsedown" is room within gorsedown at 0, 0 outdoors.
-  Place green "Gorsedown green" is room within gorsedown at 1, 0 outdoors.
-  Place kitchen "the cantor's kitchen" is room within house at 1, 1.
-  Place east_lip "the east lip of the Skirl" is room within skirl at 0, 0 outdoors.
-  Place stage_east "the ferry stage" is room within skirl at 0, 1 outdoors.
-  Place sounding "the sounding-hole" is room within skirl at 1, 1 outdoors.
-  Place stage_west "the west ferry landing" is room within skirl at 2, 1 outdoors.
-  Place west_lip "the west lip of the Skirl" is room within skirl at 2, 0 outdoors.
-  Place hall_green "Hallamsey green" is room within hallamsey at 0, 0 outdoors.
+  Place road "the road into Gorsedown" is room within gorsedown outdoors.
+  Place green "Gorsedown green" is room within gorsedown outdoors.
+  Place kitchen "the cantor's kitchen" is room within house.
+  Place east_lip "the east lip of the Skirl" is room within skirl outdoors.
+  Place stage_east "the ferry stage" is room within skirl outdoors.
+  Place sounding "the sounding-hole" is room within skirl outdoors.
+  Place stage_west "the west ferry landing" is room within skirl outdoors.
+  Place west_lip "the west lip of the Skirl" is room within skirl outdoors.
+  Place hall_green "Hallamsey green" is room within hallamsey outdoors.
   Passage road_to_green "the street" is road between road and green taking 5 minutes.
   Passage kitchen_door "the cantor's door" is door between green and kitchen.
   Passage green_to_lip "the lane to the lip" is path between green and east_lip taking 10 minutes.

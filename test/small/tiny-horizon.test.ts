@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // universe"): the kernel of the shared rules and the packages named, each with what it declares it reads
 // (data/rules/packages.json), no canon unless named. A read beyond it fails, said as one: the name, the package that
 // declares it, and the horizon. Unnamed, a tiny world is on the whole set, as it always was.
-const yard = (extra = '') => `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+const yard = (extra = '') => `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
   ${extra} Goal false.`;
 describe('a tiny world on a horizon', () => {
   it('is the kernel alone where nothing is named: no canon, no fight, no trade, no care', async () => {

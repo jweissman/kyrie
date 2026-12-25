@@ -9,7 +9,7 @@ import { KyrWith } from '../../scripts/kyr-with';
 // hand-written presences are counted by it, a report. Done before someone or something (OR-8662, `before
 // lamp`), it is the same presence spoken with no one: no Speaker.
 const module = (act: string) => `Module t "T" {
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Entity tess: person "Tess".
   Entity owen: person "Owen".
 ${act}

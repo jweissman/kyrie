@@ -23,7 +23,7 @@ const saves = (b: Battle) => b.events.filter((e): e is Extract<CombatEvent, { ty
   && e.kind === 'morale');
 const fled = (b: Battle) => b.events.filter(e => e.type === 'flee' && e.success).map(e => 'actor' in e ? e.actor : '');
 const band = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person cutters "the cutpurses" at yard { Role "cutpurses". Ancestry human. Calling warrior. Level 1. Numbers 4. Temperament territorial. }
   Person brothers "the Skell brothers" at yard { Role "brothers". Ancestry human. Calling warrior. Level 1. Numbers 2. Temperament territorial. }

@@ -4,39 +4,39 @@ Module sallowfield "Three Nights at Sallowfield" {
   // The Brimble runs north to south. The town is on its west bank; the coach road comes in from the east and crosses by
   // the ford or by the old packhorse bridge. Wyre's company comes down the east bank.
   Place vale "the Brimble vale" is region within imbar.
-  Place eastbank "the east bank" is wilderness within vale at 2, 1.
-  Place sallowfield "Sallowfield" is settlement within vale at 1, 1.
-  Place upvale "the upper vale" is wilderness within vale at 1, 0.
-  Place lowvale "the lower vale" is wilderness within vale at 1, 2.
+  Place eastbank "the east bank" is wilderness within vale.
+  Place sallowfield "Sallowfield" is settlement within vale.
+  Place upvale "the upper vale" is wilderness within vale.
+  Place lowvale "the lower vale" is wilderness within vale.
   Place inn "the Ploughshare" is building within sallowfield.
   Place chapel "the chapel of Saint Eadred" is building within sallowfield.
   Place millhouse_b "Quarmby's mill" is building within sallowfield.
   Place smithy_b "Kersey's forge" is building within sallowfield.
   Place granary_b "the tithe granary" is building within sallowfield.
 
-  Place east_road "the east road, at the ford" is room within eastbank at 2, 1 outdoors.
-  Place green "Sallowfield green" is room within sallowfield at 1, 1 outdoors.
-  Place taproom "the Ploughshare taproom" is room within inn at 0, 1.
-  Place forge "Kersey's forge" is room within smithy_b at 0, 2.
-  Place granary "the tithe granary" is room within granary_b at 0, 0.
-  Place nave "the nave of Saint Eadred's" is room within chapel at 2, 0.
-  Place bell_loft "the bell loft" is room within chapel at 2, 1.
-  Place tower_roof "the tower roof" is room within chapel at 2, 2.
-  Place mill_yard "Quarmby's mill yard" is room within sallowfield at 0, 0 outdoors.
-  Place mill_loft "the mill loft" is room within millhouse_b at 0, 1.
-  Place race "the mill race" is room within sallowfield at 0, 2 outdoors.
-  Place ford_stones "the ford stones" is room within sallowfield at 2, 1 outdoors.
-  Place ford_meadow "the ford meadow" is room within sallowfield at 2, 2 outdoors.
-  Place bridge "the packhorse bridge" is room within sallowfield at 2, 0 outdoors.
-  Place well "the green well" is room within sallowfield at 1, 0 outdoors.
+  Place east_road "the east road, at the ford" is room within eastbank outdoors.
+  Place green "Sallowfield green" is room within sallowfield outdoors.
+  Place taproom "the Ploughshare taproom" is room within inn.
+  Place forge "Kersey's forge" is room within smithy_b.
+  Place granary "the tithe granary" is room within granary_b.
+  Place nave "the nave of Saint Eadred's" is room within chapel.
+  Place bell_loft "the bell loft" is room within chapel.
+  Place tower_roof "the tower roof" is room within chapel.
+  Place mill_yard "Quarmby's mill yard" is room within sallowfield outdoors.
+  Place mill_loft "the mill loft" is room within millhouse_b.
+  Place race "the mill race" is room within sallowfield outdoors.
+  Place ford_stones "the ford stones" is room within sallowfield outdoors.
+  Place ford_meadow "the ford meadow" is room within sallowfield outdoors.
+  Place bridge "the packhorse bridge" is room within sallowfield outdoors.
+  Place well "the green well" is room within sallowfield outdoors.
 
-  Place fold "the high fold" is room within upvale at 1, 0 outdoors.
-  Place high_track "the high track" is room within upvale at 1, 1 outdoors.
-  Place lookout "the Scar lookout" is room within upvale at 2, 0 outdoors.
-  Place lower_farm "Greenhalgh's farm" is room within lowvale at 1, 0 outdoors.
-  Place reed_marsh "the reed marsh" is room within lowvale at 2, 1 outdoors.
-  Place south_road "the south road" is room within lowvale at 1, 2 outdoors.
-  Place parley_stone "the parley stone" is room within eastbank at 2, 2 outdoors.
+  Place fold "the high fold" is room within upvale outdoors.
+  Place high_track "the high track" is room within upvale outdoors.
+  Place lookout "the Scar lookout" is room within upvale outdoors.
+  Place lower_farm "Greenhalgh's farm" is room within lowvale outdoors.
+  Place reed_marsh "the reed marsh" is room within lowvale outdoors.
+  Place south_road "the south road" is room within lowvale outdoors.
+  Place parley_stone "the parley stone" is room within eastbank outdoors.
 
   Passage ford_east "the ford, east side" is ford between east_road and ford_stones taking 10 minutes.
   Passage bridge_east "the packhorse bridge, east end" is bridge between east_road and bridge taking 10 minutes.

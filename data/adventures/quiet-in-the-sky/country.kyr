@@ -8,9 +8,9 @@ Module larum "The Quiet in the Sky" {
   // its southern lip, the Old Ice to the north and the Teeth to the south-west. The Coming-in stands where the White
   // gives out, on the Field's southern rim.
   Place larum_country "Larum and the Pass" is region.
-  Place valley "the Larum valley" is wilderness within larum_country at 0, 2.
-  Place larum "Larum" is settlement within larum_country at 1, 2.
-  Place pass "the Larum Pass" is wilderness within larum_country at 2, 1.
+  Place valley "the Larum valley" is wilderness within larum_country.
+  Place larum "Larum" is settlement within larum_country.
+  Place pass "the Larum Pass" is wilderness within larum_country.
   Initially Assert terrain(larum_country, mountain).
 
   // Ysgard is the world's, one plane for every author (data/imbar): the Field is a region of this work's own within it.
@@ -18,14 +18,14 @@ Module larum "The Quiet in the Sky" {
   Initially Assert terrain(field_country, frost).
   Entity plane_ysgard: law "the law of Ysgard".
   Initially Assert law(field_country, plane_ysgard).
-  Place coming_in_site "the Coming-in" is site within field_country at 3, 4.
-  Place field "the Field" is wilderness within field_country at 3, 3.
-  Place halt "Halt" is settlement within field_country at 3, 2.
-  Place morrow_height "the Morrow height" is site within field_country at 5, 2.
-  Place even_height "the Even height" is site within field_country at 1, 2.
-  Place scrapes "the Scrapes" is site within field_country at 4, 4.
-  Place old_ice "the Old Ice" is wilderness within field_country at 3, 0.
-  Place teeth "the Teeth" is wilderness within field_country at 1, 4.
+  Place coming_in_site "the Coming-in" is site within field_country.
+  Place field "the Field" is wilderness within field_country.
+  Place halt "Halt" is settlement within field_country.
+  Place morrow_height "the Morrow height" is site within field_country.
+  Place even_height "the Even height" is site within field_country.
+  Place scrapes "the Scrapes" is site within field_country.
+  Place old_ice "the Old Ice" is wilderness within field_country.
+  Place teeth "the Teeth" is wilderness within field_country.
 
   // ── Larum ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   Place hark_house "the Hark" is building within larum.
@@ -34,16 +34,16 @@ Module larum "The Quiet in the Sky" {
   Place guide_house_b "the guide's house" is building within larum.
   Place larum_chapel_b "Larum chapel" is building within larum.
 
-  Place march_road "the valley road below Larum" is room within valley at 0, 0 outdoors.
-  Place larum_street "Larum street" is room within larum at 1, 1 outdoors.
-  Place hark "the Hark's taproom" is room within hark_house at 1, 0.
-  Place hark_loft "the loft over the Hark" is room within hark_upper at 1, 0.
-  Place bakehouse "Nance Pellett's bakehouse" is room within bakehouse_b at 2, 1.
-  Place guide_house "the guide's house" is room within guide_house_b at 0, 1.
-  Place larum_chapel "Larum chapel" is room within larum_chapel_b at 1, 2.
-  Place pass_foot "the foot of the Pass" is room within pass at 0, 1 outdoors.
-  Place the_white "the White" is room within pass at 1, 0 outdoors.
-  Place limbo "nowhere" is room within valley at 9, 9.
+  Place march_road "the valley road below Larum" is room within valley outdoors.
+  Place larum_street "Larum street" is room within larum outdoors.
+  Place hark "the Hark's taproom" is room within hark_house.
+  Place hark_loft "the loft over the Hark" is room within hark_upper.
+  Place bakehouse "Nance Pellett's bakehouse" is room within bakehouse_b.
+  Place guide_house "the guide's house" is room within guide_house_b.
+  Place larum_chapel "Larum chapel" is room within larum_chapel_b.
+  Place pass_foot "the foot of the Pass" is room within pass outdoors.
+  Place the_white "the White" is room within pass outdoors.
+  Place limbo "nowhere" is room within valley.
 
   Passage valley_road "the valley road" is road between march_road and larum_street taking 30 minutes.
   Passage hark_door "the Hark's door" is door between larum_street and hark.
@@ -56,19 +56,19 @@ Module larum "The Quiet in the Sky" {
 
   // ── Ysgard: the Coming-in ─────────────────────────────────────────────────────────────────────────────────────────
   Place cleeve_booth_b "the Teller's booth" is building within coming_in_site.
-  Place snow_gate "the Coming-in" is room within coming_in_site at 0, 0 outdoors.
-  Place cleeve_booth "the Teller's booth" is room within cleeve_booth_b at 1, 0.
+  Place snow_gate "the Coming-in" is room within coming_in_site outdoors.
+  Place cleeve_booth "the Teller's booth" is room within cleeve_booth_b.
   // The way through the White is a line of cairns that is only a way to those who can find it.
   Passage cairn_way "the cairns through the White" is path between the_white and snow_gate taking 1 hour hidden until white_known.
   Passage booth_flap "the booth's flap" is doorway between snow_gate and cleeve_booth.
 
   // ── Ysgard: the Field ─────────────────────────────────────────────────────────────────────────────────────────────
-  Place field_south "the southern Field" is room within field at 1, 2 outdoors.
-  Place lathe_ford "the ford of the Lathe" is room within field at 1, 1 outdoors.
-  Place the_clear "the Clear" is room within field at 2, 1 outdoors.
-  Place east_slope "the foot of the Morrow height" is room within field at 3, 1 outdoors.
-  Place west_slope "the foot of the Even height" is room within field at 0, 1 outdoors.
-  Place field_north "the northern Field" is room within field at 2, 0 outdoors.
+  Place field_south "the southern Field" is room within field outdoors.
+  Place lathe_ford "the ford of the Lathe" is room within field outdoors.
+  Place the_clear "the Clear" is room within field outdoors.
+  Place east_slope "the foot of the Morrow height" is room within field outdoors.
+  Place west_slope "the foot of the Even height" is room within field outdoors.
+  Place field_north "the northern Field" is room within field outdoors.
   Passage down_from_gate "the track down from the Coming-in" is track between snow_gate and field_south taking 30 minutes.
   Passage lathe_way "the way to the Lathe" is path between lathe_ford and the_clear taking 20 minutes.
   Passage clear_north "the long slope north" is path between the_clear and field_north running north taking 40 minutes.
@@ -78,11 +78,11 @@ Module larum "The Quiet in the Sky" {
   // ── Ysgard: Halt ──────────────────────────────────────────────────────────────────────────────────────────────────
   Place oven_b "the Oven" is building within halt.
   Place truce_b "the Truce" is building within halt.
-  Place halt_cross "Trophy Row" is room within halt at 1, 1 outdoors.
-  Place the_ring "the ring of spears" is room within halt at 1, 0 outdoors.
-  Place banner_lanes "the banner lanes" is room within halt at 2, 1 outdoors.
-  Place oven "the Oven" is room within oven_b at 0, 1.
-  Place truce "the Truce" is room within truce_b at 1, 2.
+  Place halt_cross "Trophy Row" is room within halt outdoors.
+  Place the_ring "the ring of spears" is room within halt outdoors.
+  Place banner_lanes "the banner lanes" is room within halt outdoors.
+  Place oven "the Oven" is room within oven_b.
+  Place truce "the Truce" is room within truce_b.
   Passage south_lane "the lane in from the south" is path between field_south and halt_cross running north taking 30 minutes.
   Passage ford_lane "the lane down to the Lathe" is path between halt_cross and lathe_ford taking 20 minutes.
   Passage ring_lane "the way to the ring" is path between halt_cross and the_ring taking 2 minutes.
@@ -94,12 +94,12 @@ Module larum "The Quiet in the Sky" {
   // ── Ysgard: the halls ─────────────────────────────────────────────────────────────────────────────────────────────
   Place morrowhall_b "Morrowhall" is building within morrow_height.
   Place evenhall_b "Evenhall" is building within even_height.
-  Place morrow_yard "Morrowhall's yard" is room within morrow_height at 0, 0 outdoors.
-  Place morrow_hall "Morrowhall" is room within morrowhall_b at 1, 0.
-  Place marshal_room "the Marshal's room" is room within morrowhall_b at 2, 0.
-  Place even_court "Evenhall's court" is room within even_height at 1, 0 outdoors.
-  Place even_hall "Evenhall" is room within evenhall_b at 0, 0.
-  Place forge "the forge of Evenhall" is room within evenhall_b at 0, 1.
+  Place morrow_yard "Morrowhall's yard" is room within morrow_height outdoors.
+  Place morrow_hall "Morrowhall" is room within morrowhall_b.
+  Place marshal_room "the Marshal's room" is room within morrowhall_b.
+  Place even_court "Evenhall's court" is room within even_height outdoors.
+  Place even_hall "Evenhall" is room within evenhall_b.
+  Place forge "the forge of Evenhall" is room within evenhall_b.
   Passage morrow_climb "the road up the Morrow height" is road between east_slope and morrow_yard taking 30 minutes.
   Passage morrow_doors "Morrowhall's doors" is door between morrow_yard and morrow_hall.
   Passage marshal_door "the door behind the high seat" is door between morrow_hall and marshal_room.
@@ -108,25 +108,25 @@ Module larum "The Quiet in the Sky" {
   Passage forge_arch "the arch to the forge" is arch between even_hall and forge.
 
   // ── Ysgard: the Scrapes ───────────────────────────────────────────────────────────────────────────────────────────
-  Place scrapes_mouth "the mouth of the Scrapes" is room within scrapes at 0, 0 outdoors.
-  Place warren "the warren" is room within scrapes at 1, 0 underground.
-  Place edith_nook "a nook behind the banners" is room within scrapes at 2, 0 underground.
+  Place scrapes_mouth "the mouth of the Scrapes" is room within scrapes outdoors.
+  Place warren "the warren" is room within scrapes underground.
+  Place edith_nook "a nook behind the banners" is room within scrapes underground.
   Passage scrapes_path "the path along the ice-lip" is path between field_south and scrapes_mouth taking 15 minutes.
   Passage warren_crawl "the crawl into the warren" is crawl between scrapes_mouth and warren.
   Passage nook_way "a gap behind the banners" is crawl between warren and edith_nook hidden until nook_known.
 
   // ── Ysgard: the Old Ice ───────────────────────────────────────────────────────────────────────────────────────────
-  Place ice_foot "the foot of the Old Ice" is room within old_ice at 0, 1 outdoors.
-  Place ice_stair "the ice stair" is room within old_ice at 1, 1 outdoors.
-  Place sitters_cave "the Sitters' cave" is room within old_ice at 1, 0 underground.
+  Place ice_foot "the foot of the Old Ice" is room within old_ice outdoors.
+  Place ice_stair "the ice stair" is room within old_ice outdoors.
+  Place sitters_cave "the Sitters' cave" is room within old_ice underground.
   Passage ice_approach "the way onto the Old Ice" is path between field_north and ice_foot taking 30 minutes.
   Passage ice_steps "the steps cut in the ice" is steps between ice_foot and ice_stair taking 30 minutes.
   Passage cave_mouth "a mouth in the blue ice" is tunnel between ice_stair and sitters_cave hidden until sitters_known.
 
   // ── Ysgard: the Teeth ─────────────────────────────────────────────────────────────────────────────────────────────
-  Place teeth_path "the path under the Teeth" is room within teeth at 0, 1 outdoors.
-  Place wolf_ledge "the wolves' ledge" is room within teeth at 0, 0 outdoors.
-  Place high_cairn "the cairn on the highest Tooth" is room within teeth at 1, 0 outdoors.
+  Place teeth_path "the path under the Teeth" is room within teeth outdoors.
+  Place wolf_ledge "the wolves' ledge" is room within teeth outdoors.
+  Place high_cairn "the cairn on the highest Tooth" is room within teeth outdoors.
   Passage teeth_track "the track to the Teeth" is track between field_south and teeth_path taking 1 hour.
   Passage ledge_climb "the scramble up to the ledge" is path between teeth_path and wolf_ledge taking 20 minutes.
   Passage tooth_climb "the climb to the highest Tooth" is path between wolf_ledge and high_cairn taking 30 minutes

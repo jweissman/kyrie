@@ -12,9 +12,9 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // test/companion-sensed.test.ts keeps it in a generated country's first town.
 const lane = `
   Place stow "Stow" is settlement.
-  Place shop "the chandler's" is room within stow at 0, 0.
-  Place green "the green" is room within stow at 1, 0 outdoors.
-  Place taproom "the taproom of the Bell" is room within stow at 2, 0.
+  Place shop "the chandler's" is room within stow.
+  Place green "the green" is room within stow outdoors.
+  Place taproom "the taproom of the Bell" is room within stow.
   Passage shop_door "the shop door" is door between shop and green.
   Passage bell_door "the Bell's door" is door between green and taproom.
   Company party "You" of 1 at green.

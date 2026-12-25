@@ -8,12 +8,12 @@ import { Tiny } from '../support/tiny';
 // miniature: a green above, an adit under it, and level workings beyond, all unlit, a company with no light at all.
 const town = `
   Place vale "the vale" is region.
-  Place mere "Mere" is settlement within vale at 0, 0.
-  Place green "the green" is room within mere at 0, 0 outdoors.
-  Place adit "the adit" is room within mere at 0, 1 underground 1 down.
-  Place drain "the old drain" is room within mere at 1, 1 underground 1 down.
-  Place runs "the rat-runs" is room within mere at 2, 1 underground 1 down.
-  Place nest "the nest" is room within mere at 3, 1 underground 1 down.
+  Place mere "Mere" is settlement within vale.
+  Place green "the green" is room within mere outdoors.
+  Place adit "the adit" is room within mere underground 1 down.
+  Place drain "the old drain" is room within mere underground 1 down.
+  Place runs "the rat-runs" is room within mere underground 1 down.
+  Place nest "the nest" is room within mere underground 1 down.
   Passage mouth "the adit mouth" is stair between green and adit.
   Passage cut "the cut" is passage between adit and drain.
   Passage gap "the gap" is passage between drain and runs.
@@ -57,8 +57,8 @@ describe('in the dark with nothing to light', () => {
   });
   // Nearer than the town, a court open to the sky, from which the way home is back through the dark.
   it('leads to no light that the way home from comes back by where the company stands', async () => {
-    const t = await under(town.replace('  Company party', `  Place mound "the mound" is site within mere at 1, 2.
-  Place court "the open court" is room within mound at 1, 2 outdoors.
+    const t = await under(town.replace('  Company party', `  Place mound "the mound" is site within mere.
+  Place court "the open court" is room within mound outdoors.
   Passage steps "the steps" is stair between drain and court.
   Company party`));
     t.follow('rats');

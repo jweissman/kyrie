@@ -12,8 +12,8 @@ const layout: DeepLayout = { site: 's', levels: [], links: [{ id: 'arch', a: 'ha
   name: 'the arch', minutes: 2 }] };
 const lines = DeepSounds.lines(layout, { id: 'spiders', room: 'lair', temperament: 'ambush' }).join('\n');
 const world = (lit: boolean) => `
-  Place hall "the hall" is room at 0, 0 underground.
-  Place lair "the side chamber" is room at 1, 0 underground.
+  Place hall "the hall" is room underground.
+  Place lair "the side chamber" is room underground.
   Passage arch "the arch" is passage between hall and lair.
   ${lit ? '' : 'Initially Assert unlit(hall).'}
   Person spiders "the spiders" at lair { Role "spiders". Species spider. Numbers 2. Level 1. Temperament ambush. Lair lair. }

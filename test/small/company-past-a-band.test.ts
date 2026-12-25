@@ -9,13 +9,13 @@ import { DangerSense } from '../../src/presentation/danger-sense';
 // saying the risk, before any way further in; one alone who could fall is told what stands between.
 const mound = `
   Place holm "Holm" is settlement.
-  Place green "the green" is room within holm at 0, 0 outdoors.
-  Place heath "the heath" is room at 0, 1 outdoors.
-  Place mound "the mound" is site at 0, 2.
-  Place mouth "the forecourt" is room within mound at 0, 2 outdoors.
-  Place chamber "the chamber" is room within mound at 0, 3 indoors.
-  Place back "the back-stone" is room within mound at 0, 4 indoors.
-  Place halls "the halls" is room within mound at 0, 5 indoors.
+  Place green "the green" is room within holm outdoors.
+  Place heath "the heath" is room outdoors.
+  Place mound "the mound" is site.
+  Place mouth "the forecourt" is room within mound outdoors.
+  Place chamber "the chamber" is room within mound indoors.
+  Place back "the back-stone" is room within mound indoors.
+  Place halls "the halls" is room within mound indoors.
   Passage stair "the stair" is path between back and halls.
   Passage lane "the lane" is path between green and heath.
   Passage track "the track" is path between heath and mouth.

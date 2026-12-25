@@ -7,8 +7,8 @@ import { Played } from '../support/played';
 // nothing more, the company's wounds are its own until they are tended, and both hold in a game kept and
 // opened again. One gallery and a wolf in it.
 const gallery = `
-  Place fell "the fellside" is room at 0, 0 outdoors.
-  Place den "the den" is room at 1, 0 outdoors.
+  Place fell "the fellside" is room outdoors.
+  Place den "the den" is room outdoors.
   Passage mouth "the den mouth" is path between fell and den.
   Company party "You" of 1 at den.
   Person wolf "a grey wolf" at den { Role "a wolf that lairs here". Species wolf. }

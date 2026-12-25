@@ -10,7 +10,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // nothing said why (the Kyr requests' R43: four "Ask the keeper how the muster went" paid eight from a keeper with
 // none). `kyrie lint` says so; asking it, `… or to nothing`, or a purse filled in play, is the author's.
 const inn = (pay: string, rest = '') => `
-  Place hall "the hall" is room at 0, 0 indoors.
+  Place hall "the hall" is room indoors.
   Company party "You" of 1 at hall.
   Person keeper "Hob" at hall { Role "the innkeeper". Peaceable. Greets "Well?". }
   Topic muster with keeper "Ask Hob how the muster went" when true once {

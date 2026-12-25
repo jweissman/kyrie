@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 // shrine-keeper asks what is cut on the stones, three guesses, the carvings to think back to and the leave had made
 // five of the four (test/one-menu-census, the talk's items past four).
 const shrine = `
-  Place shrine "the shrine" is room at 0, 0 indoors.
+  Place shrine "the shrine" is room indoors.
   Company party "You" of 1 at shrine.
   Person priest "Anwen" at shrine { Peaceable. }
   Entity asks: fact "She asks what is cut on the stones.".

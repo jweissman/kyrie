@@ -1,7 +1,7 @@
 Module counted "Lamps in a house, counted and not tallied" {
   Place house "the house" is settlement.
-  Place hall "the hall" is room within house at 0, 0.
-  Place parlour "the parlour" is room within house at 1, 0.
+  Place hall "the hall" is room within house.
+  Place parlour "the parlour" is room within house.
   Passage parlour_door "the parlour door" is door between hall and parlour.
   Company party "You" of 1 at hall.
   Relation lit(place). Measure lamps().

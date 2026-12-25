@@ -1,21 +1,21 @@
 Module woadsel "The Blue Hour at Woadsel" {
   Place country "the Woadsel vale" is region within imbar.
-  Place woad "Woadsel" is settlement within country at 0, 0.
-  Place ice_land "the Candle Ice" is wilderness within country at 1, 0.
+  Place woad "Woadsel" is settlement within country.
+  Place ice_land "the Candle Ice" is wilderness within country.
   Place tinctory "the Tinctory" is building within woad.
   Place glass_shop "Ursel Lisle's glass-shop" is building within woad.
   Place hut_site "Isaure's hut" is building within ice_land.
-  Place road "the road into Woadsel" is room within woad at 0, 0 outdoors.
-  Place stair "the Dyers' Stair" is room within woad at 1, 0 outdoors.
-  Place vats "the vat-hall" is room within tinctory at 2, 0.
-  Place shop "the glass-shop" is room within glass_shop at 1, 1.
-  Place red_yard "Madder's red yard" is room within woad at 1, 1 outdoors.
-  Place ladder "the Drying Ladder" is room within woad at 2, 1 outdoors.
-  Place scree "the scree" is room within ice_land at 0, 0 outdoors.
-  Place ice_stair "the Ice Stair" is room within ice_land at 1, 0 outdoors.
-  Place seam_edge "the near lip of the Seam" is room within ice_land at 2, 0 outdoors.
-  Place ridge "the Glass Ridge" is room within ice_land at 3, 0 outdoors.
-  Place hut "Isaure's hut" is room within hut_site at 4, 0.
+  Place road "the road into Woadsel" is room within woad outdoors.
+  Place stair "the Dyers' Stair" is room within woad outdoors.
+  Place vats "the vat-hall" is room within tinctory.
+  Place shop "the glass-shop" is room within glass_shop.
+  Place red_yard "Madder's red yard" is room within woad outdoors.
+  Place ladder "the Drying Ladder" is room within woad outdoors.
+  Place scree "the scree" is room within ice_land outdoors.
+  Place ice_stair "the Ice Stair" is room within ice_land outdoors.
+  Place seam_edge "the near lip of the Seam" is room within ice_land outdoors.
+  Place ridge "the Glass Ridge" is room within ice_land outdoors.
+  Place hut "Isaure's hut" is room within hut_site.
   Passage gate "the town gate" is gate between road and stair taking 5 minutes.
   Passage vat_door "the Tinctory door" is door between stair and vats.
   Passage shop_door "the glass-shop door" is door between stair and shop.

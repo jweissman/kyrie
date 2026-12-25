@@ -1,15 +1,15 @@
 Module dorothea "The Dorothea" {
   Place skerrow "Skerrow" is region.
-  Place hamlet "Skerrow hamlet" is settlement within skerrow at 0, 0.
-  Place hill "Pharos Hill" is wilderness within skerrow at 1, 0.
-  Place pharos_site "the Pharos" is site within skerrow at 2, 0.
+  Place hamlet "Skerrow hamlet" is settlement within skerrow.
+  Place hill "Pharos Hill" is wilderness within skerrow.
+  Place pharos_site "the Pharos" is site within skerrow.
   Place gull_inn "the Gull" is building within hamlet.
-  Place jetty "Skerrow jetty" is room within hamlet at 0, 1.
-  Place green "Skerrow green" is room within hamlet at 1, 1.
-  Place gull_room "the Gull's kitchen" is room within gull_inn at 1, 0.
-  Place hill_path "the path up Pharos Hill" is room within hill at 0, 0.
-  Place pharos_foot "the foot of the Pharos" is room within pharos_site at 0, 0.
-  Place pharos_lamp "the lamp room" is room within pharos_site at 1, 0.
+  Place jetty "Skerrow jetty" is room within hamlet.
+  Place green "Skerrow green" is room within hamlet.
+  Place gull_room "the Gull's kitchen" is room within gull_inn.
+  Place hill_path "the path up Pharos Hill" is room within hill.
+  Place pharos_foot "the foot of the Pharos" is room within pharos_site.
+  Place pharos_lamp "the lamp room" is room within pharos_site.
   Passage jetty_way "the jetty road" is path between jetty and green taking 10 minutes.
   Passage gull_door "the Gull's door" is door between green and gull_room.
   Passage hill_way "the hill path" is path between green and hill_path taking 30 minutes.

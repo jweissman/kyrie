@@ -13,7 +13,7 @@ describe('a module compiled before', () => {
   const site = (more: string) => `Module keptcompile "Two files" {
   Relation weighed(group).
   Place field "a field" is wilderness.
-  Place barley "the barley" is room within field at 0, 0.
+  Place barley "the barley" is room within field.
   Company party "You" of 1 at barley.
   Item ox "a little ox of dreg" is dreg_kept_ox at barley.${more}
 }`;

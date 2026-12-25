@@ -10,7 +10,7 @@ import type { CreatureStore } from '../../src/creature-store';
 // (field_spell → Resolve invoke → FieldUse.perform): the slot spent, the dead back with the spell's share of their
 // health; a healing is no help to the dead, and a raising that makes them something else (Animate Dead) is not one.
 const glade = `
-  Place glade "the glade" is room at 0, 0 outdoors.
+  Place glade "the glade" is room outdoors.
   Company party "You" of 2 at glade.`;
 const party = [{ name: 'Aud', raceId: 'human' as const, classId: 'cleric' as const, level: 7, traits: ['vitalist'] },
   { name: 'Wat', raceId: 'human' as const, classId: 'warrior' as const, level: 3 }];

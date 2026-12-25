@@ -8,8 +8,8 @@ import { CampaignLint } from '../../src/cli/campaign-lint';
 // stands in one, it is quiet.
 const village = `
   Place vale "the vale" is settlement.
-  Place green "the green" is room within vale at 0, 0 outdoors.
-  Place inn "the Waiting Woman" is room within vale at 1, 0 indoors.
+  Place green "the green" is room within vale outdoors.
+  Place inn "the Waiting Woman" is room within vale indoors.
   Company party "You" of 1 at green.
   Person keeper "Mag" at inn { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns she. }
   Entity plan: fact "The valley opens on the seventh day.".

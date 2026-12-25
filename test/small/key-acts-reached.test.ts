@@ -18,8 +18,8 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // words and its command, so that every client reading it (the terminal, the runner, the Spectrum) says and does it
 // alike (OR-2080: it had listed the cart by its name, the act a press under it).
 const lane = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 0, 1 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage gate "the yard gate" is path between yard and lane.
   Thing cart "the cart" at yard { State stuck "A cart, its wheel in the ditch.". State free "A cart, on the road.".
     Change heave "Lead the horse while he heaves" from stuck to free. }

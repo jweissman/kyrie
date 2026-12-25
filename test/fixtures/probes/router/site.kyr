@@ -1,10 +1,10 @@
 Module router "Three ways to the wharf" {
   Place town "Hayle" is settlement.
-  Place stairs "the foot of Hay Stairs" is room within town at 0, 0 outdoors.
-  Place bond "the bond floor" is room within town at 1, 0.
-  Place lane "Rope Lane" is room within town at 0, 1 outdoors.
-  Place loft "the sail loft" is room within town at 1, 1.
-  Place wharf "Hay Wharf" is room within town at 2, 0 outdoors.
+  Place stairs "the foot of Hay Stairs" is room within town outdoors.
+  Place bond "the bond floor" is room within town.
+  Place lane "Rope Lane" is room within town outdoors.
+  Place loft "the sail loft" is room within town.
+  Place wharf "Hay Wharf" is room within town outdoors.
   // The shortest way is a climb, and the next through a door barred from the wharf side: a warrior with no rope goes
   // round by the lane and the sail loft.
   Passage river_wall "the river wall" is climb between stairs and wharf needing climbing.

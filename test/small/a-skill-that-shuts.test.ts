@@ -10,7 +10,7 @@ import { SkillReading } from '../../src/presentation/skill-reading';
 describe('what a missing skill would open', () => {
   it('is told where another skill, missing too, would shut it', async () => {
     const t = await Tiny.start(`
-  Place nave "the nave" is room at 0, 0.
+  Place nave "the nave" is room.
   Company party "You" of 1 at nave.
   Relation sung(). Relation said().
   Action song "Sing the couplet as a song" at nave { Requires capable(actor, performance) and not capable(actor, rites)

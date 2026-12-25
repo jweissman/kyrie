@@ -8,7 +8,7 @@ import { Processes } from '../../src/process';
 // keep, lowered to a record and no rule, so that play is as it was; its phase is the first that holds (done, turned,
 // each incident open, the core first, before); and the lint holds it to a turn, a core, and incidents the play can
 // resolve. A yard with a gate to be opened (the core), a dog to be quietened, and done in the lane.
-const yard = `Place yard "the yard" is room at 0, 0 outdoors. Place lane "the lane" is room at 1, 0 outdoors.
+const yard = `Place yard "the yard" is room outdoors. Place lane "the lane" is room outdoors.
   Company party "You" of 1 at yard.
   Relation quiet(entity). Relation open(entity). Entity dog: entity "the dog". Entity gate: entity "the gate".
   Action hush(actor: group) "Hush the dog" { Requires at(actor, yard) and not quiet(dog). On success { Assert quiet(dog). } }
@@ -111,7 +111,7 @@ describe('a Situation of Incidents', () => {
 // Done with its core unresolved, a situation is left, and says what stands (OR-10480): an aim like any other, held
 // while that is so, with the situation's own identity and history. A man at a mill to be put out of it, and a way out
 // past him.
-const mill = `Place yard "the yard" is room at 0, 0 outdoors. Place road "the road" is room at 1, 0 outdoors.
+const mill = `Place yard "the yard" is room outdoors. Place road "the road" is room outdoors.
   Company party "You" of 1 at yard. Relation out(entity). Relation slipped(group). Entity man: entity "the captain".
   Passage gate "the ford road" is passage between yard and road.
   Action oust(actor: group) "Put him out" { Requires at(actor, yard) and not out(man). On success { Assert out(man). } }

@@ -31,7 +31,7 @@ class Inn {
   static start(at: string[], { seed = 'a', when = 'lit(party) and at(?who, inn)', where = 'inn' } = {}): Promise<Tiny> {
     const all = [...at, ...Object.keys(this.people).filter(p => !at.includes(p))];
     return Tiny.start(`Module t "An inn" {
-  Place inn "the inn" is room at 0, 0. Place yard "the yard" is room at 1, 0 outdoors.
+  Place inn "the inn" is room. Place yard "the yard" is room outdoors.
   Passage door "the door" is path between inn and yard taking 1 minute.
   Company party "You" of 1 at inn.
   ${all.map(p => `Person ${p} "${this.people[p as keyof typeof this.people]}" at ${at.includes(p) ? 'inn' : 'yard'} {

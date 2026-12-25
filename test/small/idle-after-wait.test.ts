@@ -8,9 +8,9 @@ import { CompanyRecall } from '../../src/presentation/company-recall';
 // The pause the page's walkers take on arriving after a journey had counted as a stay, so neither place ever went idle,
 // and the held aims' ways were led as fresh each time.)
 const town = `
-  Place town "Holm" is settlement at 0, 0.
-  Place yard "the yard" is room within town at 0, 0 outdoors.
-  Place shop "the store" is room within town at 1, 0 indoors.
+  Place town "Holm" is settlement.
+  Place yard "the yard" is room within town outdoors.
+  Place shop "the store" is room within town indoors.
   Passage door "the store's door" is door between yard and shop.
   Company party "You" of 1 at yard.
   Goal false.`;

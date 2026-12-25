@@ -28,7 +28,7 @@ const kinds = Object.values(purpose.valuables ?? {}).flat().map(v => `  Kind ${v
 const world = (lit: boolean) => `
 ${kinds}
   Place b "the barrow" is site. Place halls "the halls" is level within b.
-  Place hall "the hall of the bones" is room within halls at 0, 1 underground.
+  Place hall "the hall of the bones" is room within halls underground.
   ${lit ? '' : 'Initially Assert unlit(hall).'}
   Discovery history_successors "After the makers came the kingdom of Aergodríce.".
   Company party "You" of 1 at hall.

@@ -10,9 +10,9 @@ import { Played } from '../support/played';
 // for it).
 const town = `
   Place hythe "Hythe" is settlement.
-  Place shop "the shop" is room within hythe at 0, 0 indoors.
-  Place green "the green" is room within hythe at 1, 0 outdoors.
-  Place taproom "the taproom of the Bell" is room within hythe at 2, 0 indoors.
+  Place shop "the shop" is room within hythe indoors.
+  Place green "the green" is room within hythe outdoors.
+  Place taproom "the taproom of the Bell" is room within hythe indoors.
   Passage shopdoor "the shop door" is door between shop and green.
   Passage inndoor "the inn door" is door between green and taproom.
   Company party "You" of 1 at shop.`;

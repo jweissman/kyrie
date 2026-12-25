@@ -9,7 +9,7 @@ import type { CampaignEvent } from '../../src/record';
 // barrow-kings; the fight is then read again with every act of the king who did not strike the last blow taken out of
 // its record, which is the row's own case whatever the dice gave: a foe that stood in the fight and took no turn.
 const den = `
-  Place den "the den" is room at 0, 0 outdoors.
+  Place den "the den" is room outdoors.
   Company party "You" of 1 at den.
   Person kings "the barrow-kings" at den { Role "the last kings of the barrow". Species revenant. Level 5. Numbers 2.
     Temperament territorial. Lair den. }

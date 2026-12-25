@@ -1,10 +1,10 @@
 Module longman "The Long Man" {
-  Place lakeshore "the lakeshore" is room within hollow at 0, 1.
-  Place deep "the deep water" is room within hollow at 1, 1.
-  Place water_house "the Water-House" is room within hollow at 2, 0.
-  Place drowned_street "the drowned street" is room within hollow at 2, 1.
-  Place face_house "the face-house" is room within hollow at 3, 1.
-  Place last_house "the last house" is room within hollow at 2, 2.
+  Place lakeshore "the lakeshore" is room within hollow.
+  Place deep "the deep water" is room within hollow.
+  Place water_house "the Water-House" is room within hollow.
+  Place drowned_street "the drowned street" is room within hollow.
+  Place face_house "the face-house" is room within hollow.
+  Place last_house "the last house" is room within hollow.
   Passage lake_face "the lake face of the Long Man" is path between crest and lakeshore taking 20 minutes.
   Passage punt_way "out on Hollow Water" is ferry between lakeshore and deep taking 30 minutes.
   Passage island_way "the island landing" is ferry between deep and water_house taking 30 minutes.

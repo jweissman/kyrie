@@ -9,9 +9,9 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // with the company, is left at the far end, and is found there again, the same horse, after the company has been
 // away. What the pin finds about riding itself is in paragon-pins.md.
 const country = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
-  Place field "the far field" is room at 2, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place field "the far field" is room outdoors.
   Passage gate "the gate" is path between yard and lane. Passage stile "the stile" is path between lane and field.
   Company party "You" of 1 at yard.
   Person bran "Bran" at yard { Role "a bay gelding". Species horse. Peaceable. Pronouns he. }

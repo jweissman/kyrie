@@ -13,7 +13,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // One whose author wrote it lines for after the first time (`again`) says them. A yard where a bell rings each first
 // light and a cock crows each dawn in words of its own after the first.
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Relation rung(). Relation crowed().
   Rule bell heard at yard when hour(clock) >= 6 and hour(clock) < 12 and not rung()

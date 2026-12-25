@@ -7,9 +7,9 @@ import type { Glance } from '../../src/presentation/glance-types';
 // followed, a witnessed gold step, a grave but led step, or a stated frontier, exactly one. Here its reader is shown to
 // see each way of breaking it, on a glance taken whole and then broken by hand.
 const country = `
-  Place town "Hythe" is settlement. Place green "the green" is room within town at 0, 0 outdoors.
-  Place track "the track" is room at 1, 0 outdoors.
-  Place far "the far tower" is site. Place far_door "the tower foot" is room within far at 2, 0 outdoors.
+  Place town "Hythe" is settlement. Place green "the green" is room within town outdoors.
+  Place track "the track" is room outdoors.
+  Place far "the far tower" is site. Place far_door "the tower foot" is room within far outdoors.
   Passage p1 "the lane" is path between green and track. Passage p2 "the old road" is path between track and far_door.
   Company party "You" of 1 at green.
   Entity hoard_found: fact "The tower's hoard is under its floor.". Initially Assert established(hoard_found).
@@ -32,8 +32,8 @@ describe('the gold\'s contract', () => {
   // OR-10562: the page said "Attack Avarrax: your aim's way, at a risk", and offered no such row.
   it('draws the row of a step it leads to at a risk, in no gold', async () => {
     const t = (await Tiny.start(`
-      Place town "Hythe" is settlement. Place nave "the nave" is room within town at 0, 0.
-      Place tower "the tower" is room within town at 1, 0. Passage stair "the stair" is stair between nave and tower.
+      Place town "Hythe" is settlement. Place nave "the nave" is room within town.
+      Place tower "the tower" is room within town. Passage stair "the stair" is stair between nave and tower.
       Company party "You" of 1 at tower.
       Person drake "Avarrax" at tower { Role "a troll". Species troll. Level 5. }
       Objective slay when not dead(drake) "Avarrax stands between you and the hoard.". Goal false.`,

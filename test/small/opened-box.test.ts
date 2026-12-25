@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // hobs' ledge, picked, had said only "The chest on the ledge stands open", and the stolen chalice in it was under
 // Every way. Shut, nothing of what is in it is told. A ledge, a chest, a chalice in it.
 const ledge = `
-  Place ledge "the high ledge" is room at 0, 0 indoors.
+  Place ledge "the high ledge" is room indoors.
   Company party "You" of 1 at ledge.
   Thing chest "a chest on the ledge" at ledge {
     State shut closed "A chest stands on the ledge, shut.".

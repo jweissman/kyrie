@@ -14,7 +14,7 @@ const strip = (x: unknown): unknown => Array.isArray(x) ? x.map(strip) : x && ty
   ? Object.fromEntries(Object.entries(x).filter(([k, v]) => !(pos.has(k) && typeof v === 'number'))
     .map(([k, v]) => [k, strip(v)])) : x;
 const pit = (means: string) => `Module t "t" {
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Hazard pit "the pit" means ${means}
   Kind bait_kind "bread and cheese" like ale worth 0 using ${means.replace(/\.$/, '')}.
   Goal false.

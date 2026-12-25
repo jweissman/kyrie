@@ -12,7 +12,7 @@ import { Tiny } from '../support/tiny';
 // who it bound, the incidents of a Situation it served (by what it writes, OR-9506) and resolved, and each declaration
 // whose phase it moved, all by stable identities, so that one causal spine runs from the Kyr into the history. A yard
 // with a dog to be quietened, a gate to be opened (the core) and the lane beyond.
-const yard = `Place yard "the yard" is room at 0, 0 outdoors. Place lane "the lane" is room at 1, 0 outdoors.
+const yard = `Place yard "the yard" is room outdoors. Place lane "the lane" is room outdoors.
   Company party "You" of 1 at yard.
   Relation quiet(entity). Relation open(entity). Entity dog: entity "the dog". Entity gate: entity "the gate".
   Action hush(actor: group) "Hush the dog" { Requires at(actor, yard) and not quiet(dog). On success { Assert quiet(dog). } }

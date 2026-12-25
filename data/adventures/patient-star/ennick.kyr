@@ -1,18 +1,18 @@
 Module season "Hold One Season" {
   // The heath and the Ramp: four hours from Quell to the Ramp head, three down it to Ennick on the gorge floor.
-  Place ramp_head "the Ramp head" is room within heath at 0, 0 outdoors.
+  Place ramp_head "the Ramp head" is room within heath outdoors.
   Passage quell_road "the Quell road" is road between square and ramp_head taking 4 hours.
   Observe ramp_head_scene at ramp_head when true "The heath is flat and grey-green to the edge of the sky and smells of ashwort. Here the road tips over the gorge rim and goes down the Ramp in long switchbacks. Far to the south-east a line of light stands straight up from the ground into a small cloud, and does not move.".
   Place inn "the Lower Inn" is building within ennick.
   Place holders "the holder's house" is building within ennick.
   Place ilis_house "Ilis's house" is building within ennick.
-  Place lower_road "Ennick's lower road" is room within ennick at 1, 2 outdoors.
-  Place taproom "the Lower Inn" is room within inn at 2, 2.
-  Place holders_room "the holder's house" is room within holders at 0, 2.
-  Place ilis_room "Ilis's kitchen" is room within ilis_house at 1, 3.
-  Place terraces "the upper terraces" is room within ennick at 1, 1 outdoors.
-  Place shrine "the shrine" is room within ennick at 0, 1 outdoors.
-  Place weeping_wall "the Weeping Wall" is room within ennick at 0, 0 outdoors.
+  Place lower_road "Ennick's lower road" is room within ennick outdoors.
+  Place taproom "the Lower Inn" is room within inn.
+  Place holders_room "the holder's house" is room within holders.
+  Place ilis_room "Ilis's kitchen" is room within ilis_house.
+  Place terraces "the upper terraces" is room within ennick outdoors.
+  Place shrine "the shrine" is room within ennick outdoors.
+  Place weeping_wall "the Weeping Wall" is room within ennick outdoors.
   Passage ramp "the Ramp" is road between ramp_head and lower_road taking 3 hours.
   Passage inn_door "the Lower Inn's door" is door between lower_road and taproom.
   Passage holders_door "the holder's door" is door between lower_road and holders_room.
@@ -78,10 +78,10 @@ Module season "Hold One Season" {
   // The holders' cord and the glass: up the goat cleft from the terraces to the rim, and the red felt rope a hundred
   // paces from the edge of the light. At dusk the umber wolves come along the cord, and wait for whoever comes back
   // across it slowed.
-  Place cord "the holders' cord" is room within fields at 0, 1 outdoors.
-  Place margin "the edge of the glass" is room within fields at 1, 1 outdoors.
-  Place near_held "three hundred paces in" is room within fields at 2, 1 outdoors.
-  Place doran_place "Doran's brick" is room within fields at 3, 1 outdoors.
+  Place cord "the holders' cord" is room within fields outdoors.
+  Place margin "the edge of the glass" is room within fields outdoors.
+  Place near_held "three hundred paces in" is room within fields outdoors.
+  Place doran_place "Doran's brick" is room within fields outdoors.
   Passage goat_cleft "the goat cleft" is path between terraces and cord taking 1 hour.
   Passage onto_glass "the edge of the glass" is path between cord and margin taking 10 minutes.
   Passage glass_in "the glass" is path between margin and near_held taking 30 minutes.

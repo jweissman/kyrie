@@ -1,11 +1,11 @@
 Module corrow "The Road the Star Came Down" {
   Place beyond "beyond the gates of being" is plane.
   Place unwoven "the unwoven country" is region within beyond.
-  Place far_road "the road beyond" is wilderness within unwoven at 0, 0.
-  Place far_side "the far side of the door" is room within far_road at 0, 0 outdoors.
-  Place road_beyond "the burnt road, going on" is room within far_road at 1, 0 outdoors.
-  Place nail_wake "the Nail's wake" is room within far_road at 2, 0 outdoors.
-  Place wennas_stop "where the road stops" is room within far_road at 3, 0 outdoors.
+  Place far_road "the road beyond" is wilderness within unwoven.
+  Place far_side "the far side of the door" is room within far_road outdoors.
+  Place road_beyond "the burnt road, going on" is room within far_road outdoors.
+  Place nail_wake "the Nail's wake" is room within far_road outdoors.
+  Place wennas_stop "where the road stops" is room within far_road outdoors.
   Passage the_door "the door in the wall at the end of the sky" is doorway between gate_edge and far_side
     opening when gateOpen(hightown) "The door is shut. The Arbiter stands beside it.".
   Passage road_on "the burnt road" is path between far_side and road_beyond taking 2 hours.

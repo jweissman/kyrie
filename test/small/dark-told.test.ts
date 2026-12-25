@@ -10,7 +10,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 // nothing more, its lighting acts below; one the engine says has no light, and none it can make, where a light is had.
 describe('the dark', () => {
   it('sends to the chandler only a company with nothing to light', async () => {
-    const t = await Tiny.start(`Place cellar "the cellar" is room at 0, 0 indoors.
+    const t = await Tiny.start(`Place cellar "the cellar" is room indoors.
       Initially Assert unlit(cellar).
       Company party "You" of 1 at cellar.`, { horizon: ['belongings'] });
     expect(t.screen.dark).toBe(true);

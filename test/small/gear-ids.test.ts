@@ -41,7 +41,7 @@ describe('the gear a creature carries', () => {
   });
   it('is taken from a fallen small foe, its weapon of its own size', async () => {
     const t = await Tiny.start(`
-      Place yard "the yard" is room at 0, 0 outdoors.
+      Place yard "the yard" is room outdoors.
       Person snig "Snig" at yard { Role "a goblin archer". Ancestry goblin. Calling ranger. Temperament savage. }
       Company party "You" of 1 at yard.
       Goal false.`, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 5 }],

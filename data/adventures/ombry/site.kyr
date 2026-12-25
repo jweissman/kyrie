@@ -1,21 +1,21 @@
 Module ombry "When the Moths Are Late" {
   Place country "the Ombry country" is region within imbar.
-  Place village "Ombry Steps" is settlement within country at 0, 0.
-  Place orchard "the thorn orchard" is site within country at 1, 0. Initially Assert landform(orchard, land_grove).
-  Place scarp "the Lantern Scarp" is wilderness within country at 2, 0.
+  Place village "Ombry Steps" is settlement within country.
+  Place orchard "the thorn orchard" is site within country. Initially Assert landform(orchard, land_grove).
+  Place scarp "the Lantern Scarp" is wilderness within country.
   Place inn "the Seventh Year" is building within village.
   Place glassworks "Lisk's glassworks" is building within village.
   Place cottage "Rhosyn Gwatkin's house" is building within village.
-  Place road "the carters' turning" is room within village at 0, 3 outdoors.
-  Place lower "the lower terrace" is room within village at 0, 2 outdoors.
-  Place sweep "the sweepers' terrace" is room within village at 0, 1 outdoors.
-  Place yard "the chapel yard" is room within village at 1, 1 outdoors.
-  Place taproom "the Seventh Year's taproom" is room within inn at 0, 0.
-  Place furnace "the furnace floor" is room within glassworks at 0, 0.
-  Place cottage_room "the Caller's room" is room within cottage at 0, 0.
-  Place calling "the Calling Terrace" is room within orchard at 0, 0 outdoors.
-  Place thorns "the thorn rows" is room within orchard at 1, 0 outdoors.
-  Place ledge "the scarp's edge" is room within scarp at 0, 0 outdoors.
+  Place road "the carters' turning" is room within village outdoors.
+  Place lower "the lower terrace" is room within village outdoors.
+  Place sweep "the sweepers' terrace" is room within village outdoors.
+  Place yard "the chapel yard" is room within village outdoors.
+  Place taproom "the Seventh Year's taproom" is room within inn.
+  Place furnace "the furnace floor" is room within glassworks.
+  Place cottage_room "the Caller's room" is room within cottage.
+  Place calling "the Calling Terrace" is room within orchard outdoors.
+  Place thorns "the thorn rows" is room within orchard outdoors.
+  Place ledge "the scarp's edge" is room within scarp outdoors.
   Passage turning_road "the terrace road" is road between road and lower taking 5 minutes.
   Passage sweep_path "the steps to the sweepers' terrace" is path between lower and sweep taking 5 minutes.
   Passage yard_path "the chapel path" is path between sweep and yard taking 5 minutes.

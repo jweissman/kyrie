@@ -7,7 +7,7 @@ import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
 // (its act Press hold.) and the last match (Press long.) answered a first press with their aside alone and were taken
 // at a second, gold rows that seemed to do nothing. An act's press holds its row only where the act is grave.
 const pit = `
-  Place pit "the pit" is room at 0, 0 underground.
+  Place pit "the pit" is room underground.
   Action shelter(actor: group) "Turn your back to the draught" { Press hold. Requires true. Result "You crouch.". }
   Action last(actor: group) "Strike the last match" { Press long. Requires true. Result "It takes.". }
   Action leap(actor: group) "Leap into the well" { Press hold. Grave "There is no climbing back.".

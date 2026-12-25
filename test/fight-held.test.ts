@@ -17,7 +17,7 @@ import { Tiny } from './support/tiny';
 // tell the blows again. Wenna, made hard to kill, sees off a den's hounds in a hall of its own, in the page's own host
 // (OR-9510: it had drawn a1 and stood in its barrow halls, among the embalmers' bone hounds).
 const hall = `
-  Place hall "the hall" is room at 0, 0 indoors.
+  Place hall "the hall" is room indoors.
   Person hounds "the hounds" at hall { Role "a hound". Species hound. Numbers 3. Level 3. Lair hall. }
   Company party "You" of 1 at hall.`;
 class Hounds {

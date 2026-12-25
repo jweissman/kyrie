@@ -3,27 +3,27 @@ Module rejoinder "Rejoinder" {
   // matter tonight (three, nine, fourteen, twenty, forty), then the Brink. Watch 0 is eight in the morning; the Return
   // begins at watch 84 (ten at night), the last voice lands at watch 120 (four), and the Sending is at first light.
   Place country "the Reply country" is region within imbar.
-  Place approach "the Reply road" is wilderness within country at 0, 0.
-  Place town "Rejoinder" is settlement within country at 1, 0.
-  Place rim "the Rim" is site within country at 2, 0.
-  Place gorge "the Reply" is site within country at 2, 1.
+  Place approach "the Reply road" is wilderness within country.
+  Place town "Rejoinder" is settlement within country.
+  Place rim "the Rim" is site within country.
+  Place gorge "the Reply" is site within country.
   Place inn "the Last Word" is building within town.
   Place pendles "the Pendles' house" is building within town.
   Place dairy "the Hallet dairy" is building within town.
-  Place road "the road above Rejoinder" is room within approach at 0, 0.
-  Place square "the square" is room within town at 1, 1 outdoors.
-  Place taproom "the taproom of the Last Word" is room within inn at 0, 0.
-  Place kitchen "the Pendles' kitchen" is room within pendles at 0, 0.
-  Place dairy_room "the Hallet dairy" is room within dairy at 0, 0.
-  Place fields "the Whitlow ploughland" is room within town at 2, 2 outdoors.
-  Place gate "the Rim gate" is room within rim at 0, 0.
-  Place c3 "cairn three" is room within rim at 1, 0.
-  Place c9 "cairn nine" is room within rim at 2, 0.
-  Place c14 "cairn fourteen" is room within rim at 3, 0.
-  Place c20 "cairn twenty" is room within rim at 4, 0.
-  Place c40 "cairn forty" is room within rim at 5, 0.
-  Place brink "the Brink" is room within rim at 6, 0.
-  Place floor "the floor of the Reply" is room within gorge at 0, 0 outdoors.
+  Place road "the road above Rejoinder" is room within approach.
+  Place square "the square" is room within town outdoors.
+  Place taproom "the taproom of the Last Word" is room within inn.
+  Place kitchen "the Pendles' kitchen" is room within pendles.
+  Place dairy_room "the Hallet dairy" is room within dairy.
+  Place fields "the Whitlow ploughland" is room within town outdoors.
+  Place gate "the Rim gate" is room within rim.
+  Place c3 "cairn three" is room within rim.
+  Place c9 "cairn nine" is room within rim.
+  Place c14 "cairn fourteen" is room within rim.
+  Place c20 "cairn twenty" is room within rim.
+  Place c40 "cairn forty" is room within rim.
+  Place brink "the Brink" is room within rim.
+  Place floor "the floor of the Reply" is room within gorge outdoors.
   Passage lane "the Reply road" is road between road and square taking 10 minutes.
   Passage inn_door "the door of the Last Word" is door between taproom and square.
   Passage pendle_door "the Pendles' door" is door between kitchen and square.

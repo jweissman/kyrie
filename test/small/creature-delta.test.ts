@@ -19,8 +19,8 @@ import type { Command } from '../../src/model';
 // it as the world's is.
 const root = join(import.meta.dir, '../..');
 const den = `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place den "the den" is room at 1, 0 outdoors.
+  Place lane "the lane" is room outdoors.
+  Place den "the den" is room outdoors.
   Passage track "the track" is path between lane and den.
   Company party "You" of 1 at lane.
   Person rats "the rats" at den { Role "rats, fat and bold". Species rat. Numbers 2. Level 1. Lair den. }

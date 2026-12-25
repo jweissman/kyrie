@@ -3,19 +3,19 @@ Module season "The Patient Star" {
   // is kept, not given; everything doses; stillness is laid; touch gives time; wings are histories.
   Place masonry "the Masonry" is plane.
   Place masonry_land "the Masonry" is region within masonry.
-  Place citadel "the citadel of the Patient" is site within masonry_land at 0, 0.
+  Place citadel "the citadel of the Patient" is site within masonry_land.
   Place m_spine "the Spine" is level within citadel.
   Place m_wings "the wings" is level within citadel.
   Place m_heart "the heart" is level within citadel.
-  Place spine "the Spine" is room within m_spine at 0, 0.
-  Place finished_door "a wing door carved with circles" is room within m_wings at 0, 0.
-  Place finished_city "a city of slender towers" is room within m_wings at 1, 0.
-  Place finished_wild "fields, then forest, then rock" is room within m_wings at 2, 0.
-  Place finished_beginning "the end of the wing" is room within m_wings at 3, 0.
-  Place imbar_wing "the Imbar Wing" is room within m_wings at 0, 1.
-  Place empty_niches "the empty niches" is room within m_wings at 1, 1.
-  Place nave "the Nave of Sockets" is room within m_heart at 0, 0.
-  Place heart "the Heart" is room within m_heart at 0, 1.
+  Place spine "the Spine" is room within m_spine.
+  Place finished_door "a wing door carved with circles" is room within m_wings.
+  Place finished_city "a city of slender towers" is room within m_wings.
+  Place finished_wild "fields, then forest, then rock" is room within m_wings.
+  Place finished_beginning "the end of the wing" is room within m_wings.
+  Place imbar_wing "the Imbar Wing" is room within m_wings.
+  Place empty_niches "the empty niches" is room within m_wings.
+  Place nave "the Nave of Sockets" is room within m_heart.
+  Place heart "the Heart" is room within m_heart.
   // From the Corbel's Selvage, or the Keeping's Outer Wall.
   Passage spine_from_seam "up into the black, onto the Spine" is passage between seam and spine taking 20 minutes.
   Passage spine_from_wall "along a tendril of course-work through the Wall" is passage between outer_wall and spine taking 20 minutes.

@@ -1,20 +1,20 @@
 Module season "The Patient Star" {
   // Stairhead House on the lip of the Scarp, the Arbiters' Way beneath it, and the Vault at its foot.
-  Place stairhead "Stairhead House" is settlement within ghessil at 0, 3.
-  Place arbiters_way "the Arbiters' Way" is site within ghessil at 0, 4.
-  Place stair_top "the head of the Stair" is room within stairhead at 0, 1 outdoors.
-  Place chapel_sh "the chapel of Stairhead" is room within stairhead at 1, 1.
-  Place vestry_sh "the vestry" is room within stairhead at 2, 1.
-  Place strongroom "the strongroom" is room within stairhead at 2, 2.
-  Place chapter "the chapter house" is room within stairhead at 1, 2.
-  Place platform "the platform" is room within stairhead at 1, 0 outdoors.
+  Place stairhead "Stairhead House" is settlement within ghessil.
+  Place arbiters_way "the Arbiters' Way" is site within ghessil.
+  Place stair_top "the head of the Stair" is room within stairhead outdoors.
+  Place chapel_sh "the chapel of Stairhead" is room within stairhead.
+  Place vestry_sh "the vestry" is room within stairhead.
+  Place strongroom "the strongroom" is room within stairhead.
+  Place chapter "the chapter house" is room within stairhead.
+  Place platform "the platform" is room within stairhead outdoors.
   Place way_upper "the upper Way" is level within arbiters_way.
   Place way_lower "the lower Way" is level within arbiters_way.
-  Place way_door_room "under the platform" is room within way_upper at 0, 0 underground.
-  Place counting_stair "the Stair That Counts" is room within way_upper at 0, 1 underground.
-  Place separation_gallery "the Gallery of the Separation" is room within way_lower at 0, 2 underground.
-  Place vault_ward "the Ward of the Vault" is room within way_lower at 0, 3 underground.
-  Place arbiter_vault "the Arbiters' Vault" is room within way_lower at 0, 4 underground.
+  Place way_door_room "under the platform" is room within way_upper underground.
+  Place counting_stair "the Stair That Counts" is room within way_upper underground.
+  Place separation_gallery "the Gallery of the Separation" is room within way_lower underground.
+  Place vault_ward "the Ward of the Vault" is room within way_lower underground.
+  Place arbiter_vault "the Arbiters' Vault" is room within way_lower underground.
   Passage gorge_road "the gorge road" is road between lower_road and stair_top taking 4 hours.
   Passage chapel_door_sh "the chapel door" is door between stair_top and chapel_sh.
   Passage vestry_door "the vestry door" is door between chapel_sh and vestry_sh.

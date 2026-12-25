@@ -9,8 +9,8 @@ import { Leaving } from '../../src/presentation/leaving';
 // with Helga for the price of x" three times. One rule orders every client (Leaving); a ware's buying and haggling are
 // held within its trader's talk, under Trade, not rows of the place.
 const shop = `
-  Place shop "the shop" is room at 0, 0 indoors.
-  Place lane "the lane" is room at 1, 0.
+  Place shop "the shop" is room indoors.
+  Place lane "the lane" is room.
   Passage door "the door" is door between shop and lane.
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
     Sells lantern for 7 coin from 2. Sells torch for 1 coin from 6. Sells crowbar for 3 coin from 1. }
@@ -49,8 +49,8 @@ describe('what leaves', () => {
   });
   it('keeps the sole lead out of a spent site among the four, without an aim (OR-10295)', async () => {
     const t = await Tiny.start(`
-      Place moor "the moor" is wilderness. Place heath "the heath" is room within moor at 1, 0 outdoors.
-      Place mound "the mound" is site within moor. Place hall "the hall" is room within mound at 2, 0.
+      Place moor "the moor" is wilderness. Place heath "the heath" is room within moor outdoors.
+      Place mound "the mound" is site within moor. Place hall "the hall" is room within mound.
       Passage door "the door" is path between heath and hall.
       Company party "You" of 1 at heath.
       Goal false.`, { horizon: [] });

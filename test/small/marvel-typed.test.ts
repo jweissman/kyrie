@@ -11,7 +11,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // house, and violet met no row in 1,920 of the study's census. Now a thing's own part, `Marvel.`, lowered as
 // `marvel(thing)` and read as the engine's, whatever the thing is called.
 const glade = (part: string, id = 'stone') => `
-  Place glade "the glade" is room at 0, 0 outdoors.
+  Place glade "the glade" is room outdoors.
   Company party "You" of 1 at glade.
   Thing ${id} "a standing stone humming" at glade is scenery {
     ${part}

@@ -16,8 +16,8 @@ import { readFileSync } from 'node:fs';
 // glance says so, the four never hold it, and the place's question draws it spent on whichever page it stands; the
 // loft changed (its lamp lit) it is fresh; tried again, it rests five world days and comes back fresh.
 const loft = `
-  Place loft "the loft" is room at 0, 0 indoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
+  Place loft "the loft" is room indoors.
+  Place yard "the yard" is room outdoors.
   Passage ladder "the ladder" is door between loft and yard taking 1 minutes.
   Thing straw "a heap of old straw" at loft {
     State lying "A heap of old straw lies under the eaves.".

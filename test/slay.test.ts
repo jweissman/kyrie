@@ -11,7 +11,7 @@ describe('slain by the story', () => {
   it('is dead, in the body and in what the world says', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'sl/site.kyr': `Module sl "Slain" { Place hill "the Hill" is settlement.
-        Place yard "the Seconds' yard" is room within hill at 0, 0 outdoors. Company party "You" of 1 at yard.
+        Place yard "the Seconds' yard" is room within hill outdoors. Company party "You" of 1 at yard.
         Person ullin "Ullin" at yard { Role "a Second". Ancestry human. Peaceable. }
         Rule in_the_night when hour(clock) >= 22 and not dead(ullin) says "Somewhere on the Stair a door bangs, once." {
           Slay ullin. } }`,

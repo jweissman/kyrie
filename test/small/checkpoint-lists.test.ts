@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 // place, and the company taken back to the mark has the very lists it had. scripts/performance/asks-oracle.ts held
 // the walks' record byte for byte with every list frozen at each of 692 checkpoints.
 const world = `
-  Place taproom "the taproom" is room at 0, 0.
+  Place taproom "the taproom" is room.
   Company party "You" of 1 at taproom.
   Person hired "the sellswords" at taproom { Role "swords for hire". Ancestry human. Calling warrior. Peaceable. Numbers 2. }
   Initially Assert willing(hired, party). Initially Set hire(hired) to 2. Initially Set quantity(party, gold) to 10.`;

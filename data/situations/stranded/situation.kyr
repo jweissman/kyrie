@@ -29,7 +29,7 @@ Module stranded "A beast in the race" {
   // for the deep to recruiting the town's traveller (coast2's walks, OR-8874).
 
   // ── The race, and what is in it ──────────────────────────────────────────────────────────────────────────────────
-  Place race "the mill-race" is room within town at 3, 1 outdoors.
+  Place race "the mill-race" is room within town outdoors.
   Entity bellow: fact "Something big is thrashing in the race down at the mill, and the wheel there has stopped.".
   Passage race_way "the lane down to the mill" is path between green and race taking 10 minutes hidden until bellow.
   Observe bellow_heard at green as sign by sound when state(beast, wedged) "Down the lane, past the last houses, something big is thrashing in the water by the mill, and the mill-wheel has stopped." teaches bellow.

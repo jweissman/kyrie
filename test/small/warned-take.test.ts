@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 // minute left, "Collect a moonstone" stood unmarked among the vault's four, and taking it brought the keeper on and
 // killed the company). The offer's own rows, made from the player's choices, are warned as the page marks them.
 const vault = `
-  Place vault "the vault" is room at 0, 0.
+  Place vault "the vault" is room.
   Company party "You" of 1 at vault.
   Item stone "a moonstone the size of a thumb" is moonstone at vault.
   Goal false.`;

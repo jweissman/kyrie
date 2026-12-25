@@ -18,7 +18,7 @@ Module arcology "The Numbered House" {
 
   // The shape of the place, from the road in and down: the shelf, the tiers, the Great Void, the halls, the deeps and
   // the kept floor.
-  Place works "The Numbered House" is site within land at 3, 1.
+  Place works "The Numbered House" is site within land.
   Place outerlevel "the shelf below the doors" is level within works.
   Place tiers "the tiers" is level within works.
   Place well "the Great Void" is level within works.
@@ -29,40 +29,40 @@ Module arcology "The Numbered House" {
   Place deeps "the deeps" is level within works.
   Place kept "the kept floor" is level within works.
 
-  Place landing "the Landing" is room within outerlevel at 0, 0 outdoors.
-  Place ledge "the Goat Ledge" is room within outerlevel at 1, 0 outdoors.
-  Place lodge "the Lodge" is room within outerlevel at 0, 1 indoors.
+  Place landing "the Landing" is room within outerlevel outdoors.
+  Place ledge "the Goat Ledge" is room within outerlevel outdoors.
+  Place lodge "the Lodge" is room within outerlevel indoors.
 
-  Place terrace "the Terrace of Tiers" is room within tiers at 1, 1 outdoors.
-  Place row "Tenants' Row" is room within tiers at 0, 1 indoors.
-  Place dwelling "a dwelling on the third ring" is room within tiers at 0, 2 indoors.
-  Place garden "the Hanging Garden" is room within tiers at 2, 1 outdoors.
-  Place gantry "the counterweight gantry" is room within tiers at 1, 0 indoors.
-  Place bridge_near "the near end of the Bridge of Weights" is room within tiers at 2, 0 outdoors.
-  Place bridge_mid "the middle of the Bridge of Weights" is room within tiers at 3, 0 outdoors.
-  Place bridge_far "the far landing of the Bridge" is room within tiers at 4, 0 outdoors.
+  Place terrace "the Terrace of Tiers" is room within tiers outdoors.
+  Place row "Tenants' Row" is room within tiers indoors.
+  Place dwelling "a dwelling on the third ring" is room within tiers indoors.
+  Place garden "the Hanging Garden" is room within tiers outdoors.
+  Place gantry "the counterweight gantry" is room within tiers indoors.
+  Place bridge_near "the near end of the Bridge of Weights" is room within tiers outdoors.
+  Place bridge_mid "the middle of the Bridge of Weights" is room within tiers outdoors.
+  Place bridge_far "the far landing of the Bridge" is room within tiers outdoors.
 
-  Place rim "the rim of the Great Void" is room within well at 0, 0 outdoors.
-  Place cage "the stalled lift" is room within shaft at 0, 0 indoors.
-  Place foot "the foot of the Great Void" is room within wellfloor at 0, 0 underground.
+  Place rim "the rim of the Great Void" is room within well outdoors.
+  Place cage "the stalled lift" is room within shaft indoors.
+  Place foot "the foot of the Great Void" is room within wellfloor underground.
 
-  Place hall "the Question Hall" is room within halls at 0, 0 indoors.
-  Place drawers "the Drawer Gallery" is room within halls at 1, 0 indoors.
-  Place bay "the Keepers' Bay" is room within halls at 0, 1 indoors.
-  Place reckoning "the Reckoning Room" is room within halls at 1, 1 indoors.
-  Place ring_walk "the Ring-walk" is room within roof at 0, 0 outdoors.
+  Place hall "the Question Hall" is room within halls indoors.
+  Place drawers "the Drawer Gallery" is room within halls indoors.
+  Place bay "the Keepers' Bay" is room within halls indoors.
+  Place reckoning "the Reckoning Room" is room within halls indoors.
+  Place ring_walk "the Ring-walk" is room within roof outdoors.
 
-  Place drowned "the Drowned Level" is room within deeps at 0, 0 underground.
-  Place valves "the valve gallery" is room within deeps at 1, 0 underground.
-  Place race "the sluice-race" is room within deeps at 0, 1 underground.
-  Place roots "the Roots" is room within deeps at 1, 1 underground.
-  Place pool "the glowing pool" is room within deeps at 2, 1 underground.
-  Place vault "the seed-vault" is room within deeps at 2, 0 underground.
+  Place drowned "the Drowned Level" is room within deeps underground.
+  Place valves "the valve gallery" is room within deeps underground.
+  Place race "the sluice-race" is room within deeps underground.
+  Place roots "the Roots" is room within deeps underground.
+  Place pool "the glowing pool" is room within deeps underground.
+  Place vault "the seed-vault" is room within deeps underground.
 
-  Place quiet "the Quiet Floor" is room within kept at 0, 0 indoors.
-  Place table_room "the laid room" is room within kept at 1, 0 indoors.
-  Place serviceway "the Service Way" is room within kept at 0, 1 underground.
-  Place cliff "the cliff door" is room within kept at 1, 1 underground.
+  Place quiet "the Quiet Floor" is room within kept indoors.
+  Place table_room "the laid room" is room within kept indoors.
+  Place serviceway "the Service Way" is room within kept underground.
+  Place cliff "the cliff door" is room within kept underground.
 
   Initially Assert unlit(lodge). Initially Assert unlit(row). Initially Assert unlit(dwelling). Initially Assert unlit(gantry).
   Initially Assert unlit(cage). Initially Assert unlit(hall). Initially Assert unlit(drawers). Initially Assert unlit(bay).

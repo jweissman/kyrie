@@ -60,18 +60,18 @@ export class TallyTown {
   static kyr(key = TallyTown.quiet, coin = 30, extra: string[] = [], second: boolean | 'comers' | 'veteran' = false):
     string {
     const places = this.layout.levels.flatMap(l => l.rooms.map(r =>
-      `Place ${r.id} "${r.name}" is room within oak at ${r.x + 1}, ${l.index + 3} underground.\nInitially Assert deepLevelOf(${r.id}, ${l.id}).`));
+      `Place ${r.id} "${r.name}" is room within oak underground.\nInitially Assert deepLevelOf(${r.id}, ${l.id}).`));
     const ways = this.layout.levels.flatMap(l => l.rooms.slice(1).map((r, i) =>
       `Passage ${r.id}_way "the way on" is tunnel between ${l.rooms[i]!.id} and ${r.id}.`));
     return [
-      'Place oak "Oakhythe" is settlement at 0, 0.',
-      'Place oak_green "the green" is room within oak at 1, 1 outdoors.',
-      'Place oak_taproom "Finnan\'s house" is room within oak at 1, 0 indoors.',
+      'Place oak "Oakhythe" is settlement.',
+      'Place oak_green "the green" is room within oak outdoors.',
+      'Place oak_taproom "Finnan\'s house" is room within oak indoors.',
       'Passage oak_tap_door "Finnan\'s door" is door between oak_taproom and oak_green.',
-      'Place oak_shrine "the shrine" is room within oak at 0, 1 indoors.',
+      'Place oak_shrine "the shrine" is room within oak indoors.',
       'Passage oak_shrine_door "the shrine\'s doorway" is doorway between oak_shrine and oak_green.',
-      'Place oak_ud "the stair under the fallen stones" is room within oak at 1, 2 underground.',
-      'Place oak_wood "the old woods" is site within oak at 0, 4.',
+      'Place oak_ud "the stair under the fallen stones" is room within oak underground.',
+      'Place oak_wood "the old woods" is site within oak.',
       'Initially Assert unlit(oak_ud).',
       'Passage oak_down "the steps down" is steps between oak_green and oak_ud.',
       ...this.layout.levels.map(l => `Place ${l.id} "${l.name}" is level within oak.`),

@@ -11,11 +11,11 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // way on (`toward … by …`, AimRoute.onward).
 const green = `
   Place hythe "Hythe" is settlement.
-  Place green "the green at Hythe" is room within hythe at 0, 0 outdoors.
-  Place store "the general store" is room within hythe at 1, 0 indoors.
-  Place forge "the forge" is room within hythe at 0, 1 indoors.
-  Place yard "the churchyard" is room within hythe at 1, 1 outdoors.
-  Place crypt "the crypt" is room within hythe at 1, 2 underground 1 down.
+  Place green "the green at Hythe" is room within hythe outdoors.
+  Place store "the general store" is room within hythe indoors.
+  Place forge "the forge" is room within hythe indoors.
+  Place yard "the churchyard" is room within hythe outdoors.
+  Place crypt "the crypt" is room within hythe underground 1 down.
   Passage store_door "the store's door" is door between green and store.
   Passage forge_door "the forge door" is door between green and forge.
   Passage gate "the lych-gate" is gate between green and yard.

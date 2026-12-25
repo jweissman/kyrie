@@ -13,9 +13,9 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // bank knows of (a journey plans over the ways known: Itineraries).
 const river = (bridge: boolean) => `
   Place vale "the vale" is wilderness.
-  Place near "the near bank" is room within vale at 0, 0 outdoors.
-  Place far "the far bank" is room within vale at 1, 0 outdoors.
-  Place down "the lower bank" is room within vale at 0, 1 outdoors.
+  Place near "the near bank" is room within vale outdoors.
+  Place far "the far bank" is room within vale outdoors.
+  Place down "the lower bank" is room within vale outdoors.
   Passage ford "the ford" is path between near and far.
   ${bridge ? `Passage lane "the lane" is path between near and down.
   Passage bridge "the bridge" is path between down and far.` : ''}

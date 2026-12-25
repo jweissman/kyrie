@@ -1,8 +1,8 @@
 Module ordinary "Ordinary things in a crater-town" {
   Place ring "Cobble Ring" is settlement.
   Place hall "the sleeping-hall" is building within ring.
-  Place rim "the rim path" is room within ring at 0, 0.
-  Place hall_floor "the common sleeping-hall" is room within hall at 1, 0.
+  Place rim "the rim path" is room within ring.
+  Place hall_floor "the common sleeping-hall" is room within hall.
   Passage hall_door "the hall door" is door between rim and hall_floor.
 
   Company party "You" of 1 at rim.

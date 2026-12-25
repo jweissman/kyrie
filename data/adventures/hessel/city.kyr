@@ -5,10 +5,10 @@ Module hessel "The Banns at Hessel" {
   // over which the road goes to Orm. The road from the south comes in at the bottom, over the Lim.
   Place hessel "the Lim valley" is region within imbar.
   Initially Assert terrain(hessel, hills).
-  Place orm_way "the Orm road" is wilderness within hessel at 0, 0.
-  Place downs "the downs above Hessel" is wilderness within hessel at 0, 1.
-  Place hessel_town "Hessel" is settlement within hessel at 0, 2.
-  Place lim_vale "the Lim vale" is wilderness within hessel at 0, 3.
+  Place orm_way "the Orm road" is wilderness within hessel.
+  Place downs "the downs above Hessel" is wilderness within hessel.
+  Place hessel_town "Hessel" is settlement within hessel.
+  Place lim_vale "the Lim vale" is wilderness within hessel.
   // ── Buildings ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Place carth_house "Carth House" is building within hessel_town.
   Place carth_upper "the floor above" is level within carth_house.
@@ -28,52 +28,52 @@ Module hessel "The Banns at Hessel" {
   Place hut_house "the shepherd's hut" is building within orm_way.
   // ── Rooms ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   // Upper Hessel
-  Place carth_drawing "the drawing room at Carth House" is room within carth_upper at 0, 0 indoors.
-  Place carth_study "Sir Gervase's study" is room within carth_house at 1, 0 indoors.
-  Place wenlock_room "Lady Wenlock's drawing room" is room within wenlock_lodging at 3, 0 indoors.
-  Place carth_hall "the hall of Carth House" is room within carth_house at 0, 1 indoors.
-  Place crescent "the Crescent" is room within hessel_town at 1, 1 outdoors.
-  Place parade_top "the top of the Parade" is room within hessel_town at 2, 1 outdoors.
-  Place circus "the Circus" is room within hessel_town at 3, 1 outdoors.
-  Place cherrett_parlour "Mrs Cherrett's parlour" is room within cherrett_lodging at 4, 1 indoors.
-  Place cherrett_bedroom "Mrs Cherrett's bedroom" is room within cherrett_lodging at 5, 1 indoors.
-  Place carth_area "the area of Carth House" is room within carth_house at 1, 2 outdoors.
-  Place carth_kitchen "the kitchen at Carth House" is room within carth_below at 0, 2 indoors.
-  Place coal_cellar "the coal cellar under the Crescent" is room within carth_below at 0, 3 underground.
-  Place twiss_parlour "Mr Twiss's parlour" is room within twiss_house at 2, 2 indoors.
-  Place vestibule "the vestibule of the Assembly Rooms" is room within assembly at 3, 2 indoors.
-  Place ballroom "the ballroom" is room within assembly at 4, 2 indoors.
-  Place card_room "the card room" is room within assembly at 5, 2 indoors.
+  Place carth_drawing "the drawing room at Carth House" is room within carth_upper indoors.
+  Place carth_study "Sir Gervase's study" is room within carth_house indoors.
+  Place wenlock_room "Lady Wenlock's drawing room" is room within wenlock_lodging indoors.
+  Place carth_hall "the hall of Carth House" is room within carth_house indoors.
+  Place crescent "the Crescent" is room within hessel_town outdoors.
+  Place parade_top "the top of the Parade" is room within hessel_town outdoors.
+  Place circus "the Circus" is room within hessel_town outdoors.
+  Place cherrett_parlour "Mrs Cherrett's parlour" is room within cherrett_lodging indoors.
+  Place cherrett_bedroom "Mrs Cherrett's bedroom" is room within cherrett_lodging indoors.
+  Place carth_area "the area of Carth House" is room within carth_house outdoors.
+  Place carth_kitchen "the kitchen at Carth House" is room within carth_below indoors.
+  Place coal_cellar "the coal cellar under the Crescent" is room within carth_below underground.
+  Place twiss_parlour "Mr Twiss's parlour" is room within twiss_house indoors.
+  Place vestibule "the vestibule of the Assembly Rooms" is room within assembly indoors.
+  Place ballroom "the ballroom" is room within assembly indoors.
+  Place card_room "the card room" is room within assembly indoors.
   // The Baths
-  Place ebba_nave "Saint Ebba's" is room within ebbas at 3, 3 indoors.
-  Place vestry "the vestry of Saint Ebba's" is room within ebbas at 4, 3 indoors.
-  Place abbey_yard "the Abbey Yard, at the foot of the Parade" is room within hessel_town at 3, 4 outdoors.
-  Place pump_room "the Pump Room" is room within pump_house at 4, 4 indoors.
-  Place kings_bath "the gallery over the King's Bath" is room within pump_house at 5, 4 indoors.
-  Place doctors_walk "Doctors' Walk" is room within hessel_town at 2, 5 outdoors.
-  Place hartopp_room "Dr Hartopp's consulting room" is room within hartopp_house at 1, 5 indoors.
-  Place apothecary "the apothecary's shop" is room within apothecary_house at 2, 6 indoors.
-  Place cross_bath "the Cross Bath" is room within hessel_town at 4, 5 outdoors.
+  Place ebba_nave "Saint Ebba's" is room within ebbas indoors.
+  Place vestry "the vestry of Saint Ebba's" is room within ebbas indoors.
+  Place abbey_yard "the Abbey Yard, at the foot of the Parade" is room within hessel_town outdoors.
+  Place pump_room "the Pump Room" is room within pump_house indoors.
+  Place kings_bath "the gallery over the King's Bath" is room within pump_house indoors.
+  Place doctors_walk "Doctors' Walk" is room within hessel_town outdoors.
+  Place hartopp_room "Dr Hartopp's consulting room" is room within hartopp_house indoors.
+  Place apothecary "the apothecary's shop" is room within apothecary_house indoors.
+  Place cross_bath "the Cross Bath" is room within hessel_town outdoors.
   // The Old Town
-  Place stall_street "Stall Street, by the chairmen's stand" is room within hessel_town at 3, 6 outdoors.
-  Place two_poles "the Two Poles" is room within poles_house at 2, 7 indoors.
-  Place hospital "the Hospital of the Waters" is room within hospital_house at 4, 6 indoors.
-  Place laundry_yard "the laundry yard" is room within hessel_town at 5, 6 outdoors.
-  Place quay_lane "Quay Lane" is room within hessel_town at 3, 7 outdoors.
-  Place hetty_shop "Hetty Quiney's shop" is room within hetty_house at 2, 8 indoors.
-  Place no_four "Number Four, Quay Lane" is room within no_four_house at 4, 8 indoors.
-  Place bridge_foot "the foot of Lim Bridge" is room within hessel_town at 3, 8 outdoors.
+  Place stall_street "Stall Street, by the chairmen's stand" is room within hessel_town outdoors.
+  Place two_poles "the Two Poles" is room within poles_house indoors.
+  Place hospital "the Hospital of the Waters" is room within hospital_house indoors.
+  Place laundry_yard "the laundry yard" is room within hessel_town outdoors.
+  Place quay_lane "Quay Lane" is room within hessel_town outdoors.
+  Place hetty_shop "Hetty Quiney's shop" is room within hetty_house indoors.
+  Place no_four "Number Four, Quay Lane" is room within no_four_house indoors.
+  Place bridge_foot "the foot of Lim Bridge" is room within hessel_town outdoors.
   // Outside the town
-  Place south_road "the south road, at Lim Bridge" is room within lim_vale at 0, 0 outdoors.
-  Place beacon "the Beacon walk" is room within downs at 1, 1 outdoors.
-  Place sham_castle "the Sham Castle" is room within downs at 0, 1 outdoors.
-  Place stile "the stile on the down" is room within orm_way at 1, 3 outdoors.
-  Place hut_yard "the fold by the shepherd's hut" is room within orm_way at 0, 3 outdoors.
-  Place hut "the shepherd's hut" is room within hut_house at 0, 2 indoors.
-  Place crossways "the crossways on the down" is room within orm_way at 1, 1 outdoors.
-  Place orm_gate "the south gate of Orm" is room within orm_way at 1, 0 outdoors.
+  Place south_road "the south road, at Lim Bridge" is room within lim_vale outdoors.
+  Place beacon "the Beacon walk" is room within downs outdoors.
+  Place sham_castle "the Sham Castle" is room within downs outdoors.
+  Place stile "the stile on the down" is room within orm_way outdoors.
+  Place hut_yard "the fold by the shepherd's hut" is room within orm_way outdoors.
+  Place hut "the shepherd's hut" is room within hut_house indoors.
+  Place crossways "the crossways on the down" is room within orm_way outdoors.
+  Place orm_gate "the south gate of Orm" is room within orm_way outdoors.
   // Where what is not yet anywhere waits: a note not yet written, a ring not yet bought.
-  Place limbo "nowhere" is room within lim_vale at 9, 9.
+  Place limbo "nowhere" is room within lim_vale.
   // The town by its quarters (the shared inQuarter and heartOf: Go… sets the town out by them, and what another
   // adventure sets here, a garden behind the Two Poles, is in the quarter of the place it opens off).
   Entity upper_hessel: quarter "Upper Hessel". Initially Assert heartOf(upper_hessel, parade_top).

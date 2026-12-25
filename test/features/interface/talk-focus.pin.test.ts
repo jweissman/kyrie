@@ -12,8 +12,8 @@ import { QuestionMenu } from '../../../src/frame/question-menu';
 // page, and each of her seven topics on one page or another. The continuity census holds the same of every drawer on
 // every turn of its walks.
 const green = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place green "the green" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage lane_end "the lane's end" is path between green and lane taking 5 minutes.
   Company party "You" of 1 at green.
   Person tinker "the tinker" at green { Role "a tinker". Ancestry human. Peaceable. Pronouns she. }

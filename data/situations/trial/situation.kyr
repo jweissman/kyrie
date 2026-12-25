@@ -30,7 +30,7 @@ Module trial "A neighbour on trial" {
   // block (Incident, Core, Done), as the shape group's other kits (OR-8864).
 
   // ── The lock-up, and who is in it ───────────────────────────────────────────────────────────────────────────────
-  Place lockup "the lock-up" is room within town at 0, 2 outdoors.
+  Place lockup "the lock-up" is room within town outdoors.
   Entity cry: fact "Someone is shut in the lock-up behind the green, calling for water.".
   Passage lockup_way "the path behind the green" is path between green and lockup taking 3 minutes hidden until cry.
   Observe cry_heard at green as sign by sound when state(charge, pending) "Behind the green, through a barred window, a man is calling for water." teaches cry.

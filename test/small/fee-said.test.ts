@@ -6,7 +6,7 @@ import { Runner } from '../../src/cli/runner';
 // and supper from Warryn" took three coin, and nothing on the row had said so, where a purchase says its price. Said
 // by what the act does (it decreases the company's gold), for every client, and nothing said of one that is free.
 const inn = (fee: number) => `
-  Place inn "the inn" is room at 0, 0 indoors.
+  Place inn "the inn" is room indoors.
   Company party "You" of 1 at inn. Initially Set quantity(party, gold) to 5.
   Person keeper "Warryn" at inn { Profession innkeeper. Peaceable.
     Offers lodging "a bed and supper" for ${fee} coin. }

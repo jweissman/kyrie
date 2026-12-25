@@ -10,7 +10,7 @@ import type { CreatureStore } from '../../src/creature-store';
 // (OR-11101, test/small/spell-asked-for); the spell at the thing itself stands for one who could pick it by hand.
 const strongroom = `
   Place keep "the keep" is settlement.
-  Place cell "the strongroom" is room within keep at 0, 0.
+  Place cell "the strongroom" is room within keep.
   Company party "You" of 1 at cell.
   Thing chest "an iron-bound chest" at cell {
     State locked closed "An iron-bound chest, its hasp locked.".

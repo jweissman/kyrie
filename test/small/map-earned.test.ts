@@ -7,8 +7,8 @@ import { Surveyors } from '../../src/world/surveyors';
 // "there's basically no way to access world map before level 4"; DR-409, OR-11254): not found, bought or copied, and
 // not brought by a companion of a higher level. It is said once, as it comes, and kept after.
 const town = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place books "the reading room" is room at 1, 0.
+  Place green "the green" is room outdoors.
+  Place books "the reading room" is room.
   Passage door "the door" is door between green and books.
   Initially Assert library(books).
   Item atlas "a map of the district" is map at green.

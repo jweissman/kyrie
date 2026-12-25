@@ -6,7 +6,7 @@ import { Runner, type Said } from '../../src/cli/runner';
 // and 4: the things lens at the first turn had been empty, and a newcomer bought leather armour not knowing it wore
 // scale).
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Goal false.`;
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };

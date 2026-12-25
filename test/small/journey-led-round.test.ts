@@ -13,9 +13,9 @@ import type { Candidate } from '../../src/presentation/promotion';
 // journey was never counted at all. A journey's first leg, gone on with by its next with nothing led between, is the
 // journey led.
 const row = `
-  Place stones "the fallen stones" is room at 0, 0 outdoors.
-  Place ride "the old ride" is room at 1, 0 outdoors.
-  Place store "the store" is room at 2, 0 indoors.
+  Place stones "the fallen stones" is room outdoors.
+  Place ride "the old ride" is room outdoors.
+  Place store "the store" is room indoors.
   Passage slope "the slope" is path between stones and ride.
   Passage door "the door" is doorway between ride and store.
   Company party "You" of 1 at stones.

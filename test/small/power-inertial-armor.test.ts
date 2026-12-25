@@ -9,7 +9,7 @@ import { Fighting } from '../../src/rules/fighting';
 // A mystic's Inertial Armour (the 3.5 SRD's, psion 1: OR-2440), known to every mystic: between fights, for a power
 // point, a field of the will as good as a mail coat for an hour (inertial_armored's force, never added to armour
 // worn), kept beyond a fight; and without a point left, not had. Cast as a ward, by care's field_spell.
-const room = 'Place p "the barrow\'s stair" is room at 0, 0.\nCompany party "You" of 1 at p.\nGoal false.';
+const room = 'Place p "the barrow\'s stair" is room.\nCompany party "You" of 1 at p.\nGoal false.';
 const party = [{ name: 'Aud', raceId: 'human', classId: 'mystic', traits: ['telepath'] }];
 const raise = 'field_spell(t__member_party_1,inertial_armor,t__member_party_1)';
 const commands = (t: Tiny) => t.journey.choices().map(c => c.command);

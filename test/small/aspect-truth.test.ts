@@ -27,8 +27,8 @@ const command = (t: Tiny, id: string): string => {
 describe('an aspect\'s mark is true of the world', () => {
   it('companionship: the act marked can make them one of the company now; a yes barred lights nothing', async () => {
     const world = (when: string) => `
-      Place green "the green" is room at 0, 0 outdoors.
-      Place taproom "the taproom" is room at 1, 0.
+      Place green "the green" is room outdoors.
+      Place taproom "the taproom" is room.
       Passage bell "the Bell's door" is door between green and taproom.
       Company party "You" of 1 at taproom.
       Person ysolde "Ysolde" at taproom { Role "a traveller with a pack". Ancestry human. Peaceable. Pronouns she. }
@@ -56,7 +56,7 @@ describe('an aspect\'s mark is true of the world', () => {
   });
   it('knowledge: the act marked teaches a fact not yet known; one known already lights nothing', async () => {
     const world = (known: boolean) => `
-      Place green "the green" is room at 0, 0 outdoors.
+      Place green "the green" is room outdoors.
       Company party "You" of 1 at green.
       Entity owed: fact "The miller owes the reeve ten coin.".
       ${known ? 'Initially Assert established(owed). Initially Assert knows(party, owed).' : ''}
@@ -75,10 +75,10 @@ describe('an aspect\'s mark is true of the world', () => {
   });
   it('exploration: the way marked goes somewhere not yet been; once been, it is not', async () => {
     const world = `
-      Place moor "the moor" is wilderness at 0, 0.
-      Place porch "the porch of the hold" is room within moor at 0, 0 outdoors.
-      Place hold "the old hold" is site within moor at 1, 0.
-      Place hall "the carved hall" is room within hold at 1, 0 indoors.
+      Place moor "the moor" is wilderness.
+      Place porch "the porch of the hold" is room within moor outdoors.
+      Place hold "the old hold" is site within moor.
+      Place hall "the carved hall" is room within hold indoors.
       Passage arch "the arch" is door between porch and hall.
       Company party "You" of 1 at porch.
       Goal false.`;
@@ -93,8 +93,8 @@ describe('an aspect\'s mark is true of the world', () => {
   });
   it('danger: a threat is there and the company knows it; one it cannot perceive lights nothing', async () => {
     const world = (seen: boolean) => `
-      Place green "the green" is room at 0, 0 outdoors.
-      Place yard "the yard" is room at 1, 0 outdoors.
+      Place green "the green" is room outdoors.
+      Place yard "the yard" is room outdoors.
       Passage gate "the gate" is gate between green and yard.
       Company party "You" of 1 at green.
       Person wolf "a grey wolf" at ${seen ? 'green' : 'yard'} { Role "rats, fat and bold". Species rat. Numbers 3. Level 1. }
@@ -107,7 +107,7 @@ describe('an aspect\'s mark is true of the world', () => {
   });
   it('payoff: the act marked pays the company', async () => {
     const world = `
-      Place green "the green" is room at 0, 0 outdoors.
+      Place green "the green" is room outdoors.
       Company party "You" of 1 at green.
       Item garnet "a jewelled box" is jeweled_box at green.
       Goal false.`;
@@ -121,10 +121,10 @@ describe('an aspect\'s mark is true of the world', () => {
   it('undertaking: the gold step goes toward the followed aim; where they are unknown, it is not decided by their true place', async () => {
     const world = `
       Place hythe "Hythe" is settlement.
-      Place green "the green at Hythe" is room within hythe at 0, 0 outdoors.
-      Place lane "the back lane" is room within hythe at 0, 1 outdoors.
-      Place yard "the churchyard" is room within hythe at 1, 1 outdoors.
-      Place crypt "the crypt" is room within hythe at 1, 2 underground 1 down.
+      Place green "the green at Hythe" is room within hythe outdoors.
+      Place lane "the back lane" is room within hythe outdoors.
+      Place yard "the churchyard" is room within hythe outdoors.
+      Place crypt "the crypt" is room within hythe underground 1 down.
       Passage gate "the lych-gate" is gate between green and yard.
       Passage back "the back way" is path between green and lane.
       Passage stair "the crypt stair" is stair between yard and crypt.

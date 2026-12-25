@@ -1,13 +1,13 @@
 Module hhg "The House That Grows" {
   Place decks "the dormitory deck" is level within keel.
-  Place coats_high "the hall of coats" is room within decks at 0, 1 indoors.
-  Place long_hall "the Long Hall" is room within decks at 1, 1 indoors.
-  Place bunk_room "the bunk room" is room within decks at 2, 0 indoors seen as "a room beyond the cold door" until bunk_found.
-  Place lamp_store "the lamp store" is room within decks at 2, 2 indoors seen as "a room beyond the glinting door" until lamps_found.
-  Place choir_room "the choir room" is room within decks at 1, 2 indoors seen as "a room beyond the humming door" until choir_found.
-  Place dorm_stair "the dormitory stair" is room within decks at 1, 0 indoors.
-  Place keel_edge "the open edge" is room within keel at 3, 1 outdoors.
-  Place rigging_foot "the foot of Rigging Row" is room within keel at 1, 3 outdoors.
+  Place coats_high "the hall of coats" is room within decks indoors.
+  Place long_hall "the Long Hall" is room within decks indoors.
+  Place bunk_room "the bunk room" is room within decks indoors seen as "a room beyond the cold door" until bunk_found.
+  Place lamp_store "the lamp store" is room within decks indoors seen as "a room beyond the glinting door" until lamps_found.
+  Place choir_room "the choir room" is room within decks indoors seen as "a room beyond the humming door" until choir_found.
+  Place dorm_stair "the dormitory stair" is room within decks indoors.
+  Place keel_edge "the open edge" is room within keel outdoors.
+  Place rigging_foot "the foot of Rigging Row" is room within keel outdoors.
   Passage high_far_door "the far door of the hall of coats" is door between coats_high and long_hall.
   Passage bunk_door "a door with cold air under it" is door between long_hall and bunk_room.
   Passage lamp_door "a door that glints" is door between long_hall and lamp_store.
@@ -110,7 +110,7 @@ Module hhg "The House That Grows" {
   Measure listened(group).
   // The lullaby cannot be a hazard (a condition applied outside a fight lasts no time, or stops the game), so falling
   // asleep to it is a place: the dream the Choir sings you into, for an hour.
-  Place lull_dream "the hallway in the dream" is room within decks at 3, 2 indoors.
+  Place lull_dream "the hallway in the dream" is room within decks indoors.
   Measure wakesAt(group).
   Observe dream_scene at lull_dream as fixture when true "You are in a hallway with a great many doors, and you are very small, and someone is knocking at the front one, wrong. A girl's voice somewhere says: there's always a room behind me.".
   Observe choir_counts at choir_room as revelation when state(choir, humming) and not holding(party, wax_plugs) "Under the lullaby, if you listen, the words are a count: one pane, two panes, three, and on, and it stops, and starts again, and each time it gets a little further." teaches front_door_known.

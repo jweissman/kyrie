@@ -12,7 +12,7 @@ import { Content } from '../../src/content';
 // otherwise, each is asked on its own notes as before, and only those whose own answers changed are checked whole,
 // refused in the words of a check that never met them (the full computation, CheckedActions.oracle).
 const kyr = `Module m "m" {
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Entity bell: fact "A bell.".
   Relation rung(entity).

@@ -7,9 +7,9 @@ import { Tiny } from '../support/tiny';
 // though the turn began in the cellar above; one that drives the company out was fought where it stood. Read from the
 // steps the engine records, as they are written.
 const under = `
-  Place cellar "the cellar" is room at 0, 0 indoors.
-  Place drain "the drain" is room at 1, 0 indoors.
-  Place nest "the nest" is room at 2, 0 indoors.
+  Place cellar "the cellar" is room indoors.
+  Place drain "the drain" is room indoors.
+  Place nest "the nest" is room indoors.
   Passage stair "the stair" is path between cellar and drain.
   Passage shelf "the shelf" is path between drain and nest.
   Company party "You" of 1 at cellar.

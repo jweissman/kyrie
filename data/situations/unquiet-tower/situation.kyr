@@ -12,27 +12,27 @@ Module unquiet_tower "The unquiet tower" {
 
   // The keep: a walled bailey with a chapel and a stable, the tower on its north side (hall, library, study, roof),
   // and under it the old garrison's undercroft, where the necromancer keeps what matters to him.
-  Place tower "The tower" is site within land at 2, 1. Initially Assert landform(tower, land_tower).
+  Place tower "The tower" is site within land. Initially Assert landform(tower, land_tower).
   Place ward "The bailey" is level within tower.
   Place inside "Inside the tower" is level within tower.
   Place upper "The library floor" is level within tower.
   Place top "The top of the tower" is level within tower.
   Place leads "The roof" is level within tower.
   Place under "Under the tower" is level within tower.
-  Place chapel "the garrison chapel" is room within ward at 0, 0.
-  Place bailey "the bailey" is room within ward at 1, 0.
-  Place stable "the old stable" is room within ward at 2, 0.
-  Place hall "the tower hall" is room within inside at 1, 0.
-  Place library "the library" is room within upper at 1, 0.
+  Place chapel "the garrison chapel" is room within ward.
+  Place bailey "the bailey" is room within ward.
+  Place stable "the old stable" is room within ward.
+  Place hall "the tower hall" is room within inside.
+  Place library "the library" is room within upper.
   // Books kept to be read: the encyclopedia earned.
   Initially Assert library(library).
-  Place study "the study at the top" is room within top at 1, 0.
-  Place roof "the tower roof" is room within leads at 1, 0.
-  Place ossuary "the bone store" is room within under at 0, 0.
-  Place crypt "the crypt under the tower" is room within under at 1, 0.
-  Place cell "the sealed cell" is room within under at 2, 0.
-  Place strongroom "the garrison strongroom" is room within under at 0, 1.
-  Place cistern "the drowned cellar" is room within under at 1, 1.
+  Place study "the study at the top" is room within top.
+  Place roof "the tower roof" is room within leads.
+  Place ossuary "the bone store" is room within under.
+  Place crypt "the crypt under the tower" is room within under.
+  Place cell "the sealed cell" is room within under.
+  Place strongroom "the garrison strongroom" is room within under.
+  Place cistern "the drowned cellar" is room within under.
   Initially Assert unlit(crypt). Initially Assert unlit(ossuary). Initially Assert unlit(cell).
   Initially Assert unlit(cistern). Initially Assert unlit(strongroom).
 

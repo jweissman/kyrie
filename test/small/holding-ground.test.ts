@@ -77,8 +77,8 @@ describe('a beast that holds its ground in the open', () => {
     const beast = ModuleSource.text(KyrTemplates.declaredWhere(RegionAnimals.template, 'animal', { a: 'beast',
       tract: 'lea', species: 'rhino', name: 'a rhinoceros', looks: 'a grey beast with a horn on its nose' }, 'animals'));
     const t = await Tiny.start(`
-      Place stones "the fallen stones" is room at 0, 0 outdoors.
-      Place lea "the lea" is room at 1, 0 outdoors.
+      Place stones "the fallen stones" is room outdoors.
+      Place lea "the lea" is room outdoors.
       Passage slope "the slope" is path between stones and lea.
       Company party "You" of 1 at stones.
       ${beast.join('\n')}

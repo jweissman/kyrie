@@ -7,7 +7,7 @@ import { CompanyKnowledge } from '../../src/presentation/company-knowledge';
 // whisper in the dark had taught, and the first act after it, having no speaker, had filed it as the company's own
 // eyes'). A sound teaches what is heard, from no one by name; words said by someone (an Event's `said by`) are heard
 // from them; a sight is still seen.
-const world = `Place pit "the pit" is room at 0, 0. Company party "You" of 1 at pit.
+const world = `Place pit "the pit" is room. Company party "You" of 1 at pit.
   Person wenna "Wenna" at pit { Ancestry human. Peaceable. }
   Person morrow "Morrow" at pit { Ancestry human. Peaceable. }
   Entity threat: fact "Morrow hangs the miller at noon.". Entity band: fact "Six riders sleep in the barn.".

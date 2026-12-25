@@ -13,8 +13,8 @@ import type { Frame } from '../../../src/creation/protocol';
 // (ZxPlay.talk) read its marks, the terminal settles it here.
 const fever = `
   Place hythe "Hythe" is settlement.
-  Place green "the green at Hythe" is room within hythe at 0, 0 outdoors.
-  Place shop "the herb-shop" is room within hythe at 1, 0 indoors.
+  Place green "the green at Hythe" is room within hythe outdoors.
+  Place shop "the herb-shop" is room within hythe indoors.
   Passage shop_door "the herb-shop door" is door between green and shop.
   Company party "You" of 1 at green.
   Initially Set quantity(party, gold) to 10.

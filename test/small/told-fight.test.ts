@@ -17,8 +17,8 @@ describe('the fight and the body, told by the record', () => {
   // and nothing came of it. Run from one, it is run from both: neither comes on, and neither is said to.
   it('tells no charge of one the company ran from, and comes to none', async () => {
     const t = await Tiny.start(`
-      Place hall "the head of the winze" is room at 0, 0 underground.
-      Place lair "the foot of the winze" is room at 1, 0 underground.
+      Place hall "the head of the winze" is room underground.
+      Place lair "the foot of the winze" is room underground.
       Passage arch "the winze" is passage between hall and lair.
       Person stalker "the hollow-stalker" at lair { Role "a stalker". Species spider. Level 3. Temperament ambush. Lair lair. }
       Person bear "the sturdy bear" at lair { Role "a bear". Species bear. Level 3. Temperament defensive. Lair lair. }
@@ -32,7 +32,7 @@ describe('the fight and the body, told by the record', () => {
   // P68, P134 (OR-10184): a ration eaten is said where it is eaten, in the flow, the last of them too.
   it('says each ration eaten, the last too', async () => {
     const t = await Tiny.start(`
-      Place yard "the yard" is room at 0, 0 outdoors.
+      Place yard "the yard" is room outdoors.
       Company party "You" of 1 at yard.
       Initially Set quantity(party, rations) to 2.
       Goal false.`, { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });

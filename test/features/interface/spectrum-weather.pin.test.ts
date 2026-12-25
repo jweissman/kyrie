@@ -24,11 +24,11 @@ import { Scenery } from '../../../src/ui/scenery';
 // hint's, rain and wind and thunder on the AY, the music thinned by night.
 const land = (weather: string) => `
   Place region "the Reedlands" is region.
-  Place fen "the fen" is wilderness within region at 0, 0.
-  Place green "the green" is room within fen at 0, 0 outdoors.
-  Place hall "the hall" is room within fen at 2, 0 indoors.
-  Place adit "the old adit" is room within fen at 1, 0 underground.
-  Place store "the chandler's store" is room within fen at 3, 0.
+  Place fen "the fen" is wilderness within region.
+  Place green "the green" is room within fen outdoors.
+  Place hall "the hall" is room within fen indoors.
+  Place adit "the old adit" is room within fen underground.
+  Place store "the chandler's store" is room within fen.
   Passage mouth "the adit mouth" is path between green and adit.
   Passage door "the hall door" is door between green and hall.
   Passage shopdoor "the store's door" is door between green and store.

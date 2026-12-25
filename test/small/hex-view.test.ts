@@ -15,19 +15,19 @@ import { EngineHost } from '../../web/engine/engine-host';
 // east to the bounds; the near fen, over the edge.
 const fen = `
   Place region "the Reedlands" is region.
-  Place t0 "the near fen" is wilderness within region at 0, 0.
-  Place t1 "the fen about Hythe" is wilderness within region at 1, 0.
-  Place hythe "Hythe" is settlement within region at 1, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place inn "the inn" is room within hythe at 1, 0.
-  Place barrow "Lacrimerecs" is site within region at 1, 0.
-  Place mouth "the mound's mouth" is room within barrow at 0, 0 outdoors.
-  Place chamber "the chamber" is room within barrow at 0, 1 underground 1 down.
-  Place weir "the old weir" is site within region at 1, 0.
-  Place sluice "the broken sluice" is room within weir at 0, 0 outdoors.
-  Place bounds "the bounds of Hythe" is site within region at 1, 0.
-  Place half "the empty hayfold" is room within bounds at 30, 20 outdoors.
-  Place edge "the east bounds of Hythe" is room within bounds at 40, 20 outdoors.
+  Place t0 "the near fen" is wilderness within region.
+  Place t1 "the fen about Hythe" is wilderness within region.
+  Place hythe "Hythe" is settlement within region.
+  Place green "the green" is room within hythe outdoors.
+  Place inn "the inn" is room within hythe.
+  Place barrow "Lacrimerecs" is site within region.
+  Place mouth "the mound's mouth" is room within barrow outdoors.
+  Place chamber "the chamber" is room within barrow underground 1 down.
+  Place weir "the old weir" is site within region.
+  Place sluice "the broken sluice" is room within weir outdoors.
+  Place bounds "the bounds of Hythe" is site within region.
+  Place half "the empty hayfold" is room within bounds outdoors.
+  Place edge "the east bounds of Hythe" is room within bounds outdoors.
   Passage inn_door "the inn door" is door between green and inn.
   Passage green_out "the town's end" is path between green and t1.
   Passage t1_t0 "the fen" is path between t1 and t0 taking 60 minutes.

@@ -9,7 +9,7 @@ import type { Creature } from '../../src/creature';
 // The lesser arcana (OR-8179; the owner, 10 and 11 December): seven allegories of the old masters' corpus drawn as
 // cards, each a quality carried, as every card is (one carried, two worn, one for good after three days), and rare:
 // Autumn alone a find, in the grand treasure tier; the rest given by quests, never rolled.
-const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard. Goal false.';
+const yard = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard. Goal false.';
 const qualities = { spring: 'charisma', summer: 'strength', autumn: 'dexterity', faith: 'wisdom', hope: 'constitution',
   time: 'intelligence' } as const;
 const quality = async (gear: string[], q: string) => {

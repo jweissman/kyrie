@@ -13,20 +13,20 @@ import { Tiny } from '../support/tiny';
 // A hold off its door: its hall, a dead-end crack, a passage on to a store, and the aim's jar in a deep under it not
 // yet found (as the jar of day lies in the halls below the barrow).
 const hold = () => `
-  Place moor "the moor" is room at 0, 0 outdoors.
-  Place hold "the hold" is site at 1, 0.
-  Place door "the door of the hold" is room within hold at 0, 0 outdoors.
-  Place hall "the hall" is room within hold at 1, 0 indoors.
-  Place crack "a spy-crack" is room within hold at 1, 1 indoors.
-  Place passage "the passage" is room within hold at 2, 0 indoors.
-  Place store "the store" is room within hold at 3, 0 indoors.
+  Place moor "the moor" is room outdoors.
+  Place hold "the hold" is site.
+  Place door "the door of the hold" is room within hold outdoors.
+  Place hall "the hall" is room within hold indoors.
+  Place crack "a spy-crack" is room within hold indoors.
+  Place passage "the passage" is room within hold indoors.
+  Place store "the store" is room within hold indoors.
   Passage track "the moor track" is path between moor and door.
   Passage way_in "the way in" is door between door and hall.
   Passage cleft "a cleft in the wall" is path between hall and crack.
   Passage arch "an arch" is path between hall and passage.
   Passage low "a low way" is path between passage and store.
-  Place deep "the deep under the hold" is site at 4, 0.
-  Place vault "the vault" is room within deep at 0, 0 indoors.
+  Place deep "the deep under the hold" is site.
+  Place vault "the vault" is room within deep indoors.
   Passage stair "a stair down" is path between store and vault.
   Company party "You" of 1 at door.
   Thing jar "the jar of day" at vault { State kept "A jar stands sealed.". }
@@ -55,7 +55,7 @@ describe('gold on through a site\'s rooms been to', () => {
     const bears = 'Person bears "the bears" at pit { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair pit. }';
     const at = async (chute: string, more: string) => {
       const t = await Tiny.start(hold().replace('  Company party', `
-  Place pit "the pit" is room within hold at 1, 2 underground.
+  Place pit "the pit" is room within hold underground.
   Passage chute "the chute" is shaft between crack and pit${chute}.
   ${more}
   Company party`), { horizon: ['probing', 'inhabitants'] });
@@ -107,9 +107,9 @@ describe('gold on through a site\'s rooms been to', () => {
   Initially Assert drawable(${id}).
   ${DeepSounds.beside({ id, room: at, temperament: 'territorial' }, [by]).join('\n')}`;
     const t = await Tiny.start(hold().replace('of 1 at door', 'of 2 at door').replace('  Company party', `
-  Place pit "the pit" is room within hold at 1, 2 underground.
+  Place pit "the pit" is room within hold underground.
   Passage chute "the chute" is shaft between crack and pit.
-  Place den "the den" is room within hold at 0, 1 underground.
+  Place den "the den" is room within hold underground.
   Passage gap "the gap" is path between hall and den.
   ${band('others', 'pit', 'crack', pit)}
   ${band('goblins', 'den', 'hall', 'goblin. Numbers 2. Level 1')}
@@ -132,7 +132,7 @@ describe('gold on through a site\'s rooms been to', () => {
     const at = (turn: string) => Tiny.start(hold()
       .replace(low, `${low} opening when state(wheel, free) "The grating is down."`)
       .replace('  Company party', `
-  Place pit "the pit" is room within hold at 2, 1 underground.
+  Place pit "the pit" is room within hold underground.
   Passage chute "the chute" is shaft between passage and pit.
   Person bears "the bears" at pit { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair pit. }
   Thing casket "a casket" at passage { State open_c "A casket stands open.". Holds. }

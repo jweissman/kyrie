@@ -21,7 +21,7 @@ describe('an Observe\'s Kyr written from its value', () => {
     for (const [when] of cases) {
       const o = { id: 'o', place: 'yard', when, text: 'It "rains".', aspect: 'weather' as const };
       const kyr = ModuleSource.read(ModuleSource.observed(o, { generator: 'test', construct: 'Observe' })).kyr;
-      const m = ModuleParser.parse(`Module t "t" {\n  Place yard "the yard" is room at 0, 0 outdoors.\n${kyr}\n}`);
+      const m = ModuleParser.parse(`Module t "t" {\n  Place yard "the yard" is room outdoors.\n${kyr}\n}`);
       expect(m.observations?.[0]).toMatchObject(o);
     }
   });

@@ -8,7 +8,7 @@ import type { Frame, Message } from '../../src/creation/protocol';
 // The pedlar's robbers on the road (data/origins/prologue.kyrt), as small as a fight on it can be: stood up to and not
 // cowed, they fall on the company; routed, a rule says they run, and the lantern is the pedlar's to give.
 const road = `
-  Place road "the road" is room at 0, 0 outdoors.
+  Place road "the road" is room outdoors.
   Company party "You" of 1 at road.
   Person robbers "the two robbers" at road {
     Role "two men of the road with a pack open between them". Ancestry human. Calling commoner. Numbers 2. Level 1.

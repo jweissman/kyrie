@@ -18,9 +18,9 @@ Module drove "The held drove" {
   Entity altered: fact "In Mardle's tally-book the forty for Bran's drove is written over a thirty-six, in fresher ink.".
   Entity road_west: fact "The drove road goes west from {town} up the pass to Caer Brynach, where the lord pays for swords.".
 
-  Place customs "the customs-house" is room within town at 6, 3 indoors.
-  Place pens "the drove pens" is room within town at 6, 4.
-  Place rhyne "the Black Rhyne, behind the pens" is room within town at 7, 4.
+  Place customs "the customs-house" is room within town indoors.
+  Place pens "the drove pens" is room within town.
+  Place rhyne "the Black Rhyne, behind the pens" is room within town.
   Passage customs_door "the customs-house door" is door between green and customs.
   Passage pens_gate "the gate to the drove pens" is passage between green and pens.
   Passage rhyne_bank "the bank down to the rhyne" is passage between pens and rhyne.

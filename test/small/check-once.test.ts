@@ -12,7 +12,7 @@ import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 // not offered again, and the world keeps that it was made (a fact, kept in a save); made of one keeper, it may still be
 // made of another. Without `once` a failed check was free to retry until the dice came right.
 const yard = (once: boolean) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Person wat "Wat" at yard { Role "the gatekeeper". Ancestry human. Peaceable. Pronouns he. }
   Person hild "Hild" at yard { Role "the gatekeeper's wife". Ancestry human. Peaceable. Pronouns she. }
   Company party "You" of 1 at yard.

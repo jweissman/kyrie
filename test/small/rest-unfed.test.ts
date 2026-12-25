@@ -9,8 +9,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // a ration, the rest is led with for the hurt.
 const ledge = (rations: number) => `
   Place scarp "the scarp" is wilderness.
-  Place foot "the foot of the climb" is room within scarp at 0, 0 outdoors.
-  Place ledge "the high ledge" is room within scarp at 1, 0 outdoors.
+  Place foot "the foot of the climb" is room within scarp outdoors.
+  Place ledge "the high ledge" is room within scarp outdoors.
   Passage climb "the wet climb" is path between foot and ledge.
   Initially Assert restful(foot). Initially Assert restful(ledge).
   Company party "You" of 1 at foot.

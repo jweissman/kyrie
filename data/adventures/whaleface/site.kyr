@@ -1,26 +1,26 @@
 Module whaleface "A Face for the Whale" {
   Place country "the Ostrel country" is region within imbar.
-  Place ostrel "Ostrel" is settlement within country at 0, 0.
-  Place mere "Ostrel Mere" is wilderness within country at 1, 0.
-  Place cullis "Cullis Weir" is settlement within country at 2, 0.
-  Place lenn "the Lenn" is wilderness within country at 3, 0.
-  Place sheen "the Sheen" is wilderness within country at 4, 0.
+  Place ostrel "Ostrel" is settlement within country.
+  Place mere "Ostrel Mere" is wilderness within country.
+  Place cullis "Cullis Weir" is settlement within country.
+  Place lenn "the Lenn" is wilderness within country.
+  Place sheen "the Sheen" is wilderness within country.
   Place cottage "Mererid Hoyle's cottage" is building within ostrel.
   Place jarshed "the moon-jar shed" is building within ostrel.
-  Place road "the Ostrel road" is room within ostrel at 0, 0 outdoors.
-  Place strand "the Ostrel quay" is room within ostrel at 1, 0 outdoors.
-  Place green "the Ostrel green" is room within ostrel at 1, 1 outdoors.
-  Place hearth "Mererid Hoyle's kitchen" is room within cottage at 0, 0.
-  Place jarroom "the moon-jar shed" is room within jarshed at 0, 0.
-  Place still "the still water off the quay" is room within mere at 0, 0 outdoors.
-  Place broad "the open mere" is room within mere at 1, 0 outdoors.
-  Place narrows "the reed narrows" is room within mere at 2, 0 outdoors.
-  Place weir_pool "the pool above Cullis Weir" is room within cullis at 0, 0 outdoors.
-  Place mill_yard "Tarbolt's mill yard" is room within cullis at 1, 0 outdoors.
-  Place lenn_reach "the Lenn below the weir" is room within lenn at 0, 0 outdoors.
-  Place lenn_cross "the landing at Lenn Cross" is room within lenn at 1, 0 outdoors.
-  Place dunes "the dunes at the Lenn's mouth" is room within sheen at 0, 0 outdoors.
-  Place flats "the Sheen" is room within sheen at 1, 0 outdoors.
+  Place road "the Ostrel road" is room within ostrel outdoors.
+  Place strand "the Ostrel quay" is room within ostrel outdoors.
+  Place green "the Ostrel green" is room within ostrel outdoors.
+  Place hearth "Mererid Hoyle's kitchen" is room within cottage.
+  Place jarroom "the moon-jar shed" is room within jarshed.
+  Place still "the still water off the quay" is room within mere outdoors.
+  Place broad "the open mere" is room within mere outdoors.
+  Place narrows "the reed narrows" is room within mere outdoors.
+  Place weir_pool "the pool above Cullis Weir" is room within cullis outdoors.
+  Place mill_yard "Tarbolt's mill yard" is room within cullis outdoors.
+  Place lenn_reach "the Lenn below the weir" is room within lenn outdoors.
+  Place lenn_cross "the landing at Lenn Cross" is room within lenn outdoors.
+  Place dunes "the dunes at the Lenn's mouth" is room within sheen outdoors.
+  Place flats "the Sheen" is room within sheen outdoors.
   Passage down_road "the road down to the quay" is path between road and strand taking 10 minutes.
   Passage green_path "the path to the green" is path between strand and green taking 10 minutes.
   Passage cottage_door "Mererid Hoyle's door" is door between strand and hearth.

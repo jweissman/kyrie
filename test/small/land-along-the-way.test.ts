@@ -11,12 +11,12 @@ import { JourneyCourse } from '../../web/reader/journey-course';
 const W = 9, H = 5, edge = 18, pool = 26, hithe = 0;
 const wood = () => Tiny.start(`
     Place region "the Reedlands" is region.
-    Place home "Hithe" is settlement within region at 0, 0.
-    Place green "the green" is room within home at 0, 0 outdoors.
-    Place wild "Longwood" is wilderness within region at 3, 2.
-    Place rim "the edge of Longwood" is room within wild at 0, 2 outdoors.
-    Place mere "the far pool" is room within wild at 8, 2 outdoors.
-    Place bank "the bank over the pool" is room within wild at 8, 3 outdoors.
+    Place home "Hithe" is settlement within region.
+    Place green "the green" is room within home outdoors.
+    Place wild "Longwood" is wilderness within region.
+    Place rim "the edge of Longwood" is room within wild outdoors.
+    Place mere "the far pool" is room within wild outdoors.
+    Place bank "the bank over the pool" is room within wild outdoors.
     Passage in_way "the wood path" is path between green and rim taking 30 minutes.
     Passage trail "the long trail" is track between rim and mere taking 4 hours.
     Passage up "the bank path" is track between mere and bank taking 10 minutes.

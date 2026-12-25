@@ -10,12 +10,12 @@ class Picayune {
   static readonly horizon: Record<string, string[]> = { 'peat-man': ['belongings'] };
   static start(situation: string, roles = 'keeper bound to fisher. water bound to shore.', seed = 'picayune'):
     Promise<Tiny> {
-    return Tiny.start(`Place shore "the lakeside" is room at 1, 0 outdoors.
-  Place hut "the hut" is room at 2, 0 outdoors.
+    return Tiny.start(`Place shore "the lakeside" is room outdoors.
+  Place hut "the hut" is room outdoors.
   Passage shore_way "the shore path" is path between shore and hut taking 5 minutes.
   Person fisher "Abel" at hut { Role "a fisher". Peaceable. }
   Stage story "a small story" of ${situation} at hut { ${roles} }
-  Place road "the road" is room at 0, 0 outdoors.
+  Place road "the road" is room outdoors.
   Person seller "Nell" at road { Role "a fishwife". Peaceable. }
   Passage shore_road "the road" is path between shore and road taking 5 minutes.
   Company party "You" of 1 at hut.

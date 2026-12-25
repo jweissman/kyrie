@@ -1,6 +1,6 @@
 Module rollcall "A roll call" {
   Place hall "a hall" is building.
-  Place floor "the floor of the hall" is room within hall at 0, 0.
+  Place floor "the floor of the hall" is room within hall.
   Company party "You" of 1 at floor.
   Person ann "Ann" at floor { Role "a member". Ancestry human. Peaceable. }
   Person bo "Bo" at floor { Role "a member". Ancestry human. Peaceable. }

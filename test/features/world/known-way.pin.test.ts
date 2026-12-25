@@ -13,8 +13,8 @@ const layout: DeepLayout = { site: 'pit', levels: [{ id: 'pit_top', index: 0, na
   { id: 'mouth_hall', a: 'mouth', b: 'hall', kind: 'tunnel', name: 'the passage', minutes: 4 },
   { id: 'hall_foot', a: 'hall', b: 'foot', kind: 'tunnel', name: 'the passage', minutes: 6 },
   { id: 'foot_down', a: 'foot', b: 'below', kind: 'stair', name: 'the stair', minutes: 2, between: true }] };
-const kyr = [`  Place mouth "the mouth" is room at 0, 0.`, `  Place hall "the hall" is room at 1, 0.`,
-  `  Place foot "the stair's head" is room at 2, 0.`, `  Place lair "a lair" is room at 3, 3.`,
+const kyr = [`  Place mouth "the mouth" is room.`, `  Place hall "the hall" is room.`,
+  `  Place foot "the stair's head" is room.`, `  Place lair "a lair" is room.`,
   `  Passage mouth_hall "the passage" is tunnel between mouth and hall taking 4 minutes.`,
   `  Passage hall_foot "the passage" is tunnel between hall and foot taking 6 minutes.`,
   `  Company party "You" of 1 at mouth.`,

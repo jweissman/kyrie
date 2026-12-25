@@ -1,11 +1,11 @@
 Module stakes "Whom the company has a stake in" {
-  Place yard "the inn-yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
-  Place bridge "the bridge over the Reed" is room at 0, 1 outdoors.
+  Place yard "the inn-yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place bridge "the bridge over the Reed" is room outdoors.
   Passage yard_lane "the gate" is path between yard and lane.
   Passage yard_bridge "the bridge road" is path between yard and bridge.
-  Place barrow "Lacrimerecs" is site at 2, 0.
-  Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
+  Place barrow "Lacrimerecs" is site.
+  Place mouth "a door of stone in a long mound" is room within barrow outdoors.
   Passage lane_mouth "the fen track" is path between lane and mouth.
   Company party "You" of 1 at yard.
   Entity called_brother: fact "your brother".

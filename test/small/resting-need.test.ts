@@ -16,9 +16,9 @@ import { GlanceStage } from '../../web/reader/stage/glance';
 // need over the rows, each part a line of small capitals on the bare painting, so that a barred way's name read as a
 // heading of nothing.
 const hall = `
-  Place hold "the old hold" is site at 0, 0.
-  Place porch "the porch" is room within hold at 0, 0 underground.
-  Place choir "the choir" is room within hold at 1, 0 underground.
+  Place hold "the old hold" is site.
+  Place porch "the porch" is room within hold underground.
+  Place choir "the choir" is room within hold underground.
   Relation shut(entity). Entity door: entity "the pivot-door".
   Company party "You" of 1 at porch.
   Passage stair "the stair behind the pivot-door" is stair between porch and choir

@@ -10,7 +10,7 @@ import { Burden } from '../../src/rules/burden';
 // mule's panniers do. One of a kind is counted: a second pack on the same back carries nothing more.
 const party = [{ name: 'Ilse', raceId: 'human' as const, classId: 'fighter' as const }];
 const yard = (slab: number) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Kind slab_kind "a slab of lead" is treasure worth 1 weighing ${slab}.
   Item slab "a slab of lead" is slab_kind at yard.
   Item pack "a backpack" is backpack at yard.
@@ -53,7 +53,7 @@ describe('a pack', () => {
 // day) and a rest's alike (needs.kyr's meal, care.kyr's rest_meal).
 const camp = `
   Place vale "the vale" is settlement.
-  Place yard "the yard" is room within vale at 0, 0 outdoors.
+  Place yard "the yard" is room within vale outdoors.
   Initially Assert restful(yard).
   Item camp_pot "a pot" is pot at yard.
   Company party "You" of 1 at yard.

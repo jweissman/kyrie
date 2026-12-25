@@ -1,6 +1,6 @@
 Module given "A light handed over, and what is seen of it" {
   Place hythe "Hythe" is settlement.
-  Place taproom "the taproom of the Bell" is room within hythe at 0, 0 indoors.
+  Place taproom "the taproom of the Bell" is room within hythe indoors.
   Company party "You" of 1 at taproom.
   Person joan "Joan" at taproom { Role "the landlady of the Bell". Ancestry human. Calling commoner. Peaceable. Pronouns she. }
   Relation noticed(group).

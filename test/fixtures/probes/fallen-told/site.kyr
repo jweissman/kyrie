@@ -2,7 +2,7 @@ Module fallen_told "Where the snow keeps them" {
   // The end of a life whose telling is longer than a phone's window (OR-8770): Back to the title had stood past the
   // window's foot under it. The cold kills as the company lies down in the snow, and the ending is told at length.
   Place field "the field" is wilderness.
-  Place height "the height" is room within field at 0, 0 outdoors.
+  Place height "the height" is room within field outdoors.
   Company party "You" of 1 at height.
   Hazard white_cold "the cold of the height" means "Deal (40d10) cold damage to ally.".
   Action lie_down(actor: group) "Lie down in the snow" {

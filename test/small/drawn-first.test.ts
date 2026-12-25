@@ -8,8 +8,8 @@ import { PlayerView } from '../../src/presentation/player-view';
 // refused to draw the page at all ("Ambiguous public command") and the five expeditions stopped there. Now the band
 // that was there before the newcomers comes first, the newcomers after it.
 const world = `
-  Place yard "the shaft bottom" is room at 0, 0 underground.
-  Place haulage "the haulage" is room at 1, 0 underground.
+  Place yard "the shaft bottom" is room underground.
+  Place haulage "the haulage" is room underground.
   Passage run "the haulage way" is passage between yard and haulage.
   Person pumpers "the pump's dwellers" at haulage { Role "what lives by the pump". Species rat. Numbers 2. Level 1. Temperament savage. }
   Person newcomers "the newcomers" at haulage { Role "what came in after". Species rat. Numbers 2. Level 1. Temperament savage. }

@@ -23,9 +23,9 @@ import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 // it, so that no row moves.
 const party = [{ name: 'Tam', raceId: 'human', classId: 'warrior' }];
 const market = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
-  Place mill "the mill" is room at 2, 0 outdoors.
+  Place green "the green" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place mill "the mill" is room outdoors.
   Passage gate "the gate" is path between green and lane taking 1 hour.
   Passage track "the track" is path between lane and mill taking 1 hour.
   Company party "You" of 1 at green.

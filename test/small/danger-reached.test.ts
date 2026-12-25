@@ -12,9 +12,9 @@ import type { Frame } from '../../src/creation/protocol';
 // it on its second page, a lens away, and in the pitch dark no lens is drawn). The ossuary in miniature.
 const ossuary = `
   Place town "Valerun" is settlement.
-  Place yard "the churchyard" is room within town at 1, 1 outdoors.
-  Place crypt "the crypt" is room within town at 0, 0 underground 1 down.
-  Place bones "the ossuary" is room within town at 1, 0 underground 1 down.
+  Place yard "the churchyard" is room within town outdoors.
+  Place crypt "the crypt" is room within town underground 1 down.
+  Place bones "the ossuary" is room within town underground 1 down.
   Passage arch "a low arch" is path between crypt and bones.
   Passage stair "a stair" is path between bones and yard.
   Passage door "a stone door" is path between yard and crypt.
@@ -60,7 +60,7 @@ describe('someone who means the company harm', () => {
   // blow, the question and the row that faces them holding the page (the gold on s7, a commoner).
   it('leaves a row for a way on not yet taken', async () => {
     const t = await Tiny.start(ossuary.replace('Place town "Valerun" is settlement.', 'Place town "the halls" is site.')
-      .replace('Goal false.', `Place gallery "the long gallery" is room within town at 2, 0 underground 1 down.
+      .replace('Goal false.', `Place gallery "the long gallery" is room within town underground 1 down.
         Passage along "a passage" is path between bones and gallery. Goal false.`),
     { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery'] });
     await t.perform('go(t__door,t__crypt)');
@@ -98,10 +98,10 @@ describe('someone who means the company harm', () => {
 describe('the aim\'s step beside a danger', () => {
   const halls = (toward: string) => `
     Place halls "the halls" is site.
-    Place doors "the hall of doors" is room within halls at 0, 0 underground 1 down.
-    Place hall "the listening-room" is room within halls at 1, 0 underground 1 down.
-    Place well "the well-room" is room within halls at 0, 1 underground 1 down.
-    Place shaft "the shaft" is room within halls at 2, 0 underground 1 down.
+    Place doors "the hall of doors" is room within halls underground 1 down.
+    Place hall "the listening-room" is room within halls underground 1 down.
+    Place well "the well-room" is room within halls underground 1 down.
+    Place shaft "the shaft" is room within halls underground 1 down.
     Passage arch "a low arch" is path between doors and hall.
     Passage stair "a stair" is path between doors and well.
     Passage crack "a crack" is path between hall and shaft.
@@ -129,8 +129,8 @@ describe('the aim\'s step beside a danger', () => {
 describe('a place in the pitch dark', () => {
   const cellar = `
     Place town "Wold" is settlement.
-    Place hall "the hall" is room within town at 1, 0 indoors.
-    Place cellar "the cellar" is room within town at 0, 0 underground 1 down.
+    Place hall "the hall" is room within town indoors.
+    Place cellar "the cellar" is room within town underground 1 down.
     Passage stair "a stair" is path between cellar and hall.
     Company party "You" of 1 at cellar. Initially Assert unlit(cellar).
     ${['cask', 'rope', 'sack', 'crock'].map(x => `Action feel_${x} "Feel for the ${x}" at cellar { Result "It is a ${x}, by the feel of it.". }`).join('\n')}
@@ -152,10 +152,10 @@ describe('a place in the pitch dark', () => {
   it('turns to it though two ways that the aim bears on fill it beside the light', async () => {
     const t = await Tiny.start(`
       Place pit "the old quarry" is site.
-      Place face "the working face" is room within pit at 0, 0 underground 1 down.
-      Place under "the undercroft" is room within pit at 1, 0 underground 1 down.
-      Place gallery "the long gallery" is room within pit at 2, 0 underground 1 down.
-      Place drain "the old drain" is room within pit at 1, 1 underground 1 down.
+      Place face "the working face" is room within pit underground 1 down.
+      Place under "the undercroft" is room within pit underground 1 down.
+      Place gallery "the long gallery" is room within pit underground 1 down.
+      Place drain "the old drain" is room within pit underground 1 down.
       Passage arch "a low arch" is path between face and under.
       Passage along "a passage" is path between under and gallery.
       Passage mouth "the drain's mouth" is path between under and drain.

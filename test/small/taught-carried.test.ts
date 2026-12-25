@@ -10,7 +10,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 // the same at every step.
 const party = [{ name: 'Aud', raceId: 'human' as const, classId: 'warrior' as const }];
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Goal false.
   Person ned "Ned Rook" at yard { Role "the ostler". Ancestry human. Peaceable. Pronouns he. }

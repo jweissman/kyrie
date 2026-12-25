@@ -19,12 +19,12 @@ import { WorldAssembler } from '../../src/world/world-assembler';
 // Explore, and never a blank. And a place come on is walked back to in one act, and back from it.
 const country = `
   Place vale "the vale" is settlement.
-  Place green "the green" is room within vale at 0, 0 outdoors.
-  Place wood "the wood" is site within vale at 0, 4.
-  Place eaves "the edge of the wood" is room within wood at 0, 0 outdoors.
-  Place glade "the glade" is room within wood at 1, 0 outdoors.
-  Place hollow "the hollow" is room within wood at 2, 0 outdoors.
-  Place elsewhere "elsewhere" is room at 9, 9.
+  Place green "the green" is room within vale outdoors.
+  Place wood "the wood" is site within vale.
+  Place eaves "the edge of the wood" is room within wood outdoors.
+  Place glade "the glade" is room within wood outdoors.
+  Place hollow "the hollow" is room within wood outdoors.
+  Place elsewhere "elsewhere" is room.
   Passage up "the path up" is path between green and eaves taking 15 minutes.
   Passage gladeway "the way you found" is path between eaves and glade taking 10 minutes hidden until gladefact.
   Passage hollowway "the way you found" is path between eaves and hollow taking 20 minutes hidden until hollowfact.
@@ -93,11 +93,11 @@ const wild = (seed: string) => {
   const written = ModuleSource.text([...shared, ...RegionExplore.lines(region, s),
     ...RegionWoods.lines(alone, { w: `${t}_ud`, site: 'the deep', old: 'the makers', archetype })]).join('\n');
   const person = (id: string) => `Person ${t}_${id} "Ida" at ${t}_green { Role "${id}". Ancestry human. Peaceable. }`;
-  const facts = far ? [`Place ${far} "a far place" is site at 9, 9.`,
+  const facts = far ? [`Place ${far} "a far place" is site.`,
     ...['named', 'found'].map(f => `Entity ${far}_${f}: fact "It is told of.".`)] : [];
-  return { archetype: archetype.id, text: [`Place ${t} "Newmeet" is settlement at 0, 0.`,
-    `Place ${t}_green "the green" is room within ${t} at 1, 1 outdoors.`, `Place ${t}_ud_site "the deep" is site within ${t}.`,
-    'Place elsewhere "elsewhere" is room at 90, 90.', person('innkeeper'), person('priest'), ...facts, written,
+  return { archetype: archetype.id, text: [`Place ${t} "Newmeet" is settlement.`,
+    `Place ${t}_green "the green" is room within ${t} outdoors.`, `Place ${t}_ud_site "the deep" is site within ${t}.`,
+    'Place elsewhere "elsewhere" is room.', person('innkeeper'), person('priest'), ...facts, written,
     `Company party "You" of 1 at ${t}_green.`, 'Goal false.'].join('\n') };
 };
 const seeds = ['s0', 's2', 's5', 's9', 'talirawe'];

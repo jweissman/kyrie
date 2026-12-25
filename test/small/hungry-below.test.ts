@@ -10,9 +10,9 @@ import { DeepSites } from '../../src/world/deep/deep-sites';
 // whenever it last ate; come up and gone down again, it eats again; gone down with nothing to eat, it goes hungry.
 // The deep's own lines (data/generation/deep/sites.kyrt: levels, hungry, levelof), on needs.
 const deep = (n: number) => [`
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place level "the first level" is room at 2, 0 indoors.
-  Place hole "the hole" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place level "the first level" is room indoors.
+  Place hole "the hole" is room indoors.
   Passage steps "the steps" is stair between yard and hole.
   Company party "You" of 1 at yard.
   Initially Set quantity(party, rations) to ${n}.`,

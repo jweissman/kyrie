@@ -6,7 +6,7 @@ import { Tiny } from '../support/tiny';
 // sharp-faced", its own description unused, because the rat's looks were merged over it. A kind like another with no
 // description of its own still looks as its model does.
 const gallery = (described: string) => `
-  Place deep "the gallery" is room at 0, 0.
+  Place deep "the gallery" is room.
   Company party "You" of 1 at deep.
   Species engine_kind "a sweeping-engine" like rat${described}.
   Person tender "the sweeping-engine" at deep { Species engine_kind. Numbers 1. Level 1. Temperament territorial. Lair deep. }

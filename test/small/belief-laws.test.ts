@@ -6,7 +6,7 @@ import { Tiny } from '../support/tiny';
 // doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)):
 // a refuting fact heard shakes a claim a degree, and stays a reason; evidence heard of holds it the firmer, and brings
 // back one who doubted it without a reason. On the kernel and belief alone.
-const green = `Place green "the green" is room at 0, 0 outdoors. Company party "You" of 1 at green.
+const green = `Place green "the green" is room outdoors. Company party "You" of 1 at green.
 Person kids "the children" at green { Role "children at play". Ancestry human. Level 1. Peaceable. Pronouns they. }
 Entity legend: claim "Garrick Thorne kills wolves".
 Entity shakes: fact "Garrick Thorne's sword hand shakes".

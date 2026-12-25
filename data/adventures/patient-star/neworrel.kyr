@@ -1,29 +1,29 @@
 Module season "The Patient Star" {
   // New Orrel, the Collar and the Pit; the dark glass, the Tovash wells and the Split Ear camp; the Sixty and the Ear.
-  Place new_orrel "New Orrel" is settlement within ghessil at 2, 0.
-  Place collar "the Collar" is site within ghessil at 3, 0.
-  Place dark_sector "the Dark Sector" is wilderness within ghessil at 4, 0.
-  Place lit_fields "the lit fields" is wilderness within ghessil at 4, 1.
-  Place no_gate "the Collar Road gate" is room within new_orrel at 0, 1 outdoors.
-  Place no_market "the market road" is room within new_orrel at 1, 1 outdoors.
+  Place new_orrel "New Orrel" is settlement within ghessil.
+  Place collar "the Collar" is site within ghessil.
+  Place dark_sector "the Dark Sector" is wilderness within ghessil.
+  Place lit_fields "the lit fields" is wilderness within ghessil.
+  Place no_gate "the Collar Road gate" is room within new_orrel outdoors.
+  Place no_market "the market road" is room within new_orrel outdoors.
   Place barracks_house "the Warden's house" is building within new_orrel.
-  Place barracks "the Warden's room" is room within barracks_house at 2, 1.
-  Place widows "the Widows' Board" is room within new_orrel at 1, 2.
-  Place waiting_house "the House of the Waiting" is room within new_orrel at 0, 2.
-  Place storehouse "the Warden's storehouse" is room within new_orrel at 2, 0.
-  Place sink "the Sink" is room within new_orrel at 3, 2 outdoors.
-  Place balloon_yard "the balloon shed" is room within new_orrel at 3, 1 outdoors.
-  Place collar_top "the top of the Collar" is room within collar at 0, 0 outdoors.
-  Place plumb_tower "the plumb station" is room within collar at 1, 0.
-  Place breach "the Breach" is room within collar at 2, 0 outdoors.
-  Place inner_fill "the inner fill" is room within collar at 1, 1 outdoors.
-  Place pit_floor "the Pit floor" is room within collar at 1, 2 outdoors.
-  Place dark_glass "the dark glass" is room within dark_sector at 0, 0 outdoors.
-  Place quarry "the Office quarry" is room within dark_sector at 1, 0 outdoors.
-  Place tovash_wells "the Tovash wells" is room within dark_sector at 0, 1 outdoors.
-  Place split_ear_camp "the Split Ear camp" is room within dark_sector at 1, 1 outdoors.
-  Place the_sixty "the Sixty" is room within lit_fields at 0, 0 outdoors.
-  Place the_ear "the Ear" is room within lit_fields at 1, 0.
+  Place barracks "the Warden's room" is room within barracks_house.
+  Place widows "the Widows' Board" is room within new_orrel.
+  Place waiting_house "the House of the Waiting" is room within new_orrel.
+  Place storehouse "the Warden's storehouse" is room within new_orrel.
+  Place sink "the Sink" is room within new_orrel outdoors.
+  Place balloon_yard "the balloon shed" is room within new_orrel outdoors.
+  Place collar_top "the top of the Collar" is room within collar outdoors.
+  Place plumb_tower "the plumb station" is room within collar.
+  Place breach "the Breach" is room within collar outdoors.
+  Place inner_fill "the inner fill" is room within collar outdoors.
+  Place pit_floor "the Pit floor" is room within collar outdoors.
+  Place dark_glass "the dark glass" is room within dark_sector outdoors.
+  Place quarry "the Office quarry" is room within dark_sector outdoors.
+  Place tovash_wells "the Tovash wells" is room within dark_sector outdoors.
+  Place split_ear_camp "the Split Ear camp" is room within dark_sector outdoors.
+  Place the_sixty "the Sixty" is room within lit_fields outdoors.
+  Place the_ear "the Ear" is room within lit_fields.
   // The Collar Road: seven kilometres of rammed umber a metre above the lit glass, with a parapet on the Pit side.
   Passage collar_road "the Collar Road" is causeway between square and no_gate taking 5 hours.
   Initially Set wayDose(collar_road) to 72. Initially Set wayDoseFelted(collar_road) to 18.

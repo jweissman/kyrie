@@ -1,7 +1,7 @@
 Module carried "Abel, Kemble and Harker" {
   Place fair "the frost fair" is settlement.
-  Place bench "the Liars' Bench" is room within fair at 0, 0 outdoors.
-  Place office "Harker's office" is room within fair at 1, 0.
+  Place bench "the Liars' Bench" is room within fair outdoors.
+  Place office "Harker's office" is room within fair.
   Passage bench_office "the office door" is door between bench and office.
   Company party "You" of 1 at bench.
   Entity flock_lie: fact "Abel Haws's flock is a hundred ewes.".

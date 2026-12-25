@@ -15,7 +15,7 @@ import { RowLines } from '../support/row-lines';
 // title where there is room, else its intent), never a client's cutting; a lens's acts carry their depths as the four
 // do; the page draws the words the engine says, its icons beside them, never on their line.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Thing pump "the old pump" at yard {
     State whole "An old pump stands in the yard.". State apart "The old pump lies in pieces.".
     Change strip "Take the old pump apart, and lay its pieces along the wall of the yard" from whole to apart.

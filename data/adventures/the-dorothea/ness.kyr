@@ -1,16 +1,16 @@
 Module dorothea "The Dorothea" {
   Place portness "Port Ness" is region.
-  Place ness_town "Port Ness" is settlement within portness at 0, 0.
-  Place ness_flats "the Ness flats" is wilderness within portness at 1, 0.
-  Place ness_light_site "the Ness Light" is site within portness at 2, 0.
+  Place ness_town "Port Ness" is settlement within portness.
+  Place ness_flats "the Ness flats" is wilderness within portness.
+  Place ness_light_site "the Ness Light" is site within portness.
   Place counting_house "the House's counting-house" is building within ness_town.
-  Place ness_quay "Port Ness pier" is room within ness_town at 0, 1.
-  Place ness_row "Salt Row" is room within ness_town at 1, 1.
-  Place counting_room "the counting-room" is room within counting_house at 2, 0.
-  Place salt_pans "the salt pans" is room within ness_flats at 0, 0.
-  Place ness_strand "the Ness strand" is room within ness_flats at 1, 0.
-  Place ness_light_foot "the foot of the Ness Light" is room within ness_light_site at 0, 0.
-  Place ness_lantern "the Ness Light's lantern" is room within ness_light_site at 1, 0.
+  Place ness_quay "Port Ness pier" is room within ness_town.
+  Place ness_row "Salt Row" is room within ness_town.
+  Place counting_room "the counting-room" is room within counting_house.
+  Place salt_pans "the salt pans" is room within ness_flats.
+  Place ness_strand "the Ness strand" is room within ness_flats.
+  Place ness_light_foot "the foot of the Ness Light" is room within ness_light_site.
+  Place ness_lantern "the Ness Light's lantern" is room within ness_light_site.
   Passage ness_pier_way "the pier road" is path between ness_quay and ness_row taking 5 minutes.
   Passage counting_door "the counting-house door" is door between ness_row and counting_room
     opening when not marked(party) "The counting-house door is shut and bolted, and the brass plate has been turned to the wall. Somebody inside has been told about you.".

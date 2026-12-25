@@ -10,7 +10,7 @@ import { EngineRepeat } from '../../web/engine/engine-repeat';
 // talked round, then talked to, held "Attack the goblins" alone, drawn twice under their talk's id). The blow stands
 // at the place, done, not said.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person gobs "the goblins" at yard { Role "goblins who have made a home of the yard". Ancestry goblin. Calling thief. Numbers 3. Level 1. Temperament wary. }
   Initially Assert tolerates(gobs, party).
@@ -56,7 +56,7 @@ describe('a routed opponent', () => {
     expect(other.journey.choices().some(choice => choice.command?.startsWith('attack(t__gobs'))).toBe(true);
   });
   it('does not offer a yielded beast as an attack target', async () => {
-    const drift = `Place drift "the drift" is room at 0, 0 outdoors.
+    const drift = `Place drift "the drift" is room outdoors.
       Company party "You" of 1 at drift.
       Person badger "the badger" at drift { Species badger. Temperament wary. }`;
     const active = await Tiny.start(drift, { pages: true, horizon: ['inhabitants'] });
@@ -72,8 +72,8 @@ describe('a routed opponent', () => {
 // goblins at the crossing, while a blasting charge stood across the way (OR-698, cold play 4, T51: "the goblins is
 // here, and nothing can be done toward them"). What answers the charge is what is offered; the goblins wait.
 const crossing = `
-  Place adit "the adit" is room at 0, 0 underground.
-  Place crossing "the crossing" is room at 1, 0 underground.
+  Place adit "the adit" is room underground.
+  Place crossing "the crossing" is room underground.
   Passage gallery "the gallery" is passage between adit and crossing.
   Company party "You" of 1 at adit.
   Person gobs "the goblins" at crossing { Role "goblins who have made a home of the galleries". Ancestry goblin. Calling thief. Numbers 3. Level 1. Temperament wary. }

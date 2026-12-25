@@ -1,11 +1,11 @@
 Module proving "A gatehouse and a vault" {
   Description "A test fixture for powers and laws: a gatehouse standing empty that a lord covets, with men posted to take it by night; and a vault under the law of the dead dark, with a ghoul in it.".
   Place country "The fixture country" is region.
-  Place burgh "the burgh" is settlement within country at 0, 0.
-  Place pass "the pass" is wilderness within country at 1, 0.
-  Place hall "the lord's hall" is room within burgh at 0, 0.
-  Place gatehouse "the gatehouse" is room within pass at 0, 0.
-  Place vault "the vault" is room within pass at 1, 0.
+  Place burgh "the burgh" is settlement within country.
+  Place pass "the pass" is wilderness within country.
+  Place hall "the lord's hall" is room within burgh.
+  Place gatehouse "the gatehouse" is room within pass.
+  Place vault "the vault" is room within pass.
   Passage pass_road "the pass road" is road between hall and gatehouse taking 1 hour.
   Passage vault_stair "the vault stair" is stair between gatehouse and vault.
   Company party "The company" of 2 at hall.

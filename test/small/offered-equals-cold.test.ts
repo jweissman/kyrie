@@ -20,9 +20,9 @@ const draws = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 214
 // Doors, a thing to take up and set down, a light, someone who comes and goes: what the schemas read is written by
 // the acts the walk takes (a move, the door, the pail, the lamp), and what it is not (the rest of the world) is not.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place barn "the barn" is room at 1, 0 indoors.
-  Place loft "the loft" is room at 1, 1 indoors.
+  Place yard "the yard" is room outdoors.
+  Place barn "the barn" is room indoors.
+  Place loft "the loft" is room indoors.
   Passage door "a door" is path between yard and barn.
   Passage ladder "a ladder" is path between barn and loft.
   Company party "You" of 1 at yard.

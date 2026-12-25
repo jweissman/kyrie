@@ -2,13 +2,13 @@ Module dorothea "The Dorothea" {
   // Terrain kinds do not exist (friction A1): Mangrow is a `settlement` and a `wilderness`, and the jungle is prose and two
   // mechanisms, a heat measure (`swelter`) that climbs while the company is in the green and a hazard when it climbs too far.
   Place mangrow "Mangrow" is region.
-  Place mangrow_shore "the Mangrow landing" is settlement within mangrow at 0, 0.
-  Place mangrow_wood "the forest" is wilderness within mangrow at 1, 0.
-  Place mangrow_pier "the rotting pier" is room within mangrow_shore at 0, 1.
-  Place mangrow_yard "the outstation yard" is room within mangrow_shore at 1, 1.
-  Place mangrow_store "the strong-room" is room within mangrow_shore at 2, 1.
-  Place mangrow_creek "the creek mouth" is room within mangrow_wood at 0, 0.
-  Place mangrow_hide "Vail's hide" is room within mangrow_wood at 1, 0.
+  Place mangrow_shore "the Mangrow landing" is settlement within mangrow.
+  Place mangrow_wood "the forest" is wilderness within mangrow.
+  Place mangrow_pier "the rotting pier" is room within mangrow_shore.
+  Place mangrow_yard "the outstation yard" is room within mangrow_shore.
+  Place mangrow_store "the strong-room" is room within mangrow_shore.
+  Place mangrow_creek "the creek mouth" is room within mangrow_wood.
+  Place mangrow_hide "Vail's hide" is room within mangrow_wood.
   Relation ferried(group). Relation storeOpen(group). Relation burntOpen(group). Relation barkTaken(group). Relation barkCut(group).
   Relation netted(group). Relation barked(group). Relation fevered(group). Relation vailTrusts(group). Relation oskTended(group).
   Relation strandedMangrow(group). Relation felt2(group). Relation felt6(group).

@@ -28,10 +28,10 @@ describe('the first town', () => {
   it('names the land of a notice by the place the teller teaches', async () => {
     const t = await Tiny.start(`
       Place region "The Downs" is region.
-      Place town "Ford" is settlement within region at 0, 0.
-      Place inn "the inn" is room within town at 0, 0.
-      Place west "the pass" is room within town at 1, 0.
-      Place east "the bridge" is room within town at 2, 0.
+      Place town "Ford" is settlement within region.
+      Place inn "the inn" is room within town.
+      Place west "the pass" is room within town.
+      Place east "the bridge" is room within town.
       Company party "You" of 1 at inn.
       Person nell "Nell" at inn { Role "an innkeeper". Peaceable. Pronouns she. }
       Entity ice: fact "The pass is frozen.".

@@ -17,12 +17,12 @@ export class TieAlone {
   static kyr(form: TieForm): string {
     const v = this.values;
     const host = [
-      'Place downs "the downs" is wilderness at 0, 0.',
+      'Place downs "the downs" is wilderness.',
       `Place s1 "${v.town}" is settlement.`,
-      'Place s1_green "the green" is room within s1 at 0, 0 outdoors.',
-      'Place s1_taproom "the taproom of the Bell" is room within s1 at 1, 0.',
-      'Place s1_shrine "the shrine" is room within s1 at 0, 1.',
-      `Place w1 "${v.sitename}" is room within downs at 3, 0 outdoors.`,
+      'Place s1_green "the green" is room within s1 outdoors.',
+      'Place s1_taproom "the taproom of the Bell" is room within s1.',
+      'Place s1_shrine "the shrine" is room within s1.',
+      `Place w1 "${v.sitename}" is room within downs outdoors.`,
       // The way up to the site, for a company that walks it and reads what is there as it comes.
       'Passage s1_sheepwalk "the sheep-walk" is path between s1_green and w1 taking 30 minutes.',
       'Person s1_innkeeper "Mag Hollin" at s1_taproom { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns she. }',

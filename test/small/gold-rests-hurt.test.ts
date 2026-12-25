@@ -12,10 +12,10 @@ import type { CreatureStore } from '../../src/creature-store';
 // there is not known, so its row cannot say what it risks: under half, a bed to be had leads first, gold, and says
 // why; whole again, the way on leads. The barrow's mouth is not yet been to; the inn has a pallet for a coin.
 const town = `
-  Place town "Holm" is settlement at 0, 0.
-  Place yard "the yard" is room within town at 0, 0 outdoors.
-  Place inn "the inn" is room within town at 0, 1 indoors.
-  Place mound "the barrow's mouth" is room at 2, 0 outdoors.
+  Place town "Holm" is settlement.
+  Place yard "the yard" is room within town outdoors.
+  Place inn "the inn" is room within town indoors.
+  Place mound "the barrow's mouth" is room outdoors.
   Passage inn_door "the inn's door" is door between yard and inn.
   Passage track "the track to the barrow" is path between yard and mound.
   Company party "You" of 1 at yard. Initially Set quantity(party, gold) to 5.
@@ -80,11 +80,11 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
 // out of it, and not back in from the next (s0's monk at six of nine, led on down to the foot of the stair, where she
 // fell: the first hour, 24 December). Whole, the way at a risk is said, and hers to take.
 const den = town.replace('  Company party', `
-  Place isle "the isle" is room at 9, 9 outdoors.
-  Place dig "the old workings" is site at 3, 0.
-  Place mouth "the mouth of the workings" is room within dig at 0, 0 underground.
-  Place hall "the long hall" is room within dig at 1, 0 underground.
-  Place pit "the pit" is room within dig at 2, 0 underground.
+  Place isle "the isle" is room outdoors.
+  Place dig "the old workings" is site.
+  Place mouth "the mouth of the workings" is room within dig underground.
+  Place hall "the long hall" is room within dig underground.
+  Place pit "the pit" is room within dig underground.
   Passage adit "the adit" is path between mound and mouth.
   Passage drift "the drift" is path between mouth and hall.
   Passage gap "the gap" is path between hall and pit.
@@ -140,13 +140,13 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
 // stopped. Hurt so, the way toward the bed leads, and at the bed whoever gives it; whole, the ways lead as before.
 // Plain, never gold: gold is an aim's alone.
 const workings = `
-  Place town "Holm" is settlement at 0, 0.
-  Place inn "the inn" is room within town at 0, 0 indoors.
-  Place store "the store" is room within town at 1, 1 indoors.
-  Place yard "the yard" is room within town at 0, 1 outdoors.
-  Place stair "the stair under the stones" is room within town at 0, 2 underground 1 down.
-  Place dig "the old workings" is site within town at 0, 3.
-  Place mouth "the mouth of the workings" is room within dig at 0, 3 underground 1 down.
+  Place town "Holm" is settlement.
+  Place inn "the inn" is room within town indoors.
+  Place store "the store" is room within town indoors.
+  Place yard "the yard" is room within town outdoors.
+  Place stair "the stair under the stones" is room within town underground 1 down.
+  Place dig "the old workings" is site within town.
+  Place mouth "the mouth of the workings" is room within dig underground 1 down.
   Passage inn_door "the inn's door" is door between inn and yard.
   Passage store_door "the store's door" is door between yard and store.
   Passage adit "the way in" is path between stair and mouth.
@@ -189,9 +189,9 @@ describe('a company badly hurt, with no aim followed', () => {
 // three fell.
 describe('a company badly hurt, its aim held off', () => {
   const held = workings.replace('  Company party', `
-  Place hall "the troll's hall" is room within dig at 1, 3 underground 1 down.
-  Place vault "the vault" is room within dig at 2, 3 underground 1 down.
-  Place stope "the stope" is room within dig at 0, 4 underground 1 down.
+  Place hall "the troll's hall" is room within dig underground 1 down.
+  Place vault "the vault" is room within dig underground 1 down.
+  Place stope "the stope" is room within dig underground 1 down.
   Passage arch "the arch" is path between mouth and hall.
   Passage grille "the grille" is path between hall and vault.
   Passage drift "the drift" is path between mouth and stope.

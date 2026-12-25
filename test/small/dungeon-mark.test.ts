@@ -8,15 +8,15 @@ import { Emblems } from '../../src/presentation/emblems';
 // are, if you've found the dungeon proper"): a dungeon's levels are said by their number under a mark of their own, a
 // cellar only by how deep it is, and crossing into the dungeon, down it and out of it is told once, as a crossing.
 const country = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place cellar "the cellar" is room at 0, 1 underground.
-  Place house "the merchant's house" is building at 0, 2. Place hall "the hall" is room within house at 0, 0.
-  Place under "the cellars" is level within house. Place vault "the wine vault" is room within under at 0, 1 underground.
-  Place pit "the Pit" is site at 1, 0.
+  Place green "the green" is room outdoors.
+  Place cellar "the cellar" is room underground.
+  Place house "the merchant's house" is building. Place hall "the hall" is room within house.
+  Place under "the cellars" is level within house. Place vault "the wine vault" is room within under underground.
+  Place pit "the Pit" is site.
   Place first "the first level" is level within pit. Place second "the second level" is level within pit.
-  Place landing "the landing" is room within first at 0, 0 underground.
-  Place gallery "the gallery" is room within first at 1, 0 underground.
-  Place sump "the sump" is room within second at 0, 0 underground.
+  Place landing "the landing" is room within first underground.
+  Place gallery "the gallery" is room within first underground.
+  Place sump "the sump" is room within second underground.
   Passage hatch "the trapdoor" is stair between green and cellar.
   Passage door "the door" is path between green and hall. Passage steps "the cellar steps" is stair between hall and vault.
   Passage stair "the stair" is stair between green and landing.
@@ -51,15 +51,15 @@ describe('the ground the company stands on', () => {
   // sites of eight worlds, and the first descent said nothing. A level is numbered by its place in its site.
   it('numbers a dungeon\'s levels from the top, whatever way leads in, and tells the first descent', async () => {
     const t = await Tiny.start(`
-      Place hill "the hillside" is room at 0, 0 outdoors.
-      Place tower "the tower" is site at 1, 0.
+      Place hill "the hillside" is room outdoors.
+      Place tower "the tower" is site.
       Place floor "the ground floor" is level within tower. Place top "the crypt" is level within tower.
       Place middle "the halls" is level within tower. Place last "the old dark" is level within tower.
-      Place porch "the porch" is room within floor at 0, 0.
-      Place vent "the light-box" is room within top at 0, 0 underground.
-      Place hall "the long hall" is room within middle at 0, 0 underground.
-      Place dark "the shore" is room within last at 0, 0 underground.
-      Place cave "the dry cave" is room at 3, 0 underground. Place sump "the wet cave" is room at 4, 0 underground.
+      Place porch "the porch" is room within floor.
+      Place vent "the light-box" is room within top underground.
+      Place hall "the long hall" is room within middle underground.
+      Place dark "the shore" is room within last underground.
+      Place cave "the dry cave" is room underground. Place sump "the wet cave" is room underground.
       Passage door "the door" is path between hill and porch.
       Passage stair "the stair" is stair between porch and vent.
       Passage climb "the climb" is climb between hill and vent.

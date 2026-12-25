@@ -1,6 +1,6 @@
 Module sumpgate "The Dyers' Basin" {
   Place terrace "the Dyers' Terrace" is settlement.
-  Place basin "the edge of the Dyers' Basin" is room within terrace at 0, 0 outdoors.
+  Place basin "the edge of the Dyers' Basin" is room within terrace outdoors.
   Company party "You" of 1 at basin.
   Thing sluice "the sump gate" at basin {
     State down "The sump gate is down, and the basin brims.".

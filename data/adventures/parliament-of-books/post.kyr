@@ -24,7 +24,7 @@ Module calamy "A Parliament of Books" {
     Result "The surveyor's glossary falls open at the right page, and the square letters go into it line by line: HOUSE OF THE POSTS. STAGE ELEVEN. RECEIVED. The last line, cut deeper: THE TWELFTH IS WHERE IT IS DELIVERED.".
   }
   // ── The post-house: a cold room, a count, a courier ───────────────────────────────────────────────────────────
-  Place post_house "the post-house under the ridge" is room within calamies at 1, 1.
+  Place post_house "the post-house under the ridge" is room within calamies.
   Passage ridge_hatch "the stair under the ridge" is ladder between reed_heart and post_house taking 10 minutes
     opening when deadLow() "The gap in the ridge lies under black water until dead low.".
   // A bruise, as the page tells it: the SRD's fast water, 1d3, where 2d6 drowned a first-level scholar outright.

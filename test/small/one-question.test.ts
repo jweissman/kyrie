@@ -24,8 +24,8 @@ import { SheetMenu } from '../../src/frame/sheet-menu';
 // client draws as they are (QuestionMenu.drawn), never building its own from the frame.
 // Setting-independent: a lane with a tablet to read, a way on and someone to talk to, on the kernel.
 const lane = `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place bailey "the bailey" is room at 1, 0 outdoors.
+  Place lane "the lane" is room outdoors.
+  Place bailey "the bailey" is room outdoors.
   Passage gate "the gate" is path between lane and bailey.
   Thing tablet "a wax tablet in a wooden case" at lane {
     State shut "A wax tablet in a wooden case lies on the step, its wax scratched in rows.".

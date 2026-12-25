@@ -7,9 +7,9 @@ import type { Why } from '../../src/presentation/glance-types';
 // the place's own act or the way back out is led where it always was, and bears nothing (OR-8305: sixty rows of eight
 // routes had borne it and brought nothing new).
 const yard = `
-  Place town "Weir" is settlement at 0, 0.
-  Place yard "the yard" is room within town at 0, 0 outdoors.
-  Place lane "the lane" is room within town at 1, 0 outdoors.
+  Place town "Weir" is settlement.
+  Place yard "the yard" is room within town outdoors.
+  Place lane "the lane" is room within town outdoors.
   Passage gate "the gate" is path between yard and lane.
   Company party "You" of 1 at yard.
   Thing cart "a cart" at yard {

@@ -9,7 +9,7 @@ import { DeepRooms } from '../../../src/world/deep/deep-rooms';
 // and missed, the casket breathes cold and the chest's marks spring back (OR-2093: the thief's locks had never come up
 // in the first hour, the barrow holding no lock a thief could pick). A warrior is offered no such try. Each as the deep
 // sites write it, in a fragment.
-const room = (id: string) => `Place ${id} "the light-box" is room at 0, 0.`;
+const room = (id: string) => `Place ${id} "the light-box" is room.`;
 const casket = [
   room('v'),
   ...DeepRooms.section('casket', { id: 'v_casket', room: 'v', breath: '1d4', question: 'What has a mouth and never eats?',

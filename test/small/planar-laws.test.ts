@@ -15,8 +15,8 @@ import { FieldUse } from '../../src/campaign/field-use';
 // company down on the named plane's threshold (Campaign.carry). A tiny world with the canon (data/imbar) installed.
 const world = (start: string, extra = '') => `
   Place vale "the probe vale" is region within imbar.
-  Place hamlet "the hamlet" is settlement within vale at 0, 0.
-  Place hall "the hall of doors" is room within hamlet at 0, 0.
+  Place hamlet "the hamlet" is settlement within vale.
+  Place hall "the hall of doors" is room within hamlet.
   Company party "You" of 1 at ${start}.
   ${extra}`;
 const inner = ['fire', 'air', 'earth', 'water', 'positive', 'negative'];

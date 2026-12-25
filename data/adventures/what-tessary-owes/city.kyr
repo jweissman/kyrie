@@ -4,25 +4,25 @@ Module tessary "What Tessary Owes" {
   // piles and fill along the last ridge of dry ground; north of its Tidewall is the outer basin, where the old city lies
   // under the water and comes up at the ebb.
   Place ossel "the Ossel delta" is region within imbar.
-  Place saltmarsh "the salt-marsh" is wilderness within ossel at 0, 1.
-  Place tessary "Tessary" is settlement within ossel at 1, 1.
-  Place lowtide "Lowtide" is site within ossel at 1, 0.
+  Place saltmarsh "the salt-marsh" is wilderness within ossel.
+  Place tessary "Tessary" is settlement within ossel.
+  Place lowtide "Lowtide" is site within ossel.
   Initially Assert terrain(ossel, marsh).
-  Place causeway_end "the Causeway, at the marsh's edge" is room within saltmarsh at 0, 0.
+  Place causeway_end "the Causeway, at the marsh's edge" is room within saltmarsh.
   Passage causeway "the Causeway" is causeway between causeway_end and landgate taking 1 hour.
   // ── Tessary ───────────────────────────────────────────────────────────────────────────────────────────────────────
   // Streets, on the city's own grid: the Tidewall and the Yard along the sea, the Lettered Quarter and the Terraces in
   // the middle, the Withies, the Landgate and Panhythe along the landward side.
-  Place throat_head "the head of the Swatch Stair" is room within tessary at 0, 0 outdoors.
-  Place tidewall "the Tidewall" is room within tessary at 1, 0 outdoors.
-  Place legion_yard "the Legion Yard" is room within tessary at 2, 0 outdoors.
-  Place tideline_steps "the Watersteps" is room within tessary at 0, 1 outdoors.
-  Place scriveners_row "Scriveners' Row" is room within tessary at 1, 1 outdoors.
-  Place terraces "the Terraces" is room within tessary at 2, 1 outdoors.
-  Place withies "the Withies" is room within tessary at 0, 2 outdoors.
-  Place landgate "the Landgate" is room within tessary at 1, 2 outdoors.
-  Place saltgate "Panhythe" is room within tessary at 2, 2 outdoors.
-  Place pans "the Pans" is room within tessary at 3, 2 outdoors.
+  Place throat_head "the head of the Swatch Stair" is room within tessary outdoors.
+  Place tidewall "the Tidewall" is room within tessary outdoors.
+  Place legion_yard "the Legion Yard" is room within tessary outdoors.
+  Place tideline_steps "the Watersteps" is room within tessary outdoors.
+  Place scriveners_row "Scriveners' Row" is room within tessary outdoors.
+  Place terraces "the Terraces" is room within tessary outdoors.
+  Place withies "the Withies" is room within tessary outdoors.
+  Place landgate "the Landgate" is room within tessary outdoors.
+  Place saltgate "Panhythe" is room within tessary outdoors.
+  Place pans "the Pans" is room within tessary outdoors.
   Passage withy_walk "the Withy boardwalk" is bridge between landgate and withies taking 5 minutes.
   Passage inkhorn_street "Inkhorn Street" is path between landgate and scriveners_row taking 5 minutes.
   Passage salt_street "the Salt Road" is path between landgate and saltgate taking 5 minutes.
@@ -37,47 +37,47 @@ Module tessary "What Tessary Owes" {
   Passage salt_lane "Brine Lane" is path between terraces and saltgate taking 10 minutes.
   // ── Buildings ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Place teazle_house "Nan Teazle's house" is building within tessary.
-  Place teazle_room "Nan Teazle's house" is room within teazle_house at 0, 0.
+  Place teazle_room "Nan Teazle's house" is room within teazle_house.
   Passage teazle_ladder "the Teazles' ladder" is steps between withies and teazle_room.
   Place drum_house "the Muffled Drum" is building within tessary.
-  Place drum_taproom "the Muffled Drum's taproom" is room within drum_house at 0, 0.
+  Place drum_taproom "the Muffled Drum's taproom" is room within drum_house.
   Passage drum_door "the Drum's door" is door between withies and drum_taproom.
   Place countinghouse "Factor Sault's countinghouse" is building within tessary.
-  Place sault_office "Factor Sault's countinghouse" is room within countinghouse at 0, 0.
+  Place sault_office "Factor Sault's countinghouse" is room within countinghouse.
   Passage countinghouse_door "the countinghouse door" is door between saltgate and sault_office.
   Place warehouse "Sault's warehouse" is building within tessary.
-  Place warehouse_floor "the warehouse floor" is room within warehouse at 0, 0.
+  Place warehouse_floor "the warehouse floor" is room within warehouse.
   Place warehouse_below "the warehouse cellars" is level within warehouse.
-  Place cistern "the old cistern" is room within warehouse_below at 0, 0.
+  Place cistern "the old cistern" is room within warehouse_below.
   Passage warehouse_door "the warehouse door" is door between saltgate and warehouse_floor.
   Passage cistern_stair "the cistern stair" is stair between warehouse_floor and cistern.
   Place muster_house "Sault's Muster" is building within tessary.
-  Place muster_hall "Sault's Muster" is room within muster_house at 0, 0.
+  Place muster_hall "Sault's Muster" is room within muster_house.
   Passage muster_door "the hiring hall door" is doorway between saltgate and muster_hall.
   Place seals_house "the Office of Seals" is building within tessary.
-  Place seals_hall "the hall of the Office of Seals" is room within seals_house at 0, 0.
-  Place seals_inner "the Keeper's room" is room within seals_house at 1, 0.
+  Place seals_hall "the hall of the Office of Seals" is room within seals_house.
+  Place seals_inner "the Keeper's room" is room within seals_house.
   Passage seals_door "the Office door" is doorway between scriveners_row and seals_hall.
   Passage seals_grille "the Keeper's grille" is door between seals_hall and seals_inner.
   Place exchequer_house "the Exchequer" is building within tessary.
-  Place exchequer_room "the Treasurer's room" is room within exchequer_house at 0, 0.
+  Place exchequer_room "the Treasurer's room" is room within exchequer_house.
   Passage exchequer_door "the Exchequer door" is door between scriveners_row and exchequer_room.
   Place pounce_house "Pounce's stall" is building within tessary.
-  Place pounce_stall "Pounce's stall" is room within pounce_house at 0, 0.
+  Place pounce_stall "Pounce's stall" is room within pounce_house.
   Passage pounce_door "Pounce's door" is doorway between scriveners_row and pounce_stall.
   Place council_house "the Council House" is building within tessary.
-  Place council_chamber "the council chamber" is room within council_house at 0, 0.
+  Place council_chamber "the council chamber" is room within council_house.
   Passage council_door "the Council House door" is door between terraces and council_chamber.
   Place kings_house "the King's lodging" is building within tessary.
-  Place kings_rooms "the King's rooms" is room within kings_house at 0, 0.
+  Place kings_rooms "the King's rooms" is room within kings_house.
   Passage kings_door "the King's door" is door between terraces and kings_rooms.
   Place marrable_house "Councillor Marrable's house" is building within tessary.
-  Place marrable_room "Councillor Marrable's house" is room within marrable_house at 0, 0.
+  Place marrable_room "Councillor Marrable's house" is room within marrable_house.
   Passage marrable_door "Marrable's door" is door between terraces and marrable_room.
   Place chapel_house "Saint Evenhand's" is building within tessary.
-  Place chapel "Saint Evenhand's chapel" is room within chapel_house at 0, 0.
+  Place chapel "Saint Evenhand's chapel" is room within chapel_house.
   Passage chapel_door "the chapel door" is doorway between landgate and chapel.
   Place chandlery_house "Pitch's chandlery" is building within tessary.
-  Place chandlery "Pitch's chandlery" is room within chandlery_house at 0, 0.
+  Place chandlery "Pitch's chandlery" is room within chandlery_house.
   Passage chandlery_door "the chandlery door" is door between landgate and chandlery.
 }

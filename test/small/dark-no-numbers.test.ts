@@ -5,7 +5,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // In the dark nothing is seen of how many are hurt, how seasoned or how hardy they are (the architecture review's H5,
 // AP-15: a foe's exact hit points had been shown in pitch dark). The same room lit tells them. A hall with a rat in it.
 const hall = (lit: boolean) => `
-  Place hall "the hall" is room at 0, 0 indoors.
+  Place hall "the hall" is room indoors.
   ${lit ? '' : 'Initially Assert unlit(hall).'}
   Company party "You" of 1 at hall.
   Person rat "a rat" at hall { Role "a rat in the straw". Species rat. Numbers 1. Level 1. }

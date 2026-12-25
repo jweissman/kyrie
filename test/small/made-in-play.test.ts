@@ -11,8 +11,8 @@ import { Tiny } from '../support/tiny';
 class Camp {
   // One stands at the ridge from the first, declared by the module, for what is made in play to be held against.
   static readonly kyr = `
-  Place camp "the camp" is room at 0, 0 outdoors.
-  Place ridge "the ridge" is room at 1, 0 outdoors.
+  Place camp "the camp" is room outdoors.
+  Place ridge "the ridge" is room outdoors.
   Passage path "the path" is path between camp and ridge taking 1 minutes.
   Place old "a lean-to" is room within ridge indoors.
   Passage old_flap "the canvas flap" between ridge and old.

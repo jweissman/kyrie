@@ -9,7 +9,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // the corn-store cellar, Odo had "bound the hurt fast and badly" of a company at full strength (round 12, A, T40; M21's
 // playability list, PL-09): needsCare had held of any condition at all, and "Torchlit" is one.
 const cellar = `
-  Place cellar "a cellar" is room at 0, 0 indoors.
+  Place cellar "a cellar" is room indoors.
   Company party "You" of 1 at cellar.
   Event binds near party when memberOf(?m, party) and needsCare(?m) "Someone binds the hurt, fast and badly.".
   Goal false.`;

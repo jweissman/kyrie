@@ -12,7 +12,7 @@ import { HeroLooked } from '../../web/reader/hero-looked';
 // the character page … stripped down, just the core"): the page's words and rows are the engine's (HeroPage, Heroes),
 // one making of them for the end of creation and for play.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 2 at yard.`;
 let t: Tiny;
 beforeAll(async () => {

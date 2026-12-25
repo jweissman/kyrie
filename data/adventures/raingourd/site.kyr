@@ -1,17 +1,17 @@
 Module raingourd "The Rain-Gourd" {
   Place cay "Lantana Cay" is region within imbar.
-  Place palla "Palla" is settlement within cay at 0, 0.
-  Place hill_land "the hill above Palla" is wilderness within cay at 0, 1.
-  Place shore_land "the long beach" is wilderness within cay at 1, 0.
-  Place valley_land "the cane valley" is wilderness within cay at 2, 0.
-  Place headland "the headland" is room within palla at 0, 0 outdoors.
-  Place waterfront "the waterfront at Palla" is room within palla at 1, 0 outdoors.
-  Place cove "the bathing cove" is room within palla at 2, 0 outdoors.
-  Place hilltop "Oyelle's door" is room within hill_land at 0, 0 outdoors.
-  Place beach "the long beach" is room within shore_land at 0, 0 outdoors.
-  Place valley "the cane valley" is room within valley_land at 0, 0 outdoors.
-  Place canepath "the path through the cane" is room within valley_land at 1, 0 outdoors.
-  Place pool "the pool under the falls" is room within valley_land at 2, 0 outdoors.
+  Place palla "Palla" is settlement within cay.
+  Place hill_land "the hill above Palla" is wilderness within cay.
+  Place shore_land "the long beach" is wilderness within cay.
+  Place valley_land "the cane valley" is wilderness within cay.
+  Place headland "the headland" is room within palla outdoors.
+  Place waterfront "the waterfront at Palla" is room within palla outdoors.
+  Place cove "the bathing cove" is room within palla outdoors.
+  Place hilltop "Oyelle's door" is room within hill_land outdoors.
+  Place beach "the long beach" is room within shore_land outdoors.
+  Place valley "the cane valley" is room within valley_land outdoors.
+  Place canepath "the path through the cane" is room within valley_land outdoors.
+  Place pool "the pool under the falls" is room within valley_land outdoors.
   Passage head_way "the path down off the headland" is path between headland and waterfront taking 5 minutes.
   Passage cove_way "the rocks round to the cove" is path between waterfront and cove taking 5 minutes.
   Passage goat_track "the goat-track up the hill" is path between waterfront and hilltop taking 15 minutes.

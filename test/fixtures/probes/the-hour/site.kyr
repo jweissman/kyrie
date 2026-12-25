@@ -1,6 +1,6 @@
 Module thehour "A basket that goes up through the cloud, and a show at seven" {
   Place cloudgate "Cloudgate" is settlement.
-  Place quay "the basket quay" is room within cloudgate at 0, 0 outdoors.
+  Place quay "the basket quay" is room within cloudgate outdoors.
   Company party "You" of 1 at quay.
   // Until an hour of the clock (WPC-10), and hours said as hours (QTC-A13).
   Action wait_show(actor: group, site: place) "Wait for the show at seven" {

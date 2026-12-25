@@ -8,8 +8,8 @@ import { Tiny } from '../support/tiny';
 // A page is made by named passes in one order (GlanceRows, GlanceLeads; DR-429): each takes what the one before left,
 // so that which comes after which is read in the lists and nowhere else, and what the page reads is read once.
 const green = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place mill "the mill" is room at 0, 1 outdoors.
+  Place green "the green" is room outdoors.
+  Place mill "the mill" is room outdoors.
   Passage lane "the lane" is path between green and mill.
   Company party "You" of 1 at green.
   Objective on when not been(party, mill) toward mill "Go to {mill}.".

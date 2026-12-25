@@ -17,11 +17,11 @@ const goes = (band: string, room: string) => `
     Retract at(${band}, ?o). Assert at(${band}, ?p). }
   Initially Assert deepLevelOf(${room}, halls).`;
 const world = (bands: string) => `
-  Place mound "the mound" is site at 0, 0.
+  Place mound "the mound" is site.
   Place halls "the long halls" is level within mound.
-  Place bones "the hall of the bones" is room within halls at 0, 0 underground.
-  Place gallery "the long gallery" is room within halls at 1, 0 underground.
-  Place well "the well" is room within halls at 2, 0 underground.
+  Place bones "the hall of the bones" is room within halls underground.
+  Place gallery "the long gallery" is room within halls underground.
+  Place well "the well" is room within halls underground.
   Passage arch "the arch" is passage between bones and gallery.
   Passage steps "the steps" is passage between gallery and well.
   Relation deepLevelOf(place, place).

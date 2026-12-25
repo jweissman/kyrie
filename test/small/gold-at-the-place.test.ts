@@ -10,8 +10,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // mending it did nothing for either. The road the father went out by: ruts to follow, which a rule says lead to the
 // cart (what the aim waits on), and a wayside cairn kicked over, which is someone else's story.
 const road = `
-  Place road "the old road" is wilderness at 0, 0.
-  Place verge "the verge of the old road" is room within road at 0, 0 outdoors.
+  Place road "the old road" is wilderness.
+  Place verge "the verge of the old road" is room within road outdoors.
   Company party "You" of 1 at verge.
   Entity found_cart: fact "Your father's cart went off the road in the night.".
   Thing ruts "the fresh ruts" at verge {
@@ -29,8 +29,8 @@ const road = `
   Goal false.`;
 // The same road with the cart to be found only by searching it, and the cairn beside it.
 const ditch = `
-  Place road "the old road" is wilderness at 0, 0.
-  Place verge "the verge of the old road" is room within road at 0, 0 outdoors.
+  Place road "the old road" is wilderness.
+  Place verge "the verge of the old road" is room within road outdoors.
   Company party "You" of 1 at verge.
   Discovery found_cart "Your father's cart went off the road in the night." {
     Found by searching verge "Below the road a cart lies on its side in the ditch.".
@@ -55,7 +55,7 @@ describe('gold at the place the aim names', () => {
   // A debt to be paid from what the old place holds: nothing at the cairn pays it, nothing is hidden there to be found,
   // and nothing there is gold, the search neither (PL-08: Seolforfyrd's "Search" gold, and "nothing is hidden here").
   it('is not on another story, nor a search, where an aim short of coin is to be paid from', async () => {
-    const t = await start(road.replace('at 0, 0 outdoors', 'at 0, 0 indoors').replace(/Objective father[^\n]*/,
+    const t = await start(road.replace('outdoors', 'indoors').replace(/Objective father[^\n]*/,
       'Objective debt when quantity(party, gold) < 50 toward verge "You owe fifty coin: what is at {verge} could pay it.".'));
     expect(t.journey.choices().some(c => /^Search/.test(c.label))).toBe(true);
     t.follow('debt');
@@ -77,10 +77,10 @@ describe('gold at the place the aim names', () => {
   // gold had led to wall the stair up, and then to break the wall down again).
   it('is never on what would bar the way it leads by', async () => {
     const t = await start(`
-  Place road "the old workings" is site at 0, 0.
-  Place head "the stairhead" is room within road at 0, 0 indoors.
-  Place foot "the foot of the stair" is room within road at 1, 0 indoors.
-  Place vault "the vault" is room within road at 2, 0 indoors.
+  Place road "the old workings" is site.
+  Place head "the stairhead" is room within road indoors.
+  Place foot "the foot of the stair" is room within road indoors.
+  Place vault "the vault" is room within road indoors.
   Company party "You" of 1 at head.
   Passage stair "the stair" is stair between head and foot taking 1 minutes.
   Passage shaft "the shaft" is climb between foot and vault taking 1 minutes needing rope.

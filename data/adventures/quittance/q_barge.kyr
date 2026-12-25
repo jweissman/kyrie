@@ -9,8 +9,8 @@ Module quittance "Quittance" {
   //   bg_ruling(lamprey):  0 not yet called . 1 Total Loss . 2 Salvage . 3 As agreed . 4 Fraud handed in . 5 General Average
   Measure bg_ruling(group).
   // ── Places of my own ────────────────────────────────────────────────────────────────────────────────────
-  Place skell_loft "Skell's bunkhouse" is room within reach at 3, 2.
-  Place bg_cellar "the Sluice-tap's cellar" is room within sluice_b at 0, 2 underground.
+  Place skell_loft "Skell's bunkhouse" is room within reach.
+  Place bg_cellar "the Sluice-tap's cellar" is room within sluice_b underground.
   Passage bg_loft_door "the bunkhouse door" is door between skell_yard and skell_loft.
   Passage bg_trap "the trap under the sluice-wheel" is crawl between sluice_room and bg_cellar hidden until bg_cellar_known.
   // ── The tide ────────────────────────────────────────────────────────────────────────────────────────────

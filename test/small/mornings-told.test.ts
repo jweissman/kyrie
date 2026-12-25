@@ -14,8 +14,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // record (CampaignEvent.voiced), so a game kept and opened again goes on from it; and it is told once, as what the
 // wait came to. A yard out of doors and a cellar under the ground.
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place cellar "the cellar" is room at 1, 0 underground.
+  Place yard "the yard" is room outdoors.
+  Place cellar "the cellar" is room underground.
   Passage stair "a stair" is path between yard and cellar.
   Company party "You" of 1 at yard.
   Goal false.`;

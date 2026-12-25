@@ -14,8 +14,8 @@ import type { PlaySession } from '../../../src/session/play-session';
 describe('Interface › The oracle', () => {
   it('is the engine\'s report: the seed, the commit, the place and the last act\'s command and timings', async () => {
     const t = await Tiny.start(`
-      Place lane "the lane" is room at 0, 0 outdoors.
-      Place hall "the hall" is room at 1, 0.
+      Place lane "the lane" is room outdoors.
+      Place hall "the hall" is room.
       Passage door "the door" is door between lane and hall taking 2 minutes.
       Company party "You" of 1 at lane.`, { horizon: [] });
     // The game the host plays, as begin would have left it (a world's begin is seconds; a fragment's is not).

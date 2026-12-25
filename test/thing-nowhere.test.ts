@@ -10,7 +10,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 // each declared one (`Place nowhere`, `offstage`). A Thing or an Item may be `nowhere`, as a person may: in no place,
 // nor inside anything, until something puts it somewhere.
 const site = `Module tn "Off stage" { Place hill "the Hill" is settlement.
-  Place yard "the yard" is room within hill at 0, 0 outdoors. Company party "You" of 1 at yard.
+  Place yard "the yard" is room within hill outdoors. Company party "You" of 1 at yard.
   Thing ledger "the Jarl's ledger" nowhere { State shut "A ledger bound in grey calf lies on the mounting-block.". }
   Thing screen "a painted screen" nowhere is scenery { }
   Item token "a brass token" is lantern nowhere.

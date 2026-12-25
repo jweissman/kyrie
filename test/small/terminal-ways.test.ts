@@ -12,8 +12,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // A keep's door, its gate-passage, and the cairn at its foot.
 const keep = `
   Place keep "the keep" is site.
-  Place door "the keep's door" is room at 0, 0 outdoors.
-  Place passage "the gate-passage" is room within keep at 0, 0 indoors.
+  Place door "the keep's door" is room outdoors.
+  Place passage "the gate-passage" is room within keep indoors.
   Passage gate "the gate" is door between door and passage.
   Company party "You" of 1 at door.
   Thing cairn "the cairn of offerings" at door { State fallen "A cairn lies tumbled.". State built "The cairn stands.".

@@ -10,31 +10,31 @@ Module lull "The Lull" {
   // Tarn at its head, the Wrought Mill on its leat, Linger on the Idle, the Swallow at its foot where the river goes
   // under the hill. The Hangers are the beech woods of its western side.
   Place lull_country "the Lull country" is region.
-  Place sixways "Sixways" is settlement within lull_country at 5, 3.
-  Place fold "the Fold" is wilderness within lull_country at 4, 3.
-  Place tump "the Tump" is wilderness within lull_country at 3, 2.
-  Place linger "Linger" is settlement within lull_country at 2, 2.
-  Place mill "the Wrought Mill" is site within lull_country at 2, 1.
-  Place tarn "Lammas Tarn" is wilderness within lull_country at 2, 0.
-  Place hangers "the Hangers" is wilderness within lull_country at 1, 1.
-  Place swallow "the Swallow" is wilderness within lull_country at 2, 3.
+  Place sixways "Sixways" is settlement within lull_country.
+  Place fold "the Fold" is wilderness within lull_country.
+  Place tump "the Tump" is wilderness within lull_country.
+  Place linger "Linger" is settlement within lull_country.
+  Place mill "the Wrought Mill" is site within lull_country.
+  Place tarn "Lammas Tarn" is wilderness within lull_country.
+  Place hangers "the Hangers" is wilderness within lull_country.
+  Place swallow "the Swallow" is wilderness within lull_country.
   Initially Assert terrain(lull_country, forest).
   Initially Assert landform(tarn, land_lake). Initially Assert landform(hangers, land_wood).
   Place waiting_woman "the Waiting Woman" is building within sixways.
   Place coll_house "Ruth Coll's" is building within sixways.
   Place haskett_house "Haskett's" is building within sixways.
   Place simeon_house "Simeon Eddowes's cottage" is building within sixways.
-  Place march_road "the march road at Sixways" is room within sixways at 0, 1.
-  Place sx_street "Sixways street" is room within sixways at 1, 1.
-  Place sx_taproom "the Waiting Woman's taproom" is room within waiting_woman at 1, 0.
-  Place rooke_yard "Rooke's yard" is room within sixways at 2, 1.
-  Place coll_kitchen "Ruth Coll's kitchen" is room within coll_house at 1, 2.
-  Place haskett_loft "Haskett's cloth-loft" is room within haskett_house at 2, 0.
-  Place exiles_row "Exiles' Row" is room within sixways at 2, 2.
-  Place simeon_room "Simeon Eddowes's room" is room within simeon_house at 3, 2.
-  Place sx_spring "the spring behind the Waiting Woman" is room within sixways at 0, 0.
-  Place fold_stone "the Fold-stone" is room within fold at 0, 0.
-  Place limbo "nowhere" is room within fold at 9, 9.
+  Place march_road "the march road at Sixways" is room within sixways.
+  Place sx_street "Sixways street" is room within sixways.
+  Place sx_taproom "the Waiting Woman's taproom" is room within waiting_woman.
+  Place rooke_yard "Rooke's yard" is room within sixways.
+  Place coll_kitchen "Ruth Coll's kitchen" is room within coll_house.
+  Place haskett_loft "Haskett's cloth-loft" is room within haskett_house.
+  Place exiles_row "Exiles' Row" is room within sixways.
+  Place simeon_room "Simeon Eddowes's room" is room within simeon_house.
+  Place sx_spring "the spring behind the Waiting Woman" is room within sixways.
+  Place fold_stone "the Fold-stone" is room within fold.
+  Place limbo "nowhere" is room within fold.
   Passage march_way "Sixways street" is road between march_road and sx_street taking 5 minutes.
   Passage taproom_door "the Waiting Woman's door" is door between sx_street and sx_taproom.
   Passage yard_gate "Rooke's yard gate" is gate between sx_street and rooke_yard.

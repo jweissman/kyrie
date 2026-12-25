@@ -18,8 +18,8 @@ export class ParleyFixture {
     const content = [{ room: room('den', 'recess'), guide: 'elite', dwellers: { id: 'cap', level: 2, elite: true,
       group: { ancestry: 'human', calling: 'warrior', count: 1, label: 'the captain', role: 'a robber',
         temperament: 'territorial', parley: this.parley } } }] as DeepContent[];
-    return [`  Place den "the den" is room at 0, 0.`, `  Place hall "the hall" is room at 1, 0.`,
-      `  Place bones "the ossuary" is room at 2, 0.`, `  Place vault "the treasury" is room at 2, 1.`,
+    return [`  Place den "the den" is room.`, `  Place hall "the hall" is room.`,
+      `  Place bones "the ossuary" is room.`, `  Place vault "the treasury" is room.`,
       `  Passage den_hall "the arch" is doorway between den and hall taking 1 minute.`,
       `  Passage hall_bones "the steps" is doorway between hall and bones taking 1 minute.`,
       `  Company party "You" of 1 at den.`,

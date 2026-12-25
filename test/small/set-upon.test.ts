@@ -10,10 +10,10 @@ import { Runner } from '../../src/cli/runner';
 // comes back through it (fortune at most a hundred, where a road's band asks at most six), met on the journey's way.
 const vale = `
   Place vale "the vale" is wilderness.
-  Place near "the near end" is room within vale at 0, 0 outdoors.
-  Place mid "the middle of the vale" is room within vale at 1, 0 outdoors.
-  Place far "the far end" is room within vale at 2, 0 outdoors.
-  Place den "the cutthroats' den" is room within vale at 1, 2 outdoors.
+  Place near "the near end" is room within vale outdoors.
+  Place mid "the middle of the vale" is room within vale outdoors.
+  Place far "the far end" is room within vale outdoors.
+  Place den "the cutthroats' den" is room within vale outdoors.
   Passage first "the first stretch" is path between near and mid.
   Passage second "the second stretch" is path between mid and far.
   Company party "You" of 1 at far.

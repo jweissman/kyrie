@@ -13,7 +13,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // inside the talk stay as they were (test/small/blue-teaches). A verge with a wagoner who knows of the mill.
 const verge = `
   Place vale "the vale" is settlement.
-  Place verge "the verge" is room within vale at 0, 0 outdoors.
+  Place verge "the verge" is room within vale outdoors.
   Company party "You" of 1 at verge.
   Person carter "the wagoner" at verge { Role "a wagoner with a wheel in the ditch". Ancestry human. Peaceable. Pronouns he. }
   Entity mill_burned: fact "The mill at the ford burned in the spring, and nobody knows who lit it.".
@@ -57,7 +57,7 @@ describe('a question led to someone not yet met', () => {
   // "Talk to Levan — a torch — 1 coin" had bought the torch at its press (OR-10592).
   it('is never talking to them for what they sell: the talk is a talk, the purchase itself', async () => {
     const t = await start(`
-      Place shop "the shop" is room at 0, 0. Place hall "the hall" is room at 1, 0 indoors.
+      Place shop "the shop" is room. Place hall "the hall" is room indoors.
       Passage door "the hall door" is door between shop and hall. Initially Assert unlit(hall).
       Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
         Sells torch for 1 coin from 6. }

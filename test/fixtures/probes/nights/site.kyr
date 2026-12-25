@@ -1,6 +1,6 @@
 Module nights "Two nights in a bothy" {
   Place hill "the hill" is wilderness.
-  Place bothy "the bothy" is room within hill at 0, 0.
+  Place bothy "the bothy" is room within hill.
   Company party "You" of 1 at bothy.
   Relation heard(group).
   // The second night's small hours: the third day by the calendar, and still the second night.

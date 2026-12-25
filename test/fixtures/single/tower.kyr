@@ -1,8 +1,8 @@
 Module tower "A broken tower, and a chandler down the lane" {
   Place lane "the lane" is room.
   Place tower_site "the old tower" is site.
-  Place foot "the foot of the tower" is room within tower_site at 0, 0 outdoors.
-  Place top "the top of the tower" is room within tower_site at 0, 1 outdoors.
+  Place foot "the foot of the tower" is room within tower_site outdoors.
+  Place top "the top of the tower" is room within tower_site outdoors.
   Passage track "the track up from the lane" is path between lane and foot.
   Passage stair "the broken stair" is climb between foot and top needing climbing or rope.
   Company party "You" of 1 at foot.

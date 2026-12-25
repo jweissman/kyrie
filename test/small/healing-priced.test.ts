@@ -6,7 +6,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 // unsaid, where a bed and a lamp said theirs), and said once where the page tells it with its price beside.
 const herbwife = `
   Place town "the town" is settlement.
-  Place kitchen "the kitchen" is room within town at 0, 0 indoors.
+  Place kitchen "the kitchen" is room within town indoors.
   Company party "You" of 1 at kitchen.
   Initially Set quantity(party, gold) to 10.
   Person ruth "Ruth Coll" at kitchen {

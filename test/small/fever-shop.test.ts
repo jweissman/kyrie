@@ -10,8 +10,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // market-place. The fever in miniature (data/goings-on/fever): a mother on the green, a herb-shop off it.
 const fever = `
   Place hythe "Hythe" is settlement.
-  Place green "the green at Hythe" is room within hythe at 0, 0 outdoors.
-  Place shop "the herb-shop" is room within hythe at 1, 0 indoors.
+  Place green "the green at Hythe" is room within hythe outdoors.
+  Place shop "the herb-shop" is room within hythe indoors.
   Passage shop_door "the herb-shop door" is door between green and shop.
   Company party "You" of 1 at green.
   Initially Set quantity(party, gold) to 10.

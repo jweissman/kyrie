@@ -1,7 +1,7 @@
 Module romance "The Rose of Orlane" {
-  Place nave "the roofless nave" is room within high_valley at 1, 0 outdoors.
-  Place undercroft "the undercroft" is room within high_valley at 1, 1 underground.
-  Place tower "the broken bell-tower" is room within high_valley at 2, 0 outdoors.
+  Place nave "the roofless nave" is room within high_valley outdoors.
+  Place undercroft "the undercroft" is room within high_valley underground.
+  Place tower "the broken bell-tower" is room within high_valley outdoors.
   Passage gate_to_nave "the abbey gate" is door between abbey_gate and nave.
   Passage stair_below "the undercroft stair" is stair between nave and undercroft.
   Passage stair_tower "the bell-tower stair" is passage between nave and tower.

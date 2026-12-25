@@ -70,7 +70,7 @@ describe('the canon', () => {
   });
 
   it('is given to a world kept from before it, before its next module; one that cannot take it says so', async () => {
-    const yard = 'Module old "Old" { Place yard "the yard" is site. Place gate "the gate" is room within yard at 0, 0.'
+    const yard = 'Module old "Old" { Place yard "the yard" is site. Place gate "the gate" is room within yard.'
       + ' Company party "You" of 1 at gate. Goal false. }';
     const kept = Campaign.restore((await Canon.old(yard)).save());
     expect(kept.installed).toEqual(['old']);

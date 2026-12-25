@@ -10,7 +10,7 @@ import { Tiny } from '../support/tiny';
 // learned. A verge with a wagoner: a deed to be done for him, and a question that teaches.
 const verge = `
   Place vale "the vale" is settlement.
-  Place verge "the verge" is room within vale at 0, 0 outdoors.
+  Place verge "the verge" is room within vale outdoors.
   Company party "You" of 1 at verge.
   Relation wayIn(entity).
   Person carter "the wagoner" at verge { Role "a wagoner with a wheel in the ditch". Ancestry human. Peaceable. Pronouns he. }

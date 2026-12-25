@@ -1,8 +1,8 @@
 Module lowwater "Low Water" {
   Place library_level "the Ear's Library" is level within hall_site.
-  Place reading_room "the Lector's room" is room within library_level at 0, 0 underground.
-  Place jar_gallery "the gallery of jars" is room within library_level at 1, 0 underground.
-  Place low_archive "the low archive" is room within library_level at 2, 0 underground.
+  Place reading_room "the Lector's room" is room within library_level underground.
+  Place jar_gallery "the gallery of jars" is room within library_level underground.
+  Place low_archive "the low archive" is room within library_level underground.
   Initially Assert unlit(reading_room). Initially Assert unlit(jar_gallery). Initially Assert unlit(low_archive).
   Passage ear_door "the low door in the spiral" is doorway between listening_hall and reading_room hidden until ear_door_search.
   Passage jar_stair "the steps down to the jars" is steps between reading_room and jar_gallery.

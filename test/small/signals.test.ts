@@ -11,7 +11,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // blue). The rule on a green of three; test/signal-inside.test.ts walks a generated country's first town with it.
 const green = `
   Place hythe "Hythe" is settlement.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
+  Place green "the green" is room within hythe outdoors.
   Company party "You" of 1 at green.
   Entity ford_known: fact "where the old ford is".
   Person osric "Osric" at green { Role "an old eel-man". Ancestry human. Peaceable. Pronouns he. }

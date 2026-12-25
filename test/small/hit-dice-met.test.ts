@@ -10,7 +10,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // unicorn is 4d10+20, forty-two: written into a module at the fifth level, and fought, it is forty-two in the world and
 // in the fight. (The ghoul was the example until its SRD stat block was withdrawn, 13 November: see srd-invariants.md.)
 const glade = `
-  Place glade "the glade" is room at 0, 0 outdoors.
+  Place glade "the glade" is room outdoors.
   Company party "You" of 1 at glade.
   Person u "a unicorn" at glade { Role "a white beast with a single horn". Species unicorn. Level 5. }
   Goal false.`;

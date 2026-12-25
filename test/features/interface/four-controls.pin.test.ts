@@ -15,9 +15,9 @@ import { MenuCensus } from '../../support/menu-census';
 // The person lens is the party's aside's in both of the page's dresses (DR-382), last in the one list of a place's
 // rows (PlaceQuestion.drawn).
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 0, 1 outdoors.
-  Place kitchen "the kitchen" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place kitchen "the kitchen" is room.
   Passage gate "the yard gate" is path between yard and lane.
   Passage door "the back door" is path between yard and kitchen.
   Thing well "the well" at yard { State full "The well is full.". Change draw "Draw a bucket" from full to full. }

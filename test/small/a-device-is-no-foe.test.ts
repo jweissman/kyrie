@@ -15,7 +15,7 @@ import waterworks from '../../data/generation/deep/waterworks.json';
 type Device = NonNullable<DeepPurpose['devices']>[number];
 const devices = [barrow, deep, singing, waterworks].flatMap(p => (p as unknown as DeepPurpose).devices ?? []);
 const room = (d: Device) => `
-  Place hall "the hall" is room at 0, 0 indoors.
+  Place hall "the hall" is room indoors.
   Company party "You" of 1 at hall.
 ${DeepRooms.placed(d, 'hall', 2).join('\n')}
   Goal false.`;

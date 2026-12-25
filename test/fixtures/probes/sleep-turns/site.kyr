@@ -1,6 +1,6 @@
 Module sleepturns "The same song, for three turns" {
   Place hall "a hall" is site.
-  Place room1 "the choir room" is room within hall at 0, 0.
+  Place room1 "the choir room" is room within hall.
   Company party "You" of 1 at room1.
   Hazard lullaby "the lullaby" means "Apply asleep to ally for 3 turns unless wisdom save against (40).".
   Relation sung(group).

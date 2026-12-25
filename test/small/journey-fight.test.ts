@@ -12,8 +12,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // list, PL-02). A verge, and rats on the green that go for whoever comes there.
 const byre = `
   Place vale "the vale" is settlement.
-  Place verge "the verge" is room within vale at 0, 0 outdoors.
-  Place green "the green" is room within vale at 1, 0 outdoors.
+  Place verge "the verge" is room within vale outdoors.
+  Place green "the green" is room within vale outdoors.
   Passage lane "the lane" is path between verge and green.
   Company party "You" of 1 at verge.
   Person rats "the rats" at green {

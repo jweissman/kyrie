@@ -7,13 +7,13 @@ Module pellam "The Liberty of the Ice" {
   // river widens into the Reach, where the ice is grey; above the city, the water-meadows called the Flashes.
   Place lisk "the Lisk at Pellam" is region within imbar.
   Initially Assert terrain(lisk, frost).
-  Place north_country "the North Road" is wilderness within lisk at 1, 0.
-  Place flashes_land "the Flashes" is wilderness within lisk at 0, 1.
-  Place pellam_city "Pellam" is settlement within lisk at 1, 1.
-  Place pellam_bridge "Pellam Bridge" is site within lisk at 0, 2.
-  Place the_ice "the Frost Fair" is settlement within lisk at 1, 2.
-  Place reach "the Reach" is wilderness within lisk at 2, 2.
-  Place bankside "Bankside" is settlement within lisk at 1, 3.
+  Place north_country "the North Road" is wilderness within lisk.
+  Place flashes_land "the Flashes" is wilderness within lisk.
+  Place pellam_city "Pellam" is settlement within lisk.
+  Place pellam_bridge "Pellam Bridge" is site within lisk.
+  Place the_ice "the Frost Fair" is settlement within lisk.
+  Place reach "the Reach" is wilderness within lisk.
+  Place bankside "Bankside" is settlement within lisk.
   // The Lisk runs east through the middle of it all: under the bridge, under the Fair, and away down the Reach.
   Initially Assert landform(pellam_bridge, land_river). Initially Assert landform(the_ice, land_river).
   Initially Assert landform(reach, land_river).
@@ -36,61 +36,61 @@ Module pellam "The Liberty of the Ice" {
   Place clink "the Clink" is building within bankside.
 
   // ── Rooms: the North Road and the Flashes ─────────────────────────────────────────────────────────────────────────
-  Place north_road "the North Road, above Pellam" is room within north_country at 1, 0 outdoors.
-  Place flashes "the Flashes" is room within flashes_land at 0, 0 outdoors.
+  Place north_road "the North Road, above Pellam" is room within north_country outdoors.
+  Place flashes "the Flashes" is room within flashes_land outdoors.
 
   // ── Rooms: the City ───────────────────────────────────────────────────────────────────────────────────────────────
-  Place north_bar "the North Bar" is room within pellam_city at 1, 0 outdoors.
-  Place cheaping "the Cheaping" is room within pellam_city at 1, 1 outdoors.
-  Place evenhands "the Scale Church" is room within evenhand_church at 2, 1 indoors.
-  Place exchange_floor "the floor of the Wool Exchange" is room within exchange at 0, 1 indoors.
-  Place gosling_study "Alderman Gosling's study" is room within gosling_house at 0, 0 indoors.
-  Place fleece_row "Fleece Row" is room within pellam_city at 2, 2 outdoors.
-  Place counting_house "Harker's counting-house" is room within harker_house at 3, 2 indoors.
-  Place harker_parlour "Harker's parlour" is room within harker_house at 3, 3 indoors.
-  Place swan_lane "Swan Lane" is room within pellam_city at 1, 2 outdoors.
-  Place bridge_foot "the Bridge Foot" is room within pellam_city at 0, 2 outdoors.
+  Place north_bar "the North Bar" is room within pellam_city outdoors.
+  Place cheaping "the Cheaping" is room within pellam_city outdoors.
+  Place evenhands "the Scale Church" is room within evenhand_church indoors.
+  Place exchange_floor "the floor of the Wool Exchange" is room within exchange indoors.
+  Place gosling_study "Alderman Gosling's study" is room within gosling_house indoors.
+  Place fleece_row "Fleece Row" is room within pellam_city outdoors.
+  Place counting_house "Harker's counting-house" is room within harker_house indoors.
+  Place harker_parlour "Harker's parlour" is room within harker_house indoors.
+  Place swan_lane "Swan Lane" is room within pellam_city outdoors.
+  Place bridge_foot "the Bridge Foot" is room within pellam_city outdoors.
 
   // ── Rooms: the Bridge ─────────────────────────────────────────────────────────────────────────────────────────────
-  Place bridge_street "on the Bridge, among the houses" is room within pellam_bridge at 0, 0 outdoors.
-  Place saffery_shop "the rope-walk house" is room within saffery_house at 1, 0 indoors.
-  Place starling_cellar "the cellar in the starling" is room within under_bridge at 1, 1 indoors.
+  Place bridge_street "on the Bridge, among the houses" is room within pellam_bridge outdoors.
+  Place saffery_shop "the rope-walk house" is room within saffery_house indoors.
+  Place starling_cellar "the cellar in the starling" is room within under_bridge indoors.
 
   // ── Rooms: the ice ────────────────────────────────────────────────────────────────────────────────────────────────
-  Place swan_foot "the foot of Swan Stairs, on the ice" is room within the_ice at 1, 0 outdoors.
-  Place under_arches "the ice under the arches" is room within the_ice at 0, 0 outdoors.
-  Place freezeland "Freezeland Street, by the Glove Post" is room within the_ice at 1, 1 outdoors.
-  Place freezeland_low "Freezeland Street, the lower end" is room within the_ice at 1, 2 outdoors.
-  Place hiring_ring "the Hiring Ring" is room within the_ice at 2, 1 outdoors.
-  Place bear_stake "the bear-stake" is room within the_ice at 3, 1 outdoors.
-  Place ox_roast "the ox roast" is room within the_ice at 2, 2 outdoors.
-  Place court "the Court of the Ice" is room within court_booth at 0, 1 indoors.
-  Place printing "Noll Brisket's printing booth" is room within print_booth at 0, 2 indoors.
-  Place lamb "the Frozen Lamb" is room within lamb_booth at 2, 3 indoors.
-  Place chapel "the Ice Chapel" is room within chapel_booth at 0, 3 indoors.
-  Place hay_foot "the foot of Hay Stairs, on the ice" is room within the_ice at 1, 3 outdoors.
+  Place swan_foot "the foot of Swan Stairs, on the ice" is room within the_ice outdoors.
+  Place under_arches "the ice under the arches" is room within the_ice outdoors.
+  Place freezeland "Freezeland Street, by the Glove Post" is room within the_ice outdoors.
+  Place freezeland_low "Freezeland Street, the lower end" is room within the_ice outdoors.
+  Place hiring_ring "the Hiring Ring" is room within the_ice outdoors.
+  Place bear_stake "the bear-stake" is room within the_ice outdoors.
+  Place ox_roast "the ox roast" is room within the_ice outdoors.
+  Place court "the Court of the Ice" is room within court_booth indoors.
+  Place printing "Noll Brisket's printing booth" is room within print_booth indoors.
+  Place lamb "the Frozen Lamb" is room within lamb_booth indoors.
+  Place chapel "the Ice Chapel" is room within chapel_booth indoors.
+  Place hay_foot "the foot of Hay Stairs, on the ice" is room within the_ice outdoors.
 
   // ── Rooms: the Reach ──────────────────────────────────────────────────────────────────────────────────────────────
-  Place reach_head "the head of the Reach, past the last booth" is room within reach at 0, 0 outdoors.
-  Place black_reach "the Black Reach" is room within reach at 1, 0 outdoors.
-  Place patience_deck "the deck of the Patience" is room within reach at 2, 0 outdoors.
+  Place reach_head "the head of the Reach, past the last booth" is room within reach outdoors.
+  Place black_reach "the Black Reach" is room within reach outdoors.
+  Place patience_deck "the deck of the Patience" is room within reach outdoors.
   Place below_decks "below decks" is level within hulk.
-  Place patience_hold "the hold of the Patience" is room within below_decks at 2, 1 indoors.
-  Place sledge_road "the sledge road south, on the ice" is room within reach at 3, 0 outdoors.
+  Place patience_hold "the hold of the Patience" is room within below_decks indoors.
+  Place sledge_road "the sledge road south, on the ice" is room within reach outdoors.
 
   // ── Rooms: Bankside ───────────────────────────────────────────────────────────────────────────────────────────────
-  Place bankside_street "Bankside" is room within bankside at 1, 1 outdoors.
-  Place hay_stairs "the head of Hay Stairs" is room within bankside at 1, 2 outdoors.
-  Place calf_taproom "the Spotted Calf" is room within calf at 0, 1 indoors.
-  Place watermen_room "the Watermen's Hall" is room within watermen_hall at 2, 1 indoors.
-  Place hay_wharf "Hay Wharf" is room within bankside at 2, 2 outdoors.
-  Place bond_floor "the bondhouse floor" is room within bondhouse at 3, 2 indoors.
+  Place bankside_street "Bankside" is room within bankside outdoors.
+  Place hay_stairs "the head of Hay Stairs" is room within bankside outdoors.
+  Place calf_taproom "the Spotted Calf" is room within calf indoors.
+  Place watermen_room "the Watermen's Hall" is room within watermen_hall indoors.
+  Place hay_wharf "Hay Wharf" is room within bankside outdoors.
+  Place bond_floor "the bondhouse floor" is room within bondhouse indoors.
   Place bond_above "the bondhouse loft" is level within bondhouse.
-  Place bond_loft "the bondhouse loft" is room within bond_above at 3, 3 indoors.
-  Place clink_yard "the Clink yard" is room within clink at 0, 0 indoors.
-  Place bridge_foot_south "the Bankside end of the bridge" is room within bankside at 0, 0 outdoors.
+  Place bond_loft "the bondhouse loft" is room within bond_above indoors.
+  Place clink_yard "the Clink yard" is room within clink indoors.
+  Place bridge_foot_south "the Bankside end of the bridge" is room within bankside outdoors.
 
-  Place limbo "nowhere" is room within north_country at 9, 9.
+  Place limbo "nowhere" is room within north_country.
 
   Initially Assert iceRoom(swan_foot). Initially Assert iceRoom(under_arches). Initially Assert iceRoom(freezeland).
   Initially Assert iceRoom(freezeland_low). Initially Assert iceRoom(hiring_ring). Initially Assert iceRoom(bear_stake).

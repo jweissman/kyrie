@@ -8,7 +8,7 @@ import { Withheld } from '../../src/ui/withheld';
 // from its words), and the company knowing it, the refused row says it; a refusal no one gave a reason for is said
 // as it was.
 const store = `
-  Place shop "the store" is room at 0, 0.
+  Place shop "the store" is room.
   Company party "You" of 1 at shop.
   Person keeper "Myriil" at shop { Role "a storekeeper". Ancestry human. Peaceable. Pronouns she. }
   Person smith "Hob" at shop { Role "a smith". Ancestry human. Peaceable. Pronouns he. }

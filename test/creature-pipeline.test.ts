@@ -53,7 +53,7 @@ describe('one creature pipeline', () => {
     expect(cast!.context.raceId).toBe('eel');
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'ee/site.kyr': `Module ee "Eels" { Place mere "the Mere" is settlement.
-        Place pool "the eel-pool" is room within mere at 0, 0 outdoors. Company party "You" of 1 at pool.
+        Place pool "the eel-pool" is room within mere outdoors. Company party "You" of 1 at pool.
         Person eels "the eels" at pool { Role "an eel". Species eel. Variant elder. Numbers 2. Level 2. } }`,
       'ee/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],
         exports: { party: 'party' } }),

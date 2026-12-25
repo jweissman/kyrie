@@ -12,9 +12,9 @@ import { Checks } from '../../../src/rules/checks';
 // the SRD's). Seen, it is in their room, and they fall on it. A company without stealth has no such act. The band
 // stays, and is there on the way back.
 const mound = `
-  Place stair "the stair" is room at 0, 0 underground.
-  Place yard "the forecourt" is room at 1, 0 underground.
-  Place gallery "the long passage" is room at 2, 0 underground.
+  Place stair "the stair" is room underground.
+  Place yard "the forecourt" is room underground.
+  Place gallery "the long passage" is room underground.
   Passage way_in "the way in" is doorway between stair and yard.
   Passage far_way "the far way" is doorway between yard and gallery.
   Person risen "the dead of the mound" at yard { Role "the barrow's dead". Species zombie. Numbers 3. Level 1. Temperament savage. }

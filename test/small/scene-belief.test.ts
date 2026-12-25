@@ -29,7 +29,7 @@ SCENE THE GREEN at green
     *One is the wolf; the rest are all Garrick Thorne.* (you hear the legend) -> back
 `;
 const world = `
-  Place green "the green" is room at 0, 0 outdoors. Company party "You" of 1 at green.
+  Place green "the green" is room outdoors. Company party "You" of 1 at green.
   Person kids "the children" at green { Role "children at play". Peaceable. Pronouns they. }
   Person garrick "Garrick Thorne" at green { Role "an old hero". Peaceable. Pronouns he. }
   Goal false.`;

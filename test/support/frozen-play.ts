@@ -15,7 +15,7 @@ function freeze<T>(value: T, seen = new Set<unknown>()): T {
   return value;
 }
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Item coil "a coil of rope" is rope at yard.
   Goal false.`;

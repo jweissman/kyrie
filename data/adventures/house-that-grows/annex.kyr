@@ -1,11 +1,11 @@
 Module hhg "The House That Grows" {
   Place annex "the room in the barley" is building within barley_field.
-  Place barley "the flattened barley" is room within barley_field at 1, 1.
-  Place haddo_well "Haddo's well" is room within barley_field at 2, 2.
-  Place bedroom "the glass bedroom" is room within annex at 1, 1 indoors.
-  Place cup_shelf "the cup shelf" is room within annex at 2, 1 indoors.
-  Place coats_low "the hall of coats" is room within annex at 1, 0 indoors.
-  Place root_cellar "the root cellar" is room within annex at 1, 2 underground.
+  Place barley "the flattened barley" is room within barley_field.
+  Place haddo_well "Haddo's well" is room within barley_field.
+  Place bedroom "the glass bedroom" is room within annex indoors.
+  Place cup_shelf "the cup shelf" is room within annex indoors.
+  Place coats_low "the hall of coats" is room within annex indoors.
+  Place root_cellar "the root cellar" is room within annex underground.
   Passage barley_path "the line of flattened barley" is path between east_lip and barley taking 10 minutes.
   Passage well_path "the field edge" is path between barley and haddo_well.
   Passage small_door "the small door" is door between barley and bedroom.
@@ -221,7 +221,7 @@ Module hhg "The House That Grows" {
     { Assert state(footman, standing). }
   // A lapse lets him close; a second puts you away. A hazard cannot put anyone to sleep for longer than a fight lasts,
   // and nothing else stops a company acting, so being put away is a place: the inside of a drawer.
-  Place drawer_dark "inside a drawer" is room within annex at 3, 1 indoors.
+  Place drawer_dark "inside a drawer" is room within annex indoors.
   Initially Assert unlit(drawer_dark).
   Relation putAway(group). Measure freedAt(group). Relation takenFrom(group, place).
   // Written before footman_closes on purpose: rules see what the rules above them did this turn, so in the other

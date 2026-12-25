@@ -20,10 +20,10 @@ import { Played } from '../support/played';
 type Told = 'light' | 'mark';
 const host = (told: Told, notice = true) => `
   Place town "Hythe" is settlement.
-  Place yard "the yard" is room within town at 0, 0 outdoors.
-  Place land "the downs" is wilderness at 0, 0.
-  Place tower "the lone tower" is site within land at 3, 0.
-  Place foot "the foot of the tower" is room within tower at 0, 0 outdoors.
+  Place yard "the yard" is room within town outdoors.
+  Place land "the downs" is wilderness.
+  Place tower "the lone tower" is site within land.
+  Place foot "the foot of the tower" is room within tower outdoors.
   Passage track "the long track" is path between yard and foot.
   Company party "You" of 1 at yard.
   Entity green_light: fact "A green light burns at night in the lone tower.".

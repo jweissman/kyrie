@@ -5,7 +5,7 @@ import { CombatPresenter } from '../../src/presentation/combat-presenter';
 import { LineMoments } from '../../src/presentation/line-moments';
 import { MathematicalTraces } from '../../src/world/mathematical-traces';
 
-const fragment = `Place yard "the yard" is room at 0, 0 outdoors.
+const fragment = `Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Entity hard_proof: difficulty "a difficult proof".
   Initially Set toBeat(hard_proof) to 40.
@@ -78,7 +78,7 @@ describe('mathematical proof', () => {
     expect(seeds.some(s => !MathematicalTraces.lines(s, 'yard', 'trace').length)).toBe(true);
     const lines = MathematicalTraces.lines(seed, 'yard', 'trace');
     expect(lines).toEqual(MathematicalTraces.lines(seed, 'yard', 'trace'));
-    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors.
+    const t = await Tiny.start(`Place yard "the yard" is room outdoors.
       Company party "You" of 1 at yard. ${lines.join('\n')}`,
     { horizon: ['fantasy', 'canon', 'probing'], party: people });
     expect(t.journey.holds('carries', 'party', 'trace_rubbing')).toBe(false);

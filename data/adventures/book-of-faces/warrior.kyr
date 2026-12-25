@@ -18,15 +18,15 @@ Module ombra "The Book of Faces" {
   // Three falls on the Stair in one climb is the Guild's count: whoever has taken them is carried down and sent to the bench.
   Measure wr_falls(group).
   // ── The landings ──────────────────────────────────────────────────────────────────────────────────────────────────
-  Place wr_l1 "the landing of the Open Hand" is room within duelling_stair at 0, 9 outdoors.
-  Place wr_l2 "the landing of the Door" is room within duelling_stair at 0, 8 outdoors.
-  Place wr_l3 "the landing of the Fool" is room within duelling_stair at 0, 7 outdoors.
-  Place wr_l4 "the landing of the Ledger" is room within duelling_stair at 0, 6 outdoors.
-  Place wr_l5 "the landing of the Yielding" is room within duelling_stair at 0, 5 outdoors.
-  Place wr_l6 "the landing of the Veil" is room within duelling_stair at 0, 4 outdoors.
-  Place wr_l7 "the landing of the Brother" is room within duelling_stair at 0, 3 outdoors.
-  Place wr_l8 "the landing of the Lamp" is room within duelling_stair at 0, 2 outdoors.
-  Place wr_l9 "the landing of the Captain" is room within duelling_stair at 0, 1 outdoors.
+  Place wr_l1 "the landing of the Open Hand" is room within duelling_stair outdoors.
+  Place wr_l2 "the landing of the Door" is room within duelling_stair outdoors.
+  Place wr_l3 "the landing of the Fool" is room within duelling_stair outdoors.
+  Place wr_l4 "the landing of the Ledger" is room within duelling_stair outdoors.
+  Place wr_l5 "the landing of the Yielding" is room within duelling_stair outdoors.
+  Place wr_l6 "the landing of the Veil" is room within duelling_stair outdoors.
+  Place wr_l7 "the landing of the Brother" is room within duelling_stair outdoors.
+  Place wr_l8 "the landing of the Lamp" is room within duelling_stair outdoors.
+  Place wr_l9 "the landing of the Captain" is room within duelling_stair outdoors.
   Passage wr_f1 "the first flight of the Stair" is steps between hill_foot and wr_l1 taking 3 minutes.
   Passage wr_f2 "the second flight" is steps between wr_l1 and wr_l2 taking 3 minutes.
   Passage wr_f3 "the third flight" is steps between wr_l2 and wr_l3 taking 3 minutes.

@@ -1,6 +1,6 @@
 Module scalar "A ruling, kept as a number of the quest's own" {
   Place court "the court" is settlement.
-  Place bench "the bench" is room within court at 0, 0.
+  Place bench "the bench" is room within court.
   Company party "You" of 1 at bench.
   // A measure of nothing at all: the quest's own number, hung on no office (QTC-A12).
   Measure ruling().

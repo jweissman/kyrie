@@ -13,7 +13,7 @@ describe('a Kyr string', () => {
     expect(StatementParser.unquote(String.raw`"tab\x41"`)).toBe('tabx41');
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'esc/site.kyr': String.raw`Module esc "Escapes" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Observe sign at yard when true "A sign on the door: \{closed\}. It\'s late.". }`,
       'esc/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],
         exports: { party: 'party' } }),

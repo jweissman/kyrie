@@ -1,6 +1,6 @@
 Module tallow "Tallow Deep" {
-  Place lc_maze_mouth "the hall of angles" is room within lc_battle_land at 2, 0.
-  Place lc_maze_heart "the room of reverse measures" is room within lc_battle_land at 2, 1.
+  Place lc_maze_mouth "the hall of angles" is room within lc_battle_land.
+  Place lc_maze_heart "the room of reverse measures" is room within lc_battle_land.
   Passage lc_maze_approach "the path into the hall of angles" is path between lc_gnoll_shelter and lc_maze_mouth taking 10 minutes.
   Passage lc_maze_inner "the keeper's narrow door" is doorway between lc_maze_mouth and lc_maze_heart
     opening when tolerates(lc_minotaur, party) or not able(lc_minotaur) or routed(lc_minotaur)

@@ -8,8 +8,8 @@ import { StepPage } from '../../src/session/step-page';
 // Into the chapel and out again: the first step's page tells the chapel (the company came there); built after the
 // second, from the yard again, it would not.
 const yard = `
-  Place yard "the churchyard" is room at 0, 0 outdoors.
-  Place chapel "the chapel" is room at 1, 0.
+  Place yard "the churchyard" is room outdoors.
+  Place chapel "the chapel" is room.
   Passage porch "the porch door" is door between yard and chapel.
   Company party "You" of 1 at yard.
   Observe c at chapel when true "Candles gutter before a painted saint.".

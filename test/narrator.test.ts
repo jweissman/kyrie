@@ -124,7 +124,7 @@ describe('the narrator', () => {
   }, 60000);
   it('reads a place\'s shelter and an observation\'s aspect and who notices it', () => {
     const m = ModuleParser.parse(`Module t "T" { Kind place. Kind capability. Entity lore: capability "Lore".
-      Place hall "the hall" is room at 0, 0 indoors. Observe marks at hall as feature noticed by lore when true "Letters.".
+      Place hall "the hall" is room indoors. Observe marks at hall as feature noticed by lore when true "Letters.".
       Goal false. }`);
     expect(m.entities.find(e => e.id === 'hall')?.space?.shelter).toBe('indoors');
     expect(m.observations?.[0]).toMatchObject({ aspect: 'feature', by: 'lore' });

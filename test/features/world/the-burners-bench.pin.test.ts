@@ -13,8 +13,8 @@ import type { Settlement } from '../../../src/world/region-writer';
 // the old sayings of it are asked by. The woods as data/generation/town/woods.kyrt writes them (RegionWoods), in a
 // fragment.
 const woods = [
-  'Place n "Newmeet" is settlement at 0, 0.',
-  'Place n_green "the market-place" is room within n at 1, 1 outdoors.',
+  'Place n "Newmeet" is settlement.',
+  'Place n_green "the market-place" is room within n outdoors.',
   'Place elsewhere "somewhere else" is room.',
   // The deep's own ground, whose rooms the herbs' errand is not on in (OR-11102).
   'Place n_ud_site "the old ground" is site within n.',

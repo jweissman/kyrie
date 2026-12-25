@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // November: "Ask Wat about Father" asked, answered, and still the kitchen's first act). Kin led for the company's own
 // errand are led for the next thing to ask them, or not for a question at all.
 const kitchen = `
-  Place kitchen "the kitchen" is room at 0, 0 indoors.
+  Place kitchen "the kitchen" is room indoors.
   Company party "You" of 1 at kitchen.
   Person brother "Wat" at kitchen { Role "your brother". Ancestry human. Peaceable. Pronouns he. }
   Initially Assert kin(party, brother).

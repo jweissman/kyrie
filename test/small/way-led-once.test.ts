@@ -12,13 +12,13 @@ import type { Promoted } from '../../src/presentation/glance-types';
 // between the stair and the fallen stones four times over, an ear to the humming stone on each visit.
 // Two sites side by side, each walked through: the way out of each is into the other.
 const sites = `
-  Place hill "the hill" is wilderness at 0, 0.
-  Place barrow "the barrow" is site within hill at 1, 0.
-  Place mouth "the forecourt" is room within barrow at 0, 0 indoors.
-  Place back "the back-stone" is room within barrow at 1, 0 indoors.
-  Place halls "the halls below" is site within hill at 2, 0.
-  Place foot "the foot of the stair" is room within halls at 0, 0 indoors.
-  Place bones "the hall of bones" is room within halls at 1, 0 indoors.
+  Place hill "the hill" is wilderness.
+  Place barrow "the barrow" is site within hill.
+  Place mouth "the forecourt" is room within barrow indoors.
+  Place back "the back-stone" is room within barrow indoors.
+  Place halls "the halls below" is site within hill.
+  Place foot "the foot of the stair" is room within halls indoors.
+  Place bones "the hall of bones" is room within halls indoors.
   Passage way_in "the way in" is doorway between hill and mouth.
   Passage through "the passage" is doorway between mouth and back.
   Passage stair "the stair down" is stair between back and foot.
@@ -29,8 +29,8 @@ const sites = `
   Goal false.`;
 // A marvel that hums whenever an ear is laid to it, and the room beside it.
 const stone = `
-  Place stones "the fallen stones" is room at 0, 0 outdoors.
-  Place ride "the old ride" is room at 1, 0 outdoors.
+  Place stones "the fallen stones" is room outdoors.
+  Place ride "the old ride" is room outdoors.
   Passage slope "the slope" is path between stones and ride.
   Thing doorstone "the humming stone" at stones { Marvel. Tries listening. State still "A stone lies on its back.". }
   Company party "You" of 1 at stones.

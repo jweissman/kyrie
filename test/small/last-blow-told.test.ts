@@ -8,7 +8,7 @@ import type { CombatEvent } from '../../src/model';
 // The ending tells the last blow as the fight told it (OR-691, cold play 1, T113: the fight's last blow "for 6", the
 // ending's "for 2"): a blow that lays its mark low is told whole, not by what the mark had left to lose (BlowWeight).
 const den = `
-  Place den "the den" is room at 0, 0 outdoors.
+  Place den "the den" is room outdoors.
   Company party "You" of 1 at den.
   Person bear "the barrow-king" at den { Role "the last king of the barrow". Species revenant. Level 5. Temperament territorial. Lair den. }
   Goal false.`;

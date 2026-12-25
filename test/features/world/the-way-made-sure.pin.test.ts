@@ -21,17 +21,17 @@ const gear = DeepMechanisms.lines({ site: 'n_ud', levels: [], links: [{ id: 'n_b
   kind: 'stair', name: 'the stair behind the portal stone', minutes: 3, mechanism: 'winch', between: true }] },
 { fate: '', oldup: '' }, { winch }).map(l => l.replace(/\bseized\b/g, 'jammed'));
 const world = [
-  'Place n "Newmeet" is settlement at 0, 0.',
-  'Place n_green "the market-place" is room within n at 1, 1 outdoors.',
+  'Place n "Newmeet" is settlement.',
+  'Place n_green "the market-place" is room within n outdoors.',
   'Place elsewhere "somewhere else" is room.',
   // The deep's own ground, whose rooms the herbs' errand is not on in (OR-11102).
   'Place n_ud_site "the old ground" is site within n.',
   'Person n_innkeeper "Sable" at n_green { Role "herb-wife". Ancestry human. Peaceable. }',
   'Person n_priest "Ida" at n_green { Role "shrine-keeper". Ancestry human. Peaceable. }',
   ...RegionWoods.lines({ id: 'n', name: 'Newmeet' } as Settlement, { w: 'n_ud', site: 'the barrow', old: 'the Barrow-Kin' }),
-  'Place n_mouth "the forecourt" is room within n at 1, 8 underground.',
-  'Place n_back "the back-stone" is room within n at 1, 9 underground.',
-  'Place n_foot "the foot of the stair" is room within n at 1, 10 underground.',
+  'Place n_mouth "the forecourt" is room within n underground.',
+  'Place n_back "the back-stone" is room within n underground.',
+  'Place n_foot "the foot of the stair" is room within n underground.',
   'Passage n_in "the way in" is tunnel between n_ud and n_mouth taking 2 minutes.',
   'Passage n_long "the long passage" is tunnel between n_mouth and n_back taking 6 minutes.',
   ...gear, 'Company party "You" of 1 at n_green.', 'Goal false.',

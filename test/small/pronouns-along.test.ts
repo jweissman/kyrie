@@ -6,7 +6,7 @@ import { Tiny } from '../support/tiny';
 // careful-reader-v3-8, #44, #45, #90: "she, her" chosen, and "they are sly; their manner" once Aled had joined), and
 // one who joins in the words they had before.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person aled "Aled Hale" at yard { Role "a miller". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
   Action free(actor: group, site: place) "Cut Aled loose" {

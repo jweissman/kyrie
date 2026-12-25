@@ -10,7 +10,7 @@ import { Played } from './support/played';
 describe('a question asked again', () => {
   it('is answered as it was, and does nothing it did again', async () => {
     const t = await Tiny.start(`Module aa "Asked again" { Place dale "Dale" is wilderness.
-        Place green "the green" is room within dale at 0, 0. Company party "You" of 1 at green.
+        Place green "the green" is room within dale. Company party "You" of 1 at green.
         Person folk "the people of Merrow" at green { Role "villagers". Ancestry human. Numbers 4. Peaceable. }
         Entity barrow_heard: fact "the barrow".
         Topic folk_long_man with folk "Ask the people at the well about the Long Man" when true once {

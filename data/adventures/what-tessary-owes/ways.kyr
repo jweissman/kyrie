@@ -17,7 +17,7 @@ Module tessary "What Tessary Owes" {
   // behind the standing dormitory: the old city's clerks went down to the Balance by it before the black wall was
   // sealed. The Forsworn stand over it. There are three ways past them: through them; round them, quietly; or by
   // giving them what they hold out their hands for, which is the weight of a promise that was kept.
-  Place scruples_cistern "the Scruples' cistern" is room within sr_halls at 3, 1 underground.
+  Place scruples_cistern "the Scruples' cistern" is room within sr_halls underground.
   Passage plunge_drain "the drain under the plunge-pool" is crawl between plunge and scruples_cistern taking 20 minutes.
   Passage cistern_way "the cistern steps" is steps between scruples_cistern and dormitory.
   Relation forswornAppeased(place).

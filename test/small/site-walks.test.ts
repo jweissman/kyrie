@@ -6,13 +6,13 @@ import { Tiny } from '../support/tiny';
 // at a time, half the ground it walked twice: a site had no walks of its own, as a town has, and the gold on into what
 // is left of it named only the next room.
 const works = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place works "the old workings" is site at 1, 0.
-  Place stair "the stair foot" is room within works at 1, 0 underground.
-  Place hall "the hall" is room within works at 2, 0 underground.
-  Place store "the store" is room within works at 3, 0 underground.
-  Place cell "the cell" is room within works at 4, 0 underground.
-  Place nook "the nook" is room within works at 2, 1 underground.
+  Place yard "the yard" is room outdoors.
+  Place works "the old workings" is site.
+  Place stair "the stair foot" is room within works underground.
+  Place hall "the hall" is room within works underground.
+  Place store "the store" is room within works underground.
+  Place cell "the cell" is room within works underground.
+  Place nook "the nook" is room within works underground.
   Passage steps "the steps" is stair between yard and stair.
   Passage gallery "the gallery" is path between stair and hall.
   Passage arch "the arch" is path between hall and store.
@@ -49,8 +49,8 @@ describe('the walks inside a site', () => {
   // A journey to a place is over as soon as the company stands anywhere within it: a walk out to the hill that holds
   // the workings had been led, taken, and gone nowhere (test/small/way-led-once).
   it('have no walk out to a hill that holds the site, which no journey could make', async () => {
-    const hill = works.replace('Place yard "the yard" is room at 0, 0 outdoors.', 'Place yard "the hill" is wilderness at 0, 0.')
-      .replace('is site at 1, 0', 'is site within yard at 1, 0');
+    const hill = works.replace('Place yard "the yard" is room outdoors.', 'Place yard "the hill" is wilderness.')
+      .replace('is site', 'is site within yard');
     const t = await Tiny.start(hill, { horizon: ['inhabitants', 'probing', 'belongings'] });
     for (const s of down) { await t.perform(`go(t__${s})`); }
     expect((t.screen.around ?? []).map(d => d.name)).toEqual(['the hall']);

@@ -10,10 +10,10 @@ export class Waterside {
   static readonly echo: Chalked = { question: 'I speak without a mouth and hear without ears. I have no body, but I '
     + 'come alive with wind.', answer: 'echo', words: ['hurricane', 'echo', 'reflection'] };
   static kyr(options: { away?: boolean; riddle?: Chalked } = {}): string {
-    return ['Place wd_green "the green" is room at 0, 0 outdoors.',
-      'Place wd_waterside "the waterside" is room at 1, 0 outdoors.',
-      'Place wd_houses "the houses" is room at 0, 2 outdoors.',
-      'Place wd_taproom "the taproom" is room at 2, 0 indoors.',
+    return ['Place wd_green "the green" is room outdoors.',
+      'Place wd_waterside "the waterside" is room outdoors.',
+      'Place wd_houses "the houses" is room outdoors.',
+      'Place wd_taproom "the taproom" is room indoors.',
       'Passage wd_path "the path down to the water" is path between wd_green and wd_waterside.',
       'Passage wd_lane "the lane" is path between wd_green and wd_houses.',
       'Passage wd_door "the taproom door" is door between wd_green and wd_taproom.',

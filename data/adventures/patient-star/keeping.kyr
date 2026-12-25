@@ -5,24 +5,24 @@ Module season "The Patient Star" {
   // at its ordinary rate, and Imbar's clocks run while they are away.
   Place keeping "the Keeping" is plane.
   Place kept_imbar "the Keeping of Imbar" is region within keeping.
-  Place shore "the shore of the present" is wilderness within kept_imbar at 0, 0.
-  Place kept_plateau "the plateau's past" is wilderness within kept_imbar at 1, 0.
-  Place hollows "the Quarried Reaches" is wilderness within kept_imbar at 1, 1.
-  Place deep_time "deep time" is wilderness within kept_imbar at 2, 0.
-  Place far_east "far east of Imbar's known lands" is wilderness within kept_imbar at 2, 1.
-  Place wall_site "the Outer Wall" is site within kept_imbar at 3, 0.
-  Place tideline "the Tideline" is room within shore at 0, 0 outdoors.
-  Place collar_years "the Collar's years" is room within kept_plateau at 0, 0 outdoors.
-  Place year_zero "the night of the Unlidding" is room within kept_plateau at 1, 0 outdoors.
-  Place covering_years "the Covering" is room within kept_plateau at 2, 0 outdoors.
-  Place stair_murder "the top of the Stair, 1,575 BP" is room within kept_plateau at 2, 1 outdoors.
-  Place new_moons "the new moons" is room within kept_plateau at 3, 0 outdoors.
-  Place kept_fall "the fall" is room within kept_plateau at 4, 0 outdoors.
-  Place quarry_edge "a quarried hollow" is room within hollows at 0, 0 outdoors.
-  Place descent_k "the Descent" is room within deep_time at 0, 0 outdoors.
-  Place separation "the Separation" is room within deep_time at 1, 0 outdoors.
-  Place absence "an absence" is room within far_east at 0, 0.
-  Place outer_wall "the Outer Wall" is room within wall_site at 0, 0 outdoors.
+  Place shore "the shore of the present" is wilderness within kept_imbar.
+  Place kept_plateau "the plateau's past" is wilderness within kept_imbar.
+  Place hollows "the Quarried Reaches" is wilderness within kept_imbar.
+  Place deep_time "deep time" is wilderness within kept_imbar.
+  Place far_east "far east of Imbar's known lands" is wilderness within kept_imbar.
+  Place wall_site "the Outer Wall" is site within kept_imbar.
+  Place tideline "the Tideline" is room within shore outdoors.
+  Place collar_years "the Collar's years" is room within kept_plateau outdoors.
+  Place year_zero "the night of the Unlidding" is room within kept_plateau outdoors.
+  Place covering_years "the Covering" is room within kept_plateau outdoors.
+  Place stair_murder "the top of the Stair, 1,575 BP" is room within kept_plateau outdoors.
+  Place new_moons "the new moons" is room within kept_plateau outdoors.
+  Place kept_fall "the fall" is room within kept_plateau outdoors.
+  Place quarry_edge "a quarried hollow" is room within hollows outdoors.
+  Place descent_k "the Descent" is room within deep_time outdoors.
+  Place separation "the Separation" is room within deep_time outdoors.
+  Place absence "an absence" is room within far_east.
+  Place outer_wall "the Outer Wall" is room within wall_site outdoors.
   // In: a living hand on Ithmar, with whoever touches that person. Out: walk back to the shore and step through.
   // Without Ithmar, only where you came in; with it, anywhere.
   Relation cameInAt(group, place).

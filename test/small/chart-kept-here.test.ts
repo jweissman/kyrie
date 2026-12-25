@@ -14,11 +14,11 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // barred to the company in the dark of the hall beyond, so that what bars a way is told by whether the company is in
 // the dark where it stands.
 const hold = `
-  Place moor "the moor" is room at 0, 0 outdoors.
-  Place hold "the hold" is site at 1, 0.
-  Place door "the door of the hold" is room within hold at 0, 0 outdoors.
-  Place hall "the hall" is room within hold at 1, 0 indoors.
-  Place crack "a spy-crack" is room within hold at 2, 0 indoors.
+  Place moor "the moor" is room outdoors.
+  Place hold "the hold" is site.
+  Place door "the door of the hold" is room within hold outdoors.
+  Place hall "the hall" is room within hold indoors.
+  Place crack "a spy-crack" is room within hold indoors.
   Passage track "the moor track" is path between moor and door.
   Passage way_in "the way in" is door between door and hall.
   Passage cleft "a cleft in the wall" is path between hall and crack.

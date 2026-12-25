@@ -7,7 +7,7 @@ import { Played } from '../support/played';
 // Healing of healing herbs and healing herbs", one twist of herbs carried, which stands for the willow bark as for
 // the meadowsweet). data/rules/making.kyr: distinct(mk_first, mk_second).
 const made = async (kinds: string[]) => {
-  const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+  const t = await Tiny.start(`Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
     ${kinds.map((k, n) => `Item i${n} is ${k} at yard.`).join(' ')} Goal false.`,
   { horizon: ['making', 'canon'], party: [{ name: 'Hild', raceId: 'dwarf', classId: 'cleric' }] });
   for (let n = 0; n < kinds.length; n++) {

@@ -12,7 +12,7 @@ import type { Asking } from '../../src/cli/terminal-input';
 // "no match" wants a lower bound of nine in ten on winning (FightOdds), which a second-level warrior bitten and
 // bleeding now and then by a rat does not reach.
 const cellar = (foe: string, level = foe === 'rat' ? 10 : 2) => Tiny.start(`
-  Place cellar "the cellar" is room at 0, 0.
+  Place cellar "the cellar" is room.
   Person foe "${foe === 'rat' ? 'a rat' : 'an owlbear'}" at cellar { Role "what is in the cellar". Species ${foe}. }
   Company party "You" of 1 at cellar.`, { horizon: ['inhabitants', 'canon'],
   party: [{ name: 'Wat', raceId: 'human', classId: 'warrior', level }] });

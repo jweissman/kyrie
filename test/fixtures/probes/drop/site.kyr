@@ -1,9 +1,9 @@
 Module drop "Two holes in a floor" {
   Place crypt "the crypt" is site.
-  Place floor "the crypt floor" is room within crypt at 0, 0.
-  Place hall "the hall below" is room within crypt at 0, 1.
-  Place shaft "the bottom of the shaft" is room within crypt at 1, 1.
-  Place well "the bottom of the well" is room within crypt at 2, 1.
+  Place floor "the crypt floor" is room within crypt.
+  Place hall "the hall below" is room within crypt.
+  Place shaft "the bottom of the shaft" is room within crypt.
+  Place well "the bottom of the well" is room within crypt.
   Passage stair "the stair" is stair between floor and hall.
   Company party "You" of 1 at floor.
   // Down into the hall by the hole: the stair comes back up.

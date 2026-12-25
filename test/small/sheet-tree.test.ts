@@ -22,7 +22,7 @@ const sections: Section[] = [
 // Ilse's rolls are given (OR-10654): by the SRD's modifier a mage of the rolls drawn here had three hit
 // points, and one rat's bite ended the fight before its first frame.
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0 indoors.
+  Place cellar "the cellar" is room indoors.
   Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 4. Level 1. Lair cellar. }
   Company party "You" of 1 at cellar.`;
 

@@ -13,12 +13,12 @@ import { Tiny } from '../support/tiny';
 const root = join(import.meta.dir, '../..');
 const template = KyrTemplates.parse(readFileSync(join(root, 'data/generation/town/uneasy.kyrt'), 'utf8'));
 const town = `
-Place town "Ashby" is settlement at 0, 0.
-Place town_green "the green" is room within town at 1, 1 outdoors.
-Place town_taproom "Hob's house" is room within town at 1, 0 indoors.
+Place town "Ashby" is settlement.
+Place town_green "the green" is room within town outdoors.
+Place town_taproom "Hob's house" is room within town indoors.
 Passage town_inn_door "Hob's door" is door between town_green and town_taproom.
-Place town_wood "the old woods above Ashby" is site within town at 0, 4.
-Place town_wood_edge "the edge of the old woods" is room within town_wood at 1, 2 outdoors.
+Place town_wood "the old woods above Ashby" is site within town.
+Place town_wood_edge "the edge of the old woods" is room within town_wood outdoors.
 Passage town_wood_path "the path out of the town" is path between town_green and town_wood_edge taking 15 minutes.
 Person town_innkeeper "Hob" at town_taproom { Role "the keeper of the house". Peaceable. Pronouns he. }
 Company party "You" of 1 at town_green.

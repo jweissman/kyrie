@@ -1,6 +1,6 @@
 Module greylady "Someone seen only by some" {
   Place chapel "the old chapel" is settlement.
-  Place nave "the nave" is room within chapel at 0, 0.
+  Place nave "the nave" is room within chapel.
   Company party "You" of 1 at nave.
   Entity sight: fact "Lit at the altar, the grey candle shows what is in the room that should not be.".
   // The grey lady is seen only by whoever has lit the grey candle; to anyone else the nave is empty.

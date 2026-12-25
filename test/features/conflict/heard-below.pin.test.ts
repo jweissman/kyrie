@@ -11,9 +11,9 @@ import { Marks } from '../../../src/presentation/marks';
 // On a fragment: a band that falls on whoever comes in, heard from here, beyond a way it does not know; the way down
 // to it carries the fight as the company reckons it, is said to be met as one goes in, and is not led.
 const world = `
-  Place top "the back-stone" is room at 0, 0 underground 1 down.
-  Place foot "the foot of the stair" is room at 1, 0 underground 2 down.
-  Place court "the cross-chamber" is room at 0, 1 underground 1 down.
+  Place top "the back-stone" is room underground 1 down.
+  Place foot "the foot of the stair" is room underground 2 down.
+  Place court "the cross-chamber" is room underground 1 down.
   Entity gap_known: fact "Where the gap over the portal stone is".
   Passage gap "the gap over the portal stone" is passage between top and foot hidden until gap_known.
   Passage arm "the far arm" is passage between court and top.
@@ -47,8 +47,8 @@ describe('Conflict › A band heard below, reckoned on the way down', () => {
   it('draws no one out down a drop the company stands under and could not go up by (OR-10951)', async () => {
     const drawn = async (oneWay: string) => {
       const t = await Tiny.start(`
-        Place shelf "the shelf" is room at 0, 0 underground 1 down.
-        Place den "the den" is room at 1, 0 underground 1 down.
+        Place shelf "the shelf" is room underground 1 down.
+        Place den "the den" is room underground 1 down.
         Passage chute "the worn chute" is crawl between den and shelf${oneWay} taking 1 minutes.
         Person dead "the restless dead" at den { Role "the laid dead". Species spirit. Numbers 2. Level 2. Temperament savage. }
         Initially Assert drawable(dead).

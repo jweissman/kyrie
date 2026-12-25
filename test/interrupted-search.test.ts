@@ -9,7 +9,7 @@ import { Played } from './support/played';
 // middle of it and it failed. In a dark cellar of its own (OR-9510: it had drawn a1 and stood in its barrow passage),
 // the torch lit, and burned down until it will give out before the search is done.
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0 underground.
+  Place cellar "the cellar" is room underground.
   Company party "You" of 1 at cellar.
   Initially Assert unlit(cellar).`;
 class Search {

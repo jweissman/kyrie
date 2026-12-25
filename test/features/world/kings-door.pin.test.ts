@@ -15,10 +15,10 @@ const layout: DeepLayout = { site: 'pit', links: [{ id: 'kd', a: 'door', b: 'gua
   { id: 'pit_grave', index: 1, name: 'the grave', flooded: false, rooms: [guard] }] };
 const content = [{ room: guard, guide: 'mob', dwellers: { id: 'men', level: 2, group: { species: 'zombie', count: 2,
   label: "the king's men", role: 'guards', temperament: 'wary' } } }] as DeepContent[];
-const kyr = [`  Place door "the king's door" is room at 0, 0.`, `  Place guards "the guard room" is room at 0, 1.`,
-  `  Place stair "the stair" is room at 1, 0.`, `  Relation deepLevelOf(place, place).`,
+const kyr = [`  Place door "the king's door" is room.`, `  Place guards "the guard room" is room.`,
+  `  Place stair "the stair" is room.`, `  Relation deepLevelOf(place, place).`,
   `  Initially Assert deepLevelOf(door, pit_halls). Initially Assert deepLevelOf(guards, pit_grave).`,
-  `  Place pit_halls "the halls" is room at 5, 5. Place pit_grave "the grave" is room at 6, 6.`,
+  `  Place pit_halls "the halls" is room. Place pit_grave "the grave" is room.`,
   `  Passage stair_door "the stair" is stair between stair and door taking 1 minute.`,
   `  Passage kd "the king's door" is door between door and guards taking 1 minute.`,
   `  Thing kd_wall "the seal-stone" on kd {`, `    State standing blocking "A seal-stone closes the door.".`,

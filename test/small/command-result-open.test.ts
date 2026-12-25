@@ -9,7 +9,7 @@ import { Played } from '../support/played';
 // was told of it. Closed, the result is gone, and nothing heard after writes into a record already kept (it had
 // written into the record's last entry, whichever command's it was).
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Action drive(actor: group) "Drive the beasts on" { Requires at(actor, yard). Time 1.
     On success { Set quantity(actor, gold) to 1. } Result "The beasts go in at a run.". }

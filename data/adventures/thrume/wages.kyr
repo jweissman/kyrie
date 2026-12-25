@@ -3,7 +3,7 @@ Module thrume "Thrume" {
   // The Hollow Smiths were paid by the young gods to kill the titans. They were to be paid daily, in starmetal, and the
   // last day's wage on the day the hill was down. The hill is not down; it is asleep. The last day's wage has stood on
   // the counter ever since. Nobody has been owed it, and nobody has been paid, and two of them have not gone home.
-  Place wage_hall "the Paymasters' hall" is room within delving at 0, 1.
+  Place wage_hall "the Paymasters' hall" is room within delving.
   Initially Assert unlit(wage_hall).
   Passage tally_door "the tally door" is door between cold_forge and wage_hall.
   Discovery gods_wage "The Hollow Smiths' contract with the Young Court of the Sky: a hundred and eight hands, paid daily in starmetal, seven bars a day, and the last day's wage on the day the hill was down. The hill was never brought down; the last wage stands in the trays at the pay-window, kept and not owed, and has stood there a thousand years." {

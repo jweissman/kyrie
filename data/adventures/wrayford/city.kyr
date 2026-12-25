@@ -6,11 +6,11 @@ Module wrayford "The Third Night" {
   // across nineteen arches, the Liberty of Overbridge, which has been Saint Wade's since before there was a bridge.
   Place wray "the vale of the Wray" is region within imbar.
   Initially Assert terrain(wray, hills).
-  Place fells_edge "the fells' foot" is wilderness within wray at 1, 0.
-  Place wrayford "Wrayford" is settlement within wray at 1, 1.
-  Place bridge "Wrayford Bridge" is site within wray at 1, 2. Initially Assert landform(bridge, land_ford).
-  Place overbridge "Overbridge" is settlement within wray at 1, 3.
-  Place south_country "the Wrayford road" is wilderness within wray at 1, 4.
+  Place fells_edge "the fells' foot" is wilderness within wray.
+  Place wrayford "Wrayford" is settlement within wray.
+  Place bridge "Wrayford Bridge" is site within wray. Initially Assert landform(bridge, land_ford).
+  Place overbridge "Overbridge" is settlement within wray.
+  Place south_country "the Wrayford road" is wilderness within wray.
 
   // ── Buildings ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Place pardoe_house "the Pardoe house" is building within wrayford.
@@ -32,52 +32,52 @@ Module wrayford "The Third Night" {
   Place ferry_inn "the Ferry Inn" is building within overbridge.
 
   // ── Rooms ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Place drove_road "the drove road, above Wrayford" is room within fells_edge at 1, 0 outdoors.
-  Place carters_yards "the carters' yards" is room within wrayford at 0, 0 outdoors.
-  Place northgate "Northgate" is room within wrayford at 1, 0 outdoors.
-  Place wain_row "Wain Row" is room within wrayford at 0, 1 outdoors.
-  Place pardoe_kitchen "the Pardoe kitchen" is room within pardoe_house at 0, 2 indoors.
-  Place pardoe_yard "the Pardoe yard" is room within pardoe_house at 0, 3 outdoors.
-  Place wheels_taproom "the Nine Wheels' taproom" is room within nine_wheels at 2, 0 indoors.
-  Place fenner_copper "Win Fenner's wash-house" is room within wash_house at 2, 1 indoors.
-  Place market_cross "the Market Cross" is room within wrayford at 1, 1 outdoors.
-  Place guild_hall "the Guildhall's long hall" is room within guildhall at 1, 2 indoors.
+  Place drove_road "the drove road, above Wrayford" is room within fells_edge outdoors.
+  Place carters_yards "the carters' yards" is room within wrayford outdoors.
+  Place northgate "Northgate" is room within wrayford outdoors.
+  Place wain_row "Wain Row" is room within wrayford outdoors.
+  Place pardoe_kitchen "the Pardoe kitchen" is room within pardoe_house indoors.
+  Place pardoe_yard "the Pardoe yard" is room within pardoe_house outdoors.
+  Place wheels_taproom "the Nine Wheels' taproom" is room within nine_wheels indoors.
+  Place fenner_copper "Win Fenner's wash-house" is room within wash_house indoors.
+  Place market_cross "the Market Cross" is room within wrayford outdoors.
+  Place guild_hall "the Guildhall's long hall" is room within guildhall indoors.
   Place guild_below "below the Guildhall" is level within guildhall.
-  Place guild_cellar "the Guildhall cellar" is room within guild_below at 1, 3 underground.
-  Place reeve_yard "the Guildhall yard" is room within wrayford at 2, 2 outdoors.
-  Place counting_room "the counting-house" is room within counting_house at 3, 1 indoors.
-  Place pinch_room "the collector's room" is room within counting_house at 3, 2 indoors.
-  Place shambles "the Shambles" is room within wrayford at 0, 4 outdoors.
-  Place cutlers_lane "Cutler's Lane" is room within wrayford at 2, 4 outdoors.
-  Place quoin_shop "Quoin's print shop" is room within quoin_house at 3, 4 indoors.
-  Place pawnshop "the pawnshop" is room within pawn_house at 2, 5 indoors.
-  Place tull_shop "Tull's cutlery" is room within tull_house at 3, 5 indoors.
-  Place mercer_hill "Mercer Hill" is room within wrayford at 3, 0 outdoors.
-  Place hulme_study "the reeve's study" is room within hulme_house at 4, 0 indoors.
-  Place gidley_parlour "Alderman Gidley's parlour" is room within gidley_house at 4, 1 indoors.
-  Place ice_house "the ice-house" is room within ice_store at 5, 0 underground.
-  Place wharf "the Wharf" is room within wrayford at 0, 5 outdoors.
-  Place ferry_stage "the ferry-stage" is room within wrayford at 0, 6 outdoors.
-  Place under_arches "the bank under the first arches" is room within wrayford at 1, 6 outdoors.
-  Place gate_road "the Bridge End, under the gatehouse" is room within bridge at 0, 0 outdoors.
-  Place toll_ruin "the burned toll-house" is room within bridge at 0, 1 outdoors.
+  Place guild_cellar "the Guildhall cellar" is room within guild_below underground.
+  Place reeve_yard "the Guildhall yard" is room within wrayford outdoors.
+  Place counting_room "the counting-house" is room within counting_house indoors.
+  Place pinch_room "the collector's room" is room within counting_house indoors.
+  Place shambles "the Shambles" is room within wrayford outdoors.
+  Place cutlers_lane "Cutler's Lane" is room within wrayford outdoors.
+  Place quoin_shop "Quoin's print shop" is room within quoin_house indoors.
+  Place pawnshop "the pawnshop" is room within pawn_house indoors.
+  Place tull_shop "Tull's cutlery" is room within tull_house indoors.
+  Place mercer_hill "Mercer Hill" is room within wrayford outdoors.
+  Place hulme_study "the reeve's study" is room within hulme_house indoors.
+  Place gidley_parlour "Alderman Gidley's parlour" is room within gidley_house indoors.
+  Place ice_house "the ice-house" is room within ice_store underground.
+  Place wharf "the Wharf" is room within wrayford outdoors.
+  Place ferry_stage "the ferry-stage" is room within wrayford outdoors.
+  Place under_arches "the bank under the first arches" is room within wrayford outdoors.
+  Place gate_road "the Bridge End, under the gatehouse" is room within bridge outdoors.
+  Place toll_ruin "the burned toll-house" is room within bridge outdoors.
   Place gate_top "the top of the gatehouse" is level within gatehouse.
-  Place gate_leads "the gatehouse leads" is room within gate_top at 1, 0 outdoors.
-  Place bridge_street "Bridge Street, on the arches" is room within bridge at 2, 0 outdoors.
-  Place hobday_room "Jennet Hobday's front room" is room within hobday_house at 2, 1 indoors.
-  Place chapel "the bridge chapel" is room within bridge_chapel at 3, 0 indoors.
+  Place gate_leads "the gatehouse leads" is room within gate_top outdoors.
+  Place bridge_street "Bridge Street, on the arches" is room within bridge outdoors.
+  Place hobday_room "Jennet Hobday's front room" is room within hobday_house indoors.
+  Place chapel "the bridge chapel" is room within bridge_chapel indoors.
   Place chapel_below "the starling steps" is level within bridge_chapel.
-  Place starling "the starling ledge under the middle arch" is room within chapel_below at 3, 1 outdoors.
-  Place overbridge_street "Overbridge Street" is room within overbridge at 1, 0 outdoors.
-  Place south_stair "the south ferry-stair" is room within overbridge at 0, 0 outdoors.
-  Place nave "Saint Wade's" is room within saint_wades at 2, 0 indoors.
-  Place wades_acre "Wade's Acre" is room within overbridge at 3, 0 outdoors.
-  Place abbess_court "the Abbess's court-room" is room within abbess_house at 1, 1 indoors.
-  Place ferry_taproom "the Ferry Inn" is room within ferry_inn at 2, 1 indoors.
-  Place tanyards "the tan-yards" is room within overbridge at 0, 1 outdoors.
-  Place bear_garden "the bear-garden" is room within overbridge at 0, 2 outdoors.
-  Place south_road "the south road, out of Overbridge" is room within south_country at 1, 0 outdoors.
-  Place wades_step "Wade's Step, in the middle of the old ford" is room within bridge at 1, 3 outdoors.
+  Place starling "the starling ledge under the middle arch" is room within chapel_below outdoors.
+  Place overbridge_street "Overbridge Street" is room within overbridge outdoors.
+  Place south_stair "the south ferry-stair" is room within overbridge outdoors.
+  Place nave "Saint Wade's" is room within saint_wades indoors.
+  Place wades_acre "Wade's Acre" is room within overbridge outdoors.
+  Place abbess_court "the Abbess's court-room" is room within abbess_house indoors.
+  Place ferry_taproom "the Ferry Inn" is room within ferry_inn indoors.
+  Place tanyards "the tan-yards" is room within overbridge outdoors.
+  Place bear_garden "the bear-garden" is room within overbridge outdoors.
+  Place south_road "the south road, out of Overbridge" is room within south_country outdoors.
+  Place wades_step "Wade's Step, in the middle of the old ford" is room within bridge outdoors.
 
   // ── Ways ──────────────────────────────────────────────────────────────────────────────────────────────────────────
   Passage drove_way "the drove road" is road between drove_road and northgate taking 30 minutes.

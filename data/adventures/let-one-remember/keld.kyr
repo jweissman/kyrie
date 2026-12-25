@@ -1,12 +1,12 @@
 Module corrow "Let One Remember" {
   Place saska_b "Mother Saska's hearth" is building within keld.
   Place bede_b "Bede Orrisk's forge" is building within keld.
-  Place keld_green "the sinkhole green" is room within keld at 1, 1.
-  Place keld_road "the Keld end of the drove road" is room within keld at 2, 1.
-  Place west_field "the west field" is room within keld at 0, 1.
-  Place keld_chapel "the Hold chapel at Keld" is room within keld at 1, 0.
-  Place saska_hearth "Mother Saska's hearth" is room within saska_b at 1, 2.
-  Place bede_forge "Bede Orrisk's forge" is room within bede_b at 2, 2.
+  Place keld_green "the sinkhole green" is room within keld.
+  Place keld_road "the Keld end of the drove road" is room within keld.
+  Place west_field "the west field" is room within keld.
+  Place keld_chapel "the Hold chapel at Keld" is room within keld.
+  Place saska_hearth "Mother Saska's hearth" is room within saska_b.
+  Place bede_forge "Bede Orrisk's forge" is room within bede_b.
   Passage keld_drove "the drove road over the sinkhole country" is road between drove_gate and keld_road taking 6 hours.
   Passage keld_in "the way down into the green" is steps between keld_road and keld_green.
   Passage field_gate "the west field gate" is gate between keld_green and west_field.

@@ -8,10 +8,10 @@ import { Tiny } from '../support/tiny';
 // the offer counts (wares are never a talk's reason: Affordances.opened), falls to the rest.
 // Held failing until it is fixed: it passes the day the seller stands among the four, and then is made plain `it`.
 const shop = `
-  Place shop "the herb-shop" is room at 1, 1.
-  Place inn "the taproom" is room at 2, 1.
-  Place shrine "the shrine" is room at 1, 2.
-  Place landing "the landing" is room at 0, 1.
+  Place shop "the herb-shop" is room.
+  Place inn "the taproom" is room.
+  Place shrine "the shrine" is room.
+  Place landing "the landing" is room.
   Passage d1 "the door" is door between shop and inn.
   Passage d2 "the lane" is door between shop and shrine.
   Passage d3 "the way out" is door between shop and landing.
@@ -29,8 +29,8 @@ describe('a trader in their own shop', () => {
   // ware the company is short of and can pay for (rations, with none left), their row saying it; not, with nothing it
   // is short of now.
   const back = (wares: string) => `
-    Place shop "the herb-shop" is room at 1, 1.
-    Place lane "the lane" is room at 0, 1.
+    Place shop "the herb-shop" is room.
+    Place lane "the lane" is room.
     Passage d1 "the door" is door between shop and lane.
     Person aldred "Aldred" at shop { Role "a herbalist". Ancestry human. Peaceable. Pronouns he. ${wares} }
     Company party "You" of 1 at shop.

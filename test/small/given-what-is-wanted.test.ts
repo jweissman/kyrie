@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // (Wants …) is offered it by whoever carries one, and given, keeps it, which the world then reads (the Gaffer's
 // tribute, data/kits/raider-hold/hobs/folk.kyr: keeps(gaffer, ?gift)).
 const den = `
-  Place den "the den" is room at 0, 0 indoors.
+  Place den "the den" is room indoors.
   Company party "You" of 1 at den.
   Person gaffer "the Gaffer" at den { Role "chief of the hobs". Ancestry goblin. Peaceable. Wants grave_rings. }
   Item rings "a string of rings off the dead" is grave_rings at den.
@@ -17,7 +17,7 @@ const den = `
 // And what was taken in front of its owner, handed back (FH-20's grave rings back): they keep it, and are no longer
 // hostile for it.
 const ossuary = `
-  Place ossuary "the ossuary" is room at 0, 0 indoors.
+  Place ossuary "the ossuary" is room indoors.
   Company party "You" of 1 at ossuary.
   Person sexton "the sexton" at ossuary { Role "the sexton". Ancestry human. Peaceable. Pronouns he. }
   Item rings "a cord of grave rings" is grave_rings at ossuary.

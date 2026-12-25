@@ -9,7 +9,7 @@ import { Journey } from '../../src/session/journey';
 // thing three days later had only one answer). Each compiles into what there was: the second a regreeting of its own
 // with its when, as a second Greets is; the third the topic's again, which a topic put once already had.
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Person rai "Raistrick" at yard { Role "the keeper of the book". Ancestry human. Peaceable. Pronouns he.
     Greets "'The book stays shut,' says Raistrick.".
     Greets again "'You have the ash,' says Raistrick, 'so I have opened the book.'" when knows(party, ash).

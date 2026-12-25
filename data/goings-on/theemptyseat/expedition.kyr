@@ -1,15 +1,15 @@
 Module theemptyseat "The Empty Seat" {
   Entity mathematical_rubbing: itemkind "Mathematical rubbing".
-  Place station_offstage "the unvisited station wing" is room within earth_station at 5, 5 underground.
+  Place station_offstage "the unvisited station wing" is room within earth_station underground.
   Place stillhouse "the Stillhouse" is level within doors_tower.
-  Place instrument_landing "the instrument landing" is room within stillhouse at 0, 0 indoors.
-  Place listening_stair "the listening stair" is room within stillhouse at 0, 1 underground.
-  Place dry_gallery "the dry gallery" is room within stillhouse at 0, 2 underground.
-  Place record_room "the record room" is room within earth_station at 1, 2 underground.
-  Place lost_alcove "the lost-property alcove" is room within earth_station at 1, 1 underground.
+  Place instrument_landing "the instrument landing" is room within stillhouse indoors.
+  Place listening_stair "the listening stair" is room within stillhouse underground.
+  Place dry_gallery "the dry gallery" is room within stillhouse underground.
+  Place record_room "the record room" is room within earth_station underground.
+  Place lost_alcove "the lost-property alcove" is room within earth_station underground.
   Place still_earth "the Stillhouse's counterweight station" is region within inner_earth elsewhere.
-  Place earth_station "the counterweight station" is wilderness within still_earth at 0, 0 elsewhere.
-  Place earth_ledge "the counterweight ledge" is room within earth_station at 0, 0.
+  Place earth_station "the counterweight station" is wilderness within still_earth elsewhere.
+  Place earth_ledge "the counterweight ledge" is room within earth_station.
   Passage instrument_door "the instrument door" is door between palace_kitchen and instrument_landing hidden until instrument_lead.
   Passage public_stair "the broad service stair" is steps between instrument_landing and dry_gallery taking 30 minutes.
   Passage listening_entry "the listening stair" is steps between instrument_landing and listening_stair

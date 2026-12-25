@@ -21,8 +21,8 @@ Module bound_howe "The Bound Howe" {
   Query howe_open() means not state(seal, set) or state(face_wall, broken) or not torc_home().
 
   // ---- New places: the face of the cutting, and the Kin's weir under the horse-hall.
-  Place face "the face of the cutting" is room within ridge at 5, 0 outdoors.
-  Place weir "the Kin's weir" is room within below at 2, 1 underground.
+  Place face "the face of the cutting" is room within ridge outdoors.
+  Place weir "the Kin's weir" is room within below underground.
   Initially Assert unlit(weir).
   Passage face_way "the end of the trench" is path between trench and face taking 5 minutes.
   Passage breach_way "the face of the cutting, into the howe's flank" is crawl between face and horses.

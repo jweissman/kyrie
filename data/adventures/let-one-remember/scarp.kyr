@@ -7,16 +7,16 @@ Module corrow "Let One Remember" {
   Place cistern_inn "the Rope and Lantern" is building within stake.
   Place hold_chapel "the Hold chapel" is building within stake.
   Place guild_house "the cistern guild" is building within stake.
-  Place scarp_foot "the foot of the Scarp" is room within scarp at 0, 1.
-  Place eighth_bend "the eighth bend of the Peleth road" is room within scarp at 0, 0.
-  Place collar "the Hawse" is room within stake at 1, 1.
-  Place chimneys "the street of chimneys" is room within stake at 0, 1.
-  Place rim "the rim of the Well" is room within stake at 2, 1.
-  Place drove_gate "the drove-road gate" is room within stake at 0, 0.
-  Place furrow_end "the north edge of the ruins" is room within stake at 1, 0.
-  Place inn_room "the Rope and Lantern" is room within cistern_inn at 1, 2 underground.
-  Place chapel_room "the Hold chapel" is room within hold_chapel at 2, 2.
-  Place guild_room "the cistern guild's office" is room within guild_house at 0, 2.
+  Place scarp_foot "the foot of the Scarp" is room within scarp.
+  Place eighth_bend "the eighth bend of the Peleth road" is room within scarp.
+  Place collar "the Hawse" is room within stake.
+  Place chimneys "the street of chimneys" is room within stake.
+  Place rim "the rim of the Well" is room within stake.
+  Place drove_gate "the drove-road gate" is room within stake.
+  Place furrow_end "the north edge of the ruins" is room within stake.
+  Place inn_room "the Rope and Lantern" is room within cistern_inn underground.
+  Place chapel_room "the Hold chapel" is room within hold_chapel.
+  Place guild_room "the cistern guild's office" is room within guild_house.
   Passage scarp_bends "the bends of the Peleth road" is road between scarp_foot and eighth_bend taking 4 hours.
   Passage last_bend "the ninth bend" is road between eighth_bend and chimneys taking 30 minutes.
   Passage chimney_way "the way between the chimneys" is path between chimneys and collar.
@@ -81,13 +81,13 @@ Module corrow "Let One Remember" {
   }
   // ── Wendhead ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Place hospice "the Wendhead hospice" is building within wendhead.
-  Place wend_bridge "Wendhead bridge" is room within wendhead at 1, 0.
-  Place wend_pool "the Wendhead pool" is room within wendhead at 2, 0.
-  Place hospice_hall "the hospice hall" is room within hospice at 0, 1.
-  Place long_ward "the long ward" is room within hospice at 1, 1.
-  Place hospice_archive "the hospice archive" is room within hospice at 0, 2.
+  Place wend_bridge "Wendhead bridge" is room within wendhead.
+  Place wend_pool "the Wendhead pool" is room within wendhead.
+  Place hospice_hall "the hospice hall" is room within hospice.
+  Place long_ward "the long ward" is room within hospice.
+  Place hospice_archive "the hospice archive" is room within hospice.
   Place hospice_under "the hospice cellars" is level within hospice.
-  Place hospice_cellar "the hospice cellar" is room within hospice_under at 1, 2 underground.
+  Place hospice_cellar "the hospice cellar" is room within hospice_under underground.
   Passage wendhead_road "the valley road" is road between wend_bridge and scarp_foot taking 30 minutes.
   Passage pool_path "the pool path" is path between wend_bridge and wend_pool.
   Passage hospice_gate "the hospice gate" is gate between wend_bridge and hospice_hall.
@@ -121,10 +121,10 @@ Module corrow "Let One Remember" {
   // Brother Cosk's great-grandson keeps a school of forgetting where the Short Grey left the valley wrong. He believes
   // the grey has people in it who want to go home, and that the 412 rite should be finished. He gathers Strays, and
   // what they say.
-  Place grey_mile "the Grey Mile" is room within wendhead at 3, 1.
+  Place grey_mile "the Grey Mile" is room within wendhead.
   Passage grey_mile_path "the river path below the bridge" is path between wend_bridge and grey_mile taking 30 minutes.
   Discovery open_hand_plan "The Open Hand are gathering the syllables the Strays repeat, to say the whole word at the Seam and let 'what has waited in the grey since 412' go home.".
   Relation turned(group).
   // Where things wait that are nowhere yet.
-  Place limbo "nowhere" is room within scarp at 5, 5.
+  Place limbo "nowhere" is room within scarp.
 }

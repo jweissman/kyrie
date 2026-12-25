@@ -9,14 +9,14 @@ import { Earned, ModuleWriter } from 'kyr-lang';
 // barrow lies out in the next hex, and a house between the worlds stands on none.
 const fen = `
   Place region "the Reedlands" is region.
-  Place t0 "the near fen" is wilderness within region at 0, 0.
-  Place t1 "the fen about Hythe" is wilderness within region at 1, 0.
-  Place hythe "Hythe" is settlement within region at 1, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place barrow "Lacrimerecs" is site within region at 0, 0.
-  Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
-  Place house "the house between" is site at 5, 5.
-  Place hall "the hall of the house" is room within house at 0, 0.
+  Place t0 "the near fen" is wilderness within region.
+  Place t1 "the fen about Hythe" is wilderness within region.
+  Place hythe "Hythe" is settlement within region.
+  Place green "the green" is room within hythe outdoors.
+  Place barrow "Lacrimerecs" is site within region.
+  Place mouth "a door of stone in a long mound" is room within barrow outdoors.
+  Place house "the house between" is site.
+  Place hall "the hall of the house" is room within house.
   Entity heard: fact "a long mound out in the near fen".
   Initially Assert established(heard). Initially Assert leadsTo(heard, barrow). Initially Assert knows(party, heard).
   Passage green_out "the town's end" is path between green and t1.

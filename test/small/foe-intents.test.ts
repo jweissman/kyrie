@@ -27,7 +27,7 @@ const bear = () => {
   return battle;
 };
 const hall = `
-  Place hall "the hall" is room at 0, 0 underground.
+  Place hall "the hall" is room underground.
   Company party "You" of 1 at hall.
   Person king "the barrow-king" at hall {
     Role "the last king". Species revenant. Level 8. Temperament territorial. Lair hall.

@@ -8,7 +8,7 @@ import { PlaySession } from '../../src/session/play-session';
 // OR-8304: the starstone seam kindled, and the badger in the drift fell on the company at once; only the fight's event,
 // the press's last, had been read, so a wonder woken read as none.
 const glade = `
-  Place glade "the glade" is room at 0, 0 outdoors.
+  Place glade "the glade" is room outdoors.
   Company party "You" of 1 at glade.
   Thing wonder_stone "a standing stone humming" at glade is scenery {
     Marvel.
@@ -22,7 +22,7 @@ const glade = `
 // OR-8303: the reeve, told how Mardle counts the droves, takes his book (a telling that sways: CL-31, Aspects: its
 // payoff); the census had read a payoff only as an item, coin or a member come to the company.
 const green = `
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
   Person reeve "the reeve" at green { Role "the reeve". Ancestry human. Peaceable. Pronouns she. }
   Entity clerk: group "Mardle". Entity book: thing "Mardle's tally-book".

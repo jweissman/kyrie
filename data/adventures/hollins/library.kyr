@@ -4,10 +4,10 @@ Module hollins "Behind the Wainscot" {
   // giant's books by walking along the lines. The Lady's chart table stands in the south window, where the light is;
   // on the sill outside the glass, in the window-boxes, the Pennocks grow cress, and this week, for the first time in
   // three hundred years, lettuces.
-  Place library_floor "the Library floor" is room within ground_floor at 1, 3.
-  Place readers_shelf "the Readers' shelf" is room within ground_floor at 0, 3.
-  Place chart_table "the chart table" is room within ground_floor at 1, 4.
-  Place sill "the Library windowsill" is room within ground_floor at 2, 4.
+  Place library_floor "the Library floor" is room within ground_floor.
+  Place readers_shelf "the Readers' shelf" is room within ground_floor.
+  Place chart_table "the chart table" is room within ground_floor.
+  Place sill "the Library windowsill" is room within ground_floor.
   Passage library_door "the Library door" is passage between hall_flags and library_floor taking 10 minutes.
   Passage library_wallway "the wall-way to the Library" is passage between skirting and readers_shelf taking 20 minutes.
   Passage shelf_ladder "the Readers' ladder" is steps between library_floor and readers_shelf.

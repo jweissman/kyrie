@@ -16,8 +16,8 @@ const lines = RegionMarvels.wonder(wonder, 'hall', 'hall_wonder',
   { fragment: { fact: 'history_bone_fate', fate: 'The last of them went into the barrows of their own will.' } })
   .join('\n');
 const hall = `
-  Place hall "the hall" is room at 0, 0 underground.
-  Place great "the great barrow" is room at 5, 0 outdoors.
+  Place hall "the hall" is room underground.
+  Place great "the great barrow" is room outdoors.
   Company party "You" of 1 at hall.
   Discovery history_bone "Before the folk came, the Barrow-Kin held this country.".
   Discovery history_bone_fate "How the Barrow-Kin ended: the last of them went into the barrows.".

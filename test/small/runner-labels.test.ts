@@ -12,7 +12,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // buys the crown lying in the yard, and an aim leads to the sale once it is carried: the yard had no buyer and nothing
 // to sell, so no row could ever have been a sale (the sprint audit, 19 November: the sale half vacuous).
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Kind crown_kind "a bronze crown" is gear worth 30 weighing 1 described "A dented crown of bronze.".
   Item crown "the bronze crown" is crown_kind at yard.

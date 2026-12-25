@@ -8,11 +8,11 @@ import { Tiny } from '../support/tiny';
 // scripts/gold-continuity.ts had found gold gone out at Ironkeep's gate (a1), at the strongroom's door (b2) and in
 // the gate-well (iscoed), each where the lead named a step and no act was gold. A hold off the moor.
 const hold = (aim: string, more = '') => `
-  Place moor "the moor" is room at 0, 0 outdoors.
-  Place hold "the hold" is site at 1, 0.
-  Place door "the door of the hold" is room within hold at 0, 0 outdoors.
-  Place hall "the hall" is room within hold at 1, 0 indoors.
-  Place crack "a spy-crack" is room within hold at 2, 0 indoors.
+  Place moor "the moor" is room outdoors.
+  Place hold "the hold" is site.
+  Place door "the door of the hold" is room within hold outdoors.
+  Place hall "the hall" is room within hold indoors.
+  Place crack "a spy-crack" is room within hold indoors.
   Passage track "the moor track" is path between moor and door.
   Passage way_in "the way in" is door between door and hall.
   Passage cleft "a cleft in the wall" is path between hall and crack.
@@ -96,11 +96,11 @@ describe('how the aim followed goes on', () => {
   // offered no word of the deed, and had led down to the bank and up again.
   it('is the deed at hand, not the shut door of a room further in', async () => {
     const t = await Tiny.start(`
-      Place bank "the bank" is room at 0, 1 outdoors.
-      Place gatehouse "the gatehouse" is site at 1, 0.
-      Place road "the gate road" is room within gatehouse at 0, 0 outdoors.
-      Place leads "the gatehouse leads" is room within gatehouse at 1, 0 outdoors.
-      Place ward "the ward-room" is room within gatehouse at 0, 1 indoors.
+      Place bank "the bank" is room outdoors.
+      Place gatehouse "the gatehouse" is site.
+      Place road "the gate road" is room within gatehouse outdoors.
+      Place leads "the gatehouse leads" is room within gatehouse outdoors.
+      Place ward "the ward-room" is room within gatehouse indoors.
       Passage path "the bank path" is path between road and bank opening when not been(party, leads) "The tide is in.".
       Passage pier "the pier steps" is steps between bank and leads.
       Passage arch "the arch" is arch between road and ward.
@@ -130,7 +130,7 @@ describe('how the aim followed goes on', () => {
   // (OR-8125: dropped as asked again, the talk had hidden it).
   it('answers whom it is pursued toward in gold, and then leads to its own question', async () => {
     const t = await Tiny.start(`
-      Place house "the house" is room at 0, 0 indoors.
+      Place house "the house" is room indoors.
       Person fin "Finnan" at house { Role "the innkeeper". Ancestry human. Peaceable. Pronouns he. }
       Company party "You" of 1 at house.
       Entity cloth: fact "The cloth came down the road.". Entity news: fact "The ford is up.".
@@ -160,8 +160,8 @@ describe('how the aim followed goes on', () => {
   // to be burnt, with nothing to burn it, and the finding of one's feet, thirty acts (OR-8125).
   it('does not offer back the aim set aside for the one that waits now', async () => {
     const t = await Tiny.start(`
-      Place house "the house" is room at 0, 0 indoors.
-      Place barn "the barn" is room at 0, 1 indoors.
+      Place house "the house" is room indoors.
+      Place barn "the barn" is room indoors.
       Passage door "the barn door" is door between house and barn.
       Company party "You" of 1 at barn.
       Entity burnt: fact "The nest is burnt.". Entity settled: fact "You have found your feet.".
@@ -182,7 +182,7 @@ describe('how the aim followed goes on', () => {
   // saying nothing here bore on the aim).
   it('is gold on taking what the aim is about, at the place it names', async () => {
     const t = await Tiny.start(`
-      Place well "the gate-well" is room at 0, 0 indoors.
+      Place well "the gate-well" is room indoors.
       Company party "You" of 1 at well.
       Kind pawl_kind "the sea-gate's pawl" is gear worth 6 weighing 6 described "A tooth of iron.".
       Item pawl "the sea-gate's pawl" is pawl_kind at well.
@@ -196,8 +196,8 @@ describe('how the aim followed goes on', () => {
   // collector with every question put to him, and a player who followed it had nothing to say (OR-10721).
   it('leaves whom the aim names once there is nothing new to say to them, and says what stands', async () => {
     const t = await Tiny.start(`
-      Place hall "the hall" is room at 0, 0 indoors.
-      Place walk "the walk" is room at 1, 0 outdoors.
+      Place hall "the hall" is room indoors.
+      Place walk "the walk" is room outdoors.
       Passage door "the hall door" is door between hall and walk.
       Company party "You" of 1 at hall.
       Person gideon "Sir Gideon" at hall { Role "a collector". Ancestry human. Peaceable. Pronouns he. }

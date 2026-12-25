@@ -5,9 +5,9 @@
   // Westernesse's catalog but what the platform will not run without, and each such thing is a finding (BX-01).
   Place thornfield "Thornfield" is region.
   Place allotments "Thornfield Allotments" is settlement within thornfield.
-  Place gates "the allotment gates" is room within allotments at 0, 0 outdoors.
-  Place plots "the plots" is room within allotments at 1, 0 outdoors.
-  Place hut "the society's hut" is room within allotments at 2, 0 indoors.
+  Place gates "the allotment gates" is room within allotments outdoors.
+  Place plots "the plots" is room within allotments outdoors.
+  Place hut "the society's hut" is room within allotments indoors.
   Passage lane "the cinder path" is path between gates and plots.
   Passage hutdoor "the hut door" is door between plots and hut.
   Company party "You" of 1 at gates.

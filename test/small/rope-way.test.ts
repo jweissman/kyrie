@@ -8,8 +8,8 @@ import { Tiny } from '../support/tiny';
 // once: the rope hangs there after, so the way down and the way back stay for a company that has since set the rope
 // down and never could climb.
 const well = (way: string, more = '') => `
-  Place rim "the rim of the well" is room at 0, 0 outdoors.
-  Place foot "the foot of the well" is room at 0, 1 underground.
+  Place rim "the rim of the well" is room outdoors.
+  Place foot "the foot of the well" is room underground.
   Passage drop "the well shaft" is shaft between rim and foot${way}.
   Company party "You" of 1 at rim.
   ${more}

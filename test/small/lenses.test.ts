@@ -11,8 +11,8 @@ import type { Lens } from '../../src/presentation/glance-types';
 // taproom with an innkeeper who teaches, a notice, a door out, and the aim at the notice.
 const inn = `
   Place town "Hythe" is settlement.
-  Place taproom "the taproom" is room within town at 0, 0 indoors.
-  Place lane "the lane" is room within town at 1, 0 outdoors.
+  Place taproom "the taproom" is room within town indoors.
+  Place lane "the lane" is room within town outdoors.
   Passage door "the inn door" is door between taproom and lane.
   Company party "You" of 1 at taproom.
   Person keeper "Eamon" at taproom { Role "the innkeeper". Ancestry human. Peaceable. Pronouns he. }
@@ -65,8 +65,8 @@ describe('the attention lenses', () => {
 // with a topic and no aim, had left the people lens empty, his talk only in the rest): those with a reason first, then
 // the lens's own in its own order (talk first among people; the shorter waits first), never one that cannot be done.
 const kitchen = `
-  Place kitchen "the kitchen" is room at 0, 0 indoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
+  Place kitchen "the kitchen" is room indoors.
+  Place yard "the yard" is room outdoors.
   Passage back "the back door" is door between kitchen and yard.
   Company party "You" of 1 at kitchen.
   Person wat "Wat" at kitchen { Role "your brother". Ancestry human. Peaceable. Pronouns he. }
@@ -87,7 +87,7 @@ describe('a lens with nothing to lead it', () => {
 // candle, preparing a spell, tending a hurt had been in no lens, only on the old Wait page), each the company's own. A
 // cellar with no light in it, where lighting one is among them.
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0 underground 1 down.
+  Place cellar "the cellar" is room underground 1 down.
   Company party "You" of 1 at cellar.
   Initially Assert unlit(cellar).
   Goal false.`;
@@ -109,8 +109,8 @@ describe('the time lens', () => {
 // opener's acts are reachable from the lens (Lensed.leaves). A gate-passage with a portcullis across the inner arch,
 // and a chest whose lid can be lifted.
 const passage = `
-  Place gate "the gate-passage" is room at 0, 0 indoors.
-  Place court "the court" is room at 1, 0 outdoors.
+  Place gate "the gate-passage" is room indoors.
+  Place court "the court" is room outdoors.
   Passage arch "the inner arch" is door between gate and court.
   Company party "You" of 1 at gate.
   Thing portcullis "the portcullis" on arch { State down blocking "A portcullis is down across the inner arch.".
@@ -136,8 +136,8 @@ describe('the things lens', () => {
 // riddle-door probe: the stone was in none of the page's lists, and its riddle, the blocking state's words, in no
 // field of the lens); its promoted acts can say whom they are at by the same field.
 const riddle = `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place hall "the hall" is room at 1, 0 indoors.
+  Place lane "the lane" is room outdoors.
+  Place hall "the hall" is room indoors.
   Passage way_in "the way in" is path between lane and hall.
   Company party "You" of 1 at lane.
   Relation speaking(thing).

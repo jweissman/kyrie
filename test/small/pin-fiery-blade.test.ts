@@ -8,7 +8,7 @@ import { Tiny } from '../support/tiny';
 // (double), as their variations of the elemental give them. What is proved is the kernel's and the content's: the
 // player's own acts (take, equip, attack) and the fight's own events, not a list of attributes.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Item brand "a longsword of flames" is longsword_of_flames at yard.
   Person kiln "the kiln-wight" at yard {

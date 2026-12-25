@@ -7,7 +7,7 @@ import { Undertakings } from '../../src/presentation/undertakings';
 // began on said no goal at all; Follow this was only in the Notes (round 13, thorn, in the page). An errand of the
 // company's own (one somebody expects of it), and nothing followed.
 const errand = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person mother "your mother" at yard { Role "your mother". Peaceable. Pronouns she. }
   Initially Assert expects(mother, party).

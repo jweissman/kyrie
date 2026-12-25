@@ -61,7 +61,7 @@ Module muster "The Long Muster's Road" {
     Otherwise "The studs are there, and the rule she saw in them is not, to you, yet.".
   }
   // 4. The goatherds' feud: two families, one spring.
-  Place spring "the spring on the goatherds' shelf" is room within lowroads at 3, 0 outdoors.
+  Place spring "the spring on the goatherds' shelf" is room within lowroads outdoors.
   Initially Assert exposed(spring).
   Passage spring_path "the goats' path to the spring" is path between track1 and spring taking 20 minutes.
   Topic corrin_me with hartnoll "Say you would ask whoever has the better claim" answering corrin_ask when true {

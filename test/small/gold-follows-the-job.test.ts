@@ -16,9 +16,9 @@ import { Pursuit } from '../../src/session/pursuit';
 // their ids (rats_job_ask, rats_job_aim), as a town's jobs are written (undertown.kyrt).
 const town = `
   Place field "Field" is wilderness.
-  Place yard "the yard" is room within field at 0, 0 outdoors.
-  Place shop "the salt-house" is room within field at 1, 0 indoors.
-  Place store "the corn-store" is room within field at 0, 1 indoors.
+  Place yard "the yard" is room within field outdoors.
+  Place shop "the salt-house" is room within field indoors.
+  Place store "the corn-store" is room within field indoors.
   Passage door "the salt-house door" is door between yard and shop.
   Passage hatch "the corn-store's door" is door between yard and store.
   Company party "You" of 1 at yard.

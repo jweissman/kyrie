@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // once he had been spoken to, had been done by a headless player as his first reply, a purchase, and the walk bought
 // a coil of rope, a torch and rashers of bacon ten times over. A shop with a shopkeeper who sells.
 const shop = `
-  Place shop "the shop" is room at 0, 0 indoors.
+  Place shop "the shop" is room indoors.
   Company party "You" of 1 at shop.
   Initially Set quantity(party, gold) to 20.
   Person mik "Mik" at shop { Role "a salter". Ancestry human. Peaceable. Pronouns he. Sells torch for 1 coin from 9. }

@@ -7,10 +7,10 @@ Module sennet "The Grand Tour" {
   // anchor chain, above the hole it came out of; under it, under the water, is the Whelm.
   Place sennet_bay "the Bay of Sennet" is region.
   Initially Assert terrain(sennet_bay, marsh).
-  Place downs "the Sennet downs" is wilderness within sennet_bay at 2, 0.
-  Place sennet_town "Sennet" is settlement within sennet_bay at 2, 1.
-  Place cloudgate "Cloudgate" is settlement within sennet_bay at 1, 0.
-  Place whelm "the Whelm" is wilderness within sennet_bay at 1, 1.
+  Place downs "the Sennet downs" is wilderness within sennet_bay.
+  Place sennet_town "Sennet" is settlement within sennet_bay.
+  Place cloudgate "Cloudgate" is settlement within sennet_bay.
+  Place whelm "the Whelm" is wilderness within sennet_bay.
 
   // ── Buildings of Sennet ───────────────────────────────────────────────────────────────────────────────────────────
   Place winch_house "the winch-house" is building within sennet_town.
@@ -25,77 +25,77 @@ Module sennet "The Grand Tour" {
   Place tower "the tower stair" is level within sennet_house.
 
   // ── Sennet ────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Place coast_road "the top of the coast road" is room within downs at 0, 0 outdoors.
-  Place landward_gate "the Landward Gate" is room within sennet_town at 2, 0 outdoors.
-  Place glass_market "the Glass Market" is room within sennet_town at 2, 1 outdoors.
-  Place ascent_yard "the foot of the Ascent" is room within sennet_town at 1, 0 outdoors.
-  Place winch_floor "the winch-house" is room within winch_house at 0, 0 indoors.
-  Place quay "the Quay" is room within sennet_town at 1, 1 outdoors.
-  Place fish_stairs "the Fish Stairs" is room within sennet_town at 0, 1 outdoors.
-  Place taproom "the Sounding Line" is room within sounding_line at 0, 2 indoors.
-  Place pumphrey_office "the Harbourmaster's office" is room within harbour_office at 1, 2 indoors.
-  Place lamp_street "Lamp Street" is room within sennet_town at 3, 1 outdoors.
-  Place glasshouse "Prue Quickly's glass-house" is room within glasshouse_b at 4, 1 indoors.
-  Place murrey_shop "Murrey's" is room within murreys at 3, 2 indoors.
-  Place outfitter "Ollerenshaw's" is room within pargeters at 3, 0 indoors.
-  Place college_gate "the gate of the House of Doors" is room within sennet_town at 4, 0 outdoors.
-  Place quad "the Quad" is room within sennet_house at 5, 0 outdoors.
-  Place hall_of_doors "the Hall of Doors" is room within sennet_house at 5, 1 indoors.
-  Place museum "the Museum of the Tour" is room within sennet_house at 6, 0 indoors.
-  Place chapel "the chapel of Veyra" is room within sennet_house at 4, 2 indoors.
-  Place rector_study "the Rector's study" is room within sennet_house at 6, 1 indoors.
-  Place tower_stair "the tower stair" is room within tower at 6, 2 indoors.
-  Place nexus "the Nexus" is room within tower at 6, 3 indoors.
+  Place coast_road "the top of the coast road" is room within downs outdoors.
+  Place landward_gate "the Landward Gate" is room within sennet_town outdoors.
+  Place glass_market "the Glass Market" is room within sennet_town outdoors.
+  Place ascent_yard "the foot of the Ascent" is room within sennet_town outdoors.
+  Place winch_floor "the winch-house" is room within winch_house indoors.
+  Place quay "the Quay" is room within sennet_town outdoors.
+  Place fish_stairs "the Fish Stairs" is room within sennet_town outdoors.
+  Place taproom "the Sounding Line" is room within sounding_line indoors.
+  Place pumphrey_office "the Harbourmaster's office" is room within harbour_office indoors.
+  Place lamp_street "Lamp Street" is room within sennet_town outdoors.
+  Place glasshouse "Prue Quickly's glass-house" is room within glasshouse_b indoors.
+  Place murrey_shop "Murrey's" is room within murreys indoors.
+  Place outfitter "Ollerenshaw's" is room within pargeters indoors.
+  Place college_gate "the gate of the House of Doors" is room within sennet_town outdoors.
+  Place quad "the Quad" is room within sennet_house outdoors.
+  Place hall_of_doors "the Hall of Doors" is room within sennet_house indoors.
+  Place museum "the Museum of the Tour" is room within sennet_house indoors.
+  Place chapel "the chapel of Veyra" is room within sennet_house indoors.
+  Place rector_study "the Rector's study" is room within sennet_house indoors.
+  Place tower_stair "the tower stair" is room within tower indoors.
+  Place nexus "the Nexus" is room within tower indoors.
 
   // ── Cloudgate ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Place halyard_house "Halyard House" is building within cloudgate.
   Place cellars "the cellars of Halyard House" is level within halyard_house.
   Place ascension_chapel_b "the Ascension Chapel" is building within cloudgate.
-  Place landing_stage "the Landing Stage" is room within cloudgate at 1, 2 outdoors.
-  Place promenade "the Promenade" is room within cloudgate at 1, 1 outdoors.
-  Place balustrade "the Balustrade" is room within cloudgate at 0, 1 outdoors.
-  Place wind_court "the Wind Court" is room within cloudgate at 2, 2 outdoors.
-  Place ascension_chapel "the Ascension Chapel" is room within ascension_chapel_b at 2, 1 indoors.
-  Place drawing_room "the drawing room of Halyard House" is room within halyard_house at 1, 0 indoors.
-  Place aubrey_rooms "Aubrey Halyard's rooms" is room within halyard_house at 2, 0 indoors.
-  Place servants_hall "the servants' hall" is room within halyard_house at 0, 0 indoors.
-  Place wine_cellar "the wine cellar" is room within cellars at 0, 3 indoors.
-  Place keel "the keel of Cloudgate" is room within cloudgate at 0, 4 outdoors.
+  Place landing_stage "the Landing Stage" is room within cloudgate outdoors.
+  Place promenade "the Promenade" is room within cloudgate outdoors.
+  Place balustrade "the Balustrade" is room within cloudgate outdoors.
+  Place wind_court "the Wind Court" is room within cloudgate outdoors.
+  Place ascension_chapel "the Ascension Chapel" is room within ascension_chapel_b indoors.
+  Place drawing_room "the drawing room of Halyard House" is room within halyard_house indoors.
+  Place aubrey_rooms "Aubrey Halyard's rooms" is room within halyard_house indoors.
+  Place servants_hall "the servants' hall" is room within halyard_house indoors.
+  Place wine_cellar "the wine cellar" is room within cellars indoors.
+  Place keel "the keel of Cloudgate" is room within cloudgate outdoors.
 
   // ── The Whelm ─────────────────────────────────────────────────────────────────────────────────────────────────────
-  Place drowned_stair "the foot of the Fish Stairs, under the water" is room within whelm at 2, 0 outdoors.
-  Place drowned_street "Chandlers' Row, under the water" is room within whelm at 1, 0 outdoors.
-  Place drowned_church "Lir's church, under the water" is room within whelm at 0, 0 outdoors.
-  Place belfry "the belfry of Lir's church, under the water" is room within whelm at 0, 1 indoors.
-  Place guildhall "the drowned Guildhall" is room within whelm at 1, 1 outdoors.
-  Place air_bell "the air-bell" is room within whelm at 2, 1 indoors.
-  Place undercroft "the Aenean Undercroft" is room within whelm at 1, 2 underground.
-  Place engine_room "the tide-engine" is room within whelm at 2, 2 underground.
-  Place shaft_foot "the foot of the Aenean shaft" is room within whelm at 0, 2 underground.
+  Place drowned_stair "the foot of the Fish Stairs, under the water" is room within whelm outdoors.
+  Place drowned_street "Chandlers' Row, under the water" is room within whelm outdoors.
+  Place drowned_church "Lir's church, under the water" is room within whelm outdoors.
+  Place belfry "the belfry of Lir's church, under the water" is room within whelm indoors.
+  Place guildhall "the drowned Guildhall" is room within whelm outdoors.
+  Place air_bell "the air-bell" is room within whelm indoors.
+  Place undercroft "the Aenean Undercroft" is room within whelm underground.
+  Place engine_room "the tide-engine" is room within whelm underground.
+  Place shaft_foot "the foot of the Aenean shaft" is room within whelm underground.
 
   // ── The planes ────────────────────────────────────────────────────────────────────────────────────────────────────
   // Each door of the Tour opens on a plane: the world's own (the canon, data/imbar), of which the Tour holds a reach
   // apiece, not the whole (the owner's one universe, OWN-31, OWN-36). The Water door is in the Whelm, and nobody
   // uses it.
   Place fire_land "the Hour Court's reaches of the Fire" is region within inner_fire elsewhere.
-  Place hour_land "the Hour Court" is wilderness within fire_land at 0, 0 elsewhere.
-  Place fire_threshold "the far side of the Fire Door" is room within hour_land at 0, 1.
-  Place hour_court "the Hour Court" is room within hour_land at 1, 1.
-  Place ash_market "the Ash Market" is room within hour_land at 1, 0.
-  Place lists "the Lists of the Salamanders" is room within hour_land at 2, 1.
+  Place hour_land "the Hour Court" is wilderness within fire_land elsewhere.
+  Place fire_threshold "the far side of the Fire Door" is room within hour_land.
+  Place hour_court "the Hour Court" is room within hour_land.
+  Place ash_market "the Ash Market" is room within hour_land.
+  Place lists "the Lists of the Salamanders" is room within hour_land.
   Place earth_land "the Slow Assembly's reaches of the Earth" is region within inner_earth elsewhere.
-  Place strata_land "the Slow Assembly" is wilderness within earth_land at 0, 0 elsewhere.
-  Place earth_threshold "the far side of the Earth Door" is room within strata_land at 0, 0.
-  Place assembly "the chamber of the Slow Assembly" is room within strata_land at 1, 0.
-  Place minutes "the Gallery of the Minutes" is room within strata_land at 2, 0.
+  Place strata_land "the Slow Assembly" is wilderness within earth_land elsewhere.
+  Place earth_threshold "the far side of the Earth Door" is room within strata_land.
+  Place assembly "the chamber of the Slow Assembly" is room within strata_land.
+  Place minutes "the Gallery of the Minutes" is room within strata_land.
   Place air_land "the Gallery's reaches of the Air" is region within inner_air elsewhere.
-  Place wind_land "the Gallery of Winds" is wilderness within air_land at 0, 0 elsewhere.
-  Place air_threshold "the far side of the Air Door" is room within wind_land at 0, 1.
-  Place gallery "the Gallery of Winds" is room within wind_land at 1, 1.
-  Place eyrie "the eyrie of the North Wind" is room within wind_land at 1, 0.
+  Place wind_land "the Gallery of Winds" is wilderness within air_land elsewhere.
+  Place air_threshold "the far side of the Air Door" is room within wind_land.
+  Place gallery "the Gallery of Winds" is room within wind_land.
+  Place eyrie "the eyrie of the North Wind" is room within wind_land.
 
   // Where those who are not about go: home to bed, out on business, down below.
-  Place offstage "elsewhere in Sennet" is room within downs at 5, 5.
+  Place offstage "elsewhere in Sennet" is room within downs.
 
   // What has to be known before two of the ways are seen: a ladder down through the floor of Halyard House's cellar,
   // and the merfolk's guest-room, where Mercy keeps what she caught.

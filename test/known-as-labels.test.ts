@@ -15,7 +15,7 @@ class Masked {
   static async start(known = 'an old man by the stove') {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'kn/site.kyr': `Module kn "Known" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Entity tibb_named: fact "Tibb's name".
         Person tibb "Tibb" at yard { Peaceable. Known as "${known}" when not knows(party, tibb_named).
           Greets "'Evening,' says {tibb}.". }
@@ -43,8 +43,8 @@ class Masked {
 const seenAs = new OverlayBundleSource(NodeBundleSource.shared, {
   'sa/site.kyr': `Module sa "Seen" { Place field "Field" is wilderness.
     Entity imp_named: fact "The Imprimatur's name".
-    Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
-    Place imprimatur "the Imprimatur" is room within field at 1, 0 seen as "a grey building with a lamp over its door"
+    Place yard "the yard" is room within field. Company party "You" of 1 at yard.
+    Place imprimatur "the Imprimatur" is room within field seen as "a grey building with a lamp over its door"
       until imp_named.
     Passage gate "the gate" is path between yard and imprimatur.
     Kind motion. Entity sa_burn: motion "that the Imprimatur may burn as it judges".

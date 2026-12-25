@@ -1,22 +1,22 @@
 Module calamy "A Parliament of Books" {
   // ── The Stacks. ──
-  Place stacks_country "the Stacks" is wilderness within commonplace at 3, 1 elsewhere.
-  Place deep_stacks "the Deep Stacks" is wilderness within commonplace at 3, 2 elsewhere.
-  Place hex_first "the First Hexagon" is room within stacks_country at 0, 0.
-  Place balcony "the balcony over the air shaft" is room within stacks_country at 1, 0.
-  Place spiral "the spiral stair" is room within stacks_country at 0, 1.
-  Place hex_bestiary "the Hexagon of Beings" is room within stacks_country at 0, 2.
-  Place hex_mapmaker "the Hexagon of the Mapmaker" is room within stacks_country at 1, 2.
-  Place gallery_lamps "the Gallery of Lamps" is room within stacks_country at 2, 0.
-  Place hex_concordance "the Hexagon of the Concordance" is room within stacks_country at 3, 0.
-  Place hex_cyclopaedia "the Hexagon of the Cyclopaedia" is room within stacks_country at 2, 1.
-  Place hex_chronicles "the Hexagon of Chronologies" is room within stacks_country at 3, 1.
-  Place hex_two_books "the Hexagon of the Two Books" is room within stacks_country at 3, 2.
-  Place hex_untitled "the Hexagon of the Untitled" is room within deep_stacks at 0, 0.
-  Place hex_doors "the Hexagon of Doors" is room within deep_stacks at 1, 0.
-  Place mirror_hex "the Hexagon of Mirrors" is room within deep_stacks at 2, 0.
-  Place rotunda "the Rotunda of the Lectern" is room within deep_stacks at 3, 0.
-  Place sealed_stacks "the rest of the Library" is room within deep_stacks at 0, 2.
+  Place stacks_country "the Stacks" is wilderness within commonplace elsewhere.
+  Place deep_stacks "the Deep Stacks" is wilderness within commonplace elsewhere.
+  Place hex_first "the First Hexagon" is room within stacks_country.
+  Place balcony "the balcony over the air shaft" is room within stacks_country.
+  Place spiral "the spiral stair" is room within stacks_country.
+  Place hex_bestiary "the Hexagon of Beings" is room within stacks_country.
+  Place hex_mapmaker "the Hexagon of the Mapmaker" is room within stacks_country.
+  Place gallery_lamps "the Gallery of Lamps" is room within stacks_country.
+  Place hex_concordance "the Hexagon of the Concordance" is room within stacks_country.
+  Place hex_cyclopaedia "the Hexagon of the Cyclopaedia" is room within stacks_country.
+  Place hex_chronicles "the Hexagon of Chronologies" is room within stacks_country.
+  Place hex_two_books "the Hexagon of the Two Books" is room within stacks_country.
+  Place hex_untitled "the Hexagon of the Untitled" is room within deep_stacks.
+  Place hex_doors "the Hexagon of Doors" is room within deep_stacks.
+  Place mirror_hex "the Hexagon of Mirrors" is room within deep_stacks.
+  Place rotunda "the Rotunda of the Lectern" is room within deep_stacks.
+  Place sealed_stacks "the rest of the Library" is room within deep_stacks.
   Initially Assert stacksRoom(hex_first). Initially Assert stacksRoom(balcony). Initially Assert stacksRoom(spiral). Initially Assert stacksRoom(hex_bestiary).
   Initially Assert stacksRoom(hex_mapmaker). Initially Assert stacksRoom(gallery_lamps). Initially Assert stacksRoom(hex_concordance). Initially Assert stacksRoom(hex_cyclopaedia).
   Initially Assert stacksRoom(hex_chronicles). Initially Assert stacksRoom(hex_two_books). Initially Assert stacksRoom(hex_untitled). Initially Assert stacksRoom(hex_doors).

@@ -14,9 +14,9 @@ import type { Leaf } from '../../src/presentation/narrator';
 // change alone (RegardConsequences), of whoever the company could see think it, and said by one toast.
 const party = [{ name: 'Tam', raceId: 'human', classId: 'warrior' }];
 const green = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
-  Place cellar "the cellar" is room at 0, 1 underground.
+  Place green "the green" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place cellar "the cellar" is room underground.
   Passage gate "the gate" is path between green and lane taking 1 hour.
   Passage steps "the steps" is steps between green and cellar.
   Company party "You" of 1 at green.

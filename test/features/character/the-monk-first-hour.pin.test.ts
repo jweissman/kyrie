@@ -11,8 +11,8 @@ import { RegionMarvels, type Trap } from '../../../src/world/region-marvels';
 const wire = { name: 'wire trap', text: 'A dart flicks out of the wall', effect: 'Deal (1d4) piercing damage to ally.',
   source: 'trap:tripwire', mechanism: 'tripwire', sign: '' } as Trap;
 const world = [
-  'Place p "the long passage" is room at 0, 0.',
-  'Place p_box "the light-box" is room at 0, 1.',
+  'Place p "the long passage" is room.',
+  'Place p_box "the light-box" is room.',
   'Passage p_slot "the slot of the light-box" is tunnel between p and p_box taking 2 minutes.',
   ...RegionMarvels.snare({ id: 'p', way: 'p_slot', trap: wire }),
   'Company party "You" of 1 at p.', 'Goal false.',

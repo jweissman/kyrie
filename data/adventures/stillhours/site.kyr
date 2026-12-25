@@ -1,25 +1,25 @@
 Module stillhours "The Still Hours" {
   Place sellow "the Sellow country" is region within imbar.
-  Place approach "the Stile road" is wilderness within sellow at 0, 0.
-  Place haywad "Haywad" is settlement within sellow at 0, 1.
-  Place bare_land "the Bare" is wilderness within sellow at 1, 0.
-  Place maugh "the Maugh Mere" is wilderness within sellow at 2, 1.
+  Place approach "the Stile road" is wilderness within sellow.
+  Place haywad "Haywad" is settlement within sellow.
+  Place bare_land "the Bare" is wilderness within sellow.
+  Place maugh "the Maugh Mere" is wilderness within sellow.
   Place stile "the Stile" is building within haywad.
   Place lamp_shop "Lantry's lamp-shop" is building within haywad.
   Place bakehouse "Brank's bakehouse" is building within haywad.
   Place hollow "the Hollow" is building within haywad.
-  Place road "the Stile road" is room within approach at 0, 0 outdoors.
-  Place green "the green" is room within haywad at 1, 0 outdoors.
-  Place notler_step "Wendle's step" is room within haywad at 0, 2 outdoors.
-  Place fender_step "the bakehouse step" is room within haywad at 1, 2 outdoors.
-  Place hollow_step "the Hollow's step" is room within haywad at 2, 2 outdoors.
-  Place taproom "the Stile's taproom" is room within stile at 0, 0.
-  Place rafters "the Stile's rafters" is room within stile at 0, 1.
-  Place lamps "the lamp-shop" is room within lamp_shop at 0, 0.
-  Place oven "the bakehouse" is room within bakehouse at 0, 0.
-  Place stump "the Hollow's kitchen" is room within hollow at 0, 0.
-  Place bare "the Bare" is room within bare_land at 0, 0 outdoors.
-  Place shore "the Maugh shore" is room within maugh at 0, 0 outdoors.
+  Place road "the Stile road" is room within approach outdoors.
+  Place green "the green" is room within haywad outdoors.
+  Place notler_step "Wendle's step" is room within haywad outdoors.
+  Place fender_step "the bakehouse step" is room within haywad outdoors.
+  Place hollow_step "the Hollow's step" is room within haywad outdoors.
+  Place taproom "the Stile's taproom" is room within stile.
+  Place rafters "the Stile's rafters" is room within stile.
+  Place lamps "the lamp-shop" is room within lamp_shop.
+  Place oven "the bakehouse" is room within bakehouse.
+  Place stump "the Hollow's kitchen" is room within hollow.
+  Place bare "the Bare" is room within bare_land outdoors.
+  Place shore "the Maugh shore" is room within maugh outdoors.
   Passage gate "the last of the Stile road" is road between road and green taking 10 minutes.
   Passage stile_door "the Stile's door" is door between green and taproom.
   Passage rafter_ladder "the ladder to the rafters" is ladder between taproom and rafters.

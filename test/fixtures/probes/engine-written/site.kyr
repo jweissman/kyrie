@@ -1,6 +1,6 @@
 Module scorched "Engine-written facts" {
   Place yard_site "The carters' yard" is site.
-  Place yard "the yard" is room within yard_site at 0, 0.
+  Place yard "the yard" is room within yard_site.
   Company party "Your company" of 1 at yard.
   Action sift(actor: group, site: place) "Sift the ashes" {
     Requires able(actor) and company(actor) and at(actor, site) and exposedTo(site, fire).

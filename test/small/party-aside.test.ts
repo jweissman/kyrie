@@ -27,8 +27,8 @@ import { AsideStands } from '../../web/reader/aside-stands';
 // No act of play is a row of it (DR-389; the owner, 28 December: "there really shouldn't be _any_ in the aside"): its
 // faces open the character and its aim the page the aims are kept on.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage gate "the gate" is path between yard and lane.
   Company party "You" of 2 at yard.`;
 const party = [{ name: 'Ilse', raceId: 'human', classId: 'mage' }, { name: 'Odo', raceId: 'human', classId: 'warrior' }];

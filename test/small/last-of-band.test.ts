@@ -8,7 +8,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // A band is as many of it as still stand: three cave spiders are here, and down to the last of them it is one, "the
 // last of the cave spiders is here", where review A had "a cave spiders… is here" (T24-17).
 const den = `
-  Place den "the den" is room at 0, 0.
+  Place den "the den" is room.
   Company party "You" of 1 at den.
   Person spiders "cave spiders" at den { Role "spiders in the dark". Species spider. Numbers 3. }
   Goal false.`;

@@ -12,15 +12,15 @@ import { ChoiceList, type Choice } from '../../../src/presentation/choice-list';
 // it, how the fight it brings would go, without naming what has not been seen. The danger is the same: the parley and
 // the fight are there to be chosen.
 const den = `
-  Place hall "the hall" is room at 0, 0 underground.
-  Place den "the den" is room at 1, 0 underground.
+  Place hall "the hall" is room underground.
+  Place den "the den" is room underground.
   Passage arch "the arch" is doorway between hall and den taking 1 minute.
   Person cap "the captain" at den { Role "a robber". Ancestry human. Calling warrior. Level 3. Numbers 1. Temperament territorial. }
   Company party "You" of 1 at hall.
   Goal false.`;
 const camp = `
-  Place yard "the forecourt" is room at 0, 0 underground.
-  Place camp "the robbers' camp" is room at 1, 0 underground.
+  Place yard "the forecourt" is room underground.
+  Place camp "the robbers' camp" is room underground.
   Passage run "the low way" is passage between yard and camp.
   Person dead "the dead of the mound" at camp { Role "the barrow's dead". Species zombie. Numbers 3. Level 1. Temperament savage. }
   Initially Assert drawable(dead).

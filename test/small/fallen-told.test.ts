@@ -12,7 +12,7 @@ import { noColor } from '../support/no-color';
 // has ended", the runner an empty offer, and both had gone on giving the dead the barrow-king's ten minutes. A warrior
 // alone against a king he cannot beat, pressed to the end.
 const hall = `
-  Place hall "the hall" is room at 0, 0 underground.
+  Place hall "the hall" is room underground.
   Company party "You" of 1 at hall.
   Person king "the barrow-king" at hall {
     Role "the last king". Species revenant. Level 14. Temperament territorial. Lair hall.

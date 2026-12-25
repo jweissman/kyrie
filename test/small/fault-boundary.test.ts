@@ -21,8 +21,8 @@ import type { PlaySession } from '../../src/session/play-session';
 // of the act after the session has ended the command. There, a frame that could not be built had left the act done
 // (the world moved, its step kept, its turn's history written) and its telling lost: an act that lies.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place byre "the byre" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place byre "the byre" is room indoors.
   Passage door "the byre door" is door between yard and byre.
   Item garnet "a jewelled box" is jeweled_box at yard.
   Company party "You" of 1 at yard.

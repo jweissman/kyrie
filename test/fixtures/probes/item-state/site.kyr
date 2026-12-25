@@ -2,8 +2,8 @@ Module itemstate "The Salamander lantern" {
   // Quittance's ll 13 (QTC-A23): a lantern with a little door, carried, whose door the player opens when the spark
   // asks: an item with states and changes of its own, as a thing has.
   Place yard "the yard" is settlement.
-  Place lamp_room "the lamp room" is room within yard at 0, 0.
-  Place lane "the lane" is room within yard at 1, 0 outdoors.
+  Place lamp_room "the lamp room" is room within yard.
+  Place lane "the lane" is room within yard outdoors.
   Passage room_door "the lamp-room door" is door between lamp_room and lane.
   Company party "You" of 1 at lamp_room.
   Item salamander "the Salamander lantern" is lantern at lamp_room {

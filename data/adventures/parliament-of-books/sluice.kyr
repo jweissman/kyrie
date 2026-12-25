@@ -19,7 +19,7 @@ Module calamy "A Parliament of Books" {
   Relation ebbHeld(place).
   // The eel-pie wedding at the Lamb, the third evening.
   Relation weddingDone(place).
-  Place nowhere_wedding "the church porch of the Lamp" is room within close at 3, 0 outdoors.
+  Place nowhere_wedding "the church porch of the Lamp" is room within close outdoors.
   Passage porch_way "the side porch" is doorway between nave and nowhere_wedding.
   Relation fedAtWedding(group).
 }

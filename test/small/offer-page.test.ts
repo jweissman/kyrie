@@ -18,9 +18,9 @@ import { MenuTree } from '../../src/frame/menu-tree';
 // test/small/offer-four, with a well, a dog, a carter, a gate and a door, and three more things of the place's own to
 // do: the four are filled only from what has a reason to be led (AT-01), and the carter and the ways have none.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 0, 1 outdoors.
-  Place kitchen "the kitchen" is room at 1, 0.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place kitchen "the kitchen" is room.
   Passage gate "the yard gate" is path between yard and lane.
   Passage door "the back door" is path between yard and kitchen.
   Thing well "the well" at yard { State full "The well is full.". Change draw "Draw a bucket" from full to full. }

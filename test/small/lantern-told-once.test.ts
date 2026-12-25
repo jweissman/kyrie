@@ -4,8 +4,8 @@ import { Tiny } from '../support/tiny';
 // Lighting a lantern is told once (OR-6186, split from NP-05: three near-identical lines of it, unverified since 11
 // November): the act's one line, and the flask it spent, said once beside it.
 const cellar = `
-  Place shop "the shop" is room at 0, 0.
-  Place cellar "the cellar" is room at 1, 0 underground.
+  Place shop "the shop" is room.
+  Place cellar "the cellar" is room underground.
   Passage stair "the stair" is passage between shop and cellar.
   Initially Assert unlit(cellar).
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.

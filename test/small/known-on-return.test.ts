@@ -7,8 +7,8 @@ import { Tiny } from '../support/tiny';
 // four first hours; nor a creature's looks where it has met it before ("Each is a decaying body with vacant eyes and
 // stiff movements.", seven times).
 const world = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place shed "the shed" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place shed "the shed" is room indoors.
   Passage gate "the gate" is path between yard and shed taking 2 minutes.
   Company party "You" of 1 at yard.
   Hazard gate_trap "the tripwire" means "Deal (1d4) piercing damage to ally unless dexterity save against (12).".
@@ -41,8 +41,8 @@ describe('what a company knows, come back to', () => {
   // return to Finnan's house: the card can wait, the news not.
   it('leaves a further word of the place itself for a look, where its news has had the three sentences', async () => {
     const t = await Tiny.start(`
-      Place lane "the lane" is room at 0, 0 outdoors.
-      Place inn "the inn" is room at 1, 0 indoors.
+      Place lane "the lane" is room outdoors.
+      Place inn "the inn" is room indoors.
       Passage door "the inn door" is path between lane and inn.
       Company party "You" of 1 at lane.
       Entity later: fact "it is later". Entity mirror: fact "a mirror is going over the pass".

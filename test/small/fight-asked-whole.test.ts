@@ -7,7 +7,7 @@ import { RunnerFind } from '../support/runner-find';
 // the fight, with no rows), and its four are the blow, the way out, this turn and pressing on, never a draught for
 // whoever stands last in the hand (OR-693, cold play 3: "Use a minor potion of healing on Hugh Lamb", Hugh unhurt).
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0.
+  Place cellar "the cellar" is room.
   Person priest "the priest" at cellar { Role "a priest". Ancestry human. Peaceable. Pronouns she. }
   Topic gift with priest "Ask the priest for the bottles" when true once {
     Says "'For after,' she says.". On discuss { Give 2 minor_healing_potion to actor. } }

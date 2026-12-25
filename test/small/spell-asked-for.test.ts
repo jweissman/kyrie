@@ -13,7 +13,7 @@ import type { Frame } from '../../src/creation/protocol';
 // from its effects (SpellAnswers), and the places here know nothing of any spell.
 const vault = ({ takes = '', more = '' } = {}) => `
   Place keep "the keep" is settlement.
-  Place cell "the strongroom" is room within keep at 0, 0.
+  Place cell "the strongroom" is room within keep.
   Company party "You" of 2 at cell.
   Relation read(). Relation felt().
   Thing chest "an iron-bound chest" at cell {

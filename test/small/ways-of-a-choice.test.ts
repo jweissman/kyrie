@@ -11,7 +11,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 // boat's look). A choice, in Kyr, is acts each of which asserts what the other's requirement says must not hold (see
 // Alternatives). Held at every turn of the talk beside it, in the engine's four, the page's and each lens's.
 const gate = `
-  Place gatehouse "the gatehouse" is room at 0, 0.
+  Place gatehouse "the gatehouse" is room.
   Company party "You" of 1 at gatehouse.
   Relation through(group). Relation back(group).
   Person ifan "Ifan" at gatehouse { Role "an eel-man at the pole". Ancestry human. Peaceable. Pronouns he. }

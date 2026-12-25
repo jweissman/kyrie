@@ -5,7 +5,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 // The same find among the four and after More. Give the fragment the things lens
 // alone so the engine offers page turns, as it does without the folded lenses.
 const hall = `
-  Place hall "the hall" is room at 0, 0.
+  Place hall "the hall" is room.
   Company party "You" of 1 at hall.
   ${['elm', 'ash', 'beech', 'oak', 'pine', 'box'].map(n => `
   Thing ${n} "the ${n} chest" at hall {

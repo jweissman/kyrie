@@ -21,33 +21,33 @@ Module bound_howe "The Bound Howe" {
   Relation fate(place, fatekind). Relation airs(place, howe_airkind). Relation kinflute(entity).
 
   // ---- The ridge, the howe and what lies under it.
-  Place hearth "the warden's hearth" is room within ridge at 0, 0 outdoors.
-  Place fold "the old sheepfold" is room within ridge at 0, 1 outdoors.
-  Place lookout "the salvagers' lookout" is room within ridge at 1, 0 outdoors.
-  Place rise "the heather rise" is room within ridge at 2, 0 outdoors.
-  Place lee "the camp in the lee" is room within ridge at 3, 0 outdoors.
-  Place trench "the robbers' trench" is room within ridge at 4, 0 outdoors.
-  Place shaft_head "the head of the robbers' shaft" is room within ridge at 4, 1 outdoors.
-  Place ring "the ring of standing stones" is room within ridge at 2, 2 outdoors.
-  Place survey "the survey cairn" is room within ridge at 3, 2 outdoors.
-  Place howe "The king-howe" is site within land at 3, 1.
-  Place ridge "The Long Ridge" is site within land at 3, 3.
+  Place hearth "the warden's hearth" is room within ridge outdoors.
+  Place fold "the old sheepfold" is room within ridge outdoors.
+  Place lookout "the salvagers' lookout" is room within ridge outdoors.
+  Place rise "the heather rise" is room within ridge outdoors.
+  Place lee "the camp in the lee" is room within ridge outdoors.
+  Place trench "the robbers' trench" is room within ridge outdoors.
+  Place shaft_head "the head of the robbers' shaft" is room within ridge outdoors.
+  Place ring "the ring of standing stones" is room within ridge outdoors.
+  Place survey "the survey cairn" is room within ridge outdoors.
+  Place howe "The king-howe" is site within land.
+  Place ridge "The Long Ridge" is site within land.
   Place front "Before the howe" is level within howe.
   Place inner "The howe" is level within howe.
   Place below "Under the howe" is level within howe.
-  Place forecourt "the forecourt of the howe" is room within front at 0, 0 outdoors.
-  Place gallery "the gallery of kings" is room within inner at 1, 0 underground.
-  Place horses "the horse-hall" is room within inner at 1, 1 underground.
-  Place harness "the harness-store" is room within inner at 0, 1 underground.
-  Place bench "the riders' bench" is room within inner at 2, 1 underground.
-  Place flutes "the chamber of flutes" is room within inner at 2, 0 underground.
-  Place throne "the high chamber" is room within inner at 3, 0 underground.
-  Place behind "the room behind the seat" is room within inner at 3, 1 underground.
-  Place shaft_foot "the foot of the robbers' shaft" is room within below at 0, 0 underground.
-  Place dig "the robbers' dig-camp" is room within below at 1, 0 underground.
-  Place sump "the sump" is room within below at 2, 0 underground.
-  Place ancient "the older chamber" is room within below at 3, 0 underground.
-  Place well "the listening well" is room within below at 3, 1 underground.
+  Place forecourt "the forecourt of the howe" is room within front outdoors.
+  Place gallery "the gallery of kings" is room within inner underground.
+  Place horses "the horse-hall" is room within inner underground.
+  Place harness "the harness-store" is room within inner underground.
+  Place bench "the riders' bench" is room within inner underground.
+  Place flutes "the chamber of flutes" is room within inner underground.
+  Place throne "the high chamber" is room within inner underground.
+  Place behind "the room behind the seat" is room within inner underground.
+  Place shaft_foot "the foot of the robbers' shaft" is room within below underground.
+  Place dig "the robbers' dig-camp" is room within below underground.
+  Place sump "the sump" is room within below underground.
+  Place ancient "the older chamber" is room within below underground.
+  Place well "the listening well" is room within below underground.
   Initially Assert unlit(gallery). Initially Assert unlit(horses). Initially Assert unlit(harness). Initially Assert unlit(bench).
   Initially Assert unlit(flutes). Initially Assert unlit(throne). Initially Assert unlit(behind). Initially Assert unlit(shaft_foot).
   Initially Assert unlit(dig). Initially Assert unlit(sump). Initially Assert unlit(ancient). Initially Assert unlit(well).

@@ -12,7 +12,7 @@ class Taught {
   static async start(classId: string, spell = 'drench') {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'tc/site.kyr': `Module tc "Taught" { Place field "Field" is wilderness.
-        Place study "the study" is room within field at 0, 0. Company party "You" of 1 at study.
+        Place study "the study" is room within field. Company party "You" of 1 at study.
         Action read_book(actor: group, reader: member, site: place) "Have {reader} read the drowned book" {
           Requires at(actor, site) and memberOf(reader, actor). Resolve teach(reader, ${spell}).
           Result "{reader} reads the drowned book through.". } }`,

@@ -13,12 +13,12 @@ const marked = (t: Tiny) => rows(t).filter(o => o.aspects.includes('exploration'
 describe('World › The way on', () => {
   // A town of a green and a shrine, and the woods beside it: the edge and, beyond, the ride.
   const town = `
-    Place mere "Mere" is settlement at 0, 0.
-    Place green "the green" is room within mere at 0, 0 outdoors.
-    Place shrine "the shrine" is room within mere at 1, 0 indoors.
-    Place woods "the old woods" is wilderness at 0, 1.
-    Place edge "the edge of the woods" is room within woods at 0, 1 outdoors.
-    Place ride "the old ride" is room within woods at 0, 2 outdoors.
+    Place mere "Mere" is settlement.
+    Place green "the green" is room within mere outdoors.
+    Place shrine "the shrine" is room within mere indoors.
+    Place woods "the old woods" is wilderness.
+    Place edge "the edge of the woods" is room within woods outdoors.
+    Place ride "the old ride" is room within woods outdoors.
     Passage porch "the porch" is door between green and shrine.
     Passage path "the path" is path between green and edge.
     Passage track "the track" is path between edge and ride.
@@ -45,12 +45,12 @@ describe('World › The way on', () => {
   });
   // A site of three rooms: the hall, a recess off it with no way on, and the gallery beyond the hall, seen from it.
   const hold = `
-    Place moor "the moor" is wilderness at 0, 0.
-    Place porch "the porch of the hold" is room within moor at 0, 0 outdoors.
-    Place hold "the old hold" is site within moor at 1, 0.
-    Place hall "the carved hall" is room within hold at 1, 0 indoors.
-    Place recess "the recess" is room within hold at 1, 1 indoors.
-    Place gallery "the gallery" is room within hold at 2, 0 indoors.
+    Place moor "the moor" is wilderness.
+    Place porch "the porch of the hold" is room within moor outdoors.
+    Place hold "the old hold" is site within moor.
+    Place hall "the carved hall" is room within hold indoors.
+    Place recess "the recess" is room within hold indoors.
+    Place gallery "the gallery" is room within hold indoors.
     Passage arch "the arch" is door between porch and hall.
     Passage niche "the niche" is doorway between hall and recess.
     Passage through "the passage" is doorway between hall and gallery.
@@ -69,9 +69,9 @@ describe('World › The way on', () => {
   });
   // The hold again, with a vault beyond the gallery, and a den off the hall, nearer, whose dwellers the company
   // reckons beyond it.
-  const held = hold.replace('Company party', `Place vault "the vault" is room within hold at 3, 0 indoors.
+  const held = hold.replace('Company party', `Place vault "the vault" is room within hold indoors.
     Passage low "the low way" is doorway between gallery and vault.
-    Place den "the den" is room within hold at 0, 1 indoors.
+    Place den "the den" is room within hold indoors.
     Passage gap "the gap" is doorway between hall and den.
     Person brutes "the brutes of the den" at den { Role "brutes". Species ogre. Numbers 4. Level 6.
       Temperament savage. Lair den. }

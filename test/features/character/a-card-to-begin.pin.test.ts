@@ -103,7 +103,7 @@ describe('Character › A card to begin with', () => {
     expect(card(life({ classId: 'mage' }, plain))).toBeUndefined();
   });
   it('sets out carrying the card chosen, worn', async () => {
-    const t = await Tiny.start('Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard. Goal false.',
+    const t = await Tiny.start('Place yard "the yard" is room outdoors. Company party "You" of 1 at yard. Goal false.',
       { horizon: ['arcana'], party: [{ name: 'Wenna', raceId: 'human', classId: 'mage', charm: 'arcanum_sun' }] });
     const held = t.campaign.readout.creatures[0]!.state.inventory!.find(i => i.definition === 'arcanum_sun');
     expect(held?.equipped).toBe(true);

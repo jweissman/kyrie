@@ -9,10 +9,10 @@ import { Tiny } from '../support/tiny';
 // gold and no word anywhere.
 const ford = `
   Place vale "the vale" is settlement.
-  Place store "the store" is room within vale at 0, 0 indoors.
-  Place green "the green" is room within vale at 1, 0 outdoors.
-  Place road "the ford road" is room within vale at 2, 0 outdoors.
-  Place mill "the mill yard" is room within vale at 3, 0 outdoors.
+  Place store "the store" is room within vale indoors.
+  Place green "the green" is room within vale outdoors.
+  Place road "the ford road" is room within vale outdoors.
+  Place mill "the mill yard" is room within vale outdoors.
   Passage door "the store's door" is path between store and green.
   Passage lane "the lane" is path between green and road.
   Passage gate "the ford gate" is path between road and mill opening when dark() "Morrow keeps the ford gate by day.".
@@ -25,8 +25,8 @@ const ford = `
 // In the pit, the grate bolted: nothing to do but wait, and the one act there that waits (OR-10861; #89 to #95:
 // "nothing here bears on your aim").
 const pit = `
-  Place pit "the pit" is room at 0, 0 underground.
-  Place yard "the yard" is room at 1, 0 outdoors.
+  Place pit "the pit" is room underground.
+  Place yard "the yard" is room outdoors.
   Passage grate "the grate" is path between pit and yard opening when not caged(party) "The grate is bolted.".
   Relation caged(group). Initially Assert caged(party).
   Action sit(actor: group) "Sit in the straw and wait" { Requires able(actor) and at(actor, pit) and caged(actor).
@@ -38,10 +38,10 @@ const pit = `
 // Gone below with no light lit, the search to be made above in the daylight (OR-10862; impatient-presser-v3-4, P47:
 // "Your aim waits: nothing that would further it can be done now", the way up beside it).
 const shaft = `
-  Place wood "the wood" is site at 0, 0.
-  Place top "the head of the shaft" is room within wood at 0, 0 outdoors.
-  Place works "the workings" is site at 1, 0.
-  Place foot "the foot of the shaft" is room within works at 1, 0 underground 1 down.
+  Place wood "the wood" is site.
+  Place top "the head of the shaft" is room within wood outdoors.
+  Place works "the workings" is site.
+  Place foot "the foot of the shaft" is room within works underground 1 down.
   Passage rungs "the rungs" is path between top and foot.
   Initially Assert unlit(foot).
   Discovery pin_found "A cloak-pin catches the light." { Found by searching top. }

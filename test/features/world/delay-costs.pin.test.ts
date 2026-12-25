@@ -23,12 +23,12 @@ const content = [{ room: top[1]!, guide: 'mob', dwellers: { id: 'rats', level: 1
   { room: layout.levels[1]!.rooms[0]!, guide: 'mob', dwellers: { id: 'men', level: 2, group: group("the king's men",
     'wary') } }] as DeepContent[];
 const purpose = { dwellers: [{ depth: 0, groups: [group('the rats', 'wary'), group('the gnawers', 'territorial')] }] };
-const kyr = [`  Place mouth "the mouth" is room at 0, 0.`, `  Place hall "the hall" is room at 1, 0.`,
-  `  Place door "the king's door" is room at 2, 0.`, `  Place guards "the guard room" is room at 2, 1.`,
-  `  Place outside "outside" is room at 0, 5.`, `  Relation deepLevelOf(place, place).`,
+const kyr = [`  Place mouth "the mouth" is room.`, `  Place hall "the hall" is room.`,
+  `  Place door "the king's door" is room.`, `  Place guards "the guard room" is room.`,
+  `  Place outside "outside" is room.`, `  Relation deepLevelOf(place, place).`,
   ...['mouth', 'hall', 'door'].map(r => `  Initially Assert deepLevelOf(${r}, pit_top).`),
   `  Initially Assert deepLevelOf(guards, pit_low).`,
-  `  Place pit_top "the top" is room at 5, 5. Place pit_low "the low" is room at 6, 6.`,
+  `  Place pit_top "the top" is room. Place pit_low "the low" is room.`,
   `  Passage out "the way in" is tunnel between outside and mouth taking 1 minute.`,
   `  Passage mouth_hall "the passage" is tunnel between mouth and hall taking 2 minutes.`,
   `  Passage hall_door "the passage" is tunnel between hall and door taking 2 minutes.`,

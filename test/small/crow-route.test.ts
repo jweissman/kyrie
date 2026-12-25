@@ -16,20 +16,20 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 const W = 7, H = 3, town = 7, barrow = 13;
 const land = (o: { lake?: number; fell?: number; road?: string; surveyed?: boolean }) => {
   const cells = [...Array(W * H).keys()].filter(c => c !== o.lake);
-  const tracts = cells.map(c => `Place t${c} "open fields" is room within wild at ${c % W}, ${Math.floor(c / W)} outdoors.`);
+  const tracts = cells.map(c => `Place t${c} "open fields" is room within wild outdoors.`);
   const ways = cells.flatMap(c => LandModel.round({ width: W, height: H }, c).filter(n => n > c && n !== o.lake)
     .map(n => `Passage tw${c}_${n} "the way across country" is overland between t${c} and t${n} taking `
       + `${[c, n].includes(o.fell ?? -1) ? 120 : 30} minutes.`));
   const kyr = `
     Place region "the Reedlands" is region.
-    Place wild "the open country" is wilderness within region at 3, 1.
+    Place wild "the open country" is wilderness within region.
     ${tracts.join('\n')}
     ${ways.join('\n')}
-    Place home "Hithe" is settlement within region at 0, 1.
-    Place green "the green" is room within home at 0, 0 outdoors.
+    Place home "Hithe" is settlement within region.
+    Place green "the green" is room within home outdoors.
     Passage tl_green "the way across country" is overland between t${town} and green taking 10 minutes.
-    Place barrow "Lacrimerecs" is site within region at 6, 1.
-    Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
+    Place barrow "Lacrimerecs" is site within region.
+    Place mouth "a door of stone in a long mound" is room within barrow outdoors.
     Passage tl_mouth "the way across country" is overland between t${barrow} and mouth taking 10 minutes.
     ${o.road ? `Passage drove "the drove road" is road between green and mouth taking ${o.road}.` : ''}
     Entity barrow_told: fact "a barrow out east".

@@ -11,7 +11,7 @@ import { HostTransitions } from '../../src/campaign/host-transitions';
 // writes (a Mercy act naming the transition and its arguments) are one Invocation, invoke(transition, args): the act
 // each is done as is the same, and the world after it the same.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Thing latch "the gate's latch" at yard {
     State down "The latch is down.".
     State up "The latch is up.".

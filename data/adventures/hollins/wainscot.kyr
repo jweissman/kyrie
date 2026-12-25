@@ -3,10 +3,10 @@ Module hollins "Behind the Wainscot" {
   // Behind the skirting of the Hall, between the board and the wall, a town: lanes of lath, stairs cut in the plaster,
   // shops in the gaps where the board has warped, and the Nail, an inn built round a giant's nail driven into a stud.
   // It runs the length of the Hall and on round into the walls of the drawing room and the kitchen.
-  Place skirting "the Skirting" is room within ground_floor at 2, 0.
-  Place button_market "the Button Market" is room within ground_floor at 1, 1.
-  Place nail_room "the Nail" is room within ground_floor at 1, 2.
-  Place bell_walk "the Bell Walk" is room within ground_floor at 3, 2.
+  Place skirting "the Skirting" is room within ground_floor.
+  Place button_market "the Button Market" is room within ground_floor.
+  Place nail_room "the Nail" is room within ground_floor.
+  Place bell_walk "the Bell Walk" is room within ground_floor.
   Passage hall_gap "the gap under the skirting" is crawl between hall_flags and skirting.
   Passage drift_lane "the lane from the drift into the walls" is passage between letterdrift and skirting taking 5 minutes.
   Passage market_lane "Lath Lane" is passage between skirting and button_market taking 5 minutes.

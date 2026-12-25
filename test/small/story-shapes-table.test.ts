@@ -13,11 +13,11 @@ import { WhyProcess } from '../../src/cli/why-process';
 // bound to the host's relation, and the second's due to a condition that reads it (OR-10450: a rule of the host's
 // own had asserted it).
 const base = AssemblyChain.library('kin-come');
-const world = `Place quay "the quay" is room at 0, 0 outdoors.
-  Place slip "the Slip" is room at 1, 0 outdoors.
-  Place ford "the ford" is room at 2, 0 outdoors.
-  Place reeds "the reed-bed below the ford" is room at 3, 0 outdoors.
-  Place elsewhere "far off" is room at 9, 9.
+const world = `Place quay "the quay" is room outdoors.
+  Place slip "the Slip" is room outdoors.
+  Place ford "the ford" is room outdoors.
+  Place reeds "the reed-bed below the ford" is room outdoors.
+  Place elsewhere "far off" is room.
   Passage steps "the slip steps" is path between quay and slip taking 5 minutes.
   Passage lane "the river lane" is path between quay and ford taking 20 minutes.
   Passage bank "the bank" is path between ford and reeds taking 5 minutes.

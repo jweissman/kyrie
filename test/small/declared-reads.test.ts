@@ -10,7 +10,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // a misspelled or undeclared relation had read as an innocent nothing, `mounted` four times in one short probe), with
 // an explicit optional read for one another module may declare. A tiny world played through its acts reads none.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Item coil "a coil of rope" is rope at yard.
   Goal false.`;

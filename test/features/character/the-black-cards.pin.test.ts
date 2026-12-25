@@ -12,7 +12,7 @@ import type { Creature } from '../../../src/creature';
 // carried, a quality one higher, worn two; and a battle technique lent while it is carried, once a day at a cost in
 // blood. Its price and its gift are Kyr's (data/rules/arcana.kyr), each proved here in a fragment on the arcana's own
 // horizon: the kernel, food and sleep, care, belongings, and the arcana.
-const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Place lane "the lane" is room at 1, 0 outdoors. '
+const yard = 'Place yard "the yard" is room outdoors. Place lane "the lane" is room outdoors. '
   + 'Passage gate "the gate" is door between yard and lane. Company party "You" of 1 at yard. Goal false.';
 const one = (gear: string[]) => [{ name: 'Aud', raceId: 'human' as const, classId: 'warrior' as const, gear }];
 async function holding(gear: string[], more = '') {

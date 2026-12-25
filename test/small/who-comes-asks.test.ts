@@ -7,8 +7,8 @@ import { Tiny } from '../support/tiny';
 // their talk until they are answered or left (Comers; Focusing.after; OR-11080). Nothing in the module says they are
 // met: only that they come, and that they have a question.
 const mill = `
-  Place loft "the loft" is room at 0, 0 indoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
+  Place loft "the loft" is room indoors.
+  Place yard "the yard" is room outdoors.
   Passage steps "the loft steps" is stair between loft and yard.
   Company party "You" of 1 at loft.
   Person hob "Hob Tarrow" at yard { Role "a carter". Ancestry human. Peaceable. Pronouns he. }

@@ -17,9 +17,9 @@ import { Played } from '../../support/played';
 // that key does. By the third round the fight says the blows barely bite and offers Flee among the ways out, saying
 // why; pressed on, it stops there once, as it stops for a fall, and pressed on again it goes on.
 const hall = `
-  Place mound "the barrow under the beeches" is site at 0, 0.
+  Place mound "the barrow under the beeches" is site.
   Place halls "the halls of the dead" is level within mound.
-  Place bones "the hall of the bones" is room within halls at 0, 0.
+  Place bones "the hall of the bones" is room within halls.
   Person banshees "the swift banshees" at bones { Role "mourners who never stopped mourning". Species banshee.
     Aspect swift. Numbers 3. Level 1. Temperament savage. Lair bones. }
   Company party "You" of 1 at bones.

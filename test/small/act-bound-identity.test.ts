@@ -27,7 +27,7 @@ const bell = (more = '') => `Module bell "A bell" {
 }`;
 const home = `Module home "Home" {
   Place field "a field" is wilderness.
-  Place barley "the barley" is room within field at 0, 0.
+  Place barley "the barley" is room within field.
   Company party "You" of 1 at barley.
   // Its own wait: the shared rules' (core's) wait too, so its installation stores it as its own_ (ModuleShadow).
   Action wait(actor: group) "Wait by the barley" {
@@ -65,7 +65,7 @@ describe('an act known by its identity (OR-7968)', () => {
     expect(line.slice(done.span!.column! - 1)).toStartWith('ring)');
   });
   it('keeps the line its author wrote where the Kyr is a scene script\'s lowering', () => {
-    const script = ['---', 'id: chime', 'title: A chime', '---', '```kyr', 'Place quay "the quay" is room at 0, 0 outdoors.',
+    const script = ['---', 'id: chime', 'title: A chime', '---', '```kyr', 'Place quay "the quay" is room outdoors.',
       'Action pay(actor: group) "Pay the toll" { Requires able(actor) and not done(nope). Time 1. }', '```',
       'SCENE toll at quay', '*The toll-gate creaks.*', ''].join('\n');
     const kyr = SceneLowering.lower([{ file: 'chime.scene', text: script }], phrases).modules[0]!.kyr;

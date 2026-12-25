@@ -1,13 +1,13 @@
 Module bout "A fight that is not to the death: lads with their fists, a pit-fighter, a band of footpads that breaks" {
-  Place strand "the strand" is room at 0, 0 outdoors.
-  Place slip "the slip" is room at 1, 0 outdoors.
-  Place yard "the yard" is room at 2, 0 outdoors.
-  Place lane "the lane" is room at 3, 0 outdoors.
+  Place strand "the strand" is room outdoors.
+  Place slip "the slip" is room outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage up "the way up the slip" between strand and slip.
   Passage over "the way over to the yard" between strand and yard.
   Passage on "the way on to the lane" between strand and lane.
-  Place quay "the quay" is room at 0, 1 outdoors.
-  Place lockup "the lockup" is room at 0, 2 indoors.
+  Place quay "the quay" is room outdoors.
+  Place lockup "the lockup" is room indoors.
   Passage down "the way down to the quay" between strand and quay.
   Company party "You" of 1 at strand.
   Person lads "the Cawse lads" at strand { Role "three young men with their fists". Ancestry human. Calling commoner.

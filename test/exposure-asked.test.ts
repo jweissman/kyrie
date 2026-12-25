@@ -11,7 +11,7 @@ import { MenuTree } from '../src/frame/menu-tree';
 // strength save, killed a mage of four hit points come out of the badger's bout at two, unasked and unwarned on the
 // page; the acts whose changes strike had been asked about, an exposure resolved by the act's own Resolve had not).
 const gallery = `
-  Place gallery "the gallery" is room at 0, 0.
+  Place gallery "the gallery" is room.
   Company party "You" of 1 at gallery.
   Thing prop "the fallen prop" at gallery { State down "A prop lies across the drift.". State raised "The prop is up.". }
   Initially Assert state(prop, down).

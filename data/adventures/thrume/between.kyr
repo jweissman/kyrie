@@ -1,10 +1,10 @@
 Module thrume "Thrume" {
   Place between "the Between" is region.
-  Place grey_waste "the grey waste" is wilderness within between at 0, 0.
-  Place grey_plain "the grey plain" is room within grey_waste at 0, 0.
-  Place archive "the Archive of Forgotten Things" is room within grey_waste at 1, 0.
-  Place unremembering "the Shore of Unremembering" is room within grey_waste at 0, 1.
-  Place mouth_edge "the edge of the Mouth" is room within grey_waste at 1, 1.
+  Place grey_waste "the grey waste" is wilderness within between.
+  Place grey_plain "the grey plain" is room within grey_waste.
+  Place archive "the Archive of Forgotten Things" is room within grey_waste.
+  Place unremembering "the Shore of Unremembering" is room within grey_waste.
+  Place mouth_edge "the edge of the Mouth" is room within grey_waste.
   Passage archive_walk "the grey walk" is path between grey_plain and archive taking 1 hour.
   Passage shore_walk "the long grey" is path between grey_plain and unremembering taking 1 hour.
   Passage mouth_walk "the last of the grey" is path between unremembering and mouth_edge taking 1 hour.

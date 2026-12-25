@@ -2,7 +2,7 @@ Module calledband "Skell's sons, by name" {
   // Gosse's Company's second pass (GOS-15): `Called` names the members of a band of people as of beasts, and a
   // proud band's price is asked of it as of many.
   Place wharf "the wharf" is settlement.
-  Place shed "the net shed" is room within wharf at 0, 0.
+  Place shed "the net shed" is room within wharf.
   Company party "You" of 1 at shed.
   Person sons "Skell's sons" at shed { Role "three brothers at dice". Ancestry human. Numbers 3.
     Called "Abel", "Cain", "Seth". Temperament proud.

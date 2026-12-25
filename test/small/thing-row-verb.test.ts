@@ -8,7 +8,7 @@ import { QuestionMenu } from '../../src/frame/question-menu';
 // old woman's riddle" were on its first green). A thing that holds more than one act is opened by a row that says so,
 // "Look at …", as a person's is "Talk to …"; what it holds is under it, as before.
 const barrow = `
-  Place forecourt "the forecourt" is room at 0, 0 outdoors.
+  Place forecourt "the forecourt" is room outdoors.
   Company party "You" of 1 at forecourt.
   Thing marks "the marks on the kerb-stones" at forecourt {
     State unread "Marks run along the kerb-stones of the forecourt in the old script.".

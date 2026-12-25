@@ -19,8 +19,8 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // them, each reading is what one never read before would be. The barrow-king's chamber with his thane
 // (test/small/second-assault): a candle's lighting brings two fights after it.
 const howe = `
-  Place flutes "the fluted hall" is room at 0, 0 underground.
-  Place throne "the high chamber" is room at 1, 0 underground.
+  Place flutes "the fluted hall" is room underground.
+  Place throne "the high chamber" is room underground.
   Passage high "the steps up" is steps between flutes and throne.
   Company party "You" of 1 at flutes.
   Person king "the barrow-king" at throne {
@@ -92,9 +92,9 @@ describe('the record, read while a command is under way', () => {
 describe('a journey\'s legs in the record', () => {
   it('are marked after the first, by a session\'s own journey, and are not written', async () => {
     const t = await Tiny.start(`
-      Place yard "the yard" is room at 0, 0 outdoors.
-      Place lane "the lane" is room at 1, 0 outdoors.
-      Place ford "the ford" is room at 2, 0 outdoors.
+      Place yard "the yard" is room outdoors.
+      Place lane "the lane" is room outdoors.
+      Place ford "the ford" is room outdoors.
       Passage gate "the gate" is path between yard and lane.
       Passage bank "the bank" is path between lane and ford.
       Company party "You" of 1 at yard.

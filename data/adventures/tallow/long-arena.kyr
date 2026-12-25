@@ -1,11 +1,11 @@
 Module tallow "Tallow Deep" {
-  Place lc_ring "the drowned ring" is room within l5 at 1, 5.
-  Place lc_wyrm_walk "the scorched walk" is room within l5 at 0, 5.
-  Place lc_war_door "the door of spears" is room within l5 at 0, 6.
+  Place lc_ring "the drowned ring" is room within l5.
+  Place lc_wyrm_walk "the scorched walk" is room within l5.
+  Place lc_war_door "the door of spears" is room within l5.
   Place lc_battle_plane "the Field Without Evening" is plane.
   Place lc_battle_region "the Field Without Evening" is region within lc_battle_plane elsewhere.
-  Place lc_battle_land "the Field Without Evening" is wilderness within lc_battle_region at 0, 0 elsewhere.
-  Place lc_battlefield "the field of the returning" is room within lc_battle_land at 0, 0 outdoors.
+  Place lc_battle_land "the Field Without Evening" is wilderness within lc_battle_region elsewhere.
+  Place lc_battlefield "the field of the returning" is room within lc_battle_land outdoors.
   Initially Assert unlit(lc_ring). Initially Assert unlit(lc_wyrm_walk). Initially Assert unlit(lc_war_door).
   Discovery lc_ring_known "A narrow way behind the Quiet Gallery leads to a ring cut beside a deep pool.".
   Discovery lc_field_known "The door beyond the ring opens on a field where fallen fighters rise again.".

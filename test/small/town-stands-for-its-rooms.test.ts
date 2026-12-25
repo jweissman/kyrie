@@ -10,17 +10,17 @@ import { HexLand } from '../../web/reader/hex-land';
 // its mill, heard of, and a barrow out in the fen: the barrow is a place on the land, the circus is Hythe.
 const reedlands = `
   Place shire "the Reedlands" is region.
-  Place hythe "Hythe" is settlement within shire at 0, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place mill "the mill" is room within hythe at 1, 0 outdoors.
+  Place hythe "Hythe" is settlement within shire.
+  Place green "the green" is room within hythe outdoors.
+  Place mill "the mill" is room within hythe outdoors.
   Passage green_mill "the mill lane" is path between green and mill.
-  Place wagons "the ring of living-wagons" is room within hythe at 2, 0 outdoors.
+  Place wagons "the ring of living-wagons" is room within hythe outdoors.
   Passage mill_wagons "the tenter-field gate" is gate between mill and wagons.
   Entity circus_heard: fact "a circus pitched behind the mill".
   Initially Assert established(circus_heard). Initially Assert leadsTo(circus_heard, wagons).
   Initially Assert knows(party, circus_heard).
-  Place barrow "Lacrimerecs" is site within shire at 1, 0.
-  Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
+  Place barrow "Lacrimerecs" is site within shire.
+  Place mouth "a door of stone in a long mound" is room within barrow outdoors.
   Passage hythe_barrow "the fen road" is road between green and mouth taking 2 hours.
   Company party "You" of 1 at mouth.
   Goal false.`;

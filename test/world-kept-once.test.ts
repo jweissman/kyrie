@@ -13,8 +13,8 @@ class Kept {
   // With one Promise, so that its module keeps a semantic record and every save hands over a fresh copy of it (the
   // page's path as a world of the corpus takes it: without the record the copy is the module itself).
   static readonly kyr = `
-      Place lane "the lane" is room at 0, 0 outdoors.
-      Place hall "the hall" is room at 1, 0.
+      Place lane "the lane" is room outdoors.
+      Place hall "the hall" is room.
       Passage door "the door" is door between lane and hall taking 2 minutes.
       Company party "You" of 1 at lane.
       Person pip "Pip" at lane { Peaceable. }

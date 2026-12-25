@@ -15,7 +15,7 @@ import { EngineHost } from '../../web/engine/engine-host';
 // through the frame as before (PlayerView.resolve).
 const home = `Module home "Home" {
   Place field "a field" is wilderness.
-  Place barley "the barley" is room within field at 0, 0.
+  Place barley "the barley" is room within field.
   Company party "You" of 1 at barley.
   Action wait(actor: group) "Wait by the barley" {
     Requires able(actor). Time 1.

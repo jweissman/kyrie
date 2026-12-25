@@ -1,14 +1,14 @@
 Module longman "The Long Man" {
   Place inside "the galleries" is level within long_man.
-  Place crest "the crest of the Long Man" is room within long_man at 1, 0.
-  Place gauge_head "the gauge stone" is room within long_man at 2, 0.
-  Place gallery "the grey gallery" is room within inside at 1, 1.
-  Place sluice "the sluice chamber" is room within inside at 2, 2.
-  Place rest "the keeper's niche" is room within inside at 0, 1.
-  Place leak "the wet gallery" is room within inside at 1, 2.
-  Place shaft_foot "the foot of the gauge shaft" is room within inside at 2, 1.
+  Place crest "the crest of the Long Man" is room within long_man.
+  Place gauge_head "the gauge stone" is room within long_man.
+  Place gallery "the grey gallery" is room within inside.
+  Place sluice "the sluice chamber" is room within inside.
+  Place rest "the keeper's niche" is room within inside.
+  Place leak "the wet gallery" is room within inside.
+  Place shaft_foot "the foot of the gauge shaft" is room within inside.
   // The clay core, where what the leak made of the clay goes when the leak is shut.
-  Place core "the clay core" is room within inside at 0, 2.
+  Place core "the clay core" is room within inside.
   Initially Assert unlit(gallery). Initially Assert unlit(sluice). Initially Assert unlit(rest). Initially Assert unlit(leak).
   Initially Assert unlit(shaft_foot).
   Passage crest_steps "the steps up the Long Man" is steps between yard and crest taking 20 minutes.

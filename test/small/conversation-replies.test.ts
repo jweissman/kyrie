@@ -14,7 +14,7 @@ const topic = (path: string, id: string) => {
   if (!found) { throw new Error(`Missing ${id} in ${path}`); }
   return found[0];
 };
-const yard = `Place yard "the yard" is room at 0, 0 indoors.
+const yard = `Place yard "the yard" is room indoors.
   Company party "You" of 1 at yard.`;
 const offered = (t: Tiny, id: string) => PlayerView.choices(t.campaign)
   .some(row => (row.action.schema ?? row.action.id) === `t__${id}`);
@@ -24,7 +24,7 @@ describe('consequential answers in Hessel and Gosse’s Company', () => {
   it('lets Pyne prepare for an actual impediment, even if it is learned after his fear', async () => {
     const path = 'data/adventures/hessel/banns.kyr';
     const t = await Tiny.start(`${yard}
-      Place ebbas "Saint Ebba's" is room at 1, 0 indoors.
+      Place ebbas "Saint Ebba's" is room indoors.
       Person pyne "Mr Pyne" at yard { Role "the curate". Peaceable. }
       Discovery rupert_married "Rupert has a wife.".
       Relation pyneReady(group). Relation bannsDone(place). Relation bannsWithdrawn(place).
@@ -44,7 +44,7 @@ describe('consequential answers in Hessel and Gosse’s Company', () => {
   it('lets Hetty choose to speak on Sunday only with the chairmen’s backing', async () => {
     const path = 'data/adventures/hessel/oldtown.kyr';
     const t = await Tiny.start(`${yard}
-      Place ebbas "Saint Ebba's" is room at 1, 0 indoors.
+      Place ebbas "Saint Ebba's" is room indoors.
       Person hetty "Hetty Quiney" at yard { Role "a milliner". Peaceable. }
       Person chairmen "the chairmen" at yard { Role "the chairmen". Peaceable. }
       Discovery rupert_married "Rupert has a wife.".

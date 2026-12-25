@@ -1,22 +1,22 @@
 Module seventhdark "The Seventh Dark" {
   Place country "the Selve country" is region within imbar.
-  Place selve "Selve" is settlement within country at 0, 0.
-  Place meadow "the Selve water-meadow" is wilderness within country at 1, 0.
+  Place selve "Selve" is settlement within country.
+  Place meadow "the Selve water-meadow" is wilderness within country.
   Place inn "the Snuffed Candle" is building within selve.
   Place warden_house "the Warden's house" is building within selve.
   Place ibbotson_house "the Ibbotsons' house" is building within selve.
-  Place road "the Mere road" is room within selve at 0, 0 outdoors.
-  Place row "Selve Row" is room within selve at 1, 0 outdoors.
-  Place taproom "the Snuffed Candle's taproom" is room within inn at 1, 0.
-  Place yard "the inn yard" is room within selve at 2, 0 outdoors.
-  Place kitchen "the Warden's kitchen" is room within warden_house at 0, 0.
-  Place ib_kitchen "the Ibbotsons' kitchen" is room within ibbotson_house at 0, 0.
-  Place nan_door "Nan Brisley's doorstep" is room within selve at 0, 1 outdoors.
-  Place shore "the Selve Water shore" is room within selve at 1, 1 outdoors.
-  Place stile "the meadow stile" is room within meadow at 0, 0 outdoors.
-  Place reedbed "the Reed Margin" is room within meadow at 1, 0 outdoors.
-  Place stones "the Sitting Stones" is room within meadow at 1, 1 outdoors.
-  Place rise "the Rise" is room within meadow at 2, 1 outdoors.
+  Place road "the Mere road" is room within selve outdoors.
+  Place row "Selve Row" is room within selve outdoors.
+  Place taproom "the Snuffed Candle's taproom" is room within inn.
+  Place yard "the inn yard" is room within selve outdoors.
+  Place kitchen "the Warden's kitchen" is room within warden_house.
+  Place ib_kitchen "the Ibbotsons' kitchen" is room within ibbotson_house.
+  Place nan_door "Nan Brisley's doorstep" is room within selve outdoors.
+  Place shore "the Selve Water shore" is room within selve outdoors.
+  Place stile "the meadow stile" is room within meadow outdoors.
+  Place reedbed "the Reed Margin" is room within meadow outdoors.
+  Place stones "the Sitting Stones" is room within meadow outdoors.
+  Place rise "the Rise" is room within meadow outdoors.
   Passage into_row "Selve Row" is road between road and row taking 5 minutes.
   Passage inn_door "the Snuffed Candle's door" is door between row and taproom.
   Passage yard_gate "the inn yard gate" is gate between row and yard.

@@ -2,7 +2,7 @@ Module walk "The Walk of the Milestones" {
 
   // ---- The Bench: the bailiff of the Hundred, who wants the road quiet, and his men. He rides into the first town on the
   // third day, sits in the moot-house, and rides out to the Gathering on the ninth.
-  Place moot_a "The moot-house" is room within town_a at 2, 1.
+  Place moot_a "The moot-house" is room within town_a.
   Passage moot_door "the moot-house door" is door between green_a and moot_a.
   Thing bench_chair "the bailiff's chair" at moot_a {
     State held_dray "A tall chair with the Hundred's ash-and-keys carved on its back, pushed square to the table. It is not comfortable and was not meant to be.".

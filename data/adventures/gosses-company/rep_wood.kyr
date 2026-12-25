@@ -8,14 +8,14 @@ Module pentrice "Gosse's Company" {
   // Gosse, who has directed kings, is beside himself. The company must get everyone back to the lawn by dawn, in the
   // pairs they started in or not; the wood does not much care. It is not harmless: it has a hunt.
   // d = watches since the company first stood on the lawn (e4Start). The night is about ninety watches.
-  Place hollin "Hollin Wood" is wilderness within wend at 5, 1.
-  Place wd_lawn "the wedding lawn" is room within hollin at 1, 2 outdoors.
-  Place wd_edge "the edge of the wood" is room within hollin at 1, 1 outdoors.
-  Place wd_ring "the oak ring" is room within hollin at 2, 1 outdoors.
-  Place wd_glade "the Lord's glade" is room within hollin at 2, 0 outdoors.
-  Place wd_bog "the lantern bog" is room within hollin at 0, 1 outdoors.
-  Place wd_hollow "the pixie's hollow" is room within hollin at 0, 0 outdoors.
-  Place wd_ash "the ash that is a woman" is room within hollin at 1, 0 outdoors.
+  Place hollin "Hollin Wood" is wilderness within wend.
+  Place wd_lawn "the wedding lawn" is room within hollin outdoors.
+  Place wd_edge "the edge of the wood" is room within hollin outdoors.
+  Place wd_ring "the oak ring" is room within hollin outdoors.
+  Place wd_glade "the Lord's glade" is room within hollin outdoors.
+  Place wd_bog "the lantern bog" is room within hollin outdoors.
+  Place wd_hollow "the pixie's hollow" is room within hollin outdoors.
+  Place wd_ash "the ash that is a woman" is room within hollin outdoors.
   Passage wd_a "the green ride" is path between wd_lawn and wd_edge taking 10 minutes.
   Passage wd_b "the track to the oaks" is path between wd_edge and wd_ring taking 20 minutes.
   Passage wd_c "the deer-path to the glade" is path between wd_ring and wd_glade taking 20 minutes.

@@ -21,7 +21,7 @@ describe('the likenesses', () => {
   });
   it('are on the glance the page is given', async () => {
     const t = await start(`
-      Place yard "the yard" is room at 0, 0 outdoors.
+      Place yard "the yard" is room outdoors.
       Company party "You" of 1 at yard.
       Person mother "your mother" at yard { Role "your mother". Peaceable. Pronouns she. }
       Initially Assert expects(mother, party).

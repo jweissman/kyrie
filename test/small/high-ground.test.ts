@@ -43,9 +43,9 @@ describe('the high ground', () => {
   });
   it('reads the height from the ways that meet where the company stands, never a tag', async () => {
     const t = await Tiny.start(`
-  Place hall "the hall" is room at 0, 0.
-  Place gallery "the gallery" is room at 0, 1.
-  Place yard "the yard" is room at 1, 0.
+  Place hall "the hall" is room.
+  Place gallery "the gallery" is room.
+  Place yard "the yard" is room.
   Passage up "the stair" is stair between hall and gallery.
   Passage out "the door" is door between hall and yard.
   Company party "You" of 1 at hall.

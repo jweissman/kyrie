@@ -40,8 +40,7 @@ describe('a journey, for a test', () => {
   }, 60000);
   it('waits by the days of a module installed late, counted from the first morning after', async () => {
     const files: Record<string, string> = {
-      'late/a/site.kyr': `Module a "A" { Place field "Field" is wilderness. Place room "Room" is room within field
-        at 0, 0. Company party "You" of 1 at room. Goal false. }`,
+      'late/a/site.kyr': `Module a "A" { Place field "Field" is wilderness. Place room "Room" is room within field. Company party "You" of 1 at room. Goal false. }`,
       'late/a/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'] }),
       'late/b/site.kyr': `Module b "B" { Place yard "Yard" is site. Relation struck().
         Rule strike when watch(clock) >= 6 { Assert struck(). } Goal false. }`,

@@ -55,7 +55,7 @@ describe('a drawn country\'s declarations made as values', () => {
     expect(ways).toBeGreaterThan(seeds.length * 20);
   }, 900000);
   it('refuses a malformed value as the text is refused, naming what it is', () => {
-    const kyr = (when: string) => `Module t "t" { Place yard "the yard" is room at 0, 0 outdoors.
+    const kyr = (when: string) => `Module t "t" { Place yard "the yard" is room outdoors.
   Observe o at yard when ${when} "".
   Goal false. }`;
     const check = (m: Module) => new ModuleCompiler(RuntimeCapabilities.signatures, false).validate(m);

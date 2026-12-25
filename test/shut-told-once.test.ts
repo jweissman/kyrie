@@ -14,8 +14,8 @@ class Shut {
   static readonly words = 'The gaol door is shut. Visitors between ten and four.';
   static async start(first = '') {
     const kyr = `Module p "Shut" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Place close "the Close" is room within field at 1, 0.
-        Place gaol "the gaol" is room within field at 2, 0.
+        Place yard "the yard" is room within field. Place close "the Close" is room within field.
+        Place gaol "the gaol" is room within field.
         Passage gate "the Close gate" is door between yard and close.
         Passage gaol_door "the gaol door" is door between close and gaol ${first}opening when false ${JSON.stringify(Shut.words)}.
         Company party "You" of 1 at yard. }`;

@@ -36,7 +36,7 @@ const witness = (id: string) => {
   if (!found) { throw new Error(`No witness for ${id}`); }
   return found;
 };
-const yard = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.`;
+const yard = `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.`;
 const reflection = (t: Tiny) => PlayerFrame.of(t.campaign).rows
   .find(row => row.action.schema === 't__seat_reflection');
 const sketch = readFileSync('data/goings-on/theemptyseat/NOTES.md', 'utf8').split('## Act III sketch:')[1]!;

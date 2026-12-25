@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 // to someone, by its `with`, its Speaker or a Speaker it binds, is offered while they are awake, as talk is; what is
 // done to a sleeper is done `before` them, spoken with no one.
 const pound = (more = '') => `
-  Place pound "the pound" is room at 0, 0.
+  Place pound "the pound" is room.
   Company party "You" of 1 at pound.
   Person abel "Abel" at pound { Role "the pound's keeper". Ancestry human. Peaceable. Pronouns he. }
   Initially Assert willing(abel, party). Initially Set hire(abel) to 0.

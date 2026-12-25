@@ -1,23 +1,23 @@
 Module dryfleet "The Sea Is Late" {
   Place country "the Seaward Flat" is region within imbar.
-  Place landfall "Landfall" is settlement within country at 0, 0.
-  Place flat "the dry sea" is wilderness within country at 1, 0.
-  Place fleet_site "the Dry Fleet" is site within country at 2, 0.
-  Place rise_site "the Tern Rise" is site within country at 3, 0.
-  Place road "the Landfall road" is room within landfall at 0, 0 outdoors.
-  Place wall "the harbour wall" is room within landfall at 1, 0 outdoors.
-  Place quay "the quay" is room within landfall at 1, 1 outdoors.
-  Place shed "Carrick's cutter-shed" is room within landfall at 0, 1.
-  Place slip "the foot of the slipway" is room within landfall at 2, 1 outdoors.
-  Place gardens "the clam gardens" is room within flat at 0, 0 outdoors.
-  Place landing "the Fleet's landing" is room within fleet_site at 0, 0 outdoors.
-  Place street "Hull Street" is room within fleet_site at 1, 0 outdoors.
-  Place wet_bar "the Wet Bar" is room within fleet_site at 2, 0.
-  Place keel_hold "the Cormorant's keel-hold" is room within fleet_site at 2, 1.
-  Place lace_hold "the Brightwork's hold" is room within fleet_site at 1, 1.
-  Place stage "the Pleasance's stage" is room within fleet_site at 3, 0.
-  Place light_foot "the foot of the Tern Light" is room within rise_site at 0, 0.
-  Place lamp_room "the lamp room" is room within rise_site at 1, 0.
+  Place landfall "Landfall" is settlement within country.
+  Place flat "the dry sea" is wilderness within country.
+  Place fleet_site "the Dry Fleet" is site within country.
+  Place rise_site "the Tern Rise" is site within country.
+  Place road "the Landfall road" is room within landfall outdoors.
+  Place wall "the harbour wall" is room within landfall outdoors.
+  Place quay "the quay" is room within landfall outdoors.
+  Place shed "Carrick's cutter-shed" is room within landfall.
+  Place slip "the foot of the slipway" is room within landfall outdoors.
+  Place gardens "the clam gardens" is room within flat outdoors.
+  Place landing "the Fleet's landing" is room within fleet_site outdoors.
+  Place street "Hull Street" is room within fleet_site outdoors.
+  Place wet_bar "the Wet Bar" is room within fleet_site.
+  Place keel_hold "the Cormorant's keel-hold" is room within fleet_site.
+  Place lace_hold "the Brightwork's hold" is room within fleet_site.
+  Place stage "the Pleasance's stage" is room within fleet_site.
+  Place light_foot "the foot of the Tern Light" is room within rise_site.
+  Place lamp_room "the lamp room" is room within rise_site.
   Passage harbour_way "the road to the wall" is path between road and wall taking 10 minutes.
   Passage quay_steps "the steps to the quay" is steps between wall and quay.
   Passage shed_door "the cutter-shed's door" is doorway between quay and shed.

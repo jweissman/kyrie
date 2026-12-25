@@ -38,7 +38,7 @@ SCENE THE CELLAR at cellar
 `;
 const lowered = (text: string): string => SceneLowering.texts([{ file: 'cellar.scene', text }], phrases)[0]!.kyr;
 const body = (kyr: string): string => kyr.trimEnd().split('\n').slice(1, -1).join('\n');
-const prelude = 'Place cellar "the cellar" is room at 0, 0. Place yard "the yard" is room at 1, 0 outdoors.\n'
+const prelude = 'Place cellar "the cellar" is room. Place yard "the yard" is room outdoors.\n'
   + 'Company party "You" of 1 at cellar.';
 const refused = (text: string): string => {
   try { lowered(text); } catch (e) { return (e as Error).message; }

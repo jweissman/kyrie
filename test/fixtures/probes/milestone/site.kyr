@@ -1,6 +1,6 @@
 Module milestone "A well, and what a company grows by" {
   Place yard "the yard" is wilderness.
-  Place well_head "the well-head" is room within yard at 0, 0.
+  Place well_head "the well-head" is room within yard.
   Company party "You" of 1 at well_head.
   Thing bucket "the well bucket" at well_head {
     State down "A bucket hangs down the well on its rope.".

@@ -50,21 +50,21 @@ Module circus "Wapshott's Peregrine Circus" {
   Relation offstage(entity).
   Rule exit_stage when offstage(?p) and at(?p, ?q) { Retract at(?p, ?q). }
 
-  Place tober_a "Wapshott's ground" is room within town_a at 5, 1.
-  Place ring_a "the big top" is room within town_a at 6, 1 indoors.
-  Place yard_a "the backyard of the circus" is room within town_a at 6, 2.
-  Place wagons_a "the ring of living-wagons" is room within town_a at 6, 0.
-  Place beasts_a "the menagerie tent" is room within town_a at 5, 2 indoors.
-  Place tober_b "Wapshott's ground" is room within town_b at 5, 1.
-  Place ring_b "the big top" is room within town_b at 6, 1 indoors.
-  Place yard_b "the backyard of the circus" is room within town_b at 6, 2.
-  Place wagons_b "the ring of living-wagons" is room within town_b at 6, 0.
-  Place beasts_b "the menagerie tent" is room within town_b at 5, 2 indoors.
-  Place tober_c "Wapshott's ground" is room within town_c at 5, 1.
-  Place ring_c "the big top" is room within town_c at 6, 1 indoors.
-  Place yard_c "the backyard of the circus" is room within town_c at 6, 2.
-  Place wagons_c "the ring of living-wagons" is room within town_c at 6, 0.
-  Place beasts_c "the menagerie tent" is room within town_c at 5, 2 indoors.
+  Place tober_a "Wapshott's ground" is room within town_a.
+  Place ring_a "the big top" is room within town_a indoors.
+  Place yard_a "the backyard of the circus" is room within town_a.
+  Place wagons_a "the ring of living-wagons" is room within town_a.
+  Place beasts_a "the menagerie tent" is room within town_a indoors.
+  Place tober_b "Wapshott's ground" is room within town_b.
+  Place ring_b "the big top" is room within town_b indoors.
+  Place yard_b "the backyard of the circus" is room within town_b.
+  Place wagons_b "the ring of living-wagons" is room within town_b.
+  Place beasts_b "the menagerie tent" is room within town_b indoors.
+  Place tober_c "Wapshott's ground" is room within town_c.
+  Place ring_c "the big top" is room within town_c indoors.
+  Place yard_c "the backyard of the circus" is room within town_c.
+  Place wagons_c "the ring of living-wagons" is room within town_c.
+  Place beasts_c "the menagerie tent" is room within town_c indoors.
 
   // Each ground's tents and wagons are there only while the circus is: no way of theirs is open till it comes.
   Query pitchedAt(p: place) means groundOf(p, ?g) and here(?g).

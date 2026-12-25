@@ -1,9 +1,9 @@
 Module p "A quay, a warehouse, and a lady" {
   Place port "the port" is settlement.
-  Place quay "the quay" is room within port at 0, 0.
+  Place quay "the quay" is room within port.
   Place warehouse "the warehouse" is building within port.
-  Place floor "the warehouse floor" is room within warehouse at 0, 0.
-  Place loft "the warehouse loft" is room within warehouse at 1, 0.
+  Place floor "the warehouse floor" is room within warehouse.
+  Place loft "the warehouse loft" is room within warehouse.
   Company party "You" of 1 at quay.
   // A climb from one area to another changes level, whatever the levels are called: no finding.
   Passage hoist_ladder "the hoist ladder" is ladder between quay and loft.
@@ -11,7 +11,7 @@ Module p "A quay, a warehouse, and a lady" {
   Passage inner_stair "the inner stair" is stair between floor and loft.
   Passage warehouse_door "the warehouse door" is door between quay and floor.
   // A ladder within one level, up onto the stacks (Behind the Wainscot's 4): no finding.
-  Place stacks "the top of the stacks" is room within warehouse at 0, 1.
+  Place stacks "the top of the stacks" is room within warehouse.
   Passage stack_ladder "the stack ladder" is ladder between floor and stacks.
   // A role that names its person again: a finding.
   Person wenlock "Wenlock" at quay { Role "Lady Wenlock of the quay". Peaceable. }

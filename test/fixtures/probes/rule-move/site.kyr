@@ -1,7 +1,7 @@
 Module rulemove "The iron door and the oubliette" {
   Place tomb "the tomb" is site.
-  Place hall "the door hall" is room within tomb at 0, 0.
-  Place pit "the oubliette" is room within tomb at 1, 0.
+  Place hall "the door hall" is room within tomb.
+  Place pit "the oubliette" is room within tomb.
   // The only way into the pit is the floor falling under the company: no way goes down, a shaft goes up.
   Passage shaft "the oubliette shaft" is shaft between pit and hall one way needing climbing or rope.
   Company party "You" of 1 at hall.

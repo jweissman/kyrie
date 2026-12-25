@@ -13,7 +13,7 @@ async function chart(terrain: string | undefined, seed: string, more = '') {
       ${terrain ? `Initially Assert terrain(reach, ${terrain}).` : ''}
       ${body}
       ${more}
-      Place deck "the deck" is room within i1 at 0, 0. Company party "You" of 1 at deck. }`;
+      Place deck "the deck" is room within i1. Company party "You" of 1 at deck. }`;
   const s = (await Tiny.start(kyr, { seed, horizon: [] })).session;
   const module = s.campaign.world.module, region = module.entities.find(e => e.id.endsWith('reach'))!.id;
   return { land: AuthoredLand.of(module, region)!, ids: places.map(i => module.entities.find(e => e.id.endsWith(`i${i}`))!.id) };

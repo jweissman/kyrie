@@ -24,16 +24,16 @@ const coins = (at: string) => DeepRooms.coins(at, 9).join('\n');
 const purse = (at: string) => `Item purse "a mouldy purse" is steel_coin at ${at}.`;
 const gather = (at: string) => `change_thing(t__${at}_coins_gather)`;
 // A vault and nothing else in it; a hall with ways on; an ossuary with someone in it who means harm.
-const vault = `Place vault "the vault" is room at 0, 0 indoors. Company party "You" of 1 at vault. Goal false.`;
-const mine = `Place fell "the fell" is room at 0, 0 outdoors. Place works "the old works" is site at 1, 0.
-  Place hall "the hall" is room within works at 1, 0 underground.
-  ${metals.slice(0, 5).map((m, i) => `Place way${i} "the ${m} room" is room within works at ${i}, 2 underground.
+const vault = `Place vault "the vault" is room indoors. Company party "You" of 1 at vault. Goal false.`;
+const mine = `Place fell "the fell" is room outdoors. Place works "the old works" is site.
+  Place hall "the hall" is room within works underground.
+  ${metals.slice(0, 5).map((m, i) => `Place way${i} "the ${m} room" is room within works underground.
   Passage to${i} "the cutting" is path between hall and way${i}.`).join('\n  ')}
   Passage mouth "the mouth" is path between fell and hall.
   Company party "You" of 1 at fell. Goal false.`;
 const ossuary = `Place town "the halls" is site.
-  Place crypt "the crypt" is room within town at 0, 0 underground 1 down.
-  Place bones "the ossuary" is room within town at 1, 0 underground 1 down.
+  Place crypt "the crypt" is room within town underground 1 down.
+  Place bones "the ossuary" is room within town underground 1 down.
   Passage arch "a low arch" is path between crypt and bones.
   Company party "You" of 1 at crypt.
   Person raiser "the man with the black candle" at bones { Role "a grave-robber". Ancestry human. Calling mage. Level 2.

@@ -9,21 +9,21 @@ Module pentrice "Gosse's Company" {
   Entity hat_gone: fact "Absalom Gosse went west to Pentrice bareheaded: the players' hat never came back to him.".
   // ── The country ─────────────────────────────────────────────────────────────────────────────────────────────────
   Place vale "the vale of the Arle" is region.
-  Place west_road "the West Road" is wilderness within vale at 0, 1.
-  Place pentrice "Pentrice" is settlement within vale at 1, 1.
-  Place soke "the Soke" is settlement within vale at 1, 2.
-  Place road_end "the West Road above Pentrice" is room within west_road at 0, 0 outdoors.
+  Place west_road "the West Road" is wilderness within vale.
+  Place pentrice "Pentrice" is settlement within vale.
+  Place soke "the Soke" is settlement within vale.
+  Place road_end "the West Road above Pentrice" is room within west_road outdoors.
   Passage west_road_way "the West Road" is road between road_end and westgate taking 1 hour.
   // ── Pentrice, the City ──────────────────────────────────────────────────────────────────────────────────────────
-  Place westgate "the Westgate" is room within pentrice at 0, 1 outdoors.
-  Place chepe "the Chepe" is room within pentrice at 1, 1 outdoors.
-  Place guildhall_square "Guildhall Square" is room within pentrice at 2, 1 outdoors.
-  Place close "the Minster Close" is room within pentrice at 3, 1 outdoors.
-  Place row "Paternoster Row" is room within pentrice at 1, 0 outdoors.
-  Place hill "Hill Street" is room within pentrice at 2, 0 outdoors.
-  Place mayor_garden "the Lord Mayor's garden" is room within pentrice at 3, 0 outdoors.
-  Place gullet "the Gullet" is room within pentrice at 1, 2 outdoors.
-  Place water_stairs "the Water Stairs" is room within pentrice at 1, 3 outdoors.
+  Place westgate "the Westgate" is room within pentrice outdoors.
+  Place chepe "the Chepe" is room within pentrice outdoors.
+  Place guildhall_square "Guildhall Square" is room within pentrice outdoors.
+  Place close "the Minster Close" is room within pentrice outdoors.
+  Place row "Paternoster Row" is room within pentrice outdoors.
+  Place hill "Hill Street" is room within pentrice outdoors.
+  Place mayor_garden "the Lord Mayor's garden" is room within pentrice outdoors.
+  Place gullet "the Gullet" is room within pentrice outdoors.
+  Place water_stairs "the Water Stairs" is room within pentrice outdoors.
   Passage westgate_street "Westgate Street" is path between westgate and chepe taking 5 minutes.
   Passage cheap_side "Cheap Side" is path between chepe and guildhall_square taking 5 minutes.
   Passage minster_lane "Minster Lane" is path between guildhall_square and close taking 5 minutes.
@@ -35,73 +35,73 @@ Module pentrice "Gosse's Company" {
   // ── The Painted Moon, by the Westgate ───────────────────────────────────────────────────────────────────────────
   Place moon "the Painted Moon" is building within pentrice.
   Place moon_upper "the stable loft" is level within moon.
-  Place moon_yard "the yard of the Painted Moon" is room within moon at 0, 0 outdoors.
-  Place moon_taproom "the Painted Moon's taproom" is room within moon at 1, 0.
-  Place moon_loft "the loft over the Moon's stables" is room within moon_upper at 0, 0.
+  Place moon_yard "the yard of the Painted Moon" is room within moon outdoors.
+  Place moon_taproom "the Painted Moon's taproom" is room within moon.
+  Place moon_loft "the loft over the Moon's stables" is room within moon_upper.
   Passage moon_arch "the Moon's archway" is arch between westgate and moon_yard.
   Passage moon_door "the Moon's back door" is door between moon_yard and moon_taproom.
   Passage loft_stair "the loft stair" is stair between moon_yard and moon_loft.
   Discovery riot_rumour "Forty years ago there was a riot at the Wheel during a performance by Gosse's Company, and the City banned Absalom Gosse; the Office of Plain Speech was founded after it." { Known by bascombe. }
   // ── The Office of Plain Speech, Guildhall Square ────────────────────────────────────────────────────────────────
   Place office "the Office of Plain Speech" is building within pentrice.
-  Place office_hall "the Office's hall" is room within office at 0, 0.
-  Place master_room "the Master's room" is room within office at 1, 0.
+  Place office_hall "the Office's hall" is room within office.
+  Place master_room "the Master's room" is room within office.
   Passage office_doors "the Office's doors" is doorway between guildhall_square and office_hall.
   Passage master_door "the Master's door" is door between office_hall and master_room.
   // ── The Close: the minster, the choir school, the canon's house ─────────────────────────────────────────────────
   Place minster "the minster" is building within pentrice.
   Place minster_tower "the minster tower" is level within minster.
-  Place nave "the minster nave" is room within minster at 0, 0.
-  Place bell_loft "the minster bell-loft" is room within minster_tower at 0, 0.
+  Place nave "the minster nave" is room within minster.
+  Place bell_loft "the minster bell-loft" is room within minster_tower.
   Passage west_door "the minster's west door" is doorway between close and nave.
   Passage tower_stair "the tower stair" is stair between nave and bell_loft.
   Place choir_school "the choir school" is building within pentrice.
-  Place school_yard "the choir school yard" is room within choir_school at 0, 0 outdoors.
+  Place school_yard "the choir school yard" is room within choir_school outdoors.
   Passage school_gate "the choir school gate" is gate between close and school_yard.
   Place canonry "Canon Mallory's house" is building within pentrice.
-  Place canon_study "Canon Mallory's study" is room within canonry at 0, 0.
+  Place canon_study "Canon Mallory's study" is room within canonry.
   Passage canon_door "Canon Mallory's door" is door between close and canon_study.
   // ── Paternoster Row: the Owl and Inchbald's ─────────────────────────────────────────────────────────────────────
   Place owl "the Owl" is building within pentrice.
-  Place owl_room "the Owl's long room" is room within owl at 0, 0.
+  Place owl_room "the Owl's long room" is room within owl.
   Passage owl_door "the Owl's door" is door between row and owl_room.
   Place inchbalds "Inchbald's printing-house" is building within pentrice.
-  Place press_room "Inchbald's press-room" is room within inchbalds at 0, 0.
+  Place press_room "Inchbald's press-room" is room within inchbalds.
   Passage press_door "Inchbald's door" is door between row and press_room.
   // ── The Hill: the Orde house, and the conduit house ─────────────────────────────────────────────────────────────
   Place orde_house "the Orde house" is building within pentrice.
-  Place orde_parlour "the Orde house's parlour" is room within orde_house at 0, 0.
-  Place orde_area "the area of the Orde house" is room within orde_house at 0, 1 outdoors.
+  Place orde_parlour "the Orde house's parlour" is room within orde_house.
+  Place orde_area "the area of the Orde house" is room within orde_house outdoors.
   Passage area_steps "the area steps" is steps between hill and orde_area.
   Passage orde_door "the Orde house's door" is door between hill and orde_parlour.
   Place conduit_house "the conduit house" is building within pentrice.
-  Place conduit_room "inside the conduit house" is room within conduit_house at 0, 0.
+  Place conduit_room "inside the conduit house" is room within conduit_house.
   Passage conduit_door "the conduit house door" is door between hill and conduit_room.
   // ── The Mayor's Room, Fallow's house ────────────────────────────────────────────────────────────────────────────
   Place mayors_room "the Mayor's Room" is building within pentrice.
-  Place mayors_hall "the Mayor's Room" is room within mayors_room at 0, 0.
+  Place mayors_hall "the Mayor's Room" is room within mayors_room.
   Passage mayors_door "the Mayor's Room's doors" is doorway between chepe and mayors_hall.
   // ── The Soke, over the Arle ─────────────────────────────────────────────────────────────────────────────────────
-  Place soke_landing "the Soke landing" is room within soke at 0, 0 outdoors.
-  Place soke_lane "Soke Lane" is room within soke at 1, 0 outdoors.
+  Place soke_landing "the Soke landing" is room within soke outdoors.
+  Place soke_lane "Soke Lane" is room within soke outdoors.
   Passage landing_lane "the landing lane" is path between soke_landing and soke_lane taking 5 minutes.
   Place wheel_house "the Wheel" is building within soke.
   Place wheel_below "the cellarage under the stage" is level within wheel_house.
-  Place wheel "the Wheel" is room within wheel_house at 0, 0 outdoors.
-  Place tiring_house "the Wheel's tiring-house" is room within wheel_house at 1, 0.
-  Place under_stage "under the stage" is room within wheel_below at 0, 0.
+  Place wheel "the Wheel" is room within wheel_house outdoors.
+  Place tiring_house "the Wheel's tiring-house" is room within wheel_house.
+  Place under_stage "under the stage" is room within wheel_below.
   Passage wheel_gate "the Wheel's gate" is gate between soke_lane and wheel.
   Passage tiring_door "the tiring-house door" is door between wheel and tiring_house.
   Passage trap_ladder "the ladder under the stage" is ladder between tiring_house and under_stage.
   Place bear_garden "the bear-garden" is building within soke.
-  Place bear_pen "the bear-garden" is room within bear_garden at 0, 0 outdoors.
+  Place bear_pen "the bear-garden" is room within bear_garden outdoors.
   Passage garden_palings "the bear-garden gate" is gate between soke_lane and bear_pen.
   // The river: by boat, while the watermen row; at low water in the evening, by the old weir, for those who know it.
   Passage ferry "the watermen's boats" is ferry between water_stairs and soke_landing taking 10 minutes
     opening when not watermenStrike(pentrice) "The watermen sit on the Stairs with their oars across their knees and their caps on the back of their heads, and do not shout. Their boats are drawn up and chained.".
   Discovery weir_known "Below the Water Stairs there is an old weir across the Arle, and at low water in the evening you can walk it to the Soke on the stones, if you know where they are and keep your feet." { Known by garlick, tolly. }
   // The weir is two walks with the stones in the middle, where the mill-race comes in and something lives under it.
-  Place weir_stones "the weir stones" is room within pentrice at 1, 4 outdoors.
+  Place weir_stones "the weir stones" is room within pentrice outdoors.
   Passage weir_path "the weir's last stones" is path between water_stairs and weir_stones taking 15 minutes hidden until weir_known
     opening when hour(clock) >= 16 or hour(clock) < 2 "The weir is under a yard of brown water, running fast. At low water, from the evening until the small hours, the stones come up.".
   Passage weir_soke "the old weir" is path between weir_stones and soke_lane taking 15 minutes hidden until weir_known

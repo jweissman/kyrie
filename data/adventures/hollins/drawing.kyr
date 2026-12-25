@@ -2,10 +2,10 @@ Module hollins "Behind the Wainscot" {
   // ── The Drawing Room ──────────────────────────────────────────────────────────────────────────────────────────────
   // The Carpet is a plain between the door and the fire; the colliers' Hearth is in the grate; the Keys live in the
   // piano against the north wall, reached from the top of the skirting by a plank; the tea table stands by the sofa.
-  Place carpet "the Carpet" is room within ground_floor at 4, 2.
-  Place hearth "the Hearth" is room within ground_floor at 5, 2.
-  Place piano_keys "the keyboard of the piano" is room within ground_floor at 4, 3.
-  Place tea_table "the tea table" is room within ground_floor at 5, 3.
+  Place carpet "the Carpet" is room within ground_floor.
+  Place hearth "the Hearth" is room within ground_floor.
+  Place piano_keys "the keyboard of the piano" is room within ground_floor.
+  Place tea_table "the tea table" is room within ground_floor.
   Passage drawing_door "the drawing-room door" is passage between hall_flags and carpet taking 10 minutes.
   Passage grate_walk "the wall-way to the grate" is passage between skirting and hearth taking 20 minutes.
   Passage hearth_edge "the fender" is passage between carpet and hearth taking 5 minutes.

@@ -6,14 +6,14 @@
   // platform will not run without, and each such thing is a finding in the report.
   Place system "the Tethys system" is region.
   Place halcyon "Halcyon Station" is settlement within system.
-  Place dock "Halcyon's docking ring" is room within halcyon at 0, 0 indoors.
-  Place concourse "the station concourse" is room within halcyon at 1, 0 indoors.
-  Place ops "station operations" is room within halcyon at 2, 0 indoors.
+  Place dock "Halcyon's docking ring" is room within halcyon indoors.
+  Place concourse "the station concourse" is room within halcyon indoors.
+  Place ops "station operations" is room within halcyon indoors.
   Place surface "the surface of Tethys IV" is wilderness within system.
-  Place pad "the landing pad on Tethys IV" is room within surface at 0, 0 outdoors.
+  Place pad "the landing pad on Tethys IV" is room within surface outdoors.
   Place outpost "the survey outpost" is site within surface.
-  Place airlock "the outpost airlock" is room within outpost at 0, 0 indoors.
-  Place lab "the outpost laboratory" is room within outpost at 1, 0 indoors.
+  Place airlock "the outpost airlock" is room within outpost indoors.
+  Place lab "the outpost laboratory" is room within outpost indoors.
   Passage ring "the ring corridor" is path between dock and concourse.
   Passage lift "the ops lift" is path between concourse and ops.
   Passage shuttle "the shuttle run to Tethys IV" is road between dock and pad taking 6 hours.

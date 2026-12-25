@@ -16,10 +16,10 @@ import { GoldBreach } from '../../support/gold-breach';
 // undertaking, and the gear set back in the orrery teaches astronomy and shows the Wandering Star coming back.
 describe('the undercroft, staged', () => {
   const shrine = (given = '') => `Module t "A shrine in a storm" {
-  Place cellar "the undercroft" is room at 0, 0 underground.
-  Place shrine "the shrine" is room at 0, 1 indoors.
-  Place passage "the long passage" is room at 1, 0 underground.
-  Place forecourt "the forecourt" is room at 2, 0 underground.
+  Place cellar "the undercroft" is room underground.
+  Place shrine "the shrine" is room indoors.
+  Place passage "the long passage" is room underground.
+  Place forecourt "the forecourt" is room underground.
   Passage on "the low way" is passage between passage and forecourt.
   Initially Assert unlit(cellar).
   Company party "You" of 1 at cellar.
@@ -127,10 +127,10 @@ ${given}  }
 // own drama leads, and how the keeper is answered is no fork left unled (OR-11112).
 describe("the undercroft's knot", () => {
   const shrine = `Module t "A shrine in a storm" {
-  Place cellar "the undercroft" is room at 0, 0 underground.
-  Place shrine "the shrine" is room at 0, 1 indoors.
-  Place passage "the long passage" is room at 1, 0 underground.
-  Place forecourt "the forecourt" is room at 2, 0 underground.
+  Place cellar "the undercroft" is room underground.
+  Place shrine "the shrine" is room indoors.
+  Place passage "the long passage" is room underground.
+  Place forecourt "the forecourt" is room underground.
   Passage on "the low way" is passage between passage and forecourt.
   Passage lane "the lane up to the shrine" is passage between forecourt and shrine.
   Initially Assert unlit(cellar). Initially Assert contested(cellar).

@@ -5,8 +5,8 @@ Module quittance "Quittance" {
     On discuss { Assert knows(actor, seat_witness). }
   }
   // ── Where rewards wait until they are given ─────────────────────────────────────────────────────────────
-  Place beyond_map "beyond the map" is wilderness within qcountry at 9, 9.
-  Place nowhere "nowhere" is room within beyond_map at 0, 0.
+  Place beyond_map "beyond the map" is wilderness within qcountry.
+  Place nowhere "nowhere" is room within beyond_map.
   Item pass_slip is policy_of_passage at nowhere.
   // ── How the company came in ─────────────────────────────────────────────────────────────────────────────
   // inCity(party) is true once the company has entered by any way; it opens the Arch's inner mouth (to leave and to

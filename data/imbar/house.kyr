@@ -4,8 +4,8 @@ Module canon "Imbar and the planes" {
   // within it, joined to its threshold.
   Place infinite_library "the Infinite Library" is plane.
   Place infinite_library_region "the Infinite Library" is region within infinite_library elsewhere.
-  Place infinite_library_land "the threshold of the Library" is wilderness within infinite_library_region at 0, 0 elsewhere.
-  Place infinite_library_threshold "the threshold of the Library" is room within infinite_library_land at 0, 0.
+  Place infinite_library_land "the threshold of the Library" is wilderness within infinite_library_region elsewhere.
+  Place infinite_library_threshold "the threshold of the Library" is room within infinite_library_land.
   Observe infinite_library_seen at infinite_library_threshold when true "Shelves of books on every side, going away further than you can see.".
 
   // ── The College of Dun Rì, and its House of Doors ────────────────────────────────────────────────────────────────
@@ -27,8 +27,8 @@ Module canon "Imbar and the planes" {
   // canon builds of it.
   Place house_upper "the upper House" is plane.
   Place house_upper_region "the upper House" is region within house_upper elsewhere.
-  Place house_upper_land "the first gallery" is wilderness within house_upper_region at 0, 0 elsewhere.
-  Place house_upper_threshold "the first gallery" is room within house_upper_land at 0, 0.
+  Place house_upper_land "the first gallery" is wilderness within house_upper_region elsewhere.
+  Place house_upper_threshold "the first gallery" is room within house_upper_land.
   Observe house_upper_seen at house_upper_threshold when true "A long gallery with doors down both sides of it, every one of them shut.".
   Goal true.
 }

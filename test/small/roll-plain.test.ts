@@ -10,7 +10,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // wood-wardens, who regulate who cuts what …; Hesper Lowe, …; and Jem Pudding, the players' clown" was one sentence
 // of five semicolons). Three are said each in a sentence with what they are; the rest by name, in one more.
 const green = (people: string[]) => `
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
   ${people.map((p, i) => `Person p${i} "${p.split(':')[0]}" at green { Role "${p.split(':')[1]}". Ancestry human. Peaceable. }`)
     .join('\n  ')}

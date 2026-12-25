@@ -7,7 +7,7 @@ import { Played } from '../support/played';
 describe('an ambush lost', () => {
   it('says once that its foe comes at the company', async () => {
     const t = await Tiny.start(`
-      Place road "the salt road" is room at 0, 0 outdoors. Company party "You" of 1 at road.
+      Place road "the salt road" is room outdoors. Company party "You" of 1 at road.
       Person troll "the grey troll" at road { Role "a troll". Species troll. Level 9. Peaceable. }
       Action stand "Stand against the troll" at road { Time 1 minute.
         On success { Retract peaceable(troll). Assert assails(troll, actor). } Result "The chain goes across the road.". }
@@ -22,7 +22,7 @@ describe('an ambush lost', () => {
   // The first beaten, what is said to come is the other of its name: told between the fights, not dropped as a repeat.
   it('says that another of the same name comes, the first beaten', async () => {
     const t = await Tiny.start(`
-      Place road "the salt road" is room at 0, 0 outdoors. Company party "You" of 1 at road.
+      Place road "the salt road" is room outdoors. Company party "You" of 1 at road.
       Person one "the gutter thief" at road { Role "a thief". Ancestry human. Calling thief. Level 1. Peaceable. }
       Person two "the gutter thief" at road { Role "a thief". Ancestry human. Calling thief. Level 1. Peaceable. }
       Action stand "Stand against the thieves" at road { Time 1 minute. On success { Retract peaceable(one).

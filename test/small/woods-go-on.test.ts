@@ -12,8 +12,8 @@ import type { Settlement } from '../../src/world/region-writer';
 // writes them (RegionWoods), in a fragment: a heart, the one who buys what the woods give, the shrine-keeper who tests
 // what the company knows of the stones, a sky, and nowhere else.
 const woods = (sky: string) => [
-  'Place n "Newmeet" is settlement at 0, 0.',
-  'Place n_green "the market-place" is room within n at 1, 1 outdoors.',
+  'Place n "Newmeet" is settlement.',
+  'Place n_green "the market-place" is room within n outdoors.',
   'Place elsewhere "somewhere else" is room.',
   // The deep's own site, which a country lays within the town, under it (RegionUndertown).
   'Place n_ud_site "the barrow" is site within n.',

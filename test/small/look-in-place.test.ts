@@ -28,7 +28,7 @@ class Page {
   }
 }
 const lane = `
-  Place lane "the lane" is room at 0, 0 outdoors.
+  Place lane "the lane" is room outdoors.
   Thing well "a well" at lane {
     State full "A well, its bucket down.".
     State drawn "The bucket is up.".

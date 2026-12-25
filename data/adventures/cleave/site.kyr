@@ -1,20 +1,20 @@
 Module cleave "The Cradle Across the Cleave" {
   Place country "the Cleave country" is region within imbar.
-  Place tarnlip "Tarnlip" is settlement within country at 0, 0.
-  Place gorge "the Cleave" is wilderness within country at 1, 0.
-  Place overleap "Overleap" is settlement within country at 2, 0.
+  Place tarnlip "Tarnlip" is settlement within country.
+  Place gorge "the Cleave" is wilderness within country.
+  Place overleap "Overleap" is settlement within country.
   Place cottage "Hesper Lunn's cottage" is building within tarnlip.
   Place farmhouse "the Pennards' farmhouse" is building within overleap.
-  Place road "the Tarnlip road" is room within tarnlip at 0, 0 outdoors.
-  Place edge "the bridgehead" is room within tarnlip at 1, 0 outdoors.
-  Place shed "the haulers' shed" is room within tarnlip at 1, 1 outdoors.
-  Place hesper_kitchen "Hesper Lunn's kitchen" is room within cottage at 0, 0.
-  Place stub "the Stub" is room within gorge at 0, 0 outdoors.
-  Place ledge "Toop's ledge" is room within gorge at 0, 1 outdoors.
-  Place hub "the hub of the web" is room within gorge at 1, 0 outdoors.
-  Place south_edge "the south lip" is room within overleap at 0, 0 outdoors.
-  Place south_shed "the south anchor-post" is room within overleap at 0, 1 outdoors.
-  Place farm_kitchen "the Pennards' kitchen" is room within farmhouse at 1, 0.
+  Place road "the Tarnlip road" is room within tarnlip outdoors.
+  Place edge "the bridgehead" is room within tarnlip outdoors.
+  Place shed "the haulers' shed" is room within tarnlip outdoors.
+  Place hesper_kitchen "Hesper Lunn's kitchen" is room within cottage.
+  Place stub "the Stub" is room within gorge outdoors.
+  Place ledge "Toop's ledge" is room within gorge outdoors.
+  Place hub "the hub of the web" is room within gorge outdoors.
+  Place south_edge "the south lip" is room within overleap outdoors.
+  Place south_shed "the south anchor-post" is room within overleap outdoors.
+  Place farm_kitchen "the Pennards' kitchen" is room within farmhouse.
   Passage high_street "the high street" is road between road and edge taking 10 minutes.
   Passage cottage_door "Hesper Lunn's door" is door between edge and hesper_kitchen.
   Passage shed_path "the path to the haulers' shed" is path between edge and shed taking 10 minutes.

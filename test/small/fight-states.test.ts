@@ -16,8 +16,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // falling, the end; won, the place again as it was, the danger gone; run from, back the way the company came, told
 // that it is clear. Rats in a den off a lane: three weak ones to beat, three strong ones to run from.
 const den = (level: number) => `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place den "the den" is room at 1, 0 outdoors.
+  Place lane "the lane" is room outdoors.
+  Place den "the den" is room outdoors.
   Passage track "the track" is path between lane and den.
   Company party "You" of 1 at lane.
   Person rats "the rats" at den { Role "rats, fat and bold". Species rat. Numbers 3. Level ${level}. Lair den. }

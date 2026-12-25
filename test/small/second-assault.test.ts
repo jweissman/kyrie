@@ -15,8 +15,8 @@ import { Gauntlet } from '../support/gauntlet';
 // with his thane beside him: both warn as the company comes in; the king's time is up as a candle is lit, and the
 // thane's runs out in the fight with the king. thane: the thane's level (a thane far above the company beats it).
 const howe = (thane = 1) => `
-  Place flutes "the fluted hall" is room at 0, 0 underground.
-  Place throne "the high chamber" is room at 1, 0 underground.
+  Place flutes "the fluted hall" is room underground.
+  Place throne "the high chamber" is room underground.
   Passage high "the steps up" is steps between flutes and throne.
   Company party "You" of 1 at flutes.
   Person king "the barrow-king" at throne {

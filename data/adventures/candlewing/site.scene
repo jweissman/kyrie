@@ -5,18 +5,18 @@ description: Wennock, a village on a green in the Candlewood, on the one night i
 ---
 ```kyr
 Place candlewood "the Candlewood country" is region within imbar.
-Place wennock "Wennock" is settlement within candlewood at 0, 0.
-Place wood "the Candlewood" is wilderness within candlewood at 1, 0.
-Place mere "the Lorn Mere" is wilderness within candlewood at 2, 0.
+Place wennock "Wennock" is settlement within candlewood.
+Place wood "the Candlewood" is wilderness within candlewood.
+Place mere "the Lorn Mere" is wilderness within candlewood.
 Place glassworks "Glazebrook's glassworks" is building within wennock.
 Place warden_house "the Warden's cottage" is building within wood.
-Place road "the Wennock road" is room within wennock at 0, 1 outdoors.
-Place green "Wennock green" is room within wennock at 1, 1 outdoors.
-Place glasshouse "the glasshouse" is room within glassworks at 1, 0.
-Place edge "the edge of the wood" is room within wood at 0, 0 outdoors.
-Place cottage "the Warden's cottage" is room within warden_house at 0, 1.
-Place shore "the mere shore" is room within mere at 0, 0 outdoors.
-Place orchard "the far shore" is room within mere at 1, 0 outdoors.
+Place road "the Wennock road" is room within wennock outdoors.
+Place green "Wennock green" is room within wennock outdoors.
+Place glasshouse "the glasshouse" is room within glassworks.
+Place edge "the edge of the wood" is room within wood outdoors.
+Place cottage "the Warden's cottage" is room within warden_house.
+Place shore "the mere shore" is room within mere outdoors.
+Place orchard "the far shore" is room within mere outdoors.
 Passage way_in "the Wennock road" is road between road and green taking 10 minutes.
 Passage glass_door "the glasshouse door" is door between green and glasshouse.
 Passage walk_up "the Pale Walk" is path between green and edge taking 20 minutes.

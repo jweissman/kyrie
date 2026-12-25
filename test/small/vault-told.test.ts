@@ -11,8 +11,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // "could be lost"). Escapable: it waits out the watch, and the way back up is offered. The vault in miniature
 // (data/generation/town/undertown.kyrt), the keeper as placed there.
 const vault = `
-  Place under "the undercroft" is room at 0, 0 underground 2 down.
-  Place vault "the sealed vault" is room at 1, 0 underground 3 down.
+  Place under "the undercroft" is room underground 2 down.
+  Place vault "the sealed vault" is room underground 3 down.
   Passage stair "the stair under the lettered flag" is stair between under and vault.
   Company party "You" of 1 at under.
   Person keeper "the keeper of the vault" at vault {

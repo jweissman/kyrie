@@ -7,9 +7,9 @@ import { Tiny } from '../support/tiny';
 // with both reaches the guru; one with a single sense is turned back where the other is wanted, and told why. The
 // senses are the fragment's facts here; the light and sound spells give them later (OR-8334, OR-8348).
 const kyr = (senses: string) => `
-  Place hall "the hall of mirrors" is room at 0, 0.
-  Place turning "the turning ways" is room at 1, 0.
-  Place heart "the guru's chamber" is room at 2, 0.
+  Place hall "the hall of mirrors" is room.
+  Place turning "the turning ways" is room.
+  Place heart "the guru's chamber" is room.
   Company party "You" of 2 at hall.
   Entity hearing: fact "true hearing".
   Entity sight: fact "true sight".

@@ -2,26 +2,26 @@ Module wetdrusilla "Wet Drusilla" {
   // The Ebb: a sea that went out. Dryquay's quays stand eighty feet over the sand. Two days out the Chorus dunes sing at dusk,
   // and at the lowest place a skin of brine lies over a salt pan, the Silver, where the dead of Dryquay have gone for six hundred years.
   Place country "the Ebb" is region within imbar.
-  Place dryquay "Dryquay" is settlement within country at 0, 0.
+  Place dryquay "Dryquay" is settlement within country.
   Place anchor "the Beached Anchor" is building within dryquay.
   Place loft_house "Cleat's sail-loft" is building within dryquay.
-  Place mary "the Contrary Mary" is site within country at 1, 0.
-  Place hulk "the Magnanimous" is site within country at 2, 0.
-  Place chorus "the Chorus dunes" is site within country at 3, 0.
-  Place silver "the Silver" is site within country at 4, 0.
-  Place road "the Quay road" is room within dryquay at 0, 0 outdoors.
-  Place quay "the old quay" is room within dryquay at 1, 0 outdoors.
-  Place step "the step of the Beached Anchor" is room within dryquay at 1, 1 outdoors.
-  Place taproom "the Beached Anchor's taproom" is room within anchor at 2, 1.
-  Place loft "the sail-loft" is room within loft_house at 2, 0.
-  Place deck "the deck of the Contrary Mary" is room within mary at 0, 0 outdoors.
-  Place galley "the Mary's galley" is room within mary at 1, 0 indoors.
-  Place masthead "the masthead" is room within mary at 0, 1 outdoors.
-  Place hulk_deck "the tilted deck of the Magnanimous" is room within hulk at 0, 0 outdoors.
-  Place hulk_hold "the hold of the Magnanimous" is room within hulk at 1, 0 indoors.
-  Place bilge "the bilge under the third rib" is room within hulk at 2, 0 indoors.
-  Place crest "the dune crest" is room within chorus at 0, 0 outdoors.
-  Place pan "the Silver" is room within silver at 0, 0 outdoors.
+  Place mary "the Contrary Mary" is site within country.
+  Place hulk "the Magnanimous" is site within country.
+  Place chorus "the Chorus dunes" is site within country.
+  Place silver "the Silver" is site within country.
+  Place road "the Quay road" is room within dryquay outdoors.
+  Place quay "the old quay" is room within dryquay outdoors.
+  Place step "the step of the Beached Anchor" is room within dryquay outdoors.
+  Place taproom "the Beached Anchor's taproom" is room within anchor.
+  Place loft "the sail-loft" is room within loft_house.
+  Place deck "the deck of the Contrary Mary" is room within mary outdoors.
+  Place galley "the Mary's galley" is room within mary indoors.
+  Place masthead "the masthead" is room within mary outdoors.
+  Place hulk_deck "the tilted deck of the Magnanimous" is room within hulk outdoors.
+  Place hulk_hold "the hold of the Magnanimous" is room within hulk indoors.
+  Place bilge "the bilge under the third rib" is room within hulk indoors.
+  Place crest "the dune crest" is room within chorus outdoors.
+  Place pan "the Silver" is room within silver outdoors.
   Passage dry_road "the road down to the quay" is road between road and quay taking 10 minutes.
   Passage step_way "the harbour steps" is steps between quay and step.
   Passage anchor_door "the Beached Anchor's door" is door between step and taproom.

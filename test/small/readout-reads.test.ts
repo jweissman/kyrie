@@ -15,7 +15,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 // reading kept is who is present where the company stands (PlayerView.present), held by the oracle: every reading held
 // worked out whole beside it.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person reeve "the reeve" at yard { Role "the reeve of the yard". }
   Goal false.`;

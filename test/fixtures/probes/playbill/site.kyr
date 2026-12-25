@@ -3,8 +3,8 @@ Module playbill "A playbill, and a helm to breathe in" {
   // Quittance's pm 10 (QTC-A26): what it says is read where it is carried. The Grand Tour's 9 (GTR-09): a kind
   // grants a capability the module declares for itself.
   Place tober "the tober" is wilderness.
-  Place yard "the circus yard" is room within tober at 0, 0 outdoors.
-  Place pool "the bottom of the tank" is room within tober at 1, 0 outdoors.
+  Place yard "the circus yard" is room within tober outdoors.
+  Place pool "the bottom of the tank" is room within tober outdoors.
   Entity breath: capability "Breath under water".
   Kind bill_kind "a playbill" is document teaching bill_read described "A playbill, printed red and black.".
   Kind helm_kind "a brine-glass helm" is gear granting breath described "A helm of thick glass, full of brine.".

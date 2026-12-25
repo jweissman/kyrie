@@ -8,14 +8,14 @@ Module pentrice "Gosse's Company" {
   // the Priory gate with everyone in the wrong place. Act I of the King's Players played one pair of twins and a
   // double; this is the other shape of the same joke: two pairs, and the town as the machine.
   // The day runs on watches from the party's first step into the square (e1Start). d = watches since then.
-  Place marlcross "Marlcross" is settlement within wend at 2, 1.
-  Place m_square "Marlcross market square" is room within marlcross at 1, 1 outdoors.
-  Place m_house "the Ashlar house" is room within marlcross at 0, 1.
-  Place m_shop "Gleed's goldsmithy" is room within marlcross at 1, 0.
-  Place m_parlour "Madam Cinnabar's parlour" is room within marlcross at 2, 0.
-  Place m_inn "the Mermaid" is room within marlcross at 2, 1.
-  Place m_lockup "the lock-up" is room within marlcross at 0, 2.
-  Place m_priory "the Priory gate" is room within marlcross at 1, 2 outdoors.
+  Place marlcross "Marlcross" is settlement within wend.
+  Place m_square "Marlcross market square" is room within marlcross outdoors.
+  Place m_house "the Ashlar house" is room within marlcross.
+  Place m_shop "Gleed's goldsmithy" is room within marlcross.
+  Place m_parlour "Madam Cinnabar's parlour" is room within marlcross.
+  Place m_inn "the Mermaid" is room within marlcross.
+  Place m_lockup "the lock-up" is room within marlcross.
+  Place m_priory "the Priory gate" is room within marlcross outdoors.
   Passage sq_house "the Ashlar door" is door between m_square and m_house.
   Passage sq_shop "the goldsmithy door" is door between m_square and m_shop.
   Passage sq_parlour "the parlour door" is door between m_square and m_parlour.

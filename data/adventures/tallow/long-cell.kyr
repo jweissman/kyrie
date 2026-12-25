@@ -11,7 +11,7 @@ Module tallow "Tallow Deep" {
   Measure lcCellDue(group). Measure lcCellWalkDue(group). Measure lcCircleReturnDue(group).
   Discovery lc_cell_route "The Ferryman's people bring food to his road guard by the west road.".
   Discovery lc_nella_croft_known "Nella's croft lies off the west road.".
-  Place lc_nella_croft "Nella's croft" is room within westway at 1, 0 outdoors.
+  Place lc_nella_croft "Nella's croft" is room within westway outdoors.
   Passage lc_nella_path "the path to Nella's croft" is path between west_end and lc_nella_croft
     taking 30 minutes hidden until lc_nella_croft_known.
   Hazard lc_nella_nail "a nail in the sack's frame" means { Deal (1) physical damage to ally. }

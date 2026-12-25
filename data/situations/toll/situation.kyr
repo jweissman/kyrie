@@ -23,7 +23,7 @@ Module toll "A toll on the crossing" {
   // company comes. Written without a Situation block (Incident, Core, Done), as the shape group's other kits (OR-8864).
 
   // ── The crossing, and the chain across it ───────────────────────────────────────────────────────────────────────
-  Place crossing "the crossing" is room within town at 3, 2 outdoors.
+  Place crossing "the crossing" is room within town outdoors.
   Entity shouting: fact "There is a chain across the crossing now, and the carters are shouting about it.".
   Passage crossing_way "the road down to the crossing" is path between green and crossing taking 10 minutes hidden until shouting.
   Observe shouting_heard at green as sign by sound when state(chain, up) "Down the road, where it crosses out of the town, carters are shouting, and a chain clanks." teaches shouting.

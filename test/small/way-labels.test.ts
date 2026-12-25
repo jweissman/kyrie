@@ -9,9 +9,9 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // comes to is called by that name too, the way's name is enough. A town, and two roads out of it.
 const town = `
   Place reave "Reave" is settlement.
-  Place square "the square" is room within reave at 0, 0 outdoors.
-  Place lullway "the way into the Lull" is room at 1, 0 outdoors.
-  Place mill "Swale mill" is room at 0, 1 outdoors.
+  Place square "the square" is room within reave outdoors.
+  Place lullway "the way into the Lull" is room outdoors.
+  Place mill "Swale mill" is room outdoors.
   Passage lull_road "the road to the Lull" is road between square and lullway taking 1 hour.
   Passage mill_road "the mill road" is road between square and mill taking 1 hour.
   Company party "You" of 1 at square.
@@ -31,9 +31,9 @@ describe('a way out, by its name', () => {
   it('names a town once where the way off a road and the stretch it comes to are both named for it', async () => {
     const t = await Tiny.start(`
       Place reave "Reave" is settlement.
-      Place square "the square" is room within reave at 0, 0 outdoors.
-      Place fields "open fields south of Reave" is room at 0, 1 outdoors.
-      Place far "open fields south of Reave" is room at 0, 2 outdoors.
+      Place square "the square" is room within reave outdoors.
+      Place fields "open fields south of Reave" is room outdoors.
+      Place far "open fields south of Reave" is room outdoors.
       Passage off "the road, half an hour out of Reave" is road between square and fields taking 30 minutes.
       Passage off2 "the road, two hours out of Reave" is road between square and far taking 2 hours.
       Company party "You" of 1 at square.

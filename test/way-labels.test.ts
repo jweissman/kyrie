@@ -12,17 +12,17 @@ describe('the words of a way', () => {
   it('go to a place named for where it is without a "to", and into an enclosure without naming it twice', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'wl/site.kyr': `Module wl "Ways" { Place hill "the Hill" is settlement.
-        Place foot "the foot of the Duelling Stair" is room within hill at 0, 3 outdoors.
-        Place reeds "among the reeds" is room within hill at 1, 3 outdoors.
-        Place yard "the Seconds' yard" is room within hill at 2, 3 outdoors.
+        Place foot "the foot of the Duelling Stair" is room within hill outdoors.
+        Place reeds "among the reeds" is room within hill outdoors.
+        Place yard "the Seconds' yard" is room within hill outdoors.
         Place duelling_stair "the Duelling Stair" is site within hill.
-        Place landing "the landing of the Open Hand" is room within duelling_stair at 0, 2 outdoors.
-        Place top "the head of the Duelling Stair" is room within duelling_stair at 0, 0 outdoors.
+        Place landing "the landing of the Open Hand" is room within duelling_stair outdoors.
+        Place top "the head of the Duelling Stair" is room within duelling_stair outdoors.
         Passage f1 "the first flight of the Stair" is steps between foot and landing.
         Passage back "the private stair" is steps between yard and top.
         Passage rushes "the path through the rushes" is path between foot and reeds.
         Passage lane "the lane" is path between foot and yard.
-        Place undercroft "under the Hill" is building within hill. Place vault "the vault" is room within undercroft at 0, 0.
+        Place undercroft "under the Hill" is building within hill. Place vault "the vault" is room within undercroft.
         Passage hatch "the hatch" is ladder between foot and vault.
         Company party "You" of 1 at foot. }`,
       'wl/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],

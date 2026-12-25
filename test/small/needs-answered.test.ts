@@ -14,15 +14,15 @@ import type { Frame } from '../../src/creation/protocol';
 // A company hungry or worn is met by a row of the page wherever the need can be met, which says the need in its label
 // (OR-11311, DR-415: the owner on 25 December, "it's still not obvious how to eat or rest"). It had been told it was
 // hungry, and "To Levan's store" and "Talk to Levan" stood among the ways and said nothing of his rations.
-const town = (facts: string[]) => ['Place n "Oakhythe" is settlement at 0, 0.',
-  'Place n_green "the green" is room within n at 1, 1 outdoors.',
-  'Place n_store "Levan\'s store" is room within n at 1, 0 indoors.',
+const town = (facts: string[]) => ['Place n "Oakhythe" is settlement.',
+  'Place n_green "the green" is room within n outdoors.',
+  'Place n_store "Levan\'s store" is room within n indoors.',
   'Passage n_store_door "the store door" is door between n_store and n_green.',
-  'Place n_shrine "the shrine of Lugh" is room within n at 2, 1 indoors.',
+  'Place n_shrine "the shrine of Lugh" is room within n indoors.',
   'Passage n_shrine_door "the shrine door" is door between n_shrine and n_green.',
-  'Place n_mill "the mill" is room within n at 0, 1 indoors.',
+  'Place n_mill "the mill" is room within n indoors.',
   'Passage n_mill_door "the mill door" is door between n_mill and n_green.',
-  'Place n_road "the road" is region at 0, 6 outdoors.',
+  'Place n_road "the road" is region outdoors.',
   'Passage n_out "the road out" is road between n_green and n_road taking 60 minutes.',
   'Person n_merchant "Levan" at n_store { Role "keeper of the store". Ancestry human. Peaceable. Sells rations for 2 coin from 6. }',
   'Person n_priest "Samwise" at n_shrine { Role "priestess". Ancestry human. Peaceable. Offers lodging "a pallet" for 1 coin. }',

@@ -42,7 +42,7 @@ const tablet = (id: string, teaches: boolean) => `
   }
   ${teaches ? `Observe ${id}_learned at lane of ${id} as reading when state(${id}, read) "A count of oak." teaches oak.` : ''}`;
 const lane = (things: string) => `
-  Place lane "the lane" is room at 0, 0 outdoors.
+  Place lane "the lane" is room outdoors.
   Entity oak: fact "Someone was felling the Hall's oak by night.".
   ${things}
   Company party "You" of 1 at lane.

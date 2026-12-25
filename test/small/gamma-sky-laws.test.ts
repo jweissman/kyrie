@@ -8,9 +8,9 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 
 const call = (name: string, ...args: string[]) => ModuleWriter.call(name, ...args);
 const sky = `
-  Place upper "Mero, the upper isle" is room at 0, 0 outdoors.
-  Place lower "Nacre, the lower isle" is room at 0, 2 outdoors 1 down.
-  Place basin "the receiving basin" is room within lower at 0, 2 outdoors.
+  Place upper "Mero, the upper isle" is room outdoors.
+  Place lower "Nacre, the lower isle" is room outdoors 1 down.
+  Place basin "the receiving basin" is room within lower outdoors.
   Entity open_sky: law "the open sky" one way down unless updraft(?place).
   Initially Assert law(upper, open_sky). Initially Assert law(lower, open_sky).
   Query updraft(p: place) means at(?k, p) and state(?k, caught).
@@ -56,8 +56,8 @@ const sky = `
   Goal false.`;
 
 const ferry = `
-  Place upper "Mero's ferry ledge" is room at 0, 0 outdoors.
-  Place lower "Nacre's cloud-bank" is room at 0, 1 outdoors.
+  Place upper "Mero's ferry ledge" is room outdoors.
+  Place lower "Nacre's cloud-bank" is room outdoors.
   Company party "You" of 1 at upper.
   Initially Set quantity(party, gold) to 5.
   Person keel "Keel, the sky-ferrier" at upper {

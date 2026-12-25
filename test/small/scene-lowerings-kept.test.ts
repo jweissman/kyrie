@@ -9,7 +9,7 @@ import { Caches, MercyPhrases, ModuleParser, SceneLowering, SceneMap } from 'kyr
 const phrases = MercyPhrases.library(readFileSync(join(import.meta.dir, '../../data/rules/scene.mercy'), 'utf8'),
   'scene.mercy');
 const script = (n: number) => ['---', `id: kept${n}`, 'title: Kept', '---', '```kyr',
-  'Place quay "the quay" is room at 0, 0 outdoors.',
+  'Place quay "the quay" is room outdoors.',
   `Action pay(actor: group) "Pay the toll" { Requires able(actor) and not done(nope${n}). Time 1. }`, '```',
   'SCENE toll at quay', '*The toll-gate creaks.*', ''].join('\n');
 describe('a scene script lowered once (OR-8072)', () => {

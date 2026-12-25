@@ -4,7 +4,7 @@ Module skerrow "The Light on Scarth Holm" {
   // lamp holds it to a knocking and a sunk lamp lets it call and climb; the bell sends it back to sea for an hour; it
   // takes whoever answers, and whoever it finds in a dark room. The causeway dries from eleven to two, every day, and
   // is fogged all hours but one to two.
-  Place open_water "the open water" is room within sands at 3, 3 outdoors.
+  Place open_water "the open water" is room within sands outdoors.
   Thing tide "the tide" at sands_mid is scenery {
     State low "The sea is out. Mud, posts, a wet shine to the horizon.".
     State high "The sea is over the causeway, brown and quick, and the posts stand in it like a drowned fence.".

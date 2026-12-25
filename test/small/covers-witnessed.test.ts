@@ -44,7 +44,7 @@ const handled = (of: readonly ActConsequence[]) => of.map(c => `${c.kind} ${c.ha
 
 describe('a rest', () => {
   const shrine = `
-    Place shrine "the shrine" is room at 0, 0 outdoors.
+    Place shrine "the shrine" is room outdoors.
     Initially Assert restful(shrine).
     Company party "You" of 1 at shrine.
     Initially Set quantity(party, rations) to 1.
@@ -65,7 +65,7 @@ describe('a rest', () => {
 });
 
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0.
+  Place cellar "the cellar" is room.
   Company party "You" of 1 at cellar.
   Initially Assert unlit(cellar).
   Goal false.`;
@@ -120,7 +120,7 @@ describe('what a companion loses once a fight is over', () => {
 });
 
 const market = `
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
   Initially Set quantity(party, gold) to 10.
   Relation friend(group). Relation rung(). Relation knell().
@@ -200,9 +200,9 @@ describe('a cover the result does not hold', () => {
 describe('a journey', () => {
   it('tells what a leg before its last did to the company, whatever the room', async () => {
     const t = await Tiny.start(`
-      Place yard "the yard" is room at 0, 0 outdoors.
-      Place lane "the lane" is room at 1, 0 outdoors.
-      Place mill "the mill" is room at 2, 0 outdoors.
+      Place yard "the yard" is room outdoors.
+      Place lane "the lane" is room outdoors.
+      Place mill "the mill" is room outdoors.
       Passage gate "the gate" is path between yard and lane taking 1 hour.
       Passage track "the track" is path between lane and mill taking 1 hour.
       Company party "You" of 1 at yard.

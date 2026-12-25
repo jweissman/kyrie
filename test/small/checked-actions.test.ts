@@ -8,7 +8,7 @@ import { RuntimeCapabilities } from '../../src/campaign/runtime-capabilities';
 // are refused there with the very message a fresh check gives; and a module refused is refused the same every time.
 class Checked {
   static readonly kyr = `Module m "m" {
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Entity bell: fact "A bell.".
   Relation rung(entity).

@@ -9,8 +9,8 @@ import type { CreatureGenerationContext } from '../../src/content';
 export class WindowTable {
   static kyr(coin = 40): string {
     const lines = KyrTemplates.parse(neighbours).sections.filter(s => s.group === 'table').flatMap(s => s.lines);
-    return ['Place inn_green "the green" is room at 0, 0 outdoors.',
-      'Place inn_taproom "the taproom" is room at 1, 0 indoors.',
+    return ['Place inn_green "the green" is room outdoors.',
+      'Place inn_taproom "the taproom" is room indoors.',
       'Passage inn_door "the taproom door" is door between inn_green and inn_taproom.',
       'Company party "You" of 1 at inn_taproom.', `Initially Set quantity(party, gold) to ${coin}.`,
       ...KyrTemplates.fill(lines, { t: 'inn' }), 'Goal false.'].join('\n');

@@ -5,8 +5,8 @@ Module fellowship "The fellowship and its halls" {
   Place town_c "The third town" is settlement. Place town_d "The fourth town" is settlement.
   Place green_a "The seat's green" is room. Place green_b "The second town's green" is room.
   Place green_c "The third town's green" is room. Place green_d "The fourth town's green" is room.
-  Place hall_a "The hall" is room within town_a at 3, 1. Place hall_b "The hall" is room within town_b at 3, 1.
-  Place hall_c "The hall" is room within town_c at 3, 1. Place hall_d "The hall" is room within town_d at 3, 1.
+  Place hall_a "The hall" is room within town_a. Place hall_b "The hall" is room within town_b.
+  Place hall_c "The hall" is room within town_c. Place hall_d "The hall" is room within town_d.
   Place gone "Nowhere" is room.
   Passage door_a "the hall's door" is door between green_a and hall_a. Passage door_b "the hall's door" is door between green_b and hall_b.
   Passage door_c "the hall's door" is door between green_c and hall_c. Passage door_d "the hall's door" is door between green_d and hall_d.

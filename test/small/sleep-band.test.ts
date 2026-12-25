@@ -13,7 +13,7 @@ import { Laboratory } from '../../scripts/laboratory';
 // them is a separate act; what resists, or wakes, comes at the company (`assails`, the author's). The run's rats, as
 // under the corn-store, and a barrow's dead, who do not sleep.
 const run = (who: 'rats' | 'dead') => `
-  Place warren "the run" is room at 0, 0.
+  Place warren "the run" is room.
   Person band "${who === 'rats' ? 'the rats' : 'the barrow dead'}" at warren {
     Role "what is in the run". Species ${who === 'rats' ? 'rat' : 'zombie'}. Numbers 3. }
   Company party "You" of 1 at warren.

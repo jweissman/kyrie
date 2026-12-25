@@ -6,15 +6,15 @@ import { Tiny } from '../support/tiny';
 // is not known asked of, so that the page said its way was known; and at the foot of its stair, the door locked, the
 // gold went off along the bridge and back, the sergeant who lets a mourner up beside it and plain.
 const city = `
-  Place city "the city" is settlement at 0, 0.
-  Place gate "the north gate" is room within city at 0, 0 outdoors.
-  Place cross "the market cross" is room within city at 1, 0 outdoors.
-  Place bridge "the bridge end" is room within city at 2, 0 outdoors.
-  Place span "the bridge" is room within city at 3, 0 outdoors.
-  Place yard "the farrier's yard" is room within city at 0, 1 outdoors.
+  Place city "the city" is settlement.
+  Place gate "the north gate" is room within city outdoors.
+  Place cross "the market cross" is room within city outdoors.
+  Place bridge "the bridge end" is room within city outdoors.
+  Place span "the bridge" is room within city outdoors.
+  Place yard "the farrier's yard" is room within city outdoors.
   Place tower "the gatehouse" is building within city.
   Place roof "the top of the gatehouse" is level within tower.
-  Place leads "the gatehouse leads" is room within roof at 2, 0 outdoors.
+  Place leads "the gatehouse leads" is room within roof outdoors.
   Passage yard_way "the yard way" is path between gate and yard.
   Passage street "the street" is path between gate and cross.
   Passage lane "the lane" is path between cross and bridge.

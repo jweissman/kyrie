@@ -2,9 +2,9 @@ Module crossing "Ways being crossed" {
   // Fair Weather's 2 and 3 (FWR-02, FWR-03): a way over the sands, open only while the sea is out, which the sea
   // covers while the company is on it; and an edge where the wind always gusts, risked.
   Place shore "the shore" is wilderness.
-  Place slip "the slip" is room within shore at 0, 0 outdoors.
-  Place holm "the holm" is room within shore at 1, 0 outdoors.
-  Place pulpit "the pulpit" is room within shore at 0, 1 outdoors.
+  Place slip "the slip" is room within shore outdoors.
+  Place holm "the holm" is room within shore outdoors.
+  Place pulpit "the pulpit" is room within shore outdoors.
   Relation flood().
   Passage sands "the sands" is path between slip and holm taking 1 hour
     opening when not flood() "The sea is over the sands.".

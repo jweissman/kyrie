@@ -28,8 +28,8 @@ const said = async (battle: Battle): Promise<string[]> => {
   return lines;
 };
 const vault = `
-  Place vault "the vault" is room at 0, 0.
-  Place hall "the hall" is room at 1, 0.
+  Place vault "the vault" is room.
+  Place hall "the hall" is room.
   Passage arch "the arch" is path between vault and hall.
   Company party "You" of 1 at vault.
   Item rings "a cord of rings" is grave_rings at vault.

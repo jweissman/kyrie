@@ -9,12 +9,12 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // could go to, over and over). The seal at the stair's head, the foot below it, the gallery past the foot under water,
 // and two rooms the other way, the first of them been to.
 const workings = `
-  Place works "the old workings" is site at 0, 0.
-  Place seal "the sealed stair" is room within works at 0, 0 indoors.
-  Place foot "the stair foot" is room within works at 1, 0 indoors.
-  Place gallery "the low gallery" is room within works at 2, 0 indoors.
-  Place hall "the long hall" is room within works at 0, 1 indoors.
-  Place store "the far store" is room within works at 0, 2 indoors.
+  Place works "the old workings" is site.
+  Place seal "the sealed stair" is room within works indoors.
+  Place foot "the stair foot" is room within works indoors.
+  Place gallery "the low gallery" is room within works indoors.
+  Place hall "the long hall" is room within works indoors.
+  Place store "the far store" is room within works indoors.
   Company party "You" of 1 at seal.
   Relation drained().
   Passage down "the stair" is stair between seal and foot taking 1 minutes.

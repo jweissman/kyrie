@@ -15,11 +15,11 @@ import { Tiny } from '../support/tiny';
 const homeward = KyrTemplates.group(DeepSites.template, 'homeward', { site: 'mound', mouth: 'top' }, 'deep homeward')
   .join('\n');
 const world = (rest = '') => `
-  Place mound "the mound" is site at 0, 0.
+  Place mound "the mound" is site.
   Place halls "the long halls" is level within mound.
-  Place top "the way in" is room within mound at 0, 1 underground.
-  Place foot "the foot of the stair" is room within halls at 0, 0 underground.
-  Place gallery "the long gallery" is room within halls at 1, 0 underground.
+  Place top "the way in" is room within mound underground.
+  Place foot "the foot of the stair" is room within halls underground.
+  Place gallery "the long gallery" is room within halls underground.
   Passage stair "the stair" is stair between top and foot.
   Passage arch "the arch" is passage between foot and gallery.
   Relation deepLevelOf(place, place).

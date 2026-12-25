@@ -2,11 +2,11 @@ Module hollins "Behind the Wainscot" {
   // ── The cellars ───────────────────────────────────────────────────────────────────────────────────────────────────
   // Down the cellar steps from the kitchen, or down the coal-hole from the garden: the coal cellar; the wine-bins,
   // where the Under-folk live; the cistern; and across the cistern, the vault of the Whitbreads. No light comes here.
-  Place coal_store "the coal cellar" is room within cellars at 0, 0 underground.
-  Place cellar_foot "the foot of the cellar steps" is room within cellars at 1, 0 underground.
-  Place wine_bins "the wine-bins" is room within cellars at 1, 1 underground.
-  Place cistern "the edge of the cistern" is room within cellars at 2, 1 underground.
-  Place vault "the Whitbread vault" is room within cellars at 3, 1 underground.
+  Place coal_store "the coal cellar" is room within cellars underground.
+  Place cellar_foot "the foot of the cellar steps" is room within cellars underground.
+  Place wine_bins "the wine-bins" is room within cellars underground.
+  Place cistern "the edge of the cistern" is room within cellars underground.
+  Place vault "the Whitbread vault" is room within cellars underground.
   Passage cellar_steps "the cellar steps" is stair between kitchen_floor and cellar_foot taking 20 minutes.
   Passage coal_hole "the coal-hole" is shaft between kitchen_garden and coal_store taking 10 minutes hidden until coal_hole_known.
   Passage coal_door "the coal-cellar arch" is arch between coal_store and cellar_foot.

@@ -59,7 +59,7 @@ describe('an opening in scene form', () => {
     }
   });
   it('traces opening acts and incident phases by their installed identities', async () => {
-    const t = await Tiny.start('Place pit "a pit" is room at 0, 0. Company party "You" of 1 at pit. Goal false.',
+    const t = await Tiny.start('Place pit "a pit" is room. Company party "You" of 1 at pit. Goal false.',
       { horizon: [] });
     t.session.drawnFor({ opening: 'oubliette', party: [] });
     const record = 'situation:oubliette/mill_held';

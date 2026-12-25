@@ -10,7 +10,7 @@ import { Played } from '../support/played';
 // enough to stand a turn of the poison: a commoner of Constitution 6 has two hit points by the SRD (OR-10654), and it
 // had felled her before the remedy could be read.
 const taproom = `
-  Place taproom "the taproom of the Bell" is room at 0, 0.
+  Place taproom "the taproom of the Bell" is room.
   Company party "You" of 1 at taproom.
   Person ysolde "Ysolde" at taproom { Role "a traveller with a pack". Ancestry human. Calling warrior. Peaceable.
     Pronouns she. }

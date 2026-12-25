@@ -26,15 +26,15 @@ const robbers = { ancestry: 'human', calling: 'thief', count: 3, label: 'the rob
 const content = [{ room: top[1]!, guide: 'mob', dwellers: { id: 'rats', level: 1, group: rats } }] as DeepContent[];
 const purpose = { dwellers: [{ depth: 0, groups: [rats, robbers] }] } as unknown as DeepPurpose;
 const lines = (key: string, waves = DeepTime.waves) => DeepTime.lines(purpose, layout, content, { key, waves });
-const kyr = (o: { aim?: boolean } = {}) => [`  Place town "Holm" is settlement at 0, 0.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place inn "the inn" is room within town at 0, 1 indoors.
+const kyr = (o: { aim?: boolean } = {}) => [`  Place town "Holm" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place inn "the inn" is room within town indoors.
   Passage inn_door "the inn's door" is door between green and inn.
   Person keeper "Branwen" at inn { Profession priest. Peaceable. Offers lodging "a pallet by the fire" for 1 coin. }
-  Place pit "the pit" is site at 3, 0.
+  Place pit "the pit" is site.
   Place pit_top "the upper pit" is level within pit.
-  Place mouth "the mouth" is room within pit_top at 0, 0 underground.
-  Place hall "the hall" is room within pit_top at 1, 0 underground.
+  Place mouth "the mouth" is room within pit_top underground.
+  Place hall "the hall" is room within pit_top underground.
   Relation deepLevelOf(place, place).
   Initially Assert deepLevelOf(mouth, pit_top). Initially Assert deepLevelOf(hall, pit_top).
   Passage track "the track to the pit" is path between green and mouth taking 5 minutes.

@@ -47,12 +47,12 @@ function between(text: string, start: string, end: string): string {
 
 async function river(): Promise<Tiny> {
   return Tiny.start(`
-    Place galley "the galley" is room at 0, 0 indoors.
-    Place taproom "the taproom" is room at 0, 2 indoors.
-    Place deck "the deck" is room at 0, 1 outdoors.
-    Place puppet_booth "the puppet booth" is room at 1, 0 indoors.
-    Place weir "the weir" is room at 2, 0 outdoors.
-    Place quay "the quay" is room at 3, 0 outdoors.
+    Place galley "the galley" is room indoors.
+    Place taproom "the taproom" is room indoors.
+    Place deck "the deck" is room outdoors.
+    Place puppet_booth "the puppet booth" is room indoors.
+    Place weir "the weir" is room outdoors.
+    Place quay "the quay" is room outdoors.
     Company party "You" of 1 at galley.
     Person bess "Bess Lowther" at quay { Role "a toll-clerk". Ancestry human. Peaceable. }
     Person lads "the Trust's lads" at weir { Role "two grey coats". Ancestry human. Peaceable. }
@@ -112,8 +112,8 @@ it('repays repairing the kite with a real hidden way, rather than a disconnected
   const section = template.sections.find(s => s.group === 'heath' && s.option === 'kite')!;
   const lines = KyrTemplates.fill(section.lines, { m: 'k', tract: 'heath', folk: 'human', he: 'she',
     site: 'ruin', seen: 'a broken stair', toward: 'north' }).join('\n');
-  const story = `Place heath "the heath" is room at 0, 0 outdoors.
-    Place ruin "the old stair" is room at 1, 0 outdoors. Company party "You" of 1 at heath.
+  const story = `Place heath "the heath" is room outdoors.
+    Place ruin "the old stair" is room outdoors. Company party "You" of 1 at heath.
     Discovery ruin_found "A stair leads beneath the heath.". Discovery ruin_named "the old stair".
     Passage track "the track to the old stair" is path between heath and ruin hidden until ruin_found.
     ${lines}`;
@@ -129,7 +129,7 @@ it('repays repairing the kite with a real hidden way, rather than a disconnected
 });
 
 it("lets care earn Mab's existing confidence without healing away the lasting wound or farming trust", async () => {
-  const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors.
+  const t = await Tiny.start(`Place yard "the yard" is room outdoors.
     Company party "You" of 1 at yard.
     Person mab "Mab Treloar" at yard { Role "a pikewoman". Ancestry human. Peaceable. }
     Relation mabScarred(group). Measure mabTrust(group). Query beforeTesting() means true.

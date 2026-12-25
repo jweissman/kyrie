@@ -7,7 +7,7 @@ import { RunnerAgain } from '../../src/cli/runner-again';
 // 4): "Gather up the coins" offered within the coins, then the coins' own row; exit:…hall against exit:…hall/0:Go; a
 // torch bought one at a time, each torch on the shelf its own id.
 const shop = `
-  Place shop "the shop" is room at 0, 0 indoors.
+  Place shop "the shop" is room indoors.
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
     Sells torch for 1 coin from 3. }
   Company party "You" of 1 at shop.

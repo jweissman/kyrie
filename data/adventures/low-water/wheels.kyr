@@ -1,15 +1,15 @@
 Module lowwater "Low Water" {
-  Place w_makers "the room of the first wheel" is room within wheels_level at 0, 0 underground.
-  Place w_beasts "the room of the second wheel" is room within wheels_level at 1, 0 underground.
-  Place w_aeneans "the room of the third wheel" is room within wheels_level at 2, 0 underground.
-  Place w_dead "the room of the fourth wheel" is room within wheels_level at 3, 0 underground.
-  Place w_living "the room of the fifth wheel" is room within wheels_level at 4, 0 underground.
-  Place w_waters "the room of the sixth wheel" is room within wheels_level at 5, 0 underground.
-  Place w_unborn "the room of the seventh wheel" is room within wheels_level at 6, 0 underground.
-  Place w_unborn_face "the face of the seventh wheel" is room within wheels_level at 6, 1 underground.
-  Place w_planes "the room of the eighth wheel" is room within wheels_level at 7, 0 underground.
-  Place w_remainder "the room of the ninth wheel" is room within wheels_level at 8, 0 underground.
-  Place foundry "the Equals' foundry" is room within wheels_level at 3, 1 underground.
+  Place w_makers "the room of the first wheel" is room within wheels_level underground.
+  Place w_beasts "the room of the second wheel" is room within wheels_level underground.
+  Place w_aeneans "the room of the third wheel" is room within wheels_level underground.
+  Place w_dead "the room of the fourth wheel" is room within wheels_level underground.
+  Place w_living "the room of the fifth wheel" is room within wheels_level underground.
+  Place w_waters "the room of the sixth wheel" is room within wheels_level underground.
+  Place w_unborn "the room of the seventh wheel" is room within wheels_level underground.
+  Place w_unborn_face "the face of the seventh wheel" is room within wheels_level underground.
+  Place w_planes "the room of the eighth wheel" is room within wheels_level underground.
+  Place w_remainder "the room of the ninth wheel" is room within wheels_level underground.
+  Place foundry "the Equals' foundry" is room within wheels_level underground.
   Initially Assert unlit(w_makers). Initially Assert unlit(w_beasts). Initially Assert unlit(w_aeneans). Initially Assert unlit(w_dead).
   Initially Assert unlit(w_living). Initially Assert unlit(w_waters). Initially Assert unlit(w_unborn). Initially Assert unlit(w_unborn_face).
   Initially Assert unlit(w_planes). Initially Assert unlit(w_remainder). Initially Assert unlit(foundry).

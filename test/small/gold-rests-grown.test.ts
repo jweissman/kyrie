@@ -10,13 +10,13 @@ import type { CreatureStore } from '../../src/creature-store';
 // told "more seasoning, first", till the page led nowhere. Now the bed leads before the company sets out, and says why;
 // a step of the aim's about the town stands; and what is beyond the company says what it wants, that night.
 const town = `
-  Place town "Holm" is settlement at 0, 0.
-  Place yard "the yard" is room within town at 0, 0 outdoors.
-  Place inn "the inn" is room within town at 0, 1 indoors.
-  Place smithy "the smithy" is room within town at 1, 1 indoors.
-  Place barrow "the barrow" is site at 2, 0.
-  Place mouth "the barrow's mouth" is room within barrow at 2, 0 outdoors.
-  Place hall "the hall of bones" is room within barrow at 2, 1 indoors.
+  Place town "Holm" is settlement.
+  Place yard "the yard" is room within town outdoors.
+  Place inn "the inn" is room within town indoors.
+  Place smithy "the smithy" is room within town indoors.
+  Place barrow "the barrow" is site.
+  Place mouth "the barrow's mouth" is room within barrow outdoors.
+  Place hall "the hall of bones" is room within barrow indoors.
   Passage inn_door "the inn's door" is door between yard and inn.
   Passage smithy_door "the smithy door" is door between yard and smithy.
   Passage track "the track to the barrow" is path between yard and mouth.

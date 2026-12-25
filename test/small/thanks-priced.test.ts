@@ -8,7 +8,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // A favour remembered in trade (CO-16, from the remembered-favour pin): one grateful to the company asks a coin less
 // for each of their wares, once, and never below one; one who owes it nothing asks the full price.
 const yard = (thanks: boolean) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person mik "Mik" at yard { Role "who keeps the corn-store". Ancestry human. Peaceable. Pronouns he.
     Sells torch for 3 coin from 4. }

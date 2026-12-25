@@ -11,9 +11,9 @@ import { Tiny } from '../../support/tiny';
 // Proved first on a fragment for each kit (the company in a taproom off the green, never on the green).
 describe('World › The house hears the town', () => {
   const town = (kit: string, roles: string) => `Module t "A town" {
-  Place burg "Amble" is settlement at 0, 0.
-  Place square "the green" is room within burg at 1, 1 outdoors.
-  Place taproom "the taproom" is room within burg at 2, 1 indoors.
+  Place burg "Amble" is settlement.
+  Place square "the green" is room within burg outdoors.
+  Place taproom "the taproom" is room within burg indoors.
   Passage tap_door "the taproom door" is door between square and taproom taking 1 minutes.
   Company party "You" of 1 at taproom.
   Person maud "Maud" at taproom { Role "the keeper of the house". Peaceable. Pronouns she. }

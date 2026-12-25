@@ -19,7 +19,7 @@ import type { Frame } from '../../../src/creation/protocol';
 // one row a perk, never more than the four; the perk is taken by the declared id the rule grounds it by (perkOpen had
 // named the catalog's bare id, which no entity has, so that take_perk was never offered); and the perk chosen is read
 // by the next fight. The experience is given the member outright; the awards that bring it are OR-8261's.
-const inn = `Place inn "the inn" is room at 0, 0 indoors.
+const inn = `Place inn "the inn" is room indoors.
   Company party "You" of 1 at inn. Initially Assert restful(inn). Initially Set quantity(party, rations) to 3.`;
 const life = () => Tiny.start(inn, { horizon: ['care'],
   party: [{ name: 'Averil', raceId: 'human', classId: 'warrior', weapon: 'longsword' }] });
@@ -103,7 +103,7 @@ describe('Character › A perk at rest', () => {
 // two people of one calling, one crafty and one devout, are offered different perks at the same level; the page says
 // the word each comes from and what it lets them do; and the act it opens is theirs to do at once.
 // The act opened: a sentry on the stair of the inn, whom only one who moves quietly takes the company past.
-const guarded = `Place inn "the inn" is room at 0, 0 indoors. Place loft "the loft" is room at 1, 0 indoors.
+const guarded = `Place inn "the inn" is room indoors. Place loft "the loft" is room indoors.
   Passage stair "the loft stair" is path between inn and loft.
   Person sentry "the sentry" at loft { Role "a sentry at the head of the stair". Species human. Peaceable.
     State watching blocking "A sentry leans at the head of the stair.". Guards stair. }

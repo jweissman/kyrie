@@ -244,8 +244,8 @@ Module tessary "What Tessary Owes" {
   Relation promisedTally(group).
   // The Valuer cannot lie and will not volunteer. Asked what a surety owes, it writes the answer down, which is the
   // only way it knows to be of use to a stranger.
-  Place beyond_ledger "beyond the ledger" is wilderness within ossel at 9, 9.
-  Place nowhere "nowhere" is room within beyond_ledger at 0, 0.
+  Place beyond_ledger "beyond the ledger" is wilderness within ossel.
+  Place nowhere "nowhere" is room within beyond_ledger.
   Item surety_note "the Valuer's note on the terms of a surety" is surety_terms at nowhere owned by tally.
   Relation suretyNoted(group).
 }

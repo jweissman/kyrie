@@ -1,11 +1,11 @@
 Module lowwater "Low Water" {
-  Place dyers_walk "the Dyers' Walk" is room within ammerlin at 1, 2 outdoors.
-  Place cistern_lip "the lip of the Upper Cistern" is room within ammerlin at 0, 2 outdoors.
-  Place basin_edge "the edge of the Dyers' Basin" is room within ammerlin at 2, 2 outdoors.
-  Place basin_floor "the floor of the Dyers' Basin" is room within ammerlin at 2, 3 outdoors.
-  Place vat_yard "Mag Torrin's vat-yard" is room within ammerlin at 3, 2 outdoors.
+  Place dyers_walk "the Dyers' Walk" is room within ammerlin outdoors.
+  Place cistern_lip "the lip of the Upper Cistern" is room within ammerlin outdoors.
+  Place basin_edge "the edge of the Dyers' Basin" is room within ammerlin outdoors.
+  Place basin_floor "the floor of the Dyers' Basin" is room within ammerlin outdoors.
+  Place vat_yard "Mag Torrin's vat-yard" is room within ammerlin outdoors.
   Place lusk_house "Abel Tarrant's house" is building within ammerlin.
-  Place lusk_room "Abel Tarrant's kitchen" is room within lusk_house at 0, 0.
+  Place lusk_room "Abel Tarrant's kitchen" is room within lusk_house.
   Passage second_stair "the Stair, from Measures Terrace to the Dyers' Walk" is steps between measures_square and dyers_walk taking 15 minutes.
   Passage cistern_steps "the steps to the cistern" is steps between dyers_walk and cistern_lip.
   Passage basin_path "the path along the basins" is path between dyers_walk and basin_edge taking 3 minutes.

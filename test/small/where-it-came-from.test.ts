@@ -13,7 +13,7 @@ import notices from '../../data/generation/town/notice.kyrt' with { type: 'text'
 // the dark on a life's first page is their word, though the first act changed what stood there, and a thing seen is
 // told on the page before a question says it was "seen for yourself".
 const pit = `
-  Place pit "the pit" is room at 0, 0 indoors.
+  Place pit "the pit" is room indoors.
   Company party "You" of 1 at pit.
   Person wenna "Wenna Hale" at pit { Role "a miller's daughter". Ancestry human. Peaceable. Pronouns she. }
   Entity threat: fact "Morrow hangs the miller at noon.".
@@ -24,8 +24,8 @@ const pit = `
   Topic silver with wenna "Ask Wenna about the silver" when knows(actor, threat) { Says "Under the floor.". }
   Goal false.`;
 const house = `
-  Place lane "the lane" is room at 0, 0 indoors.
-  Place taproom "the taproom" is room at 0, 1 indoors.
+  Place lane "the lane" is room indoors.
+  Place taproom "the taproom" is room indoors.
   Passage door "the door" is door between lane and taproom.
   Company party "You" of 1 at lane.
   Person keeper "Arannis" at taproom { Role "an innkeeper". Ancestry human. Peaceable. }
@@ -38,7 +38,7 @@ const house = `
 // The notice on a town's well-post, as its own template writes it, and the priest whose noises it tells of.
 const said = "'Noises under the churchyard. Ask at the shrine.'";
 const green = (edit: (kyr: string) => string = x => x) => `
-  Place oak_green "the green" is room at 0, 0 outdoors.
+  Place oak_green "the green" is room outdoors.
   Company party "You" of 1 at oak_green.
   Person priest "Orym" at oak_green { Role "a priest". Ancestry human. Peaceable. Pronouns he. }
   ${edit(KyrTemplates.group(KyrTemplates.parse(notices), 'notice', { t: 'oak', notice: 'oak_u_notice', told: '',
@@ -75,7 +75,7 @@ describe('where what is known came from', () => {
   });
   it('is the letter, where a letter carried was read', async () => {
     const t = await Tiny.start(`
-      Place yard "the yard" is room at 0, 0 outdoors.
+      Place yard "the yard" is room outdoors.
       Company party "You" of 1 at yard.
       Entity debt: fact "Ida owes the mill nine coin.".
       Kind bill "a miller's letter" is gear worth 1 weighing 0 described "A letter, folded small.".

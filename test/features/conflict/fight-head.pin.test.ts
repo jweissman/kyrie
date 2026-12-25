@@ -26,7 +26,7 @@ const fight = async (kyr: string): Promise<Frame> => {
 describe('Conflict › The fight\'s head', () => {
   it('is a sword and the round in words, and the fight page draws no red of its own', async () => {
     const f = await fight(`
-      Place cellar "the cellar" is room at 0, 0 indoors.
+      Place cellar "the cellar" is room indoors.
       Person band "the rats" at cellar { Role "rats". Species rat. Numbers 2. Level 1. Lair cellar. }
       Company party "You" of 1 at cellar.`);
     expect(f.combat!.head).toEqual({ emblem: 'fight', title: 'Round one' });

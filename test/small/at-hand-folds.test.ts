@@ -27,7 +27,7 @@ class Page {
 // to happen. A fold opened in a thing's pane opens there, and the pane stays the thing's. The deep's old camp, its
 // rotted pack beside a torch (OR-7494: a1's halls had drawn a whole country for it).
 const camp = `
-  Place well "the well-room" is room at 0, 0 indoors.
+  Place well "the well-room" is room indoors.
   Company party "You" of 1 at well.
   Item well_torch "a torch" is torch at well.
   Thing pack "a rotted pack" at well {

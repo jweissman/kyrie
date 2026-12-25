@@ -4,9 +4,9 @@ import { Tiny } from '../support/tiny';
 // The aim followed is said on coming somewhere new only where it bears on that place (the terminal line's second
 // play: "Following: …" had been said again at a landing, a taproom, a keep and its gate-passage, one after another).
 const country = `
-  Place town "Hythe" is settlement. Place green "the green" is room within town at 0, 0 outdoors.
-  Place track "the track" is room at 1, 0 outdoors.
-  Place far "the far tower" is site. Place far_door "the tower foot" is room within far at 2, 0 outdoors.
+  Place town "Hythe" is settlement. Place green "the green" is room within town outdoors.
+  Place track "the track" is room outdoors.
+  Place far "the far tower" is site. Place far_door "the tower foot" is room within far outdoors.
   Passage p1 "the lane" is path between green and track. Passage p2 "the old road" is path between track and far_door.
   Company party "You" of 1 at green.
   Entity hoard_found: fact "The tower's hoard is under its floor.". Initially Assert established(hoard_found).

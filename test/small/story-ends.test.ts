@@ -25,8 +25,8 @@ class Fork {
     ends: ['Drive a stake at the alder\'s stump', 'Cut the other boat\'s lines'] } };
   static async at(story: string, played: readonly string[] = this.of[story]!.played): Promise<Tiny> {
     const { roles } = this.of[story]!;
-    const t = await Tiny.start(`Place shore "the lakeside" is room at 1, 0 outdoors.
-  Place hut "the hut" is room at 2, 0 outdoors.
+    const t = await Tiny.start(`Place shore "the lakeside" is room outdoors.
+  Place hut "the hut" is room outdoors.
   Passage shore_way "the shore path" is path between shore and hut taking 5 minutes.
   Person fisher "Abel" at hut { Role "a fisher". Peaceable. }
   Stage story "a small story" of ${story} at hut { ${roles} }

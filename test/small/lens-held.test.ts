@@ -15,9 +15,9 @@ import { LensHeld } from '../../web/reader/stage/lens-held';
 // act is done; they are part of the HUD, not the scene"): the session's, as what is attended is, so that every frame
 // says it, whatever is done and wherever the company goes, and a game taken up again; until the player puts it away.
 const lane = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place byre "the byre" is room at 1, 0.
-  Place loft "the loft" is room at 2, 0.
+  Place yard "the yard" is room outdoors.
+  Place byre "the byre" is room.
+  Place loft "the loft" is room.
   Passage gate "the gate" is path between yard and byre.
   Passage ladder "the ladder" is path between byre and loft.
   Company party "You" of 1 at yard.

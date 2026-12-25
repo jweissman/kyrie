@@ -8,58 +8,58 @@ Module pentrice "Gosse's Company" {
   //   Dust (the dead, and the law of their exposure), Lamps (the Watch and the city's ghost-lights),
   //   Salt (the guild-wives, who keep the city's fish, its weather-lore and its tongue), and the King's Tower.
   Place reach "the Crown Reach" is region.
-  Place crown_road "the King's Road" is wilderness within reach at 0, 1.
-  Place rierdan "Dun Rierdan, the City of Seven Towers" is settlement within reach at 1, 1.
-  Place road_head "the King's Road above the River Gate" is room within crown_road at 0, 0 outdoors.
-  Place river_gate "the River Gate" is room within rierdan at 0, 2 outdoors.
-  Place concourse "the Concourse of the Seven" is room within rierdan at 1, 2 outdoors.
-  Place playhouse_row "Playhouse Row" is room within rierdan at 1, 3 outdoors.
-  Place print_row "Quill Alley" is room within rierdan at 2, 3 outdoors.
-  Place bell_steps "the steps of the Tower of Bells" is room within rierdan at 2, 2 outdoors.
-  Place exchange "the Exchange under the Tower of Coin" is room within rierdan at 0, 1 outdoors.
-  Place lamp_hill "Lamp Hill" is room within rierdan at 2, 1 outdoors.
-  Place lamp_roof "the roof of the Tower of Lamps" is room within rierdan at 3, 1 outdoors.
-  Place dust_gate "the Gate of Dust" is room within rierdan at 3, 2 outdoors.
-  Place king_court "the King's Court" is room within rierdan at 2, 0 outdoors.
-  Place law_steps "the steps of the Tower of Law" is room within rierdan at 1, 1 outdoors.
-  Place salt_quay "the Salt Quay" is room within rierdan at 0, 3 outdoors.
-  Place field "the Field of Exposure" is room within rierdan at 4, 2 outdoors.
-  Place draper "Mistress Pardew's draper's" is room within rierdan at 0, 4 outdoors.
-  Place pardew_back "the draper's back room" is room within rierdan at 1, 4.
+  Place crown_road "the King's Road" is wilderness within reach.
+  Place rierdan "Dun Rierdan, the City of Seven Towers" is settlement within reach.
+  Place road_head "the King's Road above the River Gate" is room within crown_road outdoors.
+  Place river_gate "the River Gate" is room within rierdan outdoors.
+  Place concourse "the Concourse of the Seven" is room within rierdan outdoors.
+  Place playhouse_row "Playhouse Row" is room within rierdan outdoors.
+  Place print_row "Quill Alley" is room within rierdan outdoors.
+  Place bell_steps "the steps of the Tower of Bells" is room within rierdan outdoors.
+  Place exchange "the Exchange under the Tower of Coin" is room within rierdan outdoors.
+  Place lamp_hill "Lamp Hill" is room within rierdan outdoors.
+  Place lamp_roof "the roof of the Tower of Lamps" is room within rierdan outdoors.
+  Place dust_gate "the Gate of Dust" is room within rierdan outdoors.
+  Place king_court "the King's Court" is room within rierdan outdoors.
+  Place law_steps "the steps of the Tower of Law" is room within rierdan outdoors.
+  Place salt_quay "the Salt Quay" is room within rierdan outdoors.
+  Place field "the Field of Exposure" is room within rierdan outdoors.
+  Place draper "Mistress Pardew's draper's" is room within rierdan outdoors.
+  Place pardew_back "the draper's back room" is room within rierdan.
   Place sparrow "the Brazen Sparrow" is building within rierdan.
-  Place sparrow_taproom "the Brazen Sparrow's taproom" is room within sparrow at 0, 0.
-  Place sparrow_loft "the Sparrow's long loft" is room within sparrow at 1, 0.
+  Place sparrow_taproom "the Brazen Sparrow's taproom" is room within sparrow.
+  Place sparrow_loft "the Sparrow's long loft" is room within sparrow.
   Place rotunda "the Rotunda" is building within rierdan.
-  Place rot_front "the Rotunda's front of house" is room within rotunda at 0, 0.
-  Place rot_stage "the Rotunda's stage" is room within rotunda at 1, 0.
-  Place rot_wings "the Rotunda's wings" is room within rotunda at 2, 0.
-  Place rot_flies "the Rotunda's fly-loft" is room within rotunda at 2, 1.
-  Place rot_box "the royal box" is room within rotunda at 1, 1.
+  Place rot_front "the Rotunda's front of house" is room within rotunda.
+  Place rot_stage "the Rotunda's stage" is room within rotunda.
+  Place rot_wings "the Rotunda's wings" is room within rotunda.
+  Place rot_flies "the Rotunda's fly-loft" is room within rotunda.
+  Place rot_box "the royal box" is room within rotunda.
   Place lantern "the Wick" is building within rierdan.
-  Place lant_stage "the Wick's dark stage" is room within lantern at 0, 0.
-  Place lant_ward "the Wick's wardrobe" is room within lantern at 1, 0.
+  Place lant_stage "the Wick's dark stage" is room within lantern.
+  Place lant_ward "the Wick's wardrobe" is room within lantern.
   Place king_tower "the King's Tower" is building within rierdan.
-  Place audience "the Audience Chamber" is room within king_tower at 0, 0.
-  Place closet "the Chamberlain's closet" is room within king_tower at 1, 0.
-  Place terrace "the long terrace" is room within king_tower at 0, 1.
+  Place audience "the Audience Chamber" is room within king_tower.
+  Place closet "the Chamberlain's closet" is room within king_tower.
+  Place terrace "the long terrace" is room within king_tower.
   Place law_tower "the Tower of Law" is building within rierdan.
-  Place seats "the Court of the Seven Seats" is room within law_tower at 0, 0.
-  Place debt_yard "the debtors' yard" is room within law_tower at 1, 0.
+  Place seats "the Court of the Seven Seats" is room within law_tower.
+  Place debt_yard "the debtors' yard" is room within law_tower.
   Place coin_tower "the Tower of Coin" is building within rierdan.
-  Place crake_room "Master Mauger's counting-room" is room within coin_tower at 0, 0.
+  Place crake_room "Master Mauger's counting-room" is room within coin_tower.
   Place bell_tower "the Tower of Bells" is building within rierdan.
-  Place bell_nave "the nave of the Bells" is room within bell_tower at 0, 0.
-  Place ringers_loft "the ringers' loft" is room within bell_tower at 1, 0.
+  Place bell_nave "the nave of the Bells" is room within bell_tower.
+  Place ringers_loft "the ringers' loft" is room within bell_tower.
   Place dust_tower "the Tower of Dust" is building within rierdan.
-  Place sexton_hall "the Sextons' hall" is room within dust_tower at 0, 0.
+  Place sexton_hall "the Sextons' hall" is room within dust_tower.
   Place salt_tower "the Tower of Salt" is building within rierdan.
-  Place salt_hall "the Salt-Wives' hall" is room within salt_tower at 0, 0.
+  Place salt_hall "the Salt-Wives' hall" is room within salt_tower.
   Place marchant_house "the Marchants' house on Lamp Hill" is building within rierdan.
-  Place marchant_hall "the Marchants' hall" is room within marchant_house at 0, 0.
+  Place marchant_hall "the Marchants' hall" is room within marchant_house.
   Initially Assert cityRoom(river_gate). Initially Assert cityRoom(concourse).
   Relation summoned(place). Relation royalCall(place). Relation bodyLies(place).
   // ── The King's Road ──────────────────────────────────────────────────────────────────────────────────────────
-  Place eastgate "the Eastgate" is room within pentrice at 4, 1 outdoors.
+  Place eastgate "the Eastgate" is room within pentrice outdoors.
   Passage east_street "East Street" is path between close and eastgate taking 5 minutes.
   Passage kings_road "the King's Road" is road between eastgate and road_head taking 6 hours
     opening when summoned(pentrice) "The Eastgate is a gate in a wall, and beyond it the road is a road to somewhere you have no business.".

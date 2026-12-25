@@ -9,8 +9,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // witness keeps its own record (learnedFrom), which PL-03's rule took for the act's own doing, so reading taught
 // nothing; and a thing's acts that teach were not reckoned, only someone's questions.
 const gate = `
-  Place gate "the Landgate" is room at 0, 0 outdoors.
-  Place street "Inkhorn Street" is room at 1, 0 outdoors.
+  Place gate "the Landgate" is room outdoors.
+  Place street "Inkhorn Street" is room outdoors.
   Passage inkhorn "Inkhorn Street" is path between gate and street.
   Company party "You" of 1 at gate.
   Discovery notice_read "Nan Teazle will give her savings for news of her son, who walked into the sea." {

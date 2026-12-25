@@ -15,7 +15,7 @@ import { ModuleParser } from 'kyr-lang';
 // always did.
 const declaration = JSON.parse(readFileSync(RulePackages.path, 'utf8')) as RulePackageDeclaration;
 const packages = RulePackages.from(declaration);
-const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.';
+const yard = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.';
 const plotHolder = [{ name: 'Robin Ashe', raceId: 'human', classId: 'commoner', outfit: 'own' as const }];
 class Declared {
   // What a rules file declares by name: its kinds, entities, relations, measures and queries.

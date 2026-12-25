@@ -11,11 +11,11 @@ Module ombra "The Book of Faces" {
   // The spine gives the foot of the steps, the oil-cistern, the den, the drain's mouth, the pump-chamber and the
   // cellar; the five reaches between the mouth and the pump are ours. (The spine's own stair from mouth to pump is shut
   // by a sump until the pump has run: the long way is the only way the first time.)
-  Place ci_weir "the weir" is room within cisterns at 2, 1 underground.
-  Place ci_slick "the oil gallery" is room within cisterns at 3, 1 underground.
-  Place ci_eelrun "the eel-run" is room within cisterns at 3, 2 underground.
-  Place ci_chimney "the Brewers' chimney" is room within cisterns at 2, 2 underground.
-  Place ci_aenean "the Aenean stair-head" is room within pump_level at 0, 2 underground.
+  Place ci_weir "the weir" is room within cisterns underground.
+  Place ci_slick "the oil gallery" is room within cisterns underground.
+  Place ci_eelrun "the eel-run" is room within cisterns underground.
+  Place ci_chimney "the Brewers' chimney" is room within cisterns underground.
+  Place ci_aenean "the Aenean stair-head" is room within pump_level underground.
   Initially Assert unlit(cistern_head). Initially Assert unlit(cistern_hall). Initially Assert unlit(drain_mouth).
   Initially Assert unlit(ci_weir). Initially Assert unlit(ci_slick). Initially Assert unlit(ci_eelrun). Initially Assert unlit(ci_chimney).
   Initially Assert unlit(ci_aenean). Initially Assert unlit(pump_chamber). Initially Assert unlit(urn_cellar).

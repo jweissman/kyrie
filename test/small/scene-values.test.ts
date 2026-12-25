@@ -89,7 +89,7 @@ describe('the scene lowering\'s head, as values', () => {
     const acts = ['(If lit(cell), Assert seen(actor).)', '(Assert lit(cell).)', '(Retract lit(cell).)',
       '(Increase quantity(actor, gold) by 2.)', '(Set mood(moll) to 3.)', '(Decrease mood(moll) by 1.)'];
     const inplace = ['---', 'id: cellk', 'cast: moll (Moll)', '---', 'SCENE cellk at cell', '```kyr',
-      'Place cell "the cell" is room at 0, 0 indoors. Company party "You" of 1 at cell.',
+      'Place cell "the cell" is room indoors. Company party "You" of 1 at cell.',
       'Relation lit(place). Relation seen(group). Measure mood(group).', '```', '*A cell.*',
       '* Stamp [1 minute]', `    *Dust.* ${acts.join(' ')}`,
       // And watches said bare, as a phrase or an author says them (OR-8399).
@@ -120,7 +120,7 @@ describe('the scene lowering\'s head, as values', () => {
   // line read as the grammar reads a ThingPart where it stands, the module fact for fact as its Kyr's.
   it('hands a thing over as the parser\'s own, its states and its own lines read where they stand', () => {
     const things = ['---', 'id: deckk', 'things: rope (the rope)', '---', 'SCENE deckk at deck', '```kyr',
-      'Place deck "the deck" is room at 0, 0 indoors. Place hold "the hold" is room at 0, 1 indoors.',
+      'Place deck "the deck" is room indoors. Place hold "the hold" is room indoors.',
       'Passage ladder "the ladder" is stair between deck and hold. Company party "You" of 1 at deck.',
       'Relation dry(place). Relation seen_rope(group).', '```', '*A deck.*', '---',
       '## Things', 'THE ROPE: the rope (on the deck)', '    taut: It sings.', '    cut: It hangs.',
@@ -155,7 +155,7 @@ describe('the scene lowering\'s head, as values', () => {
   // so of them from the start in words (OR-8433: `holds the yard`, `has spoken to you`).
   it('hands the cast, a PERSON page and a persona over as the parser\'s own Persons', () => {
     const script = ['---', 'id: yard', 'cast: rats (the rats), hob (Hob)', '---', 'SCENE yard at yard', '```kyr',
-      'Place yard "the yard" is room at 0, 0 indoors. Company party "You" of 1 at yard. Relation lit(place).', '```',
+      'Place yard "the yard" is room indoors. Company party "You" of 1 at yard. Relation lit(place).', '```',
       '*A yard.*', '---', '## Cast', 'RATS: the rats, a mischief (in the yard)', '    two midden rats of the second level',
       '    they; territorial, grim; keeps the yard; yields; worth 20 experience', '    holds the yard; has spoken to you',
       '    warns: They squeal.',

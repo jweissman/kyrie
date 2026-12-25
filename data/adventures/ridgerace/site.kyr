@@ -1,21 +1,21 @@
 Module ridgerace "The Ridge Race" {
   Place country "the Thackrow country" is region within imbar.
-  Place town "Thackrow" is settlement within country at 0, 0.
-  Place ridge "the Ridgeway" is site within country at 1, 0.
+  Place town "Thackrow" is settlement within country.
+  Place ridge "the Ridgeway" is site within country.
   Place arms_house "the Tilers' Arms" is building within town.
   Place hollin_house "Mistress Hollin's house" is building within town.
   Place hollin_upper "the floor above" is level within hollin_house.
-  Place road "the Thackrow road" is room within town at 0, 0 outdoors.
-  Place market "Thackrow market" is room within town at 1, 0 outdoors.
-  Place minster_yard "the Minster yard" is room within town at 2, 0 outdoors.
-  Place taproom "the taproom of the Tilers' Arms" is room within arms_house at 1, 1.
-  Place kitchen "Mistress Hollin's kitchen" is room within hollin_house at 0, 1.
-  Place attic "Mistress Hollin's attic" is room within hollin_upper at 0, 1.
-  Place tithe_gable "the tithe barn gable" is room within ridge at 0, 0 outdoors.
-  Place tanners_slope "the tanners' slope" is room within ridge at 1, 0 outdoors.
-  Place bee_terrace "the roof-garden" is room within ridge at 2, 0 outdoors.
-  Place minster_leads "the Minster leads" is room within ridge at 3, 0 outdoors.
-  Place cock_top "the top of the spire" is room within ridge at 4, 0 outdoors.
+  Place road "the Thackrow road" is room within town outdoors.
+  Place market "Thackrow market" is room within town outdoors.
+  Place minster_yard "the Minster yard" is room within town outdoors.
+  Place taproom "the taproom of the Tilers' Arms" is room within arms_house.
+  Place kitchen "Mistress Hollin's kitchen" is room within hollin_house.
+  Place attic "Mistress Hollin's attic" is room within hollin_upper.
+  Place tithe_gable "the tithe barn gable" is room within ridge outdoors.
+  Place tanners_slope "the tanners' slope" is room within ridge outdoors.
+  Place bee_terrace "the roof-garden" is room within ridge outdoors.
+  Place minster_leads "the Minster leads" is room within ridge outdoors.
+  Place cock_top "the top of the spire" is room within ridge outdoors.
   Passage gate "the town gate" is road between road and market taking 5 minutes.
   Passage arms_door "the door of the Tilers' Arms" is door between market and taproom.
   Passage hollin_door "Mistress Hollin's door" is door between market and kitchen.

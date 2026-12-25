@@ -17,8 +17,8 @@ import { CombatModel } from '../../src/ui/combat-model';
 // golem felled Laucian and Tam fled, and no page after it spoke of him; that he lived came only of pressing "Bind the
 // wounds"). A den of three wolves, run from once one of three is down.
 const den = `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place den "the den" is room at 1, 0 outdoors.
+  Place lane "the lane" is room outdoors.
+  Place den "the den" is room outdoors.
   Passage track "the track" is path between lane and den.
   Company party "You" of 3 at lane.
   Person wolves "the wolves" at den { Role "wolves, lean and bold". Species wolf. Numbers 3. Level 3. Lair den. }

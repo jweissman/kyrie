@@ -1,22 +1,22 @@
 Module host "Three towns on a circuit" {
   Description "Three small towns joined by roads, for the circus to go round.".
   Place shire "the Lowe country" is region.
-  Place ashby "Ashby Lowe" is settlement within shire at 0, 0.
-  Place burl "Burl" is settlement within shire at 2, 0.
-  Place cotter "Cotter's Cross" is settlement within shire at 1, 2.
-  Place wild "the open country" is wilderness within shire at 1, 1.
-  Place a_green "Ashby green" is room within ashby at 1, 1.
+  Place ashby "Ashby Lowe" is settlement within shire.
+  Place burl "Burl" is settlement within shire.
+  Place cotter "Cotter's Cross" is settlement within shire.
+  Place wild "the open country" is wilderness within shire.
+  Place a_green "Ashby green" is room within ashby.
   Place a_inn "the Plough" is building within ashby.
-  Place a_tap "the Plough's taproom" is room within a_inn at 1, 0.
-  Place b_green "Burl green" is room within burl at 1, 1.
+  Place a_tap "the Plough's taproom" is room within a_inn.
+  Place b_green "Burl green" is room within burl.
   Place b_inn "the Swan" is building within burl.
-  Place b_tap "the Swan's taproom" is room within b_inn at 1, 0.
-  Place c_green "the cross at Cotter's Cross" is room within cotter at 1, 1.
+  Place b_tap "the Swan's taproom" is room within b_inn.
+  Place c_green "the cross at Cotter's Cross" is room within cotter.
   Place c_inn "the Bell" is building within cotter.
-  Place c_tap "the Bell's taproom" is room within c_inn at 1, 0.
-  Place ab_way "the Burl road" is room within wild at 0, 0.
-  Place bc_way "the Cotter road" is room within wild at 1, 0.
-  Place ca_way "the Ashby road" is room within wild at 0, 1.
+  Place c_tap "the Bell's taproom" is room within c_inn.
+  Place ab_way "the Burl road" is room within wild.
+  Place bc_way "the Cotter road" is room within wild.
+  Place ca_way "the Ashby road" is room within wild.
   Passage a_door "the Plough's door" is door between a_tap and a_green.
   Passage b_door "the Swan's door" is door between b_tap and b_green.
   Passage c_door "the Bell's door" is door between c_tap and c_green.

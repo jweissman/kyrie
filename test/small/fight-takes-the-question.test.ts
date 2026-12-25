@@ -15,7 +15,7 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // as "A command is already in progress", said to the player as the engine's refusal. A frame with a fight asks the
 // fight: its hand, and nothing of the opening's (nor a talk's) pages over it; the opening is asked again once it ends.
 const road = `
-  Place road "the road" is room at 0, 0 outdoors.
+  Place road "the road" is room outdoors.
   Company party "You" of 1 at road.
   Person robbers "the two robbers" at road {
     Role "two men of the road with a pack open between them". Ancestry human. Calling commoner. Numbers 2. Level 1.

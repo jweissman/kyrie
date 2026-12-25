@@ -10,8 +10,8 @@ import { Itineraries } from '../../src/presentation/itinerary';
 // beside its words but where its words say it (OR-9570), and a reader of it is told so. (Over a whole
 // walk of an adventure: test/skerrow.test.ts, 'finds every step's choice off its rows'.)
 const yard = `
-  Place yard "the churchyard" is room at 0, 0 outdoors.
-  Place chapel "the chapel" is room at 1, 0.
+  Place yard "the churchyard" is room outdoors.
+  Place chapel "the chapel" is room.
   Passage porch "the porch door" is door between yard and chapel.
   Company party "You" of 1 at yard.
   Person robber "a grave-robber" at yard {
@@ -33,7 +33,7 @@ describe('a screen of its rows alone', () => {
   // sleep" (ChoiceList.choice), not a night's camp.
   it('says a camp by day as the whole screen says it', async () => {
     const t = await Tiny.start(`
-      Place field "the field" is room at 0, 0 outdoors.
+      Place field "the field" is room outdoors.
       Company party "You" of 1 at field.
       Goal false.`, { horizon: ['services'] });
     const rows = Journey.listed(ScreenModel.rows(t.campaign));

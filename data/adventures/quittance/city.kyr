@@ -7,16 +7,16 @@ Module quittance "Quittance" {
   // Exchange lies the old city, fused.
   Place qcountry "the country of Quittance" is region within imbar.
   Initially Assert terrain(qcountry, marsh).
-  Place approach "the approaches to Quittance" is wilderness within qcountry at 1, 0.
-  Place gate_q "the Gate Quarter" is settlement within qcountry at 1, 1.
-  Place row "Policy Row" is settlement within qcountry at 2, 1.
-  Place brick "the Brickfields" is settlement within qcountry at 0, 1.
-  Place hill "Lantern Hill" is settlement within qcountry at 3, 1.
-  Place glass "the Glass Quarter" is settlement within qcountry at 0, 2.
-  Place reach "the Lightering Reach" is settlement within qcountry at 1, 2.
-  Place mort "Mortmain" is settlement within qcountry at 3, 2.
-  Place wards "the Bare Wards" is settlement within qcountry at 0, 3.
-  Place sunk "the Sunk City" is site within qcountry at 2, 2.
+  Place approach "the approaches to Quittance" is wilderness within qcountry.
+  Place gate_q "the Gate Quarter" is settlement within qcountry.
+  Place row "Policy Row" is settlement within qcountry.
+  Place brick "the Brickfields" is settlement within qcountry.
+  Place hill "Lantern Hill" is settlement within qcountry.
+  Place glass "the Glass Quarter" is settlement within qcountry.
+  Place reach "the Lightering Reach" is settlement within qcountry.
+  Place mort "Mortmain" is settlement within qcountry.
+  Place wards "the Bare Wards" is settlement within qcountry.
+  Place sunk "the Sunk City" is site within qcountry.
   Place sunk_cellars "the Exchange cellars" is level within sunk.
   Place sunk_glass "the Glass City" is level within sunk.
   Place sunk_deep "the Hearth Below" is level within sunk.
@@ -51,109 +51,109 @@ Module quittance "Quittance" {
   Place sov_b "the Sovereign Mutual's life-office" is building within mort.
 
   // ── The approaches ──────────────────────────────────────────────────────────────────────────────────────
-  Place arch_road "the Declaration Road" is room within approach at 1, 0 outdoors.
-  Place towpath "the river towpath" is room within approach at 2, 0 outdoors.
-  Place gap_path "the foot of the outer wall" is room within approach at 0, 0 outdoors.
-  Place mort_road "the Mortmain road" is room within approach at 3, 0 outdoors.
+  Place arch_road "the Declaration Road" is room within approach outdoors.
+  Place towpath "the river towpath" is room within approach outdoors.
+  Place gap_path "the foot of the outer wall" is room within approach outdoors.
+  Place mort_road "the Mortmain road" is room within approach outdoors.
 
   // ── The Gate Quarter ────────────────────────────────────────────────────────────────────────────────────
-  Place arch_hall "the Declarations Hall" is room within arch_b at 1, 0.
-  Place gate_plaza "Gate Plaza" is room within gate_q at 1, 1 outdoors.
-  Place hen_taproom "the Wayward Hen's taproom" is room within hen_b at 0, 1.
-  Place booths "the Policy Booths" is room within booths_b at 2, 1.
-  Place brokers_stair "the Brokers' Stair" is room within gate_q at 2, 2 outdoors.
+  Place arch_hall "the Declarations Hall" is room within arch_b.
+  Place gate_plaza "Gate Plaza" is room within gate_q outdoors.
+  Place hen_taproom "the Wayward Hen's taproom" is room within hen_b.
+  Place booths "the Policy Booths" is room within booths_b.
+  Place brokers_stair "the Brokers' Stair" is room within gate_q outdoors.
 
   // ── Policy Row and the Exchange ─────────────────────────────────────────────────────────────────────────
-  Place row_street "Policy Row" is room within row at 1, 1 outdoors.
-  Place exchange_court "the court of the Old Exchange" is room within row at 1, 0 outdoors.
-  Place slip_room "the Bell & Slip" is room within slip_b at 0, 1.
-  Place phoenix_floor "the counting-floor of Phoenix House" is room within phoenix_b at 2, 1.
-  Place prewitt_room "the Chief Underwriter's room" is room within phoenix_b at 2, 0.
-  Place tables_room "the Tables Room" is room within phoenix_b at 3, 0.
-  Place hall_five "the Hall of the Five" is room within hall_b at 0, 0.
-  Place provid_counter "the Providence counter" is room within provid_b at 1, 2.
+  Place row_street "Policy Row" is room within row outdoors.
+  Place exchange_court "the court of the Old Exchange" is room within row outdoors.
+  Place slip_room "the Bell & Slip" is room within slip_b.
+  Place phoenix_floor "the counting-floor of Phoenix House" is room within phoenix_b.
+  Place prewitt_room "the Chief Underwriter's room" is room within phoenix_b.
+  Place tables_room "the Tables Room" is room within phoenix_b.
+  Place hall_five "the Hall of the Five" is room within hall_b.
+  Place provid_counter "the Providence counter" is room within provid_b.
 
   // ── The Brickfields ─────────────────────────────────────────────────────────────────────────────────────
-  Place brick_lane "Brick Lane" is room within brick at 1, 1 outdoors.
-  Place mark_street "Mark Street" is room within brick at 1, 0 outdoors.
-  Place nine_yard "the yard behind Number Nine" is room within brick at 0, 0 outdoors.
-  Place drill_yard "the fire-house yard" is room within brick at 2, 1 outdoors.
-  Place engine_room "the Phoenix fire-house" is room within engine_b at 3, 1.
-  Place tolliver_shop "Tolliver's shop" is room within bakery_b at 0, 2.
-  Place bakehouse "Tolliver's bakehouse" is room within bakery_b at 0, 3.
-  Place dyers_alley "Dyers' Alley" is room within brick at 2, 2 outdoors.
-  Place gedge_back "Ma Gedge's back-shop" is room within forge_b at 2, 3.
-  Place pargeter_front "the Pargeters' front room" is room within pargeter_b at 3, 2.
+  Place brick_lane "Brick Lane" is room within brick outdoors.
+  Place mark_street "Mark Street" is room within brick outdoors.
+  Place nine_yard "the yard behind Number Nine" is room within brick outdoors.
+  Place drill_yard "the fire-house yard" is room within brick outdoors.
+  Place engine_room "the Phoenix fire-house" is room within engine_b.
+  Place tolliver_shop "Tolliver's shop" is room within bakery_b.
+  Place bakehouse "Tolliver's bakehouse" is room within bakery_b.
+  Place dyers_alley "Dyers' Alley" is room within brick outdoors.
+  Place gedge_back "Ma Gedge's back-shop" is room within forge_b.
+  Place pargeter_front "the Pargeters' front room" is room within pargeter_b.
 
   // ── The Lightering Reach ────────────────────────────────────────────────────────────────────────────────
-  Place lighter_stairs "the Lightermen's Stairs" is room within reach at 1, 0 outdoors.
-  Place mere_wharf "the Mere Wharf" is room within reach at 1, 1 outdoors.
-  Place salvor_yard "the Salvors' Yard" is room within reach at 2, 1 outdoors.
-  Place skell_yard "Skell's yard" is room within reach at 3, 1 outdoors.
-  Place cradle "the diving-bell cradle" is room within reach at 2, 2 outdoors.
-  Place sluice_room "the Sluice-tap taproom" is room within sluice_b at 0, 1.
-  Place lamprey_floor "the counting-floor of Lamprey & River House" is room within lamprey_b at 1, 2.
-  Place dree_room "Captain Dree's room" is room within lamprey_b at 1, 3.
-  Place margaret_hold "the hold of the Prudent Margaret" is room within reach at 2, 3 underground.
+  Place lighter_stairs "the Lightermen's Stairs" is room within reach outdoors.
+  Place mere_wharf "the Mere Wharf" is room within reach outdoors.
+  Place salvor_yard "the Salvors' Yard" is room within reach outdoors.
+  Place skell_yard "Skell's yard" is room within reach outdoors.
+  Place cradle "the diving-bell cradle" is room within reach outdoors.
+  Place sluice_room "the Sluice-tap taproom" is room within sluice_b.
+  Place lamprey_floor "the counting-floor of Lamprey & River House" is room within lamprey_b.
+  Place dree_room "Captain Dree's room" is room within lamprey_b.
+  Place margaret_hold "the hold of the Prudent Margaret" is room within reach underground.
 
   // ── The Glass Quarter ───────────────────────────────────────────────────────────────────────────────────
-  Place foundry_row "Foundry Row" is room within glass at 1, 1 outdoors.
-  Place gas_gate "the Gasworks gate" is room within glass at 2, 1 outdoors.
-  Place gas_yard "the Gasworks yard" is room within glass at 2, 2 outdoors.
-  Place retort_house "the retort-house" is room within retort_b at 3, 2.
-  Place board_room "the Gas Company boardroom" is room within gasworks_b at 3, 1.
-  Place lamp_front "the Lamp-house shopfront" is room within lamp_b at 0, 1.
-  Place wynne_lab "Perpetua Wynne's laboratory" is room within lamp_b at 0, 0.
-  Place demo_hall "the Lamp-house demonstration hall" is room within lamp_b at 0, 2.
-  Place lamplighters_hall "the Lamplighters' Hall" is room within lamplight_b at 1, 0.
-  Place round_tinkers "Tinkers' Court" is room within glass at 1, 2 outdoors.
-  Place round_steps "the Stokers' Steps" is room within glass at 1, 3 outdoors.
-  Place round_glaziers "the Glaziers' Passage" is room within glass at 0, 3 outdoors.
-  Place round_furnace "the Furnace Wharf" is room within glass at 2, 3 outdoors.
+  Place foundry_row "Foundry Row" is room within glass outdoors.
+  Place gas_gate "the Gasworks gate" is room within glass outdoors.
+  Place gas_yard "the Gasworks yard" is room within glass outdoors.
+  Place retort_house "the retort-house" is room within retort_b.
+  Place board_room "the Gas Company boardroom" is room within gasworks_b.
+  Place lamp_front "the Lamp-house shopfront" is room within lamp_b.
+  Place wynne_lab "Perpetua Wynne's laboratory" is room within lamp_b.
+  Place demo_hall "the Lamp-house demonstration hall" is room within lamp_b.
+  Place lamplighters_hall "the Lamplighters' Hall" is room within lamplight_b.
+  Place round_tinkers "Tinkers' Court" is room within glass outdoors.
+  Place round_steps "the Stokers' Steps" is room within glass outdoors.
+  Place round_glaziers "the Glaziers' Passage" is room within glass outdoors.
+  Place round_furnace "the Furnace Wharf" is room within glass outdoors.
 
   // ── Lantern Hill ────────────────────────────────────────────────────────────────────────────────────────
-  Place hill_street "Surety Hill" is room within hill at 1, 1 outdoors.
-  Place belvedere "the Belvedere" is room within hill at 1, 0 outdoors.
-  Place hearn_parlour "Hearn House parlour" is room within hearn_b at 2, 0.
-  Place hearn_hearth "the hearth-room at Hearn House" is room within hearn_b at 3, 0.
-  Place guild_hall "the Surveyors' Guild hall" is room within guild_b at 0, 1.
-  Place teague_front "the Teagues' front room" is room within teague_b at 1, 2.
-  Place corbett_study "the Corbetts' study" is room within corbett_b at 0, 2.
+  Place hill_street "Surety Hill" is room within hill outdoors.
+  Place belvedere "the Belvedere" is room within hill outdoors.
+  Place hearn_parlour "Hearn House parlour" is room within hearn_b.
+  Place hearn_hearth "the hearth-room at Hearn House" is room within hearn_b.
+  Place guild_hall "the Surveyors' Guild hall" is room within guild_b.
+  Place teague_front "the Teagues' front room" is room within teague_b.
+  Place corbett_study "the Corbetts' study" is room within corbett_b.
 
   // ── The Bare Wards ──────────────────────────────────────────────────────────────────────────────────────
-  Place wards_gate "the Cinderwall gate" is room within wards at 1, 0 outdoors.
-  Place salt_lane "Salt Lane" is room within wards at 1, 1 outdoors.
-  Place penny_hall "the Penny Mutual's hall" is room within penny_b at 0, 1.
-  Place night_market "the Night Market" is room within wards at 2, 1 outdoors.
-  Place pip_stair "Pip's stair" is room within pip_b at 1, 2.
-  Place candlewick "Candlewick Court" is room within wards at 0, 2 outdoors.
-  Place skelter_room "Skelter's rent-office" is room within skelter_b at 2, 2.
-  Place cinder_ward "the Cinder Ward" is room within wards at 1, 3 outdoors.
-  Place first_flue "the First Flue" is room within wards at 1, 4 outdoors.
-  Place gasket_yard "Gasket Yard" is room within wards at 2, 3 outdoors.
+  Place wards_gate "the Cinderwall gate" is room within wards outdoors.
+  Place salt_lane "Salt Lane" is room within wards outdoors.
+  Place penny_hall "the Penny Mutual's hall" is room within penny_b.
+  Place night_market "the Night Market" is room within wards outdoors.
+  Place pip_stair "Pip's stair" is room within pip_b.
+  Place candlewick "Candlewick Court" is room within wards outdoors.
+  Place skelter_room "Skelter's rent-office" is room within skelter_b.
+  Place cinder_ward "the Cinder Ward" is room within wards outdoors.
+  Place first_flue "the First Flue" is room within wards outdoors.
+  Place gasket_yard "Gasket Yard" is room within wards outdoors.
 
   // ── Mortmain ────────────────────────────────────────────────────────────────────────────────────────────
-  Place mort_lodge "the Mortmain lodge-gate" is room within mort at 1, 0 outdoors.
-  Place annuity_row "Annuitants' Row" is room within mort at 1, 1 outdoors.
-  Place alms_room "the almshouse day-room" is room within alms_b at 0, 1.
-  Place oakes_room "Mrs Oakes's parlour" is room within oakes_b at 2, 1.
-  Place sov_floor "the Sovereign Mutual's counting-floor" is room within sov_b at 1, 2.
-  Place catacomb_head "the head of the catacomb stair" is room within mort at 2, 2 outdoors.
+  Place mort_lodge "the Mortmain lodge-gate" is room within mort outdoors.
+  Place annuity_row "Annuitants' Row" is room within mort outdoors.
+  Place alms_room "the almshouse day-room" is room within alms_b.
+  Place oakes_room "Mrs Oakes's parlour" is room within oakes_b.
+  Place sov_floor "the Sovereign Mutual's counting-floor" is room within sov_b.
+  Place catacomb_head "the head of the catacomb stair" is room within mort outdoors.
 
   // ── The Sunk City ───────────────────────────────────────────────────────────────────────────────────────
-  Place cellar_foot "the foot of the Exchange stair" is room within sunk_cellars at 0, 0 underground.
-  Place cellar_arcade "the cellar arcade" is room within sunk_cellars at 1, 0 underground.
-  Place queue_hall "the Queue" is room within sunk_cellars at 2, 0 underground.
-  Place bell_foot "the foot of the diving shaft" is room within sunk_cellars at 3, 0 underground.
-  Place catacomb_foot "the foot of the catacomb stair" is room within sunk_cellars at 2, 1 underground.
-  Place glass_street "the Glass Street" is room within sunk_glass at 0, 0 underground.
-  Place slag_a "the first slag gallery" is room within sunk_glass at 1, 0 underground.
-  Place slag_b "the second slag gallery" is room within sunk_glass at 2, 0 underground.
-  Place furnace_row "Furnace Row, burned" is room within sunk_glass at 0, 1 underground.
-  Place vault_door "the Strongroom door" is room within sunk_glass at 1, 1 underground.
-  Place vault "the Strongroom" is room within sunk_glass at 2, 1 underground.
-  Place flue_foot "the foot of the First Flue" is room within sunk_glass at 3, 1 underground.
-  Place hearth_below "the Hearth Below" is room within sunk_deep at 0, 0 underground.
+  Place cellar_foot "the foot of the Exchange stair" is room within sunk_cellars underground.
+  Place cellar_arcade "the cellar arcade" is room within sunk_cellars underground.
+  Place queue_hall "the Queue" is room within sunk_cellars underground.
+  Place bell_foot "the foot of the diving shaft" is room within sunk_cellars underground.
+  Place catacomb_foot "the foot of the catacomb stair" is room within sunk_cellars underground.
+  Place glass_street "the Glass Street" is room within sunk_glass underground.
+  Place slag_a "the first slag gallery" is room within sunk_glass underground.
+  Place slag_b "the second slag gallery" is room within sunk_glass underground.
+  Place furnace_row "Furnace Row, burned" is room within sunk_glass underground.
+  Place vault_door "the Strongroom door" is room within sunk_glass underground.
+  Place vault "the Strongroom" is room within sunk_glass underground.
+  Place flue_foot "the foot of the First Flue" is room within sunk_glass underground.
+  Place hearth_below "the Hearth Below" is room within sunk_deep underground.
 
   // ── Ways: the Gate Quarter ──────────────────────────────────────────────────────────────────────────────
   Passage road_to_arch "the Declaration Arch" is arch between arch_road and arch_hall.

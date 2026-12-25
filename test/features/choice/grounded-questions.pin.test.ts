@@ -20,7 +20,7 @@ const said = (t: Tiny, who: string) => t.screen.people.find(p => p.id === `t__${
 const ground = (acts: Act[], label: RegExp) => acts.find(a => label.test(a.label))?.ground;
 describe('Choice › A question asked on grounds', () => {
   const yard = `
-    Place yard "the yard" is room at 0, 0 outdoors.
+    Place yard "the yard" is room outdoors.
     Entity mill: fact "The mill on the weir has stood shut since the spring.".
     Person ida "Ida" at yard { Role "a miller's widow". Ancestry human. Peaceable. Pronouns she. }
     Person tam "Tam" at yard { Role "a carter". Ancestry human. Peaceable. Pronouns he. }
@@ -61,7 +61,7 @@ describe('Choice › A question asked on grounds', () => {
   // letter): said so, as anything found in a source is.
   it('says where what was known from the first came from', async () => {
     const t = await start(`
-      Place yard "the yard" is room at 0, 0 outdoors.
+      Place yard "the yard" is room outdoors.
       Entity mill: fact "The mill on the weir has stood shut since the spring.".
       Entity letter: source "the brothers' letter". Initially Assert reveals(letter, mill).
       Initially Assert established(mill). Initially Assert at(letter, yard). Initially Assert knows(party, mill). Initially Assert learnedFrom(party, letter, mill).

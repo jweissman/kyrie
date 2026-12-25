@@ -1,7 +1,7 @@
 Module roles "A clerk at his desk, and in the porch" {
   Place minster "the Minster" is building.
-  Place counting_house "the counting-house" is room within minster at 0, 0.
-  Place porch "the Minster porch" is room within minster at 1, 0.
+  Place counting_house "the counting-house" is room within minster.
+  Place porch "the Minster porch" is room within minster.
   Passage arch "the arch" between counting_house and porch.
   Company party "You" of 1 at counting_house.
   Person dinsdale "Dinsdale" at counting_house { Role "a clerk at a high desk, doing sums". Ancestry human. Peaceable. }

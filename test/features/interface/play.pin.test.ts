@@ -55,7 +55,7 @@ describe('Interface › Ways in', () => {
     const dir = await mkdtemp(join(tmpdir(), 'kyrie-play-pin-'));
     try {
       const t = await start(`
-        Place lane "the lane" is room at 0, 0 outdoors.
+        Place lane "the lane" is room outdoors.
         Company party "You" of 1 at lane.`);
       const store = TerminalSlots.store(join(dir, 'slots.json'));
       expect(TerminalPlay.kept(store)).toEqual({});

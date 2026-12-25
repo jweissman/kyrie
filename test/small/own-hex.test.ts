@@ -12,17 +12,17 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // A region drawn from its author's grid (see AuthoredLand): Hythe's rooms in one hex, the barrow in the next.
 const reedlands = (circus: string) => `
   Place shire "the Reedlands" is region.
-  Place hythe "Hythe" is settlement within shire at 0, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place mill "the mill" is room within hythe at 1, 0 outdoors.
+  Place hythe "Hythe" is settlement within shire.
+  Place green "the green" is room within hythe outdoors.
+  Place mill "the mill" is room within hythe outdoors.
   Passage green_mill "the mill lane" is path between green and mill.
-  Place circus "the circus ground" is room within hythe at 2, 0 outdoors.
+  Place circus "the circus ground" is room within hythe outdoors.
   ${circus}
   Entity circus_heard: fact "a circus pitched behind the mill".
   Initially Assert established(circus_heard). Initially Assert leadsTo(circus_heard, circus).
   Initially Assert knows(party, circus_heard).
-  Place barrow "Lacrimerecs" is site within shire at 1, 0.
-  Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
+  Place barrow "Lacrimerecs" is site within shire.
+  Place mouth "a door of stone in a long mound" is room within barrow outdoors.
   Passage hythe_barrow "the fen road" is road between green and mouth taking 2 hours.
   Company party "You" of 1 at green.
   Observe g at green when true "A green, and smoke from the mill.".
@@ -44,12 +44,12 @@ describe('a place in the company\'s own hex, chosen on the map', () => {
   it('with no way known to it, is not set out for across the country', async () => {
     const t = await start(`
       Place region "the Reedlands" is region.
-      Place t0 "the near fen" is wilderness within region at 0, 0.
-      Place t1 "the fen about Hythe" is wilderness within region at 1, 0.
-      Place t2 "the far fen" is wilderness within region at 2, 0.
-      Place hythe "Hythe" is settlement within region at 1, 0.
-      Place green "the green" is room within hythe at 0, 0 outdoors.
-      Place circus "the circus ground" is room within hythe at 2, 0 outdoors.
+      Place t0 "the near fen" is wilderness within region.
+      Place t1 "the fen about Hythe" is wilderness within region.
+      Place t2 "the far fen" is wilderness within region.
+      Place hythe "Hythe" is settlement within region.
+      Place green "the green" is room within hythe outdoors.
+      Place circus "the circus ground" is room within hythe outdoors.
       Entity circus_heard: fact "a circus pitched behind the mill".
       Initially Assert established(circus_heard). Initially Assert leadsTo(circus_heard, circus).
       Initially Assert knows(party, circus_heard).

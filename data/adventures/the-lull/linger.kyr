@@ -14,33 +14,33 @@ Module lull "The Lull" {
   Place mill_roof "the roof" is level within mill_b.
   Place hand_upper "the floor above" is level within open_hand_inn.
   Place mill_under "the cellars of the Mill" is level within mill_b.
-  Place tump_shoulder "the Tump's shoulder" is room within tump at 1, 1.
-  Place strike_post "the top of the Tump" is room within tump at 1, 0.
-  Place green "Linger green" is room within linger at 1, 1.
-  Place open_hand "the Open Hand" is room within open_hand_inn at 0, 1.
-  Place linnet_loft "the music room over the Open Hand" is room within hand_upper at 0, 0.
-  Place chapel "the Chapel of the Birds" is room within chapel_b at 1, 0.
-  Place glossary "the Glossary" is room within glossary_b at 2, 0.
-  Place gift_hall "the Gift Hall" is room within gift_hall_b at 2, 1.
-  Place almshouse "the Almshouse of the Old Shift" is room within almshouse_b at 3, 1.
-  Place spurling_shop "Spurling's chandlery" is room within spurling_b at 0, 2.
-  Place lindsell_kitchen "the Lindsells' kitchen" is room within lindsell_b at 1, 2.
-  Place hester_room "Hester Lindsell's room" is room within lindsell_b at 1, 3.
-  Place pryce_parlour "the Pryces' parlour" is room within pryce_b at 2, 2.
-  Place piran_shop "Piran Trewin's workshop" is room within piran_b at 0, 3.
-  Place gardens "the Pleasure Gardens" is room within linger at 3, 2.
-  Place weavers_row "Weavers' Row" is room within linger at 2, 3.
-  Place mill_bridge "the end of the Shift Bridge" is room within mill at 0, 1.
-  Place mill_yard "the Mill yard" is room within mill at 1, 1.
-  Place mill_floor "the mill's ground floor" is room within mill_b at 1, 0.
-  Place loom_floor "the loom floor" is room within mill_upper at 1, 0.
-  Place bell_loft "the bell loft" is room within mill_roof at 2, 0.
-  Place wheel_pit "the wheel-pit" is room within mill_under at 0, 0.
-  Place tarn_shore "the shore of Lammas Tarn" is room within tarn at 0, 0.
-  Place hanger_path "the path through the Hangers" is room within hangers at 0, 1.
-  Place brock_sett "the Old Brock's sett" is room within hangers at 0, 0.
-  Place weir "the weir above the Swallow" is room within swallow at 0, 0.
-  Place gap "the Weaver's Gap" is room within swallow at 1, 0 underground.
+  Place tump_shoulder "the Tump's shoulder" is room within tump.
+  Place strike_post "the top of the Tump" is room within tump.
+  Place green "Linger green" is room within linger.
+  Place open_hand "the Open Hand" is room within open_hand_inn.
+  Place linnet_loft "the music room over the Open Hand" is room within hand_upper.
+  Place chapel "the Chapel of the Birds" is room within chapel_b.
+  Place glossary "the Glossary" is room within glossary_b.
+  Place gift_hall "the Gift Hall" is room within gift_hall_b.
+  Place almshouse "the Almshouse of the Old Shift" is room within almshouse_b.
+  Place spurling_shop "Spurling's chandlery" is room within spurling_b.
+  Place lindsell_kitchen "the Lindsells' kitchen" is room within lindsell_b.
+  Place hester_room "Hester Lindsell's room" is room within lindsell_b.
+  Place pryce_parlour "the Pryces' parlour" is room within pryce_b.
+  Place piran_shop "Piran Trewin's workshop" is room within piran_b.
+  Place gardens "the Pleasure Gardens" is room within linger.
+  Place weavers_row "Weavers' Row" is room within linger.
+  Place mill_bridge "the end of the Shift Bridge" is room within mill.
+  Place mill_yard "the Mill yard" is room within mill.
+  Place mill_floor "the mill's ground floor" is room within mill_b.
+  Place loom_floor "the loom floor" is room within mill_upper.
+  Place bell_loft "the bell loft" is room within mill_roof.
+  Place wheel_pit "the wheel-pit" is room within mill_under.
+  Place tarn_shore "the shore of Lammas Tarn" is room within tarn.
+  Place hanger_path "the path through the Hangers" is room within hangers.
+  Place brock_sett "the Old Brock's sett" is room within hangers.
+  Place weir "the weir above the Swallow" is room within swallow.
+  Place gap "the Weaver's Gap" is room within swallow underground.
   Initially Assert lullRoom(tump_shoulder). Initially Assert lullRoom(strike_post). Initially Assert lullRoom(green).
   Initially Assert lullRoom(open_hand). Initially Assert lullRoom(linnet_loft). Initially Assert lullRoom(chapel).
   Initially Assert lullRoom(glossary). Initially Assert lullRoom(gift_hall). Initially Assert lullRoom(almshouse).

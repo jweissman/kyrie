@@ -5,18 +5,18 @@ Module longline "The Long Line" {
   // that a company of a generated world, which comes when it comes, has the same two dusks.
   Description "Skelling Head, where a kitemaker's last kite is to carry her ashes out over the water at dusk, and the woman on the rock who has written to her for thirty-one years has not been told.".
   Place country "the Skelling Shore" is region within imbar.
-  Place cliff_road "the cliff road" is wilderness within country at 0, 0.
-  Place skelling "Skelling Head" is settlement within country at 0, 1.
-  Place launch_site "the Launch" is site within country at 1, 2.
-  Place anvil_site "the Anvil" is site within country at 2, 3.
+  Place cliff_road "the cliff road" is wilderness within country.
+  Place skelling "Skelling Head" is settlement within country.
+  Place launch_site "the Launch" is site within country.
+  Place anvil_site "the Anvil" is site within country.
   Place sail_loft "Pennow's sail-loft" is building within skelling.
-  Place road "the end of the cliff road" is room within cliff_road at 0, 0 outdoors.
-  Place green "the Tail-Pole green" is room within skelling at 1, 1 outdoors.
-  Place loft "the sail-loft floor" is room within sail_loft at 0, 1.
-  Place slip "the harbour slip" is room within skelling at 2, 1 outdoors.
-  Place launch "the cliff edge of the Launch" is room within launch_site at 0, 0 outdoors.
-  Place reel_house "the reel house" is room within launch_site at 1, 0.
-  Place ledge "the landing ledge of the Anvil" is room within anvil_site at 0, 0 outdoors.
+  Place road "the end of the cliff road" is room within cliff_road outdoors.
+  Place green "the Tail-Pole green" is room within skelling outdoors.
+  Place loft "the sail-loft floor" is room within sail_loft.
+  Place slip "the harbour slip" is room within skelling outdoors.
+  Place launch "the cliff edge of the Launch" is room within launch_site outdoors.
+  Place reel_house "the reel house" is room within launch_site.
+  Place ledge "the landing ledge of the Anvil" is room within anvil_site outdoors.
   Passage coming_in "the last of the cliff road" is road between road and green taking 10 minutes.
   Passage loft_door "the sail-loft door" is door between green and loft.
   Passage slip_steps "the steps down to the slip" is path between green and slip taking 10 minutes.

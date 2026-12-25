@@ -18,9 +18,9 @@ const sounds = [...DeepSounds.lines(layout, { id: 'dead', room: 'ossuary', tempe
   ...DeepSounds.lines(layout, { id: 'mummy', room: 'embalmers', temperament: 'territorial', elite: true,
     kind: 'undead' })];
 const world = `
-  Place gallery "the long gallery" is room at 0, 0 underground.
-  Place ossuary "the ossuary" is room at 1, 0 underground.
-  Place embalmers "the embalmers' room" is room at 0, 1 underground.
+  Place gallery "the long gallery" is room underground.
+  Place ossuary "the ossuary" is room underground.
+  Place embalmers "the embalmers' room" is room underground.
   Passage bones "the bone-way" is passage between gallery and ossuary.
   Passage jars "the jar-way" is passage between gallery and embalmers.
   Person dead "the restless dead" at ossuary { Role "the ossuary's dead". Species zombie. Numbers 3. Level 1. Temperament territorial. Lair ossuary. }

@@ -1,7 +1,7 @@
 Module withheld "An escritoire, and a footman standing over it" {
   Place arden "Arden House" is settlement.
-  Place drawing "the drawing room" is room within arden at 0, 0.
-  Place hall "the hall" is room within arden at 1, 0.
+  Place drawing "the drawing room" is room within arden.
+  Place hall "the hall" is room within arden.
   Passage drawing_door "the drawing-room door" is door between drawing and hall.
   Company party "You" of 1 at drawing.
   Person footman "Pargeter" at drawing { Role "the footman". Peaceable. Pronouns he. }

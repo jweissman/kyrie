@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 // calling's kit of both; each is offered the wares of their own trade and none of the other's.
 const market = `
   Place vale "the vale" is settlement.
-  Place shop "the market" is room within vale at 0, 0 indoors.
+  Place shop "the market" is room within vale indoors.
   Company party "You" of 1 at shop.
   Person levan "Levan" at shop { Role "a storekeeper". Ancestry human. Peaceable. Pronouns she. }
   Person bryn "Bryn" at shop { Role "a smith". Ancestry human. Peaceable. Pronouns he. }

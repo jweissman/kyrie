@@ -7,11 +7,11 @@ import { Tiny } from '../support/tiny';
 // four times: AimAside had set an aim aside only for a keeper inside a site. A keeper the aim is itself about (the old
 // buck rat of the nest the rats' job sends the company to clear) is the aim's own fight, and sets nothing aside.
 const gate = (keeper: string, toward: string) => `
-  Place hamlet "Gatesend" is settlement at 0, 0.
-  Place bank "the sea-bank" is room within hamlet at 0, 0 outdoors.
-  Place weir "the eel-weir" is room within hamlet at 1, 0 outdoors.
-  Place gatehouse "the gatehouse" is room within hamlet at 0, 1 indoors.
-  Place well "the gate-well" is room within hamlet at 0, 2.
+  Place hamlet "Gatesend" is settlement.
+  Place bank "the sea-bank" is room within hamlet outdoors.
+  Place weir "the eel-weir" is room within hamlet outdoors.
+  Place gatehouse "the gatehouse" is room within hamlet indoors.
+  Place well "the gate-well" is room within hamlet.
   Passage weirpath "the weir path" is path between bank and weir.
   Passage gatedoor "the gatehouse door" is door between bank and gatehouse.
   Passage rungs "the iron rungs" is stair between gatehouse and well.

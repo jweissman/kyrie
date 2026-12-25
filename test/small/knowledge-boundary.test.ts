@@ -6,9 +6,9 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // not in the aims, the choices, the screen nor what the page leads with; it is said as it is seen ("a low door in the
 // bank"), and by its name once learned. The aim's target is still the place (the map and gold can find it).
 const bank = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Entity vault_named: fact "The vault's name".
-  Place vault "the Drowned Vault" is room at 1, 0 seen as "a low door in the bank" until vault_named.
+  Place vault "the Drowned Vault" is room seen as "a low door in the bank" until vault_named.
   Passage door "the door" is path between yard and vault.
   Company party "You" of 1 at yard.
   Objective find when true toward vault "Find what lies behind {vault}.".`;

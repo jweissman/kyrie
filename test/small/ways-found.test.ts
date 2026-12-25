@@ -10,9 +10,9 @@ import { Tiny } from '../support/tiny';
 describe('the ways to many places, found at once', () => {
   it('gives each place its shortest way, as one search for it would, and leaves out a place with no way', async () => {
     const t = await Tiny.start(`
-      Place yard "the yard" is room at 0, 0. Place lane "the lane" is room at 1, 0.
-      Place mill "the mill" is room at 2, 0. Place loft "the loft" is room at 2, 1.
-      Place isle "the isle" is room at 9, 9.
+      Place yard "the yard" is room. Place lane "the lane" is room.
+      Place mill "the mill" is room. Place loft "the loft" is room.
+      Place isle "the isle" is room.
       Passage arch "the arch" is path between yard and lane. Passage gate "the gate" is path between lane and mill.
       Passage stair "the stair" is path between mill and loft. Passage back "the back way" is path between yard and loft.
       Company party "You" of 1 at yard.`, { horizon: [] });

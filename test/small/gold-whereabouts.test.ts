@@ -17,10 +17,10 @@ import { ModuleWriter } from 'kyr-lang';
 // unseen.
 const hamlet = (more = '') => `
   Place hythe "Hythe" is settlement.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place lane "the lane" is room within hythe at 1, 0 outdoors.
-  Place shop "Mabel's shop" is room within hythe at 2, 0 indoors.
-  Place cellar "the cellar" is room within hythe at 1, 1 underground.
+  Place green "the green" is room within hythe outdoors.
+  Place lane "the lane" is room within hythe outdoors.
+  Place shop "Mabel's shop" is room within hythe indoors.
+  Place cellar "the cellar" is room within hythe underground.
   Passage g_l "the lane gate" is path between green and lane.
   Passage shop_door "the shop door" is door between lane and shop.
   Passage stair "the cellar stair" is passage between green and cellar.
@@ -88,7 +88,7 @@ describe('who sells what the company wants', () => {
   }, 60000);
   it('is no one in a town the company has never been in', async () => {
     const t = await Tiny.start(hamlet(`Place ashby "Ashby" is settlement.
-      Place stall "the oil stall" is room within ashby at 6, 0 indoors.
+      Place stall "the oil stall" is room within ashby indoors.
       Person orm "Orm" at stall { Role "an oilman". Ancestry human. Peaceable. Pronouns he. Sells rope for 1 coin from 2. }`), { horizon: ['belongings'] });
     expect(Means.sources(t.campaign, ['rope'])).toEqual([{ seller: 't__orm', kind: 'rope' }]);
   }, 60000);
@@ -100,11 +100,11 @@ describe('an aim\'s words of a stranger', () => {
   it('say where they keep, never where they have gone unseen', async () => {
     const t = await Tiny.start(`
       Place ramrehes "Ramrehes" is settlement.
-      Place shrine "the shrine" is room within ramrehes at 0, 0 indoors.
+      Place shrine "the shrine" is room within ramrehes indoors.
       Place millholm "Millholm" is settlement.
-      Place mill "the mill" is room within millholm at 3, 0 indoors.
+      Place mill "the mill" is room within millholm indoors.
       Place hythe "Hythe" is settlement.
-      Place green "the green" is room within hythe at 6, 0 outdoors.
+      Place green "the green" is room within hythe outdoors.
       Company party "You" of 1 at green.
       Person kellen "Kellen" at shrine { Role "a priest". Ancestry human. Peaceable. Pronouns he. }
       Entity stilled: fact "The dead are still.".

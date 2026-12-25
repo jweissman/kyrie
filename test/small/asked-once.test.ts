@@ -17,7 +17,7 @@ import { Act } from '../../web/reader/stage/act';
 // heard or traded of its own); and what a grave act says when chosen once is the engine's sentence, the same in every
 // client (Grave.said: the Spectrum had said it in its own words, leaving out that it cannot be undone).
 const yard = `
-  Place yard "the yard" is room at 0, 0.
+  Place yard "the yard" is room.
   Person ostler "the ostler" at yard { Role "ostler, who keeps the yard". }
   Company party "You" of 1 at yard.`;
 describe('what a client remembers', () => {

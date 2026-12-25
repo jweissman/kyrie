@@ -19,14 +19,14 @@ const stair: DeepLink = { id: 'back__foot', a: 'back', b: 'foot', kind: 'stair',
 const layout: DeepLayout = { site: 'pit', levels: [], links: [stair] };
 // The gear as the deep sites write it (DeepMechanisms), its jammed state named apart from the shared rules' seized.
 const gear = DeepMechanisms.lines(layout, { fate: '', oldup: '' }, { winch }).map(l => l.replace(/\bseized\b/g, 'jammed'));
-const kyr = ['Place nm "Newmeet" is settlement at 0, 0.',
-  'Place green "the market-place" is room within nm at 1, 1 outdoors.',
-  'Place field "the long field" is room within nm at 1, 2 outdoors.',
-  'Place mound "the mound" is room within nm at 1, 3 outdoors.',
-  'Place mouth "the forecourt" is room within nm at 1, 4 underground.',
-  'Place back "the back-stone" is room within nm at 1, 5 underground.',
-  'Place foot "the foot of the stair" is room within nm at 1, 6 underground.',
-  'Place den "a den" is room within nm at 4, 4 underground.',
+const kyr = ['Place nm "Newmeet" is settlement.',
+  'Place green "the market-place" is room within nm outdoors.',
+  'Place field "the long field" is room within nm outdoors.',
+  'Place mound "the mound" is room within nm outdoors.',
+  'Place mouth "the forecourt" is room within nm underground.',
+  'Place back "the back-stone" is room within nm underground.',
+  'Place foot "the foot of the stair" is room within nm underground.',
+  'Place den "a den" is room within nm underground.',
   'Passage path "the field path" is path between green and field taking 15 minutes.',
   'Passage up "the slope" is path between field and mound taking 20 minutes.',
   'Passage in "the way in" is tunnel between mound and mouth taking 2 minutes.',
@@ -117,10 +117,10 @@ describe('the way down made sure', () => {
   // The gold follower of 24 December (gold-follower-v3-1, P128): the row stood beside an empty sea, two countries off
   // the stair it meant.
   it('is offered from its own country alone (OR-11211)', async () => {
-    const far = kyr.replace('Place nm "Newmeet" is settlement at 0, 0.', ['Place vale "the vale" is region at 0, 0.',
-      'Place shore "the shore" is region at 9, 9.', 'Place nm "Newmeet" is settlement within vale at 0, 0.',
-      'Place hythe "the hythe" is settlement within shore at 9, 9.',
-      'Place strand "the strand" is room within hythe at 9, 9 outdoors.',
+    const far = kyr.replace('Place nm "Newmeet" is settlement.', ['Place vale "the vale" is region.',
+      'Place shore "the shore" is region.', 'Place nm "Newmeet" is settlement within vale.',
+      'Place hythe "the hythe" is settlement within shore.',
+      'Place strand "the strand" is room within hythe outdoors.',
       'Passage coast "the coast road" is road between green and strand taking 2 hours.'].join('\n'));
     const t = await Tiny.start(far, { seed: 'd0', party, horizon: ['inhabitants', 'probing'] });
     await t.play('>t__back', 'Lever the jammed counterweight free', '>t__foot', '>t__green');

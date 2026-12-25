@@ -7,7 +7,7 @@ import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 // new-endings-split: what an Ending declares for itself was declared once in each file, and the two clashed).
 describe('endings in two files', () => {
   it('load, and the book closes on the first reached', async () => {
-    const head = 'Place field "Field" is wilderness. Place room "Room" is room within field at 0, 0. Company party "You" of 1 at room.';
+    const head = 'Place field "Field" is wilderness. Place room "Room" is room within field. Company party "You" of 1 at room.';
     const files: Record<string, string> = {
       'en/a.kyr': `Module en "Endings" { ${head} Relation won(group). Ending one "One" when won(party) "The end, one." . Goal false. }`,
       'en/b.kyr': 'Module en "Endings" { Relation lost(group). Ending two "Two" when lost(party) "The end, two." . }',

@@ -9,7 +9,7 @@ import { Companions } from '../../src/presentation/companions';
 // three is not shown her as one who might join (Companions, the one source of the companionship facet, the mark and
 // the four's "would join you"), and once it has four she is, and the ask is offered.
 const inn = `
-  Place taproom "the taproom" is room at 0, 0.
+  Place taproom "the taproom" is room.
   Company party "You" of 1 at taproom.
   Person sell "the sellsword" at taproom { Role "a sword for hire". Ancestry human. Calling warrior. Peaceable. }
   Initially Assert willing(sell, party). Initially Set hire(sell) to 4.`;

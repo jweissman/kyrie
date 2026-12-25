@@ -11,8 +11,8 @@ describe('what a rule says in the command that carries the company elsewhere', (
   it('is on the page, between the fight and where the company comes to', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'ct/site.kyr': `Module ct "Carried" { Place hill "the Hill" is settlement.
-        Place top "the landing" is room within hill at 0, 0 outdoors.
-        Place foot "the stair-foot" is room within hill at 0, 1 outdoors.
+        Place top "the landing" is room within hill outdoors.
+        Place foot "the stair-foot" is room within hill outdoors.
         Passage st "the stair" is steps between top and foot. Company party "You" of 1 at top.
         Observe foot_scene at foot when true "The foot of the stair, in the rain.".
         Person odo "Odo Sturry" at top { Role "a Second". Ancestry human. Calling warrior. Level 9. }

@@ -8,9 +8,9 @@ import type { CreatureStore } from '../../src/creature-store';
 // such a band is no step of the care's: what stands is said.
 const mill = (keeper: boolean, more = '') => `
   Place town "Hythe" is settlement.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
-  Place cellar "the cellar" is room at 2, 0 underground 1 down.
+  Place green "the green" is room within town outdoors.
+  Place yard "the yard" is room outdoors.
+  Place cellar "the cellar" is room underground 1 down.
   Passage road "the ford road" is road between green and yard taking 10 minutes.
   Passage steps "the stone steps" is path between yard and cellar.
   ${keeper ? `Person rook "Captain Rook, a sell-sword" at yard { Role "a sell-sword". Ancestry human. Calling warrior.
@@ -23,8 +23,8 @@ const party = [{ name: 'Wenna', raceId: 'human' as const, classId: 'warrior' as 
   { name: 'Thea', raceId: 'human' as const, classId: 'warrior' as const }];
 // The cellar's foot of the stair, come down from, and a drain on from it that nobody has been in.
 const deeper = `
-  Place drain "the drain" is room at 3, 0 underground 1 down.
-  Place stair "the stair" is room at 2, 1 underground.
+  Place drain "the drain" is room underground 1 down.
+  Place stair "the stair" is room underground.
   Passage culvert "the culvert" is path between cellar and drain.
   Passage flight "the flight" is path between stair and cellar.`;
 const bound = async (keeper: boolean, more = ''): Promise<Tiny> => {

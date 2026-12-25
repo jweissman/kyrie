@@ -7,8 +7,8 @@ import { HeldActs } from '../../src/presentation/held-acts';
 // the way it leads by (OR-6901). On the lost sister's first page the four had read "Your sister went into the fallen
 // stones" (the aim's first clause, how things stand) beside "To the fallen stones under the beeches" (the way there).
 const world = (aim: string) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place stones "the fallen stones" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place stones "the fallen stones" is room outdoors.
   Passage gate "the gate" is path between yard and stones.
   Company party "You" of 1 at yard.
   Person wat "Wat" at yard { Role "a carter". Ancestry human. Peaceable. Pronouns he. }

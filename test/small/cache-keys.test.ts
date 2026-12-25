@@ -24,7 +24,7 @@ describe('the caches of what was parsed', () => {
     ParseCache.store = undefined;
     const context = VocabularyContext.none.fork();
     const text = 'Module cache_keys "Cache keys" { Relation walked(place). '
-      + 'Place far_end "the road’s far end" is room at 0, 0 outdoors. }';
+      + 'Place far_end "the road’s far end" is room outdoors. }';
     const declared = [{ at: 0, field: { field: 'note', value: 'x'.repeat(400) } }] as never;
     const key = KeptParses.key(context, text, declared);
     expect(key).toContain(TextHash.of(text));
@@ -43,7 +43,7 @@ describe('the caches of what was parsed', () => {
     const kept = disk(); ParseCache.store = kept;
     const context = VocabularyContext.none.fork();
     const text = 'Module cache_copies "Cache copies" { Relation walked(place). '
-      + 'Place near_end "the road’s near end" is room at 0, 0 outdoors. }';
+      + 'Place near_end "the road’s near end" is room outdoors. }';
     const key = KeptParses.key(context, text), module = ModuleParser.parseWithin(context, text);
     expect(kept.kept.has(key)).toBe(true);
     expect((ParseCache as unknown as Open).parsed as Map<string, unknown>).not.toContainKey(key);
@@ -62,7 +62,7 @@ describe('the caches of what was parsed', () => {
   it('keep a file\'s parse and the shared rules joined by their texts\' hashes', () => {
     ParseCache.store = undefined;
     const text = 'Module cache_rules "Cache rules" { Relation tolled(place). '
-      + 'Place bell_yard "the bell yard" is room at 0, 0 outdoors. }';
+      + 'Place bell_yard "the bell yard" is room outdoors. }';
     const shared = (ModuleBundle as unknown as { shared: (c: VocabularyContext, f: unknown[]) => unknown }).shared;
     shared.call(ModuleBundle, VocabularyContext.none.fork(), [{ path: 'cache-rules.kyr', text }]);
     for (const name of ['parses', 'rulesets']) {

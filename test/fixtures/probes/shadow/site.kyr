@@ -1,6 +1,6 @@
 Module shadow "An adventure with names of its own" {
   Place field "a field" is wilderness.
-  Place barley "the barley" is room within field at 0, 0.
+  Place barley "the barley" is room within field.
   Company party "You" of 1 at barley.
   Thing lamp "a lamp on a pole" at barley is scenery {
     State dark "A lamp hangs from a pole over the barley, dark.".

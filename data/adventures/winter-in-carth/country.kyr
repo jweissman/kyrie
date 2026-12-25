@@ -5,11 +5,11 @@ Module gaunt "A Winter in Carth" {
   // licensed.
   Place gaunt_country "the Levels of Gaunt" is region within imbar.
   Initially Assert terrain(gaunt_country, frost).
-  Place fell_road "the fell road" is wilderness within gaunt_country at 0, 3.
-  Place carth "Carth" is site within gaunt_country at 0, 2.
-  Place levels "the Levels" is wilderness within gaunt_country at 0, 1.
-  Place gaunt_town "Gaunt" is settlement within gaunt_country at 0, 0.
-  Place bishops_wood "the Bishop's Wood" is wilderness within gaunt_country at 1, 1.
+  Place fell_road "the fell road" is wilderness within gaunt_country.
+  Place carth "Carth" is site within gaunt_country.
+  Place levels "the Levels" is wilderness within gaunt_country.
+  Place gaunt_town "Gaunt" is settlement within gaunt_country.
+  Place bishops_wood "the Bishop's Wood" is wilderness within gaunt_country.
   // ── Buildings ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Place reeve_house "the vigil-house at the Cross" is building within fell_road.
   Place carth_house "the house at Carth" is building within carth.
@@ -28,51 +28,51 @@ Module gaunt "A Winter in Carth" {
   Place heb_house "Heb's cellar" is building within gaunt_town.
   // ── Rooms ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   // The fell road, from the march northward
-  Place cross_road "the road at the Penitent's Cross" is room within fell_road at 0, 3 outdoors.
-  Place reeve_hut "the vigil-house" is room within reeve_house at 1, 3 indoors.
-  Place proxy_stone "the Proxy's Stone" is room within fell_road at 0, 2 outdoors.
-  Place drove_fork "the Drove Fork" is room within fell_road at 0, 1 outdoors.
-  Place drovers_way "the drovers' road" is room within fell_road at 1, 1 outdoors.
-  Place fell_top "the top of Carth Fell" is room within fell_road at 0, 0 outdoors.
+  Place cross_road "the road at the Penitent's Cross" is room within fell_road outdoors.
+  Place reeve_hut "the vigil-house" is room within reeve_house indoors.
+  Place proxy_stone "the Proxy's Stone" is room within fell_road outdoors.
+  Place drove_fork "the Drove Fork" is room within fell_road outdoors.
+  Place drovers_way "the drovers' road" is room within fell_road outdoors.
+  Place fell_top "the top of Carth Fell" is room within fell_road outdoors.
   // Carth: a longhouse, house and byre under one roof, with the yard before it
-  Place carth_yard "the yard at Carth" is room within carth at 0, 1 outdoors.
-  Place house_place "the house-place at Carth" is room within carth_house at 0, 0 indoors.
-  Place carth_byre "the byre at Carth" is room within carth_house at 1, 0 indoors.
+  Place carth_yard "the yard at Carth" is room within carth outdoors.
+  Place house_place "the house-place at Carth" is room within carth_house indoors.
+  Place carth_byre "the byre at Carth" is room within carth_house indoors.
   // The Levels, and the wood
-  Place levels_road "the road across the Levels" is room within levels at 0, 0 outdoors.
-  Place wood_edge "the edge of the Bishop's Wood" is room within bishops_wood at 0, 0 outdoors.
-  Place deadfall "the deadfall in the Bishop's Wood" is room within bishops_wood at 1, 0 outdoors.
+  Place levels_road "the road across the Levels" is room within levels outdoors.
+  Place wood_edge "the edge of the Bishop's Wood" is room within bishops_wood outdoors.
+  Place deadfall "the deadfall in the Bishop's Wood" is room within bishops_wood outdoors.
   // Gaunt: the Close (the inner ring)
-  Place penitentiary "the Penitentiary" is room within penitentiary_house at 0, 0 indoors.
-  Place chapter_house "the Chapter House" is room within minster at 1, 0 indoors.
-  Place minster_nave "the nave of the Minster" is room within minster at 2, 0 indoors.
-  Place gaol_cell "the Consistory gaol" is room within gaol_house at 3, 0 indoors.
-  Place schools "the Divinity Schools" is room within schools_house at 0, 1 indoors.
-  Place close_green "the Close of Saint Oswy" is room within gaunt_town at 1, 1 outdoors.
-  Place minster_porch "the Minster porch" is room within minster at 2, 1 outdoors.
-  Place tower_foot "the foot of the north tower" is room within gaunt_town at 3, 1 outdoors.
-  Place masons_lodge "the masons' lodge" is room within lodge_house at 4, 1 indoors.
+  Place penitentiary "the Penitentiary" is room within penitentiary_house indoors.
+  Place chapter_house "the Chapter House" is room within minster indoors.
+  Place minster_nave "the nave of the Minster" is room within minster indoors.
+  Place gaol_cell "the Consistory gaol" is room within gaol_house indoors.
+  Place schools "the Divinity Schools" is room within schools_house indoors.
+  Place close_green "the Close of Saint Oswy" is room within gaunt_town outdoors.
+  Place minster_porch "the Minster porch" is room within minster outdoors.
+  Place tower_foot "the foot of the north tower" is room within gaunt_town outdoors.
+  Place masons_lodge "the masons' lodge" is room within lodge_house indoors.
   // The Middle Town (the second ring)
-  Place wood_exchange "the Wood Exchange" is room within exchange_house at 0, 2 indoors.
-  Place close_gate_street "the Bearer's Steps, before the Close Gate" is room within gaunt_town at 2, 2 outdoors.
-  Place gaol_lane "Gaol Lane, under the gaol window" is room within gaunt_town at 3, 2 outdoors.
-  Place the_stand "the Stand" is room within gaunt_town at 1, 3 outdoors.
-  Place shambles "the Long Shambles" is room within gaunt_town at 2, 3 outdoors.
-  Place fat_lamb "the Fat Lamb" is room within lamb_house at 3, 3 indoors.
-  Place tanners_row "Tanners' Row" is room within gaunt_town at 4, 3 outdoors.
-  Place pickersgill_parlour "Mistress Pickersgill's parlour" is room within pickersgill_house at 5, 3 indoors.
-  Place dinsdale_brewhouse "Dinsdale's brewhouse" is room within brewhouse at 1, 4 indoors.
-  Place sowerby_shop "Sowerby's drapery" is room within drapery at 4, 4 indoors.
-  Place bakehouse "Mother Sugden's bakehouse" is room within bakery at 5, 4 indoors.
+  Place wood_exchange "the Wood Exchange" is room within exchange_house indoors.
+  Place close_gate_street "the Bearer's Steps, before the Close Gate" is room within gaunt_town outdoors.
+  Place gaol_lane "Gaol Lane, under the gaol window" is room within gaunt_town outdoors.
+  Place the_stand "the Stand" is room within gaunt_town outdoors.
+  Place shambles "the Long Shambles" is room within gaunt_town outdoors.
+  Place fat_lamb "the Fat Lamb" is room within lamb_house indoors.
+  Place tanners_row "Tanners' Row" is room within gaunt_town outdoors.
+  Place pickersgill_parlour "Mistress Pickersgill's parlour" is room within pickersgill_house indoors.
+  Place dinsdale_brewhouse "Dinsdale's brewhouse" is room within brewhouse indoors.
+  Place sowerby_shop "Sowerby's drapery" is room within drapery indoors.
+  Place bakehouse "Mother Sugden's bakehouse" is room within bakery indoors.
   // The Row (the outer ring, between the old wall and the new)
-  Place gate_of_ash "the Gate of Ash" is room within gaunt_town at 0, 5 outdoors.
-  Place barefoot_hall "the Barefoot Hall" is room within hall_house at 1, 5 indoors.
-  Place row_lane "the Row" is room within gaunt_town at 2, 5 outdoors.
-  Place heb_cellar "Heb's cellar" is room within heb_house at 3, 5 underground.
-  Place row_ditch "the Row ditch" is room within gaunt_town at 2, 6 outdoors.
-  Place fell_gate "the Fell Gate" is room within gaunt_town at 2, 7 outdoors.
+  Place gate_of_ash "the Gate of Ash" is room within gaunt_town outdoors.
+  Place barefoot_hall "the Barefoot Hall" is room within hall_house indoors.
+  Place row_lane "the Row" is room within gaunt_town outdoors.
+  Place heb_cellar "Heb's cellar" is room within heb_house underground.
+  Place row_ditch "the Row ditch" is room within gaunt_town outdoors.
+  Place fell_gate "the Fell Gate" is room within gaunt_town outdoors.
   // Where what is not yet anywhere waits.
-  Place limbo "nowhere" is room within levels at 9, 9.
+  Place limbo "nowhere" is room within levels.
   // Carth's house has had no flame in it for twenty-three nights.
   Initially Assert unlit(house_place). Initially Assert unlit(carth_byre).
   Initially Assert countryRoom(cross_road). Initially Assert countryRoom(reeve_hut). Initially Assert countryRoom(proxy_stone).
@@ -210,7 +210,7 @@ Module gaunt "A Winter in Carth" {
   Observe levels_again at levels_road when visitedBefore(levels_road) "The road across the Levels, with Gaunt at the end of it in its three walls, and out to the west the sheepfold's thread of smoke.".
   Observe levels_lantern at levels_road when nightfall() and (hour(clock) >= 21 or hour(clock) < 4) "Over the walls of Gaunt, high up where the north tower's scaffold must be, a single lantern is moving, slowly, from one corner to another, and back.".
   // The put-outs' fold: where the Gate of Ash leads.
-  Place fold "the put-outs' fold" is room within levels at 1, 0 outdoors.
+  Place fold "the put-outs' fold" is room within levels outdoors.
   Passage fold_track "the track across the snow to the fold" is path between levels_road and fold taking 40 minutes.
   Observe fold_scene at fold when not nightfall() "A sheepfold of dry stone on the bare Levels, half its walls down and the other half roofed over with turves and old sailcloth, and a fire in the middle of it under a hole. Seven people live here, or eight: you are not sure whether the bundle by the fire is a person. They are the ones the Gate of Ash was opened for, over the years, who did not walk away. From here Gaunt is a grey shape on the skyline with its tower and a half, and every one of them, when they are not working, sits facing it.".
   Observe fold_night at fold when nightfall() "The fold at night: the fire under its smoke-hole, seven faces round it, and far off across the snow the lamps of Gaunt, and the one lantern moving on the tower.".

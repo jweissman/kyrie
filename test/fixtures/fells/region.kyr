@@ -1,17 +1,17 @@
 Module fells "The fells" {
   Description "A test fixture region for composing kits: two settlements on a road, a barrow-mound on the road, and gorse country off it where a hold can stand.".
   Place fells "The fells" is region.
-  Place dale "Dale" is settlement within fells at 0, 0.
-  Place lowroad "the low road" is wilderness within fells at 1, 0.
-  Place gorse "the gorse" is wilderness within fells at 1, 1.
-  Place fordton "Fordton" is settlement within fells at 2, 0.
-  Place market "Dale market" is room within dale at 0, 0.
-  Place barrows "the barrow-mound" is room within lowroad at 0, 0.
-  Place alders "the alder bend" is room within lowroad at 1, 0.
-  Place stones "the standing stones" is room within gorse at 0, 0.
-  Place knot_foot "the foot of the knoll" is room within gorse at 1, 0.
-  Place hollow "the hollow in the gorse" is room within gorse at 0, 1.
-  Place ford_green "Fordton green" is room within fordton at 0, 0.
+  Place dale "Dale" is settlement within fells.
+  Place lowroad "the low road" is wilderness within fells.
+  Place gorse "the gorse" is wilderness within fells.
+  Place fordton "Fordton" is settlement within fells.
+  Place market "Dale market" is room within dale.
+  Place barrows "the barrow-mound" is room within lowroad.
+  Place alders "the alder bend" is room within lowroad.
+  Place stones "the standing stones" is room within gorse.
+  Place knot_foot "the foot of the knoll" is room within gorse.
+  Place hollow "the hollow in the gorse" is room within gorse.
+  Place ford_green "Fordton green" is room within fordton.
   Passage dale_road "the Dale road" is road between market and barrows taking 2 hours.
   Passage bend_road "the bend road" is road between barrows and alders taking 1 hour.
   Passage ford_road "the ford road" is road between alders and ford_green taking 1 hour.

@@ -18,7 +18,7 @@ import type { Frame } from '../../../src/creation/protocol';
 // says "telling".
 const porthalen = `
   Place town "Porthalen" is settlement.
-  Place customs "the customs-house" is room within town at 0, 0.
+  Place customs "the customs-house" is room within town.
   Company party "You" of 1 at customs.
   Relation keeps(entity). Relation told(entity).
   Person reeve "the reeve" at customs { Role "the reeve of the march, who keeps the market". Ancestry human. Peaceable. Pronouns she. }

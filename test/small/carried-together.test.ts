@@ -7,7 +7,7 @@ import { Runner, type Offered } from '../../src/cli/runner';
 // though the page says beside it who takes it (Choice.note), which the runner had dropped. Now the oil goes to
 // whoever carries the lamp, and every client says the taker where the row's words leave it out.
 const shop = `
-  Place shop "the shop" is room at 0, 0.
+  Place shop "the shop" is room.
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
     Sells lantern for 7 coin from 2. Sells lamp_oil for 1 coin from 6. }
   Company party "You" of 2 at shop.

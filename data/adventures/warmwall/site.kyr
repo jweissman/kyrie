@@ -2,23 +2,23 @@ Module warmwall "The Warm Wall" {
   // The hall, front to back: the yard and its one step, the Hot Side (brown door) and the Cold Side (green door), a wall
   // between them that runs the whole length of the roof, and behind both the gill, the two mains and the spring.
   Place country "the Seethe country" is region within imbar.
-  Place seethe "Seethe" is settlement within country at 0, 1.
-  Place drove "the drove road" is wilderness within country at 0, 0.
-  Place springhead "the head of the gill" is site within country at 1, 1.
+  Place seethe "Seethe" is settlement within country.
+  Place drove "the drove road" is wilderness within country.
+  Place springhead "the head of the gill" is site within country.
   Place hot_side "the Hot Side" is building within seethe.
   Place cold_side "the Cold Side" is building within seethe.
-  Place road "the drove road above Seethe" is room within drove at 0, 0.
-  Place yard "the bath-yard" is room within seethe at 1, 1 outdoors.
-  Place green "the drying green" is room within seethe at 2, 2 outdoors.
-  Place hot_hall "the Hot Side's hall" is room within hot_side at 0, 0.
-  Place hot_room "the hot pool" is room within hot_side at 1, 0.
-  Place steam "the steam room" is room within hot_side at 2, 0.
-  Place hot_wheel "the hot wheelhouse" is room within hot_side at 0, 1.
-  Place cold_hall "the Cold Side's hall" is room within cold_side at 0, 0.
-  Place plunge "the plunge" is room within cold_side at 1, 0.
-  Place cold_wheel "the cold wheelhouse" is room within cold_side at 0, 1.
-  Place gill "the gill path" is room within springhead at 0, 0.
-  Place throat "the Throat" is room within springhead at 1, 0.
+  Place road "the drove road above Seethe" is room within drove.
+  Place yard "the bath-yard" is room within seethe outdoors.
+  Place green "the drying green" is room within seethe outdoors.
+  Place hot_hall "the Hot Side's hall" is room within hot_side.
+  Place hot_room "the hot pool" is room within hot_side.
+  Place steam "the steam room" is room within hot_side.
+  Place hot_wheel "the hot wheelhouse" is room within hot_side.
+  Place cold_hall "the Cold Side's hall" is room within cold_side.
+  Place plunge "the plunge" is room within cold_side.
+  Place cold_wheel "the cold wheelhouse" is room within cold_side.
+  Place gill "the gill path" is room within springhead.
+  Place throat "the Throat" is room within springhead.
   Passage drove_end "the last of the drove road" is road between road and yard taking 20 minutes.
   Passage hot_door "the Hot Side's door" is door between yard and hot_hall.
   Passage cold_door "the Cold Side's door" is door between yard and cold_hall.

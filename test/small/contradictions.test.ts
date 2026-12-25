@@ -6,8 +6,8 @@ import { Contradictions } from '../../src/autoplay/contradictions';
 // The world's contradictions found from its facts and creatures alone (trust, the owner, 13 December): a world as play
 // leaves it holds none; each family planted is found, by its kind (the census: scripts/census/contradictions.ts).
 const world = `
-  Place yard "the yard" is room at 0, 0.
-  Place lane "the lane" is room at 1, 0.
+  Place yard "the yard" is room.
+  Place lane "the lane" is room.
   Passage arch "the arch" is path between lane and yard.
   Company party "You" of 1 at lane.
   Person pip "Pip" at yard { Peaceable. }

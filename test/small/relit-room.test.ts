@@ -9,8 +9,8 @@ import type { CreatureStore } from '../../src/creature-store';
 // one screen. Its first sentence recalls it, what the light shows that was not told before is told, and a look tells
 // the room whole.
 const hall = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place hall "the long hall" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place hall "the long hall" is room indoors.
   Passage door "the hall door" is door between yard and hall.
   Initially Assert unlit(hall).
   Company party "You" of 1 at yard.
@@ -24,8 +24,8 @@ const told = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text);
 // harms, in three sentences, and what else lies there by name. The ledge under the fallen stones had told all a candle
 // showed, nineteen clauses, the heaviest page of four first hours.
 const vault = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place vault "the vault" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place vault "the vault" is room indoors.
   Passage door "the vault door" is door between yard and vault.
   Initially Assert unlit(vault).
   Company party "You" of 1 at yard.
@@ -55,7 +55,7 @@ const slay = (t: Tiny, id: string) => {
 };
 describe('a room lit where a band has left its signs', () => {
   it('tells what warns of them while they live, and nothing of it once they are dead', async () => {
-    const spun = vault.replace('  Goal false.', `  Place loft "the loft" is room at 2, 0 indoors.
+    const spun = vault.replace('  Goal false.', `  Place loft "the loft" is room indoors.
       Person spiders "the spiders" at loft { Role "a brood". Level 6. Species troll. }
       Observe husks at vault when able(spiders) "Husks hang in the web ahead. Something here takes prey that big.".
       Goal false.`);

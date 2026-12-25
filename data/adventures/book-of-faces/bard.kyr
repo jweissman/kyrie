@@ -9,8 +9,8 @@ Module ombra "The Book of Faces" {
   // The Stage's own people: Madame Orme (the manager), Master Orlick (the Reader, the Warden's censor), Pantaloon Tarrow
   // (the clown), Ambrose Finch (the poet in residence), Tobiah Venable (the Moths' mimic). The rooms the spine gave it are
   // the pit, the green room and the flies; the stage itself and the prompt-corner are added here.
-  Place bd_stage "the stage of the Wet Stage" is room within wet_stage at 4, 1 indoors.
-  Place bd_prompt "the prompt-corner" is room within wet_stage at 4, 2 indoors.
+  Place bd_stage "the stage of the Wet Stage" is room within wet_stage indoors.
+  Place bd_prompt "the prompt-corner" is room within wet_stage indoors.
   Passage bd_boards_way "the proscenium steps" is steps between stage_pit and bd_stage.
   Passage bd_prompt_way "the prompt-corner curtain" is doorway between bd_stage and bd_prompt.
   // ── The house, by the hour ────────────────────────────────────────────────────────────────────────────────────────

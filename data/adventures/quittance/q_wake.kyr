@@ -7,8 +7,8 @@ Module quittance "Quittance" {
   //   the tea" (the wife, or the lodger) . 4 the Fire, lit below . 5 the last words (the hatch) . 6 what was planted.
   // Writes: d_way_teague, teagueCombination, witness(wk_fusby), keeper(hill), regard(providence), regard(lamprey).
   // Reads: holding(actor, adjuster_licence) (a shorter road to Mr Fettiplace), day(clock), hour(clock).
-  Place wk_kitchen "the Teagues' kitchen" is room within teague_b at 2, 2.
-  Place wk_landing "the lodger's landing" is room within teague_b at 1, 3.
+  Place wk_kitchen "the Teagues' kitchen" is room within teague_b.
+  Place wk_landing "the lodger's landing" is room within teague_b.
   Passage wk_kitchen_door "the kitchen door" is door between teague_front and wk_kitchen.
   Passage wk_stair "the back stair to the landing" is passage between teague_front and wk_landing.
   Species wk_parrot "a grey parrot" like hen tame.

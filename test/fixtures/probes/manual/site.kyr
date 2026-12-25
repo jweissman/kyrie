@@ -1,6 +1,6 @@
 Module manual "A book that reads its reader back" {
   Place study "a study" is building.
-  Place desk "the desk" is room within study at 0, 0.
+  Place desk "the desk" is room within study.
   Company party "You" of 1 at desk.
   Kind manual_kind "a grey manual" is gear worth 60 weighing 1 described "A small square book in grey that will not open for a reader who is not ready.".
   Item grey_manual "the grey manual" is manual_kind at desk.

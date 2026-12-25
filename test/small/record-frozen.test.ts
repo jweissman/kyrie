@@ -11,8 +11,8 @@ import type { CampaignEvent } from '../../src/record/command-event';
 // the company was told and the places it named had each been written onto the kept entry, and the fights' parts each
 // kept as the next was drawn). A barrow-king's hall: lighting a torch, going up to him and his thane, whom the company
 // is warned of, and lighting a candle as his time is up, which brings both on it: three parts in one command.
-const howe = `Place flutes "the fluted hall" is room at 0, 0 underground.
-  Place throne "the high chamber" is room at 1, 0 underground.
+const howe = `Place flutes "the fluted hall" is room underground.
+  Place throne "the high chamber" is room underground.
   Passage high "the steps up" is steps between flutes and throne.
   Company party "You" of 1 at flutes.
   Person king "the barrow-king" at throne {

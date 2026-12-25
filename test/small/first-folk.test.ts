@@ -9,10 +9,10 @@ import { RegionIds } from '../../src/region-ids';
 // P137). The gold had ended on a bare track with nothing said, a row short of the country it was for: "The track goes
 // on south into the Pellmouth country." The walk itself is CI's (test/features/world/the-town-leads-on).
 const fen = (more = '') => `Module pfen "The Fen" {
-  Place road "the road" is room at 0, 1 outdoors.
-  Place hut "an empty hut" is room at 1, 1.
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place market "the market" is room at 1, 0 outdoors.
+  Place road "the road" is room outdoors.
+  Place hut "an empty hut" is room.
+  Place lane "the lane" is room outdoors.
+  Place market "the market" is room outdoors.
   Passage door "the door" is path between road and hut.
   Passage down "the way down" is path between road and lane.
   Passage rise "the rise" is path between lane and market.

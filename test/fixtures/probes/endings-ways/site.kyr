@@ -1,7 +1,7 @@
 Module endingsways "A drop with a way back, and three endings" {
   Place field "a field" is wilderness.
-  Place ledge "the ledge" is room within field at 0, 0 outdoors.
-  Place pool "the still water" is room within field at 1, 0 outdoors.
+  Place ledge "the ledge" is room within field outdoors.
+  Place pool "the still water" is room within field outdoors.
   Passage drop "the drop" is path between ledge and pool taking 2 minutes one way.
   Passage stair "the cut stair" is path between pool and ledge taking 10 minutes one way.
   Company party "You" of 1 at ledge.

@@ -156,7 +156,7 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // ── The Sylph's mother ─────────────────────────────────────────────────────────────────────────────────────
-  Place tripe_lane_c "the lane behind the green" is room within town_c at 0, 2.
+  Place tripe_lane_c "the lane behind the green" is room within town_c.
   Passage tripe_way_c "the alley off the green" is path between green_c and tripe_lane_c taking 3 minutes.
   Observe tripe_scene at tripe_lane_c when true "A narrow lane of whitewashed back-yards, wet cobbles, and a smell of boiling. In one yard a small woman with forearms like a navvy's is scraping tripe on a board under a lean-to, very fast, with a curved knife.".
   Person pruett "Mrs Pruett" at tripe_lane_c {
@@ -217,7 +217,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule liniment_wears when liniment(mumchance) and day(clock) > linimentDay(mumchance) { Retract liniment(mumchance). }
 
   // ── Lusk's Nell ────────────────────────────────────────────────────────────────────────────────────────────
-  Place aske_cottage_b "Mrs Aske's cottage" is room within town_b at 0, 2 indoors.
+  Place aske_cottage_b "Mrs Aske's cottage" is room within town_b indoors.
   Passage aske_door_b "Mrs Aske's door" is door between green_b and aske_cottage_b.
   Observe aske_scene at aske_cottage_b when true "A tidy cottage with a dresser of willow-pattern plates and a clock that ticks very loudly, as if keeping an eye on everyone.".
   Person aske "Mrs Aske" at aske_cottage_b {

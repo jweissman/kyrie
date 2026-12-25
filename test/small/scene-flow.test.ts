@@ -92,7 +92,7 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
     const page = (where: string) => `SCENE THE ANSWER ${where}\n* Give Hob your hand [when not Hob has seen you]\n    *He takes it.* (Hob has seen you)\n`;
     expect(() => lowered(page('when the cave is dark'))).toThrow('its choices are at no place, and with nobody');
     const kyr = lowered(page('with hob')).modules[0]!.kyr, along = world.replace('Goal false.', `
-      Place moor "the moor" is room at 1, 0 outdoors. Passage moor_path "the moor path" is path between mouth and moor taking 5 minutes.
+      Place moor "the moor" is room outdoors. Passage moor_path "the moor path" is path between mouth and moor taking 5 minutes.
       Action come(actor: group) "Ask Hob along" { Requires able(actor) and at(actor, moor) and at(hob, mouth).
         On success { Retract at(hob, mouth). Assert travelsWith(hob, actor). } }
       Goal false.`);

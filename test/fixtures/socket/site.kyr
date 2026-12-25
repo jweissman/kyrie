@@ -1,7 +1,7 @@
 Module socket "The ash shrine" {
   Description "A shrine whose altar takes an idol of the shrine's own kind, and keeps it.".
   Place shrine_site "The ash shrine" is site.
-  Place nave "the nave" is room within shrine_site at 0, 0.
+  Place nave "the nave" is room within shrine_site.
   Company party "Your company" of 2 at nave.
   Initially Set quantity(party, gold) to 5.
 

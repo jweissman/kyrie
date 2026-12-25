@@ -1,5 +1,5 @@
 Module tallow "Tallow Deep" {
-  Place lc_basin "the hanging basin" is room within lc_mirror_land at 1, 1 outdoors.
+  Place lc_basin "the hanging basin" is room within lc_mirror_land outdoors.
   Passage lc_basin_path "the steps across the still water" is path between lc_mirror_depths and lc_basin taking 10 minutes.
   Item lc_basin_bandages "the basin keeper's clean bandages" is bandages at lc_basin owned by lc_basin_keeper.
   Relation lcBasinFloodStarted(group). Relation lcBasinFlooded(group). Relation lcBasinOpened(group).

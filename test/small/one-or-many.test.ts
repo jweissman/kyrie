@@ -9,7 +9,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { pages:
 // words, "'We want no trouble,' one of him says" (round 12, B: T24-19). How many speak is part of the moment (number),
 // and a line of one of them is never said of one alone (Voice.fits).
 const graves = (numbers: string) => `
-  Place yard "the churchyard" is room at 0, 0 outdoors.
+  Place yard "the churchyard" is room outdoors.
   Company party "You" of 1 at yard.
   Person robbers "${numbers ? 'three grave-robbers' : 'a grave-robber'}" at yard {
     Role "a man with a candle and a spade". Ancestry human. Temperament defensive. Pronouns ${numbers ? 'they' : 'he'}.

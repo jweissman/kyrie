@@ -6,9 +6,9 @@ import { ModuleWriter, type World } from 'kyr-lang';
 // play 7 camped on the road to Gatesend, Weary with one ration, and the hobs' waylay fell on the camp unannounced. It
 // is read from the rule itself, while the rest of what it asks holds: a band lying low says nothing.
 const road = (low: string, roll = 'dice(clock)') => `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place road "the road" is room at 1, 0 outdoors.
-  Place hall "the hobs' hall" is room at 2, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place road "the road" is room outdoors.
+  Place hall "the hobs' hall" is room indoors.
   Passage gate "the yard gate" is door between yard and road.
   Company party "You" of 1 at yard.
   Relation quiet(group).

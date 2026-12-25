@@ -1,13 +1,13 @@
 Module lowwater "Low Water" {
-  Place vestibule "the dry vestibule" is room within undercroft at 0, 1 underground.
-  Place breach_gallery "the broken gallery" is room within undercroft at 2, 1 underground.
-  Place equal_hall "the Hall of the Equals" is room within undercroft at 1, 1 underground.
-  Place count_gallery "the counting gallery" is room within undercroft at 1, 2 underground.
-  Place column_room "the listening column" is room within undercroft at 0, 2 underground.
-  Place governor_room "the governor" is room within undercroft at 2, 2 underground.
+  Place vestibule "the dry vestibule" is room within undercroft underground.
+  Place breach_gallery "the broken gallery" is room within undercroft underground.
+  Place equal_hall "the Hall of the Equals" is room within undercroft underground.
+  Place count_gallery "the counting gallery" is room within undercroft underground.
+  Place column_room "the listening column" is room within undercroft underground.
+  Place governor_room "the governor" is room within undercroft underground.
   Place wheels_level "the wheel-rooms" is level within undercroft.
   Place depths_level "the depths of the Undercroft" is level within undercroft.
-  Place last_door_room "the last door" is room within depths_level at 0, 0 underground.
+  Place last_door_room "the last door" is room within depths_level underground.
   Initially Assert unlit(vestibule). Initially Assert unlit(breach_gallery). Initially Assert unlit(equal_hall).
   Initially Assert unlit(count_gallery). Initially Assert unlit(column_room). Initially Assert unlit(governor_room).
   Initially Assert unlit(last_door_room).

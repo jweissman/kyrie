@@ -17,7 +17,7 @@ import { Played } from '../../support/played';
 // on: the engine's question, every client drawing it), three things at a time, until he has said it all. A line that
 // tells what he does and then what he says is told as the two: the doing, then his words, a paragraph each.
 const green = `
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
   Person rudd "Rudd" at green { Role "a dealer in what the woods give". Ancestry human. Peaceable. Pronouns he. }
   Topic rudd_woods with rudd "Ask Rudd about the old woods" when true once {

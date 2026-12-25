@@ -1,12 +1,12 @@
 Module lowwater "Low Water" {
-  Place mudflats "the new mud" is room within merebed at 0, 0 outdoors.
-  Place dig "the dig" is room within merebed at 1, 0 outdoors.
-  Place hall_site "the Listening Hall" is site within merebed at 1, 1.
+  Place mudflats "the new mud" is room within merebed outdoors.
+  Place dig "the dig" is room within merebed outdoors.
+  Place hall_site "the Listening Hall" is site within merebed.
   Place hall_floor_level "the spiral" is level within hall_site.
   Place throat_level "the throat" is level within hall_site.
-  Place listening_hall "the Listening Hall" is room within hall_floor_level at 0, 0.
-  Place hall_throat "the throat of the Listening Hall" is room within throat_level at 0, 0 underground.
-  Place mere_edge "the edge of the Mere" is room within merebed at 0, 1 outdoors.
+  Place listening_hall "the Listening Hall" is room within hall_floor_level.
+  Place hall_throat "the throat of the Listening Hall" is room within throat_level underground.
+  Place mere_edge "the edge of the Mere" is room within merebed outdoors.
   Passage plank_way "the planks over the mud" is path between ward_landing and mudflats taking 15 minutes.
   Passage dig_planks "the planks to the dig" is path between mudflats and dig taking 5 minutes.
   Passage hall_mouth "the Listening Hall's mouth" is doorway between dig and listening_hall.

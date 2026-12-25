@@ -18,8 +18,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // step, and none while nothing is followed (the owner, 14 November: TM-03). An inn-yard and an aim by the bridge.
 const yard = `
   Place reedham "Reedham" is settlement.
-  Place yard "the inn-yard" is room within reedham at 0, 0 outdoors.
-  Place bridge "the bridge over the Reed" is room within reedham at 0, 1 outdoors.
+  Place yard "the inn-yard" is room within reedham outdoors.
+  Place bridge "the bridge over the Reed" is room within reedham outdoors.
   Passage yard_bridge "the bridge road" is path between yard and bridge.
   Company party "You" of 1 at yard.
   Objective father when true "Your father went out by {bridge} with the cart.".

@@ -7,8 +7,8 @@ import { VoiceContext } from '../../src/narrative/voice-context';
 // dark" (TS-W19, NAR-06). A green and an old working beside it, after dark; test/voice.test.ts keeps the same in
 // wren's generated workings.
 const green = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place adit "the old adit" is room at 1, 0 underground.
+  Place green "the green" is room outdoors.
+  Place adit "the old adit" is room underground.
   Passage mouth "the adit mouth" is path between green and adit.
   Company party "You" of 1 at green.
   Goal false.`;

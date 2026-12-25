@@ -8,7 +8,7 @@ import type { Frame } from '../../src/creation/protocol';
 // ask to join was not), and in the undercroft the rat's warning fell as the talk opened. Pressed, the row joins them;
 // where a warning falls as the talk opens, it is told first, the join still taken, and what follows answers the rat.
 const vault = (rat: boolean) => `
-  Place cellar "the undercroft" is room at 0, 0 indoors.
+  Place cellar "the undercroft" is room indoors.
   Company party "You" of 1 at cellar.
   Person novice "Brother Thurstan" at cellar {
     Role "the shrine's novice". Pronouns he. Peaceable. Ancestry human. Calling monk.

@@ -11,8 +11,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // a turn, acts taken by their real ids, a lens and a look that take no time, and errors said rather than thrown.
 // A yard and a kitchen, someone in it.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place kitchen "the kitchen" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place kitchen "the kitchen" is room indoors.
   Passage back "the back door" is door between yard and kitchen.
   Company party "You" of 1 at yard.
   Person wat "Wat" at kitchen { Role "your brother". Ancestry human. Peaceable. Pronouns he. }
@@ -65,7 +65,7 @@ describe('the runner', () => {
   });
   it('gives a fight turn by turn, with a way out, as the terminal does', async () => {
     const t = await start(`
-      Place yard "the yard" is room at 0, 0 outdoors.
+      Place yard "the yard" is room outdoors.
       Company party "You" of 1 at yard.
       Person rats "the rats" at yard { Role "rats". Species rat. Numbers 3. Level 1. Temperament territorial. Lair yard. }
       Goal false.`), r = new Runner(t.session);

@@ -1,9 +1,9 @@
 Module follow "A man asked to come, his afternoon at the baths, and a chair to the downs" {
   Place town "the town" is settlement.
-  Place lane "the lane" is room within town at 0, 0 outdoors.
-  Place square "the square" is room within town at 1, 0 outdoors.
-  Place baths "the King's Bath" is room within town at 2, 0 indoors.
-  Place downs "the downs" is room within town at 1, 1 outdoors.
+  Place lane "the lane" is room within town outdoors.
+  Place square "the square" is room within town outdoors.
+  Place baths "the King's Bath" is room within town indoors.
+  Place downs "the downs" is room within town outdoors.
   Passage lane_end "the lane's end" between lane and square.
   Passage bath_door "the bath door" between square and baths.
   Company party "You" of 1 at lane.

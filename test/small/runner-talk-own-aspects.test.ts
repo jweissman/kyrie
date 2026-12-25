@@ -11,7 +11,7 @@ import type { Frame } from '../../src/creation/protocol';
 // opener's entry did that act. A woodwright with two things to ask: the work (gold, and the aim) and the stones (to
 // know).
 const house = `
-  Place house "the house" is room at 0, 0.
+  Place house "the house" is room.
   Company party "You" of 1 at house.
   Person finn "Finn" at house { Role "a woodwright". Ancestry human. Peaceable. Pronouns he. }
   Relation asked(group).

@@ -17,7 +17,7 @@ const source = NodeBundleSource.shared;
 function world(dir: string, name: string, worth: number, rules: string[]): Record<string, string> {
   return {
     [`boundary/${dir}/site.kyr`]: `Module ${dir} "${dir}" { Place field "Field" is wilderness.
-      Place room "Room" is room within field at 0, 0. Company party "You" of 1 at room.
+      Place room "Room" is room within field. Company party "You" of 1 at room.
       Kind boundary_coin "${name}" is treasure worth ${worth}. Item coin "a coin" is boundary_coin at room. }`,
     [`boundary/${dir}/module.json`]: JSON.stringify({ version: 1, source: 'site.kyr', rules, globals: ['party'],
       exports: { party: 'party' } }),

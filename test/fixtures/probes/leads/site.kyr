@@ -1,9 +1,9 @@
 Module leads "A place heard of before it is found" {
   Place vale "the vale" is region.
-  Place village "the village" is settlement within vale at 0, 0.
-  Place green "the green" is room within village at 0, 0 outdoors.
-  Place barrow "the Grey Barrow" is site within vale at 3, 1.
-  Place barrow_mouth "the barrow's mouth" is room within barrow at 0, 0 outdoors.
+  Place village "the village" is settlement within vale.
+  Place green "the green" is room within village outdoors.
+  Place barrow "the Grey Barrow" is site within vale.
+  Place barrow_mouth "the barrow's mouth" is room within barrow outdoors.
   // The way is not known until it is told; the barrow is, once it is named.
   Passage track "the old track" is path between green and barrow_mouth taking 2 hours hidden until barrow_way.
   Company party "You" of 1 at green.

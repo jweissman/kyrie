@@ -37,7 +37,7 @@ Module wrayford "The Third Night" {
   Initially Assert state(rail, hanging).
   // The three, once they are down: carried, laid down, buried. A body borne slows whoever bears it to half pace.
   Relation deadBody(entity). Relation bearing(member, entity). Relation buried(entity).
-  Place limbo "nowhere" is room within fells_edge at 9, 9.
+  Place limbo "nowhere" is room within fells_edge.
   Initially Assert deadBody(wat_dead). Initially Assert deadBody(dunstan_dead). Initially Assert deadBody(joss_dead).
   Initially Assert state(wat_dead, lying). Initially Assert state(dunstan_dead, lying). Initially Assert state(joss_dead, lying).
   Query borne(b: entity) means bearing(?m, b).

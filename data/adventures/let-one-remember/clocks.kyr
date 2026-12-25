@@ -1,17 +1,17 @@
 Module corrow "Let One Remember" {
   // The country, north to south. Hightown and the Chain are over the plateau; the Well is under the Stake ruins.
   Place corrow "the Corrow" is region.
-  Place socket_country "the Socket" is wilderness within corrow at 3, 0.
-  Place hightown "Hightown" is settlement within corrow at 4, 0.
-  Place chain "the Chain" is site within corrow at 5, 1.
-  Place hornwake "Hornwake" is settlement within corrow at 4, 1.
-  Place plateau "the Hesk plateau" is wilderness within corrow at 3, 2.
-  Place keld "Keld" is settlement within corrow at 1, 2.
-  Place stake "the Stake ruins" is settlement within corrow at 3, 3.
-  Place well "the Emptied Well" is site within corrow at 4, 3. Initially Assert landform(well, land_shrine).
-  Place scarp "the Scarp road" is wilderness within corrow at 3, 4.
-  Place wendhead "Wendhead" is settlement within corrow at 3, 5.
-  Place wendmouth "Wendmouth" is settlement within corrow at 3, 6.
+  Place socket_country "the Socket" is wilderness within corrow.
+  Place hightown "Hightown" is settlement within corrow.
+  Place chain "the Chain" is site within corrow.
+  Place hornwake "Hornwake" is settlement within corrow.
+  Place plateau "the Hesk plateau" is wilderness within corrow.
+  Place keld "Keld" is settlement within corrow.
+  Place stake "the Stake ruins" is settlement within corrow.
+  Place well "the Emptied Well" is site within corrow. Initially Assert landform(well, land_shrine).
+  Place scarp "the Scarp road" is wilderness within corrow.
+  Place wendhead "Wendhead" is settlement within corrow.
+  Place wendmouth "Wendmouth" is settlement within corrow.
   // ── The balance ──────────────────────────────────────────────────────────────────────────────────────────────────
   // Hightown floats because the mountain has forgotten its weight and the air has not. What holds it down is its Chain:
   // 143 links of eleven hundred tonnes, and the horn of three thousand at the end, dragging on the plateau. Whatever of

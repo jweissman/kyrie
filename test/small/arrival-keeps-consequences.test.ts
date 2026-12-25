@@ -26,7 +26,7 @@ it('tells the ration eaten on arriving, and holds the rest of the arrival as bef
 describe('a warning on arriving', () => {
   it('tells the warning that stops the company on arriving, whatever else was told first', async () => {
     const t = await Tiny.start(`
-  Place yard "the yard" is room at 0, 0 outdoors. Place hall "the hall" is room at 1, 0.
+  Place yard "the yard" is room outdoors. Place hall "the hall" is room.
   Passage gate "the gate" is doorway between yard and hall.
   Company party "You" of 1 at yard.
   Person dog "the grey dog" at hall { Role "a dog, and hungry". Species wolf. Level 3. Temperament territorial.

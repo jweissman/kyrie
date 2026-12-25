@@ -13,7 +13,7 @@ import { Played } from '../support/played';
 // half a second, is refused, unless it is meant (sent by the hold the frame asks for it); another act, or the same
 // after the window, is taken; a command of no hand is never weighed. The frame says of the act just done, where it is
 // offered again, that it is held to repeat, and a refused press is told the frame again, saying so.
-const yard = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+const yard = `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
   Action pat(actor: group) "Pat the dog" { Requires at(actor, yard). Result "He leans on you.". }
   Action whistle(actor: group) "Whistle for the dog" { Requires at(actor, yard). Result "He looks up.". }`;
 

@@ -7,7 +7,7 @@ import { Grave } from '../../src/presentation/grave';
 // scene's own choice asks before it is done (OR-2821: the founder's statue, test/fixtures/probes/grave, was broken at
 // one touch from the things lens, Doable.choice having made the act without its Grave).
 const square = `
-  Place square "the square" is room at 0, 0 outdoors.
+  Place square "the square" is room outdoors.
   Company party "You" of 1 at square.
   Thing statue "the founder's statue" at square {
     State whole "The founder's statue stands in the square.". State broken "The statue lies in pieces.". }

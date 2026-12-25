@@ -2,12 +2,12 @@ Module hollins "Behind the Wainscot" {
   // ── The first floor ───────────────────────────────────────────────────────────────────────────────────────────────
   // At the top of the Stair the landing; off it the nursery, with the Small House against its west wall and the Fort
   // on the hearthrug; and along the passage the Lady's room. The dumbwaiter comes up in a cupboard on the landing.
-  Place landing "the first-floor landing" is room within first_floor at 1, 1.
-  Place nursery_floor "the Nursery floor" is room within first_floor at 0, 1.
-  Place small_house_hall "the Small House: the front hall" is room within first_floor at 0, 0.
-  Place small_house_parlour "the Small House: the parlour" is room within first_floor at 1, 0.
-  Place fort "the Fort" is room within first_floor at 0, 2.
-  Place toy_box "the toy box" is room within first_floor at 1, 2.
+  Place landing "the first-floor landing" is room within first_floor.
+  Place nursery_floor "the Nursery floor" is room within first_floor.
+  Place small_house_hall "the Small House: the front hall" is room within first_floor.
+  Place small_house_parlour "the Small House: the parlour" is room within first_floor.
+  Place fort "the Fort" is room within first_floor.
+  Place toy_box "the toy box" is room within first_floor.
   Passage nursery_door "the nursery door" is passage between landing and nursery_floor taking 10 minutes.
   Passage small_door "the front door of the Small House" is door between nursery_floor and small_house_hall.
   Passage parlour_door "the parlour door" is door between small_house_hall and small_house_parlour.

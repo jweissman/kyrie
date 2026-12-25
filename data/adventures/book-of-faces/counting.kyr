@@ -16,9 +16,9 @@ Module ombra "The Book of Faces" {
   // The Warden lives over his office, the Assessor in the Hall's lodging, and Ashlin over a chandler's: by night the
   // company may knock at each, and by day the stairs are chained.
   Place ct_fenn_house "the chandler's house" is building within row_sleeve.
-  Place ct_locks_parlour "the Warden's clock-room" is room within locks_house at 3, 0 indoors.
-  Place ct_assessor_kitchen "the Assessor's kitchen" is room within weights_hall at 0, 0 indoors.
-  Place ct_fenn_room "Naomi Ashlin's room" is room within ct_fenn_house at 0, 0 indoors.
+  Place ct_locks_parlour "the Warden's clock-room" is room within locks_house indoors.
+  Place ct_assessor_kitchen "the Assessor's kitchen" is room within weights_hall indoors.
+  Place ct_fenn_room "Naomi Ashlin's room" is room within ct_fenn_house indoors.
   Passage ct_parlour_stair "the Warden's stair" is doorway between locks_office and ct_locks_parlour
     opening when privateHours() or at(party, ct_locks_parlour) "By day the Warden's stair is chained across, with a card on the chain: THE WARDEN'S HOUSEHOLD RECEIVES BY APPOINTMENT.".
   Passage ct_kitchen_door "the Assessor's door" is doorway between weights_floor and ct_assessor_kitchen

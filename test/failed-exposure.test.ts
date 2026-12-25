@@ -19,7 +19,7 @@ class Exposed {
         Otherwise "The weight wins.". }`;
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'fx/site.kyr': `Module fx "Exposed" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 2 at yard. ${body} }`,
+        Place yard "the yard" is room within field. Company party "You" of 2 at yard. ${body} }`,
       'fx/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],
         exports: { party: 'party' } }),
       'fx.campaign.json': JSON.stringify({ version: 1, name: 'fx', modules: [{ id: 'p', bundle: 'fx/module.json' }],

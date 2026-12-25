@@ -14,9 +14,9 @@ import { Tiny } from '../support/tiny';
 // things lying in the room, told in a line, and taken by the act that takes any pile.
 const carried = { id: 'gang', beyond: 'beyond', purpose: DeepPurposes.of('bone')!, key: 'leaves:3', kind: 'humanoid', depth: 1 };
 const kyr = (temper: string, rest = '') => `
-  Place hall "the hall" is room at 0, 0.
-  Place den "the den" is room at 1, 0.
-  Place beyond "beyond" is room at 9, 9.
+  Place hall "the hall" is room.
+  Place den "the den" is room.
+  Place beyond "beyond" is room.
   Passage arch "the arch" is doorway between hall and den taking 1 minute.
   Company party "You" of 1 at den.
   Person gang "the gang" at den { Role "two cutpurses". Ancestry human. Calling warrior. Level 1. Numbers 2.

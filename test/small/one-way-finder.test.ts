@@ -20,26 +20,26 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // beside the green, never been into, has a short way through to the barrow.
 const W = 6;
 const land = (road: number, off = road) => {
-  const tracts = [...Array(W).keys()].map(c => `Place t${c} "open fields" is room within wild at ${c}, 0 outdoors.`);
+  const tracts = [...Array(W).keys()].map(c => `Place t${c} "open fields" is room within wild outdoors.`);
   const ways = [...Array(W - 1).keys()].map(c => `Passage tw${c}_${c + 1} "the way across country" is overland `
     + `between t${c} and t${c + 1} taking 30 minutes.`);
   const kyr = `
     Place region "the Reedlands" is region.
-    Place wild "the open country" is wilderness within region at 2, 0.
+    Place wild "the open country" is wilderness within region.
     ${tracts.join('\n')}
     ${ways.join('\n')}
-    Place hithe "Hithe" is settlement within region at 0, 0.
-    Place green "the green" is room within hithe at 0, 0 outdoors.
+    Place hithe "Hithe" is settlement within region.
+    Place green "the green" is room within hithe outdoors.
     Passage tl_green "the way across country" is overland between t0 and green taking 10 minutes.
-    Place barrow "Lacrimerecs" is site within region at 5, 0.
-    Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
+    Place barrow "Lacrimerecs" is site within region.
+    Place mouth "a door of stone in a long mound" is room within barrow outdoors.
     Passage tl_mouth "the way across country" is overland between t5 and mouth taking 10 minutes.
-    Place drove "the drove" is wilderness within region at 0, 0.
-    Place drove_way "the drove road" is room within drove at 1, 1.
+    Place drove "the drove" is wilderness within region.
+    Place drove_way "the drove road" is room within drove.
     Passage road_hithe "the drove road" is road between green and drove_way taking ${road} minutes.
     Passage tr1_way "the road, west" is overland between t1 and drove_way taking ${Math.round(road / 2)} minutes.
     Passage tr4_way "the road, east" is overland between t4 and drove_way taking ${off} minutes.
-    Place cave "a cave" is room within hithe at 1, 0 underground.
+    Place cave "a cave" is room within hithe underground.
     Passage cave_mouth "a cleft" is door between green and cave taking 1 minute.
     Passage cave_through "a long crawl" is passage between cave and mouth taking 5 minutes.
     Entity barrow_told: fact "a barrow out east".
@@ -107,10 +107,10 @@ describe('one way-finder', () => {
 // outward had read where he truly was: the opportunity architecture's knowledge boundary).
 const town = (miller: 'mill' | 'yard') => start(`
   Place town "Hithe" is settlement.
-  Place taproom "the taproom" is room within town at 0, 0 indoors.
-  Place yard "the yard" is room within town at 0, 1 outdoors.
-  Place lane "the lane" is room within town at 1, 1 outdoors.
-  Place mill "the mill" is room within town at 2, 1 outdoors.
+  Place taproom "the taproom" is room within town indoors.
+  Place yard "the yard" is room within town outdoors.
+  Place lane "the lane" is room within town outdoors.
+  Place mill "the mill" is room within town outdoors.
   Passage door "the door" is door between taproom and yard.
   Passage gate "the gate" is gate between yard and lane.
   Passage track "the track" is path between lane and mill.

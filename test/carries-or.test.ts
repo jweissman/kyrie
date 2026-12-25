@@ -9,7 +9,7 @@ import { Played } from './support/played';
 class Either {
   static async start() {
     const t = await Tiny.start(`Module or "Either" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Item coil "a coil of rope" is rope at yard. Item stick "a ten-foot pole" is pole at yard.
         Action climb(actor: group, site: place) "Get up the wall" {
           Requires at(actor, site) and (carries(actor, coil) or carries(actor, stick)). Result "Up you go.". } }`,

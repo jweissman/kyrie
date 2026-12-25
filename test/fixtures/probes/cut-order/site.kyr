@@ -1,6 +1,6 @@
 Module order "A vigil in a byre" {
   Place farm "the farm" is settlement.
-  Place byre "the byre" is room within farm at 0, 0.
+  Place byre "the byre" is room within farm.
   Company party "You" of 1 at byre.
   Relation ended(group). Relation dawned(group).
   // Written in the order they are to be told: the night ends, and then the morning comes.

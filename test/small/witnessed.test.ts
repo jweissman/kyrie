@@ -11,8 +11,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // The trust contracts' first proof (the owner, 18 November): an indicator is its witnesses (Attest), and a witness is
 // an act the company can do now through the control that shows it. A reeve on a green who can tell who owes what.
 const green = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place green "the green" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage lane_way "the way to the lane" is path between green and lane.
   Company party "You" of 1 at green.
   Entity owed: fact "The miller owes the reeve ten coin.".

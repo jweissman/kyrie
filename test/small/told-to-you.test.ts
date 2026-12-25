@@ -9,7 +9,7 @@ import { ToldYou } from '../support/told-you';
 // name (OR-10936, DR-383; the owner, 28 December: "Inconsistent narratology. 'Sibyl takes your sister's cloak pin'. But
 // Sibyl is you (the protag) so -- this is _her_ sister").
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 2 at yard.
   Kind pin_kind "a cloak pin" is treasure worth 2 weighing 1.
   Item pin "your sister's cloak pin" is pin_kind at yard.

@@ -1,10 +1,10 @@
 Module borrowedbell "The Borrowed Bell" {
   Description "At Bell Landing a missing bell sounds from every house at sunset. One borrowed piece keeps the market's old promise in place; Mara Venn has come to ask who will take responsibility when it is removed.".
   Place country "the country" is region within imbar.
-  Place town "Bell Landing" is settlement within country at 0, 0.
-  Place road "the road into town" is room within town at 0, 0 outdoors.
-  Place square "the bell-market" is room within town at 1, 0 outdoors.
-  Place priory "the landing below the old priory" is room within town at 2, 0 outdoors.
+  Place town "Bell Landing" is settlement within country.
+  Place road "the road into town" is room within town outdoors.
+  Place square "the bell-market" is room within town outdoors.
+  Place priory "the landing below the old priory" is room within town outdoors.
   Passage gate "the town gate" is road between road and square taking 10 minutes.
   Passage priory_steps "the steps to the old priory" is path between square and priory taking 10 minutes.
   Relation promiseRenewed(group).

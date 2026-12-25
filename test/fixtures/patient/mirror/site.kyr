@@ -1,9 +1,9 @@
 Module mirror "A lamp-chamber whose mirror serves three galleries" {
   Place tamaun "Tamaun" is site.
-  Place chamber "the lamp-chamber" is room within tamaun at 0, 0 underground.
-  Place north "the north stretch" is room within tamaun at 1, 0 underground.
-  Place south "the south stretch" is room within tamaun at 1, 1 underground.
-  Place bunks "the Bunks" is room within tamaun at 0, 1 underground.
+  Place chamber "the lamp-chamber" is room within tamaun underground.
+  Place north "the north stretch" is room within tamaun underground.
+  Place south "the south stretch" is room within tamaun underground.
+  Place bunks "the Bunks" is room within tamaun underground.
   Passage n "the slot gallery north" is passage between chamber and north.
   Passage s "the slot gallery south" is passage between chamber and south.
   Passage b "the Bunks passage" is passage between chamber and bunks.

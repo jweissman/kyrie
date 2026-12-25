@@ -44,7 +44,7 @@ describe('the kinds a campaign declares for itself', () => {
     const files: Record<string, string> = {};
     for (const [dir, value] of [['catalog-a', 2], ['catalog-b', 99]] as const) {
       files[`isolation/${dir}/site.kyr`] = `Module shared "Same module label" { Place field "Field" is wilderness.
-        Place room "Room" is room within field at 0, 0. ${dir === 'catalog-a' ? 'Company party "You" of 1 at room.' : ''}
+        Place room "Room" is room within field. ${dir === 'catalog-a' ? 'Company party "You" of 1 at room.' : ''}
         Kind isolation_coin "Coin" is treasure worth ${value}. Item coin "Coin" is isolation_coin at room. }`;
       files[`isolation/${dir}/module.json`] = JSON.stringify({ version: 1, source: 'site.kyr', rules: 'world',
         ...dir === 'catalog-a' ? { globals: ['party'] } : {} });

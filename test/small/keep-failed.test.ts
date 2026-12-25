@@ -20,8 +20,8 @@ import type { PlaySession } from '../../src/session/play-session';
 // words (never the error's), the keep tried again of itself and after the next act, and kept once it can be; the
 // page's notice takes no tap but its own control's; the terminal says it and plays on, its quit undone.
 const kyr = `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place hall "the hall" is room at 1, 0.
+  Place lane "the lane" is room outdoors.
+  Place hall "the hall" is room.
   Passage door "the door" is door between lane and hall taking 2 minutes.
   Company party "You" of 1 at lane.`;
 const turns = async (n: number) => { for (let i = 0; i < n; i++) { await new Promise(r => setTimeout(r, 0)); } };

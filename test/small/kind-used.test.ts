@@ -10,7 +10,7 @@ import type { CreatureStore } from '../../src/creature-store';
 // language, read as the module is; the shared rules' use_item uses it up on whoever it is used on (Items.consume), as
 // it does the catalogue's own remedies. Nothing in data/catalog names it.
 const yard = (use = 'Heal (2d4) health to ally.', base = 'is consumable') => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Kind day_tonic "a day tonic" ${base} worth 3 using "${use}" described "A stoppered bottle of something warm.".
   Item tonic "a day tonic" is day_tonic at yard.`;

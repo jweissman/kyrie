@@ -17,8 +17,8 @@ import type { PlaySession } from '../../src/session/play-session';
 // as it was with the refusal in the world's words, and the game played on. The painted page and the Spectrum are one
 // host's (EngineGuard, in the worker); the terminal and the runner are their own.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place byre "the byre" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place byre "the byre" is room indoors.
   Passage door "the byre door" is door between yard and byre.
   Company party "You" of 1 at yard.
   Goal false.`;

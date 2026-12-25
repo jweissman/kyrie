@@ -12,8 +12,8 @@ import { Played } from '../support/played';
 // more than the request took whole; what comes after the receipt (the frame, the game kept, what is reckoned ahead)
 // charged to it by the host that does it.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place byre "the byre" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place byre "the byre" is room indoors.
   Passage door "the byre door" is door between yard and byre.
   Company party "You" of 1 at yard.
   Goal false.`;

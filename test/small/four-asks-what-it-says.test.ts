@@ -15,7 +15,7 @@ const drover = (n: string) => `
   Topic t${n.toLowerCase()} with p${n.toLowerCase()} "Ask ${n} Ross about the road" when true once {
     Says "'The road goes on, says ${n}.'". On discuss { Assert knows(actor, f${n.toLowerCase()}). } }`;
 const house = `
-  Place house "the house" is room at 0, 0.
+  Place house "the house" is room.
   Company party "You" of 1 at house.
   ${['Ada', 'Bran', 'Cai', 'Dai', 'Eli'].map(drover).join('\n')}
   Goal false.`;

@@ -7,13 +7,13 @@ import { HonestPlayer } from '../support/honest-player';
 // not where somebody there warns the company off, whose patience a pause spends. On owner10 a commoner stopped so by
 // three bailiffs on the Rim had been set on for a pause that no page led to, and her life ended in it.
 const row = `
-  Place stones "the fallen stones" is room at 0, 0 outdoors.
-  Place ride "the old ride" is room at 1, 0 outdoors.
-  Place store "the store" is room at 2, 0 indoors.
+  Place stones "the fallen stones" is room outdoors.
+  Place ride "the old ride" is room outdoors.
+  Place store "the store" is room indoors.
   Passage slope "the slope" is path between stones and ride.
   Passage door "the door" is doorway between ride and store.
   Company party "You" of 1 at stones.
-  Place kennel "the kennel" is room at 5, 5 indoors.
+  Place kennel "the kennel" is room indoors.
   Person dogs "the dogs" at kennel { Role "dogs, watching". Species wolf. Numbers 2. Temperament territorial. Lair ride. }
   Goal false.`;
 describe('the walker who follows the page', () => {

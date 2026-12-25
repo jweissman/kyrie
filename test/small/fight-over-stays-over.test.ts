@@ -9,7 +9,7 @@ import type { PlaySession } from '../../src/session/play-session';
 // frame as the last told and told it again for a command of the focus alone (turning to someone, going on at the
 // place), so that the fight's page came back after it had been left. The engine's, for every client.
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0 indoors.
+  Place cellar "the cellar" is room indoors.
   Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 2. Level 1. Lair cellar. }
   Company party "You" of 1 at cellar.`;
 describe('a fight that is over', () => {

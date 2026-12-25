@@ -12,7 +12,7 @@ import { DeepRooms } from '../../src/world/deep/deep-rooms';
 // by a spell. Its author answers the try. Fire does not break it, and a company with no such spell has no row.
 const vault = `
   Place keep "the keep" is settlement.
-  Place vault "the vault" is room within keep at 0, 0.
+  Place vault "the vault" is room within keep.
   Company party "You" of 1 at vault.
   Thing glass "a case of thick glass" at vault {
     State sealed "A case of thick glass, leaded shut all round. A silver cup stands inside it.".
@@ -70,7 +70,7 @@ const site = (art: string) => {
     { brittle: b });
   return { b, kept, kyr: `
   Place keep "the keep" is settlement.
-  Place room "the room" is room within keep at 0, 0.
+  Place room "the room" is room within keep.
   Company party "You" of 1 at room.
   Kind ${kept.id} ${JSON.stringify(kept.name)} is treasure worth ${kept.worth} weighing ${kept.weight} described ${JSON.stringify(kept.text)}.
   ${lines.join('\n')}

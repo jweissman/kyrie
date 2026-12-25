@@ -17,9 +17,9 @@ import { GoldBreach } from '../../support/gold-breach';
 // staff teaches wayfinding and shows where the army is going.
 describe('the hole, staged', () => {
   const farm = (given = '') => `Module t "A farm the army came over" {
-  Place hole "the hole" is room at 0, 0 underground.
-  Place yard "the yard" is room at 1, 0 outdoors.
-  Place ridge "the ridge road" is room at 2, 0 outdoors.
+  Place hole "the hole" is room underground.
+  Place yard "the yard" is room outdoors.
+  Place ridge "the ridge road" is room outdoors.
   Initially Assert unlit(hole).
   Company party "You" of 1 at hole.
   Person wat "Wat" nowhere { Role "a drummer run from the army". Pronouns he. Peaceable. Ancestry human. Calling thief. }
@@ -180,9 +180,9 @@ ${given}  }
 // won, he takes the drummer. At every move the gold keeps its contract (GoldBreach).
 describe("the hole's knot", () => {
   const farm = (given = '') => `Module t "A farm the army came over" {
-  Place hole "the hole" is room at 0, 0 underground.
-  Place yard "the yard" is room at 1, 0 outdoors.
-  Place ridge "the ridge road" is room at 2, 0 outdoors.
+  Place hole "the hole" is room underground.
+  Place yard "the yard" is room outdoors.
+  Place ridge "the ridge road" is room outdoors.
   Initially Assert unlit(hole).
   Company party "You" of 1 at hole.
   Person wat "Wat" nowhere { Role "a drummer run from the army". Pronouns he. Peaceable. Ancestry human. Calling thief. }

@@ -12,8 +12,8 @@ import { ChoiceList, type Choice } from '../../../src/presentation/choice-list';
 // what later play reads. A second question of theirs waits until the first is answered, and is put then. A lesson
 // for coin teaches a skill no development pays for (Resolve tutor), and what the skill notices is noticed.
 const porch = `
-  Place porch "the porch" is room at 0, 0 outdoors.
-  Place ride "the old ride" is room at 1, 0 outdoors.
+  Place porch "the porch" is room outdoors.
+  Place ride "the old ride" is room outdoors.
   Passage lane "the lane" is path between porch and ride.
   Company party "You" of 1 at porch.
   Person nell "Nell Arkle" at porch { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }

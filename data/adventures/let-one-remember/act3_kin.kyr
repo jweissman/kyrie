@@ -4,9 +4,9 @@ Module corrow "The Road the Star Came Down" {
   // over the Teskarn. What comes out of it unfolds, as the cave bear saw in the Root: bodies of deadiron, as tall as a
   // house, that no spell touches. They walk the bearing of anything that knew the Hush: the horn, then the Well, then
   // the Seam and the band Wenna laid there, which is the only record of where she went.
-  Place teskarn "the Teskarn" is wilderness within corrow at 6, 0.
-  Place shielings "the high shielings" is room within teskarn at 0, 1 outdoors.
-  Place star_crater "where the star came down" is room within teskarn at 1, 0 outdoors.
+  Place teskarn "the Teskarn" is wilderness within corrow.
+  Place shielings "the high shielings" is room within teskarn outdoors.
+  Place star_crater "where the star came down" is room within teskarn outdoors.
   Passage shieling_track "the shieling track" is track between socket_north and shielings taking 2 hours.
   Passage crater_climb "the burnt corrie" is path between shielings and star_crater taking 2 hours.
   Observe shielings_scene at shielings when not starFell(corrow) "Summer shielings on the Teskarn's lower slopes, stone huts roofed with turf, empty for the winter. Snow in the corries above. In the north-east, low over the massif, the slow star that came in 2593 is brighter than any star should be, and has been brighter every night this month.".

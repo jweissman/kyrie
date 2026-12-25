@@ -103,8 +103,8 @@ describe('a level come to for the first time', () => {
   const plan = { layout, content: [], bands: [], purpose: { deeper: 'A star cut in the rock points to {to}.' } } as unknown as
     DeepPlan;
   const kyr = `
-    Place hill "the hillside" is room at 0, 0 outdoors.
-    Place pit "the Pit" is site at 1, 0.
+    Place hill "the hillside" is room outdoors.
+    Place pit "the Pit" is site.
     Place top "the workings" is level within pit. Place low "the deep" is level within pit.
     ${layout.levels.flatMap(l => l.rooms.map(r => `Place ${r.id} "${r.name}" is room within ${l.id} underground.
     Observe ${r.id}_scene at ${r.id} when true "Bare rock.".`)).join('\n    ')}

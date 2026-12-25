@@ -8,10 +8,10 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // Journeys led with what the company pursues (TP-06: the a1 camp had offered 36 set-outs by distance alone): toward
 // an aim held or followed first, though another told-of place is nearer; then the rest, nearest first.
 const country = (aimed: boolean) => `
-  Place town "Hythe" is settlement. Place green "the green" is room within town at 0, 0 outdoors.
-  Place track "the track" is room at 1, 0 outdoors.
-  Place near "the near barrow" is site. Place near_door "the barrow door" is room within near at 2, 1 outdoors.
-  Place far "the far tower" is site. Place far_door "the tower foot" is room within far at 9, 0 outdoors.
+  Place town "Hythe" is settlement. Place green "the green" is room within town outdoors.
+  Place track "the track" is room outdoors.
+  Place near "the near barrow" is site. Place near_door "the barrow door" is room within near outdoors.
+  Place far "the far tower" is site. Place far_door "the tower foot" is room within far outdoors.
   Passage p1 "the lane" is path between green and track.
   Passage p3 "a sheep-track" is path between track and near_door. Passage p4 "the old road" is path between track and far_door.
   Company party "You" of 1 at green.

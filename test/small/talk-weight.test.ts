@@ -6,8 +6,8 @@ import { Tiny } from '../support/tiny';
 // be said: news of the job done, which an aim waits on; asking her along; asking where the cache is, which tells a
 // place; two things the company knows, one of them news to her; and a joke that begins "Tell" and settles nothing.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place pit "the old pit" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place pit "the old pit" is room outdoors.
   Company party "You" of 1 at yard.
   Relation reported(entity).
   Person tam "Tam" at yard { Role "who keeps the yard's tally". Ancestry human. Peaceable. Pronouns she. }

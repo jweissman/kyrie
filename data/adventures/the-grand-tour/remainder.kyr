@@ -188,7 +188,7 @@ Module sennet "The Grand Tour" {
     Says "'Asking,' says Tamsin Quaye, and puts down the rod. 'We have said for generations that it would be asked for when the man with the question mark came back. I think he did not come back. I think the island has the lamp.' She takes a stick of grey wood from the table and a knife and cuts a row of notches in it, steady, and stops in the middle of a stroke. 'This is how the Watch asks. They have the other half of it on the wall. Do not tell them it is urgent. They have kept it a long time, and they will be afraid.'".
     On discuss { Give tally_stick to actor. Assert tallyCut(tamsin). }
   }
-  Place nowhere_slack "nowhere" is room within descent at 9, 9.
+  Place nowhere_slack "nowhere" is room within descent.
   Action fit_lens "Fit the green lens of the Pharos into the ring at the masthead" at rem_deck {
     Description "A lens lent to an island, and kept. A ring that has been polished for as long as anyone has had a hand to polish it.".
     Requires holding(actor, pharos_lens) and not steadied(remainder).

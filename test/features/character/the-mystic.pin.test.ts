@@ -12,7 +12,7 @@ import { Callings } from '../../../src/ports/callings';
 // SRD's table (2, 6, 11) and its Intelligence modifier, which every power spends as it says and a long rest gives back
 // whole. Made by the engine's own making; a point spent on an act (Inertial Armour, raised between fights); a rest.
 const inn = `
-  Place p "the shrine" is room at 0, 0.
+  Place p "the shrine" is room.
   Initially Assert restful(p).
   Company party "You" of 1 at p.
   Initially Set quantity(party, rations) to 2.

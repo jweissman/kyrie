@@ -9,7 +9,7 @@ import { VoiceContext } from '../../src/narrative/voice-context';
 // (Owed) is a payoff where the place leads with them, on their likeness and in the people lens, as the act inside is.
 // The prologue's wagoner in the ditch, alone on a road (OR-7494: a1 had drawn a whole country for him).
 const ditch = `
-  Place road "the road in" is room at 0, 0 outdoors.
+  Place road "the road in" is room outdoors.
   Company party "You" of 1 at road.
   Relation wayIn(fact).
   Entity cart_righted: fact "On the way in you got a wagoner's wheel out of the ditch.".

@@ -28,10 +28,10 @@ export interface Looking { calling?: string; gregarious?: boolean; aim?: boolean
 export class Atlas {
   static readonly ground = `
   Place hythe "Hythe" is settlement.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place lane "the lane" is room within hythe at 1, 0 outdoors.
-  Place yard "the yard" is room within hythe at 2, 0 outdoors.
-  Place shed "the shed" is room within hythe at 3, 0 indoors.
+  Place green "the green" is room within hythe outdoors.
+  Place lane "the lane" is room within hythe outdoors.
+  Place yard "the yard" is room within hythe outdoors.
+  Place shed "the shed" is room within hythe indoors.
   Passage g_l "the lane gate" is path between green and lane.
   Passage l_y "the yard gate" is path between lane and yard.
   Passage y_s "the shed door" is door between yard and shed.

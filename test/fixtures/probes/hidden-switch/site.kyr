@@ -1,7 +1,7 @@
 Module switchway "A carved way with a hidden switch" {
   Place field "a field" is wilderness.
-  Place hall "the hall" is room within field at 0, 0 outdoors.
-  Place gallery "the gallery" is room within field at 1, 0 outdoors.
+  Place hall "the hall" is room within field outdoors.
+  Place gallery "the gallery" is room within field outdoors.
   Passage gate "the carved way" is path between hall and gallery taking 2 minutes.
   Company party "You" of 1 at hall.
   Hazard hall_trap "the hidden switch" means "Deal (2d8) slashing damage to ally unless dexterity save against (15).".

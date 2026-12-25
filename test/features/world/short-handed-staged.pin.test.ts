@@ -6,8 +6,8 @@ import { Tiny } from '../../support/tiny';
 // the far end; its tables swap the vessel, the trouble and the pay by the country, drawn by the staging's identity.
 describe('the Short-Handed Passage, staged', () => {
   const quay = (given = '') => `Module t "A dry harbour" {
-  Place quay "the old quay" is room at 0, 0 outdoors.
-  Place pan "the far landing" is room at 1, 0 outdoors.
+  Place quay "the old quay" is room outdoors.
+  Place pan "the far landing" is room outdoors.
   Company party "You" of 1 at quay.
   Person pomfret "Tamar Pomfret" at quay { Role "a sand-ship's master". }
   Stage crossing "the crossing to the far landing" of short-handed at quay {

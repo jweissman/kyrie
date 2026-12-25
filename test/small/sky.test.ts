@@ -6,9 +6,9 @@ import { Tiny } from '../support/tiny';
 // an old adit.
 const fen = `
   Place region "the Reedlands" is region.
-  Place fen "the fen" is wilderness within region at 0, 0.
-  Place green "the green" is room within fen at 0, 0 outdoors.
-  Place adit "the old adit" is room within fen at 1, 0 underground.
+  Place fen "the fen" is wilderness within region.
+  Place green "the green" is room within fen outdoors.
+  Place adit "the old adit" is room within fen underground.
   Passage mouth "the adit mouth" is path between green and adit.
   Thing sky "the sky" at region is scenery { State weather_sunny "sunny". State weather_rainy "rainy". }
   Initially Assert state(sky, weather_sunny).

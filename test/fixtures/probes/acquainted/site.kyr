@@ -1,6 +1,6 @@
 Module acquainted "A ferryman, who is a stranger until he has spoken" {
   Place hall "the Hall of Waters" is settlement.
-  Place landing "the landing" is room within hall at 0, 0.
+  Place landing "the landing" is room within hall.
   Company party "You" of 1 at landing.
   Entity hob_name: fact "The old man with the pole is Hob, the ferryman.".
   // A stranger until spoken to, or told of by name, whichever comes first (QTC-A24).

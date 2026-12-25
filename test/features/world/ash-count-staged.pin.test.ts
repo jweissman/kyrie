@@ -11,8 +11,8 @@ import tables from '../../../data/situations/ash-count/tables.json';
 // fought; its lines drawn by the country, or given by the staging in its own words.
 describe('the Ash\'s count, staged', () => {
   const place = (given = '', leader = 'brice') => `Module t "A fen gate" {
-  Place gate "the sea-gate" is room at 0, 0 outdoors.
-  Place tower "the Warden's tower" is room at 1, 0 outdoors.
+  Place gate "the sea-gate" is room outdoors.
+  Place tower "the Warden's tower" is room outdoors.
   Passage stair "the tower stair" is passage between gate and tower.
   Company party "You" of 1 at gate.
   Relation tDealt(group). Relation tWarned(group).

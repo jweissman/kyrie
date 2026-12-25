@@ -8,7 +8,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // company's own torch burns only where it is wanted (an unlit place: FieldUse.advance), and lasts about an hour. An
 // unlit adit, a torch lit, and an hour sat out; and the same hour on a lit green, where the torch keeps.
 const adit = (unlit: boolean) => `
-  Place adit "the old adit" is room at 0, 0 underground.
+  Place adit "the old adit" is room underground.
   Company party "You" of 1 at adit.
   ${unlit ? 'Initially Assert unlit(adit).' : ''}
   Goal false.`;

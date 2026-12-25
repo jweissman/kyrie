@@ -33,8 +33,8 @@ class Caller {
   }
   static town(bindings: string): string {
     return `Module t "A house" {
-  Place hall "the hall" is room at 0, 0.
-  Place yard "the yard" is room at 1, 0 outdoors.
+  Place hall "the hall" is room.
+  Place yard "the yard" is room outdoors.
   Passage out "the back door" is path between hall and yard taking 5 minutes.
   Company party "You" of 1 at hall.
   Person hobb "Ezra Hobb" at hall { Role "a carter". Peaceable. Pronouns he. }

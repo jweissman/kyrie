@@ -8,16 +8,16 @@ Module brackenholt "Brackenholt and the holt" {
   Entity missing: group "The one who went missing".
   Entity waiting: group "The one who waits".
 
-  Place holt "the Holt" is wilderness within march at 1, 2.
-  Place brackenholt "Brackenholt" is settlement within march at 0, 2.
+  Place holt "the Holt" is wilderness within march.
+  Place brackenholt "Brackenholt" is settlement within march.
   Place holly_bush "The Holly Bush" is building within brackenholt.
-  Place landing "Brackenholt landing" is room within brackenholt at 0, 0.
-  Place holt_green "Brackenholt green" is room within brackenholt at 1, 0.
-  Place holly_room "the Holly Bush taproom" is room within holly_bush at 1, 1.
-  Place den_clearing "the bear clearing" is room within holt at 1, 0.
-  Place holt_edge "the edge of the holt" is room within holt at 2, 0.
-  Place tower_foot "Holt tower" is room within holt at 0, 1.
-  Place churchyard "Brackenholt churchyard" is room within brackenholt at 2, 0.
+  Place landing "Brackenholt landing" is room within brackenholt.
+  Place holt_green "Brackenholt green" is room within brackenholt.
+  Place holly_room "the Holly Bush taproom" is room within holly_bush.
+  Place den_clearing "the bear clearing" is room within holt.
+  Place holt_edge "the edge of the holt" is room within holt.
+  Place tower_foot "Holt tower" is room within holt.
+  Place churchyard "Brackenholt churchyard" is room within brackenholt.
 
   Passage ferry_crossing "Wren's ferry" is ferry between quay and landing taking 30 minutes.
   Passage landing_lane "the landing lane" is path between landing and holt_green.

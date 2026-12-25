@@ -28,7 +28,7 @@ import { Played } from './played';
 // engine's and the page's own: a Journey by the labels a player sees, the glance the page leads with, the screen it is
 // drawn from. A rule proved here needs no Westernesse; what only Westernesse proves (that its generators write what
 // the rule then reads) stays in the confidence suite beside it.
-//   const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.`);
+//   const t = await Tiny.start(`Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.`);
 //   const t = await Tiny.start(kyr, { horizon: ['needs'] });   the kernel and food and sleep, and nothing else
 export class Tiny {
   leaf!: Leaf;

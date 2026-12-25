@@ -9,7 +9,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // its own had gone into the story under its label, the player's imperative after whoever did it ("The raiding party:
 // Fall on You"). The shared rules' assail now says it; an author's act that says nothing leaves its doing to the scene.
 const yard = (pursuit: string) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Relation marked(place).
   Action mark(actor: group, site: place) "Chalk a sign on {site}" {

@@ -6,7 +6,7 @@ import { Tiny } from '../support/tiny';
 // act's own answer, beside its words; a thing nothing answers is not offered it.
 const yard = `
   Place lane "the lane" is settlement.
-  Place yard "the lantern yard" is room within lane at 0, 0 outdoors.
+  Place yard "the lantern yard" is room within lane outdoors.
   Company party "You" of 1 at yard.
   Thing frontage "the shop's frontage" at yard { State standing "A narrow shopfront stands between the pump and the wall.". }
   Thing pump "the pump" at yard { State dripping "A pump drips into a trough.". }

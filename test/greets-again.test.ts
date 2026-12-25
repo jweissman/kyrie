@@ -12,7 +12,7 @@ class Again {
   static async start(along = '', words = '', greets = Again.greets) {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'ga/site.kyr': `Module ga "Again" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Person nan "Nan" at yard { Peaceable. ${greets}
           Greets again "'Back again,' says Nan, 'and the coat no drier.'". ${words} } ${along} }`,
       'ga/module.json': JSON.stringify({ version: 1, source: 'site.kyr', rules: ['world'], globals: ['party'],
@@ -64,7 +64,7 @@ describe('someone greeting the company again', () => {
   // One who says they are gone goes where their parting says, and is not still among those here (the Grand Tour's
   // friction X07: Ha'penny "gone into the green", and named among those here).
   it('takes one who leaves to where they say they go', async () => {
-    const s = await Again.start(`Place byre "the byre" is room within field at 1, 0. Passage gap "a gap" between yard and byre.
+    const s = await Again.start(`Place byre "the byre" is room within field. Passage gap "a gap" between yard and byre.
       Action along(actor: group, site: place) "Ask Nan to come along" {
         Requires at(actor, site) and at(nan, site) and not following(nan, actor).
         On success { Assert following(nan, actor). } Result "Nan puts on the coat.". }

@@ -120,8 +120,8 @@ describe('the kept groundings on the same vocabulary', () => {
 // as kept, over a walk to and fro, held to the full computation; and a planted difference is thrown, saying what the
 // result was held on.
 const lane = `
-  Place lane "the lane" is room at 0, 0 outdoors.
-  Place green "the green" is room at 1, 0 outdoors.
+  Place lane "the lane" is room outdoors.
+  Place green "the green" is room outdoors.
   Passage stile "the stile" is path between lane and green.
   Company party "You" of 1 at lane.
   Relation greeted(group).

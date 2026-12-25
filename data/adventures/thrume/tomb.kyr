@@ -1,23 +1,23 @@
 Module thrume "Thrume" {
-  Place tomb "the Heart-Tomb" is site within fells at 3, 1.
+  Place tomb "the Heart-Tomb" is site within fells.
   Place tomb_outer "the outer tomb" is level within tomb.
   Place tomb_halls "the halls of the tomb" is level within tomb.
   Place tomb_pit "the oubliette" is level within tomb.
   Place tomb_core "the core of the tomb" is level within tomb.
-  Place tomb_mouth "the foot of the long throat" is room within tomb_outer at 0, 0.
-  Place salt_landing "the head of the salt stair" is room within tomb_outer at 1, 0.
-  Place hammer_hall "the hall of the hammers" is room within tomb_halls at 0, 0.
-  Place doctrine_hall "the Hall of Doctrine" is room within tomb_halls at 1, 0.
-  Place face_room "the Sleeper's Face" is room within tomb_halls at 2, 0.
-  Place door_hall "the Hall of Doors" is room within tomb_halls at 2, 1.
-  Place breaths_room "the Room of Three Breaths" is room within tomb_halls at 3, 1.
-  Place gearworks "the Gearworks" is room within tomb_halls at 3, 0.
-  Place warder_gallery "the gallery over the Warder" is room within tomb_halls at 4, 0.
-  Place oubliette "the oubliette" is room within tomb_pit at 2, 1.
-  Place false_heart "the Chamber of the Heart" is room within tomb_core at 0, 0.
-  Place warder_hall "the Warder's corridor" is room within tomb_core at 1, 0.
-  Place locks_room "the hall of the locks" is room within tomb_core at 2, 0.
-  Place heart_chamber "the Keeper's Chair" is room within tomb_core at 3, 0.
+  Place tomb_mouth "the foot of the long throat" is room within tomb_outer.
+  Place salt_landing "the head of the salt stair" is room within tomb_outer.
+  Place hammer_hall "the hall of the hammers" is room within tomb_halls.
+  Place doctrine_hall "the Hall of Doctrine" is room within tomb_halls.
+  Place face_room "the Sleeper's Face" is room within tomb_halls.
+  Place door_hall "the Hall of Doors" is room within tomb_halls.
+  Place breaths_room "the Room of Three Breaths" is room within tomb_halls.
+  Place gearworks "the Gearworks" is room within tomb_halls.
+  Place warder_gallery "the gallery over the Warder" is room within tomb_halls.
+  Place oubliette "the oubliette" is room within tomb_pit.
+  Place false_heart "the Chamber of the Heart" is room within tomb_core.
+  Place warder_hall "the Warder's corridor" is room within tomb_core.
+  Place locks_room "the hall of the locks" is room within tomb_core.
+  Place heart_chamber "the Keeper's Chair" is room within tomb_core.
   Initially Assert unlit(tomb_mouth). Initially Assert unlit(salt_landing). Initially Assert unlit(hammer_hall).
   Initially Assert unlit(face_room). Initially Assert unlit(door_hall). Initially Assert unlit(oubliette). Initially Assert unlit(warder_hall).
   Initially Assert unlit(locks_room).

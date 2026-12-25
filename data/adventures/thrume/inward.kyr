@@ -1,34 +1,34 @@
 Module thrume "Thrume" {
-  Place body "the inward roads" is site within fells at 2, 1.
+  Place body "the inward roads" is site within fells.
   Place workings "the workings" is level within body.
   Place veins "the Veins" is level within body.
   Place lungs "the Lungs" is level within body.
   Place delving "the Smiths' Last Delving" is level within body.
   Place hollows "the Dream-Hollows" is level within body.
-  Place adit_head "the old adit" is room within workings at 0, 0.
-  Place number_four "the Number Four gallery" is room within workings at 1, 0.
-  Place brannoc_camp "Brannoc's deep camp" is room within workings at 2, 0.
-  Place cutting_face "the cutting face" is room within workings at 3, 0.
-  Place carvers "the carvers' drift" is room within workings at 1, 1.
-  Place sump "the Number Four sump" is room within workings at 2, 1.
-  Place quiet_door "the Quiet Door" is room within workings at 3, 1.
-  Place vein_foot "the foot of the sump ladder" is room within veins at 0, 0.
-  Place red_gallery "the red gallery" is room within veins at 1, 0.
-  Place vein_wound "the Wound" is room within veins at 2, 0.
-  Place vein_crossing "the crossing of the veins" is room within veins at 1, 1.
-  Place stair_foot "the foot of the Keepers' Stair" is room within lungs at 0, 0.
-  Place lung_mouth "the mouth of the Lungs" is room within lungs at 1, 0.
-  Place hall_of_wind "the Hall of Wind" is room within lungs at 2, 0.
-  Place rib_lee "the lee of the great rib" is room within lungs at 2, 1.
-  Place delving_gate "the Smiths' gate" is room within delving at 0, 0.
-  Place cold_forge "the cold forge" is room within delving at 1, 0.
-  Place iron_library "the iron library" is room within delving at 2, 0.
-  Place gauge_room "the Gauge of Sleep" is room within delving at 1, 1.
-  Place master_cell "the Master's cell" is room within delving at 2, 1.
-  Place hollow_mouth "the mouth of the Hollows" is room within hollows at 0, 0.
-  Place dream_field "the dreamed field" is room within hollows at 1, 0.
-  Place hunger_shaft "the cold shaft" is room within hollows at 0, 1.
-  Place hush_approach "the long quiet" is room within hollows at 2, 0.
+  Place adit_head "the old adit" is room within workings.
+  Place number_four "the Number Four gallery" is room within workings.
+  Place brannoc_camp "Brannoc's deep camp" is room within workings.
+  Place cutting_face "the cutting face" is room within workings.
+  Place carvers "the carvers' drift" is room within workings.
+  Place sump "the Number Four sump" is room within workings.
+  Place quiet_door "the Quiet Door" is room within workings.
+  Place vein_foot "the foot of the sump ladder" is room within veins.
+  Place red_gallery "the red gallery" is room within veins.
+  Place vein_wound "the Wound" is room within veins.
+  Place vein_crossing "the crossing of the veins" is room within veins.
+  Place stair_foot "the foot of the Keepers' Stair" is room within lungs.
+  Place lung_mouth "the mouth of the Lungs" is room within lungs.
+  Place hall_of_wind "the Hall of Wind" is room within lungs.
+  Place rib_lee "the lee of the great rib" is room within lungs.
+  Place delving_gate "the Smiths' gate" is room within delving.
+  Place cold_forge "the cold forge" is room within delving.
+  Place iron_library "the iron library" is room within delving.
+  Place gauge_room "the Gauge of Sleep" is room within delving.
+  Place master_cell "the Master's cell" is room within delving.
+  Place hollow_mouth "the mouth of the Hollows" is room within hollows.
+  Place dream_field "the dreamed field" is room within hollows.
+  Place hunger_shaft "the cold shaft" is room within hollows.
+  Place hush_approach "the long quiet" is room within hollows.
   Initially Assert unlit(adit_head). Initially Assert unlit(number_four). Initially Assert unlit(carvers). Initially Assert unlit(sump).
   Initially Assert unlit(quiet_door). Initially Assert unlit(stair_foot). Initially Assert unlit(lung_mouth).
   Initially Assert unlit(delving_gate). Initially Assert unlit(cold_forge). Initially Assert unlit(iron_library). Initially Assert unlit(master_cell).

@@ -14,14 +14,14 @@ import type { Settlement } from '../../../src/world/region-writer';
 // through an expedition below, coming back up is told by her and by the loft, and its night is a safe rest. The loft as
 // data/generation/town/room.kyrt writes it for the reference game (RegionRoom.reference), in a fragment.
 const town = [
-  'Place n "Oakhythe" is settlement at 0, 0.',
-  'Place n_green "the green" is room within n at 1, 1 outdoors.',
-  'Place n_taproom "Finnan\'s house" is room within n at 1, 0 indoors.',
+  'Place n "Oakhythe" is settlement.',
+  'Place n_green "the green" is room within n outdoors.',
+  'Place n_taproom "Finnan\'s house" is room within n indoors.',
   'Passage n_inn_door "Finnan\'s door" is door between n_taproom and n_green.',
-  'Place n_wood "the old woods" is site within n at 0, 4.',
-  'Place n_wood_edge "the edge of the old woods" is room within n_wood at 1, 2 outdoors.',
+  'Place n_wood "the old woods" is site within n.',
+  'Place n_wood_edge "the edge of the old woods" is room within n_wood outdoors.',
   'Passage n_wood_path "the path into the woods" is path between n_green and n_wood_edge taking 30 minutes.',
-  'Place n_ud "the stair under the fallen stones" is room within n at 1, 7 underground 4 down.',
+  'Place n_ud "the stair under the fallen stones" is room within n underground 4 down.',
   'Passage n_wood_down "the steps down" is steps between n_wood_edge and n_ud.',
   'Person n_innkeeper "Finnan" at n_taproom { Role "herb-wife". Ancestry human. Peaceable. }',
   ...RegionRoom.reference({ id: 'n', name: 'Oakhythe', innkeeper: 'Finnan' } as Settlement),

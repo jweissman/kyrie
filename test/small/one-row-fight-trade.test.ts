@@ -20,7 +20,7 @@ import type { Battle } from '../../src/battle';
 class Pages {
   static async fight(): Promise<Frame> {
     const t = await Tiny.start(`
-      Place cellar "the cellar" is room at 0, 0 indoors.
+      Place cellar "the cellar" is room indoors.
       Person band "the rats" at cellar { Role "rats". Species rat. Numbers 2. Level 1. Lair cellar. }
       Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'mage' }] });
     const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
@@ -45,7 +45,7 @@ class Pages {
   static async trade(): Promise<string[]> {
     const t = await Tiny.start(`
       Place vale "the vale" is settlement.
-      Place shop "the store" is room within vale at 0, 0 indoors.
+      Place shop "the store" is room within vale indoors.
       Company party "You" of 1 at shop.
       Person levan "Levan" at shop { Role "a storekeeper". Ancestry human. Peaceable. Pronouns she.
         Sells torch for 1 coin from 6. }

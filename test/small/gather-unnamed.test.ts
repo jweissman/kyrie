@@ -6,7 +6,7 @@ import { Tiny } from '../support/tiny';
 // of two still has one act for each of them.
 const willows = `
   Place vale "the vale" is settlement.
-  Place bank "the river bank" is room within vale at 0, 0 outdoors.
+  Place bank "the river bank" is room within vale outdoors.
   Company party "You" of 1 at bank.
   Thing willows "the willows" at bank is scenery { State leaning "Willows lean out over the water.". }
   Initially Assert grows(willows).

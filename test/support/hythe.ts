@@ -5,9 +5,9 @@ export class Hythe {
   static readonly party = [{ name: 'Aud', raceId: 'human', classId: 'ranger' }];
   static readonly kyr = `
   Place hythe "Hythe" is settlement.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place inn "the Eel and Anchor" is room within hythe at 1, 0.
-  Place cellar "the inn's cellar" is room within hythe at 1, 1 underground 1 down.
+  Place green "the green" is room within hythe outdoors.
+  Place inn "the Eel and Anchor" is room within hythe.
+  Place cellar "the inn's cellar" is room within hythe underground 1 down.
   Passage inn_door "the inn door" is door between green and inn.
   Passage cellar_stair "the cellar stair" is path between inn and cellar.
   Company party "You" of 1 at green.

@@ -7,14 +7,14 @@ Module hollins "Behind the Wainscot" {
   Place mat_inn "the Mat" is building within bootscrape.
   Place arkle_house "Widow Arkle's chandlery" is building within bootscrape.
   Place saltash_house "Mr Salcombe's office" is building within bootscrape.
-  Place march_road "the moor road above Bootscrape" is room within bootscrape at 0, 0.
-  Place bs_street "Bootscrape street" is room within bootscrape at 1, 0.
-  Place mat_tap "the Mat's taproom" is room within mat_inn at 1, 1.
-  Place tallis_yard "Ludd's yard, under the scraper" is room within bootscrape at 2, 0.
-  Place arkle_shop "Widow Arkle's chandlery" is room within arkle_house at 0, 1.
-  Place saltash_office "Mr Salcombe's office" is room within saltash_house at 2, 1.
-  Place waiting_stone "the Waiting Stone" is room within moor at 0, 0.
-  Place nowhere "nowhere" is room within moor at 9, 9.
+  Place march_road "the moor road above Bootscrape" is room within bootscrape.
+  Place bs_street "Bootscrape street" is room within bootscrape.
+  Place mat_tap "the Mat's taproom" is room within mat_inn.
+  Place tallis_yard "Ludd's yard, under the scraper" is room within bootscrape.
+  Place arkle_shop "Widow Arkle's chandlery" is room within arkle_house.
+  Place saltash_office "Mr Salcombe's office" is room within saltash_house.
+  Place waiting_stone "the Waiting Stone" is room within moor.
+  Place nowhere "nowhere" is room within moor.
   Passage moor_way "the moor road" is road between march_road and bs_street taking 10 minutes.
   Passage mat_door "the Mat's door" is door between bs_street and mat_tap.
   Passage yard_way "under the scraper" is arch between bs_street and tallis_yard.

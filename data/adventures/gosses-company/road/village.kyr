@@ -3,16 +3,16 @@ Module wending "Wending Cross" {
   // where the players on the green (data/goings-on/players) are set. In a generated world the town is the world's own.
   Description "A village where the west road crosses a brook, a day's walk short of the march.".
   Place shire "the brook country" is region.
-  Place wending "Wending Cross" is settlement within shire at 0, 0.
-  Place cross_green "the green at Wending Cross" is room within wending at 1, 1 outdoors.
+  Place wending "Wending Cross" is settlement within shire.
+  Place cross_green "the green at Wending Cross" is room within wending outdoors.
   Place sheaf "the Wheatsheaf" is building within wending.
-  Place sheaf_taproom "the Wheatsheaf's taproom" is room within sheaf at 0, 0.
+  Place sheaf_taproom "the Wheatsheaf's taproom" is room within sheaf.
   Place chapel "the chapel at Wending Cross" is building within wending.
-  Place chapel_room "the chapel" is room within chapel at 0, 0.
+  Place chapel_room "the chapel" is room within chapel.
   Place cobbet_shop "Cobbet's shop" is building within wending.
-  Place cobbet_room "Cobbet's shop" is room within cobbet_shop at 0, 0.
-  Place west_way "the west road" is wilderness within shire at 0, 1.
-  Place road_out "the west road out of Wending Cross" is room within west_way at 0, 0 outdoors.
+  Place cobbet_room "Cobbet's shop" is room within cobbet_shop.
+  Place west_way "the west road" is wilderness within shire.
+  Place road_out "the west road out of Wending Cross" is room within west_way outdoors.
   Passage sheaf_door "the Wheatsheaf's door" is door between sheaf_taproom and cross_green.
   Passage chapel_door "the chapel door" is doorway between chapel_room and cross_green.
   Passage shop_door "Cobbet's door" is door between cobbet_room and cross_green.

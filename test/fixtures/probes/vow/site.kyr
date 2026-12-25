@@ -1,7 +1,7 @@
 Module vow "Two promises to a hermit" {
   Place hollow "the hollow" is site.
-  Place cell "the hermit's cell" is room within hollow at 0, 0.
-  Place shrine "the shrine" is room within hollow at 1, 0 outdoors.
+  Place cell "the hermit's cell" is room within hollow.
+  Place shrine "the shrine" is room within hollow outdoors.
   Passage cell_door "the cell door" is door between cell and shrine.
   Company party "You" of 1 at cell.
   Person hermit "the hermit" at cell { Role "a hermit". Peaceable. Pronouns he. }

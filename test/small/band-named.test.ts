@@ -9,7 +9,7 @@ import { Sitters } from '../../src/paintings/sitters';
 // A band its author named as someone's is told one by one by that name, not by its kind (CO-14: Skell's sons had
 // fought as "Human 1", "Human 2", "Human 3"); a band named by its kind keeps its kind and number.
 const yard = (name: string, role: string) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person sons "${name}" at yard { Role "${role}". Ancestry human. Calling warrior. Level 1. Numbers 3. Temperament territorial. }`;
 describe('a band of three', () => {
@@ -28,7 +28,7 @@ describe('a band of three', () => {
   it('of a kind named with its article, is told without it', async () => {
     const t = await Tiny.start(`
       Species umber_wolf "an umber wolf" like wolf temperament territorial described "A wolf the colour of the cliffs.".
-      Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+      Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
       Person pack "the umber wolves" at yard { Role "a pack of umber wolves, the colour of the cliffs".
         Species umber_wolf. Numbers 2. }`, { horizon: ['inhabitants'] });
     const told = [...BandNames.of(t.journey.campaign).entries()].filter(([id]) => /pack/.test(id)).map(([, n]) => n);
@@ -38,7 +38,7 @@ describe('a band of three', () => {
 // The owner's play, 28 December: two thieves on the road had been "Human 1" and "Human 2", two blank cards.
 describe('a band of people whose role is a sentence', () => {
   const road = (name: string, role: string, n = 2) => `
-    Place road "the road" is room at 0, 0 outdoors. Company party "You" of 1 at road.
+    Place road "the road" is room outdoors. Company party "You" of 1 at road.
     Person band "${name}" at road { Role "${role}". Ancestry human. Numbers ${n}. Level 1. Temperament territorial. }`;
   const men = 'two hard-faced men with cudgels, who live off the road between the farms';
   it('is numbered and told of by what its name calls each of them', async () => {

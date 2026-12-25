@@ -12,10 +12,10 @@ import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 class Province {
   static readonly files: Record<string, string> = {
     'pv/a/land.kyr': `Module a "A" { Place land "Land" is region. Place town "Town" is settlement within land.
-      Place green "Green" is room within town at 0, 0. Company party "You" of 1 at green. Goal false. }`,
+      Place green "Green" is room within town. Company party "You" of 1 at green. Goal false. }`,
     'pv/a/module.json': JSON.stringify({ version: 1, source: 'land.kyr', rules: ['world'], globals: ['party'] }),
     'pv/b/vale.kyr': `Module b "B" { Place vale "The vale" is region. Place mill "The mill" is settlement within vale.
-      Place yard "The mill yard" is room within mill at 0, 0. Thing sack "a sack of meal" at yard { }
+      Place yard "The mill yard" is room within mill. Thing sack "a sack of meal" at yard { }
       Place hollow "The hollow under the hill" is region elsewhere. Goal false. }`,
     'pv/b/module.json': JSON.stringify({ version: 1, source: 'vale.kyr', rules: ['world'] }),
     'pv/a.campaign.json': JSON.stringify({ version: 1, name: 'a', modules: [{ id: 'a', bundle: 'a/module.json' }],

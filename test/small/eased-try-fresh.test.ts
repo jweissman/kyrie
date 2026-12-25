@@ -8,8 +8,8 @@ import { Tiny } from '../support/tiny';
 // both times: each try is a fresh one. A try failed with nothing changed is still not led a third time
 // (test/small/failed-led-round).
 const pit = `
-  Place pit "the pit" is room at 0, 0 indoors.
-  Place cellar "the cellar" is room at 1, 0 indoors.
+  Place pit "the pit" is room indoors.
+  Place cellar "the cellar" is room indoors.
   Company party "You" of 1 at pit.
   Entity dc_grate: difficulty "against the grate".
   Initially Set toBeat(dc_grate) to 15.

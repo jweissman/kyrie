@@ -41,7 +41,7 @@ Module tallow "Tallow Deep" {
     On success { Spend bell from actor. Assert collarRung(actor). Retract at(spiders, spider_gallery). Assert at(spiders, bat_chimney). Set scatteredAt(spiders) to watch(clock). Assert scattered(spiders). }
     Result "Web comes off the bell in one grey string. Its first note is small. The second is answered above you. By the third, the spiders have gone over the ceiling toward the bat chimney, following the wrong cat into a room with the right smell.".
   }
-  Place spider_vault "the web-roofed vault" is room within l2 at 2, 1 underground.
+  Place spider_vault "the web-roofed vault" is room within l2 underground.
   Initially Assert unlit(spider_vault).
   Passage gallery_vault "the climb into the vault" is ladder between spider_gallery and spider_vault needing climbing or rope.
   Kind guano_sack "a sack of bat guano" is treasure worth 2 weighing 1 described "A sack of the bat chimney's guano, dry, pale and ammoniac. A farmer would pay for it; so, perhaps, would something that eats it.".

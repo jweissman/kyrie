@@ -19,8 +19,8 @@ const rail: Rail = { fold: 'folded', lenses: ['look', 'wait'], tools: ['compass'
   drawn: false };
 const self = { id: 'place:self', label: 'Yourself', tone: 'company', command: 'focus:page:0', on: true };
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place lane "the lane" is room at 1, 0 outdoors.
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
   Passage gate "the gate" is path between yard and lane.
   Company party "You" of 1 at yard.
   Thing cart "a cart" at yard { State laden "A cart stands laden.". State empty "The cart is empty.".

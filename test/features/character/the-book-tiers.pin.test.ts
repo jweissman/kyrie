@@ -9,7 +9,7 @@ import { Tiny } from '../../support/tiny';
 // bearer's book, one card to a tier, by a row on the character's own page (data/rules/arcana.kyr's slot_card), and
 // what it does there is shaded by the tier: a skill, a knack, its first price held off, its second turned to a name.
 // (Bonds, a pledge no table can take, is the window table's: test/features/pleasure/fog.pin.)
-const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard. '
+const yard = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard. '
   + 'Person rook "Rook" at yard { Role "a drover". Peaceable. } Initially Set quantity(party, gold) to 5. Goal false.';
 async function bearer(gear = ['masked_heart', 'the_fool']) {
   return Tiny.start(yard, { horizon: ['arcana'], seed: 'book',

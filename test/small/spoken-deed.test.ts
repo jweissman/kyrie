@@ -12,7 +12,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // 6's sea-gate, CL-54); a question to him stays in the talk.
 const verge = `
   Place vale "the vale" is settlement.
-  Place verge "the verge" is room within vale at 0, 0 outdoors.
+  Place verge "the verge" is room within vale outdoors.
   Company party "You" of 1 at verge.
   Relation helped(group).
   Person carter "the wagoner" at verge { Role "a wagoner with a wheel in the ditch". Ancestry human. Peaceable. Pronouns he. }

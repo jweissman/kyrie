@@ -11,8 +11,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // as anything an act brings about. The corn-store job in miniature (data/generation/town/undertown.kyrt).
 const store = `
   Place town "Millholm" is settlement.
-  Place cellar "the corn-store cellar" is room within town at 0, 0 underground 1 down.
-  Place runs "the rat-runs" is room within town at 1, 0 underground 1 down.
+  Place cellar "the corn-store cellar" is room within town underground 1 down.
+  Place runs "the rat-runs" is room within town underground 1 down.
   Passage hole "a hole gnawed through the cellar wall" is path between cellar and runs.
   Company party "You" of 1 at cellar.
   Relation given(entity). Relation done(entity).

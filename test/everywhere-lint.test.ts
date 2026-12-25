@@ -12,7 +12,7 @@ describe('a telling rule heard everywhere', () => {
   it('is said, by name, where it has no anchor: not at a place, nor a chapter\'s or an ending\'s', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       'ev/site.kyr': `Module ev "Everywhere" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Relation rung(place). Relation heardOnce(place). Relation saidOnce(place).
         Action ring(actor: group, site: place) "Ring" { Requires at(actor, site). On success { Assert rung(yard). } }
         Rule toll when rung(yard) and not heardOnce(yard) says "The bell tolls over the fields." { Assert heardOnce(yard). }

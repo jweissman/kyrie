@@ -7,7 +7,7 @@ import { Played } from './support/played';
 describe('giving a kind of thing', () => {
   it('puts a new one of it in the company\'s hands, each time', async () => {
     const { session: s } = await Tiny.start(`Module gk "Gift" { Place field "Field" is wilderness.
-        Place yard "the yard" is room within field at 0, 0. Company party "You" of 1 at yard.
+        Place yard "the yard" is room within field. Company party "You" of 1 at yard.
         Kind keepsake_kind "a carved keepsake" is gear worth 1 weighing 0 described "A little carved bird.".
         Action thank(actor: group, site: place) "Be thanked" { Requires at(actor, site). On success { Give keepsake_kind to actor. } }
         Action stock(actor: group, site: place) "Be stocked" { Requires at(actor, site). On success { Give 3 torch to actor. } } }`,

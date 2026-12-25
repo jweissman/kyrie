@@ -14,8 +14,8 @@ import { CrossingRefused } from '../../src/campaign/crossing-refused';
 // Two stretches of fen drawn by hand, a path between them: the way across is no act of the scene, only of a journey.
 const fen = `
   Place region "the Reedlands" is region.
-  Place t0 "the near fen" is wilderness within region at 0, 0.
-  Place t1 "the far fen" is wilderness within region at 1, 0.
+  Place t0 "the near fen" is wilderness within region.
+  Place t1 "the far fen" is wilderness within region.
   Place quay "the quay" is room within t0 outdoors.
   Place shed "the boat-shed" is room within t0 indoors.
   Place bank "the far bank" is room within t1 outdoors.

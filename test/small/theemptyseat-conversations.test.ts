@@ -17,13 +17,13 @@ const block = (text: string, kind: string, id: string) => {
   return found;
 };
 const hall = `
-  Place ward "the ward" is settlement at 0, 0.
-  Place oath_hall "the oath hall" is room within ward at 0, 0 outdoors.
-  Place cottages "the cottages outside the wall" is settlement at 3, 0.
-  Place guild_hall "the safehouse" is room within cottages at 1, 0 outdoors.
-  Place palace_kitchen "the palace kitchen" is room within ward at 0, 1 outdoors.
+  Place ward "the ward" is settlement.
+  Place oath_hall "the oath hall" is room within ward outdoors.
+  Place cottages "the cottages outside the wall" is settlement.
+  Place guild_hall "the safehouse" is room within cottages outdoors.
+  Place palace_kitchen "the palace kitchen" is room within ward outdoors.
   Passage kitchen_door "the kitchen door" is door between oath_hall and palace_kitchen.
-  Place north_gate "the gate" is room within ward at 2, 0 outdoors.
+  Place north_gate "the gate" is room within ward outdoors.
   Company party "You" of 1 at oath_hall.
   Person gareth "Gareth" at oath_hall { Role "the heir". Peaceable. }
   Person guildkeeper "Hest" at oath_hall { Role "the keeper". Peaceable. }
@@ -69,7 +69,7 @@ describe('earlier mathematical testimony', () => {
       + '|Item halm_(?:letter|intro_rubbing))\\b.*$', 'gm'));
     if (declarations?.length !== 6) { throw new Error('Missing Halm’s evidence and introduction'); }
     const t = await Tiny.start(`
-      Place yard "the yard" is room at 0, 0 outdoors. Entity nowhere: place "out of sight".
+      Place yard "the yard" is room outdoors. Entity nowhere: place "out of sight".
       Company party "You" of 1 at yard.
       Person halm "Teodor Halm" at yard { Role "the scholar". Peaceable. }
       Person mared "Mared" at yard { Role "the mathematician". Peaceable. }
@@ -94,8 +94,8 @@ describe('the Empty Seat pays off its conversations', () => {
       ['waiting_room', true, false], ['oath_hall', false, false], ['oath_hall', true, true],
     ] as const) {
       const t = await Tiny.start(`
-        Place oath_hall "the oath hall" is room at 0, 0 outdoors.
-        Place waiting_room "the waiting room" is room at 1, 0 outdoors.
+        Place oath_hall "the oath hall" is room outdoors.
+        Place waiting_room "the waiting room" is room outdoors.
         Company party "You" of 1 at oath_hall.
         Person aled "Aled" at oath_hall { Role "the heir". Peaceable. }
         Person burned_guest "the witness" at ${where} { Role "a returning witness". Peaceable. }
@@ -125,7 +125,7 @@ describe('the Empty Seat pays off its conversations', () => {
   describe('the court and its people move without waiting for the company', () => {
     it('begins independently and makes Nerys choose at the deadline without teaching the absent company', async () => {
       const t = await Tiny.start(`
-        Place oath_hall "the hall" is room at 0, 0 outdoors.
+        Place oath_hall "the hall" is room outdoors.
         Company party "You" of 1 at oath_hall.
         Person queen "Nerys" at oath_hall { Role "the queen". Peaceable. }
         Measure succession_started_at(group). Relation publiclyProclaimed(group).

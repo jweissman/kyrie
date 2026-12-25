@@ -34,7 +34,7 @@ describe('a situation staged from Kyr', () => {
     'data/situations/hush/tables.json': JSON.stringify(tables),
     'data/situations/hush/templates.json': JSON.stringify(templates) });
   const town = (stagings: string) => `Module t "Quillet" {
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
   Person sount "Perpetua Sount" at green { Role "a bell-founder". }
   Person dyce "Ansgar Dyce" at green { Role "the last Warden". }

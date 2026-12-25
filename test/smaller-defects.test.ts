@@ -33,15 +33,14 @@ class Smaller {
   }
   static files(): Record<string, string> {
     return {
-      'ms/a.kyr': `Module a "Here" { Place field "Field" is wilderness. Place room "Room" is room within field at 0, 0.
+      'ms/a.kyr': `Module a "Here" { Place field "Field" is wilderness. Place room "Room" is room within field.
         Company party "You" of 2 at room. Relation done(group).
         Action deed(actor: group, site: place) "Do the deed" { Requires at(actor, site) and at(actor, room)
           and not done(actor). Time 1 minute. On success { Assert done(actor). } }
         Milestone deed_done "did the deed" worth 100 when done(party). Goal false. }`,
       'ms/a.json': JSON.stringify({ version: 1, source: 'a.kyr', rules: ['world'], globals: ['party'],
         exports: { party: 'party' } }),
-      'ms/b.kyr': `Module b "Yonder" { Place yonder "Yonder" is wilderness. Place far "Far away" is room within yonder
-        at 0, 0. Relation happened(). Rule elsewhere when watch(clock) >= 3 and not happened() { Assert happened(). }
+      'ms/b.kyr': `Module b "Yonder" { Place yonder "Yonder" is wilderness. Place far "Far away" is room within yonder. Relation happened(). Rule elsewhere when watch(clock) >= 3 and not happened() { Assert happened(). }
         Milestone far_off "something far away" worth 50 when happened(). Goal false. }`,
       'ms/b.json': JSON.stringify({ version: 1, source: 'b.kyr', rules: ['world'] }),
       'ms.campaign.json': JSON.stringify({ version: 1, name: 'ms', modules: [{ id: 'a', bundle: 'ms/a.json' },

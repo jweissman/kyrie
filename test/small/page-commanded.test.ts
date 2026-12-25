@@ -15,7 +15,7 @@ import type { PlaySession } from '../../src/session/play-session';
 // telling (what was perceived before and after, whether the company moved, the feedback) and its entry in the story,
 // and the screen it sends is built from the command's projection (ScreenModel.of), never asked of the campaign again.
 const yard = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Action drive(actor: group) "Drive the beasts on" { Requires at(actor, yard). Time 1.
     On success { Set quantity(actor, gold) to 1. } Result "The beasts go in at a run.". }
@@ -23,8 +23,8 @@ const yard = `
 // Two stretches of fen drawn by hand, a path between them: the way across is a journey's alone (the map's).
 const fen = `
   Place region "the Reedlands" is region.
-  Place t0 "the near fen" is wilderness within region at 0, 0.
-  Place t1 "the far fen" is wilderness within region at 1, 0.
+  Place t0 "the near fen" is wilderness within region.
+  Place t1 "the far fen" is wilderness within region.
   Place quay "the quay" is room within t0 outdoors.
   Place bank "the far bank" is room within t1 outdoors.
   Passage causeway "the causeway" is path between quay and bank.

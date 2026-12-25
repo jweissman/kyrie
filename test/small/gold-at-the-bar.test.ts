@@ -16,9 +16,9 @@ import type { Glance } from '../../src/presentation/glance-types';
 // toll-road kit's deserters alone on a road of two rooms and a bar (see Alone; test/small/toll-stops-once).
 const host = `
   Place town "Hythe" is settlement.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place bar "the bar on the road" is room within town at 1, 0 outdoors.
-  Place far "the far end of the road" is room within town at 2, 0 outdoors.
+  Place green "the green" is room within town outdoors.
+  Place bar "the bar on the road" is room within town outdoors.
+  Place far "the far end of the road" is room within town outdoors.
   Passage near_road "the road to the bar" is road between green and bar taking 10 minutes.
   Passage far_road "the road on" is road between bar and far taking 10 minutes.
   Person innkeeper "Mag" at green { Role "who keeps the inn". Ancestry human. Peaceable. Pronouns she. }

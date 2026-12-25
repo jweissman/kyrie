@@ -6,8 +6,8 @@ import { ModuleWriter } from 'kyr-lang';
 // flag in pitch dark (R10-11, round 10, S 62; it came by another way than this, and is open). In an unlit hall a flag
 // that teaches, unseen; with a torch lit, seen, and the aim it gives.
 const hall = `
-  Place yard "the yard" is room at 0, 0 outdoors.
-  Place hall "the dark hall" is room at 1, 0 indoors.
+  Place yard "the yard" is room outdoors.
+  Place hall "the dark hall" is room indoors.
   Passage door "the hall door" is door between yard and hall.
   Initially Assert unlit(hall).
   Company party "You" of 1 at yard.

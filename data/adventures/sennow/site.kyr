@@ -1,16 +1,16 @@
 Module sennow "The Looking-Water" {
   Place country "the Sennow country" is region within imbar.
-  Place sennow "Sennow" is settlement within country at 0, 0.
-  Place gate_land "the Gate" is wilderness within country at 1, 0.
-  Place water_land "the Looking-Water" is wilderness within country at 0, 1.
+  Place sennow "Sennow" is settlement within country.
+  Place gate_land "the Gate" is wilderness within country.
+  Place water_land "the Looking-Water" is wilderness within country.
   Place plumb_inn "the Plumb-Line" is building within sennow.
   Place reader_house "Tegwen's house" is building within sennow.
-  Place road "the tarn road" is room within sennow at 0, 0 outdoors.
-  Place quay "the quay" is room within sennow at 1, 0 outdoors.
-  Place taproom "the taproom of the Plumb-Line" is room within plumb_inn at 1, 1.
-  Place kitchen "Tegwen's kitchen" is room within reader_house at 1, 1.
-  Place works "the lamp-house at the Gate" is room within gate_land at 0, 0 outdoors.
-  Place mid "the middle of the Looking-Water" is room within water_land at 0, 0 outdoors.
+  Place road "the tarn road" is room within sennow outdoors.
+  Place quay "the quay" is room within sennow outdoors.
+  Place taproom "the taproom of the Plumb-Line" is room within plumb_inn.
+  Place kitchen "Tegwen's kitchen" is room within reader_house.
+  Place works "the lamp-house at the Gate" is room within gate_land outdoors.
+  Place mid "the middle of the Looking-Water" is room within water_land outdoors.
   Passage tarn_road "the tarn road" is path between road and quay taking 10 minutes.
   Passage inn_door "the Plumb-Line's door" is door between quay and taproom.
   Passage house_door "Tegwen's door" is door between quay and kitchen.

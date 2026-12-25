@@ -9,10 +9,10 @@ import type { Frame } from '../../src/creation/protocol';
 // they came on and felled the one who followed it. An act that takes the time they will not give says so on its row;
 // and where their fight could end the one who plays, it is as beginning it is: asked first, and never gold.
 const stair = (keepers: string): string => `
-  Place road "the old workings" is site at 0, 0.
-  Place mouth "the mouth" is room within road at 0, 1 indoors.
-  Place head "the stairhead" is room within road at 0, 0 indoors.
-  Place vault "the vault" is room within road at 1, 0 indoors.
+  Place road "the old workings" is site.
+  Place mouth "the mouth" is room within road indoors.
+  Place head "the stairhead" is room within road indoors.
+  Place vault "the vault" is room within road indoors.
   Person keepers ${keepers} Temperament obedient. Lair head. }
   Company party "You" of 1 at mouth.
   Passage in "the way in" is path between mouth and head taking 9 minutes.

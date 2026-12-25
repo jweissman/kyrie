@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 // (CampaignEvent.speaker, the telling's record: OR-2501) and read from there by the engine's telling, which every
 // client draws (a speech line `by` its speaker; the answer as theirs; whom the company spoke with).
 const porch = `
-  Place porch "the porch" is room at 0, 0 outdoors.
+  Place porch "the porch" is room outdoors.
   Company party "You" of 1 at porch.
   Person nell "Nell Arkle" at porch { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }
   Topic weather with nell "Ask Nell about the weather" when true { Says "'Rain by dark,' says Nell.". }

@@ -1,10 +1,10 @@
 Module tallow "Tallow Deep" {
   Place lc_mirror_plane "the water behind the measure" is plane.
   Place lc_mirror_region "the water behind the measure" is region within lc_mirror_plane elsewhere.
-  Place lc_mirror_land "the water behind the measure" is wilderness within lc_mirror_region at 0, 0 elsewhere.
-  Place lc_mirror_landing "the reflected landing" is room within lc_mirror_land at 0, 0 outdoors.
-  Place lc_mirror_array "the room of panes" is room within lc_mirror_land at 1, 0.
-  Place lc_mirror_depths "the water beyond the hook" is room within lc_mirror_land at 0, 1 outdoors.
+  Place lc_mirror_land "the water behind the measure" is wilderness within lc_mirror_region elsewhere.
+  Place lc_mirror_landing "the reflected landing" is room within lc_mirror_land outdoors.
+  Place lc_mirror_array "the room of panes" is room within lc_mirror_land.
+  Place lc_mirror_depths "the water beyond the hook" is room within lc_mirror_land outdoors.
   Discovery lc_mirror_known "The ring's balanced weights have opened a way through the pool's reflection.".
   Discovery lc_mirror_city "The panes include a city of terraces around a mere; one shows boats afloat where another shows mud.".
   Discovery lc_raven_offer "A raven in the room of panes offers to carry news to Merren in return for food.".

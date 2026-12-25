@@ -1,8 +1,8 @@
 Module asideway "A road with a word on the way" {
   Place field "a field" is wilderness.
-  Place a "the stile" is room within field at 0, 0 outdoors.
-  Place b "the fold" is room within field at 1, 0 outdoors.
-  Place c "the far gate" is room within field at 2, 0 outdoors.
+  Place a "the stile" is room within field outdoors.
+  Place b "the fold" is room within field outdoors.
+  Place c "the far gate" is room within field outdoors.
   Passage ab "the first track" is path between a and b taking 30 minutes.
   Passage bc "the second track" is path between b and c taking 30 minutes.
   Company party "You" of 1 at a.

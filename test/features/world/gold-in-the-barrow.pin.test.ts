@@ -10,13 +10,13 @@ import { Tiny } from '../../support/tiny';
 // nothing within known to hold what the aim waits on, the rooms were a frontier with nothing gold at all: the way on
 // into a room not yet been to is now the step, the frontier said beside it.
 const hold = (aim: string, at: string, keeper = true) => `
-  Place hill "the hill" is wilderness at 0, 0.
-  Place hold "the old hold" is site within hill at 1, 0.
-  Place mouth "the forecourt" is room within hold at 0, 0 indoors.
-  Place camp "the robbers' camp" is room within hold at 0, 1 indoors.
-  Place back "the back room" is room within hold at 1, 0 indoors.
-  Place below "the vault below" is room within hold at 1, 1 indoors.
-  Place hillside "the hillside" is room within hill at 0, 0 outdoors.
+  Place hill "the hill" is wilderness.
+  Place hold "the old hold" is site within hill.
+  Place mouth "the forecourt" is room within hold indoors.
+  Place camp "the robbers' camp" is room within hold indoors.
+  Place back "the back room" is room within hold indoors.
+  Place below "the vault below" is room within hold indoors.
+  Place hillside "the hillside" is room within hill outdoors.
   Passage gate "the hold's gate" is door between hillside and mouth.
   Passage camp_way "the camp opening" is doorway between mouth and camp.
   Passage back_way "the back opening" is doorway between mouth and back.

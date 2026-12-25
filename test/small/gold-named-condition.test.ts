@@ -5,9 +5,9 @@ import { Tiny } from '../support/tiny';
 // act that ends it is the aim's step, and so is the act that a rule ending it waits on. Wrayford's glossary had to say
 // `state(rail, hanging)` in full wherever an aim asked whether the three still hung.
 const gatehouse = (asked: string) => `
-  Place gate "the gate" is settlement at 0, 0.
-  Place road "the gate road" is room within gate at 0, 0 outdoors.
-  Place leads "the leads" is room within gate at 0, 1 outdoors.
+  Place gate "the gate" is settlement.
+  Place road "the gate road" is room within gate outdoors.
+  Place leads "the leads" is room within gate outdoors.
   Passage stair "the gate stair" is path between road and leads.
   Company party "You" of 1 at leads.
   Thing rail "the river rail" at road { State hanging "Three men hang under it.". State cut "It is bare.". }

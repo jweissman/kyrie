@@ -12,7 +12,7 @@ class Yard {
     const act = (x: string) => `Action do_${x} "Do ${x}" at yard { Requires not ${x}(). On success { Assert ${x}(). }
     Result "Done.". }`;
     const t = await Tiny.start(`
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person keeper "Abel" at yard { Role "a fisher". Peaceable. }
   Relation a(). Relation b(). Relation c(). Relation d(). Relation shut().

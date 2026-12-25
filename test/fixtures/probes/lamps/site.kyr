@@ -1,7 +1,7 @@
 Module lamps "Lamps that are lit, wherever they are" {
   Place house "the long house" is settlement.
-  Place hall "the hall" is room within house at 0, 0.
-  Place byre "the byre" is room within house at 1, 0.
+  Place hall "the hall" is room within house.
+  Place byre "the byre" is room within house.
   Passage arch "the arch" is passage between hall and byre.
   Company party "You" of 1 at hall.
   Relation lit(thing).

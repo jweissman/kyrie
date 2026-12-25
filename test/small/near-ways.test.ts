@@ -17,20 +17,20 @@ const country = (crawl: number, at = 'green', told = true) => {
   const beside = cells.flatMap(c => [...c % W < W - 1 ? [[c, c + 1]] : [], ...c + W < W * H ? [[c, c + W]] : []]);
   return Tiny.start(`
     Place region "the Reedlands" is region.
-    Place wild "the open country" is wilderness within region at 2, 0.
-    ${cells.map(c => `Place t${c} "open fields" is room within wild at ${c % W}, ${Math.floor(c / W)} outdoors.`)
+    Place wild "the open country" is wilderness within region.
+    ${cells.map(c => `Place t${c} "open fields" is room within wild outdoors.`)
     .join('\n')}
     ${beside.map(([a, b]) => `Passage tw${a}_${b} "the way across country" is overland between t${a} and t${b} `
       + 'taking 30 minutes.').join('\n')}
-    Place hithe "Hithe" is settlement within region at 0, 0.
-    Place green "the green" is room within hithe at 0, 0 outdoors.
+    Place hithe "Hithe" is settlement within region.
+    Place green "the green" is room within hithe outdoors.
     Passage tl_green "the way across country" is overland between t0 and green taking 10 minutes.
-    Place taproom "the taproom" is room within hithe at 1, 0 indoors.
+    Place taproom "the taproom" is room within hithe indoors.
     Passage inn_door "the inn door" is door between green and taproom taking 2 minutes.
-    Place cellar "the cellar" is room within hithe at 1, 1 underground.
+    Place cellar "the cellar" is room within hithe underground.
     Passage cellar_stair "the cellar stair" is stair between taproom and cellar taking 1 minute.
-    Place mill "the mill" is site within region at 7, 0.
-    Place race "the mill-race" is room within mill at 0, 0 outdoors.
+    Place mill "the mill" is site within region.
+    Place race "the mill-race" is room within mill outdoors.
     Passage tl_race "the way across country" is overland between t7 and race taking 10 minutes.
     Passage crawl "a long crawl" is passage between cellar and race taking ${crawl} minutes.
     Entity mill_told: fact "a mill out east".

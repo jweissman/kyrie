@@ -10,7 +10,7 @@ import type { CreatureStore } from '../../src/creature-store';
 // roll that kills them; the way back is led), and the one who plays, dead, ends the life with the ending's words,
 // unless one of the company can raise them where they lie.
 const glade = `
-  Place glade "the glade" is room at 0, 0 outdoors.
+  Place glade "the glade" is room outdoors.
   Initially Assert restful(glade).
   Company party "You" of 2 at glade.
   Initially Set quantity(party, rations) to 4.

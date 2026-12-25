@@ -9,7 +9,7 @@ import { ModuleCompiler, ModuleParser, ModuleWriter, type Module } from 'kyr-lan
 // for want of it does: an act that latches a flag, and two rules that answer the flag, one for each branch. Both reach
 // the same world on each branch; what the act would teach is foreseen on the branch the world is on; the guard is
 // written back as it was read; and a guard that reads what a change above it writes is refused, said where it is.
-const yard = (lit: boolean, acts: string) => `Place yard "the yard" is room at 0, 0 outdoors.
+const yard = (lit: boolean, acts: string) => `Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Relation lit(entity). Relation peered(group). Relation peering(group). Measure owls(group).
   Entity lamp: entity "the lamp".

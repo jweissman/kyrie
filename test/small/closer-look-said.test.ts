@@ -6,7 +6,7 @@ import { Tiny } from '../support/tiny';
 // closer look, and the reader searched the pit, which held nothing. The aim's step that would teach says what doing it
 // would show; a thing lying about to be looked at keeps its closer look.
 const lane = `
-  Place lane "the lane" is room at 0, 0 outdoors.
+  Place lane "the lane" is room outdoors.
   Thing tablet "a wax tablet in a wooden case" at lane {
     State shut "A wax tablet in a wooden case lies on the step, its wax scratched in rows.".
     State read "Rows of notches: so many oaks, felled by night.".

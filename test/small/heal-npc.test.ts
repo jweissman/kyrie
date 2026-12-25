@@ -3,7 +3,7 @@ import type { CreatureGenerationContext } from '../../src/content';
 import { Tiny } from '../support/tiny';
 
 const scene = `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at yard.
   Person patient "the injured keeper" at yard {
     Role "a keeper with a cut hand". Ancestry human. Level 2. Peaceable. }

@@ -31,7 +31,7 @@ describe('a swing that strikes several of one name', () => {
   });
 });
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0 indoors.
+  Place cellar "the cellar" is room indoors.
   Person band "the rats" at cellar { Role "rats". Species rat. Numbers 4. Level 1. Lair cellar. }
   Company party "You" of 2 at cellar.`;
 describe('a turn of the company\'s own', () => {

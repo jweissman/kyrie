@@ -78,9 +78,9 @@ class Played {
 }
 
 describe('a way that goes one way only', () => {
-  const body = `Place start "the gallery" is room within field at 0, 0 outdoors.
-    Place top "the top of the pipe" is room within field at 1, 0 outdoors.
-    Place bottom "the bottom of the pipe" is room within field at 2, 0 outdoors.
+  const body = `Place start "the gallery" is room within field outdoors.
+    Place top "the top of the pipe" is room within field outdoors.
+    Place bottom "the bottom of the pipe" is room within field outdoors.
     Passage stair "the stair" is path between start and top.
     Passage pipe "the great pipe" is path between top and bottom one way.
     Company party "You" of 2 at start.`;
@@ -103,9 +103,9 @@ describe('a way that goes one way only', () => {
 describe('a journey', () => {
   // Hobs parleyed with stopped every journey past them, as danger.
   it('goes on past those who let the company by', async () => {
-    const s = await Played.start(`Place a "the first room" is room within field at 0, 0 outdoors.
-      Place mid "the middle room" is room within field at 1, 0 outdoors.
-      Place c "the far room" is room within field at 2, 0 outdoors.
+    const s = await Played.start(`Place a "the first room" is room within field outdoors.
+      Place mid "the middle room" is room within field outdoors.
+      Place c "the far room" is room within field outdoors.
       Passage ab "the first track" is path between a and mid.
       Passage bc "the second track" is path between mid and c.
       Company party "You" of 2 at a.
@@ -117,7 +117,7 @@ describe('a journey', () => {
   }, 60000);
   // Faced down, the robbers stayed with the same options, and nothing showed what had changed (PT-32).
   it('shows a band that lets the company by as doing so', async () => {
-    const s = await Played.start(`Place a "the first room" is room within field at 0, 0 outdoors.
+    const s = await Played.start(`Place a "the first room" is room within field outdoors.
       Company party "You" of 2 at a.
       Person hobs "the hobs" at a { Role "hobs at their ease". Ancestry goblin. Calling thief. Level 1. Numbers 2. }
       Initially Assert tolerates(hobs, party).`);
@@ -126,8 +126,8 @@ describe('a journey', () => {
   }, 60000);
   // Warned off, the robbers stayed where they stood (PT-32): one with somewhere to go gives ground and goes there.
   it('sends a band that is warned off back to where it keeps, in its own words', async () => {
-    const s = await Played.start(`Place a "the first room" is room within field at 0, 0 outdoors.
-      Place den "the den" is room within field at 1, 0 outdoors.
+    const s = await Played.start(`Place a "the first room" is room within field outdoors.
+      Place den "the den" is room within field outdoors.
       Passage track "the track" is path between a and den.
       Company party "You" of 2 at a.
       Person hobs "the hobs" at a { Role "hobs on the road". Ancestry goblin. Calling thief. Level 1. Numbers 2.
@@ -141,8 +141,8 @@ describe('a journey', () => {
 
 describe('a risk that fails', () => {
   it('says who fell, to what, and what follows', async () => {
-    const s = await Played.start(`Place near "the near bank" is room within field at 0, 0 outdoors.
-      Place far "the far bank" is room within field at 1, 0 outdoors.
+    const s = await Played.start(`Place near "the near bank" is room within field outdoors.
+      Place far "the far bank" is room within field outdoors.
       Passage ford "the ford" is path between near and far.
       Company party "You" of 2 at near.
       Hazard torrent "the torrent" means "Deal (100) bludgeoning damage to ally.".
@@ -160,7 +160,7 @@ describe('a risk that fails', () => {
 
 describe('in the dark', () => {
   it('a mage can cast the light they have prepared, where the dark is', async () => {
-    const s = await Played.start(`Place cellar "the cellar" is room within field at 0, 0 underground.
+    const s = await Played.start(`Place cellar "the cellar" is room within field underground.
       Company party "You" of 1 at cellar. Initially Assert unlit(cellar).`,
       [{ name: 'Osric', raceId: 'human', classId: 'mage' }]);
     const screen = ScreenModel.build(s.campaign);
@@ -219,7 +219,7 @@ describe('a site\'s worthiest band', () => {
 describe('one of the company who is down', () => {
   // A healer could not heal a companion down outside a fight, and the page did not say why (PT-19).
   it('is said to be senseless, with what follows; and dead, with what would bring them back', async () => {
-    const s = await Played.start('Place yard "the yard" is room within field at 0, 0 outdoors. Company party "You" of 2 at yard.');
+    const s = await Played.start('Place yard "the yard" is room within field outdoors. Company party "You" of 2 at yard.');
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures, bo = s.campaign.state.partyIds[1]!;
     const lease = store.acquire([bo]);
     try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
@@ -236,7 +236,7 @@ describe('one of the company who is down', () => {
   // Someone dead is said to be once, beside their name, not twice ("Sir Hamo Ashdown … · dead  dead": the cold
   // evaluation).
   it('is said once to be dead, of someone not of the company', async () => {
-    const s = await Played.start('Place yard "the yard" is room within field at 0, 0 outdoors. Company party "You" of 2 at yard. '
+    const s = await Played.start('Place yard "the yard" is room within field outdoors. Company party "You" of 2 at yard. '
       + 'Person carter "Mira" at yard { Role "a carter". Ancestry human. Calling commoner. Level 1. Peaceable. }');
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures;
     const carter = s.campaign.module.entities.find(e => /carter$/.test(e.id))!.id;
@@ -254,7 +254,7 @@ describe('one of the company who is down', () => {
   // is given or set down there (OR-381, CL-67's fold): under each thing in their keeping, a row for each who could take
   // it, saying for whom, nothing of theirs offered twice; and the scene offers none of it.
   it('offers what they carry in the pack, under each thing, a row for each who could take it', async () => {
-    const s = await Played.start('Place yard "the yard" is room within field at 0, 0 outdoors. Company party "You" of 2 at yard.');
+    const s = await Played.start('Place yard "the yard" is room within field outdoors. Company party "You" of 2 at yard.');
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures, bo = s.campaign.state.partyIds[1]!;
     const lease = store.acquire([bo]);
     try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
@@ -274,8 +274,8 @@ describe('one of the company who is down', () => {
 describe('a warning', () => {
   // Its patience, the rest of the watch, was spent silently by reading and looking until they came on (PT-39).
   it('says, on whatever would take the company past it, who will not wait for it', async () => {
-    const s = await Played.start(`Place out "the hillside" is room within field at 0, 0 outdoors.
-      Place den "the den" is room within field at 1, 0 outdoors.
+    const s = await Played.start(`Place out "the hillside" is room within field outdoors.
+      Place den "the den" is room within field outdoors.
       Passage mouth "the den's mouth" is path between out and den.
       Company party "You" of 2 at out.
       Person wolves "the wolves" at den { Role "wolves at their den". Species wolf. Numbers 2. Temperament territorial.

@@ -1,6 +1,6 @@
 Module pledges "A pawnbroker's pledges, picked up off her floor and then paid for" {
   Place town "the town" is settlement.
-  Place shop "Mrs Pratt's shop" is room within town at 0, 0.
+  Place shop "Mrs Pratt's shop" is room within town.
   Company party "You" of 1 at shop.
   Person pratt "Mrs Pratt" at shop { Role "a pawnbroker". Ancestry human. Peaceable. Pronouns she. }
   Kind pledge_kind "a pawned clock" is treasure worth 2 weighing 1 described "A little brass clock with a ticket on it.".

@@ -22,7 +22,7 @@ const woods = readFileSync('data/generation/town/woods.kyrt', 'utf8');
 const says = (topic: string, name: string) => new RegExp(`Topic \\{t\\}_${topic} [^\\n]*\\n\\s*Says "([^"]*)"`)
   .exec(woods)![1]!.replaceAll('{{dealer}}', name);
 const world = (id: string, name: string, line: string) => `
-  Place taproom "the taproom" is room at 0, 0.
+  Place taproom "the taproom" is room.
   Company party "You" of 1 at taproom.
   Person ${id} "${name}" at taproom { Role "a dealer in what the woods give". Ancestry elf. Peaceable. Pronouns she. }
   Topic ${id}_woods with ${id} "Ask ${name} about the old woods" when true once { Says "${line}". }

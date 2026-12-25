@@ -8,7 +8,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 // roll made are both by it (a rule sets it as the world moves, so after a first wait), and one with no toBeat set is
 // offered without odds and refused when tried, not taken for nothing.
 const yard = (owed: number, set = true) => `
-  Place yard "the yard" is room at 0, 0 outdoors.
+  Place yard "the yard" is room outdoors.
   Person wat "Wat" at yard { Role "the moneylender". Ancestry human. Peaceable. Pronouns he. }
   Company party "You" of 1 at yard.
   Measure owed(group). Relation forgiven(group).

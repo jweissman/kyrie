@@ -3,54 +3,54 @@ Module wrongboat "The Wrong Boat" {
 
   // The river country, upstream to down. A road runs by the river (the chaser's way); the barge goes by water.
   Place aldwater "The Aldwater country" is region within imbar.
-  Place staithe_ward "Staithe" is settlement within aldwater at 0, 0.
-  Place fen "the Wend Fen" is wilderness within aldwater at 1, 1.
-  Place pelham_ward "Pelham" is settlement within aldwater at 2, 2.
-  Place mill_reach "the mill reach" is wilderness within aldwater at 3, 3.
-  Place highfoot_ward "Highfoot" is settlement within aldwater at 4, 4.
-  Place hill_road "the hill road" is wilderness within aldwater at 5, 5.
+  Place staithe_ward "Staithe" is settlement within aldwater.
+  Place fen "the Wend Fen" is wilderness within aldwater.
+  Place pelham_ward "Pelham" is settlement within aldwater.
+  Place mill_reach "the mill reach" is wilderness within aldwater.
+  Place highfoot_ward "Highfoot" is settlement within aldwater.
+  Place hill_road "the hill road" is wilderness within aldwater.
   Place heron "the Heron and Pipe" is building within staithe_ward.
   Place tollhouse "the toll-house" is building within staithe_ward.
-  Place barge "the barge Patient Mary" is site within aldwater at 0, 1.
+  Place barge "the barge Patient Mary" is site within aldwater.
   Place mill "Auster's mill" is building within mill_reach.
   Place last_inn "the Last Pint" is building within hill_road.
 
   // Staithe.
-  Place road "the Staithe road" is room within staithe_ward at 0, 0 outdoors.
-  Place quay "the Staithe quay" is room within staithe_ward at 1, 0 outdoors.
-  Place taproom "the Heron and Pipe" is room within heron at 2, 0.
-  Place toll_counter "the toll-house counter" is room within tollhouse at 1, 1.
+  Place road "the Staithe road" is room within staithe_ward outdoors.
+  Place quay "the Staithe quay" is room within staithe_ward outdoors.
+  Place taproom "the Heron and Pipe" is room within heron.
+  Place toll_counter "the toll-house counter" is room within tollhouse.
   // The barge, whose four rooms are carried from landing to landing.
-  Place deck "the deck of the Mary" is room within barge at 0, 0 outdoors.
-  Place cabin "the Mary's cabin" is room within barge at 1, 0.
-  Place hold "the Mary's hold" is room within barge at 0, 1.
-  Place galley "the Mary's galley" is room within barge at 1, 1.
+  Place deck "the deck of the Mary" is room within barge outdoors.
+  Place cabin "the Mary's cabin" is room within barge.
+  Place hold "the Mary's hold" is room within barge.
+  Place galley "the Mary's galley" is room within barge.
   // The fen.
-  Place fen_landing "the fen landing" is room within fen at 0, 0 outdoors.
-  Place causeway "the long causeway" is room within fen at 1, 0 outdoors.
-  Place bell_cot "the bell-cot" is room within fen at 2, 0 outdoors.
-  Place eel_stage "the eel-stage" is room within fen at 1, 1 outdoors.
+  Place fen_landing "the fen landing" is room within fen outdoors.
+  Place causeway "the long causeway" is room within fen outdoors.
+  Place bell_cot "the bell-cot" is room within fen outdoors.
+  Place eel_stage "the eel-stage" is room within fen outdoors.
   // Pelham fair.
-  Place fair_quay "Pelham quay" is room within pelham_ward at 0, 0 outdoors.
-  Place fairground "Pelham fairground" is room within pelham_ward at 1, 0 outdoors.
-  Place puppet_booth "the puppet booth" is room within pelham_ward at 2, 0.
-  Place draper "Coyle's slop-shop" is room within pelham_ward at 1, 1.
-  Place horse_lines "the horse lines" is room within pelham_ward at 2, 1 outdoors.
-  Place lockup "the Pelham lock-up" is room within pelham_ward at 0, 2.
-  Place pelham_inn "the Magpie" is room within pelham_ward at 0, 1.
+  Place fair_quay "Pelham quay" is room within pelham_ward outdoors.
+  Place fairground "Pelham fairground" is room within pelham_ward outdoors.
+  Place puppet_booth "the puppet booth" is room within pelham_ward.
+  Place draper "Coyle's slop-shop" is room within pelham_ward.
+  Place horse_lines "the horse lines" is room within pelham_ward outdoors.
+  Place lockup "the Pelham lock-up" is room within pelham_ward.
+  Place pelham_inn "the Magpie" is room within pelham_ward.
   // The mill reach.
-  Place race_head "the head of the mill-race" is room within mill_reach at 0, 0 outdoors.
-  Place millyard "the mill yard" is room within mill_reach at 1, 0 outdoors.
-  Place weir "the weir" is room within mill_reach at 1, 1 outdoors.
-  Place millhouse "Auster's kitchen" is room within mill at 2, 0.
-  Place sluice_hut "the sluice hut" is room within mill_reach at 0, 1 outdoors.
+  Place race_head "the head of the mill-race" is room within mill_reach outdoors.
+  Place millyard "the mill yard" is room within mill_reach outdoors.
+  Place weir "the weir" is room within mill_reach outdoors.
+  Place millhouse "Auster's kitchen" is room within mill.
+  Place sluice_hut "the sluice hut" is room within mill_reach outdoors.
   // Highfoot and the hill road.
-  Place ferry_stage "the Highfoot stage" is room within highfoot_ward at 0, 0 outdoors.
-  Place far_bank "the far bank" is room within highfoot_ward at 1, 0 outdoors.
-  Place ferry_hut "the ferrywoman's hut" is room within highfoot_ward at 0, 1.
-  Place hill_foot "the foot of the hill road" is room within hill_road at 0, 0 outdoors.
-  Place inn_room "the Last Pint" is room within last_inn at 1, 0.
-  Place pass_gap "the gap in the hills" is room within hill_road at 2, 0 outdoors.
+  Place ferry_stage "the Highfoot stage" is room within highfoot_ward outdoors.
+  Place far_bank "the far bank" is room within highfoot_ward outdoors.
+  Place ferry_hut "the ferrywoman's hut" is room within highfoot_ward.
+  Place hill_foot "the foot of the hill road" is room within hill_road outdoors.
+  Place inn_room "the Last Pint" is room within last_inn.
+  Place pass_gap "the gap in the hills" is room within hill_road outdoors.
 
   Passage road_quay "the Staithe road" is road between road and quay taking 10 minutes.
   Passage heron_door "the Heron's door" is door between quay and taproom.

@@ -13,8 +13,8 @@ Module quittance "Quittance" {
   // Names for the Hearing: sd_end_honest, sd_end_declined, sd_end_exiled, sd_end_forged, sd_end_apart, sd_slighted_guild.
   // Needs (asked of the lead): `Uses go. Plans 14 steps.` on ianthe and tobias in people.kyr, so that these hours can be
   // Pursuits that the company meets on the road; as it stands they are rules (friction/sd.md).
-  Place sd_lantern "the lantern gallery" is room within hill at 0, 0 outdoors.
-  Place sd_roof "the Corbetts' roof" is room within hill at 3, 1 outdoors.
+  Place sd_lantern "the lantern gallery" is room within hill outdoors.
+  Place sd_roof "the Corbetts' roof" is room within hill outdoors.
   Kind sd_ladder_k "a surveyor's folding ladder" is gear worth 3 weighing 2 described "Twelve feet of ash, on hinges, with the Guild's stamp on the stile and a card tied to the top: NOT TO BE USED FOR LOVE.".
   Item sd_ladder "the Guild's folding ladder" is sd_ladder_k at nowhere.
   Item sd_extract is roll_extract at nowhere.

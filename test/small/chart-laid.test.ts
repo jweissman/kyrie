@@ -16,17 +16,17 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // in the next, the aim, with open country about it that only the map draws.
 const fen = `
   Place region "the Reedlands" is region.
-  Place t0 "the near fen" is wilderness within region at 0, 0.
-  Place t1 "the fen about Hythe" is wilderness within region at 1, 0.
-  Place t2 "the far fen" is wilderness within region at 2, 0.
-  Place hythe "Hythe" is settlement within region at 1, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place lane "Tanners' Lane" is room within hythe at 1, 0 outdoors.
-  Place yard "the tanyard" is room within hythe at 2, 0 outdoors.
+  Place t0 "the near fen" is wilderness within region.
+  Place t1 "the fen about Hythe" is wilderness within region.
+  Place t2 "the far fen" is wilderness within region.
+  Place hythe "Hythe" is settlement within region.
+  Place green "the green" is room within hythe outdoors.
+  Place lane "Tanners' Lane" is room within hythe outdoors.
+  Place yard "the tanyard" is room within hythe outdoors.
   Passage green_lane "the lane's end" is path between green and lane.
   Passage lane_yard "the yard gate" is path between lane and yard.
-  Place barrow "Lacrimerecs" is site within region at 0, 0.
-  Place mouth "a door of stone in a long mound" is room within barrow at 0, 0 outdoors.
+  Place barrow "Lacrimerecs" is site within region.
+  Place mouth "a door of stone in a long mound" is room within barrow outdoors.
   Entity heard: fact "a long mound out in the near fen".
   Initially Assert established(heard). Initially Assert leadsTo(heard, barrow). Initially Assert knows(party, heard).
   Entity yard_heard: fact "a tanyard behind the lane".
