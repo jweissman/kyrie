@@ -109,7 +109,9 @@ describe('an aim that has come to a stop', () => {
   // cross-chamber toward the inn as far as the long passage, and there by nothing, and went to and fro.
   it('leads on to the hands that would do there, from each room on the way', async () => {
     const nell = `  Person nell "Nell" at store { Role "a soldier". Ancestry human. Calling warrior. Peaceable. }
-  Initially Assert willing(nell, party). Initially Set hire(nell) to 0.
+  Initially Set hire(nell) to 0.
+  Topic along with nell "Ask {nell} whether she would come" when true once { Says "'I would,' says {nell}.".
+    On discuss { Assert willing(nell, actor). } }
   Entity work: fact "At the store, Nell, a soldier, is looking for work.".
   Initially Assert established(work). Initially Assert knows(party, work). Initially Assert tellsWhere(work, nell, store).
   Company party`;
@@ -118,11 +120,18 @@ describe('an aim that has come to a stop', () => {
         { horizon: ['inhabitants', 'probing', 'belongings', 'bonds'] })).follow('levy');
       LedAgain.led(t.campaign, [], [], { said: 'More hands first.', held: true, ...hands ? { hands } : {} });
       await t.perform('go(t__forgedoor,t__forge)');
-      return [t.gold.map(a => a.label), t.glance.continuance?.said];
+      return Object.assign(t, { read: () => [t.gold.map(a => a.label), t.glance.continuance?.said] });
     };
-    expect(await led()).toEqual([[], 'More hands first.']);
-    expect(await led('asked')).toEqual([['To the store'], 'More hands first.']);
-    expect(await led('more')).toEqual([['To the store'], 'More hands first. Nell, at the store, might come along.']);
+    expect((await led()).read()).toEqual([[], 'More hands first.']);
+    expect((await led('asked')).read()).toEqual([['To the store'], 'More hands first.']);
+    const t = await led('more');
+    expect(t.read()).toEqual([['To the store'], 'More hands first. Nell, at the store, might come along.']);
+    // Beside her, what is gold in her talk is the asking (the thread census, s4: the talk gold, and no row in it).
+    await t.perform('go(t__forgedoor,t__green)');
+    LedAgain.led(t.campaign, [], [], { said: 'More hands first.', held: true, hands: 'more' });
+    await t.perform('go(t__storedoor,t__store)');
+    expect(t.read()).toEqual([['Talk to Nell'], 'More hands first. Nell might come along.']);
+    expect(t.gold[0]?.inside?.filter(x => x.aspects.includes('undertaking')).map(x => x.command)).toEqual(['t__along']);
   });
   // Held off by what is beyond the company, however often the page has said so there, it is reckoned again as soon as
   // someone comes along: s7's warrior came to a stop in the barrow alone, got the friend it asked for at the stair,
