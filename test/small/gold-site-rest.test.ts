@@ -80,6 +80,22 @@ describe('gold on through a site\'s rooms been to', () => {
     expect(ways).toEqual([...new Set(ways)]);
     expect(t.glance.continuance?.kind).toBe('frontier');
   });
+  // So out of a dead end the aim names, the one way there is: a heifer in a pinfold, nothing to be done for her by day,
+  // and the gold out to the wood's edge and straight back in, three times over (gold-rounds, life 0, 24 December).
+  it('leads out of a dead end the aim names, and back into it, no second time', async () => {
+    const t = await Tiny.start(hold().replace('  Goal false.', `  Relation freed(entity).
+  Objective penned when not freed(jar) toward crack "The heifer in the crack is held for a fine.".
+  Goal false.`), { horizon: ['probing'] });
+    await t.follow('penned').play('To the hall', 'To a spy-crack');
+    const ways: string[] = [];
+    for (let n = 0, to = t.gold[0]?.command; n < 6 && to; n++, to = t.gold[0]?.command) {
+      ways.push(to);
+      await t.perform(to);
+    }
+    expect(ways).toEqual([...new Set(ways)]);
+    expect(t.where()).toBe('t__crack');
+    expect(t.glance.continuance?.kind).toBe('frontier');
+  });
   // The barrow's forecourt had led on by the long passage toward the cross-chamber, beyond the company, and the passage
   // back for the robbers' camp, a fight either of two could fall in, round (OR-11102, s7's commoner).
   it('leads on toward no room beyond the company where the one other way on is at a risk, and says so', async () => {
