@@ -586,7 +586,18 @@ Feature: Testing instruments
   @OR-8479 @P2 @requirement
   Scenario: A ratchet-zero party: every open ratchet driven toward zero
     Wanted: Every ratchet in ratchets.json and the quality and quantity baselines listed with its value, its gap to zero and what zero would take; the cheap ones driven to zero first, each its own commit, the party held over the next days. Acceptance: the census written, and the count of ratchets at zero risen | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/ratchet-census.test.ts
+    In: the ratchet census
+    Test: finds every ratchet a spec holds as a constant, none with its pattern gone
+    Status: closed (25 Dec, triage-1225): the census is written and read again whenever asked
+      (scripts/ratchet-census.ts: every family of ratchets.json with its ratchets not at zero and their sum, and the
+      ratchets a spec holds as a constant), its account of the cost of zero for each at
+      doc/architecture/mission-22/beta/ratchet-census-2026-12-10.md (archived: docs-prune-2026-12-28). The count at
+      zero rose: the canon's rule constants 1 to 0 (71f66cdcc), the layers' edge from the headings to the vantage 1
+      to 0 (e10501c1f), and the page's reads of words and of id spellings at none since 21 December
+      (test/small/text-inference-ratchet). The census had lost those last two, their pattern gone with the number;
+      it reads them as zero again, and the spec holds that no pattern is lost. The census lists the ratchets still
+      open, each with its gap · before: open (13 Dec)
     When: M22-beta, Instruments
 
   @OR-8480 @P2 @requirement

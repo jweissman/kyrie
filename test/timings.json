@@ -2771,6 +2771,7 @@
     "test/small/begun-drops-foresight.test.ts": 520,
     "test/small/mill-stays.test.ts": 3500,
     "test/small/author-reread.test.ts": 500,
-    "test/small/trader-buys-its-trade.test.ts": 950
+    "test/small/trader-buys-its-trade.test.ts": 950,
+    "test/small/ratchet-census.test.ts": 700
   }
 }
