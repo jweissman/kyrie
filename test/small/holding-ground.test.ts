@@ -102,6 +102,9 @@ describe('a beast that holds its ground in the open', () => {
     for (const kind of kinds) {
       const own = held.filter(l => l.includes(`Species ${kind}.`)), pair = own.some(l => l.includes('Numbers 2.'));
       expect([kind, own.length > 0, pair]).toEqual([kind, true, Challenge.of(kind) < 0.5]);
+      // A pair is told as each of its kind: "two sail-wings", each "a flying animal…".
+      expect(own.map(l => /Person wh\d+ "(two|an?) [^"]*" at \w+ \{ Role "(each )?an? /.exec(l)?.slice(1).join()))
+        .toEqual(own.map(() => pair ? 'two,each ' : `${/^[aeiou]/.test(kind) ? 'an' : 'a'},`));
       expect([kind, BestiaryTool.won(kind, 1, { warrior: 1, foes: pair ? 2 : 1 }) >= 0.5]).toEqual([kind, true]);
     }
   };

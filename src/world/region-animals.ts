@@ -68,7 +68,9 @@ export class RegionAnimals {
         Draw.race(`${key}:${c}:${y[0]}`, y[1].abundance) < Draw.race(`${key}:${c}:${x[0]}`, x[1].abundance) ? y : x);
       const name = s.name.toLowerCase(), count = Challenge.of(species) < 0.5 ? 2 : 1;
       const looks = (s.looks ?? s.description).replace(/^./, ch => ch.toLowerCase()).replace(/\.$/, '');
-      return KyrTemplates.declared(at.lines, { a: `wh${c}`, tract: RegionTracts.id(c), species, looks,
+      // A pair is told as each of its kind ("two sail-wings, each a flying animal with a skin wing…").
+      return KyrTemplates.declared(at.lines, { a: `wh${c}`, tract: RegionTracts.id(c), species,
+        looks: count > 1 ? `each ${looks}` : looks,
         name: count > 1 ? `two ${Counted.plural(name)}` : `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`,
         many: count > 1 ? ` Numbers ${count}.` : '' }, 'animals');
     });
