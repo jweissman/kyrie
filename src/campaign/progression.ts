@@ -86,7 +86,7 @@ export class Progression {
       // burning", not "kept {region__s1_merchant}'s pans burning" (the cold pans, 19 November).
       const title = ObservationText.render(m.title, world, false);
       for (const e of award.events.slice(from)) {
-        if (e.type === 'gain' && e.detail === 'experience') { e.detail = `experience: ${title}`; e.milestone = m.id; }
+        if (e.type === 'gain' && e.detail === 'experience') { e.detail = `experience: ${title}`; e.had = title; e.milestone = m.id; }
       }
     }
   }

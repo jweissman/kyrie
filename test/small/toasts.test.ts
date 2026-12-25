@@ -78,13 +78,15 @@ describe('what an act came to', () => {
     const note: ActConsequence = { kind: 'learned', who: 'party', what: 'seam', handled: 'covered', witness: 'note:seam' };
     const told = (...texts: string[]) => of(part([note]), ['tam'], { exchange: { lines: [], notes: [], tone: 'act',
       noted: texts.map(text => ({ kind: 'learned', text })) } } as unknown as Partial<Leaf>);
-    expect(told('The seam runs under the mill')).toEqual(['noted: Learned: The seam runs under the mill']);
+    expect(told('The seam runs under the mill')).toEqual(['noted: In the Book: The seam runs under the mill']);
     expect(told('Stonemound: a long mound in Oakwood')).toEqual(['noted: Learned of Stonemound, a long mound in Oakwood']);
     expect(told('The way into Sennet: somewhere to set out for now')).toEqual(['noted: Learned the way into Sennet']);
-    // Too long to be read before it fades, or the company's own deed: the next one that is neither, or nothing.
+    // Too long to be read before it fades, or cut short: the next one that is neither, or nothing. A deed of the
+    // company's own is no thing it learned, and is said to be in the Book as any fact is.
     const long = `The road ${'and the road '.repeat(8)}goes on`, deed = 'On the way in you got a wheel out of the ditch';
-    expect(told(long, deed, 'The mill is shut')).toEqual(['noted: Learned: The mill is shut']);
-    expect(told(long, deed)).toEqual([]);
+    expect(told(long, 'The road goes…', 'The mill is shut')).toEqual(['noted: In the Book: The mill is shut']);
+    expect(told(long, deed)).toEqual([`noted: In the Book: ${deed}`]);
+    expect(told(long)).toEqual([]);
     expect(told()).toEqual([]);
   });
   it('is nothing learned where a speaker has just said it', async () => {
@@ -111,7 +113,7 @@ describe('what an act came to', () => {
       { kind: 'condition', who: 'tam', name: 'Tam', condition: 'poisoned', gained: false, ...engine },
       { kind: 'health', who: 'tam', name: 'Tam', amount: -3, left: 5, most: 8, handled: 'covered', witness: 'act:deed' },
       { kind: 'joined', who: 'ama', name: 'Ama', ...engine }, { kind: 'parted', who: 'bryn', name: 'Bryn', ...engine }],
-    { combat: [{ type: 'gain', turn: 0, actor: 'tam', detail: 'experience: found Ironkeep' },
+    { combat: [{ type: 'gain', turn: 0, actor: 'tam', detail: 'experience: found Ironkeep', had: 'found Ironkeep' },
       { type: 'check', turn: 0, actor: 'tam', skill: 'persuasion', rolled: 22, die: 20, difficulty: 13,
         success: true }] } as Partial<CampaignEvent>), ['tam'], asked('Haggle with Ama · likely · one try')))
       .toEqual(['coin: −6 coin for a lantern', 'experience: +22 experience: found Ironkeep',
@@ -231,8 +233,9 @@ describe('a toast', () => {
     // Over the likenesses, as high as they stand (ToastLine.above).
     expect(rule('.toast-line')).toContain('bottom: calc(var(--safe-y, 28px) + var(--faces-h, 0px))');
     const span = rule('.toast-line > span');
-    expect(span).not.toMatch(/background|border|backdrop/);
-    expect(span).toMatch(/color: var\(--ivory\)[^]*text-shadow: 0 0 1px var\(--ground\)/);
+    for (const drawn of [rule('.toast-line'), span]) { expect(drawn).not.toMatch(/background|border|backdrop/); }
+    expect(rule('.toast-line')).toMatch(/text-shadow: 0 0 1px var\(--ground\)/);
+    expect(span).toMatch(/color: var\(--ivory\)/);
     expect(span).toMatch(/animation: toast-gone \S+ \S+ var\(--stays, 5\.5s\) forwards/);
     // Only its going is moved, and never a colour.
     expect(/@keyframes toast-gone \{ to \{ ([^}]*) \} \}/.exec(css)![1]).toBe('opacity: 0; visibility: hidden;');

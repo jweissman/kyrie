@@ -77,6 +77,8 @@ Feature: Voices and dialogue
   @OR-11373 @P2 @requirement
   Scenario: Who is speaking is told beside the talk, not in it
     Spec: test/small/talk-settles.test.ts
+    In: whoever is spoken with
+    Test: is named on a card of their own, by their name and what they are
     Wanted: "we could explore different layouts so that the header/title isn't in the reading area (maybe literally on the
       gutter line/margin we could have a tiny station ID/quick persona card...?)" Two or three are drawn, photographed at
       1280 and 390, and one is chosen | the owner's play, 25 December (asks/2026-12-25-friday-playtest.md; DR-422)

@@ -129,6 +129,11 @@ export class EngineWordFamilies {
     ['src/presentation/tending.ts', /includes\(': '\)|\\bthem\\b/, 'shaping'],
     ['src/presentation/tending.ts', /\(The\|A\|An\|Some\)/, 'articles'],
     ['src/presentation/worded.ts', /\\p\{L\}|Extended_Pictographic/, 'word-review'],
+    // A fact learned, as a toast says it: one cut short is left out by its words; the way to somewhere, or what a place
+    // is, is worded for saying.
+    ['src/presentation/toasts.ts', /NarratorWords\.words\(note\)/, 'said-by-words'],
+    ['src/presentation/toasts.ts', /test\(name!\)/, 'shaping'],
+    ['src/presentation/toasts.ts', /test\(what\)/, 'articles'],
     ['src/presentation/words.ts', /\.(exec|test)\((label|said)\)/, 'shaping'],
     ['src/narrative/band-names.ts', /\(the\|a\|an\)/, 'articles'],
     ['src/narrative/telling.ts', /said\.includes\(name\)/, 'name-in-words'],

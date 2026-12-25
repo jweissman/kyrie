@@ -101,12 +101,11 @@ export class Toasts {
         text: `${kind === 'acquired' ? 'Got' : 'Gave up'} ${Words.listed(said)}`, of: mine }] : [];
     });
   }
-  // What experience was had for, as its gain has it (Progression, FieldResolver: "experience: found Ironkeep"), each
+  // What experience was had for, as its gain has it (Progression, FieldResolver: "found Ironkeep"), each
   // once, a story seen through by its name; a fight's says no more, since the fight has just told itself.
   private static why(units: readonly Unit[]): string {
-    const had = units.flatMap(u => u.event.combat).flatMap(e => e.type === 'gain'
-      ? /^experience: (.+)$/.exec(e.detail ?? '')?.[1] ?? [] : []);
-    const said = had.map(x => x.replace(/^(.+), seen through$/, (_, story: string) => `'${Words.upper(story)}' seen through`));
+    const said = units.flatMap(u => u.event.combat).flatMap(e => e.type !== 'gain' ? []
+      : e.seen ? `'${Words.upper(e.seen)}' seen through` : e.had ?? []);
     return said.length ? `: ${Words.listed([...new Set(said)])}` : '';
   }
   // Experience and mana, each by whom it came to, said once where all of the company had the same, and what the
@@ -164,11 +163,10 @@ export class Toasts {
       .map(r => ({ id: `regard:${r.way}`, kind: 'person', text: r.text, of: r.of }));
   }
   // What was learned, in its own words, where nothing else said it: the act's own note of it (Exchange.noted, which has
-  // none that a line or a new aim has just said), the first short enough to be read before it fades and no deed of the
-  // company's own; none where someone has just spoken, who said it, and a talk sets it down itself (TalkLines). The
-  // others are the Book's, by whose mark something new is there (News). Never that
-  // something was noted (the owner, 25 December, OR-11371: "Either say what we learned or omit the message"). And a
-  // spell or art learned, by whoever has it.
+  // none that a line or a new aim has just said), the first short enough to be read before it fades; none where someone
+  // has just spoken, who said it, and a talk sets it down itself (TalkLines). The others are the Book's, by whose mark
+  // something new is there (News). Never only that something was noted (the owner, 25 December, OR-11371: "Either say
+  // what we learned or omit the message"). And a spell or art learned, by whoever has it.
   private static noted(of: readonly Come[], party: readonly string[], exchange?: Exchange): Toast[] {
     const learned = of.flatMap(c => c.kind === 'learned' ? [c] : []), [note] = learned.filter(c => this.note(c));
     const spoken = exchange?.lines.some(l => l.kind === 'speech');
@@ -182,14 +180,14 @@ export class Toasts {
   // The most words a note is said in: more would be fading before it was read.
   static readonly most = 20;
   private static telling(note: string): boolean {
-    return NarratorWords.words(note) <= this.most && !/…$|\byou\b/i.test(note);
+    return NarratorWords.words(note) <= this.most && !note.endsWith('…');
   }
   // "Learned of Secretgate, a timbered adit in Greatmountain", of a place by its name; "Learned the way into Sennet",
-  // of a way; else the fact itself.
+  // of a way; else the fact as the Book has it, a deed of the company's own among them, which nobody learns.
   private static learnt(note: string): string {
     const [name, what, ...more] = note.replace(/\.$/, '').split(': ');
     return /^The way (in)?to /.test(name!) ? `Learned ${name!.replace('The', 'the')}`
-      : what && !more.length && /^an? /.test(what) ? `Learned of ${name}, ${what}` : `Learned: ${note}`;
+      : what && !more.length && /^an? /.test(what) ? `Learned of ${name}, ${what}` : `In the Book: ${note}`;
   }
   private static note(c: Come): boolean { return c.handled === 'covered' && c.witness.startsWith('note:'); }
   // Each check rolled outside a fight (whose own page tells what brought it on: FightBegun), said for what was tried,

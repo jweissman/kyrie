@@ -148,6 +148,8 @@ Feature: Paintings by terrain, subject, season, weather and light
   @OR-11375 @P2 @requirement
   Scenario: Every colour of the page is seen on one sheet, and in other hands
     Spec: test/small/lookbook-colours.test.ts
+    In: the sheet of colours
+    Test: is a page of the lookbook, each hand on the game's own rows
     Wanted: "a clear lookbook if only for the atlas/foundations/indicator colors … (what do they look like as pastels?
       neons? We could even assign them rough ranking and do metallics like silver and gold)", with the other colours of the
       page beside them, each shown where it is used | the owner's play, 25 December (asks/2026-12-25-friday-playtest.md;
