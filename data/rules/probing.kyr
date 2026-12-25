@@ -11,7 +11,7 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
   Rule opened_by_art when tried(?t, opening) and changeOf(?c, ?t) and needs(?c, lockwork) and changeFrom(?c, ?s)
     and state(?t, ?s) and changeTo(?c, ?r) { Retract state(?t, ?s). Assert state(?t, ?r). }
   // Traced by art (Detect Secret Doors: `Try tracing on it.`; OR-11120): how a thing opens that is made not to look so.
-  Entity tracing: verb "traced by art".
+  Entity tracing: verb "traced".
   // One hurt, tended (elements.kyr's positive_energy). A boat's seam wants a mender too, and suits no such thing.
   Entity treating: verb "treated".
   // Anything that can be handled can be tried, in the ways its look suits (and any its author adds); what it does
