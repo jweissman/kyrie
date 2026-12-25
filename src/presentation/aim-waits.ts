@@ -33,7 +33,8 @@ export class AimWaits {
     if (!def) { return undefined; }
     const day = this.day(campaign, def); if (day) { return { said: day }; }
     const steps = this.steps(campaign, def), bars = steps.flatMap(s => s.bars.length ? [s.bars] : []);
-    if (!steps.length || steps.some(s => !s.bars.length && (s.at === undefined || this.offered(campaign, s, s.at)))) {
+    // Nothing barred, it waits on nothing, and no act is asked after.
+    if (!bars.length || steps.some(s => !s.bars.length && (s.at === undefined || this.offered(campaign, s, s.at)))) {
       return undefined;
     }
     // Weary bars one of them: sleep lifts it (a bed leads); else, the hour alone bars one, the light; else said
