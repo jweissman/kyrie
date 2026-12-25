@@ -5,6 +5,7 @@ import { DeepLayouts } from '../../src/world/deep/deep-layout';
 import { DeepPlans, type DeepPlan } from '../../src/world/deep/deep-plan';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 import { DeepRooms } from '../../src/world/deep/deep-rooms';
+import { Stones } from '../../src/world/deep/stones';
 
 // The first town is s1 in every world, and its deep's rooms have the same ids; what was drawn by a room's id alone (a
 // band's aspect, the canon's party in place of it, the loot and the stones, the riddle, how the coin lies, the room's
@@ -35,6 +36,14 @@ describe('two worlds\' dungeons', () => {
         .toEqual([]);
       expect(alike(by(plans, c => c.treasure?.items.join(', ')))).toEqual([]);
       expect(alike(by(plans, c => c.treasure?.stones?.map(s => s.name).join(', ')))).toEqual([]);
+    }
+  });
+  // With one draw for every world, none had been dear by luck.
+  it('has no loose thing nor stone on it dearer than its depth allows, in any world', () => {
+    for (const c of all.flat().flatMap(p => p.content)) {
+      const loose = [...(c.treasure?.items ?? []).map(k => Stones.worth(k)),
+        ...(c.treasure?.stones ?? []).map(s => s.worth)];
+      expect([c.room.id, loose.filter(w => w > Stones.dearest(c.room.level))]).toEqual([c.room.id, []]);
     }
   });
   it('look otherwise, where a room has more than one look, and ask other riddles', () => {

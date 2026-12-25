@@ -10,7 +10,7 @@ import { DeepLoosed } from './deep-loosed';
 import { DeepParley } from './deep-parley';
 import { DeepShortcuts } from './deep-shortcuts';
 import { DeepPlans, type DeepPlan } from './deep-plan';
-import type { DeepContent } from './deep-pacing';
+import type { DeepContent, DeepDwellers } from './deep-pacing';
 import { DeepRooms } from './deep-rooms';
 import { DeepTime } from './deep-time';
 import { DeepHistory } from './deep-history';
@@ -203,13 +203,19 @@ export class DeepSites {
       ...Object.entries(land.signs).flatMap(([skill, text]) => this.kyr('sign', { site, skill, keeper, text: q(text) })),
       ...this.kyr('healed', { site, keeper, text: q(land.healed) })];
   }
-  // Who can be heard from the next room before they are met (see DeepSounds).
+  // Who can be heard from the next room before they are met (see DeepSounds); a party's second kind too, where it lies
+  // in wait or falls on whoever comes in: beside bats that only slink off, what waited with them had gone untold.
   private static heard(layout: DeepLayout, content: DeepContent[]): string[] {
-    return content.filter(c => c.dwellers).flatMap(c => DeepSounds.lines(layout, { id: c.dwellers!.id, room: c.room.id,
-      temperament: c.dwellers!.group.temperament, ...c.dwellers!.elite ? { elite: true } : {},
-      ...c.dwellers!.group.ancestry ? { person: true } : {},
-      ...c.dwellers!.holds ? { heard: c.dwellers!.group.heard } : {},
-      ...c.dwellers!.group.species ? { kind: Canon.creature(c.dwellers!.group.species).type } : {} }));
+    return content.flatMap(({ room, dwellers: d }) => d ? [...this.sounded(layout, room.id, d),
+      ...d.beside && ['ambush', 'savage'].includes(d.beside.group.temperament)
+        ? this.sounded(layout, room.id, d.beside) : []] : []);
+  }
+  private static sounded(layout: DeepLayout, room: string, d: Pick<DeepDwellers, 'id' | 'group' | 'elite' | 'holds'>):
+    string[] {
+    const { temperament, ancestry, species, heard } = d.group;
+    return DeepSounds.lines(layout, { id: d.id, room, temperament, ...d.elite ? { elite: true } : {},
+      ...ancestry ? { person: true } : {}, ...d.holds ? { heard } : {},
+      ...species ? { kind: Canon.creature(species).type } : {} });
   }
   // What the site was worked for, where it was left: lumps of ore in the stopes and the tubs.
   private static ore(purpose: DeepPurpose, layout: DeepLayout): string[] {

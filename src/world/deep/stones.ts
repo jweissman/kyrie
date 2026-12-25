@@ -21,6 +21,25 @@ export class Stones {
   static readonly cuts = gems.cuts as Record<string, Way>;
   static readonly sizes = gems.sizes as Record<string, Way>;
   static readonly qualities = gems.qualities as Record<string, Way>;
+  // The most one loose thing or stone lying in a deep is worth, by depth. While every world had the one draw, none was
+  // dear on the first level; drawn by the world, one start of a hundred had a fire opal there worth seven times all its
+  // second level (OR-11175).
+  static readonly dear = [100, 400, 2000];
+  static dearest(depth: number): number { return this.dear[depth] ?? Infinity; }
+  static worth(kind?: string): number { return Canon.items[kind ?? '']?.value ?? 0; }
+  // What is drawn under a key, or drawn again while it is worth more than that; nothing, if it never is within it.
+  static readonly tries = 12;
+  static within<T>(key: string, most: number, drawn: (key: string) => T, worth: (x: T) => number): T | undefined {
+    for (let n = 0; n < this.tries; n++) {
+      const x = drawn(n ? `${key}:again${n}` : key);
+      if (worth(x) <= most) { return x; }
+    }
+    return undefined;
+  }
+  // A stone lying in a room, of a kind or of any.
+  static lying(key: string, depth: number, kind?: string): DeepStone | undefined {
+    return this.within(key, this.dearest(depth), k => this.drawn(k, kind), s => s.worth);
+  }
   // Orsino's loot of a tier: what was left lying in a room by those who came after the makers.
   static loot(tier: string, key: string): string | undefined {
     try {
