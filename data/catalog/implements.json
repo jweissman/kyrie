@@ -13,6 +13,7 @@
     "sonic": {"name": "Sonic", "band": "bell metal that gives no sound when struck"}
   },
   "wands": {
+    "ice_storm": {"name": "Ice Storm", "wood": "A hailstone turns inside a glass tube. A sheet of beaten silver keeps it from melting.", "target": "enemy", "charges": 2, "value": 920},
     "first_light": {"name": "First Light", "wood": "A silver halfpenny wedged in a fork of rowan. Hold it edgewise to the sun.", "target": "enemy", "charges": 4, "value": 480},
     "winter_toll": {"name": "Winter Toll", "wood": "A little iron bell on a wand of blackthorn. Frost seals its lip.", "target": "enemy", "charges": 3, "value": 420},
     "resistance": {"name": "Resistance", "wood": "An iron nail driven lengthwise into a piece of ash. The point bends back on itself.", "target": "ally", "charges": 8, "value": 60},

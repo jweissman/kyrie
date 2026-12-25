@@ -2,6 +2,86 @@
   "about": "Which Kyr definitions represent each Orsino registry entry, and how far. support: represented (typed Kyr equivalent, some mechanics omitted), executable (every source mechanic runs through canonical Kyr systems or has a declared adaptation), play-validated (exercised in real play; evidence is file#text that must appear in that file). Every feature Kyr judges unsupported must be listed under omits or adapts. Checked by test/orsino-registry.test.ts.",
   "records": [
     {
+      "orsino": "divineSpell:electrostatic_field",
+      "kyr": [
+        "ability:electrostatic_field",
+        "condition:electrostatic_field"
+      ],
+      "support": "executable",
+      "fidelity": "adapted",
+      "note": "A melee approach provokes the field. Kyr resolves it before the attack.",
+      "adapts": {
+        "modifier:onEnemyEnter": "A melee approach provokes an electrical strike before the blow."
+      }
+    },
+    {
+      "orsino": "divineSpell:goodberry",
+      "kyr": [
+        "ability:goodberry"
+      ],
+      "support": "executable",
+      "fidelity": "adapted",
+      "note": "One portion of Orsino berries heals 1d4+1 when used. A portion is an ordinary consumable and keeps indefinitely.",
+      "adapts": {
+        "effect:acquireItem": "Give one portion of berries. Eating it heals 1d4+1."
+      }
+    },
+    {
+      "orsino": "divineSpell:create_poison",
+      "kyr": [
+        "ability:create_poison"
+      ],
+      "support": "executable",
+      "fidelity": "adapted",
+      "note": "The spell gives a real vial. Using it applies the same venom as Poison Weapon.",
+      "adapts": {
+        "effect:acquireItem": "Give the company a vial of venom that coats a weapon."
+      }
+    },
+    {
+      "orsino": "arcaneSpell:mind_reading",
+      "kyr": [
+        "ability:mind_reading"
+      ],
+      "support": "executable",
+      "fidelity": "adapted",
+      "note": "Detect Thoughts reads one concealed fact in conversation. It spends a slot and records the discovery immediately. No probing through walls or sustained cone.",
+      "adapts": {
+        "modifier:readThoughts": "Read the concealed fact of a speaker. The company retains the discovery."
+      }
+    },
+    {
+      "orsino": "arcaneSpell:shapechange",
+      "kyr": [
+        "ability:shapechange",
+        "condition:shapechanged"
+      ],
+      "support": "executable",
+      "fidelity": "adapted",
+      "note": "Uses the Sor/Wiz slot and the SRD school. Orsino supplies one dragon form. You keep your weapon and abilities.",
+      "adapts": {
+        "modifier:effectiveStats": "Dragon form adds strength, constitution and hide.",
+        "modifier:effectiveWeapon": "Dragon form adds 1d8 to melee damage."
+      }
+    },
+    {
+      "orsino": "arcaneSpell:polymorph",
+      "kyr": [
+        "ability:polymorph",
+        "condition:polymorphed"
+      ],
+      "support": "executable",
+      "fidelity": "adapted",
+      "note": "Uses the SRD willing target and duration. A fixed bear form changes physical attributes and hide. Hit points and equipment stay with the subject. Heteraeos retains the hostile transformation.",
+      "adapts": {
+        "effect:recalculateHp": "Use the SRD hit point rule. The total stays with the subject across changes of shape.",
+        "modifier:attackDie": "Bear strength alters weapon blows. The hostile sheep form cannot attack.",
+        "modifier:effectiveStats": "Bear form lends physical scores and natural armour. Sheep form compels waiting.",
+        "modifier:effectiveAbilities": "The willing form keeps its training. The hostile form can only wait.",
+        "modifier:mayUseItems": "The willing subject keeps its equipment. The sheep loses its choice of actions."
+      }
+    },
+    {
       "orsino": "arcaneSpell:plane_shift",
       "kyr": ["ability:plane_shift"],
       "support": "play-validated",

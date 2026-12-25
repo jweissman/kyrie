@@ -28,5 +28,22 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Resolve invoke(plane_shift, caster, arrival).
     Result "The world folds shut around the company, and opens on {plane}.".
   }
+  // A conjured supply goes into the company's pack. The caster pays the same slot as in a fight.
+  Action make_goodberry(actor: group, caster: member) "Have {caster} cast Goodberry" {
+    Description "Conjure a healing berry.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, goodberry).
+    Time 1 minute.
+    Resolve invoke(goodberry, caster, caster).
+    On success { Give goodberry_consumable to actor. }
+    Result "A berry reddens in {caster}’s palm.".
+  }
+  Action make_venom(actor: group, caster: member) "Have {caster} cast Create Poison" {
+    Description "Bottle weapon venom.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, create_poison).
+    Time 1 minute.
+    Resolve invoke(create_poison, caster, caster).
+    On success { Give poison_vial to actor. }
+    Result "{caster} corks the venom.".
+  }
   Goal false.
 }

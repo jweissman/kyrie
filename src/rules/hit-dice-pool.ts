@@ -12,12 +12,15 @@ import type { Fighter } from '../model';
 // Fixed bodies use their stat block's Hit Dice; other creatures use their level.
 export class HitDicePool {
   static validateRange(effect: Effect) {
-    const range = effect.targetHitDice;
+    this.bounds(effect.targetHitDice, 'Hit Dice');
+    this.bounds(effect.targetHp, 'hit point');
+  }
+  private static bounds(range: Effect['targetHp'], unit: string) {
     if (range && ((range.min === undefined && range.max === undefined)
       || (range.min !== undefined && (!Number.isSafeInteger(range.min) || range.min < 1))
       || (range.max !== undefined && (!Number.isSafeInteger(range.max) || range.max < 1))
       || (range.min !== undefined && range.max !== undefined && range.min > range.max))) {
-      throw new Error('Invalid target Hit Dice range');
+      throw new Error(`Invalid target ${unit} range`);
     }
   }
   static held(effect: Pick<Effect, 'hitDice' | 'save'>, fighters: readonly Fighter[]): Fighter[] {
@@ -37,7 +40,7 @@ export class HitDicePool {
   static aims(ability: ArenaAbility, actor: Fighter, targets: Fighter[], fighters: readonly Fighter[]): Fighter[] {
     const pool = ability.effects.find(e => e.hitDice !== undefined), area = Positions.area(ability);
     const ranged = ability.effects.length > 0
-      && ability.effects.every(effect => effect.targetHitDice || effect.targetWithoutStatus);
+      && ability.effects.every(effect => effect.targetHitDice || effect.targetHp || effect.targetWithoutStatus);
     if (!pool && !ranged) { return targets; }
     return targets.filter(target => {
       const caught = area ? Positions.caught(actor, target.id, area, fighters) : [target];

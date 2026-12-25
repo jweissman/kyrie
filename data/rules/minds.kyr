@@ -18,5 +18,18 @@ Module world_minds "The mind's arts: a power that works on the world, not on a f
     On success { Assert knows(actor, feeling). }
     Result "{reader} listens past the words. {feeling}".
   }
+  Relation readsThoughts(ability).
+  Initially Assert readsThoughts(mind_reading).
+  Initially Assert readsThoughts(detect_thoughts_divine).
+  Action read_thought(actor: group, reader: member, person: group, thought: fact, site: place, art: ability) "Have {reader} read {person}’s thoughts" {
+    Description "Hear a secret. Costs one second-level slot.".
+    Requires able(actor) and at(actor, site) and at(person, site) and addressed(person, actor)
+      and memberOf(reader, actor) and awake(reader) and canCast(reader, art) and readsThoughts(art)
+      and feels(person, thought) and not knows(actor, thought).
+    Time 1 minute.
+    Resolve invoke(art, reader, reader).
+    On success { Assert knows(actor, thought). }
+    Result "{reader} hears an echo. {thought}".
+  }
   Goal false.
 }

@@ -31,6 +31,7 @@ export type Grade = 'pass' | 'fail' | 'unsupported' | 'unassessed' | 'proved';
 export interface Grades { structural: Grade; resolution: Grade; identity: Grade }
 export type SpellRow = { id: string; srd: string; grades: Grades } & Record<typeof spellFields[number], Field>;
 export class SpellFidelity {
+  static readonly lists: Record<string, string> = concordance.lists;
   static readonly spells = srd.spells as unknown as Record<string, SrdSpell>;
   static readonly map = concordance.spells as unknown as Record<string, string>;
   static readonly identities = (concordance as { identities?: Record<string, string> }).identities ?? {};

@@ -287,9 +287,8 @@ export class CharacterSheets {
     const more = [p.dexterity < 0 ? `${-p.dexterity} for Dexterity` : '', p.effects > 0 ? `${p.effects} for what else`
       : ''].filter(Boolean);
     if (!less.length && !more.length) { return ''; }
-    return `: 10${less.length ? `, less ${this.and(less)}` : ''}${more.length ? `, more ${this.and(more)}` : ''}`;
+    return `: 10${less.length ? `, less ${this.list(less)}` : ''}${more.length ? `, more ${this.list(more)}` : ''}`;
   }
-  private static and(xs: string[]): string { return xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)!}` : xs[0]!; }
   // How the member fights and is fought: what they strike with and what a blow does, what they need on the die to
   // land one, and what a common foe needs to land one on them.
   static fighting(catalog: ItemCatalog, c: Creature): Bearing[] {
@@ -305,7 +304,7 @@ export class CharacterSheets {
       { label: 'Armour', value: `${worn ? catalog.get(worn.definition).name : 'none'} (armour class ${ac}${
         this.armourMade(combatant, worn ? catalog.get(worn.definition).name.toLowerCase() : undefined)})` },
       { label: 'To be struck', value: `a common foe needs ${Math.min(20, Math.max(2, Fighting.thac0(1) - ac))} or more` },
-      ...this.quick(f), ...this.proof(f),
+      ...this.acting(f), ...this.proof(f),
       { label: 'Hit points', value: `${c.state.hp} of ${f.maxHp}` }, ...this.drained(catalog, c, f.level),
       // What they can carry, and what they do (Burden: ten and twice their strength; a belt, a card of Summer, a perk
       // that raises it showed nowhere on the sheet: the sheet census's capacity, OR-8179).
@@ -316,10 +315,11 @@ export class CharacterSheets {
         + `${Fighting.statMod(c.base.constitution) ? ` ${this.signed(Fighting.statMod(c.base.constitution))}` : ''}`
         + ' hit points' }];
   }
-  // Who goes first in a fight: what is added to the roll for it, where anything is (the quality, a perk: Tactician).
-  private static quick(f: ReturnType<typeof CombatProjection.fighter>): Bearing[] {
-    const n = Fighting.statMod(Effects.scores(f).dexterity) + (Effects.modifiers(f).initiative ?? 0);
-    return n ? [{ label: 'To act first', value: `${this.signed(n)} on the roll` }] : [];
+  private static acting(f: ReturnType<typeof CombatProjection.fighter>): Bearing[] {
+    const m = Effects.modifiers(f), n = Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0);
+    const limits = [m.noActions && 'cannot act', m.noSpellcasting && 'cannot cast spells'].filter(Boolean);
+    return [...n ? [{ label: 'To act first', value: `${this.signed(n)} on the roll` }] : [],
+      ...limits.length ? [{ label: 'Restrictions', value: limits.join(', ') }] : []];
   }
   // What harms them less, or not at all, and what harms them more: their kind's, their traits', what they wear and
   // what they are under (the sheet census: a cold-proof ring had been nowhere on the sheet).

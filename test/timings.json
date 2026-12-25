@@ -2902,6 +2902,8 @@
     "test/small/spell-levels.test.ts": 855,
     "test/inflict-wounds.test.ts": 1051,
     "test/spell-studies.test.ts": 1920,
-    "test/minor-schools.test.ts": 2950
+    "test/minor-schools.test.ts": 2950,
+    "test/spell-lists.test.ts": 2490,
+    "test/small/mint-pay.test.ts": 3620
   }
 }

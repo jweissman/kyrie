@@ -98,6 +98,8 @@ export class Targeting {
       && (!effect.targetWithoutTrait || !this.bears(fighter, effect.targetWithoutTrait));
   }
   static eligible(effect: Effect, fighter: Fighter): boolean {
+    const hp = effect.targetHp;
+    if (hp && (fighter.hp < (hp.min ?? 1) || fighter.hp > (hp.max ?? Infinity))) { return false; }
     return this.matches(effect, fighter) && this.withinHitDice(effect, fighter)
       && (!effect.targetWithoutStatus || !fighter.statuses.some(status =>
         Conditions.resolve(status.id) === Conditions.resolve(effect.targetWithoutStatus!)));

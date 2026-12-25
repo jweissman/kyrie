@@ -22,6 +22,12 @@
     "lovebomb", "mass_charm"
   ],
   "compulsion": [
+    "daze_monster",
+    "greater_heroism",
+    "heroism",
+    "aid",
+    "power_word_blind",
+    "power_word_stun",
     "bless", "borrowed_knives", "break_their_line", "calm_emotions", "command",
     "confuse", "confusion", "cruel_will", "daze", "death",
     "deep_slumber", "dominate_monster", "dominate_person", "domination", "heteraeos",
@@ -84,6 +90,7 @@
     "the_rams_head", "the_returning_host", "the_sevenfold_script", "the_wedding_garland", "the_wild_hunt"
   ],
   "fear": [
+    "fear_cone",
     "dirge", "terror", "the_bad_news", "the_last_ration"
   ],
   "figment": [
@@ -111,6 +118,7 @@
     "ice_storm", "polar_ray", "ray_of_frost", "winter_in_the_roots", "winter_toll"
   ],
   "glamer": [
+    "mass_invisibility",
     "blur", "displacement", "invisibility", "invisibility_greater", "paper_legion",
     "sheltering_fresco", "silence", "the_baited_hook", "the_empty_hall", "the_fifth_watch",
     "the_parting_gift", "the_two_masks"
@@ -216,6 +224,7 @@
     "the_caravan_bell", "the_long_table", "vital_boost"
   ],
   "warding": [
+    "spell_resistance",
     "abyssal_shield", "aegis", "anchor_prayer", "arrow_cloister", "breakwater",
     "consecrated_ground", "copper_spindle", "death_ward", "dry_cloak", "entropic_shield",
     "glyph_of_warding", "grandmothers_apron", "grounding_pike", "guest_right", "invulnerability",

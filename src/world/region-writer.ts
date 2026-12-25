@@ -241,7 +241,7 @@ export class RegionWriter {
     const head = this.head(id, name);
     const files = this.file(head, 'site.kyr', lines);
     return { [`${id}/module.json`]: JSON.stringify({ version: 1, source: 'site.kyr', imports,
-      rules: ['core', 'belongings', 'inhabitants', 'probing', 'exploring', 'canon'],
+      rules: ['core', 'belongings', 'inhabitants', 'probing', 'exploring', 'canon', 'elements'],
       ...this.ir(files.map(([path]) => path)) }),
     ...Object.fromEntries(files.map(([path, text]) => [`${id}/${path}`, text])) };
   }

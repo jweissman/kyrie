@@ -143,3 +143,21 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     In: buried Mints
     Test: keeps two excavations on their own hexes with separate armies and treasure
     Sources: DR-434, asks/2026-12-25-mint-hexes.md
+
+  Scenario: The pay follows the portrait and the soldiers follow the pay
+    Spec: test/small/mint-pay.test.ts
+    In: the false pay office
+    Test: draws a company off the road, reinforces the vault and wakes the bailiff
+    Sources: DR-443, asks/2026-12-25-false-pay.md
+
+  Scenario: The forgers can relieve a single town
+    Spec: test/small/mint-pay.test.ts
+    In: the false pay office
+    Test: returns a levy, diverts only one column and leaves the bailiff hanging
+    Sources: DR-443, asks/2026-12-25-false-pay.md
+
+  Scenario: One note can cost a wand
+    Spec: test/small/mint-pay.test.ts
+    In: the false pay office
+    Test: shatters the glass trip bar at the cost of the wand and leaves the press usable
+    Sources: DR-443, asks/2026-12-25-false-pay.md

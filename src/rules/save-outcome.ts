@@ -19,6 +19,9 @@ export class SaveOutcome {
       throw new Error('Only damage or duration halves on a resisted spell');
     }
     const save = effect.save;
+    if (effect.kind === 'damage' && effect.survive && (!save || save.success || effect.onResist)) {
+      throw new Error('Alternate damage needs one dedicated save');
+    }
     if (save?.success && (!['negate', 'half'].includes(save.success)
       || (save.success === 'half' && !harms))) {
       throw new Error('Half saves require a damage effect');

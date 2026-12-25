@@ -40,7 +40,8 @@
     "belief": {},
     "ambitions": {},
     "canon": {
-      "care": "canCast: Plane Shift is cast"
+      "care": "canCast: Plane Shift and conjured supplies",
+      "belongings": "Give: conjured berries and venom go into the pack"
     },
     "fantasy": {
       "belongings": "learned: what Teach lowers to, a lesson learned",

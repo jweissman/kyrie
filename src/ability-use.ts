@@ -183,7 +183,7 @@ export class AbilityUse {
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
   }
   private static independent(effect: Effect, next?: Effect): boolean {
-    return !!(effect.targetHitDice || effect.targetWithoutStatus || (next?.kind === 'attack' && next.with));
+    return !!(effect.targetHitDice || effect.targetHp || effect.targetWithoutStatus || (next?.kind === 'attack' && next.with));
   }
   private static resisted(options: { ability: ArenaAbility; effects: Effect[]; targetId: string;
     expressions: Expressions; context: EffectContext; area: boolean }): Set<string> {
@@ -230,6 +230,10 @@ export class AbilityUse {
     context: EffectContext; expressions: Expressions }, values: Record<string, number>) {
     if (effect.kind === 'apply' && effect.save?.lesser) {
       Effects.apply({ ...effect, duration: effect.save.lesser }, target, 0, context);
+      return true;
+    }
+    if (effect.kind === 'damage' && effect.survive) {
+      Effects.apply(effect, target, expressions.harm(effect.survive, values), context);
       return true;
     }
     if (effect.kind !== 'kill' || !effect.survive) { return false; }

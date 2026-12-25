@@ -1,3 +1,4 @@
+import { SpellVersions } from './spell-versions';
 import { Subschools } from './subschools';
 import studies from '../../data/catalog/spell-studies.json';
 import abilities from '../../data/catalog/abilities.json';
@@ -113,8 +114,8 @@ export class Canon {
     RuleConstantsDomain & {
     attributes: string[]; elements: Record<string, string>; procedures: Record<string, Procedure>;
   };
-  static readonly abilities = Subschools.classified(
-    Canon.merge<Ability>('ability', orsinoAbilities.abilities, abilities.abilities));
+  static readonly abilities = SpellVersions.add(Subschools.classified(
+    Canon.merge<Ability>('ability', orsinoAbilities.abilities, abilities.abilities)), Canon.rules);
   static readonly conditions = Canon.merge<Condition>('condition', orsinoConditions.conditions,
     { ...conditions.conditions, ...Canon.favours() });
   // The perks, declared in Mercy (data/rules/perks.mercy), beside the hand-written traits (OR-6090).

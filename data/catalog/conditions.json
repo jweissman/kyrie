@@ -1,6 +1,87 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "resistant_to_spells": {
+      "begins": "A ward against spells settles on {target}.",
+      "ends": "The spell ward on {target} fades.",
+      "name": "Spell Resistance",
+      "description": "The stronger of this ward and innate resistance checks incoming spells.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "spellResistance": true
+    },
+    "aided": {
+      "begins": "A familiar voice heartens {target}.",
+      "ends": "The voice that heartened {target} falls silent.",
+      "name": "Aid",
+      "description": "A remembered voice steadies the hand.",
+      "lifetime": "encounter",
+      "modifiers": {"tempHp": "1d8 + cappedLevel(10)", "toHit": 1, "saves": {"fear": 1}},
+      "source": {"kyr": true}
+    },
+    "heroic": {
+      "begins": "{target} stands a little taller.",
+      "ends": "The borrowed courage leaves {target}.",
+      "name": "Heroism",
+      "description": "An ally fights with steady courage.",
+      "lifetime": "encounter",
+      "modifiers": {"toHit": 2, "saveVersusAll": 2},
+      "source": {"kyr": true}
+    },
+    "great_heroism": {
+      "begins": "{target} feels all fear drain away.",
+      "ends": "{target} can feel fear again.",
+      "name": "Greater Heroism",
+      "description": "Fear cannot take hold.",
+      "lifetime": "encounter",
+      "modifiers": {"toHit": 4, "saveVersusAll": 4, "immune": ["fear"], "tempHp": "cappedLevel(20)"},
+      "source": {"kyr": true}
+    },
+    "minor_figment": {
+      "begins": "A false companion steps beside {target}.",
+      "ends": "The false companion beside {target} dissolves.",
+      "name": "Minor Figment",
+      "description": "A single image takes a blow meant for a friend, then vanishes. It lasts two rounds at most.",
+      "lifetime": "encounter",
+      "modifiers": {"images": "1"},
+      "source": {"kyr": true}
+    },
+    "major_figment": {
+      "begins": "Two false companions flank {target}.",
+      "ends": "The last false companion beside {target} dissolves.",
+      "name": "Major Figments",
+      "description": "Two images flank an ally for three rounds. Each can take one hit.",
+      "lifetime": "encounter",
+      "modifiers": {"images": "2"},
+      "source": {"kyr": true}
+    },
+    "polymorphed": {
+      "name": "Bear Form",
+      "description": "A bear’s shoulders push through the mail. Thick fur covers the skin.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"strength": 8, "constitution": 4}, "hide": 4},
+      "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
+      "begins": "{target} takes the shape of a bear.",
+      "ends": "{target} sheds the bear’s shape."
+    },
+    "sheep_form": {
+      "name": "Sheep Form",
+      "description": "A sheep can only wait for the change to pass.",
+      "lifetime": "encounter",
+      "modifiers": {"noActions": true, "noSpellcasting": true},
+      "source": {"kyr": true},
+      "begins": "{target} shrinks to the size and shape of a sheep.",
+      "ends": "{target} stands upright again."
+    },
+    "electrostatic_field": {
+      "name": "Electrostatic Field",
+      "description": "An approaching attacker draws a bolt of lightning.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "source": {"orsino": "divineSpell:electrostatic_field", "fidelity": "adapted", "notes": "The melee approach stands for entering the field."},
+      "hooks": {"reactions": {"onEnemyMelee": [{"kind": "damage", "target": "enemy", "damageType": "electric", "amount": {"kind": "deem", "expression": "3d8 + #level"}, "triggers": false}]}}
+    },
     "borrowed_life": {
       "begins": "A second pulse beats in {target}’s throat.", "ends": "{target}’s second pulse fades.",
       "name": "Borrowed Life",

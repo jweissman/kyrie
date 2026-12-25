@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import versions from '../../data/catalog/spell-versions.json';
+import { Canon } from '../../src/canon/canon';
 import hand from '../../data/catalog/abilities.json';
 import orsino from '../../data/catalog/orsino/abilities.json';
 import { FieldUse } from '../../src/campaign/field-use';
@@ -17,7 +19,8 @@ export class AbilityCensus {
   // Every entry of both catalog files, the generated and the hand-written (a hand entry replacing a generated one is
   // counted as each), as the research counted them: 411 on 26 November.
   static entries(): [string, Entry][] {
-    return [...Object.entries(orsino.abilities), ...Object.entries(hand.abilities)] as [string, Entry][];
+    return [...Object.entries(orsino.abilities), ...Object.entries(hand.abilities),
+      ...Object.keys(versions).map(id => [id, Canon.abilities[id]!])] as [string, Entry][];
   }
   static roundTrip(): { total: number; equal: number; lacks: Record<string, number>; differs: string[] } {
     const lacks: Record<string, number> = {}, differs: string[] = [];
