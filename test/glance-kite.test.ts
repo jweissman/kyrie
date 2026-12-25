@@ -111,8 +111,15 @@ describe('kite at a glance', () => {
   // The way back is led with only from a fight the company would lose (see Glance): the den's hounds, biting with
   // their jaws and no rending bite beside them (the owner, 6 November), are a fight a warrior should win.
   it('meets the den with what can be done about it, and the attack weighed', async () => {
-    const glance = await Kite.g.to(await BoundSite.of('kite', 'den', 'den'));
+    let glance = await Kite.g.to(await BoundSite.of('kite', 'den', 'den'));
     expect(structuredClone(glance.life)).toMatchObject({ subject: 'den__beasts', danger: true });
+    // Come to at night, weary and alone, it leads her back and says why: since a hound springs (OR-11142) a fight she
+    // should win rested could end her tired.
+    expect(glance.acts.slice(0, 2).map(a => [a.why, a.exit ?? a.note])).toEqual([['retreat', 'exit:region__t2'],
+      ['exposed', 'you are weary']]);
+    const c = Kite.g.campaign as unknown as { world: { apply(x: unknown[]): unknown }; commit(w: unknown): void };
+    c.commit(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('weary', 'party') }]));
+    glance = Kite.g.look();
     // Kite's den is led (Deem's richer dens: a leader among the beasts), and a led den is not smoked out: its pack and
     // its leader are each met, a fight weighed for each.
     // The pack, whose reckoned fights felled the lone warrior, is not led into (OR-412): its leader is, and the way

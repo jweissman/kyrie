@@ -22,10 +22,11 @@ class Delve {
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: cls, ...level ? { level } : {} }] });
     return { s: await PlaySession.start(w.path, 'wren', w.source), region: w.report.region as Region };
   }
-  // A band taken out of wherever it is, by its name.
+  // A band taken out of wherever it is, by its name (one alone is named with what it is after it).
   static clear(s: PlaySession, name: string) {
     const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
-    const ids = new Set(s.campaign.module.entities.filter(e => e.type === 'group' && e.name === name).map(e => e.id));
+    const ids = new Set(s.campaign.module.entities.filter(e => e.type === 'group' && e.name.split(', ')[0] === name)
+      .map(e => e.id));
     c.commit(c.world.apply(s.campaign.world.related('at').filter(r => ids.has(r.args[0]!))
       .map(r => ({ kind: 'retract', call: ModuleWriter.call('at', ...r.args) }))));
   }
@@ -96,8 +97,9 @@ describe('a deep site, from the inn', () => {
     const { s } = await Delve.start('warrior');
     await Delve.walk(s, [...Delve.inn, /^Ask Fargrim about the old workings$/, ...Delve.road, /^Light a torch$/,
       /^Take the gallery to the crossing$/]);
-    // The wolves that came into the mine with OR-1230 taken out of the crossing: the goblins' words are the subject.
-    Delve.clear(s, 'the wolves');
+    // The old wolf that came into the mine with OR-1230 taken out of the crossing (a pair till OR-11142): the goblins'
+    // words are the subject.
+    Delve.clear(s, 'the old wolf');
     const met = /draw back from you and|go still when you come/;
     expect(await Delve.take(s, /^Talk to the goblins$/)).toMatch(met);
     // Each is tried once, whatever comes of it, and says so before it is tried (the audit's SLIP-08).
