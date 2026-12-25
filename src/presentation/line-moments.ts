@@ -33,7 +33,9 @@ export interface Typed {
   // An authored line within this occurrence of an event. Two speakers may say the same thing.
   utterance?: string;
   ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true; fell?: string; ours?: true;
-  down?: string[];
+  // fates: what became of each of the company in a fight it ran from, as a sentence of its own (FightFates), said
+  // though a fall it names was told.
+  down?: string[]; fates?: string;
   // won: the end of a fight the company won, how many it was won over and whether unhurt (Narration.felled).
   won?: { over: number; unhurt?: true };
   // bout: of a command of several fights (OR-8700), which one an end's line ends or a gain's came of, its end's place
@@ -69,7 +71,7 @@ export interface Typed {
 }
 export class LineMoments {
   // Who fell, as a line says them: the company's first is the one who plays, said "you".
-  static fell(after: { party: { id: string; name: string }[] }, p: { id: string; name: string }): string {
+  static fell(after: { party: readonly { id: string; name: string }[] }, p: { id: string; name: string }): string {
     return p.id === after.party[0]?.id ? 'you' : p.name;
   }
   // Whether the next event is the same law felt again by the same one, in the same way, or one more thing they learn:

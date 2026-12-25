@@ -99,7 +99,7 @@ export class Narration {
     const ends = new Map<number | undefined, number>();
     clean.forEach((l, i) => { if (l.concluded && !ends.has(l.bout)) { ends.set(l.bout, i); } });
     clean = clean.flatMap((l, i) => !l.concluded || ends.get(l.bout) === i ? [l]
-      : l.down?.length ? [this.other(this.downed(l.down), { down: l.down })] : []);
+      : l.fates ? [this.other(l.fates, { kind: 'fight' })] : l.down?.length ? [this.other(this.downed(l.down), { down: l.down })] : []);
     // "Wenna is down" after "Wenna falls" says it twice: who fell, by the fall's event (fell), and who is down after
     // the fight, by the company's state (down), never by the words of either.
     const fell = new Set(clean.flatMap(l => l.fell ? [l.fell] : []));
