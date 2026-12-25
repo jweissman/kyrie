@@ -11,8 +11,8 @@ import { MapPlay } from './support/map-play';
 // things, calling or people it declares otherwise; everyone only where it changes what anyone's could turn on. Under
 // the oracle (Projection.oracle) every install is held to every actor projected again, fact for fact and in order
 // (it throws otherwise): every life creation offers on s0 and s4, two on Iscoed and on kite, and a built elf mage on
-// each; and the crossings into the country beyond (kite's southern march-stone) and into a province (Calamy's gate),
-// each of whose installs had projected every actor of the world again (590 on kite's, eight times over).
+// each; and the crossings into the country beyond (s4's southern march-stone) and into a province (Calamy's gate),
+// each of whose installs had projected every actor of the world again (590 on kite's once, eight times over).
 // The actors projected as the game projects them: the oracle's own projection of everyone is not counted.
 const projected = { actors: 0, oracle: false };
 const start = (seed: string, origin: string, raceId = 'human', classId = 'warrior') =>
@@ -43,9 +43,10 @@ describe('a module joined, projected for what it declares', () => {
     }, 120000);
   }
   // Over the march: its eight installs had each projected the world's 590 actors again (4,796 in all, 1.6 s); now
-  // its newcomers and those whose things or facts it touches, fewer than the world holds.
+  // its newcomers and those whose things or facts it touches, fewer than the world holds. On s4 (kite's country
+  // beyond brings a potion of barkskin by its own draw now, OR-11175, for whose one relief everyone is projected).
   it('crosses into the country beyond as everyone projected again, projecting fewer than the world holds', async () => {
-    const j = await MapPlay.start('kite', 'debt'), installs = j.campaign.installed.length;
+    const j = await MapPlay.start('s4', 'debt'), installs = j.campaign.installed.length;
     projected.actors = 0;
     expect((await MapPlay.reach(j, 'region__edge_south')).arrived).toBe(true);
     expect(j.campaign.installed.length - installs).toBeGreaterThan(4);

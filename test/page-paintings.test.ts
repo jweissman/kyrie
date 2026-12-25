@@ -79,9 +79,12 @@ describe('the people on a page', () => {
     // whom is in the world from its start (AdventureHeads, OR-9541), more than the paintings there are for all.
     const has = Set.prototype.has.bind(new Set(cov11.campaign.module.entities.map(e => e.id)));
     const own = new Map([...held].map(([src, ids]) => [src, ids.filter(id => !RegionIds.province(id, has))]));
-    expect(Census.twice(own)).toEqual([]);
-    expect([...own.values()].flat().length).toBeGreaterThan(45);
+    // One who begins nowhere is a country of their own (Sittings.countries), and may be: the sergeant who comes to the
+    // walk's gathering and the robbers' captain at the barrow's back-stone, whom the captain's own painting passed by
+    // (OR-11176: it is one captain's in a world, by a hash of where they live).
     const country = (id: string) => Census.country(cov11, id);
+    expect(Census.twice(own).filter(([, ids]) => !ids.some(id => country(id).startsWith('@')))).toEqual([]);
+    expect([...own.values()].flat().length).toBeGreaterThan(45);
     expect(Census.twice(held).filter(([, ids]) => new Set(ids.map(country)).size < ids.length)).toEqual([]);
     // The child's mother and the drover's wife are still painted, as women of their years: by the old masters, or
     // (one not of the folk they painted) in a portrait of her own people (CompanyPortraits, none of them a girl).

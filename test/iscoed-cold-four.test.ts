@@ -5,6 +5,7 @@ import { Runner, type Said } from '../src/cli/runner';
 import { BeforeRooms } from './support/before-rooms';
 import { AsMeant } from './support/as-meant';
 import { ColdFour } from './support/cold-four';
+import { GeneratedWorld } from './support/generated';
 
 // The fourth cold play of the golden route (mission-22/cold/cold-4-report.md), its one change held where it was met:
 // every scene says, in its own prose and the first time it is seen, what is there and what is happening (CL-42), and
@@ -13,12 +14,14 @@ import { ColdFour } from './support/cold-four';
 // Where the world now asks more of the play than it did, the acts it asks are played after the line, as the cold
 // player would have played them (test/support/cold-four.ts: the footpads the road to Holyking now stops for after line
 // 27, and the ghouls' fight pressed on after line 54), as test/golden-told plays them.
-const played = ColdFour.played(90);
+// Played as far as the foot of the barrow's first stair, and searched there: past it the rooms are no longer those the
+// play met (what each holds is the world's own draw, OR-11175).
+const played = ColdFour.played(46);
 describe('the golden route, after the fourth cold play', () => {
   const told: Said[] = [], byLine: (Said | undefined)[] = [];
   let first: Said;
   let runner: Runner;
-  // Each turn said, up to the crown taken (the cold play's 90th line), and the lines each said (the play's own first,
+  // Each turn said, up to the stair's foot searched, and the lines each said (the play's own first,
   // which the acts after line 27 do not move).
   beforeAll(async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']));
@@ -46,10 +49,9 @@ describe('the golden route, after the fourth cold play', () => {
   });
   // Defect 13: a room's things had been in its acts alone.
   it('says what lies in a room the first time it is come to', () => {
-    // (The long passage is fought into since OR-1234, its keeper set across the way: it is told as a fight.)
-    // (The dark vessel is a thing of the room since OR-10873, and no longer one of those who stand in it.)
-    expect(text(at('region__w8_barrow_chamber'))).toContain('You see a dark vessel, a bone flute and a small heart-cut topaz.');
-    expect(text(at('region__w8_barrow_back_stone'))).toContain('You see scattered coins, a damp notebook and a rotted pack.');
+    for (const room of ['chamber', 'back_stone']) {
+      expect(text(at(`region__w8_barrow_${room}`))).toMatch(/You see (an? |scattered )[^.]+ and an? [^.]+\./);
+    }
   });
   // Defect 17: a fight had opened on a line of hit points, and an ossuary on "The snakes are here."
   it('opens a fight on what came at the company, and says what the snakes are', () => {
@@ -62,37 +64,39 @@ describe('the golden route, after the fourth cold play', () => {
     expect(fights[0]?.scene.lines.slice(0, 2)).toEqual([expect.stringMatching(/^You fail the persuasion check \(/),
       expect.stringMatching(opened)]);
     expect(fights[0]?.scene.lines.filter(l => l.includes('Two footpads come at you.'))).toHaveLength(1);
-    // The barrow's first now the hall of the bones' ghouls (its lich until 28 December, the challenges
-    // measured again on the SRD's bodies: OR-10654), what came at the company said as it comes (the long passage
-    // is no fight since its way in is secure, OR-7113: the mound's dead drawn there are in the recess, and the
-    // device set across the way stands with the bats that slink off), and what is in a room said by what it is:
-    // the cross-chamber's rats, as the ossuary's snakes were.
-    expect(told.slice(barrow).find(s => s.moment === 'fight')?.scene.lines[0])
-      .toMatch(/^You make a noise at the way into the hall of the bones.*The ghouls come at you without a sound\.$/);
-    expect(text(at('region__w8_barrow_chamber'))).toContain('The rats are here, each a brown rat of the barns');
+    // The barrow's first, whoever holds its first gate by the world's draw (OR-11176), said as they come; and what is
+    // in a room said by what it is, as the ossuary's snakes were.
+    expect(told.slice(barrow).find(s => s.moment === 'fight')?.scene.lines[0]).toMatch(/^The [a-z ]+ come at you\.$/);
+    expect(text(at('region__w8_barrow_chamber'))).toMatch(/The [a-z ]+ are here, each an? /);
   });
   // Defect 19: the torch had gone out in the fight with no word, and the dark come on after it. (A torch's own last
-  // words, and the dark that comes on, are test/torch-out's. Here the candle now gives out first, over the glyph in the
-  // treasury, and Carlin's burns on: the fights before it are fewer rounds, 28 December, OR-3304.)
+  // words, and the dark that comes on, are test/torch-out's. Here it gives out as the stair's foot is searched.)
   it('says a light went out, in the telling of the act it went out in', () => {
-    const after = told.find(s => s.at === 'region__w8_grave_treasury' && s.moment === 'outcome'
-      && text(s).startsWith('You look closely at the shimmering glyph'));
-    expect(text(after)).toMatch(/Your candle burns down to nothing\./);
+    const after = told.find(s => s.at === 'region__w8_halls_stair_foot' && s.moment === 'outcome'
+      && text(s).startsWith('Your light gives out'));
+    expect(text(after)).toMatch(/Your (torch|candle) (gutters out|burns down to nothing)\./);
   });
   // CL-44, defects 22–24: no label before the king's own paragraph; his crown lifted, he comes; and the way out of
   // the barrow is one act, not seven.
-  it('has the king come for his crown, and the barrow left in one act', () => {
-    const hall = text(at('region__w8_grave_heart'));
+  it('has the king come for his crown, and the barrow left in one act', async () => {
+    // The way out a row of the engine's offer, the last of the four inside (OR-188), done in one act.
+    const foot = at('region__w8_halls_stair_foot')?.offer;
+    expect([...foot?.primary ?? [], ...foot?.rest ?? []].find(o => o.label === 'Out to Holyking')?.id)
+      .toBe('travel:region__w8');
+    // The king met by a company come straight to him: nothing of the way down is his.
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
+    const met = new Runner(journey.session);
+    const act = async (id: string) => await met.ask(JSON.stringify({ act: id })) as Said;
+    GeneratedWorld.put(met.session, 'w8_grave_antechamber');
+    await act('light_item(region__party_1__torch)');
+    const hall = text(await act('go(region__w8_grave_antechamber__w8_grave_heart,region__w8_grave_heart)'));
     expect(hall).not.toContain('is here: a mummy');
     expect(hall).toContain('A dead body bound in brown linen');
-    const taken = told.at(-1)!;
-    expect([taken.moment, taken.scene.lines[0]]).toEqual(['fight',
-      "You take the crown of the first king. The crown comes up off the king's head, and his dry hands close on the air where it was. Then he is off the bier and coming for you."]);
-    // The way out a row of the engine's offer, the last of the four inside (OR-188), done in one act.
-    const back = at('region__w8_barrow_back_stone')?.offer;
-    expect([...back?.primary ?? [], ...back?.rest ?? []].find(o => o.label === 'Out to Holyking')?.id)
-      .toBe('travel:region__w8');
-  });
+    const taken = await act('take_item(region__w8_heart,region__member_party_1)');
+    expect(text(taken)).toStartWith(
+      'You take the crown of the first king. The crown comes up off the king’s head, and his dry hands close on the air '
+      + 'where it was. Then he is off the bier and coming for you.');
+  }, 60000);
   // CL-47: the follow's look had said Owain's whole answer again, and the dog's greeting, after the act that said them;
   // and a companion's bark after a kill had been said word for word in two fights (T49, T74).
   it('says nothing twice: not the act\'s telling again on a look, nor a bark again in a later fight', () => {
@@ -147,10 +151,10 @@ describe('the golden route, after the fourth cold play', () => {
     expect(green.map(t => all(t).join(' ')).join(' ')).not.toContain('the factor');
     expect(labels(at('drove__customs'))).toContain('Ask Bran what happened');
   });
-  // CL-48's 21: the north recess marked heard, and what is heard from it held for a look; it is said on coming.
+  // CL-48's 21: a room marked heard, and what is heard from it held for a look; it is said on coming.
   it('says what is heard along a way marked heard, on coming to it', () => {
-    const chamber = at('region__w8_barrow_chamber')!;
-    expect([...chamber.offer.primary, ...chamber.offer.rest].some(o => o.marks.includes('heard'))).toBe(true);
-    expect(text(at('region__w8_halls_stair_foot'))).toContain('Cold air comes out of the hall of the bones');
+    const foot = at('region__w8_halls_stair_foot')!;
+    const way = [...foot.offer.primary, ...foot.offer.rest].find(o => o.marks.includes('heard'))!;
+    expect(text(foot)).toContain(way.label.replace(/^To /, 'out of '));
   });
 });
