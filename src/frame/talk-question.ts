@@ -185,11 +185,11 @@ export class TalkQuestion {
       : this.paged(spread, tail, room, focus.page), answers = waits && paged.at ? [] : owed;
     const trade = { sales, services, wares, short: counter?.short ?? [] };
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
-      opened: [...focused.opened], answers: focused.answers, shown: paged.shown, trades, ...trade,
+      opened: [...focused.opened], answers, shown: paged.shown, trades, ...trade,
       page: { at: paged.at, of: paged.pages }, buys: counter?.buys ?? [], opens: TradeQuestion.opens(trade, drawn) };
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
       purse: screen.purse.coin, drawn, asks: !!focus.asks }) : undefined;
-    const rows = this.named(traded?.rows ?? this.talking({ ...out, answers }, salient, focused.more), campaign);
+    const rows = this.named(traded?.rows ?? this.talking(out, salient, focused.more), campaign);
     const hidden = traded?.hidden ?? later
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
     return { ...out, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {}, rows,
