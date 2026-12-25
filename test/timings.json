@@ -2799,7 +2799,7 @@
     "test/small/gold-to-a-building.test.ts": 1200,
     "test/small/small-lane.test.ts": 900,
     "test/pursuit-walk.test.ts": 5600,
-    "test/small/gold-rests-grown.test.ts": 2700,
+    "test/small/gold-rests-grown.test.ts": 6200,
     "test/small/fight-fates.test.ts": 3300
   }
 }
