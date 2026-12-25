@@ -47,7 +47,7 @@ describe('cold play 1, heard', () => {
       content.createCreature(ItemCatalog.canon, keeper, { raceId: 'wolf' })]);
     const battle = Battle.encounter(store, [{ creatureId: 'ysolde', team: 'fighters' },
       { creatureId: keeper, team: 'goblins' }], { seed: 'cold-one' });
-    while (battle.state.actor !== 'ysolde') { battle.step(battle.legalCommands()[0]!); }
+    while (battle.state.actor !== 'ysolde') { battle.step(battle.chosen()); }
     const lines = await said(battle), moves = lines.filter(l => /^\d+\. /.test(l));
     expect(lines.some(l => /'s turn$/.test(l))).toBe(true);
     expect(moves[0]).toMatch(/^1\. Melee Attack/);
