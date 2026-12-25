@@ -1,0 +1,160 @@
+> look
+> shot
+> press #1
+> shot
+> press New Game
+> press The party and your aim
+> press #1
+> press Create a character
+> shot
+> press A woman
+> press The Waking Bear
+> press The Hart
+> press More
+> press The Lantern
+> hold The Lantern
+> press Commoner
+> press Aristocrat
+> hold Hero
+> press More
+> press Ranger
+> press Cleric
+> hold Ranger
+> shot
+> press Nest
+> hold Nest
+> press More
+> press Condemned
+> hold Condemned
+> press More
+> press More
+> press More
+> press Set out
+> shot
+> press More
+> press Talk to Wenna
+> press Ask Wenna who she is
+> press Ask Wenna about Morrow
+> press Take your leave
+> press Turn your back
+> press Feel through the straw
+> press Strike a match
+> shot
+> press Say you paid a penny
+> press Take it, if Wenna walks too
+> press Take his word
+> press Talk to Wenna
+> press Ask again
+> press Take your leave
+> press Search here
+> press Yourself
+> press Your character
+> press What Nest carries
+> press ◆
+> press Back
+> press Back to the scene
+> press #2
+> press To the wheel cellar
+> shot
+> press Next page
+> press People
+> press Things
+> press Collect your leather
+> press Next page
+> press People
+> press Collect your shortbow
+> press Gather up
+> press Next page
+> press Tie the bell-weight
+> press Next page
+> press Talk to Kell
+> press Ask what Morrow pays
+> press Take your leave
+> press Ways
+> press Talk to Captain Morrow
+> press Say you have found nothing
+> press To the wheel-pit
+> press Search here
+> press Back to the wheel cellar
+> press Ways
+> press Things
+> press Back
+> press Cut Aled Hale loose
+> press Up to the grinding floor
+> press To the sack loft
+> press Look in Morrow's saddlebag
+> press Talk to Aled Hale
+> press Ask Aled about Morrow
+> press Ask Aled where the silver is
+> press Take your leave
+> press To the sluice bank
+> press Wind the sluice shut
+> press Ways
+> press Time
+> press Back
+> press Back
+> press Down to the wheel-pit
+> press Next page
+> press Back
+> press Attack the race rats
+> shot
+> press Shoot with the shortbow
+> press Midden rat 1
+> press Strike with the light flail
+> press Abilities
+> press Back
+> press #1
+> press Go on
+> press Lift Wenna's grating
+> press To the wheel cellar
+> press Ways
+> press Talk to Captain Morrow
+> press Take your leave
+> press Up to the mill yard
+> shot
+> press Tell Morrow there is no pay
+> press Talk to Captain Morrow
+> press Take your leave
+> press People
+> press Talk to Wenna Hale
+> press Take your leave
+> press Down to the wheel cellar
+> press To the wheel-pit
+> press Lift the loose flag
+> press Collect the toll-silver
+> press Back to the wheel cellar
+> press Next page
+> press Talk to Kell
+> press Take your leave
+> press Draw the iron bar
+> press Up to the mill yard
+> press Ways
+> press Talk to Aled Hale
+> press Take your leave
+> press To the sluice bank
+> press Wind the sluice open
+> press To the mill yard
+> press Walk out by the ford gate
+> shot
+> press Ways
+> press People
+> press Talk to Wenna Hale
+> press Take your leave
+> press Ways
+> press Make much of the two dogs
+> shot
+> look
+> press Talk to the gatherer
+> press Something else
+> press Throw the dogs
+> press Take your leave
+> press To the market-place
+> press Ways
+> press To Myriil's store
+> press Talk to Myriil
+> press Ask what the matter is
+> press Ask Myriil to go on
+> press Something else
+> press Ask for news
+> shot
+> shot
