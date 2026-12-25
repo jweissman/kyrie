@@ -34,9 +34,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the menu while an act is taken', ()
       // A scripted life, which meets the wagoner and his cart on the causeway (MonoBrowser.scripted).
       await MonoBrowser.scripted(page, 'a1', 'kin'); await d.settle(); await d.enter();
       await page.waitForTimeout(800);
-      // An act done where the company stands: the wagoner's cart looked at (it neither talks nor goes anywhere; its
-      // wheel is the cart's own act, drawn once the cart is looked at).
-      const row = page.locator('.glance [data-menu] .choice-row[data-act="origin__cart#look"]').first();
+      // An act done where the company stands: one of the wagoner's cart's own (it neither talks nor goes anywhere), which
+      // stands among the rows with nothing looked at first (OR-11130).
+      const row = page.locator('.glance [data-menu] .choice-row[data-act^="origin__cart"]').first();
       expect(await row.count()).toBe(1);
       const before = await Rows.boxes(page), b = (await row.boundingBox())!;
       await page.mouse.move(b.x + 40, b.y + b.height / 2); await page.mouse.down();

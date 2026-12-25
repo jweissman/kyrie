@@ -94,19 +94,18 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
         return turn;
       };
       const { primary, rest } = (await runner.said()).offer as { primary: { id: string }[]; rest: { id: string }[] };
-      const ash = 't__ash/0:Lift the ash lid';
-      expect(primary.map(r => r.id)).toContain(ash);
-      expect(rest.map(r => r.id)).not.toContain('t__ash#look');
-      expect(primary.map(r => r.id)).toContain('t__elm#look');
+      // A thing's own acts stand among the rows, nothing looked at first (OR-11130): elm's among the four, pine's
+      // after More.
+      const lid = (wood: string) => `t__${wood}/0:Lift the ${wood} lid`;
+      for (const wood of ['elm', 'ash']) { expect(primary.map(r => r.id)).toContain(lid(wood)); }
+      expect(primary.map(r => r.id)).not.toContain(lid('pine'));
       expect(rest.map(r => r.id)).toContain('t__pine#look');
-      for (const wood of ['elm', 'pine']) {
-        const turn = await move(`t__${wood}#look`);
-        expect(turn.scene).toMatchObject({ lines: expect.arrayContaining([`The ${wood} lid is shut.`]) });
-        await driver.click('[data-choice="place:back"]');
+      await driver.click('[data-choice="place:more"]');
+      for (const wood of ['pine', 'elm', 'ash']) {
+        await move(lid(wood));
+        expect(t.world.one('state', `t__${wood}`)).toBe('t__up');
       }
-      await move(ash);
-      expect(t.world.one('state', 't__ash')).toBe('t__up');
-      expect(pressed).toEqual(['t__elm#look', 'place:back', 'place:more', 't__pine#look', 'place:back', ash]);
+      expect(pressed).toEqual(['place:more', lid('pine'), lid('elm'), lid('ash')]);
     } finally { await page.close(); }
   }, 30000);
   it('follows an aim, searches and walks the town, by a player\'s controls', async () => {
