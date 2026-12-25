@@ -353,6 +353,9 @@
   :root .fight.reading > .slot > .sides { min-height: calc(var(--frame-h) * .2); }
 }
 @media (max-width: 899px), (orientation: portrait) { .fight .side.ours { margin: 8px var(--safe-r) 0 var(--safe-l); } }
+/* On a phone the telling's head comes straight after the company: the room is under them, the foes' own foot parting the
+   two sides, so that the last of the cards does not run into the head. */
+@media (max-width: 600px) { .fight:not(.threshold) .side.ours { margin-block: 0 8px; } }
 /* Upright and wider than a phone, the company stands beside the foes, so that the hand's rows have their whole height
    under the telling (at 820 by 1180 the company in a row of its own had left them a scroll, which moved them). */
 @media (min-width: 601px) and (max-width: 899px), (min-width: 601px) and (orientation: portrait) {
