@@ -1,0 +1,98 @@
+---
+id: missing-bell
+title: The missing bell
+order: complication
+stakes: truth, belonging
+rules: core, bonds, belief, dominion, probing, services
+unclocked: the frame has stood empty for years, and stands so until somebody brings the bell
+bound:
+  home: the house, a place
+  room: the room, a place
+  keeper: the keeper
+  teller: somebody
+  trader: the trader
+  bell: the bell, an item
+flags: seen, thanked
+claims:
+  tinker: A tinker took the shrine's bell.; held by teller, firmly
+facts:
+  tinker told: A tinker went by with the shrine's bell in a sack, ringing, the night the last keeper went.; bears out tinker
+  tinker pans: {trader} buys a tinker's pans every spring, and was never offered a bell.
+  apron pocket: The last keeper took the shrine's bell down herself, its clapper tied. It never rang on the way.; refutes the tinker
+---
+// The shrine's bell is found, hung again or sold in the town's own Kyr (data/generation/town/bond.kyrt). Here is what
+// was said of it before (DR-416): somebody heard it go, and is wrong, before a roomful of people; a trader has another
+// account; the bell itself says more than either; and what was done with it is met a night later.
+## Glossary
+the tinker is blamed: believes(teller, tinker)
+the tinker is let off: conviction(teller, tinker) == 0
+you have heard of the tinker: knows(you, tinker_told)
+you know of the pans: knows(you, tinker_pans)
+you know of the pocket: knows(you, apron_pocket)
+{teller} knows of the pocket: heardOf(teller, apron_pocket)
+you have looked it over: tried(bell, looking)
+you have the bell: carries(you, bell)
+the bell hangs: keeps(keeper, bell)
+the bell is sold: keeps(trader, bell)
+{teller} is there: at(teller, room) and at(you, room)
+{keeper} is there: at(keeper, home) and at(you, home)
+{teller} has seen the bell: seen(teller)
+{teller} has slept on it: hasSleptOn(teller)
+{keeper} has slept on it: hasSleptOn(keeper)
+{teller} has a pot for you: hasSleptOn(teller) and heardOf(teller, apron_pocket) and not thanked(you)
+{keeper} has a bed for you: onTheHouse(keeper, you)
+{keeper} has none for you: refusesService(keeper, you)
+---
+SCENE AT THE FIRE with teller
+> [when not you have heard of the tinker and the tinker is blamed] Ask {teller} who took the shrine's bell
+TELLER. A tinker. He went by with a sack, the night my mother left for the stones. I heard it ring.
+(you have heard of the tinker)
+> [once] [when you know of the pans and the tinker is blamed] Tell {teller} that {trader} buys a tinker's pans
+TELLER. I know a bell from a pan.
+(you tell teller of tinker pans)
+> [once] [when you know of the pocket and the tinker is blamed] Tell {teller} how the clapper was tied
+TELLER. She tied it so it would not wake us.
+*Nobody in the room says anything.*
+TELLER. Then it was pans. I have called that man a thief in here every spring.
+(you tell teller of apron pocket) (the tinker is let off) ({teller} sleeps on it) ({teller} likes you)
+> [once] [when the bell is sold and the tinker is blamed] Tell {teller} it was you who sold it
+*{teller} takes your cup away.*
+TELLER. Then I have called the wrong man a thief.
+(the tinker is let off) ({teller} disliked that)
+---
+SCENE AT THE COUNTER with trader
+> [once] [when you have heard of the tinker] Ask {trader} about the tinker
+TRADER. I buy his pans every spring. He never offered me a bell.
+(you know of the pans)
+---
+SCENE THE BELL
+* when you have looked it over: [id looked; teaches apron pocket]
+    *The rag is the pocket of a shrine-keeper's apron, its string wound three times round the clapper.*
+---
+EVENT hung once when the bell hangs
+({keeper} sleeps on it)
+---
+SCENE IN THE ROOM at room when {teller} is there
+* when you have the bell and the tinker is blamed: [id spotted]
+    TELLER (says {teller}, who has seen the bell in your pack). So the tinker threw it away. Take it to {keeper}.
+    ({teller} sleeps on it) ({teller} has seen the bell)
+* when {teller} has slept on it and the tinker is blamed: [id shunned]
+    TELLER (says {teller}). The tinker was by. I shut the door on him.
+* when the bell hangs and not {teller} has a pot for you: [id heard]
+    TELLER (says {teller}). I heard the bell. I was at the door before I knew why.
+    ({teller} is obliged to you)
+* when {teller} has a pot for you: [id owned]
+    TELLER (says {teller}). I found the tinker, and told him what I had called him. He says this is yours.
+    (+1 pot) (thanked)
+* when the bell is sold and the tinker is blamed: [id accused]
+    TELLER (says {teller}). {trader} has my mother's bell on a shelf. The tinker sold it, then.
+* when the bell is sold and {teller} knows of the pocket: [id priced]
+    TELLER (says {teller}). {trader} has my mother's bell on a shelf. With a price on it.
+---
+SCENE IN THE HOUSE at home when {keeper} is there
+* when {keeper} has slept on it: [id welcomed]
+    KEEPER (says {keeper}). The bell woke the whole green this morning. There is a bed made up for you, and nothing to pay.
+    ({keeper} has a bed for you)
+* when {teller} has seen the bell and {teller} has slept on it and you have the bell: [id refused]
+    KEEPER (says {keeper}). {teller} tells me you have the bell. There is no bed for you here until it hangs.
+    ({keeper} has none for you) ({keeper} disliked that)

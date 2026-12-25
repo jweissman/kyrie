@@ -2,6 +2,7 @@ import { Tiny } from './tiny';
 import { TownStanding } from '../../src/world/town-standing';
 import type { Nature } from '../../src/world/town-natures';
 import { ModuleWriter } from 'kyr-lang';
+import type { BundleSource } from '../../src/campaign/bundle-source';
 
 // The reference town's path to companionship (data/generation/town/bond.kyrt, OR-2520) in a fragment: the town's
 // three, its shrine and altar, its store and the stair under the stones, and the path written for them as
@@ -9,7 +10,7 @@ import { ModuleWriter } from 'kyr-lang';
 // it reads: the bonds, the shrine's devotion and the store's services.
 export const even: Nature['grades'] = { empathy: 3, integrity: 3, faith: 3, wit: 3, demeanor: 3 };
 export class StandingTown {
-  static readonly horizon = ['conflict', 'bonds', 'devotion', 'services', 'belongings', 'probing'];
+  static readonly horizon = ['conflict', 'bonds', 'devotion', 'services', 'belongings', 'probing', 'belief'];
   static nature(role: string, nature = 'guardian', grades: Partial<Nature['grades']> = {}): Nature {
     return { nature, role, grades: { ...even, ...grades } };
   }
@@ -42,8 +43,9 @@ export class StandingTown {
       'Company party "You" of 1 at oak_shrine.', `Initially Set quantity(party, gold) to ${coin}.`, 'Goal false.',
     ].join('\n');
   }
-  static async start(keeper: Nature, edit?: (lines: string) => string, coin?: number): Promise<Tiny> {
-    return Tiny.start(this.kyr(keeper, edit, coin), { horizon: this.horizon, seed: 'standingWith',
+  static async start(keeper: Nature, edit?: (lines: string) => string, coin?: number,
+    base?: BundleSource): Promise<Tiny> {
+    return Tiny.start(this.kyr(keeper, edit, coin), { horizon: this.horizon, seed: 'standingWith', ...base ? { base } : {},
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['lamp_oil'] } as never] });
   }
   static standing(t: Tiny, who = 'priest'): number {

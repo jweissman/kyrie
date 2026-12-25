@@ -93,10 +93,10 @@ describe('the old stones, below the dome', () => {
     // Read where the company stands, not waited for: what is down here warns it off, and while it does there is no
     // wait but standing its ground (OR-163: Engaged).
     const told = () => j.screen().prose.join(' ');
-    expect(told()).toMatch(/To lift it would be to take from the dead what the dead were given/);
+    expect(told()).toMatch(/To lift it would be to take from the dead\./);
     const taken = await j.play('cup of the old stones: Take').catch(() => '');
     expect(Placed.carried(j, r('s1_stones_cup'))).toBe(true);
-    expect(`${taken} ${told()}`).toMatch(/no longer the stillness of a place left alone/);
+    expect(`${taken} ${told()}`).toMatch(/the quiet is not the same/);
   }, 240000);
 
   it('gives the wax from the chime somewhere to go: the girl at the landing casts a bell, and the bell, rung, opens the way under the hill', async () => {

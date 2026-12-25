@@ -9,7 +9,7 @@
 // anything of it survives, who will be king, or what the Works is. Each teaches one fact (Entity ..: fact) so that what the
 // company has heard is kept in its Journal as hearsay.
 --- thread coin 1
-  Entity {t}_th_coin: fact "A trader in {town} keeps a coin that is too bright for its age: a thin Imperial piece, the wheel with a wing on one face and a regnal year on the other that is higher than any list of reigns allows. Either it is a forgery, or the Empire went on striking coin after its records stop.".
+  Entity {t}_th_coin: fact "A trader in {town} keeps a coin too bright for its age: a thin Imperial piece, a winged wheel on one face and on the other a regnal year higher than any list of reigns allows. Either it is a forgery, or the Empire went on striking coin after its records stop.".
   Topic {t}_th_coin_ask with {t}_merchant "Ask {{t}_merchant} about the coin on the cord round {their {t}_merchant} neck" when not knows(actor, {t}_th_coin) once {
     Says "'A traveller left it for a night's lodging in the hard winter,' says {{t}_merchant}. 'Imperial: the wheel with a wing, the Posts. One scholar said it was forged, being too bright; the other, that no forger would know its regnal year.'".
     On discuss { Assert knows(actor, {t}_th_coin). Increase heard_threads(party) by 1. }
@@ -27,7 +27,7 @@
     On discuss { Assert knows(actor, {t}_th_letters). Increase heard_threads(party) by 1. }
   }
 --- thread chronicles 1
-  Entity {t}_th_chronicles: fact "The shrine in {town} holds two chronicles of the kingdom of {kingdom} that disagree on how it began: one says the last Imperial prefect of the district crowned its first king with his own hand; the other, older, says no such prefect existed, and that the story was added by monks who wanted a pedigree.".
+  Entity {t}_th_chronicles: fact "The shrine in {town} holds two chronicles of the kingdom of {kingdom} that disagree on how it began. One says the last Imperial prefect crowned its first king. The other, older, says there was no such prefect, and that monks who wanted a pedigree added him.".
   Topic {t}_th_chronicles_ask with {t}_priest "Ask {{t}_priest} why there are two chronicles of the kingdom" when toldMatter({t}_priest, actor) and not knows(actor, {t}_th_chronicles) once {
     Says "'There are two,' says {{t}_priest}. 'The old one says a captain founded {kingdom} on the ruins of a war. The newer says the Empire's last prefect crowned him, and I do not read it aloud.'".
     On discuss { Assert knows(actor, {t}_th_chronicles). Increase heard_threads(party) by 1. }

@@ -79,7 +79,7 @@
   Observe {t}_stones_top_scene at {t}_stones_top when true "The path comes out on the top of the hill among fallen stones. An arch stands on its own against the sky, and beyond it the broken wall of something long and high. Below, {town} is all roofs and smoke.".
   Observe {t}_stones_view at {t}_stones_top when not dark() "From up here the country lies open. Far off to the {sightside} you can make out {sightseen}." teaches {sight}_found.
   Observe {t}_stones_hall_scene at {t}_stones_hall when true "A long hall with no roof. Steps go up at the far end to a dais, and on it stand figures cut from the stone, taller than men, their faces worn smooth. Grass grows between the floor-slabs.".
-  Observe {t}_stones_dome_scene at {t}_stones_dome when true "A dome of stone as wide as a church, open to the sky in its crown, so that a round of light moves slowly over the floor through the day. Round the walls are low slabs, each with a hollow in it the length of a body, and nothing in any of them.".
+  Observe {t}_stones_dome_scene at {t}_stones_dome when true "A dome of stone as wide as a church, open to the sky in its crown, so that a round of light moves over the floor through the day. Round the walls are low slabs, each with an empty hollow the length of a body.".
   Thing {t}_stones_orrery "the old brass orrery" at {t}_stones_dome {
     State still "At the dome's centre a brass orrery waits, its rings set at different heavens. They hold twelve small moons, one bright sun and a star for every night in the year.".
     State turning "The orrery turns without winding. Its small world shadows cross one another, too slow to follow. Look away, and they have moved.".
