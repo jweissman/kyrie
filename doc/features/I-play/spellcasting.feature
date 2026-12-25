@@ -485,6 +485,26 @@ Feature: Spellcasting
     Note: researched 14 December (doc/design/research-2026-12-14-light-sound.md (archived: docs-prune-2026-12-28)): its
       first spells color spray and glitterdust beside dancing lights and flare
       (in), on blinded mended to the SRD and fascinated added (OR-8345, OR-8346); after figments by sense (OR-8585)
+    Note: 25 December (content-1225): not built. Found: a light is a level in the kernel already (data/rules/core.kyr's
+      benighted: any light shows in an unlit place, sunlight alone in a lightless one), and no spell reaches its top;
+      Dancing Lights is Orsino's generated entry and lays no light; no Illuminationist perk is written
+      (data/rules/perks.mercy). The first step is filed with its parts (OR-11462)
+    When: M23, Game
+
+  @OR-11462 @P2 @requirement
+  Scenario: Daylight is carried into a place where Light dies, and the barrow's dead shy from it
+    Wanted: The kernel's light has two levels (a torch or Light in an unlit place; sunlight alone in a lightless one)
+      and the jar of noonlight is the one thing at the higher. Daylight, today Orsino's 1d4 of radiant harm in a fight
+      and nothing outside one, becomes the SRD's: laid on a companion for an hour, a condition that grants sunlight and
+      light, so the company sees in a place where Light dies and what fears the sun goes back to its refuge, as from
+      the jar. Its parts: the condition; Daylight's effect one a field takes (src/rules/outside-fight.ts takes a spell
+      only when every effect of it is safe, so the fight's harm goes, a balance call); the page's light line naming it
+      (src/ui/screen-model.ts's burning names lit alone, and would say "Nothing lit" under it), with its contact sheet;
+      and a place where light dies on a life's road, which no generated place is (the seventhdark adventure's four
+      alone), nor does any darkness spell make one. Acceptance: in a fragment, a lightless vault benights a company
+      under Light and not one under Daylight; a band that fears sunlight goes to its refuge at it; the page names the
+      light carried | content-1225, 25 December, from the lights' first slice (OR-8334)
+    Status: open (25 Dec)
     When: M23, Game
 
   @OR-8335 @P3 @direction
@@ -739,6 +759,10 @@ Feature: Spellcasting
       fools every sense. The engine's part: a spell's effect making a thing in the world, which today's effects
       (apply, remove, gain, learn) cannot | split from OR-8585 (14 Dec)
     Status: open (14 Dec)
+    Note: 25 December (content-1225): not built; the engine's part is not small. An effect can try a verb on a thing
+      that is there (Knock, Shatter: `Try shattering on it.`), and ghost sound's hearers are there (whoever comes to a
+      noise comes to a sonic spell: data/rules/elements.kyr's sound_carries). Still no effect's: making the figment, an
+      entity at a place the caster names that is gone after its duration, and a row that takes a place for its target
     When: M23, Game
 
   Scenario: The families' map names only playable spells, each at its level and in one family
