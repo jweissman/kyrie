@@ -6,7 +6,7 @@ import { AimRoute } from './aim-route';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
 import type { Candidate, Kind } from './promotion';
 import { Marks } from './marks';
-import { ChoicePrice } from './choice-price'; import { CompanyLodging } from './company-lodging';
+import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
 import type { ExitRow, Screen } from './screen-types';
 
@@ -29,9 +29,11 @@ export interface Reading {
   // What each choice's success changes the standing of: the entities its effects name (the rite of rest, the raiser).
   touches?: Map<string, Set<string>>;
   // What the module's author wrote to be done with something here (Change follow "Follow the ruts"): its own act.
-  // bars: the acts that would bar a way; tries: those that write only that they were tried;
+  // deals: the sales worth leading to (Deals); bars: the acts that would bar a way; tries: those that write only that
+  // they were tried;
   // ends: those that would each bring a story here to an end, where it has others, the player's to choose (RowSets).
-  authored: Set<string>; bars?: ReadonlySet<string>; tries?: ReadonlySet<string>; ends?: ReadonlySet<string>;
+  authored: Set<string>; deals?: ReadonlySet<string>;
+  bars?: ReadonlySet<string>; tries?: ReadonlySet<string>; ends?: ReadonlySet<string>;
   // The ids the aim shown names (its people, places and things, and the places of a site it names), those the other
   // aims held name, and the ways from here that lead toward a place they name (by exit id, and for which).
   named: Set<string>; held: Set<string>; toward: Map<string, 'toward' | 'held'>;
@@ -343,7 +345,7 @@ export class Affordances {
   // teaches it nothing (Taklinn, whom the spiders job names, had been led nineteen turns running for rumours).
   // Talk, trade and services: what is done with someone, never an act on them that is new (see newest).
   private static readonly talkish = new RegExp(['talk_to', 'take_leave', 'look_closely', 'ask', 'buy_', 'sell_', 'take_lodging',
-    'take_healing', 'make_offering', 'learn_', 'train_', 'sing_', 'work_', 'pay_', 'haggle'].map(k => `^${k}`).join('|'));
+    'take_healing', 'make_offering', 'learn_', 'train_', 'sing_', 'work_', 'pay_', 'haggle', 'sell$'].map(k => `^${k}`).join('|'));
   private static newest(leaves: Choice[], r: Reading): Choice | undefined {
     return leaves.find(c => !r.done.has(c.command!) && (r.serves?.has(c.command!) || (!r.speakers.has(c.command!)
       && !this.talkish.test(r.schema.get(c.command!) ?? ''))));
@@ -362,7 +364,7 @@ export class Affordances {
     // jobs, and never been told the traveller at the inn would come for a few coin).
     const hand = r.needs.alone && this.offered(leaves, r, ['recruit']);
     const kit = r.kit && leaves.find(c => r.kit!.has(c.command!));
-    const sale = this.offered(leaves, r, ['sell_valuable']), lesson = this.offered(leaves, r, ['train_member', 'learn_spell']);
+    const sale = Deals.best(leaves, r.deals), lesson = this.offered(leaves, r, ['train_member', 'learn_spell']);
     return [...bed ? [{ why: 'night' as const, note: `${CompanyLodging.abed(r.needs)}: ${ChoicePrice.priced(bed)}`, choice: bed }] : [],
       // Before the aim: going on with nothing to see by is going on into the dark.
       ...light ? [{ why: 'dark' as const, note: `a light: ${ChoicePrice.priced(light)}`, choice: light }] : [],
