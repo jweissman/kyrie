@@ -1,4 +1,4 @@
-import { Expressions } from '../rules/expressions';
+import { Metamagic } from '../rules/metamagic'; import { Expressions } from '../rules/expressions';
 import { RuleConstants } from '../ports/rule-constants';
 import { Traits } from '../ports/traits';
 import { Abilities } from '../ports/abilities';
@@ -26,7 +26,7 @@ export interface AbilityText { summary: string; details: string[] }
 // says already left out: its kind and slot (the kind line), how soon again (its facts), its save's difficulty and how
 // long it lasts (its stat line, where that says one of each).
 export interface Told {
-  link(status: string): string | undefined;
+  slot?: number; link?(status: string): string | undefined;
   elsewhere?: { kind?: boolean; again?: boolean; dc?: boolean; lasting?: boolean };
 }
 
@@ -50,20 +50,20 @@ export class MechanicsText {
   // what kind of spell it is, what it takes and when it can be used again.
   static ability(ability: ArenaAbility, actor?: Record<string, number>, told?: Told): AbilityText {
     const text = EffectSummary.of(ability, (effect, target) => this.effect(effect, actor, target, told));
-    const elsewhere = told?.elsewhere ?? {}, level = ability.spell?.level ?? 0;
+    const elsewhere = told?.elsewhere ?? {}, level = told?.slot ?? Metamagic.slot(ability);
     const costs = [elsewhere.kind ? '' : level ? `Takes ${level === 8 ? 'an' : 'a'} ${Spellcasting.ordinal(level)}-level slot.`
       : ability.spell ? DreamText.cantrip(ability) : ability.cost ? `Costs ${MechanicsText.points(ability.cost)}.` : '',
     this.waits(ability) && !elsewhere.again ? `${this.capitalize(this.waits(ability))}.` : '',
     ability.uses && !this.rested(ability) ? `${this.capitalize(this.times(ability.uses))} ${DreamText.span(ability)}.` : '']
       .filter(Boolean);
     const details = [...new Set(ability.effects.flatMap(e => e.kind === 'apply' ? [e.status]
-      : this.triggered(e).map(([id]) => id)))].filter(id => !told?.link(id)).map(id => this.condition(id, actor))
+      : this.triggered(e).map(([id]) => id)))].filter(id => !told?.link?.(id)).map(id => this.condition(id, actor))
       .filter((d): d is string => !!d);
     const kind = ability.spell?.tradition ?? '', an = /^[aeiou]/.test(kind) ? 'An' : 'A';
-    const spell = !ability.spell || elsewhere.kind ? [] : ability.spell.level ? [`${an} ${kind} spell of the ${Spellcasting.ordinal(level)} level.`]
+    const spell = !ability.spell || elsewhere.kind ? [] : ability.spell.level ? [`${an} ${kind} spell of the ${Spellcasting.ordinal(ability.spell.level)} level.`]
       : [];
     // A power whose doing is the world's says what it is for (Empathy: "The feeling under what someone says").
-    const complex = EffectSummary.complex(ability);
+    const complex = !!Metamagic.form(ability.id) || EffectSummary.complex(ability);
     const summary = complex && ability.description ? ability.description : text ? `${this.capitalize(text)}.` : ability.description ?? ability.name;
     return { summary, details: [...details, ...spell, ...costs] };
   }
@@ -94,7 +94,7 @@ export class MechanicsText {
   }
   // What using an ability spends, in a few words: "1st-level slot", "cantrip", "2 power points", or nothing.
   static price(ability: ArenaAbility): string {
-    const level = ability.spell?.level ?? 0;
+    const level = Metamagic.slot(ability);
     return level ? MechanicsText.slot(level) : ability.spell ? 'cantrip'
       : ability.cost ? MechanicsText.points(ability.cost) : '';
   }
@@ -151,7 +151,7 @@ export class MechanicsText {
       e.save && !(e.kind === 'kill' && e.survive) ? this.save(e.save, told?.elsewhere?.dc ? null : actor) : '',
       e.onResist ? `${e.onResist === 'half' ? 'halved' : 'none'} if resisted` : '',
       // Where the condition has an entry of its own, its save is told there (MechanicsText.setOff), not here again.
-      ...this.triggered(e).map(([id]) => told?.link(id) ? `may leave them ${told.link(id)!}`
+      ...this.triggered(e).map(([id]) => told?.link?.(id) ? `may leave them ${told.link(id)!}`
         : `may leave whoever it hurts ${this.conditionName(id)}: ${this.setOff(id)}`)]
       .filter(Boolean);
     return qualifiers.length ? `${text} (${qualifiers.join('; ')})` : text;
@@ -188,7 +188,7 @@ export class MechanicsText {
     return `${this.an(this.quality(saveKind))} save against 15 avoids it${turnedBy ? `; ${turnedBy} armour turns it` : ''}`;
   }
   // A condition by name, or by its link where a book holds its entry.
-  private static named(id: string, told?: Told): string { return told?.link(id) ?? this.conditionName(id); }
+  private static named(id: string, told?: Told): string { return told?.link?.(id) ?? this.conditionName(id); }
   static an(word: string): string { return `${/^[aeiouAEIOU]/.test(word) ? 'an' : 'a'} ${word}`; }
   static quality(kind: string): string {
     const q = (RuleConstants.saveKinds as Record<string, string>)[kind] ?? kind;

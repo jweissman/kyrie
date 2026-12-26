@@ -1,3 +1,4 @@
+import { Metamagic } from './rules/metamagic';
 import { ApparentTime } from './apparent-time';
 import type { ArenaAbility } from 'kyr-lang';
 import type { ItemCatalog } from './item-catalog';
@@ -27,11 +28,12 @@ export class FightOptions {
   // compelled ability; a taunted one must target its taunter.
   usable(actor: Fighter, at: Standing): ArenaAbility[] {
     // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
+    const forms = Metamagic.choices(actor);
     if (ApparentTime.held(actor)) {
-      return this.kit.listed([...new Set([...actor.abilities, 'wait'])]).filter(a =>
+      return this.kit.listed([...new Set([...actor.abilities, ...forms, 'wait'])]).filter(a =>
         FightOptions.ready(actor, a, at.fighters) && ApparentTime.allows(a, actor, actor));
     }
-    const known = [...actor.abilities, FightOptions.armed(actor),
+    const known = [...actor.abilities, ...forms, FightOptions.armed(actor),
       ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(at.catalog, at.fighters, at.departed, at.bout)
         ? [Parley.id] : []] : []];
     const usable = this.kit.listed(known).filter(a => FightOptions.ready(actor, a, at.fighters));
@@ -46,8 +48,8 @@ export class FightOptions {
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
       && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))
       && (!Summoning.calls(a) || Summoning.mayCall(actor, fighters))
-      && !(actor.cooldowns[a.id] ?? 0)
-      && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
+      && !(actor.cooldowns[Metamagic.original(a.id)] ?? 0)
+      && (a.spell ? Metamagic.slot(a) : a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
       && !(a.spell && Effects.modifiers(actor).noSpellcasting)
       && (FightOptions.placed(actor, a)
         || fighters.some(f => f.hp > 0 && f.team !== actor.team && FightOptions.open(f, a)))

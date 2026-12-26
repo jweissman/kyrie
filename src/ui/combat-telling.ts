@@ -249,7 +249,7 @@ export class CombatTelling {
     const attack = blows[0]?.attack, record = blows[0]?.record;
     const carried = action.source?.kind === 'item' && ItemCatalog.carried(c.ability) ? action.source.name : undefined;
     const ability = carried ? ItemNames.called(carried)
-      : Content.abilities.find(a => a.id === c.ability)?.name ?? c.ability;
+      : Content.ability(c.ability)?.name ?? c.ability;
     if (c.ability === 'wait') { return [`${actor} waits.`]; }
     if (c.ability === 'demand') { return [`${actor} calls on them to throw down their arms.`]; }
     // A foe's call for another of its own (Summoning.calls), told as it is named: "The goblin chief calls for help."

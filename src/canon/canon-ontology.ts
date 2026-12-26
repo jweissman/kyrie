@@ -1,4 +1,5 @@
 import type { ArenaAbility } from 'kyr-lang';
+import durations from '../../data/catalog/spell-durations.json';
 import { Canon } from './canon';
 import { CanonRuntime } from './canon-runtime';
 import { Identities, type IdentityFamily } from '../rules/identities';
@@ -22,6 +23,10 @@ export class CanonOntology {
   static wielded(this: void, raceId: string | undefined, kind: string): string {
     return CanonRuntime.wielded(raceId, kind);
   }
+  // A timed condition may be the aftermath of a spell that has no duration of its own.
+  private static readonly fixed = new Set([...durations.instantaneous, ...durations.concentration,
+    ...durations.permanent]);
+  static extendable(this: void, id: string): boolean { return !CanonOntology.fixed.has(id); }
   static playable(this: void, id: string): boolean { return CanonRuntime.playable(id); }
   static statuses(this: void): Readonly<Record<string, Condition>> { return CanonRuntime.statusTable(); }
   static abilities(this: void): readonly ArenaAbility[] { return CanonRuntime.arena(); }

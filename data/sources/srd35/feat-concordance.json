@@ -1,6 +1,15 @@
 {
  "about": "Explicit semantic counterparts between SRD feats and local content. Presence is not an execution grade; the manifest judges that separately.",
  "feats": {
+  "empower-spell": [
+   {"source":"mercy","id":"empower_spell","fidelity":"adapted","note":"Combat. Rolled damage and healing only. One feat at a time, chosen at cast time."}
+  ],
+  "extend-spell": [
+   {"source":"mercy","id":"extend_spell","fidelity":"adapted","note":"Combat. Timed conditions and summons, excluding sustained spells and zones. One feat at a time."}
+  ],
+  "maximize-spell": [
+   {"source":"mercy","id":"maximize_spell","fidelity":"adapted","note":"Combat. Rolled damage and healing only. One feat at a time, chosen at cast time."}
+  ],
   "acrobatic": [
    {"source":"mercy","id":"acrobatic","fidelity":"adapted","note":"Tumbling alone: there is no skill of jumping."}
   ],

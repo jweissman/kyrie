@@ -245,7 +245,7 @@ export class CombatPresenter {
     switch (event.type) {
       case 'action': {
         const name = this.called(state, event.command.actor);
-        const ability = Content.abilities.find(a => a.id === event.command.ability)?.name ?? event.command.ability;
+        const ability = Content.ability(event.command.ability)?.name ?? event.command.ability;
         if (event.source?.kind === 'trap') { return `${event.source.name ?? ability} triggers.`; }
         // A blow is told by its hit or miss, not as "uses Melee Attack" before it (register M19-121).
         if (['melee', 'ranged'].includes(event.command.ability) && !event.source) { return ''; }

@@ -7,6 +7,36 @@ pick at that level. The other studies lead the list of lessons on advancement. W
 cantrip of its own, the first study supplies it. The test in test/spell-studies.test.ts checks each
 lesson against the spells a seventeenth-level caster knows or can learn.
 
+## Metamagic
+
+At advancement a mage, cleric or bard can be offered a feat if a spell they know and a slot
+they have after rest fit it. In a fight the ordinary spell stays on offer. Each affordable
+alternative has its own name and cost. Only one feat applies to a cast.
+
+| Feat | Extra levels | Example |
+| --- | --- | --- |
+| Extend Spell | 1 | A ninth-level caster can spend a fifth-level slot for 18 rounds of Fire Shield. |
+| Empower Spell | 2 | A cure that rolled 9 including its bonus heals 13 points. |
+| Maximize Spell | 3 | A tenth-level or stronger Fireball deals 60 fire damage before saves and resistance. |
+
+The first slot at or above the new price pays for the spell. This includes a modified cantrip.
+An ordinary cantrip is still free. The spell keeps its level for saving throws and Spell Turning.
+Both forms share a cooldown. A missed ray still costs the slot.
+
+Metamagic derives casts from the fight's own abilities. A command keeps the feat and original
+spell IDs for replay. The choice never becomes a second spell to learn, prepare or find in loot.
+The preview and the fight use the same transformed effects. This leaves a place to vary a spell
+from a rod or a creature trait later. Those sources need their own test for eligibility and
+payment before they can use it.
+
+Extend covers timed conditions and summons. A clock on the aftermath of an instantaneous spell
+does not qualify. The exceptions in data/catalog/spell-durations.json distinguish those clocks
+and spells with permanent or concentration durations. The test checks the SRD concordance.
+Empower and Maximize affect rolled direct damage, drain and healing, including each missile and
+a target-specific alternative. They leave attacks, saves, fixed amounts, conditions' own later
+damage, numbers of creatures and other dice alone. No feat applies to a device, an innate power,
+a sustained spell or a lingering zone. Quicken needs the action costs in OR-8185.
+
 ## Evocation
 
 A caster can take three evocations at each level. The first spell heads the lessons.

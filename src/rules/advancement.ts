@@ -1,3 +1,4 @@
+import { Metamagic } from './metamagic';
 import { SpellSelection } from './spell-selection';
 import { RuleConstants, type AdvancementTable } from '../ports/rule-constants';
 import type { ItemCatalog } from '../item-catalog';
@@ -178,7 +179,8 @@ export class Advancement {
     const held = new Set(creature.traits ?? []);
     const open = Object.entries(Traits.table()).filter(([id, t]) => t.category === 'perk' && !held.has(id)
       && Array.isArray(t.perk?.offered) && t.perk.offered.every(c => this.holds(creature, c, company))
-      && TraitPerks.adds(creature, t)).sort(([a], [b]) => this.drawKey(creature, a) - this.drawKey(creature, b));
+      && TraitPerks.adds(creature, t) && Metamagic.offers(id, creature))
+      .sort(([a], [b]) => this.drawKey(creature, a) - this.drawKey(creature, b));
     const traits = open.filter(([, t]) => TraitPerks.of(t))
       .map(([id, t]) => ({ id, strength: TraitPerks.strength(creature, t, company) }))
       .sort((a, b) => b.strength - a.strength).slice(0, 1);

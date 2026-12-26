@@ -1,4 +1,4 @@
-import { SpellAreas } from './spell-areas';
+import { Metamagic } from './rules/metamagic'; import { SpellAreas } from './spell-areas';
 import { ApparentTime } from './apparent-time'; import { Summoning } from './summoning';
 import { FightEnd } from './fight-end'; import { Flight } from './rules/flight';
 import { FightOptions, type Standing } from './fight-options'; import { Conditions } from './ports/conditions';
@@ -57,8 +57,8 @@ export class Battle {
     // The catalog's abilities are never changed, so a fight over them reads them as they are; others are copied. What
     // the company carries to use up is fought with as abilities of this fight's own (see ItemCatalog.stock).
     // And words, which every fight has, as it has waiting (see Parley).
-    const base = Parley.worded(scenario.abilities === Content.abilities ? Content.abilities
-      : structuredClone(scenario.abilities));
+    const base = Metamagic.repertoire(Parley.worded(scenario.abilities === Content.abilities ? Content.abilities
+      : structuredClone(scenario.abilities)), this.fighters);
     const carried = [...new Map(this.fighters.flatMap(f => Object.keys(f.stock ?? {})
       .map(id => [id, f] as const)))].filter(([id]) => !base.some(a => a.id === id))
       .map(([id, f]) => structuredClone(ItemCatalog.fought(f, id)!));

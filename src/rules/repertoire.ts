@@ -8,6 +8,7 @@ import type { Condition } from './catalog-schema';
 export interface RepertoireDomain {
   abilities(): readonly ArenaAbility[];
   playable(id: string): boolean;
+  extendable?(id: string): boolean;
   statuses(): Readonly<Record<string, Condition>>;
 }
 export const Repertoire = new Port<RepertoireDomain>('the setting\'s repertoire', 'boot Kyrie at the '

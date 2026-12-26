@@ -1,0 +1,1 @@
+Please investigate adding simple metamagic feats that provide variation/intensification to spell behavior or attributes dynamically as they are cast -- I suspect the machinery needed for this could unlock a lot of other things

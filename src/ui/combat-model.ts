@@ -1,3 +1,4 @@
+import { Metamagic } from '../rules/metamagic';
 import { SpellTargets } from '../rules/spell-targets';
 import { RuleConstants } from '../ports/rule-constants';
 import { Spellcasting } from '../rules/spellcasting';
@@ -69,13 +70,12 @@ export class CombatModel {
       foes,
       allies: (side.get(true) ?? []).map(([, row]) => row),
       abilities: choices.map(c => ({ id: c.ability.id, name: this.named(c.ability, actor),
-        text: MechanicsText.full(c.ability, actor && Effects.context(actor)),
-        cost: c.ability.cost ?? 0, price: MechanicsText.price(c.ability),
+        ...this.words(c.ability, actor), cost: c.ability.cost ?? 0,
         cooldown: c.ability.cooldown ?? 0, scope: c.scope,
         ...this.gist(c.ability, actor),
         ...FightAnswers.said(answers.get(c.ability.id)!),
         rank: Math.max(...c.commands.map(command => Tactics.score(state, command))),
-        ...(c.ability.spell ? { spell: { level: c.ability.spell.level,
+        ...(c.ability.spell ? { spell: { level: Metamagic.slot(c.ability),
           ready: actor ? Spellcasting.casts(actor, c.ability) : 0 } } : {}),
         targets: c.requiresTarget ? c.commands.map(cmd => ({
           ...this.target(c.ability, known!, cmd.target!, { state, told }),
@@ -103,6 +103,13 @@ export class CombatModel {
     };
     const threshold = FightThreshold.of(screen);
     return threshold ? { ...screen, threshold } : screen;
+  }
+  // A feat sets a minimum slot. Say the actual price when only a higher one remains.
+  private static words(a: ArenaAbility, actor?: Fighter) {
+    const index = actor && Metamagic.form(a.id) ? Spellcasting.slotFor(actor, a) : undefined;
+    const told = index === undefined ? undefined : { slot: index + 1 };
+    return { text: MechanicsText.full(a, actor && Effects.context(actor), told),
+      price: told ? MechanicsText.slot(told.slot) : MechanicsText.price(a) };
   }
   private static areas(state: BattleState) {
     const rows = new Map<string, number[]>();
@@ -277,7 +284,7 @@ export class CombatModel {
     // Over, no foe means anything more: the losing company's three banshees had each said "wait" under their names on
     // the frame that ended the fight (the contact sheet of 2 December, fight-1202).
     if (!shown || f.hp === 0 || state.outcome) { return undefined; }
-    const ability = Content.abilities.find(a => a.id === shown.ability);
+    const ability = Content.ability(shown.ability);
     const name = ability ? this.named(ability, f) : shown.ability;
     const target = shown.target && shown.target !== f.id ? ` → ${shown.target === state.you ? 'you' : told.get(shown.target) ?? shown.target}` : '';
     const whom = state.combatants.find(x => x.id === shown.target);
@@ -376,7 +383,7 @@ export class CombatModel {
     if (command.ability === 'melee') { return `${name} strikes at ${target}${weapon ? ` with the ${weapon}` : ''}`; }
     if (command.ability === 'ranged') { return `${name} shoots at ${target}${weapon ? ` with the ${weapon}` : ''}`; }
     const carried = ItemCatalog.fought(actor ?? {}, command.ability)?.name;
-    const ability = carried ? ItemNames.called(carried) : Content.abilities.find(a => a.id === command.ability)?.name
+    const ability = carried ? ItemNames.called(carried) : Content.ability(command.ability)?.name
       ?? command.ability;
     return `${name} uses ${ability}${target ? ` on ${target}` : ''}`;
   }

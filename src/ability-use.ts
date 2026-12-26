@@ -1,6 +1,5 @@
-import { StrikeMagic } from './rules/strike-magic';
-import { WeaponMagic } from './rules/weapon-magic';
-import { SpellTargets } from './rules/spell-targets';
+import { Metamagic } from './rules/metamagic'; import { StrikeMagic } from './rules/strike-magic';
+import { WeaponMagic } from './rules/weapon-magic'; import { SpellTargets } from './rules/spell-targets';
 import { ApparentTime } from './apparent-time';
 import { SpellTurning } from './spell-wards';
 import { Reactions } from './reactions';
@@ -63,6 +62,7 @@ export class AbilityUse {
     if (!actor && (!context.source || !context.recipients)) { throw new Error('A non-creature source needs bound recipients'); }
     if (!actor && (ability.cost || ability.effects.some(e => ['defend', 'flee', 'drain', 'summon', 'travel', 'attack']
       .includes(e.kind) || e.target === 'self'))) { throw new Error('This ability requires a creature actor'); }
+    Metamagic.verify(ability.id, actor, context.free);
     if (!context.free && (actor ? !Spellcasting.affordable(actor, ability) : (ability.cost ?? 0) > 0)) {
       throw new Error(Spellcasting.needsSlot(ability) ? `No ready slot for ${ability.id}` : 'Insufficient mana');
     }
@@ -105,7 +105,7 @@ export class AbilityUse {
     if (ability.cooldown || !AbilityUse.weapon.includes(ability.id)) {
       // A creature's innate spell, with no slot to spend, rests twice its level in turns before it is cast again.
       const rests = ability.spell && actor.innate?.includes(ability.id) ? ability.spell.level * 2 : 0;
-      actor.cooldowns[ability.id] = Math.max(ability.cooldown ?? 0, rests) + 1;
+      actor.cooldowns[Metamagic.original(ability.id)] = Math.max(ability.cooldown ?? 0, rests) + 1;
     }
   }
   private static woundTargets(effects: Effect[], context: EffectContext): EffectContext {
@@ -161,7 +161,7 @@ export class AbilityUse {
       for (const target of AbilityUse.landings(effect, targets, expressions, context)) {
         touched.add(target.id);
         const took = AbilityUse.effectOn(effect, target, { expressions, context, resisted: resisted.has(target.id),
-          ability: ability.id });
+          ability: Metamagic.original(ability.id) });
         if (took) { success = true; applied++; }
         if (took !== 'full') { failed++; }
       }

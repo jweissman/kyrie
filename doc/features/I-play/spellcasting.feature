@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A caster can choose Maximized Fireball and see its price and damage
+    Spec: test/metamagic.test.ts
+    In: metamagic at the moment of casting
+    Test: previews the higher slot and capped damage, keeps the original save and pays once
+
+  Scenario: Empower Spell increases the rolled cure
+    Spec: test/metamagic.test.ts
+    In: metamagic at the moment of casting
+    Test: empowers a single normal healing roll including its capped bonus and shares the original cooldown
+
+  Scenario: Extend Spell doubles the time a ward protects its caster
+    Spec: test/metamagic.test.ts
+    In: metamagic at the moment of casting
+    Test: doubles a timed ward, without changing its strength or extending an instantaneous or concentration spell
+
   Scenario: Each level offers an evoker three distinct spells from the school
     Spec: test/evocation.test.ts
     In: evocation from cantrips to ninth level
@@ -609,9 +624,9 @@ Feature: Spellcasting
     When: M22-beta, Game
 
   @OR-8184 @P3 @direction
-  Scenario: Metamagic
-    Wanted: Empower, maximize and extend as changes to an effect's amounts and durations at cast time, a spell cast through a higher slot by choice; quicken once there are action costs (OR-8185); feats to take them and a way to choose them in the fight's menu | the owner, 10 December (asks/2026-12-10-casters.md (archived: docs-decisions-2026-12-28))
-    Status: open (10 Dec)
+  Scenario: Quicken Spell and further uses of metamagic
+    Wanted: Quicken once the turn has action costs (OR-8185). Cover the other variable numeric effects, allow compatible feats together and carry the choice into field casting. | the owner, 10 December (asks/2026-12-10-casters.md (archived: docs-decisions-2026-12-28))
+    Status: open (25 Dec). The three fight choices above are proved in test/metamagic.test.ts.
     When: M22-beta, Game
 
   @OR-8185 @P2 @requirement
