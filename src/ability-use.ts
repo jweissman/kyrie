@@ -26,6 +26,8 @@ type Blow = Pick<Extract<Effect, { kind: 'attack' }>, 'with' | 'toHit' | 'unguar
 
 export class AbilityUse {
   static readonly weapon = ['melee', 'ranged'];
+  // What an act may do with nobody it falls on.
+  private static readonly aimless: ReadonlySet<Effect['kind']> = new Set(['defend', 'flee', 'travel']);
   // Category saves follow Orsino's handleSave: d20 (with allRolls) + the category's attribute modifier + level +
   // saveVersus<Category> + saveVersusAll ≥ DC; immunity succeeds; a fourth success in one category fails. Attribute
   // saves (a Kyr hazard's "dexterity save") add the attribute modifier and saveVersusAll.
@@ -107,11 +109,12 @@ export class AbilityUse {
     const targetId = (actor && AbilityUse.guard(ability, actor, chosenId, context.fighters)?.id) ?? chosenId;
     context.expressions = expressions;
     context.hook ??= AbilityUse.hooks.bind(AbilityUse);
-    const effects = ability.effects.filter(effect => AbilityUse.conditionMet(effect, actor, context, expressions));
+    const effects = !ability.effects.some(e => e.when) ? ability.effects
+      : ability.effects.filter(effect => AbilityUse.conditionMet(effect, actor, context, expressions));
     // An ability with no effects (Orsino's wait), or whose conditions all fail, resolves without touching anyone.
     const first = effects[0] && AbilityUse.targets(effects[0], targetId, expressions, context);
     if (first && effects.every((e, i) => !(i ? AbilityUse.targets(e, targetId, expressions, context) : first).length
-      && !['defend', 'flee', 'travel'].includes(e.kind))) { throw new Error('No eligible ability target'); }
+      && !AbilityUse.aimless.has(e.kind))) { throw new Error('No eligible ability target'); }
     if (actor && !context.free) { AbilityUse.pay(actor, ability); }
     context.spell = !!ability.spell;
     context.spellCastId = ability.spell
@@ -130,7 +133,7 @@ export class AbilityUse {
     for (const [i, effect] of effects.entries()) {
       // The first falls on whom it was found to (a chain is thrown for again as it leaps).
       const targets = first && !i && !effect.chain ? first : AbilityUse.targets(effect, targetId, expressions, context);
-      let success = ['defend', 'flee', 'travel'].includes(effect.kind) && !targets.length;
+      let success = !targets.length && AbilityUse.aimless.has(effect.kind);
       if (success) { Effects.apply(effect, actor!, 0, context); }
       const struck = Volley.of(effect) && actor ? AbilityUse.volley(effect, targets, expressions, context) : targets;
       for (const target of struck) {

@@ -121,11 +121,14 @@ export class Battle {
   get acting(): string { return this.outcome ? '' : this.order[this.cursor]!; }
   // The same as it stands for one whose turn it is, or were it theirs.
   private seen(actor: string): BattleState {
-    const { terms, you, outcome, departed, barked } = this, intents = this.intents.record;
-    return { combatants: this.fighters, turn: this.turn, ...terms.yields ? { bout: true as const } : {},
-      ...you ? { you } : {}, actor, outcome, ...intents ? { intents } : {},
-      order: this.order.slice(this.cursor), ...barked.length ? { barked } : {},
-      ...departed.length ? { departed: departed.map(f => ({ id: f.id, name: f.name })) } : {} };
+    const { departed, barked } = this, intents = this.intents.record;
+    const state = { combatants: this.fighters, turn: this.turn } as BattleState;
+    if (this.terms.yields) { state.bout = true; } if (this.you) { state.you = this.you; }
+    state.actor = actor; state.outcome = this.outcome; if (intents) { state.intents = intents; }
+    state.order = this.order.slice(this.cursor);
+    if (barked.length) { state.barked = barked; }
+    if (departed.length) { state.departed = departed.map(f => ({ id: f.id, name: f.name })); }
+    return state;
   }
   // The lines said in the fights before, as the campaign's record has them (see Barks.before).
   heard(lines: readonly string[]) { this.barked = [...lines]; }
