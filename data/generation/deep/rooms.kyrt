@@ -367,7 +367,7 @@
   Item mint_light "the carter’s wand of First Light" is wand_of_first_light nowhere.
   Observe mint_gift at {t}_green when at(mint_light, {t}_green) "A silver wand lies by the well.".
   Observe mint_warning at mint_stone as fixture when not mint_alarm() "The Mint of the Dead. Turn back, if you are fewer than four or below the tenth level. Go in, and Orra’s troops are in {town} within six hours.".
-  Observe mint_cart at mint_stone when not mint_freed() "A cart lies on its side. Senn, the carter’s daughter, holds down a struggling corpse. ‘It’s my father,’ she says. ‘They have his face on a penny in there. Put it in the stone king’s mouth!’" teaches mint_debt.
+  Observe mint_cart at mint_stone when not mint_freed() "A cart lies on its side. Senn holds down a struggling corpse. ‘It’s my father, the carter,’ she says. ‘They have his face on a penny in there. Put it in the stone king’s mouth!’" teaches mint_debt.
   Observe mint_law at mint_stone as sign when not mint_alarm() "Once an hour a dog of bones comes up the road, and looks at its own face on a penny.".
   Relation mint_freed(). Relation mint_burial().
   Action mint_erase "Roll the carter’s penny into the king’s mouth" at mint_6 {
