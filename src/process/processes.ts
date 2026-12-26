@@ -1,6 +1,7 @@
 import { type Objective, type Operator, type Predicate, type World, ModuleWriter } from 'kyr-lang';
 import { BeyondEdge } from './beyond-edge';
 import { ContestedOpening } from './contested-opening';
+import { Errands } from './errands';
 import { InstalledBy } from '../installed-by';
 import { Process } from './process';
 import { ProcessMemo } from './process-memo';
@@ -54,6 +55,12 @@ export class Processes {
       }
       return by;
     });
+  }
+  // Whether something that someone gave the company is still to do: an aim held that their own words opened (Errands).
+  // Leif, his job told and paid, had called "Come back and tell me how it goes!" after it (OR-8011).
+  static given(campaign: ProcessSource, giver: string): boolean {
+    const own = Errands.of(campaign.module).get(giver);
+    return !!own && this.held(campaign).some(p => own.has(p.id));
   }
   // The aims told of and not held for lying wholly past the edge of the hex (BeyondEdge): none once the map is had.
   static past(campaign: ProcessSource): readonly Objective[] {
