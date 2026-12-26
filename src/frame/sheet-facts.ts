@@ -16,19 +16,20 @@ export class SheetFacts {
   static stands(m: Pick<MemberRow, 'line' | 'conditions' | 'boons' | 'fallen'>): string {
     return [m.line, ...m.conditions, ...m.boons ?? [], ...m.fallen ? [m.fallen] : []].join(', ');
   }
-  // What is to be read of them besides the acts and the qualities that are rows of the same page.
+  // What is to be read of them besides the acts and the qualities that are rows of the same page: what a choice rests
+  // on first, who they are last, the box of a page having room for the half of it.
   static read(m: Pick<MemberRow, 'name' | 'sheet' | 'background'>): SheetFact[] {
     const s = m.sheet;
     if (!s) { return []; }
     const skills = s.skills.filter(k => !k.means), held = s.skills.filter(k => k.means), b = s.battle;
-    return [...this.said('told', '', s.persona?.told), ...this.said('background', '', this.background(m)),
-      ...this.said('armour', 'Armour class', b && `${b.armour}, ${b.worn ?? 'none worn'}.`),
+    return [...this.said('armour', 'Armour class', b && `${b.armour}, ${b.worn ?? 'none worn'}.`),
       ...this.said('skills', 'Knows', skills.length > 0 && `${skills.map(k => this.skill(k)).join(', ')}.`),
       ...this.said('means', 'Holds', held.length > 0 && `${held.map(k => k.name.toLowerCase()).join(', ')}.`),
       ...this.said('saves', 'Saves:', s.saves.length > 0 && `${s.saves.map(x => this.save(x)).join('; ')}.`),
       ...this.fighting(s).map(x => ({ kind: 'fighting' as const, head: `${x.label}:`, text: `${x.value}.` })),
       ...this.spells(s), ...(s.perks ?? []).map(p => ({ kind: 'perk' as const, head: `${p.name}.`, text: p.lets })),
-      ...[this.specialty(m.name, s), this.born(s), this.heart(s)].filter(f => !!f)];
+      ...[this.specialty(m.name, s), this.born(s), this.heart(s)].filter(f => !!f),
+      ...this.said('background', '', this.background(m)), ...this.said('told', '', s.persona?.told)];
   }
   private static said(kind: FactKind, head: string, text?: string | false): SheetFact[] {
     return text ? [{ kind, head, text }] : [];

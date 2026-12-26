@@ -127,7 +127,7 @@ describe('the sheet\'s menu', () => {
   });
   // C, then I, had put the character away and shown the place: I is what they carry, whichever page is open.
   it('turns to what they carry by I from any page of theirs, and puts it away by I again', () => {
-    const state: Record<string, unknown> = { phase: 'play', view: 'company', frame: { screen: {} }, keyed: false };
+    const state: Record<string, unknown> = { phase: 'play', view: 'company', options: {}, frame: { screen: {} }, keyed: false };
     const app = { state, setState: (s: object) => { Object.assign(state, s); }, show: () => { state.view = 'here'; } };
     const g = globalThis as { document?: unknown }, before = g.document;
     g.document = { querySelector: () => null, querySelectorAll: () => [], activeElement: null,

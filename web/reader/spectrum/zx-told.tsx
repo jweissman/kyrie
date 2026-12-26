@@ -21,6 +21,14 @@ export class ZxTold {
     Scrolled.useEnd(at, key, (ZxTold.kinds.has(parts.kind) || !!parts.newest || !!parts.asked) && !busy);
     Scrolled.useCue(at, key);
   }
+  // The words moved up or down by what is shown of them, less a line, so that where the reading was is still in view:
+  // the box's, and in a fight its log's.
+  static turn(by: 1 | -1): boolean {
+    const el = document.querySelector<HTMLElement>('.zx-log, .zx-text');
+    if (!el || el.scrollHeight <= el.clientHeight) { return false; }
+    el.scrollTop += by * Math.max(el.clientHeight / 2, el.clientHeight - 3 * Scrolled.sign);
+    return true;
+  }
   // The lines in order, those of the answer held together: all of them where none is marked, a place come to and only
   // told of being the whole of what the press came to, read from its own first line.
   // Where a grave act chosen once asks before it is done, that is the answer, last of all (OR-11206).

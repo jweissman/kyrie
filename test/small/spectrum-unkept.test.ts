@@ -3,11 +3,13 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { Notices } from '../../web/reader/notices';
+import { ReaderKeys } from '../../web/reader/reader-keys';
 import { Spectrum } from '../../web/reader/spectrum/spectrum';
 import { ZxConsole } from '../../web/reader/spectrum/zx-console';
 import { ZxGrids } from '../../web/reader/spectrum/zx-grid';
 import { ZxPages } from '../../web/reader/spectrum/zx-pages';
 import { ZxScreen, type ZxParts } from '../../web/reader/spectrum/zx-screen';
+import { ZxTold } from '../../web/reader/spectrum/zx-told';
 
 // A game that can no longer be kept says so in the Spectrum too, with the save to take instead (OR-11910): the painted
 // page had its notice, and the site's own dress nothing, so that a player went on with a life that was being lost. In
@@ -55,6 +57,24 @@ describe('a game that can no longer be kept, in the Spectrum', () => {
       expect(said).toContain(k);
     }
     expect(said.filter(t => t.startsWith('M:'))).toEqual(['M: sound']);
+    expect(said).toContain('W: the map');
     expect([page.back, page.rows.map(r => r.label)]).toEqual([app.back, ['Back']]);
+  });
+  // M had turned the sound off and raised the map at once; G, L and Z took up lenses the Spectrum does not draw.
+  it('gives each letter the one thing its page of keys says, and the rest nothing (OR-11918)', () => {
+    const shown: string[] = [], app = { state: { phase: 'play', options: {} }, show: (view: string) => shown.push(view),
+      explore: (part: string) => shown.push(part) } as unknown as ReaderApp;
+    const keys = new ReaderKeys(app);
+    expect(['w', 'c', 'j', 'h'].map(k => keys['letter'](k))).toEqual([true, true, true, true]);
+    expect(['m', 'g', 'l', 'z', 'f', 'e'].map(k => keys['letter'](k))).toEqual(Array(6).fill(false));
+    expect(shown).toEqual(['map', 'company', 'journal', 'story']);
+  });
+  it('reads by the keys what is told past the words shown (OR-11919)', () => {
+    const was = globalThis.document, el = { scrollHeight: 900, clientHeight: 300, scrollTop: 600 };
+    globalThis.document = { querySelector: () => el } as unknown as Document;
+    try {
+      expect([ZxTold.turn(-1), el.scrollTop]).toEqual([true, 342]);
+      expect([ZxTold.turn(1), el.scrollTop]).toEqual([true, 600]);
+    } finally { globalThis.document = was; }
   });
 });

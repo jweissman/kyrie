@@ -1,5 +1,6 @@
 import type { ZxParts } from './zx-screen';
 import { ZxRows, type ZxRow } from './zx-rows';
+import { ZxTold } from './zx-told';
 import { CommitHold } from '../commit-hold';
 import { PressTwice } from '../press-twice';
 
@@ -48,6 +49,8 @@ export class ZxKeys {
       set.say(undefined);
       return true;
     }
+    // What is told above or below the words shown, read by the keys as by the wheel (OR-11919).
+    if (key === 'PageUp' || key === 'PageDown') { return ZxTold.turn(key === 'PageDown' ? 1 : -1); }
     const page = /^(ArrowRight|p|P)$/.test(key) ? 1 : /^(ArrowLeft|o|O)$/.test(key) ? -1 : 0;
     if (page && now.pages > 1) { set.turn(now.page + page); set.light(0); set.say(undefined); return true; }
     if (key === 'Escape' && now.parts.back) { now.parts.back(); return true; }

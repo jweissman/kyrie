@@ -35,12 +35,13 @@ class Averil {
 describe('A character\'s sheet, in both dresses', () => {
   const m = Averil.member, said = SheetFacts.read(m).map(f => SheetFacts.line(f));
   it('says all of them once, in sentences', () => {
-    expect(said).toEqual(['Averil keeps a dagger close.', 'Once a sage.', 'Armour class 7, clothing.',
+    expect(said).toEqual(['Armour class 7, clothing.',
       'Knows lore (never fails).', 'Holds a lit torch.', 'Saves: CON save +2, against poison.',
       'To evade: 18 or more avoids a hit.', 'Spells resisted at DC 13.',
       'First level: 1 of 2 ready: Burning Hands; Sleep, spent.', 'Not yet: sandstorm (third level).',
       'Fence. Sells what others will not buy.', 'Evoker. You call fire. Averil\'s first spells are of evocation.',
-      'Born under the Fox. Sly: hard to follow.', 'An inventor at heart. Can mend a lock.']);
+      'Born under the Fox. Sly: hard to follow.', 'An inventor at heart. Can mend a lock.',
+      'Once a sage.', 'Averil keeps a dagger close.']);
     expect(ZxSides.known(m, 'read').map(l => l.text)).toEqual(said);
     expect(ZxSides.known(m, 'quality:dexterity')).toEqual([]);
   });
