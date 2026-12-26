@@ -45,8 +45,8 @@ export class LitPlace {
       return !fits;
     }).map(s => s.line));
     if (!held.size && text === trimmed) { return lines; }
-    const contents = room > 0 ? at.contents({ defs: at.defs,
-      told: seen.filter(s => !held.has(s.line)).flatMap(s => [s.def.about, s.def.place]) }) : undefined;
+    const contents = at.contents({ defs: at.defs,
+      told: seen.filter(s => !held.has(s.line)).flatMap(s => [s.def.about, s.def.place]) });
     const last = lines.findLastIndex(l => seen.some(s => s.line === l) && !held.has(l));
     return lines.flatMap((l, i) => held.has(l) ? [] : [l === scene.line ? { ...l, text } : l,
       ...i === last && contents ? [{ text: contents.text, kind: 'change' as const }] : []]);

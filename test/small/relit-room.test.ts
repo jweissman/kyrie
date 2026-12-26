@@ -21,8 +21,8 @@ const hall = `
   Goal false.`;
 const told = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text);
 // And a room first seen by a light lit in it is told as one come to is: the place, what is to be learnt there and what
-// harms, in three sentences, and what else lies there is left to its rows. The ledge under the fallen stones had told
-// all a candle showed, nineteen clauses, the heaviest page of four first hours.
+// harms, in three sentences, and what else lies there by name. The ledge under the fallen stones had told all a candle
+// showed, nineteen clauses, the heaviest page of four first hours.
 const vault = `
   Place yard "the yard" is room outdoors.
   Place vault "the vault" is room indoors.
@@ -42,13 +42,9 @@ describe('a room first seen by a light lit in it', () => {
     await t.perform('go(t__door,t__vault)');
     await t.perform('light_item(t__party_1__torch)');
     expect(told(t)).toEqual(['You light a torch.', 'The steps come out over a hall. Its pillars go down past your light.',
-      'The roots over the door are dead and grey.']);
-    // What else lies there is left to its rows and to a look, once the three are told.
-    expect(Object.keys(t.glance.grounds ?? {})).toContain('t__door_bell#look');
-    const { situation, presence } = t.look().leaf, whole = [...situation, ...presence].join(' ');
-    for (const held of ['Far down, water lies still.', 'Its makers cut their name in it.', 'A small green bell']) {
-      expect(whole).toContain(held);
-    }
+      'The roots over the door are dead and grey.', 'You see a small green bell.']);
+    const whole = t.look().leaf.situation.join(' ');
+    for (const held of ['Far down, water lies still.', 'Its makers cut their name in it.']) { expect(whole).toContain(held); }
   });
 });
 // And what warns of a band is told, whatever else waits for a look: a candle lit in the old quarry's adit had shown the

@@ -56,46 +56,43 @@ export class GlanceLines {
     const passing = new Set(screen.observed.filter(o => ['weather', 'ambience'].includes(this.def(defs, o.id)?.aspect ?? ''))
       .map(o => Typography.curl(FictionalTime.prose(o.text))));
     const back = ['return', 'resume'].includes(at.arrival);
-    const waits = this.waiting(screen, defs, [sight?.text, life?.text], at.spent ?? 0);
-    const told = back ? [...new Set([...at.changed.filter(t => !waits.has(t)),
+    const waits = this.waiting(screen, defs, [sight?.text, life?.text, ...at.gone ?? []]);
+    const news = back ? [...new Set([...at.changed.filter(t => !waits.has(t)),
       ...this.left(campaign, screen, defs)])] : [];
-    const changed = told.map(t => Typography.curl(t))
+    const changed = news.map(t => Typography.curl(t))
       .filter(t => t !== sight?.text && !passing.has(t) && !life?.text.includes(t)).slice(0, 2);
     // What the lines told now name, of someone here or of the place (the taproom a dog lies at the door of).
     const pointed = new Set(screen.observed.flatMap(l => this.named(this.def(defs, l.id)?.text ?? '')));
     const contents = ['first', 'opening'].includes(at.arrival) && !screen.dark && !at.apart?.met
       ? this.contents(campaign, screen, { defs, told: [sight?.id, life?.id, life?.subject], charge }) : undefined;
     const lines = { ...sight ? { sight } : {}, ...said ? { life: said } : {}, ...contents ? { contents } : {} };
-    return { ...at.spent === undefined ? lines : this.within(screen, lines, at.spent), changed, pointed,
-      ...life?.subject ? { lived: life.subject } : {} };
+    const told = at.spent === undefined ? lines : this.within(screen, lines, at.spent, this.def(defs, life?.id ?? ''));
+    return { ...told, changed, pointed, ...life?.subject ? { lived: life.subject } : {} };
   }
   // What a place come to is told by at once, within a scene's three sentences (SceneBudget), as the page has told it
   // since Mission 21 and the terminal had not: what came of coming here first (spent), the place's lead, who or what is
-  // about, what lies here, and the lead's second sentence, in that order as far as they go; the rest waits for a look.
-  // A house come to had told its fire, its herbs, whom the keeper points out, the cards on the table and then what the
-  // keeper says, seventeen clauses. A danger, whoever warns, a sound that marks a way and what someone the company has
-  // a stake in is about (no id: life) are told whatever the room.
+  // about, and the lead's second sentence, in that order as far as they go; the rest waits for a look. A house come to
+  // had told its fire, its herbs, whom the keeper points out and then what the keeper says, seventeen clauses. Told
+  // whatever the room: a danger, whoever warns, a sound that marks a way, what someone the company has a stake in is
+  // about (no id: life), someone there is something to ask of (a feature: who is looking for work), and what lies here
+  // to be taken (contents: CL-42).
   private static within(screen: Screen, { sight, life, contents }: Pick<Lines, 'sight' | 'life' | 'contents'>,
-    spent: number): Pick<Lines, 'sight' | 'life' | 'contents'> {
+    spent: number, def?: Observation): Pick<Lines, 'sight' | 'life' | 'contents'> {
     const own = life?.subject ? screen.people.find(p => p.id === life.subject) : undefined;
-    const pressing = !!life && (!!life.danger || !!life.sounds
+    const pressing = !!life && (!!life.danger || !!life.sounds || def?.aspect === 'feature'
       || !!own && (!!own.stake && !life.id || own.id === screen.warned?.id));
     let room = SceneBudget.sentences - spent - (sight ? 1 : 0);
     const alive = life && (pressing || room > 0) ? life : undefined;
-    room -= alive ? 1 : 0;
-    const lying = room > 0 ? contents : undefined;
-    room -= lying ? 1 : 0;
+    room -= (alive ? 1 : 0) + (contents ? 1 : 0);
     const seen = sight && room <= 0 ? { ...sight, text: this.sentences(sight.text)[0]! } : sight;
-    return { ...seen ? { sight: seen } : {}, ...alive ? { life: alive } : {}, ...lying ? { contents: lying } : {} };
+    return { ...seen ? { sight: seen } : {}, ...alive ? { life: alive } : {}, ...contents ? { contents } : {} };
   }
   // Come back to, where the place, its life and what was heard on coming have had their three sentences (SceneBudget),
   // a further word of the place's own that has come to hold since (the card saying the loft is to let, over the
   // keeper's news and his word of who is not up from below) waits for a look. Never a clue, nor a thing changed: those
   // are told.
-  private static waiting(screen: Screen, defs: Map<string, Observation>, told: (string | undefined)[], spent: number):
-    Set<string> {
-    const said = told.reduce((n, t) => n + (t ? SceneBudget.count(t) : 0), spent);
-    if (said < SceneBudget.sentences) { return new Set(); }
+  private static waiting(screen: Screen, defs: Map<string, Observation>, told: (string | undefined)[]): Set<string> {
+    if (told.reduce((n, t) => n + (t ? SceneBudget.count(t) : 0), 0) < SceneBudget.sentences) { return new Set(); }
     return new Set(screen.observed.filter(o => {
       const def = this.def(defs, o.id), aspect = def?.aspect ?? 'fixture';
       return !!def && !def.about && !SceneBudget.bears({ ...def, aspect }) && SceneBudget.standing.has(aspect);

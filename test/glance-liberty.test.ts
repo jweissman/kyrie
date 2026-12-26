@@ -4,7 +4,7 @@ import { Glanced } from './support/glanced';
 
 // An authored place at a glance (OWN-18, OWN-19): Freezeland Street in the Liberty of the Ice, whose full telling ran
 // to some four hundred words (the bill on the Glove Post, the pillory, the mast, the street, a lean-to, a sermon). The
-// glance leads with the street's own line, someone at their doings, and a few things to do; come back to, the street
+// glance leads with the street's own line, what comes of coming there, and a few things to do; come back to, the street
 // is told by its authored "again" line, whole, and that is not said to have changed.
 class Fair {
   static async freezeland(p: Pellam, g: Glanced) {
@@ -22,9 +22,11 @@ describe('the Liberty of the Ice at a glance', () => {
     expect(street.arrival).toBe('first');
     expect(street.sight?.id).toBe('pellam__freezeland_scene');
     expect(Glanced.sentences(street.sight!.text)).toBeLessThanOrEqual(2);
-    expect(g.screen.people.map(x => x.id)).toContain(street.life?.subject ?? 'no one');
-    expect(g.frame().question?.told?.filter(p => p.kind === 'life')).toMatchObject([
-      { text: street.life!.text, subject: street.life!.subject }]);
+    // A purse lifted and a preacher's hail as the company comes are the whole page (GlanceLines.within): no one else's
+    // doings are told with them.
+    expect(g.leaf.exchange!.lines.map(l => l.text).join(' ')).toContain('Somebody knocks into you in the crush');
+    expect(street.life).toBeUndefined();
+    expect(g.frame().question?.told?.filter(p => p.kind === 'life')).toEqual([]);
     expect(street.acts.length).toBeGreaterThan(0);
     expect(street.acts.filter(a => !/#talk$/.test(a.choice)).length).toBeLessThanOrEqual(3);
     expect(street.acts.filter(a => a.why === 'own').length).toBeLessThanOrEqual(1);
@@ -40,6 +42,7 @@ describe('the Liberty of the Ice at a glance', () => {
     expect(again.arrival).toBe('return');
     expect(again.sight?.id).toBe('pellam__freezeland_again');
     expect(again.changed).not.toContain(again.sight!.text);
-    expect(g.words().glance).toBeLessThan(words.glance);
+    // Short either way: the first time what happened there had the room, and the street its first sentence.
+    expect(g.words().glance).toBeLessThan(words.full / 3);
   }, 300000);
 });

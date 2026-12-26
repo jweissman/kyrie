@@ -51,8 +51,9 @@ describe('who comes at the company as something is done', () => {
     expect(t.campaign.history.at(-1)!.response).toBe('It takes the best part of an hour. The barrow-king would '
       + 'still have you gone.');
     const said = (t.leaf.exchange?.lines ?? []).map(l => l.text);
+    // How long he will wait is said with it (WarningWait).
     expect(said.slice(0, 2)).toEqual(['It takes the best part of an hour.',
-      'The barrow-king would still have you gone.']);
+      expect.stringMatching(/^The barrow-king would still have you gone\. In \d+ minutes it will be on you\.$/)]);
     expect(said.filter(l => l.includes('have you gone'))).toHaveLength(1);
   });
 });
