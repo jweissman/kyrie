@@ -403,10 +403,7 @@ export class AimAside {
   static readonly unfound = 'Nothing here bears on your aim now: what it waits on is still to be found.';
   static frontier(campaign: CampaignView, here: string, lead: AimLead, tried: boolean): string {
     const byId = EntityIndex.of(campaign.module.entities).byId, bar = lead.next[0]!;
-    const name = CompanySenses.label(campaign, bar);
-    if (lead.source === 'barred') {
-      return `${this.upper(name)} bars the way, and ${tried ? 'what opens it is still to be worked out' : 'nothing here opens it yet'}.`;
-    }
+    if (lead.source === 'barred') { return Shut.stood(campaign, bar, tried); }
     const def = Undertakings.followed(campaign), due = def && AimWaits.dueSaid(campaign, def);
     // Known to lie further in, by no way from here: the site, still to be explored.
     if (['hidden', 'taught', 'beyond'].includes(lead.source) && bar !== here) {
