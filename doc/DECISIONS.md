@@ -2709,6 +2709,21 @@ The lead's calls, which can be taken back:
 
 Source: asks/2026-12-26-deeper-adjudication.md. Adds to: DR-469, DR-045, DR-013. Capability: V-language/three-interfaces.feature.
 
+### DR-472 · A narrator designs a generated world before it is drawn: its country, where a life begins, and no opening unless named · 2026-12-26 · active
+
+"Let's try to think about campaign _design_ as well, ie the DM should be able to define at least some things about the world", then "It would be nice for DMs to be able to specify time of day and setting to start out -- and whether or not there will be an opening (ideally "no openings" I think)".
+
+The lead's calls, which can be taken back:
+
+- **A design is an input to the draw, not a patch.** `start_session.country` names the land, the people and the faith; each is given to the region template as its own input (CountryDesigns), and Deem draws the rest from it. Kept in `Drawn.country`, so a resume and the country beyond draw it the same. An authored campaign takes none.
+- **Only what the tables draw.** The choices are the region tables' own values (`capabilities.design.country`). A gnome or halfling country breaks in tables grouped by people, so it is refused until they have groups (OR-12018).
+- **Previewed, read only.** `draw_country` returns the country as that seed and design draw it, with the origins it offers in their own words. The origin is the setting a life begins in.
+- **No opening at the text table unless named.** The service already began in none; it is now said and validated (`opening`: an id or `none`). The browser keeps its openings: this is the text table's default, not a change to creation.
+- **The hour is not faked** (OR-12017): beginning later by waiting is the player's act and loses the origin's first-hour lines; doc/design/text-table-design.md sets out the real build.
+- **DR-234 holds:** a text-table option is reachable by every text-table player; the browser may offer it later.
+
+Source: asks/2026-12-26-campaign-design.md. Adds to: DR-471, DR-469, DR-376. Capability: V-language/three-interfaces.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

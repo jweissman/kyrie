@@ -74,6 +74,8 @@ export class StockOpenings {
   // owner, 28 December: "Get rid of oubliette opening (ideally: it stays but is gated by perks)" (DR-376, OR-10895).
   static readonly none = 'none';
   static readonly perks: Readonly<Record<string, string>> = library.perks;
+  // Every opening a life may be asked to begin in, by name, and none.
+  static readonly named: readonly [string, ...string[]] = [this.none, ...library.openings.map(f => f.split('/')[0]!)];
   static chosen(seed: string, asked?: string, perk?: string): string | undefined {
     if (asked) { return asked === this.none ? undefined : asked; }
     return this.perks[perk ?? ''] ?? StrategicAtlas.at(seed, 0, 0)?.opening;

@@ -37,6 +37,8 @@ export class PlayRegistry {
     { name: 'catalog', description: 'List supported campaigns and rules-valid character choices.',
       inputSchema: z.strictObject({ category: z.enum(['campaigns', 'ancestries', 'callings', 'backgrounds', 'perks',
         'standings', 'signs', 'abilities']).optional() }) },
+    { name: 'draw_country', description: 'Preview a generated country: a world seed and a design (capabilities.design.country: its land, people and faith); it lists the origins, where and why a life may begin. Read only. Start it with start_session world and the same country.',
+      inputSchema: PlaySetup.country },
     { name: 'create_character', description: 'Draft a generated character using a world seed. Use the returned world and character at start.',
       inputSchema: PlaySetup.draft },
     { permission: 'host', name: 'start_session', description: 'Start a room. Use an exact catalog campaign or generated world seed. Omit character for the original company. Retry with the same sessionId and choices.',

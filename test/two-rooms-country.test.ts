@@ -69,3 +69,30 @@ describe('two rooms opened in one generated country', () => {
     expect(again.filter(s => ['drawing', 'written', 'kits', 'made', 'install', 'country'].includes(s))).toEqual([]);
   }, 120000);
 });
+// A narrator shapes the country before it is drawn (CountryDesigns): previewed, then begun as previewed, its design
+// kept in the transcript so a room resumed draws the country beyond from the same; an authored campaign takes none.
+describe('a country designed for a room', () => {
+  const country = { terrain: 'marsh', people: 'dwarf', faith: 'death' };
+  it('is drawn as said, begun as previewed and kept', async () => {
+    const rooms = new CountryRooms(), call = (operation: string, input: Record<string, unknown>) =>
+      rooms.service.call({ operation, input }, { role: 'dm' }) as Promise<Record<string, unknown>>;
+    const preview = await call('draw_country', { seed: 's0', country });
+    expect(preview).toMatchObject({ terrain: 'marsh', people: 'dwarf', faith: 'death' });
+    const [origin] = preview.origins as { id: string; choice: string }[];
+    expect(origin!.choice).not.toContain('{');
+    const begun = await call('start_session', { sessionId: 'd', world: 's0', country, origin: origin!.id,
+      opening: 'none', character: { name: 'Wren', calling: 'warrior' } });
+    const told = JSON.stringify(begun), towns = preview.towns as string[];
+    expect(told).toContain(String(preview.deity));
+    expect(towns.some(t => told.includes(t))).toBe(true);
+    expect(begun).toMatchObject({ manifest: { origin: origin!.id } });
+    const kept = await rooms.kept('d'), world = PlaySession.resume(kept).campaign.world;
+    expect(kept.transcript.drawn?.country).toEqual(country);
+    expect(world.one('terrain', 'region__region')).toEndWith('marsh');
+    await expect(call('draw_country', { seed: 's0', country: { people: 'gnome' } })).rejects.toThrow(/people/);
+    await expect(call('start_session', { sessionId: 'f', world: 's0', opening: 'cellar',
+      character: { name: 'Wren', calling: 'warrior' } })).rejects.toThrow(/opening/);
+    await expect(call('start_session', { sessionId: 'e', campaign: 'the-long-man',
+      country })).rejects.toThrow(/generated options/);
+  }, 120000);
+});

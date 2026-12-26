@@ -88,3 +88,40 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Test: rolls, writes its change to the world, keeps it through a reload, and is not ruled twice
     Sources: the owner, 26 December (asks/2026-12-26-dm-fidelity-and-ground-rules.md,
       asks/2026-12-26-deeper-adjudication.md); DR-471
+
+  Scenario: A narrator designs a generated country before it is drawn, previews it and begins in it as previewed
+    Spec: test/two-rooms-country.test.ts
+    In: a country designed for a room
+    Test: is drawn as said, begun as previewed and kept
+    Sources: the owner, 26 December (asks/2026-12-26-campaign-design.md); DR-472
+
+  @OR-12017 @P2 @requirement
+  Scenario: A narrator chooses the hour a life begins
+    Wanted: start_session names the hour of the first day a generated life begins at, and the world begins then: its
+      light, its people's hours and the origin's first lines as at that hour | the owner, 26 December
+      (asks/2026-12-26-campaign-design.md)
+    How: a start minute kept in Drawn; the clock begun at its watch; every module of the start shifted to its own
+      watch 0 by an exact ClockShift (doc/design/text-table-design.md)
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12018 @P3 @requirement
+  Scenario: A country kept by gnomes, halflings or another people the world knows
+    Wanted: capabilities.design.country offers every people with a group in each table drawn by people, and a gnome
+      or halfling country starts whole | the owner, 26 December (asks/2026-12-26-campaign-design.md)
+    How: the tables grouped by ancestry (necromancerCalling, the towers' and others) given a group or a fallback for
+      each; the world gate holds their numbers
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12019 @P3 @requirement
+  Scenario: A narrator chooses which adventures a generated country holds
+    Wanted: draw_country and start_session name scenarios from the library by id, and the country holds those
+      | the owner, 26 December (asks/2026-12-26-campaign-design.md)
+    How: the drawing's existing library and standing asks (WorldDrawings.Ask), validated against the library
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12020 @P3 @requirement
+  Scenario: The text table links each place's and person's painting
+    Wanted: an observation names the painting of the place and of each person in it as a link a chat client can show
+      | the owner, 26 December (asks/2026-12-26-campaign-design.md)
+    How: Likeness, Scenery and Portraits' ids as /paintings/<id>.webp on the site; later an Apps SDK widget
+    Status: open (26 Dec): recorded, not activated; in no slice or queue

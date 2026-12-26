@@ -16,6 +16,7 @@
 // --keep <name> keeps the play as a regression test (see Traces): the command it was, and where it came to.
 // --roll pass|fail has every check come out so, as a journey's roll() does (Quittance's friction 7, QTC-07).
 // --strict-atlas fails on any coloured claim the company has no grounds for (Grounds, the Atlas epistemology census).
+import { CountryDesigns, type CountryDesign } from '../world/country-design';
 import { readFile } from 'node:fs/promises';
 import type { CreatureGenerationContext } from '../content';
 import { ItemCatalog } from '../item-catalog';
@@ -41,14 +42,23 @@ import type { Happened } from './happened';
 type Asked = ReturnType<typeof PlayTool.parse> & { countries?: CountryCache };
 export class PlayTool {
   static readonly usage = 'usage: kyrie play <campaign.json> [--as race/calling/Name[/background]]'
-    + ' | --world <seed> [--origin o] [--as race/calling/Name[/background]]'
+    + ' | --world <seed> [--origin o] [--as race/calling/Name[/background]] [--country terrain=t,people=p,faith=f]'
     + ' | scene|character <id> --in <adventure> [--context name] [--seed s] [--steps steps.json] [--probe "..."]'
     + ' [--choices] [--keep name] [--roll pass|fail] [step ...]\n  (the steps file is played first, then the steps written after it)';
+  // --country terrain=marsh,people=dwarf,faith=death: what the country is drawn as (CountryDesigns).
+  static country(said?: string): CountryDesign | undefined {
+    if (!said) { return undefined; }
+    const design = Object.fromEntries(said.split(',').map(part => part.split('=').map(w => w.trim())));
+    const refused = CountryDesigns.refused(design);
+    if (refused) { throw new Error(refused); }
+    return design as CountryDesign;
+  }
   static parse(args: string[]) {
     const flags = new Map<string, string[]>(), rest: string[] = [];
     for (let i = 0; i < args.length; i++) {
       const a = args[i]!;
-      const flag = /^--(seed|steps|probe|world|origin|as|in|context|keep|roll|chain|opening|people|standing)$/.exec(a);
+      const flag = /^--(seed|steps|probe|world|origin|as|in|context|keep|roll|chain|opening|people|standing|country)$/
+        .exec(a);
       if (flag) { flags.set(flag[1]!, [...flags.get(flag[1]!) ?? [], args[++i] ?? '']); }
       else if (['--choices', '--profile', '--earned', '--strict-atlas', '--whole', '--frame'].includes(a)) { flags.set(a.slice(2), ['yes']); }
       else { rest.push(a); }
@@ -59,6 +69,7 @@ export class PlayTool {
     return { campaign: world || part ? undefined : rest[0], steps: world ? rest : rest.slice(part ? 2 : 1), world, part,
       origin: flags.get('origin')?.[0], as: flags.get('as')?.[0], chain: flags.get('chain')?.[0],
       opening: flags.get('opening')?.[0], people: flags.get('people')?.[0], standing: flags.get('standing')?.[0],
+      country: PlayTool.country(flags.get('country')?.[0]),
       seed: flags.get('seed')?.[0] ?? 'journey', file: flags.get('steps')?.[0], probes: flags.get('probe') ?? [],
       choices: flags.has('choices'), keep: flags.get('keep')?.[0], profile: flags.has('profile'), earned: flags.has('earned'),
       strict: flags.has('strict-atlas'), whole: flags.has('whole'), frame: flags.has('frame'),
@@ -119,8 +130,8 @@ export class PlayTool {
     // world gate's census of every band a country holds; the reads census's per-turn work). --frame: those nearer held
     // through the first frame too, as the page begins a life (PendingPlacements.soon; the quality gate's start).
     const origin = o.origin ?? await Stopwatch.in(watch, 'Asking where it begins',
-      () => PlayTool.given(o.world!, made ?? one, !!made, o.countries));
-    const drawn = { party: [made ?? one], origin,
+      () => PlayTool.given(o.world!, made ?? one, !!made, { countries: o.countries, design: o.country }));
+    const drawn = { party: [made ?? one], origin, ...o.country ? { country: o.country } : {},
       ...o.chain ? { chain: o.chain } : {}, ...opening ? { opening } : {}, ...o.whole ? {} : { lazy: o.frame ? 'frame' as const : true } };
     const { session, world } = await DrawnWorld.drawn(o.world, drawn, NodeBundleSource.shared,
       { watch, countries: o.countries ?? PlayTool.countries });
@@ -136,7 +147,7 @@ export class PlayTool {
   // check's roll, the steps) is not of it.
   static ask(o: ReturnType<typeof PlayTool.parse>, made?: CreatureGenerationContext): unknown[] {
     return ['play', o.world, o.as ?? null, o.origin ?? null, o.chain ?? null, o.opening ?? null, o.whole,
-      made ?? null, ...o.standing ? [o.standing] : []];
+      made ?? null, ...o.standing ? [o.standing] : [], ...o.country ? [o.country] : []];
   }
   // The start kept for these options, taken up, its country beyond drawn as a drawn world's is (see DrawnWorld).
   private static async snapshot(o: ReturnType<typeof PlayTool.parse>, made?: CreatureGenerationContext)
@@ -149,14 +160,16 @@ export class PlayTool {
   }
   // Where the world gives a life to begin, by the engine's own creation flow: the country drawn as the page draws it,
   // the past named in --as chosen as its kind, and the circumstance it asks for (see CreationFlow.circumstance).
-  static async given(seed: string, member: CreatureGenerationContext, made = false, countries = PlayTool.countries):
-    Promise<string | undefined> {
+  // at: the countries kept, and what a narrator said of the country (CountryDesigns).
+  static async given(seed: string, member: CreatureGenerationContext, made = false,
+    at: { countries?: CountryCache; design?: CountryDesign } = {}): Promise<string | undefined> {
+    const { countries = PlayTool.countries, design } = at;
     // Begun by name, with no past named: only the reasons it offers are read (Creation.origins).
     if (!made && !member.backgroundId) {
-      const origins = await Creation.origins(seed, NodeBundleSource.shared, countries);
+      const origins = await Creation.origins(seed, NodeBundleSource.shared, countries, design);
       return origins.find(id => id === 'wanderer') ?? origins[0];
     }
-    const setting = await new Creation().generate(seed, undefined, NodeBundleSource.shared);
+    const setting = await new Creation().generate(seed, design, NodeBundleSource.shared);
     // The tools' and recorded walks' own starting point where the world has it (the wanderer); a world without one
     // (iscoed: the drove, the pans, the weir) gives its own. A client with nothing named does not come here: the
     // terminal's adventure and the runner begin as the page's new life at once does, by creation (SetOut, OB-21).

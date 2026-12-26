@@ -6,9 +6,11 @@ import { CompanyChoices } from '../../campaign/company-choices';
 import type { CountryCache } from '../../campaign/country-cache';
 import { NodeBundleSource } from '../../campaign/node-bundle-source';
 import { Costs } from '../../costs';
+import { CountryDesigns, type CountryDesign } from '../../world/country-design';
 import { PlaySituation } from './play-situation';
 import { PlayTool } from '../play-tool';
 import { PlayerView } from '../../presentation/player-view';
+import { StockOpenings } from '../../world/stock-openings';
 import { PlaySession } from '../../session/play-session';
 import type { ServiceManifest } from './session-repository';
 
@@ -18,17 +20,22 @@ const controls = String.raw`\x00-\x1f\x7f-\x9f`;
 const name = z.string().trim().min(1).max(40).regex(new RegExp(String.raw`^[^{}"\\/${controls}]+$`));
 const character = z.object({ name: name.optional(), ancestry: word.optional(), calling: word.optional(),
   background: word.optional(), standing: word.describe('Generated worlds only').optional() }).strict();
+const opening = z.enum(StockOpenings.named)
+  .describe('A stock opening begun in first (capabilities.design.openings); none unless named').optional();
+const country = z.object({ terrain: word.optional(), people: word.optional(), faith: word.optional() }).strict()
+  .describe('Generated worlds only: the land, the people who keep it, their faith (capabilities.design.country)');
 const seed = z.string().trim().min(1).max(100).regex(new RegExp(String.raw`^[^/\\${controls}]+$`));
 type Character = NonNullable<ServiceManifest['character']>;
 export class PlaySetup {
   static readonly draft = z.object({ seed, character: character.optional() }).strict();
+  static readonly country = z.object({ seed, country: country.optional() }).strict();
   static readonly schema = z.object({
     sessionId: word.max(64).describe('Reuse this room id on retry').optional(),
     name: name.describe('Name for the saved campaign').optional(),
     campaign: z.string().min(1).max(160).optional(), world: seed.optional(), seed: seed.optional(),
-    origin: word.optional(), opening: word.optional(), chain: z.enum(['salvage', 'carry', 'recover'], { error: 'Invalid chain: expected salvage, carry or recover' }).optional(),
+    origin: word.describe('Where and why the life begins (draw_country lists them)').optional(), opening, chain: z.enum(['salvage', 'carry', 'recover'], { error: 'Invalid chain: expected salvage, carry or recover' }).optional(),
     character: character.describe('Replaces the lead of an authored company, retaining the other members').optional(),
-    situation: PlaySituation.choices.optional(),
+    situation: PlaySituation.choices.optional(), country: country.optional(),
     party: z.array(character).min(1).max(6).describe('Entire authored company, in seat order').optional(),
   }).strict();
 
@@ -55,11 +62,13 @@ export class PlaySetup {
     if (input.world !== undefined && typeof input.world !== 'string') {
       throw new Error('Invalid world: expected a seed string');
     }
-    const options = this.schema.parse(input), { campaign, origin, opening, chain, party } = options;
+    const options = this.schema.parse(input), { campaign, origin, opening, chain, party, country: design } = options;
     if (campaign && options.world) { throw new Error('Choose either campaign or world'); }
     if (options.world && options.seed) { throw new Error('Use world alone as the generated seed'); }
     if (party && (!campaign || options.character)) { throw new Error('Choose party alone for an authored campaign'); }
-    if (campaign && (origin || opening || chain)) { throw new Error('Invalid generated options for campaign'); }
+    if (campaign && (origin || opening || chain || design)) { throw new Error('Invalid generated options for campaign'); }
+    const refused = design && CountryDesigns.refused(design);
+    if (refused) { throw new Error(`Invalid country: ${refused}`); }
     const listed = Scenarios.list.find(s => s.manifest === campaign);
     if (campaign && !listed) { throw new Error(`No catalog campaign ${campaign}`); }
     const chosenSeed = options.seed ?? options.world ?? listed?.seed ?? 's0';
@@ -70,7 +79,8 @@ export class PlaySetup {
     if (options.situation && campaign !== PlaySituation.campaign) { throw new Error('Relief requires The Long Man'); }
     const setup = options.situation && PlaySituation.draw({ seed: chosenSeed, situation: options.situation });
     const session = campaign ? await this.authored(campaign, chosenSeed, lead, party)
-      : await this.generated(chosenSeed, lead!, { origin, opening, chain, countries });
+      : await this.generated(chosenSeed, lead!,
+        { origin, opening, chain, countries, ...design ? { country: design } : {} });
     const prepared = session.campaign.cameInto ?? session.campaign.copy();
     if (setup) { await PlaySituation.install(session, setup); }
     const drawn = session.transcript.drawn;
@@ -91,7 +101,7 @@ export class PlaySetup {
     return PlaySession.start(campaign, seed, NodeBundleSource.shared, members);
   }
   private static async generated(world: string, lead: Character, options: Pick<ServiceManifest, 'opening' | 'origin'>
-    & { chain?: string; countries?: CountryCache }) {
+    & { chain?: string; countries?: CountryCache; country?: CountryDesign }) {
     const as = [lead.ancestry, lead.calling, lead.name, lead.background].filter(Boolean).join('/');
     const begun = await PlayTool.start({ ...PlayTool.parse([]), ...options, world, as, standing: lead.standing });
     return begun.journey.session;

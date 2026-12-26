@@ -19,7 +19,8 @@ export class PlayNarration {
   ];
   static readonly guide: readonly string[] = [
     'Begin with a campaign worth playing. Ask the player who they are, read catalog, then choose a campaign or shape '
-      + 'one from a world seed, a drafted character (create_character) and a private situation (draw_situation).',
+      + 'one from a world seed, a drafted character (create_character) and a private situation (draw_situation). '
+      + 'Design a world before it is drawn: its land, people and faith, and where the life begins (draw_country).',
     'Stay in one scene with one company, where it stands now (observe). Stop and hand back at a discovery, an '
       + 'expense, a risky act, a conversation or a choice with stakes; pursue commits a plan of offered actions and '
       + 'stops there by itself.',

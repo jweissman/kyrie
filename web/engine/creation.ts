@@ -1,3 +1,4 @@
+import { CountryDesigns, type CountryDesign } from '../../src/world/country-design';
 import type { Memorial } from '../../src/memorial';
 import sky from '../../data/imbar/sky.json';
 import partyExamples from '../../data/campaigns/companies.json';
@@ -261,12 +262,15 @@ export class Creation {
     return structuredClone((companies.find(c => c.id === id) ?? companies[0]!).members);
   }
   // A region drawn from a seed, with adventures set in it; kept so the company can set out into it.
-  async generate(seed: string, terrain?: string, source: BundleSource = Scenarios.source()): Promise<Setting> {
+  // design: the terrain the page chose, or what a narrator said of the country (CountryDesigns).
+  async generate(seed: string, design?: string | CountryDesign, source: BundleSource = Scenarios.source())
+    : Promise<Setting> {
     // Only the country as drawn, its scenarios placed: what creation says of it needs nothing written for a company
     // (its modules, its start), which the start draws once it is known who comes (the country drawn once: see
     // WorldDrawings). What the site's build parsed for it is read first (ParsePack).
     await ParsePack.ready();
-    const { region, placements } = await WorldDrawings.of(seed, source, terrain ? { region: { terrain } } : {});
+    const given = typeof design === 'string' ? CountryDesigns.region({}, design) : CountryDesigns.region(design);
+    const { region, placements } = await WorldDrawings.of(seed, source, given ? { region: given } : {});
     const title = region.name;
     const origins = Origins.choices(await Origins.load(source), region, placements, Content.vocabulary());
     const held = StoryPeople.country(region), names = ProtagonistNames.drawn(region, seed, held);
@@ -296,10 +300,11 @@ export class Creation {
   // never made (a seventh of a second of every scripted start: OR-7774), and had read every origin's Kyr for the
   // opening each tells, to take the first of them by name (a fortieth of one: OR-7850).
   // kept: the countries a player's starts keep, which keep its drawing on disk where they have a store (OR-7850).
-  static async origins(seed: string, source: BundleSource = Scenarios.source(), kept?: CountryCache)
-    : Promise<string[]> {
+  static async origins(seed: string, source: BundleSource = Scenarios.source(), kept?: CountryCache,
+    design?: CountryDesign): Promise<string[]> {
     await ParsePack.ready();
-    const { region, placements } = await WorldDrawings.of(seed, source, {}, kept);
+    const given = CountryDesigns.region(design);
+    const { region, placements } = await WorldDrawings.of(seed, source, given ? { region: given } : {}, kept);
     return Origins.offered(await Origins.load(source), region, placements);
   }
   // The country first, then what is set in it. Its texts are the same whoever comes into it for the same reason (only

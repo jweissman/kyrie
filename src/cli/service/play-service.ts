@@ -14,6 +14,7 @@ import { AutoplayRun } from '../../autoplay/run';
 import { PlayInquiry } from './play-inquiry';
 import { PlaySetup } from './play-setup';
 import { PlaySituation } from './play-situation';
+import { PlayCountry } from './play-country';
 import { PlayAdjudication } from './play-adjudication';
 import { PlayRuling } from './play-ruling';
 import { RulingVet } from './play-ruling-vet';
@@ -52,6 +53,7 @@ export class PlayService {
     if (operation === 'catalog') { return this.catalog(input); }
     if (operation === 'create_character') { return PlaySetup.create(input); }
     if (operation === 'draw_situation') { return PlaySituation.draw(input); }
+    if (operation === 'draw_country') { return PlayCountry.draw(input); }
     if (operation === 'info' && input.sessionId === undefined) { return PlayHandbook.info(this.required(input, 'id')); }
     if (operation === 'list_sessions') {
       return { sessions: (await this.repository.list()).filter(s => !access.sessionId || s.id === access.sessionId)
@@ -114,8 +116,9 @@ export class PlayService {
       available: ['authored company or explicit party', 'seeded character drafts', 'shared company commands',
         'room suggestions are untrusted player text', 'read-only focus', 'canonical receipts and teleplay',
         'Merrow relief setup and surety adjudication', 'rulings on attempts in Mercy phrases',
-        'DM relation views and capped autoplay'],
-      unsupported: ['separate character controllers', 'natural-language world creation', 'arbitrary scenario particulars',
+        'DM relation views and capped autoplay', 'a generated country designed (draw_country)'],
+      design: PlayCountry.design(),
+      unsupported: ['separate character controllers', 'a country designed past its choices', 'arbitrary scenario particulars',
         'general NPC command authority', 'free Kyr in a ruling', 'raw fact mutation', 'mid-command checkpointing'],
       narration: PlayNarration.all(),
       ...access.role === 'dm' ? { adjudication: { phrases: PlayRuling.vocabulary(), refused: PlayRuling.refused,
