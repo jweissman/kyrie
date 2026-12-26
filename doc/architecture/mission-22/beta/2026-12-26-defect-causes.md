@@ -1,0 +1,120 @@
+# The causes under the open defects
+
+26 December, after the triage of DR-466. The register held 544 live defects this morning; 349 are left. This page says
+what lies under them: which one mend would close the most rows, where in the code it goes, what it risks, and the spec
+that would hold it. For the lead and the builders.
+
+The causes were found by reading every live row and, for those below, the code each names. The number of rows a mend
+would close is a judgement, not a measurement: a row is counted only where its own acceptance would be met. "First
+hour" says whether a new life in the reference game meets it.
+
+| | Cause | One mend closes | Rows in the family | First hour |
+|---|---|---|---|---|
+| 1 | Anything new anywhere counts as the story moving, so the page leads to the same act again | 8 | 14 | yes |
+| 2 | A line of voice is chosen by manner and bond, and not by what stands between the two | 5 | 11 | yes |
+| 3 | Five scrollers do not use the one cover for a line cut through | 5 | 22 | yes |
+| 4 | Where the aim stops, the page says what bars it, and does not lead to whoever has the opener | 5 | 23 | yes |
+| 5 | The first dungeons' kinds fight by Orsino's numbers | 5 | 7 | yes |
+| 6 | A condition is read as it is written, and a name in it is not opened | 4 | 8 | seldom |
+| 7 | The scene compiler drops or misreads a line and says nothing | 2 (mended here) | 9 | no |
+| 8 | A draw or a cache is keyed without its world | 4 | 8 | seldom |
+| 9 | An act of hours is one step, with nothing told inside it | 4 | 10 | yes |
+| 10 | The page reads the world's truth, and not what the company knows | 3 | 8 | yes |
+| 11 | The prose names a thing the world does not hold | none; each its own | 10 | yes |
+
+## The first five
+
+**1. The page leads to the same act again.** `src/presentation/led-again.ts:261`: `if (fresh.length) { r.mark++; }`. A
+lead is not repeated while the story's mark stands still, and any new fact at all moves it: a torch bought, one more
+piece of news told, a way in or out. So a storekeeper was led to some sixty times and a warrior was led to one
+question fifty-seven times. Beside it, `timed` (line 75) lets a camp be led again whether or not it healed anyone.
+
+- Rows: OR-9576, OR-11163, OR-10845, OR-10843, OR-11329, OR-11713, OR-8071, OR-11721. Near them: OR-176, OR-9939,
+  OR-10840, OR-11036, OR-11165, OR-11168.
+- Smallest mend: keep with each lead the reasons it was led for (`Done.whys` has them), and let it be led again only
+  when a change bears on one of those reasons; take a rest out of `timed` when the last one mended nobody.
+- Risk: middling. Every led walk may move, so it wants a full lane and the gold's kept traces walked again.
+- Spec: a case in test/small/idle-aim: a keeper with three wares and nothing for the aim is led to once; a teller with
+  five pieces of news is led to once for a coming.
+
+**2. Voices.** `src/narrative/voice-context.ts:18` (`VoiceContext.of`) gives the tables in data/voice the bond, the
+manner, the hour and whether someone is held. It does not give whether an errand of theirs is still out, or that they
+are in trouble themselves; so Leif, paid, calls "Come back and tell me how it goes!" (data/voice/farewell.json:9), and
+a boy trapped by a beast says that nothing is keeping him here (data/voice/join.json:26).
+
+- Rows: OR-8011, OR-7994, OR-7995, OR-8043, CL-63. OR-8044 is one string of its own
+  (data/goings-on/iscoed-drove/situation.kyr:118).
+- Smallest mend: two more fields, `errand` (out, or done) and `plight` (yes), read from facts the world has already; a
+  guard on the six or so lines that presume; and `homeOf` asserted by the pans origin.
+- Risk: low. A line falls back to its neighbours in the table. Kept walks that print such a line are pinned again.
+- Spec: one in test/small over the tables: no line that looks forward is said by someone whose errand is done.
+
+**3. Lines cut through.** `web/reader/stage/scrolled.ts` measures a line shown in part and covers it with a sign that
+more is to be read. A scroller has it only by asking (`Scrolled.useCue`), and these do not: `.dialogue .answer >
+.choosing`, `.lines` and the upright `.talk .dialogue` (web/reader/talk.css:78, 51, 181), `.zx-foes` with `.zx-log`,
+and `.zx-coming` (web/reader/spectrum.css:113, 118).
+
+- Rows: OR-10907, OR-11013, OR-11631, OR-11630, OR-8019. The other seventeen are names and captions cut by an
+  ellipsis, or a region too short for its words, and each wants its own room.
+- Smallest mend: `useCue` on those five, and its cover said once in foundations.css where it is now said five times.
+- Risk: low in the code. It is a change to the page, so it is to be looked at, at 1280 and 390 (DR-019).
+- Spec: the contact sheet's own `cut` (scripts/contact-sheet-geometry-kit.ts:70) over a talk with a card told and a
+  fight of four foes; neither is in its walks today, which is why it reads none.
+
+**4. A stop with no opener.** `src/presentation/aim-led.ts:103` (`stands`) says what bars the aim's way and hands over
+to whatever is near. `AimMeans.unshut` (src/presentation/aim-means.ts:71) leads to whoever tells where a key lies, and
+passes over whoever sells what the bar wants.
+
+- Mended here, the saying of it (OR-11723): a bar the company stands at, or has stood at, says what it wants and who
+  sells it, as one seen from further off did already (`Shut.wants`, `Shut.stood`; test/small/bar-said-again).
+- Rows left: OR-11549, OR-10841, OR-10842, OR-10887, R11-04.
+- Smallest next mend: with nothing found, `unshut` gives the first known seller (`Shut.of(…).from`) as its step, and
+  `kinds` counts what the bar wants, so that the buying is gold too; after that, another aim held that has a step.
+- Risk: middling. It sends led lives back to town from a shut door. Full lane, and the gold's rounds read.
+- Spec: the same fragment, gone on with: from the bridge end to the pedlar, the shovel bought, the gap filled.
+
+**5. Orsino's numbers.** The kinds in the first two levels of data/generation/deep that no SRD block answers are
+listed by test/small/slice-stat-blocks (`owed`, line 38): sixteen of them, fourteen owed by a row.
+
+- Rows: OR-10321, OR-10327, OR-11034, AB-03, OR-4510.
+- Smallest mend: one kind a landing, the cave spider first, since the old workings field it in every world.
+- Risk: high. Placed together on 26 December, five breeds moved 44 of CI's world walks.
+- Spec: slice-stat-blocks, whose list only shortens, and the world gate read before and after.
+
+## The next
+
+- **6, names in conditions.** `src/process/process-due.ts:13` and its fellows (days, bars, openings, supplies) take
+  `def.when` as written, where `ProcessNeeds` opens it. One reader that gives a condition back opened would close
+  OR-11552, OR-11556, OR-11557 and OR-11678; test/small/named-condition-contract is the place. OR-11551 wants a word
+  of the language first.
+- **7, the scene compiler.** Mended here for OR-11510 and OR-11750 (`ScenePages.unguarded`, test/small/scene-traps): a
+  guarded line that would be told whatever holds, and an effect a talk would never do, are refused at their line, and
+  a choice marked `[once]` is done once. All 754 scripts and personas still lower. The next is OR-8053: scene-lint.ts
+  swallows a file it cannot parse.
+- **8, keys.** OR-11177 names five writers above ground that draw without the world; with them go OR-8740, OR-10651
+  and R11-06. OR-1365, OR-792 and OR-8711 are caches, and harm nobody who plays one world at a time.
+- **9, long acts.** AR-15 is the cause, that a wait does not stop at a warning; BO-06, R9-05 and PL-04 are met by most
+  lives. It wants a design, not a patch.
+
+**One set of pictures would settle fourteen rows.** No walk of the contact sheets photographs the map with its route
+card, the Spectrum's Options, or a page at Larger text. One that did would show whether NM-03, NM-08, NM-11, OR-6198,
+OR-6211, OR-6212, OR-6213, OR-7262, OR-10131, OR-10343, OR-10344, OR-10345, OR-7799 and OR-2863 still stand; none
+could be judged from the code.
+
+## The inflow
+
+Between the evening of 21 December and this morning 506 rows were filed in bugs.md, about a hundred a day, and 368 of
+them were closed or folded in the same days. None of the 113 at P0 or P1 is left; of the 393 at P2 and P3, 138 were
+left, and they are more than the whole rise from 471 to 544, the older rows having fallen by 65. By the words of their
+evidence (a rough count) a third came from our own reading of led lives, censuses and gates, a fifth from cold runs, a
+fifth from builders in passing, an eighth from reading code, and one in thirteen from the owner. The cold runs' rows
+are nearly all closed, eight left of about a hundred. The led lives' are not: 52 are left, most of them one more place
+where the gold stops or goes round.
+
+Few of the new rows were false: the triage closed five of the 138. What fills the list is one row for each sighting.
+Of the 133 left, 59 belong to one of the eleven causes above. So the rule that would have saved most: **a P2 or P3
+found by reading a walk is filed under its cause.** Look for the live row whose code would be mended; if there is one,
+add the sighting to its evidence (the world, the life, the move) and take no new id; if there is none, the new row
+names the file it thinks is at fault. That would have made about eleven rows of 59. Two lesser rules: a thing wanted
+goes to its .feature at once (56 of the 544 were wants), and a census files one row with its list in a data file (28
+were one census).
