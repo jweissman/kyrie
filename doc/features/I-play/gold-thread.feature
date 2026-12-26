@@ -826,6 +826,11 @@ Feature: Aims and the gold thread
     In: gold on through a site's rooms been to
     Test: leads to what bars the way to the rest of the site, and to nothing else in its room
 
+  Scenario: The gold leads to no gear standing where the company has not been, and says what holds what is left (OR-11790)
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads to no way worked from its other side alone, and says what holds what is left
+
   Scenario: What is left of a site past a fight that could fell the one who plays, the hurt rest first and come back whole
     Spec: test/small/gold-rests-hurt.test.ts
     In: the gold hurt, what is left of a site past a fight that could fell the one who plays

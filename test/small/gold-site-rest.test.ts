@@ -186,4 +186,23 @@ describe('gold on through a site\'s rooms been to', () => {
     expect(golden(fast)).toEqual([]);
     expect(fast.glance.continuance).toMatchObject({ kind: 'frontier', said: expect.stringMatching(/wheel bars the way/) });
   });
+  // Nor to gear that stands where the company has not been (OR-11790): a mine's winding wheel over its shaft, and from
+  // the shaft's foot, a crowbar in the pack, the gold had gone to and fro for it, the last room but that held by bears.
+  it('leads to no way worked from its other side alone, and says what holds what is left', async () => {
+    const at = (stands: string) => Tiny.start(hold().replace('toward jar', 'toward hold')
+      .replace('  Company party', `
+  Place head "the shaft head" is room within hold indoors.
+  Passage shaft "the shaft" is shaft between crack and head opening when state(wheel, free) "The cage is down.".
+  Person bears "the bears" at store { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair store. }
+  Thing wheel "the wheel" at ${stands} { State stuck "A wheel stands seized.". State free "The wheel turns.".
+    Change turn "Work the wheel free" from stuck to free. }
+  Company party`), { horizon: ['probing', 'inhabitants', 'belongings'] })
+      .then(t => t.follow('jar').play('To the hall', 'To the passage', 'To the hall'));
+    expect(golden(await at('crack'))).toEqual([expect.stringMatching(/crack/)]);
+    const over = await at('head');
+    await over.play('To a spy-crack', 'To the hall');
+    expect(golden(over)).toEqual([]);
+    expect(over.glance.continuance?.said).toBe('Nothing more of the hold is open to the company as it stands: '
+      + 'more hands, or more seasoning, first.');
+  });
 });

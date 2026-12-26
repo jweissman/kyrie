@@ -14,8 +14,8 @@ import { Passages } from './passages';
 import { PlayerRevision } from './player-revision';
 import { AimPlaced } from './aim-placed'; import { AimSought } from './aim-sought';
 import { AimWaits } from './aim-waits'; import { Guarded } from './guarded';
-import { SiteOutsides } from './site-outsides'; import { Stranded } from './stranded'; import { VisitedPlaces } from './visited-places';
-import { Processes, type ProcessTarget, WayBars } from '../process';
+import { SiteOutsides } from './site-outsides'; import { Shut } from './shut'; import { Stranded } from './stranded'; import { VisitedPlaces } from './visited-places';
+import { Processes, type ProcessTarget } from '../process';
 
 // Where the next step of the aim followed was learned (US-07, PD-08): the way its author says it is gone to by, not
 // yet taken (route); what it is toward, not yet come to (toward); at it, where what it waits on is hidden (hidden) or
@@ -255,11 +255,12 @@ export class AimLeading {
     return Guarded.fallOn(campaign, leg.from) && !Guarded.refused(campaign, leg.from)
       && KnownWays.stand(campaign, leg.from).ways.some(w => w.to === leg.to && w.guarded);
   }
-  // A leg barred where nothing that bars it is there to be worked at, or the company has nothing to work it with.
+  // A leg barred where nothing that bars it is there to be worked at, or the company has nothing to work it with, or
+  // cannot come to it.
   private static sealed(campaign: CampaignView, leg: { from: string; to: string }): boolean {
     const ways = KnownWays.stand(campaign, leg.from).ways.filter(w => w.to === leg.to);
     return !!ways.length && ways.every(w => w.barred
-      && (!w.bars || !WayBars.opening(campaign, campaign.playerActor ?? 'party', w.bars)?.able));
+      && (!w.bars || !Shut.workable(campaign, leg.from, w.bars)));
   }
   // Whether the company has been within the site: a site never gone into is still all to be gone to, its way in.
   static goneInto(campaign: CampaignView, site: string): boolean {
