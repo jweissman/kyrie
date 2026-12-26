@@ -133,7 +133,8 @@ export class LedAgain {
       const event = log[r.read]!;
       r.toward = leads?.get(r.read)?.toward ?? r.toward;
       this.take(r, event, { company, delta: campaign.changed(event), step: this.step(campaign, event),
-        whom: CompanyRecall.whom(campaign, event), led: leads?.get(r.read)?.acts,
+        whom: CompanyRecall.whom(campaign, event), eased: CompanyRecall.eased(campaign, event),
+        led: leads?.get(r.read)?.acts,
         aim: leads?.get(r.read)?.aim ?? '', ends: leads?.get(r.read)?.ends });
     }
     r.last = log[r.read - 1];
@@ -292,7 +293,7 @@ export class LedAgain {
       .filter(f => f.args[1] === actor).map(f => f.args[0]!))]);
   }
   private static take(r: Read, event: CampaignEvent,
-    at: { company: Set<string>; delta: WorldDelta; step: boolean; whom?: string;
+    at: { company: Set<string>; delta: WorldDelta; step: boolean; whom?: string; eased: boolean;
       led?: Map<string, Set<Why>>; aim: string; ends?: Map<string, Stop> }) {
     this.onward(r, at.step && !at.led);
     const here = r.at.get(r.actor), { delta } = at;
@@ -343,13 +344,14 @@ export class LedAgain {
   }
   // What has happened, counted by what it bears on: the aim followed, and whomever or whatever it names; but not of
   // someone, what a talk with them did. Whether any of it bears on the aim: a night slept or waited out may open a
-  // door, and one mended may face what was beyond the company.
-  private static bore(r: Read, fresh: readonly Changed[], { company, whom, aim, action, delta }:
-  { company: Set<string>; whom?: string; aim: string; action: string; delta: WorldDelta }): boolean {
+  // door, and one mended may face what was beyond the company; and a try that failed and left what it must beat easier
+  // is a fresh one the next time (OR-8094: the grate of the oubliette, looser for each pull).
+  private static bore(r: Read, fresh: readonly Changed[], { company, whom, aim, action, delta, eased }:
+  { company: Set<string>; whom?: string; aim: string; action: string; delta: WorldDelta; eased: boolean }): boolean {
     for (const id of new Set(fresh.flatMap(c => c.args))) {
       if (id !== whom) { r.named.set(id, (r.named.get(id) ?? 0) + 1); }
     }
-    const bears = this.long.test(action) || this.mended(delta)
+    const bears = eased || this.long.test(action) || this.mended(delta)
       || fresh.some(c => LeadBears.aim(c, r.toward.terms, company));
     const of = aim || r.toward.aim;
     // Of an aim not followed meanwhile, whatever happens may.

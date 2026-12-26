@@ -233,7 +233,7 @@ export class CompanyRecall {
   // than it was", two easier at each pull that fails). The next try is a fresh one, at a check the world has changed:
   // never a try done twice with nothing changed (OR-8094: owner10's commoner, the grate pulled twice at a likely chance
   // and failed, had been told nothing in the pit bore on the aim, the wrench out of the four).
-  private static eased(campaign: CampaignView, event: CampaignEvent): boolean {
+  static eased(campaign: CampaignView, event: CampaignEvent): boolean {
     if (event.result !== 'failure') { return false; }
     const act = campaign.module.actions.find(a => a.id === event.action.split('(')[0]);
     const dc = act?.resolve?.name === 'check' ? act.resolve.args[2] : undefined;
