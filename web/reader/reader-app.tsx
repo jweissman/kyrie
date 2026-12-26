@@ -260,7 +260,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     } else if (message.kind === 'unkept') { if (!this.state.unkept) { this.setState({ unkept: message.said }); } }
     else if (message.kind === 'hex') { HexHeld.take(message); } else if (message.kind === 'chart') { this.charts.take(message.chart); }
     else if (message.kind === 'progress') { this.setState({ stage: message.stage, step: message.step }); }
-    else if (message.kind === 'frame' && this.state.frame && FightRefresh.is(this.state.frame, message.frame)) {
+    else if (message.kind === 'frame' && this.state.frame && FightRefresh.is(this.state.frame, message.frame, message.refresh)) {
       // Only its standing reckoned again: the keyboard's place kept (OR-1351).
       const s = this.state, cursor = FightRefresh.cursor(s.frame!, message.frame, s);
       this.setState({ frame: message.frame, cursor });

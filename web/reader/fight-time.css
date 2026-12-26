@@ -23,19 +23,24 @@
   :root .fight.layout-field.active-time.fight { display: grid; align-content: start; box-sizing: border-box;
     padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
     grid-template-columns: minmax(290px, 1fr) minmax(280px, 1fr); column-gap: clamp(24px, 6vw, 96px);
-    grid-template-rows: auto auto minmax(72px, .65fr) auto minmax(150px, 1fr); row-gap: 8px; }
+    grid-template-rows: auto auto fit-content(28vh) auto minmax(0, 1fr); row-gap: 8px; }
   :root .fight.active-time > .slot > .status { grid-column: 1 / -1; grid-row: 1; padding: 0; }
   :root .fight.active-time > .slot > .fight-moment { grid-column: 1 / -1; grid-row: 2; }
   :root .fight.layout-field.active-time > .slot > .side.ours { grid-column: 1; grid-row: 3; align-self: start;
-    margin: 0; width: 100%; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); --row: 62px; }
-  :root .fight.layout-field.active-time > .slot > .sides { grid-column: 2; grid-row: 3 / 5; margin: 0;
+    margin: 0; padding: 0; width: 100%; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); --row: 62px; }
+  :root .fight.layout-field.active-time > .slot > .sides { display: block; grid-column: 2; grid-row: 3; margin: 0;
     padding: 0; width: 100%; min-height: 0; max-height: none; }
+  :root .fight.layout-field.active-time .sides > .field { padding: 0; }
   :root .fight.layout-field.active-time .side.foes { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); --row: 80px; }
   :root .fight.layout-field.active-time > .slot > .turn { grid-column: 1; grid-row: 4; margin: 0; padding: 0;
-    height: auto; min-height: 24px; overflow-y: auto; }
+    width: 100%; height: auto; min-height: 24px; overflow-y: auto; }
   :root .fight.layout-field.active-time > .slot > .moves { grid-column: 1; grid-row: 5; align-self: start;
-    margin: 0; padding: 0; width: min(100%, var(--menu-rows)); }
-  :root .fight.layout-field.active-time > .slot > .telling { grid-column: 2; grid-row: 5; margin: 0; width: 100%; padding: 0; }
+    margin: 0; padding: 0; max-height: 100%; width: min(100%, var(--menu-rows)); }
+  :root .fight.layout-field.active-time > .slot > .telling { display: flex; flex-direction: column; grid-column: 2;
+    grid-row: 4 / 6; min-height: 0; min-width: 0; margin: 0; padding: 0; }
+  :root .fight.layout-field.active-time .telling > :is(.telling-head, .beat) { width: 100%; margin: 0; }
+  :root .fight.layout-field.active-time .telling > .telling-head { flex: none; }
+  :root .fight.layout-field.active-time .telling > .beat { flex: 1 1 auto; }
 }
 @media (max-width: 899px), (orientation: portrait) {
   :root .fight.active-time .fight-moment { margin: 3px var(--safe-r) 8px var(--safe-l); flex: none; }

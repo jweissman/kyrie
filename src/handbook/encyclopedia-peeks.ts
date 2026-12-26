@@ -3,7 +3,8 @@ import { BookPeek } from '../presentation/book-peek';
 
 // The book apart's peeks (OR-9990): a wikilink, or a cross-reference, hovered (or held by touch, or reached by the
 // keyboard) shows its entry's head (BookPeek, from the engine's entry data) in a small card under the line it stands
-// in, never over it: above the line only where there is no room below. The card is the paper's own, opaque and in its
+// in, in the text flow on a phone and above the line on a desk only where there is no room below.
+// The card is the paper's own, opaque and in its
 // inks, so that what it lies over is hidden plainly, never shown through it unreadably (AGENTS.md: nothing floats over
 // text in a way that makes words unreadable); it is no control (it takes no pointer), and goes when the pointer leaves,
 // the page scrolls, a touch lands elsewhere or Escape is pressed. A hold opens the peek instead of the link.
@@ -38,7 +39,12 @@ export class EncyclopediaPeeks {
 .peek b { display: block; font: 600 16px/1.3 var(--told); }
 .peek .peek-kind { display: block; margin-top: 2px; font: 600 11px/1.3 var(--do); letter-spacing: .18em;
   text-transform: uppercase; color: var(--dim); }
-.peek p { margin: 6px 0 0; }
+.peek .peek-line, .peek .peek-does { display: block; margin: 6px 0 0; }
+@media (max-width: 600px) {
+  .peek { display: block; position: static; box-sizing: border-box; width: 100%; margin: 8px 0;
+    border-inline: 0; border-radius: 0; box-shadow: none; }
+  .peek[hidden] { display: none; }
+}
 .peek .peek-does { padding-top: 6px; border-top: 1px solid var(--rule); font: 400 13px/1.45 var(--do); }
 a.wikilink, .see a { -webkit-touch-callout: none; }
 `;
@@ -46,7 +52,7 @@ a.wikilink, .see a { -webkit-touch-callout: none; }
 (() => {
   const src = document.getElementById('peeks');
   if (!src) { return; }
-  const heads = JSON.parse(src.textContent), card = document.createElement('div');
+  const heads = JSON.parse(src.textContent), card = document.createElement('span');
   card.className = 'peek'; card.id = 'peek'; card.setAttribute('role', 'tooltip'); card.hidden = true;
   document.body.append(card);
   let timer = 0, held = null, shown = null;
@@ -60,13 +66,16 @@ a.wikilink, .see a { -webkit-touch-callout: none; }
     if (!h) { return; }
     card.replaceChildren(); line('b', '', h[0]);
     if (h[1]) { line('span', 'peek-kind', h[1]); }
-    if (h[2]) { line('p', '', h[2]); }
-    if (h[3]) { line('p', 'peek-does', h[3]); }
+    if (h[2]) { line('span', 'peek-line', h[2]); }
+    if (h[3]) { line('span', 'peek-does', h[3]); }
+    const narrow = matchMedia('(max-width: 600px)').matches;
+    if (narrow) { a.after(card); } else { document.body.append(card); }
     card.hidden = false;
+    a.setAttribute('aria-describedby', 'peek'); shown = a;
+    if (narrow) { return; }
     const r = a.getBoundingClientRect(), w = card.offsetWidth, ht = card.offsetHeight;
     const top = r.bottom + 8 + ht <= innerHeight ? r.bottom + 8 : Math.max(8, r.top - 8 - ht);
     card.style.top = top + 'px'; card.style.left = Math.max(16, Math.min(r.left, innerWidth - 16 - w)) + 'px';
-    a.setAttribute('aria-describedby', 'peek'); shown = a;
   };
   const hide = () => { clearTimeout(timer); card.hidden = true;
     if (shown) { shown.removeAttribute('aria-describedby'); } shown = null; };

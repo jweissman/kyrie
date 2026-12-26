@@ -17,7 +17,7 @@ export class FightFlow {
   clear(): void { if (this.timer !== undefined) { clearTimeout(this.timer); this.timer = undefined; } }
   held(choice: string | undefined, stop: () => void): boolean {
     if (choice === FightPace.hold) {
-      if (this.running) { this.clear(); stop(); }
+      this.clear(); stop();
       return true;
     }
     return this.running;
