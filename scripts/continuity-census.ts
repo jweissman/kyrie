@@ -38,7 +38,8 @@ import type { Life } from '../test/support/gold-rounds';
 //   reply asked, what the company knows compared, and the act undone (Campaign.undo); and each person's likeness
 //   agrees with the talk drawer the page renders for them, both ways (DrawerTruth: it replaced two checks that read
 //   the drawer by a parallel list of its own, TalkFocus over the replies, which had been both stale and blind).
-// - undertaking: when the followed aim is done and others are still held, the next turn follows one of them.
+// - undertaking: when the followed aim is done and others are still held, the next turn follows one of them, or its
+//   page offers one to be taken up (HeldLead): one never chosen is not followed for the player (Pursuit.after).
 // - focus: in a frame engaged, by a threat or an occasion (a riddle, a hand of cards), and not yet fought, the runner
 //   offers nothing that does not answer it (no journey, no map, no aim taken up, no wait but standing one's ground
 //   before a threat), leaving stays possible (a way off, or standing one's ground), and the page's menu draws nothing
@@ -175,7 +176,7 @@ export class ContinuityCensus {
       breaches.push(...this.left(held, screen, line, { walk: w.name, turn }));
       held = screen;
       breaches.push(...this.talks(s, asked, { walk: w.name, turn }));
-      breaches.push(...this.undertaking(before, after, { walk: w.name, turn }));
+      breaches.push(...this.undertaking(before, after, { walk: w.name, turn }, () => this.offered(s)));
       breaches.push(...this.company(s, { walk: w.name, turn }));
       breaches.push(...this.told(s, { from: told, snapshot, screen }, { walk: w.name, turn }));
       contracted.push(...contract.turn(s.campaign, { from: told, snapshot, screen })
@@ -300,12 +301,16 @@ export class ContinuityCensus {
     const n = s.campaign.readout.partyIds.length;
     return n > Membership.most ? [{ ...where, invariant: 'company', what: `a company of ${n}` }] : [];
   }
-  // The followed aim done (gone from those held), others still held, and none followed now.
+  // The followed aim done (gone from those held), others still held, and none followed now nor offered on the page: it
+  // had been a breach though the page led with "Resolve to go into Redkeep" (the reeve told of the oak, OR-11929).
   static undertaking(before: { followed?: string }, after: { followed?: string; held: string[] },
-    where: { walk: string; turn: number }): Breach[] {
+    where: { walk: string; turn: number }, offered: () => boolean): Breach[] {
     const done = before.followed && !after.held.includes(before.followed);
-    return done && after.held.length && !after.followed ? [{ ...where, invariant: 'undertaking',
+    return done && after.held.length && !after.followed && !offered() ? [{ ...where, invariant: 'undertaking',
       what: `"${before.followed}" done; ${after.held.length} still held, none followed` }] : [];
+  }
+  static offered(s: PlaySession): boolean {
+    return Glanced.of(s).glance.acts.some(a => a.why === 'held' && !!a.aim);
   }
   // The frame engaged, as the runner offered it to the walk's line and the page's menu draws it (see focus above); a
   // fight once begun is its own frame, the fight's, and not read here.
