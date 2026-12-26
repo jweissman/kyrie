@@ -14,11 +14,12 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // five lines of Fresh at 390 by 844) had filled the turn's fixed region while the telling's heading, shrunk to no
 // height above it, stood over its first lines ("The fight", "Whole fight" over "The banshee II uses Rapid Strike…").
 // The decided layout: the heading keeps its height and never shrinks; Fresh's lines scroll within the turn's fixed
-// region, from the company's own act (OR-10872), what goes on under a fade at its foot; the rows never move; and
-// on a wide screen the telling over the rows fades at its foot and head where it holds more. The sheets' fight walk
+// region, from the company's own act (OR-10872), no line of them cut and a sign beside them where they go on; the rows
+// never move; and on a wide screen the telling over the rows says so at its foot and head. The sheets' fight walk
 // measures it in a browser after each blow (FightFit: no words over words); this is its cheap floor, the markup and
 // the rules.
 const css = readFileSync(new URL('../../web/reader/fight.css', import.meta.url), 'utf8');
+const cover = readFileSync(new URL('../../web/reader/foundations.css', import.meta.url), 'utf8');
 // The rules of the narrow or upright screen's blocks, run together.
 const narrow = css.split('@media (max-width: 899px), (orientation: portrait) {').slice(1)
   .map(b => b.slice(0, b.indexOf('\n}'))).join('\n');
@@ -69,22 +70,26 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     expect([(fresh(false).match(/told latest/g) ?? []).length, (fresh(true).match(/told latest/g) ?? []).length])
       .toEqual([3, 0]);
   });
-  it('keeps the heading\'s height, and scrolls Fresh within the turn\'s fixed region, faded at its head', () => {
+  it('keeps the heading\'s height, and scrolls Fresh within the turn\'s fixed region, no line of it cut', () => {
     // The heading never shrinks (the telling as tall as its heading, whatever the page lacks room for).
     expect(narrow).toContain('.fight:not(.reading) > .slot > .telling { flex-shrink: 0; }');
     // The turn a fixed region that clips, its lines at its foot; Fresh the part of it that shrinks and scrolls. 100 px
     // since OR-8306 (150 had stood half empty over the hand, which then had room for one row whole on a phone); its
-    // head 4 px since OR-8749, room for the newest line whole (a blow's three lines had had 55 px, its head cut), under
-    // a fade of 8 px that leaves its first line clear.
+    // head 4 px since OR-8749, room for the newest line whole (a blow's three lines had had 55 px, its head cut).
     expect(narrow).toMatch(new RegExp('> \\.slot > \\.turn \\{ box-sizing: border-box; height: 100px;\\s*padding-top: 4px;\\s*flex: none; '
       + 'flex-flow: column nowrap; justify-content: flex-end;[^}]*overflow: hidden; \\}'));
     expect(narrow).toContain('.fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto;');
-    expect(narrow).toContain('.fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 8px); }');
-    expect(narrow).toContain('.fight .turn .fresh[data-more]:not([data-above]) { mask-image: linear-gradient(0deg, transparent, #000 8px); }');
+    // The line that would be cut is not shown, as tall as it is (Scrolled): a fade of 8 px had gone through the middle
+    // of one (OR-8019; test/fight-fit-browser measures it).
+    expect(narrow).toContain('.fight .turn .fresh[data-more] { --foot: var(--cut-foot, 0px); --down: var(--sign); }');
+    expect(narrow).toContain('.fight .turn .fresh[data-above] { --head: var(--cut-head, 0px); --up: var(--sign-up); }');
     // On a wide screen the telling over the rows cuts no line where it goes on: a band of its own dark, as tall as the
     // line it would cut (Scrolled.whole), and no mask, which had faded its backing with it (OR-11491, OR-10332).
-    expect(css).toMatch(/\.telling > \.beat\[data-more\]::after \{ bottom: [^}]*height: var\(--cut-foot, 14px\);/);
-    expect(css).toMatch(/\.telling > \.beat\[data-above\]::before \{ top: [^}]*height: var\(--cut-head, 14px\);/);
+    // The one cover of every column that scrolls (foundations.css).
+    for (const [mark, edge] of [['more\\]::after', 'bottom'], ['above\\]::before', 'top']] as const) {
+      const cut = edge === 'top' ? '--cut-head' : '--cut-foot';
+      expect(cover).toMatch(new RegExp(`:is\\([^)]*\\.telling > \\.beat\\b[^{]*\\[data-${mark} \\{\\s*${edge}: [^}]*height: var\\(${cut}, 14px\\);`));
+    }
     expect(css).not.toMatch(/\.telling > \.beat\[[^{]*\{[^}]*mask-image/);
   });
 });

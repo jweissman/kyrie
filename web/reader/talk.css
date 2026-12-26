@@ -217,7 +217,7 @@
      place's painting cut off hard by the conversation (a strip of water under every talk on a phone). */
   .talk { overflow-y: auto; display: flex; flex-direction: column; box-sizing: border-box; height: var(--frame-h);
     border: 0 solid var(--ground); border-top-width: var(--page-safe-t, 0px);
-    border-bottom-width: var(--page-safe-b, 0px); scroll-padding-bottom: 24px; }
+    border-bottom-width: var(--page-safe-b, 0px); scroll-padding-bottom: 14px; }
   /* The likeness a little over a quarter of the screen, giving way to what is said down to a face's height, so that a
      speaker's opening words and the four rows under them stand inside the safe zone before anything is scrolled
      (test/safe-zone-browser: Bask, painted now, had put Something else… 37 px past it at 390), and the page is not
@@ -240,9 +240,15 @@
      goes by beneath; unpainted, it heads the page, the emblem beside the name. */
   .speaker { position: sticky; top: calc(var(--page-safe-t, 0px) + 96px); right: auto; bottom: auto; flex: none;
     max-width: none; padding: 7px var(--safe-r) 8px var(--safe-l); border-width: 0 0 1px; border-color: var(--edge); }
-  /* What goes by under it fades there, never a line cut through its letters. */
-  .speaker::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: 16px;
-    pointer-events: none; background: linear-gradient(to bottom, var(--ground), transparent); }
+  /* What goes by under it goes a line at a time, the telling's sign over it that more was said (foundations.css), never
+     a line cut through its letters; and where the likeness has gone up with the page, at the head of the glass. */
+  .talk[data-above] .speaker::after, .talk[data-above]:has(.sitter[data-goes])::before { content: ''; left: 0; right: 0;
+    height: var(--cut-head, 14px); pointer-events: none; transform: scaleY(-1);
+    background: var(--sign) no-repeat 50% calc(100% - 3px) var(--ground); }
+  .talk .speaker::after { position: absolute; top: calc(100% + 1px); }
+  .talk:has(.sitter[data-goes]) .speaker::after { display: none; }
+  .talk[data-above]:has(.sitter[data-goes])::before { flex: none; position: sticky; top: 0; z-index: 1;
+    margin-bottom: calc(-1 * var(--cut-head, 14px)); }
   .speaker .said-of { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
   .speaker .n { font-size: 18px; }
   .speaker .r { margin: 0; }
@@ -250,9 +256,6 @@
   .talk:has(.sitter[data-goes]) .speaker { position: relative; top: auto; }
   .sitter.in-place > img { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(64%, 420px);
     height: calc(100% - var(--page-safe-t, 0px) * .55); }
-  /* What goes on below the foot fades there, never a row cut through its letters. */
-  .talk::after { content: ''; flex: none; position: sticky; bottom: 0; height: 24px; margin-top: -24px; pointer-events: none;
-    background: linear-gradient(to bottom, transparent, var(--ground)); }
   /* The page's own foot is clear of the glass's already. */
   .talk .dialogue { flex: none; max-height: none; overflow: visible;
     padding-bottom: calc(var(--safe-b) - var(--page-safe-b, 0px) + 14px); }

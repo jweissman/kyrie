@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, type RefObject } from 'react';
 // of the column with nothing to say they were there; said a rite and missed the aim it gave; slept at an inn and never
 // saw that both had gained a level; and fought a centipede with Defend, Flee and the firebomb under the foot of the
 // panel of acts.
+interface View { zoom: number; top: number; bottom: number; under: boolean }
 export class Scrolled {
   // Brought into view as it comes: the whole of it where the column has room, else its beginning (what was done),
   // never past it. Only the column that holds it is moved, never the page or the stage around it.
@@ -30,59 +31,107 @@ export class Scrolled {
     }
     return undefined;
   }
-  // Marks a column that has more below what it shows (data-more), for the stage to say so; kept as it is scrolled,
-  // as it is resized, and as what is in it changes.
+  // Marks a column that has more below what it shows (data-more), or above (data-above), for the stage to say so; kept
+  // as it is scrolled, as it is resized, and as what is in it changes.
   static useCue(at: RefObject<HTMLElement | null>, key?: unknown) {
+    useEffect(() => at.current ? Scrolled.watch(at.current) : undefined, [at, key]);
+  }
+  // The same of each box about a part that scrolls in one shape of the window or another (a talk: what is said, at a
+  // desk; the whole page, upright).
+  static useCueAbout(at: RefObject<HTMLElement | null>, boxes: string, key?: unknown) {
     useEffect(() => {
-      const el = at.current;
-      if (!el) { return undefined; }
-      const mark = Scrolled.mark.bind(Scrolled, el);
-      mark();
-      const seen = new ResizeObserver(mark);
-      seen.observe(el);
-      for (const child of el.children) { seen.observe(child); }
-      el.addEventListener('scroll', mark, { passive: true });
-      return Scrolled.unwatch.bind(Scrolled, el, seen, mark);
-    }, [at, key]);
+      const off: (() => void)[] = [];
+      for (let p = at.current?.closest<HTMLElement>(boxes); p; p = p.parentElement?.closest<HTMLElement>(boxes)) {
+        off.push(Scrolled.watch(p));
+      }
+      return Scrolled.off.bind(Scrolled, off);
+    }, [at, boxes, key]);
+  }
+  private static off(all: readonly (() => void)[]) { for (const one of all) { one(); } }
+  private static watch(el: HTMLElement): () => void {
+    const mark = Scrolled.mark.bind(Scrolled, el);
+    mark();
+    const seen = new ResizeObserver(mark);
+    seen.observe(el);
+    for (const child of el.children) {
+      // A page's slot has no box of its own (PageFrame): what is in it has.
+      for (const of of getComputedStyle(child).display === 'contents' ? child.children : [child]) { seen.observe(of); }
+    }
+    el.addEventListener('scroll', mark, { passive: true });
+    return Scrolled.unwatch.bind(Scrolled, el, seen, mark);
   }
   private static unwatch(el: HTMLElement, seen: ResizeObserver, mark: () => void) {
     seen.disconnect(); el.removeEventListener('scroll', mark);
   }
   private static mark(el: HTMLElement) {
-    el.toggleAttribute('data-more', el.scrollTop + el.clientHeight < el.scrollHeight - 4);
-    el.toggleAttribute('data-above', el.scrollTop > 4);
-    Scrolled.whole(el);
+    // A box that is let run on in this shape of the window has nothing out of view.
+    const own = getComputedStyle(el), scrolls = own.overflowY !== 'visible';
+    const lines = scrolls ? Scrolled.lines(el) : [], view = Scrolled.view(el);
+    const left = scrolls ? el.scrollHeight - el.clientHeight - el.scrollTop : 0;
+    // With no more than its foot's clearance left to go by, all of it has been read.
+    el.toggleAttribute('data-more', left > 4 && [...lines, ...Scrolled.pictures(el)].some(r => r.bottom > view.bottom + 1));
+    el.toggleAttribute('data-above', scrolls && el.scrollTop > 4);
+    if (scrolls) { Scrolled.whole(el, lines, view); }
   }
   // Never cut through a line (OR-10892; both blind runs of 28 December: Morrow's surrender on a phone, the cart and
   // Arannis's welcome at 1280 by 800, each with half a line showing and nothing to say that it went on): how much of
   // the column's foot, and of its head, a line shown in part takes, written on it (--cut-foot, --cut-head), for the
-  // stage to cover with the column's own ground and set the sign there that more is to be read (rest.css), the sign's
-  // own height at least.
+  // stage to cover with the column's own ground and set the sign there that more is to be read (foundations.css), the
+  // sign's own height at least (--sign-tall: none, where it stands beside the words), and as much as the column keeps
+  // clear of what is scrolled to (scroll-padding).
   static readonly sign = 14;
-  private static whole(el: HTMLElement) {
-    const box = el.getBoundingClientRect(), cut = { foot: Scrolled.sign, head: Scrolled.sign };
-    for (const r of Scrolled.lines(el)) {
-      if (r.bottom <= box.top || r.top >= box.bottom) { continue; }
-      if (r.bottom > box.bottom - Scrolled.sign) { cut.foot = Math.max(cut.foot, box.bottom - r.top); }
-      if (r.top < box.top + Scrolled.sign) { cut.head = Math.max(cut.head, r.bottom - box.top); }
+  private static whole(el: HTMLElement, lines: readonly DOMRect[], view: View) {
+    const own = getComputedStyle(el), { zoom } = view, clear = { foot: parseFloat(own.scrollPaddingBottom) || 0,
+      head: view.under ? 0 : parseFloat(own.scrollPaddingTop) || 0 };
+    const beside = parseFloat(own.getPropertyValue('--sign-tall')), sign = Number.isNaN(beside) ? Scrolled.sign : beside;
+    const cut = { foot: Math.max(sign, clear.foot) * zoom, head: Math.max(sign, clear.head) * zoom };
+    const at = { foot: view.bottom - cut.foot + 1, head: view.top + cut.head - 1 };
+    for (const r of lines) {
+      if (r.bottom <= view.top || r.top >= view.bottom) { continue; }
+      if (r.bottom > at.foot) { cut.foot = Math.max(cut.foot, view.bottom - r.top); }
+      if (r.top < at.head) { cut.head = Math.max(cut.head, r.bottom - view.top); }
     }
-    for (const [side, px] of Object.entries(cut)) { el.style.setProperty(`--cut-${side}`, `${Math.ceil(px)}px`); }
+    for (const [side, px] of Object.entries(cut)) { el.style.setProperty(`--cut-${side}`, `${Math.ceil(px / zoom)}px`); }
     // What covers them reaches the column's edge, over its padding, which a sticky band would else keep within.
-    const own = getComputedStyle(el);
     el.style.setProperty('--pad-foot', `${parseFloat(own.paddingBottom)}px`);
     el.style.setProperty('--pad-head', `${parseFloat(own.paddingTop)}px`);
   }
+  // What of it is in view: within its borders, and beneath whatever stays over it as it goes by (under: a speaker's
+  // name on a phone).
+  private static readonly stays = '.speaker';
+  private static view(el: HTMLElement): View {
+    const zoom = el.currentCSSZoom || 1, top = el.getBoundingClientRect().top + el.clientTop * zoom;
+    const under = Array.from(el.querySelectorAll<HTMLElement>(Scrolled.stays))
+      .filter(e => getComputedStyle(e).position === 'sticky').map(e => e.getBoundingClientRect().bottom);
+    return { zoom, top: Math.max(top, ...under), bottom: top + el.clientHeight * zoom, under: under.length > 0 };
+  }
+  private static pictures(el: HTMLElement): DOMRect[] {
+    return Array.from(el.querySelectorAll('img, canvas'), e => e.getBoundingClientRect());
+  }
   // Each line of words the column holds, as it is drawn; of a list, each of its rows, whose ground stands past its
-  // words (a row's upper edge had shown alone over the sign).
+  // words (a row's upper edge had shown alone over the sign), and so each row to be pressed.
   private static lines(el: HTMLElement): DOMRect[] {
-    if (el.matches('ol[data-list]')) { return Array.from(el.children, li => li.getBoundingClientRect()); }
+    if (el.matches('ol[data-list], .zx-foes')) { return Array.from(el.children, li => li.getBoundingClientRect()); }
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
     const out: DOMRect[] = [];
     while (walk.nextNode()) {
+      const row = walk.currentNode.parentElement?.closest('.choice-row');
+      if (row && el.contains(row)) { out.push(row.getBoundingClientRect()); continue; }
       range.selectNodeContents(walk.currentNode);
-      for (const r of range.getClientRects()) { if (r.width > 0) { out.push(r); } }
+      for (const r of range.getClientRects()) { if (r.width > 1) { out.push(r); } }
     }
-    return out;
+    return [...out, ...Scrolled.edges(el, out)];
+  }
+  // An outlined paragraph's upper edge goes with its first line and its lower with its last (OR-11630: the reckoning's
+  // foot had stood by itself at the head of a scrolled fight, a rule across the page).
+  private static edges(el: HTMLElement, lines: readonly DOMRect[]): DOMRect[] {
+    return Array.from(el.querySelectorAll('p')).flatMap(p => {
+      if (!parseFloat(getComputedStyle(p).borderBottomWidth)) { return []; }
+      const box = p.getBoundingClientRect(), own = lines.filter(r => r.top >= box.top && r.bottom <= box.bottom);
+      if (!own.length) { return []; }
+      const { x, width } = box, first = Math.min(...own.map(r => r.bottom)), last = Math.max(...own.map(r => r.top));
+      return [new DOMRect(x, box.top, width, first - box.top), new DOMRect(x, last, width, box.bottom - last)];
+    });
   }
   // The newest of what a column tells, shown whole (OR-243, the lead's call): the column is never less tall than the
   // last paragraph told (--newest, for the stage to hold it so); and where it holds more than it shows, it is kept at

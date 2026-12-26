@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { WholeLines } from './support/whole-lines';
 
 // The conversation page composes with a painting and without one (OR-1092, OR-1088, the owner, 26 November: its
 // composition had been borrowed from the portraits, the name set large over them, and broke without one). Nothing is
@@ -91,5 +92,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
       expect(errors).toEqual([]);
       await page.close();
     }, 180000);
+  }
+  for (const [width, height] of [[1280, 800], [390, 844]] as const) {
+    it(`with every line whole at ${width}, wherever it is scrolled to`, async () => {
+      const { page, driver, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=lost' });
+      expect(await WholeLines.talk(page, driver)).toEqual([]);
+      expect(errors).toEqual([]);
+      await page.close();
+    }, 240000);
   }
 });

@@ -67,7 +67,7 @@ describe('the answer to a press, in the Spectrum', () => {
     expect(Answer.shown({ height: 300, from: 100, to: 200, whole: 500 })).toBe(0);
   });
   it('says when more is told above what is shown, and below it', () => {
-    expect(Answer.css).toMatch(/\.zx-text\[data-above\]::before \{ content: '▲'/);
-    expect(Answer.css).toMatch(/\.zx-text\[data-more\]::after \{ content: '▼'/);
+    expect(Answer.css).toMatch(/\.zx-text\b[^{}]*\[data-above\]::before \{ content: '▲'/);
+    expect(Answer.css).toMatch(/\.zx-text\b[^{}]*\[data-more\]::after \{ content: '▼'/);
   });
 });

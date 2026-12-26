@@ -71,7 +71,10 @@ export class GeometryKit {
     if (r.height - shown[3]! <= 3) { return false; }
     for (let e: Element | null = el; e; e = e.parentElement) {
       if (getComputedStyle(e).overflowY === 'visible') { continue; }
-      const b = e.getBoundingClientRect();
+      // At its padding box, and below the head it holds stuck at its top (clip): a talk's clearances on a phone are
+      // its borders, and its rows, cut there under the sign that says so, had been named.
+      const b0 = e.getBoundingClientRect(), y = b0.top + e.clientTop;
+      const b = { top: Math.max(y, GeometryKit.stuck(e, el)), bottom: y + (e.clientHeight || b0.height) };
       // By what cuts it, never by a box that trims a hair of its font's own height (a row's words in their own box, at
       // an upright tablet's size: the row under the sign had been named a cut though its list said there was more).
       if (Math.max(0, b.top - r.top) + Math.max(0, r.bottom - b.bottom) > 3) { return !e.matches('[data-more], [data-above]'); }

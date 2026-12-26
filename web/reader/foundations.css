@@ -209,3 +209,23 @@ button.card-face:focus-visible { outline: 1px solid var(--edge-strong); outline-
 .card-whole-painting { display: block; max-width: 100%; max-height: calc(100dvh - 88px); object-fit: contain; }
 .card-whole-name { margin: 0; font: 500 13px/1.3 var(--do); letter-spacing: var(--track-label);
   text-transform: uppercase; color: var(--ivory); }
+/* ---- What goes on past the edge of a column that scrolls (Scrolled: data-more, data-above). A line is shown whole or
+   not at all: a band of the column's own ground (--cover), as tall as the line it would cut (--cut-foot, --cut-head),
+   holds the sign that there is more, at the foot and at the head, a small chevron in the meta ink, no Atlas colour
+   (OR-10892). A sticky band keeps within the column's padding, so it is set back over it (--pad-foot, --pad-head), to
+   the column's very edge: a sliver of the next line had shown past it. A place's telling, a fight's, a sheet of the
+   Book with its menu's lists and cards, and a conversation, at a desk what is said and upright the whole page (its head
+   the speaker's: talk.css). ---- */
+:root { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M2 1.5l5 5 5-5' fill='none' stroke='%23ECE6D9' stroke-opacity='.8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --sign-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M2 6.5l5-5 5 5' fill='none' stroke='%23ECE6D9' stroke-opacity='.8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:is(.world-page.scale-scene .told-col, .fight .telling > .beat, .talk, .talk .dialogue, [data-sheet] > .book,
+  .sheet-menu > :is(.sheet-list, .note-cards, .pack-scroll))[data-more]::after,
+:is(.world-page.scale-scene .told-col, .fight .telling > .beat, .talk .dialogue)[data-above]::before {
+  content: ''; position: sticky; z-index: 1; flex: none; display: block; pointer-events: none;
+  background: var(--sign) no-repeat 50% calc(100% - 3px) var(--cover, var(--ground)); }
+:is(.world-page.scale-scene .told-col, .fight .telling > .beat, .talk, .talk .dialogue, [data-sheet] > .book,
+  .sheet-menu > :is(.sheet-list, .note-cards, .pack-scroll))[data-more]::after { bottom: calc(-1 * var(--pad-foot, 0px));
+  height: var(--cut-foot, 14px); margin: calc(-1 * var(--cut-foot, 14px)) 0 0; }
+:is(.world-page.scale-scene .told-col, .fight .telling > .beat, .talk .dialogue)[data-above]::before {
+  top: calc(-1 * var(--pad-head, 0px)); height: var(--cut-head, 14px); margin: 0 0 calc(-1 * var(--cut-head, 14px));
+  transform: scaleY(-1); }

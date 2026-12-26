@@ -1,3 +1,5 @@
+import { Scrolled } from './scrolled';
+
 // What a conversation brings into view: its first words as it opens, and as it goes on the answer, with taking your
 // leave at its foot. Upright, one page scrolls whole, the likeness over it (web/reader/talk.css).
 export class TalkScroll {
@@ -5,13 +7,13 @@ export class TalkScroll {
   static roomForLeave(leaveBottom: number, viewBottom: number, replyTop: number, viewTop: number): number {
     return Math.min(Math.max(0, leaveBottom - viewBottom), Math.max(0, replyTop - viewTop));
   }
-  // Where what is said comes into view: beneath the likeness and the speaker's card that stay over it, or beneath the
-  // glass's clearance.
+  // Where what is said comes into view: beneath the likeness and the speaker's card that stay over it, and the sign
+  // under them that more was said (Scrolled), or beneath the glass's clearance.
   static head(box: HTMLElement): number {
     const stays = [...box.querySelectorAll<HTMLElement>('.sitter, .speaker')].map(e => ({ e, at: getComputedStyle(e) }))
       .filter(({ at }) => at.position === 'sticky').map(({ e, at }) => (Number.parseFloat(at.top) || 0) + e.offsetHeight);
-    return box.getBoundingClientRect().top + (stays.length ? box.clientTop + stays.reduce((a, b) => Math.max(a, b))
-      : box.clientTop + (Number.parseFloat(getComputedStyle(box).scrollPaddingTop) || 0));
+    return box.getBoundingClientRect().top + box.clientTop + (stays.length ? Scrolled.sign + Math.max(...stays)
+      : (Number.parseFloat(getComputedStyle(box).scrollPaddingTop) || 0));
   }
   // The lowest a row is read whole: above the fade at the foot, and the glass's clearance under it.
   static foot(box: HTMLElement): number {
