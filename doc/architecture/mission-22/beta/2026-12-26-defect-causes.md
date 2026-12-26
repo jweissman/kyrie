@@ -38,7 +38,9 @@ question fifty-seven times. Beside it, `timed` (line 75) lets a camp be led agai
   when a sleep will do good. OR-8071 is not of this cause: it wants the care to say that no healer can be paid.
 - Twelve lives of a hundred acts, before and after: a lead taken again where it was taken 189 times and then 168, a
   third time or more 50 and 39, within ten acts 103 and 87, pages with nothing led 1 and none, aims finished 111 and
-  109. The page overrated it: most of what is led twice in these lives is led for a reason that had come.
+  109. The two that finished fewer (s48's warrior, thorn's cleric), read on to two hundred acts, finish 20 before and 21
+  after, and lead again 89 times and then 65. The page overrated it: most of what is led twice in these lives is led for a reason that
+  had come.
 - The first mend tried held too much. With any way out of a new room no longer the aim's, s0's warrior was led by a
   flute in a barrow's recess and finished 7 aims where it had finished 12.
 - A company come to a town by night with its aim's way at a risk is led in to a bed, and by the aim straight out again
@@ -98,8 +100,11 @@ listed by test/small/slice-stat-blocks (`owed`, line 38): sixteen of them, fourt
   guarded line that would be told whatever holds, and an effect a talk would never do, are refused at their line, and
   a choice marked `[once]` is done once. All 754 scripts and personas still lower. The next is OR-8053: scene-lint.ts
   swallows a file it cannot parse.
-- **8, keys.** OR-11177 names five writers above ground that draw without the world; with them go OR-8740, OR-10651
-  and R11-06. OR-1365, OR-792 and OR-8711 are caches, and harm nobody who plays one world at a time.
+- **8, keys.** The caches are mended (26 December). OR-1365 and OR-792 had been met by earlier landings. OR-8711 was
+  real: the canon read among one installation's kinds was given to the next, whose own kind of that name means another
+  thing (`ModuleCanon.parsed`); and an adventure's head was kept without how its declarations are written, as values
+  or as their Kyr (`AdventureHeads.kept`). Held by test/small/kind-definition-keys and test/small/heads-made. The
+  draws are left: OR-11177, OR-8740, OR-10651 and R11-06.
 - **9, long acts.** AR-15 is the cause, that a wait does not stop at a warning; BO-06, R9-05 and PL-04 are met by most
   lives. It wants a design, not a patch.
 
