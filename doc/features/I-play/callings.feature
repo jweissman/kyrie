@@ -4,10 +4,10 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Each calling with something of its own
 
-  Scenario: as a warrior: down under the stones, and by his own aim to the king's grave
+  Scenario: as a warrior: by his own aim to the second level under the stones, in three countries of four
     Spec: test/features/character/first-hour.pin.test.ts
     In: Character › Each calling's first hour
-    Test: as a warrior: down under the stones, and by his own aim to the king's grave
+    Test: as a warrior: by his own aim to the second level under the stones, in three countries of four
 
   Scenario: as a mage: down under the stones, with Light to see by
     Spec: test/features/character/first-hour.pin.test.ts

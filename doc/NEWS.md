@@ -116,11 +116,12 @@ unchanged: would a player willingly make a fifth expedition?
 - **A world made ahead** opens its first screen in about half the engine's time (OR-11262).
 - **The specs watch the world:** a run may be watched for what no act should ever do (a thing gone and nobody told, a
   word for one unmet), its breaches summed and never halting it (DR-428).
-
 - **An undertaking is kept to:** the page's leading holds the one thing chosen and comes back to it. Of twenty lives led
   a hundred moves, the middle one follows its undertaking for 37 moves where it had for 8, 93 foes are met where 51
   were, and the way past a band the company should beat is led to, not round (OR-11106, OR-11621, OR-11622). Four of the
   twenty come home with it done, and that is still the number to raise.
+- **A first fight comes sooner:** of twenty-four lives led, twenty have fought by their fortieth move, and they fight 58
+  times where they had 26 (OR-11676).
 - **A condition given a name** is read through its name by whatever an aim waits on, and an aim anyone may answer leads
   only to whoever answers all of it (OR-11559, OR-11550).
 - **The careful reader's worst faults** of its eleventh blind run are mended, twelve lesser ones with them, and ten that
