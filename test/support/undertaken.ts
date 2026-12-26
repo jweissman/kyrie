@@ -37,7 +37,7 @@ export class Undertaken {
   readonly kind: 'aim' | 'job' | 'favour';
   readonly of: string;
   readonly promised: string;
-  private readonly id: string;
+  readonly id: string;
   private constructor(private readonly session: PlaySession,
     taken: Pick<Undertaken, 'kind' | 'of' | 'promised'> & { id: string }) {
     ({ kind: this.kind, of: this.of, promised: this.promised, id: this.id } = taken);

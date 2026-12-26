@@ -452,6 +452,35 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         with: { name: "met-readings-${{ github.run_attempt }}", path: kyrie/met.jsonl, if-no-files-found: ignore }
+  # What becomes of what is undertaken (scripts/census/held-night.ts, OR-11282): the same sixteen lives, each aim and job
+  # held to until it is over, and each thread lost named with where it was lost (ratchets.json: held).
+  held:
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' held ') }}
+    name: "2 · what is undertaken"
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun scripts/heads-build.ts
+      - run: bun scripts/census/held-night.ts
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with: { name: "held-readings-${{ github.run_attempt }}", path: kyrie/held.jsonl, if-no-files-found: ignore }
   # The Atlas's honesty census (OR-10748): every mark of the rows led with, over the golden walk and the cold plays'
   # routes, pressed in a copy of the world and held to what it promises (ratchets.json: atlas-honesty.all). Each part
   # is held by itself; test/small/atlas-honesty holds the parts to every route.
@@ -688,7 +717,7 @@ jobs:
     outputs:
       verdict: ${{ steps.stages.outputs.verdict }}
     if: always()
-    needs: [suite, quality, quantity, paintings, earnings, met, honesty, starts, kyr-lint, play, long, browser, webkit, tour]
+    needs: [suite, quality, quantity, paintings, earnings, met, held, honesty, starts, kyr-lint, play, long, browser, webkit, tour]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults: { run: { working-directory: . } }
@@ -697,7 +726,7 @@ jobs:
         id: stages
         env: { NEEDS: "${{ toJSON(needs) }}", ONLY: "${{ inputs.only }}" }
         run: |
-          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","met","honesty","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
+          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","met","held","honesty","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
           bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour")) | not) | select(.value.result != "success") | select(env.ONLY == "" or .value.result != "skipped") | .key')
           # Publish exactly the stage names used by this gate before failing the job.
           verdict=${bad:-green}

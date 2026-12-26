@@ -181,7 +181,7 @@ Builders dispatch `ci.yml` only.
 | Stage | Jobs |
 |---|---|
 | 1 | `suite`: the `all` lane in 16 shards |
-| 2 | `quality` (the experience gate); `quantity` (the world gate); `paintings`, `starts` and `earnings` (quantity groups of their own); `met` (the census of led lives, below); `honesty` (every mark led with, pressed and held to its promise, in three parts); `kyr-lint` over every campaign and three drawn worlds, and the reference interpreter beside the runtime |
+| 2 | `quality` (the experience gate); `quantity` (the world gate); `paintings`, `starts` and `earnings` (quantity groups of their own); `met` (the census of led lives, below); `held` (the same lives, each aim and job held to until it is over, and each thread lost named: [held-night.ts](../../scripts/census/held-night.ts)); `honesty` (every mark led with, pressed and held to its promise, in three parts); `kyr-lint` over every campaign and three drawn worlds, and the reference interpreter beside the runtime |
 | 3 (evidence) | `play`: autoplay and the experiential matrix |
 | 4 | `long` (long descents); `browser` (the browser lane in 6 shards); `webkit` (the first hour in WebKit); `tour` (the reference hour, evidence) |
 | outside the funnel | `start-shield` (the badge of the start's time); `health` (the health page and the exit page, committed to main as health.json, health.md and STATUS.md's head). Windows, never gates. |
