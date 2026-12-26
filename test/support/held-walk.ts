@@ -46,7 +46,6 @@ export class HeldWalk {
     const followed = this.player.glanced.screen.aims?.find(a => a.followed)?.id;
     return acts.find(a => this.undertaken.serves(a, followed)) ?? acts.find(a => !a.command?.startsWith('follow:'));
   }
-  // Whether the page leads for a bed or a cure.
   private note(): boolean {
     const g = this.player.glanced, { glance, screen } = g, session: PlaySession = this.player.s;
     this.logged = this.player.log.length;
@@ -54,6 +53,6 @@ export class HeldWalk {
       ...this.undertaken.given(g), follows: screen.aims?.find(a => a.followed)?.id ?? '',
       rows: (glance.offer?.primary ?? glance.acts).map(a => `${a.continues ? '*' : ''}${a.label}`),
       said: glance.continuance?.said ?? '', pressed: '' });
-    return ['night', 'hurt', 'exposed', 'hungry'].includes(glance.acts[0]?.why ?? '') || !!screen.expedition.weary;
+    return Crossings.need(g);
   }
 }

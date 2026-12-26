@@ -12,17 +12,17 @@ class Lives {
   }
   static readonly three = [
     this.of('a mage', { foes: ['wolf'], things: ['rope', 'torch'], back: 30, deeds: { go: 60 }, known: ['cure', 'light'],
-      cast: ['cure'], fieldCast: ['cure', 'light'], asked: { lore: 2 }, aimless: 5 }),
+      cast: ['cure'], fieldCast: ['cure', 'light'], asked: { lore: 2 }, came: { got: 18, empty: 12 }, aimless: 5 }),
     this.of('a warrior', { foes: ['wolf', 'beetle'], things: ['torch'], back: 10, deeds: { go: 40 },
-      crossed: { out: 10 }, asked: { lore: 1, stealth: 1 }, fell: true, unled: { 'beyond the company': 20, other: 4 } }),
+      crossed: { out: 10 }, came: { empty: 4, rest: 6 }, asked: { lore: 1, stealth: 1 }, fell: true, unled: { 'beyond the company': 20, other: 4 } }),
     this.of('a thief', { foes: ['wolf', 'beetle', 'troll'], things: ['torch', 'rope', 'candle'], back: 20, deeds: { go: 50 },
-      crossed: { 'advance gold': 12, out: 8 }, unled: { 'beyond the company': 9 }, aimless: 30 })];
+      crossed: { 'advance gold': 12, out: 8 }, came: { empty: 7, way: 13 }, unled: { 'beyond the company': 9 }, aimless: 30 })];
 }
 describe('what led lives meet, read every night', () => {
   it('counts the kinds a middling life meets, the kinds any did, and what of its acts was walking', () => {
     expect(MetNight.read(Lives.three)).toEqual({ foes: 2, 'foes all': 3, things: 2, 'things all': 3, sites: 1,
-      'spells known': 0, 'spells cast': 0, 'spells cast all': 2, walked: 50, 'crossed again': 20, unled: 9, aimless: 5,
-      'ran out': 0, fell: 1 });
+      'spells known': 0, 'spells cast': 0, 'spells cast all': 2, walked: 50, 'crossed again': 20, 'ground lost': 7, unled: 9,
+      aimless: 5, 'ran out': 0, fell: 1 });
     expect(MetNight.asked(Lives.three)).toEqual([['lore', 3], ['stealth', 1]]);
   });
   // An intention made and its thread lost (OR-11282): what the page said of it, most first.
@@ -45,7 +45,15 @@ describe('what led lives meet, read every night', () => {
     expect(MetNight.crossed(Lives.three)).toEqual([['out', 18], ['advance gold', 12]]);
     const now = MetNight.read(Lives.three), said = MetNight.table(Lives.three, now, now);
     expect(said).toContain('Led back over their own ground by: out 18, advance gold 12.');
-    expect(said).toContain('- a warrior: 100 moves, 10 in a hundred of them back, fell');
+    expect(said).toContain('- a warrior: 100 moves, 10 in a hundred of them back, 4 for nothing, fell');
+  });
+  // A return with the bell in hand read as wandering (OR-11283).
+  it('tells coming back from wandering back, and holds the wandering alone', () => {
+    expect(MetNight.came(Lives.three)).toEqual([['empty', 23], ['got', 18], ['way', 13], ['rest', 6]]);
+    const now = MetNight.read(Lives.three);
+    expect(MetNight.table(Lives.three, now, now)).toContain(
+      'Come back to it: ground lost 23, with something got or an aim taken up 18, by a new way 13, for a bed or a cure 6.');
+    expect(MetNight.short(now, { ...now, 'ground lost': 5 })).toEqual(['ground lost: 7, kept 5']);
   });
   it('names what is placed in the world and met by none of them', () => {
     const { things } = MetNight.unmet(Lives.three);

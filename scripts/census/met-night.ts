@@ -2,6 +2,7 @@ import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { Canon } from '../../src/canon/canon';
 import { Ratchets } from '../ratchet-ledger';
 import type { RatchetLedger } from '../ratchet-merge';
+import type { Crossed } from '../../test/support/crossings';
 import { ItemPipeline } from './item-pipeline';
 import { Met, type Life } from './met';
 
@@ -15,7 +16,10 @@ export class MetNight {
   static readonly slack = 0.1;
   static readonly rising = ['foes', 'foes all', 'things', 'things all', 'sites', 'spells known', 'spells cast',
     'spells cast all'];
-  static readonly falling = ['walked', 'crossed again', 'unled', 'aimless', 'ran out', 'fell'];
+  static readonly falling = ['walked', 'crossed again', 'ground lost', 'unled', 'aimless', 'ran out', 'fell'];
+  // How the company came back to a place, in words.
+  static readonly kinds: Record<Crossed, string> = { got: 'with something got or an aim taken up', changed: 'the place changed',
+    rest: 'for a bed or a cure', way: 'by a new way', empty: 'ground lost' };
   static median(xs: readonly number[]): number {
     const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
     return s.length % 2 ? s[m]! : ((s[m - 1] ?? 0) + (s[m] ?? 0)) / 2;
@@ -29,6 +33,8 @@ export class MetNight {
   private static total(of: Record<string, number>): number { return Object.values(of).reduce((a, b) => a + b, 0); }
   // Kinds a middling life meets, and the kinds any of them did; walking, crossing again, an aim held with nothing
   // leading toward it (unled) and no aim held (aimless) as shares of its acts (%);
+  // ground lost: of the moves back, those with nothing got, nothing changed there, no rest wanted and no new way
+  // (Crossings, OR-11283; 'crossed again', every move back, is said beside it till 26 January);
   // and the lives that came to a page leading nowhere, or fell, before their moves were done (OR-11106, OR-11107).
   static read(lives: readonly Life[]): Record<string, number> {
     return { foes: this.middling(lives, l => l.foes.length), 'foes all': this.all(lives, l => l.foes).length,
@@ -38,6 +44,7 @@ export class MetNight {
       'spells cast all': this.all(lives, l => this.casts(l)).length,
       walked: this.middling(lives, l => this.share(l.deeds.go ?? 0, l)),
       'crossed again': this.middling(lives, l => this.share(l.back, l)),
+      'ground lost': this.middling(lives, l => this.share(l.came?.empty ?? 0, l)),
       unled: this.middling(lives, l => this.share(this.total(l.unled), l)),
       aimless: this.middling(lives, l => this.share(l.aimless, l)),
       'ran out': lives.filter(l => l.stopped).length, fell: lives.filter(l => l.fell).length };
@@ -56,6 +63,7 @@ export class MetNight {
   // by the reason the page gave, by how many moves.
   static asked(lives: readonly Life[]): [string, number][] { return this.summed(lives.map(l => l.asked)); }
   static crossed(lives: readonly Life[]): [string, number][] { return this.summed(lives.map(l => l.crossed)); }
+  static came(lives: readonly Life[]): [string, number][] { return this.summed(lives.map(l => l.came ?? {})); }
   static unled(lives: readonly Life[]): [string, number][] { return this.summed(lives.map(l => l.unled)); }
   private static summed(of: readonly Record<string, number>[]): [string, number][] {
     const sum = new Map<string, number>();
@@ -73,8 +81,9 @@ export class MetNight {
     return [`### What ${lives.length} led lives met`, '', '| Reading | Now | Kept |', '|---|---|---|',
       ...Object.entries(now).map(([k, n]) => `| ${k} | ${n} | ${kept[k] ?? 'none'} |`), '',
       `Led back over their own ground by: ${this.crossed(lives).map(([k, n]) => `${k} ${n}`).join(', ')}.`, '',
+      `Come back to it: ${this.came(lives).map(([k, n]) => `${this.kinds[k as Crossed]} ${n}`).join(', ') || 'never'}.`, '',
       `An aim held and nothing leading toward it: ${this.unled(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'never'}.`, '',
-      ...lives.map(l => `- ${l.life}: ${l.moves} moves, ${this.share(l.back, l)} in a hundred of them back${l.stopped
+      ...lives.map(l => `- ${l.life}: ${l.moves} moves, ${this.share(l.back, l)} in a hundred of them back, ${l.came?.empty ?? 0} for nothing${l.stopped
         ? `, stopped (${l.stopped.slice(0, 60)})` : ''}${l.fell ? ', fell' : ''}`), '',
       `Asked for in vain: ${this.asked(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'nothing'}.`, '',
       `Foes met: ${this.all(lives, l => l.foes).join(', ')}.`, '',

@@ -822,13 +822,14 @@ Feature: Testing instruments
 
   @OR-11283 @P2 @requirement
   Scenario: Coming back is told from wandering back
-    Wanted: The met census counts every place crossed again as ground lost, so a return with the bell in hand reads as
-      wandering. Told apart: crossed again with nothing changed; come back with something got, to be paid, to rest; come
-      back to a place that has changed; by another way | a review the owner passed on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)
-    Status: open (24 Dec)
-    How: each crossing read by what the company holds, owes and knows since it was last there; the kept number is the first
-      kind alone, the old one said beside it for a month
-    When: M22-beta, Instruments
+    Spec: test/small/met-night.test.ts
+    In: what led lives meet, read every night
+    Test: tells coming back from wandering back, and holds the wandering alone
+    Sources: a review the owner passed on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)
+    Status: closed (26 Dec, batch-1226a): each move onto ground already stood on is read by what the company has got, taken
+      up or been told since it was last there, by whether the place has changed, by the rest it is led to and by the way
+      it came (test/support/crossings); the night holds the first kind alone, ground lost, and says every move back
+      beside it till 26 January
 
   @OR-11285 @P3 @direction
   Scenario: A rule's conditions are tried in the order that costs least, however they are written

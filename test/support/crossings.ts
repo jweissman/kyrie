@@ -3,6 +3,7 @@ import type { PlaySession } from '../../src/session/play-session';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { LedAgain } from '../../src/presentation/led-again';
 import { Delta, type Changed } from 'kyr-lang';
+import type { Glanced } from './glanced';
 
 // A place come to again, by what the company has that it had not when it last left it (OR-11283: the met census counts
 // every place crossed again as ground lost, so that a return with the bell in hand reads as wandering):
@@ -32,9 +33,14 @@ export class Crossings {
     this.log = session.campaign.history.length;
     this.aims = this.held();
   }
+  // Whether the page leads for a bed or a cure.
+  static need({ glance, screen }: Pick<Glanced, 'glance' | 'screen'>): boolean {
+    return ['night', 'hurt', 'exposed', 'hungry'].includes(glance.acts[0]?.why ?? '') || !!screen.expedition.weary;
+  }
   // After a press: the places it left and came to, a journey's each in turn. need: the page led it for a bed or a cure.
-  after(need: boolean): void {
-    const c = this.session.campaign, press = ++this.press, aims = this.held();
+  // Answers with the place it ended at, where that had been come to before.
+  after(need: boolean): Crossing | undefined {
+    const c = this.session.campaign, press = ++this.press, aims = this.held(), from = this.here;
     for (; this.log < c.history.length; this.log++) {
       const event = c.history[this.log]!, way = /^\w+\(([^,)]+)/.exec(event.action)?.[1] ?? event.action;
       const to = Delta.facts(c.changed(event), 'at').find(([who]) => who === (c.playerActor ?? 'party'))?.[1];
@@ -48,6 +54,8 @@ export class Crossings {
       this.here = to;
     }
     this.aims = aims;
+    const last = this.all.at(-1);
+    return last?.back === press && last.place === this.here && this.here !== from ? last : undefined;
   }
   private by(place: string): Set<string> {
     return this.ways.get(place) ?? this.ways.set(place, new Set()).get(place)!;
