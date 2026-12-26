@@ -35,9 +35,10 @@ export class AdventureHearsay {
     const dir = requests[0]!.bundle.replace(/region\/module\.json$/, this.id), imports: Record<string, string> = {};
     const { text: kyr, ir } = ModuleSource.filed('hearsay.kyr', ModuleSource.written(() =>
       this.lines(town.id, this.order(region, told), imports)));
-    files[`${dir}/hearsay.kyr`] = kyr.join('\n'); files[`${dir}/hearsay.kyr.ir.json`] = ir!;
+    files[`${dir}/hearsay.kyr`] = kyr.join('\n');
+    if (ir) { files[`${dir}/hearsay.kyr.ir.json`] = ir; }
     files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'hearsay.kyr', rules: ['world'],
-      globals: ['party'], imports: Object.keys(imports), ir: { 'hearsay.kyr': 'hearsay.kyr.ir.json' },
+      globals: ['party'], imports: Object.keys(imports), ...ir ? { ir: { 'hearsay.kyr': 'hearsay.kyr.ir.json' } } : {},
       roles: Object.fromEntries(Object.keys(imports).map(n => [n, { type: this.kind(n) }])) });
     requests.push({ id: this.id, bundle: `${dir}/module.json`, imports });
   }

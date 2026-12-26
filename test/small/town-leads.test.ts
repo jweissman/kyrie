@@ -11,6 +11,7 @@ import { ClauseLoad } from '../../src/presentation/clause-load';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { AdventureHearsay } from '../../src/world/adventure-hearsay';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
+import { ModuleSource } from 'kyr-lang';
 import { AdventureCensus } from '../../scripts/adventure-census';
 import kept from '../../ratchets.json';
 
@@ -138,6 +139,21 @@ describe('what the town has heard of the country round', () => {
       expect(NarratorWords.heard(said!.split("'").slice(1, -1).join("'"), new Set([said!]), [])).toBe(true);
     }
     expect(text).not.toMatch(/Objective |Topic /);
+  });
+  it('is a module whose every file is there, its declarations written as values or as their Kyr', async () => {
+    const { region } = await WorldDrawings.of('s0', NodeBundleSource.shared);
+    const heads = Countries.provinces.map(c => ({ id: Provinces.install(c.id), bundle: '', head: true as const }));
+    const beside = [false, true].map(asText => {
+      const files: Record<string, string> = {}, was = ModuleSource.asText;
+      ModuleSource.asText = asText;
+      try { AdventureHearsay.into([{ id: 'region', bundle: 'w/region/module.json' }, ...heads], region, files); }
+      finally { ModuleSource.asText = was; }
+      const { ir = {} } = JSON.parse(files['w/hearsay/module.json']!) as { ir?: Record<string, string> };
+      const named = Object.values(ir).map(f => `w/hearsay/${f}`);
+      expect([...Object.keys(files), ...named].filter(f => !files[f])).toEqual([]);
+      return named.length;
+    });
+    expect(beside).toEqual([1, 0]);
   });
   it('says each as hearsay, tersely, with what is said of it and where its track leaves the wild', async () => {
     const { t, text } = await written();
