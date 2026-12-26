@@ -34,15 +34,21 @@ export class AimGold {
   // Gold on what is no step of the aim's: taken off, with what its way comes to said (AimStops).
   static misplaced(c: AimCase): Answer | undefined { return c.gold ? this.off(c, c.stops.of(c.gold)) : undefined; }
   private static off(c: AimCase, ended?: Ended): Answer {
-    const acts = this.risks(c, c.gold) ? this.ranked(c.acts, c.gold!) : c.acts;
+    const acts = this.risks(c, c.gold) ? this.answered(c, c.gold!) : c.acts;
     return { again: { ...c.at, acts: AimAnswer.ungilded(acts, c.gold), ...ended ? { ended } : {} } };
   }
-  // First of the four as the gold, a step that risks a fight goes back after what is more urgent (Promotion.tiers):
-  // the little dragons over the hall of doors warned a mage of k7 off, and before the driving off of them and the way
-  // back she was led to unsay the glyph past them, at which they fell on her and she died (OR-11709).
-  private static ranked(acts: readonly Promoted[], gold: Promoted): Promoted[] {
-    const rest = acts.filter(a => a !== gold), after = rest.findLastIndex(a => a.tier < gold.tier) + 1;
-    return [...rest.slice(0, after), gold, ...rest.slice(after)];
+  // First of the four as the gold, a step that risks a fight goes back after what answers the danger here, where that
+  // risks nothing the step does not: the little dragons over the hall of doors warned a mage of k7 off, and before the
+  // driving off of them she was led to unsay the glyph past them, at which they fell on her and she died (OR-11709).
+  // Never after a worse risk (a charge pelted from afar in the haulers' hall, a snare besides, talirawe's warrior dead
+  // of it), nor for the way back alone.
+  private static answered(c: AimCase, gold: Promoted): Promoted[] {
+    const own = this.graver(gold), first = c.acts.filter(a => a !== gold && a.tier < gold.tier && a.why !== 'retreat'
+      && this.graver(a).every(kind => own.includes(kind)));
+    return [...first, ...c.acts.filter(a => !first.includes(a))];
+  }
+  private static graver({ marks }: Promoted): string[] {
+    return marks.filter(m => !!m.ask || AimAnswer.grave.includes(m.kind)).map(m => m.kind);
   }
   // A way gold by the glance's reading is the step only where it goes on the lead's way, when it goes back to a
   // place already been to (AT-14: from the back-stone the gold had led back to the chamber the lead had come from,
