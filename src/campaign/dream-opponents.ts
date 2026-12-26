@@ -20,28 +20,7 @@ export class DreamOpponents {
   static of(c: Campaign): DreamOpponent[] {
     const world = c.world, party = c.playerActor, found = new Map<string, DreamOpponent>();
     if (!party) { return []; }
-    const known = new Set(['heardOf', 'knows'].flatMap(r => world.relates(r)
-      ? world.related(r, party).map(f => f.args[1]!) : []));
-    for (const event of c.history) {
-      const delta = c.changed(event);
-      for (const relation of ['heardOf', 'knows']) {
-        for (const [who, subject] of Delta.facts(delta, relation)) {
-          if (who === party && subject) { known.add(subject); }
-        }
-      }
-    }
-    const bands = c.readout.inhabitants;
-    for (const fact of known) {
-      for (const subject of [fact, ...world.relates('tellsOfFoe')
-        ? world.related('tellsOfFoe', fact).map(f => f.args[1]!) : []]) {
-        const kind = Bestiary.resolve(subject);
-        if (c.catalog.isBody(kind)) { this.add(c, found, { raceId: kind }, 'Heard of'); }
-        for (const id of bands[subject] ?? []) {
-          const { raceId, classId } = c.creatureStore.peek(id);
-          this.add(c, found, { raceId, classId }, 'Heard of');
-        }
-      }
-    }
+    this.reports(c, found, party);
     for (const event of c.history) {
       const cast = event.foes ?? this.earlier(c, event);
       for (const f of cast) { this.add(c, found, f, 'Faced'); }
@@ -55,6 +34,38 @@ export class DreamOpponents {
       found.set('mirror', { id: 'mirror', name: 'Your doubles', source: 'Beaten at the glass' });
     }
     return [...found.values()].sort((a, b) => a.name < b.name ? -1 : Number(a.name > b.name));
+  }
+  private static reports(c: Campaign, found: Map<string, DreamOpponent>, party: string) {
+    const world = c.world;
+    const reports = ['heardOf', 'knows', 'forewarned'];
+    const known = new Set(reports.flatMap(r => world.relates(r)
+      ? world.related(r, party).map(f => f.args[1]!) : []));
+    for (const event of c.history) {
+      const delta = c.changed(event);
+      for (const relation of reports) {
+        for (const [who, subject] of Delta.facts(delta, relation)) {
+          if (who === party && subject) { known.add(subject); }
+        }
+      }
+    }
+    for (const fact of known) {
+      const subjects = world.relates('tellsOfFoe') ? world.related('tellsOfFoe', fact).map(f => f.args[1]!) : [];
+      for (const subject of [fact, ...subjects]) { this.report(c, found, subject); }
+    }
+  }
+  private static report(c: Campaign, found: Map<string, DreamOpponent>, subject: string) {
+    const kind = Bestiary.resolve(subject);
+    if (c.catalog.isBody(kind)) { this.add(c, found, { raceId: kind }, 'Heard of'); }
+    const members = c.readout.inhabitants[subject] ?? [];
+    for (const id of members) {
+      const { raceId, classId } = c.creatureStore.peek(id);
+      const body = { raceId, ...classId ? { classId } : {} };
+      this.add(c, found, body, 'Heard of');
+      if (id === members[0]) {
+        const name = c.module.entities.find(e => e.id === subject)?.name;
+        if (name) { found.set('band:' + subject, { id: 'band:' + subject, name, body, source: 'Heard of' }); }
+      }
+    }
   }
   private static add(c: Campaign, found: Map<string, DreamOpponent>, body: NonNullable<DreamOpponent['body']>,
     source: DreamOpponent['source']) {
