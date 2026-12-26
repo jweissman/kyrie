@@ -33,10 +33,10 @@ PEN. Both at nine. They were at four when old Mistress Veale had it, and her and
 *He shrugs.*
 PEN. Neither of them has said the number to the other. They think the number is a secret.
 > [id pen_stone] [once] [if you know stone_seen] [when quantity(actor, gold) >= 1] Ask Pen about the stone on the drying green
-PEN (and takes it). A penny. There's no list it's on. A pear gets left there, the first hard frost, every year, by who I couldn't tell you, and the snow won't lie on it. I've seen Mistress Veale go the long way round it with the sheets, like there was a person sitting down.
+PEN (and takes it). A penny. There's no list it's on. A pear gets left there, the first hard frost, every year, by who I couldn't tell you, and the snow won't lie on it. I've seen Mistress Veale go the long way round it with the sheets.
 (Decrease quantity(actor, gold) by 1.)
 > [id pen_song] [once] Ask Pen what the drove sings
-PEN. The toll-song. The No-song. And then the Wassail, at the end, that everybody knows, with the bit missing. Old Madam in the steam-room says there was a third part. Nobody's heard it. Do not ask her to sing it, she will, and then you'll never get your hands clean of it.
+PEN. The toll-song. The No-song. And then the Wassail, at the end, that everybody knows, with the bit missing. Old Madam in the steam-room says there was a third part. Nobody's heard it.
 ---
 // Maud Veale: the Hot Side. Cold on the surface, warm underneath; speaks as she folds.
 PERSON maud: Maud Veale, at hot_hall
@@ -89,7 +89,7 @@ NESTA. In the morning there was frost in his eyebrows. I had the first course of
 NESTA. She never said sorry. A word. I would have taken the word.
 (learn wall_history)
 > [id nesta_cooler] [once] Ask Nesta why the water is not as hot as it was
-NESTA (delighted and furious). The Hot Side's going. Not mine. Mine's meant to be cold, that's the point of it. Veale opens her wheel up, I hear it, I know the sound of that woman's pipe the way I know my own cough, and I take what I have always taken.
+NESTA (delighted and furious). The Hot Side's going. Not mine. Mine's meant to be cold, that's the point of it. Veale opens her wheel up, I hear it, I know the sound of that woman's pipe, and I take what I have always taken.
 > [id nesta_evidence] [once] [if you know overdraw_known] [when not evidenced(nesta)] Tell Nesta what the Throat shows
 *She listens to the end, and for once says nothing.*
 NESTA. Nine. It was four.
@@ -97,7 +97,7 @@ NESTA. Nine. It was four.
 NESTA. I haven't looked at that pointer since I turned it. If I close a notch and she doesn't, she keeps what I give her and thinks me soft.
 *A snort.*
 NESTA. So let her go first. I'll go second. I'm not proud.
-*She is entirely proud, and a little of it shows.*
+*She is entirely proud.*
 (Assert evidenced(nesta).)
 > [id nesta_cot] [once] [when tried(cot, looking)] Ask Nesta why her cot stands against the wall
 NESTA (and is gone through the plunge arch into the ice before the word has finished). The draught.
@@ -160,24 +160,24 @@ BROTHER. It is a hot room I am afraid of. A man in a hot room might forget himse
 > [id cuth_cold] [once] [if you know oath_known] Point out that the plunge is cold
 *He looks at the green water. He looks at the ice at its edge.*
 BROTHER CUTHWIN. Cold. It is very cold. It is, now that you say it, not a comfort at all.
-*A long pause, in which a man discovers a loophole and is slightly horrified by how much he likes it.*
+*A long pause, in which a man discovers a loophole.*
 BROTHER (he says). It is a mortification. It is a clear mortification. I could do it with a clear conscience, and clean.
 (Assert cuthwinWilling(party).)
 > [id cuth_go] [once] [when cuthwinWilling(party) and not cuthwinPlunged(party)] Ask Brother Cuthwin to try the plunge
-*He takes off the boots with his eyes shut, and then, one at a time, forty days. 'Do not watch,' says Brother Cuthwin, and goes in with a cry like a heron. There is a long silence, and then a sound you will not forget: a man laughing in cold water. 'It is a mortification!' he shouts. 'It is the best thing that has ever happened to me!'*
+*He takes off the boots with his eyes shut, and then, one at a time, forty days. 'Do not watch,' says Brother Cuthwin, and goes in with a cry like a heron. There is a long silence, and then a man laughing in cold water. 'It is a mortification!' he shouts. 'It is the best thing that has ever happened to me!'*
 (Assert cuthwinPlunged(party).)
 ---
 // Madam Ottoline Brightwell, in the steam.
 PERSON ottoline: Ottoline Brightwell, at steam
 Role "a retired contralto". Ancestry human. Peaceable. Pronouns she. Manner proud.
-*A stout old woman in a towel and a great many pearls reclines on the top bench with her eyes shut, and you hear her before you see her: a note so low and round it seems to come out of the stone. She stops.*
+*A stout old woman in a towel and a great many pearls reclines on the top bench with her eyes shut, singing a note so low and round it seems to come out of the stone. She stops.*
 OTTOLINE BRIGHTWELL. Don't stand in the door. You are letting the acoustic out.
 AGAIN:
 OTTOLINE BRIGHTWELL (in the steam). Ah. The traveller. Shut the door, dear, I was in the middle of a rest.
 ---
 SCENE ott-who with ottoline
 > [id ott_who] [once] Ask Ottoline who she is
-OTTOLINE (she says). Ottoline Brightwell, (beat) contralto to the Court at Dun Rìerdan for nineteen winters, and before that other places that do not bear repeating in a steam room. I am seventy-one and merely excellent. It is the hardest thing I have ever had to sing.
+OTTOLINE (she says). Ottoline Brightwell, (beat) contralto to the Court at Dun Rìerdan for nineteen winters, and before that other places. I am seventy-one and merely excellent.
 > [id ott_here] [once] Ask Ottoline why she comes to Seethe
 OTTOLINE. The Court was a very bad room. This is the best room in the north: stone, steam, a vault of exactly the right shape and nobody in it with any right to an opinion.
 *She sits up, and the pearls settle.*

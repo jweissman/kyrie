@@ -22,7 +22,7 @@ EVENT cold_reopens when day(clock) > dawnDone() and hour(clock) >= 6 and state(c
 (cold_valve is wide) (Retract reassured(nesta).)
 ---
 EVENT both_ease once when bothEased()
-*Through the floor, through the brick, you feel the pipes change their note together, as two voices do when they find the same pitch.*
+*Through the floor, through the brick, you feel the pipes change their note together.*
 (seep is easing) (Set heat() to min(5, heat() + 1).)
 ---
 EVENT dawn_cools_3 when day(clock) > dawnDone() and hour(clock) >= 6 and not bothEased() and heat() == 3
@@ -38,5 +38,5 @@ EVENT dawn_cools_1 when day(clock) > dawnDone() and hour(clock) >= 6 and not bot
 (Set heat() to 0.) (Set dawnDone() to day(clock).)
 ---
 EVENT dawn_warms when day(clock) > dawnDone() and hour(clock) >= 6 and bothEased()
-*At dawn both roofs smoke, steadily, the way a roof does that is not being asked for more than it has.*
+*At dawn both roofs smoke, steadily.*
 (Set heat() to min(5, heat() + 1).) (Set dawnDone() to day(clock).)

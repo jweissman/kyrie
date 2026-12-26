@@ -1,0 +1,75 @@
+---
+id: warmwall
+title: The Warm Wall
+flags: keeperHeard, stationed
+---
+// What there is to do at Seethe while the drove has the pool, one thing at a time, each held as the one before it ends:
+// the spring looked at, both keepers shown it, the duet that lets each trust the other, the two wheels turned at a word;
+// why there is a wall, and who lies on the drying green; Osric, on the step, before anything else from the hour he comes;
+// what he knows, told or kept; the wall; the last night; and Maud Veale, after it. Nothing is made up for the hours
+// when nobody at Seethe wants anything of a stranger.
+
+## Glossary
+the cause is known: knows(party, overdraw_known)
+Maud is shown: evidenced(maud)
+Nesta is shown: evidenced(nesta)
+the duet is heard of: knows(party, wassail_known)
+the duet is sung: songSung(party)
+each trusts the other: reassured(maud) and reassured(nesta)
+the keepers are at their wheels: stationed(party)
+the wheels are eased: state(hot_valve, eased) and state(cold_valve, eased)
+a man is on the step: at(osric, yard) and able(osric) and not warmed(osric)
+Maud has drawn the bar: maudOpens(party)
+he is by the cold stove: at(osric, cold_hall) and able(osric) and not warmed(osric)
+Maud will give water: maudWater(party)
+he is warm: warmed(osric)
+the tub is full: bucketsPassed() >= 4
+nobody is cold: warmed(osric) or onStepSince() == 0
+the quarrel is told of: knows(party, wall_history)
+the stone is seen: knows(party, stone_seen)
+Osric has come: onStepSince() > 0
+the burying is told of: knows(party, maud_secret)
+Nesta knows: softened(nesta)
+Maud knows: softened(maud)
+Osric has a dead man's word: knows(party, madoc_message) and not gethinHeard(party) and not droveGone(party) and (day(clock) < 3 or day(clock) == 3 and hour(clock) < 7)
+Gethin has it: gethinHeard(party)
+the maul is in hand: holding(party, wm_maul)
+the wall is open: state(wall, breached)
+the soak is over: fated(party)
+it is done: fated(party) or dead(osric)
+Maud is heard: keeperHeard(party)
+---
+## Aims
+wall_step: An old man sits on the step of the baths in the sleet, and will not knock. He will not last the night. Tell Maud Veale.; when a man is on the step and not Maud has drawn the bar; until Maud has drawn the bar; toward maud
+wall_bar: Maud has drawn the bar of the stoke door. Help the old man round to it.; when a man is on the step and Maud has drawn the bar; until he is warm; toward yard
+wall_tub: The Cold Side has soup for the old man, and no hot water. Ask Maud for four buckets.; when he is by the cold stove and not Maud will give water; until Maud will give water; toward maud
+wall_bucket: Pass the hot water through the hatch.; when he is by the cold stove and Maud will give water; until the tub is full; toward hot_wheel
+wall_spring: The water at Seethe is going cold, and each of its two keepers blames the other. Look where the spring comes up, at the head of the gill.; when nobody is cold and not it is done; until the cause is known; toward throat
+wall_maud: Both wheels stand at nine, and the spring cannot fill them. Show Maud Veale, on the Hot Side.; when nobody is cold and not it is done and the cause is known; until Maud is shown; toward hot_hall
+wall_nesta: Show Nesta Thaxter too, on the Cold Side.; when nobody is cold and not it is done and the cause is known and Maud is shown; until Nesta is shown; toward cold_hall
+wall_duet: Each would ease her wheel if she were sure of the other. Ottoline Brightwell, in the steam room, knew them before the wall.; when nobody is cold and not it is done and Maud is shown and Nesta is shown and not each trusts the other; until the duet is heard of; toward steam
+wall_song: Ask Ottoline to sing the old duet, where both Sides will hear it.; when nobody is cold and not it is done and Maud is shown and Nesta is shown and not each trusts the other and the duet is heard of; until the duet is sung; toward steam
+wall_wheels: Each keeper trusts the other, for tonight. Ask Maud to stand at her wheel while Nesta stands at hers.; when nobody is cold and not it is done and Maud is shown and Nesta is shown and each trusts the other and not the wheels are eased; until the keepers are at their wheels; toward hot_hall
+wall_word: Give the two keepers the word, at the hatch.; when nobody is cold and not it is done and the keepers are at their wheels; until the wheels are eased; toward hot_wheel
+wall_why: The wheels are down, and the wall still stands. Ask Nesta Thaxter why she built it.; when nobody is cold and not it is done and the wheels are eased; until the quarrel is told of; toward cold_hall
+wall_green: A headsman died on the step, and Nesta says that Maud never said sorry. Look behind the Hot Side, on the drying green.; when nobody is cold and not it is done and the wheels are eased and the quarrel is told of; until the stone is seen; toward green
+wall_pear: Somebody leaves a pear on the bare stone at the first hard frost of every winter. Stay, and see who comes.; when not it is done and the wheels are eased and the quarrel is told of and the stone is seen and not Osric has come; until Osric has come; toward party
+wall_osric: Ask Osric Sallis about the stone on the drying green.; when he is warm and not it is done and the wheels are eased and the quarrel is told of and the stone is seen; until the burying is told of; toward osric
+wall_drove: Osric has a hanged man's word for his brother, Gethin Hafren, and dares not be seen giving it. The steam room is dark at five in the morning.; when he is warm and not it is done and the wheels are eased and the burying is told of and Osric has a dead man's word; until Gethin has it; toward osric
+wall_tell: Maud carried the dead man in herself, and asked that Nesta should not hear of it. Nesta has blamed her for thirty-one years. Tell her, or keep it.; when he is warm and not it is done and the wheels are eased and the burying is told of and not Osric has a dead man's word; until Nesta knows; toward nesta
+wall_bed: Tell Maud that the bed is where it was.; when he is warm and not it is done and the wheels are eased and Nesta knows; until Maud knows; toward hot_hall
+wall_maul: Neither of them wants the wall now. Ask Nesta for her maul.; when he is warm and not it is done and the wheels are eased and Nesta knows and Maud knows and not the wall is open; until the maul is in hand; toward nesta
+wall_arch: Knock a doorway through the bricked arch, at the hot pool.; when he is warm and not it is done and the wheels are eased and Nesta knows and Maud knows and the maul is in hand; until the wall is open; toward hot_room
+wall_told: The drove goes down in the morning. Hear what Maud Veale has to say of it all.; when it is done; until Maud is heard; toward maud
+---
+// ── The Hot Side, after ────────────────────────────────────────────────────────────────────────────────────────
+SCENE maud-after with maud
+> [id maud_draught] [once] [when fated(party) and state(wall, breached)] Ask Maud what she will do about the draught
+MAUD. Thaxter wants a door in it. I want a curtain. There is a cot for you on whichever side you like, and it is not fourpence. Take the loaf.
+(+2 rations) (keeperHeard)
+> [id maud_even] [once] [when fated(party) and bothEased() and not state(wall, breached)] Ask Maud how the water is
+MAUD. Even. I have it through the hatch that hers is, too. There is a cot for you, and it is not fourpence. Take the loaf.
+(+2 rations) (keeperHeard)
+> [id maud_shut] [once] [when dead(osric) or fated(party) and not bothEased()] Ask Maud for a towel
+MAUD. There are none out. The Hot Side is shut, and I do not say whose doing it is. Mind the step.
+(keeperHeard)

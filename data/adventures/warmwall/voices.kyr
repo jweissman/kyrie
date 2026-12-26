@@ -4,15 +4,15 @@ Module warmwall "The Warm Wall" {
   Relation heardStep(group).
 
   Rule voice_step at yard when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(osric, yard) and watch(clock) >= onStepSince() + 12 and not warmed(osric) and not heardStep(party)
-    says "{?m} crouches by the man on the step and lifts an eyelid with a thumb. 'He is past shivering,' {?m} says, low. 'That is not resting. I have seen men sit like that on a field and not get up in the morning. Get him indoors, and I do not much mind whose door.'" {
+    says "{?m} crouches by the man on the step and lifts an eyelid with a thumb. 'He is past shivering,' {?m} says, low. 'I have seen men sit like that on a field and not get up in the morning. Get him indoors, and I do not much mind whose door.'" {
     Assert heardStep(party).
   }
   Use voice(green, calling_cleric,
-    "{?m} stands at the edge of the stone with a hand half raised, and lowers it. 'The Rì buries its headsmen outside the hallowed ground, and forbids their names in it,' {?m} says. 'Somebody has put this where nobody would look, and kept it clear of snow, and has not once been asked to. That is a grave tended by someone who knew exactly what the rule was.'") as voice_green.
+    "{?m} stands at the edge of the stone with a hand half raised, and lowers it. 'The Rì buries its headsmen outside the hallowed ground, and forbids their names in it,' {?m} says. 'Somebody has put this where nobody would look, and kept it clear of snow.'") as voice_green.
   Use voice(gill, calling_ranger,
-    "{?m} lays two fingers on the brown main, and then two on the green. 'Both of them are ticking fast,' {?m} says. 'Pipes tick like that when more is going through them than they were laid for. Whatever is at the top of this is being asked for more than it has.'") as voice_gill.
+    "{?m} lays two fingers on the brown main, and then two on the green. 'Both of them are ticking fast,' {?m} says. 'Whatever is at the top of this is being asked for more than it has.'") as voice_gill.
   Use voice(hot_wheel, calling_thief,
     "{?m} runs a thumbnail along the hatch's latch. 'Goose-grease on this side,' {?m} says, 'and lard on the other. Both within the week, and neither of them has ever used it.' {?m} lets the latch fall. 'Somebody is keeping a door in working order that nobody is allowed to go through.'") as voice_latch.
   Use voice(steam, calling_bard,
-    "{?m} hums a low note and lets it go, and listens to where it goes. 'It does not stop at that wall,' {?m} says slowly. 'There is a place in the vault where a voice passes through as if there were nothing there. Somebody built this room to be sung in from both ends at once.'") as voice_steam.
+    "{?m} hums a low note and lets it go, and listens to where it goes. 'It does not stop at that wall,' {?m} says slowly. 'Somebody built this room to be sung in from both ends at once.'") as voice_steam.
 }

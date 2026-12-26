@@ -1,0 +1,16 @@
+---
+id: warmwall
+title: The Warm Wall
+---
+// What the first town tells of it once it is over (countries.json, after).
+EVENT word_old when (fated(party) or dead(osric)) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_step_old when dead(osric) and not stale(word_step)
+(Assert stale(word_step).)
+---
+EVENT word_cold_old when fated(party) and not bothEased() and not stale(word_cold)
+(Assert stale(word_cold).)
+---
+EVENT word_door_old when fated(party) and state(wall, breached) and not stale(word_door)
+(Assert stale(word_door).)

@@ -3,6 +3,7 @@
   "source": [
     "site.kyr",
     "site.scene",
+    "aims.scene",
     "spring.kyr",
     "spring.scene",
     "folk.kyr",
@@ -14,7 +15,8 @@
     "endings.scene",
     "count.kyr",
     "count.scene",
-    "placed.kyr"
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -36,11 +38,21 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_step",
+    "word_cold",
+    "word_door"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_step",
+    "word_cold",
+    "word_door"
+  ]
 }

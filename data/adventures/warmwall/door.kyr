@@ -1,7 +1,7 @@
 Module warmwall "The Warm Wall" {
   // ── The second evening: a man at the gate who does not knock ──────────────────────────────────────────────────
   Relation warmed(group). Relation routeStoke(group). Relation routeCold(group). Relation routeHall(group).
-  Relation maudOpens(group). Relation maudWater(group). Relation droveGone(group). Relation gethinHeard(group).
+  Relation maudAsked(group). Relation wordGiven(group). Relation maudOpens(group). Relation maudWater(group). Relation droveGone(group). Relation gethinHeard(group).
   Relation songDone(group). Relation stoneHallowed(group). Relation pearSet(group). Relation lieTriedNesta(group). Relation lieTriedMaud(group).
   Relation fated(group). Relation fatedSpring(group). Relation fatedOsric(group). Relation fatedDrove(group). Relation fatedCuthwin(group). Relation fatedSong(group). Relation fatedPen(group).
   Kind wm_pear "a dried pear" is treasure worth 1 weighing 1 described "A pear dried whole on a string, brown and hard, with a small curl of stalk.".
@@ -26,7 +26,7 @@ Module warmwall "The Warm Wall" {
     On success { Assert reassured(nesta). Assert lied(party). }
     On failure { Assert lieTriedNesta(party). }
     Result "Nesta stares at you, and then at the wall. 'Has she,' she says. 'Has she, by God.' She takes her hands off her hips. 'Well. I'll not be second to that woman at anything.'".
-    Otherwise "Nesta stops with the kettle in the air. 'Has she,' she says. 'Then you will not mind if I go and look.' She does not go. The way she does not go is quite clear. You will not be believed about this again.".
+    Otherwise "Nesta stops with the kettle in the air. 'Has she,' she says. 'Then you will not mind if I go and look.' She does not go. You will not be believed about this again.".
   }
   Action lie_to_maud(actor: group, site: place) "Tell Maud that Nesta has already eased her wheel" {
     Speaker maud.
@@ -35,7 +35,6 @@ Module warmwall "The Warm Wall" {
     On success { Assert reassured(maud). Assert lied(party). }
     On failure { Assert lieTriedMaud(party). }
     Result "Maud Veale's hands stop. 'She has,' she says, as if reading it off a wall. 'In that case.' She squares the pile of towels very carefully. 'In that case it would be ungenerous not to.'".
-    Otherwise "'I would hear it from her wheel,' says Maud, 'and not from you.' She is not unkind. She is simply closed, like a book, and you were told the place was open.".
+    Otherwise "'I would hear it from her wheel,' says Maud, 'and not from you.' She is not unkind.".
   }
-  Relation maudAsked(group). Relation stationed(group). Relation wordGiven(group).
 }
