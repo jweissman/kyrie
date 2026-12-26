@@ -82,21 +82,22 @@ export class PlanSketch {
   // Gone over place by place, each with something amiss moved to a free cell about its neighbours, or changed about
   // with another, while the drawing is the better for it.
   mended(rounds: number): PlanSketch {
-    const at = [...this.at];
+    const at = [...this.at], amiss: number[] = [];
     let cost = this.whole(at);
     for (let round = 0, better = true; better && round < rounds; round++) {
       better = false;
       for (let i = this.of.stood; i < at.length; i++) {
-        const next = this.moved(at, i, cost);
-        if (next < cost) { cost = next; better = true; }
+        const next = this.moved(at, i, cost, amiss);
+        if (next < cost) { cost = next; better = true; amiss.length = 0; }
       }
     }
     return new PlanSketch(this.of, at, cost);
   }
-  // The best move of one place, made where it betters the drawing; what the drawing costs then.
-  private moved(at: (Cell | undefined)[], i: number, cost: number): number {
-    const from = at[i]!, amiss = this.faults(at, i), without = cost - amiss - PlanSketch.ground(this.box(at));
-    if (!amiss) { return cost; }
+  // The best move of one place, made where it betters the drawing; what the drawing costs then. amiss: what each place
+  // costs where it stands, as far as it is reckoned since the last one moved.
+  private moved(at: (Cell | undefined)[], i: number, cost: number, amiss: number[]): number {
+    const from = at[i]!, own = amiss[i] ??= this.faults(at, i), without = cost - own - PlanSketch.ground(this.box(at));
+    if (!own) { return cost; }
     let best = cost, to: { cell: Cell; j?: number } | undefined;
     for (const cell of new PlanSketch(this.of, at, without).near(i)) {
       if (this.least(i, cell) - this.cost + without >= best) { continue; }
@@ -105,10 +106,15 @@ export class PlanSketch {
       if (now < best) { best = now; to = { cell }; }
     }
     at[i] = from;
-    // Changed about with another, the ground it covers is the same.
+    // Changed about with another, the ground it covers is the same. The two cost no more now than each does by itself,
+    // and no less then than their ways' lengths: most are passed over by that alone.
     for (let j = this.of.stood; j < at.length; j++) {
-      const other = at[j]!;
       if (j === i) { continue; }
+      const other = at[j]!, both = own + (amiss[j] ??= this.faults(at, j));
+      at[i] = other; at[j] = from;
+      const least = cost - both + this.length(at, i) + this.length(at, j, i);
+      at[i] = from; at[j] = other;
+      if (least >= best) { continue; }
       const apart = cost - this.faults(at, i, j);
       if (apart >= best) { continue; }
       at[i] = other; at[j] = from;
@@ -118,6 +124,15 @@ export class PlanSketch {
     }
     if (to) { if (to.j !== undefined) { at[to.j] = from; } at[i] = to.cell; }
     return best;
+  }
+  // What the ways of one place cost by their length alone, but those to one other.
+  private length(at: readonly (Cell | undefined)[], i: number, but = -1): number {
+    let steps = 0;
+    for (const t of this.of.own[i]!) {
+      const p = at[t.a], q = at[t.b];
+      if (p && q && t.a !== but && t.b !== but) { steps += Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]) - 1; }
+    }
+    return PlanSketch.price.stretch * steps;
   }
   private whole(at: readonly (Cell | undefined)[]): number {
     let cost = PlanSketch.ground(this.box(at));
@@ -169,14 +184,17 @@ export class PlanSketch {
   }
   private crossed(at: readonly (Cell | undefined)[], s: Drawn, t: Drawn): number {
     if (s.a === t.a || s.a === t.b || s.b === t.a || s.b === t.b) { return 0; }
-    const [p, q, r, u] = [at[s.a], at[s.b], at[t.a], at[t.b]];
-    if (!p || !q || !r || !u) { return 0; }
-    const { turn, price } = PlanSketch;
-    return turn(p, q, r) * turn(p, q, u) < 0 && turn(r, u, p) * turn(r, u, q) < 0 ? price.cross : 0;
+    const p = at[s.a], q = at[s.b], r = at[t.a], u = at[t.b], { clear, turn } = PlanSketch;
+    if (!p || !q || !r || !u || clear(p[0], q[0], r[0], u[0]) || clear(p[1], q[1], r[1], u[1])) { return 0; }
+    return turn(p, q, r) * turn(p, q, u) < 0 && turn(r, u, p) * turn(r, u, q) < 0 ? PlanSketch.price.cross : 0;
   }
-  // Which side of the line from one cell to another a third is on.
+  // Whether two spans of a row or a column are clear of each other: most ways of a plan are, and none of those cross.
+  private static clear(this: void, a: number, b: number, c: number, d: number): boolean {
+    return (a > b ? a : b) < (c < d ? c : d) || (c > d ? c : d) < (a < b ? a : b);
+  }
+  // Which side of the line from one cell to another a third is on: below nothing, above it, or nothing on the line.
   private static turn(this: void, a: Cell, b: Cell, c: Cell): number {
-    return Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
   }
   // Whether a cell lies on the line between two others.
   private static on(c: Cell, p: Cell, q: Cell): boolean {
