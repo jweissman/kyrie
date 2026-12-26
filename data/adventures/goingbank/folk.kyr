@@ -4,7 +4,7 @@ Module goingbank "The Going Bank" {
   Kind gb_cord "Sabra's knotted cord" is treasure worth 1 weighing 1 described "A cord of green grass-twine, knotted along its length at uneven intervals, worn dark where a thumb has run it for forty years.".
   Action sabra_cord_ask(actor: group, site: place) "Tell Sabra that the boards show the Plait coming out shorter every year" {
     Speaker sabra.
-    Requires able(actor) and at(actor, site) and at(sabra, site) and knows(actor, boards_seen) and not knows(actor, cord_known).
+    Requires able(actor) and at(actor, site) and at(sabra, site) and knows(actor, boards_seen) and not knows(actor, cord_known) and not dawnCame(party).
     Resolve check(actor, insight, dc_hard).
     On success { Assert knows(actor, cord_known). Give gb_cord to actor. }
     Result "Sabra stops splicing. She puts her hand into her apron and takes out a cord of green twine, knotted all along, and lays it on the bench. 'Forty-one springs,' she says. 'One knot to a pace. I have never known what to do with it.'".
@@ -19,7 +19,7 @@ Module goingbank "The Going Bank" {
     Requires able(actor) and at(actor, site) and at(varnish, site) and at(actor, seam) and not pinsDown(party).
     Time 20 minutes.
     On success { Assert pinsDown(party). Assert knows(actor, walker_known). Assert at(varnish, taproom). }
-    Result "Varnish holds the lamp up, and says nothing for a long time. The wall rises, the height of a house, and falls. He puts out his hand, palm flat, and takes it away again. 'That is not an abutment,' he says. He goes up the ladder without the lamp, and is heard setting the crate in the taproom corner, and not opening it.".
+    Result "Varnish holds the lamp up, and says nothing for a long time. The wall rises, the height of a house, and falls. He puts out his hand, palm flat, and takes it away again. 'That is not an abutment,' he says. He goes up the ladder without the lamp.".
   }
   Action varnish_east(actor: group, site: place) "Tell Varnish what you saw in the Seam, and ask him not to drive the pins" {
     Speaker varnish.
@@ -30,7 +30,7 @@ Module goingbank "The Going Bank" {
     Otherwise "Varnish shakes his head, not unkindly. 'A man with a pin does not argue with a man with a feeling,' he says.".
   }
   Topic say_ride with osbel "Say Ketter should keep its hill, and ride it to the sea" answering osbel_choice when knows(actor, sea_known) {
-    Says "He is quiet. 'Ride it,' he says. 'Ride it. Like a boat.' Something in his face is tried on, and it fits. 'The hay will go. The wells will shift. We will lose the bell.' He turns to the green. 'I will say it from the church step. Tell Meggan.'".
+    Says "He is quiet. 'Ride it,' he says. 'Ride it. Like a boat. The hay will go. The wells will shift. We will lose the bell.' He turns to the green. 'I will say it from the church step. Tell Meggan.'".
     On discuss { Assert ketterRides(party). }
   }
   Topic say_cross with osbel "Say Ketter should cross to the Lip while it can" answering osbel_choice when true {

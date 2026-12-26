@@ -1,0 +1,16 @@
+---
+id: goingbank
+title: The Going Bank
+---
+// What the first town tells of it once it is over (countries.json, after).
+EVENT word_old when dawnCame(party) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_torn_old when dawnCame(party) and state(pin_iron, staked) and not stale(word_torn)
+(Assert stale(word_torn).)
+---
+EVENT word_ride_old when dawnCame(party) and ketterRides(party) and not state(pin_iron, staked) and not stale(word_ride)
+(Assert stale(word_ride).)
+---
+EVENT word_crossed_old when dawnCame(party) and ketterCrosses(party) and lineRoped(party) and not state(pin_iron, staked) and not stale(word_crossed)
+(Assert stale(word_crossed).)

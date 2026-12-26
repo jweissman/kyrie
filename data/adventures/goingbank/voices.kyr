@@ -10,5 +10,5 @@ Module goingbank "The Going Bank" {
   Use voice(drum_ridge, calling_bard, lesson: drum_known,
     "{?m} hums a low note, and the stone hums it back, a long breath later, a little flat. 'That is not an echo,' {?m} says. 'An echo is the same note. That is an answer.'") as voice_bard.
   Use voice(churchyard, calling_cleric, lesson: cairns_known,
-    "{?m} walks the rows slowly, reading the lean of the stones. 'The oldest graves are on the Lip side, and the newest at the sea side,' {?m} says. 'The sexton has reset the markers three times. See the old holes. Nobody here has said why, and they have been burying toward the east for three hundred years, as if toward a place that kept moving.'") as voice_cleric.
+    "{?m} walks the rows slowly, reading the lean of the stones. 'The oldest graves are on the Lip side, and the newest at the sea side,' {?m} says. 'The sexton has reset the markers three times. See the old holes. Nobody here has said why, and they have been burying toward the east for three hundred years.'") as voice_cleric.
 }

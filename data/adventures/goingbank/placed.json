@@ -2,6 +2,7 @@
   "version": 1,
   "source": [
     "site.scene",
+    "aims.scene",
     "site.kyr",
     "folk.scene",
     "folk.kyr",
@@ -12,7 +13,8 @@
     "endings.kyr",
     "count.scene",
     "count.kyr",
-    "placed.kyr"
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -36,11 +38,21 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_torn",
+    "word_ride",
+    "word_crossed"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_torn",
+    "word_ride",
+    "word_crossed"
+  ]
 }

@@ -1,0 +1,85 @@
+---
+id: goingbank
+title: The Going Bank
+flags: lipHeard, stoneStruck, wed, lineRoped
+---
+// What there is to do about the Gape in the three days before the Plait parts, one thing at a time, each held as the one
+// before it ends whatever order they are done in: why the bridge comes short, what the far bank is, Sabra told of it, the
+// pins kept out, Ketter told and its choice made, the hill or the hand-line, the wedding, the near side of the Gape by
+// first light, and Sabra at the edge of it.
+
+## Glossary
+the span holds: not dawnCame(party)
+the boards are read: knows(party, boards_seen)
+the wall is seen: knows(party, walker_known)
+Sabra is told: sabraTold(party)
+the villages are gathered: gathered(party)
+the pins are heard of: knows(party, pins_known)
+Varnish is by the fire: at(varnish, taproom) and not pinsDown(party)
+Varnish is on the ledge: at(varnish, seam)
+Varnish is on the shelf: at(varnish, landing) and not pinsDown(party) and not state(pin_iron, staked)
+the pins are given up: pinsDown(party)
+the pins are in: state(pin_iron, staked)
+the Lip is done with: sabraTold(party) and (pinsDown(party) or at(varnish, landing)) or gathered(party)
+Ketter is told: reeveTold(party)
+the hill's way is known: knows(party, sea_known)
+Osbel has asked: knows(party, ketter_choice)
+Ketter has chosen: ketterRides(party) or ketterCrosses(party)
+the hill is to be told: ketterRides(party) and not stoneStruck(party) and (day(clock) < 3 or hour(clock) < 21)
+the stone is struck: stoneStruck(party)
+the line is to be laid: ketterCrosses(party) and not lineRoped(party)
+the line is laid: lineRoped(party)
+the two are wed: wed(party)
+the bank has gone: dawnCame(party)
+the company is on the Lip: within(party, lip)
+the company is in Ketter: within(party, ketter) or at(party, plait_east)
+Sabra is heard: lipHeard(party)
+---
+## Aims
+bank_boards: The bridge to Ketter is nine paces short, and nobody on Tarrow Lip will say why. Sabra Yarrow, who plaits it, keeps the boards.; when the span holds and not the wall is seen; until the boards are read; toward loft
+bank_wall: Every spring the far bank is further off. Look at it from the ledge, down the wall.; when the span holds and the boards are read; until the wall is seen; toward seam
+bank_sabra: The east bank breathes, and it walks. Tell Sabra Yarrow, who calls it frost.; when the span holds and the wall is seen and not the villages are gathered; until Sabra is told; toward loft
+bank_pins: The Lip has hired a pinwright, at the Long Pull. Ask him what he is to pin.; when the span holds and the wall is seen and Sabra is told and Varnish is by the fire; until the pins are heard of; toward taproom
+bank_fetch: Varnish means to drive nine iron pins into the far bank. He does not know that it is alive. Ask him to come and look.; when the span holds and the wall is seen and Sabra is told and the pins are heard of and Varnish is by the fire; until Varnish is on the ledge; toward taproom
+bank_lamp: Varnish is on the ledge. Hold the lamp for him.; when the span holds and Sabra is told and Varnish is on the ledge; until the pins are given up; toward seam
+bank_reeve: A hundred and forty people live on the hill that is leaving. Tell their reeve, Osbel Hendry, on Ketter green.; when the span holds and the wall is seen and the Lip is done with and not the villages are gathered; until Ketter is told; toward green
+bank_speak: Both villages are out on the Plait. Say to them what is under Ketter.; when the span holds and the wall is seen and the villages are gathered; until Ketter is told; toward join
+bank_where: Osbel will ask what his people should do. Old Meggan, at the drum-stone, may know where the hill is going.; when the span holds and Ketter is told and the Lip is done with and not Ketter has chosen; until the hill's way is known; toward drum_ridge
+bank_sea: Every ninety years the hill goes down to the sea. Take that to Osbel Hendry.; when the span holds and Ketter is told and the Lip is done with and the hill's way is known and not Ketter has chosen; until Osbel has asked; toward osbel
+bank_choice: Ketter can leave its hill, or ride it. Osbel Hendry waits for your word.; when the span holds and Ketter is told and the Lip is done with and the hill's way is known and Osbel has asked; until Ketter has chosen; toward osbel
+bank_shelf: Varnish is on Ketter's shelf, and drives his pins at dusk on the third day. Tell him what they will go into.; when the span holds and Ketter has chosen and Varnish is on the shelf; until the pins are given up; toward landing
+bank_pull: The pins are in, and under Ketter something holds its breath. Wrench them out before first light.; when the span holds and Ketter has chosen and the pins are in; until the pins are given up; toward landing
+bank_drum: The hill goes slower if it is told that it has passengers. Strike Meggan's stone, between five and nine of an evening.; when the span holds and the hill is to be told and the pins are given up; until the stone is struck; toward drum_ridge
+bank_line: Ketter's old and its children cannot cross on a bare rope. Lay a hand-line from the Join.; when the span holds and the line is to be laid and the pins are given up; until the line is laid; toward join
+bank_dusk: Tamsy Hendry and Fell Anstey are to be married on the Join at dusk on the third day, before both villages.; when the span holds and Ketter has chosen and the pins are given up and not the hill is to be told and not the line is to be laid; until the villages are gathered; toward party
+bank_wed: Fell Anstey is afraid of the Join. Stand witness for him and Tamsy.; when the span holds and Ketter has chosen and the pins are given up and the villages are gathered and not the hill is to be told and not the line is to be laid; until the two are wed; toward join
+bank_dawn: The Plait parts at first light. Cross back to Tarrow Lip, and see what the far bank does.; when the span holds and the two are wed; until the bank has gone; toward lip_end
+bank_round: The Plait is down, and you are on the far side of it. Walk back round the head of the Gape.; when the bank has gone and the company is in Ketter; until the company is on the Lip; toward green
+bank_told: The east bank has gone. Ask Sabra Yarrow, at the edge, what the Lip will do without it.; when the bank has gone and not the company is in Ketter; until Sabra is heard; toward lip_end
+---
+// ── The Lip, after ─────────────────────────────────────────────────────────────────────────────────────────────
+EVENT dawn_lip once when dawnCame(party)
+(pipit to lip_end) (sabra to lip_end) (fell to lip_end)
+---
+EVENT dawn_ketter_crossed once when dawnCame(party) and ketterCrosses(party)
+(osbel to lip_end) (tamsy to lip_end)
+---
+EVENT dawn_ketter_gone once when dawnCame(party) and not ketterCrosses(party)
+(osbel to green) (tamsy to green)
+---
+// Whoever is in Ketter when the Plait parts has no other way off it (OR-12044).
+SITUATION far-side at green
+* Walk round the head of the Gape to the Lip [id walk_round; when dawnCame(party); 24 hours]
+    *You climb down where the hill drags its heel, and walk a day and a night round the head of the Gape.*
+    (party to road)
+---
+SCENE sabra-after with sabra
+> [id sabra_rode] [once] [when dawnCame(party) and ketterRides(party) and not state(pin_iron, staked)] Ask Sabra what she counts now
+SABRA. Days, till they send word. You told me what the cord was for. Take a coil, and the last of the toll.
+(+1 rope) (5 gold more) (lipHeard)
+> [id sabra_crossed] [once] [when dawnCame(party) and ketterCrosses(party) and lineRoped(party) and not state(pin_iron, staked)] Ask Sabra where Ketter will sleep
+SABRA. In my loft, a hundred and forty of them. Your line held. Take it with you: there is nothing to cross to.
+(+2 rope) (lipHeard)
+> [id sabra_lost] [once] [when dawnCame(party) and (state(pin_iron, staked) or not ketterRides(party) and not (ketterCrosses(party) and lineRoped(party)))] Ask Sabra about the people on the hill
+SABRA. You read my cord, and I had not the wit to say it myself. (beat) No. I'll not sell you rope today.
+(lipHeard)

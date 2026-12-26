@@ -33,7 +33,7 @@ Module goingbank "The Going Bank" {
   Passage church_path "the churchyard path" is path between green and churchyard taking 3 minutes.
   Observe cairns_looked near cairns when tried(cairns, looking) "Each cairn was set on the line from the church door to the first bridge-post. Each is now a little east of it, and the oldest is a hundred paces east, on the brink of the Gape. The line was not moved. The ground under it was." teaches cairns_known.
   Discovery cairns_known "The cairns that were set on one line from church to bridge are each a little further east, the oldest a hundred paces. The ground is going east, not the cairns.".
-  Observe hide_looked near hide when tried(hide, looking) "You hold the lamp up to the east wall. The ribs rise, slowly, the height of a house, and fall. Warm water drips from the overhang. The wall shifts one thumb's width, left to right, in the time it takes to say a prayer." teaches walker_known.
+  Observe hide_looked near hide when tried(hide, looking) "You hold the lamp up to the east wall. The ribs rise, slowly, the height of a house, and fall. Warm water drips from the overhang. The wall shifts one thumb's width, left to right." teaches walker_known.
   Discovery walker_known "The east bank is the back of a living thing. It breathes, and it is going somewhere.".
   Discovery bank_going "The east bank is going east, a little further every year. The Plait comes out short because the ground is leaving it.".
   Discovery cord_known "Sabra Yarrow has kept a knotted cord forty years: one knot for each pace the Plait came out long on the west side. The knots run ten, twelve, fifty.".
@@ -42,7 +42,7 @@ Module goingbank "The Going Bank" {
   Discovery handline_known "A hand-line laid along the guide-rope would let anybody cross the gap, and Sabra Yarrow sells rope.".
   Discovery wedding_known "Tamsy Hendry and Fell Anstey are to be married on the Join at dusk on the third day, with both villages on the Plait.".
   Discovery kite_known "Bettony's kite flies east on the west wind at dusk, from five till eight. It lifts one at a time, and never the old.".
-  Discovery bettony_lost "Bettony Halloway built her kite after her husband went into the Grudge, where no rope was long enough to reach him.".
+  Discovery bettony_lost "Bettony Halloway built her kite after her husband went into the Grudge.".
   Discovery pins_known "Varnish crosses to the Ketter shelf at noon on the second day, and drives his nine pins at the hour of the wedding.".
   Discovery varnish_son "Magne Varnish has a boy of six at the Lip.".
   Discovery fell_afraid "Fell Anstey is afraid of the Join: of saying his vows in the middle of nothing.".

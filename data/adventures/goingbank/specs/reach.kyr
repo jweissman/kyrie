@@ -21,4 +21,11 @@ Module goingbank_reach "Goingbank, under the count" {
     Play "Show Osbel the old cord's account of the moving bank".
     Expect befell(redhand_broken).
   }
+
+  Spec far_side "whoever is in Ketter when the Plait parts can walk round to the Lip" seed "reach-goingbank" {
+    Given dawnCame(party).
+    Put party at green.
+    Play "Walk round the head of the Gape to the Lip".
+    Expect at(party, road).
+  }
 }
