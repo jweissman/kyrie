@@ -71,7 +71,7 @@ describe('the SRD fidelity census', () => {
       .toMatchObject({ grade: 'E3', mapped: 'color_spray', missing: [] });
     expect(records.find(r => r.id === 'scorching-ray')).toMatchObject({ grade: 'E1', mapped: 'scorching_ray' });
     expect(records.find(r => r.id === 'sound-burst')).toMatchObject({ grade: 'E3', mapped: 'sound_burst' });
-    expect(records.find(r => r.id === 'dispel-magic-greater')?.missing).toEqual(['effect.dispel.greater']);
+    expect(records.find(r => r.id === 'dispel-magic-greater')?.missing).toEqual([]);
     expect(records.find(r => r.id === 'antimagic-field')?.missing).toContain('effect.dispel.area');
     expect(records.find(r => r.id === 'true-resurrection'))
       .toMatchObject({ grade: 'E3', mapped: 'true_resurrection', missing: [] });
@@ -233,6 +233,11 @@ describe('SRD fidelity rows', () => {
       'summon_monster_iii', 'summon_monster_iii_divine', 'summon_monster_iv', 'summon_monster_iv_divine',
       'summon_monster_ix', 'summon_monster_ix_divine', 'summon_monster_v', 'summon_monster_v_divine',
       'summon_monster_vi', 'summon_monster_vi_divine', 'summon_monster_vii', 'summon_monster_vii_divine',
+      'blasphemy', 'dictum', 'holy', 'word_of_chaos',
+      'energy_drain_spell', 'energy_drain_divine', 'destruction', 'greater_dispel_magic',
+      'freezing_sphere', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
+      'irresistible_dance', 'freedom', 'waves_of_fatigue', 'waves_of_exhaustion',
+      'regenerate',
       'summon_monster_viii', 'summon_monster_viii_divine', 'time_stop', 'weird'].sort());
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',
       identity: 'unassessed' });

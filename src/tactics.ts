@@ -83,7 +83,7 @@ export class Tactics {
     for (const effect of ability.effects) {
       // What could not touch them counts for nothing (Color Spray's three effects, one for each band of Hit Dice, had
       // been counted all three at a rat).
-      if (effect.target !== 'self' && !Targeting.eligible(effect, target)) { continue; }
+      if (effect.target !== 'self' && !Targeting.eligible(effect, target, actor)) { continue; }
       switch (effect.kind) {
         case 'attack': case 'damage': case 'drain': {
           const all = effect.target === 'enemies' || effect.target === 'random enemies';

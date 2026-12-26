@@ -61,10 +61,10 @@ describe('clerical prayers in the press', () => {
   it('remedies reach filth fever, shaken companions and both forms of Slow', () => {
     const patient = friend();
     afflict(patient, 'filth_fever', 'fear', 'srd_shaken', 'slow', 'srd_slowed');
-    for (const id of ['cleanse', 'salt_at_the_door', 'seven_league_laces']) {
+    for (const id of ['cleanse', 'remove_fear', 'freedom']) {
       trial(priest(id), [patient]).cast(id, patient.id);
     }
-    expect(holds(patient)).toEqual(['courage', 'dodge']);
+    expect(holds(patient)).toEqual(['heartened']);
   });
   it('Darkness conceals both sides and Daylight sheds light without damage', () => {
     const ally = friend(), enemy = foe();

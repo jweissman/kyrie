@@ -2907,6 +2907,7 @@
     "test/small/mint-pay.test.ts": 3620,
     "test/spell-groups.test.ts": 3080,
     "test/arcane-corrections.test.ts": 1064,
-    "test/divine-corrections.test.ts": 1186
+    "test/divine-corrections.test.ts": 1186,
+    "test/high-magic.test.ts": 913
   }
 }

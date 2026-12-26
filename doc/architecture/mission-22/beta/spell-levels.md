@@ -1,21 +1,22 @@
 # Kyr spells by slot
 
-The eight schools and eighteen domains each have a new spell at every level in
-[the cycles](../../../../data/catalog/cycles.json). This pass compares those 260 spells with the
-[Revised 3.5 SRD tables](../../../../data/sources/srd35/spells.json) the project keeps. The example names belong to Kyr. The reference spells give a scale for the comparison. They confer no fidelity grade.
+[The cycles](../../../../data/catalog/cycles.json) share SRD and Orsino spells. The 55 original
+lessons left in them support the minor schools, light, sound, dreams, three lesser forms and the
+Mint. See [spell studies](spell-studies.md) for the source coverage. These examples use the
+[Revised 3.5 SRD](../../../../data/sources/srd35/spells.json) to judge their cost.
 
-| Slot | Kyr example | SRD comparison and the call |
+| Slot | Kyr example | Comparison |
 | --- | --- | --- |
-| 0 | Chaos Spark, Force Spark | Like Ray of Frost, a ranged touch for 1d3. Chaos also rolls the target and element. Anticipate gives only +1 on saves, as Resistance does. |
-| 1 | Lesser False Life | False Life costs a second-level slot and gives 1d10 plus caster level up to +10. Spend a first-level slot for 1d4+1 on the caster for three rounds. The old 15 points plus Constitution worked even on an ally. |
-| 2 | Deafening Note | Sound Burst can stun a group. This hits one foe for 2d6 and deafens. A single Fortitude save halves the damage and keeps hearing intact. |
-| 3 | Silencing Drain | At caster level five Vampiric Touch deals 2d6 on a melee touch. Here the drain heals instead of granting temporary life. Fortitude still protects the foe’s voice. |
-| 4 | Ice Spike | At caster level seven Fireball deals 7d6 in an area. Spend two dice and give up the area for two rounds of freezing. Fortitude halves the 5d6 and prevents freezing. |
-| 5 | Bone Storm | Flame Strike deals 9d6 when a cleric first casts it. Six dice leave room to shred armour on a failed Reflex save. |
-| 6 | Acid Rain | Chain Lightning’s first hit starts at 11d6. Acid Rain hits every foe equally and wards allies against acid, so each hit stays at 8d6 with Reflex for half. |
-| 7 | Elemental Cycle | Delayed Blast Fireball starts at 13d6. The cycle deals that much to one foe, rotating the element each time. |
-| 8 | Daybreak | Sunburst is especially dangerous to undead. Here a single Reflex save halves both the 6d6 burst and the extra 8d6 against undead. |
-| 9 | Compel Fealty, Summon Colossus | As with Dominate Monster, a save prevents control entirely. Kyr uses its charm save so immunity applies. The colossus arrives alone at level 17, without a party ward. |
+| 0 | Glass Chime | As with Ray of Frost, a ranged touch deals 1d3. A creature that hunts by sound takes another 1d2. The noise can give the caster away. |
+| 1 | Lesser False Life | False Life costs a second-level slot for 1d10 plus caster level up to +10. The lesser spell gives the caster 1d4+1 for three rounds. |
+| 2 | Deafening Note | Sound Burst can stun a group. The note hits one foe for 2d6 and deafens. Fortitude halves the damage and keeps hearing intact. |
+| 3 | Brief Paralysis | Hold Monster lasts a round per level with repeated saves. The shadow binds a living foe for one round on a failed Will save. |
+| 4 | Searing Lens | Fireball already deals 7d6 in an area at seventh level. The lens hits one foe for 5d6 with a chance of continued burning. |
+| 5 | Thunder Shield | Fire Shield lasts a round per level on the caster. The cloud guards an ally for four rounds. |
+| 6 | Mass Sunmark | Sunburst harms a crowd immediately. Sunmark needs another source of fire or radiance to exploit four rounds of vulnerability. |
+| 7 | Sonic Barrage | Delayed Blast Fireball starts at 13d6. Three random foes each risk 12d6 here. |
+| 8 | Beacon of Truth | True Seeing lasts a minute per level on one creature. The beacon reveals invisible foes to the whole company and wards it for five rounds. |
+| 9 | Solar Burst | Mass Heal restores ten points per level to each patient. Solar Burst heals for 6d6 and spends the rest of the spell on radiant damage. |
 
 ## Reading the comparison
 

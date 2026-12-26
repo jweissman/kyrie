@@ -2338,8 +2338,8 @@ Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-433, DR-434. Capability: II-w
 ### DR-436 · A spell of each level in each arcane school · 2026-12-25 · active
 
 "Let's focus on arcane spells" and "a spell of each level". Each school has a cycle from cantrip to ninth level.
-These are Kyr spells. The trade-off is breadth in the dungeon while the inherited spells keep their own fidelity
-judgments. Each spell must be available to its school and castable from a legal command with the right cost.
+~~These are Kyr spells. The trade-off is breadth in the dungeon while the inherited spells keep their own fidelity
+judgments.~~ (DR-449) Each spell must be available to its school and castable from a legal command with the right cost.
 Source: asks/2026-12-25-arcane-schools.md. Adds to: DR-325, DR-022. Capability: I-play/spellcasting.feature.
 
 ### DR-437 · A prayer of each level for every domain · 2026-12-25 · active
@@ -2347,7 +2347,7 @@ Source: asks/2026-12-25-arcane-schools.md. Adds to: DR-325, DR-022. Capability: 
 Give each faith in the catalog a cleric’s way and a cycle of prayers from cantrip to ninth level. A faith may
 already name its prayers by another word, as Order calls its prayers Law. Keep those names. Opening the remaining
 ways expands the choice at creation and changes some seeded clerics. Each way still has to serve a first outing.
-The new prayers are Kyr’s own, with the inherited spells judged separately.
+~~The new prayers are Kyr’s own, with the inherited spells judged separately.~~ (DR-449)
 Source: asks/2026-12-25-divine-domains.md. Adds to: DR-436, DR-022. Capability: I-play/spellcasting.feature.
 
 ### DR-438 · An item cycle meets its test in play · 2026-12-25 · active
@@ -2425,6 +2425,14 @@ Review the prayers of each clerical domain on the same terms as the arcane schoo
 Include shared versions and the prayers available to all clerics. Check targets, saves, numbers
 and conditions against the source, and exercise corrections in play.
 Source: asks/2026-12-25-divine-corrections.md. Adds to: DR-447. Capability: I-play/spellcasting.feature.
+
+### DR-449 · Source spells before new spells · 2026-12-25 · active
+
+Rebuild the cycles around SRD and Orsino spells. A specialist can study a spell of another school
+without changing the spell's own school. Keep original lessons for the minor schools, light, sound,
+dreams, the three lesser forms and the two calls of the Mint. A domain without a native cantrip
+teaches its first study. This changes the opening choices and gives up some unique prayers.
+Source: asks/2026-12-25-spell-pruning.md. Amends: DR-436, DR-437. Capability: I-play/spellcasting.feature.
 
 ## Done
 

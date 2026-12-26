@@ -40,8 +40,15 @@ export class ContentCycles {
       .map(f => this.json('data', 'catalog', 'items', f).items)) as Record<string, Row>;
   }
   static abilities(): Record<string, Row> {
-    return { ...this.json('data', 'catalog', 'orsino', 'abilities.json').abilities as Record<string, Row>,
+    const rows = { ...this.json('data', 'catalog', 'orsino', 'abilities.json').abilities as Record<string, Row>,
       ...this.json('data', 'catalog', 'abilities.json').abilities as Record<string, Row> };
+    // The grid needs only the inherited school and damage, and the slot on this list.
+    const versions = this.json('data', 'catalog', 'spell-versions.json') as Record<string, { from: string; level: number }>;
+    for (const [id, v] of Object.entries(versions)) {
+      const source = rows[v.from]!;
+      rows[id] = { ...source, spell: { ...source.spell as Row, level: v.level } };
+    }
+    return rows;
   }
   static variations(): Record<string, Row> {
     return this.json('data', 'catalog', 'variations.json').variations as Record<string, Row>;

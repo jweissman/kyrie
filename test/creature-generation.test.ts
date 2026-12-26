@@ -41,7 +41,7 @@ describe('compositional creature generation', () => {
     expect([low.base.maxSlots, high.base.maxSlots]).toEqual([[2], [4, 3]]);
     expect(low.state.slots).toEqual([2]);
     expect(high.base.abilities).toEqual(['defend', 'cure_minor', 'comprehend_languages_divine', 'obscuring_mist_divine',
-      'sanctify', 'steady_hands', ...spells]);
+      'sanctify', ...spells]);
     expect(new Content('attributes').generate('attributes', { strength: 18 }).strength).toBe(18);
   });
   it('keeps kind and class independent of allegiance, and a species free of any class', () => {

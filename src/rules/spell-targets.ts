@@ -28,7 +28,7 @@ export class SpellTargets {
     const available = area ? Positions.caught(actor, aim, area, fighters)
       .filter(f => !Effecting.given.modifiers(f).untargetable)
       : Targeting.candidates(effect.target, actor, fighters);
-    const eligible = available.filter(f => Targeting.eligible(effect, f));
+    const eligible = available.filter(f => Targeting.eligible(effect, f, actor, level));
     if ('all' in g && effect.target === 'enemies') { return eligible; }
     const caster = level ?? CastingLevel.of(actor, ActorValues.hitDice(actor));
     // All in the same burst are equally close. Break ties in encounter order.

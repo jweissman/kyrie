@@ -121,11 +121,14 @@ export class MonsterManual {
   }
   // What can make a creature other than its kind, one of each axis (data/catalog/variations.json).
   variations(): Section {
+    const rows = Object.entries(CreatureVariants.variations);
     return { id: 'variations', title: 'Variations', intro: ['A creature is its kind with any of these laid over it, one '
       + 'of each axis: an old great rat, a frost wolf, a great brood-mother of the cave spiders. An author gives them in a '
       + 'Person (Variant elder.); a generated country lays them on what dens where the hint holds.'],
     table: { head: ['Variation', 'Axis', 'Called', 'What is seen', 'Adds', 'Laid on where'],
-      rows: Object.entries(CreatureVariants.variations).map(([id, v]) => [id, v.axis, v.word, v.says,
+      // Spells on two lists share a title. Link to the version the creature actually uses.
+      refs: rows.map(([, v]) => (v.abilities ?? []).map(a => 'ability:' + a)),
+      rows: rows.map(([id, v]) => [id, v.axis, v.word, v.says,
         MonsterManual.adds(v) || '—', v.hint ?? 'never by chance: a story gives it']) } };
   }
   static adds(v: (typeof CreatureVariants.variations)[string]): string {

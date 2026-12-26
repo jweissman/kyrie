@@ -26,5 +26,17 @@
   "stoneskin_arcane": {"from": "stoneskin", "list": "Sor/Wiz", "level": 4},
   "protection_from_energy_arcane": {"from": "protection_from_fire", "list": "Sor/Wiz", "level": 3},
   "silence_divine": {"from": "silence", "list": "Clr", "level": 2, "domain": "darkness"},
-  "fire_storm_divine": {"from": "fire_storm", "list": "Clr", "level": 8, "domain": "light"}
+  "fire_storm_divine": {"from": "fire_storm", "list": "Clr", "level": 8, "domain": "light"},
+  "energy_drain_divine": {"from": "energy_drain_spell", "list": "Clr", "level": 9, "domain": "death"},
+  "greater_dispel_magic_divine": {"from": "greater_dispel_magic", "list": "Clr", "level": 6, "domain": "magic"},
+  "bears_endurance_arcane": {"from": "bears_endurance", "list": "Sor/Wiz", "level": 2},
+  "bears_endurance_mass_arcane": {"from": "bears_endurance_mass", "list": "Sor/Wiz", "level": 6},
+  "bulls_strength_mass_arcane": {"from": "bulls_strength_mass", "list": "Sor/Wiz", "level": 6},
+  "eagles_splendor_mass_arcane": {"from": "eagles_splendor_mass", "list": "Sor/Wiz", "level": 6},
+  "owls_wisdom_mass_arcane": {"from": "owls_wisdom_mass", "list": "Sor/Wiz", "level": 6},
+  "sunburst_arcane": {"from": "sunburst", "list": "Sor/Wiz", "level": 8},
+  "nightmare_arcane": {"from": "nightmare", "list": "Sor/Wiz", "level": 5},
+  "cloudkill_arcane": {"from": "cloudkill", "list": "Sor/Wiz", "level": 5},
+  "earthquake_divine": {"from": "earthquake", "list": "Clr", "level": 8, "domain": "nature"},
+  "symbol_of_insanity_divine": {"from": "symbol_of_insanity", "list": "Clr", "level": 8, "domain": "chaos"}
 }

@@ -82,7 +82,7 @@ export class AbilityUse {
       : Targeting.selected(effect.target) ? candidates.filter(f => f.id === targetId) : candidates;
     const chained = actor && effect.chain
       ? Chain.targets(effect, chosen, { actor, context, expressions }) : chosen;
-    const eligible = chained.filter(f => Targeting.eligible(effect, f));
+    const eligible = chained.filter(f => Targeting.eligible(effect, f, actor, context.castingLevel));
     return HitDicePool.held(effect, eligible);
   }
   private static conditionMet(effect: Effect, actor: Fighter | undefined, context: EffectContext,

@@ -356,7 +356,7 @@ export class Effects {
         // Removing what a creature does not have is not news. A pattern removes every condition it names: by its id,
         // its kind of harm (poison, disease, fear) or its name. By name alone, "cure disease" lifted nothing from the
         // Diseased, nor the restorations Kyr's lasting Poisoned (the review's A5).
-        const removed = effect.dispel ? Dispel.conditions(target.statuses, context)
+        const removed = effect.dispel ? Dispel.conditions(target.statuses, context, effect.dispel === 'greater' ? 20 : 10)
           : target.statuses.filter(s => Effects.removes(effect, s.id));
         LevelDrain.without(target, removed);
         for (const s of removed) { Effects.detail(context, target, { type: 'remove', detail: s.id }); }

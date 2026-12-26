@@ -454,6 +454,7 @@
         ],
         "worn_stunned": [
           "stun",
+          "srd_dancing",
           "dazed",
           "dazzled",
           "color_unconscious",
@@ -464,6 +465,7 @@
           "engulfed",
           "entangled",
           "paralyzed",
+          "living_iron",
           "petrified",
           "calmed",
           "frozen"
@@ -552,6 +554,7 @@
           "srd_agile",
           "srd_splendid",
           "srd_cunning",
+          "srd_enduring",
           "srd_wise",
           "high_ground"
         ],
@@ -607,6 +610,9 @@
         ],
         "wait": [
           "slow",
+          "srd_fatigued",
+          "exhausted",
+          "sapped",
           "srd_slowed",
           "summoning",
           "ticking",

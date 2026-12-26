@@ -84,133 +84,133 @@
     },
     "abjuration_ladder": {
       "name": "Abjuration in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Break compulsions, shelter a companion or turn an attacker’s own blow against it.",
-      "members": {"0": "dry_thread", "1": "bell_wax", "2": "copper_spindle", "3": "the_broken_gag", "4": "arrow_cloister", "5": "the_unbinding_knot", "6": "mirror_toll", "7": "the_sealed_crypt", "8": "sanctuary_of_ash", "9": "rampart_of_glass"}
+      "about": "Turn aside a blow, break a spell or turn it back on the caster.",
+      "members": {"0": "resistance", "1": "bell_wax", "2": "blur", "3": "the_broken_gag", "4": "disruption", "5": "reflection", "6": "greater_dispel_magic", "7": "spellturning", "8": "mind_blank", "9": "rampart_of_glass"}
     },
     "conjuration_ladder": {
       "name": "Conjuration in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Bring the weather indoors and call a garrison through a door in the air.",
-      "members": {"0": "bucket_of_rain", "1": "lampwrights_thumb", "2": "borrowed_stair", "3": "loose_keystone", "4": "silken_updraft", "5": "second_watch", "6": "rain_of_verdigris", "7": "the_drowned_stair", "8": "the_glass_regiment", "9": "the_siege_door"}
+      "about": "Eat through armour with acid or call a garrison through a door in the air.",
+      "members": {"0": "acid_splash", "1": "armor", "2": "acid_arrow", "3": "summon_monster_iii", "4": "summon_monster_iv", "5": "second_watch", "6": "summon_monster_vi", "7": "summon_monster_vii", "8": "summon_monster_viii", "9": "the_siege_door"}
     },
     "divination_ladder": {
       "name": "Divination in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
       "about": "Read the lock, the ambush and the moment to strike.",
-      "members": {"0": "count_the_teeth", "1": "find_the_seam", "2": "the_readers_margin", "3": "read_the_wrist", "4": "the_red_thread", "5": "the_last_heartbeat", "6": "scent_of_iron", "7": "witness_glass", "8": "the_missing_stroke", "9": "chorus_of_knives"}
+      "members": {"0": "count_the_teeth", "1": "true_strike", "2": "the_readers_margin", "3": "dispel_magic", "4": "the_red_thread", "5": "the_last_heartbeat", "6": "scent_of_iron", "7": "greater_augury", "8": "mind_blank", "9": "foresight"}
     },
     "enchantment_ladder": {
       "name": "Enchantment in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Rally friends and turn enemies into guests, then subjects.",
-      "members": {"0": "pocket_hymn", "1": "red_wager", "2": "needle_thread", "3": "recall_the_watchword", "4": "the_last_ration", "5": "stay_for_supper", "6": "names_on_the_standard", "7": "the_bad_news", "8": "the_unbroken_ring", "9": "surrender_the_crown"}
+      "about": "Put a guard to sleep, hold a crowd still or make a monster obey.",
+      "members": {"0": "pocket_hymn", "1": "sleep", "2": "psionic_blast", "3": "hold_person_arcane", "4": "charm_monster", "5": "dominate_person", "6": "mass_distraction", "7": "hold_person_mass", "8": "irresistible_dance", "9": "dominate_monster"}
     },
     "evocation_ladder": {
       "name": "Evocation in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Aim sound through a door or risk the whole company in a burst of fire.",
-      "members": {"0": "glass_chime", "1": "candle_edge", "2": "bell_of_brass", "3": "storm_mantle", "4": "cold_rivet", "5": "the_furnace_door", "6": "salt_rain", "7": "the_iron_choir", "8": "white_noon", "9": "the_fallen_firmament"}
+      "about": "Shatter a lock with sound or risk the whole company in a burst of frost.",
+      "members": {"0": "glass_chime", "1": "candle_edge", "2": "bell_of_brass", "3": "lightning_bolt", "4": "ice_storm", "5": "cone_of_cold", "6": "freezing_sphere", "7": "the_iron_choir", "8": "white_noon", "9": "meteor_swarm"}
     },
     "illusion_ladder": {
       "name": "Illusion in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Offer a false target, steal a voice or hide a company in plain sight.",
-      "members": {"0": "borrowed_jeers", "1": "crooked_stair", "2": "empty_coat", "3": "wax_choir", "4": "paper_legion", "5": "the_red_rehearsal", "6": "portrait_gallery", "7": "sheltering_fresco", "8": "the_stolen_minute", "9": "the_empty_hall"}
+      "about": "Leave a false target in the open and let a companion slip past unseen.",
+      "members": {"0": "borrowed_jeers", "1": "silent_image", "2": "mirror_image", "3": "wax_choir", "4": "invisibility_greater", "5": "the_red_rehearsal", "6": "portrait_gallery", "7": "insanity", "8": "the_stolen_minute", "9": "weird"}
     },
     "necromancy_ladder": {
       "name": "Necromancy in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Borrow life, call the hungry dead and buy a second chance at a price.",
-      "members": {"0": "coffin_nail", "1": "borrowed_pulse", "2": "winding_sheet", "3": "last_confession", "4": "wake_feast", "5": "the_pale_procession", "6": "the_worms_census", "7": "inheritance_of_ash", "8": "the_last_office", "9": "grave_tithe"}
+      "about": "Borrow life, raise the dead and drain a living foe of years of training.",
+      "members": {"0": "disrupt_undead", "1": "borrowed_pulse", "2": "false_life", "3": "last_confession", "4": "animate_dead", "5": "waves_of_fatigue", "6": "mass_weakness", "7": "waves_of_exhaustion", "8": "horrid_wilting", "9": "energy_drain_spell"}
     },
     "transmutation_ladder": {
       "name": "Transmutation in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
       "about": "Change the body, its armour and the ground under its feet.",
-      "members": {"0": "copper_clot", "1": "quicksilver_soles", "2": "soft_rivets", "3": "knotted_shadow", "4": "the_bellfounders_hand", "5": "glass_marrow", "6": "the_long_stride", "7": "mercury_flood", "8": "the_iron_orchard", "9": "a_second_pair_of_arms"}
+      "members": {"0": "ghost_touch", "1": "quicksilver_soles", "2": "cats_grace", "3": "knotted_shadow", "4": "major_weakness", "5": "cone_of_cold", "6": "the_long_stride", "7": "earthquake", "8": "iron_body", "9": "time_stop"}
     },
     "chaos_ladder": {
       "name": "Chaos in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Turn a coin, a wheel or the next casting to chance.",
-      "members": {"0": "loaded_copper", "1": "slip_the_knot", "2": "the_spilled_vat", "3": "the_two_masks", "4": "whistle_down_the_king", "5": "the_misdeal", "6": "the_turncoats_feast", "7": "the_heretics_wheel", "8": "broken_comet", "9": "the_thirteenth_hour"}
+      "about": "Disturb a sleeper, sow confusion or speak a word that kills the weak.",
+      "members": {"0": "ire", "1": "confuse", "2": "chaotic_surge", "3": "mad_whispers", "4": "whistle_down_the_king", "5": "nightmare", "6": "overwhelming_chaos", "7": "word_of_chaos", "8": "symbol_of_insanity_divine", "9": "apocalypse"}
     },
     "darkness_ladder": {
       "name": "Darkness in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
       "about": "Move through the watch unseen and put guards to sleep.",
-      "members": {"0": "smudge_the_halo", "1": "hood_of_cinders", "2": "the_thiefs_vigil", "3": "black_lullaby", "4": "hollow_lantern", "5": "the_fifth_watch", "6": "midnight_mass", "7": "the_starless_pit", "8": "night_without_dreams", "9": "eclipse_of_the_heart"}
+      "members": {"0": "smudge_the_halo", "1": "shadow_cloak", "2": "create_darkness", "3": "black_lullaby", "4": "deathtouch", "5": "nightmare", "6": "midnight_mass", "7": "blasphemy", "8": "night_without_dreams", "9": "black_hole"}
     },
     "death_ladder": {
       "name": "Death in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
       "about": "Take life, strip its defences and call the Mint’s dead to service.",
-      "members": {"0": "penny_for_the_boatman", "1": "the_sextons_glove", "2": "dust_in_the_throat", "3": "borrowed_flame", "4": "the_widows_bell", "5": "open_the_ossuary", "6": "the_empty_cradle", "7": "the_grave_takes_its_due", "8": "the_funeral_levy", "9": "the_last_census"}
+      "members": {"0": "inflict_minor_wounds", "1": "inflict_light_wounds", "2": "inflict_moderate_wounds", "3": "inflict_serious_wounds", "4": "the_widows_bell", "5": "inflict_light_wounds_mass", "6": "harm", "7": "destruction", "8": "the_funeral_levy", "9": "energy_drain_divine"}
     },
     "knowledge_ladder": {
       "name": "Knowledge in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Decipher locks, see the invisible and read the enemy’s weak points.",
-      "members": {"0": "chalk_the_mark", "1": "the_first_lesson", "2": "the_locksmiths_alphabet", "3": "the_unanswerable_riddle", "4": "map_of_the_unseen", "5": "erase_the_formula", "6": "the_anatomists_psalter", "7": "read_the_last_page", "8": "council_of_owls", "9": "the_living_library"}
+      "about": "Restore lost sight, see through a disguise and foresee a blow.",
+      "members": {"0": "light_divine", "1": "command", "2": "owls_wisdom", "3": "remove_blindness_deafness", "4": "restoration", "5": "true_seeing_divine", "6": "owls_wisdom_mass", "7": "major_restoration", "8": "enlightenment", "9": "foresight_divine"}
     },
     "life_ladder": {
       "name": "Life in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Treat a wound early or spend blood to save the company.",
-      "members": {"0": "steady_hands", "1": "the_red_stitch", "2": "bitter_milk", "3": "the_clean_bed", "4": "breath_of_the_midwife", "5": "the_beating_shield", "6": "the_stolen_years", "7": "the_open_vein", "8": "the_cradle_song", "9": "the_first_morning"}
+      "about": "Close a wound, raise the fallen or heal the company at once.",
+      "members": {"0": "cure_minor", "1": "cure", "2": "cure_moderate", "3": "cure_serious", "4": "cure_critical", "5": "raise_dead", "6": "heal", "7": "regenerate", "8": "the_cradle_song", "9": "mass_heal"}
     },
     "light_ladder": {
       "name": "Light in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
       "about": "Read in the dark, burn a mark into an enemy and lead the company into daylight.",
-      "members": {"0": "cool_eyelids", "1": "the_illuminated_page", "2": ["the_open_eye", "first_light"], "3": ["robes_of_noon", "daylight"], "4": "the_burning_lens", "5": "procession_of_candles", "6": "the_suns_census", "7": "morning_bells", "8": ["the_white_beacon", "sunburst"], "9": "dawn_beneath_the_earth"}
+      "members": {"0": "light_divine", "1": "the_illuminated_page", "2": ["protection_from_darkness", "first_light"], "3": ["robes_of_noon", "daylight"], "4": "the_burning_lens", "5": "procession_of_candles", "6": "the_suns_census", "7": "radiant_beam", "8": ["the_white_beacon", "sunburst"], "9": "dawn_beneath_the_earth"}
     },
     "love_ladder": {
       "name": "Love in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Break a charm or pay for an ally’s safety with your own blood.",
-      "members": {"0": "laugh_together", "1": "a_ribbon_of_favour", "2": "the_honest_vow", "3": "stay_my_hand", "4": "the_parting_gift", "5": "a_heart_divided", "6": "the_wedding_garland", "7": "a_mothers_fury", "8": "the_beloveds_name", "9": "love_outlives_the_grave"}
+      "about": "Soothe a foe with a touch and win over a crowd.",
+      "members": {"0": "touch_of_serenity", "1": "bless", "2": "sweet_whisper", "3": "charming_glance", "4": "flirt", "5": "charm_aura", "6": "eagles_splendor_mass", "7": "cruel_will", "8": "enlightenment", "9": "lovebomb"}
     },
     "magic_ladder": {
       "name": "Magic in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Open a door, answer a spell and strip a rival’s wards.",
-      "members": {"0": "erase_the_hex", "1": "spellcatchers_knot", "2": "the_keymakers_psalm", "3": "ashen_syllable", "4": "the_counterseal", "5": "ink_of_the_inquisitor", "6": "break_the_looking_glass", "7": "litany_of_clear_voices", "8": "the_sevenfold_script", "9": "the_unwritten_word"}
+      "about": "Shelter a friend from fire and turn a spell back on its caster.",
+      "members": {"0": "resistance_divine", "1": "spellcatchers_knot", "2": "resist_fire", "3": "ashen_syllable", "4": "minor_deflection", "5": "abyssal_shield", "6": "break_the_looking_glass", "7": "litany_of_clear_voices", "8": "summon_monster_viii_divine", "9": "implosion"}
     },
     "nature_ladder": {
       "name": "Nature in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Call the pack and bring winter underground.",
-      "members": {"0": "chalk_moss", "1": "the_badgers_shoulders", "2": "owl_at_the_ear", "3": "the_hounds_below", "4": "burrowing_briar", "5": "salamanders_coat", "6": "the_scent_of_blood", "7": "winter_in_the_roots", "8": "the_bears_of_the_north", "9": "the_wild_hunt"}
+      "about": "Snare a patrol in thorns, lend a bear’s endurance and shake the earth.",
+      "members": {"0": "thorn_whip", "1": "entangle", "2": "bears_endurance", "3": "spike_growth", "4": "stoneskin", "5": "greater_rejuvenate", "6": "bears_endurance_mass", "7": "heart_of_the_wild", "8": "earthquake_divine", "9": "steelskin"}
     },
     "ocean_ladder": {
       "name": "Ocean in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Hide in fog, entangle a crew or crush an army under the sea.",
-      "members": {"0": "bilge_rinse", "1": "harbour_fog", "2": "anchor_prayer", "3": "the_divers_bell", "4": "boiling_spring", "5": "fishers_knot", "6": "the_whales_mouth", "7": "salt_in_the_wound", "8": "breakwater", "9": "the_weight_of_the_sea"}
+      "about": "Hold a beast still or sweep a crew away in a flood.",
+      "members": {"0": "salt_spray", "1": "aqua_bolt", "2": "hold_animal", "3": "tidal_wave", "4": "neptunes_blessing", "5": "ice_shard", "6": "flood", "7": "tempest", "8": "horrid_wilting_ocean", "9": "oceans_wrath"}
     },
     "law_ladder": {
       "name": "Law in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
       "about": "Restrain a foe and punish the breaking of the peace.",
-      "members": {"0": "clerks_rebuke", "1": "right_of_reply", "2": "the_bailiffs_chain", "3": "oath_of_office", "4": "seal_of_forfeit", "5": "the_witness_stand", "6": "writ_of_restraint", "7": "the_court_adjourns", "8": "the_kings_peace", "9": "the_final_decree"}
+      "members": {"0": "resistance_divine", "1": "right_of_reply", "2": "hold_person", "3": "magic_circle_chaos", "4": "divine_power", "5": "pure_strike", "6": "blade_barrier", "7": "the_court_adjourns", "8": "divine_champion", "9": "implosion"}
     },
     "poison_ladder": {
       "name": "Poison in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Draw out venom or make a foe vulnerable to acid, light and sound.",
-      "members": {"0": "scrape_the_slug", "1": "adders_kiss", "2": "the_cupbearers_cure", "3": "bellbane", "4": "the_leaking_crucible", "5": "the_tasters_grace", "6": "lead_in_the_veins", "7": "the_bitter_orchard", "8": "sleep_of_the_asp", "9": "coronation_of_vipers"}
+      "about": "Follow a venomous bite with a cloud of poison or a wave of disease.",
+      "members": {"0": "toxic_spray", "1": "venomous_bite", "2": "inflict_moderate_wounds", "3": "bellbane", "4": "toxicity", "5": "cloudkill", "6": "venom_burst", "7": "plague_wave", "8": "greater_toxicity", "9": "death_fog"}
     },
     "storm_ladder": {
       "name": "Storm in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
       "about": "Ground lightning and turn the full thunder against both sides.",
-      "members": {"0": "sailors_whistle", "1": "grounding_pike", "2": "wind_at_the_back", "3": "forked_tongue", "4": "hail_on_the_roof", "5": "the_thunderhead", "6": "the_lightning_rod", "7": "windless_eye", "8": "the_broken_sky", "9": "judgment_of_the_peaks"}
+      "members": {"0": "sailors_whistle", "1": "bolt", "2": "ion_shield", "3": "forked_tongue", "4": "thunderstorm", "5": "the_thunderhead", "6": "thors_fury", "7": "tempest", "8": "stormsurge", "9": "judgment_of_the_peaks"}
     },
     "trickery_ladder": {
       "name": "Trickery in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Pick a lock under cover and leave a dozen false faces behind.",
-      "members": {"0": "last_laugh", "1": "the_raised_hem", "2": "the_burglars_blessing", "3": "the_false_witness", "4": "stolen_faces", "5": "the_crooked_ledger", "6": "the_baited_hook", "7": "a_thousand_alibis", "8": "borrowed_knives", "9": "the_fools_coronation"}
+      "about": "Slip away unseen, leave the guards confused and steal a moment of time.",
+      "members": {"0": "shadow_mote", "1": "confuse", "2": "invisibility_divine", "3": "charming_glance", "4": "confusion_divine", "5": "nightmare", "6": "overwhelming_chaos", "7": "madness", "8": "shadow_form", "9": "time_stop_divine"}
     },
     "war_ladder": {
       "name": "War in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Brace a line, break a guard and arm the whole company.",
-      "members": {"0": "rivet_charm", "1": "the_first_rank", "2": "rallying_drum", "3": "picket_duty", "4": "the_rams_head", "5": "the_breach", "6": "rain_of_nails", "7": "the_last_redoubt", "8": "break_their_line", "9": "saints_of_the_sword"}
+      "about": "Give a fighter the strength of a bull and fill the breach with blades.",
+      "members": {"0": "luminous_blade", "1": "divine_favor", "2": "bulls_strength", "3": "battle_cry", "4": "divine_power", "5": "pure_strike", "6": "blade_barrier", "7": "holy", "8": "divine_champion", "9": "steelskin"}
     },
     "travel_ladder": {
       "name": "Travel in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Light the road and carry the company over the last mile.",
-      "members": {"0": "a_hand_up", "1": "the_pilgrims_star", "2": "seven_league_laces", "3": "the_long_way_round", "4": "the_rope_bridge", "5": "the_guides_lantern", "6": "the_mountain_pass", "7": "the_caravan_bell", "8": "road_of_no_return", "9": "the_last_mile"}
+      "about": "Light the road and call an elemental to the company’s aid.",
+      "members": {"0": "gust", "1": "entropic_shield", "2": "resist_fire", "3": "protection_from_fire", "4": "storm_wind", "5": "the_guides_lantern", "6": "summon_elemental", "7": "summon_monster_vii_divine", "8": "zephyrwild", "9": "maelstrom"}
     },
     "hospitality_ladder": {
       "name": "Hospitality in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Offer shelter, enforce guest right and turn the hearth on a hostile host.",
-      "members": {"0": "the_first_cup", "1": "light_in_the_window", "2": "loaf_of_the_road", "3": "dry_cloak", "4": "guest_right", "5": "salt_at_the_door", "6": "the_banked_hearth", "7": "no_weapons_at_table", "8": "the_long_table", "9": "the_hosts_reckoning"}
+      "about": "Calm a quarrel, bless the ground and ward a guest against death.",
+      "members": {"0": "sanctify", "1": "light_in_the_window", "2": "calm_emotions", "3": "consecrated_ground", "4": "death_ward", "5": "cure_light_mass", "6": "cure_moderate_mass", "7": "resurrect", "8": "aegis", "9": "mass_heal"}
     },
     "remembrance_ladder": {
       "name": "Remembrance in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "Recover drained years and fight with the skill of a lost friend.",
-      "members": {"0": "a_familiar_tune", "1": "read_the_epitaph", "2": "grandmothers_apron", "3": "the_veterans_lesson", "4": "the_forgotten_blow", "5": "roll_of_the_missing", "6": "the_ancestors_hand", "7": "burden_of_regret", "8": "remember_your_name", "9": "the_returning_host"}
+      "about": "Sing a dirge for the fallen and learn to call them back.",
+      "members": {"0": "luminous_touch", "1": "remove_fear", "2": "owls_wisdom", "3": "dirge", "4": "death_ward", "5": "raise_dead", "6": "judgment", "7": "burden_of_regret", "8": "enlightenment", "9": "true_resurrection"}
     },
     "major_arcana": {
       "name": "The major arcana", "kind": "card", "axis": "face", "of": "item", "by": "face",

@@ -1,10 +1,10 @@
 # Spell studies and the SRD lists
 
 Each of the eight schools and eighteen domains teaches three spells per level, cantrips included.
-The 780 places in data/catalog/spell-studies.json draw on 340 spells. Of those, 263 come from Orsino
-and 187 have an SRD comparison. The groups overlap. The first spell can fill the specialist's first
-pick at that level. The other studies lead the list of lessons on advancement. Starting cantrips still
-belong to the specialist's own school or domain. The test in test/spell-studies.test.ts checks each
+The 780 places in data/catalog/spell-studies.json draw on 368 spells. Of those, 262 come from Orsino
+and 216 have an SRD comparison. The groups overlap. The first spell can fill the specialist's first
+pick at that level. The other studies lead the list of lessons on advancement. Where a domain lacks a
+cantrip of its own, the first study supplies it. The test in test/spell-studies.test.ts checks each
 lesson against the spells a seventeenth-level caster knows or can learn.
 
 ## Changes to the draw (OR-9875)
@@ -24,8 +24,8 @@ fifth slot, available at level nine. test/small/raise-afield.test.ts checks both
 
 ## Reading the comparison
 
-The 199 entries in the concordance cover 176 distinct SRD records. Both traditions can teach a spell.
-The comparison uses the wizard or cleric level where available. For 22 local adaptations
+The 266 spell entries in the concordance cover 204 distinct SRD records. Both traditions can teach a spell.
+The comparison uses the wizard or cleric level where available. For 38 local adaptations
 test/srd-spell-structure.test.ts also checks the named alternative list. Those rows still fail the
 class-list comparison. The remaining catalog has no such match. The duration comparison samples
 caster levels 1, 5, 10 and 20. A match on the clock alone says nothing about an effect's other rules.
@@ -38,6 +38,36 @@ offers one dragon form. Turning handles whole spells. Implosion breaks on a skip
 action, with no concentration check for injury. The summoned creatures come from Kyrie's bestiary.
 
 Run bun scripts/srd-fidelity.ts for the field comparisons and bun scripts/census/spell-pipeline.ts
-for the spells available to play. The eight Orsino spells still blocked are Major Image, Minor Image,
-Mind Reading, Polymorph Other, Heteraeos, Goodberry, Create Poison and Electrostatic Field. Their
-missing rules include phantasmal creatures, thoughts, changes of body, item creation and field damage.
+for the spells available to play. The Orsino registry has 285 entries in its two spell families.
+Chant and Meditate are techniques. The other 283 have playable spells. The registry check in
+test/high-magic.test.ts covers both families. A playable spell can still omit a source rule.
+
+## The high levels
+
+Among spells listed at levels seven through nine for wizards or clerics, the concordance has the
+following coverage. Count an SRD title once per list, even if its playable version uses another list.
+
+| Level | Sorcerer or wizard | Cleric |
+| --- | --- | --- |
+| 7 | 12 of 35 | 11 of 18 |
+| 8 | 12 of 35 | 6 of 17 |
+| 9 | 12 of 24 | 5 of 11 |
+
+The four words now compare each creature’s Hit Dice with the actual caster level. They can catch
+friends. Aimed bursts stand in for the spread around the speaker. Banishment needs a home plane
+for each creature. Energy Drain uses the same lasting drain as a wraith and omits the next day's
+saving throw. Greater Dispel Magic raises the targeted check's cap to twenty. It lacks area and
+counterspell modes. Freezing Sphere explodes at once and leaves water surfaces unchanged.
+
+Fourteen ninth-level titles across the two lists still lack a comparison. Gate, Astral Projection,
+Etherealness and Teleportation Circle need travel and return rules. Imprisonment, Soul Bind and
+Refuge need persistent custody or a destination. The remaining titles are Crushing Hand, Mage’s
+Disjunction, Miracle, Prismatic Sphere, Shades, Storm of Vengeance and Wish.
+
+## The cycles
+
+The 260 steps across the schools and domains now share source spells. Of the original cycle spells,
+55 remain for minor school lessons, light, sound, dreams, the three lesser forms and the two Mint
+summons. The other 205 have left the catalog. The first-hour and advancement tests exercise all 26
+paths. The spell pipeline counts individual spells, so the branch's floors for the catalog, usable,
+reachable and useful spells were measured again after the cut. All remain above main's floors.

@@ -18,11 +18,17 @@ const index = handbooks.index();
 const coverage = handbooks.coverage();
 
 describe('the handbooks', () => {
+  it('links an earth elemental to the version of Earthquake it casts', () => {
+    const chapter = HandbookPublisher.book(handbooks).chapters.find(c => c.id === 'creatures')!;
+    const table = chapter.sections.find(s => s.id === 'variations')!.table!;
+    const earth = table.rows.find(r => r[0] === 'earth_element')!;
+    expect(earth.join(' ')).toContain('[[Earthquake|ability:earthquake]]');
+  });
   it('shows the attack and save of the selected branch of a spell', () => {
     const facts = (id: string) => Object.fromEntries(PlayChapters.spell(id, 9).facts!);
-    expect(facts('loaded_copper')['Touch attack']).toBe('Ranged');
-    expect(facts('the_spilled_vat')['Saving throw']).toContain('Reflex');
-    expect(facts('the_heretics_wheel')['Saving throw']).toContain('Reflex');
+    expect(facts('energy_drain_spell')['Touch attack']).toBe('Ranged');
+    expect(facts('prismatic_spray')['Saving throw']).toContain('Reflex');
+    expect(facts('warp')['Saving throw']).toContain('Stun');
   });
   it('builds the handbook and coverage from the current definitions', async () => {
     const out = mkdtempSync(join(tmpdir(), 'kyrie-handbook-'));

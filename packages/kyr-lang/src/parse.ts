@@ -36,7 +36,7 @@ type EffectBody =
     target: Target; amount?: Amount; dispellable?: boolean;
     escape?: { stat: string; difficulty: number } }
   // pattern: Orsino's removeStatus, a case-insensitive pattern over condition names ("hidden|invisible", ".*").
-  | { kind: 'remove'; status: string; target: Target; pattern?: string; dispel?: true }
+  | { kind: 'remove'; status: string; target: Target; pattern?: string; dispel?: true | 'greater' }
   | { kind: 'kill'; target: Target; survive?: Amount; stun?: string }
   | { kind: 'gain'; amount: Amount; resource: Resource; target: Target }
   | { kind: 'learn'; ability: string; target: Target }
@@ -70,7 +70,7 @@ export type Effect = EffectBody & { when?: string; save?: Save; onResist?: 'half
   count?: Amount; hitDice?: number;
   // Choose the first creature and fill the remaining places in its zone. An area supplies its own group.
   group?: { creaturesPerLevel: number } | { hitDicePerLevel: number; atLeastOne?: true } | { all: true };
-  targetHitDice?: { min?: number; max?: number };
+  targetHitDice?: { min?: number; max?: number; casterMinus?: number };
   targetHp?: { min?: number; max?: number }; targetWithoutStatus?: string;
   chain?: { count: Amount; ratio: number }; touch?: 'melee' | 'ranged';
   triggers?: false };

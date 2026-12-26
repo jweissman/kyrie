@@ -25,7 +25,7 @@ describe('ability text comes from the typed mechanics', () => {
     expect(MechanicsText.condition('blessed')).toBe('Blessed: +1 to hit, +1 damage.');
   });
   it('explains the single save against a spell with several effects', () => {
-    const spike = ability('cold_rivet');
+    const spike = ability('plague_wave');
     const line = MechanicsText.ability(spike).summary;
     expect(line).toContain('one Fortitude save halves the damage and prevents the other effects');
     expect(line).not.toContain('if resisted');

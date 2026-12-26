@@ -14,7 +14,10 @@ import type { Fighter } from '../model';
 export class HitDicePool {
   static validateRange(effect: Effect) {
     SpellTargets.validate(effect);
-    this.bounds(effect.targetHitDice, 'Hit Dice');
+    const range = effect.targetHitDice;
+    if (range?.casterMinus === undefined) { this.bounds(range, 'Hit Dice'); }
+    else if (!Number.isSafeInteger(range.casterMinus) || range.casterMinus < 0 || effect.target !== 'enemies'
+      || range.min !== undefined || range.max !== undefined) { throw new Error('Invalid caster level threshold'); }
     this.bounds(effect.targetHp, 'hit point');
   }
   private static bounds(range: Effect['targetHp'], unit: string) {
@@ -52,7 +55,7 @@ export class HitDicePool {
     return targets.filter(target => {
       const caught = area ? Positions.caught(actor, target.id, area, fighters) : [target];
       if (pool && !HitDicePool.held(pool, caught).length) { return false; }
-      return !ranged || ability.effects.some(effect => caught.some(fighter => Targeting.eligible(effect, fighter)));
+      return !ranged || ability.effects.some(effect => caught.some(f => Targeting.eligible(effect, f, actor)));
     });
   }
   private static proof(effect: Pick<Effect, 'save'>, f: Fighter): boolean {
