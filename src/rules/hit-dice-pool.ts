@@ -34,11 +34,13 @@ export class HitDicePool {
     return fighters.filter(f => held.has(f.id));
   }
   // Where an ability with a pool may be aimed: only where it would hold someone, never at those all of more.
-  static aims(ability: ArenaAbility, actor: Fighter, targets: Fighter[], fighters: readonly Fighter[]): Fighter[] {
-    const pool = ability.effects.find(e => e.hitDice !== undefined), area = Positions.area(ability);
+  static aims(ability: ArenaAbility, actor: Fighter, targets: readonly Fighter[], fighters: readonly Fighter[]):
+    readonly Fighter[] {
+    const pool = ability.effects.find(e => e.hitDice !== undefined);
     const ranged = ability.effects.length > 0
       && ability.effects.every(effect => effect.targetHitDice || effect.targetWithoutStatus);
     if (!pool && !ranged) { return targets; }
+    const area = Positions.area(ability);
     return targets.filter(target => {
       const caught = area ? Positions.caught(actor, target.id, area, fighters) : [target];
       if (pool && !HitDicePool.held(pool, caught).length) { return false; }

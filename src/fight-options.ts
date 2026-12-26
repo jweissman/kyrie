@@ -8,8 +8,9 @@ import { Summoning } from './summoning';
 import { Fighting } from './rules/fighting';
 import { HitDicePool } from './rules/hit-dice-pool';
 import { Positions } from './rules/positions';
+import { Reach } from './rules/reach';
 import { Spellcasting } from './rules/spellcasting';
-import { Targeting, type Reached } from './rules/targeting';
+import { Targeting } from './rules/targeting';
 
 // A fight as it stands, to read what anyone in it could do: who stands in it, how many have left it, whether it is a
 // bout, and the kinds of thing it is fought with.
@@ -30,8 +31,11 @@ export class FightOptions {
       ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(at.catalog, at.fighters, at.departed, at.bout)
         ? [Parley.id] : []] : []];
     const usable = this.kit.listed(known).filter(a => FightOptions.ready(actor, a, at.fighters));
-    const compel = actor.statuses.map(s => Effects.status(s.id).compel).find(c => c && usable.some(a => a.id === c));
-    return compel ? usable.filter(a => a.id === compel) : usable;
+    for (const s of actor.statuses) {
+      const { compel } = Effects.status(s.id), only = compel ? usable.filter(a => a.id === compel) : [];
+      if (only.length) { return only; }
+    }
+    return usable;
   }
   // Its plain blow, by the weapon in hand.
   private static armed(actor: Fighter): string { return actor.equipment?.weapon?.missile ? 'ranged' : 'melee'; }
@@ -58,27 +62,24 @@ export class FightOptions {
     return target.statuses.some(s => !!a.requires?.orEnemy?.includes(s.id));
   }
   commands(actor: Fighter, at: Standing): Command[] {
-    const taunters = actor.statuses.filter(s => Effects.status(s.id).forceTarget && s.by)
+    const taunters = actor.statuses.filter(s => s.by && Effects.status(s.id).forceTarget)
       .map(s => s.by!).filter(id => at.fighters.some(f => f.id === id && f.hp > 0));
-    const reached: Reached = new Map();
-    const commands = this.usable(actor, at).flatMap(ability => FightOptions.aimed(ability, actor, at.fighters, reached)
-      .map(target => ({ actor: actor.id, ability: ability.id, target: target.id })));
+    const reach = new Reach(actor, at.fighters), commands: Command[] = [];
+    for (const ability of this.usable(actor, at)) {
+      for (const target of FightOptions.held(ability, actor, at.fighters, Targeting.aimed(ability.effects, reach))) {
+        commands.push({ actor: actor.id, ability: ability.id, target: target.id });
+      }
+    }
     const forced = taunters.length ? commands.filter(c => taunters.includes(c.target)) : [];
     // One who can do nothing it would (charmed by the only foe there is, and set to charge at it) lets its turn go.
     return forced.length ? forced : commands.length ? commands : [{ actor: actor.id, ability: 'wait', target: actor.id }];
   }
-  // Where an ability can be aimed. reached: whom each kind of target comes to for this actor as the fight stands,
-  // worked out once for all it could do (none, for one ability alone).
-  private static aimed(ability: ArenaAbility, actor: Fighter, fighters: Fighter[], reached?: Reached): Fighter[] {
-    const selected = ability.effects.filter(effect => Targeting.selected(effect.target));
-    // Whom each effect reaches, of the kind it needs (see Targeting.reach).
-    const reach = Targeting.reach(ability.effects, actor, fighters, reached);
-    if (!reach) { return []; }
-    // An area is aimed at a place a foe stands in, by the first foe there (see Positions).
-    const targets = selected.length ? fighters.filter(t => selected.every(e => reach.get(e)!.has(t.id)))
-      : Positions.aims(actor, fighters, ability);
-    return HitDicePool.aims(ability, actor, FightOptions.placed(actor, ability) ? targets
-      : targets.filter(t => FightOptions.open(t, ability)), fighters);
+  // Where an ability can be aimed, of those its effects reach (Targeting.aimed). An area is aimed at a place a foe
+  // stands in, by the first foe there (see Positions).
+  private static held(ability: ArenaAbility, actor: Fighter, fighters: Fighter[],
+    aimed: readonly Fighter[] = Positions.aims(actor, fighters, ability)): readonly Fighter[] {
+    return HitDicePool.aims(ability, actor, FightOptions.placed(actor, ability) ? aimed
+      : aimed.filter(t => FightOptions.open(t, ability)), fighters);
   }
   // Whether a command is among those its actor could give now, read of that command alone where nothing the actor is
   // under turns what it could do on the rest (compelled to one act, or taunted onto one foe): true says it is one of
@@ -89,8 +90,10 @@ export class FightOptions {
       || actor.statuses.some(s => { const held = Effects.status(s.id); return !!held.compel || !!held.forceTarget; })) {
       return undefined;
     }
-    return FightOptions.ready(actor, a, at.fighters)
-      && FightOptions.aimed(a, actor, at.fighters).some(t => t.id === command.target)
+    const target = at.fighters.find(f => f.id === command.target);
+    if (!target || !FightOptions.ready(actor, a, at.fighters)) { return undefined; }
+    const aimable = Targeting.aimable(a.effects, actor, target, at.fighters);
+    return aimable !== false && FightOptions.held(a, actor, at.fighters, aimable && [target]).includes(target)
       ? true : undefined;
   }
 }
