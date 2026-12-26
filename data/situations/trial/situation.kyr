@@ -162,7 +162,7 @@ Module trial "A neighbour on trial" {
 
   // ── What the company is after, once it has been to the lock-up ──────────────────────────────────────────────────
   Objective trial_look when knows(party, charge_known) and state(charge, pending) and not knows(party, cord_known) toward evidence "{accused} says he never took {stolen}. Look in the sack by the door.".
-  Objective trial_shame when knows(party, cord_known) and state(charge, pending) and at(accuser, green) and not accuserDeaf(party) toward accuser "Ask {accuser} about the washing-line by the green, plaited as the sack's cord is.".
+  Objective trial_shame when knows(party, cord_known) and at(accuser, green) and not accuserDeaf(party) until not state(charge, pending) toward accuser "Ask {accuser} about the washing-line by the green, plaited as the sack's cord is.".
   // Refused by his neighbour, what is left is said (a gold-ignorer's cold play on tafofuwe: "one try" at her had closed
   // the aim with no word of what could be done next): the keeper's word before the justice, who comes.
   Objective trial_vouch when accuserDeaf(party) and state(charge, pending) and not justiceIn() until vouched(keeper) toward keeper "{accuser} will not hear of it. Ask {keeper} to speak for {accused} when the justice comes.".

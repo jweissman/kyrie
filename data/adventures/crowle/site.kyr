@@ -93,7 +93,7 @@ Module crowle "The Egg at Crowle" {
   Objective win_wick when free() and gammerLent(party) and state(egg, inshirt) and knows(party, wick_has_it) and not wickTrusts(party) toward loft "Wick Haigh has the egg, up in the loft over the henhouse. He will want to know who is asking.".
   Objective get_egg when free() and gammerLent(party) and state(egg, inshirt) and wickTrusts(party) toward loft "Wick Haigh will talk to you, up in the loft over the henhouse. Ask him for the egg.".
   Objective set_egg when free() and gammerLent(party) and state(egg, carried) toward yard "The egg is cooling in your coat. Set it under Gammer in Tamsin Haigh's yard.".
-  Objective warm_egg when free() and not gammerLent(party) and state(egg, carried) toward loft "The egg is cooling in your coat, and nobody has a hen for it. It was warm in the loft over the henhouse.".
+  Objective warm_egg when free() and not gammerLent(party) until not state(egg, carried) toward loft "The egg is cooling in your coat, and nobody has a hen for it. It was warm in the loft over the henhouse.".
   Objective pass_night when free() and (inBarn() or state(egg, underhen)) and not trialDay() toward loft "The egg is minded until the trial. There is hay to sleep in, up in the loft over the henhouse.".
   Objective take_hen when free() and henTrial(party) and state(egg, underhen) and trialDay() toward yard "It is the day of the trial. Carry the hen up from Tamsin Haigh's yard, as she sits.".
   Objective be_there when free() and inBarn() and trialDay() and not (crowdUp(party) and at(party, barn)) toward barn "The egg is to be tried at dusk in the Reeve's barn. Wait there with the rest of Crowle.".

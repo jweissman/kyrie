@@ -93,8 +93,9 @@ export class Promises {
       ...p.kept.close ? [{ id: `${p.id}_unkept`, when: Promises.all(stands, closed, { kind: 'not', value: p.kept.when }),
         effects: breaking, upkeep: true }] : [],
       ...p.kept.text ? Promises.lines(p, 'kept', p.kept.text) : [], ...Promises.lines(p, 'broken', p.broken.text));
-    // Toward the one it was made to, as its words name them: Follow this leads to them (kyr lint's target check).
-    (module.objectives ??= []).push({ id: `${p.id}_aim`, when: stands, toward: [p.to],
+    // Toward the one it was made to, as its words name them: Follow this leads to them (kyr lint's target check). It is
+    // for being kept, never for being broken.
+    (module.objectives ??= []).push({ id: `${p.id}_aim`, when: stands, until: kept!, toward: [p.to],
       text: `Keep your promise to {${p.to}}: ${p.words}.` });
     SemanticLowering.promise(module, p, { stands, kept: kept!, broken: broken!, made: made! });
   }
