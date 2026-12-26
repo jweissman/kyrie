@@ -128,11 +128,13 @@
    beside it; the number a blow cost rising over the sprite a pixel row at a time and stepping down to the dim ink,
    once (OR-3057). Half again as tall as the four by three it was (the owner, 29 November: "sometimes they're cropped
    — their card should be maybe 50% taller"; OR-3301): a standing creature's head and feet had been cut off. */
-.zx-foe.sprited { grid-template-columns: 4ch 1ch minmax(0, 1fr) auto; grid-template-rows: auto 1fr; min-height: 4.5em; }
+.zx-foe.sprited { grid-template-columns: 4ch 1ch minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; min-height: 4.5em; }
 .zx-foe.sprited .zx-foe-state { grid-column: 3 / 5; align-self: start; flex-wrap: wrap; row-gap: 0; }
 /* Its conditions on the bar's line where they fit it, else on the two under it, which the sprite's height has. */
 .zx-foe.sprited .zx-foe-marks { max-width: 100%; max-height: 2em; line-height: 1; align-self: center; white-space: normal; }
-.zx-foe-sprite { grid-row: span 2; position: relative; width: 4ch; height: 4.5em; overflow: hidden; }
+.zx-foe-means { grid-column: 2 / 4; color: var(--zx-dim); }
+.zx-foe.sprited .zx-foe-means { grid-column: 3 / 5; }
+.zx-foe-sprite { grid-row: span 3; position: relative; width: 4ch; height: 4.5em; overflow: hidden; }
 .zx-sprite { display: block; width: 4ch; height: 4.5em; image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
   background: var(--zx-paper); }
@@ -142,7 +144,7 @@
 .zx-foe.acting .zx-gauge-name, .zx-foe-turn { color: var(--zx-bright); }
 .zx-foe.down .zx-gauge-name, .zx-foe.down .zx-gauge-value, .zx-foe.down .zx-gauge-bar { color: var(--zx-dim); }
 .zx-foe.lit, .zx-foe.lit .zx-gauge-name, .zx-foe.lit .zx-gauge-value, .zx-foe.lit .zx-gauge-bar, .zx-foe.lit .zx-foe-marks,
-.zx-foe.lit .zx-foe-turn { background: var(--zx-ink); color: var(--zx-paper); }
+.zx-foe.lit .zx-foe-means, .zx-foe.lit .zx-foe-turn { background: var(--zx-ink); color: var(--zx-paper); }
 /* The log by whole lines (its height rounded down to them, so that scrolled to its foot no line is cut), each told
    thing hanging from its first line. */
 .zx-log { flex: none; height: round(down, calc(var(--zx-h) - var(--zx-cell)), calc(var(--zx-font) * 1.5)); }

@@ -6,6 +6,7 @@ import type { ReaderApp } from '../reader-app';
 import type { Aiming } from './fight-moves';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
+import { FightTold } from '../../../src/frame/fight-told';
 import { Act } from './act';
 import { FightPlay } from './fight-play';
 import { FightWorn } from './fight-worn';
@@ -62,15 +63,15 @@ export class FightCard {
     </li>;
   }
   // Out of the fight: fallen, or beaten in a bout and yielded, drawn as one beaten and never as merely hurt (OR-8422).
-  private static out(f: CombatantRow): boolean { return f.down || f.hp <= 0 || !!f.yielded; }
+  private static out(f: CombatantRow): boolean { return !!FightTold.out(f); }
   // A foe called by its kind ("The beetle"), and told apart where another of its kind is in the fight ("Beetle 2"), by
   // the one name its target, its guard and the round's order have (CombatantRow.told); one of the company by the name
   // they go by.
   private static named(f: CombatantRow, foe?: boolean): string { return foe ? Words.upper(f.told ?? f.name) : Words.short(f.name); }
   // How hurt, in words: nothing of one unhurt; of a foe in the dark, only whether it stands.
   private static hurt(f: CombatantRow, unseen?: boolean): string | undefined {
-    if (f.yielded) { return 'yields'; }
-    if (FightCard.out(f)) { return 'down'; }
+    const out = FightTold.out(f);
+    if (out) { return out; }
     return unseen ? 'standing' : f.hp < f.maxHp ? Words.hurt(f.hp, f.maxHp) : undefined;
   }
   // One of the company's hit points in number, to a hand over them and to a reader: how many are left is the bar's to
@@ -107,12 +108,13 @@ export class FightCard {
   }
   // What a foe means to do this round: at whom, what it costs them where it lands, then with what: "→ Ama, for 1 to 6 ·
   // strike with the javelin" (OR-11182).
-  static Intent({ fighter: { down, intent, harm } }: { fighter: Pick<CombatantRow, 'down' | 'intent' | 'harm'> }) {
-    if (down || !intent) { return <p className="intent" aria-hidden="true">{'\u00a0'}</p>; }
-    const [what, at] = intent.split(' → ');
+  static Intent({ fighter }: { fighter: Pick<CombatantRow, 'down' | 'intent' | 'harm'> }) {
+    const meant = FightTold.meant(fighter);
+    if (!meant) { return <p className="intent" aria-hidden="true">{'\u00a0'}</p>; }
+    const { what, at, harm } = meant;
     return <p className="intent">{at && <span className="at">→ {Typography.curl(at)}</span>}
       {harm && <>{at && ', '}<span className="harm"><span className="for">for </span>{harm}</span></>}
-      <span className="what">{(at || harm) && <span className="sep"> · </span>}{Typography.curl(what!.toLowerCase())}</span></p>;
+      <span className="what">{(at || harm) && <span className="sep"> · </span>}{Typography.curl(what)}</span></p>;
   }
   // A target's chance of being struck and what it then costs them, the engine's words (Choice.odds, Choice.harm): "Hits 3
   // in 5, for 2 to 9"; of what needs no roll to land, its harm alone.

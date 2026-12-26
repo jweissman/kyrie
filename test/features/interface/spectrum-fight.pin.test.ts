@@ -146,6 +146,40 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => [f.value, f.marks])).toEqual([['7/7+7', ['guard 5', 'haste 3']]]);
     expect(Fight.html(combat)).toContain('data-region="status">WENNA HOLT 12/14+4</span>');
   });
+  it('tells what the engine tells of a fight: who stands there, how it is reckoned, who acts next, what it cost (OR-11900)', () => {
+    const combat = { ...Fight.screen(0), threshold: { against: 'Three rats stand against you.' },
+      standing: { danger: 'hard', text: 'You could beat them, but it could go against you, and Wenna could fall.' },
+      known: ["Wenna's woodcraft: rats are the worse for fire."], laws: [{ name: 'Smoke', text: 'No one sees far.' }],
+      order: ['You', 'the first rat'] } as CombatScreen;
+    const log = (c: CombatScreen, aim?: string) => ZxSides.field(Fight.app(c).state.frame!, aim).log.map(l => l.text);
+    expect(log(combat)).toEqual(['Three rats stand against you.', 'Rats come at you from the dark.',
+      "Wenna's woodcraft: rats are the worse for fire.", 'Smoke: No one sees far.',
+      'You could beat them, but it could go against you, and Wenna could fall.', 'This round: You, The first rat']);
+    // Met before it closes: how near it is, after how it is reckoned from there.
+    expect(log({ ...combat, standing: undefined, moment: 'seen', reckoned: 'It is more than you can take.' }))
+      .toContain('It is more than you can take. They have not reached you yet.');
+    const over = { ...combat, outcome: 'fighters', threshold: undefined, after: ['The rats run.'], cost: ['Wenna 2 lost'] };
+    expect(log(over).slice(-2)).toEqual(['The rats run.', 'What it cost: Wenna 2 lost']);
+    expect(log(over).join(' ')).not.toContain('This round');
+  });
+  it('says what a foe is, whom it goes for and what that costs, and one who yields as out of the fight (OR-11901)', () => {
+    const combat = Fight.screen();
+    combat.foes = [Fight.fighter('m', 'Morrow', 7, { line: 'human thief', intent: 'Stab → you', harm: '1 to 6' }),
+      Fight.fighter('n', 'Nab', 1, { line: 'Nab', yielded: true, intent: 'Stab → you' })];
+    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => [f.name, f.value, f.means]))
+      .toEqual([['Morrow', '7/7', 'human thief · at you, for 1 to 6'], ['Nab', 'yields', undefined]]);
+    expect(Fight.html(combat)).toContain('<span class="zx-foe-means">human thief · at you, for 1 to 6</span>');
+  });
+  it('says a fight in active time: whether time runs, who acts and what falls next (OR-11903)', () => {
+    const combat = { ...Fight.screen(0), time: { beat: 3, full: 10, move: 'Strike', mark: 'the first rat', threat: 'rat1' },
+      company: { direct: false, order: 'strike' }, order: ['Wenna', 'the first rat'] } as CombatScreen;
+    combat.foes[0]!.intent = 'Bite → Wenna'; combat.foes[0]!.harm = '1 to 4';
+    const said = (c: CombatScreen) => ZxSides.field(Fight.app(c).state.frame!).log.map(l => l.text);
+    expect(said(combat).slice(-3)).toEqual(['Time held · Beat 3. Wenna Holt: Strike → the first rat',
+      'Next threat: The first rat: Bite → Wenna, for 1 to 4', 'Coming up: Wenna, The first rat']);
+    expect(said({ ...combat, time: { ...combat.time!, running: true, threat: undefined } }).slice(-3)).toEqual([
+      'In motion · Beat 3. Wenna Holt: Strike → the first rat', 'Company order: Strike', 'Coming up: Wenna, The first rat']);
+  });
   it('lights the foe the lit row is aimed at, as the engine\'s row names it', () => {
     const combat = Fight.screen(), app = Fight.app(combat);
     // Strike opened: whom, each target row naming the foe it is aimed at (Choice.targets, the engine's).

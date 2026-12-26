@@ -41,9 +41,10 @@ describe('what just happened, on a phone', () => {
   }, 20000);
   it('says how the fight ended and what it cost once it is over', async () => {
     const f = await fight();
-    const over = { ...f, combat: { ...f.combat!, outcome: 'victory', after: ['The rats break and run.'] } } as Frame;
+    const over = { ...f, combat: { ...f.combat!, outcome: 'victory', after: ['The rats break and run.'],
+      cost: ['Ilse unhurt'] } } as Frame;
     const html = drawn(over);
     expect(html).toContain('The rats break and run.');
-    expect(html).toContain('What it cost');
+    expect(html).toContain('What it cost</span> Ilse unhurt');
   }, 20000);
 });

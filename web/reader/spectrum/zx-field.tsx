@@ -16,6 +16,9 @@ export interface ZxFoe {
   id: string; name: string; value: string; bar: number;
   // Its conditions as the engine names them (those that hurt and those that help), in a line under its name.
   marks: string[];
+  // What it is, where it is known and its name has not said it, and whom it goes for and what that costs them where it
+  // lands, in a line of its own under its state (CombatantRow.line, FightTold.meant; OR-11901).
+  means?: string;
   down?: boolean; acting?: boolean;
   // Its kind's painting (the engine's: CreaturePortraits, the foe's face), drawn as its sprite (ZxSprite; OR-3052).
   sprite?: string;
@@ -73,6 +76,7 @@ export class ZxField {
       <span />
       <span className="zx-foe-state"><span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(foe.bar)}</span>
         {foe.marks.length > 0 && <span className="zx-foe-marks">{ZxField.marks(foe.marks)}</span>}</span>
+      {foe.means && <span className="zx-foe-means">{foe.means}</span>}
     </li>;
   }
   // What someone is under, in a line of words, a count never parted from the name it counts.
