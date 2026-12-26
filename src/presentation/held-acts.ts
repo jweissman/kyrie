@@ -14,8 +14,8 @@ export interface Host { bound?: { id: string; name: string; minutes: number }; r
 
 // What the glance leads with, the aim to take up, and, where that aim comes after the place's own leads, the reasons of
 // the acts it still comes before: one of elsewhere than the adventure the company is in (HeldActs.bare), or one beside
-// an aim followed that waits (HeldActs.idle; HeldLead.fold).
-export interface Held { acts: Promoted[]; pull?: Promoted; before?: ReadonlySet<string> }
+// an aim followed that waits (HeldActs.idle; HeldLead.fold). And whether whoever is spoken to is heard out before it.
+export interface Held { acts: Promoted[]; pull?: Promoted; before?: ReadonlySet<string>; heard?: true }
 
 // The acts the host leads the glance with: the journey set out on, and the aim to follow.
 export class HeldActs {
@@ -31,7 +31,7 @@ export class HeldActs {
   // gold once it is taken up, and two rows of the four had led to the fallen stones on the lost sister's first page
   // ("Your sister went into the fallen stones", "To the fallen stones under the beeches"). The way is still the
   // place's, among its ways.
-  static with({ acts, pull, before }: Held, screen?: Pick<Screen, 'aims'>): Promoted[] {
+  static with({ acts, pull, before, heard }: Held, screen?: Pick<Screen, 'aims'>): Promoted[] {
     if (!pull) { return acts; }
     const beside = this.beside(acts, pull, screen), kept = acts.filter(a => !beside.has(a.choice));
     // After what is urgent (tier 0: a danger, an answer), never before it.
@@ -42,7 +42,9 @@ export class HeldActs {
     // And before the ways it leads by itself, where they are all there is (beside).
     const only = !!before && this.leading(kept, pull, screen);
     const at = kept.findIndex(a => only || !before ? a.tier > 0 : before.has(a.why)), i = at < 0 ? kept.length : at;
-    const n = before ? Math.min(i, Promotion.all - 1) : i;
+    // Nor, one that leads out of here, before what is next to ask whoever is spoken to (HeldLead.fold).
+    const said = heard ? Math.max(i, kept.findLastIndex(a => a.why === 'talking') + 1) : i;
+    const n = before || heard ? Math.min(said, Promotion.all - 1) : i;
     return [...kept.slice(0, n), pull, ...kept.slice(n)];
   }
   static readonly bare: ReadonlySet<string> = new Set(['out', 'way', 'present', 'keeper']);
