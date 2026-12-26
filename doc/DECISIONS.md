@@ -2297,6 +2297,7 @@ The character walk at 1280 and 390 shows Hulda's battleaxe listed beside her fig
 
 - The hero portrait introduces a person. On their working sheet, read their condition, abilities, progress and ties. Their gear row opens the body plan, pack, burden and company purse together. Choosing a thing gives its plate and account the reading space, with the available acts beside or below it. Returning to the pack should feel like putting the thing down. The trade is one press from a character to their equipment, already reachable by I.
 - The Imbarion opens like a shelf of volumes. Each volume has one emblem, a title and its scope. The book mark keeps a permanent place beside the way back to the game. Within a volume the chapter tabs can scroll. A narrow screen spends one mark's width on a dependable route home.
+- The Imbarion follows the old-school referee’s manual. Each volume has a headword index. Each article keeps its section in reach. Plates face their figures, words and translations stand in pairs, and arms can be compared in the table they came from.
 
 On the second reading, four sheets follow the work a player brings to camp. The company roll compares present condition. A member's profile gives their identity, gifts, ties and progress. Abilities and qualities have a reference sheet, and an earned development opens its own decision. In the inventory, the place a thing occupies is also the row that selects it. A player can lift a sword straight from the hand that holds it. This gives a packed item more room and leaves fewer items visible at once on a phone.
 
@@ -2306,7 +2307,6 @@ Source: asks/2026-12-25-books-and-backstage.md. Adds to: DR-221, DR-289, DR-377,
 
 ### DR-432 · Gather the company and rehearse its orders · 2026-12-25 · active
 
-The Imbarion follows the old-school referee’s manual. Each volume has a headword index. Each article keeps its section in reach. Plates face their figures, words and translations stand in pairs, and arms can be compared in the table they came from.
 The party can sit together for a group portrait. Transparent sittings share a ground and other likenesses have their
 own frames. Rehearsal puts copies of the company against a foe they have met or heard about. Their doubles first
 answer a standing glass, and victory there admits them to rehearsal. A first completed rehearsal against each kind

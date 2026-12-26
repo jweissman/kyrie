@@ -56,7 +56,8 @@ export class SheetEncyclopedia {
     const page = await run.browser.newPage({ viewport: run.size, ...run.reduced ? { reducedMotion: 'reduce' } : {} });
     page.setDefaultTimeout(30000);
     const cam = SheetWalks.camera(run, page, 'encyclopedia');
-    const leaves = [...this.apart, ...this.chapterShots(), ...this.articleShots()];
+    const leaves = [...SheetEncyclopedia.apart, ...SheetEncyclopedia.chapterShots(),
+      ...SheetEncyclopedia.articleShots()];
     for (const [id, href, said] of leaves) {
       cam.broken = false;
       await cam.step(id, said, async () => {
