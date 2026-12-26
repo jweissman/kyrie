@@ -13,9 +13,10 @@ export interface Member {
 // Who is met together: a first kind, and perhaps a second beside it (a hound pack with the ghoul it follows); one
 // beyond what the place's danger would give is overwhelming, met rarely, and warns before it comes on.
 export interface Party { members: Member[]; overwhelming?: boolean }
-// Where a party is composed for: its habitats and danger, and what it may hold (see Parties.compose).
+// Where a party is composed for: its habitats and danger, and what it may hold (see Parties.compose). written: the
+// kinds its other rooms are written for, which one drawn in another's stead leaves to them.
 export interface Place { habitats: readonly string[]; challenge: number; draw: Draw; most?: number; company?: number;
-  without?: string[]; fair?: boolean; living?: Living }
+  without?: string[]; written?: string[]; fair?: boolean; living?: Living }
 // The kinds that live in some habitats, each with how common it is.
 export type Living = readonly (readonly [string, number])[];
 
@@ -75,12 +76,14 @@ export class Parties {
   // none that lies in wait or falls on whoever comes in. living: the eligible kinds, where its caller has them.
   // One weaker than its kind's name says (Species.least) is drawn again without it: "the beloved lich" had stood on the
   // second level of s0's barrow, of the third level (OR-11694). Drawn again, not left out from the first, so that
-  // where none came up the draw is as it was.
+  // where none came up the draw is as it was; and without the kinds written for the other rooms, so that those are as
+  // they were too (hounds drawn in the lich's stead had sent off the skeletal ones, whose bones the shrine-keeper tells
+  // of).
   static compose(at: Place): Party | undefined {
     const party = this.composed(at);
     const beyond = party?.members.filter(m => (Canon.creature(m.species).least ?? 0) > m.level) ?? [];
     return !beyond.length ? party
-      : this.compose({ ...at, without: [...at.without ?? [], ...beyond.map(m => this.kind(m))] });
+      : this.compose({ ...at, without: [...at.without ?? [], ...at.written ?? [], ...beyond.map(m => this.kind(m))] });
   }
   private static composed(at: Place): Party | undefined {
     const budget = this.budget(at.challenge, at.company), draw = at.draw;

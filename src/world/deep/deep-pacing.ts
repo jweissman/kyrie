@@ -287,7 +287,7 @@ export class DeepPacing {
   // level as Orsino's challenge): the bestiary met in the deep, not only what the purpose names.
   // Drawn by the room apart from the rest of its level, so what else the level holds is as it was.
   private static composed(d: DeepDwellers, purpose: DeepPurpose, key: string,
-    { met, depth, living, i }: Pick<Dealt, 'met' | 'depth' | 'living' | 'i'>): DeepDwellers {
+    { met, depth, living, i, groups }: Pick<Dealt, 'met' | 'depth' | 'living' | 'i' | 'groups'>): DeepDwellers {
     // The site's own people (its goblins, its tomb-robbers) are its faction, with their own words; only its creatures
     // give way to a party of the canon.
     const draw = new Draw(`${key}:${d.id}:party`);
@@ -302,7 +302,8 @@ export class DeepPacing {
     // the first.
     const company = i === 0 || d.elite ? 1 : depth === 0 ? 1.5 : 2;
     const party = Parties.compose({ habitats: purpose.dwellerHabitats, challenge: d.level, draw, company, living,
-      without: [...met], fair: depth === 0, ...d.elite ? { most: 3 } : i === 0 ? { most: 2 } : {} });
+      without: [...met], written: groups.map(g => Parties.kind(g)), fair: depth === 0,
+      ...d.elite ? { most: 3 } : i === 0 ? { most: 2 } : {} });
     if (!party) { return d; }
     const [first, second] = party.members.map(({ level, variations, ...m }) => ({ level,
       group: { species: m.species, count: m.count, label: m.label, role: m.role, temperament: m.temperament,
