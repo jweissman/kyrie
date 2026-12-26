@@ -116,3 +116,9 @@ EVENT brought_by when travelsWith(garret, party) and not broughtBy(garret, party
 ---
 EVENT led_by when following(garret, party) and not broughtBy(garret, party)
 (Assert broughtBy(garret, party).)
+---
+EVENT crew_brought_him when at(garret, mutual_hall) and not broughtBy(garret, party) and at(party, mutual_hall) and at(dagny, mutual_hall)
+*Garret is by the hall fire with a blanket round him and a bowl in his hands, and the crew who brought him up are drinking. Dagny does not look at you.*
+---
+EVENT debt_stands when at(garret, mutual_hall) and not broughtBy(garret, party) and at(party, mutual_hall) and at(dagny, mutual_hall) and kin(party, garret)
+*Your number on the board is the same as it was.*

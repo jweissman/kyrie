@@ -135,7 +135,6 @@ Module season "Hold One Season" {
   Event dagny_keeps_word near dagny when (travelsWith(garret, party) or following(garret, party)) and offered(dagny, party) and at(party, mutual_hall) and not forgiven(party) and kin(party, garret) "Dagny looks at Garret for a long moment, and then at you. She takes the rag off its nail and rubs out the number beside your name on the board, and chalks in another, half the size. 'Fourteen crowns,' she says. 'I keep my word. Sit him by the fire before he falls down.'" then {
     Assert forgiven(party). Assert cameUp(garret). Decrease owes(party, dagny) by 14. }
   Relation broughtBy(group, group).
-  Event crew_brought_him near dagny when at(garret, mutual_hall) and not broughtBy(garret, party) and at(party, mutual_hall) "Garret is by the hall fire with a blanket round him and a bowl in his hands, and the crew who brought him up are drinking. Dagny does not look at you.".
   Objective find_garret when not cameUp(garret) and asleep(garret) and kin(party, garret) "Garret, your uncle, is held in an open granary vault under Quell. Dagny will halve your debt if you bring him up.".
   Objective bring_garret when not cameUp(garret) and not asleep(garret) and not travelsWith(garret, party) and not following(garret, party) toward garret "Garret is awake, and slow, and hungry, a long way under Quell.".
   Objective lead_garret when not cameUp(garret) and not asleep(garret) and (travelsWith(garret, party) or following(garret, party)) toward mutual_hall "Bring Garret up to the Mutual's hall.".
