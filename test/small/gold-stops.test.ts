@@ -5,9 +5,9 @@ import { LedAgain } from '../../src/presentation/led-again';
 import { AimStops } from '../../src/presentation/aim-stops';
 import type { Screen } from '../../src/presentation/screen-types';
 
-// Where the aim followed came to a stop, its gold leads back from nowhere until something but walking has been done
-// (AimStops, LedAgain.stopped; OR-11102): the levy's clerk wanted a torc nobody had, and from every shop of the town
-// the gold went back to his market-place, where the page said each time that nothing bore on the aim.
+// Where the aim followed came to a stop, its gold leads back from nowhere until something that bears on it has
+// happened (AimStops, LedAgain.stopped, LeadBears; OR-11102): the levy's clerk wanted a torc nobody had, and from every
+// shop of the town the gold went back to his market-place, where the page said each time that nothing bore on the aim.
 const town = `
   Place town "Glenwatch" is settlement.
   Place green "the market-place" is room within town outdoors.
@@ -28,6 +28,11 @@ const town = `
   Objective levy when not paid(party) toward clerk "The clerk will take his seal for the levy.".
   Company party "You" of 1 at green.
   Goal paid(party).`;
+// The same, the smith with a word of the clerk's own about each of these.
+const told = (...words: string[]) => town.replace('  Company party', `${words.map(w => `  Relation ${w}_told(group, group).
+  Topic ${w} with smith "Ask {smith} about ${w}" when true once { Says "'The clerk has it all,' says {smith}.".
+    On discuss { Assert ${w}_told(actor, clerk). } }
+`).join('')}  Company party`);
 const start = async () => (await Tiny.start(town, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
 // The clerk out on a bridge past the town, the aim's place the gatehouse on it, which no way the company knows goes up
 // to: at Wrayford every new street had led back to the bridge's end, eleven times in a cleric's last thirty moves.
@@ -86,24 +91,23 @@ describe('an aim that has come to a stop', () => {
     await t.perform('go(t__ladder,t__loft)');
     expect(t.gold.map(a => a.label)).toEqual([]);
   });
-  it('is led again once something but walking has been done', async () => {
-    const t = await start();
+  // Any new thing had led the gold back: a padlock wrenched off an ice-house, to a gate still shut (s4's mage).
+  it('is led again once something of what it waits on has changed, and for nothing else done', async () => {
+    const t = (await Tiny.start(told('coal'), { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
     await t.perform('go(t__forgedoor,t__forge)');
     await t.play('Ask the smith about iron');
+    expect(t.gold).toEqual([]);
+    await t.play('Ask the smith about coal');
     expect(t.gold.map(a => a.exit)).toEqual(['exit:t__green']);
   });
   // A wheel nothing opened had been gone back to after each thing looked at in the next room, fourteen times in forty
   // moves (talirawe's mage).
   it('is led back to less soon each time it comes to the same stop there', async () => {
-    const words = ['tin', 'lead', 'brass'], heard = words.map(w => `  Relation ${w}_told(group).
-  Topic ${w} with smith "Ask {smith} about ${w}" when true once { Says "'None,' says {smith}.".
-    On discuss { Assert ${w}_told(actor). } }
-`).join('');
-    const t = (await Tiny.start(town.replace('  Company party', `${heard}  Company party`),
-      { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+    const words = ['coal', 'tin', 'lead', 'brass'];
+    const t = (await Tiny.start(told(...words), { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
     const back: boolean[] = [];
     await t.perform('go(t__forgedoor,t__forge)');
-    for (const word of ['iron', ...words]) {
+    for (const word of words) {
       await t.play(`Ask the smith about ${word}`);
       back.push(t.gold.length > 0);
       if (t.gold.length) { for (const to of ['green', 'forge']) { await t.perform(`go(t__forgedoor,t__${to})`); } }

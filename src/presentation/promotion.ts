@@ -26,7 +26,8 @@ export interface Candidate {
   notes?: Partial<Record<Why, string>>;
   // For an opener, the act within it each reason is for, by reason (the topic that teaches, the asking to come along).
   // A buyer's offer bears the payoff mark without leading the talk.
-  leaves?: Partial<Record<Why, string>>; sale?: string;
+  // news: all there is to ask of them is what they have heard (NewsFold), of which there is always more.
+  leaves?: Partial<Record<Why, string>>; sale?: string; news?: true;
   // Where it is drawn among the rest (the authored order: people in the module's order, ways in the headings').
   order: number; marks: Mark[];
   minutes?: number; risk?: boolean; own?: boolean;
