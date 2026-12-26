@@ -121,6 +121,11 @@ export class Leaves {
     return { whys: [...come ? ['opened' as const] : [], ...c ? ['sways' as const] : []],
       leaves: { ...come ? { opened: come } : {}, ...c ? { sways: c } : {} } };
   }
+  // Whether all that is new to ask of them is what they have heard (NewsFold): one question while there is more.
+  static news(asked: readonly (Choice | undefined)[]): { news?: true } {
+    const all = asked.filter(c => !!c);
+    return all.length && all.every(c => c.folds || c.news) ? { news: true } : {};
+  }
   // What the last act opened, by command, and who came on the company in it (roved, exploring.kyr): a shepherd come on
   // by an hour's exploring had been put off the page by two ways on (OR-8560).
   static brought(told: Told | undefined, delta: WorldDelta | undefined): Set<string> {

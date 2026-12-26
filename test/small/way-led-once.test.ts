@@ -93,4 +93,32 @@ describe('a way led once', () => {
     };
     expect([await back('advance'), await back('leads'), await back('held')]).toEqual([true, false, false]);
   });
+  // A way led for no aim, gone by and come back from as the page led, waits for something of where it goes or of the
+  // aim, a night or a companion among them: out of Goldrest by the north-west road, in again by the only way there is,
+  // and out once more for anything done in the town meanwhile (OR-11721).
+  it('is not led out again for what is done where the company came back to, but is after a night or a hire', async () => {
+    const after = async (act: RegExp) => {
+      const t = await Tiny.start(stone.replace('Goal false.', `Person isot "Isot" at stones { Role "a sellsword".
+          Ancestry human. Peaceable. Pronouns she. }
+        Topic hire with isot "Ask Isot to join you" when not travelsWith(isot, actor) { Says "'Aye.'".
+          On discuss { Assert travelsWith(isot, actor). } }
+        Goal false.`), { horizon: ['inhabitants', 'probing', 'services'] });
+      const go = async (to: string, why: Promoted['why']) => {
+        const command = `go(t__slope,${to})`;
+        LedAgain.led(t.campaign, [{ choice: to, command, why } as Promoted], []);
+        await t.perform(command);
+      };
+      const held = () => LedAgain.hold(t.campaign, 't__stones', [{ choice: 't__ride', command: 'go(t__slope,t__ride)',
+        label: 'out', kind: 'way', whys: ['out'], order: 0, marks: [], visited: true } as Candidate])[0]!.held ?? false;
+      await go('t__ride', 'out');
+      await go('t__stones', 'entry');
+      const { mark } = LedAgain.of(t.campaign);
+      await t.perform('listen(t__doorstone)');
+      const listened = [LedAgain.of(t.campaign).mark > mark, held()];
+      await t.perform(t.campaign.offered().find(o => act.test(o.id))!.id);
+      return [...listened, held()];
+    };
+    expect(await after(/^(wait_for|camp|rest)/)).toEqual([true, true, false]);
+    expect(await after(/^t__hire/)).toEqual([true, true, false]);
+  });
 });

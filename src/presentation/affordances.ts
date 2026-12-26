@@ -320,7 +320,7 @@ export class Affordances {
       // The place's own act within (AT-07: the cart in the ditch lit worth a look, and nothing inside it).
       ...Leaves.own(leaves, r), ...marvel.leaves, ...Leaves.swaying(s, fresh, r).leaves,
       ...Object.fromEntries(needs.flatMap(n => n.choice?.command ? [[n.why, n.choice.command]] : [])) };
-    const base = { subject: s.id, kind: person ? 'talk' as const : 'act' as const, r,
+    const base = { subject: s.id, kind: person ? 'talk' as const : 'act' as const, r, ...Leaves.news([learned, next]),
       sale: needs.find(n => n.why === 'spoils')?.choice?.command };
     return [this.candidate(opener, { ...base, whys: [...whys, ...needs.map(n => n.why)], leaves: within, notes: {
       ...answer ? { answer: answer.label } : {}, ...kin || named ? { kin: word?.startsWith('your ') ? word : 'your aim' } : {},
@@ -331,7 +331,9 @@ export class Affordances {
     // company needs of them.
     ...!answer && (kin || named || held) && asked ? { for: asked.command! }
       : !answer && moving[0] ? { for: moving[0].command! } : !answer && within.sways ? { for: within.sways }
-        : !answer && leading ? { for: leading } : {} })];
+        // Led for what they owe the company, for the asking that gives it, never each thing there is to ask first
+        // (Kynes, with a job to give, led for ten questions running: OR-10845).
+        : !answer && (leading ?? within.owed) ? { for: leading ?? within.owed! } : {} })];
   }
   // What pays the company, said to someone with something for it now (see Owed): the act inside their talk's payoff.
   private static owes(s: SceneSubject, leaves: Choice[], screen: Screen): Choice | undefined {
@@ -643,7 +645,7 @@ export class Affordances {
   }
   private static candidate(c: Choice, at: { kind: Kind; whys: Why[]; r: Reading; subject?: string; exit?: string;
     notes?: Candidate['notes']; leaves?: Candidate['leaves']; sale?: string; command?: string; for?: string; visited?: boolean;
-    pointed?: boolean }): Candidate {
+    pointed?: boolean; news?: true }): Candidate {
     // A talk whose first row is a question asked already stands for what it is led for, not yet asked: dropped as a
     // question asked again (Promotion.allowed), it had hidden the aim's own, and the page said that nothing bore on it.
     const row = at.command ?? this.command(c), command = row && at.for && at.r.again?.has(row) ? at.for : row;
@@ -659,7 +661,8 @@ export class Affordances {
       ...Attending.doing(c, command), ...at.subject ? { subject: at.subject } : {},
       ...at.kind === 'talk' && at.subject && at.r.known && !at.r.known.has(at.subject) ? { unmet: true as const } : {},
       ...at.leaves && Object.keys(at.leaves).length ? { leaves: at.leaves, ...at.sale ? { sale: at.sale } : {} } : {},
-      ...at.exit ? { exit: at.exit } : {}, kind: at.kind, whys, ...at.notes ? { notes: at.notes } : {},
+      ...at.exit ? { exit: at.exit } : {}, ...at.news ? { news: at.news } : {},
+      kind: at.kind, whys, ...at.notes ? { notes: at.notes } : {},
       order: 0, marks: this.marksOf(c, command), ...c.minutes ? { minutes: c.minutes } : {},
       ...this.risky(c) ? { risk: true } : {}, ...c.own ? { own: true } : {}, ...c.teaches ? { teaches: true } : {},
       ...!at.subject && Leaves.chore(command, at.r) ? { chore: true as const } : {}, ...Leaves.opened(c, command, at.r),
