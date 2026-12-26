@@ -6,6 +6,9 @@
 --- drawn
   // What falls on whoever comes in, or is one of the worst, can be drawn out to be met (inhabitants.kyr).
   Initially Assert drawable({id}).
+--- water
+  // What lives in the water stays in it: no noise brings it out (inhabitants.kyr).
+  Initially Assert keepsWater({id}).
 --- lurks
   // What lies in wait shows at the mouth of each way to it (the seen sign below): a fact the page can read (OR-12).
   Initially Assert lurks({id}, {room}).

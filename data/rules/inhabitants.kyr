@@ -628,10 +628,13 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // and only one alone in its room, for whoever comes is one act of the same words (as drawnFirst).
   Query anotherThere(g: group, p: place) means at(?o, p) and able(?o) and distinct(?o, g)
     and (drawable(?o) or temperament(?o, ?t) and comesOut(?t)).
+  // What lives in the water never comes out of it (an eel, a pike), whatever noise is made at its door (OR-11660).
+  Relation keepsWater(group).
   Relation comesOut(temperament). Initially Assert comesOut(temper_savage). Initially Assert comesOut(temper_territorial).
   Action rouse(actor: group, lurker: group, whence: place, way: passage, site: place) "Rouse the band in {whence}" {
     Requires able(actor) and company(actor) and at(actor, site) and companyHolds(actor, born_fieldmarshal)
       and temperament(lurker, ?t) and comesOut(?t) and able(lurker) and not routed(lurker) and not tolerates(lurker, actor)
+      and not keepsWater(lurker)
       and at(lurker, whence) and not anotherThere(lurker, whence) and connects(way, whence, site)
       and visibleTo(way, actor) and goesIn(way, site, whence) and passable(way, lurker).
     Time 5 minutes.

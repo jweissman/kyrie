@@ -1,6 +1,7 @@
 import { Draw } from './land/draw';
 import { WrittenKyr } from './written-kyr';
 import { RegionDwellers } from './region-dwellers';
+import { DeepSounds } from './deep/deep-sounds';
 import { ModuleSource, type PersonPart } from './kyr-values';
 import { RegionEcology } from './region-ecology';
 import { Challenge } from './challenge';
@@ -46,7 +47,7 @@ export class RegionStock {
       at: room, block: true, parts: [['Role', `${beast.role}, denned in a room of ${site.name}`],
         ['Species', RegionStock.held(beast.species)], ['Numbers', count], ['Level', 1], ['Temperament', 'territorial'],
         ['Lair', room], ...(beast.variations ?? []).map(v => ['Variant', v] as PersonPart)] }),
-    ...RegionDwellers.lines(kyr, { id, room, temperament: 'territorial', kind: Canon.creature(beast.species).type })];
+    ...RegionDwellers.lines(kyr, { id, room, temperament: 'territorial', ...DeepSounds.of(beast.species) })];
   }
   // A first den's skeletal beasts (iscoed's bone-hound pairs) without the SRD skeleton's reduction 5/bludgeoning and
   // proof against cold, held until a blunt weapon is on offer in the first town (srd-proving-cases.md case 53): the

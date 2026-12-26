@@ -2906,6 +2906,8 @@
     "test/small/held-settles.test.ts": 1900,
     "test/play-service-mcp.test.ts": 368,
     "test/play-service.test.ts": 2088,
-    "test/small/development-made.test.ts": 1850
+    "test/small/development-made.test.ts": 1850,
+    "test/small/come-to-town.test.ts": 1300,
+    "test/small/keeps-to-water.test.ts": 1300
   }
 }

@@ -265,6 +265,9 @@ export interface Species {
   // read, and becomes fraction defenses as the canon loads (Canon.defended), so nothing reads it after.
   defenses?: Defense[]; resistances?: Record<string, number>;
   temperament?: string; habitats?: string[];
+  // A kind that lives in the water and never comes out of it (an eel): no noise brings it to a dry doorway (keepsWater,
+  // data/rules/inhabitants.kyr; OR-11660).
+  water?: true;
   // A kind named for what varies it (a great rat, a cave spider): its base (variantOf) with these variations
   // (variations.json), which every creature of it is made with, as an author's Variant would make it.
   variations?: string[];

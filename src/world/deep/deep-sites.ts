@@ -215,7 +215,7 @@ export class DeepSites {
     const { temperament, ancestry, species, heard } = d.group;
     return DeepSounds.lines(layout, { id: d.id, room, temperament, ...d.elite ? { elite: true } : {},
       ...ancestry ? { person: true } : {}, ...d.holds ? { heard } : {},
-      ...species ? { kind: Canon.creature(species).type } : {} });
+      ...species ? DeepSounds.of(species) : {} });
   }
   // What the site was worked for, where it was left: lumps of ore in the stopes and the tubs.
   private static ore(purpose: DeepPurpose, layout: DeepLayout): string[] {

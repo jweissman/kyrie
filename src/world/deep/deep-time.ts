@@ -97,7 +97,8 @@ export class DeepTime {
     ...held.flatMap((c, n) => [...this.succession({ id, beyond, level: level.id, gone: w.after ?? c.dwellers!.id,
       room: c.room.id, n, first: !w.after }),
     // Moved in, they are heard as whoever was there before them was.
-    ...DeepSounds.lines(layout, { id, room: c.room.id, temperament: group.temperament, ...kind ? { kind } : {} })]),
+    ...DeepSounds.lines(layout, { id, room: c.room.id, temperament: group.temperament,
+      ...group.species ? DeepSounds.of(group.species) : {} })]),
     ...DeepCarried.lines({ id, beyond, purpose: at.purpose, key: `${at.key}:${id}`,
       kind: kind ?? 'humanoid', depth: level.index })];
   }

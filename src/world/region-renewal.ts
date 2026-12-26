@@ -1,7 +1,7 @@
 import { Draw } from './land/draw';
 import { WrittenKyr } from './written-kyr';
 import { RegionDwellers } from './region-dwellers';
-import { Canon } from '../canon/canon';
+import { DeepSounds } from './deep/deep-sounds';
 import type { VocabularyContext } from 'kyr-lang';
 import { RegionEcology } from './region-ecology';
 import type { WorkPlan } from './history/work-plans';
@@ -43,6 +43,6 @@ export class RegionRenewal {
       keeper: values.keeper!, they, are: beast.count > 1 ? 'are' : 'is', thanks: String(thanks) }, 'renewal'),
     // Moved in, they are heard from the rooms beside theirs as whoever was there before them was.
     ...RegionDwellers.lines(kyr, { id: comers, room: lair, temperament: 'territorial',
-      kind: Canon.creature(beast.species).type })];
+      ...DeepSounds.of(beast.species) })];
   }
 }

@@ -1,4 +1,3 @@
-import { Canon } from '../canon/canon';
 import { DeepSounds, type Band } from './deep/deep-sounds';
 import { WrittenKyr } from './written-kyr';
 
@@ -15,7 +14,7 @@ export class RegionDwellers {
   static written(kyr: WrittenKyr): string[] {
     return kyr.dwellers().filter(d => this.told.has(d.temperament)).flatMap(d => this.lines(kyr, { id: d.id,
       room: d.room, temperament: d.temperament,
-      ...d.species ? { kind: Canon.creature(d.species).type } : { person: true } }));
+      ...d.species ? DeepSounds.of(d.species) : { person: true } }));
   }
   // One of them, told from every place a way of the work leads from its room to.
   static lines(kyr: WrittenKyr, band: Band): string[] { return DeepSounds.beside(band, kyr.beside(band.room), true); }

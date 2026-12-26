@@ -401,17 +401,31 @@ export class KnownWays {
   static within(byId: Map<string, Entity>, id: string, place: string): boolean {
     return id === place || Spatial.ancestry(byId, id).some(e => e.id === place);
   }
-  // The first place a tree settled that is a place or within it (see within): each settled place's ancestry walked
+  // Whether whoever stands in a place has come to another: it, or a place within it; and to a town only in the town
+  // itself, not in the woods or the works that lie about it, an hour from its market-place (OR-11594).
+  static comeTo(byId: Map<string, Entity>, id: string, place: string): boolean {
+    const up = Spatial.ancestry(byId, id), at = up.findIndex(e => e.id === place);
+    return id === place || (at >= 0 && !(up[at]!.space?.kind === 'settlement' && up.slice(0, at).some(e => this.about(e))));
+  }
+  private static about(e: Entity): boolean { return e.space?.kind === 'site' || e.space?.kind === 'wilderness'; }
+  // The first place a tree settled that is a place or within it (see within; of a town, one of its own before any about
+  // it: comeTo): each settled place's ancestry walked
   // once for the tree, not once for every place a journey is planned to (a screen plans to every lead, road, walk
   // about town and mark on the map, and each had walked the whole of the order: OR-91's profile).
   static firstWithin(tree: Tree, byId: Map<string, Entity>, place: string): string | undefined {
     let within = tree.within;
     if (within?.byId !== byId) {
-      const first = new Map<string, string>();
+      const first = new Map<string, string>(), about = new Map<string, string>();
       for (const id of tree.order) {
         if (!first.has(id)) { first.set(id, id); }
-        for (const e of Spatial.ancestry(byId, id)) { if (!first.has(e.id)) { first.set(e.id, id); } }
+        let out = false;
+        for (const e of Spatial.ancestry(byId, id)) {
+          const to = out && e.space?.kind === 'settlement' ? about : first;
+          if (!to.has(e.id)) { to.set(e.id, id); }
+          out ||= this.about(e);
+        }
       }
+      for (const [town, id] of about) { if (!first.has(town)) { first.set(town, id); } }
       // Not part of the tree's value (a search kept and one made afresh are alike: PresenterNode.equal).
       within = { byId, first };
       Object.defineProperty(tree, 'within', { value: within, writable: true, configurable: true });

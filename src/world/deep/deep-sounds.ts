@@ -1,4 +1,5 @@
 import text from '../../../data/generation/deep/sounds.kyrt' with { type: 'text' };
+import { Canon } from '../../canon/canon';
 import { KyrTemplates } from '../kyr-template';
 import type { DeepLayout } from './deep-layout';
 import { DeepMechanisms } from './deep-mechanisms';
@@ -46,6 +47,11 @@ export class DeepSounds {
     person: 'voices, too low to make out', elite: 'a large body, in no hurry',
     leader: 'a whetstone going on steel, slow and even' };
   static readonly template = KyrTemplates.parse(text);
+  // What a band's species says of how it is told of: its kind of thing, and whether it lives in the water.
+  static of(species: string): Pick<Band, 'kind' | 'water'> {
+    const { type, water } = Canon.creature(species);
+    return { ...type ? { kind: type } : {}, ...water ? { water } : {} };
+  }
   private static kyr(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.group(this.template, group, values, 'deep sounds');
   }
@@ -73,7 +79,8 @@ export class DeepSounds {
     const falls = !!said && (elite || temperament === 'savage');
     const lurks = by ? this.kyr('lurks', { id, room }) : [];
     const seen = by ? this.sounds['ambush:seen']! : undefined;
-    return [...falls || (drawn && said && !by) ? this.kyr('drawn', { id }) : [], ...lurks,
+    const water = band.water ? this.kyr('water', { id }) : [];
+    return [...water, ...!band.water && (falls || (drawn && said && !by)) ? this.kyr('drawn', { id }) : [], ...lurks,
       ...said ? next.flatMap(at => this.kyr('heard',
         { id, room, at, how: by || ' as sound', said: this.told(said, room) })) : [],
       ...seen ? next.flatMap(at => this.kyr('seen', { id, room, at, said: this.told(seen, room) })) : [],
@@ -104,4 +111,4 @@ export class DeepSounds {
   }
 }
 export interface Band { id: string; room: string; temperament: string; elite?: boolean; person?: boolean;
-  kind?: string; heard?: string }
+  kind?: string; heard?: string; water?: true }

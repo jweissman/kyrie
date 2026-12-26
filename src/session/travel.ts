@@ -71,7 +71,7 @@ export class Travel {
       }
       if (plan) { legs = [...plan.legs]; }
       const why = await this.step(t, { ...legs.shift()!, inward: this.under(t.campaign, destination) }, done);
-      if (this.at(t.campaign, destination)) { done.arrived = true; break; }
+      if (this.at(t.campaign, destination, 'comeTo')) { done.arrived = true; break; }
       if (why) { done.stopped = why; break; }
       // Water seen across the way ahead: where a way round is known, it is taken, said in passing on the leg; only
       // where none is known does the journey stop (the owner's trust contracts, G: six of seven stops left on 6–8 hex
@@ -184,9 +184,10 @@ export class Travel {
     return EntityIndex.of(campaign.module.entities).byId.has(destination)
       ? ObservationText.label(campaign.world, destination) : undefined;
   }
-  private static at(campaign: Campaign, destination: string): boolean {
+  // by: as a journey ends (KnownWays.comeTo), or, where no way goes further in, anywhere within it.
+  private static at(campaign: Campaign, destination: string, by: 'comeTo' | 'within' = 'within'): boolean {
     const here = campaign.world.one('at', campaign.playerActor!);
-    return !!here && Itineraries.within(EntityIndex.of(campaign.module.entities).byId, here, destination);
+    return !!here && KnownWays[by](EntityIndex.of(campaign.module.entities).byId, here, destination);
   }
   // How the company stands before a leg: its hurts, and whether it is weary, hungry or out at night.
   static condition(campaign: Campaign): Condition {
