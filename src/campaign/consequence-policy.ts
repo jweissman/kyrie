@@ -95,6 +95,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // A house cold to what a company is, until it is brought round (roles.kyr, OR-11386): its refusal and its mending are
   // told in words. And what a calling has shown a keeper wrong in the house (OR-11385), told by the act.
   'soured', 'turnedAway', 'eyeUsed',
+  // How often a place has been robbed (dominion.kyr), told there by what is seen and said of it; and the price a band
+  // names for its ground (inhabitants.kyr), a disposition, as tolerates is, told by the band's own words.
+  'losses', 'tribute',
   // Word put about of a thing done, and who tells it in words of their own (discovery.kyr's noised, ownWords): nobody
   // has heard it yet, and it is told a day after, in words, by whoever has.
   'noised', 'ownWords'] as const;
@@ -263,6 +266,8 @@ export class ConsequencePolicy {
       case 'weary': case 'hungry': return consequences.some(c => c.kind === 'condition' && c.condition === name)
         ? 'told' : undefined;
       case 'state': return consequences.some(c => c.kind === 'opened') ? 'told' : 'covered';
+      // Where a thing was, as it is taken out of it: told with the taking, else the world elsewhere.
+      case 'inside': return things.some(c => c.item === args[0]) ? 'merged' : 'silent';
       case 'at': return args[0] === company ? 'covered' : things.some(c => c.item === args[0]) ? 'merged' : 'silent';
       // How someone thinks of the company (RegardConsequences): the engine's to tell of whoever it could see think it,
       // and of anyone else the world elsewhere.

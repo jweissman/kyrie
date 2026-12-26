@@ -29,7 +29,7 @@ import { Focusing, type Focus, type Conversation } from './focus';
 import type { Told as Opened } from '../presentation/prologue';
 import type { Owed } from '../presentation/speech-turns';
 import type { TalkLine } from '../frame/talk-lines';
-import { Pursuit } from './pursuit';
+import { Pursuit } from './pursuit'; import { DangerSense } from '../presentation/danger-sense';
 import { CommandCoordinator, type Given, type Commanded, type Hands, type TranscriptStep } from './command-coordinator';
 import { StaleOffer } from './stale-offer';
 import { CommandCarrier, type Carrying, type CombatController, type Known } from './command-carrier';
@@ -156,9 +156,9 @@ export class PlaySession {
   private static async starting(scenario: string, seed: string, source: BundleSource,
     party?: CreatureGenerationContext[] | Assembly): Promise<PlaySession> {
     const at: Assembly = Array.isArray(party) ? { party } : party ?? {};
-    return new PlaySession(await Campaign.load(scenario, seed, source, at),
+    return DangerSense.begun(new PlaySession(await Campaign.load(scenario, seed, source, at),
       { scenario, seed, steps: [], complete: true, ...(at.party ? { party: at.party } : {}) })
-      .extend(new AwaitedStagings(source));
+      .extend(new AwaitedStagings(source)));
   }
   // handed: the checkpoint is the session's own from now on (owned), and was kept by this engine (trusted).
   // settled: kept whole by this engine, its facts as it kept them (see Restored).
@@ -167,8 +167,8 @@ export class PlaySession {
     KeptRecord.checkpoint(checkpoint);
     const { focus, conversation } = checkpoint, focused = checkpoint.version === 2 && focus
       ? { focus, ...conversation ? { conversation } : {} } : undefined;
-    const t = checkpoint.transcript, campaign = Campaign.restore(checkpoint.save, handed);
-    const session = new PlaySession(campaign, t, focused, checkpoint.version === 2 ? checkpoint.said : undefined);
+    const t = checkpoint.transcript, said = checkpoint.version === 2 ? checkpoint.said : undefined;
+    const session = DangerSense.begun(new PlaySession(Campaign.restore(checkpoint.save, handed), t, focused, said));
     if (checkpoint.lens) { session.lens = checkpoint.lens; }
     // Kept by this build, it is what its own record says it was after its last step (see Digest).
     const last = t.steps.at(-1)?.digest;

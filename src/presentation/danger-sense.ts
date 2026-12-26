@@ -231,10 +231,11 @@ export class DangerSense {
   private static readonly scopes = new ForecastScopes();
   private static get scope(): Scope { return this.scopes.now; }
   private static within(campaign: CampaignView): number {
-    const rules = ForecastKeys.rules(campaign.catalog);
-    this.scopes.within(JSON.stringify([campaign.module.id, campaign.readout.seed]), rules);
-    return rules;
+    return this.scopes.within(JSON.stringify([campaign.module.id, campaign.readout.seed]),
+      ForecastKeys.rules(campaign.catalog));
   }
+  // A game begun, or taken up from where it was kept: nothing has been said in it yet of how any fight would go.
+  static begun<T extends { campaign: CampaignView }>(g: T): T { this.within(g.campaign); return this.scopes.begun(g); }
   // What is reckoned of this game's fights, to be kept with it; and what was kept, given back as it is taken up.
   static written(campaign: CampaignView): WrittenForecast[] { this.within(campaign); return this.scopes.written(); }
   static given(campaign: CampaignView, kept: readonly WrittenForecast[]): void {
