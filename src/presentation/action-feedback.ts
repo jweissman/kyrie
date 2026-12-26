@@ -98,6 +98,8 @@ export interface ActionFeedback {
   closed?: string; shown?: string[];
   // The aim followed, met by it (AimMet): on, the aim followed now in its place, in its words.
   met?: { on?: string };
+  // The aim followed, gone without being met (its story gone on to the next), and the one followed in its place.
+  turned?: { on: string };
   // Light brought by it to where the company stood in the dark (LitPlace).
   lit?: true;
 }

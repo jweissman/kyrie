@@ -14,15 +14,20 @@ export class AimMet {
   // through beside it, or was let go of, is not said to be met.
   // events: the act, and the journey's legs it ended (ToldConsequences.units).
   static of(before: PlayerSnapshot, after: PlayerSnapshot, events: () => readonly CampaignEvent[]):
-    Pick<ActionFeedback, 'met'> {
+    Pick<ActionFeedback, 'met' | 'turned'> {
     const was = before.followed, now = after.objectives ?? [];
-    if (!was || now.some(o => o.id === was) || !events().some(e =>
-      ToldConsequences.all(e).some(c => c.kind === 'aim' && c.aim === was))) { return {}; }
-    const on = now.find(o => o.id === after.followed)?.text;
+    if (!was || now.some(o => o.id === was)) { return {}; }
+    const met = events().some(e => ToldConsequences.all(e).some(c => c.kind === 'aim' && c.aim === was));
+    const next = now.find(o => o.id === after.followed)?.text;
     // By its first clause: the whole of it is the Book's, and the party's aside's.
-    return { met: on ? { on: `${AimSaid.title(FictionalTime.prose(on))}.` } : {} };
+    const on = next && `${AimSaid.title(FictionalTime.prose(next))}.`;
+    return met ? { met: on ? { on } : {} } : on ? { turned: { on } } : {};
   }
-  static lines({ met }: Pick<ActionFeedback, 'met'>): ExchangeLine[] {
-    return met ? [{ text: `Your aim is met.${met.on ? ` Your aim now: ${met.on}` : ''}`, kind: 'change' }] : [];
+  // One that a story put another in place of is not said to be met, and what is followed now is said all the same: a
+  // ladder found behind the wheel had turned "the cut wall goes up to the sky" into a spider to be got past, and the
+  // page went on with another aim and no word of it (OR-11664).
+  static lines({ met, turned }: Pick<ActionFeedback, 'met' | 'turned'>): ExchangeLine[] {
+    const now = met?.on ?? turned?.on, said = [...met ? ['Your aim is met.'] : [], ...now ? [`Your aim now: ${now}`] : []];
+    return said.length ? [{ text: said.join(' '), kind: 'change' }] : [];
   }
 }

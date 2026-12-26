@@ -105,7 +105,13 @@ describe('an aim met', () => {
     };
     const met = [{ kind: 'aim', aim: 't__gone', by: 't__story', handled: 'covered', witness: 'note:t__story' }];
     expect([await read('top'), await read('pin'), await read('lane')]).toEqual([[met, ['Your aim is met.']],
-      [met, ['Your aim is met.']], [[], []]]);
+      [met, ['Your aim is met.']], [[], ['Your aim now: Br']]]);
+  });
+  // Another put in its place by the story, and nothing seen through: what is followed now is said all the same (OR-11664;
+  // the watched reading of 25 December: the ladder found behind the wheel, and the aim another with no word of it).
+  it('is said to be another where its story goes on to the next, and never said met', async () => {
+    const t = await taken(shaft.replace(/ {2}Milestone.*\n/, ''));
+    expect(told(t)).toEqual(['Your aim now: Bring the heart of the vein up out of the workings.']);
   });
   it('is not said where none was followed, nor of one that ends with nothing seen through', async () => {
     expect(told(await taken(shaft, false))).toEqual([]);
