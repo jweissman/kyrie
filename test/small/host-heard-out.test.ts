@@ -46,6 +46,23 @@ describe('an aim taken up while somebody is talking', () => {
     await t.perform('t__rats');
     expect(rows()[0]).toBe('follow:t__go_keep');
   });
+  // The host's last tale was of a strongroom drowned under the town, no way to it known: it had been taken up before
+  // Redkeep, whose road he had told, and nothing else offered while it was followed (OR-11927, HeldLead.lost).
+  it('is one a way is known to, before one to somewhere no way is known to, and in its place where that is followed',
+    async () => {
+      const { t, rows } = await told(`Entity silt_found: fact "Behind the sacks a silted door goes down.".
+        Place under "the drowned stair" is site within region.
+        Place strongroom "the drowned strongroom" is room within under indoors.
+        Passage silt "the silted door" is door between strongroom and store hidden until silt_found.
+        Objective a_tale when told(party) and not gone(party) toward strongroom "Find the drowned strongroom.".
+        Objective go_keep when told(party) and not gone(party) toward keep "Go into Redkeep.".`);
+      await t.perform('t__rats');
+      expect(rows()).toContain('follow:t__go_keep');
+      expect(rows()).not.toContain('follow:t__a_tale');
+      t.follow('a_tale');
+      expect(t.glance.continuance?.said).toMatch(/do not know the way/);
+      expect(rows()).toContain('follow:t__go_keep');
+    });
   it('is offered at once where it is about here', async () => {
     const { rows } = await told('Objective see when told(party) and not gone(party) toward store "Look into the corn-store.".');
     expect(rows()[0]).toBe('follow:t__see');

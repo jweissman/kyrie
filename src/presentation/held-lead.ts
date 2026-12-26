@@ -108,11 +108,23 @@ export class HeldLead {
   // Those that keep to where the company is, before any that leads out of it; and last, one to a room not yet seen
   // where all that is left of its site lies past a fight the company could fall in: s7's mage, the errand of the barrow
   // done, had been led straight back down it for its bottom, the hound and the robbers' captain in the way, and stood
-  // there for fifty of sixty pages, a word to another country held all the while (OR-11676).
-  private static near<A extends { id: string }>(campaign: CampaignView, here: string, aims: A[]): A[] {
-    const some = aims.length > 1, last = new Set(some ? aims.filter(a => this.atRisk(campaign, here, a.id)) : []);
-    const away = new Set(some ? aims.filter(a => !last.has(a) && this.away(campaign, here, a.id)) : []);
-    return [...aims.filter(a => !away.has(a) && !last.has(a)), ...away, ...last];
+  // there for fifty of sixty pages, a word to another country held all the while (OR-11676). And after them all, but
+  // for the life's own errand, one to somewhere no way is known to (lost).
+  private static near<A extends { id: string; own?: true }>(campaign: CampaignView, here: string, aims: A[]): A[] {
+    if (aims.length < 2) { return aims; }
+    const lost = aims.filter(a => !a.own && this.lost(campaign, here, a.id));
+    const known = aims.filter(a => !lost.includes(a));
+    const last = new Set(known.length > 1 ? known.filter(a => this.atRisk(campaign, here, a.id)) : []);
+    const away = new Set(known.length > 1 ? known.filter(a => !last.has(a) && this.away(campaign, here, a.id)) : []);
+    return [...known.filter(a => !away.has(a) && !last.has(a)), ...away, ...last, ...lost];
+  }
+  // Whether an aim held goes to a place no way the company knows comes to, nor any it was told of leads toward: the
+  // page can say no more of it than that. The host at Porthalen heard out, his tale of a strongroom drowned under the
+  // town had been taken up before Redkeep, whose road he had just told, and held to for two hundred acts, no other aim
+  // offered in its place (OR-11927).
+  private static lost(campaign: CampaignView, here: string, id: string): boolean {
+    const to = AimAside.whither(Undertakings.as(campaign, id));
+    return !!to && AimLeading.unknown(campaign, here, to) && !AimLeading.told(campaign, here, [to]);
   }
   private static atRisk(campaign: CampaignView, here: string, id: string): boolean {
     const to = AimAside.whither(Undertakings.as(campaign, id)), { byId } = EntityIndex.of(campaign.module.entities);
@@ -135,8 +147,8 @@ export class HeldLead {
   // Whether an aim held, were it followed, has a step the company can take now: somewhere to go or something to do,
   // and nothing beyond it in the way.
   private static open(campaign: CampaignView, screen: Screen, id: string): boolean {
-    const as = Undertakings.as(campaign, id), lead = AimLeading.at(as, screen);
-    if (!lead?.next.length || this.stands(campaign, screen.place.id, id)) { return false; }
+    const as = Undertakings.as(campaign, id), lead = AimLeading.at(as, screen), here = screen.place.id;
+    if (!lead?.next.length || this.stands(campaign, here, id) || this.lost(campaign, here, id)) { return false; }
     const rows = PlayerFrame.of(campaign).rows;
     return !['here', 'beyond', 'deeper'].includes(lead.source) || AimAdvances.of(as, rows).size > 0
       || AimAdvances.forked(as, rows);
