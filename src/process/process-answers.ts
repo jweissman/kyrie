@@ -10,7 +10,8 @@ export class ProcessAnswers {
     if (x.name !== moved.name) { return undefined; }
     const as = new Map(x.args.flatMap((a, i) => a.startsWith('?') && moved.args[i] && !moved.args[i]!.startsWith('?')
       ? [[a, moved.args[i]!] as const] : []));
-    const { rest, ...fact } = x, open = x.way !== 'down' && !at.world.test(fact);
+    // More of a measure (votes for the motion) may be wanted always: it is no fact that holds already.
+    const { rest, ...fact } = x, open = x.way !== 'down' && (at.world.measures(x.name) || !at.world.test(fact));
     return rest!.every(p => this.answers(at, ModuleWriter.conditionCalls(p, c => this.said(as, c)), open))
       ? this.said(as, fact) : undefined;
   }
