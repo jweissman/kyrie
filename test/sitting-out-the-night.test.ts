@@ -26,13 +26,14 @@ class Night {
     const s = await PlaySession.start(w.path, 'wren', w.source);
     this.apply(s, [{ kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__s1_shop') }]);
     for (const buy of [/^Buy a lantern/, /^Buy a flask of lamp oil/]) { await this.take(s, buy); }
-    // The mine with nobody in it, down in the dark, at nightfall.
+    // Nightfall waited for above ground (in the dark of the mine there is no dark to wait for: OR-11685); then the mine
+    // with nobody in it, down in the dark.
+    await this.take(s, /^Wait until dark$/);
     const groups = s.campaign.module.entities.filter(e => e.type === 'group' && e.id.startsWith('region__w9_'))
       .map(e => e.id);
     this.apply(s, s.campaign.world.related('at').filter(r => groups.includes(r.args[0]!))
       .map(r => ({ kind: 'retract' as const, call: ModuleWriter.call('at', ...r.args) })));
     this.apply(s, [{ kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__w9_haulage_hall') }]);
-    await this.take(s, /^Wait until dark$/);
     return s;
   }
   static apply(s: PlaySession, changes: Change[]) {
