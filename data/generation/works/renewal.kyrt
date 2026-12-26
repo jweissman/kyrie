@@ -34,8 +34,8 @@
 --- told
   Relation {w}_answered().
   Relation {w}_onward().
-  Objective {w}_word when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() toward {hearer} by {town}_green "Tell {{hearer}} what you found in {{w}}.".
-  Topic {w}_home with {hearer} "Tell {{hearer}} what you found in {{w}}" when been(actor, {far}) and not {w}_answered() once {
+  Objective {w}_word when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() toward {hearer} by {town}_green "Bring {{hearer}} word of {{w}}.".
+  Topic {w}_home with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() once {
     Says "'To the far end of it?' {{hearer}} has it from you room by room.".
     On discuss { Assert {w}_answered(). {!known} }
   }
