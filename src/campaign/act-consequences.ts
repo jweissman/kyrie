@@ -87,7 +87,7 @@ export class ActConsequences {
     perceptions: P[] | undefined, module: Module): void {
     if (!perceptions) { return; }
     event.perceptions = perceptions;
-    if (!event.consequences?.some(c => ['joined', 'parted', 'opened', 'gone-off'].includes(c.kind))) { return; }
+    if (!event.consequences?.some(c => ['joined', 'parted', 'opened', 'gone-off', 'changed'].includes(c.kind))) { return; }
     const heard = new Map(perceptions.map(p => [p.id.split('@')[0]!, p.id]));
     // Whoever a rule's words, heard, brought into the company or sent from it ("Usk stops at his own door"): told by
     // them. The rule that moved that one, not any that moves someone.
@@ -102,6 +102,14 @@ export class ActConsequences {
         const by = ruled.find(r => r.at === (c.kind === 'gone-off' || !!c.place) && (r.who === c.who
           || (r.who.startsWith('?') && this.bound(r.id).includes(c.who))));
         return by ? this.covered(c, `rule:${by.id}`) : c;
+      }
+      // A Thing's new state can speak for itself. A coincident observation about the same
+      // object is no witness unless it describes precisely the state the action produced.
+      if (c.kind === 'changed') {
+        const state = module.observations?.find(o => heard.has(o.id) && o.about === c.thing
+          && o.when?.kind === 'call' && o.when.name === 'state'
+          && o.when.args[0] === c.thing && o.when.args[1] === c.to);
+        return state ? this.covered(c, `observation:${heard.get(state.id)!}`) : c;
       }
       const seen = c.kind === 'opened' ? [c.way, ...c.through ?? []].map(x => about.get(x)).find(x => x) : undefined;
       return seen ? this.covered(c, `observation:${seen}`) : c;

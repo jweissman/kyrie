@@ -85,7 +85,8 @@ Module longman "The Long Man" {
   }
   Topic crew_report with folk "Ask how the field is holding" when state(cuts, staunched) and hiredCrew(actor)
     and not drowned(low_field) once {
-    Says "'Dry enough to get a boot across.' The woman tucks her eggs under her arm. 'But the water still comes up between the stakes. You'll have to go higher than we did.'".
+    Says "'Dry enough for boots. Somebody widened those springs with a spade. Square cuts, fresh this year. Water still comes up between the stakes. Try higher.'".
+    On discuss { Assert knows(actor, cuts_known). }
   }
   Objective stem_springs when knows(party, spring_work) and state(cuts, open) and not drowned(low_field)
     and not confessed(hob) and crewDue() == 0 toward springs "Find out why the springs are flooding the low field.".

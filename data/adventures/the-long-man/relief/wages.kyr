@@ -9,6 +9,6 @@ Module longman "The Long Man" {
       and state(cuts, open) and crewDue() == 0 and not confessed(hob) and not hiredCrew(actor).
     Time 1 minute.
     On success { Assert hiredCrew(actor). Set crewDue() to watch(clock) + 12. Assert at(folk, springs). }
-    Result "The woman knots the last crown in the corner of her apron. 'Back in two hours.' The carter stands aside to let them past.".
+    Result "She knots your crown into her apron. 'Back in two hours.' The carter stands aside.".
   }
 }

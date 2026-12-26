@@ -134,7 +134,7 @@ subscription entitlement without making inference a platform liability.
 
 The honesty contract remains the differentiator: canonical receipts, interpretive narration, authorial setup and
 adjudicated extensions stay distinct; human and robot DMs use the same authority checks. The bounded adjudication spike
-in `packages/kyr-lang/doc/design/bounded-adjudication-spike.md` supplies an installed-form path, not arbitrary agent code.
+in `packages/kyr-lang/doc/reviews/bounded-adjudication-spike.md` supplies an installed-form path, not arbitrary agent code.
 
 ### Value without confusing two economies
 

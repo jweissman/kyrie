@@ -56,6 +56,9 @@ describe('The Long Man', () => {
     await Dale.act(s, '^Wait an hour');
     expect(Dale.holds(s, 'at', 'longman__folk', 'longman__green')).toBe(true);
     expect(Dale.holds(s, 'state', 'longman__cuts', 'longman__staunched')).toBe(true);
+    expect(Dale.holds(s, 'knows', 'party', 'longman__cuts_known')).toBe(false);
+    await Dale.act(s, 'Ask how the field is holding');
+    expect(Dale.holds(s, 'knows', 'party', 'longman__cuts_known')).toBe(true);
     await Dale.until(s, 241);
     expect(Dale.holds(s, 'longman__drowned', 'longman__low_field')).toBe(false);
     await Dale.until(s, 400);

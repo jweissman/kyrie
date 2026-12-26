@@ -7,67 +7,67 @@ SITUATION road-scene at road_end
 [id road_scene] *The south road comes up out of the willows into a dale of black, wet-smelling earth. At its head a long green ridge lies across the valley, dead straight, like a sleeper under a blanket. A village of grey stone sits below it with its back to the hill.*
 ---
 SITUATION green-scene at green
-[id green_scene] [when not drowned(green)] *A green with a well and a lime tree, and grey houses with their backs to the hill. The chapel stands at the low end by the beck; the Drowned Ox faces it across the grass. Up the lane, the Hall's roofs show at the north end of the Long Man.*
+[id green_scene] [when not drowned(green)] *A well, a lime tree, grey houses backing onto the hill. The chapel faces the Drowned Ox across the green. Up the lane the Hall roofs catch the light.*
 ---
 SITUATION green-drowned at green
-[id green_drowned] [when drowned(green)] *Brown water stands over the green to the height of a man's waist, and moves. The lime tree is full of thatch.*
+[id green_drowned] [when drowned(green)] *Water sweeps waist-deep across the green. The lime tree is full of thatch.*
 ---
 SITUATION taproom-scene at taproom
-[id taproom_scene] *A low taproom smelling of peat and wet wool. A sign over the hearth shows an ox up to its horns in water, which the landlord says is a joke.*
+[id taproom_scene] *Peat smoke and wet wool. Over the hearth an ox stands up to its horns in water. The landlord says it's a joke.*
 ---
 SITUATION nave-scene at nave
-[id nave_scene] *A plain chapel with a floor of flagstones worn into hollows. By the door stands the font: a square grey pillar, smooth as soap, notched all the way up one edge. The highest notch is level with the roof-beam.*
+[id nave_scene] *Feet have hollowed the flags. The font by the door is a square grey pillar, smooth as soap. Notches climb one edge to the roof-beam.*
 ---
 SITUATION vestry-scene at vestry
-[id vestry_scene] *A cupboard of a room that smells of candle-ends and damp wool. The parish register is chained to a shelf by a chain too long for it, so that it lies on the floor between visits like a tired dog. A basin of cold water; a surplice on a nail, mended in a thread of a different white.*
+[id vestry_scene] *The parish register lies like a tired dog at the end of its chain. A surplice hangs above it, darned in a different white.*
 ---
 SITUATION millhouse-scene at millhouse
-[id millhouse_scene] [when not drowned(millhouse)] *The whole millhouse shakes with the wheel, and the shake gets into your teeth. Flour hangs so thick that the lamp has a halo, and the cat asleep on the sacks is white to the whiskers.*
+[id millhouse_scene] [when not drowned(millhouse)] *The wheel sets your teeth rattling. Flour gives the lamp a halo and whitens the sleeping cat to the whiskers.*
 ---
 SITUATION race-scene at race
-[id race_scene] *The mill race runs full and loud along its stone channel to the wheel, fuller than a beck this size has any right to.*
+[id race_scene] *The race roars in its stone channel. Too much water for so small a beck.*
 ---
 SITUATION reeve-scene at reeve_room
-[id reeve_scene] *A kitchen with a peat fire and a cat, and on pegs by the door the tools of forty years of ditching: spades, a slasher, a long hook, every handle worn to the dent of one pair of hands. The room smells of wet dog and boiled onions, and the clock is eleven minutes slow and always has been.*
+[id reeve_scene] *Spades, slasher, hook. Forty years of ditching have worn the same handprint into every handle. Wet dog and boiled onions. The kitchen clock runs eleven minutes slow.*
 ---
 SITUATION yard-scene at yard
-[id yard_scene] *A cobbled yard under the north end of the Long Man, where the ridge rises behind the Hall like a wall behind a house. The hill is so close that the sun leaves the yard an hour before it leaves the green. A pump with a rag tied round its handle; a mounting-block; a kennel with no dog.*
+[id yard_scene] *The Long Man steals the sun from the Hall yard an hour before the green. A mounting-block, an empty kennel, a rag knotted round the pump handle.*
 ---
 SITUATION yard-smashed at yard
 [id yard_smashed] [when state(cart, smashed)] *Something walked through the yard gate without opening it.*
 ---
 SITUATION study-scene at study
-[id study_scene] *A steward's study: a fire banked to last the night, and a desk heaped with bills, each weighted down with a different thing from the Hall, a pestle, a horse-brass, a stone egg. The accounts stand in a row of ledgers whose spines have been re-lettered so often that the leather has gone to felt.*
+[id study_scene] *By a banked fire the steward keeps his bills under a pestle, a horse-brass and a stone egg. His ledgers' spines have worn to felt.*
 ---
 SITUATION chamber-scene at chamber
-[id chamber_scene] *A narrow bedchamber over the yard. The grate is cold, the jug on the washstand has a crack mended with wax, and the bed-curtains are the green of a pond in October. The window looks straight up at the hill, so that whoever sleeps here wakes to it.*
+[id chamber_scene] *Green curtains, a cold grate, a jug patched with wax. Whoever sleeps above the yard wakes nose to nose with the hill.*
 ---
 SITUATION cellar-scene at cellar
-[id cellar_scene] *The Hall cellar is old at the back, older than the Hall: walls of smooth grey stone, fitted without mortar. Barrels stand along them, and the air at the back is colder than a cellar's should be.*
+[id cellar_scene] *Behind the barrels the wall predates the Hall. Cold grey stones fit together without mortar.*
 ---
 SITUATION bar-seen at cellar
 [id bar_seen] [when at(bar, cellar)] *An iron bar leans against the barrels, one end bright with scraped bronze.*
 ---
 SITUATION field-scene at low_field
-[id field_scene] [when not drowned(low_field) and state(cuts, open)] *A low field of black earth under the Long Man. The furrows hold water, and the grass is the bright green of a meadow that is turning into a bog.*
+[id field_scene] [when not drowned(low_field) and state(cuts, open)] *Water stands in the furrows. The grass has the fierce green of meadow turning to bog.*
 ---
 SITUATION field-drowned at low_field
-[id field_drowned] [when drowned(low_field)] *The low field is under a hand's depth of water. The furrows are gone; reeds are coming up through it.*
+[id field_drowned] [when drowned(low_field)] *Reeds poke through a hand's depth of water. The furrows have gone.*
 ---
 SITUATION springs-scene at springs
-[id springs_scene] *At the foot of the Long Man a row of small springs comes out of the turf, clear and very cold. They run into a ditch that runs to the mill.*
+[id springs_scene] *Cold, clear springs well through the turf below the Long Man and feed the mill ditch.*
 ---
 SITUATION landing-scene at landing
-[id landing_scene] *A stone landing where the beck widens below the mill, with iron rings for mooring, worn bright on the downstream side only, where every rope that was ever tied here has pulled to be gone.*
+[id landing_scene] *Below the mill the beck widens. Mooring rings shine only downstream, where every rope has pulled to be gone.*
 ---
 SITUATION hollow-door-scene at hollow_door
-[id hollow_door_scene] *At the south end of the Long Man the beck comes out of the hill through a great round arch, smooth and pale as a tooth, glazed blue-green where the water runs. An iron grate closes it, newer than the arch by a thousand years.*
+[id hollow_door_scene] *The beck issues from a round arch under the southern ridge, pale as a tooth under a blue-green glaze. The iron grate is a thousand years younger.*
 ---
 SITUATION downriver-scene at downriver
-[id downriver_scene] *Below the landing the beck slides away south between pollard willows, their heads cut off for firewood, toward the river and the towns.*
+[id downriver_scene] *Pollard willows line the beck south to the river towns.*
 ---
 SITUATION folk-here at green
-[id folk_here] [when at(folk, green) and not storming() and not dark()] *A few people are at the well, and stop talking to watch you come.*
+[id folk_here] [when at(folk, green) and not storming() and not dark()] *Talk at the well stops as you approach.*
 ---
 SITUATION crew-work at springs
 [id crew_work] [when at(folk, springs) and crewDue() > 0] *Four villagers are driving stakes across the spring-heads.*
@@ -77,43 +77,43 @@ SITUATION field-spared at low_field
    ] *The furrows end in little pools. Earth shows between them. Up on the ridge the rushes are still shaking.*
 ---
 SITUATION study-stripped at study
-[id study_stripped] [when ruined(venn)] *The dresser by the fire is bare: the Hall's plate has gone downriver on the Heron.*
+[id study_stripped] [when ruined(venn)] *The dresser stands bare. The Hall's plate went downriver on the Heron.*
 ---
 SITUATION ox-bailing at taproom
-[id ox_bailing] [when drowned(low_field) and not drawn(hollow) and not broke(long_man)] *Martin Pask is bailing his cellar by the bucket and swearing at the hill. 'Never in my life,' he says. 'Not once, not in a wet year.'*
+[id ox_bailing] [when drowned(low_field) and not drawn(hollow) and not broke(long_man)] *Martin Pask bails his cellar, cursing the hill between buckets. 'Never in my life. Not once, even in a wet year.'*
 ---
 SITUATION cass-at-ox at taproom
-[id cass_at_ox] [when at(cass, taproom)] *Cass Rowell sits alone by the fire with her boots on the fender, reading a letter and moving her lips.*
+[id cass_at_ox] [when at(cass, taproom)] *Boots on the fender, Cass Rowell mouths a letter to herself.*
 ---
 SITUATION green-night at green
 [id green_night] [when dark() and not drowned(green)] *The green is dark. Somebody's dog barks once.*
 ---
 SITUATION ox-evening-first at taproom
-[id ox_evening_first] [when at(folk, taproom) and watch(clock) < 144] *The taproom is full and loud. Everybody has an opinion about the steward's notice, and nobody means to go up the hill after dark to earn it.*
+[id ox_evening_first] [when at(folk, taproom) and watch(clock) < 144] *The steward's notice fills the Ox with talk. Nobody volunteers to earn it after dark.*
 ---
 SITUATION ox-evening-second at taproom
-[id ox_evening_second] [when at(folk, taproom) and watch(clock) >= 144 and not state(leak_gate, mended) and not drawn(hollow)] *The talk in the Ox is of the barge, and of the low field, where Ned Rook went in over his boots this afternoon by the springs, on ground that was dry at Lammas.*
+[id ox_evening_second] [when at(folk, taproom) and watch(clock) >= 144 and not state(leak_gate, mended) and not drawn(hollow)] *Over talk of the barge, Ned Rook shows his boots. The springs topped them today on ground dry at Lammas.*
 ---
 SITUATION ox-evening-eased at taproom
-[id ox_evening_eased] [when at(folk, taproom) and watch(clock) >= 144 and (state(leak_gate, mended) or drawn(hollow))] *The talk in the Ox is of the barge, and of the springs at the foot of the Long Man, which ran clear this morning for the first time since Lammas.*
+[id ox_evening_eased] [when at(folk, taproom) and watch(clock) >= 144 and (state(leak_gate, mended) or drawn(hollow))] *The Ox talks of the barge. The springs ran clear this morning for the first time since Lammas.*
 ---
 SITUATION hob-watching at springs
-[id hob_watching] [when at(hob, springs)] *Hob Teller stands at the springs in the dusk with a spade over his shoulder, looking at the water as a man looks at a debt.*
+[id hob_watching] [when at(hob, springs)] *At dusk Hob Teller shoulders his spade and studies the water like a debt.*
 ---
 SITUATION dunnet-sling at yard
-[id dunnet_sling] [when hurt(dunnet) and at(dunnet, yard)] *Dunnet sits on the mounting-block with his arm in a sling of sacking and his jaw set.*
+[id dunnet_sling] [when hurt(dunnet) and at(dunnet, yard)] *Dunnet sits tight-jawed on the mounting-block, arm slung in sacking.*
 ---
 SITUATION dunnet-at-chapel at nave
-[id dunnet_at_chapel] [when at(dunnet, nave)] *Dunnet sits on the bench by the font with Pell's lantern on his knees.*
+[id dunnet_at_chapel] [when at(dunnet, nave)] *By the font Dunnet nurses Pell's lantern on his knees.*
 ---
 SITUATION pell-mourned at green
-[id pell_mourned] [when pellKnown() and at(folk, green) and not dark()] *At the well they are talking low about Pell, and nobody says the steward's name, and everyone means it.*
+[id pell_mourned] [when pellKnown() and at(folk, green) and not dark()] *They speak softly of Pell at the well. Nobody names the steward. Everybody means him.*
 ---
 SITUATION venn-waits at landing
-[id venn_waits] [when exposed(venn) and at(venn, landing)] *Aldous Venn sits on the Heron's hatch with a valise on his knees, and does not look up at the hill.*
+[id venn_waits] [when exposed(venn) and at(venn, landing)] *Valise on knees, Aldous Venn sits on the Heron's hatch, eyes averted from the hill.*
 ---
 SITUATION heron-scene at landing
-[id heron_scene] [when at(cass, landing)] *The barge Heron lies at the landing, low in the water, with a brown sail furled and two bargemen sitting on the hatch.*
+[id heron_scene] [when at(cass, landing)] *The Heron rides low, brown sail furled, two bargemen astride the hatch.*
 ---
 // The people of Merrow, and what they want.
 PERSON venn: Aldous Venn, at study

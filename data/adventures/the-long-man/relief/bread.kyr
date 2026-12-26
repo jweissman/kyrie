@@ -1,7 +1,7 @@
 Module longman "The Long Man" {
   Topic hear_terms with folk "Ask why the spades are idle" when at(folk, green)
     and watch(clock) < hiringEnds() and state(cuts, open) and crewDue() == 0 once {
-    Says "'We've had nothing since yesterday. Give us a day's food to share and we'll do the work.'".
+    Says "'Haven't eaten since yesterday. A day's food buys four spades.'".
     On discuss { Assert reliefAsked(actor). Assert knows(actor, spring_work). }
   }
   Action equip_crew "Give the crew a day's food" at green before folk {
@@ -10,6 +10,6 @@ Module longman "The Long Man" {
     Time 1 minute.
     On success { Decrease quantity(actor, rations) by 1. Increase quantity(folk, rations) by 1.
       Assert hiredCrew(actor). Set crewDue() to watch(clock) + 12. Assert at(folk, springs). }
-    Result "The four divide your bread with the blade of a spade. 'Back in two hours.' The carter stands aside to let them past.".
+    Result "A spade quarters the loaf. 'Back in two hours.' The carter stands aside.".
   }
 }

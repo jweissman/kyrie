@@ -228,7 +228,7 @@ runs the engine check once. No caller supplies a result, source program, effect 
 moves the crew and creates a four-crown obligation payable when they return. Failure earns scorn. Both consume the
 attempt and three minutes. Read the adjudicated receipt for the actual individual who rolled, arithmetic, effects
 and unedited narration. This uses Kyr's existing guarded action and command lifecycle. The
-[Mercy experiment](../../packages/kyr-lang/doc/design/bounded-adjudication-spike.md) stays offline.
+[Mercy experiment](../../packages/kyr-lang/doc/reviews/bounded-adjudication-spike.md) stays offline.
 
 ## Connect clients
 

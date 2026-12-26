@@ -43,7 +43,6 @@ Module longman "The Long Man" {
   }
   Relation hurt(group).
   Observe mower_crest at crest when dark() and at(mower, crest) "The Mower walks the crest, slowly, the length of it and back. Every few paces it stoops, and a long blade flicks, and something small falls." teaches mower_keeps.
-  Observe mower_resting at rest when at(mower, rest) and able(mower) "The Mower stands in its niche: a figure taller than two men, grey and too smooth, with its long arms at its sides and a face like a blank mask. It does not move. On its breastplate, in the light, a row of notches." .
   Observe mower_yard at yard when at(mower, yard) "The Mower stands in the yard by the overturned cart, its blank face turned toward the cellar." .
   Discovery keeper_named "The notches on the Mower's breastplate, read: KEEPER OF THE WALL." {
     Found by searching rest with lore "The notches on the Mower's breastplate are writing, the same writing as on the walls. It says, as near as it can be read: KEEPER OF THE WALL.".
