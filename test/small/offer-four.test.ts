@@ -87,4 +87,12 @@ describe('the scene\'s offer', () => {
     expect(offer.primary.length + offer.rest.length).toBeLessThanOrEqual(legal);
     expect(offer.primary.filter(o => o.type === 'wait').length).toBe(1);
   });
+  // Four waits side by side had been a whole menu, where a place gone through held nothing else to do.
+  it('offers one wait where waiting is all there is to do, the one until something changes, the others in the rest', () => {
+    const c = (choice: string, order: number): Candidate =>
+      ({ choice, label: choice, command: choice, kind: 'wait', whys: [], order, marks: [], does: choice });
+    const offer = Offers.scene([], [], [c('wait', 0), c('wait_hour', 1), c('wait_for_dark', 2), c('wait_watch', 3)]);
+    expect(offer.primary.map(o => o.choice)).toEqual(['wait_watch']);
+    expect(offer.rest.map(o => o.choice)).toEqual(['wait', 'wait_hour', 'wait_for_dark']);
+  });
 });

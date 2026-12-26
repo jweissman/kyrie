@@ -86,9 +86,17 @@ export class Offers {
     return does === 'risk' || type === 'light' || type === 'fight' ? does === 'risk' ? 'risk' : type : undefined;
   }
   // A second wait, light, fight or risk where the four hold one already (see scene's fill).
-  private static again(c: Candidate, types: Set<ActType>, held: Set<string | undefined>, waitsOnly: boolean): boolean {
+  private static again(c: Candidate, types: Set<ActType>, held: Set<string | undefined>): boolean {
     const type = this.types[c.kind], k = this.single(type, c.does);
-    return (type === 'wait' && types.has(type) && !waitsOnly) || (!!k && held.has(k));
+    return (type === 'wait' && types.has(type)) || (!!k && held.has(k));
+  }
+  // The scene's order; and where waiting is all there is to do (waitsOnly), the wait until something changes first.
+  private static ordered(live: Candidate[]): { order: Candidate[]; waitsOnly: boolean } {
+    const waitsOnly = live.filter(c => this.types[c.kind] !== 'other' || c.whys.length)
+      .every(c => this.types[c.kind] === 'wait'), order = [...live].sort((a, b) => a.order - b.order);
+    const until = waitsOnly ? order.findIndex(c => c.does === 'wait_watch') : -1;
+    if (until > 0) { order.unshift(...order.splice(until, 1)); }
+    return { order, waitsOnly };
   }
   // out: at the followed aim's place, the ways that leave it (see AimBusiness): with a grave choice there, that choice
   // is promoted after what is urgent, and the way out, never gilded, after it.
@@ -115,10 +123,10 @@ export class Offers {
     const shown = new Set(led.map(o => o.choice)), types = new Set(led.map(o => o.type)),
       singles = new Set(led.map(o => this.single(o.type, o.does)));
     // Then the leading way, then the rest in the scene's order: each of a type the four do not yet hold.
-    const order = [...ways.flatMap(w => byChoice.get(w) ?? []), ...[...live].sort((a, b) => a.order - b.order)];
+    const { order, waitsOnly } = this.ordered(live);
+    order.unshift(...ways.flatMap(w => byChoice.get(w) ?? []));
     const acted = led.some(o => !['talk', 'go', 'journey'].includes(o.type));
-    const fill: Offered[] = [], waitsOnly = live.filter(c => this.types[c.kind] !== 'other' || c.whys.length)
-      .every(c => this.types[c.kind] === 'wait'), bare = !led.length && !live.some(c => c.whys.length);
+    const fill: Offered[] = [], bare = !led.length && !live.some(c => c.whys.length);
     // A way into another hex is the map's (the owner, 25 November): never a filler of the four, which would open the
     // map beside the map's own row ("Open the map" and "Open the world map" on one landing); only what leads there.
     // Nor, before the place's own ways are taken, a way on to an adventure only heard of (CompanySenses.heardWays).
@@ -127,8 +135,7 @@ export class Offers {
     // told to go is that lead's own row (ToldPlaces, OR-10202: Myriil named Arannis's house, and the market's four had
     // held its way back for an aim to take up that never named it).
     const taking = HeldActs.taken(led, screen);
-    // Of a kind not yet shown first; and where the scene has fewer than four kinds, the next of any (four waits in a
-    // bare loft are four choices, not one).
+    // Of a kind not yet shown first; and where the scene has fewer than four kinds, the next of any.
     for (const distinct of [true, false]) {
       for (const c of order) {
         if (led.length + fill.length >= this.four) { break; }
@@ -137,9 +144,10 @@ export class Offers {
         // four at a keep's door had been "Have Cyril prepare Cure Light Wounds in place of Charm Person".
         const upkeep = type === 'other' && !c.whys.length;
         // A second wait beside the first is the same choice told twice ("Wait", "Wait an hour": M22's review), its
-        // lengths the Wait lens's; only where waiting is all there is to do are the waits the four. A second light
-        // likewise (rule 5, see distinct): fewer than four rather than lighting twice.
-        const again = this.again(c, types, singles, waitsOnly);
+        // lengths the Wait lens's, though waiting is all there is to do (a bare loft gone through had offered four
+        // waits and nothing else). A second light likewise (rule 5, see distinct): fewer than four rather than lighting
+        // twice.
+        const again = this.again(c, types, singles);
         // Nor, beside an act the place is led with, a way for no more than being untaken, as Promotion holds it: "To
         // the taproom of the Stone Horn" had filled the four at the customs-house, beside Bran's line to read, from
         // the third turn on (cold plays 2 and 3, CL-25).
