@@ -813,6 +813,12 @@ Feature: Aims and the gold thread
     Test: is taken up again first once someone has come along, by the player's own press, and the page says why
     Sources: OR-11543
 
+  Scenario: An aim that could be tried again, passed over for a job, is not led to before the job is done (OR-11789)
+    Spec: test/small/aim-again.test.ts
+    In: an aim set aside because it waited
+    Test: is offered first no more once another is taken up in its place, and is gone back to when that is done
+    Sources: OR-11789
+
   Scenario: An aim set aside because it waited is kept while it has no step, and taken up when it has one
     Spec: test/small/aim-again.test.ts
     In: an aim set aside because it waited
