@@ -114,7 +114,9 @@ export class CampaignAssembly {
   // checked after for what joins it alone (JoinedCheck: the same refusals; OR-7850). One that will not check alone is
   // left to the joined whole's check, as before.
   private static checked(country: Campaign) {
-    try { ModuleInstallations.check(country.module, country.world); } catch { /* checked whole when the last is in */ }
+    try {
+      Costs.time('joined', () => ModuleInstallations.check(country.module, country.world));
+    } catch { /* checked whole when the last is in */ }
   }
   // What a country holds back until the company nears it, held by where the company begins (see PendingPlacements).
   private static hold(campaign: Campaign, at: { lazy?: boolean | 'frame'; manifest: CampaignManifest;
@@ -134,13 +136,13 @@ export class CampaignAssembly {
       party: at.party?.length, canonless: chosen.canonless, kinds: canon?.module.catalog, vocabulary, names }, source);
     // Its company chosen, and the campaign made, within the installation it runs within: its modules' callings laid
     // over the process's (OwnInstallation).
-    const campaign = Installed.within(OwnInstallation.of(Installed.current(), canon?.module.catalog,
-      draft.instance.module.catalog), () => {
+    const campaign = Costs.time('made', () => Installed.within(OwnInstallation.of(Installed.current(),
+      canon?.module.catalog, draft.instance.module.catalog), () => {
       const first = CampaignAssembly.joined(canon, draft, chosen);
       // The names its world holds, for what it installs after (see StoryCasts).
       if (names.length) { first.campaign!.names = names; }
       return new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
-    });
+    }));
     // What the first stages, after it (StagedSituations), joined as the rest are.
     for (const r of AwaitedStagings.now(campaign, draft, source)) {
       await campaign.install(r, source, false, at.last);

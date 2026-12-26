@@ -5,6 +5,7 @@ import { Scenarios } from '../../../web/scenarios';
 import { CompanyChoices } from '../../campaign/company-choices';
 import type { CountryCache } from '../../campaign/country-cache';
 import { NodeBundleSource } from '../../campaign/node-bundle-source';
+import { Costs } from '../../costs';
 import { PlaySituation } from './play-situation';
 import { PlayTool } from '../play-tool';
 import { PlayerView } from '../../presentation/player-view';
@@ -80,7 +81,8 @@ export class PlaySetup {
       specified, character: lead, generated: campaign ? [] : ['country', ...origin ? [] : ['origin']], unsupported: [],
       company: PlayerView.observe(session.campaign).party.map(m => ({ id: m.id, name: m.name, ancestry: m.raceId,
         calling: m.classId, background: m.backgroundId })),
-      moduleDigest: createHash('sha256').update(JSON.stringify(session.campaign.module)).digest('hex') };
+      moduleDigest: Costs.time('module digest', () => createHash('sha256')
+        .update(JSON.stringify(session.campaign.module)).digest('hex')) };
     return { session, manifest, setup, prepared };
   }
   private static authored(campaign: string, seed: string, lead?: Character, party?: z.infer<typeof character>[]) {

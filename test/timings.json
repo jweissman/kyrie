@@ -2962,6 +2962,7 @@
     "test/small/both-dresses.test.ts": 1015,
     "test/kept-apart.test.ts": 605,
     "test/room-country-lives.test.ts": 2020,
-    "test/room-files.test.ts": 6910
+    "test/room-files.test.ts": 6910,
+    "test/stage-ledger.test.ts": 900
   }
 }

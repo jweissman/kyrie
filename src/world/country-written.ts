@@ -4,6 +4,7 @@ import { RegionWriter, type Company, type Region } from './region-writer';
 import type { Placement } from './world-assembler';
 import { QuarterImports } from './quarter-imports';
 import type { Turns } from './turns';
+import { Costs } from '../costs';
 
 export type Kept = Parameters<typeof RegionWriter.write>[3]['kept'];
 // A country written into a world's files (RegionWriter), and then each scenario's place in one of its towns bound to
@@ -15,6 +16,9 @@ export class CountryWritten {
   static write(region: Region, at: { files: Record<string, string>; root: string; placements: Placement[];
     company: Company | null; vocabulary: VocabularyContext; kept?: Kept; beyond?: boolean;
     modules?: readonly BundleRequest[] }): string | undefined {
+    return Costs.time('written', () => this.writing(region, at));
+  }
+  private static writing(region: Region, at: Parameters<typeof CountryWritten.write>[1]): string | undefined {
     const key = RegionWriter.write(at.files, at.root, region, { company: at.company, taken: this.taken(at.placements),
       vocabulary: at.vocabulary, ...at.kept ? { kept: at.kept } : {}, ...at.beyond ? { beyond: true } : {} });
     QuarterImports.bind(at.modules ?? [], at.files, at.root);

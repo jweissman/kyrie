@@ -6,6 +6,7 @@ import { Membership } from './membership';
 import type { Campaign } from './campaign';
 import { type Bodies, SpellAnswers } from './spell-answers';
 import { SpellActs } from '../record/spell-act';
+import { Costs } from '../costs';
 
 // A campaign's actions grounded on demand: its operators, made again only when its module, its actions, its entities
 // or its controllers change; and the actions open to the player, worked out once for each world. A thing given the
@@ -54,8 +55,8 @@ export class CampaignGrounding {
   offered(world: World, player: CampaignActor | undefined, operators: Operators): Operator[] {
     const memo = this.applicable;
     if (memo?.world === world && memo.player === player) { return memo.actions; }
-    const actions = this.open(world, player, operators, [...operators.applicable(world, player?.id),
-      ...this.answered(world, player, operators)]);
+    const actions = Costs.time('legal', () => this.open(world, player, operators,
+      [...operators.applicable(world, player?.id), ...this.answered(world, player, operators)]));
     this.applicable = { world, player, actions };
     return actions;
   }
