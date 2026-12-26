@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { DangerSense } from '../../src/presentation/danger-sense';
 import { Tiny } from '../support/tiny';
 
 // Where the aim's fight is beyond the company and whoever would go along is in the town, the way out to them leads
@@ -46,6 +47,20 @@ describe('the way out to whoever would go along', () => {
     }
     expect(t.glance.continuance?.said).toBe('Your aim\'s fight is beyond you alone: ask Hob, at the green, to go with you.');
     expect(t.glance.acts.map(a => `${a.why} ${a.label}`)).toEqual(['out Out to the ford']);
+  }, 60000);
+  // For a fight the company could win as it stands, the help is said to better it, never that it is beyond them: the
+  // page had said "beyond" of foes whose own row said that they could be beaten.
+  it('is said to better a fight they could win, and only of one they could not that it is beyond them', async () => {
+    const said: Record<string, boolean[]> = {};
+    for (const foes of ['Species goblin. Level 1. Numbers 2. Pronouns they.', 'Species goblin. Level 3.', 'Species troll. Level 6.']) {
+      const t = await Tiny.start(row().replace('Species troll. Level 6.', foes).replace(/troll/g, 'beasts')
+        .replace('Species beasts', 'Species troll').replace(/(Place hall .*) underground/, '$1'),
+      { horizon: ['conflict'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
+      const why = t.follow('slay').glance.continuance!.said!.split(':')[0]!;
+      (said[why] ??= []).push(DangerSense.beyond(t.campaign, 't__beasts'));
+    }
+    expect(said).toEqual({ 'Your aim\'s fight would go better with someone beside you': [false],
+      'Your aim\'s fight is beyond you alone': [true, true] });
   }, 60000);
   // Nor does an hour's work there keep them, that the light would give out in the middle of.
   it('leads before a long work the light will not last through', async () => {

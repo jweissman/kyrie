@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Objective, EntityIndex, ItemNames } from 'kyr-lang';
+import { type Objective, EntityIndex, ItemNames, ObservationText } from 'kyr-lang';
 import { Processes } from '../process';
 import { Means } from './means';
 
@@ -10,14 +10,14 @@ export class Unread {
   static at(campaign: CampaignView, place: string, def: Objective): Unreadable | undefined {
     const bar = Processes.of(campaign, def).waitsOn.barred.find(b => b.at === place);
     return bar && { thing: bar.thing, needs: bar.needs,
-      name: EntityIndex.of(campaign.module.entities).byId.get(bar.thing)?.name ?? bar.thing };
+      name: ObservationText.label(campaign.world, bar.thing) };
   }
   // "The road-grant in the press: it wants lore, and the company has none of it."
   static said(campaign: CampaignView, u: Unreadable): string {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const named = u.needs.map(n => Means.item(campaign.catalog, n)
       ? ItemNames.called(Means.item(campaign.catalog, n)!)
-      : (byId.get(n)?.name ?? n.replace(/_/g, ' ')).toLowerCase());
+      : (byId.has(n) ? ObservationText.label(campaign.world, n) : n.replace(/_/g, ' ')).toLowerCase());
     const list = named.length > 1 ? `${named.slice(0, -1).join(', ')} or ${named.at(-1)}` : named[0] ?? 'more';
     return `${u.name.charAt(0).toUpperCase()}${u.name.slice(1)}: it wants ${list}, and the company has none of it.`;
   }

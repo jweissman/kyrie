@@ -51,9 +51,9 @@ describe('work to be had at certain hours', () => {
     await t.play('To the yard', 'To the inn');
     expect(gold(t)).toEqual([expect.stringMatching(/Split wood|Branwen/)]);
     expect(breach(t)).toBeUndefined();
-    // The aim's place known, where nothing leads there now its line says so, never that it is still to be found.
+    // The aim's place known, where nothing leads there now its line says how far it is and by where.
     expect(AimAside.frontier(t.campaign, 't__inn', { aim: 't__living', source: 'toward', next: ['t__shop'] }, false))
-      .toBe('The way toward the store is known, but nothing here goes on along it now.');
+      .toBe('The store is a few minutes from here, by the yard.');
   }, 30000);
   it('waits for the light where no work is to be had till then, and leads to a bed, never to the store', async () => {
     const t = change(await living(), 'assert', 't__stacked', 'party');
@@ -68,6 +68,32 @@ describe('work to be had at certain hours', () => {
     expect(t.glance.continuance).toMatchObject({ kind: 'frontier', said: 'Your aim waits for Levan, who is not here now.' });
     expect(breach(t)).toBeUndefined();
   }, 30000);
+});
+
+// "The way toward the sea-bank at {region__s4} is known, but nothing here goes on along it now" (a first walk of
+// iscoed) told nothing of the way, and its place by no name.
+const bank = (more = '') => `Place holm "Holm" is settlement. Place green "the green" is room within holm outdoors.
+  Place lane "the drove lane" is room outdoors. Place bank "the sea-bank at {holm}" is room outdoors.
+  Passage out "the lane" is path between green and lane taking 20 minutes.
+  Passage down "the bank path" is path between lane and bank taking 30 minutes. ${more}
+  Company party "You" of 1 at green.
+  Objective see when at(party, green) toward bank "Look at the sea-bank.". Goal false.`;
+describe('an aim whose place is known, and nothing here leads there', () => {
+  const walked = async (more?: string, last: string[] = []) => {
+    const t = await Tiny.start(bank(more), { horizon: ['services', 'probing'] });
+    const steps = ['go(t__out,t__lane)', 'go(t__down,t__bank)', 'go(t__down,t__lane)', ...last, 'go(t__out,t__green)'];
+    for (const step of steps) { await t.perform(step); }
+    return t;
+  };
+  const said = (t: Tiny) => AimAside.frontier(t.campaign, 't__green', { aim: 't__see', source: 'toward', next: ['t__bank'] }, false);
+  it('says how far it is and by where, its place by its whole name', async () => {
+    expect(said(await walked())).toBe('The sea-bank at Holm is 50 minutes from here, by the drove lane.');
+  });
+  it('says what bars the way, where no other is known', async () => {
+    const t = await walked(`Thing gate "the bank gate" on down { State open "Open.". State locked blocking "It is locked.".
+      Change shut_it "Shut the bank gate" from open to locked. }`, ['change_thing(t__gate_shut_it)']);
+    expect(said(t)).toBe('The way toward the sea-bank at Holm is shut now. It is locked.');
+  });
 });
 
 // Work taken in a room of the barrow under the woods, the stair to it never been down, and hidden till the stones over

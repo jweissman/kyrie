@@ -6,6 +6,7 @@ import { AimPlaced } from './aim-placed';
 import { CompanyRecall } from './company-recall';
 import { Undertakings } from './undertakings';
 import { KnownWays } from './known-ways';
+import { WayShut } from './way-shut';
 import { Knowing } from './knowing';
 import { Promotion, type Candidate } from './promotion';
 import { AimBesides } from './aim-besides';
@@ -117,7 +118,7 @@ export class AimWaits {
     if (!step) { return undefined; }
     const rest = AimBesides.of(at.acts).filter(a => a.choice !== step.choice);
     // The way on shut by the hour, that said beside the wait, and by what (OR-10860).
-    const said = KnownWays.shut(campaign, Knowing.here(campaign)!, Processes.of(campaign, def!).about);
+    const said = WayShut.said(campaign, Knowing.here(campaign)!, Processes.of(campaign, def!).about);
     return { acts: Promotion.continued([Promotion.gild(step), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: step.choice, ...said ? { said, need: true as const } : {} } };
   }

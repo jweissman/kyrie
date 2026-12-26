@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Objective, EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
+import { type Objective, EntityIndex, ModuleWriter, Spatial, ObservationText } from 'kyr-lang';
 import { PlayerRevision } from './player-revision';
 import type { Screen } from './screen-types';
 import { Promotion, type Candidate } from './promotion';
@@ -11,6 +11,8 @@ import { Unread } from './unread';
 import { Shut } from './shut';
 import { AimMeans } from './aim-means';
 import { KnownWays } from './known-ways';
+import { WayShut } from './way-shut';
+import { AimWayOn } from './aim-way-on';
 import { Guarded } from './guarded';
 import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
 import { Outmatched } from './outmatched';
@@ -59,7 +61,8 @@ export class AimAside {
     // And what bars a way on from here, the step (AimLeading's barred): the known way runs through that way alone.
     const way = lead!.source === 'barred' ? this.barred(campaign, screen, next) : this.way(campaign, screen, next);
     const met = this.met(campaign, screen, sites, way) ?? this.reached(campaign, screen, sites);
-    return met ? { said: `Your aim waits: ${Guarded.said(met.name, met.keeper, Guarded.many(campaign, met.keeper), AimGrown.first(CompanyLodging.earned(campaign)))}`, room: met.id }
+    return met ? { room: met.id,
+      said: `Your aim waits: ${Guarded.said(met.name, met.keeper, Guarded.held(campaign, met.id, met.keeper))}` }
       : this.room(campaign, { rooms, here: screen.place.id }, names);
   }
   // The room it waits to be come to, wherever the company stands, its site gone into already: a keeper met in there
@@ -85,7 +88,7 @@ export class AimAside {
       if (!sites.has(site) || !w.test(ModuleWriter.call('been', party!, e.id)) || e.id === screen.place.id
         || (this.off(way, e.id) && SiteOutsides.siteOf(byId, way!.to) === site)) { continue; }
       const keeper = Guarded.beyond(campaign, e.id);
-      if (keeper) { return { id: e.id, name: e.name, keeper }; }
+      if (keeper) { return { id: e.id, name: ObservationText.label(campaign.world, e.id), keeper }; }
     }
     return undefined;
   }
@@ -167,7 +170,8 @@ export class AimAside {
   private static deeper(campaign: CampaignView, stand: Stand, lead: AimLead): string {
     const byId = EntityIndex.of(campaign.module.entities).byId, on = this.held(campaign, lead);
     if (on) {
-      return AimLeading.held(byId.get(on)?.name ?? on, AimGrown.first(CompanyLodging.earned(campaign)));
+      const first = AimGrown.first(CompanyLodging.earned(campaign));
+      return AimLeading.held(ObservationText.label(campaign.world, on), first);
     }
     const site = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))
       .find(e => e.space?.kind === 'site');
@@ -181,7 +185,8 @@ export class AimAside {
   private static ways(campaign: CampaignView, lead: AimLead): AimWays {
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), led = LedAgain.of(campaign);
     const { byId } = EntityIndex.of(campaign.module.entities);
-    return { byId, been: been.has.bind(been), within: KnownWays.within.bind(KnownWays, byId),
+    return { name: ObservationText.label.bind(ObservationText, campaign.world), been: been.has.bind(been),
+      within: KnownWays.within.bind(KnownWays, byId),
       from: AimLeading.along.bind(AimLeading, campaign, lead), falls: Guarded.fallOn.bind(Guarded, campaign),
       stopped: led.stopped.bind(led) };
   }
@@ -294,7 +299,7 @@ export class AimAside {
     // Where a way open from here goes on into a room of it not yet been to, the aim is still set aside (what is left
     // lies past bands beyond the company, and the gold goes home: honest-start's debtor), but never said as "nothing
     // more is open" beside that way, which is untrue (OR-10211; impatient-presser-v3-2, P33/P45).
-    const recall = CompanyRecall.of(campaign), name = byId.get(site)?.name ?? site;
+    const recall = CompanyRecall.of(campaign), name = ObservationText.label(campaign.world, site);
     const on = stand.ways.some(w => !w.barred && !recall.been(w.to) && SiteOutsides.siteOf(byId, w.to) === site);
     const first = AimGrown.first(CompanyLodging.earned(campaign));
     return on ? AimLeading.past(name, first) : AimLeading.spent(name, first);
@@ -352,7 +357,8 @@ export class AimAside {
   // Only where nothing the company knows bears on the aim: never where it knows a place the aim names (GoldBreach).
   static readonly unfound = 'Nothing here bears on your aim now: what it waits on is still to be found.';
   static frontier(campaign: CampaignView, here: string, lead: AimLead, tried: boolean): string {
-    const byId = EntityIndex.of(campaign.module.entities).byId, bar = lead.next[0]!, name = byId.get(bar)?.name ?? bar;
+    const byId = EntityIndex.of(campaign.module.entities).byId, bar = lead.next[0]!;
+    const name = ObservationText.label(campaign.world, bar);
     if (lead.source === 'barred') {
       return `${this.upper(name)} bars the way, and ${tried ? 'what opens it is still to be worked out' : 'nothing here opens it yet'}.`;
     }
@@ -362,7 +368,7 @@ export class AimAside {
       return this.deeper(campaign, KnownWays.stand(campaign, here), lead);
     }
     // Where the way is to be waited out and nothing here waits it out now, that it is shut and by what (OR-10860).
-    const shut = lead.source === 'placed' && def && KnownWays.shut(campaign, here, Processes.of(campaign, def).about);
+    const shut = lead.source === 'placed' && def && WayShut.said(campaign, here, Processes.of(campaign, def).about);
     if (shut) { return shut; }
     if (!['toward', 'route'].includes(lead.source)) {
       return due ?? (def && (this.idle(campaign, here, def) ?? this.apart(campaign, here, def))) ?? this.unfound;
@@ -376,10 +382,13 @@ export class AimAside {
       }
       if (at[0] === bar && !byId.get(bar)?.space) { return due ?? this.unfound; }
     }
+    // In it already, what it waits on is still to be found there, or whom it waits for is away.
+    if (AimWayOn.in(campaign, here, bar)) {
+      return due ?? (def && (this.idle(campaign, here, def) ?? this.apart(campaign, here, def))) ?? this.unfound;
+    }
     // What keeps the way shut, in its author's words, where it opens only while something is so and no act waits that
-    // out (OR-10561): "The sea is over the causeway."
-    return KnownWays.shut(campaign, here, new Set([bar]))
-      ?? `The way toward ${name} is known, but nothing here goes on along it now.`;
+    // out (OR-10561): "The sea is over the causeway." Else how far it is, and by where (AimWayOn).
+    return WayShut.said(campaign, here, new Set([bar])) ?? AimWayOn.said(campaign, bar);
   }
   private static been(campaign: CampaignView, place: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;

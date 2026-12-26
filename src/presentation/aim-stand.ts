@@ -30,7 +30,8 @@ export interface AimWays {
   falls(place: string): boolean;
   // What the page said where the aim came to a stop, nothing but walking done since (LedAgain.stopped).
   stopped(place: string): Stop | undefined;
-  readonly byId: ReadonlyMap<string, { name: string }>;
+  // A place as the company knows it by name.
+  name(place: string): string;
 }
 // The aim followed as the world has it where the company stands (OR-8751; the owner's reframe of 19 December: "make
 // Stand the authoritative read model and AimContinuity a much smaller projection policy"): its lead, and what stands

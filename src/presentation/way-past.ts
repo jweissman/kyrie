@@ -1,4 +1,4 @@
-import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity, ObservationText } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import { ContestedOpening, Processes } from '../process';
 import type { Continuance } from './aim-answer';
@@ -107,7 +107,7 @@ export class WayPast {
     return !!band && !about?.has(band) && !about?.has(place);
   }
   static said(campaign: CampaignView, { whither, place, band, seen }: Past): string {
-    const name = EntityIndex.of(campaign.module.entities).byId.get(place)?.name ?? place;
+    const name = ObservationText.label(campaign.world, place);
     const who = Guarded.named(campaign, band);
     return `${whither} is by ${name}, where ${seen ? `${who} ${Guarded.many(campaign, who) ? 'are' : 'is'}`
       : 'something waits that you may not get past'}.`;

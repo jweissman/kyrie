@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { ItemNames, EntityIndex } from 'kyr-lang';
+import { ItemNames, EntityIndex, ObservationText } from 'kyr-lang';
 
 // Where a skill the company lacks is to be had: someone who sells a thing that gives it to whoever carries it (a
 // glossary of the old script, for lore; a ladder, for a climb), and where they keep it (the first the world names).
@@ -18,11 +18,11 @@ export class SkillSources {
     const ware = world.related('itemKind').find(r => kinds.has(r.args[1]!) && world.related('soldBy', r.args[0]).length);
     if (!ware) { return undefined; }
     const seller = world.related('soldBy', ware.args[0])[0]!.args[1]!;
-    const place = world.one('at', seller), who = byId.get(seller)?.name;
+    const place = world.one('at', seller), who = byId.has(seller) && ObservationText.label(world, seller);
     const kind = campaign.catalog.find(ware.args[1]!)?.name;
     if (!kind) { return undefined; }
     if (!who) { return undefined; }
-    const at = place && byId.get(place)?.name;
+    const at = place && ObservationText.label(world, place);
     return `${who}${at ? `, at ${at},` : ''} sells ${ItemNames.called(kind)}.`;
   }
 }

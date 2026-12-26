@@ -24,7 +24,7 @@ export class AimStops {
       const stop = this.ways.stopped(place);
       if (stop?.held) { return stop.said; }
       if (stop && !this.ways.from(place).length) {
-        return `Nothing at ${this.ways.byId.get(place)?.name ?? place} bears on your aim now: `
+        return `Nothing at ${this.ways.name(place)} bears on your aim now: `
           + 'what it waits on is still to be found.';
       }
     }

@@ -57,7 +57,8 @@ describe('the aim\'s way out by a band met there', () => {
   it('does not lead one alone, nor a company too hurt to win it likely, and says what stands there', async () => {
     for (const t of [await back(1, 2, 4), await back(2, 7, 2)]) {
       expect(t.glance.acts[0]?.label).toBe('To the halls');
-      expect(t.glance.continuance?.said).toContain('the rats are beyond it, and beyond the company as it is');
+      expect(t.glance.continuance?.said).toContain(`the rats are beyond it, and ${DangerSense.beyond(t.campaign, 't__rats')
+        ? 'beyond the company as it is' : 'you could fall in that fight'}; more hands, or more seasoning, first.`);
     }
   });
 });

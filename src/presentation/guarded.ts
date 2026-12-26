@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex, ModuleWriter } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, ObservationText } from 'kyr-lang';
 import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import { Passages } from './passages';
@@ -9,6 +9,8 @@ import { DangerSense } from './danger-sense';
 import { Knowing } from './knowing';
 import { Keepers } from '../process';
 
+// How a keeper so named holds a way: as many, as one that could only fell the one who plays, and what is wanted first.
+interface Held { many?: boolean; felling?: boolean; first?: string }
 // What stands between the company and where its aim goes, met there already: a keeper that warned it off, still at
 // its post, that the company reckons beyond it (DangerSense: grave or deadly). The World agent's walk of the first
 // quarter hour (iscoed, the debt, a warrior): at the sealed vault the keeper warned; the company drew back to the
@@ -91,8 +93,8 @@ export class Guarded {
         && Passages.leaves(campaign.module, here, [p]))
         .find(p => !SiteOutsides.open({ world: Guarded.world(campaign), byId }, p, x => !Guarded.over(campaign, x)));
       const site = held && (SiteOutsides.siteOf(byId, held) ?? held);
-      return site && `By all they say of ${byId.get(site)?.name ?? site}, what keeps it is more than the company can `
-        + `take as it stands: ${AimGrown.first(CompanyLodging.earned(campaign))}`;
+      return site && `By all they say of ${ObservationText.label(campaign.world, site)}, what keeps it is more than `
+        + `the company can take as it stands: ${AimGrown.first(CompanyLodging.earned(campaign))}`;
     });
   }
   private static world(campaign: CampaignView) { return campaign.world; }
@@ -116,16 +118,28 @@ export class Guarded {
   // the company as it is; more hands, or more seasoning, first."
   // A band said as many ("the goblins are beyond it": impatient-presser-v3-1, P79 had "the goblins is").
   // first: what the company wants before them (AimGrown.first: a level earned is taken before more seasoning).
-  static said(way: string, keeper: string, many = false, first = AimGrown.more): string {
-    return `${Guarded.upper(way)}: ${keeper} ${many ? 'are' : 'is'} beyond it, and beyond the company as it is; ${first}`;
+  // felling: a band the company would likely beat, which could end the one who plays in the fight (Guarded.felling):
+  // said so, as the band's own row says it, never as beyond the company.
+  static said(way: string, keeper: string, how: Held = {}): string {
+    const { many = false, felling = false, first = AimGrown.more } = how;
+    return `${Guarded.upper(way)}: ${keeper} ${many ? 'are' : 'is'} beyond it, and ${felling ? this.fell
+      : 'beyond the company as it is'}; ${first}`;
   }
+  private static readonly fell = 'you could fall in that fight';
   // The same of a room by its id; and where the company stands in it among them, said of them as they are, here
   // (OR-11052: "The sleepers' hall: the wolves are beyond it", said in the sleepers' hall).
   static at(campaign: CampaignView, at: { room: string; here: string }, keeper: string): string {
-    const many = Guarded.many(campaign, keeper), first = AimGrown.first(CompanyLodging.earned(campaign));
-    const { byId } = EntityIndex.of(campaign.module.entities);
-    return at.room !== at.here ? Guarded.said(byId.get(at.room)?.name ?? at.room, keeper, many, first)
-      : `${Guarded.upper(keeper)} here ${many ? 'are' : 'is'} beyond the company as it is; ${first}`;
+    const held = Guarded.held(campaign, at.room, keeper), { many, felling, first } = held;
+    if (at.room !== at.here) { return Guarded.said(ObservationText.label(campaign.world, at.room), keeper, held); }
+    return `${Guarded.upper(keeper)} here ${many ? 'are' : 'is'} ${felling ? `no fight to begin as you are: ${this.fell}`
+      : 'beyond the company as it is'}; ${first}`;
+  }
+  // How the keeper so named holds a room: many or one, whether it could only fell the one who plays, and what the
+  // company wants first.
+  static held(campaign: CampaignView, room: string, keeper: string): Required<Held> {
+    const there = Keepers.bands(campaign, room).filter(g => Guarded.named(campaign, g) === keeper);
+    return { many: Guarded.many(campaign, keeper), first: AimGrown.first(CompanyLodging.earned(campaign)),
+      felling: there.length > 0 && !there.some(g => DangerSense.beyond(campaign, g)) };
   }
   // Whether the keeper so named is a band of more than one (its members as the world counts them).
   static many(campaign: CampaignView, keeper: string): boolean {

@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Operator, type Predicate, ModuleWriter, EntityIndex, ObservationText } from 'kyr-lang';
+import { type Operator, type Predicate, ModuleWriter, ObservationText } from 'kyr-lang';
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
 import { PlayerRevision } from './player-revision';
@@ -62,7 +62,7 @@ export class RefusalReading {
   static why(campaign: CampaignView, r: Refused): string {
     if (r.reason) { return r.reason; }
     // By the name they go by, not with what they are ("Joan", not "Joan, the landlady of the Bell").
-    const name = (EntityIndex.of(campaign.module.entities).byId.get(r.host)?.name ?? r.host).split(', ')[0]!;
+    const name = ObservationText.label(campaign.world, r.host);
     return `${name.charAt(0).toUpperCase()}${name.slice(1)} will not serve you.`;
   }
 }

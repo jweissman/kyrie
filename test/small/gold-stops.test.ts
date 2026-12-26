@@ -94,7 +94,7 @@ describe('an aim that has come to a stop', () => {
   // the journey to the House was gold again, and out of it, and in, until the walk was stopped (OR-417).
   it('is not led back to by a journey that goes through where it stopped, and is by one that does not', () => {
     const rooms = new Set(['landing', 'lodge']), held = { said: 'More hands first.', held: true };
-    const ways = { from: () => ['gate', 'landing', 'lodge'], been: () => true, falls: () => false, byId: new Map(),
+    const ways = { from: () => ['gate', 'landing', 'lodge'], been: () => true, falls: () => false, name: (p: string) => p,
       within: (p: string, whole: string) => p === whole || (whole === 'house' && rooms.has(p)),
       stopped: (p: string) => p === 'landing' ? held : undefined };
     const screen = { place: { id: 'road' }, exits: [{ id: 'exit:gate', destination: { id: 'gate' } }],

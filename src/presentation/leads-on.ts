@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
-import { EntityIndex, Spatial } from 'kyr-lang';
+import { EntityIndex, Spatial, ObservationText } from 'kyr-lang';
 import { Passages } from './passages';
 import { Threshold } from './threshold';
 import { AimLeading } from './aim-lead';
@@ -79,7 +79,7 @@ export class LeadsOn {
         || CompanySenses.heardOnly(campaign, place)) { continue; }
       const exit = screen.exits.find(e => e.destination.id === place && !e.crosses && !e.blocked && !e.bearing);
       const choice = around.has(place) ? `travel:${place}` : exit?.id;
-      const name = by && EntityIndex.of(campaign.module.entities).byId.get(by)?.name.split(', ')[0];
+      const name = by && ObservationText.label(campaign.world, by);
       if (choice && !out.has(choice)) { out.set(choice, name ? `as ${name} told you` : 'as you were told'); }
     }
     return out;

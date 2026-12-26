@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Candidate } from './promotion';
-import { EntityIndex, type Change } from 'kyr-lang';
+import { type Change, ObservationText } from 'kyr-lang';
 import type { Promoted } from './glance-types';
 import { PlayerFrame, type FrameRow } from './player-frame';
 import { Knowing } from './knowing';
@@ -49,8 +49,7 @@ export class AimDemand {
     const first = KnownWays.first(campaign, here, id => id !== here && step.has(id), { able: true });
     if (first && first === CompanyRecall.of(campaign).came) { return undefined; }
     if (frame.rows.some(r => this.meets(r, keepers))) { return { keepers }; }
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const who = (byId.get(keepers[0]!)?.name ?? keepers[0]!).split(', ')[0];
+    const who = ObservationText.label(campaign.world, keepers[0]!);
     return { keepers, said: `The way on is held by ${who}, and nothing here would let you past now.` };
   }
   // The aim's way on from here, as the glance leads it: a way or a journey gold, not back the way the company came.

@@ -1,9 +1,7 @@
 import { AimAnswer, type Answer, type Said } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
-import { AimGrown } from './aim-grown';
 import { AimInstead } from './aim-instead';
-import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
 import type { Promoted } from './glance-types';
 import { Guarded } from './guarded';
@@ -29,9 +27,8 @@ export class AimBarred {
     const { campaign, gold } = c, back = into ? c.back : undefined;
     const out = WayPast.past(campaign, AimInstead.nearer(c.acts), c.cands);
     if (out) { return AimAside.led([], out); }
-    const many = Guarded.many(campaign, guard.keeper), first = AimGrown.first(CompanyLodging.earned(campaign));
     return AimAnswer.stands(gold && back ? this.without(c, gold, back.id) : AimInstead.besides(c),
-      back ? Guarded.said(back.way ?? back.name, guard.keeper, many, first)
+      back ? Guarded.said(back.way ?? back.name, guard.keeper, Guarded.held(campaign, guard.room, guard.keeper))
         : Guarded.at(campaign, { room: guard.room, here: c.here }, guard.keeper), { need: true, stop: { held: true } });
   }
   // The four without the way into a keeper beyond the company; where that leaves nothing, the way home, plain, out

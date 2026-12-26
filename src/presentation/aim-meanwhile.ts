@@ -1,4 +1,4 @@
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, ObservationText } from 'kyr-lang';
 import { AimBesides } from './aim-besides';
 import { AimCare } from './aim-care';
 import { AimAnswer, type Continuance } from './aim-answer';
@@ -112,6 +112,6 @@ export class AimMeanwhile {
     const step = town ? AimCare.bed(campaign, screen, open, { grave, cures: false }).bed
       ?? open.find(c => c.kind === 'travel' && !c.barred && !c.marks.some(m => !!m.ask)
         && inTown(c.choice.replace(/^travel:/, ''))) : undefined;
-    return step && { step, name: byId.get(town!)?.name ?? town! };
+    return step && { step, name: ObservationText.label(campaign.world, town!) };
   }
 }

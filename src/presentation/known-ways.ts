@@ -442,18 +442,6 @@ export class KnownWays {
       .sort((a, b) => Number(a.way.barred) - Number(b.way.barred) || a.rank - b.rank || a.name.localeCompare(b.name))
       .map(l => l.way) };
   }
-  // The way the company knows toward a place, shut now where it opens only while something is so (WayBars.closed), and
-  // why, in its author's words. One reading, wherever along the way it is shut: the road into Grovewatch had said
-  // "Morrow keeps the ford gate by day", and the market-place one way back, that nothing went on along it, with no
-  // word of why nor of where (OR-10860).
-  static shut(campaign: CampaignView, here: string, to: ReadonlySet<string>): string | undefined {
-    const legs = this.way(campaign, here, id => to.has(id), { barred: true })?.legs ?? [];
-    const leg = legs.find(l => WayBars.closed(campaign, l.passage));
-    const why = leg && this.graph(campaign, false, false, true).get(leg.from)
-      ?.find(w => w.passage === leg.passage)?.reason;
-    const byId = EntityIndex.of(campaign.module.entities).byId, end = legs.at(-1)?.to;
-    return why && end ? `The way toward ${byId.get(end)?.name ?? end} is shut now. ${why}` : undefined;
-  }
   private static readonly order = ['walk', 'enter', 'leave', 'level', 'ascend', 'descend', 'travel', 'cross_plane'];
   // What stands on the way from one place to the next and bars it now (the speaking door, sealed).
   static bar(campaign: CampaignView, from: string, to: string): string | undefined {

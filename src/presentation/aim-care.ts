@@ -5,7 +5,7 @@ import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
 import { WayPast } from './way-past';
 import { Knowing } from './knowing';
-import { EntityIndex } from 'kyr-lang';
+import { ObservationText } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { CompanyBed } from './company-bed';
@@ -99,7 +99,7 @@ export class AimCare {
   private static band(campaign: CampaignView, places: string[]): string | undefined {
     const place = places.find(p => Guarded.dreading(campaign, p));
     const band = place && Guarded.dreading(campaign, place);
-    return band && `${EntityIndex.of(campaign.module.entities).byId.get(place)?.name ?? place}, past ${
+    return band && `${ObservationText.label(campaign.world, place)}, past ${
       Guarded.named(campaign, band)}`;
   }
   // A way toward the town past no such band, taken where the nearest goes past one: its first room's way from here,

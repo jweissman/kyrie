@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex, ItemNames, type World } from 'kyr-lang';
+import { EntityIndex, ItemNames, type World, ObservationText } from 'kyr-lang';
 import { Acts, WayBars, type WayFind, WayFinds } from '../process';
 import { Means } from './means';
 import { PresenterNode } from './presenter-graph';
@@ -54,7 +54,7 @@ export class Shut {
   private static wanting(campaign: CampaignView, party: string, bar: string): Shutting | undefined {
     const barring = Shut.barred.of(campaign.world, { party, bar });
     if (!barring) { return undefined; }
-    const { needs } = barring, name = EntityIndex.of(campaign.module.entities).byId.get(bar)?.name ?? bar;
+    const { needs } = barring, name = ObservationText.label(campaign.world, bar);
     const been = VisitedPlaces.of(campaign, party), found = Shut.found(campaign, barring, been);
     return { bar, name, needs, from: Means.sources(campaign, needs).filter(s => s.at && been.has(s.at))
       .map(s => ({ seller: s.seller, kind: s.kind })), ...found ? { found } : {} };
@@ -103,19 +103,20 @@ export class Shut {
   // the company has none of them."
   static said(campaign: CampaignView, s: Shutting): string {
     const byId = EntityIndex.of(campaign.module.entities).byId;
+    const label = ObservationText.label.bind(ObservationText, campaign.world);
     const named = s.needs.map(n => Means.item(campaign.catalog, n)
       ? ItemNames.called(Means.item(campaign.catalog, n)!)
-      : (byId.get(n)?.name ?? n.replace(/_/g, ' ')).toLowerCase());
+      : (byId.has(n) ? label(n) : n.replace(/_/g, ' ')).toLowerCase());
     const list = named.length > 1 ? `${named.slice(0, -1).join(', ')} or ${named.at(-1)}` : named[0] ?? 'what opens it';
-    const f = s.found, thing = f && byId.get(f.item)?.name;
+    const f = s.found, thing = f && byId.has(f.item) && label(f.item);
     if (f && thing) {
-      const first = f.waits ? `, once ${byId.get(f.waits)?.name ?? f.waits} are seen to` : '';
-      const by = f.teller ? `${Shut.upper(byId.get(f.teller)?.name ?? f.teller)} knows where ${thing} is${first}`
-        : `${Shut.upper(thing)} lies in ${byId.get(f.at!)?.name ?? f.at}`;
+      const first = f.waits ? `, once ${label(f.waits)} are seen to` : '';
+      const by = f.teller ? `${Shut.upper(label(f.teller))} knows where ${thing} is${first}`
+        : `${Shut.upper(thing)} lies in ${label(f.at!)}`;
       return `${Shut.upper(s.name)} bars the way: it wants ${list}. ${by}.`;
     }
-    const who = s.from[0] && (byId.get(s.from[0].seller)?.name ?? s.from[0].seller);
-    const sold = s.from[0] && `; ${who!.includes(',') ? `${who},` : who} sells ${
+    const who = s.from[0] && label(s.from[0].seller);
+    const sold = s.from[0] && `; ${who!} sells ${
       ItemNames.called(Means.item(campaign.catalog, s.from[0].kind) ?? s.from[0].kind)}`;
     return `${Shut.upper(s.name)} bars the way: it wants ${list}, and the company has none`
       + ` of them${sold ?? ''}.`;
