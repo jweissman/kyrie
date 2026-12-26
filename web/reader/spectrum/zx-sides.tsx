@@ -32,7 +32,8 @@ import { FightTold, type FightKind } from '../../../src/frame/fight-told';
 // The book: the character as a Spectrum's screen, a statbox in the 8×8 face (who and what they are; their hurt, their
 // level and how far to the next; each quality as a bar and a score; what they know), the purse in the status line,
 // and the engine's page of its menu as rows, as the painted Book has them.
-type ZxPlace = 'told' | 'stands' | 'foes' | 'end';
+// 'foe': on the foe's own row, whom it is of.
+type ZxPlace = 'told' | 'stands' | 'foes' | 'foe' | 'end';
 export class ZxSides {
   static Fight({ app }: { app: ReaderApp }) {
     const s = app.state, frame = s.frame!, combat = frame.combat!, [path, go] = ZxTree.usePath(frame);
@@ -68,8 +69,14 @@ export class ZxSides {
       .map(p => ({ text: ZxPages.plain(FightTold.line(p)), kind: ZxSides.places[p.kind].as }));
     // The last exchange's blows, as the engine says whom they struck (OR-3052): each struck foe drawn struck, once.
     const last = combat.exchanges.at(-1), struck = new Map((last?.struck ?? []).map(s => [s.id, s.amount]));
-    return { foes: combat.foes.map(f => ZxSides.foe(f, struck.has(f.id)
-      ? { amount: struck.get(f.id)!, key: `struck:${combat.turn}:${last!.n}:${f.id}` } : undefined, frame.screen.dark)),
+    // Whose blow falls next, in active time, on that foe's row: as a line of its own under the log it had pushed what
+    // the last blows did out of sight.
+    const next = parts.some(p => p.kind === 'threat') ? combat.time?.threat : undefined;
+    // What they are, once of those alike: three grave-robbers, "human thief" under each, had pushed what they mean to do
+    // out of the region's foot.
+    const first = (f: CombatantRow) => combat.foes.find(x => x.line === f.line && !FightTold.out(x)) === f;
+    return { foes: combat.foes.map(f => ZxSides.foe(f, { kind: first(f), next: f.id === next, dark: !!frame.screen.dark,
+      ...struck.has(f.id) ? { struck: { amount: struck.get(f.id)!, key: `struck:${combat.turn}:${last!.n}:${f.id}` } } : {} })),
       coming: at('foes'), log: [...at('told'), ...at('stands'),
         ...ZxSides.under(combat.allies).map(t => ({ text: ZxPages.plain(t), kind: 'worn' })), ...at('end')] };
   }
@@ -80,7 +87,7 @@ export class ZxSides {
     law: { at: 'told', as: 'began' }, round: { at: 'told', as: 'round' }, blow: { at: 'told', as: 'blow' },
     latest: { at: 'told', as: 'latest' }, coming: { at: 'foes', as: 'coming' }, reckoning: { at: 'stands', as: 'stands' },
     moment: { at: 'stands', as: 'stands' }, grind: { at: 'stands', as: 'stands' }, halted: { at: 'stands', as: 'stands' },
-    held: { at: 'stands', as: 'stands' }, threat: { at: 'stands', as: 'stands' }, orders: { at: 'stands', as: 'worn' },
+    held: { at: 'stands', as: 'stands' }, threat: { at: 'foe', as: 'means' }, orders: { at: 'stands', as: 'worn' },
     order: { at: 'stands', as: 'worn' }, after: { at: 'end', as: 'after' }, cost: { at: 'end', as: 'after' },
     still: { at: 'end', as: 'worn' } };
   // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): the painting shaken once.
@@ -102,12 +109,15 @@ export class ZxSides {
     const under = company.filter(a => a.statuses.length).map(a => `${Words.short(a.name)} ${ZxField.marks(ZxSides.worn(a))}`);
     return under.length ? [`${under.join('; ')}.`] : [];
   }
-  static foe(f: CombatantRow, struck?: ZxFoe['struck'], dark?: boolean): ZxFoe {
+  // kind: whether what it is is said on its row; next: its blow is the next to fall; dark: it cannot be seen.
+  static foe(f: CombatantRow, { struck, dark, kind, next }: { struck?: ZxFoe['struck']; dark: boolean; kind: boolean;
+    next: boolean }): ZxFoe {
     // One who yields is out of the fight and not down (FightTold.out): it had read as merely hurt (OR-11902).
     const out = FightTold.out(f), down = !!out, sprite = f.face?.medium, meant = FightTold.meant(f);
     const at = meant && [meant.at && `at ${meant.at}`, meant.harm && `for ${meant.harm}`].filter(Boolean).join(', ');
     const unseen = FightTold.unseen(f, dark);
-    const means = down ? '' : [f.line === f.name ? '' : f.line, at].filter(Boolean).join(' · ');
+    const means = down ? '' : [kind && f.line !== f.name ? f.line : '', [next && 'next', at].filter(Boolean).join(', ')]
+      .filter(Boolean).join(' · ');
     return { id: f.id, name: ZxPages.plain(FightTold.called(f)), ...unseen ? {} : { bar: down ? 0 : f.hp / Math.max(1, f.maxHp) },
       value: out ?? unseen ?? ZxSides.left(f), marks: [...f.barrier && !down ? [`guard ${f.barrier}`] : [], ...ZxSides.worn(f)],
       ...means ? { means: ZxPages.plain(means) } : {}, ...down ? { down } : {}, ...f.acting ? { acting: true } : {},

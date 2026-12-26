@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { PageFrame } from '../page-frame';
+import { Scrolled } from '../stage/scrolled';
 import { ZxGrids, type ZxGrid, type ZxRect } from './zx-grid';
 import { ZxSprite } from './zx-sprite';
 import { ZxJuice } from './zx-juice';
@@ -42,12 +43,18 @@ export class ZxField {
           aimed={aimed === f.id} />)}</ul>
         {/* What is coming gives way before the foes do: it scrolls within its own room (OR-4284: at 1366 by 650 three
             banshees' intents had squeezed the foes' list out of sight). */}
-        {(field.coming ?? []).length > 0 && <div className="zx-coming">
-          {field.coming!.map((l, i) => <p key={i} className="zx-line zx-k-coming">{l.text}</p>)}</div>}
+        {(field.coming ?? []).length > 0 && <ZxField.Coming lines={field.coming!} />}
       </ZxField.Region>
       <ZxField.Region name="actions" rect={at.actions} grid={grid}>{children}</ZxField.Region>
       <ZxField.Region name="log" rect={at.log} grid={grid}><ZxField.Log lines={field.log} /></ZxField.Region>
     </>;
+  }
+  // Its lines whole, a sign at its foot where more of it is told than its room shows (Scrolled.useCue).
+  private static Coming({ lines }: { lines: NonNullable<ZxFieldParts['coming']> }) {
+    const ref = useRef<HTMLDivElement>(null);
+    Scrolled.useCue(ref, lines.map(l => l.text).join('\n'));
+    return <div className="zx-coming" ref={ref}>
+      {lines.map((l, i) => <p key={i} className="zx-line zx-k-coming">{l.text}</p>)}</div>;
   }
   // A region: solid paper on whole cells, its place and size the grid's.
   private static Region({ name, rect, grid, children }: { name: string; rect: ZxRect; grid: ZxGrid;
