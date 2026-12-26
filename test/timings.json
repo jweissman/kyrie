@@ -2946,6 +2946,7 @@
     "test/metamagic.test.ts": 1342,
     "test/arcane-migration.test.ts": 2020,
     "test/small/arrival-in-three.test.ts": 932,
-    "test/small/quick-match.test.ts": 700
+    "test/small/quick-match.test.ts": 700,
+    "test/small/company-begun.test.ts": 1231
   }
 }

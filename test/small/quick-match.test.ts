@@ -2,12 +2,12 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import * as ohm from 'ohm-js';
 import { Grammars } from 'kyr-lang';
-import recipe from '../../packages/kyr-lang/src/KyrQuick.recipe.json';
 
 // Ohm's matching made to try less (QuickMatch): the same recipe matched as ohm alone matches it reads each text into
 // the same nodes over the same spans, stops where it stopped on a text broken off, and says the same of it.
 class Nodes {
-  static readonly plain = (ohm as unknown as { makeRecipe(r: unknown): ohm.Grammar }).makeRecipe(recipe);
+  static readonly plain = (ohm as unknown as { makeRecipe(r: unknown): ohm.Grammar })
+    .makeRecipe(JSON.parse(readFileSync('packages/kyr-lang/src/KyrQuick.recipe.json', 'utf8')));
   static of(grammar: ohm.Grammar): (m: ohm.MatchResult) => string {
     const all = (c: ohm.Node[]) => c.map(x => (x as unknown as { said(): string }).said()).join(',');
     const s = grammar.createSemantics().addOperation<string>('said', {
