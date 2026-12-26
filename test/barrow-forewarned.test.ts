@@ -13,7 +13,7 @@ import type { Campaign } from '../src/campaign/campaign';
 // deep grave and the crown is had with no fight. Not asked, nothing leads to the jar, and the king rises to fight.
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 const offered = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]);
-const jar = 'Find the jar of daylight in the embalmers\' room, on the way down to the king: he cannot abide it.';
+const jar = 'Find the jar of noonlight in the embalmers\' room, to drive back the king, on the way down to him.';
 class Barrow {
   static async begin() {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
