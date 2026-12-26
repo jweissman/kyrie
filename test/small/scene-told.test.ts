@@ -5,6 +5,7 @@ import type { ToldPart } from '../../src/frame/scene-told';
 import { Prologue, type Told } from '../../src/presentation/prologue';
 import type { Frame } from '../../src/creation/protocol';
 import { Played } from '../support/played';
+import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 
 // What the scene tells is the engine's, composed once and in order (OR-2413): the painted page had ordered what came of
 // an act before or after the place, recalled the place by its first sentence, added the dark's note and left out who
@@ -92,5 +93,30 @@ describe('what the scene tells', () => {
     expect(place?.rows).toEqual(rest?.rows);
     const happened = part(told, 'happened')!;
     expect(happened.lines.map(l => l.text)).toEqual(['You gain 30 coin.']);
+  });
+  // "Look closely at the sack" and "Put an ear to the humming stone" were rows of places whose telling, held to three
+  // sentences, had left the sack and the stone out, and no page after said them (OR-11658; OR-11589's charge).
+  it('says the thing a row of the page acts on, once in the stay, where the place\'s few sentences left it out', async () => {
+    const hut = `
+      Place yard "the yard" is room outdoors. Place hut "the hut" is room outdoors.
+      Passage path "the path" is path between yard and hut taking 3 minutes.
+      Company party "You" of 1 at yard.
+      Thing cart "a cart" at hut { State here "A cart stands on the grass, its shafts down.". }
+      Observe wall at hut as fixture when true "A stone hut stands here. Its door is barred. Its one window is barred too. Grass grows on its roof.".
+      Thing sack "the sack" at hut { State tied "A sack lies by the door, tied at the neck. It is heavy.". State open "It is open.".
+        Change untie "Untie the sack" from tied to open. }
+      Goal false.`, line = 'A sack lies by the door, tied at the neck.';
+    const t = await Tiny.start(hut, { horizon: ['probing', 'inhabitants'] });
+    const drawn = () => { const q = asked(t); return { rows: q.place!.rows.map(r => r.label),
+      said: ZxPlay.told({ state: {} } as never, { question: q } as never).map(l => l.text).join(' ') }; };
+    await t.play('To the hut');
+    const come = drawn();
+    expect(come.rows).toContain('Untie the sack');
+    expect(come.said.split(line).length).toBe(2);
+    // The same frame asked again tells the same; the next, something done there, does not say it again.
+    expect(drawn()).toEqual(come);
+    await t.play('Wait a while');
+    expect(drawn().rows).toContain('Untie the sack');
+    expect(drawn().said).not.toContain(line);
   });
 });

@@ -25,6 +25,7 @@ import type { OpeningAsked } from './opening-question';
 import type { MenuMarks, Resting } from './menu-tree';
 import type { WayNode } from './place-ways';
 import type { ToldPart } from './scene-told';
+import type { ThingsTold } from './rows-told';
 import type { ViewName } from '../presentation/screen-views';
 import type { Lens } from '../presentation/glance-types';
 import type { LensAsked } from './lens-question';
@@ -55,6 +56,8 @@ export interface Question {
   // At the place, what the scene tells, part by part in the order it is told (SceneTold, OR-2413): every client draws
   // it as it is.
   told?: ToldPart[];
+  // The place's things told of in this stay, for the next question asked (RowsTold).
+  things?: ThingsTold;
   // The views of the screen its step draws (ScreenViews.drawing: a talk, the counters where it is held), laid on the
   // frame's screen as it is asked (QuestionAsked), for every client alike: the step's render hint (TB-09, OR-8587).
   views?: ViewName[];

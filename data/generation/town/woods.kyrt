@@ -37,7 +37,7 @@
   Entity {t}_wood_mark: fact "On a fallen stone beside the steps, {old} cut a door drawn shut.".
   // The door-stone, the woods' one marvel (OR-1506: the Atlas's violet met above ground, where the first hour had met
   // only gold and blue): it hums under the ear like a struck bell, and the door cut in it is the shrine-keeper's answer.
-  Thing {t}_wood_doorstone "the humming stone" at {t}_wood_stones {
+  Thing {t}_wood_doorstone "the stone lying apart" at {t}_wood_stones {
     Marvel.
     Tries listening.
     State still "One stone lies apart from the rest, on its back, and moss will not grow on its face.".
@@ -462,7 +462,7 @@
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Salt-worn on the stone by the slot is a mark {old} cut there: an eye, closed." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "Beside the slot on the headland, {old} cut a closed eye in the stone.".
   // The door-stone, the headland's one marvel: it hums under the ear like a struck bell.
-  Thing {t}_wood_doorstone "the humming stone" at {t}_wood_stones {
+  Thing {t}_wood_doorstone "the stone lying apart" at {t}_wood_stones {
     Marvel.
     Tries listening.
     State still "One stone lies apart from the rest, on its back, and lichen will not grow on its face.".
@@ -688,7 +688,7 @@
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Under the moss on the stone by the slot is a mark {old} cut there: an eye, closed." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "Beside the slot on the island in the fen, {old} cut a closed eye in the stone.".
   // The door-stone, the fen's one marvel: it hums under the ear like a struck bell.
-  Thing {t}_wood_doorstone "the humming stone" at {t}_wood_stones {
+  Thing {t}_wood_doorstone "the stone lying apart" at {t}_wood_stones {
     Marvel.
     Tries listening.
     State still "One stone lies apart from the rest, on its back, and the moss will not grow on its face.".
@@ -916,7 +916,7 @@
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Under the lichen on the stone by the slot is a mark {old} cut there: a spiral, winding in." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "Beside the slot on the shoulder of the fell, {old} cut a spiral winding in.".
   // The door-stone, the fell's one marvel: it hums under the ear like a struck bell.
-  Thing {t}_wood_doorstone "the humming stone" at {t}_wood_stones {
+  Thing {t}_wood_doorstone "the stone lying apart" at {t}_wood_stones {
     Marvel.
     Tries listening.
     State still "One stone lies apart from the rest, on its back, and the lichen will not grow on its face.".

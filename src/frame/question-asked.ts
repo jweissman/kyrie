@@ -5,6 +5,7 @@ import { SceneModel } from '../presentation/scene';
 import { MenuTree, type Told } from './menu-tree';
 import { ScreenViews } from '../presentation/screen-views';
 import { TalkLines, type TalkLine } from './talk-lines';
+import { RowsTold } from './rows-told';
 import type { Question } from './talk-question';
 
 // The question asked of a frame a client tells (its screen and its leaf), from the session's focus (OR-1451): the
@@ -35,8 +36,10 @@ export class QuestionAsked {
     }
     // What the act's telling owes of what was said, before the question that offers asking for it (SpeechOwed).
     session.owe(frame.leaf.exchange);
-    const question: Question = { ...MenuTree.question(frame, session.focus, session.conversation, session.campaign),
-      ...session.lens ? { lens: session.lens } : {} };
+    const place = frame.screen.place?.id, before = session.told?.question?.things;
+    const question: Question = { ...RowsTold.of(MenuTree.question(frame, session.focus, session.conversation,
+      session.campaign), { revision: session.revision, ...place ? { place } : {}, ...before ? { before } : {} }),
+    ...session.lens ? { lens: session.lens } : {} };
     session.questioned({ screen: frame.screen, glance: frame.leaf.glance, question });
     return { ...frame, question, revision: session.revision };
   }
