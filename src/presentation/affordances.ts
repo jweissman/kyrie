@@ -63,7 +63,8 @@ export interface Reading {
   // What the company's last act opened, by command, or brought, by who (Leaves.brought): led first, as what came of it.
   opened?: Set<string>;
   // The choices that teach what an aim held and not followed waits on, or where it lies (see Undertakings.serving).
-  serves?: Set<string>;
+  // And those whose answer would give the company an aim (Givers).
+  serves?: Set<string>; gives?: ReadonlySet<string>;
   // Places about the company it left having done nothing there, with nothing done since: no aim leads back to them.
   idle?: Set<string>;
   // Where someone or something the aim names stands, still able (see Glance.occupied).
@@ -282,7 +283,7 @@ export class Affordances {
     // blue question, a rose pip and the recruiting unmarked).
     // Blue is for a question whose answer teaches the company something, not for any word to be had of them (the
     // wagoner's "Offer him a hand" had drawn him blue).
-    const learned = (person ? fresh : leaves).find(c => c.teaches && !r.done.has(c.command!));
+    const learned = Leaves.learned(person ? fresh : leaves, r);
     const next = this.next(s, r, learned, fresh), joining = leaves.find(c => r.schema.get(c.command!) === 'recruit')
       ?? leaves.find(c => r.willing?.has(c.command!) && !r.done.has(c.command!));
     const whys: Why[] = [...answer ? ['answer' as const] : [], ...named ? ['named' as const] : [], ...kin ? ['kin' as const] : [],
@@ -662,6 +663,7 @@ export class Affordances {
       ...at.exit ? { exit: at.exit } : {}, kind: at.kind, whys, ...at.notes ? { notes: at.notes } : {},
       order: 0, marks: this.marksOf(c, command), ...c.minutes ? { minutes: c.minutes } : {},
       ...this.risky(c) ? { risk: true } : {}, ...c.own ? { own: true } : {}, ...c.teaches ? { teaches: true } : {},
+      ...at.r.gives?.has(at.leaves?.asked ?? '') ? { gives: true as const } : {},
       ...!at.subject && Leaves.chore(command, at.r) ? { chore: true as const } : {}, ...Leaves.opened(c, command, at.r),
       ...command && at.r.done.has(command) ? { known: true } : {}, ...c.disabled ? { barred: true } : {},
       ...command && at.r.again?.has(command) ? { again: true as const } : {},

@@ -210,6 +210,8 @@ export interface TargetRow {
   stake?: boolean;
   // Someone with something written to be asked of them (a Topic): talking to them can go somewhere.
   asked?: boolean;
+  // Someone with an undertaking to give, as they show before they are spoken to (see Givers).
+  gives?: boolean;
   // Someone with something for the company now: a thing to be said to them, open now, that pays it (see Owed).
   owed?: boolean;
   // A creature's kind, for its entry in the encyclopedia: the base kind's id, and the kind's name to search by.

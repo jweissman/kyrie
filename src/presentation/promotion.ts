@@ -42,7 +42,8 @@ export interface Candidate {
   // need: it meets a need that is real, or is the company's own bed (DailyNeeds), and is owed a place among the four.
   // want: what a way is led for, said in its label, or a talk may be, said in it where it is led for that (asked).
   // Doing it teaches the company something (Choice.teaches): the place's own such act (a notice read) is drawn blue.
-  teaches?: boolean; need?: true; want?: Want;
+  // gives: a talk whose question would give the company an aim (Givers).
+  teaches?: boolean; need?: true; want?: Want; gives?: true;
   // Offered by the last act, the company where it was (ActionFeedback.opened): what its telling just pointed to (the
   // rider's "Out.", and the climb out past him), kept in sight under any lens (LensKept).
   opened?: true;

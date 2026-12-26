@@ -12,6 +12,7 @@ import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import { Deals } from './deals';
 import { EmptyBelow } from './empty-below';
+import { Givers } from './givers';
 import { GlanceLines } from './glance-lines';
 import type { GlancePage } from './glance-page';
 import { Guarded } from './guarded';
@@ -78,7 +79,8 @@ export class GlanceReading {
       new Set((r.action.success ?? []).flatMap(c => c.call?.args ?? []))]));
     return { schema, args, touches, ...alternatives.size ? { alternatives } : {},
       ...AimMeans.kit(campaign, screen, rows, args), authored: Leaves.authored(rows, this.changes, screen),
-      serves: Undertakings.serving(campaign, rows), ...RowSets.of(campaign, rows),
+      serves: Undertakings.serving(campaign, rows), gives: new Set(Givers.of(PlayerFrame.of(campaign)).keys()),
+      ...RowSets.of(campaign, rows),
       deals: Deals.among(Knowing.worn.bind(Knowing, campaign), schema, args),
       companions: Companions.possible(campaign), ...Home.reading(campaign, screen) };
   }
