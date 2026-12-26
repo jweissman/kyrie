@@ -78,6 +78,17 @@ describe('the care to be had here', () => {
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: 'Wenna is down, and Ruth Coll here can tend them.' });
     expect(BannerClaims.breaches(t.campaign, t.glance)).toEqual([]);
   });
+  // s0's warrior down and not a coin among them, the shrine's work for a bed the first row there: the page said no bed
+  // was known, and the gold went from the shrine to the landing and back for seventy presses.
+  it('is a bed worked for, by a company with no coin', async () => {
+    const t = await down(pallet.replace('gold) to 10', 'gold) to 0'));
+    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/Ruth Coll/)]);
+    expect(t.gold[0]!.for ?? t.gold[0]!.command).toMatch(/^work_keep\(/);
+    expect(t.glance.continuance?.said).toBe('Wenna is down, and Ruth Coll here can tend them.');
+    await t.perform(t.campaign.offered().find(o => o.schema === 'work_keep')!.id);
+    t.look();
+    expect(t.gold[0]!.for ?? t.gold[0]!.command).toMatch(/^take_lodging_guest\(/);
+  });
   it('is a row of its own on her first page, not inside Trade', async () => {
     const t = await down();
     const ruth = t.screen.people.find(p => /Ruth/.test(p.name))!.id;

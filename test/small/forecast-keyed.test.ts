@@ -7,6 +7,7 @@ import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ItemCatalog } from '../../src/item-catalog';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Creature } from '../../src/creature';
+import type { CreatureStore } from '../../src/creature-store';
 
 // A fight's forecast is kept by what it depends on (OR-7320; ForecastKey): the band and who fights it, each as they
 // stand (the stable forecast random identity its trials are seeded by), where it is fought, what each can do, and the
@@ -29,6 +30,22 @@ const told = (campaign: Campaign, order: 'here first' | 'there first') => {
 describe('a forecast kept by what it depends on', () => {
   // Each begins with nothing kept: another spec's game of the same world and life is the same game.
   beforeEach(() => { DangerSense.forget(); });
+  // The burned men of s0's barrow were "no match" to three by a torch, and by a candle "you could fall" (OR-11623).
+  it('is one fight by a torch, a candle or no flame, and another for one laid on their back', async () => {
+    const c = await begun(), first = told(c, 'here first'), wenna = c.readout.partyIds[0]!;
+    const under = (id?: string) => {
+      const store = (c as unknown as { creatures: CreatureStore }).creatures, lease = store.acquire([wenna]);
+      try {
+        const state = lease.creatures[0]!.state;
+        state.conditions = id ? [{ id, remaining: 1, clock: 'until-removed', source: wenna }] : [];
+        lease.commit(lease.creatures);
+      } finally { lease.release(); }
+      c.refreshProjection();
+      return told(c, 'here first');
+    };
+    for (const flame of ['torchlit', 'candlelit', 'lit', undefined]) { expect(under(flame)).toEqual({ ...first, played: 0 }); }
+    expect(under('prone').played).toBeGreaterThan(0);
+  });
   it('reads kept as it reads made afresh, in either order', async () => {
     const a = await begun(), first = told(a, 'here first'), again = told(a, 'here first');
     expect(first.played).toBeGreaterThan(0);

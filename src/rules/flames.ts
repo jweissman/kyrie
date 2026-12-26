@@ -9,5 +9,10 @@ export class Flames {
   static out(statuses: readonly ConditionInstance[], status: string): ConditionInstance[] {
     return this.is(status) ? statuses.filter(s => s.id !== status && this.is(s.id)) : [];
   }
+  // Whether a condition is a light carried and nothing more: whether a fight is in the dark is asked apart from it.
+  static light(id: string): boolean {
+    const c = Repertoire.given.statuses()[id];
+    return !!c?.grants?.includes('light') && !Object.keys(c.modifiers).length;
+  }
   private static is(id: string): boolean { return !!Repertoire.given.statuses()[id]?.grants?.includes('flame'); }
 }
