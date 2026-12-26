@@ -1,0 +1,26 @@
+Module crowle "The Egg at Crowle" {
+  Description "Crowle, a village of egg-keepers in the west hills, the morning its cock was taken, and the Examiner who will try his egg at dusk tomorrow.".
+  Place country "the Crowle country" is region within imbar.
+  Place crowle "Crowle" is settlement within country.
+  Place road "the road into Crowle" is room within crowle outdoors.
+  Place green "Crowle green" is room within crowle outdoors.
+  Place yard "Tamsin Marl's yard" is room within crowle outdoors.
+  Place henhouse "the henhouse" is building within crowle.
+  Place loft "the loft over the henhouse" is room within henhouse.
+  Place shed "Pettibone's grading shed" is room within crowle.
+  Place barn "the Reeve's barn" is room within crowle.
+  Place well "Quarle's well-house" is room within crowle outdoors.
+  Passage street "the street" is road between road and green taking 5 minutes.
+  Passage marl_lane "Marl's lane" is path between green and yard taking 5 minutes.
+  Passage ladder "the henhouse ladder" is stair between yard and loft taking 1 minute.
+  Passage shed_door "the shed door" is door between green and shed taking 2 minutes.
+  Passage barn_door "the barn doors" is door between green and barn taking 3 minutes.
+  Passage well_path "the path up to the well-house" is path between green and well taking 15 minutes.
+  Observe road_scene at road when true "The road comes down off the downs between hedges and runs out onto a green. Crowle's roofs are low and white with lime. There is no sound of poultry, which is wrong.".
+  Observe green_scene at green when true "A pump, a post with a rope hanging from it, and a barn at the far side with its doors shut. People are standing about on the green in ones and twos, not talking, looking at the sky.".
+  Observe yard_scene at yard when true "A yard of beaten earth and an empty henhouse door, wedged open. Twenty hens are not laying.".
+  Observe loft_scene at loft when true "Hay, a ladder, a small window. It is warm up here.".
+  Observe shed_scene at shed when true "Egg-trays in stacks to the roof, and a bench of lamps with tin hoods, for looking through a shell at what is in it.".
+  Observe barn_scene at barn when true "The Reeve's barn is cleared to the walls. A table stands in the middle with a lamp, a crock and a cloth on it.".
+  Observe well_scene at well when true "A round stone well-house with a thatch, and crocks all round it with slates on top.".
+}

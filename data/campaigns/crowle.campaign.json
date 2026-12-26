@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Egg at Crowle",
+  "pitch": {
+    "heading": "The Egg at Crowle",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "crowle",
+      "bundle": "../adventures/crowle/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+Module crowle "The Egg at Crowle" {
+  Ending e_fowl_crow "Six, and Late" when outFowlCrow(party) and fateTold(party)
+    "The hour is wrong by a long way and nobody minds. Gammer keeps the chick under her wing until the spring, and the grey cockerel that comes out of it crows at six, to the minute, on the first morning it can. Vellacott's report says: a fowl. The Penitentiary does not reply. Crowle goes back to setting its watch by the henhouse, and Tamsin Marl tells anyone who asks that she always knew.".
+  Ending e_fowl_plain "A Chick, Written Down" when outFowlPlain(party) and fateTold(party)
+    "The report says a fowl. Sexton goes home in his basket and crows at the yard gate at once, and is two hours wrong. It takes him a week to get it back. The chick is called Wilcox, after the first person who laughed. The hours come right by the end of the month, and Crowle remembers the day it had to look at the sky.".
+  Ending e_boy "The Boy's Bird" when outWickSang(party) and fateTold(party)
+    "Vellacott writes that the chick is a ward of the house of Marl, under watch, and signs it, and does not say what he has written to Gaunt. Wick keeps it in a hooded basket by his bed and sings the washing-song, and it keeps quiet. Visitors to the Marl yard are told to look at the hens. Sexton crows the hours, and the chick, on the sill, learns them.".
+  Ending e_stiff "A Day Stiff" when outWickMirror(party) and fateTold(party)
+    "Vellacott stands in the barn with the glass up from dusk until morning, and a boy screams, and a chick, unhurt, runs under the table. By the time he can move again the Reeve has opened the cage and let the cock go. He writes in his report that the egg was addled. He leaves by the Pentrice road before noon, and carries the glass in his pocket, wrapped in a cloth, without looking in it.".
+  Ending e_boy_crow "The Crow" when outWickCrow(party) and fateTold(party)
+    "Wick buries the chick under the henhouse eaves with the spoon from his supper. He does not speak to you again, and Tamsin Marl does not say a word to him about it. Sexton crows noon and dusk and all the night's hours, as he always has. The boy sits under the eaves and counts them.".
+  Ending e_mirror "The Glass" when outStoneMirror(party) and fateTold(party)
+    "The stone chick goes into the Examiner's case with the mirror, and Vellacott goes out of Crowle by the Pentrice road without looking round. He was right about the glass, and he knows what else he was right about. Wick says nothing to anyone until the first frost.".
+  Ending e_crow "The Cock Crows" when outStoneCrow(party) and fateTold(party)
+    "Sexton crows all night, in the barn, in the lane and on the Reeve's table, every hour he can think of, and half of them wrong. Vellacott writes down: a cock's crow, the farm-wives say, and the Formulary does not allow for it. The Penitentiary will not hear the case. Nobody in Crowle has ever been so pleased to be told the time.".
+  Ending e_hood "The Hooded Thing" when outStoneHood(party) and fateTold(party)
+    "You are on the Pentrice road before the bell has rung, with a basket on your arm and a cloak knotted over it. Behind you, someone is shouting for the Reeve. It does not stir at all, but you know that it is awake, and that it is deciding what you are.".
+  Ending e_sold "Thirty Gold" when outSold(party) and fateTold(party)
+    "Pettibone's cart takes the egg to Pentrice under a hood, and it hatches there in a glass case, in front of a paying crowd. The Licensers license it. Vellacott, having no egg, has no case, and goes. Tamsin Marl is paid in full and says nothing. Wick does not come to the door when you pass.".
+  Ending e_cold "An Egg" when outCold(party) and fateTold(party)
+    "The egg is only an egg, and nobody will say it was ever anything else. Vellacott puts it in the report. He lets the pyre go, in his report, and not in fact: the Formulary has a clause for a cock that lays. Wick sits at the window all night, with his arms folded over nothing.".
+  Ending e_absent "No Egg in the Barn" when outAbsent(party) and fateTold(party)
+    "The Formulary provides for a case without its egg, and what it provides is not kind. Crowle lets the dusk go by in silence. Somewhere in the village a clock that nobody has is not ticking.".
+}

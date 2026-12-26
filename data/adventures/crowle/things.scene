@@ -1,0 +1,31 @@
+---
+id: crowle
+title: The Egg at Crowle
+---
+THING egg: the egg, at loft
+Tries looking.
+INSHIRT. A small grey egg is held against Wick's ribs, inside his shirt, under his arm.
+CARRIED. The egg is in your coat, against your body. It is warm, and the warmth is going.
+UNDERHEN. The egg is under Gammer, in the end box of the henhouse. She has her feathers out round it and her eyes shut.
+CUSTODY. The egg lies in the crock on the Reeve's table, in the straw, under a toad.
+BARNSHIRT. The egg is in Wick's shirt, in the Reeve's barn. It is rocking.
+BARNHEN. The egg is under Gammer, in a basket on the Reeve's table. It is rocking.
+SOLD. The egg is in Pettibone's shed, under a hood.
+COLD. The egg is cold. It is only an egg.
+---
+THING sexton: Sexton the cock, at barn
+Tries looking.
+COVERED. A wire cage stands under a sack-cloth at the end of the table. Under the cloth a bird shifts, mutters, and goes quiet.
+OPEN. Sexton stands in his cage in the lamplight, a heavy grey-barred cock with a comb gone dark and a leg-feather hanging. He looks at the barn as if it owed him the hour.
+SPARED. Sexton stands on the Reeve's table and looks at everyone.
+BURNED. The cage is gone.
+---
+SITUATION green-pyre at green
+[id pyre_stack] [unless hatchDone] *A pyre of apple-wood is being stacked at the foot of the post, by men who do not look at it when they pass.*
+---
+SITUATION yard-gammer at yard
+[id gammer_seen] [unless egg is underhen] *In the last box a speckled hen sits alone, puffed up like a pudding.*
+[id gammer_sits] [if egg is underhen] *Gammer sits in the end box with her eyes shut.*
+---
+SITUATION barn-pyre at barn
+[id weasel_seen] *Patience, in her wire cage, has the cloth in her eye. Now and then she makes a small, deliberate noise.*
