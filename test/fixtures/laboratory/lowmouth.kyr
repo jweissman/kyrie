@@ -417,7 +417,7 @@ Module lab "The undercroft at Lowmouth" {
     Result "The flask bursts against the web. The fire runs up it into the dark of the cutting, faster than you would have thought. Something screams in a voice like wet wood in a grate. When it has burned out, nothing moves in there.".
   }
   Rule low_u_spiders_cleared when not able(low_u_spiders) and not low_u_done(low_u_spiders_job) { Assert low_u_done(low_u_spiders_job). }
-  Relation low_u_hobb_out().
+  Relation low_u_hobb_out() private.
   Rule low_u_hobb_lets_out when low_u_done(low_u_spiders_job) and not at(party, low_taproom) and not low_u_hobb_out() { Assert low_u_hobb_out(). Retract at(low_u_hobb, low_taproom). Assert at(low_u_hobb, low_u_pit). }
   Observe low_u_hobb_ferreting near low_u_hobb as sign when low_u_hobb_out() "Dannel Hobb is at the foot of the pit with a ferret inside his coat. He goes into the adit as far as the daylight reaches, and comes out again, pleased with himself.".
   Objective low_u_spiders_job_aim when low_u_given(low_u_spiders_job) and not low_u_done(low_u_spiders_job) toward low_u_gallery by low_u_pit "Burn the spiders out of {low_u_adit} under {low_u_pit} at Lowmouth.".

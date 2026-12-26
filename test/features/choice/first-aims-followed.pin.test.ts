@@ -69,12 +69,9 @@ describe('Choice and consequence › The First Aims followed', () => {
     expect([toward('aims__orient'), toward('aims__help'), toward('aims__far')])
       .toEqual([['region__s1_u_cellar'], ['region__s1_taproom'], ['region__s1_green']]);
   }, 300000);
-});
-
-// An aim done with others still held, none of them ever chosen: none is followed for the player, and the page's offer
-// of one to take up is what goes on (OR-11929). The census breaks where there is neither.
-describe('Choice and consequence › an aim done, with others still held', () => {
-  it('is gone on from by one followed or one offered, and is a breach where there is neither', () => {
+  // Done with others still held, none of them ever chosen: none is followed for the player, and the page's offer of one
+  // to take up is what goes on (OR-11929). The census breaks where there is neither.
+  it('is gone on from, once done, by an aim followed or one offered, and the census breaks where there is neither', () => {
     const where = { walk: 'gold', turn: 38 }, before = { followed: 'oak' }, held = ['redkeep', 'tale'];
     const read = (followed: string | undefined, offered: boolean) => ContinuityCensus
       .undertaking(before, { ...followed ? { followed } : {}, held }, where, () => offered).map(b => b.invariant);
