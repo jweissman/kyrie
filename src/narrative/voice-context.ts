@@ -3,6 +3,7 @@ import { Bestiary } from '../ports/bestiary';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
 import { Interruption } from '../campaign/interruption';
+import { Errands } from './errands';
 import { Owed } from './owed';
 import type { CampaignView } from '../campaign-view';
 import type { Happening } from './happening';
@@ -19,7 +20,9 @@ export class VoiceContext {
     const actor = h.actor ?? '', world = campaign.world, company = campaign.playerActor ?? 'party';
     const species = this.species(campaign, actor), kind = species ? Bestiary.creature(species).kind ?? 'creature' : 'person';
     const place = world.one('at', company), shelter = (place && PlaceShelter.of(campaign, place)) ?? 'outdoors';
-    return { bond: this.bond(campaign, actor, company), manner: this.manner(campaign, actor),
+    const bond = this.bond(campaign, actor, company), kept = bond === 'neighbour' && this.kept(campaign, company);
+    return { bond, ...this.acquaintance.has(bond) ? { known: 'yes' } : {}, ...kept ? { home: 'kept' } : {},
+      ...this.owes(campaign, h, shelter), manner: this.manner(campaign, actor),
       pronoun: this.pronoun(campaign, actor, kind), kind, ...species ? { species: this.base(species) } : {},
       ...this.temper(campaign, actor), ...this.mood(campaign, actor), ...this.owing(campaign, h),
       // Under the ground (or the sea) there is no hour to speak of: clerks in a lamp-lit hall under the sea said "Mind
@@ -33,7 +36,7 @@ export class VoiceContext {
       ...this.free(campaign, actor, company),
       ...['greet', 'address'].includes(h.kind) && kind === 'person' ? this.seen(campaign, actor, company) : {},
       shelter,
-      moment: this.moment(h, pairs), ...h.cause ? { cause: h.cause } : {},
+      moment: kept ? 'again' : this.moment(h, pairs), ...h.cause ? { cause: h.cause } : {},
       // The skill a feat was done by (see Telling.feat).
       ...h.kind === 'feat' && h.object ? { capability: h.object.replace(/^.*__/, ''), by: h.actor ? 'companion' : 'you' }
         : {},
@@ -99,10 +102,29 @@ export class VoiceContext {
     if (Membership.references(world, actor).some(m => this.holds(campaign, 'fellow', m))) { return 'fellow'; }
     return person && this.neighbour(campaign, actor, company) ? 'neighbour' : 'stranger';
   }
+  // Those who knew the company before it spoke to them, of whom nothing said to a stranger is true (OR-8043: a hand of
+  // the salt-pans had his master take in his road dust, and "A stranger!" from the landing of his own town).
+  private static readonly acquaintance: ReadonlySet<string> = new Set(['kin', 'neighbour', 'creditor', 'friend']);
+  // What the moment is to them besides: as they are left, whether anything they gave the company is still to do; and as
+  // they come along, whether they are in some plight that it takes them out of (OR-7995: a boy shut in an old drift
+  // with a beast between him and the day had joined with "It's not as if anything is keeping me here").
+  private static owes(campaign: CampaignView, h: Happening, shelter: string): { errand?: string; plight?: string } {
+    const actor = h.actor ?? '';
+    if (h.kind === 'farewell') { return { errand: Errands.out(campaign, actor) ? 'out' : 'done' }; }
+    return h.kind === 'join' && (shelter === 'underground' || this.mood(campaign, actor).mood) ? { plight: 'yes' } : {};
+  }
+  private static home(campaign: CampaignView, company: string): string | undefined {
+    return campaign.world.module.relations.some(r => r.name === 'homeOf')
+      ? campaign.world.related('homeOf').find(r => r.args[0] === company)?.args[1] : undefined;
+  }
+  // Whether the one who plays has lived there all along (been, of the town itself), and not come back to it.
+  private static kept(campaign: CampaignView, company: string): boolean {
+    const home = this.home(campaign, company);
+    return !!home && this.holds(campaign, 'been', company, home);
+  }
   // Someone of the settlement the one who plays grew up in, met there.
   private static neighbour(campaign: CampaignView, actor: string, company: string): boolean {
-    const home = campaign.world.module.relations.some(r => r.name === 'homeOf')
-      && campaign.world.related('homeOf').find(r => r.args[0] === company)?.args[1];
+    const home = this.home(campaign, company);
     const entities = campaign.module.entities;
     for (let at = campaign.world.one('at', actor); home && at; at = entities.find(e => e.id === at)?.space?.parent) {
       if (at === home) { return true; }

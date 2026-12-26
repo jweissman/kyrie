@@ -261,7 +261,9 @@ export class Telling {
   static called(campaign: CampaignView, id: string): string {
     const w = campaign.world, kin = w.relates('kinship') ? w.one('kinship', id) : undefined;
     const word = kin && campaign.module.entities.find(e => e.id === kin)?.name;
-    return word && /\b(mother|father|grandmother|grandfather)$/.test(word) ? word : Editor.called(campaign, id);
+    // As far as the comma where a name runs on past one: "Bran ap Ifor, the Brynach lead-drover, let out of the
+    // customs-house turns to you" (OR-8011).
+    return word && /\b(mother|father|grandmother|grandfather)$/.test(word) ? word : Editor.called(campaign, id).split(',')[0]!;
   }
 
 }

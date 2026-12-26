@@ -2974,6 +2974,7 @@
     "test/stage-ledger.test.ts": 900,
     "test/small/expedition-care.test.ts": 1300,
     "test/small/host-heard-out.test.ts": 1900,
-    "test/supper-kitchen.test.ts": 5000
+    "test/supper-kitchen.test.ts": 5000,
+    "test/voices-own-town.test.ts": 16000
   }
 }
