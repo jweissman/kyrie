@@ -1,0 +1,43 @@
+---
+id: drumble
+title: A Move at Drumble
+---
+SITUATION moves at table
+> [id draw_1] [when wrongStone() == 1] [if reeveAllows] [if you know book_known] [unless ledDraw] [when at(marrick, site)] Have Marrick draw the Heron home from the Cut to the Ford square
+*Marrick walks the Heron out of the Cut and down the long diagonal to the Ford, the oxen leaning into the sledge, nine tons going over the turf like a ship over a swell. The Moot has come down to watch. Nobody speaks. He sets it in its socket and takes his hat off to it.*
+(2 hours) (ledDraw)
+> [id draw_2] [when wrongStone() == 2] [if reeveAllows] [if you know book_known] [unless ledDraw] [when at(marrick, site)] Have Marrick draw the Widow home from the Cut to the Gate square
+*Marrick walks the Widow out of the Cut and down the long diagonal to the Gate, the oxen leaning into the sledge, nine tons going over the turf like a ship over a swell. The Moot has come down to watch. Nobody speaks. He sets it in its socket and takes his hat off to it.*
+(2 hours) (ledDraw)
+> [id draw_3] [when wrongStone() == 3] [if reeveAllows] [if you know book_known] [unless ledDraw] [when at(marrick, site)] Have Marrick draw the Ox-Driver home from the Cut to the Mill square
+*Marrick walks the Ox-Driver out of the Cut and down the long diagonal to the Mill, the oxen leaning into the sledge, nine tons going over the turf like a ship over a swell. The Moot has come down to watch. Nobody speaks. He sets it in its socket and takes his hat off to it.*
+(2 hours) (ledDraw)
+> [id draw_4] [when wrongStone() == 4] [if reeveAllows] [if you know book_known] [unless ledDraw] [when at(marrick, site)] Have Marrick draw the Candle home from the Cut to the Bench square
+*Marrick walks the Candle out of the Cut and down the long diagonal to the Bench, the oxen leaning into the sledge, nine tons going over the turf like a ship over a swell. The Moot has come down to watch. Nobody speaks. He sets it in its socket and takes his hat off to it.*
+(2 hours) (ledDraw)
+> [id press] [if you know last_stone_known] [unless ledDraw] [unless ledPress] [when at(marrick, site)] Have Marrick make the Reeve's move, and press on from the Caller's Last
+*Marrick sets his jaw and puts the team to a stone on the line the Reeve drew, running along the ford. The Moot has not come down to watch.*
+(2 hours) (ledPress)
+> [id nudge] [when dark()] [unless nightMoved] [unless stoneBack] Lever one of Drumble's stones a hand's breadth along its rollers, in the dark
+*You find the stone by touch, a grey flank cold and enormous, and get the bar under it.*
+(check brawn fair) (an hour) (nightMoved)
+OTHERWISE:
+*The bar slips and the stone comes off its rollers like a loosed door.*
+(Assert strikes(stone_runs, party).)
+---
+SITUATION board-scene at table
+[id board_scene] *The Table is a floor of sockets cut in the valley bottom, eight by eight, each square sixty paces across. Drumble's grey stones stand on it, three, like old teeth. Across the board, six red ones, set with a care you can see from here.*
+[id board_cut] [if you know last_stone_known] *In the Cut stands the stone the Moot will not touch. From here it looks like any other.*
+---
+SITUATION nudge-scene at table
+[id nudge_told] [if nightMoved] [as sign] *The stone you moved stands a hand's breadth out of true. The night is very quiet.*
+---
+SITUATION moot-barn at barn
+[id moot_barn] *Benches, a table with a slate-top, and a rack of long poles for pointing at the Table from the barn door. Hetty Quenby's stool still stands by the wall, nobody having been willing to be the one who moves it.*
+> [id resign] [if priseReady] [unless ledConcede] [unless ledDraw] [when at(reeve, site)] Put Dorrit Scrimmet's resignation to the Moot
+*You say it the way Dorrit would, plainly: a dale, a stream, a cart for every house. The Moot comes in one at a time and sits. Cuthbert says nothing until you have finished.*
+CUTHBERT. Eight times in forty years I have heard a speech to resign, and the speaker always had Hetty to answer. Who's to answer now?
+*Nobody does.*
+(check persuasion fair) (an hour) (ledConcede)
+OTHERWISE:
+*It is shouted down in four minutes. Someone throws a boot.*
