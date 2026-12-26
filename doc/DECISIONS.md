@@ -2534,6 +2534,12 @@ Give each level of evocation three distinct spells an evoker can learn. Keep a r
 between them, including ways to protect a caster, change the light and answer one dangerous foe.
 Source: asks/2026-12-25-evocation.md. Adds to: DR-462. Capability: I-play/spellcasting.feature.
 
+### DR-464 · Choose metamagic when casting · 2026-12-25 · active
+
+Offer a different casting of a known spell through a feat and a higher slot. The choice belongs in the
+fight, and the cost and result must be visible before the spell is cast. The spell in the book stays the same.
+Source: asks/2026-12-25-metamagic.md. Adds to: DR-179. Capability: I-play/spellcasting.feature. Rows: OR-8184.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

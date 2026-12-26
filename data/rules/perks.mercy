@@ -373,3 +373,11 @@ Perk hedge_walker "Hedge Walker" minor grant offered at creation by lot
   says "A robe nobody looks at twice, and a sling that does its own looking." {
   Carry robe_of_blending. Carry ring_of_minor_protection. Carry sling/plus2. Carry shortsword/plus1.
 }
+
+// A variant is chosen when casting. Only a caster with a spell and a slot for it can take the feat.
+Perk extend_spell "Extend Spell" minor rule offered when level >= 2 and calling mage or cleric or bard
+  says "In a fight, spend a slot one level higher to double a spell’s duration." { }
+Perk empower_spell "Empower Spell" minor rule offered when level >= 3 and calling mage or cleric or bard
+  says "In a fight, spend a slot two levels higher to increase rolled spell damage or healing by half." { }
+Perk maximize_spell "Maximize Spell" minor rule offered when level >= 5 and calling mage or cleric or bard
+  says "In a fight, spend a slot three levels higher for the highest roll on spell damage or healing." { }

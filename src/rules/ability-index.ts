@@ -8,6 +8,8 @@ export class AbilityIndex {
   private static readonly kept = new WeakMap<readonly ArenaAbility[], AbilityIndex>();
   readonly byId: ReadonlyMap<string, { a: ArenaAbility; at: number }>;
   readonly ids: string[];
+  // At most one form per spell and feat in this repertoire. Released with the encounter or catalog that owns it.
+  readonly castings = new Map<string, ArenaAbility | undefined>();
   // The abilities of those known, by who knows what (BattleAbilities.listed).
   readonly lists = new Map<string, readonly ArenaAbility[]>();
   private constructor(all: readonly ArenaAbility[]) {

@@ -1,4 +1,4 @@
-import { SpellAreas } from './spell-areas';
+import { Metamagic } from './rules/metamagic'; import { SpellAreas } from './spell-areas';
 import { ApparentTime } from './apparent-time'; import { Summoning } from './summoning';
 import { FightEnd } from './fight-end'; import { Flight } from './rules/flight';
 import { FightOptions, type Standing } from './fight-options';
@@ -54,9 +54,15 @@ export class Battle {
     // A rehearsal's are made for it alone (Battle.encounter), and need no copy.
     this.fighters = scenario.rehearsed ? [...scenario.combatants] : structuredClone(scenario.combatants);
     this.terms = scenario.terms ?? {}; this.upright = new Set(this.fighters.filter(f => f.hp > 0).map(f => f.id));
-    this.muster = scenario.muster;
-    this.abilities = this.muster?.abilities ?? Muster.armed(scenario.abilities, this.fighters);
-    this.kit = new BattleAbilities(this.abilities);
+    // The catalog's abilities are never changed, so a fight over them reads them as they are; others are copied. What
+    // the company carries to use up is fought with as abilities of this fight's own (see ItemCatalog.stock).
+    // And words, which every fight has, as it has waiting (see Parley).
+    const base = Metamagic.repertoire(Parley.worded(scenario.abilities === Content.abilities ? Content.abilities
+      : structuredClone(scenario.abilities)), this.fighters);
+    const carried = [...new Map(this.fighters.flatMap(f => Object.keys(f.stock ?? {})
+      .map(id => [id, f] as const)))].filter(([id]) => !base.some(a => a.id === id))
+      .map(([id, f]) => structuredClone(ItemCatalog.fought(f, id)!));
+    this.abilities = carried.length ? [...base, ...carried] : base; this.kit = new BattleAbilities(this.abilities);
     this.options = new FightOptions(this.kit);
     try { if (!this.muster) { BattleRoll.validate(this.fighters, this.abilities); } }
     catch (error) { this.lease?.release(); throw error; }

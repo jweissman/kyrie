@@ -18,6 +18,12 @@ export class Amounts {
     return { kind: 'deem', expression: said };
   }
   static text(amount: Amount): string { return amount.kind === 'literal' ? String(amount.value) : amount.expression; }
+  // Keep the caster terms symbolic. A cap or a bonus can still depend on the caster at the time of use.
+  static maximum(amount: Amount): Amount {
+    if (amount.kind === 'literal') { return amount; }
+    const tree = this.semantics()(this.parse(amount.expression));
+    return this.of(AmountActions.maximum(tree as unknown as ohm.Node));
+  }
   // Whether a catalog's field holds a number or dice the grammar reads.
   static valid(text: unknown): boolean {
     if (typeof text === 'number') { return Number.isFinite(text); }

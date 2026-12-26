@@ -1,0 +1,6 @@
+{
+  "about": "Spells with clocks that do not measure an extendable duration. An instantaneous spell can leave a timed condition. Some permanent and concentration effects use a clock in combat.",
+  "instantaneous": ["augury", "color_spray", "contagion", "flare", "flesh_to_stone", "insanity", "nightmare", "waves_of_fatigue", "waves_of_exhaustion"],
+  "concentration": ["calm_emotions", "image", "minor_image", "silent_image", "summon_vermin"],
+  "permanent": ["cause_blindness", "curse", "glyph_of_warding"]
+}

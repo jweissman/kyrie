@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Perks that make possible what was impossible
 
+  Scenario: A caster can take metamagic at a level with a spell and a slot to use it
+    Spec: test/metamagic.test.ts
+    In: metamagic at the moment of casting
+    Test: offers each feat at advancement to a caster with a suitable spell and a slot after rest
+
   @OR-6070 @P2 @requirement
   Scenario: The perk record, and a perk offered at every level
     Wanted: The perk record, and a perk offered at every level: every perk an entry with its tier (micro, minor,
@@ -409,13 +414,13 @@ Feature: Perks that make possible what was impossible
   Scenario: Perks and feats migrated, with SRD closure or its blockers named
     Wanted: "Where are the perks?" A whole set of perks and feats modelled and migrated, closing an SRD migration around
       them or naming its blockers | the owner, 5 December
-    Status: open (25 Dec, content-flow-1225): 32 of the SRD's 110 feats have a counterpart, 78 none
-      (`bun scripts/srd-feat-manifest.ts`). A first reading of the rules the 78 wait on, by family, each to be checked as
+    Status: open (25 Dec, content-flow-1225): 35 of the SRD's 110 feats have a counterpart, 75 none
+      (`bun scripts/srd-feat-manifest.ts`). A first reading of the rules the 75 wait on, by family, each to be checked as
       its slice is taken: a rule the fight can be given (Rapid Shot and Manyshot, which want a technique that asks
       for a shot weapon; Stunning Fist, written and set aside because its rule's line would tell the books' stock
       sentence of a blow once more; Endurance, Combat Casting, the turning feats, Augment Summoning, Spell Focus by
-      school, the skill feats whose skills the catalog lacks); a cost by spell level at
-      casting (the nine metamagic feats); a caster making a magic thing (the eight item creation feats); a mount in
+      school, the skill feats whose skills the catalog lacks); the six remaining metamagic feats
+      (components, distance, area, actual spell level and action costs); a caster making a magic thing (the eight item creation feats); a mount in
       a fight (five); a second weapon in the other hand (four); distance and a blow given for leaving it (Mobility,
       Spring Attack, Shot on the Run, Far Shot, Precise Shot, Combat Reflexes); a manoeuvre as an act (bull rush,
       disarm, grapple, overrun, sunder, trip); and a penalty for arms and armour one is not trained in (the eight

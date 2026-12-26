@@ -1,3 +1,4 @@
+import { Metamagic } from './rules/metamagic';
 import { Bestiary } from './ports/bestiary';
 import { ItemCatalog } from './item-catalog';
 import { Spellcasting } from './rules/spellcasting';
@@ -99,7 +100,7 @@ export class Content {
   // One of them by id, the first of it, as find would give it: indexed once (a fight's tactics had searched the four
   // hundred for every command they weighed).
   static ability(id: string): ArenaAbility | undefined {
-    return AbilityIndex.find(Content.abilities, id);
+    return AbilityIndex.find(Content.abilities, id) ?? Metamagic.find(Content.abilities, id);
   }
   // The generation setting the installation gives (its tables and templates), built again only when its tables differ
   // from the last built's.

@@ -1,3 +1,4 @@
+import { Metamagic } from './metamagic';
 import { Creation } from './creation';
 import { Fighting } from './fighting';
 import { AbilityIndex } from './ability-index';
@@ -80,17 +81,17 @@ export class Spellcasting {
     }
     return creature;
   }
-  static needsSlot(ability: Spell): boolean { return (ability.spell?.level ?? 0) > 0; }
+  static needsSlot(ability: Spell): boolean { return Metamagic.slot(ability) > 0; }
   // The level index of the ready slot a spell would spend, if any: the lowest of its level or higher that is ready.
   static slotFor(caster: Caster, ability: Spell): number | undefined {
-    const ready = caster.ready ?? [];
-    for (let i = (ability.spell?.level ?? 1) - 1; i < ready.length; i++) { if (ready[i]!.length) { return i; } }
+    const ready = caster.ready ?? [], minimum = Math.max(0, Metamagic.slot(ability) - 1);
+    for (let i = minimum; i < ready.length; i++) { if (ready[i]!.length) { return i; } }
     return undefined;
   }
   // How many casts of a spell the ready slots allow: those of its level or higher.
   static casts(caster: Caster, ability: Spell): number {
     if (caster.channel && caster.channel.spell === ability.id) { return caster.channel.remaining; }
-    return (caster.ready ?? []).slice((ability.spell?.level ?? 1) - 1).reduce((n, r) => n + r.length, 0);
+    return (caster.ready ?? []).slice(Math.max(0, Metamagic.slot(ability) - 1)).reduce((n, r) => n + r.length, 0);
   }
   // Whether it can be used now: what it costs is there, and what it can do only so often a day is not used up (an
   // innate spell draws on its kind's spells a day: see DailyUses).
@@ -108,7 +109,7 @@ export class Spellcasting {
     const i = this.slotFor(caster, ability);
     if (i === undefined) { throw new Error(`No ready slot for ${ability.id}`); }
     // The slot that named it, where one of that level did; else the first ready.
-    const ready = caster.ready![i]!, named = ready.indexOf(ability.id!);
+    const ready = caster.ready![i]!, named = ready.indexOf(Metamagic.original(ability.id!));
     ready.splice(named < 0 ? 0 : named, 1);
     caster.slots![i] = caster.ready![i]!.length;
   }
