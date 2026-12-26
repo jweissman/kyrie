@@ -24,8 +24,16 @@ export interface Sites {
   references?: Record<number, SiteSpan>;
 }
 type Counts = Record<SymbolNamespace | 'initial', number>;
+// What a module's list holds: what each is named by, its id or its name, or (a kind) itself.
+type Named = string | { id?: string; name?: string };
 
 export class DeclarationSites {
+  // Where a module keeps what is declared in each namespace, and by what each there is named.
+  private static readonly lists: readonly [SymbolNamespace, keyof Module, 'id' | 'name'][] = [
+    ['entity', 'entities', 'id'], ['person', 'people', 'id'], ['relation', 'relations', 'name'],
+    ['measure', 'measures', 'name'], ['query', 'queries', 'name'], ['kind', 'kinds', 'name'], ['act', 'actions', 'id'],
+    ['verb', 'verbs', 'name'], ['rule', 'rules', 'id'], ['observation', 'observations', 'id'],
+    ['objective', 'objectives', 'id'], ['pursuit', 'pursuits', 'id'], ['staging', 'stagings', 'id']];
   private readonly spans: SiteSpan[] = [];
   private readonly declared: DeclaredSite[] = [];
   private readonly facts: number[] = [];
@@ -70,24 +78,13 @@ export class DeclarationSites {
   }
   private since(before: Counts,
     of: (ns: SymbolNamespace, name: string) => { span: number; lowered: boolean } | undefined) {
-    // Each list read from where it had come to: named whole at every declaration, a long file's had been read through
-    // as many times as it has declarations.
-    const m = this.module, lists: [SymbolNamespace, string[]][] = [
-      ['entity', m.entities.slice(before.entity).map(e => e.id)],
-      ['person', (m.people ?? []).slice(before.person).map(p => p.id)],
-      ['relation', m.relations.slice(before.relation).map(r => r.name)],
-      ['measure', m.measures.slice(before.measure).map(r => r.name)],
-      ['query', m.queries.slice(before.query).map(q => q.name)], ['kind', m.kinds.slice(before.kind)],
-      ['act', m.actions.slice(before.act).map(a => a.id)],
-      ['verb', (m.verbs ?? []).slice(before.verb).map(v => v.name)],
-      ['rule', (m.rules ?? []).slice(before.rule).map(r => r.id)],
-      ['observation', (m.observations ?? []).slice(before.observation).map(o => o.id)],
-      ['objective', (m.objectives ?? []).slice(before.objective).map(o => o.id)],
-      ['pursuit', (m.pursuits ?? []).slice(before.pursuit).map(p => p.id)],
-      ['staging', (m.stagings ?? []).slice(before.staging).map(s => s.id)]];
-    for (const [namespace, names] of lists) {
-      for (const name of names) {
-        const site = of(namespace, name);
+    // Each list read from where it had come to, and only where it has grown: named whole at every declaration, a long
+    // file's had been read through as many times as it has declarations.
+    const m = this.module;
+    for (const [namespace, list, by] of DeclarationSites.lists) {
+      const all = m[list] as readonly Named[] | undefined ?? [];
+      for (let i = before[namespace]; i < all.length; i++) {
+        const one = all[i]!, name = typeof one === 'string' ? one : one[by]!, site = of(namespace, name);
         if (site) { this.declared.push({ namespace, name, ...site }); }
       }
     }
@@ -97,13 +94,11 @@ export class DeclarationSites {
     }
   }
   private counts(): Counts {
-    const m = this.module;
-    return { entity: m.entities.length, person: m.people?.length ?? 0,
-      relation: m.relations.length, measure: m.measures.length,
-      query: m.queries.length, kind: m.kinds.length, act: m.actions.length, rule: m.rules?.length ?? 0,
-      verb: m.verbs?.length ?? 0,
-      observation: m.observations?.length ?? 0, objective: m.objectives?.length ?? 0,
-      pursuit: m.pursuits?.length ?? 0, staging: m.stagings?.length ?? 0, initial: m.initial.length };
+    const m = this.module, counts = { initial: m.initial.length } as Counts;
+    for (const [namespace, list] of DeclarationSites.lists) {
+      counts[namespace] = (m[list] as readonly Named[] | undefined)?.length ?? 0;
+    }
+    return counts;
   }
   // Where each line of a text begins.
   private static lines(text: string): number[] {

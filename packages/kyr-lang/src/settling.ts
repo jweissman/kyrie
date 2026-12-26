@@ -13,12 +13,12 @@ export class Settling {
   }
   static value(expressions: Dice | undefined, value: Value): Value {
     if (value.kind === 'call' || value.kind === 'count') { return value; }
-    if (value.kind === 'arith') { return { ...value, left: this.value(expressions, value.left),
-      right: this.value(expressions, value.right) }; }
-    return this.number(expressions, value);
+    if (value.kind !== 'arith') { return this.number(expressions, value); }
+    const left = this.value(expressions, value.left), right = this.value(expressions, value.right);
+    return left === value.left && right === value.right ? value : { ...value, left, right };
   }
   static number(expressions: Dice | undefined, value: NumberValue): NumberValue {
-    if (value.kind !== 'deem') { return { kind: 'number', value: value.value }; }
+    if (value.kind !== 'deem') { return value; }
     if (!expressions) {
       throw new Error(`The module rolls (${value.expression}), and no dice were given to instantiate it`);
     }
@@ -26,12 +26,18 @@ export class Settling {
   }
   static predicate(expressions: Dice | undefined, predicate: Predicate): Predicate {
     switch (predicate.kind) {
-      case 'compare': return { ...predicate,
-        left: Settling.value(expressions, predicate.left),
-        right: Settling.value(expressions, predicate.right) };
-      case 'and': case 'or': return { ...predicate, left: this.predicate(expressions, predicate.left),
-        right: this.predicate(expressions, predicate.right) };
-      case 'not': return { ...predicate, value: this.predicate(expressions, predicate.value) };
+      case 'compare': {
+        const left = Settling.value(expressions, predicate.left), right = Settling.value(expressions, predicate.right);
+        return left === predicate.left && right === predicate.right ? predicate : { ...predicate, left, right };
+      }
+      case 'and': case 'or': {
+        const left = this.predicate(expressions, predicate.left), right = this.predicate(expressions, predicate.right);
+        return left === predicate.left && right === predicate.right ? predicate : { ...predicate, left, right };
+      }
+      case 'not': {
+        const value = this.predicate(expressions, predicate.value);
+        return value === predicate.value ? predicate : { ...predicate, value };
+      }
       default: return predicate;
     }
   }

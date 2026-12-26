@@ -10,19 +10,11 @@ import { ModuleKinds, type LocalCatalog } from '../rules/module-kinds';
 export class LocalKinds {
   static readonly categories: ItemKind['category'][] = ['weapon', 'armor', 'tool', 'gear', 'consumable', 'equipment',
     'treasure', 'document'];
-  private readonly items: Record<string, ItemKind & { mass?: number }>;
-  private readonly species: Record<string, Species>;
-  private readonly peoples: Record<string, Ancestry>;
-  private readonly callings: Record<string, CharacterClass>;
-
-  constructor(items: Record<string, ItemKind & { mass?: number }> = {},
-    species: Record<string, Species> = {}, peoples: Record<string, Ancestry> = {},
-    callings: Record<string, CharacterClass> = {}) {
-    this.items = { ...items };
-    this.species = { ...species };
-    this.peoples = { ...peoples };
-    this.callings = { ...callings };
-  }
+  // Each a table never written in place: a kind joining makes a new one, so that a fork (one for every file read)
+  // holds the same tables and copies none (OR-7850).
+  constructor(private items: Readonly<Record<string, ItemKind & { mass?: number }>> = {},
+    private species: Readonly<Record<string, Species>> = {}, private peoples: Readonly<Record<string, Ancestry>> = {},
+    private callings: Readonly<Record<string, CharacterClass>> = {}) {}
   fork(): LocalKinds { return new LocalKinds(this.items, this.species, this.peoples, this.callings); }
   kind(id: string): ItemKind | undefined {
     const name = Canon.resolve('items', id);
@@ -120,7 +112,7 @@ export class LocalKinds {
     const calling = { ...made, name: spec.name, description: spec.description ?? spec.name, attributes,
       abilities: [...new Set([...like.abilities, ...spec.teaches])], ...features.length ? { features } : {},
       ...spec.playable ? { playable: true } : {}, source: { kyr: true, notes: `Declared by the module ${module}.` } } as CharacterClass;
-    this.callings[spec.id] = Object.freeze(calling);
+    this.callings = { ...this.callings, [spec.id]: Object.freeze(calling) };
     return calling;
   }
   install(made: LocalCatalog | KindsMade | undefined, allowShadow = true): void {
@@ -133,7 +125,9 @@ export class LocalKinds {
       if (prior && ModuleKinds.differs(prior, item) && !allowShadow) {
         throw new Error(`The kind of item ${id} is declared differently by two modules`);
       }
-      if (!prior || ModuleKinds.differs(prior, item)) { this.items[id] = Object.freeze(item); }
+      if (!prior || ModuleKinds.differs(prior, item)) {
+        this.items = { ...this.items, [id]: Object.freeze(item) };
+      }
     }
     for (const [id, species] of Object.entries(catalog?.species ?? {})) {
       const prior = this.species[id] ?? Canon.species[id];
@@ -143,7 +137,9 @@ export class LocalKinds {
       if (prior && ModuleKinds.differs(prior, species) && !allowShadow) {
         throw new Error(`The species ${id} is declared differently by two modules`);
       }
-      if (!prior || ModuleKinds.differs(prior, species)) { this.species[id] = Object.freeze(species); }
+      if (!prior || ModuleKinds.differs(prior, species)) {
+        this.species = { ...this.species, [id]: Object.freeze(species) };
+      }
     }
     for (const [id, people] of Object.entries(catalog?.peoples ?? {})) {
       const prior = this.peoples[id] ?? Canon.ancestries[id];
@@ -151,7 +147,9 @@ export class LocalKinds {
       if (prior && ModuleKinds.differs(prior, people) && !allowShadow) {
         throw new Error(`The people ${id} is declared differently by two modules`);
       }
-      if (!prior || ModuleKinds.differs(prior, people)) { this.peoples[id] = Object.freeze(people); }
+      if (!prior || ModuleKinds.differs(prior, people)) {
+        this.peoples = { ...this.peoples, [id]: Object.freeze(people) };
+      }
     }
     for (const [id, calling] of Object.entries(catalog?.callings ?? {})) {
       if (Canon.classes[id]) { throw new Error(`The calling ${id} is already in the catalog; give yours another name`); }
@@ -159,7 +157,9 @@ export class LocalKinds {
       if (prior && ModuleKinds.differs(prior, calling) && !allowShadow) {
         throw new Error(`The calling ${id} is declared differently by two modules`);
       }
-      if (!prior || ModuleKinds.differs(prior, calling)) { this.callings[id] = Object.freeze(calling); }
+      if (!prior || ModuleKinds.differs(prior, calling)) {
+        this.callings = { ...this.callings, [id]: Object.freeze(calling) };
+      }
     }
   }
   signature(name: string): string | undefined {
