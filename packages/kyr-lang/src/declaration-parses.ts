@@ -10,6 +10,7 @@
 // the text is parsed whole, as before. test/small/declaration-parses: every text the shared rules, the adventures and
 // a drawn world give parses the same split as whole.
 import type { Declared } from './module-source';
+import type { FileValues } from './file-values';
 import { DeclaredValues } from './declared-values';
 import { ModuleMade, type Field } from './module-made';
 import { VocabularyContext } from './vocabulary';
@@ -48,7 +49,7 @@ export class DeclarationParses {
   // rest matched together after the module's header (parts) and taken only where each part is exactly one
   // declaration; then the module made of them as a whole parse makes it (ModuleMade). None where the text does not
   // split so, or anything in it does not go so: the text is then parsed whole, and says what is wrong where it is.
-  static module(context: VocabularyContext, text: string, declared: readonly Declared[],
+  static module(context: VocabularyContext, text: string, declared: readonly Declared[] | FileValues,
     parts: (text: string) => Parts | undefined)
     : ConformedModule | undefined {
     const split = this.split(text);

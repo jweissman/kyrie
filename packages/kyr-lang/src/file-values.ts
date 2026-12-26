@@ -19,6 +19,8 @@ export class FileValues implements FileSource {
     const at = this.json.indexOf('"declared":'), said = this.json.slice(at < 0 ? 0 : at + '"declared":'.length, -1);
     return said === '[]' ? '' : TextHash.of(said);
   }
+  // What is declared, read for one who makes a module of it and keeps it: its own, never what another was given.
+  taken(): Declared[] { return (JSON.parse(this.json) as FileSource).declared; }
   // How long its JSON is, for what is kept by it.
   get size(): number { return this.json.length; }
 }

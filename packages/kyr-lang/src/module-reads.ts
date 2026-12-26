@@ -3,7 +3,7 @@ import type { Module } from './module';
 import type { Declared } from './module-source';
 import { VocabularyContext, type ReadAmong } from './vocabulary';
 import { KeptParses } from './kept-parses';
-import { FileValues } from './file-values';
+import type { FileValues } from './file-values';
 import { ParseCache } from './parse-cache';
 import { PlainCopy } from './plain-copy';
 import { ModuleMade } from './module-made';
@@ -32,19 +32,18 @@ export class ModuleReads {
     this.abilities(context, copy, text); return ModulePhases.cached(copy);
   }
   // The parse as it is kept, uncopied, for a reader that writes nothing of it (ModuleParser.keptWithin); its abilities
-  // were checked by the verbs it is kept by.
+  // were checked by the verbs that stand now (they are among what it asked: VocabularyContext.verbs).
   static kept(parser: typeof ModuleGrammar, context: VocabularyContext, text: string,
     declared: readonly Declared[] | FileValues): Module {
     const key = KeptParses.key(context, text, declared), known = ParseCache.get(context, key, text.length);
     if (!known) {
-      return this.made(parser, { context, key, shared: true }, text,
-        declared instanceof FileValues ? declared.declared : declared);
+      return this.made(parser, { context, key, shared: true }, text, declared);
     }
     context.install(known.catalog); return ModuleMade.filed(known, text);
   }
   // A text read and kept: a copy of what is given its reader, or (shared) that itself.
   private static made(parser: typeof ModuleGrammar, at: { context: VocabularyContext; key: string; shared?: boolean },
-    text: string, declared: readonly Declared[]): ConformedModule {
+    text: string, declared: readonly Declared[] | FileValues): ConformedModule {
     const { context, key, shared } = at, began = performance.now();
     const split = context.reading(() => this.chunked(parser, context, text, declared)), matched = performance.now();
     const reading = split.value ? split as ReadAmong<ConformedModule>
@@ -52,8 +51,9 @@ export class ModuleReads {
     const bytes = ParseCache.costs ? new TextEncoder().encode(text).byteLength : text.length;
     ParseCache.costs?.note('parse match', matched - began, { bytes });
     ParseCache.costs?.note('parse lower', lowered - matched, { bytes });
-    this.abilities(context, reading.value, text);
-    ParseCache.set(context, key, reading, { ms: lowered - began, bytes, size: text.length,
+    const checked = context.reading(() => this.abilities(context, reading.value, text));
+    const kept = { value: reading.value, reads: [...reading.reads, ...checked.reads] };
+    ParseCache.set(context, key, kept, { ms: lowered - began, bytes, size: text.length,
       ...shared ? { shared } : {} });
     return reading.value;
   }
@@ -75,7 +75,7 @@ export class ModuleReads {
     }
   }
   static whole(parser: typeof ModuleGrammar, context: VocabularyContext, text: string,
-    declared: readonly Declared[]): ConformedModule {
+    declared: readonly Declared[] | FileValues): ConformedModule {
     const match = parser.grammar.match(text);
     if (match.failed()) { throw new Error(`Invalid Kyr module: ${Grammars.why(text)}`); }
     const made = parser.semantics(match).ast() as Omit<ParsedFields, 'text'>;
@@ -87,7 +87,7 @@ export class ModuleReads {
     this.abilities(VocabularyContext.none, module, text); return module;
   }
   static chunked(parser: typeof ModuleGrammar, context: VocabularyContext, text: string,
-    declared: readonly Declared[]): ConformedModule | undefined {
+    declared: readonly Declared[] | FileValues): ConformedModule | undefined {
     return DeclarationParses.module(context, text, declared, t => {
       const match = parser.grammar.match(t);
       return match.failed() ? undefined : parser.semantics(match).parts() as Parts;
