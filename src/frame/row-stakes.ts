@@ -25,6 +25,7 @@ export class RowStakes {
     const way = c.moves || ChoiceList.journey(c.command);
     const spends = c.spends ?? (way && c.minutes && c.minutes >= 60 ? c.minutes : 0);
     return c.costs || c.final || c.looks || spends ? { ...c.costs ? { costs: c.costs } : {},
-      ...c.final ? { final: c.final } : {}, ...spends ? { spends } : {}, ...c.looks ? { looks: c.looks } : {} } : undefined;
+      ...c.final ? { final: c.final } : {}, ...spends ? { spends } : {},
+      ...c.looks ? { looks: c.looks } : {} } : undefined;
   }
 }
