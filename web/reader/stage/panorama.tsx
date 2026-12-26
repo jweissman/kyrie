@@ -59,8 +59,13 @@ export class Panorama {
     return <p className="change view" data-id="panorama">{Typography.curl(Panorama.said(sights))}</p>;
   }
   // The sights in one telling: "To the north, not far off, the edge of the wood; to the west, some way off, Fearnglaed."
+  // Those that lie the same way and as far are told together, their way said once (OR-8011).
   static said(sights: Sight[]): string {
-    const parts = sights.map(s => `to the ${s.bearing}, ${s.distance}, ${s.place}${s.place !== s.seen ? ` (${s.seen})` : ''}`);
+    const ways = Map.groupBy(sights, s => `to the ${s.bearing}, ${s.distance}`);
+    const parts = [...ways].map(([way, seen]) => {
+      const places = seen.map(s => s.place + (s.place !== s.seen ? ` (${s.seen})` : ''));
+      return `${way}${places.length > 1 ? ':' : ','} ${Words.listed(places)}`;
+    });
     return parts.length ? `${Words.upper(parts.join('; '))}.` : '';
   }
   private static same(a: string, b: string): boolean { return this.plain(a) === this.plain(b); }

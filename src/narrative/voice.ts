@@ -3,9 +3,11 @@ import { PresentationResources } from '../ports/presentation-resources';
 export type { Speaking } from 'kyr-lang';
 
 // One line of a voice table: what is said or told, in which circumstances (each key of when must match the moment's
-// context: one value, or any of several), how often against the others, and where it came from.
+// context: one value, or any of several), and in which it is never (unless: any of them; what its words would be wrong
+// of, and no reason to choose it: "A new face" of a neighbour), how often against the others, and where it came from.
 export interface VoiceLine {
-  id: string; text: string; when?: Record<string, string | string[]>; weight?: number;
+  id: string; text: string; when?: Record<string, string | string[]>; unless?: Record<string, string | string[]>;
+  weight?: number;
   // The actor speaks, possibly after a deed. A line without this field narrates only.
   speech?: boolean;
   source?: { kyr?: true; orsino?: string; notes?: string };
@@ -73,10 +75,11 @@ export class Voice {
     return Object.keys(line.when ?? {}).reduce((n, key) => n + (this.weights[key] ?? 1), 0);
   }
   static matches(line: VoiceLine, context: Record<string, string>): boolean {
-    return Object.entries(line.when ?? {}).every(([key, want]) => {
-      const have = context[key];
-      return have !== undefined && (Array.isArray(want) ? want.includes(have) : want === have);
-    });
+    return Object.entries(line.when ?? {}).every(([key, want]) => this.is(context[key], want))
+      && !Object.entries(line.unless ?? {}).some(([key, never]) => this.is(context[key], never));
+  }
+  private static is(have: string | undefined, want: string | string[]): boolean {
+    return have !== undefined && (Array.isArray(want) ? want.includes(have) : want === have);
   }
   // A line with its names put in: {actor}, {Actor}, {target}; the actor's words, {they} {them} {their}, and a verb
   // that agrees with them, [walk|walks].

@@ -32,8 +32,8 @@ export class AtlasOrigins {
     if (!p || !s || !fuel) { return undefined; }
     const m = p.modules[0]!;
     return { values: { ...this.values(s), merchant: s.merchant, fuelvillage: fuel.name }, start: { place: `${s.id}_shop` },
-      imports: { shop: [`region.${s.id}_shop`, 'place'], salter: [`region.${s.id}_merchant`, 'group'],
-        cold: [`${m}.cold`, 'fact'], work: [`${m}.work`, 'fact'] } };
+      imports: { shop: [`region.${s.id}_shop`, 'place'], home: [`region.${s.id}`, 'place'],
+        salter: [`region.${s.id}_merchant`, 'group'], cold: [`${m}.cold`, 'fact'], work: [`${m}.work`, 'fact'] } };
   }
   // An aunt's eel-weir at the hamlet under the failing sea-gate, and its lease: begun on the hamlet's green.
   private static weir(region: Region, placements: Placement[]): OriginBound | undefined {

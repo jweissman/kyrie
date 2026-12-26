@@ -77,12 +77,15 @@ describe('The voice tables', () => {
     // Whether they go with the company, and whether they are held or lame (OR-10875).
     'going', 'held',
     // What a stranger sees of the company, and the house the speaker keeps (OR-11380).
-    'calling', 'station', 'people', 'house'];
+    'calling', 'station', 'people', 'house',
+    // Whether they knew the company before, and its town theirs that it never left; whether anything they gave it is
+    // still to do; and whether they come along out of some plight (OR-8043, OR-8011, OR-7995).
+    'known', 'home', 'errand', 'plight'];
   it('every line has its own id, names only circumstances the narrator knows, and says where it came from', () => {
     const ids = Voice.tables.flatMap(t => t.lines.map(l => l.id));
     expect(new Set(ids).size).toBe(ids.length);
     for (const line of Voice.tables.flatMap(t => t.lines)) {
-      expect(Object.keys(line.when ?? {}).filter(k => !keys.includes(k))).toEqual([]);
+      expect(Object.keys({ ...line.when, ...line.unless }).filter(k => !keys.includes(k))).toEqual([]);
       if (line.id.includes('.orsino.')) { expect(line.source?.orsino).toMatch(/^barks:/); }
     }
   });
