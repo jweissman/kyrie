@@ -66,7 +66,7 @@ export type Save = { stat?: string; kind?: string; difficulty: Amount; success?:
 // lowering: the world change a declared verb lowers to (OR-1332), its target still the role word it was aimed at
 // (`tried(it, opening)`), which each reader binds in its own context: what the forecast and the world read of it.
 export type Effect = EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string;
-  targetWithoutTrait?: string; lowering?: Change;
+  targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change;
   count?: Amount; hitDice?: number;
   // Choose the first creature and fill the remaining places in its zone. An area supplies its own group.
   group?: { creaturesPerLevel: number } | { hitDicePerLevel: number; atLeastOne?: true } | { all: true };

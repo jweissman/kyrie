@@ -52,7 +52,9 @@ describe('the remaining Orsino spells and SRD words', () => {
   it('lights one companion for a minute without blinding anyone', () => {
     const friend = { ...adept([]), id: 'friend' }, enemy = foe();
     trial(adept(['dancing_lights'], 1), [friend, enemy]).cast('dancing_lights', 'friend');
-    expect(friend.statuses.find(s => s.id === 'lit')).toMatchObject({ remaining: 10, clock: 'world-time' });
+    const lights = friend.statuses.find(s => s.id === 'lit')!;
+    expect(lights.remaining).toBe(10);
+    expect(lights.clock).toBeUndefined();
     expect(enemy.statuses).toEqual([]);
   });
   it('caps a green ray and leaves five dice on a Fortitude save', () => {
@@ -305,7 +307,7 @@ describe('high magic and its lesser forms', () => {
     for (const spell of ['weird', 'phantasmal_killer']) {
       const victims = [foe('safe', 100), foe('hurt', 1, 100), foe('lost')];
       const { cast, context } = trial(adept([spell]), victims);
-      if (spell === 'weird') { cast(spell); }
+      if (spell === 'weird') { cast(spell, 'safe'); }
       else {
         for (const v of victims) { context.free = true; cast(spell, v.id); }
       }
@@ -323,7 +325,7 @@ describe('high magic and its lesser forms', () => {
     for (const id of ['knotted_shadow', 'hold_person_arcane', 'hold_monster', 'hold_monster_law',
       'hold_person_mass', 'hold_monster_mass']) {
       const victims = [foe(), foe('other')], { cast } = trial(adept([id]), victims);
-      cast(id, id.endsWith('_mass') ? 'mage' : 'foe');
+      cast(id, 'foe');
       const held = victims.flatMap(f => f.statuses.filter(s => s.id === 'paralyzed'));
       expect(held, id).toHaveLength(id.endsWith('_mass') ? 2 : 1);
       expect(held[0]!.remaining).toBe(id === 'knotted_shadow' ? 1 : 17);

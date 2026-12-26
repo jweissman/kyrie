@@ -50,7 +50,7 @@ export class Targeting {
   // for one who asks of ability after ability (FightOptions), so that each is worked out once for them all.
   static reach(effects: ArenaAbility['effects'], actor: Fighter, fighters: Fighter[],
     known: Reached = new Map()): Map<ArenaAbility['effects'][number], ReadonlySet<string>> | undefined {
-    const kind = effects.every(e => e.targetTrait || e.targetWithoutTrait);
+    const kind = effects.every(e => e.targetTrait || e.targetWithoutTrait || e.targetWithoutRace);
     const either = Targeting.wounds(effects);
     const reach = new Map<ArenaAbility['effects'][number], ReadonlySet<string>>();
     for (const effect of effects) {
@@ -76,6 +76,7 @@ export class Targeting {
   // bears, or its body's kind or type (a wolf is an animal and a beast, though no trait says so: Orsino's Hold Animal
   // had fallen on none, srd-proving-cases.md case 48).
   static bears(f: Fighter, trait: string): boolean {
+    if (trait.includes('|')) { return trait.split('|').some(t => Targeting.bears(f, t)); }
     const alignment = FighterBody.alignment(f);
     if (alignment === trait || alignment?.split(' ').includes(trait)) { return true; }
     const body = FighterBody.of(f);
@@ -94,6 +95,7 @@ export class Targeting {
   private static matches(effect: Effect, fighter: Fighter): boolean {
     // A mass infliction reserves its limited places for creatures it can help or hurt.
     if (effect.kind === 'heal' && effect.targetTrait === 'undead' && fighter.hp >= fighter.maxHp) { return false; }
+    if (effect.targetWithoutRace && effect.targetWithoutRace === fighter.raceId) { return false; }
     return (!effect.targetTrait || this.bears(fighter, effect.targetTrait))
       && (!effect.targetWithoutTrait || !this.bears(fighter, effect.targetWithoutTrait));
   }

@@ -2412,6 +2412,13 @@ thirty feet the player chooses the first foe. Fill the remaining places in the s
 taking the smallest Hit Dice first when the spell counts dice. Show the group before the cast.
 Source: asks/2026-12-25-spell-groups.md. Adds to: DR-445. Capability: I-play/spellcasting.feature.
 
+### DR-447 · Arcane spell review · 2026-12-25 · active
+
+Give each arcane school a reviewer. Check the numbers, targets and effects of every spell,
+including the spells inherited from other lists. Prefer a catalog correction where the rules
+can already carry the spell. Prove changes to shared rules in play.
+Source: asks/2026-12-25-arcane-corrections.md. Adds to: DR-446. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

@@ -47,7 +47,7 @@ export interface Condition {
   braces?: true;
   // Personal actions while the initiative order stands still, or a reserve of spell levels to turn.
   privateTime?: true; turnSpells?: true; spellResistance?: true;
-  singleAction?: true; counters?: string;
+  singleAction?: true; seesImages?: true; counters?: string;
   // What each point of the amount it was laid with adds (see ConditionAmount: Ray of Enfeeblement's Strength −1).
   perAmount?: Modifiers;
   // Levels taken (energy drain): its holder stands as many levels lower as it counts, until it is lifted.

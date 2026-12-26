@@ -73,7 +73,8 @@ describe('summoning', () => {
     expect(called.length).toBeGreaterThanOrEqual(2);
     const summoned = battle.state.combatants.filter(f => called.includes(f.id));
     expect(summoned.every(f => f.team === 'fighters' && f.summoner === 'caster')).toBe(true);
-    expect(summoned.every(f => ['rat', 'spider', 'spider/great/cave', 'centipede'].includes(f.raceId))).toBe(true);
+    expect(summoned.every(f => ['rat', 'spider', 'spider/great/cave', 'bat'].includes(f.raceId))).toBe(true);
+    expect(summoned.every(f => f.summonedRounds === 2)).toBe(true);
   });
   it('holds at most three and a third of the level, sending the oldest back', () => {
     const owner = Field.caster('summon_monster', 1);

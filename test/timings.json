@@ -2905,6 +2905,7 @@
     "test/minor-schools.test.ts": 2950,
     "test/spell-lists.test.ts": 2490,
     "test/small/mint-pay.test.ts": 3620,
-    "test/spell-groups.test.ts": 3080
+    "test/spell-groups.test.ts": 3080,
+    "test/arcane-corrections.test.ts": 1064
   }
 }

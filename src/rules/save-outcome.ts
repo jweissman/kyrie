@@ -32,7 +32,8 @@ export class SaveOutcome {
       throw new Error('Half saves require a damage effect');
     }
     if (save?.lesser !== undefined && (effect.kind !== 'apply' || !Number.isSafeInteger(save.lesser)
-      || save.lesser < 1 || save.lesser >= Lasting.at(effect.duration, 1))) {
+      || save.lesser < 1 || save.lesser > Lasting.at(effect.duration, 1)
+      || save.lesser >= Lasting.at(effect.duration, 20))) {
       throw new Error('A lesser save shortens an applied status');
     }
   }

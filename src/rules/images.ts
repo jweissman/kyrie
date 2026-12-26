@@ -1,3 +1,4 @@
+import { Conditions } from '../ports/conditions';
 import { Effecting } from './effecting';
 import type { EffectContext } from '../effect-context';
 import { Fighting } from './fighting';
@@ -16,13 +17,13 @@ export class Images {
     return dice && context.expressions ? Math.max(0, context.expressions.number(dice, values)) : 0;
   }
   // The share of attacks that reach the holder through its images (a forecast's): one in as many as there are, and it.
-  static share(target: Fighter): number {
-    return 1 / (1 + (Images.held(target)?.images ?? 0));
+  static share(actor: Fighter, target: Fighter): number {
+    return 1 / (1 + (Images.held(actor, target)?.images ?? 0));
   }
   // Whether an attack roll at the target fell on one of its images instead (told as an attack at an image, `image`),
   // the image struck as though it wore nothing; a hit on it puts it out.
   static intercepted(actor: Fighter, target: Fighter, context: EffectContext, ranged: boolean): boolean {
-    const held = Images.held(target), expressions = context.expressions;
+    const held = Images.held(actor, target), expressions = context.expressions;
     if (!held?.images || !expressions || expressions.number(`1d${held.images + 1}`) === 1) { return false; }
     const roll = Fighting.touch(Effecting.given.combatant(actor), Effecting.given.combatant(target),
       sides => expressions.number(`1d${sides}`), ranged);
@@ -36,5 +37,8 @@ export class Images {
     }
     return true;
   }
-  private static held(target: Fighter) { return target.statuses.find(s => (s.images ?? 0) > 0); }
+  private static held(actor: Fighter, target: Fighter) {
+    const images = target.statuses.find(s => (s.images ?? 0) > 0);
+    return images && !actor.statuses.some(s => Conditions.of(s.id)?.seesImages) ? images : undefined;
+  }
 }

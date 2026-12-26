@@ -662,7 +662,13 @@
   "maze": "test/spell-studies.test.ts",
   "slow": "test/spell-groups.test.ts",
   "control_undead": "test/spell-groups.test.ts",
-  "mass_charm": "test/spell-groups.test.ts"
+  "mass_charm": "test/spell-groups.test.ts",
+  "confusion": "test/arcane-corrections.test.ts",
+  "contagion": "test/arcane-corrections.test.ts",
+  "glyph_of_warding": "test/arcane-corrections.test.ts",
+  "meteor_swarm": "test/arcane-corrections.test.ts",
+  "prismatic_spray": "test/arcane-corrections.test.ts",
+  "flare": "test/flare.test.ts"
  },
  "conversions": {
   "sound_burst": {
@@ -677,8 +683,7 @@
   },
   "haste": {
    "save": "the harmless Fortitude save is omitted because Kyr targets a willing ally",
-   "dc": "the harmless save's difficulty is omitted with the save",
-   "target": "the one-creature-per-level range is reduced to one willing ally"
+   "dc": "the harmless save's difficulty is omitted with the save"
   },
   "magic_circle_chaos": {
    "save": "the harmless save is omitted because Kyr targets a willing ally",
@@ -788,7 +793,6 @@
    "dc": "harmless: none is made by a willing ally"
   },
   "cats_grace_mass": {
-   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
    "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
    "dc": "harmless: none is made by willing allies"
   },
@@ -806,7 +810,6 @@
    "dc": "harmless: none is made by a willing ally"
   },
   "foxs_cunning_mass": {
-   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
    "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
    "dc": "harmless: none is made by willing allies"
   },
@@ -947,17 +950,8 @@
   "summon_monster_ix_divine": {
    "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
   },
-  "hold_person_mass": {
-   "target": "The hold reaches eligible combatants on the opposing side. No spacing check."
-  },
-  "hold_monster_mass": {
-   "target": "The hold reaches eligible combatants on the opposing side. No spacing check."
-  },
   "implosion": {
    "target": "One new corporeal enemy each round. A save still spends the attempt."
-  },
-  "weird": {
-   "target": "Every living enemy in the encounter. Kyr omits the thirty-foot grouping."
   },
   "detect_secret_doors_divine": {
    "target": "the thing it is cast for, where the SRD's is whatever stands in a cone",

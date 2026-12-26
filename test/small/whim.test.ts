@@ -24,7 +24,7 @@ import type { Trait } from '../../src/rules/catalog-schema';
 // chosen, of either tradition; one a night, given back by a night's sleep and by no shorter rest; and secret, in no
 // spellbook, so that nothing but a grant gives it.
 const whim = Content.abilities.find(a => a.id === 'whim')!;
-const six = ['ray_of_frost', 'flare', 'gust', 'thorn_whip', 'curse', 'minor_life_drain'];
+const six = ['ray_of_frost', 'flare', 'gust', 'thorn_whip', 'sunmark', 'minor_life_drain'];
 class Whims {
   // A warrior, who casts nothing, wishing at a foe: the cantrip the cast drew, and the two of them after.
   static cast(seed: string) {
@@ -56,10 +56,11 @@ describe('Whim', () => {
     // Each of the six comes to someone, and the same cast draws the same.
     expect([...new Set(casts.map(c => c.drawn[1]))].sort()).toEqual([...six].sort());
     expect(Whims.cast('whim:7').drawn).toEqual(casts[7]!.drawn);
-    // Of both traditions, and none the caster's calling could learn: a warrior dazzles, curses, drains.
+    // Of both traditions, and none the caster's calling could learn: a warrior dazzles, marks, drains.
+    expect(six.every(id => Canon.abilities[id]!.spell!.level === 0)).toBe(true);
     expect(new Set(six.map(id => Canon.abilities[id]!.spell!.tradition))).toEqual(new Set(['arcane', 'divine']));
     const told = casts.flatMap(c => c.context.events.flatMap(e => e.type === 'status' ? [e.detail] : []));
-    expect(told).toEqual(expect.arrayContaining(['dazzled', 'cursed']));
+    expect(told).toEqual(expect.arrayContaining(['dazzled', 'sunmarked']));
     expect(casts.some(c => c.foe.hp < c.foe.maxHp)).toBe(true);
   });
   it('is one a night: spent, it is refused; six hours\' rest does not give it back, and a night does', () => {
@@ -78,7 +79,7 @@ describe('Whim', () => {
     expect(MechanicsText.ability(whim)).toEqual({ details: ['An arcane cantrip.',
       'Once a night: a night\'s sleep gives it back, and no shorter rest.'],
     summary: 'On one enemy, one of these spells, drawn at random and cast at no cost: '
-        + 'Ray of Frost / Flare / Gust / Thorn Whip / Curse / Minor Drain.' });
+        + 'Ray of Frost / Flare / Gust / Thorn Whip / Sunmark / Minor Drain.' });
   });
   it('is in no spellbook, so no draw, pick or foe\'s preparation takes it; without the word it would be in each', () => {
     // Of the illusion school: an illusionist's own cantrips are its school's, and a foe prepares every cantrip of the

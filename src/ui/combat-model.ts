@@ -304,7 +304,7 @@ export class CombatModel {
     const struck = met?.attacker ? Fighting.chance(met.attacker, met.defender)
       : target && Touch.chance(effects, actor, target);
     // An attack falls on its target, not an image of it, one time in as many as there are and it (see Images).
-    const odds = struck === undefined || !target ? struck : struck * Images.share(target);
+    const odds = struck === undefined || !target ? struck : struck * Images.share(actor, target);
     // An area is aimed at a place, and says whom it would catch there, friend or foe.
     const area = target && Positions.area(ability);
     // A pool of Hit Dice (Sleep's) names only those it would hold.

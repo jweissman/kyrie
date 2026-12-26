@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A short light goes out on the road
+    Spec: test/arcane-corrections.test.ts
+    In: arcane spells in the field and the press
+    Test: carries the last rounds of Dancing Lights out of a fight for one watch
+
+  Scenario: True Seeing distinguishes figments from fog
+    Spec: test/arcane-corrections.test.ts
+    In: arcane spells in the field and the press
+    Test: sees the true target among figments without burning away the fog
+
+  Scenario: The maze holds no minotaur
+    Spec: test/arcane-corrections.test.ts
+    In: arcane spells in the field and the press
+    Test: keeps minotaurs out of Maze even when they stand beside a legal target
+
   Scenario: Control Undead has a limit in Hit Dice
     Spec: test/spell-groups.test.ts
     In: spells cast on a group

@@ -36,7 +36,7 @@ describe('Mirror Image, by the SRD\'s numbers', () => {
       duration: { kind: 'deem', expression: '10 * #castingLevel' }, target: 'self' }]);
     const dice = Content.statuses.mirror_images!.modifiers.images!, e = new Expressions('images');
     const thrown = (castingLevel: number) => [...Array(60).keys()].map(() => e.number(dice, { castingLevel }));
-    for (const [level, least, most] of [[1, 1, 4], [3, 2, 5], [12, 5, 8], [20, 5, 8]] as const) {
+    for (const [level, least, most] of [[1, 1, 4], [3, 2, 5], [12, 5, 8], [20, 7, 8], [21, 8, 8]] as const) {
       expect([Math.min(...thrown(level)), Math.max(...thrown(level))]).toEqual([least, most]);
     }
   });

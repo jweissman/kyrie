@@ -1,6 +1,39 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "truesight": {
+      "name": "True Sight",
+      "description": "See invisible creatures and distinguish a foe from its mirror images.",
+      "lifetime": "persistent",
+      "modifiers": {"seeInvisible": true},
+      "source": {"orsino": "status:truesight", "fidelity": "faithful", "notes": "See invisible creatures and distinguish a foe from its mirror images."},
+      "seesImages": true
+    },
+    "ghost_touch": {
+      "name": "Ghost Touch",
+      "description": "Each hit deals an extra 1d3 necrotic damage.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "hooks": {"onAttackHit": [{"kind": "damage", "amount": {"kind": "deem", "expression": "1d3"}, "damageType": "necrotic", "target": "enemy"}]},
+      "source": {"orsino": "status:ghost_touch", "fidelity": "faithful", "notes": "Each hit deals an extra 1d3 necrotic damage."}
+    },
+    "disrupting": {
+      "name": "Disrupting",
+      "description": "Each hit deals 2d6 extra damage and another 3d6 radiant damage to undead and constructs.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "hooks": {"onAttackHit": [{"kind": "damage", "amount": {"kind": "deem", "expression": "2d6"}, "damageType": "true", "target": "enemy", "triggers": false}, {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "radiant", "target": "enemy", "targetTrait": "undead|construct", "triggers": false}]},
+      "duration": 5,
+      "source": {"orsino": "arcaneSpell:disruption", "fidelity": "adapted", "notes": "Each hit deals 2d6 extra damage and another 3d6 radiant damage to undead and constructs."}
+    },
+    "warding_glyph": {
+      "name": "Warding Glyph",
+      "description": "The first foe to wound the bearer discharges the glyph and must save against fear.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "source": {"orsino": "arcaneSpell:glyph_of_warding", "fidelity": "adapted", "notes": "The first foe to wound the bearer discharges the glyph and must save against fear."},
+      "hooks": {"onAttacked": [{"kind": "remove", "status": "warding_glyph", "target": "self"}, {"kind": "apply", "status": "fear", "target": "enemy", "duration": 1, "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}]}
+    },
     "srd_slowed": {
       "name": "Slowed",
       "description": "One action and at most one strike per turn. Lose one point from attacks, AC and Reflex.",
@@ -369,18 +402,13 @@
     },
     "misted": {
       "name": "In the Mist",
-      "description": "Fog goes where they go, and they go by in it unseen.",
+      "description": "Mist aids stealth and gives attackers a one-in-five chance to miss.",
       "lifetime": "persistent",
-      "modifiers": {},
-      "grants": [
-        "stealth"
-      ],
+      "modifiers": {"concealment": 20},
+      "grants": ["stealth"],
       "begins": "Fog comes up out of the ground about {target}.",
       "ends": "The fog about {target} thins, and is gone.",
-      "source": {
-        "kyr": true,
-        "notes": "What Obscuring Mist lays: the world's stealth, as lettered is its lore."
-      }
+      "source": {"kyr": true, "notes": "What Obscuring Mist lays: the world's stealth, as lettered is its lore."}
     },
     "unremarked": {
       "name": "Behind an Image",
@@ -1076,14 +1104,8 @@
       "name": "Mirror Images",
       "description": "Figments of their maker stand all about them, and blows meant for them fall on the figments.",
       "lifetime": "encounter",
-      "modifiers": { "images": "1d4 + floor(cappedLevel(12) / 3)" },
-      "source": {
-        "orsino": "status:mirror_images",
-        "kyr": true,
-        "srd35": "spell:mirror-image",
-        "conversion": "srd35-westernesse-v1",
-        "notes": "The SRD's Mirror Image (srd-proving-cases.md, case 40): 1d4 images and one each three casting levels, to eight; each attack roll at the holder falls on it or an image, each as likely, and a hit on an image puts it out (Images). Before, Orsino's two harder to hit, +2 to every save and an evasion of 15."
-      }
+      "modifiers": {"images": "min(8, 1d4 + floor(#castingLevel / 3))"},
+      "source": {"orsino": "status:mirror_images", "kyr": true, "srd35": "spell:mirror-image", "conversion": "srd35-westernesse-v1", "notes": "The SRD's Mirror Image (srd-proving-cases.md, case 40): 1d4 images and one each three casting levels, to eight; each attack roll at the holder falls on it or an image, each as likely, and a hit on an image puts it out (Images). Before, Orsino's two harder to hit, +2 to every save and an evasion of 15."}
     },
     "mage_armored": {
       "name": "Mage-Armored",

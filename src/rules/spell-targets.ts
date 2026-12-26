@@ -16,8 +16,8 @@ export class SpellTargets {
     if (!g) { return; }
     const scaled = 'hitDicePerLevel' in g ? g.hitDicePerLevel : 'creaturesPerLevel' in g ? g.creaturesPerLevel : 0;
     if (['all', 'creaturesPerLevel', 'hitDicePerLevel'].filter(k => k in g).length !== 1
-      || e.chain || e.count || e.hitDice !== undefined || !['enemy', 'enemies'].includes(e.target)
-      || ('all' in g ? g.all !== true || e.target !== 'enemies' : !Number.isSafeInteger(scaled) || scaled < 1)
+      || e.chain || e.count || e.hitDice !== undefined || !['ally', 'enemy', 'enemies'].includes(e.target)
+      || ('all' in g ? g.all !== true || e.target === 'ally' : !Number.isSafeInteger(scaled) || scaled < 1)
       || ('hitDicePerLevel' in g && e.target !== 'enemy')) {
       throw new Error('Invalid spell group');
     }
@@ -29,7 +29,7 @@ export class SpellTargets {
       .filter(f => !Effecting.given.modifiers(f).untargetable)
       : Targeting.candidates(effect.target, actor, fighters);
     const eligible = available.filter(f => Targeting.eligible(effect, f));
-    if ('all' in g) { return eligible; }
+    if ('all' in g && effect.target === 'enemies') { return eligible; }
     const caster = level ?? CastingLevel.of(actor, ActorValues.hitDice(actor));
     // All in the same burst are equally close. Break ties in encounter order.
     if (area && 'creaturesPerLevel' in g) { return eligible.slice(0, caster * g.creaturesPerLevel); }
@@ -37,6 +37,7 @@ export class SpellTargets {
     if (!first) { return []; }
     const zone = Positions.zone(first, fighters);
     const others = eligible.filter(f => f !== first && Positions.zone(f, fighters) === zone);
+    if ('all' in g) { return [first, ...others]; }
     if ('creaturesPerLevel' in g) { return [first, ...others].slice(0, caster * g.creaturesPerLevel); }
     // After the chosen creature take the lightest first. Resistances and saves never refund a place.
     let left = caster * g.hitDicePerLevel - ActorValues.hitDice(first);

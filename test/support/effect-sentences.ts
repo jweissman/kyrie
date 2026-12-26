@@ -8,7 +8,7 @@ export type Printed = { sentence: string } | { lacks: string };
 
 export class EffectSentences {
   // The modifiers the grammar has no word for, each named as the census counts it.
-  private static readonly modifiers = ['group', 'count', 'hitDice', 'targetHitDice', 'targetHp', 'targetWithoutStatus', 'chain', 'touch', 'triggers'] as const;
+  private static readonly modifiers = ['group', 'count', 'hitDice', 'targetHitDice', 'targetHp', 'targetWithoutStatus', 'targetWithoutRace', 'chain', 'touch', 'triggers'] as const;
   private static readonly targets = new Set(['dead ally', 'random enemy', 'enemies', 'allies', 'party', 'enemy', 'ally',
     'self', 'all', 'it', 'here']);
 

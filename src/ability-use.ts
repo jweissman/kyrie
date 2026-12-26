@@ -418,7 +418,7 @@ export class AbilityUse {
     const inner: EffectContext = { ...context, actor: holder, hooking: true };
     for (const effect of effects) {
       const target = effect.target === 'self' ? holder : subject;
-      if (target.hp === 0 || holder.hp === 0) { continue; }
+      if (target.hp === 0 || holder.hp === 0 || !Targeting.eligible(effect, target)) { continue; }
       if (!AbilityUse.effectOn(effect, target, { expressions: context.expressions!, context: inner })) { break; }
     }
   }

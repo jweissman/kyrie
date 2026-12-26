@@ -149,7 +149,7 @@ export class FieldUse {
     // record as it was: none is leased, run down and written back, and nothing is projected again for it (OR-721: the
     // warrior's torch, held through every daylit watch of every journey, had cost a lease and a commit of her record
     // each watch, and a Projection asked again, for no change).
-    if (!QuietWatches.afresh && !timed.some(c => c.state.conditions.some(s => s.clock === 'world-time'
+    if (!QuietWatches.afresh && !timed.some(c => c.state.conditions.some(s => this.ticks(s)
       && (s.remaining <= 0 || !this.held(held, c.id, s.id))))) { return false; }
     const lease = store.acquire(timed.map(c => c.id));
     try {
@@ -160,6 +160,10 @@ export class FieldUse {
         const start = events.length;
         // With a fight's dice and what lapses (a countdown's blast) as in a fight, outside one: a tick of dice had
         // thrown, and a death save had been skipped (the architecture review's A23).
+        // Keep exact rounds between fights until a watch actually passes. A watch spends a hundred rounds.
+        for (const s of target.statuses) {
+          if (!s.clock && this.ticks(s)) { s.clock = 'world-time'; s.remaining = Math.ceil(s.remaining / 100); }
+        }
         Effects.advance(target, 'world-time', { fighters, turn: elapsed, events, field: true,
           expressions: new Expressions(RandomStreams.key(scene?.seed ?? 'field', 'field', elapsed, target.id)),
           lapse: AbilityUse.lapse.bind(AbilityUse),
@@ -176,10 +180,13 @@ export class FieldUse {
   // Those under a condition on the world's clock, read once for each revision of the store (every watch had gone
   // through every creature of the country for them).
   private static readonly clocked = new WeakMap<CreatureStore, { version: number; creatures: readonly Creature[] }>();
+  private static ticks(s: Creature['state']['conditions'][number]): boolean {
+    return s.clock === 'world-time' || (!s.clock && !!s.dispelGroup && Effects.lasting(s));
+  }
   private static timed(store: CreatureStore): readonly Creature[] {
     const was = this.clocked.get(store);
     if (was?.version === store.version) { return was.creatures; }
-    const creatures = store.live.filter(c => c.state.conditions.some(s => s.clock === 'world-time'));
+    const creatures = store.live.filter(c => c.state.conditions.some(s => this.ticks(s)));
     this.clocked.set(store, { version: store.version, creatures });
     return creatures;
   }
