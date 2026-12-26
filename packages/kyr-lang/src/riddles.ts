@@ -200,7 +200,7 @@ export class Riddles {
       ...transitions ? { transitions } : {},
       serves: [put, ...r.answers.map(a => S.call(a.id))] });
   }
-  // The riddles of a module, by the name their answers know them by (Operator.answers): each has the state of its having
+  // The riddles of a module, by the name their answers know them by (Operator.answers): each has the state of having
   // been put (<id>_put), said first of what serves it.
   static put(module: Pick<Module, 'semantic'>): ReadonlySet<string> {
     return new Set((module.semantic ?? []).flatMap(r => r.kind === 'riddle' ? r.serves?.slice(0, 1) ?? [] : [])

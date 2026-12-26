@@ -136,7 +136,8 @@ describe('a check tried once', () => {
       Passage gate "the lane gate" is path between yard and lane taking 5 minutes.`, { party, horizon: [], pages: true });
     const q = MenuTree.question({ screen: t.screen, leaf: t.leaf } as unknown as Frame, { kind: 'place' });
     const all = [q.place!, ...Object.values(q.lenses ?? {})].flatMap(x => Object.values(x.depths ?? {}));
-    const long = all.filter(d => /drove track|the fell/.test(d.title)), short = all.filter(d => /the lane/.test(d.title));
+    const long = all.filter(d => /drove track|the fell/.test(d.title));
+    const short = all.filter(d => /the lane/.test(d.title));
     expect([long.length > 0, short.length > 0]).toEqual([true, true]);
     expect(long.map(d => RowDepths.beside(d, d.title))).toEqual(long.map(() => '1h 30m'));
     expect(short.map(d => d.stake)).toEqual(short.map(() => undefined));

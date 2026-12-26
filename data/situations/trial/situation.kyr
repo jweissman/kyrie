@@ -66,11 +66,11 @@ Module trial "A neighbour on trial" {
     Tries looking.
   }
   Entity cord_known: fact "The cord tied round the sack by the lock-up's door is plaited three-ply, as a washing-line by the green is.".
-  Observe cord_read near evidence when tried(evidence, looking) and state(charge, pending) "The cord round the sack's neck is plaited three-ply, an odd, careful way, as a washing-line by the green is." teaches cord_known.
+  Observe cord_read near evidence when tried(evidence, looking) and state(charge, pending) "The cord round the sack's neck is plaited three-ply, as a washing-line by the green is." teaches cord_known.
 
   // Her side of it, to whoever asks (OR-12063: named among those on the green, she had nothing to be said to her).
   Topic accuser_ask with accuser "Ask {accuser} what she swore" when state(charge, pending) once {
-    Says "'He had {stolen} {hidden},' says {accuser}. 'It's in a sack by the lock-up's door. Go and look.'".
+    Says "'He had {stolen} {hidden},' says {accuser}. 'It's in a sack by the lock-up's door.'".
     On discuss { Assert knows(actor, cry). Assert knows(actor, charge_known). }
   }
   // ── The accuser: shamed out of it ───────────────────────────────────────────────────────────────────────────────
@@ -145,7 +145,7 @@ Module trial "A neighbour on trial" {
     Resolve check(actor, brawn, dc_bar).
     On success { Retract state(charge, pending). Assert state(charge, fled). Retract at(accused, lockup). Assert trial_fled(actor). }
     On failure { Decrease toBeat(dc_bar) by 2. }
-    Result "The staple comes out of the stone with a shriek. {accused} is past you before the bar hits the grass, and gone up the lane. By morning his house is empty, and his cart is gone from its shed.".
+    Result "The staple comes out of the stone with a shriek. {accused} is past you before the bar hits the grass, and gone up the lane..".
     Otherwise "The bar bends in its staples, and holds. It is looser than it was.".
   }
 

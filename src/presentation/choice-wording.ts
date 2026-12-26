@@ -149,7 +149,7 @@ export class ChoiceWording {
   static beyond(campaign: CampaignView, check: Call): boolean {
     return this.looks(campaign, check) === this.chances.beyond;
   }
-  // How an act's check looks, as its row says it: a stake of its own, where the row's few words leave it out (OR-12069).
+  // How an act's check looks, as its row says it: a stake of its own, where the row's words leave it out (OR-12069).
   static odds(campaign: CampaignView, action: Operator): string | undefined {
     const odds = this.of(campaign, action);
     return odds && this.chances[odds];

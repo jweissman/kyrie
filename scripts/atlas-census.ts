@@ -95,7 +95,8 @@ export class AtlasCensus {
   }
   // The question's pages turned until the step's row stands on one, each page's claims read as they are seen, as
   // a careful player turns them.
-  private static async turned(host: EngineHost, from: Frame, at: { step: string; n: number; out: Walked }): Promise<Frame> {
+  private static async turned(host: EngineHost, from: Frame,
+    at: { step: string; n: number; out: Walked }): Promise<Frame> {
     let frame = from;
     for (let pages = 0; pages < 5 && !this.row(frame, at.step); pages += 1) {
       const more = this.row(frame, 'Something else…');
