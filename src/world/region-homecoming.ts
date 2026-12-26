@@ -5,12 +5,12 @@ import { RegionSites } from './region-sites';
 import type { Region, Site } from './region-writer';
 import { KyrTemplates } from './kyr-template';
 import { WrittenKyr } from './written-kyr';
-import text from '../../data/generation/works/homecoming.kyrt' with { type: 'text' };
+import text from '../../data/generation/works/renewal.kyrt' with { type: 'text' };
 
 // What a work's end is answered by (OR-11793; DR-467). Its aim is to go and see, over in its far room, and nobody had
 // heard what was found there. Whoever of the nearest town told of the work now does (the hook its plan drew), or its
 // innkeeper; they pay for its makers' rich thing where it holds one, and know of the next. Its Kyr is the author's,
-// in data/generation/works/homecoming.kyrt.
+// in data/generation/works/renewal.kyrt.
 export class RegionHomecoming {
   static readonly template = KyrTemplates.parse(text);
   static work(region: Region, site: Site, at: { written: string[]; values: Record<string, string>;
