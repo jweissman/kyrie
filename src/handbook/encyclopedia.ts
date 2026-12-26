@@ -11,6 +11,8 @@ import { EncyclopediaEmblems } from './encyclopedia-emblems';
 import { EncyclopediaMagic } from './encyclopedia-magic';
 import { EncyclopediaSpells } from './encyclopedia-spells';
 import { EncyclopediaProse } from './encyclopedia-prose';
+import { HandbookHtml } from './render-html';
+import { EncyclopediaWords } from './encyclopedia-words';
 import { EncyclopediaHeads } from './encyclopedia-heads';
 import { EncyclopediaLinks } from './encyclopedia-links';
 import { Canon } from '../canon/canon';
@@ -105,6 +107,10 @@ export class Encyclopedia {
     if (magic) { magic.sections = EncyclopediaMagic.open(magic.sections); }
     Encyclopedia.peoples(EncyclopediaSpells.cast(EncyclopediaProse.slim(chapters)));
     const headed = EncyclopediaHeads.head(chapters);
+    for (const c of headed) {
+      const entries = new Set([...this.whereOf([c]).keys()].map(HandbookHtml.anchor));
+      EncyclopediaWords.address(c.sections, entries);
+    }
     return EncyclopediaLinks.weave(headed, Encyclopedia.whereOf(headed));
   }
   // A section with its weapons as base weapons and their variants (OR-7783), all the way down.
@@ -178,17 +184,20 @@ export class Encyclopedia {
     return counts;
   }
   // A section as the reader sees it: only what is played, nothing of how it was made; none, when nothing is left.
-  static kept(s: Section): Section | undefined {
+  static kept(s: Section, equipment = false): Section | undefined {
+    equipment ||= s.id === 'equipment';
     if (this.making.test(s.title)) { return undefined; }
-    const entries = (s.entries ?? []).filter(e => this.played.has(e.status)).map(e => this.entry(e));
+    const entries = (s.entries ?? [])
+      .filter(e => this.played.has(e.status) && EncyclopediaKinds.shelved(e.id, equipment))
+      .map(e => this.entry(e));
     const t = s.table, rows = t ? t.rows.map((r, i) => [r, t.statuses?.[i], t.ids?.[i]] as const)
-      .filter(([, st]) => !st || this.played.has(st)) : [];
+      .filter(([, st, id]) => (!st || this.played.has(st)) && EncyclopediaKinds.shelved(id, equipment)) : [];
     // Nor a column of how far each is played, or where it came from.
     const cols = t ? t.head.map((h, i) => [h, i] as const).filter(([h]) => !/status|source|fidelity/i.test(h)
       && !this.making.test(h)).map(([, i]) => i) : [];
     const table = t && rows.length ? { head: cols.map(i => t.head[i]!), rows: rows.map(([r]) => cols.map(i => r[i] ?? '')),
       ...t.ids ? { ids: rows.map(([, , id]) => id!) } : {} } : undefined;
-    const sections = (s.sections ?? []).flatMap(x => this.kept(x) ?? []);
+    const sections = (s.sections ?? []).flatMap(x => this.kept(x, equipment) ?? []);
     const intro = (s.intro ?? []).filter(p => !this.making.test(p));
     if (!entries.length && !table && !sections.length) { return undefined; }
     return { id: s.id, title: s.title, ...intro.length ? { intro } : {}, ...entries.length ? { entries } : {},

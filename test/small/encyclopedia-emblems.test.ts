@@ -107,7 +107,7 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
       expect([c.id, contents.includes(`href="${c.id}.html" data-chapter="${c.id}"`)]).toEqual([c.id, true]);
       // Every top-level section and each of its groups, unless it is the chapter's own name.
       const heads = c.sections.flatMap(s => [s, ...s.sections ?? []]).filter(s => s.title !== c.title);
-      const missing = heads.filter(s => !contents.includes(`href="${c.id}.html#${HandbookHtml.anchor(s.id)}"`));
+      const missing = heads.filter(s => !contents.includes(`href="${c.id}.html#${s.anchor ?? HandbookHtml.anchor(s.id)}"`));
       expect([c.id, missing.map(s => s.id)]).toEqual([c.id, []]);
     }
   });
@@ -125,7 +125,7 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
     const toc = /<aside class="toc">[^]*?<\/aside>/.exec(page)![0];
     for (const s of Walk.all(lives.sections).filter(x => lives.sections.includes(x)
       || lives.sections.some(t => t.sections?.includes(x)))) {
-      expect([s.id, toc.includes(`href="#${HandbookHtml.anchor(s.id)}"`)]).toEqual([s.id, true]);
+      expect([s.id, toc.includes(`href="#${s.anchor ?? HandbookHtml.anchor(s.id)}"`)]).toEqual([s.id, true]);
     }
   });
   it('signs the front door and each book with the encyclopedia name and the game\'s book glyph', () => {

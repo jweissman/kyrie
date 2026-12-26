@@ -15,7 +15,8 @@ const EncyclopediaReading = {
   read(entry) {
     const layout = document.getElementById('book'), chapter = layout?.querySelector('h1');
     const find = new URLSearchParams(location.search).get('find');
-    const turns = EncyclopediaIndex.turns(entry, find);
+    const turns = EncyclopediaIndex.turns(entry, find), margin = EncyclopediaIndex.margin(entry, find);
+    const comparison = this.compare(entry, find);
     const article = entry.matches('article.entry') ? entry : this.row(entry);
     const title = article && article.querySelector('h3');
     if (!layout || !chapter || !title) { return false; }
@@ -23,6 +24,7 @@ const EncyclopediaReading = {
     const heading = document.createElement('h1');
     heading.append(...(title.querySelector('a.entry-name') || title).childNodes);
     title.replaceWith(heading);
+    this.setType(article, entry.id);
     const back = document.createElement('a'), line = document.createElement('p');
     back.href = find ? '?' + new URLSearchParams({ find }) : location.pathname + '#' + encodeURIComponent(entry.id);
     back.textContent = find ? 'Back to results' : 'Back to ' + chapter.textContent;
@@ -31,9 +33,44 @@ const EncyclopediaReading = {
     if (kind) { heading.after(kind); }
     main.className = 'reading';
     main.append(line, article);
+    if (comparison) { main.append(comparison); }
     if (turns) { main.append(turns); }
-    layout.replaceWith(main);
+    const spread = document.createElement('div');
+    spread.className = 'reading-spread';
+    if (margin) { spread.append(margin); }
+    spread.append(main); layout.replaceWith(spread);
     return true;
+  },
+  setType(article, id) {
+    const plate = article.querySelector(':scope > img.painting'), facts = article.querySelector(':scope > .statblock');
+    if (id.startsWith('tongue-')) { article.classList.add('lexicon'); }
+    if (plate && facts) {
+      const study = document.createElement('div');
+      study.className = 'illustrated-study'; plate.before(study); study.append(plate, facts);
+    } else if (facts && !article.querySelector('.scroll') && article.textContent.length < 1000) {
+      const matter = document.createElement('div'), account = document.createElement('div');
+      matter.className = 'short-account';
+      while (facts.nextElementSibling) { account.append(facts.nextElementSibling); }
+      facts.before(matter); matter.append(facts);
+      if (account.childElementCount) { matter.append(account); }
+    }
+  },
+  compare(row, find) {
+    if (!row.matches('tr.item') || !row.closest('#weapons, #armour')) { return null; }
+    const rows = EncyclopediaIndex.adjacent(row), at = rows.indexOf(row), start = Math.max(0, Math.min(at - 2, rows.length - 5));
+    if (at < 0 || rows.length < 2) { return null; }
+    const wrap = document.createElement('div'), table = document.createElement('table'), body = document.createElement('tbody');
+    const title = table.createCaption(); title.textContent = EncyclopediaIndex.group(row);
+    const head = row.closest('table').tHead.cloneNode(true); table.append(head, body);
+    for (const peer of rows.slice(start, start + 5)) {
+      const copy = peer.cloneNode(true); copy.removeAttribute('id');
+      const label = copy.cells[0].querySelector('a');
+      if (peer === row) { copy.className = 'compared'; label.replaceWith(...label.childNodes); }
+      else { label.href = EncyclopediaIndex.href(peer.id, find); }
+      body.append(copy);
+    }
+    wrap.className = 'scroll comparison'; wrap.tabIndex = 0; wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', title.textContent + ' compared'); wrap.append(table); return wrap;
   },
   row(row) {
     if (!row.matches('tr.item')) { return null; }

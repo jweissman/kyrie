@@ -41,11 +41,34 @@ const EncyclopediaIndex = {
     input.value = initial || ''; show();
     input.addEventListener('input', show);
   },
-  turns(entry, find) {
+  adjacent(entry) {
     const group = entry.closest('tbody, .sec');
-    if (!group) { return null; }
-    const siblings = [...group.querySelectorAll('article.entry[id], tr.item[id]')]
+    if (!group) { return []; }
+    return [...group.querySelectorAll('article.entry[id], tr.item[id]')]
       .filter(el => el.closest('tbody, .sec') === group && this.name(el));
+  },
+  margin(entry, find) {
+    const group = entry.closest('.sec'), siblings = this.adjacent(entry), at = siblings.indexOf(entry);
+    if (!group || siblings.length < 2 || at < 0) { return null; }
+    const margin = document.createElement('aside'), list = document.createElement('ol');
+    const details = document.createElement('details'), summary = document.createElement('summary');
+    const section = this.group(entry), name = document.createElement('span');
+    name.textContent = section; summary.append(name);
+    const nav = document.createElement('nav'); nav.setAttribute('aria-label', section);
+    const start = Math.max(0, Math.min(at - 3, siblings.length - 7));
+    for (const el of siblings.slice(start, start + 7)) {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.textContent = this.name(el); a.href = this.href(el.id, find);
+      if (el === entry) { a.setAttribute('aria-current', 'page'); }
+      li.append(a); list.append(li);
+    }
+    const all = document.createElement('a'); all.href = location.pathname + '#' + encodeURIComponent(group.id);
+    all.textContent = 'All ' + siblings.length + ' entries'; all.className = 'section-link';
+    nav.append(list, all); details.append(summary, nav); details.open = matchMedia('(min-width: 960px)').matches;
+    margin.className = 'reading-margin'; margin.append(details); return margin;
+  },
+  turns(entry, find) {
+    const siblings = this.adjacent(entry);
     const at = siblings.indexOf(entry), nav = document.createElement('nav');
     nav.className = 'page-turns'; nav.setAttribute('aria-label', 'Entries in this section');
     for (const [step, rel, label] of [ [-1, 'prev', 'Previous'], [1, 'next', 'Next'] ]) {

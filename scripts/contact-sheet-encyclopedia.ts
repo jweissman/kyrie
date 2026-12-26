@@ -14,6 +14,7 @@ export class SheetEncyclopedia {
   static readonly apart: [string, string, string][] = [['question', 'index.html', 'The encyclopedia apart: which book'],
     ['handbook', 'players.html', 'The Player\'s Handbook apart: its subjects, then its index'],
     ['handbook-index', 'players.html#contents-head', 'The Player\'s Handbook apart: its index, every part by its emblem'],
+    ['alphabetical', 'players.html#letter-W', 'The alphabetical index of the Player’s Handbook, opened at W'],
     ['bestiary', 'bestiary.html', 'The Bestiary apart: its subjects'],
     ['referee', 'referee.html', 'The Referee\'s Guide apart: its subjects'],
     ['calling', 'callings.html?entry=class-warrior', 'The encyclopedia: a calling\'s page'],
@@ -34,6 +35,18 @@ export class SheetEncyclopedia {
     ['peek', 'peoples.html?entry=ancestry-elf', 'The encyclopedia: a wikilink hovered, its entry\'s head (OR-9990)']];
   // A step whose wikilink is hovered once the page is read, its peek shown under it (OR-9990).
   static readonly hovered: Record<string, string> = { peek: 'a.wikilink[href*="tongue-quenya"]' };
+  // Each of the other article families in the printed books, including the leaves read out of reference tables.
+  static readonly specimens: Record<string, string[]> = {
+    arms: ['item-round-shield', 'recipe-steeped-willow'], conditions: ['condition-acid-burn'],
+    callings: ['trait-abjurer'], perks: ['trait-far-seeing'], creatures: ['ability-breathe-acid', 'trait-air-affinity'],
+    plants: ['plant-actaea'], lives: ['background-kind-wild', 'background-animal-handler', 'skill-mathematics', 'trait-adaptable'],
+    history: ['makers-water', 'tradition-mathematicians', 'successors-warlords'], gods: ['deity-aengus', 'domain-chaos'],
+    tongues: ['tongue-westron'], planes: ['plane-imbar'], lands: ['land-longman'], wonders: ['item-aegis-of-eternity'],
+  };
+  private static articleShots(): [string, string, string][] {
+    return Object.entries(this.specimens).flatMap(([chapter, ids]) => ids.map((id): [string, string, string] =>
+      [id, `${chapter}.html?entry=${id}`, `${EncyclopediaBooks.title(chapter)} · ${id.slice(id.indexOf('-') + 1).replaceAll('-', ' ')}`]));
+  }
   private static chapterShots(): [string, string, string][] {
     return EncyclopediaBooks.books.flatMap(b => b.chapters.filter(id => id !== 'wonders').map((id): [string, string, string] =>
       [`chapter-${id}`, `${id}.html`, `The encyclopedia: ${EncyclopediaBooks.title(id)} opens`]));
@@ -43,7 +56,8 @@ export class SheetEncyclopedia {
     const page = await run.browser.newPage({ viewport: run.size, ...run.reduced ? { reducedMotion: 'reduce' } : {} });
     page.setDefaultTimeout(30000);
     const cam = SheetWalks.camera(run, page, 'encyclopedia');
-    for (const [id, href, said] of [...SheetEncyclopedia.apart, ...SheetEncyclopedia.chapterShots()]) {
+    const leaves = [...this.apart, ...this.chapterShots(), ...this.articleShots()];
+    for (const [id, href, said] of leaves) {
       cam.broken = false;
       await cam.step(id, said, async () => {
         await page.goto(`file://${join(run.site, 'encyclopedia', href)}`);
@@ -57,6 +71,19 @@ export class SheetEncyclopedia {
           await page.getByRole('link', { name: 'Back to results' }).click();
           await page.locator('.searching #chapter-results a').first().waitFor();
           if (await page.locator('#find').inputValue() !== 'battleaxe') { throw new Error('Search lost on return'); }
+        }
+        if (id === 'alphabetical') {
+          await page.locator('.letter-list:not([hidden]) li a').first().click();
+          await page.locator('main article h1').waitFor();
+          await page.goBack(); await page.locator('#letter-W:not([hidden])').waitFor();
+        }
+        if (id === 'weapon') {
+          const table = page.locator('.comparison');
+          await table.locator('.compared').getByText('battleaxe', { exact: true }).waitFor();
+          await table.getByRole('link').first().click();
+          await page.locator('.comparison tr.compared').waitFor();
+          await page.goBack();
+          await page.locator('main article h1').waitFor();
         }
         const hover = SheetEncyclopedia.hovered[id];
         if (hover) { await page.locator(hover).first().hover(); await page.locator('#peek:not([hidden])').waitFor(); }

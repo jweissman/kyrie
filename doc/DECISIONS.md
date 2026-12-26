@@ -2306,6 +2306,7 @@ Source: asks/2026-12-25-books-and-backstage.md. Adds to: DR-221, DR-289, DR-377,
 
 ### DR-432 · Gather the company and rehearse its orders · 2026-12-25 · active
 
+The Imbarion follows the old-school referee’s manual. Each volume has a headword index. Each article keeps its section in reach. Plates face their figures, words and translations stand in pairs, and arms can be compared in the table they came from.
 The party can sit together for a group portrait. Transparent sittings share a ground and other likenesses have their
 own frames. Rehearsal puts copies of the company against a foe they have met or heard about. Their doubles first
 answer a standing glass, and victory there admits them to rehearsal. A first completed rehearsal against each kind

@@ -50,7 +50,7 @@ export class EncyclopediaShelf {
   book(b: Book, contents: string): string {
     const cards = b.chapters.flatMap(id => this.chapters.filter(c => c.id === id)).map(c => this.subjectCard(c));
     return EncyclopediaShelf.imprint(true) + `<header class="volume-title">${EncyclopediaShelf.frontispiece(b)}<div><h1>${EncyclopediaShelf.esc(b.title)}`
-      + `</h1><p class="lede">${EncyclopediaShelf.esc(b.lede)}</p><a class="index-link" href="#contents-head">Index</a></div></header><nav class="four subjects" aria-label="Subjects">${
+      + `</h1><p class="lede">${EncyclopediaShelf.esc(b.lede)}</p><nav class="volume-links" aria-label="Find an entry"><a class="index-link" href="#contents-head">Contents</a><a class="index-link" href="#alphabetical-index">A–Z index</a></nav></div></header><nav class="four subjects" aria-label="Subjects">${
         cards.join('')}</nav>${contents}`;
   }
   private subjectCard(c: Chapter): string {

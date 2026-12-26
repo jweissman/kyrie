@@ -4,14 +4,9 @@ import { CatalogContext } from '../../src/item-catalog';
 import { Handbooks } from '../../src/handbook/handbooks';
 import { HandbookPublisher } from '../../src/handbook/publish';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
-import { EncyclopediaReading } from '../../src/handbook/encyclopedia-reading';
 import { EncyclopediaBooks } from '../../src/handbook/encyclopedia-books';
 
-// The book apart's links all lead somewhere (the owner, 24 December: the encyclopedia's TOC and entry links "seemed
-// broken"): every link of every page names a page there is, and every entry it asks for (?entry=) is an entry's
-// article or a table's row on that page, which the reading view finds before anything else of the same id (the
-// dragons' group and the dragon are both species-dragon: the group, first by the page's order, had been read, and the
-// chapter shown from its head with the dragon nowhere in view).
+// Every printed index and cross-reference leads to one address, including a species named for a different order.
 const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
 const html = new EncyclopediaHtml(book);
 const pages = new Map<string, string>([...book.chapters.map(c => [`${c.id}.html`, html.chapter(c)] as const),
@@ -26,14 +21,25 @@ describe('the book apart\'s links', () => {
       .filter(m => !read.get(m[1] ?? f)?.has(decodeURIComponent(m[2]!))).map(m => `${f} → ${m[1] ?? f}?entry=${m[2]}`));
     expect(lost).toEqual([]);
   });
+  it('indexes every article and table entry in each volume under its own headword', () => {
+    for (const volume of EncyclopediaBooks.books) {
+      const page = pages.get(volume.id + '.html')!, printed = page.slice(page.indexOf('<section class="printed-index"'));
+      const links = new Set([...printed.matchAll(/<li><a href="([^"]+\?entry=[^"]+)"><span>/g)].map(m => m[1]));
+      const wanted = volume.chapters.flatMap(c => [...read.get(c + '.html') ?? []].map(id => c + '.html?entry=' + id));
+      expect(links).toEqual(new Set(wanted));
+    }
+  });
   it('heads every anchor it links to (#) on its page', () => {
     const lost = [...pages].flatMap(([f, p]) => [...p.matchAll(/href="([a-z]*\.html)?#([^"]+)"/g)]
       .filter(m => !any.get(m[1] ?? f)?.has(decodeURIComponent(m[2]!))).map(m => `${f} → ${m[1] ?? f}#${m[2]}`));
     expect(lost).toEqual([]);
   });
-  it('reads the entry before a group of the same id', () => {
-    expect(any.get('creatures.html')!.has('species-dragon')).toBe(true);
-    expect(EncyclopediaReading.script)
-      .toMatch(/all\.find\(el => el\.matches\('article\.entry'\)\) \|\| all\.find\(el => el\.matches\('tr\.item'\)\)/);
+  it('prints each address once per leaf, including the dragons’ order and the dragon’s own entry', () => {
+    for (const page of pages.values()) {
+      const printed = [...page.matchAll(/<[\w-]+\s[^<>]*?\bid="([^"]+)"/g)].map(m => m[1]!);
+      expect(printed.filter((id, i) => printed.indexOf(id) < i)).toEqual([]);
+    }
+    expect(any.get('creatures.html')!.has('order-species-dragon')).toBe(true);
+    expect(read.get('creatures.html')!.has('species-dragon')).toBe(true);
   });
 });

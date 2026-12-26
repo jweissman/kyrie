@@ -19,7 +19,7 @@ export class EncyclopediaContents {
   }
   private walk(chapter: string, sections: Section[]) {
     for (const s of sections) {
-      if (s.category && !this.at.has(s.category)) { this.at.set(s.category, `${chapter}.html#${HandbookHtml.anchor(s.id)}`); }
+      if (s.category && !this.at.has(s.category)) { this.at.set(s.category, `${chapter}.html#${EncyclopediaWords.section(s)}`); }
       this.walk(chapter, s.sections ?? []);
     }
   }
@@ -32,7 +32,7 @@ export class EncyclopediaContents {
   }
   private static esc(s: string): string { return HandbookHtml.esc(s); }
   private static head(c: Chapter, s: Section): string {
-    return `<a href="${c.id}.html#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>`;
+    return `<a href="${c.id}.html#${EncyclopediaWords.section(s)}">${this.mark(s.category)}${this.esc(s.title)}</a>`;
   }
   // A section in the book's index, its groups under it.
   private static headed(c: Chapter, s: Section): string {
@@ -77,7 +77,7 @@ export class EncyclopediaContents {
     const folded = members.length ? `<details${members.length <= 12 ? ' open' : ''}><summary>${members.length} ${
       members.length === 1 ? 'entry' : 'entries'}</summary><ol class="members">${listed}</ol></details>` : '';
     const inner = (s.sections ?? []).map(x => this.li(x)).join('');
-    const head = `<a href="#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>`;
+    const head = `<a href="#${EncyclopediaWords.section(s)}">${this.mark(s.category)}${this.esc(s.title)}</a>`;
     if (members.length && !inner) {
       return `<li><details${members.length <= 12 ? ' open' : ''}><summary>${head}<span class="n">${members.length}</span>`
         + `</summary><ol class="members">${listed}</ol></details></li>`;

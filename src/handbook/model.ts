@@ -54,7 +54,7 @@ export interface Entry {
 export interface Table { head: string[]; rows: string[][]; ids?: string[]; statuses?: Status[];
   categories?: (string | undefined)[]; rowHeaders?: boolean }
 export interface Section {
-  id: string; title: string; intro?: string[]; table?: Table; entries?: Entry[]; sections?: Section[];
+  id: string; title: string; anchor?: string; intro?: string[]; table?: Table; entries?: Entry[]; sections?: Section[];
   // The category its head is marked by (EmblemCategories: the creatures' orders, the wonders' kinds; OR-7171).
   category?: string;
 }

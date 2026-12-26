@@ -16,6 +16,9 @@ export class EncyclopediaKinds {
   static readonly peoples: Readonly<Record<string, string>> = kinds.peoples;
   // Every thing of power in the catalog's wonders file: treasure, unless marked a relic.
   static readonly powers: ReadonlySet<string> = new Set(Object.keys(catalogWonders.items));
+  static shelved(id: string | undefined, equipment: boolean): boolean {
+    return !equipment || !id?.startsWith('item:') || !this.powers.has(id.slice(5));
+  }
   private static readonly titles: Record<WonderKind, [string, string]> = {
     instrument: ['Instruments', 'an instrument'], engine: ['Engines', 'an engine'],
     phenomenon: ['Phenomena', 'a phenomenon'] };

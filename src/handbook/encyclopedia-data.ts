@@ -25,7 +25,7 @@ export class EncyclopediaData {
   }
   private section(s: Section): BookSection {
     const entries = [...(s.entries ?? []).map(e => this.entry(e)), ...s.table ? this.rows(s.table) : []];
-    return { id: HandbookHtml.anchor(s.id), title: s.title, ...s.category ? { category: s.category } : {},
+    return { id: EncyclopediaWords.section(s), title: s.title, ...s.category ? { category: s.category } : {},
       ...s.intro?.length ? { intro: s.intro.map(p => this.plain(p).text) } : {},
       ...entries.length ? { entries } : {},
       ...s.sections?.length ? { sections: s.sections.map(x => this.section(x)) } : {} };
