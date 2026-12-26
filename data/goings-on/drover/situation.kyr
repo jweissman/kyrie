@@ -177,7 +177,7 @@ Module drover "The drover who did not come home" {
   Event son_with_mother near party when travelsWith(son, party) and awake(member_son_person) and told(wife) and at(party, taproom) and at(wife, taproom) and kin(party, son) "{son} sits down by your mother without a word, and she puts a hand on his arm without looking at him. That is all either of them will say about it, tonight.".
   Event son_and_fellow near party when travelsWith(son, party) and awake(member_son_person) and travelsWith(?f, party) and distinct(?f, son) "{son} watches {?f} a while. 'Father would have liked you,' he says. 'He would have said so twice, and then given you the worst ox.'".
   Topic son_after with son travelling "Ask {son} what he will do now" when kin(actor, son) and awake(member_son_person) and knows(actor, found_cart) once {
-    Says "'Take Father's road to market, I suppose,' says {son}, 'if anything comes back of the oxen. Somebody has to.' He looks along the road a while. 'You will go back over the hills.' He does not ask you to stay, which is how you know he wants you to.".
+    Says "'Take Father's road to market, I suppose,' says {son}, 'if anything comes back of the oxen. Somebody has to.' He looks along the road a while. 'You will go back over the hills.'".
   }
   Topic son_after_stranger with son travelling "Ask {son} what he will do now" when not kin(actor, son) and awake(member_son_person) and knows(actor, found_cart) once {
     Says "'See Mother right,' says {son}. 'Then I don't know. Father would have known.' He shoulders the spear. 'Till then I'm with you, if you'll have me.'".

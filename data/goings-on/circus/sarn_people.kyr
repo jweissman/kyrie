@@ -167,7 +167,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Time 0.
     Resolve check(actor, lore, dc_fair).
     On success { Assert epitaphDone(party). Spend preserve_key from actor. }
-    Result "The key goes into the plate like a tongue into a groove. Under the unfinished line the old cut comes up in the bronze, one letter at a time: WERE ASKED. That is all. That is the whole of the sentence, and it is the same sentence.".
+    Result "The key goes into the plate like a tongue into a groove. Under the unfinished line the old cut comes up in the bronze, one letter at a time: WERE ASKED. That is all.".
     Otherwise "The key sticks. The script on the plate is older than you can read, and you cannot tell if the last word is a name or an order.".
   }
   Observe crewe_grave near crewe when epitaphDone(party) and at(party, cage_row) "Crewe has taken off his hat and not put it on. He is standing at the foot of the seventh grave reading a line that is not for him.".

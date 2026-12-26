@@ -188,7 +188,7 @@ Module bound_howe "The Bound Howe" {
   Initially Assert serves(sentry, foreman).
   Person warden "Someone" at hearth {
     Role "the warden of the ridge". Peaceable. Pronouns she.
-    Greets "The old woman on the stone seat does not rise. 'I know why you have come,' she says. 'Everyone comes for the same reason, and goes away with a different one. Sit by the fire. The fire is the only thing on this ridge that has never lied.'".
+    Greets "The old woman on the stone seat does not rise. 'I know why you have come,' she says. 'Everyone comes for the same reason, and goes away with a different one. Sit by the fire.'".
   }
   Person clerk "Someone" at green {
     Role "the shire-reeve's clerk". Peaceable. Pronouns he.
@@ -293,7 +293,7 @@ Module bound_howe "The Bound Howe" {
     Says "'The Spade-Company,' says {warden}, as another woman might say a plague of wasps. 'They hold the shire-reeve's licence and a bad conscience. They dug a trench into the king's flank for his gold and broke through into something under the howe that was not the king's at all, and eight of them went down after the gold and none came up. They have not been under since. They are afraid, and I do not blame them. But they are going to take the torc, and I do blame them for that.'".
   }
   Topic warden_torc with warden "Ask {warden} about the torc" when knows(actor, warden_lore) once {
-    Says "'It is cut,' says {warden}. 'Read it, if you can read. While this is worn the bound is kept. It is the same word as the one on the stone behind the seat. The Kin were not fools, child. They knew the dead walk when the bound breaks. They put the torc on the king so there should be one thing in the howe worth stealing, and it should be the one thing that cannot be stolen without telling everyone for a hundred miles why they should have left it.'".
+    Says "'There are words cut in it,' says {warden}: 'While this is worn the bound is kept. The Kin were not fools, child. They knew the dead walk when the bound breaks. They put the torc on the king so there should be one thing in the howe worth stealing, and it should be the one thing that cannot be stolen without telling everyone for a hundred miles why they should have left it.'".
     On discuss { Assert knows(actor, torc_price). }
   }
   Discovery torc_price "While the king's torc is worn, the bound is kept. Taken, the dead walk.".
@@ -317,7 +317,7 @@ Module bound_howe "The Bound Howe" {
     Says "{warden} runs a thumbnail down the notches. 'It is the way down to the flutes, and what is in them. Three signs, and the one that is ringed. That is the flute the king played: the others are for the household and the horses, and if you play them the howe will answer you in the wrong voice. I cannot say which sign is the low and which the high. I never went in. But one of the three flutes is worn smooth by hands, and a hand knows.'".
   }
   Topic warden_mind with warden "Ask {warden} what she would have you do" when knows(actor, warden_lore) once {
-    Says "'Nothing,' she says. 'I would have you leave it, and be thanked by nobody. But you are not going to, because someone has told you there is gold. So: take salt; take barley, for the horses are the first thing the Kin fed and the last thing they forgot; take rope, and a pole, and more light than you think. And when you come out, close the door behind you. A door left open is the most dangerous thing in the world.'".
+    Says "'Nothing,' she says. 'I would have you leave it, and be thanked by nobody. But you are not going to, because someone has told you there is gold. So: take salt; take barley, for the horses are the first thing the Kin fed and the last thing they forgot; take rope, and a pole, and more light than you think. And when you come out, close the door behind you.'".
   }
 
   // ---- The camp in the lee, the foreman, and the trench.
@@ -356,7 +356,7 @@ Module bound_howe "The Bound Howe" {
     Change brace "Brace the leaning props with a pole and wedge them hard" from loose to shored needing pole.
     Tries pushing.
   }
-  Observe props_sign at trench as sign when state(props, loose) "A fresh tongue of spoil lies at the foot of the trench wall, and the timber above it has been slewed sideways. A spade stands upright in it, as if it were put there as a marker.".
+  Observe props_sign at trench as sign when state(props, loose) "A fresh tongue of spoil lies at the foot of the trench wall, and the timber above it has been slewed sideways. A spade stands upright in it.".
   Observe shaft_scene at shaft_head when true "The shaft is a round hole as wide as a cart, timbered at the lip and fitted with a winch and a boom. The winch drum is wound with a hundred feet of rope. A bell hangs on a cord from the boom to the camp.".
   Observe shaft_voices at shaft_head as sound when true "From the shaft, very faint, a voice calls up out of the dark: 'Rope! Drop the rope! Hob, are you there?' It calls again, always the same, and always a little higher in the throat.".
   Topic sentry_down with sentry "Ask {sentry} to let the company down the shaft" when tolerates(foreman, actor) once {
@@ -365,14 +365,14 @@ Module bound_howe "The Bound Howe" {
   }
 
   // ---- The ring, the grey grass, the survey cairn.
-  Observe ring_scene at ring when true "The ring stands on the shoulder of the ridge, fourteen stones taller than a man on a horse, grey and lichened and set in a circle that has not given a hand's breadth in all the years since. Inside it the grass is long and pale, and does not move in the wind.".
+  Observe ring_scene at ring when true "The ring stands on the shoulder of the ridge, fourteen stones taller than a man on a horse, grey and lichened, set in a circle. Inside it the grass is long and pale, and does not move in the wind.".
   Observe ring_bones at ring as sign when true "In the grey grass a few paces in, the bones of a mule lie in harness, its pack-saddle slumped beside it. The deer-track, trodden hard into the heather, goes the long way round the outside of the stones.".
   Thing grass "the grey grass inside the stones" on across {
     State quiet dangerous "The grass here is the grey of ashes, and the cold comes up out of it like a breath from a cellar. Nothing grazes on it. Your feet will leave marks that do not spring back.".
     Hurts with grey_chill when quiet then quiet.
     Tries looking, pushing.
   }
-  Observe ring_caps at ring as sign when not dead(iron_caps) and not iron_caps_risen() "Beyond the stones, on the paving of the forecourt, two shapes in iron caps lie face down in the pale grass, as men lie who have been there a long time and meant to go on lying.".
+  Observe ring_caps at ring as sign when not dead(iron_caps) and not iron_caps_risen() "Beyond the stones, on the paving of the forecourt, two shapes in iron caps lie face down in the pale grass.".
   Observe grass_tried at ring as sign when tried(grass, looking) "Looking closely, you see that nothing lives in the grass: no beetle, no spider, no seed. The deer have kept the whole circuit of the stones trodden to dust, and not once put a hoof inside.".
   Observe survey_scene at survey when true "A squared block of dressed stone stands in the howe's flank where the turf has slumped away from it, set deep and level as no shepherd's cairn is. A groove has been chiselled into its top, and a ladder of fine lines runs down one face.".
   Thing cairn "the survey cairn" at survey {
@@ -381,7 +381,7 @@ Module bound_howe "The Bound Howe" {
     Change prise "Prise the bronze plate out of the cairn" from sealed to plateless needing brawn or crowbar.
     Tries looking.
   }
-  Observe cairn_wheel at survey as sign noticed by lore when state(cairn, sealed) "The wheel on the plate has a wing cut into its rim, and the ladder beside it measures something in units that are not yours. Whoever set it here set it before the Kin raised the howe over the place, or after: the howe's flank has slumped around it, and either could be so." teaches survey_known.
+  Observe cairn_wheel at survey as sign noticed by lore when state(cairn, sealed) "The wheel on the plate has a wing cut into its rim, and the ladder beside it is a measure, in units that are not yours." teaches survey_known.
   Discovery survey_known "A stone of dressed work stands in the howe's flank, cut with a wheel and a wing and a ladder of lines. It is either far older than the Kin or far newer, and no one living can say which.".
   Rule plate_given when state(cairn, plateless) and not holding(party, plate_kind) and not plate_taken() { Give plate to party. Assert plate_taken(). }
   Relation plate_taken().
@@ -441,7 +441,7 @@ Module bound_howe "The Bound Howe" {
   Action take_barley(actor: group, site: place) "Shoulder the old sacks of barley" {
     Requires able(actor) and at(actor, site) and at(actor, harness) and not sacks_taken().
     On success { Increase quantity(actor, barley) by 2. Assert sacks_taken(). }
-    Result "You lift two of the sacks. They are heavy, and sound, and smell of nothing: the barley has been kept dry for a century in a place where nothing grows. Somebody fed these horses, once, every day, and the last sacks were left against need.".
+    Result "You lift two of the sacks. They are heavy, and sound, and smell of nothing: the barley has been kept dry for a century in a place where nothing grows.".
   }
   Observe store_robbed at harness when true "In the floor, under the sacks, a hole has been broken through the flagstones from below, with a crowbar. The edges are fresh.".
   Observe bench_scene at bench when true "A recess off the horse-hall, half the width of the hall, with a long bench of stone along its back wall. On the bench two men lie with their spears across their chests, in the leather of the king's riders.".
@@ -594,7 +594,7 @@ Module bound_howe "The Bound Howe" {
     On discuss { Assert knows(actor, levy_told). }
   }
   Topic clerk_howe with clerk "Ask {clerk} what he knows of the howe" when knows(actor, levy_told) once {
-    Says "'Less than I'd like,' says {clerk}. 'The Spade-Company holds a licence signed in my office. I did not read the small print. The howe is older than the county. There is a stone in its flank, on the south side, squared like a mason's work, with the shire-reeve's own predecessor's mark on it, and some other mark beneath that I cannot read. I am told it is a shepherd's cairn. It is not a shepherd's cairn.' He writes as he talks, and gives you the paper: three days' leave to walk the camp. 'She will not like it. She will keep to it.'".
+    Says "'Less than I'd like,' says {clerk}. 'The Spade-Company holds a licence signed in my office. I did not read the small print. The howe is older than the county. There is a stone in its flank, on the south side, squared like a mason's work, with the shire-reeve's own predecessor's mark on it, and some other mark beneath that I cannot read. I am told it is a shepherd's cairn. It is not.' He writes as he talks, and gives you the paper: three days' leave to walk the camp. 'She will not like it. She will keep to it.'".
     // Whose licence it is says who walks there: his word binds the foreman, and hers her company.
     On discuss { Assert admits(clerk, actor). Set admittedUntil(clerk, actor) to watch(clock) + 432. }
   }

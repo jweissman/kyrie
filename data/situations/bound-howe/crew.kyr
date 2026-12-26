@@ -7,10 +7,10 @@ Module bound_howe "The Bound Howe" {
 
   // ---- The foreman: tired, funny, in debt. She counts everything, because it is the only thing in the camp that stays the same.
   Topic foreman_face with foreman "Ask {foreman} how long the face has to go" when crew_digging() and not state(face_wall, broken) once {
-    Says "'Two days, three,' says {foreman}. 'Depends on the rock. It has been hollow since Monday. I know what that is. It is a treasury with a door in it, and when I have the door I shall have the money, and the licence, and the reeve will have what he needs, and somebody else can stand in the draught and be afraid.' She looks at you for an honest moment. 'The lad says it rings. It rings. A rock rings. That is all that has ever been said about rocks.'".
+    Says "'Two days, three,' says {foreman}. 'Depends on the rock. It has been hollow since Monday. I know what that is. It is a treasury with a door in it, and when I have the door I shall have the money, and the licence, and the reeve will have what he needs, and somebody else can stand in the draught and be afraid. The lad says it rings. It rings. A rock rings.'".
   }
   Topic foreman_rival with foreman "Ask {foreman} about the company on the high ground" when rival_step(rcaptain) >= 1 and rival_step(rcaptain) < 7 and able(foreman) once {
-    Says "'{rcaptain},' says {foreman}, as if it had a taste. 'Lanterns. They hang lanterns on poles so that people will see them coming and say how well-organised. She and I kept a company eleven years. We split it. There was a chest.' The ledger comes down on the table. 'It was a perfectly ordinary chest. I kept the key. She says it was hers. It was half of mine. Now she has a letter, and I have a licence, and between us we have a hill.' She takes a breath. 'She will go in by the door. I know her. She likes a door. She will make a speech first.'".
+    Says "'{rcaptain},' says {foreman}, as if it had a taste. 'Lanterns. They hang lanterns on poles so that people will see them coming and say how well-organised. She and I kept a company eleven years. We split it. There was a chest.' The ledger comes down on the table. 'It was a perfectly ordinary chest. I kept the key. She says it was hers. It was half of mine. Now she has a letter, and I have a licence, and between us we have a hill. She will go in by the door. I know her. She likes a door. She will make a speech first.'".
     On discuss { Assert knows(actor, chest_quarrel). }
   }
   Topic foreman_job with foreman "Offer to keep the Lantern Company off the licence" when knows(actor, rival_aim) and able(foreman) and not foreman_hired(actor) and not turned(foreman) once {
@@ -55,12 +55,12 @@ Module bound_howe "The Bound Howe" {
 
   // ---- What the camp shows of the week.
   Observe lee_dig at lee as sound when crew_digging() and not state(face_wall, broken) "From the trench, the ring of picks, in time. It stops when the foreman looks at it, and goes on when she looks away.".
-  Observe lee_warrior at lee as sign noticed by intimidation when crew_digging() "The hands stand at the camp's edges, not its middle, and every face is turned to the hill or the high ground. Nobody is watching the road you came by. They are a crew that has been afraid for so long it has forgotten to be careful of anything else. Only the foreman sleeps in her boots.".
+  Observe lee_warrior at lee as sign noticed by intimidation when crew_digging() "The hands stand at the camp's edges, not its middle, and every face is turned to the hill or the high ground. Nobody is watching the road you came by. Only the foreman sleeps in her boots.".
   Observe lee_ranger at rise as sign noticed by woodcraft when true "Twelve pairs of hobnails go down to the trench every morning and come back by dusk. Two lighter pairs go north to the hearth and stop at the salt. A third kind, newer and better-shod, goes along the ring and does not come near the camp at all.".
-  Observe lee_lore at trench as reading noticed by lore when true "The timber of the trench has been marked with the foreman's tally; under the plank of the cutting-path, cut by someone long before the licence, is a single Kin-mark half-erased by spades. The mark is a ring, and the licence-men have been walking on it for a month.".
+  Observe lee_lore at trench as reading noticed by lore when true "Under the plank of the cutting-path is a mark of the Kin's, a ring, half-erased by spades. The licence-men have been walking on it for a month.".
 
   // ---- The scholar: what the lintel says. The cleric: what the dead are owed. The thief: what the step is hung on.
-  Observe lintel_rite at forecourt as feature noticed by lore when true "Under the line that names the king, in a smaller and later hand, the lintel gives a form of words, and the mason has cut over it, in the Kin's own plain marks: SAY THIS AT THE STONE. FOR THE BOUND AND NOT THE GOLD. LET IT BE." teaches kin_greeting.
+  Observe lintel_rite at forecourt as feature noticed by lore when true "Under the line that names the king, in a smaller and later hand, the lintel gives a form of words: SAY THIS AT THE STONE. FOR THE BOUND AND NOT THE GOLD. LET IT BE." teaches kin_greeting.
   Observe gallery_rites at gallery as sign noticed by rites when able(household) and not household_laid() "The niches are laid out for the dead's rites, and the rites were never finished. The third rite, the closing, was meant for the king's last household when the king was laid, and no one was left alive to say it. They have been waiting to be told that it is done." teaches closing_known.
   Discovery closing_known "The king's household was never given the closing rite; it can be given still.".
   Action close_rites(actor: group, site: place) "Say the closing rite over the king's household" {
@@ -68,7 +68,7 @@ Module bound_howe "The Bound Howe" {
     Resolve check(actor, rites, dc_hard).
     On success { Slay household. Assert household_laid(). }
     On failure { Assert assails(household, actor). }
-    Result "You say it as it is said, once through, and then again, slower. Along the gallery the seated dead lift their faces, and, one after another, let them fall. There is no sound. It is the sound of a household being told it may stop.".
+    Result "You say it as it is said, once through, and then again, slower. Along the gallery the seated dead lift their faces, and, one after another, let them fall.".
     Otherwise "The rite catches in your mouth like a stone, and down the gallery heads begin to turn.".
   }
   Action lay_iron_caps(actor: group, site: place) "Say the committal over the robbers on the grass" {
@@ -80,7 +80,7 @@ Module bound_howe "The Bound Howe" {
     Otherwise "The words go wrong. Two shapes in iron caps lift their faces off the grass.".
   }
   Observe tread_thief at flutes as sign noticed by trapwork when state(tread, armed) "The bright edge is a lie told by one pin. Press the third stair and the middle one goes. The pin is iron, and the Kin's, and it can be wedged from below.".
-  Observe flutes_ranger at flutes as sign noticed by woodcraft when true "Under the dust of the floor, one track runs to each of the three large flutes and back. It is the same boots every time, small and flat, and it ends at one of them. The man who wore those boots knew which.".
+  Observe flutes_ranger at flutes as sign noticed by woodcraft when true "Under the dust of the floor, one track runs to each of the three large flutes and back. It is the same boots every time, small and flat, and it ends at one of them.".
   Observe forecourt_ranger at forecourt as sign noticed by woodcraft when state(seal, set) "The grass in the forecourt has been mown by feet, and dew-wet on the long way round the stones. Nobody has crossed the pavement to the stone for a hundred years. The grey grass behind you is crossed by two dozen tracks, all going the long way.".
 
   // ---- The seal as the rival and the crew meet it.
