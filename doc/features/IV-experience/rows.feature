@@ -1679,3 +1679,14 @@ Feature: Rows, lenses and the frame
     How: the look lens grown ("things here"; RailMarks, LensSubjects), and no second lens beside it; a feature of the
       land stands on it only where the engine has something to do with it, so that no row opens on nothing (DR-008)
     When: M22-gamma, Game
+
+  @OR-11667 @P2 @requirement
+  Scenario: A row's why gives the reason that made its mark, in both clients
+    Wanted: A row is chosen by its identity, the reason that put its mark there is read, and "why" answers with that
+      reason: for a gold row, for one in danger, and for one with no mark, which says that nothing marks it. The client
+      says only which row is chosen | a review the owner passed on, 25 December
+      (asks/2026-12-25-twenty-problems.md; DR-433, 2)
+    How: one spec over the engine's pages and both clients' keys, on a page holding all three
+    Status: open (25 Dec): the painted client's key is mended for gold and red (test/small/press-twice); the contract
+      across both is not written
+    When: M22-beta, Game

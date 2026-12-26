@@ -905,3 +905,15 @@ Feature: Testing instruments
       on, 25 December (asks/2026-12-25-haystack-98.md; DR-421)
     Status: open (25 Dec)
     When: M22-beta, Instruments
+
+  @OR-11668 @P2 @requirement
+  Scenario: Every offer sampled is taken, each on a copy of the same moment
+    Wanted: Two clients may draw the same act that does nothing. Each row a sampled page offers is taken on a copy of
+      the company's own state, and what comes of it is held to the row: whom it names, what it costs, what it changes,
+      and the receipt; one that asks first, or is broken off, comes to the step it promised | a review the owner passed on, 25 December
+      (asks/2026-12-25-twenty-problems.md; DR-433, 6)
+    How: scripts/offer-parity.ts, which compares the clients' offers, given the taking; OR-8843, OR-11053, OR-6195 and
+      OR-8173 its first cases. What the observer of every press finds again and again (scripts/watched.ts) is made a
+      small fixture here. Never in a run that is timed
+    Status: open (25 Dec)
+    When: M22-beta, Instruments

@@ -2318,6 +2318,21 @@ The lead's order, which can be taken back: the lens and the attention first, for
 
 Source: asks/2026-12-25-things-lens-and-meditation.md. Adds to: DR-006, DR-008, DR-045, DR-267. Capability: IV-experience/rows.feature, I-play/looking.feature, I-play/spellcasting.feature, I-play/scene-acts.feature. Rows: OR-11635 to OR-11639, OR-1209, OR-2158, OR-8632.
 
+### DR-433 · A thing's meaning is kept from the act to the page: twenty problems, and the order they are taken in · 2026-12-25 · held
+
+"The critical path has moved from repairing individual actions to preserving their meaning all the way through play." A review the owner passed on for the register. Fifteen of its problems had rows; the other five are filed with this.
+
+- **First, what a player can catch us in.** The ration's reason and the "why" key are mended and land with the next batches; then the walk that holds one undertaking to its own end (OR-11282, OR-11283) and what it finds (OR-11106, OR-11548, OR-11549); then another blind run on the page as deployed.
+- **What became of a thing is one reading** (OR-11666), and never guessed from a count that fell. **"Why" gives the reason that made the mark** (OR-11667), in both clients. **An offer is proved by being taken** (OR-11668), and not by two clients drawing it alike.
+- **Guidance has one owner** (OR-8751), a case at a time, each case with a life it helps.
+- **In the language, who answers comes before what it is for:** a name changes nothing (OR-11559, OR-11332), then the same person through both facts (OR-11550), then guard and end apart (OR-11551), and named changes last (OR-11271). The proof is a timed favour written in Tethys with no native line (OR-11669).
+- **In performance, matched measurement on landed main first** (OR-7850), on a quiet machine; then whichever of the views (OR-8587), the country written twice (OR-11296) or the tally rules (OR-11180) costs most. The toll (OR-11295) and the join of two spaces (OR-11006) are proofs of being right, and are taken whatever the clock says.
+- **In the game, one thing seen, earned and used over two outings** (OR-11670).
+
+The lead's order, which can be taken back: trust and the measurement before the 30th, with the first two of the language's steps if a builder is free; named changes, the join and OR-11670 with gamma. Trade-off: the second outing is the likeliest reason to go on playing, and it waits, because three readers in a row have still to get through the first hour (OR-9867).
+
+Source: asks/2026-12-25-twenty-problems.md. Adds to: DR-006, DR-008, DR-016, DR-286, DR-427, DR-428, DR-429. Capability: IV-experience/narration.feature, IV-experience/rows.feature, VI-platform/testing.feature, V-language/other-genres.feature, II-world/expedition-economy.feature. Rows: OR-11666 to OR-11670, OR-11282, OR-11283, OR-11106, OR-11559, OR-11332, OR-11550, OR-11551, OR-11271, OR-7850, OR-8587, OR-11296, OR-11180, OR-11295, OR-11006, OR-8751, OR-9867.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

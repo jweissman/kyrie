@@ -963,3 +963,14 @@ Feature: Narration
     Status: open (25 Dec): the line is in the event (voiced sky.clear.sign.2) and in no telling
     How: the act's own voiced line counted with its result, before a feature of the place newly seen
     When: M22-beta, Game
+
+  @OR-11666 @P2 @requirement
+  Scenario: What became of a thing the company no longer has is one reading, and its telling never guesses
+    Wanted: A ration eaten, one given and one thrown to the dogs take the same one from the pack, and each is told as
+      what it was: the act or its consequence gives the reason, and the count gives only the number. The same reading
+      serves coin spent, lost or taken, and a thing dropped, handed over or put away | a review the owner passed on, 25 December
+      (asks/2026-12-25-twenty-problems.md; DR-433, 1)
+    How: the operation typed on the consequence (src/record/act-consequence.ts), where today the teller reads a fall in
+      the count beside the act's kind; the spec runs the acts from one same state and holds the words and what is left
+    Status: open (25 Dec): the ration given or thrown is mended (OR-11661); the reading is not yet one
+    When: M22-beta, Game

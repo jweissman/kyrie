@@ -62,3 +62,15 @@ Feature: A world of ships, engines, instruments and crews without Westernesse's 
       deepworks | the owner, 15 December (asks/2026-12-15-tethys-paintings-readiness.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, World
+
+  @OR-11669 @P2 @requirement
+  Scenario: A timed favour written in Tethys, and what it cost to write
+    Wanted: A favour asked aboard, of someone other than the one who asks, that may be refused, runs out, and is
+      remembered after; played through by the walk that holds one undertaking (OR-11282). Kept beside it: native files
+      touched, Kyr and scene forms used, the time from edit to proof, and each place its author had to read the engine
+      | a review the owner passed on, 25 December
+      (asks/2026-12-25-twenty-problems.md; DR-433, 12)
+    How: written with no native line, and each one found necessary named as a candidate for the language; its measure is
+      OR-9280's, against the herb-dealer's fifteen lines, four minutes, no native file and four points of friction
+    Status: open (25 Dec)
+    When: M22-beta, World

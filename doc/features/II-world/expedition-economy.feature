@@ -283,3 +283,14 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       serves, and what is bought does not | the loops builder, 28 December, from OR-11050's reading
     Status: open (28 Dec)
     When: M22-beta, World
+
+  @OR-11670 @P2 @requirement
+  Scenario: One thing seen, earned over two outings and used on the next
+    Wanted: The company sees a thing worth having before it can pay for it, knows what it is short of, comes home the
+      second time able to buy it, and on the outing after does with it what it could not do before; and again as
+      another calling, with another thing | a review the owner passed on, 25 December
+      (asks/2026-12-25-twenty-problems.md; DR-433, 19)
+    How: one led life on the installed world, held by its receipts: the thing seen, the price, the purse at each
+      homecoming (scripts/quantity/earnings.ts), the buying, and the act the thing made possible
+    Status: open (25 Dec): of a hundred lives, 69 can buy a new ware at their second homecoming, where 75 is asked
+    When: M22-gamma, World
