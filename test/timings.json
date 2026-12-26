@@ -1994,6 +1994,7 @@
     "test/small/query-proposals.test.ts": 585,
     "test/small/question-asked-at-a-press.test.ts": 1241,
     "test/small/question-title.test.ts": 867,
+    "test/small/quick-match.test.ts": 700,
     "test/small/quiet-torch.test.ts": 1765,
     "test/small/quiet-wait.test.ts": 1519,
     "test/small/rail-marks.test.ts": 734,
