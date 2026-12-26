@@ -1,6 +1,7 @@
 import type { Battle } from '../battle';
 import { Content } from '../content';
 import type { Command, CompanyOrder } from '../model';
+import { DreamBook } from './dream-book';
 import { CombatModel } from './combat-model';
 import { CombatTelling } from './combat-telling';
 import { RehearsalRows, type RehearsalView } from '../presentation/rehearsal-view';
@@ -11,7 +12,15 @@ export class CompanyRehearsal {
   private revision = 0;
   private lines: string[] = [];
   constructor(private readonly battle: Battle, private readonly rights: Set<string>, private order: CompanyOrder,
-    readonly bout: number) {}
+    private readonly opening: { bout: number; foe: { id: string; name: string }; rank: number }) {}
+  get bout() { return this.opening.bout; }
+  finish(learn: (id: string, battle: Battle) => boolean) {
+    return !!this.battle.view.outcome && !this.withdrew && learn(this.opening.foe.id, this.battle);
+  }
+  get withdrew(): boolean {
+    const end = this.battle.record.findLast(e => e.type === 'end');
+    return end?.type === 'end' && end.outcome === 'escaped' && end.fled?.team !== 'goblins';
+  }
   close() { this.battle.close(); }
   private choices() {
     return this.rights.has(this.battle.acting) && this.battle.playerControls(this.battle.acting)
@@ -19,7 +28,7 @@ export class CompanyRehearsal {
   }
   private rows() {
     const r = RehearsalRows, b = this.battle;
-    if (b.view.outcome) { return r.orders(true); }
+    if (b.view.outcome) { return [r.row('again', 'Try this opponent again'), r.row('memories', 'Choose another opponent')]; }
     if (this.mode === 'orders') { return [...r.orders(), r.row('pause', 'Keep this order')]; }
     if (this.mode === 'direct') {
       const all = this.choices(), names = new Map(b.view.combatants.map(f => [f.id, f.name]));
@@ -56,9 +65,11 @@ export class CompanyRehearsal {
       return { id: f.id, name: f.name, ours: f.team === 'fighters', hp: f.hp, maxHp: f.maxHp,
         points: meter?.points ?? 0, role: meter?.role ?? '' };
     });
-    const outcome = b.outcome === 'fighters' ? 'The company won.' : b.outcome === 'goblins' ? 'The doubles won.'
+    const outcome = b.outcome === 'fighters' ? 'The company won.' : b.outcome === 'goblins' ? this.opening.foe.name + ' won.'
       : b.outcome ? 'The bout ended.' : undefined;
-    return { bout: this.bout, revision: this.revision, title: 'Company rehearsal', order: this.order,
+    const foresight = DreamBook.foresight(b, this.opening.rank);
+    return { kind: 'bout', opponent: this.opening.foe.name, bout: this.bout, revision: this.revision, title: this.opening.foe.name,
+      ...foresight ? { foresight } : {}, order: this.order,
       tick: clock.tick, full: clock.full, actor: b.actor, fighters, lines: this.lines.slice(), rows,
       running: !outcome && this.mode === 'playing', ...outcome ? { outcome, costs: CombatModel.cost(this.battle.record, b) } : {},
       ...this.mode === 'direct' ? { list: rows.length - 1 } : {} };

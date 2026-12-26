@@ -1,11 +1,14 @@
 import type { ActionIdentity, Change, Entity, EventLine } from 'kyr-lang';
 import type { Creature } from '../creature';
-import type { CombatEvent } from '../model';
+import type { CombatEvent, RememberedFighter } from '../model';
 import type { ActConsequence } from './act-consequence';
 
 // The record of a command, as it is kept and as everyone after it reads it: an entry of the campaign's history, and
 // what it is made of. The campaign writes it and the player tells it; it knows neither.
 export interface CampaignEvent {
+  // Opponents met in person, as they stood when the fight began.
+  foeGroup?: string;
+  foes?: RememberedFighter[];
   resolution?: CommandResolution;
   action: string; elapsed: number; changes: string[];
   // What came into the world by it, by its installation (OR-10483): who and what each holds is the module's to say.

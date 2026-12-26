@@ -1,5 +1,6 @@
 import type { ArenaAbility } from 'kyr-lang';
 import type { BattleAbilities } from './battle-abilities';
+import { ReadyClock } from './ready-clock';
 import { HeavyBlow } from './heavy-blow';
 import type { BattleState, CombatRole, Command, CompanyOrder, Fighter } from './model';
 import { Tactics } from './tactics';
@@ -7,6 +8,10 @@ import { Tactics } from './tactics';
 // The role is read from the equipped fighter's own options, so changing an arm or learning a spell can change it.
 export class CompanyTactics {
   constructor(private readonly kit: BattleAbilities) {}
+  static timed(kit: BattleAbilities) {
+    const tactics = new CompanyTactics(kit);
+    return { tactics, clock: new ReadyClock(f => tactics.role(f)) };
+  }
   private static mends(a: ArenaAbility): boolean {
     return a.effects.some(e => e.kind === 'heal' && (e.target === 'ally' || e.target === 'allies'));
   }

@@ -1,6 +1,3 @@
-import { SpellTurning } from '../spell-wards';
-import { Metamagic } from '../rules/metamagic';
-import { SpellTargets } from '../rules/spell-targets';
 import { RuleConstants } from '../ports/rule-constants';
 import { Spellcasting } from '../rules/spellcasting';
 import { MechanicsText } from '../presentation/mechanics-text'; import { ConditionMarks } from '../presentation/condition-marks';
@@ -16,7 +13,6 @@ import { HarmAhead } from '../harm-ahead';
 import { Reckoned } from '../reckoned'; import { Summoning } from '../summoning';
 import { HitDicePool } from '../rules/hit-dice-pool';
 import { Touch } from '../rules/touch';
-import { Targeting } from '../rules/targeting';
 import { Images } from '../rules/images';
 import { Pools, type Stands } from '../rules/pools';
 import type { BattleState, CombatEvent, Fighter } from '../model';
@@ -45,15 +41,17 @@ import { FightThreshold } from '../presentation/fight-threshold'; import { Fight
 // never in the telling. The company's own are shown by their portraits, and a foe who is someone by
 // their own likeness (faces, by id: CompanyPortraits, Portraits.foes), where they have one; a creature by its kind's
 // painting.
+interface FightViewOptions { said?: ReadonlyMap<string, string>; quick?: boolean; moving?: boolean }
 export class CombatModel {
   // said: the words each of the company is spoken of in (he, she, they), where the world says them (see Barks).
   // quick: the standing as it is known now (DangerSense.known), never played out here; the host's, which reckons it
   // after the frame has gone (OR-1351).
   static build(battle: Battle, called?: ReadonlyMap<string, string>, faces?: ReadonlyMap<string, Face>,
-    { said, quick = false }: { said?: ReadonlyMap<string, string>; quick?: boolean } = {}): CombatScreen {
+    { said, quick = false, moving = false }: FightViewOptions = {}): CombatScreen {
     const standing = battle.opening || battle.state.outcome ? undefined
       : quick ? DangerSense.known(battle).reckoning : DangerSense.of(battle);
-    const moment = battle.opening && !battle.state.outcome ? DangerSense.of(battle) : undefined;
+    const moment = battle.opening && !battle.state.outcome
+      ? quick && battle.activeTime ? DangerSense.known(battle).reckoning : DangerSense.of(battle) : undefined;
     const state = this.called(battle.state, called), actor = state.combatants.find(f => f.id === state.actor);
     const ours = !!actor && battle.playerControls(actor.id), portraits = PresentationResources.creaturePortraits();
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
@@ -72,12 +70,13 @@ export class CombatModel {
       ...foes.length && foes.every(f => f.face) ? { stage: 'portraits' as const } : {}, layout: 'field' as const,
       foes, allies: (side.get(true) ?? []).map(([, row]) => row),
       abilities: choices.map(c => ({ id: c.ability.id, name: this.named(c.ability, actor),
-        ...this.words(c.ability, actor), cost: c.ability.cost ?? 0,
+        text: MechanicsText.full(c.ability, actor && Effects.context(actor)),
+        cost: c.ability.cost ?? 0, price: MechanicsText.price(c.ability),
         cooldown: c.ability.cooldown ?? 0, scope: c.scope,
         ...this.gist(c.ability, actor),
         ...FightAnswers.said(answers.get(c.ability.id)!),
         rank: Math.max(...c.commands.map(command => Tactics.score(state, command))),
-        ...(c.ability.spell ? { spell: { level: Metamagic.slot(c.ability),
+        ...(c.ability.spell ? { spell: { level: c.ability.spell.level,
           ready: actor ? Spellcasting.casts(actor, c.ability) : 0 } } : {}),
         targets: c.requiresTarget ? c.commands.map(cmd => ({
           ...this.target(c.ability, known!, cmd.target!, { state, told }),
@@ -96,32 +95,31 @@ export class CombatModel {
       order: (state.order ?? []).filter((id, i) => !i || state.combatants.some(f => f.id === id && f.hp > 0))
         .map(id => id === state.you ? 'You' : told.get(id) ?? id),
       laws: [...new Set(state.combatants.flatMap(f => f.statuses.map(s => s.id)).filter(id => ConditionSense.law(id)))]
-        .map(id => ({ name: ConditionSense.name(id), text: ConditionSense.exact(id)!.description }))
-        .concat(this.areas(state)),
+        .map(id => ({ name: ConditionSense.name(id), text: ConditionSense.exact(id)!.description })),
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),
       round: RoundsTold.reached(battle), head: RoundsTold.head(RoundsTold.reached(battle)),
       exchanges: this.exchanged(battle, called, said),
       ...state.outcome ? { cost: this.cost(battle.events, state) } : {},
     };
+    return this.engaged(battle, state, screen, { moving, told });
+  }
+  private static engaged(battle: Battle, state: BattleState, screen: CombatScreen,
+    { moving, told }: { moving: boolean; told: ReadonlyMap<string, string> }): CombatScreen {
+    if (state.clock && !state.outcome) {
+      screen.time = { ...this.tempo(battle, state, screen, told), ...moving ? { running: true } : {} }; return screen;
+    }
     const threshold = FightThreshold.of(screen);
     return threshold ? { ...screen, threshold } : screen;
   }
-  // A feat sets a minimum slot. Say the actual price when only a higher one remains.
-  private static words(a: ArenaAbility, actor?: Fighter) {
-    const index = actor && Metamagic.form(a.id) ? Spellcasting.slotFor(actor, a) : undefined;
-    const told = index === undefined ? undefined : { slot: index + 1 };
-    return { text: MechanicsText.full(a, actor && Effects.context(actor), told),
-      price: told ? MechanicsText.slot(told.slot) : MechanicsText.price(a) };
-  }
-  private static areas(state: BattleState) {
-    const rows = new Map<string, number[]>();
-    for (const { name, zone, remaining } of state.areas ?? []) {
-      const where = zone === 'press' ? 'the press' : zone === 'fighters' ? 'your rear' : 'their rear';
-      const key = name + ' in ' + where;
-      rows.set(key, [...rows.get(key) ?? [], remaining]);
-    }
-    return Array.from(rows, ([name, turns]) => ({ name,
-      text: turns.map(n => n === 1 ? 'Last round' : n + ' rounds left').join(', ') + '.' }));
+  private static tempo(battle: Battle, state: BattleState, screen: CombatScreen,
+    told: ReadonlyMap<string, string>): NonNullable<CombatScreen['time']> {
+    const move = battle.chosen(battle.company?.order ?? 'strike'), ability = battle.repertoire.find(a => a.id === move.ability);
+    const target = state.combatants.find(f => f.id === move.target);
+    const threat = (state.order ?? []).map(id => screen.foes.find(f => f.id === id && f.intent)).find(f => f);
+    const name = ability ? this.named(ability, state.combatants.find(f => f.id === state.actor)) : move.ability;
+    return { beat: state.clock!.tick, full: state.clock!.full, move: name,
+      ...target && target.id !== state.actor ? { mark: target.id === state.you ? 'you' : told.get(target.id) ?? target.name } : {},
+      ...threat ? { threat: threat.id } : {} };
   }
   // The face of one of a people who came at a foe's call (Summoning.calls), whom the world holds nowhere: of their
   // people and calling, as the company's own are, and nobody's here already; none where nobody here has one.
@@ -248,8 +246,9 @@ export class CombatModel {
   private static row(catalog: ItemCatalog, f: BattleState['combatants'][number], state: BattleState,
     { face, told, yielded }: { face?: Face | undefined; told: ReadonlyMap<string, string>; yielded?: boolean }):
     CombatantRow {
-    const apart = told.get(f.id);
+    const apart = told.get(f.id), meter = state.clock?.fighters.find(m => m.id === f.id);
     return { id: f.id, name: f.name, ...apart && apart !== f.name ? { told: apart } : {},
+      ...meter ? { readiness: { points: meter.points, full: state.clock!.full, role: meter.role } } : {},
       line: this.what(catalog, f), hp: f.hp, maxHp: f.maxHp,
       mana: f.mana, maxMana: f.maxMana, ...(f.maxSlots ? { slots: [...f.slots ?? []], maxSlots: [...f.maxSlots] } : {}),
       // Nothing of the fallen: what they were under is over.
@@ -286,7 +285,7 @@ export class CombatModel {
     // Over, no foe means anything more: the losing company's three banshees had each said "wait" under their names on
     // the frame that ended the fight (the contact sheet of 2 December, fight-1202).
     if (!shown || f.hp === 0 || state.outcome) { return undefined; }
-    const ability = Content.ability(shown.ability);
+    const ability = Content.abilities.find(a => a.id === shown.ability);
     const name = ability ? this.named(ability, f) : shown.ability;
     const target = shown.target && shown.target !== f.id ? ` → ${shown.target === state.you ? 'you' : told.get(shown.target) ?? shown.target}` : '';
     const whom = state.combatants.find(x => x.id === shown.target);
@@ -310,32 +309,27 @@ export class CombatModel {
     const { actor } = known, aimed = state.combatants.find(f => f.id === id);
     // Whoever stands in front of them is whom it finds, and is reckoned on (OR-11143).
     const guard = AbilityUse.guard(ability, actor, id, state.combatants), target = guard ?? aimed;
-    const effects = target && Targeting.wounds(ability.effects)
-      ? ability.effects.filter(e => Targeting.eligible(e, target)) : ability.effects;
-    const types = effects.flatMap(e => e.kind === 'damage' || e.kind === 'drain' ? [e.damageType ?? 'necrotic']
+    const types = ability.effects.flatMap(e => e.kind === 'damage' || e.kind === 'drain' ? [e.damageType ?? 'necrotic']
       : e.kind === 'attack' ? [actor.equipment.weapon.type] : []);
     const defender = target && Effects.modifiers(target), physical = RuleConstants.physicalDamage;
     const strongest = (defender ? types.map(t => Fighting.mitigate(0, KindDefenses.met(t), { bonus: 0, defender,
       physical }).resistance)
       : []).sort((a, b) => Math.abs(b) - Math.abs(a))[0] ?? 0;
-    const ward = target && SpellTurning.ward(ability, actor, target);
-    const against = ward ? 'blocked by ' + ward : strongest >= 1 ? 'immune' : strongest > 0 ? 'resists' : strongest < 0 ? 'vulnerable' : '';
+    const against = strongest >= 1 ? 'immune' : strongest > 0 ? 'resists' : strongest < 0 ? 'vulnerable' : '';
     const blow = target && ability.effects.find(e => e.kind === 'attack');
     const met = blow && AbilityUse.meeting(actor, target, blow);
     const struck = met?.attacker ? Fighting.chance(met.attacker, met.defender)
-      : target && Touch.chance(effects, actor, target);
+      : target && Touch.chance(ability.effects, actor, target);
     // An attack falls on its target, not an image of it, one time in as many as there are and it (see Images).
-    const odds = struck === undefined || !target ? struck : struck * Images.share(actor, target);
+    const odds = struck === undefined || !target ? struck : struck * Images.share(target);
     // An area is aimed at a place, and says whom it would catch there, friend or foe.
     const area = target && Positions.area(ability);
-    // A fixed pool names the recipients. A rolled pool shows eligible creatures before the roll.
-    const pool = ability.effects.find(e => e.hitDice !== undefined || e.rolledHitDice);
-    const group = ability.effects.find(e => e.group);
-    const picked = group ? SpellTargets.pick(group, actor, id, { fighters: state.combatants, area })
-      : area ? Positions.caught(actor, id, area, state.combatants) : undefined;
-    const where = area ? Positions.where(Positions.zone(target, state.combatants), actor) + ': ' : '';
-    const name = picked ? where + (pool ? HitDicePool.candidates(pool, picked, actor) : picked)
-      .map(f => told.get(f.id) ?? f.name).join(', ') : told.get(id) ?? aimed?.name ?? id;
+    // A pool of Hit Dice (Sleep's) names only those it would hold.
+    const pool = ability.effects.find(e => e.hitDice !== undefined);
+    const caught = area ? Positions.caught(actor, id, area, state.combatants) : [];
+    const name = area ? `${Positions.where(Positions.zone(target, state.combatants), actor)}: ${(pool
+      ? HitDicePool.held(pool, caught) : caught).map(f => told.get(f.id) ?? f.name).join(', ')}`
+      : told.get(id) ?? aimed?.name ?? id;
     const harm = target && HarmAhead.of(ability, known, target);
     return { id, name, ...guard ? { meets: told.get(guard.id) ?? guard.name } : {}, ...against ? { against } : {},
       ...odds !== undefined ? { odds } : {}, ...harm ? { harm } : {} };
@@ -386,7 +380,7 @@ export class CombatModel {
     if (command.ability === 'melee') { return `${name} strikes at ${target}${weapon ? ` with the ${weapon}` : ''}`; }
     if (command.ability === 'ranged') { return `${name} shoots at ${target}${weapon ? ` with the ${weapon}` : ''}`; }
     const carried = ItemCatalog.fought(actor ?? {}, command.ability)?.name;
-    const ability = carried ? ItemNames.called(carried) : Content.ability(command.ability)?.name
+    const ability = carried ? ItemNames.called(carried) : Content.abilities.find(a => a.id === command.ability)?.name
       ?? command.ability;
     return `${name} uses ${ability}${target ? ` on ${target}` : ''}`;
   }

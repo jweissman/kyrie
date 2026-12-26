@@ -20,7 +20,8 @@ export class HeroPage {
     return { member: m.id, hero, rows: [this.changing(m),
       ...next && next.id !== m.id ? [{ id: `hero:${next.id}`, label: `Turn to ${next.name}`, note: next.line,
         tone: 'company' as const, command: `view:hero:${next.id}` }] : [],
-      ...next && next.id !== m.id && screen.party.some(p => p.hp > 0) ? [{ id: 'hero:company', label: 'Gather the company',
+      ...screen.party.some(p => p.hp > 0) ? [{ id: 'hero:company',
+        label: screen.party.length > 1 ? 'Gather the company' : 'Rehearse a fight',
         tone: 'company' as const, command: `view:company:${m.id}#rehearsal` }] : [],
       { id: this.back, label: 'Back', tone: 'company', command: 'view:here' }] };
   }

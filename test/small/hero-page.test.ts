@@ -1,8 +1,11 @@
+import { ModuleWriter } from 'kyr-lang';
 import { beforeAll, describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { Campaign } from '../../src/campaign/campaign';
+import { DreamOpponents } from '../../src/campaign/dream-opponents';
 import { EngineRehearsal } from '../../web/engine/engine-rehearsal';
-import { SheetMenu } from '../../src/frame/sheet-menu';
+import { PlaySession } from '../../src/session/play-session';
 import { Tiny } from '../support/tiny';
 import { HeroPage } from '../../src/frame/hero-page';
 import { Heroes } from '../../src/presentation/hero-shown';
@@ -31,31 +34,80 @@ describe('the hero page', () => {
     // Alone, there is no one to turn to; a development waiting is said beside the row that spends it.
     const alone = HeroPage.of({ party: [{ ...wenna!, development: { left: 1 } as never }] })!;
     expect(alone.rows.map(r => [r.label, r.note])).toEqual([['Change gear and skills', 'a development to spend'],
-      ['Back', undefined]]);
+      ['Rehearse a fight', undefined], ['Back', undefined]]);
   });
-  it('rehearses a mirror bout on the clock without changing the company or its save', () => {
-    const desk = new EngineRehearsal(), session = t.session, before = JSON.stringify(session.checkpoint());
-    const start = () => desk.take(session, { kind: 'rehearsal', move: 'start-hold' })!;
-    let frame = start();
-    const take = (move: string) => desk.take(session, { kind: 'rehearsal', move, revision: frame.revision, bout: frame.bout })!;
-    const ready = frame.fighters;
-    expect(ready).toHaveLength(4);
-    expect(SheetMenu.character(t.screen, [], { page: 'rehearsal', trial: frame })?.rows.at(-1)?.label).toBe('Back');
-    frame = take('play'); frame = take('pulse');
-    expect(frame.lines.length).toBeGreaterThan(0);
-    frame = take('pause');
-    expect(take('pulse')).toEqual(frame);
-    frame = take('orders'); frame = take('strike'); expect(frame.order).toBe('strike');
-    frame = take('play');
-    for (let i = 0; i < 100 && !frame.outcome; i++) { frame = take('pulse'); }
-    expect(frame.outcome).toBeTruthy();
-    const old = frame.bout;
-    frame = start();
-    expect(frame.fighters).toEqual(ready);
-    expect(desk.take(session, { kind: 'rehearsal', move: 'leave', bout: old })).toBeNull();
-    frame = take('play'); expect(frame.running).toBe(true);
+  it('learns a reported opponent in a dream and keeps only its first lesson', async () => {
+    const lesson = yard + `
+      Entity red_dragon: creaturekind "red dragon".
+      Entity report: fact "A red dragon passed above the western road.".
+      Initially Assert tellsOfFoe(report, red_dragon).
+      Action listen "Hear the drover" at yard {
+        Requires not knows(actor, report). On success { Assert knows(actor, report). }
+        Result "The drover holds out a blackened bell.".
+      }`;
+    const game = await Tiny.start(lesson.replace('of 2', 'of 1'), { horizon: ['discovery'] }), session = game.session;
+    const desk = new EngineRehearsal(), open = () => desk.take(session, { kind: 'rehearsal', move: 'memories' })!;
+    expect(open().rows).toEqual([]); desk.close();
+    expect(desk.take(session, { kind: 'rehearsal', move: 'start-hold' })).toBeNull();
+    await game.play('Hear the drover');
+    const before = session.checkpoint(), dragon = 'foe:dragon/red_lineage';
+    let page = open();
+    const take = (move: string) => page = desk.take(session, { kind: 'rehearsal', move, revision: page.revision, bout: page.bout })!;
+    expect(page.rows.map(c => [c.id, c.note])).toEqual([['trial:' + dragon, 'Heard of']]);
+    expect(take('foe:mirror')).toEqual(page);
+    take(dragon); take('start-hold'); take('play'); take('pause');
+    const paused = page; expect(take('pulse')).toEqual(paused);
+    expect(session.checkpoint()).toEqual(before);
+    take('orders'); take('strike'); take('play');
+    const finish = () => { for (let i = 0; i < 110 && page.kind === 'bout' && !page.outcome; i++) { take('pulse'); } };
+    finish(); expect(page.kind === 'bout' && page.study).toContain('Earned 1 dream XP');
+    const after = session.checkpoint(), again = PlaySession.resume(before);
+    expect(after.save.creatures).toEqual(before.save.creatures);
+    expect(after.save.state.world.relations).toEqual(before.save.state.world.relations);
+    const delta = session.campaign.world.delta(PlaySession.resume(before).campaign.world);
+    expect(delta.changes.map(c => [c.name, c.value])).toEqual([['dreamExperience', 1]]);
+    expect(after.save.state.elapsed).toEqual(before.save.state.elapsed);
+    expect(session.campaign.dreamLessons).toEqual(['dragon/red_lineage']);
+    await again.replay(session.transcript.steps.slice(before.transcript.steps.length));
+    expect(again.campaign.dreamLessons).toEqual(session.campaign.dreamLessons);
+    expect(PlaySession.resume(after).campaign.dreamLessons).toEqual(session.campaign.dreamLessons);
+    take('again'); take('start-strike'); take('play'); finish();
+    expect(page.kind === 'bout' && page.study).toContain('already learned');
+    expect(session.checkpoint()).toEqual(after);
     desk.close();
-    expect(JSON.stringify(session.checkpoint())).toBe(before);
+  });
+  it('unlocks the doubles only by winning the local glass and remembers the band from an ordinary fight', async () => {
+    const game = await Tiny.start(yard.replace('of 2', 'of 1') + `
+      Initially Set dreamExperience(party) to 3.
+      Discovery gift "The glass gave a wish.".
+      Action wish(actor: group, member: member) "Ask the glass for a wish" {
+        Requires metReflection(actor) and dreamExperience(actor) >= 3 and memberOf(member, actor) and awake(member) and not knows(actor, gift).
+        Resolve bestow(member, whims). On success { Assert knows(actor, gift). } Result "The glass yields a wish.".
+      }
+      Person pack "the marsh hounds" at yard { Species wolf. Numbers 2. }
+      Action glass "Face the standing glass" at yard {
+        Requires not metReflection(actor). Resolve reflection(actor).
+        On success { Assert metReflection(actor). }
+        Result "Your faces are yours again.".
+      }
+      Action meet "Meet the hounds" at yard { Resolve combat(pack). Result "The hounds give way.". }`,
+    { horizon: ['discovery', 'conflict'] });
+    const c = game.campaign, foes = () => c.within(() => DreamOpponents.of(c));
+    const action = (name: string) => c.offered().find(o => o.name.startsWith(name))!.id;
+    expect(foes()).toEqual([]);
+    const glass = action('Face the standing glass');
+    c.execute(glass, b => { expect(b.view.combatants.filter(f => f.team === 'goblins')[0]!.name).toContain('double'); b.close(); });
+    expect(foes()).toEqual([]);
+    for (let i = 0; i < 10 && !foes().length; i++) { c.execute(glass, Campaign.autofight); }
+    expect(foes().map(f => f.id)).toEqual(['mirror']);
+    c.execute(action('Ask the glass for a wish'));
+    expect(c.creatureStore.peek(c.partyIds[0]!).traits).toContain('whims');
+    expect(c.world.number(ModuleWriter.call('dreamExperience', c.playerActor!))).toBe(3);
+    expect(c.offered().some(o => o.name.startsWith('Ask the glass for a wish'))).toBe(false);
+    expect(c.offered().some(o => o.id === glass)).toBe(false);
+    c.execute(action('Meet the hounds'), b => b.close());
+    expect(foes().find(f => f.name === 'the marsh hounds')?.cast).toHaveLength(2);
+    expect(foes().find(f => f.id === 'wolf')?.source).toBe('Faced');
   });
   it('says the core alone: six attributes, three figures, and what made them in a line', () => {
     const hero = HeroPage.of(t.screen)!.hero;

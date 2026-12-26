@@ -5,6 +5,16 @@ import { Roles } from './ports/roles';
 import type { BattleState, EncounterParticipant, Fighter, Team } from './model';
 
 export class CombatProjection {
+  // A thing used up in the fight is gone from what its carrier has to use; the next of its kind is what is used after.
+  static spend(actor: Fighter, ability: string) {
+    const [used, ...rest] = actor.stock?.[ability] ?? [];
+    if (!used) { return; }
+    // A wand used is a charge gone from it, and only the last charge spends it.
+    (actor.spent ??= []).push(used); if (CombatProjection.discharge(actor, used)) { return; }
+    actor.stock![ability] = rest;
+    if (rest[0]) { actor.abilitySources![ability] = { ...actor.abilitySources![ability]!, id: rest[0] }; }
+  }
+
   // What a place gives everyone in a fight there, never learnt by it (the high ground's move: Battle.encounter).
   static readonly placed: readonly string[] = ['take_high_ground'];
   static at(abilities: string[], ground?: string): string[] {

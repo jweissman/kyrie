@@ -1,3 +1,4 @@
+import { DreamOpponents } from '../campaign/dream-opponents';
 import { OpenCommand, type Receipt, type Spent } from './open-command';
 import type { CreatureGenerationContext } from '../content';
 import { Costs, type Stage } from '../costs';
@@ -7,7 +8,6 @@ import type { Assembly } from '../campaign/load-cache';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { Battle } from '../battle';
 import type { Command } from '../model';
-import { Tactics } from '../tactics';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import type { Memorial } from '../memorial';
@@ -221,7 +221,7 @@ export class PlaySession {
   // Where the game stands, by what has been done in it: one more for every command kept, an act or the session's own
   // (the focus, an aim followed), and the same in a game taken up again; never for what the world held back taken up
   // between frames (take-up:), which no one did and which leaves what was offered offered.
-  get revision(): number { return this.steps.filter(s => !PlaySession.taking(s.command)).length; }
+  get revision(): number { return this.steps.filter(s => !PlaySession.taking(s.command) && !s.command.startsWith('dream:')).length; }
   // Whether an offer made at a revision is one the game has moved on from (Given.at); none said, it is taken as now's.
   stale(at: number | undefined): boolean { return at !== undefined && at !== this.revision; }
   extend(expander: Expander): this { this.expander = expander; return this; }
@@ -326,6 +326,7 @@ export class PlaySession {
   }
   private async performing(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
     this.seal();
+    if (this.replaying && command.startsWith('dream:')) { return this.own(this.aside(command)); }
     if (!PlaySession.taking(command)) { await this.soon(); }
     const due = PlaySession.taking(command) ? [] : this.dueNow(command);
     if (due.length) { await this.takingUp(`take-up:${due.join(',')}`); }
@@ -465,8 +466,14 @@ export class PlaySession {
   }
   // A command of the session's own, no act of the world: an aim followed (follow:), or the focus (focus:…), whose
   // steps are kept as follow:'s are, so that a replay reaches the same focus; told as no event of the world.
+  finishDream(foe: string, battle: Battle): boolean {
+    if (!battle.view.outcome || this.busy || this.campaign.dreamLessons.includes(foe)) { return false; }
+    this.seal(); this.aside('dream:' + foe); return true;
+  }
   private aside(command: string): CampaignEvent {
-    const done = Focusing.is(command) ? this.focusing(command) : this.follow(command.slice('follow:'.length));
+    const done = command.startsWith('dream:') ? DreamOpponents.learn(this.campaign, command.slice(6))
+      : Focusing.is(command) ? this.focusing(command) : this.follow(command.slice('follow:'.length));
+    if (command.startsWith('dream:')) { this.steps.push({ command, digest: Digest.of(this.campaign) }); }
     this.last = new OpenCommand(command);
     this.receipts.push(this.last.receipt(this.steps.length, done.result));
     // Back to back is with nothing between: a talk opened and left, a lens turned, is a command between, and the act
@@ -488,9 +495,7 @@ export class PlaySession {
     return { action: 'focus', elapsed: this.campaign.history.at(-1)?.elapsed ?? 0, changes: [], result: 'success',
       combat: [], ...said ? { response: said } : {} };
   }
-  static auto(this: void, battle: Battle): Promise<Command> {
-    return Promise.resolve(Tactics.choose(battle.state, battle.plain(battle.legalCommands())));
-  }
+  static readonly auto = CommandCarrier.auto;
   private static readonly scripts = new WeakSet<CombatController>();
   static scripted(record: Command[] | CombatController): CombatController {
     const controller = typeof record === 'function' ? record : PlaySession.next.bind(undefined, structuredClone(record));
@@ -506,16 +511,9 @@ export class PlaySession {
   private async replayed(steps: TranscriptStep[]): Promise<void> {
     for (const [i, step] of steps.entries()) {
       const controller = PlaySession.scripted(step.combat ?? []);
-      // A step kept was done when it was played: a way into the next hex kept was a journey's leg, and is again (a
-      // game kept before the campaign held the rule replays as it was played).
-      await this.command({ key: step.command, movement: 'kept', quiet: true, unsealed: true }, controller);
+      await KeptRecord.play(this, step, controller);
       const recorded = this.steps[this.steps.length - 1]!;
-      if ((recorded.combat?.length ?? 0) !== (step.combat?.length ?? 0)) {
-        throw new Error(`Transcript combat for ${step.command} did not match the encounter`);
-      }
-      if (step.digest && recorded.digest !== step.digest) {
-        throw new Error(`The replay came out otherwise than the game it replays, at step ${i + 1} (${step.command})`);
-      }
+      KeptRecord.matched(step, recorded, i);
     }
   }
   // Canonical, host-independent result used for CLI/browser parity.

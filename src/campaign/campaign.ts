@@ -11,12 +11,12 @@ import type { InstalledModule, CampaignActor, CampaignDefinition, CampaignInstan
 import { CreatureStore } from '../creature-store'; import { HeldConditions } from './held-conditions';
 import { Projection } from './projection'; import { CampaignGrounding } from './campaign-grounding';
 import type { Creature } from '../creature'; import { Membership, type LiveCache } from './membership';
-import { CampaignPlan } from './campaign-plan'; import { CompanyCommand } from './company-command'; import { CompanyFight } from '../company-fight';
+import { CampaignPlan } from './campaign-plan'; import { CompanyCommand } from './company-command';
 import { Battle } from '../arena';
 import { LoadCache, type Assembly } from './load-cache'; import { CombatProjection } from '../combat-projection';
 import { Content, type CreatureGenerationContext } from '../content';
 import type { CombatEvent, Fighter } from '../model'; import { CommittedWorld } from './committed-world';
-import { Beside } from './beside';
+import { CompanyMirror } from './company-mirror'; import { Beside } from './beside';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
 import type { WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
@@ -214,6 +214,8 @@ export class Campaign implements WatchHost {
   get readWorld() { return KeptReading.memo.bind(KeptReading, this.world); }
   // The record (and, while a command is under way, the parts of it done, held by its result: CommandRecord.history),
   // the action schemas and the company as it would fight, likewise without copies. Never change them.
+  get dreamLessons(): readonly string[] { return this.current.dreamLessons ?? []; }
+  learnDream(foe: string) { this.current.dreamLessons = [...new Set([...this.dreamLessons, foe])]; }
   get history() { return this.record.history; } changed(by: Changing) { return EventDelta.of(by); }
   // Play sees a province once its whole joins. Assembly and saves keep every reservation in installations.
   get installed(): string[] { return this.installations.filter(m => !m.head).map(m => m.id); }
@@ -249,8 +251,8 @@ export class Campaign implements WatchHost {
   encounterBattle(actionId: string, assault = false): Battle {
     const { seed, participants, options } = this.encounterOf(actionId, assault), you = this.partyIds[0];
     const battle = Battle.encounter(this.creatures, participants, { seed, ...options });
-    battle.you = you;
-    return CompanyFight.join(battle, CompanyCommand.of(this));
+    battle.you = you; battle.offerTime = true; battle.rights = CompanyCommand.of(this);
+    return battle;
   }
   encounterOf(actionId: string, assault = false): Encounter {
     const action = this.operator(actionId);
@@ -281,7 +283,10 @@ export class Campaign implements WatchHost {
     const action = this.action(id, via), checkpoint = this.begun = this.checkpoint();
     this.executing = true; let battle: Battle | undefined;
     try {
-      battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
+      if (action.resolve?.name === 'reflection') {
+        const glass = CompanyMirror.of(this, undefined, this.randomSeed(action, 'reflection'));
+        battle = glass.battle; battle.rights = glass.rights;
+      } else if (action.resolve?.name === 'combat') { battle = this.encounterBattle(id); }
       if (battle) { yield battle; }
       const result = new CommandResult(this.record, CommandStages.carried(this, action, checkpoint, battle));
       let met = 0;
@@ -333,6 +338,7 @@ export class Campaign implements WatchHost {
   // command resolves (other than a fight or a rest) happens now.
   // A spell cast for the act (SpellActs) is cast before any of it is done, and what it lends is the company's by then.
   settle(action: Operator, battle: Battle | undefined, combat: CombatEvent[]) {
+    if (action.resolve?.name === 'reflection') { return; }
     const cast = SpellActs.casting(action, this.world); if (cast) { this.field(cast, combat); this.refresh(); }
     const won = battle?.state.outcome === 'fighters' || combat.some(e => e.type === 'end' && e.fled?.team === 'goblins');
     const taken = battle?.state.outcome === 'goblins' && Mercy.spare(this.world, this.creatures,

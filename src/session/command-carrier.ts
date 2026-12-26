@@ -1,3 +1,4 @@
+import { Tactics } from '../tactics';
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../record';
 import type { Battle } from '../battle';
@@ -28,11 +29,14 @@ export interface Carrying {
 // another hex, toward its leg's end alone; a kept step played again as it was played (a way gone by, a leg toward
 // where it goes); and anything else as an act of the scene, which crosses into no other hex.
 export class CommandCarrier {
+  static auto(this: void, battle: Battle): Promise<Command> {
+    return Promise.resolve(Tactics.choose(battle.state, battle.plain(battle.legalCommands())));
+  }
   static async carried(s: Carrying, given: Given, controller: CombatController): Promise<CampaignEvent> {
     const { key: command, movement = 'local' } = given;
     if (!CommandCarrier.taking(command)) { await s.soon(); }
     if (command.startsWith('travel:')) { return this.journey(s, command.slice('travel:'.length), controller); }
-    if (command.startsWith('follow:') || Focusing.is(command) || CommandCarrier.taking(command)) {
+    if (command.startsWith('dream:') || command.startsWith('follow:') || Focusing.is(command) || CommandCarrier.taking(command)) {
       return s.performed(command, controller);
     }
     // An act of the world after a journey: why the journey stopped is no longer how the company came to be here. Kept,

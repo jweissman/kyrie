@@ -102,6 +102,7 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Kind perk. Relation holdsPerk(entity, perk).
   // Who holds it is asked first, so that a company nobody of whom does is not asked again as people join it and sleep.
   Query companyHolds(c: group, p: perk) means holdsPerk(?m, p) and memberOf(?m, c) and awake(?m).
+  Entity whims: perk "Whims".
   Entity iron_gut: perk "Iron Gut". Entity purse_first: perk "Purse First".
   Entity smooth_it_over: perk "Smooth It Over". Entity word_carries: perk "Word Carries".
   Entity dares_a_bout: perk "Challenge". Entity good_for_it: perk "Good for It".

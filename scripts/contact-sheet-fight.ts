@@ -70,6 +70,8 @@ export class SheetFight {
   }
   static async orders(cam: SheetCamera, d: MonoDriver) {
     const row = '[data-choice="ability:company_hold"]', menu = d.page.locator('.fight .hand-menu');
+    const shelf = menu.locator('[data-choice="hand:kind:orders"]');
+    if (!await menu.locator(row).count() && await shelf.count()) { await shelf.click(); }
     if (!await menu.locator(row).count()) { return; }
     await cam.step('orders', 'The company waits for a formation order', async () => {
       await menu.locator(row).focus();
@@ -92,17 +94,29 @@ export class SheetFight {
       });
       await d.key('Escape');
     }
-    await cam.step('guard', 'A guard put up', async () => {
+    await cam.step('guard', 'A guard put up, on the fighter or in the fight record', async () => {
       await d.act('ability:defend');
-      await page.waitForSelector('.fight .shield', { timeout: 5000 }); await SheetFight.fits(page, 'guard');
+      if (!await page.locator('.fight .shield').count()) {
+        await page.locator('.fight [data-action="fight-log"]').first().click();
+        const guard = page.locator('.fight .fight-log p', { hasText: /stand(?:s)? on guard|use(?:s|d)? defend/i }).last();
+        await guard.scrollIntoViewIfNeeded({ timeout: 3000 });
+      }
+      await SheetFight.fits(page, 'guard');
     });
+    const log = page.locator('.fight [data-action="fight-log"][aria-pressed="true"]');
+    if (await log.count()) { await log.first().click(); }
   }
   // The turn a heavy blow is gathered against, what answers it among the hand's rows with its stake (HeavyBlow,
   // OR-3304): come to by the company's own tactics, a turn at a time.
   static async answer(page: Page, d: MonoDriver, cam: SheetCamera): Promise<void> {
     await cam.step('answer', 'A heavy blow gathered, and what answers it among the rows', async () => {
-      const risen = page.locator('.fight .hand-menu > *', { hasText: /turns its .* aside/ });
-      for (let i = 0; i < 24 && !await risen.count(); i++) { await d.key('t'); await page.waitForTimeout(300); }
+      const risen = page.locator('.fight .hand-menu > *', { hasText: /turns (?:it|its .+?) aside|breaks (?:it|its .+?)\b/i });
+      for (let i = 0; i < 24 && !await risen.count(); i++) {
+        const { combat, choices } = await d.inspect();
+        if (!combat || combat.outcome) { break; }
+        const wait = choices.find(c => c.id === 'ability:wait' && !c.disabled);
+        if (wait) { await d.act(wait.id); } else { await d.key('t'); }
+      }
       await risen.first().waitFor({ timeout: 1000 }); await page.waitForTimeout(600);
       await SheetFight.fits(page, 'answer');
     });

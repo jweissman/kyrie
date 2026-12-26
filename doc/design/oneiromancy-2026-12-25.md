@@ -108,3 +108,15 @@ The towns' teachers are drawn from fixed lists, and a new one moves every town; 
    prepared, so that the dreamer who is no mage still climbs.
 
 Daze Monster needs none of these and is the SRD lane's to land.
+
+## Recalling an opponent
+
+A report can give a company enough of a creature to dream it. At the inn, a drover’s scorched sheep bell brings a red
+dragon to mind. A fight also leaves a memory. Win or lose, the first full rehearsal of each opponent gives the company
+one dream XP. One, three and six distinct lessons bring the first three ranks of Oneiromancy. At the first rank the
+company can read the next opponent’s declared intention. Each rank reveals one more opponent in readiness order. Bodies, kit, the waking clock and ordinary experience
+stay as they stood when the company gathered.
+
+A silvered glass stands in the undercroft. The company has to meet its own doubles there and win before it can call
+them back in rehearsal. With three dream XP, a return to the beaten glass lets one waking member learn Whims.
+The player chooses the recipient. Whim follows its own limit of one cast between nights of sleep.

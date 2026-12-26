@@ -3,6 +3,11 @@ import type { CombatScreen } from './screen-types';
 import { FightThreshold } from './fight-threshold';
 
 export class FightPace {
+  static readonly hold = 'hold_time';
+  static held(): Section[] {
+    return [{ id: 'clock', title: '', tone: 'ability', glyph: 'Ⅱ',
+      choices: [{ id: this.hold, command: this.hold, label: 'Pause combat', tone: 'ability' }] }];
+  }
   // The fight's pace, as acts like any other (CN-04, CN-06: they had been the page's own buttons): the one whose turn
   // it is left to fight it by the company's own tactics, and the fight fought on, each turn so, until something changes
   // (on). Their commands are the fight's own (fight:auto, fight:through).
@@ -10,7 +15,7 @@ export class FightPace {
     if (c.company && !c.company.direct) { return []; }
     const choices: Choice[] = [{ id: 'fight:auto', label: this.turn(c.actorName, !!c.you && c.you === c.actor), tone: 'ability',
       command: 'fight:auto', note: 'by your own tactics' },
-    ...this.on(c, FightThreshold.acted(c))];
+    ...this.on(c, !!c.time || FightThreshold.acted(c))];
     return [{ id: 'pace', title: 'The fight\'s pace', tone: 'ability', glyph: '⚔', choices }];
   }
   // The turn left to the one it is, as the page and the runner say it.

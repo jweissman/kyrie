@@ -3,6 +3,7 @@ import type { Battle } from './battle';
 import { BattleAbilities } from './battle-abilities';
 import { CompanyTactics } from './company-tactics';
 import type { Command, CompanyOrder } from './model';
+import { ReadyClock } from './ready-clock';
 import { PressOn } from './press-on';
 
 // A live company with independent hands. An order commits this turn and remains in force until the next order.
@@ -23,6 +24,20 @@ export class CompanyFight {
       battle.company = new CompanyFight(battle, rights);
     }
     return battle;
+  }
+  // The active hand starts at the recorded choice to engage, so an older chooser sees every fighter's usual moves.
+  static async play(b: Battle, control: (battle: Battle) => Promise<Command>, kept = false): Promise<Command> {
+    if (b.activeTime && b.rights && !b.company) { this.join(b, b.rights); }
+    if (b.company) { return b.company.advance(control, kept); }
+    const command = await control(b);
+    if (kept && b.rights && CompanyOrders.read(command)) {
+      const prior = this.join(b, b.rights).company;
+      if (prior) { return prior.advance(() => Promise.resolve(command), true); }
+    }
+    if (!b.legalCommands().some(c => c.actor === command.actor && c.ability === command.ability
+      && c.target === command.target)) { throw new Error('Illegal combat command'); }
+    b.step(command);
+    return command;
   }
   get direct(): boolean {
     const { actor, combatants } = this.battle.view;
@@ -51,7 +66,7 @@ export class CompanyFight {
       if (!b.legalCommands().some(c => c.actor === command.actor && c.ability === command.ability
         && c.target === command.target)) { throw new Error('Illegal combat command'); }
     } finally { this.asking = false; this.halted = undefined; this.kept = false; }
-    this.opened = true;
+    this.opened ||= command.ability !== ReadyClock.engage.id;
     const order = CompanyOrders.read(command);
     if (order) { this.order = order; }
     b.step(order ? b.chosen(order) : command);
