@@ -45,16 +45,16 @@ describe('the dark', () => {
     const page = (t: Tiny) => [...t.leaf.presence, ...t.glance.offer!.primary.map(o => o.label),
       ...t.screen.people.map(p => p.name)].join(' | ');
     const t = await start();
-    expect(t.leaf.presence).toEqual(['In the dark you can hear the miller and someone breathing close by.']);
+    expect(t.leaf.presence).toEqual(['In the dark you can hear people breathing close by.']);
     expect(page(t)).not.toContain('Beatrix');
-    expect(t.journey.offers('Talk to someone')).toBe(true);
+    expect([t.journey.offers('Talk to someone$'), t.journey.offers('Talk to someone else')]).toEqual([true, true]);
     await t.perform('light_item(t__party_1__torch)');
     expect(page(t)).toContain('Beatrix, a warrior who came alone');
     // The torch out again: seen once, she is known.
     await t.perform('wait_hour');
     expect(t.leaf.presence.join(' ')).toMatch(/In the dark you can hear .*Beatrix/);
     const asked = await start();
-    await asked.play('Talk to someone');
+    await asked.play('Talk to someone$');
     expect(page(asked)).toContain('Beatrix');
   });
 });

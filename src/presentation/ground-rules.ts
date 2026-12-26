@@ -158,9 +158,7 @@ export class GroundRules {
     if (this.knowing(at).acquainted(who) && this.knowing(at).willing(who)) {
       return { source: 'testimony', signal: 'immediate', said: `${name} would come, and said so`, from: name };
     }
-    const first = CompanySenses.label(at.campaign, who).split(/[ ,]/)[0]!.replace(/[^\p{L}'’-]/gu, '');
-    const named = new RegExp(`(^|[^\\p{L}])${first}([^\\p{L}]|$)`, 'u');
-    const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;
+    const k = Strangers.told(this.view(at).knowledge, CompanySenses.label(at.campaign, who));
     if (k) {
       return { ...this.source(k.source), signal: 'latent', said: k.text, fact: k.id, ...k.from ? { from: k.from } : {} };
     }
@@ -226,7 +224,6 @@ export class GroundRules {
     return o && (at.screen.aims?.find(a => a.id === o.id) ?? { text: o.text });
   }
   static name(at: GroundsAt, who: string): string {
-    return Strangers.of(at).has(who) ? Strangers.word
-      : CompanySenses.label(at.campaign, who).split(', ')[0] || Strangers.word;
+    return Strangers.of(at).get(who) ?? (CompanySenses.label(at.campaign, who).split(', ')[0] || Strangers.word);
   }
 }

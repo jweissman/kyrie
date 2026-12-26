@@ -20,8 +20,8 @@ export class KnownNames implements Names {
     const e = this.entities.get(id), had = this.named.get(id);
     if (!e || had !== undefined) { return had; }
     const own = e.creatureId && this.creatures.get(e.creatureId)?.name;
-    const name = Strangers.of({ campaign: this.campaign }).has(id) ? Strangers.word
-      : own || ObservationText.label(this.campaign.world, id);
+    const name = Strangers.of({ campaign: this.campaign }).get(id)
+      ?? (own || ObservationText.label(this.campaign.world, id));
     this.named.set(id, name);
     return name;
   }

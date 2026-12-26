@@ -92,7 +92,7 @@ export class Presence {
       && ways.some(w => world.test(ModuleWriter.call('watched', w!)));
   }
   // Whether a place gives no light of its own to see by (CompanyRecall.sight: whom the company has seen by some light).
-  static unlit(campaign: CampaignView, place: string): boolean { return this.test(campaign.world, 'unlit', place); }
+  static unlit({ world }: CampaignView, place: string): boolean { return this.test(world, 'unlit', place); }
   // Unable to see here: an unlit place without a light, or one where light dies, without sunlight.
   private static benighted(world: World, actor: string, place: string): boolean {
     return QueryIndex.of(world.module, 'benighted') ? world.test(ModuleWriter.call('benighted', actor))
