@@ -39,7 +39,7 @@ describe('a fight that fits its window', () => {
   afterAll(async () => { await browser?.close(); if (site) { await rm(site, { recursive: true, force: true }); } });
 
   // A company against a band, as first drawn, at every size (each shape a test of its own, named for the feature map).
-  const fits = async (company: number, foes: number) => {
+  const fits = async (company: number, foes: number, by: 'time' | 'rounds' = 'rounds') => {
     if (!asked) { return; }
     const text = await FightSave.text(company, foes);
     const { page, driver: d, errors } = await MonoBrowser.page(browser, { width: 1366, height: 650 }, { site, query: '' });
@@ -51,7 +51,7 @@ describe('a fight that fits its window', () => {
     await page.waitForTimeout(400);
     if (!await page.locator('.fight').count()) { await d.pick(c => /:Attack$/.test(c.id) && !c.id.startsWith('exit:'), 'the attack'); }
     await page.waitForSelector('.fight .hand-menu > *', { timeout: 30000 });
-    await d.engage();
+    await d.engage(by);
     expect([await page.locator('.fight .ours .fighter').count(), await page.locator('.fight .foes .fighter').count()])
       .toEqual([company, foes]);
     const faults: string[] = [];
@@ -98,6 +98,9 @@ describe('a fight that fits its window', () => {
   it('a company of 4 against 6, at every size', () => fits(4, 6), 300000);
   it('a company of 1 against 6, at every size', () => fits(1, 6), 300000);
   it('a company of 4 against 1, at every size', () => fits(4, 1), 300000);
+  // In active time (DR-441) the ready fighter stands over the two sides, their cards lower, and no word of them cut.
+  it.each([[1, 1], [2, 3], [4, 6], [4, 1]])('in active time, %i against %i, at every size',
+    (ours, foes) => fits(ours, foes, 'time'), 300000);
   const answers = async (render: 'painted' | 'spectrum', stands: 'beside' | 'over') => {
     if (!asked) { return; }
     const size = stands === 'beside' ? { width: 1440, height: 900 } : { width: 390, height: 844 };

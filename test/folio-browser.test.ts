@@ -13,6 +13,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SheetPages } from './support/sheet-pages';
 
 describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
@@ -23,6 +24,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
       const { page, driver: d, errors } = await MonoBrowser.page(browser, size, { site, query: '?campaign=low-water' });
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       await d.mode('c');
+      const ink = await page.locator('.character .who').evaluate(e =>
+        getComputedStyle(e).color.match(/\d+/g)!.map(Number).slice(0, 3));
+      // The ink of the profile it opens on; the figures on its page of abilities and qualities (DR-440).
+      expect(ink.reduce((a, x) => a + x, 0) / 3).toBeGreaterThan(160);
+      await SheetPages.open(d, 'read');
       await page.waitForSelector('.character .values');
       const sheet = await page.evaluate(() => {
         // The paper is laid under the whole window by the frame (OR-5142: the backstage owns the viewport), the page
@@ -31,16 +37,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
         for (let e: Element | null = document.querySelector('.book-page'); e && /rgba\(0, 0, 0, 0\)|transparent/.test(ground);
           e = e.parentElement) { ground = getComputedStyle(e).backgroundColor; }
         const [r, g, b] = (ground.match(/\d+/g) ?? []).map(Number);
-        const ink = getComputedStyle(document.querySelector('.character .who')!).color.match(/\d+/g)!.map(Number);
         const values = [...document.querySelectorAll('.character .values > div')].map(v => ({
           name: v.querySelector('dt')!.textContent!, word: v.querySelector('dd')!.textContent! }));
         // The dark glass under light ink (it had been a vellum, OR-7510, until the backstage was glass throughout).
-        return { glass: (r! + g! + b!) / 3 < 60, light: ink.slice(0, 3).reduce((a, x) => a + x, 0) / 3 > 160, values,
+        return { glass: (r! + g! + b!) / 3 < 60, values,
           boxes: document.querySelectorAll('.character .stat-row, .character .mod').length,
           signs: document.querySelectorAll('.character .line-of svg, .character .spell-glyph').length,
           skillSigns: [...document.querySelectorAll('.character .skill-line')].some(l => /[+−-]\d/.test(l.textContent ?? '')) };
       });
-      expect([sheet.glass, sheet.light, sheet.boxes, sheet.signs, sheet.skillSigns]).toEqual([true, true, 0, 0, true]);
+      expect([sheet.glass, sheet.boxes, sheet.signs, sheet.skillSigns]).toEqual([true, 0, 0, true]);
       expect(sheet.values.length).toBe(6);
       // Each by its short name over its modifier, its graded word under it (the chancery's ratings, 24a1f9d51), the
       // score never beside the word (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28),

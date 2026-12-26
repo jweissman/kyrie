@@ -26,14 +26,22 @@
     grid-template-rows: auto auto fit-content(28vh) auto minmax(0, 1fr); row-gap: 8px; }
   :root .fight.active-time > .slot > .status { grid-column: 1 / -1; grid-row: 1; padding: 0; }
   :root .fight.active-time > .slot > .fight-moment { grid-column: 1 / -1; grid-row: 2; }
+  /* One card on either side, by how many stand on the larger: up to three beside each other, then a second row. */
+  :root .fight.layout-field.active-time { --cols: 1; }
+  :root .fight.layout-field.active-time:has(.side > .fighter:nth-child(2)) { --cols: 2; }
+  :root .fight.layout-field.active-time:has(.side > .fighter:nth-child(3)) { --cols: 3; }
+  :root .fight.layout-field.active-time > .slot > .side.ours, :root .fight.layout-field.active-time .side.foes { --row: 80px;
+    grid-template-columns: repeat(auto-fit, calc((100% - 3px * (var(--cols) - 1)) / var(--cols) - .01px)); }
+  :root .fight.layout-field.active-time .side.foes { justify-content: end; }
   :root .fight.layout-field.active-time > .slot > .side.ours { grid-column: 1; grid-row: 3; align-self: start;
-    margin: 0; padding: 0; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(12rem, calc(50% - 2px)), 1fr)); --row: 62px; }
+    margin: 0; padding: 0; width: 100%; }
   :root .fight.layout-field.active-time > .slot > .sides { display: block; grid-column: 2; grid-row: 3; margin: 0;
     padding: 0; width: 100%; min-height: 0; max-height: none; }
   :root .fight.layout-field.active-time .sides > .field { padding: 0; }
-  :root .fight.layout-field.active-time .side.foes { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); --row: 80px; }
   :root .fight.layout-field.active-time > .slot > .turn { grid-column: 1; grid-row: 4; margin: 0; padding: 0;
-    width: 100%; height: auto; min-height: 24px; overflow-y: auto; }
+    width: 100%; height: auto; overflow-y: auto; align-content: flex-end; row-gap: 6px;
+    /* Room for the fight's turn (FightTurn) where the window has it, so that no row moves as it is said. */
+    min-height: clamp(24px, calc(var(--frame-h) - 712px), 88px); }
   :root .fight.layout-field.active-time > .slot > .moves { grid-column: 1; grid-row: 5; align-self: start;
     margin: 0; padding: 0; max-height: 100%; width: min(100%, var(--menu-rows)); }
   :root .fight.layout-field.active-time > .slot > .telling { display: flex; flex-direction: column; grid-column: 2;
@@ -58,6 +66,14 @@
 @media (min-width: 601px) and (max-width: 899px), (min-width: 601px) and (orientation: portrait) {
   :root .fight.layout-field.active-time:not(.threshold) > .slot > .fight-moment { grid-row: 2; }
   :root .fight.layout-field.active-time:not(.threshold) > .slot > .law { grid-row: auto; }
+  /* The log gives up the height of who is ready, so that the hand's four rows stand whole. */
+  :root .fight.layout-field.active-time:not(.threshold, .reading) > .slot > .telling > .beat {
+    height: clamp(46px, calc(var(--frame-h) - var(--safe-t) - var(--safe-b) - var(--sides) - 630px), 20rem); }
+}
+/* A narrow card has two lines for what a foe means to do: at whom, and what it costs them. */
+@container fighter (min-height: 76px) and (max-height: 93.9px) and (max-width: 240px) {
+  .fight.active-time .fighter .intent { display: block; }
+  .fight.active-time .fighter .intent > * { overflow: visible; text-overflow: clip; }
 }
 
 /* The command hand holds its four touch targets inside the phone's safe zone. A long exchange or a crowd can be
@@ -79,7 +95,9 @@
   /* In a crowd the field is longer than its room: its last line fades there, and is never cut through. */
   :root .fight.layout-field.active-time:has(.side.foes > .fighter:nth-child(5)) > [data-slot="narrative"] {
     mask-image: linear-gradient(180deg, #000 calc(100% - 20px), transparent); }
-  /* A third row at the threshold is paid for between its paragraphs, so that its last line stands whole. */
+  /* A third row at the threshold is paid for by its heading's size and between its paragraphs, so that what the
+     company knows of its foes stands whole. */
+  .fight.threshold .before .against { font-size: 22px; }
   :root .fight.layout-field.threshold > .slot > .moves { padding-top: 6px; }
   .fight.threshold .before :is(p, .against) { margin-bottom: 6px; }
 }

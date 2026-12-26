@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
 import { Rail } from './rail';
+import { SheetPages } from './sheet-pages';
 import { PlacePages } from './place-pages';
 import type { Page } from 'playwright-core';
 import { LensPages } from './lens-pages';
@@ -621,10 +622,7 @@ export class MonoDriver {
       await this.reconfigure();
       // What they carry is a page of the character's own menu (SheetMenu, OR-8545), a step back from the page of aims
       // that the aim opens (OR-11561).
-      if (key === 'i' && await has('.sheet-menu')) {
-        if (!(await this.inspect()).choices.some(c => c.id === 'carries')) { await this.pick(c => c.id === 'sheet:back', 'back'); }
-        await this.pick(c => c.id === 'carries', 'what they carry'); return;
-      }
+      if (key === 'i' && await has('.sheet-menu')) { await SheetPages.open(this, 'carries'); return; }
       const opened = { j: 'journal', c: 'party', i: 'party', m: 'map', h: 'story' }[key];
       if ((await this.inspect()).mode === opened || !await has(tab)) { return; }
     }
@@ -649,8 +647,9 @@ export class MonoDriver {
     return head === `exit:${destination}` || (head.startsWith('exit:') && head.endsWith(`__${destination}`));
   }
   // Past a fight's threshold, where the page asks it (OR-10899): Engage pressed, and the page come across.
-  async engage() {
-    const at = '.fight.threshold [data-action="engage"]';
+  // How the clock is to run: in active time, as the threshold's first row has it, or by rounds, as its last does.
+  async engage(by: 'time' | 'rounds' = 'time') {
+    const at = `.fight.threshold [data-choice="hand:${by === 'time' ? 'engage' : 'rounds'}"]`;
     if (!await this.page.locator(at).count()) { return; }
     await this.click(at); await this.page.waitForSelector('.fight.across'); await this.settle();
   }

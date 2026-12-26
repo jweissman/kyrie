@@ -80,7 +80,7 @@ export class FightPress {
           console.log(`  ${width}x${height} run ${r + 1}: to the rats`);
           await new RatsWalk(page, driver).rats();
           console.log(`  ${width}x${height} run ${r + 1}: in the fight`);
-          await driver.engage();
+          await driver.engage('rounds');
           presses.push(...await this.fight(page));
           await page.close();
         }

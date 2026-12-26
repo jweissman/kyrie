@@ -26,7 +26,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the fight\'s rows hold still', () =
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  it.each([[1280, 800], [390, 844]] as const)('at %ix%i, from an act to whom to the fight\'s turn', async (width, height) => {
+  const held = async (width: number, height: number, by: 'rounds' | 'time') => {
     const text = await (SheetTurn as unknown as { save(): Promise<string> }).save();
     const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '' });
     await page.waitForFunction(() => 'kyrieMono' in window);
@@ -35,7 +35,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the fight\'s rows hold still', () =
     await d.settle();
     await d.pick(c => /^light:.*candle/.test(c.id), 'a candle');
     await page.waitForSelector('.fight .hand-menu > button', { timeout: 30000 });
-    await d.engage();
+    await d.engage(by);
     const seen: [string, number[]][] = [];
     const read = async (state: string) => {
       await d.settle(); await page.waitForTimeout(600); seen.push([state, await slots(page)]);
@@ -59,5 +59,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the fight\'s rows hold still', () =
     expect(moved).toEqual([]);
     expect(errors).toEqual([]);
     await page.close();
-  }, 300000);
+  };
+  it.each([[1280, 800], [390, 844]] as const)('at %ix%i, from an act to whom to the fight\'s turn',
+    (width, height) => held(width, height, 'rounds'), 300000);
+  // Active time lays the same hand out in rows of its own (DR-441).
+  it.each([[1280, 800], [390, 844]] as const)('at %ix%i in active time, from an act to whom to the fight\'s turn',
+    (width, height) => held(width, height, 'time'), 300000);
 });

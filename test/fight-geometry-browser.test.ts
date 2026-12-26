@@ -124,7 +124,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
       const off = await Walk.columned(page);
       expect([Math.abs(off.x) < 2, Math.abs(off.width) < 2]).toEqual([true, true]);
     }
-    await d.engage();
+    await d.engage('rounds');
     const first = await still(), moved: string[] = [];
     const states: string[] = [];
     const seen = (state: string, b: Record<string, Box>, cards = false) => {
