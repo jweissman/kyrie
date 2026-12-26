@@ -20,6 +20,8 @@ export class HeroPage {
     return { member: m.id, hero, rows: [this.changing(m),
       ...next && next.id !== m.id ? [{ id: `hero:${next.id}`, label: `Turn to ${next.name}`, note: next.line,
         tone: 'company' as const, command: `view:hero:${next.id}` }] : [],
+      ...next && next.id !== m.id && screen.party.some(p => p.hp > 0) ? [{ id: 'hero:company', label: 'Gather the company',
+        tone: 'company' as const, command: `view:company:${m.id}#rehearsal` }] : [],
       { id: this.back, label: 'Back', tone: 'company', command: 'view:here' }] };
   }
   // Where a level's development waits to be spent, said beside the row that opens the page it is spent on.

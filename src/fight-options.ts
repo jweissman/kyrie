@@ -19,6 +19,11 @@ export interface Standing { fighters: Fighter[]; catalog: ItemCatalog; departed:
 // out all a creature could do each time to answer it: a quarter of a forecast's fights (OR-10391).
 export class FightOptions {
   constructor(private readonly kit: BattleAbilities) {}
+  static control(f?: Fighter): boolean {
+    if (!f) { return false; }
+    const m = Effects.modifiers(f);
+    return (f.team === 'fighters' && !m.changeAllegiance) !== !!m.controlledActions;
+  }
   // What a creature may do: the abilities it knows plus melee or ranged from its weapon (Orsino's validActions),
   // except a spell or levelled skill above ⌈level / 2⌉, a spell without a slot or under noSpellcasting, an ability on
   // cooldown, one whose condition (a status, an intercepting weapon) is unmet, or a power whose doing is the world's

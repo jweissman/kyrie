@@ -1,0 +1,60 @@
+import { CompanyOrders } from './company-orders';
+import type { Battle } from './battle';
+import { BattleAbilities } from './battle-abilities';
+import { CompanyTactics } from './company-tactics';
+import type { Command, CompanyOrder } from './model';
+import { PressOn } from './press-on';
+
+// A live company with independent hands. An order commits this turn and remains in force until the next order.
+export class CompanyFight {
+  readonly tactics: CompanyTactics;
+  readonly watch: PressOn;
+  private opened = false;
+  private asking = false;
+  private kept = false;
+  halted?: string;
+  order: CompanyOrder = 'strike';
+  private constructor(private readonly battle: Battle, private readonly rights: ReadonlySet<string>) {
+    this.tactics = new CompanyTactics(new BattleAbilities(battle.repertoire));
+    this.watch = PressOn.from(battle.view, battle.events);
+  }
+  static join(battle: Battle, rights: ReadonlySet<string>): Battle {
+    if (battle.view.combatants.filter(f => f.team === 'fighters').length > 1) {
+      battle.company = new CompanyFight(battle, rights);
+    }
+    return battle;
+  }
+  get direct(): boolean {
+    const { actor, combatants } = this.battle.view;
+    // A dominated foe obeys the directing spell for as long as control holds (Battle.playerControls).
+    return this.rights.has(actor) || combatants.some(f => f.id === actor && f.team !== 'fighters');
+  }
+  hand(legal: Command[]): Command[] {
+    if (!this.asking) { return legal; }
+    const own = this.direct || this.kept ? legal : legal.filter(c => c.ability === 'flee');
+    const words = CompanyOrders.words(this.order).map(a => this.word(a.id));
+    return [...words, ...own];
+  }
+  private word(ability: string): Command { return { actor: this.battle.acting, ability, target: this.battle.acting }; }
+  using(order?: CompanyOrder): CompanyTactics | undefined { return order || !this.direct ? this.tactics : undefined; }
+  get automatic(): Command | undefined {
+    return this.asking && !this.direct ? this.word(`company_${this.order}`) : undefined;
+  }
+  async advance(controller: (battle: Battle) => Promise<Command>, kept = false): Promise<Command> {
+    const b = this.battle;
+    this.kept = kept;
+    this.halted = this.direct || kept ? undefined : this.watch.halt(b);
+    this.asking = kept || this.direct || !this.opened || !!this.halted;
+    let command: Command;
+    try {
+      command = this.asking ? await controller(b) : b.chosen(this.order);
+      if (!b.legalCommands().some(c => c.actor === command.actor && c.ability === command.ability
+        && c.target === command.target)) { throw new Error('Illegal combat command'); }
+    } finally { this.asking = false; this.halted = undefined; this.kept = false; }
+    this.opened = true;
+    const order = CompanyOrders.read(command);
+    if (order) { this.order = order; }
+    b.step(order ? b.chosen(order) : command);
+    return command;
+  }
+}

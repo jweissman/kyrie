@@ -2304,6 +2304,15 @@ The books have three scales. A volume is recognised by a plate drawn from its ch
 
 Source: asks/2026-12-25-books-and-backstage.md. Adds to: DR-221, DR-289, DR-377, DR-389. Rows: OR-8639, OR-11091, OR-8728.
 
+### DR-432 · Gather the company and rehearse its orders · 2026-12-25 · active
+
+The party can sit together for a group portrait. Transparent sittings share a ground and other likenesses have their
+own frames. Rehearsal puts copies of the company against their doubles. Its actions can spend only the copies'
+strength and supplies. The player can pause, direct their protagonist or a consenting ally, and give an order that
+guides hirelings' own decisions. Their reactions come from the abilities they bring. Exercise in the world would have
+its own stakes, including injury and experience. A future contest between institutions needs its own actors and costs.
+Source: [the owner's direction](architecture/mission-22/beta/asks/2026-12-25-books-and-backstage.md).
+
 ## Done
 
 Met and closed; kept as one line each for the record.

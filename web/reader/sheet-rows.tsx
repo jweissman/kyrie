@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { SheetPage } from '../../src/frame/sheet-menu';
 import type { ReaderApp } from './reader-app';
+import { RehearsalRows } from '../../src/presentation/rehearsal-view';
 import { SheetMenu } from '../../src/frame/sheet-menu';
 import { Typography } from '../../src/presentation/typography';
 import { Act } from './stage/act';
@@ -26,7 +27,7 @@ export class SheetRows {
     const at = page.list ?? 0, pack = page.inventory && !page.inventory.item;
     return <div className="sheet-menu" {...PageFrame.slot('menu')} data-sheet-page={page.id}>
       {pack ? <InventoryPage.Board app={app} page={page} /> : over}
-      {page.id !== '' && !page.inventory && app.state.view === 'company' && <SheetRows.Asked page={page} />}
+      {page.id !== '' && !page.inventory && !page.rehearsal && app.state.view === 'company' && <SheetRows.Asked page={page} />}
       {!pack && !over && at > 0 && <ol ref={list} className="led sheet-list" data-list aria-label={page.ask}>{page.rows.slice(0, at).map(c =>
         <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>}
       <ol className="led" aria-label="What can be done">{page.rows.slice(at).map(c =>
@@ -65,6 +66,8 @@ export class SheetRows {
   // encyclopedia opened over it, a card's whole picture. Whether it was one of these.
   static take(app: ReaderApp, c: Choice): boolean {
     const page = SheetMenu.turned(c.command), [, kind, at = ''] = /^(read|whole):(.+)$/.exec(c.command ?? '') ?? [];
+    const move = RehearsalRows.move(c.command);
+    if (move) { app.rehearsal.take(move); return true; }
     if (page !== undefined) { SheetRows.turn(app, page); }
     else if (kind === 'read') { app.setState({ entry: at }); }
     else if (kind === 'whole') { SheetRows.whole(app, at); }

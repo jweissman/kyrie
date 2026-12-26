@@ -37,6 +37,7 @@ export class EngineAside {
     this.shown = frame; this.chart.follow();
     return frame;
   }
+  static next(log: { id: number }[]): number { return log.reduce((n, e) => Math.max(n, e.id + 1), 0); }
   static focus(command: string): boolean { return Focusing.is(command); }
   // The frame with the question asked of it (its resting scene's menu among it: MenuTree), the views its step draws
   // laid on its screen (QuestionAsked.drawn: a talk's counters), kept as the last told.

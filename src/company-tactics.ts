@@ -1,0 +1,49 @@
+import type { ArenaAbility } from 'kyr-lang';
+import type { BattleAbilities } from './battle-abilities';
+import { HeavyBlow } from './heavy-blow';
+import type { BattleState, CombatRole, Command, CompanyOrder, Fighter } from './model';
+import { Tactics } from './tactics';
+
+// The role is read from the equipped fighter's own options, so changing an arm or learning a spell can change it.
+export class CompanyTactics {
+  constructor(private readonly kit: BattleAbilities) {}
+  private static mends(a: ArenaAbility): boolean {
+    return a.effects.some(e => e.kind === 'heal' && (e.target === 'ally' || e.target === 'allies'));
+  }
+  role(f: Fighter): CombatRole {
+    const known = this.kit.listed(f.abilities.filter(id => !f.stock?.[id]));
+    if (known.some(a => CompanyTactics.mends(a))) { return 'healer'; }
+    if (known.some(a => HeavyBlow.screens(a))) { return 'protector'; }
+    return f.equipment.weapon?.missile ? 'skirmisher' : 'fighter';
+  }
+  private attacks(command: Command): boolean {
+    return !!this.kit.get(command.ability)?.effects.some(e => ['attack', 'damage', 'drain'].includes(e.kind));
+  }
+  choose(state: BattleState, legal: Command[], order: CompanyOrder): Command {
+    const actor = state.combatants.find(f => f.id === state.actor)!, role = this.role(actor);
+    const friends = state.combatants.filter(f => f.team === actor.team && f.hp > 0);
+    const incoming = Object.values(state.intents ?? {}).filter(c => this.attacks(c));
+    const threatened = friends.filter(f => incoming.some(c => HeavyBlow.falls(this.kit.get(c.ability)!, c, f)));
+    const heal = legal.filter(c => {
+      const a = this.kit.get(c.ability), target = friends.find(f => f.id === c.target);
+      return target && a && CompanyTactics.mends(a) && target.hp / target.maxHp <= (order === 'hold' ? .65 : .2);
+    });
+    if (role === 'healer' && heal.length) { return Tactics.choose(state, heal); }
+    if (order === 'hold') {
+      const guard = legal.filter(c => {
+        const a = this.kit.get(c.ability);
+        return a && threatened.some(f => f.id === c.target && (f.id === actor.id
+          ? HeavyBlow.guards(a) : HeavyBlow.screens(a)));
+      });
+      if (guard.length) { return Tactics.choose(state, guard); }
+    }
+    const strikes = legal.filter(c => this.attacks(c));
+    if (order === 'strike' && strikes.length) {
+      const foes = state.combatants.filter(f => strikes.some(c => c.target === f.id) && f.team !== actor.team);
+      const weakest = foes.sort((a, b) => a.hp - b.hp || Tactics.order(a.id, b.id))[0];
+      const aimed = role === 'skirmisher' && weakest ? strikes.filter(c => c.target === weakest.id) : strikes;
+      return Tactics.choose(state, aimed);
+    }
+    return Tactics.choose(state, legal);
+  }
+}

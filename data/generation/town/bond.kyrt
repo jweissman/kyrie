@@ -128,7 +128,7 @@
   Rule {t}_trust heard at {t}_shrine when trustsYou({t}_priest, party) once says {!trust} said by {t}_priest { }
   Topic {t}_along with {t}_priest "Ask {{t}_priest} whether {they} would come with you" when trustsYou({t}_priest, actor) and not willing({t}_priest, actor) and not travelsWith({t}_priest, actor) once {
     Says {!come}.
-    On discuss { Assert willing({t}_priest, actor). Set hire({t}_priest) to 0. }
+    On discuss { Assert willing({t}_priest, actor). Assert fightsAtYourWord({t}_priest, actor). Set hire({t}_priest) to 0. }
   }
   // Who minds the shrine while its keeper is away: Trader 2, who keeps its fire.
   Rule {t}_minded when travelsWith({t}_priest, party) and not tendsFor({dealer}, {t}_shrine) { Assert tendsFor({dealer}, {t}_shrine). }

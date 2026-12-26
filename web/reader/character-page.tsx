@@ -7,6 +7,7 @@ import { Told } from './stage/told';
 import { Words } from '../../src/presentation/words';
 import { Surfaces } from '../../src/presentation/surfaces';
 import { CompanyGoals } from './company-goals';
+import { CompanyTable } from './company-table';
 import { InventoryPage } from './inventory-page';
 import { Heroes } from '../../src/presentation/hero-shown';
 import { HeroPage } from './hero-page';
@@ -22,6 +23,7 @@ export class CharacterPage {
   static View({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, screen = frame.screen, page = app.menu.page, of = page?.of;
     const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!, exchange = frame.leaf.exchange;
+    if (page?.rehearsal) { return <CompanyTable.View page={page} party={screen.party} />; }
     if (page?.inventory) { return <InventoryPage.View app={app} page={page} member={m} />; }
     return (
       <article className="character" data-region="party" aria-label={`${m.name}: character`}>

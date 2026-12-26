@@ -33,7 +33,9 @@ describe('a swing that strikes several of one name', () => {
 const cellar = `
   Place cellar "the cellar" is room indoors.
   Person band "the rats" at cellar { Role "rats". Species rat. Numbers 4. Level 1. Lair cellar. }
-  Company party "You" of 2 at cellar.`;
+  Company party "You" of 2 at cellar.
+  Person friend "Aled's company" at cellar { Role "companion". Peaceable. }
+  Initially Assert joinedAs(member_party_2, friend). Initially Assert fightsAtYourWord(friend, party).`;
 describe('a turn of the company\'s own', () => {
   it('is told first, whatever answers it, at every question of a fight', async () => {
     const t = await Tiny.start(cellar, { horizon: ['conflict'], party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' },

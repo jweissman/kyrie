@@ -39,7 +39,10 @@ export class SheetCharacter {
       async () => {
         await d.key('Escape'); await d.key('Escape');
         const read = page.locator('.zx-rows [data-row="read"]');
-        while (!await read.count()) { await page.locator('.zx-rows [data-row="else"]').click(); }
+        for (let i = 0; i < 6 && !await read.count(); i++) {
+          await page.locator('.zx-rows [data-row="else"]').click();
+          await page.waitForFunction(() => !document.querySelector('.zx-rows .pressed'));
+        }
         await read.click();
       });
     await page.close();
@@ -80,6 +83,19 @@ export class SheetCharacter {
         await faces.nth(i).click(); await d.settle(); await SheetCharacter.still(page);
       });
     }
+  }
+  static async gathered(cam: SheetCamera, d: MonoDriver, caption: string, many: boolean) {
+    if (!many) { return; }
+    await cam.step('together', `The company together, ${caption}`, async () => {
+      const door = '.sheet-menu [data-choice="rehearsal"]';
+      for (let i = 0; i < 5 && !await d.page.locator(door).count(); i++) { await d.click('.sheet-menu [data-choice="else"]'); }
+      await d.click(door); await d.page.waitForSelector('.company-gallery'); await SheetCharacter.still(d.page);
+    });
+    await cam.step('rehearsal', `The company holds the line against its doubles, ${caption}`, async () => {
+      await d.click('[data-choice="trial:start-hold"]'); await d.page.waitForSelector('.trial-field');
+      await d.click('[data-choice="trial:play"]'); await d.page.waitForSelector('.trial-exchanges li');
+      await d.click('[data-choice="trial:pause"]'); await d.page.waitForSelector('[data-choice="trial:play"]');
+    });
   }
   static async walk(run: SheetRun): Promise<void> {
     for (const company of CharacterCompanies.all) {
@@ -137,7 +153,7 @@ export class SheetCharacter {
       await SheetCharacter.menu(cam, d, company.caption);
       await SheetCharacter.dressed(run, text, company.caption, company.id);
       await SheetCharacter.turned(cam, d, page, company.caption);
-      await page.close();
+      await SheetCharacter.gathered(cam, d, company.caption, company.members.length > 1); await page.close();
     }
   }
 }

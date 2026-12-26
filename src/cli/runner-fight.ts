@@ -55,7 +55,7 @@ export class RunnerFight {
     this.battle = battle;
     // One it would easily win is fought through, as the page's host fights it (Foregone).
     this.rest ||= Foregone.met(battle);
-    if (this.rest) {
+    if (this.rest || battle.company?.halted) {
       this.halted = this.pressed.halt(battle) && FightStopped.why(this.pressed, battle);
       if (!this.halted) { return Promise.resolve(Tactics.choose(battle.state, battle.legalCommands())); }
       this.rest = false;
@@ -122,6 +122,7 @@ export class RunnerFight {
         aspects: ['flee', 'demand'].includes(c.ability.id) ? [] : ['danger'],
         label: RunnerFight.called(b, c.ability, m.target, c.requiresTarget) + RunnerFight.stake(b, c.ability, m.target),
         ...RunnerFight.answers(b, c.ability).turns ? { guards: true as const } : {} })));
+    if (b.company && !b.company.direct) { return hand; }
     const turn = FightPace.turn(RunnerFight.name(b, state.actor), state.actor === state.you);
     // Fought on where the page offers it (FightPace.on): once the company has acted, or as good as won.
     const sides = { foes: state.combatants.filter(f => f.team !== 'fighters'),

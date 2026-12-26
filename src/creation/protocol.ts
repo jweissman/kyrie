@@ -300,6 +300,7 @@ export type Request =
   | { kind: 'story' }
   // The receipts of the commands done in the game in play (MT-24), for automation (OR-91's evidence).
   | { kind: 'receipts' }
+  | { kind: 'rehearsal'; move: string; bout?: number; revision?: number }
   // Whether the page kept the world it was sent (see the saved message): until it says so, the world is sent again.
   | { kind: 'kept'; key: string; ok: boolean }
   // What a developer needs to reproduce what is seen (the oracle, OR-1151): an OracleReport.

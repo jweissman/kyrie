@@ -1,3 +1,4 @@
+import { CompanyCommand } from '../../src/campaign/company-command';
 import { describe, expect, it } from 'bun:test';
 import { StandingTown as S } from '../support/standing-town';
 
@@ -121,9 +122,12 @@ describe('the path to companionship with the first town', () => {
     expect(along()).toBe(true);
     await t.play('^Ask Samwise whether she would come with you');
     expect(S.told(t)).toMatch(/Finnan will tend the fire\. I will come\./);
+    expect(CompanyCommand.of(t.campaign)).toEqual(new Set([t.campaign.partyIds[0]!]));
     const coin = S.coin(t, 'party');
     await t.play('^Ask Samwise to join the company');
     expect([S.holds(t, 'travelsWith', k, 'party'), S.coin(t, 'party')]).toEqual([true, coin]);
+    expect(t.campaign.partyIds).toHaveLength(2);
+    expect(CompanyCommand.of(t.campaign)).toEqual(new Set(t.campaign.partyIds));
     await t.play('Wait a while');
     expect(S.holds(t, 'tendsFor', 't__oak_innkeeper', shrine)).toBe(true);
     // Broken: asked along at warmth (three), the negative pin fails.

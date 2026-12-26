@@ -1,5 +1,6 @@
 import type { Choice, Section } from '../presentation/choice-list';
 import type { MemberRow, Screen } from '../presentation/screen-types';
+import { RehearsalRows, type RehearsalView } from '../presentation/rehearsal-view';
 import type { Note, Notes } from './notebook';
 import { Notebook } from './notebook';
 import { Surfaces } from '../presentation/surfaces';
@@ -16,12 +17,13 @@ export interface SheetPage {
   id: string; ask: string; says: string[]; rows: Choice[]; list?: number; of?: string; back?: string;
   // The inventory and the particular thing in hand, inherited by its pages of acts.
   inventory?: { item?: string };
+  rehearsal?: 'ready' | RehearsalView;
   study?: 'abilities' | 'development';
   // The company by their faces, whose page it is chosen there: the page's rail, never among its rows.
   rail: Choice[];
 }
 // What the sheet that is open is of: one of the company, or the notes; and which of its pages.
-export interface SheetAt { member?: string; page?: string }
+export interface SheetAt { member?: string; page?: string; trial?: RehearsalView }
 
 // A page before its rows are laid: what it asks, and the choices on it, those with others under them each a page.
 interface SheetAsk extends Pick<SheetPage, 'inventory' | 'study'> { ask: string; choices: Door[]; of?: string; says?: string[]; list?: number }
@@ -49,8 +51,17 @@ export class SheetMenu {
     const rail = screen.party.length > 1 ? sections.find(s => s.id === 'members')?.choices ?? [] : [];
     const pages = this.laid({ ask: m.name, choices: this.folded(this.doors(screen, m, sections, notes)) });
     const page = this.found(pages, at.page, []);
+    if (page?.of === 'rehearsal') { return this.rehearsal(page, at.trial); }
     const companionPage = page?.inventory ? '#carries' : page?.study === 'abilities' ? '#read' : '';
     return page && { ...page, rail: rail.map(c => ({ ...c, command: `view:company:${c.id}${companionPage}` })) };
+  }
+  private static rehearsal(page: SheetPage, t?: RehearsalView): SheetPage {
+    const says = t ? [t.order === 'hold' ? 'Hold the line' : 'Strike together', ...t.lines,
+      t.outcome ?? `Next to act: ${t.fighters.find(f => f.id === t.actor)?.name ?? t.actor}`,
+      ...t.costs ?? [], ...t.fighters.map(f => `${f.name} · ${f.role} · ${f.hp}/${f.maxHp} HP · ${f.points}/${t.full} ready`)]
+      : ['Face your doubles with the gear and strength you have today. Wounds, spent spells and victories stay in rehearsal.'];
+    return { ...page, ask: t?.title ?? 'The company together', rehearsal: t ?? 'ready', says, rail: [], list: t?.list,
+      rows: [...t?.rows ?? RehearsalRows.orders(true), page.rows.at(-1)!] };
   }
   // The notes': each note one of a list (held up as a card where the client draws cards: PageHints.present), its own
   // page what is known of it and what can be done of it.
@@ -99,6 +110,8 @@ export class SheetMenu {
         tone: 'item' as const, children: things }] : [],
       ...deciding.slice(1),
       ...m.sheet ? [{ id: 'read', study: 'abilities' as const, label: 'Abilities and qualities', tone: 'member' as const, children: this.read(m) }] : [],
+      ...m.sheet && screen.party.some(p => p.hp > 0) ? [{ id: 'rehearsal', label: 'Gather the company',
+        tone: 'company' as const, children: [] }] : [],
       ...aims.length ? [{ id: this.aims, label: Notebook.titles.matter, tone: 'company' as const,
         says: aims.flatMap(n => this.aimed(n)), children: aims.flatMap(n => this.noted(n)) }] : []];
   }

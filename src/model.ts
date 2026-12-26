@@ -69,6 +69,8 @@ export interface Scenario {
   id: string; combatants: Fighter[]; abilities: ArenaAbility[]; moment?: Moment; terms?: Terms;
   // Played out only to be reckoned, never kept step by step (see Battle's rehearsed).
   rehearsed?: boolean;
+  // A rehearsal can test company orders on a readiness clock. Other encounters retain round initiative.
+  activeTime?: boolean;
 }
 // What a fight is for, when it is not lives, as the world says of the band (conflict.kyr): a bout to yielding, over
 // at the first fall and killing nobody (yields); a band that breaks and runs when half of it is down (breaks); a band
@@ -76,6 +78,12 @@ export interface Scenario {
 // Morale.shaken); and of those, a wary band, quick to run (skittish: a band of beasts loses heart at the first of
 // it to fall, Morale.due).
 export interface Terms { yields?: boolean; breaks?: boolean; morale?: boolean; skittish?: boolean }
+export type CompanyOrder = 'strike' | 'hold';
+export type CombatRole = 'healer' | 'protector' | 'skirmisher' | 'fighter';
+export interface Readiness {
+  tick: number; full: number;
+  fighters: { id: string; points: number; rate: number; role: CombatRole }[];
+}
 export interface Command { actor: string; ability: string; target: string }
 export type Outcome = Team | 'draw' | 'escaped';
 export type CombatEvent = (
@@ -153,6 +161,7 @@ export interface BattleState {
   barked?: string[];
   // The one who plays, by id: "you" in whatever is told of the fight (SecondPerson). None in a fight of no life's.
   you?: string;
+  clock?: Readiness;
   // A bout: no one in it is killed (its terms' yields, Morale.yielded), so no blow in it is told as a kill.
   bout?: true;
 }

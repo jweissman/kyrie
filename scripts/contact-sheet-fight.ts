@@ -57,12 +57,25 @@ export class SheetFight {
           + `${faults.length} faults`
           + faults.map(f => `\n  ${f}`).join(''));
       });
-      if (!zx) { await SheetFight.ahead(page, d, cam, foes); await SheetFight.answer(page, d, cam); }
+      if (!zx) {
+        await SheetFight.orders(cam, d);
+        await SheetFight.ahead(page, d, cam, foes);
+        await SheetFight.answer(page, d, cam);
+      }
       // KYRIE_FIGHT_BLOWS=1: the fight fought on by the company's own tactics (T), its first blows told and then its
       // end, the way on under it (OR-8004: on a phone the newest lines and the end had been drawn twice in one view).
       if (process.env.KYRIE_FIGHT_BLOWS && !zx) { await SheetFight.blows(page, d, cam); }
       await page.close();
     }
+  }
+  static async orders(cam: SheetCamera, d: MonoDriver) {
+    const row = '[data-choice="ability:company_hold"]', menu = d.page.locator('.fight .hand-menu');
+    if (!await menu.locator(row).count()) { return; }
+    await cam.step('orders', 'The company waits for a formation order', async () => {
+      await menu.locator(row).focus();
+    });
+    await menu.locator(row).click(); await d.settle();
+    await d.page.waitForSelector('.fight .hand-menu');
   }
   static async fits(page: Page, what: string): Promise<void> {
     const faults = await FightFit.faults(page, false);

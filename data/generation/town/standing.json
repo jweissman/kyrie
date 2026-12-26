@@ -10,7 +10,7 @@
       "rung": "{P} rings the bell over {recipient} and says the god's name. The sound goes out over the green.",
       "warm": "'Come by the fire when you are passing,' says {P}.",
       "trust": "{P} looks at you a long while. 'I would trust you with the shrine's own box.'",
-      "come": "'I have wanted to see under the stones since {D}'s mother went down,' says {P}. '{D} will tend the fire. I will come.'"
+      "come": "'I have wanted to see under the stones since {D}'s mother went down,' says {P}. '{D} will tend the fire. I will come. In a fight, give me the word.'"
     },
     "droll": {
       "lacks": "'It is a fine shrine, if you like rain on your head,' says {P}. 'The bell went the night the last keeper did. Ask {D} who had it.'",
@@ -21,7 +21,7 @@
       "rung": "{P} rings the bell over {recipient}, rather loudly. 'The god is a little deaf.'",
       "warm": "'You need not knock, another time,' says {P}. 'Nobody else does.'",
       "trust": "'I would lend you the god's own lamp,' says {P}. 'Do not ask for it.'",
-      "come": "'I would like to see you come back up,' says {P}. '{D} can tend the fire. I will come.'"
+      "come": "'I would like to see you come back up,' says {P}. '{D} can tend the fire. I will come. In a fight, give me the word.'"
     },
     "grim": {
       "lacks": "'The roof leaks and the lamp is dry,' says {P}. 'The bell went the night the last keeper did. Ask {D} who had it.'",
@@ -32,7 +32,7 @@
       "rung": "{P} rings the bell over {recipient} and says the god's name, low.",
       "warm": "'I do not like strangers,' says {P}. 'Come in when you like.'",
       "trust": "{P} nods to you, once. 'You do what you say.'",
-      "come": "'The dead under the stones took the last keeper,' says {P}. '{D} will tend the fire. I will come.'"
+      "come": "'The dead under the stones took the last keeper,' says {P}. '{D} will tend the fire. I will come. In a fight, give me the word.'"
     }
   },
   "asks": {

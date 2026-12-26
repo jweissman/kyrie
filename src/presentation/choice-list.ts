@@ -401,7 +401,7 @@ export class ChoiceList {
     if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: [this.onward] }]; }
     if (!c.ours) { return []; }
     const risen = FightStakes.risen(c.abilities);
-    const titles: Record<string, string> = { strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', abilities: 'Abilities', spells: 'Spells',
+    const titles: Record<string, string> = { orders: 'Company orders', strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', abilities: 'Abilities', spells: 'Spells',
       carried: 'What you carry', words: 'Words', other: 'Defend, wait or withdraw' }, dire = ['grave', 'deadly'];
     // A fight the company's blows barely bite, by the third round, offers its way out on the hand, saying why (out;
     // OR-1858: FightTurn); one reckoned grave or deadly among its other rows, not behind Other (away; OR-1391), its
@@ -432,7 +432,7 @@ export class ChoiceList {
   }
   private static readonly last = ['defend', 'wait', 'flee'];
   private static readonly kinds: Record<string, string> = { melee: 'strike', ranged: 'strike', demand: 'words',
-    defend: 'other', wait: 'other', flee: 'other' };
+    company_strike: 'orders', company_hold: 'orders', defend: 'other', wait: 'other', flee: 'other' };
   private static readonly onward: Choice = { id: 'onward', label: 'Go on', tone: 'way' };
   private static kind(a: CombatScreen['abilities'][number]): string {
     return ChoiceList.kinds[a.id] ?? (a.carried !== undefined ? 'carried' : a.spell ? 'spells' : 'abilities');
@@ -447,7 +447,7 @@ export class ChoiceList {
     const ends = ({ flee: 'ends the fight for all', demand: 'ends the fight if they yield' } as Record<string, string>)[a.id];
     const scope = ends ? `${a.odds === undefined ? '' : a.odds >= 1 ? 'sure, now · ' : `${this.odds(a.odds)} · `}${ends}` : a.targets.length ? ''
       : ({ party: 'the whole company', allies: 'every ally', enemies: 'every foe', all: 'everyone' } as Record<string, string>)[a.scope] ?? '';
-    const note = [a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
+    const note = [a.id === `company_${c.company?.order}` ? 'Current order' : '', a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
     const base = { id: `ability:${a.id}`, ...FightStakes.row(a), ...a.rank === undefined ? {} : { rank: a.rank }, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
       ...(note ? { note } : {}), ...SpellSchools.field([a.id]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }

@@ -34,11 +34,11 @@ export class BookStage {
     // What is read says at its foot where there is more of it (OR-9801).
     const read = useRef<HTMLDivElement>(null);
     const page = app.menu.page, inventory = page?.inventory, pack = inventory && !inventory.item;
-    const reading = [app.state.view, app.state.member, page?.study, inventory && (inventory.item ?? 'carries')].join(':');
+    const reading = [app.state.view, app.state.member, page?.rehearsal && 'rehearsal', page?.study, inventory && (inventory.item ?? 'carries')].join(':');
     Scrolled.useCue(read, reading);
     return (
       <div className="book-frame" id="page" {...folio ? { 'data-theme': folio } : {}}
-        {...map ? {} : { 'data-sheet': cards ? 'cards' : pack ? 'pack' : inventory ? 'inventory' : page?.study ?? 'read' }}>
+        {...map ? {} : { 'data-sheet': cards ? 'cards' : page?.rehearsal ? 'rehearsal' : pack ? 'pack' : inventory ? 'inventory' : page?.study ?? 'read' }}>
         <header className="book-head" {...PageFrame.slot('header')}>
           {/* Where the company is, said over what is read; the way back to it is the menu's last row (SheetMenu.scene,
               OR-8545). The country's map, which has no menu of rows, keeps its own word back. */}

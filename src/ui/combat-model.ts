@@ -62,10 +62,11 @@ export class CombatModel {
     const answers = new Map(choices.map(c => [c.ability.id, FightAnswers.of(state, actor!, c.ability)]));
     const screen: CombatScreen = {
       turn: state.turn, actor: state.actor, actorName: actor?.name ?? '', ours, outcome: state.outcome,
-      ...state.you ? { you: state.you } : {}, ...state.outcome ? {} : { whose: this.whose(state, actor?.name ?? '', ours) },
+      ...state.you ? { you: state.you } : {}, ...state.outcome ? {} : { whose: battle.company && !battle.company.direct
+        ? 'Give the company its orders' : this.whose(state, actor?.name ?? '', ours) },
+      ...battle.company ? { company: { direct: battle.company.direct, order: battle.company.order } } : {},
       ...foes.length && foes.every(f => f.face) ? { stage: 'portraits' as const } : {}, layout: 'field' as const,
-      foes,
-      allies: (side.get(true) ?? []).map(([, row]) => row),
+      foes, allies: (side.get(true) ?? []).map(([, row]) => row),
       abilities: choices.map(c => ({ id: c.ability.id, name: this.named(c.ability, actor),
         text: MechanicsText.full(c.ability, actor && Effects.context(actor)),
         cost: c.ability.cost ?? 0, price: MechanicsText.price(c.ability),
@@ -81,7 +82,7 @@ export class CombatModel {
         ...c.ability.effects.some(e => e.kind === 'flee') ? { odds: battle.flight() } : {},
         ...c.ability.id === 'demand' && actor ? { odds: battle.parley() } : {},
         ...actor?.stock?.[c.ability.id] ? { carried: actor.stock[c.ability.id]!.length } : {} })),
-      ...ours && !state.outcome ? this.unavailable(battle, actor!) : {},
+      ...ours && !state.outcome && (!battle.company || battle.company.direct) ? this.unavailable(battle, actor!) : {},
       ...moment ? { moment: battle.opening, reckoned: moment.text } : {},
       ...(moment ?? standing) ? { danger: (moment ?? standing)!.danger } : {},
       ...standing ? { standing } : {},
@@ -120,7 +121,7 @@ export class CombatModel {
     return FightRecord.kept(battle, [...earlier, ...RoundsTold.onset(battle), ...own].map((t, n) => ({ ...t, n })));
   }
   // What the fight cost each of the company, from its record (FightChange), never a client's memory of how they stood.
-  private static cost(events: readonly CombatEvent[], state: BattleState): string[] {
+  static cost(events: readonly CombatEvent[], state: BattleState): string[] {
     const ours = state.combatants.filter(f => f.team === 'fighters'), changed = FightChange.of(events, ours);
     return ours.map(f => FightChange.cost(changed.get(f.id)!, f.id === state.you ? { ...f, name: 'You' } : f));
   }

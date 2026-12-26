@@ -1,6 +1,8 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { EngineRehearsal } from '../../web/engine/engine-rehearsal';
+import { SheetMenu } from '../../src/frame/sheet-menu';
 import { Tiny } from '../support/tiny';
 import { HeroPage } from '../../src/frame/hero-page';
 import { Heroes } from '../../src/presentation/hero-shown';
@@ -25,11 +27,35 @@ describe('the hero page', () => {
     expect(HeroPage.of(t.screen)!.member).toBe(wenna!.id);
     expect(asked.hero.name).toBe('Odo');
     expect(asked.rows.map(r => [r.label, r.command])).toEqual([['Change gear and skills', `view:company:${odo!.id}`],
-      ['Turn to Wenna', `view:hero:${wenna!.id}`], ['Back', 'view:here']]);
+      ['Turn to Wenna', `view:hero:${wenna!.id}`], ['Gather the company', `view:company:${odo!.id}#rehearsal`], ['Back', 'view:here']]);
     // Alone, there is no one to turn to; a development waiting is said beside the row that spends it.
     const alone = HeroPage.of({ party: [{ ...wenna!, development: { left: 1 } as never }] })!;
     expect(alone.rows.map(r => [r.label, r.note])).toEqual([['Change gear and skills', 'a development to spend'],
       ['Back', undefined]]);
+  });
+  it('rehearses a mirror bout on the clock without changing the company or its save', () => {
+    const desk = new EngineRehearsal(), session = t.session, before = JSON.stringify(session.checkpoint());
+    const start = () => desk.take(session, { kind: 'rehearsal', move: 'start-hold' })!;
+    let frame = start();
+    const take = (move: string) => desk.take(session, { kind: 'rehearsal', move, revision: frame.revision, bout: frame.bout })!;
+    const ready = frame.fighters;
+    expect(ready).toHaveLength(4);
+    expect(SheetMenu.character(t.screen, [], { page: 'rehearsal', trial: frame })?.rows.at(-1)?.label).toBe('Back');
+    frame = take('play'); frame = take('pulse');
+    expect(frame.lines.length).toBeGreaterThan(0);
+    frame = take('pause');
+    expect(take('pulse')).toEqual(frame);
+    frame = take('orders'); frame = take('strike'); expect(frame.order).toBe('strike');
+    frame = take('play');
+    for (let i = 0; i < 100 && !frame.outcome; i++) { frame = take('pulse'); }
+    expect(frame.outcome).toBeTruthy();
+    const old = frame.bout;
+    frame = start();
+    expect(frame.fighters).toEqual(ready);
+    expect(desk.take(session, { kind: 'rehearsal', move: 'leave', bout: old })).toBeNull();
+    frame = take('play'); expect(frame.running).toBe(true);
+    desk.close();
+    expect(JSON.stringify(session.checkpoint())).toBe(before);
   });
   it('says the core alone: six attributes, three figures, and what made them in a line', () => {
     const hero = HeroPage.of(t.screen)!.hero;

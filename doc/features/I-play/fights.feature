@@ -1007,6 +1007,16 @@ Feature: Fights that cost
     Test: asks two things, Engage and the way out, and a third only where the foes would hear a call to yield
     Status: closed (28 Dec: DR-378)
 
+  Scenario: The company tries an order against its doubles without spending anything in play
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: rehearses a mirror bout on the clock without changing the company or its save
+
+  Scenario: A hireling acts on a company order while a sworn ally may choose a personal move
+    Spec: test/turn-structure.test.ts
+    In: commanding a live company
+    Test: gives the protagonist and a sworn ally their own blows and lets a hireling carry out the company order
+
   @OR-10930 @P2 @direction
   Scenario: A fight in active time, the company leaned by one order
     Wanted: Time flows and everyone acts in their own moment by their own judgement; the player sets anyone's next act

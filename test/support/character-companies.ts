@@ -35,7 +35,8 @@ export class CharacterCompanies {
       members: CharacterCompanies.pool.slice(3, 6).map(m => ({ ...m, level: 2 })) },
     { id: 'five', caption: 'a company of five at act II (fourth level): the figures earned, one by an old master\'s painting',
       members: CharacterCompanies.pool.slice(6, 11).map(m => ({ ...m, level: 4 })),
-      development: true, painted: { [CharacterCompanies.pool[10]!.name]: 'adventurer' } }];
+      development: true, painted: Object.fromEntries(['sitting-soldier', 'sitting-noblewoman', 'sitting-rogue',
+        'sitting-reader', 'adventurer'].map((art, i) => [CharacterCompanies.pool[i + 6]!.name, art])) }];
   private static kept = new Map<string, Promise<string>>();
   static save(company: CharacterCompany): Promise<string> {
     const had = CharacterCompanies.kept.get(company.id);

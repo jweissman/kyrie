@@ -461,6 +461,7 @@ export interface RegionChart {
     across?: Record<string, string> };
 }
 export interface CombatScreen {
+  company?: { direct: boolean; order: import('../model').CompanyOrder };
   turn: number; actor: string; actorName: string; ours: boolean; outcome: string | null;
   // The one who plays, by the fighter they are; and whose turn it is, in words ("Your turn", "The rat acts"), none
   // once it is over.

@@ -63,7 +63,7 @@ export class FightMoves {
         go={go} more={() => turn(leaf + 1)} room={room} said={said} /></div>;
     }
     const strike = sections.find(s => s.id === 'strike')?.choices[0];
-    const words = new Set(['away', 'words'].flatMap(id => sections.find(s => s.id === id)?.choices ?? []).map(c => c.id));
+    const words = new Set(['away', 'words', 'orders'].flatMap(id => sections.find(s => s.id === id)?.choices ?? []).map(c => c.id));
     return <div className="hand">
       <div className="hand-menu" role="toolbar" aria-label="What you can do">
         {(first?.rows ?? []).map(c => {
@@ -84,7 +84,7 @@ export class FightMoves {
           if (c.stake || words.has(c.id) || at === FightHand.threshold) {
             return <ChoiceRow.Button key={c.id} className="move" data={{ action: 'words', choice: c.id }} act={c.id}
               onClick={() => take(c)} events={note(c)} label={Typography.curl(Words.shown(c.label))}
-              {...at === FightHand.threshold && c.note ? { aside: Typography.curl(c.note) } : FightMoves.stake(c)} />;
+              {...(at === FightHand.threshold || sections.find(s => s.id === 'orders')?.choices.includes(c)) && c.note ? { aside: Typography.curl(c.note) } : FightMoves.stake(c)} />;
           }
           // The fight's pace, the contract's own acts (FightPace.of): the fight fought on, a row beside the blow that
           // says what stops it; one turn left to its fighter's tactics, quieter, at the menu's foot.

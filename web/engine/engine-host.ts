@@ -12,7 +12,7 @@ import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src
 import type { Battle } from '../../src/battle'; import { Travel } from '../../src/session/travel';
 import type { Command } from '../../src/model';
 import type { Screen } from '../../src/presentation/screen-types';
-import { Creation } from './creation'; import { EngineRepeat } from './engine-repeat';
+import { Creation } from './creation'; import { EngineRehearsal } from './engine-rehearsal'; import { EngineRepeat } from './engine-repeat';
 import { EngineCreation, type CreationState } from './engine-creation';
 import type { CreationChoice } from '../../src/creation/creation-flow'; import { Foregone } from '../../src/ui/foregone';
 import { EngineStarts, type Starting } from './engine-starts';
@@ -48,6 +48,7 @@ interface Context { said: string; move: boolean; named: boolean; way?: string; t
 // The engine's side of play. It holds the one PlaySession, carries out what the player chose, and answers with a
 // frame: everything the page draws. A fight pauses on each of the company's turns until the page sends a choice.
 export class EngineHost {
+  private readonly rehearsal = new EngineRehearsal();
   // Whether a game is kept after each frame. A spec worker keeps none unless it proves keeping: each keying held its
   // world for seconds, and a spec of many lives piled them to some 3 GB (OR-7963; test/support/lean-caches).
   static keeps = true; private session?: PlaySession;
@@ -91,6 +92,7 @@ export class EngineHost {
   // The game begun, for a client in the same process (the terminal) that plays it on the same session.
   get played(): PlaySession | undefined { return this.session; } warm() { this.starts.warmRules(); }
   async handle(request: Request): Promise<unknown> {
+    if (request.kind === 'rehearsal') { return this.busy !== undefined || this.turn ? null : this.rehearsal.take(this.session, request); }
     EngineHost.live?.add(this); this.up.still = false;
     // What a developer needs to reproduce what the player sees (the oracle, OR-1151): asked, it changes nothing, not
     // even the danger reckoned ahead is let go for it.
@@ -209,7 +211,7 @@ export class EngineHost {
     // aim taken up as the first act after an opening with no act of its own, the order's and the debt's, put the whole
     // opening back up, prologue and all; "I genuinely thought the game was broken").
     if (command.startsWith('follow:')) {
-      const done = await session.command({ key: command, quiet: true }); this.kept(done); this.crossed = true;
+      const done = await session.command({ key: command, quiet: true }); this.keeping(done); this.crossed = true;
       // Its question asked again over the line (what the scene tells: SceneTold, OR-2413).
       return this.asked(EngineAside.followed(this.afresh(), done.result.response));
     }
@@ -243,7 +245,7 @@ export class EngineHost {
       const telling = done.telling(); FlightMarks.mark('enacted');
       if (game !== this.game) { throw new Error('That game is no longer under way.'); }
       const { feedback, moved } = telling;
-      this.log.push(telling.entry({ ...context, id: this.next() }));
+      this.log.push(telling.entry({ ...context, id: EngineAside.next(this.log) }));
       // A choice made from an opened list is echoed as the action it was ("You buy a torch for Bran").
       const said = context.named ? feedback.attempt : context.said;
       // What the fight opened on as it began, not read again after it, which took what a rule said as it ended for it
@@ -270,7 +272,7 @@ export class EngineHost {
   // The game left for another: a fight of its that waits on the player is fought on by the game's tactics, so that its
   // command can end, and whatever it then does is written nowhere. The game begun or opened now.
   private abandon(): number {
-    const turn = this.turn;
+    const turn = this.turn; this.rehearsal.close();
     this.turn = undefined; this.fought = undefined; this.busy = undefined; this.working = Promise.resolve();
     this.bound = undefined; this.last = undefined; this.aside.forget();
     if (turn) { turn.resolve(Tactics.choose(turn.battle.state, turn.battle.plain(turn.battle.legalCommands()))); }
@@ -351,7 +353,6 @@ export class EngineHost {
     this.country = passed.country; this.resumed = passed.recap;
     this.framed(trail, this.settled(), trail.legs.length - 1);
   }
-  private next(): number { return this.log.reduce((n, e) => Math.max(n, e.id + 1), 0); }
   // Coming to a march-stone draws the country beyond it, the first time: some seconds, once, said while it lasts. It
   // is drawn as part of the command (see PlaySession.extend), so a replay of the game draws it too.
   // And what the world holds back within reach, taken up between frames (see EngineTakeUp).
@@ -541,9 +542,8 @@ export class EngineHost {
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
   protected readonly aside = new EngineAside(() => ({ session: this.session, screen: this.screen,
     acting: this.busy === this.game && !this.turn && this.working }), m => this.post(m), () => this.up.heard());
-  private readonly keeping = this.kept.bind(this);
   // A command of the session's own done (an aim followed, the focus), held as the last, and the game kept.
-  private kept(done: Commanded) { this.commanded = done; this.saving(); }
+  private readonly keeping = (done: Commanded) => { this.commanded = done; this.saving(); };
   protected asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }
   // The journey held, as the page shows it: where to, the way on from here leg by leg and how long; or, come to it
   // (by whatever way), none.

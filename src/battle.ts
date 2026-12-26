@@ -8,11 +8,12 @@ import { Effects, type EffectContext } from './effects';
 import { Fighting } from './rules/fighting';
 import { Morale } from './rules/morale'; import { ShakingOff } from './rules/shaking-off';
 import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
-import { Quarry } from './quarry'; 
+import { Quarry } from './quarry'; import { ReadyClock } from './ready-clock'; import { CompanyTactics } from './company-tactics';
+import type { CompanyFight } from './company-fight';
 import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
 import { BattleAbilities } from './battle-abilities'; import { BattleDraws } from './battle-draws';
 import { HeavyBlow } from './heavy-blow'; import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
-import type { BattleState, CombatEvent, Command, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
+import type { BattleState, CombatEvent, Command, CompanyOrder, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
 
 // Orsino's combat loop (Combat.round and Combat.turn): each round everyone rolls initiative (d20 + DEX modifier +
 // initiative bonus) and every untimed condition ticks down; on its turn a creature's cooldowns tick, a creature with
@@ -23,6 +24,7 @@ export class Battle {
   private departed: Fighter[] = [];
   private abilities: ArenaAbility[]; private expressions: Expressions; private kit: BattleAbilities;
   private readonly options: FightOptions;
+  private readonly active?: { clock: ReadyClock; tactics: CompanyTactics };
   private content: Content; private order: string[] = []; private draws: BattleDraws;
   private cursor = 0; private turn = 1;
   private outcome: Outcome | null = null; private history: CombatEvent[] = [];
@@ -47,9 +49,11 @@ export class Battle {
   private refused = 0;
   constructor(scenario: Scenario, seed: string, private maxTurns = 500, private lease?: CreatureLease) {
     if (!Number.isSafeInteger(maxTurns) || maxTurns < 1) { throw new Error('Invalid turn limit'); }
+    if (scenario.activeTime && !scenario.rehearsed) { throw new Error('Active time requires a rehearsal'); }
     this.moment = scenario.moment; this.rehearsed = !!scenario.rehearsed;
     // A rehearsal's are made for it alone (Battle.encounter), and need no copy.
-    this.fighters = scenario.rehearsed ? [...scenario.combatants] : structuredClone(scenario.combatants);
+    this.fighters = scenario.rehearsed && (!scenario.activeTime || lease)
+      ? [...scenario.combatants] : structuredClone(scenario.combatants);
     this.terms = scenario.terms ?? {}; this.upright = new Set(this.fighters.filter(f => f.hp > 0).map(f => f.id));
     // The catalog's abilities are never changed, so a fight over them reads them as they are; others are copied. What
     // the company carries to use up is fought with as abilities of this fight's own (see ItemCatalog.stock).
@@ -60,6 +64,10 @@ export class Battle {
       .map(id => [id, f] as const)))].filter(([id]) => !base.some(a => a.id === id))
       .map(([id, f]) => structuredClone(ItemCatalog.fought(f, id)!));
     this.abilities = carried.length ? [...base, ...carried] : base; this.kit = new BattleAbilities(this.abilities);
+    if (scenario.activeTime) {
+      const tactics = new CompanyTactics(this.kit);
+      this.active = { tactics, clock: new ReadyClock(f => tactics.role(f)) };
+    }
     this.options = new FightOptions(this.kit);
     try { BattleRoll.validate(this.fighters, this.abilities); } catch (error) { this.lease?.release(); throw error; }
     // One of no campaign's (an arena's) is of the catalog's kinds alone; a campaign's is leased from its store.
@@ -90,7 +98,7 @@ export class Battle {
   static encounter(store: CreatureStore, participants: Pick<EncounterParticipant, 'creatureId' | 'team'>[],
     options: { seed: string; abilities?: ArenaAbility[]; maxTurns?: number; environment?: string; laws?: string[];
       weary?: string[]; ready?: string[]; dark?: string[]; moment?: Moment; terms?: Scenario['terms']; ground?: string;
-      rehearsed?: boolean }): Battle {
+      rehearsed?: boolean; activeTime?: boolean }): Battle {
     const lease = store.acquire(participants.map(p => p.creatureId), !!options.rehearsed);
     try {
       // The laws of the place hold for everyone in the fight, for as long as it lasts.
@@ -109,7 +117,7 @@ export class Battle {
       });
       return new Battle({ id: 'encounter', combatants, abilities: options.abilities ?? Content.abilities,
         ...options.moment ? { moment: options.moment } : {}, ...options.terms ? { terms: options.terms } : {},
-        ...options.rehearsed ? { rehearsed: true } : {} },
+        rehearsed: options.rehearsed, activeTime: options.activeTime },
       options.seed, options.maxTurns ?? 500, lease);
     } catch (error) { lease.release(); throw error; }
   }
@@ -146,6 +154,7 @@ export class Battle {
     return { combatants, turn: this.turn, ...this.terms.yields ? { bout: true as const } : {},
       ...this.you ? { you: this.you } : {},
       actor: this.acting, outcome: this.outcome,
+      ...this.active ? { clock: this.active.clock.read(this.cursor, combatants, !!this.outcome) } : {},
       ...(this.intents.size ? { intents: Object.fromEntries([...this.intents].map(([id, c]) => [id, { ...c }])) } : {}),
       order: this.order.slice(this.cursor), ...this.barked.length ? { barked: [...this.barked] } : {},
       ...this.departed.length ? { departed: this.departed.map(f => ({ id: f.id, name: f.name })) } : {} }; }
@@ -157,6 +166,7 @@ export class Battle {
   previous?: { battle: Battle; onset: readonly string[] };
   // The one who plays, where one does (BattleState.you).
   you?: string;
+  company?: CompanyFight;
   get events(): CombatEvent[] { return structuredClone(this.history); }
   // What happened, uncopied, to be read only (three copies of a rehearsal's events had been a tenth of its cost).
   get record(): readonly CombatEvent[] { return this.history; }
@@ -171,16 +181,12 @@ export class Battle {
   parley(): number { return Parley.odds(this.actor(), this.fighters, this.refused); }
   legalCommands(): Command[] {
     if (this.outcome) { return []; }
-    if (this.impulse?.actor === this.actor().id) { return [{ ...this.impulse }]; }
-    return this.commandsFor(this.actor());
+    const own = this.impulse?.actor === this.acting ? [{ ...this.impulse }] : this.commandsFor(this.actor());
+    return this.company?.hand(own) ?? own;
   }
   // Orsino's control: the company commands its own unless they are turned (charmed); domination hands control to the
   // other side, so a dominated foe is the company's to command and a dominated companion is not.
-  playerControls(id: string): boolean {
-    const f = this.fighters.find(x => x.id === id), m = f && Effects.modifiers(f);
-    if (!f || !m) { return false; }
-    return (f.team === 'fighters' && !m.changeAllegiance) !== !!m.controlledActions;
-  }
+  playerControls(id: string): boolean { return FightOptions.control(this.fighters.find(x => x.id === id)); }
   // A creature acting at random (Orsino's randomActions) falls on one of the things it could do: never on getting away,
   // which a mind gone astray does not happen into (a confused pike had fled the company that was killing it).
   private impulsive(actor: Fighter) {
@@ -194,8 +200,15 @@ export class Battle {
   }
   // The automatic choice for whoever acts now: a creature carries out the intent it declared when the round began
   // if it still can (its target may have fallen, or it may be compelled), and otherwise does the best it can.
-  chosen(): Command {
-    const intent = this.intents.get(this.actor().id);
+  chosen(order?: CompanyOrder): Command {
+    const actor = this.actor(), automatic = this.company?.automatic;
+    if (automatic) { return automatic; }
+    const tactics = this.active?.tactics ?? this.company?.using(order);
+    if (tactics && actor.team === 'fighters' && this.playerControls(actor.id)) {
+      const legal = this.ungathered(this.plain(this.legalCommands()));
+      return tactics.choose(this.view, legal, order ?? this.company?.order ?? 'strike');
+    }
+    const intent = this.intents.get(actor.id);
     return intent && this.could(intent) ? { ...intent }
       : Tactics.choose(this.view, this.ungathered(this.plain(this.legalCommands())));
   }
@@ -353,17 +366,7 @@ export class Battle {
     this.expressions.keyed(`${this.rounds + 1}:morale`); this.rout();
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
-    const rolls = living.map(f => {
-      const m = Effects.modifiers(f), dice = this.expressions.keyed(`${this.rounds}:${this.draws.of(f.id)}:i`);
-      return { id: f.id, roll: Fighting.d20(() => dice.number('1d20'), m)
-        + Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0) };
-    });
-    rolls.sort((a, b) => b.roll - a.roll);
-    // In the moment, the side that saw the other first goes first, each in the order it rolled.
-    if (this.opening) {
-      const ours = this.moment === 'seen' ? 1 : -1;
-      rolls.sort((a, b) => (this.first(b.id) - this.first(a.id)) * ours);
-    }
+    const rolls = this.draws.initiative(living, this.expressions, this.rounds, this.opening);
     this.order = rolls.map(r => r.id);
     this.cursor = 0;
     this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);
@@ -374,9 +377,10 @@ export class Battle {
     }
     this.declare();
     // A heavy blow is gathered, and lands, before anyone else acts in the round (HeavyBlow).
-    this.order = rolls.sort((a, b) => Number(this.heavy(b.id)) - Number(this.heavy(a.id))).map(r => r.id);
+    const active = this.active;
+    this.order = active ? active.clock.round(living, rolls, this.opening)
+      : rolls.sort((a, b) => Number(this.heavy(b.id)) - Number(this.heavy(a.id))).map(r => r.id);
   }
-  private first(id: string): number { return Number(this.fighters.find(f => f.id === id)?.team === 'fighters'); }
   // Combat.round: a foe that has turned to flight leaves before anyone rolls, and what it summoned goes with it; and
   // a band that breaks, broken (see Morale).
   private rout() {
@@ -420,9 +424,7 @@ export class Battle {
   }
   // Combat.turn's start: cooldowns tick; a creature with noActions loses the turn.
   // A kind's own actions a turn (Orsino's monsterAttacksPerTurn: an owlbear's two, a dragon's three); one for people.
-  static actionsOf(f: Fighter): number {
-    return FighterBody.of(f)?.actions ?? 1;
-  }
+  static actionsOf(f: Fighter): number { return FighterBody.of(f)?.actions ?? 1; }
   private startTurn() {
     while (!this.outcome) {
       // Whatever is drawn in a turn is drawn from its drawer's own stream for the round (OR-6302).
@@ -453,14 +455,10 @@ export class Battle {
   // A guard stands, over a companion or for oneself, until the guard's own next turn.
   private standDown(guard: Fighter) {
     for (const f of this.fighters) {
-      if (!f.statuses.some(s => Battle.guarding(s, guard))) { continue; }
-      f.statuses.filter(s => Battle.guarding(s, guard)).forEach(s => { s.remaining = 0; });
-      Effects.expire(f, s => Battle.guarding(s, guard), this.context());
+      if (!f.statuses.some(s => HeavyBlow.guarding(s, guard))) { continue; }
+      f.statuses.filter(s => HeavyBlow.guarding(s, guard)).forEach(s => { s.remaining = 0; });
+      Effects.expire(f, s => HeavyBlow.guarding(s, guard), this.context());
     }
-  }
-  private static guarding(s: Fighter['statuses'][number], guard: Fighter): boolean {
-    const held = Effects.status(s.id);
-    return s.by === guard.id && !!(held.guard ?? held.braces);
   }
   private finishIfEliminated() {
     if (this.outcome) { return; }
