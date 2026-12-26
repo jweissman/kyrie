@@ -671,10 +671,10 @@ Feature: Aims and the gold thread
     In: an aim that has come to a stop
     Test: is not led back to where it stopped, and says so
 
-  Scenario: An aim that has come to a stop is led again once something but walking has been done
+  Scenario: An aim that has come to a stop is led again once something of what it waits on has changed
     Spec: test/small/gold-stops.test.ts
     In: an aim that has come to a stop
-    Test: is led again once something but walking has been done
+    Test: is led again once something of what it waits on has changed, and for nothing else done
 
   Scenario: An aim that has come to a stop is led back to less soon each time it comes to the same stop there
     Spec: test/small/gold-stops.test.ts
