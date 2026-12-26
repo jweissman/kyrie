@@ -126,9 +126,10 @@ export class AdventureHeads {
     return { bundle: `${dir}head/module.json`, files, read: lines };
   }
   // The head's files as they were derived before, kept where the process keeps its parses by the content of what they
-  // are derived from (the adventure's own texts, its mends, and what lowers its scripts), so that a world drawn reads
-  // the adventures and lowers none (OR-9821: 35 s of a cold drawing, and the lowerings held after). Its lines (read)
-  // are the fitting's alone, and are not kept.
+  // are derived from (the adventure's own texts, its mends, and what lowers its scripts) and by how its declarations
+  // are written (ModuleSource.mode: as values, or as their Kyr), so that a world drawn reads the adventures and lowers
+  // none (OR-9821: 35 s of a cold drawing, and the lowerings held after). Its lines (read) are the fitting's alone, and
+  // are not kept.
   private static async kept(base: BundleSource, country: Country): Promise<{ bundle: string;
     files: Record<string, string> }> {
     const store = ParseCache.store;
@@ -138,7 +139,7 @@ export class AdventureHeads {
     const shared = [SceneModules.phrasesPath, SceneModules.namesPath].map(p => base.resolve(p));
     const texts = await Promise.all([...own, ...shared].map(p => base.read(p)));
     const from = [country.marker, JSON.stringify(this.fitted[country.id]), manifest, ...texts];
-    const key = `\u0006head:${store.edition ?? ''}:${TextHash.of(from.join('\u0001'))}`;
+    const key = `\u0006head:${store.edition ?? ''}:${ModuleSource.mode}:${TextHash.of(from.join('\u0001'))}`;
     // Kept under each file's name alone, wherever the adventure lies (KeptFiles: every checkout reads the one kept).
     const dir = `${path.replace(/[^/]*$/, '')}head/`;
     let files = store.get(key) as unknown as Record<string, string> | undefined;
