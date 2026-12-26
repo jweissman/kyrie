@@ -17,12 +17,11 @@ export class Strangers {
   static readonly word = 'someone';
   // Told apart where there are more than one ("Talk to someone", "Talk to someone else").
   private static readonly words = new Set([this.word, 'someone else', 'another']);
-  private static readonly none: ReadonlyMap<string, string> = new Map();
   // Each of them by the word they are called by.
   static of({ campaign }: Of): ReadonlyMap<string, string> {
     return PlayerRevision.of(campaign).reading('strangers', () => {
       const view = PlayerView.observe(campaign);
-      if (!view.observations.some(o => o.id === Presence.darkness.id)) { return this.none; }
+      if (!view.observations.some(o => o.id === Presence.darkness.id)) { return new Map<string, string>(); }
       const recall = CompanyRecall.of(campaign), stake = Stakes.of(campaign), knowing = Knowing.of(campaign);
       const strange = view.present.filter(p => !p.state && p.members?.length === 1 && this.person(p.members[0]!.raceId)
         && !recall.talkedTo(p.id) && !recall.sighted(p.id) && !stake.has(p.id)
