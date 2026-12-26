@@ -2680,6 +2680,18 @@ The owner passed on a review of main at 79405209ad. It holds two milestones done
 - **The verdict is read at one revision,** as DR-467 has it. The first such reading is of 79405209.
 Source: asks/2026-12-26-one-meaning-and-measured-cost.md. Adds to: DR-467, DR-437, DR-439. Capability: I-play/gold-thread.feature.
 
+### DR-471 · What a world is, written once; and a homecoming that answers what was done · 2026-12-26 · active
+
+The owner passed on a second review of main at 79405209ad. It puts the save boundary first and what counts as success second. Most of both was built that afternoon and is not on main yet; what is taken from it is what was still missing. The lead's calls, which can be taken back:
+
+- **The save boundary** is built as the review asks (OR-7740): a room's file is its own life, beside its country, kept once by the digest of what it is. An ordinary command writes nothing of the country; a stop between the two leaves what stood last; a request made before a restart is answered as it was; a room kept whole by an earlier build is read as it is. Measured on s0: 2.6 MB a room beside one country of 18.8, where each room was 21.4, and a later command 155 ms where it was 811. **Not yet:** a country drawn in play is the room's own, and all 8 MB of it is written by every command after. It becomes an artifact of the room's, by its digest, written once.
+- **What counts as success** is the author's word `until` (OR-11551), and the act that ends an aim records whether it was met, lapsed or led on, and by what (OR-11552). The review's four cases are one spec, with a condition written out and by its name (test/small/aim-ended); the third, an aim set aside and taken up again, was added for it. A change with a name (OR-11271) waits still: the favour in Tethys did not ask for one.
+- **Which rule owns a price:** the toll's coin goes on once and comes off once, beside whatever a haggle or thanks did, as the review has it. The separate parts of a price are not kept: both orders, two roads, the least price and a restart agree without them.
+- **A homecoming answers what was done.** Whoever sent the company to a ruin hears that it went, and says the same whatever happened there. They are to answer the outcome: what lived there dead or left, its treasure brought or not; and offer something that may be passed by (OR-12078). This comes before any further aim is written, and before the next outing (OR-11670), which it leads to.
+- **The heir's debt is nine thousand of the ten** (OR-12062, from the blind run of the same day). A hundred could not be failed. After the fifth day an heir has a thousand at most, ten times another life's purse and no longer a hundred times. The owner's purse of ten thousand stands, and so does buying widely, for four days or at the house's cost.
+- **`kyr-world` waits,** as DR-470 has it: the artifact on the disk is the first thing that is world and not turn, and need not settle what a prepared country is.
+Source: asks/2026-12-26-save-boundary-first.md. Adds to: DR-470, DR-467. Capability: VI-platform/saves.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

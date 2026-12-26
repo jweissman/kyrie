@@ -65,6 +65,16 @@ ${given}  }
     expect(t.journey.holds('knows', 'party', id('hearing_known'))).toBe(true);
   };
 
+  // Named among those on the green, she had nothing to be said to her (OR-12063).
+  it('his neighbour has her say, to whoever asks before anything is known, and the gold goes on from it', async () => {
+    const broken: string[] = [], t = await start();
+    await played(t, broken, `Ask ${name(t, 'accuser')} what she swore`);
+    expect(t.journey.latest).toContain("'It's in a sack by the lock-up's door. Go and look.'");
+    expect(['cry', 'charge_known', 'cord_known'].map(f => t.journey.holds('knows', 'party', id(f)))).toEqual([true, true, false]);
+    Pursuit.follow(t.campaign, id('trial_look'));
+    t.look();
+    expect([t.gold.length, broken]).toEqual([1, []]);
+  });
   it('the cord on what was found read, his neighbour is shamed out of the charge before the green', async () => {
     const broken: string[] = [];
     const t = await there(broken);
