@@ -122,8 +122,10 @@ export class SheetCensus {
     return this.bearings[id ?? ''] ?? /^$/;
   }
   private static readonly bearings: Record<string, RegExp> = {
-    Restrictions: /^mod:(noActions|noSpellcasting)$/,
-    'Strikes with': /^(weapon|score:strength|score:dexterity|mod:bonusDamage|mod:bonusMeleeDamage)$/, 'To land a blow': /^(toHit|level)$/, Armour: /^(ac|worn)$/,
+    Restrictions: /^mod:(noActions|noSpellcasting|noMissiles)$/,
+    'Unsteady aim': /^mod:missChance$/, 'Missile cover': /^mod:rangedConcealment$/, Sight: /^mod:seeInvisible$/,
+    'Strikes with': /^(weapon|score:strength|score:dexterity|mod:bonusDamage|mod:bonusMeleeDamage|mod:weaponPenalty)$/,
+    'To land a blow': /^(toHit|level)$/, Armour: /^(ac|worn)$/,
     'To be struck': /^ac$/, 'Hit points': /^(hp|maxHp)$/, Drained: /^level$/,
     'Each level adds': /^(hitDie|score:constitution)$/, 'To act first': /^initiative$/,
     'Hurt less by': /^mod:resistances$/, 'Hurt more by': /^mod:resistances$/, 'Not hurt by': /^mod:immune$/,

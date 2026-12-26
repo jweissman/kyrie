@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.16.0: `Effect` can limit a group to a fixed number or one per several levels, roll a pool of Hit Dice and end every dispellable condition. `Save.lesserStatus` leaves a different condition on a successful save.
 - 0.15.0: `Effect` supports group budgets, target limits, greater dispels, escape checks and survival damage. `Save.leaveOne` can keep a target alive. World travel can compare two places with `samePlane`.
 - 0.14.0: a Place says nowhere where on a map it is: `at x, y` is refused, at its line, saying what to write instead (what the place is within, its ways, its depth), and `PlaceDefinition.grid` and the `grid` of `ModuleSource.place` are gone; `scripts/coordinates-out.ts` takes them out of what was written with them.
 - 0.13.4: a way may say which side its far end lies on, for the drawing of a map alone (`Passage … between the_clear and field_north running north`, an `Entity …: passage` the same; `Entity.runs`, `PassageSpec.runs`): one of the eight sides, and nothing of play reads it.

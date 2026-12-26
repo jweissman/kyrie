@@ -1,3 +1,4 @@
+import { Conditions } from '../ports/conditions';
 import { CharacterFacts } from './character-facts';
 import { Identities } from './identities';
 import { Callings } from '../ports/callings';
@@ -22,6 +23,15 @@ export class ActorValues {
     return modifier < 0 ? 0 : modifier < 2 ? 1 : modifier < 4 ? 2 : 3;
   }
   static hitDice(actor: Fighter): number { return CharacterFacts.given.hitDice(actor); }
+  static scores(fighter: Fighter, m: Partial<Record<Attribute, number>> = {}): Record<Attribute, number> {
+    const out = {} as Record<Attribute, number>;
+    for (const a of ActorValues.attributes) { out[a] = Math.max(1, fighter[a] + (m[a] ?? 0)); }
+    for (const s of fighter.statuses) {
+      const fixed = Conditions.of(s.id)?.fixes;
+      if (fixed) { Object.assign(out, fixed); }
+    }
+    return out;
+  }
   static of(actor: Fighter, bonusSpellDC: number): Record<string, number> {
     const hitDice = this.hitDice(actor);
     return { strength: actor.strength, dexterity: actor.dexterity, intelligence: actor.intelligence,

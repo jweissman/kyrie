@@ -1,9 +1,15 @@
+import { Conditions } from '../ports/conditions';
 import type { Fighter } from '../model';
 import { Effecting } from './effecting';
 import type { ConditionInstance } from '../creature';
 import type { EffectContext } from '../effect-context';
 
 export class Dispel {
+  static breakOnDamage(target: Fighter, context: EffectContext) {
+    for (const s of target.statuses) {
+      if (Conditions.of(s.id)?.breakOnDamage) { this.counter(s.id, target, context); }
+    }
+  }
   // Slow and Haste each spend the cast lifting the other.
   static counter(id: string | undefined, target: Fighter, context: EffectContext): boolean {
     if (!id || !target.statuses.some(s => s.id === id)) { return false; }
@@ -17,7 +23,9 @@ export class Dispel {
     return dispellable ? { dispellable: true, casterLevel,
       ...context.spellCastId ? { dispelGroup: context.spellCastId } : {} } : {};
   }
-  static conditions(statuses: ConditionInstance[], context: EffectContext, cap: 10 | 20 = 10): ConditionInstance[] {
+  static conditions(statuses: ConditionInstance[], context: EffectContext, cap: 10 | 20 | 'all' = 10):
+    ConditionInstance[] {
+    if (cap === 'all') { return statuses.filter(s => s.dispellable); }
     const groups = new Map<string, ConditionInstance[]>();
     for (const status of statuses.filter(s => s.dispellable)) {
       const key = status.dispelGroup ? `cast:${status.dispelGroup}`

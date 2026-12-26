@@ -9,8 +9,15 @@ import { WeaponMagic } from './weapon-magic';
 import { FixedStatBlock } from './fixed-stat-block';
 import { SpellResistance } from './spell-resistance';
 
+type Pursuit = NonNullable<Condition['pursuit']>;
+type Attempt = { caster: Fighter; foe: Fighter; bonus: number; context: EffectContext };
 // Wards that depend on the two people in a blow. A hand follows the chosen enemy. Only its caster has cover.
 export class StrikeMagic {
+  static saveBonus(target: Fighter, context: EffectContext): number {
+    if (!context.spell) { return 0; }
+    return target.statuses.reduce((best, s) => Math.max(best, Conditions.of(s.id)?.spellSave ?? 0), 0);
+  }
+
   static combatant(fighter: Fighter): Combatant {
     const engine = Effecting.given, scores = engine.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter, scores);
     let shieldedFromMe: string[] | undefined;
@@ -37,35 +44,58 @@ export class StrikeMagic {
     }
   }
   // One attempt on the marked foe's turn. A miss or a lost contest leaves the hand until its clock expires.
-  static crush(foe: Fighter, context: EffectContext) {
+  static pursue(foe: Fighter, context: EffectContext) {
     if (!context.expressions || !foe.hp) { return; }
     for (const s of foe.statuses) {
-      const strike = Conditions.of(s.id)?.strike;
-      if (!s.by || strike?.when !== 'grapple') { continue; }
+      const rule = Conditions.of(s.id), force = rule?.pursuit;
+      if (!s.by || !force) { continue; }
       const caster = context.fighters.find(f => f.id === s.by);
       if (!caster || !foe.hp || Effecting.given.modifiers(foe).untargetable) { continue; }
       const bonus = (s.casterLevel ?? caster.level) + Fighting.statMod(s.amount ?? 10);
-      if (this.grapple(caster, foe, bonus, context)) {
-        this.harm(foe, strike, s.id, { ...context, actor: caster, castingLevel: s.casterLevel });
-      }
+      const cast = { ...context, actor: caster, castingLevel: s.casterLevel, spell: true,
+        source: { kind: 'ability' as const, id: s.id } };
+      const attempt = { caster, foe, bonus, context: cast };
+      const hit = this.contact(attempt, force, rule.name);
+      if (hit) { this.lands(attempt, force, hit === 'critical'); }
     }
   }
-  private static grapple(caster: Fighter, foe: Fighter, bonus: number, context: EffectContext) {
-    const dice = context.expressions!;
-    const hand = { level: 1, strength: 35, dexterity: 10, armorAc: 0, modifiers: {}, fixedToHit: bonus + 11,
-      weapon: { id: 'hand', name: 'Crushing Hand', type: 'force', damage: '2d6+12' } };
+  private static contact(at: Attempt, force: Pursuit, name: string) {
+    const { caster, foe, bonus, context } = at, dice = context.expressions!;
+    if (force.push) { return this.contest(at, force.push, 'push') && 'hit'; }
+    const hand = { level: 1, strength: 10, dexterity: 10, armorAc: 0, fixedToHit: bonus + force.attack,
+      modifiers: { criticalRangeIncrease: force.threat ? 20 - force.threat : 0 },
+      weapon: { id: context.source!.id, name, type: 'force', damage: '0' } };
     const defender = this.combatant(foe);
-    const hit = Fighting.touch(hand, defender, n => dice.number(`1d${n}`), false);
-    context.events.push({ ...hit, type: 'attack', turn: context.turn, actor: caster.id, target: foe.id,
-      touch: 'melee', weapon: hand.weapon.id, weaponName: hand.weapon.name });
-    if (!hit.success) { return false; }
-    const die = dice.number('1d20'), modifier = bonus + 16, rolled = die + modifier;
-    const opposing = foe.level + Fighting.statMod(defender.strength);
+    const hit = force.grapple ? Fighting.touch(hand, defender, n => dice.number(`1d${n}`), false)
+      : Fighting.attack(hand, defender, () => dice.number('1d20'), () => dice.number('1d100'));
+    const critical = !!force.threat && hit.critical;
+    context.events.push({ ...hit, critical, type: 'attack', turn: context.turn, actor: caster.id, target: foe.id,
+      ...force.grapple ? { touch: 'melee' as const } : {}, weapon: hand.weapon.id, weaponName: name });
+    if (!hit.success || (force.grapple && !this.contest(at, bonus + force.grapple, 'grapple'))) { return false; }
+    return critical ? 'critical' : 'hit';
+  }
+  private static contest({ caster, foe, context }: Attempt, modifier: number, skill: 'grapple' | 'push') {
+    const dice = context.expressions!, die = dice.number('1d20'), rolled = die + modifier;
+    const opposing = (skill === 'grapple' ? foe.level : 0) + Fighting.statMod(Effecting.given.scores(foe).strength);
     const difficulty = dice.number('1d20') + opposing;
     const success = rolled > difficulty || (rolled === difficulty && modifier > opposing);
-    context.events.push({ type: 'check', turn: context.turn, actor: caster.id, skill: 'grapple', stat: 'hand',
+    context.events.push({ type: 'check', turn: context.turn, actor: caster.id, skill, stat: 'hand',
       die, modifier, rolled, difficulty, success });
     return success;
+  }
+  private static lands({ caster, foe, bonus, context }: Attempt, force: Pursuit, critical: boolean) {
+    const engine = Effecting.given;
+    if (force.damage) {
+      const values = engine.context(caster, context.castingLevel), dice = context.expressions!;
+      const amount = dice.harm(force.damage, values) + (critical ? dice.harm(force.damage, values) : 0);
+      engine.apply({ kind: 'damage', damageType: 'force', amount: force.damage, target: 'enemy', triggers: false },
+        foe, amount, context);
+    }
+    if (!foe.hp) { return; }
+    const dc = 10 + (force.stun?.level ?? 0) + bonus - (context.castingLevel ?? caster.level)
+      + (engine.modifiers(caster).bonusSpellDC ?? 0);
+    const status = force.stun && !engine.save(foe, 'fortitude', dc, context) ? force.stun.status : force.hold;
+    if (status) { engine.apply({ kind: 'apply', status, duration: 1, target: 'enemy' }, foe, 0, context); }
   }
   private static harm(target: Fighter, strike: NonNullable<Condition['strike']>, id: string, context: EffectContext) {
     const { damageType, amount } = strike, engine = Effecting.given;

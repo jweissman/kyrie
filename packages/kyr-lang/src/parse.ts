@@ -36,7 +36,7 @@ type EffectBody =
     target: Target; amount?: Amount; dispellable?: boolean;
     escape?: { stat: string; difficulty: number } }
   // pattern: Orsino's removeStatus, a case-insensitive pattern over condition names ("hidden|invisible", ".*").
-  | { kind: 'remove'; status: string; target: Target; pattern?: string; dispel?: true | 'greater' }
+  | { kind: 'remove'; status: string; target: Target; pattern?: string; dispel?: true | 'greater' | 'all' }
   | { kind: 'kill'; target: Target; survive?: Amount; stun?: string }
   | { kind: 'gain'; amount: Amount; resource: Resource; target: Target }
   | { kind: 'learn'; ability: string; target: Target }
@@ -53,7 +53,7 @@ type EffectBody =
 // again: what it lays is saved against again on each turn its holder loses to it (see ShakingOff). lesser: a success
 // lays what it lays all the same, for so many rounds (the SRD's partial: Cause Fear's one round shaken).
 export type Save = { stat?: string; kind?: string; difficulty: Amount; success?: 'negate' | 'half'; again?: true;
-  lesser?: number; leaveOne?: true };
+  lesser?: number; lesserStatus?: string; leaveOne?: true };
 // onResist: what a resisted spell save does to this damage. targetTrait: the effect only touches creatures with that
 // trait. targetWithoutTrait spares those bearing the trait. count: distinct living enemies drawn by
 // 'random enemies' (Orsino's randomEnemies), all of them if there are fewer. hitDice: how many Hit Dice
@@ -67,9 +67,10 @@ export type Save = { stat?: string; kind?: string; difficulty: Amount; success?:
 // (`tried(it, opening)`), which each reader binds in its own context: what the forecast and the world read of it.
 export type Effect = EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string;
   targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change;
-  count?: Amount; hitDice?: number;
+  count?: Amount; hitDice?: number; rolledHitDice?: Amount;
   // Choose the first creature and fill the remaining places in its zone. An area supplies its own group.
-  group?: { creaturesPerLevel: number } | { hitDicePerLevel: number; atLeastOne?: true } | { all: true };
+  group?: { creaturesPerLevel: number } | { levelsPerCreature: number } | { limit: number }
+    | { hitDicePerLevel: number; atLeastOne?: true } | { all: true };
   targetHitDice?: { min?: number; max?: number; casterMinus?: number };
   targetHp?: { min?: number; max?: number }; targetWithoutStatus?: string;
   chain?: { count: Amount; ratio: number }; touch?: 'melee' | 'ranged';

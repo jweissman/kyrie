@@ -500,6 +500,8 @@
           "slain"
         ],
         "worn_maddened": [
+          "fascinated",
+          "witless", "laughing", "broken_mind",
           "confused",
           "insane",
           "feebleminded",
@@ -508,6 +510,8 @@
           "mazed"
         ],
         "worn_marked": [
+          "thick_fog",
+          "halted_dead", "flickering", "rearward", "held_fast", "forceful_palm", "grasping_palm", "force_sword", "clenched_palm",
           "interposed", "crushing_grip",
           "prey",
           "sunmarked",
@@ -521,6 +525,8 @@
           "overreached"
         ],
         "worn_lowered": [
+          "sick_from_cloud",
+          "diminished", "despairing",
           "weakened",
           "major_weakened",
           "enfeebled",
@@ -562,6 +568,8 @@
           "high_ground"
         ],
         "worn_blessed": [
+          "animal_growth", "battle_rage",
+          "shield_disk", "lesser_globe", "greater_globe", "spell_shelter", "battle_form", "arrow_ward",
           "warm_shield",
           "blessed",
           "enchanted_weapon", "greater_enchanted_weapon",

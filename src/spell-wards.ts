@@ -1,18 +1,41 @@
+import type { Fighter } from './model';
 import type { ArenaAbility } from 'kyr-lang';
 import { Conditions } from './ports/conditions';
 import { Effects, type EffectContext } from './effects';
+import { Metamagic } from './rules/metamagic';
 import { Positions } from './rules/positions';
 
 // Spend the ward once for the entire spell. Turning changes the recipient, never the source or slot.
 // An effect redirected onto the caster still gets its saving throw, and cannot turn again.
 export class SpellTurning {
+  // A ward excludes only its bearer, even from an area. A targeted dispel can bring it down.
+  static ward(a: ArenaAbility, actor: Fighter | undefined, target: Fighter): string | undefined {
+    if (!a.spell || actor === target || !target.statuses.length) { return; }
+    for (const s of target.statuses) {
+      const c = Conditions.of(s.id), stop = c?.stopsSpell;
+      if (stop === undefined) { continue; }
+      if (typeof stop === 'string' ? stop === Metamagic.original(a.id) : a.spell.level <= stop
+        && !a.effects.some(e => e.kind === 'remove' && e.dispel && e.target === 'creature')) { return c!.name; }
+    }
+    return;
+  }
+  static admitted(cast: ArenaAbility, target: Fighter, context: EffectContext, blocked: Set<string>) {
+    if (blocked.has(target.id)) { return false; }
+    const ward = this.ward(cast, context.actor, target);
+    if (!ward) { return true; }
+    blocked.add(target.id);
+    context.events.push({ type: 'intercept', ward, turn: context.turn, actor: target.id,
+      target: context.actor?.id ?? Effects.sourceId(context) });
+    return false;
+  }
+
   static resolve(a: ArenaAbility, id: string, context: EffectContext): ArenaAbility {
     const actor = context.actor, level = a.spell?.level;
     if (!actor || !level || context.reflected || Positions.area(a) || !a.effects.length
       || a.effects.some(e => e.target !== 'enemy' || e.touch || e.chain || e.group || e.kind === 'cast')) { return a; }
     const foe = context.fighters.find(f => f.id === id);
     const ward = foe?.statuses.find(s => s.amount && Conditions.of(s.id)?.turnSpells);
-    if (!foe || !ward?.amount || actor.team === foe.team) { return a; }
+    if (!foe || !ward?.amount || actor.team === foe.team || this.ward(a, actor, foe)) { return a; }
     const enough = ward.amount >= level;
     ward.amount = Math.max(0, ward.amount - level);
     if (!ward.amount) {

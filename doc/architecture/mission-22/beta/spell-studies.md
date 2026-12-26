@@ -7,6 +7,29 @@ pick at that level. The other studies lead the list of lessons on advancement. W
 cantrip of its own, the first study supplies it. The test in test/spell-studies.test.ts checks each
 lesson against the spells a seventeenth-level caster knows or can learn.
 
+## The wizard list
+
+Of 375 Sor/Wiz titles, 189 have an arcane version at the listed level. The latest pass added
+39 titles and opened seven existing spells to wizards. The wizard table in the generated
+SRD manifest lists the remaining 186 by level. It includes the five universal spells. The
+largest gaps by school are Transmutation (37), Illusion (29), Conjuration (27) and Divination
+(24). Among the remaining titles, 15 need remote perception, 15 need object interactions
+and 14 need triggers. A triggered ward needs a place to stay, a test for its victim and a
+way to disarm it. Blight needs a plant creature to target.
+
+A sixth-level wizard can Scare two creatures of at most five Hit Dice each. A successful
+save leaves one round of shaking. Hypnotic Pattern rolls a single allowance for the burst.
+It takes the lightest creatures first, as do Circle of Death and Undeath to Death. A save
+does not return a creature’s share. Damage breaks fascination on the victim it hits. Both
+patterns and Rage use the time left after concentration ends. A caster cannot prolong them.
+
+Shield stops Magic Missile. The lesser globe stops incoming spells through level three,
+the greater through four. Each protects only the bearer. Targeted dispels can end a globe.
+Mage’s Disjunction clears dispellable effects in a rank, sparing ordinary conditions and
+equipment. The force spells follow one target. Forceful Hand drives it to the rear,
+Grasping Hand can hold it, Clenched Fist can stun it and Mage’s Sword attacks each turn.
+None has a separate body or can change targets. See test/arcane-migration.test.ts.
+
 ## Metamagic
 
 At advancement a mage, cleric or bard can be offered a feat if a spell they know and a slot
@@ -85,7 +108,7 @@ fifth slot, available at level nine. test/small/raise-afield.test.ts checks both
 
 ## Reading the comparison
 
-The 285 spell entries in the concordance cover 216 distinct SRD records. Both traditions can teach a spell.
+The 331 spell entries in the concordance cover 255 distinct SRD records. Both traditions can teach a spell.
 The comparison uses the wizard or cleric level where available. For 41 local adaptations
 test/srd-spell-structure.test.ts also checks the named alternative list. Those rows still fail the
 class-list comparison. The remaining catalog has no such match. The duration comparison samples
@@ -113,10 +136,11 @@ use the same groups, for example `path:route`.
 
 The clouds took the unmapped count from 401 to 398 of 605. Six field spells took it to 392.
 Fire Shield, Interposing Hand and Crushing Hand took it to 389.
-Of these, 303 appear on the wizard or cleric lists, 65 at level seven or higher on either list.
-The other 86 appear only on other lists. The field scan flags no missing rule for 130, yet the text
-can still require new behaviour. Of the 216 mapped titles, 80 still fall short on resolution,
-25 pass the measured fields and 111 also have play evidence. These checks cannot certify every
+The wizard pass took it to 350. Of these, 264 appear on the wizard or cleric lists,
+60 at level seven or higher on either list.
+The other 86 appear only on other lists. The field scan flags no missing rule for 111, yet the text
+can still require new behaviour. Of the 255 mapped titles, 99 still fall short on resolution,
+25 pass the measured fields and 131 also have play evidence. These checks cannot certify every
 clause of a spell.
 
 The journeys in test/field-magic.test.ts use one slot for the whole company. Greater Teleport
@@ -138,7 +162,7 @@ items share the combat reader for spell level and charges. The check uses a low-
 the hands of a high-level mage.
 
 - Of 16 remaining travel titles, 13 are on the two lists and seven are high level. A portal
-  still needs a return path. Defensive reactions have six high-level titles. Test a reflected
+  still needs a return path. Defensive reactions have five high-level titles. Test a reflected
   spell against another reflector and prove that a single casting terminates.
 - The 23 object interactions and 15 gear enchantments need object ownership and resistance
   rules. Test a locked possession against the will of its owner. Try the same lock again.
@@ -150,24 +174,28 @@ Fog Cloud, Acid Fog and Incendiary Cloud now leave an area in the chosen rank. T
 also has the first two. Casting counts as the first round. Each new round checks the occupants
 again, using the original caster's values and fresh saves. The caster is spared, companions are
 exposed and concealment is a flat 20%. The clock ends with the fight. Distance, wind, drift,
-slowed movement and damage to objects remain outside this model. Mind Fog and Stinking Cloud
-need exposure history and effects after exit. Grease and Web also need movement rules.
+slowed movement and damage to objects remain outside this model. Solid Fog blocks missiles.
+Stinking Cloud checks each living occupant until a save fails. Nausea then lasts through
+exposure and another 1d4 + 1 rounds. Mind Fog still needs to remember a successful save
+for the lifetime of the area. Grease and Web need movement rules.
 
 ## Checks for the spells already in play
 
 Read the Spells table from `bun scripts/srd-fidelity.ts` by SRD title. Count a title as passing
-resolution if any of its local versions passes. Among the 80 with no passing version, 23 appear at
-level seven or higher for wizards or clerics. The ninth-level cases are Meteor Swarm, Energy Drain
-and Freedom. Across all levels 46 have a save or difficulty discrepancy in every version. Check
+resolution if any of its local versions passes. Among the 99 with no passing version, 25 appear at
+level seven or higher for wizards or clerics. The ninth-level cases are Meteor Swarm, Mage’s Disjunction,
+Energy Drain and Freedom. Across all levels 58 have a save or difficulty discrepancy in every version. Check
 the list used to compute the difficulty and the timing of the save before changing a number.
 
-For 27 titles a version differs on just one resolution field. These are triage leads. The scan
+For 33 titles a version differs on just one resolution field. These are triage leads. The scan
 does not count clauses it cannot represent.
 
-- Thirteen differ on duration. Compare the spell clock and the lasting consequences separately.
+- Blink has one damage discrepancy. The SRD describes materializing inside a solid object.
+  The battle has no such movement.
+- Sixteen differ on duration. Compare the spell clock and the lasting consequences separately.
   For example, the first condition in Prismatic Spray has a clock, even though the spray is
   instantaneous. For Power Word Stun, check each hit point band against its own dice.
-- Ten differ on targeting. Test Scorching Ray against both one target and several, with separate
+- Twelve differ on targeting. Test Scorching Ray against both one target and several, with separate
   attack rolls. For Knock check the number of closures opened on a single object.
 - Four differ on attack delivery. Check Bestow Curse, Polymorph, Raise Dead and Irresistible Dance
   against the recipient's willingness. A touch range alone does not establish an attack roll.
@@ -179,9 +207,9 @@ following coverage. Count an SRD title once per list, even if its playable versi
 
 | Level | Sorcerer or wizard | Cleric |
 | --- | --- | --- |
-| 7 | 13 of 35 | 11 of 18 |
-| 8 | 13 of 35 | 6 of 17 |
-| 9 | 13 of 24 | 5 of 11 |
+| 7 | 15 of 35 | 11 of 18 |
+| 8 | 15 of 35 | 6 of 17 |
+| 9 | 14 of 24 | 5 of 11 |
 
 The four words now compare each creature’s Hit Dice with the actual caster level. They can catch
 friends. Aimed bursts stand in for the spread around the speaker. Banishment needs a home plane
@@ -189,10 +217,10 @@ for each creature. Energy Drain uses the same lasting drain as a wraith and omit
 saving throw. Greater Dispel Magic raises the targeted check's cap to twenty. It lacks area and
 counterspell modes. Freezing Sphere explodes at once and leaves water surfaces unchanged.
 
-Thirteen ninth-level titles across the two lists still lack a comparison. Gate, Astral Projection,
+Twelve ninth-level titles across the two lists still lack a comparison. Gate, Astral Projection,
 Etherealness and Teleportation Circle need travel and return rules. Imprisonment, Soul Bind and
-Refuge need persistent custody or a destination. The remaining titles are Mage’s
-Disjunction, Miracle, Prismatic Sphere, Shades, Storm of Vengeance and Wish.
+Refuge need persistent custody or a destination. The remaining titles are
+Miracle, Prismatic Sphere, Shades, Storm of Vengeance and Wish.
 
 ## The cycles
 

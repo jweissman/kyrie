@@ -1,4 +1,11 @@
 {
+  "bulls_strength_arcane": {"from": "bulls_strength", "list": "Sor/Wiz", "level": 2},
+  "eagles_splendor_arcane": {"from": "eagles_splendor", "list": "Sor/Wiz", "level": 2},
+  "owls_wisdom_arcane": {"from": "owls_wisdom", "list": "Sor/Wiz", "level": 2},
+  "life_drain_arcane": {"from": "life_drain", "list": "Sor/Wiz", "level": 3},
+  "curse_arcane": {"from": "curse", "list": "Sor/Wiz", "level": 4},
+  "resist_fire_arcane": {"from": "resist_fire", "list": "Sor/Wiz", "level": 2},
+  "magic_circle_chaos_arcane": {"from": "magic_circle_chaos", "list": "Sor/Wiz", "level": 3},
   "create_darkness_arcane": {"from": "create_darkness", "list": "Sor/Wiz", "level": 2},
   "greater_teleport_travel": {"from": "greater_teleport", "list": "Travel", "level": 7, "domain": "travel"},
   "mend_object_divine": {"from": "mend_object", "list": "Clr", "level": 0, "domain": "magic"},

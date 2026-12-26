@@ -1,3 +1,4 @@
+import type { Modifiers } from '../rules/modifiers';
 import type { ItemCatalog } from '../item-catalog';
 import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
@@ -13,6 +14,15 @@ import type { Creature } from '../creature';
 export interface Blow { name: string; damage: string; type: string; bonus: number; added: string; need: number;
   floor: boolean; mean: number }
 export class WeaponMeasure {
+  // Restrictions that the damage dice and the number needed on the d20 cannot show.
+  static conditions(m: Modifiers): { label: string; value: string }[] {
+    const limits = [m.noActions && 'cannot act', m.noSpellcasting && 'cannot cast spells',
+      m.noMissiles && 'missiles cannot land'].filter(Boolean);
+    return [...m.missChance ? [{ label: 'Unsteady aim', value: `${m.missChance} in a hundred blows go astray` }] : [],
+      ...m.rangedConcealment ? [{ label: 'Missile cover', value: `${m.rangedConcealment}% miss chance` }] : [],
+      ...m.seeInvisible ? [{ label: 'Sight', value: 'can see invisible creatures' }] : [],
+      ...limits.length ? [{ label: 'Restrictions', value: limits.join(', ') }] : []];
+  }
   static of(catalog: ItemCatalog, c: Creature): Blow {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), combatant = Effects.combatant(f), weapon = combatant.weapon;
     const missile = weapon.missile === true, stat = missile ? combatant.dexterity : combatant.strength;
@@ -20,11 +30,12 @@ export class WeaponMeasure {
     const need = Math.max(2, Fighting.thac0(f.level) - 10 - Fighting.toHit(combatant));
     // A number into the blow's own, a die beside it ("1d8 + 3 slashing", "1d8 + 2 + 1d4 slashing").
     const m = Effects.modifiers(f), extra = [m.bonusDamage, missile ? undefined : m.bonusMeleeDamage];
-    const bonus = own + extra.reduce<number>((n, x) => n + (typeof x === 'number' ? x : 0), 0);
+    const bonus = own - (m.weaponPenalty ?? 0) + extra.reduce<number>((n, x) => n + (typeof x === 'number' ? x : 0), 0);
     const added = extra.filter(x => typeof x === 'string' && x.trim()).map(x => ` + ${String(x)}`).join('');
     const harm = Math.max(1, this.dice(weapon.damage) + bonus + this.dice(added));
+    const lands = missile && m.noMissiles ? 0 : 1 - Math.min(100, m.missChance ?? 0) / 100;
     return { name: weapon.name, damage: weapon.damage, type: weapon.type, bonus, added, need,
-      floor: weapon.damageBonus !== undefined && bonus < 0, mean: harm * Math.min(1, (21 - need) / 20) };
+      floor: weapon.damageBonus !== undefined && bonus < 0, mean: harm * lands * Math.min(1, (21 - need) / 20) };
   }
   // The same member with another weapon in hand in place of theirs (the store's ware, as they would wield it).
   static wielding(catalog: ItemCatalog, c: Creature, kind: string): Blow {

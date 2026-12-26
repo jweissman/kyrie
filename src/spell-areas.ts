@@ -3,6 +3,7 @@ import type { BattleDraws } from './battle-draws';
 import type { BattleState, Fighter } from './model';
 import type { EffectContext } from './effect-context';
 import { Effects } from './effects';
+import { SpellTurning } from './spell-wards';
 import { Lasting } from './rules/lasting';
 import { Positions, type Zone } from './rules/positions';
 import { Targeting } from './rules/targeting';
@@ -28,9 +29,10 @@ export class SpellAreas {
   }
   private static repeatable(e: Effect): boolean {
     if ((e.target !== 'enemies' && e.target !== 'all') || e.group || e.touch || e.chain || e.when
-      || e.onResist || e.hitDice
+      || e.onResist || e.hitDice || e.rolledHitDice
       || e.targetHitDice?.casterMinus !== undefined || e.save?.again || e.count) { return false; }
-    return e.kind === 'damage' || (e.kind === 'apply' && e.duration === 1 && !e.clock
+    return e.kind === 'damage' || (e.kind === 'apply' && !e.clock
+      && (e.duration === 1 || (e.save !== undefined && !Lasting.problem(e.duration)))
       && !e.amount && !e.escape && Effects.status(e.status).lifetime === 'encounter');
   }
   read(): NonNullable<BattleState['areas']> {
@@ -58,10 +60,12 @@ export class SpellAreas {
     this.active = this.active.filter(area => --area.remaining > 0);
     for (const { ability, zone, caster } of this.active) {
       for (const e of ability.effects) {
-        if (e.kind !== 'apply' || e.save) { continue; }
+        if (e.kind !== 'apply' || (e.save && e.duration === 1)) { continue; }
         for (const f of this.occupants(zone, caster, living)) {
           const held = f.statuses.find(s => s.id === e.status);
-          if (held && Targeting.eligible(e, f)) { held.remaining = Math.max(2, held.remaining); }
+          if (!held || SpellTurning.ward(ability, undefined, f) || !Targeting.eligible(e, f)) { continue; }
+          // A lasting exposure rolls its recovery once. The countdown starts on leaving the area.
+          if (e.save) { held.remaining++; } else { held.remaining = Math.max(2, held.remaining); }
         }
       }
     }
@@ -77,9 +81,10 @@ export class SpellAreas {
         const key = `${round}:area:${turn}:${draws.of(caster)}:${ability.id}:${draws.of(f.id)}`;
         const expressions = context.expressions!.keyed(key);
         for (const e of ability.effects) {
-          if (!f.hp || !Targeting.eligible(e, f)) { continue; }
+          if (!f.hp || SpellTurning.ward(ability, undefined, f) || !Targeting.eligible(e, f)) { continue; }
           // Continuous cover does not lift and descend again at every round boundary.
-          const held = e.kind === 'apply' && !e.save && f.statuses.find(s => s.id === e.status);
+          const held = e.kind === 'apply' && (!e.save || e.duration !== 1)
+            && f.statuses.some(s => s.id === e.status);
           if (held) { continue; }
           apply(e, f, { context: tick, expressions, ability: ability.id });
         }

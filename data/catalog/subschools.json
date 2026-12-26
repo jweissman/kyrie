@@ -3,9 +3,11 @@
     "acid_spray", "dissolving_touch", "toxic_spray"
   ],
   "animation": [
+    "command_undead",
     "animate_animal", "animate_dead", "control_undead"
   ],
   "binding": [
+    "halt_undead",
     "entangle", "thorn_whip"
   ],
   "calling": [
@@ -38,6 +40,7 @@
     "hex", "pain", "scourge"
   ],
   "death": [
+    "circle_of_death", "undeath_to_death",
     "death_wave", "deathtouch", "destroy_undead", "destruction", "disrupt_undead",
     "dust_to_dust", "finger_of_death", "ghost_touch", "harm", "inflict_critical_wounds",
     "inflict_critical_wounds_mass", "inflict_light_wounds", "inflict_light_wounds_mass", "inflict_minor_wounds", "inflict_moderate_wounds",
@@ -45,13 +48,16 @@
     "turn_undead"
   ],
   "detection": [
+    "see_invisibility",
     "detect_secret_doors", "enlightenment", "mind_reading", "revelation", "second_sight",
     "true_sight"
   ],
   "dispelling": [
+    "remove_curse", "mages_disjunction",
     "demorph", "dispel_magic", "disruption", "greater_dispel_magic", "magebane"
   ],
   "drain": [
+    "touch_of_fatigue", "ray_of_exhaustion",
     "cathexis", "dismal_ray", "energy_drain_spell", "heartrend", "horrid_wilting",
     "life_drain", "major_life_drain", "major_weakness", "mass_weakness", "minor_life_drain",
     "siphon_life", "waves_of_exhaustion", "waves_of_fatigue", "weakness"
@@ -72,6 +78,7 @@
     "smite"
   ],
   "fear": [
+    "scare",
     "dirge", "fear_cone", "terror"
   ],
   "figment": [
@@ -84,6 +91,7 @@
     "shadowfire", "spark"
   ],
   "force": [
+    "force_shield", "forceful_hand", "grasping_hand", "mages_sword", "clenched_fist",
     "crushing_hand", "interposing_hand",
     "black_hole", "disintegrate", "gravity", "gravity_press", "gravity_well",
     "magic_missile"
@@ -126,6 +134,7 @@
     "comprehend_languages", "comprehend_languages_divine"
   ],
   "motion": [
+    "blink", "overland_flight",
     "flight", "the_long_stride", "zephyrwild"
   ],
   "opening": [
@@ -178,6 +187,8 @@
     "haste", "quicksilver_soles", "slow", "the_stolen_minute", "time_stop"
   ],
   "transformation": [
+    "animal_growth",
+    "reduce_person", "enlarge_person_mass", "reduce_person_mass", "transformation",
     "mend_object", "make_whole",
     "barkskin", "divine_power", "enlarge", "enlarge_person", "flesh_to_stone",
     "heart_of_the_wild", "implosion", "iron_body", "ironskin", "polymorph",
@@ -192,6 +203,7 @@
     "borrowed_pulse", "false_life", "major_false_life", "vital_boost"
   ],
   "warding": [
+    "protection_from_arrows", "magic_circle_evil", "magic_circle_good", "magic_circle_law", "globe_of_invulnerability_lesser", "protection_from_spells",
     "abyssal_shield", "aegis", "consecrated_ground", "death_ward", "entropic_shield",
     "freedom", "glyph_of_warding", "invulnerability", "magic_circle_chaos", "major_ward",
     "mass_mind_blank", "mind_blank", "minor_ward", "neptunes_blessing", "protection_from_chaos",

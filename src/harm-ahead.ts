@@ -1,3 +1,4 @@
+import { SpellTurning } from './spell-wards';
 import { SpellTargets } from './rules/spell-targets';
 import type { ArenaAbility, Effect } from 'kyr-lang';
 import { AbilityUse } from './ability-use';
@@ -32,7 +33,8 @@ interface Struck { parts: Part[]; own: boolean }
 export class HarmAhead {
   // known: the striker's dice as reckoned for the row's page, one reading for all its acts and foes.
   static of(ability: ArenaAbility, known: Reckoned, target: Fighter): Harm | undefined {
-    if (known.actor.team === target.team || target.hp === 0) { return undefined; }
+    if (known.actor.team === target.team || target.hp === 0
+      || SpellTurning.ward(ability, known.actor, target)) { return undefined; }
     const [first, ...rest] = new HarmAhead(ability, known, target).struck();
     if (!first) { return undefined; }
     const all = [first, ...rest].flatMap(s => s.parts);

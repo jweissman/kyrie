@@ -146,7 +146,9 @@ export class Fighting {
     return (hits / 20) * (1 - Math.min(100, this.concealment(attacker, defender)) / 100) * (1 - evades / 20);
   }
   static concealment(attacker: Combatant, defender: Combatant): number {
-    return Math.max(attacker.modifiers.ignoreConcealment ? 0 : defender.modifiers.concealment ?? 0,
+    if (attacker.weapon.missile && attacker.modifiers.noMissiles) { return 100; }
+    return Math.max(attacker.modifiers.missChance ?? 0,
+      attacker.modifiers.ignoreConcealment ? 0 : defender.modifiers.concealment ?? 0,
       attacker.weapon.missile ? defender.modifiers.rangedConcealment ?? 0 : 0);
   }
   // How often a natural face comes up, in twentieths: a 1 rerolled comes up once in twenty of its twentieths, and each
@@ -186,12 +188,13 @@ export class Fighting {
     const stat = attacker.weapon.damageBonus ?? (attacker.weapon.lesser ? 0
       : Math.max(0, this.statMod(missile ? attacker.dexterity : attacker.strength)));
     const melee = missile ? 0 : Math.max(0, meleeBonus);
-    const amount = rolled + bonus + stat + melee + (attacker.weapon.enhancement ?? 0);
+    const amount = Math.max(0, rolled + bonus + stat + melee + (attacker.weapon.enhancement ?? 0)
+      - (attacker.modifiers.weaponPenalty ?? 0));
     return { amount: attacker.weapon.damageBonus === undefined ? amount : Math.max(1, amount), critical: bonus };
   }
   // What a blow carries for a defense to be passed by: its weapon's tags, and a body's or a made thing's.
   static tags(weapon: WeaponProfile): string[] {
-    return [...weapon.tags ?? [], weapon.natural ? 'natural' : 'manufactured'];
+    return [...weapon.tags ?? [], ...weapon.missile ? ['missile'] : [], weapon.natural ? 'natural' : 'manufactured'];
   }
   // Commands.handleHit after the attack: the attacker's bonusDamage (not against itself), then the defender's
   // defenses in their order (see Defenses: immunity, resistance as a fraction, a flat resistance, the best reduction

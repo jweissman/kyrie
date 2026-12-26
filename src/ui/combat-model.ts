@@ -1,3 +1,4 @@
+import { SpellTurning } from '../spell-wards';
 import { Metamagic } from '../rules/metamagic';
 import { SpellTargets } from '../rules/spell-targets';
 import { RuleConstants } from '../ports/rule-constants';
@@ -316,7 +317,8 @@ export class CombatModel {
     const strongest = (defender ? types.map(t => Fighting.mitigate(0, KindDefenses.met(t), { bonus: 0, defender,
       physical }).resistance)
       : []).sort((a, b) => Math.abs(b) - Math.abs(a))[0] ?? 0;
-    const against = strongest >= 1 ? 'immune' : strongest > 0 ? 'resists' : strongest < 0 ? 'vulnerable' : '';
+    const ward = target && SpellTurning.ward(ability, actor, target);
+    const against = ward ? 'blocked by ' + ward : strongest >= 1 ? 'immune' : strongest > 0 ? 'resists' : strongest < 0 ? 'vulnerable' : '';
     const blow = target && ability.effects.find(e => e.kind === 'attack');
     const met = blow && AbilityUse.meeting(actor, target, blow);
     const struck = met?.attacker ? Fighting.chance(met.attacker, met.defender)
@@ -325,13 +327,13 @@ export class CombatModel {
     const odds = struck === undefined || !target ? struck : struck * Images.share(actor, target);
     // An area is aimed at a place, and says whom it would catch there, friend or foe.
     const area = target && Positions.area(ability);
-    // A pool of Hit Dice (Sleep's) names only those it would hold.
-    const pool = ability.effects.find(e => e.hitDice !== undefined);
+    // A fixed pool names the recipients. A rolled pool shows eligible creatures before the roll.
+    const pool = ability.effects.find(e => e.hitDice !== undefined || e.rolledHitDice);
     const group = ability.effects.find(e => e.group);
     const picked = group ? SpellTargets.pick(group, actor, id, { fighters: state.combatants, area })
       : area ? Positions.caught(actor, id, area, state.combatants) : undefined;
     const where = area ? Positions.where(Positions.zone(target, state.combatants), actor) + ': ' : '';
-    const name = picked ? where + (pool ? HitDicePool.held(pool, picked) : picked)
+    const name = picked ? where + (pool ? HitDicePool.candidates(pool, picked, actor) : picked)
       .map(f => told.get(f.id) ?? f.name).join(', ') : told.get(id) ?? aimed?.name ?? id;
     const harm = target && HarmAhead.of(ability, known, target);
     return { id, name, ...guard ? { meets: told.get(guard.id) ?? guard.name } : {}, ...against ? { against } : {},

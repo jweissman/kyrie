@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A globe protects its bearer against lesser spells in a burst
+    Spec: test/arcane-migration.test.ts
+    In: arcane migrations
+    Test: screens only the bearer from a burst and admits dispels and stronger magic
+
+  Scenario: Fatigue makes a second ray dangerous even on a successful save
+    Spec: test/arcane-migration.test.ts
+    In: arcane conditions
+    Test: wearies on a saving throw and exhausts even a hardy foe already fatigued
+
+  Scenario: Nausea can last longer than the cloud
+    Spec: test/arcane-migration.test.ts
+    In: spells across a rank
+    Test: keeps one recovery roll through exposure and checks the creatures that saved again
+
   Scenario: A caster can choose Maximized Fireball and see its price and damage
     Spec: test/metamagic.test.ts
     In: metamagic at the moment of casting
