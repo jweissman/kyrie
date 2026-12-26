@@ -268,6 +268,8 @@ export class Effects {
   // regeneration, Orsino's trait onTurnEnd: it had been kept and never run; the owner, 6 November, OSR mechanics).
   static turnEnd(actor: Fighter, context: EffectContext) {
     StrikeMagic.pursue(actor, context);
+    // All of these are among what its modifiers are gathered from: most turns there is none.
+    if (!Effects.modifiers(actor).onTurnEnd) { KindDefenses.regenerate(actor, context); return; }
     for (const s of actor.statuses.filter(c => !c.clock)) { Effects.periodic(actor, s.id, s.source, context); }
     for (const t of actor.traits ?? []) {
       Effects.periodicOf(actor, Traits.of(t)?.modifiers?.onTurnEnd ?? [], t, context);

@@ -56,15 +56,22 @@ export class HitDicePool {
     return this.held(effect, caught.filter(f => Targeting.eligible(effect, f, actor)));
   }
   // Where an ability with a pool may be aimed: only where it would hold someone, never at those all of more.
-  static aims(ability: ArenaAbility, actor: Fighter, targets: Fighter[], fighters: readonly Fighter[]): Fighter[] {
-    const pool = ability.effects.find(e => e.hitDice !== undefined), area = Positions.area(ability);
-    const grouped = ability.effects.find(e => e.group);
-    if (grouped) {
-      return targets.filter(t => SpellTargets.pick(grouped, actor, t.id, { fighters: [...fighters], area }).length > 0);
+  static aims(ability: ArenaAbility, actor: Fighter, targets: readonly Fighter[], fighters: readonly Fighter[]):
+    readonly Fighter[] {
+    let pool: Effect | undefined, grouped: Effect | undefined, ranged = ability.effects.length > 0, kinds = ranged;
+    for (const effect of ability.effects) {
+      if (effect.hitDice !== undefined) { pool ??= effect; }
+      if (effect.group) { grouped ??= effect; }
+      const within = !!(effect.targetHitDice ?? effect.targetHp ?? effect.targetWithoutStatus);
+      ranged &&= within;
+      kinds &&= within || !!(effect.targetTrait ?? effect.targetWithoutTrait ?? effect.targetWithoutRace);
     }
-    const ranged = ability.effects.length > 0
-      && ability.effects.every(effect => effect.targetHitDice || effect.targetHp || effect.targetWithoutStatus
-        || (area && (effect.targetTrait || effect.targetWithoutTrait || effect.targetWithoutRace)));
+    if (grouped) {
+      const area = Positions.area(ability), effect = grouped;
+      return targets.filter(t => SpellTargets.pick(effect, actor, t.id, { fighters: [...fighters], area }).length > 0);
+    }
+    // An area whose every effect wants a kind is let loose only where one of that kind stands.
+    ranged ||= kinds && !!Positions.area(ability);
     if (!pool && !ranged) { return targets; }
     const area = Positions.area(ability);
     return targets.filter(target => {

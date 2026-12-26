@@ -29,8 +29,8 @@ export interface Life {
   life: string; moves: number; stopped?: string; fell?: true;
   // Observed in the pack, equipped, and spent in combat. Older kept lives have none of these readings.
   carried?: string[]; equipped?: string[]; usedInCombat?: string[];
-  foes: string[]; beside?: string[]; things: string[]; places: number; back: number;
-  crossed: Record<string, number>; trail: string[];
+  foes: string[]; fights?: string[]; beside?: string[]; things: string[]; places: number; back: number; walked?: number;
+  crossed: Record<string, number>; came?: Record<string, number>; trail: string[];
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>; unled: Record<string, number>; aimless: number;
 }
@@ -46,13 +46,12 @@ export class Met {
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
     const carried = new Set<string>(), equipped = new Set<string>(), usedInCombat = new Set<string>();
-    const beside = new Set<string>();
-    const asked = new Map<string, Set<string>>(), crossed: Record<string, number> = {}, trail: string[] = [];
+    const asked = new Map<string, Set<string>>(), beside = new Set<string>(), trail: string[] = [];
+    const crossed: Record<string, number> = {}, came: Record<string, number> = {};
     const unled: Record<string, number> = {}, fights: string[] = [], walk = new Crossings(s);
     let stopped: string | undefined, n = 0, aimless = 0, walked = 0;
     for (; n < moves && c.running; n++) {
-      const here = c.world.one('at', 'party') ?? '';
-      places.add(here);
+      const here = c.world.one('at', 'party') ?? ''; places.add(here);
       const { glance: g, screen } = h.glanced, lead = g.acts[0];
       const led = lead ? `${lead.why}${lead.continues ? ' gold' : ''}` : 'none';
       const aim = screen.aims?.find(a => a.followed)?.id;
@@ -82,14 +81,17 @@ export class Met {
         const deed = /^\w+/.exec(e.action)?.[0] ?? e.action;
         deeds[deed] = (deeds[deed] ?? 0) + 1;
         for (const x of Met.named(c, e.action)) { if (Canon.abilities[x]?.spell) { fieldCast.add(x); } }
-        Met.fought(c, e.combat, foes, cast);
-        for (const kind of Met.used(c.readout.partyIds, e.combat)) { usedInCombat.add(kind); }
+        const met = new Set<string>();
+        Met.fought(c, e.combat, met, cast);
+        for (const kind of met) { foes.add(kind); }
+        Met.used(c.readout.partyIds, e.combat).forEach(kind => usedInCombat.add(kind));
+        if (met.size && e.combat.some(x => x.type === 'initiative')) { fights.push(`${n} ${[...met].join('+')}`); }
       }
     }
     return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
-      foes: [...foes], beside: [...beside], things: [...things],
-      carried: [...carried], equipped: [...equipped], usedInCombat: [...usedInCombat],
-      places: places.size, back, crossed, trail, unled, aimless,
+      foes: [...foes], fights, beside: [...beside], things: [...things],
+      carried: [...carried], equipped: [...equipped], usedInCombat: [...usedInCombat], trail, unled, aimless,
+      places: places.size, back: Object.values(came).reduce((a, b) => a + b, 0), crossed, came, walked,
       sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
       known: [...new Set(Met.known(c))], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };

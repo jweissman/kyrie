@@ -65,6 +65,20 @@ export class SpellTargets {
     }
     return picked;
   }
+  // Of a spell that hurts the living and mends the dead, those it falls on: an aimed one's own, or one a level.
+  static audience(effects: Effect[], context: EffectContext): EffectContext {
+    const actor = context.actor, fighters = context.recipients ?? context.fighters;
+    if (!actor || effects[0]!.target === 'enemy') { return context; }
+    const limit = Effecting.given.context(actor, context.castingLevel).castingLevel!;
+    const eligible = new Set(effects.flatMap(e => Targeting.candidates(e.target, actor, fighters)
+      .filter(f => Targeting.eligible(e, f))));
+    return { ...context, recipients: fighters.filter(f => eligible.has(f)).slice(0, limit) };
+  }
+  // What is thrown for an effect on a target; nothing for one that has no amount of its own to throw.
+  static dice(effect: Effect, target: Fighter) {
+    if (effect.kind === 'damage' || effect.kind === 'drain') { return this.damage(effect, target); }
+    return 'amount' in effect && effect.kind !== 'summon' && effect.kind !== 'apply' ? effect.amount : undefined;
+  }
   static damage(effect: Extract<Effect, { kind: 'damage' | 'drain' }>, target: Fighter) {
     const variant = effect.kind === 'damage' && effect.against;
     return variant && variant.kinds.some(k => target.raceId === k || target.variations?.includes(k)

@@ -31,7 +31,7 @@ export class FightOptions {
     // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
     const forms = Metamagic.choices(actor);
     if (ApparentTime.held(actor)) {
-      return this.kit.listed([...new Set([...actor.abilities, ...forms, 'wait'])]).filter(a =>
+      return this.kit.listed(actor.id, [...actor.abilities, ...forms, 'wait']).filter(a =>
         FightOptions.ready(actor, a, at.fighters) && ApparentTime.allows(a, actor, actor));
     }
     const known = [...actor.abilities, ...forms, FightOptions.armed(actor),
@@ -47,12 +47,11 @@ export class FightOptions {
   // Its plain blow, by the weapon in hand.
   private static armed(actor: Fighter): string { return actor.equipment?.weapon?.missile ? 'ranged' : 'melee'; }
   private static ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[]): boolean {
-    return !a.world && Spellcasting.affordable(actor, a)
+    return !a.world && !(actor.cooldowns[Metamagic.original(a.id)] ?? 0) && Spellcasting.affordable(actor, a)
       && !(actor.summoner && a.effects.some(e => e.kind === 'summon' || e.kind === 'travel'))
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
       && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))
       && (!Summoning.calls(a) || Summoning.mayCall(actor, fighters))
-      && !(actor.cooldowns[Metamagic.original(a.id)] ?? 0)
       && (a.spell ? Metamagic.slot(a) : a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
       && !(a.spell && Effects.modifiers(actor).noSpellcasting)
       && (FightOptions.placed(actor, a)
@@ -74,7 +73,8 @@ export class FightOptions {
       .map(s => s.by!).filter(id => at.fighters.some(f => f.id === id && f.hp > 0));
     const reach = new Reach(actor, at.fighters), commands: Command[] = [];
     for (const ability of this.usable(actor, at)) {
-      for (const target of FightOptions.held(ability, actor, at.fighters, Targeting.aimed(ability.effects, reach))) {
+      for (const target of FightOptions.held(ability, actor, at.fighters,
+        Targeting.aimed(FightOptions.aiming(ability), reach))) {
         commands.push({ actor: actor.id, ability: ability.id, target: target.id });
       }
     }
@@ -82,23 +82,20 @@ export class FightOptions {
     // One who can do nothing it would (charmed by the only foe there is, and set to charge at it) lets its turn go.
     return forced.length ? forced : commands.length ? commands : [{ actor: actor.id, ability: 'wait', target: actor.id }];
   }
-  // Where an ability can be aimed. reached: whom each kind of target comes to for this actor as the fight stands,
-  // worked out once for all it could do (none, for one ability alone).
-  private static aimed(ability: ArenaAbility, actor: Fighter, fighters: Fighter[], reached?: Reached): Fighter[] {
-    const selected = ability.effects.filter(effect => Targeting.selected(effect.target));
-    // Whom each effect reaches, of the kind it needs (see Targeting.reach).
-    // In a burst the primary damage may reach more creatures than a rider. Check the zone below.
-    const spread = Positions.area(ability) && ability.effects.every(e => Positions.spread(e));
-    const reach = Targeting.reach(spread ? [] : ability.effects, actor, fighters, reached);
-    if (!reach) { return []; }
-    // An area is aimed at a place a foe stands in, by the first foe there (see Positions).
-    const targets = selected.length ? fighters.filter(t => selected.every(e => reach.get(e)!.has(t.id)))
-      : Positions.aims(actor, fighters, ability);
-    if (ApparentTime.held(actor)) { return targets.filter(t => ApparentTime.allows(ability, actor, t)); }
-    const channel = actor.channel;
-    if (channel?.spell === ability.id) { return targets.filter(t => !channel.targets.includes(t.id)); }
-    return HitDicePool.aims(ability, actor, FightOptions.placed(actor, ability) ? targets
-      : targets.filter(t => FightOptions.open(t, ability)), fighters);
+  // The effects that say whom an ability can be aimed at. In a burst the first harm may reach more creatures than what
+  // rides on it: it is aimed at a place, and who stands there is asked below (HitDicePool.aims).
+  private static aiming(ability: ArenaAbility): ArenaAbility['effects'] {
+    return Positions.area(ability) && ability.effects.every(e => Positions.spread(e)) ? [] : ability.effects;
+  }
+  // Where an ability can be aimed, of those its effects reach (Targeting.aimed). An area is aimed at a place a foe
+  // stands in, by the first foe there (see Positions).
+  private static held(ability: ArenaAbility, actor: Fighter, fighters: Fighter[],
+    aimed: readonly Fighter[] = Positions.aims(actor, fighters, ability)): readonly Fighter[] {
+    if (ApparentTime.held(actor)) { return aimed.filter(t => ApparentTime.allows(ability, actor, t)); }
+    const { channel } = actor;
+    if (channel?.spell === ability.id) { return aimed.filter(t => !channel.targets.includes(t.id)); }
+    return HitDicePool.aims(ability, actor, FightOptions.placed(actor, ability) ? aimed
+      : aimed.filter(t => FightOptions.open(t, ability)), fighters);
   }
   // Whether a command is among those its actor could give now, read of that command alone where nothing the actor is
   // under turns what it could do on the rest (compelled to one act, or taunted onto one foe): true says it is one of
@@ -111,7 +108,7 @@ export class FightOptions {
     }
     const target = at.fighters.find(f => f.id === command.target);
     if (!target || !FightOptions.ready(actor, a, at.fighters)) { return undefined; }
-    const aimable = Targeting.aimable(a.effects, actor, target, at.fighters);
+    const aimable = Targeting.aimable(FightOptions.aiming(a), actor, target, at.fighters);
     return aimable !== false && FightOptions.held(a, actor, at.fighters, aimable && [target]).includes(target)
       ? true : undefined;
   }

@@ -73,18 +73,21 @@ export class AbilityUse {
   private static targets(effect: Effect, targetId: string, expressions: Expressions,
     context: EffectContext): Fighter[] {
     const actor = context.actor;
+    const all = context.recipients ?? context.fighters;
     if (effect.group && actor) {
-      return SpellTargets.pick(effect, actor, targetId, { fighters: context.recipients ?? context.fighters,
-        area: context.aim?.area, level: context.castingLevel });
+      return SpellTargets.pick(effect, actor, targetId,
+        { fighters: all, area: context.aim?.area, level: context.castingLevel });
     }
-    const candidates = actor ? Targeting.candidates(effect.target, actor, context.recipients ?? context.fighters)
-      : context.recipients!.filter(f => effect.target === 'dead ally' ? f.hp === 0 : f.hp > 0);
+    // The one it is aimed at alone, where it falls on no other.
+    const among = Targeting.selected(effect.target) ? all.filter(f => f.id === targetId) : all;
+    const candidates = actor ? Targeting.candidates(effect.target, actor, among)
+      : among.filter(f => effect.target === 'dead ally' ? f.hp === 0 : f.hp > 0);
     // An area falls on whoever stands where it reaches, friend or foe, not on whom its words name (see Positions).
     const chosen = context.aim && actor && Positions.spread(effect)
       ? context.aim.caught ?? Positions.caught(actor, context.aim.at, context.aim.area, context.fighters)
       : effect.target === 'random enemy' || effect.target === 'random enemies'
       ? context.drawn ??= SpellTargets.draw(effect, candidates, expressions, context)
-      : Targeting.selected(effect.target) ? candidates.filter(f => f.id === targetId) : candidates;
+      : candidates;
     const chained = actor && effect.chain
       ? Chain.targets(effect, chosen, { actor, context, expressions }) : chosen;
     const eligible = chained.filter(f => Targeting.eligible(effect, f, actor, context.castingLevel));
@@ -111,14 +114,6 @@ export class AbilityUse {
       actor.cooldowns[Metamagic.original(ability.id)] = Math.max(ability.cooldown ?? 0, rests) + 1;
     }
   }
-  private static woundTargets(effects: Effect[], context: EffectContext): EffectContext {
-    const actor = context.actor, fighters = context.recipients ?? context.fighters;
-    if (!actor || effects[0]!.target === 'enemy') { return context; }
-    const limit = Effects.context(actor, context.castingLevel).castingLevel!;
-    const eligible = new Set(effects.flatMap(e => Targeting.candidates(e.target, actor, fighters)
-      .filter(f => Targeting.eligible(e, f))));
-    return { ...context, recipients: fighters.filter(f => eligible.has(f)).slice(0, limit) };
-  }
   // Ability.perform: pay, give each target of an offensive spell its resist save, then resolve the effects in order;
   // the first effect that succeeds on no target ends the ability (a missed attack, a saved debuff).
   static perform(ability: ArenaAbility, chosenId: string, expressions: Expressions, context: EffectContext) {
@@ -126,17 +121,19 @@ export class AbilityUse {
     // Split audiences share a single spell and slot. A touch selects one branch. A mass casting has one
     // allowance of creatures across both sides, in encounter order, before any save or resistance roll.
     const split = Targeting.wounds(ability.effects);
-    if (split) { context = AbilityUse.woundTargets(ability.effects, context); }
+    if (split) { context = SpellTargets.audience(ability.effects, context); }
     const actor = context.actor, outer = context.drawn, aimed = context.aim, area = actor && Positions.area(ability);
     const { spell: priorSpell, spellCastId: priorCastId, applies: laid, resisting } = context;
     context.applies = AbilityUse.lays(ability.effects);
     context.drawn = undefined; context.aim = area ? { area, at: chosenId } : undefined;
     const targetId = (actor && AbilityUse.guard(ability, actor, chosenId, context.fighters)?.id) ?? chosenId;
     context.expressions = expressions; context.hook ??= AbilityUse.hooks.bind(AbilityUse);
-    const effects = ability.effects.filter(effect => AbilityUse.conditionMet(effect, actor, context, expressions));
+    const effects = !ability.effects.some(e => e.when) ? ability.effects
+      : ability.effects.filter(effect => AbilityUse.conditionMet(effect, actor, context, expressions));
     // An ability with no effects (Orsino's wait), or whose conditions all fail, resolves without touching anyone.
-    if (effects.length && effects.every(e => !AbilityUse.targets(e, targetId, expressions, context).length
-      && !['defend', 'flee', 'travel'].includes(e.kind))) { throw new Error('No eligible ability target'); }
+    const first = effects[0] && AbilityUse.targets(effects[0], targetId, expressions, context);
+    if (first && effects.every((e, i) => !(i ? AbilityUse.targets(e, targetId, expressions, context) : first).length
+      && !AbilityUse.aimless.has(e.kind))) { throw new Error('No eligible ability target'); }
     if (actor && !context.free) { AbilityUse.spend(actor, ability, chosenId); }
     if (actor && ability.spell?.zoneDuration) { context.areas?.place(ability, actor, context); }
     context.spell = !!ability.spell;
@@ -150,18 +147,19 @@ export class AbilityUse {
     if (targetId !== chosenId) {
       context.events.push({ type: 'intercept', turn: context.turn, actor: targetId, target: chosenId });
     }
-    const turned = SpellTurning.resolve(ability, targetId, context);
-    const landed = turned === ability ? effects
-      : turned.effects.filter(e => AbilityUse.conditionMet(e, actor, context, expressions));
+    const turned = SpellTurning.resolve(ability, targetId, context), whole = turned === ability;
+    const landed = whole ? effects : turned.effects.filter(e => this.conditionMet(e, actor, context, expressions));
     const resisted = AbilityUse.resisted({ ability, effects: landed, targetId, expressions, context,
-      area: !!area || turned !== ability });
-    let applied = 0, failed = 0; const blocked = new Set<string>();
-    const touched = new Set<string>(), alive = new Set(context.fighters.filter(f => f.hp > 0).map(f => f.id));
+      area: !!area || !whole }); let applied = 0, failed = 0;
+    const touched = new Set<string>(), blocked = new Set<string>(), alive = context.fighters.filter(f => f.hp > 0);
     for (const [i, effect] of landed.entries()) {
-      const targets = AbilityUse.targets(effect, targetId, expressions, context);
-      let success = ['defend', 'flee', 'travel'].includes(effect.kind) && !targets.length;
+      // The first falls on whom it was found to: but a chain is thrown for again as it leaps, one turned back falls on
+      // another, and a cloud on whoever it was laid over.
+      const targets = first && whole && !i && !effect.chain && !context.aim?.caught ? first
+        : AbilityUse.targets(effect, targetId, expressions, context);
+      let success = !targets.length && AbilityUse.aimless.has(effect.kind);
       if (success) { Effects.apply(effect, actor!, 0, context); }
-      for (const target of AbilityUse.landings(effect, targets, expressions, context)) {
+      for (const target of AbilityUse.struck(effect, targets, expressions, context)) {
         if (!SpellTurning.admitted(ability, target, context, blocked)) { continue; }
         touched.add(target.id);
         const took = AbilityUse.effectOn(effect, target, { expressions, context, resisted: resisted.has(target.id),
@@ -176,8 +174,7 @@ export class AbilityUse {
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
     context.spell = priorSpell; context.spellCastId = priorCastId;
     if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context); }
-    context.drawn = outer; context.aim = aimed; context.applies = laid;
-    context.resisting = resisting;
+    context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
     return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
   }
@@ -195,12 +192,16 @@ export class AbilityUse {
     }
     return resisted;
   }
-  // Whom an effect lands on, each of its targets once; or for a volley, each of its blows as it is about to be dealt
-  // (Volley), the chosen foe until it falls and then the next standing: read one blow at a time, after the last landed.
-  private static *landings(effect: Effect, targets: Fighter[], expressions: Expressions, context: EffectContext) {
-    for (const aimed of HitDicePool.roll(effect, targets, context)) {
-      if (!Volley.of(effect) || !context.actor) { yield aimed; continue; }
-      const blows = expressions.amount(effect.count!, Effects.context(context.actor, context.castingLevel));
+  // Whom an effect strikes, of those it falls on: as many as the Hit Dice thrown for it hold, each once; or a volley's.
+  private static struck(effect: Effect, targets: Fighter[], expressions: Expressions, context: EffectContext) {
+    const held = HitDicePool.roll(effect, targets, context);
+    return Volley.of(effect) && context.actor ? AbilityUse.volley(effect, held, expressions, context) : held;
+  }
+  // Whom a volley lands on (Volley), each of its blows as it is about to be dealt: the chosen foe until it falls and
+  // then the next standing, read one blow at a time, after the last landed.
+  private static *volley(effect: Effect, targets: Fighter[], expressions: Expressions, context: EffectContext) {
+    for (const aimed of targets) {
+      const blows = expressions.amount(effect.count!, Effects.context(context.actor!, context.castingLevel));
       for (let n = 0; n < blows; n++) {
         if (effect.target === 'self' && aimed.hp <= 0) { return; }
         const target = Volley.next(aimed, context.fighters);
@@ -239,10 +240,6 @@ export class AbilityUse {
     }
     return true;
   }
-  private static dice(effect: Effect, target: Fighter) {
-    if (effect.kind === 'damage' || effect.kind === 'drain') { return SpellTargets.damage(effect, target); }
-    return 'amount' in effect && effect.kind !== 'summon' && effect.kind !== 'apply' ? effect.amount : undefined;
-  }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
   // resisted spell), or not at all.
   static effectOn(effect: Effect, target: Fighter, options: {
@@ -268,7 +265,7 @@ export class AbilityUse {
     const harms = effect.kind === 'damage' || effect.kind === 'drain';
     const harder = actor && options.ability && harms ? Perks.abilityDamage(actor.traits, options.ability) : 1;
     // Never less than nothing (Expressions.harm): a cure by one of little Wisdom had thrown mid-fight (OR-10530).
-    const dice = AbilityUse.dice(effect, target);
+    const dice = SpellTargets.dice(effect, target);
     const roll = dice ? Math.floor(expressions.harm(dice, values) * harder) : 0;
     const rolled = Chain.amount(effect, roll, target, context);
     let amount = rolled, landed = effect;

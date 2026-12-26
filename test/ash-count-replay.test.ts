@@ -224,8 +224,8 @@ async function digest(c: Case): Promise<string> {
 // moved by the words of its first page alone, the homecoming told in fewer; no step, mark or outcome of it moved.
 // Re-pinned 25 December (OR-11595, a voice names no hour), compared path by path against the commit before: wrayford's
 // moved by five words gone from one sentence, "at eight in the morning"; everything else byte for byte the same.
-// The expanded spell lists change just the last blow on Dori at Skerrow, two piercing instead of four slashing.
-// Compared path by path with main. The other seven paths and all eight sets of choices are unchanged.
+// Re-pinned 25 December (OR-7740), compared path by path against main. On the seven road starts in the Long Man
+// the ridge shows its rushes and offers Look closely. Set those two aside and all eight paths match, blow for blow.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

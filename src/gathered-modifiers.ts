@@ -73,8 +73,8 @@ export class GatheredModifiers {
   }
   private static gather(fighter: Fighter): Modifiers {
     const conditions = [...new Set(fighter.statuses.map(s => s.id))].map(id => {
-      const condition = Content.statuses[id];
-      if (!condition || !Object.hasOwn(Content.statuses, id)) { throw new Error(`Unknown status ${id}`); }
+      const statuses = Content.statuses, condition = statuses[id];
+      if (!condition || !Object.hasOwn(statuses, id)) { throw new Error(`Unknown status ${id}`); }
       const reduction = condition.modifiers.reduces;
       const left = reduction && fighter.statuses.find(s => s.id === id)?.amount;
       return reduction && left !== undefined && left < reduction.amount

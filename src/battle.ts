@@ -1,4 +1,4 @@
-import { Metamagic } from './rules/metamagic'; import { SpellAreas } from './spell-areas';
+import { Guarding } from './guarding'; import { SpellAreas } from './spell-areas';
 import { ApparentTime } from './apparent-time'; import { Summoning } from './summoning';
 import { FightEnd } from './fight-end'; import { Flight } from './rules/flight';
 import { FightOptions, type Standing } from './fight-options';
@@ -54,15 +54,9 @@ export class Battle {
     // A rehearsal's are made for it alone (Battle.encounter), and need no copy.
     this.fighters = scenario.rehearsed ? [...scenario.combatants] : structuredClone(scenario.combatants);
     this.terms = scenario.terms ?? {}; this.upright = new Set(this.fighters.filter(f => f.hp > 0).map(f => f.id));
-    // The catalog's abilities are never changed, so a fight over them reads them as they are; others are copied. What
-    // the company carries to use up is fought with as abilities of this fight's own (see ItemCatalog.stock).
-    // And words, which every fight has, as it has waiting (see Parley).
-    const base = Metamagic.repertoire(Parley.worded(scenario.abilities === Content.abilities ? Content.abilities
-      : structuredClone(scenario.abilities)), this.fighters);
-    const carried = [...new Map(this.fighters.flatMap(f => Object.keys(f.stock ?? {})
-      .map(id => [id, f] as const)))].filter(([id]) => !base.some(a => a.id === id))
-      .map(([id, f]) => structuredClone(ItemCatalog.fought(f, id)!));
-    this.abilities = carried.length ? [...base, ...carried] : base; this.kit = new BattleAbilities(this.abilities);
+    this.muster = scenario.muster;
+    this.abilities = this.muster?.abilities ?? Muster.armed(scenario.abilities, this.fighters);
+    this.kit = new BattleAbilities(this.abilities);
     this.options = new FightOptions(this.kit);
     try { if (!this.muster) { BattleRoll.validate(this.fighters, this.abilities); } }
     catch (error) { this.lease?.release(); throw error; }
@@ -128,14 +122,18 @@ export class Battle {
   get view(): Readonly<BattleState> { return this.seen(this.acting); }
   // Whose turn it is, by id; none once the fight has ended.
   get acting(): string { return this.outcome ? '' : this.order[this.cursor]!; }
-  private read(combatants: Fighter[]): BattleState {
-    return { combatants, turn: this.turn, ...this.terms.yields ? { bout: true as const } : {},
-      ...this.areas.any && !this.outcome ? { areas: this.areas.read() } : {},
-      ...this.you ? { you: this.you } : {},
-      actor: this.acting, outcome: this.outcome,
-      ...(this.intents.size ? { intents: Object.fromEntries([...this.intents].map(([id, c]) => [id, { ...c }])) } : {}),
-      order: this.order.slice(this.cursor), ...this.barked.length ? { barked: [...this.barked] } : {},
-      ...this.departed.length ? { departed: this.departed.map(f => ({ id: f.id, name: f.name })) } : {} }; }
+  // The same as it stands for one whose turn it is, or were it theirs.
+  private seen(actor: string): BattleState {
+    const { departed, barked } = this, intents = this.intents.record;
+    const state = { combatants: this.fighters, turn: this.turn } as BattleState;
+    if (this.terms.yields) { state.bout = true; } if (this.you) { state.you = this.you; }
+    state.actor = actor; state.outcome = this.outcome; if (intents) { state.intents = intents; }
+    state.order = this.order.slice(this.cursor);
+    if (this.areas.any && !this.outcome) { state.areas = this.areas.read(); }
+    if (barked.length) { state.barked = barked; }
+    if (departed.length) { state.departed = departed.map(f => ({ id: f.id, name: f.name })); }
+    return state;
+  }
   // The lines said in the fights before, as the campaign's record has them (see Barks.before).
   heard(lines: readonly string[]) { this.barked = [...lines]; }
   // The fight met before this one in the same command (a band come at the company as that fight ended:
@@ -341,11 +339,13 @@ export class Battle {
   // The company's chance of getting away if it runs now: sure in the moment, an even chance, then surer each time.
   flight(): number { return this.opening ? 1 : Flight.odds(this.held); }
   private context(actor?: Fighter): EffectContext {
-    return { ...actor ? { actor } : {}, ...actor?.team === 'fighters' ? { sure: !!this.opening, tries: this.held } : {},
-      fighters: this.fighters, turn: this.turn, events: this.history, ...this.terms.yields ? { bout: true } : {},
+    const context: EffectContext = { fighters: this.fighters, turn: this.turn, events: this.history,
       content: this.content, areas: this.areas, abilities: this.kit.ids, retreat: false, location: null,
-      expressions: this.expressions, hook: AbilityUse.hooks.bind(AbilityUse),
-      lapse: AbilityUse.lapse.bind(AbilityUse) };
+      expressions: this.expressions, hook: Battle.hook, lapse: Battle.lapse };
+    if (actor) { context.actor = actor; }
+    if (actor?.team === 'fighters') { context.sure = !!this.opening; context.tries = this.held; }
+    if (this.terms.yields) { context.bout = true; }
+    return context;
   }
   private static readonly hook = AbilityUse.hooks.bind(AbilityUse);
   private static readonly lapse = AbilityUse.lapse.bind(AbilityUse);
@@ -366,10 +366,11 @@ export class Battle {
     this.cursor = 0;
     this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);
     if (this.areas.any) { this.areas.renew(living); }
+    const at = this.context();
     for (const f of living) {
-      // One who guards themselves guards until their own next turn (AbilityUse.standDown).
+      // One who guards themselves guards until their own next turn (Guarding).
       for (const s of f.statuses.filter(c => !c.clock && !c.waits && !Effects.status(c.id).braces)) { s.remaining--; }
-      Effects.expire(f, s => !s.clock, this.context());
+      Effects.expire(f, s => !s.clock, at);
     }
     if (this.areas.any) {
       this.areas.advance(this.context(), this.rounds, this.draws, AbilityUse.effectOn);
@@ -437,7 +438,7 @@ export class Battle {
       // Its turn has come: what others laid on it tells on it now, and runs down from here.
       // And a barrier it put up is down (see Pools).
       for (const s of actor.statuses) { delete s.waits; delete s.barrier; }
-      AbilityUse.standDown(actor, this.context());
+      Guarding.standDown(actor, this.context());
       this.finishIfEliminated();
       if (this.outcome) { return; }
       if (actor.hp > 0 && !actor.statuses.some(s => Effects.skips(s.id))) {

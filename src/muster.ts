@@ -9,6 +9,7 @@ import { ItemCatalog } from './item-catalog';
 import type { Command, EncounterParticipant, Fighter } from './model';
 import { Parley } from './parley';
 import { Conditions } from './ports/conditions';
+import { Metamagic } from './rules/metamagic';
 import { ShakingOff } from './rules/shaking-off';
 
 // Where a fight is fought, and in what state its company comes to it, as far as either is held by those who fight.
@@ -59,9 +60,10 @@ export class Muster {
   }
   // The catalog's abilities are never changed, so a fight over them reads them as they are; others are copied. What
   // the company carries to use up is fought with as abilities of this fight's own (see ItemCatalog.stock).
-  // And words, which every fight has, as it has waiting (see Parley).
+  // And words, which every fight has, as it has waiting (see Parley); and the castings a feat makes of what they know.
   static armed(abilities: ArenaAbility[], fighters: readonly Fighter[]): ArenaAbility[] {
-    const base = Parley.worded(abilities === Content.abilities ? abilities : structuredClone(abilities));
+    const worded = Parley.worded(abilities === Content.abilities ? abilities : structuredClone(abilities));
+    const base = Metamagic.repertoire(worded, fighters);
     const carried = [...new Map(fighters.flatMap(f => Object.keys(f.stock ?? {}).map(id => [id, f] as const)))]
       .filter(([id]) => !base.some(a => a.id === id)).map(([id, f]) => structuredClone(ItemCatalog.fought(f, id)!));
     return carried.length ? [...base, ...carried] : base;

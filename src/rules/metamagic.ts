@@ -47,7 +47,7 @@ export class Metamagic {
     }
     return ids;
   }
-  static repertoire(base: ArenaAbility[], fighters: Fighter[]): ArenaAbility[] {
+  static repertoire(base: ArenaAbility[], fighters: readonly Fighter[]): ArenaAbility[] {
     if (!fighters.some(f => f.traits?.some(t => this.feat(t)))) { return base; }
     const forms: ArenaAbility[] = [];
     for (const id of new Set(fighters.flatMap(f => this.choices(f)))) {
