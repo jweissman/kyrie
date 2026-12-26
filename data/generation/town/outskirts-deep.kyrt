@@ -146,7 +146,7 @@
   }
   Relation {t}_roadwood_open(group). Relation {t}_roadwood_shared(group). Relation {t}_roadwood_hall(group).
   Entity {t}_roadwood_grant: fact "The Empire's grant of the road, in the Hall's muniments: fifty paces either side of the road belong to the road, not to the Hall or the town; whoever cuts there owes the road its keeping.".
-  Topic {t}_reeve_chain with {t}_reeve "Ask {{t}_reeve} about the chain at the Hall" when true once {
+  Topic {t}_reeve_chain with {t}_reeve "Ask {{t}_reeve} about the chain at the Hall" when been(party, {t}_manor_front) once {
     Says "'The chain went up across the old road six years ago,' says {{t}_reeve}. 'My father was put out of the Hall for saying the road-wood was not theirs. Find the paper: there is always one.'".
     On discuss { Assert {t}_roadwood_open(party). }
   }
