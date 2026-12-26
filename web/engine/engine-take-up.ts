@@ -4,6 +4,7 @@ import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Screen } from '../../src/presentation/screen-types';
 import { Itineraries } from '../../src/presentation/itinerary';
+import { Acts } from '../../src/process';
 import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenViews } from '../../src/presentation/screen-views';
@@ -44,7 +45,7 @@ export class EngineTakeUp {
   // first telling leg's cold scans), carried to what the taking up joins. A step at a time, as the rest is (readAhead):
   // given up where a press comes (OR-10803).
   private async ready(session: PlaySession, asked: number): Promise<boolean> {
-    const steps = EngineTakeUp.standing(session);
+    const steps = this.about(session);
     for (let left = true; left && asked === this.asked;) {
       const charged = session.charging('background');
       // What fails is left for the leg that needs it to say.
@@ -52,6 +53,26 @@ export class EngineTakeUp {
       if (left) { await this.heard(); }
     }
     return asked === this.asked;
+  }
+  private *about(session: PlaySession): Generator<void> {
+    yield* EngineTakeUp.standing(session);
+    const { screen } = this.reach();
+    if (screen) { yield* EngineTakeUp.beside(session, screen, this.stoodAt(session)); }
+  }
+  // The ways on nobody of the company has walked, each asked as if it stood where the way leads (Acts.ahead): once for
+  // each place, since what is slow of it is the first asking.
+  private stood?: { session: PlaySession; at: Set<string> };
+  private stoodAt(session: PlaySession): Set<string> {
+    if (this.stood?.session !== session) { this.stood = { session, at: new Set() }; }
+    return this.stood.at;
+  }
+  private static *beside(session: PlaySession, screen: Screen, stood: Set<string>): Generator<void> {
+    for (const { destination: { id }, visited, blocked } of screen.exits) {
+      if (visited || blocked || stood.has(id)) { continue; }
+      stood.add(id);
+      yield;
+      Acts.ahead(session.campaign, id);
+    }
   }
   private static *standing(session: PlaySession): Generator<void> {
     yield AttentionReads.ready(session.campaign);
@@ -81,12 +102,12 @@ export class EngineTakeUp {
   // made meanwhile had waited behind the whole of it (OR-7614: taproom returns 650 ms queued).
   private async readAhead(session: PlaySession): Promise<void> {
     if (this.yielding) { return; }
-    const c = session.campaign, steps = EngineTakeUp.reading(session);
+    const c = session.campaign, steps = EngineTakeUp.reading(session, this.stoodAt(session));
     try {
       while (!this.yielding && session.campaign === c && !steps.next().done) { await this.heard(); }
     } catch { /* the next frame says it */ }
   }
-  static *reading(session: PlaySession): Generator<void> {
+  static *reading(session: PlaySession, stood = new Set<string>()): Generator<void> {
     const c = session.campaign;
     yield* EngineTakeUp.standing(session);
     yield HexBoundary.ready(c.module);
@@ -97,6 +118,7 @@ export class EngineTakeUp {
     void ScreenViews.paged(c, screen);
     yield;
     Narrator.leaf(c, screen);
+    yield* EngineTakeUp.beside(session, screen, stood);
   }
   // Two names compared as their language sorts them: the first such comparing in a worker builds the tables it is made
   // by, 8 ms of a life's first way (31 on a busy machine), where the ways on are sorted by name (OR-5350).

@@ -1,5 +1,5 @@
-import { ComputedRelations, EntityIndex, FactJoin, QueryIndex, QueryProposals, WorldReads, type Call, type Module,
-  type Operator, type Predicate, type Query, type Value, type World, type JoinedFacts } from 'kyr-lang';
+import { ComputedRelations, EntityIndex, FactJoin, ModuleLine, QueryIndex, QueryProposals, WorldReads, type Call,
+  type Module, type Operator, type Predicate, type Query, type Value, type World, type JoinedFacts } from 'kyr-lang';
 
 // What every act of a schema needs of the world, as it is asked: the parts of its precondition's top conjunction that
 // hold of any binding it grounds to, read from the compiled precondition (never declared): each part it asks of the
@@ -78,14 +78,24 @@ export class SchemaAsks {
   // anyway, to prove none of it holds, reading nothing into what is kept of it).
   static aside<T>(read: () => T): T { return WorldReads.apart(read).value; }
   private static of(world: World, schema: Operator, bound: boolean): Asks {
-    const byModule = this.read.get(world.module) ?? [new WeakMap(), new WeakMap()];
-    this.read.set(world.module, byModule);
+    const byModule = this.read.get(world.module) ?? this.joined(world.module);
     const kept = byModule[bound ? 1 : 0]!, had = kept.get(schema);
     if (had) { return had; }
     const asks = this.made(world, schema, bound);
     kept.set(schema, asks);
     return asks;
   }
+  // Those of the module this one was joined from (an installation's join only appends, so that a schema of it asks what
+  // it asked: its relations and queries are what they were), one keeping for the whole line; or a keeping of its own.
+  // Every schema's had been worked out again for each adventure that came in (OR-5350).
+  private static joined(module: Module): WeakMap<Operator, Asks>[] {
+    const was = this.carrying ? ModuleLine.nearest(module, m => this.read.get(m))?.was : undefined;
+    const kept = was ?? [new WeakMap(), new WeakMap()];
+    this.read.set(module, kept);
+    return kept;
+  }
+  // Turned off, each module's are worked out for itself (the specs' oracle).
+  static carrying = true;
   private static made(world: World, schema: Operator, bound: boolean): Asks {
     const open = new Set((schema.parameters ?? []).map(p => p.name).filter(n => !bound || n !== 'actor'));
     const closed: Predicate[] = [], facts: Call[] = [];

@@ -1,6 +1,10 @@
 import { describe, expect, it, spyOn } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
+import { Acts } from '../../src/process';
+import { CampaignGrounding } from '../../src/campaign/campaign-grounding';
+import { ReadsOracle } from '../../src/campaign/reads-oracle';
+import { Twins } from '../support/twins';
 import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
@@ -50,5 +54,25 @@ describe('what the next page reads, worked out ahead', () => {
       await new Promise(r => { setTimeout(r, 20); });
       expect(done).toEqual(['one']);
     } finally { EngineTakeUp.grace = grace; cast.mockRestore(); }
+  });
+  // And each way on nobody has walked is asked as if the company stood where it leads (OR-5350): once for each place,
+  // and what is offered there when it comes is what a cold grounding gives, none of it held from the step supposed.
+  it('asks once what is offered where each way not yet walked leads, and the step finds it as it is', async () => {
+    const t = await Tiny.start(`${yard} Place aheadbarn "the barn" is room indoors.
+      Passage aheaddoor "a door" is path between aheadyard and aheadbarn.
+      Item aheadpail "a pail" is torch at aheadbarn.`, { horizon: ['inhabitants', 'belongings'] });
+    const ahead = spyOn(Acts, 'ahead'), c = t.campaign, ids = () => c.offered().map(o => o.id);
+    try {
+      const up = new EngineTakeUp(() => ({ toward: [] }), () => undefined), session = taken(t.session);
+      await up.soon(session); await up.soon(session);
+      expect(ahead.mock.calls.map(([, place]) => place)).toEqual(['t__aheadbarn']);
+      const here = ids();
+      expect(here).toEqual(await Twins.afresh(() => CampaignGrounding.cold(c).map(o => o.id)));
+      await ReadsOracle.during(async () => {
+        await t.perform(here.find(id => id.includes('aheadbarn'))!);
+        expect(ids()).not.toEqual(here);
+        expect(ids()).toEqual(await Twins.afresh(() => CampaignGrounding.cold(c).map(o => o.id)));
+      });
+    } finally { ahead.mockRestore(); }
   });
 });

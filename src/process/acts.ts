@@ -89,6 +89,12 @@ export class Acts {
       && c.call.args[1] === 'gold').map(c => c.kind);
     return !act.bindings?.service && purse.includes('increase') && !purse.includes('decrease');
   }
+  // What would be offered at a place a step away, asked ahead of the step and given to no one: the schemas of whom
+  // and what the company meets there for the first time are worked out by then, and the step finds it done (OR-5350: a
+  // third of the act of a life's first ways into a town).
+  static ahead(from: At & Pick<CampaignView, 'operators'>, place: string): void {
+    this.at(from, place, new Set(from.module.actions.map(a => a.id)));
+  }
   // The acts of these kinds the company could do at a place, were it standing there as it is now.
   static at(from: At & Pick<CampaignView, 'operators'>, place: string, kinds: ReadonlySet<string>): Operator[] {
     const w = from.world, actor = from.playerActor ?? 'party', here = from.playerActor && w.one('at', actor);
