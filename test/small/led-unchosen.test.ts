@@ -56,6 +56,22 @@ describe('a row led and passed over', () => {
     }
     expect(four(t)).not.toContain(way);
   });
+  // The aim to take up had never given way ("Take up this aim", ten turns running in Finnan's house and thirteen on
+  // another wanderer's): it does while the company stays, still held in the Notes, and is offered again elsewhere.
+  it('takes the aim to take up from the four while the company stays where it was passed over', async () => {
+    const t = await start(town), aim = () => four(t).find(l => l.startsWith('Resolve to ask Mik'));
+    for (let n = 0; n < LedUnchosen.after; n++) {
+      expect(aim()).toBeDefined();
+      await t.perform('wait(party)');
+    }
+    expect(four(t).length).toBeGreaterThan(0);
+    expect(aim()).toBeUndefined();
+    expect(t.screen.aims?.map(a => a.id)).toContain('t__job');
+    await t.perform('go(t__chapel_door,t__chapel)');
+    expect(aim()).toBeDefined();
+    await t.perform('go(t__chapel_door,t__green)');
+    expect(aim()).toBeDefined();
+  });
   it('gives even the first ordinary way a rest after repeated choices in place, keeping a way out', async () => {
     const t = await start(`
       Place hall "the hall" is room indoors.

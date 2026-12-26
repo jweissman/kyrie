@@ -8,6 +8,7 @@ import { GlanceSituation } from './glance-situation';
 import type { Promoted } from './glance-types';
 import { HeldActs, type Held } from './held-acts';
 import { HeldLead } from './held-lead';
+import { LedUnchosen } from './led-unchosen';
 import { LedWords } from './led-words';
 import { Promotion } from './promotion';
 import { Readied } from './readied';
@@ -73,7 +74,11 @@ export class GlanceLeads {
   // are never filled back in with (HeldActs.aside).
   static folded(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
     const { acts, continuance } = leads;
-    const held = HeldLead.fold(campaign, { acts, cands: rows.led, s, continuance }, screen);
+    const held = HeldLead.fold(campaign, { acts, cands: rows.led, s, continuance }, screen), { pull } = held;
+    // Nor offered where it has stood here unchosen as long as any row may, and something else leads.
+    if (pull?.choice.startsWith('follow:') && held.acts.length && LedUnchosen.stood(campaign, screen.place.id, pull)) {
+      return { ...leads, acts: held.acts };
+    }
     return { ...leads, ...held, aside: HeldActs.aside(held.acts, held.pull, screen) };
   }
   // That aim among the acts, where its weight puts it (HeldActs.with).

@@ -46,8 +46,8 @@ export class LedUnchosen {
     return to ? `to:${to[1] ?? to[2]}` : k;
   }
   // Only a way (a step, a way about the town, a journey): what was passed over again and again was where to go (the
-  // census's worst were all ways); a talk, an act on someone or the aim to take up is theirs to weigh,
-  // and its rows are the talk's own question.
+  // census's worst were all ways); a talk or an act on someone is theirs to weigh, and its rows are the talk's own
+  // question. The aim to take up gives its place by a rule of its own (stood).
   static readonly ways = new Set<Candidate['kind']>(['way', 'step', 'travel']);
   // needed: the company goes first where it is fed or sleeps, and till then whoever would go along can wait as any row
   // can (the census's s0 wanderer, at night in the woods, a bed the gold: the inn stood second for eight turns).
@@ -83,6 +83,19 @@ export class LedUnchosen {
       if (first(out)) { return out; }
     }
     return cands;
+  }
+  // Whether an aim to take up (its row) has stood in the four here for as many decisions since the company came, and
+  // is still not taken up: it gives its place till they go elsewhere, its words still in the Notes. "Take up this aim"
+  // had stood ten turns in Finnan's house, and thirteen for another wanderer, while they talked and played at cards.
+  static stood(campaign: CampaignView, here: string, row: Row): boolean {
+    const log = campaign.history, by = this.logs.get(log), key = this.key(row);
+    let n = 0;
+    for (let i = log.length - 1; by && n < this.after && i >= Math.max(0, log.length - this.reach); i--) {
+      const at = by.get(i), came = log[i]!;
+      if (at && at.here !== here) { return false; }
+      if (at?.shown.has(key) && !JourneyLeg.is(came) && (!this.talked(came) || this.turned(log, i, at))) { n++; }
+    }
+    return n >= this.after;
   }
   // Seven successive offers at this place, followed by six decisions of respite. Count the rows actually
   // shown here, unlike run(), which carries a passed row across visits. Looking again spends no decision.
