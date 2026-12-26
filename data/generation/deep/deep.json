@@ -556,7 +556,7 @@
           "temperament": "wary"
         },
         {
-          "species": "spider/great/cave",
+          "species": "spider/pit",
           "count": 1,
           "label": "the cave spider",
           "role": "a spider as big as a cat, nesting in the props",

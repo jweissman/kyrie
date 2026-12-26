@@ -42,7 +42,6 @@ const owed: Record<string, string> = {
   'ghoul': 'OR-10327: the SRD ghoul (ghoul/barrow)',
   'wolf': 'OR-10327: the SRD wolf (wolf/grey), as in the woods',
   'bat': 'OR-10321: the SRD bat is no fighter (no attack, a quarter Hit Die)',
-  'spider/great/cave': 'OR-10321: the SRD Medium monstrous spider',
   'hound/skeletal': 'OR-10321: the SRD wolf skeleton',
   'hound/cave': 'OR-10321: the SRD riding dog',
   'spirit': 'OR-10321: no SRD entry (Orsino\'s spirit), to be recast as an SRD undead',
