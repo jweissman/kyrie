@@ -224,7 +224,7 @@ body { color: var(--ink); font: 400 18px/1.6 var(--told); }
 a { color: var(--ink); text-decoration: none; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .see a, #found a, a.wikilink { text-decoration: underline 1px var(--hair); text-underline-offset: 3px; }
-.folio a:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 3px; }
+.folio a:hover { text-decoration: underline 1px currentColor; text-underline-offset: 3px; }
 /* A spell's name where it is spoken of, as the manuals set it (never in a table or a list of them); upright again
    within what is itself in italics. */
 p a.wikilink.spell { font-style: italic; } p.seen a.wikilink.spell { font-style: normal; }
