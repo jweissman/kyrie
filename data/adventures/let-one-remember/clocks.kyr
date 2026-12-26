@@ -54,7 +54,7 @@ Module corrow "Let One Remember" {
   // Midwinter: the turn of the year, twenty-eight days on. The country takes stock.
   Relation midwinter(place).
   // What the company can see it is up against.
-  Objective drift_seen when knows(party, arrived) and not crashed(hightown) and not lost(hightown) and not bitten(hightown) and not grounded(hightown) "Hightown is drifting north on every gale toward the lake it was lifted out of. Midwinter is twenty-eight days off.".
+  Objective drift_seen when knows(party, arrived) and not crashed(hightown) and not lost(hightown) and not bitten(hightown) and not grounded(hightown) toward party "Hightown is drifting north on every gale, toward the lake it was lifted out of, and midwinter is coming.".
   Objective ask_number when knows(party, jobs_known) and filing(ruth) and not knows(party, cut_limit) "The runners are filing another link off the tail. Nobody has asked the Registry how many can go.".
   Objective tell_ruth when knows(party, cut_limit) and filing(ruth) "Ruth Teake believes there are twenty links to spare. There are not.".
   Objective tell_aron when knows(party, method_known) and not roster(aron) and not crashed(hightown) and not grounded(hightown) "The engineers of the Concord Warden's office wrote how to bring the mountain down: let one remember at a time. Aron Fennimore, in Hightown, does not know it.".
