@@ -16,7 +16,7 @@ import { ToldFields } from './told-fields';
 // painted page and the Spectrum; else who leaves it out and why, or that it is told by neither, being an id, a count or
 // a hint the rows and the telling are made from. A field the engine gains is in none of these lists, and nothing here
 // compiles (ToldFields names it) until somebody decides whether the player of each dress is to be told it: the
-// Spectrum, the site's own dress, had fallen some thirty behind with no test to say so (the impatient presser of 26
+// Spectrum, the site's own dress, had fallen some forty behind with no test to say so (the impatient presser of 26
 // December). test/small/both-dresses holds the claims made here of a fight and a sheet to the pages as drawn.
 export class DressVerdicts {
   static readonly combat = new ToldFields<CombatScreen>().all({
