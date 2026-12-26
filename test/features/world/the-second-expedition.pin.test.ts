@@ -21,10 +21,9 @@ describe('World › The second expedition', () => {
       await w.back(choice);
       // Someone in town remembers the first expedition, by name and by deed, read from the world (whoever held the
       // first level's gate, dead).
-      expect(w.told.hail)
-        .toContain(`Wenna, who put down ${w.name('ud_barrow_back_stone_dwellers')} in the back-stone,`);
-      expect(w.told.hail).toMatch(/Your way down to the back-stone is chalked on it/);
-      expect(w.told.hail).toMatch(/party went down the stair behind the portal stone three days ago, and is not up/);
+      expect(w.told.hail).toContain(`Wenna, who put down ${w.name('ud_barrow_back_stone_dwellers')},`);
+      expect(w.told.hail).toMatch(/Your way down to the back-stone is chalked on the tally-board/);
+      expect(w.told.hail).toMatch(/party went down the stair behind the portal stone three days ago and is not up/);
       // Two preparations, one stood: the other closed.
       expect(w.told.stands).toMatch(/One of two/);
       expect(w.holds(P('kit'), 'party')).toBe(true);

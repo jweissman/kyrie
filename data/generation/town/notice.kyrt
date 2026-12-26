@@ -234,6 +234,10 @@
   // first town is thin (the owner, 26 November, loosened for what is told once the company is back, 1 December).
   Initially Assert holdsTongue({t}_innkeeper). Initially Assert holdsTongue({t}_merchant). Initially Assert holdsTongue({t}_priest).
   Rule {t}_speaks when {t}_deepest(party) >= 1 and holdsTongue(?g) { Retract holdsTongue(?g). }
+  // The keeper of the house has word of who is not up to give first (hail): the country's news waits until that is said
+  // and the house left, since the two at once were more than a page.
+  Initially Assert holdsNews({t}_innkeeper).
+  Rule {t}_news when holdsNews({t}_innkeeper) and ({t}_hail(party) or {t}_found(party)) and not at(party, {house}) { Retract holdsNews({t}_innkeeper). }
   // The first return met (hail), the matter set (stake), the one thing the Company stands (kit), and the rescue (saved).
   Relation {t}_hail(group). Relation {t}_stake(group). Relation {t}_kit(group). Relation {t}_kit_hand(group).
   Relation {t}_blessed(group). Relation {t}_found(group). Relation {t}_saved(group). Relation {t}_dead(group). Relation {t}_fetched(group). Relation {t}_let_by(group). Relation {t}_stood(group).
@@ -243,7 +247,7 @@
   // town in one act, by the same legs and the same time (Descents).
   Thing {t}_board "the tally-board" at {house} {
     State bare "The tally-board hangs by the door, chalked with the Company's work.".
-    State charted "The tally-board hangs by the door. Your way down to {fromname} is chalked on it, room by room.".
+    State charted "Your way down to {fromname} is chalked on the tally-board, room by room.".
   }
   Initially Assert securedBy({t}_board, {fromroom}). Initially Assert secureWhen({t}_board, charted).
   // What the keeper chalks at a return, each by the room its way down is made sure from: the board, the first level's,
@@ -339,9 +343,9 @@
 // The first return met, by name and by deed: the strongest band of the first level the company put down, else where it
 // reached. Each guarded by the one before it, in order, so that one is said.
 --- returndeed
-  Rule {t}_hail_{b} heard at {house} when {t}_due(party) and (dead({b}) or routed({b})) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, who put down {bandname} in {roomname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" said by {keeper} { Assert {t}_hail(party). }
+  Rule {t}_hail_{b} heard at {house} when {t}_due(party) and (dead({b}) or routed({b})) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, who put down {bandname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago and is not up.'" said by {keeper} { Assert {t}_hail(party). }
 --- returnreached
-  Rule {t}_hail_reached heard at {house} when {t}_due(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'You are back, {?you},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" said by {keeper} { Assert {t}_hail(party). }
+  Rule {t}_hail_reached heard at {house} when {t}_due(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'You are back, {?you},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago and is not up.'" said by {keeper} { Assert {t}_hail(party). }
 --- returndead
   Initially Assert {t}_dead({b}).
 --- returnfoot

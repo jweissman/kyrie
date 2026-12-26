@@ -8,7 +8,7 @@
 // What a first town's people have heard of the adventures round it is written with the same (AdventureHearsay): a
 // `heard` fact is in the words it is told and kept in, and shows the track there, {local}; one still to come to town
 // ({late}) is not to be asked after until its day (`fresh`); one `volunteered` is told unasked to a company the teller
-// knows and is not talking with: as it leaves them, or comes again.
+// knows and is not talking with: as it leaves them, or comes again, but not while they hold their news (people.kyr).
 --- head
 Module word_{instance} {!name} {
   Entity party: group "Your company".
@@ -36,7 +36,7 @@ Module word_{instance} {!name} {
 --- fresh
   Rule {topic}_fresh when day(clock) >= {day} and not noticeable({topic}) { Assert noticeable({topic}). }
 --- volunteered
-  Observe {fact}_heard near {carrier} as hearsay when acquainted({carrier}, party) and not addressed({carrier}, party) and noticeable({topic}) and not stale({fact}) and not knows(party, {fact}) {!said} teaches {fact}.
+  Observe {fact}_heard near {carrier} as hearsay when acquainted({carrier}, party) and not holdsNews({carrier}) and not addressed({carrier}, party) and noticeable({topic}) and not stale({fact}) and not knows(party, {fact}) {!said} teaches {fact}.
 --- visited
   Rule {fact}_seen_since when (been(party, {place}) or been(party, {gate})) and not knows(party, {fact}) and not stale({fact}) { Assert stale({fact}). }
 --- place

@@ -114,6 +114,8 @@ Module world_people "Company and intention" {
   // with a pole" when not acquainted(hob, party)) is themselves from the first word and their greeting, whichever way
   // the company came to them (Quittance's ll 17, QTC-A24: one topic taught his name, and a Greets could not).
   Relation acquainted(group, group).
+  // Who keeps the news of the country to themselves for now (word.kyrt), with something else to say to the company first.
+  Relation holdsNews(group).
   Action talk_to(actor: group, person: group, site: place) "Talk to {person}" before person {
     Description "Go over and speak to them.".
     Requires talks(person) and able(person)
