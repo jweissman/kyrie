@@ -71,6 +71,9 @@ Module bound_howe "The Bound Howe" {
     Retract at(crew, lee). Assert at(crew, taproom). Retract at(foreman, lee). Assert at(foreman, taproom). Retract at(surgeon, lee). Assert at(surgeon, taproom). Retract at(tam, lee). Assert at(tam, green).
     Slay watchers.
   }
+  // Fled to the town, her hands have no camp to hold, and let be whoever is there: come to the taproom by night, they
+  // had fallen on a company asleep in it, and killed it (a commoner on kite; OR-11684).
+  Rule crew_shelters when crew_fled() and not hostile(crew, party) once { Assert tolerates(crew, party). Assert tolerates(foreman, party). }
   Rule raiders_assail when raid_done() and at(riders, lee) and at(party, lee) and able(riders) and not tolerates(riders, party) { Assert assails(riders, party). }
   Rule raiders_return when raid_done() and not dark() and at(riders, lee) and not at(party, lee) { Retract at(riders, lee). Assert at(riders, bench). }
   Rule mounts_assail when raid_done() and at(mounts, lee) and at(party, lee) and able(mounts) and not tolerates(mounts, party) { Assert assails(mounts, party). }

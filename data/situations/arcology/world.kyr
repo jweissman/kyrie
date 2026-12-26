@@ -5,7 +5,7 @@ Module arcology "The Numbered House" {
   Kind condkind. Entity wet_high: condkind "high water". Entity wet_low: condkind "low water".
   Entity growth_heavy: condkind "heavy growth". Entity growth_light: condkind "light growth".
   Relation water(thing, condkind). Relation growth(thing, condkind).
-  Relation rolled(thing). Relation paid_spring(group). Relation paid_chain(group). Relation paid_slab(group).
+  Relation rolled(thing) private. Relation paid_spring(group). Relation paid_chain(group). Relation paid_slab(group).
   Relation paid_counter(group). Relation doubting(group).
 
   // --- what is said --------------------------------------------------------------------------------------------

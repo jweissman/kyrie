@@ -46,6 +46,8 @@ describe('the week: four parties move on the ridge whether or not the company co
     await Howe.day(j, B, '23:30');
     expect(Howe.fact(j, 'raid_done')).toBe(true);
     expect(Howe.where(j, 'foreman')).toBe(T('taproom'));
+    // Come there for shelter, they let be whoever is asleep in it (OR-11684).
+    expect(['crew', 'foreman'].map(who => Howe.holds(j, 'tolerates', R(who), 'party'))).toEqual([true, true]);
     expect(Howe.holds(j, 'dead', R('watchers'))).toBe(true);
     // Three days of an open howe, and the dead walk down to the town: the country shows it.
     await Howe.day(j, B + 3, '23:30');

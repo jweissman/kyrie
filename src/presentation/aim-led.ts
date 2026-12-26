@@ -87,10 +87,13 @@ export class AimLed {
   // Whom it is pursued toward is here, and waits for an answer to what they asked: nothing else is said to them until
   // they have it (Affordances.opened), so that answering is the aim's step, gold as the way to them was (OR-10846:
   // the gold had come to Finnan's house for word of the cloth and stopped at his door, "Nothing here bears on your
-  // aim now", for he had asked what brought the company up to the woods).
+  // aim now", for he had asked what brought the company up to the woods). So with whoever sells what the aim's way
+  // wants (the lead's means): asked about oil across the counter the iron spikes lay on, a prince on s2 had been told
+  // that nothing there bore on the aim (OR-11640).
   static owed(c: AimCase): Answer | undefined {
     const about = Processes.of(c.campaign, Undertakings.followed(c.campaign)!).about;
-    const owed = c.open.find(x => x.kind === 'talk' && x.whys.includes('answer') && about.has(x.subject ?? ''));
+    const owed = c.open.find(x => x.kind === 'talk' && x.whys.includes('answer') && !!x.subject
+      && (about.has(x.subject) || c.lead.next.includes(x.subject)));
     const who = owed && CompanySenses.label(c.campaign, owed.subject!);
     return who ? AimAnswer.gold(c.acts, owed, `${who.charAt(0).toUpperCase()}${who.slice(1)} waits for your answer first.`)
       : undefined;
