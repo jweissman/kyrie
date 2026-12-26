@@ -187,7 +187,12 @@ export class HeldLead {
     const elsewhere = story ? !!of && of !== story
       : !!open.size && !!pull && screen.aims?.find(a => a.id === pull.aim)?.near !== 'here';
     const before = elsewhere ? HeldActs.bare : first ? undefined : HeldActs.idle;
-    return { ...this.folded(campaign, { ...at, acts }, screen, pull), ...before ? { before } : {} };
+    // Nor is one that leads out of here set before what whoever the company is talking with has still to tell: at
+    // Porthalen the host's second answer named Redkeep, two days off, and taking that up had led every page after it,
+    // the town's own troubles, his next three answers, never asked for (OR-11922).
+    const heard = !!first?.aim && this.away(campaign, screen.place.id, first.aim);
+    return { ...this.folded(campaign, { ...at, acts }, screen, pull), ...before ? { before } : {},
+      ...heard ? { heard } : {} };
   }
   private static folded(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, screen: Screen,
     pull?: Promoted): Held {
