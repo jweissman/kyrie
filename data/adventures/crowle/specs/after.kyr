@@ -1,0 +1,34 @@
+// The days after: what Crowle comes to once its chapter has closed, in a world that goes on past it. The company here is
+// a priest's, who may keep the cock's penance by office.
+Module crowle_after "The Egg at Crowle, the days after" {
+  Spec home "the morning after a fowl, the Examiner has gone and the cock is on his own yard" seed a in "after.campaign.json" from arrive {
+    Play asked, toad, turned, lent, egg, sat, night, carried, dusk, "Say nothing, and let the Examiner".
+    Play "=until homeAgain(party)", ">yard".
+    Expect at(sexton, yard) and at(wick, loft) and not at(applegarth, barn).
+    Expect told "one grey chick behind her".
+    Play "Ask Tamsin Haigh about the letter from Dun Rì".
+    Expect knows(party, seat_witness).
+  }
+
+  Spec boots "Tamsin Haigh walks to Gaunt for the cock, and leaves her boots by the step" seed a in "after.campaign.json" from arrive {
+    Play asked, clause, ">yard", "Ask Tamsin Haigh whether she would walk", ">barn", "Tell the Examiner that Tamsin Haigh will bear".
+    Play egg, given, night, dusk, "Stand back, and let the Examiner".
+    Expect state(sexton, spared).
+    Play "=until homeAgain(party)", ">yard".
+    Expect not at(tamsin, yard).
+    Expect told "nobody in the house".
+  }
+
+  Spec vigil "a priest keeps the cock's penance in a night on the green" seed a in "after.campaign.json" from arrive {
+    Play asked, clause, "Keep the cock's penance yourself".
+    Expect trialDay() and penanceVigil(party).
+    Play egg, given, dusk, "Stand back, and let the Examiner".
+    Expect reached(e_glass) and state(sexton, spared).
+  }
+
+  Spec post "the cock burned, nobody in Crowle knows the hour" seed a in "after.campaign.json" from arrive {
+    Play egg, given, night, dusk, "Stand back, and let the Examiner", "=until homeAgain(party)", ">green".
+    Expect state(sexton, burned).
+    Expect told "WHEN IT IS".
+  }
+}

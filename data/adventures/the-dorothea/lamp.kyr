@@ -118,8 +118,8 @@ Module dorothea "The Dorothea" {
     Time 4.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert tolerates(governor, actor). Assert governorRests(actor). }
-    Result "{?m} says the office at the well's edge in the plain voice of someone who has said it for strangers, naming no one. At the word 'kept' the lens stops. For the length of a breath nothing in the Lamp Below moves, not a wheel, not the tick. Then the Governor folds its hands over the knife, and the round green lens of its face dulls like a pebble taken out of water.".
-    Otherwise "{?m} begins, and the Governor turns its head at the first line and does not find it agreeable. The patience of the thing has shortened.".
+    Result "The office is said at the well's edge, in the plain voice of someone who has said it for strangers, naming no one. At the word 'kept' the lens stops. For the length of a breath nothing in the Lamp Below moves, not a wheel, not the tick. Then the Governor folds its hands over the knife, and the round green lens of its face dulls like a pebble taken out of water.".
+    Otherwise "The office is begun, and the Governor turns its head at the first line and does not find it agreeable. The patience of the thing has shortened.".
   }
   // ── Act III: the lens-well and the Governor ───────────────────────────────────────────────────────────────────────
   Species lb_governor "the Governor of the Lamp Below" like golem temperament territorial described "A body of black bronze nine feet tall, jointed at the knee and hip with plates that overlap like a lobster's, and for a face a round green lens; it holds a trimming-knife the length of a spear.".

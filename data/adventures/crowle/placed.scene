@@ -1,0 +1,15 @@
+---
+id: crowle
+title: The Egg at Crowle
+---
+EVENT word_old when sentenced(party) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_boy_old when outSang(party) and not stale(word_boy)
+(Assert stale(word_boy).)
+---
+EVENT word_burned_old when state(sexton, burned) and not stale(word_burned)
+(Assert stale(word_burned).)
+---
+EVENT word_sold_old when outSold(party) and not stale(word_sold)
+(Assert stale(word_sold).)

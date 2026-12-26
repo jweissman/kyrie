@@ -192,7 +192,14 @@
     "drumble__bench": ["scene-valley-fields", "scene-valley-night"],
     "drumble__table": ["scene-valley-stones", "scene-valley-stones-rain", "scene-valley-stones-fog", "scene-valley-night"],
     "drumble__stairfoot": "scene-hill-door",
-    "drumble__chair": ["scene-alpine-overlook", "scene-hill-door-night"]
+    "drumble__chair": ["scene-alpine-overlook", "scene-hill-door-night"],
+    "crowle__road": ["scene-valley-road", "scene-river-vale-night", "scene-river-vale"],
+    "crowle__green": ["scene-valley-hamlet", "scene-valley-hamlet-night"],
+    "crowle__yard": "scene-farmhouse",
+    "crowle__loft": "scene-granary-night",
+    "crowle__shed": "scene-general-store",
+    "crowle__barn": ["scene-granary-interior", "scene-granary-lantern"],
+    "crowle__well": "scene-well"
   },
   "kinds": [
     {"kind": "throne", "words": ["throne", "throne-room"], "room": ["scene-cave-throne"]},

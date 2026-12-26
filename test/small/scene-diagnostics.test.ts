@@ -41,6 +41,14 @@ describe('a scene script\'s diagnostics', () => {
       .toMatch(/^street-debts\.scene:37:7: Unknown function or arity: seenz\(party, ledger\)/);
     expect(await fails(script)).toBe('loaded');
   });
+  // A thing's state of two words, headed as a condition says it (The Egg at Crowle): refused with the words to write,
+  // where every line a thing may have was listed (OR-11865).
+  it('says how a state of two words is headed, and reads it so', () => {
+    const jar = (name: string) => `---\nid: tv\ntitle: T\n---\nTHING jar: a jar, at yard\n${name}. It is half full.\n`;
+    expect(() => lowered(jar('HALF_FULL')))
+      .toThrow(/street-debts\.scene:6:1: a state's name is written in words, HALF FULL, and is half_full/);
+    expect(lowered(jar('HALF FULL'))).toContain('half_full');
+  });
   // A fault in what a beat does, the beat handed to the compiler as an Event of values (OR-8392): a glossary's phrase
   // made so whose relation nothing declares, said at the beat's line, as its Kyr's was.
   it('says a fault in a beat\'s act at the beat\'s line, the beat a value', async () => {

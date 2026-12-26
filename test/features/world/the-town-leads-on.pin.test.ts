@@ -46,6 +46,8 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
     'Take the south track from the edge of the old woods toward the Gaddow cut.'],
   drumble: [/A MOVE IS WANTED AT DRUMBLE/, /[‘']That is the Drumble game,[’'] says/,
     'Take the north track from the edge of the old woods toward the Drumble country.'],
+  crowle: [/THIRTY GOLD FOR THE EGG OF CROWLE/, /[‘']Crowle eggs,[’'] says/,
+    'Take the west track from the edge of the old woods toward the Crowle country.'],
 };
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;
@@ -77,6 +79,7 @@ describe('World › The town leads on', () => {
   };
   it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"], ["latethunder"], ["ridgerace"],
     ["lowlight"], ["glassfall"], ["haywad"], ["candlewing"], ["whaleface"],
-    ["skirl"], ["leftoff"], ["longline"], ["gaddow"], ["drumble"]] as const)(
+    ["skirl"], ["leftoff"], ["longline"], ["gaddow"], ["drumble"],
+    ["crowle"]] as const)(
     'leads a life from the first town into %s by its sign on the green', country => leads(country), 600000);
 });

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "Crowle, and the days after",
+  "modules": [
+    { "id": "crowle", "bundle": "../module.json", "chapter": true }
+  ],
+  "party": [
+    { "name": "Tester", "raceId": "human", "classId": "cleric", "backgroundId": "medic" }
+  ]
+}

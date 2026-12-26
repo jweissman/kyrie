@@ -2,13 +2,8 @@
   "version": 1,
   "source": [
     "site.kyr",
-    "state.kyr",
     "people.scene",
-    "talk.scene",
-    "things.scene",
-    "acts.scene",
-    "hatch.scene",
-    "endings.kyr",
+    "egg.scene",
     "company.kyr"
   ],
   "rules": [

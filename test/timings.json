@@ -2951,6 +2951,7 @@
     "test/small/company-begun.test.ts": 1231,
     "test/small/virtue-ring.test.ts": 1000,
     "test/small/virtue-borne.test.ts": 1200,
-    "data/adventures/drumble/specs": 11000
+    "data/adventures/drumble/specs": 11000,
+    "data/adventures/crowle/specs": 12600
   }
 }

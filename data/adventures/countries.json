@@ -2334,6 +2334,59 @@
     "about": "the chalked board",
     "says": "'That is the Drumble game,' says {who}. 'A village up in the north hills has played a giantess across its valley for a hundred and forty years, with stones of nine tons. The one who knew how died in February, and the move is due.'"
    }
+  },
+  {
+   "id": "crowle",
+   "province": true,
+   "late": true,
+   "bundle": "crowle/placed.json",
+   "entry": "road",
+   "marker": "applegarth",
+   "eponym": true,
+   "side": "west",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "heath"
+   ],
+   "name": "the Crowle country",
+   "topic": "Crowle, a village that keeps its hours by a cock, and the cock has laid an egg",
+   "terrain": "hills",
+   "rumour": "'Out in the west hills there is Crowle,' says {keeper}. 'They have never owned a clock. They have a cock that crows the hour, day and night, and he has never been wrong. Now he has laid an egg, and an Examiner has come up from Gaunt about it.' {keeper} wipes the same place twice. 'I did not say it was sense.'",
+   "heard": "In the west hills lies Crowle, a village that keeps its hours by a cock. The cock has laid an egg, and the Penitentiary at Gaunt has sent an Examiner to try it. If it hatches wrong, the cock burns.",
+   "skyline": "low white roofs round a green, a crowd on it with nothing to do, and every face turned up to the sky",
+   "far": "a cock that has never been wrong about the hour has laid an egg, and may burn for it",
+   "after": {
+    "talk": "The egg-carts down from Crowle are on time again. The cock is crowing the hours, and the Examiner went home without his fire.",
+    "told": "{keeper} hears you out about the egg and the toad. 'So it was the test,' {keeper} says, and thinks about it. 'I wonder how many other things they try like that.'",
+    "by": {
+     "boy": {
+      "talk": "The egg-carts down from Crowle are on time again, and the carters say there is a boy up there with a cockatrice asleep on his window-sill.",
+      "told": "{keeper} hears you out about the boy. 'And it only wants singing to?' {keeper} asks. You say that it wants him to do it. 'Well,' says {keeper}. 'They do.'"
+     },
+     "burned": {
+      "talk": "The egg-carts down from Crowle come in at any hour now, or not at all. They burned their cock up there, and nobody has the time.",
+      "told": "{keeper} hears you out about the post on the green. The clock over the bar strikes while you are telling it, and {keeper} gets up and stops it with a finger until you have done."
+     },
+     "sold": {
+      "talk": "There is a cock's egg hatched at Pentrice, in a glass case, at a penny a look. The man who has it is from Crowle, and is putting roofs on the whole village.",
+      "told": "{keeper} hears you out about the thirty gold. 'It is a fair price for an egg,' {keeper} says, and does not ask who had been keeping it warm."
+     }
+    }
+   },
+   "lead": {
+    "seen": "An egg-crate stands on its end in {heart}, with a bill pasted across it: THIRTY GOLD FOR THE EGG OF CROWLE'S COCK, B. PETTIBONE. Somebody has written under it, HE NEVER LAID IT.",
+    "ask": "merchant",
+    "about": "the bill on the egg-crate",
+    "says": "'Crowle eggs,' says {who}. 'A village up in the west hills. They keep their hours by a cock, and he has laid. There is an Examiner gone up from Gaunt to try the egg, and if it hatches wrong they burn the bird. The carts have been late ever since.'"
+   }
   }
  ]
 }

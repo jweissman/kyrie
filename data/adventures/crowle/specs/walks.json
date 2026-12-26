@@ -1,0 +1,15 @@
+{
+  "arrive": [">barn"],
+  "asked": ["Ask the Examiner what he is doing", "Ask how the egg will be tried"],
+  "sire": ["Ask what becomes of the cock"],
+  "clause": ["Ask what becomes of the cock", "Ask whether the sentence could fall"],
+  "toad": ["Ask why he is afraid of an egg", ">well", "Ask Old Paddock whether a toad", "Put Old Paddock's rule"],
+  "turned": [">barn", "Tell the Examiner what the toad does"],
+  "lent": [">yard", "Ask Tamsin Haigh for a hen"],
+  "egg": [">loft", "Sit down in the hay beside Wick", "Ask Wick for the egg"],
+  "sat": [">yard", "Set the egg under Gammer"],
+  "given": [">barn", "Give the Examiner the egg"],
+  "night": [">loft", "Sleep in the hay beside Wick"],
+  "carried": [">yard", "Carry Gammer up to the barn"],
+  "dusk": [">barn", "Wait in the barn with the rest of Crowle"]
+}
