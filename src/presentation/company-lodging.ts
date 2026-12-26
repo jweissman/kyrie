@@ -7,6 +7,8 @@ import { Knowing } from './knowing';
 import type { Screen } from './screen-types';
 import { Leaves } from './leaves';
 import type { Candidate } from './promotion';
+import type { Choice } from './choice-list';
+import { TalkFocus } from './talk-focus';
 
 // Where a company that needs a bed is led (and a hungry one, where it is fed: needs): one a step from here it can pay
 // for, at night or hurt; and a hurt company in a settlement is never led nothing (hurt counts as night and weariness
@@ -102,13 +104,39 @@ export class CompanyLodging {
   }
   // Whether the company has a night to go to at all: a room it keeps, or a host whose fee it has.
   static payable(campaign: CampaignView): boolean { return !!this.own(campaign).size || !!this.hosts(campaign).length; }
-  // Who lets a bed whose fee the company has; or, not paid, has not.
+  // Who lets a bed whose fee the company has; or, not paid, has not. Not one who will have none of the company, unless
+  // they can be brought round (cold).
   private static hosts(campaign: CampaignView, paid = true): string[] {
     const w = campaign.world;
     if (!w.relates('offers') || !w.relates('serviceOf')) { return []; }
     const purse = w.number(ModuleWriter.call('quantity', campaign.playerActor ?? 'party', 'gold'));
     return w.related('offers').filter(r => w.test(ModuleWriter.call('serviceOf', r.args[1]!, 'lodging'))
-      && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse === paid).map(r => r.args[0]!);
+      && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse === paid
+      && (!this.is(campaign, 'refusesService', r.args[0]!) || this.is(campaign, 'soured', r.args[0]!)))
+      .map(r => r.args[0]!);
+  }
+  private static is(campaign: CampaignView, relation: string, host: string): boolean {
+    const w = campaign.world;
+    return w.relates(relation) && w.test(ModuleWriter.call(relation, host, campaign.playerActor ?? 'party'));
+  }
+  // Whoever lets a bed here in a house cold to the company for what it is, and can be brought round (roles.kyr's
+  // soured).
+  static cold(campaign: CampaignView): { cold?: string } {
+    const cold = Knowing.caring(campaign).find(c => c.kind === 'lodging' && this.is(campaign, 'soured', c.who));
+    return cold ? { cold: cold.who } : {};
+  }
+  // What is had of whoever is talked with toward a bed: the bed; with no coin for one, the evening's work that is taken
+  // for it; or, of a cold host, what brings them round, first what the company's own calling notices in the house, then
+  // coin, then work. The page had led kite's warrior in from the green of Brookfast for a bed nine times over, and,
+  // no bed being let her there, out again each time (OR-11777).
+  static had(leaves: readonly Choice[], at: Offered & { needs: { cold?: string } }): Choice | undefined {
+    const { cold } = at.needs;
+    return this.first(leaves, at, [...TalkFocus.lodging, 'work_keep']) ?? (cold
+      ? this.first(leaves.filter(c => !!at.args.get(c.command ?? '')?.includes(cold)), at, this.rounds) : undefined);
+  }
+  private static readonly rounds = ['show_wrong', 'pay_last', 'carry_water'];
+  private static first(leaves: readonly Choice[], { schema }: Offered, kinds: readonly string[]): Choice | undefined {
+    return kinds.flatMap(k => leaves.find(c => schema.get(c.command ?? '') === k) ?? [])[0];
   }
   // The first place an aim's step goes to, or where whoever or whatever it goes to is known to be; and whether that
   // lies out of the settlement or site the company stands in (in open country, every other place does), so that a

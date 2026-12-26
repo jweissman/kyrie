@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { SnareRound } from '../../src/presentation/snare-round';
 import { Tiny } from '../support/tiny';
 
 // A snare on the way on is seen to only where nothing would fall on whoever stays to do it (OR-8125): a mage of s4 and
@@ -76,6 +77,16 @@ describe('a snare on the way on', () => {
   it('is seen to beside a wary band, which falls on nobody who stays', async () => {
     const t = await come('wary');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/switch/)]);
+  });
+  // One that would fell whoever went first, so that no crossing of it is offered, is known by its way's own hazard: in
+  // the hall of the bones, ten presses of a cleric's had led nowhere beside such a flag (OR-11773).
+  it('is known by its way, where no crossing is offered', async () => {
+    const t = await come(), { exits } = t.screen, on = exits.find(e => e.hazard)!;
+    const push = { choice: 'push', command: 'push(switch)', does: 'change_thing', kind: 'act' as const, label: 'Push the switch in',
+      exit: on.id, marks: [], whys: [], order: 0 }, to = new Map(exits.map(e => [e.id, e]));
+    const safe = (marks: { kind: string }[]) => SnareRound.safe({ eligible: [push], cands: [push,
+      ...marks.length ? [{ ...push, choice: 'go', does: 'risk', marks: marks as never }] : []] }, { to, grave: [] })?.choice;
+    expect([safe([]), safe([{ kind: 'trap' }]), safe([{ kind: 'trap' }, { kind: 'fight' }])]).toEqual(['push', 'push', undefined]);
   });
   // A way over to another hex is gone by, though the map takes the company over it and its row names no act: taken for
   // a look at a snare, every such way off a town's green had been held back while the risen dead stood there, and the

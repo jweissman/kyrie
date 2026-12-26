@@ -1,6 +1,6 @@
 import type { Mark, Why } from './glance-types';
 import { ThreatBearing } from './threat-bearing'; import { Attending } from './attending';
-import type { Choice } from './choice-list'; import { TalkFocus } from './talk-focus';
+import type { Choice } from './choice-list';
 import { AimRoute } from './aim-route';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
 import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations';
@@ -73,7 +73,8 @@ export interface Reading {
     open: boolean; abed?: boolean; emptied?: 'bed' | 'dusk';
     // Where in the settlement a bed is to be had, a step from here, when there is none here (home: the company's own);
     // and for a hungry company, where it is fed, when nothing here feeds it (DailyNeeds).
-    bed?: string; home?: true; food?: string;
+    // cold: who lets a bed here, and has turned the company away for what it is.
+    bed?: string; home?: true; food?: string; cold?: string;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
     unlit?: Set<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).
@@ -363,8 +364,8 @@ export class Affordances {
     // A bed at night, weary, hurt or with a level to take (abed: a hurt mage in a spent shop had been led nothing),
     // wherever somebody lets one: a wayside shrine's pallet is a bed as a town's is (OR-8846).
     // Not where the company keeps a room of its own a step from here (needs.bed: CompanyLodging).
-    // With no coin for one, the evening's work that is taken for it; and it feeds, where no food is sold here.
-    const host = !r.needs.bed && (this.offered(leaves, r, TalkFocus.lodging) ?? this.offered(leaves, r, ['work_keep']));
+    // Or what comes to one (CompanyLodging.had); and it feeds, where no food is sold here.
+    const host = !r.needs.bed && CompanyLodging.had(leaves, r);
     const bed = r.needs.abed && host, meal = r.needs.hungry && !(r.needs.weary && (bed || r.needs.bed))
       && (leaves.find(c => CompanyLodging.feeds(c.command, r)) ?? (!r.needs.food && !bed && host));
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);

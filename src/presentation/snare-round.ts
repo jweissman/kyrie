@@ -27,17 +27,24 @@ export class SnareRound {
   }
   // On the way on into a room not been to, and nothing else leading there (OR-7363: at the foot of the singing halls'
   // stair, the carved wall on the way to the choir, nothing was gold, and the way on was the risk alone, red, or a look
-  // nothing led). next: the lead's next place, whose way is first; grave: the marks never led in gold.
+  // nothing led). A snare is known by its way's own hazard, not only by a crossing offered (OR-11773: in the hall of
+  // the bones, the flag before the ossuary would have felled whoever went first, so no crossing was, and ten presses
+  // of a cleric's led nowhere, its close look and the pole both there). next: the lead's next place, whose way is
+  // first; grave: the marks never led in gold.
   static safe(at: { eligible: readonly Candidate[]; cands: readonly Candidate[] },
     on: { to: Map<string, Screen['exits'][number]>; grave: readonly string[]; unlit?: Set<string>; next?: string }):
     Candidate | undefined {
-    const trapped = new Set(at.cands.filter(c => !!c.exit && c.marks.some(m => m.kind === 'trap')
-      && !c.marks.some(m => m.kind === 'fight')).map(c => c.exit!));
+    const traps = this.marked(at.cands, 'trap'), fought = this.marked(at.cands, 'fight');
+    const trapped = new Set([...on.to].flatMap(([id, e]) =>
+      (e.hazard || traps.has(id)) && !fought.has(id) ? [id] : []));
     return at.eligible.filter(c => !!c.exit && trapped.has(c.exit) && !on.to.get(c.exit)?.visited
       && this.at(c) && !c.marks.some(m => on.grave.includes(m.kind))
       && !on.unlit?.has(on.to.get(c.exit)?.destination.id ?? ''))
       .sort((a, b) => Number(on.to.get(b.exit!)?.destination.id === on.next)
         - Number(on.to.get(a.exit!)?.destination.id === on.next))[0];
+  }
+  private static marked(cands: readonly Candidate[], kind: string): Set<string> {
+    return new Set(cands.flatMap(c => c.exit && c.marks.some(m => m.kind === kind) ? [c.exit] : []));
   }
   // While a band the company refuses warns it off here, the way on past the band's own snare (OR-10570: at the foot of
   // the same stair the dust stood by a rune the pole sets off from where the company stands, and the choir beyond was

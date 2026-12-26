@@ -3,6 +3,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { ColdHouses } from '../../src/world/cold-houses';
 import { ModuleSource } from '../../src/world/kyr-values';
 import { TownNatures } from '../../src/world/town-natures';
+import { CompanyLodging } from '../../src/presentation/company-lodging';
 import { RefusalReading } from '../../src/presentation/refusal-reading';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
@@ -80,6 +81,19 @@ describe('a house that is cold to what somebody is', () => {
     }
     const poor = await Cold.at('innkeeper', 'guardian', { gold: 2 });
     expect([!!Cold.row(poor, 'pay_last('), !!Cold.row(poor, 'carry_water(')]).toEqual([false, true]);
+  });
+  // The page had led a warrior in from the green for a bed nine times over, where no bed is let to a warrior, and out
+  // again (OR-11777): what brings the keeper round is the step to it, first what their own calling notices there.
+  it('is led to for a bed by what brings its keeper round, and is let alone where nothing would', async () => {
+    const t = await Cold.at('innkeeper', 'guardian', { more: 'Initially Assert weary(party).' });
+    const lead = () => t.look().glance.acts[0]!;
+    expect([lead().label, lead().for]).toEqual(['Talk to Finnan about a bed', 'show_wrong(eye_lock,t__finnan)']);
+    await t.perform(Cold.row(t, 'show_wrong(')!);
+    expect([lead().label, lead().for]).toEqual(['Talk to Finnan about a bed', expect.stringMatching(/^take_lodging/)]);
+    const payable = async (classId: string, more = '') => CompanyLodging.payable((await Cold.at('innkeeper', 'guardian',
+      { classId, more })).campaign);
+    expect([await payable('mage'), await payable('thief'), await payable('mage', 'Initially Assert refusesService(finnan, party).')])
+      .toEqual([true, true, false]);
   });
   it('was never cold to somebody it knows, nor turns away a company that has been turned away elsewhere', async () => {
     for (const more of ['acquainted(finnan, party)', 'turnedAway(party)']) {

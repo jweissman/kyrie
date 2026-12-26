@@ -105,7 +105,7 @@ export class GlanceReading {
     return { hungry: e.hungry, rations: screen.purse.rations, weary, hurt, abed: night || weary || needed,
       ...emptied ? { emptied } : {}, night, settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
       open: screen.exits.some(x => !!x.bearing), alone: party.length === 1,
-      ...CompanyLodging.needs(campaign, screen, { schema, args, needed }) };
+      ...CompanyLodging.needs(campaign, screen, { schema, args, needed }), ...CompanyLodging.cold(campaign) };
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).
