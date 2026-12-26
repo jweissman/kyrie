@@ -63,6 +63,9 @@ export interface ProcessWaits {
   readonly coin: boolean; readonly due?: ProcessDue;
   // The watch before which nothing can end it, where all that would wants what only that hour brings (ProcessDays).
   readonly opens?: number;
+  // The watch at which time alone brings its end, or an act for it that could be done here but for the hour
+  // (ProcessAhead).
+  readonly comes?: number;
 }
 // Something open in a situation it is part of: the situation's record, the incident and its words, whether it is of
 // the situation's core, and who or what it is of.

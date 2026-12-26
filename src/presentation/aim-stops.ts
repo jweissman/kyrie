@@ -27,8 +27,8 @@ export class AimStops {
       const stop = this.ways.stopped(place);
       if (stop?.held) { return stop; }
       if (stop && !this.ways.from(place).length) {
-        return { said: stop.bar ? this.still(stop.bar) : `Nothing at ${this.ways.name(place)} bears on your aim now: `
-          + 'what it waits on is still to be found.' };
+        return { said: stop.bar ? this.still(stop.bar) : this.ways.waits()
+          ?? `Nothing at ${this.ways.name(place)} bears on your aim now: what it waits on is still to be found.` };
       }
     }
     return undefined;

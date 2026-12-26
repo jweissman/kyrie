@@ -3,12 +3,14 @@ import { WayBars } from '../process';
 import type { AimCase } from './aim-case';
 import { AimLeading, type AimLead } from './aim-lead';
 import type { AimWays } from './aim-stand';
+import { AimWaits } from './aim-waits';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
 import { type Bar, LedAgain, type Stop } from './led-again';
 import { SiteOutsides } from './site-outsides';
+import { Undertakings } from './undertakings';
 import { VisitedPlaces } from './visited-places';
 
 type Campaign = AimCase['campaign'];
@@ -23,7 +25,11 @@ export class WaysOfAim {
       within: KnownWays.within.bind(KnownWays, byId),
       from: AimLeading.along.bind(AimLeading, campaign, lead), falls: Guarded.fallOn.bind(Guarded, campaign),
       over: this.over.bind(this, campaign, lead), called: this.called.bind(this, campaign, byId, here),
-      stopped: this.stopped.bind(this, campaign, led) };
+      stopped: this.stopped.bind(this, campaign, led), waits: this.waits.bind(this, campaign) };
+  }
+  private static waits(campaign: Campaign): string | undefined {
+    const def = Undertakings.followed(campaign);
+    return def && AimWaits.ahead(campaign, def);
   }
   private static over(campaign: Campaign, lead: AimLead, from: string): string[] {
     const to = CompanyRecall.where(campaign, lead.next[0]!) ?? lead.next[0]!;

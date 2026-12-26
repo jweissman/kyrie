@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import { type Objective, EntityIndex } from 'kyr-lang';
 import { Acts, type ProcessStep, Processes } from '../process';
+import { FictionalTime } from '../time';
 import { AimLeads } from './aim-leads';
 import { AimPlaced } from './aim-placed';
 import { CompanyRecall } from './company-recall';
@@ -150,6 +151,15 @@ export class AimWaits {
     return due.coin === undefined ? `Your aim waits for its day, ${when}.`
       : have < due.coin ? `Your aim wants ${due.coin} coin ${when}. You have ${have}.`
         : `Your aim waits for its day, ${when}. You have the ${due.coin} coin it wants.`;
+  }
+  // What stands, said, where time alone brings the aim's end, by whatever count of days its story keeps, or the hour of
+  // an act for it that is done here (ProcessWaits.comes, OR-11706): until when, and how long that is.
+  static ahead(campaign: CampaignView, def: Objective): string | undefined {
+    const { comes } = Processes.of(campaign, def).waitsOn;
+    if (comes === undefined) { return undefined; }
+    if (Undertakings.later(campaign, comes)) { return `Your aim waits for its day, ${Undertakings.until(campaign, comes)}.`; }
+    const [, hour] = FictionalTime.at(comes).split(', ');
+    return `Your aim waits until ${hour}, ${FictionalTime.spoken(comes - campaign.elapsed)} from now.`;
   }
   private static purse(campaign: CampaignView): number {
     return Knowing.coin(campaign, campaign.playerActor ?? 'party') ?? 0;

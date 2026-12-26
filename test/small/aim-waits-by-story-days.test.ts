@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+
+// An aim that nothing but time brings to its end is said to wait, and until when, by whatever measure its story counts
+// its days (OR-11706; AimWaits.ahead). Wrayford counts them at each dawn since the company came, and its captain comes
+// at dusk on the third; the page had said that what the aim waits on is still to be found. Each count below is a
+// story's own: a dawn's, an evening's.
+const lost = 'Nothing here bears on your aim now: what it waits on is still to be found.';
+const city = `
+  Place city "Wrayford" is settlement.
+  Place cross "the market cross" is room within city outdoors.
+  Place lane "the lane" is room within city outdoors.
+  Place nowhere "nowhere" is room outdoors.
+  Passage corner "the corner" is path between cross and lane.
+  Person sefton "the captain" at nowhere { Role "the lord's captain". Ancestry human. Peaceable. }
+  Company party "You" of 1 at cross.
+  Measure dawns(place). Relation dawned(place). Relation come(place). Relation asked(group). Relation mended(place).
+  Initially Set dawns(city) to 1.
+  Rule dawn when hour(clock) == 6 and not dawned(city) { Increase dawns(city) by 1. Assert dawned(city). }
+  Rule day when hour(clock) != 6 and dawned(city) { Retract dawned(city). }
+  Query dusk() means dawns(city) == 3 and hour(clock) >= 19 or dawns(city) >= 4.
+  Rule comes when dusk() and not come(city) { Assert come(city). Assert at(sefton, cross). }
+  Entity question: fact "She asks whether the city is in rebellion.".
+  Topic hears with sefton "Ask the captain what she means to do" when true once { Says "'To find out,' says she.".
+    On discuss { Assert knows(actor, question). } }
+  WAYS
+  Objective captain when not come(city) and not knows(party, question) ENDS "The captain comes at dusk on the third day.".
+  Goal false.`;
+const start = async (ways = '', ends = '') => (await Tiny.start(city.replace('WAYS', ways).replace('ENDS', ends),
+  { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('captain');
+describe('an aim that waits for a day its story counts', () => {
+  it('says how many days, then until what hour, and the same from the next street', async () => {
+    const t = await start();
+    expect(t.glance.need).toContain('Your aim waits for its day, in 2 days.');
+    await t.perform('go(t__corner,t__lane)');
+    expect(t.glance.need).toContain('Your aim waits for its day, in 2 days.');
+    await t.play('=+288');
+    expect(t.glance.need?.join(' ')).toMatch(/Your aim waits until 7:00 p\.m\., 1\d hours.* from now\./);
+  }, 30000);
+  // The spring tide is no day to wait for where a gate is to be mended before it.
+  it('is not said to wait where something to be done would end it too', async () => {
+    const t = await start(`Entity plank: thing "a plank".
+      Action mend(actor: group, site: place) "Mend the gate" {
+        Requires able(actor) and at(actor, site) and carries(actor, plank).
+        On success { Assert mended(city). } }`, 'and not mended(city)');
+    expect(t.glance.need).toContain(lost);
+  }, 30000);
+  // The Lull's Working Day waits on two of its nights, and its people lie down in the evening.
+  it('says the hour an act for it can be done here, where only the hour keeps it', async () => {
+    const t = await Tiny.start(`Place green "the green" is room outdoors. Company party "You" of 1 at green.
+      Measure nights(group). Query evening() means hour(clock) >= 19.
+      Action lie(actor: group, site: place) "Lie down, hands open" {
+        Requires able(actor) and at(actor, site) and evening(). Time 60. On success { Increase nights(actor) by 1. }
+        Result "It is morning.". }
+      Objective working when nights(party) < 2 "The bridge is mended on the third day here.". Goal false.`, { horizon: [] });
+    t.follow('working');
+    expect(t.glance.need).toContain('Your aim waits until 7:00 p.m., 11 hours from now.');
+    await t.play('=19:00');
+    expect(t.gold.map(a => a.label)).toEqual(['Lie down, hands open']);
+  }, 30000);
+});

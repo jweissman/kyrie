@@ -1,0 +1,114 @@
+import { type Call, type Change, type Module, type Predicate, type World, type Way, type WorldRule, Bearing,
+  ModuleWriter, QueryIndex } from 'kyr-lang';
+import { FictionalTime, type Night } from '../time/fictional-time';
+import { Bringing } from './bringing';
+import { ProcessMemo } from './process-memo';
+import { ProcessNeeds } from './process-needs';
+
+// The rules that turn something as time goes by, in their module's order, and whether any of them reads the clock.
+interface Turning { rules: readonly WorldRule[]; clocked: boolean }
+
+// What time alone brings, nobody doing anything (OR-11706). A story keeps its own count of days (Wrayford's, one more
+// at each dawn since the company came; the Lull's week, which turns at midnight), and an aim that waited on that count
+// was said to be lost, for only a rule that reads the world's watches was read as waiting for a day. The rules that
+// turn what is asked are run on from the world as it stands, hour by hour, in a copy of it that no one is given: no
+// story's count is known here, nor what any is called.
+export class ClockAhead {
+  // How far ahead is read. What comes later than this is no day to wait for.
+  private static readonly days = 14;
+  private static readonly hour = 60 / FictionalTime.minutesPerTick;
+  private static readonly clock = ['watch', 'hour', 'day'];
+  // The first watch from now at which one of these holds; none where none comes to within the days read. turned: the
+  // parts of them that time is to turn, where the rest is so already.
+  static first({ module, world }: { module: Module; world: World }, wants: readonly Predicate[], turned = wants):
+    number | undefined {
+    const { rules, clocked } = this.turning(module, turned);
+    if (!clocked) { return undefined; }
+    const now = world.number(ModuleWriter.call('watch', 'clock')), night = this.night(world, now);
+    let ahead = world;
+    for (let at = (Math.floor(now / this.hour) + 1) * this.hour; at <= now + this.days * 24 * this.hour; at += this.hour) {
+      ahead = this.passed(ahead.apply(this.set(module, at, night)), rules);
+      if (wants.some(p => ahead.test(p))) { return at; }
+    }
+    return undefined;
+  }
+  // Whether a condition waits on a count of days: something it asks beside the rest reads the count, or is brought
+  // about by rules alone, every one of which waits on a count itself (the captain sups where she has come, and she comes
+  // on the third day). Someone's hours are no count: the innkeeper is behind her bar every morning.
+  static dated(module: Module, p: Predicate | undefined, back: readonly string[] = []): boolean {
+    return ProcessNeeds.conjuncts(p).some(part => part.kind !== 'not'
+      && (this.asked(module, part).some(c => this.counts(module, c)) || (part.kind === 'call' && this.due(module, part, back))));
+  }
+  private static due(module: Module, want: Call, back: readonly string[]): boolean {
+    const key = this.key(want);
+    return !back.includes(key) && ProcessMemo.of(module, `dated|${key}`, () => {
+      const by = this.moving(module, [want], 'up');
+      // Nor by an act that names it: one of whoever does it is of someone else.
+      const done = module.actions.some(a => a.success.some(c => c.kind === 'assert' && Bringing.meets(c.call, want)));
+      return by.length > 0 && !done && by.every(n => this.dated(module, module.rules![n]!.when, [...back, key]));
+    });
+  }
+  // Whether a reading is a count of days: the world's own, or one that a rule adds to by the clock.
+  private static counts(module: Module, c: Call): boolean {
+    return ['watch', 'day'].includes(c.name) || (!this.clock.includes(c.name) && module.measures.some(m => m.name === c.name)
+      && this.moving(module, [c], 'up').some(n => {
+        const { when, effects } = module.rules![n]!;
+        return effects.some(e => e.kind === 'increase' && e.call.name === c.name)
+          && this.asked(module, when).some(x => this.clock.includes(x.name));
+      }));
+  }
+  // The rules that move any of these, by where they stand in their module. One that moves what it finds for itself (an
+  // unknown of its own) is left out: it is of whoever is about.
+  private static moving(module: Module, asked: readonly Call[], way?: Way): number[] {
+    return Bringing.rules(module, asked.map(c => ({ ...c, way }))).map(([n]) => n)
+      .filter(n => !module.rules![n]!.effects.some(e => e.call.args.some(a => a.startsWith('?'))));
+  }
+  // Whether time turns anything a condition asks.
+  static turns(module: Module, p: Predicate): boolean { return this.turning(module, [p]).clocked; }
+  // An hour's rules, asked again while they write, as the hour's watches ask them.
+  private static passed(world: World, rules: readonly WorldRule[]): World {
+    let next = world;
+    for (let watch = 0, was; watch < this.hour && was !== next; watch++) {
+      was = next;
+      for (const r of rules) { if (next.test(r.when)) { next = next.apply(r.effects); } }
+    }
+    return next;
+  }
+  // The rules that move what these ask, what those rules ask, and so on back.
+  private static turning(module: Module, wants: readonly Predicate[]): Turning {
+    return ProcessMemo.of(module, `turning|${JSON.stringify(wants)}`, () => {
+      const seen = new Set<string>(), picked = new Set<number>();
+      let asked = wants.flatMap(p => this.asked(module, p));
+      while (asked.length) {
+        const fresh = asked.filter(c => !seen.has(this.key(c)) && seen.add(this.key(c)) && !this.clock.includes(c.name));
+        const by = this.moving(module, fresh).filter(n => !picked.has(n));
+        for (const n of by) { picked.add(n); }
+        asked = by.flatMap(n => [module.rules![n]!.when, ...module.rules![n]!.effects])
+          .flatMap(p => this.asked(module, p));
+      }
+      return { rules: [...picked].sort((a, b) => a - b).map(n => module.rules![n]!),
+        clocked: seen.has('dark()') || this.clock.some(name => seen.has(`${name}(clock)`)) };
+    });
+  }
+  // What a condition asks, or a change reads, through the conditions its module names; either way.
+  private static asked(module: Module, p: Predicate | Change): Call[] {
+    const parts = 'call' in p ? [...'value' in p ? [p.value] : [], ...p.when ? [p.when] : []] : [p];
+    return parts.flatMap(x => Bearing.asked(x, 'up', name => QueryIndex.of(module, name)))
+      .map(({ kind, name, args }) => ({ kind, name, args }));
+  }
+  private static key(c: Call): string { return `${c.name}(${c.args.map(a => (a.startsWith('?') ? '?' : a)).join()})`; }
+  private static set(module: Module, at: number, night: Night): Change[] {
+    const read: Record<string, number> = { watch: at, hour: FictionalTime.hour(at), day: FictionalTime.day(at) };
+    return [...module.measures.flatMap(m => m.name in read ? [{ kind: 'set' as const,
+      call: ModuleWriter.call(m.name, 'clock'), value: ModuleWriter.number(read[m.name]!) }] : []),
+    ...module.relations.some(r => r.name === 'dark') ? [{ call: ModuleWriter.call('dark'),
+      kind: FictionalTime.dark(at, night) ? 'assert' as const : 'retract' as const }] : []];
+  }
+  // The night's hours as the world itself has them: how long until dark, by day, and until light, by night.
+  private static night(world: World, now: number): Night {
+    const until = (name: string) => world.measures(name) ? world.number(ModuleWriter.call(name, 'clock')) : 0;
+    const dark = until('untilDark'), light = until('untilLight'), { night } = FictionalTime;
+    return { falls: dark ? FictionalTime.hour(now + dark) : night.falls,
+      lifts: light ? FictionalTime.hour(now + light) : night.lifts };
+  }
+}

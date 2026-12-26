@@ -1,0 +1,61 @@
+import { type Objective, type Operator, type Predicate, type Wanted, Bearing, ModuleWriter,
+  QueryIndex } from 'kyr-lang';
+import { Bringing } from './bringing';
+import { ClockAhead } from './clock-ahead';
+import { ProcessMemo } from './process-memo';
+import { ProcessNeeds } from './process-needs';
+import type { ProcessSource } from './process-view';
+
+// What would end a process, each part of its condition by itself; the acts that bring one of them about; and whether
+// every one of those waits on a count of days too.
+interface Ends { of: readonly Predicate[]; acts: readonly Operator[]; dated: boolean }
+
+// When a process comes to its end, or to an act that would end it, by nothing but time (OR-11706), its days counted by
+// whatever measure its story keeps. "The lord's captain comes at dusk on the third day" is ended by a rule that reads
+// the city's own days, and the Working Day waits for an evening to lie down in: with nothing to do for either, the page
+// had said that what it waits on is still to be found. Truth, as the rest of a process is; what is said of it is the
+// player's. ProcessDays says the stricter thing, that nothing can end it sooner.
+export class ProcessAhead {
+  static of(at: ProcessSource, of: Objective): number | undefined {
+    const ends = ProcessMemo.of(at.module, `ends|${of.id}|${at.playerActor}`, () => this.ends(at, of.when));
+    const now = [this.alone(at, ends), this.allowed(at, ends)].filter(x => x !== undefined);
+    return now.length ? Math.min(...now) : undefined;
+  }
+  // Ended by time alone; none where an act that waits for no day would end it too (a gate to be mended before the
+  // spring tide: the tide is no day to wait for).
+  private static alone(at: ProcessSource, ends: Ends): number | undefined {
+    return ends.dated ? ClockAhead.first(at, ends.of.filter(p => ClockAhead.turns(at.module, p))) : undefined;
+  }
+  // An act that would end it, or bring its end nearer, done where the company stands but for the hour; never for
+  // someone who is not there yet, whose hours the company may not know.
+  private static allowed(at: ProcessSource, ends: Ends): number | undefined {
+    const party = at.playerActor ?? 'party', here = at.world.one('at', party);
+    const asked = !here ? [] : ends.acts.flatMap(a => {
+      const names = (a.parameters ?? []).map(p => p.name), [who, site] = names;
+      if (!a.requires || !who || names.length > 2 || (site !== undefined && site !== 'site')) { return []; }
+      const as = ModuleWriter.conditionCalls(a.requires, c => ({ ...c,
+        args: c.args.map(x => (x === who ? party : x === site ? here : x)) }));
+      const not = ProcessNeeds.conjuncts(as).filter(p => !at.world.test(p));
+      const hour = not.every(p => ClockAhead.turns(at.module, p) && !ProcessNeeds.reads(p).some(c => c.name === 'at'));
+      return not.length && hour ? [{ as, not }] : [];
+    });
+    const hours = asked.flatMap(({ as, not }) => ClockAhead.first(at, [as], not) ?? []);
+    return hours.length ? Math.min(...hours) : undefined;
+  }
+  private static ends({ module, playerActor }: ProcessSource, when: Predicate): Ends {
+    const of = ProcessNeeds.conjuncts(when).flatMap((p): Predicate[] => p.kind === 'compare' ? [{ kind: 'not', value: p }]
+      : p.kind === 'not' && p.value.kind === 'call' ? [p.value] : []);
+    const wanted = of.flatMap((p): Wanted[] => Bearing.asked(p, 'up', name => QueryIndex.of(module, name)));
+    const acts = module.actions.filter(a => this.brings(a, wanted, playerActor ?? 'party'));
+    return { of, acts, dated: of.length > 0 && acts.every(a => ClockAhead.dated(module, a.requires)
+      || (!!a.speaker && ClockAhead.dated(module, ModuleWriter.call('at', a.speaker, '?where')))) };
+  }
+  // Whether an act, done by the one who plays, brings any of these about: one that names what it does so to.
+  private static brings(act: Operator, wanted: readonly Wanted[], party: string): boolean {
+    const [who, ...rest] = (act.parameters ?? []).map(p => p.name), others = new Set(rest);
+    return Bearing.moved(act.success).some(m => {
+      const call = Bringing.free(others, { ...m.call, args: m.call.args.map(x => (x === who ? party : x)) });
+      return Bringing.named(call) && wanted.some(w => Bringing.meets(call, w) && Bearing.with(w, m));
+    });
+  }
+}

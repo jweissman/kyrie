@@ -1,5 +1,6 @@
 import { type Objective, type Wanted, type Way, EntityIndex, ModuleWriter } from 'kyr-lang';
 import { ProcessActs } from './process-acts';
+import { ProcessAhead } from './process-ahead';
 import { ProcessBars } from './process-bars';
 import { ProcessDays } from './process-days';
 import { ProcessDues } from './process-due';
@@ -107,4 +108,5 @@ export class ProcessWaiting implements ProcessWaits {
   }
   get due(): ProcessDue | undefined { return ProcessDues.of(this.at.module, this.of.id, this.of.when); }
   get opens(): number | undefined { return this.once('opens', () => ProcessDays.of(this.at, this.of)); }
+  get comes(): number | undefined { return this.once('comes', () => ProcessAhead.of(this.at, this.of)); }
 }

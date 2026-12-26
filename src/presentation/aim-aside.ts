@@ -397,7 +397,7 @@ export class AimAside {
     const shut = lead.source === 'placed' && def && KnownWays.shut(campaign, here, Processes.of(campaign, def).about);
     if (shut) { return shut; }
     if (!['toward', 'route'].includes(lead.source)) {
-      return due ?? (def && (this.idle(campaign, here, def) ?? this.apart(campaign, here, def))) ?? this.unfound;
+      return due ?? this.waiting(campaign, here, def);
     }
     // Known where a journey there is planned (OR-6020: said with Thea down, the way to Skelder Moor's gate planned), or
     // the company has been there; else, where no way it knows comes there, not.
@@ -406,11 +406,11 @@ export class AimAside {
       if (at.some(id => AimLeading.unknown(campaign, here, id))) {
         return this.unknown(campaign, bar);
       }
-      if (at[0] === bar && !byId.get(bar)?.space) { return due ?? this.unfound; }
+      if (at[0] === bar && !byId.get(bar)?.space) { return due ?? (def && AimWaits.ahead(campaign, def)) ?? this.unfound; }
     }
     // In it already, what it waits on is still to be found there, or whom it waits for is away.
     if (KnownWays.within(EntityIndex.of(campaign.module.entities).byId, here, bar)) {
-      return due ?? (def && (this.idle(campaign, here, def) ?? this.apart(campaign, here, def))) ?? this.unfound;
+      return due ?? this.waiting(campaign, here, def);
     }
     // What keeps the way shut, in its author's words, where it opens only while something is so and no act waits that
     // out (OR-10561): "The sea is over the causeway." Else how far it is, and by where (AimWayOn).
@@ -437,9 +437,14 @@ export class AimAside {
   static readonly idled = 'This is where your aim is, but nothing that would further it can be done here now.';
   // At a place where the aim may be ended one way or another (OR-11112): no act is gold, and none is recommended.
   static readonly forked = 'This is where your aim is. How it ends is yours to choose.';
-  private static idle(campaign: CampaignView, here: string, def: Objective): string | undefined {
-    const away = AimWaits.away(campaign, def, here);
+  // Whom it waits for here, or what hour (AimWaits.ahead); else what the place itself says of it.
+  private static waiting(campaign: CampaignView, here: string, def?: Objective): string {
+    const away = def && AimWaits.away(campaign, def, here);
     if (away) { return `Your aim waits for ${CompanySenses.label(campaign, away)}, who is not here now.`; }
+    return (def && (AimWaits.ahead(campaign, def) ?? this.idle(campaign, here, def) ?? this.apart(campaign, here, def)))
+      ?? this.unfound;
+  }
+  private static idle(campaign: CampaignView, here: string, def: Objective): string | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const line = new Set(Spatial.ancestry(byId, here).map(e => e.id));
     if (![...Processes.of(campaign, def).about].some(id => line.has(id))) { return undefined; }
