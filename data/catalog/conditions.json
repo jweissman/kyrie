@@ -1,6 +1,61 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "srd_dancing": {
+      "name": "Dancing",
+      "description": "Can only dance. Armour worsens by four and Reflex saves take a −10 penalty.",
+      "lifetime": "encounter",
+      "modifiers": {"noActions": true, "ac": 4, "saves": {"reflex": -10}},
+      "source": {"kyr": true},
+      "begins": "{target} begins a wild jig.",
+      "ends": "{target} finds firm footing."
+    },
+    "srd_fatigued": {
+      "name": "Fatigued",
+      "description": "Strength and Dexterity fall by two.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"strength": -2, "dexterity": -2}},
+      "source": {"kyr": true},
+      "begins": "The limbs of {target} grow heavy.",
+      "ends": "{target} recovers."
+    },
+    "exhausted": {
+      "name": "Exhausted",
+      "description": "Strength and Dexterity fall by six.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"strength": -6, "dexterity": -6}},
+      "source": {"kyr": true},
+      "begins": "{target} can barely stand.",
+      "ends": "{target} catches a second wind."
+    },
+    "srd_enduring": {
+      "name": "Enduring",
+      "description": "Constitution rises by four.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"constitution": 4}},
+      "source": {"kyr": true},
+      "begins": "{target} takes a deep breath.",
+      "ends": "The borrowed vigour leaves {target}."
+    },
+    "living_iron": {
+      "name": "Living iron",
+      "description": "Iron skin turns aside ordinary weapons and lightning. Fire and acid do half damage.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"strength": 6, "dexterity": -6}, "reduces": {"amount": 15, "unless": ["adamantine"]}, "resistances": {"lightning": 1, "fire": 0.5, "acid": 0.5}, "immune": ["poison", "disease", "stun"]},
+      "source": {"kyr": true},
+      "begins": "The skin of {target} darkens to iron.",
+      "ends": "The iron softens to flesh on {target}."
+    },
+    "sapped": {
+      "name": "Sapped",
+      "description": "Strength falls under the power of a blasphemy.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} wilts.",
+      "ends": "Strength returns to {target}.",
+      "perAmount": {"attributes": {"strength": -1}}
+    },
     "charming": {
       "name": "Charming",
       "description": "Humanoids who attack risk falling under a charm.",

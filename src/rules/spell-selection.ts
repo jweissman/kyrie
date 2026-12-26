@@ -23,7 +23,9 @@ export class SpellSelection {
     const access = spec.spellAccess!;
     // Orsino's generalist has the school "all": every spell of the tradition is within it.
     const restriction = access.school === 'all' ? undefined : access.school ?? access.domain;
-    const cantrips = Creation.spellbook(access.tradition, 0, restriction, true);
+    const native = Creation.spellbook(access.tradition, 0, restriction, true);
+    // A domain with no native cantrip teaches its first named study.
+    const cantrips = !native.length && restriction ? Abilities.study(restriction, 0).slice(0, 1) : native;
     return { cantrips: access.subschool ? this.focused(access, 0, cantrips) : cantrips,
       levels: Object.entries(Creation.picks).map(([level, count]) => {
         const l = Number(level), open = Creation.spellbook(access.tradition, l);

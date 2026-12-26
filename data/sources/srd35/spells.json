@@ -593,9 +593,9 @@
    },
    "range": "Close (25 ft. + 5 ft./2 levels)",
    "targets": "One creature/level, no two of which can be more than 30 ft. apart",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "duration": "1 min./level",
+   "save": "Will negates (harmless)",
+   "sr": "Yes",
    "attack": "none"
   },
   "bestow-curse": {
@@ -3004,7 +3004,7 @@
    "duration": "Instantaneous",
    "save": "Fortitude partial; see text for enervation",
    "sr": "Yes",
-   "attack": "none"
+   "attack": "ranged touch"
   },
   "enervation": {
    "name": "Enervation",

@@ -62,6 +62,17 @@ describe('SRD spell extraction', () => {
     expect(SrdPages.harm('Negative energy that deals 10 points of damage per caster level (to a maximum of 150 points).', []))
       .toEqual({ damage: { dice: '10', per: 'level', max: '150', type: 'negative' } });
   });
+  it('inherits a ray attack and reads the spaced possessive in Mass Bear’s Endurance', () => {
+    const rows = SrdPages.spells('test', '<h2 id="ray">Enervation</h2><p>Necromancy</p><p>Level: Sor/Wiz 4</p>'
+      + '<p>Effect: Ray of negative energy</p><h2 id="drain">Energy Drain</h2><p>Necromancy</p>'
+      + '<p>Level: Clr 9</p><p>This spell functions like enervation, except the drain lasts longer.</p>'
+      + '<h2 id="bear">Bear’s Endurance</h2><p>Transmutation</p><p>Level: Clr 2</p><p>Duration: 1 min./level</p>'
+      + '<h2 id="mass">Bear’s Endurance, Mass</h2><p>Transmutation</p><p>Level: Clr 6</p>'
+      + '<p>Mass bear ’s endurance works like bear ’s endurance, except for its targets.</p>');
+    const spells = new Map(SrdPages.inherit(rows));
+    expect(spells.get('drain')?.attack).toBe('ranged touch');
+    expect(spells.get('mass')?.duration).toBe('1 min./level');
+  });
   it('inherits harmful touch and energy while keeping an explicit save and fixed damage', () => {
     const rows = SrdPages.spells('test', '<h2 id="touch">Touch of Pain</h2><p>Necromancy</p><p>Level: Clr 1</p>'
       + '<p>Range: Touch</p><p>Target: Creature touched</p><p>Saving Throw: Will half</p>'

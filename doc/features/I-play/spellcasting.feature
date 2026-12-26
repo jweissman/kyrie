@@ -119,10 +119,10 @@ Feature: Spellcasting
     In: Kyr spells beside their SRD peers
     Test: keeps direct harm within reach of a spell already available at the same slot
 
-  Scenario: One save protects a foe from the ice and its hold
-    Spec: test/small/arcane-schools.test.ts
-    In: eight arcane schools in the dungeon
-    Test: halves Ice Spike and prevents freezing with the same Fortitude save
+  Scenario: A word can strike friends as well as enemies
+    Spec: test/high-magic.test.ts
+    In: high magic of the two spellbooks
+    Test: compares each listener with the caster and spares creatures of the word’s alignment
 
   Scenario: All the domains of the gods have a way and a full cycle of prayers
     Spec: test/small/divine-domains.test.ts
@@ -149,10 +149,10 @@ Feature: Spellcasting
     In: eight arcane schools in the dungeon
     Test: casts every rung through a legal command and spends only its own slot
 
-  Scenario: A life drain heals only the harm left after the save
-    Spec: test/small/arcane-schools.test.ts
-    In: eight arcane schools in the dungeon
-    Test: heals the caster only for the harm left after a successful save against drain
+  Scenario: Death Ward protects against both forms of Energy Drain
+    Spec: test/high-magic.test.ts
+    In: high magic of the two spellbooks
+    Test: drains two to eight levels by touch and respects Death Ward
 
   Scenario: An evoker can learn and cast Gravity Press
     Spec: test/spellcasting.test.ts

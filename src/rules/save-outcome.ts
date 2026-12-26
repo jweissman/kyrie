@@ -18,6 +18,8 @@ export class SaveOutcome {
       || effect.against.kinds.some(k => typeof k !== 'string' || !k.trim()))) {
       throw new Error('Alternate damage needs a target kind');
     }
+    if (effect.kind === 'remove' && effect.dispel !== undefined && effect.dispel !== true
+      && effect.dispel !== 'greater') { throw new Error('Invalid dispel check'); }
     const harms = effect.kind === 'damage' || effect.kind === 'drain';
     if (effect.onResist && !harms
       && effect.kind !== 'apply' && !((effect.kind === 'remove' || effect.kind === 'kill') && effect.onResist === 'negate')) {

@@ -129,8 +129,8 @@ export class SrdPages {
       Object.assign(spell, this.harm(body, spell.descriptors), { attack: SrdPages.aimed(body, spell) });
       const cap = body.match(/maximum number of hit points restored to each creature is (\d+)/i);
       if (cap) { spell.healingLimit = cap[1]!; }
-      const like = body.match(/functions like ([a-z’' ]+?)(?:,| except|\.)/i)?.[1];
-      return [[id, like ? { ...spell, like: like.toLowerCase() } : spell] as [string, Spell]];
+      const like = body.match(/(?:functions|works) like ([a-z’' ]+?)(?:,| except|\.)/i)?.[1];
+      return [[id, like ? { ...spell, like: like.toLowerCase().replace(/\s+([’'])/g, '$1') } : spell] as [string, Spell]];
     });
   }
   // Each feat is one h3 section. The introductory example has no real id and is discarded. Source prose remains in
@@ -162,6 +162,9 @@ export class SrdPages {
         // Prose puts Mass first. The heading puts it last, after a comma.
         const from = s.like ? named.get(s.like) ?? named.get(s.like.replace(/^(mass|lesser|greater) (.+)$/, '$2, $1')) : undefined;
         for (const f of fields.filter(f => from && !s[f])) { s[f] = from![f]; }
+        if (from?.attack === 'ranged touch' && s.attack === 'none' && /^ray\b/i.test(s.targets)) {
+          s.attack = from.attack;
+        }
         if (s.damage && from?.attack === 'melee touch' && s.range === 'Touch'
           && /creature/i.test(s.targets) && s.attack === 'none') {
           s.attack = from.attack;

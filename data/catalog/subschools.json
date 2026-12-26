@@ -1,138 +1,109 @@
 {
   "acid": [
-    "acid_spray", "chalk_moss", "dissolving_touch", "rain_of_verdigris", "salt_rain",
-    "the_bitter_orchard", "the_leaking_crucible", "toxic_spray"
+    "acid_spray", "dissolving_touch", "toxic_spray"
   ],
   "animation": [
-    "animate_animal", "animate_dead", "control_undead", "the_last_office"
+    "animate_animal", "animate_dead", "control_undead"
   ],
   "binding": [
-    "burrowing_briar", "entangle", "fishers_knot", "the_bailiffs_chain", "thorn_whip",
-    "writ_of_restraint"
+    "entangle", "thorn_whip"
   ],
   "calling": [
     "summon_lich", "the_siege_door", "the_widows_bell"
   ],
   "chaos": [
-    "apocalypse", "broken_comet", "chaos_bolt", "chaos_storm", "chaotic_surge",
-    "loaded_copper", "overwhelming_chaos", "the_heretics_wheel"
+    "apocalypse", "chaos_bolt", "chaos_storm", "chaotic_surge", "overwhelming_chaos"
   ],
   "charm": [
     "charm", "charm_aura", "charm_monster", "charming_glance", "flirt",
     "lovebomb", "mass_charm"
   ],
   "compulsion": [
-    "daze_monster",
-    "greater_heroism",
-    "heroism",
-    "aid",
-    "power_word_blind",
-    "power_word_stun",
-    "bless", "borrowed_knives", "break_their_line", "calm_emotions", "command",
-    "confuse", "confusion", "cruel_will", "daze", "death",
-    "deep_slumber", "dominate_monster", "dominate_person", "domination", "heteraeos",
-    "hold_animal", "hold_monster", "hold_monster_law", "hold_monster_mass", "hold_person",
-    "hold_person_arcane", "hold_person_mass", "insanity", "ire", "last_laugh",
-    "laugh_together", "mad_whispers", "madness", "mass_confuse", "mass_curse",
-    "mass_domination", "no_weapons_at_table", "prayer", "recall_the_watchword", "sleep",
-    "stay_for_supper", "stay_my_hand", "surrender_the_crown", "sweet_whisper", "symbol_of_insanity",
-    "the_final_decree", "the_first_lesson", "the_honest_vow", "the_long_way_round", "touch_of_serenity"
+    "aid", "bless", "calm_emotions", "command", "confuse",
+    "confusion", "cruel_will", "daze", "daze_monster", "death",
+    "deep_slumber", "dominate_monster", "dominate_person", "domination", "greater_heroism",
+    "heroism", "heteraeos", "hold_animal", "hold_monster", "hold_monster_law",
+    "hold_monster_mass", "hold_person", "hold_person_arcane", "hold_person_mass", "insanity",
+    "ire", "irresistible_dance", "mad_whispers", "madness", "mass_confuse",
+    "mass_curse", "mass_domination", "power_word_blind", "power_word_stun", "prayer",
+    "sleep", "sweet_whisper", "symbol_of_insanity", "touch_of_serenity"
   ],
   "creation": [
     "acid_arrow", "acid_splash", "armor", "blade_barrier", "cloudkill",
-    "harbour_fog", "obscuring_mist", "obscuring_mist_divine"
+    "obscuring_mist", "obscuring_mist_divine"
   ],
   "curse": [
     "agony", "cause_blindness", "curse", "doom", "doom_spiral",
-    "hex", "pain", "read_the_last_page", "scourge", "seal_of_forfeit",
-    "the_empty_cradle", "the_forgotten_blow", "the_misdeal"
+    "hex", "pain", "scourge"
   ],
   "death": [
-    "coffin_nail", "death_wave", "deathtouch", "destroy_undead", "disrupt_undead",
+    "death_wave", "deathtouch", "destroy_undead", "destruction", "disrupt_undead",
     "dust_to_dust", "finger_of_death", "ghost_touch", "harm", "inflict_critical_wounds",
     "inflict_critical_wounds_mass", "inflict_light_wounds", "inflict_light_wounds_mass", "inflict_minor_wounds", "inflict_moderate_wounds",
-    "inflict_moderate_wounds_mass", "inflict_serious_wounds", "inflict_serious_wounds_mass", "open_the_ossuary", "paralyzing_touch",
-    "snuff", "the_pale_procession", "the_sextons_glove", "turn_undead"
+    "inflict_moderate_wounds_mass", "inflict_serious_wounds", "inflict_serious_wounds_mass", "paralyzing_touch", "snuff",
+    "turn_undead"
   ],
   "detection": [
-    "detect_secret_doors", "enlightenment", "find_the_seam", "map_of_the_unseen", "mind_reading",
-    "owl_at_the_ear", "revelation", "second_sight", "the_breach", "the_open_eye",
-    "the_scent_of_blood", "the_thiefs_vigil", "the_witness_stand", "true_sight", "witness_glass"
+    "detect_secret_doors", "enlightenment", "mind_reading", "revelation", "second_sight",
+    "true_sight"
   ],
   "dispelling": [
-    "borrowed_flame", "demorph", "dispel_magic", "disruption", "erase_the_formula",
-    "erase_the_hex", "ink_of_the_inquisitor", "magebane", "the_counterseal", "the_unbinding_knot",
-    "the_unwritten_word"
+    "demorph", "dispel_magic", "disruption", "greater_dispel_magic", "magebane"
   ],
   "drain": [
-    "cathexis", "dismal_ray", "grave_tithe", "heartrend", "horrid_wilting",
-    "inheritance_of_ash", "life_drain", "major_life_drain", "major_weakness",
-    "mass_weakness", "minor_life_drain", "siphon_life", "the_grave_takes_its_due", "the_last_census",
-    "the_worms_census", "weakness"
+    "cathexis", "dismal_ray", "energy_drain_spell", "heartrend", "horrid_wilting",
+    "life_drain", "major_life_drain", "major_weakness", "mass_weakness", "minor_life_drain",
+    "siphon_life", "waves_of_exhaustion", "waves_of_fatigue", "weakness"
   ],
   "dream": [
     "black_lullaby", "burden_of_regret", "midnight_mass", "night_without_dreams", "the_cradle_song",
     "the_last_heartbeat", "the_red_rehearsal", "whim"
   ],
   "earth": [
-    "borrowed_stair", "earthquake", "loose_keystone", "rain_of_nails", "spike_growth",
-    "the_mountain_pass"
+    "earthquake", "spike_growth"
   ],
   "enhancement": [
-    "a_familiar_tune", "a_mothers_fury", "a_ribbon_of_favour", "battle_cry", "bulls_strength",
-    "bulls_strength_mass", "cats_grace", "cats_grace_mass", "chalk_the_mark", "chorus_of_knives",
-    "council_of_owls", "divine_champion", "divine_favor", "eagles_splendor", "eagles_splendor_mass",
-    "foxs_cunning", "foxs_cunning_mass", "holy", "holy_wrath", "judgment",
-    "love_outlives_the_grave", "morning_bells", "names_on_the_standard", "needle_thread", "oath_of_office",
-    "owls_wisdom", "owls_wisdom_mass", "picket_duty", "pure_strike", "rally",
-    "rallying_drum", "red_wager", "roll_of_the_missing", "saints_of_the_sword", "sanctify",
-    "smite", "steady_hands", "the_anatomists_psalter", "the_ancestors_hand", "the_missing_stroke",
-    "the_rams_head", "the_returning_host", "the_sevenfold_script", "the_wedding_garland", "the_wild_hunt"
+    "battle_cry", "bears_endurance", "bears_endurance_mass", "bulls_strength", "bulls_strength_mass",
+    "cats_grace", "cats_grace_mass", "divine_champion", "divine_favor", "eagles_splendor",
+    "eagles_splendor_mass", "foxs_cunning", "foxs_cunning_mass", "holy_wrath", "judgment",
+    "owls_wisdom", "owls_wisdom_mass", "pure_strike", "rally", "sanctify",
+    "smite"
   ],
   "fear": [
-    "fear_cone",
-    "dirge", "terror", "the_bad_news", "the_last_ration"
+    "dirge", "fear_cone", "terror"
   ],
   "figment": [
-    "a_thousand_alibis", "crooked_stair", "empty_coat", "image", "minor_image",
-    "mirror_image", "silent_image", "stolen_faces"
+    "image", "minor_image", "mirror_image", "silent_image"
   ],
   "fire": [
     "burning_hands", "cold_fire", "delayed_blast_fireball", "fire_storm", "fireball",
-    "firebolt", "kindle", "lampwrights_thumb", "mercury_flood", "meteor_swarm",
-    "scald", "scorching_ray", "shadowfire", "spark", "the_banked_hearth",
-    "the_furnace_door", "the_hosts_reckoning", "the_spilled_vat"
+    "firebolt", "kindle", "meteor_swarm", "scald", "scorching_ray",
+    "shadowfire", "spark"
   ],
   "force": [
-    "black_hole", "clerks_rebuke", "disintegrate", "gravity", "gravity_press",
-    "gravity_well", "magic_missile", "the_fallen_firmament", "the_weight_of_the_sea"
+    "black_hole", "disintegrate", "gravity", "gravity_press", "gravity_well",
+    "magic_missile"
   ],
   "foresight": [
     "augury", "count_the_teeth", "foresight", "foretelling", "greater_augury",
-    "minor_foretelling", "read_the_wrist", "scent_of_iron", "the_readers_margin", "the_veterans_lesson",
-    "true_strike"
+    "minor_foretelling", "scent_of_iron", "the_readers_margin", "true_strike"
   ],
   "frost": [
-    "chill_blood", "cold_embrace", "cold_rivet", "coldsnap", "cone_of_cold",
-    "frostbite", "hail_on_the_roof", "heat_drain", "ice_bolt", "ice_shard",
-    "ice_storm", "polar_ray", "ray_of_frost", "winter_in_the_roots", "winter_toll"
+    "chill_blood", "cold_embrace", "coldsnap", "cone_of_cold", "freezing_sphere",
+    "frostbite", "heat_drain", "ice_bolt", "ice_shard", "ice_storm",
+    "polar_ray", "ray_of_frost", "winter_toll"
   ],
   "glamer": [
-    "mass_invisibility",
-    "blur", "displacement", "invisibility", "invisibility_greater", "paper_legion",
-    "sheltering_fresco", "silence", "the_baited_hook", "the_empty_hall", "the_fifth_watch",
-    "the_parting_gift", "the_two_masks"
+    "blur", "displacement", "invisibility", "invisibility_greater", "mass_invisibility",
+    "silence"
   ],
   "healing": [
-    "anoint", "bitter_milk", "breath_of_the_midwife", "cleanse", "cool_eyelids",
-    "cure", "cure_critical", "cure_critical_mass", "cure_disease", "cure_light_mass",
-    "cure_minor", "cure_moderate", "cure_moderate_mass", "cure_serious", "cure_serious_mass",
-    "goodberry", "greater_rejuvenate", "heal", "healing_touch", "loaf_of_the_road",
-    "major_restoration", "mass_heal", "mass_rejuvenate", "minor_restoration", "penny_for_the_boatman",
-    "raise_dead", "rejuvenate", "remember_your_name", "remove_blindness_deafness", "remove_fear",
-    "restoration", "resurrect", "scrape_the_slug", "the_beloveds_name", "the_clean_bed",
-    "the_cupbearers_cure", "the_first_morning", "the_open_vein", "the_red_stitch", "the_stolen_years",
-    "true_resurrection"
+    "anoint", "cleanse", "cure", "cure_critical", "cure_critical_mass",
+    "cure_disease", "cure_light_mass", "cure_minor", "cure_moderate", "cure_moderate_mass",
+    "cure_serious", "cure_serious_mass", "goodberry", "greater_rejuvenate", "heal",
+    "healing_touch", "major_restoration", "mass_heal", "mass_rejuvenate", "minor_restoration",
+    "raise_dead", "regenerate", "rejuvenate", "remove_blindness_deafness", "remove_fear",
+    "restoration", "resurrect", "true_resurrection"
   ],
   "light": [
     "candle_edge", "conjure_light", "dancing_lights", "dawn_beneath_the_earth", "daylight",
@@ -145,15 +116,13 @@
   "lightning": [
     "bolt", "chain_lightning", "electric_arc", "electrostatic_field", "ion_burst",
     "ion_shield", "lightning_bolt", "shock_pulse", "shocking_grasp", "static_shock",
-    "storm_mantle", "the_lightning_rod", "thors_fury", "thunderstorm"
+    "thors_fury", "thunderstorm"
   ],
   "lore": [
-    "comprehend_languages", "comprehend_languages_divine", "read_the_epitaph", "the_burglars_blessing", "the_keymakers_psalm",
-    "the_living_library", "the_locksmiths_alphabet"
+    "comprehend_languages", "comprehend_languages_divine"
   ],
   "motion": [
-    "a_hand_up", "flight", "seven_league_laces", "silken_updraft", "slip_the_knot",
-    "the_long_stride", "the_rope_bridge", "windless_eye", "zephyrwild"
+    "flight", "the_long_stride", "zephyrwild"
   ],
   "opening": [
     "knock"
@@ -165,32 +134,29 @@
     "contagion", "greater_contagion", "inflict_disease", "pestilence", "plague_wave"
   ],
   "phantasm": [
-    "a_heart_divided", "distraction", "greater_distraction", "mass_distraction", "minor_distract",
-    "nightmare", "phantasmal_killer", "psionic_blast", "the_crooked_ledger", "the_false_witness",
-    "the_unanswerable_riddle", "weird"
+    "distraction", "greater_distraction", "mass_distraction", "minor_distract", "nightmare",
+    "phantasmal_killer", "psionic_blast", "weird"
   ],
   "reflection": [
-    "major_deflection", "major_reflection", "minor_deflection", "mirror_toll", "perfect_turning",
-    "rampart_of_glass", "reflection", "spellcatchers_knot", "spellturning", "the_fools_coronation",
-    "the_kings_peace"
+    "major_deflection", "major_reflection", "minor_deflection", "perfect_turning", "rampart_of_glass",
+    "reflection", "spellcatchers_knot", "spellturning"
   ],
   "shadow": [
-    "create_darkness", "darkbolt", "eclipse_of_the_heart", "gloom", "hollow_lantern",
-    "hood_of_cinders", "knotted_shadow", "shadow_bind", "shadow_cloak", "shadow_form",
-    "shadow_mote", "soot_cloud", "the_starless_pit"
+    "create_darkness", "darkbolt", "gloom", "knotted_shadow", "shadow_bind",
+    "shadow_cloak", "shadow_form", "shadow_mote", "soot_cloud"
   ],
   "sound": [
-    "ashen_syllable", "bell_of_brass", "bell_wax", "bellbane", "borrowed_jeers",
-    "break_the_looking_glass", "discordant_wave", "forked_tongue", "glass_chime", "greater_shout",
-    "judgment_of_the_peaks", "last_confession", "litany_of_clear_voices", "pocket_hymn", "quieten",
-    "right_of_reply", "sailors_whistle", "shatter", "shout", "shrieking_missile",
-    "sound_burst", "sound_lance", "the_broken_gag", "the_court_adjourns", "the_iron_choir",
-    "the_thunderhead", "thunderclap", "wail_of_the_banshee", "wax_choir",
-    "whistle_down_the_king"
+    "ashen_syllable", "bell_of_brass", "bell_wax", "bellbane", "blasphemy",
+    "borrowed_jeers", "break_the_looking_glass", "dictum", "discordant_wave", "forked_tongue",
+    "glass_chime", "greater_shout", "holy", "judgment_of_the_peaks", "last_confession",
+    "litany_of_clear_voices", "pocket_hymn", "quieten", "right_of_reply", "sailors_whistle",
+    "shatter", "shout", "shrieking_missile", "sound_burst", "sound_lance",
+    "the_broken_gag", "the_court_adjourns", "the_iron_choir", "the_thunderhead", "thunderclap",
+    "wail_of_the_banshee", "wax_choir", "whistle_down_the_king", "word_of_chaos"
   ],
   "storm": [
     "cloudburst", "gust", "sandstorm", "storm_wind", "stormsurge",
-    "tempest", "the_broken_sky", "wind_at_the_back"
+    "tempest"
   ],
   "summoning": [
     "hornet_swarm", "second_watch", "summon_elemental", "summon_elemental_arcane", "summon_greater_elemental",
@@ -198,48 +164,38 @@
     "summon_monster_iii_divine", "summon_monster_iv", "summon_monster_iv_divine", "summon_monster_ix", "summon_monster_ix_divine",
     "summon_monster_v", "summon_monster_v_divine", "summon_monster_vi", "summon_monster_vi_divine", "summon_monster_vii",
     "summon_monster_vii_divine", "summon_monster_viii", "summon_monster_viii_divine", "summon_natural_guardian", "summon_vermin",
-    "the_bears_of_the_north", "the_funeral_levy", "the_glass_regiment", "the_hounds_below", "wake_feast"
+    "the_funeral_levy"
   ],
   "teleportation": [
-    "dimension_door", "maze", "plane_shift", "road_of_no_return", "short_step"
+    "dimension_door", "maze", "plane_shift", "short_step"
   ],
   "time": [
-    "haste", "quicksilver_soles", "slow", "the_last_mile", "the_stolen_minute",
-    "the_thirteenth_hour", "time_stop"
+    "haste", "quicksilver_soles", "slow", "the_stolen_minute", "time_stop"
   ],
   "transformation": [
-    "a_second_pair_of_arms", "barkskin", "divine_power", "enlarge", "enlarge_person",
-    "flesh_to_stone", "glass_marrow", "heart_of_the_wild", "implosion", "ironskin",
-    "polymorph", "rivet_charm", "scaleskin", "shapechange", "soft_rivets",
-    "steelskin", "stone_to_flesh", "stoneskin", "the_badgers_shoulders", "the_bellfounders_hand",
-    "the_iron_orchard", "the_raised_hem", "the_turncoats_feast", "warp"
+    "barkskin", "divine_power", "enlarge", "enlarge_person", "flesh_to_stone",
+    "heart_of_the_wild", "implosion", "iron_body", "ironskin", "polymorph",
+    "scaleskin", "shapechange", "steelskin", "stone_to_flesh", "stoneskin",
+    "warp"
   ],
   "venom": [
-    "adders_kiss", "coronation_of_vipers", "create_poison", "death_fog", "greater_toxicity",
-    "lead_in_the_veins", "poison_cloud", "sleep_of_the_asp", "toxicity", "venom_burst",
-    "venomous_bite"
+    "create_poison", "death_fog", "greater_toxicity", "poison_cloud", "toxicity",
+    "venom_burst", "venomous_bite"
   ],
   "vitality": [
-    "borrowed_pulse", "copper_clot", "false_life", "major_false_life", "the_beating_shield",
-    "the_caravan_bell", "the_long_table", "vital_boost"
+    "borrowed_pulse", "false_life", "major_false_life", "vital_boost"
   ],
   "warding": [
-    "spell_resistance",
-    "abyssal_shield", "aegis", "anchor_prayer", "arrow_cloister", "breakwater",
-    "consecrated_ground", "copper_spindle", "death_ward", "dry_cloak", "entropic_shield",
-    "glyph_of_warding", "grandmothers_apron", "grounding_pike", "guest_right", "invulnerability",
-    "magic_circle_chaos", "major_ward", "mass_mind_blank", "mind_blank", "minor_ward",
-    "neptunes_blessing", "protection_from_chaos", "protection_from_chaos_arcane", "protection_from_darkness", "protection_from_evil",
-    "protection_from_evil_arcane", "protection_from_fire", "protection_from_good", "protection_from_good_arcane", "protection_from_law",
-    "protection_from_law_arcane", "psi_shield", "resist_fire", "resistance", "resistance_divine",
-    "salamanders_coat", "salt_at_the_door", "sanctuary_of_ash", "shield", "the_divers_bell",
-    "the_first_rank", "the_last_redoubt", "the_pilgrims_star", "the_sealed_crypt", "the_tasters_grace",
-    "the_unbroken_ring", "ward", "winding_sheet"
+    "abyssal_shield", "aegis", "consecrated_ground", "death_ward", "entropic_shield",
+    "freedom", "glyph_of_warding", "invulnerability", "magic_circle_chaos", "major_ward",
+    "mass_mind_blank", "mind_blank", "minor_ward", "neptunes_blessing", "protection_from_chaos",
+    "protection_from_chaos_arcane", "protection_from_darkness", "protection_from_evil", "protection_from_evil_arcane", "protection_from_fire",
+    "protection_from_good", "protection_from_good_arcane", "protection_from_law", "protection_from_law_arcane", "psi_shield",
+    "resist_fire", "resistance", "resistance_divine", "shield", "spell_resistance",
+    "ward"
   ],
   "water": [
-    "aqua_bolt", "bilge_rinse", "boiling_spring", "bucket_of_rain", "drench",
-    "dry_thread", "dust_in_the_throat", "flood", "maelstrom", "oceans_wrath",
-    "salt_in_the_wound", "salt_spray", "the_drowned_stair", "the_first_cup", "the_whales_mouth",
-    "tidal_wave"
+    "aqua_bolt", "drench", "flood", "maelstrom", "oceans_wrath",
+    "salt_spray", "tidal_wave"
   ]
 }

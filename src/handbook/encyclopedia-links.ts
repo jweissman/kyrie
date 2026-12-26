@@ -97,7 +97,8 @@ export class EncyclopediaLinks {
   // A table's rows, each a place of its own: its cells past its name, each by its column's head.
   private cells(s: Section, chapter: string): [string, Unit][][] {
     const t = s.table;
-    return t ? t.rows.map((r, i) => r.slice(1).map((cell, j) => [cell, { chapter, refs: [], key: t.head[j + 1] ?? '',
+    return t ? t.rows.map((r, i) => r.slice(1).map((cell, j) => [cell, { chapter, refs: t.refs?.[i] ?? [],
+      key: t.head[j + 1] ?? '',
       ...t.ids?.[i] ? { self: t.ids[i] } : {} }] as [string, Unit])) : [];
   }
   // An entry's places: its account, its parts, its rules, and each fact by its label.

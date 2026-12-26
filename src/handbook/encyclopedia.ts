@@ -181,12 +181,13 @@ export class Encyclopedia {
   static kept(s: Section): Section | undefined {
     if (this.making.test(s.title)) { return undefined; }
     const entries = (s.entries ?? []).filter(e => this.played.has(e.status)).map(e => this.entry(e));
-    const t = s.table, rows = t ? t.rows.map((r, i) => [r, t.statuses?.[i], t.ids?.[i]] as const)
+    const t = s.table, rows = t ? t.rows.map((r, i) => [r, t.statuses?.[i], t.ids?.[i], t.refs?.[i]] as const)
       .filter(([, st]) => !st || this.played.has(st)) : [];
     // Nor a column of how far each is played, or where it came from.
     const cols = t ? t.head.map((h, i) => [h, i] as const).filter(([h]) => !/status|source|fidelity/i.test(h)
       && !this.making.test(h)).map(([, i]) => i) : [];
     const table = t && rows.length ? { head: cols.map(i => t.head[i]!), rows: rows.map(([r]) => cols.map(i => r[i] ?? '')),
+      ...t.refs ? { refs: rows.map(([, , , refs]) => refs ?? []) } : {},
       ...t.ids ? { ids: rows.map(([, , id]) => id!) } : {} } : undefined;
     const sections = (s.sections ?? []).flatMap(x => this.kept(x) ?? []);
     const intro = (s.intro ?? []).filter(p => !this.making.test(p));

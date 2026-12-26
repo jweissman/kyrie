@@ -5,9 +5,10 @@ import { Canon } from '../../src/canon/canon';
 import { SpellFidelity } from '../../src/cli/srd-spell-fidelity';
 import { Amounts } from '../../src/rules/amounts';
 
-// The first member of each rung is the new Kyr spell. Light also has earlier prayers on three rungs.
+// Judge the surviving original spells separately from their source-backed classmates.
 const spells = Object.values(ContentCycles.file().cycles).filter(c => c.kind === 'spell' && c.axis === 'level')
-  .flatMap(c => ContentCycles.members(c).map(([, ids]) => ids[0]!));
+  .flatMap(c => ContentCycles.members(c).map(([, ids]) => ids[0]!))
+  .filter(id => !SpellFidelity.map[id] && !Canon.abilities[id]!.source?.orsino);
 const srd = SpellFidelity.spells;
 // Local comparisons, not a rule in the SRD. Compare the mean per target before a save at the first
 // caster level with the slot. Fireball at seventh level also serves for fourth-level spells. At ninth,
@@ -28,7 +29,13 @@ describe('Kyr spells beside their SRD peers', () => {
     for (const [id, a] of Object.entries(Canon.abilities)) {
       if (!spells.includes(id)) { known.add(a.name.toLowerCase()); }
     }
-    expect(spells).toHaveLength(260);
+    const lessons = Object.values(Canon.traits).flatMap(t => t.spellAccess?.lessons ?? []);
+    const exceptions = ['borrowed_pulse', 'knotted_shadow', 'spellcatchers_knot', 'the_widows_bell', 'the_funeral_levy'];
+    expect(spells).toHaveLength(55);
+    for (const id of spells) {
+      const subject = Canon.abilities[id]!.spell!.subschool!;
+      expect(lessons.includes(id) || exceptions.includes(id) || ['light', 'sound', 'dream'].includes(subject), id).toBe(true);
+    }
     for (const id of spells) {
       const name = Canon.abilities[id]!.name.toLowerCase();
       expect(known.has(name), id).toBe(false);

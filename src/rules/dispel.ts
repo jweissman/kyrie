@@ -17,20 +17,20 @@ export class Dispel {
     return dispellable ? { dispellable: true, casterLevel,
       ...context.spellCastId ? { dispelGroup: context.spellCastId } : {} } : {};
   }
-  static conditions(statuses: ConditionInstance[], context: EffectContext): ConditionInstance[] {
+  static conditions(statuses: ConditionInstance[], context: EffectContext, cap: 10 | 20 = 10): ConditionInstance[] {
     const groups = new Map<string, ConditionInstance[]>();
     for (const status of statuses.filter(s => s.dispellable)) {
       const key = status.dispelGroup ? `cast:${status.dispelGroup}`
         : `condition:${status.id}:${status.by ?? ''}:${status.source ?? ''}`;
       groups.set(key, [...groups.get(key) ?? [], status]);
     }
-    return [...groups.values()].flatMap(group => this.condition(group[0]!, context) ? group : []);
+    return [...groups.values()].flatMap(group => this.condition(group[0]!, context, cap) ? group : []);
   }
-  static condition(status: ConditionInstance, context: EffectContext): boolean {
+  static condition(status: ConditionInstance, context: EffectContext, cap: 10 | 20 = 10): boolean {
     if (!status.dispellable) { return false; }
     if (status.by && status.by === context.actor?.id) { return true; }
     if (!context.expressions) { throw new Error('Dispel requires seeded expressions'); }
-    const level = Math.min(10, context.castingLevel ?? context.actor?.level ?? 1);
+    const level = Math.min(cap, context.castingLevel ?? context.actor?.level ?? 1);
     const identity = status.dispelGroup ?? `condition:${status.id}:${status.by ?? ''}:${status.source ?? ''}`;
     return context.expressions.numberAt(`dispel:${identity}`, '1d20') + level >= 11 + (status.casterLevel ?? 1);
   }

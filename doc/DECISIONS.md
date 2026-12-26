@@ -2505,6 +2505,14 @@ Include shared versions and the prayers available to all clerics. Check targets,
 and conditions against the source, and exercise corrections in play.
 Source: asks/2026-12-25-divine-corrections.md. Adds to: DR-458. Capability: I-play/spellcasting.feature.
 
+### DR-460 · Source spells before new spells · 2026-12-25 · active
+
+Rebuild the cycles around SRD and Orsino spells. A specialist can study a spell of another school
+without changing the spell's own school. Keep original lessons for the minor schools, light, sound,
+dreams, the three lesser forms and the two calls of the Mint. A domain without a native cantrip
+teaches its first study. This changes the opening choices and gives up some unique prayers.
+Source: asks/2026-12-25-spell-pruning.md. Amends: DR-447, DR-448. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

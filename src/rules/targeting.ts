@@ -4,6 +4,7 @@ import { Effecting } from './effecting';
 import type { Modifiers } from './modifiers';
 import type { Reach } from './reach';
 import { FighterBody } from './fighter-body';
+import { CastingLevel } from './casting-level';
 import { ActorValues } from './actor-values';
 import { Conditions } from '../ports/conditions';
 
@@ -87,10 +88,13 @@ export class Targeting {
     if (f.traits?.includes(trait)) { return true; }
     return !!body && (body.kind === trait || body.type === trait);
   }
-  static withinHitDice(effect: Effect, fighter: Fighter): boolean {
+  static withinHitDice(effect: Effect, fighter: Fighter, actor?: Fighter, level?: number): boolean {
     const range = effect.targetHitDice;
     if (!range) { return true; }
     const dice = ActorValues.hitDice(fighter);
+    if (range.casterMinus !== undefined) {
+      return !!actor && dice <= (level ?? CastingLevel.of(actor, ActorValues.hitDice(actor))) - range.casterMinus;
+    }
     return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
   private static matches(effect: Effect, fighter: Fighter): boolean {
@@ -100,10 +104,10 @@ export class Targeting {
     return (!effect.targetTrait || this.bears(fighter, effect.targetTrait))
       && (!effect.targetWithoutTrait || !this.bears(fighter, effect.targetWithoutTrait));
   }
-  static eligible(effect: Effect, fighter: Fighter): boolean {
+  static eligible(effect: Effect, fighter: Fighter, actor?: Fighter, level?: number): boolean {
     const hp = effect.targetHp;
     if (hp && (fighter.hp < (hp.min ?? 1) || fighter.hp > (hp.max ?? Infinity))) { return false; }
-    return this.matches(effect, fighter) && this.withinHitDice(effect, fighter)
+    return this.matches(effect, fighter) && this.withinHitDice(effect, fighter, actor, level)
       && (!effect.targetWithoutStatus || !fighter.statuses.some(status =>
         Conditions.resolve(status.id) === Conditions.resolve(effect.targetWithoutStatus!)));
   }

@@ -52,7 +52,7 @@ export interface Entry {
 // A table may stand for entries too many and too alike to read one by one: ids and statuses then run with its rows.
 // Each row's category may run with them too (a weapon's kind: weapons:axe), its emblem drawn in its first cell.
 export interface Table { head: string[]; rows: string[][]; ids?: string[]; statuses?: Status[];
-  categories?: (string | undefined)[]; rowHeaders?: boolean }
+  categories?: (string | undefined)[]; rowHeaders?: boolean; refs?: string[][] }
 export interface Section {
   id: string; title: string; intro?: string[]; table?: Table; entries?: Entry[]; sections?: Section[];
   // The category its head is marked by (EmblemCategories: the creatures' orders, the wonders' kinds; OR-7171).
