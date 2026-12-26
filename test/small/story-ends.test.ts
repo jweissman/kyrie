@@ -61,6 +61,33 @@ describe('a story that may end one way or another', () => {
     expect(t.screen.aims?.find(a => a.followed)?.text).toContain('Settle the two boats');
     expect(t.glance.continuance?.said).toBe('This is where your aim is. How it ends is yours to choose.');
   });
+  // An end of its story to be had here, and the aim's own place elsewhere, down the shore: the aim is not here, and its
+  // way is led (OR-11751; a village's resignation offered in its barn, while its miller was to be asked at her mill).
+  it('is led on to its place from wherever only an end of its story is to be had', async () => {
+    const t = await Tiny.start(`Place shore "the shore" is room outdoors. Place hut "the hut" is room outdoors.
+      Place lane "the lane" is room outdoors. Passage hut_way "the lane" is path between hut and lane taking 5 minutes.
+      Passage shore_way "the shore path" is path between lane and shore taking 5 minutes.
+      Initially Assert been(party, lane).
+      Person ann "Ann" at hut { Role "a keeper". Peaceable. }
+      Person bet "Bet" at shore { Role "a fisher". Peaceable. }
+      Relation ledKept(group). Relation ledSold(group). Discovery tide "The tide turns at six.".
+      Situation boat "The boat" at hut {
+        Core sale "what is to be done with the boat" of ann resolved when ledKept(party) or ledSold(party).
+        Turn "the tide is known" when knows(party, tide).
+        Done when ledKept(party) or ledSold(party).
+      }
+      Action sell(actor: group, site: place) "Have Ann sell the boat" at hut { Speaker ann. Requires company(actor). Time 1.
+        On success { Assert ledSold(actor). } Result "Sold.". }
+      Action keep(actor: group, site: place) "Have Ann keep the boat" at hut { Speaker ann. Requires company(actor) and knows(actor, tide).
+        Time 1. On success { Assert ledKept(actor). } Result "Kept.". }
+      Topic when_turns with bet "Ask Bet when the tide turns" when at(bet, shore) once { Says "'At six.'". On discuss { Assert knows(actor, tide). } }
+      Objective ask_bet when not knows(party, tide) toward shore "Ask at the shore when the tide turns.".
+      Company party "You" of 1 at hut.`, { horizon: ['belongings'] });
+    await t.session.command({ key: t.glance.acts.find(a => a.label.startsWith('Resolve'))!.command! });
+    t.look();
+    expect(t.glance.continuance?.said).not.toBe('This is where your aim is. How it ends is yours to choose.');
+    expect(t.gold.map(a => a.label)).toEqual(['To the lane']);
+  });
   // A life that kept to the page had shown the market's man the scarf before it knew what he was there for.
   it('leads to whoever may yet tell of it before any end', async () => {
     const t = await Fork.at('false-tokens', []);

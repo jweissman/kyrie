@@ -29,13 +29,16 @@ export class AimAdvances {
     return rows.filter(r => led.has(r.choice.id) && Processes.ending(campaign, r.action));
   }
   // Whether all there is to do here for the aim followed is to end it, one way or another: the ends offered are of its
-  // own story, or bring about what it waits on, and nothing else here does.
-  static forked(campaign: CampaignView, rows: readonly { choice: { id: string }; action: Operator }[]): boolean {
+  // own story, or bring about what it waits on, and nothing else here does. With the aim's place elsewhere (away), an
+  // end of its story is no more than one more act here, unless the aim waits on it (OR-11751: an orchard's end offered
+  // aboard a boat at the bottom lock was said, in a kitchen at the top one, to be where the aim was, and nothing led).
+  static forked(campaign: CampaignView, rows: readonly { choice: { id: string }; action: Operator }[], away = false):
+    boolean {
     const def = Undertakings.followed(campaign);
     const ends = def ? rows.filter(r => Processes.ending(campaign, r.action)) : [];
     if (!def || !ends.length) { return false; }
     const led = this.advancing(campaign, rows, def), story = InstalledBy.of(def);
-    return ends.some(r => led.has(r.choice.id) || (!!story && r.action.identity?.installation === story))
+    return ends.some(r => led.has(r.choice.id) || (!away && !!story && r.action.identity?.installation === story))
       && [...led].every(id => ends.some(r => r.choice.id === id));
   }
   // Never a check the engine reads beyond the company, where an act offered beside it changes what it must beat (the

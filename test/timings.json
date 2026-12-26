@@ -2950,6 +2950,7 @@
     "test/small/quick-match.test.ts": 700,
     "test/small/company-begun.test.ts": 1231,
     "test/small/virtue-ring.test.ts": 1000,
-    "test/small/virtue-borne.test.ts": 1200
+    "test/small/virtue-borne.test.ts": 1200,
+    "data/adventures/drumble/specs": 11000
   }
 }

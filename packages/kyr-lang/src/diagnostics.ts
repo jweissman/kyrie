@@ -10,8 +10,14 @@ export class Diagnostics {
     const message = error instanceof Error ? error.message : String(error);
     if (/^\S+:\d+: /.test(message)) { return error instanceof Error ? error : new Error(message); }
     const names = this.names(message);
-    const here = names.map(n => this.locate(authored, n)).find(Boolean);
-    const also = names.flatMap(n => [this.collide(shared, n), this.twice(authored, n)]).filter((x): x is string => !!x);
+    // The call it is wrong in, where the files write it as it is said; else the name alone, which had put a guard's
+    // `at(ann, site)` at the first line of another file that says "site" (OR-11863), and told its author that a rule's
+    // parameter has the name, which is no trouble to a name that is only used.
+    const call = /^Invalid argument \w+ in (\w+\([^()]*\))/.exec(message)?.[1];
+    const here = (call && this.line(authored, new RegExp(this.escape(call))))
+      || names.map(n => this.locate(authored, n)).find(Boolean);
+    const also = names.flatMap(n => [this.collide(shared, n, !call), this.twice(authored, n)])
+      .filter((x): x is string => !!x);
     // A name that collides is seldom the only one: every other is said with it, so that one load finds them all.
     const others = names.length ? this.clashes(authored, shared).filter(c => !names.some(n => c.startsWith(`'${n}'`))) : [];
     return new Error([`${here ? `${here}: ` : ''}${message}`, ...new Set([...also, ...others])].join('\n  '));
@@ -58,10 +64,10 @@ export class Diagnostics {
       ?? this.line(files, new RegExp(`\\b${this.escape(name)}\\b`));
   }
   // What the shared rules already call by the name: an entity they declare, or a parameter of one of their rules.
-  private static collide(shared: SourceFile[], name: string): string | undefined {
+  private static collide(shared: SourceFile[], name: string, given = true): string | undefined {
     const declared = this.line(shared, new RegExp(`\\b(${this.declares})\\s+${this.escape(name)}\\b`));
     if (declared) { return `'${name}' is already declared by the shared rules at ${declared}; choose another name`; }
-    const parameter = this.line(shared, new RegExp(`[(,]\\s*${this.escape(name)}:\\s*\\w+`));
+    const parameter = given && this.line(shared, new RegExp(`[(,]\\s*${this.escape(name)}:\\s*\\w+`));
     return parameter ? `'${name}' is a parameter of a shared rule at ${parameter}; choose another name` : undefined;
   }
   // Every name in the author's files that collides (Thrume F3 renamed five, one load at a time; the Road's F16, F21,

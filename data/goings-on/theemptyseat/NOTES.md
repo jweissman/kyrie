@@ -128,6 +128,7 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | the Doon commote — Nest Hobday | Sets a cup before the empty chair for whoever is on no list, and reads the Ash's count of her sister's hill against it. If the hill was sealed off the Sheet, she sets the cup out all the same, and cannot say who told her to. |
 | the Skelling Shore — Ysolt Kestrow | Flies a kite over the walls with the wardens' order pinned to its line, and says who paid for forty of them and what they are to lift. If the Widow never flew, she brings the order and no kite, and will not say whose bridle it is. |
 | the Gaddow cut — Edda Poll | Sits across the hall from the whisperers and says aloud, for those who cannot hear them, what the Ash paid for forty boats and how many locks it bought. If the other two keepers were told her secret behind her back, she names Gil Darrick among the bought before she asks him, and he is not. |
+| the Drumble country — Ashtread, the Dame of the Sitting | Sits down before whichever gate she is asked to, and asks who in the city plays. While somebody will sit across from her the gate is shut to both sides. If Drumble resigned, she has nobody to go home to, and sits for the Ash as readily as for the claimants. |
 
 ### The second bell: the offer that almost works
 

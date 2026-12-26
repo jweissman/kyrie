@@ -60,7 +60,8 @@ export class ModuleCompiler {
     } catch (error) {
       // A lowered script's fault said at the script's line (SceneMap).
       if (!(error instanceof Error)) { throw error; }
-      const placed = SceneMap.placed(error.message, SceneMap.owned(module));
+      const placed = SceneMap.placed(error.message, SceneMap.owned(module),
+        (module.observations ?? []).map(o => o.id));
       throw placed === error.message ? error : new Error(placed, { cause: error });
     } finally {
       this.lookup = undefined; this.signatures = new WeakMap(); this.positions = undefined; this.answers = new Map();
@@ -237,7 +238,7 @@ export class ModuleCompiler {
     }
     this.text(module, action.report ?? '', bindings);
     this.text(module, action.otherwise ?? '', bindings);
-    this.text(module, action.seen ?? '', bindings);
+    this.text(module, action.seen ?? '', bindings); BoundVariables.unsaid(action);
     for (const t of [...action.told ?? [], ...action.called ?? []]) {
       this.predicate(module, t.when, bindings); this.text(module, t.text, bindings);
     }
@@ -334,7 +335,8 @@ export class ModuleCompiler {
         const canon = !type && /(^|__)befell$/.test(call.name)
           ? `; a world event is read by listing ${arg} in the manifest's "canon"` : '';
         const detail = type ? signature.roles ? `; it is ${ModuleDiagnosticText.shape(signature)}` : ''
-          : ModuleDiagnosticText.unrun(this.vocabulary, arg, expected) ?? ModuleDiagnosticText.known(module, expected);
+          : ModuleDiagnosticText.unrun(this.vocabulary, arg, expected)
+            ?? ModuleDiagnosticText.known(module, expected, arg);
         const message = `Invalid argument ${arg} in ${World.format(call)}${detail}${canon}`;
         throw new Error(ModulePositions.message(this.positions?.call(call, i), message));
       }

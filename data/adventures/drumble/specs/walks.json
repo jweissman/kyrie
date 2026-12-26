@@ -1,0 +1,44 @@
+{
+  "arrive": [
+    ">barn"
+  ],
+  "asked": [
+    "Ask the Reeve what the Moot",
+    "Ask the Reeve about the stone"
+  ],
+  "box": [
+    ">mill",
+    "Ask Dorrit whether Hetty left",
+    ">cottage",
+    "Open Hetty's box"
+  ],
+  "prints": [
+    ">yard",
+    "Ask Clegg about the night Hetty died",
+    ">rock",
+    "Ask Tobe about Hetty's lantern",
+    "Ask Tobe to show you where",
+    "Put the prints and the stopped sledge together"
+  ],
+  "dame": [
+    ">chair",
+    "Tell the Dame whose feet",
+    "Ask the Dame whether the stone may be moved"
+  ],
+  "leave": [
+    ">barn",
+    "Tell the Reeve what the Dame said"
+  ],
+  "draw": [
+    ">yard",
+    "Ask Clegg to yoke the team",
+    ">table",
+    "Have Clegg draw the stone home"
+  ],
+  "resign": [
+    ">mill",
+    "Ask Dorrit what she thinks of the game",
+    ">barn",
+    "Put Dorrit Scrimmet's resignation"
+  ]
+}

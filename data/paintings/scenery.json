@@ -181,7 +181,18 @@
     "gaddow__nan": ["scene-hamlet", "scene-river-vale-night", "scene-river-vale", "scene-great-oak-view-rain", "scene-great-oak-view-fog"],
     "gaddow__head": ["scene-valley-hamlet", "scene-valley-hamlet-night", "scene-town-waterside-rain", "scene-town-waterside-fog"],
     "gaddow__mere": ["scene-lake-view", "scene-reed-ricks", "scene-reed-landing"],
-    "gaddow__mill": "scene-mill-floor"
+    "gaddow__mill": "scene-mill-floor",
+    "drumble__road": ["scene-valley-road", "scene-river-vale-night", "scene-river-vale"],
+    "drumble__green": ["scene-valley-hamlet", "scene-valley-hamlet-night"],
+    "drumble__barn": "scene-granary-interior",
+    "drumble__yard": "scene-stable",
+    "drumble__mill": "scene-mill-floor",
+    "drumble__cottage": "scene-rustic-home",
+    "drumble__rock": ["scene-overlook", "scene-valley-overlook"],
+    "drumble__bench": ["scene-valley-fields", "scene-valley-night"],
+    "drumble__table": ["scene-valley-stones", "scene-valley-stones-rain", "scene-valley-stones-fog", "scene-valley-night"],
+    "drumble__stairfoot": "scene-hill-door",
+    "drumble__chair": ["scene-alpine-overlook", "scene-hill-door-night"]
   },
   "kinds": [
     {"kind": "throne", "words": ["throne", "throne-room"], "room": ["scene-cave-throne"]},

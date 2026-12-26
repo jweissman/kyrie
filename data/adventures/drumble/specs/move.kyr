@@ -1,0 +1,68 @@
+// The move Drumble has to make, and each way it may be made or missed.
+Module drumble_move "A Move at Drumble, the move" {
+  Spec second "the Dame's leave is asked, and the stone in the Cut goes home to its own square" seed a from arrive {
+    Expect measure dueWatch(party) = 354.
+    Play asked, box, prints, dame.
+    Expect knows(party, second_game) and not reeveAllows(party).
+    Play leave.
+    Mark page.
+    Play draw.
+    Expect reached(e_draw_seen).
+    Expect told since "the Heron stands on the Ford".
+  }
+
+  Spec other "another world has another stone in the Cut, and a stone's own square is what its book says" seed c from arrive {
+    Play asked, box.
+    Expect told "is the Ox-Driver, with a line ruled from it to the Mill".
+    Expect no choice "Have Clegg draw".
+  }
+
+  Spec boy "Tobe Hobnail, shown Hetty's book, is Drumble's Caller" seed a from arrive {
+    Play asked, box, prints, dame, "Ask the Dame who she would play", ">rock", "Show Tobe the Long Draw".
+    Expect not holding(party, hetty_book).
+    Play leave, draw.
+    Expect reached(e_draw_tobe).
+  }
+
+  Spec proof "the Reeve may be brought to it by the prints alone, and the Dame is never met" seed a from arrive {
+    Roll pass.
+    Play asked, box, prints, ">barn", "Tell the Reeve that the stone was not Hetty's", draw.
+    Expect reached(e_draw) and not knows(party, second_game).
+  }
+
+  Spec doubted "refused once on the prints, the Reeve waits for something with a hand to it" seed a from arrive {
+    Roll fail.
+    Play asked, box, prints, ">barn", "Tell the Reeve that the stone was not Hetty's".
+    Expect reeveDoubts(party).
+    Expect no choice "Tell the Reeve that the stone was not Hetty's".
+    Play dame, leave.
+    Expect reeveAllows(party).
+  }
+
+  Spec shouted "a resignation shouted down is not put again" seed a from arrive {
+    Roll fail.
+    Play resign.
+    Expect shoutedDown(party) and not over().
+    Expect no choice "Put Dorrit Scrimmet's resignation".
+  }
+
+  Spec stays "Dorrit Scrimmet, told what the Dame would do without them, will not have it put" seed a from arrive {
+    Play asked, prints, ">chair", "Tell the Dame whose feet", "Ask the Dame what she would do if", ">mill", "Ask Dorrit what she thinks".
+    Play "Tell Dorrit what the Dame would do", ">barn".
+    Expect dorritStays(party).
+    Expect no choice "Put Dorrit Scrimmet's resignation".
+  }
+
+  Spec pressed "the Reeve's own move is made, and the stone in the Cut stays where it is" seed a from arrive {
+    Play asked, "Ask the Reeve what he would play", "Tell the Reeve to press".
+    Expect reached(e_press).
+  }
+
+  Spec night "a stone levered by night is back in its socket at first light, and the prints with it" seed a from arrive {
+    Roll pass.
+    Play asked, "Ask the Reeve whether the Moot has ever helped", "=until dark()", ">table", "Lever one of Drumble's stones".
+    Expect nightMoved(party) and not knows(party, tracks_known).
+    Play "=until stoneBack(party)".
+    Expect knows(party, tracks_known) and not dark().
+  }
+}

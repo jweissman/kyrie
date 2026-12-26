@@ -33,6 +33,11 @@ describe('the scene script', () => {
       .toEqual(['harbour', ['fence'], ['SCENE talk']]);
     expect(f.pages[0]!.beats[0]).toMatchObject({ kind: 'choice', label: 'Ask: why?' });
   });
+  // An author's last page ended on the rule that parts pages, and the file was refused at the line after it (OR-11862).
+  it('reads a file that ends on the rule between pages as one that does not', () => {
+    const page = 'SCENE talk with ama\n> Ask Ama why\nAMA. Because.\n';
+    expect(SceneScript.read(`${cast}${page}---\n\n`).pages).toEqual(SceneScript.read(`${cast}${page}`).pages);
+  });
   it('says each line in the prose\'s own convention: tagged at its first sentence, then untagged', () => {
     const text = kyr(`SCENE talk with ama\n> Ask Ama about the tide\nAMA (low). It turns at six. Mind the bar.\n`
       + `*She looks at the water.*\nAMA. It will not wait.\nYOU. Then nor shall I.\n(learn tide_known)\n`);

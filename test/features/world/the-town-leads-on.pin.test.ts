@@ -7,7 +7,7 @@ import { Typography } from '../../../src/presentation/typography';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The town leads on: each adventure integrated
 // on 1, 2, 25 and 26 December (integrate3-1201, integrate4-1201, beyond2-1201, integrate-1202, leftoff-1225,
-// longline-1225, gaddow-1226) reached from the first town by its lead, as the Lull is by the first
+// longline-1225, gaddow-1226, adventures-1226) reached from the first town by its lead, as the Lull is by the first
 // (the-town-leads-out). The reference life on s0 down under the stones and back to the board, kept once; for each
 // province, the sign seen on the green, asked of the one it is asked of, and the aim followed by its gold alone to the
 // province's way in, where the province is installed (TownLeadWalk: the ways in the town gives before its own are
@@ -44,6 +44,8 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
     'Take the north track from the edge of the old woods toward the Skelling Shore.'],
   gaddow: [/THE ORCHARD AT GADDOW STEPS/, /[‘']From Gaddow Steps,[’'] says/,
     'Take the south track from the edge of the old woods toward the Gaddow cut.'],
+  drumble: [/A MOVE IS WANTED AT DRUMBLE/, /[‘']That is the Drumble game,[’'] says/,
+    'Take the north track from the edge of the old woods toward the Drumble country.'],
 };
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;
@@ -75,6 +77,6 @@ describe('World › The town leads on', () => {
   };
   it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"], ["latethunder"], ["ridgerace"],
     ["lowlight"], ["glassfall"], ["haywad"], ["candlewing"], ["whaleface"],
-    ["skirl"], ["leftoff"], ["longline"], ["gaddow"]] as const)(
+    ["skirl"], ["leftoff"], ["longline"], ["gaddow"], ["drumble"]] as const)(
     'leads a life from the first town into %s by its sign on the green', country => leads(country), 600000);
 });

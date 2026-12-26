@@ -1,0 +1,23 @@
+// The days after: what Drumble comes to once its chapter has closed, in a world that goes on past it.
+Module drumble_after "A Move at Drumble, the days after" {
+  Spec lapse "nobody moves by dusk on the third day, and the Dame has a table and nobody across it" seed a in "after.campaign.json" from arrive {
+    Play "=until lapsed(party)".
+    Expect reached(e_lapsed) and day(clock) == 3 and hour(clock) == 19.
+    Expect no choice "Ask Clegg to yoke the team".
+  }
+
+  Spec carts "resigned, the village has gone west a day after, and the Dame sits at an empty board" seed a in "after.campaign.json" from arrive {
+    Roll pass.
+    Play resign.
+    Expect reached(e_concede) and at(dorrit, mill).
+    Play "=until emptied(party)", ">bench".
+    Expect at(ashtread, bench).
+    Play "Talk to Ashtread".
+    Expect told "It is whose move?".
+  }
+
+  Spec witness "the game drawn, the Dame may still be asked about the gate she has been offered" seed a in "after.campaign.json" from arrive {
+    Play asked, box, prints, dame, "Ask the Dame why she plays", leave, draw, ">chair", "Ask the Dame whether the Ash has been".
+    Expect knows(party, seat_witness).
+  }
+}

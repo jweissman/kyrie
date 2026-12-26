@@ -1,5 +1,6 @@
 import { ComputedRelations } from './computed-relations';
 import type { Change, Predicate } from './world-definition';
+import type { Operator } from './module';
 
 // The ?variables of a condition: which it binds, which it only compares, and whether what is written by them is bound
 // (the module's check: ModuleCompiler).
@@ -18,6 +19,16 @@ export class BoundVariables {
     const bound = this.binds(when);
     for (const v of this.written(effects)) {
       if (!bound.has(v)) { throw new Error(`${id} writes ${v}, which its condition does not bind`); }
+    }
+  }
+  // An act's words say what it was asked for with, its parameters, and never what its condition finds: a stone found by
+  // `misplaced(?s, ?q)` was said to the player as "?s, he says" (OR-11861). What is seen after may say it (Observe).
+  static unsaid(a: Pick<Operator, 'id' | 'name' | 'report' | 'otherwise' | 'seen'>) {
+    const said = [a.name, a.report, a.otherwise, a.seen].find(t => t?.includes('{?'));
+    const loose = said && /\{(\?\w+)/.exec(said)?.[1];
+    if (loose) {
+      throw new Error(`Action ${a.id} says {${loose}}, which an act's words do not bind: only a rule's words, an `
+        + `observation's and an ending's say what their condition found (say it where it is seen, \`Observe … {${loose}}\`)`);
     }
   }
   // Every ?variable changes are written by, as often as each is named.

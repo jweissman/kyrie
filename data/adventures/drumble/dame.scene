@@ -2,44 +2,58 @@
 id: drumble
 title: A Move at Drumble
 ---
+// ── Ashtread, the Dame of the Sitting, who took up a game ───────────────────────────────────────────────────────
+PERSON ashtread: Ashtread, at chair
+Role "the Dame of the Sitting, tall gentry, who plays the village at stones". Ancestry human. Level 6. Peaceable. Manner proud. Pronouns she.
+*The Dame sits in the stone chair the hillside has made for her, with her knees at the height of a church roof and a hand like a threshing-floor laid flat on one of them. She looks down at you out of an old, narrow face for some time before she speaks.*
+ASHTREAD (she says) (and her voice is quiet, the way a very big person's is). You came up the stair. Nobody has come up the stair in forty years. Sit, if you can find a place.
+Greets again "'Somebody was rude to me in the night,' says the Dame. She looks very well on it." when ledDraw(party).
+Greets "The Dame has the stones in a row beside her. 'It is whose move?' she says." when emptied(party).
+Greets again "The Dame moves a stone from one end of the row to the other, and looks at it." when emptied(party).
+Greets again "'I have a water meadow,' says the Dame. 'I do not know what one does with a water meadow.'" when ledPress(party).
+Greets again "'They could have moved any of them,' says the Dame. 'Any of them, anywhere.'" when lapsed(party).
+AGAIN:
+*The Dame inclines her head, an inch at a time.*
+FAREWELL:
+ASHTREAD. Mind the stair. It is older than my patience.
+---
 SCENE a-game with ashtread
-> [id a_why] [once] Ask the Dame why she plays
-ASHTREAD. Because it was offered. A hundred and forty years ago your Caller came up the Sitting on her hands and knees to ask the tall gentry to leave the Wend alone. I said: beat me at something. I thought it would take a season.
+> [id a_why] [once] [when not over()] Ask the Dame why she plays
+ASHTREAD. Because it was offered. A hundred and forty years ago your Caller came up the Sitting on her hands and knees to ask the tall gentry to leave the Hebble alone. I said: beat me at something. I thought it would take a season.
 *She shifts, and a small avalanche goes somewhere.*
 ASHTREAD. My people were shutting themselves up in houses by then. I had the whole sky and nobody to tell it to. A game is a way of being spoken to.
-> [id a_winning] [once] Ask the Dame how the game stands
+> [id a_winning] [once] [when not over()] Ask the Dame how the game stands
 ASHTREAD. I am winning. It is the least interesting thing about it.
-*She considers the board far below, the way you look at a letter you have already read.*
-ASHTREAD. I have made three moves since February, and not one of them was a move.
-> [id a_last] [once] [if you know last_stone_known] [unless you know placed_by_dame] Ask the Dame about the Caller's Last
+> [id a_last] [once] [if you know last_stone_known] [unless you know placed_by_dame] [when not over()] Ask the Dame about the Caller's Last
 *The Dame goes still, as a mountain does.*
-ASHTREAD. What do they say of it?
-*You tell her: the Moot will not touch it. She looks away down the valley.*
 ASHTREAD. It is a good stone. I would leave it, if I were they.
 *It is not quite a lie, and not quite anything else.*
-> [id a_confess] [once] [if you know placed_by_dame] Tell the Dame whose feet made the prints by the bench
-*She is silent for a time long enough to cross the Wend in. The wind in her hair is a sound like a river.*
-ASHTREAD. Thirty-nine years ago she came down at night with a lantern and moved one of my stones a hand's breadth, the night before my move. And the night after, I went down and put it back. She did not know that I knew. I did not know that she knew. By the fourth year each of us was sure the other was cheating, and by the tenth, that was the game.
+> [id a_confess] [once] [if you know placed_by_dame] [when not over()] Tell the Dame whose feet made the prints by the bench
+*She is silent for a time long enough to cross the Hebble in.*
+ASHTREAD. Thirty-nine years ago she came down at night with a lantern and moved one of my stones a hand's breadth, the night before my move. And the night after, I went down and put it back. By the fourth year each of us was sure the other was cheating, and by the tenth, that was the game.
 *She turns her hand over on her knee.*
 ASHTREAD. The one on the Table is the game your village was let watch. The one in the dark was the other. She was winning it, by a little. She had a way of leaving a stone where I would hate it.
 *The voice drops.*
-ASHTREAD. In February her lamp stopped at the bench. I went down. She was sitting with her hand on the stone, as you sit with a dog. She said, 'You're early.' I said that I was. She said, 'It's wrong where it is, I was taking it home,' and she was dead before I had got a hand under her. I laid her on the bench. And then, because it was lying in the dark with its sledge-rope still on, and her lamp was shining on the Cut, I put it in the Cut.
+ASHTREAD. In February her lamp stopped at the bench. I went down. She was sitting with her hand on the stone, as you sit with a dog. She said, 'You're early.' I said that I was. She said, 'I was taking it home,' and she was dead before I had got a hand under her. I laid her on the bench. And then, because her lamp was shining on the Cut, I put it in the Cut.
 *A long breath.*
 ASHTREAD. It was the only light there was. I have not looked at it since.
 (learn second_game)
-> [id a_leave] [once] [if you know second_game] Ask the Dame whether the stone may be moved
+> [id a_leave] [once] [if you know second_game] [when not over()] Ask the Dame whether the stone may be moved
 ASHTREAD. It may. It is a mistake, not a monument. Tell them it was my hand, if they must have a hand to hold. They have been very careful of it, I have watched. It is the kindest thing anybody has done for her and it is about to lose them a valley.
 *A pause.*
-ASHTREAD. Tell them from me that I will not press. I have not the stomach. I will be glad when somebody is rude to me again.
+ASHTREAD. I will be glad when somebody is rude to me again.
 (learn dame_leave)
-> [id a_resign] [once] [if you know second_game] Ask the Dame what she would do if the village resigned
-*She does not answer at once. When she does, it is in the voice of someone describing a cliff from the wrong side.*
-ASHTREAD. A resignation is the one move I cannot answer. I should win, and have nobody to have won against. I would come down one night and take up every stone on the Table, mine as well, and I do not know what I would do after.
-(learn resign_known)
-> [id a_boy] [once] [if you know second_game] Ask the Dame who she would play if the Caller's place were filled
-*Something that on a smaller face you would call a smile reaches her mouth.*
-ASHTREAD. Somebody who does not know the openings. Somebody with a lamp, who is afraid of the dark and goes anyway. I have eight hundred stones of patience, and I would be glad to teach the first rudeness.
+> [id a_resign] [once] [if you know second_game] [when not over()] Ask the Dame what she would do if the village resigned
+*When she answers it is in the voice of a woman describing a cliff from the wrong side.*
+ASHTREAD. It is the one move I cannot answer. I should win, and have nobody to have won against. I would come down one night and take up every stone on the Table, mine as well, and I do not know what I would do after.
+(learn dame_alone)
+> [id a_boy] [once] [if you know second_game] [when not over()] Ask the Dame who she would play if the Caller's place were filled
+*What on a smaller face you would call a smile reaches her mouth.*
+ASHTREAD. Somebody who does not know the openings. Somebody with a lamp, who is afraid of the dark and goes anyway. I have eight hundred stones of patience.
 > [id a_kin] [once] Ask the Dame about her family
-ASHTREAD. My cousin Whitbread shut herself in a house at Hollins on the Bootscrape step, with six hundred of your people in the walls. She writes me every winter, in a hand you could stable a horse in, to say they are all very well and the clock has stopped. I write back that she should wind it. The Long Man at Merrowdale was my great-uncle. He took up a game, and lost it, and lay down where he was.
-*She looks at the board a long time.*
-ASHTREAD. We are not a people that stops when it is told.
+ASHTREAD. My cousin Whitbread shut herself in a house at Hollins on the Bootscrape step, with six hundred of your people in the walls. I wrote to her that the clock had stopped, and that she should wind it. The Long Man at Merrowdale was my great-uncle. He took up a game, and lost it, and lay down where he was.
+> [id seat_reflection] [once] [when done(a_why) or over()] Ask the Dame whether the Ash has been to see her
+ASHTREAD. A clerk, with a ladder. The Ash would like me to sit down in front of a gate at Dun Rì. I was offered the city for a board.
+*She thinks about it, and a rook gets up off her shoulder.*
+ASHTREAD. There are a great many people in it. I should think that some of them play.
+(learn seat_witness)

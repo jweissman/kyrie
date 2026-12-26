@@ -2,7 +2,11 @@
   "version": 1,
   "source": [
     "site.kyr",
-    "placed.kyr"
+    "people.scene",
+    "dame.scene",
+    "table.scene",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -19,11 +23,21 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_resigned",
+    "word_pressed",
+    "word_lapsed"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_resigned",
+    "word_pressed",
+    "word_lapsed"
+  ]
 }
