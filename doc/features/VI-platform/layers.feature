@@ -1970,3 +1970,15 @@ Feature: Architecture and layers
     How: both players over one campaign and its receipts; one spec crosses over and back and compares the state
     Status: open (25 Dec): with OR-11671, whose proof it completes
     When: later, Instruments
+
+  @OR-8732 @P2 @requirement
+  Scenario: Creation offers a world's own peoples and callings
+    Wanted: A module's own peoples and callings are not offered on creation's pages (the cards before a life begins come from the setting's catalog, Canon.ancestries, read before a campaign exists), and a calling declared by a module installed after the first is not yet open to a company chosen in it; about 25 readers of Canon.ancestries treat an unknown people as a plain medium-sized person | OR-8713's remainder, 18 December
+    Status: open (18 Dec): acceptance: creation's pages for a world offer its own declared peoples and callings (the Tethys door's creation, a card each), and one catalog ancestry read from Kyr in place of its JSON, its card byte for byte
+    When: M22-beta, Instruments
+
+  @OR-746 @P3 @requirement
+  Scenario: The engine's specs read nothing of the page's
+    Wanted: Test support imports the page (split from AR-22, its engine half closed 25 Nov): test/support/glanced.ts (MenuModel), signals.ts (TalkFocus), honest-player.ts, talk-truth.ts, drawer-truth.ts, mark-truth.ts and map-card.ts import web/reader, so the engine's specs carry the page's model; wanted, what they read moved to src/presentation (or the page object kept in a client-side support of its own), and the edge held by the layers' ratchet | AR-22 (threads.md §9); doc/architecture/defects-by-cause-2026-11-25.md (archived: docs-prune-2026-12-28) §4
+    Status: open (25 Nov)
+    When: M22, architecture

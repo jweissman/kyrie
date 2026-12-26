@@ -5562,6 +5562,126 @@
    "was": "defect",
    "pri": "P2",
    "why": "26 Dec, triage (DR-466): a reading that was never made; each line it finds is then a defect of its own."
+  },
+  "OR-9211": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): the owner's budget, a direction by its own words; held meanwhile by a ratchet that only falls (test/small/corpus-words)."
+  },
+  "OR-8052": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): filed as a requirement by its own words."
+  },
+  "OR-8056": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): a mark the script lacks; the raised lines play as they did."
+  },
+  "OR-8732": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a module could never declare them for creation; nothing claimed is broken."
+  },
+  "OR-7880": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): wanted by its own words, a taking-over of what is opt-in."
+  },
+  "OR-2200": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a cost to bring down, measured, with no bound broken by it alone; the bounds are the experience gate's."
+  },
+  "OR-2201": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a cost to bring down; the forecasts are reckoned a step at a time since (test/small/danger-ahead), the measure not retaken."
+  },
+  "OR-2202": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a cost to bring down, measured part by part."
+  },
+  "OR-1439": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a cost to bring down; the leg's bound is the experience gate's."
+  },
+  "OR-4880": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a cost to bring down, measured, about 0.8 ms a schema."
+  },
+  "OR-6050": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a cost to bring down, measured."
+  },
+  "OR-2072": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): a cost to bring down, two or three milliseconds an act."
+  },
+  "OR-8058": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a cost to bound; what a life keeps has its ratchet meanwhile."
+  },
+  "OR-7974": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): the suite's cost; no spec fails by it."
+  },
+  "OR-746": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): how the tests are laid out; the lint's edges hold for what ships."
+  },
+  "MT-20": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): kept plays read more fully; the game does nothing wrong by it."
+  },
+  "OR-9571": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): the suite's cost, counted by a ratchet that only falls."
+  },
+  "OR-9562": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): the machine's cost to a builder; the gate itself is right."
+  },
+  "OR-8134": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): the rubric is written again (doc/cold-play/rubric.md); what is left is a counter and a calibration to make."
+  },
+  "OR-8147": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): batches land together since; what is left is a path of the gate to add."
   }
  },
  "blockedBy": {

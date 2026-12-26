@@ -922,3 +922,39 @@ Feature: Testing instruments
       small fixture here. Never in a run that is timed
     Status: open (25 Dec)
     When: M22-beta, Instruments
+
+  @OR-7974 @P2 @requirement
+  Scenario: A world begun in a spec costs its memory once a seed
+    Wanted: (split from OR-7963, 7 December) A spec that begins reference worlds still peaks about 2 GB with no game kept and smol on (gold-to-help 2.06 GB, the contested opening 1.48–1.66 GB): a world is built afresh in each life, about 350 MB held once two worlds are built; two such specs side by side on a CI runner come near its memory. Wanted: a world begun cheaply in memory (a country shared between lives of a seed, or released as a life ends), or the heavy pins kept apart by the lanes | the lead, 7 December (r3-1213)
+    Status: open (7 Dec)
+    When: M22-beta, Instruments
+
+  @MT-20 @P2 @requirement
+  Scenario: The kept cold plays meet the undertown's three arrivals and fight them
+    Wanted: (split from MT-15) the kept cold plays (cold 4 to 6, terminal-again, by test/support/before-rooms) still set the undertown's three arrivals aside (the cellar's rats, the crypt's bats, the adit's beetles): an assault nobody met then stalls a replay line for line. Read them as meant: the fight met, fought by the runner, and the play's next line asked after it
+    Status: open (20 Nov)
+    When: M22, lead
+
+  @OR-9571 @P3 @requirement
+  Scenario: A journey spec that reads no page keeps none
+    Wanted: 28 journey specs still keep pages they never read (scripts/pages-unread.ts --list): their starts take a source, a company or one argument, or they are the night's, and were not switched mechanically | the maturity helper (rows-1222), OR-9568's remainder
+    Status: open (22 Dec): acceptance: each begun with pages: 'read' where it reads no page, or read by the census as reading one, the ratchet at 0
+    When: M22-beta, Instruments
+
+  @OR-9562 @P3 @requirement
+  Scenario: A fresh worktree's first ultrafast run is within eight seconds
+    Wanted: A fresh worktree's first ultrafast run still takes 6.6 to 10 s against 3.4 to 3.7 s warm, though its seeded parse store answers every key (OR-9560: 0 to 6 keys written of some 843): the cost not yet read is outside the store (bun's own caches, the files' first reads, or a few keys made of something a worktree holds alone) | the maturity helper (monolith-1221, 22 Dec), measuring OR-9560
+    Status: open (22 Dec): acceptance: the remainder read by layer (Costs, a profile of the first run), and a fresh seeded worktree's ultrafast within 8 s in three of three
+    When: M22-beta, Instruments
+
+  @OR-8134 @P2 @requirement
+  Scenario: A cold round's failures are counted from its log, and its judge is calibrated on the owner's play
+    Wanted: The cold-play rubric read too kindly. The owner, 9 December: "How are our cold play scores so decent while the experience is so poor? I think our rubric needs work." The last scored round read 84 (5 December) while the owner's play of 9 December found seven P1s: the player scored itself on impressions, failures met capped nothing, nothing was counted. Version 2 of the reference loop is written (doc/cold-play/rubric.md: a judge scores, failures cap, anchored levels, the owner's plays as calibration; the reader accepts it, test/small/cold-play-health). Acceptance still open: scripts/cold-play/counts.ts writing counts.json from a round's log (presses per outcome, wasted presses, untold outcomes, repeats, the pacing targets), and the judge's calibration on the owner's play of 9 December under 50 before a version-2 round counts | the owner, 9 December (asks/2026-12-09-rubric.md)
+    Status: open (9 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8147 @P2 @requirement
+  Scenario: A landing of documents alone runs the registers' specs alone, once a day
+    Wanted: Landings cost fifteen minutes each, serially, docs included. The owner, 9 December: "definitely consider batching and not maxing out GH wall minutes just because we can here! Certainly obvious docs changes can be aggregated and batched once daily". A landing is rebase and check:fast (~4.5 min behind the heavy-run lock), test:small (~4 min), land.sh's wait for an idle main, and main's push CI (~5 min); on 9 December about ten docs-only commits each paid all of it. Acceptance: gate.sh runs the register specs alone for a landing whose changes are all under doc/ (registers, asks, designs, records); the queue takes a daily docs batch; the next code gate overlaps main's CI and never pushes onto red; the minutes a day's landings cost reported in the sprint's close-out | the owner, 9 December (asks/2026-12-09-batching.md)
+    Status: open (9 Dec)
+    When: M22-beta, Instruments

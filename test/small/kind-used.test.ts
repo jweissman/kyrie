@@ -52,6 +52,18 @@ describe('a kind of the module\'s own, used', () => {
     expect(carried(t)).toBe(0);
   });
 
+  // A kind whose id is words of its own name, sold by somebody (AU-46: the load had refused it, "Duplicate entity").
+  it('is sold by whoever its name was made for, its id the words of its name', async () => {
+    for (const [id, name] of [['marlin_tin', 'a tin tray and spoons'], ['tray_of_tin', 'a tray of tin']] as const) {
+      const t = await Tiny.start(`
+        Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
+        Kind ${id} "${name}" is gear worth 3.
+        Person marlin "Marlin" at yard { Role "a tinker". Ancestry human. Peaceable. Pronouns he. Sells ${id} for 3 coin from 1. }
+        Initially Set quantity(party, gold) to 9.`, { horizon: ['belongings', 'services'] });
+      expect(names(t).filter(n => n.includes(name.replace(/^a /, '')))).not.toEqual([]);
+    }
+  });
+
   it('refuses at once an effect the language does not read, or a use on what is not used up', async () => {
     await expect(Tiny.start(yard('Mend a bit.'), { horizon: ['services'] })).rejects.toThrow(/Kind day_tonic is using "Mend a bit\."/);
     await expect(Tiny.start(yard(undefined, 'is gear'), { horizon: ['services'] })).rejects
