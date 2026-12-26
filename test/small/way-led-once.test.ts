@@ -73,9 +73,9 @@ describe('a way led once', () => {
     const ways = [way('t__ride', 0), way('t__store', 1)], bare = () =>
       Promotion.pick(LedAgain.hold(t.campaign, 't__stones', ways), {} as Situation).map(a => a.choice);
     expect(bare()).toEqual(['t__ride', 't__store']);
-    LedAgain.led(t.campaign, [{ choice: 't__ride', command: 'go(t__slope,t__ride)', why: 'way' } as Promoted], []);
+    LedAgain.led(t.page, [{ choice: 't__ride', command: 'go(t__slope,t__ride)', why: 'way' } as Promoted], []);
     await t.perform('go(t__slope,t__ride)');
-    LedAgain.led(t.campaign, [], []);
+    LedAgain.led(t.page, [], []);
     await t.perform('go(t__slope,t__stones)');
     expect(bare()).toEqual(['t__store', 't__ride']);
   });
@@ -86,7 +86,7 @@ describe('a way led once', () => {
     const back = async (out: Promoted['why']) => {
       const t = await Tiny.start(stone, { horizon: ['inhabitants', 'probing'] });
       for (const to of ['t__ride', 't__stones']) { await t.perform(`go(t__slope,${to})`); }
-      LedAgain.led(t.campaign, [{ choice: 't__ride', command: 'go(t__slope,t__ride)', why: out } as Promoted], []);
+      LedAgain.led(t.page, [{ choice: 't__ride', command: 'go(t__slope,t__ride)', why: out } as Promoted], []);
       await t.perform('go(t__slope,t__ride)');
       return LedAgain.hold(t.campaign, 't__ride', [{ choice: 't__stones', command: 'go(t__slope,t__stones)',
         label: 'back', kind: 'way', whys: ['toward'], order: 0, marks: [], visited: true } as Candidate])[0]!.held ?? false;
@@ -105,7 +105,7 @@ describe('a way led once', () => {
         Goal false.`), { horizon: ['inhabitants', 'probing', 'services'] });
       const go = async (to: string, why: Promoted['why']) => {
         const command = `go(t__slope,${to})`;
-        LedAgain.led(t.campaign, [{ choice: to, command, why } as Promoted], []);
+        LedAgain.led(t.page, [{ choice: to, command, why } as Promoted], []);
         await t.perform(command);
       };
       const held = () => LedAgain.hold(t.campaign, 't__stones', [{ choice: 't__ride', command: 'go(t__slope,t__ride)',

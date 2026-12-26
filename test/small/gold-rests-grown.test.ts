@@ -109,7 +109,7 @@ describe('a level earned and not yet taken', () => {
       const t = await Grown.at('delve', deep);
       await t.play('To the barrow\'s mouth', 'To the porch');
       if (earned) { Grown.earned(t); }
-      LedAgain.led(t.campaign, [], [], { said: 'More hands first.', held: true, hands: 'more' });
+      LedAgain.led(t.page, [], [], { said: 'More hands first.', held: true, hands: 'more' });
       await t.perform('go(t__slab,t__mouth)');
       return [t.gold.map(a => a.label), t.glance.continuance?.said];
     };

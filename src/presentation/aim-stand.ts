@@ -1,7 +1,7 @@
 import type { AimLead } from './aim-lead';
 import type { Help } from './outmatched';
 import type { Stand } from './stand';
-import type { Stop } from './led-again';
+import type { Bar, Stop } from './led-again';
 
 // What stands in the aim's way, by kind: a keeper met beyond the company on its way (guard), its place shut to the
 // company (shut), its end across the hex held by what is beyond it (far) or its site spent (spent), someone here who
@@ -42,6 +42,8 @@ export interface AimWays {
   wants(thing: string, bars: string): string | undefined;
   // Until when the aim waits, said, where time alone brings its end or an act for it (AimWaits.ahead).
   waits(): string | undefined;
+  // What bars the aim's way, where the aim's step is whoever sells what it wants (AimLead.bar).
+  wanted?: Bar;
 }
 // The aim followed as the world has it where the company stands (OR-8751; the owner's reframe of 19 December: "make
 // Stand the authoritative read model and AimContinuity a much smaller projection policy"): its lead, and what stands

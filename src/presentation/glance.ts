@@ -50,7 +50,7 @@ export class Glance {
       ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...reading.legs ? { legs: reading.legs } : {},
       ...Spent.said(cands), ...page.sensed.length ? { sensed: page.sensed } : {},
       why: Promotion.why(leadable, s, offer.primary), ...this.said(page), rail: Surfaces.rail(screen, lenses, offer) }),
-      () => { LedAgain.led(campaign, acts, cands, WaysOfAim.met(campaign, screen.place.id, leads.stop));
+      () => { LedAgain.led(page, acts, cands, WaysOfAim.met(campaign, page.here, leads.stop));
         LedUnchosen.led(campaign, page.here, offer.primary, cands); });
   }
   // What the page says beside its rows: the aim, what is wanting, and what came of the act just done.

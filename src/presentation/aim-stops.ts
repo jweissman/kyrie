@@ -29,7 +29,8 @@ export class AimStops {
       // "To the shaft head: your aim's way, at a risk" (OR-11778).
       if (stop?.held && stop.risks !== this.screen.place.id) { return stop; }
       if (stop && !stop.held && this.ways.ends(place)) {
-        return { said: stop.bar ? this.still(stop.bar) : this.ways.waits()
+        const bar = stop.bar ?? this.ways.wanted;
+        return { said: bar ? this.still(bar) : this.ways.waits()
           ?? `Nothing at ${this.ways.name(place)} bears on your aim now: what it waits on is still to be found.` };
       }
     }

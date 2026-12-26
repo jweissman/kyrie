@@ -4,6 +4,7 @@ import type { ItemCatalog } from '../item-catalog';
 import type { Change } from 'kyr-lang';
 import { SkillReading } from './skill-reading';
 import { CompanyRecall } from './company-recall';
+import { CompanySenses } from './company-senses';
 
 // What a barred way on needs (a skill, or a kind of thing), and where the world says it is to be had: someone who sells
 // the thing, or a thing that gives the skill (a coil of rope for a climb). Read from what the world holds, the needs a
@@ -34,7 +35,7 @@ export class Means {
       .map(r => [r.args[0]!, r.args[1]!] as const) : []];
     // Where the company knows the seller to be (seen, or the shop it knows they keep), never where they stand unseen
     // (OR-881).
-    return [...new Map(sold.map(([seller, kind]) => {
+    return [...new Map(sold.filter(([seller]) => !CompanySenses.refused(campaign, seller)).map(([seller, kind]) => {
       const at = CompanyRecall.shop(campaign, seller);
       return [seller, { seller, kind, ...at ? { at } : {} }];
     })).values()];

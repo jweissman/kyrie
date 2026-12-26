@@ -14,7 +14,7 @@ import { PlayerRevision } from './player-revision';
 import { AimPlaced } from './aim-placed'; import { AimSought } from './aim-sought';
 import { AimWaits } from './aim-waits'; import { Guarded } from './guarded';
 import { SiteOutsides } from './site-outsides'; import { Shut } from './shut'; import { Stranded } from './stranded';
-import { SiteRest } from './site-rest';
+import { SiteRest } from './site-rest'; import { LeadBears, type Toward } from './lead-bears';
 import { Processes, type ProcessTarget } from '../process';
 
 // Where the next step of the aim followed was learned (US-07, PD-08): the way its author says it is gone to by, not
@@ -26,8 +26,10 @@ import { Processes, type ProcessTarget } from '../process';
 export type LeadSource = 'route' | 'toward' | 'hidden' | 'taught' | 'beyond' | 'barred' | 'deeper' | 'means' | 'here'
   | 'placed';
 // The aim followed, and its next step: one record for every reader, heard (the aim), where the step comes from
-// (source) and the step itself (next: the places, people or things it is taken to or done with).
-export interface AimLead { aim: string; source: LeadSource; next: string[] }
+// (source) and the step itself (next: the places, people or things it is taken to or done with; kinds: what is bought
+// there for it, of whoever sells what a bar wants, and bar: that bar, and where it is).
+export interface AimLead { aim: string; source: LeadSource; next: string[]; kinds?: string[];
+  bar?: { thing: string; at: string } }
 
 export class AimLeading {
   // At a1's Mistlake, following the brothers' errand to the old writing, the aim had named only the place the company
@@ -47,6 +49,24 @@ export class AimLeading {
   static at(campaign: CampaignView, screen: { place: { id: string } }): AimLead | undefined {
     return this.of(campaign, this.stand(campaign, screen));
   }
+  // What the aim followed was led toward from a place, for what is led again to be told by (LedAgain, LeadBears).
+  static heading(campaign: CampaignView, here: string): Toward {
+    const def = Undertakings.followed(campaign);
+    if (!def) { return LeadBears.none; }
+    const p = Processes.of(campaign, def), w = p.waitsOn, lead = this.at(campaign, { place: { id: here } });
+    const all = [...p.about, ...w.calls.flatMap(c => c.args), ...w.facts, ...w.searched, ...w.learned, ...w.reached,
+      ...w.barred.flatMap(b => [b.at, b.thing, ...b.needs]), ...w.teachers, ...w.fetched, ...w.supply.kinds,
+      ...w.supply.sold.flatMap(s => [s.thing, ...s.by ? [s.by] : []]), ...w.coin ? ['gold'] : [], ...lead?.next ?? []];
+    const { partyIds } = campaign.readout, own = new Set([campaign.playerActor ?? 'party', ...partyIds, 'clock']);
+    // One of nobody and nothing but the company (that it has been hired) is known by its name.
+    const alone = w.calls.filter(c => c.args.length < 2).map(c => `${c.name}()`);
+    return { aim: def.id, to: this.to(campaign, here), terms: new Set([...alone, ...all.filter(id => !own.has(id))]) };
+  }
+  // The aim's step as it is from here, for one led to it before to be known by.
+  static to(campaign: CampaignView, here: string): string {
+    const lead = this.at(campaign, { place: { id: here } });
+    return lead ? `${lead.source}|${lead.next.join()}` : '';
+  }
   // Where the page's screen stands: as the world has it (KnownWays.stand, OR-8712), never read from its rows.
   static stand(campaign: CampaignView, screen: { place: { id: string } }): Stand {
     return KnownWays.stand(campaign, screen.place.id);
@@ -61,8 +81,15 @@ export class AimLeading {
     return t?.routeTo && t.routeTo !== t.actionAt && !this.there(campaign, stand, t)
       ? { aim: def!.id, source: 'route', next: [t.routeTo] } : undefined;
   }
-  // Unkept: the aim's lead from a Stand given (the oracle's, scripts/aim-stand-oracle.ts).
+  // Unkept: the aim's lead from a Stand given (the oracle's, scripts/aim-stand-oracle.ts); where a bar is all that is
+  // left of it, to what would open that (AimMeans.opener); never where what it waits on past there is itself beyond the
+  // company (the road-grant in Porthalen's press, that wants lore: Unread), as a crowbar bought would show it.
   static lead(campaign: CampaignView, stand: Stand, def: Objective): AimLead {
+    const step = this.step(campaign, stand, def);
+    return Processes.of(campaign, def).waitsOn.barred.length ? step
+      : AimMeans.opener(campaign, stand, step, at => this.step(campaign, at, def));
+  }
+  private static step(campaign: CampaignView, stand: Stand, def: Objective): AimLead {
     const route = this.route(campaign, stand), aim = def.id, { about: named, target } = Processes.of(campaign, def);
     if (route) { return route; }
     const placed = AimPlaced.of(campaign, def);

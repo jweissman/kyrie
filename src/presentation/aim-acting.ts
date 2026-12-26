@@ -66,6 +66,10 @@ export class AimActing {
       // the place's own is done with still is (she who has come for the measure, to be paid off or talked round).
       if (c.kind === 'talk' && !c.unmet && !c.whys.length
         && !cands.some(o => o.own && o.kind !== 'talk' && o.subject === c.subject)) { return false; }
+      // The talk with whoever sells what opens the way, led for that: whatever its first question is, which may be of
+      // something else (a pedlar with news to be asked for had been led to once, and never again for her shovel).
+      if (c.kind === 'talk' && c.whys.includes('means') && !c.whys.includes('answer')
+        && lead.next.includes(c.subject ?? '')) { return true; }
       // A way by where it goes; an act at a way (a look at the door on it) by what it is done to.
       const id = c.command ?? c.choice, way = c.exit && c.kind === 'way' ? ways.get(c.exit) : undefined;
       const far = c.choice.startsWith('travel:') ? c.choice.slice('travel:'.length) : undefined;
