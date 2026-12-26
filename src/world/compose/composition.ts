@@ -2,7 +2,7 @@ import type { BundleSource } from '../../campaign/bundle-source';
 import { ModuleBundle, type BundleManifest, type BundleRequest } from '../../campaign/module-bundle';
 import { type Module, ModuleParser, ModuleSource, SceneModules, type VocabularyContext } from 'kyr-lang';
 import { Composer, type Placement } from './composer';
-import { Geography } from './geography';
+import { Geography, type RegionSource } from './geography';
 import { Kits } from './kit';
 import { Ledger } from './ledger';
 import { Trace } from './trace';
@@ -17,12 +17,16 @@ export interface Composed extends Realised {
   // Optional kits that could not be placed, and why.
   refused: { id: string; reason: string }[];
 }
+// A drawn country as its writers declare it (CountryWritten.places), given as values: its places, ways, exports and
+// what is fixed of it, those of its company's part among them; and, by name, what that part exports (comes).
+export interface DrawnCountry extends RegionSource { comes: string[] }
 // A module manifest may describe its module for assembly: the facts its author fixes about the places it exports.
 export interface AssemblyNote { commitments?: string[][] }
 
 // Turns a campaign's kit entries into ordinary module requests. Modules listed before a kit that describe
 // themselves for assembly (regions) are read into the ledger; each kit is then placed against what is committed by
 // then, in the order listed, with the campaign's seed. An authored campaign that cannot be composed does not load.
+// A country still being written is given as values (country), and nothing of it is read.
 export class Composition {
   static readonly vocabularyPath = 'data/assembly/vocabulary.kyr';
   private static vocabularies = new WeakMap<BundleSource, Promise<Module>>();
@@ -34,10 +38,10 @@ export class Composition {
   static of(manifest: { composition?: Realised }): Composed | undefined {
     return manifest.composition as Composed | undefined;
   }
-  // A composition made already for a campaign's manifest, as a world's assembler makes it to write the inn's count
-  // after the kits are placed (WorldAssembler.held), kept for the campaign that loads it from the same source, path
-  // and seed: the same entries against the same country as written, but for the count, which the ledger does not read.
-  // Taken once: a second campaign from the same world composes its own (campaign isolation).
+  // A composition made already for a campaign's manifest, as a world's assembler makes it before its country is filed,
+  // so that the inn's count can say what the kits made their own (RegionHeld), kept for the campaign that loads it from
+  // the same source, path and seed: the same entries against the same country. Taken once: a second campaign from the
+  // same world composes its own, reading the country's files (campaign isolation).
   private static readonly made = new WeakMap<BundleSource, Map<string, Composed>>();
   static keep(source: BundleSource, path: string, seed: string, composed: Composed): void {
     const kept = this.made.get(source) ?? new Map<string, Composed>();
@@ -57,9 +61,9 @@ export class Composition {
     }
     return cached;
   }
-  static async expand(entries: ManifestEntry[],
-    at: { seed: string; source: BundleSource; vocabulary: VocabularyContext }): Promise<Composed> {
-    const { seed, source, vocabulary } = at, ledger = new Ledger(await this.vocabulary(vocabulary, source));
+  static async expand(entries: ManifestEntry[], at: { seed: string; source: BundleSource;
+    vocabulary: VocabularyContext; country?: DrawnCountry }): Promise<Composed> {
+    const { seed, source, vocabulary, country } = at, ledger = new Ledger(await this.vocabulary(vocabulary, source));
     const modules: BundleRequest[] = [], placements: Placement[] = [], refused: Composed['refused'] = [];
     let composer: Composer | undefined;
     for (const entry of entries) {
@@ -67,7 +71,8 @@ export class Composition {
         modules.push(entry);
         // A part of a module (ModuleExtension) is read with it, as one: the company's places among the country's.
         const parts = this.parts(entries, entry.id);
-        if (!entry.under) { await this.region(vocabulary, ledger, entry, { source, parts }); }
+        if (country?.install === entry.id) { Geography.read(ledger, country); }
+        else if (!entry.under) { await this.region(vocabulary, ledger, entry, { source, parts }); }
         continue;
       }
       composer ??= new Composer(ledger, { seed, source, context: this.context(ledger) });
@@ -82,7 +87,7 @@ export class Composition {
       placements.push(placement);
       modules.push(...placement.modules);
     }
-    return { modules: await this.country(modules, placements, source), ledger, trace: composer?.trace ?? new Trace(),
+    return { modules: await this.country(modules, placements, at), ledger, trace: composer?.trace ?? new Trace(),
       placements, refused, ...this.waiting(placements) };
   }
   // The placements whose kits let them wait, as the runtime holds them back (Realised.lazy; PendingPlacements); and of
@@ -103,13 +108,14 @@ export class Composition {
   // The kits that name nothing of a part (the company's, installed into its country at Play: ModuleExtension), nor of
   // a kit that does, installed with the country, before its first part: a country made ahead holds them, and who comes
   // is installed after (OR-4544). Placed as before; only where they are installed moves.
-  private static async country(modules: BundleRequest[], placements: Placement[], source: BundleSource):
-    Promise<BundleRequest[]> {
+  private static async country(modules: BundleRequest[], placements: Placement[], { source, country }:
+    { source: BundleSource; country?: DrawnCountry }): Promise<BundleRequest[]> {
     if (!placements.length || !modules.some(m => m.under)) { return modules; }
     const named = new Set<string>();
     for (const part of modules.filter(m => m.under)) {
-      const { manifest } = await this.manifest(source, part.bundle);
-      for (const name of Object.keys(manifest.exports ?? {})) { named.add(`${part.under}.${name}`); }
+      const names = part.under === country?.install ? country!.comes
+        : Object.keys((await this.manifest(source, part.bundle)).manifest.exports ?? {});
+      for (const name of names) { named.add(`${part.under}.${name}`); }
     }
     const after = new Set<string>(), ahead = new Set<BundleRequest>();
     for (const p of placements) {
@@ -151,7 +157,7 @@ export class Composition {
     const module = { ...parsed[0]!, ...company ? { company } : {}, entities: parsed.flatMap(m => m.entities),
       initial: parsed.flatMap(m => m.initial) };
     const commitments = all.flatMap(m => m.manifest.assembly?.commitments ?? []);
-    Geography.read(ledger, { install: entry.id, module,
+    Geography.read(ledger, { install: entry.id, ...Geography.of(module),
       exports: Object.assign({}, ...all.map(m => ModuleExports.locals(m.manifest.exports))) as Record<string, string>,
       ...commitments.length ? { commitments } : {} });
   }
