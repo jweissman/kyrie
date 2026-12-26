@@ -260,3 +260,8 @@ Feature: Jobs, debts and payoffs
     Spec: test/small/tally-board.test.ts
     In: the tally-board
     Test: sends nobody after a band whose way in is found only by searching
+
+  Scenario: hears from him in the town, and sees him turn home where it goes down again; the Company pays after
+    Spec: test/small/second-expedition.test.ts
+    In: the second expedition
+    Test: hears from him in the town, and sees him turn home where it goes down again; the Company pays after

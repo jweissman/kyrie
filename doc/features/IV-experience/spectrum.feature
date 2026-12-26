@@ -811,3 +811,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
     Test: says what stands before anyone's hit points, a foe's guard by name too
+
+  Scenario: asks a fight as every dress does: Engage or Flee first, then the blow and what would do most, by name
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: asks a fight as every dress does: Engage or Flee first, then the blow and what would do most, by name
