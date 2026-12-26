@@ -197,6 +197,26 @@ describe('a cover the result does not hold', () => {
 
 // A journey is told by its last leg (the terminal's, the runner's), with what its legs before brought: a ration eaten
 // on the first of two had been nowhere in it.
+describe('a good given up', () => {
+  // The row says what an act costs in coin and nothing of the rest: a pot of honey held out to a bear was gone with no
+  // word of it but the log's (the watched reading of 25 December; OR-11661).
+  it('is told in the flow, by its name and what is left', async () => {
+    const t = await Tiny.start(`
+      Place yard "the yard" is room outdoors.
+      Entity barley: good "sack of barley".
+      Company party "You" of 1 at yard.
+      Initially Set quantity(party, barley) to 1.
+      Action feed(actor: group) "Fill the horses' manger" {
+        Requires company(actor) and quantity(actor, barley) >= 1.
+        On success { Decrease quantity(actor, barley) by 1. }
+        Result "Their heads go down to it.".
+      }
+      Goal false.`, { horizon: ['needs'], party });
+    const fed = await played(t, 't__feed(party)');
+    expect(fed.flow).toEqual(['Their heads go down to it.', 'You give up a sack of barley (none left).']);
+  }, 20000);
+});
+
 describe('food given away', () => {
   it('is given up and never said to be eaten, but when the company has eaten', async () => {
     const t = await Tiny.start(`
