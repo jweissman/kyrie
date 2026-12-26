@@ -438,6 +438,14 @@ Feature: Incremental computation
       still turn grounds the legal actions once (the revision's, 40 of 53 turns one miss of CampaignGrounding's memo,
       the rest a greeting's Owed in the telling), and perception once (observe, kept by the revision), which the screen
       and the leaf read; the feedback's 22 ms is that one computation, made first there
+    Note: 25 Dec, trials-1225: a trial fight at half its time. Over the reference walk's 1,704, the least of nine
+      alternated runs of each tree on a loaded machine: 1.40 ms a trial before, 0.69 after (two of the bailiff's men
+      2.15 to 1.12, the conger 1.32 to 0.68, the man with the adze 1.83 to 0.88, two Cellar-men 0.98 to 0.42, a lark
+      0.38 to 0.15). The fighters are made ready once for a reckoning's fights (Muster) and the first round's intents
+      with them; dice alone are thrown without Deem, from the same stream; whom each kind of target comes to is worked
+      out once a choice (Reach); what a creature knows is listed once a fight. As many fights are played as before, and
+      each is the same: 3,948 trials compared whole and 1,422 fights in earnest step by step. Large parties gain less
+      (every kind of foe and calling together, 4.05 to 2.49). Left: each act's own rules, no function above 3.4%
     When: M22-beta, Instruments
 
   @OR-4542 @P2 @requirement
@@ -470,6 +478,12 @@ Feature: Incremental computation
     In: a fight reckoned before it is joined
     Test: is made afresh in as few fights as settle what it says
     Sources: OR-7320; forecast-1203, 3 Dec
+
+  Scenario: A reckoning's fights, made ready once for all of them, come out as each made for itself
+    Spec: test/small/mustered-fights.test.ts
+    In: a reckoning's fights
+    Test: come out, made ready once for all of them, as each does made ready and checked act by act
+    Sources: OR-4540; OR-8587; trials-1225, 25 Dec
 
   Scenario: A fight's forecast kept reads as it reads made afresh
     Spec: test/small/forecast-keyed.test.ts
