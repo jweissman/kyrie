@@ -119,7 +119,7 @@ Perk born_performer "Performer" minor rule
 Perk born_crafter "Crafter" minor rule
   says "You can do a day's work for a shop and be paid eight coin for it." { }
 Perk born_fieldmarshal "Field Marshal" minor rule
-  says "You can rouse the band next door, and wait for it where you stand." { }
+  says "You can rouse a band in the next room, and wait for it where you stand." { }
 Perk born_champion "Champion" minor rule
   says "You can offer a town's keepers your help, hear what the trouble is, and be thought well of for it." { }
 Perk born_healer "Healer" minor rule
