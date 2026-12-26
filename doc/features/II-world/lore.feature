@@ -548,7 +548,10 @@ Feature: Lore, history and the codex
     Wanted: The calling icons on one card of the encyclopedia's front page make the others look empty (the owner, 5
       December, inside OR-7720): each card drawn with its own emblem, or none with any, so that no card reads as
       unfinished | the owner, 5 December (asks/2026-12-05-encyclopedia.md (archived: docs-decisions-2026-12-28)); found unticketed by the lead's sweep
-    Status: open (15 Dec)
+    Status: closed (25 Dec): each volume on the Imbarion shelf has its own emblem, name and scope.
+    Spec: test/small/encyclopedia-emblems.test.ts
+    In: the encyclopedia organised by them (OR-7171)
+    Test: gives each book and each subject its part's emblem, and a chapter's contents every group, none dropped
     When: M22-beta, World
 
   @OR-9620 @P2 @requirement

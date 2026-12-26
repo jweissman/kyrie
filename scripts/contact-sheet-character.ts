@@ -50,6 +50,10 @@ export class SheetCharacter {
     const list = (await d.inspect()).choices.some(c => c.id === 'carries') ? 'carries' : 'read';
     await cam.step(`menu-${list}`, `The character, ${caption}: the list of what they ${list === 'read' ? 'can do'
       : 'carry'}`, () => d.pick(c => c.id === list, list));
+    if (list === 'carries') {
+      await cam.step('carries', `The inventory, ${caption}: worn and carried`, () =>
+        d.page.locator('.inventory .body-plan').scrollIntoViewIfNeeded());
+    }
     await cam.step('menu-thing', `The character, ${caption}: one of it`,
       () => d.click('.sheet-menu .choice-row >> nth=1'));
     await cam.step('menu-back', `The character, ${caption}: back at the first page`, async () => {
@@ -103,11 +107,6 @@ export class SheetCharacter {
       // Who they are, under their saves: what is told of them, and every graded word they have (DR-415).
       await cam.step('who', `The character, ${company.caption}: who they are`, async () => {
         await page.evaluate(() => document.querySelector('.character .persona')?.scrollIntoView({ block: 'center' }));
-        await d.settle();
-      });
-      // What they carry (section C, slice 4), its foot in view: the body plan's lower slots, the pack and the load.
-      await cam.step('carries', `The character, ${company.caption}: what they carry`, async () => {
-        await page.evaluate(() => document.querySelector('.character .kit .burden')?.scrollIntoView({ block: 'end' }));
         await d.settle();
       });
       // The rest of the first one's page, scrolled to its foot (the figures, at act II, are there).

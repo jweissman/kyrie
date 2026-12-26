@@ -105,7 +105,7 @@ export class ZxSides {
     const rail = (page?.rail ?? []).filter(c => c.id !== m?.id).map(c => ({ id: `member:${c.id}`, label: ZxPages.plain(Words.short(c.label)),
       said: `${c.label}, ${c.note ?? ''}`, go: () => app.choose(c) }));
     return <ZxScreen.View parts={{ kind: 'book', id: `book:${s.view}:${s.member}:${page?.id ?? ''}:${frame.screen.elapsed}`,
-      head: [ZxSides.named[s.view] ?? 'YOUR CHARACTER'], status: `${p.coin} ${(p.currency ?? 'coin').toUpperCase()}  ${p.rations} ${p.rations === 1 ? 'RATION' : 'RATIONS'}`,
+      head: [page?.inventory ? 'INVENTORY' : ZxSides.named[s.view] ?? 'YOUR CHARACTER'], status: `${p.coin} ${(p.currency ?? 'coin').toUpperCase()}  ${p.rations} ${p.rations === 1 ? 'RATION' : 'RATIONS'}`,
       ...m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) }
         : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
       diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
@@ -120,7 +120,7 @@ export class ZxSides {
     const says = app.state.view === 'story' ? app.state.frame!.entries.flatMap(e => e.lines).slice(-ZxSides.last)
       : app.menu.page?.says ?? [];
     return [...says.map(text => ({ text: ZxPages.plain(text), kind: 'line' as const })),
-      ...m && page === 'carries' ? ZxSides.load(m) : [], ...m && page === 'read' ? ZxSides.known(m) : []];
+      ...m && app.menu.page?.inventory && !app.menu.page.inventory.item ? ZxSides.load(m) : [], ...m && page === 'read' ? ZxSides.known(m) : []];
   }
   static readonly last = 6;
   // A row of a sheet's menu as the machine draws it: its words, what is said of it in the line under the rows.

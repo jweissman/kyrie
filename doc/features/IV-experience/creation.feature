@@ -850,7 +850,8 @@ Feature: Character creation
       "Your character" and "Yourself" never side by side | the owner, 28 December
       (asks/2026-12-24-playtest-fights-pages.md; DR-389)
     Status: open (28 Dec)
-    How: gear apart from the character first; growth and cards after the fights' branch, which draws the same cards
+    How: the gear page is proved in test/small/sheet-menu.test.ts. It opens the pack, reads a thing, turns to
+      another member's pack and recovers after a thing goes. Growth and cards remain open under this row.
     When: M22-beta, Game
 
   @OR-10937 @P1 @requirement

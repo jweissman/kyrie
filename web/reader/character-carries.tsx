@@ -23,6 +23,8 @@ export class CharacterCarries {
     const sheet = m.sheet, alight = new Set(PackAlight.rows(screen, m.id).map(c => c.id));
     const section = carried && (sheet ? { ...carried, choices: carried.choices.filter(c => !alight.has(c.id)) } : carried);
     return <section className="carries">
+      <div className="pack-account">{sheet && <p className="burden">{Typography.curl(sheet.burden.said)}</p>}
+        <p className="how">{CharacterCarries.purse(screen)}</p></div>
       {sheet && <section className="body-plan-of" aria-label="Worn and in hand"><h3>Worn and in hand</h3>
         <ul className="body-plan">{sheet.worn.map(w => <li key={w.cell} data-cell={w.cell} style={{ gridArea: w.cell }}
           className={`cell${w.item || w.flame ? '' : ' empty'}`}>
@@ -31,8 +33,6 @@ export class CharacterCarries {
         </li>)}</ul></section>}
       {section ? <PackGrid.Owner section={section} items={screen.items} stows={CharacterCarries.stows} of={of} />
         : <CharacterCarries.Named member={m} screen={screen} />}
-      {sheet && <p className="burden">{Typography.curl(sheet.burden.said)}</p>}
-      <p className="how">{CharacterCarries.purse(screen)}</p>
     </section>;
   }
   // A cell of the body plan: the slot's name, and the thing worn in it, or the flame borne (lit, or put out and

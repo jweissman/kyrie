@@ -39,7 +39,7 @@ describe('Interface › The backstage owns the page', () => {
   // Recomposed 11 December (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 1): the
   // frame of three columns, the first
   // its own width (the character and the body), the likeness 96 px, the qualities three by two.
-  it('sets the character in a frame of three columns: the body, what they do, what they carry', () => {
+  it('sets the character in a frame of three columns: the body, their abilities and their progress', () => {
     const body = (s: string) => rules.filter(r => r.selector.includes(s)).map(r => r.body).join(' ');
     expect(body('.character .head-of .likeness')).toMatch(/width: 96px/);
     expect(body('.character .head-of .who')).toMatch(/var\(--fs-title\)/);

@@ -145,10 +145,9 @@
    frame and the body; the owner, 10
    December: "stats are completely hidden or abstracted"), on the folio's dark table: one fixed frame, no boxes, the
    sections parted by space and a rule. The company's faces across the top, the page's rail (they choose whose page it
-   is, and do not scroll away with it); then three columns at a desk: A, the character and the body (about 300 px, its own width); B, what they do,
-   with E, the build, under it (the widest); C, what they carry, with D, where they stand, under it (about 340 px).
-   Below that, where the frame's menu (sheet-menu.css) or the party's aside has a column of its own beside it, A and B side by
-   side, C and D under them, E across; on a phone one column: A, a development to spend, B, C, E, D. Before (OR-5143, 4 December) the qualities had stood in one ruled line of words. ---- */
+   is, and do not scroll away with it); the body, abilities and progress each have a column at a desk.
+   The inventory opens in the same frame, with its own reading space and menu. How the character fits the world
+   follows their progress. On a phone the sheet reads down one column. ---- */
 :root [data-theme="folio"] .book-page:has(.character) { max-width: 78rem; padding-top: clamp(10px, 2vh, 18px); }
 :root [data-theme="folio"] .character { display: block; padding-bottom: 0; }
 /* The company by their faces, across the top: a likeness each, the one shown ringed in ink. */
@@ -246,6 +245,8 @@
 :root [data-theme="folio"] .character .acts-done .act-line { margin: 0; max-width: none; display: flex; flex-wrap: wrap;
   align-items: baseline; gap: 0 10px; padding: 5px 0; font: 400 var(--fs-body)/1.4 var(--do); color: var(--ink); }
 :root [data-theme="folio"] .character .acts-done .act-head { display: inline-flex; align-items: baseline; gap: 6px; }
+:root [data-theme="folio"] .character .acts-group.ability .act-head { flex-basis: 100%; }
+:root [data-theme="folio"] .character .acts-group.ability .act-line { padding-block: 8px; }
 :root [data-theme="folio"] .character .acts-done .name { font-weight: 500; }
 :root [data-theme="folio"] .character .acts-done .kind { font: 500 var(--fs-caption)/1 var(--do); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 :root [data-theme="folio"] .character .acts-done .school { width: 16px; height: 16px; align-self: center; fill: none; stroke: currentColor; stroke-width: 1.4; color: var(--ink); }
@@ -296,7 +297,7 @@
   overflow-wrap: anywhere; }
 :root [data-theme="folio"] .character .body-plan .flame small { display: block; font: 400 var(--fs-caption)/1.3 var(--do); color: var(--dim); }
 /* The one act, quality or thing worn that the frame's menu stands on (SheetPage.of), underlined where it is read. */
-:root [data-theme="folio"] .character :is(.act-line.read-of .name, .values .read-of .word, .worn-thing.chosen .worn-name) { text-decoration: underline;
+:root [data-theme="folio"] .character :is(.read-of .act-line .name, .values .read-of .word, .worn-thing.chosen .worn-name) { text-decoration: underline;
   text-underline-offset: 3px; }
 :root [data-theme="folio"] .character .values .read-of .word { color: var(--ink); }
 :root [data-theme="folio"] .character .kit .pack-plate,
@@ -307,29 +308,27 @@
 :root [data-theme="folio"] .character .kit .burden { margin: 10px 0 0; font: 400 var(--fs-body)/1.4 var(--do); color: var(--ink);
   font-variant-numeric: tabular-nums; }
 :root [data-theme="folio"] .character :is(.bonds, .company-goals) h3 { margin-top: 16px; }
-/* Between 641 px and a desk's three columns: A and B side by side, C and D under them, E across beneath. It is asked of
+/* Below a wide desk the body and abilities stand side by side, with progress and ties below. It is asked of
    the room the sheet itself is read in, narrower than the window by the frame's menu and by the party's aside where
    they stand beside it. What is read is the container and never the shell: a size container there leaves the whole
    window unpainted as the phase changes (Chromium). */
 .book-frame[data-theme="folio"] > .book { container: folio / inline-size; }
 @container folio (max-width: 1190px) {
   :root [data-theme="folio"] .character .sheet-frame { grid-template-columns: minmax(260px, 288px) minmax(0, 1fr);
-    grid-template-areas: "one acts-of" "kit stands" "build build"; }
+    grid-template-areas: "one acts-of" "build stands"; }
   :root [data-theme="folio"] .character :is(.col.two, .col.three) { display: contents; }
   :root [data-theme="folio"] .character .col.one { grid-area: one; }
   :root [data-theme="folio"] .character .acts-of { grid-area: acts-of; }
-  :root [data-theme="folio"] .character .kit { grid-area: kit; }
   :root [data-theme="folio"] .character .stands { grid-area: stands; }
   :root [data-theme="folio"] .character .build { grid-area: build; }
 }
-/* On a phone, one column in the four questions' order: A, a development to spend, B, C, E, D. */
+/* On a phone, read down the body, development, abilities, progress and ties. */
 @media (max-width: 640px) {
   :root [data-theme="folio"] .character .sheet-frame { display: flex; flex-direction: column; align-items: stretch; }
   :root [data-theme="folio"] .character :is(.col, .acts-of) { display: contents; }
   :root [data-theme="folio"] .character .body { order: 1; }
   :root [data-theme="folio"] .character .development { order: 2; }
   :root [data-theme="folio"] .character .does { order: 3; }
-  :root [data-theme="folio"] .character .kit { order: 4; }
   :root [data-theme="folio"] .character .build { order: 5; }
   :root [data-theme="folio"] .character .stands { order: 6; }
   :root [data-theme="folio"] .character .head-of .likeness { width: 72px; }

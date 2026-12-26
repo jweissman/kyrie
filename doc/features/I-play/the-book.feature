@@ -14,10 +14,10 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     In: the natures of the first town's people
     Test: say a person by one word, their wealth read from their purse, which changes when the coin does
 
-  Scenario: sets the character in a frame of three columns: the body, what they do, what they carry
+  Scenario: sets the character in a frame of three columns: the body, their abilities and their progress
     Spec: test/features/interface/backstage-owns-the-page.pin.test.ts
     In: Interface › The backstage owns the page
-    Test: sets the character in a frame of three columns: the body, what they do, what they carry
+    Test: sets the character in a frame of three columns: the body, their abilities and their progress
 
   Scenario: says each quality by its signed modifier and its graded word, both from one score
     Spec: test/features/interface/character-body.pin.test.ts

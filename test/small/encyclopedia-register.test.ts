@@ -75,7 +75,8 @@ describe('the encyclopedia in the one register', () => {
     const book = { chapters: [{ id: 'peoples', title: 'Peoples', lede: [], sections: [] }], where: () => new Map() };
     const page = new EncyclopediaHtml(book as unknown as Encyclopedia).page('A page', '<main></main>', 'peoples');
     expect(page).toMatch(/<body><svg class="keys"[^>]*>.*?<\/svg><header class="head">/s);
-    expect(page).toMatch(/<header class="head">.*<nav class="sheets"[^>]*>.*<\/header>/s);
+    const rail = page.match(/<nav class="book-rail"[^>]*>(.*?)<\/nav>/s)?.[1];
+    expect(rail).toMatch(/^<a class="sheet-key book-home".*?<\/a><div class="sheets">/s);
     expect(page).toContain('</header><div class="leaf"><div class="folio">');
     expect(page).toContain('<a class="sheet-key" href="peoples.html" aria-current="page">Peoples</a>');
   });

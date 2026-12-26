@@ -699,10 +699,10 @@ Feature: Rows, lenses and the frame
     In: Interface › The backstage owns the page
     Test: is hinted by the engine, every page of the Book alike
 
-  Scenario: sets the character in a frame of three columns: the body, what they do, what they carry
+  Scenario: sets the character in a frame of three columns: the body, their abilities and their progress
     Spec: test/features/interface/backstage-owns-the-page.pin.test.ts
     In: Interface › The backstage owns the page
-    Test: sets the character in a frame of three columns: the body, what they do, what they carry
+    Test: sets the character in a frame of three columns: the body, their abilities and their progress
 
   @OR-1121 @P3 @requirement
   Scenario: The Book's character sheet looks like a modern RPG layout where the handbook's leaves are its best…

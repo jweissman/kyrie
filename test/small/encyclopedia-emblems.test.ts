@@ -114,7 +114,8 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
   it('gives each book and each subject its part\'s emblem, and a chapter\'s contents every group, none dropped', () => {
     const emblem = /<img class="card-emblem" src="\.\.\/paintings\/emblems\/ontology\/(\w+)\.webp"/g;
     const books = /<nav class="four books-three"[^]*?<\/nav>/.exec(html.landing())![0];
-    expect([...books.matchAll(emblem)].map(m => m[1])).toEqual(['calling', 'animal', 'plane']);
+    expect([...books.matchAll(/<a\b[^>]*data-book=[^]*?<\/a>/g)].map(([card]) =>
+      [...card.matchAll(emblem)].map(m => m[1]))).toEqual([['calling'], ['animal'], ['plane']]);
     const players = /<nav class="four subjects"[^]*?<\/nav>/.exec(html.bookPage(EncyclopediaBooks.books[0]!))![0];
     expect([...players.matchAll(emblem)].map(m => m[1])).toEqual(['calling', 'magic', 'wonder', 'magic', 'perk',
       'life', 'life']);
