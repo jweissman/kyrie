@@ -127,9 +127,9 @@ export class GoldRounds {
   }
   // One life followed until it stands somewhere the walk is for (in an adventure: OR-8125), or its moves are done, or
   // the page leads with nothing: where it came, after how many moves; and how far toward an adventure it had come at
-  // most (AdventureCensus.step, DR-385), with the move it first came so far at.
+  // most (AdventureCensus.step, DR-385), with the move it first came so far at; fell: whether the company did.
   static async until(life: Life, moves: number, there: (place: string) => boolean):
-    Promise<{ life: string; at: string; moves: number; step: Step; since: number }> {
+    Promise<{ life: string; at: string; moves: number; step: Step; since: number; fell: boolean }> {
     const { host, life: name } = await this.begun(life), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
     const at = () => c.world.one('at', 'party') ?? '';
     let n = 0, step: Step = 'none', since = 0;
@@ -138,7 +138,7 @@ export class GoldRounds {
       if (AdventureCensus.further(now, step)) { step = now; since = n; }
       if (n >= moves || !c.running || there(at()) || !(await h.step())) { break; }
     }
-    return { life: name, at: at(), moves: n, step, since };
+    return { life: name, at: at(), moves: n, step, since, fell: !c.running };
   }
   // An aim across the hex, in a life that has the map of the land (one of the fourth level: OR-8852, OR-11254): the
   // opening walked by the page's leads, then told of the first work whose site lies across the hex from there (a
