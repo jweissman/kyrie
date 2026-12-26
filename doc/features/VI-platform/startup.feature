@@ -1031,8 +1031,12 @@ Feature: Start-up and loading
     Note: measured again on main at 82a066ae, 25 December (nightly 51876650896), against 51752214824, two machines of one
       speed (the fixed reckoning 24.95 and 24.67 ms): the median turn 106 ms, where it was 102; of a turn's mean the
       projection 61.2 ms, where it was 45.7, and the background 48.1, where it was 26.7; the slowest still turn 1070,
-      where it was 426. The start fell from 4728 to 4579, and a press at once from 6077 to 6014. So the views come first
-      (DR-433), and before them what the projection and the background took on since
+      where it was 426. The start fell from 4728 to 4579, and a press at once from 6077 to 6014
+    Note: what grew, found the same day by timing both trees on one machine: most of it is the road, not the drawing.
+      The walk goes another way from its 36th move on and meets more bands there, so the fights tried out ahead went
+      from 834 to 1704 (3.8 to 8.2 s over the walk). Over the 34 moves both walks share, the projection reads 39.7 ms,
+      where it was 35.9, the background 59.7, where it was 44.9, and a turn 124, where it was 106. So a trial fight is
+      made cheaper first, and then the views are worked out when drawn (DR-433)
     When: M22-beta, Instruments
 
   @OR-8705 @P2 @direction

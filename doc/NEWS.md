@@ -117,15 +117,25 @@ unchanged: would a player willingly make a fifth expedition?
 - **The specs watch the world:** a run may be watched for what no act should ever do (a thing gone and nobody told, a
   word for one unmet), its breaches summed and never halting it (DR-428).
 
+- **An undertaking is kept to:** the page's leading holds the one thing chosen and comes back to it. Of twenty lives led
+  a hundred moves, the middle one follows its undertaking for 37 moves where it had for 8, 93 foes are met where 51
+  were, and the way past a band the company should beat is led to, not round (OR-11106, OR-11621, OR-11622). Four of the
+  twenty come home with it done, and that is still the number to raise.
+- **A condition given a name** is read through its name by whatever an aim waits on, and an aim anyone may answer leads
+  only to whoever answers all of it (OR-11559, OR-11550).
+- **The careful reader's worst faults** of its eleventh blind run are mended, twelve lesser ones with them, and ten that
+  a first hour could meet; in the dark beside a danger the other ways on are found again (OR-11679).
+- **In the making of a life** no world is built for the next choice to throw away: a press that could wait seconds is
+  answered in a tenth of one (OR-11677).
+
 ## Next to land
 
-- **An undertaking kept to:** the page's leading holds one chosen thing for longer, and comes back to it (OR-11106).
-- **What the conversation page and the fight still cut short** on a phone, from the page's own reviews.
+- **A fight tried out ahead for less:** these trials are most of what a longer road now costs (OR-8587).
 
 ## After that
 
-1. An aim read through a condition its story names, not only one written out (OR-11288), then a walk that takes an
-   intention and keeps it, which says where one is lost (OR-11282, OR-11283).
+1. A walk that takes an intention and keeps it, which says where one is lost (OR-11282, OR-11283); then more lives that
+   come home with it done.
 2. A dungeon's level left unmade until the company goes down to it (OR-11174), and a start that costs less by it
    (OR-11295, OR-7850).
 3. Cold plays of the deployed page, one after another, their worst mended first; three blind runs in a row to pass
