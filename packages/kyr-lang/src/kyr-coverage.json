@@ -114,6 +114,7 @@
   "Objective": {
     "id": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
     "when": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
+    "until": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/process/process-needs.ts"]},
     "text": {"tier": "projection", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
     "toward": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
     "route": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/process/process-names.ts"]}
