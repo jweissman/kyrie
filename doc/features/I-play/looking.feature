@@ -124,3 +124,25 @@ Feature: Looking, searching and reading a place
     Spec: test/small/search-told.test.ts
     In: a search
     Test: of a place that keeps something back says what is in the way, never that it is not there
+
+  @OR-11636 @P2 @requirement
+  Scenario: Looking at a thing turns the company's attention to it, and its acts come up to the four
+    Wanted: To look at a thing "in itself only 'focuses' the engine and suggests commands related to that object to be
+      promoted to menu action items": looked at, what can be done with it stands among the four until the company turns
+      to something else or leaves, with one press to turn away; nothing of the world is changed by it | the owner, 25
+      December (asks/2026-12-25-things-lens-and-meditation.md)
+    Status: open (25 Dec)
+    How: a focus the engine holds and every client draws (DR-005, DR-006), a reason for promotion beside the others and
+      never above danger; its acts are offered without it too, further off (OR-8632)
+    When: M22-gamma, Game
+
+  @OR-11637 @P3 @direction
+  Scenario: Anyone may contemplate a thing they have turned to, and what comes of it is by who they are
+    Wanted: "once you're focused on an object, you can 'contemplate' or 'meditate' on it; and ofc you can do this
+      _anyway": an act open to anyone, that costs time and quiet, on one thing; a monk, a smith, a priest and a dreamer
+      are each given something different by it (its history, its make, what it is holy to, what it might have been), and
+      it is told as theirs | the owner, 25 December (asks/2026-12-25-things-lens-and-meditation.md)
+    Status: open (25 Dec)
+    How: after OR-11636; with a focus of investigation (OR-1209), whose clues are read by checks and knowledge: one act,
+      not two. What it gives is a fact the world keeps (DR-045), or it says plainly that nothing came
+    When: M22-gamma, Game

@@ -1667,3 +1667,15 @@ Feature: Rows, lenses and the frame
     Status: closed (25 Dec): "Level 3 dwarf warrior" under the lead's name and under every other's (PartyAside.member),
       on both of the page's dresses and in the terminal's `party`; the lead's alone had been said, with no level
     When: M22-beta, Game
+
+  @OR-11635 @P2 @requirement
+  Scenario: A lens for the surroundings, with a glyph of its own, shows the things and the land's features to be worked with
+    Wanted: "lenses for 'things' (a box glyph??), or maybe even a glyph for mountains/hills/rivers indicating
+      'environment' that would indicate things around you to interact with": opened, it lists the objects here and the
+      features of the place itself (a river, a scree, a hearth, a draught from the dark), each a row that can be looked
+      at; the glyph says surroundings at a glance, and is judged at full size with its neighbours on the rail | the
+      owner, 25 December (asks/2026-12-25-things-lens-and-meditation.md)
+    Status: open (25 Dec)
+    How: the look lens grown ("things here"; RailMarks, LensSubjects), and no second lens beside it; a feature of the
+      land stands on it only where the engine has something to do with it, so that no row opens on nothing (DR-008)
+    When: M22-gamma, Game

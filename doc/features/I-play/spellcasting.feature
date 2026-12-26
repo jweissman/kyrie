@@ -923,3 +923,17 @@ Feature: Spellcasting
     How: SkillAsks reads go beside the rest, as SkillReading's uses do; the cast settled before the battle is drawn up
       (Campaign.execute), not in settle
     When: M22-beta, Game
+
+  @OR-11638 @P3 @direction
+  Scenario: Held in meditation, a thing can be worked on by those who bend dream, chance or what is real
+    Wanted: "once you're in meditation with an object focus, you may have access to special operations if you have
+      wish-level spells or just any dream/reality/probability-manipulation abilities, skills or capabilities"; the
+      meditation "might be considered a prerequisite perhaps for using certain kinds of magic outside of combat"; and
+      "maybe the simplest version of wish/miracle are imitating lower-level magic" | the owner, 25 December
+      (asks/2026-12-25-things-lens-and-meditation.md)
+    Status: open (25 Dec)
+    How: two steps. First Wish and Miracle as the SRD has them, each standing for a spell of a lower level: neither is
+      in the catalogue. Then the operations on the thing held (made whole, its form changed, a chance of it turned, the
+      dream of it entered), derived from the acts the ontology knows as OR-2158 asks, offered by what the caster can do
+      and never by the spell's name; with oneiromancy's ladder (OR-9691). After OR-11637
+    When: M22-gamma, Game

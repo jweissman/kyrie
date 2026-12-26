@@ -199,3 +199,14 @@ Feature: Acts offered in a scene
       only a way's or a bare row's, and is said unmet in Glance.why) | the lead, 3 December (four-1203)
     Status: open (3 Dec)
     When: M22-beta, Game
+
+  @OR-11639 @P3 @direction
+  Scenario: A chain of look, meditate and work is offered as one act where it would serve what the company is after
+    Wanted: "we could promote some of these actions up through the chain in a compound way so they're simple (if the sim
+      thinks they're highly indicated for achieving some goal)": one row at the place that turns to the thing,
+      contemplates it and works the magic on it, saying who does it, what it spends and how long it takes | the owner,
+      25 December (asks/2026-12-25-things-lens-and-meditation.md)
+    Status: open (25 Dec)
+    How: as a way or a talk opened by the right spell is one press already (OR-11101): the steps composed by the engine,
+      and offered by a reading of the world ahead that the aim followed is met by it, never by a list
+    When: M22-gamma, Game

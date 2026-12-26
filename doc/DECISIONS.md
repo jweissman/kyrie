@@ -2305,6 +2305,19 @@ Most of the ground is there, and was asked for before in pieces. The lead's orde
 
 Source: asks/2026-12-25-rehearsal-and-ensemble.md. Adds to: DR-113, DR-130, DR-151, DR-288, DR-223. Capability: I-play/fights.feature, I-play/companions.feature, I-play/engagements.feature, III-simulation/party-tactics.feature, III-simulation/shared-practice.feature, III-simulation/training-trade.feature, III-simulation/contracts.feature, III-simulation/leadership-scale.feature, III-simulation/containers.feature. Rows: OR-11600 to OR-11610, OR-7955.
 
+### DR-432 · The surroundings have a lens, a look turns the company's attention, and meditation on a thing is where the deeper magic is worked · 2026-12-25 · held
+
+"If you activate the lens, you see the objects/environmental features or aspects. You have a choice to look at them, which in itself only 'focuses' the engine and suggests commands related to that object to be promoted to menu action items." Filed for the register, as the owner asked; a direction for gamma, and beta's order is as it was.
+
+- **One lens, not two.** The look lens the rail has ("things here") grows to hold the land's own features beside the objects, with a glyph that says surroundings (OR-11635).
+- **A look is attention, and changes nothing.** What can be done with the thing comes up to the four until the company turns away (OR-11636); nothing is reached only that way (OR-8632).
+- **Contemplation is anyone's,** and gives by who does it (OR-11637). The magic of dream, chance and what is real is worked on a thing so held (OR-11638); Wish and Miracle begin as the SRD has them, standing for a lesser spell.
+- **A chain that serves the aim is one press** (OR-11639), so that a prerequisite never costs the player three.
+
+The lead's order, which can be taken back: the lens and the attention first, for they are of use to every life from the first room; contemplation next; the high magic last. Trade-off: until the last, contemplation is for telling and knowing more than for power.
+
+Source: asks/2026-12-25-things-lens-and-meditation.md. Adds to: DR-006, DR-008, DR-045, DR-267. Capability: IV-experience/rows.feature, I-play/looking.feature, I-play/spellcasting.feature, I-play/scene-acts.feature. Rows: OR-11635 to OR-11639, OR-1209, OR-2158, OR-8632.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
