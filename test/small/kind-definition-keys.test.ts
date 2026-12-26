@@ -6,6 +6,7 @@ import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { CompiledModules } from '../../src/campaign/compiled-modules';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
+import { ModuleCanon } from '../../src/campaign/module-canon';
 import { Costs } from '../../src/costs';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { type VocabularyContext, DeclarationParses, ModuleParser, ParseCache, type Module } from 'kyr-lang';
@@ -75,6 +76,18 @@ describe('a text that reads a kind like token', () => {
     const seen: (number | undefined)[] = [];
     for (const worth of [1, 9, 1]) {
       forget(); seen.push(await compiled(among(`worth ${worth}`, worth)));
+    }
+    expect(seen).toEqual([1, 9, 1]);
+  });
+  // The world's canon is a text as any other: kept by its words alone, it had been read among whichever installation's
+  // kinds came first, and given so to the rest (OR-8711).
+  it('is given as the canon by what token is, to two installations of one source', async () => {
+    const canon = new OverlayBundleSource(NodeBundleSource.shared, { 'data/imbar/heir.kyr': text,
+      'data/imbar/module.json': JSON.stringify({ version: 1, source: 'heir.kyr', globals: [] }) });
+    const seen: (number | undefined)[] = [];
+    for (const worth of [1, 9, 1]) {
+      const { catalog } = (await ModuleCanon.declarations(canon, among(`worth ${worth}`, worth)))!;
+      seen.push((ModuleKinds.merge(catalog).catalog?.items?.made as { value?: number }).value);
     }
     expect(seen).toEqual([1, 9, 1]);
   });

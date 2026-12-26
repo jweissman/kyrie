@@ -15,8 +15,8 @@ const sound: Record<string, string> = {
   'src/canon/setting-install.ts:voices': 'a constant table of the setting\'s',
   'src/world/tongue-names.ts:made': 'the setting\'s tongues, drawn from its own tables',
   'src/world/tongue-names.ts:chains': 'the setting\'s tongues, drawn from its own tables',
-  // Not yet shown sound: kept by its texts, but parsed in a fork of the asking installation's vocabulary.
-  'src/campaign/module-canon.ts:parsed': 'open: kept by its texts; the vocabulary it is parsed in is the installation\'s',
+  'src/campaign/module-canon.ts:parsed': 'kept by its texts and what their reading asked of the installation\'s kinds '
+    + '(ReadAmong): test/small/kind-definition-keys, OR-8711',
 };
 const reads = /from '(\.\.\/)+ports\/|Installed\.|Content\.|CatalogPort|Creatures\.|Canon\./;
 const files = (dir: string): string[] => readdirSync(dir).flatMap(f => {
