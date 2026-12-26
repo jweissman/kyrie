@@ -6,7 +6,7 @@ import type { Frame } from '../../src/creation/protocol';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import type { ReaderApp } from '../../web/reader/reader-app';
-import type { ToldPart } from '../../src/frame/scene-told';
+import { SceneTold, type ToldPart } from '../../src/frame/scene-told';
 import type { CreatureStore } from '../../src/creature-store';
 import { Act } from '../../web/reader/stage/act';
 import { GlanceStage } from '../../web/reader/stage/glance';
@@ -47,9 +47,9 @@ describe('what bars the way on', () => {
   it('is one line, without what the telling has said already', () => {
     const door = 'The stair behind the pivot-door: A door of stone stands closed';
     const line = (told: ToldPart[], need = ['Hungry', 'No light', door]) =>
-      renderToStaticMarkup(createElement(GlanceStage.Need, { need, told }));
-    expect(line([])).toBe(`<p class="need" data-id="need">Hungry. No light. ${door}.</p>`);
-    expect(line([{ kind: 'dark', text: 'It is dark here.' }])).toBe(`<p class="need" data-id="need">Hungry. ${door}.</p>`);
+      SceneTold.needing(need, told).slice(told.length).map(p => 'text' in p ? p.text : '').join();
+    expect(line([])).toBe(`Hungry. No light. ${door}.`);
+    expect(line([{ kind: 'dark', text: 'It is dark here.' }])).toBe(`Hungry. ${door}.`);
     expect(line([{ kind: 'place', lines: ['A door of stone stands closed.'] }], [door])).toBe('');
     expect(line([{ kind: 'place', lines: ['You fall asleep.'] }], ['Hild: asleep'])).toContain('Hild: asleep');
   });

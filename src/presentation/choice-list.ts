@@ -404,6 +404,13 @@ export class ChoiceList {
   private static readonly last = ['defend', 'wait', 'flee'];
   private static readonly kinds: Record<string, string> = { melee: 'strike', ranged: 'strike', demand: 'words',
     engage_time: 'tempo', company_strike: 'orders', company_hold: 'orders', defend: 'other', wait: 'other', flee: 'other' };
+  // What the fight's pace and the company's orders come to, said on the row: a player had pressed "Engage in active
+  // time" for being lit, seen nothing move, and had "Company, strike" spend a blow of their own they had not chosen
+  // (impatient-presser-v3-7, P48 to P51; OR-11889).
+  private static readonly plain: Record<string, string> = {
+    engage_time: 'turns come by speed; time waits for your order',
+    company_strike: 'you too: each strikes as they judge best',
+    company_hold: 'you too: each covers the threatened and tends the hurt' };
   private static readonly onward: Choice = { id: 'onward', label: 'Go on', tone: 'way' };
   private static kind(a: CombatScreen['abilities'][number]): string {
     return ChoiceList.kinds[a.id] ?? (a.carried !== undefined ? 'carried' : a.spell ? 'spells' : 'abilities');
@@ -418,7 +425,7 @@ export class ChoiceList {
     const ends = ({ flee: 'ends the fight for all', demand: 'ends the fight if they yield' } as Record<string, string>)[a.id];
     const scope = ends ? `${a.odds === undefined ? '' : a.odds >= 1 ? 'sure, now · ' : `${this.odds(a.odds)} · `}${ends}` : a.targets.length ? ''
       : ({ party: 'the whole company', allies: 'every ally', enemies: 'every foe', all: 'everyone' } as Record<string, string>)[a.scope] ?? '';
-    const note = [a.id === `company_${c.company?.order}` ? 'Current order' : '', a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
+    const note = [a.id === `company_${c.company?.order}` ? 'Current order' : '', ChoiceList.plain[a.id], a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
     const base = { id: `ability:${a.id}`, ...FightStakes.row(a), ...a.rank === undefined ? {} : { rank: a.rank }, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
       ...(note ? { note } : {}), ...SpellSchools.field([Metamagic.original(a.id)]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }

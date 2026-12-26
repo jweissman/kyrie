@@ -20,11 +20,13 @@ export class SessionAttention {
   // A client's cursor come to a row (bound for a client to tell: the terminal's picker, Menu.attend).
   attend(id: string): void { this.send({ kind: 'attend', id }); }
   // What a request to the engine (EngineHost) tells of the attention: an event of the rows (the page's hand), answered
-  // with the attention as it then stands, none where no game is begun; a row taken (perform), which lets it go and is
-  // answered by the engine as before (undefined). Any other, nothing.
-  static hosted(attention: SessionAttention | undefined, request: { kind: string; command?: string;
+  // with the attention as it then stands, none where no game is begun; a row taken (perform, or a fight's move), which
+  // lets it go and is answered by the engine as before (undefined). Any other, nothing. A fight's had kept it: a second
+  // fight began with the light on "Abilities…", where the last had left it (OR-11882).
+  static hosted(attention: SessionAttention | undefined, request: { kind: string; command?: string; choice?: string;
     event?: AttentionEvent | { kind: 'offered'; available: readonly string[] } }): AttentionState | undefined {
-    if (request.kind === 'perform' && request.command) { attention?.taken(request.command); return undefined; }
+    const took = request.kind === 'perform' ? request.command : request.kind === 'fight' ? request.choice : undefined;
+    if (took) { attention?.taken(took); return undefined; }
     if (request.kind !== 'attention' || !request.event) { return undefined; }
     if (!attention) { return Attention.start([]); }
     const event = request.event;

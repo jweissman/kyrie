@@ -57,7 +57,7 @@ export type ActConsequence = (
   | { kind: 'aim'; aim: string; by: string }
   | { kind: 'experience' | 'mana'; who: string; name: string; amount: number; left: number }
   | { kind: 'health'; who: string; name: string; amount: number; left: number; most: number }
-  | { kind: 'level-ready' | 'level'; who: string; name: string; level: number }
+  | { kind: 'level-ready' | 'level'; who: string; name: string; level: number; hp?: { gained: number; most: number } }
   | { kind: 'regard'; who: string; name: string; amount: number; grateful?: boolean }) & Handling;
 export type ActConsequenceKind = ActConsequence['kind'];
 export type Thing = Extract<ActConsequence, { item: string }>;

@@ -51,9 +51,10 @@ export class AimAnswer {
   // The row that takes up another aim, or one again, before anything else, and why: the one gold, drawn as it (its own
   // reason promises nothing, and it had been drawn plain, whoever the aim followed is to be asked of gold beside it).
   static taking(row: Promoted, rest: Promoted[], said: string): Said {
-    const { acts, continuance } = this.first({ ...row, aspects: ['undertaking'] }, this.plain(rest, row.choice), said);
-    return { acts, continuance: { ...continuance, need: true } };
+    return this.needed(this.first({ ...row, aspects: ['undertaking'] }, this.plain(rest, row.choice), said));
   }
+  // What an answer says, drawn on the page with what is wanted.
+  static needed(said: Said): Said { return { ...said, continuance: { ...said.continuance, need: true } }; }
   // None gold, and why. stop: that the aim goes no further from here, held or not (AimStops).
   static stands(acts: Promoted[], said: string,
     on: { need?: true; stop?: Omit<Stop, 'said'> & Partial<Stop> } = { need: true }): Said {

@@ -239,9 +239,15 @@ export class RowDepth {
     if (/^(what|whether|where|why|how|who|if|when)\b/.test(after)) { return `Ask ${after}`; }
     return /^(the|a|an|his|her|their|its|your|some)\b/.test(after) ? `Ask about ${after}` : this.upper(after);
   }
-  // "Ask the reeve about the sea-gate" as "Ask about the sea-gate": whom it is asked of is the page's to show.
+  // "Ask the reeve about the sea-gate" as "Ask about the sea-gate": whom it is asked of is the page's to show. One
+  // asked by name keeps it where what is asked about can be said shorter and still be known ("Ask Ziven about the
+  // clerk", of "… the clerk with the chain"; never "about the way", of "… the way to the old halls": OR-11881).
   private static nameless(t: string): string | undefined {
     if (/^Help (?:[A-Z][\w'’-]* ){1,3}(?=[a-z])/.test(t)) { return t.replace(/^Help (?:[A-Z][\w'’-]* ){1,3}/, 'Help '); }
+    const kept = /^Ask [A-Z][\w'’-]* about /.test(t) ? this.shed(t) : undefined;
+    if (kept && !this.wide(kept) && / about /.test(kept) && !/^ (?:to|of|for) /.test(t.slice(kept.length))) {
+      return kept;
+    }
     return /^(Ask|Tell) ((?:\S+ ){1,4}?)(about|how|why|what|whether|where|who|if|when) /.exec(t)
       ? t.replace(/^(Ask|Tell) (?:\S+ ){1,4}?(about|how|why|what|whether|where|who|if|when) /, '$1 $2 ') : undefined;
   }

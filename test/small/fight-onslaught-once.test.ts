@@ -25,6 +25,15 @@ describe('the fight\'s opening lines', () => {
     expect(FightBegun.lines(told(['The rats boil out of the runs.'], 'You lift the lid.'), 0))
       .toEqual(['The rats boil out of the runs.', 'You lift the lid.']);
   });
+  // A light that ran out in the act that drew the fight is told as it opens, after the roll and before the onslaught:
+  // the page had opened "in the dark" with no word why (impatient-presser-v3-7, P125; OR-11888).
+  it('say what ran out before a blow fell, and nothing that ended in the fight', () => {
+    const out = { type: 'expire', turn: 68, actor: 'candle', target: 'p', detail: 'candlelit' };
+    const by = (combat: object[]) => ({ history: [{ combat, response: onslaught }], module: { entities: [] },
+      readout: { creatures: [{ id: 'p', name: 'Aled' }], partyIds: ['p'] } }) as unknown as Campaign;
+    expect(FightBegun.lines(by([out]), 0)).toEqual(['Your candle burns down to nothing.', onslaught]);
+    expect(FightBegun.lines(by([{ type: 'initiative', turn: 1, order: [] }, out]), 0)).toEqual([onslaught]);
+  });
   // A fight the company began by its own Attack opens on that, not on a line of hit points (OR-749: the footpads in
   // the road at the fen of Addermoss, the ossuary's adders: test/iscoed-cold-four's replay).
   it('open on the company falling on its foe, where it began the fight', () => {

@@ -11,8 +11,8 @@ import { VisitedPlaces } from './visited-places';
 
 type Read = Pick<PlayerRevision, 'campaign'>;
 // What is left of a site to be gone to: the way to it; how many rooms of it are past what the company can take; and
-// whether the first is past a fight the one who plays could fall in.
-interface Rest { way?: string[]; shunned: number; risk?: boolean }
+// whether the first is past a fight the one who plays could fall in. over: the nearest room passed by for such a fight.
+interface Rest { way?: string[]; shunned: number; risk?: boolean; over?: string }
 // The rest of a site, as the company knows it: where it goes on to, what keeps it from it, and what is said of that.
 export class SiteRest {
   // The rest of a site still to be gone to (OR-2430): the nearest room of it the company knows of and has not been in,
@@ -79,7 +79,9 @@ export class SiteRest {
       // pass, a dead end but for it, nothing had been gold, the rest of the workings the other way (OR-11778).
       const last = Stranded.shuns(campaign, all) ? shunned : way.legs.some(l => this.sealed({ campaign }, l)) ? shut
         : Stranded.on(campaign, all) ? drops : legs.some(id => Guarded.dreading(campaign, id)) ? risky : undefined;
-      if (!last) { return { way: legs, shunned: shunned.length }; }
+      if (!last) {
+        return { way: legs, shunned: shunned.length, ...this.feared({ campaign }, [...risky, ...shunned]) };
+      }
       read.add(room);
       last.push(legs);
     }
@@ -95,8 +97,24 @@ export class SiteRest {
     // it: from the robbers' camp, all else seen, "nothing that would further it can be done here now").
     const kept = way ? [] : shut.filter(w => this.legs(here, w)
       .some(l => Guarded.refused(campaign, l.from) && this.manned({ campaign }, l)));
-    return { way, shunned: shunned.length + kept.length, risk: risky.length > 0 };
+    return { way, shunned: shunned.length + kept.length, risk: risky.length > 0, ...this.feared({ campaign }, risky) };
   }
+  // The first room, of the ways read, that holds a fight the one who plays could fall in.
+  private static feared({ campaign }: Read, ways: readonly string[][]): Pick<Rest, 'over'> {
+    const over = ways.flat().find(id => Guarded.hostile(campaign, id) || Guarded.dreading(campaign, id));
+    return over ? { over } : {};
+  }
+  // Why the gold turns back through rooms been to: the danger it goes round, and the room it goes to. The stair's foot
+  // of the old halls, its trap sprung and "the smooth passage open to you now", had led back up a level to a room gone
+  // by, and there straight down again, with no word said (the impatient presser of 26 December, P40-P62; OR-11883).
+  static turned(at: Read, here: string, site: string): string | undefined {
+    const { way, over, risk } = this.of(at, here, site), to = way?.at(-1);
+    if (!to) { return undefined; }
+    const name = CompanySenses.label.bind(CompanySenses, at.campaign), fight = over && this.fight(name(over));
+    if (risk) { return fight && `${fight}, and nothing else is left to see.`; }
+    return `${fight ? `${fight}. ` : ''}Not yet seen: ${name(to)}.`;
+  }
+  private static fight(room: string): string { return `In ${room} is a fight you could fall in`; }
   private static legs(here: string, way: string[]): { from: string; to: string }[] {
     return way.map((to, i) => ({ from: way[i - 1] ?? here, to }));
   }

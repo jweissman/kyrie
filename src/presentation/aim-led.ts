@@ -16,6 +16,7 @@ import { KnownWays } from './known-ways';
 import { PlayerFrame } from './player-frame';
 import { Promotion, type Candidate } from './promotion';
 import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { SnareRound } from './snare-round';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
@@ -127,7 +128,7 @@ export class AimLed {
       .sort((a, b) => Number(c.to(b) === next) - Number(c.to(a) === next));
     const way = into[0] ?? SnareRound.safe({ eligible: c.eligible, cands: c.cands },
       { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} }) ?? this.onward(c, next);
-    if (way) { return AimAnswer.gold(AimAnswer.plain(c.acts), way, said, this.walk(c, way)); }
+    if (way) { return this.back(c, way) ?? AimAnswer.gold(AimAnswer.plain(c.acts), way, said, this.walk(c, way)); }
     if (unlit && !!next && unlit.has(next)) { return this.unlit(c); }
     const risky = AimAside.risked(c.cands, AimAnswer.grave, x => c.to(x) === next);
     // Said again from elsewhere, where there is no such row, by the place and never the row.
@@ -135,6 +136,13 @@ export class AimLed {
       : {};
     const told = AimAnswer.stands(c.acts, risky ?? said, { stop: { held: !!risky, ...risks } });
     return !risky && AimAside.held(c.campaign, c.lead) ? AimInstead.grown(c, told) : told;
+  }
+  // Its step back through a room been to: gold as any, and why, said (SiteRest.turned).
+  private static back(c: AimCase, way: Candidate): Said | undefined {
+    const { campaign, here } = c, site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here);
+    const why = site && CompanyRecall.of(campaign).been(c.to(way) ?? '') ? SiteRest.turned({ campaign }, here, site)
+      : undefined;
+    return why ? AimAnswer.needed(AimAnswer.gold(AimAnswer.plain(c.acts), way, why, this.walk(c, way))) : undefined;
   }
   // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back
   // through rooms been to toward one not been to by the ways the company knows (come back into the forecourt, the

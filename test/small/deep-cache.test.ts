@@ -30,6 +30,7 @@ ${kinds}
   Place b "the barrow" is site. Place halls "the halls" is level within b.
   Place hall "the hall of the bones" is room within halls underground.
   ${lit ? '' : 'Initially Assert unlit(hall).'}
+  Relation deepLevelOf(place, place).
   Discovery history_successors "After the makers came the kingdom of Aergodríce.".
   Company party "You" of 1 at hall.
 ${lines}
@@ -57,6 +58,9 @@ describe('a walled-up cache in a deep site', () => {
     Placed.at(t.journey, `t__${cache}_chamber`);
     await t.play('Unfold the paper and read it');
     expect(knows(t, 'history_successors')).toBe(true);
+    // On its level as the hall is: come out of the vestry, the company had been read as gone down again, and ate again
+    // (the impatient presser of 26 December, P92-P95: a second ration within five hours; OR-11886).
+    expect(t.world.test(ModuleWriter.call('t__deepLevelOf', `t__${cache}_chamber`, 't__halls'))).toBe(true);
   });
   it('is found by a search, and offers a reader the mark', async () => {
     const t = await arrived(true, 'mage');

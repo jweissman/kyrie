@@ -1,4 +1,5 @@
 import type { SheetPage } from '../../src/frame/sheet-menu';
+import { SheetTold } from '../../src/frame/sheet-told';
 import type { ItemRow, MemberRow } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 import { CardFace } from './card-face';
@@ -12,11 +13,11 @@ import { Told } from './stage/told';
 // The same menu turns from the pack to one of its things. The reading space follows it on either side of that turn.
 export class InventoryPage {
   static View({ app, page, member }: { app: ReaderApp; page: SheetPage; member: MemberRow }) {
-    const frame = app.state.frame!, screen = frame.screen, exchange = frame.leaf.exchange;
+    const frame = app.state.frame!, screen = frame.screen, exchange = SheetTold.of(frame.leaf);
     const pack = frame.question?.books?.company[member.id]?.sections.find(s => s.id === `pack:${member.id}`);
     const item = screen.items.find(i => i.id === page.inventory?.item && i.owner === member.id);
     return <article className="character inventory" data-region="inventory" aria-label={page.ask}>
-      {exchange?.act === 'equip_item' && <Told.Happened exchange={exchange} />}
+      {exchange && <Told.Happened exchange={exchange} />}
       {item ? <div className="inventory-item">
         {item.plate && <InventoryPage.Plate item={item} />}
         <div className="item-account"><p className="bearer">{Typography.curl(member.name)}</p>

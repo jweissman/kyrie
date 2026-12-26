@@ -3,6 +3,8 @@ import { Tiny } from '../support/tiny';
 import { AutoPlayer } from '../../src/autoplay/player';
 import { QuantityCaution } from '../../scripts/quantity/caution';
 import { DangerSense } from '../../src/presentation/danger-sense';
+import { ForecastScopes } from '../../src/presentation/forecast-scope';
+import type { Memo } from '../../src/presentation/forecast-cause';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { Trial } from '../../src/presentation/rehearsed';
 import { Wounded } from '../support/wounded';
@@ -86,5 +88,16 @@ describe('a forecast asked for beside the game', () => {
     Wounded.company(c, () => 1);
     given(() => trial(true));
     expect(DangerSense.reckon(c, band)).toMatchObject({ danger: 'slight', cause: 'things stand otherwise' });
+  });
+  // Another game reckoning ahead in the same process, between two pages of this one.
+  it('keeps what was last said of each band while another game is reckoned beside it', () => {
+    const scopes = new ForecastScopes(), memo = { danger: 'grave' } as Memo;
+    scopes.within('ours', 1); scopes.now.causes.set('wolves', memo);
+    scopes.within('theirs', 1);
+    expect(scopes.now.causes.size).toBe(0);
+    // And whatever rules it is taken up by again, a story installed in it.
+    for (const rules of [1, 2]) { scopes.within('ours', rules); expect(scopes.now.causes.get('wolves')).toBe(memo); }
+    scopes.begun(0); scopes.within('theirs', 1); scopes.within('ours', 2);
+    expect(scopes.now.causes.size).toBe(0);
   });
 });

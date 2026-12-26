@@ -111,4 +111,34 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
     expect(errors).toEqual([]);
     await context.close();
   }, 300000);
+
+  // The Spectrum's light, which Enter takes (OR-11880; the impatient presser of 26 December: "The lit one is again the
+  // last ("Time ›"): Enter-mashing would open Time, not the goal"): the hand rests where the last row stood as the
+  // first is taken by its key, and what is drawn under it is not lit; it lights the row it is on once it moves.
+  it('and lights no row of the Spectrum that is drawn under it', async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.goto(`file://${join(site, 'mono.html')}?world=kite&render=spectrum`);
+    await MonoBrowser.scripted(page, 'kite');
+    const light = () => page.locator('.zx-row.lit').getAttribute('data-n');
+    const rows = () => page.locator('.zx-row').allInnerTexts();
+    // Someone spoken to, asked and left, and the place again: a row then stands under the hand.
+    let under: string | null = null;
+    for (let n = 0; n < 6 && !Number(under); n++) {
+      await Sent.over(page, 'li:last-child > .zx-row'); await page.waitForTimeout(100);
+      const box = (await page.locator('li:last-child > .zx-row').boundingBox())!, before = await rows();
+      const at = [box.x + box.width / 2, box.y + box.height / 2] as const;
+      await page.keyboard.press('1');
+      while ((await rows()).join() === before.join()) { await page.waitForTimeout(100); }
+      await Sent.idle(page); await page.waitForTimeout(200);
+      under = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('.zx-row')
+        ?.getAttribute('data-n') ?? null, at);
+      expect(await light()).toBe('1');
+      if (Number(under) < 2) { under = null; continue; }
+      await page.mouse.move(at[0] + 9, at[1], { steps: 3 }); await page.waitForTimeout(200);
+      expect(await light()).toBe(under);
+    }
+    expect(Number(under)).toBeGreaterThan(1);
+    await context.close();
+  }, 300000);
 });

@@ -32,4 +32,17 @@ describe('the attention the session holds', () => {
     expect([attention.attended, attention.state.phase]).toEqual([undefined, 'consequence-presented']);
     expect(picker(attention).focused?.id).toBe('a');
   });
+  // A fight's move is sent by a request of its own (OR-11882).
+  it('is let go by a fight\'s move as by any row taken', () => {
+    const attention = new SessionAttention();
+    for (const taken of [{ kind: 'perform', command: 'b' }, { kind: 'fight', choice: 'b' }]) {
+      attention.offered(rows.map(r => r.id)); attention.send({ kind: 'attend', id: 'b' });
+      expect(attention.attended).toBe('b');
+      expect(SessionAttention.hosted(attention, taken)).toBeUndefined();
+      expect(attention.attended).toBeUndefined();
+    }
+    attention.send({ kind: 'attend', id: 'b' });
+    SessionAttention.hosted(attention, { kind: 'fight' });
+    expect(attention.attended).toBe('b');
+  });
 });

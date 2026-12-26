@@ -105,6 +105,8 @@
   }
   Place {id}_chamber "{chambername}" is room within {level} underground.
   Initially Assert unlit({id}_chamber).
+  // On its level as any room of it: come out of it, the company had been read as gone down again, and ate again.
+  Initially Assert deepLevelOf({id}_chamber, {level}).
   Observe {id}_chamber_scene at {id}_chamber when true "{chamber}".
   Passage {id}_way "{way}" is crawl between {room} and {id}_chamber taking 2 minutes hidden until {id}_found.
   Thing {id}_doc "{docname}" at {id}_chamber {

@@ -10,6 +10,7 @@ import { ZxGrids } from '../../../web/reader/spectrum/zx-grid';
 import { ZxTree } from '../../../web/reader/spectrum/zx-tree';
 import { ZxScreen } from '../../../web/reader/spectrum/zx-screen';
 import { ZxColour } from '../../../web/reader/spectrum/zx-colour';
+import { FightHand } from '../../../src/frame/fight-hand';
 import { RoundsTold } from '../../../src/ui/rounds-told';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The fight in the Spectrum, broken apart
@@ -121,8 +122,9 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     // Under them, what the other side means to do, in its own room, which gives way before the foes do (OR-4284).
     expect(html).toContain('</ul><div class="zx-coming"><p class="zx-line zx-k-coming">The first rat means to bite Wenna.'
       + '</p></div></div></section>');
-    // The actions: the menu the engine projects for the fight, walked a level at a time, under whose turn it is.
-    const rows = ZxTree.rows(app, app.menu.sections, { path: [], go: () => undefined });
+    // The actions: the fight's hand as the engine asks it, walked a level at a time, under whose turn it is.
+    const hand = FightHand.asked(app.state.frame, app.menu.sections);
+    const rows = ZxTree.hand(app, hand, { path: [], go: () => undefined });
     expect([...html.matchAll(/data-row="([^"]+)"/g)].map(m => m[1])).toEqual(rows.map(r => r.id));
     expect(html).toContain('<div class="zx-region-inner"><div class="zx-text"><h1 class="zx-title">Your turn'
       + '</h1></div><ol class="zx-rows"');
@@ -147,9 +149,10 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
   it('lights the foe the lit row is aimed at, as the engine\'s row names it', () => {
     const combat = Fight.screen(), app = Fight.app(combat);
     // Strike opened: whom, each target row naming the foe it is aimed at (Choice.targets, the engine's).
-    const top = ZxTree.rows(app, app.menu.sections, { path: [], go: () => undefined });
+    const hand = FightHand.asked(app.state.frame, app.menu.sections);
+    const top = ZxTree.hand(app, hand, { path: [], go: () => undefined });
     expect(top.map(r => r.label)).toContain('Strike…');
-    const whom = ZxTree.rows(app, app.menu.sections, { path: [top.find(r => r.label === 'Strike…')!.id], go: () => undefined });
+    const whom = ZxTree.hand(app, hand, { path: [top.find(r => r.label === 'Strike…')!.id], go: () => undefined });
     expect(whom.map(r => [r.label, r.aims])).toEqual([['the first rat', 'rat1'], ['the second rat', 'rat2'],
       ['Back', undefined]]);
     // The first row lit as the screen comes: aimed at the first rat, which is lit; the others not.
@@ -157,5 +160,36 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     const html = renderToStaticMarkup(createElement(ZxScreen.View, { parts }));
     expect(html).toContain('<li class="zx-foe lit" data-foe="rat1" aria-current="true">');
     expect(html).toContain('<li class="zx-foe" data-foe="rat2">');
+  });
+  // The site's own page had listed the raw kinds of move: no Engage or Flee as a fight began, and none of the fighter's
+  // own moves by name, only "Abilities…" (impatient-presser-v3-7, P48 to P53; OR-11889).
+  it('asks a fight as every dress does: Engage or Flee first, then the blow and what would do most, by name', () => {
+    const move = (id: string, name: string, rank: number) => ({ id, name, text: `${name}.`, cost: 0, price: '', cooldown: 0,
+      scope: 'self', rank, targets: [] });
+    const combat = { ...Fight.screen(0), threshold: { against: 'Three rats stand against you.' } };
+    combat.abilities = [...combat.abilities, move('cleave', 'Cleave', 9), move('taunt', 'Taunt', 2), move('flee', 'Flee', 0),
+      move('engage_time', 'Engage in active time', 0)] as typeof combat.abilities;
+    const app = Fight.app(combat), hand = FightHand.asked(app.state.frame, app.menu.sections);
+    let path: string[] = [];
+    const rows = () => ZxTree.hand(app, hand, { path, go: p => { path = p; } });
+    const press = (label: string) => { rows().find(r => r.label === label)!.go!(); };
+    expect(rows().map(r => r.label)).toEqual(['Engage', 'Flee', 'Fight by rounds…']);
+    expect(rows()[0]!.say).toBe('in active time: turns come by speed; time waits for your order');
+    press('Fight by rounds…');
+    expect(rows().map(r => r.label).slice(0, 2)).toEqual(['Strike…', 'Cleave']);
+    press('Strike…');
+    expect(rows().map(r => r.label)).toEqual(['the first rat', 'the second rat', 'Back']);
+    press('Back');
+    press('More…');
+    expect(rows().map(r => r.label)).toContain('Back');
+    press('Back');
+    expect(rows().map(r => r.label)[0]).toBe('Strike…');
+    // And what the pace and an order come to is said on their rows.
+    const timed = { ...combat, threshold: undefined, time: { beat: 0, full: 100, move: 'Strike' }, abilities: [...combat.abilities,
+      move('company_strike', 'Company, strike', 0), move('company_hold', 'Company, hold', 0)] } as unknown as CombatScreen;
+    const said = ChoiceList.combat(timed).flatMap(x => x.choices)
+      .filter(c => /Company|Engage/.test(c.label)).map(c => c.note);
+    expect(said).toEqual(['turns come by speed; time waits for your order',
+      expect.stringContaining('you too: each strikes'), expect.stringContaining('you too: each covers')]);
   });
 });

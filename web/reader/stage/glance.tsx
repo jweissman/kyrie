@@ -142,22 +142,7 @@ export class GlanceStage {
     return <div className="told-col" data-region="told" ref={col} {...PageFrame.slot('narrative')}>
       {working && <Told.Working pending={{ ...s.pending!, stage: s.stage }} />}
       {shown.map((p, i) => <GlanceStage.Part key={i} app={app} part={p} glance={g} ready={ready} />)}
-      {!working && !brief && <GlanceStage.Need need={g.need} told={shown} />}
     </div>;
-  }
-  // What the company wants for, or what bars its way on ("The stair behind the pivot-door: a door of stone stands
-  // closed"), the last thing told, in the telling's own hand. It had stood over the rows in small capitals on the bare
-  // painting (the owner, 24 December, OR-11255). Said once: never the light where the dark's own line says there is
-  // none, nor a bar in the sentence the place has just told it in (a word of someone's state is no such sentence: "You
-  // fall asleep" had unsaid "Hild: asleep", all there was to say why nothing could be done but lie there). The place's
-  // sentence has its capital, and the bar, after its colon, has not.
-  static Need({ need = [], told = [] }: { need?: readonly string[]; told?: readonly ToldPart[] }) {
-    const dark = told.some(p => p.kind === 'dark');
-    const lines = told.flatMap((p): readonly (string | { text: string })[] => 'lines' in p ? p.lines : []);
-    const heard = lines.map(l => typeof l === 'string' ? l : l.text).join(' ').toLowerCase();
-    const again = (words: string) => words.includes(' ') && heard.includes(words.toLowerCase());
-    const said = need.filter(n => !(dark && n === 'No light') && !again(n.slice(n.indexOf(': ') + 2)));
-    return said.length ? <p className="need" data-id="need">{Typography.curl(SecondLook.sentence(said))}</p> : null;
   }
   // One part of what is told at rest, drawn as it is.
   static Part({ app, part: p, glance: g, ready }: { app: ReaderApp; part: ToldPart; glance: Glance; ready?: string }) {
@@ -175,6 +160,7 @@ export class GlanceStage {
         {Typography.curl(Words.upper(p.text))}</p>;
       case 'changed': return <Told.Changed lines={p.lines} />;
       case 'asked': return s.pending ? null : <Told.Asked text={p.text} />;
+      case 'need': return <p className="need" data-id="need">{Typography.curl(p.text)}</p>;
       case 'next': return !s.pending && g.next ? <NextPull.View next={g.next} /> : null;
       default: return null;
     }

@@ -23,7 +23,8 @@ import { PerkAsked } from '../presentation/perk-asked';
 // is done in it; goal: the first goal, unless the opening said it; changed: what has changed since the company was
 // last here; next: the one thing that pulls next (the glance's own); asked: what a grave act chosen once asks before it
 // is done, whole and last (asking), its row saying only that it is chosen again (Grave.again); or what a perk asked
-// lets its taker do (perk).
+// lets its taker do (perk); need: what the company wants for, what bars its way on, and why the gold stops or turns
+// back (the glance's need), said once.
 // rest: drawn only with no lens open (a lens's acts want the room); look: drawn only while the place is looked about
 // (the Look lens), something having been done where the company stands; travel: the journey just made, leg by leg,
 // is the frame's (Frame.travel), drawn as it went.
@@ -35,12 +36,13 @@ export type ToldPart =
   | { kind: 'happened'; exchange: Exchange; lines: ExchangeLine[]; said?: true; unsaid?: string[]; struck?: true }
   | { kind: 'life'; text: string; id?: string; subject?: string; danger?: true; reckoned?: true; rest?: true;
     sure?: string[] }
-  | { kind: 'setting'; lines: string[]; presence: string[]; held: string[]; look?: true; sure?: string[] }
+  | { kind: 'setting'; lines: string[]; presence: string[]; held: string[]; look?: true; sure?: string[]; roll?: string }
   | { kind: 'place'; lines: string[]; recall?: true; sure?: string[] }
   | { kind: 'presence'; lines: string[]; quiet?: true }
   | { kind: 'goal'; text: string; rest?: true }
   | { kind: 'changed'; lines: string[] }
-  | { kind: 'next' }
+  | { kind: 'next'; text: string }
+  | { kind: 'need'; text: string; rest?: true }
   | { kind: 'asked'; text: string };
 // What it is told of: the frame's screen and leaf, and the place's subjects as the resting scene holds them.
 export interface ToldOf { screen: Screen; leaf: Leaf; subjects: readonly SceneSubject[]; bound?: unknown;
@@ -124,7 +126,7 @@ export class SceneTold {
       ? this.dark(screen, g.need, leaf.situation) : undefined;
     const life = this.life(at), opened = focus?.kind === 'place' ? focus.opened : undefined;
     const before = !!g.life?.danger;
-    return [
+    return this.needing(g.need, [
       ...this.recap(at),
       ...struck && told ? [this.happened(told, { struck })] : [],
       ...g.came ? [{ kind: 'came' as const, text: g.came }] : [],
@@ -140,9 +142,28 @@ export class SceneTold {
       ...g.changed.length ? [{ kind: 'changed' as const, lines: g.changed }] : [],
       ...told && !struck ? [this.happened(told, { said: !leaf.moved, ...leaf.moved && leaf.glanced
         ? { unsaid: leaf.glanced.unsaid ?? [] } : {} })] : [],
-      ...g.next ? [{ kind: 'next' as const }] : [],
+      ...g.next ? [{ kind: 'next' as const, text: Words.upper([g.next.text, g.next.at].filter(Boolean).join(' · ')) }] : [],
       ...this.perk(at),
-    ];
+    ]);
+  }
+  // The telling with what the company wants for, what bars its way on ("The stair behind the pivot-door: a door of
+  // stone stands closed") and why the gold stops or turns back, the last thing told, in the telling's own hand. It had
+  // stood over the painted page's rows in small capitals (the owner, 24 December, OR-11255), and in the Spectrum, the
+  // site's own dress, nowhere at all: the gold turned back three times over in the impatient presser's run of 26
+  // December, "You are hurt: rest before you go on" said by the engine each time and drawn on no page (OR-11883).
+  // Said once: never the light where the dark's own line says there is none, nor a bar in the sentence the place has
+  // just told it in (a word of someone's state is no such sentence: "You fall asleep" had unsaid "Hild: asleep", all
+  // there was to say why nothing could be done but lie there). The place's sentence has its capital, and the bar, after
+  // its colon, has not.
+  static needing(need: readonly string[] = [], told: readonly ToldPart[]): ToldPart[] {
+    const dark = told.some(p => p.kind === 'dark');
+    const lines = told.flatMap((p): readonly (string | { text: string })[] => 'lines' in p ? p.lines : []);
+    const heard = lines.map(l => typeof l === 'string' ? l : l.text).join(' ').toLowerCase();
+    const said = need.filter(n => !(dark && n === 'No light') && !this.again(heard, n.slice(n.indexOf(': ') + 2)));
+    return said.length ? [...told, { kind: 'need', text: Words.passage(said), rest: true }] : [...told];
+  }
+  private static again(heard: string, words: string): boolean {
+    return words.includes(' ') && heard.includes(words.toLowerCase());
   }
   // A perk to take, asked as the four (PerkAsked), is told last, as what is asked now: the word it comes from, and what
   // it lets its taker do.
@@ -186,7 +207,9 @@ export class SceneTold {
     const life = leaf.glance?.life?.text, about = life && Typography.curl(life);
     const presence = this.presence(at, glanced.presence
       .filter(l => !about || !about.includes(this.first(Typography.curl(l)))));
-    return { kind: 'setting', lines, presence, held: glanced.held, ...this.sure(leaf, [...lines, ...glanced.held]) };
+    // The roll beside them, for a client that draws no likeness of who is here (the Spectrum: OR-11881).
+    return { kind: 'setting', lines, presence, held: glanced.held, ...this.sure(leaf, [...lines, ...glanced.held]),
+      ...leaf.roll ? { roll: leaf.roll } : {} };
   }
   // What the company sees first on coming, where the place's telling does not say it: a line changed since the company
   // was last here is left out of the place's telling as what has changed, and out of what has changed as the glance's

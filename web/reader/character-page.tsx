@@ -1,3 +1,4 @@
+import { SheetTold } from '../../src/frame/sheet-told';
 import type { MemberRow, Screen } from '../../src/presentation/screen-types';
 import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
 import type { ReaderApp } from './reader-app';
@@ -16,19 +17,14 @@ import { CharacterDoes } from './character-does';
 // The company sheet keeps the person, their abilities, progress and ties together. Opening the inventory
 // gives the same reading space to their equipment and its acts (SheetMenu).
 export class CharacterPage {
-  // What is done from the sheet, told on it when done: by the act's name, which the page had read off its words
-  // ("Have …", "Raise …", "Take up …": AR-05). A quality raised and a skill taken up are the menu's to say, with what
-  // each changed (Developments.made, OR-11593).
-  static readonly grows: ReadonlySet<string> = new Set(['learn_spell', 'take_feat', 'prepare_spell', 'field_spell']);
   static View({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, screen = frame.screen, page = app.menu.page, of = page?.of;
-    const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!, exchange = frame.leaf.exchange;
+    const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!, exchange = SheetTold.of(frame.leaf);
     if (page?.rehearsal) { return <CompanyTable.View page={page} party={screen.party} />; }
     if (page?.inventory) { return <InventoryPage.View app={app} page={page} member={m} />; }
     return (
       <article className="character" data-region="party" aria-label={`${m.name}: character`}>
-        {/* A thing put on told too: it may take another off (OR-11207). */}
-        {exchange?.act && (exchange.act === 'equip_item' || CharacterPage.grows.has(exchange.act)) && <Told.Happened exchange={exchange} />}
+        {exchange && <Told.Happened exchange={exchange} />}
         {page?.study === 'abilities' ? <div className="study-spread">
           <section className="does" aria-label="Abilities"><CharacterDoes.View member={m} of={of} />
             {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}

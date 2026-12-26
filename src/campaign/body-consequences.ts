@@ -39,7 +39,8 @@ export class BodyConsequences {
       const at = now.peek(b.who).base.level, x = xp.get(b.who), m = mana.get(b.who), l = level.get(b.who);
       return [...x ? [this.moved('experience', b, x), ...this.earned(b, x, at)] : [],
         ...m ? [this.moved('mana', b, m)] : [],
-        ...l ? [{ kind: 'level' as const, who: b.who, name: b.name, level: l.after, handled: 'told' as const }] : []];
+        ...l ? [{ kind: 'level' as const, who: b.who, name: b.name, level: l.after, ...this.grown(b)
+          ? { hp: { gained: this.grown(b), most: b.most } } : {}, handled: 'told' as const }] : []];
     }), ...bodies.flatMap(b => hp.has(b.who) ? this.health(b, hp.get(b.who)!) : []),
     ...bodies.flatMap(b => this.conditions(b, delta))];
   }
@@ -48,11 +49,15 @@ export class BodyConsequences {
     return x.before < next && x.after >= next ? [{ kind: 'level-ready', who: b.who, name: b.name, level: level + 1,
       handled: 'told' }] : [];
   }
+  // The hit points a level taken gave.
+  private static grown(b: Body): number {
+    return b.combat.reduce((n, e) => n
+      + (e.type === 'gain' && e.target === b.who && e.detail.startsWith('level ') ? e.amount ?? 0 : 0), 0);
+  }
   // Hit points moved: told by the part's own last blow, heal or return, where it leaves them as the command did (less
   // what a level taken after it gave, which is the level's); else by the engine, from where that last one left them.
   private static health(b: Body, m: Moved): ActConsequence[] {
-    const last = b.combat.flatMap(e => this.left(e, b.who)).at(-1), grown = b.combat.reduce((n, e) => n
-      + (e.type === 'gain' && e.target === b.who && e.detail.startsWith('level ') ? e.amount ?? 0 : 0), 0);
+    const last = b.combat.flatMap(e => this.left(e, b.who)).at(-1), grown = this.grown(b);
     const amount = m.after - m.before, c = { kind: 'health' as const, who: b.who, name: b.name, amount, left: m.after,
       most: b.most };
     if (last === undefined && grown && amount === grown) { return []; }

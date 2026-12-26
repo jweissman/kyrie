@@ -5,6 +5,7 @@ import { Undertakings } from './undertakings';
 import { Means, type Lead } from './means';
 import { CompanyRecall } from './company-recall';
 import { WayNames } from './way-names';
+import { Words } from './words';
 
 // The threshold of the place the followed aim is about: what bars the way on, and the ways that leave it.
 export class Threshold {
@@ -22,8 +23,7 @@ export class Threshold {
       const barred = e.acts.find(a => a.disabled), way = Threshold.upper(e.way ?? e.name);
       const from = leads.find(l => l.way === e.id)?.from[0], kind = from && campaign?.catalog.find(from.kind)?.name;
       const who = from && EntityIndex.of(all!).byId.get(from.seller)?.name;
-      const called = who?.includes(',') ? `${who},` : who;
-      const had = called && kind ? `; ${called} sells ${ItemNames.called(kind)}` : '';
+      const had = who && kind ? `; ${Words.seller(who)} sells ${ItemNames.called(kind)}` : '';
       if (barred) { return [`${barred.label === 'Go' ? way : barred.label}: ${this.clause(barred.disabled!, all)}${had}`]; }
       return !e.acts.length && e.blocked ? [`${way}: ${this.clause(e.blocked, all)}${had}`] : [];
     });

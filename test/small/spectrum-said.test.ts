@@ -11,6 +11,7 @@ import { Presses } from '../../src/presentation/press';
 import { Emphasis } from '../../src/presentation/emphasis';
 import type { Ground } from '../../src/presentation/glance-types';
 import { RowDepth, type Depth, type Why } from '../../src/frame/row-depth';
+import { SceneTold } from '../../src/frame/scene-told';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 import { ZxSaid } from '../../web/reader/spectrum/zx-said';
 import { ZxRows } from '../../web/reader/spectrum/zx-rows';
@@ -87,5 +88,24 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
       lines: [{ text: 'Two grey shapes stand up.', kind: 'event', now: true }] });
     expect(html).toContain(`<div class="zx-now"><p class="zx-line zx-k-asked">${asked}</p></div>`);
     expect(html.indexOf('Two grey shapes')).toBeLessThan(html.indexOf(asked));
+  });
+  // The painted page shows who is here by their likenesses, and the Spectrum has none: at the store its page named the
+  // keeper nowhere ("a shop page with no row to buy or sell! … Is he out?": the impatient presser, P105; OR-11881).
+  it('says who is here as the company comes in, and not again as it stays', () => {
+    const setting = { kind: 'setting' as const, lines: ['A long low room under the eaves.'], presence: [], held: [],
+      roll: 'Ziven, the storekeeper, is here.' };
+    expect(ZxPlay.part(setting).map(l => l.text)).toEqual([setting.lines[0]!, setting.roll]);
+    expect(ZxPlay.part({ ...setting, look: true })).toEqual([]);
+  });
+  // The engine had said why at each press ("You are hurt: rest before you go on", "To the choir: your aim's way, at a
+  // risk"), drawn on the painted page and in the terminal and never in the Spectrum: the same presser was led round
+  // three times over with no reason (OR-11883).
+  it('says why the gold stops or turns back, what pulls next, and what a perk is for', () => {
+    const said = 'You are hurt: rest before you go on into what you have not seen.';
+    const told = SceneTold.needing([said], [{ kind: 'next', text: 'The yoke' }, { kind: 'asked', text: 'Choose.' }]);
+    expect(told.flatMap(p => ZxPlay.part(p)).map(l => l.text)).toEqual(['The yoke', 'Choose.', said]);
+    // A grave act's own asking is the page's, last of all, and not said twice.
+    const app = { state: { frame: { question: { told, armed: { said: 'Choose.' } } } } } as unknown as ReaderApp;
+    expect(ZxPlay.told(app, app.state.frame!).map(l => l.text)).toEqual(['The yoke', said]);
   });
 });

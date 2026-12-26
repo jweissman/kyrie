@@ -79,7 +79,7 @@ export class ZxPlay {
     const listed = asked ? PlaceQuestion.drawn(asked).filter(c => c !== asked.self) : app.menu.choices;
     const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
     const focus = frame.question?.focus, asking = focus?.kind === 'place' && focus.asking || '';
-    const armed = frame.question?.armed, lit = armed ? Math.max(0, listed.findIndex(c => c.command === armed.command)) : 0;
+    const armed = frame.question?.armed, lit = armed ? Math.max(0, listed.findIndex(c => c.command === armed.command)) : ZxRows.first(rows);
     // The place's question a page at a time, the engine's (PlaceQuestion: four rows at most, OR-8098): drawn as it is,
     // never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}:${asking}`,
@@ -102,7 +102,9 @@ export class ZxPlay {
   // (ToldLines), the dice behind a look the Spectrum does not draw.
   static told(app: ReaderApp, frame: Frame): ZxLine[] {
     const error = ZxPlay.now(app.state.error ? [{ text: app.state.error, kind: 'error' }] : []);
-    return [...error, ...(frame.question?.told ?? []).flatMap(p => ZxPlay.part(p))];
+    const asked = frame.question?.armed?.said;
+    return [...error, ...(frame.question?.told ?? []).filter(p => p.kind !== 'asked' || p.text !== asked)
+      .flatMap(p => ZxPlay.part(p))];
   }
   // Each line as said, marked where the engine's telling names it sure (ToldPart's sure: the Atlas's deep blue beside
   // it, OR-4915), never read from the words here.
@@ -111,6 +113,8 @@ export class ZxPlay {
   }
   // What the last press was answered by (ZxTold).
   private static now(ls: ZxLine[]): ZxLine[] { return ls.map(l => ({ ...l, now: true as const })); }
+  // Every kind the engine tells is drawn or left out here by name, none by default: what the company needs, what pulls
+  // next and what a perk is for had each been told by the engine and drawn on the painted page alone (OR-11883).
   static part(p: ToldPart): ZxLine[] {
     const lines = ZxPlay.lines;
     switch (p.kind) {
@@ -120,12 +124,19 @@ export class ZxPlay {
       case 'dark': return lines('dark', [p.text]);
       case 'happened': return ZxPlay.now(p.lines.map(l => ({ text: ZxPages.plain(l.text), kind: l.kind })));
       case 'life': return lines('presence', [p.text], p.sure);
-      case 'setting': return p.look ? [] : [...lines('place', p.lines, p.sure), ...lines('presence', p.presence)];
+      // Who is here is said, as their likenesses say it on the painted page: a store's page had named its keeper nowhere,
+      // and looked to have no trade in it ("Is he out?": the impatient presser of 26 December, P105; OR-11881).
+      case 'setting': return p.look ? [] : [...lines('place', p.lines, p.sure),
+        ...lines('presence', [...p.presence, ...p.roll ? [p.roll] : []])];
       case 'place': return lines('place', p.lines, p.sure);
       case 'presence': return lines('presence', p.lines);
       case 'goal': return [{ text: `Your first goal: ${ZxPages.plain(p.text)}`, kind: 'goal' }];
       case 'changed': return lines('changed', p.lines);
-      default: return [];
+      // Why the gold stops or turns back, and what is wanted (OR-11883).
+      case 'need': return lines('need', [p.text]);
+      case 'next': return ZxPlay.now(lines('goal', [p.text]));
+      // What a perk asked lets its taker do; a grave act's asking is the page's own (asked), last of all.
+      case 'asked': return lines('asked', [p.text]);
     }
   }
   // Someone talked with: their likeness where they have one, else the place's; the exchange's last lines, and under
@@ -134,12 +145,13 @@ export class ZxPlay {
   static talk(app: ReaderApp): ZxParts {
     const s = app.state, frame = s.frame!, t = frame.question!.talk!, subject = t.talk.subject, face = subject.portrait;
     const depths = (t as { depths?: Depths }).depths;
+    const rows = t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths }));
     const joins = subject.recruit && RecruitSaid.line(subject.name, subject.recruit, frame.screen.purse.coin);
     const lines = [...ZxPlay.said(t.lines, ZxPlay.heard), ...joins ? [{ text: ZxPages.plain(joins), kind: 'line' }] : []];
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
       ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),
-      lines, rows: t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths })), paged: true, lit: 0, back: app.back,
+      lines, rows, paged: true, lit: ZxRows.first(rows), back: app.back,
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   static readonly heard = 6;

@@ -7,6 +7,8 @@ import { Advancement } from '../../src/rules/advancement';
 import { TraitPerks } from '../../src/rules/trait-perks';
 import { Persona } from '../../src/ports/persona';
 import { Traits } from '../../src/ports/traits';
+import { PerkAsked } from '../../src/presentation/perk-asked';
+import type { Screen } from '../../src/presentation/screen-types';
 import { PerkText } from '../../src/presentation/perk-text';
 import { QualityWords } from '../../src/presentation/quality-words';
 import type { Creature } from '../../src/creature';
@@ -112,5 +114,20 @@ describe('a perk for a trait', () => {
     const perks = Object.values(Traits.table()).filter(t => t.category === 'perk');
     expect(perks.filter(t => !TraitPerks.of(t) && !PerkText.row(t)).map(t => t.name)).toEqual([]);
     expect(PerkText.row(perks.find(t => t.name === 'Cleave')!)).toBe('a blow that fells one foe goes on into the next');
+  });
+});
+
+// The level's perks asked as one choice, over their rows (OR-11884: "Take Blade focus" had stood among a shrine's rows
+// with no word that it came of the level, nor that taking it put the other away).
+describe('a level\'s perks', () => {
+  const take = (choice: string) => ({ id: choice, label: `Take ${choice}`, does: 'take_perk', command: `take(${choice})`,
+    binds: { choice } });
+  const told = (perks: string[], who = 0) => PerkAsked.told({ party: ['Tilda', 'Edwy'].map((name, i) => ({ name,
+    acts: i === who ? perks.map(take) : [] })) } as unknown as Screen, perks.map(p => ({ command: `take(${p})` })));
+  it('are asked as a choice of one, and whose they are is said', () => {
+    expect(told(['a', 'b'])).toBe('You have a perk to choose, one of these.');
+    expect(told(['a'])).toBe('You have a perk to choose.');
+    expect(told(['a', 'b'], 1)).toBe('Edwy has a perk to choose, one of these.');
+    expect(told([])).toBeUndefined();
   });
 });

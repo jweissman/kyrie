@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { ItemNames, EntityIndex, ObservationText } from 'kyr-lang';
+import { Words } from './words';
 
 // Where a skill the company lacks is to be had: someone who sells a thing that gives it to whoever carries it (a
 // glossary of the old script, for lore; a ladder, for a climb), and where they keep it (the first the world names).
@@ -23,6 +24,6 @@ export class SkillSources {
     if (!kind) { return undefined; }
     if (!who) { return undefined; }
     const at = place && ObservationText.label(world, place);
-    return `${who}${at ? `, at ${at},` : ''} sells ${ItemNames.called(kind)}.`;
+    return `${at ? `${who.split(/, who(?:se|m)? /)[0]}, at ${at},` : Words.seller(who)} sells ${ItemNames.called(kind)}.`;
   }
 }

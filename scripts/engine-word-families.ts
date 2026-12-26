@@ -135,7 +135,7 @@ export class EngineWordFamilies {
     ['src/presentation/toasts.ts', /NarratorWords\.words\(note\)/, 'said-by-words'],
     ['src/presentation/toasts.ts', /test\(name!\)/, 'shaping'],
     ['src/presentation/toasts.ts', /test\(what\)/, 'articles'],
-    ['src/presentation/words.ts', /\.(exec|test)\((label|said)\)/, 'shaping'],
+    ['src/presentation/words.ts', /\.(exec|test)\((label|said|l)\)/, 'shaping'],
     ['src/narrative/band-names.ts', /\(the\|a\|an\)/, 'articles'],
     ['src/narrative/telling.ts', /said\.includes\(name\)/, 'name-in-words'],
     ['src/narrative/voice-context.ts', /ModuleWriter\.call/, 'world-query'],

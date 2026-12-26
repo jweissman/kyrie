@@ -63,7 +63,11 @@ describe('gold on through a site\'s rooms been to', () => {
     };
     // Nor first down a drop there is no coming back by, quiet though it is (OR-11778).
     for (const [chute, quiet] of [['', /pit/], [' one way', /hall/]] as const) {
-      expect(golden(await at(chute, bears))).toEqual([expect.stringMatching(/hall/)]);
+      const t = await at(chute, bears);
+      expect(golden(t)).toEqual([expect.stringMatching(/hall/)]);
+      // And says why it goes back (the impatient presser of 26 December, P40: "the smooth passage is open to you now",
+      // and the gold back up a level with no word: OR-11883).
+      expect(t.glance.need).toContain('In the pit is a fight you could fall in. Not yet seen: the passage.');
       expect(golden(await at(chute, ''))).toEqual([expect.stringMatching(quiet)]);
     }
   });

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { RowDepth, type Depth } from '../../../src/frame/row-depth';
+import { Words } from '../../../src/presentation/words';
 import { Typography } from '../../../src/presentation/typography';
 import { SecondLooks } from '../second-looks';
 import { KeyLabels } from '../key-labels';
@@ -70,11 +71,7 @@ export class SecondLook {
       const d = asked?.depths?.[c.id];
       return d ? [RowDepth.weighed(d, RowDepths.words(d, () => d.title), { gilded }).costs] : [];
     });
-    return [...new Set(costs.filter(c => c.length).map(c => Typography.curl(SecondLook.sentence(c))))];
-  }
-  // The lines said as one passage, each a sentence.
-  static sentence(lines: readonly string[]): string {
-    return lines.map(l => (/[.!?…:]$/.test(l) ? l : `${l}.`)).join(' ');
+    return [...new Set(costs.filter(c => c.length).map(c => Typography.curl(Words.passage(c))))];
   }
   // The way to a row's look: a mark in the row, in its key's slot, whose tap opens or closes the look and is kept from
   // the row (whose press would take it). Hidden from a reader of the page, who has its words' title.
@@ -100,6 +97,6 @@ export class SecondLook {
       return () => { window.removeEventListener('click', away, true); };
     }, []);
     return <div className="second-look" role="note" data-second-look="">
-      <p>{Typography.curl(SecondLook.sentence(lines))}</p></div>;
+      <p>{Typography.curl(Words.passage(lines))}</p></div>;
   }
 }

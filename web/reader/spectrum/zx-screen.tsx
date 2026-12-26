@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { PageFrame } from '../page-frame';
 import { CommitHold } from '../commit-hold';
+import { PressGuard } from '../press-guard';
 import { ZxPainting } from './zx-painting';
 import { ZxRows, type ZxRow } from './zx-rows';
 import { ZxGrids, type ZxGrid } from './zx-grid';
@@ -95,6 +96,8 @@ export class ZxScreen {
     const latest = useRef<ZxNow>({ parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page });
     latest.current = { parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page };
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
+    // A screen drawn, or a page of it turned, under a hand at rest.
+    useLayoutEffect(() => { PressGuard.rest(); }, [page]);
     ZxAttention.use(shown.rows, lit, light);
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.

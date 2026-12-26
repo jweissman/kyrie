@@ -20,11 +20,18 @@ export class PerkAsked {
     }
     return [];
   }
-  // What is told as the perks are asked: of the one that comes of a trait of theirs, the word it comes from and what it
-  // lets them do (PerkWord); nothing where none of those led does.
+  // What is told as the perks are asked: whose they are, and that they are one choice (two rows had stood in a shrine
+  // with no word that they came of the level or that only one could be had, and taking the second took the first away
+  // unsaid: the impatient presser of 26 December, P101-P104; OR-11884); then of the one that comes of a trait of
+  // theirs, the word it comes from and what it lets them do (PerkWord).
   static told(screen: Screen, primary: readonly { command?: string }[]): string | undefined {
     const led = new Set(primary.map(o => o.command));
-    return screen.party.flatMap(m => this.takes(m.acts)).find(a => led.has(a.command) && this.trait(a))?.about;
+    const [who, own = []] = screen.party.map(m => [m, this.takes(m.acts).filter(a => led.has(a.command))] as const)
+      .find(([, acts]) => acts.length > 0) ?? [];
+    if (!who) { return undefined; }
+    const has = who === screen.party[0] ? 'You have' : `${who.name} has`;
+    const lets = own.find(a => this.trait(a))?.about;
+    return `${has} a perk to choose${own.length > 1 ? `, one of these` : ''}.${lets ? ` ${lets}` : ''}`;
   }
   private static trait(a: Act): boolean { return !!TraitPerks.of(Traits.declared(a.binds?.choice ?? '')); }
   private static takes(acts: readonly Act[]): Act[] {

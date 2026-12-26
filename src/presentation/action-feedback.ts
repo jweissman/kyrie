@@ -397,7 +397,8 @@ export class ActionFeedbackView {
     // The fight's own lines (its page's, or the runner's turns) are given as it said them: each the line made of its
     // event where the act made one so (what it is goes with it), else as said.
     return { ...feedback, immediate: [...told.map(t => ActionFeedbackView.made(feedback, t)),
-      ...feedback.immediate.filter(l => l.witnessed !== undefined || lapsed.has(l.text) || keep.includes(l.text))],
+      ...feedback.immediate.filter(l => l.witnessed !== undefined || (lapsed.has(l.text) && !said.has(l.text))
+        || keep.includes(l.text))],
     events: feedback.events.filter(t => !said.has(t.text)), ...FeedbackSights.unsaid(feedback, said) };
   }
   // A line of the fight's own telling not made of one event is an exchange of it (from its action), a turning point

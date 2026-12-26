@@ -2,6 +2,7 @@ import type { MouseEvent, PointerEvent, ReactNode } from 'react';
 import { Typography } from '../../../src/presentation/typography';
 import { ChoiceRow } from '../stage/choice-row';
 import { HeldPress } from '../held-press';
+import { PressGuard } from '../press-guard';
 import type { Press } from '../../../src/presentation/press';
 import type { Figure } from '../../../src/creation/protocol';
 
@@ -64,5 +65,5 @@ export class ComposedRow {
     return true;
   }
   // Whether the hand has moved since the page changed (see PressGuard): a hand at rest considers nothing it is over.
-  static moved(): boolean { return document.documentElement.dataset.still === undefined; }
+  static moved(): boolean { return PressGuard.points(); }
 }

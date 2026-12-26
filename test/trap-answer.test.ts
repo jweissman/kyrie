@@ -48,7 +48,7 @@ describe('a trap on the way', () => {
   it('says, risked, how much harm it does if it goes off', async () => {
     const s = await Switch.start(), screen = ScreenModel.build(s.campaign);
     const risk = Marks.on(screen, [ChoiceList.ways(screen.exits)])[0]!.choices.find(c => c.risk)!;
-    expect(risk.marks?.find(m => m.kind === 'trap')?.said).toMatch(/If it goes off: about \d+ harm to whoever goes first\./);
+    expect(risk.marks?.find(m => m.kind === 'trap')?.said).toMatch(/If it goes off: about \d+ harm to you\./);
   }, 60000);
 });
 

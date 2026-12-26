@@ -54,6 +54,9 @@ describe('a row\'s intent', () => {
       ['Feel along the wall in the dark — Wenna goes first', 'Feel along the wall in the dark'],
       ['Gek: the coin on the cord round her neck', 'Ask about the coin on the cord'],
       ['Ask the reeve about the sea-gate at Gatesend', 'Ask about the sea-gate at Gatesend'],
+      // Whom, kept by name where what is asked about goes shorter and is still known by it (OR-11881).
+      ['Ask Ziven about the clerk with the chain', 'Ask Ziven about the clerk'],
+      ['Ask Finnan about the way to the old halls', 'Ask about the way to the old halls'],
       ['Collect an old miner\'s pinch-bar for Wenna', 'Collect an old miner\'s pinch-bar'],
       ['Take the fiddle down from over the settle', 'Take the fiddle']];
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }

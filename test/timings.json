@@ -2286,6 +2286,7 @@
     "test/small/writers-words.test.ts": 2300,
     "test/small/yard.test.ts": 2313,
     "test/small/zx-depth-said.test.ts": 273,
+    "test/small/zx-light.test.ts": 520,
     "test/smaller-defects.test.ts": 605,
     "test/spatial-journey-browser.test.ts": 314,
     "test/speaker.test.ts": 846,

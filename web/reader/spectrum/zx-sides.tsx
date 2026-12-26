@@ -6,12 +6,14 @@ import { Words } from '../../../src/presentation/words';
 import { Grave } from '../../../src/presentation/grave';
 import type { ZxRow } from './zx-rows';
 import type { Frame } from '../../../src/creation/protocol';
+import { SheetTold } from '../../../src/frame/sheet-told';
 import { ZxScreen, type ZxGauge, type ZxLine } from './zx-screen';
 import { ZxField, type ZxFieldParts, type ZxFoe } from './zx-field';
 import { ZxTree } from './zx-tree';
 import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
 import { ZxPainting } from './zx-painting';
+import { FightHand } from '../../../src/frame/fight-hand';
 import { RoundsTold } from '../../../src/ui/rounds-told';
 
 // The fight and the book in the Spectrum's templates (OR-2222). The fight, broken apart into three regions on whole
@@ -33,7 +35,8 @@ export class ZxSides {
     // A fight ended has no turn to name (its outcome is the winning side's id, "fighters", never words to show: the
     // painted page names none either); the log says how it ended.
     const turn = combat.whose ?? '';
-    const rows = s.pending ? [] : ZxTree.rows(app, app.menu.sections, { path, go });
+    const rows = s.pending ? [] : combat.outcome || combat.time?.running ? ZxTree.rows(app, app.menu.sections, { path, go })
+      : ZxTree.hand(app, FightHand.asked(frame, app.menu.sections), { path, go });
     return <ZxScreen.View parts={{ kind: 'fight', id: `fight:${combat.turn}:${combat.exchanges.length}:${path.join('/')}`,
       // The engine's head first (CombatScreen.head, OR-7457): its sword in a cell of the machine's graphics and the
       // round in words, as the painted page has it; on a phone the head is clipped from its end.
@@ -109,7 +112,8 @@ export class ZxSides {
       ...m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) }
         : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
       diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
-      lines: first && m ? [...ZxSides.who(m), ...ZxSides.read(app, undefined), ...ZxSides.bonds(frame.screen)] : ZxSides.read(app, s.view === 'company' ? m : undefined),
+      lines: [...first && m ? [...ZxSides.who(m), ...ZxSides.read(app, undefined), ...ZxSides.bonds(frame.screen)]
+        : ZxSides.read(app, s.view === 'company' ? m : undefined), ...ZxSides.done(app)],
       gauges: first && m ? ZxSides.stats(m) : [], rows, ...fixed ? { fixed } : {}, lit: 0, ...rail.length ? { rail } : {},
       ...ZxPlay.asked(frame), back: app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
@@ -122,6 +126,11 @@ export class ZxSides {
       ...m && app.menu.page?.inventory && !app.menu.page.inventory.item ? ZxSides.load(m) : [], ...m && app.menu.page?.of === 'read' ? ZxSides.known(m) : []];
   }
   static readonly last = 6;
+  // What an act done from it came to, as the engine tells it there (SheetTold), last and never out of sight.
+  private static done(app: ReaderApp): ZxLine[] {
+    return app.state.view === 'company' ? SheetTold.lines(app.state.frame!.leaf)
+      .map(text => ({ text: ZxPages.plain(text), kind: 'event', now: true as const })) : [];
+  }
   // A row of a sheet's menu as the machine draws it: its words, what is said of it in the line under the rows.
   private static row(app: ReaderApp, c: Choice): ZxRow {
     const note = c.note ? ZxPages.plain(c.note) : undefined, asks = !!Grave.armed(c, app.state.frame?.question);

@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
-import type { BattleState } from '../model';
+import type { BattleState, CombatEvent } from '../model';
+import { Conditions } from '../ports/conditions';
 import { CombatPresenter } from './combat-presenter';
 
 // What a fight opens on, one rule for the page and the runner: what was seen and said in the moment the company was
@@ -19,7 +20,9 @@ export class FightBegun {
     const history = campaign.history, last = history.length > since ? history.at(-1) : undefined;
     // A try that failed into the fight is said by its roll first, as a word said is (Spoken.rolled): "Tell Morrow he
     // has no right · likely" had opened on his laugh and his axe, no roll said (careful-reader-v3-3, OR-10120).
-    const seen = [...last ? this.rolls(campaign, last) : [],
+    // And a light that ran out in it, before a blow: the page had opened with everyone in the dark and no word why, and
+    // the candle's end was told ten presses later, the fight won (impatient-presser-v3-7, P125 and P135; OR-11888).
+    const seen = [...last ? [...this.rolls(campaign, last), ...this.lapsed(campaign, last)] : [],
       ...(last?.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text),
       ...(last?.response ? [last.response] : [])];
     if (seen.length) { return this.once(seen); }
@@ -37,14 +40,26 @@ export class FightBegun {
   }
   // The checks an act made before any fight of its own, each as its roll is told (CombatPresenter's check).
   static rolls(campaign: CampaignView, event: CampaignEvent): string[] {
+    return this.worded(campaign, this.before(event).filter(e => e.type === 'check'));
+  }
+  // What ran out in it before any fight of its own: a light, a ward.
+  private static lapsed(campaign: CampaignView, event: CampaignEvent): string[] {
+    return this.worded(campaign, this.before(event).filter(e => e.type === 'expire'
+      && Conditions.of(e.detail)?.lifetime === 'persistent'));
+  }
+  private static before(event: CampaignEvent): CombatEvent[] {
     const combat = event.combat ?? [], fought = combat.findIndex(e => e.type === 'initiative');
-    const checks = combat.slice(0, fought < 0 ? combat.length : fought).filter(e => e.type === 'check');
-    if (!checks.length) { return []; }
-    const ids = checks.flatMap(e => 'actor' in e && e.actor ? [e.actor] : []);
-    const state = { you: campaign.readout?.partyIds[0], combatants: ids.map(id => ({ id,
+    return combat.slice(0, fought < 0 ? combat.length : fought);
+  }
+  private static worded(campaign: CampaignView, events: CombatEvent[]): string[] {
+    if (!events.length) { return []; }
+    const ids = events.flatMap(e => ['actor', 'target'].flatMap(k => {
+      const id = (e as unknown as Record<string, unknown>)[k]; return typeof id === 'string' ? [id] : [];
+    }));
+    const state = { you: campaign.readout?.partyIds[0], combatants: [...new Set(ids)].map(id => ({ id,
       name: this.named(campaign, id) })) } as unknown as BattleState;
     // A sentence, as the narrator draws it: "the pedlar makes …" opens one with "The" (OR-10120).
-    return checks.map(e => CombatPresenter.format(e, state)).map(l => `${l.charAt(0).toUpperCase()}${l.slice(1)}`);
+    return events.map(e => CombatPresenter.format(e, state)).map(l => `${l.charAt(0).toUpperCase()}${l.slice(1)}`);
   }
   private static named(campaign: CampaignView, id: string): string {
     return campaign.readout?.creatures.find(c => c.id === id)?.name

@@ -33,6 +33,13 @@ export class FightHand {
     const hand = this.hand(sections, timed), at = threshold && this.opening(sections);
     return at ? { levels: { ...hand.levels, [this.threshold]: [at] }, opens: this.threshold } : hand;
   }
+  // The hand as the engine asks it (Question.hand), else as it is worked out from the fight's sections: one hand for
+  // every dress. The Spectrum had listed the raw kinds of move in its own order, so that the site's own page had no
+  // Engage or Flee at the start, and no move of the fighter's own by its name (OR-11889; DR-005, DR-006).
+  static asked(frame: { question?: { hand?: Hand }; combat?: { threshold?: unknown; time?: unknown } } | undefined,
+    sections: Section[]): Hand {
+    return frame?.question?.hand ?? this.of(sections, !!frame?.combat?.threshold, !!frame?.combat?.time);
+  }
   // The fight's threshold (OR-10899, DR-378): Engage, which turns to the hand's first rows, and the way out; a call to
   // yield besides, where the foes themselves would hear one. None where there is no way out to choose.
   private static opening(sections: Section[]): HandPage | undefined {
@@ -40,7 +47,7 @@ export class FightHand {
     const active = this.choices(sections, 'tempo')[0];
     const round = { id: this.rounds, label: 'Fight by rounds', tone: 'ability' as const };
     return flee && { title: '', rows: [{ id: this.engage, label: 'Engage', tone: 'ability' as const,
-      ...active ? { command: active.command, note: 'in active time' } : {} }, flee,
+      ...active ? { command: active.command, note: 'in active time', ...active.note ? { about: active.note } : {} } : {} }, flee,
       ...this.choices(sections, 'words'), ...active ? [round] : []].slice(0, this.room),
     to: { [this.engage]: this.top, ...active ? { [this.rounds]: this.top } : {} } };
   }

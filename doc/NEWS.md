@@ -143,6 +143,11 @@ unchanged: would a player willingly make a fifth expedition?
 - **The nights read again:** the world gate had read nothing for two, its walker casting Light on a hurt companion over
   and over (OR-11683); the health page had not been written for three (OR-11680). The gold's kept lives are sixteen, no
   two alike, where twenty had been twelve (OR-11860).
+- **What the engine says, the site's own page draws:** why the gold stops or turns back, what a perk is for, what pulls
+  next, who keeps a store, and a fight's first question, Engage or Flee, with the best moves by name (OR-11883,
+  OR-11889). A blind player's failed run of 26 December came down to these: seven of its nine faults.
+- **Told where it happens:** what a wand or a draught did, on the page it was used from; a light that ran out, as the
+  fight in the dark begins; the hit points a level gave (OR-11887, OR-11888, OR-11884).
 
 ## Next to land
 

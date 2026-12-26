@@ -7,6 +7,7 @@ import { Means } from './means';
 import { PresenterNode } from './presenter-graph';
 import { VisitedPlaces } from './visited-places';
 import { CompanySenses } from './company-senses';
+import { Words } from './words';
 
 // What shuts the company out of where its aim goes, met there already: a thing on the only known way that bars it
 // (the muniment-press door, locked), that the company has stood before and has nothing to open (not one of its
@@ -160,7 +161,7 @@ export class Shut {
       return `${Shut.upper(s.name)} bars the way: it wants ${list}. ${by}.`;
     }
     const who = s.from[0] && (byId.get(s.from[0].seller)?.name ?? s.from[0].seller);
-    const sold = s.from[0] && `; ${who!.includes(',') ? `${who},` : who} sells ${
+    const sold = s.from[0] && `; ${Words.seller(who!)} sells ${
       ItemNames.called(Means.item(campaign.catalog, s.from[0].kind) ?? s.from[0].kind)}`;
     return `${Shut.upper(s.name)} bars the way: it wants ${list}, and the company has none`
       + ` of them${sold ?? ''}.`;

@@ -26,6 +26,17 @@ export class Words {
   }
   // A noun's plural, as Counted makes it (wolf, wolves).
   static plural(noun: string): string { return Counted.plural(noun); }
+  // Someone who sells a thing, before "sells": by name and trade, never the rest their name says of them ("Ziven,
+  // keeper of the store at Brookland, who sells what the woods ask for and buys what comes out of them, sells iron
+  // spikes").
+  static seller(name: string): string {
+    const said = name.split(/, who(?:se|m)? /)[0]!;
+    return said.includes(',') ? `${said},` : said;
+  }
+  // Lines said as one passage, each a sentence.
+  static passage(lines: readonly string[]): string {
+    return lines.map(l => (/[.!?…:]$/.test(l) ? l : `${l}.`)).join(' ');
+  }
   static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   // One's own thing, spoken of again: "the longsword" of "a longsword"; a name of its own as it is ("Aphrodite").
   static definite(name: string): string { return name.replace(/^(a|an|some) /i, 'the '); }

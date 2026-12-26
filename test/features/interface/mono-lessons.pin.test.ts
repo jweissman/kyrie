@@ -9,6 +9,7 @@ import { Notices } from '../../../web/reader/notices';
 import { SecondLook } from '../../../web/reader/stage/second-look';
 import { RowDepth } from '../../../src/frame/row-depth';
 import { Depth } from '../../../src/topology/depth';
+import { Words } from '../../../src/presentation/words';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's lessons on the painted
@@ -66,7 +67,7 @@ describe('Interface › The Spectrum\'s lessons on the painted page', () => {
     SecondLook.looks.toggle('row', screen, [depth.title]);
     expect(SecondLook.looks.said(screen)).toEqual([depth.title]);
     SecondLook.looks.elsewhere();
-    expect(SecondLook.sentence(['Look for your father', 'To learn: who took the cart.'])).toBe(
+    expect(Words.passage(['Look for your father', 'To learn: who took the cart.'])).toBe(
       'Look for your father. To learn: who took the cart.');
   });
   it('says how deep in levels', () => {

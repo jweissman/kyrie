@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Journey } from '../../src/session/journey';
 import type { CreatureStore } from '../../src/creature-store';
+import { ChoiceList } from '../../src/presentation/choice-list';
+import { Marks } from '../../src/presentation/marks';
+import { ScreenModel } from '../../src/ui/screen-model';
 
 // Who goes first, asked only where it matters (OR-1873, the cold-play review's Wave 2): a hazard on a way is risked by
 // one row where what it would do is said alike whoever goes first, the most whole of the company named on it; where it
@@ -39,5 +42,16 @@ describe('who goes first at a hazard', () => {
     const t = await Tiny.start(arch(6), { horizon: ['probing'], party: two });
     hurt(t, 0, 3);
     expect(risks(t).map(l => /— (\w+) goe?s? first/.exec(l)?.[1]).sort()).toEqual(['Reed', 'you']);
+  });
+  // "Risk the humming thing — Edwy goes first", and under it "You have 5 left: it could kill", Edwy whole (the
+  // impatient presser of 26 December, P72 and P75; OR-11885).
+  it('is warned of the harm to the one who goes, against what they have left', async () => {
+    const t = await Tiny.start(arch(6), { horizon: ['probing'], party: two });
+    hurt(t, 0, 3);
+    const screen = ScreenModel.build(t.session.campaign);
+    const warned = Marks.on(screen, [ChoiceList.ways(screen.exits)])[0]!.choices.flatMap(c => [c, ...c.children ?? []])
+      .flatMap(c => c.marks?.filter(m => m.kind === 'trap').map(m => m.said.slice(m.said.indexOf('If it goes off'))) ?? []);
+    expect(warned.sort()).toEqual(['If it goes off: about 6 harm to Reed.',
+      'If it goes off: about 6 harm to you. You have 3 left: it could kill.']);
   });
 });

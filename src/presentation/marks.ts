@@ -30,12 +30,19 @@ export class Marks {
       ...c.children ? { children: c.children.map(k => this.marked(k, s, here)) } : {} };
   }
   // What a trap does if it goes off, against the company: risked blind, a novice had died of four harm in one round
-  // (the product-design review's PD-01).
-  private static harm(exit: ExitRow | undefined, screen: Screen): string {
+  // (the product-design review's PD-01). Against the one the row sends first, by name, where it says who; else the
+  // weakest ("Risk the humming thing — Edwy goes first", and under it "You have 5 left: it could kill", Edwy whole:
+  // the impatient presser of 26 December, P72, P75; OR-11885).
+  private static harm(exit: ExitRow | undefined, screen: Screen, act?: Act): string {
     if (!exit?.harm) { return ''; }
-    const n = Math.round(exit.harm), weakest = screen.party.filter(m => m.hp > 0).sort((a, b) => a.hp - b.hp)[0];
-    const said = `If it goes off: about ${n} harm to whoever goes first.`;
-    return weakest && n >= weakest.hp ? `${said} ${weakest === screen.party[0] ? 'You have' : `${weakest.name} has`} ${weakest.hp} left: it could kill.` : said;
+    const n = Math.round(exit.harm), who = new Set(Object.values(act?.binds ?? {}));
+    const first = screen.party.find(m => who.has(m.ref ?? m.id)), at = first ? this.named(first, screen, ['you', '']) : 'whoever goes first';
+    const least = first ?? screen.party.filter(m => m.hp > 0).sort((a, b) => a.hp - b.hp)[0];
+    const said = `If it goes off: about ${n} harm to ${at}.`;
+    return least && n >= least.hp ? `${said} ${this.named(least, screen, ['You have', ' has'])} ${least.hp} left: it could kill.` : said;
+  }
+  private static named(m: Screen['party'][number], screen: Screen, [you, after]: readonly [string, string]): string {
+    return m === screen.party[0] ? you : `${m.name}${after}`;
   }
   // Every mark one choice carries, the gravest first.
   static of(c: Choice, s: Section, here: Here): Mark[] {
@@ -51,7 +58,7 @@ export class Marks {
     // A risk is asked about before it is taken, as what cannot be undone is: a wrong word on a speaking door, chosen
     // for something else, had killed a company (the owner's play, 31 October).
     else if (c.risk && c.command) {
-      marks.push({ kind: 'trap', said: [exit?.hazard ?? 'It could go wrong.', this.harm(exit, here.screen)].join(' ').trim(),
+      marks.push({ kind: 'trap', said: [exit?.hazard ?? 'It could go wrong.', this.harm(exit, here.screen, act)].join(' ').trim(),
         ask: true });
     }
     if (c.gutters && c.command) { marks.push({ kind: 'gutters', said: c.gutters, ask: true }); }

@@ -102,11 +102,7 @@ export class FightMoves {
       </div>
     </div>;
   }
-  // The hand as the engine asks it (Question.hand), else as the engine works it out from the fight's sections.
-  static hand(app: ReaderApp): Hand {
-    const frame = app.state.frame;
-    return frame?.question?.hand ?? FightHand.of(app.menu.sections, !!frame?.combat?.threshold, !!frame?.combat?.time);
-  }
+  static hand(app: ReaderApp): Hand { return FightHand.asked(app.state.frame, app.menu.sections); }
   // Whom to aim at, asked in place of the hand's rows (OR-1296; OR-116's targets beside the act had become a second
   // menu under the first): each the act's own target, with how likely it is, as well as the reticle on its card. The
   // hand's own composition, as a kind opened is: the targets in the menu's place, where the hand's rows stood, and the

@@ -1,0 +1,315 @@
+> look
+> look
+> shot
+> press #1
+> look
+> shot
+> press New Game
+> press A new life, at once
+> shot
+> press Go on
+> shot
+> press Go on
+> shot
+> press Keep the keeper
+> shot
+> press Go on
+> shot
+> press Resolve to search
+> shot
+> press To the fallen stones
+> shot
+> press Search here
+> shot
+> press Collect the dead
+> shot
+> press Down to the stair
+> shot
+> press Talk to someone
+> shot
+> press Ask Edwy
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> press Ask about his brother
+> shot
+> press Take your leave
+> shot
+> press Light a torch
+> shot
+> press Into the old halls
+> shot
+> press To the hall of doors
+> shot
+> press Face the little dragons
+> shot
+> press Attack
+> shot
+> press To the echoing gallery
+> shot
+> press Attack the centipedes
+> shot
+> press Gather up the coins
+> shot
+> press To the head of the stair
+> shot
+> press Attack the door-spider
+> shot
+> press Strike with the battleaxe
+> shot
+> key Enter
+> shot
+> press Lift the settled door
+> shot
+> press Gather up the coins
+> shot
+> press Down to the foot
+> shot
+> press People, things
+> shot
+> press Talk to Jocelin
+> shot
+> press Ask him to come
+> shot
+> key Enter
+> shot
+> press Look closely at the carved
+> shot
+> press Push the switch
+> shot
+> press Edwy: light
+> shot
+> press People, things
+> shot
+> press Hold Edwy
+> shot
+> press To the hall of doors
+> shot
+> key d
+> shot
+> press Look closely at the wire
+> shot
+> press Hook the wire
+> shot
+> press To the listening-room
+> shot
+> press Attack the rats
+> shot
+> press Engage in active time
+> shot
+> look
+> press Company orders
+> shot
+> press Company, strike
+> shot
+> look
+> press Strike with the battleaxe
+> shot
+> press Midden rat 2
+> shot
+> look
+> press Company orders
+> shot
+> press Company, strike
+> shot
+> key Enter
+> shot
+> press Prod the stone casket
+> shot
+> press Put an ear
+> shot
+> press Press the word
+> shot
+> press Take a stone flute
+> shot
+> press Light a candle
+> shot
+> press To the foot of the stair
+> shot
+> press To the choir
+> shot
+> press To the choir
+> shot
+> press Cleave
+> shot
+> press Strike with the battleaxe
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> press People, things
+> shot
+> press Break through
+> shot
+> press More ways
+> shot
+> press To the walled vestry
+> shot
+> press Gather up
+> shot
+> press Read the cantor
+> shot
+> press Yourself
+> shot
+> press Your character
+> shot
+> press What Tilda carries
+> shot
+> press More
+> shot
+> press A wand of cure
+> shot
+> press Use on yourself
+> shot
+> press Use on yourself
+> shot
+> key Escape
+> shot
+> key Escape
+> shot
+> press Back to the scene
+> shot
+> press Time
+> shot
+> press Next page
+> shot
+> press Back
+> shot
+> key Escape
+> shot
+> key Escape
+> shot
+> press Back
+> shot
+> press To the landing
+> shot
+> press To the shrine
+> shot
+> press Talk to Clovis
+> shot
+> press Trade
+> shot
+> press Ask for a dressing
+> shot
+> key Escape
+> shot
+> press Take your leave
+> shot
+> key q
+> shot
+> key q
+> shot
+> press Take Blade focus
+> shot
+> press To Ziven's store
+> shot
+> press Ways, people
+> shot
+> press Back
+> shot
+> press Ask about the clerk
+> shot
+> press Say you wanted more light
+> shot
+> press Trade
+> shot
+> press Sell the dead man
+> shot
+> press Buy
+> shot
+> press A torch
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> press A ration
+> shot
+> key Enter
+> shot
+> key p
+> shot
+> press #7
+> shot
+> press Take your leave
+> shot
+> press Set out for the old halls
+> shot
+> press To the choir
+> shot
+> press To the singing-school
+> shot
+> press Face the cursed
+> shot
+> press Tell the cursed
+> shot
+> press More
+> shot
+> press Fight this turn
+> shot
+> key Enter
+> shot
+> press Defend
+> shot
+> press Taunt
+> shot
+> press Abilities
+> shot
+> press Cleave
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> press Light a torch
+> shot
+> press Back to the choir
+> shot
+> press Look closely at the humming
+> shot
+> press Knock it over
+> shot
+> press To the cantors
+> shot
+> press Things and time
+> shot
+> press Rest six hours
+> shot
+> press Rest six hours
+> shot
+> press Attack the walking dust
+> shot
+> press Attack the walking dust
+> shot
+> press Strike with the battleaxe
+> shot
+> press Strike with the longsword
+> shot
+> press Abilities
+> shot
+> press Cleave
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> key Enter
+> shot
+> look

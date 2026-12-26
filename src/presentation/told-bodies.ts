@@ -4,6 +4,7 @@ import { CombatPresenter } from './combat-presenter';
 import type { ToldLine } from './told-consequences';
 import { LastingTold } from './lasting-told';
 import { SecondPerson } from 'kyr-lang';
+import { Counted } from '../counted';
 
 type Level = Extract<ActConsequence, { kind: 'level-ready' | 'level' }>;
 // What a command did to the company's bodies, told by the engine (BodyConsequences, OR-10210): a level earned, in the
@@ -33,7 +34,10 @@ export class ToldBodies {
     switch (c.kind) {
       case 'level-ready': return `${this.you(party, c.who) ? 'you are' : `${c.name} is`} ready for level ${c.level},`
         + ' taken at the next sheltered rest';
-      case 'level': return `${this.you(party, c.who) ? 'you reach' : `${c.name} reaches`} level ${c.level}`;
+      // With what it gave their health, which the next fight's first page alone had shown (15 at full, then 27: the
+      // impatient presser of 26 December, P99 and P125; OR-11884).
+      case 'level': return `${this.you(party, c.who) ? 'you reach' : `${c.name} reaches`} level ${c.level}${c.hp
+        ? `: ${Counted.many(c.hp.gained, 'more hit point')}, ${c.hp.most} in all` : ''}`;
       case 'health': return this.round(c) ? undefined : this.health(c, this.you(party, c.who));
       case 'condition': return this.condition(c, party);
       default: return undefined;

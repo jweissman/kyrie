@@ -47,9 +47,16 @@ export class PressGuard {
   static changed() {
     CommitHold.free(); PressTwice.clear();
     if (PressGuard.began !== undefined) { PressGuard.began = PressGuard.stale; }
+    PressGuard.rest();
+  }
+  // The hand as it rests while what is under it changes, a lens or a turned page as much as a new frame: it has pointed
+  // at none of what is drawn there now, until it moves.
+  static rest() {
     PressGuard.rested = { ...PressGuard.hand };
     document.documentElement.dataset.still = '';
   }
+  // Whether the hand has moved, or pressed, since then: what a row under it asks before it takes the light.
+  static points(): boolean { return document.documentElement.dataset.still === undefined; }
   private static moved(x: number, y: number) {
     PressGuard.hand = { x, y };
     const r = PressGuard.rested, root = document.documentElement;

@@ -60,7 +60,7 @@ const said = (leaf: Leaf) => (leaf.toasts ?? []).map(x => `${x.id}: ${x.text}`);
 const part = (consequences: ActConsequence[], more: Partial<CampaignEvent> = {}) => ({ action: 'deed(party)',
   result: 'success', elapsed: 1, changes: [], combat: [], consequences, ...more }) as CampaignEvent;
 const view = (ids: string[], history: CampaignEvent[] = []) => ({ readout: { partyIds: ids }, history,
-  operator: () => undefined, module: { entities: [{ id: 'cyril_body', creatureId: 'cyril', name: 'Cyril, a fool' }] } }) as unknown as
+  operator: () => undefined, changed: () => ({ relations: new Set(), measures: new Set(), changes: [] }), module: { entities: [{ id: 'cyril_body', creatureId: 'cyril', name: 'Cyril, a fool' }] } }) as unknown as
   Parameters<typeof Toasts.of>[0];
 const asked = (said: string) => ({ exchange: { said, lines: [], notes: [], tone: 'act' } }) as unknown as Partial<Leaf>;
 const of = (event: CampaignEvent, ids = ['tam'], leaf: Partial<Leaf> = {}) => Toasts.of(view(ids), event, leaf as Leaf)
@@ -198,7 +198,7 @@ describe('what an act came to', () => {
     expect(c.history[from]!.consequences?.some(o => 'of' in o && o.of === 'rations')).toBe(true);
     // Told by its last leg alone (the page's one line of it), it is said; told with what its legs brought (the
     // terminal's: Travel.way), the line that says it is enough.
-    expect(Toasts.of(c, c.history.at(-1)!, {} as Leaf).map(x => x.text)).toEqual(['−1 ration (2 now)']);
+    expect(Toasts.of(c, c.history.at(-1)!, {} as Leaf).map(x => x.text)).toEqual(['A ration eaten (2 left)']);
     const way = Travel.way(t.session.journeyed!).map(l => ({ ...l, kind: 'change' as const }));
     expect(way.map(l => l.text)).toEqual(['You eat a ration (2 left).']);
     expect(Toasts.of(c, c.history.at(-1)!, { exchange: { lines: way, notes: [], tone: 'act' } })).toEqual([]);

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
+import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 import { RegionLand } from '../../src/world/region-land';
 
 // Whoever a deep site's dead are heard to quote is no near-namesake of the golden route's people (cold play 4,
@@ -18,5 +19,16 @@ describe('the names a deep site\'s dead quote', () => {
       .flatMap(f => [...readFileSync(`data/generation/deep/${f}`, 'utf8').matchAll(/\b([A-Z][a-z]+) says\b/g)].map(m => m[1]!));
     expect(quoted.length).toBeGreaterThan(0);
     expect(quoted.flatMap(q => cast.filter(c => RegionLand.confusable(q, c)).map(c => `${q} ~ ${c}`))).toEqual([]);
+  });
+});
+
+// The shaft a level's air comes by has a room at its foot and a head in the woods: a page headed "the sounding-shaft"
+// had led "Up to the sounding-shaft" (OR-11894).
+describe('a deep\'s way out by its shaft', () => {
+  it('is called one thing below and another above', () => {
+    const named = Object.values(DeepPurposes.all).flatMap(p => p.woods?.top
+      ? [{ top: p.woods.top, below: p.roles.vent?.names ?? [] }] : []);
+    expect(named.length).toBeGreaterThan(0);
+    expect(named.filter(n => n.below.includes(n.top))).toEqual([]);
   });
 });

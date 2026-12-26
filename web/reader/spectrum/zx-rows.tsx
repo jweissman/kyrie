@@ -2,6 +2,7 @@ import type { Press } from '../../../src/presentation/press';
 import { Presses } from '../../../src/presentation/press';
 import type { Attested } from '../../../src/presentation/attest';
 import { HeldPress } from '../held-press';
+import { PressGuard } from '../press-guard';
 import { RowWords } from '../stage/row-words';
 import type { Figure } from '../../../src/creation/protocol';
 import { FigureMark } from '../../../src/presentation/figure-mark';
@@ -64,6 +65,9 @@ export class ZxRows {
   // A mark's one colour: the first tone of what it bears (a cell has one ink).
   static tone(mark: Attested | undefined): string | undefined { return mark?.tone ?? undefined; }
   static held(row: ZxRow): boolean { return Presses.held(row.press); }
+  // The row the light is on as a screen comes: the first with something still to give, a question already answered or a
+  // row that cannot be taken passed over (Enter pressed again had asked the same question again), else the first.
+  static first(rows: readonly ZxRow[]): number { return Math.max(0, rows.findIndex(r => !r.spent && !r.shut)); }
   // The Atlas's indicator may be a gradient, even a flowing one (the owner, 1 December: "this is allowed to be a
   // gradient, even a flowing one, on every platform"; the dress's third exception, spectrum.css): a bar of several
   // opportunities is a gradient of their colours, top to bottom and round again, that flows down it once in `flows`
@@ -97,6 +101,9 @@ export class ZxRows {
   static Row({ row, n, lit, armed, taken = 0, pressed = false, onLight, onRead = onLight }: { row: ZxRow; n: number;
     lit: boolean; armed: boolean; taken?: number; pressed?: boolean; onLight: () => void; onRead?: () => void }) {
     if (RowWords.signed(row.label)) { RowWords.unsigned(row.id, 'ZxRows.Row'); }
+    // The hand lights the row it comes to, or moves on, and none that a new screen drew under it at rest (IG-17): the
+    // screen's last row, where the hand had pressed "Go on", had been lit for the one it leads with (OR-11880).
+    const come = () => { if (PressGuard.points()) { onLight(); } }, hand = { onMouseEnter: come, onMouseMove: come };
     const handlers = HeldPress.use(row.press, { choice: row.id, read: () => { onRead(); row.read?.(); },
       take: row.go }, taken);
     const many = (row.tones?.length ?? 0) > 1, step = ZxRows.useFlow(many);
@@ -115,9 +122,9 @@ export class ZxRows {
       + `${f ? ' figured' : ''}${pressed ? ' pressed' : ''}`;
     if (row.href) {
       return <a className={cls} href={row.href} target="_blank" rel="noopener" data-row={row.id} data-n={n}
-        onMouseEnter={onLight} onFocus={onLight}>{inside}</a>;
+        {...hand} onFocus={onLight}>{inside}</a>;
     }
-    return <button type="button" className={cls} data-control="zx-row" data-row={row.id} data-n={n} onMouseEnter={onLight} onFocus={onLight}
+    return <button type="button" className={cls} data-control="zx-row" data-row={row.id} data-n={n} {...hand} onFocus={onLight}
       {...row.shut ? { 'aria-disabled': true } : handlers} {...row.tone ? { 'data-tone': row.tone } : {}}>{inside}</button>;
   }
 }

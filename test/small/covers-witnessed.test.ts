@@ -59,7 +59,8 @@ describe('a rest', () => {
     const { flow, of } = await played(t, t.campaign.offered().find(o => o.id.startsWith('rest('))!.id);
     expect(handled(of)).toEqual(expect.arrayContaining(['spent told', 'level told', 'health covered', 'condition told']));
     const once = (r: RegExp) => expect(flow.filter(l => r.test(l)), String(r)).toHaveLength(1);
-    once(/^You eat a ration \(none left\)\.$/); once(/^You reach level 2\.$/); once(/no longer weary/);
+    once(/^You eat a ration \(none left\)\.$/); once(/no longer weary/);
+    once(/^You reach level 2: [a-z\d ]+ more hit points?, \d+ in all\.$/);
     once(/^You recover .*HP/);
   }, 20000);
 });

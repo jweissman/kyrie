@@ -1,4 +1,4 @@
-import { EntityIndex } from 'kyr-lang';
+import { Delta, EntityIndex } from 'kyr-lang';
 import { CampaignReading } from './campaign-reading';
 import { DungeonCrossed } from './dungeon-crossed';
 import { NarratorWords } from './narrator-words';
@@ -6,6 +6,7 @@ import { PlayerView } from './player-view';
 import { ToldBodies } from './told-bodies';
 import { ToldConsequences } from './told-consequences';
 import { ToldRegard } from './told-regard';
+import { ToldSearch } from './told-search';
 import { Words } from './words';
 import type { Exchange, ExchangeLine, Leaf, Told } from './narrator';
 
@@ -38,7 +39,8 @@ export class Toasts {
       of: ToldConsequences.all(e).filter(c => !drawn.has(JSON.stringify(c)) && !Toasts.fought(e, c)) }));
     const of = units.flatMap(u => u.of);
     const out = [...DungeonCrossed.of(campaign.module, units.map(u => u.event), e => campaign.changed(e)),
-      ...this.held(of, this.things(of, drawn)), ...this.grown(of, party, this.why(units)), ...this.bodies(of, party),
+      ...this.held(of, this.things(of, drawn), units.some(u => Toasts.ate(campaign, u))),
+      ...this.grown(of, party, this.why(units)), ...this.bodies(of, party),
       ...this.people(of), ...this.regard(of), ...this.noted(of, party, leaf.exchange),
       ...this.rolled(campaign, units, leaf.exchange?.said)];
     return out.sort((a, b) => this.order.indexOf(a.kind) - this.order.indexOf(b.kind));
@@ -64,7 +66,9 @@ export class Toasts {
   // Coin and goods, each a sum with what is left of it now; and coin given for something, or had for it, in the same
   // act said for that, the two one toast ("−3 coin for a lantern"). Got and paid alike in one act comes to nothing, and
   // is still said: it changed hands, and no line drawn has it.
-  private static held(of: readonly Come[], things: readonly Toast[]): Toast[] {
+  // ate: that a meal was had, its ration said to be eaten and not only gone ("−1 ration (0 now)", come into Brookland:
+  // "no word of who ate it or why", the impatient presser of 26 December, P95; OR-11886).
+  private static held(of: readonly Come[], things: readonly Toast[], ate: boolean): Toast[] {
     const by = new Map<string, Sum>();
     for (const c of of) {
       if (!('of' in c)) { continue; }
@@ -79,8 +83,15 @@ export class Toasts {
         : this.sum(purse, purse.name, 'paid') };
     return [...coin ? [coin] : [], ...[...by].filter(([, x]) => x !== purse && !swapped.some(y => y.of === x.of))
       .map(([id, x]) => ({ id: `goods:${id}`, kind: 'goods' as const, of: x.of,
-        text: this.sum(x, (Math.abs(x.n) || x.got) === 1 ? x.name : Words.plural(x.name), 'spent') })),
+        text: ate && x.n < 0 && ToldSearch.food(id) ? this.eaten(x)
+          : this.sum(x, (Math.abs(x.n) || x.got) === 1 ? x.name : Words.plural(x.name), 'spent') })),
     ...things.filter(t => !swapped.some(x => x.of === t.of))];
+  }
+  private static ate(campaign: Parameters<typeof ToldConsequences.of>[0], u: Unit): boolean {
+    return u.of.some(c => 'of' in c && ToldSearch.food(c.of)) && Delta.named(campaign.changed(u.event), 'nextMeal').length > 0;
+  }
+  private static eaten(x: Sum): string {
+    return `${x.n === -1 ? 'A ration' : Words.upper(Words.many(-x.n, 'ration'))} eaten (${x.left || 'none'} left)`;
   }
   private static sum(x: Sum, name: string, away: 'paid' | 'spent'): string {
     return x.n ? `${this.signed(x.n)} ${name} (${x.left} now)` : `${x.got} ${name} got and ${away}`;

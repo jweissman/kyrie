@@ -29,17 +29,24 @@ export interface WrittenForecast { canon: string; value: Reckoning }
 export class ForecastScopes {
   static readonly open = 8;
   private readonly games = new Map<string, Scope>();
+  // What was last said of each band, by game: whatever rules it is played by, and whatever is reckoned beside it.
+  private readonly said = new Map<string, Scope['causes']>();
   now: Scope = ForecastScopes.fresh();
   // The game reckoned now, by its world and its life, and the rules it is reckoned by.
   within(game: string, rules: number): number {
-    const owner = `${game}:${rules}`, was = this.now;
-    if (was.owner === owner) { return rules; }
-    // What was last said of each band, and foreseen of who stands before whom, is the game's now reckoned alone.
+    const owner = `${game}:${rules}`;
+    if (this.now.owner === owner) { return rules; }
+    // Who stands before whom, foreseen, is read of the game now reckoned alone; what was last said of each band is the
+    // game's own, there again when it is turned back to: another reckoning ahead in the same process had taken it, and
+    // wolves went from grave to hard with no word why (the experience gate's walk of the gold, OR-11681).
     const { causes, foreseen } = ForecastScopes.fresh(), kept = this.games.get(owner) ?? ForecastScopes.fresh(owner);
-    this.now = Object.assign(kept, { game, foreseen, causes: was.game === game ? was.causes : causes });
-    this.games.delete(owner); this.games.set(owner, kept);
-    if (this.games.size > ForecastScopes.open) { this.games.delete(this.games.keys().next().value!); }
+    this.now = Object.assign(kept, { game, foreseen, causes: this.said.get(game) ?? causes });
+    ForecastScopes.keep(this.games, owner, kept); ForecastScopes.keep(this.said, game, this.now.causes);
     return rules;
+  }
+  private static keep<T>(of: Map<string, T>, key: string, value: T): void {
+    of.delete(key); of.set(key, value);
+    if (of.size > ForecastScopes.open) { of.delete(of.keys().next().value!); }
   }
   // The game reckoned now is begun, or taken up again: how its fights go is as it was, but what was last said of each
   // band was said to whoever played it before. A life begun on the same seed as the one before it in the same tab had
@@ -55,7 +62,7 @@ export class ForecastScopes {
       this.now.reckoned.set(ForecastKeys.id(key), ForecastKeys.canonical(key), value);
     }
   }
-  forget(): void { this.games.clear(); this.now = ForecastScopes.fresh(); }
+  forget(): void { this.games.clear(); this.said.clear(); this.now = ForecastScopes.fresh(); }
   private static fresh(owner?: string): Scope {
     return { ...owner ? { owner } : {}, reckoned: new ForecastKept(200),
       verdicts: new ForecastKept(200), asked: new ForecastKept(200), doubted: new ForecastKept(200),

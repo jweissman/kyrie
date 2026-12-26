@@ -428,10 +428,10 @@ export class ScreenModel {
 
   // How far a companion is from the next level, and what it brings: in a sentence, and as what it is (AR-05).
   private static progress(level: number, have: number, next: string[]): Pick<MemberRow, 'progress' | 'toward'> {
-    const need = Advancement.threshold(level + 1), brings = next.length ? `, which brings ${next.join(', ')}` : '';
-    if (need === Infinity) { return { progress: 'At the highest level' }; }
-    return { toward: { level: level + 1, have, need, ready: need <= have }, progress: need <= have ? `Ready for level ${
-      level + 1}${brings}: a night under a roof` : `${have} of ${need} experience to level ${level + 1}${brings}` };
+    const need = Advancement.threshold(level + 1), ready = need <= have;
+    const to = `level ${level + 1}${next.length ? `, which brings ${next.join(', ')}` : ''}`;
+    return need === Infinity ? { progress: 'At the highest level' } : { toward: { level: level + 1, have, need, ready }, progress: ready
+      ? `Ready for ${to}: a night under a roof, or a healer’s dressing` : `${have} of ${need} experience to ${to}` };
   }
   // Each prepared spell by level, the ready ones first, as the company sheet lists them.
   private static prepared(prepared: string[][], ready: string[][]) {
