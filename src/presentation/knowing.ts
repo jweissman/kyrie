@@ -231,15 +231,18 @@ export class Knowing {
   }
   // What lies loose as coin anywhere, for the schemas that gather it (AttentionReads): never said to the player.
   static coinLying(campaign: CampaignView): string[] {
-    return campaign.world.relates('looseCoin') ? campaign.world.related('looseCoin').map(r => r.args[0]!) : [];
+    const w = campaign.world;
+    return w.relates('looseCoin') ? w.related('looseCoin').map(r => r.args[0]!) : [];
   }
   // Whether something is a treasure (its kind valuable, by the catalog: see Overlays.declareWorth). An engine reading,
   // read through this door by the screen too (ui/treasure).
   static valuable(w: World, id: string): boolean { return Valuable.is(w, id); }
   // Whether it is a treasure or a wonder, where it lies (OR-11202).
   static find(w: World, id: string): boolean { return Valuable.find(w, id); }
-  // Whether it is coin lying loose, to be gathered.
-  static looseCoin(w: World, id: string): boolean { return Valuable.coin(w, id); }
+  // Whether it is coin lying loose, to be gathered where it lies (belongings.kyr's looseCoin): a burst coffer's.
+  static looseCoin(w: World, id: string): boolean {
+    return w.relates('looseCoin') && w.test(ModuleWriter.call('looseCoin', id));
+  }
   // Whose a thing is, when it is someone's other than the company's: theirs, not spoils to be led to (the page led with
   // the hobs' rings in their own store after "Don't touch nothing", and brought the raiders down on a lone newcomer:
   // register M19-233).
