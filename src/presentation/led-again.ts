@@ -4,7 +4,7 @@ import type { CampaignView } from '../campaign-view';
 import { Delta, EntityIndex, Spatial, type Changed, type WorldDelta } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
-import { CompanyRecall } from './company-recall';
+import { CompanyRecall } from './company-recall'; import { CompanySenses } from './company-senses';
 import { LeadBears, type Toward } from './lead-bears';
 import { PlayerFrame } from './player-frame'; import { VisitedPlaces } from './visited-places';
 
@@ -107,7 +107,7 @@ export class LedAgain {
     for (const c of cands) { whys.set(c.choice, [...whys.get(c.choice) ?? [], ...c.whys]); }
     const aim = this.following(campaign), ends = by.get(log.length)?.ends ?? new Map<string, Stop>();
     if (stop) { ends.set(aim, stop); } else { ends.delete(aim); }
-    const here = campaign.world.one('at', campaign.playerActor ?? 'party') ?? '';
+    const [here = ''] = CompanySenses.standing(campaign, [campaign.playerActor ?? 'party']).keys();
     by.set(log.length, { aim, ends, toward: LeadBears.toward(campaign, here),
       acts: new Map(acts.flatMap(a => [a.for, a.command].filter((c): c is string => !!c)
         .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))) });
