@@ -1,5 +1,5 @@
 {
- "version": "0.18.2",
+ "version": "0.18.3",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -40,6 +40,7 @@
   "QueryProposals": "class { static compiled, static of }",
   "ReadDependents": "class { asleep, awake, file, free, know, sleeps, why }",
   "Reads": "class { static names }",
+  "RiddleNames": "class { static of }",
   "Signature": "interface { exclusive, most?, name, private?, roles?, types }",
   "SlotReads": "type Map<Map<string, unknown>, [ Map<string, unknown>, KeptRuns ]>",
   "Stamps": "class { agree, displaced, fork, of, stamp, static few, static key, static mark, static of, static second, write, written }",

@@ -1,5 +1,5 @@
 import { type Call, type Module, type Operator, type World, type Wanted, type Way, Bearing, ModuleLine, ModuleWriter,
-  Riddles, WorldMade } from 'kyr-lang';
+  RiddleNames, WorldMade } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { ProcessAnswers } from './process-answers';
 import { ProcessMemo } from './process-memo';
@@ -89,7 +89,7 @@ export class ProcessActs {
   }
   private static guessed(module: Module, action: Operator): boolean {
     return !!action.answers && !action.resolve
-      && ProcessMemo.of(module, 'riddles', () => Riddles.put(module)).has(action.answers);
+      && ProcessMemo.of(module, 'riddles', () => RiddleNames.of(module)).has(action.answers);
   }
   // A thing taken is what is waited on only where the process names that thing: an aim that reads whatever is carried
   // (the debt, worth selling or not) was advanced by every flower gathered on a green.
