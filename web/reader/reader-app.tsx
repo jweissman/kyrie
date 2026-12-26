@@ -594,10 +594,19 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const member = who ?? (this.state.member || (this.state.frame?.screen.party[0]?.id ?? ''));
     this.setState({ view: this.state.view === view && who === undefined ? 'here' : view, cursor: 0, open: [],
       hovered: undefined, member, sheet: page });
+    if (view !== 'here') { void this.unmirrored(); }
     if (view === 'story' && this.state.view !== 'story') {
       this.setState({ story: undefined });
       void this.engine.request<Entry[]>({ kind: 'story' }).then(story => { this.setState({ story }); });
     }
+  }
+  // The person lens put away behind a page opened from it, so that the page's way back is to the scene as it says: "Back
+  // to the scene" had come to the lens's own "Your character" and Back (careful-reader-v3-11, P45).
+  private async unmirrored(): Promise<void> {
+    const { frame } = this.state, self = frame?.question?.place?.self;
+    if (!self?.on || !self.command) { return; }
+    try { await this.told(this.engine.request<Frame>(MenuModel.request(self.command, undefined, frame!.revision))); }
+    catch (error) { this.failed(error); }
   }
   // Every surface earned at once (the oracle's; and ?earned, the stage a spec of an earned surface plays on: OR-1245).
   readonly earn = async () => {
