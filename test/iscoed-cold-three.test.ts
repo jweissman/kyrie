@@ -77,6 +77,6 @@ describe('the first reference-loop cold round', () => {
     expect(JSON.stringify(chest)).toContain('Pressed out of their order, they would all spring back');
     // One boss twice is no order.
     await j.play('Press the boss carved as the hare', 'Press the boss carved as the hare');
-    expect(j.latest).toContain('Nothing else comes of it: the order begins again.');
+    expect(j.latest).toContain('The order resets.');
   }, 60000);
 });

@@ -136,6 +136,8 @@ describe('the road home, on the mage\'s route', () => {
   // (SpellSelection.ranked). Her one pick of divination was Second Sight until Comprehend Languages came into the
   // catalog (b40e30950, OR-1099), the other spell of the school, which wins that draw; every other spell she knows is
   // as it was. Her step 33 prepares Siphon Life in place of her divination, which is Comprehend Languages now.
+  // Light lasts ten minutes at first level. Her candle covers the twenty-minute search.
+  const candle = 'light_item(region__party_1__candle)';
   const prepared = 'prepare_spell(region__member_party_1,siphon_life,comprehend_languages,circle_1)';
   // Her step 29 asked the merchant of Gatesend's thread, the coin on the cord; the country's threads are dealt to
   // its towns by their ids now (OR-10361), and Gatesend's is the levy, the innkeeper's to tell: the merchant has no
@@ -146,7 +148,7 @@ describe('the road home, on the mage\'s route', () => {
   beforeAll(async () => {
     ({ at, c } = await Route.played('elf/mage/Ilse/scholar', 'mage-lines.txt', 51,
       { asked: { 23: ['regionfavourindoors__hold_asker_s_arm_and_cut_out_the_bite'] },
-        instead: { 33: JSON.stringify({ act: prepared }) }, played: [29, 32] }));
+        instead: { 8: JSON.stringify({ act: candle }), 33: JSON.stringify({ act: prepared }) }, played: [29, 32] }));
   }, 180000);
   it('says why the journey home stopped short', () => {
     expect(at[49]!.at).toBe('region__s5_s2_way');

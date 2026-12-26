@@ -24,7 +24,9 @@ describe('the Mint of the Dead', () => {
   });
   it('warns a novice before the alarm and lets the company draw two pairs out on successive bells', async () => {
     const t = await start();
-    await play(t, 'advice', 'take_item(t__mint_light', 'go(t__mint_road');
+    expect(offered(t, 't__mint_advice')).toBeUndefined();
+    await play(t, 'go(t__inn_path', 'carrier', 'go(t__inn_path', 'advice', 'take_item(t__mint_light',
+      'go(t__inn_path', 'go(t__mint_road');
     expect(JSON.stringify(t.screen)).toContain('four to six adventurers of tenth level');
     expect(t.world.test(ModuleWriter.call('t__mint_alarm'))).toBe(false);
     await play(t, 'go(t__mint_enter', '1_try0', 'go(t__mint_1_mint_2');
@@ -65,7 +67,8 @@ describe('the Mint of the Dead', () => {
       Passage ledger "ledger" is passage between mint_1 and mint_9.
       Passage forge "forge" is passage between mint_9 and mint_19.
       Passage orchard "orchard" is passage between mint_19 and mint_27.`);
-    await play(t, 'go(t__mint_enter', 'go(t__mint_enter', 'go(t__mint_road', 'raise', 'go(t__mint_road',
+    await play(t, 'go(t__mint_enter', 'go(t__mint_enter', 'go(t__mint_road', 'go(t__inn_path',
+      'raise', 'go(t__inn_path', 'go(t__mint_road',
       'go(t__mint_enter', 'six', 'go(t__ledger', '9_try1', 'go(t__forge', '19_try0', 'forge');
     expect(foes(t, '8_guard')).toHaveLength(5);
     expect(at(t, 'reserve')).toBe('t__mint_8');
@@ -83,6 +86,13 @@ describe('the Mint of the Dead', () => {
     expect(offered(t, 'go(t__mint_40_mint_39')).toBeUndefined();
     await play(t, '39_try1', 'go(t__mint_40_mint_39');
     expect(t.where()).toBe('t__mint_40');
+  });
+  it('keeps the coin lift shut from both ends until the last coins go down the return pipe', async () => {
+    expect(offered(await start('mint_1'), 'go(t__mint_return_pipe')).toBeUndefined();
+    const t = await start('mint_41', '', body.replace('at mint_41 { Role', 'at mint_40 { Role'));
+    expect(offered(t, 'go(t__mint_return_pipe')).toBeUndefined();
+    await play(t, '41_try0', 'go(t__mint_return_pipe');
+    expect(t.where()).toBe('t__mint_1');
   });
   it('keeps a trapped hoard closed after the room yields and lets iron spikes vent it safely', async () => {
     const t = await start('mint_4', 'Item spikes "a bag of spikes" is iron_spikes at mint_4.');

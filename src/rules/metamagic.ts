@@ -18,6 +18,7 @@ type Bearer = Pick<Fighter, 'traits' | 'abilities' | 'innate' | 'stock' | 'abili
 // One choice for this cast. The name of the command survives replay. The book, save, turning and caster level
 // still see the original spell. Only the slot, the affected amounts and the words for this casting change.
 export class Metamagic {
+  static readonly feats: readonly string[] = Object.keys(feats);
   private static feat(id: string): id is Feat { return Object.hasOwn(feats, id); }
   static form(id?: string): Form | undefined {
     const at = id?.indexOf('__') ?? -1;
@@ -104,7 +105,8 @@ export class Metamagic {
     return amount === e.amount ? e : { ...e, amount };
   }
   private static adjust(n: Amount, feat: Feat): Amount {
-    if (n.kind === 'literal' || !/\b(?:\d+d\d+|roll\()/.test(n.expression)) { return n; }
-    return feat === 'empower_spell' ? Amounts.of('floor((' + n.expression + ') * 3 / 2)') : Amounts.maximum(n);
+    const maximum = Amounts.maximum(n);
+    if (maximum === n || feat === 'maximize_spell') { return maximum; }
+    return Amounts.of('floor((' + Amounts.text(n) + ') * 3 / 2)');
   }
 }

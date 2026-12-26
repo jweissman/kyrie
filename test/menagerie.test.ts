@@ -35,13 +35,16 @@ describe('the menagerie', () => {
   // and a kind composed of one (a red dragon, an iron golem) by its base's.
   it('paints every monster by its own picture, and a composed one by its base\'s', () => {
     const monsters = Canon.catalogued.filter(id => Canon.creature(id).kind === 'monster');
-    expect(monsters.filter(id => Canon.creature(id).portrait !== `monsters/${id}`)).toEqual([]);
+    for (const id of monsters) {
+      const kind = Canon.creature(id);
+      expect(kind.portrait, id).toBe('monsters/' + (kind.variantOf ?? id));
+    }
     for (const p of monsterPaintings.portraits) {
       expect([p.kind, existsSync(`web/reader/${p.file}`), existsSync(`web/reader/${p.large}`)]).toEqual([p.kind, true, true]);
     }
-    expect(['dragon/red_lineage', 'golem/iron', 'fire_elemental']
+    expect(['dragon/red_lineage', 'golem/iron', 'fire_elemental', 'brass_bailiff', 'pay_guard', 'toll_widow']
       .map(id => CreaturePortraits.painting(ItemCatalog.canon, id)))
-      .toEqual(['monsters/dragon', 'monsters/golem', 'monsters/elemental']);
+      .toEqual(['monsters/dragon', 'monsters/golem', 'monsters/elemental', 'monsters/golem', 'monsters/mummy', 'monsters/lich']);
   });
   it('places the seven new animals where they live', () => {
     const seen = (habitat: string) => RegionEcology.seen(new Set([habitat])).map(([id]) => id);

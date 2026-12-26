@@ -22,7 +22,8 @@ export class Amounts {
   static maximum(amount: Amount): Amount {
     if (amount.kind === 'literal') { return amount; }
     const tree = this.semantics()(this.parse(amount.expression));
-    return this.of(AmountActions.maximum(tree as unknown as ohm.Node));
+    const maximum = AmountActions.maximum(tree as unknown as ohm.Node);
+    return maximum === undefined ? amount : this.of(maximum);
   }
   // Whether a catalog's field holds a number or dice the grammar reads.
   static valid(text: unknown): boolean {

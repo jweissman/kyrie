@@ -24,7 +24,7 @@ export class RunnerPayoff {
     'relieves', 'treatable'].join('|')})`);
   static changed(event: CampaignEvent, act = ''): string[] {
     const touched = [/\bparty\b/, /_member_/, ...(/\((.*)\)/.exec(act)?.[1]?.split(',') ?? []).map(a => a.trim())
-      .filter(a => a && !/^(party|region__member_)/.test(a)).map(a => new RegExp(`\\b${a}\\b`))];
+      .filter(a => a && !/^(party|region__member_)/.test(a)).map(a => new RegExp(`\\b${RegExp.escape(a)}\\b`))];
     return event.changes.filter(c => !this.motion.test(c) && !this.kept.test(c) && touched.some(r => r.test(c)));
   }
   // An act's changes, kept against the place they were made at.

@@ -34,6 +34,11 @@ export class EncyclopediaEmblems {
     [/earth|quake|dust/i, 'craft'], [/bell|bronze|forge|foundry/i, 'craft'],
     [/chaos|madness|discord/i, 'charm'], [/shadow|dark|gloom|night/i, 'curse'],
     [/blaze/i, 'light'], [/grave/i, 'drain'], [/defending/i, 'ward'], [/overreach|leap/i, 'move'],
+    [/globe|spellturn|reflect|invulnerable|steelskin|false.life/i, 'ward'],
+    [/blur|conceal|mirror.images|figment|thick.fog|fogged/i, 'sight'],
+    [/luminous|torchlit|lamplit|candlelit|beacon|sunmarked/i, 'light'],
+    [/dominat|fascinat|taunt/i, 'charm'], [/enfeebl|sapped|weary/i, 'drain'],
+    [/toxic|fever|infect/i, 'venom'], [/frozen/i, 'frost'], [/scald/i, 'fire'],
     [/maul|swing|blow|stab|coils|crushing/i, 'harm'],
     // What a body is, said of its kind (a creature's traits): its covering a ward, its stuff a made thing's.
     [/shell|scale|hide|plated/i, 'ward'], [/metal|wood|brittle|clay|bone/i, 'craft']];

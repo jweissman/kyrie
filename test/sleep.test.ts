@@ -168,7 +168,8 @@ describe('Sleep, by the SRD\'s numbers', () => {
     expect([spell.spell?.level, Positions.area(spell), deep.hitDice]).toEqual([3, 'burst', 10]);
     expect(Creation.spellbook('arcane', 3, 'enchantment')).toContain('deep_slumber');
     const enchanter = c.createCreature(ItemCatalog.canon, 'apprentice', {
-      raceId: 'human', classId: 'mage', traits: ['enchanter'], level: 5
+      raceId: 'human', classId: 'mage', traits: ['enchanter'], level: 5,
+      spells: ['sleep', 'magic_missile', 'armor', 'psionic_blast', 'invisibility', 'deep_slumber']
     });
     expect(enchanter.base.abilities).toContain('deep_slumber');
     const caster = { ...CombatProjection.fighter(ItemCatalog.canon, enchanter, 'fighters'),

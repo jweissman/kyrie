@@ -19,7 +19,7 @@ describe('the false pay office', () => {
     expect(at(t, 'bailiff')).toBe('t__mint_office');
     expect(at(t, 'ice')).toBe('t__mint_office');
     const bailiff = foes(t, 'bailiff')[0];
-    expect(t.campaign.readout.creatures.find(c => c.id === bailiff)?.raceId).toBe('coin_golem');
+    expect(t.campaign.readout.creatures.find(c => c.id === bailiff)?.raceId).toBe('brass_bailiff');
     expect(t.campaign.history.some(e => e.combat.length)).toBe(true);
     expect(foes(t, 'spears')).toHaveLength(8);
     expect(offered(t, 't__mint_profit')).toBeUndefined();

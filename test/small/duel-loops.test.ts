@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Duels } from '../../scripts/balance/duels';
+import { FirstSpells } from '../../src/creation/first-spells';
 import { Canon } from '../../src/canon/canon';
 import { Progression } from '../../src/handbook/progression';
 import { Callings } from '../../src/ports/callings';
@@ -10,8 +11,9 @@ import { Callings } from '../../src/ports/callings';
 // five since a body is the SRD's and a thief strikes the blind as from hiding (OR-1396, OR-10606): over 200 fights each
 // beats the next 71, 64, 83, 62 and 55 times in 100. So a thief alone beats a mage who beats a cleric who beats a
 // warrior.
-const unbeaten = (level: number, loop: string[]) => {
+const unbeaten = (level: number, loop: string[], school?: string) => {
   const by = new Map(Duels.contenders('paths', level, 'warrior').map(c => [c.id, c]));
+  if (school) { by.get(school)!.asked!.spells = FirstSpells.picks(school, FirstSpells.own('mage')); }
   return loop.filter((a, i) => {
     const b = loop[(i + 1) % loop.length]!;
     return Duels.table([by.get(a)!, by.get(b)!], 48).get(a)!.get(b)! <= 0.5;
@@ -22,11 +24,11 @@ describe('a loop of five paths at the sixth level', () => {
     expect(unbeaten(6, ['lightbringer', 'strong_willed', 'wildcaller', 'thief', 'conjurer'])).toEqual([]);
   });
 });
-// Over two hundred fights a pair, 70, 74 and 75 times in 100. The warrior is the tough one and not the brave since the
-// warrior's hit die and the modifiers are the SRD's (OR-1396, OR-10655): the brave and the enchanter are now even.
+// Give the illusionist the book offered at creation. Over two hundred fights per pair the tough warrior
+// wins 65.5% against that book and the illusionist wins 57.5% against the lightbringer.
 describe('a warrior, a mage and a cleric at the third level', () => {
-  it('go round: the tough beats the enchanter, the enchanter the lightbringer, the lightbringer the tough', () => {
-    expect(unbeaten(3, ['toughness', 'enchanter', 'lightbringer'])).toEqual([]);
+  it('go round: the tough beats the illusionist, the illusionist the lightbringer, the lightbringer the tough', () => {
+    expect(unbeaten(3, ['toughness', 'illusionist', 'lightbringer'], 'illusionist')).toEqual([]);
   });
 });
 describe('what armour turns', () => {

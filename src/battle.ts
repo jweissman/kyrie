@@ -291,10 +291,9 @@ export class Battle {
       this.depart(actor); this.finishIfEliminated();
     } else if (context.retreat || context.location) { this.finish('escaped', 'retreat', { actor: actor.id, team: actor.team }); }
     else { this.finishIfEliminated(); }
-    if (!this.outcome && ApparentTime.continues(ability, actor, context)) { return this.settled(start); }
-    // A creature with actions left this turn (hasted) acts again before its turn ends, if it has anything to do.
-    if (!this.outcome && actor.hp > 0 && --this.actions > 0 && !actor.statuses.some(s => Effects.skips(s.id))
-      && this.commandsFor(actor).length) {
+    // Draw a fresh impulse on each extra action. Private time leaves the actor's ordinary actions untouched.
+    if (!this.outcome && (ApparentTime.continues(ability, actor, context) || (actor.hp > 0 && --this.actions > 0
+      && !actor.statuses.some(s => Effects.skips(s.id)) && this.commandsFor(actor).length))) {
       this.impulsive(actor);
       return this.settled(start);
     }

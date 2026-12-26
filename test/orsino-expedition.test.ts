@@ -10,10 +10,10 @@ import { Played } from './support/played';
 
 // Orsino's things through one expedition (the owner, 6 November: several Orsino-derived objects discovered, taken
 // home, appraised, sold, equipped or used): h8's Delvers' mine holds a stone of Orsino's gemstone in the stores (its
-// worth by its cut, size and clarity), a jeweled torc of his in the drowned furnace and a wonder of his to wear in the
+// worth by its cut, size and clarity), a golden idol of his in the drowned furnace and a wonder of his to wear in the
 // breach below (which they are is the world's own draw, OR-11175: each named by where it lies). The company takes them
 // up, wears the wonder, walks home to the town at s1, sells the stone to the jeweller at half its worth, and has the
-// torc appraised.
+// idol appraised.
 class Expedition {
   static async start() {
     const w = await WorldAssembler.assemble('h8', NodeBundleSource.shared, { origin: 'wanderer',
@@ -43,18 +43,18 @@ class Expedition {
 }
 
 describe('an expedition among Orsino\'s things', () => {
-  it('finds a stone, a torc and a wonder below, wears the wonder, and sells what is worth selling at home', async () => {
+  it('finds a stone, an idol and a wonder below, wears the wonder, and sells what is worth selling at home', async () => {
     const s = await Expedition.start();
     type Made = NonNullable<ReturnType<typeof made>>;
     const named = (item: string) => s.campaign.module.entities.find(e => e.id === `region__${item}`)!.name;
     const made = (item: string) => s.campaign.catalog.definition(Expedition.kind(s, item))!;
-    const [gem, torc, helm] = ['w9_haulage_stores_gem0', 'w9_drowned_furnace_find1', 'w9_breach_hollow_find0'];
-    const [stone, jewel, wonder] = [gem, torc, helm].map(made) as [Made, Made, Made];
+    const [gem, idol, helm] = ['w9_haulage_stores_gem0', 'w9_drowned_furnace_find1', 'w9_breach_hollow_find0'];
+    const [stone, jewel, wonder] = [gem, idol, helm].map(made) as [Made, Made, Made];
     expect([stone.name, stone.portrait]).toEqual([named(gem), expect.stringMatching(/^gems\//)]);
     expect(stone.description).toMatch(/^An? [\w ]+ gemstone, [\w-]+-cut, [\w ]+\.$/);
     expect([jewel, wonder].map(w => w.source.orsino)).toEqual(
       [expect.stringMatching(/^junk:/), expect.stringMatching(/^equipment:/)]);
-    for (const item of [gem, torc, helm]) {
+    for (const item of [gem, idol, helm]) {
       await Expedition.take(s, item.replace(/_(gem|find)\d$/, ''), [new RegExp(`^Collect ${named(item)}`)]);
     }
     await Expedition.choose(s, new RegExp(`^Equip ${named(helm)}$`));
@@ -69,8 +69,8 @@ describe('an expedition among Orsino\'s things', () => {
     const gold = Expedition.gold(s);
     await Expedition.choose(s, new RegExp(`^Sell ${named(gem)} to `));
     expect(Expedition.gold(s)).toBe(gold + Math.floor(stone.value! / 2));
-    // The torc is worth more than the jeweller has by him: he says how much, and the company keeps it.
-    const told = await Expedition.choose(s, new RegExp(`^Show ${named(torc)} to `));
+    // The idol is worth more than the jeweller has by him: he says how much, and the company keeps it.
+    const told = await Expedition.choose(s, new RegExp(`^Show ${named(idol)} to `));
     expect(told.response).toContain(`Worth ${jewel.value} coin, that`);
   }, 240000);
 });

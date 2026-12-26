@@ -258,6 +258,17 @@ describe('high magic and its lesser forms', () => {
       expect(b.state.combatants[0]!.statuses.some(s => s.id === 'timestopped')).toBe(false);
     }
   });
+  it('draws a fresh impulse for a confused caster’s borrowed action after the last slot is spent', () => {
+    const id = 'quicksilver_soles', mage = adept([id]);
+    mage.statuses.push({ id: 'confused', remaining: 3 });
+    mage.ready = [[id]]; mage.prepared = [[id]]; mage.maxSlots = [1]; mage.slots = [1];
+    const b = new Battle({ id: 'moment', combatants: [mage, foe()], abilities: Content.abilities }, '0');
+    expect(b.chosen().ability).toBe(id);
+    b.step(b.chosen());
+    expect(b.legalCommands().map(c => c.ability)).toEqual(['wait']);
+    b.step(b.chosen());
+    expect(b.state.actor).toBe('foe');
+  });
   it('turns whole targeted spells up to the ward’s reserve, never an area or touch', () => {
     for (const [id, low, high] of [['spellcatchers_knot', 1, 1], ['spellturning', 7, 10],
       ['perfect_turning', 15, 15], ['shadow_form', 6, 6]] as const) {

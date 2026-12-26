@@ -47,6 +47,14 @@ describe('a spell added changes a mage\'s first spells only where it is chosen',
   Content.abilities.push({ ...like, id: added });
   afterAll(() => { Content.abilities.splice(Content.abilities.findIndex(a => a.id === added), 1); });
   afterEach(() => { spy?.mockRestore(); spy = undefined; });
+  it('gives a drawn mage an attack among the cantrips and first two picks', () => {
+    for (const way of ways) {
+      const hand = drawn(way, 'school:' + way);
+      const early = [...hand.filter(id => !Canon.abilities[id]?.spell?.level), ...first(hand).slice(0, 2)];
+      expect(early.some(id => Content.ability(id)?.effects.some(e =>
+        (e.kind === 'damage' || e.kind === 'drain') && e.target === 'enemy')), way).toBe(true);
+    }
+  });
   it('holds the seeded draw of every arcane way, for many seeds', () => {
     expect(ways).toContain('diviner');
     const before = ways.flatMap(w => keys.map(k => drawn(w, k)));
