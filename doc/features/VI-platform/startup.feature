@@ -1112,11 +1112,17 @@ Feature: Start-up and loading
 
   @OR-11897 @P2 @requirement
   Scenario: The same small country is opened from typed values and from Kyr
+    Spec: packages/kyr-lang/test/world-two-ways.test.ts
+    In: a small country opened of values, and of Kyr
+    Test: is the same world as it begins, and answers alike
     Wanted: An inn, a store and a tolled road made of values alone, with no parser, campaign, player or page, and the same
       made of Kyr through the ordinary binder: the same identities, relations and first answers, and the same delta after one
       change | a review the owner passed on, 26 December (asks/2026-12-26-openable-world.md; DR-437)
-    Status: open (26 Dec)
-    How: WorldDefinition and World are already apart from the language; one spec in the kernel's own tests
+    Status: closed (26 Dec, batch-1226q): an inn, a store and a tolled road made of values alone and of Kyr by the
+      ordinary binder have the same identities and relations, begin with the same facts and first answers, and one change (the
+      keeper gone, the price down) gives the same delta of each. The values want no parser, campaign, player or page
+      (test/world-alone and test/language-alone there). Nothing in the kernel had to change: what a country asks of its
+      host is in its rules, which only a campaign runs (OR-11898)
     When: M22-beta, Instruments
 
   @OR-11898 @P3 @direction
