@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'bun:test';
+import { CountryCache } from '../src/campaign/country-cache';
+import { PendingPlacements } from '../src/campaign/pending-placements';
 import { PlayTool } from '../src/cli/play-tool';
+import { Runner } from '../src/cli/runner';
+import { PlayerView } from '../src/presentation/player-view';
+import type { PlaySession } from '../src/session/play-session';
+import { ScreenModel } from '../src/ui/screen-model';
 
 // The PL-07 placements in a1 (the lead's decisions of 13 November,
 // doc/architecture/mission-21/rules/placements.md (archived: docs-prune-2026-12-28)):
@@ -29,5 +35,27 @@ describe('the first fights of a1, as placed', () => {
       await j.step(step);
     }
     expect(j.latest).toMatch(/Things hang in the web across the cutting ahead/);
+  }, 120000);
+});
+// What a world holds back is made before a life's first page only where the company stands among it: a way offered to
+// a place, its row and its mark, is told of the place alone (PendingPlacements.framed, OR-7850). In a1 the company
+// begins on the road into its first town, one way off the green, where eight of the seventeen stories held back begin:
+// all eight, and the raiders one of them names, had been made before the first page, for the town's plan to be set out
+// round them. The one batch made after the page is all that waited on it, projected once (OR-9362, OR-9363).
+describe('the first page of a life in a1', () => {
+  // What the page and the terminal tell of the place: the words and rows, the ways, the town's plan.
+  const told = (s: PlaySession) => {
+    const said = new Runner(s).said(), { exits, plan, place, people, things } = ScreenModel.of(s.framed());
+    return JSON.stringify({ said, rows: PlayerView.choices(s.campaign), exits, plan, place, people, things });
+  };
+  it('has none of the stories one way off made for it, and says what it says once they are', async () => {
+    const o = PlayTool.parse(['--world', 'a1', '--as', 'human/warrior/Wren', '--frame']);
+    const s = (await PlayTool.start({ ...o, countries: new CountryCache() })).journey.session;
+    const first = told(s), held = PendingPlacements.held(s.campaign).length;
+    expect([held, PendingPlacements.neared(s.campaign)]).toEqual([17, []]);
+    await s.soon();
+    expect(PendingPlacements.neared(s.campaign).length).toBeGreaterThan(8);
+    expect(told(s)).toBe(first);
+    expect([await s.takeUp(), s.transcript.steps.length]).toEqual([false, 1]);
   }, 120000);
 });
