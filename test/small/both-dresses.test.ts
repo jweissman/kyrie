@@ -5,7 +5,7 @@ import type { Entry, Frame } from '../../src/creation/protocol';
 import type { SheetPage } from '../../src/frame/sheet-menu';
 import { SheetMenu } from '../../src/frame/sheet-menu';
 import { CharacterSheet as SheetRowsOf } from '../../src/frame/character-sheet';
-import type { CombatScreen, CombatantRow, MemberRow } from '../../src/presentation/screen-types';
+import type { CombatScreen, CombatantRow, MemberRow, Screen } from '../../src/presentation/screen-types';
 import type { Choice } from '../../src/presentation/choice-list';
 import { StoryTold } from '../../src/frame/story-told';
 import type { TalkAsked } from '../../src/frame/talk-question';
@@ -23,7 +23,12 @@ import { ZxGrids } from '../../web/reader/spectrum/zx-grid';
 import { ZxScreen } from '../../web/reader/spectrum/zx-screen';
 import { ZxSides } from '../../web/reader/spectrum/zx-sides';
 import { ZxTrade } from '../../web/reader/spectrum/zx-trade';
+import { Averil } from '../support/averil';
 import { DressVerdicts } from '../support/dress-verdicts';
+import { SheetFacts } from '../../src/frame/sheet-facts';
+import { WhereTold } from '../../src/frame/where-told';
+import { Told } from '../../web/reader/stage/told';
+import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 
 // What the engine tells, both dresses of the page tell, or say by name why not (OR-11914). That every field is decided
 // on is the compiler's (DressVerdicts); that a field said to be told by both is told by both is held here, for a fight
@@ -130,6 +135,16 @@ class Dresses {
     return both.flatMap(f => (['painted', 'spectrum'] as const)
       .filter(side => !Dresses.has(words[f], side, at[side])).map(side => `${f}: ${side}`));
   }
+  // Where the company is, headed the same in both dresses (OR-11913): the Spectrum's head had named the room alone, and
+  // said nothing of the country or the chapter a place opens.
+  static at(name: string, path: [string, string][], leaf: Partial<Frame['leaf']> = {}): Frame {
+    return { title: 'the Reedlands', leaf, screen: { elapsed: 0, place: { id: 'p', name },
+      path: path.map(([kind, n]) => ({ id: n, kind, name: n })), purse: { coin: 0, rations: 0 },
+      aims: [] } } as unknown as Frame;
+  }
+  static head(frame: Frame): string[] | undefined {
+    return ZxPlay.head({ state: { frame, options: {} } } as unknown as ReaderApp, frame).head;
+  }
 }
 
 describe('what the engine tells, in both dresses', () => {
@@ -191,5 +206,57 @@ describe('what the engine tells, in both dresses', () => {
     expect(Dresses.untold(DressVerdicts.act.both, act, sheet)).toEqual([]);
     const way: Words = { name: 'zdexterity', text: 'zfrom', changes: 'zchange', opens: 'opens zstair' };
     expect(Dresses.untold(DressVerdicts.development.both, way, sheet)).toEqual([]);
+  });
+});
+
+describe('A character\'s sheet, in both dresses', () => {
+  const m = Averil.member, said = SheetFacts.read(m).map(f => SheetFacts.line(f));
+  it('says all of them once, in sentences', () => {
+    expect(said).toEqual(['Armour class 7, clothing.',
+      'Knows lore (never fails).', 'Holds a lit torch.', 'Saves: CON save +2, against poison.',
+      'To evade: 18 or more avoids a hit.', 'Spells resisted at DC 13.',
+      'First level: 1 of 2 ready: Burning Hands; Sleep, spent.', 'Not yet: sandstorm (third level).',
+      'Fence. Sells what others will not buy.', 'Evoker. You call fire. Averil\'s first spells are of evocation.',
+      'Born under the Fox. Sly: hard to follow.', 'An inventor at heart. Can mend a lock.',
+      'Once a sage.', 'Averil keeps a dagger close.']);
+    expect(ZxSides.known(m, 'read').map(l => l.text)).toEqual(said);
+    expect(ZxSides.known(m, 'quality:dexterity')).toEqual([]);
+  });
+  it('says how they stand, what holds them and what helps them, and what follows for the fallen', () => {
+    expect(ZxSides.who(m)[0]!.text).toBe('elf mage, weary, lit by a torch');
+    expect(SheetFacts.stands({ ...m, conditions: [], boons: [], fallen: 'dead by dawn' })).toBe('elf mage, dead by dawn');
+  });
+  it('gives an act its figures on the page of its rule, its own difficulty only where the spells\' is another', () => {
+    expect(ZxSides.known(m, 'act:burning_hands').map(l => l.text))
+      .toEqual(['1d4 fire, 2.5 on average, DC 15, a first-level slot, 2 left today.']);
+    expect(SheetFacts.act(Averil.spell, 15)).not.toContain('DC');
+  });
+  it('says on the row that spends a development what it would change and open', () => {
+    const rows = SheetRowsOf.character({ party: [m], items: [], unplaced: [] } as unknown as Screen)
+      .find(s => s.id === 'development')!.choices;
+    expect(rows.map(r => r.about)).toEqual(['15 → 16. Armour class 6 → 5. Opens the narrow stair.']);
+    const painted = renderToStaticMarkup(createElement(CharacterPage.Development, { member: m }));
+    for (const s of ['15 → 16', 'Armour class 6 → 5', 'Opens the narrow stair']) { expect(painted).toContain(s); }
+  });
+  it('sets its first words apart on the painted page, from the same telling', () => {
+    expect(renderToStaticMarkup(createElement(CharacterPage.Build, { member: m })))
+      .toContain('<b>Born under the Fox.</b> Sly: hard to follow.');
+  });
+});
+
+describe('where the company is, in both dresses', () => {
+  it('names the town, the site or the level a room is in, and never what the name says already', () => {
+    expect(Dresses.head(Dresses.at('the guard room', [['settlement', 'Hythe'], ['room', 'the guard room']])))
+      .toEqual(['The guard room', 'Hythe']);
+    expect(Dresses.head(Dresses.at('the market of Hythe', [['settlement', 'Hythe']])))
+      .toEqual(['The market of Hythe', 'the Reedlands']);
+    expect(WhereTold.nearest(Dresses.at('the long stair', [['site', 'the old dead'], ['level', 'the long halls']])))
+      .toEqual(['the long halls', 'the old dead']);
+  });
+  it('says the country and the chapter a place opens', () => {
+    const into = Dresses.at('the green', [], { heading: { kind: 'country', title: 'the Marches' } });
+    expect(ZxPlay.told({ state: {} } as unknown as ReaderApp, into)[0]).toEqual({ text: 'Into the Marches', kind: 'heading' });
+    expect(renderToStaticMarkup(createElement(Told.Heading, { frame: into }))).toContain('>Into the Marches</p>');
+    expect(WhereTold.heading({ heading: { kind: 'chapter', title: 'the long night' } })).toBe('The long night');
   });
 });
