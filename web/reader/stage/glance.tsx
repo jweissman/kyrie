@@ -149,12 +149,13 @@ export class GlanceStage {
   // closed"), the last thing told, in the telling's own hand. It had stood over the rows in small capitals on the bare
   // painting (the owner, 24 December, OR-11255). Said once: never the light where the dark's own line says there is
   // none, nor a bar in the sentence the place has just told it in (a word of someone's state is no such sentence: "You
-  // fall asleep" had unsaid "Hild: asleep", all there was to say why nothing could be done but lie there).
+  // fall asleep" had unsaid "Hild: asleep", all there was to say why nothing could be done but lie there). The place's
+  // sentence has its capital, and the bar, after its colon, has not.
   static Need({ need = [], told = [] }: { need?: readonly string[]; told?: readonly ToldPart[] }) {
     const dark = told.some(p => p.kind === 'dark');
     const lines = told.flatMap((p): readonly (string | { text: string })[] => 'lines' in p ? p.lines : []);
-    const heard = lines.map(l => typeof l === 'string' ? l : l.text).join(' ');
-    const again = (words: string) => words.includes(' ') && heard.includes(words);
+    const heard = lines.map(l => typeof l === 'string' ? l : l.text).join(' ').toLowerCase();
+    const again = (words: string) => words.includes(' ') && heard.includes(words.toLowerCase());
     const said = need.filter(n => !(dark && n === 'No light') && !again(n.slice(n.indexOf(': ') + 2)));
     return said.length ? <p className="need" data-id="need">{Typography.curl(SecondLook.sentence(said))}</p> : null;
   }
