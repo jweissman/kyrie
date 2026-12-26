@@ -1101,14 +1101,39 @@ Feature: Start-up and loading
       whether by nobody and by how many each answer as the country made whole answers, before and after they are made
     When: M22-beta, Instruments
 
-  @OR-11296 @P3 @direction
+  @OR-11296 @P2 @requirement
   Scenario: A country's stories are placed before its texts are written
     Wanted: A country is written whole, read back, its stories placed, and its rumours written again. Its commitments
       (RegionLedger) give the stories what they read of the written country, so that the placing needs no writing | a
       review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
-    Status: open (25 Dec)
+    Status: open (25 Dec; 26 Dec: raised to P2, a start's speed being the one exit condition of it unmet, DR-437)
     How: the two ledgers held side by side over ten seeds, every difference named, before either is trusted alone
+    When: M22-beta, Instruments
+
+  @OR-11897 @P2 @requirement
+  Scenario: The same small country is opened from typed values and from Kyr
+    Wanted: An inn, a store and a tolled road made of values alone, with no parser, campaign, player or page, and the same
+      made of Kyr through the ordinary binder: the same identities, relations and first answers, and the same delta after one
+      change | a review the owner passed on, 26 December (asks/2026-12-26-openable-world.md; DR-437)
+    Status: open (26 Dec)
+    How: WorldDefinition and World are already apart from the language; one spec in the kernel's own tests
+    When: M22-beta, Instruments
+
+  @OR-11898 @P3 @direction
+  Scenario: A watch passes in a country nobody is playing
+    Wanted: A country opened without a campaign is moved on a watch by its own rules, a toll set up and taken away, prices
+      and stock following, the same whether the keeper is made or held back, and a campaign opened on that same state after.
+      What the kernel still asks of a host (the clock, the draws, the reckoned measures) is named by it | a review the owner passed on, 26 December (asks/2026-12-26-openable-world.md; DR-437)
+    Status: open (26 Dec): the toll held back already answers as the country made whole does (OR-11295)
     When: M22-gamma, Instruments
+
+  @OR-11899 @P2 @requirement
+  Scenario: Opening a country already determined is timed apart from making it
+    Wanted: On one build and the same seeds: sources read and bound, a prepared country opened, what was held back made, one
+      watch passed, the legal acts, the first frame, and a first act pressed at once, each its own number beside what is kept
+      in memory | a review the owner passed on, 26 December (asks/2026-12-26-openable-world.md; DR-437)
+    Status: open (26 Dec): a start's installs, bindings, drawing and composing are timed in the experience gate already
+    When: M22-beta, Instruments
 
   @OR-11297 @P3 @direction
   Scenario: Somebody far off is known by name, trade and kin before their body is made

@@ -1280,6 +1280,40 @@ Feature: Fights that cost
     Status: open (25 Dec)
     When: M22-gamma, Instruments
 
+  @OR-11940 @P2 @direction
+  Scenario: Five ways to deal the same harm, against five ways to guard, make a ring
+    Wanted: The same harm in one blow, in many small ones, in a few, in linked ones or put off, against a parry, a cap on
+      each blow, a skin that takes a little of each, a shared guard and a first blow slipped: fought through the ordinary
+      resolution, each colour beating two others and losing to two, three of them first and then all five, with no colour's
+      bonus and no table of winners. What the rules can already say, and what needed a general form, is told | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
+    Status: open (26 Dec)
+    How: scripts/balance/duels.ts fights every pair and finds the rings; the laboratory is no part of the game
+    When: M22-gamma, Instruments
+
+  @OR-11941 @P3 @direction
+  Scenario: One virtue changed on a real character changes how the character fights
+    Wanted: The same virtue on a character of any calling, first level to ninth, with no work of its own for each, realized
+      by what that calling can do (a heavy strike, a concentrated spell, a gathered blow); read with one virtue changed and
+      nothing else: harm given and kept off, guards used, targets chosen and what was spent | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
+    Status: open (26 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-11942 @P3 @direction
+  Scenario: Two virtues of one colour win by different means
+    Wanted: Courage, ardour, decisiveness and audacity are each plainly red and none another's copy: they differ in what they
+      cost, when they come and how a foe may answer them, and each still has its colour's two advantages and two weaknesses | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
+    Status: open (26 Dec)
+    When: M22-gamma, Game
+
+  @OR-11943 @P3 @direction
+  Scenario: Every calling, level and virtue is read by one standing laboratory
+    Wanted: A suite with no page: otherwise equal characters of each calling and level with only the virtue changed, then
+      across callings and in mixed companies, many seeds each, the advantage told as a tendency with its spread; and the
+      builds that beat everything, the virtues that do nothing and the triggers that feed themselves are found by it | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
+    Status: open (26 Dec)
+    How: after OR-11940 and OR-11941, and on the rehearsal's own reading (OR-11600)
+    When: M22-gamma, Instruments
+
   @OR-11601 @P3 @direction
   Scenario: A rehearsal is asked for and read on the character's sheet and the company's
     Wanted: From the sheet: the fight watched as it goes or its sum read, by standard sets of opponents, so that two readings compare. More than harm done: how often it wins and who lives, harm given and kept off, healing and what was spent, foes' acts broken up, which acts were used and which never, how it does against each kind of foe, each member and the company as a whole | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §1)
