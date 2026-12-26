@@ -1,0 +1,68 @@
+---
+id: crowle
+title: The Egg at Crowle
+---
+SITUATION wick-acts
+> [id wait_wick] [unless wickTrusts] [when at(wick, site)] Sit down in the hay beside Wick and say nothing
+*You sit. Wick watches you sit. The window goes from white to yellow on the boards, and a hen complains below, and nobody fills the quiet. After a long time he moves his arm.*
+WICK (not looking at you). Are you going to tell on me?
+YOU. Not yet.
+WICK. That's what Mr Thrupp said.
+(30 minutes) (wickTrusts)
+> [id tell_wick] [unless wickTrusts] [if you know pyre_known] [when at(wick, site)] Tell Wick what the Examiner means to do at dusk tomorrow
+*Wick listens with his whole face. When you reach the pyre he looks away at the window.*
+WICK. They said they'd only try it.
+YOU. It is a trial with a fire at the end.
+WICK. (beat) Then I'll tell you. But not him. You.
+(wickTrusts)
+> [id wick_gives] [if egg is inshirt] [if wickTrusts] [when at(wick, site)] Ask Wick for the egg, and promise he will be there when it hatches
+*He thinks about it for a long time. Then he opens his shirt, and takes out the egg in both hands, and gives it to you as if it were full of water.*
+WICK. Keep it under your coat. Don't put it down. You said I'd be there.
+(egg is carried) (Set carriedAt(egg) to watch(clock).) (Assert promiseMade(wick_there).) (promisedWick) (learn wick_has_it) (learn egg_seen)
+> [id wick_takes] [if egg is carried] [when at(wick, site)] Give the egg back to Wick
+*Wick takes it, and it disappears into his shirt as if it had never left.*
+(egg is inshirt)
+> [id bring_wick] [if egg is inshirt] [if wickTrusts] [when day(clock) >= 2 and hour(clock) >= 16 and at(wick, site)] Take Wick to the barn, with the egg in his shirt
+*He comes down the ladder one-handed, the other arm across his chest. He walks beside you up the lane and does not look at the pyre.*
+(Retract at(wick, loft).) (wick to barn) (egg is barnshirt) (10 minutes)
+---
+SITUATION yard-acts
+> [id set_gammer] [if egg is carried] [if gammerLent] [when at(party, yard)] Set the egg under Gammer
+*Gammer shuffles, looks at the egg, looks at you, and settles over it like a woman getting into a warm bath. Her eyes close.*
+(egg is underhen) (10 minutes)
+> [id carry_gammer] [if egg is underhen] [if henTrial] [when day(clock) >= 2 and hour(clock) >= 15 and at(party, yard)] Carry Gammer to the barn in a basket, as she sits
+*She rides up the lane in the basket without opening an eye. Dame Wilcox at the pump takes her hat off.*
+(egg is barnhen) (20 minutes)
+---
+SITUATION shed-acts
+> [id sell_egg] [if egg is carried] [when at(pettibone, site)] Sell Pettibone the egg for thirty gold
+*Pettibone counts thirty gold onto the bench twice. He takes the egg in both palms, looks at it, and for the first time in your acquaintance says nothing.*
+PETTIBONE. It's lighter than it should be.
+(+30 gold) (egg is sold) (outSold)
+> [id candle_egg] [if egg is carried] [unless eggCandled] [when at(pettibone, site)] Candle the egg under Pettibone's lamp
+*Pettibone puts the egg to the hole in the hood. In the circle of light there is a curl, with a dark point in it. The dark point is an eye, and it is open.*
+PETTIBONE (quietly). Forty years. I've never seen one look back.
+(10 minutes) (eggCandled) (learn egg_inside)
+---
+SITUATION barn-acts
+> [id give_egg] [if egg is carried] [when at(vellacott, site)] Give Vellacott the egg
+*He takes it in a handkerchief, and does not look up. He sets it in the straw of the crock, and a toad is put over it, a dull brown toad from the Reeve's cellar, which settles like a lid.*
+VELLACOTT. The Formulary says four days. We have a day and a half. It will have to do.
+(egg is custody)
+> [id uncover_early] [if sexton is covered] [unless hatchBegun] [when at(vellacott, site)] Lift the cloth off Sexton's cage
+*Sexton puts his head up and crows. It is nine, or ten: there is no way to tell. It goes out of the barn doors and across the green, and every head on the green turns. Vellacott puts the cloth back.*
+VELLACOTT. Please do not.
+(2 minutes)
+> [id offer_marl] [if marlWalks] [unless penanceMarl] [if you know penance_clause] [when at(vellacott, site)] Tell Vellacott that Tamsin Marl will bear the cock's penance
+*Vellacott writes it on a leaf, and blots it, and then holds it a moment longer than he needs to.*
+VELLACOTT. Forty days barefoot. She has agreed?
+YOU. She has had her boots by the step since Wednesday.
+(penanceMarl)
+> [id offer_you] [if you know penance_clause] [unless penanceMarl] [unless penanceYou] [unless penanceVigil] [when at(vellacott, site)] Tell Vellacott that you will bear the cock's penance
+*He looks at your feet. Then he writes your description on the leaf, in a small clerkly hand.*
+VELLACOTT. Forty days. You will be at the door at Gaunt by the first of March, and you will be barefoot, and the Penitentiary will not be amused to be asked about a bird.
+(penanceYou)
+> [id offer_vigil] [if you know penance_clause] [if you know pyre_known] [unless penanceMarl] [unless penanceYou] [unless penanceVigil] [when at(vellacott, site) and capable(actor, rites)] Offer to keep the cock's penance as a night's vigil on the green
+*Vellacott lifts his eyebrows, and then, slowly, his pen.*
+VELLACOTT. By your office. (beat) I will put it down as discharged, and the Penitentiary may take it up with your bishop.
+(penanceVigil)
