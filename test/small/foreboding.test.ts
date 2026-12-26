@@ -40,6 +40,21 @@ describe('a band that falls on whoever comes in, foreboded', () => {
       expect(signs.some(l => /feet that drag/.test(l))).toBe(true);
     }
   });
+  // Every such line says by what sense it is had (OR-11702: a spoor's had said none, and a beast's rank air was lost with
+  // the bones beside it to whoever came down without a light).
+  it('says of every sign by what sense it is had, a beast\'s smell told in the dark and its bones by a light', async () => {
+    const beast = DeepSounds.lines(layout, { id: 'dead', room: 'court', temperament: 'savage', kind: 'beast' });
+    for (const l of [...lines, ...beast].filter(x => /^ {2}Observe /.test(x))) { expect(l).toMatch(/ (?:as sound|by (?:sight|smell)) when /); }
+    const kyr = world.replace(lines.join('\n'), beast.join('\n')).replace('Species zombie', 'Species wolf');
+    const looked = async (lit: boolean) => {
+      const t = await Tiny.start(lit ? kyr : kyr.replace('Company party', 'Initially Assert unlit(stair).\n  Company party'),
+        { horizon: ['inhabitants', 'canon'], party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
+      return said(await new Runner(t.session).ask(JSON.stringify({ look: true }))).scene.lines.join(' ');
+    };
+    const [dark, lit] = [await looked(false), await looked(true)];
+    expect([/rank smell of a lair/.test(dark), /Gnawed bones/.test(dark)]).toEqual([true, false]);
+    expect([/rank smell of a lair/.test(lit), /Gnawed bones/.test(lit)]).toEqual([true, true]);
+  });
   it('is heard from the stair, its spoor seen on a look, and the way in says it may come at you', async () => {
     const t = await Tiny.start(world, { horizon: ['inhabitants', 'canon'],
       party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });

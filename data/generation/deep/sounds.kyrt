@@ -17,15 +17,19 @@
   // a light (a lethal band had been heard only by a company carrying a torch: the register's GT-05).
   Observe {id}_heard_{room}_{at} at {at}{!how} when able({id}) and at({id}, {room}) {!said}.
 --- seen
-  Observe {id}_seen_{room}_{at} at {at} when able({id}) and at({id}, {room}) {!said}.
+  Observe {id}_seen_{room}_{at} at {at} by sight when able({id}) and at({id}, {room}) {!said}.
 --- spoor
-  Observe {id}_spoor_{room}_{at} at {at} when able({id}) and at({id}, {room}) {!said}.
+  // What a band leaves on the ways to it is seen; and what is smelt there is smelt in the dark too (OR-11702: the line
+  // named no sense, and a beast's rank air was lost with the bones to whoever carried no light).
+  Observe {id}_spoor_{room}_{at} at {at} by sight when able({id}) and at({id}, {room}) {!said}.
+--- rank
+  Observe {id}_rank_{room}_{at} at {at} by smell when able({id}) and at({id}, {room}) {!said}.
 --- listening
   // A thing that carries the sound of its level (a listening-room's bowl) can be listened at.
   Thing {room}_hears "{thing}" at {room} { Tries listening. }
-  Observe {room}_hears_all at {room} when tried({room}_hears, listening) "{heard}".
+  Observe {room}_hears_all at {room} by sound when tried({room}_hears, listening) "{heard}".
 --- carried
-  Observe {id}_carried_{room}_{at} at {at} when tried({at}_hears, listening) and able({id}) and at({id}, {room}) {!said}.
+  Observe {id}_carried_{room}_{at} at {at} by sound when tried({at}_hears, listening) and able({id}) and at({id}, {room}) {!said}.
 --- quiet
   // Told at a parting of the ways before one is taken, on a level drawn as a shape (src/world/deep/deep-forks.ts;
   // OR-10896): {at} is where the ways part, {room} one they lead to. A band that is loud, or lies in wait, tells itself.

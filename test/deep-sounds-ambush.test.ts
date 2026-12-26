@@ -11,7 +11,7 @@ describe('a deep band, from the rooms beside it', () => {
   const told = (temperament: string) => DeepSounds.lines(layout, { id: 'b', room: 'ossuary', temperament });
   it('tells anyone an ambush is there, at every way to it, and the reader of sign what it is', () => {
     const lines = told('ambush');
-    expect(lines.filter(l => / at (gallery|hall) when able\(b\)/.test(l) && !l.includes('noticed by')).length).toBe(2);
+    expect(lines.filter(l => / at (gallery|hall) by sight when able\(b\)/.test(l) && !l.includes('noticed by')).length).toBe(2);
     expect(lines.filter(l => l.includes('as sign noticed by woodcraft')).length).toBe(2);
   });
   it('tells a savage band by its sound, to anyone, and adds no sign to it', () => {

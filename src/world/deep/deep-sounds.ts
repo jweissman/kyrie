@@ -32,12 +32,15 @@ export class DeepSounds {
   // at a company whose way in had said only that it heard a sound).
   static readonly spoor: Record<string, string> = {
     undead: 'The dust on the way to {room} is marked by feet that drag, and none of the marks come back.',
-    beast: 'Gnawed bones lie on the way to {room}, and the air there has the rank smell of a lair.',
+    beast: 'Gnawed bones lie on the way to {room}.',
     person: 'Fresh boot-marks go in and out of {room}, many of them.',
     aberration: 'A trail of slime, dried to a shine, goes in at the way to {room}.',
     construct: 'The floor at the way to {room} is scored with long, fresh scrapes.',
     elemental: 'The stone at the way to {room} is cracked and stained by heat or frost.',
     any: 'Bones lie scattered at the way to {room}, picked clean.' };
+  // And what it smells of there, light or no light, where its kind smells of anything (OR-11702).
+  static readonly rank: Record<string, string> = {
+    beast: 'The air on the way to {room} has the rank smell of a lair.' };
   // What a band sounds like from far off, carried through the stone to a listening-room: anything that is about its
   // business there is heard, the wary too; what lies in wait is not.
   static readonly far: Record<string, string> = { savage: 'breathing',
@@ -95,7 +98,9 @@ export class DeepSounds {
   // The spoor of a band that falls on whoever comes in, or of one of the worst, at each way to it, by its kind.
   private static tracks(band: Band, next: string[]): string[] {
     const { id, room } = band, kind = band.person ? 'person' : this.spoor[band.kind ?? ''] ? band.kind! : 'any';
-    return next.flatMap(at => this.kyr('spoor', { id, room, at, said: this.told(this.spoor[kind]!, room) }));
+    const left = [['spoor', this.spoor[kind]], ['rank', this.rank[kind]]] as const;
+    return next.flatMap(at => left.flatMap(([group, said]) => said
+      ? this.kyr(group, { id, room, at, said: this.told(said, room) }) : []));
   }
   // A thing that carries the sound of its level (a listening-room's bowl) can be listened at; once it has been, what
   // is about its business on that level is heard in it, small and near, while it is there.
