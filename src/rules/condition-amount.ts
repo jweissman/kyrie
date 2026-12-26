@@ -2,6 +2,7 @@ import type { Amount } from 'kyr-lang';
 import type { ConditionInstance } from '../creature';
 import type { Modifiers } from './modifiers';
 import type { Expressions } from './expressions';
+import type { Values } from './draws';
 
 // A condition laid with an amount its caster throws (srd-proving-cases.md case 58: the SRD's Ray of Enfeeblement,
 // 1d6 and a point each two casting levels, to five, off Strength): the apply effect's `amount`, thrown by the caster's
@@ -9,7 +10,7 @@ import type { Expressions } from './expressions';
 // `perAmount` modifiers counted that many times beside its own. A condition held with no amount adds none of them.
 export class ConditionAmount {
   // How much it is laid with: the effect's amount thrown, never below nothing; none where it names none.
-  static laid(amount: Amount | undefined, expressions: Expressions | undefined, values: Record<string, number>):
+  static laid(amount: Amount | undefined, expressions: Expressions | undefined, values: Values):
     number | undefined {
     if (!amount || !expressions) { return undefined; }
     return Math.max(0, amount.kind === 'literal' ? amount.value : expressions.number(amount.expression, values));

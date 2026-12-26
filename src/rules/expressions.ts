@@ -1,4 +1,5 @@
-import { Deem, type DeemFunc } from 'deem';
+import type { DeemFunc } from 'deem';
+import { Draws, type Values } from './draws';
 import { Fighting } from './fighting';
 import { CastingLevel } from './casting-level';
 import type { Amount } from 'kyr-lang';
@@ -15,7 +16,7 @@ export class Expressions {
   static get stdlib(): Readonly<Record<string, DeemFunc>> { return this.functions; }
   // A stream of draws for each key it is asked under (see keyed), made when first drawn from: a fight turns to a stream
   // every turn, and most turns' are never drawn from (OR-10391).
-  private readonly streams = new Map<string, Deem>();
+  private readonly streams = new Map<string, Draws>();
   private key = '';
   // What a seed comes to, or a seed and what is written after it (from: what the first part came to), so that a long
   // seed is read through once for all its streams.
@@ -31,46 +32,46 @@ export class Expressions {
   // seeded by the seed and the key: random draws keyed by stable identity, not one sequential stream (AGENTS.md), so
   // that what one drawer does never moves another's dice (OR-6302). The empty key is the seed's own stream.
   keyed(key: string): this { this.key = key; return this; }
-  private get runtime(): Deem {
+  private get draws(): Draws {
     let stream = this.streams.get(this.key);
     if (!stream) {
       const seed = this.key ? Expressions.seed(this.key, this.keys ??= Expressions.seed(`${this.base}|`))
         : Expressions.seed(this.base);
       const stdlib = this.overrides ? { ...Expressions.functions, ...this.overrides } : Expressions.functions;
-      stream = new Deem({ seed, stdlib });
+      stream = new Draws(seed, stdlib);
       this.streams.set(this.key, stream);
     }
     return stream;
   }
-  integer(expression: string, context: Record<string, number> = {}): number {
-    const value = this.runtime.evaluate(CastingLevel.expand(expression), context);
+  integer(expression: string, context: Values = {}): number {
+    const value = this.draws.evaluate(CastingLevel.expand(expression), context);
     if (typeof value !== 'number' || !Number.isSafeInteger(value)) { throw new Error('Expected a safe integer'); }
     return value;
   }
-  number(expression: string, context: Record<string, number> = {}): number {
-    const value = this.runtime.evaluate(CastingLevel.expand(expression), context);
+  number(expression: string, context: Values = {}): number {
+    const value = this.draws.evaluate(CastingLevel.expand(expression), context);
     if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || !Number.isSafeInteger(value)) {
       throw new Error(`Expected a nonnegative safe integer from (${expression}), got ${String(value)}`);
     }
     return value;
   }
   // One draw from a key's own stream, the stream being drawn from left where it was (a dispel's check, by its casting).
-  numberAt(key: string, expression: string, context: Record<string, number> = {}): number {
+  numberAt(key: string, expression: string, context: Values = {}): number {
     const prior = this.key;
     try { return this.keyed(key).number(expression, context); } finally { this.key = prior; }
   }
-  condition(expression: string, context: Record<string, number>): boolean {
-    const result = this.runtime.evaluate(CastingLevel.expand(expression), context);
+  condition(expression: string, context: Values): boolean {
+    const result = this.draws.evaluate(CastingLevel.expand(expression), context);
     if (typeof result !== 'boolean') { throw new Error(`Expected boolean from (${expression})`); }
     return result;
   }
-  amount(amount: Amount, context: Record<string, number>): number {
+  amount(amount: Amount, context: Values): number {
     return this.number(amount.kind === 'literal' ? String(amount.value) : amount.expression, context);
   }
   // How much harm an amount does: a die and a weak creature's own modifier can come out below nothing (a bear mauling
   // with its strength drained), which is no harm, as a weapon's blow adds only a positive modifier (Fighting). It had
   // thrown, mid-fight, once a warrior in mail rather than plate was hit often enough for it to happen.
-  harm(amount: Amount, context: Record<string, number>): number {
+  harm(amount: Amount, context: Values): number {
     return Math.max(0, this.integer(amount.kind === 'literal' ? String(amount.value) : amount.expression, context));
   }
 }
