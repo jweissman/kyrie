@@ -53,7 +53,7 @@ export class AimBarred {
     const shut = c.going || c.lead.source !== 'deeper' ? c.stand.shut : undefined;
     return shut ? AimInstead.said(c, shut) : undefined;
   }
-  // Nothing of the site the aim goes to left open to the company (AimLeading.rest): no way into it, nor further in, is
+  // Nothing of the site the aim goes to left open to the company (SiteRest): no way into it, nor further in, is
   // its step, and what else there is to do leads, or the way out toward the town (OR-2430).
   static spent(c: AimCase): Answer | undefined {
     const spent = c.going ? c.stand.spent : undefined;

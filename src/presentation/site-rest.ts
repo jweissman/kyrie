@@ -1,0 +1,139 @@
+import { EntityIndex } from 'kyr-lang';
+import { AimGrown } from './aim-grown';
+import { CompanySenses } from './company-senses';
+import { Guarded } from './guarded';
+import { KnownWays } from './known-ways';
+import { PlayerRevision } from './player-revision';
+import { Shut } from './shut';
+import { SiteOutsides } from './site-outsides';
+import { Stranded } from './stranded';
+import { VisitedPlaces } from './visited-places';
+
+type Read = Pick<PlayerRevision, 'campaign'>;
+// What is left of a site to be gone to: the way to it; how many rooms of it are past what the company can take; and
+// whether the first is past a fight the one who plays could fall in.
+interface Rest { way?: string[]; shunned: number; risk?: boolean }
+// The rest of a site, as the company knows it: where it goes on to, what keeps it from it, and what is said of that.
+export class SiteRest {
+  // The rest of a site still to be gone to (OR-2430): the nearest room of it the company knows of and has not been in,
+  // by the ways it knows and can take, never one whose dwellers it reckons could end it, nor past where such a band
+  // stands (Guarded.dreaded, as it would meet them there: the same from wherever the company stands). One reading for
+  // every lead that goes on into a site or out of it: the forecourt's way on (Glance.onward) and the aim's way in from
+  // outside (AimContinuity). They had read it apart, and the gold went round: from the barrow's forecourt on toward the
+  // halls past the band come to the foot of the stair, from the back-stone out again; from the stair under the fallen
+  // stones into the barrow, from its forecourt out again.
+  // First of all a room with no fight on the way to it, nor in it, that the one who plays could fall in
+  // (Guarded.dreading: what its row asks of again), the same from anywhere in the site too.
+  // The first place on the known way to that room, from here; none where nothing of the site is left to go to.
+  static first(at: Read, here: string, site: string): string | undefined {
+    return this.way(at, here, site)?.[0];
+  }
+  // The places on that way, the room last: what the way on says it leads on to (LeadsOn, OR-2017).
+  static way(at: Read, here: string, site: string): string[] | undefined {
+    return this.of(at, here, site).way;
+  }
+  // Whether nothing of the site is left to go to only because what is left lies past dwellers the company reckons
+  // could end it, or a snare that would fell any of it (Stranded.shuns): what "more hands, or more seasoning" claims,
+  // one reading with the rows' reckoning of them. Where no known way from here goes into the rest of it at all (from
+  // the shrine in the town, across the hex), nothing is reckoned, and it is no seasoning the company wants (OR-10191;
+  // impatient-presser-v3-1, P72-P79: said at the shrine of goblins the rows reckoned should be won).
+  static dreaded(at: Read, here: string, site: string): boolean {
+    const rest = this.of(at, here, site);
+    return !rest.way && rest.shunned > 0;
+  }
+  // Whether what is left of the site lies only past a fight the one who plays could fall in: read from within it, from
+  // a room been to where the company is elsewhere, so that it is the same from the shrine in the town, which no known
+  // way joins to it (the first hour's monk had been led to the priest there, and straight back in, unhealed).
+  static risked(at: Read, here: string, site: string): boolean {
+    const { campaign } = at, byId = EntityIndex.of(campaign.module.entities).byId;
+    const from = SiteOutsides.siteOf(byId, here) === site ? here
+      : [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].find(id => SiteOutsides.siteOf(byId, id) === site);
+    return !!from && !!this.of(at, from, site).risk;
+  }
+  // Read once for each world: every aim held is asked it, by every act a page weighs, and one led life of eighty moves
+  // had asked it 3,742 times for 227 answers, a quarter of the life's time.
+  private static of({ campaign }: Read, here: string, site: string): Rest {
+    return PlayerRevision.once({ campaign }, `site-rest|${campaign.playerActor}|${here}|${site}`,
+      () => this.read({ campaign }, here, site));
+  }
+  private static read({ campaign }: Read, here: string, site: string): Rest {
+    const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), read = new Set<string>();
+    // The ways to those passed over, in the order they were read.
+    const shut: string[][] = [], risky: string[][] = [], drops: string[][] = [], shunned: string[][] = [];
+    // Past a way something bars too: what bars it is a step of its own (the portal stone's counterweight at the
+    // back-stone), and the rooms beyond are still to be gone to. One shut with nothing there to open it by (water to
+    // the gallery's roof) only where no other is left: the gold had gone down to the drowned stair's foot for it, and
+    // up again for a room it could go to, over and over (owner10's commoner).
+    const over = { able: true, barred: true, ...inside ? { area: site } : {},
+      shut: this.sealed.bind(this, { campaign }) };
+    for (let tries = 0; tries < 8; tries++) {
+      // Round a way shut, where there is one open: a level's known way, shut since something changed on it, had left
+      // the forecourt with nothing to go on by, the passage beside it open (s0, the repetition census).
+      const way = KnownWays.round(campaign, here, id => !been.has(id) && !read.has(id)
+        && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
+      const room = way?.legs.at(-1)?.to;
+      if (!way || !room) { break; }
+      const legs = way.legs.map(l => l.to), all = [here, ...legs];
+      // Down a drop there is no coming back by, only where nothing else is left (Stranded.on): at the head of the ore
+      // pass, a dead end but for it, nothing had been gold, the rest of the workings the other way (OR-11778).
+      const last = Stranded.shuns(campaign, all) ? shunned : way.legs.some(l => this.sealed({ campaign }, l)) ? shut
+        : Stranded.on(campaign, all) ? drops : legs.some(id => Guarded.dreading(campaign, id)) ? risky : undefined;
+      if (!last) { return { way: legs, shunned: shunned.length }; }
+      read.add(room);
+      last.push(legs);
+    }
+    // Never back to one the company has stood before and found shut: the cage of the old workings is down, its wheel
+    // wants a crowbar, and every room of the adit had led to the shaft, whose head led out again (OR-11324: sixty of a
+    // life's ninety presses). Before it, it is what bars the way, and is said.
+    const past = shut.find(way => !way.some((to, i) => {
+      const from = way[i - 1];
+      return !!from && been.has(from) && this.sealed({ campaign }, { from, to });
+    }));
+    const way = risky[0] ?? drops[0] ?? past ?? shut.find(w => this.fought({ campaign }, here, w));
+    // Shut by a band it could lose to is past what the company can take too (the barrow's stair, the burned men before
+    // it: from the robbers' camp, all else seen, "nothing that would further it can be done here now").
+    const kept = way ? [] : shut.filter(w => this.legs(here, w)
+      .some(l => Guarded.refused(campaign, l.from) && this.manned({ campaign }, l)));
+    return { way, shunned: shunned.length + kept.length, risk: risky.length > 0 };
+  }
+  private static legs(here: string, way: string[]): { from: string; to: string }[] {
+    return way.map((to, i) => ({ from: way[i - 1] ?? here, to }));
+  }
+  // Whether all that shuts a way is a band holding it that the company should beat, and nothing on it is beyond the
+  // company: with every other room seen, the way on is past them (OR-11622: the portal stone levered off the barrow's
+  // stair, and the burned men standing before it no match for three, the barrow was "still to be explored", nothing
+  // gold; from the town it led back down, to nothing).
+  private static fought({ campaign }: Read, here: string, way: string[]): boolean {
+    return this.legs(here, way).every(l => !Guarded.refused(campaign, l.to) && (!this.sealed({ campaign }, l)
+      || (Guarded.fallOn(campaign, l.from) && !Guarded.refused(campaign, l.from) && this.manned({ campaign }, l))));
+  }
+  private static manned({ campaign }: Read, leg: { from: string; to: string }): boolean {
+    return KnownWays.stand(campaign, leg.from).ways.some(w => w.to === leg.to && w.guarded);
+  }
+  // A leg barred where nothing that bars it is there to be worked at, or the company has nothing to work it with, or
+  // cannot come to it.
+  private static sealed({ campaign }: Read, leg: { from: string; to: string }): boolean {
+    const ways = KnownWays.stand(campaign, leg.from).ways.filter(w => w.to === leg.to);
+    return !!ways.length && ways.every(w => w.barred
+      && (!w.bars || !Shut.workable(campaign, leg.from, w.bars)));
+  }
+  // Whether the company has been within the site: a site never gone into is still all to be gone to, its way in.
+  static goneInto({ campaign }: Read, site: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    return [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].some(id => SiteOutsides.siteOf(byId, id) === site);
+  }
+  // Said where nothing of a site the aim goes to is left for the company to go to as it stands.
+  // first: what it wants before that (AimGrown.first), in each of the three.
+  static spent(name: string, first = AimGrown.more): string {
+    return `Nothing more of ${name} is open to the company as it stands: ${first}`;
+  }
+  // Said where a way into the site is still open, but what is left of it lies past more than the company can take.
+  static past(name: string, first = AimGrown.more): string {
+    return `What is left of ${name} lies past more than the company can take as it stands: ${first}`;
+  }
+  // Said where the way on into what is left of it goes in among such dwellers.
+  static held(room: string, first = AimGrown.more): string {
+    return `The way on, to ${room}, is held by more than the company can take as it stands: ${first}`;
+  }
+}

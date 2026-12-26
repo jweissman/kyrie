@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
-// Where the rest of a site is gone to, led as one walk (AimLeading.restWay and AimStride, OR-11318): for a place in it
+// Where the rest of a site is gone to, led as one walk (SiteRest.way and AimStride, OR-11318): for a place in it
 // no way known goes to, and round a known way that is shut. For the bottom of s0's barrow the forecourt had led
 // nothing, two rooms past the long passage unseen, and a company went in and out of it three times (OR-11175).
 const works = `

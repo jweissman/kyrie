@@ -15,6 +15,7 @@ import { Guarded } from './guarded';
 import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
 import { Outmatched } from './outmatched';
 import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
 import { AimWaits } from './aim-waits';
@@ -172,12 +173,12 @@ export class AimAside {
       : this.walked(campaign, stand);
   }
   // Every way on from there been along since, so that the aim's step reads as there itself: what is left of its site
-  // still lies past what the company cannot take (AimLeading.dreadedRest). Asked no further, a stop at the door of a
+  // still lies past what the company cannot take (SiteRest.dreaded). Asked no further, a stop at the door of a
   // hold was let go once the hall inside had been looked into, its bears standing there, and from the moor the gold
   // went back in to them.
   private static walked(campaign: CampaignView, stand: Stand): boolean {
     const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, stand.here);
-    return AimLeading.of(campaign, stand)?.source === 'here' && !!site && AimLeading.dreadedRest(campaign, stand.here, site);
+    return AimLeading.of(campaign, stand)?.source === 'here' && !!site && SiteRest.dreaded({ campaign }, stand.here, site);
   }
   // What the aim followed waits on as it is set aside, from here, and how many the company were; none where it stands
   // open. And whether one set aside waits on it still.
@@ -223,7 +224,7 @@ export class AimAside {
     const byId = EntityIndex.of(campaign.module.entities).byId, on = this.held(campaign, lead);
     if (on) {
       const first = AimGrown.first(CompanyLodging.earned(campaign));
-      return AimLeading.held(CompanySenses.label(campaign, on), first);
+      return SiteRest.held(CompanySenses.label(campaign, on), first);
     }
     const site = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))
       .find(e => e.space?.kind === 'site');
@@ -331,7 +332,7 @@ export class AimAside {
     return Guarded.far(campaign, stand.here, [...to ? [to] : [], ...Undertakings.waits(campaign).reached]);
   }
   // The site the aim's step goes to, or is in, with nothing of it left open to the company as it stands
-  // (AimLeading.rest): said so. Never where the step is something within it (hidden, to be learned, barred, the
+  // (SiteRest): said so. Never where the step is something within it (hidden, to be learned, barred, the
   // author's route).
   // Nor where the step is here, but in the site the aim names whole (within): its dead ends had said that what it
   // waits on was still to be found, with the rest of the barrow past more than the company could take (OR-10378).
@@ -339,14 +340,14 @@ export class AimAside {
   // in the keep's gate-passage, the wolves of the bailey heard, nothing at all had been led (OR-10761).
   static spent(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
     const site = this.into(campaign, stand, lead), byId = EntityIndex.of(campaign.module.entities).byId;
-    if (!site || !AimLeading.dreadedRest(campaign, stand.here, site)) { return undefined; }
+    if (!site || !SiteRest.dreaded({ campaign }, stand.here, site)) { return undefined; }
     // Where a way open from here goes on into a room of it not yet been to, the aim is still set aside (what is left
     // lies past bands beyond the company, and the gold goes home: honest-start's debtor), but never said as "nothing
     // more is open" beside that way, which is untrue (OR-10211; impatient-presser-v3-2, P33/P45).
     const recall = CompanyRecall.of(campaign), name = CompanySenses.label(campaign, site);
     const on = stand.ways.some(w => !w.barred && !recall.been(w.to) && SiteOutsides.siteOf(byId, w.to) === site);
     const first = AimGrown.first(CompanyLodging.earned(campaign));
-    return on ? AimLeading.past(name, first) : AimLeading.spent(name, first);
+    return on ? SiteRest.past(name, first) : SiteRest.spent(name, first);
   }
   // That site, gone into already; none where the step is something known within it.
   private static into(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
@@ -361,12 +362,12 @@ export class AimAside {
     // Or the step the site's own outside, from the road to it: led there and turned back at it, to and fro (OR-10761).
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const site = SiteOutsides.siteOf(byId, next) ?? SiteOutsides.of(this.world(campaign), byId).get(next);
-    return site && AimLeading.goneInto(campaign, site) ? site : undefined;
+    return site && SiteRest.goneInto({ campaign }, site) ? site : undefined;
   }
-  // Whether what is left of that site lies only past a fight the one who plays could fall in (AimLeading.restAtRisk).
+  // Whether what is left of that site lies only past a fight the one who plays could fall in (SiteRest.risked).
   static braces(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
     const site = this.into(campaign, stand, lead);
-    return !!site && AimLeading.restAtRisk(campaign, stand.here, site);
+    return !!site && SiteRest.risked({ campaign }, stand.here, site);
   }
   // Who of the company needs mending (AimHurt.needing), the aim's own way read for the one who plays.
   static hurt(campaign: CampaignView, screen: Screen): Set<string> {

@@ -5,7 +5,7 @@ import { GoldRounds } from './support/gold-rounds';
 // infinite loop following the gold"). Twenty lives on s0 made as creation makes them, each followed by the page's leads
 // alone for eighty moves: no two places between which the company is led back and forth more than twice with nothing
 // happened between, and never a page that leads nothing without saying what stands (a frontier). A census held at
-// zero: each lead reads one target from every place, or a frontier the page names (AimLeading.rest, Guarded.dreaded,
+// zero: each lead reads one target from every place, or a frontier the page names (SiteRest, Guarded.dreaded,
 // AimLeading.ahead). And at every turn the gold keeps its contract (GoldRounds.breach, OR-8752).
 // The first five lives here, the others in -b, -d and -e: one test of twenty had taken eight and a half minutes, the
 // last shard of every run waiting on it (12 December), and one of ten seventeen (26 December). CI's suite and the

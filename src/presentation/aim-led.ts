@@ -145,7 +145,7 @@ export class AimLed {
     // The nearest such room by the known ways from here, so that each step comes nearer it; never back the way the
     // company came, which had led to and fro between the forecourt and the long passage (each nearer a room the other
     // saw past a danger).
-    // The lead's own step back through a room been to, where it reads the rest of the site (AimLeading.rest).
+    // The lead's own step back through a room been to, where it reads the rest of the site (SiteRest).
     const led = next && recall.been(next) ? next : undefined;
     // Never toward one that reading passes by (Guarded.dreaded): the forecourt had led on to the long passage for the
     // cross-chamber past it, and the passage back for the robbers' camp (s7's commoner, round four times). Nor toward

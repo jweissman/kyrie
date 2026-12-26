@@ -270,15 +270,13 @@ jobs:
             awk '!seen[$0]++' .health-cache/history.jsonl doc/architecture/health-history.jsonl > .health-cache/merged.jsonl
             mv .health-cache/merged.jsonl doc/architecture/health-history.jsonl
           fi
-      # After the page, and within a limit of its own: it reads the registers' whole history from git, a quarter of an
-      # hour of a fresh clone's on 24 December and past the job's limit on the two nights after, so that neither the exit
-      # conditions nor the page was written on them (OR-11680). How long each of git's readings takes is in its log.
+      # After the page, and within a limit of its own: it reads the registers' whole history from git, and ran past the
+      # job's limit on 25 and 26 December, so that neither the exit conditions nor the page was written (OR-11680).
       - name: Record project health
         id: health
         if: ${{ !cancelled() }}
         continue-on-error: true
-        timeout-minutes: 8
-        env: { GIT_TRACE_PERFORMANCE: "1" }
+        timeout-minutes: 5
         run: |
           mkdir -p .health-cache
           bun scripts/planning-instruments.ts health

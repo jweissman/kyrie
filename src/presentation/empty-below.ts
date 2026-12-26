@@ -6,6 +6,7 @@ import { CompanyRecall } from './company-recall';
 import { DangerSense } from './danger-sense';
 import type { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { TalkFocus } from './talk-focus';
 import { Undertakings } from './undertakings';
 import { VisitedPlaces } from './visited-places';
@@ -17,7 +18,7 @@ import { Comings, Keepers } from '../process';
 // A site the company has emptied, until others come in at first light (OR-10570): a company that cleared the first
 // level by its second trip went down three times more the same day, at four coin a trip, to nothing, and was told
 // nothing. Where someone waits to come into a level the company has been in (Comings, the rules' own), nothing of the
-// site is left for it to go to (AimLeading.rest), and no one it knows of there is one it would fight: said at the way
+// site is left for it to go to (SiteRest), and no one it knows of there is one it would fight: said at the way
 // in, and in a town where a bed is to be had, which is then led, as at night (Glance's needs.abed). Of what the
 // company knows alone: one come in since, unseen, is not known of, and is not told by silence.
 // beyond: where those who will come in wait until then.
@@ -35,7 +36,7 @@ export class EmptyBelow {
       tried.add(level.id);
       const been = [...VisitedPlaces.of(campaign, party)].filter(id => SiteOutsides.siteOf(byId, id) === site);
       if (been.some(id => Spatial.ancestry(byId, id).some(e => e.id === level.id))
-        && !AimLeading.restWay(campaign, been[0]!, site) && !been.some(id => this.taken({ campaign }, id))) {
+        && !SiteRest.way({ campaign }, been[0]!, site) && !been.some(id => this.taken({ campaign }, id))) {
         return { level, site, beyond: from };
       }
     }
