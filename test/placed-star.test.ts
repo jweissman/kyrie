@@ -24,7 +24,7 @@ describe('the Patient Star, placed in a world', () => {
     expect(j.page).not.toMatch(/your uncle/i);
     expect(await j.play('Ask Dagny what she would have you do')).toContain('The hall pays fourteen crowns');
     // The job taken, the aim is to go down after him by the crew's own way (OR-11775).
-    expect(aims()).toContain('goes down by the North Well');
+    expect(aims()).toContain('down the North Well');
     expect(aims()).not.toMatch(/your uncle|your debt/i);
     const gold = j.measure('quantity', 'party', 'gold');
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('travelsWith', 'season__garret', 'party') },

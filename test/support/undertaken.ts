@@ -143,8 +143,8 @@ export class Undertaken {
   // The page's sentences where an aim has no step, by what each gives: a time or a state that will pass; what bars the
   // way, named, and so what would lift it; or no more than that nothing goes on (each a loss: a player is told that
   // the thread is lost, and not why). A sentence that is none of these is a loss until somebody lists it.
-  private static readonly waits = [AimWaits.slept, AimWaits.light, /^Your aim waits (for|until) /, /^Your aim wants \d+ coin/,
-    /^You are (weary|hurt)/, /^You are ready for level/];
+  private static readonly waits = [AimWaits.slept, AimWaits.light, /^Your aim waits (for|until) /,
+    /^Your aim wants \d+ coin/, /^You are (weary|hurt)/, /^You are ready for level/];
   private static readonly bars = [AimLed.dark, AimAside.unmapped, AimAside.forked,
     /^Your aim waits: (?!nothing)/, /^Your aim's fight is beyond/, / bars? the way/, /^The way on is held by/,
     /^The way on, to .+ is held by/, /as it stands: /, /beyond (it|them|you), and beyond/,
