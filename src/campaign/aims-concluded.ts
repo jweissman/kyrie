@@ -21,7 +21,7 @@ export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[];
 // out or whom it was to meet (OR-11508: "Ask at Finnan's house after the work", asked, was on no page after, with no
 // word). The same learned anywhere else leaves the aim to lapse: nobody asked on the lane after all.
 // Where its author says what it is for (until …), it is met as that comes to be so, and by nothing else.
-// Or it lapses: what it stood on goes, and what its author says it is for has not come (OR-11552, DR-469). The record
+// Or it lapses: what it stood on goes, and what its author says it is for has not come (OR-11552, DR-470). The record
 // has which, and by what, and the page reads it there. Of one whose author does not say, and which nothing seen through
 // accounts for, neither can be told, and nothing is recorded of it.
 export class AimsConcluded {

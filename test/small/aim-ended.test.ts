@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Tiny } from '../support/tiny';
 
-// How an aim ended, on the record of the act that ended it, and said by the page from there (OR-11552, DR-469): done,
+// How an aim ended, on the record of the act that ended it, and said by the page from there (OR-11552, DR-470): done,
 // as what its author says it is for comes about; past doing, as what it stood on goes; and of one set aside, nothing,
 // for no act did it. Each the same with its conditions written out and by their names.
 const beacon = (aim: string) => `

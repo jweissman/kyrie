@@ -1120,7 +1120,7 @@ Feature: Start-up and loading
       the refusals and the binder as they are. Held beside the present way on ten seeds: identities, commitments in their
       order, slots, refusals and reasons, modules, and the inn's last rumour (a count of placements would miss a keeper
       exchanged), and one placement made impossible on purpose, refused with the same reason both ways, the ten seeds
-      refusing none. Then the country is written once. For the boundary, not for speed; after OR-11899 (DR-469)
+      refusing none. Then the country is written once. For the boundary, not for speed; after OR-11899 (DR-470)
     When: M22-beta, Instruments
 
   @OR-11897 @P2 @requirement
@@ -1179,7 +1179,7 @@ Feature: Start-up and loading
     Status: open (26 Dec): a start's installs, bindings, drawing and composing are timed in the experience gate already
     How: scripts/performance/rooms.ts, which times rooms already, given matched seeds and repeated runs: a fresh country, a
       second room on it, a process begun again, and a first act pressed at once; for each the stages, the whole time and
-      the memory kept, and the spread between runs; beside it the browser's first frame that can be acted on (DR-469)
+      the memory kept, and the spread between runs; beside it the browser's first frame that can be acted on (DR-470)
     When: M22-beta, Instruments
 
   @OR-11297 @P3 @direction

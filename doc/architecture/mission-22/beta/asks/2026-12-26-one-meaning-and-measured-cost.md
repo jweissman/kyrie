@@ -41,4 +41,4 @@ I’d leave the `kyr-world` package decision until the prepared-country consumer
 
 ## The lead's reading
 
-Taken in its order (DR-469). 1B's word for an aim's end was built the same morning, after the revision the review reads (OR-11551); its record of how an aim ended is OR-11552. 1A is OR-11899; the prices are OR-11961 and OR-11962; the placement OR-11296; Tethys OR-11669 and OR-9280; a change with a name OR-11271; the next outing OR-11670. No row is new.
+Taken in its order (DR-470). 1B's word for an aim's end was built the same morning, after the revision the review reads (OR-11551); its record of how an aim ended is OR-11552. 1A is OR-11899; the prices are OR-11961 and OR-11962; the placement OR-11296; Tethys OR-11669 and OR-9280; a change with a name OR-11271; the next outing OR-11670. No row is new.

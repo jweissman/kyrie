@@ -93,6 +93,16 @@ describe('a town prepared once and opened twice', () => {
     await a.bar('east', 'taken up');
     expect(a.inn[0]).toBe(1);
   }, 20000);
+  it('keeps a haggle won under two tolls through a dawn and a restart, and another life pays the public price', async () => {
+    const town = TwoRoads.prepared(), a = await town.open();
+    await a.bar('east', 'put down'); await a.bar('west', 'put down');
+    a.campaign.forced = 'pass'; await a.play('Haggle with Finnan');
+    const again = a.reopened();
+    await again.play('=day 2 06:10'); await again.bar('east', 'taken up');
+    expect(again.inn[0]).toBe(2);
+    await again.bar('west', 'taken up');
+    expect([again.inn[0], (await town.open()).inn[0]]).toEqual([1, 2]);
+  }, 20000);
   it('keeps the coin a haggle that failed put on, with the roads open', async () => {
     const a = await TwoRoads.prepared().open();
     a.campaign.forced = 'fail'; await a.play('Haggle with Finnan'); await a.play('To the green', 'To the Bell');
