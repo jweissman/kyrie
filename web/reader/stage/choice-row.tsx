@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, MouseEvent, ReactNode, Ref } from 'react';
 import type { Choice } from '../../../src/presentation/choice-list';
+import { Grave } from '../../../src/presentation/grave';
 import { Act, type Draw } from './act';
 import type { Attested } from '../../../src/presentation/attest';
 import { Glyphs } from '../creation/glyphs';
@@ -78,9 +79,13 @@ export class ChoiceRow {
     const drawn = number ?? shown;
     if (!RowWords.said(parts.label)) { return RowWords.refuse(choice.id, 'ChoiceRow.Act'); }
     if (RowWords.signed(parts.label)) { RowWords.unsigned(choice.id, 'ChoiceRow.Act'); }
+    // Chosen once and asking again, what it would say is told above, and the row is the press alone: the mark to its
+    // second look had stood in the middle of it, before what it asks, and a finger there did nothing (OR-11787).
+    const more = Grave.armed(choice, draw.app.state.frame?.question) ? undefined : parts.more;
     return <Act.View choice={choice} draw={draw} quiet={quiet} number={number}
       className={`${ChoiceRow.cls}${className ? ` ${className}` : ''}`}>
-      {hint => <ChoiceRow.Parts {...parts} {...hint ? { aside: hint, brief: '' } : { brief: parts.brief ?? choice.cast?.brief }}
+      {hint => <ChoiceRow.Parts {...parts} more={more}
+        {...hint ? { aside: hint, brief: '' } : { brief: parts.brief ?? choice.cast?.brief }}
         glyph={parts.glyph ?? choice.emblem} {...drawn !== undefined ? { number: drawn } : {}} />}</Act.View>;
   }
   // Anything else that is chosen as a row (a fight's move, Trade): a button with its own data.

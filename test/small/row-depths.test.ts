@@ -164,6 +164,13 @@ describe('a row\'s second look (OR-2270)', () => {
         leaves: talk.marks[row.id], depth }));
       expect([row.label, html.includes('class="row-more"')]).toEqual([row.label, !!depth.more]);
     }
+    // Never on one chosen once that asks again: a finger in the middle of it had pressed the way to its look, however
+    // often, and the way past what could end the company was never taken (OR-11787, by the phone's timing walk).
+    const row = talk.rows.find(r => r.command && talk.depths![r.id]!.more)!;
+    frame.question = { ...question, armed: { command: row.command!, said: 'Choose it again to do it.' } };
+    const asked = renderToStaticMarkup(createElement(TalkStage.Reply, { choice: row, draw: Act.draw(app),
+      leaves: talk.marks[row.id], depth: talk.depths![row.id]! }));
+    expect([asked.includes('grave-said'), asked.includes('class="row-more"')]).toEqual([true, false]);
     const listed: Listed[] = talk.rows.flatMap(r => r.command ? [{ id: r.command, name: r.label, time: 0 }] : []);
     const offered = TerminalDepths.deepened({ all: listed, first: listed } as Offered, question);
     for (const c of offered.first) {

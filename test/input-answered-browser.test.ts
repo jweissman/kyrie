@@ -132,7 +132,9 @@ class Answered {
       // A row drawn taken; or, a journey set out on from the map, its On the way card (WorldStage.Going); or what is
       // under way said at once where the menu it was chosen from is not drawn while it is (Told.Working: a way taken
       // into the country beyond, OR-5001).
-      if (e.hasAttribute('data-taken') || e.getAttribute('data-state') === 'travelling' || e.matches('.working')) {
+      // Or a row that says to choose it again, the way being past what could end the company (OR-11787).
+      if (e.hasAttribute('data-taken') || e.getAttribute('data-state') === 'travelling'
+        || e.matches('.working, .grave-said')) {
         w.__taken.push({ act: e.getAttribute('data-act'), ms: after });
       }
     };
@@ -142,7 +144,7 @@ class Answered {
         if (m.type === 'attributes') { seen(m.target as Element); continue; }
         for (const n of m.addedNodes) {
           if (n instanceof Element) {
-            [n, ...n.querySelectorAll('[data-taken], [data-state="travelling"], .working')].forEach(seen);
+            [n, ...n.querySelectorAll('[data-taken], [data-state="travelling"], .working, .grave-said')].forEach(seen);
           }
         }
       }
