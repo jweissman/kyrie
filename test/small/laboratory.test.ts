@@ -17,19 +17,24 @@ describe('the laboratory', () => {
   it('is the undertown as its template and host write it now', () => {
     expect(readFileSync(Laboratory.file, 'utf8')).toBe(Laboratory.text());
   });
-  it('lets a defeated company learn the glass spares its wounds and polish it for a rematch', async () => {
+  it('spares a defeated company its wounds and clears the glass once they leave', async () => {
     const glass = KyrTemplates.written(RegionUndertown.template, 'glass', { t: 'low', glassat: 'low_u_undercroft' });
     const t = await Tiny.start('Place low_u_undercroft "the undercroft" is room outdoors. '
-      + 'Company party "You" of 1 at low_u_undercroft.' + glass, { horizon: ['discovery', 'conflict'] });
+      + 'Place gallery "the gallery" is room outdoors. Passage arch "an arch" is arch between low_u_undercroft and gallery. '
+      + 'Company party "You" of 1 at low_u_undercroft.' + glass, { horizon: ['discovery', 'conflict', 'probing'] });
     const c = t.campaign, face = () => c.offered().find(o => o.name.includes('face your doubles'));
     const save = c.save(), kept = await RunnerFidelity.of(t.glance, () => PlaySession.fromSave(structuredClone(save)));
     expect(kept.broken.filter(row => row.includes('standing glass'))).toEqual([]);
+    expect(face()).toBeUndefined();
+    const inspect = c.offered().find(o => /look/i.test(o.name) && o.name.includes('standing glass'));
+    expect(inspect).toBeDefined();
+    c.execute(inspect!.id);
     const before = c.creatureStore.peek(c.partyIds[0]!).state.hp;
     c.execute(face()!.id, b => b.close());
     expect(face()).toBeUndefined();
     expect(c.world.related('knows', c.playerActor).map(r => r.args[1])).toContain('t__low_u_glass_spares');
     expect(c.creatureStore.peek(c.partyIds[0]!).state.hp).toBe(before);
-    c.execute(c.offered().find(o => o.name.includes('Polish the clouded glass'))!.id);
+    await t.play('To the gallery', 'To the undercroft');
     expect(face()).toBeDefined();
   });
   it('starts drawing no country, and says the same first turn every time', async () => {

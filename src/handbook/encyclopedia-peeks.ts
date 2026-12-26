@@ -1,13 +1,8 @@
 import type { BookData, BookEntry, BookSection } from '../presentation/books';
 import { BookPeek } from '../presentation/book-peek';
 
-// The book apart's peeks (OR-9990): a wikilink, or a cross-reference, hovered (or held by touch, or reached by the
-// keyboard) shows its entry's head (BookPeek, from the engine's entry data) in a small card under the line it stands
-// in, in the text flow on a phone and above the line on a desk only where there is no room below.
-// The card is the paper's own, opaque and in its
-// inks, so that what it lies over is hidden plainly, never shown through it unreadably (AGENTS.md: nothing floats over
-// text in a way that makes words unreadable); it is no control (it takes no pointer), and goes when the pointer leaves,
-// the page scrolls, a touch lands elsewhere or Escape is pressed. A hold opens the peek instead of the link.
+// A cross-reference reads like a marginal gloss. At a desk it shares the printed index margin. On a narrow
+// page it opens immediately after the word. Hover, focus and touch all draw from the same book entry.
 export class EncyclopediaPeeks {
   private readonly entries = new Map<string, BookEntry>();
   constructor(data: BookData) {
@@ -32,19 +27,14 @@ export class EncyclopediaPeeks {
     return `<script type="application/json" id="peeks">${JSON.stringify(heads).replace(/</g, '\\u003c')}</script>`;
   }
   static readonly css = `
-.peek { position: fixed; z-index: 20; width: min(330px, calc(100vw - 32px)); margin: 0; padding: 10px 14px 12px;
-  background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 3px;
-  box-shadow: 0 6px 18px rgba(60, 40, 20, .2); font: 400 15px/1.45 var(--told); pointer-events: none; }
+.peek { display: block; box-sizing: border-box; width: 100%; margin: 8px 0; padding: .6em 0;
+  background: var(--paper); color: var(--ink); border-block: 1px solid var(--rule);
+  font: 400 15px/1.45 var(--told); text-indent: 0; text-align: start; pointer-events: none; }
 .peek[hidden] { display: none; }
 .peek b { display: block; font: 600 16px/1.3 var(--told); }
 .peek .peek-kind { display: block; margin-top: 2px; font: 600 11px/1.3 var(--do); letter-spacing: .18em;
   text-transform: uppercase; color: var(--dim); }
 .peek .peek-line, .peek .peek-does { display: block; margin: 6px 0 0; }
-@media (max-width: 600px) {
-  .peek { display: block; position: static; box-sizing: border-box; width: 100%; margin: 8px 0;
-    border-inline: 0; border-radius: 0; box-shadow: none; }
-  .peek[hidden] { display: none; }
-}
 .peek .peek-does { padding-top: 6px; border-top: 1px solid var(--rule); font: 400 13px/1.45 var(--do); }
 a.wikilink, .see a { -webkit-touch-callout: none; }
 `;
@@ -68,14 +58,11 @@ a.wikilink, .see a { -webkit-touch-callout: none; }
     if (h[1]) { line('span', 'peek-kind', h[1]); }
     if (h[2]) { line('span', 'peek-line', h[2]); }
     if (h[3]) { line('span', 'peek-does', h[3]); }
-    const narrow = matchMedia('(max-width: 600px)').matches;
-    if (narrow) { a.after(card); } else { document.body.append(card); }
+    const margin = matchMedia('(min-width: 960px)').matches && document.querySelector('.reading-margin, #book .toc');
+    if (margin) { margin.prepend(card); } else { a.after(card); }
     card.hidden = false;
+    if (shown && shown !== a) { shown.removeAttribute('aria-describedby'); }
     a.setAttribute('aria-describedby', 'peek'); shown = a;
-    if (narrow) { return; }
-    const r = a.getBoundingClientRect(), w = card.offsetWidth, ht = card.offsetHeight;
-    const top = r.bottom + 8 + ht <= innerHeight ? r.bottom + 8 : Math.max(8, r.top - 8 - ht);
-    card.style.top = top + 'px'; card.style.left = Math.max(16, Math.min(r.left, innerWidth - 16 - w)) + 'px';
   };
   const hide = () => { clearTimeout(timer); card.hidden = true;
     if (shown) { shown.removeAttribute('aria-describedby'); } shown = null; };

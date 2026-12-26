@@ -609,21 +609,24 @@ Module lab "The undercroft at Lowmouth" {
     On discuss { Assert willing(low_u_hand, actor). Assert knows(actor, low_u_hand_horizon). Set hire(low_u_hand) to 2. }
   }
   Entity red_dragon: creaturekind "red dragon".
-  Observe low_u_sheep_bell at low_taproom as fixture when not knows(party, low_u_dragon_word) "A sheep bell hangs by the hearth, its brass run like wax.".
   Entity low_u_dragon_word: fact "A drover saw a red dragon above the western road.".
   Initially Assert tellsOfFoe(low_u_dragon_word, red_dragon).
   Rule low_u_dragon_story heard at low_taproom when together(low_innkeeper, party) and toldMatter(low_innkeeper, party) and not knows(party, low_u_dragon_word)
-    says "The innkeeper lifts the scorched bell. 'Red dragon. Our drover saw the sheep run at its shadow. The fire came after.'" said by low_innkeeper teaches low_u_dragon_word { }
+    says "The innkeeper holds up a sheep bell, its brass run like wax. 'Red dragon. Our drover saw the sheep run at its shadow. The fire came after.'" said by low_innkeeper teaches low_u_dragon_word { }
   Discovery low_u_glass_spares "The glass keeps the wounds its doubles give.".
   Discovery low_u_glass_lesson "The company beat its doubles in the standing glass.".
   Thing low_u_company_glass "the standing glass" at low_u_undercroft is scenery {
     Wonder magical rare for spiritual "In the standing glass your hand rises before you lift it.".
+    Tries looking.
     State silvered "A handprint shines on the silver.".
     State clouded "Breath has fogged the glass from within.".
-    Change polish "Polish the clouded glass" from clouded to silvered.
   }
+  Rule low_u_glass_clears when state(low_u_company_glass, clouded) and not at(party, low_u_undercroft) {
+    Retract state(low_u_company_glass, clouded). Assert state(low_u_company_glass, silvered).
+  }
+  Observe low_u_other_side at low_u_undercroft when tried(low_u_company_glass, looking) and state(low_u_company_glass, silvered) and not metReflection(party) "Beyond the silver your double lays its palm against yours and steps back to make room.".
   Action low_u_face_glass "Stand before the glass and face your doubles" at low_u_undercroft {
-    Requires state(low_u_company_glass, silvered) and not metReflection(actor) and not benighted(actor).
+    Requires tried(low_u_company_glass, looking) and state(low_u_company_glass, silvered) and not metReflection(actor) and not benighted(actor).
     Description "The glass takes the blows. Beat your doubles here to meet them again in dreams.".
     Resolve reflection(actor).
     On success { Assert metReflection(actor). Assert knows(actor, low_u_glass_lesson). }
@@ -631,7 +634,7 @@ Module lab "The undercroft at Lowmouth" {
       Assert knows(actor, low_u_glass_spares). Retract state(low_u_company_glass, silvered). Assert state(low_u_company_glass, clouded).
     }
     Result "The last double bows. Close your eyes. The glass is still there.".
-    Otherwise "Your doubles hold the field. The glass clouds. Your wounds stay on the other side.".
+    Otherwise "Your doubles hold the field. Your wounds stay on the other side. The silver will clear when you step out of sight.".
   }
   Discovery low_u_glass_whim "The standing glass gave the company a small wish.".
   Action low_u_ask_glass(actor: group, member: member) "Let {member} ask the glass for a small wish" {

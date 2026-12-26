@@ -1215,23 +1215,26 @@
 
 --- dragon
   Entity red_dragon: creaturekind "red dragon".
-  Observe {t}_u_sheep_bell at {innkeeperat} as fixture when not knows(party, {t}_u_dragon_word) "A sheep bell hangs by the hearth, its brass run like wax.".
   Entity {t}_u_dragon_word: fact "A drover saw a red dragon above the western road.".
   Initially Assert tellsOfFoe({t}_u_dragon_word, red_dragon).
   Rule {t}_u_dragon_story heard at {innkeeperat} when together({t}_innkeeper, party) and toldMatter({t}_innkeeper, party) and not knows(party, {t}_u_dragon_word)
-    says "The innkeeper lifts the scorched bell. 'Red dragon. Our drover saw the sheep run at its shadow. The fire came after.'" said by {t}_innkeeper teaches {t}_u_dragon_word { }
+    says "The innkeeper holds up a sheep bell, its brass run like wax. 'Red dragon. Our drover saw the sheep run at its shadow. The fire came after.'" said by {t}_innkeeper teaches {t}_u_dragon_word { }
 
 --- glass
   Discovery {t}_u_glass_spares "The glass keeps the wounds its doubles give.".
   Discovery {t}_u_glass_lesson "The company beat its doubles in the standing glass.".
   Thing {t}_u_company_glass "the standing glass" at {glassat} is scenery {
     Wonder magical rare for spiritual "In the standing glass your hand rises before you lift it.".
+    Tries looking.
     State silvered "A handprint shines on the silver.".
     State clouded "Breath has fogged the glass from within.".
-    Change polish "Polish the clouded glass" from clouded to silvered.
   }
+  Rule {t}_u_glass_clears when state({t}_u_company_glass, clouded) and not at(party, {glassat}) {
+    Retract state({t}_u_company_glass, clouded). Assert state({t}_u_company_glass, silvered).
+  }
+  Observe {t}_u_other_side at {glassat} when tried({t}_u_company_glass, looking) and state({t}_u_company_glass, silvered) and not metReflection(party) "Beyond the silver your double lays its palm against yours and steps back to make room.".
   Action {t}_u_face_glass "Stand before the glass and face your doubles" at {glassat} {
-    Requires state({t}_u_company_glass, silvered) and not metReflection(actor) and not benighted(actor).
+    Requires tried({t}_u_company_glass, looking) and state({t}_u_company_glass, silvered) and not metReflection(actor) and not benighted(actor).
     Description "The glass takes the blows. Beat your doubles here to meet them again in dreams.".
     Resolve reflection(actor).
     On success { Assert metReflection(actor). Assert knows(actor, {t}_u_glass_lesson). }
@@ -1239,7 +1242,7 @@
       Assert knows(actor, {t}_u_glass_spares). Retract state({t}_u_company_glass, silvered). Assert state({t}_u_company_glass, clouded).
     }
     Result "The last double bows. Close your eyes. The glass is still there.".
-    Otherwise "Your doubles hold the field. The glass clouds. Your wounds stay on the other side.".
+    Otherwise "Your doubles hold the field. Your wounds stay on the other side. The silver will clear when you step out of sight.".
   }
   Discovery {t}_u_glass_whim "The standing glass gave the company a small wish.".
   Action {t}_u_ask_glass(actor: group, member: member) "Let {member} ask the glass for a small wish" {
