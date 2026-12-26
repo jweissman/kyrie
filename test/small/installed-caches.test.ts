@@ -8,7 +8,6 @@ import { join } from 'node:path';
 // member's ability rows, creation cards), each now kept by the installation's own record (a WeakMap). The rest are
 // named here with why each is sound; a new one fails until it is keyed by its installation or named with its reason.
 const sound: Record<string, string> = {
-  'src/campaign/items.ts:consumables': 'kept by the kind and its use, what it is made from (the review\'s H7)',
   'src/item-catalog.ts:uses': 'kept by the kind, its name, use and caster level, what it is made from (H7)',
   'src/presentation/character-sheet.ts:sheets': 'keeps the creature and the catalog it was made of, and is read only for those',
   'src/canon/canon.ts:composedItems': 'the setting\'s one canon, not an installation\'s',

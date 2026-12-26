@@ -1,8 +1,8 @@
 # Spell studies and the SRD lists
 
 Each of the eight schools and eighteen domains teaches three spells per level, cantrips included.
-The 780 places in data/catalog/spell-studies.json draw on 371 spells. Of those, 260 come from Orsino
-and 220 have an SRD comparison. The groups overlap. The first spell can fill the specialist's first
+The 780 places in data/catalog/spell-studies.json draw on 379 spells. Of those, 258 come from Orsino
+and 229 have an SRD comparison. The groups overlap. The first spell can fill the specialist's first
 pick at that level. The other studies lead the list of lessons on advancement. Where a domain lacks a
 cantrip of its own, the first study supplies it. The test in test/spell-studies.test.ts checks each
 lesson against the spells a seventeenth-level caster knows or can learn.
@@ -24,8 +24,8 @@ fifth slot, available at level nine. test/small/raise-afield.test.ts checks both
 
 ## Reading the comparison
 
-The 271 spell entries in the concordance cover 207 distinct SRD records. Both traditions can teach a spell.
-The comparison uses the wizard or cleric level where available. For 40 local adaptations
+The 281 spell entries in the concordance cover 213 distinct SRD records. Both traditions can teach a spell.
+The comparison uses the wizard or cleric level where available. For 41 local adaptations
 test/srd-spell-structure.test.ts also checks the named alternative list. Those rows still fail the
 class-list comparison. The remaining catalog has no such match. The duration comparison samples
 caster levels 1, 5, 10 and 20. A match on the clock alone says nothing about an effect's other rules.
@@ -50,20 +50,36 @@ Run `bun scripts/srd-manifest.ts` to regenerate the task table and its title lis
 several rules. The report drops mapped titles from each task automatically. The authoring pools
 use the same groups, for example `path:route`.
 
-The three clouds took the unmapped count from 401 to 398 of 605. Of those 398, 312 appear on the
-wizard or cleric lists, 67 at level seven or higher on either list. The
-other 86 appear only on other lists. The field scan flags no missing rule for 134, yet the text
-can still require new behaviour. Of the 207 mapped titles, 76 still fall short on resolution,
-26 pass the measured fields and 105 also have play evidence. These checks cannot certify every
+The clouds took the unmapped count from 401 to 398 of 605. Six field spells took it to 392.
+Of these, 306 appear on the wizard or cleric lists, 66 at level seven or higher on either list.
+The other 86 appear only on other lists. The field scan flags no missing rule for 132, yet the text
+can still require new behaviour. Of the 213 mapped titles, 80 still fall short on resolution,
+26 pass the measured fields and 107 also have play evidence. These checks cannot certify every
 clause of a spell.
 
-- For high levels start with travel. Of 18 titles, 15 are on the two lists and eight are high
-  level. Test a destination the caster knows, a blocked arrival and the same companions arriving
-  once. A portal still needs a return path. Defensive reactions have six high-level titles. Test
-  a reflected spell against another reflector and prove that a single casting terminates.
-- For breadth start with selecting a real object. The 25 object interactions and 17 gear
-  enchantments need different follow-up tests. Move an enchanted weapon between hands and owners
-  and check that its benefit expires on the item. Then change a lock and try the same door again.
+The journeys in test/field-magic.test.ts use one slot for the whole company. Greater Teleport
+offers visited open-air stops in settlements on the same plane. Word of Recall remembers one
+sanctuary per priest, named in a settlement while the prayer is ready. Both count each companion
+as one willing Medium passenger, up to one per three caster levels. A group following at the same
+place blocks departure. Neither spell takes a passenger across planes.
+
+A repair names the object and the states before and after it in `repairTo`. A `smallBreak` admits
+Mending as well as Make Whole. In the Mint, solving the room exposes the coffer’s vent. The upper
+two floors have one break. Deeper down, only Make Whole can seal all three. The spike and the
+thief’s skill still work. The author judges size and material. There is no contested object save.
+
+Magic Weapon and Greater Magic Weapon take one ordinary weapon in hand. The strongest bonus
+applies to blows and lets them pass a monster’s guard against ordinary steel. A handoff preserves
+the time left, stowing the weapon suspends its benefit and releasing it from inventory ends it.
+Natural attacks, batches of ammunition and already magical weapons are outside this rule. Field
+items share the combat reader for spell level and charges. The check uses a low-level wand in
+the hands of a high-level mage.
+
+- Of 16 remaining travel titles, 13 are on the two lists and seven are high level. A portal
+  still needs a return path. Defensive reactions have six high-level titles. Test a reflected
+  spell against another reflector and prove that a single casting terminates.
+- The 23 object interactions and 15 gear enchantments need object ownership and resistance
+  rules. Test a locked possession against the will of its owner. Try the same lock again.
 - A scan of nearby facts (17 titles) can share filters with remote perception (16). Test that
   discovering a chest from afar gives no means to open it. Only three of the 15 summon-table
   candidates occur on the two lists.
@@ -78,9 +94,9 @@ need exposure history and effects after exit. Grease and Web also need movement 
 ## Checks for the spells already in play
 
 Read the Spells table from `bun scripts/srd-fidelity.ts` by SRD title. Count a title as passing
-resolution if any of its local versions passes. Among the 76 with no passing version, 23 appear at
+resolution if any of its local versions passes. Among the 80 with no passing version, 23 appear at
 level seven or higher for wizards or clerics. The ninth-level cases are Meteor Swarm, Energy Drain
-and Freedom. Across all levels 42 have a save or difficulty discrepancy in every version. Check
+and Freedom. Across all levels 46 have a save or difficulty discrepancy in every version. Check
 the list used to compute the difficulty and the timing of the save before changing a number.
 
 For 27 titles a version differs on just one resolution field. These are triage leads. The scan
@@ -101,7 +117,7 @@ following coverage. Count an SRD title once per list, even if its playable versi
 
 | Level | Sorcerer or wizard | Cleric |
 | --- | --- | --- |
-| 7 | 12 of 35 | 11 of 18 |
+| 7 | 13 of 35 | 11 of 18 |
 | 8 | 13 of 35 | 6 of 17 |
 | 9 | 12 of 24 | 5 of 11 |
 

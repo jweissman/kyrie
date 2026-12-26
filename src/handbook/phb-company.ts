@@ -116,8 +116,9 @@ export class CompanyChapters {
         ...meaning.life ? { seen: [meaning.life] } : {}, facts: depth.facts, rules: depth.rules,
         refs: (meaning.skills ?? []).map(skill => `skill:${skill}`) };
     });
+    const backgrounds = Canon.backgrounds;
     const sections = meanings.map(([kind, meaning]): Section => {
-      const ids = Object.keys(Canon.backgrounds).filter(id => Canon.backgrounds[id]!.kind === kind).sort();
+      const ids = Object.keys(backgrounds).filter(id => backgrounds[id]!.kind === kind).sort();
       return { id: `backgrounds-${kind}`, title: meaning.name,
         intro: [...meaning.life ? [meaning.life] : [], `Brings ${meaning.skills?.length ? meaning.skills.map(s => Canon.skills[s]?.name ?? s).join(' and ').toLowerCase() : 'no skill'}`
           + `${meaning.gear?.length ? `, carries ${meaning.gear.map(g =>
@@ -125,13 +126,14 @@ export class CompanyChapters {
           + `${meaning.channel ? `, and knows someone who hears news ${CompanyChapters.heard[meaning.channel]}` : ''}.`],
         // Its coin as the purse is paid it, a coin for every ten of Orsino's gold (Canon.coins, as Overlays.coins).
         table: { head: ['Background', 'Qualities', 'Coin', 'For', 'Brings', 'Status'],
-          rows: ids.map(id => { const b = Canon.backgrounds[id]!; return [b.name, HandbookText.attributes(b.attributes),
+          rows: ids.map(id => { const b = backgrounds[id]!; return [b.name, HandbookText.attributes(b.attributes),
             String(Canon.coins(b.gold)),
             b.requiredClass ? Canon.classes[b.requiredClass]?.name ?? b.requiredClass : 'anyone',
             [...(b.skills ?? []).map(s => Canon.skills[s]?.name ?? s),
               ...(b.gear ?? []).map(g => items.definition(g)?.name ?? g)].join(', ') || '—',
             HandbookStatus.label(HandbookStatus.of(b))]; }),
-          ids: ids.map(id => `background:${id}`), statuses: ids.map(id => HandbookStatus.of(Canon.backgrounds[id]!)) } };
+          refs: ids.map(id => (backgrounds[id]!.skills ?? []).map(skill => `skill:${skill}`)),
+          ids: ids.map(id => `background:${id}`), statuses: ids.map(id => HandbookStatus.of(backgrounds[id]!)) } };
     });
     return { id: 'backgrounds', title: 'Backgrounds', intro: ['Where a companion comes from: Orsino\'s scores for each, the coin '
       + 'it puts in the purse (a tenth of Orsino\'s gold), and what the kind of background means in Kyr. A background marked "for" one calling is open only to it.'],

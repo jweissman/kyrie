@@ -65,9 +65,10 @@ const UNSUPPORTED_LEDGER = 96;
 describe('the ratchet', () => {
   it('has no playable ability that does nothing', () => {
     expect(Content.abilities.filter(a => !a.effects.length && a.id !== 'wait' && !a.world).map(a => a.id)).toEqual([]);
-    // And each of those is invoked by an act of the shared rules (data/rules/minds.kyr's read_feeling for Empathy).
+    // Each has a field act in the shared rules, including loose_at for object spells (field-magic.test.ts).
     expect(Content.abilities.filter(a => a.world).map(a => a.id).sort())
-      .toEqual(['create_poison', 'detect_thoughts_divine', 'empathy', 'goodberry', 'mind_reading']);
+      .toEqual(['create_poison', 'detect_thoughts_divine', 'empathy', 'goodberry', 'greater_teleport',
+        'greater_teleport_travel', 'make_whole', 'mend_object', 'mend_object_divine', 'mind_reading', 'word_of_recall']);
   });
   it('has no more unsupported mechanics than it had', () => {
     const families = [Canon.abilities, Canon.conditions, Canon.traits, Canon.items] as Record<string,

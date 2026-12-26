@@ -219,20 +219,20 @@
   // Its safety said in what its row has room for (OR-11569: "Set the blasting charge off", the rest cut). Whoever else is
   // in the room is caught in it, and the page says so (OR-11587: rats beside it had not stirred).
   Action {id}_fire(actor: group) "Pelt {the} from afar" {
-    Description "Stones thrown from outside the room set it off, and hurt no one.".
+    Description "Trigger it safely from outside.".
     Requires able(actor) and at(actor, {room}) and state({id}, primed) and not benighted(actor)
       and not (at(?g, {room}) and able(?g) and not company(?g)).
     Time 1.
     On success { Assert state({id}, gone_off). }
-    Result "You go back out and throw stones until one hits it.".
+    Result "From outside, you strike it with a stone.".
   }
   Action {id}_fire_among(actor: group) "Pelt {the} from afar" {
-    Description "Stones thrown from outside the room set it off beside whoever is in there with it.".
+    Description "Trigger it from outside. Anyone inside risks injury.".
     Requires able(actor) and at(actor, {room}) and state({id}, primed) and not benighted(actor)
       and at(?g, {room}) and able(?g) and not company(?g).
     Time 1.
     On success { Assert state({id}, gone_off). Assert strikes({id}_blast, ?g). }
-    Result "You go back out and throw stones until one hits it. It goes off beside them.".
+    Result "From outside, you strike it with a stone. It springs beside them.".
   }
 --- vessel
   Hazard {id}_drain "the cold of the vessel" means "Deal ({harm}) necrotic damage to ally unless constitution save against (12).".
@@ -542,13 +542,27 @@
 --- mint_clean
   Rule {id}_find{n} when {id}_solved() once { Assert at({id}_loot{n}, {id}). }
   Item {id}_loot{n} "{item}" is {kind} nowhere.
---- mint_coffer
-  Hazard {id}_frost "the coffer’s breath" means "Deal (5d6) cold damage to ally unless constitution save against (16).".
+--- mint_split
   Thing {id}_box "a silver coffer" at {id} {
     Holds.
-    State sealed closed "Frost seals the coffer. Copper vent behind.".
+    State sealed closed "Frost seals the lid. A split copper tube hisses.".
     State open "The open lid drips.".
   }
+  Rule {id}_vent when {id}_solved() and state({id}_box, sealed) and not smallBreak({id}_box) {
+    Assert smallBreak({id}_box). Assert repairTo({id}_box, sealed, open).
+    Assert suits({id}_box, patching). Assert suits({id}_box, rejoining). }
+--- mint_shattered
+  Thing {id}_box "a silver coffer" at {id} {
+    Holds.
+    State sealed closed "Frost seals the lid. The copper tube hisses through three fractures.".
+    State open "The open lid drips.".
+  }
+  Rule {id}_vent when {id}_solved() and state({id}_box, sealed) and not repairTo({id}_box, sealed, open) {
+    Assert repairTo({id}_box, sealed, open).
+    Assert suits({id}_box, rejoining). }
+--- mint_coffer
+  Hazard {id}_frost "the coffer’s breath" means "Deal (5d6) cold damage to ally unless constitution save against (16).".
+  Observe {id}_mended at {id} as sign when state({id}_box, open) and (tried({id}_box, patching) or tried({id}_box, rejoining)) "The tube holds. Warm air thaws the lock.".
   Action {id}_bleed "Bleed the vent" at {id} {
     Requires {id}_solved() and state({id}_box, sealed) and (capable(actor, trapwork) or holding(actor, iron_spikes)).
     Time 3.

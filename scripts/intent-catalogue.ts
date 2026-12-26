@@ -22,7 +22,8 @@ export class IntentCatalogue {
   static readonly table: Record<Family, string[]> = {
     perception: ['look_closely', 'look_down', 'examine', 'listen', 'read_item', 'appraise', 'appraise_beyond', 'look_over', 'ask_worth'],
     discovery: ['search', 'explore', 'prod', 'pry', 'experiment', 'guild_survey', 'guild_no_lead'],
-    movement: ['go', 'arrive', 'depart', 'slip_past', 'steal_by', 'plane_shift'],
+    movement: ['go', 'arrive', 'depart', 'slip_past', 'steal_by', 'plane_shift', 'greater_teleport',
+      'greater_teleport_travel', 'word_of_recall'],
     social: ['talk_to', 'ask', 'tell', 'hear_word_of', 'talk_round', 'pass_off', 'sing_supper', 'pay_tribute',
       'make_offering', 'keep_as_kin', 'haggle', 'haggle_wares', 'read_feeling', 'read_thought', 'pay_way', 'smooth_over',
       'show_wrong', 'pay_last', 'carry_water', 'play_to_room', 'offer_help', 'take_put_by'],
@@ -30,7 +31,7 @@ export class IntentCatalogue {
       'transfer_item', 'equip_item', 'unequip_item', 'use_item', 'eat_item', 'draw_out', 'rouse', 'light', 'light_item', 'light_lamp',
       'douse_light', 'push', 'burn', 'loose_at', 'destroy_source', 'bury_companion', 'raise_quality', 'change_thing'],
     practice: ['learn_skill', 'learn_spell', 'learn_reward', 'train_member', 'take_feat', 'take_perk', 'prepare_spell',
-      'gather', 'make_remedy', 'make_plain', 'make_venom', 'make_goodberry', 'work_keep', 'field_spell', 'bind_wounds', 'learn_card', 'learn_wick',
+      'gather', 'make_remedy', 'make_plain', 'make_venom', 'make_goodberry', 'name_sanctuary', 'work_keep', 'field_spell', 'bind_wounds', 'learn_card', 'learn_wick',
       'slot_card', 'unslot_card', 'find_food', 'work_trade', 'see_to_hurts', 'teach_companion', 'learn_from'],
     relationships: ['recruit', 'send_off', 'part_ways', 'pet', 'lead', 'hold_here', 'call_on', 'send_for', 'send_back'],
     conflict: ['attack', 'assail', 'face_down', 'try_art', 'office_at', 'dare', 'lie_still', 'risk'],

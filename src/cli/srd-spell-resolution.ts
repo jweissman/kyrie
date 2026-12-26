@@ -43,12 +43,16 @@ export class SpellResolution {
   // (its own or the rules' for it) or its target, the SRD's by its target or area line.
   static target(id: string, a: Ability, s: Srd): Measure {
     const area = CanonRuntime.area(id, a), first = a.effects?.find(e => e.kind !== 'cast'), t = first?.target ?? '';
+    // A world journey targets the caster to pay the slot, then carries the company (FieldUse.shift).
+    if (first?.kind === 'travel') { return { ours: 'several', theirs: this.shape(s) }; }
     const ours = area ?? (first?.chain ? 'chain' : t === 'self' ? 'self' : t === 'random enemies' || first?.group ? 'several'
       : ['enemies', 'allies', 'party', 'all'].includes(t) ? 'all' : t ? 'one' : '');
     return { ours, theirs: this.shape(s) };
   }
   private static shape(s: Srd): string {
     const t = s.targets.toLowerCase();
+    if (/^one object of up to\b/.test(t)) { return 'one'; }
+    if (/^you and .*creatures/.test(t)) { return 'several'; }
     if (/^personal/i.test(s.range) || t === 'you') { return 'self'; }
     if (/cone/.test(t)) { return 'cone'; }
     if (/line/.test(t)) { return 'line'; }

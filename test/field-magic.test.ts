@@ -1,0 +1,219 @@
+import { describe, expect, it } from 'bun:test';
+import { Content } from '../src/content';
+import { Battle } from '../src/arena';
+import { FieldUse } from '../src/campaign/field-use';
+import { Items } from '../src/campaign/items';
+import { CreatureFacts } from '../src/campaign/creature-facts';
+import { CombatProjection } from '../src/combat-projection';
+import { CreatureStore } from '../src/creature-store';
+import { Effects } from '../src/effects';
+import { ItemCatalog } from '../src/item-catalog';
+import { KindDefenses } from '../src/kind-defenses';
+import { Fighting } from '../src/rules/fighting';
+import { Tiny } from './support/tiny';
+import { body, offered, play, start } from './support/mint';
+import { adept, content, foe, lookup } from './support/spell-trial';
+
+const owner = 't__party_1';
+const storeOf = (t: Tiny) => (t.campaign as unknown as { creatures: CreatureStore }).creatures;
+const prepare = async (t: Tiny, ...ids: string[]) => {
+  const lease = storeOf(t).acquire([owner]);
+  try {
+    const c = lease.creatures[0]!, s = c.state;
+    for (const id of ids) {
+      if (![...s.learnedAbilities, ...c.base.abilities].includes(id)) { s.learnedAbilities.push(id); }
+      const slot = lookup(id).spell!.level - 1;
+      if (slot >= 0) { s.slots![slot] = 1; s.ready![slot] = [id]; s.prepared![slot] = [id]; }
+    }
+    lease.commit(lease.creatures);
+  } finally { lease.release(); }
+  await t.perform('wait');
+};
+const press = async (t: Tiny, id: string) => {
+  const cmd = offered(t, id);
+  expect(cmd, id + ' among ' + t.journey.choices().map(c => c.command).join(' ')).toBeDefined();
+  await t.perform(cmd!);
+};
+const road = (divine = false, n = 2) => Tiny.start(`
+  Place vale "the valley" is region within imbar.
+  Place home "Larch" is settlement within vale.
+  Place green "the green" is room within home outdoors.
+  Place shrine "the shrine" is room within home indoors.
+  Place square "the square" is room within home outdoors.
+  Place terrace "a lost terrace" is room within home outdoors.
+  Place shut "the shuttered market" is room within home outdoors.
+  Place cave "the cave" is site within vale.
+  Place beyond "the other world" is plane.
+  Place county "the far county" is region within beyond.
+  Place outpost "the outpost" is settlement within county.
+  Place hillside "the hillside" is room within outpost outdoors.
+  Initially Assert been(party, hillside).
+  Passage path "the path" is path between green and cave.
+  Company party "You" of ${n} at green.
+  Initially Assert been(party, shrine).
+  Initially Assert been(party, square).
+  Initially Assert been(party, shut).
+  Initially Assert closed(shut).
+  Goal false.`, { horizon: ['conflict', 'canon'], canon: ['imbar', 'inner_fire_threshold'],
+  party: [{ name: 'Jen', raceId: 'human', classId: divine ? 'cleric' : 'mage', level: 13,
+    traits: [divine ? 'oceanist' : 'conjurer'] }, ...Array.from({ length: n - 1 }, (_, i) => ({
+    name: 'Ed' + i, raceId: 'human', classId: 'warrior', level: 1 }))] });
+
+describe('travel by a prepared spell', () => {
+  it('lands both lists at a visited open square on this plane for one slot', async () => {
+    for (const id of ['greater_teleport', 'greater_teleport_travel']) {
+      const t = await road(id.endsWith('travel'));
+      await prepare(t, id);
+      const choices = t.journey.choices().map(c => c.command).filter(c => c?.startsWith(id + '('));
+      expect(choices).toHaveLength(1);
+      expect(choices[0]).toContain('t__square');
+      await t.perform(choices[0]!);
+      expect(t.where()).toBe('t__square');
+      expect(t.campaign.events.at(-1)!.combat.filter(e => e.type === 'travel'))
+        .toMatchObject([{ actor: owner, detail: 't__square' }]);
+      expect(storeOf(t).get(owner).state.ready![6]).toEqual([]);
+      expect(offered(t, id + '(')).toBeUndefined();
+    }
+  });
+  it('keeps a sanctuary and spends the prayer on return', async () => {
+    const t = await road(true);
+    await prepare(t, 'word_of_recall');
+    await press(t, 'name_sanctuary(');
+    expect(storeOf(t).get(owner).state.ready![5]).toContain('word_of_recall');
+    expect(offered(t, 'word_of_recall(')).toBeUndefined();
+    await press(t, 'go(t__path');
+    expect(t.where()).toBe('t__cave');
+    await press(t, 'word_of_recall(');
+    expect(t.where()).toBe('t__green');
+    expect(storeOf(t).get(owner).state.ready![5]).toEqual([]);
+  });
+  it('keeps a party too large to carry together and leaves the slot ready', async () => {
+    const t = await road(false, 6);
+    await prepare(t, 'greater_teleport');
+    expect(offered(t, 'greater_teleport(')).toBeUndefined();
+    expect(storeOf(t).get(owner).state.ready![6]).toContain('greater_teleport');
+  });
+});
+
+describe('repairs in the field', () => {
+  it('mends the vent of one solved coffer and takes the treasure without the frost', async () => {
+    const t = await start('mint_4', '', body, true);
+    await prepare(t, 'mend_object');
+    const spell = 'loose_at(t__member_party_1,mend_object,t__mint_4_box)';
+    expect(offered(t, spell)).toBeUndefined();
+    await play(t, '4_try0');
+    await press(t, spell);
+    expect(t.world.one('state', 't__mint_4_box')).toBe('t__open');
+    expect(t.campaign.events.at(-1)!.combat.some(e => e.type === 'damage')).toBe(false);
+    expect(offered(t, 't__mint_4_pry')).toBeUndefined();
+    expect(offered(t, spell)).toBeUndefined();
+    await play(t, 'take_out(t__mint_4_loot0');
+    expect(t.screen.items.some(i => i.kind === 'golden_torc')).toBe(true);
+  });
+  it('reserves the broken wheel for Make Whole and lets a cleric mend the link', async () => {
+    const t = await Tiny.start(`
+      Place yard "the yard" is room.
+      Thing link "a split link" at yard { State cracked "Split.". State fixed "Whole.". }
+      Thing wheel "a shattered wheel" at yard { State cracked "Broken.". State fixed "Whole.". }
+      Initially Assert repairTo(link, cracked, fixed). Initially Assert smallBreak(link).
+      Initially Assert repairTo(wheel, cracked, fixed).
+      Company party "You" of 1 at yard. Goal false.`, { horizon: ['elements', 'probing', 'care'],
+      party: [{ name: 'Ia', raceId: 'human', classId: 'cleric', level: 5, traits: ['oceanist'] }] });
+    await prepare(t, 'make_whole', 'mend_object_divine');
+    const cast = 'loose_at(t__member_party_1,';
+    expect(offered(t, cast + 'mend_object_divine,t__wheel')).toBeUndefined();
+    await press(t, cast + 'mend_object_divine,t__link');
+    expect(t.world.one('state', 't__link')).toBe('t__fixed');
+    expect(offered(t, cast + 'make_whole,t__link')).toBeUndefined();
+    expect(t.world.one('state', 't__wheel')).toBe('t__cracked');
+    await press(t, cast + 'make_whole,t__wheel');
+    expect(t.world.one('state', 't__wheel')).toBe('t__fixed');
+    expect(storeOf(t).get(owner).state.ready![1]).toEqual([]);
+  });
+});
+
+const armed = (id: string, level = 17) => {
+  const mage = adept([id], level);
+  if (id.endsWith('_divine')) { mage.classId = 'cleric'; }
+  const hero = CombatProjection.creature(foe('hero')), other = CombatProjection.creature(foe('other'));
+  hero.state.inventory = [{ id: 'a', definition: 'longsword', equipped: true }, { id: 'b', definition: 'longsword' }];
+  return new CreatureStore(ItemCatalog.canon, [CombatProjection.creature(mage), hero, other]);
+};
+const wield = (s: CreatureStore, id = 'hero') =>
+  Effects.combatant(CombatProjection.fighter(s.catalog, s.get(id), 'fighters'));
+const enchant = (s: CreatureStore, ability: string) =>
+  FieldUse.perform(s, ['mage', 'hero'], { caster: 'mage', target: 'hero', ability, seed: 'anvil' });
+
+describe('magic on a particular weapon', () => {
+  it('offers an armed companion in the field and spends the slot on the blade', async () => {
+    const t = await road();
+    await prepare(t, 'greater_magic_weapon');
+    const act = 'field_spell(t__member_party_1,greater_magic_weapon,t__member_party_2)';
+    await press(t, act);
+    expect(wield(storeOf(t), 't__party_2').weapon.enhancement).toBe(3);
+    expect(storeOf(t).get(owner).state.ready![2]).toEqual([]);
+    expect(offered(t, act)).toBeUndefined();
+  });
+  it('follows the blade between hands, passes the unicorn’s guard and expires', () => {
+    for (const id of ['magic_weapon', 'magic_weapon_divine', 'greater_magic_weapon', 'greater_magic_weapon_divine']) {
+      const greater = id.startsWith('greater'), n = greater ? 4 : 1;
+      const s = armed(id), plain = wield(s);
+      enchant(s, id);
+      const w = wield(s);
+      expect(Fighting.toHit(w) - Fighting.toHit(plain)).toBe(n);
+      expect(Fighting.weaponDamage(w, 6, false).amount - Fighting.weaponDamage(plain, 6, false).amount).toBe(n);
+      expect(Fighting.touchChance(w, plain, false)).toBe(Fighting.touchChance(plain, plain, false));
+      const unicorn = content.creature('unicorn', 'u', 'goblins');
+      expect(KindDefenses.through(unicorn, { amount: 14, bonus: 0, type: 'slashing', tags: Fighting.tags(w.weapon) },
+        false).bypassed).toEqual([{ defense: 'reduction', amount: 10, by: 'magic' }]);
+      Items.equip(s, 'hero', 'b');
+      expect(wield(s).weapon.enhancement).toBeUndefined();
+      Items.transfer(s, { id: 'a', worn: true }, 'hero', 'other');
+      expect(wield(s, 'other').weapon.enhancement).toBe(n);
+      const held = s.get('other').state.conditions.find(c => c.source === 'a')!;
+      expect(held.remaining).toBe(greater ? 102 : 170);
+      expect(held.dispellable).toBe(true);
+      for (let i = 0; i < (greater ? 102 : 2); i++) { FieldUse.advance(s, i, []); }
+      expect(wield(s, 'other').weapon.enhancement).toBeUndefined();
+    }
+  });
+  it('keeps the stronger enchantment, caps it at five and ends it on release', () => {
+    const id = 'greater_magic_weapon', s = armed(id, 20);
+    const mage = s.acquire(['mage']);
+    try {
+      mage.creatures[0]!.state.learnedAbilities.push('magic_weapon');
+      mage.commit(mage.creatures);
+    } finally { mage.release(); }
+    enchant(s, id);
+    enchant(s, 'magic_weapon');
+    expect(wield(s).weapon.enhancement).toBe(5);
+    Items.drop(s, 'hero', 'a');
+    expect(s.get('hero').state.conditions.filter(c => c.source === 'a')).toEqual([]);
+  });
+  it('offers a held weapon, never a bare hand or an already magical blade', () => {
+    const s = armed('magic_weapon');
+    const targets = ['hero', 'other'].map(id => CombatProjection.fighter(s.catalog, s.get(id), 'fighters'));
+    const magic = { ...foe('wonder'), team: 'fighters' as const };
+    magic.equipment.weapon = { ...s.catalog.weapon('bolt_blade'), instance: 'bolt' };
+    const b = new Battle({ id: 'hand', combatants: [adept(['magic_weapon']), ...targets, magic, foe()],
+      abilities: Content.abilities }, 'hand');
+    expect(b.legalCommands().filter(c => c.ability === 'magic_weapon').map(c => c.target)).toEqual(['mage', 'hero']);
+    b.step(b.legalCommands().find(c => c.ability === 'magic_weapon' && c.target === 'hero')!);
+    const hero = b.state.combatants.find(f => f.id === 'hero')!;
+    expect(Effects.combatant(hero).weapon.enhancement).toBe(1);
+    expect(hero.statuses.find(s => s.id === 'enchanted_weapon')?.source).toBe('a');
+  });
+  it('uses the wand’s own level and charges in the field and keeps battle-only wards for battle', () => {
+    const items = { twig: { name: 'twig', description: 'A slender twig.',
+      category: 'consumable', use: 'Cast armor on ally.', charges: 2, casterLevel: 1, source: { kyr: true } } };
+    const catalog = ItemCatalog.of({ items });
+    const c = CombatProjection.creature(adept([]));
+    c.state.inventory = [{ id: 'twig1', definition: 'twig' }];
+    const s = new CreatureStore(catalog, [c]);
+    Items.consume(s, { owner: 'mage', target: 'mage', id: 'twig1', seed: 'oak' });
+    expect(s.get('mage').state.conditions).toContainEqual(expect.objectContaining({
+      id: 'mage_armored', remaining: 6, casterLevel: 1 }));
+    expect(s.get('mage').state.inventory![0]!.charges).toBe(1);
+    expect(CreatureFacts.relief(ItemCatalog.canon, 'wand_of_blur')).toBeUndefined();
+  });
+});

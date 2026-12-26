@@ -7,6 +7,8 @@ export class ConditionValidation {
   static of(c: Condition): string[] {
     const armours = Object.values(Canon.items).map(i => i.armor?.type);
     return [['persistent', 'encounter'].includes(c.lifetime) ? '' : `unknown lifetime ${c.lifetime}`,
+      !c.weaponEnhancement || (c.lifetime === 'persistent' && c.stacking === 'source-refresh') ? ''
+        : 'a weapon enhancement must be persistent and refresh by source',
       !c.trigger || Canon.rules.damageTypes.includes(c.trigger) ? '' : `unknown trigger ${c.trigger}`,
       !c.turnedBy || (c.trigger && armours.includes(c.turnedBy)) ? ''
         : `turned by ${c.turnedBy}: no trigger to turn, or no armour of the kind`,

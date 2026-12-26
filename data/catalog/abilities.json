@@ -1,6 +1,63 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "greater_teleport": {
+      "name": "Greater Teleport",
+      "kind": "spell",
+      "description": "Return to an open town square the company has visited on this plane. Bring one companion per three levels.",
+      "effect": "Travel to destination.",
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "conjuration"},
+      "world": true,
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:teleport-greater", "conversion": "srd35-westernesse-v1", "notes": "Carries one company within a plane. Counts members as willing Medium creatures and uses character level. No loose objects or escorts. Requires a visit in place of a reliable description."}
+    },
+    "word_of_recall": {
+      "name": "Word of Recall",
+      "kind": "spell",
+      "description": "Name a sanctuary in town while the spell is ready. Return there from anywhere on this plane, with one companion per three levels.",
+      "effect": "Travel to sanctuary.",
+      "cost": 1,
+      "spell": {"tradition": "divine", "level": 6, "school": "conjuration", "domain": "travel"},
+      "world": true,
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:word-of-recall", "conversion": "srd35-westernesse-v1", "notes": "Carries one company within a plane. Counts members as willing Medium creatures and uses character level. No loose objects or escorts. Choose a sanctuary in a settlement while prepared. The choice stands until replaced."}
+    },
+    "mend_object": {
+      "name": "Mending",
+      "kind": "spell",
+      "description": "Seal a small tear or weld a single break in a light object.",
+      "effect": "Try patching on it.",
+      "spell": {"tradition": "arcane", "level": 0, "school": "transmutation"},
+      "world": true,
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:mending", "conversion": "srd35-westernesse-v1", "notes": "An authored small fracture stands for the material and one-pound limits. No magical powers are restored."}
+    },
+    "make_whole": {
+      "name": "Make Whole",
+      "kind": "spell",
+      "description": "Rejoin the pieces of a broken object, even across several fractures. Lost enchantments stay lost.",
+      "effect": "Try rejoining on it.",
+      "cost": 1,
+      "spell": {"tradition": "divine", "level": 2, "school": "transmutation", "domain": "magic"},
+      "world": true,
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:make-whole", "conversion": "srd35-westernesse-v1", "notes": "Repairs designated objects in reach. The author chooses eligible materials and sizes. No magic is restored."}
+    },
+    "magic_weapon": {
+      "name": "Magic Weapon",
+      "kind": "spell",
+      "description": "Give a wielded weapon +1 on attack and damage rolls for one minute per level. It passes a guard against ordinary steel.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "enchanted_weapon", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "amount": {"kind": "literal", "value": 1}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "transmutation"},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:magic-weapon", "conversion": "srd35-westernesse-v1", "notes": "One willing wielder’s ordinary weapon. The bonus follows a handoff and ends on release from the inventory. Excludes natural attacks, ammunition batches, already magical weapons and monk fists."}
+    },
+    "greater_magic_weapon": {
+      "name": "Greater Magic Weapon",
+      "kind": "spell",
+      "description": "Enchant a wielded weapon for one hour per level. Add +1 per four caster levels to attack and damage rolls, up to +5. Only the strongest bonus counts.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "greater_enchanted_weapon", "duration": {"kind": "deem", "expression": "6 * #castingLevel"}, "amount": {"kind": "deem", "expression": "min(5, floor(#castingLevel / 4))"}, "clock": "world-time"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "transmutation"},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:magic-weapon-greater", "conversion": "srd35-westernesse-v1", "notes": "One willing wielder’s ordinary weapon. The bonus follows a handoff and ends on release from the inventory. Excludes natural attacks, ammunition batches, already magical weapons and monk fists."}
+    },
     "fog_cloud": {
       "name": "Fog Cloud",
       "kind": "spell",

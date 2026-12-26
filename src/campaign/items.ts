@@ -1,3 +1,4 @@
+import { WeaponMagic } from '../rules/weapon-magic';
 import { Belief } from '../ports/belief';
 import { Conditions } from '../ports/conditions';
 import { Creation } from '../rules/creation';
@@ -18,7 +19,6 @@ export interface ItemRef { id: string; label?: string }
 
 // Item ownership is canonical creature state. World predicates are an inspectable planning projection.
 export class Items {
-  private static readonly consumables = new Map<string, ArenaAbility>();
   // An item is named in events by its world label (an authored instance name) when it has one, else by its kind.
   // worn: back into its own slot where that is free, as a life's own gear taken back (OpeningHeld: restores).
   static take(store: CreatureStore, owner: string, item: ItemRef & { definition: string }, worn = false)
@@ -93,7 +93,7 @@ export class Items {
     if (!item) { throw new Error('Item is not owned'); }
     const definition = store.catalog.get(item.definition);
     if (!definition.use) { throw new Error('Item is not consumable'); }
-    const ability = this.consumable(item.definition, definition.name, definition.use);
+    const ability = store.catalog.use(item.definition)!;
     return this.resolve(store, { ids: [owner, target], ability, actorId: owner, targetId: target, seed,
       source: { id, kind: 'item', name: definition.name }, consumed: id });
   }
@@ -147,6 +147,7 @@ export class Items {
       const item = from.state.inventory?.find(i => i.id === id);
       if (!item || !to.state.hp) { throw new Error('Transfer needs an owned item and living recipient'); }
       from.state.inventory = from.state.inventory!.filter(i => i.id !== id);
+      WeaponMagic.move(id, from, to);
       const slot = worn ? store.catalog.get(item.definition).slot : undefined;
       const free = !!slot && !to.state.inventory?.some(i => i.equipped
         && store.catalog.get(i.definition).slot === slot);
@@ -176,6 +177,7 @@ export class Items {
       const creature = lease.creatures[0]!, item = creature.state.inventory?.find(i => i.id === id);
       if (!item || !creature.state.hp) { throw new Error('Cannot release unowned item'); }
       creature.state.inventory = creature.state.inventory!.filter(i => i.id !== id);
+      WeaponMagic.move(id, creature);
       lease.commit(lease.creatures);
       return [];
     } finally { lease.release(); }
@@ -195,14 +197,6 @@ export class Items {
   }
   private static holds(creatures: Creature[], id: string, status?: string): boolean {
     return !status || creatures.some(c => c.id === id && c.state.conditions.some(s => s.id === status));
-  }
-  // Kept by what it is made from (the kind and its use), not the kind's id alone: two campaigns' tonics, one like wine
-  // and one like an elixir, were one tonic to whichever was read first (the architecture review's H7).
-  private static consumable(kind: string, name: string, source: string): ArenaAbility {
-    const key = `${kind}\u0000${source}`;
-    let ability = this.consumables.get(key);
-    if (!ability) { ability = parseAbility(`item-${kind}`, name, source, EffectShadows.verb()); this.consumables.set(key, ability); }
-    return { ...ability, name };
   }
   private static resolve(store: CreatureStore, options: { ids: string[]; ability: ArenaAbility; actorId: string;
     targetId: string; seed: string; source: NonNullable<EffectContext['source']>; consumed?: string }): CombatEvent[] {

@@ -19,6 +19,15 @@ import { SrdSchool } from '../scripts/srd-school';
 // and the concordance names only what there is. The encounters are kept (scripts/srd-fidelity.ts --encounters).
 const kept = JSON.parse(readFileSync('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
 describe('the SRD fidelity census', () => {
+  it('counts travellers together and reads a limit on object size as one target', () => {
+    for (const [id, key] of [['word_of_recall', 'word-of-recall'], ['greater_teleport', 'teleport-greater']] as const) {
+      expect(SpellFidelity.row(id, key).target).toEqual({ verdict: 'exact', ours: 'several', theirs: 'several' });
+    }
+    for (const [id, key] of [['mend_object', 'mending'], ['make_whole', 'make-whole']] as const) {
+      expect(SpellFidelity.row(id, key).target).toEqual({ verdict: 'exact', ours: 'one', theirs: 'one' });
+      expect(SpellFidelity.row(id, key).save.verdict).toBe('differs');
+    }
+  });
   it('reports all evocations with every mapped variant and its unresolved fidelity fields', () => {
     const report = SrdSchool.report('evocation');
     expect(report.total).toBe(81);
@@ -254,6 +263,8 @@ describe('SRD fidelity rows', () => {
       'freezing_sphere', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
       'irresistible_dance', 'freedom', 'waves_of_fatigue', 'waves_of_exhaustion',
       'regenerate',
+      'greater_magic_weapon', 'greater_magic_weapon_divine', 'greater_teleport', 'greater_teleport_travel',
+      'magic_weapon', 'magic_weapon_divine', 'make_whole', 'mend_object', 'mend_object_divine', 'word_of_recall',
       'acid_fog', 'fog_cloud', 'incendiary_cloud', 'acid_fog_ocean', 'fog_cloud_ocean',
       'summon_monster_viii', 'summon_monster_viii_divine', 'time_stop', 'weird'].sort());
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',

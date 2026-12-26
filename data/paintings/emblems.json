@@ -561,6 +561,7 @@
         ],
         "worn_blessed": [
           "blessed",
+          "enchanted_weapon", "greater_enchanted_weapon",
           "aided",
           "anointed",
           "chanting",

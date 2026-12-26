@@ -3,6 +3,7 @@ import type { Effect } from 'kyr-lang';
 import { Defenses, type Defense, type Mitigated } from './defenses';
 
 export interface WeaponProfile {
+  instance?: string; enhancement?: number;
   id: string; name: string; damage: string; type: string; missile?: boolean; intercept?: boolean; natural?: boolean;
   // Light, medium or heavy: what a perk for a kind of weapon (a knight's heavy hand) reads; and what kind of weapon it
   // is (a bow, a blade), as a fight tells its blow coming (see Telegraph).
@@ -79,7 +80,7 @@ export class Fighting {
     const fixed = attacker.weapon.attackBonus;
     return (fixed === undefined ? attacker.fixedToHit ?? this.statMod(missile ? attacker.dexterity : attacker.strength)
       : this.thac0(attacker.level) - 20 + fixed)
-      + (attacker.modifiers.toHit ?? 0);
+      + (attacker.modifiers.toHit ?? 0) + (attacker.weapon.enhancement ?? 0);
   }
   // What the die must reach. A block's to-hit is worked out against a person's armour class, 20 less the SRD's; a
   // beast's or monster's own is written 21 less it (FixedStatBlock), so a block's blow at a block needs one more.
@@ -167,7 +168,7 @@ export class Fighting {
   }
   private static touching(attacker: Combatant, defender: Combatant, ranged: boolean): [Combatant, Combatant] {
     return [{ ...attacker, weapon: { ...attacker.weapon, missile: ranged,
-      attackBonus: undefined, damageBonus: undefined } },
+      attackBonus: undefined, damageBonus: undefined, enhancement: undefined } },
       { ...defender, armorAc: 0, hide: 0, modifiers: { ...defender.modifiers, force: 0, hide: 0 } }];
   }
   // Weapon damage after the die: a critical adds max(1, round(damage × 0.2 × max(1, ⌊level / 5⌋))), then the positive
@@ -180,7 +181,7 @@ export class Fighting {
     const stat = attacker.weapon.damageBonus ?? (attacker.weapon.lesser ? 0
       : Math.max(0, this.statMod(missile ? attacker.dexterity : attacker.strength)));
     const melee = missile ? 0 : Math.max(0, meleeBonus);
-    const amount = rolled + bonus + stat + melee;
+    const amount = rolled + bonus + stat + melee + (attacker.weapon.enhancement ?? 0);
     return { amount: attacker.weapon.damageBonus === undefined ? amount : Math.max(1, amount), critical: bonus };
   }
   // What a blow carries for a defense to be passed by: its weapon's tags, and a body's or a made thing's.

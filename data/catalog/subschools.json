@@ -64,6 +64,7 @@
     "earthquake", "spike_growth"
   ],
   "enhancement": [
+    "magic_weapon", "greater_magic_weapon",
     "battle_cry", "bears_endurance", "bears_endurance_mass", "bulls_strength", "bulls_strength_mass",
     "cats_grace", "cats_grace_mass", "divine_champion", "divine_favor", "eagles_splendor",
     "eagles_splendor_mass", "foxs_cunning", "foxs_cunning_mass", "holy_wrath", "judgment",
@@ -168,12 +169,14 @@
     "the_funeral_levy"
   ],
   "teleportation": [
+    "greater_teleport", "word_of_recall",
     "dimension_door", "maze", "plane_shift", "short_step"
   ],
   "time": [
     "haste", "quicksilver_soles", "slow", "the_stolen_minute", "time_stop"
   ],
   "transformation": [
+    "mend_object", "make_whole",
     "barkskin", "divine_power", "enlarge", "enlarge_person", "flesh_to_stone",
     "heart_of_the_wild", "implosion", "iron_body", "ironskin", "polymorph",
     "scaleskin", "shapechange", "steelskin", "stone_to_flesh", "stoneskin",

@@ -283,6 +283,16 @@
   }
  },
  "spells": {
+  "greater_teleport": "teleport-greater",
+  "greater_teleport_travel": "teleport-greater",
+  "word_of_recall": "word-of-recall",
+  "mend_object": "mending",
+  "mend_object_divine": "mending",
+  "make_whole": "make-whole",
+  "magic_weapon": "magic-weapon",
+  "magic_weapon_divine": "magic-weapon",
+  "greater_magic_weapon": "magic-weapon-greater",
+  "greater_magic_weapon_divine": "magic-weapon-greater",
   "flare": "flare",
   "acid_arrow": "acid-arrow",
   "acid_splash": "acid-splash",
@@ -556,6 +566,16 @@
   "fog_cloud_ocean": "fog-cloud"
  },
  "identities": {
+  "greater_teleport": "test/field-magic.test.ts",
+  "greater_teleport_travel": "test/field-magic.test.ts",
+  "word_of_recall": "test/field-magic.test.ts",
+  "mend_object": "test/field-magic.test.ts",
+  "mend_object_divine": "test/field-magic.test.ts",
+  "make_whole": "test/field-magic.test.ts",
+  "magic_weapon": "test/field-magic.test.ts",
+  "magic_weapon_divine": "test/field-magic.test.ts",
+  "greater_magic_weapon": "test/field-magic.test.ts",
+  "greater_magic_weapon_divine": "test/field-magic.test.ts",
   "boar/wild": "test/wild-boar.test.ts",
   "daze": "test/spellcasting.test.ts",
   "color_spray": "test/sleep.test.ts",
@@ -1030,6 +1050,7 @@
   }
  },
  "lists": {
+  "greater_teleport_travel": "Travel",
   "augury": "Clr",
   "barkskin": "Plant",
   "cloudkill": "Sor/Wiz",

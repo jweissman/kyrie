@@ -90,7 +90,8 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'deepCarried', 'shedAt', 'quit',
   // The ways a thing can be tried (passages.kyr, written by figments.kyr and probing.kyr, OR-9563): what it answers
   // to, suits and can be probed by, the rules' reckoning of the acts offered on it, as capable and swappable are.
-  'answers', 'suits', 'probeable',
+  // The break determines the offered repairs. The change of state tells the repair itself.
+  'answers', 'suits', 'probeable', 'repairTo', 'smallBreak',
   // A house cold to what a company is, until it is brought round (roles.kyr, OR-11386): its refusal and its mending are
   // told in words. And what a calling has shown a keeper wrong in the house (OR-11385), told by the act.
   'soured', 'turnedAway', 'eyeUsed',
