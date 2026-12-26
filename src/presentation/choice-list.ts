@@ -66,9 +66,10 @@ export interface Choice {
   // And its price, the act's (Act.price), never its words'; in a trade, how many are left, how it compares, dear, a
   // sale's (TradeQuestion). costs, decides: what doing it takes from the purse (Act.costs), and whether it rules out
   // others said there (Act.decides), drawn by no client (OR-9890, OR-10432); final: whether a try failed is the only
-  // one (Act.final). What costs coin or has one try is said on the row where its words do not (Depth.stake).
+  // one (Act.final); spends: the minutes a try that may fail takes, an hour or more (Act.spends). What costs coin or
+  // hours, or has one try, is said on the row where its words do not (Depth.stake).
   emblem?: string; priced?: { coin: number; left?: number; versus?: string; dear?: true; fetches?: true };
-  costs?: number; decides?: true; final?: true;
+  costs?: number; decides?: true; final?: true; spends?: number;
 }
 // What the choices are about: a person, a creature, a thing, the ways out, the company itself.
 export interface Section {
@@ -308,6 +309,7 @@ export class ChoiceList {
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...a.act ? { act: a.act } : {},
       ...(note ? { note } : {}), ...a.cast && !a.disabled ? { cast: a.cast } : {},
       ...a.costs ? { costs: a.costs } : {}, ...a.decides ? { decides: true } : {}, ...a.final ? { final: true } : {},
+      ...a.spends ? { spends: a.spends } : {},
       ...(a.minutes ? { minutes: a.minutes } : {}), ...(about ? { about } : {}),
       ...(a.risk ? { risk: true } : {}), ...(a.gutters ? { gutters: a.gutters } : {}),
       ...(a.roused ? { roused: a.roused } : {}), ...(a.sways ? { sways: true } : {}),

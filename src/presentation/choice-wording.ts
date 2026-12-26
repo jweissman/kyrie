@@ -9,6 +9,7 @@ import { OutOf } from './out-of';
 import { ActIndex } from './act-index';
 import { Patience } from './patience';
 import { PerkText } from './perk-text';
+import { ActionTime } from '../time/action-time';
 import { Traits } from '../ports/traits';
 import { Spells } from '../process';
 
@@ -75,6 +76,12 @@ export class ChoiceWording {
   // What the act takes from the purse when it comes off, a hire's fee its own row's (see word).
   static costs(world: World, action: Operator, player?: string): number {
     return action.schema === 'recruit' ? 0 : this.fee(world, action, player);
+  }
+  // How long a try that may fail takes, in minutes, where it is an hour or more of the day: a stake as its coin is
+  // (OR-11654: two hours over a missing wheel's teeth, and nothing on the row said so). None for what cannot fail.
+  static spends(world: World, action: Operator): number | undefined {
+    const minutes = action.resolve?.name === 'check' ? ActionTime.minutes(action, world) : 0;
+    return minutes >= 60 ? minutes : undefined;
   }
   // What the act takes from the company's coin when it comes off (Decrease quantity(actor, gold) by …).
   private static fee(world: World, action: Operator, player?: string): number {

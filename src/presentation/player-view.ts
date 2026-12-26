@@ -170,6 +170,8 @@ export class PlayerView {
       const fee = ChoiceWording.costs(world, row.action, campaign.playerActor);
       if (fee > 0) { row.choice.fee = fee; }
       if (ChoiceWording.closes(world, campaign.module, row.action)) { row.choice.final = true; }
+      const spends = ChoiceWording.spends(world, row.action);
+      if (spends) { row.choice.spends = spends; }
       return [row];
     }, 'word', row.action.id) ?? []);
     const deciding = Alternatives.said(rows);

@@ -66,6 +66,8 @@ export interface Act {
   // What doing it takes from the purse, whatever its words say (ChoiceWording.costs): a talk opened never says such a
   // word as it opens (OR-9890).
   costs?: number;
+  // The minutes a try that may fail spends, an hour or more (ChoiceWording.spends).
+  spends?: number;
   // Whether, failed, it cannot be tried again (ChoiceWording.closes).
   final?: true;
   // Whether it rules out others said to the same person (Alternatives.said): never said as the talk opens (OR-10432).

@@ -75,6 +75,21 @@ describe('a check tried once', () => {
       ['Plead with Wat to open the gate', 'one try', expect.stringMatching(/^[^·]+$/)],
       ['Sit down across from Wat Underwood', '1 coin', 'And let him deal you in, a penny a hand']]);
   });
+  // "Work out the missing wheel's teeth" took two hours, and only the lit row's line under the rows said so (OR-11654:
+  // the careful reader's run of 25 December, P70).
+  it('says on its row the hours a try that may fail takes, once, and nothing of the minutes of a short one', async () => {
+    const slow = yard(false).replace(/}\s*$/, `}
+      Action count(actor: group, site: place) "Work out the teeth of the wheel" { Requires able(actor) and at(actor, site).
+        Time 2 hours. Resolve check(actor, lore, dc_fair). Result "Forty-two.". Otherwise "It will not come out even.". }`);
+    const t = await Tiny.start(slow, { party, horizon: [], pages: true });
+    const frame = { screen: t.screen, leaf: t.leaf } as unknown as Frame;
+    const { rows, depths } = MenuTree.question(frame, { kind: 'place' }).place!;
+    const app = { state: { frame: { ...frame, question: { focus: { kind: 'place' } } } },
+      props: { query: new URLSearchParams() } } as unknown as ReaderApp;
+    const drawn = rows.map(c => ZxPlay.row(app, c, { depths }));
+    expect(drawn.find(r => r.label.startsWith('Work'))).toMatchObject({ price: '2h', say: expect.not.stringContaining('2h') });
+    expect(drawn.filter(r => r.label.startsWith('Plead')).map(r => r.price)).toEqual([undefined, undefined]);
+  });
   // The same of a row made anew for a page or a lens, which had held the act's words and command alone.
   it('says what a press takes on a page and in a lens too, where the act is a thing\'s', async () => {
     const t = await Tiny.start(yard(true).replace(/}\s*$/, `}

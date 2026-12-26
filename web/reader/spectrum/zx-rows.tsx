@@ -51,7 +51,7 @@ export class ZxRows {
   static words(id: string, label: string, depths: Depths, note?: string): Pick<ZxRow, 'label' | 'say' | 'more' | 'price'> {
     const d = depths?.[id];
     if (!d) { return { label, ...note ? { say: note } : {} }; }
-    const { costs, rest } = RowDepth.weighed(d, d.intent, note ? { note } : {});
+    const own = RowDepth.unstaked(note, d.stake), { costs, rest } = RowDepth.weighed(d, d.intent, own ? { note: own } : {});
     const say = costs.join(' · '), more = rest.join(' · ');
     return { label: d.intent, ...say ? { say } : {}, ...more ? { more } : {}, ...d.stake ? { price: d.stake } : {} };
   }

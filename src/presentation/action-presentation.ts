@@ -15,6 +15,8 @@ export interface PublicChoice {
   fee?: number;
   // Whether, failed, it cannot be tried again (ChoiceWording.closes).
   final?: true;
+  // How many minutes a try that may fail spends, an hour or more (ChoiceWording.spends).
+  spends?: number;
   // Whether it rules out others said to the same person, offered now (Alternatives.said): a talk opened never says it
   // as it opens either, the words left for the player to choose among (OR-10432).
   decides?: true;

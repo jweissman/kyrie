@@ -130,8 +130,7 @@ export class ChoiceGrouping {
     take_perk: { slot: 'member', param: 'member', path: ['Advance', 'Take a perk', '{choice}'], tells: 'choice' },
     // Each wait a flat row in whole words, as the world names it (PB-02, the owner's ruling of 20 November: only a
     // fight unfolds; a "Wait" opener had held "A while", "An hour", "Until dark", fragments of an act).
-    wait: { slot: 'camp', path: ['Wait a while'] },
-    wait_hour: { slot: 'camp', path: ['Wait an hour'] },
+    wait: { slot: 'camp', path: ['Wait a while'] }, wait_hour: { slot: 'camp', path: ['Wait an hour'] },
     wait_for_light: { slot: 'camp', path: ['Wait until first light'] },
     wait_for_dark: { slot: 'camp', path: ['Wait until dark'] },
     wait_watch: { slot: 'camp', path: ['Wait and watch, until something changes'] },
@@ -269,9 +268,11 @@ export class ChoiceGrouping {
     const minutes = context.world ? ActionTime.minutes(action, context.world) : choice.time * 10;
     return { minutes, ...ActionTime.until(action, minutes, context.world) };
   }
-  // What doing it takes, whether there is one try at it, and whether it rules out others said there.
-  private static stakes({ fee, final, decides }: Row['choice']): { costs?: number; final?: true; decides?: true } {
-    return { ...fee ? { costs: fee } : {}, ...final ? { final } : {}, ...decides ? { decides } : {} };
+  // What doing it takes, in coin and of the day, whether there is one try at it, and whether it rules out others said
+  // there.
+  private static stakes({ fee, final, spends, decides }: Row['choice']): Partial<Act> {
+    return { ...fee ? { costs: fee } : {}, ...final ? { final } : {}, ...spends ? { spends } : {},
+      ...decides ? { decides } : {} };
   }
   private static place(out: Grouped, row: Row, context: GroupingContext) {
     const { choice, action } = row;

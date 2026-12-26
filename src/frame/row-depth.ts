@@ -3,7 +3,7 @@ import type { Leaf } from '../presentation/fold';
 import { Emphasis } from '../presentation/emphasis';
 import { DailyNeeds } from '../presentation/daily-needs';
 import { Presses, type Press } from '../presentation/press';
-import type { Choice } from '../presentation/choice-list';
+import { ChoiceList, type Choice } from '../presentation/choice-list';
 
 // A row's three depths (the owner, 28 November, OR-2223: "favor just printing out the high-level intent for actions if
 // they're long at all, and have the full title somewhere else … deep explanations of the action, but the high-level
@@ -18,9 +18,10 @@ import type { Choice } from '../presentation/choice-list';
 // - says: where the intent is drawn, what the title says beyond it, never its words again (the owner, 30 November,
 //   night: "We should use subtitles to unpack what the action item is, not to mostly repeat its text"): what its cut
 //   phrases say ("Down the cut to Porthalen · likely · one try" under "Pole Ianto's fuel boat"; "Wenna goes first").
-// - stake: what the press takes from the purse, and that there is one try, where the intent drops them: from the act's
-//   own fields (Choice.costs, Choice.final), drawn on the row by every client, lit or not (OR-11567: "Sit down across
-//   from Morwen" had taken a coin, said only in the line under the rows, and only of the row lit).
+// - stake: what the press takes from the purse, the hours a try that may fail takes, and that there is one try, where
+//   the intent drops them: from the act's own fields (Choice.costs, Choice.spends, Choice.final), drawn
+//   on the row by every client, lit or not (OR-11567: "Sit down across from Morwen" had taken a coin, said only in the
+//   line under the rows, and only of the row lit).
 // - more: whether a second look at it says anything (what it says beyond its intent, or a why), and how a hand that
 //   cannot hover reaches it (OR-2270; the owner, 28 November: a tap reads, a long press commits): 'press', the row's
 //   own press, where the engine says the row is held (Press, OR-1975: a press reads it and a hold takes it); 'beside',
@@ -30,7 +31,7 @@ export interface Why { aspect: Aspect; means: string; said: string; source: Sour
 export type More = 'press' | 'beside';
 export interface Depth { intent: string; title: string; says?: string; stake?: string; why?: Why[]; more?: More }
 // What a row stakes, as its act says it.
-export type Staked = Pick<Choice, 'costs' | 'final' | 'disabled'>;
+export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'disabled'>;
 // What of a depth a second look is said from.
 type Colour = Pick<Why, 'aspect' | 'said'> & Partial<Pick<Why, 'means'>>;
 interface Weighed { title: string; says: string; why: readonly Colour[] }
@@ -60,8 +61,14 @@ export class RowDepth {
   }
   // One that cannot be done says why instead.
   private static stakes(intent: string, c: Staked): string[] {
-    const said = c.disabled ? [] : [c.costs ? `${c.costs} coin` : '', c.final ? 'one try' : ''];
+    const said = c.disabled ? [] : [c.costs ? `${c.costs} coin` : '', c.spends ? ChoiceList.minutes(c.spends) : '',
+      c.final ? 'one try' : ''];
     return said.filter(s => s && !intent.includes(s));
+  }
+  // A row's own note less what stands on the row itself (its price, its hours).
+  static unstaked(note: string | undefined, stake: string | undefined): string | undefined {
+    const on = stake?.split(' · ') ?? [];
+    return note?.split(' · ').filter(s => !on.includes(s)).join(' · ') || undefined;
   }
   static wide(intent: string): boolean { return intent.length > this.width; }
   // What a second look at a row says beyond the words drawn, and never those words again: what its title says beyond

@@ -19,6 +19,7 @@ export class RowDepths {
   // What the words drawn leave out of what the row stakes (Depth.stake: its coin, its one try), said beside them before
   // whatever else is.
   static beside(depth: Depth | undefined, drawn: string, note?: string): string | undefined {
-    return [drawn === depth?.title ? '' : depth?.stake, note].filter(Boolean).join(' · ') || undefined;
+    const stake = drawn === depth?.title ? '' : depth?.stake;
+    return [stake, RowDepth.unstaked(note, stake)].filter(Boolean).join(' · ') || undefined;
   }
 }
