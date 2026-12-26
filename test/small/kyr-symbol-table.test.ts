@@ -266,6 +266,9 @@ it('reuses a validated parse across worlds with the same rule content', () => {
   })));
   expect(ParseCache.get(changed, KeptParses.key(changed, text))).toBeUndefined();
   expect(() => ModuleParser.parseWithin(changed, text)).toThrow('No declared verb matches');
+  // A text that asks nothing of the verbs is one parse, whichever rules it is read beside.
+  const plain = 'Module cache_plain "Plain" { Relation asked_none(place). }', known = ModuleParser.parseWithin(one, plain);
+  expect(ParseCache.get(changed, KeptParses.key(changed, plain))).toEqual(known);
 });
 
 it('rejects overlapping phrases and same-spelled kinds with different identities', () => {

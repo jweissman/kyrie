@@ -183,7 +183,7 @@ export class ModuleBundle {
   }
   // The parse kept, its own kinds declared again.
   private static kept(context: VocabularyContext, text: string, values?: FileValues): Module {
-    const key = `${context.verbKey}\u0000${this.key(text, values)}`;
+    const key = this.key(text, values);
     const variants = this.parses.get(key), known = context.kept(variants);
     if (known) { context.install(known.value.catalog); return known.value; }
     const reading = context.reading(() => ModuleParser.keptWithin(context, text, values));
@@ -196,7 +196,7 @@ export class ModuleBundle {
   private static readonly rulesets = Caches.make<string, ReadAmong<Module>[]>({ name: 'shared rules joined',
     layer: 'runtime', scope: 'process', most: 8, weigh: ParseWeights.rules });
   private static shared(context: VocabularyContext, files: SourceFile[]): ReadAmong<Module> {
-    const key = `${context.verbKey}\u0000${files.map(f => TextHash.of(f.text)).join('\u0001')}`;
+    const key = files.map(f => TextHash.of(f.text)).join('\u0001');
     const variants = this.rulesets.get(key);
     const known = context.kept(variants);
     if (known) { context.install(known.value.catalog); return known; }
@@ -362,7 +362,7 @@ export class ModuleBundle {
     const read: Ahead[] = [];
     for (const [i, file] of files.entries()) {
       const text = await source.read(file), own = i < at.own, values = own ? at.values[i] : undefined;
-      const fresh = !local.kept(this.parses.peek(`${local.verbKey}\u0000${this.key(text, values)}`));
+      const fresh = !local.kept(this.parses.peek(this.key(text, values)));
       // The parse kept, uncopied: whoever is given it copies what it changes (see parsed); a failure said when it is
       // loaded.
       this.ahead(local, text, values);

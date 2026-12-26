@@ -91,22 +91,29 @@ interface VocabularyVerbs {
 // its parse, cache validation, and module installation; syntax-only callers use the explicit empty context.
 export class VocabularyContext {
   static readonly none = new VocabularyContext(new EmptyVocabulary());
-  readonly verbs?: VerbResolver;
-  readonly verbKey: string;
+  // What the verbs are asked after as, in what a reading asked: no name of a kind.
+  private static readonly verbsAsked = '\u0000verbs';
+  private readonly edition?: BoundVerbs;
   private readonly bindVerbs?: VocabularyVerbs['bind'];
   readonly macros?: MacroLibrary;
   constructor(private readonly vocabulary: Vocabulary, private readonly open: Reading[] = [],
     verbs: VocabularyVerbs = {}) {
-    this.verbs = verbs.edition?.resolve;
-    this.verbKey = verbs.edition?.key ?? '';
+    if (verbs.edition) { this.edition = verbs.edition; }
     this.bindVerbs = verbs.bind;
     if (verbs.macros) { this.macros = verbs.macros; }
-    if (!!this.verbs !== !!this.verbKey) { throw new Error('A verb vocabulary needs its own nonempty edition'); }
+    if (verbs.edition && !verbs.edition.key) { throw new Error('A verb vocabulary needs its own nonempty edition'); }
   }
+  // The verbs a hazard's effect is read with, noted among what the reading asked, by their edition: a text that asks
+  // none is one parse for every set of rules it is read beside (the kernel's own, read for a story of fewer rules, had
+  // been parsed again for each: OR-7850).
+  get verbs(): VerbResolver | undefined {
+    this.asked(VocabularyContext.verbsAsked); return this.edition?.resolve;
+  }
+  get verbKey(): string { return this.edition?.key ?? ''; }
   get id(): string { return this.vocabulary.id; }
   fork(): VocabularyContext {
     const verbs: VocabularyVerbs = {};
-    if (this.verbs) { verbs.edition = { resolve: this.verbs, key: this.verbKey }; }
+    if (this.edition) { verbs.edition = this.edition; }
     if (this.bindVerbs) { verbs.bind = this.bindVerbs; }
     if (this.macros) { verbs.macros = this.macros; }
     return new VocabularyContext(this.vocabulary.fork(), this.open, verbs);
@@ -118,7 +125,7 @@ export class VocabularyContext {
   // This reading with a library of macros its modules may use (MercyMacros), its kinds and verbs as they were.
   withMacros(macros: MacroLibrary): VocabularyContext {
     const verbs: VocabularyVerbs = { macros };
-    if (this.verbs) { verbs.edition = { resolve: this.verbs, key: this.verbKey }; }
+    if (this.edition) { verbs.edition = this.edition; }
     if (this.bindVerbs) { verbs.bind = this.bindVerbs; }
     return new VocabularyContext(this.vocabulary.fork(), this.open, verbs);
   }
@@ -164,7 +171,10 @@ export class VocabularyContext {
     try { return { value: run(), reads: [...r.reads] }; }
     finally { this.open.splice(this.open.lastIndexOf(r), 1); }
   }
-  private asked(name: string, signature = this.open.length ? this.vocabulary.signature(name) : undefined) {
+  private signature(name: string): string | undefined {
+    return name === VocabularyContext.verbsAsked ? this.verbKey : this.vocabulary.signature(name);
+  }
+  private asked(name: string, signature = this.open.length ? this.signature(name) : undefined) {
     if (signature === undefined) { return; }
     for (const r of this.open) { if (!r.own.has(name) && !r.reads.has(name)) { r.reads.set(name, signature); } }
   }
@@ -173,7 +183,7 @@ export class VocabularyContext {
       && !own.callings?.[kind]) : reads;
   }
   holds(reads: KindReads): boolean {
-    return reads.every(([name, signature]) => (this.vocabulary.signature(name) ?? '') === signature);
+    return reads.every(([name, signature]) => (this.signature(name) ?? '') === signature);
   }
   kept<T>(variants: readonly ReadAmong<T>[] | undefined): ReadAmong<T> | undefined {
     const kept = variants?.find(v => this.holds(v.reads));

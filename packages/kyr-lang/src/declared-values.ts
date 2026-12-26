@@ -1,5 +1,6 @@
 import type { Module } from './module';
 import type { Declared, DeclaredField } from './module-source';
+import { FileValues } from './file-values';
 import { ModuleDeclarations } from './module-declarations';
 import type { VocabularyContext } from './vocabulary';
 import { DeclarationSites } from './declaration-sites';
@@ -16,20 +17,25 @@ export interface Placed { kind: 'passage' | 'observation' | 'action' | 'initial'
 export class DeclaredValues {
   // The values of the text being parsed now (see during).
   private static placing: readonly Declared[] = [];
+  // Whether they are this parse's own, to declare as they are: a file's, read of its JSON for it alone (FileValues).
+  private static own = false;
   // A parse with these values to declare (ModuleParser.parse), and none after it.
-  static during<T>(values: readonly Declared[], parse: () => T): T {
-    this.placing = values;
+  static during<T>(values: readonly Declared[] | FileValues, parse: () => T): T {
+    this.own = values instanceof FileValues;
+    this.placing = values instanceof FileValues ? values.taken() : values;
     try { return parse(); } finally { this.placing = []; }
   }
+  // A value to put in the module: itself where it is this parse's own, else a copy, the value being the generator's.
+  private static given<T>(value: T): T { return this.own ? value : PlainCopy.of(value); }
   // A kind of the module's own (`Kind …`, `Species …`) made as a value: declared with the text's own kinds, before
   // anything else the module declares (ModuleMade, CatalogParser.declare), never where its line was (OR-8067).
   static kind(d: Declared): boolean {
     return 'field' in d && ['localkind', 'localspecies', 'localpeople', 'localcalling'].includes(d.field.field);
   }
-  // The module's own kinds made as values, each with where its line was and who made it, a copy each.
+  // The module's own kinds made as values, each with where its line was and who made it.
   static kinds(): { field: DeclaredField; at: number; generator: string }[] {
     return this.placing.filter(d => DeclaredValues.kind(d)).map(d => ({
-      field: PlainCopy.of((d as { field: DeclaredField }).field), at: d.at ?? 0,
+      field: this.given((d as { field: DeclaredField }).field), at: d.at ?? 0,
       generator: `${d.provenance.generator}/${d.provenance.construct}` }));
   }
   // The capabilities the module's values name (`Entity astronomy: capability "Astronomy".`), a copy each: what its
@@ -66,13 +72,13 @@ export class DeclaredValues {
     return { kind: 'action', name: d.action.id, at, generator };
   }
   // A passage or a field as its line's field is declared; an observation, a topic or an initial fact as the Module
-  // element its line makes; a copy each, the value being the generator's.
+  // element its line makes.
   private static place(context: VocabularyContext, module: Module, d: Declared, into: Into) {
     if ('passage' in d) { ModuleDeclarations.declare(context, module,
-      { field: 'passage', value: PlainCopy.of(d.passage) }, into); }
-    else if ('observation' in d) { (module.observations ??= []).push(PlainCopy.of(d.observation)); }
-    else if ('initial' in d) { module.initial.push(PlainCopy.of(d.initial)); }
-    else if ('field' in d) { ModuleDeclarations.declare(context, module, PlainCopy.of(d.field), into); }
-    else { module.actions.push(PlainCopy.of(d.action)); }
+      { field: 'passage', value: this.given(d.passage) }, into); }
+    else if ('observation' in d) { (module.observations ??= []).push(this.given(d.observation)); }
+    else if ('initial' in d) { module.initial.push(this.given(d.initial)); }
+    else if ('field' in d) { ModuleDeclarations.declare(context, module, this.given(d.field), into); }
+    else { module.actions.push(this.given(d.action)); }
   }
 }

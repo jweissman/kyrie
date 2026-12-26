@@ -55,6 +55,11 @@ describe('the caches of what was parsed', () => {
     expect(new FileValues('{"file":"a.kyr","declared":[]}').key).toBe('');
     expect(ModuleParser.parseWithin(context, text, [fact] as never)).toEqual(kept as never);
     expect(ModuleParser.parseWithin(context, text, [fact] as never)).not.toBe(kept as never);
+    // Each parse's values are its own: two texts read with one file's values share none of them.
+    const values = new FileValues(json), [a, b] = [`${text} `, `${text}  `].map(t =>
+      ModuleParser.keptWithin(context, t, values).initial.at(-1));
+    expect(a).toEqual(b!);
+    expect(a).not.toBe(b);
   });
   // What a store that copies holds is not kept in the process again: read from it, each reader's is its own (OR-2280,
   // OR-2281: a world's compiled modules and parses had stayed in the heap beside the disk's, 40 MB of an s0 start).
@@ -89,6 +94,22 @@ describe('the caches of what was parsed', () => {
       expect(keys.some(k => k.includes(TextHash.of(text)))).toBe(true);
       expect(keys.some(k => k.includes('bell_yard'))).toBe(false);
     }
+  });
+  // Weighed by its text's length, whatever was declared beside it: weighed by the end of its key, a country's files
+  // had each been let go as soon as they were kept, and parsed three times over (OR-7850).
+  it('weigh a file\'s parse by its text, with values beside it or none', () => {
+    ParseCache.store = undefined;
+    const parses = (ModuleBundle as unknown as Open).parses as Cache<string, unknown>, context = VocabularyContext.none;
+    const weighed = (text: string, json?: string) => {
+      const was = parses.bytes;
+      ModuleBundle.parsed(context.fork(), { path: 'a.kyr', text }, json ? new FileValues(json) : undefined);
+      return parses.bytes - was;
+    };
+    const text = 'Module cache_weight "Cache weight" { Relation weighed(place). }';
+    expect(weighed(text)).toBe(Caches.parse(text.length));
+    expect(weighed(`${text}\n`, JSON.stringify({ file: 'a.kyr', declared: [{ initial: { kind: 'assert',
+      call: { kind: 'call', name: 'weighed', args: ['here'] } }, provenance: { generator: 'spec',
+      construct: 'Initially' }, at: 0 }] }))).toBe(Caches.parse(text.length + 1));
   });
   it('keep a compiled module by its texts\' hashes', () => {
     const texts = ['Module a "A" { Relation one(place). }', 'Module a "A" { Relation two(place). }'];

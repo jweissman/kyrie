@@ -10,14 +10,15 @@ import { VocabularyContext } from './vocabulary';
 export class KeptParses {
   // What a text's parses are kept by: the vocabulary, the text, and what was declared for it as values
   // (ModuleSource), and the macros it may expand (their library's key); each parse by what it read of the kinds (see
-  // ParseCache), its format the version's (6: a kept module has passed its verb vocabulary's validation).
+  // ParseCache) and of the verbs, its format the version's (7: a kept module says which verbs it was checked by, where
+  // it asked any).
   // The text and what was declared for it by their hashes (TextHash), not themselves: kept by its text, every parse
   // kept held its source again as its key, 3.7 million characters at an s0 start, most of them two bytes wide
   // (OR-1742), and the disk's store hashed the whole key again for its path.
-  static readonly version = 6;
+  static readonly version = 7;
   static key(context: VocabularyContext, text: string, declared: readonly Declared[] | FileValues = []): string {
     const values = declared instanceof FileValues ? declared.key : declared.length ? this.declared(declared) : '';
-    return `\u0002${this.version}:${context.id}:${context.verbKey}${context.macroKey ? `:${context.macroKey}` : ''}\u0000${
+    return `\u0002${this.version}:${context.id}${context.macroKey ? `:${context.macroKey}` : ''}\u0000${
       TextHash.of(text)}${values ? `\u0000${values}` : ''}`;
   }
   // What was declared for a text, by its hash (that of the file it was read from: FileValues.key).
