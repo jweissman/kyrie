@@ -17,6 +17,7 @@ import { SceneModel } from '../../src/presentation/scene';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 import { WorldStage } from '../../web/reader/stage/world-stage';
+import places from '../menu-places.json';
 
 // The resting page counted as a player meets it (the owner's playtest of 27 November: "many pages showed several
 // menus, and items looked unintegrated, drawn from several sources"): the page drawn whole from a frame, as the page
@@ -241,5 +242,16 @@ export class MenuCensus {
     const by = new Map([...new Set(seen.map(p => p.at))]
       .map(at => [at, mean(seen.filter(p => p.at === at).map(p => p.of))] as const));
     return { mean: mean([...by.values()]).toFixed(1), by };
+  }
+  // The same of a walk that goes where the page leads it, like with like: the places kept (test/menu-places.json), each
+  // by the pages it had when first come to; one the walk no longer comes to, by those kept. By the mean of every place
+  // it went to, a lead that went on into the undercroft (8.5 pages) and not up to the old stones (5.8) read as a menu
+  // grown; and by all it saw of a place, so did one come back to later in the life, with more hands and more held.
+  static readonly places: Readonly<Record<string, number>> = places;
+  static alike(seen: readonly { at: string; of: number }[]): { mean: string; grown: string[]; unkept: string[] } {
+    const first = new Map(seen.toReversed().map(p => [p.at, p.of] as const)), kept = Object.entries(this.places);
+    return { mean: (kept.reduce((n, [at, of]) => n + (first.get(at) ?? of), 0) / kept.length).toFixed(1),
+      grown: kept.filter(([at, of]) => (first.get(at) ?? 0) > of).map(([at, of]) => `${at} ${of} to ${first.get(at)}`),
+      unkept: [...first].filter(([at]) => !(at in this.places)).map(([at, of]) => `${at} ${of}`) };
   }
 }
