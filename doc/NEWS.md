@@ -5,7 +5,7 @@ sprint, and the large initiatives, each in a few lines. `scripts/support status`
 from the tree. What is true of the product is [STATUS.md](STATUS.md); what is ruled is
 [DECISIONS.md](DECISIONS.md).*
 
-**As of 25 December 2026.**
+**As of 26 December 2026.**
 
 ## The mission: M22 beta, being closed out
 
@@ -128,15 +128,30 @@ unchanged: would a player willingly make a fifth expedition?
   a first hour could meet; in the dark beside a danger the other ways on are found again (OR-11679).
 - **In the making of a life** no world is built for the next choice to throw away: a press that could wait seconds is
   answered in a tenth of one (OR-11677).
+- **An undertaking is brought to its end:** of sixteen lives that hold to each thing they take up for sixty presses, 78
+  of a hundred are ended and two lost; it is walked every night, and may only get better (OR-11282). A first fight comes
+  nearer home, an errand asked is seen through, and the gold, the walk within a site and a journey go one way round
+  (OR-11797).
+- **Spells to the ninth level** for every school and domain, metamagic chosen in the fight, dragon wardens, and a
+  tenth-level site to be reached from the first town's inn with its warning said (the owner's arcane branch).
+- **The reading room:** a fight opens in active time, with "Fight by rounds" its last row; the rehearsal and the company
+  are watched, not commanded (DR-431); the sheet is read a page at a time and the encyclopedia is set as a shelf.
+- **Gaddow Steps,** the owner's adventure of the orchard on the water; and an evening's play shared over a tailnet
+  (PR #103).
+- **A led life costs half:** eighty moves took 70 seconds and take 32, every step the same (OR-8587, OR-11799). The first
+  screen of a new life is still four times its target (OR-7850).
+- **The nights read again:** the world gate had read nothing for two, its walker casting Light on a hurt companion over
+  and over (OR-11683); the health page had not been written for three (OR-11680). The gold's kept lives are sixteen, no
+  two alike, where twenty had been twelve (OR-11860).
 
 ## Next to land
 
-- **A fight tried out ahead for less:** these trials are most of what a longer road now costs (OR-8587).
+- **A first screen sooner,** by what a fresh start builds and need not (OR-7850).
+- **Fewer words in the first hour:** what is said twice, and the longest screens.
 
 ## After that
 
-1. A walk that takes an intention and keeps it, which says where one is lost (OR-11282, OR-11283); then more lives that
-   come home with it done.
+1. More lives that come home with what they took up done.
 2. A dungeon's level left unmade until the company goes down to it (OR-11174), and a start that costs less by it
    (OR-11295, OR-7850).
 3. Cold plays of the deployed page, one after another, their worst mended first; three blind runs in a row to pass

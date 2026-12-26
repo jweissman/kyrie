@@ -39,6 +39,8 @@ describe('a warned threat answered by standing', () => {
     expect(stand.danger).toBe(attack.danger);
     expect(stand.said).toContain('They are more than you can take.');
     expect(stand.ask).toBe(true);
+    // And whose fight it is, so that another band's coming is not read as this one's odds changed (OR-11681).
+    expect(t.screen.camp.find(a => a.label === Engaged.stand)?.reckoned?.band).toBe('t__day');
   });
   it('by day, those seen only after dark neither warn nor fall on the company', async () => {
     const t = await start();

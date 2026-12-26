@@ -13,8 +13,9 @@ export type Named = (id: string) => { name: string; you: boolean };
 // A clause of a cause, and which way what it tells moves a fight for the company: better, worse, or either.
 type Way = 1 | 0 | -1; type Clause = readonly [string, Way];
 // A forecast as last reckoned for one band and one question (the company attacking it, or it falling on the company):
-// its danger, the facts it stood on, and why it changed there, told while they stand.
-export interface Memo { danger: string; facts: string; was: ForecastFacts; cause?: string }
+// its danger, the facts it stood on, and why it changed there; and the reading its danger last changed from.
+export interface Memo { danger: string; facts: string; was: ForecastFacts; cause?: string;
+  from?: { danger: string; was: ForecastFacts } }
 
 // Why a forecast changed, said where the estimate is made, from the change in what it stands on (never from its
 // words). The impatient presser's second run (impatient-presser-v3-2): the goblins went from "a hard fight" to
@@ -44,14 +45,19 @@ export class ForecastCause {
     return cause ? { ...reckoning, cause, text: this.told(reckoning.text, cause) } : reckoning;
   }
   // The cause to tell with this reckoning, where its danger differs from the one reckoned before it, told again while
-  // the facts it stands on are the same: none where nothing changed it, or where it was never reckoned before.
+  // the danger stands and what changed it does: none where nothing changed it, or where it was never reckoned before.
+  // It is not known here which reading a page showed: the gold's look ahead reckons a band rooms off, and had the
+  // change to itself, so that the page the company came to it on gave the new forecast with no word why (the goblins'
+  // stope, once mended: a mage on talirawe; OR-11681).
   static of(memos: Map<string, Memo>, band: string, now: { danger: string; facts: ForecastFacts }, names: Named):
     string | undefined {
     const memo = memos.get(band), facts = JSON.stringify(now.facts);
     if (memo?.facts === facts && memo.danger === now.danger) { return memo.cause; }
-    const cause = memo && memo.danger !== now.danger ? this.said(memo.was, now.facts, names,
-      this.way(memo.danger, now.danger)) ?? this.otherwise : undefined;
-    memos.set(band, { danger: now.danger, facts, was: now.facts, ...cause ? { cause } : {} });
+    const turned = !!memo && memo.danger !== now.danger;
+    const from = turned ? { danger: memo.danger, was: memo.was } : memo?.from;
+    const cause = from && (this.said(from.was, now.facts, names, this.way(from.danger, now.danger))
+      ?? (turned ? this.otherwise : undefined));
+    memos.set(band, { danger: now.danger, facts, was: now.facts, ...cause ? { cause } : {}, ...from ? { from } : {} });
     return cause;
   }
   // Said where nothing the player can see changed, but the forecast did (what a fighter has made ready, the band's

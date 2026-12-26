@@ -5,6 +5,7 @@ import { QuantityCaution } from '../../scripts/quantity/caution';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { Trial } from '../../src/presentation/rehearsed';
+import { Wounded } from '../support/wounded';
 
 // A forecast moves nothing in the game it forecasts (OR-9403): what is reckoned of a band, and what a player away from
 // the page does by it, are the same whichever of its questions was asked first. A reckoning asked before each of a
@@ -68,5 +69,22 @@ describe('a forecast asked for beside the game', () => {
     // The page itself says what it foresaw, until something in the fight has changed.
     expect(DangerSense.of(battle).danger).toBe('deadly');
     battle.close();
+  });
+  // The same life begun twice in one tab (OR-11681): the second's page had said "Now that you are mended" of a fight no
+  // one in it had been hurt before, and said nothing where a forecast did change, for the first had been told it.
+  it('says nothing changed in a game just begun, whatever was said in the one before it', async () => {
+    given(() => trial(false));
+    const before = await met();
+    expect(DangerSense.reckon(before.c, before.band)!.danger).toBe('deadly');
+    Wounded.company(before.c, () => 1);
+    given(() => trial(true));
+    expect(DangerSense.reckon(before.c, before.band)!.danger).toBe('slight');
+    given(() => trial(false));
+    const { c, band } = await met(), now = DangerSense.reckon(c, band)!;
+    expect([now.danger, now.cause]).toEqual(['deadly', undefined]);
+    // Within the one game, a forecast that changes says why.
+    Wounded.company(c, () => 1);
+    given(() => trial(true));
+    expect(DangerSense.reckon(c, band)).toMatchObject({ danger: 'slight', cause: 'things stand otherwise' });
   });
 });

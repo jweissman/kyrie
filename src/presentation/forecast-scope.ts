@@ -31,15 +31,20 @@ export class ForecastScopes {
   private readonly games = new Map<string, Scope>();
   now: Scope = ForecastScopes.fresh();
   // The game reckoned now, by its world and its life, and the rules it is reckoned by.
-  within(game: string, rules: number): void {
+  within(game: string, rules: number): number {
     const owner = `${game}:${rules}`, was = this.now;
-    if (was.owner === owner) { return; }
+    if (was.owner === owner) { return rules; }
     // What was last said of each band, and foreseen of who stands before whom, is the game's now reckoned alone.
     const { causes, foreseen } = ForecastScopes.fresh(), kept = this.games.get(owner) ?? ForecastScopes.fresh(owner);
     this.now = Object.assign(kept, { game, foreseen, causes: was.game === game ? was.causes : causes });
     this.games.delete(owner); this.games.set(owner, kept);
     if (this.games.size > ForecastScopes.open) { this.games.delete(this.games.keys().next().value!); }
+    return rules;
   }
+  // The game reckoned now is begun, or taken up again: how its fights go is as it was, but what was last said of each
+  // band was said to whoever played it before. A life begun on the same seed as the one before it in the same tab had
+  // its forecasts change with no word why, for they had been said already, to the other.
+  begun<T>(at: T): T { this.now.causes.clear(); this.now.foreseen.clear(); return at; }
   // What is reckoned of the fights of the game reckoned now, to be kept with it; and given back to it, in whatever
   // process it is taken up: the same fights by the same rules, which number them for themselves (the caller answers
   // for the rules being the same: StartSnapshots, by the content its key carries).

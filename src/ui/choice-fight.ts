@@ -21,8 +21,10 @@ export class ChoiceFight {
     signed?: boolean },
     reckon: (group: string, assault?: boolean) => Reckoned | undefined): Reckoned | undefined {
     const { foe, failing, arrival } = at, drawn = Provocation.draws.has(action.schema ?? action.id);
-    const reckoned = foe ? reckon(foe) : undefined;
-    if (reckoned) { return drawn ? { ...reckoned, text: ChoiceFight.hear(reckoned) } : reckoned; }
+    const begun = foe ? reckon(foe) : undefined;
+    // Whose fight it is goes with it, so that another band's in the same room is not read as this one's odds changed
+    // for no cause (what is drawn out of the camp, once those nearest are down: OR-11681).
+    if (foe && begun) { return { ...begun, band: foe, ...drawn ? { text: ChoiceFight.hear(begun) } : {} }; }
     // As it falls on the company coming in, on the moment it gives (DangerSense.assault, OR-8981).
     const met = arrival ? reckon(arrival, true) : undefined;
     if (arrival && met && ChoiceFight.asks(met)) {
@@ -36,7 +38,7 @@ export class ChoiceFight {
     // P92: "Should be won" on the attack and "A hard fight … you could fall" on the word, read as one fight reckoned
     // twice). Its band's word after the failure, never before it (Marks.fight).
     const chance = ChoiceList.chances[after.danger];
-    return { ...after, failed: true, text: `${failing.now ? ChoiceFight.falls : `${ChoiceFight.falls.slice(0, -1)
+    return { ...after, band: failing.band, failed: true, text: `${failing.now ? ChoiceFight.falls : `${ChoiceFight.falls.slice(0, -1)
     }, unless you go at once.`} ${chance.charAt(0).toUpperCase()}${chance.slice(1)}: ${after.text}` };
   }
   // A band that falls on the company first is no kinder a fight than the same one struck at: where the two readings lie

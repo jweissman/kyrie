@@ -101,8 +101,10 @@ export class Interruption {
   // hanging, a rest had left one hit point and no word why).
   static readonly unrested = 'Your rest is broken.';
   static cutShort(action: Operator, why: string): string {
-    return action.resolve?.name === 'recover' ? `${this.unrested} ${why}` : why;
+    return this.rests(action) ? `${this.unrested} ${why}` : why;
   }
+  // Whether an act is a rest, which mends nothing where it is broken off, whenever its price was paid.
+  static rests(action: Operator): boolean { return action.resolve?.name === 'recover'; }
   // What broke off a long activity is what is told; the time it ran is the clock's to say.
   static told(_watch: Watch, why: BrokenBy, _elapsed: number): BrokenBy { return why; }
   // The other groups where the company is.

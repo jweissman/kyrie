@@ -25,15 +25,19 @@ describe('why a forecast changed', () => {
     expect(['Owl\'s Wisdom', 'shield_of_faith', 'poisoned'].map(under)).toEqual(['Wenna Hale is under Owl\'s Wisdom',
       'Wenna Hale is under Shield of Faith', 'Wenna Hale is poisoned']);
   });
-  it('tells it only where the danger changed, again while the facts stand, and none at the first reckoning', () => {
+  it('tells it only where the danger changed, again while what changed it stands, and none at the first reckoning', () => {
     const game = new Map<string, Memo>();
     expect(ForecastCause.of(game, 'g', { danger: 'hard', facts: facts() }, names)).toBeUndefined();
     const hurt = facts({ ours: [['tam', 4, []]], down: ['wenna'] });
     expect(ForecastCause.of(game, 'g', { danger: 'deadly', facts: hurt }, names)).toBe('Wenna Hale is down and you are hurt');
     expect(ForecastCause.of(game, 'g', { danger: 'deadly', facts: hurt }, names)).toBe('Wenna Hale is down and you are hurt');
+    // Read again, a little more hurt, by the page after a look ahead: still said, for no page may have shown it yet.
     expect(ForecastCause.of(game, 'g', { danger: 'deadly', facts: facts({ ours: [['tam', 3, []]], down: ['wenna'] }) },
-      names)).toBeUndefined();
+      names)).toBe('Wenna Hale is down and you are hurt');
     expect(ForecastCause.of(game, 'g', { danger: 'hard', facts: facts({ kit: '["x"]' }) }, names)).toBe('Wenna Hale is up again and you are mended');
+    // As it was before the change, though no better: nothing that changed it stands, and nothing is said.
+    expect(ForecastCause.of(game, 'g', { danger: 'hard', facts: facts({ ours: [['tam', 3, []]], down: ['wenna'] }) },
+      names)).toBeUndefined();
   });
   it('never gives for a fight that looks better what would have made it look worse', () => {
     const game = new Map<string, Memo>(), at = (over: Partial<ForecastFacts>, danger: string) =>

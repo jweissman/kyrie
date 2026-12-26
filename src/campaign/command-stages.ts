@@ -82,10 +82,11 @@ export class CommandStages {
     campaign.applyAction(action, success); return success;
   }
   // Cut short, an activity's own words are not said; an act done at once was done, and is told before who fell on the
-  // company for it (a warning-off failed had been only "The footpads come at you!": CL-10).
+  // company for it (a warning-off failed had been only "The footpads come at you!": CL-10). A night let is paid for and
+  // eaten at once, but its sleep is not had: broken, it had been told as slept long, and what broke it (OR-11681).
   private static heard({ action, waits }: Due, { told, passed: { interrupted }, landed }: { told: Told; passed: Passed;
     landed: boolean }): Outcome {
-    const said = !!told.response && !(interrupted && waits);
+    const said = !!told.response && !(interrupted && (waits || Interruption.rests(action)));
     return { success: landed, said, interrupted, response: !interrupted ? told.response
       : said ? `${told.response} ${interrupted.text}` : Interruption.cutShort(action, interrupted.text) };
   }
