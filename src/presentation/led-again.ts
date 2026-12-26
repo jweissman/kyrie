@@ -4,7 +4,8 @@ import type { CampaignView } from '../campaign-view';
 import { Delta, EntityIndex, Spatial, type Changed, type WorldDelta } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
-import { CompanyRecall } from './company-recall'; import { CompanySenses } from './company-senses';
+import { CompanyRecall } from './company-recall';
+import type { GlancePage } from './glance-page'; import { AimLeading } from './aim-lead';
 import { LeadBears, type Toward } from './lead-bears';
 import { PlayerFrame } from './player-frame'; import { VisitedPlaces } from './visited-places';
 
@@ -52,10 +53,11 @@ interface Gold { from: string; to: string; bore: number; aim: string; held: bool
 // anything does (bar): the thing, where it stands, and whether something could be done to it then (works). hands: that
 // more of them would do, whom to ask said already in it (asked) or not (more). kept: that the world says so of the
 // place itself, from wherever it is asked, so that it is asked again (WaysOfAim.stopped). risks: the place its way goes
-// on to at a risk, where that alone stopped it: no stop to a company that stands there (OR-11778).
+// on to at a risk, where that alone stopped it: no stop to a company that stands there (OR-11778). to: the step the aim
+// had there then (AimLeading.to).
 export interface Bar { thing: string; at: string; works?: true }
 export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more'; kept?: true;
-  risks?: string }
+  risks?: string; to?: string }
 // stops: each by the aim and the place, with how much had borne on the aim when the company was last shown it (bore),
 // and how many times running it has come to the same stop there.
 // toward: the aim as the last page shown had it; bore: how much has borne on each aim while it was followed; named: how
@@ -99,16 +101,17 @@ export class LedAgain {
   }
   // What the page shown leads with now, kept against the next command (see LedPages): each act, what it is led for,
   // and every reason its candidate had; and where the aim goes no further from here, that it does not (stop).
-  static led(campaign: CampaignView, acts: readonly Promoted[], cands: readonly Candidate[], stop?: Stop) {
+  static led({ campaign, here }: Pick<GlancePage, 'campaign' | 'here'>, acts: readonly Promoted[],
+    cands: readonly Candidate[], stop?: Stop) {
     const log = campaign.history, by = this.leads.get(log) ?? this.leads.set(log, new Map()).get(log)!;
     // Every candidate's reasons for one choice: a keeper's warning is answered by an act that is a candidate of its own
     // too (OR-482: the word to the man with the black candle, led for the danger and for the warning, kept only one).
     const whys = new Map<string, Why[]>();
     for (const c of cands) { whys.set(c.choice, [...whys.get(c.choice) ?? [], ...c.whys]); }
     const aim = this.following(campaign), ends = by.get(log.length)?.ends ?? new Map<string, Stop>();
-    if (stop) { ends.set(aim, stop); } else { ends.delete(aim); }
-    const [here = ''] = CompanySenses.standing(campaign, [campaign.playerActor ?? 'party']).keys();
-    by.set(log.length, { aim, ends, toward: LeadBears.toward(campaign, here),
+    const toward = AimLeading.heading(campaign, here);
+    if (stop) { ends.set(aim, { ...stop, to: toward.to }); } else { ends.delete(aim); }
+    by.set(log.length, { aim, ends, toward,
       acts: new Map(acts.flatMap(a => [a.for, a.command].filter((c): c is string => !!c)
         .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))) });
   }
@@ -162,7 +165,7 @@ export class LedAgain {
   private still(place: string, d: Done): boolean {
     return d.mark === this.r.mark || this.passed(place, d) || (d.aimed && !!d.aim && d.aim === this.aim
       && !d.whys.has('held') && d.bore === (this.r.bore.get(d.aim) ?? 0)
-      && d.to === LeadBears.to(this.#campaign, this.r.at.get(this.r.actor) ?? ''));
+      && d.to === AimLeading.to(this.#campaign, this.r.at.get(this.r.actor) ?? ''));
   }
   // Whether a way led for no aim has been gone by, and the page has led the company back: out of Goldrest by the
   // north-west road, in again by the only way there is, and out once more when somebody had been asked something

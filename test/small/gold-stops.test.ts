@@ -211,7 +211,7 @@ describe('an aim that has come to a stop', () => {
     const led = async (hands?: 'asked' | 'more') => {
       const t = (await Tiny.start(town.replace('  Company party', nell),
         { horizon: ['inhabitants', 'probing', 'belongings', 'bonds'] })).follow('levy');
-      LedAgain.led(t.campaign, [], [], { said: 'More hands first.', held: true, ...hands ? { hands } : {} });
+      LedAgain.led(t.page, [], [], { said: 'More hands first.', held: true, ...hands ? { hands } : {} });
       await t.perform('go(t__forgedoor,t__forge)');
       return Object.assign(t, { read: () => [t.gold.map(a => a.label), t.glance.continuance?.said] });
     };
@@ -221,7 +221,7 @@ describe('an aim that has come to a stop', () => {
     expect(t.read()).toEqual([['To the store'], 'More hands first. Nell, at the store, might come along.']);
     // Beside her, what is gold in her talk is the asking (the thread census, s4: the talk gold, and no row in it).
     await t.perform('go(t__forgedoor,t__green)');
-    LedAgain.led(t.campaign, [], [], { said: 'More hands first.', held: true, hands: 'more' });
+    LedAgain.led(t.page, [], [], { said: 'More hands first.', held: true, hands: 'more' });
     await t.perform('go(t__storedoor,t__store)');
     expect(t.read()).toEqual([['Talk to Nell'], 'More hands first. Nell might come along.']);
     expect(t.gold[0]?.inside?.filter(x => x.aspects.includes('undertaking')).map(x => x.command)).toEqual(['t__along']);
@@ -242,7 +242,7 @@ describe('an aim that has come to a stop', () => {
       const t = (await Tiny.start(town.replace('  Company party', heard),
         { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
       const go = async (to: string) => {
-        LedAgain.led(t.campaign, [], [], { said: 'More hands first.', held: true });
+        LedAgain.led(t.page, [], [], { said: 'More hands first.', held: true });
         await t.perform(`go(t__forgedoor,t__${to})`);
       };
       await go('forge');

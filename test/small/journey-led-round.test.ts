@@ -47,10 +47,10 @@ describe('a journey led', () => {
     }
     for (let round = 0; round < 2; round++) {
       // At the stones the journey to the store, and the step up the slope beside it; the journey taken, leg by leg.
-      LedAgain.led(t.campaign, [lead('travel:t__store', 'held'), lead(up, 'onward')], []);
+      LedAgain.led(t.page, [lead('travel:t__store', 'held'), lead(up, 'onward')], []);
       await t.perform('travel:t__store');
       expect(t.where()).toBe('t__store');
-      LedAgain.led(t.campaign, [lead('travel:t__stones', 'held')], []);
+      LedAgain.led(t.page, [lead('travel:t__stones', 'held')], []);
       await t.perform('travel:t__stones');
     }
     const led = LedAgain.of(t.campaign);
@@ -69,7 +69,7 @@ describe('a journey led', () => {
       }
       for (let n = 1; n < 4; n++) {
         for (const to of ['travel:t__store', 'travel:t__stones']) {
-          LedAgain.led(t.campaign, [lead(to, why)], []);
+          LedAgain.led(t.page, [lead(to, why)], []);
           await t.perform(to);
         }
         if (LedAgain.of(t.campaign).again('t__stones', 'travel:t__store', [why])) { return n; }
@@ -84,7 +84,7 @@ describe('a journey led', () => {
     const again = async (why: 'held' | 'toward') => {
       const t = await Tiny.start(row, { horizon: ['inhabitants'] }), out = 'go(t__slope,t__ride)';
       for (const step of [out, 'go(t__slope,t__stones)']) { await t.perform(step); }
-      LedAgain.led(t.campaign, [lead(out, 'out')], []);
+      LedAgain.led(t.page, [lead(out, 'out')], []);
       await t.perform(out);
       const way = { choice: 'back', command: 'travel:t__stones', label: 'back', kind: 'travel', whys: [why] };
       return LedAgain.hold(t.campaign, 't__ride', [way as unknown as Candidate])[0]!.held ?? false;
@@ -100,7 +100,7 @@ describe('a journey led', () => {
       for (const step of ['go(t__slope,t__ride)', 'go(t__door,t__store)', 'go(t__door,t__ride)', 'go(t__slope,t__stones)']) {
         await t.perform(step);
       }
-      LedAgain.led(t.campaign, [lead('travel:t__store', why)], []);
+      LedAgain.led(t.page, [lead('travel:t__store', why)], []);
       await t.perform('travel:t__store');
       await t.perform('go(t__door,t__ride)');
       const way = { choice: 'x', command: 'travel:t__store', kind: 'travel', whys: [why] } as unknown as Candidate;

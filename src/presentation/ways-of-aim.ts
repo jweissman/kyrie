@@ -31,7 +31,8 @@ export class WaysOfAim {
       from: AimLeading.along.bind(AimLeading, campaign, lead), falls: Guarded.fallOn.bind(Guarded, campaign),
       over: this.over.bind(this, campaign, lead), called: this.called.bind(this, campaign, byId, here),
       stopped: this.stopped.bind(this, campaign), ends: this.ends.bind(this, campaign, lead),
-      waits: this.waits.bind(this, campaign), wants: Shut.wants.bind(Shut, campaign) };
+      waits: this.waits.bind(this, campaign), wants: Shut.wants.bind(Shut, campaign),
+      ...lead.bar ? { wanted: lead.bar } : {} };
   }
   private static waits(campaign: Campaign): string | undefined {
     const def = Undertakings.followed(campaign);
@@ -94,7 +95,11 @@ export class WaysOfAim {
     const here = lead?.next.some(id => (CompanyRecall.where(campaign, id) ?? id) === place);
     return !!lead?.next.length && !here && this.ends(campaign, lead, place) && !AimLeads.there(campaign, place);
   }
+  // And never where whoever or whatever is to be got for the aim is, that place found to have nothing when its step was
+  // another: the Green had stopped it for the mill yard past the gap, before Nan there was known to sell the shovel.
   private static ends(campaign: Campaign, lead: AimLead, place: string): boolean {
+    if (lead.source === 'means' && (CompanyRecall.where(campaign, lead.next[0]!) ?? lead.next[0]) === place
+      && LedAgain.of(campaign).stop(place)?.to !== `${lead.source}|${lead.next.join()}`) { return false; }
     const on = AimLeading.along(campaign, lead, place);
     return !on.length || Stranded.on(campaign, [place, ...on]);
   }

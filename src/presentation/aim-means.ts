@@ -6,10 +6,12 @@ import { Means, type Lead } from './means';
 import type { AimLead } from './aim-lead';
 import type { Stand } from './stand';
 import { Shut } from './shut';
+import { Carriers } from './carriers';
 import { CompanyRecall } from './company-recall';
+import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import { Undertakings } from './undertakings';
-import type { FrameRows } from './player-frame';
+import { type FrameRows, PlayerFrame } from './player-frame';
 import type { Screen } from './screen-types';
 import { AimLeading } from './aim-lead';
 import { Acts, Processes } from '../process';
@@ -38,9 +40,9 @@ export class AimMeans {
   // Streamvillage's store, for Cloudtower's broken stair, Cedric's talk had been gold and the torch bought (OR-8980).
   static kit(campaign: CampaignView, screen: Screen, rows: FrameRows, args: Map<string, string[]>):
     { kit?: Set<string> } {
-    const def = Undertakings.followed(campaign);
-    if (!def || AimLeading.at(campaign, screen)?.source !== 'means') { return {}; }
-    const kinds = this.kinds(campaign, def, Processes.of(campaign, def).about);
+    const def = Undertakings.followed(campaign), lead = AimLeading.at(campaign, screen);
+    if (!def || lead?.source !== 'means') { return {}; }
+    const kinds = lead.kinds ? new Set(lead.kinds) : this.kinds(campaign, def, Processes.of(campaign, def).about);
     const kit = new Set(rows.filter(r => (r.action.schema ?? r.action.id) === 'buy_item'
       && kinds.has(Knowing.kind(campaign, args.get(r.choice.id)?.[0] ?? '') ?? '')).map(r => r.choice.id));
     return kit.size ? { kit } : {};
@@ -59,11 +61,52 @@ export class AimMeans {
       .filter(w => w.status === 'needs' && this.untried(at, w.to)).flatMap(w => this.needs(campaign, w.passage))))];
     // By the ways it knows, across the open country it has crossed as a journey crosses it (from Cloudtower's foot, out
     // on the fells, the way back to Streamvillage).
+    return this.nearest(campaign, Means.sources(campaign, needs));
+  }
+  // Whoever was last seen here and has gone from here since comes after the rest (Robin, off the green to the taproom
+  // of an evening, the shop by it selling the same): the step still, so that the page leads off nowhere and back.
+  private static nearest(campaign: CampaignView, from: Lead['from']): Lead['from'] {
     const here = Knowing.here(campaign) ?? '';
-    return Means.sources(campaign, needs).filter(s => s.at)
-      .map(s => ({ s, way: s.at === here ? 0
-        : KnownWays.way(campaign, here, id => id === s.at, { roam: true })?.minutes }))
-      .filter(x => x.way !== undefined).toSorted((a, b) => a.way! - b.way!).map(x => x.s);
+    const about = CompanySenses.standing(campaign, from.map(s => s.seller)).get(here) ?? [];
+    return from.filter(s => s.at).map(s => ({ s, way: s.at === here ? about.includes(s.seller) ? 0 : Infinity
+      : KnownWays.way(campaign, here, id => id === s.at, { roam: true })?.minutes }))
+      .filter(x => x.way !== undefined).toSorted((a, b) => a.way === b.way ? 0 : a.way! - b.way!).map(x => x.s);
+  }
+  // The aim's step where all that is left of it is a thing barring its way, stood before, that the company has nothing
+  // for: whoever tells where what it wants is, or that thing where it lies; else whoever the company knows sells a
+  // kind it wants, one it carries none of and has the coin for. So at the bar, and so from wherever the aim's step is
+  // the way back to it (there: the lead as it is at a place): the page had said that the gap wanted a shovel and that
+  // Nan sells one, and led to neither (OR-11549, OR-11723).
+  static opener(campaign: CampaignView, stand: Stand, lead: AimLead, there: (at: Stand) => AimLead): AimLead {
+    if (!Shut.barring(campaign)) { return lead; }
+    const bar = this.barred(campaign, stand, lead, there), short = bar && Shut.short(campaign, bar), f = short?.found;
+    if (!bar || !short || this.undone(campaign, bar)) { return lead; }
+    if (f) { return { aim: lead.aim, source: 'means', next: [f.waits ?? f.teller ?? f.item] }; }
+    const carried = Carriers.kinds(campaign), purse = Knowing.coin(campaign, campaign.playerActor ?? 'party') ?? 0;
+    const [sold] = this.nearest(campaign, Means.sources(campaign, short.needs).filter(s => !carried.has(s.kind)
+      && CompanySenses.asks(campaign, s) <= purse));
+    return sold ? { aim: lead.aim, source: 'means', next: [sold.seller], kinds: [sold.kind], bar } : lead;
+  }
+  // Whether something the company could do to a bar it stands at has not been done there: that first, the door pushed
+  // at and listened at before a crowbar is gone for (Porthalen's press, in a mage's first quarter hour).
+  private static undone(campaign: CampaignView, bar: { thing: string; at: string }): boolean {
+    const recall = CompanyRecall.of(campaign);
+    return Knowing.here(campaign) === bar.at && PlayerFrame.of(campaign).rows.some(({ action, choice }) =>
+      Object.entries(action.bindings ?? {}).some(([k, v]) => k !== 'actor' && v === bar.thing)
+      && !recall.did(bar.at, choice.id));
+  }
+  // What bars the aim's way, and where: here; on the known way to the place its step is in; or on from that place, been
+  // in before, by the step it would have there (there), read once: from the town Goldford's strongroom is two steps on.
+  private static barred(campaign: CampaignView, stand: Stand, lead: AimLead, there?: (at: Stand) => AimLead):
+    { thing: string; at: string } | undefined {
+    if (lead.source === 'barred') { return { thing: lead.next[0]!, at: stand.here }; }
+    const to = lead.source === 'means' ? undefined
+      : lead.next.map(id => CompanyRecall.where(campaign, id) ?? id).find(id => id !== stand.here);
+    const bar = to && Shut.passed(campaign, stand.here, this.ways(campaign, stand.here, to));
+    if (!to || bar || !there) { return bar || undefined; }
+    if (!VisitedPlaces.of(campaign, campaign.playerActor ?? 'party').has(to)) { return undefined; }
+    const then = KnownWays.stand(campaign, to);
+    return this.barred(campaign, then, there(then));
   }
   // The aim's place shut to the company (Shut) and a thing it wants to be had in the world: whoever tells where it is,
   // or the thing where it lies, is the step (OR-172: Orla Pennick, who knows where the old press key hangs, once the
