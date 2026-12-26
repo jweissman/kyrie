@@ -19,18 +19,15 @@
 .sheet-asked::after { content: ''; display: block; clear: both; }
 .sheet-asked .asked { margin: 0 0 4px; font: 400 var(--fs-subtitle)/1.2 var(--told); color: var(--ink); }
 .sheet-asked p { margin: 0 0 4px; max-width: 62ch; font: 400 var(--fs-body)/1.45 var(--told); color: var(--ink); }
-.asked-plate { float: left; box-sizing: border-box; width: 56px; height: 56px; margin: 0 12px 4px 0; display: grid;
-  place-items: center; box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; }
-.asked-plate img { width: 84%; height: 84%; object-fit: contain; }
-.asked-plate > .card-face { height: 100%; width: auto; }
 :root [data-sheet][data-theme="folio"] .folio-leaf.folio-leaf { padding-right: var(--read-r, var(--safe-r)); }
 /* Below a desk's width a list is read in the sheet's own room, under the faces: the two together had left the sheet a
    sliver of its head, and on a phone nothing, its sign drawn over the list's heading. */
 @media (max-width: 1100px) {
-  .shell #page[data-sheet]:not([data-sheet="cards"]):has(> .sheet-menu > .sheet-list) {
+  .shell #page[data-sheet]:is([data-sheet="read"]):has(> .sheet-menu > .sheet-list) {
     grid-template: "head" auto "company" auto "menu" minmax(0, 1fr) / minmax(0, 1fr); }
   [data-sheet]:has(> .sheet-menu > .sheet-list) > .sheet-menu { max-height: none; }
-  [data-sheet]:has(> .sheet-menu > .sheet-list) > .book { display: none; }
+  [data-sheet="read"]:has(> .sheet-menu > .sheet-list) > .book { display: none; }
+  [data-sheet="inventory"]:has(> .sheet-menu > .sheet-list) > .sheet-menu { max-height: 45dvh; }
 }
 @media (min-width: 1101px) {
   .shell #page[data-sheet] { --read-r: 28px;
@@ -59,3 +56,25 @@
 :root:root [data-sheet="cards"] > .sheet-menu { max-height: none; padding: 0 var(--safe-r) 0 var(--safe-l); border-top: 0; }
 .sheet-menu > .note-cards { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 10px;
   scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
+
+/* A thing in hand has the reading measure to itself. Its actions stay in the frame's menu. */
+[data-sheet="inventory"] .inventory { max-width: 65rem; }
+[data-sheet="inventory"] .inventory h2 { margin: 12px 0; color: var(--ink);
+  font: 400 clamp(1.65rem, 3vw, 2.65rem)/1.08 var(--told); overflow-wrap: anywhere; }
+.inventory .pack-account { grid-column: 1 / -1; border-block: 1px solid var(--edge);
+  padding-block: .6em; margin-bottom: 1em; display: flex; align-items: baseline; flex-wrap: wrap; gap: .35em 1.4em; }
+:root [data-theme="folio"] .inventory .kit .pack-account p { margin: 0; }
+.inventory-item { border-block: 1px solid var(--edge); padding-block: clamp(16px, 3vw, 36px); }
+.inventory-item:has(.inventory-plate) { display: grid; grid-template-columns: minmax(60px, 26%) minmax(0, 1fr);
+  align-items: start; gap: clamp(14px, 2.4vw, 32px); }
+.inventory-plate { display: grid; place-items: center; min-width: 0; aspect-ratio: 1;
+  background: var(--raised); border-block: 1px solid var(--hair); }
+.inventory-plate > img { width: 85%; height: 85%; object-fit: contain; }
+.inventory-plate > .card-face { height: 100%; max-width: 100%; }
+.inventory-item .item-account { max-width: 54ch; }
+.inventory-item .item-account p { margin: 0 0 .65em; font: 400 var(--fs-body)/1.5 var(--told); }
+.inventory-item .item-account .bearer { color: var(--dim); font: 500 var(--fs-caption)/1.35 var(--do); }
+@container folio (min-width: 580px) {
+  .inventory .carries { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start; column-gap: clamp(18px, 2.6vw, 40px); }
+}

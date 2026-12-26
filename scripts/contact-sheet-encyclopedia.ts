@@ -1,6 +1,5 @@
 /// <reference lib="dom" />
 import { join } from 'node:path';
-import type { Page } from 'playwright-core';
 import { EncyclopediaBooks } from '../src/handbook/encyclopedia-books';
 import { MonoBrowser } from '../test/support/mono-browser';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
@@ -64,22 +63,10 @@ export class SheetEncyclopedia {
       reduced: run.reduced });
     page.setDefaultTimeout(30000);
     const cam = SheetWalks.camera(run, page, `encyclopedia-${render}`);
-    let opened: Page | undefined;
-    await cam.step('books', `The title's mark opens the encyclopedia apart (${render})`, async () => {
-      await page.waitForTimeout(2500);
-      const popup = page.context().waitForEvent('page', { timeout: 15000 }).catch(() => undefined);
-      await SheetEncyclopedia.press(page, '[data-action="encyclopedia"], [data-row="encyclopedia"]');
-      opened = await popup;
-      await opened?.setViewportSize(run.size);
-      await opened?.waitForLoadState().catch(() => undefined);
-      const shot = join(run.out, SheetWalks.label(run), `encyclopedia-${render}-opened.png`);
-      await opened?.screenshot({ path: shot });
+    await cam.step('books', `The title's mark opens the Imbarion over the game (${render})`, async () => {
+      await page.locator('[data-action="encyclopedia"], [data-row="encyclopedia"]').first().click();
+      await page.frameLocator('.enc-page').locator('.books-three').waitFor();
     });
-    await opened?.close();
     await page.close();
-  }
-  private static async press(page: Page, selector: string): Promise<void> {
-    const at = page.locator(selector).first();
-    await at.click();
   }
 }

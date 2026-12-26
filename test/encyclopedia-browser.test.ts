@@ -63,6 +63,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       expect(await page.locator('main h1').innerText()).toBe(name);
       expect(await page.locator('main article').count()).toBe(1);
       expect(await page.getByRole('navigation', { name: 'Chapters' }).count()).toBe(1);
+      const home = page.getByRole('navigation', { name: 'Chapters' }).getByRole('link', { name: 'The Imbarion' });
+      await page.locator('.head .sheets').evaluate(el => { el.scrollLeft = el.scrollWidth; });
+      expect(await home.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      })).toBe(true);
       await Book.shot(page, `${width}-wonder-entry`);
       await page.getByRole('link', { name: 'Back to Wonders' }).click();
       expect(new URL(page.url()).hash).toBe('#wonder-celestial-observatory');

@@ -78,6 +78,12 @@ export class EncyclopediaShelf {
 .card.big { display: grid; grid-template: auto 1fr auto / auto minmax(0, 1fr); align-items: start;
   column-gap: clamp(10px, 1.6vw, 20px); row-gap: 4px; padding: clamp(14px, 2vw, 24px) 0;
   border-top: 1px solid var(--rule); border-bottom: 1px solid var(--hair); }
+.books-three { gap: clamp(16px, 3vw, 36px); }
+.books-three .card { grid-template-columns: clamp(52px, 6vw, 84px) minmax(0, 1fr);
+  border-top: 3px double var(--rule); border-bottom: 0; padding-block: clamp(14px, 1.8vw, 24px); }
+.books-three .card .card-emblem { width: 100%; }
+.books-three .card h2 { font-variant-caps: small-caps; letter-spacing: .025em; }
+.books-three .card .n { line-height: 1.5; }
 .card.big[hidden] { display: none; }
 .card.big .card-emblem { width: clamp(40px, 4vw, 56px); aspect-ratio: 1; grid-row: 1 / -1; }
 .card h2 { grid-column: 2; font: 400 clamp(22px, 2.2vw, 29px)/1.16 var(--told);

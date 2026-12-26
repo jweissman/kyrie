@@ -14,6 +14,8 @@ import { Words } from '../presentation/words';
 // page its way back turns to (none: the scene).
 export interface SheetPage {
   id: string; ask: string; says: string[]; rows: Choice[]; list?: number; of?: string; back?: string;
+  // The inventory and the particular thing in hand, inherited by its pages of acts.
+  inventory?: { item?: string };
   // The company by their faces, whose page it is chosen there: the page's rail, never among its rows.
   rail: Choice[];
 }
@@ -21,9 +23,9 @@ export interface SheetPage {
 export interface SheetAt { member?: string; page?: string }
 
 // A page before its rows are laid: what it asks, and the choices on it, those with others under them each a page.
-interface SheetAsk { ask: string; choices: Door[]; of?: string; says?: string[]; list?: number }
+interface SheetAsk extends Pick<SheetPage, 'inventory'> { ask: string; choices: Door[]; of?: string; says?: string[]; list?: number }
 // A choice on a page, and what the page it opens tells, where that is more than its own note and about.
-type Door = Choice & { says?: string[] };
+type Door = Choice & Pick<SheetPage, 'inventory'> & { says?: string[] };
 
 // The menus of the sheets that are read over the scene (the character, the notes, the log), worked out for every
 // client: a client holds only which page of one is shown, and turns to another by its row (SheetMenu.turned). Options
@@ -44,8 +46,9 @@ export class SheetMenu {
     const m = screen.party.find(x => x.id === at.member) ?? screen.party[0];
     if (!m) { return undefined; }
     const rail = screen.party.length > 1 ? sections.find(s => s.id === 'members')?.choices ?? [] : [];
-    return this.found(this.laid({ ask: m.name, choices: this.folded(this.doors(screen, m, sections, notes)) }), at.page,
-      rail.map(c => ({ ...c, command: `view:company:${c.id}` })));
+    const pages = this.laid({ ask: m.name, choices: this.folded(this.doors(screen, m, sections, notes)) });
+    const page = this.found(pages, at.page, []);
+    return page && { ...page, rail: rail.map(c => ({ ...c, command: `view:company:${c.id}${page.inventory ? '#carries' : ''}` })) };
   }
   // The notes': each note one of a list (held up as a card where the client draws cards: PageHints.present), its own
   // page what is known of it and what can be done of it.
@@ -90,7 +93,8 @@ export class SheetMenu {
     const things = this.things(screen, this.of(sections, `pack:${m.id}`)), deciding = this.deciding(m, sections);
     const aims = Surfaces.has(screen, 'the_journal') ? [] : Notebook.all(notes).filter(n => n.kind === 'matter');
     return [...deciding.slice(0, 1),
-      ...things.length ? [{ id: 'carries', label: `What ${m.name} carries`, tone: 'item' as const, children: things }] : [],
+      ...m.sheet || things.length ? [{ id: 'carries', inventory: {}, label: `What ${m.name} carries`,
+        tone: 'item' as const, children: things }] : [],
       ...deciding.slice(1),
       ...m.sheet ? [{ id: 'read', label: 'Read an act or a quality', tone: 'member' as const, children: this.read(m) }] : [],
       ...aims.length ? [{ id: this.aims, label: Notebook.titles.matter, tone: 'company' as const,
@@ -104,12 +108,12 @@ export class SheetMenu {
   // Each thing carried, a page of its own: what it is, what is done with it, a card's whole picture (OR-8188), and its
   // entry once the encyclopedia is earned (OR-1243). A flame borne is no item (PackAlight): the body plan's, with
   // nothing done to it here.
-  private static things(screen: Screen, carried: Choice[]): Choice[] {
+  private static things(screen: Screen, carried: Choice[]): Door[] {
     const read = Surfaces.has(screen, 'the_encyclopedia');
     return carried.flatMap(c => {
       const item = screen.items.find(i => i.id === c.id);
       if (!item) { return []; }
-      return [{ ...c, about: [c.about, item.packed].filter(Boolean).join(' '), children: [...c.children ?? [],
+      return [{ ...c, inventory: { item: item.id }, about: [c.about, item.packed].filter(Boolean).join(' '), children: [...c.children ?? [],
         ...item.plate?.card ? [{ id: `whole:${c.id}`, label: 'See the whole picture', tone: 'item' as const,
           command: `whole:${c.id}` }] : [],
         ...read ? [{ id: `entry:${item.kind}`, label: 'Its entry in the encyclopedia', tone: 'item' as const,
@@ -140,11 +144,11 @@ export class SheetMenu {
   private static lay(pages: Map<string, Omit<SheetPage, 'rail'>>, id: string, p: SheetAsk, back?: string) {
     const rows = p.choices.map(c => this.turning(c, this.under(id, c)));
     const list = p.list ?? (rows.length > this.most ? rows.length : 0);
-    pages.set(id, { id, ask: p.ask, says: p.says ?? [], ...p.of ? { of: p.of } : {},
-      ...back === undefined ? {} : { back }, ...list ? { list } : {},
+    pages.set(id, { id, ask: p.ask, says: p.says ?? [], ...p.of && { of: p.of },
+      ...p.inventory && { inventory: p.inventory }, ...back === undefined ? {} : { back }, ...list ? { list } : {},
       rows: [...rows, back === undefined ? this.scene : { ...this.scene, label: 'Back', command: `sheet:${back}` }] });
     for (const c of p.choices.filter(x => x.children)) {
-      this.lay(pages, this.under(id, c), { ask: c.label.replace(/…$/, ''), of: c.id, choices: c.children!,
+      this.lay(pages, this.under(id, c), { inventory: c.inventory ?? p.inventory, ask: c.label.replace(/…$/, ''), of: c.id, choices: c.children!,
         says: c.says ?? [c.note, c.about].flatMap(s => s ? [Words.upper(s)] : []) }, id);
     }
   }
@@ -154,7 +158,7 @@ export class SheetMenu {
   private static turning(c: Door, page: string): Choice {
     if (!c.children) { return c; }
     const row: Door = { ...c, command: `sheet:${page}` };
-    delete row.children; delete row.about; delete row.says;
+    delete row.children; delete row.about; delete row.says; delete row.inventory;
     return row;
   }
   // The page asked for, a door by its name alone wherever it is folded (Something else…); one no longer there (the

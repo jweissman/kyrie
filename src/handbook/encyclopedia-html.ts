@@ -65,8 +65,9 @@ export class EncyclopediaHtml implements EntryInks {
     // The tabs of the book one is in (a book's page, or a chapter's): the way out to the question, then its subjects.
     const book = current ? EncyclopediaBooks.byId(current) ?? EncyclopediaBooks.book(current) : undefined;
     const subjects = book ? book.chapters.flatMap(id => this.book.chapters.filter(c => c.id === id)) : [];
-    const nav = [EncyclopediaHtml.tab('index.html', Identity.books, !current),
-      ...book ? [EncyclopediaHtml.tab(`${book.id}.html`, book.title, current === book.id)] : [],
+    const home = `<a class="sheet-key book-home" href="index.html" aria-label="${Identity.books}"${current ? ''
+      : ' aria-current="page"'}>${Emblems.svg('the_book')}<span>${Identity.books}</span></a>`;
+    const nav = [...book ? [EncyclopediaHtml.tab(`${book.id}.html`, book.title, current === book.id)] : [],
       ...subjects.map(c => EncyclopediaHtml.tab(`${c.id}.html`, c.title, c.id === current))].join('');
     // Its head on the table, as the Book's is: the way back to the game (said plainly, never the game's name on every
     // page: OR-8549), then its pages; opened over the game (.within), the way back asks the game to put it away.
@@ -76,7 +77,7 @@ export class EncyclopediaHtml implements EntryInks {
         EncyclopediaShelf.css}${EncyclopediaPeeks.css}</style>`
       + `<script>${EncyclopediaHtml.within}</script></head><body>${Folio.keys}`
       + `<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
-        Signs.whither.Out}</span>The game</a><nav class="sheets" aria-label="Chapters">${nav}</nav></header>`
+        Signs.whither.Out}</span>The game</a><nav class="book-rail" aria-label="Chapters">${home}${nav && `<div class="sheets">${nav}</div>`}</nav></header>`
       + `<div class="leaf"><div class="folio">${body}</div></div>`
       + `${this.peeks.json(body)}<script>${EncyclopediaReading.script}${EncyclopediaHtml.script}${
         EncyclopediaPeeks.script}</script></body></html>\n`;
@@ -287,9 +288,16 @@ th { font: 700 11.5px/1.4 var(--told); letter-spacing: .07em; text-transform: up
    scrolling past the head's width, the open one brought into view. */
 .head { flex-wrap: nowrap; } .head .sheets { flex: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin;
   scrollbar-color: var(--rule) transparent; }
+.head .book-rail { min-width: 0; flex: 1; display: flex; align-items: center; }
+.book-home { flex: none; gap: 6px; }
+.book-home .emblem { width: 19px; height: 19px; }
 .head .sheet-key:focus-visible::after { transform: scaleX(1); }
 .head .sheet-key { padding: 0 11px; } .head .sheet-key::after { left: 11px; right: 11px; }
-@media (max-width: 640px) { .head { gap: 4px 8px; } td:first-child { white-space: nowrap; } .head .back-to { padding-right: 10px; margin-right: 0; } }
+@media (max-width: 640px) {
+  .head .book-rail:has(.sheets) .book-home { width: 40px; justify-content: center; padding: 0; }
+  .head .book-rail:has(.sheets) .book-home span { display: none; }
+  .head .sheet-key { padding-inline: 8px; }
+  .head { gap: 4px 4px; } td:first-child { white-space: nowrap; } .head .back-to { padding-right: 10px; margin-right: 0; } }
 ${EncyclopediaManual.css}
 .entry-asked #book { visibility: hidden; }
 `;
@@ -330,7 +338,8 @@ ${EncyclopediaManual.css}
     const id = asked.get('id'), q = asked.get('q');
     const at = id && index.find(([, , href]) => href.endsWith('?entry=' + encodeURIComponent(id)));
     if (at) { location.replace(at[2]); }
-    else if (q || id) { all.value = q || id.replace(/^[a-z]+-/, '').replace(/-/g, ' '); all.dispatchEvent(new Event('input')); }
+    else if (q || id) { all.value = q || id.replace(/^[a-z]+-/, '').replace(/-/g, ' '); all.dispatchEvent(new Event('input'));
+      all.scrollIntoView({ block: 'start' }); }
   }
 })();
 `;

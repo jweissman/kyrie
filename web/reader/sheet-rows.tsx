@@ -1,13 +1,11 @@
 import { useRef, type ReactNode } from 'react';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { SheetPage } from '../../src/frame/sheet-menu';
-import type { ItemRow } from '../../src/presentation/screen-types';
 import type { ReaderApp } from './reader-app';
 import { SheetMenu } from '../../src/frame/sheet-menu';
 import { Typography } from '../../src/presentation/typography';
 import { Act } from './stage/act';
 import { ChoiceRow } from './stage/choice-row';
-import { CardFace } from './card-face';
 import { CardWhole } from './card-whole';
 import { CharacterPage } from './character-page';
 import { PageFrame } from './page-frame';
@@ -27,25 +25,18 @@ export class SheetRows {
     const at = page.list ?? 0;
     return <div className="sheet-menu" {...PageFrame.slot('menu')} data-sheet-page={page.id}>
       {over}
-      {page.id !== '' && app.state.view === 'company' && <SheetRows.Asked app={app} page={page} />}
+      {page.id !== '' && !page.inventory && app.state.view === 'company' && <SheetRows.Asked page={page} />}
       {!over && at > 0 && <ol ref={list} className="led sheet-list" data-list aria-label={page.ask}>{page.rows.slice(0, at).map(c =>
         <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>}
       <ol className="led" aria-label="What can be done">{page.rows.slice(at).map(c =>
         <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>
     </div>;
   }
-  // What the page is about: a thing carried by its plate, its heading, and what the engine says of it.
-  private static Asked({ app, page }: { app: ReaderApp; page: SheetPage }) {
-    const item = app.state.frame?.screen.items.find(i => i.id === page.of);
+  private static Asked({ page }: { page: SheetPage }) {
     return <div className="sheet-asked" aria-live="polite">
-      {item?.plate && <SheetRows.Plate item={item} />}
       <h2 className="asked">{Typography.curl(page.ask)}</h2>
       {page.says.map(s => <p key={s}>{Typography.curl(s)}</p>)}
     </div>;
-  }
-  private static Plate({ item }: { item: ItemRow }) {
-    return <span className="asked-plate" aria-hidden="true">{item.plate!.card
-      ? <CardFace.View picture={item.plate!.card} /> : <img src={item.plate!.src} alt="" decoding="async" />}</span>;
   }
   private static Row({ app, choice: c }: { app: ReaderApp; choice: Choice }) {
     return <li><ChoiceRow.Act choice={c} draw={Act.draw(app)} plain="neutral" label={Typography.curl(c.label)}

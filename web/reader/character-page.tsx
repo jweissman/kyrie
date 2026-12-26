@@ -7,28 +7,20 @@ import { Told } from './stage/told';
 import { Words } from '../../src/presentation/words';
 import { Surfaces } from '../../src/presentation/surfaces';
 import { CompanyGoals } from './company-goals';
-import { CharacterCarries } from './character-carries';
+import { InventoryPage } from './inventory-page';
 import { CharacterDoes } from './character-does';
 
-// The character's home (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slices 1, 2 and 4:
-// the frame, the body, what they do and what they carry): every fact the rules
-// hold about the character that changes play, worked out by the engine (CharacterSheets) and drawn here, composed by
-// the four questions a player brings to it. It is read, and nothing on it is pressed (OR-8545, the owner, 13 December:
-// menu rows are the frame's alone): what can be done, and whose page it is, are the frame's rows and its rail
-// (SheetRows), drawn beside it. One fixed frame of three columns on a wide screen: A, the character and the
-// body (the likeness, the name and line, the health and armour, the qualities' modifiers with their words, the saves
-// the SRD's way, who they are); B, what they do, with E, the build, under it; C, what they carry, with D, where they
-// stand in the world, under it. Between 641 and 1679 px A and B side by side, C and D under them, E across; on a phone
-// one column: A, a development to spend, B, C, E, D. A level's development, when there is one, opens column two.
+// The company sheet keeps the person, their abilities, progress and ties together. Opening the inventory
+// gives the same reading space to their equipment and its acts (SheetMenu).
 export class CharacterPage {
   // What is done from the sheet, told on it when done: by the act's name, which the page had read off its words
   // ("Have …", "Raise …", "Take up …": AR-05).
   static readonly grows: ReadonlySet<string> = new Set(['raise_quality', 'learn_skill', 'learn_spell', 'take_feat',
     'prepare_spell', 'field_spell']);
   static View({ app }: { app: ReaderApp }) {
-    const frame = app.state.frame!, screen = frame.screen, of = app.menu.page?.of;
+    const frame = app.state.frame!, screen = frame.screen, page = app.menu.page, of = page?.of;
     const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!, exchange = frame.leaf.exchange;
-    const carried = frame.question?.books?.company[m.id]?.sections.find(s => s.id === `pack:${m.id}`);
+    if (page?.inventory) { return <InventoryPage.View app={app} page={page} member={m} />; }
     return (
       <article className="character" data-region="party" aria-label={`${m.name}: character`}>
         {/* A thing put on told too: it may take another off (OR-11207). */}
@@ -58,12 +50,9 @@ export class CharacterPage {
                 <CharacterPage.Fighting member={m} />
               </section>
             </div>
-            <CharacterPage.Build member={m} />
           </div>
           <div className="col three">
-            <section className="kit" aria-label="What they carry">
-              <CharacterCarries.View member={m} screen={screen} carried={carried} of={of} />
-            </section>
+            <CharacterPage.Build member={m} />
             <CharacterPage.Stands app={app} member={m} screen={screen} />
           </div>
         </div>

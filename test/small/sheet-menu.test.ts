@@ -96,6 +96,29 @@ describe('the sheet\'s menu', () => {
     const turned = [0, 1].map(page => ZxScreen.paged(zx, { per: 4, page, fixed }));
     expect(turned.every(p => p.rows.at(-1)!.id === SheetMenu.scene.id && p.rows.length <= 6)).toBe(true);
   });
+  it('reads the belongings of the chosen member and turns from one thing back to their pack', () => {
+    const member = frame.screen.party[0]!.id;
+    const draw = (page: string) => {
+      const menu = QuestionMenu.drawn(frame, 'company', [], { member, page });
+      const app = { state: { frame, member, view: 'company' }, menu } as never;
+      return { page: menu.page!, html: renderToStaticMarkup(createElement(CharacterPage.View, { app })) };
+    };
+    const character = draw(''), pack = draw('carries');
+    expect(character.html).toContain('class="body-of"');
+    expect(character.html).not.toContain('class="body-plan"');
+    expect(pack.html).toContain('class="body-plan"');
+    expect(pack.html).not.toContain('class="body-of"');
+    const row = pack.page.rows.find(r => frame.screen.items.some(i => i.id === r.id))!;
+    const thing = draw(SheetMenu.turned(row.command)!);
+    expect(thing.html).toContain('class="item-account"');
+    expect(thing.page.inventory?.item).toBe(row.id);
+    expect(thing.html).not.toContain('class="body-plan"');
+    expect(thing.page.back).toBe(pack.page.id);
+    for (const face of thing.page.rail) {
+      expect(MenuModel.book(face.command)).toEqual({ view: 'company', at: face.id, page: 'carries' });
+    }
+    expect(draw('carries>given-away').page.inventory).toEqual({});
+  });
   // C, then I, had put the character away and shown the place: I is what they carry, whichever page is open.
   it('turns to what they carry by I from any page of theirs, and puts it away by I again', () => {
     const state: Record<string, unknown> = { phase: 'play', view: 'company', frame: { screen: {} }, keyed: false };

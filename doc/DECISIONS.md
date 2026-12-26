@@ -2291,6 +2291,15 @@ Weighed and left: a check at authoring time for a rule whose changes touch nothi
 
 Source: asks/2026-12-25-watch-every-press.md. Adds to: DR-428. Capability: IV-experience/narration.feature. Rows: OR-11504.
 
+### DR-431 · The company, its belongings and the books each open on their subject · 2026-12-25 · active
+
+The character walk at 1280 and 390 shows Hulda's battleaxe listed beside her fighting statistics and Elen's leather armour inspected below her attributes. The encyclopedia walk shows the books' emblems clearly at 390, then a single letter of the link home beside the Creatures tab. The calls from that reading can be taken back.
+
+- The hero portrait introduces a person. On their working sheet, read their condition, abilities, progress and ties. Their gear row opens the body plan, pack, burden and company purse together. Choosing a thing gives its plate and account the reading space, with the available acts beside or below it. Returning to the pack should feel like putting the thing down. The trade is one press from a character to their equipment, already reachable by I.
+- The Imbarion opens like a shelf of volumes. Each volume has one emblem, a title and its scope. The book mark keeps a permanent place beside the way back to the game. Within a volume the chapter tabs can scroll. A narrow screen spends one mark's width on a dependable route home.
+
+Source: asks/2026-12-25-books-and-backstage.md. Adds to: DR-221, DR-289, DR-377, DR-389. Rows: OR-8639, OR-11091, OR-8728.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

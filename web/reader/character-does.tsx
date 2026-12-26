@@ -55,7 +55,7 @@ export class CharacterDoes {
     const what = d.dice ?? d.does, own = d.dc !== undefined && d.dc !== dc;
     return <p className="act-line">
       <span className="act-head">{d.emblem && <Glyphs.View id={d.emblem} className="school" />}
-        <b className="name">{Words.upper(d.name)}</b><span className="kind">{d.kind}</span></span>
+        <b className="name">{Words.upper(d.name)}</b>{d.kind !== 'ability' && <span className="kind">{d.kind}</span>}</span>
       {what && <span className="what">{Typography.curl(what)}</span>}
       <span className="figures">
         {d.average !== undefined && <small>{d.average} avg</small>}
