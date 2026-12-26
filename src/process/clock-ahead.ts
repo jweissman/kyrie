@@ -25,16 +25,17 @@ export class ClockAhead {
     const { rules, clocked } = this.turning(module, turned);
     if (!clocked) { return undefined; }
     const now = world.number(ModuleWriter.call('watch', 'clock')), night = this.night(world, now);
+    const last = now + this.days * 24 * this.hour;
     let ahead = world;
-    for (let at = (Math.floor(now / this.hour) + 1) * this.hour; at <= now + this.days * 24 * this.hour; at += this.hour) {
+    for (let at = (Math.floor(now / this.hour) + 1) * this.hour; at <= last; at += this.hour) {
       ahead = this.passed(ahead.apply(this.set(module, at, night)), rules);
       if (wants.some(p => ahead.test(p))) { return at; }
     }
     return undefined;
   }
   // Whether a condition waits on a count of days: something it asks beside the rest reads the count, or is brought
-  // about by rules alone, every one of which waits on a count itself (the captain sups where she has come, and she comes
-  // on the third day). Someone's hours are no count: the innkeeper is behind her bar every morning.
+  // about by rules alone, every one of which waits on a count itself (the captain sups where she has come, and she
+  // comes on the third day). Someone's hours are no count: the innkeeper is behind her bar every morning.
   static dated(module: Module, p: Predicate | undefined, back: readonly string[] = []): boolean {
     return ProcessNeeds.conjuncts(p).some(part => part.kind !== 'not'
       && (this.asked(module, part).some(c => this.counts(module, c)) || (part.kind === 'call' && this.due(module, part, back))));
@@ -80,7 +81,8 @@ export class ClockAhead {
       const seen = new Set<string>(), picked = new Set<number>();
       let asked = wants.flatMap(p => this.asked(module, p));
       while (asked.length) {
-        const fresh = asked.filter(c => !seen.has(this.key(c)) && seen.add(this.key(c)) && !this.clock.includes(c.name));
+        const fresh = asked.filter(c => !seen.has(this.key(c)) && seen.add(this.key(c))
+          && !this.clock.includes(c.name));
         const by = this.moving(module, fresh).filter(n => !picked.has(n));
         for (const n of by) { picked.add(n); }
         asked = by.flatMap(n => [module.rules![n]!.when, ...module.rules![n]!.effects])
@@ -106,8 +108,8 @@ export class ClockAhead {
   }
   // The night's hours as the world itself has them: how long until dark, by day, and until light, by night.
   private static night(world: World, now: number): Night {
-    const until = (name: string) => world.measures(name) ? world.number(ModuleWriter.call(name, 'clock')) : 0;
-    const dark = until('untilDark'), light = until('untilLight'), { night } = FictionalTime;
+    const [dark, light] = ['untilDark', 'untilLight']
+      .map(n => world.measures(n) ? world.number(ModuleWriter.call(n, 'clock')) : 0), { night } = FictionalTime;
     return { falls: dark ? FictionalTime.hour(now + dark) : night.falls,
       lifts: light ? FictionalTime.hour(now + light) : night.lifts };
   }

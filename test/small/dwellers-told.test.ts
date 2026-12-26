@@ -24,7 +24,7 @@ describe('a makers\' work\'s dwellers', () => {
   it('show a sign anyone sees where they lie in wait, and are not drawn out', () => {
     const lines = told('ambush');
     expect(lines).toContain('Assert lurks(wyvern, ring).');
-    expect(lines).toMatch(/Observe wyvern_seen_ring_floor at floor when /);
+    expect(lines).toMatch(/Observe wyvern_seen_ring_floor at floor by sight when /);
     expect(lines).not.toContain('drawable');
   });
   it('are left to be met where they are wary or peaceable', () => {

@@ -993,7 +993,7 @@ Feature: Incremental computation
   Scenario: Who has the resting page's four rows is one list of named claims over the engine's offer
     Spec: test/small/four-seats.test.ts
     In: the resting page's four rows
-    Test: are seated by each claim once, the offer cut before any takes a place and the ways on last
+    Test: are seated by each claim once, the offer cut before any takes a place, the ways on after a danger and a way out last
     Sources: OR-11507; asks/2026-12-25-hotspots.md; DR-429; old and new alike at every page the specs' play comes to
 
   @OR-9140

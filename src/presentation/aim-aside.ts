@@ -406,7 +406,9 @@ export class AimAside {
       if (at.some(id => AimLeading.unknown(campaign, here, id))) {
         return this.unknown(campaign, bar);
       }
-      if (at[0] === bar && !byId.get(bar)?.space) { return due ?? (def && AimWaits.ahead(campaign, def)) ?? this.unfound; }
+      if (at[0] === bar && !byId.get(bar)?.space) {
+        return due ?? (def && AimWaits.ahead(campaign, def)) ?? this.unfound;
+      }
     }
     // In it already, what it waits on is still to be found there, or whom it waits for is away.
     if (KnownWays.within(EntityIndex.of(campaign.module.entities).byId, here, bar)) {

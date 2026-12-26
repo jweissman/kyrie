@@ -79,7 +79,8 @@ export class Parties {
   static compose(at: Place): Party | undefined {
     const party = this.composed(at);
     const beyond = party?.members.filter(m => (Canon.creature(m.species).least ?? 0) > m.level) ?? [];
-    return beyond.length ? this.compose({ ...at, without: [...at.without ?? [], ...beyond.map(m => this.kind(m))] }) : party;
+    return !beyond.length ? party
+      : this.compose({ ...at, without: [...at.without ?? [], ...beyond.map(m => this.kind(m))] });
   }
   private static composed(at: Place): Party | undefined {
     const budget = this.budget(at.challenge, at.company), draw = at.draw;

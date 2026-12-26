@@ -48,8 +48,8 @@ describe('an aim met', () => {
     () => [{ consequences: [{ kind: 'aim', aim: 'pin', by: 'm_pin', handled: 'covered', witness: 'pin' }] }] as never))
       .toEqual({ met: { on: 'Bring the crown up out of the barrow under the beeches.' } });
   });
-  // An aim whose first clause says how things stand is told with what it bids the player do (OR-11695: "Your aim now: The
-  // Lull opens one day in seven.", and no word of the inn); and the Lull's own aims lead with that.
+  // An aim whose first clause says how things stand is told with what it bids the player do (OR-11695: "Your aim now:
+  // The Lull opens one day in seven.", and no word of the inn); and the Lull's own aims lead with that.
   it('says what the aim it opened bids, where its first clause only says how things stand', () => {
     const now = (text: string) => AimMet.lines(AimMet.of({ followed: 'pin', objectives: [] } as never,
       { followed: 'next', objectives: [{ id: 'next', text }] } as never, () => []))[0]!.text;

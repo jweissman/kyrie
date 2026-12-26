@@ -78,9 +78,9 @@ export class AimSaid {
       .map(x => this.short(there ? x.replace(/\bthere\b/, there) : x))
       .find(x => !/\b(?:there|it|them)\b/i.test(x));
   }
-  // The aim as it is told in the line that says what is followed now (AimMet): its first clause, and where that says how
-  // things stand, what the aim says to do with it. "Your aim now: The Lull opens one day in seven." had been the whole
-  // of it, a thing known (OR-11695).
+  // The aim as it is told in the line that says what is followed now (AimMet): its first clause, and where that says
+  // how things stand, what the aim says to do with it. "Your aim now: The Lull opens one day in seven." had been the
+  // whole of it, a thing known (OR-11695).
   static told(aim: string): string {
     const title = this.title(aim), act = this.doing(aim) ? undefined : this.act(aim);
     return `${title}.${act ? ` ${act}.` : ''}`;

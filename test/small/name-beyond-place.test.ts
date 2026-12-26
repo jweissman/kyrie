@@ -14,7 +14,8 @@ describe('a party composed for a place', () => {
   };
   it('holds no lich and no vampire weaker than the name, and does hold one where the place is as bad as that', () => {
     for (const [kind, habitat] of [['lich', 'barrow'], ['vampire', 'ruin']] as const) {
-      const least = Canon.creature(kind).least!, of = (danger: number) => met(habitat, danger).filter(m => m.species === kind);
+      const least = Canon.creature(kind).least!;
+      const of = (danger: number) => met(habitat, danger).filter(m => m.species === kind);
       expect([1, 2].flatMap(of)).toEqual([]);
       const there = [6, 9].flatMap(of);
       expect(there.length).toBeGreaterThan(0);
