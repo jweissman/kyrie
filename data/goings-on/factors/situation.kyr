@@ -84,7 +84,7 @@ Module factors "The factor who buys old bronze" {
   }
   Observe hands_at_gate at taproom when postedHand(hands) and not carterGone(carter) "Two of the Exchange's yardmen stand across the yard gate with their arms folded, not unpleasantly. 'Yard's closed,' one says, 'for stocktaking.'".
   Topic factor_why with factor "Ask {factor} why the yardmen watch you" when suspects(factor, actor) and not quieted(actor) once {
-    Says "{factor} puts the pen down. 'You ask where my bronze comes from,' says {factor}. 'You buy it back at a price. You have a look about you of someone with a cause.' A coin comes across the table: twelve, in a neat pile. 'The Exchange would like to be left to its weights. I would take it as a kindness.'".
+    Says "{factor} puts the pen down. 'You ask where my bronze comes from,' says {factor}, 'and you look like someone with a cause.' A coin comes across the table: twelve, in a neat pile. 'The Exchange would like to be left to its weights. I would take it as a kindness.'".
     On discuss { Assert offeredCoin(factor). }
   }
   Relation offeredCoin(group).
