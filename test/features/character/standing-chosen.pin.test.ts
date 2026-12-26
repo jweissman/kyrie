@@ -39,12 +39,12 @@ describe('Character › A standing chosen at the start', () => {
     // counted.
     expect(s.cards.map(c => [c.name, c.line])).toEqual([['Commoner', 'No coin, a knife, and a living to make.'],
       ['Hero', 'Your calling\'s kit, a little coin, and the road.'],
-      ['Aristocrat', 'Ten thousand coin, a known name, and a debt.'], ['Prince', 'A seat, a claim, and a rival.']]);
+      ['Aristocrat', 'Ten thousand coin, most of it owed, and a known name.'], ['Prince', 'A seat, a claim, and a rival.']]);
     // What each holds and owes, as the reference says it beside the card.
     expect(s.cards[0]!.entry!.facts.map(([h]) => h)).toEqual(['Purse', 'Calling', 'Carries', 'Known to', 'Owes', 'Reaches',
       'Rises']);
     expect(s.cards[2]!.entry!.facts).toContainEqual(['Owes',
-      '100 coin to the house\'s creditor, called on the fifth day. Unmet, the house\'s name is lost']);
+      '9,000 coin to the house\'s creditor, called on the fifth day. Unmet, the house\'s name is lost']);
     // Unchosen, a hero: drawn, never shown as chosen.
     expect([s.chosen, s.drawn]).toEqual([undefined, 'hero']);
     // A setting that names no standings asks none (an authored campaign, a spec's own).
