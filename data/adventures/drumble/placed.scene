@@ -1,0 +1,15 @@
+---
+id: drumble
+title: A Move at Drumble
+---
+EVENT word_old when over() and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_resigned_old when ledConcede(party) and not stale(word_resigned)
+(Assert stale(word_resigned).)
+---
+EVENT word_pressed_old when ledPress(party) and not stale(word_pressed)
+(Assert stale(word_pressed).)
+---
+EVENT word_lapsed_old when lapsed(party) and not stale(word_lapsed)
+(Assert stale(word_lapsed).)

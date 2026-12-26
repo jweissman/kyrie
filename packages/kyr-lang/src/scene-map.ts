@@ -104,11 +104,15 @@ export class SceneMap {
     return [...module.actions.map(a => a.id), ...(module.rules ?? []).map(r => r.id),
       ...module.entities.filter(e => e.type === 'thing').map(e => e.id)];
   }
-  static placed(message: string, ids: readonly string[]): string {
+  // seen: what is seen there, for a name wrong in a guard of a page that declares nothing else.
+  static placed(message: string, ids: readonly string[], seen: readonly string[] = []): string {
     if (/^\S+:\d+:\d+: |Line \d+, col \d+/.test(message)) { return message; }
-    const name = /: (\w+)\(/.exec(message)?.[1];
+    // A name wrong within a call is sought as an argument of it (OR-11863: `[when at(ann, site)]`).
+    const within = /^Invalid argument (\w+) in \w+\(/.exec(message)?.[1];
+    const name = within ?? /: (\w+)\(/.exec(message)?.[1];
     if (!name) { return message; }
-    const local = new Set(ids.map(id => id.split('__').at(-1)!));
+    const local = new Set([...ids, ...within ? seen : []].map(id => id.split('__').at(-1)!));
+    const declares = within ? /^(act|rule|entity|observation)$/ : /^(act|rule|entity)$/;
     const found = new Map<string, { kyr: string; line: number; column: number }>();
     const read = new Set<Kept>();
     for (const [kyr, k] of this.kept) {
@@ -116,12 +120,12 @@ export class SceneMap {
       if (read.has(k)) { continue; }
       read.add(k);
       const text = k.twin ?? kyr, module = this.placing(k, kyr), sites = module?.sites;
-      if (!sites || !sites.declared.some(d => /^(act|rule|entity)$/.test(d.namespace) && local.has(d.name))) {
+      if (!sites || !sites.declared.some(d => declares.test(d.namespace) && local.has(d.name))) {
         continue;
       }
       SymbolReferences.of(module!).forEach((r, i) => {
         const at = sites.references?.[i];
-        if (r.name === name && r.sought === 'function' && at?.line) {
+        if (r.name === name && (within ? r.argIndex !== undefined : r.sought === 'function') && at?.line) {
           found.set(`${text}\u0000${at.line}:${at.column}`, { kyr: text, line: at.line, column: at.column! });
         }
       });

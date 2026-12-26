@@ -38,4 +38,16 @@ describe('text with variables', () => {
   it('is refused where it speaks of what nothing binds', async () => {
     await expect(Text.start('Observe waiting at yard when true "{?who} waits here.".')).rejects.toThrow('does not bind');
   }, 60000);
+  // What an Inference comes to, or a talk teaches, is declared: by what word had been said nowhere (OR-11862).
+  it('is refused where nothing declares what is learned, and says how it is declared', async () => {
+    await expect(Text.start(`Discovery one "A gate is open.". Discovery two "A dog is quiet.".
+      Inference both from one and two "Put them together" says "Somebody it knew.".`))
+      .rejects.toThrow('nothing is learned by that name; declare it (Discovery both "…")');
+  }, 60000);
+  // An act's words are bound by its parameters alone: a lamp's wheels were read by "?m", and a stone was "?s, he says"
+  // (OR-11861).
+  it('is refused in an act\'s words, which its condition does not bind', async () => {
+    await expect(Text.start(`Relation keeps(group, group). Action ask(actor: group) "Ask who keeps it" {
+      Requires keeps(?who, actor). Result "{?who} keeps it.". }`)).rejects.toThrow('which an act\'s words do not bind');
+  }, 60000);
 });

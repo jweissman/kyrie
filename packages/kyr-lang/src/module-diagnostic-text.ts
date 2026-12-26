@@ -12,7 +12,10 @@ export class ModuleDiagnosticText {
   static shape(s: Signature): string {
     return `${s.name}(${s.types.map((t, i) => s.roles?.[i] ? `${s.roles[i]}: ${t}` : t).join(', ')})`;
   }
-  static known(module: Module, kind: string | undefined): string {
+  // The names there are of a kind, where they are few; for something learned (knows), how it is declared, which an
+  // Inference's author was told nowhere (OR-11862).
+  static known(module: Module, kind: string | undefined, arg = ''): string {
+    if (kind === 'fact') { return `: nothing is learned by that name; declare it (Discovery ${arg} "…"), its words as noted`; }
     const of = module.entities.filter(e => e.type === kind).map(e => e.name);
     return of.length && of.length <= 12 ? `: no ${kind} of that name; the ${kind}s are ${of.join(', ')}` : '';
   }

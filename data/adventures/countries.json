@@ -2280,6 +2280,60 @@
     "about": "the paper squibs",
     "says": "'From Gaddow Steps,' says {who}. 'Three locks on a canal, and three keepers who have not spoken in eleven years. There is a boat of fireworks at the bottom one, and no water to bring it up.'"
    }
+  },
+  {
+   "id": "drumble",
+   "province": true,
+   "late": true,
+   "bundle": "drumble/placed.json",
+   "entry": "road",
+   "marker": "ashtread",
+   "eponym": true,
+   "side": "north",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "heath",
+    "fell",
+    "meadow"
+   ],
+   "name": "the Drumble country",
+   "topic": "Drumble, a village that has played a giantess at stones across a valley for a hundred and forty years",
+   "terrain": "hills",
+   "rumour": "'North in the hills there is Drumble,' says {keeper}. 'They have played a giantess at stones across their valley for a hundred and forty years, on a board the size of a farm. Their Caller died in February, and they have a move to make.' {keeper} shrugs. 'The succession is open at Dun Rì, and the Ash has had a clerk up her stair with a ladder.'",
+   "heard": "North in the hills lies Drumble, a village that has played a giantess at stones across its valley for a hundred and forty years. Its Caller died in February, and a move is wanted. The Rì's succession is open, and the Ash has sent a clerk up to the giantess.",
+   "skyline": "a valley floor squared off like a draughtboard, with nine great stones standing on it, and one light high up the far hill",
+   "far": "a village plays a giantess at stones across a valley, and has a move to make",
+   "after": {
+    "talk": "The carters down from Drumble say the game goes on, and nobody can win it now, and nobody there will hear a word against that.",
+    "told": "{keeper} hears you out about the two games, the one by day and the one by lantern. 'Thirty-nine years,' {keeper} says, 'and neither of them told anybody.' {keeper} moves a cup a hand's breadth along the bar, and leaves it there.",
+    "by": {
+     "resigned": {
+      "talk": "The carters down from the north say Drumble has gone west with its clock on a cart, every house of it, and the giantess sits by an empty board.",
+      "told": "{keeper} hears you out about the resignation. 'So they are quit of her,' {keeper} says. You say that the light on the hill was lit all night. {keeper} does not say anything about that."
+     },
+     "pressed": {
+      "talk": "The carters down from Drumble say the Reeve moved his own stone and the giantess answered him in a day. They are putting the hay up early, off the meadow they will lose.",
+      "told": "{keeper} hears you out about the Reeve's move. 'He would sooner lose swinging,' {keeper} says. 'I have had men like that in here.'"
+     },
+     "lapsed": {
+      "talk": "The carters down from Drumble say the third day went by there and nobody moved. The giantess came down and carried the village's stones off in her apron.",
+      "told": "{keeper} hears you out about the lantern the giantess left lit on the bench. 'After she had won?' {keeper} asks. You say yes. {keeper} looks at the lamp over the bar, and trims it."
+     }
+    }
+   },
+   "lead": {
+    "seen": "Somebody has chalked a board on the stones of {heart}, eight squares by eight, with six red rings on it and three white ones. A MOVE IS WANTED AT DRUMBLE is written under it, and a day.",
+    "ask": "priest",
+    "about": "the chalked board",
+    "says": "'That is the Drumble game,' says {who}. 'A village up in the north hills has played a giantess across its valley for a hundred and forty years, with stones of nine tons. The one who knew how died in February, and the move is due.'"
+   }
   }
  ]
 }

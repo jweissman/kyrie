@@ -974,6 +974,11 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into gaddow by its sign on the green
 
+  Scenario: leads a life from the first town into drumble by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into drumble by its sign on the green
+
   Scenario: the hill is kept: two remember, Eluned reads the name, the valley answers
     Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is kept: two remember, Eluned reads the name, the valley answers
@@ -1153,6 +1158,54 @@ Feature: Adventures and their endings
   Scenario: Orrin Bray, promised a tree over the head basin, has none to see when it is lit in the pound
     Spec: data/adventures/gaddow/specs/after.kyr
     Test: Orrin Bray, promised a tree over the head basin, has none to see when it is lit in the pound
+
+  Scenario: nobody moves by dusk on the third day, and the Dame has a table and nobody across it
+    Spec: data/adventures/drumble/specs/after.kyr
+    Test: nobody moves by dusk on the third day, and the Dame has a table and nobody across it
+
+  Scenario: resigned, the village has gone west a day after, and the Dame sits at an empty board
+    Spec: data/adventures/drumble/specs/after.kyr
+    Test: resigned, the village has gone west a day after, and the Dame sits at an empty board
+
+  Scenario: the game drawn, the Dame may still be asked about the gate she has been offered
+    Spec: data/adventures/drumble/specs/after.kyr
+    Test: the game drawn, the Dame may still be asked about the gate she has been offered
+
+  Scenario: the Dame's leave is asked, and the stone in the Cut goes home to its own square
+    Spec: data/adventures/drumble/specs/move.kyr
+    Test: the Dame's leave is asked, and the stone in the Cut goes home to its own square
+
+  Scenario: another world has another stone in the Cut, and a stone's own square is what its book says
+    Spec: data/adventures/drumble/specs/move.kyr
+    Test: another world has another stone in the Cut, and a stone's own square is what its book says
+
+  Scenario: Tobe Hobnail, shown Hetty's book, is Drumble's Caller
+    Spec: data/adventures/drumble/specs/move.kyr
+    Test: Tobe Hobnail, shown Hetty's book, is Drumble's Caller
+
+  Scenario: the Reeve may be brought to it by the prints alone, and the Dame is never met
+    Spec: data/adventures/drumble/specs/move.kyr
+    Test: the Reeve may be brought to it by the prints alone, and the Dame is never met
+
+  Scenario: refused once on the prints, the Reeve waits for something with a hand to it
+    Spec: data/adventures/drumble/specs/move.kyr
+    Test: refused once on the prints, the Reeve waits for something with a hand to it
+
+  Scenario: a resignation shouted down is not put again
+    Spec: data/adventures/drumble/specs/move.kyr
+    Test: a resignation shouted down is not put again
+
+  Scenario: Dorrit Scrimmet, told what the Dame would do without them, will not have it put
+    Spec: data/adventures/drumble/specs/move.kyr
+    Test: Dorrit Scrimmet, told what the Dame would do without them, will not have it put
+
+  Scenario: the Reeve's own move is made, and the stone in the Cut stays where it is
+    Spec: data/adventures/drumble/specs/move.kyr
+    Test: the Reeve's own move is made, and the stone in the Cut stays where it is
+
+  Scenario: a stone levered by night is back in its socket at first light, and the prints with it
+    Spec: data/adventures/drumble/specs/move.kyr
+    Test: a stone levered by night is back in its socket at first light, and the prints with it
 
   Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
     Spec: test/adventures-played-census-1.test.ts
@@ -1336,6 +1389,25 @@ Feature: Adventures and their endings
       promised, the key lifted, the ducks led off with bread, the parish's barrows) are its specs
     How: the choked pocket and what ails the keeper drawn from a table (Deem); a painting of the flight; a canon fact as
       Sallowfield's (data/imbar/events.kyr); a line of Mrs Cherrett's that asks after Edda Poll
+    When: M22-beta, World
+
+  @OR-11864 @P3 @requirement
+  Scenario: A Move at Drumble's thin parts: one story whichever stone is wrong, a giantess not bargained with, and Hollins not told
+    Wanted: A Move at Drumble's thin parts. Which of its four stones stands wrong is drawn with the world, and nothing else
+      of it is: the same people know the same things whichever it is. The village's own move always loses, and is told in
+      an ending; no game is played on the Table. Of the callings only woodcraft and lockwork have a way of their own in it.
+      The Dame gives her leave and cannot be bargained with. Her cousin at Hollins and her great-uncle under Merrowdale
+      are spoken of by her, and nobody in either country hears what came of the move. It has no painting of its own: its
+      places are shown by kind. Its pages have not been looked at at 1280 and 390, and no person has played it | its
+      friction.md (f5d1360b17, adventure/drumble), integrated 26 December
+    Status: open (26 Dec): mended at integration: it was in no country, and is a province now, north, in hills, led to from
+      the first town by a board chalked on its landing; its third day is counted from the company's coming; the page's gold
+      goes from the Reeve to the stone without going back on itself, and leads to none of the three ways to move before
+      the others; a resignation or a proof refused is remembered; the miller, told what the Dame would do without them,
+      keeps the village where it is; resigned, Drumble goes west a day after, and the Dame sits by the empty board; the
+      stone in the Cut is named where it is seen
+    How: the table's row given more than a name (who saw it set, what it has cost); the draw played move by move at the
+      board; a canon fact as Sallowfield's (data/imbar/events.kyr), and a line at Hollins that asks after it
     When: M22-beta, World
 
   @OR-11309 @P2 @requirement

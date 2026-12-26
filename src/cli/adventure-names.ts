@@ -2,6 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { CanonicalNames } from './canonical-names';
 
+// What a file declares: its kind (Person, Place, Kind), its id and its name.
+type Given = [string, string, string];
+
 // One world holds every authored adventure (Mission 16's XIII), so no two of them may give one name to different
 // people or places: a Coyle in the Corrow and another on the Ghessil Uplands read as kin who are not (What Tessary
 // Owes' W25: fourteen such names were found only by a search made by hand). A person's surname, or a one-word name,
@@ -9,8 +12,12 @@ import { CanonicalNames } from './canonical-names';
 // itself (Imbar) is everyone's. `kyrie lint` says so as an author drafts, not a test after (the Liberty of the Ice's
 // 26; A Winter in Carth's 15).
 export class AdventureNames {
+  static readonly root = resolve(import.meta.dir, '../../data/adventures');
   static readonly shared = new Set(['Imbar']);
   static readonly declared = /^\s*(Person|Place|Kind)\s+(\w+)\s+"([^"]+)"/gm;
+  // The people a scene script's pages give, and a person's own file (OR-11753: five of one adventure's seven surnames
+  // were another's, and each was said to be free).
+  static readonly paged = /^PERSON (\w+): ([^,\n]+)|^person: *(\w+) *\nname: *([^,\n]+)/gm;
   static readonly titles = new Set(['Speaker', 'Precentor', 'Sir', 'Lady', 'Lord', 'Master', 'Mother', 'Father',
     'Brother', 'Sister', 'Old', 'Young', 'Captain', 'Warden', 'Steward', 'Reeve', 'Saint', 'Dame', 'Doctor']);
   // A person's surname, or the name of one called by one name; a place's name without its article, if it is a
@@ -27,19 +34,30 @@ export class AdventureNames {
     return /^(the |)[A-Z]/.test(name) && !/^[A-Z][a-z]+ of /.test(name) && words.every(w => /^[A-Z]/.test(w))
       ? [words.join(' ')] : [];
   }
+  // What an adventure's files declare: its Kyr's (`Person ann "Ann Holt" …`), and with every file read (whole), its
+  // scene scripts' and its persons' own files' too.
+  static given(dir: string, whole = false): Given[] {
+    const read = whole ? /\.(kyr|scene|persona)$/ : /\.kyr$/;
+    return readdirSync(dir).filter(f => read.test(f)).sort().flatMap(f => {
+      const text = readFileSync(join(dir, f), 'utf8');
+      const paged = f.endsWith('.kyr') ? [] : [...text.matchAll(this.paged)];
+      return [...[...text.matchAll(this.declared)].map((m): Given => [m[1]!, m[2]!, m[3]!]),
+        ...paged.map((m): Given => ['Person', (m[1] ?? m[3])!, (m[2] ?? m[4])!.trim()])];
+    });
+  }
+  private static dirs(root: string): string[] {
+    return readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
+      .sort((a, b) => a.localeCompare(b));
+  }
   // People's names against people's, places' against places' (a dog called Tip and a place called the Tip are not
   // taken for one another): each name, and the adventures that give it, with what each calls it.
-  static read(root = resolve(import.meta.dir, '../../data/adventures')): Map<string, Map<string, string>> {
+  static read(root = this.root, whole = false): Map<string, Map<string, string>> {
     const names = new Map<string, Map<string, string>>();
-    const adventures = readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory())
-      .sort((a, b) => a.name.localeCompare(b.name));
-    for (const adventure of adventures) {
-      for (const file of readdirSync(join(root, adventure.name)).filter(f => f.endsWith('.kyr'))) {
-        for (const m of readFileSync(join(root, adventure.name, file), 'utf8').matchAll(this.declared)) {
-          for (const n of this.of(m[1]!, m[3]!, m[2]!).map(n => `${m[1]}: ${n}`)) {
-            if (!names.has(n)) { names.set(n, new Map()); }
-            names.get(n)!.set(adventure.name, m[3]!);
-          }
+    for (const adventure of this.dirs(root)) {
+      for (const [kind, id, name] of this.given(join(root, adventure), whole)) {
+        for (const n of this.of(kind, name, id).map(n => `${kind}: ${n}`)) {
+          if (!names.has(n)) { names.set(n, new Map()); }
+          names.get(n)!.set(adventure, name);
         }
       }
     }
@@ -48,10 +66,10 @@ export class AdventureNames {
   // `kyrie names Pargeter Tench …`: whether each name is free, or which adventure has it, before a page is written with
   // it (Quittance's friction 1: nine of the first twenty surnames were taken, found one at a time by the lint).
   static main(words: string[]): number {
-    const names = [...this.read()], lines = words.map(w => {
+    const names = [...this.read(this.root, true)], given = this.firsts(this.root, true), lines = words.map(w => {
       const by = names.filter(([n]) => n.replace(/^\w+: /, '').toLowerCase() === w.toLowerCase())
         .flatMap(([, m]) => [...m].map(([a, said]) => `${said} (${a})`));
-      const firsts = [...this.firsts().get(w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()) ?? []]
+      const firsts = [...given.get(w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()) ?? []]
         .map(([a, said]) => `${said} (${a})`);
       const also = firsts.length ? `; as a first name, given by ${firsts.join(', ')} (advisory)` : '';
       // A name the canon gives a relation, measure or query, said too (AU-35).
@@ -68,7 +86,7 @@ export class AdventureNames {
   }
   // Each module id the adventures declare, with the adventures that declare it: two adventures of one id are one module
   // to the engine (The Ninth Voice's friction 1, AU-19: `pellam` scaffolded over The Liberty of the Ice's).
-  static modules(root = resolve(import.meta.dir, '../../data/adventures')): Map<string, Set<string>> {
+  static modules(root = this.root): Map<string, Set<string>> {
     const ids = new Map<string, Set<string>>();
     for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory())) {
       for (const file of readdirSync(join(root, dir.name)).filter(f => /\.kyrt?$/.test(f))) {
@@ -85,19 +103,15 @@ export class AdventureNames {
   }
   // A person's first name another adventure gives a person too (The Ninth Voice's friction 3, AU-21: its choirmistress
   // Ysolde, and The Book of Faces' Registrar): advisory, as first names may be shared, but a small corpus feels it.
-  static firsts(root = resolve(import.meta.dir, '../../data/adventures')): Map<string, Map<string, string>> {
+  static firsts(root = this.root, whole = false): Map<string, Map<string, string>> {
     const names = new Map<string, Map<string, string>>();
     // In the adventures' order by name, never the file system's (CI lists them otherwise than a desk does).
-    const dirs = readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory())
-      .sort((a, b) => a.name.localeCompare(b.name));
-    for (const dir of dirs) {
-      for (const file of readdirSync(join(root, dir.name)).filter(f => f.endsWith('.kyr')).sort()) {
-        for (const m of readFileSync(join(root, dir.name, file), 'utf8').matchAll(this.declared)) {
-          const first = m[1] === 'Person' ? this.first(m[3]!) : undefined;
-          if (!first) { continue; }
-          if (!names.has(first)) { names.set(first, new Map()); }
-          names.get(first)!.set(dir.name, m[3]!);
-        }
+    for (const adventure of this.dirs(root)) {
+      for (const [kind, , name] of this.given(join(root, adventure), whole)) {
+        const first = kind === 'Person' ? this.first(name) : undefined;
+        if (!first) { continue; }
+        if (!names.has(first)) { names.set(first, new Map()); }
+        names.get(first)!.set(adventure, name);
       }
     }
     return names;

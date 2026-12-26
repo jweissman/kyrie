@@ -252,7 +252,7 @@ export class ScenePages {
     const bad = one?.parts.find(p => checkless || !p.startsWith('Resolve'));
     if (!one || !bad) { return; }
     throw new Error(`${file}:${one.partAt ?? 1}: (${bad.replace(/\.$/, '')}) is no act of ${what}, which takes no time`
-      + `${checkless ? ' and puts no check' : ''}`);
+      + `${checkless ? ' and puts no check' : what === 'a talk' ? '; what takes time is a choice of a SITUATION with them' : ''}`);
   }
   private static firstSpeaker(beats: readonly Beat[], at: PageWhere): string | undefined {
     for (const b of beats) {

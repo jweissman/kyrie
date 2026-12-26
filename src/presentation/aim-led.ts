@@ -28,7 +28,8 @@ export class AimLed {
   // else and none in gold, and that is said: a life that had taken up what it owed the turf-cutter was led out of his
   // hut to the wood's edge and in again, to and fro.
   static forked(c: AimCase): Answer | undefined {
-    if (!AimAdvances.forked(c.campaign, PlayerFrame.of(c.campaign).rows)) { return undefined; }
+    const away = c.lead.source === 'toward' || c.lead.source === 'route';
+    if (!AimAdvances.forked(c.campaign, PlayerFrame.of(c.campaign).rows, away)) { return undefined; }
     const ends = c.open.filter(x => !x.barred && x.whys.includes('ends')).map(x => c.acts
       .find(a => a.choice === x.choice) ?? Promotion.ledFor(x, 'ends')), rest = c.acts.filter(a => !ends.includes(a));
     return AimAnswer.stands(AimAnswer.plain([...ends, ...rest].slice(0, Promotion.all)), AimAside.forked, {});

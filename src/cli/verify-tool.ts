@@ -6,7 +6,8 @@
 //   lint      its findings (an error fails it, and a warning in a campaign the game offers);
 //   names     a person's or place's name another adventure gives already (one world holds them all);
 //   repeats   its own phrases said again and again (`kyrie voice repeats`);
-//   tests     test/<adventure>.test.ts and test/<adventure>-*.test.ts, its principal journeys among them;
+//   tests     its folder's specs, test/<adventure>.test.ts and test/<adventure>-*.test.ts, its principal journeys
+//             among them;
 //   traces    the plays kept of it (see Traces), played again to what they came to;
 //   reach     a curious player's ordinary play of it (`kyrie reach`): what it offered and saw of what was written.
 // It ends with what each kind of evidence is, kept apart and never standing for one another: compiled clean, tests
@@ -107,14 +108,20 @@ export class VerifyTool {
     print(`repeats: ${found.length ? `${found.length} phrases said more than once (kyrie voice repeats)` : 'none'}`);
     return { check: 'repeats', held: true, said: found.length ? `found ${found.length}` : 'none' };
   }
+  // An adventure's tests: its own folder's specs, as their runner plays them (OR-7224), and those of test/ by its name.
+  static files(root: string, adventure: string): string[] {
+    return [...existsSync(join(root, 'data/adventures', adventure, 'specs')) ? ['test/adventures.test.ts'] : [],
+      ...readdirSync(join(root, 'test')).filter(f => f === `${adventure}.test.ts`
+        || (f.startsWith(`${adventure}-`) && f.endsWith('.test.ts'))).map(f => `test/${f}`)];
+  }
   private static tests(root: string, adventure: string, print: Print): Ran {
-    const files = readdirSync(join(root, 'test')).filter(f => f === `${adventure}.test.ts`
-      || (f.startsWith(`${adventure}-`) && f.endsWith('.test.ts'))).map(f => `test/${f}`);
+    const files = this.files(root, adventure);
     if (!files.length) {
-      print('tests: none (test/<adventure>.test.ts, test/<adventure>-*.test.ts)');
+      print('tests: none (its folder\'s specs, test/<adventure>.test.ts, test/<adventure>-*.test.ts)');
       return { check: 'tests', held: true, said: 'none written' };
     }
-    const run = Bun.spawnSync(['bun', 'test', ...files], { cwd: root, stdout: 'pipe', stderr: 'pipe' });
+    const run = Bun.spawnSync(['bun', 'test', ...files], { cwd: root, stdout: 'pipe', stderr: 'pipe',
+      env: { ...process.env, KYRIE_ADVENTURE: adventure } });
     const said = `${run.stdout.toString()}${run.stderr.toString()}`;
     for (const line of said.split('\n').filter(l => l.startsWith('(fail)'))) { print(`  ${line}`); }
     const pass = this.count(said, 'pass'), fail = this.count(said, 'fail');

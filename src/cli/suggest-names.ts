@@ -43,10 +43,10 @@ export class SuggestNames {
     for (const table of [folk.given, folk.family, naming.more] as ByPeople[]) {
       for (const names of Object.values(table)) { for (const n of this.flat(names)) { out.add(n.toLowerCase()); } }
     }
-    for (const name of AdventureNames.read(this.root).keys()) {
+    for (const name of AdventureNames.read(this.root, true).keys()) {
       for (const word of name.replace(/^\w+: /, '').split(/\s+/)) { out.add(word.toLowerCase()); }
     }
-    for (const first of AdventureNames.firsts().keys()) { out.add(first.toLowerCase()); }
+    for (const first of AdventureNames.firsts(this.root, true).keys()) { out.add(first.toLowerCase()); }
     return out;
   }
   // The adventures' place names, word by word, that are proper names: never written in lower case in any adventure's
@@ -60,8 +60,8 @@ export class SuggestNames {
   // One adventure's own names of a kind: its people's first names, or their surnames, or its places' words.
   private static adventure(id: string, kind: NameAsk['kind']): string[] {
     const texts = this.texts(id), common = this.words();
-    const people = [...texts.join('\n').matchAll(/^\s*Person\s+\w+\s+"([^"]+)"/gm)]
-      .map(m => m[1]!.split(/\s+/).filter(w => /^[A-Z][a-z]+$/.test(w) && !AdventureNames.titles.has(w)));
+    const people = AdventureNames.given(join(this.root, id), true).filter(([of]) => of === 'Person')
+      .map(([, , name]) => name.split(/\s+/).filter(w => /^[A-Z][a-z]+$/.test(w) && !AdventureNames.titles.has(w)));
     const words = kind === 'place' ? this.declared(texts, 'Place')
       : people.flatMap(w => kind === 'given' ? w.slice(0, 1) : w.length > 1 ? [w.at(-1)!] : []);
     return words.filter(w => !common.has(w.toLowerCase()));

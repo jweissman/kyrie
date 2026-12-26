@@ -66,7 +66,7 @@ Module dorothea "The Dorothea" {
     Requires not crossed(party) and state(engine, running) and memberOf(?m, party) and brings(?m, lore).
     Time 4.
     On success { Assert crossed(party). }
-    Result "{?m} walks you over in the order the teeth allow, a pace at a time, with a hand flat on each of your backs, saying the numbers aloud. It takes eleven minutes, and nobody is touched by a wheel. On the far side {?m} sits down on the landing and says that was the most tiresome thing that has ever been done with a pencil.".
+    Result "The numbers are read aloud, and the company goes over in the order the teeth allow, a pace at a time. It takes eleven minutes, and nobody is touched by a wheel. On the far side the reader sits down on the landing and says that was the most tiresome thing that has ever been done with a pencil.".
   }
   Action walk_the_lines "Cross on the lines the rubbing of the Prefect's Table shows" at lb_ledge {
     Description "The second column of the Prefect's Table is not a list of keepers. It is a tread.".

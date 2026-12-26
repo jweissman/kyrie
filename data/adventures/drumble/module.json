@@ -2,12 +2,9 @@
   "version": 1,
   "source": [
     "site.kyr",
-    "state.kyr",
     "people.scene",
     "dame.scene",
     "table.scene",
-    "book.scene",
-    "endings.kyr",
     "company.kyr"
   ],
   "rules": [

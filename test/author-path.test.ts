@@ -79,6 +79,13 @@ describe('the author\'s path', () => {
     const findings = await KyrLint.campaign(join(root, 'data/campaigns/wellspring.campaign.json'));
     expect(findings.filter(f => /mary_hums/.test(`${f.where} ${f.message}`))).toEqual([]);
   }, 240000);
+  it('counts the specs of the adventure\'s own folder among its tests (OR-7224)', async () => {
+    await mkdir(join(root, 'data/adventures/furrow/specs'), { recursive: true });
+    await mkdir(join(root, 'test'), { recursive: true });
+    await writeFile(join(root, 'test/furrow-gate.test.ts'), '');
+    expect(VerifyTool.files(root, 'furrow')).toEqual(['test/adventures.test.ts', 'test/furrow-gate.test.ts']);
+    expect(VerifyTool.files(root, 'wellspring')).not.toContain('test/adventures.test.ts');
+  });
   it('refuses an id another adventure\'s module has, or whose fixtures are there (AU-19), and leaves the bundle', async () => {
     await Path.add(root, 'otherfold', 'old.kyr', ['Module brindle "Brindle" {', '}']);
     const said: string[] = [];

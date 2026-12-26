@@ -1,27 +1,110 @@
 Module drumble "A Move at Drumble" {
-  Description "Drumble, a hill village that has played a giantess at stones across the Wend for a hundred and forty years, and has one move left before dusk on the third day.".
+  // Drumble: a hill village on one side of a valley and a giantess's seat on the other, with a board between them that
+  // they have played on for a hundred and forty years. The village's move is due by dusk on the third day, counted from
+  // the company's coming (cameDay), so that a company of a generated world, which comes when it comes, has the same days.
+  Description "Drumble, a hill village that has played a giantess at stones across the valley of the Hebble for a hundred and forty years, and has one move to make before dusk on the third day.".
   Place country "the Drumble country" is region within imbar.
   Place drumble "Drumble" is settlement within country.
-  Place wend "the Wend" is wilderness within country.
+  Place hebble "the Hebble" is wilderness within country.
   Place road "the road into Drumble" is room within drumble outdoors.
   Place green "Drumble green" is room within drumble outdoors.
   Place barn "the moot barn" is room within drumble.
-  Place yard "Marrick's sledge-yard" is room within drumble outdoors.
+  Place yard "Clegg's sledge-yard" is room within drumble outdoors.
   Place mill "Scrimmet's mill" is room within drumble.
-  Place cottage "Hester Quenby's cottage" is room within drumble.
-  Place rock "the Watch Rock" is room within wend outdoors.
-  Place bench "the Caller's bench" is room within wend outdoors.
-  Place table "the Table" is room within wend outdoors.
-  Place stairfoot "the foot of the Sitting" is room within wend outdoors.
-  Place chair "the Dame's Chair" is room within wend outdoors.
+  Place cottage "Hetty Kettlewell's cottage" is room within drumble.
+  Place rock "the Watch Rock" is room within hebble outdoors.
+  Place bench "the Caller's bench" is room within hebble outdoors.
+  Place table "the Table" is room within hebble outdoors.
+  Place stairfoot "the foot of the Sitting" is room within hebble outdoors.
+  Place chair "the Dame's Chair" is room within hebble outdoors.
   Passage road_green "the street" is road between road and green taking 5 minutes.
   Passage barn_door "the moot barn door" is door between green and barn.
   Passage yard_gate "the yard gate" is door between green and yard.
   Passage mill_lane "the mill lane" is path between green and mill taking 5 minutes.
-  Passage cottage_door "Hester's door" is door between green and cottage.
+  Passage cottage_door "Hetty's door" is door between green and cottage.
   Passage rock_path "the path to the Watch Rock" is path between green and rock taking 20 minutes.
   Passage rock_steps "the steps down from the Rock" is steps between rock and bench taking 20 minutes.
   Passage bench_way "the board's edge" is path between bench and table taking 5 minutes.
   Passage crossing "the crossing of the Table" is path between table and stairfoot taking 2 hours.
   Passage sitting_stair "the stair of the Sitting" is steps between stairfoot and chair taking 1 hour.
+
+  // The days, and the end. The hour the move is due is kept as the watch it falls on.
+  Relation come(group). Measure dueWatch(group). Relation lapsed(group).
+  Rule comes when within(party, country) and not come(party) { Assert come(party). Set dueWatch(party) to (day(clock) + 1) * 144 + 66. }
+  Relation ledDraw(group). Relation ledConcede(group). Relation ledPress(group).
+  Query over() means ledDraw(party) or ledConcede(party) or ledPress(party) or lapsed(party).
+
+  // How the village moves is the player's to choose, and none of its three ways is led before the others.
+  Situation move_due "The move Drumble has to make" at barn {
+    Core move "the stone that must be moved by dusk on the third day" of reeve resolved when ledDraw(party) or ledPress(party) or ledConcede(party).
+    Turn "the Caller's Last is known not to be the Caller's" when knows(party, placed_by_dame).
+    Done when over().
+  }
+
+  // The four named stones, each with the square it stood on. One of them stands wrong in the Cut: which, a die says as
+  // the world is made. A stone more is a row more.
+  Measure wrongStone(). Initially Set wrongStone() to (1d4).
+  Measure numbered(entity). Relation squareOf(entity, entity).
+  Entity heron: identity "the Heron". Entity widow: identity "the Widow". Entity driver: identity "the Ox-Driver". Entity candle: identity "the Candle".
+  Entity sq_ford: identity "the Ford". Entity sq_gate: identity "the Gate". Entity sq_mill: identity "the Mill". Entity sq_bench: identity "the Bench".
+  Initially Set numbered(heron) to 1. Initially Assert squareOf(heron, sq_ford).
+  Initially Set numbered(widow) to 2. Initially Assert squareOf(widow, sq_gate).
+  Initially Set numbered(driver) to 3. Initially Assert squareOf(driver, sq_mill).
+  Initially Set numbered(candle) to 4. Initially Assert squareOf(candle, sq_bench).
+  Query misplaced(s: entity, q: entity) means squareOf(s, q) and numbered(s) == wrongStone().
+
+  Relation reeveAllows(group). Relation reeveDoubts(group). Relation hasKey(group). Relation boxOpen(group). Relation yoked(group). Relation tobeTaught(group).
+  Relation dorritStays(group). Relation shoutedDown(group). Relation nightMoved(group). Relation stoneBack(group).
+  Discovery deadline_known "A stone of Drumble's must be moved on the Table by dusk on the third day, or the Dame takes the game as given up. Drumble has three stones to her six.".
+  Discovery last_stone_known "The stone Hetty Kettlewell was hauling the night she died was found in the morning set in its socket. The Moot calls it the Caller's Last and will not have it touched.".
+  Discovery lamp_known "Hetty Kettlewell crossed the Table by night with a lantern, for as long as Tobe has been alive, and came back before light.".
+  Discovery cheat_known "The Reeve had a stone levered a hand's breadth by night last month. It stood in its old socket by morning, and nobody in Drumble had touched it.".
+  Discovery tracks_known "Pressed into the turf beside the Caller's bench are two prints, each as long as a door.".
+  Discovery sledge_known "The night Hetty died her sledge stopped a long way short of the stone. No team in Drumble could have set that stone in its socket by morning.".
+  Discovery book_known "Hetty's book calls a line the Long Draw: a stone in the Cut is to be drawn home to its own square. The game then comes round to where it was, and nobody can win it.".
+  Discovery dorrit_plan "Dorrit Scrimmet has a dale to the west with water in it, and a cart for every house. She means to have the Moot resign.".
+  Discovery second_game "For thirty-nine years Hetty and the Dame moved each other's stones by night, a hand's breadth, and put them back. The game on the Table was the one the village was let watch.".
+  Discovery dame_leave "The Dame says the Caller's Last was set by her hand, and may be moved.".
+  Discovery dame_alone "The Dame says a resignation is the one move she cannot answer.".
+  Discovery placed_by_dame "The Caller's Last was set by the Dame, not by Hetty Kettlewell.".
+  Inference placed_by_dame from tracks_known and sledge_known "Put the prints and the stopped sledge together" says "A stone that size is not set by a woman of Drumble, or by a team of oxen. In February somebody with feet as long as doors walked down to the board, found Hetty, laid her on the bench, and set her last stone. The Caller's Last is not the Caller's.".
+  Entity seat_witness: fact "Ashtread, the Dame of the Sitting, will come down to Dun Rì, and sit before whichever gate she is asked to; the Ash has offered her the city for a board.".
+  Kind hetty_book "Hetty's book of the Table" is gear worth 0 weighing 1 described "A small, greasy book of squares and stones, in a hand like fence-wire.".
+
+  // The stone levered by night is put back before light: the second game, seen once from the village's side.
+  Hazard running_stone "The stone running free on its rollers" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
+  Rule stone_returns at table when at(party, table) and nightMoved(party) and not stoneBack(party) and not dark() says "In the first grey the stone you moved is in its old socket. The turf is pressed flat around it in two long hollows, each as long as a door." teaches tracks_known {
+    Assert stoneBack(party). Retract nightMoved(party). }
+  Rule dusk_lapses within country when come(party) and watch(clock) >= dueWatch(party) and not over() says "Dusk comes down on the Hebble. No stone has moved on the Table. Far up the Sitting a lantern is lit, and held a long while, and put out." {
+    Assert lapsed(party). }
+  // Resigned, the village goes west a day after, and the Dame comes down to an empty board.
+  Relation loading(group). Measure cartsWatch(group). Relation emptied(group).
+  Rule carts_load when ledConcede(party) and not loading(party) { Assert loading(party). Set cartsWatch(party) to watch(clock) + 144. }
+  Rule carts_go when loading(party) and watch(clock) >= cartsWatch(party) and not emptied(party) {
+    Assert emptied(party). Retract at(dorrit, mill). Retract at(reeve, barn). Retract at(tobe, rock). Retract at(clegg, yard). Retract at(clegg, table). Assert at(ashtread, bench). }
+
+  // What there is to do, one thing after another: what happened to Hetty, then the Dame, then the stone.
+  Query free() means come(party) and not over().
+  Query blocked() means free() and not reeveAllows(party).
+  Objective ask_reeve when free() and not knows(party, deadline_known) toward barn "Drumble's Caller is dead, and a move is due on the Table. Ask the Reeve in the moot barn what the village has to decide.".
+  Objective ask_last when free() and knows(party, deadline_known) and not knows(party, last_stone_known) toward barn "One of Drumble's three stones is never moved. Ask the Reeve about it.".
+  Objective ask_key when free() and knows(party, last_stone_known) and not hasKey(party) and not boxOpen(party) toward mill "Hetty Kettlewell had the whole game in her head. Ask at Scrimmet's mill whether she left anything behind.".
+  Objective read_box when free() and (hasKey(party) or boxOpen(party)) and not knows(party, book_known) toward cottage "Hetty Kettlewell left a box under the window of her cottage. Read what is in it.".
+  Objective ask_night when blocked() and knows(party, book_known) and not knows(party, sledge_known) toward yard "The Moot will not have Hetty's last stone moved. Ask in Clegg's sledge-yard about the night she set it.".
+  Objective ask_lamp when blocked() and knows(party, sledge_known) and not knows(party, lamp_known) and not knows(party, tracks_known) toward rock "No team of Drumble's set that stone. Ask the lantern-boy on the Watch Rock about Hetty's lantern.".
+  Objective see_place when blocked() and knows(party, sledge_known) and knows(party, lamp_known) and not knows(party, tracks_known) toward rock "Have Tobe Hobnail show you where Hetty Kettlewell was found.".
+  Objective put_together when blocked() and knows(party, sledge_known) and knows(party, tracks_known) and not knows(party, placed_by_dame) toward bench "The prints by the bench are as long as doors, and the sledge stopped short. Put the two together.".
+  Objective ask_dame when blocked() and knows(party, placed_by_dame) and not knows(party, second_game) toward chair "The Dame set the Caller's Last where it stands. Cross the Table, climb the Sitting to the Dame's Chair, and tell her that you know.".
+  Objective ask_leave when blocked() and knows(party, second_game) and not knows(party, dame_leave) toward chair "Ask the Dame whether the stone may be moved.".
+  Objective tell_leave when blocked() and knows(party, dame_leave) toward barn "The Dame says the stone may be moved. Tell the Reeve so in the moot barn.".
+  Objective have_team when free() and reeveAllows(party) and not yoked(party) toward yard "The Reeve will have the stone moved. Ask Nat Clegg in his sledge-yard to yoke the oxen.".
+  Objective draw_home when free() and reeveAllows(party) and yoked(party) and knows(party, book_known) toward table "The team is at the Table. Have the stone drawn home to its own square, as Hetty's book says.".
+  Objective a_caller when free() and done(a_boy) and holding(party, hetty_book) and not tobeTaught(party) toward rock "The Dame would play somebody with a lamp. Show Tobe Hobnail on the Watch Rock what is in Hetty's book.".
+
+  Milestone m_book "read what Hetty Kettlewell left in her box" worth 40 when knows(party, book_known).
+  Milestone m_truth "worked out whose hand set the Caller's Last" worth 60 when knows(party, placed_by_dame).
+  Milestone m_dame "heard the Dame's side of the game" worth 60 when knows(party, second_game).
+  Milestone m_night "moved a stone by night and had it moved back" worth 30 when stoneBack(party).
+  Milestone m_draw "brought the game round to a draw" worth 150 when ledDraw(party).
+  Milestone m_concede "had the Moot resign" worth 40 when ledConcede(party).
 }

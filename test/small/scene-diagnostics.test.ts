@@ -116,13 +116,27 @@ describe('a scene script\'s diagnostics', () => {
     } catch (e) { said = (e as Error).message; }
     expect(said).toMatch(/^cellar\.scene:9:\d+: Unknown function or arity: cold\(cellar\)/);
   });
+  // A name wrong within a guard's call, on a page that only tells what is seen (OR-11863): it had been said of the
+  // first line of another file that has the word, and called a shared rule's parameter.
+  it('says a wrong name of a guard at the guard, on a page of things seen', async () => {
+    const cellar = ['---', 'id: cellar', '---', '## Places', 'THE CELLAR: The cellar', '---',
+      'SITUATION looks at cellar', '*A cellar.*', '[when at(party, site)] *You are in it.*', ''].join('\n');
+    const kyr = SceneLowering.texts([{ file: 'cellar.scene', text: cellar }], phrases)[0]!.kyr;
+    let said = 'loaded';
+    try {
+      await Tiny.start(kyr.replace(/^Module cellar "cellar" \{/,
+        'Module cellar "cellar" {\n  Company party "You" of 1 at cellar.'), { rules: ['world'] });
+    } catch (e) { said = (e as Error).message; }
+    expect(said).toMatch(/^cellar\.scene:9:\d+: Invalid argument site in at\(party, site\)/);
+    expect(said).not.toContain('parameter of a shared rule');
+  });
   // An act a talk or an event has no line for (`Time 3.`), refused at its line, never dropped (OR-8402).
   it('refuses time spent in a talk or an event, which it had dropped unsaid', () => {
     const cell = (page: string[]) => SceneLowering.texts([{ file: 'cellk.scene', text: ['---', 'id: cellk',
       'cast: moll (Moll)', '---', 'SCENE cellk at cell', '```kyr', 'Place cell "the cell" is room indoors.',
       '```', '*A cell.*', '* Wait', '    *Still.* (Time 2.)', ...page.length ? ['---', ...page] : []].join('\n') }], phrases);
     expect(() => cell(['SCENE talk at cell with moll', '> Ask Moll', 'MOLL. Hm. (Time 3.)']))
-      .toThrow(/^cellk\.scene:15:\d+: \(Time 3\) is no act of a talk, which takes no time\n/);
+      .toThrow(/^cellk\.scene:15:\d+: \(Time 3\) is no act of a talk, which takes no time; what takes time is/);
     expect(() => cell(['EVENT bell at cell once when true', '*A bell.* (Time 4.)']))
       .toThrow(/^cellk\.scene:14:\d+: \(Time 4\) is no act of an EVENT page, which takes no time and puts no check\n/);
     expect(() => cell([])).not.toThrow();

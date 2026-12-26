@@ -2,42 +2,106 @@
 id: drumble
 title: A Move at Drumble
 ---
-SITUATION moves at table
-> [id draw_1] [when wrongStone() == 1] [if reeveAllows] [if you know book_known] [unless ledDraw] [when at(marrick, site)] Have Marrick draw the Heron home from the Cut to the Ford square
-*Marrick walks the Heron out of the Cut and down the long diagonal to the Ford, the oxen leaning into the sledge, nine tons going over the turf like a ship over a swell. The Moot has come down to watch. Nobody speaks. He sets it in its socket and takes his hat off to it.*
-(2 hours) (ledDraw)
-> [id draw_2] [when wrongStone() == 2] [if reeveAllows] [if you know book_known] [unless ledDraw] [when at(marrick, site)] Have Marrick draw the Widow home from the Cut to the Gate square
-*Marrick walks the Widow out of the Cut and down the long diagonal to the Gate, the oxen leaning into the sledge, nine tons going over the turf like a ship over a swell. The Moot has come down to watch. Nobody speaks. He sets it in its socket and takes his hat off to it.*
-(2 hours) (ledDraw)
-> [id draw_3] [when wrongStone() == 3] [if reeveAllows] [if you know book_known] [unless ledDraw] [when at(marrick, site)] Have Marrick draw the Ox-Driver home from the Cut to the Mill square
-*Marrick walks the Ox-Driver out of the Cut and down the long diagonal to the Mill, the oxen leaning into the sledge, nine tons going over the turf like a ship over a swell. The Moot has come down to watch. Nobody speaks. He sets it in its socket and takes his hat off to it.*
-(2 hours) (ledDraw)
-> [id draw_4] [when wrongStone() == 4] [if reeveAllows] [if you know book_known] [unless ledDraw] [when at(marrick, site)] Have Marrick draw the Candle home from the Cut to the Bench square
-*Marrick walks the Candle out of the Cut and down the long diagonal to the Bench, the oxen leaning into the sledge, nine tons going over the turf like a ship over a swell. The Moot has come down to watch. Nobody speaks. He sets it in its socket and takes his hat off to it.*
-(2 hours) (ledDraw)
-> [id press] [if you know last_stone_known] [unless ledDraw] [unless ledPress] [when at(marrick, site)] Have Marrick make the Reeve's move, and press on from the Caller's Last
-*Marrick sets his jaw and puts the team to a stone on the line the Reeve drew, running along the ford. The Moot has not come down to watch.*
-(2 hours) (ledPress)
-> [id nudge] [when dark()] [unless nightMoved] [unless stoneBack] Lever one of Drumble's stones a hand's breadth along its rollers, in the dark
-*You find the stone by touch, a grey flank cold and enormous, and get the bar under it.*
-(check brawn fair) (an hour) (nightMoved)
-OTHERWISE:
-*The bar slips and the stone comes off its rollers like a loosed door.*
-(Assert strikes(stone_runs, party).)
+SITUATION road-scene at road
+*The road comes over the last rise, and the valley opens: a village on one side and, laid in the floor of the valley like a draughtboard, the Table.*
+[id road_lamp] [when not over()] [as feature] *A lantern is flashing on the rock above the village. Nothing flashes back.*
 ---
-SITUATION board-scene at table
-[id board_scene] *The Table is a floor of sockets cut in the valley bottom, eight by eight, each square sixty paces across. Drumble's grey stones stand on it, three, like old teeth. Across the board, six red ones, set with a care you can see from here.*
-[id board_cut] [if you know last_stone_known] *In the Cut stands the stone the Moot will not touch. From here it looks like any other.*
+SITUATION green-scene at green
+[id green_scene] [when not emptied(party)] *Drumble's green is empty, and its doors are shut. A hen sits on the well and does not move.*
+[id green_gone] [when emptied(party)] *Every door on Drumble's green stands open. The carts have gone west, and the hen with them.*
 ---
-SITUATION nudge-scene at table
-[id nudge_told] [if nightMoved] [as sign] *The stone you moved stands a hand's breadth out of true. The night is very quiet.*
----
-SITUATION moot-barn at barn
-[id moot_barn] *Benches, a table with a slate-top, and a rack of long poles for pointing at the Table from the barn door. Hetty Quenby's stool still stands by the wall, nobody having been willing to be the one who moves it.*
-> [id resign] [if priseReady] [unless ledConcede] [unless ledDraw] [when at(reeve, site)] Put Dorrit Scrimmet's resignation to the Moot
+SITUATION barn-scene at barn
+*Benches, a table with a slate top, and a rack of long poles for pointing at the Table from the barn door. Hetty Kettlewell's stool still stands by the wall, nobody having been willing to be the one who moves it.*
+[id slate] [if you know last_stone_known] [when misplaced(?s, ?q) and not over()] *On the Reeve's slate one ring is chalked over and over. It is {?s}, and it stands in the Cut.*
+> [id resign] [if you know dorrit_plan] [unless dorritStays] [unless shoutedDown] [when at(reeve, site) and not over()] Put Dorrit Scrimmet's resignation to the Moot
 *You say it the way Dorrit would, plainly: a dale, a stream, a cart for every house. The Moot comes in one at a time and sits. Cuthbert says nothing until you have finished.*
 CUTHBERT. Eight times in forty years I have heard a speech to resign, and the speaker always had Hetty to answer. Who's to answer now?
+(an hour) (check persuasion fair)
 *Nobody does.*
-(check persuasion fair) (an hour) (ledConcede)
+(ledConcede)
 OTHERWISE:
-*It is shouted down in four minutes. Someone throws a boot.*
+*It is shouted down in four minutes. A boot is thrown.*
+(shoutedDown)
+---
+SITUATION yard-scene at yard
+*A yard of straw and stacked yokes, and a smell of oxen that has been settling for a hundred years.*
+---
+SITUATION mill-scene at mill
+*The mill is loud, the wheel loud under it, and flour lies on everything like old snow.*
+---
+SITUATION cottage-scene at cottage
+*Hetty Kettlewell's cottage has been swept and nothing else. A cold hearth, a stool, a lantern with the wick cut square on a hook by the door.*
+[id cottage_shut] [unless boxOpen] *Under the window is a small iron-bound box, locked.*
+[id cottage_open] [if boxOpen] *The iron-bound box under the window is open.*
+[id book_page] [when misplaced(?s, ?q)] [if you hold hetty_book] *Against the Long Draw, in the margin of Hetty's book, is {?s}, with a line ruled from it to {?q}.*
+> [id pick_box] [unless boxOpen] [unless hasKey] [when capable(actor, lockwork)] Pick the lock of Hetty's box
+*It is a good plain lock. It is also very old, and tired.*
+(20 minutes) (check lockwork fair)
+*It opens. There is one thing in it.*
+(boxOpen)
+OTHERWISE:
+*You cannot shift it.*
+> [id read_book] [when hasKey(party) or boxOpen(party)] [unless you know book_known] Open Hetty's box, and read what is in it
+*By itself in the box is a small greasy book. Most of it is squares and stones, the dead moves argued with. One page is ruled round in red: THE LONG DRAW. If ever a stone stands in the Cut, and some fool will put one there, it goes home to its own square. The Dame's ranks close along the ford and there is no answer to them from the Cut. From home there is a way round, and the game comes back to where it was. Nobody can win it. I have had forty years of draws and am not sorry.*
+*Under it, in a later ink: The other game is not in this book. If you have got this far she will tell you.*
+(an hour) (boxOpen) (+1 hetty_book) (learn book_known)
+---
+SITUATION rock-scene at rock
+*A flat rock above the village with a stone windbreak. The Hebble lies out below like a map: the Table, a long way down, and past it the Sitting rising grey into cloud, with one small light on its flank.*
+---
+SITUATION bench-scene at bench
+[id bench_scene] [when not at(ashtread, bench)] *A plain wooden bench at the board's near corner, worn pale. Somebody has put a jar of wild garlic on it, and the water in the jar is fresh. A basket stands upside down on the turf.*
+[id bench_dame] [when at(ashtread, bench)] *The Dame sits on the ground beside the Caller's bench, which comes to her ankle. Nine stones stand in a row along it, grey and red.*
+[id bench_lamp] [when lapsed(party)] [as feature] *A lantern has been left burning on the bench.*
+> [id read_turf] [when capable(actor, woodcraft) and not over()] [unless you know tracks_known] Read the turf beside the bench
+*You move the basket, and go down on one knee.*
+(20 minutes) (check woodcraft fair)
+*Not a deer, not a cow. A print heel deep, longer than you are tall, and another a stride away that you could not cross in three.*
+(learn tracks_known)
+OTHERWISE:
+*Trodden grass, and a lot of it. You cannot make it say anything.*
+---
+SITUATION table-scene at table
+[id board_scene] [when not lapsed(party) and not emptied(party)] *The Table is a floor of sockets cut in the valley bottom, eight by eight, each square sixty paces across. Drumble's grey stones stand on it, three, like old teeth. Across the board are six red ones, set with care.*
+[id board_cut] [if you know last_stone_known] [when misplaced(?s, ?q) and not over()] *In the Cut stands {?s}, which the Moot will not touch. From here it looks like any other.*
+[id board_home] [when misplaced(?s, ?q) and ledDraw(party)] *The Cut is empty, and {?s} stands on {?q}, a hand's breadth out of true.*
+[id board_lapsed] [when lapsed(party) and not emptied(party)] *The Table is a floor of sockets cut in the valley bottom, eight by eight. Six red stones stand on it, and nothing else.*
+[id board_bare] [when emptied(party)] *The Table is a floor of empty sockets, eight by eight, and rain stands in some of them.*
+[id team_waits] [when at(clegg, table) and not over()] [as feature] *Twelve oxen stand yoked to a sledge at the board's edge.*
+[id nudge_told] [if nightMoved] [as sign] *The stone you moved stands a hand's breadth out of its socket. The night is very quiet.*
+> [id draw] [when at(clegg, site) and not over()] [if reeveAllows] [if you know book_known] Have Clegg draw the stone home from the Cut, as Hetty's book says
+*Clegg walks the stone out of the Cut and down the long diagonal, the oxen leaning into the sledge, nine tons going over the turf like a ship over a swell. The Moot has come down to watch. Nobody speaks. He sets it in its socket and takes his hat off to it.*
+(2 hours) (ledDraw)
+> [id nudge] [if you know cheat_known] [when dark() and not over()] [unless nightMoved] [unless stoneBack] Lever one of Drumble's stones a hand's breadth along its rollers, in the dark
+*You find the stone by touch, a grey flank cold and enormous, and get the bar under it.*
+(an hour) (check brawn fair)
+*It goes over, a hand's breadth, with a noise like a door in a cellar.*
+(nightMoved)
+OTHERWISE:
+*The bar slips, and the stone comes off its rollers.*
+(Assert strikes(running_stone, party).)
+---
+SITUATION stairfoot-scene at stairfoot
+*The far side of the Table, where a stair goes up the hill, each step the height of a table.*
+---
+SITUATION chair-scene at chair
+[id chair_scene] [when at(ashtread, chair)] *A seat in the hillside the size of a chapel, and in it the Dame, looking at you.*
+[id chair_bare] [when not at(ashtread, chair)] *A seat in the hillside the size of a chapel. A lantern as big as a cart stands beside it, out.*
+---
+ENDING e_draw: The Long Draw when ledDraw(party) and not knows(party, second_game) and not tobeTaught(party) and within(party, country)
+*Nobody cheers, because nobody on the Watch Rock is sure yet. A little after dark a lantern goes up the Sitting, and the Dame's answer comes down the Hebble the slow way, one stone moved a hand's breadth, as it was moved in the days when there were two of them. The game stands where it stood fifty years ago, and nobody in Drumble can win it. It is quite understood that nobody will try.*
+---
+ENDING e_draw_seen: The Second Game when ledDraw(party) and knows(party, second_game) and not tobeTaught(party) and within(party, country)
+*By morning a stone on the far side has moved a hand's breadth, and one of Drumble's has been put back. Nobody on the Watch Rock says anything about it. Cuthbert Bulmer walks down at first light with his hat in his hand and stands at the board a long time, and then goes home and tells the Moot that the game is a conversation, and that they have been very rude since February.*
+---
+ENDING e_draw_tobe: The Boy and the Lamp when ledDraw(party) and tobeTaught(party) and within(party, country)
+*Tobe Hobnail has walked the lamp down to the Table in front of the oxen. He sets it on the bench and sits by it. In the night a shape comes down off the Sitting and stands over the board a long while. In the morning there is a stone a hand's breadth out of its socket, and a boy standing over it, and the Dame's lamp, high up, lit three times. Drumble has a Caller. He is thirteen. The Dame writes to him on the first of every month, in letters you could roof a barn with, and she is very patient with his spelling.*
+---
+ENDING e_concede: A Resignation when ledConcede(party) and within(party, country)
+*The Moot resigns. The word goes up the Sitting by lantern, and nothing comes down. In every yard in Drumble there is a cart with its shafts on the ground, and people standing round it deciding about the clock. The Dame's light is lit all night. In the morning it is lit still.*
+---
+ENDING e_press: The Reeve's Move when ledPress(party) and within(party, country)
+*The Reeve's move goes down, and the Dame answers it the next morning, quickly, for the first time in a year. She is a better player than anyone in Drumble has been told. By harvest the water meadow is hers, and by Candlemas the ford. Cuthbert Bulmer reads her letters aloud in the barn, flat, as one reads the roll of the dead, and does not once look at the stone in the Cut, which stands exactly where it always did.*
+---
+ENDING e_lapsed: The Table Unmoved when lapsed(party) and within(party, country)
+*The Dame takes the game at dawn, as the rule is. She comes down the Sitting one step at a time, a house walking, and stands on the board with her head bowed, and Drumble watches her from the Watch Rock, not understanding why she does not look like a woman who has won. She takes the three grey stones away in her apron. She leaves her lantern lit on the bench.*

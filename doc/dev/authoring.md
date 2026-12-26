@@ -450,8 +450,12 @@ topics alone and their leave-taking. Long answers are said three things a turn, 
   move something").
 - **What is put together.** `Inference meant from tea, trunk and hands "Put the tea, the trunk and the hands together"
   says "…".` gives the player the act of drawing a conclusion: offered once every fact it rests on is known, wherever
-  they are, and never again (`when …` asks more; `{ … }` in place of the full stop does more). Use it where drawing it
+  they are, and never again (`when …` asks more; `{ … }` in place of the full stop does more). What it comes to is
+  learned, so declare it beside it: `Discovery meant "…"`, its words as the notes keep them. Use it where drawing it
   is a pleasure; a thing plain the moment it is seen stays a rule that `teaches`. `quittance/q_wake.kyr` has one.
+- **What differs from world to world.** A die drawn as the world is made picks a row of a table: `Initially Set
+  wrongStone() to (1d4).`, each row's number and facts beside it, and one Query that finds the row (`drumble/site.kyr`).
+  What is seen, a rule and an ending can say which it was (`{?s}`); an act's words and a talk's cannot.
 - **Questions.** A topic put `once` is a question; topics `answering` it are its answers, offered under "Your answer".
   A question whose condition is `addressed(nell, actor)` is put by the person when greeted. An action with their
   `Speaker` that `Requires asks(nell, actor)` is an answer that may not come off (manual §5).

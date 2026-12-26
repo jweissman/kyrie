@@ -1,4 +1,9 @@
 Module drumble "A Move at Drumble" {
   // The country beyond a march of a generated world: the company that comes in by the road is the world's own.
   Entity party: group "Your company".
+  // What is said of Drumble in the country behind it: old news once the move is made or missed, and by which way.
+  Entity word: fact "The talk of Drumble in the country behind it.".
+  Entity word_resigned: fact "That Drumble has given up its game, and gone.".
+  Entity word_pressed: fact "That Drumble pressed the Dame of the Sitting, and is losing.".
+  Entity word_lapsed: fact "That Drumble let its move go by.".
 }

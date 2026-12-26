@@ -48,4 +48,11 @@ describe('the names of the adventures one world holds', () => {
     try { expect([AdventureNames.main(['Coyle']), AdventureNames.main(['Zzyzwick'])]).toEqual([1, 0]); } finally { console.log = log; }
     expect(said).toEqual(['Coyle: taken by Bram Coyle (let-one-remember)', 'Zzyzwick: free']);
   });
+  // Most people are given on a scene script's page or in a file of their own (OR-11753).
+  it('says so of one given on a page, or in a person\'s own file', () => {
+    const said: string[] = [], log = console.log;
+    console.log = (line: string) => { said.push(line); };
+    try { expect(AdventureNames.main(['Pickersgill', 'Mirelow'])).toBe(1); } finally { console.log = log; }
+    expect(said.join('\n')).toMatch(/^Pickersgill: taken by .*\(.*\)\nMirelow: taken by Gert Mirelow \(latethunder\)$/);
+  });
 });

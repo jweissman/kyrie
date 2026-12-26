@@ -18,7 +18,9 @@
 //   SITUATION the-floral-choice
 //   > [when knows(party, ledger)] Show her the ledger: She reads it twice. (+1 Clue [The Wayworn Cult]) -> shown
 Scene {
-  script = head pages blank* end
+  script = head pages lastRule end
+  // A rule under the last page parts it from nothing: a file may end on one (OR-11862).
+  lastRule = (separator blank*)? blank*
   // A person's own file (.persona, OR-7445; doc/design/persona-form.md (archived: docs-prune-2026-12-28)): who they are
   // as front matter (person, name,
   // at, role…), then what they say on meeting (and AGAIN:, FAREWELL:…), then their pages, each `---` apart.
