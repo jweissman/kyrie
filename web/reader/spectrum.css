@@ -73,6 +73,9 @@
   margin: 0 0 calc(-1 * var(--cut-head, 1.25em)); }
 .zx-coming[data-more]::after, .zx-text[data-more]::after { content: '▼'; bottom: 0; height: var(--cut-foot, 1.25em); padding-top: calc(var(--cut-foot, 1.25em) - 1em);
   margin: calc(-1 * var(--cut-foot, 1.25em)) 0 0; }
+/* At a desk the sign says the key that reads on (ZxTold.turn, OR-11919). */
+.zx:not(.phone) .zx-text[data-above]::before { content: '▲ PGUP'; }
+.zx:not(.phone) .zx-text[data-more]::after { content: '▼ PGDN'; }
 /* What the last act came to, over the rows (ZxParts.toast): the bright ink, still, wrapped and never cut; with nothing
    to say, no room of its own. */
 .zx-toast { flex: none; margin: 0; line-height: 1.25; color: var(--zx-bright); overflow-wrap: anywhere; }

@@ -115,7 +115,10 @@ export class ZxPages {
   // was spent putting away what was never drawn): the machine's own, then those of the page's it lets through.
   static readonly own: readonly (readonly [string, string])[] = [['Q A', 'move between choices'], ['ENTER', 'do it'],
     ['1-9', 'do one at once'], ['O P', 'turn a page of choices'], ['ESC', 'go back'],
-    ['D', 'why the lit choice is marked'], ['M', 'sound']];
+    ['PGUP PGDN', 'read what is above or below'], ['D', 'why the lit choice is marked'], ['M', 'sound'],
+    ['W', 'the map']];
+  // The map's key here, M being the sound's; and the page's own letters it lets through (ReaderKeys.letter).
+  static readonly map = 'w';
   static readonly passed: ReadonlySet<string> = new Set(['J', 'I', 'C', 'H', 'T']);
   static keys(app: ReaderApp): ZxParts {
     const keys = [...ZxPages.own, ...Notices.keys.filter(([k]) => ZxPages.passed.has(k))];

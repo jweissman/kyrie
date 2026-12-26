@@ -18,6 +18,8 @@ import { PressGuard } from './press-guard';
 import { DigitSettle } from './digit-settle';
 import type { Choice } from '../../src/presentation/choice-list';
 import { Surfaces } from '../../src/presentation/surfaces';
+import { Spectrum } from './spectrum/spectrum';
+import { ZxPages } from './spectrum/zx-pages';
 
 // The keyboard. In play, arrows move the highlight through what can be done now (raising the sheet a choice is on, at
 // a place: see Raised), Enter does it, a digit does one at once (at a place, 1 to 3 what the glance leads with), Esc
@@ -154,6 +156,13 @@ export class ReaderKeys {
   private letter(key: string): boolean {
     const app = this.app;
     if (key === 't' && app.state.frame?.combat) { app.auto(); return true; }
+    // In the Spectrum a letter is what its page of keys says it is, and any other does nothing (OR-11918): M is its
+    // sound's (ZxMute), and had turned the sound off and raised the map at once; the lenses' letters had taken up what
+    // it does not draw, and the next Escape was spent on it.
+    if (Spectrum.dressed(app)) {
+      if (key === ZxPages.map) { app.show('map'); return true; }
+      if (key !== '?' && !ZxPages.passed.has(key.toUpperCase())) { return false; }
+    }
     // M is the compass, as its mark is (SceneRail.Compass, OR-1880), inside an enclosed place or before the world map
     // is earned; else the map. Nothing, where no way on is open (its mark shut: OR-211), never an empty lens.
     const screen = app.state.frame?.screen;
