@@ -112,6 +112,19 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     How: DR-396; bricks as OR-11104's; those who hold a part drawn as complications (own-kin's socket)
     When: M22-beta, World
 
+  @OR-11788 @P3 @requirement
+  Scenario: Who did a favour finds it kept in the Notes until what comes of it has come
+    Wanted: A favour done (coin added to a stranger's, a ladder held, a bite cut out) has something come of it hours or
+      days later, and until then no page has a word of it: the led lives of 26 December went 12 to 57 pages from the
+      favour to its answer, and nothing told them it was still owed. The Notes keep a line of it, in what was done and
+      for whom ("You added six coins to Amice Godsell's four"), which goes when what comes of it has come. No aim, and
+      nothing gold: it asks nothing of the company. Acceptance: held by a spec of the favours, and the census of
+      undertakings counts such a page as one that waits | the census of undertakings held to, 26 December
+    Status: open (26 Dec)
+    How: the rules of the story that wait on its hour (favourDue) are what the line is read from, and nothing is
+      declared by an author
+    When: M22-beta, Game
+
   @OR-11110
   Scenario: A brick is staged by name or by asking for any that fits, and its socket filled by a lesser one (OR-11110)
     Spec: test/small/bricks.test.ts
