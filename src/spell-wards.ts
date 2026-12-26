@@ -9,7 +9,7 @@ export class SpellTurning {
   static resolve(a: ArenaAbility, id: string, context: EffectContext): ArenaAbility {
     const actor = context.actor, level = a.spell?.level;
     if (!actor || !level || context.reflected || Positions.area(a) || !a.effects.length
-      || a.effects.some(e => e.target !== 'enemy' || e.touch || e.chain || e.kind === 'cast')) { return a; }
+      || a.effects.some(e => e.target !== 'enemy' || e.touch || e.chain || e.group || e.kind === 'cast')) { return a; }
     const foe = context.fighters.find(f => f.id === id);
     const ward = foe?.statuses.find(s => s.amount && Conditions.of(s.id)?.turnSpells);
     if (!foe || !ward?.amount || actor.team === foe.team) { return a; }

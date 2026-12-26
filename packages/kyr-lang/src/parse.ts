@@ -14,7 +14,8 @@ type EffectBody =
   // carries lethal excess damage on to another enemy.
   // with: struck with one of its body's own weapons instead (a lizardfolk's bite), at toHit more or less.
   | { kind: 'attack'; target: Target; spillover?: true; with?: string; toHit?: number; unguarded?: true }
-  | { kind: 'damage'; amount: Amount; damageType: string; target: Target; survive?: Amount }
+  | { kind: 'damage'; amount: Amount; damageType: string; target: Target; survive?: Amount;
+    against?: { kinds: string[]; amount: Amount } }
   | { kind: 'heal'; amount: Amount; target: Target }
   // Orsino's resurrect: a fallen ally back with a share of its health (percent) or the amount, and any traits it
   // comes back with (animate dead's undead).
@@ -66,7 +67,10 @@ export type Save = { stat?: string; kind?: string; difficulty: Amount; success?:
 // (`tried(it, opening)`), which each reader binds in its own context: what the forecast and the world read of it.
 export type Effect = EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string;
   targetWithoutTrait?: string; lowering?: Change;
-  count?: Amount; hitDice?: number; targetHitDice?: { min?: number; max?: number };
+  count?: Amount; hitDice?: number;
+  // Choose the first creature and fill the remaining places in its zone. An area supplies its own group.
+  group?: { creaturesPerLevel: number } | { hitDicePerLevel: number; atLeastOne?: true } | { all: true };
+  targetHitDice?: { min?: number; max?: number };
   targetHp?: { min?: number; max?: number }; targetWithoutStatus?: string;
   chain?: { count: Amount; ratio: number }; touch?: 'melee' | 'ranged';
   triggers?: false };

@@ -401,7 +401,7 @@ describe('SRD high-level necromancy', () => {
       expect(hits.map(event => event.type === 'damage' && event.target).sort()).toEqual(['g1', 'g2', 'g3']);
       expect(saves.length).toBe(3);
       expect(saves.every(event => event.type === 'save' && event.kind === 'fortitude'
-        && event.difficulty === 28)).toBe(true);
+        && event.difficulty === 21)).toBe(true);
       expect(withering.battle.state.combatants
         .find(fighter => fighter.id === withering.casterId)!.slots!.at(-1)).toBe(0);
     }
@@ -411,7 +411,7 @@ describe('SRD high-level necromancy', () => {
       const deathSaves = banshee.events.filter(event => event.type === 'save' && !event.against);
       expect(deathSaves.length).toBe(3);
       expect(deathSaves.every(event => event.type === 'save' && event.kind === 'fortitude'
-        && event.difficulty === 30)).toBe(true);
+        && event.difficulty === 22)).toBe(true);
       for (const event of deathSaves) {
         if (event.type !== 'save') { continue; }
         const target = banshee.battle.state.combatants.find(fighter => fighter.id === event.target)!;

@@ -66,7 +66,7 @@
   ],
   "drain": [
     "cathexis", "dismal_ray", "grave_tithe", "heartrend", "horrid_wilting",
-    "horrid_wilting_ocean", "inheritance_of_ash", "life_drain", "major_life_drain", "major_weakness",
+    "inheritance_of_ash", "life_drain", "major_life_drain", "major_weakness",
     "mass_weakness", "minor_life_drain", "siphon_life", "the_grave_takes_its_due", "the_last_census",
     "the_worms_census", "weakness"
   ],
@@ -185,7 +185,7 @@
     "judgment_of_the_peaks", "last_confession", "litany_of_clear_voices", "pocket_hymn", "quieten",
     "right_of_reply", "sailors_whistle", "shatter", "shout", "shrieking_missile",
     "sound_burst", "sound_lance", "the_broken_gag", "the_court_adjourns", "the_iron_choir",
-    "the_thunderhead", "thunderclap", "wail_of_the_banshee", "wail_of_the_banshee_death", "wax_choir",
+    "the_thunderhead", "thunderclap", "wail_of_the_banshee", "wax_choir",
     "whistle_down_the_king"
   ],
   "storm": [

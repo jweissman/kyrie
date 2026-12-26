@@ -60,7 +60,7 @@ export class Peril {
   // harm of its other effects (a spell's), at their worst, as sure (no roll is reckoned for them).
   private static blows(foe: Readonly<Fighter>, ability: ArenaAbility, target: Readonly<Fighter>): Spread[] {
     const f = foe as Fighter, strikes = ability.effects.filter(e => e.kind === 'attack').length;
-    const actions = Math.max(1, Battle.actionsOf(f) + (Effects.modifiers(f).extraAttacksPerTurn ?? 0));
+    const actions = Battle.actionsOf(f);
     const sure = Tactics.worst(ability, f), out: Spread[] = sure ? [Spreads.at(sure)] : [];
     const routine = f.equipment?.routine?.length ? f.equipment.routine : [undefined];
     for (let n = 0; n < strikes * actions; n++) {

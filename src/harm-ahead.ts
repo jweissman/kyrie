@@ -1,3 +1,4 @@
+import { SpellTargets } from './rules/spell-targets';
 import type { ArenaAbility, Effect } from 'kyr-lang';
 import { AbilityUse } from './ability-use';
 import { AttackRoutine } from './attack-routine';
@@ -84,7 +85,7 @@ export class HarmAhead {
     const halves = Number(e.save?.success === 'half') + Number(!!this.ability.resist && e.onResist === 'half');
     const sure = !e.touch && (!e.save || e.save.success === 'half') && !(this.ability.resist && e.onResist === 'negate');
     const harm = this.ends(end => {
-      let amount = Math.floor(this.known[end](e.amount) * harder);
+      let amount = Math.floor(this.known[end](SpellTargets.damage(e, this.target)) * harder);
       for (let i = 0; i < halves && end === 'least'; i++) { amount = Math.floor(amount / 2); }
       return this.through(KindDefenses.blow(e, amount, e.kind === 'drain' ? 'necrotic' : undefined), end);
     });

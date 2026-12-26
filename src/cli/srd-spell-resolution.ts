@@ -43,7 +43,7 @@ export class SpellResolution {
   // (its own or the rules' for it) or its target, the SRD's by its target or area line.
   static target(id: string, a: Ability, s: Srd): Measure {
     const area = CanonRuntime.area(id, a), first = a.effects?.find(e => e.kind !== 'cast'), t = first?.target ?? '';
-    const ours = area ?? (first?.chain ? 'chain' : t === 'self' ? 'self' : t === 'random enemies' ? 'several'
+    const ours = area ?? (first?.chain ? 'chain' : t === 'self' ? 'self' : t === 'random enemies' || first?.group ? 'several'
       : ['enemies', 'allies', 'party', 'all'].includes(t) ? 'all' : t ? 'one' : '');
     return { ours, theirs: this.shape(s) };
   }
