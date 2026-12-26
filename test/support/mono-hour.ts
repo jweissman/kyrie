@@ -70,11 +70,13 @@ export class MonoHour {
         if (bar && getComputedStyle(bar).backgroundColor !== 'rgba(0, 0, 0, 0)') { ground.push('a band over the painting'); }
       }
       const marks = [...document.querySelectorAll('.place-mark, .place-dash')].filter(visible).length;
-      // Upright, a talk is one page that scrolls, and opens at its first words (DR-422): a row it comes down to is
-      // under the foot by that rule, where at a desk it would be hidden.
+      // A talk opens at its first words (DR-422), upright one page that scrolls, at a desk the conversation's own
+      // column: a row it comes down to is under the foot by that rule. In a low window that is only a greeting longer
+      // than most (OR-11786).
       const scrolled = (e: Element, under: number) => {
-        const t = e.closest('.talk'), left = t ? t.scrollHeight - t.clientHeight - t.scrollTop : 0;
-        return !!t && getComputedStyle(t).overflowY === 'auto' && left >= under - 1;
+        const talk = e.closest('.talk'), box = [talk, e.closest('.talk .dialogue')]
+          .find(b => !!b && getComputedStyle(b).overflowY === 'auto');
+        return !!box && box.scrollHeight - box.clientHeight - box.scrollTop >= under - 1;
       };
       const outside = store ? [] : menus.flatMap(m => [...m.querySelectorAll('.choice-row')]).filter(visible)
         .filter(e => { const r = e.getBoundingClientRect();

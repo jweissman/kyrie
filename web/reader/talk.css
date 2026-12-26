@@ -202,6 +202,15 @@
 .talk .replies.answers { border-left: 0; padding-left: 0; }
 .mode-talk .corner { opacity: .16; transition: opacity .5s var(--ease); }
 .mode-talk .corner:hover, .mode-talk .corner:focus-visible { opacity: 1; }
+/* In a desk's low window (a laptop's 1366 by 650), the words begin nearer the top and stand closer, so that a greeting
+   of a few lines and the four rows under it are seen whole: a net-maker's had put the leave 40 px under the foot
+   (OR-11786). What is longer still opens at its first words and is scrolled to, as upright (DR-422). */
+@media (min-width: 1024px) and (orientation: landscape) and (max-height: 740px) {
+  .talk .dialogue { padding-top: 40px; }
+  .talk .lines .line { margin-bottom: .55em; }
+  .talk .lines .line.you { margin-top: 14px; }
+  .talk .dialogue .answer { padding-top: 0; }
+}
 /* Upright, the likeness above and the conversation under it are one page, scrolled as one. */
 @media (max-width: 1023px), (orientation: portrait) {
   /* Its ground goes to the glass's edges, the clearances above and below it borders of it and never a band of the
