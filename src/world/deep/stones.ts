@@ -15,8 +15,8 @@ interface Way { worth?: number; says?: string; name?: string; unsaid?: boolean }
 
 export class Stones {
   // What a room may hold, by tier: the catalog's own kinds by their worth, Orsino's choices among them the more often
-  // (LootTables).
-  static readonly tiers = LootTables.tiers;
+  // (LootTables). The made wands and rings are dealt besides, by `loot` alone.
+  static readonly tiers = LootTables.loose;
   static readonly kinds = new Set(Object.keys(gems.items));
   static readonly ranks = gems.ranks as Record<string, { worth: number }>;
   static readonly cuts = gems.cuts as Record<string, Way>;
@@ -41,10 +41,12 @@ export class Stones {
   static lying(key: string, depth: number, kind?: string): DeepStone | undefined {
     return this.within(key, this.dearest(depth), k => this.drawn(k, kind), s => s.worth);
   }
-  // Orsino's loot of a tier: what was left lying in a room by those who came after the makers.
+  // Orsino's loot of a tier: what was left lying in a room by those who came after the makers; one time in ten a made
+  // wand or ring, where the tier has one.
   static loot(tier: string, key: string): string | undefined {
     try {
-      const stock = new Draw(`${key}:implements`).chance(0.2) ? tier : `loose_${tier}`;
+      const made = !!LootTables.worked[tier] && new Draw(`${key}:implements`).chance(0.1);
+      const stock = made ? `worked_${tier}` : tier;
       const kind = (new Content(`${key}:loot`).generate('loot', { tier: stock }) as { key: string }).key;
       return LootTables.unnamable.has(kind) ? undefined : kind;
     }

@@ -238,12 +238,12 @@ export class KnownWays {
   // The places on the way to the nearest place of the hex the company knows of and has not been to, by the ways it can
   // take, the first first and that place last; none where the way leaves the hex, which is the map's (Passages.leaves;
   // the owner, 25 November). A tract of open country is no such place: what a way leads on to (see LeadsOn, OR-1502).
-  // By its class, never this, so that it is handed on as it is (Glance hands it to LeadsOn).
-  static unseen(campaign: CampaignView, from: string): string[] {
+  // By its class, never this, so that it is handed on as it is (Glance hands it to LeadsOn). but: those none leads to.
+  static unseen(campaign: CampaignView, from: string, but?: (id: string) => boolean): string[] {
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), m = campaign.module;
     const on = KnownWays.way(campaign, from, id => !been.has(id) && !LandModel.tract.test(id)
       && !CompanySenses.heardOnly(campaign, id)
-      && !Passages.leaves(m, from, [id]), { able: true })?.legs.map(l => l.to) ?? [];
+      && !Passages.leaves(m, from, [id]) && !but?.(id), { able: true })?.legs.map(l => l.to) ?? [];
     return Passages.leaves(m, from, on) ? [] : on;
   }
   // Toward a place the company was told of that no way it knows comes to: the place one way on from the nearest it has

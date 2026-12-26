@@ -66,6 +66,14 @@ export class SiteOutsides {
     }
     return !kept;
   }
+  // The rooms of a site in the order they are come to from one of them, itself first, by the ways as they are built.
+  static *rooms(at: { world: World; byId: Map<string, Entity> }, from: string): Iterable<string> {
+    const { inner } = this.joining(at.world, at.byId), seen = new Set([from]);
+    for (const x of seen) {
+      yield x;
+      for (const next of inner.get(x) ?? []) { seen.add(next); }
+    }
+  }
   private static joining(world: World, byId: Map<string, Entity>) {
     const ways = world.related('connects'), had = this.joined.get(ways);
     if (had?.byId === byId) { return had; }

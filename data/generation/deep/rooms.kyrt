@@ -339,7 +339,7 @@
 --- mint_town
   Place mint "the mint of the dead" is site within {t}.
   Place mint_stone "the overturned cart" is room within mint outdoors.
-  Passage mint_road "the Mint pay road" is path between {t}_taproom and mint_stone taking 80 minutes.
+  Passage mint_road "the Mint pay road" is path between {t}_green and mint_stone taking 80 minutes.
   Passage mint_enter "the threshold that wakes Orra’s armies" is stair between mint_stone and mint_1 taking 10 minutes.
   Entity mint_letter: fact "Senn’s notice. Her dead father walks the Mint road.".
   Action mint_notice "Read Senn’s notice" at {t}_taproom {

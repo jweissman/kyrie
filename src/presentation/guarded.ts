@@ -72,9 +72,36 @@ export class Guarded {
   // in wait cannot be drawn out, so no act there told it: the way on had been said to be held, and led in gold all the
   // same, and the company died of it (OR-10952). But the aim's own way is still led, marked, as into a band heard
   // (Marks.dreaded): withheld, the aim had led s4's lost sister's seeker back to the air shaft from outside, round.
+  // Nor into a site whose every fight is so (warded).
   static lairs(campaign: CampaignView,
     exits: readonly { lurks?: boolean; destination: { id: string } }[]): Set<string> {
-    return new Set(exits.filter(e => e.lurks && this.hostile(campaign, e.destination.id)).map(e => e.destination.id));
+    return new Set(exits.map(e => e.destination.id).filter((to, i) =>
+      (exits[i]!.lurks && this.hostile(campaign, to)) || this.warded(campaign, to)));
+  }
+  // Whether a room is the way into a site no company like this one has any business in: come to from the open, the
+  // first bands past it, as many as these, are each beyond them. The Mint of the Dead, a site for the tenth level a
+  // walk from the first town, says so on its milestone; the gold had led a warrior of the fourth on past the
+  // warning at their twenty-third move, whose going in wakes an army that marches on the town. The way stands on the
+  // page for whoever would go, and the aim's own is still led.
+  static readonly first = 3;
+  static warded(campaign: CampaignView, door: string): boolean {
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    if (!SiteOutsides.siteOf(byId, door) || !this.roofed(campaign, door)
+      || this.roofed(campaign, Knowing.here(campaign))) { return false; }
+    return PlayerRevision.of(campaign).reading(`warded|${door}`, () => {
+      let met = 0;
+      for (const room of SiteOutsides.rooms({ world: Guarded.world(campaign), byId }, door)) {
+        const bands = Keepers.bands(campaign, room).filter(g => !Knowing.tolerates(campaign, g));
+        if (!bands.every(g => DangerSense.beyond(campaign, g))) { return false; }
+        met += bands.length;
+        if (met >= Guarded.first) { return true; }
+      }
+      return false;
+    });
+  }
+  private static roofed(campaign: CampaignView, place?: string): boolean {
+    const space = EntityIndex.of(campaign.module.entities).byId.get(place ?? '')?.space;
+    return ['indoors', 'underground'].includes(space?.shelter ?? '');
   }
   // Whether a fight beyond the company (DangerSense.beyond, not one it could only be hurt in) holds a place it has not
   // been to, that no act it knows of answers (far).

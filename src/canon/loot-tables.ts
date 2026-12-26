@@ -25,10 +25,8 @@ export class LootTables {
   static tier(kind: Lootable): string {
     return kind.tier ?? LootTables.bands.find(([, most]) => (kind.value ?? 0) <= most)![0];
   }
-  // The `treasure` table of the Deem setting, which the `loot` template draws from.
-  private static groups(files: typeof LootTables.files) {
-    const groups: Record<string, string[]> = Object.fromEntries(Object.entries(treasure.treasure.groups)
-      .map(([t, ids]) => [t, [...ids]]));
+  private static groups(files: typeof LootTables.files, from: Record<string, string[]> = {}): Record<string, string[]> {
+    const groups = Object.fromEntries(Object.entries(from).map(([t, ids]) => [t, [...ids]]));
     for (const file of files) {
       for (const [id, kind] of Object.entries(file)) {
         if (kind.drops !== false && !id.startsWith('fine_')) { (groups[LootTables.tier(kind)] ??= []).push(id); }
@@ -36,12 +34,16 @@ export class LootTables {
     }
     return groups;
   }
-  static readonly tiers = LootTables.groups(LootTables.files);
-  // Deal wands and rings separately in a deep. Adding a grade to a ring leaves the draws of grave goods alone.
-  private static readonly loose = LootTables.groups(LootTables.files.filter(f => f !== worked.items));
+  // Everything a tier may hold, however it is dealt.
+  static readonly tiers = LootTables.groups(LootTables.files, treasure.treasure.groups);
+  // The made wands and rings (data/catalog/implements.json) are dealt apart from the rest (Stones.loot): a grade added
+  // to a ring leaves every other thing found in a ruin where it was.
+  static readonly loose = LootTables.groups(LootTables.files.filter(f => f !== worked.items), treasure.treasure.groups);
+  static readonly worked = LootTables.groups([worked.items]);
+  // The `treasure` table of the Deem setting, which the `loot` template draws from.
   static table(): Record<string, unknown> {
-    const loose = Object.fromEntries(Object.entries(this.loose).map(([tier, kinds]) => [`loose_${tier}`, kinds]));
-    return { treasure: { discriminator: 'tier', groups: { ...this.tiers, ...loose } } };
+    const worked = Object.entries(this.worked).map(([tier, kinds]) => [`worked_${tier}`, kinds] as const);
+    return { treasure: { discriminator: 'tier', groups: { ...this.loose, ...Object.fromEntries(worked) } } };
   }
   // Kinds a country cannot name, the shared rules taking their names for a parameter (Put {cargo} in {box}): a world
   // that placed Orsino's box would not compile ("Parameter shadows entity box"). Kept in the table, so that its draws

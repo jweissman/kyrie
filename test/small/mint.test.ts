@@ -29,8 +29,7 @@ describe('the Mint of the Dead', () => {
     expect(offered(t, 't__mint_carrier')).toBeUndefined();
     await play(t, 'notice');
     expect(offered(t, 't__mint_notice')).toBeUndefined();
-    await play(t, 'carrier', 'go(t__inn_path', 'advice', 'take_item(t__mint_light',
-      'go(t__inn_path', 'go(t__mint_road');
+    await play(t, 'carrier', 'go(t__inn_path', 'advice', 'take_item(t__mint_light', 'go(t__mint_road');
     expect(JSON.stringify(t.screen)).toContain('four to six adventurers of tenth level');
     expect(t.world.test(ModuleWriter.call('t__mint_alarm'))).toBe(false);
     await play(t, 'go(t__mint_enter', '1_try0', 'go(t__mint_1_mint_2');
@@ -43,6 +42,13 @@ describe('the Mint of the Dead', () => {
     expect(at(t, '3_guard')).toBe('t__mint_3');
     await play(t, 'go(t__mint_2_mint_9');
     expect(t.where()).toBe('t__mint_9');
+  });
+  // The gold had led a warrior of the fourth level past the warning and down to the menagerie, the army awake behind
+  // them (Guarded.warded).
+  it('leads a novice to the milestone and no further, the way in left for whoever would go', async () => {
+    const t = await start('mint_stone');
+    expect(offered(t, 'go(t__mint_enter')).toBeDefined();
+    expect(t.glance.acts.filter(a => a.command?.startsWith('go(t__mint_enter'))).toEqual([]);
   });
   it('leaves four in the hall if the east gate drops too soon', async () => {
     const t = await start('mint_2');
@@ -71,8 +77,7 @@ describe('the Mint of the Dead', () => {
       Passage ledger "ledger" is passage between mint_1 and mint_9.
       Passage forge "forge" is passage between mint_9 and mint_19.
       Passage orchard "orchard" is passage between mint_19 and mint_27.`);
-    await play(t, 'go(t__mint_enter', 'go(t__mint_enter', 'go(t__mint_road', 'go(t__inn_path',
-      'raise', 'go(t__inn_path', 'go(t__mint_road',
+    await play(t, 'go(t__mint_enter', 'go(t__mint_enter', 'go(t__mint_road', 'raise', 'go(t__mint_road',
       'go(t__mint_enter', 'six', 'go(t__ledger', '9_try1', 'go(t__forge', '19_try0', 'forge');
     expect(foes(t, '8_guard')).toHaveLength(5);
     expect(at(t, 'reserve')).toBe('t__mint_8');

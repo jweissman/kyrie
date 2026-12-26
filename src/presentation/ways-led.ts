@@ -1,4 +1,5 @@
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
+import type { CampaignView } from '../campaign-view';
 import { RegionIds } from '../region-ids';
 import type { Reading } from './affordances';
 import { AimLeading } from './aim-lead';
@@ -40,7 +41,7 @@ export class WaysLed {
       for (const [id] of toward) { if (screen.exits.find(e => e.id === id)?.bearing) { toward.delete(id); } }
     }
     // Where every way goes somewhere been, the one that leads on to the unseen (OR-1502).
-    const on = LeadsOn.of(campaign, screen, { ways: KnownWays.unseen, named: aims.named, inward });
+    const on = LeadsOn.of(campaign, screen, { ways: this.unseen, named: aims.named, inward });
     // And no way back out of a site beside it (OR-8094: at the fallen stones the way out up the ride had gone round to
     // the green, which led back down to them toward the workings unseen).
     // Nor the first step of a walk led on past it (`~`): one thread, the walk's (OR-11318).
@@ -50,6 +51,9 @@ export class WaysLed {
     const told = LeadsOn.told(campaign, screen);
     return { toward, inward, within, ...on.legs ? { legs: on.legs } : {},
       ...on.on || told.size ? { on: new Map([...told, ...on.on ?? []]) } : {} };
+  }
+  private static unseen(campaign: CampaignView, from: string): string[] {
+    return KnownWays.unseen(campaign, from, id => Guarded.warded(campaign, id));
   }
   // The way from here toward a place an aim names (the first leg of the known way there), for the first two places the
   // aims name: when it lies in the same settlement or site, or two legs away at most. Found over the known ways (see
@@ -151,7 +155,7 @@ export class WaysLed {
       // to end her, and died there when the dice went against her (OR-6803).
       return there && (!here || into.includes(there)) && e.destination.id !== screen.place.id
         && !CompanySenses.heardOnly(campaign, e.destination.id)
-        && !Guarded.hostile(campaign, e.destination.id);
+        && !Guarded.hostile(campaign, e.destination.id) && !Guarded.warded(campaign, e.destination.id);
     }).map(e => e.id));
     return inward.size || !here ? inward : this.onward(at, here);
   }
