@@ -430,11 +430,13 @@ export class CreatureFacts {
       lease.commit(lease.creatures);
     } finally { lease.release(); }
   }
-  // Only the actors whose gold the world has written are read (a rule's firing writes none, most often).
+  // Only the actors whose gold the world has written are read (a rule's firing writes none, most often), and none of
+  // those gone along with the company, who have no body of their own left to hold it (Membership): a storekeeper's
+  // purse, filled again by morning, had stopped the night of whoever had hired them.
   static commitMoney(before: World, after: World, actors: CampaignActor[], store: CreatureStore) {
     const written = new Set(after.differing(before, ['quantity']).filter(c => c.args[1] === 'gold').map(c => c.args[0]));
     if (!written.size) { return; }
-    const changed = actors.filter(actor => written.has(actor.id)).map(actor => ({ actor,
+    const changed = actors.filter(actor => actor.members.length && written.has(actor.id)).map(actor => ({ actor,
       delta: after.number(ModuleWriter.call('quantity', actor.id, 'gold'))
         - before.number(ModuleWriter.call('quantity', actor.id, 'gold')),
     })).filter(change => change.delta !== 0);
