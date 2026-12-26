@@ -32,7 +32,7 @@ export class CountryPlaces {
       const { field, value } = 'passage' in d ? { field: 'passage', value: d.passage }
         : 'field' in d ? d.field as { field: string; value: unknown } : { field: '', value: undefined };
       if (field === 'place') { plan.places.push(Geography.said(value as Entity)); }
-      if (field === 'passage') { plan.ways.push(...this.gone(value as PassageSpec)); }
+      if (field === 'passage') { for (const way of this.gone(value as PassageSpec)) { plan.ways.push(way); } }
       if (field === 'company') { plan.company = (value as Entity).id; }
     }
     return plan;
