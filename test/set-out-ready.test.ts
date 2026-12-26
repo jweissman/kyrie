@@ -9,8 +9,10 @@ import type { CreationState } from '../web/engine/engine-creation';
 import { Creation } from '../web/engine/creation';
 import { CreationRules } from '../src/creation/creation-rules';
 
-// OR-08: a life made through the engine's own making (EngineCreation) has its start made ready at each choice
-// (EngineStarts.readying), and Set out takes the one made ready for the life as it stands. Determinism: the game set
+// OR-08: a life made through the engine's own making (EngineCreation) has its start made ready once it is whole and
+// only setting out is left (EngineStarts.readying), and Set out takes the one made ready for the life as it stands. Not
+// at each choice before: a start the next choice gives up held the press after it (Roll again answered in 5 s and 11).
+// Determinism: the game set
 // out on is the very one a cold set-out with the same choices makes, its whole checkpoint alike (every name, every
 // fact, every creature), after starts made ready for other choices were given up on the way.
 class Making {
@@ -27,6 +29,14 @@ class Making {
   static async until(started: { mock: { calls: unknown[] } }, n: number) {
     for (let i = 0; i < 600 && started.mock.calls.length < n; i++) { await new Promise(r => setTimeout(r, 50)); }
     expect(started.mock.calls.length).toBeGreaterThanOrEqual(n);
+  }
+  // On, by what each step stands at, to setting out: the life whole, whose start alone is made ready.
+  static async whole(host: EngineHost): Promise<CreationState> {
+    let made = await host.handle({ kind: 'creation' }) as CreationState;
+    for (let i = 0; made.at !== 'go' && i < 20; i++) {
+      made = await host.handle({ kind: 'creation', step: 'onward', value: '' }) as CreationState;
+    }
+    return made;
   }
   static async setOut(host: EngineHost) {
     await host.handle({ kind: 'set-out' });
@@ -45,8 +55,12 @@ describe('a life made by the engine, set out on', () => {
     const ready = Making.host();
     await ready.host.handle({ kind: 'world', seed: Making.seed });
     await Making.choose(ready.host, Making.first);
+    await new Promise(r => setTimeout(r, 1500));
+    expect(started.mock.calls.length).toBe(0);
+    await Making.whole(ready.host);
     await Making.until(started, 1);
     await Making.choose(ready.host, Making.last);
+    await Making.whole(ready.host);
     await Making.until(started, 2);
     const prepared = await Making.setOut(ready.host);
     expect(started.mock.calls.length).toBe(2);
@@ -55,6 +69,7 @@ describe('a life made by the engine, set out on', () => {
     const cold = Making.host();
     await cold.host.handle({ kind: 'world', seed: Making.seed });
     await Making.choose(cold.host, [...Making.first, ...Making.last]);
+    await Making.whole(cold.host);
     const fresh = await Making.setOut(cold.host);
     expect(cold.said[0]).toBe('Drawing the world');
     expect(started.mock.calls.length).toBe(3);
@@ -80,11 +95,7 @@ describe('a life made by the engine, set out on', () => {
     const { host } = Making.host();
     await host.handle({ kind: 'world', seed: Making.seed });
     await Making.choose(host, [['you', 'dwarf'], ['standing', 'commoner']]);
-    let made = await host.handle({ kind: 'creation' }) as CreationState;
-    for (let i = 0; made.at !== 'go' && i < 20; i++) {
-      made = await host.handle({ kind: 'creation', step: 'onward', value: '' }) as CreationState;
-    }
-    const f = await host.handle({ kind: 'set-out', opening: 'none' }) as Frame, now = HeroPage.of(f.screen)!.hero;
+    const made = await Making.whole(host), f = await host.handle({ kind: 'set-out', opening: 'none' }) as Frame, now = HeroPage.of(f.screen)!.hero;
     const { likeness: before, ...shown } = made.hero!, { likeness: after, ...played } = now;
     expect(shown).toEqual(played);
     // A commoner's own knife, no calling's arms.

@@ -142,10 +142,12 @@ export class EngineHost {
       case 'story': return this.log; case 'receipts': await this.up.settled(); return this.session?.receipts ?? []; case 'earn': await this.up.settled(); Earned.grant(this.session?.campaign); return this.session ? this.settled() : null;
     }
   }
-  // A choice in the making of a life, and the start it now asks for made ready meanwhile (see EngineStarts.readying).
+  // A choice in the making of a life, and the start it now asks for made ready meanwhile (see EngineStarts.readying)
+  // once the life is whole and only setting out is left; till then its country's texts alone are read. Made ready at
+  // every choice, a start the next choice gave up had held the presses after it: Roll again took 5 s, and once 11.
   private chosen(step: CreationChoice, value: string): CreationState {
-    const state = this.made.choose(step, value); this.starts.readying(this.made.starting());
-    return state;
+    const state = this.made.choose(step, value), only = state.at === 'go' ? undefined : 'read';
+    this.starts.readying(this.made.starting(), only); return state;
   }
   private async begin(r: Starting): Promise<Frame> {
     const game = this.abandon(); this.foresight.begun();
