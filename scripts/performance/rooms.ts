@@ -6,11 +6,15 @@
 // stories placed (kits), its modules installed (install). The machine's load is said with each.
 //   scripts/machine/heavy.sh bun scripts/performance/rooms.ts [--world s0] [--apart]
 //   --apart: each room given a country of its own, as before the service kept them
+//   --openings [--runs 3] [--seeds s0,a1,kite,iscoed] [--json]: opening a country timed apart from making it, each way
+//   it is opened by its parts (Openings), as tables
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { loadavg, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { heapStats } from 'bun:jsc';
+import { Openings } from './openings';
+import { OpeningsTable, type Runs } from './openings-table';
 import { PlayRecord } from '../../src/cli/service/play-record';
 import { PlayService } from '../../src/cli/service/play-service';
 import { Costs } from '../../src/costs';
@@ -77,8 +81,25 @@ export class Rooms {
     return this.call('command', { sessionId, expectedRevision, requestId: `hour-${sessionId}-${expectedRevision}`,
       actionId: 'wait_hour' });
   }
+  // One run of each seed first, uncounted, so that every run counted finds the parses kept on disk alike.
+  private static openings(args: string[]): void {
+    const seeds = this.given(args, '--seeds')?.split(',') ?? Openings.seeds, runs: Runs = {};
+    const n = Number(this.given(args, '--runs') ?? 3);
+    for (const seed of seeds) {
+      Openings.run(seed);
+      runs[seed] = Array.from({ length: n }, () => Openings.run(seed) as Runs[string][number]);
+      if (!args.includes('--json')) { console.log(OpeningsTable.seed(seed, runs[seed]).join('\n')); }
+    }
+    if (args.includes('--json')) { console.log(JSON.stringify(runs)); }
+  }
+  private static given(args: string[], flag: string): string | undefined {
+    const at = args.indexOf(flag);
+    return at < 0 ? undefined : args[at + 1];
+  }
   static async main(args: string[]): Promise<void> {
-    const at = args.indexOf('--world'), world = at < 0 ? 's0' : args[at + 1]!, [again] = /^\//.exec(args[0] ?? '') ? args : [];
+    if (args[0] === '--opening') { return Openings.once(args.slice(1)); }
+    if (args.includes('--openings')) { return this.openings(args); }
+    const world = this.given(args, '--world') ?? 's0', [again] = /^\//.exec(args[0] ?? '') ? args : [];
     PlayRecord.build();
     if (again) { return new Rooms(again, world, false).resume(); }
     const directory = mkdtempSync(join(tmpdir(), 'kyrie-rooms-'));

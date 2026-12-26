@@ -15,7 +15,6 @@
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Costs, type Stage, type Tally } from '../src/costs';
-import type { CampaignEvent } from '../src/record/command-event';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { DrawnWorld } from '../src/composition/drawn-world';
@@ -34,23 +33,12 @@ import { WorldReads } from 'kyr-lang';
 interface Row { n: number; act: string; moment: string; ms: number; cpu: number; stages: Tally; said: string;
   fight?: number }
 type Inner = { session?: PlaySession; saving: () => void };
-type Performed = (...a: unknown[]) => Promise<CampaignEvent>;
 const shown: Stage[] = ['act', 'screen', 'itinerary', 'observe', 'leaf', 'glance'];
 export class ActCosts {
   private readonly rows: Row[] = [];
   constructor(private readonly out: string) { if (out) { writeFileSync(out, ''); } }
   static never() { /* the profile keeps nothing */ }
   static fresh<T>(read: () => T): { value: T; reads?: string[] } { return { value: read() }; }
-  // The engine's own act timed as the session does it (each leg of a journey its own).
-  // The session's own perform, below its one public lifecycle (OR-9503), reached as the instrument's hook it is.
-  static timing(s: PlaySession): PlaySession {
-    const inner = s as unknown as { perform: Performed };
-    inner.perform = ActCosts.perform.bind(ActCosts, inner.perform.bind(s));
-    return s;
-  }
-  private static perform(perform: Performed, ...a: unknown[]) {
-    return Costs.timed('act', () => perform(...a));
-  }
   // What each act was answered with, as a hash: the same with anything kept from one world to the next as without.
   private said = '';
   async timed(n: number, act: string, f: () => Promise<string>): Promise<void> {
@@ -90,7 +78,7 @@ export class ActCosts {
     }
   }
   async runner(lines: string[], session: PlaySession): Promise<void> {
-    const r = new Runner(ActCosts.timing(session));
+    const r = new Runner(session);
     await this.timed(0, '(arrive)', () => Promise.resolve(r.said().moment));
     for (const [i, line] of lines.entries()) {
       await this.timed(i + 1, line, async () => {
@@ -104,7 +92,7 @@ export class ActCosts {
   async page(lines: string[], session: PlaySession): Promise<void> {
     const host: EngineHost = new EngineHost(ActCosts.heard.bind(ActCosts, () => host));
     const inner = host as unknown as Inner;
-    inner.saving = ActCosts.never; inner.session = ActCosts.timing(session);
+    inner.saving = ActCosts.never; inner.session = session;
     for (const [i, line] of lines.entries()) {
       const act = (JSON.parse(line) as { act?: string; follow?: string });
       const command = act.follow ? `follow:${act.follow}` : act.act ?? '';
@@ -133,7 +121,7 @@ export class ActCosts {
   async eogan(n: number): Promise<void> {
     const s = await DrawnWorld.start('a1', { origin: 'order', party: [{ name: 'Hamo', raceId: 'human',
       classId: 'cleric', backgroundId: 'doctor' }] }, NodeBundleSource.shared);
-    const r = new Runner(ActCosts.timing(s));
+    const r = new Runner(s);
     let said = r.said();
     for (let i = 1; i <= n && s.campaign.running; i++) {
       const o = i === 1 ? [...said.offer.primary, ...said.offer.rest].find(x => /^Give Eogan/.test(x.label))

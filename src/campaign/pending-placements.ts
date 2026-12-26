@@ -239,6 +239,11 @@ export class PendingPlacements {
     const current = campaign.tickState.current, ids = new Set(ps.map(p => p.id));
     const taking = current.held?.filter(x => ids.has(x.id)) ?? [];
     if (!taking.length) { return []; }
+    return Costs.timed('taken up', () => this.making(campaign, taking, source, stop));
+  }
+  private static async making(campaign: Campaign, taking: readonly PendingPlacement[], source: BundleSource,
+    stop?: () => boolean): Promise<Happening[]> {
+    const current = campaign.tickState.current, ids = new Set(taking.map(p => p.id));
     current.held = current.held!.filter(x => !ids.has(x.id));
     current.neared = [...current.neared ?? [], ...taking.map(p => ({ id: p.id, at: current.elapsed }))];
     const requests = taking.flatMap(p => [this.source(p, source)].flatMap(from => p.requests.map(r => ({ r, from }))));

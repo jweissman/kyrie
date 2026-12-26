@@ -1,5 +1,4 @@
 import { heapStats } from 'bun:jsc';
-import type { Campaign } from '../../src/campaign/campaign';
 import { Costs } from '../../src/costs';
 import { PlayTool } from '../../src/cli/play-tool';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
@@ -113,7 +112,6 @@ export class WalkTimings {
     await this.past(journey.session);
     EngineTakeUp.read(journey.session);
     this.reading += performance.now() - between;
-    this.timing(journey.session.campaign);
     const step = this.stepping();
     depths.take(journey.session.told?.question);
     this.asked = new ReadingsAsked().begin();
@@ -327,16 +325,6 @@ export class WalkTimings {
   private static mb(bytes: number): number { return Math.round(bytes / 104857.6) / 10; }
   // The heap after a full collection, in bytes.
   static heap(): number { Bun.gc(true); return heapStats().heapSize; }
-  // The engine's own act timed (each leg of a journey its own), and apart from it what the player may do worked out,
-  // never within it, so that the two add up without counting anything twice.
-  static timing(c: Campaign): void {
-    c.executeAsync = this.execute.bind(this, c.executeAsync.bind(c));
-    c.offered = this.offered.bind(this, c.offered.bind(c));
-  }
-  private static execute(execute: Campaign['executeAsync'], ...a: Parameters<Campaign['executeAsync']>) {
-    return Costs.timed('act', () => execute(...a));
-  }
-  private static offered(offered: Campaign['offered']) { return Costs.time('legal', offered); }
   // Each leg of a journey timed whole, for the walk alone: Travel's own step, put back after it.
   private static stepping(): { restore: () => void } {
     const t = Travel as unknown as Stepped, step = t.step;

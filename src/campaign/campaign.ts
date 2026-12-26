@@ -182,7 +182,8 @@ export class Campaign implements WatchHost {
     if (this.executing || this.command || this.creatures.hasActiveLeases) { throw new Error('Copy only between campaign commands'); }
     return this.fork(); }
   // A save holds schemas (operators are grounded on demand); a copy, unless written out at once (live: not to be kept).
-  save(_compact = false, live = false): CampaignSave {
+  save(_compact = false, live = false): CampaignSave { return Costs.time('saved', () => this.saved(live)); }
+  private saved(live: boolean): CampaignSave {
     if (this.executing || this.command || this.creatures.hasActiveLeases) { throw new Error('Save only between campaign commands'); }
     this.keepFacts();
     // Written out at once (live), the creatures are given as they are: a copy of every one is what a kept copy needs.
@@ -195,9 +196,9 @@ export class Campaign implements WatchHost {
   }
   static restore(saved: CampaignSave, handed: Omit<Restored, 'save'> = {}): Campaign {
     KeptShape.save(saved);
-    return Installed.within(OwnInstallation.of(Installed.current(), saved.module.catalog), () => new Campaign(
-      saved.state.seed, { module: saved.module, world: saved.state.world, budget: saved.state.deadline },
-      Content.vocabulary(), { restored: { save: saved, ...handed } }));
+    return Costs.time('restored', () => Installed.within(OwnInstallation.of(Installed.current(), saved.module.catalog),
+      () => new Campaign(saved.state.seed, { module: saved.module, world: saved.state.world,
+        budget: saved.state.deadline }, Content.vocabulary(), { restored: { save: saved, ...handed } })));
   }
   get state(): CampaignState {
     this.keepFacts();
@@ -277,7 +278,7 @@ export class Campaign implements WatchHost {
     return Installed.within(this.installation, () => Fought.through(this.carried(id, via), play));
   }
   executeAsync(id: string, play: (battle: Battle) => Promise<void>, via: ExecutionContext = {}) {
-    return Installed.during(this.installation, () => Fought.during(this.carried(id, via), play));
+    return Costs.timed('act', () => Installed.during(this.installation, () => Fought.during(this.carried(id, via), play)));
   }
   // The one account of a command: its own fight, if it is one, handed out to be fought (Fought); the act carried out
   // (CommandStages); each fight that falls on the company after it, the same. One that throws, or whose fight does, is

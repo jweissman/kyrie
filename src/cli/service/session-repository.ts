@@ -2,6 +2,7 @@ import { mkdir, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Campaign } from '../../campaign/campaign';
 import type { SessionCheckpoint } from '../../session/play-session';
+import { Costs } from '../../costs';
 import { KeptFile } from './kept-file';
 import { RoomCountries } from './room-countries';
 import type { RoomCountry, RoomSave } from './room-country';
@@ -107,7 +108,9 @@ export class FileSessionRepository implements SessionRepository {
   static readonly idPattern = /^(?!index$)[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
   private readonly countries: RoomCountries;
   constructor(readonly directory: string) { this.countries = new RoomCountries(directory); }
-  country(prepared: Campaign): Promise<RoomCountry> { return this.countries.of(prepared); }
+  country(prepared: Campaign): Promise<RoomCountry> {
+    return Costs.timed('room kept', () => this.countries.of(prepared));
+  }
   private path(id: string): string {
     if (!FileSessionRepository.idPattern.test(id)) { throw new Error('Session ids use 1-64 letters, digits, _ or -'); }
     return join(this.directory, `${id}.json`);
@@ -128,7 +131,8 @@ export class FileSessionRepository implements SessionRepository {
     this.summaries = new Map(out.map(s => [s.id, s]));
     return out.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }
-  async read(id: string): Promise<StoredSession | undefined> {
+  read(id: string): Promise<StoredSession | undefined> { return Costs.timed('room read', () => this.found(id)); }
+  private async found(id: string): Promise<StoredSession | undefined> {
     const path = this.path(id), text = await readFile(path, 'utf8').catch((error: unknown) => {
       if (KeptFile.absent(error)) { return undefined; }
       throw error;
@@ -139,7 +143,8 @@ export class FileSessionRepository implements SessionRepository {
     const country = await this.countries.read(kept.country), { checkpoint } = kept;
     return { ...kept, version: 1, country, checkpoint: { ...checkpoint, save: country.whole(checkpoint.save) } };
   }
-  async write(session: StoredSession): Promise<void> {
+  write(session: StoredSession): Promise<void> { return Costs.timed('room kept', () => this.put(session)); }
+  private async put(session: StoredSession): Promise<void> {
     const path = this.path(session.id), text = `${JSON.stringify(FileSessionRepository.kept(session))}\n`;
     const summary = FileSessionRepository.summary(session);
     await mkdir(this.directory, { recursive: true });

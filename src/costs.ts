@@ -19,6 +19,8 @@ export type Stage =
   | 'bind'
   // A module bundle loaded and compiled, by its id (the canon, data/imbar, is `canon`).
   | 'install'
+  // Its files and the shared rules' read (ModuleBundle.files), before any is parsed.
+  | 'read'
   // Deem: a creature generated; a country drawn; a whole world composed around it; a campaign's kits composed into
   // its modules as it loads (a town's kit against its country: within the campaign's load, AX-09).
   | 'creature' | 'region' | 'world' | 'kits'
@@ -34,6 +36,17 @@ export type Stage =
   // into it (the company's part, the start's modules, the kits), everyone's facts settled once the last is in, and the
   // joined whole checked.
   | 'drawing' | 'placed' | 'country' | 'company' | 'settle' | 'joined'
+  // A country's texts written (CountryWritten.write): twice in a start where an inn's count tells of what the kits
+  // made their own (OR-11296).
+  | 'written'
+  // The campaign made of the country's own module, as the first is in (CampaignAssembly.country).
+  | 'made'
+  // A game between commands said as its save (Campaign.save); and the compiled module of a room of the play
+  // service written out whole and hashed, for its manifest (PlaySetup.begin).
+  | 'saved' | 'module digest'
+  // A campaign restored from its save (Campaign.restore: a room taken up again, a country read back from its store); a
+  // room of the play service read from its file with the country it was opened in, and written to it.
+  | 'restored' | 'room read' | 'room kept'
   // An install by its parts beside its load ('install'): the module joined to the world's (ModuleInstallations.
   // prepare), its people placed and their creatures made (populate), everyone's facts projected, its rules settled.
   | 'prepare' | 'populate' | 'project' | 'rules settled'
@@ -41,10 +54,12 @@ export type Stage =
   // installed whole holds it (JoinOrder.place), caught up through the watches it waited, and the names the world held
   // set where they stood (World.placed).
   | 'join' | 'caught up' | 'names placed'
+  // And all of it, for all that are taken up at once (PendingPlacements.take): what was held back, made.
+  | 'taken up'
   // Within a turn: what the company perceives worked out (PlayerView.observe, not taken from what it kept), the glance
   // (within the leaf), the ways set out on (Itineraries.shown, within the screen), and a command done (the engine's own
-  // act, a fight's waits on its controller within it); and what the player may do worked out (Campaign.offered, timed
-  // by scripts/quality): with the act, the decision the owner's budget is for (BRIEF.md §4: under 15 ms).
+  // act, Campaign.executeAsync, a fight's waits on its controller within it); and what the player may do worked out
+  // afresh (CampaignGrounding.offered): with the act, the decision the owner's budget is for (BRIEF.md §4: 15 ms).
   | 'observe' | 'glance' | 'itinerary' | 'act' | 'legal'
   // The player's rows asked for (PlayerView.choices: each ask copies them) and worked out afresh (a new list on offer):
   // one frame per player revision asks once (platform-separation.md, the trust thread).
@@ -55,7 +70,9 @@ export type Stage =
   // A command's own work in the session, outside the act (OR-521, what no stage had told): the command resolved and the
   // held aims read, the country beyond expanded, what the company is told, the undertakings settled and resumed, and
   // the step's digest.
-  | 'resolve' | 'expand' | 'tell' | 'aims' | 'digest';
+  | 'resolve' | 'expand' | 'tell' | 'aims' | 'digest'
+  // A turn told by the runner, whole (Runner.said: its screen, its leaf and what is offered within it).
+  | 'frame';
 export interface Cost { n: number; ms: number; bytes: number; ids: string[] }
 export type Tally = Partial<Record<Stage, Cost>>;
 export class Costs {
@@ -65,7 +82,11 @@ export class Costs {
   // whole world composed beside it, feat-told in a shard of CI). Not set in the browser: there every note is the
   // process's alone.
   static scope?: () => Map<Stage, Cost> | undefined;
+  // Each stage as it ends, for an instrument that lays them out by when they ran, so that no moment is counted twice
+  // though one stage holds another (scripts/performance/stage-ledger.ts).
+  static heard?: (stage: Stage, ms: number) => void;
   static note(stage: Stage, ms: number, o: { bytes?: number; id?: string } = {}): void {
+    this.heard?.(stage, ms);
     for (const tally of [this.tally, this.scope?.()]) {
       if (!tally) { continue; }
       const c = tally.get(stage) ?? { n: 0, ms: 0, bytes: 0, ids: [] };

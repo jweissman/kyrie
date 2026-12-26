@@ -420,7 +420,8 @@ export class ModuleBundle {
     const canon = ModuleCanon.is(path, source) ? undefined : await ModuleCanon.declarations(source, options.vocabulary);
     // Its own files first, each read among every kind they declare (see `own`), and then the shared rules; or its own
     // as they were compiled before beside the same rules (see CompiledModules).
-    const { texts, own, rules } = await this.files(manifest, path, source, options.canonless);
+    const { texts, own, rules } = await Costs.timed('read',
+      () => this.files(manifest, path, source, options.canonless));
     const ruleSources = rules.map(f => ({ file: f.path, module: this.parsed(options.vocabulary.fork(), f) }));
     const vocabulary = options.vocabulary.withRuleSources(ruleSources);
     const { key, kept, mine, sources, read } = await this.reading(vocabulary, own, rules, { manifest, path, source });

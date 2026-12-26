@@ -1,5 +1,5 @@
 import { appendFile } from 'node:fs/promises'; import { Config } from '../ports/config';
-import type { PlaySession } from '../session/play-session';
+import type { PlaySession } from '../session/play-session'; import { Costs } from '../costs';
 import { PlayerFrame } from '../presentation/player-frame';
 import { Narrator, type Exchange, type Leaf, type Told } from '../presentation/narrator';
 import type { Lens, Successor } from '../presentation/glance-types';
@@ -170,7 +170,7 @@ export class Runner {
   // The turn as it stands: arriving (the first, and after a move), or what came of the last act.
   // Its frame projected, charged to the last command's receipt (PlaySession.spend), its leaf as narrated.
   said(turned: Turned = !this.told || this.told.moved ? 'arrive' : 'act'): Said {
-    return this.session.spend('project', () => this.saying(turned));
+    return this.session.spend('project', () => Costs.time('frame', () => this.saying(turned)));
   }
   private saying(turned: Turned): Said {
     const c = this.campaign, now = this.standing, screen = now.screen;
