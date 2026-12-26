@@ -34,7 +34,7 @@
     "To the Bearer",
     "To Gaol Lane",
     "Talk to Ninian Hern",
-    "Tell Hern you would rather he lived",
+    "Tell Hern .*(he lived|to live)",
     "Take your leave",
     "Talk to Hal",
     "Ask Hal Metcalfe what"

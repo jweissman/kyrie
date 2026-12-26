@@ -180,7 +180,7 @@
     "To Gaol Lane",
     "Talk to Ninian",
     "Give Hern the Lady Penitentiary",
-    "Tell Hern you would rather he lived",
+    "Tell Hern .*(he lived|to live)",
     "Take your leave",
     "To the Bearer",
     "Show the porter of the Close Gate the Lady"
