@@ -436,3 +436,9 @@ Feature: Wayfinding and bearings
     Wanted: Zooming out: a world-scale act, had where the map is earned, from the scene to the compass layer (the hex view), to the hexcrawl map, to a strategic view of whole countries, each the same map at a coarser scale, slowly zoomed | the owner, 21 December (asks/2026-12-16-hex-zoom.md)
     Status: open (21 Dec): direction: one map projection at four scales; the strategic view perhaps an instrument of its own (a planetary map of countries), a stage of creation for it only if it costs the start nothing; under the map's rulings (an in-world instrument, earned; nothing flashes)
     When: M22-beta, Game
+
+  @OR-9521 @P3 @requirement
+  Scenario: A way within the hex declares its bearing and its kind as facts
+    Wanted: The ways in within the home hex carry no bearing as data: the province's side (countries.json's side) is said only in the track's name ("the north track toward Merrowdale"), so the hex view (OR-9204; asks/2026-12-16-hex-zoom.md: the world map zoomed into one hex, topology first, then mapped onto the hex's space) cannot draw the way to Merrowdale on the wild's north side without parsing words | the reach helper, 21 December (doc/architecture/mission-22/beta/reach.md (archived: docs-prune-2026-12-28), what the hex view would draw)
+    Status: open (21 Dec): acceptance: each way within the hex declares its bearing as a fact the world map's hex layer reads (and its kind, a way in to an adventure, as a fact rather than the id's way_ prefix); a spec reads both on s0
+    When: M22-beta, World

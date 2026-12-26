@@ -32,8 +32,11 @@ describe('the crown of the first king, sold', () => {
     await take(r, /^Talk to the Guldríce agent/);
     const coin = (w: typeof c.world) => w.number(ModuleWriter.call('quantity', 'party', 'gold'));
     const before = coin(c.world);
-    // Sold under his Trade (the talk's question, OR-1451).
+    // Sold under his Trade (the talk's question, OR-1451), each among the four led with (CL-64).
+    const led = () => r.said().offer.primary.map(o => o.label);
+    expect(led()).toContain('Trade');
     await take(r, /^Trade$/);
+    expect(led().some(l => /^Sell the crown of the first king to the Guldríce agent/.test(l))).toBe(true);
     expect(said(await take(r, /^Sell the crown of the first king to the Guldríce agent/)).scene.lines.join(' '))
       .toContain('pays you 380 coin');
     expect(c.world.test(ModuleWriter.call('won', 'region__w8_rivals'))).toBe(true);

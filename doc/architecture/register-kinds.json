@@ -5502,6 +5502,18 @@
    "was": "defect",
    "pri": "P2",
    "why": "26 Dec, triage (DR-466): its faults are mended or held by rows of their own (OR-7545, OP-04); what is left is a rule to choose."
+  },
+  "CP-03": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): no plate shows an empty square now (a thing with none is drawn with no picture); what is left is art to commission."
+  },
+  "OR-9521": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): the hex view's data, wanted by OR-9204; nothing told today is untrue for the want of it."
   }
  },
  "blockedBy": {
