@@ -1,4 +1,5 @@
-import { type Call, type Module, type Predicate, type Wanted, type World, Bearing, ModuleWriter, QueryIndex } from 'kyr-lang';
+import { type Call, type Module, type Predicate, type Wanted, type World, Bearing, ComputedRelations, ModuleWriter,
+  QueryIndex } from 'kyr-lang';
 import { Bringing } from './bringing';
 
 // Where a condition asks several things of whoever answers it (`sworn(?w, party) and healer(?w)`), what is waited on is
@@ -12,8 +13,28 @@ export class ProcessAnswers {
       ? [[a, moved.args[i]!] as const] : []));
     // More of a measure (votes for the motion) may be wanted always: it is no fact that holds already.
     const { rest, ...fact } = x, open = x.way !== 'down' && (at.world.measures(x.name) || !at.world.test(fact));
-    return rest!.every(p => this.answers(at, ModuleWriter.conditionCalls(p, c => this.said(as, c)), open))
-      ? this.said(as, fact) : undefined;
+    const parts = rest!.flatMap(p => this.alone(ModuleWriter.conditionCalls(p, c => this.said(as, c))) ?? []);
+    return parts.every(p => this.answers(at, p, open)) ? this.said(as, fact) : undefined;
+  }
+  // A part as it can be asked by itself: without its comparisons with somebody only another part names (`distinct(?b,
+  // ?c)`, ?c the company that stands there), who is nobody yet, and whom the world refuses to compare (OR-11771).
+  // named: whom what is asked together with it names.
+  private static alone(p: Predicate, named: readonly string[] = []): Predicate | undefined {
+    const known = [...named, ...this.names(p)];
+    if (p.kind === 'not') {
+      const value = this.alone(p.value, known);
+      return value && { ...p, value };
+    }
+    if (p.kind === 'and' || p.kind === 'or') {
+      const left = this.alone(p.left, known), right = this.alone(p.right, known);
+      return left && right ? { ...p, left, right } : p.kind === 'and' ? left ?? right : undefined;
+    }
+    return p.kind === 'call' && ComputedRelations.has(p.name) && p.args.some(a => a.startsWith('?') && !known.includes(a))
+      ? undefined : p;
+  }
+  private static names(p: Predicate): string[] {
+    return p.kind === 'and' ? [...this.names(p.left), ...this.names(p.right)]
+      : p.kind === 'call' && !ComputedRelations.has(p.name) ? p.args.filter(a => a.startsWith('?')) : [];
   }
   private static said<C extends Call>(as: ReadonlyMap<string, string>, c: C): C {
     return { ...c, args: c.args.map(a => as.get(a) ?? a) };

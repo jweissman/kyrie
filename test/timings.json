@@ -1909,6 +1909,7 @@
     "test/small/paintings-season.test.ts": 5,
     "test/small/parley.test.ts": 1478,
     "test/small/parse-store-opened.test.ts": 332,
+    "test/small/part-asked-alone.test.ts": 900,
     "test/small/parts-asked-names.test.ts": 329,
     "test/small/payoff.test.ts": 946,
     "test/small/pedlar-hurt.test.ts": 1300,
