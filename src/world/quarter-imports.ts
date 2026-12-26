@@ -8,32 +8,19 @@ import type { BundleRequest } from '../campaign/module-bundle';
 // where the town has no such quarter, to its green, as before.
 export class QuarterImports {
   private static readonly asked = /^(.*)\.(\w+?)_([a-z]+)_quarter$/;
-  private static readonly heart = /heartOf\((\w+?)_q_([a-z]+), (\w+)\)/g;
-  // Each request's quarter imports bound, by the country's files under root (its region's, text or values alike).
-  static bind(requests: readonly BundleRequest[], files: Record<string, string>, root: string): void {
-    const hearts = new Map<string, string>(), own = `${root}/region/`;
-    for (const [path, text] of Object.entries(files)) {
-      if (!path.startsWith(own)) { continue; }
-      for (const m of text.matchAll(this.heart)) { hearts.set(`${m[1]}_${m[2]}`, m[3]!); }
-    }
-    const bound = new Set<string>(), heartIds = new Set([...hearts.values()].filter(h => !h.endsWith('_green')));
+  // Each request's quarter imports bound, by where each quarter is come into at (hearts: s1_edge, s1_fields); and the
+  // hearts bound to, which the country's module then exports, so that a scenario's module may import them.
+  static bind(requests: readonly BundleRequest[], hearts: Record<string, string>): Record<string, string> {
+    const bound: Record<string, string> = {};
+    const apart = new Set(Object.values(hearts).filter(h => !h.endsWith('_green')));
     for (const r of requests) {
       for (const [name, value] of Object.entries(r.imports ?? {})) {
         const m = this.asked.exec(value);
-        if (m) { r.imports![name] = `${m[1]}.${hearts.get(`${m[2]}_${m[3]}`) ?? `${m[2]}_green`}`; }
-        // Bound now or on the country's first writing (the inn's count writes it again).
+        if (m) { r.imports![name] = `${m[1]}.${hearts[`${m[2]}_${m[3]}`] ?? `${m[2]}_green`}`; }
         const id = r.imports![name]!.split('.').at(-1)!;
-        if (heartIds.has(id)) { bound.add(id); }
+        if (apart.has(id)) { bound[id] = id; }
       }
     }
-    this.exported(files, `${own}module.json`, bound);
-  }
-  // The hearts bound to, exported by the country's module, so that a scenario's module may import them.
-  private static exported(files: Record<string, string>, manifest: string, hearts: Set<string>): void {
-    const text = files[manifest];
-    if (!hearts.size || !text) { return; }
-    const m = JSON.parse(text) as { exports?: Record<string, string> };
-    m.exports = { ...m.exports, ...Object.fromEntries([...hearts].map(h => [h, h])) };
-    files[manifest] = JSON.stringify(m);
+    return bound;
   }
 }

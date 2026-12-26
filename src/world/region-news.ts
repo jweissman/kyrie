@@ -12,16 +12,12 @@ import tables from '../../data/generation/scenes/traffic.json';
 // Whom a stranger asks what the matter is.
 export type Asked = 'innkeeper' | 'merchant' | 'priest';
 export class RegionNews {
-  // The gossip is the teller's own, drawn for them, and while a country is written (see writing), none that anyone in
+  // The gossip is the teller's own, drawn for them, and while a country is written (see begin), none that anyone in
   // it has told already, of that place or another of its kind, while there are others: two travellers come from one
   // place told the same, word for word, and two places had the same rumour but for the name (NAR-04).
   // One who tells of a place again tells the same news of it.
   private static readonly told = new WeakMap<Region, Map<string, string>>();
-  static writing<T>(region: Region, write: () => T): T {
-    this.begin(region);
-    try { return write(); } finally { this.end(region); }
-  }
-  // A country's writing begun and ended apart, where it is left and taken up again (RegionWriter.stepped).
+  // A country's writing begun and ended (RegionWriter.stepped).
   static begin(region: Region): void { this.told.set(region, new Map()); }
   static end(region: Region): void { this.told.delete(region); }
   static of(region: Region, s: Settlement, teller = ''): Record<string, string> {

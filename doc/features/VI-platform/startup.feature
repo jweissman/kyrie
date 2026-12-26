@@ -651,7 +651,8 @@ Feature: Start-up and loading
       checked 1.0, its files parsed 0.65, the memory given back 0.58, the first frame 0.49, the world begun 0.48, and
       no one function of the game's own above 3 parts in a hundred
     Note: the country is written once and its count again (RegionUntold, 3 December), not twice whole: timed at the
-      terminal on 28 December for s0, s4 and kite, on a busy machine, 2.3, 1.7 and 1.1 s and then 0.34, 0.34 and 0.57
+      terminal on 28 December for s0, s4 and kite, on a busy machine, 2.3, 1.7 and 1.1 s and then 0.34, 0.34 and 0.57. Since
+      26 December it is written once (OR-11296)
     How: the first writing, by its largest parts; its people placed as they are come to; then what is left of the second
     When: M22-beta, Instruments
 
@@ -1107,24 +1108,20 @@ Feature: Start-up and loading
 
   @OR-11296 @P2 @requirement
   Scenario: A country's stories are placed before its texts are written
-    Wanted: A country is written whole, read back, its stories placed, and its rumours written again. Its commitments
-      (RegionLedger) give the stories what they read of the written country, so that the placing needs no writing | a
-      review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
-    Status: open (25 Dec; 26 Dec: raised to P2, a start's speed being the one exit condition of it unmet, DR-437).
-      Measured on s0, a1 and kite: the second writing costs 93, 169 and 145 ms of starts of 4.3 to 5.8 seconds, 2 to 4 in a
-      hundred; the placing between the two, 327 to 505, is asked for either way. Beside it, what a country declares is
-      said as JSON (9 MB), hashed and read back within the one start, about 100 ms on s0's profile. Read
-      again 26 Dec (maturity-1226) on ten seeds, each country drawn and placed twice: what DR-439 asks to be compared
-      (placements, slots, commitments in order, refusals, the trace, modules, the rumour) is all in RegionHeld's result and
-      agrees byte for byte, so the comparison can be made today. None of the ten refuses a placement, so refusals want a case
-      of their own. The second writing is 66 to 167 ms on eight seeds and is not made on iscoed and s22, nor for a second
-      life into a country kept. The typed facts there are (RegionLedger) say no rooms, ways or adjacencies, which the
-      placing reads of the written country: 500 to 700 rooms and 2,000 to 2,700 ways
-    How: one generated region given to the composition's ledger as typed values, the planner, the kits' order, the keyed draws,
-      the refusals and the binder as they are. Held beside the present way on ten seeds: identities, commitments in their
-      order, slots, refusals and reasons, modules, and the inn's last rumour (a count of placements would miss a keeper
-      exchanged), and one placement made impossible on purpose, refused with the same reason both ways, the ten seeds
-      refusing none. Then the country is written once. For the boundary, not for speed; after OR-11899 (DR-470)
+    Spec: test/small/typed-placement.test.ts
+    In: kits placed against a country as its writers declare it
+    Test: are placed and refused as against its module read back, for the same reasons, and none of it is read
+    Status: closed (26 Dec, typed-placement-1226): a drawn country's rooms, ways, company, exports and commitments are
+      values its writers' lines already hold (CountryPlaces), given to the ledger as they are (Geography.read,
+      Composition.expand); its kits are placed against them, and then its module is filed, once, with what the inns
+      count. The second writing is gone, and what kept its parts (RegionUntold). A campaign loaded from its files still
+      reads the country's module, by the same planner. The two ways are held the same on ten seeds, and on the oubliette's
+      start, its rooms said as Kyr as every stock opening's are (test/inn-count-held): placements and what is bound,
+      commitments in their order, the trace, refusals and reasons, modules, and what the inns say; and one kit no place
+      can hold is refused with the same words. Every file of twenty worlds is what it was, five of them from the stock
+      openings. Before and after on s0, a1 and kite, five starts each in turn on a busy machine, medians: the world's
+      making 1365, 1395 and 1330 ms, and then 1187, 1120 and 1073; the whole start 4255, 4702 and 4814, and then 4221,
+      4563 and 4315, within the spread of the runs. For the boundary (DR-470)
     When: M22-beta, Instruments
 
   @OR-11897 @P2 @requirement

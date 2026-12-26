@@ -83,11 +83,11 @@ export class CommunityWriter {
   // They work for their living: a painting of their work whose sitter is of the gentry (the herbalist is a lady at
   // her cabinet) is not theirs, and one of a middling or working sitter is (the follow-up review saw richly dressed
   // sitters given working roles).
-  // Paintings hung afresh: a country written again (its inn's count after the kits are placed: WorldAssembler.held)
-  // hangs what it hung the first time, not what was left over from it.
+  // Paintings hung afresh: a country whose lines are made again (RegionWriter.lines) hangs what it hung the first
+  // time, not what was left over from it.
   static afresh(region: Region): void { this.portraits.delete(region); }
   // The paintings a country's people hang so far, apart (a copy); and a country's hung as those were, for lines kept
-  // and taken up instead of written again (RegionWriter.body): whoever is painted after them is painted as after the
+  // and taken up instead of written again (RegionWriter.own): whoever is painted after them is painted as after the
   // lines written.
   static hung(region: Region): Portraits | undefined { return this.portraits.get(region)?.copy(); }
   static hang(region: Region, portraits: Portraits | undefined): void {

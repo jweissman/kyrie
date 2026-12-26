@@ -36,8 +36,8 @@ export type Stage =
   // into it (the company's part, the start's modules, the kits), everyone's facts settled once the last is in, and the
   // joined whole checked.
   | 'drawing' | 'placed' | 'country' | 'company' | 'settle' | 'joined'
-  // A country's texts written (CountryWritten.write): twice in a start where an inn's count tells of what the kits
-  // made their own (OR-11296).
+  // A country written, in its two steps (CountryWritten): its lines made and its places read of them, and then, its
+  // kits placed, its module filed.
   | 'written'
   // The campaign made of the country's own module, as the first is in (CampaignAssembly.country).
   | 'made'

@@ -131,15 +131,15 @@ export class WorldAssembler {
     const framework = options.framework === null ? [] : await this.framework(base, region, options.framework);
     const company = { size: party.length, contacts, ...WorldStart.started(told, origin && party[0]) };
     const kept = options.countries;
-    const at = CountryWritten.write(region, { files, root, placements, company, vocabulary, kept, modules });
-    // What the inn's count says of the places the kits make their own, written once they are placed (FH-24).
-    const written = new OverlayBundleSource(base, files);
+    // Its kits placed against its rooms and ways as its writers declare them, and then its module filed, with what the
+    // inn's count says of the places the kits make their own (FH-24; OR-11296).
+    const written = new CountryWritten(region, { root, placements, company, vocabulary, kept, modules });
+    const drawn = written.places(), beside = new OverlayBundleSource(base, files);
     const listed = [...modules, ...life, ...framework.map(k => ({ ...k, optional: true }))];
-    const held = await RegionHeld.of(region, listed, { seed, path, source: written, vocabulary, kept, files: at });
+    const held = await RegionHeld.of(region, listed, { seed, path, source: beside, vocabulary, kept, country: drawn,
+      key: written.key });
     region.told = held.told;
-    if (Object.keys(region.told).length) {
-      CountryWritten.write(region, { files, root, placements, company, vocabulary, kept, modules });
-    }
+    written.file(files);
     if (options.memorial) { Memorials.remember(options.memorial, files, `${root}/region`); }
     // Its stories' people drawn apart from its own people's names (OR-418: see StoryCasts).
     const names = StoryPeople.held(region, files, `${root}/region/`);

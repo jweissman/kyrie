@@ -503,7 +503,7 @@ Classify each writer by its actual inputs:
 
 Move country-only decisions into reusable country material. Keep company-dependent decisions separate.
 
-Be careful here. The existing [RegionUntold](../../../../../src/world/region-untold.ts) already reuses much of the first writing when the count changes. The relevant remaining target is the first writing and its genuinely repeated portions.
+Be careful here. The existing RegionUntold (src/world/region-untold.ts) already reuses much of the first writing when the count changes. The relevant remaining target is the first writing and its genuinely repeated portions.
 
 **Exit criterion:** After correcting the benchmark, the held configuration improves both time to the first frame and time to the first answered input relative to eager installation, without increasing later interaction tails or retained memory.
 

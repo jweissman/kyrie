@@ -12,7 +12,7 @@ import { CountryPlaces } from '../../src/world/country-places';
 // read, are placed as against its module read back: the same places, refusals and reasons, commitments in their order
 // and hours. A country of two towns and a moor between them, who comes into it filed apart with a room of their own
 // said as Kyr (as the oubliette's are), and three kits: one placed, one no place can hold, and one that asks for a
-// place already taken. The same of ten drawn countries is test/placed-two-ways'.
+// place already taken. The same of ten drawn countries is test/inn-count-held'.
 const by = { generator: 'typed-placement', construct: 'a country' }, vocabulary = Content.vocabulary();
 const place = (id: string, kind: string, parent?: string) =>
   ModuleSource.place(by, { id, name: id, kind, ...parent ? { parent } : {} });

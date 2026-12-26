@@ -56,7 +56,7 @@ describe('a country kept for the lives after it', () => {
         .toEqual([[], true]);
       expect(made.includes('region')).toBe(true);
       // Its files, and the kits placed against them, taken up as they were kept for Wenna, whose company was the same
-      // (RegionWriter.written, RegionHeld): placed again only for the life begun whole.
+      // (CountryWritten, RegionHeld): placed again only for the life begun whole.
       expect([placings, placed.mock.calls.length > 0]).toEqual([0, true]);
       expect(kept.files).toEqual(whole.files);
       expect(kept.digest).toBe(whole.digest);

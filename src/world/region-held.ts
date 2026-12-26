@@ -1,6 +1,7 @@
 import type { BundleSource } from '../campaign/bundle-source';
 import type { CountryCache } from '../campaign/country-cache';
-import { Composition, type Composed, type ManifestEntry } from './compose/composition';
+import { Composition, type Composed, type DrawnCountry } from './compose/composition';
+import type { ManifestEntry } from '../ports/realiser';
 import { Costs } from '../costs';
 import { Ledger, type Commitment } from './compose/ledger';
 import type { WaysKept } from './compose/region-ways';
@@ -11,19 +12,21 @@ import { TextHash, type VocabularyContext } from 'kyr-lang';
 
 // What the kits' placements have made their own of the sites an inn's count tells of, and what the count says of
 // each (FH-24: an inn had named the hobs' hold as an old place, and no more, its count written with the country before
-// the kits were placed). The kits are placed here as the campaign places them when it loads: against the country as
-// written, with the same seed, so on the same ledger the same places; the count is written after (WorldAssembler),
-// and the campaign loads with this composition (Composition.keep).
-// Kept by the countries a player's starts keep (kept: CountryCache), never by the process, where the country's module
-// was written as one kept (files: their key, RegionWriter.write): the kits read nothing else of a world but its
-// manifest's entries and their own files, so the same entries against the same files are placed the same, and a
-// second life into the country had placed them all again (a sixth of a second: every distance between its places).
+// the kits were placed). The kits are placed here as the campaign places them when it loads, with the same seed, but
+// against the country as its writers declare it (country), none of it filed: its rooms, its ways and what is fixed of
+// it are what a reading of its files would give (test/inn-count-held), so on the same ledger the same places. The
+// count is said as the country is filed after (WorldAssembler), and the campaign loads with this composition
+// (Composition.keep).
+// Kept by the countries a player's starts keep (kept: CountryCache), never by the process, where the country is kept
+// by a key (CountryWritten.key): the kits read nothing else of a world but its manifest's entries and their own files,
+// so the same entries against the same country are placed the same, and a second life into the country had placed them
+// all again (a sixth of a second: every distance between its places).
+interface At { seed: string; source: BundleSource; vocabulary: VocabularyContext; country: DrawnCountry;
+  kept?: CountryCache | undefined; key?: string | undefined }
 export class RegionHeld {
   static of(...a: Parameters<typeof RegionHeld.held>) { return Costs.timed('placed', () => this.held(...a)); }
   private static async held(region: Region, listed: ManifestEntry[],
-    at: { seed: string; path: string; source: BundleSource; vocabulary: VocabularyContext;
-      kept?: CountryCache | undefined; files?: string | undefined }):
-    Promise<{ told: Record<string, string>; composed?: Composed }> {
+    at: At & { path: string }): Promise<{ told: Record<string, string>; composed?: Composed }> {
     if (!listed.some(e => Composition.isKit(e))) { return { told: {} }; }
     // Read as the campaign's manifest is read (ModuleBundle.campaign): each path from the manifest's own.
     const { path, source } = at, entries = listed.map(m => Composition.isKit(m) ? m
@@ -36,12 +39,11 @@ export class RegionHeld {
     }
     return { told, composed };
   }
-  private static async composed(entries: ManifestEntry[], at: { seed: string; source: BundleSource;
-    vocabulary: VocabularyContext; kept?: CountryCache | undefined; files?: string | undefined }): Promise<Composed> {
-    const { seed, source, vocabulary, kept, files } = at;
-    if (!kept || !files) { return this.expand(entries, at); }
+  private static async composed(entries: ManifestEntry[], at: At): Promise<Composed> {
+    const { seed, source, vocabulary, kept } = at;
+    if (!kept || !at.key) { return this.expand(entries, at); }
     const made = this.made.get(kept) ?? this.made.set(kept, new Map()).get(kept)!;
-    const key = TextHash.of(JSON.stringify([files, seed, vocabulary.id, entries]));
+    const key = TextHash.of(JSON.stringify([at.key, seed, vocabulary.id, entries]));
     const had = made.get(key) ?? await this.read(kept, key, { source, vocabulary })
       ?? this.write(kept, key, await this.expand(entries, at));
     made.set(key, had);
@@ -52,9 +54,8 @@ export class RegionHeld {
   }
   private static readonly made = new WeakMap<CountryCache, Map<string, Composed>>();
   // The kits placed (counted as a campaign's are: Costs' kits).
-  private static expand(entries: ManifestEntry[], { seed, source, vocabulary }: { seed: string; source: BundleSource;
-    vocabulary: VocabularyContext }): Promise<Composed> {
-    return Costs.timed('kits', () => Composition.expand(entries, { seed, source, vocabulary }));
+  private static expand(entries: ManifestEntry[], { seed, source, vocabulary, country }: At): Promise<Composed> {
+    return Costs.timed('kits', () => Composition.expand(entries, { seed, source, vocabulary, country }));
   }
   // Kept on disk beside the country where the keeping has a store (OR-7850: a quarter of a second of a life set out
   // into a country kept, every kit placed again): its modules, placements and refusals, the trace, and the ledger's

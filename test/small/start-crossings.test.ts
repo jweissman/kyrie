@@ -22,7 +22,7 @@ const crossings: { name: string; at?: [string, RegExp]; closed?: string }[] = [
     at: ['src/world/story-people.ts', /kin\?\.folk \? \{ folk: kin\.folk/] },
   { name: 'contacts, a company with no origin, read by each placement\'s word',
     at: ['src/world/scenario-word.ts', /at: \{ region: Region; contacts: Contact\[\] \}/] },
-  { name: 'the inn\'s count, which reads the start\'s modules and writes the country again',
+  { name: 'the inn\'s count, which says what kits placed among the start\'s modules made their own',
     at: ['src/world/world-assembler.ts', /RegionHeld\.of\(region, listed,/] },
   { name: 'a kin origin\'s name, the drover\'s household\'s',
     at: ['src/world/origins.ts', /own: member\.name, as \}\)\.you/] },

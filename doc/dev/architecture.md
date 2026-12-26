@@ -182,7 +182,10 @@ three steps:
 1. **Draw the country:** `WorldAssembler.assemble` (`src/world/world-assembler.ts`). Deem generates the region
    (`data/generation`); scenarios are selected from the library by the contexts they declare; each is bound to the
    region's places, given the sites it needs (kits placed by `src/world/compose/composer.ts`), and spread by word of
-   mouth. The output is an ordinary campaign manifest over generated and authored modules.
+   mouth. The country is written once, in two steps (`src/world/country-written.ts`): its lines are made, and the rooms,
+   ways and commitments they declare are given as values to the ledger the kits are placed against
+   (`src/world/country-places.ts`, `Geography.read`); then its module is filed, its inns telling of what the kits took.
+   The output is an ordinary campaign manifest over generated and authored modules.
 2. **Compose the campaign:** `PlaySession.start` → `Campaign.load` → `CampaignAssembly` (2.2). The country's part is
    cached per seed (`CountryCache`), so a second life on the same seed installs only the company's.
 3. **Ready the borders:** attach a `Frontier` (`src/world/frontier.ts`) as the session's expander, which draws the

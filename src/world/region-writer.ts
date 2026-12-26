@@ -41,7 +41,6 @@ import { SettlementWriter } from './settlement-writer';
 import { RegionRecruits } from './region-recruits';
 import { KyrTemplates } from './kyr-template';
 import { CommunityWriter } from './community/community-writer';
-import { RegionUntold } from './region-untold';
 import { RegionChart } from './region-chart';
 import { RegionQuarters } from './region-quarters';
 import { ModuleCanon } from '../campaign/module-canon';
@@ -120,7 +119,7 @@ export interface Region extends Naming {
   // The debt's chain where it is fixed, not drawn (see DebtShapes).
   chain?: string | undefined;
   // What an inn's count of the old places says of a site a kit's placement has made its own, by the site's id
-  // (Placement.told; see WorldAssembler.held).
+  // (Placement.told; see RegionHeld).
   told?: Record<string, string>;
 }
 // The region's people who pass news on, by the channel they carry it through.
@@ -140,6 +139,20 @@ export interface Contact {
   // What the contact has heard that brought the member here: a rumour of one of the region's troubles.
   concern?: string;
 }
+
+// Who comes into a country, the sites its stories have taken, and the words it is written in.
+interface Comers { company: Company | null; taken: Record<string, string>; vocabulary: VocabularyContext }
+// kept: the countries a player's starts keep, by which its own lines are kept for the lives after.
+interface Making extends Comers { kept?: CountryCache | undefined }
+// A country's own lines, but for what its inns count of the country round (RegionRumours), which stands between these
+// two and is said as the country is filed; and with them the deep under its woods and who comes into it.
+interface OwnLines { ahead: string[]; rest: string[] }
+export interface RegionLines extends OwnLines { deep: string[]; company: string[] }
+// A country's manifest, or its company's part's: what each exports, and what is fixed of it for the kits.
+interface RegionManifest { version: 1; source: string[]; rules: readonly string[]; globals: string[]; canon: string[];
+  imports?: string[]; roles?: Record<string, { type: string }>; exports: Record<string, string>;
+  assembly: { commitments: string[][] }; chart?: object }
+export interface RegionManifests { country: RegionManifest; comers?: RegionManifest }
 
 export class RegionWriter {
   static readonly id = RegionIds.region;
@@ -162,7 +175,8 @@ export class RegionWriter {
   static source(region: Region, company: Company | null, taken: Record<string, string>,
     vocabulary: VocabularyContext): string {
     // One text whole (a fixture, an author's look): what was declared as values written as its Kyr.
-    const own = this.body(region, taken, vocabulary);
+    const { ahead, rest } = Turns.whole(this.stepped(region, taken, vocabulary));
+    const own = [...ahead, ...RegionRumours.lines(region), ...rest];
     const body = ModuleSource.text([...own, ...this.deep(region, company),
       ...RegionQuarters.repointed(region, own, this.company(region, company))]);
     return [this.head(this.id, region.name), ...body, '}'].join('\n');
@@ -175,23 +189,35 @@ export class RegionWriter {
   // failed on it).
   static files(region: Region, company: Company | null, taken: Record<string, string>, vocabulary: VocabularyContext):
     Record<string, string> {
-    CommunityWriter.afresh(region);
-    // (Its templates' sections filled as values: ModuleSource.written.)
-    const body = ModuleSource.written(() => this.body(region, taken, vocabulary));
-    return Object.fromEntries(Turns.whole(this.filed(region, company, body, { taken, vocabulary })));
+    return this.filed(region, this.lines(region, { company, taken, vocabulary }));
   }
-  // The module's files a file at a time, of a country beyond the first the loop given its turns between them, and
-  // between its writers (Turns): what files writes, the same.
+  // A country's lines, as values where they can be (its templates' sections filled so: ModuleSource.written).
+  static lines(region: Region, at: Making): RegionLines {
+    CommunityWriter.afresh(region);
+    return this.come(region, at.company, ModuleSource.written(() => this.own(region, at)));
+  }
+  // The same of a country beyond the first, a writer at a time, the loop given its turns between them (Turns).
   static async turned(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext, turns: Turns):
-    Promise<Record<string, string>> {
+    Promise<RegionLines> {
     CommunityWriter.afresh(region);
-    const body = await turns.through(this.stepped(region, taken, vocabulary), run => ModuleSource.written(run));
-    return Object.fromEntries(await turns.through(this.filed(region, null, body, { taken, vocabulary })));
+    const own = await turns.through(this.stepped(region, taken, vocabulary), run => ModuleSource.written(run));
+    await turns.take();
+    return this.come(region, null, own);
   }
-  private static *filed(region: Region, company: Company | null, body: string[],
-    { taken, vocabulary }: { taken: Record<string, string>; vocabulary: VocabularyContext }):
-    Generator<void, [string, string][]> {
+  // The deep under its woods and who comes into it, written after its own lines.
+  private static come(region: Region, company: Company | null, own: OwnLines): RegionLines {
+    return { ...own, deep: company ? [...ModuleSource.written(() => this.deep(region, company)), ...this.told('beyond')] : [],
+      company: RegionQuarters.repointed(region, [...own.ahead, ...own.rest],
+        ModuleSource.written(() => this.company(region, company))) };
+  }
+  static filed(region: Region, lines: RegionLines): Record<string, string> {
+    return Object.fromEntries(Turns.whole(this.filing(region, lines)));
+  }
+  // The module's files, a file at a time: what its inns count of the country round said here, once the kits placed in
+  // it have made some of those places their own (region.told).
+  static *filing(region: Region, lines: RegionLines): Generator<void, [string, string][]> {
     const head = this.head(this.id, region.name), parts: string[][] = [[]], out: [string, string][][] = [];
+    const body = [...lines.ahead, ...ModuleSource.written(() => RegionRumours.lines(region)), ...lines.rest];
     const own = body.filter(l => ModuleSource.ownKind(l));
     // A file ends only where a statement does: a rule whose words come on the line after its condition had been cut
     // between them (a rover's coming, 11 November: the drowned stair's country failed to parse).
@@ -212,29 +238,11 @@ export class RegionWriter {
     // Who comes in is written so too (the undertown's sections, filled as values: OR-1900), as a module of its own
     // installed as a part of the country's (RegionWriter.part); the country names the company it stands in for as
     // the one a country beyond does, after the deep under its woods (deep.kyr).
-    const named = [...parts.map((lines, i) => [i ? `region-${i + 1}.kyr` : 'region.kyr', lines] as const),
-      ...company ? [['deep.kyr', [...ModuleSource.written(() => this.untoldPart(region, 'deep', { taken, vocabulary },
-        () => this.deep(region, company))), ...this.told('beyond')]] as
-        [string, string[]]] : [],
-      ['company.kyr', RegionQuarters.repointed(region, body, ModuleSource.written(() => this.company(region, company)))] as const];
-    // (Each as it was made of the same lines, where the country is written again: RegionUntold.)
-    const as = this.untold ?? new RegionUntold(), file = this.file.bind(this, head);
-    for (const [name, lines] of named) { yield; out.push(as.file(region, name, lines, file)); }
+    const named = [...parts.map((p, i) => [i ? `region-${i + 1}.kyr` : 'region.kyr', p] as const),
+      ...lines.deep.length ? [['deep.kyr', lines.deep] as const] : [], ['company.kyr', lines.company] as const];
+    for (const [name, said] of named) { yield; out.push(this.file(head, name, said)); }
     return out.flat();
   }
-  // The module's files, kept whole (CountryWritings) as the country's own lines are (body), for a country as it stands
-  // and a company come into it alike (its size, contacts, coin and start, never who they are): the company's part had
-  // been written again for every life, the same text each time (the undertown under a home, its outskirts and room: a
-  // tenth of a second, twice where the inn's count writes the country again). Said by the key they are kept by, which
-  // what is read of them alone may be kept by (RegionHeld).
-  private static written(region: Region, company: Company | null, taken: Record<string, string>,
-    vocabulary: VocabularyContext): { files: Record<string, string>; key?: string } {
-    const kept = this.keeping;
-    if (!kept || !company) { return { files: this.files(region, company, taken, vocabulary) }; }
-    const key = TextHash.of(JSON.stringify([region, company, taken, vocabulary.id, ModuleSource.mode]));
-    return { files: this.wholes.take(kept, key, region, () => this.files(region, company, taken, vocabulary)), key };
-  }
-  private static readonly wholes = new CountryWritings<Record<string, string>>('files', files => ({ ...files }));
   // One file of the module: its text, and what was declared beside it as values (with their Kyr, for inspection).
   private static head(id: string, name: string) { return `Module ${id} ${JSON.stringify(name)} {`; }
   // A site unearthed in a country already installed. Keep its template declarations beside its Kyr
@@ -259,63 +267,26 @@ export class RegionWriter {
     return [...line.replace(/"(?:[^"\\]|\\.)*"/g, '')].reduce((n, c) => n + (c === '{' ? 1 : c === '}' ? -1 : 0), 0);
   }
   // The country's own lines, written once for a country as it stands (the same whoever comes into it: OR-4544), each
-  // caller its own copy; written again for a country otherwise (a letter home read at a scrivener's, the inn's count).
-  // Kept only by the countries a player's starts keep (CountryWritings), with how they were written (as their Kyr, as
-  // values) and by which words.
-  private static body(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
-    const kept = this.keeping;
-    if (!kept) { return this.lines(region, taken, vocabulary); }
+  // caller its own copy. Kept only by the countries a player's starts keep (CountryWritings), with how they were
+  // written (as their Kyr, as values) and by which words.
+  private static own(region: Region, { taken, vocabulary, kept }: Making): OwnLines {
+    if (!kept) { return Turns.whole(this.stepped(region, taken, vocabulary)); }
     const key = TextHash.of(JSON.stringify([region, taken, vocabulary.id, ModuleSource.mode]));
-    return this.bodies.take(kept, key, region, () => this.lines(region, taken, vocabulary));
+    return this.owns.take(kept, key, region, () => Turns.whole(this.stepped(region, taken, vocabulary)));
   }
-  private static lines(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
-    return RegionNews.writing(region, () => this.parts(region, taken, vocabulary));
-  }
-  // The same lines, a writer at a time.
+  private static readonly owns = new CountryWritings<OwnLines>('lines',
+    ({ ahead, rest }) => ({ ahead: [...ahead], rest: [...rest] }));
+  // A writer at a time, and then each town's quarters, by the places it was written with (see RegionQuarters): its
+  // places in another quarter opening off that quarter's heart, not off the green.
   private static *stepped(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext):
-    Generator<void, string[]> {
+    Generator<void, OwnLines> {
     RegionNews.begin(region);
     try {
-      return RegionQuarters.laidOut(region, yield* Turns.gathered(this.allLines(region, taken, vocabulary)));
+      const ahead = yield* Turns.gathered(CountryLines.before(region, taken));
+      const rest = yield* Turns.gathered(CountryLines.after(region, taken, vocabulary));
+      const laid = RegionQuarters.laidOut(region, [...ahead, ...rest]);
+      return { ahead: laid.slice(0, ahead.length), rest: laid.slice(ahead.length) };
     } finally { RegionNews.end(region); }
-  }
-  private static *allLines(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext):
-    Generator<string[], void> {
-    yield* CountryLines.before(region, taken);
-    yield RegionRumours.lines(region);
-    yield* CountryLines.after(region, taken, vocabulary);
-  }
-  // The keeping the files being written are written for (write's `kept`), for as long as they are written.
-  private static keeping?: CountryCache;
-  // And what of the country's lines an inn's count leaves as they were (RegionUntold), by its key: kept by the files
-  // written into, which are one world's assembling (WorldAssembler.built writes its country into them twice).
-  private static untold?: RegionUntold;
-  private static untoldKeyed?: string;
-  private static readonly untolds = new WeakMap<Record<string, string>, RegionUntold>();
-  // A part of the country's lines, taken up as it was written where the keeping has it (RegionUntold), else written.
-  private static untoldPart(region: Region, name: string,
-    at: { taken: Record<string, string>; vocabulary: VocabularyContext }, write: () => string[]): string[] {
-    const untold = this.untold;
-    if (!untold) { return write(); }
-    this.untoldKeyed ??= RegionUntold.key(region, at.taken, at.vocabulary.id, ModuleSource.mode);
-    return untold.part(region, this.untoldKeyed, name, write);
-  }
-  private static readonly bodies = new CountryWritings<string[]>('lines', lines => [...lines]);
-  // The country's lines: what an inn's count says (RegionRumours) between what it does not change, which is taken up
-  // as it was written where the country is written again for the count alone (RegionUntold).
-  private static parts(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
-    const lines = [...this.untoldPart(region, 'before', { taken, vocabulary }, () => this.before(region, taken)),
-      ...RegionRumours.lines(region),
-      ...this.untoldPart(region, 'after', { taken, vocabulary }, () => this.after(region, taken, vocabulary))];
-    // Each town's quarters, by the places it was written with (see RegionQuarters), a value's by its Kyr: its places
-    // in another quarter opening off that quarter's heart, not off the green.
-    return RegionQuarters.laidOut(region, lines);
-  }
-  private static before(region: Region, taken: Record<string, string>): string[] {
-    return Turns.lines(CountryLines.before(region, taken));
-  }
-  private static after(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
-    return Turns.lines(CountryLines.after(region, taken, vocabulary));
   }
   // The notice of the troubles of the town the company begins in, for an origin that sends it there (Origins.unhired).
   private static notice(region: Region, company?: Company): string[] {
@@ -385,36 +356,25 @@ export class RegionWriter {
   // is told about it: the terrain, which rooms are on the roads, what kind each site is and which a scenario took.
   // A region beyond the first imports the one company from the first. Every one is a country of Imbar, the world's
   // own (data/imbar), as the authored countries beyond its marches are: the road over a march is no planar crossing.
-  // The region's module written into a world's files: its manifest and its parts.
-  // A country with a company of its own writes the company's part apart (company.json): its own module, installed
+  // The region's module put into a world's files: its manifest and its parts (filed).
+  // A country with a company of its own has the company's part apart (company.json): its own module, installed
   // after the country's as a part of it (ModuleExtension, OR-4544), so that the country reads the same whoever comes.
-  static write(files: Record<string, string>, root: string, region: Region,
-    at: { company: Company | null; taken: Record<string, string>; beyond?: boolean; vocabulary: VocabularyContext;
-      kept?: CountryCache }): string | undefined {
-    this.keeping = at.kept;
-    this.untold = this.untolds.get(files) ?? this.untolds.set(files, new RegionUntold()).get(files);
-    let parts: Record<string, string>, key: string | undefined;
-    try { ({ files: parts, key } = this.written(region, at.company, at.taken, at.vocabulary)); }
-    finally { this.keeping = undefined; this.untold = undefined; this.untoldKeyed = undefined; }
-    this.put(files, `${root}/region`, region, { ...at, parts });
-    return key;
-  }
-  // A country beyond the first written the same, the loop given its turns (see turned).
-  static async writeTurned(files: Record<string, string>, root: string, region: Region,
-    at: { taken: Record<string, string>; vocabulary: VocabularyContext; turns: Turns }): Promise<void> {
-    const parts = await this.turned(region, at.taken, at.vocabulary, at.turns);
-    this.put(files, `${root}/region`, region, { company: null, taken: at.taken, beyond: true, parts });
-  }
-  private static put(files: Record<string, string>, dir: string, region: Region, at: { company: Company | null;
-    taken: Record<string, string>; beyond?: boolean; parts: Record<string, string> }): void {
-    const names = Object.keys(at.parts), country = at.company ? names.filter(n => !n.startsWith('company.kyr')) : names;
-    const manifest = this.manifest(region, at.taken, at.beyond, country.filter(n => RegionWriter.readsAsKyr(n)));
-    files[`${dir}/module.json`] = JSON.stringify({ ...manifest, ...this.ir(country) });
-    if (at.company) {
-      files[`${dir}/${RegionWriter.partFile}`] = JSON.stringify({ ...this.partManifest(region, at.company),
-        ...this.ir(names.filter(n => !country.includes(n))) });
+  static put(files: Record<string, string>, dir: string, parts: Record<string, string>,
+    { country, comers }: RegionManifests): void {
+    const names = Object.keys(parts), own = comers ? names.filter(n => !n.startsWith('company.kyr')) : names;
+    files[`${dir}/module.json`] = JSON.stringify({ ...country, source: own.filter(n => RegionWriter.readsAsKyr(n)),
+      ...this.ir(own) });
+    if (comers) {
+      files[`${dir}/${RegionWriter.partFile}`] = JSON.stringify({ ...comers,
+        ...this.ir(names.filter(n => !own.includes(n))) });
     }
-    for (const [name, text] of Object.entries(at.parts)) { files[`${dir}/${name}`] = text; }
+    for (const [name, text] of Object.entries(parts)) { files[`${dir}/${name}`] = text; }
+  }
+  // The country's manifest and, where a company comes into it, its part's.
+  static manifests(region: Region, { company, taken, beyond }: { company: Company | null;
+    taken: Record<string, string>; beyond?: boolean | undefined }): RegionManifests {
+    return { country: this.manifest(region, taken, beyond),
+      ...company ? { comers: this.partManifest(region, company) } : {} };
   }
   // What a campaign's manifest says of its country made ahead of who comes (CountryCache): what its country is, and,
   // where it holds placements back, where the company begins as the country names it (the town its start is in).
@@ -448,7 +408,7 @@ export class RegionWriter {
   }
   // The company's part: what it declares that the country's other modules name (its approach, its opening, the
   // home town's workings and notice, the home town's own people), and what is fixed of those people for the kits.
-  private static partManifest(region: Region, company: Company): object {
+  private static partManifest(region: Region, company: Company): RegionManifest {
     const own = RegionPractitioners.own(region, company);
     const ids = [...this.companyIds(region, company), ...own.map(p => p.id)];
     return { version: 1, source: ['company.kyr'], rules: RegionWriter.rules, globals: ['party'],
@@ -473,7 +433,7 @@ export class RegionWriter {
     return vent ? [`${s.id}_wood_top_known`] : [];
   }
   // The country's manifest (its company's own written apart, with its part: partManifest).
-  static manifest(region: Region, taken: Record<string, string> = {}, beyond = false, sources = ['region.kyr']): object {
+  static manifest(region: Region, taken: Record<string, string> = {}, beyond = false): RegionManifest {
     const roads = RegionGeography.roads(region), ways = roads.map(r => r.way);
     const practitioners = RegionPractitioners.of(region);
     const zones = RegionGeography.atlas(region).zones;
@@ -515,7 +475,7 @@ export class RegionWriter {
       ...region.sites.map(w => ['siteKind', w.id, w.kind]), ...Object.entries(taken).map(([w, by]) => ['taken', w, by]),
       // The Empire's posting-house is no band's hold: a kit may not take it, as no scenario may.
       ...region.sites.filter(w => w.work?.imperial && !taken[w.id]).map(w => ['taken', w.id, 'empire'])];
-    return { version: 1, source: sources, rules: RegionWriter.rules, globals: ['party'],
+    return { version: 1, source: [], rules: RegionWriter.rules, globals: ['party'],
       canon: this.canon(region), ...beyond ? { imports: ['party'], roles: { party: { type: 'group' } } } : {},
       exports: Object.fromEntries([...ids.map(id => [id, id]), ...lands]), assembly: { commitments },
       chart: RegionChart.of(region, roads) };

@@ -22,7 +22,7 @@ export class Portraits {
     for (const id of kept.taken) { portraits.taken.add(id); }
     return portraits;
   }
-  // The same paintings given, to give on from apart (a country's lines kept, and written again: RegionWriter.body).
+  // The same paintings given, to give on from apart (a country's lines kept, and written again: RegionWriter.own).
   copy(): Portraits {
     const copy = new Portraits(this.held);
     for (const id of this.taken) { copy.taken.add(id); }

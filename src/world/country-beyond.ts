@@ -44,9 +44,8 @@ export class CountryBeyond {
     WorldAssembler.spread(placements, { library: [...lib, ...own, ...recurrent], base, region, contacts: [], context,
       files, root, modules });
     await turns?.take();
-    const written = { files, root, placements, modules, vocabulary: Content.vocabulary() };
-    if (turns) { await CountryWritten.turned(region, { ...written, turns }); await turns.take(); }
-    else { CountryWritten.write(region, { ...written, company: null, beyond: true }); }
+    await CountryWritten.beyond(region, files, { root, placements, modules, vocabulary: Content.vocabulary() }, turns);
+    await turns?.take();
     const names = StoryPeople.held(region, files, `${root}/region/`);
     await turns?.take();
     return { requests: modules, source: new OverlayBundleSource(base, files), region, names };
