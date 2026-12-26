@@ -19,7 +19,9 @@ describe('a riddle on the way, as the gold leads it', () => {
     const p = new HonestPlayer(s);
     // Past the door is the gate-passage: the wolves of the bailey beyond it are heard from there, and are more than a
     // lone warrior can take, so the gold goes no further in (OR-10761; it had led on into them).
-    for (let i = 0; i < 30 && s.campaign.world.one('at', 'party') !== 'region__w5_gate'; i++) {
+    // The host is heard out first, and what he tells of the town gone to (OR-11922): the door is come to at the
+    // thirty-first step.
+    for (let i = 0; i < 50 && s.campaign.world.one('at', 'party') !== 'region__w5_gate'; i++) {
       const lead = p.glanced.glance.acts[0];
       if (lead?.choice === 'exit:region__w5_gate/0:Look at the speaking door') {
         within.push(lead.inside?.map(x => x.command) ?? []);
