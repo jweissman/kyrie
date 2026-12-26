@@ -9,6 +9,7 @@ import { FightSave } from './support/fight-save';
 import { FightFit } from './support/fight-fit';
 import { OverReport } from './support/over-report';
 import { Rail } from './support/rail';
+import { WholeLines } from './support/whole-lines';
 
 // A fight fits its window (OR-4280, OR-4281, OR-4282; the owner, 29 November, at about 1744 by 887: "lots of things
 // being cut off on the right", a thief and an elf ranger against three zombies, the company's cards, the telling and
@@ -131,4 +132,15 @@ describe('a fight that fits its window', () => {
   it('its report leaves the aside its use, over it', () => answers('painted', 'over'), 240000);
   it('its report leaves the aside its use, beside the scene, in the Spectrum', () => answers('spectrum', 'beside'), 240000);
   it('its report leaves the aside its use, over it, in the Spectrum', () => answers('spectrum', 'over'), 240000);
+  // What is told of it, and what the foes mean to do, line by line (Scrolled), in both dresses.
+  it.each([[1280, 800, 'painted', 4], [390, 844, 'painted', 4], [1280, 800, 'spectrum', 4], [390, 844, 'spectrum', 4],
+    [1280, 800, 'spectrum', 3], [390, 844, 'spectrum', 3]] as const)(
+    'has every line whole at %i by %i, %s, against %i, turn after turn', async (width, height, render, foes) => {
+      if (!asked) { return; }
+      const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site,
+        query: `?render=${render}` });
+      expect(await WholeLines.turns(page, d, render === 'spectrum', foes)).toEqual([]);
+      expect(errors).toEqual([]);
+      await page.close();
+    }, 240000);
 });

@@ -25,6 +25,7 @@ import { RowDepths } from './row-depths';
 import { SecondLook } from './second-look';
 import { SceneSurface } from './scene-surface';
 import { TalkScroll } from './talk-scroll';
+import { Scrolled } from './scrolled';
 import type { Depth } from '../../../src/frame/row-depth';
 import { PageFrame } from '../page-frame';
 import type { Promoted } from '../../../src/presentation/glance-types';
@@ -201,6 +202,7 @@ export class TalkStage {
       opened.current = true;
       TalkScroll.settle(end.current, pending ? undefined : answer.current ?? first, opens);
     }, [lines.length, pending, from]);
+    Scrolled.useCueAbout(end, '.dialogue, .talk', `${lines.length}:${pending ?? ''}`);
     // The whole of it, one page (OR-149): nothing folded away above (the fold of what was said before, "Said
     // before…", had been drawn for none since; it is gone: OR-2081).
     const line = (l: TalkLine, i: number) => {
