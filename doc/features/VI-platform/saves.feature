@@ -117,7 +117,8 @@ Feature: Saving and loading
     How: one no room names any more goes once its own room has moved on and is on the disk, with whatever a stop left for
       that room; it is one room's by name, so that no other room is asked. test/room-installs holds that, a stop at either
       file, a purchase answered once across a restart, and rooms of versions 1 and 2 still read; test/room-country-lives
-      two lives in one country with the same acts offered as if never put down
+      two lives in one country with the same acts offered as if never put down; test/the-long-man-company a narrator's
+      ruling (DR-472), written once as anything else installed is
     When: M22-beta, Instruments
 
   Scenario: A room stopped as something is installed in it stands as it did, what was bought there bought once
