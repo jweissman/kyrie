@@ -1,0 +1,47 @@
+---
+id: raingourd
+title: The Rain-Gourd
+flags: oyelleHeard, given, firstWater
+---
+// What there is to do on Lantana Cay at the end of the dry, one thing at a time, each held as the one before it ends:
+// the gourd asked about and taken up, Oyelle asked down to see it poured, Tobi asked for the ledge, the gourd filled,
+// Oyelle helped down, the water poured, the rain, and Oyelle, who has seen it brought fifty times.
+
+## Glossary
+the stone is dry: state(stone, dry)
+the stone is wet: state(stone, wet)
+it rains: state(sky, rain_sky)
+the gourd is told of: knows(party, gourd_told)
+the gourd is lent: given(party)
+Oyelle would come: comesDown(party)
+Tobi comes: following(tobi, party)
+the gourd is full: holding(party, full_kind)
+the first water is caught: firstWater(party)
+Oyelle can be helped: comesDown(party) and following(tobi, party) and not at(oyelle, waterfront)
+Oyelle is by the stone: at(oyelle, waterfront)
+the rain is watched: rainWatched(party)
+Oyelle is heard: oyelleHeard(party)
+---
+## Aims
+gourd_ask: Nothing has fallen on Palla since the spring. Ask Oyelle Marre, on the hill above it, about the rain-gourd on her door-post.; when the stone is dry; until the gourd is told of; toward hilltop
+gourd_take: Oyelle has carried her gourd up to the falls for fifty years, and her hip will not do it again. Offer to carry it.; when the stone is dry and the gourd is told of; until the gourd is lent; toward hilltop
+gourd_see: Ask Oyelle whether she would come down to see it poured.; when the stone is dry and the gourd is lent; until Oyelle would come; toward hilltop
+gourd_tobi: There is a ledge behind the falls, where the water first comes over. Tobi, at the cove, knows it.; when the stone is dry and the gourd is lent and Oyelle would come and not the gourd is full; until Tobi comes; toward cove
+gourd_fill: Fill the gourd behind the falls, where the water first comes over, and not from the pool.; when the stone is dry and the gourd is lent and Oyelle would come and Tobi comes and not the gourd is full; until the first water is caught; toward pool
+gourd_down: The gourd is full. Oyelle can come down with you on one side of her and Tobi on the other.; when the stone is dry and the gourd is full and Oyelle can be helped; until Oyelle is by the stone; toward hilltop
+gourd_pour: Pour the gourd out on the rain-stone, at the head of Palla's slipway.; when the stone is dry and the gourd is full and not Oyelle can be helped; until the stone is wet; toward waterfront
+gourd_wait: The gourd is poured. Fifty years running, the rain has come after it.; when the stone is wet; until it rains; toward party
+gourd_rain: It is raining on Palla. Sit under the eaves with the rest of them.; when the stone is wet and it rains; until the rain is watched; toward waterfront
+gourd_told: Tell Oyelle how her gourd was carried.; when the rain is watched; until Oyelle is heard; toward oyelle
+---
+// ── Oyelle, after ──────────────────────────────────────────────────────────────────────────────────────────────
+SCENE oyelle-after with oyelle
+> [id oyelle_hers] [once] [when rainWatched(party) and hersPoured(party)] Ask Oyelle who carries the gourd next year
+OYELLE. Tobi. He will want somebody beside him on that ledge. Until you go there is my hammock, and beans, and nobody else on this island gets either.
+(+1 rations) (oyelleHeard)
+> [id oyelle_heard] [once] [when rainWatched(party) and not hersPoured(party) and firstWater(party)] Tell Oyelle the gourd was filled where the water first comes over
+OYELLE. I heard it come down. Next year I shall see it, if I have to be carried. Take the beans.
+(+1 rations) (oyelleHeard)
+> [id oyelle_goat] [once] [when rainWatched(party) and not hersPoured(party) and not firstWater(party)] Tell Oyelle the gourd was filled from the pool
+OYELLE. Goat. (beat) It rained, so I will say nothing. Hang it on its nail and go down again.
+(oyelleHeard)

@@ -4,7 +4,7 @@ title: The Rain-Gourd
 ---
 SCENE seat-reflection with oyelle
 > [id seat_reflection] [once] [if given] Ask Oyelle what carrying the gourd teaches a king
-*'You carry it. You do not own the rain,' says Oyelle. 'A king ought to practise with the empty one first.' She shows you a royal agent's offer for the gourd. On the back she has written NO in bean juice. 'He said the weather needed a single master. I asked if he would carry me down the goat-track. He had an appointment.' She laughs. 'Take that story to Dun Rì. I shall come if somebody remembers I am not a sack of yams.'*
+*'You carry it. You do not own the rain,' says Oyelle. 'A king ought to practise with the empty one first.' She shows you a royal agent's offer for the gourd. On the back she has written NO in bean juice. 'He said the weather needed a single master. I asked if he would carry me down the goat-track. He had an appointment. Take that story to Dun Rì.'*
 (learn seat_witness)
 ---
 THING stone: the rain-stone, at waterfront is scenery
@@ -24,11 +24,11 @@ SCENE oyelle-gourd with oyelle
 > [id oyelle_gourd] [once] [when not knows(party, gourd_told)] Ask Oyelle about the gourd on her door-post
 OYELLE. The rain-gourd. At the end of the dry somebody takes it up the valley to the falls. They fill it where the water first comes over, bring it down, and pour it out on the rain-stone. Then the rains come.
 *She shells a bean.*
-OYELLE. They would come anyway, you will tell me. They come after. Fifty years I have carried it, and they have come after it every time. This year it is my hip, and it is a long way.
+OYELLE. They would come anyway, you will tell me. They come after. Fifty years I have carried it, and they have come after it every time. This year it is my hip.
 (learn gourd_told)
 > [id oyelle_carry] [once] [when knows(party, gourd_told) and not given(party)] Offer to carry the gourd up to the falls for Oyelle
 *Oyelle looks at you a long moment. Then she reaches up behind her without looking and lifts the gourd off its nail.*
-OYELLE. Where the water first comes over. Not out of the pool, where every goat on the island has had its feet. There is a ledge behind the fall. Tobi knows it. He knows every hole on this island he was told to keep out of.
+OYELLE. Where the water first comes over. Not out of the pool, where every goat on the island has had its feet. There is a ledge behind the fall. Tobi knows it.
 *She puts the gourd in your hands.*
 OYELLE. Bring it down full and pour it on the stone. Do not drink it.
 (+1 gourd_kind) (given)
@@ -47,13 +47,13 @@ TOBI (CONT'D). Are you off the ship? Did you see a turtle? There is one that com
 ---
 SCENE tobi-ledge with tobi
 > [id tobi_ledge] [once] [when given(party)] Ask Tobi about the ledge behind the falls
-*Tobi looks both ways along the empty cove, as if his grandmother might be behind a rock.*
+*Tobi looks both ways along the empty cove.*
 TOBI. You go in at the side where the fern is. It is slippy and loud, and you cannot hear anything. I can show you. I am not allowed.
 *He is already wading out.*
 TOBI. I will show you.
 (Assert acceptsEscort(tobi, actor).)
 > [id tobi_turtle] [once] Ask Tobi about his turtle
-TOBI. She is as big as a door, (beat) and she is a hundred. She comes in on the high water and eats the weed off the rocks, and if you are very still she lets you put your hand on her shell.
+TOBI. She is as big as a door, (beat) and she is a hundred. She comes in on the high water, and if you are very still she lets you put your hand on her shell.
 *He thinks.*
 TOBI. She has not come since the dry. She will come when it rains.
 (turtleTold)
@@ -72,7 +72,7 @@ SANNE. Oyelle could. Do not ask her.
 (askedWhich)
 ---
 ENDING her_rain: Oyelle's Rain when rainWatched(party) and hersPoured(party) and at(party, waterfront)
-*It rains for three days. On the second, the coaster sails on the new wind with you aboard. The last you see of Palla is the hill in the rain, and on the brow of it a small figure in a doorway. She does not wave, being Oyelle, but she has got herself up off the stool to stand there. The gourd is back on its nail. Next year, Tobi says, he is going to carry it, and nobody is going to stop him.*
+*It rains for three days. On the second, the coaster sails on the new wind. On the brow of the hill, in the rain, a small figure stands in a doorway. She does not wave, being Oyelle. The gourd is back on its nail.*
 ---
 ENDING the_rain: The Rains when rainWatched(party) and not hersPoured(party) and at(party, waterfront)
-*It rains for three days. On the second, the coaster sails on the new wind with you aboard. Somebody has carried the gourd back up the hill to its nail. Oyelle, they tell you on the jetty, heard the rain come down from her doorway, and said it was about time.*
+*It rains for three days. On the second, the coaster sails on the new wind. Somebody has carried the gourd back up the hill to its nail. Oyelle, they tell you on the jetty, heard the rain come down from her doorway, and said it was about time.*

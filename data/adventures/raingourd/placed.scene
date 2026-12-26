@@ -1,0 +1,10 @@
+---
+id: raingourd
+title: The Rain-Gourd
+---
+// What the first town tells of it once it is over (countries.json, after).
+EVENT word_old when state(sky, rain_sky) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_hers_old when state(sky, rain_sky) and hersPoured(party) and not stale(word_hers)
+(Assert stale(word_hers).)

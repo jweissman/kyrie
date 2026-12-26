@@ -12,10 +12,9 @@ Module raingourd "The Rain-Gourd" {
     Turn "the first drops come down on the rain-stone" when state(sky, rain_sky).
     Done when rainWatched(party).
   }
-  Relation given(group). Relation firstWater(group). Relation pooled(group).
-  Relation hersPoured(group). Relation comesDown(group). Relation turtleTold(group). Relation askedWhich(group). Relation rainWatched(group). Measure pouredAt(entity).
-  Kind gourd_kind "Oyelle's rain-gourd" is gear worth 0 weighing 1 described "A long-necked calabash scraped thin and polished by fifty years of hands, with a carved stopper on a cord. It is empty, and a seed rattles in it.".
-  Kind full_kind "Oyelle's rain-gourd, full" is gear worth 0 weighing 2 described "The calabash is heavy now, cold to hold in the heat, the stopper pushed in hard.".
+  Relation pooled(group). Relation hersPoured(group). Relation comesDown(group). Relation turtleTold(group). Relation askedWhich(group). Relation rainWatched(group). Measure pouredAt(entity).
+  Kind gourd_kind "Oyelle's rain-gourd" is gear worth 0 weighing 1 described "A long-necked calabash scraped thin and polished by fifty years of hands, with a carved stopper on a cord.".
+  Kind full_kind "Oyelle's rain-gourd, full" is gear worth 0 weighing 2 described "The calabash is heavy now, the stopper pushed in hard.".
   Entity gourd_told: fact "At the end of the dry Palla's rain-gourd is filled at the falls, then poured out on the rain-stone.".
   Initially Assert state(stone, dry).
   // ── The dry ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -27,12 +26,12 @@ Module raingourd "The Rain-Gourd" {
     // What the waterfront knows of the gourd, once the company carries it.
     Observe gourd_seen at waterfront as sign when holding(party, gourd_kind) "Sanne Tamsel sees the gourd in your hands and puts her net down. 'So she gave it you,' she says. 'Well. Go on, then. The falls are up the valley, past the end of the beach.'".
     During holding(party, full_kind) {
-      Observe clouds_front at waterfront as sign when true "People have come out of the houses with nothing to do. They stand about the slipway looking at the rain-stone, and then at you.".
+      Observe clouds_front at waterfront as sign when true "People have come out of the houses. They stand about the slipway looking at the rain-stone, and then at you.".
       Observe clouds_valley at valley as ambience when true "Behind you, over the hills at the head of the valley, a single cloud has stood up out of nowhere, very white.".
       Observe clouds_beach at beach as ambience when true "The bay has gone flat and the colour of pewter. Out at the anchorage the coaster's crew are looking at the hills.".
     }
     Rule rain_comes when state(stone, wet) and watch(clock) >= pouredAt(stone) + 3 and at(party, waterfront)
-      says "A shadow comes down off the hill and over the houses. Everyone on the waterfront looks up. The first drop hits the rain-stone, big as a coin; then one on the slipway, one on your hand. Then the rain comes all at once, straight down and warm, loud on the thatch, and a child somewhere starts to shriek with laughter." {
+      says "A shadow comes down off the hill and over the houses. Everyone on the waterfront looks up. The first drop hits the rain-stone, big as a coin. Then the rain comes all at once, straight down and warm, and a child somewhere starts to shriek with laughter." {
       Assert state(sky, rain_sky).
     }
     Rule rain_away when state(stone, wet) and watch(clock) >= pouredAt(stone) + 3 and within(party, cay) and not at(party, waterfront)
@@ -45,7 +44,7 @@ Module raingourd "The Rain-Gourd" {
     Requires comesDown(actor) and following(tobi, actor).
     Time 30 minutes.
     On success { Assert at(oyelle, waterfront). Assert at(tobi, waterfront). Assert at(actor, waterfront). }
-    Result "It takes the better part of half an hour. Oyelle swears at every stone on the track, and at Tobi, who is enjoying himself. At the bottom she sits down on an upturned boat by the slipway as if she had walked there every day of her life.".
+    Result "It takes the better part of half an hour. Oyelle swears at every stone on the track, and at Tobi. At the bottom she sits down on an upturned boat by the slipway.".
   }
   Observe oyelle_waits near oyelle of oyelle when at(oyelle, waterfront) and state(stone, dry) "Oyelle sits on an upturned boat by the slipway with her stick across her knees, looking at the stone and not at anybody.".
   // ── The falls ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -53,21 +52,21 @@ Module raingourd "The Rain-Gourd" {
     Action fill_pool "Fill the gourd from the pool" at pool {
       Time 5 minutes.
       On success { Spend gourd_kind from actor. Give full_kind to actor. Assert pooled(actor). }
-      Result "You kneel on the warm rock and hold the gourd under. It fills with a long gulp. A cloud of silt turns over where your hand was, and a goat on the far bank watches you do it.".
+      Result "You kneel on the warm rock and hold the gourd under. It fills with a long gulp. A goat on the far bank watches you do it.".
     }
     Action fill_behind "Edge in along the ledge behind the falling water, and fill the gourd where it first comes over" at pool {
       Requires not following(tobi, actor).
       Time 15 minutes.
       Resolve check(actor, climbing, dc_fair).
       On success { Spend gourd_kind from actor. Give full_kind to actor. Assert firstWater(actor). }
-      Result "Behind the fall the world is a white roar and a green dark. You go in sideways, cheek to the wet rock, until the water comes over the lip an arm's length above you, clean as glass. You hold the gourd up into it and it is torn half out of your hands, and full.".
-      Otherwise "Two steps in, the moss goes out from under you and you sit down hard in the shallows, the gourd held up out of the water like a lamp. Nothing is broken but your dignity.".
+      Result "You go in sideways, cheek to the wet rock, until the water comes over the lip an arm's length above you, clean as glass. You hold the gourd up into it and it is torn half out of your hands, and full.".
+      Otherwise "Two steps in, the moss goes out from under you and you sit down hard in the shallows, the gourd held up out of the water.".
     }
     Action fill_ledge "Follow Tobi in along the ledge behind the falling water, and fill the gourd where it first comes over" at pool {
       Requires following(tobi, actor).
       Time 15 minutes.
       On success { Spend gourd_kind from actor. Give full_kind to actor. Assert firstWater(actor). }
-      Result "Tobi goes in ahead of you without looking, his feet finding holds you cannot see. Behind the fall it is a white roar and a green dark. He stops, grinning, and points up: there the water comes over the lip an arm's length above you, clean as glass. You hold the gourd up into it, and it is torn half out of your hands, and full.".
+      Result "Tobi goes in ahead of you, his feet finding holds you cannot see. Behind the fall it is a white roar and a green dark. He stops, grinning, and points up: there the water comes over the lip an arm's length above you, clean as glass. You hold the gourd up into it, and it is torn half out of your hands, and full.".
     }
   }
   // ── The pouring ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -83,7 +82,7 @@ Module raingourd "The Rain-Gourd" {
       Requires at(oyelle, waterfront).
       Time 5 minutes.
       On success { Spend full_kind from actor. Assert state(stone, wet). Assert hersPoured(actor). Set pouredAt(stone) to watch(clock). }
-      Result "Oyelle gets up off the boat on her own, which nobody has seen her do in a month. She takes the gourd's neck and leaves its weight in your hands, and between you it goes over. The water fills the hollow and spills, and the stone shines. 'Fifty-one,' says Oyelle, and sits back down.".
+      Result "Oyelle gets up off the boat on her own. She takes the gourd's neck and leaves its weight in your hands, and between you it goes over. The water fills the hollow and spills, and the stone shines. 'Fifty-one,' says Oyelle, and sits back down.".
     }
   }
   // ── The rains ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -93,14 +92,14 @@ Module raingourd "The Rain-Gourd" {
     Observe rain_cove at cove as ambience when not turtleTold(party) "Rain pocks the whole cove. Out in the middle a dark shape the size of a door comes up for air, and goes down again.".
     Observe rain_turtle at cove as ambience when turtleTold(party) "Rain pocks the whole cove. Out in the middle a dark shape the size of a door comes up for air: Tobi's turtle, come in on the rain as he said she would. She looks at you with one old eye, and goes down again.".
     Observe rain_which at waterfront as ambience when askedWhich(party) "Across the slipway Sanne Tamsel catches your eye through the rain, and lifts her shoulders, and lets them fall.".
-    Observe rain_beach at beach as ambience when true "The rain walks along the bay in grey curtains, and the sand has gone dark.".
+    Observe rain_beach at beach as ambience when true "The rain walks along the bay in grey curtains.".
     Observe rain_valley at valley as ambience when true "The stream is talking again, brown and quick between the stones.".
-    Observe rain_ship at headland as ambience when true "Out at the anchorage the coaster's crew are on deck in the rain, shaking out her sails.".
+    Observe rain_ship at headland as ambience when true "Out at the anchorage the coaster's crew are shaking out her sails.".
     Action watch_rain "Sit under the net-shed's eaves and watch the rain come down" at waterfront {
       Requires not rainWatched(actor).
       Time 1 hours.
       On success { Assert rainWatched(actor). }
-      Result "Sanne Tamsel moves her bucket to make room. The rain comes down on Palla and the bay, steady as a held note. Somebody brings out a pot of something hot with fish in it, and bowls go round. Nobody talks much. The cane on the hills goes from brown to green while you watch.".
+      Result "Sanne Tamsel moves her bucket to make room. The rain comes down on Palla and the bay, steady as a held note. Somebody brings out a pot of something hot with fish in it, and bowls go round. Nobody talks much.".
     }
   }
 }

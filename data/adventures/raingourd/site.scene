@@ -13,7 +13,7 @@ SITUATION headland-scene at headland
 [id headland_ship] [as sign] *A coaster lies at anchor off the point with her sails furled. She is waiting on the wind, and the wind comes with the rains.*
 ---
 SITUATION waterfront-scene at waterfront
- *White houses with thatched roofs stand along the shore on stilts and steps. Boats lie at the jetties, and nets hang drying between poles.*
+ *White houses with thatched roofs stand along the shore on stilts and steps. Nets hang drying between poles.*
 ---
 SITUATION cove-scene at cove
  *A little bay closed in by grey rock, the water so clear that the stones on the bottom seem to float.*
@@ -22,16 +22,16 @@ SITUATION hilltop-scene at hilltop
  *A thatched house sits in the shade of a great tree on the brow of the hill, with a hammock slung on its porch and the whole bay below it.*
 ---
 SITUATION beach-scene at beach
- *The beach runs a mile along the bay under the trees, pale and empty, the small waves coming in sideways.*
+ *The beach runs a mile along the bay under the trees, pale and empty.*
 ---
 SITUATION valley-scene at valley
- *Long grass and a few palms on the floor of a green valley, with a stream going down through stones to the sea.*
+ *Long grass and a few palms on the floor of a green valley, with a stream going down to the sea.*
 ---
 SITUATION canepath-scene at canepath
  *A path of beaten earth winds through cane higher than your head toward the hills. Ahead, a white thread hangs down a cliff.*
 ---
 SITUATION pool-scene at pool
- *The water comes down a cliff of mossed rock into a wide pool, with a noise you feel in your teeth and a cold breath of spray.*
+ *The water comes down a cliff of mossed rock into a wide pool, with a noise you feel in your teeth.*
 ---
 THING falls: the falls, at pool is scenery
-RUNNING. The water comes over the lip of the cliff in one white rope. Behind it, at the side where the fern grows thickest, a dark ledge runs in under the fall.
+RUNNING. Behind the falling water, at the side where the fern grows thickest, a dark ledge runs in.

@@ -1,4 +1,6 @@
 Module raingourd "The Rain-Gourd" {
   // A province of a generated world: the company that comes in by the road is the world's own.
   Entity party: group "Your company".
+  // What is said of Palla in the country behind it: old news once it is over, and by which way.
+  Entity word: fact "Word of Palla.". Entity word_hers: fact "Hers.".
 }

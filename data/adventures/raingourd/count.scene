@@ -5,7 +5,7 @@ title: The Rain-Gourd
 SITUATION rg-coin-glint at pool
 [if firstWater] [unless rgCoinFound] *Up where the water first comes over, a green glint is caught in a crack of the lip.*
 * Reach back in behind the fall for the green glint in the lip [id rg_find_coin; when firstWater(actor) and not rgCoinFound(actor); climbing against the fair; 10 minutes]
-    success: *You come out of the roar with a bronze disc in your fist, green as weed. One face has eleven strokes; the other was worn blank by water long before Palla had a name.* (rgCoinFound) (Give count_coin to actor.)
+    success: *You come out of the roar with a bronze disc in your fist, green as weed. One face has eleven strokes; the other is worn blank.* (rgCoinFound) (Give count_coin to actor.)
     failure: *Your fingers close on wet moss. The glint is still there, a hand further in than you can reach.*
 ---
 SITUATION rg-pennant at headland
@@ -15,7 +15,7 @@ PERSON rg_factor: Factor Imre Coss, nowhere
 Role "the Ash's water-factor, who sells Palla its own springs by the cask while the dry lasts".
 Ancestry human. Calling thief. Level 3. Manner jovial. Carries dagger.
 Arrives at waterfront when befell(ash_count_begun) and state(sky, hot_sky) and not rgFactorGone(party).
-*A round man in a grey coat sits on a water cask at the slipway with a slate on his knee. 'A copper the jug,' he says. 'I did not make the dry. I only noticed it.'*
+*A round man in a grey coat sits on a water cask with a slate on his knee. 'A copper the jug,' he says. 'I did not make the dry. I only noticed it.'*
 AGAIN:
 *Coss chalks another jug on his slate.*
 FACTOR (CONT'D). Everyone pays in the end. The thirsty sooner.

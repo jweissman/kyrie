@@ -2,12 +2,14 @@
   "version": 1,
   "source": [
     "site.scene",
+    "aims.scene",
     "site.kyr",
     "gourd.scene",
     "gourd.kyr",
     "count.scene",
     "count.kyr",
-    "placed.kyr"
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -29,11 +31,17 @@
     "road": "headland"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_hers"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_hers"
+  ]
 }
