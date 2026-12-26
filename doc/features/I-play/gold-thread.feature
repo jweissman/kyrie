@@ -777,6 +777,18 @@ Feature: Aims and the gold thread
     Test: leads on past a band that lets the company be, and not past the same band where it does not
     Sources: OR-11676; DR-423
 
+  Scenario: What answers the danger here comes before a step that risks the same fight
+    Spec: test/small/keeper-roused-by-delay.test.ts
+    In: an act that outlasts a keeper's patience
+    Test: comes after what would send them off, and before the way back alone
+    Sources: OR-11709
+
+  Scenario: The gold leads back in to none of a site past what could end the company, the pages looked at or not
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads back in to none of it past what could end the company, the pages on the way looked at or not
+    Sources: OR-11714
+
   Scenario: With a level earned, the room before a stop leads home to a bed as the stop does
     Spec: test/small/gold-rests-grown.test.ts
     In: a level earned and not yet taken
