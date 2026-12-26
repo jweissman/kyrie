@@ -1,5 +1,5 @@
 import { SymbolTable, type SymbolDeclaration, type SymbolImport, type SymbolInstallation, type SymbolSource,
-  type VocabularyContext, type SourceFile, type FileSource, type Module } from 'kyr-lang';
+  type VocabularyContext, type SourceFile, type FileValues, type Module } from 'kyr-lang';
 import { ModuleExports, type ExportEntry } from './module-exports';
 import type { InstalledModule } from './definition';
 import type { ModuleDraft } from './module-namespace';
@@ -20,9 +20,9 @@ export class ModuleSymbols {
   static prepare(draft: ModuleDraft, at: Omit<Parameters<typeof ModuleSymbols.bind>[0], 'own' | 'shared'> & {
     module: Module; unbound?: boolean; mine: Module[]; files: SourceFile[]; rules: SourceFile[];
     source: BundleSource;
-    declared: (FileSource | undefined)[];
+    declared: (FileValues | undefined)[];
     parse(context: VocabularyContext, file: SourceFile): Module;
-    parseOwn(context: VocabularyContext, files: SourceFile[], values: (FileSource | undefined)[]): Module[];
+    parseOwn(context: VocabularyContext, files: SourceFile[], values: (FileValues | undefined)[]): Module[];
   }): void {
     this.portable(draft.instance.module, at.source, at.files, at.id);
     if (this.needed(at.module, at.imports, at.exports)) {

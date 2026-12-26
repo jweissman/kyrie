@@ -1,9 +1,9 @@
-import { afterEach, describe, expect, it } from 'bun:test';
+import { afterEach, describe, expect, it, spyOn } from 'bun:test';
 import { deserialize, serialize } from 'node:v8';
 import { Deem } from 'deem';
 import { CompiledModules } from '../../src/campaign/compiled-modules';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
-import { type Cache, Caches, KeptParses, ModuleParser, ParseCache, TextHash, VocabularyContext } from 'kyr-lang';
+import { type Cache, Caches, FileValues, KeptParses, ModuleParser, ParseCache, TextHash, VocabularyContext } from 'kyr-lang';
 
 // What the process keeps of what it parsed holds each source once, where it is read, and never again as a key
 // (OR-1742: the parses' and the compiled modules' keys had been their texts, 8.6 million characters at an s0 start,
@@ -36,6 +36,25 @@ describe('the caches of what was parsed', () => {
     expect([...parsed.keys()].some(k => k.includes('far_end'))).toBe(false);
     // Weighed by its text's length, as the caches' one budget holds it (OR-7971).
     expect(parsed.stats().bytes).toBeGreaterThanOrEqual(Caches.parse(text.length));
+  });
+  // What was declared beside a file is kept by as its JSON says it, and read of it only for a parse not yet made; and
+  // the parse is given a reader that writes nothing of it as it is kept.
+  it('keep a parse by the JSON declared beside it, read once, and give it uncopied', () => {
+    ParseCache.store = undefined;
+    const context = VocabularyContext.none.fork(), text = 'Module cache_values "Cache values" { Relation walked(place).\n\n}';
+    const fact = { initial: { kind: 'assert', call: { kind: 'call', name: 'walked', args: ['here'] } },
+      provenance: { generator: 'spec', construct: 'Initially' }, at: 55 };
+    const json = JSON.stringify({ file: 'a.kyr', declared: [fact] }), read = spyOn(JSON, 'parse');
+    const kept = ModuleParser.keptWithin(context, text, new FileValues(json));
+    expect(kept.initial).toContainEqual(fact.initial as never);
+    expect(read).toHaveBeenCalledTimes(1);
+    expect(ModuleParser.keptWithin(context, text, new FileValues(json))).toBe(kept);
+    expect(read).toHaveBeenCalledTimes(1);
+    read.mockRestore();
+    expect(KeptParses.key(context, text, new FileValues(json))).toBe(KeptParses.key(context, text, [fact] as never));
+    expect(new FileValues('{"file":"a.kyr","declared":[]}').key).toBe('');
+    expect(ModuleParser.parseWithin(context, text, [fact] as never)).toEqual(kept as never);
+    expect(ModuleParser.parseWithin(context, text, [fact] as never)).not.toBe(kept as never);
   });
   // What a store that copies holds is not kept in the process again: read from it, each reader's is its own (OR-2280,
   // OR-2281: a world's compiled modules and parses had stayed in the heap beside the disk's, 40 MB of an s0 start).

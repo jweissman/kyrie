@@ -14,7 +14,8 @@ describe('the modules kept between campaigns, frozen', () => {
     const code = await run.exited;
     expect(err.includes('TypeError') ? err.slice(0, 2000) : '').toBe('');
     expect(code).toBe(0);
-    const said = JSON.parse(out.trim().split('\n').at(-1)!) as { kept: number; rules: number; same: number };
-    expect([said.kept > 10, said.rules > 0, said.same > 1]).toEqual([true, true, true]);
+    const said = JSON.parse(out.trim().split('\n').at(-1)!) as { kept: number; compiled: number; rules: number;
+      same: number };
+    expect([said.kept > 10, said.compiled > 10, said.rules > 0, said.same > 1]).toEqual([true, true, true, true]);
   }, 240000);
 });

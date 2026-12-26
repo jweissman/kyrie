@@ -57,13 +57,18 @@ all();
 const drawn = await WorldAssembler.assemble('frozen-c', NodeBundleSource.shared, DrawnWorld.options(party));
 await Creation.warm(drawn.path, drawn.source);
 all();
-// And the shared rules joined again from the parses frozen (ModuleBundle.shared reads each file's parse uncopied).
-rules.clear();
+// And the shared rules joined again, and every module compiled again, from the parses frozen (ModuleBundle.shared and
+// own read each file's parse uncopied), with no store to give them compiled; what is compiled so is played as it is
+// kept (loading), frozen as it is kept.
+rules.clear(); kept.clear(); ParseCache.store = undefined;
+const set = CompiledModules.set.bind(CompiledModules);
+let compiled = 0;
+CompiledModules.set = (context, key, made, reads) => { compiled++; set(context, key, freeze(made), reads); };
 const third = await PlaySession.start(drawn.path, 'frozen-c', drawn.source);
 for (let i = 0; i < 4; i++) {
   const c = PlayerView.choices(third.campaign).find(x => !/^travel:/.test(x.choice.id));
   if (!c) { break; }
   await Played.leg(third, c.choice.id);
 }
-console.log(JSON.stringify({ kept: kept.size, rules: rules.size, parses: parses.size,
+console.log(JSON.stringify({ kept: kept.size, compiled, rules: rules.size, parses: parses.size,
   same: first.canonical() !== '' && again.campaign.history.length }));

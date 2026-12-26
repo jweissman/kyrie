@@ -2,11 +2,11 @@
 // A warm fresh start's writing of its country and what its values cost (OR-8067): four new lives begun in one process
 // on four seeds (as the lead's profile of 13 December: the fourth is a warm process's fresh start), the fourth taken
 // apart, each method's own time alone (JourneyLedger): the country's files written (RegionWriter.files), a value's
-// line made and read back (ModuleSource.line, read), the file parted, the twins written (ModuleSource.kyr, the
-// Initially twin), what was declared read back beside each file (ModuleSource.sources), JSON's own share, and what
+// line made and its Kyr read from it (ModuleSource.line, twin), the file parted into what is written of it
+// (ModuleSource.filed), what was declared read back beside each file (ModuleSource.sources), JSON's own share, and what
 // was declared, by kind.
 //   bun scripts/performance/warm-start.ts [seed…]
-import { DeclaredLines, ModuleSource } from 'kyr-lang';
+import { ModuleSource } from 'kyr-lang';
 import { PlayTool } from '../../src/cli/play-tool';
 import { RegionWriter } from '../../src/world/region-writer';
 import { JourneyLedger, type Timed } from './journey-ledger';
@@ -16,9 +16,8 @@ export class WarmStart {
   static readonly timed: Timed[] = [
     { on: RegionWriter, method: 'files', part: 'the country\'s files written (RegionWriter.files)' },
     { on: ModuleSource, method: 'line', part: 'a value\'s line made (ModuleSource.line)' },
-    { on: ModuleSource, method: 'read', part: 'a value\'s line read back (ModuleSource.read)' },
-    { on: ModuleSource, method: 'parted', part: 'a file parted (ModuleSource.parted)' },
-    { on: ModuleSource, method: 'kyr', part: 'the twins written beside a file (ModuleSource.kyr)' },
+    { on: ModuleSource, method: 'twin', part: 'a value\'s Kyr read from its line (ModuleSource.twin)' },
+    { on: ModuleSource, method: 'filed', part: 'a file parted (ModuleSource.filed)' },
     { on: ModuleSource, method: 'sources', part: 'what was declared read back (ModuleSource.sources)' },
     { on: JSON, method: 'stringify', part: 'JSON.stringify' }, { on: JSON, method: 'parse', part: 'JSON.parse' }];
   static async start(seed: string): Promise<number> {
@@ -27,14 +26,18 @@ export class WarmStart {
     return performance.now() - t;
   }
   static kinds(): Record<string, number> {
-    const out: Record<string, number> = {}, read = DeclaredLines.read.bind(DeclaredLines);
-    (DeclaredLines as unknown as { read: typeof read }).read = WarmStart.counted.bind(WarmStart, read, out);
+    const out: Record<string, number> = {}, sources = ModuleSource.sources.bind(ModuleSource);
+    ModuleSource.sources = WarmStart.counted.bind(WarmStart, sources, out);
     return out;
   }
-  private static counted(read: typeof DeclaredLines.read, out: Record<string, number>, line: string) {
-    const d = read(line), kind = Object.keys(d).find(k => !['kyr', 'provenance', 'at'].includes(k)) ?? '?';
-    out[kind] = (out[kind] ?? 0) + 1;
-    return d;
+  private static async counted(sources: typeof ModuleSource.sources, out: Record<string, number>,
+    ...of: Parameters<typeof ModuleSource.sources>) {
+    const read = await sources(...of);
+    for (const d of read.flatMap(s => s?.declared ?? [])) {
+      const kind = Object.keys(d).find(k => !['kyr', 'provenance', 'at'].includes(k)) ?? '?';
+      out[kind] = (out[kind] ?? 0) + 1;
+    }
+    return read;
   }
 }
 if (import.meta.main) {

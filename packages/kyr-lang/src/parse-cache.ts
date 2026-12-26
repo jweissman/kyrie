@@ -64,16 +64,18 @@ export class ParseCache {
   // What a parse cost (see Costs): the text's length, and the time taken.
   // bytes: the text's UTF-8 size, where the parser gives it (the key's length had been taken for it).
   // reads: what the reading asked of the vocabulary (see Vocabularies.reading).
-  // size: the text's length (see get).
+  // size: the text's length (see get). shared: whoever reads it writes nothing of it (ModuleReads.kept), so that it is
+  // kept itself, no copy of it made.
   static set(context: VocabularyContext, key: string, reading: ReadAmong<Module>,
-    measure: { ms?: number; bytes?: number; size?: number } = {}) {
+    measure: { ms?: number; bytes?: number; size?: number; shared?: boolean } = {}) {
     const { ms = 0, size = key.length, bytes = size } = measure;
     this.costs?.note('parse', ms, { bytes });
     const cloned = performance.now(), copies = this.store?.copies;
     // Given a store that copies, its writing is the copy (made before the caller changes what it parsed), and the
     // readings it holds already are kept beside it.
     const variants = copies ? context.keep(this.variants(key), reading)
-      : context.keep(this.parsed.peek(key)?.variants, { value: PlainCopy.of(reading.value), reads: reading.reads });
+      : context.keep(this.parsed.peek(key)?.variants, measure.shared ? reading
+        : { value: PlainCopy.of(reading.value), reads: reading.reads });
     if (!copies) { this.remember(key, variants, size); }
     const stored = performance.now();
     this.store?.set(key, variants as unknown as Module);

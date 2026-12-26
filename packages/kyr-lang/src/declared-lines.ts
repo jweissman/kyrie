@@ -54,6 +54,34 @@ export class DeclaredLines {
       ? `  Initially Set ${call.name}(${call.args.join(', ')}) to ${value.value}.`
       : `  Initially Assert ${call.name}(${call.args.join(', ')}).`;
   }
+  // A line's Kyr, and how wide it is, by the line alone: of a value's JSON only its Kyr is read, not the value beside
+  // it (a country of eight megabytes of them had been read whole for its Kyr four times as it was written). JSON puts
+  // a backslash before a quote in a string, so the key is found nowhere but where it is one.
+  static twin(line: string): string {
+    return DeclaredLines.said(line)?.kyr ?? DeclaredLines.kyr(DeclaredLines.read(line));
+  }
+  static wide(line: string): number {
+    const said = DeclaredLines.shared(line) ? undefined : DeclaredLines.said(line);
+    if (!said) { return DeclaredLines.width(DeclaredLines.read(line)); }
+    const pad = line.indexOf('"pad":', said.end);
+    return said.kyr.replace(/\n/g, '').length + (pad < 0 ? 0 : parseInt(line.slice(pad + 6), 10));
+  }
+  private static shared(line: string): boolean { return line.startsWith('{"several":', DeclaredLines.mark.length); }
+  private static readonly key = '"kyr":';
+  private static readonly string = /"(?:[^"\\]|\\.)*"/y;
+  private static said(line: string): { kyr: string; end: number } | undefined {
+    const at = line.startsWith(DeclaredLines.mark) ? line.indexOf(DeclaredLines.key) : -1, { string } = DeclaredLines;
+    string.lastIndex = at + DeclaredLines.key.length;
+    const m = at < 0 ? null : string.exec(line);
+    return m ? { kyr: JSON.parse(m[0]) as string, end: string.lastIndex } : undefined;
+  }
+  // A value's line as the JSON a file keeps of it, at the character its line would have begun at (ModuleSource.filed):
+  // the JSON it is, and where it is written after it. One that stands for several is each of them.
+  static placed(line: string, at: number): string {
+    return line.startsWith(DeclaredLines.mark) && !DeclaredLines.shared(line)
+      ? `${line.slice(DeclaredLines.mark.length, -1)},"at":${at}}`
+      : DeclaredLines.all(line).map(d => JSON.stringify({ ...d, at })).join(',');
+  }
   // How many lines its Kyr takes, and how wide it is on them all, without writing a fact's.
   static lines(d: Declared): number { return d.joined ? 0 : d.kyr === undefined ? 1 : d.kyr.split('\n').length; }
   static width(d: Declared): number {

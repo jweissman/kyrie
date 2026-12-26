@@ -6,7 +6,7 @@ import type { Entry, Placement, ScenarioManifest } from './world-assembler';
 import { RegionKey } from './region-key';
 import type { Region } from './region-writer';
 import { Outfitters } from './outfitters';
-import { ModuleSource, type FileSource } from './kyr-values';
+import { FileValues, ModuleSource } from './kyr-values';
 import { RegionShops } from './region-shops';
 import { RegionMarket } from './region-market';
 import { RegionTraffic } from './region-traffic';
@@ -71,12 +71,16 @@ export class StoryPeople {
   // below the town, whom the folk do not count, among them), and those of country (OR-418: what a story's generated
   // people are drawn apart from is the world's, never who is installed already: see StoryCasts).
   static held(region: Region, files: Record<string, string>, dir: string): string[] {
-    // Each file as it was written, what was declared beside it as values in its place (ModuleSource.whole).
     const written = Object.entries(files).filter(([path]) => path.startsWith(dir) && /(?<!\.ir)\.kyr$/.test(path))
-      .map(([path, text]) => ModuleSource.whole(text, files[`${path}.ir.json`]
-        ? JSON.parse(files[`${path}.ir.json`]!) as FileSource : undefined))
+      .map(([path, text]) => this.whole(text, files[`${path}.ir.json`]))
       .flatMap(text => [...text.matchAll(this.declared)].map(m => m[2]!).filter(n => this.proper(n)));
     return [...new Set([...this.country(region), ...written])];
+  }
+  // A file as it was written, what was declared beside it as values in its place (ModuleSource.whole), where any of
+  // that declares a person: most of a country's files declare none, and are read as they stand. (Asked of the JSON,
+  // where a line's end is written `\\n`: no word's edge is looked for before it.)
+  private static whole(text: string, values: string | undefined): string {
+    return values?.includes('Person ') ? ModuleSource.whole(text, new FileValues(values)) : text;
   }
   // Someone with a name of their own ("Odile", "Absalom Gosse"), not what they are ("the brood-mother", "The sick
   // child's mother", whom generation names).

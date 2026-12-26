@@ -1,9 +1,9 @@
 import type { DeemValue } from 'deem';
 import { Costs } from '../costs'; import { Content } from '../content';
 import { RoleRequirements, type RoleContract } from './role-requirements';
-import { WorldConstructs, ModuleParser, KeptParses, TextHash, type VocabularyContext, type ReadAmong, type KindReads,
-  type Module, Diagnostics, type SourceFile, Superseded, WayLaws, Bringing, ModuleSource, type FileSource,
-  SemanticRecords, Routes, Caches, PlainCopy, SceneMap, type WorldRule } from 'kyr-lang';
+import { WorldConstructs, ModuleParser, FileValues, TextHash, type VocabularyContext, type ReadAmong, type KindReads,
+  type Module, Diagnostics, type SourceFile, Superseded, WayLaws, Bringing, ModuleSource,
+  SemanticRecords, Routes, Caches, SceneMap, type WorldRule } from 'kyr-lang';
 import { ModuleKinds } from '../rules/module-kinds';
 import { RandomStreams } from '../rules/random-streams';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
@@ -23,7 +23,7 @@ import { StoryCasts } from './story-casts'; import { PendingPlacements } from '.
 import { StagedSituations } from './staged-situations'; import { ModuleDrafts } from './module-drafts';
 import { ModuleExtension } from './module-extension'; import { ParseWeights } from './parse-weights';
 // A file read ahead: its text, the kinds it was read among, and what was declared for it as values.
-interface Ahead { text: string; kinds: string; declared: FileSource['declared'] }
+interface Ahead { text: string; kinds: string; values?: FileValues }
 
 export interface BundleRequest {
   id: string; bundle: string; imports?: Record<string, string>; context?: Record<string, DeemValue>;
@@ -173,23 +173,20 @@ export class ModuleBundle {
   // two of wren's works leave one chalice, declared in one file of the region and placed in another.
   // Kept by its text, and each reading of it by what it read of the kinds it was read among (Vocabularies.reading):
   // a module's own file read before another declared a kind it places is read again after (see `own`).
-  // declared: what a generator declared for the file as values (ModuleSource), declared where their lines were.
-  private static parsed(context: VocabularyContext, file: SourceFile, declared: FileSource['declared'] = []): Module {
-    return PlainCopy.of(this.uncopied(context, file, declared));
+  // values: what a generator declared for the file as values (ModuleSource), declared where their lines were.
+  // The parse is the one kept, uncopied, for a reader that writes nothing of it, as all here are (test/frozen-modules:
+  // the parses kept, frozen, read so): a module's own files, joined (own), and the shared rules', read for each install
+  // by the verbs the vocabulary binds (FantasyVerbs.forRules), had each been copied whole for every install (OR-1744);
+  // and a country's as its composer reads its places of them (Composition.region), which its loading then finds.
+  static parsed(context: VocabularyContext, file: SourceFile, values?: FileValues): Module {
+    try { return this.kept(context, file.text, values); } catch (error) { throw Diagnostics.parse(error, file.path); }
   }
-  // One file's parse as it is kept, uncopied, for a reader that writes nothing of it: the shared rules' files, read
-  // for each install by the verbs the vocabulary binds (FantasyVerbs.forRules), had each been copied whole for every
-  // install (OR-1744; test/frozen-modules: the parses kept, frozen, read so).
-  private static uncopied(context: VocabularyContext, file: SourceFile, declared: FileSource['declared'] = []): Module {
-    try { return this.kept(context, file.text, declared); } catch (error) { throw Diagnostics.parse(error, file.path); }
-  }
-  // The parse kept, uncopied (each caller copies what it changes: KeptParses), its own kinds declared again.
-  private static kept(context: VocabularyContext, text: string, declared: FileSource['declared'] = []): Module {
-    const key = `${context.verbKey}\u0000${this.key(text, declared)}`;
+  // The parse kept, its own kinds declared again.
+  private static kept(context: VocabularyContext, text: string, values?: FileValues): Module {
+    const key = `${context.verbKey}\u0000${this.key(text, values)}`;
     const variants = this.parses.get(key), known = context.kept(variants);
     if (known) { context.install(known.value.catalog); return known.value; }
-    const reading = context.reading(() => KeptParses.of(context, text, declared,
-      (t, d) => ModuleParser.parseWithin(context, t, d)));
+    const reading = context.reading(() => ModuleParser.keptWithin(context, text, values));
     this.parses.set(key, context.keep(variants, reading));
     return reading.value;
   }
@@ -205,7 +202,7 @@ export class ModuleBundle {
     if (known) { context.install(known.value.catalog); return known; }
     // Each file's parse as kept, uncopied: joining them makes arrays of their own, and writes nothing of any file's
     // (test/frozen-modules: the parses frozen, the rules joined again from them).
-    const read = context.reading(() => this.merge(context, files.map(f => this.uncopied(context, f))));
+    const read = context.reading(() => this.merge(context, files.map(f => this.parsed(context, f))));
     const merged = { value: read.value, reads: context.apart(read.reads, read.value.catalog) };
     this.rulesets.set(key, context.keep(variants, merged));
     return merged;
@@ -213,14 +210,9 @@ export class ModuleBundle {
   // And what a generator declared for it as values, where it did (the same text with other values is another module).
   // By their hashes (TextHash), as the parse cache keeps them: kept by the text itself, each parse and set of shared
   // rules kept held its sources again as its key, the world's rules three times over (OR-2283).
-  private static key(text: string, declared: FileSource['declared'] = []): string {
-    return `${TextHash.of(text)}${declared.length ? `\u0000${this.declaredKey(declared)}` : ''}`;
-  }
-  // What was declared for a file, by its hash, kept for the declarations read once and shared (ModuleSource.sources):
-  // written out and hashed again at every key of the file, it had been a share of a country's reading (OR-1138); the
-  // parse's own key's hash (KeptParses.declared), not another written out beside it.
-  private static declaredKey(declared: NonNullable<FileSource['declared']>): string {
-    return KeptParses.declared(declared);
+  // (What was declared by its JSON's, hashed once for every key of it: FileValues.)
+  private static key(text: string, values?: FileValues): string {
+    return `${TextHash.of(text)}${values?.key ? `\u0000${values.key}` : ''}`;
   }
   private static catalogs(contexts: VocabularyContext[], catalogs: readonly Module['catalog'][]): void {
     for (const context of contexts) { for (const catalog of catalogs) { context.install(catalog); } }
@@ -232,11 +224,11 @@ export class ModuleBundle {
   // one that could not be read for a kind not yet declared is read again too, once every file has declared its own
   // (Half the Hive's 8: kinds had to come in a file before the one that used them).
   private static own(context: VocabularyContext, files: SourceFile[],
-    sources: (FileSource | undefined)[] = []): Module[] {
+    sources: (FileValues | undefined)[] = []): Module[] {
     const local = context.fork();
     const read = files.map((f, i) => {
       try {
-        const reader = local.fork(), module = this.uncopied(reader, f, sources[i]?.declared);
+        const reader = local.fork(), module = this.parsed(reader, f, sources[i]);
         local.install(module.catalog);
         return { module, kinds: local.fingerprint() };
       }
@@ -244,8 +236,8 @@ export class ModuleBundle {
     });
     const all = local.fingerprint();
     return read.map((r, i) => {
-      if (r?.kinds === all) { return ActionBinding.filed(PlainCopy.of(r.module), files[i]!.path); }
-      const reader = local.fork(), module = this.parsed(reader, files[i]!, sources[i]?.declared);
+      if (r?.kinds === all) { return ActionBinding.filed(r.module, files[i]!.path); }
+      const reader = local.fork(), module = this.parsed(reader, files[i]!, sources[i]);
       local.install(module.catalog); return ActionBinding.filed(module, files[i]!.path);
     });
   }
@@ -341,20 +333,20 @@ export class ModuleBundle {
     // as nothing, and the journey to it had lowered and parsed them all cold (test/prepared-toward, OR-8672).
     const values = await this.sources(manifest, path, source), lowered = await ModuleFiles.scenes(situations, source);
     for (const [i, file] of [...situations, ...rules].entries()) {
-      const own = i < situations.length, declared = values[i]?.declared ?? [];
-      this.ahead(local, own ? lowered[i]! : await source.read(file), declared);
-      if (own) { read.push({ text: lowered[i]!, kinds: local.fingerprint(), declared }); }
+      const own = i < situations.length, text = own ? lowered[i]! : await source.read(file), said = values[i];
+      this.ahead(local, text, said);
+      if (own) { read.push({ text, kinds: local.fingerprint(), ...said ? { values: said } : {} }); }
       await new Promise(resolve => setTimeout(resolve, 0));
     }
     // Those of its own read before all its kinds were known, read again among them, as its loading will (see `own`).
     const all = local.fingerprint();
-    for (const r of read.filter(x => x.kinds !== all)) { this.ahead(local, r.text, r.declared); }
+    for (const r of read.filter(x => x.kinds !== all)) { this.ahead(local, r.text, r.values); }
   }
   // One file read ahead, kept as its loading will look for it (see `key`).
-  private static ahead(context: VocabularyContext, text: string, declared: FileSource['declared'] = []): Module | undefined {
+  private static ahead(context: VocabularyContext, text: string, values?: FileValues): Module | undefined {
     const local = context.fork();
     try {
-      const module = this.kept(local, text, declared);
+      const module = this.kept(local, text, values);
       context.install(module.catalog);
       return module;
     } catch { return undefined; }
@@ -365,21 +357,21 @@ export class ModuleBundle {
   }
   // The first `own` of them a module's own files (see `key`), each with what was declared for it as values.
   private static async read(context: VocabularyContext, files: string[], source: BundleSource,
-    at: { own: number; values: (FileSource | undefined)[] } = { own: 0, values: [] }): Promise<void> {
+    at: { own: number; values: (FileValues | undefined)[] } = { own: 0, values: [] }): Promise<void> {
     const local = context.fork();
     const read: Ahead[] = [];
     for (const [i, file] of files.entries()) {
-      const text = await source.read(file), own = i < at.own, declared = own ? at.values[i]?.declared ?? [] : [];
-      const fresh = !local.kept(this.parses.peek(`${local.verbKey}\u0000${this.key(text, declared)}`));
-      // The parse kept, uncopied: these are copied as they are handed out (see parsed); a failure said when it is
+      const text = await source.read(file), own = i < at.own, values = own ? at.values[i] : undefined;
+      const fresh = !local.kept(this.parses.peek(`${local.verbKey}\u0000${this.key(text, values)}`));
+      // The parse kept, uncopied: whoever is given it copies what it changes (see parsed); a failure said when it is
       // loaded.
-      this.ahead(local, text, declared);
+      this.ahead(local, text, values);
       if (fresh) { await new Promise(resolve => setTimeout(resolve, 0)); }
-      if (own) { read.push({ text, kinds: local.fingerprint(), declared }); }
+      if (own) { read.push({ text, kinds: local.fingerprint(), ...values ? { values } : {} }); }
     }
     // Its own read before all its kinds were known, read again among them, as its loading will (see `own`).
     const all = local.fingerprint();
-    for (const r of read.filter(x => x.kinds !== all)) { this.ahead(local, r.text, r.declared); }
+    for (const r of read.filter(x => x.kinds !== all)) { this.ahead(local, r.text, r.values); }
   }
   // Only the named rules are shared (world, elements, devotion): any other file a manifest names among its rules is
   // its own, read as its sources are and named for it (a rules file of its own had declared another module's private
@@ -390,9 +382,10 @@ export class ModuleBundle {
   private static async reading(context: VocabularyContext, own: SourceFile[], rules: SourceFile[],
     at: { manifest: BundleManifest; path: string; source: BundleSource }) {
     const sources = await this.sources(at.manifest, at.path, at.source);
-    const texts = [...own.map(f => f.text), ...sources.some(Boolean) ? sources.map(x => x ? JSON.stringify(x) : '') : []];
+    const texts = [...own.map(f => f.text), ...sources.some(Boolean) ? sources.map(x => x?.key ?? '') : []];
     const key = CompiledModules.key(context, CompiledModules.edition(rules.map(f => f.text)), texts);
-    const kept = CompiledModules.get(context, key, true, texts.reduce((n, t) => n + t.length, 0));
+    const kept = CompiledModules.get(context, key, true,
+      own.reduce((n, f, i) => n + f.text.length + (sources[i]?.size ?? 0), 0));
     // A lowered script compiled before is still read again within its vocabulary to place a fault (SceneMap), as a
     // parse of it would have said: on a kept store's start, nothing had (OR-8398).
     if (kept) { for (const f of own) { SceneMap.within(f.text, context); } }
@@ -403,7 +396,7 @@ export class ModuleBundle {
   }
   // What was declared for each of a module's own files as values, in their order (none where nothing was).
   private static sources(manifest: BundleManifest, path: string, source: BundleSource):
-    Promise<(FileSource | undefined)[]> {
+    Promise<(FileValues | undefined)[]> {
     return ModuleSource.sources(manifest, path, source);
   }
   // names: the names the world holds, which a module asking to be drawn apart, and given nothing to be drawn apart
@@ -428,7 +421,7 @@ export class ModuleBundle {
     // Its own files first, each read among every kind they declare (see `own`), and then the shared rules; or its own
     // as they were compiled before beside the same rules (see CompiledModules).
     const { texts, own, rules } = await this.files(manifest, path, source, options.canonless);
-    const ruleSources = rules.map(f => ({ file: f.path, module: this.uncopied(options.vocabulary.fork(), f) }));
+    const ruleSources = rules.map(f => ({ file: f.path, module: this.parsed(options.vocabulary.fork(), f) }));
     const vocabulary = options.vocabulary.withRuleSources(ruleSources);
     const { key, kept, mine, sources, read } = await this.reading(vocabulary, own, rules, { manifest, path, source });
     const host = ModuleExtension.of(request, options), id = host?.record.id ?? request.id;
@@ -437,13 +430,12 @@ export class ModuleBundle {
       StoryCasts.context(manifest, request, { names: options.names, now: options.elapsed })),
     imports: manifest.imports ?? [] };
     const ruled = this.shared(vocabulary, rules), combined = ruled.value, reads = [...read, ...ruled.reads];
-    // The one kept is shared: of it, only what is changed here is copied (its company, sized; its entities, given the
-    // canon's), and the shared rules too go to compose uncopied, which writes into neither (ModuleCompiler.instantiate
-    // lowers into a module of its own: AX-04, test/small/frozen-modules).
+    // It is shared, the one kept or the one made now to be kept: of it, only what is changed here is copied (its
+    // company, sized; its entities, given the canon's), and the shared rules too go to compose uncopied, which writes
+    // into neither (ModuleCompiler.instantiate lowers into a module of its own: AX-04, test/frozen-modules).
     const made = kept ?? this.compiled({ context: vocabulary, key, own, mine, combined,
       valued: sources.some(Boolean), reads, part: !!host });
-    const composed = kept ? ModuleBundle.owned(CompiledModules.filed(kept, own.map(f => f.path))) : made.module;
-    const told = made.told;
+    const composed = ModuleBundle.owned(CompiledModules.filed(made, own.map(f => f.path))), told = made.told;
     // Each act it names bound among its own and the shared rules', or refused where it was written (OR-7968).
     ModuleBundle.sized(composed, options.party); ActionBinding.of(request.id, host, composed, combined);
     const staged = await StagedSituations.read(composed, source, own, { manifest, rules: combined, seed, id });
@@ -471,7 +463,7 @@ export class ModuleBundle {
       ModuleSymbols.prepare(draft, { id: draft.id, context: vocabulary, imports, source, module: instance.module,
         requested: request.imports, exports: { ...exports, ...manifest.exports }, installed: options.installed,
         unbound: options.unbound,
-        mine, files: own, rules, declared: sources, parse: this.uncopied.bind(this), parseOwn: this.own.bind(this) });
+        mine, files: own, rules, declared: sources, parse: this.parsed.bind(this), parseOwn: this.own.bind(this) });
     } catch (error) {
       throw Diagnostics.explain(error, own, rules);
     }

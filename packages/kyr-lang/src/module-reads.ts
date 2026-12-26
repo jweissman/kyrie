@@ -3,6 +3,7 @@ import type { Module } from './module';
 import type { Declared } from './module-source';
 import { VocabularyContext, type ReadAmong } from './vocabulary';
 import { KeptParses } from './kept-parses';
+import { FileValues } from './file-values';
 import { ParseCache } from './parse-cache';
 import { PlainCopy } from './plain-copy';
 import { ModuleMade } from './module-made';
@@ -24,15 +25,27 @@ export class ModuleReads {
   }
   static parse(parser: typeof ModuleGrammar, context: VocabularyContext, text: string,
     declared: readonly Declared[]): ConformedModule {
-    const key = KeptParses.key(context, text, declared);
-    const known = ParseCache.get(context, key, text.length);
-    const began = performance.now();
-    if (known) {
-      context.install(known.catalog);
-      const copy = PlainCopy.of(known);
-      ModuleMade.filed(copy, text);
-      this.abilities(context, copy, text); return ModulePhases.cached(copy);
+    const key = KeptParses.key(context, text, declared), known = ParseCache.get(context, key, text.length);
+    if (!known) { return this.made(parser, { context, key }, text, declared); }
+    context.install(known.catalog);
+    const copy = ModuleMade.filed(PlainCopy.of(known), text);
+    this.abilities(context, copy, text); return ModulePhases.cached(copy);
+  }
+  // The parse as it is kept, uncopied, for a reader that writes nothing of it (ModuleParser.keptWithin); its abilities
+  // were checked by the verbs it is kept by.
+  static kept(parser: typeof ModuleGrammar, context: VocabularyContext, text: string,
+    declared: readonly Declared[] | FileValues): Module {
+    const key = KeptParses.key(context, text, declared), known = ParseCache.get(context, key, text.length);
+    if (!known) {
+      return this.made(parser, { context, key, shared: true }, text,
+        declared instanceof FileValues ? declared.declared : declared);
     }
+    context.install(known.catalog); return ModuleMade.filed(known, text);
+  }
+  // A text read and kept: a copy of what is given its reader, or (shared) that itself.
+  private static made(parser: typeof ModuleGrammar, at: { context: VocabularyContext; key: string; shared?: boolean },
+    text: string, declared: readonly Declared[]): ConformedModule {
+    const { context, key, shared } = at, began = performance.now();
     const split = context.reading(() => this.chunked(parser, context, text, declared)), matched = performance.now();
     const reading = split.value ? split as ReadAmong<ConformedModule>
       : context.reading(() => this.whole(parser, context, text, declared)), lowered = performance.now();
@@ -40,7 +53,8 @@ export class ModuleReads {
     ParseCache.costs?.note('parse match', matched - began, { bytes });
     ParseCache.costs?.note('parse lower', lowered - matched, { bytes });
     this.abilities(context, reading.value, text);
-    ParseCache.set(context, key, reading, { ms: lowered - began, bytes, size: text.length });
+    ParseCache.set(context, key, reading, { ms: lowered - began, bytes, size: text.length,
+      ...shared ? { shared } : {} });
     return reading.value;
   }
   static syntax(parser: typeof ModuleGrammar, text: string, declared: readonly Declared[] = []): ConformedModule {

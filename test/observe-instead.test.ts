@@ -20,4 +20,15 @@ describe('a line told instead of another', () => {
       Observe a at p instead of b when true "A.". }`);
     expect(() => Superseded.lower(m)).toThrow(/instead of b, which is no observation/);
   });
+
+  // A module's files are joined from their parses as they are kept, never copied: joined twice, twice the same.
+  it('is lowered in the joined module alone, the lines of its files as they were', () => {
+    const lines = ModuleParser.parse(`Module m "m" { Kind place. Entity p: place "P".
+      Observe b at p when true "B.". Observe c at p when false "C.". }`).observations!;
+    const over = { ...lines[1]!, id: 'a', instead: 'b' }, files = [Object.freeze(lines[0]!), Object.freeze(over)];
+    const joined = () => Superseded.lower({ ...ModuleParser.parse('Module n "n" { Kind place. }'), observations: [...files] });
+    expect(joined().observations).toEqual(joined().observations);
+    expect(joined().observations![0]!.when.kind).toBe('and');
+    expect(joined().observations![1]).not.toHaveProperty('instead');
+  });
 });

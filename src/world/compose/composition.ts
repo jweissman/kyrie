@@ -1,6 +1,6 @@
 import type { BundleSource } from '../../campaign/bundle-source';
-import type { BundleManifest, BundleRequest } from '../../campaign/module-bundle';
-import { type Module, ModuleParser, ModuleSource, KeptParses, SceneModules, type VocabularyContext } from 'kyr-lang';
+import { ModuleBundle, type BundleManifest, type BundleRequest } from '../../campaign/module-bundle';
+import { type Module, ModuleParser, ModuleSource, SceneModules, type VocabularyContext } from 'kyr-lang';
 import { Composer, type Placement } from './composer';
 import { Geography } from './geography';
 import { Kits } from './kit';
@@ -161,14 +161,13 @@ export class Composition {
   // A module in several files (a generated region) is read whole: its places and ways are in all of them. Each with
   // what was declared for it as values (ModuleSource), as the module is loaded: its ways across country are among
   // them (AX-04: read without them, the composer had placed the raiders' hold elsewhere). Read, never changed: the
-  // parses as they are kept, uncopied (KeptParses).
+  // parses as they are kept, uncopied, which its loading then finds (ModuleBundle.parsed).
   private static async files(context: VocabularyContext, manifest: BundleManifest, path: string,
     source: BundleSource): Promise<Module[]> {
     const names = Array.isArray(manifest.source) ? manifest.source : [manifest.source];
-    const texts = await SceneModules.texts(names.map(f => source.resolve(f, path)), source);
-    const sources = await ModuleSource.sources(manifest, path, source);
-    const parse = ModuleParser.parseWithin.bind(ModuleParser, context);
-    return texts.map((text, i) => KeptParses.of(context, text, sources[i]?.declared ?? [], parse));
+    const files = names.map(f => source.resolve(f, path));
+    const texts = await SceneModules.texts(files, source), sources = await ModuleSource.sources(manifest, path, source);
+    return texts.map((text, i) => ModuleBundle.parsed(context, { path: files[i]!, text }, sources[i]));
   }
   // The region's context for Deem: its terrain, as committed.
   static context(ledger: Ledger): Record<string, string> {

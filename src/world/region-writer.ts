@@ -217,7 +217,9 @@ export class RegionWriter {
         () => this.deep(region, company))), ...this.told('beyond')]] as
         [string, string[]]] : [],
       ['company.kyr', RegionQuarters.repointed(region, body, ModuleSource.written(() => this.company(region, company)))] as const];
-    for (const [name, lines] of named) { yield; out.push(RegionWriter.file(head, name, lines)); }
+    // (Each as it was made of the same lines, where the country is written again: RegionUntold.)
+    const as = this.untold ?? new RegionUntold(), file = this.file.bind(this, head);
+    for (const [name, lines] of named) { yield; out.push(as.file(region, name, lines, file)); }
     return out.flat();
   }
   // The module's files, kept whole (CountryWritings) as the country's own lines are (body), for a country as it stands
@@ -246,10 +248,9 @@ export class RegionWriter {
     ...Object.fromEntries(files.map(([path, text]) => [`${id}/${path}`, text])) };
   }
   private static file(head: string, name: string, lines: string[]): [string, string][] {
-    const { text, source } = ModuleSource.parted(name, lines, head.length + 1);
-    return [[name, [head, ...text, '}'].join('\n')], ...source.declared.length
-      ? [[`${name}.ir.json`, JSON.stringify(source)], [`${name}.ir.kyr`, ModuleSource.kyr(source)]] as [string, string][]
-      : []];
+    const { text, ir, kyr = '' } = ModuleSource.filed(name, lines, head.length + 1);
+    return [[name, [head, ...text, '}'].join('\n')], ...ir
+      ? [[`${name}.ir.json`, ir], [`${name}.ir.kyr`, kyr]] as [string, string][] : []];
   }
   // A file the module reads as Kyr (not what stands beside one for inspection, nor its declarations made as values).
   static readsAsKyr(name: string): boolean { return !/\.ir\.(json|kyr)$/.test(name); }

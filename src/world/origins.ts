@@ -160,11 +160,11 @@ export class Origins {
     Object.assign(bound.imports, opened?.imports);
     const names = Object.keys(bound.imports), dir = `${at.root}/origin`;
     const written = ModuleSource.written(() => this.declared(o, values, { bound, prologue, mapped, opened }));
-    const { text, source } = ModuleSource.parted('origin.kyr', written);
+    const { text, ir } = ModuleSource.filed('origin.kyr', written);
     at.files[`${dir}/origin.kyr`] = text.join('\n');
-    if (source.declared.length) { at.files[`${dir}/origin.kyr.ir.json`] = JSON.stringify(source); }
+    if (ir) { at.files[`${dir}/origin.kyr.ir.json`] = ir; }
     at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'origin.kyr', rules: ['world'],
-      ...source.declared.length ? { ir: { 'origin.kyr': 'origin.kyr.ir.json' } } : {},
+      ...ir ? { ir: { 'origin.kyr': 'origin.kyr.ir.json' } } : {},
       globals: ['party'], imports: ['party', ...names], ...o.manifest.experience ? { experience: o.manifest.experience } : {},
       // A relation imported (KX-03: the gate's letThrough) is bound by its name, and is no entity to hold a role to.
       roles: Object.fromEntries([['party', { type: 'group' }],

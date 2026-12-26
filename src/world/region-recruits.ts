@@ -57,11 +57,10 @@ export class RegionRecruits {
     if (!said.length && !alone.length) { return undefined; }
     const names = Object.keys(imports), places = ['start', 'inn'];
     // Its declarations as values beside its text (arrival.kyr.ir.json, which its manifest names: ModuleSource).
-    const { text, source } = ModuleSource.parted(this.file, ModuleSource.written(() => [...this.lines('arrival'),
+    const { text, ir } = ModuleSource.filed(this.file, ModuleSource.written(() => [...this.lines('arrival'),
       ...names.filter(n => n !== 'party' && !places.includes(n)).flatMap(name => this.lines('contact', { name })),
       ...said.length ? this.lines('told', { said: JSON.stringify(said.join(' ')) }) : [], ...alone,
       ...this.lines('end')]));
-    const ir = source.declared.length ? JSON.stringify(source) : undefined;
     return { source: text.join('\n'), imports, ...ir ? { ir } : {}, manifest: { version: 1, source: this.file,
       rules: ['world'], globals: ['party'], imports: names, ...ir ? { ir: { [this.file]: `${this.file}.ir.json` } } : {},
       roles: Object.fromEntries(names.map(n => [n, { type: places.includes(n) ? 'place' : 'group' }])) } };

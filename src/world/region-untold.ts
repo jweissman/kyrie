@@ -14,9 +14,11 @@ import type { Region } from './region-writer';
 // the process: what a country's lines read that the key does not hold (public content a spec changes in place)
 // reaches no other start.
 type Hung = ReturnType<typeof CommunityWriter.hung>;
+type Files = [string, string][];
 interface Untold { key: string; parts: Map<string, { lines: string[]; hung: Hung }> }
 export class RegionUntold {
   private readonly kept = new WeakMap<Region, Untold>();
+  private readonly files = new WeakMap<Region, Map<string, { lines: string[]; files: Files }>>();
   // All the country's writing reads but its count: the country but region.told, and how and with what it is written.
   static key(region: Region, ...also: unknown[]): string {
     return TextHash.of(JSON.stringify([{ ...region, told: undefined }, ...also]));
@@ -31,5 +33,14 @@ export class RegionUntold {
     const lines = write();
     untold.parts.set(name, { lines, hung: CommunityWriter.hung(region) });
     return lines;
+  }
+  // A file of the country made of its lines (RegionWriter.file), or as it was made of the same lines in the writing
+  // before: the count is said in one file of a country's thirty or so.
+  file(region: Region, name: string, lines: string[], make: (name: string, lines: string[]) => Files): Files {
+    const made = this.files.get(region) ?? this.files.set(region, new Map()).get(region)!, had = made.get(name);
+    if (had?.lines.length === lines.length && had.lines.every((l, i) => l === lines[i])) { return had.files; }
+    const files = make(name, lines);
+    made.set(name, { lines, files });
+    return files;
   }
 }

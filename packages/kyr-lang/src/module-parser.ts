@@ -1,12 +1,13 @@
 import type { Declared } from './module-source';
 import type * as ohm from 'ohm-js';
 import { Grammars } from './grammars';
-import type { Predicate } from './module';
+import type { Module, Predicate } from './module';
 import { VocabularyContext } from './vocabulary';
 import { ModuleReads } from './module-reads';
 import { SceneMap } from './scene-map';
 import type { ConformedModule } from './module-phases';
 import { DeclaredLines } from './declared-lines';
+import type { FileValues } from './file-values';
 import { ModuleGrammar } from './module-grammar';
 
 // How Kyr is read: a module's text, whole or by its declarations, within a vocabulary or not; and a condition alone.
@@ -30,6 +31,14 @@ export class ModuleParser {
     SceneMap.within(text, context);
     const p = DeclaredLines.within(text, declared); SceneMap.alias(text, p.text);
     return SceneMap.located(text, () => ModuleReads.parse(ModuleGrammar, context, p.text, p.declared));
+  }
+  // The parse as it is kept, uncopied (KeptParses), for a reader that writes nothing of it: a file's, and what was
+  // declared beside it (FileValues).
+  static keptWithin(context: VocabularyContext, text: string, values?: FileValues): Module {
+    SceneMap.within(text, context);
+    const p = values?.key ? { text, declared: values } : DeclaredLines.within(text, []);
+    SceneMap.alias(text, p.text);
+    return SceneMap.located(text, () => ModuleReads.kept(ModuleGrammar, context, p.text, p.declared));
   }
   static whole(text: string, declared: readonly Declared[] = []): ConformedModule {
     const p = DeclaredLines.within(text, declared); SceneMap.alias(text, p.text);
