@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { VisitedPlaces } from './visited-places';
-import { EntityIndex, Spatial, type Entity, type Module, type World, type WorldDelta, Delta } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity, type Module, type WorldDelta, Delta } from 'kyr-lang';
+import { CampaignReading } from './campaign-reading';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import { Presence } from './presence';
@@ -11,8 +12,7 @@ import type { Screen } from './screen-types';
 // showed is new) and with the last. Read from the event log as VisitedPlaces reads it: kept per log, read on from where
 // the last reading stopped, and from the start again if the log was cut back or its last entry rewritten.
 interface Read {
-  // begun: the world it was read in, where nothing was done yet.
-  actor: string; read: number; begun?: World; last?: CampaignEvent; at: Map<string, string>;
+  actor: string; read: number; last?: CampaignEvent; at: Map<string, string>;
   // Up to the command before the last: the places been to, the observations seen (by id and by their words).
   visited: Set<string>; seen: Set<string>; texts: Set<string>;
   // Up to the command before the last: whom the company has spoken with, and what it has done where.
@@ -69,23 +69,16 @@ export class CompanyRecall {
   }
   static of(campaign: CampaignView): CompanyRecall {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
+    // With nothing done, it is how the world begins, made once for each reading of the campaign and never read on from:
+    // a page asks for it of each trader and each thing of an aim, and each asking of a first page had gone through
+    // every first fact of the world (OR-7850).
+    if (!log.length) {
+      return CampaignReading.derived(campaign, 'company begun', [actor],
+        () => this.made(campaign, this.begun(campaign, actor), undefined));
+    }
     let kept = this.logs.get(log), r = kept?.r;
-    // With nothing yet done, it remembers how the world begins, and is read again only where that is another world: a
-    // page asks for it of each trader and each thing of an aim, and each asking of a first page had gone through every
-    // first fact of the world (OR-7850).
-    const begun = log.length ? undefined : campaign.world;
-    if (!r || r.actor !== actor || (begun ? r.begun !== begun : log.length - 1 < r.read)
-      || (r.read > 0 && log[r.read - 1] !== r.last)) {
-      r = { actor, read: 0, ...begun ? { begun } : {}, at: new Map(), visited: new Set(), seen: new Set(),
-        texts: new Set(), talked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
-        lit: false, behind: [], acts: 0, stay: 0, idle: new Map(),
-        failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
-        recalled: new Map() };
-      for (const c of campaign.module.initial) {
-        if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
-      }
-      if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); this.sight(campaign, r); }
-      this.logs.set(log, kept = { r });
+    if (!r || r.actor !== actor || log.length - 1 < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
+      r = this.begun(campaign, actor); this.logs.set(log, kept = { r });
     }
     for (; r.read < log.length - 1; r.read++) { this.take(campaign, r, log[r.read]!); }
     r.last = log[r.read - 1];
@@ -94,6 +87,19 @@ export class CompanyRecall {
       kept!.now = { module, ...last ? { last } : {}, is: this.made(campaign, r, last) };
     }
     return kept!.now.is;
+  }
+  // What it remembers before anything is done: where each thing begins, and whom and what it begins beside.
+  private static begun(campaign: CampaignView, actor: string): Read {
+    const r: Read = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(),
+      talked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
+      lit: false, behind: [], acts: 0, stay: 0, idle: new Map(),
+      failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
+      recalled: new Map() };
+    for (const c of campaign.module.initial) {
+      if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
+    }
+    if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); this.sight(campaign, r); }
+    return r;
   }
   private static made(campaign: CampaignView, r: Read, last: CampaignEvent | undefined): CompanyRecall {
     const { actor } = r, talked = new Set<string>(), done = new Set<string>(), from = r.at.get(actor);
