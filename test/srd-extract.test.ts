@@ -51,6 +51,17 @@ describe('SRD feat extraction', () => {
 });
 
 describe('SRD spell extraction', () => {
+  it('reads fixed points per caster level, including a different cap on the mass version', () => {
+    const rows = SrdPages.spells('test', '<h2 id="heal">Heal</h2><p>Conjuration</p><p>Level: Clr 6</p>'
+      + '<p>It cures 10 hit points of damage per level of the caster, to a maximum of 150 points.</p>'
+      + '<h2 id="mass">Heal, Mass</h2><p>Conjuration</p><p>Level: Clr 9</p>'
+      + '<p>This functions like heal, except the maximum number of hit points restored to each creature is 250.</p>');
+    const spells = new Map(SrdPages.inherit(rows));
+    expect(spells.get('heal')?.heal).toEqual({ dice: '10', per: 'level', max: '150' });
+    expect(spells.get('mass')?.heal).toEqual({ dice: '10', per: 'level', max: '250' });
+    expect(SrdPages.harm('Negative energy that deals 10 points of damage per caster level (to a maximum of 150 points).', []))
+      .toEqual({ damage: { dice: '10', per: 'level', max: '150', type: 'negative' } });
+  });
   it('inherits harmful touch and energy while keeping an explicit save and fixed damage', () => {
     const rows = SrdPages.spells('test', '<h2 id="touch">Touch of Pain</h2><p>Necromancy</p><p>Level: Clr 1</p>'
       + '<p>Range: Touch</p><p>Target: Creature touched</p><p>Saving Throw: Will half</p>'

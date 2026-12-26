@@ -41,6 +41,7 @@ export class EffectSentences {
   }
 
   private static save(save: Save): Printed {
+    if (save.leaveOne) { return { lacks: 'save.leaveOne' }; }
     if (save.again) { return { lacks: 'save.again' }; }
     if (save.lesser !== undefined) { return { lacks: 'save.lesser' }; }
     const name = save.stat ?? save.kind;

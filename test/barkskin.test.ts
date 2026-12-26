@@ -26,7 +26,7 @@ const battle = (seed: string, level = 3) => {
 describe('Barkskin, by the SRD\'s numbers', () => {
   it('is a second-level transmutation of Nature on the caster or a companion, ten minutes a casting level', () => {
     expect(bark.spell).toEqual({ subschool: 'transformation', tradition: 'divine', level: 2, domain: 'nature', school: 'transmutation' });
-    expect(bark.effects).toEqual([{ kind: 'apply', status: 'barkskin', target: 'ally',
+    expect(bark.effects).toEqual([{ kind: 'apply', status: 'barkskin', target: 'ally', targetTrait: 'living',
       amount: { kind: 'deem', expression: 'min(3, floor(max(0, #castingLevel - 3) / 3))' },
       duration: { kind: 'deem', expression: '100 * #castingLevel' } }]);
     expect(battle('a').legalCommands().filter(x => x.ability === 'barkskin').map(x => x.target).sort())

@@ -1,6 +1,17 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "charming": {
+      "name": "Charming",
+      "description": "Humanoids who attack risk falling under a charm.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"charisma": 3, "intelligence": 2, "wisdom": 1}},
+      "hooks": {"reactions": {"onEnemyAttack": [{"kind": "apply", "status": "charmed", "duration": 4, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetTrait": "humanoid"}]}},
+      "duration": 10,
+      "source": {"orsino": "divineSpell:charm_aura", "fidelity": "adapted", "notes": "Humanoids who attack risk falling under a charm."},
+      "begins": "{target} takes on an irresistible air.",
+      "ends": "The allure of {target} fades."
+    },
     "truesight": {
       "name": "True Sight",
       "description": "See invisible creatures and distinguish a foe from its mirror images.",
@@ -1167,9 +1178,10 @@
       }
     },
     "foresight_ward": {
-      "begins": "{target} sees the next blow coming.", "ends": "The future closes to {target}.",
+      "begins": "{target} sees the next blow coming.",
+      "ends": "The future closes to {target}.",
       "name": "Foresight",
-      "description": "A premonition grants +2 to defence and Reflex saves.",
+      "description": "A premonition grants +2 to defence, Reflex saves and initiative.",
       "lifetime": "persistent",
       "modifiers": {"ac": -2, "saves": {"reflex": 2}, "initiative": 2},
       "source": {"kyr": true}

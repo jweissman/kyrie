@@ -24,6 +24,10 @@ export class SaveOutcome {
       throw new Error('Only damage or duration halves on a resisted spell');
     }
     const save = effect.save;
+    if (save?.leaveOne !== undefined && (save.leaveOne !== true || effect.kind !== 'damage'
+      || save.success !== 'half' || effect.onResist)) {
+      throw new Error('Protecting the last hit point requires a dedicated half damage save');
+    }
     if (effect.kind === 'damage' && effect.survive && (!save || save.success || effect.onResist)) {
       throw new Error('Alternate damage needs one dedicated save');
     }

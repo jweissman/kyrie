@@ -23,7 +23,7 @@ export interface SrdSpell {
   descriptors: string[]; levels: Record<string, number>; range: string; targets: string;
   duration: string; save: string; sr: string; attack?: string;
   damage?: { dice: string; per?: string; max?: string; type: string; plus?: string };
-  heal?: { dice: string; plus?: string; max?: string };
+  heal?: { dice: string; per?: string; plus?: string; max?: string };
 }
 export interface Field { verdict: Verdict; ours: string; theirs: string }
 export const spellFields = ['level', 'school', 'dice', 'type', 'save', 'dc', 'attack', 'resist', 'target', 'duration'] as const;
@@ -114,7 +114,9 @@ export class SpellFidelity {
     } catch { return text; }
   }
   static srdMean(d: { dice: string; per?: string; max?: string; plus?: string }, level: number): string {
-    if (/^\d+$/.test(d.dice)) { return d.dice; }
+    if (/^\d+$/.test(d.dice)) {
+      return d.per === 'level' ? String(Math.min(level * Number(d.dice), Number(d.max ?? Infinity))) : d.dice;
+    }
     const [count, sides] = d.dice.split(/[d+]/).map(Number) as [number, number];
     const flat = Number(d.dice.split('+')[1] ?? 0), die = (sides + 1) / 2;
     const most = d.max ? Number(d.max.split('d')[0]) : Infinity;

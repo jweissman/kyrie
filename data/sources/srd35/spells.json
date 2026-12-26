@@ -2036,7 +2036,7 @@
    "duration": "10 min./level (D)",
    "save": "None",
    "sr": "No",
-   "attack": "melee touch"
+   "attack": "none"
   },
   "daze": {
    "name": "Daze",
@@ -3447,7 +3447,7 @@
    "duration": "Permanent until discharged (D)",
    "save": "Reflex half; see text",
    "sr": "Yes",
-   "attack": "melee touch",
+   "attack": "none",
    "damage": {
     "dice": "1d4",
     "type": "fire",
@@ -4194,7 +4194,13 @@
    "duration": "Instantaneous",
    "save": "Will half; see text",
    "sr": "Yes",
-   "attack": "melee touch"
+   "attack": "melee touch",
+   "damage": {
+    "dice": "10",
+    "per": "level",
+    "max": "150",
+    "type": "negative"
+   }
   },
   "haste": {
    "name": "Haste",
@@ -4226,7 +4232,12 @@
    "duration": "Instantaneous",
    "save": "Will negates (harmless)",
    "sr": "Yes (harmless)",
-   "attack": "none"
+   "attack": "none",
+   "heal": {
+    "dice": "10",
+    "per": "level",
+    "max": "150"
+   }
   },
   "heal-mass": {
    "name": "Heal, Mass",
@@ -4242,7 +4253,12 @@
    "duration": "Instantaneous",
    "save": "Will negates (harmless)",
    "sr": "Yes (harmless)",
-   "attack": "none"
+   "attack": "none",
+   "heal": {
+    "dice": "10",
+    "per": "level",
+    "max": "250"
+   }
   },
   "heal-mount": {
    "name": "Heal Mount",

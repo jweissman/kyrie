@@ -1,5 +1,6 @@
 import type { Amount, ArenaAbility, Effect } from 'kyr-lang';
 import { MechanicsText } from './mechanics-text';
+import { EffectSummary } from './effect-summary';
 import { Volley } from '../rules/volley';
 import { Expressions } from '../rules/expressions';
 
@@ -51,8 +52,8 @@ export class SpellLines {
     weakened: 'weakness', fatigued: 'weariness', slow: 'slowness', polymorphed: 'a changed shape' };
   private static readonly numbers = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
   static of(spell: ArenaAbility, whole = false): string {
-    if (spell.description && (spell.world || spell.spell?.sustain
-      || spell.effects.some(e => e.group || e.targetHp || 'survive' in e || 'escape' in e))) {
+    if (spell.description && (spell.world || EffectSummary.complex(spell)
+      || spell.effects.some(e => e.save?.leaveOne || e.targetHp))) {
       return spell.description.replace(/[.]$/, '');
     }
     const harms: Effect[] = spell.effects.filter(e => e.kind === 'damage' || e.kind === 'drain');

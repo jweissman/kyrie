@@ -76,7 +76,7 @@ describe('the SRD fidelity census', () => {
     expect(records.find(r => r.id === 'true-resurrection'))
       .toMatchObject({ grade: 'E3', mapped: 'true_resurrection', missing: [] });
     expect(records.find(r => r.id === 'heal-mass'))
-      .toMatchObject({ grade: 'E2', mapped: 'mass_heal', missing: [] });
+      .toMatchObject({ grade: 'E3', mapped: 'mass_heal', missing: [] });
     expect(new Content('spell:fireball').generate('srd_spell_record', { id: 'fireball' }))
       .toMatchObject({ id: 'fireball', family: 'damage', mapped: 'fireball', grade: 'E3' });
     expect(new Content('spell:local-fireball').generate('local_spell_record', { id: 'fireball' }))
@@ -166,7 +166,7 @@ describe('SRD fidelity rows', () => {
   it('does not borrow a level or save difficulty from an unrelated class or domain', () => {
     const cloudkill = SpellFidelity.row('cloudkill', 'cloudkill');
     expect(cloudkill.level).toEqual({ verdict: 'differs', ours: '5', theirs: 'not on Clr list' });
-    expect(cloudkill.dc).toEqual({ verdict: 'differs', ours: '15', theirs: 'not on Clr list' });
+    expect(cloudkill.dc).toEqual({ verdict: 'differs', ours: '18', theirs: 'not on Clr list' });
     expect(SpellFidelity.row('augury', 'augury').level)
       .toEqual({ verdict: 'differs', ours: '2', theirs: 'not on Sor/Wiz list' });
     expect(SpellFidelity.row('life_drain', 'vampiric-touch').level)
@@ -188,7 +188,7 @@ describe('SRD fidelity rows', () => {
   it('measures a save\'s difficulty, how a spell is aimed and what it falls on, at the census\'s caster', () => {
     // Cloudkill is divine in Kyr, but the SRD lists it for Sor/Wiz, so no divine DC is asserted.
     const cloudkill = SpellFidelity.row('cloudkill', 'cloudkill');
-    expect(cloudkill.dc).toEqual({ verdict: 'differs', ours: '15', theirs: 'not on Clr list' });
+    expect(cloudkill.dc).toEqual({ verdict: 'differs', ours: '18', theirs: 'not on Clr list' });
     expect(cloudkill.target).toEqual({ verdict: 'exact', ours: 'burst', theirs: 'burst' });
     // Shocking Grasp touches since case 35, Ray of Frost by a ranged touch since case 45; Orsino's Weakness rolls none.
     expect(SpellFidelity.row('shocking_grasp', 'shocking-grasp').attack)
@@ -220,6 +220,8 @@ describe('SRD fidelity rows', () => {
       'wail_of_the_banshee_death', 'weakness',
       'hold_monster', 'hold_monster_law', 'hold_monster_mass', 'hold_person_arcane',
       'daylight_arcane', 'dimension_door', 'greater_shout', 'shout',
+      'harm', 'heal', 'mass_heal', 'create_darkness', 'daylight', 'holy_wrath', 'sunburst',
+      'bulls_strength_mass', 'owls_wisdom_mass', 'eagles_splendor_mass',
       'dancing_lights', 'disintegrate',
       'confusion', 'contagion', 'glyph_of_warding', 'meteor_swarm', 'prismatic_spray', 'flare', 'finger_of_death', 'ice_storm', 'maze', 'slow', 'mass_charm', 'control_undead',
       'minor_image', 'image', 'polymorph', 'spell_resistance',
