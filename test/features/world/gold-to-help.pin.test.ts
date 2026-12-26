@@ -18,15 +18,17 @@ import { Fold } from '../../../src/presentation/fold';
 // ("ask Alma, at the stair under the fallen stones, to go with you"), and every way toward the fight had its aim's
 // reasons taken off (OR-412), the way down to Alma led for her company alone: the gold ended there, and its successor
 // was nowhere. The help is now the aim's next step, in gold: the way to her, the talk with her, the asking inside it,
-// as every client reads it (the glance's continuance, the question's marks), until she goes along.
+// as every client reads it (the glance's continuance, the question's marks), until she goes along. Who waits there is
+// the country's own draw (Elswith, since what is above ground is drawn with the country in its key: OR-11177), and is
+// read here from what the page says to ask.
 describe('World › Gold to the help', () => {
-  it('leads one alone from the shrine to the stair and to Alma by gold, and she goes along', async () => {
+  it('leads one alone from the shrine to the stair and to the help there by gold, and she goes along', async () => {
     const host = new EngineHost(() => undefined);
     // The town's gold thread; contested openings are proved by the-contested-opening pin.
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'order', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     const jar = (x: Frame) => x.screen.aims?.find(a => a.id.endsWith('_ud_bane_aim'));
-    const walked: string[] = [], helped: string[] = [];
+    const walked: string[] = [], helped: string[] = [], asked = new Set<string>();
     for (let acts = 0; acts < 40 && f.screen.party.length < 2; acts++) {
       const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command)?.row ?? gilt.flatMap(x => x.row.children ?? []).find(c => c.command);
@@ -35,7 +37,10 @@ describe('World › Gold to the help', () => {
       const glance = f.leaf.glance;
       // Once the jar is the aim followed, the gold is never gone, in a talk or out of one.
       if (jar(f)?.followed) { walked.push(`${f.screen.place.name}: ${gold?.label ?? 'nothing gold'}`); }
-      if (glance?.need?.some(n => /(beyond you alone:|Before you go in alone,) ask Alma/.test(n))) {
+      const help = glance?.need?.map(n => /(?:beyond you alone:|Before you go in alone,) ask ([^,]+),/.exec(n)?.[1])
+        .find(who => who);
+      if (glance && help) {
+        asked.add(help);
         helped.push(gold?.label ?? 'nothing gold');
         // The help is the step the glance names, as the terminal and the runner read it (Runner.going).
         if (!f.question?.talk) { expect(glance.continuance?.kind).toBe('gilded'); }
@@ -46,13 +51,14 @@ describe('World › Gold to the help', () => {
     }
     expect(walked.filter(w => w.endsWith('nothing gold'))).toEqual([]);
     // Her talk, led for the asking whether she would come down, asks it as it opens: one press (OR-2324).
-    expect(helped).toEqual(expect.arrayContaining(['Down to the stair under the fallen stones', 'Talk to Alma']));
-    expect(f.screen.party.map(m => m.name)).toContain('Alma');
+    // One is named the whole way, the one who then goes along.
+    expect(f.screen.party.map(m => m.name)).toEqual(['Wenna', ...asked]);
+    expect(helped).toEqual(expect.arrayContaining(['Down to the stair under the fallen stones', `Talk to ${[...asked][0]}`]));
   }, 120000);
   // OR-7363: the lost sister's warrior on pufopude, down the cisterns' overflow and round to their doorway, where the
   // gate-hall's band is beyond one alone and nothing more of the cisterns is open to her: the need had been said for
   // eleven acts with nothing gold, Alma waiting at the stair behind. The hands the need asks for are the help, in gold.
-  it('leads one alone back to Alma by gold where nothing more of the deep is open to her', async () => {
+  it('leads one alone back to the help by gold where nothing more of the deep is open to her', async () => {
     const host = new EngineHost(() => undefined);
     // The town's gold thread; contested openings are proved by the-contested-opening pin.
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'lost', opening: 'none',

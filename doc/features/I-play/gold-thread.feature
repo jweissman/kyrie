@@ -105,10 +105,10 @@ Feature: Aims and the gold thread
     In: World › Gold past the errand
     Test: leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
 
-  Scenario: leads one alone from the shrine to the stair and to Alma by gold, and she goes along
+  Scenario: leads one alone from the shrine to the stair and to the help there by gold, and she goes along
     Spec: test/features/world/gold-to-help.pin.test.ts
     In: World › Gold to the help
-    Test: leads one alone from the shrine to the stair and to Alma by gold, and she goes along
+    Test: leads one alone from the shrine to the stair and to the help there by gold, and she goes along
 
   Scenario: gilds one way at a time toward the job taken, by the help, to the stair
     Spec: test/features/world/gold-to-help.pin.test.ts
@@ -440,10 +440,10 @@ Feature: Aims and the gold thread
     In: gold on through a site's rooms been to
     Test: leads out of a dead end by the one way there is, as far as the rest of the site begins
 
-  Scenario: leads one alone back to Alma by gold where nothing more of the deep is open to her
+  Scenario: leads one alone back to the help by gold where nothing more of the deep is open to her
     Spec: test/features/world/gold-to-help.pin.test.ts
     In: World › Gold to the help
-    Test: leads one alone back to Alma by gold where nothing more of the deep is open to her
+    Test: leads one alone back to the help by gold where nothing more of the deep is open to her
 
   Scenario: leads the close look at the carved wall on the way to the choir, never the risk
     Spec: test/features/world/gold-to-help.pin.test.ts
