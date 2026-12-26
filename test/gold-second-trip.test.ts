@@ -12,9 +12,11 @@ import { FirstQuarter } from '../scripts/first-quarter';
 // The town's end is the landing or the inn (25 December, OR-11544): the company's fight in the barrow beyond it, the
 // gold goes home to whoever there would come along, straight to Finnan's house, and no more by the landing for whatever
 // else is there.
+// The cleric's life since 26 December. The warrior's takes along whoever waits on the stair and wins the barrow in one
+// trip, then goes on down, a way the page gives no gold and calls "at a risk", and dies below: no second trip to hold.
 describe('the gold on a second trip out', () => {
   it('goes from the landing on into the old woods and down, never back and forth between the edge and the landing', async () => {
-    const q = await FirstQuarter.walk('s0', 'debt', 'warrior', 56);
+    const q = await FirstQuarter.walk('s0', 'debt', 'cleric', 56);
     const places = q.steps.map(x => x.place), seq = places.filter((p, i) => i === 0 || p !== places[i - 1]);
     const ends = [/^the edge of the old woods$/, /^(the landing at |Finnan's house$)/];
     const end = (p: string) => ends.findIndex(e => e.test(p));
