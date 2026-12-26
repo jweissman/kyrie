@@ -14,7 +14,7 @@ import { Rehearsed, type Trial } from './rehearsed';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastScopes, type Scope, type WrittenForecast } from './forecast-scope';
 import { ForecastCause } from './forecast-cause';
-import { Engagement } from '../campaign/engagement';
+import { Engagement } from '../campaign/engagement'; import { Muster } from '../muster';
 import type { Encounter } from '../campaign/encounters';
 import type { CampaignView } from '../campaign-view';
 import type { Creature } from '../creature';
@@ -33,7 +33,7 @@ export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bou
 
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
-type Place = ReturnType<typeof Environment.encounter> & { moment?: Moment; catalog: ItemCatalog };
+export type Place = ReturnType<typeof Environment.encounter> & { moment?: Moment; catalog: ItemCatalog };
 // A fight to forecast: who would fight it and where, and what its forecast depends on (ForecastKey): its name and its
 // whole key written out, made once for it (each of up to 192 trials is kept by them).
 export interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; id: string; canon: string; place: Place }
@@ -431,9 +431,8 @@ export class DangerSense {
     let joined = braced.get(set.id, set.canon);
     if (!joined) {
       const { catalog, ...where } = set.place, store = new CreatureStore(catalog, [...set.ours, ...set.foes]);
-      const battle = Battle.encounter(store, [...set.ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
-        ...set.foes.map(c => ({ creatureId: c.id, team: 'goblins' as const }))],
-      { seed: `${set.key.seed}:braced`, ...where, moment, rehearsed: true });
+      const battle = Battle.encounter(store, this.opposed(set.ours, set.foes),
+        { seed: `${set.key.seed}:braced`, ...where, moment, rehearsed: true });
       joined = braced.set(set.id, set.canon, this.joining(battle));
     }
     return this.forecast(joined);
@@ -455,11 +454,9 @@ export class DangerSense {
     return Rehearsed.read(this.foughtOut(ours, foes, at, place), ours, foes);
   }
   private static foughtOut(ours: Creature[], foes: Creature[], { seed, plain }: Played, place: Place): Battle {
-    // (The store copies what it is given.)
-    const { catalog, ...where } = place, store = this.store(ours, foes, catalog);
-    const battle = Battle.encounter(store, [...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
-      ...foes.map(c => ({ creatureId: c.id, team: 'goblins' as const }))], { seed, maxTurns: FightOdds.turns, ...where,
-      rehearsed: true });
+    const { store, sides, muster } = this.mustered(ours, foes, place);
+    const maxTurns = FightOdds.turns;
+    const battle = Battle.encounter(store, sides, { ...place, seed, maxTurns, rehearsed: true, muster });
     // Fought until nothing is left to do, which is when it has ended (its state read, never copied, a turn: view).
     // The foes fight as they do in the fight itself, each by the blow it has shown it means (Battle.chosen): played by
     // the company's tactics instead, two gnolls a warrior and her companion beat one time in two had been reckoned
@@ -479,18 +476,27 @@ export class DangerSense {
       { seed: `${set.key.seed}:rounds:${n}` }, set.place).record.filter(e => e.type === 'initiative').length);
     return { foes: set.foes, rounds };
   }
-  // The store a reckoning's fights are fought from, made once for its fighters as they stand: a rehearsal writes
-  // nothing back to it (Battle's rehearsed), so each of up to 192 fights had made the same one again. The same
-  // fighters read afresh (a fight a step, played ahead: step) are the same store's.
-  // (Compared with them as they were when it was made: seen.)
-  private static store(ours: Creature[], foes: Creature[], catalog: ItemCatalog): CreatureStore {
-    const last = this.scope.last, seen = JSON.stringify([ours, foes]);
-    if (last && last.catalog === catalog && !last.store.hasActiveLeases && seen === last.seen) {
-      return last.store;
+  // What a reckoning's fights are fought from, made once for its fighters as they stand, where they fight: the store,
+  // each on its side, and all of them made ready (Muster). A rehearsal writes nothing back to it (Battle's rehearsed),
+  // so each of up to 192 fights had made the same again. The same fighters read afresh in the same place (a fight a
+  // step, played ahead: step) are fought from the same, compared with them as they were when it was made (seen).
+  private static mustered(ours: Creature[], foes: Creature[], place: Place): NonNullable<Scope['last']> {
+    const last = this.scope.last, { catalog, ...where } = place;
+    const free = last && !last.store.hasActiveLeases ? last : undefined;
+    if (free?.place === place && free.ours === ours && free.foes === foes) { return free; }
+    const seen = JSON.stringify([ours, foes, where]);
+    if (free?.catalog === catalog && seen === free.seen) {
+      return Object.assign(free, { ours, foes, place });
     }
-    const store = new CreatureStore(catalog, [...ours, ...foes]);
-    this.scope.last = { seen, catalog, store };
-    return store;
+    // (The store copies what it is given.)
+    const store = new CreatureStore(catalog, [...ours, ...foes]), all = [...ours, ...foes].map(c => store.peek(c.id));
+    const sides = this.opposed(ours, foes), muster = new Muster(catalog, all, sides, where);
+    return this.scope.last = { seen, ours, foes, place, catalog, store, sides, muster };
+  }
+  // Each side of a fight, as an encounter takes them.
+  private static opposed(ours: readonly Creature[], foes: readonly Creature[]): Encounter['participants'] {
+    return [...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
+      ...foes.map(c => ({ creatureId: c.id, team: 'goblins' as const }))];
   }
   // How many of a company fall, on the mean, in the fights it wins before it is told one of them could (see judge):
   // the fight hard at a fifth, and one said to go down in a fight still fair at a tenth (ForecastCalibration.downed).

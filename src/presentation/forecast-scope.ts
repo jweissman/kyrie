@@ -1,6 +1,9 @@
 import type { ItemCatalog } from '../item-catalog';
 import type { CreatureStore } from '../creature-store';
-import type { Reckoning, Sides } from './danger-sense';
+import type { Creature } from '../creature';
+import type { Muster } from '../muster';
+import type { EncounterParticipant } from '../model';
+import type { Place, Reckoning, Sides } from './danger-sense';
 import type { Memo } from './forecast-cause';
 import { ForecastKept } from './forecast-kept';
 import { ForecastKeys } from './forecast-key';
@@ -15,7 +18,8 @@ export interface Scope { owner?: string; game?: string; reckoned: ForecastKept<R
   verdicts: ForecastKept<boolean>; asked: ForecastKept<boolean>; doubted: ForecastKept<boolean>;
   under: ForecastKept<Trial[]>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
   braced: ForecastKept<Sides>; causes: Map<string, Memo>;
-  last?: { seen: string; catalog: ItemCatalog; store: CreatureStore } }
+  last?: { seen: string; ours: Creature[]; foes: Creature[]; place: Place; catalog: ItemCatalog; store: CreatureStore;
+    muster: Muster; sides: Pick<EncounterParticipant, 'creatureId' | 'team'>[] } }
 // A forecast written out to be kept with its game (a world made ahead: StartSnapshots), its whole key with it.
 export interface WrittenForecast { canon: string; value: Reckoning }
 // The forecasts kept for the game reckoned now, and for the last few reckoned beside it, each its own and never read in

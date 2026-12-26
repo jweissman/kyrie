@@ -7,7 +7,7 @@ import type { ItemCatalog } from './item-catalog';
 import type { EffectContext } from './effect-context';
 import type { BattleState, CombatEvent, Command, Fighter, Team } from './model';
 import { Parley } from './parley';
-import { Reckoned } from './reckoned';
+import { Reckoned, type Threat } from './reckoned';
 import { Spreads, type Spread } from './rules/spread';
 import { Summoning } from './summoning';
 
@@ -51,7 +51,8 @@ export class HeavyBlow {
   // takes as long as those two and may be broken or guarded besides, so that a thief alone beat packs that gather the
   // oftener for it (test/lone-thief-bands). A chief or the dead gather at anyone: it is their manner, and something for
   // the smallest to answer.
-  static worthwhile(legal: Command[], striker: Fighter, fighters: readonly Fighter[], catalog: ItemCatalog): Command[] {
+  static worthwhile(legal: readonly Command[], striker: Fighter, fighters: readonly Fighter[], catalog: ItemCatalog):
+    readonly Command[] {
     if (!Parley.beast(catalog, striker)) { return legal; }
     const known = new Reckoned(striker);
     return legal.filter(c => {
@@ -61,7 +62,8 @@ export class HeavyBlow {
   }
   // Who of a band stands in front of the one that means to gather a blow or a call, and how: the stoutest that can, if
   // any can. legal: what each could do.
-  static screen(gatherer: Fighter | undefined, band: readonly Fighter[], legal: (f: Fighter) => Command[]): Command[] {
+  static screen(gatherer: Fighter | undefined, band: readonly Fighter[], legal: (f: Fighter) => readonly Command[]):
+    Command[] {
     return !gatherer ? [] : band.filter(f => f !== gatherer).sort((a, b) => b.hp - a.hp).flatMap(f => legal(f)
       .find(c => c.target === gatherer.id && HeavyBlow.screens(Content.ability(c.ability))) ?? []).slice(0, 1);
   }
@@ -107,7 +109,7 @@ export class HeavyBlow {
     }
   }
   // What a foe could do, less the heavy blows it has not gathered.
-  static without(legal: Command[], actor: Fighter | undefined, kit: Kit): Command[] {
+  static without(legal: readonly Command[], actor: Fighter | undefined, kit: Kit): readonly Command[] {
     const rest = !actor || actor.team === 'fighters' ? legal
       : legal.filter(c => !kit.get(c.ability)?.windup || actor.windup?.ability === c.ability);
     return rest.length ? rest : legal;
@@ -170,22 +172,27 @@ export class HeavyBlow {
     const blow = foes.reduce((n, f) => Math.max(n, known.blow(f) * f.hp), 0);
     return Math.min(270, Math.max(60, 30 * left / (blow || 1)));
   }
-  static answers(state: BattleState, command: Command, ability: ArenaAbility, known: Reckoned): number {
-    const { actor } = known, gathered = HeavyBlow.gathering(state.combatants, actor.team);
-    if (!gathered.length) { return 0; }
+  // What is gathered against the actor's side, each worth what it would cost them: a call answered, or a blow at one
+  // of them who is not braced for it.
+  private static threats(state: BattleState, known: Reckoned): Threat[] {
+    const { team } = known.actor, gathered = HeavyBlow.gathering(state.combatants, team);
+    if (!gathered.length) { return []; }
     const worth = HeavyBlow.worth(state, known);
-    return Math.round(gathered.reduce((n, foe) => {
-      const { ability: id, target: at } = foe.windup!, heavy = Content.ability(id), by = new Reckoned(foe);
-      const target = state.combatants.find(f => f.id === at);
+    return gathered.flatMap(foe => {
+      const { ability: id, target } = foe.windup!, heavy = Content.ability(id), by = new Reckoned(foe);
+      if (heavy && Summoning.calls(heavy)) { return [{ foe, worth: worth * HeavyBlow.another(by, state) }]; }
+      const at = state.combatants.find(f => f.id === target);
+      return !heavy || !at || at.team !== team || HeavyBlow.braced(at) ? []
+        : [{ foe, at, worth: worth * HeavyBlow.toll(heavy, by, at) }];
+    });
+  }
+  static answers(state: BattleState, command: Command, ability: ArenaAbility, known: Reckoned): number {
+    const { actor } = known, threats = known.against(() => HeavyBlow.threats(state, known));
+    return !threats.length ? 0 : Math.round(threats.reduce((n, { foe, at, worth }) => {
+      const over = !!at && (at === actor || (command.target === at.id && HeavyBlow.covers(ability)));
+      if (over && HeavyBlow.guards(ability)) { return n + worth; }
       const met = HeavyBlow.falls(ability, command, foe) && !AbilityUse.guard(ability, actor, foe.id, state.combatants);
-      const undone = met ? HeavyBlow.undoes(state, ability, known, foe) : 0;
-      if (heavy && Summoning.calls(heavy)) { return n + worth * HeavyBlow.another(by, state) * undone; }
-      if (!heavy || !target || target.team !== actor.team || HeavyBlow.braced(target)) { return n; }
-      const whole = HeavyBlow.toll(heavy, by, target);
-      if (HeavyBlow.guards(ability) && (target === actor || (command.target === at && HeavyBlow.covers(ability)))) {
-        return n + worth * whole;
-      }
-      return n + worth * whole * undone;
+      return n + worth * (met ? HeavyBlow.undoes(state, ability, known, foe) : 0);
     }, 0));
   }
   static guards(ability: ArenaAbility): boolean {

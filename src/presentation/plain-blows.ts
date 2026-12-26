@@ -39,8 +39,8 @@ export class PlainBlows {
   static fight(battle: Battle, company: ReadonlySet<string>, plain?: boolean): void {
     for (let actor = battle.acting; actor; actor = battle.acting) {
       // A foe's blow is the one it means, most turns: what else it could do is not worked out to strike it.
-      if (!company.has(actor)) { battle.step(battle.chosen()); continue; }
-      const legal = battle.legalCommands(), blow = plain ? PlainBlows.turn(battle, legal) : undefined;
+      if (!company.has(actor)) { battle.act(); continue; }
+      const legal = battle.offered, blow = plain ? PlainBlows.turn(battle, legal) : undefined;
       battle.step(blow ?? Tactics.choose(battle.view, battle.plain(legal)));
     }
   }

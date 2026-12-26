@@ -1,7 +1,7 @@
 import type { CreatureStore } from '../creature-store';
 import type { ConditionInstance } from '../creature';
 
-// Until fights let go of what they were fought under (Battle.held), a fight wrote a company's weariness and readiness
+// Until fights let go of what they were fought under (Muster.held), a fight wrote a company's weariness and readiness
 // onto whoever fought it, for good: they fought weary after a night's sleep, needed care for nothing, and the next
 // weary fight failed with "Invalid creature conditions". A game kept so lets them go as it is opened, as they should
 // have gone when the fight did. Nothing else puts either on a creature: Environment brings them to a fight from the
