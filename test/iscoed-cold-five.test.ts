@@ -144,12 +144,15 @@ describe('Gatesend, after the fifth cold play', () => {
   }, 240000);
   // CL-38: a spell prepared in place of one already cast waits for a rest, and its row says so before it is chosen.
   it('says on the row that a spell prepared in place of one cast waits for the next rest', async () => {
-    const { s } = await play('elf/mage/Ilse/scholar', lines(5, 8));
+    const { ask } = await play('elf/mage/Ilse/scholar', lines(5, 8));
+    const s = await ask('field_spell(region__member_party_1,comprehend_languages,region__member_party_1)');
     const prepare = labels(s).filter(l => /^Prepare/.test(l));
-    expect(prepare.filter(l => / in place of Light,/.test(l)).every(l => l.endsWith(' · ready after the next rest')))
-      .toBe(true);
-    expect(prepare.filter(l => / in place of Second Sight,/.test(l)).some(l => l.includes('next rest'))).toBe(false);
-    expect(prepare.length).toBe(6);
+    const spent = prepare.filter(l => / in place of Comprehend Languages,/.test(l));
+    const ready = prepare.filter(l => / in place of Siphon Life,/.test(l));
+    expect(spent).toHaveLength(2);
+    expect(ready).toHaveLength(2);
+    expect(spent.every(l => l.endsWith(' · ready after the next rest'))).toBe(true);
+    expect(ready.some(l => l.includes('next rest'))).toBe(false);
   }, 180000);
 });
 // The fourth cold play's threads (CL-46): Bran says what he will do himself, the boy has his answer once Bran is out,
@@ -197,12 +200,12 @@ describe('the drove road, after the fourth cold play', () => {
     expect(cook?.speaker).toBe('region__s4_manor_cook');
   }, 180000);
   // CL-38 (its 26 and 42): the lantern lit in the Hall kitchen while the candle of the rat-runs burned, both burning;
-  // and Siphon Life prepared in Light's place "ready after the next rest", where at the 33rd line it had been at once.
+  // and a spell prepared in place of the one cast in the store ready only after rest.
   it('puts the candle out for the lantern, and says why a spell prepared waits for a rest', async () => {
     const { r, journey } = await play('elf/mage/Ilse/scholar', lines(5, 68));
     const ilse = journey.session.campaign.readout.creatures.find(c => c.name === 'Ilse')!;
     expect(ilse.state.conditions.map(c => c.id).filter(id => /lit$/.test(id))).toEqual(['lamplit']);
     const prepared = text(said(await r.ask(lines(5, 69).at(-1)!)));
-    expect(prepared).toContain('Siphon Life will be ready after the next rest: Light had been cast from that slot.');
+    expect(prepared).toContain('Charm Person will be ready after the next rest: Siphon Life had been cast from that slot.');
   }, 180000);
 });

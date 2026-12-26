@@ -56,6 +56,10 @@ export class SpellSelection {
     h = Math.imul(h ^ (h >>> 16), 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
     return (h ^ (h >>> 16)) >>> 0;
   }
+  // An unchosen mage needs a blow in the first two slots. A school can supply it in its own right.
+  private static strikes(id: string): boolean {
+    return !!Abilities.of(id)?.effects?.some(e => (e.kind === 'damage' || e.kind === 'drain') && e.target === 'enemy');
+  }
   // The picks a character makes: given explicitly (validated), or drawn by `pick` from the legal options in order.
   static choose(spec: Trait, chosen: string[] | undefined, pick: (options: string[]) => string, who: string): string[] {
     const plan = this.plan(spec);
@@ -65,7 +69,10 @@ export class SpellSelection {
       for (let i = 0; i < l.count; i++) {
         const options = (i === 0 ? l.restricted : l.open).filter(id => !out.includes(id));
         if (!options.length) { break; }
-        out.push(pick(options));
+        const needs = l.level === 1 && i === 1 && spec.spellAccess?.tradition === 'arcane'
+          && ![...plan.cantrips, ...out].some(this.strikes);
+        const attacks = needs ? options.filter(this.strikes) : [];
+        out.push(pick(attacks.length ? attacks : options));
       }
     }
     return [...plan.cantrips, ...out];

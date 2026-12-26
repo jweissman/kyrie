@@ -14,13 +14,13 @@
     "celestial": "defensive"
   },
   "species": {
-    "coin_golem": {
-      "name": "Coin golem",
+    "brass_bailiff": {
+      "variantOf": "golem",
+      "name": "Brass bailiff",
       "type": "construct",
       "kind": "monster",
       "description": "A moneyer builds a bailiff from the coins too light to pass. A single green lens focuses a ray that turns flesh to dust.",
       "looks": "Stacks of punched brass pennies turn on a spine of wire. The face has one green eye.",
-      "portrait": "monsters/golem",
       "statistics": {
         "attributes": {
           "strength": 17,
@@ -61,6 +61,7 @@
       }
     },
     "pay_guard": {
+      "variantOf": "mummy",
       "name": "Pay guard",
       "tongues": [
         "common"
@@ -69,7 +70,6 @@
       "kind": "monster",
       "description": "Each took a gold piece under the tongue for a second term of service. They march long after their wounds close.",
       "looks": "A dead soldier wound in linen up to the eyes, a disk of gold sewn over each lid.",
-      "portrait": "monsters/mummy",
       "statistics": {
         "attributes": {
           "strength": 12,
@@ -111,6 +111,7 @@
       }
     },
     "toll_widow": {
+      "variantOf": "lich",
       "name": "Toll widow",
       "tongues": [
         "common"
@@ -119,7 +120,6 @@
       "kind": "monster",
       "description": "She rings the joints stiff before she comes near enough to drink.",
       "looks": "A dead woman in a gown of widow’s weeds with tiny bells sewn into the hem.",
-      "portrait": "monsters/lich",
       "statistics": {
         "attributes": {
           "strength": 8,

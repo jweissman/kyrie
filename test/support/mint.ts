@@ -10,8 +10,10 @@ export const body = ModuleSource.text(MintSite.lines(home, other)).join('\n');
 export const start = (at = 'town_green', extra = '', site = body, mage = false) => Tiny.start(`
   Place town "Larch" is settlement.
   Place town_green "the green" is room within town outdoors.
+  Place town_taproom "the taproom" is room within town indoors.
+  Passage inn_path "the inn door" is door between town_green and town_taproom taking 1 minute.
   Place ford_green "Ford" is room outdoors.
-  Person town_innkeeper "Jan" at town_green { Role "the innkeeper". }
+  Person town_innkeeper "Jan" at town_taproom { Role "the innkeeper". }
   Person town_priest "Ed" at town_green { Role "a priest". }
   Person town_merchant "Kat" at town_green { Role "a seller". }
   Person ford_merchant "Ned" at ford_green { Role "a seller". }

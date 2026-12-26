@@ -337,23 +337,24 @@
   Item mint_token "{token}" is {item} nowhere.
   Rule mint_released when mint_claim(mint_8_guard, ?p) and (dead(mint_8_guard) or routed(mint_8_guard) or mint_8_solved() or mint_37_solved()) { Retract mint_claim(mint_8_guard, ?p). Assert grateful(?p, party). }
 --- mint_town
-  Place mint "the Mint of the Dead" is site within {t}.
+  Place mint "the mint of the dead" is site within {t}.
   Place mint_stone "the overturned cart" is room within mint outdoors.
-  Passage mint_road "the Mint pay road" is path between {t}_green and mint_stone taking 80 minutes.
+  Passage mint_road "the Mint pay road" is path between {t}_taproom and mint_stone taking 80 minutes.
   Passage mint_enter "the threshold that wakes Orra’s armies" is stair between mint_stone and mint_1 taking 10 minutes.
-  Observe mint_notice at {t}_green as sign when not been(party, mint_stone) "Senn’s notice. ‘Father walks again. Ask at the inn.’".
-  Topic mint_carrier with {t}_innkeeper "Ask about Senn’s notice" when not mint_burial() once {
-    Says "‘Buried last week. Back for wages last night. Senn’s tied him down.’".
+  Entity mint_letter: fact "Senn’s notice at the inn says her dead father walks the Mint pay road.".
+  Observe mint_notice at {t}_taproom as sign when not been(party, mint_stone) "Senn’s notice. ‘Father walks again. Ask the keeper.’" teaches mint_letter.
+  Topic mint_carrier with {t}_innkeeper "Ask about Senn’s notice" when knows(actor, mint_letter) and not mint_burial() once {
+    Says "‘Buried last week, back for wages last night. Senn’s tied him down. Ask the priest for a burial.’".
     On discuss { Assert knows(actor, mint_debt). }
   }
   Entity mint_debt: fact "Beyond the Hall of Six, feed the king the carter’s penny.".
-  Topic mint_advice with {t}_priest "Ask about burying the restless" when not mint_burial() once {
+  Topic mint_advice with {t}_priest "Ask about burying the carter" when knows(actor, mint_debt) and not mint_burial() once {
     Says "‘Use the black mouth’s cradle. Take his wife’s wand outside.’".
     On discuss { Assert at(mint_light, {t}_green). Assert knows(actor, mint_debt). }
   }
   Item mint_light "the carter’s wand of First Light" is wand_of_first_light nowhere.
   Observe mint_gift at {t}_green when at(mint_light, {t}_green) "Silver on the well curb. The wand burns the dead.".
-  Observe mint_warning at mint_stone as fixture when not mint_alarm() "Turn back. Bring four to six adventurers of tenth level or higher. Enter and Orra sends troops to {town} in six hours.".
+  Observe mint_warning at mint_stone as fixture when not mint_alarm() "The Mint of the Dead. Turn back. Bring four to six adventurers of tenth level or higher. Enter and Orra sends troops to {town} in six hours.".
   Observe mint_cart at mint_stone when not mint_freed() "Senn grapples a corpse. ‘His penny’s in the Court. Feed the king!’" teaches mint_debt.
   Observe mint_law at mint_stone as sign when not mint_alarm() "Hourly a skeleton dog faces its portrait penny.".
   Relation mint_freed(). Relation mint_burial().
@@ -436,7 +437,7 @@
   Observe mint_ruse_seen at mint_27 when mint_forged() "Four tracks towards the press. None back.".
   Observe mint_authority at mint_37 when mint_orders() "‘Ten gold per merchant. Failure costs skin.’ {boss}".
 --- mint_assay
-  Place mint_office "False pay office" is room within mint_level0 underground.
+  Place mint_office "the false pay office" is room within mint_level0 underground.
   Passage mint_pay_stair "the stair behind the drain" is stair between mint_2 and mint_office taking 5 minutes opening when mint_2_solved() "Water covers the steps.".
   Observe mint_arrows at mint_2 as sign when mint_2_solved() and not mint_struck() "False pay downstairs. Recall one company. Harness in the thieves’ cut.".
   Thing mint_press "the forgers’ press" at mint_office {
@@ -454,7 +455,7 @@
   Query mint_struck() means state(mint_press, mint_broken).
   Observe mint_forgers at mint_office as sign when not mint_struck() "One strike. Recall a marching or occupying company into the West Vault. Or mint your own purse.".
   Observe mint_warning_press at mint_office when state(mint_press, mint_loaded) "‘The press drops the bailiff. His gaze disintegrates. Secure with climber’s harness.’".
-  Person mint_bailiff "the brass bailiff" nowhere { Role "a one-eyed coin golem". Species coin_golem. Numbers 1. Level 12. Temperament savage. }
+  Person mint_bailiff "the brass bailiff" nowhere { Role "a one-eyed automaton". Species brass_bailiff. Numbers 1. Level 12. Temperament savage. }
   Item mint_ice "a wand of Ice Storm" is wand_of_ice_storm nowhere.
   Action mint_sling "Sling the bailiff clear" at mint_office {
     Requires state(mint_press, mint_loaded) and holding(actor, climbing_harness).
@@ -519,11 +520,13 @@
   Observe {id}_scene at {id} as fixture when not {id}_solved() "{seen}".
   Observe {id}_after at {id} when {id}_solved() "{after}".
   Hazard {id}_trap "the snare in {name}" means "Deal ({dice}) {energy} damage to ally unless dexterity save against (16).".
+--- mint_find
+  Assert at({id}_loot{n}, {id}).
 --- mint_answer
   Action {id}_try{n} "{act}" at {id} {
     Requires not {id}_solved().
     Time 1.
-    On success { Assert {id}_solved(). }
+    On success { Assert {id}_solved().{!loot} }
     Result "{after}".
   }
 --- mint_mistake
@@ -540,7 +543,6 @@
 --- mint_barred
   Passage {id}_{to} "{way}" is stair between {id} and {to} taking 10 minutes opening when mint_{key}_solved() "{clue}".
 --- mint_clean
-  Rule {id}_find{n} when {id}_solved() once { Assert at({id}_loot{n}, {id}). }
   Item {id}_loot{n} "{item}" is {kind} nowhere.
 --- mint_split
   Thing {id}_box "a silver coffer" at {id} {
@@ -582,6 +584,8 @@
 --- mint_below
   Place mint_under "the undercroft" is level within mint.
   Place mint_grate "the sundial floor" is room within mint_under underground.
+  Passage mint_drain "the runoff tunnel" is passage between mint_grate and mint_office taking 10 minutes opening when mint_2_solved() "Drain the sorting loft first.".
+  Passage mint_return_pipe "the coin lift" is stair between mint_41 and mint_1 taking 5 minutes opening when mint_41_solved() "The weight of the coins holds the cage down.".
   Passage mint_hatch "the pit stair" is stair between mint_2 and mint_grate taking 10 minutes.
   Observe mint_peril at mint_2 as sign when true "KEEP OUT. Two turns to flank you, five to strike. Traps hasten pursuit.".
   Observe mint_sun at mint_grate as fixture when true "Sunlight reveals one stair hourly. Four pits, four trapdoors.".
@@ -614,6 +618,8 @@
   }
   Rule mint_doors when at(mint_lion, mint_zoo) and state(mint_cat, mint_still_lion) { Assert mint_stampede(). Assert state(mint_cat, mint_fallen). }
   Rule mint_chocked when at(mint_lion, mint_zoo) and state(mint_cat, mint_braced) { Assert state(mint_cat, mint_fallen). }
+  Passage mint_feed "the keeper’s wicket" is door between mint_cage_reed and mint_cage_brass taking 2 minutes.
+  Passage mint_run "the feeding chute" is passage between mint_cage_brass and mint_cage_thorn taking 2 minutes.
   Initially Assert beside(mint_cage_reed_pack, mint_cage_brass_pack).
   Initially Assert beside(mint_cage_brass_pack, mint_cage_thorn_pack).
   Initially Assert beside(mint_cage_thorn_pack, mint_cage_reed_pack).

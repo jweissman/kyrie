@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
+import { Metamagic } from '../../src/rules/metamagic';
 import { PerkForms } from '../../src/canon/perk-forms';
 import { CampaignTick } from '../../src/campaign/campaign-tick';
 import { Environment } from '../../src/campaign/environment';
@@ -47,6 +48,11 @@ describe('the perks the rules read', () => {
     expect(named.length).toBeGreaterThan(0);
     expect(named.filter(([id, name]) => declared.get(id!)?.name !== name)).toEqual([]);
     const read = new Set(named.map(([id]) => id!).filter(id => (text.match(new RegExp(`\\b${id}\\b`, 'g')) ?? []).length > 1));
+    // The caster's feats are read at the choice of a spell in battle.
+    for (const id of Metamagic.feats) {
+      expect(declared.get(id)?.effects).toEqual([]);
+      read.add(id);
+    }
     expect([...declared.values()].filter(p => !p.effects.length && !read.has(p.id)).map(p => p.id)).toEqual([]);
   });
   it('are written of the company alone', async () => {

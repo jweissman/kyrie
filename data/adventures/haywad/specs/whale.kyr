@@ -25,7 +25,7 @@ Module haywad_whale "A Whale on Skelder Moor, the rising" {
     Play "Work the crowbar under the iron and draw it".
     Roll free.
     Play wait.
-    Expect reached(first_light).
+    Expect reached(haywad__first_light).
   }
 
   Spec moored "moors her when nobody interferes" seed haywad from arrive, wait {

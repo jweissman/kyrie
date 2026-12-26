@@ -32,9 +32,10 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Relation samePlane(place, place).
   Relation sanctuaryOf(member, place) exclusive.
   Query escortHere(c: group, s: place) means following(?g, c) and at(?g, s).
-  Query canCarryCompany(c: group, m: member, s: place) means levelOf(m) + 3 >= count(memberOf(?passenger, c)) * 3
+  Query canCarryCompany(c: group, m: member, s: place) means memberOf(m, c) and at(c, s)
+    and levelOf(m) + 3 >= count(memberOf(?passenger, c)) * 3
     and not escortHere(c, s).
-  Query knownArrival(c: group, s: place, d: place) means been(c, d) and settled(d) and not indoors(d)
+  Query knownArrival(c: group, s: place, d: place) means at(c, s) and been(c, d) and settled(d) and not indoors(d)
     and not closed(d) and distinct(s, d) and samePlane(s, d).
   Action greater_teleport(actor: group, caster: member, arrival: place, site: place) "Have {caster} cast Greater Teleport to {arrival}" {
     Time 1 minute.

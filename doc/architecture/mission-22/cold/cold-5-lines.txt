@@ -5,7 +5,7 @@
 {"act":"go(gate__gate_door,gate__gatehouse)"}
 {"act":"search(gate__gatehouse)"}
 {"act":"go(gate__well_ladder,gate__well)"}
-{"act":"field_spell(region__member_party_1,conjure_light,region__member_party_1)"}
+{"act":"light_item(region__party_1__candle)"}
 {"act":"search(gate__well)"}
 {"act":"take_item(gate__pawl,region__member_party_1)"}
 {"act":"go(gate__well_ladder,gate__gatehouse)"}
@@ -66,7 +66,7 @@
 {"act":"region__s4_manor_cook_hall"}
 {"act":"region__s4_manor_boy_talk"}
 {"act":"light_lamp(lantern_given1,lamp_oil_given1)"}
-{"act":"prepare_spell(region__member_party_1,siphon_life,conjure_light,circle_1)"}
+{"act":"prepare_spell(region__member_party_1,charm,siphon_life,circle_1)"}
 {"act":"go(region__s4_manor_cellar_steps,region__s4_manor_cellar)"}
 {"act":"attack(region__s4_manor_rats)"}
 {"act":"fight:melee:region__s4_manor_rats_person"}

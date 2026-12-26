@@ -2,6 +2,7 @@ import gems from '../../../data/catalog/items/gems.json';
 import { LootTables } from '../../canon/loot-tables';
 import { Canon } from '../../canon/canon';
 import { Content } from '../../content';
+import { Draw } from '../land/draw';
 import { ItemNames } from 'kyr-lang';
 
 // A stone found in a deep site: a stone of the catalog's kind, drawn by Orsino's gemstone (its cut, size and quality)
@@ -43,7 +44,8 @@ export class Stones {
   // Orsino's loot of a tier: what was left lying in a room by those who came after the makers.
   static loot(tier: string, key: string): string | undefined {
     try {
-      const kind = (new Content(`${key}:loot`).generate('loot', { tier }) as { key: string }).key;
+      const stock: Record<string, string | boolean> = new Draw(`${key}:implements`).chance(0.2) ? { tier } : { tier, loose: true };
+      const kind = (new Content(`${key}:loot`).generate('loot', stock) as { key: string }).key;
       return LootTables.unnamable.has(kind) ? undefined : kind;
     }
     catch (error) { if (/No matching options/.test(String(error))) { return undefined; } throw error; }

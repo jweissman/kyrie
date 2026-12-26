@@ -21,6 +21,8 @@ describe('a journey told', () => {
     const r = new Runner(journey.session);
     for (const line of lines.slice(0, 18)) { await r.ask(line); }
     expect(lines[18]).toBe('{"act":"travel:region__s4_taproom"}');
+    // A first-level Light lasts one watch now. Cast it as Ilse sets out for the inn.
+    text(await r.ask(JSON.stringify({ act: 'field_spell(region__member_party_1,conjure_light,region__member_party_1)' })));
     const told = text(await r.ask(lines[18]!));
     expect(told).toMatch(/The light over (Ilse’s|your) shoulder fades\./);
     expect(told.match(/shoulder fades/g)).toHaveLength(1);

@@ -4,6 +4,7 @@ import { Draw } from '../land/draw';
 import data from '../../../data/generation/deep/mint.json';
 import { MintHunts } from './mint-hunts';
 import { DeepRooms } from './deep-rooms';
+import { KyrTemplates } from '../kyr-template';
 import type { Region } from '../region-writer';
 
 type Room = ReturnType<typeof MintPlans.room>;
@@ -51,13 +52,15 @@ export class MintSite {
   private static room(r: Room, plan: MintPlan) {
     const id = `mint_${r.id}`, { name, seen, after, fight } = r;
     const floor = data.starts.filter(n => r.id >= n).length - 1;
+    const loot = r.risk ? '' : r.prize.map((_, n) =>
+      KyrTemplates.written(DeepRooms.template, 'mint_find', { id, n: String(n) }).trimEnd()).join('');
     const trap = data.traps[Draw.index(`${plan.seed}:trap:${id}`, data.traps.length)]!;
     const dice = r.id === 6 ? '20d6' : r.id < 3 ? '1d6' : floor === 0 ? '4d6' : '6d6';
     return [
       ...this.section('room', { id, name, seen, after, dice, energy: trap.energy,
         floor: String(floor) }),
       ...r.answers.flatMap((act, i) => this.section(i === r.safe ? 'answer' : 'mistake',
-        { id, n: String(i), act, after, hurt: r.id === 6 ? data.mouth : trap.hurt })),
+        { id, n: String(i), act, after, loot, hurt: r.id === 6 ? data.mouth : trap.hurt })),
       ...fight ? this.section('fight', { id, label: fight.label, role: fight.label,
         count: String(fight.count), rank: String(fight.rank), species: fight.species }) : [],
       ...r.risk ? this.section(floor < 2 ? 'split' : 'shattered', { id }) : [],

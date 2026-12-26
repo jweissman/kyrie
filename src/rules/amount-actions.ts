@@ -71,16 +71,18 @@ export class AmountActions {
     TernaryExp: 'a choice', LogExp_and: 'a test', LogExp_or: 'a test', LogExp_not: 'a test', CompExp_lt: 'a test',
     CompExp_gt: 'a test', CompExp_eq: 'a test', CompExp_neq: 'a test', CompExp_lte: 'a test', CompExp_gte: 'a test' };
   // Replace only the dice nodes. The arguments of roll can themselves be calls, as in roll(min(10, #level), 6).
-  static maximum(node: ohm.Node): string {
+  static maximum(node: ohm.Node): string | undefined {
     const parts = node.children;
     if (node.ctorName === 'dice_multi' || node.ctorName === 'dice_single') {
       return String((parts.length === 3 ? Number(parts[0]!.sourceString) : 1) * Number(parts.at(-1)!.sourceString));
     }
     if (node.ctorName === 'FunctionCall' && parts[0]!.sourceString === 'roll') {
       const args = this.args(parts[2]!.child(0));
-      return '(' + args.map(a => '(' + this.maximum(a) + ')').join(' * ') + ')';
+      return '(' + args.map(a => '(' + (this.maximum(a) ?? a.sourceString) + ')').join(' * ') + ')';
     }
-    return parts.length ? parts.map(p => this.maximum(p)).join('') : node.sourceString;
+    // A fixed expression gives neither Maximize nor Empower a roll to change.
+    const changed = parts.map(p => this.maximum(p));
+    if (changed.some(s => s !== undefined)) { return parts.map((p, i) => changed[i] ?? p.sourceString).join(''); }
   }
   // The dice each form throws.
   static thrownMulti(this: DiceNode, count: ohm.Node, _d: ohm.Node, sides: ohm.Node): Die[] {

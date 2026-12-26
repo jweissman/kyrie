@@ -10,6 +10,10 @@ describe('what an act changed, said by the runner', () => {
       '+ grateful(drove__bran, party)'] } as unknown as CampaignEvent;
     expect(RunnerPayoff.changed(event, 'drove__show_drowned(party,drove__customs)')).toEqual(['+ grateful(drove__bran, party)']);
   });
+  it('reads punctuation in an act’s arguments literally', () => {
+    const event = { changes: ['+ grateful(t__sons, party)', '+ wounded(tXsons)'] } as unknown as CampaignEvent;
+    expect(RunnerPayoff.changed(event, 'ask(t.sons, roll(1, 6))')).toEqual(['+ grateful(t__sons, party)']);
+  });
   // Nor every remedy that would now mend one fallen, all at once (CL-10, cold play 2's last turn: 295 facts, most of
   // them what could be taught or would mend; a mage fallen alone, 19 of 29 were what would mend her).
   it('leaves out what would mend a member, and keeps the fall', () => {

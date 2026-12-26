@@ -51,7 +51,7 @@ describe('two worlds\' dungeons', () => {
       .filter(r => p.purpose.roles[r.role]!.scenes.length > 1).map(r => [r.id, r.scene]);
     const asked = (p: DeepPlan) => p.content.filter(c => c.riddle).flatMap(c =>
       DeepRooms.lines(c, { site: 's1_ud', key: p.key, purpose: p.purpose }).map(l => DeclaredLines.text(l)))
-      .flatMap(l => /under them, scratched in a later hand: '([^']+)'/.exec(l)?.[1] ?? []);
+      .flatMap(l => /State sealed closed [^']*'(.+)'/.exec(l)?.[1] ?? []);
     for (const plans of all) {
       expect(new Set(plans.map(p => JSON.stringify(looks(p)))).size).toBeGreaterThan(worlds / 2);
       expect(new Set(plans.flatMap(asked)).size).toBeGreaterThan(plans[0]!.content.filter(c => c.riddle).length);

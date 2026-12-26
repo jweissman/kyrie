@@ -26,17 +26,23 @@ export class LootTables {
     return kind.tier ?? LootTables.bands.find(([, most]) => (kind.value ?? 0) <= most)![0];
   }
   // The `treasure` table of the Deem setting, which the `loot` template draws from.
-  static table(): Record<string, unknown> {
+  private static groups(files: typeof LootTables.files) {
     const groups: Record<string, string[]> = Object.fromEntries(Object.entries(treasure.treasure.groups)
       .map(([t, ids]) => [t, [...ids]]));
-    for (const file of LootTables.files) {
+    for (const file of files) {
       for (const [id, kind] of Object.entries(file)) {
         if (kind.drops !== false && !id.startsWith('fine_')) { (groups[LootTables.tier(kind)] ??= []).push(id); }
       }
     }
-    return { treasure: { discriminator: 'tier', groups } };
+    return groups;
   }
-  static readonly tiers = (LootTables.table().treasure as { groups: Record<string, string[]> }).groups;
+  static readonly tiers = LootTables.groups(LootTables.files);
+  // Deal wands and rings separately in a deep. Adding a grade to a ring leaves the draws of grave goods alone.
+  private static readonly loose = LootTables.groups(LootTables.files.filter(f => f !== worked.items));
+  static table(): Record<string, unknown> {
+    return { treasure: { discriminator: 'tier', groups: this.tiers },
+      looseTreasure: { discriminator: 'tier', groups: this.loose } };
+  }
   // Kinds a country cannot name, the shared rules taking their names for a parameter (Put {cargo} in {box}): a world
   // that placed Orsino's box would not compile ("Parameter shadows entity box"). Kept in the table, so that its draws
   // are as they were; refused where a thing is placed.

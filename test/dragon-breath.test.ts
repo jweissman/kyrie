@@ -11,6 +11,8 @@ const fight = (lineage: string, seed: string) => {
   const content = new Content(`dragon-${seed}`);
   const company: Fighter[] = [content.character('warrior', 'warrior', 'fighters'),
     content.character('cleric', 'cleric', 'fighters')].map(f => ({ ...f, level: 5, hp: 400, maxHp: 400 }));
+  // Keep the targets standing and the dragon free to act. A random cold spell can freeze it through its recharge.
+  for (const f of company) { f.abilities = ['wait']; }
   const dragon = { ...content.creature(`dragon/${lineage}_lineage`, 'dragon', 'goblins', 5), hp: 400, maxHp: 400 };
   return new Battle({ id: 'dragon', combatants: [...company, dragon], abilities: Content.abilities }, seed, 60);
 };
@@ -49,6 +51,7 @@ describe('a dragon', () => {
     const b = fight('red', 'routine'); run(b, 16);
     const mine = turns(b.events), at = mine.map((t, i) => [t, i] as const)
       .filter(([t]) => t[0]!.type === 'action' && t[0]!.command.ability === 'breathe_fire').map(([, i]) => i);
+    expect(at.length).toBeGreaterThan(1);
     for (let i = 1; i < at.length; i++) { expect(at[i]! - at[i - 1]!).toBeGreaterThanOrEqual(3); }
     const blows = mine.filter(t => t[0]!.type === 'action' && t[0]!.command.ability === 'melee');
     expect(blows.length).toBeGreaterThan(0);
