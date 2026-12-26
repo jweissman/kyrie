@@ -12,6 +12,7 @@ import { Words } from '../../../src/presentation/words';
 import { Act, type Draw } from './act';
 import { Told } from './told';
 import { GlanceStage } from './glance';
+import { SceneTold } from '../../../src/frame/scene-told';
 import { Raised } from './raised';
 import { ChoiceRow } from './choice-row';
 import { Fold } from '../../../src/presentation/fold';
@@ -154,7 +155,7 @@ export class PlaceStage {
         <p className="label">Danger</p>
         <p className="n">{Typography.curl(Words.upper(c.name))}{c.note && <span className="r"> · {Typography.curl(c.note)}</span>}</p>
         {c.says?.[0] && <p className="d">{Typography.curl(c.says[0])}</p>}
-        {c.danger && <p className="reckoning">{Typography.curl(GlanceStage.fight(c.danger))}</p>}
+        {c.danger && <p className="reckoning">{Typography.curl(SceneTold.fight(c.danger))}</p>}
         <Act.List choices={c.choices} draw={draw} marked={marked} />
       </section>
     );

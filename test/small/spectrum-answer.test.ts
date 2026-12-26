@@ -44,12 +44,12 @@ describe('the answer to a press, in the Spectrum', () => {
     expect(Answer.now({ kind: 'page', lines: [place] })).toEqual([]);
   });
   it('begins, in a talk, at what the company last said, and never loses its first lines to the older ones\' cut', () => {
-    const said = (n: number) => Array.from({ length: n }, (_, i) => ({ text: `line ${i + 1}`, kind: 'speech' }));
-    const lines = [...said(4), { text: 'You ask for news.', kind: 'you' }, ...said(8)];
+    const said = (n: number) => Array.from({ length: n }, (_, i) => ({ text: `line ${i + 1}`, kind: 'speech' as const }));
+    const lines = [...said(4), { text: 'You ask for news.', kind: 'you' as const }, ...said(8)];
     const told = ZxPlay.said(lines, ZxPlay.heard);
     expect(told.map(l => l.text)).toEqual(['> You ask for news.', ...said(8).map(l => l.text)]);
     expect(told.every(l => l.now)).toBe(true);
-    const short = ZxPlay.said([...said(4), { text: 'You ask for news.', kind: 'you' }, ...said(2)], ZxPlay.heard);
+    const short = ZxPlay.said([...said(4), { text: 'You ask for news.', kind: 'you' as const }, ...said(2)], ZxPlay.heard);
     expect([short.length, short.filter(l => l.now).length]).toEqual([ZxPlay.heard, 3]);
   });
   it('has the painting give way to it on a phone, as far as the screen goes and no further', () => {

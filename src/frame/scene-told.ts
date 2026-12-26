@@ -17,7 +17,8 @@ import { PerkAsked } from '../presentation/perk-asked';
 // company came, in a line (the glance), its legs the journey part's; dark: the dark's note, where a
 // light is had and the company has none to hand; happened: what came of what was done (its exchange, and the lines a
 // plain client says of it at the budget's room: ToldLines), said where it was done where the company stands, unsaid
-// what of it the glance leaves to the place; life: a sign of life now, as the glance gives it;
+// what of it the glance leaves to the place; life: a sign of life now, as the glance gives it, and a danger with who
+// and what it is (who, what) and how a fight with it would go, where no row says that (fight);
 // setting: the place at rest (the glance's lines, who and what is about, what is held for a deliberate look); place
 // and presence: the place and who is about it where there is no glance, recalled by its first sentence while something
 // is done in it; goal: the first goal, unless the opening said it; changed: what has changed since the company was
@@ -34,8 +35,8 @@ export type ToldPart =
   | { kind: 'came'; text: string }
   | { kind: 'dark'; text: string }
   | { kind: 'happened'; exchange: Exchange; lines: ExchangeLine[]; said?: true; unsaid?: string[]; struck?: true }
-  | { kind: 'life'; text: string; id?: string; subject?: string; danger?: true; reckoned?: true; rest?: true;
-    sure?: string[] }
+  | { kind: 'life'; text: string; id?: string; subject?: string; danger?: true; rest?: true; sure?: string[];
+    who?: string; what?: string; fight?: string }
   | { kind: 'setting'; lines: string[]; presence: string[]; held: string[]; look?: true; sure?: string[]; roll?: string }
   | { kind: 'place'; lines: string[]; recall?: true; sure?: string[] }
   | { kind: 'presence'; lines: string[]; quiet?: true }
@@ -173,6 +174,9 @@ export class SceneTold {
   }
   // A sign of life now, unless the place has told it already (the Stormy Horn's hiring line, told with the place and
   // again here): a danger carries whether the attack led with already says how the fight would go.
+  // How a fight would go, said as a line of its own: "beyond you", alone in the danger box, had read as a stray
+  // fragment (round 9, Q 69).
+  static fight(chance: string): string { return `A fight: ${chance}.`; }
   private static life({ leaf, subjects }: ToldOf): Extract<ToldPart, { kind: 'life' }> | undefined {
     const g = leaf.glance!, life = g.life;
     if (!life) { return undefined; }
@@ -185,8 +189,9 @@ export class SceneTold {
     const ids = { ...life.id ? { id: life.id } : {}, ...life.subject ? { subject: life.subject } : {} };
     if (life.danger && subject) {
       const reckoned = g.acts.some(a => a.marks.some(m => m.kind === 'fight'));
-      return { kind: 'life', text: life.text, ...ids, danger: true, ...reckoned ? { reckoned: true } : {},
-        ...this.sure(leaf, [life.text]) };
+      return { kind: 'life', text: life.text, ...ids, danger: true, ...this.sure(leaf, [life.text]),
+        who: Words.upper(subject.name), ...subject.note ? { what: subject.note } : {},
+        ...subject.danger && !reckoned ? { fight: this.fight(subject.danger) } : {} };
     }
     // Keep the observation the glance selected, as the terminal does (OR-4914). A gesture and the
     // words it leads into are one observation, whether or not its author used quotation marks.

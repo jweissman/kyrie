@@ -152,7 +152,7 @@ export class GlanceStage {
         {...p.said ? { said: true } : {}} {...p.unsaid ? { unsaid: p.unsaid } : {}} />;
       case 'came': return <GlanceStage.Came app={app} came={p.text} />;
       case 'dark': return <p className="dark-note">{p.text}</p>;
-      case 'life': return <GlanceStage.Life app={app} life={p} />;
+      case 'life': return <GlanceStage.Life life={p} />;
       case 'setting': return <Told.Setting app={app} part={p} brief={LensHeld.brief(app)} />;
       // Said in so many words (the owner's play of 7 November: the opening told the story of the father's cart, and
       // nothing said that it was something to do).
@@ -506,10 +506,9 @@ export class GlanceStage {
   // the place's passing life. In words alone: whoever it is about is on the picture by their likeness, and no
   // likeness stands in the telling (the owner's own play, 7 November: a brother's portrait had been set into the
   // market-place's prose).
-  static Life({ app, life }: { app: ReaderApp; life: Extract<ToldPart, { kind: 'life' }> }) {
-    const subject = life.subject ? app.menu.scene?.subjects.find(x => x.id === life.subject) : undefined;
+  static Life({ life }: { life: Extract<ToldPart, { kind: 'life' }> }) {
     // How a fight would go is said once, on the attack led with when it is (see Marks), and here when it is not.
-    if (life.danger && subject) { return <GlanceStage.Danger subject={subject} text={life.text} reckoned={!!life.reckoned} />; }
+    if (life.danger) { return <GlanceStage.Danger life={life} />; }
     return (
       <p className="life" data-subject={life.subject} data-id={life.id}>
         {/* Its first sentence, the one the scene's budget counts (SceneBudget: three in all; the owner, 17 November:
@@ -518,13 +517,13 @@ export class GlanceStage {
       </p>
     );
   }
-  static Danger({ subject: c, text, reckoned }: { subject: SceneSubject; text: string; reckoned: boolean }) {
+  static Danger({ life: { subject, text, who, what, fight } }: { life: Extract<ToldPart, { kind: 'life' }> }) {
     return (
-      <section className="threat" data-subject={c.id} aria-label={`Danger: ${c.name}`}>
+      <section className="threat" data-subject={subject} aria-label={`Danger: ${who!}`}>
         <p className="label">Danger</p>
-        <p className="n">{Typography.curl(Words.upper(c.name))}{c.note && <span className="r"> · {Typography.curl(c.note)}</span>}</p>
+        <p className="n">{Typography.curl(who!)}{what && <span className="r"> · {Typography.curl(what)}</span>}</p>
         <p className="d"><Told.Said text={text} /></p>
-        {c.danger && !reckoned && <p className="reckoning">{Typography.curl(GlanceStage.fight(c.danger))}</p>}
+        {fight && <p className="reckoning">{Typography.curl(fight)}</p>}
       </section>
     );
   }
@@ -542,9 +541,6 @@ export class GlanceStage {
   static made(app: ReaderApp, id: string, at: { label: string; command?: string; shut?: string }): Choice | undefined {
     return FourWords.made(GlanceStage.at(app), id, at);
   }
-  // How a fight would go, said as a line of its own: "beyond you", alone in the danger box, had read as a stray
-  // fragment (round 9, Q 69).
-  static fight(chance: string): string { return `A fight: ${chance}.`; }
   // What the glance leads with, best first: each as the player would say it, why beside it (your brother, your aim,
   // the way you came), and under it what it risks, in words; whatever it opens, open under it.
   // after: the rows of the place's question drawn under the four in the same list (Something else…).

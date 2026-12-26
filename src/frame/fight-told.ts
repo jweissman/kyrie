@@ -52,12 +52,13 @@ export class FightTold {
   private static lines(kind: FightKind, said?: readonly string[] | ''): FightPart[] {
     return (said || []).map(text => ({ kind, text }));
   }
-  // What the fight cost the company, each by how they stood as it began, in the fight's own record's words (FightChange,
-  // OR-10181); and what is still to do (PD-13), only as it stood when the fight began: an aim come of what followed is
-  // told with its cause on the page after, never here before it (OR-10122).
+  // What the fight cost the company, each by how they stood as it began, in the fight's own record's words
+  // (FightChange, OR-10181); and what is still to do (PD-13), only as it stood when the fight began: an aim come of
+  // what followed is told with its cause on the page after, never here before it (OR-10122).
   static end(combat: Pick<CombatScreen, 'cost'>, screen: Pick<Screen, 'aims'>, began?: string): FightPart[] {
     const now = screen.aims?.find(a => a.followed)?.text;
-    return [...combat.cost?.length ? [{ kind: 'cost' as const, label: 'What it cost', text: combat.cost.join(' · ') }] : [],
+    return [...combat.cost?.length ? [{ kind: 'cost' as const, label: 'What it cost',
+      text: combat.cost.join(' · ') }] : [],
       ...now && now === began ? [{ kind: 'still' as const, label: 'Still to do', text: now }] : []];
   }
   // Until one of the company has acted, the fight not over.
@@ -81,19 +82,21 @@ export class FightTold {
       text: names.join(', '), names };
   }
   static held(combat: CombatScreen): Held | undefined {
-    const clock = combat.time, fighter = combat.allies.find(f => f.id === combat.actor) ?? combat.foes.find(f => f.acting);
+    const clock = combat.time;
+    const fighter = combat.allies.find(f => f.id === combat.actor) ?? combat.foes.find(f => f.acting);
     if (!clock || !fighter || combat.outcome) { return undefined; }
     const threat = combat.foes.find(f => f.id === clock.threat), order = combat.company?.order;
     return { clock: `${clock.running ? 'In motion' : 'Time held'} · Beat ${clock.beat}`, who: this.called(fighter), fighter,
-      ...fighter.readiness ? { role: fighter.readiness.role } : {}, does: clock.move, ...clock.mark ? { mark: clock.mark } : {},
-      ...threat ? { threat: { who: this.called(threat), does: threat.intent ?? '', ...threat.harm ? { harm: threat.harm } : {} } }
+      ...fighter.readiness ? { role: fighter.readiness.role } : {}, does: clock.move,
+      ...clock.mark ? { mark: clock.mark } : {}, ...threat ? { threat: { who: this.called(threat),
+        does: threat.intent ?? '', ...threat.harm ? { harm: threat.harm } : {} } }
         : order ? { order: order === 'hold' ? 'Hold' : 'Strike' } : {} };
   }
   private static active(h: Held): FightPart[] {
-    return [{ kind: 'held', label: h.clock, text: `${[`${h.who}${h.role ? `, ${h.role}` : ''}`, h.does].filter(Boolean).join(': ')}${
-      h.mark ? ` → ${h.mark}` : ''}` },
-    ...h.threat ? [{ kind: 'threat' as const, label: 'Next threat', text: [`${h.threat.who}${h.threat.does ? `: ${h.threat.does}` : ''}`,
-      h.threat.harm && `for ${h.threat.harm}`].filter(Boolean).join(', ') }] : [],
+    const { who, does, harm } = h.threat ?? { who: '', does: '' }, actor = [h.who, h.role].filter(Boolean).join(', ');
+    return [{ kind: 'held', label: h.clock, text: `${actor}: ${h.does}${h.mark ? ` → ${h.mark}` : ''}` },
+    ...h.threat ? [{ kind: 'threat' as const, label: 'Next threat',
+      text: `${who}${does ? `: ${does}` : ''}${harm ? `, for ${harm}` : ''}` }] : [],
     ...h.order ? [{ kind: 'orders' as const, label: 'Company order', text: h.order }] : []];
   }
   static called(f: Pick<CombatantRow, 'told' | 'name'>): string { return Words.upper(f.told ?? f.name); }

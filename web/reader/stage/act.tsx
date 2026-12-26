@@ -1,11 +1,11 @@
 import { useState, type MouseEvent, type ReactNode } from 'react';
 import type { Choice } from '../../../src/presentation/choice-list';
-import type { Mark } from '../../../src/presentation/glance-types';
 import type { ReaderApp } from '../reader-app';
 import type { View } from '../../../src/frame/menu-model';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { Signs } from '../../../src/presentation/signs';
+import { Marks } from '../../../src/presentation/marks';
 import { Grave } from '../../../src/presentation/grave';
 import { Presses } from '../../../src/presentation/press';
 import { RowAside } from './row-aside';
@@ -44,7 +44,7 @@ export class Act {
     const classes = ['act', variant === 'row' ? 'choice-row' : 'act-glyph', className ?? '', selected ? 'sel' : '',
       c.risk ? 'risk' : '', c.grave ? 'grave' : '', c.disabled ? 'shut' : '',
       opens ? draw.open.has(c.id) ? 'opened' : 'opens' : ''].filter(Boolean).join(' ');
-    const tags = marked && !quiet ? Act.tags(c) : [];
+    const tags = marked && !quiet ? Marks.tags(c) : [];
     // One aside to a row, never two half-said (M22's baseline: "the way yo… · The rats … wil…"): a risk or what cannot
     // be undone says so in place of the plain note.
     const warned = !!c.about && (c.risk || c.grave) && !body && !quiet;
@@ -90,12 +90,6 @@ export class Act {
   // What a choice that is asked again says when it is chosen once: what it cannot undo, or how a fight would go.
   // The shared rule (Grave), as every client asks it.
   static asks(c: Choice): string | undefined { return Grave.asks(c); }
-  // The tags a choice carries where it is drawn: not what its look says already (cannot be undone, a risk); a way
-  // with no coming back says that, in place of cannot be undone.
-  static tags(c: Choice): Mark[] {
-    return (c.marks ?? []).filter(m => !(c.grave && ['grave', 'exposed'].includes(m.kind))
-      && !(c.risk && m.kind === 'trap'));
-  }
   // Choices in a row; what one of them opens, beneath, as a column.
   static List({ choices, draw, className, marked }: { choices: Choice[]; draw: Draw; className?: string;
     marked?: boolean }) {

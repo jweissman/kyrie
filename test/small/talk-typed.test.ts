@@ -5,7 +5,7 @@ import type { Choice } from '../../src/presentation/choice-list';
 import { SceneModel } from '../../src/presentation/scene';
 import { Noted } from '../../src/presentation/noted';
 import { Told } from '../../web/reader/stage/told';
-import { TalkStage } from '../../web/reader/stage/talk-stage';
+import { TalkLines } from '../../src/frame/talk-lines';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import type { Screen } from '../../src/presentation/screen-types';
 
@@ -58,8 +58,8 @@ describe('a talk\'s roles, typed', () => {
   });
   it('says an aim in a talk by its id: folded, near or further off', () => {
     const screen = { path: [], aims: [{ id: 'crypt', text: 'Open the crypt.', folds: ['under'] }] } as Partial<Screen>;
-    expect(TalkStage.aimed(app(screen), { aim: 'under' })).toBe('Of your aim');
-    expect(TalkStage.aimed(app(screen), { aim: 'crypt' })).toBe('A new aim');
-    expect(TalkStage.aimed(app(screen), {})).toBe('A new aim');
+    expect(TalkLines.aimed({ aim: 'under' }, screen as never)).toBe('Of your aim');
+    expect(TalkLines.aimed({ aim: 'crypt' }, screen as never)).toBe('A new aim');
+    expect(TalkLines.aimed({}, screen as never)).toBe('A new aim');
   });
 });

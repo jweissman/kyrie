@@ -22,7 +22,7 @@ export class ZxTrade {
     const s = app.state, frame = s.frame!, t = frame.question!.talk!, who = t.talk.subject, purse = frame.screen.purse;
     const depths = (t as { depths?: Depths }).depths;
     const rows = t.rows.map(c => ZxTrade.row(ZxPlay.row(app, c, { marks: t.marks, depths }), c));
-    const heard = ZxPlay.said(t.lines, ZxTrade.heard);
+    const heard = ZxPlay.said(t.lines, ZxTrade.heard, frame.screen);
     // A side of the trade the engine hints a list (TalkAsked.list, doc/design/menu-items.md rule 10) is longer than the
     // Spectrum's screen holds: its frame turns it, as any list is turned there (ZxScreen.paged); else the rows as they are.
     // The rows beside the list (the turn to the other side, Back) stand under every page of it: the list one item
@@ -45,7 +45,9 @@ export class ZxTrade {
     const rest = ZxTrade.unsaid(base), price = p.fetches ? `+${p.coin}` : String(p.coin);
     const left = p.left !== undefined && p.left <= ZxTrade.few ? { aside: p.left > 0 ? `${p.left} left` : 'none left' }
       : c.disabled && !p.dear ? { aside: base.shut! } : {};
-    return { ...rest, price, ...p.dear ? { dear: true } : {}, ...left };
+    // How it compares with what its buyer has on, in the line under the rows (OR-11908).
+    return { ...rest, ...p.versus && !rest.say ? { say: ZxPages.plain(Words.upper(p.versus)) } : {}, price,
+      ...p.dear ? { dear: true } : {}, ...left };
   }
   // A row without its second look: what it costs is at its right, not said again under the rows. One that asks to be
   // chosen again still says so.

@@ -79,6 +79,36 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     expect(rule).toMatch(/min-height: 2\.5em/);
     expect(rule).not.toMatch(/[ ;]height:|line-clamp|overflow/);
   });
+  // Six men's patience, a light about to go, a way with no coming back: each a sign on the painted page's row, which
+  // the Spectrum draws no signs for and had said nowhere (OR-11905).
+  it('says every risk a row carries that its words and its why have not said', () => {
+    const marks = [{ kind: 'warned' as const, said: 'An old boar badger will not wait for it' }];
+    const app = { state: { frame: { screen: {}, leaf: {}, question: {} } },
+      props: { query: new URLSearchParams() } } as unknown as ReaderApp;
+    const seam: Choice = { id: 'seam', label: 'Hold your light to the seam', tone: 'thing', command: 'x', marks };
+    const said = (c: Choice, why?: Why) => ZxPlay.row(app, c, { depths: { seam: { intent: c.label, title: c.label,
+      ...why ? { why: [why] } : {} } } }).say;
+    expect(said(seam)).toBe('An old boar badger will not wait for it');
+    expect(said({ ...seam, note: '2 minutes' })).toBe('2 minutes · An old boar badger will not wait for it');
+    // Never a fight's or a trap's beside the colour's own why of it, nor what a grave act asks when it is chosen.
+    const fight = { ...seam, marks: [{ kind: 'fight' as const, said: 'a hard fight: you could fall.' }] };
+    expect(said(fight, Said.why('danger', 'a hard fight'))).toBe('Danger: a hard fight');
+    const grave = 'It cannot be undone';
+    expect(said({ ...seam, grave, marks: [{ kind: 'grave', said: grave }] })).toBeUndefined();
+  });
+  it('says how a fight with a danger would go, where no row says that (OR-11906)', () => {
+    const life = { kind: 'life' as const, text: 'It lifts its head.', danger: true as const, who: 'The conger',
+      what: 'in the gate-well', fight: SceneTold.fight('a hard fight') };
+    expect(ZxPlay.part(life).map(l => l.text)).toEqual(['It lifts its head.', 'A fight: a hard fight.']);
+    expect(ZxPlay.part({ kind: 'life', text: 'A dog barks.' }).map(l => l.text)).toEqual(['A dog barks.']);
+  });
+  it('says over a line of a talk what it is, as the painted page does: known now, or an aim and how it stands (OR-11907)', () => {
+    const screen = { path: [], aims: [{ id: 'a', text: 'Find her.' }] } as unknown as Frame['screen'];
+    const said = ZxPlay.said([{ kind: 'you', text: 'Ask.' }, { kind: 'learned', text: 'She went north.' }, { kind: 'learned', text: 'At dawn.' },
+      { kind: 'aim', text: 'Find her.', aim: 'a' }, { kind: 'aim', text: 'She owes you.', aim: 'b' }], ZxPlay.heard, screen);
+    expect(said.map(l => l.text)).toEqual(['> Ask.', 'You know now: She went north.', 'At dawn.', 'A new aim: Find her.',
+      'Of your aim: She owes you.']);
+  });
   it('is asked whole with the scene, last of what is told, the row saying to choose it again and moving nothing', () => {
     const calm = Said.row(false), row = Said.row(true), asked = Grave.said(Said.wolves)!;
     expect([row.say, row.kept]).toEqual([`${Grave.again}.`, calm.say!]);
