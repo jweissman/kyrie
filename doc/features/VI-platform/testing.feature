@@ -801,13 +801,16 @@ Feature: Testing instruments
       press a step, a bar said, or a wait said; no round of places walked with nothing changed; the end acknowledged and
       something offered after. The first press where the page leads away from what was taken up is kept | a review the
       owner passed on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)
-    Status: open (24 Dec) · 25 Dec: the two counts are the met census's, aims lost and none held, each by what the page
-      said (scripts/census/met.ts); and PursuitWalk (test/support/pursuit-walk.ts) holds one aim to its end, proved on
-      Wrayford's burial (test/pursuit-walk). Left: a favour and a job so walked, and a walk in the census that takes
-      an aim up and holds to it where the page would lead elsewhere
-    How: beside the met census (scripts/census/met.ts) on the same honest player, sixteen lives, a count that only falls;
-      each kind of loss it finds is a row, OR-11106 first
-    When: M22-beta, Instruments
+    Spec: test/small/held-night.test.ts
+    In: what is undertaken, read every night
+    Test: fails a night on which more is lost or less comes to its end, by more than a tenth, and names each thread lost
+    Sources: OR-11282; DR-411
+    Status: closed (26 Dec, batch-1226k): sixteen lives take up each aim, job and favour the page offers and hold to it
+      for sixty presses at most (scripts/census/held.ts; test/small/held-walk), at each press a step, a bar or a wait
+      said, or the thread kept as lost there; no round walked with nothing changed; what is offered after an end is
+      read too. The first reading had 108 taken, 85 brought to an end and 7 lost where the page leads away; this one
+      100, 78 and 2, with eighteen still held to when the walk let them go and four cut off by a death, nothing untrue
+      said and no life stopped. A share of a hundred as small as those lost may rise by three before a night is red
 
   Scenario: What the specs' own play breaches of the telling is summed, one fault once
     Spec: test/small/watched.test.ts

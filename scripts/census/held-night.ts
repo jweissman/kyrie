@@ -36,9 +36,12 @@ export class HeldNight {
     return Object.fromEntries([...this.rising, ...this.falling].map(k => [`held.${k}`,
       { direction: this.falling.includes(k) ? 'min' as const : 'max' as const, value: now[k]! }]));
   }
+  // Of a share of a hundred as small as these, a tenth is less than one thread: three more may be lost, or empty, as a
+  // country's stories move, before the night is red. An untrue word or a life stopped, never one more.
+  private static readonly shares: Readonly<Record<string, number>> = { lost: 3, empty: 3 };
   static short(now: Record<string, number>, kept: Record<string, number>): string[] {
     const out = [...this.rising.filter(k => now[k]! < (kept[k] ?? 0) * (1 - MetNight.slack)),
-      ...this.falling.filter(k => now[k]! > (kept[k] ?? Infinity) * (1 + MetNight.slack))];
+      ...this.falling.filter(k => now[k]! > (kept[k] ?? Infinity) * (1 + MetNight.slack) + (this.shares[k] ?? 0))];
     return out.map(k => `${k}: ${now[k]}, kept ${kept[k]}`);
   }
   // Of each thing undertaken with something to say of it: whose life, what was promised, and that.
