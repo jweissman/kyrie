@@ -76,7 +76,9 @@ export class SheetFight {
     await cam.step('orders', 'The company waits for a formation order', async () => {
       await menu.locator(row).focus();
     });
-    await menu.locator(row).click(); await d.settle();
+    const back = d.page.locator('.fight [data-action="panel-back"]');
+    if (await back.count()) { await back.click(); } else { await menu.locator(row).click(); }
+    await d.settle();
     await d.page.waitForSelector('.fight .hand-menu');
   }
   static async fits(page: Page, what: string): Promise<void> {

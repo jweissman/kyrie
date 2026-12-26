@@ -17,7 +17,7 @@ export class FightMoment {
         <div className="moment-copy"><span className="moment-kicker">{clock.running ? 'In motion' : 'Time held'}
           {' · '}Beat {clock.beat}</span>
           <h1>{Typography.curl(actor.told ?? actor.name)}</h1>
-          <p><span className="moment-role">{actor.readiness?.role}</span>{' · '}
+          <p><span className="moment-role">{actor.readiness?.role} · </span>
             {Typography.curl(clock.move)}{clock.mark && <> → {Typography.curl(clock.mark)}</>}</p>
         </div>
       </div>

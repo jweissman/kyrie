@@ -26,7 +26,15 @@ describe('a fight\'s frame sent again', () => {
     for (let i = 0; i < 200 && !turn(); i++) { await new Promise(r => setTimeout(r, 0)); }
     const first = posts.at(-1)!, again = { ...first, combat: { ...first.combat!, standing: { text: 'It could go either way.',
       danger: 'even' } } } as unknown as Frame;
-    expect(FightRefresh.is(first, again)).toBe(true);
+    expect(FightRefresh.is(first, again, 'standing')).toBe(true);
+    expect(FightRefresh.is(first, again)).toBe(false);
+    const active = { ...first, combat: { ...first.combat!, time: { beat: 0, full: 100, move: 'Strike' },
+      company: { direct: true, order: 'hold' as const } } };
+    expect(FightRefresh.is(first, active, 'standing')).toBe(false);
+    expect(FightRefresh.is(active, active, 'standing')).toBe(true);
+    expect(FightRefresh.is(active, active)).toBe(false);
+    expect(FightRefresh.is(active, { ...active, combat: { ...active.combat, time: { ...active.combat.time, running: true } } }, 'standing')).toBe(false);
+    expect(FightRefresh.is(active, { ...active, combat: { ...active.combat, company: { direct: true, order: 'strike' } } }, 'standing')).toBe(false);
     const at = { view: 'here' as const, open: [] }, rows = QuestionMenu.drawn(first, 'here', []).choices;
     expect(rows.length).toBeGreaterThan(1);
     expect(FightRefresh.cursor(first, again, { ...at, cursor: rows.length - 1 })).toBe(rows.length - 1);
@@ -38,6 +46,6 @@ describe('a fight\'s frame sent again', () => {
     }
     const told = { ...first, combat: { ...first.combat!, exchanges: [...first.combat!.exchanges,
       { n: 99, text: 'More.', detail: '', round: first.combat!.round }] } } as unknown as Frame;
-    expect(FightRefresh.is(first, told)).toBe(false);
+    expect(FightRefresh.is(first, told, 'standing')).toBe(false);
   });
 });

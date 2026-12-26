@@ -326,7 +326,7 @@ export type Message =
   // at: when the worker took the request up and when it replied, on the shared clock (performance.timeOrigin + now),
   // for whoever measures where an act's settling went (test/input-answered-browser's layers, OR-127); never drawn.
   | { kind: 'reply'; id: number; value?: unknown; error?: string; at?: [number, number] }
-  | { kind: 'frame'; frame: Frame }
+  | { kind: 'frame'; frame: Frame; refresh?: 'standing' }
   // The hex the company is in, for the party's aside while it is open (Request hex): never in a frame, which would have
   // waited on it. at: the place the company was at when it was laid, whose frame it goes with; none on no drawn land.
   | { kind: 'hex'; at: string; hex?: import('../presentation/screen-types').HexDrawn }

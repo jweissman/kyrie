@@ -383,7 +383,7 @@ export class EngineHost {
     this.turn = { battle, resolve }; this.fought = battle; this.post({ kind: 'frame', frame: this.frame() });
     this.underway.turned();
     // The fight's standing reckoned after the frame has gone (OR-1351), the frame sent again where it moved.
-    DangerSense.later(battle, () => { this.post({ kind: 'frame', frame: this.frame() }); }, () => this.turn?.battle === battle);
+    DangerSense.later(battle, () => { this.post({ kind: 'frame', frame: this.frame(), refresh: 'standing' }); }, () => this.turn?.battle === battle);
   });
   // The companion's choice, as one of the commands the fight allows them now; none, and they fight on their own.
   // Whatever was armed in the turn is let go by it.

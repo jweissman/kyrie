@@ -124,14 +124,14 @@ export class SheetCharacter {
         await d.click('[data-choice="view:company"]');
         await page.waitForSelector('.hero-page'); await SheetCharacter.still(page);
       });
-      if (await page.locator('.hero-page [data-choice^="hero:"]').count() > 2) {
+      if (company.members.length > 1) {
         await cam.step('hero-next', `Shown, ${company.caption}: the next of them`, async () => {
-          await page.locator('.hero-page [data-choice^="hero:"]').nth(1).click(); await d.settle();
+          await page.locator('.hero-menu button').filter({ hasText: /Turn to / }).click(); await d.settle();
           await SheetCharacter.still(page);
         });
       }
       await cam.step('first', `The character, ${company.caption}`, async () => {
-        await d.mode('c');
+        await d.reconfigure();
         await page.waitForSelector('.character');
         await SheetCharacter.still(page);
       });
