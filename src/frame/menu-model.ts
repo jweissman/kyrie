@@ -1,4 +1,4 @@
-import type { Choice, Section } from '../presentation/choice-list';
+import { ChoiceList, type Choice, type Section } from '../presentation/choice-list';
 import { ChoiceTree } from '../ui/choice-tree';
 import { ChoiceIds } from '../presentation/choice-ids';
 import { SceneModel, type Scene } from '../presentation/scene';
@@ -183,14 +183,17 @@ export class MenuModel {
   // barred by a portcullis drew "Push and pull at it" under it, and a touch on it found nothing: play 9).
   static inWay(c: Choice): boolean { return /^exit:[^/]+\/\d+:/.test(c.id) && !!c.children; }
   // The other places of the town further than a step, each walked to directly by the known way: "To the taproom of
-  // the Fierce Goblet, by the landing".
+  // the Fierce Goblet, by the landing". Its time first, as every row's of over ten minutes is said, and of the places
+  // it goes by the last two (as a journey's: by): the walk of an hour and forty minutes to the fallen stones had named
+  // four of them, joined by "and", and no time (OR-11653).
   static around(screen: Frame['screen']): Choice[] {
     return (screen.around ?? []).map(d => ({ id: `travel:${d.id}`,
       label: `${d.descent ? 'Down to' : 'To'} ${d.name.replace(/^The /, 'the ')}`,
       tone: 'way' as const, command: `travel:${d.id}`, minutes: d.minutes,
       // A way down the company made sure, by that way ("by the rope in the dead-shaft"), not every room above it.
-      note: d.descent ? `by ${d.legs.at(-1)?.way ?? ''}`
-        : `by ${d.legs.slice(0, -1).map(l => l.to.replace(/^The /, 'the ')).join(' and ')}` }));
+      note: [d.minutes > 10 ? ChoiceList.minutes(d.minutes) : '', d.descent ? `by ${d.legs.at(-1)?.way ?? ''}`
+        : `by ${d.legs.slice(0, -1).slice(-2).map(l => l.to.replace(/^The /, 'the ')).join(' and ')}`]
+        .filter(Boolean).join(' · ') }));
   }
   // How many of the places further off are offered where the company stands; the map has them all.
   static readonly near = 3;

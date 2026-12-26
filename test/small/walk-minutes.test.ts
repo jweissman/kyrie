@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ModuleWriter } from 'kyr-lang';
 import { Itineraries } from '../../src/presentation/itinerary';
+import { MenuModel } from '../../src/frame/menu-model';
 import type { Campaign } from '../../src/campaign/campaign';
 import { Played } from '../support/played';
 
@@ -32,6 +33,10 @@ describe('a walk about the town', () => {
     for (const [way, to] of [['a', 'lane'], ['b', 'quay'], ['c', 'mill'], ['d', 'smithy'], ['d', 'mill'], ['c', 'quay'],
       ['b', 'lane'], ['a', 'green']]) { await Played.leg(t.session, `go(t__${way},t__${to})`); }
     const around = Itineraries.around(c);
+    // Said on its row: the time first, and the last two of the places it goes by (OR-11653).
+    const rows = MenuModel.around(t.look().screen).map(r => [r.command, r.note]);
+    expect(rows).toContainEqual(['travel:t__smithy', '24m · by the quay and the mill']);
+    expect(rows).toContainEqual(['travel:t__quay', 'by the lane']);
     expect(new Set(around.map(p => p.minutes)).size).toBeGreaterThan(2);
     const plan = around[0]!, before = spent(c);
     expect(plan.minutes).toBeLessThan(20);
