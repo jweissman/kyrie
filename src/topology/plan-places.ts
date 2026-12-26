@@ -21,7 +21,7 @@ export class PlanPlaces {
   // name: which enclosure's plan, drawn how; units: what each of its places is drawn as (a room as itself, or as the
   // building or the stretch of country it is in). Worked out once for a module as it stands.
   static of(module: Module, name: string, units: () => ReadonlyMap<string, string>): Plan {
-    return HexBoundary.kept(module, `plan ${name}`, () => this.laid(module, units()));
+    return HexBoundary.laid(module, `plan ${name}`, () => this.laid(module, units()));
   }
   // The places a module does not hold, or that no way of its own joins (made in play), set about the plan by the ways
   // there are to them now.
@@ -66,7 +66,7 @@ export class PlanPlaces {
   }
   // The ways of a module by the places they go between, kept with it.
   private static between(module: Module, places: Iterable<string>): Set<GraphWay> {
-    const by = HexBoundary.kept(module, 'ways by place', () => {
+    const by = HexBoundary.laid(module, 'ways by place', () => {
       const ends = new Map<string, GraphWay[]>();
       for (const w of ModuleGraph.of(module, '').ways) {
         for (const end of [w.a, w.b]) { ends.set(end, [...ends.get(end) ?? [], w]); }
@@ -80,11 +80,16 @@ export class PlanPlaces {
     const at = runs === undefined ? -1 : Bearings.said.indexOf(runs), turn = at * Math.PI / 4;
     return at < 0 ? undefined : [Math.round(Math.cos(turn)), Math.round(Math.sin(turn))];
   }
-  // Which end of a stair is the lower, by how deep the two lie.
+  // Which end of a stair is the lower: the one under the ground, or the deeper where both are. How deep every place of
+  // a world lies is reckoned at once (Depth.reckon), so it is asked only where it decides: asked for every way, it had
+  // been two thirds of a plan's laying, on the first way taken into a town.
   private static falls(module: Module, w: GraphWay): { falls?: 1 | -1 } {
+    if (!Depth.stair(w.kind)) { return {}; }
     const { byId } = EntityIndex.of(module.entities);
-    const [a, b] = [w.a, w.b].map(p => Depth.of(byId, module, p) ?? 0) as [number, number];
-    return Depth.stair(w.kind) && a !== b ? { falls: b > a ? 1 : -1 } : {};
+    const [under, over] = [w.b, w.a].map(p => byId.get(p)?.space?.shelter === 'underground') as [boolean, boolean];
+    if (under !== over) { return { falls: under ? 1 : -1 }; }
+    const [a, b] = under ? [w.a, w.b].map(p => Depth.of(byId, module, p) ?? 0) as [number, number] : [0, 0];
+    return a !== b ? { falls: b > a ? 1 : -1 } : {};
   }
   // The ways between one pair of places, as one: the side and the fall the first of them that says any says.
   private static merged(ways: readonly Tie[]): Tie[] {

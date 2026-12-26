@@ -61,7 +61,7 @@ export class Depth {
   // the module, not by the company's names for its places (ObservationText.presented, made again whenever it learns a
   // name), which differ only in their names: reckoned again in the crypt for every act it learned anything (OR-91).
   private static kept(module: Module): { storeys?: Map<string, number>; numbers?: Map<string, number> } {
-    return HexBoundary.kept(module, 'depths', () => ({}));
+    return HexBoundary.laid(module, 'depths', () => ({}));
   }
   static of(entities: Map<string, Entity>, module: Module, id: string): number | undefined {
     if (entities.get(id)?.space?.shelter !== 'underground') { return undefined; }
@@ -69,15 +69,18 @@ export class Depth {
     kept.storeys ??= new Depth(entities, module).reckon();
     return Math.max(1, kept.storeys.get(id) ?? 1);
   }
-  private laid(relation: string): string[][] {
-    return this.module.initial.flatMap(c => c.kind === 'assert' && c.call.name === relation ? [[...c.call.args]] : []);
-  }
   private under(id: string): boolean { return this.entities.get(id)?.space?.shelter === 'underground'; }
   private said(id: string): number | undefined { return this.entities.get(id)?.space?.depth; }
+  // The module's facts gone through once, and what each way goes down by worked out once, before any is relaxed.
   private reckon(): Map<string, number> {
-    const ways: Way[] = this.laid('connects').map(([passage, from, to]) => ({ passage: passage!, from: from!, to: to! }))
-      .filter(w => this.under(w.to));
-    const goesDown = new Set(this.laid('passageKind').flatMap(([way, kind]) => Depth.down.has(kind ?? '') ? [way!] : []));
+    const ways: Way[] = [], goesDown = new Set<string>();
+    for (const { kind, call: { name, args } } of this.module.initial) {
+      if (kind !== 'assert') { continue; }
+      if (name === 'passageKind' && Depth.down.has(args[1] ?? '')) { goesDown.add(args[0]!); }
+      if (name === 'connects' && this.under(args[2]!)) { ways.push({ passage: args[0]!, from: args[1]!, to: args[2]! }); }
+    }
+    const drops = ways.filter(w => this.said(w.to) === undefined).map(w => ({ from: w.from, to: w.to,
+      by: this.drop(w, goesDown.has(w.passage) || !this.under(w.from) ? 1 : 0) }));
     const depths = new Map<string, number>();
     for (const w of ways) {
       if (!this.under(w.from)) { depths.set(w.from, 0); }
@@ -86,10 +89,8 @@ export class Depth {
     // Relaxed until nothing comes nearer the surface: a way adds what it goes down by.
     for (let changed = true, rounds = 0; changed && rounds < 64; rounds++) {
       changed = false;
-      for (const w of ways) {
-        const from = depths.get(w.from);
-        if (from === undefined || this.said(w.to) !== undefined) { continue; }
-        const to = from + this.drop(w, goesDown.has(w.passage) || !this.under(w.from) ? 1 : 0);
+      for (const w of drops) {
+        const to = (depths.get(w.from) ?? Infinity) + w.by;
         if (to < (depths.get(w.to) ?? Infinity)) { depths.set(w.to, to); changed = true; }
       }
     }

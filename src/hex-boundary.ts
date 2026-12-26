@@ -1,7 +1,8 @@
 import { type Entity, type LandChart, type Module, EntityIndex, Spatial } from 'kyr-lang';
 
 interface Found { hexes: Map<string, string | undefined>; cells: Map<string, number | undefined>;
-  doors?: Map<string, number>; marked?: Set<string>; more: Map<string, { size: number; value: unknown }> }
+  doors?: Map<string, number>; marked?: Set<string>; more: Map<string, { size: number; value: unknown }>;
+  laid: { entities: number; facts: number; size: number } }
 
 // Which hex of its country's land a place stands at, and whether a way from one place to another crosses from one hex
 // to the next. One reading for the page, which leaves such a way to the map (see Passages), and for the campaign,
@@ -23,18 +24,41 @@ export class HexBoundary {
   private static readonly lands = new WeakMap<Module, Found>();
   private static found(module: Module): Found {
     let found = this.lands.get(module);
-    if (!found) { this.lands.set(module, found = { hexes: new Map(), cells: new Map(), more: new Map() }); }
+    if (!found) { this.lands.set(module, found = { hexes: new Map(), cells: new Map(), more: new Map(),
+      laid: { entities: 0, facts: 0, size: 0 } }); }
     return found;
   }
   // What else is worked out of a module's land, by name: once for the module, and again once it holds more (the sides
   // walked out to, HexBounds; a hex laid out, HexView).
   static kept<T>(module: Module, name: string, read: () => T): T {
-    const { more } = this.found(module);
-    if (this.holds(module, name)) { return more.get(name)!.value as T; }
+    return this.until(module, name, this.size(module), read);
+  }
+  // What is worked out of a module's places and the ways between them, and of nothing else it holds (a plan, how deep
+  // each place lies): again only once it holds more of those. A ware laid out or a report written, which move no room,
+  // had every one of them worked out again, on most acts of a new life in its first town.
+  static laid<T>(module: Module, name: string, read: () => T): T {
+    return this.until(module, name, this.places(module), read);
+  }
+  private static until<T>(module: Module, name: string, size: number, read: () => T): T {
+    const { more } = this.found(module), was = more.get(name);
+    if (was?.size === size) { return was.value as T; }
     const value = read();
-    more.set(name, { size: this.size(module), value });
+    more.set(name, { size, value });
     return value;
   }
+  // How many places a module holds, and facts of the ways between them: counted on from where it was last counted.
+  private static places(module: Module): number {
+    const { laid } = this.found(module), { entities, initial } = module;
+    if (entities.length < laid.entities || initial.length < laid.facts) {
+      Object.assign(laid, { entities: 0, facts: 0, size: 0 });
+    }
+    for (; laid.entities < entities.length; laid.entities++) { if (entities[laid.entities]!.space) { laid.size++; } }
+    for (; laid.facts < initial.length; laid.facts++) {
+      if (HexBoundary.ways.has(initial[laid.facts]!.call.name)) { laid.size++; }
+    }
+    return laid.size;
+  }
+  private static readonly ways = new Set(['connects', 'passageKind', 'revealedBy', 'travelMinutes', 'travelTime']);
   // Whether it is worked out already, for the module as it now is.
   static holds(module: Module, name: string): boolean {
     return this.found(module).more.get(name)?.size === this.size(module);

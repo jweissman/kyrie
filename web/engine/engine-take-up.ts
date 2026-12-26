@@ -6,6 +6,7 @@ import type { Screen } from '../../src/presentation/screen-types';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Narrator } from '../../src/presentation/narrator';
+import { ScreenViews } from '../../src/presentation/screen-views';
 import { ScreenModel } from '../../src/ui/screen-model';
 import type { DangerAhead } from './danger-ahead';
 import { PresentationResources } from '../../src/ports/presentation-resources';
@@ -91,6 +92,9 @@ export class EngineTakeUp {
     yield HexBoundary.ready(c.module);
     yield EngineTakeUp.sorted();
     const screen = ScreenModel.build(c);
+    yield;
+    // And the rooms' plan, which the frame lays beside its screen: a place taken up has it laid out again.
+    void ScreenViews.paged(c, screen);
     yield;
     Narrator.leaf(c, screen);
   }

@@ -81,6 +81,14 @@ describe('a module\'s plan', () => {
     expect(near(now.get('shelter')!, now.get('loft')!)).toBe(true);
     for (const id of known) { expect(now.get(id)).toEqual(was.get(id)!); }
   });
+  // Most acts of a new life in a town had laid its plan out again, for a ware or a report the world had come to hold.
+  it('is laid out once, and again only when there is another place or way', () => {
+    const module = read(open), more = read(`${rooms('priest')} Entity bell: item "a bell".`), was = plan(module);
+    module.entities.push(more.entities.find(e => e.id === 'bell')!);
+    expect(plan(module)).toBe(was);
+    module.entities.push(more.entities.find(e => e.id === 'priest')!);
+    expect(plan(module)).not.toBe(was);
+  });
   const near = (p: Cell, q: Cell) => Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1])) === 1;
   it('refuses a side that is no side, at its line', () => {
     expect(() => read(`${rooms('a', 'b')} Passage up "a way" between a and b running up.`)).toThrow(/runs up: say which side/);

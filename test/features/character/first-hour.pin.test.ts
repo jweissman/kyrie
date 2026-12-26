@@ -47,10 +47,10 @@ const found = (h: Awaited<ReturnType<typeof made>>) => {
 };
 describe('Character › Each calling\'s first hour', () => {
   // Eighty moves in four countries, his own aim kept to: since an aim that waits leads on to the rest of its own site
-  // (OR-11621), he fights his way through the first level of it and goes down to the second. On s0 the burned men at the
-  // back-stone could fell one of the three who stand before them, and he is led off to other work (OR-11676); it had
-  // been held to the king's grave there, by a reckoning that a candle turned (OR-11623). How he fights is held in the
-  // fragment beside this one.
+  // (OR-11621), he fights his way through the first level of it and goes down to the second. On s0 the burned men at
+  // the back-stone could fell one of the three who stand before them, and he is led off to other work (OR-11676); it
+  // had been held to the king's grave there, by a reckoning that a candle turned (OR-11623). How he fights is held in
+  // the fragment beside this one.
   it('as a warrior: by his own aim to the second level under the stones, in three countries of four', async () => {
     const lives = await walked('warrior', 80, true);
     for (const [, h] of lives) { begun(h); }
