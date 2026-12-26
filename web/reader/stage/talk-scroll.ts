@@ -12,7 +12,8 @@ export class TalkScroll {
   static head(box: HTMLElement): number {
     const stays = [...box.querySelectorAll<HTMLElement>('.sitter, .speaker')].map(e => ({ e, at: getComputedStyle(e) }))
       .filter(({ at }) => at.position === 'sticky').map(({ e, at }) => (Number.parseFloat(at.top) || 0) + e.offsetHeight);
-    return box.getBoundingClientRect().top + box.clientTop + (stays.length ? Scrolled.sign + Math.max(...stays)
+    return box.getBoundingClientRect().top + box.clientTop + (stays.length
+      ? stays.reduce((a, b) => Math.max(a, b)) + Scrolled.sign
       : (Number.parseFloat(getComputedStyle(box).scrollPaddingTop) || 0));
   }
   // The lowest a row is read whole: above the fade at the foot, and the glass's clearance under it.
