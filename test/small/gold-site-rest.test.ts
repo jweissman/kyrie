@@ -78,6 +78,22 @@ describe('gold on through a site\'s rooms been to', () => {
     await t.follow('jar').play('To the hall', 'To a spy-crack');
     expect(golden(t)).toEqual([expect.stringMatching(/hall/)]);
   });
+  // The last of it past a band that holds the way down (DeepGates: nobody goes by while they stand). With every other
+  // room of the barrow seen, nothing was gold, and from the town the gold led back in to nothing, though the burned men
+  // on the stair were no match for the three of them (OR-11622, s0's warrior; the repetition census).
+  it('leads, the rest seen, to a band that holds the way on and that the company should beat, and to no other', async () => {
+    const at = async (who: string) => {
+      const t = await Tiny.start(hold().replace('of 1 at door', 'of 2 at door').replace('  Company party', `
+  Person wardens "the wardens" at hall { Role "a band". Species ${who}. Temperament territorial. Lair hall. Guards arch.
+    State wardens_holding blocking "The wardens stand across the way.". Warns "They watch you.". Comes "They come at you.". }
+  Initially Assert barsFrom(wardens, hall).
+  Company party`), { horizon: ['probing', 'inhabitants'], party: [{ name: 'Sib', raceId: 'human', classId: 'warrior' },
+        { name: 'Car', raceId: 'human', classId: 'warrior' }] });
+      return t.follow('jar').play('To the hall', 'To a spy-crack');
+    };
+    expect(golden(await at('rat. Numbers 1'))).toEqual([expect.stringMatching(/hall/)]);
+    expect(golden(await at('bear. Numbers 3'))).toEqual([]);
+  });
   // A map's cross at the fallen stones, searched and nothing there: the rest of the woods had led out to their edge,
   // and the edge back to the stones, the place the aim names, seven times over (OR-11102, tazegoze's cleric).
   it('leads out of the room the aim names toward the rest of the site once, not back to it and out again', async () => {
