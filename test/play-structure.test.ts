@@ -298,7 +298,7 @@ describe('a warning', () => {
     // And the page says how long they will wait (the Banns at Hessel's friction 23), as beasts do: watching, then on
     // the company (round 10, S).
     expect(Narrator.leaf(s.campaign, screen).presence)
-      .toContain(`The wolves are watching you. In ${warned.left} minutes they will be on you.`);
+      .toContain(`In ${warned.left} minutes the wolves will be on you.`);
   }, 60000);
 });
 

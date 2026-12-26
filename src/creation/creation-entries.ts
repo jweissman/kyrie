@@ -103,7 +103,7 @@ export class CreationEntries {
     });
   }
   // Where a calling's first spells come from a way chosen next (a god's domain, a mage's art), so it is said: the
-  // cleric's card listed no prayer under "Prayers of the god they are sworn to" (OR-256, the first cold play's P25).
+  // cleric's card listed no prayer under the line that promised a god's prayers (OR-256, the first cold play's P25).
   private static given(k: CharacterClass): string {
     const way = (k.specializations ?? []).map(t => Traits.table()[t]?.spellAccess).find(Boolean);
     if (!way) { return ''; }

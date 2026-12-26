@@ -12,11 +12,11 @@ it('tells the ration eaten on arriving, and holds the rest of the arrival as bef
     of: 'party__rations', quantity: 1, left: 0, name: 'ration', handled: 'told' } as never] };
   const lines: ExchangeLine[] = [{ text: 'The swift hound will not let you come any nearer. It bares its teeth.', kind: 'event' },
     { text: 'Wenna Hale says nothing. She is watching the hound.', kind: 'speech' }, eaten,
-    { text: 'The swift hound is watching you. In a few minutes it will be on you.', kind: 'event' }];
+    { text: 'In a few minutes the swift hound will be on you.', kind: 'event' }];
   const arrival = SceneBudget.arriving({}, lines);
   const told = SceneBudget.typed([{ parts: [{ text: 'A long hall, cut square.' }] }], [], [], arrival);
   expect(told.unsaid ?? []).not.toContain(eaten.text);
-  expect(told.unsaid ?? []).toContain('The swift hound is watching you. In a few minutes it will be on you.');
+  expect(told.unsaid ?? []).toContain('In a few minutes the swift hound will be on you.');
   // An update of the log's (the purse's count) is no line of the flow's to keep.
   const update = { ...eaten, text: 'You gain 4 coin.', update: true as const };
   expect(SceneBudget.arriving({}, [update])[0]!.kind).toBe('event');

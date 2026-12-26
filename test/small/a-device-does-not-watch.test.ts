@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
 // A device's warning in words a device has (OR-1863): a1's crossing had told of a blasting charge "is watching you. In
-// 10 minutes it will be on you", a beast's words. A device goes off; a beast watches.
+// 10 minutes it will be on you", a beast's words. A device goes off; a beast comes on, and that it watches is said
+// once, by its warning (careful-reader-v3-11, P112).
 const crossing = (who: string) => `
   Place yard "the crossing" is room.
   Place lane "the lane" is room.
@@ -21,8 +22,9 @@ describe('a warning', () => {
     expect(said).toContain('Stay, and in 10 minutes the blasting charge will go off.');
     expect(said).not.toMatch(/watching you|will be on you/);
   });
-  it('by a beast still says it watches', async () => {
+  it('by a beast says once that it watches, and when it comes on', async () => {
     const said = await told('Person boar "the boar" at yard { Role "a boar". Species boar. Level 1. Temperament territorial. Lair yard. }');
-    expect(said).toMatch(/The boar is watching you\. In 10 minutes it will be on you\./);
+    expect(said).toMatch(/In 10 minutes it will be on you\./);
+    expect(said.match(/watch/g)).toHaveLength(1);
   });
 });

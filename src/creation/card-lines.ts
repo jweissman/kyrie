@@ -8,7 +8,7 @@ export class CardLines {
     human: 'Quick to any trade', elf: 'Light of foot, keen of eye', dwarf: 'Slow to anger, slower to die',
     catfolk: 'Soft of foot, lucky in a fall', birdfolk: 'Light of bone, far of sight',
     lizardfolk: 'Cold of blood, long of breath',
-    warrior: 'Arms and any armour', mage: 'Spells by study; frail alone', thief: 'Locks, traps, a quick blade',
+    warrior: 'Arms and any armour', mage: 'Spells by study; frail alone', thief: 'Quiet feet and a quick blade',
     cleric: 'A god’s prayers, in armour', bard: 'Songs, lore, a few spells', ranger: 'Bow, spear and woodcraft',
     monk: 'Bare hands, a quick step', mystic: 'The mind’s arts; no armour',
     seer: 'A blow seen before it falls', telepath: 'What others feel',

@@ -106,4 +106,14 @@ describe('the entry beside a choice', () => {
     const inquisitor = catalog.backgrounds.find(b => b.id === 'inquisitor')!;
     expect(inquisitor.coin).toBe(7);
   });
+
+  // A calling's card says its line and, chosen, the foot of the step says the line and then its sentence ("Thief:
+  // Locks, traps, a quick blade. Light armour and a quick blade."; the careful reader of 25 December, their fault 39):
+  // the sentence goes on from the line, with no word of any weight said twice.
+  it('goes on from a calling\'s line in its sentence, and never says it again', () => {
+    const words = (t: string): string[] => t.toLowerCase().match(/[a-z]{5,}/g) ?? [];
+    for (const c of Creation.catalog().callings) {
+      expect([c.id, words(c.text).filter(w => words(c.line ?? '').includes(w))]).toEqual([c.id, []]);
+    }
+  });
 });

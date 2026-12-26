@@ -154,7 +154,7 @@ export class Narrator {
       .filter(p => !echoed.has(Narration.sentence(p)) && !placed.includes(p) && !familiar.has(p));
     // How long a warning will wait follows what was told, the warning first (play 9 read the wait before the warning).
     const wait = screen.warned && exchange ? this.waits(screen.warned, screen) : undefined;
-    if (wait) { exchange!.lines.push({ text: wait, kind: 'event' }); }
+    if (wait) { exchange!.lines.push({ text: this.waits(screen.warned!, screen, exchange!.lines), kind: 'event' }); }
     if (wait && presence.includes(wait)) { presence.splice(presence.indexOf(wait), 1); }
     // What has changed is told once: not again when the exchange told it, nor when it is who is here and doing what,
     // nor when it is told with the place as seen on coming and gone since (a sign whose seeing taught what it says).
@@ -396,15 +396,18 @@ export class Narrator {
     // Two of a kind doing the same (two goats at one hedge) are told once.
     return { lines: lines.filter((l, i) => lines.indexOf(l) === i), ...roll ? { roll } : {} };
   }
-  // A beast does not bargain: it watches, and comes on when the time is up (round 10, S: "will give you N minutes, no
-  // more" of every monster). Whoever can speak gives the company its minutes.
-  static waits(w: { by: string; left: number; id?: string }, screen?: Pick<Screen, 'people'>): string {
+  // A beast does not bargain: it comes on when the time is up (round 10, S: "will give you N minutes, no more" of every
+  // monster). That it watches is its warning's to say, once ("The eels stand their ground and watch you" had stood over
+  // "The eels are watching you": careful-reader-v3-11, P112). Whoever can speak gives the company its minutes.
+  // after: the lines it follows, which have named them.
+  static waits(w: { by: string; left: number; id?: string }, screen?: Pick<Screen, 'people'>,
+    after: readonly { text: string }[] = []): string {
     const time = w.left <= 5 ? 'a few minutes' : `${w.left} minutes`, who = screen?.people.find(p => p.id === w.id);
-    // A device does not watch, it goes off (OR-1863: a blasting charge "is watching you … it will be on you").
+    // A device does not watch, it goes off (OR-1863: a blasting charge that "will be on you").
     if (who?.device) { return `Stay, and in ${time} ${w.by.replace(/^(a|an|A|An) /, 'the ')} will go off.`; }
     if (who?.kind === 'creature' || who?.kind === 'animal') {
-      return who.many ? `${this.upper(w.by)} are watching you. In ${time} they will be on you.`
-        : `${this.upper(w.by)} is watching you. In ${time} it will be on you.`;
+      const by = w.by.replace(/^(a|an|the) /i, 'the '), named = after.some(l => l.text.toLowerCase().includes(by.toLowerCase()));
+      return `In ${time} ${!named ? by : who.many ? 'they' : 'it'} will be on you.`;
     }
     return `${this.upper(w.by)} will give you ${time}, no more.`;
   }
