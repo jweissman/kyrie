@@ -1,3 +1,4 @@
+import { SpellTargets } from './spell-targets';
 import { Effecting } from './effecting';
 import { ActorValues } from './actor-values';
 import { Positions } from './positions';
@@ -12,6 +13,7 @@ import type { Fighter } from '../model';
 // Fixed bodies use their stat block's Hit Dice; other creatures use their level.
 export class HitDicePool {
   static validateRange(effect: Effect) {
+    SpellTargets.validate(effect);
     this.bounds(effect.targetHitDice, 'Hit Dice');
     this.bounds(effect.targetHp, 'hit point');
   }
@@ -39,6 +41,10 @@ export class HitDicePool {
   // Where an ability with a pool may be aimed: only where it would hold someone, never at those all of more.
   static aims(ability: ArenaAbility, actor: Fighter, targets: Fighter[], fighters: readonly Fighter[]): Fighter[] {
     const pool = ability.effects.find(e => e.hitDice !== undefined), area = Positions.area(ability);
+    const grouped = ability.effects.find(e => e.group);
+    if (grouped) {
+      return targets.filter(t => SpellTargets.pick(grouped, actor, t.id, { fighters: [...fighters], area }).length > 0);
+    }
     const ranged = ability.effects.length > 0
       && ability.effects.every(effect => effect.targetHitDice || effect.targetHp || effect.targetWithoutStatus);
     if (!pool && !ranged) { return targets; }

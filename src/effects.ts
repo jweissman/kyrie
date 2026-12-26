@@ -411,6 +411,7 @@ export class Effects {
       Effects.context(context.actor ?? target, context.castingLevel));
     if (rounds < 1) { return; }
     const status = Effects.status(effect.status);
+    if (Dispel.counter(status.counters, target, context)) { return; }
     if (context.field && !effect.clock && status.lifetime === 'persistent' && typeof effect.duration !== 'number') {
       return Effects.condition({ ...effect, duration: Math.ceil(rounds / 100), clock: 'world-time' }, target, context);
     }

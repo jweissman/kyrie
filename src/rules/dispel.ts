@@ -1,7 +1,16 @@
+import type { Fighter } from '../model';
+import { Effecting } from './effecting';
 import type { ConditionInstance } from '../creature';
 import type { EffectContext } from '../effect-context';
 
 export class Dispel {
+  // Slow and Haste each spend the cast lifting the other.
+  static counter(id: string | undefined, target: Fighter, context: EffectContext): boolean {
+    if (!id || !target.statuses.some(s => s.id === id)) { return false; }
+    for (const s of target.statuses) { if (s.id === id) { s.remaining = 0; } }
+    Effecting.given.expire(target, s => s.id === id, context);
+    return true;
+  }
   static metadata(effect: { dispellable?: boolean }, context: EffectContext): Partial<ConditionInstance> {
     const dispellable = effect.dispellable ?? context.spell ?? false;
     const casterLevel = context.castingLevel ?? context.actor?.level ?? 1;

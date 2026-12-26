@@ -424,7 +424,8 @@ export class Battle {
   // Combat.turn's start: cooldowns tick; a creature with noActions loses the turn.
   // A kind's own actions a turn (Orsino's monsterAttacksPerTurn: an owlbear's two, a dragon's three); one for people.
   static actionsOf(f: Fighter): number {
-    return FighterBody.of(f)?.actions ?? 1;
+    if (AttackRoutine.limited(f)) { return 1; }
+    return Math.max(1, (FighterBody.of(f)?.actions ?? 1) + (Effects.modifiers(f).extraAttacksPerTurn ?? 0));
   }
   private startTurn() {
     while (!this.outcome) {
@@ -438,7 +439,7 @@ export class Battle {
       this.finishIfEliminated();
       if (this.outcome) { return; }
       if (actor.hp > 0 && !actor.statuses.some(s => Effects.skips(s.id))) {
-        this.actions = Math.max(1, Battle.actionsOf(actor) + (Effects.modifiers(actor).extraAttacksPerTurn ?? 0));
+        this.actions = Battle.actionsOf(actor);
         this.impulsive(actor);
         return;
       }

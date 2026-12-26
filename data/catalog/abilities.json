@@ -447,13 +447,11 @@
     "slow": {
       "name": "Slow",
       "kind": "spell",
-      "description": "Slow enemies for one round per caster level. Will negates.",
-      "effects": [
-        {"kind": "apply", "status": "slow", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
-      ],
+      "description": "Slow one foe per level in the same rank for one round per level. Each gets one action and takes −1 on attacks, AC and Reflex. Will negates. Cancels Haste.",
+      "effects": [{"kind": "apply", "status": "srd_slowed", "target": "enemy", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 3, "school": "transmutation", "resistance": true},
-      "source": {"orsino": "arcaneSpell:slow", "fidelity": "adapted", "srd35": "spell:slow", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
+      "source": {"orsino": "arcaneSpell:slow", "fidelity": "adapted", "srd35": "spell:slow", "conversion": "srd35-westernesse-v1", "notes": "One battle zone stands for thirty feet. The chosen foe takes priority. Speed in feet is abstract."}
     },
     "spellturning": {
       "name": "Spell Turning",
@@ -5965,13 +5963,11 @@
     "control_undead": {
       "name": "Control Undead",
       "kind": "spell",
-      "description": "Turn the undead against their own side for one minute per caster level. Each gets a Will save.",
-      "effects": [
-        {"kind": "apply", "status": "charmed", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "enemies", "targetTrait": "undead", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
-      ],
+      "description": "Command undead in one rank for one minute per level. Choose the first. The weakest nearby follow up to a total of 2 Hit Dice per level. Will negates.",
+      "effects": [{"kind": "apply", "status": "charmed", "target": "enemy", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "targetTrait": "undead", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "group": {"hitDicePerLevel": 2}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 7, "school": "necromancy", "resistance": true},
-      "source": {"orsino": "arcaneSpell:control_undead", "srd35": "spell:control-undead", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
+      "source": {"orsino": "arcaneSpell:control_undead", "fidelity": "adapted", "srd35": "spell:control-undead", "conversion": "srd35-westernesse-v1", "notes": "One zone stands for thirty feet. The undead change sides in combat. Spoken orders are abstract."}
     },
     "disintegrate": {
       "name": "Disintegrate",
@@ -6012,20 +6008,33 @@
     "mass_charm": {
       "name": "Mass Charm Monster",
       "kind": "spell",
-      "description": "Charm living enemies for a day per caster level. Will negates.",
-      "effects": [
-        {"kind": "apply", "status": "charmed", "duration": {"kind": "deem", "expression": "14400 * #castingLevel"}, "target": "enemies", "save": {"kind": "charm", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetTrait": "living"}
-      ],
+      "description": "Charm one living foe of any size or a group in one rank totalling up to 2 Hit Dice per level. The weakest join the first. Will negates.",
+      "effects": [{"kind": "apply", "status": "charmed", "target": "enemy", "duration": {"kind": "deem", "expression": "14400 * #castingLevel"}, "targetTrait": "living", "save": {"kind": "charm", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "group": {"hitDicePerLevel": 2, "atLeastOne": true}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 8, "school": "enchantment", "resistance": true},
-      "source": {"orsino": "arcaneSpell:mass_charm", "srd35": "spell:charm-monster-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. Eligible enemies in the fight replace the thirty-foot grouping."}
+      "source": {"orsino": "arcaneSpell:mass_charm", "fidelity": "adapted", "srd35": "spell:charm-monster-mass", "conversion": "srd35-westernesse-v1", "notes": "One zone stands for thirty feet. Charm changes allegiance for combat. The day per level clock ends with the encounter."}
     },
     "true_resurrection": {"name":"True Resurrection","kind":"spell","description":"Call a dead ally back to life, fully restored and without loss of level.","effects":[{"kind":"revive","amount":{"kind":"literal","value":1},"target":"dead ally","percent":100}],"cost":1,"spell":{"tradition":"divine","level":9,"school":"conjuration","domain":"life"},"source":{"kyr":true,"srd35":"spell:true-resurrection","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's ninth-level True Resurrection restores full hit points without level or Constitution loss. Kyr restores a represented dead ally at full health. Omitted: the 25,000 gp material component, ten-minute casting time, death-age limit, recreating a destroyed body, and restrictions on constructs, undead and death by old age."}},
     "haste": {"name":"Haste","kind":"spell","description":"The one you touch moves and strikes more surely for a round per level.","effects":[{"kind":"apply","status":"srd_hastened","duration":{"kind":"deem","expression":"#castingLevel"},"target":"ally"}],"cost":1,"spell":{"tradition":"arcane","level":3,"school":"transmutation"},"source":{"orsino":"arcaneSpell:haste","srd35":"spell:haste","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Haste: transmutation 3, +1 attack, dodge AC and Reflex for one round per caster level. Kyr uses a separate status so Orsino's Dex and initiative bonuses do not leak into this spell. Omitted: doubled movement and the additional attack during a full attack; Kyr's extra action could also cast another spell, so it is not used as a substitute. Its Will-less harmless target, range and one-creature-per-level breadth are reduced to one willing ally."}},
-    "horrid_wilting": {"name":"Horrid Wilting","kind":"spell","description":"Desiccate up to one foe per caster level for 1d6 damage per level, to 20d6; a Fortitude save halves it.","effects":[{"kind":"damage","amount":{"kind":"deem","expression":"roll(cappedLevel(20), 6)"},"damageType":"untyped","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"18 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"},"success":"half"}}],"cost":1,"spell":{"tradition":"arcane","level":8,"school":"necromancy","resistance":true},"source":{"kyr":true,"srd35":"spell:horrid-wilting","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Horrid Wilting: Sor/Wiz 8 and Water 8, mapped to Kyr's Ocean domain, with 1d6 damage per caster level to 20d6, Fortitude half and spell resistance. Omitted: the 60-foot spacing and long range; Kyr's enemy targets do not distinguish living creatures from undead or constructs."}},
-    "horrid_wilting_ocean": {"name":"Horrid Wilting","kind":"spell","description":"Desiccate up to one foe per caster level for 1d6 damage per level, to 20d6; a Fortitude save halves it.","effects":[{"kind":"damage","amount":{"kind":"deem","expression":"roll(cappedLevel(20), 6)"},"damageType":"untyped","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"18 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"},"success":"half"}}],"cost":1,"spell":{"tradition":"divine","level":8,"school":"necromancy","domain":"ocean","resistance":true},"source":{"kyr":true,"srd35":"spell:horrid-wilting","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Water 8 listing is available to Kyr's Ocean-domain clerics. Its 60-foot spacing and long range are omitted; Kyr's enemy targets do not distinguish living creatures from undead or constructs."}},
-    "wail_of_the_banshee": {"name":"Wail of the Banshee","kind":"spell","description":"Slay up to one foe per caster level with a piercing wail; a Fortitude save negates it.","effects":[{"kind":"kill","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"19 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"}}}],"cost":1,"spell":{"tradition":"arcane","level":9,"school":"necromancy","resistance":true},"source":{"kyr":true,"srd35":"spell:wail-of-the-banshee","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Wail of the Banshee: Sor/Wiz 9 and Death 9, represented by the engine's save-negated kill effect. Omitted: its close range, 40-foot spread, living-only restriction and exact creature-per-level selection; Kyr selects from the enemy group."}},
-    "wail_of_the_banshee_death": {"name":"Wail of the Banshee","kind":"spell","description":"Slay up to one foe per caster level with a piercing wail; a Fortitude save negates it.","effects":[{"kind":"kill","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"19 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"}}}],"cost":1,"spell":{"tradition":"divine","level":9,"school":"necromancy","domain":"death","resistance":true},"source":{"kyr":true,"srd35":"spell:wail-of-the-banshee","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Death 9 listing is available to Kyr's Death-domain clerics. The close range, 40-foot spread and living-only restriction are not modeled; Kyr selects from the enemy group."}},
+    "horrid_wilting": {
+      "name": "Horrid Wilting",
+      "kind": "spell",
+      "description": "Dry the flesh of every living foe for 1d6 damage per level, up to 20 dice. Plants and water elementals take d8s. Fortitude halves damage.",
+      "effects": [{"kind": "damage", "target": "enemies", "damageType": "untyped", "amount": {"kind": "deem", "expression": "roll(cappedLevel(20), 6)"}, "triggers": false, "targetTrait": "living", "group": {"all": true}, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}, "against": {"kinds": ["plant", "water_element", "water_elemental"], "amount": {"kind": "deem", "expression": "roll(cappedLevel(20), 8)"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:horrid-wilting", "conversion": "srd35-westernesse-v1", "notes": "The opposing ranks stand within the sixty-foot limit. Plants and water elementals use the larger die."}
+    },
+    "wail_of_the_banshee": {
+      "name": "Wail of the Banshee",
+      "kind": "spell",
+      "description": "Kill one living listener per level in a burst. Friends in its path can die too. The deaf are safe. Fortitude negates.",
+      "effects": [{"kind": "kill", "target": "enemies", "targetTrait": "living", "targetWithoutStatus": "deafened", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "group": {"creaturesPerLevel": 1}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:wail-of-the-banshee", "conversion": "srd35-westernesse-v1", "notes": "One zone stands for a forty-foot spread. The caster is spared. Ties in distance follow encounter order."},
+      "area": "burst"
+    },
     "mass_heal": {"name":"Mass Heal","kind":"spell","description":"Restore each ally by ten points per caster level, to 250, and clear the afflictions a Heal can end.","effects":[{"kind":"heal","amount":{"kind":"deem","expression":"min(250, 10 * #castingLevel)"},"target":"allies"},{"kind":"remove","status":"","pattern":"blinded|confused|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|fevered|insane|nauseated|numbed|poison|sickened|stun|stunned","target":"allies"}],"cost":1,"spell":{"tradition":"divine","level":9,"school":"conjuration","domain":"life"},"source":{"orsino":"divineSpell:mass_heal","srd35":"spell:heal-mass","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's ninth-level Heal, Mass: ten hit points per caster level to 250, and Heal's removals for each target. Kyr rolls the heal independently for every ally in the encounter, without the SRD's close range or target-count limit. Only represented afflictions are removed; ability damage is limited to Numbed and Fevered; undead harm and the willing target's spell-resistance waiver are omitted. The extracted spell row has no heal field, so the source text's 10-per-level formula is retained here."}},
     "meteor_swarm": {
       "name": "Meteor Swarm",

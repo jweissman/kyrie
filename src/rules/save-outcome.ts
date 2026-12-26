@@ -6,12 +6,17 @@ import { Lasting } from './lasting';
 export class SaveOutcome {
   static validate(effect: Effect) {
     for (const amount of [...('amount' in effect ? [effect.amount] : []),
+      ...(effect.kind === 'damage' && effect.against ? [effect.against.amount] : []),
       ...('survive' in effect ? [effect.survive] : []), ...(effect.save ? [effect.save.difficulty] : [])]) {
       if (!amount || (amount.kind !== 'literal' && amount.kind !== 'deem')
         || (amount.kind === 'literal' && (!Number.isSafeInteger(amount.value) || amount.value < 0))
         || (amount.kind === 'deem' && (typeof amount.expression !== 'string' || !amount.expression.trim()))) {
         throw new Error('Invalid typed effect amount');
       }
+    }
+    if (effect.kind === 'damage' && effect.against && (!effect.against.kinds?.length
+      || effect.against.kinds.some(k => typeof k !== 'string' || !k.trim()))) {
+      throw new Error('Alternate damage needs a target kind');
     }
     const harms = effect.kind === 'damage' || effect.kind === 'drain';
     if (effect.onResist && !harms

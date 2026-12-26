@@ -583,9 +583,9 @@
   "cure_serious": "test/cure-wounds.test.ts",
   "cure_critical": "test/cure-wounds.test.ts",
   "true_resurrection": "test/spellcasting.test.ts",
-  "horrid_wilting": "test/spellcasting.test.ts",
+  "horrid_wilting": "test/spell-groups.test.ts",
   "horrid_wilting_ocean": "test/spellcasting.test.ts",
-  "wail_of_the_banshee": "test/spellcasting.test.ts",
+  "wail_of_the_banshee": "test/spell-groups.test.ts",
   "wail_of_the_banshee_death": "test/spellcasting.test.ts",
   "bless": "test/bless.test.ts",
   "hold_person": "test/hold-person.test.ts",
@@ -659,7 +659,10 @@
   "dancing_lights": "test/spell-studies.test.ts",
   "finger_of_death": "test/spell-studies.test.ts",
   "ice_storm": "test/spell-studies.test.ts",
-  "maze": "test/spell-studies.test.ts"
+  "maze": "test/spell-studies.test.ts",
+  "slow": "test/spell-groups.test.ts",
+  "control_undead": "test/spell-groups.test.ts",
+  "mass_charm": "test/spell-groups.test.ts"
  },
  "conversions": {
   "sound_burst": {
@@ -676,18 +679,6 @@
    "save": "the harmless Fortitude save is omitted because Kyr targets a willing ally",
    "dc": "the harmless save's difficulty is omitted with the save",
    "target": "the one-creature-per-level range is reduced to one willing ally"
-  },
-  "horrid_wilting": {
-   "target": "the 60-foot spacing and living-only restriction are not modeled; Kyr chooses from the enemy group"
-  },
-  "horrid_wilting_ocean": {
-   "target": "the 60-foot spacing and living-only restriction are not modeled; Kyr chooses from the enemy group"
-  },
-  "wail_of_the_banshee": {
-   "target": "the close range, 40-foot spread and living-only restriction are not modeled; Kyr chooses from the enemy group"
-  },
-  "wail_of_the_banshee_death": {
-   "target": "the close range, 40-foot spread and living-only restriction are not modeled; Kyr chooses from the enemy group"
   },
   "magic_circle_chaos": {
    "save": "the harmless save is omitted because Kyr targets a willing ally",

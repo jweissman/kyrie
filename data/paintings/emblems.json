@@ -607,6 +607,7 @@
         ],
         "wait": [
           "slow",
+          "srd_slowed",
           "summoning",
           "ticking",
           "timestopped"

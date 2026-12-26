@@ -1,6 +1,17 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "srd_slowed": {
+      "name": "Slowed",
+      "description": "One action and at most one strike per turn. Lose one point from attacks, AC and Reflex.",
+      "lifetime": "encounter",
+      "modifiers": {"toHit": -1, "ac": 1, "saves": {"reflex": -1}},
+      "source": {"kyr": true},
+      "begins": "{target} labours through each step.",
+      "ends": "{target} moves freely again.",
+      "singleAction": true,
+      "counters": "srd_hastened"
+    },
     "resistant_to_spells": {
       "begins": "A ward against spells settles on {target}.",
       "ends": "The spell ward on {target} fades.",
@@ -822,11 +833,11 @@
       "name": "Hastened",
       "description": "A quickening lends one point to attacks, AC, and Reflex.",
       "lifetime": "encounter",
-      "modifiers": { "toHit": 1, "ac": -1, "saves": { "reflex": 1 } },
+      "modifiers": {"toHit": 1, "ac": -1, "saves": {"reflex": 1}},
       "begins": "{target} moves with a sudden quickness.",
       "ends": "The quickness about {target} passes.",
-      "source": { "kyr": true, "srd35": "spell:haste", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's Haste: +1 attack, dodge AC and Reflex. Movement and the full-attack extra strike are omitted." }
+      "source": {"kyr": true, "srd35": "spell:haste", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Haste: +1 attack, dodge AC and Reflex. Movement and the full-attack extra strike are omitted."},
+      "counters": "srd_slowed"
     },
     "warded_from_chaos": {
       "name": "Warded from chaos",

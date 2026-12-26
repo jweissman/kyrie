@@ -2405,6 +2405,13 @@ Take one engine blocker through a playable spell. Maze tests a full turn spent e
 an ability check. Only an effect that asks for the check gives its captive that chance.
 Source: asks/2026-12-25-maze.md. Adds to: DR-022, DR-443. Capability: I-play/spellcasting.feature.
 
+### DR-446 · Groups of spell targets · 2026-12-25 · active
+
+Prefer spells close to the source rules that share a small gap in the engine. For a group within
+thirty feet the player chooses the first foe. Fill the remaining places in the same battle zone,
+taking the smallest Hit Dice first when the spell counts dice. Show the group before the cast.
+Source: asks/2026-12-25-spell-groups.md. Adds to: DR-445. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

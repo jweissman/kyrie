@@ -1,3 +1,4 @@
+import { SpellTargets } from '../rules/spell-targets';
 import { RuleConstants } from '../ports/rule-constants';
 import { Spellcasting } from '../rules/spellcasting';
 import { MechanicsText } from '../presentation/mechanics-text'; import { ConditionMarks } from '../presentation/condition-marks';
@@ -308,10 +309,12 @@ export class CombatModel {
     const area = target && Positions.area(ability);
     // A pool of Hit Dice (Sleep's) names only those it would hold.
     const pool = ability.effects.find(e => e.hitDice !== undefined);
-    const caught = area ? Positions.caught(actor, id, area, state.combatants) : [];
-    const name = area ? `${Positions.where(Positions.zone(target, state.combatants), actor)}: ${(pool
-      ? HitDicePool.held(pool, caught) : caught).map(f => told.get(f.id) ?? f.name).join(', ')}`
-      : told.get(id) ?? aimed?.name ?? id;
+    const group = ability.effects.find(e => e.group);
+    const picked = group ? SpellTargets.pick(group, actor, id, { fighters: state.combatants, area })
+      : area ? Positions.caught(actor, id, area, state.combatants) : undefined;
+    const where = area ? Positions.where(Positions.zone(target, state.combatants), actor) + ': ' : '';
+    const name = picked ? where + (pool ? HitDicePool.held(pool, picked) : picked)
+      .map(f => told.get(f.id) ?? f.name).join(', ') : told.get(id) ?? aimed?.name ?? id;
     const harm = target && HarmAhead.of(ability, known, target);
     return { id, name, ...guard ? { meets: told.get(guard.id) ?? guard.name } : {}, ...against ? { against } : {},
       ...odds !== undefined ? { odds } : {}, ...harm ? { harm } : {} };

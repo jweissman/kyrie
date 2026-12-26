@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: Control Undead has a limit in Hit Dice
+    Spec: test/spell-groups.test.ts
+    In: spells cast on a group
+    Test: fits undead into twice the caster level in Hit Dice and rejects an oversized first choice
+
+  Scenario: A companion in the press can hear a banshee's wail
+    Spec: test/spell-groups.test.ts
+    In: spells cast on a group
+    Test: counts living listeners in the burst including allies and passes over the deaf
+
   Scenario: A prisoner of Maze spends a turn finding the exit
     Spec: test/spell-studies.test.ts
     In: escape from Maze

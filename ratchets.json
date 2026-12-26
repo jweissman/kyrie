@@ -560,7 +560,7 @@
   "small.whole": {"direction":"min","value":561},
   "spec-horizons.horizon": {"direction":"max","value":640},
   "spec-horizons.rules": {"direction":"min","value":24},
-  "spell-pipeline.aligned": {"direction":"max","value":123},
+  "spell-pipeline.aligned": {"direction":"max","value":128},
   "spell-pipeline.defined": {"direction":"max","value":672},
   "spell-pipeline.integrated": {"direction":"max","value":10},
   "spell-pipeline.reachable": {"direction":"max","value":672},

@@ -1,36 +1,19 @@
+import { adept, content, foe, lookup, trial } from './support/spell-trial';
 import { describe, expect, it } from 'bun:test';
 import { SpellResistance } from '../src/rules/spell-resistance';
 import { HitDicePool } from '../src/rules/hit-dice-pool';
-import { Battle, type Fighter } from '../src/arena';
+import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import { Canon } from '../src/canon/canon';
 import { ItemCatalog } from '../src/item-catalog';
 import { AbilityUse } from '../src/ability-use';
-import { Effects, type EffectContext } from '../src/effects';
+import { Effects } from '../src/effects';
 import { Expressions } from '../src/rules/expressions';
 import { Advancement } from '../src/rules/advancement';
 import { Creation } from '../src/rules/creation';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
 import { Summoning } from '../src/summoning';
 import studies from '../data/catalog/spell-studies.json';
-
-const content = new Content('the last lesson');
-const lookup = (id: string) => Content.ability(id)!;
-const adept = (abilities: string[], level = 17): Fighter => {
-  const slots = Array<number>(9).fill(2), known = slots.map(() => ['open', 'open']);
-  return { ...content.character('mage', 'mage', 'fighters'), abilities, level, dexterity: 90, intelligence: 22,
-    hp: 200, maxHp: 200, maxSlots: [...slots], slots, prepared: structuredClone(known), ready: known };
-};
-const foe = (id = 'foe', wisdom = 1, constitution = 1): Fighter => ({
-  ...content.character('warrior', id, 'goblins'), level: 1, hp: 300, maxHp: 300, wisdom, constitution,
-  dexterity: 1, abilities: ['wait'] });
-const trial = (mage: Fighter, enemies: Fighter[], seed = 'hall') => {
-  const context: EffectContext = { actor: mage, fighters: [mage, ...enemies], turn: 1, events: [],
-    content, abilities: Content.abilities.map(a => a.id), retreat: false, location: null };
-  const cast = (spell: string, target = 'mage') =>
-    AbilityUse.perform(lookup(spell), target, new Expressions(seed), context);
-  return { cast, context };
-};
 
 describe('the lessons of the minor schools', () => {
   it('takes a single step out of a snare, lights an ally and opens a way out for the company', () => {

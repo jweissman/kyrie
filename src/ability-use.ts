@@ -1,3 +1,4 @@
+import { SpellTargets } from './rules/spell-targets';
 import { ApparentTime } from './apparent-time';
 import { SpellTurning } from './spell-wards';
 import { Reactions } from './reactions';
@@ -67,29 +68,22 @@ export class AbilityUse {
   private static targets(effect: Effect, targetId: string, expressions: Expressions,
     context: EffectContext): Fighter[] {
     const actor = context.actor;
+    if (effect.group && actor) {
+      return SpellTargets.pick(effect, actor, targetId, { fighters: context.recipients ?? context.fighters,
+        area: context.aim?.area, level: context.castingLevel });
+    }
     const candidates = actor ? Targeting.candidates(effect.target, actor, context.recipients ?? context.fighters)
       : context.recipients!.filter(f => effect.target === 'dead ally' ? f.hp === 0 : f.hp > 0);
     // An area falls on whoever stands where it reaches, friend or foe, not on whom its words name (see Positions).
     const chosen = context.aim && actor && Positions.spread(effect)
       ? Positions.caught(actor, context.aim.at, context.aim.area, context.fighters)
       : effect.target === 'random enemy' || effect.target === 'random enemies'
-      ? context.drawn ??= AbilityUse.draw(effect, candidates, expressions, context)
+      ? context.drawn ??= SpellTargets.draw(effect, candidates, expressions, context)
       : Targeting.selected(effect.target) ? candidates.filter(f => f.id === targetId) : candidates;
     const chained = actor && effect.chain
       ? Chain.targets(effect, chosen, { actor, context, expressions }) : chosen;
     const eligible = chained.filter(f => Targeting.eligible(effect, f));
     return HitDicePool.held(effect, eligible);
-  }
-  // Orsino's randomEnemies: distinct living enemies, as many as the count (one for a random enemy), from the seed.
-  private static draw(effect: Effect, candidates: Fighter[], expressions: Expressions,
-    context: EffectContext): Fighter[] {
-    const values = context.actor ? Effects.context(context.actor, context.castingLevel) : context.values ?? {};
-    const n = effect.target === 'random enemy' ? 1 : Math.max(0, expressions.amount(effect.count ?? { kind: 'literal', value: 1 }, values));
-    const pool = [...candidates], picked: Fighter[] = [];
-    while (picked.length < Math.min(n, candidates.length)) {
-      picked.push(...pool.splice(expressions.number(`1d${pool.length}`) - 1, 1));
-    }
-    return picked;
   }
   private static conditionMet(effect: Effect, actor: Fighter | undefined, context: EffectContext,
     expressions: Expressions): boolean {
@@ -218,7 +212,7 @@ export class AbilityUse {
   // guard, to the corpse behind).
   static guard(ability: ArenaAbility, actor: Fighter, targetId: string, fighters: readonly Fighter[]):
     Fighter | undefined {
-    const target = ability.effects.some(e => e.target === 'enemy') ? fighters.find(f => f.id === targetId) : undefined;
+    const target = ability.effects.some(e => e.target === 'enemy' && !e.group) ? fighters.find(f => f.id === targetId) : undefined;
     if (!target || target.team === actor.team) { return undefined; }
     return target.statuses.filter(s => Conditions.of(s.id)?.guard && s.by)
       .map(s => fighters.find(f => f.id === s.by))
@@ -242,6 +236,10 @@ export class AbilityUse {
       Effects.condition({ kind: 'apply', target: 'enemy', status: effect.stun, duration: 1 }, target, context);
     }
     return true;
+  }
+  private static dice(effect: Effect, target: Fighter) {
+    if (effect.kind === 'damage' || effect.kind === 'drain') { return SpellTargets.damage(effect, target); }
+    return 'amount' in effect && effect.kind !== 'summon' && effect.kind !== 'apply' ? effect.amount : undefined;
   }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
   // resisted spell), or not at all.
@@ -267,9 +265,9 @@ export class AbilityUse {
     // A perk can make one ability hit harder (a thieves' guild's backstab).
     const harms = effect.kind === 'damage' || effect.kind === 'drain';
     const harder = actor && options.ability && harms ? Perks.abilityDamage(actor.traits, options.ability) : 1;
-    const thrown = 'amount' in effect && effect.kind !== 'summon' && effect.kind !== 'apply';
     // Never less than nothing (Expressions.harm): a cure by one of little Wisdom had thrown mid-fight (OR-10530).
-    const roll = thrown ? Math.floor(expressions.harm(effect.amount, values) * harder) : 0;
+    const dice = AbilityUse.dice(effect, target);
+    const roll = dice ? Math.floor(expressions.harm(dice, values) * harder) : 0;
     const rolled = Chain.amount(effect, roll, target, context);
     let amount = rolled, landed = effect;
     if (options.resisted && effect.onResist) {

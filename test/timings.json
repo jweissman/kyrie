@@ -2904,6 +2904,7 @@
     "test/spell-studies.test.ts": 1920,
     "test/minor-schools.test.ts": 2950,
     "test/spell-lists.test.ts": 2490,
-    "test/small/mint-pay.test.ts": 3620
+    "test/small/mint-pay.test.ts": 3620,
+    "test/spell-groups.test.ts": 3080
   }
 }

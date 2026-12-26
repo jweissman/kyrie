@@ -1,5 +1,4 @@
 import { Battle } from './battle';
-import { Effects } from './effects';
 import { Peril } from './peril';
 import type { BattleState, Fighter } from './model';
 import { Tactics } from './tactics';
@@ -105,7 +104,7 @@ export class PressOn {
   // kind has in a turn), and its harm's dice at their highest.
   static worst(foe: Readonly<Fighter>, ability: ArenaAbility): number {
     const f = foe as Fighter, strikes = ability.effects.filter(e => e.kind === 'attack').length;
-    const actions = Math.max(1, Battle.actionsOf(f) + (Effects.modifiers(f).extraAttacksPerTurn ?? 0));
+    const actions = Battle.actionsOf(f);
     return (strikes ? strikes * actions * Tactics.heaviest(f) : 0) + Tactics.worst(ability, f);
   }
   // Whom of the company an ability reaches: all of them for one that falls on every enemy, else whom it is aimed at.

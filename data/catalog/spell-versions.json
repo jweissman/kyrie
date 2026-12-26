@@ -1,4 +1,6 @@
 {
+  "horrid_wilting_ocean": {"from": "horrid_wilting", "list": "Water", "level": 8, "domain": "ocean"},
+  "wail_of_the_banshee_death": {"from": "wail_of_the_banshee", "list": "Death", "level": 9, "domain": "death"},
   "detect_secret_doors_divine": {"from": "detect_secret_doors", "list": "Knowledge", "level": 1, "domain": "knowledge"},
   "detect_thoughts_divine": {"from": "mind_reading", "list": "Knowledge", "level": 2, "domain": "knowledge"},
   "true_seeing_divine": {"from": "true_sight", "list": "Knowledge", "level": 5, "domain": "knowledge"},

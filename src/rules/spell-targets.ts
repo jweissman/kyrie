@@ -1,0 +1,69 @@
+import type { EffectContext } from '../effect-context';
+import type { Expressions } from './expressions';
+import type { Area, Effect } from 'kyr-lang';
+import type { Fighter } from '../model';
+import { ActorValues } from './actor-values';
+import { CastingLevel } from './casting-level';
+import { Effecting } from './effecting';
+import { Positions } from './positions';
+import { Targeting } from './targeting';
+
+// One choice of a primary target. A thirty-foot group shares a battle zone. A spread uses the
+// usual area, including friends. Filter before counting so a deaf witness costs no place in a wail.
+export class SpellTargets {
+  static validate(e: Effect) {
+    const g = e.group;
+    if (!g) { return; }
+    const scaled = 'hitDicePerLevel' in g ? g.hitDicePerLevel : 'creaturesPerLevel' in g ? g.creaturesPerLevel : 0;
+    if (['all', 'creaturesPerLevel', 'hitDicePerLevel'].filter(k => k in g).length !== 1
+      || e.chain || e.count || e.hitDice !== undefined || !['enemy', 'enemies'].includes(e.target)
+      || ('all' in g ? g.all !== true || e.target !== 'enemies' : !Number.isSafeInteger(scaled) || scaled < 1)
+      || ('hitDicePerLevel' in g && e.target !== 'enemy')) {
+      throw new Error('Invalid spell group');
+    }
+  }
+  static pick(effect: Effect, actor: Fighter, aim: string,
+    { fighters, area, level }: { fighters: Fighter[]; area?: Area | undefined; level?: number | undefined }) {
+    const g = effect.group!;
+    const available = area ? Positions.caught(actor, aim, area, fighters)
+      .filter(f => !Effecting.given.modifiers(f).untargetable)
+      : Targeting.candidates(effect.target, actor, fighters);
+    const eligible = available.filter(f => Targeting.eligible(effect, f));
+    if ('all' in g) { return eligible; }
+    const caster = level ?? CastingLevel.of(actor, ActorValues.hitDice(actor));
+    // All in the same burst are equally close. Break ties in encounter order.
+    if (area && 'creaturesPerLevel' in g) { return eligible.slice(0, caster * g.creaturesPerLevel); }
+    const first = eligible.find(f => f.id === aim);
+    if (!first) { return []; }
+    const zone = Positions.zone(first, fighters);
+    const others = eligible.filter(f => f !== first && Positions.zone(f, fighters) === zone);
+    if ('creaturesPerLevel' in g) { return [first, ...others].slice(0, caster * g.creaturesPerLevel); }
+    // After the chosen creature take the lightest first. Resistances and saves never refund a place.
+    let left = caster * g.hitDicePerLevel - ActorValues.hitDice(first);
+    if (left < 0) { return g.atLeastOne ? [first] : []; }
+    const selected = [first];
+    for (const next of others.sort((a, b) => ActorValues.hitDice(a) - ActorValues.hitDice(b))) {
+      left -= ActorValues.hitDice(next);
+      if (left < 0) { break; }
+      selected.push(next);
+    }
+    return selected;
+  }
+  // Orsino's randomEnemies: distinct living enemies, as many as the count (one for a random enemy), from the seed.
+  static draw(effect: Effect, candidates: Fighter[], expressions: Expressions,
+    context: EffectContext): Fighter[] {
+    const values = context.actor ? Effecting.given.context(context.actor, context.castingLevel) : context.values ?? {};
+    const n = effect.target === 'random enemy' ? 1
+      : Math.max(0, expressions.amount(effect.count ?? { kind: 'literal', value: 1 }, values));
+    const pool = [...candidates], picked: Fighter[] = [];
+    while (picked.length < Math.min(n, candidates.length)) {
+      picked.push(...pool.splice(expressions.number(`1d${pool.length}`) - 1, 1));
+    }
+    return picked;
+  }
+  static damage(effect: Extract<Effect, { kind: 'damage' | 'drain' }>, target: Fighter) {
+    const variant = effect.kind === 'damage' && effect.against;
+    return variant && variant.kinds.some(k => target.raceId === k || target.variations?.includes(k)
+      || Targeting.bears(target, k)) ? variant.amount : effect.amount;
+  }
+}

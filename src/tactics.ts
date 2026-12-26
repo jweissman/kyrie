@@ -1,3 +1,4 @@
+import { SpellTargets } from './rules/spell-targets';
 import { RuleConstants } from './ports/rule-constants';
 import { AbilityUse } from './ability-use';
 import { Bodies } from './ports/bodies';
@@ -66,13 +67,16 @@ export class Tactics {
   static score(state: BattleState, command: Command, known?: Reckoned): number {
     const actor = known?.actor ?? state.combatants.find(f => f.id === command.actor)!;
     known ??= new Reckoned(actor);
-    const target = state.combatants.find(f => f.id === command.target)!;
+    const aimed = state.combatants.find(f => f.id === command.target)!;
     // A thing carried to use up is scored as what using it does, as it was carried in (see ItemCatalog.fought).
     // Words (Parley) are no blow, and score nothing.
     const ability = Content.ability(command.ability) ?? ItemCatalog.fought(actor, command.ability);
     if (!ability) { return 0; }
     const area = Positions.area(ability);
-    const caught = area ? Positions.caught(actor, command.target, area, state.combatants) : undefined;
+    const group = ability.effects.find(e => e.group);
+    const caught = group ? SpellTargets.pick(group, actor, command.target, { fighters: state.combatants, area })
+      : area ? Positions.caught(actor, command.target, area, state.combatants) : undefined;
+    const target = group ? caught?.find(f => f.team !== actor.team) ?? aimed : aimed;
     const ours = caught?.filter(f => f.team === actor.team) ?? [], friends = ours.length;
     let score = Tactics.friendly(ability, known, ours), kept = false;
     for (const effect of ability.effects) {
@@ -96,6 +100,9 @@ export class Tactics {
         }
         // A call for one more (Summoning.calls), before any blow where its side is the fewer.
         case 'summon': score += Summoning.calls(ability) && Summoning.wouldCall(actor, state.combatants) ? 60 : 0; break;
+        case 'kill':
+          if (effect.group && caught) { score += 15 * (caught.length - friends) - 85 * friends; }
+          break;
         case 'enervate': score += target.team !== actor.team ? 15 : 0; break;
         case 'heal': score += Math.min(target.maxHp - target.hp, known.mean(effect.amount), 10) * 3; break;
         case 'revive': score += 40; break;

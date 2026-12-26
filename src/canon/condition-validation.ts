@@ -10,6 +10,7 @@ export class ConditionValidation {
       !c.trigger || Canon.rules.damageTypes.includes(c.trigger) ? '' : `unknown trigger ${c.trigger}`,
       !c.turnedBy || (c.trigger && armours.includes(c.turnedBy)) ? ''
         : `turned by ${c.turnedBy}: no trigger to turn, or no armour of the kind`,
+      !c.counters || Canon.conditions[c.counters] ? '' : `counters unknown condition ${c.counters}`,
       !c.compel || Canon.abilities[c.compel] ? '' : `compels unknown ability ${c.compel}`].filter(Boolean);
   }
 }
