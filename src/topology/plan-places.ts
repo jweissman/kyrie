@@ -1,5 +1,6 @@
 import { EntityIndex, Spatial, type Module } from 'kyr-lang';
 import { HexBoundary } from '../hex-boundary';
+import { InstalledBy } from '../installed-by';
 import { Bearings } from '../rules/bearings';
 import { Depth } from './depth';
 import { ModuleGraph } from './module-graph';
@@ -17,6 +18,9 @@ type Plan = ReadonlyMap<string, Cell>;
 // The places come to by ways open from the start are laid out first and stand from then on; those only found later
 // (behind a way hidden until something is known) are set about them, outside what is drawn already, so that no gap in a
 // plan says that something is there and nothing on it moves when it is found.
+// So are the places another installation sets in it (a going-on's camp beside a town's green, a story's hall): after
+// the enclosure's own, about them, so that a town's plan is drawn without them and nothing of the town's moves as one
+// is taken up (PendingPlacements, OR-7850).
 export class PlanPlaces {
   // name: which enclosure's plan, drawn how; units: what each of its places is drawn as (a room as itself, or as the
   // building or the stretch of country it is in). Worked out once for a module as it stands.
@@ -38,10 +42,21 @@ export class PlanPlaces {
   private static laid(module: Module, units: ReadonlyMap<string, string>): Plan {
     const all = [...new Set(units.values())], land = this.landed(module, all);
     if (!all.length) { return new Map(); }
-    const { ways, out } = this.ways(module, units, land);
-    const first = land.size ? all.filter(u => land.has(u)) : this.open(all, ways, out), begun = new Set(first);
-    const base = PlanLayout.of(first, this.merged(ways.filter(w => begun.has(w.a) && begun.has(w.b))), land);
-    return first.length === all.length ? base : PlanLayout.of(all, this.merged(ways), base);
+    const { ways, out } = this.ways(module, units, land), own = this.own(module, units);
+    const tiers = [own, all].flatMap(of => [land.size ? of.filter(u => land.has(u)) : this.open(of, ways, out), of]);
+    return tiers.reduce((plan, tier) => this.about(plan, tier, ways), land);
+  }
+  // A plan with these places too, about those that stand on it.
+  private static about(plan: Plan, places: readonly string[], ways: readonly Way[]): Plan {
+    const all = new Set([...plan.keys(), ...places]);
+    return all.size === plan.size ? plan
+      : PlanLayout.of([...all], this.merged(ways.filter(w => all.has(w.a) && all.has(w.b))), plan);
+  }
+  // Those the installation that has the enclosure declared, its first in the world's order (a country before what is
+  // set in it), and none set there by another.
+  private static own(module: Module, units: ReadonlyMap<string, string>): string[] {
+    const by = [...units].map(([id, unit]) => [InstalledBy.entity(module, id), unit] as const);
+    return [...new Set(by.filter(([of]) => of === by[0]![0]).map(([, unit]) => unit))];
   }
   // The places come to by the ways open from the start: of the parts those ways join them in, each with a way out of
   // the enclosure, or the largest where none has one.
