@@ -70,8 +70,15 @@ export class MonoHour {
         if (bar && getComputedStyle(bar).backgroundColor !== 'rgba(0, 0, 0, 0)') { ground.push('a band over the painting'); }
       }
       const marks = [...document.querySelectorAll('.place-mark, .place-dash')].filter(visible).length;
+      // Upright, a talk is one page that scrolls, and opens at its first words (DR-422): a row it comes down to is
+      // under the foot by that rule, where at a desk it would be hidden.
+      const scrolled = (e: Element, under: number) => {
+        const t = e.closest('.talk'), left = t ? t.scrollHeight - t.clientHeight - t.scrollTop : 0;
+        return !!t && getComputedStyle(t).overflowY === 'auto' && left >= under - 1;
+      };
       const outside = store ? [] : menus.flatMap(m => [...m.querySelectorAll('.choice-row')]).filter(visible)
-        .filter(e => { const r = e.getBoundingClientRect(); return r.bottom > innerHeight + 1 || r.top < -1; })
+        .filter(e => { const r = e.getBoundingClientRect();
+          return r.top < -1 || (r.bottom > innerHeight + 1 && !scrolled(e, r.bottom - innerHeight)); })
         .map(e => `${(e as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 40)} at ${Math.round(e.getBoundingClientRect().top)}`);
       return { four, numbered, ground, marks, outside };
     });

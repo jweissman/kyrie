@@ -2642,7 +2642,7 @@
     "data/adventures/muster/specs": 2632,
     "test/features/world/every-origin-finds-the-deep.pin.test.ts": 51392,
     "test/features/world/gold-to-the-counter.pin.test.ts": 1738,
-    "test/features/world/gold-to-the-deep-coast.pin.test.ts": 240000,
+    "test/features/world/gold-to-the-deep-coast.pin.test.ts": 457000,
     "test/features/world/gold-to-the-deep.pin.test.ts": 130000,
     "test/features/world/openings-in-the-hex.pin.test.ts": 29211,
     "test/features/world/settled-encounters.pin.test.ts": 7056,

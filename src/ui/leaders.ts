@@ -31,8 +31,21 @@ export class Leaders {
   }
   // The rows grouped, a hazard asked once offered for the one who goes first alone.
   static only(rows: readonly Row[], context: Pick<GroupingContext, 'names' | 'bearer'>): readonly Row[] {
-    const leads = context.bearer ? this.first(rows, context, context.bearer) : undefined;
-    return leads?.size ? rows.filter(r => this.offered(r, leads)) : rows;
+    if (!context.bearer) { return rows; }
+    const leads = this.first(rows, context, context.bearer);
+    return this.borne(leads.size ? rows.filter(r => this.offered(r, leads)) : rows, context.bearer);
+  }
+  // Where each is asked, whoever would bear it best stands first, and is the one a lead takes: s4's mage, at five hit
+  // points, had been sent first past a switch that could kill her, her hired hand at ten beside her (OR-11675).
+  private static borne(rows: readonly Row[], bearer: (member: string) => number): readonly Row[] {
+    const by = new Map<string, Row[]>();
+    for (const r of rows) {
+      if (r.action.bindings?.victim) { by.set(this.key(r), [...by.get(this.key(r)) ?? [], r]); }
+    }
+    for (const rs of by.values()) {
+      rs.sort((a, b) => bearer(b.action.bindings!.victim!) - bearer(a.action.bindings!.victim!));
+    }
+    return rows.map(r => r.action.bindings?.victim ? by.get(this.key(r))!.shift()! : r);
   }
   private static key(r: Row): string {
     const rest = Object.entries(r.action.bindings ?? {}).filter(([k]) => k !== 'victim');
