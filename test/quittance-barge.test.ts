@@ -72,8 +72,9 @@ describe('The Scuttled Barge: the bell\'s hatch', () => {
     await j.play('risk the bell.s hatch');
     expect(j.at('party')).toBe(Q('bell_foot'));
     expect(j.minutes() - before).toBeGreaterThanOrEqual(20);
-    // The first of them down breathes the shaft for the rest: it hurts, once, and the shaft is aired.
-    expect(City.page(j)).toMatch(/You take \d+ physical damage/);
+    // The first of them down breathes the shaft for the rest, the one who bears it best (OR-11675): it hurts, once, and
+    // the shaft is aired.
+    expect(City.page(j)).toMatch(/Bran takes \d+ physical damage/);
     expect(City.state(j, 'bg_hatch', 'aired')).toBe(true);
     await j.play('^To the diving-bell cradle$', 'To the foot of the diving shaft');
     expect(j.at('party')).toBe(Q('bell_foot'));
