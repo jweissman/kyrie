@@ -2910,6 +2910,12 @@
     "test/small/development-made.test.ts": 1850,
     "test/small/come-to-town.test.ts": 1300,
     "test/small/keeps-to-water.test.ts": 1300,
-    "data/adventures/gaddow/specs": 31500
+    "data/adventures/gaddow/specs": 31500,
+    "test/small/aim-waits-by-story-days.test.ts": 1780,
+    "test/small/wait-said-once.test.ts": 870,
+    "test/small/name-beyond-place.test.ts": 580,
+    "test/small/warned-in-other-words.test.ts": 1530,
+    "test/small/cord-not-given-away.test.ts": 1270,
+    "test/small/a-row-leaves.test.ts": 1350
   }
 }
