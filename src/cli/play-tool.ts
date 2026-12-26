@@ -151,7 +151,7 @@ export class PlayTool {
     // Begun by name, with no past named: only the reasons it offers are read (Creation.origins).
     if (!made && !member.backgroundId) {
       const origins = await Creation.origins(seed, NodeBundleSource.shared, PlayTool.countries);
-      return origins?.find(o => o.id === 'wanderer')?.id ?? origins?.[0]?.id;
+      return origins.find(id => id === 'wanderer') ?? origins[0];
     }
     const setting = await new Creation().generate(seed, undefined, NodeBundleSource.shared);
     // The tools' and recorded walks' own starting point where the world has it (the wanderer); a world without one

@@ -81,8 +81,7 @@ export class Origins {
   static choices(loaded: Loaded[], region: Region, placements: Placement[],
     vocabulary: VocabularyContext): OriginChoice[] {
     return loaded.flatMap(o => {
-      const found = this.bind(o.manifest.binder, region, placements);
-      const bound = found && this.referenced(region, found.start) ? found : undefined;
+      const bound = this.held(o, region, placements);
       const opening = bound && OriginOpenings.of(this.fill(o.source, bound.values), o.manifest.title, vocabulary);
       return bound ? [{ id: o.manifest.id, title: o.manifest.title, choice: this.fill(o.manifest.choice, bound.values),
         ...opening ? { opening } : {}, ...o.manifest.background ? { background: o.manifest.background } : {},
@@ -91,6 +90,15 @@ export class Origins {
         ...o.manifest.kinds ? { kinds: o.manifest.kinds } : {},
         ...o.manifest.fits ? { fits: o.manifest.fits } : {} }] : [];
     });
+  }
+  // The origins this world can hold, by their ids alone: none of their texts read, as an opening told is read of one.
+  static offered(loaded: Loaded[], region: Region, placements: Placement[]): string[] {
+    return loaded.filter(o => this.held(o, region, placements)).map(o => o.manifest.id);
+  }
+  // What an origin is bound to in this country, where it can hold it.
+  private static held(o: Loaded, region: Region, placements: Placement[]): Bound | undefined {
+    const found = this.bind(o.manifest.binder, region, placements);
+    return found && this.referenced(region, found.start) ? found : undefined;
   }
   // The reasons for coming as the page is told them while the world is made, where a new life there begins first in a
   // stock opening (opening: StockOpenings.chosen's): none tells its opening then, since that opening is not the life's
