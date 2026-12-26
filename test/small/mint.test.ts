@@ -25,7 +25,11 @@ describe('the Mint of the Dead', () => {
   it('warns a novice before the alarm and lets the company draw two pairs out on successive bells', async () => {
     const t = await start();
     expect(offered(t, 't__mint_advice')).toBeUndefined();
-    await play(t, 'go(t__inn_path', 'carrier', 'go(t__inn_path', 'advice', 'take_item(t__mint_light',
+    await play(t, 'go(t__inn_path');
+    expect(offered(t, 't__mint_carrier')).toBeUndefined();
+    await play(t, 'notice');
+    expect(offered(t, 't__mint_notice')).toBeUndefined();
+    await play(t, 'carrier', 'go(t__inn_path', 'advice', 'take_item(t__mint_light',
       'go(t__inn_path', 'go(t__mint_road');
     expect(JSON.stringify(t.screen)).toContain('four to six adventurers of tenth level');
     expect(t.world.test(ModuleWriter.call('t__mint_alarm'))).toBe(false);

@@ -49,18 +49,24 @@ export class MintSite {
       ...MintHunts.lines(seed)
     ];
   }
+  // Read the action whole, with one placement per unguarded prize inside its success clause.
+  private static answer(r: Room, id: string, n: string, act: string) {
+    const start = KyrTemplates.met(DeepRooms.template, 'mint_answer', {});
+    const find = KyrTemplates.met(DeepRooms.template, 'mint_find', {});
+    const end = KyrTemplates.met(DeepRooms.template, 'mint_done', {});
+    const finds = r.risk ? [] : r.prize.flatMap((_, i) => KyrTemplates.fill(find, { n: String(i) }));
+    return KyrTemplates.declared([...start, ...finds, ...end], { id, n, act, after: r.after }, 'deep rooms mint_answer');
+  }
   private static room(r: Room, plan: MintPlan) {
     const id = `mint_${r.id}`, { name, seen, after, fight } = r;
     const floor = data.starts.filter(n => r.id >= n).length - 1;
-    const loot = r.risk ? '' : r.prize.map((_, n) =>
-      KyrTemplates.written(DeepRooms.template, 'mint_find', { id, n: String(n) }).trimEnd()).join('');
     const trap = data.traps[Draw.index(`${plan.seed}:trap:${id}`, data.traps.length)]!;
     const dice = r.id === 6 ? '20d6' : r.id < 3 ? '1d6' : floor === 0 ? '4d6' : '6d6';
     return [
       ...this.section('room', { id, name, seen, after, dice, energy: trap.energy,
         floor: String(floor) }),
-      ...r.answers.flatMap((act, i) => this.section(i === r.safe ? 'answer' : 'mistake',
-        { id, n: String(i), act, after, loot, hurt: r.id === 6 ? data.mouth : trap.hurt })),
+      ...r.answers.flatMap((act, i) => i === r.safe ? this.answer(r, id, String(i), act)
+        : this.section('mistake', { id, n: String(i), act, after, hurt: r.id === 6 ? data.mouth : trap.hurt })),
       ...fight ? this.section('fight', { id, label: fight.label, role: fight.label,
         count: String(fight.count), rank: String(fight.rank), species: fight.species }) : [],
       ...r.risk ? this.section(floor < 2 ? 'split' : 'shattered', { id }) : [],

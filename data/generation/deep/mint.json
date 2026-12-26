@@ -812,7 +812,7 @@
       "seen": "Grey mourners circle a drum. At each beat the last steps up to take the first one’s place. The drummer keeps one eye on a mirror.",
       "answers": [
         "Turn the mirror to the wall",
-        "Take the last mourner’s place"
+        "Step into the last mourner’s place"
       ],
       "safe": 0,
       "after": "The procession comes apart. The drummer sweeps his takings towards you.",
