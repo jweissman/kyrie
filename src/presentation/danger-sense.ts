@@ -304,11 +304,13 @@ export class DangerSense {
     if (fresh) { return; }
     setTimeout(() => { if ((!still || still()) && DangerSense.of(battle).text !== reckoning?.text) { moved(); } }, 0);
   }
-  // A fight's standing as its reckoning is keyed: who stands, as hurt and as spent as they are.
+  // A fight's standing as its reckoning is keyed: who stands, as hurt and as spent as they are. Nor by what light, as
+  // setup has it: a torch passed from hand to hand had made another fight of the one a band falls on the company with,
+  // and what its row said turned on which of the two had been reckoned ahead (OR-11926).
   private static joined(battle: Battle): string {
     const standing = battle.state.combatants.filter(f => f.hp > 0);
     return JSON.stringify(['joined', battle.opening ?? '', ...standing.map(f => [f.id, f.hp, f.mana, f.level,
-      f.statuses.map(s => s.id), f.equipment.weapon.name, f.equipment.armorAc])]);
+      f.statuses.map(s => s.id).filter(id => !Flames.light(id)), f.equipment.weapon.name, f.equipment.armorAc])]);
   }
   // Those still standing in a fight, each side, as the creatures they came into it as, less what they have spent.
   static fighters(battle: Battle): { ours: Creature[]; foes: Creature[] } {
