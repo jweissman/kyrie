@@ -27,6 +27,10 @@
     "about": "Names our own world has already given a meaning to, which a traveller would hear as that (a cold player laughed at a statue cut from the first tree felled in Hollywood: CO-11): never made, the next name taken instead.",
     "names": ["Hollywood", "Winterfell", "Ravenholm"]
   },
+  "country": {
+    "about": "Names that are already a word for open country, never made for a town: somebody 'from Grassland' came from no town a player could hear (25 December).",
+    "names": ["Grassland", "Woodland", "Marshland", "Fenland", "Swampland", "Mossland", "Lakeland", "Fieldland", "Islandland"]
+  },
   "said": { "gloom": "dusk", "lofty": "high", "giant": "great", "acorn": "oak", "bush": "thorn", "leaf": "green",
     "tree": "ash", "cloudy": "cloud", "veil": "mist", "mountain": "high", "wet": "mere" },
   "land": { "river": { "river": "water" }, "lake": { "lake": "mere", "mere": "water" }, "wood": { "forest": "wood" },

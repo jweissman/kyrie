@@ -64,7 +64,7 @@ describe('the walks inside a site', () => {
   // refused, over and over (OR-11321: a commoner above an ore pass, led past it four times).
   it('go by no way there is no coming back by', async () => {
     const pass = works.replace('is doorway between store and cell.', `is doorway between store and cell one way.
-  Passage pass "the ore pass, feet first" is path between cell and stair one way.`);
+  Passage pass "the ore pass" is path between cell and stair one way.`);
     const t = await Tiny.start(pass, { horizon: ['inhabitants', 'probing', 'belongings'] });
     for (const s of down) { await t.perform(`go(t__${s})`); }
     expect([t.where(), t.screen.exits.map(e => e.id), (t.screen.around ?? []).map(d => d.name)])
@@ -73,7 +73,7 @@ describe('the walks inside a site', () => {
   // And the journey goes the way the walk was offered by, though the drop is quicker.
   it('are gone round a drop there is no coming back by, where a way round is known', async () => {
     const round = works.replace('is path between hall and store.', `is path between hall and store taking 20 minutes.
-  Passage pass "the ore pass, feet first" is path between cell and stair one way.`);
+  Passage pass "the ore pass" is path between cell and stair one way.`);
     const t = await Tiny.start(round, { horizon: ['inhabitants', 'probing', 'belongings'] });
     for (const s of down) { await t.perform(`go(t__${s})`); }
     expect((t.screen.around ?? []).map(d => [d.name, d.stops])).toEqual([['the hall', ['t__store', 't__hall']],

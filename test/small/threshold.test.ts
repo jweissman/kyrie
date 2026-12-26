@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Threshold } from '../../src/presentation/threshold';
+import { WayNames } from '../../src/presentation/way-names';
 import type { ExitRow, Screen } from '../../src/presentation/screen-types';
 
 // A way on that only something barred would cross is said with what the company needs: a ranger alone at Ironkeep
@@ -20,6 +21,14 @@ describe('a barred way on', () => {
     expect(Threshold.barred(screen([exit({ way: 'a breach in the curtain wall',
       blocked: 'You would need climbing or a coil of rope.' })]), new Set()))
       .toEqual(['A breach in the curtain wall: needs climbing or a coil of rope']);
+  });
+  // "The causeway: The sea is over it" had kept its sentence's capital after the colon; a name keeps its own.
+  it('says what shuts it as the rest of a sentence, a name with its capital still', () => {
+    const shut = (blocked: string) => Threshold.barred(screen([exit({ way: 'the causeway', blocked })]), new Set())[0];
+    expect(shut('The sea is over it.')).toBe('The causeway: the sea is over it');
+    const morrow = [{ type: 'group', name: 'Morrow, a captain' }, { type: 'group', name: 'You' }];
+    expect(['Morrow holds the grate.', 'You cannot lift it.', 'It is nailed shut.'].map(s => WayNames.clause(s, morrow)))
+      .toEqual(['Morrow holds the grate.', 'you cannot lift it.', 'it is nailed shut.']);
   });
   it('says nothing of a way open, taken, or out in a town the aim does not name', () => {
     expect(Threshold.barred(screen([exit({ acts: [heave, go] as never })]), new Set())).toEqual([]);

@@ -93,6 +93,12 @@ describe('generated places are named in their folk\'s tongue', () => {
     expect(CommonNames.meant({ feature: 'winter', affix: 'fell' })).toEqual([]);
     expect(CommonNames.meant({ feature: 'raven', affix: 'holm' })).toEqual([]);
   });
+  // "The next town is Grassland" read as open country, the name of no place (25 December).
+  it('never names a town by a word for open country', () => {
+    const lands = ['grass', 'wood', 'marsh', 'fen', 'swamp', 'moss', 'lake', 'field', 'island'];
+    expect(lands.flatMap(feature => CommonNames.meant({ feature, affix: 'land' }))).toEqual([]);
+    expect(CommonNames.meant({ feature: 'brook', affix: 'land' }).map(c => c.name)).toEqual(['Brookland']);
+  });
   // OWN-16 and OWN-30, and OR-8722: the heartland's settlements in the languages library's Common, plain names drawn
   // by its conceptory from what they lie by.
   it('names each settlement of the heartland from what it lies by, in the library\'s Common, and none like another', () => {

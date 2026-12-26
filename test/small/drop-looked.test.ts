@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import deep from '../../data/generation/deep/deep.json';
+import waterworks from '../../data/generation/deep/waterworks.json';
+import { DeepShapes } from '../../src/world/deep/deep-shapes';
 import { Tiny } from '../support/tiny';
 
 // A one-way drop is looked down first (SI-09, split from SI-08; the sites' phase A: "a one-way chute offers no look
@@ -36,5 +39,11 @@ describe('a one-way drop', () => {
   it('is not looked down in the dark', async () => {
     const t = await Tiny.start(pit('Initially Assert unlit(top).'), { horizon: ['conflict', 'probing'] });
     expect(Drop.offered(t, look)).toBe(false);
+  });
+  // "Look down the ore pass, feet first first" (25 December): the name had said how one goes down it as well.
+  it('is named, in the drawn deeps, as a thing the act\'s own words can follow', () => {
+    const names = [deep, waterworks].flatMap(d => (d.connectors as { oneWay?: boolean; names: string[] }[])
+      .filter(c => c.oneWay).flatMap(c => c.names));
+    expect([names.length > 1, [...names, DeepShapes.dropped].filter(n => /[,;]|first$/.test(n))]).toEqual([true, []]);
   });
 });

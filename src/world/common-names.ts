@@ -11,6 +11,7 @@ export interface Common { name: string; feature: string; affix: string }
 type Template = keyof typeof Conceptory.townTemplates;
 interface Lexicon {
   heartland: string[]; lies: { when: string[]; weight: number; template: string }[]; ours: { names: string[] };
+  country: { names: string[] };
   stands: Record<string, string>; said: Record<string, string>; land: Record<string, Record<string, string>>;
 }
 
@@ -100,15 +101,16 @@ export class CommonNames {
       .sort((a, b) => b.key - a.key).map(x => x.item);
   }
   // Two concepts made one name the way such names are made: no word twice (Fenfen), no vowel run on from a final "e"
-  // (Gladeedge), no letter doubled where the words meet (Poolland, Mossstead), and none our own world has made its
-  // own (Hollywood: CO-11). The name is said by the languages library's Common, as every tongue's names are (the
-  // owner, 31 October: OWN-51).
+  // (Gladeedge), no letter doubled where the words meet (Poolland, Mossstead), none our own world has made its own
+  // (Hollywood: CO-11), and none that is a word for open country (Grassland). The name is said by the languages
+  // library's Common, as every tongue's names are (the owner, 31 October: OWN-51).
   static readonly tongue = tongues.getDictionary('common');
   private static joined(q: string, w: string): Common[] {
     if (q.startsWith(w) || w.startsWith(q) || (q.endsWith('e') && /^[aeiou]/.test(w)) || q.at(-1) === w[0]) {
       return [];
     }
     const name = this.tongue.translate(...[q, w] as Parameters<typeof this.tongue.translate>);
-    return this.lexicon.ours.names.includes(name) ? [] : [{ name, feature: q, affix: w }];
+    const { ours, country } = this.lexicon;
+    return [...ours.names, ...country.names].includes(name) ? [] : [{ name, feature: q, affix: w }];
   }
 }

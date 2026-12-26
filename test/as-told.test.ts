@@ -30,7 +30,7 @@ class Thorn {
 }
 
 // OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Merscstede is
-// Swampland, Misthythe Riverview, Mistshaw Valerun).
+// Fenstead, Misthythe Riverview, Mistshaw Valerun).
 describe('as the company would tell it', () => {
   it('calls the widow on her step what the page calls her', async () => {
     // Where her town is drawn (the green of whichever town the price on the raiders is placed in).
@@ -43,7 +43,7 @@ describe('as the company would tell it', () => {
     const s = await Thorn.start();
     Thorn.put(s, 's1_taproom');
     // (Whoever the traveller is drawn as: the town's people are many, and the names drawn shift with them.)
-    expect(Thorn.names(s).some(n => /^Ask \w+ for news of Swampland$/.test(n))).toBe(true);
+    expect(Thorn.names(s).some(n => /^Ask \w+ for news of Fenstead$/.test(n))).toBe(true);
     expect(Thorn.names(s).some(n => /^Ask \w+ for news of Riverview$/.test(n))).toBe(false);
     // Eight in the morning is not the night: whoever rests there is making ready for the road, at the inn. Which of the
     // road's kinds rests at the first town is dealt by the roads' ids (OR-10361: it was the drover, now the messenger).

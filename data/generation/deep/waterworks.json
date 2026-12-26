@@ -73,7 +73,7 @@
   "below": {"from": "causeway", "kind": "crawl", "minutes": 6, "names": ["the fall at the causeway's end"]},
   "connectors": [
     { "kind": "stair", "from": ["gatehouse", "stair_head"], "to": ["galleries", "stair_foot"], "mechanism": "winch", "minutes": 3, "names": ["the stair behind the bronze gate"] },
-    { "kind": "chute", "from": ["gatehouse", "gate_hall"], "to": ["galleries", "pipe_gallery"], "oneWay": true, "minutes": 1, "names": ["the great pipe, feet first"] },
+    { "kind": "chute", "from": ["gatehouse", "gate_hall"], "to": ["galleries", "pipe_gallery"], "oneWay": true, "minutes": 1, "names": ["the great pipe"] },
     { "kind": "door", "from": ["galleries", "deep_gate"], "to": ["cistern", "landing"], "mechanism": "seal", "minutes": 1, "names": ["the gate of the deep cistern"] },
     { "kind": "climb", "from": ["cistern", "archive"], "to": ["still", "shore"], "minutes": 6, "needs": ["climbing", "rope"], "names": ["the steps cut in the cistern wall"] }
   ],

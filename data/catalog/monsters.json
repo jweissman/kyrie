@@ -626,7 +626,7 @@
       "kind": "monster",
       "requires": "lineage",
       "description": "A great winged reptile: scaled, clawed, cunning and proud.",
-      "looks": "A great winged reptile with horned head, long neck and tail, clawed limbs and armoured scales.",
+      "looks": "A great winged reptile, horned and long-necked, with clawed limbs and armoured scales.",
       "portrait": "monsters/dragon",
       "statistics": {
         "attributes": {
@@ -2234,7 +2234,7 @@
       "type": "spirit",
       "kind": "spirit",
       "description": "A drifting mote of light that answers a summoner's call.",
-      "looks": "A pale floating light over the marsh, blue at its heart, that bobs away when approached.",
+      "looks": "A pale floating light, blue at its heart, that bobs away when approached.",
       "portrait": "monsters/wisp",
       "statistics": {
         "attributes": "rolled",
@@ -2325,7 +2325,7 @@
       "type": "aberration",
       "kind": "monster",
       "description": "A massive, hulking creature with a hide like stone and a relentless hunger for flesh.",
-      "looks": "A towering grey beast with thick, rocky skin, glowing eyes, and massive claws. This hulking biped has the mass of a giant. It has a stooped frame, a gray, hairless body, and broad shoulders. Its arms are long and sinewy, and its clawed hands scrape along the ground as it walks. Its sloped forehead bears six small, yellowish eyes. Its mouth is wide and powerful-looking, filled with black teeth",
+      "looks": "A towering grey beast with a hide like rock, glowing eyes, and massive claws. This hulking biped has the mass of a giant. It has a stooped frame, a gray, hairless body, and broad shoulders. Its arms are long and sinewy, and its clawed hands scrape along the ground as it walks. Its sloped forehead bears six small, yellowish eyes. Its mouth is wide and powerful-looking, filled with black teeth",
       "portrait": "monsters/grey_render",
       "statistics": {
         "attributes": "rolled",
@@ -2410,7 +2410,7 @@
       "type": "beast",
       "kind": "monster",
       "description": "A majestic winged horse known for its grace and speed. The pegasus is a magnificent winged horse that sometimes serves the cause of good. Though highly prized as aerial steeds, pegasi are wild and shy creatures not easily tamed.",
-      "looks": "This creature looks like a horse but has two large, feathered wings. Its coat and wings are pure white and shimmer in the sunlight.",
+      "looks": "A white horse with feathered wings, its coat shimmering in the sunlight.",
       "portrait": "monsters/pegasus",
       "statistics": {
         "attributes": "rolled",
@@ -2438,7 +2438,7 @@
       "type": "beast",
       "kind": "monster",
       "description": "These fierce, noble beasts shun contact with all but sylvan creatures (dryads, pixies, and the like), showing themselves only to defend their woodland homes. Unicorns are elusive but occasionally allow themselves to be tamed and ridden by good human or elven maidens of pure heart.",
-      "looks": "This powerful, equine creature has a gleaming white coat and big, lively eyes. Long, silky white hair hangs down in a flowing mane and forelock. A single ivory-colored horn, about 2 feet long, grows from the center of the forehead. The hooves are cloven.",
+      "looks": "A strong white horse with one ivory horn, two feet long, growing from its forehead. Long silky hair hangs down in its mane and forelock. The hooves are cloven.",
       "portrait": "monsters/unicorn",
       "statistics": {
         "attributes": {
@@ -2508,7 +2508,7 @@
       "type": "aberration",
       "kind": "monster",
       "description": "Xills are extraplanar beings with insect-like features and a penchant for ambushing travelers. They are known for their agility and deadly combat skills. Malevolent in the extreme, xills are known for brutality and totalitarianism. They combine a healthy dose of evil with a keen love of cruelty.",
-      "looks": "This quasi-reptilian creature has four arms, bright red scales, and dark, penetrating eyes. It is not quite as tall as a human and has an overall iridescent color.",
+      "looks": "A four-armed reptile that stands like a man, with bright red scales and dark eyes. It is not quite as tall as a human.",
       "portrait": "monsters/xill",
       "statistics": {
         "attributes": "rolled",
@@ -2539,7 +2539,7 @@
       "type": "beast",
       "kind": "monster",
       "description": "A strange predator from desolate wastelands, the yrthak terrorizes the area it inhabits as an always hungry dragon might. A yrthak is blind. It senses sound and movement by means of a special organ on its long tongue. It emits powerfully focused beams of sound from the protrusion on its head. The creature is a yellowish-green color, with the wings and fin being more yellow and the head and body more green. The teeth are yellow.",
-      "looks": "This creature resembles an eyeless, yellow-green flying reptile with fleshy wings, a long tail, and a large fin on its back. It has single hornlike protrusion on its crocodilian head.",
+      "looks": "An eyeless flying reptile, yellow-green, with fleshy wings, a long tail and a large fin on its back. A single horn juts from its long-jawed head.",
       "portrait": "monsters/yrthak",
       "statistics": {
         "attributes": "rolled",

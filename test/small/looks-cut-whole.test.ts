@@ -1,4 +1,5 @@
 import { expect, it } from 'bun:test';
+import animals from '../../data/catalog/animals.json';
 import monsters from '../../data/catalog/monsters.json';
 import { GlanceLines } from '../../src/presentation/glance-lines';
 import { Sentences } from '../../src/presentation/sentences';
@@ -12,4 +13,15 @@ it('cuts no creature\'s looks inside its brackets', () => {
   const cut = looks.map(l => GlanceLines.clause(Sentences.split(l)[0]!));
   expect(cut.filter(l => l.split('(').length !== l.split(')').length)).toEqual([]);
   expect(cut).toContain('A heavy man-shaped body of worked stuff (clay, stone, iron)');
+});
+// Nor between two words for one thing: "A towering grey beast with thick." had stood of "thick, rocky skin", and
+// "with a pointed" of a hedgehog's snout. A record is written so that its first clause stands alone (25 December).
+it('ends no creature\'s looks on a word that waits for the next', () => {
+  const all = [monsters.species, animals.species] as unknown as Record<string, { name: string; looks?: string }>[];
+  const kinds = all.flatMap(s => Object.values(s)).filter(k => k.looks);
+  const cut = kinds.map(k => GlanceLines.clause(Sentences.split(k.looks!)[0]!, k.name.toLowerCase().split(' ').at(-1)));
+  const loose = 'an?|and|with|thick|thin|large|big|small|long|short|tall|pointed|sharp|heavy|pale|dark|bright|eyeless';
+  const waits = new RegExp(`\\b(?:${loose}|horned head)$`);
+  expect(cut.filter(l => waits.test(l))).toEqual([]);
+  expect([cut.length > 120, cut.filter(l => /\bmarsh\b/.test(l))]).toEqual([true, []]);
 });

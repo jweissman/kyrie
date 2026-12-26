@@ -1,3 +1,5 @@
+import type { Entity } from 'kyr-lang';
+
 // What a way is called after where it leads, in a row of the ways on: said only where it tells the reader something.
 export class WayNames {
   // What a walk out to a side of the hex costs, the way back with it (DR-409).
@@ -17,6 +19,14 @@ export class WayNames {
     const head = destination.split(/ (?:above|below|beside|near|at|of|by|under|over|in|on) /)[0]!.toLowerCase();
     return head.split(' ').length > 1 && new RegExp(`\\b(?:into|to|toward|towards) ${WayNames.escape(head)}$`)
       .test(way.toLowerCase());
+  }
+  // What bars a way, said after a colon: "the broken stair: the sea is over the causeway", where it had kept its
+  // sentence's capital; but one that begins with somebody's name keeps the name's ("Morrow holds the grate").
+  static clause(said: string, entities: readonly Pick<Entity, 'name' | 'type'>[] = []): string {
+    const first = /^[\p{L}'’-]+/u.exec(said)?.[0] ?? '';
+    const named = !/^(?:the|an?|you)$/i.test(first)
+      && entities.some(e => ['group', 'place'].includes(e.type) && e.name.startsWith(first));
+    return named ? said : said.charAt(0).toLowerCase() + said.slice(1);
   }
   private static escape(s: string): string { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   private static tail(name: string): string { return name.split(' ').pop()!.toLowerCase(); }

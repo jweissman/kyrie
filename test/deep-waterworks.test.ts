@@ -65,7 +65,7 @@ describe('the Water-Wardens\' cisterns from the same generator as the mine', () 
     await Cisterns.take(s, /^Work the seized gate-wheel free$/);
     expect(Cisterns.names(s)).toContain('Take the stair behind the bronze gate to the foot of the stair');
     Cisterns.enter(s, room('gatehouse_gate_hall'));
-    expect(Cisterns.names(s)).toContain('Take the great pipe, feet first to the pipe gallery');
+    expect(Cisterns.names(s)).toContain('Take the great pipe to the pipe gallery');
     Cisterns.enter(s, room('galleries_deep_gate'));
     expect(Cisterns.names(s)).toContain('Tear the bronze plate from the gate');
     expect(Cisterns.names(s).some(n => n.startsWith('Take the gate of the deep cistern'))).toBe(false);

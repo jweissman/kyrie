@@ -1,3 +1,4 @@
+import { WayNames } from './way-names';
 import { WaysInto } from './ways-into';
 import { Spatial, type Entity, type Module, type World, EntityIndex } from 'kyr-lang';
 import type { SpatialScene } from './player-view';
@@ -141,7 +142,6 @@ export class Passages {
   private unmarked(passage: string): boolean {
     return this.world.relates('unmarked') && this.world.related('unmarked', passage).length > 0;
   }
-  private static lower(s: string): string { return s.charAt(0).toLowerCase() + s.slice(1); }
   exits(here: string, grouped: Map<string, ExitActs>, options: { spatial?: SpatialScene; visited: Set<string> }) {
     const merged = new Map<string, Known>();
     const rank: Passage[] = ['door', 'hidden', 'climb', 'hazard', 'guarded', 'open'];
@@ -153,7 +153,8 @@ export class Passages {
       const other = preferred === prior ? k : prior;
       // Both ways barred: what bars each is said, so that the other way's want (a rope for the climb) is not lost.
       const both = preferred.blocked && other.blocked && other.blocked !== preferred.blocked
-        ? { blocked: `${preferred.blocked} Or by ${other.way ?? 'another way'}: ${Passages.lower(other.blocked)}` } : {};
+        ? { blocked: `${preferred.blocked} Or by ${other.way ?? 'another way'}: ${
+          WayNames.clause(other.blocked, this.world.module.entities)}` } : {};
       merged.set(k.destination, { ...preferred, via: preferred.via ?? other.via, ...both });
     }
     for (const [destination, g] of grouped) {

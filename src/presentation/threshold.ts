@@ -1,9 +1,10 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
-import { type Entity, EntityIndex, Spatial, ItemNames } from 'kyr-lang';
+import { type Entity, EntityIndex, Spatial, ItemNames, ObservationText } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { Means, type Lead } from './means';
 import { CompanyRecall } from './company-recall';
+import { WayNames } from './way-names';
 
 // The threshold of the place the followed aim is about: what bars the way on, and the ways that leave it.
 export class Threshold {
@@ -16,14 +17,14 @@ export class Threshold {
   static barred(screen: Screen, named: Set<string>, campaign?: CampaignView): string[] {
     const ways = this.ways(screen, named, campaign);
     const leads = campaign && ways.length ? Means.leads(campaign, screen, new Set(ways.map(e => e.id))) : [];
-    const byId = campaign && EntityIndex.of(campaign.module.entities).byId;
+    const all = campaign?.module.entities;
     return ways.flatMap(e => {
       const barred = e.acts.find(a => a.disabled), way = Threshold.upper(e.way ?? e.name);
       const from = leads.find(l => l.way === e.id)?.from[0], kind = from && campaign?.catalog.find(from.kind)?.name;
-      const who = from && byId?.get(from.seller)?.name, called = who?.includes(',') ? `${who},` : who;
+      const called = from && ObservationText.label(campaign!.world, from.seller);
       const had = called && kind ? `; ${called} sells ${ItemNames.called(kind)}` : '';
-      if (barred) { return [`${barred.label === 'Go' ? way : barred.label}: ${Threshold.clause(barred.disabled!)}${had}`]; }
-      return !e.acts.length && e.blocked ? [`${way}: ${Threshold.clause(e.blocked)}${had}`] : [];
+      if (barred) { return [`${barred.label === 'Go' ? way : barred.label}: ${this.clause(barred.disabled!, all)}${had}`]; }
+      return !e.acts.length && e.blocked ? [`${way}: ${this.clause(e.blocked, all)}${had}`] : [];
     });
   }
   // The same, typed, for every client and pin: each barred way on, what it needs, and who has it (Glance's leads).
@@ -62,8 +63,9 @@ export class Threshold {
     return Spatial.ancestry(byId, id).find(e => e.space?.kind === 'site')?.id;
   }
   // "Needs brawn: no one in the company can use it now." and "You would need climbing or a coil of rope." alike.
-  private static clause(reason: string): string {
-    return (reason.split(':')[0] ?? reason).replace(/\.$/, '').replace(/^(Needs|You would need)\b/, 'needs');
+  private static clause(reason: string, entities?: readonly Entity[]): string {
+    const said = (reason.split(':')[0] ?? reason).replace(/\.$/, '');
+    return WayNames.clause(said.replace(/^(Needs|You would need)\b/, 'needs'), entities);
   }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   // Where the company stands at a place the followed aim names, or inside the site it names something in: the ways

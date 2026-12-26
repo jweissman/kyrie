@@ -932,7 +932,7 @@
       "type": "beast",
       "kind": "animal",
       "description": "A small mammal covered in spines. When threatened it exhibits its defensive curling behavior.",
-      "looks": "A small brown hedgehog with a coat of pale-tipped spines and a pointed, whiskered snout.",
+      "looks": "A small brown hedgehog with a coat of pale-tipped spines and a whiskered snout.",
       "portrait": "animals/hedgehog",
       "statistics": {
         "attributes": {

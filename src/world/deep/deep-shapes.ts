@@ -20,7 +20,7 @@ export class DeepShapes {
   static readonly goes: Record<Going, Pick<DeepLink, 'kind' | 'minutes' | 'oneWay'>> = {
     walk: { kind: 'tunnel', minutes: 2 }, long: { kind: 'crawl', minutes: 6 },
     drop: { kind: 'crawl', minutes: 1, oneWay: true } };
-  static readonly dropped = 'the worn chute, feet first';
+  static readonly dropped = 'the worn chute';
   static drawn(key: string, above = 'none'): DeepShape {
     return new Content(key, this.setting).generate('drawnShape', { above }) as unknown as DeepShape;
   }
