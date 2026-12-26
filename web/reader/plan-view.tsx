@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import type { Chart, Screen } from '../../src/presentation/screen-types';
+import { PlanTold } from '../../src/frame/plan-told';
 import { Typography } from '../../src/presentation/typography';
 
 // toward: which way a way out goes from the place it leaves, for its name to be set on past it.
@@ -17,14 +18,14 @@ export class PlanView {
   // Whether there is a plan to show: below ground, with rooms known there (above ground, the Map is the country's,
   // and the world map is offered there).
   static inside(screen: Screen): boolean {
-    return !!screen.place.underground && !!screen.chart?.places.some(p => !p.external);
+    return PlanTold.inside(screen);
   }
   static View({ screen }: { screen: Screen }) {
-    const chart = screen.chart!, level = chart.level ?? screen.path.at(-1)?.name ?? screen.place.name;
+    const chart = screen.chart!;
     return (
       <section className="plan" data-region="plan" aria-label="The plan">
         <p className="where">The plan</p>
-        <h1 className="place">{Typography.curl(level.charAt(0).toUpperCase() + level.slice(1))}</h1>
+        <h1 className="place">{Typography.curl(PlanTold.level(screen))}</h1>
         {chart.levels && chart.levels.length > 1 && <ol className="levels" aria-label="The levels you have been on">
           {chart.levels.map(l => <li key={l.name} {...l.here ? { 'aria-current': 'location' as const } : {}}>
             {Typography.curl(l.name)}</li>)}</ol>}
