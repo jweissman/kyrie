@@ -39,7 +39,8 @@ describe('a fight asked of on the way down', () => {
       bands.add(group);
       return asked;
     };
-    const { host } = await GoldRounds.begun(13), h = new HonestPlayer(host.played!);
+    const { host } = await GoldRounds.begun({ seed: 's0', standing: 'prince', calling: 'monk',
+      presenting: 'he' }), h = new HonestPlayer(host.played!);
     // Asked here of every band a way leads to, as it stands beside the company then: the page asks it of few, since a
     // company is led by how likely it is to win (DangerSense.shuns).
     const c = host.played!.campaign, met = new Set<string>();

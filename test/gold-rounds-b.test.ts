@@ -1,16 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { GoldRounds, type Life } from './support/gold-rounds';
 
-// The gold over twenty lives, the third five (test/gold-rounds.test.ts holds the first and why they are apart).
-describe('the gold over twenty lives, the third five', () => {
+// The gold over sixteen lives, the third four (test/gold-rounds.test.ts holds the first and why they are apart).
+describe('the gold over sixteen lives, the third four', () => {
   it('never goes round between two places, nor stops without a word', async () => {
-    const found: string[] = [];
-    for (let i = 10; i < 15; i++) {
-      const r = await GoldRounds.walk(i, 80);
-      found.push(...r.rounds.map(x => `${r.life}: ${x}`), ...r.stopped ? [`${r.life}: ${r.stopped}`] : [],
-        ...r.breaches.map(x => `${r.life}: ${x}`));
-    }
-    expect(found).toEqual([]);
+    expect(await GoldRounds.four(8)).toEqual([]);
   }, 900000);
 });
 

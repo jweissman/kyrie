@@ -2,7 +2,7 @@
 // The aim's frontiers counted (OR-10378): every turn of a life followed by the page's leads alone (HonestPlayer) whose
 // followed aim is not led on from where the company stands, with the aim, the place, what the lead read (AimLead) and
 // what the page said, and the company's state then (dark, weary); grouped by what was said, the generic line first.
-//   bun scripts/aim-census.ts [--lives 0,1,2] [--seeds iscoed,talirawe] [--moves 80] [--turns]
+//   bun scripts/aim-census.ts [--lives 0,1,2 (of GoldRounds.sample)] [--seeds iscoed,talirawe] [--moves 80] [--turns]
 import { GoldRounds, type Life } from '../test/support/gold-rounds';
 import { HonestPlayer } from '../test/support/honest-player';
 import { AimLeading } from '../src/presentation/aim-lead';
@@ -12,8 +12,8 @@ import { AimAside } from '../src/presentation/aim-aside';
 interface Turn { move: number; at: string; aim: string; lead: string; said: string; state: string; next: string }
 
 export class AimCensus {
-  static async life(i: number | Life, moves: number): Promise<{ turns: Turn[]; walked: number; end: string }> {
-    const { host } = await GoldRounds.begun(i), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
+  static async life(life: Life, moves: number): Promise<{ turns: Turn[]; walked: number; end: string }> {
+    const { host } = await GoldRounds.begun(life), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
     const turns: Turn[] = [];
     let move = 0, end = 'walked';
     for (; move < moves && c.running; move++) {
@@ -35,7 +35,8 @@ export class AimCensus {
   }
   static async main(argv: string[]): Promise<void> {
     const moves = Number(this.option(argv, '--moves') ?? 80), seeds = this.option(argv, '--seeds');
-    const lives: (number | Life)[] = [...(this.option(argv, '--lives') ?? '').split(',').filter(Boolean).map(Number),
+    const lives: Life[] = [...(this.option(argv, '--lives') ?? '').split(',').filter(Boolean)
+      .flatMap(n => GoldRounds.sample[Number(n)] ?? []),
       ...(seeds ?? '').split(',').filter(Boolean).map(seed => ({ seed, standing: 'hero', calling: 'warrior' }))];
     const all: Turn[] = [];
     let walked = 0;

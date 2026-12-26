@@ -101,24 +101,24 @@ Feature: Journeys over known ways
       that room (securedBy, secureWhen); and the town gives a reason to carry a rope down
     When: M22-beta, World
 
-  Scenario: never goes round between two places, nor stops without a word (the first five lives)
+  Scenario: never goes round between two places, nor stops without a word (the first four lives)
     Spec: test/gold-rounds.test.ts
-    In: the gold over twenty lives, the first five
+    In: the gold over sixteen lives, the first four
     Test: never goes round between two places, nor stops without a word
 
-  Scenario: never goes round between two places, nor stops without a word (the second five lives)
+  Scenario: never goes round between two places, nor stops without a word (the second four lives)
     Spec: test/gold-rounds-d.test.ts
-    In: the gold over twenty lives, the second five
+    In: the gold over sixteen lives, the second four
     Test: never goes round between two places, nor stops without a word
 
-  Scenario: never goes round between two places, nor stops without a word (the third five lives)
+  Scenario: never goes round between two places, nor stops without a word (the third four lives)
     Spec: test/gold-rounds-b.test.ts
-    In: the gold over twenty lives, the third five
+    In: the gold over sixteen lives, the third four
     Test: never goes round between two places, nor stops without a word
 
-  Scenario: never goes round between two places, nor stops without a word (the last five lives)
+  Scenario: never goes round between two places, nor stops without a word (the last four lives)
     Spec: test/gold-rounds-e.test.ts
-    In: the gold over twenty lives, the last five
+    In: the gold over sixteen lives, the last four
     Test: never goes round between two places, nor stops without a word
 
   Scenario: never draws a retreat as worth a look

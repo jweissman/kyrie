@@ -21,11 +21,11 @@ import { WaysShown } from './ways-shown';
 import { AdventureCensus, type Step } from '../../scripts/adventure-census';
 import { FictionalTime } from '../../src/time/fictional-time';
 
-// The gold followed over many lives (OR-2430): twenty lives on s0 made as creation makes them (test/small/opening-
-// drawn's sample: presenting, standing and calling by turns), each followed by the page's leads alone (HonestPlayer)
-// for so many moves. What is read is whether the gold ever goes round: two places between which the company is led
-// back and forth more than twice with nothing happened between (LedAgain's mark), or the page leading with nothing and
-// saying nothing of why (a frontier said, "Nothing more of the barrow is open to the company as it stands", is true).
+// The gold followed over many lives (OR-2430): sixteen lives made as creation makes them, eight on s0 and eight on
+// seven other seeds (sample), each followed by the page's leads alone (HonestPlayer) for so many moves. What is read is
+// whether the gold ever goes round: two places between which the company is led back and forth more than twice with
+// nothing happened between (LedAgain's mark), or the page leading with nothing and saying nothing of why (a frontier
+// said, "Nothing more of the barrow is open to the company as it stands", is true).
 // installed: the modules the life's world holds at its end (an adventure entered is installed: Frontier.province).
 // breaches: each turn where the gold broke its contract (see breach). ended: whether the life ended where the
 // gold led it, or in a fight the page had not marked: an end met on a way it left ungilded and said was a hard fight is
@@ -44,42 +44,61 @@ export interface Rounds {
 // with no opening, as the page began it then.
 // reason: its reason for coming, chosen as it is made, where the spec is of a life someone played: the reasons a
 // country holds are dealt by their number, and one more of them (the wager's, 28 December) deals every life another.
+// presenting: he, she or they, as creation asks it first; she where it is not said.
 // level: the level it begins at, where an origin is given (a life of the fourth has the map of the land: DR-409).
 // past: how many times it is carried on past a stop the page said: the company lets the day or the night go by, and
 // follows on (OR-8551: what the owner saw came on that life's second day).
 export interface Life { seed: string; standing: string; calling: string; opening?: string; origin?: string;
-  reason?: string; past?: number; level?: number }
+  reason?: string; past?: number; level?: number; presenting?: 'she' | 'he' | 'they' }
 export class GoldRounds {
-  static readonly seed = 's0';
-  static readonly callings = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
-  static readonly standings = ['hero', 'commoner', 'hero', 'aristocrat', 'hero', 'commoner', 'prince'];
-  // The i-th life of the sample, begun.
-  static async begun(i: number | Life): Promise<{ host: EngineHost; life: string }> {
+  // The lives followed, no two the same: twenty had been made on s0 by turns of presenting, standing and calling, of
+  // which a standing that takes its own calling, and a presenting that changes no step, left twelve walks, five of them
+  // walked two or three times over; and what the first country's other draws would have shown was never seen. Walked on
+  // seven more seeds, eight lives found six defects at once (26 December, OR-11860).
+  static readonly sample: readonly Life[] = [
+    { seed: 's0', standing: 'hero', calling: 'warrior' }, { seed: 's0', standing: 'commoner', calling: '', presenting: 'he' },
+    { seed: 's4', standing: 'hero', calling: 'thief' }, { seed: 'talirawe', standing: 'hero', calling: 'mage' },
+    { seed: 's0', standing: 'hero', calling: 'mage', presenting: 'they' }, { seed: 's0', standing: 'aristocrat', calling: '' },
+    { seed: 'kite', standing: 'hero', calling: 'monk' }, { seed: 's1', standing: 'hero', calling: 'ranger' },
+    { seed: 's0', standing: 'hero', calling: 'thief', presenting: 'he' }, { seed: 's0', standing: 'prince', calling: 'mage' },
+    { seed: 's2', standing: 'prince', calling: 'warrior' }, { seed: 's7', standing: 'hero', calling: 'warrior' },
+    { seed: 's0', standing: 'hero', calling: 'ranger', presenting: 'they' }, { seed: 's0', standing: 'hero', calling: 'monk' },
+    { seed: 's9', standing: 'aristocrat', calling: '' }, { seed: 'kite', standing: 'commoner', calling: '' }];
+  // Four of the sample, from the one given, followed for eighty moves: every round, silent stop and breach of theirs.
+  static async four(from: number): Promise<string[]> {
+    const found: string[] = [];
+    for (const life of this.sample.slice(from, from + 4)) {
+      const r = await this.walk(life, 80);
+      found.push(...[...r.rounds, ...r.stopped ? [r.stopped] : [], ...r.breaches].map(x => `${r.life}: ${x}`));
+    }
+    return found;
+  }
+  // A life begun, as creation makes it.
+  static async begun(given: Life): Promise<{ host: EngineHost; life: string }> {
     const host = new EngineHost(() => undefined), choose = (step: CreationChoice, value: string) =>
       host.handle({ kind: 'creation', step, value });
-    const n = typeof i === 'number' ? i : 0, given = typeof i === 'number' ? undefined : i;
-    if (given?.origin) {
+    if (given.origin) {
       await host.handle({ kind: 'begin', campaign: 'world', seed: given.seed, origin: given.origin, opening: 'none',
         party: [{ name: 'Randal', raceId: 'human', classId: given.calling, ...given.level ? { level: given.level } : {} }] });
       return { host, life: `${given.seed}: ${given.origin} ${given.calling}, ${host.played!.campaign.module.id}` };
     }
-    await host.handle({ kind: 'world', seed: given?.seed ?? this.seed });
+    await host.handle({ kind: 'world', seed: given.seed });
     await host.handle({ kind: 'creation' });
-    const presenting = ['she', 'he', 'they'][n % 3]!, standing = given?.standing ?? this.standings[n % this.standings.length]!;
-    await choose('presenting', presenting);
+    const { standing } = given;
+    await choose('presenting', given.presenting ?? 'she');
     if (standing !== 'hero') { await choose('standing', standing); }
     // A standing that takes its own calling (a house's heir its noble, a commoner the commoner's: OR-8850) is not
     // asked one.
     const own = standings.standings.some(x => x.id === standing && 'calling' in x && x.calling);
-    const calling = own ? '' : given?.calling ?? this.callings[n % this.callings.length]!;
+    const calling = own ? '' : given.calling;
     if (calling) { await choose('calling', calling); }
-    if (given?.reason) { await choose('origin', given.reason); }
-    await host.handle({ kind: 'set-out', ...given?.opening ? { opening: given.opening } : {} });
-    return { host, life: `${given?.seed ?? n}: ${standing} ${calling || 'heir'}, ${host.played!.campaign.module.id}` };
+    if (given.reason) { await choose('origin', given.reason); }
+    await host.handle({ kind: 'set-out', ...given.opening ? { opening: given.opening } : {} });
+    return { host, life: `${given.seed}: ${standing} ${calling || 'heir'}, ${host.played!.campaign.module.id}` };
   }
-  // One life followed for so many moves: the i-th of the sample, or one given (a seed the owner played: OR-8094).
-  static async walk(i: number | Life, moves: number): Promise<Rounds> {
-    const { host, life } = await this.begun(i), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
+  // One life followed for so many moves (of the sample, or one the owner played: OR-8094).
+  static async walk(given: Life, moves: number): Promise<Rounds> {
+    const { host, life } = await this.begun(given), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
     const places: string[] = [], marks: number[] = [];
     let stopped: string | undefined;
     const breaches: string[] = [], frontiers: (string | undefined)[] = [];
@@ -90,7 +109,7 @@ export class GoldRounds {
       if (told.at(-1)?.said !== said) { told.push({ move: places.length - 1, kind: 'untold', said }); }
     });
     const lost = new Set<string>(), turned: string[] = [];
-    let past = typeof i === 'number' ? 0 : i.past ?? 0;
+    let past = given.past ?? 0;
     for (let n = 0; n < moves && c.running; n++) {
       places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
       const from = c.history.length, snapshot = PlayerView.observe(c);

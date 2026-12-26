@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import { GoldRounds } from '../support/gold-rounds';
 import type { Glance } from '../../src/presentation/glance-types';
 
-// The gold's contract at every turn (OR-8752), as the twenty lives and owner10 hold it (test/gold-rounds): with an aim
+// The gold's contract at every turn (OR-8752), as the sixteen lives and owner10 hold it (test/gold-rounds): with an aim
 // followed, a witnessed gold step, a grave but led step, or a stated frontier, exactly one. Here its reader is shown to
 // see each way of breaking it, on a glance taken whole and then broken by hand.
 const country = `
