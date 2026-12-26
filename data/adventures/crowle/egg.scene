@@ -1,0 +1,241 @@
+---
+id: crowle
+title: The Egg at Crowle
+---
+THING egg: the egg, at loft
+INSHIRT. The boy's arms do not move from the front of his shirt. Whatever is under them is warm: there is hay-dust sticking to the damp on his lip.
+CARRIED. The egg is in your coat, against your body, small, grey, and no weight at all.
+UNDERHEN. In the end box of the henhouse Gammer sits with her feathers out and her eyes shut.
+CUSTODY. The egg lies in the crock on the Reeve's table, in the straw, under a toad.
+BARNSHIRT. Wick stands by the Reeve's table with the egg in his shirt.
+BARNHEN. Gammer sits on the egg, in a basket on the Reeve's table.
+SOLD. On the grading bench is a tray with one egg-shaped hollow in the straw, and nothing in it.
+COLD. A cold egg lies on the Reeve's table, in a handkerchief.
+HATCHED. Two halves of a grey shell lie on the Reeve's table, in the straw.
+---
+THING sexton: Sexton the cock, at barn
+COVERED. A wire cage stands under a sack-cloth at the end of the table. Under the cloth a bird shifts, mutters, and goes quiet.
+SPARED. Sexton walks up and down, a heavy grey-barred cock with his comb gone dark, and looks about him as if he were owed an hour.
+BURNED. There is a square on the table, clean of dust, where a cage stood.
+---
+SITUATION road-scene at road
+*The road comes down off the downs between hedges and runs out onto a green. The roofs are low, and white with lime.*
+[id road_quiet] [unless sexton is spared] [as feature] *There is no sound of poultry, which is wrong.*
+---
+SITUATION green-scene at green
+*A pump, a post with a rope hanging from it, and a barn at the far side.*
+[id green_folk] [when free()] *People stand about on the green in ones and twos, not talking, looking at the sky. At the foot of the post apple-wood is being stacked, by men who do not look at it.*
+[id green_line] [if clothLifted] [when free()] [as feature] *Somebody has scratched a line on the ground along the shadow of the post, where it lay when Sexton crowed.*
+[id green_burnt] [when state(sexton, burned)] *The post is black to the height of a man. The baker has put a notice on his door that says BREAD, and under it, WHEN IT IS.*
+[id green_hours] [when state(sexton, spared)] [as feature] *A cock crows, and all round the green doors open.*
+---
+SITUATION yard-scene at yard
+*A yard of beaten earth, and a henhouse with its door wedged open.*
+[id yard_still] [when free()] *Twenty hens stand about in it. Not one is laying, because nobody has told them that it is morning.*
+[id yard_boots] [when penanceHaigh(party) and doomed() and homeAgain(party)] *There is a pair of boots by the step, and nobody in the house.*
+[id yard_chick] [when hatchHen(party) and homeAgain(party)] *Gammer walks up and down before the boxes with one grey chick behind her, and lets nobody else walk there.*
+---
+SITUATION loft-scene at loft
+*Hay, a ladder, a small window. It is warm up here.*
+[id loft_chick] [when outSang(party) and homeAgain(party)] *On the sill is a hooded basket. A tail that is too long hangs out of it, asleep.*
+---
+SITUATION shed-scene at shed
+*Egg-trays in stacks to the roof, and a bench of lamps with tin hoods, for seeing through a shell.*
+---
+SITUATION barn-scene at barn
+*The Reeve's barn is cleared to the walls, but for a table with a lamp on it, and straw.*
+---
+SITUATION well-scene at well
+*A round stone well-house with a thatch, and crocks all round it with slates on top.*
+[id well_crock] [when outHood(party)] *One slate has a stone on it. The other crocks have been moved a little away from that one.*
+---
+SITUATION wick-acts with wick
+> [id wait_wick] [unless wickTrusts] [when free()] Sit down in the hay beside Wick and say nothing
+*The window goes from white to yellow on the boards, and a hen complains below, and nobody fills the quiet. After a long time he moves his arm.*
+WICK (not looking at you). Are you going to tell on me?
+YOU. Not yet.
+WICK. That's what Mr Thrupp said.
+(30 minutes) (wickTrusts)
+> [id tell_wick] [unless wickTrusts] [if you know pyre_known] [when free()] Tell Wick what will become of the cock
+*Wick listens with his whole face. When you come to the pyre he looks at the window.*
+WICK. They said they'd only try it.
+YOU. It is a trial with a fire at the end.
+WICK. Then I'll show you. Not him. You.
+(wickTrusts) (learn wick_has_it)
+> [id wick_gives] [if egg is inshirt] [if wickTrusts] [when free()] Ask Wick for the egg, and promise that he will be there when it hatches
+*He thinks about it for a long time. Then he takes it out of his shirt in both hands, and gives it to you as if it were full of water.*
+WICK. Keep it under your coat. Don't put it down. You said I'd be there.
+(egg is carried) (Assert at(egg, yard).) (Set carriedAt(egg) to watch(clock).) (Retract coolTold(party).) (wickPromised) (learn wick_has_it)
+> [id wick_takes] [if egg is carried] [when free() and (coolTold(party) or not gammerLent(party))] Give the egg back to Wick
+*It goes into his shirt as if it had never left.*
+(egg is inshirt) (Assert at(egg, loft).)
+// The company's sleep is kept in the world's days, whose 144 watches begin at eight in the morning: woken at six.
+> [id sleep_hay] [if wickTrusts] [when free() and not trialDay()] Sleep in the hay beside Wick until it is light
+*It is the longest night that anybody in Crowle remembers, there being nobody to say how much of it has gone. Some way into it Wick sings, very low, a song about washing. Then the window is grey.*
+(Time until hour 6.) (Resolve recover(actor).) (Set lastSlept(actor) to day(clock) * 144 - 12.) (Retract weary(actor).) (learn wick_sings)
+> [id bring_wick] [if egg is inshirt] [if wickTrusts] [when free() and trialDay()] Take Wick up to the barn, with the egg in his shirt
+*He comes down the ladder one-handed, the other arm across his chest. He walks beside you to the barn and does not look at the post.*
+APPLEGARTH. The Formulary says a crock.
+WICK. No.
+*Nobody has said it to him before. He writes it down.*
+(10 minutes) (wick to barn) (party to barn) (egg is barnshirt) (Assert at(egg, barn).)
+---
+SITUATION gammer-acts at yard
+> [id set_gammer] [if egg is carried] [if gammerLent] [when free()] Set the egg under Gammer
+*Gammer shuffles, looks at the egg, looks at you, and settles over it like a woman getting into a warm bath.*
+(10 minutes) (egg is underhen) (Assert at(egg, yard).)
+> [id carry_gammer] [if egg is underhen] [if henTrial] [when free() and trialDay()] Carry Gammer up to the barn in a basket, as she sits
+*She rides up the lane without opening an eye. Dame Wilcox at the pump takes her hat off. In the barn Applegarth moves the crock to the floor himself, and wipes the place where it stood.*
+(20 minutes) (egg is barnhen) (Assert at(egg, barn).) (party to barn)
+---
+SITUATION shed-acts with pettibone
+> [id sell_egg] [if egg is carried] [when free()] Sell Pettibone the egg for thirty gold
+*Pettibone counts it out onto the bench twice. He takes the egg in both palms, looks at it, and for once says nothing. Then he puts a lamp in the basket with it, and a cloth over the two of them, and shouts for his cart.*
+(+30 gold) (egg is sold) (Assert at(egg, shed).) (outSold)
+> [id candle_egg] [if egg is carried] [unless eggCandled] [when free()] Have Pettibone hold the egg to his lamp
+*In the circle of light there is a curl, with a dark point in it. The dark point is an eye, and it is open.*
+PETTIBONE (quietly). Forty years. I've never seen one look back.
+(10 minutes) (eggCandled)
+---
+SITUATION examiner-acts with applegarth
+> [id give_egg] [if egg is carried] [when free()] Give the Examiner the egg, to try under his toad
+*He takes it in a handkerchief, and sets it in the straw of the crock, and over it he puts a dull brown toad from the Reeve's cellar, which settles like a lid.*
+APPLEGARTH. The Formulary says four days. It will have to do with what it gets.
+(egg is custody) (Assert at(egg, barn).)
+> [id take_back] [if egg is custody] [if henTrial] [when free()] Take the egg out from under the toad
+*Applegarth lifts the toad off himself, by the middle, and begs its pardon.*
+(egg is carried) (Assert at(egg, yard).) (Set carriedAt(egg) to watch(clock).)
+> [id lift_cloth] [if sexton is covered] [unless clothLifted] [when free()] Lift the cloth off the other cage
+*A cock puts his head up and crows. It is nine, or ten: there is no way to tell. It goes out of the barn doors and across the green, and every head on the green turns.*
+APPLEGARTH (putting the cloth back). Please do not.
+(clothLifted)
+> [id offer_haigh] [if haighWalks] [when free() and not penanced() and not state(egg, barnhen)] Tell the Examiner that Tamsin Haigh will bear the cock's penance
+*He writes it on a leaf, and blots it, and holds it a moment longer than he needs to.*
+APPLEGARTH. Forty days barefoot. She has agreed?
+YOU. She has had her boots by the step since Wednesday.
+(penanceHaigh)
+> [id offer_proxy] [if you know penance_clause] [when free() and not penanced() and not state(egg, barnhen)] Pay the Examiner for a proxy at Gaunt to bear the cock's penance
+APPLEGARTH. There is a Row of people there who walk other people's faults for a living. I have sent them a bishop's. I have not sent them a bird's.
+(pay 5 gold) (penanceProxy)
+> [id offer_vigil] [if you know penance_clause] [when free() and not trialDay() and capable(actor, rites) and not penanced()] Keep the cock's penance yourself, by your office, as a night's vigil on the green
+APPLEGARTH. By your office. It was written for bishops, and none of them has ever been vain enough to use it.
+*You kneel in sight of the apple-wood until it is light. Twice in the night he comes out with his lamp and stands there, in case it is nearly over.*
+(Time until hour 6.) (penanceVigil)
+> [id wait_dusk] [when free() and inBarn() and trialDay() and not crowdUp(party)] Wait in the barn with the rest of Crowle for the light to go
+*Crowle has come early, to be sure, and then has nobody to tell it how early it was. They stand along the walls. The sun goes up the boards a nail at a time, and off them.*
+(Time until hour 18.) (crowdUp) (tamsin to barn) (thrupp to barn) (pettibone to barn)
+---
+EVENT crowd_gathers when free() and come(party) and watch(clock) >= hatchWatch(party) - 6 and not crowdUp(party)
+(crowdUp) (tamsin to barn) (thrupp to barn) (pettibone to barn)
+---
+EVENT wick_gathers when crowdUp(party) and not state(egg, inshirt) and not over() and at(wick, loft)
+(wick to barn)
+---
+EVENT hatch_toad when free() and watch(clock) >= hatchWatch(party) and at(party, barn) and state(egg, custody)
+*No bell rings. Applegarth takes out his watch, shakes it, and puts it away. Then the egg moves in the straw. The toad gets off it, with dignity, and a crack runs round the shell as clean as a thumbnail. Something small and grey puts its head out, with a comb the size of a pea and a tail that is already too long.*
+APPLEGARTH (low). Stand back. I have the glass.
+(hatchToad) (egg is hatched)
+---
+EVENT hatch_boy when free() and watch(clock) >= hatchWatch(party) and at(party, barn) and state(egg, barnshirt)
+*Under Wick's arms something taps, patient, three times. He undoes his shirt. In the crook of his arm is a grey chick with a tail that is already too long. It opens one eye, and the nearest lamp gutters.*
+APPLEGARTH (very low). Mind the boy.
+(hatchBoy) (egg is hatched)
+---
+EVENT hatch_hen when free() and watch(clock) >= hatchWatch(party) and at(party, barn) and state(egg, barnhen)
+*The basket creaks. Gammer stands up, with great offence, and there is a grey chick in the straw under her, wet, with its beak open, looking for its mother. It finds her. The whole barn lets go its breath.*
+APPLEGARTH. A fowl. That is a chick.
+(hatchHen) (egg is hatched)
+---
+SITUATION hatched-hen at barn
+> [id fowl_cloth] [when hatchHen(party) and not over()] Take the cloth off the cock's cage
+*Sexton lifts his head into the lamplight, sees the chick, and draws a breath that goes on a long time. He crows it six, and a long while late. The chick throws back its head and gives the same note in a squeak. Dame Wilcox starts to laugh and cannot stop, and outside, one by one, Crowle sets its hour.*
+(outCrow)
+> [id fowl_wait] [when hatchHen(party) and not over()] Say nothing, and let the Examiner write it down
+*Applegarth holds the glass up to the chick, with his arm shaking. The chick looks into it, pecks it, and falls over. He puts the glass back in its case.*
+(outPlain)
+---
+SITUATION hatched-boy at barn
+> [id wick_sing] [if you know wick_sings] [when hatchBoy(party) and not over()] Tell Wick to sing to it, as he does
+*He sings, in a small cracked voice, with the chick against his chest. Applegarth has the glass half raised. The chick looks at the boy and shuts its eyes, and the lamp burns up again. A cockatrice's tail curls round his thumb.*
+APPLEGARTH (after a long time). I have no clause for this.
+(outSang)
+> [id wick_mirror] [when hatchBoy(party) and not over()] Let the Examiner raise his mirror
+*Wick sees the glass, and the Examiner's face over it, and screams. The chick looks round at the sound, and its look goes through the barn as a draught goes through a door. Applegarth stands where he is, quite stiff, with the glass held up and his eyes wide. The chick runs under the table.*
+(outStiff)
+> [id wick_cloth] [when hatchBoy(party) and not over()] Take the cloth off the cock's cage
+*Sexton crows. The chick stops in Wick's hands as if it had been struck. It is very small and grey, and he holds it, and does not make a sound until the barn is nearly empty.*
+(outBoyCrow)
+---
+SITUATION hatched-toad at barn
+> [id stone_mirror] [when hatchToad(party) and not over()] Stand back, and let the Examiner hold up his mirror
+*The chick looks into the glass. For a moment it is only a chick, looking at a chick. Then it goes grey from the beak back, and is a small stone bird in the straw. Thrupp sits down on the floor.*
+(outGlass)
+> [id stone_cloth] [when hatchToad(party) and not over()] Take the cloth off the cock's cage
+*Sexton, who has been covered for two days, crows with all his lungs. The chick sways. Its look, half raised, drops, and it sits down in the straw and does not get up.*
+(outToadCrow)
+> [id stone_hood] [when hatchToad(party) and not over()] Throw your cloak over the chick, and take it out of the barn
+*The weight of its look comes through the wool like a hand, and your arms go slow. You get it into the basket, and through the doors, and up the path in the dark. Old Paddock looks at the basket. She takes the slate off an empty crock, and when the thing is in she puts the slate back, and a stone on the slate.*
+PADDOCK. Under a lid, it's only cross.
+(20 minutes) (party to well) (outHood)
+---
+// The company elsewhere at dusk: what is told of it, an hour after.
+EVENT away_toad heard within crowle when free() and watch(clock) >= hatchWatch(party) + 6 and state(egg, custody)
+*Word goes from door to door. It hatched in the crock, and the Examiner held up his glass, and it is stone.*
+(outGlass) (egg is hatched)
+---
+EVENT away_boy heard within crowle when free() and watch(clock) >= hatchWatch(party) + 6 and state(egg, barnshirt)
+*A boy screams in the barn, once. Afterward nobody will say more than that the Examiner is standing there with his glass up, and cannot be got to sit.*
+(outStiff) (egg is hatched)
+---
+EVENT away_hen heard within crowle when free() and watch(clock) >= hatchWatch(party) + 6 and state(egg, barnhen)
+*Somebody is laughing in the barn, and then a great many people are. It is a chick.*
+(hatchHen) (outPlain) (egg is hatched)
+---
+EVENT away_none heard within crowle when free() and watch(clock) >= hatchWatch(party) + 6 and not inBarn()
+*The dusk comes, and there is no egg on the Reeve's table. Applegarth waits until he cannot pretend to, and then he tells the Reeve that the Formulary also provides for a case without its egg.*
+(outAbsent)
+---
+// What becomes of the cock, after everything that may settle it, so that it is told in the same breath.
+EVENT cock_spared when over() and not sentenced(party) and not doomed()
+(sentenced) (sexton is spared)
+---
+EVENT cock_discharged when over() and not sentenced(party) and doomed() and penanced()
+*Applegarth comes out onto the green with a leaf in his hand, and reads the penance on it to anyone who will listen. 'The sentence is discharged,' he says, louder than he is used to. 'Nobody burns in Crowle tonight.'*
+(sentenced) (sexton is spared)
+---
+EVENT cock_burns when over() and not sentenced(party) and doomed() and not penanced()
+*Two of the Reeve's men carry the covered cage out to the post on the green. Nobody follows it, and nobody asks them to stop. The light can be seen from every window in Crowle.*
+(sentenced) (sexton is burned)
+---
+ENDING e_fowl_crow: Six, and Late when outCrow(party) and sentenced(party)
+*The hour is wrong by a long way and nobody minds. The grey cockerel that comes out from under Gammer's wing crows at six, to the minute, on the first morning it can. Applegarth's report says: a fowl. The Penitentiary does not reply. Tamsin Haigh tells anyone who asks that she always knew.*
+---
+ENDING e_fowl_plain: A Chick, Written Down when outPlain(party) and sentenced(party)
+*Sexton goes home in his basket, crows at the yard gate at once, and is two hours wrong. It takes him a week to get it back. The chick is called Wilcox, after the first person who laughed. Crowle remembers the day it had to look at the sky.*
+---
+ENDING e_boy: The Boy's Bird when outSang(party) and sentenced(party)
+*Applegarth writes that the chick is a ward of the house of Haigh, under watch, and signs it, and does not say what he has written to Gaunt. Wick keeps it in a hooded basket and sings it the washing-song. Visitors are told to look at the hens. Sexton crows the hours, and the chick, on the sill, learns them.*
+---
+ENDING e_stiff: A Night Standing when outStiff(party) and sentenced(party)
+*By the time Applegarth can move again it is morning, and the Reeve has opened the cage and let the cock go. He writes in his report that the egg was addled. He leaves by the Pentrice road before noon, with the glass wrapped in a cloth, and does not look in it. There is something under the floor of the Reeve's barn. It has not hurt anybody. Nobody has looked.*
+---
+ENDING e_boy_crow: The Crow when outBoyCrow(party) and sentenced(party)
+*Wick buries the chick under the henhouse eaves with the spoon from his supper. Sexton crows all the night's hours, as he always has. The boy sits under the eaves and counts them.*
+---
+ENDING e_glass: The Glass when outGlass(party) and sentenced(party)
+*The stone chick goes into the Examiner's case with the mirror, and Applegarth goes out of Crowle by the Pentrice road without looking round. He was right about the glass. Wick says nothing to anyone until the first frost.*
+---
+ENDING e_crow: The Cock Crows when outToadCrow(party) and sentenced(party)
+*Sexton crows all night, in the barn, in the lane and on the Reeve's table, every hour he can think of, and half of them wrong. Applegarth writes it down: a cock's crow, the farm-wives say. The Penitentiary will not hear the case. Nobody in Crowle has ever been so pleased to be told the time.*
+---
+ENDING e_hood: The Hooded Thing when outHood(party) and sentenced(party)
+*Down on the green somebody is shouting for the Reeve. Nothing stirs in the crock, but you know that it is awake, and that it is deciding what you are. Hob, in the crock beside it, has not moved. He has seen worse.*
+---
+ENDING e_sold: Thirty Gold when outSold(party) and sentenced(party)
+*It hatches at Pentrice in a glass case, in front of a paying crowd, and the Licensers license it. The case goes with the egg, says Applegarth, and he goes after it. Tamsin Haigh has her cock back, and is paid in full, and says nothing.*
+---
+ENDING e_cold: An Egg when outCold(party) and sentenced(party)
+*It is only an egg, and nobody will say that it was ever anything else. The Formulary has a clause for a cock that lays. Wick sits at the window all night with his arms folded over nothing.*
+---
+ENDING e_absent: No Egg in the Barn when outAbsent(party) and sentenced(party)
+*The Formulary provides for a case without its egg, and what it provides is not kind. Crowle lets the dark come in silence. Nobody can say, afterward, what time it was.*

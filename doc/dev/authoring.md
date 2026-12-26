@@ -224,6 +224,8 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   Anchor any telling rule (`at`, `near`, `within`), or it is heard wherever the company is. What it says is told as its
   condition comes to hold, and not again while it holds and changes nothing; one that changes something each time is
   told each time, or in the words it has for `again`.
+  A watch asks the rules in the order they stand, a manifest's files in its order, and events with them: what follows
+  on from another is written after it, and is told in the same breath. Written before it, it waits ten minutes.
 - `Observe` is what a place shows while its condition holds; `teaches` makes seeing it knowing it. A sign is told
   each time it holds; ambience is told the first time.
 - `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead). For someone
@@ -310,6 +312,10 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    off`, speech below, and `(learn bell_borrowing)` to teach (`data/goings-on/factors/cavel.scene`). A question that is
    theirs to put, and not the company's, is `> [id captain_who] [asks] Who you are`, put as they are spoken with; what
    may be said to it is `> [answers captain_who] Say nothing`, one answer and no more.
+10. **Thing pages**: `THING egg: the egg, at loft`, then what is seen of it in each state, the first how it begins:
+   `HALF FULL. …` is `(egg is half_full)` in an act and `[if egg is half_full]` in a guard. A state is a name of the
+   module, so no person or place may have it too. A thing is moved as a person is, `(Assert at(egg, barn).)`, and is
+   seen where it is: it needs no state for each place (`data/adventures/crowle/egg.scene`).
 
 A spoken line is tagged by the prose's convention (`says Ysmay`), at the end of its first sentence or where you write
 `(beat)`; a parenthetical says how it is said. On a page shown only in the dark, a line is told only where it is said to

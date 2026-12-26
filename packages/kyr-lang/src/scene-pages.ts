@@ -339,6 +339,7 @@ export class ScenePages {
         parts = parts && flags && /^[a-z_]\w*$/.test(state)
           ? [...parts, { field: 'state', value: { id: state, flags: [...b.parentheticals], text: b.words } }] : undefined;
       } else if (b.kind === 'plain') {
+        this.spaced(b.text, `${at.file}:${b.line}:1`);
         at.counts.inline++; lines.push(b.text);
         const own = StatementsInPlace.as(b.text, 'ThingPart');
         parts = parts && own ? [...parts, own.value as { field: string; value: unknown }] : undefined;
@@ -349,6 +350,14 @@ export class ScenePages {
     const head = SceneValues.head(m[2]!);
     this.emit(at, page.line, SceneValues.thing({ id: page.id, name: this.unquoted(m[1]!), head: m[2]!, lines,
       ...head && parts ? { values: { ...head, parts } } : {} }));
+  }
+  // A state headed by its id (`HALF_FULL. …`) is no line of a page, and was refused with every word that is (OR-11865).
+  private static spaced(text: string, where: string): void {
+    const name = /^([A-Z]+(?:_[A-Z]+)+)\b.*\./.exec(text)?.[1];
+    if (name) {
+      throw new Error(`${where}: a state's name is written in words, ${name.replaceAll('_', ' ')}, and is `
+        + `${name.toLowerCase()} in a condition or an act`);
+    }
   }
   private static person(page: ScenePage, _head: Head, at: PageWhere): void {
     const m = new RegExp(String.raw`^:\s*(${SceneNames.headName})\s*(?:,\s*(at\s+\w+|nowhere))?$`).exec(page.head);

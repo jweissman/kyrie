@@ -1,0 +1,81 @@
+// The egg, and each of the minds it may take after.
+Module crowle_egg "The Egg at Crowle, the egg" {
+  Spec hen "the Examiner sees what his test makes, and a hen sits on it instead" seed a from arrive {
+    Expect measure hatchWatch(party) = 204.
+    Play asked, toad, turned.
+    Expect henTrial(party).
+    Play lent, egg, sat, night.
+    Expect trialDay() and hour(clock) == 6.
+    Play carried, dusk.
+    Expect hatchHen(party) and at(wick, barn).
+    Play "Take the cloth off the cock's cage".
+    Expect reached(e_fowl_crow) and state(sexton, spared).
+  }
+
+  Spec glass "under the toad it is a cockatrice, and with nobody to answer for him the cock burns" seed a from arrive {
+    Play asked, egg, given, night, dusk.
+    Expect hatchToad(party).
+    Play "Stand back, and let the Examiner".
+    Expect reached(e_glass) and state(sexton, burned).
+  }
+
+  Spec crow "a cockatrice is crowed dead, and the cock has cleared himself" seed a from arrive {
+    Play asked, egg, given, night, dusk, "Take the cloth off the cock's cage".
+    Expect reached(e_crow) and state(sexton, spared).
+  }
+
+  Spec hood "a cockatrice taken out of the barn in a cloak is kept under a slate at the well-house" seed a from arrive {
+    Play asked, egg, given, night, dusk, "Throw your cloak over the chick".
+    Expect reached(e_hood) and at(party, well).
+    Expect told "One slate has a stone on it".
+  }
+
+  Spec boy "Wick has it in his shirt, and sings to it when it looks up" seed a from arrive {
+    Play asked, ">loft", "Sit down in the hay beside Wick", night.
+    Expect knows(party, wick_sings).
+    Play "Take Wick up to the barn", dusk.
+    Expect hatchBoy(party).
+    Play "Tell Wick to sing to it".
+    Expect reached(e_boy).
+  }
+
+  Spec stiff "Wick has it in his shirt, and sees the mirror come up" seed a from arrive {
+    Play asked, ">loft", "Sit down in the hay beside Wick", night, "Take Wick up to the barn", dusk.
+    Play "Let the Examiner raise his mirror".
+    Expect reached(e_stiff) and state(sexton, spared).
+  }
+
+  Spec back "told what the toad does with the egg under it already, the Examiner lifts the toad off" seed a from arrive {
+    Play asked, egg, given, toad, turned, "Take the egg out from under the toad".
+    Expect state(egg, carried).
+    Play lent, sat.
+    Expect state(egg, underhen).
+  }
+
+  Spec sold "the egg goes to Pentrice in a basket, and it is over with that" seed a from arrive {
+    Play egg, ">shed", "Sell Pettibone the egg".
+    Expect reached(e_sold) and letDown().
+    Expect measure quantity(party, gold) = 42.
+  }
+
+  Spec cold "an egg in a coat is told to be cooling, and after three hours it is only an egg" seed a from arrive {
+    Play egg, "=until coolTold(party)".
+    Expect no choice "Set the egg under Gammer".
+    Expect choice "Give the egg back to Wick".
+    Play "=until state(egg, cold)".
+    Expect reached(e_cold) and state(sexton, burned).
+  }
+
+  Spec absent "dusk comes and nobody has brought an egg" seed a from arrive {
+    Play "=until over()".
+    Expect reached(e_absent) and day(clock) == 2 and hour(clock) == 19.
+  }
+
+  Spec proxy "a proxy at Gaunt is paid to walk for the cock, and he does not burn" seed a from arrive {
+    Play asked, clause, "Pay the Examiner for a proxy".
+    Expect measure quantity(party, gold) = 7.
+    Expect no choice "Pay the Examiner for a proxy".
+    Play egg, given, night, dusk, "Stand back, and let the Examiner".
+    Expect reached(e_glass) and state(sexton, spared).
+  }
+}

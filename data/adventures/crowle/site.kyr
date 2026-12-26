@@ -1,26 +1,109 @@
 Module crowle "The Egg at Crowle" {
-  Description "Crowle, a village of egg-keepers in the west hills, the morning its cock was taken, and the Examiner who will try his egg at dusk tomorrow.".
+  // Crowle: a village that keeps its hours by a cock, and the cock has laid an egg. The Penitentiary at Gaunt would try it
+  // under a toad, and that is what makes the cockatrice it looks for. The trial is at dusk on the day after the company's
+  // coming (hatchWatch), so that a company of a generated world, which comes when it comes, has the same night to spend.
+  Description "Crowle, a village of egg-keepers in the west hills that keeps its hours by a cock. The cock has laid an egg, and an Examiner has come from Gaunt to try it.".
   Place country "the Crowle country" is region within imbar.
   Place crowle "Crowle" is settlement within country.
   Place road "the road into Crowle" is room within crowle outdoors.
   Place green "Crowle green" is room within crowle outdoors.
-  Place yard "Tamsin Marl's yard" is room within crowle outdoors.
+  Place yard "Tamsin Haigh's yard" is room within crowle outdoors.
   Place henhouse "the henhouse" is building within crowle.
   Place loft "the loft over the henhouse" is room within henhouse.
   Place shed "Pettibone's grading shed" is room within crowle.
   Place barn "the Reeve's barn" is room within crowle.
-  Place well "Quarle's well-house" is room within crowle outdoors.
+  Place well "the toad-keeper's well-house" is room within crowle outdoors.
   Passage street "the street" is road between road and green taking 5 minutes.
-  Passage marl_lane "Marl's lane" is path between green and yard taking 5 minutes.
+  Passage haigh_lane "Haigh's lane" is path between green and yard taking 5 minutes.
   Passage ladder "the henhouse ladder" is stair between yard and loft taking 1 minute.
   Passage shed_door "the shed door" is door between green and shed taking 2 minutes.
   Passage barn_door "the barn doors" is door between green and barn taking 3 minutes.
   Passage well_path "the path up to the well-house" is path between green and well taking 15 minutes.
-  Observe road_scene at road when true "The road comes down off the downs between hedges and runs out onto a green. Crowle's roofs are low and white with lime. There is no sound of poultry, which is wrong.".
-  Observe green_scene at green when true "A pump, a post with a rope hanging from it, and a barn at the far side with its doors shut. People are standing about on the green in ones and twos, not talking, looking at the sky.".
-  Observe yard_scene at yard when true "A yard of beaten earth and an empty henhouse door, wedged open. Twenty hens are not laying.".
-  Observe loft_scene at loft when true "Hay, a ladder, a small window. It is warm up here.".
-  Observe shed_scene at shed when true "Egg-trays in stacks to the roof, and a bench of lamps with tin hoods, for looking through a shell at what is in it.".
-  Observe barn_scene at barn when true "The Reeve's barn is cleared to the walls. A table stands in the middle with a lamp, a crock and a cloth on it.".
-  Observe well_scene at well when true "A round stone well-house with a thatch, and crocks all round it with slates on top.".
+
+  // The day of the trial, its dusk kept as the watch it falls on; and what came out of the egg, if anything.
+  Relation come(group). Measure hatchWatch(group).
+  Rule comes when within(party, country) and not come(party) { Assert come(party). Set hatchWatch(party) to day(clock) * 144 + 60. }
+  Query trialDay() means come(party) and watch(clock) >= hatchWatch(party) - 72.
+  Relation hatchToad(group). Relation hatchBoy(group). Relation hatchHen(group).
+  Relation outCrow(group). Relation outPlain(group). Relation outSang(group). Relation outStiff(group). Relation outBoyCrow(group).
+  Relation outGlass(group). Relation outToadCrow(group). Relation outHood(group). Relation outSold(group). Relation outCold(group). Relation outAbsent(group).
+  Query chosen() means outCrow(party) or outPlain(party) or outSang(party) or outStiff(party) or outBoyCrow(party) or outGlass(party) or outToadCrow(party) or outHood(party).
+  Query over() means chosen() or outSold(party) or outCold(party) or outAbsent(party).
+  Query hatched() means hatchToad(party) or hatchBoy(party) or hatchHen(party).
+  Query free() means come(party) and not hatched() and not over().
+  Query inBarn() means state(egg, custody) or state(egg, barnshirt) or state(egg, barnhen).
+  Query placed() means inBarn() or state(egg, underhen).
+
+  // Who minds the egg is the player's to choose, and what is done with the thing it hatches; neither is led.
+  Situation the_minding "The egg that somebody must mind until dusk" at barn {
+    Core minder "the egg that somebody must mind until dusk" of applegarth resolved when inBarn() or state(egg, sold).
+    Turn "the test is known to make the thing it looks for" when knows(party, toad_made_it).
+    Done when hatched() or over().
+  }
+  Situation the_hatching "What has hatched in the Reeve's barn" when hatched() {
+    Core hatchling "the thing in the straw that is opening its eyes" of applegarth resolved when chosen().
+    Turn "the mirror is known not to be the only end of a cockatrice" when knows(party, crow_known).
+    Done when over().
+  }
+
+  Initially Assert state(egg, inshirt). Initially Assert state(sexton, covered).
+  Measure carriedAt(entity). Relation coolTold(group). Relation eggCandled(group). Relation clothLifted(group).
+  Relation wickTrusts(group). Relation wickPromised(group). Relation gammerLent(group). Relation henTrial(group). Relation crowdUp(group).
+  Relation haighWalks(group). Relation penanceHaigh(group). Relation penanceVigil(group). Relation penanceProxy(group).
+  Relation sentenced(group). Relation homeAgain(group).
+  Query penanced() means penanceHaigh(party) or penanceVigil(party) or penanceProxy(party).
+  Query letDown() means wickPromised(party) and (outSold(party) or outCold(party)).
+
+  Discovery cocks_egg "Tamsin Haigh's cock Sexton has laid an egg. The Penitentiary at Gaunt holds that a cock's egg may hatch a cockatrice, whose look kills, and the Reeve was bound to report it.".
+  Discovery trial_known "Ambrose Applegarth, Examiner of Unnatural Births, will try the egg in the Reeve's barn, at dusk on the day after you came. It is to hatch in a crock, under a toad, as the Formulary says; but nobody will tell him where it is.".
+  Discovery pyre_known "If a cockatrice hatches, the cock burns for the sire's sin.".
+  Discovery penance_clause "The Formulary lets a penance be borne by another: forty days barefoot to the Penitentiary's door at Gaunt. It has never been asked for a beast.".
+  Discovery hatherleigh "At Hatherleigh in the wards of Gaunt a cock's egg lay four days under a toad, as the Formulary says, and hatched a cockatrice. It killed three children, and one was Applegarth's sister.".
+  Discovery mind_rule "Old Paddock says a cock's egg takes after whatever is minding it when it makes up its mind: under a toad a cockatrice, under a hen a fowl, and under a child nobody knows.".
+  Discovery crow_known "A cock's crow kills a cockatrice, say the farm-wives. The Formulary calls that a superstition, and prescribes a mirror.".
+  Discovery wick_asked "Wick Haigh went up to the well-house in the night, to ask what a toad does to an egg.".
+  Discovery wick_has_it "Wick Haigh has the egg in his shirt, in the loft over the henhouse.".
+  Discovery wick_sings "Wick sings to the egg, a washing-song he made up, and it goes quiet for him.".
+  Discovery toad_made_it "The Penitentiary's own test, a cock's egg under a toad, makes the cockatrice it is looking for.".
+  Inference toad_made_it from mind_rule and hatherleigh "Put Old Paddock's rule beside Hatherleigh" says "Four days under a toad. The test at Hatherleigh did not find the thing that killed three children. It made it, and the same test is set for dusk in the Reeve's barn.".
+  Entity seat_witness: fact "Tamsin Haigh will come up to Dun Rì to have the true hour called over the seat, so that nobody can say afterward that it was filled early, or late.".
+
+  // An egg out of the warm: told once that it is cooling, and three hours are as long as it will bear.
+  Rule cools within crowle when state(egg, carried) and watch(clock) >= carriedAt(egg) + 12 and not coolTold(party) says "The egg in your coat is cooler to the hand than it was. It wants somebody who will sit still." {
+    Assert coolTold(party). }
+  Rule chills within crowle when state(egg, carried) and watch(clock) >= carriedAt(egg) + 18 says "The egg in your coat has gone cold. You know it before you look. It is only an egg, now. Applegarth turns it over in his handkerchief and does not wait for dusk." {
+    Assert state(egg, cold). Assert at(egg, barn). Assert outCold(party). }
+  // Where the egg came to a cockatrice, or to nothing, the cock burns, unless somebody bears it for him (egg.scene).
+  Query doomed() means outGlass(party) or outHood(party) or outCold(party) or outAbsent(party).
+  // The morning after, everybody is home, but for the Examiner, who has gone, and whoever walks to Gaunt.
+  Rule goes_home when over() and not homeAgain(party) and watch(clock) >= hatchWatch(party) + 72 {
+    Assert homeAgain(party). Retract at(applegarth, barn).
+    Assert at(wick, loft). Assert at(thrupp, green). Assert at(pettibone, shed). Assert at(tamsin, yard).
+    If state(sexton, spared) { Assert at(sexton, yard). }
+    If penanceHaigh(party) and doomed() { Retract at(tamsin, yard). } }
+
+  // What there is to do, one thing after another: why the Examiner is here, what a toad does, a hen, the egg, the night.
+  Query untold() means free() and not henTrial(party).
+  Objective ask_examiner when free() and not knows(party, trial_known) toward barn "There is no cock crowing in Crowle. Ask in the Reeve's barn why the Examiner has him under a cloth.".
+  Objective ask_afraid when untold() and knows(party, trial_known) and not knows(party, hatherleigh) toward barn "The Examiner means to hatch the egg under a toad, and it frightens him. Ask him why.".
+  Objective ask_toad when untold() and knows(party, hatherleigh) and not knows(party, mind_rule) toward well "It was hatched under a toad at Hatherleigh too. Ask at the toad-keeper's well-house what a toad does to an egg.".
+  Objective put_together when untold() and knows(party, hatherleigh) and knows(party, mind_rule) and not knows(party, toad_made_it) toward well "The toad-keeper at the well-house has a rule for it. Put it beside the trial at Hatherleigh.".
+  Objective tell_examiner when untold() and knows(party, toad_made_it) toward barn "The test makes the thing it looks for. Go back to the Reeve's barn and tell the Examiner.".
+  Objective ask_hen when free() and henTrial(party) and not gammerLent(party) toward yard "The Examiner will try the egg under a hen, if he is found one that will sit. Ask at Tamsin Haigh's yard.".
+  Objective find_egg when free() and gammerLent(party) and state(egg, inshirt) and not knows(party, wick_has_it) toward yard "There is a hen, and no egg. Ask at Tamsin Haigh's yard who has it.".
+  Objective get_egg when free() and gammerLent(party) and state(egg, inshirt) and knows(party, wick_has_it) toward loft "Wick Haigh has the egg, up in the loft over the henhouse. He will want to know who is asking.".
+  Objective set_egg when free() and gammerLent(party) and state(egg, carried) toward yard "The egg is cooling in your coat. Set it under Gammer in Tamsin Haigh's yard.".
+  Objective warm_egg when free() and not gammerLent(party) and state(egg, carried) toward loft "The egg is cooling in your coat, and nobody has a hen for it. It was warm in the loft over the henhouse.".
+  Objective pass_night when free() and placed() and not trialDay() toward loft "The egg is minded until the trial. There is hay to sleep in, up in the loft over the henhouse.".
+  Objective take_hen when free() and henTrial(party) and state(egg, underhen) and trialDay() toward yard "It is the day of the trial. Carry the hen up from Tamsin Haigh's yard, as she sits.".
+  Objective be_there when free() and inBarn() and trialDay() and not (crowdUp(party) and at(party, barn)) toward barn "The egg is to be tried at dusk in the Reeve's barn. Wait there with the rest of Crowle.".
+  Objective what_hatched when hatched() and not over() toward barn "Something is opening its eyes in the Reeve's barn. Say what is done about it.".
+
+  Milestone m_rule "learned what a cock's egg takes after" worth 40 when knows(party, mind_rule).
+  Milestone m_toad "saw that the Penitentiary's test makes the thing it hunts" worth 60 when knows(party, toad_made_it).
+  Milestone m_turned "got the Examiner to change his test" worth 80 when henTrial(party).
+  Milestone m_penance "had the cock's sentence put on a person" worth 60 when penanced().
+  Milestone m_fowl "saw a cock's egg hatch a fowl" worth 120 when hatchHen(party).
+  Milestone m_boy "saw a boy sing a cockatrice to sleep" worth 120 when outSang(party).
+  Milestone m_crow "let Sexton crow a cockatrice dead" worth 90 when outToadCrow(party) or outBoyCrow(party).
 }

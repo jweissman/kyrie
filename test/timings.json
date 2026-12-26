@@ -2918,6 +2918,7 @@
     "test/small/keeps-to-water.test.ts": 1300,
     "data/adventures/gaddow/specs": 31500,
     "data/adventures/drumble/specs": 11000,
+    "data/adventures/crowle/specs": 12600,
     "test/small/aim-waits-by-story-days.test.ts": 1780,
     "test/small/wait-said-once.test.ts": 870,
     "test/small/name-beyond-place.test.ts": 580,

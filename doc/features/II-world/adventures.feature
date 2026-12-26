@@ -979,6 +979,11 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into drumble by its sign on the green
 
+  Scenario: leads a life from the first town into crowle by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into crowle by its sign on the green
+
   Scenario: the hill is kept: two remember, Eluned reads the name, the valley answers
     Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is kept: two remember, Eluned reads the name, the valley answers
@@ -1207,6 +1212,66 @@ Feature: Adventures and their endings
     Spec: data/adventures/drumble/specs/move.kyr
     Test: a stone levered by night is back in its socket at first light, and the prints with it
 
+  Scenario: the morning after a fowl, the Examiner has gone and the cock is on his own yard
+    Spec: data/adventures/crowle/specs/after.kyr
+    Test: the morning after a fowl, the Examiner has gone and the cock is on his own yard
+
+  Scenario: Tamsin Haigh walks to Gaunt for the cock, and leaves her boots by the step
+    Spec: data/adventures/crowle/specs/after.kyr
+    Test: Tamsin Haigh walks to Gaunt for the cock, and leaves her boots by the step
+
+  Scenario: a priest keeps the cock's penance in a night on the green
+    Spec: data/adventures/crowle/specs/after.kyr
+    Test: a priest keeps the cock's penance in a night on the green
+
+  Scenario: the cock burned, nobody in Crowle knows the hour
+    Spec: data/adventures/crowle/specs/after.kyr
+    Test: the cock burned, nobody in Crowle knows the hour
+
+  Scenario: the Examiner sees what his test makes, and a hen sits on it instead
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: the Examiner sees what his test makes, and a hen sits on it instead
+
+  Scenario: under the toad it is a cockatrice, and with nobody to answer for him the cock burns
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: under the toad it is a cockatrice, and with nobody to answer for him the cock burns
+
+  Scenario: a cockatrice is crowed dead, and the cock has cleared himself
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: a cockatrice is crowed dead, and the cock has cleared himself
+
+  Scenario: a cockatrice taken out of the barn in a cloak is kept under a slate at the well-house
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: a cockatrice taken out of the barn in a cloak is kept under a slate at the well-house
+
+  Scenario: Wick has it in his shirt, and sings to it when it looks up
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: Wick has it in his shirt, and sings to it when it looks up
+
+  Scenario: Wick has it in his shirt, and sees the mirror come up
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: Wick has it in his shirt, and sees the mirror come up
+
+  Scenario: told what the toad does with the egg under it already, the Examiner lifts the toad off
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: told what the toad does with the egg under it already, the Examiner lifts the toad off
+
+  Scenario: the egg goes to Pentrice in a basket, and it is over with that
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: the egg goes to Pentrice in a basket, and it is over with that
+
+  Scenario: an egg in a coat is told to be cooling, and after three hours it is only an egg
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: an egg in a coat is told to be cooling, and after three hours it is only an egg
+
+  Scenario: dusk comes and nobody has brought an egg
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: dusk comes and nobody has brought an egg
+
+  Scenario: a proxy at Gaunt is paid to walk for the cock, and he does not burn
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: a proxy at Gaunt is paid to walk for the cock, and he does not burn
+
   Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
     Spec: test/adventures-played-census-1.test.ts
     In: every adventure played from its lead (1 of 4)
@@ -1408,6 +1473,25 @@ Feature: Adventures and their endings
       stone in the Cut is named where it is seen
     How: the table's row given more than a name (who saw it set, what it has cost); the draw played move by move at the
       board; a canon fact as Sallowfield's (data/imbar/events.kyr), and a line at Hollins that asks after it
+    When: M22-beta, World
+
+  @OR-11867 @P3 @requirement
+  Scenario: The Egg at Crowle's thin parts: nothing is tried by skill, nothing of it differs from world to world, and Gaunt never answers
+    Wanted: The Egg at Crowle's thin parts. No act of it is a check: each succeeds, and what differs is who is asked to
+      mind the egg. Of the callings only a priest's has a way of its own (the vigil). Where the egg is, and what sits up
+      in the straw, are the same in every world; the hiding place could be drawn, as A Move at Drumble's stone is. A
+      proxy is paid for and the Row at Gaunt is not told, nor does the Penitentiary there hear what its test does;
+      Tamsin Haigh, gone to Gaunt barefoot, is not met on the road and does not come home. The cockatrice asleep on a
+      sill, or under a slate, does nothing after. It has no painting of its own: its places are shown by kind. Its pages
+      have not been looked at at 1280 and 390, and no person has played it | its friction.md (d4de1d76f1,
+      adventure/the-wake-of-lanterns), integrated 26 December
+    Status: open (26 Dec): mended at integration: it was in no country, and is a province now, west, in hills, led to
+      from the first town by a bill on an egg-crate; the trial is at dusk on the day after the company's coming, with a
+      night in the hay between; the page's gold goes from the Examiner to the hatching without going back on itself,
+      where it had sold the egg and then wandered with no ending, and leads to none of the ways the egg may be minded,
+      or the chick met, before the others; an egg given to the toad may be taken out again; a chick carried off is kept
+      at the well-house; the morning after, the Examiner has gone and Crowle has its hours, or a burnt post
+    How: the hiding place first (`Initially Set … to (1d3).` and a Query), then a word at Gaunt
     When: M22-beta, World
 
   @OR-11309 @P2 @requirement

@@ -2,14 +2,10 @@
   "version": 1,
   "source": [
     "site.kyr",
-    "state.kyr",
     "people.scene",
-    "talk.scene",
-    "things.scene",
-    "acts.scene",
-    "hatch.scene",
-    "endings.kyr",
-    "placed.kyr"
+    "egg.scene",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -26,11 +22,21 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_boy",
+    "word_burned",
+    "word_sold"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_boy",
+    "word_burned",
+    "word_sold"
+  ]
 }

@@ -112,6 +112,22 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     How: DR-396; bricks as OR-11104's; those who hold a part drawn as complications (own-kin's socket)
     When: M22-beta, World
 
+  @OR-11868 @P3 @requirement
+  Scenario: Two shapes from A Move at Drumble and The Egg at Crowle written as bricks: a thing kept sacred by mistake, and a test that makes the thing it looks for
+    Wanted: Two situations are whole without the adventures they came in, and are named here to be written as bricks. A
+      thing kept sacred by mistake (a situation of belief; data/adventures/drumble, the Caller's Last): people will not
+      touch something because of whose hand they think set it, and it is costing them; two witnesses who have not
+      compared their stories each hold half of the proof that it was another's, and that other may give leave. Its
+      sockets are the thing, the hand it is thought to be, the hand it was, the two witnesses, and who may say it is
+      moved. A test that makes the thing it looks for (a situation of office; data/adventures/crowle, the trial):
+      somebody bound by a rule is to try a harmless creature by a set hour, and the rule's own way of trying is what
+      does the harm; somebody nobody asks knows it, and the officer has a wound that says so. Its sockets are the
+      officer, the creature, who keeps it, who knows, the wound, and what else might mind it. Acceptance: each a
+      `.scene` of the library, met in a generated country by a led life, the adventure's words fewer by what was
+      distilled | both integrated 26 December
+    Status: open (26 Dec)
+    When: M22-beta, World
+
   @OR-11788 @P3 @requirement
   Scenario: Who did a favour finds it kept in the Notes until what comes of it has come
     Wanted: A favour done (coin added to a stranger's, a ladder held, a bite cut out) has something come of it hours or
