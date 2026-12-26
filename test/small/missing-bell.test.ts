@@ -4,6 +4,7 @@ import type { Tiny } from '../support/tiny';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { StagedSituations } from '../../src/campaign/staged-situations';
+import { ModuleWriter } from 'kyr-lang';
 
 // The missing bell (DR-416; data/situations/missing-bell, a brick staged by data/generation/town/bond.kyrt): what is
 // said of the shrine's bell before it is found, and what is met a night after it is hung, sold or kept. Finnan, before
@@ -85,7 +86,7 @@ describe('the missing bell', () => {
     await t.play('Look closely', '^Tell Finnan how the clapper was tied');
     expect(await Bell.said(t, ...Bell.night)).toMatch(/'I found the tinker/);
   });
-  it('is answered for by its keeper on a later day: hung, a bed for nothing; sold or kept, none until it hangs', async () => {
+  it('is answered for by its keeper on a later day: hung, a bed for nothing; kept, none until it hangs', async () => {
     const hung = await Bell.start(), bed = (t: Tiny) => ['onTheHouse', 'refusesService'].map(r =>
       S.holds(t, r, 't__oak_priest', 'party'));
     await hung.play(...Bell.found, 'To the shrine of Lugh', '^Give Samwise the bell');
@@ -102,11 +103,25 @@ describe('the missing bell', () => {
     const hidden = await Bell.start();
     await hidden.play(...Bell.found, ...Bell.night);
     expect(await Bell.said(hidden, 'To the shrine of Lugh')).not.toMatch(/you have the bell/);
-    const sold = await Bell.start();
-    await sold.play(...Bell.found, "To Levan's store", '?^Talk to Levan', '?^Say you wanted more light',
+  });
+  // Sold for three coin by whoever sells what it finds, it had shut the first town's one bed for the rest of the life:
+  // the keeper said it was for sale, and nobody sold it (OR-11840).
+  it('sold, makes its keeper\'s bed dear and never shut, and is bought back where she says it is for sale', async () => {
+    const t = await Bell.start(), fee = () => t.world.number(ModuleWriter.call('fee', 't__oak_priest_lodging'));
+    const beds = () => t.journey.choices().filter(c => /^take_lodging\(/.test(c.command)).length;
+    await t.play(...Bell.found, "To Levan's store", '?^Talk to Levan', '?^Say you wanted more light',
       'Sell › A bronze hand-bell', '?^Take your leave', 'To the green');
-    expect(await Bell.said(sold, 'To the shrine of Lugh')).toMatch(/for sale at Levan's\. There is no bed for you here/);
-    expect(bed(sold)).toEqual([false, true]);
+    expect(await Bell.said(t, 'To the shrine of Lugh')).toMatch(/for sale at Levan's\. A bed here is six coin to you/);
+    expect([fee(), beds(), S.holds(t, 'refusesService', 't__oak_priest', 'party')]).toEqual([6, 1, false]);
+    await t.play('To the green', "To Levan's store", '?^Talk to Levan');
+    const had = S.coin(t, 'party'), asked = t.world.number(ModuleWriter.call('price', 't__oak_shrine_bell'));
+    await t.play('^Buy › A bronze hand-bell', '?^Take your leave');
+    expect([had - S.coin(t, 'party') === asked && asked > 3, S.holds(t, 't__oak_bell_sold'), S.holds(t, 'keeps', 't__oak_merchant', 't__oak_shrine_bell')])
+      .toEqual([true, false, false]);
+    // Bought back, it is led on to her, and hung makes the bed what it was.
+    expect(t.look().glance.acts[0]?.label).toBe('Resolve to take the shrine\'s bell to Samwise');
+    await t.play('To the green', 'To the shrine of Lugh', '^Give Samwise the bell');
+    expect([fee(), S.holds(t, 't__oak_shrine_bell_hung')]).toEqual([1, true]);
   });
   it('sold, is laid at the tinker\'s door, until the company says whose doing it was', async () => {
     const t = await Bell.start();

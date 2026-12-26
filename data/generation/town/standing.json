@@ -49,7 +49,7 @@
       "heard": "You tell {P} of every mile of it, the worst first. {P} laughs in the right places. 'I will tell that one at the fire.'" }
   },
   "unheard": "'As you like,' says {P}.",
-  "sold": "{P} does not look up from the fire. 'I hear the bell is for sale at {M}'s. There is no bed for you here until it hangs.'",
+  "sold": "{P} does not look up from the fire. 'I hear the bell is for sale at {M}'s. A bed here is six coin to you until it hangs.'",
   "trader": {
     "store": "'Rope and lamp oil sell out soonest,' says {M}. 'I order by what comes back down the hill. Nobody tells me what is up there.'",
     "below": "'You have been under the stones,' says {M}, and finds the chalk. 'What did you want most, down there?'",

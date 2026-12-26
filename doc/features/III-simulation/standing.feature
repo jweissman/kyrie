@@ -4,10 +4,10 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Reputation and standing
 
-  Scenario: What was done with the shrine's bell decides whether its keeper has a bed for the company
+  Scenario: What was done with the shrine's bell decides what its keeper asks for a bed, or whether she has one
     Spec: test/small/missing-bell.test.ts
     In: the missing bell
-    Test: is answered for by its keeper on a later day: hung, a bed for nothing; sold or kept, none until it hangs
+    Test: is answered for by its keeper on a later day: hung, a bed for nothing; kept, none until it hangs
 
   Scenario: a settlement's or a person's standing changes their greeting, their prices and what they ask
     Wanted: a settlement's or a person's standing changes their greeting, their prices and what they ask

@@ -27,7 +27,7 @@ export class StandingTown {
       'Passage oak_inn_door "Finnan\'s door" is door between oak_taproom and oak_green.',
       'Place oak_ud "the stair under the fallen stones" is room within oak underground.',
       'Passage oak_down "the steps down" is steps between oak_green and oak_ud.',
-      'Person oak_priest "Samwise" at oak_shrine { Role "priestess of Lugh". Ancestry human. Calling cleric. Peaceable. Pronouns she. }',
+      'Person oak_priest "Samwise" at oak_shrine { Role "priestess of Lugh". Ancestry human. Calling cleric. Peaceable. Pronouns she. Offers lodging "a pallet by the fire" for 1 coin. }',
       'Person oak_merchant "Levan" at oak_shop { Role "keeper of the store". Ancestry human. Peaceable. Pronouns she. Sells rations for 2 coin from 8. Sells lamp_oil for 1 coin from 6. Sells rope for 1 coin from 4. }',
       'Person oak_innkeeper "Finnan" at oak_taproom { Role "herb-wife". Ancestry human. Peaceable. Pronouns she. }',
       'Initially Assert buysValuables(oak_merchant). Initially Set quantity(oak_merchant, gold) to 100.',

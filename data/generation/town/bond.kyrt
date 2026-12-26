@@ -98,14 +98,16 @@
   Initially Assert wontBuy({dealer}, {t}_shrine_bell).
   Topic {t}_bell_back with {t}_priest "Give {{t}_priest} the bell from under the stones" when holding(actor, {t}_bell_kind) once {
     Says {!bell}.
-    On discuss { Spend {t}_shrine_bell from actor. Assert {t}_shrine_bell_hung(). Assert keeps({t}_priest, {t}_shrine_bell). Retract refusesService({t}_priest, actor). Assert knows(actor, {t}_bell_lost). Assert knows(actor, {t}_mother). Increase standingWith({t}_priest, actor) by 3. If esteemed({t}_priest, deed_cause), Increase standingWith({t}_priest, actor) by 1. }
+    On discuss { Spend {t}_shrine_bell from actor. Assert {t}_shrine_bell_hung(). Assert keeps({t}_priest, {t}_shrine_bell). Retract refusesService({t}_priest, actor). Set fee({t}_priest_lodging) to 1. Assert knows(actor, {t}_bell_lost). Assert knows(actor, {t}_mother). Increase standingWith({t}_priest, actor) by 3. If esteemed({t}_priest, deed_cause), Increase standingWith({t}_priest, actor) by 1. }
   }
   // Sold instead of given back, what the keeper cares about is treated so: their standing falls by two (never below
-  // nothing), and they say so when next the company comes to the shrine, and have no bed for it until the bell hangs.
-  // It may yet be bought back and given.
+  // nothing), and they say so when next the company comes to the shrine, and ask for its bed, until the bell hangs, what
+  // the bell is priced at. No bed at all had shut the one bed of the town to every life that sold a find it knew nothing
+  // of, with nothing it could do to open it (OR-11840). It stands on the store's counter, to be bought back and given.
   Relation {t}_bell_sold().
-  Rule {t}_bell_sold_on when keeps({t}_merchant, {t}_shrine_bell) and not {t}_bell_sold() { Assert {t}_bell_sold(). If standingWith({t}_priest, party) >= 2, Decrease standingWith({t}_priest, party) by 2. If not standingWith({t}_priest, party) >= 2, Set standingWith({t}_priest, party) to 0. }
-  Rule {t}_sold_heard heard at {t}_shrine when {t}_bell_sold() and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_shrine_bell_hung() once says {!sold} said by {t}_priest { Assert refusesService({t}_priest, party). }
+  Rule {t}_bell_sold_on when keeps({t}_merchant, {t}_shrine_bell) and not {t}_bell_sold() { Assert {t}_bell_sold(). Assert at({t}_shrine_bell, {t}_shop). Assert forSale({t}_shrine_bell). Assert soldBy({t}_shrine_bell, {t}_merchant). Set price({t}_shrine_bell) to 6. Set shelf({t}_merchant, {t}_bell_kind) to 1. If standingWith({t}_priest, party) >= 2, Decrease standingWith({t}_priest, party) by 2. If not standingWith({t}_priest, party) >= 2, Set standingWith({t}_priest, party) to 0. }
+  Rule {t}_sold_heard heard at {t}_shrine when {t}_bell_sold() and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_shrine_bell_hung() once says {!sold} said by {t}_priest { Set fee({t}_priest_lodging) to 6. Assert {t}_bell_sent(party). }
+  Rule {t}_bell_bought when {t}_bell_sold() and carries(party, {t}_shrine_bell) { Retract {t}_bell_sold(). Retract keeps({t}_merchant, {t}_shrine_bell). }
   // Its boon: the bell rung over one of the company before they go below, the god's favour asked for nothing, once a
   // day as the observance is (devotion's bless, its blessing).
   Action {t}_rung_over(actor: group, recipient: member, site: place) "Ask {{t}_priest} to ring the bell over {recipient}" {
