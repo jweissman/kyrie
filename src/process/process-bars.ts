@@ -1,4 +1,4 @@
-import { type Call, type Observation, type Operator, ModuleWriter } from 'kyr-lang';
+import { type Call, type Module, type Observation, type Operator, ModuleWriter } from 'kyr-lang';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessBar, ProcessSource } from './process-view';
 
@@ -30,12 +30,12 @@ export class ProcessBars {
   private static teaching(at: ProcessSource, fact: string): Operator[] {
     return (at.module.actions ?? []).filter(a => a.success.some(c => c.kind === 'assert'
       && c.call?.name === 'knows' && c.call.args[1] === fact)
-      && this.ground(a).every(([held, call]) => at.world.test(call) === held));
+      && this.ground(at.module, a).every(([held, call]) => at.world.test(call) === held));
   }
   // The states of things an observation waits on, not so, each brought about only by changes that ask what the company
   // has not got. Nothing, where it would see it, or could bring it about.
-  private static closed({ world: w, playerActor }: ProcessSource, o: Observation): Omit<ProcessBar, 'at'>[] | undefined {
-    const wanting = ProcessNeeds.conjuncts(o.when).flatMap(l => l.kind === 'call' && l.name === 'state'
+  private static closed({ world: w, module, playerActor }: ProcessSource, o: Observation): Omit<ProcessBar, 'at'>[] | undefined {
+    const wanting = ProcessNeeds.parts(module, o.when).flatMap(l => l.kind === 'call' && l.name === 'state'
       && !w.test(l) ? [l.args as [string, string]] : []);
     if (!wanting.length) { return undefined; }
     const out: Omit<ProcessBar, 'at'>[] = [];
@@ -52,9 +52,9 @@ export class ProcessBars {
   }
   // An act's conditions that name nothing of who does it nor where (no parameter, no unknown), each with whether it
   // must hold: those at the top of its conditions alone, never what lies under an "or".
-  private static ground(a: Operator): [boolean, Call][] {
+  private static ground(module: Module, a: Operator): [boolean, Call][] {
     const named = new Set([...(a.parameters ?? []).map(p => p.name), 'actor']);
-    return ProcessNeeds.conjuncts(a.requires).flatMap((l): [boolean, Call][] => l.kind === 'call'
+    return ProcessNeeds.parts(module, a.requires).flatMap((l): [boolean, Call][] => l.kind === 'call'
       ? this.free(l, named) ? [[true, l]] : []
       : l.kind === 'not' && l.value.kind === 'call' && this.free(l.value, named) ? [[false, l.value]] : []);
   }

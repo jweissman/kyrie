@@ -38,7 +38,7 @@ export class ClockAhead {
   // about by rules alone, every one of which waits on a count itself (the captain sups where she has come, and she
   // comes on the third day). Someone's hours are no count: the innkeeper is behind her bar every morning.
   static dated(module: Module, p: Predicate | undefined, back: readonly string[] = []): boolean {
-    return ProcessNeeds.conjuncts(p).some(part => part.kind !== 'not'
+    return ProcessNeeds.parts(module, p).some(part => part.kind !== 'not'
       && (this.asked(module, part).some(c => this.counts(module, c)) || (part.kind === 'call' && this.due(module, part, back))));
   }
   private static due(module: Module, want: Call, back: readonly string[]): boolean {

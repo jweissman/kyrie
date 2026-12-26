@@ -1,4 +1,4 @@
-import { type Objective, type Wanted, type Way, EntityIndex, ModuleWriter } from 'kyr-lang';
+import { type Objective, type Wanted, type Way, EntityIndex, KyrObjectives, ModuleWriter } from 'kyr-lang';
 import { ProcessActs } from './process-acts';
 import { ProcessAhead } from './process-ahead';
 import { ProcessBars } from './process-bars';
@@ -47,7 +47,8 @@ export class ProcessWaiting implements ProcessWaits {
   private shown(): Wanted[] {
     const { world: w, module } = this.at, facts = this.unknown('party');
     return (facts.length ? module.observations ?? [] : []).filter(o => o.teaches && facts.includes(o.teaches) && o.when)
-      .flatMap(o => ProcessNeeds.atoms(o.when!)).filter(c => c.name !== 'knows' && !w.test(c))
+      .flatMap(o => ProcessNeeds.atoms(module, o.when))
+      .filter(c => c.name !== 'knows' && !w.test(c))
       .map(c => ({ ...c, way: 'up' as const }));
   }
   private unknown(who: string): string[] {
@@ -99,14 +100,17 @@ export class ProcessWaiting implements ProcessWaits {
   // Short of coin: it reads the purse; or, by the day it ends on (the heir's creditor), the purse has not come to what
   // it wants then.
   get coin(): boolean {
-    return this.once('coin', () => ProcessNeeds.reads(this.of.when).some(c => c.name === 'quantity' && c.args[1] === 'gold')
+    return this.once('coin', () => ProcessNeeds.parts(this.at.module, this.of.when)
+      .some(p => ProcessNeeds.reads(p).some(c => c.name === 'quantity' && c.args[1] === 'gold'))
       || (this.due?.coin !== undefined && this.purse() < this.due.coin));
   }
   private purse(): number {
     const w = this.at.world;
     return w.measures('quantity') ? w.number(ModuleWriter.call('quantity', this.player, 'gold')) : 0;
   }
-  get due(): ProcessDue | undefined { return ProcessDues.of(this.at.module, this.of.id, this.of.when); }
+  get due(): ProcessDue | undefined {
+    return ProcessDues.of(this.at.module, this.of.id, KyrObjectives.ending(this.of));
+  }
   get opens(): number | undefined { return this.once('opens', () => ProcessDays.of(this.at, this.of)); }
   get comes(): number | undefined { return this.once('comes', () => ProcessAhead.of(this.at, this.of)); }
 }

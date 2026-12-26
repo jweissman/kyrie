@@ -14,21 +14,21 @@ export class ProcessDues {
     return ProcessMemo.of(module, `due|${id}`, () => this.read(module, when));
   }
   private static read(module: Module, when: Predicate): ProcessDue | undefined {
-    const ends = ProcessNeeds.conjuncts(when).flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value] : []);
+    const ends = ProcessNeeds.parts(module, when).flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value] : []);
     const by = ends.map(c => this.making(module, c));
-    if (!by.length || by.some(rules => !rules?.every(r => this.least(r.when, 'watch', 'clock').length))) {
+    if (!by.length || by.some(rules => !rules?.every(r => this.least(module, r.when, 'watch', 'clock').length))) {
       return undefined;
     }
     const rules = by.flatMap(r => r ?? []);
-    const [watch] = rules.flatMap(r => this.least(r.when, 'watch', 'clock')).toSorted((x, y) => x - y);
-    const [coin] = rules.flatMap(r => this.least(r.when, 'quantity', 'gold')).toSorted((x, y) => y - x);
+    const [watch] = rules.flatMap(r => this.least(module, r.when, 'watch', 'clock')).toSorted((x, y) => x - y);
+    const [coin] = rules.flatMap(r => this.least(module, r.when, 'quantity', 'gold')).toSorted((x, y) => y - x);
     return watch === undefined ? undefined : { watch, ...coin === undefined ? {} : { coin } };
   }
   // The numbers a condition wants a measure of its last argument to come to, under its ands.
-  private static least(p: Predicate, name: string, last: string): number[] {
-    if (p.kind === 'and') { return [...this.least(p.left, name, last), ...this.least(p.right, name, last)]; }
-    return p.kind === 'compare' && p.operator === '>=' && p.left.kind === 'call' && p.left.name === name
-      && p.left.args.at(-1) === last && p.right.kind === 'number' ? [p.right.value] : [];
+  private static least(module: Module, when: Predicate, name: string, last: string): number[] {
+    return ProcessNeeds.parts(module, when).flatMap(p => p.kind === 'compare' && p.operator === '>='
+      && p.left.kind === 'call' && p.left.name === name && p.left.args.at(-1) === last && p.right.kind === 'number'
+      ? [p.right.value] : []);
   }
   // The rules that make this come about, where nothing else does: none where an act would.
   private static making(module: Module, wanted: Call): WorldRule[] | undefined {

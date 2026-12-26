@@ -67,6 +67,22 @@ export class Bearing {
     const q = p.kind === 'call' ? named(p.name) : undefined;
     return q ? this.through(this.told(q, p as Call), name => name === q.name ? undefined : named(name)) : p;
   }
+  // A condition with every name in it said out, however many deep, its parts apart as an author writes them (undone):
+  // to be read part by part, never tested. Named or written out, it reads the same.
+  static opened(p: Predicate, named: Named): Predicate {
+    switch (p.kind) {
+      case 'and': case 'or': return { ...p, left: this.opened(p.left, named), right: this.opened(p.right, named) };
+      case 'not': {
+        const value = this.opened(p.value, named);
+        return value.kind === 'or' || value.kind === 'not' ? this.undone(value) : { ...p, value };
+      }
+      case 'call': {
+        const q = named(p.name);
+        return q ? this.opened(this.told(q, p), name => name === q.name ? undefined : named(name)) : p;
+      }
+      default: return p;
+    }
+  }
   // What a query says, of what its asker asks it of. Whoever it looks for itself is its own, and not one its asker
   // looks for by the same letter: `healer(?w) and helped()` had become of one person.
   private static told(q: Query, asked: Call): Predicate {

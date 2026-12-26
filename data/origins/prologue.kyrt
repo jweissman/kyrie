@@ -17,7 +17,7 @@
   // share of the load for it, walk on; or, while his back is to you, take something off it. What was done goes into
   // {home} with him.
   Person carter "the wagoner" at {approach} {
-    Role "a wagoner hauling meal into {home}". Ancestry {folk}. Peaceable. Pronouns he. Manner grim.
+    Role "a wagoner who hauls meal to {home}". Ancestry {folk}. Peaceable. Pronouns he. Manner grim.
     // Spoken to once the wheel is out, not as a stranger's: "If it's trouble, I have enough of my own" had greeted
     // whoever had just got him out of the ditch (three cold rounds running: R3-C, R4-E 18, R4-F 19).
     Greets "The wagoner wipes his hands on his coat. 'Thank you,' he says." when state(cart, righted).
@@ -105,7 +105,11 @@
   // A poacher's boy with a hare in a snare and the keeper up the road: talk the keeper past him, hold him for the
   // keeper, buy the hare, or walk on. A liar's tongue is tried; anyone can be honest, or buy, or go by.
   Person poacher "the boy" at {approach} {
-    Role "a boy down in the bracken with a hare in a snare". Ancestry {folk}. Peaceable. Pronouns he. Manner proud.
+    // Each on this road is told as they were met only while they are so, and after as who they are: a woman whose door
+    // two men had taken off her was "pulling a door along the road by a rope" all morning, at the inn by the fire and
+    // over her own talk (a blind run, 26 December).
+    Role "a boy down in the bracken with a hare in a snare" when not answered(party).
+    Role "a thin boy with bracken in his hair". Ancestry {folk}. Peaceable. Pronouns he. Manner proud.
   }
   Observe meeting near poacher when not answered(party) "A boy is kneeling in the bracken by the road. He has a hare in a wire snare. Up the road a man whistles twice and calls a dog. It is the gamekeeper, and the hare is his master's. If the keeper finds the boy with it, the boy will be taken for a poacher. The boy holds the hare against his chest and looks at you.".
   Entity hare_hidden: fact "On the way into {home} you stood in the road and talked the keeper past a poacher's boy.".
@@ -159,7 +163,8 @@
   // Hurt on the road, and he takes the company as one hurt does, until his head is bound at the inn (OR-7267: "The
   // pedlar sets down what he is doing. 'Well?'", bleeding in the ditch).
   Person pedlar "the pedlar" at {approach} {
-    Role "a pedlar sitting in the ditch with a hand to his head". Ancestry {folk}. Peaceable. Pronouns he. Manner stoic.
+    Role "a pedlar sitting in the ditch with a hand to his head" when not answered(party).
+    Role "a pedlar with a cut on his head". Ancestry {folk}. Peaceable. Pronouns he. Manner stoic.
     State hurt "The pedlar holds a hand to his head.". State bandaged "A clean bandage is round his head.".
   }
   Rule pedlar_bound when at(pedlar, {inn}) and state(pedlar, hurt) { Assert state(pedlar, bandaged). }
@@ -228,7 +233,8 @@
   // or walk on. The dogs are nobody's and hungry, and there to be fought if it comes to it: a bout, over at the first
   // fall, as the pedlar's robbers are.
   Person gatherer "the gatherer" at {approach} {
-    Role "a woman in the fork of an ash tree, two dogs under her". Ancestry {folk}. Peaceable. Pronouns she. Manner acerbic.
+    Role "a woman in the fork of an ash tree, two dogs under her" when at(dogs, {approach}).
+    Role "a woman with bark on her sleeves". Ancestry {folk}. Peaceable. Pronouns she. Manner acerbic.
     Greets "'If you have a stick, use it,' says the gatherer. 'If you have a sausage, use that.'" when at(dogs, {approach}).
   }
   Person dogs "the two dogs" at {approach} {
@@ -290,12 +296,16 @@
 --- road woodcutter 2
   // A woodcutter pulling her brother home on a door: take an end, see to the wound, ask a coin for it, or walk on. What
   // he was hurt by is under the ground, as the first town's dark is; he says no more of it than that.
+  // On the road still, and no one at the first houses come out to take the door.
+  Query onDoor() means at(brother, {approach}) and not (wayIn(brother_carried) or wayIn(brother_hired)).
   Person woodcutter "the woodcutter" at {approach} {
-    Role "a woman pulling a door along the road by a rope". Ancestry {folk}. Peaceable. Pronouns she. Manner grim.
+    Role "a woman pulling a door along the road by a rope" when onDoor().
+    Role "a woman with a coil of rope on her shoulder". Ancestry {folk}. Peaceable. Pronouns she. Manner grim.
     Greets "'Take the other end or mind out of the way,' says the woodcutter." when not answered(party).
   }
   Person brother "the woodcutter's brother" at {approach} {
-    Role "a young man lying on a door under two coats". Ancestry {folk}. Peaceable. Pronouns he. Manner jovial.
+    Role "a young man lying on a door under two coats" when onDoor().
+    Role "a young man with one leg tied up". Ancestry {folk}. Peaceable. Pronouns he. Manner jovial.
     State hurt "The shirt round the brother's leg is red.". State bandaged "His leg is properly bandaged.".
     Greets "'It was a very good bet,' he says, and shuts his eyes.".
   }

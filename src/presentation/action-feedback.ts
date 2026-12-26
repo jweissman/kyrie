@@ -100,6 +100,8 @@ export interface ActionFeedback {
   met?: { on?: string };
   // The aim followed, gone without being met (its story gone on to the next), and the one followed in its place.
   turned?: { on: string };
+  // The aim followed, past doing: what it stood on has gone (AimsConcluded).
+  past?: true;
   // Light brought by it to where the company stood in the dark (LitPlace).
   lit?: true;
 }

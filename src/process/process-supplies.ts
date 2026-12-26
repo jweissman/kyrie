@@ -43,7 +43,7 @@ export class ProcessSupplies {
     if (!kinds.length || !w.relates('leadsTo') || kinds.some(k => w.test(ModuleWriter.call('holding', who, k)))) {
       return [];
     }
-    const said = ProcessNeeds.atoms(o.when).filter(c => c.name === 'knows' && w.test(c))
+    const said = ProcessNeeds.atoms(module, o.when).filter(c => c.name === 'knows' && w.test(c))
       .flatMap(c => w.related('leadsTo', c.args[1]!).map(l => l.args[1]!));
     const next = said.find(p => !w.test(ModuleWriter.call('been', who, p))) ?? said.at(-1);
     return next ? [next] : [];
@@ -54,7 +54,7 @@ export class ProcessSupplies {
     const byId = EntityIndex.of(module.entities).byId, who = o.toward?.filter(id => !byId.get(id)?.space) ?? [];
     const asked = who.length ? module.actions.filter(a => WorldMade.written(a.success ?? []).some(c => !!c.call
         && calls.some(x => x.name === c.call!.name)))
-      .map(a => ProcessNeeds.atoms(a.requires))
+      .map(a => ProcessNeeds.atoms(module, a.requires))
       .filter(needs => needs.some(c => c.name === 'at' && who.includes(c.args[0]!)))
       .map(needs => needs.filter(c => c.name === 'holding').map(c => c.args[1]!)) : [];
     return asked.every(kinds => kinds.length) ? [...new Set(asked.flat())] : [];

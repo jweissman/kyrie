@@ -14,22 +14,26 @@ export class AimMet {
   // through beside it, or was let go of, is not said to be met.
   // events: the act, and the journey's legs it ended (ToldConsequences.units).
   static of(before: PlayerSnapshot, after: PlayerSnapshot, events: () => readonly CampaignEvent[]):
-    Pick<ActionFeedback, 'met' | 'turned'> {
+    Pick<ActionFeedback, 'met' | 'turned' | 'past'> {
     const was = before.followed, now = after.objectives ?? [];
     if (!was || now.some(o => o.id === was)) { return {}; }
-    const met = events().some(e => ToldConsequences.all(e).some(c => c.kind === 'aim' && c.aim === was));
+    const ended = events().flatMap(e => ToldConsequences.all(e))
+      .flatMap(c => c.kind === 'aim' && c.aim === was ? [c.ended] : [])[0];
     const next = now.find(o => o.id === after.followed)?.text;
     // In a clause or two: the whole of it is the Book's, and the party's aside's.
     const on = next && AimSaid.told(FictionalTime.prose(next));
-    return met ? { met: on ? { on } : {} } : on ? { turned: { on } } : {};
+    return ended === 'met' ? { met: on ? { on } : {} }
+      : { ...ended ? { past: true } : {}, ...on ? { turned: { on } } : {} };
   }
   // One that a story put another in place of is not said to be met, and what is followed now is said all the same: a
   // ladder found behind the wheel had turned "the cut wall goes up to the sky" into a spider to be got past, and the
   // page went on with another aim and no word of it (OR-11664).
   // Met and led on in one sentence where the next bids something done ("Your aim is met: now bring the crown up out of
   // the barrow."): the two had been two sentences that each began "Your aim", on eighteen pages of four first hours.
-  static lines({ met, turned }: Pick<ActionFeedback, 'met' | 'turned'>): ExchangeLine[] {
+  // One that lapsed is said to have, before what is followed now: the chance is gone, and nothing was won.
+  static lines({ met, turned, past }: Pick<ActionFeedback, 'met' | 'turned' | 'past'>): ExchangeLine[] {
     const now = met?.on ?? turned?.on;
+    if (past) { return [{ text: `Your aim is past doing.${now ? ` Your aim now: ${now}` : ''}`, kind: 'change' }]; }
     const text = !now ? met && 'Your aim is met.' : !met ? `Your aim now: ${now}`
       : AimSaid.doing(now) ? `Your aim is met: now ${now.charAt(0).toLowerCase()}${now.slice(1)}` : `Your aim is met. Your aim now: ${now}`;
     return text ? [{ text, kind: 'change' }] : [];

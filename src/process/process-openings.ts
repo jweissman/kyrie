@@ -23,14 +23,14 @@ export class ProcessOpenings {
     const party = at.playerActor ?? 'party';
     return ProcessMemo.of(at.module, `sat|${of.id}|${party}`, () => {
       // Only of one that waits on nothing to be brought about (no "not"), and is of more than where the company is.
-      const all = ProcessNeeds.conjuncts(of.when), calls = all.flatMap(p => p.kind === 'call' ? [p] : []);
+      const all = ProcessNeeds.parts(at.module, of.when), calls = all.flatMap(p => p.kind === 'call' ? [p] : []);
       const only = calls.length === all.length && calls.some(p => p.name !== 'at');
       const stands = calls.map(p => JSON.stringify(p));
       return !only ? [] : at.module.actions
         .filter(a => !!a.time && !a.success.length && !a.failure.length).flatMap(a => {
-          const who = a.parameters?.[0]?.name, parts = ProcessNeeds.conjuncts(a.requires)
-            .flatMap(p => p.kind === 'call' ? [{ ...p, args: p.args.map(x => x === who ? party : x) }] : []);
-          const place = parts.find(p => p.name === 'at' && p.args[0] === party)?.args[1];
+          const names = (a.parameters ?? []).map(p => p.name), parts = ProcessNeeds.parts(at.module, a.requires)
+            .flatMap(p => p.kind === 'call' ? [{ ...p, args: p.args.map(x => x === names[0] ? party : x) }] : []);
+          const place = parts.find(p => p.name === 'at' && p.args[0] === party && !names.includes(p.args[1]!))?.args[1];
           const asks = new Set(parts.map(p => JSON.stringify(p)));
           return place && !place.startsWith('?') && stands.every(s => asks.has(s)) ? [{ act: a.id, at: place }] : [];
         });
@@ -40,20 +40,20 @@ export class ProcessOpenings {
   static way(at: Pick<ProcessSource, 'module' | 'world'>, passage: string): ProcessWait[] {
     return this.due(at, `openings|way|${passage}`, () => (at.module.rules ?? [])
       .filter(r => r.effects.some(c => c.kind === 'retract' && c.call.name === 'unopened' && c.call.args[0] === passage))
-      .flatMap(r => ProcessNeeds.conjuncts(r.when)));
+      .flatMap(r => ProcessNeeds.parts(at.module, r.when)));
   }
   private static due(at: Pick<ProcessSource, 'module' | 'world'>, key: string, wants: () => Predicate[]): ProcessWait[] {
     const waits = this.waits(at.module);
     if (!waits.length) { return []; }
     return ProcessMemo.of(at.module, key, () => {
       const wanted = new Set(wants().map(p => JSON.stringify(p)));
-      return waits.filter(w => ProcessNeeds.conjuncts(w.until).every(p => wanted.has(JSON.stringify(p))));
+      return waits.filter(w => ProcessNeeds.parts(at.module, w.until).every(p => wanted.has(JSON.stringify(p))));
     }).filter(w => !at.world.test(w.until)).map(w => ({ act: w.act, at: w.at }));
   }
   // The acts that last until the clock comes round to something, each with what is not so while it can be done.
   private static waits(module: Module): (ProcessWait & { until: Predicate })[] {
     return ProcessMemo.of(module, 'openings', () => module.actions.filter(a => this.timed(a)).flatMap(a => {
-      const params = (a.parameters ?? []).map(p => p.name), parts = ProcessNeeds.conjuncts(a.requires);
+      const params = (a.parameters ?? []).map(p => p.name), parts = ProcessNeeds.parts(module, a.requires);
       const place = parts.flatMap(p => p.kind === 'call' && p.name === 'at' && p.args[0] === params[0]
         && !params.includes(p.args[1]!) && !p.args[1]!.startsWith('?') ? [p.args[1]!] : [])[0];
       return place === undefined ? [] : parts.flatMap(p => {
@@ -75,11 +75,11 @@ export class ProcessOpenings {
   }
   // What a process wants to come about: what would end it, and all that a rule or an act making that so asks for.
   private static wants(module: Module, of: Objective): Predicate[] {
-    const ends = ProcessNeeds.conjuncts(KyrObjectives.ending(of)).flatMap(p => p.kind === 'not' ? [p.value] : []);
+    const ends = ProcessNeeds.parts(module, KyrObjectives.ending(of)).flatMap(p => p.kind === 'not' ? [p.value] : []);
     const by = [...(module.rules ?? []).map(r => ({ when: r.when, made: r.effects })),
       ...module.actions.map(a => ({ when: a.requires, made: a.success }))];
     return [...ends, ...by.filter(x => x.made.some(c => c.kind === 'assert'
       && ends.some(e => e.kind === 'call' && Bringing.meets(c.call, e))))
-      .flatMap(x => ProcessNeeds.conjuncts(x.when))];
+      .flatMap(x => ProcessNeeds.parts(module, x.when))];
   }
 }

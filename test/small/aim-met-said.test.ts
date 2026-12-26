@@ -43,7 +43,7 @@ describe('an aim met', () => {
   it('says the aim it opened by its first clause', () => {
     expect(AimMet.of({ followed: 'pin', objectives: [] } as never, { followed: 'crown', objectives: [{ id: 'crown',
       text: 'Bring the crown up out of the barrow under the beeches, from the king’s bier.' }] } as never,
-    () => [{ consequences: [{ kind: 'aim', aim: 'pin', by: 'm_pin', handled: 'covered', witness: 'pin' }] }] as never))
+    () => [{ consequences: [{ kind: 'aim', aim: 'pin', ended: 'met', by: 'm_pin', handled: 'covered', witness: 'pin' }] }] as never))
       .toEqual({ met: { on: 'Bring the crown up out of the barrow under the beeches.' } });
   });
   // An aim whose first clause says how things stand is told with what it bids the player do (OR-11695: "Your aim now:
@@ -106,7 +106,7 @@ describe('an aim met', () => {
       await t.perform('go(t__rungs,t__foot)');
       return [(t.campaign.history.at(-1)!.consequences ?? []).filter(c => c.kind === 'aim'), told(t)];
     };
-    expect(await walk('not been(party, foot)')).toEqual([[{ kind: 'aim', aim: 't__gone', by: 't__foot',
+    expect(await walk('not been(party, foot)')).toEqual([[{ kind: 'aim', aim: 't__gone', ended: 'met', by: 't__foot',
       handled: 'covered', witness: 'at:t__foot' }], ['Your aim is met.']]);
     expect(await walk('at(party, top)')).toEqual([[], []]);
   });
@@ -117,7 +117,7 @@ describe('an aim met', () => {
       const t = await taken(shaft.replace('not carries(party, pin) toward top', `not knows(party, story) toward ${toward}`));
       return [(t.campaign.history.at(-1)!.consequences ?? []).filter(c => c.kind === 'aim'), told(t).map(l => l.slice(0, 15))];
     };
-    const met = [{ kind: 'aim', aim: 't__gone', by: 't__story', handled: 'covered', witness: 'note:t__story' }];
+    const met = [{ kind: 'aim', aim: 't__gone', ended: 'met', by: 't__story', handled: 'covered', witness: 'note:t__story' }];
     expect([await read('top'), await read('pin'), await read('lane')]).toEqual([[met, ['Your aim is met']],
       [met, ['Your aim is met']], [[], ['Your aim now: B']]]);
   });

@@ -1,5 +1,5 @@
-import { type Objective, type Operator, type Predicate, type Wanted, Bearing, ModuleWriter,
-  QueryIndex } from 'kyr-lang';
+import { type Objective, type Operator, type Predicate, type Wanted, Bearing, KyrObjectives,
+  ModuleWriter, QueryIndex } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { ClockAhead } from './clock-ahead';
 import { ProcessMemo } from './process-memo';
@@ -17,7 +17,7 @@ interface Ends { of: readonly Predicate[]; acts: readonly Operator[]; dated: boo
 // player's. ProcessDays says the stricter thing, that nothing can end it sooner.
 export class ProcessAhead {
   static of(at: ProcessSource, of: Objective): number | undefined {
-    const ends = ProcessMemo.of(at.module, `ends|${of.id}|${at.playerActor}`, () => this.ends(at, of.when));
+    const ends = ProcessMemo.of(at.module, `ends|${of.id}|${at.playerActor}`, () => this.ends(at, KyrObjectives.ending(of)));
     const now = [this.alone(at, ends), this.allowed(at, ends)].filter(x => x !== undefined);
     return now.sort((a, b) => a - b)[0];
   }
@@ -35,7 +35,7 @@ export class ProcessAhead {
       if (!a.requires || !who || names.length > 2 || (site !== undefined && site !== 'site')) { return []; }
       const as = ModuleWriter.conditionCalls(a.requires, c => ({ ...c,
         args: c.args.map(x => (x === who ? party : x === site ? here : x)) }));
-      const not = ProcessNeeds.conjuncts(as).filter(p => !at.world.test(p));
+      const not = ProcessNeeds.parts(at.module, as).filter(p => !at.world.test(p));
       const hour = not.every(p => ClockAhead.turns(at, p) && !ProcessNeeds.reads(p).some(c => c.name === 'at'));
       return not.length && hour ? [{ as, not }] : [];
     });
@@ -43,7 +43,7 @@ export class ProcessAhead {
     return hours.sort((a, b) => a - b)[0];
   }
   private static ends({ module, playerActor }: ProcessSource, when: Predicate): Ends {
-    const of = ProcessNeeds.conjuncts(when).flatMap((p): Predicate[] => p.kind === 'compare' ? [{ kind: 'not', value: p }]
+    const of = ProcessNeeds.parts(module, when).flatMap((p): Predicate[] => p.kind === 'compare' ? [{ kind: 'not', value: p }]
       : p.kind === 'not' && p.value.kind === 'call' ? [p.value] : []);
     const wanted = of.flatMap((p): Wanted[] => Bearing.asked(p, 'up', name => QueryIndex.of(module, name)));
     const acts = module.actions.filter(a => this.brings(a, wanted, playerActor ?? 'party'));

@@ -87,13 +87,19 @@ export class ProcessNeeds {
     ModuleWriter.conditionCalls(p, call => { into.push(call); return call; });
     return into;
   }
-  // A condition's parts under its ands.
+  // A condition's parts under its ands, the names an author gave parts of it said out (Bearing.opened): one named and
+  // one written out have the same (OR-11678). A shared word (holding, dark, able) is no author's short for something:
+  // it stays the word its readers look for. To be read.
+  static parts(module: Module, p: Predicate | undefined): Predicate[] {
+    return p ? this.conjuncts(Bearing.opened(p, name => name.includes('__') ? QueryIndex.of(module, name) : undefined))
+      : [];
+  }
+  // A condition's parts under its ands, as they are written.
   static conjuncts(p: Predicate | undefined): Predicate[] {
     return !p ? [] : p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : [p];
   }
   // The calls a condition needs to hold, not under a "not".
-  static atoms(e: Predicate): Call[] {
-    if (e.kind === 'call') { return [e]; }
-    return e.kind === 'and' ? [...this.atoms(e.left), ...this.atoms(e.right)] : [];
+  static atoms(module: Module, p: Predicate | undefined): Call[] {
+    return this.parts(module, p).flatMap(x => x.kind === 'call' ? [x] : []);
   }
 }
