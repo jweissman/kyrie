@@ -3,6 +3,7 @@ import type { Frame } from '../creation/protocol';
 import type { Offered } from '../presentation/offer';
 import { Attending } from '../presentation/attending';
 import { Doable } from '../presentation/doable';
+import { Obligations } from '../presentation/obligations';
 import { DoableJourneys } from '../presentation/doable-journeys';
 import type { MenuNode } from './menu-tree';
 import { PlaceMarks } from './place-marks';
@@ -56,8 +57,20 @@ export class RestingPage {
     return !!c.command?.startsWith('focus:page:') || ways.has(c.id) || ways.has(c.command ?? '');
   }
   golden(c: Choice): boolean { return PlaceMarks.tone(this.menu, c) === 'gold'; }
-  // What gives its place among the four to nothing: the aim's gold, a danger.
-  stays(c: Choice): boolean { return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? ''); }
+  // What gives its place among the four to nothing: the aim's gold, a danger, and what will not wait.
+  stays(c: Choice): boolean {
+    return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? '') || c === this.pressing;
+  }
+  // The first of what the engine offers because it will not wait (Obligations.urgent: an answer owed, a favour with its
+  // hours). An arm with eight hours to be saved had led the page in the dark, and once a torch was lit gave its row to
+  // the ways on and lay under "People, things and time" (impatient-presser-v3-7, P40 and P41; OR-11891).
+  private get pressing(): Choice | undefined {
+    return this.once('pressing', () => {
+      const n = (this.frame.leaf.glance?.offer?.primary ?? [])
+        .findIndex(o => o.whys?.some(w => Obligations.urgent.includes(w)));
+      return n < 0 ? undefined : this.led[n]?.[0];
+    });
+  }
   // The row one of the four is: the menu's own choice that does it, else the act as offered, done by its command, or by
   // the map where it is a journey beyond the hex (Doable's chart: from the middle of a road, OR-10553).
   static chosen(frame: Seen, all: Choice[], o: Offered): Choice {

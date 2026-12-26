@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { FourSeats } from '../../src/frame/four-seats';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { OnwardRows } from '../../src/frame/onward-rows';
 import { PlaceRest } from '../../src/frame/place-rest';
 import { RestingPage } from '../../src/frame/resting-page';
 import { Narrator } from '../../src/presentation/narrator';
@@ -10,7 +11,7 @@ import { Tiny } from '../support/tiny';
 // Who has the resting page's four rows is one list of claims over the engine's offer (FourSeats; DR-429, OR-11507):
 // which gives way to which is read in the list and nowhere else, and a row the four have is on no page after them.
 describe('the resting page\'s four rows', () => {
-  const page = async () => {
+  const page = async (more = '') => {
     const t = await Tiny.start(`
       Place green "the green" is room outdoors.
       Place mill "the mill" is room outdoors.
@@ -20,6 +21,7 @@ describe('the resting page\'s four rows', () => {
       Company party "You" of 1 at green.
       Item bell "a brass bell" is jeweled_box at green.
       Objective on when not been(party, mill) toward mill "Go to {mill}.".
+      ${more}
       Goal false.`, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
     t.follow('on');
     const screen = ScreenModel.build(t.campaign), leaf = Narrator.leaf(t.campaign, screen), frame = { screen, leaf };
@@ -43,5 +45,17 @@ describe('the resting page\'s four rows', () => {
     const at = await page();
     expect(at.led).toBe(at.led);
     expect(FourSeats.of(at)).toEqual(FourSeats.of(at));
+  }, 20000);
+  // An arm with eight hours to be saved had given its row to the ways on once a torch was lit (OR-11891).
+  it('keep a row for what will not wait, however many ways there are to take', async () => {
+    const at = await page(['one', 'two', 'three'].map(n => `
+      Place room_${n} "the ${n} field" is room outdoors.
+      Passage way_${n} "the ${n} gate" is path between green and room_${n}.`).join(''));
+    const glance = at.frame.leaf.glance!, offer = glance.offer!;
+    glance.onward = ['one', 'two', 'three'].map(n => `exit:t__room_${n}`);
+    const four = () => FourSeats.of(new RestingPage(at.frame, at.menu, 1)).four.map(c => c.id);
+    expect(four()).not.toContain('t__bell#look');
+    offer.primary = offer.primary.map(o => o.choice === 't__bell#look' ? { ...o, whys: ['favour'] } : o);
+    expect(four()).toEqual(['exit:t__mill', 't__bell#look', OnwardRows.id]);
   }, 20000);
 });

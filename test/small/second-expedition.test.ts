@@ -110,4 +110,22 @@ describe('the second expedition', () => {
     await t.play('^Ask Swein Pendle about');
     expect(T.told(t)).toMatch(/I go down with you, for nothing/);
   });
+  // Carried up and taken about the town and down again, the hurt man had not been spoken of once (OR-11890).
+  it('hears from him in the town, and sees him turn home where it goes down again; the Company pays after', async () => {
+    const t = await T.second({ hailed: true });
+    await down(t); await go(t, 'oak_ud_d');
+    await t.play('^Ask (him|Swein Pendle) to come with you');
+    await go(t, 'oak_ud_c', 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green');
+    expect(T.told(t)).toMatch(/'Take me to Finnan's,' says Swein Pendle, leaning on you\./);
+    const coin = T.n(t, 'quantity', 'party', 'gold');
+    await go(t, 'oak_shrine', 'oak_green');
+    expect(T.told(t)).not.toMatch(/Take me to Finnan's/);
+    await go(t, 'oak_ud', 'oak_ud_a');
+    expect(T.told(t)).toMatch(/'Not down there again,' says Swein Pendle, and turns back for Finnan's/);
+    expect([t.where('t__oak_overdue'), T.holds(t, 'following', 't__oak_overdue', 'party')])
+      .toEqual(['t__oak_taproom', false]);
+    await go(t, 'oak_ud', 'oak_green', 'oak_taproom');
+    expect(T.told(t)).toMatch(/'Swein Pendle came in on a stick,' says Finnan/);
+    expect(T.n(t, 'quantity', 'party', 'gold')).toBe(coin + 20);
+  });
 });

@@ -314,6 +314,16 @@
     Assert {t}_saved(party). Assert {t}_hail(party). Retract following({lost}, party). Retract acceptsEscort({lost}, party).
     Increase quantity(party, gold) by 20. Increase deedsFor(party, {t}_co) by 2. Increase standingWith({keeper}, party) by 2.
     Set standingWith({lost}, party) to 6. Set {t}_saved_at(party) to watch(clock). }
+  // Seen in the town before the house is come to, he says where he is to go; and taken back down with it unsaid, he
+  // turns home at the mouth of the deep by himself, and the Company pays when it is next come to. The player who had
+  // carried him up was told nothing of him from the town to the next descent (impatient-presser-v3-7, P95; OR-11890).
+  Relation {t}_sighted(group). Relation {t}_unpaid(group).
+  Rule {t}_in_sight when following({lost}, party) and at(party, {t}_green) and not {t}_sighted(party) says "'Take me to {keepername}'s,' says {lostname}, leaning on you." said by {lost} { Assert {t}_sighted(party). }
+  Rule {t}_turns_home when following({lost}, party) and {t}_sighted(party) and at(party, ?r) and deepLevelOf(?r, ?l) says "'Not down there again,' says {lostname}, and turns back for {keepername}'s on a stick." said by {lost} {
+    Assert {t}_saved(party). Assert {t}_hail(party). Assert {t}_unpaid(party). Retract following({lost}, party). Retract acceptsEscort({lost}, party).
+    Assert at({lost}, {house}). Set standingWith({lost}, party) to 6. Set {t}_saved_at(party) to watch(clock). }
+  Rule {t}_paid_late when {t}_unpaid(party) and at(party, {house}) says "'{lostname} came in on a stick,' says {{keeper}}, and counts twenty coin out of the Company's box." said by {keeper} {
+    Retract {t}_unpaid(party). Increase quantity(party, gold) by 20. Increase deedsFor(party, {t}_co) by 2. Increase standingWith({keeper}, party) by 2. }
   Rule {t}_mended when {t}_saved(party) and hobbled({lost}) and watch(clock) >= {t}_saved_at(party) + 144 { Retract hobbled({lost}). Assert willing({lost}, party). }
   Topic {t}_owed with {lost} "Ask {{lost}} about {farname}" when {t}_saved(actor) once {
     Says "'The others went on to {farname}, and did not come back,' says {lostname}. 'When my leg mends, I go down with you, for nothing.'".

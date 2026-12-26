@@ -148,6 +148,8 @@ unchanged: would a player willingly make a fifth expedition?
   OR-11889). A blind player's failed run of 26 December came down to these: seven of its nine faults.
 - **Told where it happens:** what a wand or a draught did, on the page it was used from; a light that ran out, as the
   fight in the dark begins; the hit points a level gave (OR-11887, OR-11888, OR-11884).
+- **What will not wait keeps its row,** light or dark; and the hurt man carried up from below is heard of in the town, and
+  turns home by himself where the company goes down again (OR-11890, OR-11891).
 
 ## Next to land
 
