@@ -1,5 +1,4 @@
 import { ModuleWriter, type Change, type World } from 'kyr-lang';
-import { CreatureFacts } from './creature-facts';
 import type { TickHost } from './campaign-tick';
 
 // A company searched by whoever took it, given its things back, or given up all that was taken (belongings.kyr's
@@ -14,9 +13,7 @@ export class Searches {
       ...this.said(world, 'givesBack').flatMap(([by, company]) => this.returned(world, by, company, false)),
       ...this.said(world, 'yieldsUp').flatMap(([by, company]) => this.returned(world, by, company, true))];
     if (!changes.length) { return; }
-    const next = world.apply(changes), { definition, creatures } = host.tickState;
-    CreatureFacts.commitMoney(world, next, definition.actors, creatures);
-    host.commitWorld(next);
+    host.commitPaid(world.apply(changes));
   }
   private static said(world: World, name: string): [string, string][] {
     return world.related(name).map(r => r.args as [string, string]);

@@ -6,7 +6,6 @@ import { Expressions } from '../rules/expressions';
 import { RandomStreams } from '../rules/random-streams';
 import { Agency } from './agency';
 import { ActionTime } from '../time/action-time'; import { EventDelta } from '../record/event-delta';
-import { CreatureFacts } from './creature-facts';
 import { Planner } from './planner';
 import { ModuleLine, ModuleWriter, World, KeyedReads, Reads, WorldReads, type Call, type Change, type LineMark,
   type Module, type Operator, type Predicate, type WorldRule, type WorldState, KyrObservations } from 'kyr-lang';
@@ -18,7 +17,7 @@ import { RulePass, type Wakes, type Asleep } from './rule-pass';
 import { RuleHolds, type Held } from './rule-holds';
 import { RuleTimers, type Timer } from './rule-timers';
 import { BegunRules } from './begun-rules';
-import { RuleTelling } from './rule-telling';
+import { RuleTelling, type RuleTold } from './rule-telling';
 import type { CampaignDefinition } from './definition';
 import type { CreatureStore } from '../creature-store';
 
@@ -35,9 +34,18 @@ interface Idle {
   reads: string[]; held?: string[]; part?: Predicate; stamped?: number[]; module?: WeakRef<Module>; mark?: LineMark;
   timer?: Timer;
 }
-export interface TickHost {
-  readonly world: World; readonly module: Module; readonly playerActor: string | undefined;
+// What the settling of the world's rules asks of whoever runs them (CampaignTick.rules; OR-11898): the world, its bound
+// rules, and a firing's world taken as the host's own, whoever it paid paid (commitPaid). The clock and the watch's
+// dice are facts of the world by then (CampaignTick.clock). Who plays, and what they were told, are asked only where
+// somebody does: with nobody playing, no rule is heard, and one that waits on the company waits.
+export interface RuleHost {
+  readonly world: World; readonly module: Module; readonly playerActor?: string | undefined;
   readonly partyIds?: readonly string[];
+  readonly tickState?: { readonly current: RuleTold };
+  commitPaid(world: World): void;
+}
+export interface TickHost extends RuleHost {
+  readonly playerActor: string | undefined;
   readonly operators: Operators;
   readonly tickState: { definition: CampaignDefinition; creatures: CreatureStore;
     current: { seed: string; elapsed: number; minutes?: number; world: WorldState;
@@ -149,7 +157,7 @@ export class CampaignTick {
   // Tessary Owes' W10, the black wall that shut a watch late). began is the world as the watch began, before anyone
   // acted in it: what the company perceived then it heard said in the watch (see heard).
   // rules: those asked, the module's by default (a game begun asks those that say nothing: CampaignAssembly.begin).
-  static rules(host: TickHost, happenings: Happening[], began: World = host.world,
+  static rules(host: RuleHost, happenings: Happening[], began: World = host.world,
     rules: readonly WorldRule[] = host.module.rules ?? []) {
     this.pass(host, rules, false, { happenings, began });
     this.pass(host, rules, true, { happenings, began });
@@ -218,7 +226,7 @@ export class CampaignTick {
   // One pass over the rules in their order (again: the upkeep and the late), asking only those a write has woken (see
   // RuleWakes): what a rule writes may wake one after it, read again from the world it left. A sweep that wrote is
   // followed by one over the rules that settle (Rules settle), not yet fired, to the pass's fixed point (OR-7793).
-  private static pass(host: TickHost, rules: readonly WorldRule[], again: boolean,
+  private static pass(host: RuleHost, rules: readonly WorldRule[], again: boolean,
     { happenings, began }: { happenings: Happening[]; began: World }) {
     let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
     // Those not asleep read off the rules filed nowhere, the woken and the timed (RuleWakes' awake), in their order:
@@ -250,7 +258,7 @@ export class CampaignTick {
           ?? RulePass.rest(rules, again, i);
     }
   }
-  private static each(host: TickHost, passed: readonly WorldRule[], at: { happenings: Happening[]; began: World }) {
+  private static each(host: RuleHost, passed: readonly WorldRule[], at: { happenings: Happening[]; began: World }) {
     let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
     // Swept again while a sweep wrote, over the rules that settle, each writing once a pass (OR-7793).
     for (let wrote = true, sweep = 0, fired = new Set<WorldRule>(); wrote; sweep++) {
@@ -346,7 +354,7 @@ export class CampaignTick {
     const reads = this.idle.get(rule)?.reads ?? Reads.names(world.module, [rule.when]);
     return !world.agrees(reads, since.stamped(reads));
   }
-  private static fire(host: TickHost, rule: WorldRule, happenings: Happening[],
+  private static fire(host: RuleHost, rule: WorldRule, happenings: Happening[],
     { began, since }: { began: World; since?: World }) {
     // A rule said within an area waits for the company to be there: news of the city is told, and done, when the
     // company comes up from under the sea (What Tessary Owes' W1, the Road's F9). One only heard within it happens
@@ -366,20 +374,18 @@ export class CampaignTick {
       // Hessel's friction 6, which kept its own rule for it).
       const prior = host.world, next = Journey.along(prior, prior.apply(this.yielding(host, rule, effects)),
         host.playerActor);
-      // The company's state read only for a rule that fires: of a thousand asked a watch, a handful do (AX-10).
-      const { definition, creatures } = host.tickState;
-      CreatureFacts.commitMoney(prior, next, definition.actors, creatures);
       // The world itself is kept, not a copy of its facts, which the next reading of the world would build again
       // from every fact (Mission 15's profile: most of a command's time in a country of several regions).
-      host.commitWorld(next);
+      host.commitPaid(next);
       if (!rule.say && !CampaignTick.witness) { continue; }
       // Each binding has its own identity for the trace and for whoever hears the rule.
       const instance = Object.keys(binding).length ? `${rule.id}@${Object.values(binding).join(',')}` : rule.id;
       CampaignTick.witness?.(instance, next.changes(prior));
-      if (!rule.say || RuleTelling.holds(host, rule, instance, { prior, next })) { continue; }
+      const told = host.tickState?.current;
+      if (!rule.say || !told || RuleTelling.holds(told, rule, instance, { prior, next })) { continue; }
       if (this.heard(host, rule, [began, prior, next], binding)) {
         // An ending is told with any other that held where it was reached, as it was, for the journeys to warn of.
-        happenings.push(Happenings.heard(instance, RuleTelling.of(host, rule, instance), rule,
+        happenings.push(Happenings.heard(instance, RuleTelling.of(told, rule, instance), rule,
           { prior, next, effects, player: host.playerActor, binding, you: Membership.you(host) }));
       }
     }
@@ -390,7 +396,7 @@ export class CampaignTick {
   // beside her, as did one near her in the watch her routine moved her, and its latch spent it unheard (the Grand
   // Tour's friction 2, GTR-02). What the company perceived in none of them it did not hear: that is news, told later.
   // One near a variable (`Rule r near ?who`) is heard near whoever its binding gives (Wapshott's Circus friction 3).
-  private static heard(host: TickHost, rule: WorldRule, worlds: World[],
+  private static heard(host: RuleHost, rule: WorldRule, worlds: World[],
     binding: Record<string, string> = {}): boolean {
     const player = host.playerActor, place = rule.place?.startsWith('?') ? binding[rule.place] : rule.place;
     if (!player || !worlds.at(-1)!.test(ModuleWriter.call('able', player))) { return false; }
@@ -407,7 +413,7 @@ export class CampaignTick {
   // routine: Rupert, asked to come and tell his mother, walked off to the King's Bath at two, the Banns at Hessel's
   // friction 5, whose forty routines each said "and not following") does not take them anywhere else. One that ends
   // the following (Gosse's bear put back in her pen) does.
-  private static yielding(host: TickHost, rule: WorldRule, effects: Change[]): Change[] {
+  private static yielding(host: RuleHost, rule: WorldRule, effects: Change[]): Change[] {
     const player = host.playerActor, world = host.world, ties = ['following', 'travelsWith'];
     const held = ties.filter(t => world.relates(t));
     if (!player || !held.length || effects.some(c => ties.includes(c.call.name))) { return effects; }
