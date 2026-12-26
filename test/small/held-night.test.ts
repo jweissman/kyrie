@@ -24,6 +24,9 @@ describe('what is undertaken, read every night', () => {
     const now = HeldNight.read(Undertook.lives);
     expect(HeldNight.short(now, now)).toEqual([]);
     expect(HeldNight.short(now, { ...now, over: 50, empty: 20 })).toEqual(['over: 33, kept 50', 'empty: 33, kept 20']);
+    // Three in a hundred more may be lost before the night is red; an untrue word, never one.
+    expect(HeldNight.short({ ...now, lost: 5, untrue: 1 }, { ...now, lost: 2, untrue: 0 })).toEqual(['untrue: 1, kept 0']);
+    expect(HeldNight.short({ ...now, lost: 6 }, { ...now, lost: 2 })).toEqual(['lost: 6, kept 2']);
     const said = HeldNight.table(Undertook.lives, now, now);
     expect(said).toContain('- s0 warrior, "Find the bell." (the_tower): 8 cistern: said without a reason');
     expect(said).toContain('stopped after 16 (step 6, wait 10): the page led nowhere');
