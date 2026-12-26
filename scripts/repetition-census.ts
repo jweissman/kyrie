@@ -152,11 +152,12 @@ export class RepetitionCensus {
     let said: Said = r.said('look');
     for (let n = 0; n < (w.lines ? lines.length : w.steps) && !said.end; n++) {
       const since = s.campaign.history.length, bands = this.bands(s);
-      // The four, less a focus's own controls (focus:place, a talk's Take your leave; focus:page, its Something else…):
-      // ways about the page, standing in every talk by design, never an offer passed over.
+      // The four, less a focus's own controls (a talk's Take your leave, focus:place or the leave taken of someone,
+      // take_leave; focus:page, its Something else…): ways about the page, standing in every talk by design, never an
+      // offer passed over (the s0 wanderer had gone through Levan's talk page by page for twelve turns).
       // Nor a list the engine hints as one (more than the four: a store's wares), which stands by design while its
       // things are sold one by one.
-      const led = said.offer.primary.filter(o => !o.id.startsWith('focus:'));
+      const led = said.offer.primary.filter(o => !/^(focus:|take_leave\()/.test(o.does ?? o.id));
       const at = said.at ?? '', four = led.length > 4 ? [] : led.map(o => o.label);
       const aimed = this.aimed(r, said);
       been.add(at);
