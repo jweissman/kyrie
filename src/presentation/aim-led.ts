@@ -147,8 +147,7 @@ export class AimLed {
     // one whose fight its own row would ask of again (Guarded.dreading): from beside the shaft bottom s4's warrior was
     // led to the winze's foot for the ore bin, whose row asked there, and back for the shaft's (25 December).
     const first = led ?? KnownWays.first(campaign, here, id => !recall.been(id) && !grave.has(id)
-      && SiteOutsides.siteOf(byId, id) === site && !Guarded.beyond(campaign, id) && !Guarded.dreaded(campaign, id)
-      && !Guarded.dreading(campaign, id), { able: true });
+      && SiteOutsides.siteOf(byId, id) === site && !Guarded.refused(campaign, id), { able: true });
     if (first === undefined || (first === recall.came && this.round(c, !!led))) { return undefined; }
     return ways.find(x => x.kind === 'way' && !!x.exit && c.to(x) === first && !AimAnswer.risky(x));
   }

@@ -741,6 +741,24 @@ Feature: Aims and the gold thread
     Test: leads on to the hands that would do there, from each room on the way
     Sources: OR-11544
 
+  Scenario: An aim that waits, its hands hired or none to ask, leads to each room of its own site not yet seen, before other work
+    Spec: test/small/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads to each room of its site known of and not yet seen, before other work, and to none again
+    Sources: OR-11621; DR-423
+
+  Scenario: No room of the site is led to past what is beyond the company, nor any before whoever would come along
+    Spec: test/small/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads to no room past what is beyond the company, and to whoever would come before any
+    Sources: OR-11621; DR-423
+
+  Scenario: Before a way into what is beyond the company, the gold leads back to the rooms of the site not yet seen
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads back to the rest of the site from before what is beyond the company, to a room further in than any it knows
+    Sources: OR-11621
+
   Scenario: An aim set aside because it waited is taken up again first once someone has come along, by the player's own press
     Spec: test/small/aim-again.test.ts
     In: an aim set aside because it waited

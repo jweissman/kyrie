@@ -44,18 +44,31 @@ describe('an aim beyond the company as it stands', () => {
     await t.play('To the yard');
     expect(gold(t)).toEqual([]);
   }, 30000);
-  it('leads home from nowhere that has a way not yet taken led from it', async () => {
-    const t = await at('Place side "the robing-room" is room within barrow at 3, 0 indoors. '
-      + 'Passage arch "the low arch" is door between mouth and side.');
-    // The dead met in their hall and left there: the aim waits, and the side room is still to be gone to.
+  // Its own site first (OR-11621): in three led lives of twenty, its hands hired and still too few, an undertaking had
+  // been set aside for work elsewhere with rooms of its site known of, open and never seen.
+  const side = `Place robing "the robing-room" is room within barrow at 3, 0 indoors.
+    Place nook "the bone-nook" is room within barrow at 3, 1 indoors.
+    Passage arch "the low arch" is door between mouth and robing. Passage slot "the slot" is door between mouth and nook.`;
+  // The dead met in their hall and left there: the aim waits.
+  const met = async (more: string) => {
+    const t = await at(more);
     await t.play('To the hall of bones');
     await t.play('To the barrow\'s mouth');
-    expect(t.glance.continuance?.said).toEndWith(AimGrown.more);
-    expect(t.glance.acts.map(a => a.label)).toContain('To the robing-room');
-    expect(gold(t)).toEqual([]);
-    await t.play('To the robing-room');
+    return t;
+  };
+  it('leads to each room of its site known of and not yet seen, before other work, and to none again', async () => {
+    const t = await met(`${side} ${ask}`), led: string[] = [];
+    expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} There is more of the barrow to be seen first.`);
+    for (let i = 0; i < 3; i++) { led.push(...gold(t)); await t.play(led.at(-1)!); }
+    expect(led.toSorted()).toEqual(['To the barrow\'s mouth', 'To the bone-nook', 'To the robing-room']);
+    expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
     await t.play('To the barrow\'s mouth');
-    expect(gold(t)).toEqual(['Enter Holm']);
+    expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
+  }, 30000);
+  it('leads to no room past what is beyond the company, and to whoever would come before any', async () => {
+    const past = `Place crypt "the crypt" is room within barrow at 2, 2 indoors. Passage steps "the steps" is stair between hall and crypt.`;
+    expect(gold(await met(`${past} ${ask}`))).toEqual(['Resolve to ask at the smithy']);
+    expect(gold(await met(`${side} ${told}`))).toEqual(['Enter Holm']);
   }, 30000);
   it('leads to another aim held that has a step to take now, first of the four, and says so', async () => {
     const t = await at(ask);

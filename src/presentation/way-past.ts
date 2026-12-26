@@ -53,15 +53,21 @@ export class WayPast {
   // The first place on the way by the fewest legs that goes into no such band, over ways that stand open; where a way
   // at a risk will do (risky), never one from here into a place to avoid.
   static round(campaign: CampaignView, here: string, to: (id: string) => boolean,
-    { avoid, risky }: { avoid?: ReadonlySet<string>; risky?: boolean } = {}): string | undefined {
-    const graph = KnownWays.graph(campaign), first = new Map<string, string>([[here, here]]);
+    over: { avoid?: ReadonlySet<string>; risky?: boolean } = {}): string | undefined {
+    return this.clear(campaign, here, to, over)?.[0];
+  }
+  // The places on that way, the first first, by no leg the one who asks shuns.
+  static clear(campaign: CampaignView, here: string, to: (id: string) => boolean, { avoid, risky, shuns }:
+    { avoid?: ReadonlySet<string>; risky?: boolean; shuns?: (leg: { to: string; oneWay: boolean }) => boolean } = {}):
+    string[] | undefined {
+    const graph = KnownWays.graph(campaign), by = new Map<string, string[]>([[here, []]]);
     for (const open = [here]; open.length;) {
-      const at = open.shift()!;
-      if (at !== here && to(at)) { return first.get(at); }
+      const at = open.shift()!, on = by.get(at)!;
+      if (at !== here && to(at)) { return on; }
       for (const w of graph.get(at) ?? []) {
-        if ((risky ? w.status === 'needs' : w.status !== 'open') || first.has(w.to) || (at === here && avoid?.has(w.to))
-          || Guarded.dreading(campaign, w.to)) { continue; }
-        first.set(w.to, at === here ? w.to : first.get(at)!);
+        if ((risky ? w.status === 'needs' : w.status !== 'open') || by.has(w.to) || (at === here && avoid?.has(w.to))
+          || Guarded.dreading(campaign, w.to) || shuns?.(w)) { continue; }
+        by.set(w.to, [...on, w.to]);
         open.push(w.to);
       }
     }

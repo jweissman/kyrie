@@ -2,9 +2,13 @@ import { EntityIndex } from 'kyr-lang';
 import { AimBesides } from './aim-besides';
 import { AimCare } from './aim-care';
 import { AimAnswer, type Aimed, type Ended, type Said } from './aim-answer';
+import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
 import { AimGrown } from './aim-grown';
+import { AimHurt } from './aim-hurt';
+import { AimStride } from './aim-stride';
 import { CompanyBed } from './company-bed';
+import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
@@ -12,6 +16,7 @@ import { HeldLead } from './held-lead';
 import { LedAgain } from './led-again';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
+import { SiteOutsides } from './site-outsides';
 import { WayPast } from './way-past';
 
 // A company told that what its aim goes to is beyond it as it stands, "more hands, or more seasoning, first", is led to
@@ -22,6 +27,8 @@ import { WayPast } from './way-past';
 // - else someone it knows of who would, by having met them or been told of them (CompanyRecall.where), and can pay: the
 //   way to where they are, before any other aim (OR-11544: fourteen led lives of twenty set the undertaking they had
 //   chosen aside for other work with the one who was looking for work at the inn told to them from their first page);
+// - a room of the aim's own site known of and not yet seen, by ways that stand open and through nothing beyond the
+//   company (unseen; OR-11621: three of the same twenty lives had gone off to other work with such rooms behind them);
 // - another aim held that has a step to take now (HeldLead.open): the seasoning, taken up in its place, the one that
 //   waits set aside and gone back to after (Pursuit.follow);
 // - a way on from here not yet taken, into no fight beyond the company (a fight it would likely win is the seasoning
@@ -43,6 +50,8 @@ export class AimMeanwhile {
     if (!said || !(told.stop ?? told.continuance?.need)) { return undefined; }
     const hands = this.hands(aim, told, { said });
     if (hands) { return hands; }
+    const unseen = this.unseen(aim, told, said);
+    if (unseen) { return unseen; }
     const other = HeldLead.instead(campaign, screen);
     if (other) {
       return AimAnswer.taking(other, AimBesides.of(told.acts), `${said} There is other work in hand meanwhile.`);
@@ -60,13 +69,52 @@ export class AimMeanwhile {
   // From a room whose way on comes to such a stop, the stop said as it was there: the same hands (OR-11544: told in the
   // barrow's cross-chamber to ask one at the inn, the way out gold, s0's wizard came into the long passage, nothing
   // gold there, and went to and fro between the two).
-  static past(aim: AimCase, at: Ended, told: Said): Said { return at.hands ? this.hands(aim, told, at) ?? told : told; }
+  static past(aim: AimCase, at: Ended, told: Said): Said {
+    return at.hands ? this.hands(aim, told, at) ?? this.unseen(aim, told, at.said) ?? told : told;
+  }
   // Someone here, or the way to someone known of; asked: whom to ask is said already.
   private static hands(aim: AimCase, told: Aimed, { said, hands }: Ended): Said | undefined {
     const hand = this.hand(aim);
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
     const known = this.known(aim);
     return known && this.sent(aim, told, known.step, hands === 'asked' ? said : `${said} ${known.said}`);
+  }
+  // A room of the aim's own site that the company knows of and has not seen, the nearest first, by ways that stand open
+  // and through nothing beyond it or that it could lose to: what is met there is the seasoning. A room seen is done
+  // with, so that each step comes nearer one or ends there. Into a fight it should win, first and never gold.
+  private static unseen(aim: AimCase, told: Aimed, stands: string): Said | undefined {
+    const { screen } = aim, { grave } = AimAnswer, ways = this.untrodden(aim);
+    const on = this.toUnseen(aim, new Set(ways.map(c => aim.to(c)))), first = ways.find(c => on && aim.to(c) === on[0]);
+    if (!on || !first) { return undefined; }
+    const step = AimStride.of(screen, aim.stand.ways, { step: first, cands: aim.open, grave, on }) ?? first;
+    // Badly hurt, a rest or the way to a bed instead, as before any way into what is not yet seen (AimHurt).
+    const rest = AimHurt.rested(aim.campaign.playerActor, screen,
+      { acts: told.acts, cands: aim.cands, world: aim.stand, chosen: true }, () => aim.care().bed);
+    if (rest) { return rest; }
+    const { byId } = EntityIndex.of(aim.campaign.module.entities), site = SiteOutsides.siteOf(byId, on.at(-1)!)!;
+    const said = `${stands} There is more of ${byId.get(site)!.name} to be seen first.`;
+    const led = AimGrown.led(told.acts, step, said);
+    return !AimAnswer.risky(step) ? led : { acts: AimAnswer.ungilded(led.acts),
+      continuance: { kind: 'led', witness: step.choice, need: true, said } };
+  }
+  // The ways on from here that could be led to one by: into no fight that asks again, nor the dark, nor by a drop it
+  // could not come back by; nor straight back by the way the gold has just brought it in, nothing new seen since.
+  private static untrodden(aim: AimCase): Candidate[] {
+    const { campaign, here } = aim, led = LedAgain.of(campaign);
+    return aim.open.filter(c => c.kind === 'way' && !!c.exit && !c.barred && !aim.dark(c)
+      && !c.marks.some(m => !!m.ask || m.kind === 'one-way') && !led.back(campaign, here, c.command));
+  }
+  // The places on the way to the nearest such room, the first of them one of those (by).
+  private static toUnseen(aim: AimCase, by: ReadonlySet<string | undefined>): string[] | undefined {
+    const { campaign, screen, here, lead } = aim, { byId } = EntityIndex.of(campaign.module.entities);
+    const recall = CompanyRecall.of(campaign), sites = AimAside.sites(campaign, lead.next);
+    return WayPast.clear(campaign, here, id => sites.has(SiteOutsides.siteOf(byId, id) ?? '') && !recall.been(id)
+      && !CompanySenses.heardOnly(campaign, id), {
+      avoid: new Set(screen.exits.map(e => e.destination.id).filter(id => !by.has(id))),
+      shuns: this.shuns.bind(this, aim) });
+  }
+  private static shuns({ campaign }: AimCase, { to, oneWay }: { to: string; oneWay: boolean }): boolean {
+    return oneWay || Guarded.refused(campaign, to);
   }
   // The way there gold; or said, and not led, where it is straight back out by the way the gold has just brought the
   // company in (gold-rounds, s7's commoner: into the barrow's forecourt, and back out to the one waiting at the stair).

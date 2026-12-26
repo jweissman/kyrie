@@ -66,6 +66,18 @@ describe('gold on through a site\'s rooms been to', () => {
       expect(golden(await at(chute, ''))).toEqual([expect.stringMatching(/pit/)]);
     }
   });
+  // To come to a room further in that no way it knows of goes to (OR-11621): five rooms of the barrow unseen behind the
+  // black pool, s0's warrior was led by nothing there, the pit of bones the first of her rows, and fell in it.
+  it('leads back to the rest of the site from before what is beyond the company, to a room further in than any it knows', async () => {
+    const t = await Tiny.start(hold().replace('  Company party', `
+  Place pit "the pit" is room within hold at 1, 2 underground. Place den "the den" is room within hold at 1, 3 underground.
+  Passage chute "the chute" is shaft between crack and pit. Passage gap "the gap" is path between pit and den.
+  Person bears "the bears" at pit { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair pit. }
+  Company party`).replace('when not brought(jar) toward jar', 'when not been(party, den) toward hold'),
+    { horizon: ['probing', 'inhabitants'] });
+    await t.follow('jar').play('To the hall', 'To a spy-crack');
+    expect(golden(t)).toEqual([expect.stringMatching(/hall/)]);
+  });
   // A map's cross at the fallen stones, searched and nothing there: the rest of the woods had led out to their edge,
   // and the edge back to the stones, the place the aim names, seven times over (OR-11102, tazegoze's cleric).
   it('leads out of the room the aim names toward the rest of the site once, not back to it and out again', async () => {
