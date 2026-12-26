@@ -303,8 +303,11 @@ export class TemplateShapes {
     }
     if (Array.isArray(v)) { return v.map(x => this.renumbered(x, back)); }
     if (v && typeof v === 'object') {
-      return Object.fromEntries(Object.entries(v).map(([k, x]) => [this.renumbered(k, back) as string,
-        this.renumbered(x, back)]));
+      const out: Record<string, unknown> = {};
+      for (const k in v) {
+        out[this.renumbered(k, back) as string] = this.renumbered((v as Record<string, unknown>)[k], back);
+      }
+      return out;
     }
     return v;
   }
@@ -327,8 +330,11 @@ export class TemplateShapes {
     }
     if (Array.isArray(v)) { return v.map(x => this.walk(x, marks, used)); }
     if (v && typeof v === 'object') {
-      return Object.fromEntries(Object.entries(v).map(([k, x]) => [this.filled(k, marks, used),
-        this.walk(x, marks, used)]));
+      const out: Record<string, unknown> = {};
+      for (const k in v) {
+        out[this.filled(k, marks, used)] = this.walk((v as Record<string, unknown>)[k], marks, used);
+      }
+      return out;
     }
     return v;
   }

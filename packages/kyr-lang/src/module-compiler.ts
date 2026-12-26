@@ -12,6 +12,7 @@ import { ModulePositions } from './module-positions';
 import { SceneMap } from './scene-map';
 import { Guards } from './guards';
 import { Makings } from './makings';
+import { QueryCycles } from './query-cycles';
 import type { Making } from './world-definition';
 import { Settling } from './settling';
 import { BoundVariables } from './bound-variables';
@@ -99,7 +100,7 @@ export class ModuleCompiler {
   }
   // Relations, measures and queries: well-typed, and no query defined in terms of itself.
   private signaturesOf(module: Module) {
-    const { relations, measures, queries } = this.added ?? module;
+    const { relations, measures, queries } = this.added ?? module, cycles = new QueryCycles(module);
     for (const [index, signature] of [...relations, ...measures].entries()) {
       signature.types.forEach((type, i) => this.kind(module, type,
         index < relations.length && !this.added ? this.positions?.type(index, i) : undefined));
@@ -110,7 +111,7 @@ export class ModuleCompiler {
       const bindings = Object.fromEntries(query.parameters.map(p => [p.name, p.type]));
       query.parameters.forEach(p => p.type === 'number' || this.kind(module, p.type));
       this.predicate(module, query.body, bindings);
-      this.acyclic(module, query.name, []);
+      cycles.refuse(query.name);
     }
     VerbDeclarations.check(module, name => this.kind(module, name), (c, b) => this.change(module, c, b));
   }
@@ -382,20 +383,5 @@ export class ModuleCompiler {
       id => (own[id] ? undefined : this.lookup?.entities.get(id)));
     try { makes.changes.forEach(c => { this.change(module, c, own); }); }
     catch (error) { throw Makings.said(error); }
-  }
-  private acyclic(module: Module, name: string, stack: string[]) {
-    if (stack.includes(name)) { throw new Error(`Recursive query ${[...stack, name].join(' -> ')}`); }
-    const query = module.queries.find(q => q.name === name)!;
-    for (const dependency of this.dependencies(query.body)) {
-      if (module.queries.some(q => q.name === dependency)) { this.acyclic(module, dependency, [...stack, name]); }
-    }
-  }
-  private dependencies(predicate: Predicate): string[] {
-    if (predicate.kind === 'call') { return [predicate.name]; }
-    if (predicate.kind === 'not') { return this.dependencies(predicate.value); }
-    if (predicate.kind === 'and' || predicate.kind === 'or') {
-      return [...this.dependencies(predicate.left), ...this.dependencies(predicate.right)];
-    }
-    return [];
   }
 }

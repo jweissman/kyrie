@@ -15,13 +15,14 @@ export class HerbRecipes {
   static declare(instance: Instance, catalog: ItemCatalog) {
     const module = instance.module;
     if (!module.relations.some(r => r.name === 'takes')) { return; }
-    const kinds = new Set(module.entities.filter(e => e.type === 'itemkind').map(e => e.id)), authored = HerbRecipes.pairs(instance);
+    const kinds = new Set(module.entities.filter(e => e.type === 'itemkind').map(e => e.id));
+    let authored: Set<string> | undefined;
     // What each yields is by its id (the canon's: a plant that yields itself yields <id>_gathered).
     for (const p of Object.values(Bestiary.plants)) {
       const herb = p.yields;
       if (!herb || !kinds.has(herb)) { continue; }
       for (const [use, aid, made, how] of HerbRecipes.by.filter(([u]) => (p.uses ?? []).includes(u))) {
-        if (authored.has(`${herb},${aid}`)) { continue; }
+        if ((authored ??= HerbRecipes.pairs(instance)).has(`${herb},${aid}`)) { continue; }
         HerbRecipes.recipe(instance, { herb, name: p.name.toLowerCase(), use, aid, made, how }, catalog);
       }
     }
@@ -33,8 +34,11 @@ export class HerbRecipes {
     return new Set([...first].flatMap(([r, k]) => second.has(r) ? [`${k},${second.get(r)}`] : []));
   }
   private static facts(instance: Instance, name: string): Map<string, string> {
-    return new Map(instance.module.initial.flatMap(i => i.kind === 'assert' && i.call.kind === 'call'
-      && i.call.name === name ? [[i.call.args[0]!, i.call.args[1]!] as const] : []));
+    const facts = new Map<string, string>();
+    for (const { kind, call } of instance.module.initial) {
+      if (kind === 'assert' && call.name === name) { facts.set(call.args[0]!, call.args[1]!); }
+    }
+    return facts;
   }
   private static recipe(instance: Instance, r: { herb: string; name: string; use: string; aid: string; made: string;
     how: string }, catalog: ItemCatalog) {

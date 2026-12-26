@@ -54,6 +54,8 @@ export class ModuleNamespace {
     // The same trait catalog supplies all installations with their level choices (ModuleAssembly).
     'perk'];
   private readonly ruleEntities: ReadonlySet<string>;
+  // The shared rules' acts, by their ids.
+  private readonly acts: ReadonlySet<string>;
   private entities: Record<string, string>;
   private functions: Record<string, string>;
   private kinds: Record<string, string>;
@@ -62,6 +64,7 @@ export class ModuleNamespace {
   constructor(private instance: CampaignInstance, private rules: Module, private bindings: ModuleBindings) {
     const scope = `${bindings.id}__`;
     this.ruleEntities = new Set(rules.entities.map(e => e.id));
+    this.acts = new Set(rules.actions.map(a => a.id));
     this.entities = Object.fromEntries(instance.module.entities.map(e => [e.id,
       bindings.imports[e.id] ?? ((this.ruleEntities.has(e.id) || bindings.globals.includes(e.id)
         || ModuleNamespace.canonical.includes(e.type)) ? e.id : scope + e.id)]));
@@ -146,7 +149,7 @@ export class ModuleNamespace {
   private action(action: Operator): Operator {
     const parameters = action.parameters?.map(p => ({ ...p, type: this.kinds[p.type] ?? p.type }));
     const bound = parameters?.map(p => p.name) ?? [];
-    const shared = this.rules.actions.some(a => a.id === action.id);
+    const shared = this.acts.has(action.id);
     // Its own object, everything it names made afresh; what else it holds (its bindings, its hour) is shared with
     // the compiled schema, which no one changes after: ClockShift sets an action's parts on the action, copying
     // what it moves, and the campaign never changes an operator (see Campaign.fork). A deep copy here had been the
@@ -220,7 +223,7 @@ export class ModuleNamespace {
     const original = this.instance.module, definition = this.instance.campaign!;
     const actors = definition.actors.map(a => ({ ...structuredClone(a), id: this.entities[a.id]!,
       members: a.members.map(id => `${this.bindings.id}__${id}`),
-      actions: a.actions.map(id => this.rules.actions.some(a => a.id === id) ? id : `${this.bindings.id}__${id}`),
+      actions: a.actions.map(id => this.acts.has(id) ? id : `${this.bindings.id}__${id}`),
       goals: a.goals.map(g => ({ ...g, when: this.predicate(g.when), target: this.predicate(g.target),
         ...(g.urgent ? { urgent: { ...g.urgent, when: this.predicate(g.urgent.when) } } : {}) })) }));
     const module: Module = { ...original, id: this.bindings.id, ...this.catalog(original.catalog),
@@ -244,7 +247,7 @@ export class ModuleNamespace {
     // Its references to acts were bound as it was loaded (ActionBinding); installed, its acts carry their identities.
     delete module.bound;
     const extensions = definition.extensions?.map(e => ({ ...e, actor: this.entities[e.actor]!,
-      actions: e.actions.map(id => this.rules.actions.some(a => a.id === id) ? id : `${this.bindings.id}__${id}`),
+      actions: e.actions.map(id => this.acts.has(id) ? id : `${this.bindings.id}__${id}`),
       goals: e.goals.map(g => ({ ...g, id: `${this.bindings.id}.${g.id}`, when: this.predicate(g.when),
         target: this.predicate(g.target) })) }));
     const campaign: CampaignDefinition = { schemas: module.actions, actors, ...(extensions ? { extensions } : {}),

@@ -31,6 +31,7 @@ export class Guards {
   // was read whole (ModulePositions); of an act's consequences and of a rule's changes.
   static asked(module: Module, of: { id: string; consequences: readonly (readonly Change[])[] },
     positions: ModulePositions | undefined) {
+    if (!of.consequences.some(changes => changes.some(c => c.when))) { return; }
     const queries = new Set(module.queries.map(q => q.name));
     for (const consequence of of.consequences) {
       consequence.forEach((c, i) => {

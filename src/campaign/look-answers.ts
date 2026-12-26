@@ -62,7 +62,7 @@ export class LookAnswers {
         LookAnswers.note(x, own, read.looked);
       } else if (LookAnswers.is(call.name, 'searched')) { LookAnswers.note(y, own, read.searched); }
     }
-    for (const v of Object.values(node)) { LookAnswers.reads(v, own, read); }
+    for (const key in node) { LookAnswers.reads((node as Record<string, unknown>)[key], own, read); }
   }
   private static note(name: string, own: ReadonlySet<string>, read: Read) {
     if (!name || own.has(name)) { return; }

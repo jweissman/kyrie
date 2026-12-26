@@ -6,7 +6,7 @@ import { CreatureLease } from './creature-lease';
 import { Equality } from './equality';
 import { SkyGifts } from './rules/sky-gifts';
 import { ItemCatalog } from './item-catalog';
-import type { KindsMade } from 'kyr-lang';
+import { PlainCopy, type KindsMade } from 'kyr-lang';
 import { Config } from './ports/config';
 import { Frozen } from './frozen';
 export { CreatureLease } from './creature-lease';
@@ -57,7 +57,7 @@ export class CreatureStore {
   }
   // One kept from before every gift of a sign was given holds them all (SkyGifts.borne).
   insert(creature: Creature) {
-    creature = SkyGifts.borne(Spellcasting.equip(structuredClone(creature)));
+    creature = SkyGifts.borne(Spellcasting.equip(PlainCopy.of(creature)));
     CreatureSchema.validate(creature, this.catalog);
     if (this.records.has(creature.id)) { throw new Error(`Duplicate creature ${creature.id}`); }
     const owned = this.owned();

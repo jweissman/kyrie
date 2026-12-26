@@ -47,6 +47,7 @@
     "test/front-matter.test.ts": 12,
     "test/world-alone.test.ts": 6,
     "test/within-place.test.ts": 1,
-    "test/act-finds.test.ts": 60
+    "test/act-finds.test.ts": 60,
+    "test/query-cycles.test.ts": 551
   }
 }

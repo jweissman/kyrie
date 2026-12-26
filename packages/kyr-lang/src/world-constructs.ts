@@ -1,6 +1,7 @@
 import { WorldReceipts } from './world-receipts';
 import { ItemNames } from './item-names';
 import { Makings } from './makings';
+import { PlainCopy } from './plain-copy';
 import type { Anchor, Call, Change, Module, Predicate } from './module';
 import type { VocabularyContext } from './vocabulary';
 
@@ -422,12 +423,12 @@ export class WorldConstructs {
   static recall(module: string, action: Module['actions'][number], says?: string): Module['actions'][number][] {
     const taught = action.success.every(c => c.kind === 'assert' && WorldConstructs.learnt.has(c.call.name));
     if (says === undefined && !taught) { return []; }
-    return [{ ...structuredClone(action), ...says === undefined ? {} : { report: says },
+    return [{ ...PlainCopy.of(action), ...says === undefined ? {} : { report: says },
       id: `${action.id}_again`, recalls: action.id, name: WorldConstructs.again(action.name),
       // A topic of its own: its identity its own name's, in the installation of the one it asks again (OR-7968).
       ...action.identity ? { identity: { installation: action.identity.installation,
         declaration: `${action.identity.declaration}_again` } } : {},
-      requires: { kind: 'and', left: WorldConstructs.taught(structuredClone(action.requires), action.success),
+      requires: { kind: 'and', left: WorldConstructs.taught(PlainCopy.of(action.requires), action.success),
         right: WorldReceipts.call(module, action.id) }, success: [], failure: [] }];
   }
   // The name of a topic put again: `again` before what is asked, or after the whole where nothing says where that is.
