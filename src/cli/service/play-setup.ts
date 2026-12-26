@@ -11,10 +11,12 @@ import { PlaySession } from '../../session/play-session';
 import type { ServiceManifest } from './session-repository';
 
 const word = z.string().trim().min(1).max(80).regex(/^[a-zA-Z0-9_-]+$/);
-const name = z.string().trim().min(1).max(40).regex(/^[^{}"\\/\p{Cc}]+$/u);
+// Control characters spelled as ranges, not \p{Cc}: MCP clients compile these patterns outside JavaScript.
+const controls = String.raw`\x00-\x1f\x7f-\x9f`;
+const name = z.string().trim().min(1).max(40).regex(new RegExp(String.raw`^[^{}"\\/${controls}]+$`));
 const character = z.object({ name: name.optional(), ancestry: word.optional(), calling: word.optional(),
   background: word.optional(), standing: word.describe('Generated worlds only').optional() }).strict();
-const seed = z.string().trim().min(1).max(100).regex(/^[^/\\\p{Cc}]+$/u);
+const seed = z.string().trim().min(1).max(100).regex(new RegExp(String.raw`^[^/\\${controls}]+$`));
 type Character = NonNullable<ServiceManifest['character']>;
 export class PlaySetup {
   static readonly draft = z.object({ seed, character: character.optional() }).strict();

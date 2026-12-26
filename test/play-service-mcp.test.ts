@@ -74,6 +74,8 @@ describe('remote play authentication', () => {
         const schemas = registry.schemas as { name: string; inputSchema: typeof tool.inputSchema }[];
         const entry = schemas.find(x => x.name === tool.name);
         expect(tool.inputSchema.properties).toEqual(entry?.inputSchema.properties);
+        // ChatGPT compiles published patterns outside JavaScript and rejects the app on a property escape.
+        expect(JSON.stringify(tool.inputSchema)).not.toMatch(/\\\\[pP]\{/);
       }
       for (const name of ['catalog', 'command', 'inspect', 'teleplay']) { expect(names).toContain(name); }
       const called = await client.callTool({ name: 'capabilities', arguments: {} });
