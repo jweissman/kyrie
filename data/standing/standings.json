@@ -37,7 +37,7 @@
     {
       "id": "aristocrat",
       "name": "Aristocrat",
-      "line": "Ten thousand coin, a known name, and most of it owed.",
+      "line": "Ten thousand coin, most of it owed, and a known name.",
       "say": "Your house's name opens doors and its coin buys widely. You were raised to be obeyed, not to fight: you hire those who do. On the fifth day its creditor calls for nine thousand.",
       "known": 1,
       "calling": "noble",

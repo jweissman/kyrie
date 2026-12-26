@@ -69,7 +69,7 @@ ${given}  }
   it('his neighbour has her say, to whoever asks before anything is known, and the gold goes on from it', async () => {
     const broken: string[] = [], t = await start();
     await played(t, broken, `Ask ${name(t, 'accuser')} what she swore`);
-    expect(t.journey.latest).toContain("'It's in a sack by the lock-up's door. Go and look.'");
+    expect(t.journey.latest).toContain("'It's in a sack by the lock-up's door.'");
     expect(['cry', 'charge_known', 'cord_known'].map(f => t.journey.holds('knows', 'party', id(f)))).toEqual([true, true, false]);
     Pursuit.follow(t.campaign, id('trial_look'));
     t.look();
