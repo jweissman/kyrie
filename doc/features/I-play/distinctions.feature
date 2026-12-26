@@ -63,3 +63,24 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
     Spec: test/features/character/standing-starts.pin.test.ts
     In: Character › Two lives of one country
     Test: at the store: shut to the one until he has carried water, and open to the other
+
+  Scenario: at the inn: somebody who worked the barges with the one is only glad of the other, and the lock is the thief's to see
+    Spec: test/features/character/standing-starts.pin.test.ts
+    In: Character › Two lives of one country
+    Test: at the inn: somebody who worked the barges with the one is only glad of the other, and the lock is the
+      thief's to see
+
+  Scenario: at the store: shut to the one until he has carried water, and open to the other
+    Spec: test/features/character/standing-starts.pin.test.ts
+    In: Character › Two lives of one country
+    Test: at the store: shut to the one until he has carried water, and open to the other
+
+  Scenario: at the shrine: the one who read there once is known, and the other has only his errand
+    Spec: test/features/character/standing-starts.pin.test.ts
+    In: Character › Two lives of one country
+    Test: at the shrine: the one who read there once is known, and the other has only his errand
+
+  Scenario: in the first of the deep: the robbers' captain is given the sign by the one, and fears the other
+    Spec: test/features/character/standing-starts.pin.test.ts
+    In: Character › Two lives of one country
+    Test: in the first of the deep: the robbers' captain is given the sign by the one, and fears the other
