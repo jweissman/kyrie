@@ -155,9 +155,12 @@ unchanged: would a player willingly make a fifth expedition?
   turns home by himself where the company goes down again (OR-11890, OR-11891).
 - **A homecoming:** whoever of the first town told of a ruin hears how it ended, pays for what was found there, and
   speaks of the next; Pellam's fair, con and drowned are asked of the company as aims of its own (OR-11793, DR-467). Of
-  a hundred and twenty pages a led warrior goes thirty with nothing in hand, where it had gone fifty-eight.
+  a hundred and twenty pages a led warrior went thirty with nothing in hand, where it had gone fifty-eight.
 - **An aim says what it is for,** apart from when it holds, by a word of its own (`until`); what only guards it is no
   longer led to be undone (OR-11551).
+- **A journey goes round what has warned the company off,** by the next way it knows; where there is none, the page says
+  what holds the way and leads to what else is in hand (OR-12000). The king's howe has an aim for its middle stretch: the
+  same warrior goes eight pages of a hundred and thirty with nothing in hand (OR-12040).
 - **Drumble and Crowle,** two new adventures, each heard of in the first town and led to an ending.
 - **The default page says what the painted one does:** a contract holds the two dresses to the same words, and
   what only one of them said, both say (OR-11900 to OR-11919).
