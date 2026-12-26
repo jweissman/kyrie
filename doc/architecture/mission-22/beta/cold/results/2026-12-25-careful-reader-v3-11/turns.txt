@@ -1,0 +1,144 @@
+> look
+> look
+> shot
+> press #1
+> shot
+> press New Game
+> shot
+> press Create a character
+> press The party and your aim
+> press #6
+> press Back
+> press A woman
+> press More
+> shot
+> press The Lantern
+> press The Lantern
+> press Hero
+> press Aristocrat
+> hold Hero
+> press Thief
+> press More
+> press Ranger
+> press Ranger
+> shot
+> press Wynn
+> press Wynn
+> press Keen-eyed
+> press Sharpshooter
+> press More
+> press More
+> press Condemned
+> press More
+> hold Far-seeing
+> press More
+> press More
+> shot
+> press More
+> press Set out into Coldfield
+> press Go on
+> shot
+> press Go on
+> press Throw the dogs
+> press Go on
+> press Yourself
+> shot
+> press Your character
+> press What Wynn carries
+> shot
+> press A dead man's map
+> press Back
+> press More
+> press Back
+> press What you mean to do
+> press Follow The dead man
+> press Back
+> press Back to the scene
+> press Back
+> key d
+> press To the bailey
+> shot
+> press Ask where her goat went
+> press Take your leave
+> press Ways, things and time
+> shot
+> press To the lock-up
+> press Talk to Hob
+> press Ask Hob to go on
+> press Take your leave
+> press Look closely at the sack
+> press Talk to Hob
+> press Take your leave
+> press To the bailey
+> press Ways, people, things and time
+> press Next page
+> press People
+> shot
+> press Show Isot
+> press Ways, things and time
+> press To the clockmaker
+> press People, things and time
+> press Talk to Ada
+> press Ask about the clock
+> press Take your leave
+> press Work out the missing wheel
+> press Things and time
+> press Search here
+> press To Fenris
+> shot
+> press Talk to Fenris
+> press Ask what the matter is
+> press Ask for news
+> press Something else
+> press Ask for news
+> press Trade
+> press Buy
+> press A ration
+> press A torch
+> press More
+> press More
+> press Back
+> press Take your leave
+> press To the fallen stones
+> shot
+> press Search here
+> press Collect the dead man's box
+> press Put an ear
+> press Down to the stair
+> press More
+> press More
+> press Back
+> press Back
+> press Light a candle
+> shot
+> press Talk to Beatrix
+> press Ask Beatrix to join
+> press Ask why she came alone
+> press Ask about the old ore
+> press Take your leave
+> press People, things and time
+> press Look at the marks
+> press Back
+> press Into the old cisterns
+> press People, things and time
+> press Collect a lantern
+> press Things and time
+> key q
+> key q
+> key q
+> key d
+> press Rouse the band
+> shot
+> press Attack the eels
+> press Strike with the longsword
+> press Eel 1
+> press Shoot with the shortbow
+> press Eel 2
+> shot
+> press Shoot with the shortbow
+> press Eel 1
+> press Strike with the longsword
+> press Eel 1
+> press Shoot with the shortbow
+> press Go on
+> shot

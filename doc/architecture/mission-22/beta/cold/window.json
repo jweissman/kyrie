@@ -14,5 +14,6 @@
   "2026-12-24-wanderer-v3-1": { "depth": "town", "families": [5,3,5,3,2,5,3,1] },
   "2026-12-24-gold-follower-v3-1": { "depth": "level 1", "families": [3,3,3,3,2,1,5] },
   "2026-12-25-careful-reader-v3-10": { "depth": "level 1", "families": [2,3,3,4,4,4,3] },
-  "2026-12-25-impatient-presser-v3-6": { "depth": "level 1", "families": [4,4,4,4,4,1,4,1,1,4,3] }
+  "2026-12-25-impatient-presser-v3-6": { "depth": "level 1", "families": [4,4,4,4,4,1,4,1,1,4,3] },
+  "2026-12-25-careful-reader-v3-11": { "depth": "level 1", "families": [1,3] }
 }

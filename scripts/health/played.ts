@@ -32,7 +32,10 @@ export class Played {
   // The numbered lines of the judge's own list of failures alone: under its heading of them, or, where it has none,
   // before the first heading of anything else. What the judge would do about them is numbered too, further down
   // (OR-11281: impatient-presser-v3-4's twelve failures and three recommendations had read as fifteen).
+  // A judge that gives each failure a numbered heading of its own is counted by those.
   private static failures(judge: string): number {
+    const headed = judge.match(/^## \d+\. /gm)?.length;
+    if (headed) { return headed; }
     const [first, ...parts] = judge.split(/^## /m), own = parts.find(p => /^Failures\b/.test(p)) ?? first!;
     return own.match(/^(?:\*\*)?\d+\. /gm)?.length ?? 0;
   }

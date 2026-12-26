@@ -18,6 +18,8 @@ describe('cold-play evidence', () => {
     const judgment = '# FAILED RUN\n1. P1\n**2. P2–3: said in bold**\n## Lesser faults\n1. P3';
     const review = { depth: 'town', families: [2, 3], clarity: 7, continuation: 8, passed: true };
     const run = Played.run('abc', inputs, judgment, review)!;
+    expect(Played.run('abc', inputs, '# FAILED RUN\n## 1. An act\n- P1\n## 2. A key\n1. P2', { families: [1, 3] })!.failures)
+      .toBe(2);
     expect(run.inputs).toBe(3);
     expect(run.failures).toBe(2);
     expect(run.scores).toBeUndefined();
