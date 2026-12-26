@@ -7,7 +7,9 @@ import { ComputedRelations, EntityIndex, FactJoin, ModuleLine, QueryIndex, Query
 // parameters left open: a buyer at the site, a guard on a way), split by what it asks of the place the actor stands at
 // (at(actor, site), and every fact that names the site) and what it asks apart from it.
 // Asked in turn: the facts of named things alone (a matter raised, a door standing: one key each, seldom written), then
-// what else is closed, then the facts apart from the place, then every fact the place first. Facts that share no open
+// the actor's own of a named thing (sat down at the cards, told of a matter: one key each too; a hand at a card table
+// had been asked first whether the actor wears a card, and so again at every change of what they carry), then what else
+// is closed, then the facts apart from the place, then every fact the place first. Facts that share no open
 // name are parts of their own (FactJoin.of), and so is each thing closed: where one is unmet, what it read is all that
 // is noted. A room of the company's own (at(actor, ?room), keepsRoom(actor, ?room)) had been asked after the place it
 // stands at, joined to it by nothing, and every move asked it again of a company that keeps none.
@@ -108,12 +110,14 @@ export class SchemaAsks {
       : []);
     const here = facts.filter(f => f.args.some(a => sites.has(a)));
     const named = facts.filter(f => !here.includes(f) && !f.args.some(a => a === 'actor' || a.startsWith('?')));
-    const others = facts.filter(f => !here.includes(f) && !named.includes(f)), apart = this.ordered(others);
+    const others = facts.filter(f => !here.includes(f) && !named.includes(f));
+    const own = others.filter(f => !f.args.some(a => a.startsWith('?')));
+    const apart = this.ordered(others.filter(f => !own.includes(f)));
     // What stands there before where the actor does, so that a move elsewhere, which leaves the one, wakes nothing.
     const [moving, standing] = [true, false].map(m => here.filter(f => f.args.includes('actor') === m));
     const place = here.length ? this.ordered([...standing!, ...moving!, ...others]) : [];
     // Of the place, only what asks of it: the rest has been asked by then.
-    const parts: Part[] = [...this.each(named), ...closed.map(c => ({ closed: c })), ...this.each(apart),
+    const parts: Part[] = [...this.each([...named, ...own]), ...closed.map(c => ({ closed: c })), ...this.each(apart),
       ...this.each(place).filter(p => p.facts.parts[0]!.some(f => here.includes(f)))];
     return { parts, proposing: bound ? this.proposing(world, schema) : [],
       ...this.standing(world, schema, open, [...sites].map(a => a.replace('?$', ''))) };

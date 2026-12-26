@@ -143,7 +143,7 @@ Module halcyon "Tethys: The Ship That Answered" {
   Action feed_core "Feed the core from its standby line, as Dova said" at lab {
     Requires knows(actor, core_fed) and not powered(lab).
     Time 1.
-    On success { Assert powered(lab). Assert knows(actor, relay_found). Assert knows(actor, fault_found). }
+    On success { Assert powered(lab). }
     Result "The core takes a little, asks for more, and wakes.".
   }
 
@@ -176,12 +176,14 @@ Module halcyon "Tethys: The Ship That Answered" {
   Objective outpost when knows(party, outpost_dark) and not state(shuttle, clamped) and not knows(party, relay_found) toward lab "Find out why the survey outpost on Tethys IV went silent.".
   Objective report when knows(party, relay_found) and not reported(party) toward ops "Tell Okafor, in operations, who is making the Gloriana talk.".
   Observe lab_dark at lab when not powered(lab) "The lab is dark but for the red standby light on the core, and frost on the inside of the glass.".
-  Observe lab_log at lab when powered(lab) "The core's log scrolls: a seismic fault under the colony site, then a relay patched in by hand, on a timer, playing the Gloriana's last hail into the dark. The patch is signed with a ship's code: BLACK LANTERN.".
+  // The log teaches what it says, however the core was woken: the three acts had each asserted both facts (OR-11271).
+  Observe lab_log at lab when powered(lab) "The core's log scrolls: a seismic fault under the colony site." teaches fault_found.
+  Observe lab_patch at lab when powered(lab) "Then a relay patched in by hand, on a timer, playing the Gloriana's last hail into the dark. The patch is signed with a ship's code: BLACK LANTERN." teaches relay_found.
   Relation powered(place).
   Action restart_core(actor: group, site: place) "Bring the outpost's core back up" {
     Requires able(actor) and at(actor, site) and at(actor, lab) and not powered(lab).
     Time 3. Resolve check(actor, mending, dc_fair).
-    On success { Assert powered(lab). Assert knows(actor, relay_found). Assert knows(actor, fault_found). }
+    On success { Assert powered(lab). }
     Result "The core hums awake.".
     Otherwise "The core will not take the restart.".
   }
@@ -189,7 +191,7 @@ Module halcyon "Tethys: The Ship That Answered" {
   Action warm_core(actor: group, site: place) "Warm the core on a line from your shuttle, three hours" {
     Requires able(actor) and at(actor, site) and at(actor, lab) and not powered(lab).
     Time 18.
-    On success { Assert powered(lab). Assert knows(actor, relay_found). Assert knows(actor, fault_found). }
+    On success { Assert powered(lab). }
     Result "Three hours, and the core wakes.".
   }
   Topic report_relay with chief "Tell Okafor the Gloriana's hail is Malvane's relay" when knows(actor, relay_found) and not reported(actor) once {

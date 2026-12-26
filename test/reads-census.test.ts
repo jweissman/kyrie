@@ -200,6 +200,9 @@ import kept from '../ratchets.json';
 // 3,499 -> 3,360. An offering asks from the shrines whether one is by (byShrine), so that no move elsewhere is a
 // question to it: groundings 2,363 -> 2,341, giving nothing 1,906 -> 1,878; and a look down asks whether any way drops
 // from there, before every way of the place is grounded: whole 616 -> 600.
+// ab-1226: the actor's own plain facts of a named thing are asked before what else is closed (SchemaAsks.made): sat
+// down at the cards, one key and seldom written, before whether the actor wears a card, which every change of what they
+// carry asked again. Groundings 2,365 -> 2,339, giving nothing 1,902 -> 1,876.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

@@ -1457,13 +1457,16 @@ Feature: Authoring forms and their lint
     In: an edit of a script that says nothing new of its play
     Test: refuses one difficulty, one easing or one harm said two ways
 
-  @OR-11271 @P2 @requirement
+  @OR-11271 @P3 @requirement @deferred
   Scenario: A change has a name of its own, used by an act, a script's choice and a process
     Wanted: A Query names a question for every reader; a change has no such name outside a script (Mercy's phrases) or a
       Verb's narrow form. A named change with typed roles, what it needs and what it writes, called alike by a Kyr act, a
       script's choice, a check's outcome and a process; no loop, no recursion, nothing read that it does not say | a
       review the owner passed on, 24 December (asks/2026-12-24-language-review.md; DR-410)
-    Status: open (24 Dec)
+    Status: deferred (26 Dec, the lead's: Tethys's three acts, which each wrote the same facts, now write one, and the core's log
+      teaches the rest by the form Kyr has, played alike in timing, record, aims and words; the comparison is in
+      doc/architecture/mission-22/beta/authoring/2026-12-26-tethys-favour.md. Taken up again when a repetition is found that
+      neither a line that teaches nor a rule waiting on a fact can carry, in two places at least)
     How: a group of the Change values that stand, with parameters, filled as the module is made; proved first on one
       change three situations write each in its own way
     When: M22-beta, Instruments

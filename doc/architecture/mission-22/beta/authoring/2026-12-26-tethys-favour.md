@@ -76,7 +76,25 @@ party). Assert grateful(sister, party).`
 **Between the two, no.** No change of several steps is in both. The nearest is a refusal: Tethys writes one fact
 (`Assert declined(actor).`), and data/situations/dark-lamp writes `(the lamp stays dark) ({asker} is refused)`, whose second
 half is a named change already, in Mercy. There is no data/situations/beacon in this tree. So each story repeats a change of its
-own, and none is shared. A rule waiting on the first fact might say each once with the language as it is; that was not tried.
+own, and none is shared.
+
+**Tried the same day, with the language as it is, and enough for Tethys.** A rule that asserts the two facts once the core is
+powered is refused, and the refusal names the form wanted: a rule may not change what is known, it teaches what it says. The log
+is what says it. `lab_log` is now two observations, one teaching each fact, and each of the three acts asserts `powered(lab)` alone.
+The three acts were played both ways, nine starts each:
+
+| | each act asserts the facts | the log teaches them |
+|---|---|---|
+| when the facts are known | in the act's own command | in the act's own command |
+| the record of what was learned | both facts, each with its note | the same |
+| the aim to learn why the outpost is silent | met, by `relay_found` | the same |
+| the way led to it and home, by any of the three | the act, then the airlock | the same |
+| the page | the act's result, then the log | the same words |
+| the act answered (middle of seven, ms) | 84, 63, 54 | 85, 59, 51 |
+
+The author writes the facts once, beside the words that carry them, and a fourth way to wake the core needs neither. The fever's
+six are not knowledge, so a rule waiting on `mended(mother)` can say them; that one was not tried. A named change (OR-11271) waits
+for a repetition neither form can carry.
 
 ## What the language lacked
 
