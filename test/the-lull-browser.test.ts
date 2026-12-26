@@ -40,7 +40,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('The Lull in the browser', () => {
     expect(await text(page)).toMatch(/a hamlet of one street/);
     if (shots) { await page.screenshot({ path: `${shots}/browser-1-march-road.png` }); }
     await act(d, 'Sixways street');
-    expect(await text(page)).toMatch(/the seventh it is a door/);
+    expect(await text(page)).toMatch(/a valley that opens one day in seven/);
     if (shots) { await page.screenshot({ path: `${shots}/browser-2-sixways.png` }); }
     await act(d, 'To the Fold-stone', 'Sit down by the Fold-stone');
     expect(await text(page)).toMatch(/another road/);
