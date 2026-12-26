@@ -26,6 +26,8 @@ export interface Way { minutes: number; legs: Leg[]; roads: number }
 export interface Over {
   clear?: boolean; roam?: boolean; barred?: boolean; able?: boolean; back?: boolean; area?: string; legs?: number;
   first?: ReadonlySet<string>;
+  // but: no way into any of these places.
+  but?: ReadonlySet<string>;
 }
 // Every place reached from one, in the order settled, with its nearest way.
 export interface Tree { order: string[]; best: Map<string, Way>;
@@ -364,7 +366,7 @@ export class KnownWays {
     // A first leg kept to none of the places (first, empty) is not one kept to none (no first): the two had shared a
     // key, and a search that could go nowhere was answered by one that went everywhere (the graph's oracle, OR-9743).
     return [o.clear, o.roam, o.barred, o.able, o.back].map(x => Number(!!x)).join('') + `|${o.area ?? ''}|${o.legs ?? ''}|`
-      + (o.first ? `[${[...o.first].sort().join(',')}]` : '');
+      + (o.first ? `[${[...o.first].sort().join(',')}]` : '') + (o.but ? `!${[...o.but].sort().join(',')}` : '');
   }
   private static search(campaign: CampaignView, from: string, over: Over): Tree {
     return this.searchOver(campaign.world, this.known(campaign, !!over.roam), from, over);
@@ -397,6 +399,7 @@ export class KnownWays {
   private static takes(w: WayInfo, at: { over: Over; at: string; from: string; byId: Map<string, Entity> }): boolean {
     const { over } = at;
     return !(over.able && w.status === 'needs') && !(over.back && w.oneWay) && !(over.first && at.at === at.from && !over.first.has(w.to))
+      && !over.but?.has(w.to)
       && (!over.area || this.within(at.byId, w.to, over.area));
   }
   // Which of two ways is the quicker; of two as quick, the one onto fewer roads, then the one of fewer legs.

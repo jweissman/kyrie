@@ -12,11 +12,12 @@ import { RegionIds } from '../region-ids';
 import { Overland } from './overland';
 import { SiteWalks } from './site-walks';
 import { Guarded } from './guarded';
+import { WaysRound } from './ways-round';
 import { NearWays } from './near-ways';
 import { Costs } from '../costs';
 import { KeptParts } from './kept-parts';
 import { LaidOnce } from './laid-once';
-import { KnownWays, type Leg, type Tree, type Way } from './known-ways';
+import { KnownWays, type Leg, type Over, type Tree, type Way } from './known-ways';
 import { Passages } from './passages';
 import { FrameLeads } from './frame-leads';
 import { TownRooms } from './town-rooms';
@@ -80,11 +81,12 @@ export class Itineraries {
   // known.
   static plan(campaign: CampaignView, destination: string): Itinerary | undefined {
     const roam = this.roams(campaign, destination);
-    return this.by(campaign, destination, roam) ?? (roam ? this.by(campaign, destination, false) : undefined)
-      ?? this.toward(campaign, destination);
+    const quick = this.by(campaign, destination, { roam })
+      ?? (roam ? this.by(campaign, destination, { roam: false }) : undefined) ?? this.toward(campaign, destination);
+    return WaysRound.of(campaign, quick, on => this.by(campaign, quick!.id, { ...on, roam }));
   }
-  private static by(campaign: CampaignView, destination: string, roam: boolean): Itinerary | undefined {
-    return this.route(campaign, destination, true, roam) ?? this.route(campaign, destination, false, roam);
+  private static by(campaign: CampaignView, destination: string, on: Over): Itinerary | undefined {
+    return this.route(campaign, destination, { ...on, clear: true }) ?? this.route(campaign, destination, on);
   }
   // Whether a journey to a place is planned across the open country: to one seen (see seen), or to any the company
   // knows of, by a way it knows to it or into the wild country it lies in, that stands on its country's map. Only
@@ -116,22 +118,21 @@ export class Itineraries {
     const here = campaign.world.one('at', campaign.playerActor!);
     for (const area of Spatial.ancestry(entities, destination).slice(1).filter(e => e.space?.kind === 'wilderness')) {
       if (!here || this.within(entities, here, area.id)) { return undefined; }
-      const p = this.route(campaign, area.id, true) ?? this.route(campaign, area.id);
+      const p = this.by(campaign, area.id, { roam: this.roams(campaign, area.id) });
       const name = this.label(campaign, destination);
       if (p) { return { ...p, id: destination, name, toward: p.name }; }
     }
     return undefined;
   }
-  private static route(campaign: CampaignView, destination: string, clear = false,
-    roam = this.roams(campaign, destination)): Itinerary | undefined {
+  private static route(campaign: CampaignView, destination: string, on: Over): Itinerary | undefined {
     const world = campaign.world, here = world.one('at', campaign.playerActor!);
     if (!here || here === destination) { return undefined; }
     const entities = this.byId(campaign);
     // Across the open country only where the ways about here do not come to it first (NearWays: out of a taproom).
-    const connects = roam ? this.connects(world) : [];
-    const near = roam && !NearWays.opens(connects, here)
-      ? this.settled({ entities, connects }, this.tree(campaign, here, clear, false), destination) : undefined;
-    const found = near ?? this.settled({ entities }, this.tree(campaign, here, clear, roam), destination);
+    const connects = on.roam ? this.connects(world) : [];
+    const near = on.roam && !NearWays.opens(connects, here) ? this.settled({ entities, connects },
+      this.tree(campaign, here, { ...on, roam: false }), destination) : undefined;
+    const found = near ?? this.settled({ entities }, this.tree(campaign, here, on), destination);
     if (!found) { return undefined; }
     const { at, so } = found;
     return { id: destination, to: at, name: this.label(campaign, destination), legs: so.legs, minutes: so.minutes };
@@ -149,8 +150,9 @@ export class Itineraries {
   // A place by the words the company knows it by.
   private static label(campaign: CampaignView, id: string): string { return ObservationText.label(campaign.world, id); }
   // The nearest way from here to every place the company can reach (see KnownWays.tree).
-  private static tree(campaign: CampaignView, here: string, clear: boolean, roam: boolean): Tree {
-    return LaidOnce.of(`${here}|${clear}|${roam}`, () => KnownWays.tree(campaign, here, { clear, roam }));
+  private static tree(campaign: CampaignView, here: string, { clear = false, roam = false, but }: Over): Tree {
+    return LaidOnce.of(`${here}|${clear}|${roam}|${[...but ?? []].join()}`, () =>
+      KnownWays.tree(campaign, here, { clear, roam, ...but ? { but } : {} }));
   }
   // Whether the company stands inside a place's site: the ruin behind its door, or a site gone into from it.
   private static inside(byId: Map<string, Entity>,
@@ -403,7 +405,7 @@ export class Itineraries {
     // crossed as the company reckons it. Else by the ways it knows, the search roams already reads (see reach): no
     // other search of the country's ways is made for it (the open country's had been, a third of the turn's routes).
     const known = this.roams(campaign, destination)
-      || !!KnownWays.firstWithin(this.tree(campaign, here, false, false), this.byId(campaign), destination);
+      || !!KnownWays.firstWithin(this.tree(campaign, here, {}), this.byId(campaign), destination);
     const name = this.label(campaign, destination);
     return known || this.toward(campaign, destination)
       ? { id: destination, to: destination, name, legs: [], minutes: 0, beyond: true } : undefined;
@@ -495,7 +497,7 @@ export class Itineraries {
       && e.space!.shelter !== 'underground' && this.entrance(campaign, byId, e.id))
       // By the town's own ways, the open country not searched for them: a walk about a town had searched every way of
       // the country across its open land (roams, the town's rooms having been), most of an ordinary turn's routes.
-      .flatMap(r => { const p = this.route(campaign, r.id, true, false); return p && p.legs.length > 1 ? [p] : []; })
+      .flatMap(r => this.route(campaign, r.id, { clear: true }) ?? []).filter(p => p.legs.length > 1)
       .sort((a, b) => a.minutes - b.minutes);
   }
   // Of a site standing in the town (the Hall), only the way into it: its inner rooms are gone to from within it (the
