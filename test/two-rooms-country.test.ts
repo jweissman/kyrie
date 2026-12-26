@@ -52,8 +52,11 @@ describe('two rooms opened in one generated country', () => {
       expect(second.filter(s => ['drawing', 'kits', 'made', 'parse'].includes(s))).toEqual([]);
       await rooms.open('c', { name: 'Fen', calling: 'ranger' });
       expect(placed).toHaveBeenCalledTimes(1);
-      expect([shelf.files, shelf.written(country)]).toEqual([['a.json', 'b.json', 'c.json', country], once]);
-      for (const f of ['a.json', 'c.json']) { expect(shelf.text(f).length * 5).toBeLessThan(shelf.text(country).length); }
+      // Each has the company that came into it, and what came with it, as its own, written once (OR-12121).
+      expect([shelf.files, shelf.written(country)]).toEqual([['a.json', 'b.json', 'c.json', country, ...shelf.installed],
+        once]);
+      expect(shelf.installed.map(f => f.slice(0, 12))).toEqual(['installed/a.', 'installed/b.', 'installed/c.']);
+      for (const f of ['a.json', 'c.json']) { expect(shelf.text(f).length * 15).toBeLessThan(shelf.text(country).length); }
     } finally { placed.mockRestore(); }
     const [a, b] = [await rooms.kept('a'), await rooms.kept('b')];
     expect(JSON.stringify(b) === JSON.stringify(a)).toBe(true);

@@ -210,6 +210,9 @@ mostly drawing the country and composing the campaign. Read the numbers, never q
   (afresh, by a second room, by the process begun again, and by the page with its first act pressed at once), by parts
   that add up to the whole: each moment is counted once, though a stage holds another
   (`scripts/performance/stage-ledger.ts`);
+- `bun scripts/performance/room-writes.ts [--runs n]` reads what a command costs a room to be kept, at the start and after
+  a march that drew a second country: the wait, the time to put it into words, the bytes of each file; and the room taken
+  up by a new process;
 - `bun run performance` writes the map of costs by layer.
 
 Beta's targets ([BRIEF.md](../architecture/mission-22/beta/BRIEF.md)): input acknowledged within 100 ms; a browser

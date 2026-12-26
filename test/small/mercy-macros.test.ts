@@ -46,7 +46,7 @@ describe('a macro of Mercy, used in World', () => {
     const m = read(used);
     const saved = JSON.parse(JSON.stringify(new SavedDeclarations().of(m)));
     expect(saved.semantic).toBeUndefined();
-    expect(SavedDeclarations.read(saved).semantic).toEqual(m.semantic);
+    expect(new SavedDeclarations().read(saved).semantic).toEqual(m.semantic);
   });
   it('makes the module its shape written out makes', () => {
     expect(Modules.played(read(used))).toEqual(Modules.played(read(written)));
