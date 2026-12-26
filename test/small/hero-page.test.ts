@@ -90,6 +90,10 @@ describe('the hero page', () => {
         On success { Assert metReflection(actor). }
         Result "Your faces are yours again.".
       }
+      Action warning "Hear a warning about the hounds" at yard {
+        Requires not forewarned(actor, pack). On success { Assert forewarned(actor, pack). }
+        Result "Marsh hounds have been seen on the path.".
+      }
       Action meet "Meet the hounds" at yard { Resolve combat(pack). Result "The hounds give way.". }`,
     { horizon: ['discovery', 'conflict'] });
     const c = game.campaign, foes = () => c.within(() => DreamOpponents.of(c));
@@ -105,6 +109,8 @@ describe('the hero page', () => {
     expect(c.world.number(ModuleWriter.call('dreamExperience', c.playerActor!))).toBe(3);
     expect(c.offered().some(o => o.name.startsWith('Ask the glass for a wish'))).toBe(false);
     expect(c.offered().some(o => o.id === glass)).toBe(false);
+    c.execute(action('Hear a warning about the hounds'));
+    expect(foes().find(f => f.name === 'the marsh hounds')).toMatchObject({ source: 'Heard of', body: { raceId: 'wolf' } });
     c.execute(action('Meet the hounds'), b => b.close());
     expect(foes().find(f => f.name === 'the marsh hounds')?.cast).toHaveLength(2);
     expect(foes().find(f => f.id === 'wolf')?.source).toBe('Faced');

@@ -63,14 +63,14 @@
   Passage {t}_u_yard_gate "the lych-gate" is gate between {t}_green and {t}_u_yard.
   Entity red_dragon: creaturekind "red dragon".
   Thing {t}_u_sheep_bell "the scorched sheep bell" at {innkeeperat} is scenery {
-    State hanging "A sheep bell hangs by the hearth. One side of the brass has run like candle wax.".
-    State rung "The drover’s bell hangs by its loop of blackened leather.".
+    State hanging "A sheep bell hangs by the hearth, its brass run like wax.".
+    State rung "Its strap is burnt through.".
     Change ring "Turn the scorched bell over" from hanging to rung.
   }
-  Entity {t}_u_dragon_word: fact "A drover saw a red dragon fold its wings above the western drove road.".
+  Entity {t}_u_dragon_word: fact "A drover saw a red dragon above the western road.".
   Initially Assert tellsOfFoe({t}_u_dragon_word, red_dragon).
   Topic {t}_u_dragon_story with {t}_innkeeper "Ask about the scorched sheep bell" when state({t}_u_sheep_bell, rung) and not knows(actor, {t}_u_dragon_word) once {
-    Says "'Our drover saw a red dragon fold its wings above the road,' says the innkeeper. 'The sheep ran at the shadow. The fire came after.'".
+    Says "'Red dragon,' says the innkeeper. 'Our drover saw the sheep run at its shadow. The fire came after.'".
     On discuss { Assert knows(actor, {t}_u_dragon_word). }
   }
   Place {t}_u_pit "the old quarry pit" is room within {t} outdoors.
@@ -578,7 +578,7 @@
     Time 0.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert state({t}_u_candle, snuffed). Retract state({t}_u_candle, alight). Retract at({t}_u_raiser, {t}_u_ossuary). Assert {t}_u_done({t}_u_raiser). }
-    Result "He looks at you a long time over the flame, and then at the dead. Then he wets his fingers and pinches the candle out. He goes past you up the stair without a word, and out of {town} before morning. The book he leaves on the bones.".
+    Result "He looks from you to the dead, wets his fingers and snuffs the candle. He slips out of {town} before morning. His book lies on the bones.".
     Otherwise "'They'll hang me whether I stop or not,' he says, and lifts the candle higher. The dead turn their heads.".
   }
   // A priest's way, and a scholar's (Mission 19: a calling's knowledge makes a different ending): the rite of rest
@@ -589,7 +589,7 @@
     Time 1.
     Resolve check(actor, rites, dc_fair).
     On success { Assert state({t}_u_candle, snuffed). Retract state({t}_u_candle, alight). Retract at({t}_u_raiser, {t}_u_ossuary). Assert {t}_u_done({t}_u_raiser). }
-    Result "You say the words for the dead that every shrine keeps, slowly. The flame on the black candle leans as if a door had opened somewhere, and goes out. The man in the muddy coat looks at you as if you had struck him. He goes up the stair at a run, and out of {town} before morning. The book he leaves on the bones.".
+    Result "You speak the shrine’s words for the dead. The flame leans in a draught only it can feel, then goes out. He runs, out of {town} before morning, leaving his book on the bones.".
     Otherwise "The words come, but the black candle's flame does not move. The dead turn their heads toward the sound.".
   }
   // A thief's way (journey 2 of Mission 19, 7 November: the same opening played as a cleric and as a thief, the
@@ -601,7 +601,7 @@
     Resolve check(actor, stealth, dc_fair).
     On success { Assert state({t}_u_candle, snuffed). Retract state({t}_u_candle, alight). Retract at({t}_u_raiser, {t}_u_ossuary). Assert {t}_u_done({t}_u_raiser). }
     On failure { Retract tolerates({t}_u_dead, party). }
-    Result "You go back the way you came and round, along the foot of the bone-heaps where his candle throws no light. You come up behind him. He hears nothing until the flame is a wisp between your fingers. He turns and sees the dead fall, and runs. He is up the stair and out of {town} before morning. The book he leaves on the bones.".
+    Result "You skirt the bone-heaps beyond his candlelight. He turns as you pinch the wick. The dead fall. He runs, out of {town} before morning. His book lies on the bones.".
     Otherwise "A skull rolls off the course under your hand and goes down the heap, knocking. He turns with the candle held high, and the dead turn with him.".
   }
   // The book he leaves on the bones, as each ending says, is there to be taken (M19-143: it was told, and Search found
@@ -622,7 +622,7 @@
     Requires at({t}_u_raiser, {t}_u_ossuary) and able({t}_u_raiser) and knows(actor, {t}_u_dead_read) and state({t}_u_candle, alight).
     Time 0.
     On success { Assert state({t}_u_candle, snuffed). Retract state({t}_u_candle, alight). Retract at({t}_u_raiser, {t}_u_ossuary). Assert {t}_u_done({t}_u_raiser). }
-    Result "You tell him about the warding line. He looks down at the chalk, and you watch him find the place where it should be. His hand shakes when he pinches the candle out. He goes up the stair without looking at the dead, and out of {town} before morning. The book he leaves on the bones.".
+    Result "His finger finds the gap in the chalk. His hand shakes as he pinches out the candle. He runs, out of {town} before morning. His book lies on the bones.".
   }
   // His while he stands, and only bones once the candle is out: with him gone and it still burning they are no one's,
   // and turn on the living, warning first, so there is a moment to pinch it out.
@@ -1083,7 +1083,7 @@
   Entity {t}_u_vault_found: fact "The lettered flag in the undercroft floor lifts: under it, a stair going down into the dark.".
   // Said as what is seen where it is found: told "on the undercroft's flag … here too", it had spoken of an undercroft
   // the company had never seen (rounds 10 and 11, R 107, U 135).
-  Discovery {t}_u_letters "A ring of letters is cut small over the oldest stone of the old work. Three of them are cut deeper than the rest, worn smooth by thumbs, as if pressed." {
+  Discovery {t}_u_letters "A ring of letters circles the oldest stone. Three run deep, polished by thumbs." {
     Found by searching {t}_u_ossuary "Over the oldest niche, behind the bone-heaps, a ring of letters cut small, three of them deeper than the rest.".
     Found by searching {t}_u_brood "Under the webs, on the one dressed stone in the chamber's wall, a ring of letters is cut small. Three of them are worn deep.".
     Found by searching {t}_u_drain "On the keystone where the drain meets the old work, a ring of letters cut small, three of them worn deep.".
@@ -1094,48 +1094,48 @@
     Requires knows(actor, {t}_u_letters) and not knows(actor, {t}_u_vault_found) and not benighted(actor).
     Time 1.
     On success { Assert knows(actor, {t}_u_vault_found). }
-    Result "One, then the next, then the last. Each gives a little under your thumb, with a click somewhere under the floor. The flag sinks a finger's width, and slides aside on its own weight. Under it, a stair goes down into the dark.".
+    Result "Three clicks under your thumb. The flag sinks, then slides aside. A stair goes down into the dark.".
   }
   Discovery {t}_u_glass_lesson "The company beat its doubles in the standing glass.".
   Thing {t}_u_company_glass "the standing glass" at {t}_u_undercroft is scenery {
     Marvel.
-    State silvered "In a tall glass set into the wall, your reflection raises its hand a moment before you do.".
+    State silvered "In the standing glass your hand rises before you lift it.".
   }
   Action {t}_u_face_glass "Stand before the glass and face your doubles" at {t}_u_undercroft {
     Requires state({t}_u_company_glass, silvered) and not metReflection(actor) and not benighted(actor).
-    Description "Every companion will meet a double. The glass takes the blows. Beat them here and you can call them back in a dream.".
+    Description "The glass takes the blows. Beat your doubles here to meet them again in dreams.".
     Resolve reflection(actor).
     On success { Assert metReflection(actor). Assert knows(actor, {t}_u_glass_lesson). }
-    Result "The last double lowers its head. Your faces are yours again. Close your eyes and you can still see the glass.".
-    Otherwise "Your doubles hold the field until you step back. The glass cools under your hand.".
+    Result "The last double bows. Close your eyes. The glass is still there.".
+    Otherwise "Your doubles hold the field. The glass cools.".
   }
   Discovery {t}_u_glass_whim "The standing glass gave the company a small wish.".
   Action {t}_u_ask_glass(actor: group, member: member) "Let {member} ask the glass for a small wish" {
     Requires at(actor, {t}_u_undercroft) and state({t}_u_company_glass, silvered) and metReflection(actor) and dreamExperience(actor) >= 3 and memberOf(member, actor) and awake(member) and not holdsPerk(member, whims) and not knows(actor, {t}_u_glass_whim).
     Resolve bestow(member, whims).
     On success { Assert knows(actor, {t}_u_glass_whim). }
-    Result "In the glass a hand opens, empty. In your company a voice speaks a cantrip it has never learned. Each night of sleep will bring the wish back.".
+    Result "{member} opens an empty hand and speaks a wish. Sleep will bring the cantrip back.".
   }
   Action {t}_u_flag_read "Read the ring of letters on the flag" at {t}_u_undercroft {
     Requires capable(actor, lore) and not knows(actor, {t}_u_letters) and not knows(actor, {t}_u_vault_found) and not benighted(actor).
     Time 1.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, {t}_u_letters). Assert readIn(actor, {t}_u_letters). }
-    Result "The letters are the makers' own, and run round the flag twice over. Their pattern is not a word at all but a count. Three of them, read as numbers, are cut deeper than the rest. Pressed in their order, they would be the key.".
-    Otherwise "The letters are the makers' own, and you cannot make them out. The same ring may be cut somewhere else, where whoever cut it meant it to be read.".
+    Result "The makers cut a count twice round the flag. Three numbers run deep. Press them in order.".
+    Otherwise "The makers’ letters defeat you. Somewhere they must have cut the ring for someone to read.".
   }
   Action {t}_u_flag_levered "Lever the lettered flag up by main force" at {t}_u_undercroft {
     Requires not knows(actor, {t}_u_vault_found).
     Time 6.
     Resolve check(actor, brawn, dc_hard).
     On success { Assert knows(actor, {t}_u_vault_found). }
-    Result "It takes most of an hour, and the edge of everything you have that will take a strain. The flag comes up grinding, and something in the floor below breaks with a sound like a bell. Under it, a stair goes down into the dark. Below, something has heard you.".
-    Otherwise "The flag does not move, and an hour is gone. It was not made to be lifted.".
+    Result "An hour at the levers. The flag rises grinding. Below, a bell rings down a dark stair. Something has heard you.".
+    Otherwise "An hour at the levers. The flag holds.".
   }
   Place {t}_u_vault "the sealed vault" is room within {t} underground 3 down.
   Passage {t}_u_vault_stair "the stair under the lettered flag" is stair between {t}_u_undercroft and {t}_u_vault hidden until {t}_u_vault_found.
   Initially Assert unlit({t}_u_vault).
-  Observe {t}_u_vault_scene at {t}_u_vault as fixture when true "A small square vault, dry as an oven, smelling of old spice. A stone chair stands at the far end, and niches in the walls once kept something.".
+  Observe {t}_u_vault_scene at {t}_u_vault as fixture when true "Dry stone smells of old spice. Empty niches flank a stone chair.".
   // The barrow ghoul (the SRD's, ghoul/barrow), alone, at the bottom of what the town's fights bring a company to the
   // second level for: the deepest room had been the easiest (a first-level warrior won 95 % against Orsino's ghoul
   // here); never in the ossuary's brood, where the SRD ghoul killed what had been won (placements.md, PL-07).
