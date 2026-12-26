@@ -35,7 +35,7 @@ describe('the reference game\'s settlement', () => {
   });
   it('has two traders and a shrine-keeper, someone who would come along, and its old woods', () => {
     const { t, text, people } = written('s0');
-    expect(text).toContain(`is path between ${t}_green and mint_stone taking 80 minutes`);
+    expect(text).toContain(`is path between ${t}_taproom and mint_stone taking 80 minutes`);
     expect(text).toContain(`Topic mint_carrier with ${t}_innkeeper`);
     expect(text).toContain(`Topic mint_advice with ${t}_priest`);
     expect(text.match(/Place mint_\d+ "/g)).toHaveLength(41);

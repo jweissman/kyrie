@@ -8,6 +8,7 @@ import { MintPlans } from '../../src/world/deep/mint-plans';
 import { Frontier } from '../../src/world/frontier';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { HexBoundary } from '../../src/hex-boundary';
+import { Itineraries } from '../../src/presentation/itinerary';
 
 const town = { id: 'town', name: 'Larch', merchant: 'Kat', priest: 'Ed', innkeeper: 'Jan' };
 const steps = (t: Tiny) => async (id: string) => {
@@ -99,7 +100,10 @@ describe('buried Mints', () => {
     const go = steps(t);
     await go('go(minttc0__mint_road');
     expect(JSON.stringify(t.screen)).toContain('tenth level');
+    // Dug out of the hillside and part of it: whoever is warned off may set out for elsewhere from there.
+    expect(Itineraries.standing(t.campaign).inside).toBe(false);
     await go('go(minttc0__mint_enter');
+    expect(Itineraries.standing(t.campaign).inside).toBe(true);
     await go('minttc0__mint_1_try0');
     await go('go(minttc0__mint_enter');
     await go('go(minttc0__mint_road');

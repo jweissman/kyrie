@@ -622,8 +622,8 @@
    "made": "oiegtb4a4amu"
   },
   "data/adventures/haywad/specs/whale.kyr": {
-   "text": "1ynp8afmsuass",
-   "made": "1hn46l7a9sbnr"
+   "text": "1tpuuhuiwy7h",
+   "made": "1u4lhqpya5nuo"
   },
   "data/adventures/hessel/ball.kyr": {
    "text": "33urlx1yn6928",
@@ -4066,12 +4066,12 @@
    "made": "115jaoq2epvyy"
   },
   "data/rules/canon.kyr": {
-   "text": "14xtt00og9al9",
-   "made": "3j2q1fw7j846j"
+   "text": "tp5gx470v1px",
+   "made": "1oz8ri02qkefy"
   },
   "data/rules/care.kyr": {
-   "text": "2nxohl5mmxgpk",
-   "made": "zxnl2adq652k"
+   "text": "324yvofgdx0fh",
+   "made": "22d61pd955o8x"
   },
   "data/rules/conflict.kyr": {
    "text": "2jxbfinpemiha",
@@ -4130,8 +4130,8 @@
    "made": "14ro39b8jfqkq"
   },
   "data/rules/minds.kyr": {
-   "text": "38u46neqpbqmg",
-   "made": "4jeq4g33fv02"
+   "text": "2xwvtveh2k8dq",
+   "made": "1oz9mb30d75if"
   },
   "data/rules/needs.kyr": {
    "text": "36hh6i13d0146",
@@ -4146,8 +4146,8 @@
    "made": "2ae1aaoymcex"
   },
   "data/rules/probing.kyr": {
-   "text": "3dvs1jfnwfx8k",
-   "made": "28plir051ki7q"
+   "text": "1glx4e7uli2ai",
+   "made": "1r53qd3b8ezyy"
   },
   "data/rules/roles.kyr": {
    "text": "2oroijey21kg1",
@@ -4354,8 +4354,8 @@
    "made": "1fdrkmdglhgsn"
   },
   "data/situations/walk/after.kyr": {
-   "text": "yd5v7keb04z2",
-   "made": "236qbewanz5yd"
+   "text": "3tljr4wlf1p6b",
+   "made": "8jewaamzs7t4"
   },
   "data/situations/walk/gathering.kyr": {
    "text": "3tla1daao2g2x",
@@ -4366,8 +4366,8 @@
    "made": "mcuqwr0por1p"
   },
   "data/situations/walk/powers.kyr": {
-   "text": "1vqenboihqljg",
-   "made": "hmyoglcm5xfs"
+   "text": "36wmmaknl4tvm",
+   "made": "essi10xbgluk"
   },
   "data/situations/walk/towns.kyr": {
    "text": "1np3hnkx134op",
@@ -4392,6 +4392,22 @@
   "data/standing/prince/prince.kyr": {
    "text": "b9wren3zsrna",
    "made": "1q8x5m8jayija"
+  },
+  "data/catalog/abilities.json#/abilities/greater_teleport/effect": {
+   "text": "3cjwxsogk9n66",
+   "made": "1keneco50lehi"
+  },
+  "data/catalog/abilities.json#/abilities/word_of_recall/effect": {
+   "text": "2vyj23xvuipjj",
+   "made": "j4sg2qpa31ge"
+  },
+  "data/catalog/abilities.json#/abilities/mend_object/effect": {
+   "text": "vmb7tutqwvyq",
+   "made": "2xbejwladeak0"
+  },
+  "data/catalog/abilities.json#/abilities/make_whole/effect": {
+   "text": "63c2yqjcom1p",
+   "made": "2bhf6x61rmn3u"
   },
   "data/catalog/abilities.json#/abilities/cure_minor/effect": {
    "text": "2ubqn9vx8zh3y",
@@ -4441,37 +4457,9 @@
    "text": "3txsh6xgcdi5",
    "made": "26r6d02mnph35"
   },
-  "data/catalog/abilities.json#/abilities/inflict_minor_wounds/effect": {
-   "text": "26ujk6aqmduuf",
-   "made": "2hqrmdd1j46q0"
-  },
-  "data/catalog/abilities.json#/abilities/inflict_light_wounds/effect": {
-   "text": "172p364rsufih",
-   "made": "32gs20o8ucfe2"
-  },
-  "data/catalog/abilities.json#/abilities/inflict_moderate_wounds/effect": {
-   "text": "ka2771axc52h",
-   "made": "1d3mwbybcr9pe"
-  },
-  "data/catalog/abilities.json#/abilities/inflict_serious_wounds/effect": {
-   "text": "e26oy6tz345d",
-   "made": "p87ro9gnhdio"
-  },
-  "data/catalog/abilities.json#/abilities/inflict_critical_wounds/effect": {
-   "text": "2hqh2az0w0nvl",
-   "made": "242c520d3hf6h"
-  },
   "data/catalog/abilities.json#/abilities/cure_critical/effect": {
    "text": "12bor4x6dpwev",
    "made": "1oaojlf8l5bif"
-  },
-  "data/catalog/abilities.json#/abilities/calm_emotions/effect": {
-   "text": "1kqf4ztp9uqwk",
-   "made": "1kqbuvtlnuekf"
-  },
-  "data/catalog/abilities.json#/abilities/command/effect": {
-   "text": "2t7iig6xx2076",
-   "made": "2k0oifx1d020z"
   },
   "data/catalog/abilities.json#/abilities/shatter/effect": {
    "text": "omuxbdu4tk9s",
@@ -4485,21 +4473,9 @@
    "text": "yyzcg0ofxfb2",
    "made": "1t2bll1tgdxt8"
   },
-  "data/catalog/abilities.json#/abilities/conjure_light/effect": {
-   "text": "2r0toxydtvp0n",
-   "made": "5l1j4w2xw8om"
-  },
   "data/catalog/abilities.json#/abilities/knock/effect": {
    "text": "opxerxia4mme",
    "made": "2o86iumiwi8ja"
-  },
-  "data/catalog/abilities.json#/abilities/comprehend_languages/effect": {
-   "text": "gdx0in92m6yc",
-   "made": "2hw8bk961quz2"
-  },
-  "data/catalog/abilities.json#/abilities/comprehend_languages_divine/effect": {
-   "text": "gdx0in92m6yc",
-   "made": "2chuywduklerb"
   },
   "data/catalog/abilities.json#/abilities/detect_secret_doors/effect": {
    "text": "1mfj1ood8omt0",
@@ -4537,10 +4513,6 @@
    "text": "3iqijymfgdc36",
    "made": "2f2hd567xwvk0"
   },
-  "data/catalog/abilities.json#/abilities/restoration/effect": {
-   "text": "3brmruxm1bqaw",
-   "made": "eyto4lkgqd8o"
-  },
   "data/catalog/abilities.json#/abilities/hornet_swarm/effect": {
    "text": "1fgrlhdzflgy0",
    "made": "1u9go5fy779e0"
@@ -4560,10 +4532,6 @@
   "data/catalog/abilities.json#/abilities/mass_rejuvenate/effect": {
    "text": "1b356nocrogsq",
    "made": "ssz4dr644a1e"
-  },
-  "data/catalog/abilities.json#/abilities/holy/effect": {
-   "text": "20fn8suggki5e",
-   "made": "w1uvoqhxpdmb"
   },
   "data/catalog/abilities.json#/abilities/borrowed_face/effect": {
    "text": "27wpmysdbbdaq",
@@ -4600,6 +4568,10 @@
   "data/catalog/backgrounds.json#/backgroundOverlay/groups/boatman/use": {
    "text": "2cr5my4bngrrv",
    "made": "refused 3ibttxowgzlaq"
+  },
+  "data/catalog/items/consumables.json#/items/poison_vial/use": {
+   "text": "25tmbuz2g0wqs",
+   "made": "1ymfc07r163l8"
   },
   "data/catalog/items/consumables.json#/items/alchemist_fire/use": {
    "text": "2vo027irooi3p",
@@ -4780,6 +4752,74 @@
   "data/catalog/items/gear.json#/items/torch/use": {
    "text": "3j8mxdux6fv6q",
    "made": "39q6cvss3j81s"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_ice_storm/use": {
+   "text": "17caxzq5vx64z",
+   "made": "26v0swq6ysvb4"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_first_light/use": {
+   "text": "42e8cfa46qm4",
+   "made": "v9q8f7bhrz51"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_winter_toll/use": {
+   "text": "25s9rgm3sl94",
+   "made": "1xdsx4jakkr5t"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_resistance/use": {
+   "text": "2pbm3kj3mrvpr",
+   "made": "1ohk72e0pvbkg"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_armor/use": {
+   "text": "2c3rrfxuijel6",
+   "made": "3vafo9ku7nmzy"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_true_strike/use": {
+   "text": "2f5mopen79zie",
+   "made": "1bgmvt31ueq2k"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_bless/use": {
+   "text": "1uuqoho69ntct",
+   "made": "sd0r3nekhvw9"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_blur/use": {
+   "text": "1929zmjyf5ueb",
+   "made": "2zvklfbe6xrt0"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_barkskin/use": {
+   "text": "2xg9d8jfsphz6",
+   "made": "qiln2gmtinnh"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_burning_hands/use": {
+   "text": "2s8ejfoisn2ll",
+   "made": "3bke19xwvra7m"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_ray_of_frost/use": {
+   "text": "3h1xqsjs6ue4y",
+   "made": "1x1aj4cq3rvno"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_acid_splash/use": {
+   "text": "213xbx25lm0da",
+   "made": "1undo7hejrspk"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_sound_lance/use": {
+   "text": "35gaoxv0yfg7m",
+   "made": "1b9oe79awz4mn"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_toxic_spray/use": {
+   "text": "27nf46ck257dm",
+   "made": "o84iqzd7ckt2"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_shrieking_missile/use": {
+   "text": "2h1cmwwcj491o",
+   "made": "vvq4zqszfius"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_holy_wrath/use": {
+   "text": "3nv3m1nxewkj",
+   "made": "25e2ds7ylhnh7"
+  },
+  "data/catalog/items/implements.generated.json#/items/wand_of_pain/use": {
+   "text": "3l0hj969y55of",
+   "made": "zqjbrtzw1gaj"
   },
   "data/catalog/items/wonders.json#/items/deck_of_multiplicity/unsupported/use": {
    "text": "33c9r5e4c51nt",
