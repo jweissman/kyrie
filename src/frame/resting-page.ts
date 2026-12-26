@@ -46,6 +46,15 @@ export class RestingPage {
     return (this.frame.leaf.glance?.offer?.rest ?? []).filter(o => o.whys?.length)
       .map(o => RestingPage.chosen(this.frame, this.all, o)).filter(c => c.command !== this.came?.command);
   }
+  // Whether a row leaves the place: a way or a journey, as the engine offers it, or one that turns to the rows that do.
+  leaves(c: Choice): boolean {
+    const ways = this.once('ways', () => {
+      const offer = this.frame.leaf.glance?.offer;
+      return new Set([...offer?.primary ?? [], ...offer?.rest ?? []].filter(o => ['go', 'journey'].includes(o.type))
+        .flatMap(o => [o.choice, o.command ?? o.choice]));
+    });
+    return !!c.command?.startsWith('focus:page:') || ways.has(c.id) || ways.has(c.command ?? '');
+  }
   golden(c: Choice): boolean { return PlaceMarks.tone(this.menu, c) === 'gold'; }
   // What gives its place among the four to nothing: the aim's gold, a danger.
   stays(c: Choice): boolean { return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? ''); }

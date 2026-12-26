@@ -14,7 +14,8 @@ import { WayBack } from './way-back';
 export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choice[] }
 // One rule of who sits: its name, and the seats as it leaves them, given them as the last left them.
 export interface SeatPass { readonly name: string; of(at: Seats, page: RestingPage): Seats }
-type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'next' | 'out' | 'danger' | 'onward';
+type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'next' | 'out' | 'danger' | 'onward'
+  | 'leaves';
 
 // Which rows have the resting page's four places, by one rule after another over the engine's offer (DR-429). Each
 // knows what it seats and what never gives way to it, and nothing of the others; a new claim on the four is a name in
@@ -22,10 +23,10 @@ type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'next' | 'out' | 
 export class FourSeats {
   // First what the offer is without what has a place already (the way back), and without two rows of one intention;
   // then it is cut to the page's room, and the rest is known. After that every pass takes one place for a claim, a
-  // later claim over an earlier one's: the aim's step, what pulls next, the way out, then a danger here, and last each
-  // way on, which counts what is left.
+  // later claim over an earlier one's: the aim's step, what pulls next, the way out, then a danger here, and each way
+  // on, which counts what is left; and last, where after all of them no row leaves the place, one that does.
   static readonly passes: readonly SeatPass[] = this.named('came', 'apart', 'beside', 'cut', 'gilt', 'next', 'out',
-    'danger', 'onward');
+    'danger', 'onward', 'leaves');
   static of(page: RestingPage): Seats {
     const four = page.led.map(r => r[0]!);
     return this.passes.reduce<Seats>((at, pass) => pass.of(at, page),
@@ -92,6 +93,21 @@ export class FourSeats {
       onward: four.filter(c => OnwardRows.onward(frame, c)), out: four.find(c => !!out && c.command === out),
       page: at.danger.length + 1, ways: OnwardRows.missing(frame, menu, [...four, ...came ? [came] : []]) });
     return { ...at, ...laid, ways: on };
+  }
+  // One of the page's own rows leaves the place (OR-11698: at Wrayford's Market Cross the printed sheet was the one
+  // row, and all twelve ways were the ways lens's): the first way with a reason to be taken, else the first there is,
+  // as the last of the four, where no way back stands there (a place of streets, come to by any of them) and nothing
+  // before it has seated one; with the rest a lens away alone, and never over the moves of what the company is
+  // engaged in.
+  static leaves(at: Seats, page: RestingPage): Seats {
+    const { frame: { screen }, came, room } = page, { four } = at;
+    if (!page.lensed || came || (screen.engaged && !screen.warned) || four.some(c => page.leaves(c))) { return at; }
+    const way = [...at.bumped, ...page.reasoned, ...at.kept].find(c => page.leaves(c));
+    const put = four.length < room ? four.length : four.findLastIndex(c => !page.stays(c));
+    if (!way || put < 0) { return at; }
+    return { ...at, four: [...four.filter((_, i) => i !== put), way], promoted: Math.min(at.promoted, put),
+      bumped: at.bumped.filter(c => c !== way),
+      kept: [...four.slice(put, put + 1), ...at.kept.filter(c => c !== way)] };
   }
   private static named(...names: PassName[]): SeatPass[] {
     return names.map(name => ({ name, of: this[name].bind(this) }));

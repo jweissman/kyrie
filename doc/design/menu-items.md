@@ -58,7 +58,10 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
 
 - **More… at rest:** none (rule 4). The four are the best four, and the lenses are the way to the rest. This depends on
   every lens being out (OR-8629), and is why the two land together.
-- **Ways among the four:** ordinary candidates, no slot of their own; the places lens shows them all.
+- **Ways among the four:** ordinary candidates, no slot of their own; the places lens shows them all. One exception
+  (26 December; OR-11698, a builder's call that can be taken back): where no row of the page leaves the place, the way
+  back among them, the last of the four is a way out (FourSeats.leaves). At Wrayford's Market Cross the page had been
+  one printed sheet to read, and its twelve ways were all the lens's.
 - **Owed speech** takes a slot, at a place and in a talk alike (today it can make five).
 - **The client's own rows** (a lens's Leave it and More…, a fight's More…, Back and Not now, the inline look, the told
   column's pull) become the engine's question's rows, or go.
