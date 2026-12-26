@@ -1,4 +1,4 @@
-import { type Objective, type Operator, type World, ModuleWriter } from 'kyr-lang';
+import { type Objective, type Operator, type Predicate, type World, ModuleWriter } from 'kyr-lang';
 import { BeyondEdge } from './beyond-edge';
 import { ContestedOpening } from './contested-opening';
 import { InstalledBy } from '../installed-by';
@@ -6,6 +6,7 @@ import { Process } from './process';
 import { ProcessMemo } from './process-memo';
 import { ProcessAsks } from './process-asks';
 import { ProcessEnds } from './process-ends';
+import { ProcessNeeds } from './process-needs';
 import { ProcessRecords } from './process-records';
 import type { ProcessSource, ProcessView } from './process-view';
 import { Troubles } from './troubles';
@@ -26,10 +27,32 @@ export class Processes {
   // a journey's part kept by the aims held had read none of them.
   static held(campaign: ProcessSource): ProcessView[] { return this.aims(campaign).map(o => this.of(campaign, o)); }
   private static aims(campaign: ProcessSource): readonly Objective[] {
-    return ProcessMemo.once(campaign, 'held', () => {
-      const own = ContestedOpening.installed(campaign)?.id, beyond = BeyondEdge.of(campaign);
-      return (campaign.module.objectives ?? []).filter(o => (!own || InstalledBy.of(o) === own)
-        && campaign.world.test(o.when) && !beyond?.holds(this.of(campaign, o)));
+    return ProcessMemo.once(campaign, 'held', () =>
+      this.near(campaign, (campaign.module.objectives ?? []).filter(o => campaign.world.test(o.when))));
+  }
+  private static near(campaign: ProcessSource, aims: readonly Objective[]): readonly Objective[] {
+    const own = ContestedOpening.installed(campaign)?.id, beyond = BeyondEdge.of(campaign);
+    return aims.filter(o => (!own || InstalledBy.of(o) === own) && !beyond?.holds(this.of(campaign, o)));
+  }
+  // The aims the company would hold by learning any one of these facts: each waits on that, and on nothing else that is
+  // not so already (OR-11795).
+  static given(campaign: ProcessSource, facts: readonly string[]): readonly Objective[] {
+    const w = campaign.world, by = this.waiting(campaign);
+    return this.near(campaign, facts.flatMap(f => by.get(f) ?? []).filter(x => !w.test(x.aim.when)
+      && x.rest.every(p => w.test(p))).map(x => x.aim));
+  }
+  // Every aim by each fact it waits on the company knowing, with all else it asks.
+  private static waiting({ module }: ProcessSource): ReadonlyMap<string, { aim: Objective; rest: Predicate[] }[]> {
+    return ProcessMemo.of(module, 'aims by what is known', () => {
+      const by = new Map<string, { aim: Objective; rest: Predicate[] }[]>();
+      for (const aim of module.objectives ?? []) {
+        const parts = ProcessNeeds.parts(module, aim.when);
+        for (const p of parts) {
+          if (p.kind !== 'call' || p.name !== 'knows' || p.args[0] !== 'party') { continue; }
+          by.set(p.args[1]!, [...by.get(p.args[1]!) ?? [], { aim, rest: parts.filter(x => x !== p) }]);
+        }
+      }
+      return by;
     });
   }
   // The aims told of and not held for lying wholly past the edge of the hex (BeyondEdge): none once the map is had.

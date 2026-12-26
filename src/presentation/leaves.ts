@@ -98,6 +98,11 @@ export class Leaves {
     const c = this.owned(choices, r);
     return c?.command ? { own: c.command } : {};
   }
+  // What there is still to learn here: first the question whose answer would give the company an aim (Givers).
+  static learned(leaves: Choice[], r: Reading): Choice | undefined {
+    const fresh = leaves.filter(c => c.teaches && !r.done.has(c.command!));
+    return fresh.find(c => r.gives?.has(c.command!)) ?? fresh[0];
+  }
   // A sign seen in them is had by looking closer, or by what is led with them (making much of the grey dog), or by
   // the first thing to do with them, where the opener has no command of its own.
   static sign(s: SceneSubject, at: { opener?: string; looked?: Choice; leaves: Choice[]; r: Reading }):

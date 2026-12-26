@@ -20,7 +20,7 @@ import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; i
 import type { CampaignView } from '../campaign-view';
 import { Withheld } from './withheld'; import { LightLeft } from './light-left'; import { Wandering } from './wandering';
 import { DangerSense } from '../presentation/danger-sense'; import { WayPast } from '../presentation/way-past';
-import { FightHelp } from '../presentation/fight-help';
+import { FightHelp } from '../presentation/fight-help'; import { Givers } from '../presentation/givers';
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
 import { Carriers } from '../presentation/carriers';
 import { CarriedFlame } from './carried-flame'; import { WornSlots } from '../presentation/worn-slots';
@@ -102,12 +102,10 @@ export class ScreenModel {
     const unlit = !!here && world.test(ModuleWriter.call('unlit', here));
     const items = this.items(campaign, grouped, entities), party = this.party(view, campaign, grouped, { unlit, bare });
     const dark = view.observations.some(o => o.id === 'darkness'), stake = Stakes.of(campaign), owed = Owed.of(campaign);
-    // Who has something to be asked now, of the revision's one offer (OR-7964): never the campaign asked again.
-    // A word of the rules said to them (OR-9500: asking them to join) is not something to ask them.
-    const asked = new Set(frame.offered.flatMap(a => a.speaker && !a.addressee ? [a.speaker] : []));
+    const sets = { ...company, stake, owed, ...Givers.marks(frame) };
     // Each person in the one painting they are met in wherever they are (see Portraits).
     const rows = WaresStacked.of(view.present.map(p => ({ ...this.target(p, grouped, world, { dark, campaign }),
-      ...this.marks(p.id, { ...company, stake, owed, asked }), ...FightHelp.reckoning(campaign, p.id, grouped.targets),
+      ...this.marks(p.id, sets), ...FightHelp.reckoning(campaign, p.id, grouped.targets),
       ...scene.says.has(p.id) ? { says: scene.says.get(p.id)! } : {},
       ...CharacterSheets.recruit(campaign, p.id, grouped.targets.get(p.id) ?? [], p.name) })));
     // What is drawn beside the rows, in four parts where it has always been laid, or none of it (see rows).
@@ -149,9 +147,9 @@ export class ScreenModel {
   // How someone here stands to the company: with it, one it has a stake in, one with something to be asked now (not
   // only written: the hobs' Gaffer, whose terms wait on a parley, had been led "Talk to the Gaffer" onto nothing to
   // say, M21's PL-20), one with something for it now (see Owed).
-  private static marks(id: string, sets: Record<'companion' | 'lame' | 'stake' | 'owed' | 'asked', Set<string>>) {
+  private static marks(id: string, sets: Record<'companion' | 'lame' | 'stake' | 'owed' | 'asked' | 'gives', Set<string>>) {
     return Object.fromEntries(Object.entries(sets).filter(([, of]) => of.has(id)).map(([mark]) => [mark, true])) as
-      Pick<TargetRow, 'companion' | 'lame' | 'stake' | 'asked' | 'owed'>;
+      Pick<TargetRow, 'companion' | 'lame' | 'stake' | 'asked' | 'owed' | 'gives'>;
   }
   // Whoever travels with the company is with it, not met where it is.
   // Who is with the company: whoever has joined it, and whoever follows it (one in custody, a child brought home),

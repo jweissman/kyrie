@@ -46,7 +46,7 @@ export class GlanceLines {
       back: ['return', 'resume'].includes(at.arrival) });
     // Staying, what was done leads: the place and its life are as they were.
     const lively = at.arrival === 'stay' ? undefined
-      : this.life(screen, { defs, present, kept: at.kept, own, sight, arrival: at.arrival, recall: at.recall,
+      : this.lively(screen, { defs, present, kept: at.kept, own, sight, arrival: at.arrival, recall: at.recall,
         warned: new Set((at.delta ? Delta.facts(at.delta, 'warned') : []).flatMap(a => a.length >= 2 ? [a[0]!] : [])) });
     // Nor, at the opening, anyone's doings: the incident has just said who is at the company's elbow.
     const life = charge && own.length ? undefined : lively;
@@ -80,7 +80,7 @@ export class GlanceLines {
     spent: number, def?: Observation): Pick<Lines, 'sight' | 'life' | 'contents'> {
     const own = life?.subject ? screen.people.find(p => p.id === life.subject) : undefined;
     const pressing = !!life && (!!life.danger || !!life.sounds || def?.aspect === 'feature'
-      || !!own && (!!own.stake && !life.id || own.id === screen.warned?.id));
+      || !!own && (!!own.stake && !life.id || !!own.gives || own.id === screen.warned?.id));
     let room = SceneBudget.sentences - spent - (sight ? 1 : 0);
     const alive = life && (pressing || room > 0) ? life : undefined;
     room -= (alive ? 1 : 0) + (contents ? 1 : 0);
@@ -206,6 +206,16 @@ export class GlanceLines {
     return second && two.split(/\s+/).length <= this.words ? two : first!;
   }
   private static sentences(text: string): string[] { return Sentences.split(text); }
+  // What is alive here, and with it someone who has an undertaking to give, known by their bearing before they are
+  // spoken to (Givers, OR-11795): said the first time, and come back to, of one not seen before. Never beside what
+  // presses: a danger, a warning, a sound that marks a way.
+  private static lively(screen: Screen, at: Parameters<typeof GlanceLines.life>[1]): Glance['life'] {
+    const life = this.life(screen, at), giver = screen.people.find(p => p.gives);
+    if (!giver || life?.danger || life?.sounds || screen.warned) { return life; }
+    if (['return', 'resume'].includes(at.arrival) && at.recall.sawAt(giver.id)) { return life; }
+    const has = `${Words.upper(giver.name.split(', ')[0]!)} ${giver.many ? 'have' : 'has'} a story to tell.`;
+    return { ...life, text: this.curl(life ? `${life.text} ${has}` : has), subject: giver.id };
+  }
   // What is alive here now, the first that holds: a danger; whoever warns the company off; someone it has a stake in;
   // someone doing something; a line that is someone's; someone with something to be asked; and the first time only,
   // the place's passing life, or an animal's. Come back to, only what is new since.
