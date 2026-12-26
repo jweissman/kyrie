@@ -1,0 +1,12 @@
+---
+id: bounds
+title: The Bumping at Fendley
+---
+EVENT leg_house when hour(clock) >= 9 and not atHouse(party)
+(Assert atHouse(party).) (rector to kitchen) (osmund to kitchen) (mabyn to kitchen)
+---
+EVENT leg_meadow when hour(clock) >= 11 and not atMeadow(party)
+(Assert atMeadow(party).) (rector to elder_corner) (osmund to elder_corner) (mabyn to elder_corner)
+---
+EVENT leg_ford when hour(clock) >= 13 and not atFord(party)
+(Assert atFord(party).) (rector to ford) (osmund to ford) (mabyn to ford) (bram to ford)

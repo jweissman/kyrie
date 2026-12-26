@@ -1,0 +1,42 @@
+---
+id: bounds
+title: The Bumping at Fendley
+description: Fendley and Warsh walk their boundary once in seven years, bumping a child against each stone so that the stone will know them. This year's child is nine, and her grandfather has been dead since March.
+---
+// ── The road and the green ────────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+ *Two hedges nobody has laid in years, and a signpost with three arms: FENDLEY, WARSH, and one sawn off at the root. Every gatepost has a white rag tied to it. In the verge, bundles of cut willow lie like a fallen fence, the bark still green.*
+---
+SITUATION green-scene at green
+ *A church at one end of the green and a duckpond at the other. Every child between has a peeled white wand and the expression of someone about to be dentisted. A trestle by the porch holds a hamper, a bucket of ale, six ash wands bound with ribbon, and a board chalked in a hurry: THE BOUNDS. NINE SHARP. NO CRYING BEFORE THE FIRST STONE.*
+[when not atHouse(party)] *Beside the churchyard wall a grave has been dug in March and the turf has not knitted.*
+[when atHouse(party)] *The green has emptied to dogs and the very old. The ale bucket is gone from the trestle.*
+---
+SITUATION cross-scene at green
+ *In the churchyard gate stands the Cross, a squat stone shaft rubbed grey at the height of a child's shoulder blades, and a shade paler for it.*
+---
+SITUATION yard-scene at yard
+ *A swept yard, a pump, a dog asleep on the exact middle of the parish line, if anyone has told it.*
+---
+SITUATION kitchen-scene at kitchen
+ *A farm kitchen with a chalk line across the flags, straight as a rule, and beside it a second line, fainter, where someone chalked it again after the first was scrubbed away. The range, the dresser and the dog are in Fendley. The table stands across the line. Over the bedroom door hangs a card in a careful hand: WARSH.*
+[when atHouse(party) and hour(clock) < 12] *Twenty parishioners are coming through the window in single file, over the sill and across the quilt and out through the bedroom door, each beating the Warsh side of the house with a white wand as they pass. Nobody has ever found a gentler way to do it.*
+---
+SITUATION bedroom-scene at bedroom
+ *A bed under a patchwork, a chair, a chest, a good deal of scrubbing. A husband died in this room in Warsh, and his widow has slept in it in Warsh ever since, and gone to Fendley for her prayers. The window faces the meadow. The quilt has been washed for today.*
+---
+// ── Pelling Meadow ────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION wheel-scene at wheel_corner
+ *The north-west corner of Pelling Meadow: a hedge, a plank, the race going under it black and fast. Beyond the hedge the mill wheel turns with the sound of someone beating a carpet.*
+---
+SITUATION culvert-scene at culvert_corner
+ *A low corner where the meadow slumps toward the hedge, damp underfoot in the driest summer. An old spring-head of mossed stone stands at the foot of the bank with a worn dipper chained to it: the Lady Well. Fendley has drunk from it for seven years. Nobody has ever been seen to carry it a drop away.*
+---
+SITUATION elder-scene at elder_corner
+ *The meadow's south-east corner: dry, grassy, one great elder in flower dropping a smell on everything like a sweet and slightly guilty thought. A grey stone stands by it, knee-high, ribboned with white for the day.*
+---
+// ── The ford ──────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION ford-scene at ford
+ *The Warsh brook comes down over a shelf of grey rock, ankle-deep and loud, and runs in a ribbon between a willow and a hawthorn. A line of flat stones crosses it. In the middle stands one broader than the rest, a table of stone with the water going round: Halfway. It is the only mark on the whole boundary nobody has ever disputed. The Fendley bank has a trodden path and the Warsh bank has a gate.*
+[when not atFord(party)] *The Fendley bank has been combed. Someone has hung a ribbon on the willow.*
+[when atFord(party) and not resolved(party)] *Both banks are full. Fendley and Warsh stand facing each other across eleven feet of brook, wands up, like two congregations who have come to the wrong church.*

@@ -1,0 +1,59 @@
+Module bounds "The Bumping at Fendley" {
+  // The Fendley marches, in late spring. Fendley and Warsh walk their common boundary once in seven years, each from its own
+  // end, and meet at one on the Warsh brook. At each mark a child is bumped against the stone so that the stone will know
+  // them. Seven years ago old Tobias Undler, Fendley's Rememberer, moved the Kneeler forty yards (the churchyard's east
+  // gatepost, stood by the elder, for a stone that knows nobody) to put the Lady Well inside Fendley's line while the village
+  // well was failing. The true stone lies buried by the culvert. Tobias is dead; his granddaughter Mabyn is to be bumped today.
+  Place country "the Fendley marches" is region within imbar.
+  Place fendley "Fendley" is settlement within country.
+  Place salers "the Salers' house" is building within fendley.
+  Place meadow_site "Pelling Meadow" is wilderness within country.
+  Place brook_site "the Warsh brook" is wilderness within country.
+  Place road_site "the Fendley road" is wilderness within country.
+  Place road "the end of the Fendley road" is room within road_site outdoors.
+  Place green "Fendley green" is room within fendley outdoors.
+  Place yard "the Salers' yard" is room within fendley outdoors.
+  Place kitchen "the Salers' kitchen" is room within salers.
+  Place bedroom "the Salers' bedroom" is room within salers.
+  Place wheel_corner "the mill corner of Pelling Meadow" is room within meadow_site outdoors.
+  Place culvert_corner "the culvert corner of Pelling Meadow" is room within meadow_site outdoors.
+  Place elder_corner "the elder corner of Pelling Meadow" is room within meadow_site outdoors.
+  Place ford "the ford on the Warsh brook" is room within brook_site outdoors.
+  Passage coming_in "the last of the Fendley road" is road between road and green taking 10 minutes.
+  Passage saler_lane "the lane to the Salers'" is road between green and yard taking 20 minutes.
+  Passage saler_gate "the Salers' back door" is door between yard and kitchen taking 1 minute.
+  Passage saler_door "the line through the Salers' house" is door between kitchen and bedroom taking 1 minute.
+  Passage mill_lane "the mill lane" is road between yard and wheel_corner taking 20 minutes.
+  Passage race_bank "along the race" is path between wheel_corner and culvert_corner taking 10 minutes.
+  Passage hedge_walk "along the hedge" is path between culvert_corner and elder_corner taking 10 minutes.
+  Passage brook_path "down the brook" is path between culvert_corner and ford taking 25 minutes.
+  Passage church_path "the church path to the ford" is path between green and ford taking 40 minutes.
+  Passage elder_path "over the stile to the ford" is path between elder_corner and ford taking 30 minutes.
+  Discovery bounds_walk "Every seven years Fendley and Warsh walk their common boundary, each from its own end, and meet at one at the ford. At each mark a child is bumped against the stone, so that the stone will know them.".
+  Discovery tobias_dead "Tobias Undler, who was Fendley's Rememberer for fifty-one years and knew every mark of the bounds, died in March. The Beadle has the book; Tobias had the marks.".
+  Discovery tobias_last "Tobias's last words to the Rector were not to look at the stone, but at the child.".
+  Discovery stone_knows "Bumped on the churchyard cross, you felt the stone take your name and put it somewhere safe: a stone that knows a child is something a person can feel.".
+  Discovery tobias_sibba "Tobias Undler and Sibba Atery of Warsh were bumped on the Kneeler in the same hour, at seven, and have disputed the bounds with each other every seven years since.".
+  Discovery wand_swap "At every Bounds Tobias walked the last stretch alone to the ford and swapped peeled wands with Sibba Atery on the Halfway stone.".
+  Discovery wand_exists "Mabyn Undler carries a wand her grandfather peeled for Sibba Atery. She is not to give it up and not to say why.".
+  Discovery clue_garlic "Old Hob Pelling was bumped on the Kneeler as a boy and remembers wild garlic, so strong he was sick, and cold wet earth under him.".
+  Discovery clue_spire "Hester Saler was bumped on the Kneeler and remembers the church spire standing on the mill roof like a hat.".
+  Discovery clue_wheel "The Rector's own bump, on the Kneeler's old ground, as she was told it: the mill wheel felt through the stone, soft, like a chest.".
+  Discovery elder_gatepost "The stone by the elder, which the Beadle's book calls the Kneeler, has a hinge-hole drilled through its top and a groove where a gate once rubbed: it is a gatepost.".
+  Discovery old_stone_found "The Kneeler lies by the culvert, face up in the dug earth, with two children's sets of initials scratched side by side on it: T. U. and S. A.".
+  Discovery tobias_moved "Seven years ago Tobias Undler stood a gatepost by the elder and buried the real Kneeler by the culvert, forty yards inside Warsh, to put the Lady Well in Fendley.".
+  Discovery sibba_knew "Sibba Atery watched him do it from her window and has said nothing for seven years, waiting for him to tell her.".
+  Discovery lady_well "The Lady Well, an old spring-head in the culvert corner, serves nobody in Warsh, which has the brook; Fendley's own well failed the winter of the long frost.".
+  Observe elder_stone_seen at elder_corner when true "The stone by the elder is knee-high and grey, and the earth round its foot is heaped a little, as for a thing set later than the field. Through the top of it a hole as wide as a thumb has been drilled, and down one side runs a groove polished by something that swung." teaches elder_gatepost.
+  Observe elder_stone_quiet at elder_corner when bumped(party) "You lean a hand on the stone. It is cold, and has nothing to say to you. The churchyard cross knew you in the first bump. This stone is a table.".
+  Observe culvert_calls at culvert_corner when bumped(party) and not dug(party) "The back of your skull begins to ache in a place you last felt it on the churchyard cross. It aches most when you face the culvert.".
+  Observe culvert_garlic at culvert_corner when not dug(party) "A culvert carries the Lady Well's overflow out under the hedge. Wild garlic grows in the wet round its mouth so thick the whole corner smells like a cook's hands. Over the mill roof, small and exact, stands the church spire. The wheel is a long way off: you feel it more than hear it.".
+  Observe wheel_garlic at wheel_corner when true "The race runs under a plank at this corner, and wild garlic has taken the wet verge. A great barn stands between the meadow and the church; the spire does not show. The mill wheel is loud enough to shake the plank.".
+  Discovery elder_quiet "The stone by the elder does not know you, though you were bumped on the churchyard cross and knew it at once.".
+  Discovery elder_dug "The foot of the elder stone is dressed square, like a thing that was once built into a wall, and the earth round it is much newer than the earth around it.".
+  Relation bumped(group). Relation dug(group). Relation rectorKnows(group). Relation sibbaTold(group). Relation mabynTrust(group).
+  Relation atHouse(group). Relation atMeadow(group). Relation atFord(group). Relation lawOpen(group). Relation resolved(group).
+  Relation lineWell(group). Relation lineBack(group). Relation lineQuiet(group). Relation boutWon(group). Relation boutLost(group).
+  Query proved() means dug(party) or knows(party, sibba_knew).
+  Kind ud_wand "Tobias's wand" is treasure worth 1 weighing 1 described "A willow wand, peeled white and notched seven times near the grip, one notch for each Bounds its cutter had walked. It is meant for someone at the ford.".
+}

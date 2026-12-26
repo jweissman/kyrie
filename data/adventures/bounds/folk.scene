@@ -1,0 +1,156 @@
+---
+id: bounds
+title: The Bumping at Fendley
+---
+// ── Dorrit Thornley, who needs a stranger ───────────────────────────────────────────────────────────────────────────
+PERSON rector: Dorrit Thornley, at green
+Role "rector of Fendley". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A woman in her late thirties in a surplice and walking boots, trying to count forty people and a hamper at once, with a pencil behind each ear.*
+DORRIT (she says). You're off the road. Good. I need somebody who isn't from here and can follow a map. Ideally the same person. We step off at nine, from the Cross.
+AGAIN:
+*'If you're going to ask me anything,' says Dorrit, 'ask it walking.'*
+---
+SCENE rector-bounds with rector
+> [once] Ask Dorrit what the Bounds are for
+DORRIT (CONT'D). Every seven years the parish walks its edge. Beats the marks with wands. At each stone somebody small is bumped against it, firmly, so the stone knows them.
+*She puts one pencil behind the other ear.*
+DORRIT. A map kept in the seats of children's breeches. It outlasts vellum. I did not believe the stones *know* them. Then I was bumped, my first year, as a courtesy. (beat) I would prefer not to describe it.
+(learn bounds_walk)
+> [once] Ask Dorrit why she needs a stranger
+DORRIT (CONT'D). Tobias Undler died in March. He was Fendley's Rememberer, fifty-one years of Bounds, and he was the only person alive who could stand in a field and say: here. Osmund has the book. The book says *by the elder*, and *by the culvert*, and *a good stone's throw*. Tobias said the book was a map of what he'd told it.
+*She looks over the green to the grave by the wall.*
+DORRIT. So. A stranger has no stake. I'm hoping that's a kind of eyesight.
+(learn tobias_dead)
+> [once] Ask Dorrit what Tobias said at the end
+DORRIT (CONT'D). 'Don't look at the stone, Rector. Look at the child.'
+*She shrugs, not convincingly.*
+DORRIT. I put it down to the morphine. Then I put it down to theology. A priest learns that the riddles of the dying are more often literal than not.
+(learn tobias_last)
+> [once] Ask Dorrit about the well in the culvert corner
+DORRIT (CONT'D). The Lady Well. Our own failed in the winter of the long frost, the year before I came. Children drank from the ditch. The Lady Well was a mossy hole in a corner of Pelling Meadow that nobody used, and that spring Tobias walked the line and it was ours. I have been grateful for it every day for six years and have not once asked why it came so promptly.
+*She taps the pencil on her teeth.*
+DORRIT. I see now that's a failing.
+(learn lady_well)
+> [once] [if you know elder_gatepost] Tell Dorrit the stone by the elder is a gatepost
+*She is quiet long enough for a dog to cross the green.*
+DORRIT (she says). The east gate of the churchyard lost its post in the gale of that winter. The wardens' note says: *sold to T. Undler, one shilling, for a barn.* I wrote the note myself.
+*Dorrit Thornley takes both pencils from behind her ears and puts them in her pocket, which is as near as she comes to sitting down.*
+DORRIT. If this is so I will say it. At the ford, in front of the parish. I'd rather say it than have it said. But I will not say it on a hole in a stone.
+(Assert rectorKnows(party).) (learn tobias_moved)
+---
+// ── Osmund Tollow, who has the book ─────────────────────────────────────────────────────────────────────────────────
+PERSON osmund: Osmund Tollow, at green
+Role "beadle of Fendley". Ancestry human. Pronouns he. Manner proud. Peaceable.
+*A heavy, careful man in a beadle's coat with a book under one arm and a bundle of white wands under the other, which gives him the look of someone carrying a very large, very tidy lunch.*
+OSMUND (he says). Tollow. Beadle. The Bounds are walked as written, and the book says how. If anyone wants to start with a dispute, the ford is at one.
+AGAIN:
+*'As written,' says Osmund, not unkindly, to the sky.*
+---
+SCENE osmund-book with osmund
+> [once] Ask Osmund about the book
+OSMUND (CONT'D). A perambulation. Eleven marks, written down in the year of the second Rì. It says *the Kneeler by the elder*. It says *the Hollow Ash*, which fell. It says *a stone's throw*, which is the sort of thing a man puts in who has not had to throw one.
+*He pats it.*
+OSMUND. I have walked it with Tobias Undler thirty years. And I never walked it without him. He didn't *teach* me. He'd say, 'Osmund, you will have the book, and I will have the marks, and we shall compare in spring.'
+*He rubs his thumb along its spine.*
+OSMUND. March.
+> [once] Ask Osmund about Tobias and the woman from Warsh
+OSMUND (CONT'D). Sibba Atery. They would meet at the ford at one. Warsh's wand-bearers on one side, ours on the other, and the two of them go out to the Halfway stone and *argue the bounds*. For an hour. Those are the real Bounds, to hear it. The rest is us walking.
+*He glances away.*
+OSMUND. The last forty yards, he'd leave us at the bank and go alone, with a wand he'd peeled that morning, and come back with a different one. He never once told me what was said.
+(learn wand_swap)
+> [once] [when not bumped(party)] Ask Osmund what it is to be bumped
+OSMUND (CONT'D). It is nothing. It is a firm, even, respectful bump against a stone of the parish, three times. We are not savages.
+*He looks you over, a stranger's back.*
+OSMUND. Rector wants you walking the Bounds, so you ought to be known. The Cross will do for the first. I can do it now.
+---
+SITUATION bump-me with osmund
+> [if you are at green] [if osmund is at green] [when not bumped(party) and hour(clock) < 9] Ask Osmund to bump you on the Cross
+*He takes you by the collar and the belt. 'One for the Rector,' he says. 'Two for the Lord. Three for the stone.' The Cross comes up to meet the small of your back like an old friend who disagrees with you. The world goes white, and when it clears you have the unreasonable conviction that somebody has taken your name and put it away somewhere safe.*
+(10 minutes) (Assert bumped(party).) (learn stone_knows)
+---
+// ── Mabyn Undler, who is saving it ──────────────────────────────────────────────────────────────────────────────────
+PERSON mabyn: Mabyn Undler, at green
+Role "nine years old, to be bumped today". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A girl of nine in her good boots sits with her back against the churchyard wall, beside the grave, with a peeled white wand across her knees like a drawn sword. She is not crying. She wishes this noted.*
+MABYN (she says). I'm not crying. I'm saving it for the stone.
+AGAIN:
+MABYN (to the wand). I don't have to talk to you.
+*She does not say it unkindly. She says it as someone who has been told many things recently.*
+---
+SCENE mabyn-wand with mabyn
+> [once] Ask Mabyn what she's holding
+MABYN (CONT'D). Granda's. He cut it the morning he got ill. It's for the Warsh lady. It's not for me. I have my own.
+*She shows you the other one, tucked in her sash: shorter, whiter, unnotched.*
+MABYN. He said I was to take it down to the ford and give it, and I wasn't to say the rest until I was asked right. I've decided nobody can ask right.
+(learn wand_exists)
+> [once] Ask Mabyn if she's afraid of the stone
+MABYN (CONT'D). It doesn't know me. That's what's wrong with it. It knew Granda. It knew Mam. It's known every Undler since the book. It's going to take me and bump me and then it's going to have to be told who I am.
+*She pulls her knees up.*
+MABYN. What if it doesn't want to learn?
+> [once] [when bumped(party)] Tell Mabyn you were bumped at the Cross, and the stone knew you at once
+MABYN (CONT'D). Did it hurt?
+*You say it was less than you'd feared and more than you'd have liked. She considers this as a reasonable answer.*
+MABYN. Did it feel like... being counted?
+*You say it did. Exactly that.*
+MABYN. (to the wand) *Counted.* (to you) All right. You can ask me right.
+(Assert mabynTrust(party).)
+> [once] [when mabynTrust(party)] Ask Mabyn what her grandfather told her
+MABYN (CONT'D). He said he moved it.
+*She says it to the wand, quickly, as though it might be taken back.*
+MABYN. The Kneeler. He took it out of the ground in the night, with a barrow, and put the old gatepost by the elder, and put the Kneeler down by the culvert, deep. He said the stone wouldn't mind. He said the well was Fendley's now and so were we. He said Sibba would say forty yards. And that I was to say: *and I'd do it again.*
+*She looks at you with perfect scorn at the unfairness of it.*
+MABYN. I can't say that to a lady with a knife.
+(learn tobias_moved) (learn wand_exists)
+> [once] [when mabynTrust(party)] [if you know tobias_moved] Ask Mabyn to let you carry the wand down to the ford
+*Mabyn thinks about this for a long time, with her whole forehead.*
+MABYN (she says). You're to say it right. *And I'd do it again.* Not mean. He said it like you say your own name.
+*She gives you the wand across her knees, the way you hand someone a baby. Then she takes it half back to touch the notches, and lets go.*
+(+1 ud_wand)
+---
+// ── Hester Saler, who eats in Warsh and prays in Fendley ────────────────────────────────────────────────────────────
+PERSON hester: Hester Saler, at kitchen
+Role "widow of the Salers' house". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+*A broad woman of sixty with flour to the elbows stands with her feet on either side of a chalk line, as someone does who has long ceased to notice it.*
+HESTER (she says). Mind the line. No, you can't stand on it, it's a parish. You can stand either side, but you're in one or the other. Tea?
+AGAIN:
+HESTER SALER (calling over her shoulder, to the range). It's the one day of the seven years both lots eat at my table. I've made a thousand scones.
+---
+SCENE hester-line with hester
+> [once] Ask Hester about the line through her kitchen
+HESTER (CONT'D). It's drawn through the middle of me. The range and the dresser are Fendley. The table's across. The bed's Warsh, God rest the man that died in it. I pray in Fendley and I sleep in Warsh. Pay my rates in both, till they quarrelled over the bed-tax.
+*She hands you a scone, which is in neither.*
+HESTER. I say the line was drawn by a man with no feeling for furniture.
+> [once] Ask Hester if she was bumped as a child
+HESTER (CONT'D). On the Kneeler, in the year of the frost, with my head going against it so hard I saw the spire. The *spire*, mind. Stood on the mill roof like a hat. I was on my back, you see. It stayed with me all my life: a church balanced on a mill.
+*She laughs, shortly.*
+HESTER. I've not been to see the stone since. I couldn't tell you where I fell.
+(learn clue_spire)
+> [once] Ask Hester about the Rememberer
+HESTER (CONT'D). Tobias. He'd come through my window every Bounds with the rest of them. He'd stand on my bed. In his boots. And say, 'Hester, this is the finest bed in two parishes,' and *every* seven years I'd tell him I'd have the boots off him.
+*She turns the scone over.*
+HESTER. He was seven years behind with an apology the last time, and I'd have taken it.
+---
+// ── Hob Pelling, who was sick on the stone ──────────────────────────────────────────────────────────────────────────
+PERSON hob: Hob Pelling, at green
+Role "the oldest man in Fendley". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*An old man on the bench by the pond, with a stick across his lap and a ribbon in his hat, nodding slowly in the manner of someone who has outlived being asked anything.*
+HOB (he says, loudly). You'll be the Rector's stranger. I was the Rector's stranger once. I was seven. It was the same Rector. (beat) No, it wasn't. They look alike.
+AGAIN:
+HOB (he says, loudly, to nobody). Where's the beer?
+---
+SCENE hob-stone with hob
+> [once] Ask Hob about being bumped
+HOB (CONT'D). Garlic!
+*A pause for you to take this in.*
+HOB. Wild garlic. A whole wet hedge of it. I was sick as a dog on the stone, and cold, soaked through, the ground running with water under me. The stone didn't mind. First thing in the world ever took me for what I was.
+*He nods, deeply satisfied.*
+(learn clue_garlic)
+> [once] Ask Hob about Tobias and the Warsh girl
+HOB (CONT'D). Oh, the *courtship*. They were bumped the same hour. Seven years old each, with each other's wand. Nobody told them it was a wedding. Fifty-one years of Bounds, and the whole of it conducted in boundary disputes. Sibba wore a bonnet for it in the end.
+*He wipes an eye.*
+HOB. He'd have married her if she'd only been in Fendley.
+(learn tobias_sibba)
+> [once] Ask Hob where the Kneeler is now
+HOB (CONT'D). By the elder! Where it always is!
+*He gives you a long, hard look, and then another, as of a man who has just heard himself say a thing.*
+HOB. I'd have said by the water.
