@@ -96,8 +96,10 @@ export class Situations {
     if (!s.left) { return undefined; }
     const cores = s.incidents.filter(i => i.core).map(i => i.resolved);
     if (!cores.length) { throw new Error(`Situation ${s.id} says what is left of it, and has no Core to leave`); }
-    const holds = S.all(s.done, S.not(S.all(...cores)));
-    (module.objectives ??= []).push({ id: `${s.id}_left`, when: holds, toward: [...s.left.toward], text: s.left.text });
+    // It is for the core of it, or for being taken up again: the lamp found is no longer left, and is still to be hung.
+    const left = S.not(S.all(...cores)), holds = S.all(s.done, left);
+    const until: Predicate = { kind: 'or', left: S.all(...cores), right: S.not(s.done) };
+    (module.objectives ??= []).push({ id: `${s.id}_left`, when: holds, until, toward: [...s.left.toward], text: s.left.text });
     return holds;
   }
   // Its record, over the facts its declarations keep: left, where it says so, or done; turned and not yet done;
