@@ -35,7 +35,7 @@ describe('an aim met', () => {
   it('is said to be met, with the aim it opened, which is followed, its way gold', async () => {
     const t = await taken();
     expect(Undertakings.followed(t.campaign)?.id).toBe('t__bring');
-    expect(told(t)).toEqual(['Your aim is met. Your aim now: Bring the heart of the vein up out of the workings.']);
+    expect(told(t)).toEqual(['Your aim is met: now bring the heart of the vein up out of the workings.']);
     expect(t.gold.map(a => a.command)).toEqual(['go(t__rungs,t__foot)']);
   });
   // By its first clause (the first hours' census, 25 December): the crown's aim had said the barrow, the beeches and
@@ -56,6 +56,9 @@ describe('an aim met', () => {
     // One that leans on what stood before it is not said without that.
     expect(now('The valley opens at six, at the stone above the ford. Sit there until the road changes.'))
       .toBe('Your aim now: The valley opens at six.');
+    // Met by the same act, the two are two sentences: the one has nothing to bid.
+    expect(AimMet.lines({ met: { on: 'The valley opens at six.' } })[0]!.text)
+      .toBe('Your aim is met. Your aim now: The valley opens at six.');
   });
   it('is said to be met alone where it opened none, and no other is followed for the player', async () => {
     const t = await taken(shaft.replace(/ {2}Rule pin_story.*\n/, '').replace('knows(party, story) and not raised', 'carries(party, pin) and not raised'));
@@ -112,11 +115,11 @@ describe('an aim met', () => {
   it('is said to be met by what is found out where it led, and lapses where the same is learned elsewhere', async () => {
     const read = async (toward: string): Promise<unknown[]> => {
       const t = await taken(shaft.replace('not carries(party, pin) toward top', `not knows(party, story) toward ${toward}`));
-      return [(t.campaign.history.at(-1)!.consequences ?? []).filter(c => c.kind === 'aim'), told(t).map(l => l.slice(0, 16))];
+      return [(t.campaign.history.at(-1)!.consequences ?? []).filter(c => c.kind === 'aim'), told(t).map(l => l.slice(0, 15))];
     };
     const met = [{ kind: 'aim', aim: 't__gone', by: 't__story', handled: 'covered', witness: 'note:t__story' }];
-    expect([await read('top'), await read('pin'), await read('lane')]).toEqual([[met, ['Your aim is met.']],
-      [met, ['Your aim is met.']], [[], ['Your aim now: Br']]]);
+    expect([await read('top'), await read('pin'), await read('lane')]).toEqual([[met, ['Your aim is met']],
+      [met, ['Your aim is met']], [[], ['Your aim now: B']]]);
   });
   // Another put in its place by the story, and nothing seen through: what is followed now is said all the same
   // (OR-11664; the watched reading of 25 December: a ladder found behind a wheel, the aim another with no word of it).

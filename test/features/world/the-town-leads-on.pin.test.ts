@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
 import { TownLeadWalk } from '../../support/town-lead-walk';
 import type { TwoExpeditions } from '../../support/two-expeditions';
+import { AimMet } from '../../../src/presentation/aim-met';
 import { AimSaid } from '../../../src/presentation/aim-said';
 import { Typography } from '../../../src/presentation/typography';
 
@@ -62,7 +63,7 @@ describe('World › The town leads on', () => {
     // on into, whose gold goes on, act by act, to the first of the country's people.
     // By its first clause, the whole of it the aside's (AimMet).
     expect(r.w.steps.at(-1)!.told.join(' ')).toContain(
-      `Your aim is met. Your aim now: ${Typography.curl(AimSaid.told(r.w.s.aim!))}`);
+      Typography.curl(AimMet.lines({ met: { on: AimSaid.told(r.w.s.aim!) } })[0]!.text));
     const folk = () => r.w.world.related('at').some(a => a.args[1] === r.w.at() && a.args[0]!.startsWith(`p${country}__`)
       && r.w.campaign.module.actions.some(o => o.speaker === a.args[0]));
     for (let i = 0; i < 6 && !folk(); i++) {

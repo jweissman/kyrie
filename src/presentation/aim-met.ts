@@ -26,8 +26,12 @@ export class AimMet {
   // One that a story put another in place of is not said to be met, and what is followed now is said all the same: a
   // ladder found behind the wheel had turned "the cut wall goes up to the sky" into a spider to be got past, and the
   // page went on with another aim and no word of it (OR-11664).
+  // Met and led on in one sentence where the next bids something done ("Your aim is met: now bring the crown up out of
+  // the barrow."): the two had been two sentences that each began "Your aim", on eighteen pages of four first hours.
   static lines({ met, turned }: Pick<ActionFeedback, 'met' | 'turned'>): ExchangeLine[] {
-    const now = met?.on ?? turned?.on, said = [...met ? ['Your aim is met.'] : [], ...now ? [`Your aim now: ${now}`] : []];
-    return said.length ? [{ text: said.join(' '), kind: 'change' }] : [];
+    const now = met?.on ?? turned?.on;
+    const text = !now ? met && 'Your aim is met.' : !met ? `Your aim now: ${now}`
+      : AimSaid.doing(now) ? `Your aim is met: now ${now.charAt(0).toLowerCase()}${now.slice(1)}` : `Your aim is met. Your aim now: ${now}`;
+    return text ? [{ text, kind: 'change' }] : [];
   }
 }

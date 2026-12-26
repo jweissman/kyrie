@@ -14,11 +14,11 @@ export class LastingTold {
     return `${one ? 'You are' : 'The company is'} no longer ${[...new Set(conditions)].join(' or ')}.`;
   }
   static weary(one: boolean): string {
-    return one ? 'It is a long time since you slept. You are weary, and will fight the worse for it until you sleep.'
-      : 'It is a long time since anyone slept. The company is weary, and will fight the worse for it until it sleeps.';
+    return one ? 'You are weary, and will fight the worse until you sleep.'
+      : 'The company is weary, and will fight the worse until it sleeps.';
   }
   static hungry(one: boolean): string {
-    return one ? 'There is nothing left to eat. You are hungry, and will fight the worse for it until you eat.'
-      : 'There is nothing left to eat. The company is hungry, and will fight the worse for it until it eats.';
+    return one ? 'With nothing left to eat, you will fight the worse.'
+      : 'With nothing left to eat, the company will fight the worse.';
   }
 }

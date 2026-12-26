@@ -68,6 +68,6 @@ describe('World › Gold past the errand', () => {
     expect(f.screen.place.id).toMatch(/_wood_top$/);
     expect(followed(f)).toBe('region__s1_ud_bring');
     expect(GoldFollower.rows(f).filter(r => r.tone === 'gold')).toHaveLength(1);
-    expect((f.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain('Your aim is met. Your aim now: ');
+    expect((f.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain('Your aim is met: now ');
   }, 60000);
 });
