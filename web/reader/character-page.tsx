@@ -1,7 +1,8 @@
 import { SheetTold } from '../../src/frame/sheet-told';
 import type { MemberRow, Screen } from '../../src/presentation/screen-types';
-import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
+import type { DevelopmentOption } from '../../src/presentation/character-sheet';
 import type { ReaderApp } from './reader-app';
+import { SheetFacts, type SheetFact } from '../../src/frame/sheet-facts';
 import type { LikenessFrame } from '../../src/presentation/likeness-frame';
 import { Typography } from '../../src/presentation/typography';
 import { Told } from './stage/told';
@@ -27,7 +28,7 @@ export class CharacterPage {
         {exchange && <Told.Happened exchange={exchange} />}
         {page?.study === 'abilities' ? <div className="study-spread">
           <section className="does" aria-label="Abilities"><CharacterDoes.View member={m} of={of} />
-            {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}
+            {m.sheet && <CharacterPage.Fact fact={SheetFacts.specialty(m.name, m.sheet)} className="specialty" />}
             <CharacterPage.Fighting member={m} /></section>
           <div className="reference"><CharacterPage.Qualities member={m} of={of} />
             <CharacterPage.Saves member={m} /><CharacterPage.Persona member={m} /></div>
@@ -38,7 +39,7 @@ export class CharacterPage {
             {m.likeness && <CharacterPage.Likeness frame={m.likeness} className="likeness" img="sat" />}
             <div className="who-is"><h2 className="who">{Typography.curl(m.name)}</h2>
               <p className="line-of">{Words.upper(m.line)}, level {m.level}</p>
-              {m.background && <p className="line-of">{Typography.curl(`Once ${Words.article(m.background.toLowerCase())}.`)}</p>}</div>
+              {m.background && <p className="line-of">{Typography.curl(SheetFacts.background(m)!)}</p>}</div>
 
           </header>
           <div className="profile-details"><section className="condition" aria-label="Condition">
@@ -58,20 +59,10 @@ export class CharacterPage {
     return <span className={className} aria-hidden="true"><img className={img} src={f.src} alt="" decoding="async"
       style={{ objectPosition: f.position, transformOrigin: f.origin, transform: `scale(${f.zoom})` }} /></span>;
   }
-  // What the member is sworn or schooled to, and so what their first spells are of: "Deathspeaker. You are a herald
-  // of death and the afterlife. Aldith's first prayers are of death."
-  static Specialty({ who, specialty: s }: { who: string; specialty: NonNullable<CharacterSheet['specialty']> }) {
-    return <p className="specialty"><b>{s.name}.</b> {Typography.curl(`${s.about} ${who}'s first ${s.prayers
-      ? 'prayers' : 'spells'} are of ${s.of}.`)}</p>;
-  }
-  // The sign they were born under and all its gifts: "Born under the Fox. Hard to pin: … Sly: …" (OR-117).
-  static Born({ born: b }: { born: NonNullable<CharacterSheet['born']> }) {
-    return <p className="born"><b>Born under {b.sign.replace(/^The /, 'the ')}.</b> {Typography.curl(b.gifts.join(' '))}</p>;
-  }
-  // What they are at heart, and what it lets them do, of whoever's page it is: "A provider at heart. Can find …".
-  static Heart({ heart: h }: { heart: NonNullable<CharacterSheet['heart']> }) {
-    return <p className="born"><b>{Words.upper(Words.article(h.name))} at heart.</b> {Typography.curl((h.line ?? '')
-      .replace(/^You can /, 'Can '))}</p>;
+  // What the sheet says of them in a sentence, its first words set apart: what they are sworn to, the sign they were
+  // born under, what they are at heart (SheetFacts, which every dress says them from).
+  static Fact({ fact: f, className }: { fact: SheetFact | undefined; className: string }) {
+    return f ? <p className={className}><b>{Typography.curl(f.head)}</b> {Typography.curl(f.text)}</p> : null;
   }
   // A level's development: what it is, and each way of spending it with what it would change (the head of E, the
   // build, lifted above what they do: the one thing on the page to decide, chosen from the frame's menu).
@@ -98,7 +89,7 @@ export class CharacterPage {
         {o.kind === 'quality' && <span className="from-to">{o.text}</span>}
         {o.kind === 'skill' && o.text && <p className="what">{Typography.curl(o.text)}</p>}
         <ul className="changes">{o.changes.map(c => <li key={c}>{Typography.curl(c)}</li>)}
-          {(o.opens ?? []).map(w => <li key={w} className="opens">Opens {Typography.curl(w)}</li>)}</ul>
+          {(o.opens ?? []).map(w => <li key={w} className="opens">{Typography.curl(SheetFacts.opens(w))}</li>)}</ul>
       </li>
     );
   }
@@ -137,8 +128,8 @@ export class CharacterPage {
           <b>{got}</b> of {of}</span><span className="bar" aria-hidden="true"><i className="experience"
             style={{ width: `${Math.min(100, (got / of) * 100)}%` }} /></span></p>}
         {brings && <p className="progress">{Typography.curl(brings)}</p>}
-        {m.sheet?.born && <CharacterPage.Born born={m.sheet.born} />}
-        {m.sheet?.heart && <CharacterPage.Heart heart={m.sheet.heart} />}
+        {m.sheet && <><CharacterPage.Fact fact={SheetFacts.born(m.sheet)} className="born" />
+          <CharacterPage.Fact fact={SheetFacts.heart(m.sheet)} className="born" /></>}
       </section>
     );
   }
@@ -161,7 +152,7 @@ export class CharacterPage {
     if (!sheet) { return null; }
     return <section className="quality-grid" aria-label="Qualities">
       <dl className="values">{sheet.qualities.map(q => <div key={q.id} className={of === `quality:${q.id}` ? 'read-of' : undefined}>
-        <dt>{q.short}</dt><dd><b className="figure-of">{CharacterPage.signed(q.mod)}</b><i className="word">{q.said}</i></dd>
+        <dt>{q.short}</dt><dd><b className="figure-of">{SheetFacts.signed(q.mod)}</b><i className="word">{q.said}</i></dd>
       </div>)}</dl>
     </section>;
   }
@@ -183,13 +174,9 @@ export class CharacterPage {
       <dl className="graded">{told.words.map(q => <div key={q.quarter}><dt>{q.quarter}</dt>
         <dd>{q.words.join(', ')}</dd></div>)}</dl></section> : null;
   }
-  // What the blow's line and the body already say, not said again in the Fighting column.
-  static readonly banded: ReadonlySet<string> = new Set(['Hit points', 'Strikes with', 'To land a blow', 'To act first',
-    'Armour', 'Can carry']);
-  static signed(n: number): string { return n >= 0 ? `+${n}` : `−${-n}`; }
   // How they fight and are fought besides what the battle band and the body say, as the rules will read them.
   static Fighting({ member: m }: { member: MemberRow }) {
-    const rows = (m.sheet?.fighting ?? []).filter(b => !CharacterPage.banded.has(b.label));
+    const rows = m.sheet ? SheetFacts.fighting(m.sheet) : [];
     if (!rows.length) { return null; }
     return <section className="fighting"><h3>Fighting</h3>
       <dl className="rows">{rows.map(b => <div key={b.label}>
