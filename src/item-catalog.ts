@@ -6,7 +6,7 @@ import type { Ancestry, HookKey, Hooks, ItemKind, Species, Statistics } from './
 import { Creatures } from './ports/creatures';
 import type { Defense } from './rules/defenses';
 import { StatExpressions } from './rules/stat-expressions';
-import { ItemNames, parseAbility, type ArenaAbility, type Effect, type KindsMade } from 'kyr-lang';
+import { Caches, ItemNames, parseAbility, type ArenaAbility, type Effect, type KindsMade } from 'kyr-lang';
 import { EffectShadows } from './ports/effects';
 import { ModifierSet, type Modifiers } from './rules/modifiers';
 import type { WeaponProfile } from './rules/fighting';
@@ -64,6 +64,10 @@ export class CatalogContext {
   }
   private static readonly made = new WeakMap<object, CatalogContext>();
   // A campaign's, from what its modules made of their own kinds: the same made, the same catalog.
+  // And the same kinds, joined afresh, the same catalog too: a story taken up in play joins every module's kinds into a
+  // new whole (ModuleKinds.merge) of the very kinds there were, and the catalog made new of it had let go every
+  // forecast reckoned while the player read, for its rules had a new number (ForecastKeys.rules): some two hundred
+  // fights played again on the page that told of the story, half a second of it (OR-11925).
   static of(kinds: KindsMade | undefined): CatalogContext {
     if (!kinds) { return this.canon; }
     const items = (kinds as { items?: Record<string, ItemKind> } | undefined)?.items;
@@ -72,12 +76,30 @@ export class CatalogContext {
     if (![items, species, peoples].some(f => f && Object.keys(f).length)) { return this.canon; }
     let catalog = this.made.get(kinds);
     if (!catalog) {
-      catalog = new CatalogContext(
-        Object.fromEntries(Object.entries(items ?? {}).map(([id, i]) => [id, this.runtime(i)])),
-        species ?? {}, items ?? {}, peoples ?? {});
+      catalog = this.joinedOf(items ?? {}, species ?? {}, peoples ?? {});
       this.made.set(kinds, catalog);
     }
     return catalog;
+  }
+  // The catalogs made last, by the ids of all their kinds: the same again where each kind is the very one it was (its
+  // object: a kind is frozen) and the installation's catalog is the same.
+  private static readonly joined = Caches.make<string, { of: CatalogDomain; catalog: CatalogContext }>({
+    name: 'catalogs joined', layer: 'runtime', scope: 'process', weigh: CatalogContext.weight, most: 8 });
+  // Its key's words, and its tables of as many ids; the kinds themselves are their modules'.
+  private static weight(key: string): number { return 4 * Caches.text(key); }
+  private static joinedOf(items: Record<string, ItemKind>, species: Record<string, Species>,
+    peoples: Record<string, Ancestry>): CatalogContext {
+    const key = [items, species, peoples].map(f => Object.keys(f).join(' ')).join('\u0000');
+    const of = CatalogPort.domain, had = this.joined.get(key);
+    if (had?.of === of && this.same(had.catalog.itemKinds, items) && this.same(had.catalog.species, species)
+      && this.same(had.catalog.peoples, peoples)) { return had.catalog; }
+    const catalog = new CatalogContext(
+      Object.fromEntries(Object.entries(items).map(([id, i]) => [id, this.runtime(i)])), species, items, peoples);
+    this.joined.set(key, { of, catalog });
+    return catalog;
+  }
+  private static same(had: Readonly<Record<string, object>>, now: Record<string, object>): boolean {
+    return Object.entries(now).every(([id, kind]) => had[id] === kind);
   }
   // A module's own kinds read among its campaign's (kinds): the campaign's, and the module's in place of any of them
   // it gives another meaning (its installation's own once installed: ModuleNamespace), as the module is assembled.

@@ -9,13 +9,13 @@ export interface Present { here?: string; who: ReadonlySet<string> }
 // the Ice's 22, four wolves put down on the sledge road). Read after the others act, and again after the rules, in
 // each watch; the company coming to them is not their coming.
 export class Arrivals {
-  // Read only in a world where someone has words for coming (most have none, and are not looked at).
+  // Read only in a world where someone has words for coming (most have none, and are not looked at), and off the place
+  // itself: three times a watch, the whole world's whereabouts had been gone through for the few who stand here.
   static present(world: World, player: string | undefined): Present {
     const here = player && world.relates('arrival') && world.related('arrival').length ? world.one('at', player)
       : undefined;
     if (!here) { return { who: new Set() }; }
-    return { here, who: new Set(world.related('at').filter(r => r.args[1] === here && r.args[0] !== player)
-      .map(r => r.args[0]!)) };
+    return { here, who: new Set(world.relatedTo('at', here).map(r => r.args[0]!).filter(who => who !== player)) };
   }
   static tell(world: World, player: string | undefined, before: Present, happenings: Happening[]): Present {
     const now = this.present(world, player);

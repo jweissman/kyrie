@@ -1458,7 +1458,7 @@
     "test/small/crow-route.test.ts": 1318,
     "test/small/crystal-ball-slow.test.ts": 367,
     "test/small/cycles.test.ts": 44,
-    "test/small/danger-ahead.test.ts": 3323,
+    "test/small/danger-ahead.test.ts": 3900,
     "test/small/danger-later.test.ts": 361,
     "test/small/dark-ahead.test.ts": 1336,
     "test/small/dark-first.test.ts": 1117,
@@ -2972,6 +2972,7 @@
     "test/adventures-led.test.ts": 18000,
     "test/stage-ledger.test.ts": 900,
     "test/small/expedition-care.test.ts": 1300,
-    "test/small/host-heard-out.test.ts": 1400
+    "test/small/host-heard-out.test.ts": 1400,
+    "test/small/kinds-joined-afresh.test.ts": 950
   }
 }
