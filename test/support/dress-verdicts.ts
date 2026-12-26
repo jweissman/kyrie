@@ -96,7 +96,7 @@ export class DressVerdicts {
     'engine: whose words, colour or place another field already is': ['rank', 'drawnAs', 'id', 'tone', 'command', 'act', 'cast',
       'risk', 'gutters', 'roused', 'alone', 'apart', 'instead', 'folds', 'news', 'opens', 'does', 'targets', 'binds', 'to',
       'offTrail', 'moves', 'teaches', 'sways', 'local', 'answer', 'own', 'deed', 'spoken', 'again', 'lesson', 'kindles',
-      'costs', 'decides', 'final', 'spends', 'stakeBrief'],
+      'costs', 'decides', 'final', 'spends', 'looks', 'stakeBrief'],
     'spectrum only: a sheet\'s row says under it what the painted page sets out beside it': ['about'],
     'painted only: an emblem beside its words': ['emblem'],
   });

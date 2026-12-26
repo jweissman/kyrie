@@ -18,10 +18,11 @@ import { ChoiceList, type Choice } from '../presentation/choice-list';
 // - says: where the intent is drawn, what the title says beyond it, never its words again (the owner, 30 November,
 //   night: "We should use subtitles to unpack what the action item is, not to mostly repeat its text"): what its cut
 //   phrases say ("Down the cut to Porthalen · likely · one try" under "Pole Ianto's fuel boat"; "Wenna goes first").
-// - stake: what the press takes from the purse, the hours a try that may fail takes, and that there is one try, where
-//   the intent drops them: from the act's own fields (Choice.costs, Choice.spends, Choice.final), drawn
-//   on the row by every client, lit or not (OR-11567: "Sit down across from Morwen" had taken a coin, said only in the
-//   line under the rows, and only of the row lit).
+// - stake: what the press takes from the purse, the hours of a long way or of a try that may fail, that there is one
+//   try, and its odds, where the intent drops them: from the act's own fields (Choice.costs, Choice.spends,
+//   Choice.final, Choice.looks), the one that weighs most first, drawn on the row by every client, lit or not
+//   (OR-11567: "Sit down across from Morwen" had taken a coin, said only in the line under the rows, and only of the
+//   row lit).
 // - more: whether a second look at it says anything (what it says beyond its intent, or a why), and how a hand that
 //   cannot hover reaches it (OR-2270; the owner, 28 November: a tap reads, a long press commits): 'press', the row's
 //   own press, where the engine says the row is held (Press, OR-1975: a press reads it and a hold takes it); 'beside',
@@ -31,7 +32,7 @@ export interface Why { aspect: Aspect; means: string; said: string; source: Sour
 export type More = 'press' | 'beside';
 export interface Depth { intent: string; title: string; says?: string; stake?: string; why?: Why[]; more?: More }
 // What a row stakes, as its act says it.
-export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'disabled'>;
+export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'looks' | 'disabled'>;
 // What of a depth a second look is said from.
 type Colour = Pick<Why, 'aspect' | 'said'> & Partial<Pick<Why, 'means'>>;
 interface Weighed { title: string; says: string; why: readonly Colour[] }
@@ -62,8 +63,13 @@ export class RowDepth {
   // One that cannot be done says why instead.
   private static stakes(intent: string, c: Staked): string[] {
     const said = c.disabled ? [] : [c.costs ? `${c.costs} coin` : '', c.spends ? ChoiceList.minutes(c.spends) : '',
-      c.final ? 'one try' : ''];
+      c.final ? 'one try' : '', c.looks ?? ''];
     return said.filter(s => s && !intent.includes(s));
+  }
+  // What of it the words drawn leave out: a title drawn whole says its coin, its one try and its odds, never a way's
+  // hours.
+  static staked(stake: string | undefined, drawn: string): string {
+    return (stake?.split(' · ') ?? []).filter(s => !drawn.includes(s)).join(' · ');
   }
   // A row's own note less what stands on the row itself (its price, its hours).
   static unstaked(note: string | undefined, stake: string | undefined): string | undefined {

@@ -213,7 +213,8 @@ export class GlanceStage {
       data-condition={Pip.condition({ spent: !!row.spent })}>
       <ChoiceRow.Act choice={row} draw={draw} shown={n} className="led-act asked"
         {...ChoiceRow.mark(Fold.mark(leaves, Guidance.shown(app)))} {...seen.look ? { look: seen.look } : {}}
-        more={seen.more} label={Typography.curl(words)} {...beside ? { aside: Typography.curl(beside) } : {}} /></li>;
+        more={seen.more} label={Typography.curl(words)} {...RowDepths.brief(depth, words)}
+        {...beside ? { aside: Typography.curl(beside) } : {}} /></li>;
   }
   // Whether a row of the question is the act the aim is carried on by, said on it as on one the glance leads with
   // (Acts): the way the company came, the last of the four, or a way on beside a danger's rows, which stand first.
@@ -573,7 +574,8 @@ export class GlanceStage {
         // One indicator at the left carries what it is: one colour, by the precedence every client reads (see Pip);
         // the rest of it stays neutral (the owner, 11 November: colour concentrated, sparing, consistent).
         const seen = SecondLook.parts(open, app.state.frame, a.choice, { depth, drawn: label, gilded });
-        const parts = { ...GlanceStage.marked(app, a.choice, gilded), look: seen.look, more: seen.more };
+        const parts = { ...GlanceStage.marked(app, a.choice, gilded), ...RowDepths.brief(depth, label), look: seen.look,
+          more: seen.more };
         const tone = parts.indicator?.tone;
         return <li key={a.choice} data-promoted={i + 1} data-why={a.why} data-aspects={a.aspects?.join(' ') || undefined}
           data-continues={a.continues || undefined} data-condition={Pip.condition({ afar: !!a.afar })}

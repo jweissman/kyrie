@@ -270,8 +270,8 @@ export class ChoiceGrouping {
   }
   // What doing it takes, in coin and of the day, whether there is one try at it, and whether it rules out others said
   // there.
-  private static stakes({ fee, final, spends, decides }: Row['choice']): Partial<Act> {
-    return { ...fee ? { costs: fee } : {}, ...final ? { final } : {}, ...spends ? { spends } : {},
+  private static stakes({ fee, final, spends, looks, decides }: Row['choice']): Partial<Act> {
+    return { ...fee ? { costs: fee } : {}, ...final ? { final } : {}, ...spends ? { spends } : {}, ...looks ? { looks } : {},
       ...decides ? { decides } : {} };
   }
   private static place(out: Grouped, row: Row, context: GroupingContext) {

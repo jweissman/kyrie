@@ -17,6 +17,8 @@ export interface PublicChoice {
   final?: true;
   // How many minutes a try that may fail spends, an hour or more (ChoiceWording.spends).
   spends?: number;
+  // How its try looks to whoever would make it, as its words say it (ChoiceWording.odds).
+  looks?: string;
   // Whether it rules out others said to the same person, offered now (Alternatives.said): a talk opened never says it
   // as it opens either, the words left for the player to choose among (OR-10432).
   decides?: true;

@@ -136,6 +136,7 @@ export { Transitions, type Capability, type CapabilityResult, type Invocation, t
   type Takes, type Term, type Transition, type TransitionContext, type TransitionEvent, type TransitionPhase,
   type TransitionTrace, type Watching } from './transition';
 export { PutQuestions } from './put-questions';
+export { Riddles } from './riddles';
 export { KyrObservations, type KyrSeen, type Noticing } from './kyr-observations';
 export { KyrObjectives, type KyrAim } from './kyr-objectives';
 export { Invocations } from './invocations';

@@ -16,10 +16,14 @@ export class RowDepths {
   static words(depth: Depth | undefined, given: () => string): string {
     return depth ? RowDepth.line(depth, RowDepths.phone()) : given();
   }
-  // What the words drawn leave out of what the row stakes (Depth.stake: its coin, its one try), said beside them before
-  // whatever else is.
+  // What the words drawn leave out of what the row stakes (Depth.stake: its coin, its hours, its one try, its odds),
+  // said beside them before whatever else is; and the first of it alone (brief), where the row has no room for the whole.
   static beside(depth: Depth | undefined, drawn: string, note?: string): string | undefined {
-    const stake = drawn === depth?.title ? '' : depth?.stake;
+    const stake = RowDepth.staked(depth?.stake, drawn);
     return [stake, RowDepth.unstaked(note, stake)].filter(Boolean).join(' · ') || undefined;
+  }
+  static brief(depth: Depth | undefined, drawn: string): { brief?: string } {
+    const [first] = RowDepth.staked(depth?.stake, drawn).split(' · ');
+    return first ? { brief: first } : {};
   }
 }

@@ -298,7 +298,7 @@
     Resolve check(actor, brawn, dc_fair).
     On success { Retract state({t}_lg_trunk, strapped). Assert state({t}_lg_trunk, rifled). Increase quantity(actor, gold) by 9. Give lantern to actor. Assert knows(actor, {t}_lg_book). }
     Result "The lock tears out of the wood. Under a cloak lie a lantern and eighteen coins, nine of them the keeper's. At the bottom is a small book.".
-    Otherwise "The lid groans and holds. It will not give today.".
+    Otherwise "The lid groans and holds.".
   }
 //
 // ---- The stray goat (wild): Elspie's goat has gone out into the wild beside the town after a bell, and Elspie asks at

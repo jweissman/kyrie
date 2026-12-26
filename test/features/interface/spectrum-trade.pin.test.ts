@@ -93,11 +93,21 @@ describe('Interface › Trade in the Spectrum', () => {
     const turned = Array.from({ length: Math.ceil(entries / 4) }, (_, page) => ZxScreen.paged(side.rows,
       { per: 4, page, fixed: side.fixed! }).rows.map(r => r.id));
     expect(turned.length).toBeGreaterThan(1);
-    for (const page of turned) {
-      expect(page.slice(-3)).toEqual(['zx-more', TradeQuestion.more, TradeQuestion.back]);
-      expect(page.length).toBeLessThanOrEqual(4 + 3);
-    }
-    expect(new Set(turned.flatMap(p => p.slice(0, -3))).size).toBe(entries);
+    // Turned both ways by the hand as by the keys, from its second page on (OR-12070).
+    const under = (n: number) => ['zx-more', ...n > 0 ? ['zx-earlier'] : [], TradeQuestion.more, TradeQuestion.back];
+    turned.forEach((page, n) => {
+      expect(page.slice(-under(n).length)).toEqual(under(n));
+      expect(page.length).toBeLessThanOrEqual(4 + under(n).length);
+    });
+    expect(new Set(turned.flatMap((p, n) => p.slice(0, -under(n).length))).size).toBe(entries);
+    // A purchase makes the screen anew, and it opens on the page it was made from (the blind run at 79405209: three
+    // things bought from the seventh of nine pages took eighteen presses), no further than the list then goes; another
+    // counter, or its other side, opens on its first.
+    const last = turned.length - 1, held = { by: side.keeps!, page: last };
+    expect(ZxScreen.opens(side, 4, held)).toBe(last);
+    expect(ZxScreen.opens({ ...side, rows: side.rows.slice(-5) }, 4, held)).toBe(0);
+    expect(ZxScreen.opens({ ...side, keeps: 'trade:another:0' }, 4, held)).toBe(0);
+    expect([side.keeps, ZxTrade.parts(Store.app(1)).keeps]).toEqual(['trade:levan:0', undefined]);
     const shown = renderToStaticMarkup(createElement(ZxScreen.View, { parts: side }));
     expect(drawn(shown).slice(-2)).toEqual([TradeQuestion.more, TradeQuestion.back]);
   });

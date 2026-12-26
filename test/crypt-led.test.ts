@@ -58,6 +58,6 @@ describe('the dead under the churchyard, followed', () => {
     expect(g.glance.acts.map(a => a.label).join(' | ')).not.toMatch(/Search here/);
     // Its only gold another aim held, to be taken up meanwhile (OR-11106, AimMeanwhile), and drawn as it (OR-11543).
     expect(g.glance.acts.filter(a => a.continues).map(a => a.why)).toEqual(['held']);
-    expect(Crypt.aims(g)).toEqual(['Take up this aim']);
+    expect(Crypt.aims(g)).toEqual(['Resolve to see about Tuck\'s wood-yard']);
   }, 120000);
 });

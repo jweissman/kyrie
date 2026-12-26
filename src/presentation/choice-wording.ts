@@ -51,7 +51,7 @@ export class ChoiceWording {
     // (OR-10878).
     if (resolve?.name === 'check') {
       const company = Spells.company(campaign, action);
-      const odds = this.odds(campaign, resolve, company), by = this.maker(campaign, resolve, company);
+      const odds = this.looks(campaign, resolve, company), by = this.maker(campaign, resolve, company);
       name += `${by ? ` · ${by} tries it` : ''}${odds ? ` · ${odds}` : ''}`
         + `${Patience.stakes(campaign, action, Transitions.takes(action).minutes) ? ' · fail, and you fight'
           : this.closes(world, campaign.module, action) ? ' · one try' : ''}`;
@@ -78,9 +78,10 @@ export class ChoiceWording {
     return action.schema === 'recruit' ? 0 : this.fee(world, action, player);
   }
   // How long a try that may fail takes, in minutes, where it is an hour or more of the day: a stake as its coin is
-  // (OR-11654: two hours over a missing wheel's teeth, and nothing on the row said so). None for what cannot fail.
-  static spends(world: World, action: Operator): number | undefined {
-    const minutes = action.resolve?.name === 'check' ? ActionTime.minutes(action, world) : 0;
+  // (OR-11654: two hours over a missing wheel's teeth, and nothing on the row said so); and what is paid for so
+  // (paid: a lesson's coin was on its row, its hour was not, OR-12071). None for what neither fails nor costs.
+  static spends(world: World, action: Operator, paid = false): number | undefined {
+    const minutes = paid || action.resolve?.name === 'check' ? ActionTime.minutes(action, world) : 0;
     return minutes >= 60 ? minutes : undefined;
   }
   // What the act takes from the company's coin when it comes off (Decrease quantity(actor, gold) by …).
@@ -146,9 +147,14 @@ export class ChoiceWording {
   // None where its difficulty is the module's own and its rules have not yet set it (see Checks.known).
   // Whether a check is beyond the one who would make it, as its row says.
   static beyond(campaign: CampaignView, check: Call): boolean {
-    return this.odds(campaign, check) === this.chances.beyond;
+    return this.looks(campaign, check) === this.chances.beyond;
   }
-  private static odds(campaign: CampaignView, check: Call, company?: Company): string | undefined {
+  // How an act's check looks, as its row says it: a stake of its own, where the row's few words leave it out (OR-12069).
+  static odds(campaign: CampaignView, action: Operator): string | undefined {
+    const odds = this.of(campaign, action);
+    return odds && this.chances[odds];
+  }
+  private static looks(campaign: CampaignView, check: Call, company?: Company): string | undefined {
     const odds = this.chance(campaign, check, company);
     return odds && this.chances[odds];
   }

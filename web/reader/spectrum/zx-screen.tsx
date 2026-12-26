@@ -76,6 +76,9 @@ export interface ZxParts {
   // after the list stand under every page of it (the turn to the other side, Back): the list one item, turned within
   // itself, never paged among the rows beside it (OR-9020).
   fixed?: number;
+  // What its page of the list is kept by while the screen itself is drawn anew (a counter bought from, OR-12070: each
+  // purchase had turned nine pages of wares back to the first); none, a new screen begins at its lit row's page.
+  keeps?: string;
   back?: () => void;
   // The page's rail (the title's; the person lens, in play): marks in the console line, by the diamond.
   rail?: ZxMark[];
@@ -85,17 +88,26 @@ export interface ZxParts {
 }
 export class ZxScreen {
   static View({ parts }: { parts: ZxParts }) {
-    return <ZxScreen.Keyed key={parts.id} parts={parts} />;
+    const kept = useRef<{ by?: string; page: number }>({ page: 0 });
+    return <ZxScreen.Keyed key={parts.id} parts={parts} kept={kept.current} />;
   }
-  private static Keyed({ parts }: { parts: ZxParts }) {
+  // The page of its list a screen opens on: the one kept, no further than the list now goes, else its lit row's.
+  static opens(parts: Pick<ZxParts, 'rows' | 'fixed' | 'keeps' | 'lit'>, per: number, kept: { by?: string; page: number }): number {
+    if (!parts.keeps || kept.by !== parts.keeps) { return Math.max(0, Math.floor((parts.lit ?? 0) / per)); }
+    const { pages } = ZxScreen.paged(parts.rows, { per, page: 0, fixed: parts.fixed ?? 0 });
+    return Math.min(kept.page, pages - 1);
+  }
+  private static Keyed({ parts, kept }: { parts: ZxParts; kept: { by?: string; page: number } }) {
     const grid = ZxGrids.use(), per = ZxScreen.per(parts, grid);
     const [lit, light] = useState(parts.lit ?? -1), [armed, arm] = useState<string>(), [said, say] = useState<string>();
     const [taken, takes] = useState<{ id: string; n: number }>();
     const take = (id: string) => takes(t => ({ id, n: (t?.n ?? 0) + 1 }));
-    const [page, turn] = useState(() => Math.max(0, Math.floor((parts.lit ?? 0) / per)));
+    const [page, turn] = useState(() => ZxScreen.opens(parts, per, kept));
     const paged = ZxScreen.paged(parts.rows, { per, page, fixed: parts.fixed ?? 0 }), [pressed, press] = useState<string>();
-    const shown = { ...paged, rows: paged.rows.map(r => r.id === 'zx-more'
-      ? { ...r, go: () => { turn(paged.page + 1); light(0); say(undefined); } } : ZxScreen.pressed(r, press)) };
+    const to = (n: number) => ({ go: () => { turn(n); light(0); say(undefined); } });
+    const shown = { ...paged, rows: paged.rows.map(r => r.id === 'zx-more' ? { ...r, ...to(paged.page + 1) }
+      : r.id === 'zx-earlier' ? { ...r, ...to(paged.page - 1) } : ZxScreen.pressed(r, press)) };
+    useEffect(() => { if (parts.keeps) { Object.assign(kept, { by: parts.keeps, page: paged.page }); } });
     const latest = useRef<ZxNow>({ parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page });
     latest.current = { parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page };
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
@@ -331,6 +343,9 @@ export class ZxScreen {
     const under = rows.slice(rows.length - fixed), each = Math.max(1, fixed ? at.per : at.per - 1);
     const pages = Math.ceil(list.length / each), page = ((at.page % pages) + pages) % pages;
     const more: ZxRow = { id: 'zx-more', label: `More… (${page + 1} of ${pages})`, go: () => undefined };
-    return { rows: [...list.slice(page * each, page * each + each), ...pages > 1 ? [more] : [], ...under], pages, page };
+    // A list's own pages turn back as well, by the hand as by the keys (OR-12070).
+    const earlier: ZxRow[] = fixed && page > 0 ? [{ id: 'zx-earlier', label: 'Earlier…', go: () => undefined }] : [];
+    return { rows: [...list.slice(page * each, page * each + each), ...pages > 1 ? [more] : [], ...earlier, ...under],
+      pages, page };
   }
 }

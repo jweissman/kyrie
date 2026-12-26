@@ -1,4 +1,5 @@
-import { type Call, type Module, type Operator, type World, type Wanted, type Way, Bearing, ModuleLine, ModuleWriter, WorldMade } from 'kyr-lang';
+import { type Call, type Module, type Operator, type World, type Wanted, type Way, Bearing, ModuleLine, ModuleWriter,
+  Riddles, WorldMade } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { ProcessAnswers } from './process-answers';
 import { ProcessMemo } from './process-memo';
@@ -69,13 +70,19 @@ export class ProcessActs {
   // brothers' expecting no longer, and the filter on what holds had lost the order's thread at the shrine: the owner,
   // 12 November). And only the way it is wanted (Bearing): what undoes it had passed for a step, a thing the aim wants
   // carried put into a casket as well as taken out of it (OR-11125).
+  // Nor an answer to a question put to the player, right or wrong (OR-12064: asked what is cut on stones they had not
+  // seen, the right one of the three had stood in the aim's gold): what they come to know is told, not answered.
   static advance({ module, world }: { module: Module; world: World }, calls: readonly Wanted[], action: Operator):
     boolean {
-    return this.brings(action).some(c => calls.some(any => {
+    return !this.guessed(module, action) && this.brings(action).some(c => calls.some(any => {
       const x = any.rest ? ProcessAnswers.of({ module, world }, any, c.call) : any;
       return !!x && (this.displaces(module, c, x) ? this.held(world, x)
         : this.match(c, any) && Bearing.with(x, c) && this.held(world, x) === (c.kind === 'retract'));
     }));
+  }
+  private static guessed(module: Module, action: Operator): boolean {
+    return !!action.answers && !action.resolve
+      && ProcessMemo.of(module, 'riddles', () => Riddles.put(module)).has(action.answers);
   }
   // A thing taken is what is waited on only where the process names that thing: an aim that reads whatever is carried
   // (the debt, worth selling or not) was advanced by every flower gathered on a green.
