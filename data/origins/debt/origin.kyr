@@ -101,8 +101,8 @@ Module origin "What is owed" {
   // (Mission 20's honest play; a cold player sold star-iron to Tuck unled). Not for a trifle: one steel coin (worth 3)
   // found in Ísencepan's gate-passage had sent the company seventy minutes home to sell it for a coin (M21's PL-25).
   Query worthSelling(a: group) means carries(a, ?x) and itemKind(?x, ?k) and valuable(?k) and worth(?k) >= 5.
-  Objective owing_laden when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and worthSelling(party) toward creditor "What you have found would fetch coin. {creditor} buys such things, and is owed {owed(loan)} by market day.".
-  Objective owing_paid when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) >= owed(loan) toward creditor "You have the {owed(loan)} coin you owe {creditor}: pay it at {shop}, before market day.".
+  Objective owing_laden when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and worthSelling(party) until owed(loan) <= 0 toward creditor "What you have found would fetch coin. {creditor} buys such things, and is owed {owed(loan)} by market day.".
+  Objective owing_paid when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) >= owed(loan) until owed(loan) <= 0 toward creditor "You have the {owed(loan)} coin you owe {creditor}: pay it at {shop}, before market day.".
   Objective owing_late when owed(loan) > 0 and called(party) toward creditor "{creditor} has called in what you owe: {owed(loan)} coin.".
   Goal squared(party).
 }

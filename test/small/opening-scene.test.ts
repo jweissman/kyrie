@@ -142,8 +142,8 @@ describe('an opening in scene form', () => {
     expect(source).toContain('Assert witnessed(captain, gleam).');
     expect(source).toContain('toldBy(party, wenna, hanged)');
     expect(readFileSync('data/openings/oubliette/opening.scene', 'utf8')).not.toMatch(/^flags:/m);
-    expect(source).toContain('Objective o_pit when (state(pitgrate, raised)) and (not been(party, cellar)) and '
-      + '(not captured(captain, party)) toward cellar ');
+    expect(source).toContain('Objective o_pit when (state(pitgrate, raised)) and (not captured(captain, party)) '
+      + 'until (been(party, cellar)) toward cellar ');
     expect(source).toMatch(new RegExp(String.raw`Rule noon_hangs when \(day\(clock\) > 1 or hour\(clock\) >= 12\) .* `
       + String.raw`\{ Slay miller\. Retract at\(miller, cellar\)\. Retract at\(miller, yard\)\.`));
     expect(o.manifest.source).toBe('opening.scene');

@@ -203,7 +203,7 @@ export class ModuleNamespace {
   // An aim, its condition, words and target in the installation's own names, and whose it is (InstalledBy).
   private objective(o: NonNullable<Module['objectives']>[number]): NonNullable<Module['objectives']>[number] & Declared {
     return { ...o, id: `${this.bindings.id}__${o.id}`, installation: this.bindings.id,
-      when: this.predicate(o.when), text: this.text(o.text),
+      when: this.predicate(o.when), text: this.text(o.text), ...o.until ? { until: this.predicate(o.until) } : {},
       ...o.toward ? { toward: o.toward.map(t => this.entities[t] ?? t) } : {},
       ...o.route ? { route: this.entities[o.route] ?? o.route } : {} };
   }

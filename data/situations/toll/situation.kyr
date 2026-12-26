@@ -132,7 +132,7 @@ Module toll "A toll on the crossing" {
 
   // ── What the company is after, once it has been down to the crossing ────────────────────────────────────────────
   Objective toll_read when knows(party, grant_hint) and not knows(party, grant_known) and state(chain, up) toward stone "{trader} says the town's old grant is cut on the mark-stone at {ford}. Read it.".
-  Objective toll_show when knows(party, grant_known) and state(chain, up) and not tollDeaf(party) toward tollman "The grant frees the town's carts. Show it to {tollman}.".
+  Objective toll_show when knows(party, grant_known) and not tollDeaf(party) until not state(chain, up) toward tollman "The grant frees the town's carts. Show it to {tollman}.".
   Objective toll_ask when knows(party, toll_known) and not knows(party, grant_hint) and state(chain, up) toward trader "The toll on {ford} is turning {trader}'s carriers back. Ask {trader} about it.".
   Goal tollOpen(party).
 }

@@ -27,7 +27,7 @@ Module hollins "Behind the Wainscot" {
   // ── What the company is about ─────────────────────────────────────────────────────────────────────────────────────
   Objective obj_rats when hiredBy(party, pye) and not soldOut(party) and not pyeTurned(pye) and not ladyDead(lady) "Clear the pantry and the skirtings of rats for Mrs Pyecroft, twopence a tail on the string; she wants to be told where they nest.".
   Objective obj_hearth when knows(party, fire_coming) and not hearthBurned(hollins) and not hearthWarned(hollins) "Get the colliers out of the Hearth before the fire laid on the irons in the middle of their town is lit.".
-  Objective obj_trap when knows(party, trap_seen) and state(pye_trap, set) and not watDead(wat) and not trapGivenUp(pye) "Spring Mrs Pyecroft's trap on the run into the back of the Pantry before Wat Tallowby goes in, as he does every morning before light.".
+  Objective obj_trap when knows(party, trap_seen) and not watDead(wat) and not trapGivenUp(pye) until not state(pye_trap, set) "Spring Mrs Pyecroft's trap on the run into the back of the Pantry before Wat Tallowby goes in, as he does every morning before light.".
   Objective obj_letter when carries(party, c_letter) "Deliver the letter with the black seal where the Lady will find it: on her chart in the Library, or by her bed.".
   Objective obj_reply when carries(party, reply) "Carry the Lady's reply up the moor to the Waiting Stone.".
   Objective obj_chart when knows(party, chart_plan) and not chartWritten(party) and not ladyKnows(lady) "Draw the Wainscot into the Lady's chart at night, in a hand she can read: pace it out first, and get ink from the Readers.".

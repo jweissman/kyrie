@@ -90,7 +90,8 @@ Kyr <: KyrEffect {
          | "near" term -- near
          | "beside" ident WayEnd? -- beside
          | "within" term -- within
-  Objective = "Objective" ident "when" Predicate ObjectiveToward? string "."
+  Objective = "Objective" ident "when" Predicate ObjectiveUntil? ObjectiveToward? string "."
+  ObjectiveUntil = "until" Predicate
   ObjectiveToward = "toward" NonemptyListOf<ident, ","> ObjectiveRoute?
   ObjectiveRoute = "by" ident
   Milestone = "Milestone" ident string MilestoneWorth

@@ -36,7 +36,7 @@
   Initially Assert leadsTo(house, inn). Initially Assert leadsVia(house, indoor).
   Objective owing_work when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and not knows(party, told) toward keeper "You owe {creditor} {owed(loan)} coin by market day. What pays that comes out of {wild}: ask {keeper} at {inn} about them.".
   Place near "the old place" is room.
-  Objective owing_out when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and knows(party, door) toward near "You owe {creditor} {owed(loan)} coin by market day. Under the fallen stones a stair goes down into {owed}.".
+  Objective owing_out when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and knows(party, door) until owed(loan) <= 0 toward near "You owe {creditor} {owed(loan)} coin by market day. Under the fallen stones a stair goes down into {owed}.".
 // Come over the hills: where work is heard of is known from the first, and the way to it from the landing (OR-1689).
 // Not for a house's heir, to whom work is beneath them: the aristocrat's own arrival and aim are its standing's.
 --- wanderer

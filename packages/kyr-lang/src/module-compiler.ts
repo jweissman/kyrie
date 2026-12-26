@@ -269,7 +269,8 @@ export class ModuleCompiler {
         target: when(p.target) })) } : {},
       ...definition.observations ? { observations: definition.observations.map(o => CheckedActions.derived({ ...o,
         when: when(o.when) }, o)) } : {},
-      ...definition.objectives ? { objectives: definition.objectives.map(o => ({ ...o, when: when(o.when) })) } : {} };
+      ...definition.objectives ? { objectives: definition.objectives.map(o => ({ ...o, when: when(o.when),
+        ...o.until ? { until: when(o.until) } : {} })) } : {} };
     const world = new World(module).apply(module.initial);
     return { module, world: world.snapshot, budget: World.literal(module.budget) };
   }

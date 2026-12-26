@@ -219,12 +219,12 @@ Module ravine "Fallen into the ravine" {
   Relation gotOut(group).
   Rule got_out when (been(party, deep) or been(party, further)) and not gotOut(party) { Assert gotOut(party). }
   Objective fallen_out when not benighted(party) and not travelsWith(fellow, party) and not ladderFound(party) and not gotOut(party) toward fellow, ravine "{fellow} fell with you, and she is hurt. Keep together, and find a way up.".
-  Objective fallen_way when travelsWith(fellow, party) and state(cut, untried) and not ladderFound(party) and not gotOut(party) toward cut "Get out of the ravine: the cut wall goes up to the sky.".
+  Objective fallen_way when travelsWith(fellow, party) until not state(cut, untried) or ladderFound(party) or gotOut(party) toward cut "Get out of the ravine: the cut wall goes up to the sky.".
   // Led first to the talk, while it is untried (as the hole's Hob: never the fight as the one golden path); the talk
   // spent, to the trick, the purse or the ladder.
   Objective fallen_teague when state(cut, tried) and teagueHolds() and knows(party, held) and not teagueTalked(party) and not teagueDeaf(party) and not gotOut(party) "Teague holds the rope at the lip, for the copper. Talk him out of it.".
-  Objective fallen_past when state(cut, tried) and teagueHolds() and teagueDeaf(party) and not ladderFound(party) and not gotOut(party) "Teague will not hear you. Trick him, buy the rope, or find the way the spider goes.".
-  Objective fallen_spider when state(cut, tried) and not teagueHolds() and not state(cut, roped) and not ladderFound(party) and not gotOut(party) "Teague is gone, and the rope with him at the top. Climb to it, or find the way the spider goes.".
+  Objective fallen_past when state(cut, tried) and teagueDeaf(party) until not teagueHolds() or ladderFound(party) or gotOut(party) "Teague will not hear you. Trick him, buy the rope, or find the way the spider goes.".
+  Objective fallen_spider when state(cut, tried) and not teagueHolds() until state(cut, roped) or ladderFound(party) or gotOut(party) "Teague is gone, and the rope with him at the top. Climb to it, or find the way the spider goes.".
   // Once the ladder is found, hanging a rope would switch routes. The bargain for it is no prerequisite
   // of either step on the ladder route (OR-10340).
   Query ladderRoute(a: group) means ladderFound(a) and not state(cut, roped).

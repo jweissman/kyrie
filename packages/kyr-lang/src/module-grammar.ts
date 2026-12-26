@@ -196,8 +196,8 @@ export class ModuleGrammar {
     return ModuleGrammar.consequences(changes);
   }
   static EventPlain(_dot: Node) { return []; }
-  static Objective(_o: Node, id: Node, _when: Node, when: Node, toward: Node, text: Node, _dot: Node): Field {
-    return ObjectiveParser.of(id, when, toward, text);
+  static Objective(_o: Node, id: Node, _w: Node, when: Node, until: Node, toward: Node, text: Node, _dot: Node): Field {
+    return ObjectiveParser.of({ id, when, until, toward, text });
   }
   static Seen(_s: Node, text: Node, _dot: Node): Field { return { field: 'seen', value: ModuleGrammar.ast(text) }; }
   static Perceived(_p: Node, _by: Node, senses: Node, _dot: Node): Field {
