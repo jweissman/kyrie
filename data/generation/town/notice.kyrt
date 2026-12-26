@@ -270,8 +270,11 @@
   Rule {t}_charted when {t}_hail(party) and at(party, {house}) and {t}_chalks(?x, ?r) and been(party, ?r) and not state(?x, charted) { Assert state(?x, charted). }
   // The matter, once the company has been met: where {lostname} is, and what the Company stands.
   Rule {t}_stake_set when {t}_hail(party) and not {t}_stake(party) { Assert {t}_stake(party). Set {t}_stake_by(party) to watch(clock) + 432. Increase standingWith({keeper}, party) by 1. }
-  Topic {t}_stands with {keeper} "Ask {{keeper}} what the Company will stand you" when {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
-    Says "'One of two,' says {{keeper}}. '{handname} to go down with you, or {priestname}'s blessing against the dead.'".
+  // Told as met that he is not up, a company that means to go after him asks (OR-11923: his rescue had been its aim
+  // before it had said a word).
+  Entity {t}_unup: fact "{lostname}'s party went down {stair}.".
+  Topic {t}_stands with {keeper} "Ask {{keeper}} after {lostname}" when knows(actor, {t}_unup) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
+    Says "'He was to wait at the foot of {stair},' says {{keeper}}. 'The Company stands you one of two. {handname} to go down with you, or {priestname}'s blessing against the dead.'".
     On discuss { Assert {t}_stood(actor). }
   }
   // Asked of her at the fire once the keeper has said what the Company stands (in the keeper's talk it had come after
@@ -300,7 +303,7 @@
   Rule {t}_unblessed when {t}_blessed(party) and ({t}_saved(party) or {t}_fetched(party)) { Retract {t}_blessed(party). }
   Rule {t}_unspared when not {t}_blessed(party) and {t}_kit(party) and not {t}_kit_hand(party) and {t}_dead(?g) and tolerates(?g, party) { Retract tolerates(?g, party). }
   // Found, at the foot of the stair; and his time.
-  Objective {t}_stake_aim when {t}_stake(party) and not {t}_found(party) and not {t}_saved(party) and not {t}_fetched(party) and not following({lost}, party) toward {foot} "Find {lostname}, at the foot of {stair}.".
+  Objective {t}_stake_aim when {t}_stood(party) and not {t}_found(party) and not {t}_saved(party) and not {t}_fetched(party) and not following({lost}, party) toward {foot} "Find {lostname}, at the foot of {stair}.".
   Objective {t}_stake_lift when {t}_found(party) and not following({lost}, party) and not {t}_saved(party) and not {t}_fetched(party) toward {lost} "Get {lostname} up, and bring him out.".
   Objective {t}_stake_home when following({lost}, party) and not {t}_saved(party) toward {house} "Bring {lostname} up to {keepername}'s.".
   Rule {t}_found_him when together(party, {lost}) and able({lost}) and not {t}_found(party) says "'Here,' says {lostname}, from a niche in the wall. 'My leg is broken. The others went on to {farname}.'" said by {lost} { Assert {t}_found(party). Assert acceptsEscort({lost}, party). }
@@ -353,9 +356,9 @@
 // The first return met, by name and by deed: the strongest band of the first level the company put down, else where it
 // reached. Each guarded by the one before it, in order, so that one is said.
 --- returndeed
-  Rule {t}_hail_{b} heard at {house} when {t}_due(party) and (dead({b}) or routed({b})) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, who put down {bandname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago and is not up.'" said by {keeper} { Assert {t}_hail(party). }
+  Rule {t}_hail_{b} heard at {house} when {t}_due(party) and (dead({b}) or routed({b})) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, who put down {bandname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago and is not up.'" said by {keeper} teaches {t}_unup { Assert {t}_hail(party). }
 --- returnreached
-  Rule {t}_hail_reached heard at {house} when {t}_due(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'You are back, {?you},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago and is not up.'" said by {keeper} { Assert {t}_hail(party). }
+  Rule {t}_hail_reached heard at {house} when {t}_due(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'You are back, {?you},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago and is not up.'" said by {keeper} teaches {t}_unup { Assert {t}_hail(party). }
 --- returndead
   Initially Assert {t}_dead({b}).
 --- returnfoot

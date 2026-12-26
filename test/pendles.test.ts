@@ -22,7 +22,7 @@ describe('the Pendles, the Company\'s people', () => {
   it('Juliana tells three stories, reads the old tally for a perk, and goes in after her brother\'s party', async () => {
     for (const stay of [false, true]) {
       const t = await T.pendles();
-      await t.play('Ask Finnan what the Company will stand you', 'Ask Juliana Pendle to go down with you, on the Company',
+      await t.play('Ask Finnan after Swein Pendle', 'Ask Juliana Pendle to go down with you, on the Company',
         'Ask Juliana Pendle to join', 'Ask Juliana Pendle about the tally', 'Ask Juliana Pendle where the tally began',
         'Ask Juliana Pendle about her brother');
       for (const n of [1, 2, 3]) { expect(knows(t, `ju_story${n}`)).toBe(true); }
