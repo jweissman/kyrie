@@ -40,6 +40,21 @@ describe('the end of a life', () => {
     expect([e.title, ...e.lines]).toEqual(['The Peace of the Hall', 'The reeve sands the ink.',
       'Over the river a bell begins.', 'The carts go over the bridge again.']);
   });
+  // "The company can no longer act. Injuries and deaths remain; the attempt has failed." had stood first, and largest.
+  it('says of a company none of whom is standing the ending\'s own words alone', async () => {
+    const t = await Tiny.start(`Place height "the height" is room outdoors.
+      Hazard white_cold "the cold of the height" means "Deal (40d10) cold damage to ally.".
+      Action lie(actor: group, site: place) "Lie down in the snow" at height {
+        Requires able(actor) and at(actor, site). Time 1 minute.
+        On success { Assert strikes(white_cold, actor). } Result "You lie down.". }
+      Ending snow "The snow keeps you" when dead(party) "Nobody there knew your name.".
+      Company party "You" of 1 at height. Goal false.`, { horizon: ['conflict'] });
+    await t.perform('t__lie(party,t__height)');
+    const { screen, leaf } = t;
+    expect(screen.party.some(m => m.hp > 0)).toBe(false);
+    const e = EndingPage.of({ screen, leaf, ending: Obituary.ending(t.campaign) });
+    expect([e.title, ...e.lines]).toEqual(['The snow keeps you', 'Nobody there knew your name.']);
+  });
   it('is drawn by the Spectrum as a page of its own, its rows the engine\'s', () => {
     const app = { state: { phase: 'play', frame: frame(true), view: 'here', open: [] },
       opening: { again: () => undefined, title: () => undefined }, props: { query: new URLSearchParams() },

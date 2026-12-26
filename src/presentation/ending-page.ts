@@ -9,7 +9,9 @@ import { Typography } from './typography';
 // them, back to the title), each row's act the engine's (PageAct, OR-2410). The painted page had drawn it as its own
 // (BookStage.Ending, its rows its own) and the Spectrum had left it to the painted page.
 // Where the story came to an ending of its own, what its last step told is told first: the page turning to the end had
-// dropped it (the reeve signing the peace, and the bell over the river). A death's own lines say how it came.
+// dropped it (the reeve signing the peace, and the bell over the river). Never over a company none of whom is left
+// standing: how they fell is the ending's to say, and what the act came to is the log's ("The company can no longer
+// act. Injuries and deaths remain" had headed it).
 export interface Ending {
   title: string; who: string; what?: string; lines: string[]; did: string[]; fellows?: string; rows: PageRow[];
 }
@@ -21,7 +23,7 @@ export class EndingPage {
     const ending = frame.ending ?? { title: 'No one is left standing', lines: [] };
     const screen = frame.screen, you = screen.party[0], others = screen.party.slice(1);
     return { title: ending.title, who: you?.name ?? 'You', ...you ? { what: `${you.line}, level ${you.level}` } : {},
-      lines: [...ending.memorial ? [] : this.last(frame, ending.lines), ...ending.lines],
+      lines: [...screen.party.some(m => m.hp > 0) ? this.last(frame, ending.lines) : [], ...ending.lines],
       did: [...screen.done ?? [], ...(screen.deeds ?? []).map(d => d.text)],
       ...others.length ? { fellows: `With you: ${others.map(o => `${o.name}, ${o.line}`).join('; ')}.` } : {},
       rows: [...ending.memorial ? [{ id: this.again, label: this.againLabel,
