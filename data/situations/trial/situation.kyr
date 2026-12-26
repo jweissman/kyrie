@@ -65,10 +65,10 @@ Module trial "A neighbour on trial" {
     State kept "A sack lies by the lock-up's door, tied at the neck: what was found {hidden}, kept for the justice to see.".
     Tries looking.
   }
-  Entity cord_known: fact "The cord tied round the sack by the lock-up's door is plaited three-ply, as the washing-line by the green is.".
+  Entity cord_known: fact "The cord round the lock-up's sack is plaited three-ply, as the washing-line by the green is.".
   // Seen by whoever stands on the green, before the sack is looked at: the cord had been said to be like a line nobody had
   // been shown (OR-12072).
-  Observe line_cut at green as fixture when state(charge, pending) "The washing-line here is plaited three-ply, and has been cut short.".
+  Observe line_cut at green as fixture when state(charge, pending) "A washing-line here, plaited three-ply, has been cut short.".
   Observe cord_read near evidence when tried(evidence, looking) and state(charge, pending) "The cord round the sack's neck is plaited three-ply, as the washing-line by the green is." teaches cord_known.
 
   // Her side of it, to whoever asks (OR-12063: named among those on the green, she had nothing to be said to her).
