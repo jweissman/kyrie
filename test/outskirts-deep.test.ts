@@ -3,6 +3,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { Placed } from './support/placed';
+import { Undertakings } from '../src/presentation/undertakings';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { RegionOutskirts } from '../src/world/region-outskirts';
 
@@ -53,6 +54,16 @@ describe('the Hall, below stairs and in its papers', () => {
     await j.play('Ask Wystan Hale to join the company');
     expect(j.campaign.world.related('travelsWith').some(x => x.args[0] === r('s1_manor_keeper'))).toBe(true);
   }, 240000);
+
+  // Said to any stranger who asks, and an aim once the company has been where the chain hangs (OR-11930).
+  it('has the reeve say there is always a paper, and the search for it an aim from the forecourt', async () => {
+    const j = await start(), held = () => Undertakings.held(j.campaign).map(o => o.id);
+    await j.play('>s1_green', 'Ask Aldous Fenn about the chain at the Hall');
+    expect(Placed.holds(j, 'region__s1_roadwood_open', 'party')).toBe(true);
+    expect(held()).not.toContain('region__s1_roadwood_aim_read');
+    await j.play('>s1_manor_front');
+    expect(held()).toContain('region__s1_roadwood_aim_read');
+  }, 120000);
 
   it('leaves the keeper at his chain, and the reeve sour, if the grant is given to the Hall alone', async () => {
     const j = await start();
