@@ -16,7 +16,9 @@ import { HeldLead } from './held-lead';
 import { LedAgain } from './led-again';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
+import type { Screen } from './screen-types';
 import { SiteOutsides } from './site-outsides';
+import { SnareRound } from './snare-round';
 import { WayPast } from './way-past';
 import { Words } from './words';
 
@@ -94,21 +96,43 @@ export class AimMeanwhile {
   // and through nothing beyond it or that it could lose to: what is met there is the seasoning. A room seen is done
   // with, so that each step comes nearer one or ends there. Into a fight it should win, first and never gold.
   private static unseen(aim: AimCase, told: Aimed, stands: string): Said | undefined {
-    const { screen } = aim, { grave } = AimAnswer, ways = this.untrodden(aim);
-    const on = this.toUnseen(aim, new Set(ways.map(c => aim.to(c)))), first = ways.find(c => on && aim.to(c) === on[0]);
-    if (!on || !first) { return undefined; }
-    const step = AimStride.of(screen, aim.stand.ways, { step: first, cands: aim.open, grave, on }) ?? first;
+    const { step, at } = this.nearer(aim) ?? this.snared(aim) ?? {};
+    if (!step || !at) { return undefined; }
     // Badly hurt, a rest or the way to a bed instead, as before any way into what is not yet seen (AimHurt).
-    const rest = AimHurt.rested(aim.campaign.playerActor, screen,
+    const rest = AimHurt.rested(aim.campaign.playerActor, aim.screen,
       { acts: told.acts, cands: aim.cands, world: aim.stand, chosen: true }, () => aim.care().bed);
     if (rest) { return rest; }
-    const { byId } = EntityIndex.of(aim.campaign.module.entities), site = SiteOutsides.siteOf(byId, on.at(-1)!)!;
+    const { byId } = EntityIndex.of(aim.campaign.module.entities), site = SiteOutsides.siteOf(byId, at)!;
     // Said of a site with nothing more of it open, it stands alone: the two together were each the other's denial.
     const more = `There is more of ${byId.get(site)!.name} to be seen first.`;
     const said = stands === aim.stand.spent ? more : `${stands} ${more}`;
     const led = AimGrown.led(told.acts, step, said);
     return !AimAnswer.risky(step) ? led : { acts: AimAnswer.ungilded(led.acts),
       continuance: { kind: 'led', witness: step.choice, need: true, said } };
+  }
+  // The step of the way there, and the room it comes to.
+  private static nearer(aim: AimCase): { step: Candidate; at: string } | undefined {
+    const ways = this.untrodden(aim), on = this.toUnseen(aim, new Set(ways.map(c => aim.to(c))));
+    const first = ways.find(c => on && aim.to(c) === on[0]);
+    return on && first ? { at: on.at(-1)!, step: AimStride.of(aim.screen, aim.stand.ways,
+      { step: first, cands: aim.open, grave: AimAnswer.grave, on }) ?? first } : undefined;
+  }
+  // Or, where a snare lies on the way from here into one, what is safely done at it: three of them come in by the
+  // workings' other way, s4's thief had been turned back at a tripwire, a pole in the pack to pull it with, from a
+  // crossing whose rats the three should beat, and sent across the fields to pay a heifer's fine (OR-11676).
+  private static snared(aim: AimCase): { step: Candidate; at: string } | undefined {
+    const step = aim.able.find(c => {
+      const way = aim.exits.get(c.exit ?? '');
+      return !!way && SnareRound.at(c) && !AimAnswer.risky(c) && !aim.dark(c) && this.snare(aim, way);
+    });
+    return step && { step, at: aim.to(step)! };
+  }
+  // A snare set on a way into a room of the aim's site not yet seen, nothing beyond the company there.
+  private static snare(aim: AimCase, { passage, visited, oneWay, destination: { id: to } }: Screen['exits'][number]):
+    boolean {
+    const { byId } = EntityIndex.of(aim.campaign.module.entities);
+    return passage === 'hazard' && !visited && !this.shuns(aim, { to, oneWay: !!oneWay })
+      && AimAside.sites(aim.campaign, aim.lead.next).has(SiteOutsides.siteOf(byId, to) ?? '');
   }
   // The ways on from here that could be led to one by: into no fight that asks again, nor the dark, nor by a drop it
   // could not come back by; nor straight back by the way the gold has just brought it in, nothing new seen since.

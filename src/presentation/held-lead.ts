@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import type { Operator } from 'kyr-lang';
+import { EntityIndex, type Operator } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { AimAside } from './aim-aside';
 import type { Continuance } from './aim-answer';
@@ -8,8 +8,11 @@ import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { HeldActs, type Held } from './held-acts';
+import { KnownWays } from './known-ways';
 import { Processes } from '../process';
+import { SiteOutsides } from './site-outsides';
 import { Stories } from './stories';
+import { VisitedPlaces } from './visited-places';
 import { Passages } from './passages'; import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
 import { RegionIds } from '../region-ids'; import { Undertakings } from './undertakings';
 
@@ -39,10 +42,11 @@ export class HeldLead {
       left => HeldActs.follow({ ...screen, aims: left })?.aim);
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
   }
-  // The first aim picked that stands open to the company here, or is its own errand.
+  // The first aim picked that stands open to the company here, or is its own errand; of those picked alike, one that
+  // leads out of where it is after the rest.
   private static first<A extends { id: string; own?: true }>(campaign: CampaignView, here: string, aims: A[],
     pick: (left: A[]) => string | undefined): A | undefined {
-    for (let left = aims; ;) {
+    for (let left = this.near(campaign, here, aims); ;) {
       const id = pick(left), aim = left.find(a => a.id === id);
       if (!aim || aim.own || !this.stands(campaign, here, aim.id)) { return aim; }
       left = left.filter(a => a !== aim);
@@ -77,10 +81,32 @@ export class HeldLead {
     // Never one set aside for the aim that waits now: the spiders' nest to be burnt, with nothing to burn it, and the
     // finding of one's feet had been taken up in turn, from the brood-chamber to the green and back, for thirty acts.
     const aside = new Set(any ? [] : campaign.following?.aside);
-    const others = (screen.aims ?? []).filter(a => !a.followed && !aside.has(a.id));
-    const away = new Set(others.filter(a => this.away(campaign, screen.place.id, a.id)));
-    const aim = [...others.filter(a => !away.has(a)), ...away].find(a => this.open(campaign, screen, a.id));
+    const others = this.nearest(campaign, (screen.aims ?? []).filter(a => !a.followed && !aside.has(a.id)));
+    const aim = this.near(campaign, screen.place.id, others).find(a => this.open(campaign, screen, a.id));
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
+  }
+  // The others by how far each lies from the site of the aim that waits, from where the company first came into it, by
+  // the ways it knows, the nearest first: by it the company comes to what is about that place, another way in or
+  // whoever stands there. Rolen hired and the goblins under the air shaft still too many for two, s4's thief had been
+  // sent across the fields for a heifer's fine and on to another country, the fallen stones a step from the shaft in
+  // his Notes, the workings' other way in under them and one there who would have come along (OR-11676). As they are
+  // held where no way is known, or the site has not been gone into.
+  private static nearest<A extends { id: string }>(campaign: CampaignView, others: A[]): A[] {
+    const { byId } = EntityIndex.of(campaign.module.entities), to = AimAside.whither(campaign);
+    const site = to && SiteOutsides.siteOf(byId, to), been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
+    const from = site && [...been].find(id => SiteOutsides.siteOf(byId, id) === site);
+    if (!from || others.length < 2) { return others; }
+    const far = new Map(others.map(a => {
+      const at = AimAside.whither(Undertakings.as(campaign, a.id));
+      return [a, at === undefined ? Infinity : at === from ? 0
+        : KnownWays.way(campaign, from, id => KnownWays.within(byId, id, at), { able: true })?.minutes ?? Infinity];
+    }));
+    return others.toSorted((a, b) => far.get(a) === far.get(b) ? 0 : far.get(a)! - far.get(b)!);
+  }
+  // Those that keep to where the company is, before any that leads out of it.
+  private static near<A extends { id: string }>(campaign: CampaignView, here: string, aims: A[]): A[] {
+    const away = new Set(aims.length > 1 ? aims.filter(a => this.away(campaign, here, a.id)) : []);
+    return [...aims.filter(a => !away.has(a)), ...away];
   }
   // Whether an aim held leads out of where the company is: into an adventure, or out of the one it is in, or over the
   // edge of the hex.

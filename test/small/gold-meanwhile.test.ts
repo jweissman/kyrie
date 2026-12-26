@@ -24,7 +24,7 @@ const country = `
   Goal false.`;
 const at = async (more = '') => {
   const t = (await Tiny.start(country.replace('Goal false.', `${more} Goal false.`), { party: [{ name: 'Tam',
-    raceId: 'human', classId: 'warrior' }], horizon: ['services', 'needs', 'inhabitants', 'bonds', ...more.includes('looking') ? ['probing'] : []] })).follow('delve');
+    raceId: 'human', classId: 'warrior' }], horizon: ['services', 'needs', 'inhabitants', 'bonds', .../looking|Hazard/.test(more) ? ['probing'] : []] })).follow('delve');
   await t.play('To the barrow\'s mouth');
   return t;
 };
@@ -83,6 +83,24 @@ describe('an aim beyond the company as it stands', () => {
     expect(gold(await met(`${past} ${ask}`))).toEqual(['Resolve to ask at the smithy']);
     expect(gold(await met(`${side} ${told}`))).toEqual(['Enter Holm']);
   }, 30000);
+  // OR-11676: come in by the workings' other way, s4's thief and two hired were turned back at a tripwire, a pole in
+  // the pack, to another aim across the fields.
+  it('leads to what is safely done at a snare on the way to such a room, and then into it', async () => {
+    const t = await met(`Place nook "the bone-nook" is room within barrow indoors.
+      Passage slot "the slot" is door between mouth and nook. ${ask}
+      Hazard blade "A scything blade" means "Deal (3d6) physical damage to ally unless dexterity save against (12).".
+      Thing switch "the hidden switch" on slot is scenery {
+        State set dangerous "A boss is set in the wall where a hand would find it.".
+        State sprung "The switch has gone off, on nothing.".
+        Hurts with blade when set then sprung.
+        Change push "Push the switch in with the pole's end, standing clear" from set to sprung.
+      }
+      Initially Assert state(switch, set).`);
+    expect(gold(t)).toEqual([expect.stringMatching(/^Push the switch in/)]);
+    expect(t.glance.continuance?.said).toEndWith('There is more of the barrow to be seen first.');
+    await t.play(gold(t)[0]!);
+    expect(gold(t)).toEqual(['To the bone-nook']);
+  }, 30000);
   it('leads to another aim held that has a step to take now, first of the four, and says so', async () => {
     const t = await at(ask);
     expect(t.glance.acts[0]?.label).toBe('Resolve to ask at the smithy');
@@ -90,6 +108,23 @@ describe('an aim beyond the company as it stands', () => {
     expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} There is other work in hand meanwhile.`);
     t.follow('ask');
     expect(gold(t)).toEqual(['Enter Holm']);
+  }, 30000);
+  // The nearest to it first, wherever the company stands and whichever was held first (OR-11676): with its other way in
+  // a step from where s4's thief had met the goblins, he had been sent across the fields about a heifer.
+  it('leads to the other work that lies nearest the aim that waits, before any further off', async () => {
+    const lea = country.replace('Passage track "the track to the barrow" is path between yard and mouth.', `
+      Place lea "the lea" is room outdoors. Place cairn "the cairn" is room outdoors.
+      Passage lane "the lane" is path between yard and lea. Passage track "the track" is path between lea and mouth.
+      Passage spur "the spur" is path between lea and cairn.`);
+    const cairn = 'Objective look when not been(party, cairn) toward cairn "Look at {cairn}.".';
+    for (const work of [`${ask} ${cairn}`, `${cairn} ${ask}`]) {
+      const t = (await Tiny.start(lea.replace('Goal false.', `${work} Goal false.`), { party: [{ name: 'Tam', raceId: 'human',
+        classId: 'warrior' }], horizon: ['services', 'needs', 'inhabitants', 'bonds'] })).follow('delve');
+      await t.play('To the lea', 'Into the barrow');
+      expect(gold(t)).toEqual(['Resolve to look at the cairn']);
+      await t.play('Out to the lea', 'To the yard');
+      expect(gold(t)).toEqual(['Resolve to look at the cairn']);
+    }
   }, 30000);
   // In the gallery of a barrow's halls the gold had led a life out to ask a question in the town, past a burst coffer
   // at its feet, and in again by the same rooms.
@@ -123,14 +158,18 @@ describe('an aim beyond the company as it stands', () => {
       Passage up "the mill lane" is path between t1 and mill.`)
       .replace('is site', 'is site within region');
     const far = 'Objective mill when not heard(party) toward mill "Ask at {mill}.".';
+    const start = (kyr: string) => Tiny.start(kyr, { party: [{ name: 'Tam', raceId: 'human',
+      classId: 'warrior' }], horizon: ['services', 'needs', 'inhabitants', 'bonds'], earned: true,
+      chart: { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {}, places: { t0: 0, t1: 1, town: 0, barrow: 0, farm: 1 } } });
     const led = async (more: string) => {
-      const t = await Tiny.start(lands.replace('Goal false.', `${more} Goal false.`), { party: [{ name: 'Tam', raceId: 'human',
-        classId: 'warrior' }], horizon: ['services', 'needs', 'inhabitants', 'bonds'], earned: true,
-        chart: { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {}, places: { t0: 0, t1: 1, town: 0, barrow: 0, farm: 1 } } });
+      const t = await start(lands.replace('Goal false.', `${more} Goal false.`));
       return gold(await t.follow('delve').play('To the barrow\'s mouth').then(() => t));
     };
     expect(await led(`${far} ${ask}`)).toEqual(['Resolve to ask at the smithy']);
     expect(await led(far)).toEqual(['Resolve to ask at the mill']);
+    // So too with none followed: which of them is offered to be taken up (OR-11676).
+    const none = await start(lands.replace(/Objective delve [^\n]*\n/, '').replace('Goal false.', `${far} ${ask} Goal false.`));
+    expect(none.glance.acts.filter(a => a.why === 'held').map(a => a.label)).toEqual(['Resolve to ask at the smithy']);
   }, 30000);
   // Told from the first who is looking for work and where (tellsWhere), the company is led to them before any other
   // work (OR-11544): fourteen led lives of twenty had set the undertaking they had chosen aside instead.
