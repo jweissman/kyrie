@@ -273,10 +273,12 @@ export class LedAgain {
       && ['memberOf', 'travelsWith', 'creatureLevel'].includes(c.name));
   }
   // What barred the aim's way, something now changed of it (the water run down, the door unlocked): no stop for it
-  // stands, here or on the way to it.
+  // stands, here or on the way to it. That it was tried, or is no longer listened at, is no change in it: s7's mage went
+  // out from a buried portal, and for the ear taken from it was led straight back (OR-11691).
   private static changed(r: Read, delta: WorldDelta): void {
+    const changes = delta.changes.filter(c => c.name !== 'tried');
     r.stops.forEach(({ bar }, k) => {
-      if (bar && delta.changes.some(c => c.args.includes(bar.thing))) { r.stops.delete(k); }
+      if (bar && changes.some(c => c.args.includes(bar.thing))) { r.stops.delete(k); }
     });
   }
   private static readonly lapsed = { acted: Number.NEGATIVE_INFINITY, times: 0 };

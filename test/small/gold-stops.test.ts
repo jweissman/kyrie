@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { LedAgain } from '../../src/presentation/led-again';
 import { AimStops } from '../../src/presentation/aim-stops';
@@ -122,6 +123,18 @@ describe('an aim that has come to a stop', () => {
     for (const go of ['forgedoor,t__green', 'storedoor,t__store', 'ladder,t__loft']) { await t.perform(`go(t__${go})`); }
     await t.perform('take_item(t__bar,t__member_party_1)');
     expect(t.gold.map(a => a.exit)).toEqual(['exit:t__store']);
+  });
+  // The place come to and shut there, an ear laid to what shuts it is taken from it as the company goes, which changes
+  // nothing of it: s7's mage went out from the buried portal below Swallet, and was led straight back to it (OR-11691).
+  it('is not led back to for an ear taken from what bars it', async () => {
+    const t = (await Tiny.start(strong.replace('toward strong', 'toward store')
+      .replace(/Place strong (.*) within town/, 'Place hold "the hold" is site within town. Place strong $1 within hold'),
+      { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+    expect([t.gold.map(a => a.label), t.glance.continuance?.kind]).toEqual([[], 'frontier']);
+    t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('tried', 't__lock', 'listening') }]));
+    await t.perform('go(t__storedoor,t__green)');
+    expect([t.gold.map(a => a.label), t.glance.continuance?.said])
+      .toEqual([[], 'The strongroom\'s padlock still bars the way, and nothing has opened it yet.']);
   });
   // The page of the aim taken up had stood for both: s7's commoner took up another at the barrow's mouth, went out by
   // it, and was led back in for the first, twice over.

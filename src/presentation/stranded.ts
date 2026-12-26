@@ -81,7 +81,7 @@ export class Stranded {
   // Whether it goes over a snare that would fell any of the company who went first, and that they can do nothing to.
   static fells(campaign: CampaignView, places: readonly string[]): boolean {
     const { creatures, partyIds } = campaign.readout;
-    const most = Math.max(1, ...creatures.filter(c => partyIds.includes(c.id)).map(c => c.state.hp));
+    const most = creatures.filter(c => partyIds.includes(c.id)).reduce((hp, c) => Math.max(hp, c.state.hp), 1);
     return this.each(campaign, places, w => (w.harm ?? 0) >= most
       && !(w.snare && WayBars.opening(campaign, campaign.playerActor ?? 'party', w.snare)?.able));
   }

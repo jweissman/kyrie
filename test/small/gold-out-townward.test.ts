@@ -83,4 +83,22 @@ describe('the way out of a site walked through', () => {
     expect(led(t)[0]).toBe('out To the edge of the woods');
     expect(led(t).some(x => /stair/.test(x))).toBe(false);
   });
+  // At the buried portal below Swallet the page's one lead was to dig, with nothing to dig with, and the open way back
+  // past the scree was not led by at all: s7's mage and thief had nowhere to go on to (OR-11720).
+  it('leads by the way itself, not by an act on what lies in it that the company has no tool for', async () => {
+    const t = await Tiny.start(`
+      Place town "Holm" is settlement.
+      Place green "the green" is room within town outdoors.
+      Place end "the road's end" is room outdoors.
+      Place portal "the buried portal" is room outdoors.
+      Passage road "the road" is path between green and end taking 20 minutes.
+      Passage slope "the slope" is path between end and portal taking 20 minutes.
+      Thing scree "the scree against the portal" on slope {
+        State fallen "Scree lies against the arch.". State dug "The scree has been shovelled aside.".
+        Change dig "Dig the portal out" from fallen to dug needing shovel. }
+      Company party "You" of 1 at green.
+      Goal false.`, { party, horizon: ['conflict', 'probing', 'belongings'] });
+    for (const step of ['go(t__road,t__end)', 'go(t__slope,t__portal)']) { await t.perform(step); }
+    expect(led(t)).toEqual(["out To the road's end"]);
+  });
 });
