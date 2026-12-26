@@ -1,0 +1,58 @@
+Module crowle "The Egg at Crowle" {
+  Measure carriedAt(entity).
+  Relation wickTrusts(group). Relation promisedWick(group). Relation gammerLent(group). Relation henTrial(group).
+  Relation marlWalks(group). Relation penanceMarl(group). Relation penanceYou(group). Relation penanceVigil(group).
+  Relation crowdGathered(group). Relation wickGathered(group). Relation hatchBegun(group). Relation hatchDone(group). Relation fateTold(group).
+  Relation eggCandled(group). Relation clothLifted(group). Relation hoursKnown(group).
+  Relation outFowlCrow(group). Relation outFowlPlain(group). Relation outWickSang(group). Relation outWickMirror(group).
+  Relation outWickCrow(group). Relation outStoneMirror(group). Relation outStoneCrow(group). Relation outStoneHood(group).
+  Relation outSold(group). Relation outCold(group). Relation outAbsent(group).
+  Kind hooded_chick "a hooded chick in a basket" is treasure worth 0 weighing 1 described "A basket with a cloak knotted over it. Something small shifts inside. You do not look.".
+  Initially Assert state(egg, inshirt).
+  Initially Assert state(sexton, covered).
+  Promise wick_there "Wick will be there when it hatches" to wick kept when hatchBegun(party) and (at(wick, barn)) "Wick is where you said he would be." broken when state(egg, sold) or (day(clock) >= 2 and hour(clock) >= 18 and not at(wick, barn)) "You said he would be there." { Assert wickBetrayed(party). }.
+  Relation wickBetrayed(group).
+  Query sextonSpared() means outFowlCrow(party) or outFowlPlain(party) or outWickSang(party) or outWickMirror(party) or outWickCrow(party) or outStoneCrow(party) or outSold(party).
+  Query penanced() means penanceMarl(party) or penanceYou(party) or penanceVigil(party).
+  Discovery cocks_egg "Tamsin Marl's cock Sexton has laid an egg. By the Penitentiary's formulary a cock's egg may hatch a cockatrice, whose look kills, and the Reeve was bound to report it within the day.".
+  Discovery trial_known "Ambrose Vellacott, Examiner of Unnatural Births, will try the egg by its hatching at the dusk bell tomorrow, in the Reeve's barn. Sexton is held in a covered cage until then.".
+  Discovery formulary_toad "The Formulary tests a cock's egg by setting it under a toad in a crock. What comes out proves what it is.".
+  Discovery pyre_known "If a cockatrice hatches, Sexton burns for the sire's sin.".
+  Discovery mirror_known "A cockatrice dies if it sees its own face in a glass. Vellacott carries one in a leather case.".
+  Discovery penance_clause "The Formulary lets penance be borne by another: forty days barefoot to the Penitentiary's door at Gaunt, by anyone of full age. It has never been asked for a beast.".
+  Discovery hatherleigh "At Hatherleigh in the Gaunt wards, a cock's egg was tried under a toad in a laundry copper and hatched a cockatrice. It killed three children, one of them Vellacott's sister. The examiner had left his mirror at the inn.".
+  Discovery mind_rule "Quarle says a cock's egg hatches whatever first minds it: a toad's mind makes a cockatrice, a hen's a fowl, and a child's nobody knows.".
+  Discovery crow_known "A cock's crow kills a cockatrice, say the farm-wives, and Quarle. Nobody has let Sexton crow since morning.".
+  Discovery wick_asked "Wick went to Quarle in the night to ask what a toad does to an egg.".
+  Discovery gammer_known "Gammer is Tamsin Marl's broody hen, speckled, and will sit on anything. She sat a doorknob for a month in the dry year.".
+  Discovery offer_known "Barnaby Pettibone will give thirty gold for the egg, to show in a glass case at Pentrice fair.".
+  Discovery wick_sings "Wick sings to the egg, a washing-song he made up, and it goes quiet for him.".
+  Discovery candling_known "Pettibone's candling lamps show what is inside an egg.".
+  Discovery egg_seen "The egg is grey, small, and warm as bread. It weighs almost nothing and it is not still.".
+  Discovery egg_inside "Under a candling lamp the egg shows a curl and a dark point, and the point is an eye, open.".
+  Discovery wick_has_it "Wick Marl has the egg in his shirt in the loft over the henhouse.".
+  Discovery toad_made_it "The Penitentiary's own test, a cock's egg under a toad, makes the cockatrice it is looking for.".
+  Inference toad_made_it from mind_rule and hatherleigh "Put Quarle's rule beside Hatherleigh" says "A toad in a crock does not find a cockatrice. It makes one. The test at Hatherleigh made the thing that killed three children, and the same test is set for dusk tomorrow.".
+  Objective find_egg when knows(party, cocks_egg) and state(egg, inshirt) and not knows(party, wick_has_it) and not done(wick_gives) toward yard "The Reeve's barn has a crock and a table, and no egg. Somebody in Crowle has it.".
+  Objective see_wick when knows(party, wick_has_it) and state(egg, inshirt) toward loft "Wick Marl has the egg in the loft over the henhouse.".
+  Objective be_at_barn when knows(party, trial_known) and not hatchDone(party) toward barn "The egg is to be tried at the dusk bell tomorrow, in the Reeve's barn.".
+  Milestone m_rule "learned what a cock's egg hatches" worth 40 when knows(party, mind_rule).
+  Milestone m_toad "saw that the Penitentiary's test makes what it hunts" worth 60 when knows(party, toad_made_it).
+  Milestone m_turned "got the Examiner to change his test" worth 80 when henTrial(party).
+  Milestone m_penance "got the cock's sentence put on a person" worth 60 when penanceMarl(party) or penanceYou(party) or penanceVigil(party).
+  Milestone m_fowl "saw a cock's egg hatch a fowl" worth 120 when outFowlCrow(party) or outFowlPlain(party).
+  Milestone m_boy "saw a boy's chick hatch and live" worth 120 when outWickSang(party).
+  Milestone m_crow "let Sexton crow a cockatrice dead" worth 90 when outStoneCrow(party) or outWickCrow(party).
+  Rule chill within crowle when state(egg, carried) and watch(clock) >= carriedAt(egg) + 18
+    says "The egg in your coat has gone cool to the hand. You know it before you look. It is only an egg, now, and no warmer than the air." {
+    Assert state(egg, cold). }
+  Rule fate_spared when hatchDone(party) and not fateTold(party) and sextonSpared()
+    says "Vellacott closes the Formulary on his finger. 'The cock is cleared,' he says. 'I will write that the hours are in his keeping.'" {
+    Assert fateTold(party). Assert state(sexton, spared). }
+  Rule fate_penance when hatchDone(party) and not fateTold(party) and not sextonSpared() and penanced()
+    says "Vellacott puts his hand flat on the cage. 'The sentence is discharged by penance,' he says. 'Nobody burns in Crowle tonight.'" {
+    Assert fateTold(party). Assert state(sexton, spared). }
+  Rule fate_burned when hatchDone(party) and not fateTold(party) and not sextonSpared() and not penanced()
+    says "Two of the Reeve's men carry the covered cage out onto the green. Nobody follows it, and nobody asks them to stop." {
+    Assert fateTold(party). Assert state(sexton, burned). }
+}

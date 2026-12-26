@@ -1,0 +1,144 @@
+---
+id: crowle
+title: The Egg at Crowle
+---
+SCENE v-law with vellacott
+> [id v_why] [once] Ask the Examiner what he is doing in Crowle
+VELLACOTT. The Reeve reported a cock's egg. I came. That is the whole of my authority and most of my character.
+*He touches the case.*
+VELLACOTT. A cock's egg, set under a toad, may hatch a cockatrice. Its look kills. The Penitentiary requires that it be tried.
+(learn cocks_egg)
+> [id v_trial] [once] Ask how the egg will be tried
+VELLACOTT. By its hatching, at the dusk bell tomorrow, here. The Formulary says to set it in a crock under a toad and watch. What comes out proves what it is.
+*He nods at the crock on the table. It is empty, and has a toad's shape pressed into the straw.*
+VELLACOTT. I have not got the egg. The Reeve says it is with the family. The family says nothing at all.
+(learn trial_known) (learn formulary_toad)
+> [id v_cock] [once] Ask what becomes of Sexton
+VELLACOTT. If a cockatrice hatches, the cock is the sire, and the sire burns. It is on the Formulary's third leaf.
+*Under the cloth, a bird mutters. The weasel puts her nose to the wire.*
+VELLACOTT. Patience, no. He is quiet because he is covered. He shouted from six until nine, and I could not think.
+(learn pyre_known)
+> [id v_mirror] [once] Ask how a cockatrice is killed
+VELLACOTT. By its own face. A glass held up before it, so that it sees itself first and last. This is mine.
+*He turns the case so you can see the mirror: a plain hand-glass in a steel frame, polished until it has no opinion.*
+VELLACOTT. The farm-wives say a cock's crow does it. The Formulary calls that a superstition and prescribes the mirror.
+(learn mirror_known)
+> [id v_penance] [once] [if you know pyre_known] Ask whether the sentence could fall on someone besides the cock
+*Vellacott is quiet long enough for the weasel to look round.*
+VELLACOTT. Clause nine. Penance may be borne by another. Forty days barefoot to the Penitentiary's door at Gaunt, by anyone of full age.
+VELLACOTT. It has never been asked of a beast. The text says "the sire's sin". It does not say the sire must be the one who answers.
+*He looks at you properly for the first time.*
+VELLACOTT. I would count it as the sentence discharged. No one has ever asked me.
+(learn penance_clause)
+> [id v_priest] [once] [if you know penance_clause] [when capable(actor, rites)] Say that you are in orders, and ask what the clause asks of a priest
+VELLACOTT. Of a priest? (beat) The Penitentiary allows an office. A night's vigil on the green, kneeling, in sight of the pyre, in place of the forty days.
+VELLACOTT. It was written for bishops. Nobody has ever been vain enough to use it.
+> [id v_hatherleigh] [once] [if you know pyre_known] Ask why he is afraid of an egg
+VELLACOTT. I am not afraid of an egg.
+*He closes the case. He opens it.*
+VELLACOTT. Hatherleigh, in the wards of Gaunt. I was nine. A laundress found a cock's egg and the ward's examiner tried it by the Formulary, in the wash-house, under a toad in the copper.
+VELLACOTT. He left his mirror at the inn. It killed three children before he came back for it. One was my sister Annis.
+(learn hatherleigh)
+> [id v_mirror_inn] [once] [if you know hatherleigh] Ask him if it was only the mirror
+VELLACOTT. It was the mirror. He left the mirror. I carry mine in my hand.
+*He says it the way a man says an address he has said for twenty years.*
+> [id v_tell_toad] [once] [if you know toad_made_it] [unless henTrial] Tell Vellacott what the toad does
+YOU. Quarle says a cock's egg hatches what first minds it. A toad's mind makes a cockatrice. A hen's makes a hen.
+*Vellacott does not answer. The weasel looks at him. He looks at the crock, at the straw, at the shape of a toad in it.*
+VELLACOTT. At Hatherleigh the egg lay in the copper for four days. The matron said it was wrong from the first day. She said it was too quiet.
+VELLACOTT (very low). Four days under a toad, as the Formulary says.
+*He sits down on the bench, which he has not done since you came in.*
+VELLACOTT. If the test makes it, then the test is the crime, and the mirror is only the apology. Find me a hen that will sit. I will set it under her in my own barn, and write down what happened, and let them strike me from the roll for it.
+(henTrial)
+---
+SCENE m-marl with marl
+> [id m_sexton] [once] Ask Tamsin Marl about Sexton
+MARL. Fourteen years. Crows every hour on the hour. When the minster clock stopped at Pentrice they sent here to ask the time.
+*She lifts her chin.*
+MARL. He is a cock like his father, and he did not lay any egg. Somebody put it in the box.
+> [id m_egg] [once] Ask about the egg
+MARL. There is no egg.
+*She looks at her boots.*
+MARL. There was an egg. Warm as bread, and no weight to it. It was in the box on Tuesday and not on Wednesday. I didn't ask.
+MARL. If I ask, I'll know. A woman can live a long time on not asking.
+> [id m_wick] [once] [if you know egg_seen] Ask whether Wick has been quiet
+MARL. Wick? He's in the loft. He is ten. He has been in the loft since Wednesday, and I take him his bread, and I do not ask.
+*Her mouth moves, and she stops it.*
+MARL. Be kind to him.
+(learn wick_has_it)
+> [id m_hen] [once] Ask about the hens
+MARL. Twenty. Not one is laying, because he isn't here to tell them it's morning.
+*She nods at a speckled hen sitting alone in the end box with her feathers puffed.*
+MARL. That's Gammer. She's been broody since Lady Day, with nothing under her. She sat a doorknob for a month in the dry year. She would sit the Reeve if he held still.
+(learn gammer_known)
+> [id m_lend] [once] [if you know mind_rule] Ask Tamsin Marl to lend you Gammer, and say why
+*You tell her. She listens with her arms folded, and when you have finished she unfolds them.*
+MARL. A hen. Not a toad. (beat) Nobody has ever said it to me that way round.
+MARL. Take her. If she goes wrong, it's my hen that did it, and I'll say so.
+(gammerLent)
+> [id m_walk] [once] [if you know penance_clause] Ask whether she would walk to Gaunt for him
+*Tamsin Marl does not move. Then she bends, and picks up her boots, and sets them down again in the same place.*
+MARL. Forty days. I've worked it out. I'd be at the door at Gaunt by the first of March, and the boy would be with Hettie Dunmow next door, who is a fool but a clean one.
+MARL. I have had them by the step since Wednesday. I only wanted somebody to tell me it was allowed.
+(marlWalks)
+---
+SCENE w-wick with wick
+> [id w_egg] [once] [if wickTrusts] Ask Wick what he has under his shirt
+*He holds still. Then he opens his shirt a hand's breadth, and you see it: small and grey, held against his ribs, with his arm round it.*
+WICK. He laid it. Not Gran. Not you. Sexton. He did it standing on the box, and then he got off and looked at it.
+WICK. I took it so nobody would be useful at it.
+(learn egg_seen) (learn wick_has_it)
+> [id w_sing] [once] [if you know egg_seen] Ask what he does for it
+WICK. I keep it warm. I don't put it down.
+WICK. I sing to it. It listens. It goes quiet when I do the washing-song, the one I made up.
+*He says it fiercely, as if it were a thing a person might be punished for.*
+(learn wick_sings)
+> [id w_quarle] [once] [if you know wick_asked] Ask about Quarle
+WICK. She says toads hatch nothing. She says it goes by who is nearest. I said who is nearest is me.
+WICK. She said, Well, then.
+> [id w_sexton] [once] Ask about Sexton
+WICK. He knows my name. He does my school hour, and the carters' hour, and the supper. At night he does them for no one.
+*Wick pulls his knees up.*
+WICK. They put a cloth on him. He doesn't like a cloth.
+---
+SCENE p-egg with pettibone
+> [id p_carts] [once] Ask Pettibone what the hours cost him
+PETTIBONE. Four carts to Pentrice, loaded by half past five, because Sexton said half past five. Now it's gone ten, by my tooth, and they're still in the lane. Four carts. Do you know what a cart of eggs is, friend? It's a day.
+> [id p_offer] [once] Ask whether Pettibone has heard about the egg
+PETTIBONE. Heard! I'd give thirty gold for it, now, on the table. A cock's egg. A cockatrice, hatched, in a glass case. You know what they pay at the Pentrice fair to look at a bad sheep.
+*He spreads his hands.*
+PETTIBONE. I'd give the boy ten of it myself. I'm not a monster.
+(learn offer_known)
+> [id p_licence] [once] [if you know offer_known] Ask how a cockatrice would go down with the Licensers at Pentrice
+PETTIBONE. They license every word that is said on a stage. They would license the cockatrice if it paid the fee, and they would license a sign that said so. I have asked.
+> [id p_candle] [once] Ask about the lamps
+PETTIBONE. Candling lamps. A lamp behind a hood, an egg against the hole, and you see what's in it. Forty years I've done it. I can tell you the sex of a chick by the shape of its shadow.
+(learn candling_known)
+---
+SCENE q-toad with quarle
+> [id q_hob] [once] Ask about Hob
+QUARLE. Hob is nineteen. He has eaten more flies than you have had hot dinners. Everyone in Crowle crosses themselves when they pass this well, and everyone comes up the lane in the dark with a wart.
+> [id q_rule] [once] Ask whether a toad can hatch a cock's egg
+QUARLE. A toad hatches nothing. A toad is not a fool. What hatches a cock's egg is whatever first minds it, and that is only warmth and a head full of itself.
+*She tips the crock to show Hob, who allows it.*
+QUARLE. Under a toad it takes the toad's mind, and then it is a cockatrice. Under a hen, a hen. Under a boy (beat) I would not like to say.
+(learn mind_rule)
+> [id q_crow] [once] [if you know mind_rule] Ask how to kill a cockatrice, if it comes to that
+QUARLE. A cock's crow. Everybody knows that. It is the one thing it can't abide. It is all in the books of the old women and none in the books of the Examiners.
+*She considers the sky.*
+QUARLE. It's a pity nobody has let that cock crow since morning.
+(learn crow_known)
+> [id q_wick] [once] Ask whether anyone has asked her about it before
+QUARLE. A boy. Last night, with a lantern, in his nightshirt, to ask what a toad does to an egg.
+QUARLE. I told him: nothing. He went off down the lane at a run, and I thought, there goes somebody who has an egg.
+(learn wick_asked)
+---
+SCENE t-reeve with thrupp
+> [id t_report] [once] Ask the Reeve why he reported it
+THRUPP. The law says within the day. My wife keeps a hen next to Tamsin's, and she saw it on the Wednesday through the hedge. It would have been known by dinner. If I had not, they'd have taken Crowle's licence at Pentrice.
+*He does not look at the barn.*
+THRUPP. Forty-one years I have been Reeve. I never once wished a bird were a hen.
+> [id t_hours] [once] Ask the Reeve how Crowle is taking the quiet
+THRUPP. Badly. The baker took the loaves out an hour early. Dame Wilcox has been to the pump three times for the same water. The school is at the church door and nobody knows if it is the hour to go in.
+*He looks up.*
+THRUPP. We have never had to look at the sky before.

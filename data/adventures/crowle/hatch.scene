@@ -1,0 +1,81 @@
+---
+id: crowle
+title: The Egg at Crowle
+---
+EVENT crowd_gathers when day(clock) >= 2 and hour(clock) >= 17 and not crowdGathered(party)
+*At the first long shadows Crowle goes up the lane to the barn, without being asked, and stands about the doors. Nobody has the hour to go by. They have come because the light says so.*
+(crowdGathered) (Retract at(marl, yard).) (marl to barn) (Retract at(thrupp, green).) (thrupp to barn) (Retract at(pettibone, shed).) (pettibone to barn)
+---
+EVENT wick_gathers when day(clock) >= 2 and hour(clock) >= 17 and not wickGathered(party) and not state(egg, inshirt) and not state(egg, barnshirt) and not state(egg, sold)
+*Wick comes up the lane behind his gran, carrying nothing, with his arms still held a little out from his sides, as if something were in them.*
+(wickGathered) (Retract at(wick, loft).) (wick to barn)
+---
+EVENT hatch_custody when day(clock) >= 2 and hour(clock) >= 18 and at(party, barn) and state(egg, custody) and not hatchBegun(party)
+*No bell rings. Vellacott takes out his watch, shakes it, and puts it away. Then the egg moves in the straw. The toad shifts off it, with dignity, and a crack runs round the shell as clean as a thumbnail. The barn goes quiet. Something small and grey puts its head out, with a comb the size of a pea and a tail that is already too long, and opens its eyes.*
+VELLACOTT (low). Stand back. I have the glass.
+(hatchBegun)
+---
+EVENT hatch_wick when day(clock) >= 2 and hour(clock) >= 18 and at(party, barn) and state(egg, barnshirt) and not hatchBegun(party)
+*Vellacott opens his mouth to say the crock, and Wick, in the middle of the floor, puts both arms over his shirt and says no. Thrupp says, Let him, Ambrose. Under Wick's arms something taps, patient, three times. Wick undoes his shirt. In the crook of his arm there is a grey chick with a tail that is already too long. It opens its eyes, and the nearest lamp flickers.*
+VELLACOTT (very low). Mind the boy.
+(hatchBegun)
+---
+EVENT hatch_gammer when day(clock) >= 2 and hour(clock) >= 18 and at(party, barn) and state(egg, barnhen) and not hatchBegun(party)
+*The basket creaks. Gammer stands up, with great offence, and there is a grey chick in the straw under her, wet, with its beak open, looking for a mother. It finds her. It cheeps, thinly, and the whole barn lets go its breath.*
+VELLACOTT. A fowl. (beat) That is a chick.
+(hatchBegun)
+---
+SITUATION hatch-fowl
+> [id fowl_cloth] [if egg is barnhen] [when hatchBegun(party) and not hatchDone(party) and at(party, barn)] Take the cloth off Sexton's cage
+*Sexton lifts his head into the lamplight, sees the chick, and draws a breath that goes on a long time. He crows it: six, by his reckoning, and a long hour late. The chick, in the straw, throws back its head and gives the same note in a squeak. Dame Wilcox starts to laugh and cannot stop. Outside the doors, one by one, Crowle sets its hour.*
+(hatchDone) (outFowlCrow) (sexton is open)
+> [id fowl_wait] [if egg is barnhen] [when hatchBegun(party) and not hatchDone(party) and at(party, barn)] Say nothing, and let the Examiner write it down
+*Vellacott holds the mirror up to the chick, with his arm shaking. The chick looks into it, pecks it, and falls over. He lowers the glass and puts it back in the case.*
+(hatchDone) (outFowlPlain)
+---
+SITUATION hatch-wick
+> [id wick_sing] [if egg is barnshirt] [if you know wick_sings] [when hatchBegun(party) and not hatchDone(party) and at(party, barn)] Tell Wick to sing to it, the way he does
+*Wick looks at you. Then he sings, in a small cracked voice, the washing-song he made up, with the chick against his chest. Vellacott has the mirror half raised. The chick looks at the boy and shuts its eyes, and the lamp stops flickering. It goes to sleep on his hand, and a cockatrice's tail curls round his thumb.*
+VELLACOTT (after a long time). I have no clause for this.
+(hatchDone) (outWickSang)
+> [id wick_mirror] [if egg is barnshirt] [when hatchBegun(party) and not hatchDone(party) and at(party, barn)] Let Vellacott raise his mirror
+*Vellacott lifts the glass. Wick sees it, and sees the Examiner's face over it, and screams. The chick looks round at the sound, and its look goes through the barn as a draught goes through a door. Vellacott stands where he is, quite stiff, with the glass held up and his eyes wide. The chick runs under the table. The weasel does not move either.*
+(hatchDone) (outWickMirror)
+> [id wick_cloth] [if egg is barnshirt] [when hatchBegun(party) and not hatchDone(party) and at(party, barn)] Take the cloth off Sexton's cage
+*Sexton crows. The chick stops in Wick's hands as if it had been struck. It lies in his palm very small and grey, and Wick holds it, and does not make a sound until the barn is nearly empty.*
+(hatchDone) (outWickCrow)
+---
+SITUATION hatch-stone
+> [id stone_mirror] [if egg is custody] [when hatchBegun(party) and not hatchDone(party) and at(party, barn)] Stand back, and let Vellacott hold up the glass
+*Vellacott holds the mirror out at arm's length, and the chick looks into it. For a moment it is only a chick, looking at a chick. Then it goes grey from the beak back, and is a small stone bird in the straw. Thrupp sits down on the floor.*
+(hatchDone) (outStoneMirror)
+> [id stone_cloth] [if egg is custody] [when hatchBegun(party) and not hatchDone(party) and at(party, barn)] Take the cloth off Sexton's cage
+*The cloth comes away, and Sexton, who has been covered all day, crows with all his lungs. It is the loudest sound Crowle has heard in two days. The chick sways. Its look, half raised, drops, and it sits down in the straw and does not get up.*
+(hatchDone) (outStoneCrow) (sexton is open)
+> [id stone_hood] [if egg is custody] [when hatchBegun(party) and not hatchDone(party) and at(party, barn)] Throw your cloak over the chick and take it out
+*You drop the cloak over it, and the weight of its look comes through the wool like a hand. Your arms go slow. You get it into the basket by the Reeve's table, and then the doors, and then the lane. Behind you somebody says, Let it go, and somebody else says, No.*
+(hatchDone) (outStoneHood) (+1 hooded_chick)
+---
+EVENT dusk_away_custody when day(clock) >= 2 and hour(clock) >= 19 and not hatchBegun(party) and not hatchDone(party) and state(egg, custody)
+*At dusk Vellacott sits in the barn with his mirror up. The crock cracks, and in the lamp's light a small grey thing looks into the glass, and is stone. He puts it in his case and carries it out, without hurry, to the pyre.*
+(hatchDone) (outStoneMirror)
+---
+EVENT dusk_away_wick when day(clock) >= 2 and hour(clock) >= 19 and not hatchBegun(party) and not hatchDone(party) and state(egg, barnshirt)
+*In the barn Wick's arms are over his shirt. Vellacott, who is not a cruel man, raises the mirror because the Formulary says so. Wick screams. The thing in his shirt looks out. Nobody who was there will say more than that Ambrose Vellacott stood still all night with the glass up, and that in the morning he was soft again and very quiet.*
+(hatchDone) (outWickMirror)
+---
+EVENT dusk_away_gammer when day(clock) >= 2 and hour(clock) >= 19 and not hatchBegun(party) and not hatchDone(party) and state(egg, barnhen)
+*Gammer stands up in the basket, and under her is a grey chick, looking for her. Vellacott holds the glass before it. It pecks the glass.*
+(hatchDone) (outFowlPlain)
+---
+EVENT dusk_away_cold when day(clock) >= 2 and hour(clock) >= 18 and not hatchDone(party) and state(egg, cold)
+*The bell does not ring, because there is no bell and no cock. At dusk in Crowle people look up and see that the light has gone, and go home.*
+(hatchDone) (outCold)
+---
+EVENT dusk_away_sold when day(clock) >= 2 and hour(clock) >= 18 and not hatchDone(party) and state(egg, sold)
+*At dusk Vellacott waits in the barn with the empty crock and no egg, and a cock he cannot try. Pettibone's cart goes down the Pentrice road with a hooded basket on the seat.*
+(hatchDone)
+---
+EVENT dusk_away_else when day(clock) >= 2 and hour(clock) >= 19 and not hatchDone(party) and not hatchBegun(party) and (state(egg, inshirt) or state(egg, carried) or state(egg, underhen))
+*The dusk comes and there is no egg in the barn. Vellacott waits until he cannot pretend to, and then says, to the Reeve, that the Formulary also provides for a case without its egg.*
+(hatchDone) (outAbsent)
