@@ -43,18 +43,7 @@ export class AimAside {
     // What the aim waits on to be found or learned here is not beyond the keeper (Neblalac's hall: the pillar's marks
     // to read, and the aim had been set aside for the hounds past the water-stair, nothing gold: test/gold-thread).
     if (['hidden', 'taught'].includes(lead!.source) && next === screen.place.id) { return undefined; }
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const w = this.world(campaign), outsides = SiteOutsides.of(w, byId);
-    // The site the aim goes into, or whose outside it goes to (Windtower's door, the way into its guard-floor); or
-    // that it names, from further off (OR-417: from Brockminster the son had been led out toward Windtower again, its
-    // lookouts beyond him, and back, round and round).
-    const names = Processes.of(campaign, o).about, sites = new Set<string>(), rooms = new Set<string>();
-    // Where the company knows them to be, never where they stand unseen (OR-881).
-    for (const id of [next, ...names]) {
-      const to = CompanyRecall.where(campaign, id);
-      const site = to && (SiteOutsides.siteOf(byId, to) ?? outsides.get(to));
-      if (site) { sites.add(site); } else if (to && byId.get(to)?.space?.kind === 'room') { rooms.add(to); }
-    }
+    const names = Processes.of(campaign, o).about, { sites, rooms } = this.about(campaign, [next, ...names]);
     // Nor the room the company stands in: come in among its keeper unfought, the way on out of it is no way past it
     // (OR-7767: in the adit, the goblins there, the switch on the way to the pump-room's spider had been nothing gold).
     // And what bars a way on from here, the step (AimLeading's barred): the known way runs through that way alone.
@@ -63,6 +52,27 @@ export class AimAside {
     return met ? { room: met.id,
       said: `Your aim waits: ${Guarded.said(met.name, met.keeper, Guarded.held(campaign, met.id, met.keeper))}` }
       : this.room(campaign, { rooms, here: screen.place.id }, names);
+  }
+  // The site the aim goes into, or whose outside it goes to (Windtower's door, the way into its guard-floor); or
+  // that it names, from further off (OR-417: from Brockminster the son had been led out toward Windtower again, its
+  // lookouts beyond him, and back, round and round). And the rooms it goes to that are in none.
+  private static about(campaign: CampaignView, ids: readonly string[]): { sites: Set<string>; rooms: Set<string> } {
+    const { byId } = EntityIndex.of(campaign.module.entities), outsides = SiteOutsides.of(this.world(campaign), byId);
+    const sites = new Set<string>(), rooms = new Set<string>();
+    // Where the company knows them to be, never where they stand unseen (OR-881).
+    for (const id of ids) {
+      const to = CompanyRecall.where(campaign, id);
+      const site = to && (SiteOutsides.siteOf(byId, to) ?? outsides.get(to));
+      if (site) { sites.add(site); } else if (to && byId.get(to)?.space?.kind === 'room') { rooms.add(to); }
+    }
+    return { sites, rooms };
+  }
+  // Every site of the aim's: those, and that of a room it waits to be come to.
+  static sites(campaign: CampaignView, next: readonly string[]): ReadonlySet<string> {
+    const o = Undertakings.followed(campaign), { byId } = EntityIndex.of(campaign.module.entities);
+    if (!o) { return new Set(); }
+    return new Set([...this.about(campaign, [...next, ...Processes.of(campaign, o).about]).sites,
+      ...Undertakings.waits(campaign).reached.flatMap(room => SiteOutsides.siteOf(byId, room) ?? [])]);
   }
   // The room it waits to be come to, wherever the company stands, its site gone into already: a keeper met in there
   // holds the aim as far off as it does at the door (OR-11106: at Joygate the round hall's stone was beyond a warrior,

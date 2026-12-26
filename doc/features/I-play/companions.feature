@@ -347,6 +347,11 @@ Feature: Companions and hirelings
     In: a companion asks a favour of the company
     Test: stands beside the aim's own way on, which leads, and under a danger here
 
+  Scenario: An answer to a favour that could come to a fight lost is led first, and never in gold (OR-11620)
+    Spec: test/small/favours.test.ts
+    In: a companion asks a favour of the company
+    Test: is led before a step that would run past its hour, and before no other
+
   Scenario: No favour leads while the aim followed has a step to take (OR-11135)
     Spec: test/small/favours.test.ts
     In: a companion asks a favour of the company

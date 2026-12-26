@@ -2214,9 +2214,9 @@ Source: asks/2026-12-25-friday-playtest.md. Adds to: DR-415, DR-035, DR-409, DR-
 
 A company told that its aim wants "more hands, or more seasoning, first" was told where neither is to be had, and led nowhere: 242 of sixteen hundred led moves. The lead's call, which can be taken back:
 
-- **The page leads, in this order,** to somebody here who would come along and can be paid; to another aim held that has a step to take, saying "There is other work in hand meanwhile."; and, out of the town with nothing further on, home, saying where hands and work are to be looked for.
+- **The page leads, in this order,** to somebody here or known of who would come along and can be paid; to a room of the aim's own site known of and not yet seen, by ways that stand open and through nothing beyond the company, saying "There is more of the barrow under the beeches to be seen first." (put before other work the same evening, OR-11621); to another aim held that has a step to take, saying "There is other work in hand meanwhile."; and, out of the town with nothing further on, home, saying where hands and work are to be looked for. A room once seen is done with. Badly hurt, the rest or the bed comes before the room.
 - **The aim followed does not change.** It waits, and the page says that it waits. Trade-off: for a while the gold is of one aim and the aim's line of another; the page says so rather than setting down what the player chose.
-Source: the led lives' reading, 25 December (scripts/census/met-night.ts). Adds to: DR-416, DR-420. Capability: I-play/gold-thread.feature. Rows: OR-11106.
+Source: the led lives' reading, 25 December (scripts/census/met-night.ts). Adds to: DR-416, DR-420. Capability: I-play/gold-thread.feature. Rows: OR-11106, OR-11544, OR-11621.
 
 ### DR-424 · A fight that should be won comes before the aim's way past it · 2026-12-25 · active
 

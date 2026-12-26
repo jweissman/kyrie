@@ -111,6 +111,10 @@ export class Guarded {
     return Keepers.bands(campaign, place).find(g => !Knowing.tolerates(campaign, g)
       && DangerSense.asks(campaign, g));
   }
+  // Any of these: a place the page leads into for no aim while the company is as it is.
+  static refused(campaign: CampaignView, place: string): boolean {
+    return !!this.beyond(campaign, place) || this.dreaded(campaign, place) || !!this.dreading(campaign, place);
+  }
   // Whether one that warned the company off a place stands there against it still, that an act it knows of answers.
   static parleys(campaign: CampaignView, place: string): boolean {
     return Keepers.at(campaign, place).some(g => !Knowing.tolerates(campaign, g) && Keepers.answered(campaign, g));

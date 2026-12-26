@@ -415,10 +415,12 @@ export class AimLeading {
   // To be come to further in than any way it knows goes, with every way on from here been along: the rest of the site
   // first, back through rooms been to (unfinished). For the bottom of the barrow the forecourt had led nothing, two
   // rooms past the long passage unseen, and a company went in and out of it three times (s0, the repetition census).
+  // A way into what is beyond the company is no way on: at the black pool, five rooms behind it unseen, nothing was
+  // gold and the first of the four was the pit of bones, "more than you can take", where s0's warrior fell (OR-11621).
   private static further(campaign: CampaignView, stand: Stand, def: Objective, near: { source: string; p: string }):
     AimLead | undefined {
     const recall = CompanyRecall.of(campaign);
-    return near.source === 'beyond' && stand.ways.every(w => w.barred || recall.been(w.to))
+    return near.source === 'beyond' && stand.ways.every(w => w.barred || recall.been(w.to) || Guarded.refused(campaign, w.to))
       && !this.way(campaign, stand.here, near.p).length ? this.unfinished(campaign, stand, def.id) : undefined;
   }
   // The site a place is in; or, under the ground with no site over it, the ground under the place it is within: the
