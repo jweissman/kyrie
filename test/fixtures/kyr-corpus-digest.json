@@ -1114,8 +1114,8 @@
    "made": "ha0eazj2c4u7"
   },
   "data/adventures/liberty-of-the-ice/city.kyr": {
-   "text": "3kw0y98sxj8id",
-   "made": "1jk0ynf8otcg"
+   "text": "3skkmq2n7nfv3",
+   "made": "2grhmoud3ogic"
   },
   "data/adventures/liberty-of-the-ice/clock.kyr": {
    "text": "1q3fdea8fus0u",
@@ -2430,8 +2430,8 @@
    "made": "2jt3e3ye6thqz"
   },
   "data/adventures/skeel/tracks.kyr": {
-   "text": "27kdf54mbpaud",
-   "made": "32tx8hapk51to"
+   "text": "322tyh2uzfw71",
+   "made": "247710eb4wk0r"
   },
   "data/adventures/skeel/wreck.kyr": {
    "text": "1033ajs0c7dkl",
@@ -2742,12 +2742,16 @@
    "made": "1y5kfl9igmmdw"
   },
   "data/adventures/tethys-halcyon/halcyon.kyr": {
-   "text": "dduk8h3umkc8",
-   "made": "1wxs4i0aemfhh"
+   "text": "2yqoqz265jw9e",
+   "made": "2pulcdn7i7fpr"
   },
   "data/adventures/tethys-halcyon/specs/episode.kyr": {
    "text": "2ecym9ou9o09r",
    "made": "3nqpyg0t9wypz"
+  },
+  "data/adventures/tethys-halcyon/specs/favour.kyr": {
+   "text": "o5hcc3t66na3",
+   "made": "ph7zcxea949s"
   },
   "data/adventures/the-dorothea/antlers.kyr": {
    "text": "bkjuqwyhny31",
@@ -3214,8 +3218,8 @@
    "made": "szz7d95urwjx"
   },
   "data/adventures/thrume/voices.kyr": {
-   "text": "1wsf8h5pekb1s",
-   "made": "36owrcs0t7ky0"
+   "text": "1035e816j819z",
+   "made": "1cift7gzydj8l"
   },
   "data/adventures/thrume/wages.kyr": {
    "text": "1ko419ah8imo8",
@@ -3974,20 +3978,20 @@
    "made": "224in81ssi97m"
   },
   "data/kits/raider-hold/cave/hold.kyr": {
-   "text": "15xjnfurz5pwb",
-   "made": "1sst5d278zfp3"
+   "text": "3vwhrrkspdjxn",
+   "made": "3v269ngxn791y"
   },
   "data/kits/raider-hold/hobs/folk.kyr": {
    "text": "71wf3o8xge3h",
    "made": "17kesnr5h05qh"
   },
   "data/kits/raider-hold/outlaws/folk.kyr": {
-   "text": "1mm5hgxwfi6gw",
-   "made": "30ejdhjotb8nl"
+   "text": "251s0clh54lj3",
+   "made": "3cfv1l1by7avi"
   },
   "data/kits/raider-hold/ringfort/hold.kyr": {
-   "text": "367p80o7p5ia0",
-   "made": "3c3igp9ceou7b"
+   "text": "h5rkox8e2qk",
+   "made": "1qcssaplsityg"
   },
   "data/kits/tinker/apprentice/apprentice.kyr": {
    "text": "735ieo9h499q",
@@ -4014,16 +4018,16 @@
    "made": "31oah1ctdikid"
   },
   "data/kits/word/lead/lead.kyr": {
-   "text": "2nmds9abl18xa",
-   "made": "2fjte050832se"
+   "text": "d4slex6fs5ka",
+   "made": "1znr60yb44gmr"
   },
   "data/kits/word/naming/naming.kyr": {
-   "text": "25vzo8a1hpk5a",
-   "made": "x8oew5yi2xv5"
+   "text": "3n3ix8g79hkky",
+   "made": "3pnvzju068tyi"
   },
   "data/kits/word/teller/teller.kyr": {
-   "text": "2t8c2uls40grx",
-   "made": "b85ao9dmkw3y"
+   "text": "3voiss59b6fim",
+   "made": "20phlv1ntcggy"
   },
   "data/openings/hole/opening.kyr": {
    "text": "18uw9ur7k9n44",
@@ -4266,8 +4270,8 @@
    "made": "1591ivt1cqd6o"
   },
   "data/situations/bound-howe/situation.kyr": {
-   "text": "5p7pvlq1z9q8",
-   "made": "3qg5oxug3fr83"
+   "text": "a5z6g5ylg2b2",
+   "made": "2h3nmg4qc8k6x"
   },
   "data/situations/bound-howe/town.kyr": {
    "text": "3k01h7mjp7006",
@@ -4382,12 +4386,12 @@
    "made": "qagc1q9lweu8"
   },
   "data/situations/trial/situation.kyr": {
-   "text": "zvqljzqodjst",
-   "made": "e3b0vh67aijh"
+   "text": "37m1v3hzochh8",
+   "made": "rzzmjsjgw9oi"
   },
   "data/situations/undercroft/situation.kyr": {
-   "text": "1vj9szjmu6w08",
-   "made": "10610u9772mv8"
+   "text": "7xsfkymto56p",
+   "made": "36e6wr4a2f2f2"
   },
   "data/situations/unquiet-tower/situation.kyr": {
    "text": "3nbepq3fsj2n5",
