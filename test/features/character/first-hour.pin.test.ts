@@ -46,15 +46,15 @@ const found = (h: Awaited<ReturnType<typeof made>>) => {
   expect([...h.offered].filter(l => /\bthe old dead\b/.test(l))).toEqual([]);
 };
 describe('Character › Each calling\'s first hour', () => {
-  // Sixty moves since OR-10361's keyed draw: the warrior's hour walks as the monk's had (above the monk), selling the
-  // barrow's first finds in town at forty with no fight yet. At sixty he had met the back-stone's beetles; since 28
-  // December (OR-8125) he goes into the Lull on the town's word, where nobody fights him, by the seventieth move, two
-  // friends found and a fight won first (DR-397). How he fights is held in the fragment beside this one. Twenty moves
-  // more since 24 December: two aims are followed and an old ride walked before it, and he is there by the eightieth.
-  it('as a warrior: down under the stones, and out on the town\'s word', async () => {
-    const h = await made('warrior', 95);
+  // Eighty moves, two friends found and the robbers' captain fought. His own aim left waiting, he had been out in the
+  // Lull on the town's word by the ninety-fifth (OR-8125). Since an aim that waits leads on to the rest of its own site
+  // (OR-11621), he keeps to what he took up: beats the burned men at the back-stone, comes out for a bed and goes back,
+  // breaks the seal-stone at the king's door, and is in the king's grave, the third level down, by the seventieth. How
+  // he fights is held in the fragment beside this one.
+  it('as a warrior: down under the stones, and by his own aim to the king\'s grave', async () => {
+    const h = await made('warrior', 80);
     begun(h);
-    expect(h.places.some(p => /^p(?!arty)\w+__/.test(p)), h.log.join('\n')).toBe(true);
+    expect(h.places.some(p => /_ud_grave_/.test(p)), h.log.join('\n')).toBe(true);
   }, 60000);
   it('as a mage: down under the stones, with Light to see by', async () => {
     const h = await made('mage', 34);
