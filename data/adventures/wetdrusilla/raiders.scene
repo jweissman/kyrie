@@ -22,3 +22,7 @@ PLEADS:
 JESSAMY (she says). Enough. Enough. Take it, Captain, it's yours.
 GREETS:
 *She looks at you like someone reckoning a distance, and not a long one.*
+---
+EVENT crust_breaks once when crustBroken(party)
+*The near runner goes through the crust with a noise like a plate breaking, and the Mary slams down on her side, and sand comes over the rail in a long warm sheet. Two casks are gone.*
+(Assert strikes(sink_lurch, party).) (Decrease casks() by 2 or to nothing.)
