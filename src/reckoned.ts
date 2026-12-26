@@ -4,6 +4,7 @@ import { Content } from './content';
 import { Effects } from './effects';
 import type { BattleState, Fighter } from './model';
 import { Quarry } from './quarry';
+import { AbilityIndex } from './rules/ability-index';
 import { Expressions } from './rules/expressions';
 
 // A blow or a call gathered against a side: by whom, and what it is worth to undo it. at: whom of the side a blow is
@@ -31,6 +32,7 @@ export class Reckoned {
   private prey?: { of: string | undefined };
   private threats?: readonly Threat[];
   private waiting?: readonly ArenaAbility[];
+  private catalog?: AbilityIndex;
   constructor(readonly actor: Fighter) {}
   private get context(): Record<string, number> { return this.read ??= Effects.context(this.actor); }
   // What a heal mends on the average, its dice at their mean at the actor's values (a cure of one point mends one: a
@@ -53,10 +55,14 @@ export class Reckoned {
   // stands: the same whichever of its commands is weighed, and worked out again for each of them (OR-8587).
   quarry(state: BattleState): string | undefined { return (this.prey ??= { of: Quarry.of(state, this.actor) }).of; }
   against(reckon: () => readonly Threat[]): readonly Threat[] { return this.threats ??= reckon(); }
+  // One of the catalog's abilities (Content.ability), the catalog asked for once a choice.
+  ability(id: string): ArenaAbility | undefined {
+    return (this.catalog ??= AbilityIndex.of(Content.abilities)).byId.get(id)?.a;
+  }
   // Those of its abilities that wait on a condition, and are rested.
   get techniques(): readonly ArenaAbility[] {
     return this.waiting ??= this.actor.abilities.flatMap(id => {
-      const a = Content.ability(id);
+      const a = this.ability(id);
       return a?.requires && !this.actor.cooldowns?.[id] ? [a] : [];
     });
   }

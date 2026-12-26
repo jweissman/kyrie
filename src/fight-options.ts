@@ -30,7 +30,7 @@ export class FightOptions {
     const known = [...actor.abilities, FightOptions.armed(actor),
       ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(at.catalog, at.fighters, at.departed, at.bout)
         ? [Parley.id] : []] : []];
-    const usable = this.kit.listed(known).filter(a => FightOptions.ready(actor, a, at.fighters));
+    const usable = this.kit.listed(actor.id, known).filter(a => FightOptions.ready(actor, a, at.fighters));
     for (const s of actor.statuses) {
       const { compel } = Effects.status(s.id), only = compel ? usable.filter(a => a.id === compel) : [];
       if (only.length) { return only; }
