@@ -115,8 +115,8 @@ export class Shut {
         : `${Shut.upper(thing)} lies in ${label(f.at!)}`;
       return `${Shut.upper(s.name)} bars the way: it wants ${list}. ${by}.`;
     }
-    const who = s.from[0] && label(s.from[0].seller);
-    const sold = s.from[0] && `; ${who!} sells ${
+    const who = s.from[0] && (byId.get(s.from[0].seller)?.name ?? s.from[0].seller);
+    const sold = s.from[0] && `; ${who!.includes(',') ? `${who},` : who} sells ${
       ItemNames.called(Means.item(campaign.catalog, s.from[0].kind) ?? s.from[0].kind)}`;
     return `${Shut.upper(s.name)} bars the way: it wants ${list}, and the company has none`
       + ` of them${sold ?? ''}.`;

@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
-import { type Entity, EntityIndex, Spatial, ItemNames, ObservationText } from 'kyr-lang';
+import { type Entity, EntityIndex, Spatial, ItemNames } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { Means, type Lead } from './means';
 import { CompanyRecall } from './company-recall';
@@ -21,7 +21,8 @@ export class Threshold {
     return ways.flatMap(e => {
       const barred = e.acts.find(a => a.disabled), way = Threshold.upper(e.way ?? e.name);
       const from = leads.find(l => l.way === e.id)?.from[0], kind = from && campaign?.catalog.find(from.kind)?.name;
-      const called = from && ObservationText.label(campaign!.world, from.seller);
+      const who = from && EntityIndex.of(all!).byId.get(from.seller)?.name;
+      const called = who?.includes(',') ? `${who},` : who;
       const had = called && kind ? `; ${called} sells ${ItemNames.called(kind)}` : '';
       if (barred) { return [`${barred.label === 'Go' ? way : barred.label}: ${this.clause(barred.disabled!, all)}${had}`]; }
       return !e.acts.length && e.blocked ? [`${way}: ${this.clause(e.blocked, all)}${had}`] : [];

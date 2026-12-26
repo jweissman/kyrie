@@ -18,7 +18,7 @@ export class SkillSources {
     const ware = world.related('itemKind').find(r => kinds.has(r.args[1]!) && world.related('soldBy', r.args[0]).length);
     if (!ware) { return undefined; }
     const seller = world.related('soldBy', ware.args[0])[0]!.args[1]!;
-    const place = world.one('at', seller), who = byId.has(seller) && ObservationText.label(world, seller);
+    const place = world.one('at', seller), who = byId.get(seller)?.name;
     const kind = campaign.catalog.find(ware.args[1]!)?.name;
     if (!kind) { return undefined; }
     if (!who) { return undefined; }
