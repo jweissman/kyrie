@@ -1,0 +1,18 @@
+---
+id: bounds
+title: The Bumping at Fendley
+---
+SITUATION dig-culvert at culvert_corner
+> [if you are at culvert_corner] [when not dug(party)] Dig where the garlic is thickest, under the lip of the bank
+*Roots, then clay, then a long grey flank that rings under the spade. You work the earth off a face the size of a table-top, rubbed smooth at one end by a hundred and fifty years of small backs, and crouch to look. In the lower corner, side by side, two sets of scratched capitals, one in a straight hand and one with its S facing the wrong way: T. U. S. A. They are very small. They were done with a nail.*
+(an hour) (Assert dug(party).) (learn old_stone_found) (learn tobias_moved)
+---
+SITUATION dig-elder at elder_corner
+> [if you are at elder_corner] [when not dug(party)] Dig round the foot of the stone by the elder
+*An hour's digging round the foot of the grey stone shows a very ordinary hole, a very large amount of elder root, and the stone's lower end, which is dressed square, like the end of something that was once built into a wall. Nothing under it but a Warsh child's tin whistle, and a good deal of earth that was dug a long time after the stones around it.*
+(an hour) (learn elder_dug)
+---
+SITUATION dig-wheel at wheel_corner
+> [if you are at wheel_corner] [when not dug(party)] Dig in the damp by the plank
+*You get a hand's depth of black mud, a rusted horseshoe and a very surprised toad. The mill wheel knocks on the other side of the hedge like a man at the wrong door.*
+(an hour)

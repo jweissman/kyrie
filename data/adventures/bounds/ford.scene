@@ -1,0 +1,107 @@
+---
+id: bounds
+title: The Bumping at Fendley
+---
+// ── Sibba Atery, who sits on Halfway ────────────────────────────────────────────────────────────────────────────────
+PERSON sibba: Sibba Atery, at ford
+Role "Warsh's Rememberer". Ancestry human. Pronouns she. Manner proud. Peaceable.
+*A woman of seventy-one sits on the Halfway stone with her boots beside her and her feet in the brook, peeling a willow wand with a penknife in one long unbroken curl.*
+SIBBA (she says; doesn't look up). You're not Tobias. Nobody's had the manners to be Tobias for nine weeks. Sit. Not there, that's the stone.
+AGAIN:
+*'The brook's cold,' says Sibba, 'and I like it. Don't tell Warsh.'*
+---
+SCENE sibba-ford with sibba
+> [once] Ask Sibba why she is here so early
+SIBBA (CONT'D). I come early. He came earlier. Fifty years I have watched that willow for a man's boots. This morning there's a wren in it.
+*She turns the wand a quarter.*
+SIBBA. I'm not here for the Bounds. I'm here because it's one o'clock, or will be, and I'm a person who is where she is at one.
+> [once] Ask Sibba about Tobias
+SIBBA (CONT'D). Seven years old, the pair of us. Bumped on the Kneeler in the one hour. He fainted and I was sick, and we each thought the other the more disgusting. He moved a stone, I moved it back. The Bounds were a conversation, you understand. We were the only two in either parish who thought it was one.
+*The curl of willow bark breaks. She looks at it.*
+SIBBA. I've no one to put it to.
+> [once] [if you know elder_gatepost] Ask Sibba if the stone by the elder is the Kneeler
+SIBBA (CONT'D). No.
+*That is all, for the time it takes the brook to do three small things.*
+SIBBA. Seven years in September. He was in the meadow in the first frost with a barrow and a gatepost. I watched from my window with the candle out. He looked up at the window. And *nodded*. Forty yards! I would have forgiven twenty.
+*She jabs the knife into the stone.*
+SIBBA. Fendley's children were drinking out of a ditch. What was I to do, send the bailiff? I waited. I thought, he will tell me at the ford. Seven years of Bounds, and he looked me in the face on this stone and talked about the weather.
+(learn sibba_knew) (learn tobias_moved)
+---
+SITUATION give-wand with sibba
+> [if you are at ford] [if sibba is at ford] [if you hold ud_wand] [when not sibbaTold(party)] Give Sibba the wand, and say what Mabyn told you
+*She takes it. She turns it to the notches, counts them with her thumb, and her mouth moves on seven.*
+SIBBA. And?
+*You say it as you were told: not mean, like your own name. And I'd do it again.*
+*Sibba Atery laughs, once, hard, as at a blow. Then she puts the heel of her hand to her eye and goes on laughing, and the wren leaves the willow.*
+SIBBA. He would. The vain old goat. He would.
+*She takes a long time. When she has finished, she looks at the Fendley bank for a small figure in good boots.*
+SIBBA. Tell the child she'll be bumped on the right stone, whatever the book says. By me, if it comes to it.
+(-1 ud_wand) (Assert sibbaTold(party).) (learn sibba_knew) (learn tobias_moved)
+---
+// ── Bram Undley, who is for the brook ───────────────────────────────────────────────────────────────────────────────
+PERSON bram: Bram Undley, nowhere
+Role "champion of Warsh". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*A very large young man with a wand like a toothpick, rolling his sleeves with the air of someone whose Wednesday has just got interesting.*
+BRAM (he says, delighted). If it comes to the brook, I'll be fair. I'll let you pick the end you go in.
+AGAIN:
+BRAM UNDLEY (hopefully). Anyone?
+---
+// ── What is done at the ford ────────────────────────────────────────────────────────────────────────────────────────
+SITUATION lay-open
+> [if you are at ford] [when atFord(party) and proved() and not lawOpen(party) and not resolved(party)] Say before both parishes that the Kneeler is buried by the culvert
+*It goes through the banks like wind through standing barley. Osmund Tollow says 'As written,' and then does not say anything. Dorrit Thornley steps up beside you without being asked. On the Warsh bank someone starts to laugh and is hushed. Sibba Atery watches you with her chin on her fist, giving nothing at all.*
+(10 minutes) (Assert lawOpen(party).)
+---
+SITUATION well-as-mark
+> [if you are at ford] [when opened() and rectorKnows(party)] Propose that the line run through the Lady Well itself
+*'A line goes between things,' you say. 'The well is a thing. Put the mark in it. Fendley draws on one side and Warsh on the other, and the one who spoils it spoils it for both.'*
+(check persuasion fair) (30 minutes) (Assert lineWell(party).) (Assert resolved(party).)
+OTHERWISE:
+*Osmund finds his voice. Bram finds his sleeves. The proposal is shouted down from both banks at once, which is an agreement of a kind.*
+---
+SITUATION line-goes-back
+> [if you are at ford] [when opened()] Give the line back to the buried stone, and have Fendley ask for the water
+*'The stone goes where it was,' you say. 'The well is Warsh's. Fendley will ask for it. Every Bounds, at this ford, the child asks, and Warsh says yes or no.'*
+(check persuasion fair) (30 minutes) (Assert lineBack(party).) (Assert resolved(party).)
+OTHERWISE:
+*It is a fine speech, and Fendley hears only that it is losing a well. You are told so in terms.*
+---
+SCENE osmund-turn with osmund
+> [once] [when lawOpen(party)] Ask Osmund what he will write in the book
+*Osmund Tollow takes a long time with it. He opens the book on his arm, and finds the page, and the *by the elder*.*
+OSMUND (CONT'D). In my own hand, the Kneeler by the culvert. It will look wrong.
+*He puts a ribbon in it.*
+OSMUND. Tobias would have hated the handwriting.
+---
+SITUATION let-it-stand
+> [if you are at ford] [when atFord(party) and sibbaTold(party) and not lawOpen(party) and not resolved(party)] Ask Sibba to let the elder stone stand
+*'For the child,' you say, and Sibba looks across the water at Mabyn, who is looking at the brook very hard.*
+SIBBA. For the child. And the well, and the ditch, and a dead man's vanity. (beat) The stone by the elder stands. The Kneeler waits for me and a spade.
+(10 minutes) (Assert lineQuiet(party).) (Assert resolved(party).)
+---
+SITUATION brook-bout
+> [if you are at ford] [if bram is at ford] [when atFord(party) and not resolved(party)] Offer to settle it in the brook with Bram
+*'Custom,' says Osmund, and is appalled to have said it. Bram has his coat off already. The parishes arrange themselves along the banks like ranks of a theatre.*
+(check brawn hard) (20 minutes) (Assert boutWon(party).) (Assert resolved(party).)
+OTHERWISE:
+*Bram picks you up, considers the situation, and apologises, and puts you in the brook.*
+(Assert boutLost(party).) (Assert resolved(party).)
+---
+// ── Endings ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+ENDING well_mark: The Well Is the Mark when lineWell(party)
+*They drive the new stake into the Lady Well's mossed lip that afternoon, with both parishes' wands crossed over it and Osmund reading the new words off a slate. At the culvert, twenty men from two parishes dig up the Kneeler in a mutter of advice, and stand it on end, and read the initials. Nobody says anything. Then Sibba Atery takes Mabyn Undler by the shoulders, and the Rector takes hold of the other side of the stone, and Mabyn is bumped, firmly, three times, and does not cry until the third. 'It knows me,' she says, with her whole face. 'It's got me.' Warsh does not need the water. Warsh drinks it anyway, on the first dry day, with ceremony. Fendley, which has gone seven years without a thank you, finds that it has several.*
+---
+ENDING asked: Forty Yards when lineBack(party)
+*Osmund Tollow walks the line again from the culvert, with the book open and the pages wrong, and says nothing the whole way. The Kneeler is raised before the afternoon is out. Mabyn is bumped against it at four, with Wat Atery on the other side of the stone, and they are both quite sick. The Lady Well goes back to Warsh by the evening and Warsh puts a gate on it, and Fendley does not forgive you until Michaelmas. The next Bounds are seven years off, and the one after that. But on the Sunday after, Mabyn Undler goes down to the ford alone with a bucket, and stands on the Fendley bank. 'Please may we have the water,' she says. Sibba Atery looks at the bucket for some time, as at a thing with a long history. 'You may,' she says. 'Now go on. Next week, ask again.'*
+---
+ENDING quiet: The Stone That Knew Her when lineQuiet(party)
+*The Bounds go on without a word. Osmund beats the elder stone with a wand, and every Fendley child is bumped on it, and it takes none of them. That is all anyone sees. At dusk, when the parishes have gone home to their beer, Sibba Atery takes a spade out of a hedge and a nine-year-old by the hand, and the two of them walk down to the culvert in the long light. It takes some digging. The Kneeler comes up grey and cold, and Sibba says, 'Which are yours?' and Mabyn finds T. U., and puts her fingers in the letters. 'Brace yourself,' says Sibba, 'it's very rude.' It is. Mabyn does not cry. 'It knows me,' she says, wiping her nose on the stranger's sleeve. 'It's got me.' They fill the hole in. Fendley keeps its water, and its stone, and its lie, which is a parish's own business. Two people know where the other one is. One of them is nine.*
+---
+ENDING won_brook: Settled in the Brook when boutWon(party)
+*It takes eleven minutes and a good deal of the Warsh bank. You come up out of the Warsh brook with the better of Bram Undley and a fish in your sleeve, and Fendley roars. The elder stone stands. The Lady Well is Fendley's. Mabyn Undler is bumped against the stone by the elder at four o'clock by an Osmund who cannot meet anyone's eye, and the stone, which is a gatepost, does nothing at all. She stands up, brushes herself down, and says, 'It didn't know me.' She says it to the ground, and nobody on that side of the brook can think of a thing to say. Sibba Atery has gone home before the cheering started. Her wand is on the Halfway stone. It is unpeeled. It is the first time in fifty-one years she has not finished one.*
+---
+ENDING lost_brook: Settled in the Brook, Wrongly when boutLost(party)
+*Bram Undley is extremely gracious about it. 'Brook's brook,' he says, wringing out your coat for you, and Warsh sings. By custom the line goes where Warsh wills, and Warsh wills it, to the surprise of nearly everyone, at the elder stone: 'Fair's fair,' says Bram. 'It's got a hole in it, but it's got a *ribbon*.' It is a cheerful, inconclusive, soaking ending. The well stays Fendley's. The stone stays a gatepost. Mabyn Undler goes home in somebody's coat, bumped on a stone that did not know her, to a house where her grandfather's chair is. Sibba Atery watches her go from the Halfway stone, with her feet in the water, and her mouth set. The wand she was peeling is nearly done.*
+---
+ENDING lapse: Seven More Years when hour(clock) >= 20 and not resolved(party)
+*The sun goes down on Fendley and Warsh on opposite banks of the brook, each side very certain, and neither side prepared to be the first to leave. By the second hour of dusk both parishes have lit lanterns and begun, quietly, to go home. The Bounds are not finished, which has not happened in living memory. The stones are not bumped. Mabyn Undler is carried home on her uncle's back, asleep, with a wand in each fist. In seven years she will be sixteen, and too old to be bumped. Somebody will take up the book then. It will probably be one of the Tollows. It will say *by the elder*.*
