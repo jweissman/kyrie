@@ -69,8 +69,8 @@ describe('the golden route, after the sixth cold play', () => {
     // then what it says.
     const receipt = at[3]!.scene.lines;
     expect(receipt[0]).toStartWith('RECEIVED OF THE FOLK OF PORTHALEN,');
-    expect(receipt[1]).toBe('A wheel; no wing.');
-    expect(text(14)).not.toContain('A wheel; no wing.');
+    expect(receipt[1]).toBe('The lead seal is a wheel and nothing more: no wing, no name, no year.');
+    expect(text(14)).not.toContain('a wheel and nothing more');
     expect(at[23]!.scene.lines[0]).toStartWith('Under the cloth: Joss Hatherly');
   }, 240000);
 });

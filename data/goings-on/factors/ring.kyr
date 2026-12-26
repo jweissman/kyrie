@@ -195,7 +195,7 @@ Module factors "The factor who buys old bronze" {
   // A lieutenant who has gone over to the company is the one thing the Principal cannot stand against: it is his own side
   // that has laid the paper on the table. Without that, his nerve is what Deem drew.
   Rule principal_breaks when principalMet(party) and at(principal, ?p) and nerve(principal) > 1 and turned(lieutenant) and not routed(principal) and not dead(principal)
-    says "The Principal reads the three papers in their order and stops at the third. 'My man signed,' they say. It is not a question. The pen goes down. 'Then there is no ring to be head of; there is only a book.' They close it and put it under their arm, and take their hat from the peg with a care that is worse than haste. 'I have a boat. You will find that it is already gone.' They go out by the way you came in, and nobody on the ladder lifts a hand, and by the next tide the coast has forgotten the name." {
+    says "The Principal reads the three papers in their order and stops at the third. 'My man signed,' they say. It is not a question. The pen goes down. 'Then there is no ring to be head of; there is only a book.' They close it and put it under their arm, and take their hat from the peg with a care that is worse than haste. 'I have a boat. You will find that it is already gone.' They go out by the way you came in, and nobody on the ladder lifts a hand." {
     Assert routed(principal). Retract at(principal, ?p). Assert at(principal, abroad). Retract principalMet(party).
   }
   Rule principal_nerve_flees when principalMet(party) and at(principal, ?p) and nerve(principal) == 1 and not routed(principal) and not dead(principal)

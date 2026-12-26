@@ -33,7 +33,7 @@
     Says "'The faith says nothing of it,' says {{t}_priest}. 'Folk leave a coin at the numbered stone and at the Lady's bowl, whose lady nobody knows. Anselm has looked; I have not.'".
   }
   Topic {t}_merchant_oak with {t}_merchant "Ask {{t}_merchant} how trade is" when true once {
-    Says "'Dear,' says {{t}_merchant}. 'The wardens cannot cut the good oak, so the sheds buy mine. Hesper Lowe at the landing wanted copper for a bell, and I could not sell it to her.'".
+    Says "'Oak is dear,' says {{t}_merchant}. 'The wardens cannot cut the good oak, so the sheds buy mine. Hesper Lowe at the landing wanted copper for a bell, and I could not sell it to her.'".
   }
   Topic {t}_traveller_rival with {t}_traveller "Ask {{t}_traveller} about the scholar upstairs" when toldMatter({t}_innkeeper, actor) once {
     Says "{{t}_traveller} laughs. 'Venn pays well, and will walk you into a bog to see a wall. Take me as well, and pay us both.'".

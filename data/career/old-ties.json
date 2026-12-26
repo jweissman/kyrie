@@ -17,7 +17,7 @@
       "well": "They had no name ready. You give it your grandmother's." },
     "learning": { "want": "This came wrapped round a cheese. Can you read it?", "act": "Read the wrapping", "skill": "lore",
       "well": "It is half of a will. By evening you know whose." },
-    "earth": { "want": "The cellar wall sounds hollow.", "act": "Open the cellar wall", "skill": "digging",
+    "earth": { "want": "My cellar wall sounds hollow. Will you open it up?", "act": "Open the cellar wall", "skill": "digging",
       "well": "Behind it is a smaller cellar, and eleven bottles." },
     "arms": { "want": "Two men come for money today. They say it is for the lamps.", "act": "Stand in the door", "skill": "intimidation",
       "well": "They remark on the weather, to you, and go." },

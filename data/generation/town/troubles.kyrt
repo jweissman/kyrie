@@ -57,7 +57,7 @@
   // The offering-box at the shrine was emptied: the culprit is the apprentice, who needed the bronze.
   Thing {t}_box "the shrine's offering-box" at {t}_shrine {
     State shut "The offering-box by the lamp is shut, its lock whole, and light in the hand: the little bronze things that were left in it have gone, and the coppers have not.".
-    State seen "Inside: a green-black smear on the lid's edge, as of oily bronze handled by someone with soot in their palms, and two coppers left, because whoever took the rest did not want coin.".
+    State seen "Inside: a green-black smear on the lid's edge, as of oily bronze handled by someone with soot in their palms, and two coppers left.".
     Change look "Look closely at the offering-box" from shut to seen.
   }
   Observe {t}_box_learned at {t}_shrine of {t}_box as reading when state({t}_box, seen) "Somebody took only the bronze: rings, a bracelet, a little bell. Somebody who wanted metal, not money." teaches {t}_theft_clue.
@@ -80,7 +80,7 @@
     State seen "Inside: a thread of travelling-cloth caught on the lid's hinge, the grey of a road-cloak, and a smear where a hand slid in sideways.".
     Change look "Look closely at the offering-box" from shut to seen.
   }
-  Observe {t}_box_learned at {t}_shrine of {t}_box as reading when state({t}_box, seen) "Somebody on the road, in a road-cloak, who did not mind being seen leaving." teaches {t}_theft_clue.
+  Observe {t}_box_learned at {t}_shrine of {t}_box as reading when state({t}_box, seen) "The thief wore a grey road-cloak: somebody travelling, not somebody from here." teaches {t}_theft_clue.
   Entity {t}_theft_clue: fact "The shrine's offering-box was emptied of its bronze, with a thread of a grey road-cloak on the hinge.".
   Topic {t}_theft_ask with {t}_innkeeper "Ask {{t}_innkeeper} about the traveller who left in a hurry" when knows(party, {t}_theft_clue) once {
     Says "'Left at dawn, paid in full, for a debt at the coast,' says {{t}_innkeeper}. 'They sold something at the sheds that rang.' A pause: 'The girl at the landing was out late, but she is always about.'".

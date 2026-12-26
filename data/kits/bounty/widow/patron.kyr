@@ -29,7 +29,7 @@ Module widow_patron "A widow's price" {
     Requires addressed(widow, actor) and not knows(actor, price).
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, price). }
-    Result "She lets you sit. After a time she says, to the road and not to you, that her boy went up after the raiders at the new moon. 'Somebody should go up there,' she says, looking toward {lair}, 'and do what my boy went to do.' She opens her hand: coins, and a ring. 'All I have, for {chief}. Dead or run, I don't care which. Just gone.'".
+    Result "She lets you sit. After a time she says, to the road and not to you, that her boy went up after the raiders at the new moon. 'Somebody should go up there,' she says, looking toward {lair}, 'and do what my boy went to do.' She opens her hand: coins, and a ring. 'All I have, to be rid of {chief}, who leads them. Dead or run, I don't care which.'".
     Otherwise "She does not look round. After a while it is plain she will not talk to a stranger today, and you leave her to the road.".
   }
   Relation met(entity).

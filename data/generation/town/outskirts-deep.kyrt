@@ -147,7 +147,7 @@
   Relation {t}_roadwood_open(group). Relation {t}_roadwood_shared(group). Relation {t}_roadwood_hall(group).
   Entity {t}_roadwood_grant: fact "The Empire's grant of the road, in the Hall's muniments: fifty paces either side of the road belong to the road, not to the Hall or the town; whoever cuts there owes the road its keeping.".
   Topic {t}_reeve_chain with {t}_reeve "Ask {{t}_reeve} about the chain at the Hall" when true once {
-    Says "'The chain went up across the old road six years ago,' says {{t}_reeve}. 'My father was put out of the Hall for saying the road-wood was not theirs. Find the paper: there is always one.'".
+    Says "'The Hall chained off the old road six years ago, and the road-wood with it,' says {{t}_reeve}. 'My father said that wood was never theirs, and they put him out of the door. Some old paper in the Hall will say whose it is. Find it.'".
     On discuss { Assert {t}_roadwood_open(party). }
   }
   Topic {t}_manor_steward_chain with {t}_manor_steward "Ask {{t}_manor_steward} about the chain across the road" when {t}_roadwood_open(party) once {
@@ -170,8 +170,8 @@
     State read "The grant of the road: the Emperor's own, to the district, for the keeping of the Posts. The road and fifty paces either side are held for the road, by none, to be kept clear and mended by whoever has the use of them, and no private person shall set a chain upon them. The road's bounds stop short, at a bend, in four words: AS FAR AS THE WORKS. Beneath, a thousand years later, in a different ink: SEEN BY ME, ISENHEALD'S CLERK, AND NOT UNDERSTOOD.".
     Change read "Read the grant that is under the paperweight" from folded to read needing lore.
   }
-  Observe {t}_manor_deed_learned at {t}_manor_muniments of {t}_manor_deed as reading when state({t}_manor_deed, read) "It is not a charter of the Hall's. It is older than the Hall by a long age, and by a kingdom or two. And the chain, and the family's charter, and the reeve's father, all hang from a sentence nobody has read in a thousand years." teaches {t}_roadwood_grant.
-  Observe {t}_manor_deed_seen at {t}_manor_muniments when not state({t}_manor_deed, read) "A sheet of cream parchment with a lead seal lies in the fan of papers, and has been lying there since someone put it down and did not pick it up again.".
+  Observe {t}_manor_deed_learned at {t}_manor_muniments of {t}_manor_deed as reading when state({t}_manor_deed, read) "It is older than the Hall by a long age, and by a kingdom or two. By its word the road-wood belongs to the road, and the Hall may not chain it." teaches {t}_roadwood_grant.
+  Observe {t}_manor_deed_seen at {t}_manor_muniments when not state({t}_manor_deed, read) "A sheet of cream parchment with a lead seal lies in the fan of papers.".
   // Settling it: shared between the two, on the condition both keep the road; or given to the Hall alone.
   Topic {t}_reeve_settled with {t}_reeve "Read {{t}_reeve} the grant" when knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) once {
     Says "{{t}_reeve} listens with his hat in his hand. 'The wardens will keep the road to the Hall's gate, and cut nothing there without a licence.' He presses twelve coin on you, and will not take it back.".
@@ -185,7 +185,7 @@
     Says "{{t}_manor_steward} reads it, folds it, and puts it in her sleeve. 'The chain stays until the family decides.' She gives you a handful of silver and does not meet your eye.".
     On discuss { Give 15 gold to actor. Assert {t}_roadwood_hall(party). }
   }
-  Objective {t}_roadwood_aim_read when {t}_roadwood_open(party) and been(party, {t}_manor_front) and not knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) toward {t}_manor_muniments "Find the paper that says whose the road-wood is. {{t}_reeve} says there is always one.".
+  Objective {t}_roadwood_aim_read when {t}_roadwood_open(party) and been(party, {t}_manor_front) and not knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) toward {t}_manor_muniments "Find the old paper in the Hall that says whose the road-wood is.".
   Objective {t}_roadwood_aim_tell when knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) toward {t}_reeve "Take what the grant says to {{t}_reeve} on the green, or to the Hall's steward: they will not want the same answer.".
   Observe {t}_roadwood_talk at {t}_green when {t}_roadwood_shared(party) "The wardens are cutting the road-wood again, in a line, with a licence-stick each, and a boy running ahead of them with a billhook trimming the verge. It is the first time anyone has seen the road clear in six years, and the Hall's carts are on it.".
   Observe {t}_roadwood_sour at {t}_green when {t}_roadwood_hall(party) "The wood-wardens go about with their hats low. Nobody has told the reeve anything, and he knows, and the whole green knows he knows.".

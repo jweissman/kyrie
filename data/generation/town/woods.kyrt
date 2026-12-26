@@ -366,7 +366,7 @@
   Entity {t}_tr_story2: fact "The charcoal-burners buried the traveller's friend under a cold hearth in their clearing, the winter before they left.".
   Entity {t}_tr_tusk: fact "The old boar's tusk lies on the cold hearth in the burners' clearing, over the traveller's friend.".
   Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the old woods" when travelsWith({t}_traveller, actor) once {
-    Says "'It broke a tusk on my friend's spear,' says {{t}_traveller}. 'Two winters ago. He walked home holding his side and was dead by the morning.'".
+    Says "'The old boar broke a tusk on my friend's spear,' says {{t}_traveller}. 'Two winters ago. He walked home holding his side and was dead by the morning.'".
     On discuss { Assert knows(actor, {t}_tr_story1). }
   }
   Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
@@ -632,7 +632,7 @@
   Entity {t}_tr_story2: fact "The salt-boilers raised a cairn for the traveller's friend in their cove, the winter before they left.".
   Entity {t}_tr_tusk: fact "The old conger's jaw lies on the cairn in the salt-boilers' cove, over the traveller's friend.".
   Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the headland" when travelsWith({t}_traveller, actor) once {
-    Says "'It took my friend by the arm at the pool,' says {{t}_traveller}. 'Two springs ago. He went under and did not come up.'".
+    Says "'The conger took my friend by the arm at the pool,' says {{t}_traveller}. 'Two springs ago. He went under and did not come up.'".
     On discuss { Assert knows(actor, {t}_tr_story1). }
   }
   Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
@@ -858,7 +858,7 @@
   Entity {t}_tr_story2: fact "The reed-cutters set up a marker post for the traveller's friend at their staithe, the winter before they left.".
   Entity {t}_tr_tusk: fact "The old pike's jaw hangs on the marker post at the reed-cutters' staithe, over the traveller's friend.".
   Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the fen" when travelsWith({t}_traveller, actor) once {
-    Says "'It took my friend by the leg in the black mere,' says {{t}_traveller}. 'Two summers ago. He went in after a duck and did not come up.'".
+    Says "'The old pike took my friend by the leg in the black mere,' says {{t}_traveller}. 'Two summers ago. He went in after a duck and did not come up.'".
     On discuss { Assert knows(actor, {t}_tr_story1). }
   }
   Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
@@ -1085,7 +1085,7 @@
   Entity {t}_tr_story2: fact "The quarrymen raised a cairn for the traveller's friend at their quarry, the winter before they left.".
   Entity {t}_tr_tusk: fact "The old bear's claw lies on the cairn at the slate quarry, over the traveller's friend.".
   Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the fell" when travelsWith({t}_traveller, actor) once {
-    Says "'It broke my friend under the crag,' says {{t}_traveller}. 'Two summers ago. He went up after a ewe and did not come down.'".
+    Says "'The old bear broke my friend under the crag,' says {{t}_traveller}. 'Two summers ago. He went up after a ewe and did not come down.'".
     On discuss { Assert knows(actor, {t}_tr_story1). }
   }
   Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
