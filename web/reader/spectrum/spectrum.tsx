@@ -4,6 +4,7 @@ import { OpeningPages } from '../../../src/creation/opening-pages';
 import { AsideStands } from '../aside-stands';
 import { GameMark } from '../game-mark';
 import { Stage } from '../stage/stage';
+import { Notices } from '../notices';
 import { Toast } from '../toast';
 import { ZxScreen } from './zx-screen';
 import { ZxPages } from './zx-pages';
@@ -57,12 +58,13 @@ export class Spectrum {
     const template = Spectrum.template(app);
     const air = ZxSky.of(app), mode = ZxColour.mode(app.state.options);
     const colour = { mode, at: { ...air ? { air } : {}, depth: app.state.frame?.screen.place.depth ?? 0 } };
+    const unkept = Spectrum.unkept(app), line = unkept ? ZxConsole.unkept : ZxConsole.status(app, template);
     return <div className="zx-app" data-render="spectrum" data-template={template} data-pulse={pulse || undefined}
       data-weather={air?.weather} data-light={air?.light} data-colour={mode}>
-      <ZxConsole.Line.Provider value={ZxConsole.status(app, template)}><ZxSky.Air.Provider value={air}>
-        <ZxConsole.Aside.Provider value={Spectrum.mark(app)}>
+      <ZxConsole.Line.Provider value={line}><ZxSky.Air.Provider value={air}>
+        <ZxConsole.Aside.Provider value={Spectrum.mark(app)}><ZxConsole.Unkept.Provider value={unkept}>
           <ZxColour.Asked.Provider value={air ? colour : undefined}><Spectrum.Page app={app} /></ZxColour.Asked.Provider>
-        </ZxConsole.Aside.Provider>
+        </ZxConsole.Unkept.Provider></ZxConsole.Aside.Provider>
       </ZxSky.Air.Provider></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
   }
   // The stab drawn by the page before its script, put away as it ends (what is left of it by its own clock:
@@ -84,6 +86,11 @@ export class Spectrum {
     if (!GameMark.shown(app) || AsideStands.open(app)) { return undefined; }
     const row = OpeningPages.mark;
     return { said: row.said ?? row.label, go: PageActs.take(app, row) };
+  }
+  // That the game can no longer be kept, on every page of play, and the save to take instead (OR-11910).
+  static unkept(app: ReaderApp): { said: string; go: () => void } | undefined {
+    const said = app.state.phase === 'play' ? Notices.unkept(app.state) : undefined;
+    return said ? { said: ZxPages.plain(said), go: app.download } : undefined;
   }
   // A level gained in what was just told, as the engine types the line (Typed's levelled): the console's line pulses
   // once (OR-3057), as a Spectrum game's border answered its moment.
@@ -119,6 +126,7 @@ export class Spectrum {
   private static Play({ app }: { app: ReaderApp }) {
     if (!app.state.frame) { return <ZxScreen.View parts={ZxPages.loading(app)} />; }
     if (Stage.prologue(app)) { return <ZxScreen.View parts={ZxOpening.parts(app)} />; }
+    if (app.state.help) { return <ZxScreen.View parts={ZxPages.keys(app)} />; }
     const registered = ZxTemplates.for(app);
     if (registered) { return <registered.View app={app} />; }
     if (ZxMap.raised(app)) { return <ZxScreen.View parts={ZxMap.parts(app)} />; }

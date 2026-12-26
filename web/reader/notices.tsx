@@ -7,7 +7,7 @@ import { ChoiceRow } from './stage/choice-row';
 // What is said over play rather than in it: that the game can no longer be kept in this browser, the keys when they
 // are asked for, and anything that went wrong. With the map open they are said over the map, which covers the rest.
 export class Notices {
-  private static readonly keys: [string, string][] = [['↑ ↓', 'move between choices'], ['Enter', 'do it'],
+  static readonly keys: [string, string][] = [['↑ ↓', 'move between choices'], ['Enter', 'do it'],
     ['1–9', 'do one at once'], ['Esc', 'put away, or go back; else the party'], ['L', 'look: what is at hand'],
     ['G', 'go: the ways from here'], ['Z', 'wait'], ['M', 'the map'], ['J', 'your notes'],
     ['I', 'what you carry'], ['C', 'the company'], ['H', 'the story so far'],
@@ -27,12 +27,16 @@ export class Notices {
   // plainly, with the save to take instead.
   static readonly full = 'This game can no longer be kept in this browser: its storage is full. Download a save to keep'
     + ' it, and open it again from the title page.';
+  static readonly save = 'Download a save';
+  // What is said of it, for every dress; none while it is kept.
+  static unkept({ unkept }: Pick<ReaderApp['state'], 'unkept'>): string | undefined {
+    return unkept && (typeof unkept === 'string' ? unkept : Notices.full);
+  }
   static Unkept({ app }: { app: ReaderApp }) {
-    const said = app.state.unkept;
     return (
       <div className="toast unkept" role="alert" data-id="unkept">
-        <p>{typeof said === 'string' ? said : Notices.full}</p>
-        <ChoiceRow.Button data={{ action: 'download' }} label="Download a save" plain="neutral"
+        <p>{Notices.unkept(app.state)}</p>
+        <ChoiceRow.Button data={{ action: 'download' }} label={Notices.save} plain="neutral"
           onClick={app.download} />
       </div>
     );
