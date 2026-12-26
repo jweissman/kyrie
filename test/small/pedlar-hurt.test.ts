@@ -17,7 +17,7 @@ const road = `
   Place inn "the inn" is room indoors.
   Passage gate "the gate" is path between road and inn.
   Company party "You" of 1 at road.
-  Relation thanked(group).
+  Relation thanked(group). Relation answered(group).
 ${own}
   Topic thanks with pedlar "Hear the pedlar's thanks" when not thanked(actor) once {
     Says "'Thank you,' says the pedlar.". On discuss { Assert thanked(actor). Increase quantity(actor, gold) by 2. } }
