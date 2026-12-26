@@ -112,6 +112,20 @@ listed by test/small/slice-stat-blocks (`owed`, line 38): sixteen of them, fourt
   test/pit-spider. The row had said the Medium. Over two hundred fights a lone thief of the first level beat the
   spider as it was 48 times in a hundred, the Medium 20 and the Small 74; and the deep's own words, as big as a cat,
   are the Small's. The two at the barrow's portal stone are the same breed.
+- What held the rest back is their number. The SRD's dead were placed one for one, and are far stronger than ours.
+  Fights won of two hundred, first level, alone or a warrior with a thief beside her:
+
+  | The band | Warrior | Thief | Mage | Cleric | Warrior and thief |
+  | --- | --- | --- | --- | --- | --- |
+  | two zombies, as now | 73% | 32% | 17% | 56% | 97% |
+  | two of the SRD's (zombie/mound) | 30% | 2% | 0% | 9% | 65% |
+  | one of the SRD's | 93% | 23% | 20% | 55% | 97% |
+  | three ghouls, as now | 11% | 1% | 0% | 10% | 63% |
+  | three of the SRD's (ghoul/barrow) | 0% | 0% | 0% | 0% | 1% |
+  | one of the SRD's | 19% | 4% | 5% | 33% | 56% |
+
+  So the next landings are one zombie/mound for two zombies, then one ghoul/barrow for three ghouls, each with its
+  words made one. The old wolf as the SRD's (wolf/grey) takes a lone thief from 68% to 38%, and wants another answer.
 
 ## The next
 
