@@ -120,6 +120,20 @@ export class Marks {
   private static meets(a: Act): boolean {
     return !!a.command && (a.does === 'draw_out' || (a.does === 'go' && !!a.reckoned));
   }
+  // What a choice carries that its look does not say already (cannot be undone, a risk); a way with no coming back says
+  // that, in place of cannot be undone.
+  static tags(c: Pick<Choice, 'marks' | 'grave' | 'risk'>): Mark[] {
+    return (c.marks ?? []).filter(m => !(c.grave && ['grave', 'exposed'].includes(m.kind))
+      && !(c.risk && m.kind === 'trap'));
+  }
+  // Those of its marks that a line said of it has not said, in words, for a dress that draws no signs (the Spectrum:
+  // "An old boar badger will not wait for it" had stood on the painted page's row alone, OR-11905). endangered: the
+  // line says a danger's why, which is a fight's, a trap's or a grave act's already.
+  static beyond(c: Pick<Choice, 'marks' | 'grave' | 'risk'>, said: string, endangered = false): string[] {
+    const heard = said.toLowerCase();
+    return this.tags(c).filter(m => !(endangered && ['fight', 'trap', 'grave', 'exposed'].includes(m.kind)))
+      .map(m => m.said).filter(t => !heard.includes(t.replace(/\.$/, '').toLowerCase()));
+  }
   // A danger here: someone the company could fight who is not with it, nor down (as SceneModel.threat has it).
   static threat(this: void, row: TargetRow): boolean { return !!row.reckoning && !row.companion && !row.state; }
   // What is heard in there, said on the way in: a band that can be drawn out is one that fights, and may be met on

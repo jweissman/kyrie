@@ -20,6 +20,9 @@ import { RailMarks } from '../../../src/frame/rail-marks';
 import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
 import { ZxTold } from './zx-told';
+import { TalkLines, type TalkLine } from '../../../src/frame/talk-lines';
+import type { Screen } from '../../../src/presentation/screen-types';
+import { Marks } from '../../../src/presentation/marks';
 
 // Play in the Spectrum's templates (OR-2222): the scene (the place's painting, what came of the last act and the place
 // in a few sentences, the engine's four and Something else…: the place's question, PlaceQuestion), and talk (the one
@@ -30,7 +33,8 @@ import { ZxTold } from './zx-told';
 export class ZxPlay {
   // A row of the engine's question, as the Spectrum draws it.
   static row(app: ReaderApp, c: Choice, at: { marks?: Record<string, Leaf[]>; depths: Depths }): ZxRow {
-    const { label, price, ...line } = ZxPlay.plainly(ZxRows.words(c.id, ZxPages.plain(c.label), at.depths, c.note));
+    const { label, price, ...line } = ZxPlay.plainly(ZxPlay.marked(c, ZxRows.words(c.id, ZxPages.plain(c.label), at.depths, c.note),
+      !!at.depths?.[c.id]?.why?.some(w => w.aspect === 'danger')));
     const mark = Fold.mark(at.marks?.[c.id] ?? [], Guidance.shown(app)), tone = ZxRows.tone(mark);
     // Chosen once, it asks to be chosen again; what it asks is said whole with the scene (ZxParts.asked).
     const asks = !!Grave.armed(c, app.state.frame?.question);
@@ -42,6 +46,11 @@ export class ZxPlay {
       ...repeat ? { press: repeat.press, aside: ZxPages.plain(repeat.press.take) } : price ? { price } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {}, ...c.spent ? { spent: true } : {},
       ...asks ? { say: ZxPlay.again, ...line.say ? { kept: line.say } : {} } : line };
+  }
+  // What it risks that its words and its colour's why have not said, with what a press costs (Marks.beyond, OR-11905).
+  private static marked(c: Choice, row: ReturnType<typeof ZxRows.words>, endangered: boolean): ReturnType<typeof ZxRows.words> {
+    const risks = c.disabled ? [] : Marks.beyond(c, [row.label, row.say, row.more].join(' '), endangered);
+    return risks.length ? { ...row, say: [row.say, ...risks].filter(Boolean).join(' · ') } : row;
   }
   private static plainly(row: Pick<ZxRow, 'label' | 'say' | 'more' | 'price'>): Pick<ZxRow, 'label' | 'say' | 'more' | 'price'> {
     return { label: row.label, ...row.say ? { say: ZxPages.plain(row.say) } : {},
@@ -123,7 +132,8 @@ export class ZxPlay {
       case 'came': return lines('journey', [p.text]);
       case 'dark': return lines('dark', [p.text]);
       case 'happened': return ZxPlay.now(p.lines.map(l => ({ text: ZxPages.plain(l.text), kind: l.kind })));
-      case 'life': return lines('presence', [p.text], p.sure);
+      // How a fight with a danger would go, where no row says it (OR-11906); who and what it is, the roll says (setting).
+      case 'life': return [...lines('presence', [p.text], p.sure), ...lines('need', p.fight ? [p.fight] : [])];
       // Who is here is said, as their likenesses say it on the painted page: a store's page had named its keeper nowhere,
       // and looked to have no trade in it ("Is he out?": the impatient presser of 26 December, P105; OR-11881).
       case 'setting': return p.look ? [] : [...lines('place', p.lines, p.sure),
@@ -147,7 +157,10 @@ export class ZxPlay {
     const depths = (t as { depths?: Depths }).depths;
     const rows = t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths }));
     const joins = subject.recruit && RecruitSaid.line(subject.name, subject.recruit, frame.screen.purse.coin);
-    const lines = [...ZxPlay.said(t.lines, ZxPlay.heard), ...joins ? [{ text: ZxPages.plain(joins), kind: 'line' }] : []];
+    const ware = subject.recruit && [RecruitSaid.fight(subject.recruit), RecruitSaid.knows(subject.recruit)].filter(Boolean).join('. ');
+    // Who they are, under their name, as the painted page has it (OR-11907).
+    const lines = [...ZxPlay.lines('who', subject.note ? [Words.upper(Words.short(Words.described(subject.note)))] : []),
+      ...ZxPlay.said(t.lines, ZxPlay.heard, frame.screen), ...ZxPlay.lines('line', [joins, ware].filter((l): l is string => !!l))];
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
       ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),
@@ -156,8 +169,10 @@ export class ZxPlay {
   }
   static readonly heard = 6;
   // The exchange's last lines, those since the company last spoke its answer.
-  static said(lines: readonly { text: string; kind: string }[], heard: number): ZxLine[] {
-    return ZxTold.answered(lines.map(l => ({ text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : l.text),
-      kind: l.kind })), heard);
+  static said(lines: readonly TalkLine[], heard: number, screen?: Screen): ZxLine[] {
+    return ZxTold.answered(lines.map((l, i) => {
+      const heading = TalkLines.heading(l, lines[i - 1], screen);
+      return { text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : heading ? `${heading}: ${l.text}` : l.text), kind: l.kind };
+    }), heard);
   }
 }

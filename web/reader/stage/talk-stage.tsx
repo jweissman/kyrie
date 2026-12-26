@@ -4,7 +4,7 @@ import { DigitSettle } from '../digit-settle';
 import type { Talk } from '../../../src/presentation/attending';
 import type { Choice } from '../../../src/presentation/choice-list';
 import type { ReaderApp } from '../reader-app';
-import type { TalkLine } from '../../../src/frame/talk-lines';
+import { TalkLines, type TalkLine } from '../../../src/frame/talk-lines';
 import { Typography } from '../../../src/presentation/typography';
 import { RecruitSaid } from '../../../src/presentation/recruit-said';
 import { Words } from '../../../src/presentation/words';
@@ -15,7 +15,6 @@ import { TalkFocus } from '../../../src/presentation/talk-focus';
 import { MenuTree } from '../../../src/frame/menu-tree';
 import { TalkQuestion, type TalkAsked } from '../../../src/frame/talk-question';
 import { TradeQuestion } from '../../../src/frame/trade-question';
-import { AimNear } from '../aim-near';
 import { Guidance } from '../guidance';
 import { Pip } from './pip';
 import { Fold, type Leaf } from '../../../src/presentation/fold';
@@ -35,15 +34,6 @@ import type { Promoted } from '../../../src/presentation/glance-types';
 // (an instrumented session spent four of its ten scrolls reaching "Take your leave": the play-structure
 // investigation's PT-42). Nothing else on the stage: the place is where you left it.
 export class TalkStage {
-  // A new aim as said in talk: taken up where it is to hand, noted where it is further off (see AimNear).
-  // Known by the aim's id, never by its words (AR-05): a line of an aim with none is a new aim.
-  static aimed(app: ReaderApp | undefined, line: { aim?: string }): string {
-    const screen = app?.state.frame?.screen;
-    if (!screen || !line.aim) { return 'A new aim'; }
-    // A place's own aim folded into an aim held for it is what is known of that place, not an aim of its own.
-    if (!screen.aims?.some(a => a.id === line.aim)) { return 'Of your aim'; }
-    return AimNear.near(screen, { id: line.aim }) ? 'A new aim' : 'Noted, further off';
-  }
   // at: the page of its topics to draw where it is not the one the engine's question is on (a census reads each page
   // as the page draws it): the question asked again at that page.
   // Everything drawn is the engine's question (OR-1451: MenuTree.question, the frame's): what has passed, what has
@@ -220,14 +210,13 @@ export class TalkStage {
       // Things learned together are one "You know now", a line each: four of them, each under its own label, had
       // filled the room for talk, and only the first label was in view (Mission 20's fourth round, E 34).
       // By what the label says, given or not: notes from the engine carry "You know now" as theirs (round 5's three).
-      const prior = lines[i - 1], label = (x: TalkLine) => x.label ?? 'You know now';
-      const more = l.kind === 'learned' && prior?.kind === 'learned' && label(l) === label(prior);
+      const heading = TalkLines.heading(l, lines[i - 1], app?.state.frame?.screen);
       return ended ? <div key={i}><Moments.SeenThrough ended={ended} ready={ready} /></div>
         : levelled ? <Moments.Levelled key={i} levels={[levelled]} />
         : l.roll || l.kind === 'roll' ? null
         : l.kind === 'learned' || l.kind === 'aim'
-          ? <p key={i} className={`line learned ${l.kind}${more ? ' more' : ''}`}>
-            {!more && <b>{l.label ?? (l.kind === 'aim' ? TalkStage.aimed(app, l) : 'You know now')}</b>}
+          ? <p key={i} className={`line learned ${l.kind}${heading ? '' : ' more'}`}>
+            {heading && <b>{heading}</b>}
             <Told.Said text={l.text} /></p>
           : <p key={i} ref={i === replied ? answer : undefined} className={`line ${l.kind}`}>
             <Told.Said text={l.text} /></p>;
@@ -250,10 +239,7 @@ export class TalkStage {
         <p className="summary">{Typography.curl(Words.upper(RecruitSaid.summary(r, coin)))}</p>
         {r.sheet.persona && <p className="like">{Typography.curl(r.sheet.persona.like)}</p>}
         <p className="bearing">{Typography.curl(RecruitSaid.fight(r) ?? '')}</p>
-        {(r.sheet.skills.length > 0 || r.techniques.length > 0) && <p className="skills-line">{Typography.curl([
-          r.sheet.skills.some(s => !s.means)
-            ? `Knows ${r.sheet.skills.filter(s => !s.means).map(s => s.name.toLowerCase()).join(', ')}.` : '',
-          r.techniques.length ? `Can ${r.techniques.map(x => x.name.toLowerCase()).join(', ')}.` : ''].filter(Boolean).join(' '))}</p>}
+        {RecruitSaid.knows(r) && <p className="skills-line">{Typography.curl(RecruitSaid.knows(r)!)}</p>}
       </section>
     );
   }

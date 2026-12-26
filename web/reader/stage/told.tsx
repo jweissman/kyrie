@@ -8,7 +8,7 @@ import { Typography } from '../../../src/presentation/typography';
 import { ToldLines } from '../../../src/presentation/told-lines';
 import { Words } from '../../../src/presentation/words';
 import { Noted, type Note } from '../../../src/presentation/noted';
-import { AimNear } from '../aim-near';
+import { AimNear } from '../../../src/presentation/aim-near';
 import { MenuModel } from '../../../src/frame/menu-model';
 import { Moments } from './moments';
 import { Panorama } from './panorama';

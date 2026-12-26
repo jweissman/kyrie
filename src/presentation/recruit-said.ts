@@ -21,6 +21,12 @@ export class RecruitSaid {
       `armour class ${b.armour}${b.worn ? `, ${b.worn}` : ''}`,
       `${b.hp < b.maxHp ? `${b.hp} of ` : ''}${b.maxHp} hit points`].join(' · ');
   }
+  // What they know and can do: "Knows lore, woodcraft. Can shoot, call animal companion."
+  static knows(r: Recruit): string | undefined {
+    const skills = r.sheet.skills.filter(s => !s.means).map(s => s.name.toLowerCase());
+    return [skills.length ? `Knows ${skills.join(', ')}.` : '', r.techniques.length
+      ? `Can ${r.techniques.map(t => t.name.toLowerCase()).join(', ')}.` : ''].filter(Boolean).join(' ') || undefined;
+  }
   // "Carlin would join the company: a human ranger of level 1, asking 6 coin. Can shoot, call animal companion. Carlin
   // walks toward the noise, but he pays his debts a little late."
   static line(name: string, r: Recruit, coin: number): string {

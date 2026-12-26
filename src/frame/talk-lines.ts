@@ -6,6 +6,8 @@ import type { Typed } from '../presentation/line-moments';
 import { Sentences } from '../presentation/sentences';
 import { AimSaid } from '../presentation/aim-said';
 import { Typography } from '../presentation/typography';
+import { AimNear } from '../presentation/aim-near';
+import type { Screen } from '../presentation/screen-types';
 
 // One line of a conversation as it is kept on the page: what the company said, what was said back or done, what it
 // came to know, and what it paid or was given.
@@ -64,6 +66,24 @@ export class TalkLines {
     ...aims.map(a => ({ kind: 'aim' as const, text: a.text, aim: a.id }))]
       .filter(n => n.kind !== 'aim' || !this.offered(frame, n.text));
     return [...greeting, ...you, ...told, ...this.spare(told, notes)];
+  }
+  // What a line of a talk is, said over it: what came to be known, or an aim, by its own label (Noted.labels) or by how
+  // the aim stands; none of any other line, nor of a thing learned under the same words as the one before it (things
+  // learned together are one "You know now": Mission 20's fourth round, E 34). The painted page's alone until OR-11907.
+  static heading(line: TalkLine, prior?: TalkLine, screen?: Pick<Screen, 'aims' | 'path'>): string | undefined {
+    if (line.kind !== 'learned' && line.kind !== 'aim') { return undefined; }
+    const said = this.label(line, screen);
+    return line.kind === 'learned' && prior?.kind === 'learned' && said === this.label(prior, screen) ? undefined : said;
+  }
+  private static label(l: TalkLine, screen?: Pick<Screen, 'aims' | 'path'>): string {
+    return l.label ?? (l.kind === 'aim' ? this.aimed(l, screen) : 'You know now');
+  }
+  // An aim taken up, by how it stands: the company's own, near or far off.
+  static aimed(line: { aim?: string }, screen?: Pick<Screen, 'aims' | 'path'>): string {
+    if (!screen || !line.aim) { return 'A new aim'; }
+    // A place's own aim folded into an aim held for it is what is known of that place, not an aim of its own.
+    if (!screen.aims?.some(a => a.id === line.aim)) { return 'Of your aim'; }
+    return AimNear.near(screen, { id: line.aim }) ? 'A new aim' : 'Noted, further off';
   }
   // Where they came to the company in the course of what it did (Focusing.comer): what it did, the place it did it in
   // by the first thing now seen there, and then their coming and what they say. The rest that is seen is the place's
