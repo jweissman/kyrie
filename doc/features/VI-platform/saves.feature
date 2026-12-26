@@ -95,6 +95,36 @@ Feature: Saving and loading
     In: a play service stopped as it writes
     Test: killed at any moment, has kept every hour it answered and at most the one it was at
 
+  @OR-12121 @P1 @requirement
+  Scenario: What a room has had installed in it is written once, and by no command after
+    Spec: test/room-installs.test.ts
+    In: what is installed in a room of the play service after it is opened
+    Test: is written once, for that room alone, and each room goes on from the files as if never put down
+    Wanted: What a room has had installed since it was opened is kept beside the country, by its digest, and the room's
+      file names it: written before the room that names it and never written over, a new installation making a new one and
+      moving that room's reference alone. A country drawn beyond a march had been its room's own, 8 MB written again by
+      every command after it (OR-7740) | the lead, from a review the owner passed on, 26 December, whose first ask is the
+      save boundary
+    Status: closed (26 Dec, installed-1226): `installed/<room>.<digest>.json` is the room's country as it has grown,
+      its module, its definition and its facts told apart from the country it was opened in (RoomInstalls, RoomGround). A
+      room writes one when what is installed in it changes, its opening among them, and a command after it writes the facts
+      that have changed since. On s0, a life at the start and one an hour after a march that drew the country beyond,
+      each an hour waited, medians of 25 in five processes a side, the sides in turn (`bun
+      scripts/performance/room-writes.ts`): written by a command 2.66 MB -> 0.92 at the start, 10.94 -> 1.08 after the
+      march; the room put into words 57 ms -> 25, and 156 -> 41; the command answered in 216 ms -> 155, and 407 -> 184.
+      The command that marches writes 10.9 MB as it did. A process begun again answers in 1.97 s and 1.86 at the start,
+      1.94 and 2.02 after the march (five a side), its room read in 0.27 and 0.36 s of that: the digest is asked now
+    How: one no room names any more goes once its own room has moved on and is on the disk, with whatever a stop left for
+      that room; it is one room's by name, so that no other room is asked. test/room-installs holds that, a stop at either
+      file, a purchase answered once across a restart, and rooms of versions 1 and 2 still read; test/room-country-lives
+      two lives in one country with the same acts offered as if never put down
+    When: M22-beta, Instruments
+
+  Scenario: A room stopped as something is installed in it stands as it did, what was bought there bought once
+    Spec: test/room-installs.test.ts
+    In: what is installed in a room of the play service after it is opened
+    Test: and stopped before the room names it, leaves the room as it last stood, a purchase there made once
+
   @OR-7740 @P1 @requirement
   Scenario: Two people share one authoritative private campaign remotely
     Wanted: One authenticated play-service boundary used by local JSONL, HTTP and MCP; durable explicit session ids,
@@ -109,12 +139,9 @@ Feature: Saving and loading
       countries they are opened in (CountryCache, test/two-rooms-country), and each country is kept once beside them, by
       the digest of what it is, a room's file its own life alone (RoomCountries, KeptApart; test/room-files,
       test/room-country-lives): on s0 2.6 MB a room beside one country of 18.8, where each room was 21.4, and a later
-      command 0.15 s where it was 0.8 (26 Dec, `bun scripts/performance/rooms.ts`). Next: a country beyond a march, drawn
-      in play, is its room's own, 8 MB written by every command after it; and half of a new room's file is the facts
-      projected as a company comes in, the same for every life there. And a restart: restoring a room is 1.0 to 1.1 s of
-      the 2.1 to 2.6 it takes to be answered (`rooms.ts --openings`), over a third of it every creature's facts worked out
-      again to check the ones the same build wrote, which a room known to be as it was written need not be asked (its
-      country is known by its digest already; its own file is not)
+      command 0.15 s where it was 0.8 (26 Dec, `bun scripts/performance/rooms.ts`). What is installed in a room after, a
+      country beyond a march among it, is written once too (OR-12121). Next: a restart, whose restore is 1.0 to 1.1 s of
+      the 2.1 to 2.6 a room takes to be answered (OR-12120)
     Sources: doc/architecture/play-service.md; the owner, 25 Dec
 
   @OR-11597 @P3 @direction

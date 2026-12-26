@@ -5,7 +5,9 @@ import type { SessionCheckpoint } from '../../session/play-session';
 import { Costs } from '../../costs';
 import { KeptFile } from './kept-file';
 import { RoomCountries } from './room-countries';
-import type { RoomCountry, RoomSave } from './room-country';
+import type { RoomSave } from './room-country';
+import { RoomGround, type RoomPart } from './room-ground';
+import { RoomInstalls } from './room-installs';
 
 export interface ServiceManifest {
   name?: string;
@@ -60,10 +62,10 @@ export interface Suggestion {
   id: string; by: string; revision: number; intent: string; actionId?: string; category: 'intention';
 }
 export interface StoredResponse { operation: string; response: unknown; fingerprint?: string }
-// country: the one its room was opened in, where its repository keeps countries apart from rooms.
+// country: what its room was opened in and has had installed there, where its repository keeps those apart from rooms.
 export interface StoredSession {
   version: 1;
-  country?: RoomCountry;
+  country?: RoomGround;
   id: string;
   createdAt: string;
   updatedAt: string;
@@ -77,10 +79,11 @@ export interface StoredSession {
   requests: Record<string, StoredResponse>;
 }
 
-// A room's own file: its life alone, and the country it needs by its digest (RoomCountries). One of version 1 is the
-// whole room, its world with it, as every room was kept until 26 December: it is read as it is.
-type KeptRoom = Omit<StoredSession, 'version' | 'country' | 'checkpoint'> & { version: 2; country: string;
-  checkpoint: Omit<SessionCheckpoint, 'save'> & { save: RoomSave } };
+// A room's own file: its life alone, and what it needs by its digest, the country it is in (RoomCountries) and what was
+// installed there (RoomInstalls), where anything was. One of version 2 holds the last itself, and one of version 1 is
+// the whole room, its world with it, as every room was kept until 26 December: each is read as it is.
+type KeptRoom = Omit<StoredSession, 'version' | 'country' | 'checkpoint'> & { version: 2 | 3; country: string;
+  installed?: string; checkpoint: Omit<SessionCheckpoint, 'save'> & { save: RoomSave } };
 
 export interface SessionSummary {
   id: string;
@@ -100,16 +103,20 @@ export interface SessionRepository {
   // checkpoint), which plays on once this is done.
   write(session: StoredSession): Promise<void>;
   // The country a room is opened in, as it was prepared, kept for the room to be written against.
-  country?(prepared: Campaign): Promise<RoomCountry>;
+  country?(prepared: Campaign): Promise<RoomGround>;
 }
 
 export class FileSessionRepository implements SessionRepository {
   private summaries?: Map<string, SessionSummary>;
   static readonly idPattern = /^(?!index$)[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
   private readonly countries: RoomCountries;
-  constructor(readonly directory: string) { this.countries = new RoomCountries(directory); }
-  country(prepared: Campaign): Promise<RoomCountry> {
-    return Costs.timed('room kept', () => this.countries.of(prepared));
+  private readonly installs: RoomInstalls;
+  constructor(readonly directory: string) {
+    this.countries = new RoomCountries(directory);
+    this.installs = new RoomInstalls(directory);
+  }
+  country(prepared: Campaign): Promise<RoomGround> {
+    return Costs.timed('room kept', async () => new RoomGround(await this.countries.of(prepared)));
   }
   private path(id: string): string {
     if (!FileSessionRepository.idPattern.test(id)) { throw new Error('Session ids use 1-64 letters, digits, _ or -'); }
@@ -133,30 +140,38 @@ export class FileSessionRepository implements SessionRepository {
   }
   read(id: string): Promise<StoredSession | undefined> { return Costs.timed('room read', () => this.found(id)); }
   private async found(id: string): Promise<StoredSession | undefined> {
-    const path = this.path(id), text = await readFile(path, 'utf8').catch((error: unknown) => {
-      if (KeptFile.absent(error)) { return undefined; }
-      throw error;
-    });
+    const text = await KeptFile.text(this.path(id));
     if (text === undefined) { return undefined; }
     const kept = JSON.parse(text) as StoredSession | KeptRoom;
     if (kept.version === 1) { return kept; }
-    const country = await this.countries.read(kept.country), { checkpoint } = kept;
-    return { ...kept, version: 1, country, checkpoint: { ...checkpoint, save: country.whole(checkpoint.save) } };
+    const { installed, checkpoint, ...room } = kept, on = await this.countries.read(kept.country);
+    const country = new RoomGround(on, installed ? await this.installs.read(id, installed, on) : undefined);
+    return { ...room, version: 1, country, checkpoint: { ...checkpoint, save: country.whole(checkpoint.save) } };
   }
   write(session: StoredSession): Promise<void> { return Costs.timed('room kept', () => this.put(session)); }
+  // What was installed in the room since it was last written goes to the disk before the room that names it, and what
+  // it had before is cleared once the room is there: a stop anywhere between leaves a room that can be opened.
   private async put(session: StoredSession): Promise<void> {
-    const path = this.path(session.id), text = `${JSON.stringify(FileSessionRepository.kept(session))}\n`;
-    const summary = FileSessionRepository.summary(session);
+    const { id, country } = session, path = this.path(id), part = country?.apart(session.checkpoint.save);
+    const kept = part ? FileSessionRepository.kept(session, part) : session;
+    const text = `${JSON.stringify(kept)}\n`, summary = FileSessionRepository.summary(session);
     await mkdir(this.directory, { recursive: true });
+    if (part?.text) { await this.installs.keep(id, part.on.digest, part.text); }
     await KeptFile.write(path, text);
-    this.summaries?.set(session.id, summary);
+    if (part && country!.moved(part)) { await this.cleared(id, country!.names(part)); }
+    this.summaries?.set(id, summary);
     // A failed index refresh cannot uncommit the file already renamed above. Restart scans the session files.
     await this.refresh().catch(() => console.warn(JSON.stringify({ event: 'index_refresh_failed' })));
   }
-  private static kept(session: StoredSession): StoredSession | KeptRoom {
-    const { country, checkpoint } = session;
-    return country ? { ...session, version: 2, country: country.digest,
-      checkpoint: { ...checkpoint, save: country.apart(checkpoint.save) } } : session;
+  private static kept(session: StoredSession, part: RoomPart): KeptRoom {
+    const installed = session.country!.names(part);
+    return { ...session, version: 3, country: session.country!.country.digest, ...installed ? { installed } : {},
+      checkpoint: { ...session.checkpoint, save: part.save } };
+  }
+  // The room is written already, so that one not cleared is only room on the disk, until the next time.
+  private async cleared(id: string, installed?: string): Promise<void> {
+    await this.installs.clear(id, installed)
+      .catch(() => console.warn(JSON.stringify({ event: 'installs_not_cleared' })));
   }
   private async refresh(): Promise<void> {
     const sessions = await this.list();

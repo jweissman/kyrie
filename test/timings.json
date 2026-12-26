@@ -2971,6 +2971,7 @@
     "test/adventures-led.test.ts": 18000,
     "test/stage-ledger.test.ts": 900,
     "test/small/typed-placement.test.ts": 1070,
-    "test/plan-guests.test.ts": 20
+    "test/plan-guests.test.ts": 20,
+    "test/room-installs.test.ts": 6000
   }
 }

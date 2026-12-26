@@ -8,8 +8,9 @@ import { PlaySession } from '../src/session/play-session';
 import { RoomShelf } from './support/room-shelf';
 
 // Two lives in one prepared country, kept as rooms (OR-7740; CountryCache, RoomCountries): what joins one of them, as
-// it comes in or long after, is its own file's, and never the country's nor the other's. The fells are the country, and
-// the outlaws' hold and folk what joins (as in test/small/country-checked).
+// it comes in or long after, is its own, kept once beside its file (RoomInstalls, OR-12121), and never the country's
+// nor the other's. The fells are the country, and the outlaws' hold and folk what joins (as in test/small/
+// country-checked).
 const source = NodeBundleSource.shared, seed = 'room-lives', shelf = new RoomShelf();
 async function outlaws(campaign: Campaign, id: string) {
   const { modules } = await ModuleBundle.campaign('test/fixtures/fells/outlaws.campaign.json', source,
@@ -32,18 +33,22 @@ describe('two lives kept in one country', () => {
     await shelf.keep('a', a, await shelf.repository.country(prepared));
     const [country] = shelf.countries as [string], once = shelf.written(country);
     await shelf.keep('b', b, await shelf.repository.country(b.cameInto!));
-    expect(shelf.files).toEqual(['a.json', 'b.json', country]);
-    expect(['a.json', 'b.json', country].map(f => /fellHold/.test(shelf.text(f)))).toEqual([true, false, false]);
-    // Taken up from the files, the first is given the folk as well: it is as one never put down, and still but its own
-    // part is written.
-    const again = await shelf.opened('a'), size = shelf.text('a.json').length;
+    const [hold] = shelf.installed as [string];
+    expect(shelf.files).toEqual(['a.json', 'b.json', country, hold]);
+    expect([country, hold, 'b.json'].map(f => /fellHold/.test(shelf.text(f)))).toEqual([false, true, false]);
+    expect(shelf.own('a.json')).toEqual([]);
+    // Taken up from the files, the first is given the folk as well: it is as one never put down, and what it has now is
+    // written in place of what it had.
+    const again = await shelf.opened('a');
     expect(text(again.campaign)).toBe(text(a));
     for (const c of [again.campaign, a]) { await outlaws(c, 'fellFolk'); }
     await shelf.keep('a', again.campaign, again.country);
     const [a2, b2] = [await shelf.opened('a'), await shelf.opened('b')];
     expect([text(a2.campaign) === text(a), text(b2.campaign) === text(b)]).toEqual([true, true]);
     expect([names(a2.campaign), names(b2.campaign)]).toEqual([['fellHold', 'fellFolk'], []]);
-    expect(shelf.text('a.json').length - size).toBeLessThan(shelf.text(country).length / 4);
+    const offered = (c: Campaign) => c.offered().map(o => o.id);
+    expect([offered(a2.campaign), offered(b2.campaign)]).toEqual([offered(a), offered(b)]);
+    expect([shelf.own('a.json'), shelf.installed.length, shelf.installed.includes(hold)]).toEqual([[], 1, false]);
     expect([shelf.countries, shelf.written(country)]).toEqual([[country], once]);
     // And a country gone from beside its rooms is put back by the next life begun in it, the same.
     shelf.remove(country);

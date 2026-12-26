@@ -56,7 +56,7 @@ export class Campaign implements WatchHost {
     if (saved) {
       // Its own kinds first: the company carries things of them, in a page that may have played nothing yet.
       this.vocabulary.install(saved.module.catalog); this.definition = SavedSchemas.read(saved);
-      this.committed = new CommittedWorld(SavedDeclarations.read(saved.module), true);
+      this.committed = new CommittedWorld((this.inputs = new SavedDeclarations()).read(saved.module), true);
       this.creatures = CreatureStore.fromKinds(saved.module.catalog, saved.creatures);
       this.current = saved.state; this.record = new CommandRecord(this, saved.events); this.encounter = saved.encounter;
       this.observations = saved.observations;

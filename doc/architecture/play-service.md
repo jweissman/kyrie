@@ -333,23 +333,31 @@ evening. Allow startup time, particularly when planning a live demonstration. Th
 new loads above 1536 MiB. Request bodies stop at 256 KiB. A 120 s HTTP deadline can end the response while
 work finishes. Synchronous engine work cannot be preempted by a timer. Fly's memory limit is the hard bound.
 Use this with invited participants. Monitor free space, save growth and latency. Rotate finished rooms to protected
-offline archives between restarts, each with the country it names.
+offline archives between restarts, each with the files it names.
 
 ### What is on the disk
 
-- `sessions/<room>.json` is one room's life: what was done and said there, where everyone stands, and whatever was
-  installed into its world for it (its company, a situation its host set up, a country beyond a march). A command writes
-  this file again and no other but `index.json`, which can be deleted.
+- `sessions/<room>.json` is one room's life: what was done and said there, where everyone stands, and what has changed
+  in its world. A command writes this file again and, unless it installs something, no other but `index.json`, which can
+  be deleted.
 - `sessions/countries/<digest>.json` is a country as it was prepared, before anyone came into it, named by the SHA-256
   of the file. Every room opened in it names it under `country`. It is written once, before the first of them, and never
   changed. A generated country is the same file whoever comes; an authored campaign's holds its company, so one opened
   with other people is another file. Nothing removes one yet: delete a country only when no room left names it.
-- Both are written beside their place, flushed and renamed, so a service stopped halfway leaves what stood before (and
+- `sessions/installed/<room>.<digest>.json` is that country as it has grown for one room, by what was installed in it
+  there: its company, a situation its host set up, a story come within reach, a country beyond a march. It holds what the
+  country's own file does not, and is named by the SHA-256 of itself; the room names it under `installed`, where it has
+  any. A command that installs something writes a new one, before the room's file, and no other command writes one. Once
+  the room names the new one the old is removed, with whatever else a stop left for that room; one that could not be is
+  logged (`installs_not_cleared`) and goes the next time. No two rooms share one. Take a room away by hand and take
+  `installed/<room>.*` with it.
+- All are written beside their place, flushed and renamed, so a service stopped halfway leaves what stood before (and
   perhaps a `.tmp` that nothing reads).
-- A room whose country is missing, or is not what its name says, is refused with the file's name, by `start_session`
-  too. Put the file back; nothing is drawn again in its place.
-- A room written before 26 December 2026 holds its world in the one file (`"version":1`). Its history and teleplay are
-  still read, and nothing converts it. As ever, only the build that wrote a room can play it on.
+- A room whose country, or what was installed in it, is missing or is not what its name says is refused with the file's
+  name, by `start_session` too. Put the file back; nothing is made again in its place.
+- A room written before 26 December 2026 holds its world in the one file (`"version":1`), and one written on that day may
+  hold what was installed in it (`"version":2`). Both are still read. As ever, only the build that wrote a room can play
+  it on.
 - A teleplay, a history and a checkpoint taken over `serve` hold no reference to these files, and neither do the
   browser's saves. A room's own file is the one that no longer stands alone.
 
@@ -381,14 +389,15 @@ title cards. [The Hub design](kyrhub-product-direction.md) gives the longer rele
 1. Pause writers. Finish combat and issue checkpoint. Save the player-visible last revision and digest. A fight
    is one uncommitted command until it resolves. A process crash during combat resumes before that fight.
 2. With the Machine running, use `umask 077` and
-   `fly ssh sftp get /data/sessions/merrow.json ./merrow.json -a "$APP"`, then its country, whose file is named by
-   `jq -r '"\(.country).json"' merrow.json`, from `/data/sessions/countries/` in the same way. Without it the room cannot
-   be opened. Back up every room to encrypted storage off the volume. These files hold private DM material.
+   `fly ssh sftp get /data/sessions/merrow.json ./merrow.json -a "$APP"`, then in the same way the files it names, without
+   which it cannot be opened: its country, `jq -r '"countries/\(.country).json"' merrow.json`, and what was installed in
+   it, where this prints a name: `jq -r 'select(.installed) | "installed/\(.id).\(.installed).json"' merrow.json`. Both
+   are under `/data/sessions/`. Back up every room to encrypted storage off the volume. These files hold private DM material.
    Fly snapshots are a second layer. The index is disposable and rebuilt from the rooms.
 3. Rehearse on an isolated copy using the original image and a new volume. Check resume, digest, dialogue and a
    duplicate command. A mismatched build refuses to resume. Never bypass that guard by editing a checkpoint.
 4. For production recovery, block client access, save a copy of the damaged file and keep the Machine running for
-   SFTP. Put the country back first if it is not there, under the same name. Then upload the room with
+   SFTP. Put the files it names back first if they are not there, under the same names. Then upload the room with
    `fly ssh sftp put ./merrow.json /data/restore.tmp -a "$APP"`. Use
    `fly ssh console -a "$APP" -C "sh -ec 'chmod 600 /data/restore.tmp && chown bun:bun /data/restore.tmp && mv /data/restore.tmp /data/sessions/merrow.json'"`.
    Restart immediately to clear any live session. Check the original revision and digest with a fresh client before

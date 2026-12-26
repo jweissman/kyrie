@@ -77,7 +77,7 @@ describe('a command\'s lineage', () => {
         functions: { given: installation + '_given' } })));
     expect(records).toHaveLength(8);
     const saved = JSON.parse(JSON.stringify(new SavedDeclarations().of({ ...m, semantic: records })));
-    const restored = SavedDeclarations.read(saved).semantic!;
+    const restored = new SavedDeclarations().read(saved).semantic!;
     expect(restored).toEqual(records);
     expect(restored.filter(r => r.kind === 'promise').map(r => r.reads.filter(n => n.endsWith('_given'))))
       .toEqual([['east_given'], ['west_given']]);

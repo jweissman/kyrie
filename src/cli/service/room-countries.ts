@@ -1,4 +1,4 @@
-import { mkdir, readFile, stat } from 'node:fs/promises';
+import { mkdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Campaign } from '../../campaign/campaign';
 import { KeptShape } from '../../kept/kept-shape';
@@ -7,7 +7,7 @@ import { RoomCountry } from './room-country';
 
 // The countries a play service's rooms were opened in, each kept once beside them (`countries/<digest>.json`) and named
 // by what is in it, however many lives are led there (OR-7740). One is on the disk before any room that names it, and
-// is never written over with another: what a room is given after is the room's own, in its own file. A room is opened
+// is never written over with another: what a room is given after is the room's own (RoomInstalls). A room is opened
 // with the very country it names or not at all, and never with one drawn again in its place.
 export class RoomCountries {
   // The last one asked for: a room opened in it again has it neither written out nor read.
@@ -29,7 +29,7 @@ export class RoomCountries {
     return country;
   }
   async read(digest: string): Promise<RoomCountry> {
-    if (!/^[0-9a-f]{64}$/.test(digest)) { throw KeptShape.refused('room', 'it does not say which country it is in'); }
+    if (!KeptFile.digest.test(digest)) { throw KeptShape.refused('room', 'it does not say which country it is in'); }
     const text = await this.text(digest), file = `countries/${digest}.json`;
     if (text === undefined) {
       throw KeptShape.refused('room', `the country it is in (${file}) is missing, and no other will do`);
@@ -39,10 +39,5 @@ export class RoomCountries {
     }
     return RoomCountry.read(text);
   }
-  private async text(digest: string): Promise<string | undefined> {
-    try { return await readFile(this.path(digest), 'utf8'); } catch (error) {
-      if (KeptFile.absent(error)) { return undefined; }
-      throw error;
-    }
-  }
+  private text(digest: string): Promise<string | undefined> { return KeptFile.text(this.path(digest)); }
 }
