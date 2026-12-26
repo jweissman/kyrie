@@ -2959,6 +2959,7 @@
     "test/two-rooms.test.ts": 3600,
     "test/watch-unplayed.test.ts": 3700,
     "test/small/spectrum-unkept.test.ts": 570,
-    "test/small/both-dresses.test.ts": 1015
+    "test/small/both-dresses.test.ts": 1015,
+    "test/small/journey-round-a-foe.test.ts": 2400
   }
 }
