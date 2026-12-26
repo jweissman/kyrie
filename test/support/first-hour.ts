@@ -69,7 +69,7 @@ export class FirstHour {
   }
   // Words to a band that could fail, as the page offers them ("Ask the robbers' captain to let you by · an even
   // chance").
-  static readonly words = /^(Ask .+ to let you by|Warn .+ off|Tell .+ you are after the same thing)\b/;
+  static readonly words = /^(Ask .+ to let you by|Warn .+ off|Pretend to .+ you are after the same thing)\b/;
   // failing: whether words to a band the page leads with fail, whatever the die would say (OR-2091: the robbers'
   // captain's parley, led at an even chance, had killed a thief and a monk when it failed).
   static async walk(calling: string, moves = 40, failing = false, seed = this.seed): Promise<Hour> {

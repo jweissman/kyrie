@@ -35,6 +35,8 @@ describe('Conflict › A band answered more ways than one', () => {
   });
   it('lied to (seed p3), lets the tunnel slip, and after a night falls on the company when it comes back', async () => {
     const t = await start('p3');
+    // The row says that it is a lie, before it is tried as one (OR-11893).
+    expect(offered(t).find(c => c.command === 'pass_off(t__cap)')!.label).toStartWith('Pretend to the');
     await t.perform('pass_off(t__cap)');
     expect(knows(t)).toBe(true);
     await t.perform('go(t__den_hall,t__hall)');

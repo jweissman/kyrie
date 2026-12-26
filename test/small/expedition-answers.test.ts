@@ -11,11 +11,11 @@ const row = (command: string, label: string) => ({ command, label });
 describe('the expeditions\' answers', () => {
   it('speak at the best odds the page gives, and ask what a band that lets them be knows', () => {
     const even = [row('face_down(cap)', 'Warn the captain off · an even chance · one try'),
-      row('pass_off(cap)', 'Tell the captain you are after the same thing · an even chance · one try'),
+      row('pass_off(cap)', 'Pretend to the captain you are after the same thing · an even chance · one try'),
       row('talk_round(cap)', 'Ask the captain to let you by · an even chance · one try')];
     expect(QuantityExpeditions.words(even, new Set())).toBe('talk_round(cap)');
     const lie = [row('talk_round(cap)', 'Ask the captain to let you by · unlikely · one try'),
-      row('pass_off(cap)', 'Tell the captain you are after the same thing · likely · one try')];
+      row('pass_off(cap)', 'Pretend to the captain you are after the same thing · likely · one try')];
     expect(QuantityExpeditions.words(lie, new Set())).toBe('pass_off(cap)');
     expect(QuantityExpeditions.words([row('talk_round(cap)', 'Ask the captain to let you by · beyond you')],
       new Set())).toBeUndefined();

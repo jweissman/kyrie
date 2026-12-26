@@ -14,6 +14,10 @@ import { Stones } from './stones';
 import { DeepPlacement } from './deep-placement';
 
 interface Riddle { question: string; answer: string; kind: string }
+type Hoard = [string, string, string];
+type Device = NonNullable<DeepPurpose['devices']>[number];
+// What a site deals its rooms, by the room (DeepRooms.dealt).
+export type DealtRooms = Map<string, { hoard?: Hoard; device?: Device }>;
 
 // What one room of a deep site holds, as Kyr: whoever lives there (with their aspect, and fewer and stronger when
 // they are an elite); the trap on the way in; a riddle casket, Orsino's riddle of the depth's difficulty, which opens
@@ -35,10 +39,10 @@ export class DeepRooms {
   static readonly paid: Record<string, string> = { easy: 'minor', medium: 'minor', hard: 'major', deadly: 'grand' };
   // key: the site's, the world's own in it, by which each room's draws are made with the room's id (DR-013; OR-11175).
   static lines(c: DeepContent, at: { site: string; key: string; purpose: DeepPurpose; first?: string;
-    fragment?: Fragment }): string[] {
-    const r = c.room, key = `${at.key}:${r.id}`;
+    fragment?: Fragment; dealt?: DealtRooms }): string[] {
+    const r = c.room, key = `${at.key}:${r.id}`, { hoard, device } = at.dealt?.get(r.id) ?? {};
     return [...c.dwellers ? this.dwellers(c.dwellers, r.id) : [],
-      ...c.dwellers ? this.device(r.id, { level: c.dwellers.level, purpose: at.purpose, key }) : [],
+      ...c.dwellers && device ? this.placed(device, r.id, c.dwellers.level) : [],
       ...c.trap ? RegionMarvels.snare({ id: c.room.id, way: c.trap.way.id, trap: c.trap.trap, under: !c.room.open })
         : [],
       ...c.riddle ? this.casket(r.id, { difficulty: c.riddle, purpose: at.purpose, key }) : [],
@@ -48,7 +52,7 @@ export class DeepRooms {
       ...(c.treasure?.stones ?? []).flatMap((g, n) => this.section('stone', { room: r.id, n: String(n), kind: g.kind,
         name: this.q(g.name), type: g.type, worth: String(g.worth), text: this.q(g.text) })),
       ...c.treasure?.coin && DeepPlacement.coined.has(c.guide) 
-        ? this.coins(r.id, c.treasure.coin, { key }) : [],
+        ? this.coins(r.id, c.treasure.coin, { key, ...hoard ? { pairs: [hoard] } : {} }) : [],
       ...c.special ? this.camp(r.id, { level: r.level, purpose: at.purpose, first: at.first === r.id }) : [],
       ...c.special ? this.left(r, key) : []];
   }
@@ -79,15 +83,31 @@ export class DeepRooms {
   static varied(this: void, ids?: string[]): string {
     return (ids ?? []).map(id => ` Variant ${id}.`).join('');
   }
-  // A device among the dwellers, as Orsino sets one in a fifth of its encounters, of the kind the place keeps (a tomb's
-  // charge, a temple's ward): a thing with its own acts, never someone to fight (OR-10873).
-  private static device(room: string, at: { level: number; purpose: DeepPurpose; key: string }): string[] {
-    const kinds = at.purpose.devices ?? [], draw = new Draw(`${at.key}:device`);
-    if (!kinds.length || !draw.chance(0.2)) { return []; }
-    return this.placed(kinds[Math.floor(draw.next() * kinds.length)]!, room, at.level);
+  // What each room of a site draws from a short list of looks, no look twice while the list has another: how its coin
+  // lies, and a device among its dwellers, as Orsino sets one in a fifth of its encounters, of the kinds the place has
+  // (a tomb's charge, a temple's ward): a thing with its own acts, never someone to fight (OR-10873), and none at all
+  // where every look is taken. Each room had drawn by itself, and one deep had told the same rotted pouch in three
+  // rooms and the same barricade in two (OR-11896). A room has its own draw where no room before it had the same.
+  static dealt(content: readonly DeepContent[], at: { key: string; purpose: DeepPurpose }): DealtRooms {
+    const hoards = new Set(this.hoards), devices = new Set(at.purpose.devices ?? []), dealt: DealtRooms = new Map();
+    for (const c of content) {
+      const key = `${at.key}:${c.room.id}`, d = new Draw(`${key}:device`), kinds = at.purpose.devices ?? [];
+      const coin = !!c.treasure?.coin && DeepPlacement.coined.has(c.guide);
+      const hoard = coin ? this.untold(this.hoards, hoards, new Draw(`${key}:coins`)) : undefined;
+      const device = c.dwellers && kinds.length && d.chance(0.2) ? this.untold(kinds, devices, d) : undefined;
+      if (!hoards.size) { this.hoards.forEach(h => hoards.add(h)); }
+      dealt.set(c.room.id, { ...hoard ? { hoard } : {}, ...device ? { device } : {} });
+    }
+    return dealt;
+  }
+  // One drawn of all, or where it is taken, one drawn of those left, which it is taken from.
+  private static untold<T>(all: readonly T[], left: Set<T>, draw: Draw): T | undefined {
+    const own = draw.pick([...all]), one = left.has(own) ? own : left.size ? draw.pick([...left]) : undefined;
+    if (one !== undefined) { left.delete(one); }
+    return one;
   }
   // One of them in a room, by its kind's section.
-  static placed(d: NonNullable<DeepPurpose['devices']>[number], room: string, level: number): string[] {
+  static placed(d: Device, room: string, level: number): string[] {
     const q = this.q;
     return this.section(d.kind, { id: `${room}_device`, room, label: q(d.label), seen: q(d.seen), the: d.label.replace(/^an? /, 'the '),
       called: d.label.replace(/^an? /, 'The '), harm: `${Math.min(6, 1 + Math.floor(level / 2))}d6` });
@@ -115,10 +135,10 @@ export class DeepRooms {
   }
   // How the coin left in a room lies there, each room its own way (one purse rotted through in nearly every room
   // of one barrow: the play-structure investigation's PT-15): the author's, in data/generation/deep/hoards.json.
-  static readonly hoards = table.hoards as [string, string, string][];
+  static readonly hoards = table.hoards as Hoard[];
   // Or a band's, with its own ways of lying (DeepCarried), drawn by its own key.
   static coins(room: string, coin: number,
-    own?: { id?: string; key: string; pairs?: [string, string, string][] }): string[] {
+    own?: { id?: string; key: string; pairs?: Hoard[] }): string[] {
     const [lying, gathered, name] = new Draw(own ? `${own.key}:coins` : `${room}:coins`).pick(own?.pairs ?? this.hoards);
     return this.section('coins', { id: own?.id ?? `${room}_coins`, room, lying, gathered, name, coin: String(coin),
       count: String(Counted.words[coin] ?? coin) });

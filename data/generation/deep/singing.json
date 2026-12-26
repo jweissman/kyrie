@@ -284,7 +284,8 @@
   },
   "rest": ["cantors"],
   "devices": [{"kind": "ward", "label": "a warding stone", "seen": "A warding stone stands in the middle of the floor, cut all over with marks. It hums, and a light held near it burns low."},
-    {"kind": "barricade", "label": "a barricade", "seen": "A barricade of benches and planks stands across half the room. There is space to go round it."}],
+    {"kind": "barricade", "label": "a barricade", "seen": "A barricade of benches and planks stands across half the room. There is space to go round it."},
+    {"kind": "barricade", "label": "a wall of hymn-boards", "seen": "Hymn-boards are piled across half the room, their numbers still hung on them. There is space to go round."}],
   "marks": {"name": "the marks round the cave's mouth", "unread": "Marks run round the smooth rim of the cave's mouth in the old script.", "read": "The marks are the makers' own, cut when the hall was first sung: who made it, and what they held.", "label": "Read the marks round the mouth"},
   "cache": {
     "role": "choir_hall",
