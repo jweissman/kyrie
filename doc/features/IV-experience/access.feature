@@ -70,3 +70,21 @@ Feature: Accessibility and readability
     Spec: test/features/interface/type-and-affordance.pin.test.ts
     In: Interface › Type and affordance on the paper
     Test: tells the one chosen in creation from the one considered, whether or not the keys are on it
+
+  @OR-141 @P2 @requirement
+  Scenario: One focus that the keys, a hand and a hold all move
+    Wanted: Three focus models on the page (split from OR-128): the keys' highlight (cursor, keyed), the browser's focus (a row focused by the hand or Tab), and a hold's own button (Hold.at), each moved by its own events; one model the keys, the hand and a hold all move
+    Status: open (20 Nov)
+    When: M22 steps 2-3
+
+  @UI-11 @P2 @requirement
+  Scenario: A screen reader's pass over the title, creation and a turn, its findings filed
+    Wanted: Access: no screen-reader pass; no map path without the canvas; title and creation ignore the keyboard; no clock shown except while moving; no "wait until"; free play by keys without images | UNT-117, UNT-218, BRF-36
+    Status: open · progress (19 Nov, audit): the title and creation take keys; waits until exist (data/rules/core.kyr); the stage says the part of day, sky and date. The map path without the canvas is against the owner's one-3D-map ruling (M19, 4 Nov) and is dropped; the Go lens lists the ways. Open: a screen-reader pass (none recorded); a keys-only walk with images off, as a spec · split (1 Dec, register-1201): a keys-only walk with images off is OR-6197; this row holds the screen-reader pass (none recorded)
+    When: M21, aesthetic
+
+  @OR-6197 @P2 @requirement
+  Scenario: A walk of the first hour by keys alone, with no picture drawn, is held by a spec
+    Wanted: No walk by keys alone with images off is held: free play by keys without images, as a spec | split from UI-11 (register-1201, 1 Dec); its sources: UNT-117, UNT-218, BRF-36
+    Status: open (1 Dec, register-1201, split from UI-11): as UI-11 said it (19 Nov, audit): open
+    When: M21, aesthetic

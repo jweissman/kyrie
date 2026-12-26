@@ -1690,3 +1690,15 @@ Feature: Rows, lenses and the frame
     Status: open (25 Dec): the painted client's key is mended for gold and red (test/small/press-twice); the contract
       across both is not written
     When: M22-beta, Game
+
+  @OR-9218 @P2 @direction
+  Scenario: Yourself says what it is for, by an icon and an act of its own
+    Wanted: Yourself unclear: what it does in practice is not said, and its icon is the calling's; reconceived, perhaps as a lens with an icon of its own and a clear act ("Gather your thoughts" the paradigm) | the owner, 21 December (asks/2026-12-16-rail-kinds.md)
+    Status: open (21 Dec): direction
+    When: M22-beta, Game
+
+  @UI-14 @P3 @requirement
+  Scenario: A ware says how many of its kind the company carries already
+    Wanted: Buying ignores what the company already carries | UNT-105
+    Status: open · progress (19 Nov, audit): a purchase of something worn says it beside what its buyer wears (src/ui/purchase-compare.ts on buy_item's row). Open: buy_item takes no account of what the company carries; nothing compares a carried-not-worn thing or a consumable (a second coil of rope); no spec holds the comparison (none names PurchaseCompare)
+    When: M21, playability
