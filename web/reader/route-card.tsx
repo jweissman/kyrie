@@ -7,8 +7,7 @@ import { MapMenu } from './map-menu';
 import { HexLand } from './hex-land';
 import { Words } from '../../src/presentation/words';
 import { Typography } from '../../src/presentation/typography';
-import { FictionalTime } from '../../src/time/fictional-time';
-import { Marks } from '../../src/presentation/marks';
+import { JourneyTold } from '../../src/frame/journey-told';
 
 type Way = ReturnType<typeof MapView.way>;
 type Fact = [label: string, value: string];
@@ -36,7 +35,7 @@ export class RouteCard {
         {context && <p className="rc-context">{Typography.curl(context)}</p>}
         {!over && <dl className="rc-facts">{RouteCard.facts(screen, chosen, way, context).map(([k, v]) => <div key={k}>
           <dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
-        {!over && RouteCard.warnings(screen, way).map(w => <p key={w} className="rc-warn">{Typography.curl(w)}</p>)}
+        {!over && (way.d ? JourneyTold.warnings(screen, way.d.minutes) : []).map(w => <p key={w} className="rc-warn">{Typography.curl(w)}</p>)}
         {!over && !way.d && !way.here && <p className="rc-how">{Typography.curl(RouteCard.unplanned(screen, chosen, way))}</p>}
         {/* The way itself, leg by leg, as the map worked it out: told whole on the card, never a fold of the page's own
             to open (OR-2081). */}
@@ -93,43 +92,22 @@ export class RouteCard {
     const cell = way.cell !== undefined ? Number(way.cell) : land.marks.find(m => m.id === chosen)?.cell
       ?? RouteCard.cell(region, region.within[chosen] ?? chosen);
     const cover = cell === undefined ? undefined : HexLand.covers[land.cover[cell] ?? ''];
-    const known = RouteCard.known(region, chosen);
-    return [...d ? [['Time', Words.upper(Words.span(d.minutes))] as Fact, ['Arrive', RouteCard.when(screen, d.minutes)] as Fact,
-      ...RouteCard.food(screen, d.minutes)] : [],
+    const known = RouteCard.known(region, chosen), food = d && JourneyTold.food(screen, d.minutes);
+    return [...d ? [['Time', Words.upper(Words.span(d.minutes))] as Fact, ['Arrive', JourneyTold.when(screen, d.minutes)] as Fact,
+      ...food ? [['Food', food] as Fact] : []] : [],
     ...cover && !way.here && ![context, way.name].some(t => t?.toLowerCase().includes((RouteCard.lands[cover] ?? cover).toLowerCase()))
       ? [['Land', RouteCard.lands[cover] ?? cover] as Fact] : [],
     ...known ? [['Known', known] as Fact] : []];
   }
   private static readonly lands: Record<string, string> = { meadow: 'Open fields', heath: 'Heath', wood: 'Woodland',
     fen: 'Wet ground', fell: 'Fellside', peak: 'Heights', sea: 'Sea', lake: 'Water' };
-  // When the company would come there, set out now: the hour, the day if not today, and after dark if so.
-  static when(screen: Screen, minutes: number): string {
-    const [day, time] = FictionalTime.at(screen.elapsed, minutes).split(', '), today = FictionalTime.at(screen.elapsed).split(', ')[0];
-    return `${time}${day === today ? '' : `, ${day!.toLowerCase()}`}`;
-  }
-  // The rations it would eat of those carried (see MapView.provision).
-  private static food(screen: Screen, minutes: number): Fact[] {
-    const e = screen.expedition, arrive = screen.elapsed + minutes / FictionalTime.minutesPerTick;
-    const meals = e.mealAt === undefined || arrive < e.mealAt ? 0 : 1 + Math.floor((arrive - e.mealAt) / MapView.day);
-    return meals ? [['Food', `${Words.many(meals, 'ration')} of the ${e.rations} you carry`]] : [];
-  }
-  // What would go wrong on the way, said apart: dark, hunger, weariness.
-  static warnings(screen: Screen, way: Way): string[] {
-    const d = way.d;
-    if (!d) { return []; }
-    const e = screen.expedition, arrive = screen.elapsed + d.minutes / FictionalTime.minutesPerTick;
-    const meals = e.mealAt === undefined || arrive < e.mealAt ? 0 : 1 + Math.floor((arrive - e.mealAt) / MapView.day);
-    return [...Marks.journey(screen.elapsed, d.minutes) ? ['You would come there after dark.'] : [],
-      ...meals > e.rations ? ['You have not food enough for the way, and would go hungry.'] : [],
-      ...e.weary ? ['You are weary, and would go on without sleep.'] : []];
-  }
   private static known(region: RegionChart, id: string): string | undefined {
     const state = region.land?.marks.find(m => m.id === id)?.state
       ?? (region.areas.find(a => a.id === id)?.visited ? 'visited' : undefined);
     return state && ({ visited: 'You have been there', seen: 'Seen, not visited', heard: 'Only by report' } as
       Record<string, string>)[state];
   }
-  private static unplanned(screen: Screen, chosen: string, way: Way): string {
+  static unplanned(screen: Screen, chosen: string, way: Way): string {
     const land = screen.region!.land!;
     if (way.go) { return 'Across the country you can see, the quickest way.'; }
     // Where the aim followed goes, and no road is known: said so, not left as a gold promise with nothing behind it.

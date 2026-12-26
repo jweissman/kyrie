@@ -13,8 +13,6 @@ import { PlaceFacets } from '../../src/presentation/place-facets';
 import { Fold } from '../../src/presentation/fold';
 import { Notices } from './notices';
 import { Typography } from '../../src/presentation/typography';
-import { FictionalTime } from '../../src/time/fictional-time';
-import { Marks } from '../../src/presentation/marks';
 import { Words } from '../../src/presentation/words';
 import { RouteCard } from './route-card';
 import { MapRows, type MapRow } from '../../src/presentation/map-rows';
@@ -167,26 +165,6 @@ export class MapView {
     if (e.key !== 'Escape' || !forget || app.state.help) { return; }
     e.stopPropagation(); forget();
   }
-  // When the company would come there, set out now, and whether after dark: the time a journey takes had been said,
-  // and not what it would cost of the day (the cold review's "expedition ledger").
-  static arrival(screen: Screen, minutes: number): string {
-    const [day, time] = FictionalTime.at(screen.elapsed, minutes).split(', '), today = FictionalTime.at(screen.elapsed).split(', ')[0];
-    const dark = Marks.journey(screen.elapsed, minutes) ? ', after dark' : '';
-    const said = `${time}${day === today ? '' : ` on ${day!.toLowerCase()}`}${dark}`;
-    return [`You would come there about ${said.replace(/\.$/, '')}.`, MapView.provision(screen, minutes)]
-      .filter(Boolean).join(' ');
-  }
-  // What the way would cost of the company's food and rest, as the rules have it: a ration at each mealtime it
-  // passes (a day apart), and going on weary (the owner's play of 10 November: travel said nothing of either).
-  static provision(screen: Screen, minutes: number): string {
-    const e = screen.expedition, arrive = screen.elapsed + minutes / FictionalTime.minutesPerTick;
-    const meals = e.mealAt === undefined || arrive < e.mealAt ? 0 : 1 + Math.floor((arrive - e.mealAt) / MapView.day);
-    const eat = !meals ? '' : e.rations >= meals
-      ? `You would eat ${meals === 1 ? 'a ration' : `${meals} rations`} on the way, of the ${e.rations} you carry.`
-      : `You would need ${meals === 1 ? 'a ration' : `${meals} rations`} on the way, and carry ${e.rations || 'none'}: you would go hungry.`;
-    return [eat, e.weary ? 'You are weary, and would go on without sleep.' : ''].filter(Boolean).join(' ');
-  }
-  static readonly day = 144;
   // Whether a place chosen is only heard of, its country not yet seen.
   private static heard(screen: Screen, chosen: string): boolean {
     return screen.region?.land?.marks.some(m => m.id === chosen && m.state === 'heard') ?? false;

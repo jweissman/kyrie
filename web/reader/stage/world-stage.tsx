@@ -26,6 +26,7 @@ import type { Attested } from '../../../src/presentation/attest';
 import { Fold } from '../../../src/presentation/fold';
 import { Standing } from '../../../src/ui/standing';
 import { PlaceStage } from './place-stage';
+import { JourneyTold } from '../../../src/frame/journey-told';
 import { SceneSurface } from './scene-surface';
 import { Raised } from './raised';
 import { Told } from './told';
@@ -298,10 +299,10 @@ export class WorldStage {
   // the company by unanswered, nightfall), else that something here is dangerous; never a chance the game does not
   // reckon (the owner, 4 November, night: no hidden way out of what is here by the map).
   static Stopped({ app, danger }: { app: ReaderApp; danger: boolean }) {
-    const travel = app.state.frame!.travel, risks = (WorldStage.onward(app)?.onward.c.marks ?? []).map(m => m.said);
+    const stopped = JourneyTold.stopped(app.state.frame!.travel), 
+      risks = (WorldStage.onward(app)?.onward.c.marks ?? []).map(m => m.said);
     return <>
-      {travel && !travel.arrived && <p className="about stopped">{Typography.curl(`On the way to ${travel.to}: `
-        + `${travel.stopped ?? 'the journey stops here'}.`)}</p>}
+      {stopped && <p className="about stopped">{Typography.curl(stopped)}</p>}
       {danger && <p className="about danger">{Typography.curl(risks.length
         ? `Something here is dangerous. Going on: ${risks.join('; ')}.` : 'Something here is dangerous.')}</p>}
       {danger && <p className="about">{WorldStage.flight()}</p>}
