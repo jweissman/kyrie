@@ -4,8 +4,8 @@ import { ProcessOpenings } from './process-openings';
 import type { ProcessSource, ProcessWait } from './process-view';
 
 // What it takes to open a thing that bars a way, from the state it is in: whether the company has it, and all that any
-// change of it asks for.
-export interface WayOpening { able: boolean; needs: readonly string[] }
+// change of it asks for; and the place it stands at, where that is said.
+export interface WayOpening { able: boolean; needs: readonly string[]; at?: string }
 
 // What bars a way now, as the world has it (OR-10374): the page, the aim's lead and what a place is shut by had each
 // worked it out. Whether the company has stood before it, and what it is told of it, are the player's.
@@ -46,7 +46,8 @@ export class WayBars {
     const changes = w.related('changeOf').filter(r => r.args[1] === thing).map(r => r.args[0]!)
       .filter(c => !state || w.test(ModuleWriter.call('changeFrom', c, state)));
     if (!changes.length) { return undefined; }
-    return { able: changes.some(c => w.test(ModuleWriter.call('equippedFor', party, c))),
+    const at = w.one('at', thing);
+    return { able: changes.some(c => w.test(ModuleWriter.call('equippedFor', party, c))), ...at ? { at } : {},
       needs: [...new Set(changes.flatMap(c => w.related('needs', c).map(r => r.args[1]!)))] };
   }
   // The way a rule opens, where it is one that does: a way that opens only while something holds (Passage … opening

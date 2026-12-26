@@ -54,9 +54,8 @@ export class Shut {
   // stands in a room it has not been to. The winding wheel is over the shaft, and at the shaft's foot, a crowbar in the
   // pack, the gold had gone to and fro for thirty presses to be let up by it (talirawe's thief, OR-11790).
   static workable(campaign: CampaignView, from: string, bar: string): boolean {
-    const party = campaign.playerActor ?? 'party', stands = campaign.world.one('at', bar);
-    return !!WayBars.opening(campaign, party, bar)?.able
-      && (!stands || stands === from || VisitedPlaces.of(campaign, party).has(stands));
+    const party = campaign.playerActor ?? 'party', { able, at } = WayBars.opening(campaign, party, bar) ?? {};
+    return !!able && (!at || at === from || VisitedPlaces.of(campaign, party).has(at));
   }
   // What the company would need to change it, where it has none: its changes from the state it is in, each asking
   // something the company does not meet.
