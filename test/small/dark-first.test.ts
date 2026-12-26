@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Glanced } from '../support/glanced';
+import { MenuTree } from '../../src/frame/menu-tree';
 
 // In the dark, the light first, before any danger (the laboratory, 15 November: beside the beetles in the dark the
 // four had led with "Attack", the lantern second, and a blind walker took the first and died).
@@ -31,5 +33,18 @@ describe('in the dark, beside a danger', () => {
     t.follow('spoil');
     await t.perform('go(t__cut,t__face)');
     expect(t.gold.map(a => a.why)).toEqual(['dark']);
+  });
+  // A torch bought for the deep was on no page of the dark stair: the four had the candle, packed before it, and the
+  // torch stood on the company's own page (careful-reader-v3-11, P90 to P94).
+  it('leads with the brightest light carried, and keeps the others among the place\'s own rows', async () => {
+    const ways = ['stair', 'gate'].map(w => `Place ${w} "the ${w}" is room underground.
+      Passage to_${w} "the low way" is passage between gallery and ${w}.`).join(' ');
+    const t = await Tiny.start(face.replace('Goal', `${ways} Goal`), { horizon: ['inhabitants', 'belongings'],
+      party: [{ name: 'Wynn', raceId: 'human', classId: 'ranger', gear: ['candle', 'torch'] }] as never });
+    const framed = MenuTree.framed(Glanced.of(t.session).frame());
+    const at = (page: number) => MenuTree.question(framed, { kind: 'place', page })!.place!;
+    const first = at(0), pages = Array.from({ length: first.page.own! }, (_, n) => at(n).rows.map(r => r.label));
+    expect(pages[0]![0]).toBe('Light a torch');
+    expect(pages.slice(1).flat()).toContain('Light a candle');
   });
 });

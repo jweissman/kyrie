@@ -223,8 +223,9 @@ export interface ItemRow {
   // was packed at the start, where from (the calling's kit, the background's), so a bundle of firewood is accounted
   // for (the owner, 9 November: "firewood in my inventory without understanding how or why").
   stow: 'worn' | 'supplies' | 'carried'; packed?: string;
-  // Using it brings light; and what it burns, where it is a lamp (the catalog's fuel).
-  light?: boolean; fuel?: string;
+  // Using it brings light, and how bright beside the others, 0 the brightest; and what it burns, where it is a lamp
+  // (the catalog's fuel).
+  light?: boolean; bright?: number; fuel?: string;
   // The light it gives by being about its bearer, said by whose it is (a card that burns in the dark: Charm.gives,
   // "Edith's Bonfire"; OR-7987), where it is wanted.
   shines?: string;

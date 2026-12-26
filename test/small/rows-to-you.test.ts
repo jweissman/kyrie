@@ -123,7 +123,8 @@ describe('the rows of a page', () => {
     const dark = yard(2).replace('is room outdoors.', 'is room underground.\n  Initially Assert unlit(yard).');
     const t = await Tiny.start(dark, { horizon: ['belongings', 'care'], party: [Rows.sibyl, Rows.bran] });
     const lights = Rows.of(t).filter(c => c.id.startsWith('light:')).map(c => c.label);
-    expect(lights).toEqual(['Light a candle', 'Bran: light a torch']);
+    // The brighter first, whoever carries it (Kindling).
+    expect(lights).toEqual(['Bran: light a torch', 'Light a candle']);
   });
   it('and the tallies of a fight say "you" of the one who plays, a card alone called by its name (OR-10998)', async () => {
     const t = await Tiny.start(`

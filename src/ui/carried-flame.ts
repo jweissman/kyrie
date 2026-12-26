@@ -9,6 +9,11 @@ import type { Screen } from '../presentation/screen-types';
 export class CarriedFlame {
   static readonly kinds: Record<string, NonNullable<Screen['expedition']['flame']>['kind']> = { lamplit: 'lantern',
     torchlit: 'torch', candlelit: 'candle', lit: 'conjured' };
+  // How bright a light would burn, by the condition its use lays, 0 the brightest: which is lit first of several.
+  static bright(status: string): number {
+    const order = Object.keys(this.kinds);
+    return order.includes(status) ? order.indexOf(status) : order.length;
+  }
   static of(view: PlayerSnapshot, unlit: boolean): Pick<Screen['expedition'], 'flame'> {
     const order = Object.keys(this.kinds), burning = unlit ? view.party.flatMap(m => m.conditions
       .filter(c => this.kinds[c]).map(c => ({ c, who: m.name, left: m.lasting?.[c] }))) : [];

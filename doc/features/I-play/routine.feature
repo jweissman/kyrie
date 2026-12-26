@@ -40,7 +40,7 @@ Feature: Routine in one act
     Wanted: In the dark, a light is offered once for each kind each of the company carries ("Odile: light a candle",
       "Odile: light a torch", "Reed: light a torch"), taking two or three of the four for one decision (cold round A1,
       T31, T36, T39, T73). The light is promoted only in the dark, so it is asked when it matters
-      (ChoiceList.lighting); what is asked is the remainder | the cold-play review's Wave 2 ("promote light decisions
+      (Kindling); what is asked is the remainder | the cold-play review's Wave 2 ("promote light decisions
       when darkness or remaining duration makes them consequential"), read against main, 28 November
     Status: open (28 Nov)
     How: acceptance: one light offered among the four in the dark, the one that burns longest and who carries it

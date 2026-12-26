@@ -97,7 +97,7 @@ export class Affordances {
     // The way back is led from danger only: from the dark it had led straight back into the ossuary the company had
     // just left its raiser in, and the follower went to and fro between them a hundred and fifty times. In the dark,
     // light is led with (see Promotion's dark); with nothing to light, the way up or out, toward the light.
-    // In the dark, nothing gives light when no one can light one (see ChoiceList.lighting).
+    // In the dark, nothing gives light when no one can light one (see Kindling).
     const back = losing || !!screen.warned, lightless = !!screen.dark && !scene.you.some(c => this.kind(c, r) === 'light');
     const threats = new Set(scene.subjects.filter(s => SceneModel.threat(s)).map(s => s.id));
     // Whom the place is about is led for that (see Keeper; OR-7260), their talk owed a place among the four.

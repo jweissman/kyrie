@@ -192,7 +192,7 @@ export class PlaceRest {
         tone: tones[lens as keyof typeof tones] ?? 'company', ...'disabled' in a && a.disabled ? { disabled: a.disabled } : {} }));
   }
   // What the engine offers to be done with a thing carried that the scene's rows do not hold (a torch lit by day,
-  // before going down; a scroll read on one of the company: the glance's offer, ChoiceList.lighting drawing a light
+  // before going down; a scroll read on one of the company: the glance's offer, Kindling drawing a light
   // only in the dark), among the company's own: the runner alone had offered them at the place (the focus-parity
   // baseline's "place row runner only: light_item", 4 December), where they belong to every client.
   private static readonly using = /^(use_item|light_item|light_lamp)\(/;
@@ -209,9 +209,10 @@ export class PlaceRest {
   }
   // An act done at the place, by what its action binds (its site), and none of the day's: the place's own, though it
   // names no thing there and so stands in the company's tone (OR-10650, OR-8658: a search, a notice read, the sky
-  // watched, a pile gathered up). What binds no place (a light put out, a wound tended) is the company's.
+  // watched, a pile gathered up). What binds no place (a light put out, a wound tended) is the company's; but a light
+  // for the dark the company stands in is the place's, which it would show.
   private static ofPlace(c: Choice): boolean {
-    return c.tone === 'company' && !!c.binds?.site
+    return !!c.kindles || c.tone === 'company' && !!c.binds?.site
       && !ChoiceKind.time.has(c.does ?? '') && !ChoiceKind.care.has(c.does ?? '');
   }
   private static rank(c: Choice): number {

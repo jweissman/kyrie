@@ -448,9 +448,10 @@ export class ScreenModel {
   // A condition that helps (a lit torch, a blessing, a ward) is told apart from one that hurts.
   private static boon(id: string): boolean { return ConditionSense.helps(id); }
   // A thing whose use brings light: its effect applies a condition that grants it (a torch, a lantern).
-  private static lights(use?: string): boolean {
-    const status = use && /^Apply (\w+) to/.exec(use)?.[1];
-    return !!status && !!ConditionSense.of(status)?.grants?.includes('light');
+  // How bright, 0 the brightest; none where it brings none.
+  private static lights(use?: string): { bright: number } | undefined {
+    const status = /^Apply (\w+) to/.exec(use ?? '')?.[1] ?? '';
+    return ConditionSense.of(status)?.grants?.includes('light') ? { bright: CarriedFlame.bright(status) } : undefined;
   }
   private static items(campaign: CampaignView, grouped: Grouped, entities: Map<string, Entity>): ItemRow[] {
     const state = campaign.readout;
@@ -460,11 +461,11 @@ export class ScreenModel {
       const kept = ItemUses.kept(catalog, i.definition, acts, carried);
       const plate = PresentationResources.itemPlates().kind(i.definition, catalog);
       const points = PresentationResources.readings().points(campaign.world, i.definition);
-      const mends = ItemUses.mends(catalog.use(i.definition));
+      const mends = ItemUses.mends(catalog.use(i.definition)), bright = this.lights(d.use);
       return { id: i.id, name: ItemCatalog.called(d, entities.get(i.id)?.name), kind: i.definition,
         description: ItemKnown.described(d), ...plate ? { plate } : {},
-        owner: c.id, ownerName: c.name, equipped: !!i.equipped, ...ItemStow.of(catalog, c, i, this.lights(d.use)),
-        ...(this.lights(d.use) ? { light: true } : {}), ...d.fuel ? { fuel: d.fuel } : {}, ...mends ? { mends } : {},
+        owner: c.id, ownerName: c.name, equipped: !!i.equipped, ...ItemStow.of(catalog, c, i, !!bright),
+        ...bright ? { light: true, ...bright } : {}, ...d.fuel ? { fuel: d.fuel } : {}, ...mends ? { mends } : {},
         ...d.charm?.gives?.includes('light') ? { shines: `${c.id === state.partyIds[0] ? 'your' : `${c.name}'s`} ${d.name.replace(/^the /i, '')}` } : {},
         acts, ...kept ? { kept } : {}, ...points ? { points } : {} };
     }));

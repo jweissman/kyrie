@@ -1,7 +1,7 @@
 import { FightStakes } from './fight-stakes'; import { Odds } from './odds'; import { FightPace } from './fight-pace';
 import { ChoiceKind } from './choice-kind';
 import type { Act, CombatScreen, ExitRow, ItemRow, Screen, TargetRow, Transition } from './screen-types';
-import { Patience } from './patience'; import { Tending } from './tending'; import { Marks } from './marks';
+import { Patience } from './patience'; import { Tending } from './tending'; import { Kindling } from './kindling'; import { Marks } from './marks';
 import type { Press } from './press'; import { Counted } from '../counted'; import { OutOf } from './out-of';
 import { SpellSchools } from './spell-schools'; import { ChoicePrice } from './choice-price';
 import type { Mark } from './glance-types';
@@ -57,7 +57,9 @@ export interface Choice {
   // (see Act, Act.again).
   // spent: done here with nothing new to give, for now (Spent, OR-6700): drawn in neutral grey by every client.
   // lesson: what a lesson teaches, by name (see Act.lesson).
+  // kindles: it lights the dark the company stands in (Kindling).
   answer?: boolean; own?: boolean; deed?: boolean; spoken?: boolean; again?: true; spent?: true; lesson?: string;
+  kindles?: true;
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
@@ -94,7 +96,7 @@ export class ChoiceList {
   // What the company can do by itself: light a light in the dark, tend whoever is hurt (see Tending), camp, rest and
   // the rest, and prepare spells.
   private static company(screen: Screen): Section[] {
-    const lit = this.lighting(screen), tend = Tending.choices(screen);
+    const lit = Kindling.choices(screen), tend = Tending.choices(screen);
     const done = new Set([...lit, ...tend].map(c => c.command));
     const choices = [...lit, ...Wards.choices(screen), ...tend, ...this.flatten([...screen.camp,
       ...screen.unplaced], 'company', 'company').filter(c => !done.has(c.command)), ...this.preparing(screen)];
@@ -111,40 +113,6 @@ export class ChoiceList {
   private static marked(c: Choice, screen: Pick<Screen, 'warned' | 'exits'>): Choice {
     return c.children ? { ...c, children: c.children.map(k => this.marked(k, screen)) }
       : Patience.spends(screen, c) ? { ...c, note: Patience.note(screen.warned!.by) } : c;
-  }
-  // In the dark, whoever carries a light can light it: the first thing anyone would do. The choice is the act that
-  // lights it, known by its command, not whichever of the thing's acts comes first (Thrume's B1 set the torch down):
-  // a torch is lit, and a flask of lamp oil is spent on whoever carries it.
-  private static lighting(screen: Screen): Choice[] {
-    if (!screen.dark) { return []; }
-    // The lantern first: it burns longest.
-    return this.lamps(screen).concat(screen.items.filter(i => i.light).flatMap((i): Choice[] => {
-      const acts = i.acts.flatMap(a => a.children ?? [a]);
-      const own = acts.find(a => a.command && a.does === 'light_item')
-        ?? acts.find(a => a.command && a.does === 'use_item' && a.bound?.includes(i.ownerName));
-      // "a torch", "the lantern", but "Garth's spare torch" as it is named, and "your torch" as it is (it had read
-      // "light a your torch").
-      const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name
-        : `a ${i.name.toLowerCase()}`;
-      return own?.command ? [{ id: `light:${i.id}`, label: RowPerson.does(screen, { id: i.owner, name: i.ownerName }, `light ${name}`), tone: 'item' as const,
-        command: own.command, about: i.description }] : [];
-    }).filter((c, n, all) => all.findIndex(o => o.label === c.label) === n), this.castLight(screen));
-  }
-  // A lantern, filled from a flask of its oil and lit: never offered in the dark, so a lantern given for the rats with
-  // two flasks of oil could not be lit when a torch died in a barrow (Mission 20's third round, D 136).
-  private static lamps(screen: Screen): Choice[] {
-    const lamp = [...screen.items.flatMap(i => i.acts), ...screen.camp, ...screen.unplaced]
-      .flatMap(a => a.children ?? [a]).find(a => a.command && a.does === 'light_lamp');
-    return lamp ? [{ id: 'light:lamp', label: 'Fill a lantern and light it', tone: 'item' as const,
-      command: lamp.command! }] : [];
-  }
-  // And a caster with a spell that gives light casts it there, if it can now (see Illumination).
-  private static castLight(screen: Screen): Choice[] {
-    return screen.party.flatMap(m => m.acts.filter(a => a.light).flatMap((a): Choice[] => {
-      const can = [a, ...a.children ?? []].find(x => x.command && !x.disabled);
-      return can ? [{ id: `light:${m.id}:${a.key}`, label: RowPerson.does(screen, m, `cast ${a.label}`), tone: 'spell',
-        command: can.command!, ...a.about ? { about: a.about } : {}, ...SpellSchools.field(can.targets) }] : [];
-    }));
   }
   // A caster's spells can be prepared from wherever the company is: an hour of study or prayer.
   // What a companion can do with study: spend a level gained, or prepare a different spell.
