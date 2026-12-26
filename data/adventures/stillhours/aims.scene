@@ -85,5 +85,6 @@ SCENE sorel-loaves with sorel
 SOREL. I saw. I said every loaf in the room, and I am a woman of my word. Bring a sack.
 (+3 rations)
 > [id sorel_shut] [once] [when pipetHurt(party) and the wood has gone by] Ask Sorel after Pipet
-SOREL. He will walk. Bread is two.
+SOREL. He will walk. He cannot eat. Take his loaf.
+(+1 rations)
 

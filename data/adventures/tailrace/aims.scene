@@ -76,5 +76,5 @@ AGNEL. That is the first of the pressing, by the door. Take a flask or two for t
 AGNEL. Now it is quits. Shut the gate.
 (+2 lamp_oil)
 > [id agnel_lost] [once] [unless calf is wedged] [unless calf is gone] [unless calf is afloat] Ask Agnel whether the wheel will turn now
-AGNEL. It turns. I grind with my back to it. Mabet has gone home, and I have not asked her to come in tomorrow.
-*She does not offer you a seat.*
+AGNEL. It turns. I grind with my back to it. Mabet has gone home. She baked him a loaf, and I cannot look at it. Take it.
+(+1 rations)
