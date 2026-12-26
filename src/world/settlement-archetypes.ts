@@ -63,13 +63,13 @@ export class SettlementArchetypes {
       merchant: 'sells what the woods ask for and buys what comes out of them',
       dealer: 'trades in what the woods give and hears what is seen in them',
       shop: 'A long low room under the eaves, sacks and coils of rope along one wall and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.',
-      tap: 'A fire in the middle of the floor, and the smoke going up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door. Whoever comes out of the woods comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench.',
+      tap: 'A fire burns in the middle of the floor and its smoke goes up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door. Whoever comes out of the woods comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench.',
       matters: ["'Rain on the thatch, and the price of skins,' says {keeper}. 'What comes out of the woods comes through here.'",
         "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil to go up the hill, and sell me what they bring down.'",
         "'Births and burials,' says {priest}. 'Now and then a sprain from the woods.'"],
       named: 'Under the fallen stones in the old woods above {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones under the beeches, in the old woods.',
-      awe: 'The steps come out on a ledge over a hall that could hold the whole of {town}. Its pillars go down past your light, and far down water lies still.',
+      awe: 'From a ledge you look out over a hall that could hold the whole of {town}. Its pillars go down past your light.',
     } };
   static readonly coast: SettlementArchetype = {
     id: 'coast', terrains: ['frost'], template: SettlementArchetypes.wilds, prefix: 'coast', approaches: ['cliff', 'strand', 'gully'],
@@ -87,7 +87,7 @@ export class SettlementArchetypes {
         "'Births and drownings,' says {priest}. 'The sea gives, and the sea takes back.'"],
       named: 'Under the fallen stones on the headland above {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones on the headland, beyond the strand.',
-      awe: 'The steps come out on a ledge over a sea-cave that could hold the whole of {town}. Its walls go down past your light, and far down the sea moves in the dark, rising and falling.',
+      awe: 'From a ledge you look out over a sea-cave that could hold the whole of {town}. Far down the sea moves in the dark.',
     } };
   static readonly marsh: SettlementArchetype = {
     id: 'marsh', terrains: ['marsh'], template: SettlementArchetypes.wilds, prefix: 'marsh', unless: ['lizardfolk'],
@@ -105,7 +105,7 @@ export class SettlementArchetypes {
         "'Births and fevers,' says {priest}. 'The fen breathes them in and out.'"],
       named: 'Under the fallen stones on the island in the fen beyond {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones on the island in the fen.',
-      awe: 'The steps come out on a ledge over a hall that could hold the whole of {town}. Black water fills it from wall to wall, still as glass, and your light lies on it and does not sink.',
+      awe: 'From a ledge you look out over a hall that could hold the whole of {town}. Black water fills it from wall to wall, still as glass.',
     } };
   static readonly mountain: SettlementArchetype = {
     id: 'mountain', terrains: ['mountain'], template: SettlementArchetypes.wilds, prefix: 'mountain',
@@ -123,7 +123,7 @@ export class SettlementArchetypes {
         "'Births and falls,' says {priest}. 'The fell takes its tithe in broken legs.'"],
       named: 'Under the fallen stones on the shoulder of the fell above {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones on the shoulder of the fell.',
-      awe: 'The steps come out on a ledge over a hall that could hold the whole of {town}. Its far wall is the bare rock of the fell, and cold air pours past you down into the dark.',
+      awe: 'From a ledge you look out over a hall that could hold the whole of {town}. Its far wall is the bare rock of the fell.',
     } };
   static readonly all: SettlementArchetype[] = [this.woods, this.coast, this.marsh, this.mountain];
   // Every terrain an archetype is written for.

@@ -41,8 +41,8 @@
     },
     "arcane glyph": {
       "called": "the shimmering glyph",
-      "sign": "A glyph is cut in the wall beside the way, and it shimmers faintly, as if it had only just been written.",
-      "seen": "The glyph is a word, written to be read by whoever passes it; reading it is what sets it off. Someone who knew the letters could unsay it.",
+      "sign": "A glyph cut in the wall beside the way shimmers faintly.",
+      "seen": "The glyph is a word, and reading it sets it off. Someone who knew the letters could unsay it.",
       "ways": [
         { "id": "unsay", "label": "Unsay the glyph, letter by letter", "needing": "lore", "to": "made_safe" },
         { "id": "spring", "label": "Hold the pole's end across the glyph, looking away", "needing": "pole", "to": "drawn" },
