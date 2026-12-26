@@ -60,13 +60,13 @@ Module thrume "Thrume" {
   Relation guestBarred(place). Relation trespassed(group, place). Measure leaveBy(group).
   Initially Assert guestBarred(pens). Initially Assert guestBarred(ice_cellar). Initially Assert guestBarred(barracks).
   Discovery salt_hidden "Aud Brenning hid a lump of the red salt from the bottom of the Number Four in the midden under the pens.".
-  Kind heart_salt "a lump of red heart-salt, warm to the touch" is treasure worth 40 weighing 1.
+  Kind heart_salt "a lump of red heart-salt, warm to the touch" is gear worth 40 weighing 1.
   Item salt_lump "a shirt wrapped round something warm" is heart_salt at midden hidden until salt_hidden.
   // The Rememberer.
   Discovery song_seen "The carvings on the hearth pillars are a song in the giants' writing, and it is about something they keep.".
   Observe pillars_teach at hearth when true "Close to, the lines on the pillars are writing, tiny and endless, the same few signs over and over: a mountain, a heart, a closed eye." teaches song_seen.
   Discovery thrume_known "Thrume is not a mountain. It is a titan, sleeping, and the range is its body; the red salt is its blood. The giants of the Shoulder are its keepers, and the mine is a wound.".
-  Relation saltReturned(group).
+  Relation saltReturned(group). Relation saltWanted(group).
   Event salt_given near rememberer when keeps(rememberer, ?s) and itemKind(?s, heart_salt)
     "The Rememberer holds the red salt against her blind eyes, then against her cheek, as you would a sick child's forehead. 'Warm,' she says. 'He is warm. They have cut him to the blood.'" then {
     Assert saltReturned(rememberer).
@@ -84,6 +84,12 @@ Module thrume "Thrume" {
   Relation razed(place).
   Relation hurt(group).
   Objective free_miners when not freed(aud) and not razed(scree) toward pens "Forty miners are held in the Shoulder Hall, and the young bloods mean to kill them on the second night.".
-  Objective learn_why when knows(party, song_seen) and not knows(party, thrume_known) toward rememberer "The giants keep something, and their song says what.".
+  // What she keeps is told for what the miners found, which Aud Brenning hid (OR-12074): the aim had led back to her
+  // with nothing in hand, and said that what it waited on was still to be found.
+  Objective learn_why when knows(party, song_seen) until saltWanted(rememberer) or knows(party, thrume_known) toward rememberer "The giants keep something, and their song says what.".
+  Objective ask_salt when saltWanted(rememberer) until knows(party, salt_hidden) or saltReturned(rememberer) toward aud by pens "Ask the miners for the Rememberer's red salt.".
+  Objective find_salt when saltWanted(rememberer) and knows(party, salt_hidden) and not saltReturned(rememberer) until carries(party, salt_lump) toward salt_lump by midden "Fetch the red salt from the midden.".
+  Objective bring_salt when saltWanted(rememberer) and carries(party, salt_lump) until saltReturned(rememberer) toward rememberer "Bring the Rememberer the red salt.".
+  Objective ask_warm when saltWanted(rememberer) and saltReturned(rememberer) until knows(party, thrume_known) toward rememberer "Ask the Rememberer who is warm.".
   Objective close_wound when sworn(morrach) and cutting(brannoc) "You swore to Thane Mórrach to stop the cutting.".
 }

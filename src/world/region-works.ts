@@ -72,7 +72,7 @@ export class RegionWorks {
       ...RegionStock.work(region, site, { great: !!plan.great, written, values, vocabulary }),
       ...RegionMarvels.work(region, site, { plan: work.plan, written, vocabulary }),
       ...RegionRiddles.work(region, site, written, vocabulary),
-      ...RegionHomecoming.work(region, site, { written, values, taken, vocabulary })];
+      ...RegionHomecoming.work(region, site, { plan, written, values, taken, vocabulary })];
   }
   // What a work's plan is given to say: the work's ids and names, its makers, and the kingdom after them.
   private static values(region: Region, site: Site, work: Work): Record<string, string> {

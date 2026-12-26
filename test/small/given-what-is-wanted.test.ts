@@ -24,7 +24,26 @@ const ossuary = `
   Initially Assert owns(sexton, rings).
   Goal false.`;
 
+// A creature that keeps the peace, with something to be asked, and an aim that waits on what it is given (OR-12074).
+const hall = `
+  Place hall "the hall" is room indoors.
+  Company party "You" of 1 at hall.
+  Person mother "the old giantess" at hall { Role "the keeper of the song". Species colossus. Peaceable. Wants candle. }
+  Topic stones with mother "Ask why the pebbles are there" when true once { Says "'One for each year,' she says.". }
+  Relation lit(group).
+  Rule warmed when keeps(mother, ?c) and itemKind(?c, candle) and not lit(mother) says "She holds it close." { Assert lit(mother). }
+  Objective light when true until lit(mother) toward mother "Bring the old giantess a light.".
+  Goal false.`;
+
 describe('something given to who wants it', () => {
+  it('is the aim\'s step where the aim waits on it, a creature\'s as a person\'s', async () => {
+    const t = await Tiny.start(hall, { horizon: ['belongings', 'inhabitants', 'needs', 'services'] });
+    t.follow('light');
+    expect(t.look().gold.map(a => a.label)).toEqual(['Give a candle to the old giantess']);
+    await t.perform('give(t__party_1__candle,t__mother)');
+    expect((t.campaign.history.at(-1)!.consequences ?? []).flatMap(c => c.kind === 'aim' ? [[c.aim, c.ended]] : []))
+      .toEqual([['t__light', 'met']]);
+  });
   it('is offered, given, kept, and read by the world', async () => {
     const t = await Tiny.start(den, { horizon: ['belongings', 'inhabitants'] });
     const take = t.journey.choices().find(c => /^take_item\(t__rings,/.test(c.command))!;

@@ -4,6 +4,7 @@ import { Emphasis } from '../presentation/emphasis';
 import { DailyNeeds } from '../presentation/daily-needs';
 import { Presses, type Press } from '../presentation/press';
 import { ChoiceList, type Choice } from '../presentation/choice-list';
+import { ChoicePrice } from '../presentation/choice-price';
 
 // A row's three depths (the owner, 28 November, OR-2223: "favor just printing out the high-level intent for actions if
 // they're long at all, and have the full title somewhere else … deep explanations of the action, but the high-level
@@ -62,8 +63,8 @@ export class RowDepth {
   }
   // One that cannot be done says why instead.
   private static stakes(intent: string, c: Staked): string[] {
-    const said = c.disabled ? [] : [c.costs ? `${c.costs} coin` : '', c.spends ? ChoiceList.minutes(c.spends) : '',
-      c.final ? 'one try' : '', c.looks ?? ''];
+    const said = c.disabled ? [] : [c.costs && !ChoicePrice.says(intent, c.costs) ? `${c.costs} coin` : '',
+      c.spends ? ChoiceList.minutes(c.spends) : '', c.final ? 'one try' : '', c.looks ?? ''];
     return said.filter(s => s && !intent.includes(s));
   }
   // What of it the words drawn leave out: a title drawn whole says its coin, its one try and its odds, never a way's

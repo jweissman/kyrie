@@ -8,6 +8,10 @@ export class ChoicePrice {
   private static coin(c: Choice): string | undefined {
     return c.priced && !c.disabled ? `${c.priced.coin} coin` : undefined;
   }
+  // Whether words say what an act takes already: "Buy the hare for a coin" had said its one coin twice.
+  static says(words: string, coin: number): boolean {
+    return words.includes(`${coin} coin`) || (coin === 1 && words.includes('a coin'));
+  }
   // Words that say a price last ("A torch — 1 coin"), without it: it is said beside them, as a time is.
   static unsaid(label: string, priced?: string): string {
     return priced && label.endsWith(` — ${priced}`) ? label.slice(0, -` — ${priced}`.length) : label;

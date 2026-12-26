@@ -33,7 +33,7 @@
   Observe {w}_cloister_scene at {w}_cloister when true "A square of covered walks round a garth gone to grass, a well in the middle under a stone hood. The walks' roofs have fallen, but the arcades still stand, and the brothers' benches along the walls.".
   Observe {w}_church_scene at {w}_church when true "The church is open to the sky. Grass grows in the nave, and saplings in the aisles; at the east end the altar still stands on its steps, a single block of stone. In the floor before it are the abbots' grave-slabs, worn smooth by the brothers' knees.".
   Observe {w}_chapter_scene at {w}_chapter when true "A round room with a stone bench all the way round the wall, where the brothers sat to hear the rule and confess their faults. A lectern stands in the middle, and on it a great book under a skin of dust.".
-  Observe {w}_scriptorium_scene at {w}_scriptorium when true "A long room over the cloister walk, lit by a row of windows facing north for an even light. Sloping desks stand under them, ink dried black in the horns. At the end of the room stands a book-press, a tall cupboard of oak with iron bands.".
+  Observe {w}_scriptorium_scene at {w}_scriptorium when true "A long room over the cloister walk, lit by a row of windows facing north for an even light. Sloping desks stand under them, ink dried black in the horns. At the end of the room stands a book-press.".
   Observe {w}_cellar_scene at {w}_cellar when true "A vaulted cellar under the brothers' range, where the house kept its wine and its rents in kind. The barrels have long since rotted to hoops.".
   Thing {w}_chronicle "the house chronicle" at {w}_chapter {
     State dusty "A great book lies on the lectern, under a skin of dust.".
@@ -73,7 +73,7 @@
   Item {w}_relic "{richname}" is {rich} at {w}_church.
 --- fall winter 1 if fallwinter
   Observe {w}_winter at {w}_scriptorium when true "The shelves along the walls are empty. Black flakes in the hearth at the end of the room are what is left of the books.".
-  Observe {w}_last_winter at {w}_chapter of {w}_chronicle as reading when state({w}_chronicle, read) "The last hand writes of the third winter: that the river froze to the bottom, that the rents did not come, that the brothers burned the books one by one to live, the least needful first, and kept back the ones in the press to the very end.".
+  Observe {w}_last_winter at {w}_chapter of {w}_chronicle as reading when state({w}_chronicle, read) "The last hand writes of the third winter: that the river froze to the bottom, that the rents did not come, that the brothers burned the books one by one to live, and kept back the ones in the press to the very end.".
   Item {w}_relic "{richname}" is {rich} at {w}_church.
 --- fall heirs 1 if fallheirs
   Observe {w}_heirs at {w}_church when true "The altar has been stripped, and the abbots' slabs prised up and dropped back crooked. Whoever did it was looking for the house's plate.".
