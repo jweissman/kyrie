@@ -1,5 +1,6 @@
 import type { CombatantRow, CombatScreen } from '../../../src/presentation/screen-types';
 import { Typography } from '../../../src/presentation/typography';
+import { Words } from '../../../src/presentation/words';
 
 export class FightMoment {
   private static Portrait({ fighter }: { fighter: CombatantRow }) {
@@ -16,13 +17,13 @@ export class FightMoment {
         <FightMoment.Portrait fighter={actor} />
         <div className="moment-copy"><span className="moment-kicker">{clock.running ? 'In motion' : 'Time held'}
           {' · '}Beat {clock.beat}</span>
-          <h1>{Typography.curl(actor.told ?? actor.name)}</h1>
+          <h1>{Typography.curl(Words.upper(actor.told ?? actor.name))}</h1>
           <p><span className="moment-role">{actor.readiness?.role} · </span>
             {Typography.curl(clock.move)}{clock.mark && <> → {Typography.curl(clock.mark)}</>}</p>
         </div>
       </div>
       {threat ? <div className="moment-threat"><span className="moment-kicker">Next threat</span>
-        <b>{Typography.curl(threat.told ?? threat.name)}</b>
+        <b>{Typography.curl(Words.upper(threat.told ?? threat.name))}</b>
         <p>{Typography.curl(threat.intent ?? '')}{threat.harm && <> · {threat.harm}</>}</p></div>
       : order && <div className="moment-threat"><span className="moment-kicker">Company order</span>
         <b>{order === 'hold' ? 'Hold' : 'Strike'}</b></div>}

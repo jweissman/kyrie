@@ -41,8 +41,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 clamp(16px, 2.6vw, 36px);
   padding: 20px var(--safe-r) 12px var(--safe-l); }
 /* A side of the fight: its cards one under the other, each the height the page gives it (--row), either side's alike. */
-.fight .side { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: var(--row); gap: 3px; align-content: start; }
+.fight .side { list-style: none; padding: 0; margin: 0; display: grid;
+  grid-template-columns: var(--side-cols, minmax(0, 1fr)); grid-auto-rows: var(--row); gap: 3px; align-content: start; }
 /* The way on from a fight that has ended waits until its last blow has fallen, its room kept. */
 .fight.playing.ended .moves { visibility: hidden; }
 /* Between the sides: what has just passed, the latest large. */
@@ -370,7 +370,7 @@
      once its head, the two sides, whose turn and the hand's four rows have theirs, so that no row moves as it is told. */
   :root .fight.layout-field:not(.threshold) > .slot > .telling { grid-row: 4; }
   :root .fight.layout-field:not(.threshold, .reading) > .slot > .telling > .beat { box-sizing: border-box;
-    height: clamp(46px, calc(var(--frame-h) - var(--safe-t) - var(--safe-b) - var(--sides) - 522px), 20rem); }
+    height: clamp(46px, calc(var(--frame-h) - var(--safe-t) - var(--safe-b) - var(--sides) - var(--hand-room, 522px)), 20rem); }
   :root .fight.layout-field:not(.threshold) > .slot > .turn { grid-row: 5; }
   :root .fight.layout-field:not(.threshold) > .slot > .moves { grid-row: 6; }
 }

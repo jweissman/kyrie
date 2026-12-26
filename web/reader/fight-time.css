@@ -1,12 +1,14 @@
 /* The ready fighter stands above the hand. Both companies keep their charges on their own cards. */
-.fight.active-time .fight-moment { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+.fight.active-time .fight-moment { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); container-type: inline-size;
   background: linear-gradient(105deg, rgba(15, 18, 21, .97), rgba(13, 15, 17, .9));
   border-block: 1px solid var(--edge); min-width: 0; }
+:root .fight.layout-field.active-time > .slot > .fight-moment { grid-column: 1 / -1; grid-row: 2; }
 .fight-moment .moment-ready { display: flex; align-items: stretch; min-width: 0; }
-.fight-moment .moment-portrait, .fight-moment .moment-monogram { width: clamp(62px, 8vw, 116px); min-height: 100%;
-  max-height: 134px; flex: none; object-fit: cover; background: var(--ground); }
+.fight-moment .moment-portrait, .fight-moment .moment-monogram { width: clamp(42px, calc(16cqi - 62px), 116px); min-height: 100%;
+  max-height: clamp(90px, 13cqi, 134px); flex: none; object-fit: cover; background: var(--ground); }
 .fight-moment .moment-monogram { display: grid; place-items: center; font: 40px/1 var(--told); color: var(--dim); }
-.fight-moment .moment-copy, .fight-moment .moment-threat { min-width: 0; align-content: center; padding: 12px 18px; }
+.fight-moment .moment-copy, .fight-moment .moment-threat { min-width: 0; align-content: center;
+  padding: clamp(6px, calc(1.6cqi - 4.4px), 12px) clamp(8px, calc(2.7cqi - 9.7px), 18px); }
 .fight-moment .moment-threat { border-inline-start: 1px solid var(--edge); }
 .fight-moment .moment-kicker { display: block; color: var(--dim); font: 600 10px/1.4 var(--do);
   letter-spacing: .13em; text-transform: uppercase; }
@@ -20,18 +22,16 @@
 .fight.active-time .readiness i { display: block; height: 100%; background: var(--ivory); transition: width 340ms ease-out; }
 .fight.active-time .fighter.acting { outline: 1px solid var(--ivory); outline-offset: -1px; }
 @media (min-width: 900px) and (orientation: landscape) {
-  :root .fight.layout-field.active-time.fight { display: grid; align-content: start; box-sizing: border-box;
+  /* One card on either side, by how many stand on the larger: up to three beside each other, then a second row. */
+  :root .fight.layout-field.active-time.fight { --cols: 1; --row: 80px;
+    --side-cols: repeat(auto-fit, calc((100% - 3px * (var(--cols) - 1)) / var(--cols) - .01px));
+    display: grid; align-content: start; box-sizing: border-box;
     padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
     grid-template-columns: minmax(290px, 1fr) minmax(280px, 1fr); column-gap: clamp(24px, 6vw, 96px);
     grid-template-rows: auto auto fit-content(28vh) auto minmax(0, 1fr); row-gap: 8px; }
   :root .fight.active-time > .slot > .status { grid-column: 1 / -1; grid-row: 1; padding: 0; }
-  :root .fight.active-time > .slot > .fight-moment { grid-column: 1 / -1; grid-row: 2; }
-  /* One card on either side, by how many stand on the larger: up to three beside each other, then a second row. */
-  :root .fight.layout-field.active-time { --cols: 1; }
   :root .fight.layout-field.active-time:has(.side > .fighter:nth-child(2)) { --cols: 2; }
   :root .fight.layout-field.active-time:has(.side > .fighter:nth-child(3)) { --cols: 3; }
-  :root .fight.layout-field.active-time > .slot > .side.ours, :root .fight.layout-field.active-time .side.foes { --row: 80px;
-    grid-template-columns: repeat(auto-fit, calc((100% - 3px * (var(--cols) - 1)) / var(--cols) - .01px)); }
   :root .fight.layout-field.active-time .side.foes { justify-content: end; }
   :root .fight.layout-field.active-time > .slot > .side.ours { grid-column: 1; grid-row: 3; align-self: start;
     margin: 0; padding: 0; width: 100%; }
@@ -52,8 +52,6 @@
 }
 @media (max-width: 899px), (orientation: portrait) {
   :root .fight.active-time .fight-moment { margin: 3px var(--safe-r) 8px var(--safe-l); flex: none; }
-  .fight-moment .moment-copy, .fight-moment .moment-threat { padding: 6px 8px; }
-  .fight-moment .moment-portrait, .fight-moment .moment-monogram { width: 42px; max-height: 90px; }
   .fight-moment h1 { font-size: 19px; }
   .fight-moment p { font-size: 12px; }
   .fight-moment .moment-kicker { font-size: 9px; }
@@ -64,11 +62,9 @@
 :root .fight .hand-menu [data-choice="ability:flee"] { background-color: var(--ground); }
 :root .fight .hand-menu [data-choice="ability:flee"] .row-label { color: var(--ivory); }
 @media (min-width: 601px) and (max-width: 899px), (min-width: 601px) and (orientation: portrait) {
-  :root .fight.layout-field.active-time:not(.threshold) > .slot > .fight-moment { grid-row: 2; }
   :root .fight.layout-field.active-time:not(.threshold) > .slot > .law { grid-row: auto; }
   /* The log gives up the height of who is ready, so that the hand's four rows stand whole. */
-  :root .fight.layout-field.active-time:not(.threshold, .reading) > .slot > .telling > .beat {
-    height: clamp(46px, calc(var(--frame-h) - var(--safe-t) - var(--safe-b) - var(--sides) - 630px), 20rem); }
+  :root .fight.layout-field.active-time { --hand-room: 630px; }
 }
 /* A narrow card has two lines for what a foe means to do: at whom, and what it costs them. */
 @container fighter (min-height: 76px) and (max-height: 93.9px) and (max-width: 240px) {
@@ -85,7 +81,7 @@
   :root .fight.layout-field.active-time > .slot > .sides { flex: none; min-height: 0; overflow: visible;
     padding-block: 3px 6px; }
   :root .fight.active-time .side.foes:has(> .fighter:nth-child(3)) { --row: 46px;
-    grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    --side-cols: repeat(2, minmax(0, 1fr)); }
   :root .fight.active-time > .slot > :is(.side.ours, .telling) { flex: none; }
   :root .fight.layout-field.active-time.reading > .slot > .telling > .beat { flex: none; height: clamp(6rem, 18vh, 12rem);
     max-height: none; }
