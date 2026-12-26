@@ -1,0 +1,89 @@
+---
+id: stillhours
+title: The Still Hours
+flags: eddaRefused, hired, stepOffered, seedlingPlanted
+---
+// What there is to do in Haywad on the one night the Sellow Wood walks, one thing at a time, each held as the one before
+// it ends whatever order they are done in. By day: hired, what went wrong last time asked, what became of Orrin told to
+// the woman who buried him, the baker's boy taught to stand. From nine: her door held, and she let go; the Hollow, where
+// the oldest stops; and in the morning Haber, who pays, and the mere, where the one who walked with the wood is.
+
+## Glossary
+it is day: not risingOn()
+nine has struck: risingOn()
+the wood is walking: risingOn() and not walkDone()
+the wood has gone by: walkDone()
+the work is told: hired(party)
+Orrin's name is known: knows(party, orrin_ran)
+Orrin is known to have walked: knows(party, walks_known)
+Edda is told: eddaShaken(party)
+the crowns are told of: knows(party, crowns_known)
+Edda has asked: eddaAsked(party)
+Edda has her answer: eddaGoing(party) or eddaRefused(party)
+Edda is done with by day: eddaGoing(party) or eddaRefused(party)
+the breath is taught: eddaTaught(party)
+the boy is heard of: knows(party, pipet_wants)
+Sorel allows it: sorelAllows(party)
+the boy can stand: pipetStands(party)
+the first trunk is past: held(notler_step) + flinched(notler_step) >= 1
+Edda may go: eddaGoing(party) and held(notler_step) >= 1 and watch(clock) < 112 and not eddaGone(party)
+Edda is gone: eddaGone(party)
+the Leaner has come: heartCame(party)
+the first door is through: held(notler_step) + flinched(notler_step) >= 3 or fated(notler_step)
+Tibyl has asked: tibylAsked(party)
+Tibyl's hour is over: resolved(party)
+Haber owes the company: owed(party) > 0
+Haber has paid: paid(party)
+Haber is quits: owed(party) <= 0 or paid(party)
+the mere is reached: been(party, shore)
+Edda walked too: eddaWent(party)
+the step is offered: stepOffered(party)
+the seedling is given: seedlingGiven(party)
+the seedling is carried: holding(party, seedling_kind)
+the seedling is planted: seedlingPlanted(party)
+the boy stood: pipetSafe(party)
+---
+## Aims
+door_hire: The Sellow Wood walks through Haywad tonight, round whatever stands still. Edda Wendle, on the first doorstep, hires hands to hold the doors.; when it is day; until the work is told; toward notler_step
+door_last: Ask Haber Copple, at the Stile, what went wrong at the last Rising.; when it is day and the work is told; until Orrin's name is known; toward taproom
+door_orrin: They say Edda's husband Orrin ran, and was trodden. Rogot Lantry, the old lampwright, may know better.; when it is day and the work is told and Orrin's name is known; until Orrin is known to have walked; toward lamps
+door_truth: Orrin did not run: he walked with the wood, and it went round him. Tell Edda.; when it is day and the work is told and Orrin is known to have walked; until Edda is told; toward notler_step
+door_crowns: Ask Grik Toller, in the Stile's rafters, whether anything walks with the wood.; when it is day and the work is told and Edda is told; until the crowns are told of; toward rafters
+door_alive: Something warm rides in the Sellow's crowns. Tell Edda.; when it is day and the work is told and Edda is told and the crowns are told of; until Edda has asked; toward notler_step
+door_answer: Edda would walk after her husband tonight, if somebody stood her step. Give her your answer.; when it is day and the work is told and Edda has asked; until Edda has her answer; toward notler_step
+door_breath: You are to hold a doorway tonight. Ask Edda how she stands it.; when it is day and the work is told and Edda is done with by day; until the breath is taught; toward notler_step
+door_oven: The bakehouse is the second door. Ask Sorel Brank who stands it.; when it is day and the work is told and Edda is done with by day and the breath is taught; until the boy is heard of; toward oven
+door_sorel: Pipet Brank means to go out among the trees tonight. Ask his mother if you may teach him to stand still.; when it is day and the work is told and Edda is done with by day and the breath is taught and the boy is heard of; until Sorel allows it; toward oven
+door_pipet: Teach Pipet to stand still, before nine.; when it is day and the work is told and Edda is done with by day and the breath is taught and the boy is heard of and Sorel allows it; until the boy can stand; toward fender_step
+door_nine: The wood gets up at nine tonight. Eat before then, and be on Edda's step.; when it is day and the work is told and Edda is done with by day and the breath is taught and the boy is heard of and the boy can stand; until nine has struck; toward party
+door_first: The Sellow is coming. Hold still in Wendle's doorway.; when the wood is walking and not the first door is through; until the first trunk is past; toward notler_step
+door_rest: Hold Wendle's doorway until the wood is past it.; when the wood is walking and the first trunk is past and not Edda may go; until the first door is through; toward notler_step
+door_go: You held. Tell Edda to go, while she can still catch the wood.; when the wood is walking and Edda may go; until Edda is gone; toward notler_step
+door_heart: The oldest of the wood stops tonight at the Hollow, and Tibyl Sellow is on its step with a bundle. Go to her.; when the wood is walking and the first door is through and not Edda may go; until Tibyl has asked; toward hollow_step
+door_watch: Stay on the Hollow's step till morning, and see whether Tibyl goes.; when the wood is walking and the first door is through and Tibyl has asked and not Edda may go; until the wood has gone by; toward party
+door_pay: The doors are paid for at dawn. Haber Copple, at the Stile, has the money.; when the wood has gone by and Haber owes the company; until Haber has paid; toward taproom
+door_mere: Follow the trampled Way east, to the mere where the wood lies down.; when the wood has gone by and Haber is quits; until the mere is reached; toward shore
+door_step: Edda Wendle is at the mere with her husband. Ask her who stands the first door now.; when the wood has gone by and Haber is quits and the mere is reached and Edda walked too; until the step is offered; toward shore
+door_word: Orrin Sellow has not seen his wife in thirty-one years. Ask what he would send her.; when the wood has gone by and Haber is quits and the mere is reached and not Edda walked too; until the seedling is given; toward orrin
+door_plant: Take Orrin's seedling to Edda, on her step.; when the seedling is carried; until the seedling is planted; toward notler_step
+---
+// ── What the night is worth to the two it cost most ─────────────────────────────────────────────────────────────
+SCENE edda-shore with edda
+> [id edda_shore] [once] [if edda is at shore] Ask Edda who has the first door now
+EDDA. Nobody. The chalk is on the step, and so is the stool.
+*She looks at you, and then at your feet.*
+EDDA. You hold still. It is yours if you want it, in thirty-one years.
+(stepOffered)
+---
+SCENE edda-stool with edda
+> [id edda_stool] [once] [when the seedling is planted] Sit down on Edda's second stool
+EDDA. That one is yours, whenever you are in Haywad. Take the loaf. I baked for two by mistake.
+(+2 rations)
+---
+SCENE sorel-loaves with sorel
+> [id sorel_loaves] [once] [when the boy stood and the wood has gone by] Tell Sorel that Pipet stood
+SOREL. I saw. I said every loaf in the room, and I am a woman of my word. Bring a sack.
+(+3 rations)
+> [id sorel_shut] [once] [when pipetHurt(party) and the wood has gone by] Ask Sorel after Pipet
+SOREL. He will walk. Bread is two.
+

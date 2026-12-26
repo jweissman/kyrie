@@ -2,6 +2,7 @@
   "version": 1,
   "source": [
     "site.scene",
+    "aims.scene",
     "site.kyr",
     "people.scene",
     "people.kyr",
@@ -9,7 +10,8 @@
     "night.kyr",
     "mere.scene",
     "mere.kyr",
-    "placed.kyr"
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -26,11 +28,19 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_both",
+    "word_stayed"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_both",
+    "word_stayed"
+  ]
 }

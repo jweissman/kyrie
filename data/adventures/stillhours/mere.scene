@@ -39,16 +39,16 @@ ORRIN. Tibyl.
 ORRIN. She hums at the pitch they hum. I did too. I thought it was only me.
 (learn tibyl_pitch)
 > [id orrin_wait] [once] [when eddaShaken(party) and eddaAsked(party)] Ask Orrin whether Edda could have been told
-ORRIN. Told. Yes. Had a stranger walked the whole way with a word like that, I'd have kissed them.
+ORRIN. Told. Yes. I'd have kissed the stranger who came with a word like that.
 *He considers.*
 ORRIN. Not to her face, though. She'd have gone for the chalk.
 (learn word_wanted)
 ---
 SCENE edda-plant with edda
 > [id edda_plant] [once] [when holding(party, seedling_kind) and walkDone()] Give Edda Orrin's seedling
-*Edda looks at the crock for as long as it takes the kettle to boil, though there is no kettle.*
+*Edda looks at the crock for some time.*
 EDDA. Four leaves. All facing the same way.
-*She does not take it. She makes a place on the step, between the first and second flag, with the chalk, and then she takes it, and sets it there in the sun.*
+*She chalks a place on the step, between the first and second flag, and sets it there in the sun.*
 EDDA (says Edda). It will want a stool. It needs company.
 (Spend seedling_kind from actor.) (seedlingPlanted)
 ---

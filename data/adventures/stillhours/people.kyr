@@ -34,7 +34,7 @@ Module stillhours "The Still Hours" {
     On discuss { Assert eddaGoing(actor). }
   }
   Topic edda_no with edda "Say you cannot" answering edda_alive when true {
-    Says "'No,' says Edda, after a while. 'It is not a thing to ask a stranger.' She does not raise it again.".
+    Says "'No,' says Edda, after a while. 'It is not a thing to ask a stranger.' She does not raise it again.". On discuss { Assert eddaRefused(actor). }
   }
   Action statues(actor: group, site: place) "Play statues with Pipet" {
     Speaker pipet.

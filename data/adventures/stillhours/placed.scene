@@ -1,0 +1,13 @@
+---
+id: stillhours
+title: The Still Hours
+---
+// What the first town tells of it once it is over (countries.json, after).
+EVENT word_old when walkDone() and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_both_old when walkDone() and eddaWent(party) and not stale(word_both)
+(Assert stale(word_both).)
+---
+EVENT word_stayed_old when walkDone() and tibylStays(party) and not stale(word_stayed)
+(Assert stale(word_stayed).)

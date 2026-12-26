@@ -5,5 +5,4 @@ Module stillhours "The Still Hours" {
 
 
 
-  Relation seedlingPlanted(group).
 }

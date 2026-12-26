@@ -1,4 +1,6 @@
 Module stillhours "The Still Hours" {
   // The country beyond a march of a generated world: the company that comes in by the road is the world's own.
   Entity party: group "Your company".
+  // What is said of Haywad in the country behind it: old news once it is over, and by which way.
+  Entity word: fact "Word of Haywad.". Entity word_both: fact "Both gone.". Entity word_stayed: fact "Stayed.".
 }
