@@ -2973,6 +2973,7 @@
     "test/small/typed-placement.test.ts": 1070,
     "test/small/expedition-care.test.ts": 1300,
     "test/small/host-heard-out.test.ts": 1900,
-    "test/small/riddle-unanswered.test.ts": 1300
+    "test/small/riddle-unanswered.test.ts": 1300,
+    "test/supper-kitchen.test.ts": 5000
   }
 }

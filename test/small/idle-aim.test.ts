@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { HonestPlayer } from '../support/honest-player';
+import { PlayerView } from '../../src/presentation/player-view';
 import { Tiny } from '../support/tiny';
 
 // Each probe on the kernel and the packages it reads (OR-407).
@@ -49,5 +51,75 @@ describe('a place gone through doing nothing', () => {
     await t.perform('go(t__hole,t__runs)');
     await t.perform('go(t__hole,t__cellar)');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/rat-runs/)]);
+  });
+});
+
+// Led for the news they have, or for what they sell, and for no aim: any new fact had let the same talk lead again, so
+// that a warrior was led to one question of the lands beyond fifty-seven times running, and a commoner to a storekeeper
+// some sixty times, buying a thing each time (LeadBears; OR-11163, OR-9576). Not so what is their own to tell: the cook
+// of Haddle Cross's questions, and the pot they open on, had been lost to a rule that counted every word alike.
+describe('someone with nothing for the aim', () => {
+  const lands = [1, 2, 3, 4, 5], chart = { width: 1, height: 1, cover: '.', rivers: [], roads: {}, parts: {},
+    places: Object.fromEntries(['town', ...lands.map(n => `gate_${n}`)].map(p => [p, 0])),
+    signs: Object.fromEntries(lands.map(n => [`gate_${n}`, 'gate'])) };
+  const ask = (id: string, what: string, tells: string) => `Entity ${id}_known: fact "${tells}".
+  Topic ${id} with eldon "Ask Eldon ${what}" when at(party, inn) once { Says "'${tells},' says Eldon.".
+    On discuss { Assert knows(actor, ${id}_known). } }`;
+  const places = `
+  Place region "the lowlands" is region.
+  Place town "Lowmouth" is settlement within region.
+  Place green "the landing" is room within town outdoors.
+  Place shop "Garret's store" is room within town indoors.
+  Place inn "the Old Gate" is room within town indoors.
+  Passage shop_door "the shop door" is door between green and shop.
+  Passage inn_door "the inn door" is door between green and inn.
+  Company party "You" of 1 at green.
+  Person garret "Garret" at shop { Role "a storekeeper". Ancestry human. Peaceable. Pronouns he.
+    Sells torch for 1 coin from 6. Sells candle for 1 coin from 6. Sells shovel for 3 coin from 3. }
+  Person eldon "Eldon" at inn { Role "a carter". Ancestry human. Peaceable. Pronouns he. }
+  ${ask('leg', 'about his leg', 'Trodden on')}
+  ${ask('ox', 'about the ox', 'Sold')}
+  ${lands.map(n => `Place gate_${n} "the gate of the country ${n} days off" is region within region.
+  Entity far_${n}_known: fact "There are hills ${n} days off.".
+  Topic far_${n} with eldon "Ask Eldon what lies ${n} days off" when not knows(actor, far_${n}_known) {
+    Says "'Hills,' says Eldon.". On discuss { Assert knows(actor, far_${n}_known). } }
+  Initially Assert leadsTo(far_${n}_known, gate_${n}).`).join('\n  ')}
+  Initially Set quantity(party, gold) to 20.
+  Goal false.`;
+  const start = async (way: string, more = '') => {
+    const t = await Tiny.start(places + more, { horizon: ['inhabitants', 'services', 'discovery'], earned: true, chart });
+    await t.perform(`go(${way})`);
+    return t;
+  };
+  const led = (t: Tiny, who: string) => t.glance.acts.filter(a => a.subject === who);
+  it('is led to for each thing of their own, and never for all the news they have', async () => {
+    const t = await start('t__inn_door,t__inn'), h = new HonestPlayer(t.session);
+    for (let n = 0; n < 8 && h.glanced.glance.acts[0]?.subject === 't__eldon'; n++) { await h.step(); }
+    expect(h.log.filter(l => l.startsWith('  says: '))).toEqual(['  says: Ask Eldon about his leg',
+      '  says: Ask Eldon about the ox']);
+    // What he has heard is there to be asked for still.
+    expect(PlayerView.choices(t.campaign).filter(c => /^t__far_/.test(c.choice.id)).length).toBe(lands.length);
+  });
+  // Kynes of Iscoed's taproom, with a job to give, was led to for what she owed, and for every question else before the
+  // one that gave it, ten moves running (OR-10845).
+  it('is led to for what they owe by the question that gives it, before any other', async () => {
+    const t = await start('t__inn_door,t__inn', `
+  Relation paid(group).
+  Topic due with eldon "Ask Eldon for the two coin he owes you" when not paid(actor) once {
+    Says "'There,' says Eldon.". On discuss { Assert paid(actor). Increase quantity(actor, gold) by 2. } }`);
+    const h = new HonestPlayer(t.session), led = h.glanced.glance.acts.find(a => a.subject === 't__eldon');
+    expect([led?.why, led?.for]).toEqual(['owed', 't__due']);
+    for (let n = 0; n < 3; n++) { await h.step(); }
+    expect(h.log.filter(l => l.startsWith('  says: '))).toEqual(['  says: Ask for the two coin he owes you',
+      '  says: Ask Eldon about his leg', '  says: Ask Eldon about the ox']);
+  });
+  it('is led to once for the shop, and never for each thing on the shelf', async () => {
+    const t = await start('t__shop_door,t__shop'), seen = [led(t, 't__garret').length];
+    for (const ware of ['torch', 'candle']) {
+      if (seen.length < 2) { await t.perform('talk_to(t__garret)'); }
+      await t.perform(`buy_item(t__garret_${ware}_1,t__member_party_1)`);
+      seen.push(led(t, 't__garret').length);
+    }
+    expect(seen).toEqual([1, 0, 0]);
   });
 });
