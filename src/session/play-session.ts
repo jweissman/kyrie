@@ -399,12 +399,13 @@ export class PlaySession {
   // client alike: between frames where the page's host takes it up (EngineTakeUp, takeUp), else before the first step
   // asked of it (the terminal, the runner, a hand pressing at once), the same step, so that every client's transcript
   // and world are the same and a replay takes it where it was taken.
-  // Once, whoever asks first (a command pressed while the page takes it up waits for it); never within a command.
+  // Once, whoever asks first (a command pressed while the page takes it up waits for it); never within a command. With
+  // it what is held to its day and due already (dueNow: a way offered goes to it), one batch, projected once.
   async soon(): Promise<void> {
     this.seal();
     if (this.soonTaken) { return this.soonTaken; }
     if (this.busy || !this.held()) { return; }
-    const taking = this.soonTaken = this.takingUp(`take-up:${PendingPlacements.soon(this.campaign).join(',')}`)
+    const taking = this.soonTaken = this.takingUp(`take-up:${PendingPlacements.soon(this.campaign, this.dueNow()).join(',')}`)
       .then(() => undefined).finally(() => { if (this.soonTaken === taking) { this.soonTaken = undefined; } });
     return taking;
   }
@@ -413,7 +414,7 @@ export class PlaySession {
   // the next command, in every client alike, as the page's host takes it up between frames (EngineTakeUp): the
   // terminal and the runner had taken it after the command that brought it, whose own record then lacked it (OR-9360).
   // Never as a journey sets out or within its legs (Travel.journeying), which draw nothing of it.
-  private dueNow(command: string): string[] {
+  private dueNow(command = ''): string[] {
     if (this.busy || !this.taker || command.startsWith('travel:') || Travel.journeying(this.campaign)
       || !PendingPlacements.holdsDue(this.campaign)) { return []; }
     return PendingPlacements.dueNow(this.campaign, this.campaign.offered().flatMap(a => Crossing.whither(a) ?? []));

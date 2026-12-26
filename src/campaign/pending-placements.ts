@@ -200,17 +200,24 @@ export class PendingPlacements {
   // held so that the first frame pays for none of them, and taken up between frames, as the page's host takes up what
   // is due (EngineTakeUp), or before the first command where nothing was taken up between (PlaySession): in either,
   // in the world's order and as the world installed whole had them at its start (JoinOrder), nothing caught up.
-  static soon(campaign: Campaign): string[] { return this.held(campaign).filter(p => p.soon).map(p => p.id); }
+  // due: these too, of those held to their day, where they are due already.
+  static soon(campaign: Campaign, due: readonly string[] = []): string[] {
+    return this.held(campaign).filter(p => p.soon || due.includes(p.id)).map(p => p.id);
+  }
   // Where what is held through the first frame is read from where its session is given no other (a game resumed from a
   // checkpoint in the process that drew it, with no frontier of its own: the source the world was drawn from).
   static assembled?: BundleSource;
-  // Those the first frame reads taken up before it is told (OR-7850): any of whose places is where the company begins,
-  // or where a way offered there goes (the frame's rows and their marks read what stands there), in the world's order
-  // and as the world installed whole had them at its start; the rest wait for the frames after.
+  // Those the first frame reads taken up before it is told (OR-7850): where the company begins among some, they and any
+  // that lie where a way offered there goes, in the world's order and as the world installed whole had them at its
+  // start; the rest wait for the frames after. Where it begins among none, none, whatever lies a way off: a way's row
+  // and its mark are told of the place's own record, whoever stands there not yet met, and all that had read more was
+  // the town's plan, set out again round each going-on (PlanPlaces). Six to nine stories had been made for it before
+  // the first page of a company one way off a green, two or three seconds of it. Among some, those a way off are made
+  // with them all the same: two batches cost a press at once more than one (OR-9363).
   static async framed(campaign: Campaign, source: BundleSource): Promise<void> {
     const soon = this.held(campaign).filter(p => p.soon || p.due !== undefined);
-    if (!soon.length) { return; }
     const here = campaign.world.one('at', campaign.playerActor ?? 'party') ?? '';
+    if (!soon.some(p => p.places.includes(here))) { return; }
     const read = new Set([here, ...campaign.offered().flatMap(a => Crossing.whither(a) ?? [])]);
     await this.take(campaign, soon.filter(p => p.places.some(x => read.has(x))), source);
   }

@@ -1029,7 +1029,7 @@
     "test/placed-days.test.ts": 21700,
     "test/placed-star.test.ts": 2415,
     "test/placed-told.test.ts": 17250,
-    "test/placements-a1.test.ts": 24908,
+    "test/placements-a1.test.ts": 33000,
     "test/play-parts.test.ts": 2278,
     "test/play-session.test.ts": 32866,
     "test/play-structure.test.ts": 44503,
@@ -2970,6 +2970,7 @@
     "test/small/seen-in-joined-country.test.ts": 1950,
     "test/adventures-led.test.ts": 18000,
     "test/stage-ledger.test.ts": 900,
-    "test/small/typed-placement.test.ts": 1070
+    "test/small/typed-placement.test.ts": 1070,
+    "test/plan-guests.test.ts": 20
   }
 }
