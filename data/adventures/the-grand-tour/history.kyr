@@ -22,6 +22,6 @@ Module sennet "The Grand Tour" {
   Observe no_weather at balustrade when aloft() and not dark() and not knows(party, keel_petal) "There is never any weather on Cloudgate. The wind that should come in off the sea parts round the hill like water round a stone, and goes on, and the cloud lies under the rail like a floor. In Cloudgate they say it is breeding. Down on the Quay they say it is not natural, and spit.".
   // The Rector's keys: heard before they mean anything, and listened to after.
   Observe keys_first at rector_study as sound when at(quance, rector_study) and not visitedBefore(rector_study) "Whenever the Rector moves, the keys on her chain of office chime, a small bright sound, like a purse shaken.".
-  Observe keys_eulogy at balustrade as sound when matterOpen(eulogy) "When the Rector puts her hand on the rail to speak, the keys on her chain chime against the stone.".
+  Observe keys_eulogy at balustrade as sound when matterOpen(eulogy) and rectorFree() "When the Rector puts her hand on the rail to speak, the keys on her chain chime against the stone.".
   Observe keys_after near quance as sound when knows(party, keys_heard) and rectorFree() and not knows(party, quance_pushed) "The Rector's keys chime when she moves. You find that you are listening to them.".
 }

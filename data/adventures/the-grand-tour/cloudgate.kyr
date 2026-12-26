@@ -22,12 +22,12 @@ Module sennet "The Grand Tour" {
     On discuss { Assert knows(actor, imogen_grief). }
   }
   Discovery imogen_grief "Lady Halyard thought Perrin's wish to be a Doorward beneath the family; he told her everything was beneath them, that was rather the point. She is letting down an empty coffin because one must let down something.".
-  Topic imogen_lifting with imogen "Ask Lady Halyard about the Lifting" when true once {
+  Topic imogen_lifting with imogen "Ask Lady Halyard about the Lifting" when at(imogen, drawing_room) once {
     Says "'My husband's grandmother, six times back, lifted this hill on the palm of her hand. I married it.' She does not look at the portrait; she does not need to. 'Ysabeau Halyard. She went through the Air Door a girl and came back a woman, with the means to raise her family above the damp and the smells and the sea, and she used them. That is what one does with means.' She folds her hands. 'Down there they call it something else. They would.'".
     On discuss { Assert knows(actor, imogen_lifting). }
   }
   Discovery imogen_lifting "Lady Halyard says Ysabeau Halyard went through the Air Door a girl and came back with the means to lift her family above the sea, and used them, as one does with means.".
-  Topic imogen_ysabeau with imogen "Ask Lady Halyard about the lady in green with the hill on her hand" when knows(actor, imogen_lifting) once {
+  Topic imogen_ysabeau with imogen "Ask Lady Halyard about the lady in green with the hill on her hand" when knows(actor, imogen_lifting) and at(imogen, drawing_room) once {
     Says "'They say she loved a wind.' Lady Halyard says it with great distaste, as if repeating something said by a servant. 'A prince of the Air. Family nonsense. She kept a box of letters to him that she never sent, it's in the escritoire there with the deeds, nobody has opened it in a hundred years.' She looks at the portrait at last. 'She married her cousin the year after the Lifting, so as not to change her name, and had nine children, and died at ninety in that chair. If she loved a wind, she got over it.'".
     On discuss { Assert knows(actor, ysabeau_letters). }
   }
@@ -101,7 +101,7 @@ Module sennet "The Grand Tour" {
   Rule jem_potman when jemFree(jem) and hour(clock) >= 10 and hour(clock) < 23 and not at(jem, taproom) { Assert at(jem, taproom). }
   Rule jem_bed_below when jemFree(jem) and (hour(clock) >= 23 or hour(clock) < 10) and not at(jem, offstage) { Assert at(jem, offstage). }
   // Let in: as gentlefolk, as an entered Tourist with the Rector's card, or with the heir.
-  Rule jem_admits when (craft(party, craft_court) or holding(party, tour_licence_kind) or travelsWith(aubrey, party) or following(aubrey, party)) and not tolerates(jem, party) { Assert tolerates(jem, party). }
+  Rule jem_admits when (craft(party, craft_court) or imogenBelieves(imogen) or holding(party, tour_licence_kind) or travelsWith(aubrey, party) or following(aubrey, party)) and not tolerates(jem, party) { Assert tolerates(jem, party). }
   Discovery jem_wish "Jem Tuttle, the Halyards' footman, came up from Fish Street at fourteen, is terrified of heights, and has not been let down in eleven years; he would go down tomorrow if he had a place below to go to.".
   Discovery bishop_sleeves "Jem Tuttle, the Halyards' footman, was at the Balustrade at ten on the night Perrin fell, and in the fog saw a woman at the rail, not the Dowager, in a long gown with sleeves like a bishop's, hanging down, and something on a chain that rang; and then nobody.".
   Relation scared(group).
@@ -116,7 +116,7 @@ Module sennet "The Grand Tour" {
   Rule ladder_found_searching when knows(party, keel_ladder_searched) and not knows(party, keel_ladder_known) says "Behind the last rack of the wine cellar, in the rock, iron rungs go down." teaches keel_ladder_known { }
   // ── The letting-down ──────────────────────────────────────────────────────────────────────────────────────────────
   // At noon on the third day the empty coffin goes off the Balustrade on ropes into the cloud, and is let go.
-  Query funeralHour() means day(clock) == 3 and hour(clock) >= 11 and hour(clock) < 13.
+  Query funeralHour() means day(clock) == 3 and hour(clock) >= 11 and hour(clock) < 13 and (rectorFree() or not perrinUp(party)).
   Occasion letting_down "the letting-down of Perrin Halyard" at balustrade when day(clock) == 3 and hour(clock) >= 12 and not rectorTaken(quance) {
     Matter eulogy "Six Halyard footmen carry the white coffin out of the Ascension Chapel to the Balustrade and set it on the rail, and the Rector of the House of Doors steps forward in her gown of four colours, and speaks without notes, in a voice that carries without being raised: of a boy who could read Aenean like a menu and was kind, which they never are at that age; of a Doorward who believed that every door is a promise to someone on the other side of it; of the bay, which does not give back what it is given. Half the Promenade is crying. The Dowager stands like a post. Aubrey Halyard, at the back, holds on to an orange tree." for 30 minutes.
     Matter lowering "The footmen take the ropes. The coffin goes over the rail and down the face of the rock into the cloud, slowly, the ropes creaking, until the cloud has it." for 20 minutes.
@@ -124,7 +124,7 @@ Module sennet "The Grand Tour" {
     Closes "Cloudgate stands at the Balustrade a while longer, looking at the cloud, and then goes in to lunch.".
   }
   // With the Rector in the Watch-house, the House sends its chaplain, who did not know the boy, and says so.
-  Occasion letting_down_plain "the letting-down of Perrin Halyard" at balustrade when day(clock) == 3 and hour(clock) >= 12 and rectorTaken(quance) {
+  Occasion letting_down_plain "the letting-down of Perrin Halyard" at balustrade when day(clock) == 3 and hour(clock) >= 12 and rectorTaken(quance) and not perrinUp(party) {
     Matter eulogy_amis "Six Halyard footmen carry the white coffin out of the Ascension Chapel to the Balustrade and set it on the rail. The House of Doors has sent its chaplain, Brother Amis, since its Rector is in the Watch-house on Fish Street, and the whole of Cloudgate knows why. He says that he did not know the young man, and that Veyra asks us to remember the absent traveller, and to promise him a path home; and then, looking at the white box, that he will not say anything else, since it seems to him that this one may find his own." for 30 minutes.
     Matter lowering_plain "The footmen take the ropes, and the coffin goes down the face of the rock into the cloud." for 20 minutes.
     Matter let_go_plain "The Dowager nods, and the footmen let the ropes go after it." for 10 minutes.

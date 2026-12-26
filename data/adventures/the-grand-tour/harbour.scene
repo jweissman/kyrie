@@ -104,3 +104,11 @@ HA'PENNY (she says). You can come to supper. In the Guildhall. Gran won't mind. 
 HA'PENNY. You need breath to come. I can give you some. Mine doesn't last long. I'm little.
 *And she ducks, and is gone, and the mirror flashes once, going down.*
 (Retract hapennyUp(hapenny).) (Retract following(hapenny, party).) (hapenny to drowned_street) (Assert hapennyInvites(hapenny).) (Retract at(actor, glass_market).) (actor to fish_stairs) (learn supper_asked)
+---
+SITUATION stairs-wait at fish_stairs
+> [id stairs_wait] [once] [unless supperTide] [when hapennyInvites(hapenny) and not knows(party, perrin_alive) and hour(clock) < 17] Sit on the dry steps until supper-time
+*The children of the Quay have all been asked to supper in the Whelm, they tell you. None of them went.*
+(Time until hour 17.) (supperTide)
+> [id hapenny_called] [when hapennyInvites(hapenny) and knows(party, perrin_alive) and not perrinUp(party) and not granted(actor, breath) and not at(hapenny, fish_stairs) and hour(clock) >= 5 and hour(clock) < 22] Put your face in the water and shout for Ha'penny
+*She comes up with her mouth full, kisses you on the nose, and goes back to finish it. You have an hour.*
+(Assert granted(actor, breath).) (Set grantedUntil(actor, breath) to 0.) (Set breathUntil(actor) to watch(clock) + 6.)

@@ -60,9 +60,7 @@ EVENT imogen_turns when imogenBelieves(imogen) and (imogenMetMercy(imogen) or im
 ---
 SCENE imogen-go-up with imogen
 > [id imogen_go_up] [once] [when imogenSorry(imogen) and (knows(actor, tramontane_story) or knows(actor, ysabeau_letters)) and not giftRenewed(sennet_bay) and not following(imogen, party)] Ask Lady Halyard to come up through the Air Door with you, and say it to the North Wind herself
-LADY (CONT'D). To the North Wind.
-*She looks at the portrait of the lady in green.*
-LADY. To say that we are sorry. Two hundred and thirty years late.
+LADY (CONT'D). To the North Wind. (beat) To say that we are sorry. Two hundred and thirty years late.
 *Her mouth moves, very slightly.*
 LADY. Halyards are always late; it is a mark of breeding.
 *She gets her shawl.*
@@ -72,3 +70,20 @@ LADY. Very well. Now, before I think better of it. And you will not tell anyone 
 // She opens the Air Door herself, who keeps its seal.
 EVENT imogen_opens when following(imogen, party) and not keyholder(party, air_bar)
 (Assert keyholder(party, air_bar).)
+---
+EVENT imogen_sees_him once when perrinHere() and at(imogen, ?p) and at(party, ?p) and not imogenBelieves(imogen)
+*Lady Halyard walks to her son through whoever is in the way, and takes hold of his ear, as if he were six.*
+LADY IMOGEN HALYARD. You are thin.
+PERRIN HALYARD. It was all eels, Mother.
+(Assert imogenBelieves(imogen).) (Assert heardOf(imogen, perrin_alive).)
+---
+SITUATION halyard-bed at drawing_room
+> [id halyard_bed] [once] [when imogenBelieves(imogen) and perrinUp(party) and day(clock) == 3 and hour(clock) >= 13] Stay the night at Halyard House
+*The footman who takes your boots is careful not to look at the harbour on them. Through the wall, until late, two people are quarrelling, and once one of them laughs.*
+(Time until hour 8.) (Resolve recover(actor).) (Set lastSlept(actor) to watch(clock) + untilMorning(clock).) (Retract weary(actor).) (halyardGuest)
+---
+SITUATION lanterns-hung at promenade
+> [id lanterns_hung] [once] [if halyardGuest] [when day(clock) == 4 and hour(clock) < 19] Help Perrin Halyard hang lanterns in the orange trees
+PERRIN HALYARD. Higher. Aubrey always dropped them on my head.
+*All Cloudgate walks by to see it.*
+(Time until hour 19.) (Increase talk(actor) by 1.)

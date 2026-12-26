@@ -131,9 +131,8 @@ Module sennet "The Grand Tour" {
   // over hand, up through the cloud.
   Passage anchor_chain "the anchor chain" is ladder between ascent_yard and landing_stage taking 2 hours needing climbing
     opening when not cloudgateFell(sennet_bay) and not descending(sennet_bay) "The anchor chain lies slack in great loops across the yard and into the bay.".
-  // Under the water. The way down needs breath; the way up is anyone's, since anybody can swim up (whelm.kyr).
-  Passage stairs_down "the Fish Stairs, under the water" is steps between fish_stairs and drowned_stair one way needing breath.
-  Passage stairs_up "the Fish Stairs, to the air" is steps between drowned_stair and fish_stairs one way.
+  // Under the water, by breath. Whoever's runs out is hauled up to the air (drowns, whelm.scene).
+  Passage stairs_down "the Fish Stairs, under the water" is steps between fish_stairs and drowned_stair needing breath.
 
   // ── Ways: Cloudgate ───────────────────────────────────────────────────────────────────────────────────────────────
   Passage stage_walk "the walk from the Landing Stage" is path between landing_stage and promenade taking 3 minutes.

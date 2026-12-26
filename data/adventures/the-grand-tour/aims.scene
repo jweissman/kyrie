@@ -1,0 +1,81 @@
+---
+id: sennet
+title: The Grand Tour
+flags: supperTide, broughtUp, halyardGuest
+---
+// Who pushed Perrin Halyard off Cloudgate, one thing at a time: the merfolk child who knows where he is; supper in the
+// drowned Guildhall; Perrin, alive, who says that it was his brother; whoever can say when the Rector came down; his own
+// coffin let down with him there to see it; and the hill, which stands on a present, and whoever gave it. The Tour itself
+// has no aim: its prize is the Rector's bait, and each court says for itself what it wants. Nor has a company that lets
+// the lanterns of the fourth night go by, or has the Rector taken without Perrin.
+
+## Glossary
+nobody has answered for it: rectorFree() and not perrinDead(party) and not cloudgateFell(sennet_bay) and not doorOpen(sennet_bay)
+the fall is heard of: heardFall()
+Ha'penny has said her wish: hapennyWish(hapenny) or knows(party, sky_man) or knows(party, perrin_alive)
+the Bylaw is seen to: pumphreyRelents(pumphrey) or hapennyUp(hapenny) or hapennyShopped(hapenny) or knows(party, perrin_alive)
+Ha'penny is up: hapennyUp(hapenny)
+Ha'penny has her present: hapennyShopped(hapenny) or knows(party, perrin_alive)
+the man in the bay is heard of: knows(party, sky_man) or knows(party, perrin_alive)
+the company is asked to supper: hapennyInvites(hapenny)
+the tide has turned: supperTide(party)
+there is breath: granted(party, breath) or inWhelm() or capable(party, breath)
+the guards let it by: admitted(party)
+the company has eaten: ateWith(party)
+Perrin is found: knows(party, perrin_alive)
+Perrin has told it: knows(party, keel_petal) and knows(party, keys_heard)
+Mr. Tolley is at his pint: hour(clock) >= 19 and hour(clock) < 23
+the line is his: knows(party, tolley_line)
+he will sign his own: tolleyFriend(tolley)
+somebody has spoken: knows(party, late_basket) or knows(party, bishop_sleeves) or knows(party, chapter_rewritten) or knows(party, quance_pushed)
+the gang trusts it: gangFriend(party)
+Perrin will come up: perrinWantsUp(perrin) or perrinUp(party)
+Perrin is coming: following(perrin, party) or perrinUp(party)
+Perrin is up: perrinUp(party)
+the Whelming is known: knows(party, lifting_known)
+the coffin is still to go: day(clock) < 3 or day(clock) == 3 and hour(clock) < 12
+Perrin is on Cloudgate: broughtUp(party)
+the Rector is taken: rectorTaken(quance)
+the hill is unsaid: rectorTaken(quance) and perrinUp(party) and not giftRenewed(sennet_bay) and not cloudgateFell(sennet_bay) and not doorOpen(sennet_bay)
+Ysabeau's letters are known: knows(party, ysabeau_letters) or knows(party, tramontane_story)
+the lanterns are to come: day(clock) == 3
+the house has a guest: halyardGuest(party)
+the lanterns are not over: day(clock) == 4
+Lady Halyard is ashamed: imogenShamed(imogen) or imogenSorry(imogen)
+Lady Halyard is coming: following(imogen, party)
+the North Wind is answered: giftRenewed(sennet_bay)
+the feather is given: carries(party, north_feather)
+---
+## Aims
+fall_ask: A young man fell off the floating hill at Sennet twelve nights ago, in fog, and was never found. The landlady of the Sounding Line, on the Quay, will have heard about it.; when nobody has answered for it and not the fall is heard of; until the fall is heard of; toward taproom
+fall_penny: Perrin Halyard went into the bay, where the merfolk live. One of their children sells cockles on the Fish Stairs, at the turn of the tide.; when nobody has answered for it and the fall is heard of and not Ha'penny has said her wish; until Ha'penny has said her wish; toward fish_stairs
+fall_bylaw: Ha'penny has a pearl to spend in the Glass Market, and no merfolk may come above the third step. The Harbourmaster keeps the Bylaw.; when nobody has answered for it and Ha'penny has said her wish and not the Bylaw is seen to; until the Bylaw is seen to; toward pumphrey_office
+fall_carry: The Harbourmaster will look the other way. Take Ha'penny up to the Glass Market.; when nobody has answered for it and the Bylaw is seen to and not Ha'penny is up and not Ha'penny has her present; until Ha'penny is up; toward fish_stairs
+fall_present: Ha'penny has never seen a shop. Prue Quickly's, in Lamp Street, is all glass.; when nobody has answered for it and Ha'penny is up and not Ha'penny has her present; until Ha'penny has her present; toward glasshouse
+fall_why: The present is for Mercy, who will not come and play. Ask Ha'penny why.; when nobody has answered for it and Ha'penny has her present and not the man in the bay is heard of; until the man in the bay is heard of; toward glasshouse
+fall_back: Mercy caught a man who fell out of the sky, and keeps him. Take Ha'penny home; she asks people to supper.; when nobody has answered for it and Ha'penny is up and the man in the bay is heard of and not the company is asked to supper; until the company is asked to supper; toward fish_stairs
+fall_supper: Supper in the Whelm is at five, and Ha'penny's breath lasts an hour. Wait for her on the Fish Stairs.; when nobody has answered for it and the company is asked to supper and not Perrin is found and not the tide has turned; until the tide has turned; toward fish_stairs
+fall_breath: Ask Ha'penny for her breath, and go down.; when nobody has answered for it and the tide has turned and not Perrin is found and not there is breath; until there is breath; toward fish_stairs
+fall_guards: Two merfolk with eel-spears keep the Guildhall. Tell them who asked you.; when nobody has answered for it and the tide has turned and not Perrin is found and there is breath and not the guards let it by; until the guards let it by; toward drowned_street
+fall_table: Mercy says nothing to anybody who has not eaten at her grandmother's table. Sit down to it.; when nobody has answered for it and the tide has turned and not Perrin is found and there is breath and the guards let it by and not the company has eaten; until the company has eaten; toward guildhall
+fall_mercy: Ask Mercy about the man she caught.; when nobody has answered for it and the company has eaten and there is breath and not Perrin is found; until Perrin is found; toward guildhall
+fall_perrin: Perrin Halyard is alive, in an air-bell under the bay, and lets his mother bury an empty box. Ask him who pushed him, and why.; when nobody has answered for it and there is breath and Perrin is found and not Perrin has told it; until Perrin has told it; toward air_bell
+fall_novel: Perrin heard keys, and blames his brother; but he had told nobody except the Rector. Mr. Tolley takes down her memoirs, and writes at the Sounding Line of an evening. Ask him what he is writing.; when nobody has answered for it and Perrin has told it and not somebody has spoken and Mr. Tolley is at his pint and not the line is his; until the line is his; toward taproom
+fall_name: The line over the Rector's gate is Mr. Tolley's, and she tells nobody. Tell him to sign his own work.; when nobody has answered for it and Perrin has told it and not somebody has spoken and Mr. Tolley is at his pint and the line is his and not he will sign his own; until he will sign his own; toward taproom
+fall_chapter: Ask Mr. Tolley what the Rector has dictated about the night that Perrin fell.; when nobody has answered for it and Perrin has told it and not somebody has spoken and Mr. Tolley is at his pint and he will sign his own; until somebody has spoken; toward taproom
+fall_gang: Perrin heard keys, and blames his brother. The winch-gang carried everybody up and down that night, and talks to nobody who has not walked a shift.; when nobody has answered for it and Perrin has told it and not somebody has spoken and not Mr. Tolley is at his pint and not the gang trusts it; until the gang trusts it; toward winch_floor
+fall_baskets: Ask Mother Kittiwake who came down the night that Perrin fell.; when nobody has answered for it and Perrin has told it and not somebody has spoken and not Mr. Tolley is at his pint and the gang trusts it; until somebody has spoken; toward winch_floor
+fall_again: Perrin is hiding from the wrong person. Ha'penny has breath to give, on the Fish Stairs.; when nobody has answered for it and somebody has spoken and Perrin has told it and not Perrin will come up and not there is breath; until there is breath; toward fish_stairs
+fall_tell: The Rector was still on Cloudgate when Perrin fell. Tell him.; when nobody has answered for it and somebody has spoken and Perrin has told it and there is breath and not Perrin will come up; until Perrin will come up; toward air_bell
+fall_come: The Rector will take the petal out of the hill, and the hill will come down on the Whelm. Ask Perrin to come up and be seen.; when nobody has answered for it and Perrin will come up and not Perrin is coming; until Perrin is coming; toward air_bell
+fall_stairs: Perrin has a broken leg, and Mercy to swim him to the Fish Stairs. Go up with them.; when nobody has answered for it and Perrin is coming and not Perrin is up; until Perrin is up; toward fish_stairs
+fall_hill: Cloudgate stands on a petal that the North Wind gave a girl. Perrin fell for wanting it given back. Ask Peg Arklow what the hill did to the harbour.; when nobody has answered for it and Perrin is up and not the Whelming is known; until the Whelming is known; toward taproom
+fall_coffin: At noon on the third day Cloudgate lets down Perrin Halyard's coffin, and the Rector speaks over it. Take him up in the basket to hear her.; when nobody has answered for it and Perrin is up and the Whelming is known and not Perrin is on Cloudgate and the coffin is still to go; until Perrin is on Cloudgate; toward winch_floor
+fall_study: The coffin is let down, and the Rector is back in her study. Take Perrin Halyard to see her.; when nobody has answered for it and Perrin is up and the Whelming is known and not the coffin is still to go; until the Rector is taken; toward rector_study
+fall_home: Lady Halyard mourns a son who is alive. Take him up to her, in the basket.; when the hill is unsaid and not Perrin is on Cloudgate; until Perrin is on Cloudgate; toward winch_floor
+fall_letters: The Rector is taken, and the hill still stands on a love-token. Ask Lady Halyard about the girl, who was Ysabeau Halyard.; when the hill is unsaid and Perrin is on Cloudgate and not Ysabeau's letters are known; until Ysabeau's letters are known; toward drawing_room
+fall_guest: Lady Halyard has a bed made up for whoever brought her son home. Tomorrow night Cloudgate drinks to Ysabeau, and to the Lifting.; when the hill is unsaid and Ysabeau's letters are known and the lanterns are to come and not the house has a guest; until the house has a guest; toward drawing_room
+fall_candles: While Cloudgate sends up its lanterns, the harbour puts out a candle for everybody the hill drowned. Tell Lady Halyard whom they are for.; when the hill is unsaid and Ysabeau's letters are known and the lanterns are not over and not Lady Halyard is ashamed; until Lady Halyard is ashamed; toward promenade
+fall_sorry: Ysabeau never went back to the North Wind, and no Halyard has ever said that they are sorry. Ask Lady Halyard to.; when the hill is unsaid and Ysabeau's letters are known and Lady Halyard is ashamed and not Lady Halyard is coming; until Lady Halyard is coming; toward promenade
+fall_wind: Take Lady Halyard up through the Air Door to the North Wind.; when the hill is unsaid and Lady Halyard is coming; until the North Wind is answered; toward eyrie
+fall_feather: It is snowing on Sennet, in June, and the hill will stay up. Ask the North Wind what he gives for that.; when the North Wind is answered and not the feather is given; until the feather is given; toward eyrie

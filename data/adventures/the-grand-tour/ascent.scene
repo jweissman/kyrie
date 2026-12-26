@@ -71,3 +71,15 @@ SCENE kittiwake-night with kittiwake
 > [id kittiwake_night] [once] [if gangFriend] [when heardFall()] Ask Mother Kittiwake who came down the night Perrin Halyard fell
 *She stops the capstan with a blast of the whistle and comes close, and for once her voice is not much more than an ordinary voice. 'The Rector,' she says. 'Magistra Quance, in her gown, with her chain on. She went up on the seven o'clock with all the House for the Halyards' do, and the House came down at nine, all of them, except her. She came down on the eleven o'clock. Alone. That was after the bells, and the shouting up there, and the fog.' She looks at her own hands. 'She gave me a crown. A crown, for the basket, that's free going down. And her hand was shaking so, she dropped it, and I picked it up for her.' She straightens. 'I put it down to the height. Everybody shakes, coming down off that rock after a death.' A pause. 'I'd not say it to anybody that hadn't walked my bars.'*
 (learn late_basket)
+---
+// The dead man goes up to his own letting-down, and whoever takes him rides free after it.
+SITUATION perrin-goes-up at winch_floor
+> [id perrin_goes_up] [once] [when following(perrin, party) and rectorFree() and day(clock) == 3 and hour(clock) >= 5 and hour(clock) < 12] Put Perrin Halyard in the basket, in time for his funeral
+*The capstans stop. Mother Kittiwake takes off her cap to him, and puts it on again.*
+MOTHER KITTIWAKE. The dead ride free, love. So do their friends.
+*The gang sings him up through the cloud, very softly for them. At the top he stands behind an orange tree, on his oar, until six footmen have set the white coffin on the rail.*
+(Time until hour 12.) (broughtUp) (gangFriend) (party to balustrade)
+> [id perrin_goes_home] [once] [unless broughtUp] [when following(perrin, party) and rectorTaken(quance) and basketRuns() and hour(clock) >= 12] Take Perrin Halyard up in the basket, to his mother
+MOTHER KITTIWAKE. The dead ride free, love. So do their friends.
+*The gang sings him up through the cloud, very softly for them. The footman at Halyard House opens the door, and sits down on the step.*
+(Time 30 minutes.) (broughtUp) (gangFriend) (party to drawing_room)

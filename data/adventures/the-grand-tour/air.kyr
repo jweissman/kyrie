@@ -59,7 +59,7 @@ Module sennet "The Grand Tour" {
   }
   // ── Prince Tramontane, the North Wind ─────────────────────────────────────────────────────────────────────────────
   Passage eyrie_rise "the updraught" is path between gallery and eyrie taking 5 minutes
-    opening when talk(party) >= 3 or following(imogen, party) "The north wind will not let you up: it puts you back down in the Gallery like a leaf. The sylphs say he receives only whoever is most talked of.".
+    opening when talk(party) >= 3 or following(imogen, party) or at(party, eyrie) "The north wind will not let you up: it puts you back down in the Gallery like a leaf. The sylphs say he receives only whoever is most talked of.".
   Relation tramontaneHeard(group).
   Topic tramontane_ysabeau with tramontane "Tell the North Wind the hill is still there, and ask him about Ysabeau" when true once {
     Says "He is silent so long the stars move. 'She came up through the arch at seventeen, on a dare, with her skirts tied up, and stood on nothing, and was not afraid. Nobody had come up for a hundred years.' The wind goes round you, softer. 'We talked a summer. I was four hundred; I was young. At the end of it she said, give me something to remember you by, and I gave her the petal. The court's petal. I had no right.' His face does not change. 'She went home and set it in the bottom of her family's hill and lifted them into the sky above the smell of fish. And the sea came in under them, and her people's people drowned in their beds. And she never came back up the arch. Not once.' He looks at the edge of the world. 'She used it as a lever. I gave her my heart and she used it as a lever.' A pause. 'I have blown cold since. You will have noticed.'".
