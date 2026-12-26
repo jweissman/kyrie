@@ -2333,6 +2333,18 @@ The lead's order, which can be taken back: trust and the measurement before the 
 
 Source: asks/2026-12-25-twenty-problems.md. Adds to: DR-006, DR-008, DR-016, DR-286, DR-427, DR-428, DR-429. Capability: IV-experience/narration.feature, IV-experience/rows.feature, VI-platform/testing.feature, V-language/other-genres.feature, II-world/expedition-economy.feature. Rows: OR-11666 to OR-11670, OR-11282, OR-11283, OR-11106, OR-11559, OR-11332, OR-11550, OR-11551, OR-11271, OR-7850, OR-8587, OR-11296, OR-11180, OR-11295, OR-11006, OR-8751, OR-9867.
 
+### DR-434 · A cartographer is a plugin: Kyrie keeps the world and its ways, and another library draws them · 2026-12-25 · held
+
+"Kyrie retains ownership of world state, topology, rules and consequences. The cartographer owns geometric layout and visual presentation. A thin plugin mediates between them." Filed for the register, as the owner asked, so that it is not lost. It waits on the runtime and the player being packages; it adds nothing to beta and holds up nothing in gamma.
+
+- **The contract is found by one integration,** and not designed ahead of it: an independent cartographic library, given a generated dungeon's places and ways, lays it out and draws it. An extension point is added when that work needs it.
+- **Four proofs, in order:** the dungeon walked in a terminal (OR-11671); the same dungeon as an SVG map that can be pressed (OR-11672); settlements, castles and country (OR-11673); and back to the ordinary page with nothing lost (OR-11674).
+- **What it may not cost:** it is optional and loaded when asked for; no new dependency for whoever does not use it, nothing on the start, no second copy of the world's state, and no geometry of its own inside Kyrie.
+
+The ground is partly laid: an author gives ways and no coordinates (DR-426), and a plan is worked out from the ways in one place that every map asks. Trade-off: that one place is geometry inside Kyrie, and stays until the plugin can take it over; the page's own map must not come to depend on an optional library.
+
+Source: asks/2026-12-25-spatial-plugin.md. Adds to: DR-005, DR-011, DR-012, DR-247, DR-426. Capability: VI-platform/layers.feature. Rows: OR-11671 to OR-11674.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

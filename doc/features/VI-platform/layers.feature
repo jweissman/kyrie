@@ -1935,3 +1935,38 @@ Feature: Architecture and layers
       play | a review the owner passed on, 28 December (asks/2026-12-23-crossing-and-stolen-writing.md, DR-384)
     Status: open (28 Dec): evidence for whether kyr-world is a package; no more freestanding construction demos before it
     When: M22-gamma, Instruments
+
+  @OR-11671 @P3 @direction
+  Scenario: A generated dungeon walked in a terminal through a cartographer's plugin
+    Wanted: An independent cartographic library is given a dungeon's places and ways as the world has them, lays them out,
+      and is walked in a terminal of plain characters; every step is an act of Kyrie's, with its rules and consequences.
+      Optional, loaded when asked for, with no dependency, start cost, second state or geometry added to Kyrie | the owner, 25 December
+      (asks/2026-12-25-spatial-plugin.md; DR-434)
+    How: after the runtime and the player are packages (DR-247); the plugin's contract is only what this one needs
+    Status: open (25 Dec): held until the packages; not beta's, and nothing of gamma's waits on it
+    When: later, Instruments
+
+  @OR-11672 @P3 @direction
+  Scenario: The same dungeon as an SVG map that can be pressed
+    Wanted: From the same layout as the terminal's (OR-11671), an architect's plan in SVG, whose places and ways are pressed
+      as the page's rows are | the owner, 25 December
+      (asks/2026-12-25-spatial-plugin.md; DR-434)
+    Status: open (25 Dec): after OR-11671
+    When: later, Instruments
+
+  @OR-11673 @P3 @direction
+  Scenario: Settlements, castles and country drawn by the cartographer at their own scales
+    Wanted: The words the plugin is given grow from rooms and ways to streets, walls, wards and regions, each scale drawn as
+      suits it, and the topology still Kyrie's | the owner, 25 December
+      (asks/2026-12-25-spatial-plugin.md; DR-434)
+    Status: open (25 Dec): after OR-11672
+    When: later, Instruments
+
+  @OR-11674 @P3 @direction
+  Scenario: From the spatial player back to the ordinary page with nothing lost
+    Wanted: The company is walked in the terminal or on the map for a while, and the ordinary page is taken up again at the
+      same moment of the same campaign, its telling whole; and the other way about | the owner, 25 December
+      (asks/2026-12-25-spatial-plugin.md; DR-434)
+    How: both players over one campaign and its receipts; one spec crosses over and back and compares the state
+    Status: open (25 Dec): with OR-11671, whose proof it completes
+    When: later, Instruments
