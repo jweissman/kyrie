@@ -106,6 +106,15 @@ describe('a row led and passed over', () => {
   });
   // Someone turned to is chosen from the four, once, however much is then asked of them: in Quillet the way to the
   // church green had stood unchosen in the four eight turns, three people spoken with meanwhile (OR-10723).
+  // At night in the woods, a bed the gold, the way to the one who would come into the aim's fight had stood second for
+  // eight turns (the census's s0 wanderer): it waits for the morning as any other way does.
+  it('rests the way to whoever would go along while the company goes first to a bed, and never otherwise', () => {
+    const way = { choice: 'travel:inn', kind: 'travel', whys: ['help'], marks: [] } as never;
+    expect(LedUnchosen.subject(way, { aimed: true })).toBe(false);
+    expect(LedUnchosen.subject(way, { aimed: true }, true)).toBe(true);
+    const stands = { choice: 'travel:inn', kind: 'travel', whys: ['help', 'danger'], marks: [] } as never;
+    expect(LedUnchosen.subject(stands, { aimed: true }, true)).toBe(false);
+  });
   it('counts turning to someone the four led with, and not the next thing asked of the same one', async () => {
     const t = await start(`
       Place green "the green" is room outdoors.

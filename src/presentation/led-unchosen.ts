@@ -49,9 +49,11 @@ export class LedUnchosen {
   // census's worst were all ways); a talk, an act on someone or the aim to take up is theirs to weigh,
   // and its rows are the talk's own question.
   static readonly ways = new Set<Candidate['kind']>(['way', 'step', 'travel']);
-  static subject(c: Candidate, s: Pick<Situation, 'aimed'>): boolean {
-    return !c.barred && !c.need && this.ways.has(c.kind) && !c.whys.some(w => this.kept.has(w))
-      && !this.aims(c.whys, s);
+  // needed: the company goes first where it is fed or sleeps, and till then whoever would go along can wait as any row
+  // can (the census's s0 wanderer, at night in the woods, a bed the gold: the inn stood second for eight turns).
+  static subject(c: Candidate, s: Pick<Situation, 'aimed'>, needed = false): boolean {
+    return !c.barred && !c.need && this.ways.has(c.kind)
+      && !c.whys.some(w => this.kept.has(w) && !(needed && w === 'help')) && !this.aims(c.whys, s);
   }
   // Whether a row is offered as the followed aim's own step (its gold stays continuous to its destination: never
   // passed over here, and never counted as repetition by the census: scripts/repetition-census.ts).
@@ -64,11 +66,13 @@ export class LedUnchosen {
     first: (cands: Candidate[]) => string | undefined): Candidate[] {
     const log = campaign.history, by = this.logs.get(log);
     if (!by) { return cands; }
-    const runs = new Map(cands.filter(c => !c.held && !c.passed && this.subject(c, s))
+    // The page leads with the need where there is one, and so it is no other row that has to stay.
+    const need = cands.find(c => !!c.need && !c.held && !c.barred)?.choice;
+    const runs = new Map(cands.filter(c => !c.held && !c.passed && this.subject(c, s, !!need))
       .map(c => [c.choice, this.run(campaign, by, this.key(c))]));
     const long = [...runs].filter(([, n]) => n >= this.after);
     if (!long.length) { return cands; }
-    const lead = first(cands);
+    const lead = need ?? first(cands);
     const way = lead && !s.aimed && long.some(([c]) => c === lead) && cands.find(c => c.choice === lead);
     const ignored = way && this.ignored(by, log, s.here, this.key(way));
     const held = long.filter(([c]) => c !== lead)
