@@ -13,8 +13,8 @@ import { AimStride } from './aim-stride';
 export class AimStops {
   constructor(private readonly screen: Screen, private readonly ways: AimWays) {}
   // What stands where a row's way comes to such a place, said from here; none where it comes to none. One held stands
-  // on every way through it; one with nothing known to go on by, only while no way the company knows goes on from it
-  // to the aim's step.
+  // on every way through it; one with nothing known to go on by, only while no way the company knows, and would be led
+  // by, goes on from it to the aim's step.
   said(row: Pick<Candidate, 'exit' | 'choice'> | undefined): string | undefined { return this.of(row)?.said; }
   of(row: Pick<Candidate, 'exit' | 'choice'> | undefined): Ended | undefined {
     const to = row && AimStride.to(this.screen, row);
@@ -26,7 +26,7 @@ export class AimStops {
     for (const place of from < 0 ? [to] : row.choice.startsWith('travel:') ? on : on.slice(from)) {
       const stop = this.ways.stopped(place);
       if (stop?.held) { return stop; }
-      if (stop && !this.ways.from(place).length) {
+      if (stop && this.ways.ends(place)) {
         return { said: stop.bar ? this.still(stop.bar) : this.ways.waits()
           ?? `Nothing at ${this.ways.name(place)} bears on your aim now: what it waits on is still to be found.` };
       }

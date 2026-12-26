@@ -93,8 +93,10 @@ export class HonestPlayer {
       const want = lead.for ?? (lead.command && !/^talk_to\(/.test(lead.command) ? lead.command : undefined);
       const gold = replies.filter(c => c.command === want);
       if (want && !gold.length && want === lead.command) { this.log.push(`  does: ${lead.label}`); await this.perform(want); return true; }
-      const shown = TalkFocus.of(replies, { ...lead.for ? { led: lead.for } : {}, asked: [],
-        weighty: g.screen.weighty ?? [] }).salient;
+      // As the page puts them (TalkQuestion.asked): what the talk is marked for, and what pays the company, first.
+      const { weighty = [], paying = [] } = g.screen, marked = lead.inside?.map(i => i.command) ?? [];
+      const shown = TalkFocus.of(replies, { ...lead.for ? { led: lead.for } : {}, asked: [], marked, weighty, paying })
+        .salient;
       const pick = gold[0] ?? this.taken(shown);
       if (!pick?.command) { this.log.push('  nothing to say'); return false; }
       // A keeper led for no more than being there, with nothing but goods to talk of, is left by the way out: one who

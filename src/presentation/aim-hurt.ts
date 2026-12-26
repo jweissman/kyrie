@@ -1,6 +1,7 @@
 import { CompanyLodging } from './company-lodging';
 import { Promotion, type Candidate } from './promotion';
 import { AimBesides } from './aim-besides'; import { Marks } from './marks';
+import { Conditions } from '../ports/conditions';
 import type { Promoted } from './glance-types';
 import type { Continuance } from './aim-answer';
 import type { AimStand } from './aim-stand';
@@ -58,9 +59,12 @@ export class AimHurt {
   }
   // Who of the company needs mending, for its rows: whoever is under half their hit points, and the one who plays under
   // three quarters where it is said of them (braces). The priest at the shrine had been one more to talk to, his
-  // dressing no reason of his row's, and the monk was led past him to the barrow again.
+  // dressing no reason of his row's, and the monk was led past him to the barrow again. Never the dead, whom no bed
+  // and no dressing mends: a thief of s22, whole, her friend dead beside her, was led to Nab Pollard's bed by day and
+  // by night until the life was over (OR-11696).
   static needing(actor: string | undefined, screen: Pick<Screen, 'party'>, braces: () => boolean): Set<string> {
-    const me = this.me(actor, screen), low = new Set(screen.party.filter(m => m.hp * 2 < m.maxHp).map(m => m.id));
+    const me = this.me(actor, screen);
+    const low = new Set(screen.party.filter(m => m.hp * 2 < m.maxHp && !Conditions.dead(m.conditions)).map(m => m.id));
     return me && !low.has(me.id) && this.short(me) && braces() ? new Set([...low, me.id]) : low;
   }
   private static me(actor: string | undefined, screen: Pick<Screen, 'party'>): Screen['party'][number] | undefined {

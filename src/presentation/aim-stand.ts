@@ -32,6 +32,8 @@ export interface AimWays {
   over(place: string): readonly string[];
   // What the page said where the aim came to a stop, nothing but walking done since (LedAgain.stopped).
   stopped(place: string): Stop | undefined;
+  // Whether no way on from a place to the step is one the page there would lead by.
+  ends(place: string): boolean;
   // How a place in a site is spoken of from here: by its own name within the site, by the site's from outside it.
   called(place: string): string | undefined;
   // A place as the company knows it by name.

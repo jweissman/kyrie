@@ -56,3 +56,35 @@ describe('a way beyond the hex, the map had', () => {
     expect(led[0]!.witnesses.some(w => w.aspects.includes('undertaking'))).toBe(true);
   });
 });
+
+// A howe gone into only from the ring of stones on the ridge below it, itself a site, in a wild country drawn a hex
+// from the crag at the ridge's foot (OR-11697): it had stood at the wild country's own hex, so that at the crag,
+// knowing no way on past the ridge's lookout, the map offered to set out for it, went nowhere, and was led to again,
+// four times.
+const howe = `
+  Place region "the high country" is region.
+  Place t0 "the near fells" is wilderness within region.
+  Place t1 "the far fells" is wilderness within region.
+  Place wild "the Long Fells" is wilderness within region.
+  Place crag "the High Cave" is room within wild outdoors.
+  Place ridge "the Long Ridge" is site within wild.
+  Place lookout "the lookout" is room within ridge outdoors.
+  Place ring "the ring of stones" is room within ridge outdoors.
+  Place howe "the king-howe" is site within wild.
+  Place mouth "the forecourt" is room within howe outdoors.
+  Entity heard: fact "a king's howe over the ridge".
+  Initially Assert established(heard). Initially Assert leadsTo(heard, howe). Initially Assert knows(party, heard).
+  Passage steep "the steep path" is path between crag and lookout.
+  Passage post "the path on" is path between lookout and ring.
+  Passage sunwise "the way sunwise" is path between ring and mouth.
+  Relation looked(entity). Objective king when not looked(howe) toward howe "Look into the king-howe.".
+  Company party "You" of 1 at crag.
+  Goal false.`;
+describe('a site gone into only out of another', () => {
+  it('is in that one\'s hex, and no journey is offered to it that goes nowhere', async () => {
+    const t = (await Tiny.start(howe, { horizon: ['belongings', 'care'], earned: true, chart: { ...chart,
+      places: { t0: 0, t1: 1, wild: 0, crag: 1 } } })).follow('king');
+    expect(t.screen.destinations).toEqual([]);
+    expect(t.gold.map(a => a.command)).toEqual(['go(t__steep,t__lookout)']);
+  });
+});

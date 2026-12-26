@@ -40,6 +40,17 @@ class Hurt {
     } finally { lease.release(); }
     return this.look(t, c);
   }
+  static slay(t: Tiny, who: number): Tiny {
+    const c = t.campaign, store = (c as unknown as { creatures: CreatureStore }).creatures;
+    const lease = store.acquire([c.readout.partyIds[who]!]);
+    try {
+      const { state } = lease.creatures[0]!;
+      state.hp = 0;
+      state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' });
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    return this.look(t, c);
+  }
   private static look(t: Tiny, c: Campaign): Tiny { c.refreshProjection(); return t.look(true); }
 }
 describe('the gold at low health, the way on into somewhere not yet been', () => {
@@ -181,6 +192,17 @@ describe('a company badly hurt, with no aim followed', () => {
   it('is led at the bed to whoever gives it, before the shops not yet seen', async () => {
     const t = Hurt.to(await walked('go(t__inn_door,t__inn)'), low);
     expect(led(t)[0]).toBe('Talk to Branwen about a bed');
+  }, 30000);
+  // The dead are not hurt, and no bed mends them (OR-11696): a thief of s22, whole, her friend dead beside her, was led
+  // to the same bed nine times running, by day and by night, and nothing came of any.
+  it('is led to no bed by day for one of them who is dead', async () => {
+    const t = await Tiny.start(workings.replace('of 1 at yard', 'of 2 at yard'), { horizon: ['services', 'needs', 'discovery'],
+      party: ['Tam', 'Hob'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) });
+    await t.perform('go(t__inn_door,t__inn)');
+    expect(led(Hurt.to(t, () => 1, 1))[0]).toBe('Talk to Branwen about a bed');
+    Hurt.slay(t, 1);
+    expect(t.screen.party[1]!.conditions).toContain('Dead');
+    expect(led(t)).not.toContain('Talk to Branwen about a bed');
   }, 30000);
 });
 

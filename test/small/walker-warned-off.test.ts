@@ -32,4 +32,24 @@ describe('the walker who follows the page', () => {
     expect(h.glanced.screen.warned?.id).toBe('t__dogs');
     expect(t.world.test(ModuleWriter.call('assails', 't__dogs', 'party'))).toBe(false);
   });
+  it('takes of what someone says the act the page puts first: what pays the company, before their wares', async () => {
+    const t = await Tiny.start(`
+  Place green "the green" is room outdoors.
+  Company party "You" of 1 at green.
+  Person ulf "Ulf" at green { Role "a hiring-man". Ancestry human. Peaceable. Pronouns he.
+    Sells torch for 1 coin from 4. }
+  Relation signed(group).
+  Topic ulf_weather with ulf "Ask about the weather" when true { Says "'Wet,' says Ulf.". }
+  Topic ulf_sign with ulf "Sign on" when not signed(actor) {
+    Says "'Four coin,' says Ulf.". On discuss { Assert signed(actor). Increase quantity(actor, gold) by 4. }
+  }
+  Goal false.`, { horizon: ['inhabitants', 'belongings', 'services'] });
+    t.journey.coin(10);
+    const h = new HonestPlayer(t.session), command = 'talk_to(t__ulf)';
+    Object.defineProperty(h, 'lead', { value: { choice: command, command, label: 'Ulf', why: 'owed', subject: 't__ulf' } });
+    expect(await h.step()).toBe(true);
+    // Thorn's life had bought a rope of Ulf four times, his four coin for signing on never taken (OR-11692).
+    expect(h.log.at(-1)).toMatch(/Sign on$/);
+    expect(t.world.test(ModuleWriter.call('t__signed', 'party'))).toBe(true);
+  });
 });

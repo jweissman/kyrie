@@ -1,7 +1,9 @@
 import { type Entity, EntityIndex } from 'kyr-lang';
 import { WayBars } from '../process';
 import type { AimCase } from './aim-case';
+import { AimAside } from './aim-aside';
 import { AimLeading, type AimLead } from './aim-lead';
+import { AimLeads } from './aim-leads';
 import type { AimWays } from './aim-stand';
 import { AimWaits } from './aim-waits';
 import { CompanyRecall } from './company-recall';
@@ -9,7 +11,9 @@ import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
 import { type Bar, LedAgain, type Stop } from './led-again';
+import { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
+import { Stranded } from './stranded';
 import { Undertakings } from './undertakings';
 import { VisitedPlaces } from './visited-places';
 
@@ -19,13 +23,14 @@ type Campaign = AimCase['campaign'];
 // whether what barred it bars it still.
 export class WaysOfAim {
   static of(campaign: Campaign, here: string, lead: AimLead): AimWays {
-    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), led = LedAgain.of(campaign);
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
     const { byId } = EntityIndex.of(campaign.module.entities);
     return { name: CompanySenses.label.bind(CompanySenses, campaign), been: been.has.bind(been),
       within: KnownWays.within.bind(KnownWays, byId),
       from: AimLeading.along.bind(AimLeading, campaign, lead), falls: Guarded.fallOn.bind(Guarded, campaign),
       over: this.over.bind(this, campaign, lead), called: this.called.bind(this, campaign, byId, here),
-      stopped: this.stopped.bind(this, campaign, led), waits: this.waits.bind(this, campaign) };
+      stopped: this.stopped.bind(this, campaign), ends: this.ends.bind(this, campaign, lead),
+      waits: this.waits.bind(this, campaign) };
   }
   private static waits(campaign: Campaign): string | undefined {
     const def = Undertakings.followed(campaign);
@@ -40,10 +45,42 @@ export class WaysOfAim {
     const site = SiteOutsides.siteOf(byId, place);
     return site && CompanySenses.label(campaign, SiteOutsides.siteOf(byId, here) === site ? place : site);
   }
-  // What barred the way there stands no more once the company has what opens it.
-  private static stopped(campaign: Campaign, led: LedAgain, place: string): Stop | undefined {
-    const stop = led.stopped(place), bar = stop?.bar;
-    return bar && !bar.works && this.opens(campaign, bar.thing) ? undefined : stop;
+  // What the page said where the aim came to a stop, for as long as it stands. What barred the way there stands no more
+  // once the company has what opens it. One for what is beyond the company stands for as long as that is, asked of the
+  // world as it is from the place it was met at, whatever was done meanwhile (OR-11691): a strongroom that wanted
+  // lockwork or a crowbar had been gone back to seven times, after a stone put on a heap, a word learnt on the road and
+  // a night's camp, by a cleric with neither. Any other stands till enough has been done for it to lapse (LedAgain),
+  // and past that while there is still no going on from there.
+  static stopped(campaign: Campaign, place: string): Stop | undefined {
+    const led = LedAgain.of(campaign), was = led.stop(place), stop = was?.kept ? undefined : led.stopped(place);
+    if (stop) { return stop.bar && !stop.bar.works && this.opens(campaign, stop.bar.thing) ? undefined : stop; }
+    return was && !was.bar && this.still(campaign, was, place) ? was : undefined;
+  }
+  private static still(campaign: Campaign, stop: Stop, place: string): boolean {
+    return PlayerRevision.of(campaign).reading(`stop|${campaign.following?.id ?? ''}|${place}|${stop.held}`,
+      () => stop.held ? this.beyond(campaign, place) : this.stranded(campaign, place));
+  }
+  // A stop as the page says it here: whether the world says so of this place too.
+  static met(campaign: Campaign, here: string, stop: Stop | undefined): Stop | undefined {
+    return stop?.held && !stop.bar && this.still(campaign, stop, here) ? { ...stop, kept: true } : stop;
+  }
+  // One for what is beyond the company: while anything there still is. Its want of a map is not of that place alone.
+  private static beyond(campaign: Campaign, place: string): boolean {
+    const said = AimAside.kept(campaign, place);
+    return !!said && said !== AimAside.unmapped;
+  }
+  // One with nothing there to go on by: while the aim's step, asked from there, is somewhere else and no way the
+  // company could be led by goes on to it, and nothing done there would bring the aim about (OR-11690: a winding-house
+  // whose one way on was a cage on a worn chain, a fall that could kill, was gone out to from the next room, and back,
+  // after each thing looked at there).
+  private static stranded(campaign: Campaign, place: string): boolean {
+    const lead = AimLeading.of(campaign, AimLeading.stand(campaign, { place: { id: place } }));
+    const here = lead?.next.some(id => (CompanyRecall.where(campaign, id) ?? id) === place);
+    return !!lead?.next.length && !here && this.ends(campaign, lead, place) && !AimLeads.there(campaign, place);
+  }
+  private static ends(campaign: Campaign, lead: AimLead, place: string): boolean {
+    const on = AimLeading.along(campaign, lead, place);
+    return !on.length || Stranded.on(campaign, [place, ...on]);
   }
   // A bar where it stands, and whether anything can be done to it: an act here names it (tried), or the company has
   // what opens it and not yet the way of it.

@@ -40,9 +40,10 @@ interface Gold { from: string; to: string; mark: number; aim: string }
 // Where the page said that the aim followed goes no further (AimContinuity's frontier): what it said, and whether what
 // holds the aim there is beyond the company (held), or nothing was known there to go on by; and what bars its way, if
 // anything does (bar): the thing, where it stands, and whether something could be done to it then (works). hands: that
-// more of them would do, whom to ask said already in it (asked) or not (more).
+// more of them would do, whom to ask said already in it (asked) or not (more). kept: that the world says so of the
+// place itself, from wherever it is asked, so that it is asked again (WaysOfAim.stopped).
 export interface Bar { thing: string; at: string; works?: true }
-export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more' }
+export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more'; kept?: true }
 // stops: each by the aim and the place, with how much had been done when the company was last shown it (acted: the mark
 // without the steps that brought only somewhere new, and with each rest, which may put a fight within reach), and how
 // many times running it has come to the same stop there.
@@ -143,9 +144,14 @@ export class LedAgain {
   // And where something barred it that nothing could be done to, until something has changed of that thing (take),
   // whatever is done meanwhile: the gold had gone back to the gap in the Shift Bridge after a tray carried and a ribbon
   // bought, eleven times in twenty lives (OR-11542).
+  // Of one the world can be asked of, it is, and nothing counted (WaysOfAim.stopped).
   stopped(place: string): Stop | undefined {
-    const stop = this.r.stops.get(`${this.aim}|${place}`), shut = !!stop?.bar && !stop.bar.works;
+    const stop = this.stop(place), shut = !!stop?.bar && !stop.bar.works;
     return stop && (shut || this.r.acted - stop.acted < 2 ** (stop.times - 1)) ? stop : undefined;
+  }
+  // The same, lapsed or not.
+  stop(place: string): (Stop & { acted: number; times: number }) | undefined {
+    return this.r.stops.get(`${this.aim}|${place}`);
   }
   // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
   // since: the aim had nothing to do there then, and would have nothing now (the town's encounters of 6 December: a
@@ -224,8 +230,9 @@ export class LedAgain {
       led?: Map<string, Set<Why>>; aim: string; ends?: Map<string, Stop> }) {
     this.onward(r, at.step && !at.led);
     const here = r.at.get(r.actor), { delta } = at;
-    if (this.stronger(delta, at.company)) { r.stops.forEach((stop, k) => { if (stop.held) { r.stops.delete(k); } }); }
-    for (const [aim, stop] of here ? at.ends ?? [] : []) { this.stop(r, `${aim}|${here}`, stop); }
+    const grown = this.stronger(delta, at.company) ? [...r.stops.values()].filter(stop => stop.held) : [];
+    for (const stop of grown) { Object.assign(stop, this.lapsed); }
+    for (const [aim, stop] of here ? at.ends ?? [] : []) { this.stops(r, `${aim}|${here}`, stop); }
     this.changed(r, delta);
     VisitedPlaces.moves(delta, r.at);
     // A step, or time let pass (a wait, a rest): only what it brought the company is its story, not the world going
@@ -258,8 +265,9 @@ export class LedAgain {
     if (journey && as !== journey) { r.stepped = { here, step: as[0], ...was ? { was } : {}, journey, aim: at.aim }; }
   }
   // Someone come along, or a level gained: what was beyond the company is to be reckoned again, and no stop for it
-  // stands (s7's warrior came to a stop in the barrow alone, "more hands first", got a friend at the stair for it, and
-  // was told there that nothing more of the barrow was open to him, and led up out of it into the woods).
+  // stands for having been said (s7's warrior came to a stop in the barrow alone, "more hands first", got a friend at
+  // the stair for it, and was told there that nothing more of the barrow was open to him, and led up out of it into the
+  // woods).
   private static stronger(delta: WorldDelta, company: Set<string>): boolean {
     return delta.changes.some(c => c.sign === '+' && company.has(c.args[0]!)
       && ['memberOf', 'travelsWith', 'creatureLevel'].includes(c.name));
@@ -271,7 +279,8 @@ export class LedAgain {
       if (bar && delta.changes.some(c => c.args.includes(bar.thing))) { r.stops.delete(k); }
     });
   }
-  private static stop(r: Read, at: string, stop: Stop): void {
+  private static readonly lapsed = { acted: Number.NEGATIVE_INFINITY, times: 0 };
+  private static stops(r: Read, at: string, stop: Stop): void {
     const was = r.stops.get(at), same = was?.said === stop.said;
     r.stops.set(at, { ...stop, acted: r.acted, times: !same ? 1 : was.acted === r.acted ? was.times : was.times + 1 });
   }

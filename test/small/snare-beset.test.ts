@@ -36,12 +36,31 @@ const come = async (beset?: Temper): Promise<Tiny> => {
   const t = await Tiny.start(works(beset), { party, horizon: ['conflict', 'probing', 'inhabitants'] });
   t.follow('find');
   await t.perform('go(t__way_in,t__shaft)');
-  if (beset) {
-    t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: { kind: 'call', name: 'at', args: ['t__ogre', 't__shaft'] } }]));
-    t.campaign.refreshProjection();
-  }
+  return beset ? out(t, 't__shaft') : t.look();
+};
+// The ogre come out to where the company stands.
+const out = (t: Tiny, place: string): Tiny => {
+  t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: { kind: 'call', name: 'at', args: ['t__ogre', place] } }]));
+  t.campaign.refreshProjection();
   return t.look();
 };
+// Out of doors, the aim's place in the next hex, and the same ogre out on the green.
+const land = `
+  Place region "the Reedlands" is region.
+  Place t0 "the near fen" is wilderness within region.
+  Place t1 "the far fen" is wilderness within region.
+  Place green "the green" is room within t0 outdoors.
+  Place inn "the inn" is room within t0 indoors.
+  Place bank "the far bank" is room within t1 outdoors.
+  Passage door "the inn door" is door between green and inn.
+  Passage causeway "the causeway" is road between green and bank taking 60 minutes.
+  Place den "the den" is room within t0 indoors.
+  Passage hole "the hole" is passage between den and inn.
+  Person ogre "the ogre" at den { Role "an ogre". Species ogre. Level 6. Temperament savage. }
+  Objective find when not been(party, bank) toward bank "Go over to the far bank.".
+  Company party "You" of 1 at inn.
+  Goal false.`;
+const fen = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {}, places: { t0: 0, t1: 1 } };
 const led = (t: Tiny) => t.glance.acts.map(a => `${a.why} ${a.label}`);
 
 describe('a snare on the way on', () => {
@@ -57,5 +76,15 @@ describe('a snare on the way on', () => {
   it('is seen to beside a wary band, which falls on nobody who stays', async () => {
     const t = await come('wary');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/switch/)]);
+  });
+  // A way over to another hex is gone by, though the map takes the company over it and its row names no act: taken for
+  // a look at a snare, every such way off a town's green had been held back while the risen dead stood there, and the
+  // page led into the inn for a bed and out of it again for the aim, thirteen times over (OR-11689).
+  it('holds back no way to another hex while such a band stands by', async () => {
+    const t = (await Tiny.start(land, { party, horizon: ['conflict', 'probing', 'inhabitants'], chart: fen, earned: true }))
+      .follow('find');
+    expect(t.gold.map(a => a.exit)).toEqual(['exit:t__green']);
+    await t.perform('go(t__door,t__green)');
+    expect(out(t, 't__green').gold.map(a => a.command)).toEqual(['travel:t__bank']);
   });
 });

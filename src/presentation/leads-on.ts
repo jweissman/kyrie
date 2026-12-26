@@ -9,7 +9,8 @@ import { Guarded } from './guarded';
 import { VisitedPlaces } from './visited-places';
 import { CompanySenses } from './company-senses';
 import { CompanyLight } from './company-light';
-import { LedAgain } from './led-again';
+import { Stranded } from './stranded';
+import { WaysOfAim } from './ways-of-aim';
 import type { CompanyRecall } from './company-recall';
 import { Engaged } from './engaged';
 import type { Glance } from './glance-types';
@@ -61,8 +62,10 @@ export class LeadsOn {
     const held = (rest.length && !rest.includes(first?.id ?? '')) || on.some(p => Guarded.dreaded(campaign, p))
       || !!CompanyLight.of(campaign, screen).dark?.has(on[0]!)
       // Nor past a place whose own page said that what the aim waits on past it is beyond the company
-      // (LedAgain.stopped).
-      || on.some(p => LedAgain.of(campaign).stopped(p)?.held);
+      // (WaysOfAim.stopped).
+      || on.some(p => WaysOfAim.stopped(campaign, p)?.held)
+      // Nor on by a way the page where it starts would not lead by (Stranded).
+      || Stranded.on(campaign, [screen.place.id, ...on]);
     return choice && !held ? { on: new Map([[choice, said]]),
       legs: { [choice]: on.length - (walk ? on.indexOf(walk) : 0) } } : {};
   }

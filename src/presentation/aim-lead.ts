@@ -15,7 +15,7 @@ import { PlayerRevision } from './player-revision';
 import { AimPlaced } from './aim-placed';
 import { AimWaits } from './aim-waits';
 import { Guarded } from './guarded';
-import { SiteOutsides } from './site-outsides';
+import { SiteOutsides } from './site-outsides'; import { Stranded } from './stranded';
 import { VisitedPlaces } from './visited-places';
 import { Processes, type ProcessTarget, WayBars } from '../process';
 
@@ -186,10 +186,10 @@ export class AimLeading {
     return this.restOf(campaign, here, site).way;
   }
   // Whether nothing of the site is left to go to only because what is left lies past dwellers the company reckons
-  // could end it (Guarded.dreaded): what "more hands, or more seasoning" claims, one reading with the rows'
-  // reckoning of them. Where no known way from here goes into the rest of it at all (from the shrine in the town,
-  // across the hex), nothing is reckoned, and it is no seasoning the company wants (OR-10191; impatient-presser-v3-1,
-  // P72-P79: said at the shrine of goblins the rows reckoned should be won).
+  // could end it, or a snare that would fell any of it (Stranded.shuns): what "more hands, or more seasoning" claims,
+  // one reading with the rows' reckoning of them. Where no known way from here goes into the rest of it at all (from
+  // the shrine in the town, across the hex), nothing is reckoned, and it is no seasoning the company wants (OR-10191;
+  // impatient-presser-v3-1, P72-P79: said at the shrine of goblins the rows reckoned should be won).
   static dreadedRest(campaign: CampaignView, here: string, site: string): boolean {
     const rest = this.restOf(campaign, here, site);
     return !rest.way && rest.shunned > 0;
@@ -222,11 +222,11 @@ export class AimLeading {
       const round = near?.legs.some(l => this.sealed(campaign, l)) ? KnownWays.way(campaign, here, id => id === room,
         { ...over, barred: false }) : undefined, way = round ?? near;
       if (!way || !room) { break; }
-      if (Guarded.dreaded(campaign, room) || way.legs.slice(0, -1).some(l => Guarded.dreaded(campaign, l.to))) {
+      const legs = way.legs.map(l => l.to);
+      if (Stranded.shuns(campaign, [here, ...legs])) {
         shunned.add(room);
         continue;
       }
-      const legs = way.legs.map(l => l.to);
       const sealed = way.legs.some(l => this.sealed(campaign, l));
       if (!sealed && !legs.some(id => Guarded.dreading(campaign, id))) { return { way: legs, shunned: shunned.size }; }
       (sealed ? shut : risky).set(room, legs);
@@ -312,7 +312,7 @@ export class AimLeading {
     // led down to the bone hounds with two rooms of the barrow over them unseen; and s4's warrior down the ore pass
     // feet first to his death, the wheel of the cage's shaft beside it not yet looked at (OR-11102; what readies a
     // company, DR-397).
-    const held = into && Guarded.dreading(campaign, into.to);
+    const held = into && Stranded.dreading(campaign, stand.here, into.to);
     return (!into || held ? this.unfinished(campaign, stand, aim, held) : undefined)
       ?? (into ? { aim, source: 'deeper', next: [into.to] } : undefined);
   }
@@ -432,9 +432,9 @@ export class AimLeading {
   // gold and the first of the four was the pit of bones, "more than you can take", where s0's warrior fell (OR-11621).
   private static further(campaign: CampaignView, stand: Stand, def: Objective, near: { source: string; p: string }):
     AimLead | undefined {
-    const recall = CompanyRecall.of(campaign);
-    return near.source === 'beyond' && !this.way(campaign, stand.here, near.p).length
-      && stand.ways.every(w => w.barred || recall.been(w.to) || Guarded.refused(campaign, w.to))
+    const { here } = stand, recall = CompanyRecall.of(campaign), way = this.way(campaign, here, near.p);
+    return near.source === 'beyond' && (!way.length || Stranded.fells(campaign, way))
+      && stand.ways.every(w => w.barred || recall.been(w.to) || Stranded.refused(campaign, here, w.to))
       ? this.unfinished(campaign, stand, def.id) : undefined;
   }
   // The site a place is in; or, under the ground with no site over it, the ground under the place it is within: the

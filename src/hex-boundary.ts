@@ -122,18 +122,36 @@ export class HexBoundary {
   // eleven thousand ways walked, which a new life's first way out of doors had paid for (OR-5350).
   static ready(module: Module): void { this.found(module).doors ??= this.opened(module); }
   private static opened(module: Module): Map<string, number> {
-    const byId = EntityIndex.of(module.entities).byId, out = new Map<string, number>();
+    const byId = EntityIndex.of(module.entities).byId, out = new Map<string, number>(), next: [string, string][] = [];
     for (const c of module.initial) {
       if (c.kind !== 'assert' || c.call.name !== 'connects') { continue; }
       const [, a, b] = c.call.args;
       for (const [inside, outside] of [[a!, b!], [b!, a!]] as const) {
-        const site = this.siteOf(byId, inside);
-        if (!site || out.has(site) || this.siteOf(byId, outside)) { continue; }
+        const site = this.siteOf(byId, inside), other = site && this.siteOf(byId, outside);
+        if (site && other && other !== site) { next.push([site, other]); }
+        if (!site || out.has(site) || other) { continue; }
         const cell = this.cell(module, outside);
         if (cell !== undefined) { out.set(site, cell); }
       }
     }
-    return out;
+    return this.beside(module, out, next);
+  }
+  // A site gone into only out of another stands where that one does: the king-howe, gone into from the ring of stones
+  // on the Long Ridge, had stood at the middle of its wild country, a hex from the ridge's own foot, and the map
+  // offered there to set out for it, and knew no way, four times running (OR-11697).
+  private static beside(module: Module, cells: Map<string, number>, next: readonly [string, string][]):
+    Map<string, number> {
+    for (let more = true; more;) {
+      more = false;
+      for (const [site, by] of next) {
+        const cell = cells.has(site) ? undefined : this.drawn(module, by) ?? cells.get(by);
+        if (cell !== undefined) { cells.set(site, cell); more = true; }
+      }
+    }
+    return cells;
+  }
+  private static drawn(module: Module, id: string): number | undefined {
+    return Object.values(module.charts ?? {}).map(c => c.places[id]).find(c => c !== undefined);
   }
   // The site a place is, or stands within: found once for each place of a module's (an index of them), by what holds
   // it. Every reader of the world's ways had walked up from both ends of each, some eleven thousand walks for the first

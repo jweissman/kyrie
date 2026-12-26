@@ -7,8 +7,13 @@ import type { Screen } from './screen-types';
 export class SnareRound {
   // The acts that go by it, or through it at a risk.
   private static readonly crossing: ReadonlySet<string> = new Set(['go', 'risk']);
-  // Whether it is done at a way and does not go by it: a look at the snare there, the pole.
-  static at(c: Candidate): boolean { return !!c.exit && !!c.command && !this.crossing.has(c.does ?? ''); }
+  // Whether it is done at a way and does not go by it: a look at the snare there, the pole. A way to another hex is
+  // gone by, though the map takes the company over it and its row names no act (OR-11689: with the risen dead on a
+  // town's green by night, every way across country was taken for a look at a snare and left unled, so the green led
+  // into Samwise's for a bed and the taproom out again toward the aim, thirteen times over).
+  static at(c: Pick<Candidate, 'exit' | 'command' | 'does'>): boolean {
+    return !!c.exit && !!c.command && !c.command.startsWith('travel:') && !this.crossing.has(c.does ?? '');
+  }
   // With a band standing by that falls on whoever stays without a warning, a fight the company would not likely win
   // (besets: Guarded's), nothing is led that is done at a snare: the way out is. A mage of s4 had been led to push a
   // switch in with the ghouls of the next room come in beside her, and they fell on her (OR-8125). Beside a wary band

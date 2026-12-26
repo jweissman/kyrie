@@ -37,6 +37,41 @@ const bridge = town.replace('  Passage forgedoor', `  Place bridge "Glenwatch Br
   .replace('  Passage causeway', `  Place house "the gatehouse" is building within bridge.
   Place leads "the gatehouse leads" is room within house outdoors.
   Passage causeway`);
+// The aim's place the strongroom off the store, its door to be got open with a crowbar alone, one lying in the loft.
+const strong = town.replace('  Passage forgedoor', `  Place strong "the strongroom" is room within town indoors.
+  Passage strongdoor "the strongroom door" is doorway between store and strong.
+  Thing lock "the strongroom's padlock" on strongdoor is scenery {
+    State locked blocking "A padlock as big as a fist hangs on the strongroom door.".
+    State torn "The hasp hangs torn from the wood.".
+    Change wrench "Wrench the hasp out of the door" from locked to torn needing crowbar.
+  }
+  Item bar "a crowbar" is crowbar at loft.
+  Passage forgedoor`).replace('Objective levy when not paid(party) toward clerk',
+  'Objective levy when not been(party, strong) toward strong').replace('of 1 at green', 'of 1 at store');
+// The deep the aim names, gone into by the forge: past it a winding-house, and down from there only the cage.
+const shaft = `
+  Place deep "Tallow Deep" is site.
+  Place forge "the forge" is room within deep indoors.
+  Place winding "the winding-house" is room within deep indoors.
+  Place sump "the sump" is room within deep underground.
+  Passage drift "the drift" is passage between forge and winding.
+  Passage down "the cage" is shaft between winding and sump.
+  Hazard drop "The cage's chain" means "Deal (4d6) physical damage to ally unless dexterity save against (13).".
+  Thing chain "the cage's chain" on down is scenery {
+    State worn dangerous "A plank cage hangs over the shaft by a chain worn thin.".
+    State gone "The chain hangs empty.".
+    Hurts with drop when worn then gone.
+  }
+  Initially Assert state(chain, worn).
+  Person smith "the smith" at forge { Role "the smith". Peaceable. }
+  Relation asked(group). Relation told(group).
+  Topic iron with smith "Ask {smith} about iron" when true once { Says "'None,' says {smith}.".
+    On discuss { Assert asked(actor). } }
+  Topic tin with smith "Ask {smith} about tin" when true once { Says "'None,' says {smith}.".
+    On discuss { Assert told(actor). } }
+  Objective levy when not been(party, sump) toward deep "Find what is at the bottom of the deep.".
+  Company party "You" of 1 at forge.
+  Goal false.`;
 describe('an aim that has come to a stop', () => {
   it('is not led back to where it stopped, and says so', async () => {
     const t = await start();
@@ -74,6 +109,20 @@ describe('an aim that has come to a stop', () => {
     }
     expect(back).toEqual([true, false, true, false]);
   });
+  // Held by what is beyond the company, whatever else is done meanwhile, for as long as it is (OR-11691): the way back
+  // was gold again after any one act, and a cleric went back to Goldford's strongroom seven times with nothing to open
+  // it, once for a stone put on a heap on the way. What the world has now is asked, not how much has been done.
+  it('is led back to where it was shut out only once the company has what opens it', async () => {
+    const t = (await Tiny.start(strong, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+    const said = 'The strongroom\'s padlock bars the way: it wants a crowbar, and the company has none of them.';
+    expect([t.gold.map(a => a.label), t.glance.continuance?.said]).toEqual([[], said]);
+    for (const go of ['storedoor,t__green', 'forgedoor,t__forge']) { await t.perform(`go(t__${go})`); }
+    await t.play('Ask the smith about iron');
+    expect([t.gold.map(a => a.label), t.glance.continuance?.said]).toEqual([[], said]);
+    for (const go of ['forgedoor,t__green', 'storedoor,t__store', 'ladder,t__loft']) { await t.perform(`go(t__${go})`); }
+    await t.perform('take_item(t__bar,t__member_party_1)');
+    expect(t.gold.map(a => a.exit)).toEqual(['exit:t__store']);
+  });
   // The page of the aim taken up had stood for both: s7's commoner took up another at the barrow's mouth, went out by
   // it, and was led back in for the first, twice over.
   it('is not led back to after another aim was taken up there', async () => {
@@ -83,6 +132,22 @@ describe('an aim that has come to a stop', () => {
     expect(t.follow('high').gold.map(a => a.exit)).toEqual(['exit:t__store']);
     await t.perform('go(t__storedoor,t__store)');
     expect(t.follow('levy').gold.map(a => a.label)).toEqual([]);
+  });
+  // To and fro on a trail (OR-11690): the one way on from a winding-house was a cage on a chain worn thin, which could
+  // kill whoever went down in it, so nothing led on there; and from the room before it the way there was led again, in
+  // gold or as a way on toward what was not yet seen, after each thing looked at, five times over.
+  it('is not led back to, by gold or by a plain way on, where the one way on from it could kill', async () => {
+    const t = await Tiny.start(shaft, { horizon: ['inhabitants', 'probing', 'belongings', 'conflict'] });
+    const led = () => t.glance.acts.filter(a => a.exit === 'exit:t__winding' && a.why !== 'way').map(a => a.why);
+    expect(led()).toEqual(['deeper']);
+    for (const [aim, word] of [[undefined, 'iron'], ['levy', 'tin']] as const) {
+      t.follow(aim);
+      for (const to of ['winding', 'forge']) { await t.perform(`go(t__drift,t__${to})`); }
+      expect(led()).toEqual([]);
+      await t.play(`Ask the smith about ${word}`);
+      expect(led()).toEqual([]);
+    }
+    expect(t.glance.continuance?.said).toMatch(/^Nothing more of Tallow Deep is open to the company as it stands/);
   });
   it('is not led back to for a place in it that no known way comes to, by a walk or a journey', async () => {
     const t = (await Tiny.start(bridge, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
@@ -95,7 +160,7 @@ describe('an aim that has come to a stop', () => {
   it('is not led back to by a journey that goes through where it stopped, and is by one that does not', () => {
     const rooms = new Set(['landing', 'lodge']), held = { said: 'More hands first.', held: true };
     const ways = { from: () => ['gate', 'landing', 'lodge'], been: () => true, falls: () => false, name: (p: string) => p,
-      over: () => [], called: () => undefined, waits: () => undefined,
+      over: () => [], called: () => undefined, waits: () => undefined, ends: () => false,
       within: (p: string, whole: string) => p === whole || (whole === 'house' && rooms.has(p)),
       stopped: (p: string) => p === 'landing' ? held : undefined };
     const screen = { place: { id: 'road' }, exits: [{ id: 'exit:gate', destination: { id: 'gate' } }],

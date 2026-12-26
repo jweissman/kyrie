@@ -5,7 +5,7 @@ import type { Screen } from './screen-types';
 import { KnownWays } from './known-ways';
 import { Guarded } from './guarded';
 import { Marks } from './marks';
-import { Keepers, Provocation } from '../process';
+import { Keepers, Provocation, WayBars, type WayInfo } from '../process';
 
 // A one-way way (a drop, a chute) is never led into ground the company could not leave with what it has now, unless
 // the aim or a need asks for that very place (OR-8094: owner10's commoner, no aim followed, was led down the mine's ore
@@ -60,5 +60,38 @@ export class Stranded {
     const way = KnownWays.way(campaign, to, id => id === back, { able: true });
     if (way) { return !way.legs.some(l => Guarded.dreaded(campaign, l.to)); }
     return (KnownWays.graph(campaign).get(back) ?? []).some(w => w.to === to && !w.oneWay && w.status === 'open');
+  }
+  // Whether a way through these places, one after another, goes over such a snare or down such a drop: the page there
+  // would not lead on, so none leads on toward there either (OR-11690).
+  static on(campaign: CampaignView, places: readonly string[]): boolean {
+    return this.fells(campaign, places)
+      || this.each(campaign, places, (w, from) => w.oneWay && !this.leaves(campaign, w.to, from));
+  }
+  // Whether it goes in among dwellers the company reckons could end it (Guarded.dreaded), or over such a snare.
+  static shuns(campaign: CampaignView, places: readonly string[]): boolean {
+    return places.slice(1).some(p => Guarded.dreaded(campaign, p)) || this.fells(campaign, places);
+  }
+  // A room next to a place whose fight its row would ask of again (Guarded.dreading), or that lies over such a snare.
+  static dreading(campaign: CampaignView, from: string, to: string): string | undefined {
+    return Guarded.dreading(campaign, to) ?? (this.fells(campaign, [from, to]) ? to : undefined);
+  }
+  static refused(campaign: CampaignView, from: string, to: string): boolean {
+    return Guarded.refused(campaign, to) || this.fells(campaign, [from, to]);
+  }
+  // Whether it goes over a snare that would fell any of the company who went first, and that they can do nothing to.
+  static fells(campaign: CampaignView, places: readonly string[]): boolean {
+    const { creatures, partyIds } = campaign.readout;
+    const most = Math.max(1, ...creatures.filter(c => partyIds.includes(c.id)).map(c => c.state.hp));
+    return this.each(campaign, places, w => (w.harm ?? 0) >= most
+      && !(w.snare && WayBars.opening(campaign, campaign.playerActor ?? 'party', w.snare)?.able));
+  }
+  // Whether, of the places, one follows another by such ways alone.
+  private static each(campaign: CampaignView, places: readonly string[], such: (w: WayInfo, from: string) => boolean):
+    boolean {
+    const graph = KnownWays.graph(campaign);
+    return places.slice(1).some((to, i) => {
+      const ways = (graph.get(places[i]!) ?? []).filter(w => w.to === to);
+      return ways.length > 0 && ways.every(w => such(w, places[i]!));
+    });
   }
 }
