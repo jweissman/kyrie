@@ -1,0 +1,27 @@
+Module drumble "A Move at Drumble" {
+  Description "Drumble, a hill village that has played a giantess at stones across the Wend for a hundred and forty years, and has one move left before dusk on the third day.".
+  Place country "the Drumble country" is region within imbar.
+  Place drumble "Drumble" is settlement within country.
+  Place wend "the Wend" is wilderness within country.
+  Place road "the road into Drumble" is room within drumble outdoors.
+  Place green "Drumble green" is room within drumble outdoors.
+  Place barn "the moot barn" is room within drumble.
+  Place yard "Marrick's sledge-yard" is room within drumble outdoors.
+  Place mill "Scrimmet's mill" is room within drumble.
+  Place cottage "Hester Quenby's cottage" is room within drumble.
+  Place rock "the Watch Rock" is room within wend outdoors.
+  Place bench "the Caller's bench" is room within wend outdoors.
+  Place table "the Table" is room within wend outdoors.
+  Place stairfoot "the foot of the Sitting" is room within wend outdoors.
+  Place chair "the Dame's Chair" is room within wend outdoors.
+  Passage road_green "the street" is road between road and green taking 5 minutes.
+  Passage barn_door "the moot barn door" is door between green and barn.
+  Passage yard_gate "the yard gate" is door between green and yard.
+  Passage mill_lane "the mill lane" is path between green and mill taking 5 minutes.
+  Passage cottage_door "Hester's door" is door between green and cottage.
+  Passage rock_path "the path to the Watch Rock" is path between green and rock taking 20 minutes.
+  Passage rock_steps "the steps down from the Rock" is steps between rock and bench taking 20 minutes.
+  Passage bench_way "the board's edge" is path between bench and table taking 5 minutes.
+  Passage crossing "the crossing of the Table" is path between table and stairfoot taking 2 hours.
+  Passage sitting_stair "the stair of the Sitting" is steps between stairfoot and chair taking 1 hour.
+}

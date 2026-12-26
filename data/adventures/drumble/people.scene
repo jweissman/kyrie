@@ -1,0 +1,163 @@
+---
+id: drumble
+title: A Move at Drumble
+---
+PERSON reeve: Cuthbert Tuckett, at barn
+Role "the Reeve of Drumble". Ancestry human. Level 2. Peaceable. Manner stoic. Pronouns he.
+*A heavy man sits on an upturned bucket in the empty barn with a slate on his knee. The slate has eight lines across it and eight down. He is not drawing on it. He is looking at it as you would look at a dog you have been told is dangerous.*
+CUTHBERT TUCKETT. You're not from the Dame, and you're not from the Moot. Then it's the road. Sit. There's only the floor.
+AGAIN:
+*Cuthbert turns the slate over, and then turns it back.*
+FAREWELL:
+CUTHBERT. Dusk on the third day. I can count that far.
+---
+PERSON dorrit: Dorrit Scrimmet, at mill
+Role "the miller". Ancestry human. Level 2. Peaceable. Manner acerbic. Pronouns she.
+*A woman in flour to the elbows is lifting a sack by herself because nobody has offered, and has stopped herself, twice, from saying so.*
+DORRIT SCRIMMET. Whatever it is, it's a quarter-sack. Say it over the hopper, I can't stop the wheel.
+AGAIN:
+*Dorrit wipes her hands on a cloth that makes them dirtier.*
+---
+PERSON marrick: Gil Marrick, at yard
+Role "the teamster". Ancestry human. Level 2. Peaceable. Manner grim. Pronouns he.
+*A man is sitting between the horns of a yoked ox, doing something to a hoof. The ox is not asleep. It is doing him the courtesy of being still.*
+GIL MARRICK. Don't come up on her left. Dolly's got opinions about her left.
+AGAIN:
+*Marrick lowers the hoof and looks at you from under the ox.*
+FAREWELL:
+MARRICK. Mind the dung.
+---
+PERSON tobe: Tobe Hobnail, at rock
+Role "the lantern-boy". Ancestry human. Level 1. Peaceable. Manner cheerful. Pronouns he.
+*A boy of thirteen sits on the Watch Rock with his knees up and a shuttered lantern between his feet, and does not take his eyes off the far ridge. A very small boy to be left in charge of a war.*
+TOBE HOBNAIL. Don't talk across the lamp. If she answers while you're talking, I'll miss it, and then it's three days to get it back.
+AGAIN:
+*Tobe doesn't look round.*
+---
+PERSON ashtread: Ashtread, at chair
+Role "the Dame of the Sitting, tall gentry, who plays the village at stones". Ancestry human. Level 6. Peaceable. Manner proud. Pronouns she.
+*The Dame sits in the stone chair the hillside has made for her, with her knees at the height of a church roof and a hand like a threshing-floor laid flat on one of them. She looks down at you out of an old, narrow face for some time before she speaks, with the care of someone who has not talked to anyone small in a long while.*
+ASHTREAD (she says) (and her voice is quiet, the way a very big person's is). You came up the stair. Nobody has come up the stair in forty years. Sit, if you can find a place. I see you much better when you are not a smudge.
+AGAIN:
+*The Dame inclines her head, an inch at a time.*
+FAREWELL:
+ASHTREAD. Mind the stair. It is older than my patience.
+---
+// Cuthbert Tuckett
+SCENE t-move with reeve
+> [id t_move] [once] Ask the Reeve what the Moot has to decide
+CUTHBERT. Whether to move. It's Drumble's move. Dusk on the third day, a stone from our side onto the Table, or she takes the game as given up. A hundred and forty years and that's the rule: you cannot pass.
+*He turns the slate to you. Six crosses, three rings.*
+CUTHBERT. Three of ours. Six of hers. Every stone we lose is a field we lose with it. We've had the Low Meadow off us, and Pendle's Ford. Next is the water meadow, and then there's no Drumble to speak of.
+(learn deadline_known) (learn score_known)
+> [id t_last_1] [once] [when wrongStone() == 1] Ask the Reeve about the Heron
+*Cuthbert looks at his boots.*
+CUTHBERT. The Heron. That's the last thing Hetty did. She had it on the sledge the night she went. In the morning there it was in the Cut, set in its socket as true as a plumb-line, and her on the bench. The Moot said, that's hers. Nobody touches it. We play around the Heron, and we've been playing worse since.
+(learn last_stone_known)
+> [id t_last_2] [once] [when wrongStone() == 2] Ask the Reeve about the Widow
+*Cuthbert looks at his boots.*
+CUTHBERT. The Widow. That's the last thing Hetty did. She had it on the sledge the night she went. In the morning there it was in the Cut, set in its socket as true as a plumb-line, and her on the bench. The Moot said, that's hers. Nobody touches it. We play around the Widow, and we've been playing worse since.
+(learn last_stone_known)
+> [id t_last_3] [once] [when wrongStone() == 3] Ask the Reeve about the Ox-Driver
+*Cuthbert looks at his boots.*
+CUTHBERT. The Ox-Driver. That's the last thing Hetty did. She had it on the sledge the night she went. In the morning there it was in the Cut, set in its socket as true as a plumb-line, and her on the bench. The Moot said, that's hers. Nobody touches it. We play around the Ox-Driver, and we've been playing worse since.
+(learn last_stone_known)
+> [id t_last_4] [once] [when wrongStone() == 4] Ask the Reeve about the Candle
+*Cuthbert looks at his boots.*
+CUTHBERT. The Candle. That's the last thing Hetty did. She had it on the sledge the night she went. In the morning there it was in the Cut, set in its socket as true as a plumb-line, and her on the bench. The Moot said, that's hers. Nobody touches it. We play around the Candle, and we've been playing worse since.
+(learn last_stone_known)
+> [id t_cheat] [once] [if you know last_stone_known] Ask the Reeve whether the Moot has ever helped a stone along
+*Cuthbert is quiet for long enough that the wind gets into the barn.*
+CUTHBERT. Once. Last month. I had Gil take a stone a hand's breadth off its socket in the night, to a square where it'd do us some good. A hand's breadth. I thought: she's a hundred leagues up a hill, she's near three hundred, she'll not see.
+*He does not look up.*
+CUTHBERT. It was back in its socket by morning. Not a mark on the turf, and Gil swears he never went near it again. I haven't slept right since. It's not that she moved it. It's that she was so polite.
+(learn cheat_known)
+> [id t_plan] [once] [if you know last_stone_known] Ask the Reeve what he would play
+*He taps the slate.*
+CUTHBERT. Press. The Moot's put its mind to it, and I'd press. Take the Cut and run the line along the ford. It's a bad game for us and a worse one if we sit. If we're to lose I'd rather lose swinging.
+
+> [id t_hetty] [once] Ask the Reeve about Hetty Quenby
+CUTHBERT. Forty-one years our Caller. She'd the whole of the Table in her head and wouldn't write a line of it for the Moot; said it'd only be argued with. She was seventy-three. She'd walk down to the board in the dark like it was her own back garden.
+*He smiles, briefly and badly.*
+CUTHBERT. We thought she had the sense to know the Dame wouldn't mind. That she was bad at stairs, I mean.
+> [id t_tell_proof] [once] [if you know placed_by_dame] [unless reeveAllows] Tell the Reeve that the Caller's Last was not Hetty's to set
+*You tell it plainly: the prints by the bench, the sledge a long way short, the stone no team could have put in its socket. Cuthbert listens with his hands flat on his knees.*
+CUTHBERT. Say that again. The part about the sledge.
+*You say it again. He gets up and goes to the barn door and stands in it with his back to you.*
+CUTHBERT. We've been keeping a thing sacred for ten months, and it was a stranger's.
+(check persuasion fair) (reeveAllows)
+OTHERWISE:
+CUTHBERT. It's a pretty story. It's no more than that. I'll not move her stone on a pretty story. Bring me something with a hand to it.
+> [id t_tell_leave] [once] [if you know dame_leave] [unless reeveAllows] Tell the Reeve what the Dame said about the stone
+*The Reeve stares at you. Then, slowly, he takes his cap off.*
+CUTHBERT. She said that.
+CUTHBERT. Then Gil may move it. Then I'll hold the lantern. God help us, I'll hold the lantern.
+(reeveAllows)
+---
+// Dorrit Scrimmet
+SCENE d-west with dorrit
+> [id d_west] [once] Ask Dorrit what she thinks of the game
+DORRIT. I think it's a hundred and forty years of grown men dragging nine-ton rocks about a valley so that a woman up a hill will let us keep a meadow. I think we've paid for that meadow three times over in oxen.
+*She turns off the hopper.*
+DORRIT. There's a dale west of here with a good stream in it, and nobody on it but sheep. I've been up. I've a cart for every house in Drumble and I've put them down in the Moot book. We resign. We go. We've done nothing wrong, and we'll never be in worse shape than we are now.
+(learn prue_plan) (priseReady)
+> [id d_hetty] [once] Ask Dorrit about Hetty
+DORRIT. She'd have hated me for what I'm planning. She'd have shouted at me in my own mill. And then she'd have come up with a reason why I couldn't, and it would have been a good reason, and I'd have stayed another year.
+*She does not say anything for a moment.*
+DORRIT. I miss her very much, and I'm not going to be good company for the next three days.
+> [id d_key] [once] [if you know last_stone_known] [unless hasKey] Ask Dorrit whether Hetty left anything behind
+*Dorrit goes to a shelf, takes down a jar of nails, and tips out onto the table, among the nails, a small iron key.*
+DORRIT. She gave me that in January. Said: for whoever asks properly. I thought it was one of her jokes. It opens the box in her cottage, under the window.
+*She holds it a moment longer than she needs.*
+DORRIT. Read it before the Moot does. They'll only argue.
+(hasKey)
+---
+// Gil Marrick
+SCENE m-oxen with marrick
+> [id m_oxen] [once] Ask Marrick about the stones
+MARRICK. Nine ton, the grey ones. Sledge, twelve oxen, three days to move one square. Hetty'd say where and I'd say when and the two of us would say what we thought of the Moot. The Dame's are red. She carries those. In her apron.
+*He puts the hoof down.*
+MARRICK. I've never decided whether that's showing off.
+> [id m_night] [once] [if you know last_stone_known] Ask Marrick about the night Hetty died
+*He is a while answering. When he does it is to the ox.*
+MARRICK. She'd the small sledge out, the one-ox sledge. She never could keep from doing it herself. I found it in the morning, up on the near bank, not a rod past the bench. Rope still in the traces. And the stone in the Cut, in its socket, true.
+*He puts his hand flat on Dolly's neck.*
+MARRICK. I've sledged stones for thirty years. You don't set one that fine with twelve oxen and two days. And there wasn't a hoof-mark on the turf.
+(learn sledge_known)
+> [id m_hetty_nights] [once] [if you know sledge_known] Ask Marrick what he and Hetty did the night before a move
+MARRICK. The night before, she'd have me haul the stone out to its square, wherever the Moot had said. And she'd walk out after with her lantern, and fiddle, and come back. And in the morning it'd be a hand off true, one way or another.
+*He is looking at the ground.*
+MARRICK. I used to think it was her. Whole time. I'd say, Hetty, you've the eye of a mole. She'd say, I've had a little help.
+(learn cheat_known)
+---
+SITUATION yoke-team with marrick
+> [id m_yoke] [once] [unless yoked] Ask Marrick to yoke the team and come down to the Table
+*Marrick unhooks the ox from the post.*
+MARRICK. Three hours to the Table with this lot. Say when you want it done, and I'll do what the Moot allows.
+(yoked) (3 hours) (Retract at(marrick, yard).) (marrick to table)
+---
+// Tobe
+SCENE b-lamp with tobe
+> [id b_lamp] [once] Ask Tobe what he is watching for
+TOBE. She answers each of our lanterns with one of hers. Once for yes, twice for wait, three times that she's heard and she's thinking. Hetty taught me. Hetty'd stand here and make the whole signal with her hands, no lantern, and it'd answer her.
+*He lifts the shutter and drops it, three times, quickly, at nothing.*
+TOBE. We've sent eleven since February. Nobody's answered.
+> [id b_hetty_lamp] [once] Ask Tobe about Hetty's lantern
+TOBE. She'd go out every dark night she wasn't ill, all the way down to the Table. I'd stand here and watch the lamp go small and small and then go out, like a candle in a bag, when she was past the Cut. And then I'd go to sleep. I never saw it come back. It was always back in the morning.
+*He looks at his knees.*
+TOBE. I never thought to wonder where it went.
+(learn lamp_known)
+---
+SITUATION tobe-acts with tobe
+> [id b_bench] [once] [if you know lamp_known] [unless you know tracks_known] Ask Tobe to show you where Hetty was found
+*He leads you down the steps without a word, to the bench, and points at the turf beside it. Then up again; he will not leave the lamp long.*
+TOBE. I put a basket over it. In February. So nobody'd walk on it.
+*You move the basket. It is a long moment before you understand what you are looking at.*
+(20 minutes) (learn tracks_known)
+> [id b_teach] [once] [if you know book_known] [unless tobeTaught] Show Tobe the Long Draw in Hetty's book
+*You open the book on the Rock. Tobe reads it with his finger, lips moving. At the second page the finger stops.*
+TOBE. That's the Cut. That's where the Moot keeps stopping. She said it at the end. She said, they'll stop at the Cut, it's not what it looks like.
+*He looks up.*
+TOBE. Could I, though? Be Caller? I'm thirteen.
+*You do not say it is a fine age for it. You open the book at the first page and show him where to put his thumb.*
+(an hour) (tobeTaught)

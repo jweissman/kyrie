@@ -1,0 +1,59 @@
+---
+id: drumble
+title: A Move at Drumble
+---
+SITUATION cottage-scene at cottage
+[id cottage_scene] *Hetty Quenby's cottage has been swept and nothing else. A cold hearth, a stool, a lantern with the wick cut square on a hook by the door. Under the window a small iron-bound box, locked.*
+> [id key_box] [if hasKey] [unless boxOpen] Open Hetty's box with Dorrit's key
+*The key turns on the first try, as if the lock had been waiting to be asked properly.*
+(boxOpen)
+> [id pick_box] [unless boxOpen] [when capable(actor, lockwork)] Pick the lock of Hetty's box
+*It is a good plain lock. It is also very old, and tired, and it opens.*
+(check lockwork fair) (20 minutes) (boxOpen)
+OTHERWISE:
+*The lock has opinions you cannot meet.*
+> [id read_book_1] [when wrongStone() == 1] [if boxOpen] [unless you know book_known] Read Hetty's book
+*It is a small, greasy book in a hand like fence-wire. Most of it is squares and stones, the dead moves argued with. One page is ruled round in red: THE LONG DRAW. If ever the Heron stands in the Cut, and some fool will put it there, it goes home to the Ford. The Dame's ranks close along the ford and there is no answer to them from the Cut. From the Ford there is a way round, and the game comes back to where it was. Nobody can win it. I have had forty years of draws and am not sorry.*
+*Under it, in a later ink: The other game is not in this book. If you have got this far she will tell you.*
+(an hour) (learn book_known)
+> [id read_book_2] [when wrongStone() == 2] [if boxOpen] [unless you know book_known] Read Hetty's book
+*It is a small, greasy book in a hand like fence-wire. Most of it is squares and stones, the dead moves argued with. One page is ruled round in red: THE LONG DRAW. If ever the Widow stands in the Cut, and some fool will put it there, it goes home to the Gate. The Dame's ranks close along the ford and there is no answer to them from the Cut. From the Gate there is a way round, and the game comes back to where it was. Nobody can win it. I have had forty years of draws and am not sorry.*
+*Under it, in a later ink: The other game is not in this book. If you have got this far she will tell you.*
+(an hour) (learn book_known)
+> [id read_book_3] [when wrongStone() == 3] [if boxOpen] [unless you know book_known] Read Hetty's book
+*It is a small, greasy book in a hand like fence-wire. Most of it is squares and stones, the dead moves argued with. One page is ruled round in red: THE LONG DRAW. If ever the Ox-Driver stands in the Cut, and some fool will put it there, it goes home to the Mill. The Dame's ranks close along the ford and there is no answer to them from the Cut. From the Mill there is a way round, and the game comes back to where it was. Nobody can win it. I have had forty years of draws and am not sorry.*
+*Under it, in a later ink: The other game is not in this book. If you have got this far she will tell you.*
+(an hour) (learn book_known)
+> [id read_book_4] [when wrongStone() == 4] [if boxOpen] [unless you know book_known] Read Hetty's book
+*It is a small, greasy book in a hand like fence-wire. Most of it is squares and stones, the dead moves argued with. One page is ruled round in red: THE LONG DRAW. If ever the Candle stands in the Cut, and some fool will put it there, it goes home to the Bench. The Dame's ranks close along the ford and there is no answer to them from the Cut. From the Bench there is a way round, and the game comes back to where it was. Nobody can win it. I have had forty years of draws and am not sorry.*
+*Under it, in a later ink: The other game is not in this book. If you have got this far she will tell you.*
+(an hour) (learn book_known)
+---
+SITUATION bench-scene at bench
+[id bench_scene] *A plain wooden bench at the board's near corner, worn pale. Somebody has put a jar of wild garlic on it, and the water in the jar is fresh.*
+> [id read_turf] [when capable(actor, woodcraft)] [unless you know tracks_known] Read the turf beside the bench
+*You go down on one knee. Not a deer, not a cow. Two hollows, heel deep, each longer than you are tall, a stride between them that you could not cross in three.*
+(check woodcraft fair) (20 minutes) (learn tracks_known)
+OTHERWISE:
+*Trodden grass, and a lot of it. You cannot make it say anything.*
+---
+SITUATION rock-scene at rock
+[id rock_scene] *A flat rock above the village with a stone windbreak. From it the Wend lies out below like a map: the Table, a long way down, and past it the Sitting rising grey into cloud, with one small light on its flank.*
+---
+SITUATION stairfoot-scene at stairfoot
+[id foot_scene] *The far side of the Table, where red stones stand in ranks and a stair goes up the hill, each step the height of a table.*
+---
+SITUATION chair-scene at chair
+[id chair_scene] *A seat in the hillside the size of a chapel, and in it the Dame, looking at you.*
+---
+SITUATION road-scene at road
+[id road_scene] *The road comes over the last rise, and the valley opens: a village on one side and, laid in the floor of the valley like a draughtboard for something that eats drafts, the Table. A lantern is flashing on the rock above the village. Nothing flashes back.*
+---
+SITUATION green-scene at green
+[id green_scene] *Drumble's green is empty at midday. Doors are shut. A hen sits on the well and does not move.*
+---
+SITUATION yard-scene at yard
+[id yard_scene] *A yard of straw and stacked yokes, and a smell of oxen that has been settling for a hundred years.*
+---
+SITUATION mill-scene at mill
+[id mill_scene] *The mill is loud, the wheel loud under it, and flour lies on everything like old snow.*

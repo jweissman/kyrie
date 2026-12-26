@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "A Move at Drumble",
+  "pitch": {
+    "heading": "A Move at Drumble",
+    "text": "A hill village has played a giantess at stones across a valley for a hundred and forty years. Its Caller is dead, the next move is due by dusk on the third day, and the last stone she set stands where nobody will touch it."
+  },
+  "modules": [
+    {
+      "id": "drumble",
+      "bundle": "../adventures/drumble/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}
