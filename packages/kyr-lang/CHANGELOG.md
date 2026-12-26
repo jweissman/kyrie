@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.15.0: a condition the module names is read through its name wherever it is asked how what is done bears on it: `Bearing.asked` takes how a name is looked up (`Named`) where it took the queries in a list, whoever a named condition looks for itself is its own and not its asker's by the same letter, and a fact wanted says what else is asked of the same unknown (`Wanted.rest`: `sworn(?w, party) and healer(?w)` wants somebody sworn, of a healer).
 - 0.14.0: a Place says nowhere where on a map it is: `at x, y` is refused, at its line, saying what to write instead (what the place is within, its ways, its depth), and `PlaceDefinition.grid` and the `grid` of `ModuleSource.place` are gone; `scripts/coordinates-out.ts` takes them out of what was written with them.
 - 0.13.4: a way may say which side its far end lies on, for the drawing of a map alone (`Passage … between the_clear and field_north running north`, an `Entity …: passage` the same; `Entity.runs`, `PassageSpec.runs`): one of the eight sides, and nothing of play reads it.
 - 0.13.3: whether a part of a condition asks anything of one thing given, at its first place, is read of the condition itself, however the part is filed (`KeyedReads.asks`).
