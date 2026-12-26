@@ -17,7 +17,8 @@ import type { Ware } from './wares';
 // a trader because of a deal, it should be green to trade with them, and then you should be brought into trade on the
 // side appropriate to the deal"): Trade opens on the side whose thing bears the first colour (opens), that thing first
 // in its list. Where nothing bears one and both sides have something, which side is asked first (DR-268, OR-9745).
-// A row's price (Choice.priced): its coin, and in a trade how many are left, how it compares, dear, a sale's.
+// A row's price (Choice.priced): its coin, and in a trade how many are left, what it is for, how it compares,
+// dear, a sale's.
 export type Priced = NonNullable<Choice['priced']>;
 export interface Trading { sales: Choice[]; services: Choice[]; wares: Ware[]; short: NonNullable<Counter['short']> }
 // The list the page's rows hold (rule 10's hint): its id, its words, and the ids of its entries among the rows, which
@@ -97,17 +98,17 @@ export class TradeQuestion {
     const name = Words.upper(w.name);
     if (!w.buy) {
       return [{ id: `trade:ware:${w.kind}`, label: name, tone: 'person', disabled: 'Not to be bought today',
-        priced: { coin: w.price, left: w.stock }, ...w.use ? { note: w.use } : {} }];
+        priced: { coin: w.price, left: w.stock, ...w.use ? { use: w.use } : {} } }];
     }
     const each = !!w.buy.children?.length;
     return (each ? w.buy.children! : [w.buy]).map(k => {
       const versus = k.versus;
-      const priced: Priced = { coin: w.price, left: w.stock, ...versus ? { versus } : {},
+      const priced: Priced = { coin: w.price, left: w.stock,
+        ...w.use ? { use: w.use } : {}, ...versus ? { versus } : {},
         ...!k.command && w.price > purse ? { dear: true as const } : {} };
       // Its price said once, beside it (OR-9897: a ware that could not be had now read "A torch — 1 coin — 1 coin").
       const label = ChoicePrice.unsaid(each ? `${w.buy!.label} ${k.label}` : k.label, `${w.price} coin`);
-      return { ...k, label, priced,
-        ...w.use && !k.note ? { note: w.use } : {} };
+      return { ...k, label, priced };
     });
   }
 }

@@ -8,6 +8,7 @@ import type { ZxRow } from './zx-rows';
 import type { Frame } from '../../../src/creation/protocol';
 import { SheetTold } from '../../../src/frame/sheet-told';
 import { SheetFacts } from '../../../src/frame/sheet-facts';
+import { StoryTold, type StoryKind, type StoryPart } from '../../../src/frame/story-told';
 import { ZxScreen, type ZxGauge, type ZxLine } from './zx-screen';
 import { ZxField, type ZxFieldParts, type ZxFoe } from './zx-field';
 import { ZxTree } from './zx-tree';
@@ -68,7 +69,7 @@ export class ZxSides {
     // The last exchange's blows, as the engine says whom they struck (OR-3052): each struck foe drawn struck, once.
     const last = combat.exchanges.at(-1), struck = new Map((last?.struck ?? []).map(s => [s.id, s.amount]));
     return { foes: combat.foes.map(f => ZxSides.foe(f, struck.has(f.id)
-      ? { amount: struck.get(f.id)!, key: `struck:${combat.turn}:${last!.n}:${f.id}` } : undefined)),
+      ? { amount: struck.get(f.id)!, key: `struck:${combat.turn}:${last!.n}:${f.id}` } : undefined, frame.screen.dark)),
       coming: at('foes'), log: [...at('told'), ...at('stands'),
         ...ZxSides.under(combat.allies).map(t => ({ text: ZxPages.plain(t), kind: 'worn' })), ...at('end')] };
   }
@@ -101,13 +102,14 @@ export class ZxSides {
     const under = company.filter(a => a.statuses.length).map(a => `${Words.short(a.name)} ${ZxField.marks(ZxSides.worn(a))}`);
     return under.length ? [`${under.join('; ')}.`] : [];
   }
-  static foe(f: CombatantRow, struck?: ZxFoe['struck']): ZxFoe {
+  static foe(f: CombatantRow, struck?: ZxFoe['struck'], dark?: boolean): ZxFoe {
     // One who yields is out of the fight and not down (FightTold.out): it had read as merely hurt (OR-11902).
     const out = FightTold.out(f), down = !!out, sprite = f.face?.medium, meant = FightTold.meant(f);
     const at = meant && [meant.at && `at ${meant.at}`, meant.harm && `for ${meant.harm}`].filter(Boolean).join(', ');
+    const unseen = FightTold.unseen(f, dark);
     const means = down ? '' : [f.line === f.name ? '' : f.line, at].filter(Boolean).join(' · ');
-    return { id: f.id, name: ZxPages.plain(FightTold.called(f)), bar: down ? 0 : f.hp / Math.max(1, f.maxHp),
-      value: out ?? ZxSides.left(f), marks: [...f.barrier && !down ? [`guard ${f.barrier}`] : [], ...ZxSides.worn(f)],
+    return { id: f.id, name: ZxPages.plain(FightTold.called(f)), ...unseen ? {} : { bar: down ? 0 : f.hp / Math.max(1, f.maxHp) },
+      value: out ?? unseen ?? ZxSides.left(f), marks: [...f.barrier && !down ? [`guard ${f.barrier}`] : [], ...ZxSides.worn(f)],
       ...means ? { means: ZxPages.plain(means) } : {}, ...down ? { down } : {}, ...f.acting ? { acting: true } : {},
       ...sprite ? { sprite } : {}, ...struck ? { struck } : {} };
   }
@@ -129,17 +131,25 @@ export class ZxSides {
       lines: [...first && m ? [...ZxSides.who(m), ...ZxSides.read(app, undefined), ...ZxSides.bonds(frame.screen)]
         : ZxSides.read(app, s.view === 'company' ? m : undefined), ...ZxSides.done(app)],
       gauges: first && m ? ZxSides.stats(m) : [], rows, ...fixed ? { fixed } : {}, lit: 0, ...rail.length ? { rail } : {},
-      ...ZxPlay.asked(frame), back: app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
+      ...s.view === 'story' ? { newest: true as const } : {}, ...ZxPlay.asked(frame), back: app.back,
+      ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
   private static readonly named: Record<string, string> = { journal: 'YOUR NOTES', story: 'THE LOG' };
-  // What a page of a sheet says: the engine's words of it; the log's, the last of what was told.
+  // The log whole (StoryTold), its newest at the foot where it is read from (ZxParts.newest); what the company did and
+  // where in the words' own order, none cut to the last few (OR-11917).
+  static log(app: ReaderApp): ZxLine[] {
+    const s = app.state, all = StoryTold.entries(StoryTold.whole(s.story, s.frame!.entries)).flatMap(e => e.parts);
+    const none: StoryPart = { kind: 'told', text: StoryTold.none };
+    return (all.length ? all : [none]).map(p => ({ text: ZxPages.plain(p.text), kind: ZxSides.logged[p.kind] }));
+  }
+  // Each part of the log in the ink its like has in play.
+  private static readonly logged: Record<StoryKind, string> = { heading: 'goal', you: 'you', told: 'told', again: 'how', note: 'line' };
+  // What a page of a sheet says: the engine's words of it.
   private static read(app: ReaderApp, m: MemberRow | undefined): ZxLine[] {
-    const says = app.state.view === 'story' ? app.state.frame!.entries.flatMap(e => e.lines).slice(-ZxSides.last)
-      : app.menu.page?.says ?? [];
-    return [...says.map(text => ({ text: ZxPages.plain(text), kind: 'line' as const })),
+    if (app.state.view === 'story') { return ZxSides.log(app); }
+    return [...(app.menu.page?.says ?? []).map(text => ({ text: ZxPages.plain(text), kind: 'line' as const })),
       ...m && app.menu.page?.inventory && !app.menu.page.inventory.item ? ZxSides.load(m) : [], ...m ? ZxSides.known(m, app.menu.page?.of) : []];
   }
-  static readonly last = 6;
   // What an act done from it came to, as the engine tells it there (SheetTold), last and never out of sight.
   private static done(app: ReaderApp): ZxLine[] {
     return app.state.view === 'company' ? SheetTold.lines(app.state.frame!.leaf)

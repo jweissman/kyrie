@@ -5,6 +5,7 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 import type { CombatScreen, CombatantRow } from '../../../src/presentation/screen-types';
 import type { ConditionMark } from '../../../src/presentation/condition-marks';
 import { ChoiceList } from '../../../src/presentation/choice-list';
+import { ZxField } from '../../../web/reader/spectrum/zx-field';
 import { ZxSides } from '../../../web/reader/spectrum/zx-sides';
 import { ZxGrids } from '../../../web/reader/spectrum/zx-grid';
 import { ZxTree } from '../../../web/reader/spectrum/zx-tree';
@@ -43,7 +44,7 @@ class Fight {
   }
   static app(combat: CombatScreen): ReaderApp {
     const frame = { combat, opening: ['Rats come at you from the dark.'], leaf: {},
-      screen: { dark: true, place: { id: 'stair', name: 'The stair under the fallen stones' }, party: [] } };
+      screen: { path: [], place: { id: 'stair', name: 'The stair under the fallen stones' }, party: [] } };
     return { state: { phase: 'play', frame }, menu: { sections: ChoiceList.combat(combat) },
       props: { query: new URLSearchParams() }, back: () => undefined, choose: () => undefined } as unknown as ReaderApp;
   }
@@ -145,6 +146,11 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     combat.allies = [Fight.fighter('wenna', 'Wenna Holt', 12, { maxHp: 14, temporary: 4 })];
     expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => [f.value, f.marks])).toEqual([['7/7+7', ['guard 5', 'haste 3']]]);
     expect(Fight.html(combat)).toContain('data-region="status">WENNA HOLT 12/14+4</span>');
+  });
+  it('counts no foe it cannot see: in the dark, only whether each stands (OR-11916)', () => {
+    const frame = Fight.app(Fight.screen()).state.frame!, dark = { ...frame, screen: { ...frame.screen, dark: true } };
+    expect(ZxSides.field(dark).foes.map(f => [f.value, f.bar])).toEqual([['standing', undefined], ['standing', undefined], ['down', 0]]);
+    expect(ZxField.bar(undefined)).toBe('\u00a0'.repeat(8));
   });
   it('tells what the engine tells of a fight: who stands there, how it is reckoned, who acts next, what it cost (OR-11900)', () => {
     const combat = { ...Fight.screen(0), threshold: { against: 'Three rats stand against you.' },

@@ -1,5 +1,6 @@
 import type { ReaderApp } from '../reader-app';
 import type { Choice } from '../../../src/presentation/choice-list';
+import { ChoicePrice } from '../../../src/presentation/choice-price';
 import { Words } from '../../../src/presentation/words';
 import type { ZxLine, ZxParts } from './zx-screen';
 import type { ZxRow, Depths } from './zx-rows';
@@ -45,8 +46,9 @@ export class ZxTrade {
     const rest = ZxTrade.unsaid(base), price = p.fetches ? `+${p.coin}` : String(p.coin);
     const left = p.left !== undefined && p.left <= ZxTrade.few ? { aside: p.left > 0 ? `${p.left} left` : 'none left' }
       : c.disabled && !p.dear ? { aside: base.shut! } : {};
-    // How it compares with what its buyer has on, in the line under the rows (OR-11908).
-    return { ...rest, ...p.versus && !rest.say ? { say: ZxPages.plain(Words.upper(p.versus)) } : {}, price,
+    // How it compares with what its buyer has on (OR-11908), else what it is for, in the line under the rows.
+    const of = ChoicePrice.beside(c);
+    return { ...rest, ...of && !rest.say ? { say: ZxPages.plain(Words.upper(of)) } : {}, price,
       ...p.dear ? { dear: true } : {}, ...left };
   }
   // A row without its second look: what it costs is at its right, not said again under the rows. One that asks to be

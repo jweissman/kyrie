@@ -18,7 +18,7 @@ export class ZxTold {
   static use(at: RefObject<HTMLElement | null>, parts: ZxParts, busy: boolean) {
     HeldPlace.use(at, busy);
     const key = `${busy}:${parts.lines.map(l => l.text).join('\n')}:${parts.asked ?? ''}`;
-    Scrolled.useEnd(at, key, (ZxTold.kinds.has(parts.kind) || !!parts.asked) && !busy);
+    Scrolled.useEnd(at, key, (ZxTold.kinds.has(parts.kind) || !!parts.newest || !!parts.asked) && !busy);
     Scrolled.useCue(at, key);
   }
   // The lines in order, those of the answer held together: all of them where none is marked, a place come to and only
