@@ -442,3 +442,9 @@ Feature: Wayfinding and bearings
     Wanted: The ways in within the home hex carry no bearing as data: the province's side (countries.json's side) is said only in the track's name ("the north track toward Merrowdale"), so the hex view (OR-9204; asks/2026-12-16-hex-zoom.md: the world map zoomed into one hex, topology first, then mapped onto the hex's space) cannot draw the way to Merrowdale on the wild's north side without parsing words | the reach helper, 21 December (doc/architecture/mission-22/beta/reach.md (archived: docs-prune-2026-12-28), what the hex view would draw)
     Status: open (21 Dec): acceptance: each way within the hex declares its bearing as a fact the world map's hex layer reads (and its kind, a way in to an adventure, as a fact rather than the id's way_ prefix); a spec reads both on s0
     When: M22-beta, World
+
+  @NM-15 @P3 @requirement
+  Scenario: The plan of a level marks what kind of room each is
+    Wanted: Interior maps: no vertical convention, no room kinds | NVR-20, NVR-21
+    Status: open · progress (19 Nov, re-triaged from deferred): inside a site the plan draws the level's known rooms and the ways off it as arrows up or down (web/reader/plan-view.tsx, PlanView), a vertical convention. Remains: the plan marks no room's kind. Was: Deferred, unverified since 8 Nov
+    When: later

@@ -137,3 +137,21 @@ Feature: Journeys over known ways
       ArrivalAttention, measured against the journeys' stops (the owner's trust contract G); then the lane's pleasures
       may stand on the roads too (src/world/region-pastimes.ts)
     When: M22-beta, Game
+
+  @OR-9203 @P2 @direction
+  Scenario: Within a hex, places in the open are minutes apart, and a door takes no time
+    Wanted: Outside, above ground, the hex's adjacent places are walked between in minutes (or seconds), and entering or leaving a building takes no time unless contested | the owner, 21 December (asks/2026-12-16-topology-compass.md)
+    Status: open (21 Dec): direction, designed with OR-9204 and OR-9205
+    When: M22-beta, Game
+
+  @OA-06 @P2 @requirement
+  Scenario: A journey of several hexes gives a short account of what was crossed and shows its land
+    Wanted: Review T2, interrupt only for a decision or a material event: a journey of several hexes gives a concise account of what was crossed and reveals its landscape; injected events stop it only with an act, a typed consequence or a change of route
+    Status: open · progress (19 Nov, re-checked): a journey is told with what each leg brought, in every client (bd68853a3, TR-01; test/journey-brought). Remains: what was crossed and its landscape said concisely, and injected events stopping a journey only with an act or a change of route (see AR-15, NM-06)
+    When: M22 (with NM-06, travel as passage), playability
+
+  @OR-773 @P2 @requirement
+  Scenario: A fixture road where a band sets upon the company holds the journey's receipt to the whole frame
+    Wanted: A journey's receipt is held to the whole frame (test/journey-receipt) on no leg with a fight: since a journey stops for a threat that blocks the way (ArrivalAttention), kite's twenty-five journeys meet no company set upon on a leg, and the receipt's telling of a fight met on the way is checked nowhere else. Wanted: a fixture road where an unseen band sets upon the company mid-journey, the receipt and the whole frame compared there | test/journey-receipt.test.ts
+    Status: open (25 Nov)
+    When: M22-beta, Instruments

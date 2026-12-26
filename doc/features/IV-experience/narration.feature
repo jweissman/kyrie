@@ -980,3 +980,9 @@ Feature: Narration
       the count beside the act's kind; the spec runs the acts from one same state and holds the words and what is left
     Status: open (25 Dec): the ration given or thrown is mended (OR-11661); the reading is not yet one
     When: M22-beta, Game
+
+  @OR-11232 @P2 @requirement
+  Scenario: A cold listener can say who, what and what is asked after each telling of every calling's first hour
+    Wanted: The first hour has been read as a listener by its writer alone, and for six callings. The rest of the callings' first lives, the jobs below the first level, and the news the innkeepers bring of the country ("They say …") have not been read aloud in order; and whoever wrote the lines knows what they mean. A cold listener given three lives (s0 mage in debt, s5 ranger, s3 bard) could say from the opening what each was there to do, and lost forty-seven lines after it. The worst were mended the same day; those left are of a few kinds: a fight whose foes nothing has said ("You hit Zombie 2 with the longsword, for 4"); whoever waits at a deep's stair, met as if known (Hob, Adrie Meliamne); a throw that does not say what is resisted ("You fail to resist (dexterity)"); an aim met where the trouble is not (the lost sister's pin found, and nothing said of her); a word of the town's that asks nothing (the penned heifer); a thing named and never described (the humming stone, the dark vessel); a place come back to, recalled by a sentence that leans on one not said again ("Cold air comes up them", mended; GlanceLines.leaning reads only how a sentence begins) | split from OR-11198, 24 December; the cold listener, the same day
+    Status: open (24 Dec): acceptance: a cold reader, given only what is told in the first hour of each calling not yet read, says after each telling who, what and what is asked; each line they cannot follow is written again at its source, and heard-lint learns the kinds that can be counted
+    When: M22-beta, World
