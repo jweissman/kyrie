@@ -90,7 +90,8 @@ export class HeldLead {
   // whoever stands there. Rolen hired and the goblins under the air shaft still too many for two, s4's thief had been
   // sent across the fields for a heifer's fine and on to another country, the fallen stones a step from the shaft in
   // his Notes, the workings' other way in under them and one there who would have come along (OR-11676). As they are
-  // held where no way is known, or the site has not been gone into.
+  // held where no way is known, or the site has not been gone into; so too one in that very site, which is no way round
+  // what keeps the company out of it: s0's cleric, the robbers of the barrow beyond him, had been sent down it again.
   private static nearest<A extends { id: string }>(campaign: CampaignView, others: A[]): A[] {
     const { byId } = EntityIndex.of(campaign.module.entities), to = AimAside.whither(campaign);
     const site = to && SiteOutsides.siteOf(byId, to), been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
@@ -98,15 +99,25 @@ export class HeldLead {
     if (!from || others.length < 2) { return others; }
     const far = new Map(others.map(a => {
       const at = AimAside.whither(Undertakings.as(campaign, a.id));
-      return [a, at === undefined ? Infinity : at === from ? 0
+      return [a, !at || SiteOutsides.siteOf(byId, at) === site ? Infinity
         : KnownWays.way(campaign, from, id => KnownWays.within(byId, id, at), { able: true })?.minutes ?? Infinity];
     }));
     return others.toSorted((a, b) => far.get(a) === far.get(b) ? 0 : far.get(a)! - far.get(b)!);
   }
-  // Those that keep to where the company is, before any that leads out of it.
+  // Those that keep to where the company is, before any that leads out of it; and last, one to a room not yet seen
+  // where all that is left of its site lies past a fight the company could fall in: s7's mage, the errand of the barrow
+  // done, had been led straight back down it for its bottom, the hound and the robbers' captain in the way, and stood
+  // there for fifty of sixty pages, a word to another country held all the while (OR-11676).
   private static near<A extends { id: string }>(campaign: CampaignView, here: string, aims: A[]): A[] {
-    const away = new Set(aims.length > 1 ? aims.filter(a => this.away(campaign, here, a.id)) : []);
-    return [...aims.filter(a => !away.has(a)), ...away];
+    const some = aims.length > 1, last = new Set(some ? aims.filter(a => this.atRisk(campaign, here, a.id)) : []);
+    const away = new Set(some ? aims.filter(a => !last.has(a) && this.away(campaign, here, a.id)) : []);
+    return [...aims.filter(a => !away.has(a) && !last.has(a)), ...away, ...last];
+  }
+  private static atRisk(campaign: CampaignView, here: string, id: string): boolean {
+    const to = AimAside.whither(Undertakings.as(campaign, id)), { byId } = EntityIndex.of(campaign.module.entities);
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
+    const site = to && !been.has(to) && SiteOutsides.siteOf(byId, to);
+    return !!site && (AimLeading.restAtRisk(campaign, here, site) || AimLeading.dreadedRest(campaign, here, site));
   }
   // Whether an aim held leads out of where the company is: into an adventure, or out of the one it is in, or over the
   // edge of the hex.

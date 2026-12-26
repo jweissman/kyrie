@@ -72,6 +72,20 @@ describe('an aim set aside because it waited', () => {
     expect(gold(t)).toEqual([again]);
     expect(TrustCensus.of(t.session, 'joined')).toEqual([]);
   }, 30000);
+  // Three led jobs of s4's warrior, taken from the board with the workings open again to the three of them, had each
+  // been led past for the workings (OR-11789).
+  it('is offered first no more once another is taken up in its place, and is gone back to when that is done', async () => {
+    const t = await waiting();
+    await t.play('Ask Nell along');
+    await t.perform('recruit(t__nell)');
+    expect(gold(t)).toEqual([again]);
+    t.follow('work');
+    expect(gold(t)).toEqual(['Talk to Wat']);
+    await t.play('Talk to Wat', 'Ask Wat what work is chalked on his board');
+    expect([t.campaign.following?.id, gold(t)]).toEqual(['t__ask', ['To the smithy\'s loft']]);
+    await t.play('To the smithy\'s loft', 'Ask in the loft');
+    expect(t.campaign.following?.id).toBe('t__delve');
+  }, 30000);
   it('is offered when what held it is gone, as well, and says that', async () => {
     const t = await waiting();
     await t.play('Ring the smith\'s bell over them');
