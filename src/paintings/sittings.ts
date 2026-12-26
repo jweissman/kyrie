@@ -189,7 +189,7 @@ export class Sittings {
       const strict = new Set([...taken[n]!, ...given.keys()]);
       const share = shun && { taken: new Set([...strict, ...shun]), creatures, sole, seen };
       const painting = share ? this.fit(campaign, id, share) ?? this.fit(campaign, id, { ...share, near: true })
-        : this.fit(campaign, id, apart ? { taken: strict, creatures, sole }
+        : this.fit(campaign, id, apart ? { taken: strict, creatures, sole, seen }
           : { taken: taken[n]!, held, creatures, sole, seen });
       chosen.set(id, painting);
       if (painting) { taken[n]!.add(painting); if (!given.has(painting)) { given.set(painting, String(n)); } }
