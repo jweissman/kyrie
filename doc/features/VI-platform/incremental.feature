@@ -1484,3 +1484,45 @@ Feature: Incremental computation
       elsewhere in the leg. The 5 ms are not met, and the quality gate's own reading on CI is still to come. What
       remains of a leg's watches is spread over 299 askings; the dearest rule left, lingers, solves in 0.5 ms a leg.
     When: M22-beta, after r5
+
+  @OR-2200 @P2 @requirement
+  Scenario: What is withheld is worked out by what changed, not whole for every revision
+    Wanted: What is withheld is worked out whole for every revision: the three readings of what the company could do but for a skill, the coin or someone's will (SkillReading, CoinReading, RefusalReading, beside the rows: Withheld.rows) each ground the actions again in a world supposed for them, every act and every hour of a wait, though kept groundings make each schema cheap: 2 to 3 ms a turn of the golden walk, some 2 ms an hour in Ombra's corpus case, the screen's largest part left there (scripts/screen-parts.ts). Each reads the campaign's readout (every creature, read whole: WorldReads.all) and what is on offer, so none can be kept by its world reads as it stands. Wanted: each kept as a part, by the world it read (the supposed world's names are the world's), the operators on offer by their tokens and the party's records, its readout read outside it; held by test/screen-oracle | OR-1362's measured remainder (screen-1128, 28 November)
+    Status: open (28 Nov)
+    When: M22-beta, Instruments
+
+  @OR-2201 @P2 @requirement
+  Scenario: A fight foreseen at first sight is reckoned ahead, never on the turn it is seen
+    Wanted: A fight foreseen at first sight is played out whole on the turn it is first seen: DangerSense.reckon plays six to eighteen or more fights for a lineup it has not reckoned (who would fight, how each stands), some 40 to 60 ms a time, seven times on the golden walk's turns without a journey (300 ms of them), so that the walk's p95 turn without a journey is a fight foreseen. DangerSense.advance already reckons a fight a trial at a time while the player reads (the host's idle, OR-145 (b)); wanted: the screen's reckonings of a lineup newly in view begun ahead the same way, or the trials made cheaper, never a reckoning that differs from the one at the act | OR-1362's measured remainder (screen-1128, 28 November)
+    Status: open (28 Nov)
+    When: M22-beta, Instruments
+
+  @OR-2202 @P2 @requirement
+  Scenario: The ways, the chart and the services are worked out by what an act changed
+    Wanted: The parts of the screen each act of the golden walk wakes are worked out whole: the ways from each place the company stands (KnownWays.tree, 137 times over the walk's 53 turns without a journey), the chart and the journeys (39 and 38), the services (36: every counter read again where anyone stands at one moves, at picked) and the quarters (22), each again whole for a write to any of what it read; and the grouping of the rows asks every row what it would teach (Knowing.teaches, three fifths of ChoiceGrouping), and the glance its aim aside (AimAside) and the talk's weight every aim's advances (AimAdvances), per act. The turn without a journey stays 85 to 107 ms against BRIEF.md §4's 30. Wanted: those parts kept finer, by place or by row (a search kept for each place it settles, the services by counter), each held to its afresh by test/screen-oracle | OR-1362's measured remainder (screen-1128, 28 November)
+    Status: open (28 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1439 @P2 @requirement
+  Scenario: A journey's leg wakes only the rules that its move bears on
+    Wanted: What still costs a journey's leg in the world's own act, after OR-1438 (the golden walk's 17 legs, about 47 ms of act each, unwrapped): the rules held on a part asking of a ?variable (the temperaments' rules, held on every fact of where anyone is, asked some 68 times a walk each; owner_objects and its kin) wake on any write of their relations, and are solved whole; the projection of each actor's facts (Campaign.refresh, about 6 ms a leg; CreatureFacts.project and changes) runs every watch; and the rest of Campaign.complete's own watches (the planner's NPCs, perceptions settled) about 24 ms a leg | the Game builder, 27 November (OR-1438)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-4880 @P2 @requirement
+  Scenario: A schema whose need is a measure is not grounded whole to come to nothing
+    Wanted: Of the schemas a move grounds again and that come to nothing, those whose need is a measure are still grounded whole: sell (pays(buyer, form) >= 1), 35 asked on the golden walk, none giving an act, about 0.8 ms each; buy_item, change_thing_paying and change_thing_spending likewise compare a measure. A comparison of a measure asked of what the place proposes could be a need (SchemaAsks), as a query's proposals now are (QueryProposals) | the or1700-1201 builder, 1 December (OR-1700's remainder)
+    Status: open (2026-12-01)
+    When: M22-beta, Game
+
+  @OR-6050 @P2 @requirement
+  Scenario: A country's joined check trusts what was checked as its module was composed
+    Wanted: A crossing's joined check still reads what joined fact by fact: the country beyond's road adds some 17,000 initial facts, each checked again in the world (7 to 8 ms) though each was checked as its module was composed; the copies' lookups re-asked one declaration at a time (some 3,000 rules and observations, 10 to 13 ms); and the joined part's own scans (the sources it names, 3 ms). The join's check is 41 to 52 ms of the 300 ms a crossing is allowed (OR-127). Wanted: a module's facts checked as composed held at the join on their lookups as its acts are (one evidence for the list, not one for each fact, for the heap's sake), and the lookups re-asked once for an installation, not per declaration | spine2-1201, 1 Dec (scripts/performance/crossing-profile.ts; the check by its parts)
+    Status: open (2026-12-01)
+    When: M22-beta, Game
+
+  @OR-2072 @P3 @requirement
+  Scenario: A grounding left asleep costs the legal actions nothing when it wakes
+    Wanted: A kept reading decides whether what it picked of a name written was written by diffing the name's facts between the world it was kept in and this one (KeptReading.holds), so that a grounding left asleep while others were brought up reads the diff from a world of its own: filed by what they picked, the kept groundings cost the legal actions 2 to 3 ms an act more for none fewer asked again (OR-1700, 28 November). The stamps of the things picked (KeyedReads' first and second places) could answer it with no diff | the reads-1128 builder, 28 November (OR-1700)
+    Status: open (28 Nov)
+    When: M22-beta, Instruments

@@ -63,3 +63,9 @@ Feature: Cost kept to what is needed as a world grows, ages and fills
       the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Instruments
+
+  @OR-8058 @P2 @requirement
+  Scenario: A world's weak caches are made through the registry, weighed and bounded
+    Wanted: (OR-7971's remainder, 8 December) The heap a life keeps lies in weak caches keyed by a world, which the cache registry neither weighs nor bounds: after a warm walk the strong memos hold about 3 MB, and 125 MB stays once every named cache is let go (world-memory). Wanted: the world-scoped weak caches made through the registry with a world's scope and weighed; CompiledModules' own count limit onto the registry; the browser's ParseKeep measured (it holds every parse besides ParseCache); the memo census (235) brought down, each memo earning its place | the cache builder (caches-1214)
+    Status: open (8 Dec)
+    When: M22-beta, Instruments

@@ -119,6 +119,12 @@ describe('what an author is told when a module does not load', () => {
     expect(message).toStartWith(`${House.site}:5: Duplicate entity marsh`);
     expect(message).toContain("'marsh' is already declared by the shared rules at data/rules/core.kyr:");
   });
+  // A state's too (OR-402: 'burning', the Weather Drove's).
+  it('says so of a state\'s name', async () => {
+    const message = await House.broken(t => t.replace('State open', 'State burning').replace('to open needing', 'to burning needing'));
+    expect(message).toContain('Duplicate entity burning');
+    expect(message).toContain("'burning' is already declared by the shared rules at data/rules/");
+  });
   it('says when a name is a parameter of a shared rule', async () => {
     const message = await House.broken(t => t.replaceAll('pim', 'lord'));
     expect(message).toStartWith(`${House.site}:16: Parameter shadows entity lord`);

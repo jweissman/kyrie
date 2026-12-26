@@ -176,7 +176,11 @@ describe('the quantity gate', () => {
     expect([at('fifth').value, at('fifth').note]).toEqual([0, 'takes -3, -9, 77, -2, 0; the fifth 0% of the best']);
     expect(at('fifth', { ...ladder, coin: [27, 39, 37, 285, 309] }).value).toBe(24);
     expect(at('fifth', { ...ladder, coin: [9, 0] }).value).toBeNull();
-    // Read over several lives, the purse at each return is their median, a life that fell keeping its last.
+    // Read over several lives, it is the median of their own fifths, so that one life's bad roll does not turn it
+    // (OR-9402); a life that fell brought nothing.
+    const eleven = Object.fromEntries([30, 40, 50, 60, 70, 80, 90, 100, 110, 120].map((n, i) => [`s${i}`, [9, 9, 9, 9, 9 + n]]));
+    expect(at('fifth', { ...ladder, each: { ...eleven, s10: [9, 9] } }).value).toBe(70);
+    // The purse at each return, over several lives, is their median, a life that fell keeping its last.
     const lives = QuantityLadder.median({ s0: { ...ladder, coin: [29, 23, 23, 21, 403] },
       s4: { ...ladder, coin: [169, 175] }, s7: { ...ladder, coin: [67, 185, 182, 205, 244] } });
     expect(lives.coin).toEqual([67, 175, 175, 175, 244]);

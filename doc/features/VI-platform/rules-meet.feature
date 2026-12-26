@@ -61,3 +61,9 @@ Feature: Two rules met coherently: side effects and secondary collisions
       its notes | the owner and the lead, 15 December
     Status: open (15 Dec)
     When: M22-beta, Instruments
+
+  @OR-7880 @P2 @requirement
+  Scenario: The modules that read better settling say `Rules settle.`, one at a time
+    Wanted: The fixed point is opt-in (`Rules settle.`, OR-7793) and no module of the corpus says it yet: wanted, each adventure, kit and generated template that reads better settling taken over one at a time, its specs moved where the watch's lag was what they leaned on (wrongboat, Wet Drusilla, the circus, arcology, the Book of Faces' gate, the house that grows, the silent lord, the Pendles, the ring, Gosse, the Hive, Hessel, Hollins, tallow's returning field), until settling can be the default | rules-1208, 8 December
+    Status: open (8 Dec)
+    When: M22-beta, Instruments
