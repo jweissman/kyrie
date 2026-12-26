@@ -53,10 +53,11 @@ describe('every resting page of the census walks', () => {
       let across = 0, said: Awaited<ReturnType<typeof AsMeant.ask>> | undefined;
       const left: ReturnType<typeof MarkedLeft.page>[] = [];
       for (const [turn, line] of turns.entries()) {
-        // Whoever goes along and asks a favour is answered before the next line, as a player would (OR-11135).
-        if (w.lines) {
-          await FavourAsked.answered(r, said); said = await AsMeant.ask(r, line);
-        } else if (!await honest.step()) { break; }
+        // Whoever goes along and asks a favour is answered before the next line, as a player would (OR-11135); and
+        // before the gold's next step, for its answers stand on the page of every place come to until it is: Carlin's
+        // had made the crypt under Porthalen a page longer (OR-11931).
+        await FavourAsked.answered(r, w.lines ? said : r.said());
+        if (w.lines) { said = await AsMeant.ask(r, line); } else if (!await honest.step()) { break; }
         if (!w.lines) { r.said(); }
         const leaf = r.leaf;
         left.push(MarkedLeft.page(s, leaf?.glance));
