@@ -45,7 +45,7 @@ export class ZxSides {
       // round in words, as the painted page has it; on a phone the head is clipped from its end.
       ...ZxSides.head(combat, frame.screen.place.name),
       status: combat.allies.map(a => `${ZxPages.plain(Words.short(a.name)).toUpperCase()} ${a.down ? 'DOWN' : ZxSides.left(a)}`).join('  '),
-      ...ZxPlay.picture(frame), diamond: ZxPlay.head(app, frame).diamond, ...turn ? { title: ZxPages.plain(turn) } : {},
+      ...ZxPlay.picture(frame), diamond: ZxPlay.diamond(app, frame), ...turn ? { title: ZxPages.plain(turn) } : {},
       lines: [], rows, lit: 0, field: ZxSides.field(frame, s.fight?.aim), ...ZxSides.shake(frame),
       ...path.length ? { back: () => go(path.slice(0, -1)) } : {},
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
@@ -125,7 +125,7 @@ export class ZxSides {
       head: [page?.rehearsal ? 'REHEARSAL' : page?.inventory ? 'INVENTORY' : page?.study?.toUpperCase() ?? ZxSides.named[s.view] ?? 'YOUR CHARACTER'], status: `${p.coin} ${(p.currency ?? 'coin').toUpperCase()}  ${p.rations} ${p.rations === 1 ? 'RATION' : 'RATIONS'}`,
       ...m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) }
         : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
-      diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
+      diamond: ZxPlay.diamond(app, frame), title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
       lines: [...first && m ? [...ZxSides.who(m), ...ZxSides.read(app, undefined), ...ZxSides.bonds(frame.screen)]
         : ZxSides.read(app, s.view === 'company' ? m : undefined), ...ZxSides.done(app)],
       gauges: first && m ? ZxSides.stats(m) : [], rows, ...fixed ? { fixed } : {}, lit: 0, ...rail.length ? { rail } : {},

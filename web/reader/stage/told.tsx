@@ -4,6 +4,7 @@ import type { Exchange, Frame } from '../../../src/creation/protocol';
 import type { ToldPart } from '../../../src/frame/scene-told';
 import type { ReaderApp } from '../reader-app';
 import type { Travel } from '../../../src/frame/menu-model';
+import { WhereTold } from '../../../src/frame/where-told';
 import { Typography } from '../../../src/presentation/typography';
 import { ToldLines } from '../../../src/presentation/told-lines';
 import { Words } from '../../../src/presentation/words';
@@ -94,10 +95,9 @@ export class Told {
   }
   // The chapter a place opens (a country come into, a story's chapter), the place's name, and where and when.
   static Heading({ frame, app }: { frame: Frame; app?: ReaderApp }) {
-    const heading = frame.leaf.heading;
+    const heading = frame.leaf.heading, said = WhereTold.heading(frame.leaf);
     return <>
-      {heading && <p className={`chapter kind-${heading.kind}`}>{Typography.curl(heading.kind === 'country'
-        ? `Into ${heading.title}` : heading.title)}</p>}
+      {heading && <p className={`chapter kind-${heading.kind}`}>{Typography.curl(said!)}</p>}
       <h1 className="place" data-id="place">{Typography.curl(Words.upper(frame.screen.place.name))}</h1>
       <Stage.When frame={frame} {...app ? { app } : {}} />
       <Stage.Purse screen={frame.screen} />

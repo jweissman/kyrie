@@ -20,6 +20,7 @@ import { RailMarks } from '../../../src/frame/rail-marks';
 import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
 import { ZxTold } from './zx-told';
+import { WhereTold } from '../../../src/frame/where-told';
 import { TalkLines, type TalkLine } from '../../../src/frame/talk-lines';
 import type { Screen } from '../../../src/presentation/screen-types';
 import { Marks } from '../../../src/presentation/marks';
@@ -63,16 +64,21 @@ export class ZxPlay {
     const armed = frame.question?.armed;
     return armed ? { asked: ZxPages.plain(armed.said) } : {};
   }
-  // Where, and the diamond: the pips of the lenses it folds, as the engine says them (RailMarks.diamond, OR-9215), one ink.
+  // Where: the place, how deep, and the town, the site or the country it is in (WhereTold, OR-11913).
   static head(app: ReaderApp, frame: Frame): Pick<ZxParts, 'head' | 'diamond'> {
-    const rail = frame.leaf.glance?.rail, place = frame.screen.place;
+    const place = frame.screen.place;
+    return { head: [Words.upper(place.name), Depth.where(place) ?? '', WhereTold.within(frame) ?? ''].filter(Boolean)
+      .map(s => ZxPages.plain(s)), diamond: ZxPlay.diamond(app, frame) };
+  }
+  // The diamond: the pips of the lenses it folds, as the engine says them (RailMarks.diamond, OR-9215), one ink.
+  static diamond(app: ReaderApp, frame: Frame): NonNullable<ZxParts['diamond']> {
+    const rail = frame.leaf.glance?.rail;
     const held = rail?.drawn ? RailMarks.diamond(frame, RailMarks.of(frame), Guidance.shown(app)) : undefined;
     // Lit only where a lens it holds would add a row to the menu (rail.drawn, as the painted page's Folded.holds: the
     // owner, 29 November, "The diamond shouldn't be blue unless it actually has investigation/perception/knowledge
     // checks you can do"); else empty.
     const lit = !!held && held.tones.length > 0;
-    return { head: [ZxPages.plain(Words.upper(place.name)), Depth.where(place) ?? ''].filter(Boolean),
-      diamond: held && lit ? { words: held.words, tone: held.tones[0]! } : { words: [] } };
+    return held && lit ? { words: held.words, tone: held.tones[0]! } : { words: [] };
   }
   // What the last act came to (Leaf.toasts), in a line of its own over the rows (ZxParts.toast).
   static toast(frame: Frame): Pick<ZxParts, 'toast'> { return { toast: ZxPages.plain(Toasts.line(frame.leaf)) }; }
@@ -111,8 +117,8 @@ export class ZxPlay {
   // (ToldLines), the dice behind a look the Spectrum does not draw.
   static told(app: ReaderApp, frame: Frame): ZxLine[] {
     const error = ZxPlay.now(app.state.error ? [{ text: app.state.error, kind: 'error' }] : []);
-    const asked = frame.question?.armed?.said;
-    return [...error, ...(frame.question?.told ?? []).filter(p => p.kind !== 'asked' || p.text !== asked)
+    const asked = frame.question?.armed?.said, opens = WhereTold.heading(frame.leaf);
+    return [...error, ...opens ? ZxPlay.lines('heading', [opens]) : [], ...(frame.question?.told ?? []).filter(p => p.kind !== 'asked' || p.text !== asked)
       .flatMap(p => ZxPlay.part(p))];
   }
   // Each line as said, marked where the engine's telling names it sure (ToldPart's sure: the Atlas's deep blue beside

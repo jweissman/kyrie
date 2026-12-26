@@ -9,7 +9,7 @@ import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 describe('the Spectrum\'s head', () => {
   it('says how deep in the engine\'s words', () => {
     const app = { state: {}, props: { query: new URLSearchParams() } } as unknown as ReaderApp;
-    const at = (depth?: number, dungeon?: number) => ZxPlay.head(app, { screen: { place: { id: 'x', name: 'the stair',
+    const at = (depth?: number, dungeon?: number) => ZxPlay.head(app, { screen: { path: [], place: { id: 'x', name: 'the stair',
       ...depth ? { depth } : {}, ...dungeon ? { dungeon } : {} } }, leaf: {} } as unknown as Frame).head;
     expect(at(4)).toEqual(['The stair', Depth.said(4)]);
     expect(at(1)).toEqual(['The stair', '1 level down']);

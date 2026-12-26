@@ -2949,6 +2949,7 @@
     "test/small/quick-match.test.ts": 700,
     "test/small/company-begun.test.ts": 1231,
     "test/small/sheet-facts.test.ts": 683,
-    "test/small/spectrum-unkept.test.ts": 570
+    "test/small/spectrum-unkept.test.ts": 570,
+    "test/small/where-told.test.ts": 650
   }
 }

@@ -29,7 +29,7 @@ export class ZxTrade {
     // among the page's four, as rule 10 asks (OR-9020), its entries turned within it.
     const fixed = t.list ? rows.length - t.list.rows.length : 0;
     return { kind: 'trade', paged: !t.list, ...fixed ? { fixed } : {}, id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}`,
-      diamond: ZxPlay.head(app, frame).diamond, head: ['TRADE', ZxPages.plain(Words.upper(frame.screen.place.name))],
+      diamond: ZxPlay.diamond(app, frame), head: ['TRADE', ZxPages.plain(Words.upper(frame.screen.place.name))],
       status: purse.uncounted ? 'PURSE NOT COUNTED' : `${purse.coin} ${(purse.currency ?? 'coin').toUpperCase()}`, title: ZxPages.plain(who.name),
       ...ZxPlay.toast(frame), ...ZxPlay.asked(frame),
       ...who.portrait ? { picture: ZxPainting.sitter(ZxPainting.sitting(who.id, who.portrait.large, s.seed), who.portrait) }
