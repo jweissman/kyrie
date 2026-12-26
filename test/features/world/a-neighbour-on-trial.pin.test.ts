@@ -49,6 +49,8 @@ ${given}  }
     expect(t.where()).toBe(id('lockup'));
     await played(t, broken, `Ask ${name(t, 'accused')} what he is held for`);
     expect(t.journey.holds('knows', 'party', id('charge_known'))).toBe(true);
+    // Of himself he says "my": his neighbours' words for where it was found are theirs (careful-reader-v3-11, P53).
+    expect(t.journey.latest).toContain("'Found at my place, and I never put it there.");
     Pursuit.follow(t.campaign, id('trial_look'));
     t.look();
     expect(t.gold.length).toBe(1);

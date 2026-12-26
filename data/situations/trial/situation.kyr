@@ -54,8 +54,9 @@ Module trial "A neighbour on trial" {
   // ── The accused: what he is held for ────────────────────────────────────────────────────────────────────────────
   Entity charge_known: fact "{accuser} swore that {accused} took {stolen}, and what was left of it was found {hidden}. The lord's justice hears the charge when he rides in.".
   Entity grudge_known: fact "{accuser} has wanted {accused}'s strip of ground beside her own since her husband died.".
+  // In his own mouth it is his place: {hidden} is worded as his neighbours say it ("in his hay-loft").
   Topic accused_ask with accused "Ask {accused} what he is held for" when state(charge, pending) once {
-    Says "'{stolen},' says {accused}. 'Found {hidden}, and I never put it there. {accuser} swore to it. She's wanted my strip of ground since she buried her husband.'".
+    Says "'{stolen},' says {accused}. 'Found at my place, and I never put it there. {accuser} swore to it. She's wanted my strip of ground since she buried her husband.'".
     On discuss { Assert knows(actor, charge_known). Assert knows(actor, grudge_known). }
   }
   // What was found, kept in a sack by the door for the justice: the cord on it is hers.
