@@ -78,7 +78,7 @@ describe('World › The way on', () => {
     Company party`);
   // OR-2017: in the barrow under Oakhythe the way on had led toward the nearest room not yet seen, the south recess,
   // whose captain the company reckoned beyond it, and was held for it (OR-2430), so that nothing was marked in the
-  // recesses and the robbers' camp but the gold. In a site the way on leads on toward the rest of it (AimLeading.rest),
+  // recesses and the robbers' camp but the gold. In a site the way on leads on toward the rest of it (SiteRest),
   // which goes to no room so held.
   it('marks the way back out of a dead-end recess toward the rest of the site, past a nearer den it dreads', async () => {
     const t = await Tiny.start(held, { horizon: ['inhabitants', 'canon'],

@@ -27,13 +27,24 @@ export class HealthPace {
   }
   // The registers as they are and as they were (the record in full and its archive, until 28 December).
   static readonly registers = [...RegisterTickets.history, 'doc/features'];
-  // Each id's first day in the registers' history, in one pass of git's log (about two seconds here). Room is given for
-  // the texts each change is built from: a fresh clone keeps the buglist's thousands of versions as changes on one
-  // another, and with git's own small store each was built again from its first.
+  private static git(root: string, args: string[], input?: string): string {
+    return spawnSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 30, ...input ? { input } : {} }).stdout ?? '';
+  }
+  // A clone that left the old texts behind (the nightly's: a sparse checkout asks for none) fetches each as it is read,
+  // a journey for every one of some two thousand changes, and the nightly's health job ran out of its time on it for
+  // two nights (OR-11680): all of them are fetched at once, first.
+  private static fetched(root: string): void {
+    if (!this.git(root, ['config', 'remote.origin.partialclonefilter']).trim()) { return; }
+    const raw = this.git(root, ['log', '--raw', '--no-renames', '--no-abbrev', '--format=', '--', ...this.registers]);
+    const ids = new Set([...raw.matchAll(/^:\d+ \d+ ([0-9a-f]{40}) ([0-9a-f]{40})/gm)].flatMap(m => [m[1]!, m[2]!])
+      .filter(id => !/^0+$/.test(id)));
+    this.git(root, ['-c', 'fetch.negotiationAlgorithm=noop', 'fetch', 'origin', '--no-tags', '--no-write-fetch-head',
+      '--filter=blob:none', '--stdin'], [...ids].join('\n') + '\n');
+  }
+  // Each id's first day in the registers' history, in one pass of git's log (about two seconds).
   static filings(root: string): Map<string, string> {
-    const log = spawnSync('git', ['-c', 'core.deltaBaseCacheLimit=1g', 'log', '--reverse', '--format=@%as', '--unified=0',
-      '-p', '--', ...this.registers],
-      { cwd: root, encoding: 'utf8', maxBuffer: 1 << 30 }).stdout ?? '';
+    this.fetched(root);
+    const log = this.git(root, ['log', '--reverse', '--format=@%as', '--unified=0', '-p', '--', ...this.registers]);
     const first = new Map<string, string>();
     let day = '';
     for (const line of log.split('\n')) {

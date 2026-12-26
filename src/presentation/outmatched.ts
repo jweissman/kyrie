@@ -13,6 +13,7 @@ import { PlayerView } from './player-view';
 import { CharacterSheets } from './character-sheet';
 import { AimLeading } from './aim-lead';
 import { Knowing } from './knowing'; import { KnownWays } from './known-ways'; import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { PlayerRevision } from './player-revision';
 import { Processes } from '../process';
 
@@ -95,7 +96,7 @@ export class Outmatched {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const lead = AimLeading.at(campaign, { place: { id: here } }), next = lead?.next[0];
     const site = next && lead.source === 'toward' ? SiteOutsides.siteOf(byId, next) : undefined;
-    if (!site || AimLeading.goneInto(campaign, site) || !KnownWays.graph(campaign).get(here)
+    if (!site || SiteRest.goneInto({ campaign }, site) || !KnownWays.graph(campaign).get(here)
       ?.some(w => SiteOutsides.siteOf(byId, w.to) === site)) { return undefined; }
     const help = this.helper(campaign);
     return help?.at === here ? { ...help, before: true } : undefined;
@@ -119,7 +120,7 @@ export class Outmatched {
   // on pufopude, Wenna beside the life, the yard had read fair, and Aled was left bound).
   private static readonly settled = new Set(['slight']);
   // Or, one alone, where nothing more of the site the aim goes into, or stands in, is open to them as they stand, every
-  // way on past what they reckon beyond them (AimLeading.spent: "more hands, or more seasoning, first"): the hands are
+  // way on past what they reckon beyond them (SiteRest.spent: "more hands, or more seasoning, first"): the hands are
   // the help (OR-7363: at the cisterns' doorway, the gate-hall's band beyond a lone warrior, the need had been said
   // for eleven acts with nothing gold, Alma waiting at the stair behind). Taken out once for going round with the
   // stair while the vent was read apart (OR-7353), and back since one fact opens the vent from either side.
@@ -128,7 +129,7 @@ export class Outmatched {
     const lead = AimLeading.at(campaign, { place: { id: here } }), next = lead?.next[0];
     if (!lead || !next || !['toward', 'deeper', 'here'].includes(lead.source)) { return false; }
     const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, next);
-    return !!site && AimLeading.goneInto(campaign, site) && !AimLeading.rest(campaign, here, site);
+    return !!site && SiteRest.goneInto({ campaign }, site) && !SiteRest.first({ campaign }, here, site);
   }
   // Why the help leads, and whom to ask: before one goes in alone (before: beside), for a fight beyond them, or one
   // that would go better for it: never that a fight is beyond them whose own row says they would likely win it.

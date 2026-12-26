@@ -17,6 +17,7 @@ import { LandModel } from './land-model';
 import { LeadsOn } from './leads-on';
 import type { Screen } from './screen-types';
 import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 
@@ -160,9 +161,9 @@ export class WaysLed {
   }
   // From a room of a site with no way on from it not yet taken (a side recess), the way toward the nearest room of
   // the site known of and not yet entered, by the known ways: the rest of the site, not the way out of it; none it
-  // reckons beyond it, nor past them (AimLeading.rest).
+  // reckons beyond it, nor past them (SiteRest).
   private static onward(at: At, site: string): Set<string> {
-    const { campaign, screen } = at, first = AimLeading.rest(campaign, screen.place.id, site);
+    const { campaign, screen } = at, first = SiteRest.first({ campaign }, screen.place.id, site);
     const exit = first && screen.exits.find(e => e.destination.id === first && !e.blocked);
     return exit ? new Set([`~${exit.id}`]) : this.outward(at, site);
   }

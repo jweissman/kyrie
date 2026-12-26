@@ -11,6 +11,7 @@ import { HeldActs, type Held } from './held-acts';
 import { KnownWays } from './known-ways';
 import { Processes } from '../process';
 import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { Stories } from './stories';
 import { VisitedPlaces } from './visited-places';
 import { Passages } from './passages'; import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
@@ -117,7 +118,7 @@ export class HeldLead {
     const to = AimAside.whither(Undertakings.as(campaign, id)), { byId } = EntityIndex.of(campaign.module.entities);
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
     const site = to && !been.has(to) && SiteOutsides.siteOf(byId, to);
-    return !!site && (AimLeading.restAtRisk(campaign, here, site) || AimLeading.dreadedRest(campaign, here, site));
+    return !!site && (SiteRest.risked({ campaign }, here, site) || SiteRest.dreaded({ campaign }, here, site));
   }
   // Whether an aim held leads out of where the company is: into an adventure, or out of the one it is in, or over the
   // edge of the hex.

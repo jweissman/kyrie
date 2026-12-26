@@ -3,7 +3,7 @@ import type { Screen } from './screen-types';
 import { EntityIndex, Spatial } from 'kyr-lang';
 import { Passages } from './passages';
 import { Threshold } from './threshold';
-import { AimLeading } from './aim-lead';
+import { SiteRest } from './site-rest';
 import { SiteOutsides } from './site-outsides';
 import { Guarded } from './guarded';
 import { VisitedPlaces } from './visited-places';
@@ -88,14 +88,14 @@ export class LeadsOn {
     return out;
   }
   // The places on the way on, the first first. In a site whose way on is the way toward the rest of it (Glance.inward's
-  // `~`), on toward that rest (AimLeading.rest), not the nearest place unseen: the south recess of the barrow under
+  // `~`), on toward that rest (SiteRest), not the nearest place unseen: the south recess of the barrow under
   // Oakhythe, its robbers' captain reckoned beyond the company, was the nearest from every room about it, and the way
   // on was held for it from each, so that nothing was marked there but the gold (OR-2017).
   private static ways(campaign: CampaignView, screen: Screen,
     at: { ways: (c: CampaignView, from: string) => string[]; inward: Set<string> }): string[] {
     const here = screen.place.id, site = [...at.inward].some(id => id[0] === '~')
       ? SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here) : undefined;
-    return site ? AimLeading.restWay(campaign, here, site) ?? [] : at.ways(campaign, here);
+    return site ? SiteRest.way({ campaign }, here, site) ?? [] : at.ways(campaign, here);
   }
   // The ways of a place in a site: the way the company came (CompanyRecall.back), and each open way on that it has not
   // taken (OR-10864). The first page's rows were chosen by weight, and a way nothing asked for was on no row until the

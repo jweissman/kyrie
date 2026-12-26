@@ -3,7 +3,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { GoldBreach } from '../support/gold-breach';
 import { AimAside } from '../../src/presentation/aim-aside';
-import { AimLeading } from '../../src/presentation/aim-lead';
+import { SiteRest } from '../../src/presentation/site-rest';
 import { AimWaits } from '../../src/presentation/aim-waits';
 
 // An aim that cannot lead says the reason its stand gives, and leads to what would meet it (OR-10378). Counted over
@@ -218,9 +218,9 @@ describe('an aim in a site whose way on is held', () => {
     const t = (await Tiny.start(hold, { horizon: ['inhabitants', 'canon'],
       party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] })).follow('aim');
     await t.play('>t__hall', '>t__recess');
-    expect(t.glance.need).toContain(AimLeading.spent('the old hold'));
+    expect(t.glance.need).toContain(SiteRest.spent('the old hold'));
     await t.play('>t__hall');
-    expect(t.glance.need).toContain(AimLeading.past('the old hold'));
+    expect(t.glance.need).toContain(SiteRest.past('the old hold'));
     expect(gold(t)).toEqual([]);
   }, 30000);
 });

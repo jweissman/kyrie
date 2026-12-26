@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { GoldBreach } from '../support/gold-breach';
 import { DeepSounds } from '../../src/world/deep/deep-sounds';
-import { AimLeading } from '../../src/presentation/aim-lead';
+import { SiteRest } from '../../src/presentation/site-rest';
 import { AimHurt } from '../../src/presentation/aim-hurt';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CreatureStore } from '../../src/creature-store';
@@ -141,7 +141,7 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
     // Read the same from where no known way joins the site: the monk, led to the shrine in the town, had been led
     // straight back in, unhealed.
     for (const from of ['t__hall', 't__yard', 't__isle']) {
-      expect(AimLeading.restAtRisk(t.campaign, from, 't__dig')).toBe(true);
+      expect(SiteRest.risked(t, from, 't__dig')).toBe(true);
     }
   }, 30000);
 });

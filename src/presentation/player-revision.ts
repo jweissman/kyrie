@@ -1,7 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Focus, Conversation } from '../session/focus';
 import { CampaignReading } from './campaign-reading';
-import { type Operator, WorldReads } from 'kyr-lang';
+import { type Operator, WorldMemo, WorldReads } from 'kyr-lang';
 
 // What the session holds of the player's view apart from the world (the sixth review's second step, 28 November): what
 // the company attends to (the place and its page, or someone talked with, their page and whether their wares are open)
@@ -27,6 +27,13 @@ export class PlayerRevision {
   // Off (a spec's oracle): every reading worked out afresh, as if no revision were kept.
   static keeping = true;
   private static readonly placed: SessionViewState = Object.freeze({ focus: Object.freeze({ kind: 'place' as const }) });
+  private static readonly parts = new WorldMemo<unknown>();
+  // A part that turns on the world alone, worked out once for each world, whatever question is asked and whichever aim
+  // is followed; what it read noted again wherever it is used again (WorldMemo), so that a page's part kept from one
+  // world to the next is kept by what it read, not by everything.
+  static once<T>({ campaign }: Pick<PlayerRevision, 'campaign'>, part: string, read: () => T): T {
+    return this.parts.of(campaign.world, part, read) as T;
+  }
   private readonly asks = new Map<string, unknown>();
   private constructor(readonly read: CampaignReading, readonly question: EngineQuestion,
     readonly session: SessionViewState) {}

@@ -1,9 +1,8 @@
 import type { CampaignView } from '../campaign-view';
-import { type Entity, type Objective, EntityIndex, Spatial, WorldMemo } from 'kyr-lang';
+import { type Entity, type Objective, EntityIndex, Spatial } from 'kyr-lang';
 import type { WayOn } from '../process';
 import type { Stand } from './stand';
 import { AimAdvances } from './aim-advances';
-import { AimGrown } from './aim-grown';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
 import { KnownWays } from './known-ways';
@@ -14,7 +13,8 @@ import { Passages } from './passages';
 import { PlayerRevision } from './player-revision';
 import { AimPlaced } from './aim-placed'; import { AimSought } from './aim-sought';
 import { AimWaits } from './aim-waits'; import { Guarded } from './guarded';
-import { SiteOutsides } from './site-outsides'; import { Shut } from './shut'; import { Stranded } from './stranded'; import { VisitedPlaces } from './visited-places';
+import { SiteOutsides } from './site-outsides'; import { Shut } from './shut'; import { Stranded } from './stranded';
+import { SiteRest } from './site-rest';
 import { Processes, type ProcessTarget } from '../process';
 
 // Where the next step of the aim followed was learned (US-07, PD-08): the way its author says it is gone to by, not
@@ -33,13 +33,12 @@ export class AimLeading {
   // At a1's Mistlake, following the brothers' errand to the old writing, the aim had named only the place the company
   // stood in, and nothing said that the speaking door was the step: the writing is read in the hall beyond it (PB-16b).
   // Worked out once for each world and place (a world is never changed, only replaced), as the glance is drawn again
-  // and again; what it read noted again wherever it is used again (WorldMemo).
-  private static readonly kept = new WorldMemo<AimLead | undefined>();
+  // and again (PlayerRevision.once).
   // Read from where the company stands, as the world has it (a Stand, OR-8712), never the page's rows.
   static of(campaign: CampaignView, stand: Stand): AimLead | undefined {
     const def = Undertakings.followed(campaign);
     if (!def) { return undefined; }
-    return this.kept.of(campaign.world, `${def.id}|${stand.here}`, () => this.lead(campaign, stand, def));
+    return PlayerRevision.once({ campaign }, `aim-lead|${def.id}|${stand.here}`, () => this.lead(campaign, stand, def));
   }
   // Whether what the aim followed waits on lies here, to be found or learned: here is then the step, and no way out
   // toward what the aim names (in the drain, its letters unfound, the way to the undercroft had been gold, and there
@@ -171,121 +170,6 @@ export class AimLeading {
   private static under(byId: Map<string, Entity>, id: string): boolean {
     return byId.get(id)?.space?.shelter === 'underground';
   }
-  // The rest of a site still to be gone to (OR-2430): the nearest room of it the company knows of and has not been in,
-  // by the ways it knows and can take, never one whose dwellers it reckons could end it, nor past where such a band
-  // stands (Guarded.dreaded, as it would meet them there: the same from wherever the company stands). One reading for
-  // every lead that goes on into a site or out of it: the forecourt's way on (Glance.onward) and the aim's way in from
-  // outside (AimContinuity). They had read it apart, and the gold went round: from the barrow's forecourt on toward the
-  // halls past the band come to the foot of the stair, from the back-stone out again; from the stair under the fallen
-  // stones into the barrow, from its forecourt out again.
-  // First of all a room with no fight on the way to it, nor in it, that the one who plays could fall in
-  // (Guarded.dreading: what its row asks of again), the same from anywhere in the site too.
-  // The first place on the known way to that room, from here; none where nothing of the site is left to go to.
-  static rest(campaign: CampaignView, here: string, site: string): string | undefined {
-    return this.restWay(campaign, here, site)?.[0];
-  }
-  // The places on that way, the room last: what the way on says it leads on to (LeadsOn, OR-2017).
-  static restWay(campaign: CampaignView, here: string, site: string): string[] | undefined {
-    return this.restOf(campaign, here, site).way;
-  }
-  // Whether nothing of the site is left to go to only because what is left lies past dwellers the company reckons
-  // could end it, or a snare that would fell any of it (Stranded.shuns): what "more hands, or more seasoning" claims,
-  // one reading with the rows' reckoning of them. Where no known way from here goes into the rest of it at all (from
-  // the shrine in the town, across the hex), nothing is reckoned, and it is no seasoning the company wants (OR-10191;
-  // impatient-presser-v3-1, P72-P79: said at the shrine of goblins the rows reckoned should be won).
-  static dreadedRest(campaign: CampaignView, here: string, site: string): boolean {
-    const rest = this.restOf(campaign, here, site);
-    return !rest.way && rest.shunned > 0;
-  }
-  // Whether what is left of the site lies only past a fight the one who plays could fall in: read from within it, from
-  // a room been to where the company is elsewhere, so that it is the same from the shrine in the town, which no known
-  // way joins to it (the first hour's monk had been led to the priest there, and straight back in, unhealed).
-  static restAtRisk(campaign: CampaignView, here: string, site: string): boolean {
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const from = SiteOutsides.siteOf(byId, here) === site ? here
-      : [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].find(id => SiteOutsides.siteOf(byId, id) === site);
-    return !!from && !!this.restOf(campaign, from, site).risk;
-  }
-  private static restOf(campaign: CampaignView, here: string, site: string):
-    { way?: string[]; shunned: number; risk?: boolean } {
-    const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
-    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), read = new Set<string>();
-    // The ways to those passed over, in the order they were read.
-    const shut: string[][] = [], risky: string[][] = [], drops: string[][] = [], shunned: string[][] = [];
-    // Past a way something bars too: what bars it is a step of its own (the portal stone's counterweight at the
-    // back-stone), and the rooms beyond are still to be gone to. One shut with nothing there to open it by (water to
-    // the gallery's roof) only where no other is left: the gold had gone down to the drowned stair's foot for it, and
-    // up again for a room it could go to, over and over (owner10's commoner).
-    const over = { able: true, barred: true, ...inside ? { area: site } : {}, shut: this.sealed.bind(this, campaign) };
-    for (let tries = 0; tries < 8; tries++) {
-      // Round a way shut, where there is one open: a level's known way, shut since something changed on it, had left
-      // the forecourt with nothing to go on by, the passage beside it open (s0, the repetition census).
-      const way = KnownWays.round(campaign, here, id => !been.has(id) && !read.has(id)
-        && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
-      const room = way?.legs.at(-1)?.to;
-      if (!way || !room) { break; }
-      const legs = way.legs.map(l => l.to), all = [here, ...legs];
-      // Down a drop there is no coming back by, only where nothing else is left (Stranded.on): at the head of the ore
-      // pass, a dead end but for it, nothing had been gold, the rest of the workings the other way (OR-11778).
-      const last = Stranded.shuns(campaign, all) ? shunned : way.legs.some(l => this.sealed(campaign, l)) ? shut
-        : Stranded.on(campaign, all) ? drops : legs.some(id => Guarded.dreading(campaign, id)) ? risky : undefined;
-      if (!last) { return { way: legs, shunned: shunned.length }; }
-      read.add(room);
-      last.push(legs);
-    }
-    // Never back to one the company has stood before and found shut: the cage of the old workings is down, its wheel
-    // wants a crowbar, and every room of the adit had led to the shaft, whose head led out again (OR-11324: sixty of a
-    // life's ninety presses). Before it, it is what bars the way, and is said.
-    const past = shut.find(way => !way.some((to, i) => {
-      const from = way[i - 1];
-      return !!from && been.has(from) && this.sealed(campaign, { from, to });
-    }));
-    const way = risky[0] ?? drops[0] ?? past ?? shut.find(w => this.fought(campaign, here, w));
-    // Shut by a band it could lose to is past what the company can take too (the barrow's stair, the burned men before
-    // it: from the robbers' camp, all else seen, "nothing that would further it can be done here now").
-    const kept = way ? [] : shut.filter(w => this.legs(here, w)
-      .some(l => Guarded.refused(campaign, l.from) && this.manned(campaign, l)));
-    return { way, shunned: shunned.length + kept.length, risk: risky.length > 0 };
-  }
-  private static legs(here: string, way: string[]): { from: string; to: string }[] {
-    return way.map((to, i) => ({ from: way[i - 1] ?? here, to }));
-  }
-  // Whether all that shuts a way is a band holding it that the company should beat, and nothing on it is beyond the
-  // company: with every other room seen, the way on is past them (OR-11622: the portal stone levered off the barrow's
-  // stair, and the burned men standing before it no match for three, the barrow was "still to be explored", nothing
-  // gold; from the town it led back down, to nothing).
-  private static fought(campaign: CampaignView, here: string, way: string[]): boolean {
-    return this.legs(here, way).every(l => !Guarded.refused(campaign, l.to) && (!this.sealed(campaign, l)
-      || (Guarded.fallOn(campaign, l.from) && !Guarded.refused(campaign, l.from) && this.manned(campaign, l))));
-  }
-  private static manned(campaign: CampaignView, leg: { from: string; to: string }): boolean {
-    return KnownWays.stand(campaign, leg.from).ways.some(w => w.to === leg.to && w.guarded);
-  }
-  // A leg barred where nothing that bars it is there to be worked at, or the company has nothing to work it with, or
-  // cannot come to it.
-  private static sealed(campaign: CampaignView, leg: { from: string; to: string }): boolean {
-    const ways = KnownWays.stand(campaign, leg.from).ways.filter(w => w.to === leg.to);
-    return !!ways.length && ways.every(w => w.barred
-      && (!w.bars || !Shut.workable(campaign, leg.from, w.bars)));
-  }
-  // Whether the company has been within the site: a site never gone into is still all to be gone to, its way in.
-  static goneInto(campaign: CampaignView, site: string): boolean {
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    return [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].some(id => SiteOutsides.siteOf(byId, id) === site);
-  }
-  // Said where nothing of a site the aim goes to is left for the company to go to as it stands.
-  // first: what it wants before that (AimGrown.first), in each of the three.
-  static spent(name: string, first = AimGrown.more): string {
-    return `Nothing more of ${name} is open to the company as it stands: ${first}`;
-  }
-  // Said where a way into the site is still open, but what is left of it lies past more than the company can take.
-  static past(name: string, first = AimGrown.more): string {
-    return `What is left of ${name} lies past more than the company can take as it stands: ${first}`;
-  }
-  // Said where the way on into what is left of it goes in among such dwellers.
-  static held(room: string, first = AimGrown.more): string {
-    return `The way on, to ${room}, is held by more than the company can take as it stands: ${first}`;
-  }
   // Inside a site gone into from a place the aim names (Ironkeep's gate-passage, from the room before its gate): on
   // the aim's ground still, never led back out to the mouth (the gold had gone in and straight out again).
   private static entered(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>): boolean {
@@ -342,7 +226,7 @@ export class AimLeading {
   private static unfinished(campaign: CampaignView, stand: Stand, aim: string,
     held?: string): AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, stand.here);
-    const first = site ? this.rest(campaign, stand.here, site) : undefined;
+    const first = site ? SiteRest.first({ campaign }, stand.here, site) : undefined;
     // Where the open way on is passed by (held) and its first step is by a way something bars, what bars it (the wheel
     // of a cage's shaft: a mage had been led to its head, out of it, and straight back, the wheel on no row led).
     const bar = held ? stand.ways.find(w => w.to === first && w.barred)?.bars : undefined;
@@ -463,7 +347,7 @@ export class AimLeading {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     // What is left of a site is a way of several rooms, led by its first: the way goes on to the room (OR-11318).
     const inside = lead.source === 'deeper' ? SiteOutsides.siteOf(byId, here) : undefined;
-    const rest = inside ? this.restWay(campaign, here, inside) : undefined;
+    const rest = inside ? SiteRest.way({ campaign }, here, inside) : undefined;
     if (rest && lead.next.includes(rest[0]!)) { return rest; }
     const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
     const sites = new Set([...step].flatMap(id => SiteOutsides.siteOf(byId, id) ?? []));
@@ -494,11 +378,10 @@ export class AimLeading {
       { barred: true })?.legs : undefined;
     return legs ? [from, ...legs.map(l => l.to)] : [];
   }
-  // Where each place's ways go, read once for each world (and noted again wherever it is used again: WorldMemo).
-  private static readonly joined = new WorldMemo<Map<string, string[]>>();
+  // Where each place's ways go, read once for each world (PlayerRevision.once).
   private static joins(campaign: CampaignView): Map<string, string[]> {
     const w = campaign.world;
-    return this.joined.of(w, 'joins', () => {
+    return PlayerRevision.once({ campaign }, 'joins', () => {
       const next = new Map<string, string[]>();
       for (const l of w.related('connects')) { next.set(l.args[1]!, [...next.get(l.args[1]!) ?? [], l.args[2]!]); }
       return next;
