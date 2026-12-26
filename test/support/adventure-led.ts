@@ -15,7 +15,7 @@ import { Placed } from './placed';
 const host = `Place land "the downs" is wilderness. Place green "the green" is room within land outdoors.
   Company party "You" of 1 at green.
   Initially Set quantity(party, gold) to 14. Initially Set quantity(party, rations) to 6.`;
-// What is seen to before waiting: food, a bed, an answer.
+// What is seen to before waiting, wherever on the page it is led: food, a bed, an answer.
 const needs = new Set(['hungry', 'night', 'answer']);
 export class AdventureLed {
   readonly aims: string[] = [];
@@ -89,10 +89,10 @@ export class AdventureLed {
       const aim = this.aim, from = this.journey.campaign.history.length;
       if (aim && this.aims.at(-1) !== aim) { this.aims.push(aim); }
       if (!aim) { this.aimless++; }
-      const said = this.player.glanced.glance.continuance?.said ?? '';
-      if (/^Your aim waits (for its day|until)/.test(said) && !needs.has(this.player.glanced.glance.acts[0]?.why ?? '')) {
-        await this.waited(AdventureLed.wait(said));
-      } else if (!await this.player.step()) { break; }
+      const { continuance, acts } = this.player.glanced.glance, said = continuance?.said ?? '';
+      const waits = /^Your aim waits (for its day|until)/.test(said), need = waits && acts.find(a => needs.has(a.why));
+      this.player.holds = need ? () => need : undefined;
+      if (waits && !need) { await this.waited(AdventureLed.wait(said)); } else if (!await this.player.step()) { break; }
       this.record(from);
     }
     return this;

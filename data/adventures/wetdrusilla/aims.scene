@@ -72,7 +72,7 @@ Alfie is told: alfieTold(party)
 song_hire: The Contrary Mary sails from Dryquay at two, over a sea that went out, with Wet Drusilla Sarsby's ashes. Her captain is short of hands. Ask for the passage.; when there is time before two and not the passage is asked for; until the passage is asked for; toward deck
 song_will: Drusilla left a will, and the Mary sails by it. Ask Mabin Hawke, at the Beached Anchor, what it wants.; when there is time before two and the passage is asked for; until the will is told of; toward taproom
 song_mabin: The will wants nine verses sung over her, and nobody has ever sung more than three together. Stand Mabin a drink for hers.; when there is time before two and the passage is asked for and the will is told of and not Mabin is done with; until Mabin has sung; toward taproom
-song_alfie: Alfie Wenlow, on the Anchor's step, was Drusilla's husband. Ask him about the note she left.; when there is time before two and the passage is asked for and the will is told of and Mabin is done with; until the bucket is carried; toward step
+song_alfie: Alfie Wenlow, on the Anchor's step, was Drusilla's husband. Ask him about the note she left.; when there is time before two and the passage is asked for and the will is told of and Mabin is done with; until the bucket is carried; toward alfie
 song_cleat: Old Cleat, in the sail-loft, brought up the daughter Drusilla left on the quay. Ask him for his verse.; when there is time before two and the passage is asked for and the will is told of and Mabin is done with and the bucket is carried; until Cleat has sung; toward loft
 song_board: The Mary sails at two, and does not wait. Be on her deck.; when the Mary is on the sand and the port is done with; until the Mary has sailed; toward pomfret
 song_supper: Cleat will not come down to see Sunniva go. Tell her that he makes supper for six.; when the deck is quiet and Cleat's word is carried; until Sunniva has Cleat's word; toward deck
@@ -101,7 +101,7 @@ song_ninth: The will asks for nine verses, and only eight were ever made. Make t
 song_ask: Sunniva still has the bag in her arms. Ask her to give her mother to the Silver.; when the Mary is on the Silver and not water is carried and the song is sung and the ninth is sung; until Sunniva has answered; toward sunniva
 song_home: The funeral is over. Sail home with the Mary.; when the funeral is over; until the Mary is home; toward deck
 song_next: The Mary went on without you. The next sail through the Shallows is nine days off.; when the company is left at the wreck; until the Mary is home; toward hulk_hold
-song_told: Alfie Wenlow kept that bucket filled for forty years. Tell him where the water went.; when the Mary is home and Alfie's water is given; until Alfie is told; toward step
+song_told: Alfie Wenlow kept that bucket filled for forty years. Tell him where the water went.; when the Mary is home and Alfie's water is given; until Alfie is told; toward alfie
 song_table: Supper is at six, in the sail-loft.; when the Mary is home and not Alfie's water is given or the Mary is home and Alfie is told; until supper is over; toward loft
 ---
 // ── The way home ───────────────────────────────────────────────────────────────────────────────────────────────

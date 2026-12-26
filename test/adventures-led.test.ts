@@ -1,4 +1,9 @@
+import { Glob } from 'bun';
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { SceneNames } from '../packages/kyr-lang/src/scene-names';
+import { SceneScript } from '../packages/kyr-lang/src/scene-script';
 import { AdventureLed } from './support/adventure-led';
 
 // What a company led by the page alone is given to do in an adventure, from its road in to whoever answers for how it
@@ -46,7 +51,8 @@ const led: Led[] = [
     last: ['wall_osric', 'wall_tell', 'wall_bed', 'wall_maul', 'wall_arch', 'wall_told'] },
   { adventure: 'wetdrusilla', from: 'the quay road', to: 'Old Cleat, who made too much supper and gives a hammock',
     until: ['supper_given'], did: ['sunniva_supper', 'sail_home', 'alfie_told'], reached: ['hand_deep'],
-    first: ['song_hire', 'song_mabin', 'song_cleat', 'song_board', 'song_supper', 'song_bartle', 'song_tune'],
+    first: ['song_hire', 'song_will', 'song_mabin', 'song_alfie', 'song_cleat', 'song_board', 'song_supper', 'song_tiggs',
+      'song_bartle', 'song_tune'],
     last: ['song_water', 'song_sing', 'song_ninth', 'song_ask', 'song_home', 'song_told', 'song_table'] },
 ];
 // The lesser ends of them, where the company goes its own way at some point (what it plays there), and what the same
@@ -68,6 +74,21 @@ const otherwise: { adventure: string; way: string; from: string; plays: string[]
     plays: ['=day 3 13:30'], to: 'perrin_goes_up', sees: 'You are thin',
     never: ['chime against the stone', 'The footmen take the ropes', 'let the ropes go', 'let go the ropes'] },
 ];
+// An aim's `toward` finds a person by a word of their role before it finds a place by its id (OR-12094): "toward deck"
+// had been toward Tiggs, "the deck boy", on the quay. Each adventure's scenes, read as the language reads them.
+const misnamed = (dir: string): string[] => {
+  const read = (kind: string) => [...new Glob(`*.${kind}`).scanSync(dir)].map(f => readFileSync(`${dir}/${f}`, 'utf8'));
+  const scenes = read('scene'), kyr = read('kyr'), names = SceneNames.of(scenes.map(t => SceneScript.read(t)), kyr);
+  const declared = new Set([...kyr, ...scenes].flatMap(t => [...t.matchAll(/\bplace (\w+) "/gi)].map(m => m[1]!)));
+  return scenes.flatMap(t => [...t.matchAll(/^(\w+):.*; toward (\w+)$/gm)]).filter(([, , to]) => declared.has(to!)
+    && ![undefined, to].includes(names.person(to!) ?? names.thing(to!))).map(([, aim, to]) => `${aim} toward ${to}`);
+};
+describe('an adventure\'s aims', () => {
+  it('that name a place lead to it, and to nobody whose role has its word in it', () => {
+    expect([...new Glob('*/aims.scene').scanSync('data/adventures')].flatMap(f => misnamed(dirname(`data/adventures/${f}`))))
+      .toEqual([]);
+  });
+});
 describe('a company led by the page alone', () => {
   for (const c of led) {
     it(`is carried through ${c.adventure} from ${c.from} to ${c.to}`, async () => {

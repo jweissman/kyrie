@@ -26,7 +26,7 @@ Oyelle is heard: oyelleHeard(party)
 gourd_ask: Nothing has fallen on Palla since the spring. Ask Oyelle Marre, on the hill above it, about the rain-gourd on her door-post.; when the stone is dry; until the gourd is told of; toward hilltop
 gourd_take: Oyelle has carried her gourd up to the falls for fifty years, and her hip will not do it again. Offer to carry it.; when the stone is dry and the gourd is told of; until the gourd is lent; toward hilltop
 gourd_see: Ask Oyelle whether she would come down to see it poured.; when the stone is dry and the gourd is lent; until Oyelle would come; toward hilltop
-gourd_tobi: There is a ledge behind the falls, where the water first comes over. Tobi, at the cove, knows it.; when the stone is dry and the gourd is lent and Oyelle would come and not the gourd is full; until Tobi comes; toward cove
+gourd_tobi: There is a ledge behind the falls, where the water first comes over. Tobi, at the cove, knows it.; when the stone is dry and the gourd is lent and Oyelle would come and not the gourd is full; until Tobi comes; toward tobi
 gourd_fill: Fill the gourd behind the falls, where the water first comes over, and not from the pool.; when the stone is dry and the gourd is lent and Oyelle would come and Tobi comes and not the gourd is full; until the first water is caught; toward pool
 gourd_down: The gourd is full. Oyelle can come down with you on one side of her and Tobi on the other.; when the stone is dry and the gourd is full and Oyelle can be helped; until Oyelle is by the stone; toward hilltop
 gourd_pour: Pour the gourd out on the rain-stone, at the head of Palla's slipway.; when the stone is dry and the gourd is full and not Oyelle can be helped; until the stone is wet; toward waterfront
