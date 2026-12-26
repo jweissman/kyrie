@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Glanced } from '../support/glanced';
+import type { Frame } from '../../src/creation/protocol';
 import { MenuTree } from '../../src/frame/menu-tree';
 
 // In the dark, the light first, before any danger (the laboratory, 15 November: beside the beetles in the dark the
@@ -41,7 +41,7 @@ describe('in the dark, beside a danger', () => {
       Passage to_${w} "the low way" is passage between gallery and ${w}.`).join(' ');
     const t = await Tiny.start(face.replace('Goal', `${ways} Goal`), { horizon: ['inhabitants', 'belongings'],
       party: [{ name: 'Wynn', raceId: 'human', classId: 'ranger', gear: ['candle', 'torch'] }] as never });
-    const framed = MenuTree.framed(Glanced.of(t.session).frame());
+    const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const at = (page: number) => MenuTree.question(framed, { kind: 'place', page })!.place!;
     const first = at(0), pages = Array.from({ length: first.page.own! }, (_, n) => at(n).rows.map(r => r.label));
     expect(pages[0]![0]).toBe('Light a torch');

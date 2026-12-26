@@ -1,4 +1,3 @@
-import type { CampaignView } from '../campaign-view';
 import { CharacterFacts } from '../rules/character-facts';
 import { CompanyRecall } from './company-recall';
 import { Knowing } from './knowing';
@@ -11,10 +10,12 @@ import { Stakes } from './stakes';
 // they are spoken to ("In the dark you can hear Beatrix close by" had named a woman nobody had met, seen or told of:
 // careful-reader-v3-11, P90). Known: spoken with, seen by some light, the company's own family, named by an aim it
 // holds or by something it knows. Whoever goes by what they are ("the miller", "the rats") is told by it.
+// Read of the player's revision of the game (PlayerRevision), which whoever asks holds the campaign of.
+type Of = Pick<PlayerRevision, 'campaign'>;
 export class Strangers {
   static readonly word = 'someone';
   private static readonly none: ReadonlySet<string> = new Set();
-  static of(campaign: CampaignView): ReadonlySet<string> {
+  static of({ campaign }: Of): ReadonlySet<string> {
     return PlayerRevision.of(campaign).reading('strangers', () => {
       const view = PlayerView.observe(campaign);
       if (!view.observations.some(o => o.id === Presence.darkness.id)) { return this.none; }
@@ -25,8 +26,8 @@ export class Strangers {
     });
   }
   // What they are called in the dark: by what they are, or by name where the company knows it.
-  static called(campaign: CampaignView, p: { id: string; name: string }): string {
-    return this.of(campaign).has(p.id) ? this.word : this.short(p.name);
+  static called(at: Of, p: { id: string; name: string }): string {
+    return this.of(at).has(p.id) ? this.word : this.short(p.name);
   }
   // Whoever is heard close by, all in one; whoever is not known, a breath and nobody's name.
   static heard(people: readonly { name: string; companion?: boolean; state?: string }[]): string[] {

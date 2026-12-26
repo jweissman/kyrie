@@ -11,9 +11,7 @@ import { ReaderKeys } from '../../web/reader/reader-keys';
 import { SheetRows } from '../../web/reader/sheet-rows';
 import { ZxScreen } from '../../web/reader/spectrum/zx-screen';
 import { Glanced } from '../support/glanced';
-import { PageCensus } from '../support/page-census';
 import { Tiny } from '../support/tiny';
-import { EngineHost } from '../../web/engine/engine-host';
 
 // Menu rows are the frame's alone (OR-8545; the owner, 13 December, night: the character sheet drew "quasi-menu rows"
 // of its own; "menu rows are on every page, embedded by the page's frame; there are no other interactive items, and
@@ -97,25 +95,6 @@ describe('the sheet\'s menu', () => {
     const fixed = carries.rows.length - carries.list!;
     const turned = [0, 1].map(page => ZxScreen.paged(zx, { per: 4, page, fixed }));
     expect(turned.every(p => p.rows.at(-1)!.id === SheetMenu.scene.id && p.rows.length <= 6)).toBe(true);
-  });
-  // The character opened from the person lens: its way back is to the scene, the lens put away behind it; it had come
-  // to the lens's own page, "Your character" and Back, and a second Back (careful-reader-v3-11, P45).
-  it('goes back to the scene itself from the character opened by Yourself', async () => {
-    const t = await Tiny.start(yard(1), { horizon: [] }), host = new EngineHost(() => undefined);
-    const first = host.adopt(t.session), lens = first.question!.place!.self!;
-    const on = await host.handle({ kind: 'perform', command: lens.command! }) as Frame;
-    expect(on.question!.place!.self!.on).toBe(true);
-    const app = PageCensus.app(on), set: Promise<unknown>[] = [];
-    Object.assign(app, { setState: (s: object) => { Object.assign(app.state, s); }, engine: { request: (r: never) => {
-      const said = host.handle(r); set.push(said); return said; } } });
-    expect(on.question!.place!.rows.map(r => r.command)).toContain('view:hero');
-    app.show('hero');
-    await Promise.all(set);
-    await Promise.resolve();
-    expect(app.state.view).toBe('hero');
-    app.show('here');
-    expect([app.state.view, app.state.frame!.question!.place!.self!.on]).toEqual(['here', false]);
-    expect(app.state.frame!.question!.place!.rows.map(r => r.id)).toEqual(first.question!.place!.rows.map(r => r.id));
   });
   // C, then I, had put the character away and shown the place: I is what they carry, whichever page is open.
   it('turns to what they carry by I from any page of theirs, and puts it away by I again', () => {

@@ -9,7 +9,7 @@ import { OutOf } from './out-of';
 import { ActIndex } from './act-index';
 import { Patience } from './patience';
 import { PerkText } from './perk-text';
-import { ActionTime } from '../time/action-time';
+import { ActionTime } from '../time';
 import { Traits } from '../ports/traits';
 import { Spells } from '../process';
 

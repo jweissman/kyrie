@@ -226,7 +226,7 @@ export class GroundRules {
     return o && (at.screen.aims?.find(a => a.id === o.id) ?? { text: o.text });
   }
   static name(at: GroundsAt, who: string): string {
-    return Strangers.of(at.campaign).has(who) ? Strangers.word
+    return Strangers.of(at).has(who) ? Strangers.word
       : CompanySenses.label(at.campaign, who).split(', ')[0] || Strangers.word;
   }
 }

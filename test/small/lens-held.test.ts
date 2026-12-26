@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuCensus } from '../support/menu-census';
+import { PageCensus } from '../support/page-census';
 import { EngineHost } from '../../web/engine/engine-host';
 import { PlaySession } from '../../src/session/play-session';
 import { QuestionMenu } from '../../src/frame/question-menu';
@@ -104,5 +105,24 @@ describe('a lens chosen', () => {
     Explorer.open(page.app, 'go');
     await t.session.command({ key: 'focus:page:1', quiet: true });
     expect(t.session.lens).toBeUndefined();
+  });
+  // The character opened from the person lens: its way back is to the scene, the lens put away behind it; it had come
+  // to the lens's own page, "Your character" and Back, and a second Back (careful-reader-v3-11, P45).
+  it('goes back to the scene itself from the character opened by Yourself', async () => {
+    const t = await Tiny.start(lane, { horizon: ['probing'] }), host = new EngineHost(() => undefined);
+    const first = host.adopt(t.session), lens = first.question!.place!.self!;
+    const on = await host.handle({ kind: 'perform', command: lens.command! }) as Frame;
+    expect(on.question!.place!.self!.on).toBe(true);
+    const app = PageCensus.app(on), set: Promise<unknown>[] = [];
+    Object.assign(app, { setState: (s: object) => { Object.assign(app.state, s); }, engine: { request: (r: never) => {
+      const said = host.handle(r); set.push(said); return said; } } });
+    expect(on.question!.place!.rows.map(r => r.command)).toContain('view:hero');
+    app.show('hero');
+    await Promise.all(set);
+    await Promise.resolve();
+    expect(app.state.view).toBe('hero');
+    app.show('here');
+    expect([app.state.view, app.state.frame!.question!.place!.self!.on]).toEqual(['here', false]);
+    expect(app.state.frame!.question!.place!.rows.map(r => r.id)).toEqual(first.question!.place!.rows.map(r => r.id));
   });
 });
