@@ -18,7 +18,7 @@ EVENT key_given when keyLifted(party) and at(gate_key, limbo) and memberOf(?m, p
 (Retract at(gate_key, limbo).) (gate_key to wheels_taproom) (Assert lends(gault, gate_key, party).)
 ---
 EVENT key_missed when keyLifted(party) and hour(clock) == 8 and not spread(key_missed_fact)
-*By morning the whole of the Nine Wheels knows that the sergeant lost his key in the Nine Wheels, and has had the lock of the gate-ward's door changed, and is in a filthy temper.*
+*By morning the whole Nine Wheels knows that the sergeant lost his key there, and has had the lock of the gate-ward's door changed, and is in a filthy temper.*
 (Assert spread(key_missed_fact).) (Retract lends(gault, gate_key, party).)
 ---
 // He sees them down, and locks up after them; but not where he has turned his back.
@@ -61,11 +61,11 @@ EVENT wat_coat_left when buriedByNight(wray) and homecomer(party) and not coatGi
 (Assert coatGiven(maudie).)
 ---
 EVENT burial_dated when buried(wat_dead) and buried(dunstan_dead) and buried(joss_dead) and not burialDated(wray)
-(Assert burialDated(wray).) (Set buriedOn(wray) to dayN(wray).)
+(Assert burialDated(wray).) (Set buriedOn(wray) to dayN(wray).) (graves is filled)
 ---
 SITUATION acre-new-graves at wades_acre
-[id acre_new_graves] [when burialDated(wray) and dayN(wray) == buriedOn(wray) and hour(clock) < 12] *By the church door, three new graves, the turf laid back and trodden, with no stones yet.*
-[id acre_graves] [when burialDated(wray) and (dayN(wray) > buriedOn(wray) or hour(clock) >= 12) and not dark()] *By the church door, three new graves, the turf laid back, with no stones yet. Someone has put a tuft of wool on one, and a carter's whip on another, and on the third a pie.*
+[id acre_new_graves] [when burialDated(wray) and dayN(wray) == buriedOn(wray) and hour(clock) < 12] *By the church door, three new graves, the turf laid back and trodden, no stones yet.*
+[id acre_graves] [when burialDated(wray) and (dayN(wray) > buriedOn(wray) or hour(clock) >= 12) and not dark()] *By the church door, three new graves, the turf laid back. Someone has put a tuft of wool on one, and a carter's whip on another, and on the third a pie.*
 ---
 EVENT dawn_reckoning when unlawfulDown() and hour(clock) >= 7 and hour(clock) < 9 and watch(clock) >= cutAt(wray) + 12 and not reckoned(wray)
 (Assert reckoned(wray).) (Assert reckoningDue(wray).)

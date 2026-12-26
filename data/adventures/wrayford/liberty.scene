@@ -33,7 +33,7 @@ SITUATION acre-scene at wades_acre
 ---
 PERSON corbin: Corbin, at wades_acre
 Role "the sexton of Saint Wade's, old as his spade". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
-Greets "Corbin sits on the Acre wall in his shirt, with wet clay on his spade. 'Not dead, are you,' he says. 'Mind the edges, then.'" when takenDown(wray) and state(graves, dug).
+Greets "Corbin sits on the Acre wall in his shirt, with wet clay on his spade. 'Not dead, are you,' he says. 'Mind the edges, then.'" when takenDown(wray) and not state(graves, marked).
 *Corbin sits on the Acre wall with a spade across his knees and the look of a man who has dug for this parish for forty years and has, this week, stopped.*
 CORBIN. Not dead, are you. No business of mine, then.
 AGAIN:
@@ -68,8 +68,9 @@ CORBIN. Let them feel it. Let the Hill smell it.
 ---
 // The graves: three, by the church door. Corbin digs them by the next morning once he has a reason; or anyone can.
 THING graves: the three graves by the church door, at wades_acre
-MARKED. By the church door, three graves' worth of turf marked out with string and pegs, uncut.
-DUG. By the church door, three graves, dug clean and square, with the earth heaped neatly beside each.
+MARKED. By the church door, three graves' worth of turf marked out with string and pegs.
+DUG. By the church door, three graves, dug square, the earth heaped beside each.
+FILLED.
 ---
 EVENT corbin_reason when (corbinDigs(party) or takenDown(wray) and stillDownOrBuried()) and not corbinWillDig(wray) and not corbinResigned(corbin)
 (Assert corbinWillDig(wray).)

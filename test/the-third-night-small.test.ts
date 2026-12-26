@@ -171,3 +171,25 @@ describe('The Third Night: Kit Pardoe, held for the three the company cut down',
     expect([g.holds('kitTaken', 'kit'), aimed()]).toEqual([false, false]);
   }, 240000);
 });
+
+describe('The Third Night: the three in the ground, and nobody held for them', () => {
+  it('leaves the captain to come, whose supper is in the Guildhall and not up the locked stair, and the graves filled', async () => {
+    const g = await Wrayford.start();
+    g.j.assert('knows', 'party', w('decree_known'));
+    for (const who of ['wat_dead', 'dunstan_dead', 'joss_dead']) { g.j.assert(w('buried'), w(who)); }
+    await g.play('To Northgate', 'To the Market Cross');
+    expect(g.holds('state', 'graves', 'filled')).toBe(true);
+    const led = () => {
+      const [aim] = (g.j.screen().aims ?? []).map(a => a.id);
+      Pursuit.follow(g.j.campaign, aim!);
+      const { rows } = PlayerFrame.of(g.j.campaign), toward = AimAdvances.of(g.j.campaign, rows);
+      return [aim, ...rows.filter(r => toward.has(r.choice.id)).map(r => r.choice.name)];
+    };
+    const hall = expect.stringMatching(/to the Guildhall's long hall$/) as string;
+    expect(led()).toEqual([w('before_the_captain'), hall]);
+    // Once she has said on the road what she comes to ask, her question is the aim, and is asked in the same place.
+    g.j.assert('knows', 'party', w('captain_question'));
+    await g.play('Wait a while');
+    expect(led()).toEqual([w('answer_the_captain'), hall]);
+  }, 240000);
+});
