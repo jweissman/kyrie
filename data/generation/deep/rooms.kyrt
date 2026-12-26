@@ -338,7 +338,7 @@
   Rule mint_released when mint_claim(mint_8_guard, ?p) and (dead(mint_8_guard) or routed(mint_8_guard) or mint_8_solved() or mint_37_solved()) { Retract mint_claim(mint_8_guard, ?p). Assert grateful(?p, party). }
 --- mint_town
   Place mint "the mint of the dead" is site within {t}.
-  Place mint_stone "the overturned cart" is room within mint outdoors.
+  Place mint_stone "the overturned cart" is room within {t} outdoors.
   Passage mint_road "the Mint pay road" is path between {t}_green and mint_stone taking 80 minutes.
   Passage mint_enter "the threshold that wakes Orra’s armies" is stair between mint_stone and mint_1 taking 10 minutes.
   Entity mint_letter: fact "Senn’s notice. Her dead father walks the Mint road.".

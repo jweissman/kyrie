@@ -1,5 +1,4 @@
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view';
 import { RegionIds } from '../region-ids';
 import type { Reading } from './affordances';
 import { AimLeading } from './aim-lead';
@@ -52,7 +51,7 @@ export class WaysLed {
     return { toward, inward, within, ...on.legs ? { legs: on.legs } : {},
       ...on.on || told.size ? { on: new Map([...told, ...on.on ?? []]) } : {} };
   }
-  private static unseen(campaign: CampaignView, from: string): string[] {
+  private static unseen(campaign: At['campaign'], from: string): string[] {
     return KnownWays.unseen(campaign, from, id => Guarded.warded(campaign, id));
   }
   // The way from here toward a place an aim names (the first leg of the known way there), for the first two places the

@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex, ModuleWriter } from 'kyr-lang';
+import { type Entity, EntityIndex, ModuleWriter } from 'kyr-lang';
 import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import { Passages } from './passages';
@@ -86,8 +86,8 @@ export class Guarded {
   static readonly first = 3;
   static warded(campaign: CampaignView, door: string): boolean {
     const { byId } = EntityIndex.of(campaign.module.entities);
-    if (!SiteOutsides.siteOf(byId, door) || !this.roofed(campaign, door)
-      || this.roofed(campaign, Knowing.here(campaign))) { return false; }
+    if (!SiteOutsides.siteOf(byId, door) || !this.roofed(byId.get(door))
+      || this.roofed(byId.get(Knowing.here(campaign) ?? ''))) { return false; }
     return PlayerRevision.of(campaign).reading(`warded|${door}`, () => {
       let met = 0;
       for (const room of SiteOutsides.rooms({ world: Guarded.world(campaign), byId }, door)) {
@@ -99,9 +99,8 @@ export class Guarded {
       return false;
     });
   }
-  private static roofed(campaign: CampaignView, place?: string): boolean {
-    const space = EntityIndex.of(campaign.module.entities).byId.get(place ?? '')?.space;
-    return ['indoors', 'underground'].includes(space?.shelter ?? '');
+  private static roofed(place?: Entity): boolean {
+    return ['indoors', 'underground'].includes(place?.space?.shelter ?? '');
   }
   // Whether a fight beyond the company (DangerSense.beyond, not one it could only be hurt in) holds a place it has not
   // been to, that no act it knows of answers (far).
