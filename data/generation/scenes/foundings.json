@@ -156,7 +156,7 @@
       "heart": ["the camp at {name}"],
       "why": ["The folk of {name} came here within living memory, by wagon, and some of the wagons are still in use as houses.", "The folk of {name} came from far off; only the children were born here."],
       "scene": ["{name} is half houses and half wagons with their wheels taken off, painted saffron and rose and a deep blue. Cook-smoke drifts between them, smelling of cumin and charred onion.", "The camp at {name} is awnings and cook-fires and washing on every line, the wagons drawn up in a ring. Dogs bark at the edge of the ring."],
-      "life": ["A man is playing a fiddle under an awning, and stops when he sees you looking.", "An old woman tells a ring of children a story in a tongue you do not have, and they laugh in the same places.", "Two families share one fire, their pots crowded together on the irons, and the smell of both drifts across the camp."],
+      "life": ["A man is playing a fiddle under an awning, and stops when anybody looks.", "An old woman tells a ring of children a story in the tongue they brought with them, and they laugh in the same places.", "Two families share one fire, their pots crowded together on the irons, and the smell of both drifts across the camp."],
       "keep": { "town": "inn", "village": "alehouse", "hamlet": "none" }, "holy": { "town": "shrine", "village": "shrine", "hamlet": "wayside" },
       "sell": { "town": "shop", "village": "door", "hamlet": "door" },
       "works": ["tinker", "weaver", "fiddler"]

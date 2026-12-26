@@ -167,8 +167,8 @@
     "role": "archive",
     "seen": "On the lowest shelf of the archive, apart from the reckonings, lies one tablet with a cord through it, cut deeper than the rest: an oath, by its shape.",
     "cut": "IT READS WHOEVER READS IT. READ IT THE OATH, AND IT MUST GO BACK.",
-    "fact": "What the Water-Wardens read in the still water reads back, and cannot abide its oath read aloud. The Wardens kept the oath on a tablet in their archive.",
-    "aim": "Find the Wardens' oath in their archive, on the way down to the still water."
+    "fact": "Something in the still water looks back at whoever looks into it, and cannot abide hearing the Water-Wardens' oath read aloud. The Wardens kept that oath on a tablet in their archive.",
+    "aim": "Find the Wardens' oath in their archive: read aloud, it drives back what is in the still water."
   },
   "objective": {
     "item": "the Wardens' reading-glass",

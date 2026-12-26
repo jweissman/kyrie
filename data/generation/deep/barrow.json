@@ -155,8 +155,8 @@
     "role": "embalmers",
     "seen": "Behind the sealed jars in one niche stands a jar of thick old glass, stoppered with clay and full of daylight.",
     "cut": "HE CANNOT ABIDE THE DAY. THE EMBALMERS KEPT THE DAY IN A JAR.",
-    "fact": "What sleeps in the king's grave cannot abide the light of day. The embalmers of the Barrow-Kin kept day in a jar against it.",
-    "aim": "Find the jar of day the embalmers kept, on the way down to the king."
+    "fact": "What sleeps in the king's grave cannot abide the light of day. The embalmers of the Barrow-Kin sealed some daylight in a jar, to drive it back.",
+    "aim": "Find the jar of daylight in the embalmers' room, on the way down to the king: he cannot abide it."
   },
   "objective": {
     "item": "the crown of the first king",
