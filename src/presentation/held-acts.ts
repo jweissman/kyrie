@@ -146,10 +146,11 @@ export class HeldActs {
     // came down" (OR-8003: said as "Ask Owain how many head came down", the row had read as asking him, who was not
     // there, and its note "take it up as your aim" was dropped at 390 wide where the words left it no room: RowAside).
     // No prefix (OR-72: "Follow: Look along the road between Mistshaw" read as following a road). An aim that says only
-    // how things stand is said by taking it up, its words beside it (OR-6900: "Your sister went into the fallen stones"
-    // had been a row).
-    const act = HeldActs.said(screen, pull);
-    return { choice, command: choice, label: act ? HeldActs.resolving(act) : HeldActs.taking, why: 'held', aim: pull.id,
+    // how things stand is said by whom or what it is about, its words beside it (OR-6900: "Your sister went into the
+    // fallen stones" had been a row; OR-12065: "Take up this aim", five pages' lit first row, had not said which).
+    const act = HeldActs.said(screen, pull), about = HeldActs.subject(screen, pull);
+    const label = act ?? (about && `see about ${about}`);
+    return { choice, command: choice, label: label ? HeldActs.resolving(label) : HeldActs.taking, why: 'held', aim: pull.id,
       facets: ['here'], tier: 1, aspects: [], note: act ? 'take it up as your aim' : AimSaid.short(pull.text), marks: [] };
   }
   static readonly taking = 'Take up this aim';
@@ -174,7 +175,15 @@ export class HeldActs {
   // about, by the name the company knows it by.
   static said(screen: { map?: readonly { id: string; name: string }[] }, aim: { text: string; places?: string[] })
     : string | undefined {
-    const there = aim.places?.map(id => screen.map?.find(p => p.id === id)?.name).find(n => !!n);
-    return AimSaid.act(aim.text, there);
+    return AimSaid.act(aim.text, this.there(screen, aim));
+  }
+  private static there(screen: { map?: readonly { id: string; name: string }[] }, aim: { places?: string[] }) {
+    return aim.places?.map(id => screen.map?.find(p => p.id === id)?.name).find(n => !!n);
+  }
+  // Whom or what an aim is about: of whoever it turns on and the place it leads to, the first its words name.
+  private static subject(screen: Pick<Screen, 'map'>, aim: { text: string; who?: string[]; places?: string[] }) {
+    const there = this.there(screen, aim), all = [...there ? [there] : [], ...aim.who ?? []]
+      .map(name => ({ name, at: (aim.text.indexOf(name) + 1) || Infinity }));
+    return all.toSorted((a, b) => a.at - b.at)[0]?.name.split(', ')[0];
   }
 }
