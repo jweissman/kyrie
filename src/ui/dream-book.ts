@@ -27,7 +27,7 @@ export class DreamBook {
       return { kind: 'opponent', bout, revision: 0, title: foe.name, running: false,
         lines: [foe.source === 'Heard of' ? 'You piece this opponent together from the telling.' : foe.source,
           first ? 'Finish the bout, win or lose, to earn one dream XP.' : 'You have learned this opponent’s lesson.',
-          study], rows: [...R.orders(true), R.row('memories', 'Choose another opponent')] };
+          study], rows: [...R.orders(), R.row('memories', 'Choose another opponent')] };
     }
     return { kind: 'memories', bout, revision: 0, title: 'Remembered opponents', running: false,
       lines: [study, foes.length ? 'Choose an opponent and an opening order.'

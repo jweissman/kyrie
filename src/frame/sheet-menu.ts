@@ -62,7 +62,7 @@ export class SheetMenu {
       t.outcome ?? `Next to act: ${t.fighters.find(f => f.id === t.actor)?.name ?? t.actor}`,
       ...t.costs ?? [], ...[t.study, t.foresight].filter((s): s is string => !!s), ...t.fighters.map(f => `${f.name} · ${f.role} · ${f.hp}/${f.maxHp} HP · ${f.points}/${t.full} ready`)]
       : ['Bring a foe to mind. The company fights with today’s gear. Wounds and spent spells fade on waking. A new opponent leaves a lesson in Oneiromancy.'];
-    return { ...page, ask: t?.title ?? 'The company together', rehearsal: t ?? 'ready', says, rail: [], list: t?.list,
+    return { ...page, ask: t?.title ?? 'The company together', rehearsal: t ?? 'ready', says, rail: [], list: t?.kind === 'memories' ? t.list : undefined,
       rows: [...t?.rows ?? [RehearsalRows.row('memories', 'Choose a remembered opponent')], page.rows.at(-1)!] };
   }
   // The notes': each note one of a list (held up as a card where the client draws cards: PageHints.present), its own

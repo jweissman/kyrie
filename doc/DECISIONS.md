@@ -2390,11 +2390,17 @@ The party can sit together for a group portrait. Transparent sittings share a gr
 own frames. Rehearsal puts copies of the company against a foe they have met or heard about. Their doubles first
 answer a standing glass, and victory there admits them to rehearsal. A first completed rehearsal against each kind
 earns dream experience in Oneiromancy. Three lessons let one member learn Whims at the beaten glass. Its actions spend the copies'
-strength and supplies. The player can pause, direct their protagonist or a consenting ally, and give an order that
-guides hirelings' own decisions. Their reactions come from the abilities they bring. Exercise in the world would have
-its own stakes, including injury and experience. Engage starts the live readiness clock. A held decision shows the
-ready fighter and the leading threat. An order can be left to run and paused, and the threshold also offers rounds. A future contest between institutions needs its own actors and costs.
-Source: [the owner's direction](architecture/mission-22/beta/asks/2026-12-25-books-and-backstage.md).
+strength and supplies. A rehearsal is automatic, as DR-431 has it: its order is chosen before it, no command is given
+in it, and the player watches, pauses or begins again. It lifts DR-431 in one thing, the dream's lesson, which the owner
+asked for later the same day and which is no experience of the world. Exercise in the world would have its own stakes,
+including injury and experience.
+
+In a live fight the player can pause, direct their protagonist or a consenting ally, and give an order that guides
+hirelings' own decisions. Their reactions come from the abilities they bring. Engage starts the live readiness clock.
+A held decision shows the ready fighter and the leading threat. An order can be left to run and paused, and the
+threshold also offers rounds. A future contest between institutions needs its own actors and costs.
+
+Source: asks/2026-12-25-books-and-backstage.md. Adds to: DR-431, DR-378, DR-401. Capability: I-play/fights.feature. Rows: OR-11600, OR-11601, OR-10930.
 
 ## Done
 

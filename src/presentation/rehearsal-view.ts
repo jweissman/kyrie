@@ -13,15 +13,16 @@ export interface RehearsalView {
   kind: 'bout'; opponent: string; study?: string; foresight?: string;
   bout: number; revision: number; title: string; order: CompanyOrder; tick: number; full: number; actor: string;
   fighters: RehearsalFighter[]; lines: string[]; rows: Choice[]; running: boolean;
-  outcome?: string; costs?: string[]; list?: number;
+  outcome?: string; costs?: string[];
 }
 export class RehearsalRows {
   static move(command?: string): string | undefined { return command?.startsWith('trial:') ? command.slice(6) : undefined; }
   static row(id: string, label: string, note?: string): Choice {
     return { id: `trial:${id}`, command: `trial:${id}`, label, tone: 'company', ...note ? { note } : {} };
   }
-  static orders(start = false): Choice[] {
-    const prefix = start ? 'start-' : '';
-    return [this.row(prefix + 'strike', 'Strike together', 'Press the attack'), this.row(prefix + 'hold', 'Hold the line', 'Protect the company')];
+  // The orders a bout is begun under.
+  static orders(): Choice[] {
+    return [this.row('start-strike', 'Strike together', 'Press the attack'),
+      this.row('start-hold', 'Hold the line', 'Protect the company')];
   }
 }

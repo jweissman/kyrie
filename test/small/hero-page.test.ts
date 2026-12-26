@@ -56,7 +56,9 @@ describe('the hero page', () => {
     take(dragon); take('start-hold'); take('play'); take('pause');
     const paused = page; expect(take('pulse')).toEqual(paused);
     expect(session.checkpoint()).toEqual(before);
-    take('orders'); take('strike'); take('play');
+    // Its order was chosen before it, and none is given in it, nor an act (OR-11600).
+    expect(page.rows.map(c => c.id)).toEqual(['trial:play', 'trial:next', 'trial:again']);
+    expect(take('strike')).toEqual(paused); take('play');
     const finish = () => { for (let i = 0; i < 110 && page.kind === 'bout' && !page.outcome; i++) { take('pulse'); } };
     finish(); expect(page.kind === 'bout' && page.study).toContain('Earned 1 dream XP');
     const after = session.checkpoint(), again = PlaySession.resume(before);

@@ -41,8 +41,8 @@ export class EngineRehearsal {
       return foe ? this.open(s, foe) : p;
     }
     if (desk.foe && (r.move === 'start-strike' || r.move === 'start-hold')) {
-      const { battle, rights } = CompanyMirror.of(s.campaign, desk.foe);
-      desk.trial = new CompanyRehearsal(battle, rights, r.move === 'start-hold' ? 'hold' : 'strike',
+      const { battle } = CompanyMirror.of(s.campaign, desk.foe);
+      desk.trial = new CompanyRehearsal(battle, r.move === 'start-hold' ? 'hold' : 'strike',
         { bout: ++this.serial, foe: desk.foe, rank: DreamBook.rank(s.campaign.dreamLessons.length) });
       return desk.page = desk.trial.show();
     }

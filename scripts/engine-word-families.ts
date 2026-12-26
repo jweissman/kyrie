@@ -59,7 +59,6 @@ export class EngineWordFamilies {
   // [file, the read's own text, its family]: the first that matches a read names it.
   static readonly reads: readonly (readonly [string, RegExp, string])[] = [
     ['src/presentation/rehearsal-view.ts', /startsWith\('trial:'/, 'requests'],
-    ['src/ui/company-rehearsal.ts', /startsWith\('act-'/, 'requests'],
     ['src/session/play-session.ts', /startsWith\('dream:'/, 'requests'],
     ['src/presentation/acquainted.ts', /new RegExp/, 'name-in-words'],
     ['src/presentation/affordances.ts', /startsWith\(`\$\{exit\}\/`\)/, 'row-ids'],
