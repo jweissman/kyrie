@@ -13,6 +13,7 @@ import { LeadsOn } from './leads-on';
 import { LedAgain } from './led-again';
 import { LedPages } from './led-pages';
 import { LedUnchosen } from './led-unchosen';
+import { Introduced } from './introduced';
 import type { Leaf, Told } from './narrator';
 import { Offers } from './offer';
 import { PlayerFrame } from './player-frame';
@@ -112,11 +113,11 @@ export class Glance {
   static came(glance: View, travel: { to: string; arrived: boolean; stopped?: string;
     legs: { place: string; at: string }[] }, leaf?: Pick<Leaf, 'situation' | 'changed' | 'exchange'>): View {
     const last = travel.legs.at(-1), { to, stopped } = travel; if (!last) { return glance; }
-    const told = [...leaf?.situation ?? [], ...leaf?.changed ?? [], ...leaf?.exchange?.lines.map(l => l.text) ?? []].join(' ');
+    const lines = [...leaf?.situation ?? [], ...leaf?.changed ?? [], ...leaf?.exchange?.lines.map(l => l.text) ?? []];
     const via = [...new Set(travel.legs.slice(0, -1).map(l => l.place))].slice(-2);
     // The hour ends with its own stop ("1:32 p.m."), and is not given a second ("1:32 p.m..").
     const at = last.at.replace(/\.$/, ''), came = travel.arrived ? `${via.length ? `By ${via.join(' and ')}, to` : 'To'} ${to}: ${at}.`
-      : stopped ? `You stopped short of ${to}.${told.includes(stopped) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
+      : stopped ? `You stopped short of ${to}.${lines.some(l => Introduced.tells(l, stopped)) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
     return { ...glance, came };
   }
   // The company's state, said only when something is wrong: who is low or down, in words and never as a count (the

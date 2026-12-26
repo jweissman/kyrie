@@ -71,7 +71,7 @@ describe('the path to companionship with the first town', () => {
     for (let i = 0; i < 7; i++) { await t.play('Wait an hour'); }
     expect(S.holds(t, 't__oak_shrine_roofed')).toBe(true);
     await t.play('To the green', 'To the shrine of Lugh');
-    expect(t.screen.observed.map(o => o.text).join(' ')).toMatch(/The thatch over the shrine is new/);
+    expect(t.screen.observed.map(o => o.text).join(' ')).toMatch(/The shrine has new thatch/);
   });
   it('lights the lamp with oil given, which a provider esteems', async () => {
     const t = await S.start(provider);
@@ -79,7 +79,7 @@ describe('the path to companionship with the first town', () => {
     const before = S.standing(t);
     await t.play('^Give Samwise a flask of lamp oil for the lamp');
     expect([S.standing(t) - before, S.holds(t, 't__oak_shrine_lamp_lit')]).toEqual([2, true]);
-    expect(S.told(t)).toMatch(/A lamp burns before the painted wall of Lugh\./);
+    expect(S.told(t)).toMatch(/The shrine.s lamp is lit\./);
   });
   it('raises her once for the observance kept at the shrine\'s own altar', async () => {
     const t = await S.start(provider);

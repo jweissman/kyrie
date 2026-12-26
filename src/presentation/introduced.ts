@@ -25,6 +25,12 @@ export class Introduced {
       unsaid: [...new Set([...leaf.glanced.unsaid ?? [], ...came])] } } : leaf;
   }
   static coming(line: Pick<ExchangeLine, 'source'>, who: string): boolean { return line.source === `rule:${who}_wanders`; }
+  // Whether a line tells this already, whoever it is of named in it or put as "They" (why a journey stopped, over the
+  // warning that stopped it: "The beetles stand their ground and watch you" stood twice on one page, OR-11699).
+  static tells(line: string, said: string): boolean {
+    const of = Typography.curl(line), rest = /^(?:They|It) ([^.!?]+)/.exec(of)?.[1], why = Typography.curl(said);
+    return of.includes(why) || (!!rest && why.endsWith(` ${rest}`));
+  }
   private static they<T extends { exchange?: Exchange; glanced?: { unsaid?: string[] } }>(leaf: T,
     life: NonNullable<Glance['life']>, row: TargetRow): T {
     const name = row.name.split(', ')[0]!, label = Typography.curl(`${name.charAt(0).toUpperCase()}${name.slice(1)} `);

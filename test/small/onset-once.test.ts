@@ -45,14 +45,14 @@ describe('who comes at the company as something is done', () => {
       party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
     await t.perform('light_item(t__party_1__torch)');
     await t.perform('go(t__high,t__throne)');
-    // As if he had not yet seen the company: he warns as it works.
+    // As if he had lost sight of the company: he warns it again as it works, in other words than at first (OR-11699).
     t.campaign.commitWorld(t.world.apply([{ kind: 'retract', call: ModuleWriter.call('warned', 't__king', 'party') }]));
     await t.perform('t__pry(party,t__throne)');
-    expect(t.campaign.history.at(-1)!.response).toBe('It takes the best part of an hour. The king on the seat lifts '
-      + 'his skull from his chest.');
+    expect(t.campaign.history.at(-1)!.response).toBe('It takes the best part of an hour. The barrow-king would '
+      + 'still have you gone.');
     const said = (t.leaf.exchange?.lines ?? []).map(l => l.text);
     expect(said.slice(0, 2)).toEqual(['It takes the best part of an hour.',
-      'The king on the seat lifts his skull from his chest.']);
-    expect(said.filter(l => l.includes('lifts his skull'))).toHaveLength(1);
+      'The barrow-king would still have you gone.']);
+    expect(said.filter(l => l.includes('have you gone'))).toHaveLength(1);
   });
 });

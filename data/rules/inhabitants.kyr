@@ -83,13 +83,17 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Entity temper_words_defensive_withdraw_many: fact "{?g} back into their lair.".
   Entity temper_words_wary_withdraw_many: fact "{?g} slip away from you.".
   Entity temper_words_proud_withdraw_many: fact "{?g} turn their backs on you, and stalk off.".
+  // A band come back to warns the company in other words than at first, whatever its temper and number (OR-11699: "They
+  // stand their ground and watch you" was told four times over of the beetles in one room of s0's barrow). One in wait
+  // never wished the company gone, and has the second of them alone (temper_spotted).
+  Entity temper_words_warned: fact "{?g} would still have you gone.".
+  Entity temper_words_warned_more: fact "{?g} will wait no longer than before.".
   // And for one who is someone, not something (a robbers' captain): not "it", and no he or she.
   Entity temper_words_territorial_warning_person: fact "{?g} stands and watches you, and will not wait long.".
   Entity temper_words_ambush_warning_person: fact "{?g} waits here, and you see them before they move.".
   Entity temper_words_obedient_warning_person: fact "{?g} stands across the way and tells you to go no further.".
   Entity temper_words_obedient_onslaught_person: fact "{?g} comes at you, as ordered.".
   Entity temper_words_proud_warning_person: fact "{?g} looks you up and down, as if you owed a toll.".
-  Entity temper_words_territorial_withdraw_person: fact "{?g} gives ground, and goes back.".
   Entity temper_words_proud_withdraw_person: fact "{?g} turns their back on you, and stalks off.".
   // The watch it waits until, once it has warned, before it comes at whoever stays: the rest of this one, however
   // many small things are done in it.
@@ -193,7 +197,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Rule temper_let_go when warned(?g, ?c) and (not together(?g, ?c) or not sees(?c, ?g)) { Retract warned(?g, ?c). }
   // The first meeting: a warning stops the company where it stands, whatever it was doing, and it must answer.
   Rule temper_warns when faced() and facing(?g) and temperament(?g, ?t) and warnsFirst(?t) and company(?c) and confronts(?g, ?c) and not warned(?g, ?c)
-    and warning(?g, ?w) says "{?w}" {
+    and warning(?g, ?w) says "{?w}" again "{temper_words_warned}" then "{temper_words_warned_more}" {
     Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to watch(clock) + 1.
   }
   Relation warnsFirst(temperament).
@@ -202,7 +206,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // A keeper of its post bars the way and says so before it strikes: a company that has only just come is not fallen
   // on before it can do anything (Gosse's Company's 14, Low Water's 2). Away from its post it does nothing.
   Rule temper_bars when facesOf(temper_obedient) and facing(?g) and temperament(?g, temper_obedient) and company(?c) and confronts(?g, ?c) and lair(?g, ?p)
-    and at(?g, ?p) and not warned(?g, ?c) and warning(?g, ?w) says "{?w}" {
+    and at(?g, ?p) and not warned(?g, ?c) and warning(?g, ?w) says "{?w}" again "{temper_words_warned}" then "{temper_words_warned_more}" {
     Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to watch(clock) + 1.
   }
   Rule temper_keeps_post when warned(?g, ?c) and temperament(?g, temper_obedient) and lair(?g, ?p) and at(?g, ?p)
@@ -256,7 +260,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   }
   Rule temper_spotted when facesOf(temper_ambush) and facing(?g) and temperament(?g, temper_ambush) and company(?c) and confronts(?g, ?c)
     and capable(?c, perception) and not warned(?g, ?c)
-    and warning(?g, ?w) says "{?w}" {
+    and warning(?g, ?w) says "{?w}" again "{temper_words_warned_more}" {
     Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to watch(clock) + 1.
   }
   Rule temper_cornered when facesOf(temper_wary) and facing(?g) and temperament(?g, temper_wary) and company(?c) and confronts(?g, ?c)

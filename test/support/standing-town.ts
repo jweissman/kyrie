@@ -40,7 +40,7 @@ export class StandingTown {
       'Initially Assert shrineOf(oak_altar, faith_order). Initially Set offering(oak_altar) to 4.',
       ...['priest', 'merchant'].map(p => `Topic oak_${p}_matter with oak_${p} "Ask {oak_${p}} what the matter is in Oakhythe" `
         + `when not toldMatter(oak_${p}, actor) once { Says "'Births and burials.'". On discuss { Assert toldMatter(oak_${p}, actor). } }`),
-      edit(TownStanding.write({ t: 'oak', town: 'Oakhythe', called: 'the painted wall of Lugh', faith: 'faith_order',
+      edit(TownStanding.write({ t: 'oak', town: 'Oakhythe', faith: 'faith_order',
         pronoun: 'she', traveller: true, natures: { priest: keeper, merchant, innkeeper } }).join('\n')),
       'Company party "You" of 1 at oak_shrine.', `Initially Set quantity(party, gold) to ${coin}.`, 'Goal false.',
     ].join('\n');

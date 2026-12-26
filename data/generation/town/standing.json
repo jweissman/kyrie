@@ -3,7 +3,7 @@
   "voices": {
     "plain": {
       "lacks": "'The thatch lets the rain in, and the lamp has no oil,' says {P}. 'The bell went the night {D}'s mother did. Ask {D} who had it.'",
-      "thanks": "{P} puts the coins in the box under {called}. 'That keeps the fire a month. Thank you.'",
+      "thanks": "{P} puts the coins in the shrine's box. 'That keeps the fire a month. Thank you.'",
       "thatch": "'There is reed cut down by the landing,' says {P}. 'I will have it on in a few hours.'",
       "oil": "{P} fills the lamp and lights it from the fire. 'It has been dark since the frost.'",
       "bell": "{P} turns the bell over and unties the rag. 'It was {D}'s mother's. I will hang it where it was.'",

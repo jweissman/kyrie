@@ -375,7 +375,7 @@ export class Runner {
     const charted = /^view:map(?::(.+))?$/.exec(act);
     if (charted) { return this.lensed('journeys', charted[1] && `travel:${charted[1]}`); }
     // An aim chosen to follow: the session's own command, no event of the world to be told.
-    if (act.startsWith('follow:')) { this.now = undefined; await this.own(act); return this.said('look'); }
+    if (act.startsWith('follow:')) { this.now = undefined; await this.own(act); return this.turnedTo(); }
     // Whether the company goes on talking after it is the session's (Focusing.after: a plea to Wat, made in his talk,
     // is said in it by what came of it, its dice the log's: test/small/talk-roll-said).
     // The row's act sent with it, its id the command's key (CommandCoordinator, OR-8696): never found again by a frame.
@@ -478,11 +478,17 @@ export class Runner {
     let spoken: string | undefined;
     try { spoken = (await this.own(command)).result.response; } catch (e) { return { error: `not offered: ${command}: ${e instanceof Error ? e.message : String(e)}` }; }
     if (spoken) { const s = this.said('act'), l = [Typography.plain(spoken)]; return { ...s, moment: 'outcome', scene: { lines: l, prose: l } }; }
-    const said = this.said('look'), who = this.with, screen = this.standing.screen;
+    const said = this.turnedTo(), who = this.with, screen = this.standing.screen;
     const p = who && command.startsWith('focus:talk:') ? screen.people.find(x => x.id === who) : undefined;
-    if (!p) { return { ...said, moment: 'inspect' }; }
+    if (!p) { return said; }
     const seen = (p.says?.length ? p.says : [p.name]).map(l => Typography.plain(l));
-    return { ...said, moment: 'inspect', scene: { lines: [`${p.name.split(', ')[0]}:`, ...seen], prose: seen } };
+    return { ...said, scene: { lines: [`${p.name.split(', ')[0]}:`, ...seen], prose: seen } };
+  }
+  // A menu of the place turned to, or an aim taken up, in no time: the place is not told whole again, as the page
+  // leaves its telling where it was (OR-11699: Trade and Back told s0's shrine three times over). A look asked for is.
+  private turnedTo(): Said {
+    const said = this.said('look'), place = new Set(said.scene.prose);
+    return { ...said, moment: 'inspect', scene: { lines: said.scene.lines.filter(l => !place.has(l)), prose: [] } };
   }
   // The question the turn as it stands asks (the session's focus), its frame told as the turn was.
   private asking(screen: Screen): Question | undefined {

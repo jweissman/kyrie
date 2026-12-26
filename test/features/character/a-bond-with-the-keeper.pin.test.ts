@@ -85,7 +85,7 @@ describe('Character › A bond with the keeper', () => {
     expect(rations()).toBe(1);
     await act('^Talk to Samwise|^Samwise: ');
     await act('flask of lamp oil');
-    expect(told()).toMatch(/A lamp burns before the painted wall of Lugh\./);
+    expect(told()).toMatch(/The shrine.s lamp is lit\./);
     expect(standing('priest')).toBe(5);
     // Still short of trust: no companionship to ask for.
     expect(labels().some(l => /come with you|join the company/.test(l))).toBe(false);
