@@ -21,10 +21,12 @@ const yard = `
 const wenna = (more: { level?: number; perk?: string } = {}) => ({ name: 'Wenna', raceId: 'human', classId: 'warrior',
   level: 1, backgroundId: 'soldier', ...more });
 describe('the rail', () => {
-  it('is, in act I, the compass, every lens folded, no diamond drawn where none adds a row', async () => {
+  // Where waiting is all there is to do, the page offers one wait and the Time lens holds the others (OR-11616): the
+  // diamond is drawn for them, unlit, where the four had held every one and no lens added a row.
+  it('is, in act I, the compass, every lens folded, the diamond drawn unlit for what a lens adds', async () => {
     const first = await Tiny.start(yard, { horizon: [], party: [wenna()] });
     expect(first.leaf.glance?.rail).toEqual({ fold: 'folded', lenses: ['talk', 'look', 'wait', 'search'],
-      tools: ['compass'], diamond: [], unfolded: false, drawn: false });
+      tools: ['compass'], diamond: [], unfolded: false, drawn: true });
   });
   it('is the same with a perk that once earned a lens early: every lens is out already', async () => {
     const keen = await Tiny.start(yard, { horizon: [], party: [wenna({ perk: 'keen_eyed' })] });

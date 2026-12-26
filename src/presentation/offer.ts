@@ -91,12 +91,11 @@ export class Offers {
     return (type === 'wait' && types.has(type)) || (!!k && held.has(k));
   }
   // The scene's order; and where waiting is all there is to do (waitsOnly), the wait until something changes first.
-  private static ordered(live: Candidate[]): { order: Candidate[]; waitsOnly: boolean } {
+  private static ordered(live: Candidate[]): { sorted: Candidate[]; waitsOnly: boolean } {
     const waitsOnly = live.filter(c => this.types[c.kind] !== 'other' || c.whys.length)
-      .every(c => this.types[c.kind] === 'wait'), order = [...live].sort((a, b) => a.order - b.order);
-    const until = waitsOnly ? order.findIndex(c => c.does === 'wait_watch') : -1;
-    if (until > 0) { order.unshift(...order.splice(until, 1)); }
-    return { order, waitsOnly };
+      .every(c => this.types[c.kind] === 'wait'), sorted = [...live].sort((a, b) => a.order - b.order);
+    const until = waitsOnly ? sorted.find(c => c.does === 'wait_watch') : undefined;
+    return { sorted: until ? [until, ...sorted.filter(c => c !== until)] : sorted, waitsOnly };
   }
   // out: at the followed aim's place, the ways that leave it (see AimBusiness): with a grave choice there, that choice
   // is promoted after what is urgent, and the way out, never gilded, after it.
@@ -123,8 +122,7 @@ export class Offers {
     const shown = new Set(led.map(o => o.choice)), types = new Set(led.map(o => o.type)),
       singles = new Set(led.map(o => this.single(o.type, o.does)));
     // Then the leading way, then the rest in the scene's order: each of a type the four do not yet hold.
-    const { order, waitsOnly } = this.ordered(live);
-    order.unshift(...ways.flatMap(w => byChoice.get(w) ?? []));
+    const { sorted, waitsOnly } = this.ordered(live), order = [...ways.flatMap(w => byChoice.get(w) ?? []), ...sorted];
     const acted = led.some(o => !['talk', 'go', 'journey'].includes(o.type));
     const fill: Offered[] = [], bare = !led.length && !live.some(c => c.whys.length);
     // A way into another hex is the map's (the owner, 25 November): never a filler of the four, which would open the
