@@ -1,5 +1,6 @@
 import { ChoiceList, type Choice, type Section } from '../presentation/choice-list';
 import type { Screen } from '../presentation/screen-types';
+import { SheetFacts } from './sheet-facts';
 
 // One of the company's own page, as the frame holds it (SheetTree.books, OR-2062): moved out of the page's menu
 // (the page's own menu builder had worked it out from the screen, the page's view and the member it showed).
@@ -24,7 +25,8 @@ export class CharacterSheet {
     const all = ChoiceList.party({ ...screen, party: [m] })[0]?.choices[0]?.children ?? [];
     const prepare = all.find(c => c.label === 'Prepare spells'), others = all.filter(c => c !== prepare);
     const development = (m.development?.options ?? []).filter(o => o.command).map(o => ({ id: `dev:${o.command!}`,
-      label: o.kind === 'quality' ? `Raise ${o.name}` : `Take up ${o.name}`, tone: 'member' as const, command: o.command }));
+      label: o.kind === 'quality' ? `Raise ${o.name}` : `Take up ${o.name}`, tone: 'member' as const, command: o.command,
+      about: SheetFacts.develops(o) }));
     return [
       ...screen.party.length > 1 ? [{ id: 'members', title: 'The company', tone: 'member' as const, glyph: '☺',
         choices: screen.party.map(x => ({ id: x.id, label: x.name, tone: 'member' as const, note: `${x.line} · level ${x.level}` })) }] : [],

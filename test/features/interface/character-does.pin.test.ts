@@ -10,6 +10,7 @@ import { Effects } from '../../../src/effects';
 import { Amounts } from '../../../src/rules/amounts';
 import { Fighting } from '../../../src/rules/fighting';
 import { CharacterDoes } from '../../../web/reader/character-does';
+import { SheetFacts } from '../../../src/frame/sheet-facts';
 import type { MemberRow } from '../../../src/presentation/screen-types';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › What they do (the character page's
@@ -81,7 +82,7 @@ describe('Interface › What they do', () => {
     expect(html).toContain(`Resisted at <b>DC ${sheet.spellcasting!.dc}</b>`);
     expect(html).toMatch(/class="label">Not yet<\/span>/);
     for (const k of sheet.skills.filter(s => !s.means && s.check !== undefined)) {
-      expect(html).toContain(`${k.name}<b class="check"> ${CharacterDoes.signed(k.check!)}</b>`);
+      expect(html).toContain(`${k.name}<b class="check"> ${SheetFacts.signed(k.check!)}</b>`);
     }
     expect(html).not.toMatch(/style="[^"]*color/);
   });

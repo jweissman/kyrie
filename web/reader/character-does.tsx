@@ -3,6 +3,7 @@ import type { SkillRow } from '../../src/presentation/character-sheet';
 import type { DoesRow, SpellSlots } from '../../src/presentation/does-rows';
 import { Typography } from '../../src/presentation/typography';
 import { Words } from '../../src/presentation/words';
+import { SheetFacts } from '../../src/frame/sheet-facts';
 import { Glyphs } from './creation/glyphs';
 
 // What they do (the character page's section B,
@@ -65,14 +66,14 @@ export class CharacterDoes {
         {d.needs && <small>{d.needs}</small>}
       </span>
       {d.kind === 'blow' && d.hits !== undefined && <span className="needs">hits on {d.hits}+{d.first
-        ? ` · ${CharacterDoes.signed(d.first)} first` : ''}</span>}
+        ? ` · ${SheetFacts.signed(d.first)} first` : ''}</span>}
     </p>;
   }
   // A level of prepared spells: its slots as circles in ink (filled, ready; empty, spent), each with the spell
   // prepared in it beside it; then every spell of the level the member can cast from them.
   static Level({ level: l, rows, of, dc }: { level: SpellSlots['levels'][number]; rows: DoesRow[]; of?: string;
     dc?: number }) {
-    return <section className="spell-level"><h4>{Words.upper(CharacterDoes.ordinal(l.level))} level
+    return <section className="spell-level"><h4>{Words.upper(SheetFacts.ordinal(l.level))} level
       <span className="count">{l.ready} of {l.ready + l.spent} ready</span></h4>
       <ul className="slots" aria-label={`${l.ready} of ${l.ready + l.spent} slots ready`}>{l.slots.map((s, i) =>
         <li key={`${s.id}${i}`} className={s.ready ? 'ready' : 'spent'}>
@@ -86,14 +87,14 @@ export class CharacterDoes {
     if (!rows.length) { return null; }
     const levels = [...new Set(rows.map(d => d.level ?? 0))].sort((a, b) => a - b);
     return <p className="not-yet"><span className="label">Not yet</span> {levels.map(n =>
-      `${rows.filter(d => d.level === n).map(d => d.name).join(', ')} (${CharacterDoes.ordinal(n)} level)`).join(' · ')}</p>;
+      `${rows.filter(d => d.level === n).map(d => d.name).join(', ')} (${SheetFacts.ordinal(n)} level)`).join(' · ')}</p>;
   }
   // The skills in one line, each with its check ("Lore +4 · Stealth +2"); the means held apart ("Holds: a lit torch").
   static Skills({ heading, skills }: { heading: string; skills: SkillRow[] }) {
     if (!skills.length) { return null; }
     return <section className="skills-of"><h3>{heading}</h3><p className="skill-line">{skills.map((k, i) =>
       <span key={k.id}>{i > 0 && ' · '}{k.name}{k.sure ? ' (never fails)'
-        : k.check !== undefined && <b className="check"> {CharacterDoes.signed(k.check)}</b>}
+        : k.check !== undefined && <b className="check"> {SheetFacts.signed(k.check)}</b>}
       </span>)}</p></section>;
   }
   // The perks their levels gave them, each by its name and what it lets them do.
@@ -102,6 +103,4 @@ export class CharacterDoes {
     return <section className="skills-of"><h3>Perks</h3>{perks.map(p =>
       <p key={p.name} className="skill-line"><b>{p.name}.</b> {Typography.curl(p.lets)}</p>)}</section>;
   }
-  static signed(n: number): string { return n >= 0 ? `+${n}` : `−${-n}`; }
-  static ordinal(n: number): string { return Words.ordinals[n - 1] ?? `${n}th`; }
 }

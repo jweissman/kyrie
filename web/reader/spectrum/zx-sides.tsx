@@ -7,6 +7,7 @@ import { Grave } from '../../../src/presentation/grave';
 import type { ZxRow } from './zx-rows';
 import type { Frame } from '../../../src/creation/protocol';
 import { SheetTold } from '../../../src/frame/sheet-told';
+import { SheetFacts } from '../../../src/frame/sheet-facts';
 import { ZxScreen, type ZxGauge, type ZxLine } from './zx-screen';
 import { ZxField, type ZxFieldParts, type ZxFoe } from './zx-field';
 import { ZxTree } from './zx-tree';
@@ -136,7 +137,7 @@ export class ZxSides {
     const says = app.state.view === 'story' ? app.state.frame!.entries.flatMap(e => e.lines).slice(-ZxSides.last)
       : app.menu.page?.says ?? [];
     return [...says.map(text => ({ text: ZxPages.plain(text), kind: 'line' as const })),
-      ...m && app.menu.page?.inventory && !app.menu.page.inventory.item ? ZxSides.load(m) : [], ...m && app.menu.page?.of === 'read' ? ZxSides.known(m) : []];
+      ...m && app.menu.page?.inventory && !app.menu.page.inventory.item ? ZxSides.load(m) : [], ...m ? ZxSides.known(m, app.menu.page?.of) : []];
   }
   static readonly last = 6;
   // What an act done from it came to, as the engine tells it there (SheetTold), last and never out of sight.
@@ -144,9 +145,10 @@ export class ZxSides {
     return app.state.view === 'company' ? SheetTold.lines(app.state.frame!.leaf)
       .map(text => ({ text: ZxPages.plain(text), kind: 'event', now: true as const })) : [];
   }
-  // A row of a sheet's menu as the machine draws it: its words, what is said of it in the line under the rows.
+  // A row of a sheet's menu as the machine draws it: its words, what is said of it in the line under the rows (what a
+  // development would change, which the painted page lists beside it: OR-11909).
   private static row(app: ReaderApp, c: Choice): ZxRow {
-    const note = c.note ? ZxPages.plain(c.note) : undefined, asks = !!Grave.armed(c, app.state.frame?.question);
+    const note = [c.note, c.about].filter(s => !!s).map(s => ZxPages.plain(s!)).join('. ') || undefined, asks = !!Grave.armed(c, app.state.frame?.question);
     return { id: c.id, label: ZxPages.plain(c.label), go: () => app.choose(c),
       ...asks ? { say: ZxPlay.again, ...note ? { kept: note } : {} } : note ? { say: note } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {} };
@@ -155,18 +157,15 @@ export class ZxSides {
   // page holds this, whom they are bound to and every quality, whole at a desk (OR-9801: at 1280 by 800 a fifth line
   // here had pushed Wisdom and Charisma under the box's foot); what else the sheet says stands on the page it is of.
   static who(m: MemberRow): ZxLine[] {
-    return [{ text: ZxPages.plain([m.line, ...m.conditions].join(', ')), kind: 'who' },
+    return [{ text: ZxPages.plain(SheetFacts.stands(m)), kind: 'who' },
       ...m.progress ? [{ text: ZxPages.plain(m.progress), kind: 'line' as const }] : []];
   }
-  // Who they are (the painted page's telling: PersonaStory), the skills, each with its check, and the difficulty their
-  // spells are resisted at, as the sheet says them (OR-6304, slice 2), over the acts and the qualities to be read.
-  static known(m: MemberRow): ZxLine[] {
-    const skills = m.sheet?.skills.filter(k => !k.means) ?? [], dc = m.sheet?.spellcasting?.dc;
-    const told = m.sheet?.persona?.told;
-    return [...told ? [{ text: ZxPages.plain(told), kind: 'line' as const }] : [],
-    ...skills.length ? [{ text: ZxPages.plain(`Knows ${skills.map(k => `${k.name.toLowerCase()}${
-      k.check === undefined ? '' : ` ${k.check >= 0 ? '+' : '−'}${Math.abs(k.check)}`}`).join(', ')}.`), kind: 'line' as const }] : [],
-    ...dc !== undefined ? [{ text: ZxPages.plain(`Spells resisted at DC ${dc}.`), kind: 'line' as const }] : []];
+  // Who they are and all the sheet says of them (SheetFacts, OR-11909), over the acts and the qualities to be read; and
+  // on the page of one act, its figures.
+  static known(m: MemberRow, of?: string): ZxLine[] {
+    const act = m.sheet?.does.find(d => of === `act:${d.id}`), does = act && SheetFacts.act(act, m.sheet!.spellcasting?.dc);
+    return (of === 'read' ? SheetFacts.read(m).map(f => SheetFacts.line(f)) : does ? [`${Words.upper(does)}.`] : [])
+      .map(text => ({ text: ZxPages.plain(text), kind: 'line' }));
   }
   // What they carry against what they can (slice 4), over the things carried.
   static load(m: MemberRow): ZxLine[] {
