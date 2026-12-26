@@ -662,6 +662,10 @@ Feature: Start-up and loading
       largest who comes installed (their modules compiled, their creatures made, every actor projected again) | split
       from OR-7850, 28 December
     Status: open (28 Dec)
+    Note: seen again 26 Dec (rooms-1226) in a country kept in the process and not on disk: the copy a life is given holds
+      nothing of its projection (Projection.forked, the country kept after its last module joined unprojected), so that
+      all 415 actors of s0 and all 486 of a1 are read again for a second room, where the first read the 174 and 337 that
+      came in; everyone's projection is 0.3 to 0.5 s of that room's 1.9 to 2.8
     When: M22-beta, after r5
 
   @OR-9360 @P2 @requirement
@@ -1172,10 +1176,22 @@ Feature: Start-up and loading
 
   @OR-11899 @P2 @requirement
   Scenario: Opening a country already determined is timed apart from making it
+    Spec: test/two-rooms-country.test.ts
+    In: two rooms opened in one generated country
+    Test: are taken up by the process begun again with nothing of their country made
     Wanted: On one build and the same seeds: sources read and bound, a prepared country opened, what was held back made, one
       watch passed, the legal acts, the first frame, and a first act pressed at once, each its own number beside what is kept
       in memory | a review the owner passed on, 26 December (asks/2026-12-26-openable-world.md; DR-437)
-    Status: open (26 Dec): a start's installs, bindings, drawing and composing are timed in the experience gate already
+    Status: closed (26 Dec, rooms-1226): `bun scripts/performance/rooms.ts --openings` reads each way a country is opened,
+      every moment in one stage alone, so that the parts add up to the whole (test/stage-ledger). Five runs each on s0, a1,
+      kite and iscoed, one build, a busy machine (load 8 to 13), the four seeds' medians: a country nobody has made 6.8 to
+      9.6 s and 158 to 217 MB kept; a second room in it 1.9 to 2.8 s and 33 to 62 MB; the process begun again 2.1 to 2.6 s
+      and 96 to 144 MB; the page's start to its first frame 6.0 to 7.8 s, and a first act pressed there at once 0.4 to
+      1.4 s more, the act itself (an hour, six watches) 0.11 to 0.14 of it. Asked for again in the second room: who comes
+      installed (0.8 to 1.3 s), the first frame (0.4 to 0.6), the room written, its module hashed (0.2); on a restart, the
+      room read and restored (1.2 to 1.4, the restore alone 36 to 50 in a hundred of it in every run) and the first frame
+      (0.7 to 1.1). On a1, kite and iscoed 1.4 to 2.2 s of the page's start is what it held back, made before the first
+      frame all the same, since that frame reads it
     When: M22-beta, Instruments
 
   @OR-11297 @P3 @direction
