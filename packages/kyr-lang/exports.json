@@ -1,12 +1,12 @@
 {
- "version": "0.18.1",
+ "version": "0.18.2",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
   "AskedEntities": "class { [Symbol.iterator], asked, clear, delete, entries, forEach, get, has, keys, said, set, size, static byToken, static lending, static of, static same, static suspended, used, values }",
   "Asleep": "interface { fresh?, line, n, woken, world }",
-  "Bearing": "class { static asked, static moved, static through, static turned, static undone, static unnamed, static way, static with }",
+  "Bearing": "class { static asked, static moved, static opened, static through, static turned, static undone, static unnamed, static way, static with }",
   "Call": "interface { args, kind, name, of?, ofRule? }",
   "Candidates": "class { static of }",
   "Change": "type ({ kind: 'assert'; call: Call; } | { kind: 'retract'; call: Call; } | { kind: 'set'; call: Call; value: Value; } | { kind: 'increase'; call: Call; value: Value; } | { kind: 'decrease'; call: Call; value: Value; toNothing?: boolean; }) & { when?: Predicate; makes?: Making; }",

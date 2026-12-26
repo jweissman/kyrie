@@ -39,10 +39,10 @@ export class ProcessSteps {
   private static written(module: Module, act: Operator): Omit<ProcessStep, 'bars'> & { never: Call[] } {
     return ProcessMemo.of(module, `step|${act.id}`, () => {
       const params = (act.parameters ?? []).map(p => p.name), [who] = params;
-      const placed = ProcessNeeds.atoms(act.requires).filter(c => c.name === 'at' && this.named(c.args[1]!, params));
+      const placed = ProcessNeeds.atoms(module, act.requires).filter(c => c.name === 'at' && this.named(c.args[1]!, params));
       const at = placed.find(c => c.args[0] === who)?.args[1];
       return { act: act.id, ...at === undefined ? {} : { at },
-        never: this.never(act, who).filter(c => !this.stood(module, c.name)),
+        never: this.never(module, act, who).filter(c => !this.stood(module, c.name)),
         wants: placed.filter(c => c.args[1] === at && this.named(c.args[0]!, params)).map(c => c.args[0]!) };
     });
   }
@@ -59,9 +59,10 @@ export class ProcessSteps {
   // (the cellar watched after dark is gone to by day, and waited in). Nor what the act makes so of itself, a guard
   // against doing it again: that act done is spent, not waited for (the lead asked on the green had read as waiting,
   // and nothing led to the map: CI, 7 December).
-  private static never(act: Operator, who: string | undefined): Call[] {
+  private static never(module: Module, act: Operator, who: string | undefined): Call[] {
     const own = new Set([...act.success, ...act.failure].flatMap(c => c.kind === 'assert' ? [c.call.name] : []));
-    return ProcessNeeds.conjuncts(act.requires).flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value] : [])
+    return ProcessNeeds.parts(module, act.requires)
+      .flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value] : [])
       .filter(c => c.name !== 'at' && !own.has(c.name) && c.args.every(a => a === who));
   }
 }

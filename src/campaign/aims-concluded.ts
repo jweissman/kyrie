@@ -1,5 +1,5 @@
-import { Delta, type Objective, type Predicate, type World, type WorldDelta,
-  KyrObjectives } from 'kyr-lang';
+import { type Module, type Objective, type Predicate, type World, type WorldDelta, Bearing, Delta, KyrObjectives,
+  QueryIndex } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import type { ActConsequence } from '../record/act-consequence';
 import type { Witness } from '../record/told-witness';
@@ -8,6 +8,7 @@ import type { Witness } from '../record/told-witness';
 // through (by), what of the record says so (witness), and what it turns on (reads: conditions, a denial after "!").
 // there: it meets only an aim that led to where it was done.
 interface Reason { by: string; witness: Witness; reads: ReadonlySet<string>; there?: true }
+interface Leaf { leaf: Predicate; denied: boolean }
 // on: whom and what the act was done to, as it was bound.
 export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[]; on?: readonly string[] | undefined;
   goals?: readonly { id: string; goal: Predicate }[] }
@@ -20,16 +21,40 @@ export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[];
 // out or whom it was to meet (OR-11508: "Ask at Finnan's house after the work", asked, was on no page after, with no
 // word). The same learned anywhere else leaves the aim to lapse: nobody asked on the lane after all.
 // Where its author says what it is for (until …), it is met as that comes to be so, and by nothing else.
+// Or it lapses: what it stood on goes, and what its author says it is for has not come (OR-11552, DR-469). The record
+// has which, and by what, and the page reads it there. Of one whose author does not say, and which nothing seen through
+// accounts for, neither can be told, and nothing is recorded of it.
 export class AimsConcluded {
   static of(company: string, before: World, after: World, act: Concluding): ActConsequence[] {
     const reasons = this.reasons(company, before, after, act);
-    if (!reasons.length) { return []; }
-    return (after.module.objectives ?? []).flatMap(o => {
-      const waits = this.waits(o), why = reasons.find(r => [...r.reads].some(x => waits.has(x))
+    return (after.module.objectives ?? []).flatMap((o): ActConsequence[] => {
+      if (!(o.until ?? reasons.length) || !before.test(o.when) || after.test(o.when)) { return []; }
+      const aim = { kind: 'aim' as const, aim: o.id }, waits = this.waits(o, after.module);
+      const why = reasons.find(r => [...r.reads].some(x => waits.has(x))
         && (!r.there || this.led(o, company, after, act.on ?? [])));
-      return why && before.test(o.when) && (o.until ? after.test(o.until) : !after.test(o.when)) ? [{ kind: 'aim' as const, aim: o.id, by: why.by,
-        handled: 'covered' as const, witness: why.witness }] : [];
+      if (o.until && !after.test(o.until)) {
+        return [{ ...aim, ended: 'lapsed', by: this.gone(o, before, after), handled: 'told' }];
+      }
+      return why ? [{ ...aim, ended: 'met', by: why.by, handled: 'covered', witness: why.witness }]
+        : o.until ? [{ ...aim, ended: 'met', by: this.come(o.until, before, after), handled: 'told' }] : [];
     });
+  }
+  // The first fact of a condition that the act brought about, and of what an aim stood on, that it took away.
+  private static come(p: Predicate, before: World, after: World): string {
+    return this.first(p, before, after, l => after.test(l.leaf) !== l.denied);
+  }
+  private static gone(o: Objective, before: World, after: World): string {
+    return this.first(o.when, before, after, l => after.test(l.leaf) === l.denied);
+  }
+  private static first(p: Predicate, before: World, after: World, is: (l: Leaf) => boolean): string {
+    const leaf = this.leaves(this.opened(p, after.module))
+      .find(l => before.test(l.leaf) !== after.test(l.leaf) && is(l));
+    return leaf ? this.said(leaf.leaf) : '';
+  }
+  // A condition with its names said out (Bearing.opened): an aim that named its end and a milestone that wrote the same
+  // end out were two things to the text of each fact, and the aim was never said to be met.
+  private static opened(p: Predicate, module: Module): Predicate {
+    return Bearing.opened(p, name => QueryIndex.of(module, name));
   }
   // Whether the aim led to where the company stands, or to someone or something there, or to what the act was done to.
   private static led(o: Objective, company: string, world: World, on: readonly string[]): boolean {
@@ -42,7 +67,8 @@ export class AimsConcluded {
       const witness: Witness = `fight:gain:${e.target}:experience`;
       const ends = e.milestone !== undefined ? [{ id: e.milestone, when: this.asks(after, e.milestone) }]
         : (goals ?? []).filter(g => !before.test(g.goal) && after.test(g.goal)).map(g => ({ id: g.id, when: g.goal }));
-      return ends.map(({ id, when }) => ({ by: id, witness, reads: this.turned(when, before, after) }));
+      return ends.map(({ id, when }) => ({ by: id, witness,
+        reads: this.turned(this.opened(when, after.module), before, after) }));
     });
     return [...Delta.facts(delta, 'been').filter(([who]) => who === company)
       .map(([, place]) => ({ by: place!, witness: `at:${place!}` as const, reads: new Set([`!been(${company},${place!})`]) })),
@@ -69,10 +95,10 @@ export class AimsConcluded {
       .flatMap(l => [this.said(l.leaf), `!${this.said(l.leaf)}`]));
   }
   // What the end of an aim turns on.
-  private static waits(o: Objective): ReadonlySet<string> {
-    return new Set(this.leaves(KyrObjectives.ending(o)).map(l => `${l.denied ? '!' : ''}${this.said(l.leaf)}`));
+  private static waits(o: Objective, module: Module): ReadonlySet<string> {
+    return new Set(this.leaves(this.opened(KyrObjectives.ending(o), module)).map(l => `${l.denied ? '!' : ''}${this.said(l.leaf)}`));
   }
-  private static leaves(p: Predicate, denied = false): { leaf: Predicate; denied: boolean }[] {
+  private static leaves(p: Predicate, denied = false): Leaf[] {
     if (p.kind === 'and' || p.kind === 'or') { return [...this.leaves(p.left, denied), ...this.leaves(p.right, denied)]; }
     return p.kind === 'not' ? this.leaves(p.value, !denied) : p.kind === 'boolean' ? [] : [{ leaf: p, denied }];
   }

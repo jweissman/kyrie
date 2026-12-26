@@ -34,7 +34,7 @@ export class ProcessDays {
   // Each act or rule that would end it, by what it wants that waits for an hour; none where one wants nothing that
   // does, or where it could end by what is learned or counted.
   private static read(module: Module, when: Predicate): Waited[] | undefined {
-    const parts = ProcessNeeds.conjuncts(when), ends = parts.flatMap(p => p.kind === 'not' ? [p.value] : []);
+    const parts = ProcessNeeds.parts(module, when), ends = parts.flatMap(p => p.kind === 'not' ? [p.value] : []);
     if (parts.some(p => p.kind !== 'not' && p.kind !== 'call')) { return undefined; }
     const ways = ends.flatMap(e => e.kind !== 'call' || e.name === 'knows' ? [[]] : this.makers(module, e)
       .map(m => this.waited(module, m)));
@@ -42,10 +42,10 @@ export class ProcessDays {
   }
   // What an act or a rule asks for that waits for an hour, with the hours the rules that make each so begin at.
   private static waited(module: Module, m: Maker): Waited {
-    const wants = ProcessNeeds.conjuncts(m.asks).flatMap(p => p.kind === 'call' ? [p] : [])
+    const wants = ProcessNeeds.parts(module, m.asks).flatMap(p => p.kind === 'call' ? [p] : [])
       .filter(c => c.name !== 'at' && c.args.length && c.args.every(a => !m.own.has(a) && !a.startsWith('?')));
     return wants.flatMap(want => {
-      const by = this.makers(module, want), from = by.map(x => x.act ? undefined : this.hour(x.asks));
+      const by = this.makers(module, want), from = by.map(x => x.act ? undefined : this.hour(module, x.asks));
       const hours = from.flatMap(n => n === undefined ? [] : [n]);
       return by.length && hours.length === by.length ? [{ want, from: hours }] : [];
     });
@@ -62,8 +62,8 @@ export class ProcessDays {
     if (c.kind !== 'assert') { return false; }
     return Bringing.meets({ ...c.call, args: c.call.args.map(x => own.has(x) ? `?${x}` : x) }, want);
   }
-  private static hour(when: Predicate | undefined): Hours[number] | undefined {
-    for (const p of ProcessNeeds.conjuncts(when)) {
+  private static hour(module: Module, when: Predicate | undefined): Hours[number] | undefined {
+    for (const p of ProcessNeeds.parts(module, when)) {
       const from = p.kind === 'compare' && p.operator === '>=' ? this.clock(p.left) : undefined;
       if (from === undefined || p.kind !== 'compare') { continue; }
       if (p.right.kind === 'number') { return { at: p.right.value, from }; }
