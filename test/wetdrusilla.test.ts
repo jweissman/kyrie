@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { KyrLint } from '../src/cli/kyr-lint';
+import { AdventureLed } from './support/adventure-led';
 import steps from './fixtures/wetdrusilla/journey.json';
 
 // Wet Drusilla, played by the labels a player sees: a sand-ship, a song of nine verses, and a funeral at the bottom
@@ -28,6 +29,16 @@ describe("Wet Drusilla", () => {
     const j = await start();
     await j.play('To the old quay', '=day 1 15:00');
     expect(reached(j, 'left_quay')).toBe(true);
+  }, 60000);
+
+  // Where the country goes on after it, she is gone from the quay while she is gone, and in again on the fifth day.
+  it('is not at the quay when she has sailed, and comes in again', async () => {
+    const { journey: j } = await AdventureLed.start('wetdrusilla');
+    const aboard = () => j.choices().some(c => c.full.endsWith('To the deck of the Contrary Mary'));
+    await j.play('To the old quay', '=day 1 15:00');
+    expect(aboard()).toBe(false);
+    await j.play('=day 5 09:00');
+    expect(aboard()).toBe(true);
   }, 60000);
 
   it('leaves a company that lingers on the Magnanimous', async () => {
@@ -66,7 +77,8 @@ describe("Wet Drusilla", () => {
     await j.play(...voyage, ...steps.chorus_bare, '>wetdrusilla__crest');
     expect(know(j, 'verse_8')).toBe(true);
     await j.play('Take Sunniva');
-    expect(j.at('wetdrusilla__sunniva')).toBe('wetdrusilla__deck');
+    // Walked back, the company is on the deck beside her: the ladder it came down by is drawn up after it.
+    expect([j.at('wetdrusilla__sunniva'), j.at('party')]).toEqual(['wetdrusilla__deck', 'wetdrusilla__deck']);
   }, 90000);
 
   it('keeps the whole deck from walking if someone holds the low note', async () => {

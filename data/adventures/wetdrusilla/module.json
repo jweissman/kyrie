@@ -3,6 +3,7 @@
   "source": [
     "site.kyr",
     "site.scene",
+    "aims.scene",
     "ship.kyr",
     "ship.scene",
     "people.kyr",

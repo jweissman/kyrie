@@ -30,6 +30,10 @@ const led: Led[] = [
     reached: ['door_in_the_wall'], first: ['wall_spring', 'wall_maud', 'wall_nesta', 'wall_duet', 'wall_song', 'wall_wheels',
       'wall_word', 'wall_why', 'wall_green', 'wall_pear', 'wall_step', 'wall_bar'],
     last: ['wall_osric', 'wall_tell', 'wall_bed', 'wall_maul', 'wall_arch', 'wall_told'] },
+  { adventure: 'wetdrusilla', from: 'the quay road', to: 'Old Cleat, who made too much supper and gives a hammock',
+    until: ['supper_given'], did: ['sunniva_supper', 'sail_home', 'alfie_told'], reached: ['hand_deep'],
+    first: ['song_hire', 'song_mabin', 'song_cleat', 'song_board', 'song_supper', 'song_bartle', 'song_tune'],
+    last: ['song_water', 'song_sing', 'song_ninth', 'song_ask', 'song_home', 'song_told', 'song_table'] },
 ];
 describe('a company led by the page alone', () => {
   for (const c of led) {

@@ -154,7 +154,7 @@ SCENE cleat-sarsby with cleat
 > [id cleat_sarsby] [once] Ask Cleat about Drusilla Sarsby
 OLD (CONT'D). She left a basket on my floor with a jib in it that was better than anything I'd cut in forty years.
 *The needle goes in and comes out.*
-OLD. I have never forgiven her for the jib. It was the right cloth, the right cut. The child had it round her like a flag. I could not so much as complain.
+OLD. I have never forgiven her for the jib. It was the right cloth, the right cut. The child had it round her like a flag.
 (learn quay_child)
 > [id cleat_verse] [once] [if you know quay_child] Ask Cleat for his verse
 CLEAT. Once, (beat) for the sheets, and not for her.
@@ -183,12 +183,12 @@ SCENE perpetua-sing with perpetua
 > [id perpetua_sing] [once] Sit, and hear Perpetua sing
 *She sings one note, from the bottom of herself, without opening her mouth very wide. It is lower than you thought a voice went. The jars on the shelves begin to hum with it. Your ribs hum. Then she opens her mouth, and what comes out is the seventh verse, in that low note, one word to a breath:*
 PERPETUA. She outsang the Singing in the Chorus bowl / with a note from the floor of her chest; / the dunes lay down and the sand lay still / and she left a cask for the rest.
-PERPETUA (says Perpetua). That's the way. Not loud. Under. The Singing is a high thing and it wants something to lie down on.
+PERPETUA (says Perpetua). Not loud. Under. The Singing is a high thing and it wants something to lie down on.
 (learn verse_7) (learn low_note) (verses +1)
 > [id perpetua_drusilla] [once] Ask Perpetua about Drusilla
 PERPETUA (CONT'D). I was her deckhand, the night of that verse. I held the line while she held the note.
 *She turns the pan.*
 PERPETUA. After, I came here. Twenty years. The Singing finds me every night and I answer it. I have never had so good a conversation.
 *She prods the fire.*
-PERPETUA. She came by the year before she died. Left a cask. Said the rest of us might need it. I thought it a poor sort of present, a cask of water, in a place like this. It's in the bilge, under the third rib. I have not liked to touch it.
+PERPETUA. She came by the year before she died. Left a cask. Said the rest of us might need it. It's in the bilge, under the third rib. I have not liked to touch it.
 (learn cask_known) (learn bilge_known)

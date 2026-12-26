@@ -1424,6 +1424,24 @@
    "heard": "South, where the road gives out into white sand, lies Dryquay, a harbour with no sea. A sand-ship called the Contrary Mary sails from it at two, two days out across the Ebb with a dead woman's ashes, to be sung over. The Rì's succession is open as the Ash advances. Captain Pomfret sails the ashes before the court settles the succession.",
    "skyline": "a white wall at the edge of a plain so bright it has no far side",
    "far": "a harbour with no sea sends a sand-ship over its dry bed, to scatter a dead woman's ashes and sing",
+   "after": {
+    "talk": "The carters from the coast say that the Contrary Mary is back at Dryquay with nothing in her bag, and that there was singing heard off the Ebb, most of it bad.",
+    "told": "{keeper} hears you out about the will and the nine verses. {keeper} asks for the one about the Bishop's Stair, and then asks for it again.",
+    "by": {
+     "sea": {
+      "talk": "The carters from the coast say that the sea came in at the Silver, for as long as it takes to sing a chorus twice, and that a bell with no clapper rang at Dryquay.",
+      "told": "{keeper} hears you out about the Silver. 'It came for her,' {keeper} says, and draws a mug of water nobody asked for, and sets it on the sill."
+     },
+     "urn": {
+      "talk": "The carters from the coast say that the Contrary Mary is back at Dryquay, and Drusilla Sarsby with her, on a shelf.",
+      "told": "{keeper} hears you out about Sunniva Cleat and the bag. 'I would not have let go either,' {keeper} says."
+     },
+     "missed": {
+      "talk": "The carters from the coast say that the Contrary Mary went out over the Ebb to bury Wet Drusilla, two hands short.",
+      "told": "{keeper} hears you out about the horn at two. 'They do say that she does not wait,' {keeper} says, and is careful not to smile."
+     }
+    }
+   },
    "lead": {
     "seen": "A sand-sailor on {heart} is asking for hands. Her ship, the Contrary Mary, sails from Dryquay at two.",
     "ask": "innkeeper",

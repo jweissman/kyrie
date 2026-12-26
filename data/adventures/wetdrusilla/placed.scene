@@ -1,0 +1,16 @@
+---
+id: wetdrusilla
+title: Wet Drusilla
+---
+// What the first town tells of it once it is over (countries.json, after).
+EVENT word_old when (leg() == 9 or reached(left_quay)) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_sea_old when (reached(tide_in) or reached(tide_true)) and not stale(word_sea)
+(Assert stale(word_sea).)
+---
+EVENT word_urn_old when reached(urn_home) and not stale(word_urn)
+(Assert stale(word_urn).)
+---
+EVENT word_missed_old when (reached(left_quay) or reached(marooned)) and not stale(word_missed)
+(Assert stale(word_missed).)

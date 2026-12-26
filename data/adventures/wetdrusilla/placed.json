@@ -3,6 +3,7 @@
   "source": [
     "site.kyr",
     "site.scene",
+    "aims.scene",
     "ship.kyr",
     "ship.scene",
     "people.kyr",
@@ -17,7 +18,8 @@
     "acts.kyr",
     "count.kyr",
     "count.scene",
-    "placed.kyr"
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -39,11 +41,21 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_sea",
+    "word_urn",
+    "word_missed"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_sea",
+    "word_urn",
+    "word_missed"
+  ]
 }

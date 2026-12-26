@@ -2,6 +2,7 @@ import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { Journey } from '../../src/session/journey';
 import { PlaySession } from '../../src/session/play-session';
+import { Undertakings } from '../../src/presentation/undertakings';
 import countries from '../../data/adventures/countries.json';
 import { HonestPlayer } from './honest-player';
 import { Placed } from './placed';
@@ -49,6 +50,12 @@ export class AdventureLed {
     const [, hours] = /(\d+) hours?/.exec(said.replace('an hour', '1 hour')) ?? [], [, minutes] = /(\d+) minutes?/.exec(said) ?? [];
     return Math.min(36, Math.ceil((Number(hours ?? 0) * 60 + Number(minutes ?? 0)) / 10) || 36);
   }
+  // Waited ten minutes at a time, until something comes that is another aim's, as a player's wait is broken off.
+  private async waited(most: number): Promise<void> {
+    const { campaign } = this.journey, aim = Undertakings.followed(campaign)?.id;
+    for (let k = 0; k < most && campaign.running && Undertakings.followed(campaign)?.id === aim; k++) { await this.journey.play('=+1'); }
+    this.player.glanced.look();
+  }
   private own(id: string): string { return id.replaceAll(`${this.id}__`, ''); }
   get reached(): string[] {
     const w = this.journey.campaign.world;
@@ -72,8 +79,7 @@ export class AdventureLed {
       if (!aim) { this.aimless++; }
       const said = this.player.glanced.glance.continuance?.said ?? '';
       if (/^Your aim waits (for its day|until)/.test(said) && !needs.has(this.player.glanced.glance.acts[0]?.why ?? '')) {
-        await this.journey.play(`=+${AdventureLed.wait(said)}`);
-        this.player.glanced.look();
+        await this.waited(AdventureLed.wait(said));
       } else if (!await this.player.step()) { break; }
       this.did.push(...this.journey.campaign.history.slice(from).map(e => this.own(e.action).replace(/\(.*$/, '')));
     }

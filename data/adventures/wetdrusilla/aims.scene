@@ -1,0 +1,148 @@
+---
+id: wetdrusilla
+title: Wet Drusilla
+flags: supperTold, heardTold, alfieTold, supped
+---
+// What there is to do about Wet Drusilla's ashes, one thing at a time: the passage asked for and the port's verses had
+// before two; the crew's, on the sand; the wreck, its low note and its cask; the sledge-folk, the crust and the Singing;
+// the song on the Silver, its ninth verse, and Sunniva, who has the bag; and the way home, to the sailmaker's table.
+// Nothing is made up for the company the Mary sailed without: her keeper's mug is the end of it.
+
+## Glossary
+there is time before two: leg() == 0 and not afterSail() and hour(clock) < 13
+the Mary is on the sand: leg() == 0 and not afterSail()
+the passage is asked for: knows(party, sails_at_two)
+the will is told of: knows(party, will_known)
+Mabin has sung: knows(party, verse_2)
+Mabin is done with: knows(party, verse_2) or quantity(party, gold) < 2
+the bucket is carried: holding(party, ds_bucket)
+Cleat has sung: knows(party, verse_4) and knows(party, cleat_message)
+the port is done with: hour(clock) >= 13 or knows(party, sails_at_two) and knows(party, will_known) and (knows(party, verse_2) or quantity(party, gold) < 2) and holding(party, ds_bucket) and knows(party, verse_4) and knows(party, cleat_message)
+the Mary has sailed: state(quay_ladder_t, up)
+the deck is quiet: (leg() == 1 or leg() == 3 and hour(clock) >= 5 and hour(clock) < 18) and not at(jessamy, deck) and not crustPending(party)
+Cleat's word is carried: knows(party, cleat_message) and not supperTold(party)
+Sunniva has Cleat's word: supperTold(party)
+Tiggs has sung: knows(party, verse_1)
+Bartle has asked: knows(party, tune_asked)
+Bartle has sung: knows(party, verse_3)
+Ravel has owned to it: knows(party, ravel_loved)
+Ravel has sung: knows(party, verse_6)
+the crew is heard: not (knows(party, cleat_message) and not supperTold(party)) and knows(party, verse_1) and knows(party, verse_3) and knows(party, verse_6)
+the crew has no more to say: hour(clock) >= 18 or hour(clock) < 5 or not (knows(party, cleat_message) and not supperTold(party)) and knows(party, verse_1) and knows(party, verse_3) and knows(party, verse_6)
+the Mary is on the Shallows: leg() == 1
+the Mary lies at the wreck: leg() == 2
+the Mary is past the Shallows: state(plank_t, laid)
+the low note is learned: knows(party, low_note)
+the cask is told of: knows(party, cask_known)
+the cask is carried: holding(party, ds_cask)
+the Mary is in the Chorus: leg() == 3
+the Mary is past the wreck: state(plank_t, stowed)
+the sledges are at the rail: at(jessamy, deck) and able(jessamy) and not tolerates(jessamy, party)
+the sledges are answered: tolerates(jessamy, party)
+Jessamy has stopped: at(jessamy, deck) and kinRaider(party) and leg() == 3
+Jessamy has sung: knows(party, verse_5)
+Jessamy comes on: alongside(party)
+a lane is to be called: crustPending(party)
+the lane is shown: laneShown()
+the goat can be sent: knows(party, goat_lore) and not laneShown()
+the lane is called: crustSafe(party) or crustBroken(party)
+the dunes hum: leg() == 3 and day(clock) == 2 and hour(clock) >= 18 and knows(party, low_note) and not noteHeld(party)
+the note is held: noteHeld(party)
+Sunniva is on the dune: at(sunniva, crest)
+Sunniva is brought down: walkedBack(party)
+Sunniva is not told: walkedBack(party) and knows(party, verse_8) and not heardTold(party)
+Sunniva is told of it: heardTold(party)
+the way is clear: not at(jessamy, deck) and not crustPending(party) and not at(sunniva, crest) and not (day(clock) == 2 and hour(clock) >= 18 and knows(party, low_note) and not noteHeld(party)) and not (walkedBack(party) and knows(party, verse_8) and not heardTold(party))
+the Silver is come: state(silver_ladder_t, dropped)
+the Mary is on the Silver: leg() == 4 and not scattered(party) and not refused(party) and hour(clock) < 18
+water is carried: holding(party, ds_bucket) or holding(party, ds_cask) or holding(party, ds_gourd)
+the water is given: not holding(party, ds_bucket) and not holding(party, ds_cask) and not holding(party, ds_gourd)
+the chorus is known: knows(party, chorus_known)
+the song is sung: sung(party)
+the ninth is sung: ninth() > 0
+Sunniva has answered: scattered(party) or refused(party)
+the funeral is over: leg() == 4 and (scattered(party) or refused(party) or day(clock) == 3 and hour(clock) >= 18)
+the company is left at the wreck: leg() == 6
+the Mary is home: leg() == 9
+supper is over: supped(party)
+Alfie's water is given: knows(party, alfie_note_known) and scattered(party) and not holding(party, ds_bucket)
+Alfie is told: alfieTold(party)
+---
+## Aims
+song_hire: The Contrary Mary sails from Dryquay at two, over a sea that went out, with Wet Drusilla Sarsby's ashes. Her captain is short of hands. Ask for the passage.; when there is time before two and not the passage is asked for; until the passage is asked for; toward deck
+song_will: Drusilla left a will, and the Mary sails by it. Ask Mabin Hawke, at the Beached Anchor, what it wants.; when there is time before two and the passage is asked for; until the will is told of; toward taproom
+song_mabin: The will wants nine verses sung over her, and nobody has ever sung more than three together. Stand Mabin a drink for hers.; when there is time before two and the passage is asked for and the will is told of and not Mabin is done with; until Mabin has sung; toward taproom
+song_alfie: Alfie Wenlow, on the Anchor's step, was Drusilla's husband. Ask him about the note she left.; when there is time before two and the passage is asked for and the will is told of and Mabin is done with; until the bucket is carried; toward step
+song_cleat: Old Cleat, in the sail-loft, brought up the daughter Drusilla left on the quay. Ask him for his verse.; when there is time before two and the passage is asked for and the will is told of and Mabin is done with and the bucket is carried; until Cleat has sung; toward loft
+song_board: The Mary sails at two, and does not wait. Be on her deck.; when the Mary is on the sand and the port is done with; until the Mary has sailed; toward pomfret
+song_supper: Cleat will not come down to see Sunniva go. Tell her that he makes supper for six.; when the deck is quiet and Cleat's word is carried; until Sunniva has Cleat's word; toward deck
+song_tiggs: Tiggs, the deck boy, sings the first verse to anybody. Ask him.; when the deck is quiet and not Cleat's word is carried; until Tiggs has sung; toward deck
+song_bartle: Bartle Cresswell cooked for Drusilla for eleven years. Ask him for his verse, in the galley.; when the deck is quiet and not Cleat's word is carried and Tiggs has sung and not Bartle has sung; until Bartle has asked; toward galley
+song_tune: Bartle wants to know, honestly, whether he carries a tune. Tell him, and he will sing.; when the deck is quiet and not Cleat's word is carried and Tiggs has sung and Bartle has asked; until Bartle has sung; toward galley
+song_pilot: The pilot, Ravel Balfour, sailed with Drusilla for fifty years. Go up to the masthead, and ask about her.; when the deck is quiet and not Cleat's word is carried and Tiggs has sung and Bartle has sung and not Ravel has sung; until Ravel has owned to it; toward masthead
+song_ravel: Ravel will sing his verse where Drusilla's daughter cannot hear it.; when the deck is quiet and not Cleat's word is carried and Tiggs has sung and Bartle has sung and Ravel has owned to it; until Ravel has sung; toward masthead
+song_wreck: The Mary will lie tonight under a wreck, where Drusilla's old deckhand lives.; when the Mary is on the Shallows and the crew is heard; until the Mary is past the Shallows; toward party
+song_note: A sleeper in the Chorus gets up and walks, and is not found. Perpetua Pennyfeather, in the hold of the Magnanimous, knows how the dunes are answered. Hear her sing.; when the Mary lies at the wreck; until the low note is learned; toward hulk_hold
+song_rest: Ask Perpetua about the night she held the line for Drusilla.; when the Mary lies at the wreck and the low note is learned; until the cask is told of; toward hulk_hold
+song_cask: Drusilla left a cask of water in the bilge, for whoever came after. Fetch it.; when the Mary lies at the wreck and the low note is learned and the cask is told of; until the cask is carried; toward bilge
+song_aboard: The Mary sails for the Chorus at eight in the morning. Be back on her deck.; when the Mary lies at the wreck and the low note is learned and the cask is carried; until the Mary is past the wreck; toward pomfret
+song_sledges: Sledge-folk have hooks over the Mary's rail, and want two casks of her water. Pay them, or outrun them, or sing.; when the Mary is in the Chorus and the sledges are at the rail; until the sledges are answered; toward deck
+song_raider: The woman with the gourd stopped when she heard Drusilla's name. Ask her why.; when Jessamy has stopped; until Jessamy has sung; toward jessamy
+song_gourd: Ask Jessamy Teak to come on to the Silver.; when Jessamy has stopped and Jessamy has sung; until Jessamy comes on; toward jessamy
+song_goat: One lane in three will carry the Mary over the crust. Send the goat out first, as Drusilla did.; when a lane is to be called and the goat can be sent; until the lane is shown; toward deck
+song_lane: Captain Pomfret wants a lane called, before the Mary comes to the crust.; when a lane is to be called and not the goat can be sent; until the lane is called; toward deck
+song_hold: The dunes hum at dusk, and Sunniva Cleat sleeps on the open deck. Hold the low note until it is light.; when the dunes hum; until the note is held; toward deck
+song_dune: Sunniva has gone up the dune in her sleep, with her mother's ashes in her arms. Bring her down.; when Sunniva is on the dune; until Sunniva is brought down; toward crest
+song_heard: Sunniva sang the eighth verse on the dune, and did not know that anybody heard. Tell her.; when the Mary is in the Chorus and Sunniva is not told; until Sunniva is told of it; toward sunniva
+song_silver: The Mary comes to the Silver at dawn on the third day.; when the Mary is in the Chorus and the way is clear and the crew has no more to say; until the Silver is come; toward party
+song_water: You carry water that was kept for Drusilla. Pour it out over the rail.; when the Mary is on the Silver and water is carried; until the water is given; toward deck
+song_sing: This is the Silver. Sing Wet Drusilla, as much of it as you have.; when the Mary is on the Silver and not water is carried and the chorus is known; until the song is sung; toward deck
+song_ninth: The will asks for nine verses, and only eight were ever made. Make the ninth.; when the Mary is on the Silver and not water is carried and the song is sung; until the ninth is sung; toward deck
+song_ask: Sunniva still has the bag in her arms. Ask her to give her mother to the Silver.; when the Mary is on the Silver and not water is carried and the song is sung and the ninth is sung; until Sunniva has answered; toward sunniva
+song_home: The funeral is over. Sail home with the Mary.; when the funeral is over; until the Mary is home; toward deck
+song_next: The Mary went on without you. The next sail through the Shallows is nine days off.; when the company is left at the wreck; until the Mary is home; toward hulk_hold
+song_told: Alfie Wenlow kept that bucket filled for forty years. Tell him where the water went.; when the Mary is home and Alfie's water is given; until Alfie is told; toward step
+song_table: Supper is at six, in the sail-loft.; when the Mary is home and not Alfie's water is given or the Mary is home and Alfie is told; until supper is over; toward loft
+---
+// ── The way home ───────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION homeward at deck
+* Sail home with the Mary [id sail_home; when leg() == 4 and (scattered(party) or refused(party) or day(clock) >= 4 or hour(clock) >= 18); 48 hours]
+    *Two days, on Bartle's bread, with the wind behind her. Nobody sings, and then Tiggs does. The long ladder comes down the quay wall to meet you.*
+    (+2 rations) (leg +5)
+---
+SITUATION next-sail at hulk_hold
+* Wait with Perpetua for the next sail home [id next_sail; when leg() == 6; 216 hours]
+    *Nine days, eleven songs, and soup. Then a horn, and a sail for Dryquay.*
+    (+9 rations) (leg +3) (party to quay)
+---
+// The Mary goes, whoever is aboard, and is in again on the fifth day.
+EVENT mary_left once when reached(left_quay)
+(leg +7) (quay_ladder_t is up) (tiggs to deck) (goat to deck)
+---
+EVENT mary_onward once when reached(marooned)
+(leg +4) (plank_t is stowed)
+---
+EVENT mary_in once when leg() == 7 and day(clock) >= 5
+(leg +2)
+---
+EVENT mary_home once when leg() == 9
+(quay_ladder_t is down) (silver_ladder_t is stowed) (tiggs to quay) (goat to quay) (sunniva to loft)
+---
+// ── Those who stayed on the quay ───────────────────────────────────────────────────────────────────────────────
+SCENE alfie-told with alfie
+> [id alfie_told] [once] [when leg() == 9 and scattered(party)] [unless you carry ds_bucket] Tell Alfie that she had the water
+ALFIE. Did she say anything? (beat) No. She wouldn't, for one.
+*He looks into the bucket that is not there, and laughs.*
+(alfieTold)
+---
+SCENE supper with cleat
+> [id supper_given] [once] [when leg() == 9 and scattered(party) and hour(clock) >= 18 and hour(clock) < 21] Sit down to Cleat's supper
+CLEAT. Four bowls. I made too much.
+SUNNIVA. He always does. (beat) There is a hammock under the window. It is yours when you are in Dryquay.
+(+3 rations) (supped)
+> [id supper_shelf] [once] [when leg() == 9 and sung(party) and not scattered(party)] Ask Cleat where Drusilla is
+CLEAT. On the shelf over my cutting-table, where I can be angry at her. You sang it well, I am told. Eat something.
+(+1 rations) (supped)
+> [id supper_missed] [once] [when leg() == 9 and not sung(party)] Ask Cleat about supper
+CLEAT. That is for them that sang.
+(supped)

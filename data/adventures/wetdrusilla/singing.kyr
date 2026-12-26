@@ -30,12 +30,12 @@ Module wetdrusilla "Wet Drusilla" {
     Assert nightPassed(party). Retract at(sunniva, deck). Assert at(sunniva, crest). Assert state(dune_ladder_t, dropped).
   }
   Rule heard_eight when at(sunniva, crest) and at(party, crest) and not waxed(party) and not knows(party, verse_8)
-    says "She is singing. She stands on the crest with the bag open in her arms and the stars over her, and the Chorus hums under her voice like a cello under a girl. 'She left a basket on the quay with a jib / and a name pinned to the hem; / the jib was the best that she ever rigged, / and she never came back for them.' Then she sings it again, from the beginning, and her eyes are shut. You know what you have heard, and it was not given." teaches verse_8 {
+    says "She is singing. She stands on the crest with the bag open in her arms and the stars over her, and the Chorus hums under her voice like a cello under a girl. 'She left a basket on the quay with a jib / and a name pinned to the hem; / the jib was the best that she ever rigged, / and she never came back for them.' Then she sings it again, from the beginning, and her eyes are shut." teaches verse_8 {
     Increase verses() by 1.
   }
   Rule sunniva_back when at(sunniva, crest) and day(clock) >= 3 and hour(clock) >= 4 and not walkedBack(party)
-    says "At four she comes down the dune alone, in the grey, with sand in her hair and her face quite empty. A thread of ash is on her sleeve. The bag is lighter than it was, and she knows it by the way it hangs. She sits against the mast, and says nothing, and will not meet anybody's eye." {
-    Retract at(sunniva, crest). Assert at(sunniva, deck). Assert ashesLost(party). Decrease warmth() by 1 or to nothing. Assert state(dune_ladder_t, stowed).
+    says "At four she comes down the dune alone, in the grey, with sand in her hair and her face quite empty. A thread of ash is on her sleeve. The bag is lighter than it was. She sits against the mast, and will not meet anybody's eye." {
+    Retract at(sunniva, crest). Assert at(sunniva, deck). Assert ashesLost(party). Decrease warmth() by 1 or to nothing.
   }
   // Her warmth is a measure the page does not show: a quiet note as it crosses what the endings ask.
   Discovery sunniva_near "Sunniva Cleat has begun to speak to you as to someone who will be at the rail at the end.".

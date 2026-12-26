@@ -1,13 +1,13 @@
 Module wetdrusilla "Wet Drusilla" {
   Entity seat_witness: fact "Captain Pomfret will bring the crew's verses to Dun Rì; the court bought a shortened song that erased the women who carried the water.".
   Topic seat_reflection with pomfret "Ask Pomfret what Drusilla's song teaches a king" when knows(actor, chorus_known) once {
-    Says "'A chorus is not everybody singing the captain's verse,' says Pomfret. She holds up the court's shortened version of the song. 'They kept the hauling. Cut the women with the water. Said it was more stirring.' She rolls it into a tight tube. 'We shall sing the long one at Dun Rì. Every verse, even Bartle's. If the advisors leave early, I shall assume they prefer swimming.'".
+    Says "'A chorus is not everybody singing the captain's verse,' says Pomfret. 'The court bought it short. Kept the hauling, and cut the women with the water. We shall sing the long one at Dun Rì. Every verse, even Bartle's.'".
     On discuss { Assert knows(actor, seat_witness). }
   }
-  Kind ds_bucket "Alfie Wenlow's bucket" is treasure worth 1 weighing 2 described "A wooden bucket bound with three iron hoops, the staves worn silver where a hand held them. It has been scrubbed so often it smells of nothing. Inside the rim someone has cut, with a knife, a very small W.".
-  Kind ds_wax "a lump of stopping-wax" is gear worth 0 weighing 0 described "A greasy lump of yellow wax, pared thin in places where bits have been pinched off.".
+  Kind ds_bucket "Alfie Wenlow's bucket" is treasure worth 1 weighing 2 described "A wooden bucket bound with three iron hoops, the staves worn silver where a hand held them. Inside the rim someone has cut, with a knife, a very small W.".
+  Kind ds_wax "a lump of stopping-wax" is gear worth 0 weighing 0 described "A greasy lump of yellow wax, pared thin in places.".
   Kind ds_cask "Drusilla's cask" is treasure worth 1 weighing 3 described "A small oak cask no longer than a forearm, tarred at the seams and sealed with a plug of red wax. Burned into the end are the letters D.S. and a drop of water. It sloshes.".
-  Kind ds_gourd "Jessamy Teak's water-gourd" is treasure worth 1 weighing 1 described "A gourd the size of two fists, stoppered with a corncob, on a thong gone black from handling. It is cool to the touch even in the sun.".
+  Kind ds_gourd "Jessamy Teak's water-gourd" is treasure worth 1 weighing 1 described "A gourd the size of two fists, stoppered with a corncob, on a thong gone black from handling.".
   Item drusilla_cask is ds_cask at bilge hidden until cask_known.
   Topic pomfret_work with pomfret "Ask Captain Pomfret about the passage" when true once {
     Says "'We sail at two. Not a minute after, and not a minute before, because the Steady hasn't got up.' She pulls the rope tight. 'Two days out to the Silver, a night under the Magnanimous, a night in the Chorus, burial at dawn on the third. The Sarsby woman's daughter's paying. You work the sheets and keep watch, and if the Singing gets you I am not coming to find you.'".
@@ -22,7 +22,7 @@ Module wetdrusilla "Wet Drusilla" {
     On discuss { Assert knows(actor, mary_was_hers). }
   }
   Topic pomfret_singing with pomfret "Ask the Captain about the Singing" when leg() >= 2 once {
-    Says "'The dunes hum when the day goes out of them. One note, then another underneath. It gets in the bones, and the sleeper walks up the nearest slope and keeps walking.' She is looking at the dark where the Chorus will be. 'My sister walked up one. We found her boots. I'm told there's a way to answer it, with a low note held, and I can't hold one, and I won't ask who can.'".
+    Says "'The dunes hum when the day goes out of them. One note, then another underneath. It gets in the bones, and the sleeper walks up the nearest slope and keeps walking.' 'My sister walked up one. We found her boots. I'm told there's a way to answer it, with a low note held, and I can't hold one, and I won't ask who can.'".
     On discuss { Assert knows(actor, singing_known). }
   }
   Topic sunniva_who with sunniva "Ask Sunniva who the dead woman was to her" when true once {
@@ -40,7 +40,7 @@ Module wetdrusilla "Wet Drusilla" {
   }
   Topic sunniva_supper with sunniva "Tell Sunniva that Cleat says supper is at six" when knows(actor, cleat_message) once {
     Says "For a moment her face does nothing at all. 'He always makes too much,' she says. 'He says it as though it were the soup's fault.' She turns to the rail so that you cannot see her. 'You may tell him I said the Silver is very big, and I'll have the appetite.'".
-    On discuss { Increase warmth() by 1. }
+    On discuss { Increase warmth() by 1. Assert supperTold(party). }
   }
   Topic sunniva_stool with sunniva "Ask Sunniva about the last night, the stool by the window" when knows(actor, last_night) once {
     Says "'Mabin,' says Sunniva, with something between disgust and love. 'Mabin could not carry a tray without carrying the news.' She is silent for a long time. 'She asked for the song. I said I couldn't. She said, Nobody can, to begin with. That was the whole of it.' She lifts the bag a little, higher. 'She was very annoyed to be dying. I thought that was in character.'".

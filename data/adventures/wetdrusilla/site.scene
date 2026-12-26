@@ -26,8 +26,8 @@ SITUATION road-scene at road
 [id road_wind] *A warm wind blows steadily out across the Ebb, with a smell of hot salt.*
 ---
 SITUATION quay-scene at quay
-[id quay_scene] [when leg() == 0] *The quay is Aenean work, a wall of black blocks eighty feet high with iron mooring rings as big as cartwheels, a hundred and forty of them, all rusted shut. Under it the Ebb begins. A long ladder goes down to a sand-ship waiting on her runners.*
-[id quay_gone] [when leg() >= 1] *The Mary is gone. The long ladder is hauled up, and her two runner-tracks go out over the sand toward the horizon, side by side, and are lost in the glare.*
+[id quay_scene] [when leg() == 0 or leg() == 9] *The quay is Aenean work, a wall of black blocks eighty feet high with iron mooring rings as big as cartwheels, a hundred and forty of them, all rusted shut. Under it the Ebb begins. A long ladder goes down to a sand-ship waiting on her runners.*
+[id quay_gone] [when leg() >= 1 and leg() != 9] *The Mary is gone. The long ladder is hauled up, and her two runner-tracks go out over the sand toward the horizon, side by side, and are lost in the glare.*
 ---
 SITUATION step-scene at step
 *A stone step above the harbour steps, worn into a dip in the middle. Gulls that have never seen the sea sit along the wall of the Beached Anchor.*
@@ -40,7 +40,7 @@ SITUATION loft-scene at loft
 ---
 // ── The Mary ──────────────────────────────────────────────────────────────────────────────────────────────────────
 SITUATION deck-moored at deck
-[id deck_moored] [when leg() == 0] *The Contrary Mary lies on her runners on the sand, low and long, with one tall mast and a loft-sail furled over her bow. She has been patched with every colour of canvas. A goat is tied at her foot.*
+[id deck_moored] [when leg() == 0 or leg() == 9] *The Contrary Mary lies on her runners on the sand, low and long, with one tall mast and a loft-sail furled over her bow. She has been patched with every colour of canvas. A goat is tied at her foot.*
 [id deck_shallows] [when leg() == 1] *The Mary runs before the Steady across the hard pan, so fast that the sand streams like water under the runners. The quay is already a line, then a thread. The sky comes all the way down.*
 [id deck_hulk] [when leg() == 2] *The Mary lies in the lee of the Magnanimous, which fills half the sky. The Steady has dropped. Under the iron ribs a lamp is lit.*
 [id deck_chorus] [if from 7 o'clock] [when leg() == 3 and hour(clock) < 18] *The dunes of the Chorus go on in long ranks like a swell, pale gold on the sunward side and blue on the other. The Mary runs the troughs between them, and the sand hisses under her runners.*
@@ -48,11 +48,11 @@ SITUATION deck-moored at deck
 [id deck_silver] [when leg() == 4] *The Mary rides on the sky. There is no horizon. The Silver goes out flat on every side, a skin of brine over white salt, and the sky lies in it so exactly that the mast has a mast beneath it, pointing down.*
 ---
 SITUATION galley-scene at galley
-*A galley the size of a wardrobe, a stove, and nine hooks with nine pots. Every pot has a different dent.*
+*A galley the size of a wardrobe, a stove, and nine hooks with nine pots.*
 ---
 SITUATION masthead-scene at masthead
-[id masthead_scene] [when leg() == 0] *From the masthead Dryquay is a white wall with a ragged top and, beyond it, the road you came by. The other way, nothing, to the edge of the world.*
-[id masthead_out] [when leg() >= 1] *The masthead sways in great slow arcs. All round you the Ebb lies out as flat as a table, and the Mary's shadow runs along it like a dog.*
+[id masthead_scene] [when leg() == 0 or leg() == 9] *From the masthead Dryquay is a white wall with a ragged top and, beyond it, the road you came by. The other way, nothing, to the edge of the world.*
+[id masthead_out] [when leg() >= 1 and leg() != 9] *The masthead sways in great slow arcs. All round you the Ebb lies out as flat as a table, and the Mary's shadow runs along it like a dog.*
 ---
 // ── The Magnanimous ───────────────────────────────────────────────────────────────────────────────────────────────
 SITUATION hulk-deck-scene at hulk_deck
