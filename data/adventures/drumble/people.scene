@@ -24,7 +24,7 @@ CUTHBERT. Three of ours. Six of hers. Every stone we lose is a field we lose wit
 (learn deadline_known)
 > [id t_last] [once] [if you know deadline_known] Ask the Reeve about the stone he has chalked over
 *Cuthbert looks at his boots.*
-CUTHBERT. That's the last thing Hetty did. She was our Caller forty-one years. She had it on the sledge the night she went, and in the morning there it was in the Cut, set in its socket as true as a plumb-line, and her on the bench. The Moot said, that's hers. Nobody touches it. We play round it, and we've been playing worse since.
+CUTHBERT. That's the last thing Hetty did. She was our Caller forty-one years, with the whole of the Table in her head, and wouldn't write a line of it for the Moot. She had it on the sledge the night she went, and in the morning there it was in the Cut, set in its socket as true as a plumb-line, and her on the bench. The Moot said, that's hers. Nobody touches it. We play round it, and we've been playing worse since.
 (learn last_stone_known)
 > [id t_cheat] [once] [if you know last_stone_known] Ask the Reeve whether the Moot has ever helped a stone along
 *Cuthbert is quiet for long enough that the wind gets into the barn.*
@@ -35,9 +35,6 @@ CUTHBERT. It was back in its socket by morning, and Nat swears he never went nea
 > [id t_plan] [once] [if you know last_stone_known] Ask the Reeve what he would play
 *He taps the slate.*
 CUTHBERT. Press. Leave Hetty's stone where it is and run the line along the ford. It's a bad game for us and a worse one if we sit. If we're to lose I'd rather lose swinging.
-> [id t_hetty] [once] Ask the Reeve about Hetty Kettlewell
-CUTHBERT. She'd the whole of the Table in her head and wouldn't write a line of it for the Moot; said it'd only be argued with. She was seventy-three. She'd walk down to the board in the dark like it was her own back garden.
-*He smiles, briefly and badly.*
 > [id t_tell_leave] [once] [if you know dame_leave] [unless reeveAllows] Tell the Reeve what the Dame said about the stone
 *The Reeve stares at you. Then, slowly, he takes his cap off.*
 CUTHBERT. She said that. Then Nat may move it. Then I'll hold the lantern. God help us, I'll hold the lantern.
@@ -73,10 +70,8 @@ SCENE d-west with dorrit when not over()
 > [id d_west] [once] Ask Dorrit what she thinks of the game
 DORRIT. I think it's a hundred and forty years of grown men dragging nine-ton rocks about a valley so that a woman up a hill will let us keep a meadow. We've paid for that meadow three times over in oxen.
 *She turns off the hopper.*
-DORRIT. There's a dale west of here with a good stream in it, and nobody on it but sheep. I've a cart for every house in Drumble. We resign. We go. Any of you can say it to the Reeve. I've said it, and I'm only the miller.
+DORRIT. There's a dale west of here with a good stream in it, and nobody on it but sheep. I've a cart for every house in Drumble. We resign. We go. Any of you can say it to the Reeve. I've said it, and I'm only the miller. Hetty'd have found me a reason why I couldn't go, and it'd have been a good one, and I'd have stayed another year.
 (learn dorrit_plan)
-> [id d_hetty] [once] Ask Dorrit about Hetty
-DORRIT. She'd have shouted at me in my own mill. And then she'd have found a reason why I couldn't go, and it would have been a good one, and I'd have stayed another year.
 > [id d_key] [once] [if you know last_stone_known] [unless hasKey] Ask Dorrit whether Hetty left anything behind
 *Dorrit takes down a jar of nails, and tips out onto the table, among the nails, a small iron key.*
 DORRIT. She gave me that in January. Said: for whoever asks properly. It opens the box in her cottage, under the window. Read it before the Moot does. They'll only argue.
@@ -97,16 +92,12 @@ AGAIN:
 FAREWELL:
 CLEGG. Mind the dung.
 ---
-SCENE m-oxen with clegg when not over()
-> [id m_oxen] [once] Ask Clegg about the stones
-CLEGG. Nine ton, the grey ones. Sledge, twelve oxen, three days to move one square, uphill. Hetty'd say where and I'd say when. The Dame's are red. She carries those. In her apron.
-*He puts the hoof down.*
-CLEGG. I've never decided whether that's showing off.
-> [id m_night] [once] [if you know last_stone_known] Ask Clegg about the night Hetty died
+SCENE m-night with clegg when not over()
+> [id m_night] [once] Ask Clegg about the night Hetty died
 *He is a while answering. When he does it is to the ox.*
 CLEGG. She'd the small sledge out, the one-ox sledge. She never could keep from doing it herself. I found it in the morning, up on the near bank, not a rod past the bench. Rope still in the traces. And the stone in the Cut, in its socket, true.
 *He puts his hand flat on Dolly's neck.*
-CLEGG. You don't set one that fine with twelve oxen and two days. And there wasn't a hoof-mark on the turf.
+CLEGG. Nine ton, the grey ones. You don't set one that fine with twelve oxen and two days. And there wasn't a hoof-mark on the turf. The Dame, now, she carries hers. In her apron.
 (learn sledge_known)
 > [id m_hetty_nights] [once] [if you know sledge_known] Ask Clegg what he and Hetty did the night before a move
 CLEGG. I'd haul the stone out to its square, wherever the Moot had said. And she'd walk out after with her lantern, and fiddle, and come back. And in the morning it'd be a hand off true, one way or another.
@@ -130,12 +121,10 @@ AGAIN:
 *Tobe doesn't look round.*
 ---
 SCENE b-lamp with tobe when not over()
-> [id b_lamp] [once] Ask Tobe what he is watching for
-TOBE. She answers our lantern with hers. Once for yes, twice for wait, three times that she's heard and she's thinking. Hetty taught me.
-*He lifts the shutter and drops it, three times, quickly, at nothing.*
-TOBE. We've sent eleven since February. Nobody's answered.
 > [id b_hetty_lamp] [once] Ask Tobe about Hetty's lantern
-TOBE. She'd go out every dark night she wasn't ill, all the way down to the Table. I'd stand here and watch the lamp go small and small and then go out, when she was past the Cut. I never saw it come back. It was always back in the morning.
+TOBE. She taught me it. Once for yes, twice for wait, three times that you've heard and you're thinking. We've sent the Dame eleven since February.
+*He lifts the shutter and drops it, three times, quickly, at nothing.*
+TOBE. Hetty'd go out every dark night she wasn't ill, all the way down to the Table. I'd stand here and watch the lamp go small and small and then go out, when she was past the Cut. I never saw it come back. It was always back in the morning.
 *He looks at his knees.*
 TOBE. I never thought to wonder where it went.
 (learn lamp_known)

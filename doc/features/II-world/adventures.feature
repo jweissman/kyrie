@@ -1260,6 +1260,10 @@ Feature: Adventures and their endings
     Spec: data/adventures/crowle/specs/egg.kyr
     Test: the egg goes to Pentrice in a basket, and it is over with that
 
+  Scenario: a boy who went up to the well-house by night is trusted to somebody who knows that he did
+    Spec: data/adventures/crowle/specs/egg.kyr
+    Test: a boy who went up to the well-house by night is trusted to somebody who knows that he did
+
   Scenario: an egg in a coat is told to be cooling, and after three hours it is only an egg
     Spec: data/adventures/crowle/specs/egg.kyr
     Test: an egg in a coat is told to be cooling, and after three hours it is only an egg

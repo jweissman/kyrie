@@ -66,12 +66,8 @@ AGAIN:
 TAMSIN. Well?
 ---
 SCENE tamsin-talk with tamsin when free()
-> [id m_sexton] [once] Ask Tamsin Haigh about her cock
-TAMSIN. Sexton? Fourteen years. Every hour, on the hour. When the minster clock stopped at Pentrice they sent here to ask the time.
-*She lifts her chin.*
-TAMSIN. He is a cock like his father, and he did not lay any egg. Somebody put it in the box.
 > [id m_egg] [once] Ask Tamsin Haigh who has the egg
-TAMSIN. There is no egg.
+TAMSIN. There is no egg. Fourteen years Sexton has kept the hour here. When the minster clock stopped at Pentrice they sent to ask him the time. He is a cock like his father, and he did not lay any egg.
 *She looks at her boots.*
 TAMSIN. There was an egg. Warm as bread, and no weight to it. It was in the box on Tuesday and not on Wednesday. I didn't ask. If I ask, I'll know.
 > [id m_wick] [once] [when done(m_egg)] [unless you know wick_has_it] Ask who else was at the box
@@ -110,20 +106,19 @@ AGAIN:
 *Wick keeps his arms where they are.*
 ---
 SCENE wick-talk with wick when free()
-> [id w_sexton] [once] Ask Wick about the cock
-WICK. He knows my name. He does my school hour, and the carters' hour, and the supper. At night he does them for no one.
-*He pulls his knees up.*
-WICK. They put a cloth on him. He doesn't like a cloth.
 > [id w_egg] [once] [if wickTrusts] [when state(egg, inshirt)] Ask Wick what he has under his shirt
 *He opens his shirt a hand's breadth. It is small and grey, and held against his ribs.*
-WICK. He laid it. He did it standing on the box, and then he got off and looked at it. I took it so nobody would be useful at it.
+WICK. He laid it. He did it standing on the box, and then he got off and looked at it. I took it so nobody would be useful at it. They put a cloth on him. He doesn't like a cloth.
 (learn wick_has_it)
 > [id w_sing] [once] [if you know wick_has_it] [if wickTrusts] Ask Wick what he does for the egg
 WICK. I keep it warm. I don't put it down. I sing to it, the washing-song, the one I made up. It goes quiet.
 *He says it fiercely, as if it were a thing that a person might be punished for.*
 (learn wick_sings)
-> [id w_paddock] [once] [if you know wick_asked] Ask Wick about the toad-keeper
+> [id w_paddock] [once] [if you know wick_asked] [unless wickTrusts] Ask Wick what the toad-keeper told him in the night
+*He looks to see who has come up the ladder with you. Nobody has.*
 WICK. She says it goes by who is nearest. I said who is nearest is me. She said, Well, then.
+*He moves his arm.*
+(wickTrusts)
 ---
 // ── Barnaby Pettibone, who is right about the money ─────────────────────────────────────────────────────────────
 PERSON pettibone: Barnaby Pettibone, at shed
@@ -139,9 +134,7 @@ SCENE pettibone-talk with pettibone when free()
 > [id p_offer] [once] Ask Pettibone whether he has heard about the egg
 PETTIBONE. Heard! I'd give thirty gold for it, now, on the table. A cockatrice, hatched, in a glass case. You know what they pay at Pentrice fair to look at a bad sheep.
 *He spreads his hands.*
-PETTIBONE. It'd roof every house in Crowle. I'd give the boy ten of it myself. I'm not a monster.
-> [id p_licence] [once] [when done(p_offer)] Ask Pettibone how a cockatrice would go down with the Licensers
-PETTIBONE. They license every word that is said on a stage. They would license the cockatrice, if it paid the fee. I have asked.
+PETTIBONE. It'd roof every house in Crowle. I'd give the boy ten of it myself. I'm not a monster. And the Licensers would license it, if it paid the fee. I have asked.
 ---
 // ── Ysolde Paddock, who keeps toads, and has never been asked ───────────────────────────────────────────────────
 PERSON paddock: Ysolde Paddock, at well
@@ -155,18 +148,16 @@ AGAIN:
 ---
 SCENE paddock-talk with paddock when free()
 > [id q_rule] [once] Ask Old Paddock whether a toad can hatch a cock's egg
-PADDOCK. A toad hatches nothing. A toad is not a fool. That egg takes after whatever is minding it when it makes up its mind.
+PADDOCK. Hob's nineteen, and has hatched nothing. A toad is not a fool. That egg takes after whatever is minding it when it makes up its mind.
 *She tips the crock to show you Hob, who allows it.*
 PADDOCK. Under him, it takes a toad's mind, and there's your cockatrice. Under a hen, a hen. Under a boy, I would not like to say.
 (learn mind_rule)
 > [id q_wick] [once] [if you know mind_rule] Ask Old Paddock who else has wanted to know
-PADDOCK. A boy. Last night, with a lantern, in his nightshirt. He went off down the lane at a run, and I thought, there goes somebody who has an egg.
+PADDOCK. They cross themselves going past this well, and come up the lane in the dark with a wart. Last night it was a boy, with a lantern, in his nightshirt. He went off down the lane at a run, and I thought, there goes somebody who has an egg.
 (learn wick_asked)
 > [id q_crow] [once] [if you know mind_rule] Ask Old Paddock how a cockatrice is killed
 PADDOCK. A cock's crow. It's in all the books of the old women, and none of the books of the Examiners. It's a pity they have put a cloth on him.
 (learn crow_known)
-> [id q_hob] [once] Ask Old Paddock about Hob
-PADDOCK. Nineteen, and he has eaten more flies than you have had hot dinners. Everyone in Crowle crosses themselves going past this well, and everyone comes up the lane in the dark with a wart.
 ---
 // ── Gilbert Thrupp, who did the right thing and has been sick since ─────────────────────────────────────────────
 PERSON thrupp: Gilbert Thrupp, at green
@@ -180,10 +171,7 @@ AGAIN:
 ---
 SCENE reeve-talk with thrupp when free()
 > [id t_report] [once] Ask the Reeve why he reported the egg
-THRUPP. The law says within the day. My wife saw it through the hedge, and it would have been known by dinner. If I had not, they'd have had Crowle's licence at Pentrice.
+THRUPP. A cock's egg is to be reported within the day. They hold that it hatches a cockatrice. My wife saw it in Tamsin Haigh's box, through the hedge, and it would have been known by dinner.
 *He does not look at the barn.*
 THRUPP. Forty-one years I have been Reeve. I never once wished a cock were a hen.
-> [id t_hours] [once] Ask the Reeve how Crowle is taking the quiet
-THRUPP. Badly. The baker took the loaves out an hour early. The school is at the church door, and nobody knows if it is time to go in.
-*He looks up.*
-THRUPP. We have never had to look at the sky before.
+(learn cocks_egg)

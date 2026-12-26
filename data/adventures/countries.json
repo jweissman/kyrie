@@ -2306,7 +2306,7 @@
    "name": "the Drumble country",
    "topic": "Drumble, a village that has played a giantess at stones across a valley for a hundred and forty years",
    "terrain": "hills",
-   "rumour": "'North in the hills there is Drumble,' says {keeper}. 'They have played a giantess at stones across their valley for a hundred and forty years, on a board the size of a farm. Their Caller died in February, and they have a move to make.' {keeper} shrugs. 'The succession is open at Dun Rì, and the Ash has had a clerk up her stair with a ladder.'",
+   "rumour": "'North in the hills there is Drumble,' says {keeper}. 'They have played a giantess at stones across their valley for a hundred and forty years. Ashtread, they call her, and the board is the size of a farm. Their Caller died in February, and they have a move to make.' {keeper} shrugs. 'The succession is open at Dun Rì, and the Ash has had a clerk up her stair with a ladder.'",
    "heard": "North in the hills lies Drumble, a village that has played a giantess at stones across its valley for a hundred and forty years. Its Caller died in February, and a move is wanted. The Rì's succession is open, and the Ash has sent a clerk up to the giantess.",
    "skyline": "a valley floor squared off like a draughtboard, with nine great stones standing on it, and one light high up the far hill",
    "far": "a village plays a giantess at stones across a valley, and has a move to make",
@@ -2329,10 +2329,10 @@
     }
    },
    "lead": {
-    "seen": "Somebody has chalked a board on the stones of {heart}, eight squares by eight, with six red rings on it and three white ones. A MOVE IS WANTED AT DRUMBLE is written under it, and a day.",
+    "seen": "Somebody has chalked a board on the stones of {heart}, eight squares by eight. Six red rings stand on it, and three white ones. A MOVE IS WANTED AT DRUMBLE is written under it, and a day.",
     "ask": "priest",
     "about": "the chalked board",
-    "says": "'That is the Drumble game,' says {who}. 'A village up in the north hills has played a giantess across its valley for a hundred and forty years, with stones of nine tons. The one who knew how died in February, and the move is due.'"
+    "says": "'That is the Drumble game,' says {who}. 'A village up in the north hills has played it with a giantess for a hundred and forty years. The one who knew how died in February, and the move is due.'"
    }
   },
   {
@@ -2359,8 +2359,8 @@
    "name": "the Crowle country",
    "topic": "Crowle, a village that keeps its hours by a cock, and the cock has laid an egg",
    "terrain": "hills",
-   "rumour": "'Out in the west hills there is Crowle,' says {keeper}. 'They have never owned a clock. They have a cock that crows the hour, day and night, and he has never been wrong. Now he has laid an egg, and an Examiner has come up from Gaunt about it.' {keeper} wipes the same place twice. 'I did not say it was sense.'",
-   "heard": "In the west hills lies Crowle, a village that keeps its hours by a cock. The cock has laid an egg, and the Penitentiary at Gaunt has sent an Examiner to try it. If it hatches wrong, the cock burns.",
+   "rumour": "'Out in the west hills there is Crowle,' says {keeper}. 'They have never owned a clock. Tamsin Haigh has a cock there that crows the hour, day and night, and he has never been wrong. Now he has laid an egg, and an Examiner has come up from Gaunt about it.' {keeper} wipes the same place twice. 'And the Ash has written to her from Dun Rì, with the succession open, to know the hour. I did not say it was sense.'",
+   "heard": "In the west hills lies Crowle, a village that keeps its hours by a cock. The cock has laid an egg, and the Penitentiary at Gaunt has sent an Examiner to try it. If it hatches wrong, the cock burns. The Rì's succession is open, and the Ash has written to Crowle to have the hour called.",
    "skyline": "low white roofs round a green, a crowd on it with nothing to do, and every face turned up to the sky",
    "far": "a cock that has never been wrong about the hour has laid an egg, and may burn for it",
    "after": {
@@ -2382,10 +2382,10 @@
     }
    },
    "lead": {
-    "seen": "An egg-crate stands on its end in {heart}, with a bill pasted across it: THIRTY GOLD FOR THE EGG OF CROWLE'S COCK, B. PETTIBONE. Somebody has written under it, HE NEVER LAID IT.",
+    "seen": "An egg-crate stands on its end in {heart} with a bill pasted on it. THIRTY GOLD FOR THE EGG OF CROWLE'S COCK, it says. Under that somebody has written, HE NEVER LAID IT.",
     "ask": "merchant",
     "about": "the bill on the egg-crate",
-    "says": "'Crowle eggs,' says {who}. 'A village up in the west hills. They keep their hours by a cock, and he has laid. There is an Examiner gone up from Gaunt to try the egg, and if it hatches wrong they burn the bird. The carts have been late ever since.'"
+    "says": "'Crowle eggs,' says {who}. 'They keep their hours by a cock up there in the west hills, and he has laid. An Examiner has gone up to try the egg, and he may burn the bird for it.'"
    }
   }
  ]

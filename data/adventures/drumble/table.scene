@@ -86,6 +86,7 @@ SITUATION stairfoot-scene at stairfoot
 ---
 SITUATION chair-scene at chair
 [id chair_scene] [when at(ashtread, chair)] *A seat in the hillside the size of a chapel, and in it the Dame, looking at you.*
+[id chair_cut] [if you know last_stone_known] [unless you know placed_by_dame] [when at(ashtread, chair) and not over()] [as feature] *From here the whole of the Table lies open. The Dame looks at every square of it but the Cut.*
 [id chair_bare] [when not at(ashtread, chair)] *A seat in the hillside the size of a chapel. A lantern as big as a cart stands beside it, out.*
 ---
 ENDING e_draw: The Long Draw when ledDraw(party) and not knows(party, second_game) and not tobeTaught(party) and within(party, country)

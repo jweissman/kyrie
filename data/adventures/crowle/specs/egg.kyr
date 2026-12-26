@@ -53,9 +53,17 @@ Module crowle_egg "The Egg at Crowle, the egg" {
   }
 
   Spec sold "the egg goes to Pentrice in a basket, and it is over with that" seed a from arrive {
-    Play egg, ">shed", "Sell Pettibone the egg".
+    Play egg, ">shed".
+    Expect no choice "Sell Pettibone the egg".
+    Play "Ask Pettibone whether he has heard", "Sell Pettibone the egg".
     Expect reached(e_sold) and letDown().
     Expect measure quantity(party, gold) = 42.
+  }
+
+  Spec trust "a boy who went up to the well-house by night is trusted to somebody who knows that he did" seed a from arrive {
+    Play ">well", "Ask Old Paddock whether a toad", "Ask Old Paddock who else", ">loft", "Ask Wick what the toad-keeper".
+    Expect wickTrusts(party).
+    Expect no choice "Sit down in the hay beside Wick".
   }
 
   Spec cold "an egg in a coat is told to be cooling, and after three hours it is only an egg" seed a from arrive {

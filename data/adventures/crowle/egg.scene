@@ -24,7 +24,7 @@ SITUATION road-scene at road
 ---
 SITUATION green-scene at green
 *A pump, a post with a rope hanging from it, and a barn at the far side.*
-[id green_folk] [when free()] *People stand about on the green in ones and twos, not talking, looking at the sky. At the foot of the post apple-wood is being stacked, by men who do not look at it.*
+[id green_folk] [when free()] *People stand about on the green in ones and twos, not talking, looking at the sky. The school waits at the church door, because nobody knows if it is time to go in. At the foot of the post apple-wood is being stacked, by men who do not look at it.*
 [id green_line] [if clothLifted] [when free()] [as feature] *Somebody has scratched a line on the ground along the shadow of the post, where it lay when Sexton crowed.*
 [id green_burnt] [when state(sexton, burned)] *The post is black to the height of a man. The baker has put a notice on his door that says BREAD, and under it, WHEN IT IS.*
 [id green_hours] [when state(sexton, spared)] [as feature] *A cock crows, and all round the green doors open.*
@@ -41,6 +41,7 @@ SITUATION loft-scene at loft
 ---
 SITUATION shed-scene at shed
 *Egg-trays in stacks to the roof, and a bench of lamps with tin hoods, for seeing through a shell.*
+[id shed_lamp] [when eggCandled(party) and not over()] *One of the lamps has been turned to the wall.*
 ---
 SITUATION barn-scene at barn
 *The Reeve's barn is cleared to the walls, but for a table with a lamp on it, and straw.*
@@ -52,7 +53,7 @@ SITUATION well-scene at well
 SITUATION wick-acts with wick
 > [id wait_wick] [unless wickTrusts] [when free()] Sit down in the hay beside Wick and say nothing
 *The window goes from white to yellow on the boards, and a hen complains below, and nobody fills the quiet. After a long time he moves his arm.*
-WICK (not looking at you). Are you going to tell on me?
+WICK (not looking at you). He knows my name. At night he does the hours for no one. Are you going to tell on me?
 YOU. Not yet.
 WICK. That's what Mr Thrupp said.
 (30 minutes) (wickTrusts)
@@ -89,9 +90,9 @@ SITUATION gammer-acts at yard
 (20 minutes) (egg is barnhen) (Assert at(egg, barn).) (party to barn)
 ---
 SITUATION shed-acts with pettibone
-> [id sell_egg] [if egg is carried] [when free()] Sell Pettibone the egg for thirty gold
+> [id sell_egg] [if egg is carried] [when done(p_offer) and free()] Sell Pettibone the egg for thirty gold
 *Pettibone counts it out onto the bench twice. He takes the egg in both palms, looks at it, and for once says nothing. Then he puts a lamp in the basket with it, and a cloth over the two of them, and shouts for his cart.*
-(+30 gold) (egg is sold) (Assert at(egg, shed).) (outSold)
+(Increase quantity(actor, gold) by 30.) (egg is sold) (Assert at(egg, shed).) (outSold)
 > [id candle_egg] [if egg is carried] [unless eggCandled] [when free()] Have Pettibone hold the egg to his lamp
 *In the circle of light there is a curl, with a dark point in it. The dark point is an eye, and it is open.*
 PETTIBONE (quietly). Forty years. I've never seen one look back.
