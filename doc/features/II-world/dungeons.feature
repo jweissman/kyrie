@@ -795,3 +795,8 @@ Feature: Dungeons and sites
       one rule reads it; ten seeds pay what they pay now | OR-11174's reading, 25 December
     Status: open (25 Dec)
     When: M22-beta, World
+
+  Scenario: offers a detour for the ring against the dragon drawn below the works
+    Spec: test/features/world/the-big-dungeon.pin.test.ts
+    In: World › The Big Dungeon under the old woods
+    Test: offers a detour for the ring against the dragon drawn below the works
