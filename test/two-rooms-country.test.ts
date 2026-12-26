@@ -7,24 +7,22 @@ import { Digest } from '../src/session/digest';
 import { PlaySession } from '../src/session/play-session';
 import { Composition } from '../src/world/compose/composition';
 import { WorldDrawings } from '../src/world/world-drawings';
-import { RoomShelf } from './support/room-shelf';
+import { GeneratedWorld } from './support/generated';
+import { ShelvedRooms } from './support/shelved-rooms';
 
 // A generated country is drawn, and its stories placed, for the first room of the service opened in it, and taken up by
 // the next (DR-467, CountryCache): which is the very room the first was as it opened, made whole. On the disk it is one
 // file however many lives are led in it, another character's with them (RoomCountries, OR-7740). In a tree whose
 // adventures' heads are not made yet (HeadsFile) the first start names other files for them than every start after it,
 // and the country is made once more for the second: so they are made first, as a build makes them.
-class CountryRooms {
-  readonly shelf = new RoomShelf();
-  readonly service = PlayService.files(this.shelf.directory);
-  private call(operation: string, input: Record<string, unknown>) {
-    return this.service.call({ operation, input }, { role: 'dm' });
-  }
+class CountryRooms extends ShelvedRooms {
   async open(sessionId: string, character = { name: 'Wren', calling: 'warrior' }): Promise<void> {
     await this.call('start_session', { sessionId, world: 's0', character });
   }
-  async hour(sessionId: string): Promise<void> {
-    await this.call('command', { sessionId, expectedRevision: 0, requestId: 'hour', actionId: 'wait_hour' });
+  // The file of what one room has had installed, and all that a life is known by: its rows, itself, its modules.
+  installs(id: string): string { return this.shelf.installed.find(f => f.startsWith(`installed/${id}.`))!; }
+  async life(id: string): Promise<[unknown, string, string[]]> {
+    return [await this.offers(id), this.live(id), this.session(id).campaign.installed];
   }
   // What an opening was made of, as the instrument that times it reads it (scripts/performance/openings, OR-11899).
   static async stages(work: () => Promise<unknown>): Promise<string[]> {
@@ -60,7 +58,7 @@ describe('two rooms opened in one generated country', () => {
     } finally { placed.mockRestore(); }
     const [a, b] = [await rooms.kept('a'), await rooms.kept('b')];
     expect(JSON.stringify(b) === JSON.stringify(a)).toBe(true);
-    await rooms.hour('b');
+    await rooms.hour('b', 0);
     expect(JSON.stringify(await rooms.kept('a')) === JSON.stringify(a)).toBe(true);
     const digest = Digest.of(PlaySession.resume(await rooms.kept('b')).campaign);
     expect(digest).not.toBe(Digest.of(PlaySession.resume(a).campaign));
@@ -70,6 +68,22 @@ describe('two rooms opened in one generated country', () => {
       input: { sessionId: 'a' } }, { role: 'dm' }));
     expect(again).toEqual(expect.arrayContaining(['room read', 'restored', 'legal', 'frame']));
     expect(again.filter(s => ['drawing', 'written', 'kits', 'made', 'install', 'country'].includes(s))).toEqual([]);
+  }, 120000);
+  // The country past the march is drawn for whoever comes to it, and is that room's own (OR-12121).
+  it('are each in its own country once one has crossed into the next, and no command writes either again', async () => {
+    const [home] = shelf.countries as [string], stayed = await rooms.life('a'), before = rooms.installs('b');
+    const others = () => [home, 'a.json', rooms.installs('a')].map(f => shelf.written(f)), were = others();
+    GeneratedWorld.put(rooms.session('b'), 'edge_north');
+    await rooms.hour('b', 1);
+    const next = rooms.installs('b'), once = shelf.written(next);
+    expect(next).not.toBe(before);
+    await rooms.hour('b', 2);
+    expect([rooms.installs('b'), shelf.written(next), shelf.own('b.json'), others()]).toEqual([next, once, [], were]);
+    const crossed = await rooms.life('b');
+    expect(crossed[2].slice(stayed[2].length)).toEqual(expect.arrayContaining(['x0ym1', 'linkregionx0ym1']));
+    // Begun again from the files, each is as it was, never put down.
+    rooms.again();
+    expect([await rooms.life('a'), await rooms.life('b')]).toEqual([stayed, crossed]);
   }, 120000);
 });
 // A narrator shapes the country before it is drawn (CountryDesigns): previewed, then begun as previewed, its design
