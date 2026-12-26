@@ -50,7 +50,8 @@ describe('a fight told once on a phone', () => {
     expect(counted(shown)).toEqual(counted(whole));
   });
   it('draws its end once: how it ended and what it cost in Fresh, over the way on', () => {
-    const over = { ...frame, combat: { ...frame.combat!, outcome: 'victory', after: ['The rats break and run.'] } } as Frame;
+    const over = { ...frame, combat: { ...frame.combat!, outcome: 'victory', after: ['The rats break and run.'],
+      cost: ['Ilse unhurt'] } } as Frame;
     const { whole, shown, fresh } = phone(over);
     expect(fresh.join(' ')).toContain('The rats break and run.');
     expect(fresh.join(' ')).toContain('What it cost');
@@ -66,7 +67,8 @@ describe('a fight told once on a phone', () => {
     expect(fresh).toContain(onset);
     expect(counted(shown)).toEqual(counted(whole));
     // Over, its end is Fresh's, not how it began.
-    const over = { ...begun, combat: { ...begun.combat!, outcome: 'victory', after: ['The rats break and run.'] } } as Frame;
+    const over = { ...begun, combat: { ...begun.combat!, outcome: 'victory', after: ['The rats break and run.'],
+      cost: ['Ilse unhurt'] } } as Frame;
     expect(phone(over).fresh).not.toContain(onset);
     expect(counted(phone(over).shown)).toEqual(counted(phone(over).whole));
   });

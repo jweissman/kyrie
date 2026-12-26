@@ -425,7 +425,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const c = frame.combat!, began = prev?.began;
     const low = Object.fromEntries(c.allies.map(f => [f.id, Math.min(f.hp, prev?.low?.[f.id] ?? began?.[f.id] ?? f.hp)]));
     return { seen: (c.exchanges.at(-1)?.n ?? -1) + 1, first: false,
-      hp: Object.fromEntries([...c.foes, ...c.allies].map(f => [f.id, f.hp])), ...began ? { began } : {}, low };
+      hp: Object.fromEntries([...c.foes, ...c.allies].map(f => [f.id, f.hp])), ...began ? { began } : {}, low,
+      ...prev?.aim ? { aim: prev.aim } : {} };
   }
   private readonly failed = (error: unknown) => { this.setState({ pending: undefined, error: Failure.said(error) }); };
   // hand: chosen by the player's hand, which the engine refuses as the act just done, again back to back, unless again.

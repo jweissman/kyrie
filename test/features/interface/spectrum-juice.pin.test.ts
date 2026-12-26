@@ -51,7 +51,7 @@ describe('Interface › The Spectrum\'s creature and juice', () => {
   it('draws a foe by its kind\'s painting as a sprite, and marks the one the last exchange struck', () => {
     const foe = { id: 'rat', name: 'rat', line: '', hp: 2, maxHp: 4, mana: 0, maxMana: 0, statuses: [], acting: false,
       down: false, face: { id: 'rat', src: 'paintings/animals/rat.webp', medium: 'paintings/animals/rat.webp' } };
-    const combat = { turn: 3, foes: [foe], allies: [{ ...foe, id: 'ours', face: undefined }], exchanges: [{ n: 0,
+    const combat = { turn: 3, order: [], foes: [foe], allies: [{ ...foe, id: 'ours', face: undefined }], exchanges: [{ n: 0,
       text: 'A bite.', detail: '', round: 1, struck: [{ id: 'rat', amount: 2 }, { id: 'ours', amount: 3, heavy: true }] }] };
     const field = ZxSides.field(Fight.frame(combat as unknown as Frame['combat']));
     expect(field.foes[0]).toMatchObject({ sprite: 'paintings/animals/rat.webp', struck: { amount: 2 } });
