@@ -2214,9 +2214,9 @@ Source: asks/2026-12-25-friday-playtest.md. Adds to: DR-415, DR-035, DR-409, DR-
 
 A company told that its aim wants "more hands, or more seasoning, first" was told where neither is to be had, and led nowhere: 242 of sixteen hundred led moves. The lead's call, which can be taken back:
 
-- **The page leads, in this order,** to somebody here or known of who would come along and can be paid; to a room of the aim's own site known of and not yet seen, by ways that stand open and through nothing beyond the company, saying "There is more of the barrow under the beeches to be seen first." (put before other work the same evening, OR-11621); to another aim held that has a step to take, saying "There is other work in hand meanwhile."; and, out of the town with nothing further on, home, saying where hands and work are to be looked for. A room once seen is done with; with none left, the way past a band that holds it and that the company should beat is still the aim's way (OR-11622). Badly hurt, the rest or the bed comes before the room.
+- **The page leads, in this order,** to somebody here or known of who would come along and can be paid; to a room of the aim's own site known of and not yet seen, by ways that stand open, or past a snare that can be safely seen to, and through nothing beyond the company, saying "There is more of the barrow under the beeches to be seen first." (put before other work the same evening, OR-11621); to another aim held that has a step to take, the one that lies nearest the aim that waits first and one that leads out of the country after every one that does not (26 December, OR-11676), saying "There is other work in hand meanwhile."; and, out of the town with nothing further on, home, saying where hands and work are to be looked for. A room once seen is done with; with none left, the way past a band that holds it and that the company should beat is still the aim's way (OR-11622). Badly hurt, the rest or the bed comes before the room.
 - **The aim followed does not change.** It waits, and the page says that it waits. Trade-off: for a while the gold is of one aim and the aim's line of another; the page says so rather than setting down what the player chose.
-Source: the led lives' reading, 25 December (scripts/census/met-night.ts). Adds to: DR-416, DR-420. Capability: I-play/gold-thread.feature. Rows: OR-11106, OR-11544, OR-11621, OR-11622.
+Source: the led lives' reading, 25 December (scripts/census/met-night.ts). Adds to: DR-416, DR-420. Capability: I-play/gold-thread.feature. Rows: OR-11106, OR-11544, OR-11621, OR-11622, OR-11676.
 
 ### DR-424 · A fight that should be won comes before the aim's way past it · 2026-12-25 · active
 
@@ -2401,6 +2401,182 @@ A held decision shows the ready fighter and the leading threat. An order can be 
 threshold also offers rounds. A future contest between institutions needs its own actors and costs.
 
 Source: asks/2026-12-25-books-and-backstage.md. Adds to: DR-431, DR-378, DR-401. Capability: I-play/fights.feature. Rows: OR-11600, OR-11601, OR-10930.
+
+### DR-442 · A place the dead go to be paid · 2026-12-25 · active
+
+Design a place worse than the deeps, with evil felt at a distance and explicit advice to bring four to six
+adventurers of tenth level or higher. The builder's first proposal is [the Mint of the Dead](design/mint-of-the-dead.md).
+Give the players leave to turn back, cheat the garrison or lose everything to a device they could have tested.
+The fortress, tomb and tower are possible shapes. Try one circuit on paper first. The choice of Mint and the
+two extra adventurers serving at stations are reversible. The travelling company still holds four.
+
+Source: asks/2026-12-25-ultradungeon.md. Adds to: DR-258, DR-401, DR-403. Capability: II-world/deep-sites.feature. Rows: OR-11575, OR-11576, OR-11577.
+
+### DR-443 · A Great Work for each school and domain · 2026-12-25 · active
+
+Each wizard school and cleric domain gets a Great Work. The maker sets the law of the place and the country
+changes its shape. Each has at least thirty rooms with distinct challenges, abundant fights, traps and loot,
+and a mix of safe and dangerous caches. The builder's first plans reuse the royal precincts. A majority of
+the caches are clean. The counts and choice of precincts can change under play. Keep the earlier makers'
+history and the Chandler's Great Work. The first tabletop key and its limits are in [Great Works](design/great-works/README.md).
+
+Source: asks/2026-12-25-great-works.md. Adds to: DR-201, DR-401, DR-403, DR-442. Capability: II-world/deep-sites.feature. Rows: OR-11578.
+
+### DR-444 · The Mint marches on the towns · 2026-12-25 · active
+
+The first town offers an early road to the Mint. Give the expedition tools, spells and enemies of its own,
+conditional depths and an adversary who can send armies out into the country. Design other enduring seats
+of evil, including a company campus and a civic complex. The builder puts the first alarm at the court so
+that a traveller can hear the warning and go safely home.
+
+Source: asks/2026-12-25-mint-integration.md. Adds to: DR-442, DR-443. Capability: II-world/deep-sites.feature.
+
+### DR-445 · The Mint hunts the curious · 2026-12-25 · active
+
+Give the company clear warning to keep out. Let the enemy take up an ambush while a marvel, trick,
+puzzle or trap occupies the company. Unusual monsters belong here. The builder puts Explore in the
+undercroft, a draw from all beasts in the menagerie and a hunting pack behind each of four marvels.
+
+Source: asks/2026-12-25-mint-hunts.md. Adds to: DR-444, DR-381. Capability: II-world/deep-sites.feature.
+
+### DR-446 · A great work in each hex, bound to a person · 2026-12-25 · active
+
+The owner asks for several works in one world, ideally one hidden in each hex. Give the antagonist a tie to a
+person of that world and let the tie shape the work. Two works of the same sort should still play differently.
+
+Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-444, DR-445. Capability: II-world/deep-sites.feature.
+
+### DR-447 · A spell of each level in each arcane school · 2026-12-25 · active
+
+"Let's focus on arcane spells" and "a spell of each level". Each school has a cycle from cantrip to ninth level.
+~~These are Kyr spells. The trade-off is breadth in the dungeon while the inherited spells keep their own fidelity
+judgments.~~ (DR-460) Each spell must be available to its school and castable from a legal command with the right cost.
+Source: asks/2026-12-25-arcane-schools.md. Adds to: DR-325, DR-022. Capability: I-play/spellcasting.feature.
+
+### DR-448 · A prayer of each level for every domain · 2026-12-25 · active
+
+Give each faith in the catalog a cleric’s way and a cycle of prayers from cantrip to ninth level. A faith may
+already name its prayers by another word, as Order calls its prayers Law. Keep those names. Opening the remaining
+ways expands the choice at creation and changes some seeded clerics. Each way still has to serve a first outing.
+~~The new prayers are Kyr’s own, with the inherited spells judged separately.~~ (DR-460)
+Source: asks/2026-12-25-divine-domains.md. Adds to: DR-447, DR-022. Capability: I-play/spellcasting.feature.
+
+### DR-449 · An item cycle meets its test in play · 2026-12-25 · active
+
+The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.
+
+Source: asks/2026-12-25-content-cycles.md.
+
+### DR-450 · Compare Kyr spells with the SRD at the first slot · 2026-12-25 · active
+
+Name a spell for its effect or the thing it calls. Keep the image in the account. For the schools and domains,
+compare the cost of each effect with a spell a caster of that level can already cast. One save can halve a blow and
+prevent its other effect, even the loss of a ward. Keep the spell's id. A Kyr spell stays Kyr's in the concordance.
+The trade-off is a shorter name on the page and less certainty for a caster, especially against a group.
+See [the comparison](architecture/mission-22/beta/spell-levels.md).
+Source: asks/2026-12-25-spell-levels.md. Adds to: DR-022, DR-447, DR-448. Capability: I-play/spellcasting.feature.
+
+### DR-451 · Migrate spell families before inventing more · 2026-12-25 · active
+
+While SRD alignment remains open, start with the concordance. Prefer completing a family, correcting an inherited
+spell or clearing a rule that blocks several spells. Pair new invention with progress on migration. Count the spells
+that resolve by the SRD and those proved in play separately. A new name earns neither.
+Source: asks/2026-12-25-spell-migration.md. Adds to: DR-022, DR-168, DR-450. Capability: I-play/spellcasting.feature.
+
+### DR-452 · Three studies at each spell level · 2026-12-25 · active
+
+Give each school and domain three playable studies per level from Orsino or the SRD. Schools may teach a spell
+together. Keep its own school and list visible. Measure exact levels against the caster’s list and report spells
+borrowed from other lists separately. Use the same rule for the lesser and greater spell, limiting the lesser by
+time, targets or the strength of spell it can meet.
+Source: asks/2026-12-25-spell-studies.md. Adds to: DR-450, DR-451. Capability: I-play/spellcasting.feature.
+
+### DR-453 · Minor schools · 2026-12-25 · active
+
+Offer minor schools from the mage's page of arts at first level. Choosing a focus gives the mage a title.
+Keep a subschool on each spell, using the SRD heading where given. A subject can run across the major schools.
+Build each course out from a signature spell, with a playable lesson from cantrip to ninth level.
+Source: asks/2026-12-25-minor-schools.md. Adds to: DR-452. Capability: I-play/spellcasting.feature.
+
+### DR-454 · Shared spell lists · 2026-12-25 · active
+
+Fill the thinner lists first from Orsino and the SRD. Share a spell's effects across lists and keep the
+level of each list. Record the borrowed list and leave differences in resolution visible until play proves them.
+Source: asks/2026-12-25-spell-migrations.md. Adds to: DR-453. Capability: I-play/spellcasting.feature.
+
+### DR-455 · The false pay office · 2026-12-25 · active
+
+Let a company exploit the Mint’s law of wages once. Recalling a column relieves a town and adds the same
+soldiers to a vault. Let equipment, a spell or a fight decide the price of using the press.
+Source: asks/2026-12-25-false-pay.md. Adds to: DR-446. Capability: II-world/deep-sites.feature.
+
+### DR-456 · One SRD rule at a time · 2026-12-25 · active
+
+Take one engine blocker through a playable spell. Maze tests a full turn spent escaping a hold by
+an ability check. Only an effect that asks for the check gives its captive that chance.
+Source: asks/2026-12-25-maze.md. Adds to: DR-022, DR-454. Capability: I-play/spellcasting.feature.
+
+### DR-457 · Groups of spell targets · 2026-12-25 · active
+
+Prefer spells close to the source rules that share a small gap in the engine. For a group within
+thirty feet the player chooses the first foe. Fill the remaining places in the same battle zone,
+taking the smallest Hit Dice first when the spell counts dice. Show the group before the cast.
+Source: asks/2026-12-25-spell-groups.md. Adds to: DR-456. Capability: I-play/spellcasting.feature.
+
+### DR-458 · Arcane spell review · 2026-12-25 · active
+
+Give each arcane school a reviewer. Check the numbers, targets and effects of every spell,
+including the spells inherited from other lists. Prefer a catalog correction where the rules
+can already carry the spell. Prove changes to shared rules in play.
+Source: asks/2026-12-25-arcane-corrections.md. Adds to: DR-457. Capability: I-play/spellcasting.feature.
+
+### DR-459 · Clerical spell review · 2026-12-25 · active
+
+Review the prayers of each clerical domain on the same terms as the arcane schools in DR-458.
+Include shared versions and the prayers available to all clerics. Check targets, saves, numbers
+and conditions against the source, and exercise corrections in play.
+Source: asks/2026-12-25-divine-corrections.md. Adds to: DR-458. Capability: I-play/spellcasting.feature.
+
+### DR-460 · Source spells before new spells · 2026-12-25 · active
+
+Rebuild the cycles around SRD and Orsino spells. A specialist can study a spell of another school
+without changing the spell's own school. Keep original lessons for the minor schools, light, sound,
+dreams, the three lesser forms and the two calls of the Mint. A domain without a native cantrip
+teaches its first study. This changes the opening choices and gives up some unique prayers.
+Source: asks/2026-12-25-spell-pruning.md. Amends: DR-447, DR-448. Capability: I-play/spellcasting.feature.
+
+### DR-461 · Count SRD titles and prove shared rules in play · 2026-12-25 · active
+
+Give each unmapped title one first task. Count it once across lists. A mapped title may still need
+rules work. Start with stationary clouds that stay in a battle zone and affect its new occupants.
+The first exposure counts against the duration. Later exposures use round boundaries. Movement of
+a cloud and persistence outside battle remain open.
+Source: asks/2026-12-25-spell-engine.md. Adds to: DR-460. Capability: I-play/spellcasting.feature.
+
+### DR-462 · Follow a spell through the world · 2026-12-25 · active
+
+Prove travel with a company and a paid arrival. Give repairs a particular object and a visible
+change of state. Keep a weapon enchantment on the blade through a handoff and test it against
+a monster’s defences. A wand uses its own caster level in the field as in a fight.
+Source: asks/2026-12-25-field-magic.md. Adds to: DR-461. Capability: I-play/spellcasting.feature.
+
+### DR-463 · Three evocations at each level · 2026-12-25 · active
+
+Give each level of evocation three distinct spells an evoker can learn. Keep a reason to choose
+between them, including ways to protect a caster, change the light and answer one dangerous foe.
+Source: asks/2026-12-25-evocation.md. Adds to: DR-462. Capability: I-play/spellcasting.feature.
+
+### DR-464 · Choose metamagic when casting · 2026-12-25 · active
+
+Offer a different casting of a known spell through a feat and a higher slot. The choice belongs in the
+fight, and the cost and result must be visible before the spell is cast. The spell in the book stays the same.
+Source: asks/2026-12-25-metamagic.md. Adds to: DR-179. Capability: I-play/spellcasting.feature. Rows: OR-8184.
+
+### DR-465 · Review the whole wizard list · 2026-12-25 · active
+
+Compare each SRD wizard title with the arcane book. Count a shared spell when the wizard can
+learn it at the listed level. Prove the cast and record the limits of each adaptation.
+Source: asks/2026-12-25-arcane-migration.md. Adds to: DR-179. Capability: I-play/spellcasting.feature.
 
 ## Done
 

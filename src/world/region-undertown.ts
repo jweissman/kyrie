@@ -1,3 +1,4 @@
+import { MintSite } from './deep/mint';
 import { DeepCountries } from './deep/deep-country';
 import text from '../../data/generation/town/undertown.kyrt' with { type: 'text' };
 import { KyrTemplates, type KyrSection } from './kyr-template';
@@ -235,6 +236,10 @@ export class RegionUndertown {
       : this.vaulted(s, { w, site: site.name }),
       // The measures every deep site declares are the country's already when it has one of its own.
       ...deep,
+      ...wooded && s.cell !== undefined ? [ModuleSource.asserted({ generator: 'mint',
+        construct: 'Initially' }, 'mint_known', `t${s.cell}`)] : [],
+      ...wooded ? MintSite.lines(s, MintSite.neighbour(region),
+        `${region.world}:${RegionKey.town(region, s)}`) : [],
       ...KyrTemplates.group(this.template, 'glass', dreams, 'undertown'),
       ...wooded ? KyrTemplates.group(this.template, 'dragon', dreams, 'undertown') : [],
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
