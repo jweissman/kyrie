@@ -289,12 +289,12 @@ export class AbilityUse {
         amount = Math.floor(amount / 2); took = 'partial';
       }
     }
-    const sourceBound = effect.kind === 'apply'
-      && Effects.status(effect.status).stacking === 'source-refresh';
+    const sourceBound = effect.kind === 'apply' && Effects.status(effect.status).stacking === 'source-refresh';
     const effectContext = sourceBound && actor && !context.source ? { ...context,
       source: { id: `${actor.id}:${options.ability ?? 'hook'}`, kind: 'ability' as const } } : context;
     const start = context.events.length;
-    Effects.apply(landed, target, amount, effectContext);
+    const protect = took === 'partial' && effect.save?.leaveOne;
+    Effects.apply(protect ? { ...landed, leaveOne: true } : landed, target, amount, effectContext);
     ShakingOff.mark(effect, target, actor, { expressions, castingLevel: context.castingLevel });
     // Orsino's onHeal: the healer's own statuses answer its healing (a healer marked for judgment burns).
     if (effect.kind === 'heal' && actor) { AbilityUse.hooks(actor, 'onHeal', target, context); }

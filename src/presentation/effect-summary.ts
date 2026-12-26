@@ -4,6 +4,11 @@ import { Targeting } from '../rules/targeting';
 
 // The targets and saves of an ability belong to the whole sequence of effects.
 export class EffectSummary {
+  // The short effect template cannot express a group limit, alternate harm or a conditional escape.
+  static complex(ability: ArenaAbility): boolean {
+    return !!ability.spell?.sustain || ability.effects.some(e =>
+      e.group || 'against' in e || 'survive' in e || 'escape' in e || e.targetWithoutRace);
+  }
   // Whom an area catches where it is aimed (see Positions).
   static readonly areas: Record<Area, string> = {
     burst: 'everyone but you where it bursts, friend or foe',

@@ -16,11 +16,11 @@ export interface Spell {
   descriptors: string[]; levels: Record<string, number>; range: string;
   targets: string; duration: string; save: string; sr: string;
   // The spell its page says it functions like, while the pages are read (see SrdPages.inherit).
-  like?: string;
+  like?: string; healingLimit?: string;
   // How it is aimed, as its text says: an ordinary attack, a touch in melee, a ranged touch (a ray), or none.
   attack: 'none' | 'melee touch' | 'ranged touch' | 'attack';
   damage?: { dice: string; per?: 'level' | 'two levels'; max?: string; type: string; plus?: string };
-  heal?: { dice: string; plus?: string; max?: string };
+  heal?: { dice: string; per?: 'level'; plus?: string; max?: string };
 }
 export interface SrdFeat {
   name: string; types: string[]; prerequisites: string; repeatable: boolean; fighterBonus: boolean;
@@ -127,6 +127,8 @@ export class SrdPages {
         duration: SrdPages.said(ps, 'Duration'), save: SrdPages.said(ps, 'Saving Throw'),
         sr: SrdPages.said(ps, 'Spell Resistance'), attack: 'none' };
       Object.assign(spell, this.harm(body, spell.descriptors), { attack: SrdPages.aimed(body, spell) });
+      const cap = body.match(/maximum number of hit points restored to each creature is (\d+)/i);
+      if (cap) { spell.healingLimit = cap[1]!; }
       const like = body.match(/functions like ([a-z’' ]+?)(?:,| except|\.)/i)?.[1];
       return [[id, like ? { ...spell, like: like.toLowerCase() } : spell] as [string, Spell]];
     });
@@ -164,6 +166,10 @@ export class SrdPages {
           && /creature/i.test(s.targets) && s.attack === 'none') {
           s.attack = from.attack;
         }
+        if (from?.heal && s.healingLimit) {
+          s.heal = { ...from.heal, max: s.healingLimit };
+          delete s.healingLimit;
+        }
         if (from?.damage?.type === 'negative' && s.damage?.type === 'untyped') { s.damage.type = 'negative'; }
       }
     }
@@ -176,7 +182,8 @@ export class SrdPages {
     const said = body.split(/(?<=\.)\s+/)
       .filter(t => /touch attack/i.test(t) && !/opening|passage|arrow slit/i.test(t));
     if (/\bray/i.test(spell.targets) || said.some(t => /ranged touch attack/i.test(t))) { return 'ranged touch'; }
-    const harms = /^touch/i.test(spell.range) && !/harmless/i.test(spell.save) && /damage|negative energy/i.test(body);
+    const harms = /^touch/i.test(spell.range) && !/harmless/i.test(spell.save)
+      && !/^object touched$/i.test(spell.targets) && /damage|negative energy/i.test(body);
     return harms || said.some(t => /melee touch attack/i.test(t)) ? 'melee touch' : 'none';
   }
   static said(ps: string[], label: string): string {
@@ -184,6 +191,11 @@ export class SrdPages {
   }
   static harm(body: string, descriptors: string[]): Pick<Spell, 'damage' | 'heal'> {
     if (/you deal 1 point of damage/i.test(body)) { return { damage: { dice: '1', type: 'untyped' } }; }
+    const fixed = /(\d+) (hit )?points of damage per (?:caster )?level[^.]*maximum of (\d+) points/i.exec(body);
+    if (fixed) {
+      const scale = { dice: fixed[1]!, per: 'level' as const, max: fixed[3]! };
+      return fixed[2] ? { heal: scale } : { damage: { ...scale, type: /negative energy/i.test(body) ? 'negative' : 'untyped' } };
+    }
     const per = '(?: ?\\+ ?1 point per caster level \\(maximum \\+(\\d+)\\))?';
     const h = body.match(new RegExp(`cures? (\\d+d\\d+)(?:\\+(\\d+))? points of damage${per}`));
     const d = body.match(new RegExp('(\\d+d\\d+)(?: ?\\+ ?(\\d+))?(?: points?)?(?: of)? ?([a-z]+)? damage'

@@ -53,7 +53,7 @@ type EffectBody =
 // again: what it lays is saved against again on each turn its holder loses to it (see ShakingOff). lesser: a success
 // lays what it lays all the same, for so many rounds (the SRD's partial: Cause Fear's one round shaken).
 export type Save = { stat?: string; kind?: string; difficulty: Amount; success?: 'negate' | 'half'; again?: true;
-  lesser?: number };
+  lesser?: number; leaveOne?: true };
 // onResist: what a resisted spell save does to this damage. targetTrait: the effect only touches creatures with that
 // trait. targetWithoutTrait spares those bearing the trait. count: distinct living enemies drawn by
 // 'random enemies' (Orsino's randomEnemies), all of them if there are fewer. hitDice: how many Hit Dice

@@ -74,10 +74,11 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
     expect(live(t, /^Steal by/)).toEqual(['you cast Obscuring Mist · 1st-level slot']);
     // In a lens too, where the act is drawn by the row made for it (Doable.choice).
     const led = Object.values(t.glance.lenses).flatMap(l => [...l.promoted, ...l.rest])
-      .find(l => /^Read|stone/.test(l.label))!;
+      .find(l => /Read the letters|standing stone/i.test(l.label))!;
     expect(Doable.choice(t.glance, t.screen, led.choice, led)).toMatchObject({ cast: { brief: 'Comprehend Languages' } });
-    // What no prayer of the first level does stays shut.
-    expect([live(t, /^Heave the block/), live(t, /feel along the lid/i)]).toEqual([[], []]);
+    // The divine version of Detect Secret Doors can find the catch.
+    expect(live(t, /^Heave the block/)).toEqual([]);
+    expect(live(t, /feel along the lid/i)).toEqual(['you cast Detect Secret Doors · 1st-level slot']);
     await t.perform(rows(t, /^Steal by/).find(r => r.does)!.does!);
     expect(t.world.related('t__gone')).toHaveLength(1);
   });

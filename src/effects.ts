@@ -134,11 +134,11 @@ export class Effects {
   }
   // Harm that reaches a creature meets first what stands before its hit points, by its kind (Pools); a death dealt is
   // no harm, and nothing stands before it.
-  static hp(target: Fighter, amount: number, context: EffectContext, { healing = false, type, death }:
-    { healing?: boolean; type?: string; death?: true } = {}): { applied: number; kept: Kept } {
+  static hp(target: Fighter, amount: number, context: EffectContext, { healing = false, type, death, leaveOne = false }:
+    { healing?: boolean; type?: string; death?: true; leaveOne?: boolean } = {}): { applied: number; kept: Kept } {
     const kept = healing || death ? {} : Pools.take(target.statuses, amount, type);
-    const remaining = amount - Pools.total(kept);
-    const applied = healing ? Math.min(remaining, target.maxHp - target.hp) : Math.min(remaining, target.hp);
+    const limit = healing ? target.maxHp - target.hp : Math.max(0, target.hp - Number(leaveOne));
+    const applied = Math.min(amount - Pools.total(kept), limit);
     target.hp += healing ? applied : -applied;
     context.events.push({ type: healing ? 'heal' : 'damage', turn: context.turn,
       actor: Effects.sourceId(context), target: target.id, rolled: amount, amount: applied, hp: target.hp });
@@ -189,7 +189,7 @@ export class Effects {
       ? Effects.modifiers(target).reflectDamagePercent ?? 0 : 0;
     const back = Math.floor(mitigated.amount * share);
     const through = KindDefenses.braced(target, Math.floor(mitigated.amount * (1 - share)), context);
-    const { applied, kept } = Effects.hp(target, through, context, { type });
+    const { applied, kept } = Effects.hp(target, through, context, { type, leaveOne: !!hit.leaveOne });
     const event = context.events.findLast(e => e.type === 'damage');
     if (event?.type === 'damage') {
       event.rolled = rolled; event.damageType = type;
@@ -308,7 +308,7 @@ export class Effects {
   static raised<T extends { id: string }>(conditions: T[]): T[] {
     return conditions.filter(c => c.id !== RuleConstants.combat.ids.slain);
   }
-  static apply(effect: Effect, target: Fighter, rolled: number, context: EffectContext) {
+  static apply(effect: Effect & { leaveOne?: true }, target: Fighter, rolled: number, context: EffectContext) {
     const actor = context.actor;
     switch (effect.kind) {
       case 'defend': case 'attack': throw new Error(`${effect.kind} is resolved by AbilityUse`);

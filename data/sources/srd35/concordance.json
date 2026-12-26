@@ -668,7 +668,17 @@
   "glyph_of_warding": "test/arcane-corrections.test.ts",
   "meteor_swarm": "test/arcane-corrections.test.ts",
   "prismatic_spray": "test/arcane-corrections.test.ts",
-  "flare": "test/flare.test.ts"
+  "flare": "test/flare.test.ts",
+  "harm": "test/divine-corrections.test.ts",
+  "heal": "test/divine-corrections.test.ts",
+  "mass_heal": "test/divine-corrections.test.ts",
+  "create_darkness": "test/divine-corrections.test.ts",
+  "daylight": "test/divine-corrections.test.ts",
+  "holy_wrath": "test/divine-corrections.test.ts",
+  "sunburst": "test/divine-corrections.test.ts",
+  "bulls_strength_mass": "test/divine-corrections.test.ts",
+  "owls_wisdom_mass": "test/divine-corrections.test.ts",
+  "eagles_splendor_mass": "test/divine-corrections.test.ts"
  },
  "conversions": {
   "sound_burst": {
@@ -766,7 +776,6 @@
    "dc": "Willing allies make no save."
   },
   "mass_heal": {
-   "dice": "the SRD's ten hit points per caster level, capped at 250; the extracted Heal, Mass row does not carry its healing expression",
    "target": "the SRD's one or more creatures within close range; Kyr heals every ally in the encounter",
    "save": "harmless: Kyr applies the cure to willing company members; undead-specific harm is omitted",
    "dc": "harmless: none is made by willing allies"
@@ -784,7 +793,6 @@
    "dc": "harmless: none is made by a willing ally"
   },
   "bulls_strength_mass": {
-   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
    "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
    "dc": "harmless: none is made by willing allies"
   },
@@ -801,7 +809,6 @@
    "dc": "harmless: none is made by a willing ally"
   },
   "eagles_splendor_mass": {
-   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
    "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
    "dc": "harmless: none is made by willing allies"
   },
@@ -818,7 +825,6 @@
    "dc": "harmless: none is made by a willing ally"
   },
   "owls_wisdom_mass": {
-   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
    "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
    "dc": "harmless: none is made by willing allies"
   },
@@ -962,6 +968,10 @@
   },
   "chain_lightning_divine": {
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
+  },
+  "heal": {
+   "save": "Harmless cure on a willing ally. Offensive use against undead is omitted.",
+   "dc": "A willing ally makes no save."
   }
  },
  "lists": {

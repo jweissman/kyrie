@@ -29,6 +29,13 @@ export class Amounts {
   // refused rather than guessed at. Deem reads a bare "d6" as a word, so a catalog writes 1d6.
   static mean(amount: Amount | string, context: Context = {}): number {
     const text = CastingLevel.expand(typeof amount === 'string' ? amount : Amounts.text(amount));
+    // Half damage rounded down (Holy Smite). With at least one even-sided die the sum is odd
+    // exactly half the time, so rounding costs a quarter point on average.
+    const half = /^floor\(roll\((.+), (\d+)\) \/ 2\)$/.exec(text);
+    if (half && Number(half[2]) % 2 === 0 && !/\broll\(/.test(half[1]!) && !Amounts.dice(half[1]!).length) {
+      const count = Amounts.mean(half[1]!, context);
+      if (Number.isSafeInteger(count) && count >= 1) { return count * (Number(half[2]) + 1) / 4 - 0.25; }
+    }
     const match = Amounts.parse(text);
     if (match.failed()) { throw new Error(`Not a number or dice: ${text}`); }
     return (Amounts.semantics()(match) as unknown as MeanNode).mean(context);

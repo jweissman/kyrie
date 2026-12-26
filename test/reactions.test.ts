@@ -97,14 +97,21 @@ describe('flight, death and return', () => {
     Scene.use(battle, 'raise_dead', 'fallen');
     expect(battle.state.combatants.find(f => f.id === 'fallen')!.hp).toBe(40);
   });
-  it('gives a slain creature the save the death spell declares', () => {
-    const battle = Scene.battle([Scene.caster('priest', 'death'), Scene.wolf('wolf')]);
+  it('gives a creature the Fortitude save that Implosion declares', () => {
+    const battle = Scene.battle([Scene.caster('priest', 'implosion'), Scene.wolf('wolf')]);
     Scene.until(battle, 'priest');
-    const events = Scene.use(battle, 'death', 'wolf');
+    const events = Scene.use(battle, 'implosion', 'wolf');
     const save = events.find(e => e.type === 'save' && e.target === 'wolf');
     expect(save).toBeDefined();
     const wolf = battle.state.combatants.find(f => f.id === 'wolf');
     expect(save!.type === 'save' && save!.success ? wolf!.hp > 0 : (wolf?.hp ?? 0) === 0).toBe(true);
+  });
+  it('allows no save against a word of death within its hit point limit', () => {
+    const battle = Scene.battle([Scene.caster('priest', 'death'), Scene.wolf('wolf')]);
+    Scene.until(battle, 'priest');
+    const events = Scene.use(battle, 'death', 'wolf');
+    expect(events.some(e => e.type === 'save' && e.target === 'wolf')).toBe(false);
+    expect(battle.state.combatants.find(f => f.id === 'wolf')?.hp).toBe(0);
   });
   it('draws a chaos bolt\'s effect from the seed, the same way every time', () => {
     const run = () => {

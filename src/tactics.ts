@@ -49,7 +49,8 @@ export class Tactics {
   // The most an ability's harm comes to on one it falls on: its dice at their highest (3d6 is eighteen).
   static worst(ability: ArenaAbility, actor: Fighter, known = new Reckoned(actor)): number {
     return ability.effects.reduce((n, e) => n + (e.kind !== 'damage' && e.kind !== 'drain' || !e.amount ? 0
-      : known.highest(e.amount)), 0);
+      : e.kind === 'damage' && e.against ? Math.max(known.highest(e.amount), known.highest(e.against.amount))
+        : known.highest(e.amount)), 0);
   }
   // The most one blow of the actor's weapon comes to (a kind's routine, each of its weapons in turn): its dice at
   // their highest, a critical's addition and the strength or dexterity behind it (Fighting.weaponDamage), before the

@@ -15,6 +15,12 @@ import type { Effect } from 'kyr-lang';
 // their mean is worked out from the expression (never sampled), and listed rounded down as the SRD prints it; a kind
 // with them is a fixed stat block, which no level it is met at grows.
 describe('the mean of dice', () => {
+  it('takes the exact mean when half a roll of even-sided dice is rounded down', () => {
+    expect(Amounts.mean('floor(roll(1, 8) / 2)')).toBe(2);
+    expect(Amounts.mean('floor(roll(min(#level, 5), 8) / 2)', { level: 3 })).toBe(6.5);
+    expect(() => Amounts.mean('floor(roll(1, 7) / 2)')).toThrow();
+    expect(() => Amounts.mean('floor(roll(1d4, 8) / 2)')).toThrow();
+  });
   it.each([['3d8+4', 17.5, 17], ['2d12', 13, 13], ['1d6', 3.5, 3], ['2d6*2+1', 15, 15], ['4d8+11', 29, 29],
     ['(1d4+1)/2', 1.75, 1], ['10', 10, 10], ['1d2-1', 0.5, 1]])('%s is %d, listed %d', (dice, mean, listed) => {
     expect(Amounts.mean(dice)).toBe(mean);

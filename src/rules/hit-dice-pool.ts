@@ -46,7 +46,8 @@ export class HitDicePool {
       return targets.filter(t => SpellTargets.pick(grouped, actor, t.id, { fighters: [...fighters], area }).length > 0);
     }
     const ranged = ability.effects.length > 0
-      && ability.effects.every(effect => effect.targetHitDice || effect.targetHp || effect.targetWithoutStatus);
+      && ability.effects.every(effect => effect.targetHitDice || effect.targetHp || effect.targetWithoutStatus
+        || (area && (effect.targetTrait || effect.targetWithoutTrait || effect.targetWithoutRace)));
     if (!pool && !ranged) { return targets; }
     return targets.filter(target => {
       const caught = area ? Positions.caught(actor, target.id, area, fighters) : [target];

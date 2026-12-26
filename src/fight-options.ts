@@ -78,7 +78,9 @@ export class FightOptions {
   private static aimed(ability: ArenaAbility, actor: Fighter, fighters: Fighter[], reached?: Reached): Fighter[] {
     const selected = ability.effects.filter(effect => Targeting.selected(effect.target));
     // Whom each effect reaches, of the kind it needs (see Targeting.reach).
-    const reach = Targeting.reach(ability.effects, actor, fighters, reached);
+    // In a burst the primary damage may reach more creatures than a rider. Check the zone below.
+    const spread = Positions.area(ability) && ability.effects.every(e => Positions.spread(e));
+    const reach = Targeting.reach(spread ? [] : ability.effects, actor, fighters, reached);
     if (!reach) { return []; }
     // An area is aimed at a place a foe stands in, by the first foe there (see Positions).
     const targets = selected.length ? fighters.filter(t => selected.every(e => reach.get(e)!.has(t.id)))

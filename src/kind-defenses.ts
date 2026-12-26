@@ -18,7 +18,7 @@ export interface KindTold {
 // A blow as Effects.damage takes it: its amount and kind, what a critical added, and what its weapon carries.
 // triggers: false, its kind sets off none of the conditions it triggers (the SRD's harm: see Effect's).
 export interface Hit {
-  amount: number; type: string; critical?: number; tags?: string[]; triggers?: false; least?: true }
+  amount: number; type: string; critical?: number; tags?: string[]; triggers?: false; least?: true; leaveOne?: true }
 
 // A fighter's kind's typed defenses as a fight meets them (the SRD adaptation briefing, §3): what a blow carries to
 // them, and its kind's regeneration at the end of its turn. Its kind's fractions are summed into its modifiers with
@@ -52,8 +52,9 @@ export class KindDefenses {
       ...mends?.kind === 'regeneration' ? { mends: { stoppedBy: mends.stoppedBy ?? [] } } : {} };
   }
   // A harm's blow: its amount and kind, and whether its kind sets off what it triggers (see Effect's triggers).
-  static blow(e: Extract<Effect, { kind: 'damage' | 'drain' }>, amount: number, otherwise = 'physical'): Hit {
-    return { amount, type: e.damageType ?? otherwise, triggers: e.triggers };
+  static blow(e: Extract<Effect, { kind: 'damage' | 'drain' }> & { leaveOne?: true },
+    amount: number, otherwise = 'physical'): Hit {
+    return { amount, type: e.damageType ?? otherwise, triggers: e.triggers, leaveOne: e.leaveOne };
   }
   // A heavy blow met by a guard is turned (HeavyBlow).
   static braced(target: Fighter, amount: number, context: EffectContext): number {

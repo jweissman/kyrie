@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: Harm can leave a wounded defender standing
+    Spec: test/divine-corrections.test.ts
+    In: clerical prayers in the press
+    Test: a Will save against Harm preserves the last hit point
+
+  Scenario: Sunburst burns and blinds on one save
+    Spec: test/divine-corrections.test.ts
+    In: clerical prayers in the press
+    Test: one Reflex save halves Sunburst and preserves sight
+
+  Scenario: Holy Wrath depends on alignment
+    Spec: test/divine-corrections.test.ts
+    In: clerical prayers in the press
+    Test: Holy Wrath spares the good and blinds only evil creatures
+
   Scenario: A short light goes out on the road
     Spec: test/arcane-corrections.test.ts
     In: arcane spells in the field and the press

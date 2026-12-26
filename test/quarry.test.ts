@@ -116,6 +116,7 @@ describe('a warrior strikes the foe in front of them', () => {
   it('and an area is weighed by the worst its dice can do to a friend it catches', () => {
     const cleric = Q.content.character('cleric', 'cleric', 'fighters');
     const wrath = Content.abilities.find(a => a.id === 'holy_wrath')!;
-    expect(Tactics.worst(wrath, cleric)).toBe(18);
+    expect(Tactics.worst(wrath, { ...cleric, level: 8 })).toBe(32);
+    expect(Tactics.worst(wrath, { ...cleric, level: 15 })).toBe(40);
   });
 });

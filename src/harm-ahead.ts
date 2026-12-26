@@ -87,7 +87,8 @@ export class HarmAhead {
     const harm = this.ends(end => {
       let amount = Math.floor(this.known[end](SpellTargets.damage(e, this.target)) * harder);
       for (let i = 0; i < halves && end === 'least'; i++) { amount = Math.floor(amount / 2); }
-      return this.through(KindDefenses.blow(e, amount, e.kind === 'drain' ? 'necrotic' : undefined), end);
+      const through = this.through(KindDefenses.blow(e, amount, e.kind === 'drain' ? 'necrotic' : undefined), end);
+      return e.save?.leaveOne && end === 'least' ? Math.min(through, this.target.hp - 1) : through;
     });
     const times = Volley.of(e) ? this.known.highest(e.count!) : 1;
     return Array.from({ length: times }, () => ({ harm, sure }));

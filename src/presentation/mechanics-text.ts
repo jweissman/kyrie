@@ -63,7 +63,7 @@ export class MechanicsText {
     const spell = !ability.spell || elsewhere.kind ? [] : ability.spell.level ? [`${an} ${kind} spell of the ${Spellcasting.ordinal(level)} level.`]
       : [];
     // A power whose doing is the world's says what it is for (Empathy: "The feeling under what someone says").
-    const complex = ability.spell?.sustain || ability.effects.some(e => e.group || 'survive' in e || 'escape' in e);
+    const complex = EffectSummary.complex(ability);
     const summary = complex && ability.description ? ability.description : text ? `${this.capitalize(text)}.` : ability.description ?? ability.name;
     return { summary, details: [...details, ...spell, ...costs] };
   }
@@ -175,7 +175,7 @@ export class MechanicsText {
   // A save by the quality it rests on, as the character sheet says it: "a Wisdom save against 19 avoids it".
   // With null for the actor, the save its page's stat line names, which says which and against what.
   static save(save: Save, actor?: Record<string, number> | null): string {
-    const outcome = save.success === 'half' ? 'halves it' : save.lesser
+    const outcome = save.leaveOne ? 'halves damage and leaves at least one hit point' : save.success === 'half' ? 'halves it' : save.lesser
       ? `shortens it to ${save.lesser === 1 ? 'a round' : `${save.lesser} rounds`}` : 'avoids it';
     const quality = this.quality(save.stat ?? save.kind ?? 'magic');
     const again = save.again ? ', and is made again on each turn it holds, a success ending it' : '';

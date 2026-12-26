@@ -2419,6 +2419,13 @@ including the spells inherited from other lists. Prefer a catalog correction whe
 can already carry the spell. Prove changes to shared rules in play.
 Source: asks/2026-12-25-arcane-corrections.md. Adds to: DR-446. Capability: I-play/spellcasting.feature.
 
+### DR-448 · Clerical spell review · 2026-12-25 · active
+
+Review the prayers of each clerical domain on the same terms as the arcane schools in DR-447.
+Include shared versions and the prayers available to all clerics. Check targets, saves, numbers
+and conditions against the source, and exercise corrections in play.
+Source: asks/2026-12-25-divine-corrections.md. Adds to: DR-447. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
