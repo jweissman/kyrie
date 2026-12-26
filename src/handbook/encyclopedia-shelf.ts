@@ -107,6 +107,11 @@ export class EncyclopediaShelf {
 .books-three .card.big .card-emblem { width: 34px; grid-row: 2; align-self: center; }
 .books-three .card.big h2 { align-self: center; }
 .books-three .card.big :is(p, .n) { grid-column: 1 / -1; }
+@media (min-width: 641px) {
+  .books-three .card.big { grid-template-rows: auto auto 1fr auto; border-top: 3px double var(--rule); padding-top: 10px; }
+  .books-three .card.big .card-emblem, .books-three .card.big h2 { grid-row: 1; }
+  .books-three .card .frontispiece { grid-row: 2; max-height: 28vh; margin-block: 4px; }
+}
 .volume-title { display: grid; grid-template-columns: minmax(135px, 1fr) 2fr; align-items: center;
   gap: clamp(14px, 4vw, 54px); padding-block: 12px 18px; border-bottom: 3px double var(--rule); }
 .volume-title h1 { margin: 0; } .volume-title .lede { margin-block: 8px; }

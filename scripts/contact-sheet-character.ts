@@ -54,10 +54,15 @@ export class SheetCharacter {
       await cam.step('carries', `The inventory, ${caption}: worn and carried`, () =>
         d.page.locator('.inventory .body-plan').scrollIntoViewIfNeeded());
     }
+    const gear = list === 'carries' ? await d.page.locator('.gear-choice').first().getAttribute('data-choice') : null;
     await cam.step('menu-thing', `The character, ${caption}: one of it`,
       () => d.click(list === 'carries' ? '.gear-choice >> nth=0' : '.sheet-menu .choice-row >> nth=0'));
     await cam.step('menu-back', `The character, ${caption}: back at the first page`, async () => {
-      await d.key('Escape'); await d.key('Escape');
+      await d.key('Escape');
+      if (gear) {
+        await d.page.waitForFunction(id => document.activeElement?.getAttribute('data-choice') === id, gear);
+      }
+      await d.key('Escape');
     });
   }
   static async training(cam: SheetCamera, d: MonoDriver, caption: string) {

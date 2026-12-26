@@ -178,13 +178,9 @@
 :root [data-theme="folio"] .character :is(.profile-details, .study-spread, .training) { display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); align-items: start; }
 :root [data-theme="folio"] .character .member-profile > .head-of { padding: 8px 0 clamp(16px, 4vh, 36px); gap: clamp(16px, 3vw, 44px); }
-:root [data-theme="folio"] .character .member-profile .likeness { width: clamp(96px, 15vw, 196px); }
+:root [data-theme="folio"] .character .member-profile .head-of .likeness { width: clamp(88px, 13vw, 172px); }
 :root [data-theme="folio"] .character .member-profile .who { font-size: var(--fs-title); }
 :root [data-theme="folio"] .character .member-profile .hero-bars { margin-block: 8px; }
-@container folio (min-width: 680px) {
-  :root [data-theme="folio"] .character .member-profile .head-of.faced:has(.hero-bars) {
-    grid-template-columns: auto minmax(0, 1fr) auto; }
-}
 :root [data-theme="folio"] .character .portrait-words { max-width: 48ch; margin: .65em 0 0;
   font: italic 400 var(--fs-body)/1.4 var(--told); }
 :root [data-theme="folio"] .roster .member-hp { color: var(--dim); white-space: nowrap;

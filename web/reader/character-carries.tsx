@@ -3,6 +3,7 @@ import type { Section } from '../../src/presentation/choice-list';
 import type { WornSlot } from '../../src/presentation/worn-slots';
 import { Typography } from '../../src/presentation/typography';
 import { Words } from '../../src/presentation/words';
+import { CardFace } from './card-face';
 import { PackGrid, type PackChoice } from './pack-grid';
 import { Counted } from '../../src/counted';
 import { PackAlight } from '../../src/presentation/pack-alight';
@@ -39,7 +40,8 @@ export class CharacterCarries {
   // carried, with what is left of it), or nothing.
   static Cell({ slot: w, chosen, item }: { slot: WornSlot; chosen: boolean; item?: Screen['items'][number] }) {
     return <span className={`worn-thing${chosen ? ' chosen' : ''}`}><span className="slot">{w.slot}</span>
-      {item?.plate && !item.plate.card && <img className="slot-plate" src={item.plate.src} alt="" decoding="async" />}
+      {item?.plate && (item.plate.card ? <span className="slot-card"><CardFace.View picture={item.plate.card} /></span>
+        : <img className="slot-plate" src={item.plate.src} alt="" decoding="async" />)}
       {w.item && <span className="worn-name">{Typography.curl(Words.upper((item?.name ?? w.item.name).replace(/^(a|an|some) /i, '')))}</span>}
       {w.flame && <span className="flame">{w.flame.name}<small>{Typography.curl(w.flame.said)}</small></span>}</span>;
   }

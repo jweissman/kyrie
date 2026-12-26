@@ -40,13 +40,15 @@ export class CharacterPage {
             {m.likeness && <CharacterPage.Likeness frame={m.likeness} className="likeness" img="sat" />}
             <div className="who-is"><h2 className="who">{Typography.curl(m.name)}</h2>
               <p className="line-of">{Words.upper(m.line)}, level {m.level}</p>
-              {m.sheet?.persona?.like && <p className="portrait-words">{Typography.curl(m.sheet.persona.like)}</p>}
               {m.background && <p className="line-of">{Typography.curl(`Once ${Words.article(m.background.toLowerCase())}.`)}</p>}</div>
-            {!!m.sheet?.qualities.length && <ul className="hero-bars" aria-label="Attributes">{m.sheet.qualities.map(q =>
-              <HeroPage.Bar key={q.id} bar={Heroes.bar(q)} passive />)}</ul>}
+
           </header>
           <div className="profile-details"><section className="condition" aria-label="Condition">
-            <CharacterPage.Body member={m} /><CharacterPage.Stands app={app} screen={screen} />
+            <CharacterPage.Body member={m} />
+            {!!m.sheet?.qualities.length && <ul className="hero-bars" aria-label="Attributes">{m.sheet.qualities.map(q =>
+              <HeroPage.Bar key={q.id} bar={Heroes.bar(q)} passive />)}</ul>}
+              {m.sheet?.persona?.like && <p className="portrait-words">{Typography.curl(m.sheet.persona.like)}</p>}
+            <CharacterPage.Stands app={app} screen={screen} />
           </section><CharacterPage.Build member={m} /></div>
         </div>}
       </article>
