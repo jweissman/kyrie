@@ -67,10 +67,17 @@ export class AdventureLed {
   }
   // What a player chooses where the page leaves the choice to them, by its label.
   async choose(...labels: string[]): Promise<this> {
+    const from = this.journey.campaign.history.length;
     await this.journey.play(...labels);
+    this.record(from);
     this.player.glanced.look();
     return this;
   }
+  private record(from: number): void {
+    this.did.push(...this.journey.campaign.history.slice(from).map(e => this.own(e.action).replace(/\(.*$/, '')));
+  }
+  // Whether anybody has said this to the company.
+  heard(words: string): boolean { return this.journey.campaign.history.some(e => e.response?.includes(words)); }
   // Goes on by the page until this act is done, or this aim given, or it leads nowhere, or so many pages have gone.
   async until(act: string, most = 160): Promise<this> {
     for (let n = 0; n < most && this.journey.campaign.running && ![...this.did, ...this.aims].includes(act); n++) {
@@ -81,7 +88,7 @@ export class AdventureLed {
       if (/^Your aim waits (for its day|until)/.test(said) && !needs.has(this.player.glanced.glance.acts[0]?.why ?? '')) {
         await this.waited(AdventureLed.wait(said));
       } else if (!await this.player.step()) { break; }
-      this.did.push(...this.journey.campaign.history.slice(from).map(e => this.own(e.action).replace(/\(.*$/, '')));
+      this.record(from);
     }
     return this;
   }

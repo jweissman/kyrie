@@ -32,7 +32,7 @@ SITUATION tower-scene at tower_stair
 *The tower stair goes up in a tight stone spiral to a door at the top: oak, iron-bound, with a lock the size of a book. Somebody, long ago, has cut a cat-flap in the bottom of it.*
 ---
 SITUATION nexus-scene at nexus
-*The Nexus is a round room at the top of the tower with no windows and no furniture. In the middle of it a door stands by itself in a frame, with nothing behind it: you can walk round it. On this side it is a plain door of pale wood with a round boss in the middle, carved into a rose of four petals, and four hollows in the rose where petals should be. On the far side, when you walk round, it is the same door. A cat's dish stands by it, empty.*
+*The Nexus is a round room at the top of the tower with no windows and no furniture. In the middle of it a door stands by itself in a frame, with nothing behind it: a plain door of pale wood with a round boss in the middle, carved into a rose, and four hollows in the rose where petals should be. On the far side, when you walk round, it is the same door. A cat's dish stands by it, empty.*
 ---
 EVENT quance_study when hour(clock) >= 9 and hour(clock) < 17 and rectorFree() and not rectorAbout(quance) and not rectorAway(quance) and not at(quance, rector_study)
 (quance to rector_study)

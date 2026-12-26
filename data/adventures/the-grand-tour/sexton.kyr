@@ -19,7 +19,7 @@ Module sennet "The Grand Tour" {
     Requires holding(actor, eel_basket_kind) and not sextonFed(actor) and able(sexton).
     Time 1.
     On success { Spend eel_basket_kind from actor. Assert sextonFed(actor). Assert tolerates(sexton, actor). }
-    Result "You pull the sack off the creel and the eels go out into the green in a long bright rope, and the Sexton's head comes round faster than anything that size should move, and takes them, the whole rope, in three bites, and swallows; and then it lies looking at you with one round eye the size of a plate, as a dog looks at whoever has fed it, and does not move again while you are there.".
+    Result "You pull the sack off the creel and the eels go out into the green in a long bright rope, and the Sexton's head comes round faster than anything that size should move, and takes them in three bites, and swallows; and then it lies looking at you with one round eye the size of a plate, as a dog looks at whoever has fed it.".
   }
   // Ha'penny knows the rule, though not the reason; her grandmother knows both.
   Topic hapenny_why_turn with hapenny "Ask Ha'penny why the children ring the bell at the turn, and never between" when knows(actor, bell_ringers) once {

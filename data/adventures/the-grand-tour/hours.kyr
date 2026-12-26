@@ -25,14 +25,14 @@ Module sennet "The Grand Tour" {
     Requires state(black_square, sealed) and not squareRead(actor) and holding(actor, tally_rubbing) and holding(actor, pharos_rubbing).
     Time 8.
     On success { Assert squareRead(actor). }
-    Result "You spread them on the floor of the Nexus, one beside the other, the cloth from a stone bench on a headland and the paper from a bronze table on an island, and lay the black square's row of marks beside them. They are three copies of one thing. The keepers' strokes on the cloth are the marks on the square. The Prefect's numerals on the paper are the numerals the keepers used where they had them. Between them a person who has neither lore nor luck can read the square: HORARIUM, says the third notation; and what it says after is the number twelve, in a way you did not know a number could be said.".
+    Result "You spread them on the floor of the Nexus, one beside the other, the cloth from a stone bench on a headland and the paper from a bronze table on an island, and lay the black square's row of marks beside them. They are three copies of one thing. Between them a person who has neither lore nor luck can read the square: HORARIUM, says the third notation; and what it says after is the number twelve, in a way you did not know a number could be said.".
   }
   Action hire_scribes "Pay the Collegium of Measures' scribes to copy and read the square" at nexus {
     Description "Thirty coin, a day, and the Collegium of Measures knowing that something in the Nexus floor can be read.".
     Requires state(black_square, sealed) and not squareRead(actor) and quantity(actor, gold) >= 30.
     Time 144.
     On success { Decrease quantity(actor, gold) by 30. Assert squareRead(actor). Assert squareTalk(sennet_bay). }
-    Result "Two young Fellows with ink on their cuffs and a manner of enormous tact copy the plate on their knees for a day and a night, and read it out to you at dawn in a way that shows they have read it to each other all night. HORARIUM. They do not say what they think it is. They look at you as people look at the person who has just told them that a door in their own house leads somewhere.".
+    Result "Two young Fellows with ink on their cuffs and a manner of enormous tact copy the plate on their knees for a day and a night, and read it out to you at dawn. HORARIUM. They look at you as people look at whoever has just told them that a door in their own house leads somewhere.".
   }
   // 2. The measure. The square is cut with a scale along its edges: a unit the House has never used.
   Action measure_by_rod "Lay the dyke-reeve's rod along the edge of the black square" at nexus {
@@ -40,7 +40,7 @@ Module sennet "The Grand Tour" {
     Requires state(black_square, sealed) and not squareMeasured(actor) and holding(actor, sluice_rod).
     Time 2.
     On success { Assert squareMeasured(actor). }
-    Result "The rod's bronze shoe fits the notches along the square's edge as a key fits a lock. You did not expect that it would, and what you feel is not triumph, it is a kind of vertigo: that a reeve's rod in a village with a lime tree and a lake behind it is a measure in use on this floor, in this room, two hundred miles from the dale. The notches match to the last. Whoever cut them did not stop at a dale.".
+    Result "The rod's bronze shoe fits the notches along the square's edge as a key fits a lock. A reeve's rod from a village with a lime tree is a measure in use on this floor, two hundred miles from the dale. The notches match to the last. Whoever cut them did not stop at a dale.".
   }
   Action measure_by_table "Read the black square's scale against the Prefect's table" at nexus {
     Description "The Aeneans wrote the unit down, in numerals, in a lamp-room on an island.".
@@ -96,7 +96,7 @@ Module sennet "The Grand Tour" {
     Requires state(black_square, sealed) and squareRead(actor) and squareMeasured(actor) and squareVouched(actor).
     Time 3.
     On success { Assert state(black_square, unsealed). Assert befell(slack_opened). }
-    Result "You lay your hands on the square where the notches meet. It does not open as a door opens. It stops being a floor. A line of light runs round its four edges like the line round a page when the page is held up to a lamp, and the square swings down and away, and under it a black stair goes down into a pale and level light. The hum has stopped. In the quiet you can hear, from a very long way below, the sound of a ship's bell being struck, once, and then again, exactly eleven times.".
+    Result "You lay your hands on the square where the notches meet. It stops being a floor. A line of light runs round its four edges, and the square swings down and away, and under it a black stair goes down into a pale and level light. The hum has stopped. From a very long way below comes a ship's bell, struck exactly eleven times.".
   }
   Passage square_way "the black stair" is shaft between nexus and shaft_head opening when state(black_square, unsealed) "".
   // ── The Slack ────────────────────────────────────────────────────────────────────────────────────────────────────

@@ -34,7 +34,7 @@ Module sennet "The Grand Tour" {
     Grave "The Door of Doors has not been opened in two hundred years. Opened, it is open.".
     Time 1 minute.
     On success { Assert doorOpen(sennet_bay). Assert roseMade(sennet_bay). Set openedAt(sennet_bay) to watch(clock). }
-    Result "You put your hand on the boss and turn it, and it turns, the four petals going round together like the hands of a clock, and the Door of Doors opens. On the other side of it there is no room. There is everywhere. You see the coast road, and the Glass Market, and the Hour Court burning, and the inside of the Slow Assembly, and the eyrie of the North Wind, and a street in a town a long way off where it is raining, and a kitchen you have never seen with a woman in it singing, and a beach, and the moon, close: a low glass city in dust, a dark green craft with six blank lamps, and a long-legged figure bent over an open panel. All of them are there at once and each is the only one, and the wind of all of them comes through the doorway into the Nexus and lifts your hair.".
+    Result "You turn the boss, the four petals going round together like the hands of a clock, and the Door of Doors opens. On the other side of it there is everywhere. You see the coast road, and the Glass Market, and the Hour Court burning, and the inside of the Slow Assembly, and the eyrie of the North Wind, and a street in a town a long way off where it is raining, and a kitchen you have never seen with a woman in it singing, and a beach, and the moon, close: a low glass city in dust, a dark green craft with six blank lamps, and a long-legged figure bent over an open panel. All of them are there at once and each is the only one, and the wind of all of them comes through the doorway into the Nexus and lifts your hair.".
   }
   Observe door_open at nexus when doorOpen(sennet_bay) "The Door of Doors stands open in the middle of the round room, and through it, everywhere: the coast road, the Hour Court, a beach, the moon's low glass city, and a dark green ship at its edge, six lamps blank while a long-legged figure works at an open panel. A kitchen with a woman singing. A wind comes through it that smells of every weather.".
   Observe door_shut at nexus when not doorOpen(sennet_bay) and socketCount(nexus) >= 1 "Petals set in the rose of the Door of Doors: {socketCount(nexus) in words} of the four.".
@@ -43,7 +43,7 @@ Module sennet "The Grand Tour" {
     Requires doorOpen(sennet_bay) and not firstThrough(actor) and not rectorThrough(quance).
     Time 1 minute.
     On success { Assert firstThrough(actor). Assert doorward(actor). Set firstAt(actor) to watch(clock). }
-    Result "You step through, and for a moment you are everywhere, and it is not like anything; it is like being a door. Then you think of the Nexus, because it is the last place you were, and you are standing in it again with the wind of everywhere at your back, and you are the first person in two hundred years to have done that, and you know, without anybody telling you, that the Door knows you now. That it will open for you on anywhere you have stood. And that any door in the world, knocked on three times by you, will open on this room.".
+    Result "You step through, and for a moment you are everywhere; it is like being a door. Then you think of the Nexus, and you are standing in it again with the wind of everywhere at your back, the first person in two hundred years to have done that, and you know that the Door knows you now. That it will open for you on anywhere you have stood. And that any door in the world, knocked on three times by you, will open on this room.".
   }
   // The Doorward's door: from the Nexus to any town square or street the company has stood in; and
   // back, from anywhere indoors, by knocking.
@@ -65,7 +65,7 @@ Module sennet "The Grand Tour" {
     Requires travelsWith(chert, actor) and state(tower_lock, locked).
     Time 1 minute.
     On success { Assert state(tower_lock, open). }
-    Result "Chert looks at the cat-flap, and at you, and says that he has been waiting six hundred and forty years for somebody to ask him to do something disreputable. He rolls through it, flap and all. There is a long pause, and the sound of a small stone person climbing a large wooden door, and then the bolt goes back with a clank, and the tower door swings open on the round room, and Chert, hanging off the bolt by both arms, says, 'There's a cat's dish.'".
+    Result "Chert looks at the cat-flap, and at you, and says that he has been waiting six hundred and forty years for somebody to ask him to do something disreputable. He rolls through it, flap and all. There is the sound of a small stone person climbing a large wooden door, and the tower door swings open, and Chert, hanging off the bolt by both arms, says, 'There's a cat's dish.'".
   }
   Observe keel_feel at keel when state(keel_rose, set) and not knows(party, keel_petal) "There is something set in the rock at the end of the ledge. You can feel the wind of it from here." teaches keel_seen.
   Discovery keel_seen "Something is set in the rock at the end of the ledge under Cloudgate, and a cold wind pours out of it downward.".
@@ -81,7 +81,7 @@ Module sennet "The Grand Tour" {
     Requires state(keel_rose, set) and carries(actor, made_petal) and not giftRenewed(sennet_bay).
     Time 1 minute.
     On success { Assert state(keel_rose, replaced). Spend made_petal_kind from actor. Give air_petal to actor. Assert petalTaken(air_petal). Assert madeSet(sennet_bay). }
-    Result "You have to do it in one movement, the old out and the new in, with your hands numb and your heart going. For the length of a breath the wind stops and the hill leans on nothing, and the ledge tilts under you, and somewhere above you a great many plates fall off a great many dressers. Then the Lamp Street petal takes the weight, and the wind comes out of it, steady, cold, smelling of snow; and Cloudgate holds. In your other hand the true petal pulls upward, toward home.".
+    Result "You do it in one movement, the old out and the new in, with your hands numb. For the length of a breath the wind stops and the hill leans on nothing, and the ledge tilts under you, and somewhere above you a great many plates fall off a great many dressers. Then the Lamp Street petal takes the weight, and the wind comes out of it, steady, cold, smelling of snow; and Cloudgate holds. In your other hand the true petal pulls upward, toward home.".
   }
   Relation landedTold(place).
   Relation whelmCrushed(place).

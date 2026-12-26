@@ -131,8 +131,8 @@ MRS BRANNAGH. Somebody to see you, sir.
 ---
 SITUATION hall-stair at carth_hall
 > [id stair_ten] [when tolerates(gervase, party) and hour(clock) >= 2 and not (hour(clock) >= 22) and not gervaseTold(gervase) and not carthReunited(carth)] Sit on the stair until Sir Gervase comes down
-*The clocks say two. Mrs Brannagh makes up both fires, and makes them up again.*
-(Time until hour 22.)
+*The clocks say two. Mrs Brannagh makes up both fires, and lets you carry the coals.*
+(Time until hour 22.) (Increase brannaghTrust(brannagh) by 1.)
 > [id stair_two] [when gervaseTold(gervase) and (hour(clock) >= 22 or hour(clock) < 2) and not at(nan, crescent) and not carthReunited(carth) and not nanFled(nan)] Sit on with Sir Gervase until the knock
-*Neither of you speaks again.*
-(Time until hour 2.)
+*Neither of you speaks again. Mrs Brannagh brings you both a shawl.*
+(Time until hour 2.) (Increase brannaghTrust(brannagh) by 1.)

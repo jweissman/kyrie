@@ -18,7 +18,7 @@ Module sennet "The Grand Tour" {
     Description "A long stair, and the light at the top growing gold. The Count will have its interest.".
     Time interestOwed(actor).
     On success { Retract at(actor, shaft_head). Assert at(actor, nexus). Assert tariffed(actor). Set interestOwed(actor) to 0. }
-    Result "You climb. It is a very long stair and it takes the whole of the afternoon, and when you come out into the Nexus there are lamps lit that were not lit when you went down, and Mr Threlkeld is sitting on the stair of the tower with his hat in his lap, looking at the black square as if it had been rude to him.".
+    Result "You climb. It takes the whole of the afternoon, and when you come out into the Nexus the lamps are lit, and Mr Threlkeld is sitting on the tower stair with his hat in his lap, looking at the black square as if it had been rude to him.".
   }
   Rule slack_interest when tariffed(party) and at(party, nexus) and slackWatches(party) > 0 and not interestPaid(party)
     says "The lamps are lit in the House, and the porter says it is the third morning since you went in. He is not entirely sure what he means by it. In the Nexus the cold of the black square comes up through your boots, and you have the feeling of having been tallied." {
@@ -46,7 +46,7 @@ Module sennet "The Grand Tour" {
   Initially Assert allowed(sabe).
   Observe quartermaster_scene at hours_quay when not faceGiven(party) "At the head of the gangway stands a tall grey figure with its long arms at its sides and a smooth blank oval where a face should be. It does not move. It has been waiting a very long time and gives no sign of having minded.".
   Topic sabe_slack with sabe "Ask Captain Sabe where the ship is" when secondBell(actor) once {
-    Says "Sabe does not answer at once. He gets up, which takes him a while, and walks you to the lee rail, and stands with you looking at the low place in the sky where the ruling thins. 'She carries what would not divide,' he says at last. 'That is all of it that can be said in a sentence.' He nods at the sky, and lets you look.".
+    Says "Sabe gets up, which takes him a while, and walks you to the lee rail, to the low place in the sky where the ruling thins. 'She carries what would not divide,' he says at last. 'That is all of it that can be said in a sentence.' He nods at the sky, and lets you look.".
     On discuss { Assert counted(actor). }
   }
   Topic sabe_roll with sabe "Ask Captain Sabe about the names on the ship's roll" when counted(actor) once {
@@ -86,7 +86,7 @@ Module sennet "The Grand Tour" {
     Requires at(quartermaster, site) and memberOf(carrier, actor) and awake(carrier) and (holding(actor, keeper_mask) or holding(actor, keeper_face)) and not faceGiven(actor).
     Time 3.
     On success { Assert faceGiven(actor). Assert at(quartermaster, rem_deck). Increase trust(actor) by 3. }
-    Result "The Quartermaster does not move as you lift the grey face to it. Then it takes the face in both hands as one takes a sleeping child, and sets it where a face goes, and there is a sound like a very small bell, and the figure straightens by an inch, and turns its head, and sees the ship it has been standing at the foot of since before there was a Watch. The Quartermaster goes up the gangway and takes the deck.".
+    Result "The Quartermaster takes the face in both hands as one takes a sleeping child, and sets it where a face goes, with a sound like a very small bell, and turns its head, and sees the ship it has been standing at the foot of since before there was a Watch. The Quartermaster goes up the gangway and takes the deck.".
   }
   // ── The surety ──────────────────────────────────────────────────────────────────────────────────────────────────
   // Whoever stands surety is binding the House above, or a House, to keep. There are three kinds a company may have, and
@@ -96,7 +96,7 @@ Module sennet "The Grand Tour" {
     Requires knows(actor, surety_asked) and holding(actor, collegium_letter) and not surety(actor) and not boarded(actor).
     Time 3.
     On success { Assert surety(actor). Assert harboured(remainder). Assert befell(remainder_harboured). }
-    Result "You read Halm's letter aloud to the Reckoner of the Remainder, and she listens with her chin on her hands, and at the end says: 'It says a friend of working things. It does not say he can feed twenty-two people for a winter.' 'No,' you say. 'But it says he will try.' Tamsin Quaye laughs, once, and picks up a bead, and puts it down in a different place. The pin on the chart moves.".
+    Result "You read Halm's letter aloud to the Reckoner of the Remainder, and she listens with her chin on her hands, and at the end says: 'It says a friend of working things. It does not say he can feed twenty-two people for a winter.' 'No,' you say. 'But it says he will try.' Tamsin Quaye laughs, once, and moves a bead. The pin on the chart moves.".
   }
   Action surety_writ "Stand surety for the Remainder in the Prefect's formula: custodia, not dominium" at rem_count {
     Description "A keeping and not an ownership: the House above will keep what the Watch keeps, and not claim it.".
@@ -165,7 +165,7 @@ Module sennet "The Grand Tour" {
   // The hour with nobody to ask: the Watch is at its work, and the company sees something of the ship and is not told.
   Relation railSeen(group).
   Rule rail_unasked at rem_deck when onboard(party) and not secondBell(party) and watch(clock) >= boardedAt(party) + 2 and not railSeen(party)
-    says "Along the lee rail someone has set out a row of shallow dishes, and in each a heap of something grey and fine as flour. A woman goes down the row with a feather, drawing in every heap a short straight line, and when she has done the last she stands back to wait. The first heap is smoothing itself flat again, slowly, from the edges in. She draws her line in it a second time. At the hatch a man has a hand lifted to his brow, as if for a sail, and is looking at the low place in the sky where the ruling thins. You ask him. He lowers his hand and goes below. Whatever it is, you will have to look at it without being told." {
+    says "Along the lee rail someone has set out a row of shallow dishes, and in each a heap of something grey and fine as flour. A woman goes down the row with a feather, drawing in every heap a short straight line. Behind her the first heap is smoothing itself flat again, from the edges in. At the hatch a man has a hand lifted to his brow, as if for a sail, and is looking at the low place in the sky where the ruling thins. You ask him. He goes below." {
     Assert railSeen(party).
   }
   Rule second_bell at rem_deck when onboard(party) and secondBell(party) and not belled(party)
@@ -185,7 +185,7 @@ Module sennet "The Grand Tour" {
   Item tally_stick "a Watch's tally-stick" is watch_tally at offstage owned by tamsin.
   Relation tallyCut(group).
   Topic tamsin_tally with tamsin "Ask Tamsin Quaye whether someone could carry the Watch's asking" when knows(actor, lamp_lent) and not tallyCut(tamsin) once {
-    Says "'Asking,' says Tamsin Quaye, and puts down the rod. 'We have said for generations that it would be asked for when the man with the question mark came back. I think he did not come back. I think the island has the lamp.' She takes a stick of grey wood from the table and a knife and cuts a row of notches in it, steady, and stops in the middle of a stroke. 'This is how the Watch asks. They have the other half of it on the wall. Do not tell them it is urgent. They have kept it a long time, and they will be afraid.'".
+    Says "'Asking,' says Tamsin Quaye, and puts down the rod. 'We have said for generations that it would be asked for when the man with the question mark came back. I think he did not come back. I think the island has the lamp.' She cuts a row of notches in a stick of grey wood, and stops in the middle of a stroke. 'This is how the Watch asks. They have the other half of it on the wall. Do not tell them it is urgent. They have kept it a long time, and they will be afraid.'".
     On discuss { Give tally_stick to actor. Assert tallyCut(tamsin). }
   }
   Place nowhere_slack "nowhere" is room within descent.
@@ -220,7 +220,7 @@ Module sennet "The Grand Tour" {
     Requires at(divider, site) and knows(actor, tern_sentence) and not turned(actor).
     Time 2.
     On success { Assert turned(actor). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack). Retract at(tern, rem_hold). Assert at(tern, nowhere_slack). }
-    Result "You say it. The Divider listens with its head on one side. Its lines begin to slow; at the last it opens its hands. You say the question. It takes the sentence out of the air as a priest takes a wafer, and goes down the gangway with it carefully, as if carrying water. Below, in the hold, a grey tern in a wicker cage opens its beak and nothing comes out of it at all.".
+    Result "The Divider listens with its head on one side, and its lines slow, and it opens its hands. You say the question. It takes the sentence out of the air as a priest takes a wafer, and goes down the gangway with it as if carrying water. Below, in the hold, a grey tern in a wicker cage opens its beak and nothing comes out of it at all.".
   }
   Relation stilled(entity).
 }

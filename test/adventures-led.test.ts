@@ -24,6 +24,13 @@ const led: Led[] = [
     until: ['oyelle_hers'], did: ['fill_ledge', 'pour_with'], reached: ['her_rain'],
     first: ['gourd_ask', 'gourd_take', 'gourd_see', 'gourd_tobi', 'gourd_fill'],
     last: ['gourd_down', 'gourd_pour', 'gourd_wait', 'gourd_rain', 'gourd_told'] },
+  // To the fourth night, when Cloudgate drinks to the hill's lifting; and it can come down again from where that ends.
+  { adventure: 'the-grand-tour', from: 'the coast road', to: 'the North Wind, who gives a feather for his answer',
+    until: ['tramontane_feather'], did: ['stairs_wait', 'perrin_goes_up', 'imogen_candles', 'imogen_go_up'], reached: [],
+    first: ['fall_ask', 'fall_penny', 'fall_bylaw', 'fall_present', 'fall_why', 'fall_back', 'fall_supper', 'fall_breath',
+      'fall_guards', 'fall_table', 'fall_mercy', 'fall_perrin'], last: ['fall_tell', 'fall_come', 'fall_stairs',
+      'fall_hill', 'fall_coffin', 'fall_letters', 'fall_guest', 'fall_candles', 'fall_sorry', 'fall_wind', 'fall_feather'],
+    offers: 'To the Gallery of Winds' },
   // Its ending is told at six in the evening, some hours after the last of them is spoken to.
   { adventure: 'stillhours', from: 'the forest road', to: 'Edda Wendle, who offers the first door\'s step',
     until: ['edda_shore'], did: ['edda_go', 'haber_fund'], waits: '=+27', reached: ['both'],
@@ -42,6 +49,19 @@ const led: Led[] = [
     first: ['song_hire', 'song_mabin', 'song_cleat', 'song_board', 'song_supper', 'song_bartle', 'song_tune'],
     last: ['song_water', 'song_sing', 'song_ninth', 'song_ask', 'song_home', 'song_told', 'song_table'] },
 ];
+// The lesser ends of them, where the company goes its own way at some point (what it plays there), and what the same
+// person says to it then.
+const otherwise = [
+  { adventure: 'raingourd', way: 'fills the gourd from the pool', from: 'oyelle_carry', plays: ['>praingourd__pool',
+    'Fill the gourd from the pool', '>praingourd__waterfront', 'Pour the gourd out'], to: 'oyelle_goat', says: 'Goat' },
+  { adventure: 'raingourd', way: 'does not ask Oyelle down', from: 'oyelle_carry', plays: ['>praingourd__cove', 'Talk to Tobi',
+    'ledge behind the falls', 'Ask him to come with you', '>praingourd__pool', 'Follow Tobi in', '>praingourd__waterfront',
+    'Pour the gourd out'], to: 'oyelle_heard', says: 'I heard it come down' },
+  { adventure: 'tailrace', way: 'leaves the calf in the race', from: 'calf_see', plays: ['=day 4 09:00', '>ptailrace__yard',
+    'whether the wheel will turn'], to: 'agnel_lost', says: 'I grind with my back to it' },
+  { adventure: 'warmwall', way: 'leaves the wall standing', from: 'wall_tell', plays: ['=day 3 21:30'], to: 'maud_even',
+    says: 'Even' },
+];
 describe('a company led by the page alone', () => {
   for (const c of led) {
     it(`is carried through ${c.adventure} from ${c.from} to ${c.to}`, async () => {
@@ -53,6 +73,14 @@ describe('a company led by the page alone', () => {
       expect(on.reached).toEqual(c.reached);
       expect(on.aimless).toBeLessThanOrEqual(1);
       if (c.offers) { expect(on.journey.offers(c.offers)).toBe(true); }
+    }, 120000);
+  }
+  for (const c of otherwise) {
+    it(`is answered for it in ${c.adventure} where it ${c.way}`, async () => {
+      const on = await (await AdventureLed.start(c.adventure)).until(c.from);
+      await (await on.choose(...c.plays)).until(c.to);
+      expect(on.did).toContain(c.to);
+      expect(on.heard(c.says)).toBe(true);
     }, 120000);
   }
 });

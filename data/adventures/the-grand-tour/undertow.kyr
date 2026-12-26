@@ -46,7 +46,7 @@ Module sennet "The Grand Tour" {
     Resolve check(actor, lockwork, dc_fair).
     On success { Assert engineRunning(sennet_bay). Set engineSince(sennet_bay) to watch(clock). Assert startedAlone(actor). }
     On failure { Assert engineFailed(actor). }
-    Result "It takes you an hour, in the green light, along the black shafts with your hands, before you find it: a pawl, as long as your arm, holding the whole wheel against the tide, as a finger holds a door. You lift it. The sea takes the wheel. It goes over with a sound you feel in your teeth, and the paddles come up out of the pit streaming, and the white lamps of the Undercroft go out, row by row, all the way along, as if somebody were walking along them with a snuffer.".
+    Result "It takes you an hour, in the green light, to find it: a pawl, as long as your arm, holding the whole wheel against the tide, as a finger holds a door. You lift it. The sea takes the wheel. It goes over with a sound you feel in your teeth, and the paddles come up out of the pit streaming, and the white lamps of the Undercroft go out, row by row, all the way along, as if somebody were walking along them with a snuffer.".
     Otherwise "You find a dozen things that might be the catch, and none of them is, and the wheel stands in its pit, enormous and patient, and does not turn.".
   }
   Relation startedAlone(group). Relation engineFailed(group).
@@ -62,6 +62,6 @@ Module sennet "The Grand Tour" {
     Requires engineRunning(sennet_bay).
     Time 3.
     On success { Assert at(actor, nexus). Assert openedBelow(sennet_bay). Assert doorOpen(sennet_bay). Set openedAt(sennet_bay) to watch(clock). }
-    Result "The cage goes up. It goes up through black rock for a long time, out of the water and into air, cold, then dry, rattling, with the chain running somewhere beside you and the tide working the whole of it from below like a heart; and stops; and the roof of the cage opens like a hatch, and you climb out of the floor of a round room at the top of a tower, beside a door standing by itself with nothing behind it. As you watch, the Door of Doors swings open on its own, pushed from below by the whole weight of the sea, and on the other side of it there is everywhere.".
+    Result "The cage goes up. It goes up through black rock for a long time, out of the water and into air, with the tide working the whole of it from below like a heart; and stops; and the roof of the cage opens like a hatch, and you climb out of the floor of a round room at the top of a tower, beside a door standing by itself with nothing behind it. As you watch, the Door of Doors swings open on its own, pushed from below by the whole weight of the sea, and on the other side of it there is everywhere.".
   }
 }

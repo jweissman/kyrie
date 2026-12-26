@@ -10,7 +10,7 @@ Module sennet "The Grand Tour" {
   Measure words(place). Relation motionCarried(place). Relation sat(group). Relation dugOut(group).
   Initially Set words(assembly) to 0.
   Topic speaker_asked with speaker "Ask the Speaker of the Slow Assembly what it is saying" when true once {
-    Says "The Speaker does not stop. Nothing stops in the Assembly. But after a while, a long while, a small pebble on the bottom tier rolls down to your feet and says, in a voice like gravel in a bucket, very fast: 'It's reading the motion. The second reading. That the Assembly consider whether to consider the return of the petal to the House of Doors. It's got to the petal to the House.' The pebble sighs. 'It started the second reading in your year Ten-Ninety. It'll say of tomorrow, by your sun. Doors the day after. Then it puts the question, and they'll say yes, they always say yes, they're only careful.' It looks up at you. 'If you sat through it, you'd be the petitioner. They'd give it you. Two days.' It looks round at the tiers. 'Two days! I can't bear it. I'm Chert.'".
+    Says "The Speaker does not stop. But after a long while a small pebble on the bottom tier rolls down to your feet and says, in a voice like gravel in a bucket, very fast: 'It's reading the motion. The second reading. That the Assembly consider whether to consider the return of the petal to the House of Doors. It's got to the petal to the House.' The pebble sighs. 'It started the second reading in your year Ten-Ninety. It'll say of tomorrow, by your sun. Doors the day after. Then it puts the question, and they'll say yes, they always say yes, they're only careful.' It looks up at you. 'If you sat through it, you'd be the petitioner. They'd give it you. Two days.' It looks round at the tiers. 'Two days! I can't bear it. I'm Chert.'".
     On discuss { Assert knows(actor, motion_known). }
   }
   Discovery motion_known "The Slow Assembly is reading the motion that it consider whether to consider the return of the petal to the House of Doors, a word a day; it has reached 'the petal to the House'. Two words are left. Whoever sits through them is the petitioner, and the Assembly will give them the Earth petal.".
@@ -19,10 +19,10 @@ Module sennet "The Grand Tour" {
     Time 144.
     Interrupted when threatened(actor).
     On success { Increase words(assembly) by 1. Assert sat(actor). }
-    Result "You sit. There is nothing else to do. You sit on a ledge of the bottom tier, in the dark or in your own small light, and the Speaker speaks, and the word comes down the slope of the day toward you, and the Assembly listens, perfectly still, and so after a while do you. You sleep, once or twice. You eat what you have. At the end of the day of Sennet's sun, which you cannot see, the word arrives, enormous and quiet, and is said; and the Assembly, all of it, settles a hair's breadth lower on its tiers, satisfied.".
+    Result "You sit on a ledge of the bottom tier, and the word comes down the slope of the day toward you, and the Assembly listens, perfectly still, and so after a while do you. You sleep, once or twice. At the end of the day of Sennet's sun, which you cannot see, the word arrives, enormous and quiet, and is said; and the Assembly, all of it, settles a hair's breadth lower on its tiers, satisfied.".
   }
   Rule motion_put at assembly when words(assembly) >= 2 and sat(party) and not motionCarried(assembly) and not petalTaken(earth_petal)
-    says "DOORS, says the Speaker, at last; and then, without a pause, which in the Assembly is like a shout, it puts the question. The Assembly answers. It answers all at once, a hundred voices of stone saying the same word, AYE, so low that you feel it in the floor rather than hear it, and the petal in the middle of the chamber floor rises out of the rock by itself, slowly, the way a stone comes up through a field in spring, and rolls to the feet of the petitioner." {
+    says "DOORS, says the Speaker, at last; and then, without a pause, which in the Assembly is like a shout, it puts the question. The Assembly answers. It answers all at once, AYE, so low that you feel it in the floor, and the petal in the middle of the chamber floor rises out of the rock by itself, slowly, the way a stone comes up through a field in spring, and rolls to the feet of the petitioner." {
     Assert motionCarried(assembly). Give earth_petal to party. Assert petalTaken(earth_petal). }
   // Moved, in the old form, that the question be now put: it is a word less, and a day.
   Action move_question "Move, in the old form, that the question be now put" at assembly {
@@ -32,7 +32,7 @@ Module sennet "The Grand Tour" {
     Resolve check(actor, lore, dc_fair).
     On success { Assert moved(actor). Increase words(assembly) by 1. Assert sat(actor). }
     On failure { Assert moved(actor). }
-    Result "You stand up on the bottom tier and say, in the form the Handbook gives for addressing a court of the planes, and the House's Aenean for the part about the question, that you move the question be now put. Nothing happens for an hour. Then the Speaker's word, which was coming slowly down its slope, comes a great deal faster, and the Assembly settles, and Chert, beside you, whispers that you have saved it a day and that he loves you.".
+    Result "You stand up on the bottom tier and say, in the form the Handbook gives for addressing a court of the planes, and the House's Aenean for the part about the question, that you move the question be now put. Nothing happens for an hour. Then the Speaker's word comes a great deal faster, and Chert, beside you, whispers that you have saved it a day and that he loves you.".
     Otherwise "You stand up and move it, and the Assembly does not hear, because you have not said it in any form it knows, and after an hour you sit down again.".
   }
   Relation moved(group).
@@ -40,11 +40,11 @@ Module sennet "The Grand Tour" {
   Species pebble "a pebble of the Slow Assembly" like earth_elemental tame described "A small earth-person, the size of a cat, of grey stone with white veins in it, round as a river stone, with two short stone arms and a face that is mostly cracks.".
   Relation chertAsked(group). Relation chertTook(group). Relation chertSaw(group).
   Topic chert_want with chert "Ask Chert what he would do, if he could do anything" when true once {
-    Says "'See the sky.' He says it at once. 'I've heard about it. It's blue, they say, and very big, and nothing holds it up. And birds. And a week.' He rocks on his round bottom. 'I'd go through the door. I'd roll all the way to wherever the sky is and look at it until I was bored, which would be about fifty years.' He looks round at the Assembly, which has not moved. 'They'd say wait. They'd say there's a motion before the Assembly.' He makes a noise like a small landslide. 'There's always a motion before the Assembly.'".
+    Says "'See the sky.' He says it at once. 'I've heard about it. It's blue, they say, and very big, and nothing holds it up. And birds. And a week.' He rocks on his round bottom. 'I'd go through the door. I'd roll all the way to wherever the sky is and look at it until I was bored, which would be about fifty years.' He looks round at the Assembly. 'They'd say wait. They'd say there's a motion before the Assembly. There's always a motion before the Assembly.'".
     On discuss { Assert chertAsked(chert). Assert willing(chert, actor). Set hire(chert) to 0. }
   }
   Topic chert_petal with chert travelling "Ask Chert whether he might fetch the petal out of the chamber floor, motion or no motion" when travelsWith(chert, party) and at(party, assembly) and not petalTaken(earth_petal) once {
-    Says "'It's only a motion.' He rolls off your boot and across the chamber floor, quite slowly, while the Assembly listens to the Speaker and notices nothing, and puts both his stone arms round the petal in the floor and pulls, with a face of enormous effort, and it comes out of the rock with a sound like a cork. He rolls back with it held over his head. 'There,' says Chert. 'They'll find out in about a hundred years. They'll say, Chert. In that voice.' He grins with all his cracks. 'I'll be a hundred and forty by then. I'll be old enough to argue.'".
+    Says "'It's only a motion.' He rolls off your boot and across the chamber floor, quite slowly, while the Assembly listens to the Speaker and notices nothing, and puts both his stone arms round the petal in the floor and pulls, and it comes out of the rock with a sound like a cork. He rolls back with it held over his head. 'There,' says Chert. 'They'll find out in about a hundred years. They'll say, Chert. In that voice.' He grins with all his cracks. 'I'll be a hundred and forty by then. I'll be old enough to argue.'".
     On discuss { Assert chertTook(chert). Give earth_petal to actor. Assert petalTaken(earth_petal). }
   }
   // Dug out with a pick, which the Assembly will consider.
@@ -52,7 +52,7 @@ Module sennet "The Grand Tour" {
     Requires not petalTaken(earth_petal) and (capable(actor, digging) or craft(actor, craft_earth)).
     Time 6.
     On success { Assert dugOut(actor). Give earth_petal to actor. Assert petalTaken(earth_petal). }
-    Result "You dig. The rock round the petal is hard, and old, and does not want to go, and you swear at it in a whisper because it seems wrong to swear aloud; and after an hour the petal comes out of the floor in your hands, heavy as a sleeping cat, and the Assembly does not move. Not a hair. You go up the tunnel with it with the back of your neck crawling. Behind you, very slowly, something has begun to turn its head.".
+    Result "You dig, and swear at the rock in a whisper because it seems wrong to swear aloud; and after an hour the petal comes out of the floor in your hands, heavy as a sleeping cat, and the Assembly does not move. Not a hair. You go up the tunnel with it with the back of your neck crawling. Behind you, very slowly, something has begun to turn its head.".
   }
   // ── The Minutes ───────────────────────────────────────────────────────────────────────────────────────────────────
   Kind geode_kind "a geode from the Minutes" is treasure worth 4 weighing 2 described "A round grey stone the size of an apple, from a fallen layer of the Minutes of the Slow Assembly, that rattles a little when you shake it. Chert says it is an amendment, abandoned, and hollow inside, and that it took longer to grow than your whole kind has had names.".

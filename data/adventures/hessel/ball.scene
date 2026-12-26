@@ -39,10 +39,5 @@ MRS ABIGAIL CHERRETT. That's enough tea, girl.
 ---
 SITUATION ball-out at ballroom
 > [id ball_out] [if cherrett is at ballroom] [when ballNight() and not (hour(clock) >= 23) and not cherrettDanced(cherrett)] See the Ball out, from beside Mrs Cherrett's chair
-*She beats time on the footplate with her stick. By the fourth dance she has told you what everybody in the room is worth.*
-(Time until hour 23.)
----
-SITUATION coaches-out at abbey_yard
-> [id coaches_wait] [if thanked] [when fifthDay() and not (hour(clock) >= 12)] Wait for the coaches
-*The coachmen swear at one another, and at the trunks.*
-(Time until hour 12.)
+*She beats time on the footplate with her stick. By the fourth dance she has told you what everybody in the room is worth, and Mr Twiss has bowed to you both.*
+(Time until hour 23.) (Increase twissFavour(twiss) by 1.)

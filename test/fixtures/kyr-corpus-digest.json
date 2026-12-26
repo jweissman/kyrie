@@ -1114,8 +1114,8 @@
    "made": "ha0eazj2c4u7"
   },
   "data/adventures/liberty-of-the-ice/city.kyr": {
-   "text": "3kw0y98sxj8id",
-   "made": "1jk0ynf8otcg"
+   "text": "3skkmq2n7nfv3",
+   "made": "2grhmoud3ogic"
   },
   "data/adventures/liberty-of-the-ice/clock.kyr": {
    "text": "1q3fdea8fus0u",
@@ -2430,8 +2430,8 @@
    "made": "2jt3e3ye6thqz"
   },
   "data/adventures/skeel/tracks.kyr": {
-   "text": "27kdf54mbpaud",
-   "made": "32tx8hapk51to"
+   "text": "322tyh2uzfw71",
+   "made": "247710eb4wk0r"
   },
   "data/adventures/skeel/wreck.kyr": {
    "text": "1033ajs0c7dkl",
@@ -2742,12 +2742,16 @@
    "made": "1y5kfl9igmmdw"
   },
   "data/adventures/tethys-halcyon/halcyon.kyr": {
-   "text": "dduk8h3umkc8",
-   "made": "1wxs4i0aemfhh"
+   "text": "2yqoqz265jw9e",
+   "made": "2pulcdn7i7fpr"
   },
   "data/adventures/tethys-halcyon/specs/episode.kyr": {
    "text": "2ecym9ou9o09r",
    "made": "3nqpyg0t9wypz"
+  },
+  "data/adventures/tethys-halcyon/specs/favour.kyr": {
+   "text": "o5hcc3t66na3",
+   "made": "ph7zcxea949s"
   },
   "data/adventures/the-dorothea/antlers.kyr": {
    "text": "bkjuqwyhny31",
@@ -2870,12 +2874,12 @@
    "made": "3pedvu07dth5b"
   },
   "data/adventures/the-grand-tour/cloudgate.kyr": {
-   "text": "aej6oawx7qli",
-   "made": "gj840ebfxsrk"
+   "text": "2mr061zt5dyfw",
+   "made": "2ayxd9wyifmwt"
   },
   "data/adventures/the-grand-tour/collegium.kyr": {
-   "text": "1v0zb07cpi83h",
-   "made": "17l2bthl8z6gj"
+   "text": "2bi30zlfv42dv",
+   "made": "l8r84psfw686"
   },
   "data/adventures/the-grand-tour/company.kyr": {
    "text": "2idgclvox8w5n",
@@ -2890,12 +2894,12 @@
    "made": "2emhwcx38sceu"
   },
   "data/adventures/the-grand-tour/door.kyr": {
-   "text": "2skw536gbbc0w",
-   "made": "2s948pfw8gwwu"
+   "text": "28ubhudu0mx5o",
+   "made": "3cx1s97qeb6nt"
   },
   "data/adventures/the-grand-tour/earth.kyr": {
-   "text": "2bdshg14lvx6p",
-   "made": "14xm4dffv7lsj"
+   "text": "2jc1fcipjknev",
+   "made": "11zj8vs7zkaxu"
   },
   "data/adventures/the-grand-tour/endings.kyr": {
    "text": "33apfnn56ego2",
@@ -2906,8 +2910,8 @@
    "made": "3p7h2luwn2ybh"
   },
   "data/adventures/the-grand-tour/fire.kyr": {
-   "text": "26qwl00yx5pv2",
-   "made": "1srix4hoa1bhg"
+   "text": "dw5kfx7vqrl1",
+   "made": "3rgyegghtv7gw"
   },
   "data/adventures/the-grand-tour/growth.kyr": {
    "text": "2wegvmbtrsirh",
@@ -2926,12 +2930,12 @@
    "made": "19sun6wu4wyt1"
   },
   "data/adventures/the-grand-tour/hours.kyr": {
-   "text": "1bm499n79j7qt",
-   "made": "1iuvv4gy5ptmh"
+   "text": "380i2x9iqfcc9",
+   "made": "4h8hpfqfc8yi"
   },
   "data/adventures/the-grand-tour/lamp.kyr": {
-   "text": "3j73sxgkci3e",
-   "made": "3s60po7fu6fec"
+   "text": "15984ul9f54ls",
+   "made": "1v8tf3v4pboi3"
   },
   "data/adventures/the-grand-tour/lanterns.kyr": {
    "text": "2vz9kteyngo8g",
@@ -2942,19 +2946,19 @@
    "made": "3mjeex0qmz3dk"
   },
   "data/adventures/the-grand-tour/murrey.kyr": {
-   "text": "3gzukwvk5wcch",
-   "made": "2xf7d24dyzlej"
+   "text": "3a89zculwu8dy",
+   "made": "1l2mxu4hbq4p8"
   },
   "data/adventures/the-grand-tour/placed.kyr": {
-   "text": "3tu8q8r70xaqm",
-   "made": "22ip8t0r6181d"
+   "text": "1vqfgwckj3y8d",
+   "made": "2hisn1w9qrvpy"
   },
   "data/adventures/the-grand-tour/rector.kyr": {
-   "text": "e46t2j5oy552",
-   "made": "14p4xnubcc676"
+   "text": "2jfbkopynkdi1",
+   "made": "191yifq578zpn"
   },
   "data/adventures/the-grand-tour/remainder.kyr": {
-   "text": "1cq5mdfg57muz",
+   "text": "3eadqja5d68l2",
    "made": "refused 1l1lyubsmqkoe"
   },
   "data/adventures/the-grand-tour/rivals.kyr": {
@@ -2962,20 +2966,20 @@
    "made": "37p2bqqkwh6ek"
   },
   "data/adventures/the-grand-tour/sexton.kyr": {
-   "text": "1h88ibyg6soso",
-   "made": "1p9qud73szvg"
+   "text": "tq7ukja1avk7",
+   "made": "15deeez0f79y9"
   },
   "data/adventures/the-grand-tour/state.kyr": {
    "text": "1g5p71ib37d6l",
    "made": "1e6d6rh0m2cwc"
   },
   "data/adventures/the-grand-tour/undertow.kyr": {
-   "text": "3cxaazxid4n94",
-   "made": "2quq5oc51po0t"
+   "text": "vvfd33mprqwl",
+   "made": "3jkk0leveyljb"
   },
   "data/adventures/the-grand-tour/whelm.kyr": {
-   "text": "2p206ofboxe8z",
-   "made": "1jce6yy7qm708"
+   "text": "1bc5se1xk0ceh",
+   "made": "3e0cvae5oixnz"
   },
   "data/adventures/the-grand-tour/specs/arcs.kyr": {
    "text": "3mhdacwspa0y6",
@@ -3214,8 +3218,8 @@
    "made": "szz7d95urwjx"
   },
   "data/adventures/thrume/voices.kyr": {
-   "text": "1wsf8h5pekb1s",
-   "made": "36owrcs0t7ky0"
+   "text": "1035e816j819z",
+   "made": "1cift7gzydj8l"
   },
   "data/adventures/thrume/wages.kyr": {
    "text": "1ko419ah8imo8",
@@ -3974,20 +3978,20 @@
    "made": "224in81ssi97m"
   },
   "data/kits/raider-hold/cave/hold.kyr": {
-   "text": "15xjnfurz5pwb",
-   "made": "1sst5d278zfp3"
+   "text": "3vwhrrkspdjxn",
+   "made": "3v269ngxn791y"
   },
   "data/kits/raider-hold/hobs/folk.kyr": {
    "text": "71wf3o8xge3h",
    "made": "17kesnr5h05qh"
   },
   "data/kits/raider-hold/outlaws/folk.kyr": {
-   "text": "1mm5hgxwfi6gw",
-   "made": "30ejdhjotb8nl"
+   "text": "251s0clh54lj3",
+   "made": "3cfv1l1by7avi"
   },
   "data/kits/raider-hold/ringfort/hold.kyr": {
-   "text": "367p80o7p5ia0",
-   "made": "3c3igp9ceou7b"
+   "text": "h5rkox8e2qk",
+   "made": "1qcssaplsityg"
   },
   "data/kits/tinker/apprentice/apprentice.kyr": {
    "text": "735ieo9h499q",
@@ -4014,16 +4018,16 @@
    "made": "31oah1ctdikid"
   },
   "data/kits/word/lead/lead.kyr": {
-   "text": "2nmds9abl18xa",
-   "made": "2fjte050832se"
+   "text": "d4slex6fs5ka",
+   "made": "1znr60yb44gmr"
   },
   "data/kits/word/naming/naming.kyr": {
-   "text": "25vzo8a1hpk5a",
-   "made": "x8oew5yi2xv5"
+   "text": "3n3ix8g79hkky",
+   "made": "3pnvzju068tyi"
   },
   "data/kits/word/teller/teller.kyr": {
-   "text": "2t8c2uls40grx",
-   "made": "b85ao9dmkw3y"
+   "text": "3voiss59b6fim",
+   "made": "20phlv1ntcggy"
   },
   "data/openings/hole/opening.kyr": {
    "text": "18uw9ur7k9n44",
@@ -4266,8 +4270,8 @@
    "made": "1591ivt1cqd6o"
   },
   "data/situations/bound-howe/situation.kyr": {
-   "text": "5p7pvlq1z9q8",
-   "made": "3qg5oxug3fr83"
+   "text": "a5z6g5ylg2b2",
+   "made": "2h3nmg4qc8k6x"
   },
   "data/situations/bound-howe/town.kyr": {
    "text": "3k01h7mjp7006",
@@ -4382,12 +4386,12 @@
    "made": "qagc1q9lweu8"
   },
   "data/situations/trial/situation.kyr": {
-   "text": "zvqljzqodjst",
-   "made": "e3b0vh67aijh"
+   "text": "37m1v3hzochh8",
+   "made": "rzzmjsjgw9oi"
   },
   "data/situations/undercroft/situation.kyr": {
-   "text": "1vj9szjmu6w08",
-   "made": "10610u9772mv8"
+   "text": "7xsfkymto56p",
+   "made": "36e6wr4a2f2f2"
   },
   "data/situations/unquiet-tower/situation.kyr": {
    "text": "3nbepq3fsj2n5",

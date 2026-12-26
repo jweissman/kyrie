@@ -11,7 +11,7 @@ Module sennet "The Grand Tour" {
     Requires at(prue, site) and following(hapenny, party) and not hapennyShopped(hapenny).
     Time 2.
     On success { Assert hapennyShopped(hapenny). }
-    Result "Ha'penny goes along Prue's shelves in her fish-basket like a duchess at a sale, touching nothing, looking at everything, while Prue Quickly watches her with her arms folded and something happening to her face. In the end Ha'penny chooses a hand-mirror in a copper frame, the plainest, and holds out her pearl for it on her flat palm. Prue looks at the pearl, which would buy the shop, and closes Ha'penny's fingers back over it. 'Keep that,' she says. 'Mirrors are a ha'penny today. For people called Ha'penny.' And she gives her a little blue glass fish as well, for change, and Ha'penny holds it up to the furnace light and sees the bubble in it and makes a sound like a kettle.".
+    Result "Ha'penny goes along Prue's shelves in her fish-basket like a duchess at a sale, and chooses a hand-mirror in a copper frame, the plainest, and holds out her pearl for it. Prue looks at the pearl, which would buy the shop, and closes Ha'penny's fingers back over it. 'Keep that,' she says. 'Mirrors are a ha'penny today. For people called Ha'penny.' And she gives her a little blue glass fish as well, for change, and Ha'penny holds it up to the furnace light and sees the bubble in it and makes a sound like a kettle.".
   }
   // His beat, by day, when the glass-blower is not his business: Lamp Street, as he says.
   Rule bassett_beat when openHours() and not at(bassett, glasshouse) and not at(bassett, lamp_street) and not bassettGoes(bassett) and not watchAtPrue() { Assert at(bassett, lamp_street). }

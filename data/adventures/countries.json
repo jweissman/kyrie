@@ -704,7 +704,13 @@
    },
    "after": {
     "talk": "The proclamation of the Grand Tour at Sennet still hangs where travellers will see it, curling at the corners. The word up the coast road is that the Tour is settled, one way or another, and nobody tells it the same way twice.",
-    "told": "{keeper} hears you out, all of it, from the coast road to the Door of Doors, and once, at the part about the hill, puts down the glass. 'We heard some of it,' {keeper} says then. 'Up the coast road. Not the half.' {keeper} takes the proclamation down, and folds it in four, and puts it behind the bar with the things worth keeping."
+    "told": "{keeper} hears you out, all of it, from the coast road to the Door of Doors, and once, at the part about the hill, puts down the glass. 'We heard some of it,' {keeper} says then. 'Up the coast road. Not the half.' {keeper} takes the proclamation down, and folds it in four, and puts it behind the bar with the things worth keeping.",
+    "by": {
+     "snow": {
+      "talk": "It snowed on Sennet in June, the carters from the coast say, out of a clear sky, and the hill is still up there.",
+      "told": "{keeper} hears you out as far as the North Wind. 'We had it here too,' {keeper} says. 'An inch, on the beans. I never thought that it was anybody saying sorry.'"
+     }
+    }
    },
    "herald": {
     "scenario": "factors.scenario.json",

@@ -98,6 +98,7 @@
   "imports": [
     "party",
     "word",
+    "word_snow",
     "cavel",
     "bell_borrowing",
     "bell_road"
@@ -109,6 +110,7 @@
   },
   "optional": [
     "word",
+    "word_snow",
     "cavel",
     "bell_borrowing",
     "bell_road"

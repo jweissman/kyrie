@@ -2,5 +2,8 @@
 id: sennet
 title: The Grand Tour
 ---
-EVENT word_old when (doorOpen(sennet_bay) or cloudgateFell(sennet_bay) or closingDay()) and not stale(word)
+EVENT word_old when (doorOpen(sennet_bay) or cloudgateFell(sennet_bay) or giftRenewed(sennet_bay) or closingDay()) and not stale(word)
 (Assert stale(word).)
+---
+EVENT word_snow_old when giftRenewed(sennet_bay) and not cloudgateFell(sennet_bay) and not doorOpen(sennet_bay) and not stale(word_snow)
+(Assert stale(word_snow).)

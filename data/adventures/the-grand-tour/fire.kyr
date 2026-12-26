@@ -14,7 +14,7 @@ Module sennet "The Grand Tour" {
   Rule fire_scorches when inFire() and not capable(party, heatproof) and not heatSuspended(fire_land) and not scorching(party) {
     Assert strikes(heat, party). Assert scorching(party). Set scorchedAt(party) to watch(clock). }
   Rule fire_carries_out when inFire() and scorching(party) and not capable(party, heatproof) and not heatSuspended(fire_land) and watch(clock) >= scorchedAt(party) + 3
-    says "The heat takes your legs out from under you. The last thing you see clearly is the Hour Court, crowding round, interested; and then you are being carried, by a great many hands that are too hot to bear, through a door, and set down on cold stone. 'Cooked,' says Mr. Threlkeld, above you, and writes it in the ledger." {
+    says "The heat takes your legs out from under you. The Hour Court crowds round, interested; and then a great many hands too hot to bear carry you through a door, and set you down on cold stone. 'Cooked,' says Mr. Threlkeld, above you, and writes it in the ledger." {
     Retract scorching(party). Assert at(party, hall_of_doors). }
   Rule fire_cools when scorching(party) and not inFire() { Retract scorching(party). }
   Rule fire_scorch_told when inFire() and not capable(party, heatproof) and not scorched(party) says "The heat comes at you like a hand on the face. Your hair crackles. Without a fire-cloak, the Fire will cook you a little at a time." { Assert scorched(party). }
@@ -46,7 +46,7 @@ Module sennet "The Grand Tour" {
   Rule crowned_felt when crowned(party) and not everCrowned(party) { Assert everCrowned(party). Increase talk(party) by 2. }
   Relation fabianLetGo(group).
   Topic fabian_book_ask with fabian travelling "Ask Fabian whether you may show the Hour Court his grandmother's own Handbook" when inFire() and at(party, hour_court) and carries(party, philippa_copy) and knows(actor, old_is_new) and not fabianLetGo(fabian) and not shown(philippa_copy) once {
-    Says "He knows what you are going to ask before you ask it; you can see him know. He looks at the brazier, and at the court, and at the red book gone brown in your hands. 'It'll burn,' he says. 'In an hour. Everything here does.' He takes it from you and opens it at the flyleaf, where an old woman has written PHILIPPA MURREY HER BOOK in green ink, and under it, in a child's hand, much later, F. MURREY. He reads it three times, with his lips. 'She'd hate it,' he says. 'Being shown off to the Hour Court like a snowball.' And then he laughs, and it is a real laugh, the first you have heard from him. 'Go on. Show them. I've got it by heart anyway, God help me. I'll write my own.'".
+    Says "He knows what you are going to ask before you ask it; you can see him know. He looks at the brazier, and at the red book gone brown in your hands. 'It'll burn,' he says. 'In an hour. Everything here does.' He takes it from you and opens it at the flyleaf, where an old woman has written PHILIPPA MURREY HER BOOK in green ink, and under it, in a child's hand, much later, F. MURREY. He reads it three times, with his lips. 'She'd hate it,' he says. 'Being shown off to the Hour Court like a snowball.' And then he laughs, the first real laugh you have heard from him. 'Go on. Show them. I've got it by heart anyway, God help me. I'll write my own.'".
     On discuss { Assert fabianLetGo(fabian). Increase fondness(fabian) by 2. }
   }
   Action show_handbook(actor: group, site: place) "Show the Hour Court Dame Philippa's own Handbook, forty years old" {
@@ -54,20 +54,20 @@ Module sennet "The Grand Tour" {
       and (fabianLetGo(fabian) or not travelsWith(fabian, party)).
     Time 1 minute.
     On success { Assert shown(philippa_copy). Spend philippa_kind from actor. Assert crowned(actor). Set reign(fire_land) to 9. Assert bookBurned(party). }
-    Result "You hold it up. The court of the ifrit looks at it, and does not understand, and then understands, all at once, the whole court, the way a flock of birds turns. A thing that is forty years old. That has been through the Fire Door nine times, and come back nine times, and not burned. That has someone's writing in it, in green, and someone else's, in pencil, and a flower from another world pressed flat. They come close, burning, and do not touch it. A very old ifrit (perhaps fifty minutes old) begins to weep fire. Then the whole court kneels, and they take the paper crown off the head of the last Monarch and put it on yours, and set the red book on the white fire beside the petal, where it begins, very slowly, at one corner, to burn.".
+    Result "You hold it up. The court of the ifrit does not understand, and then does, all at once, the way a flock of birds turns. A thing that is forty years old. That has been through the Fire Door nine times, and come back nine times, and not burned. That has someone's writing in it, in green, and someone else's, in pencil, and a flower from another world pressed flat. They come close, burning, and do not touch it. A very old ifrit (perhaps fifty minutes old) begins to weep fire. Then the whole court kneels, and puts the last Monarch's paper crown on you, and sets the red book on the white fire beside the petal, where it begins, very slowly, at one corner, to burn.".
   }
   Relation bookBurned(group).
   Action show_geode(actor: group, site: place) "Show the Hour Court the geode from the Minutes" {
     Requires able(actor) and company(actor) and at(actor, site) and crownable() and holding(actor, geode_kind) and not shown(geode_kind) and reign(fire_land) < 8.
     Time 1 minute.
     On success { Assert shown(geode_kind). Assert crowned(actor). Set reign(fire_land) to 8. }
-    Result "You crack it open in your two hands, as Chert showed you, and hold out the halves: a hollow lined with purple crystal, grown slowly, a speck at a time, in the dark, over a length of time the court of the ifrit has no word for. They stare into it. One of them asks how long. You say a million years, which is a guess. The court makes a noise like a forge-bellows breathing in, and sits down, all of it, on the floor of light, and crowns you.".
+    Result "You crack it open in your two hands, as Chert showed you, and hold out the halves: a hollow lined with purple crystal, grown a speck at a time in the dark. They stare into it. One of them asks how long. You say a million years, which is a guess. The court makes a noise like a forge-bellows breathing in, and sits down, all of it, on the floor of light, and crowns you.".
   }
   Action show_wind(actor: group, site: place) "Show the Hour Court the jar of the North Wind" {
     Requires able(actor) and company(actor) and at(actor, site) and crownable() and holding(actor, north_wind_kind) and not shown(north_wind_kind) and reign(fire_land) < 6.
     Time 1 minute.
     On success { Assert shown(north_wind_kind). Assert crowned(actor). Set reign(fire_land) to 6. }
-    Result "You hold up the jar, and the frost on the inside of the glass ferns up in the heat, and does not melt. The court crowds in. Cold, they say to one another, cold, and something that is not anything moving in it, and it does not burn. They put the paper crown on you, gingerly, as if you might freeze it.".
+    Result "You hold up the jar, and the frost on the inside of the glass does not melt. The court crowds in. Cold, they say to one another, cold, and it does not burn. They put the paper crown on you, gingerly, as if you might freeze it.".
   }
   Action show_mirror(actor: group, site: place) "Show the Hour Court a hand-mirror" {
     Requires able(actor) and company(actor) and at(actor, site) and crownable() and holding(actor, mirror_kind) and not shown(mirror_kind) and reign(fire_land) < 5.
@@ -79,7 +79,7 @@ Module sennet "The Grand Tour" {
     Requires able(actor) and company(actor) and at(actor, site) and crownable() and holding(actor, glass_petal_kind) and not shown(glass_petal_kind) and reign(fire_land) < 4.
     Time 1 minute.
     On success { Assert shown(glass_petal_kind). Assert crowned(actor). Set reign(fire_land) to 4. }
-    Result "They look at the glass petal, and at the real one on the brazier, and back, and an ifrit turns it over and reads A PRESENT FROM SENNET, and explains to the others what a present is, and what Sennet is, and that this is a thing pretending to be another thing, and will not burn while it does it. The court has never seen a lie that did not burn. They crown you, laughing in great gusts of smoke.".
+    Result "They look at the glass petal, and at the real one on the brazier, and back, and an ifrit turns it over and reads A PRESENT FROM SENNET, and explains to the others that this is a thing pretending to be another thing. The court has never seen a lie that did not burn. They crown you, laughing in great gusts of smoke.".
   }
   Action show_shop_book(actor: group, site: place) "Show the Hour Court a copy of Murrey's Handbook from the shop" {
     Requires able(actor) and company(actor) and at(actor, site) and crownable() and holding(actor, handbook_kind) and not shown(handbook_kind).
@@ -94,7 +94,7 @@ Module sennet "The Grand Tour" {
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert sangToCourt(actor). Assert crowned(actor). Set reign(fire_land) to 5. }
     On failure { Assert sangToCourt(actor). }
-    Result "You make it up as you go: a song about the coast road, and a gull on a bollard, and the bay, in a tune you have never heard either. The court listens. Nobody has sung it before; nobody will sing it again, because nobody will remember it in an hour, and you will not either. While it lasts it is the newest thing in the world. They crown you on the last note.".
+    Result "You make it up as you go: a song about the coast road, and a gull on a bollard, and the bay, in a tune you have never heard either. The court listens. Nobody has sung it before, and nobody will remember it in an hour. While it lasts it is the newest thing in the world. They crown you on the last note.".
     Otherwise "You sing, and halfway through the second verse you hear yourself singing a song you know, a song from home, and so does the court: it has heard that one, an hour ago or a thousand years ago, it does not matter. They turn away.".
   }
   // A player by trade makes something up that the court has never seen, without a roll: a turn, a bit, a trick.
@@ -111,7 +111,7 @@ Module sennet "The Grand Tour" {
     Requires able(actor) and company(actor) and at(actor, site) and inFire() and at(actor, hour_court) and carries(actor, ember) and not emberCrowned(fire_land).
     Time 1 minute.
     On success { Spend ember_kind from actor. Assert emberCrowned(fire_land). Retract crowned(actor). Assert emberHome(fire_land). }
-    Result "You open the lid. The ember sits in the pan for a moment, quite still, as if it did not believe it; and then it rolls out onto the floor of light, and flares up as high as your shoulder, white, and the court of the ifrit turns to look at it all at once. They have never seen it. They do not remember it; nobody in the Fire has remembered anything for eighty years. It is the newest thing in the Hour Court. They carry it to the throne. And on the throne it does a thing no Monarch of the Fire has done: it looks across the court at you, and you understand that it knows you, and knows Dr. Cole, and knows the inside of Cabinet Fourteen, and eighty years of a museum, and the next hour, and the one after that. It remembers.".
+    Result "You open the lid. The ember sits in the pan for a moment, as if it did not believe it; and then it rolls out onto the floor of light, and flares up as high as your shoulder, white. The court does not remember it; nobody in the Fire has remembered anything for eighty years. It is the newest thing in the Hour Court. They carry it to the throne. And on the throne it does a thing no Monarch of the Fire has done: it looks across the court at you, and you understand that it knows you, and knows Dr. Cole, and knows the inside of Cabinet Fourteen, and eighty years of a museum, and the next hour, and the one after that. It remembers.".
   }
   Relation emberHome(place).
   Kind hour_ember_kind "an hour-ember" is gear worth 0 weighing 0 granting light described "A coal no bigger than a hazelnut in a cage of copper wire, warm, that gives a steady small light and does not go out, and brightens when it is spoken to.".
@@ -125,7 +125,7 @@ Module sennet "The Grand Tour" {
     Requires crowned(actor) and not petalTaken(fire_petal) and not rivalHas(fire_petal).
     Time 1 minute.
     On success { Give fire_petal to actor. Assert petalTaken(fire_petal). }
-    Result "You stand up off the throne and say so, and the court of the ifrit is enchanted: nobody has ever decreed anything about the petal; it has always just lain there. An ifrit lifts it off the white fire in its bare hands and gives it to you, warm as a cup of tea. 'Decreed,' says the court, all at once, and forgets, and is watching you to see what you will do next.".
+    Result "You stand up off the throne and say so, and the court of the ifrit is enchanted: nobody has ever decreed anything about the petal; it has always just lain there. An ifrit lifts it off the white fire and gives it to you, warm as a cup of tea. 'Decreed,' says the court, all at once, and forgets.".
   }
   Action decree_cool "Decree that nothing in the Hour Court shall burn anybody until the bell" at hour_court {
     Requires crowned(actor) and not heatSuspended(fire_land).
