@@ -403,8 +403,11 @@ export class Campaign implements WatchHost {
   private apply(action: Operator, success: boolean) {
     const before = this.world, done = HostTransitions.apply(before, action, this.operators.schema(action), success);
     const after = Crossing.kept(this, action, before, Journey.along(before, done, this.playerActor));
-    if (this.definition) { CreatureFacts.commitMoney(before, after, this.live, this.creatures); }
-    this.commit(after);
+    this.commitPaid(after);
+  }
+  // A world committed, the gold it moved counted into and out of the purses of whoever it moved it between.
+  commitPaid(next: World) {
+    if (this.definition) { CreatureFacts.commitMoney(this.world, next, this.live, this.creatures); } this.commit(next);
   }
   // Experience changes what members may train; the facts must agree with the store before anything is saved.
   // What it gave, as an event may tell it.
