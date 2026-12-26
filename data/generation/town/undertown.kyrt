@@ -1218,7 +1218,7 @@
   Entity {t}_u_dragon_word: fact "A drover saw a red dragon above the western road.".
   Initially Assert tellsOfFoe({t}_u_dragon_word, red_dragon).
   Rule {t}_u_dragon_story heard at {innkeeperat} when together({t}_innkeeper, party) and toldMatter({t}_innkeeper, party) and not knows(party, {t}_u_dragon_word)
-    says "The innkeeper holds up a sheep bell, its brass run like wax. 'Red dragon. Our drover saw the sheep run at its shadow. The fire came after.'" said by {t}_innkeeper teaches {t}_u_dragon_word { }
+    says "{{t}_innkeeper} holds up a sheep bell, its brass run like wax. 'Red dragon. Our drover saw the sheep run at its shadow. The fire came after.'" said by {t}_innkeeper teaches {t}_u_dragon_word { }
 
 --- glass
   Discovery {t}_u_glass_spares "The glass keeps the wounds its doubles give.".

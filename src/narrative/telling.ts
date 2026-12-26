@@ -170,7 +170,7 @@ export class Telling {
     // Someone with a question of theirs unanswered asks it again as the company turns to them again, before any other
     // greeting, or remarks on it as it takes its leave (OR-10821). Not the one they have just put.
     const actor = h.actor ?? '', question = Telling.asks.has(h.kind) && !memory.asking?.has(actor)
-      ? RuleWords.asked(campaign, actor) : undefined;
+      ? RuleWords.asked(campaign, actor, h.kind === 'farewell') : undefined;
     const context: Record<string, string> = { ...VoiceContext.of(campaign, h, memory.pairs), ...question ? { asking: 'yes' } : {} };
     const speaking = { actor: VoiceContext.introduced(campaign, actor, this.called(campaign, actor), context.moment), pronoun: context.pronoun, values: { question: question ?? '' },
       many: (campaign.readout.inhabitants?.[actor]?.length ?? 1) > 1 };

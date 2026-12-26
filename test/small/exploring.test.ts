@@ -46,7 +46,7 @@ const country = `
   Initially Set exploreTurn(pedlar) to 3. Initially Set exploreTurn(hollowfact) to 4.
   Company party "You" of 1 at green.
   Goal false.`;
-const explore = 'Explore the wood';
+const explore = 'Explore the wood, off its tracks';
 const start = (level = 1) => Tiny.start(country, { horizon: ['exploring', 'inhabitants'],
   party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level } as never] });
 

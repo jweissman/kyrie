@@ -65,8 +65,11 @@ Module trial "A neighbour on trial" {
     State kept "A sack lies by the lock-up's door, tied at the neck: what was found {hidden}, kept for the justice to see.".
     Tries looking.
   }
-  Entity cord_known: fact "The cord tied round the sack by the lock-up's door is plaited three-ply, as a washing-line by the green is.".
-  Observe cord_read near evidence when tried(evidence, looking) and state(charge, pending) "The cord round the sack's neck is plaited three-ply, as a washing-line by the green is." teaches cord_known.
+  Entity cord_known: fact "The cord tied round the sack by the lock-up's door is plaited three-ply, as the washing-line by the green is.".
+  // Seen by whoever stands on the green, before the sack is looked at: the cord had been said to be like a line nobody had
+  // been shown (OR-12072).
+  Observe line_cut at green as fixture when state(charge, pending) "The washing-line here is plaited three-ply, and has been cut short.".
+  Observe cord_read near evidence when tried(evidence, looking) and state(charge, pending) "The cord round the sack's neck is plaited three-ply, as the washing-line by the green is." teaches cord_known.
 
   // Her side of it, to whoever asks (OR-12063: named among those on the green, she had nothing to be said to her).
   Topic accuser_ask with accuser "Ask {accuser} what she swore" when state(charge, pending) once {
@@ -167,7 +170,7 @@ Module trial "A neighbour on trial" {
 
   // ── What the company is after, once it has been to the lock-up ──────────────────────────────────────────────────
   Objective trial_look when knows(party, charge_known) and state(charge, pending) and not knows(party, cord_known) toward evidence by lockup "{accused} is held for taking {stolen}. Look in the sack by the door.".
-  Objective trial_shame when knows(party, cord_known) and at(accuser, green) and not accuserDeaf(party) until not state(charge, pending) toward accuser "Ask {accuser} about the washing-line by the green, plaited as the sack's cord is.".
+  Objective trial_shame when knows(party, cord_known) and at(accuser, green) and not accuserDeaf(party) until not state(charge, pending) toward accuser "Ask {accuser} whose washing-line the sack's cord was cut from.".
   // Refused by his neighbour, what is left is said (a gold-ignorer's cold play on tafofuwe: "one try" at her had closed
   // the aim with no word of what could be done next): the keeper's word before the justice, who comes.
   Objective trial_vouch when accuserDeaf(party) and state(charge, pending) and not justiceIn() until vouched(keeper) toward keeper "{accuser} will not hear of it. Ask {keeper} to speak for {accused} when the justice comes.".

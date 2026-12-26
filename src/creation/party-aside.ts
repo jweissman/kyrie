@@ -136,12 +136,14 @@ export class PartyAside {
       ...a.aim ? [`${a.aim.label}: ${a.aim.text}`] : [], ...a.hex?.said ? [a.hex.said] : []];
   }
   // The hex in a line: the places known in it, the nearest the middle first, and of each whether the company is there
-  // and whether the aim goes there (its open country, which has the hex's own name, only where one of them holds).
+  // or whether the aim goes there: never both, for a company in the town its next step is in had been told that the
+  // town was its aim, over an aim to go up to the stones (OR-12072). The open country, which has the hex's own name,
+  // only where one of them holds.
   private static known(hex: HexDrawn): string {
     const named = hex.places.filter(p => p.name !== hex.name || p.here || p.aim);
     const said = named.toSorted((a, b) => this.out(a) - this.out(b)).map(p => {
-      const marks = [...p.here ? ['you are here'] : [], ...p.aim ? ['your aim'] : []];
-      return `${p.name}${marks.length ? ` (${marks.join(', ')})` : ''}`;
+      const mark = p.here ? 'you are here' : p.aim ? 'your aim' : undefined;
+      return mark ? `${p.name} (${mark})` : p.name;
     });
     return said.length ? `Known hereabouts: ${said.join('; ')}` : '';
   }

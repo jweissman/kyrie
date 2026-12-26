@@ -106,6 +106,18 @@ describe('a row of the four titled by a question', () => {
     expect(await said('Take your leave')).not.toMatch(/Keep it to yourself|Another time|answer/);
     expect(await said('Talk to Nell')).not.toContain('What brings you up here');
   });
+  // Nor remarked on as the company goes, where she has gone on to answer what it asked her (OR-12072).
+  it('is let pass by one who has since answered the company, and asked again when it comes back', async () => {
+    const t = await Tiny.start(porch, { horizon: [] });
+    const said = async (label: string) => {
+      await t.perform(t.campaign.offered().find(a => a.name.startsWith(label))!.id);
+      return (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
+    };
+    await said('Talk to Nell');
+    expect(await said('Ask Nell about the weather')).toContain('Rain by dark');
+    expect(await said('Take your leave')).not.toMatch(/Keep it to yourself|Another time|answer/);
+    expect(await said('Talk to Nell')).toMatch(/Nell.* ‘What brings you up here\?’$/);
+  });
   // A question of two answers left a row for one thing more and the turn to the rest as a fifth (OR-10825): four at
   // most (DR-267), the answers and the turn, and what else can be said is on the pages after, without them.
   it('keeps to four rows under a question of two answers, the rest a page on', async () => {

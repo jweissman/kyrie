@@ -48,9 +48,9 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     expect(ZxRows.said(row)).toBe(`${row.say} · ${row.more}`);
   });
   it('is never the colour\'s own why said twice (seen for yourself: OR-11586)', () => {
-    const said = 'seen for yourself', asks = 'Ask whose boots stand there';
+    const said = 'you saw it yourself', asks = 'Ask whose boots stand there';
     const row = ZxRows.words('t', asks, { t: { intent: asks, title: asks, why: [Said.why('knowledge', said)] } }, said);
-    expect(ZxRows.said(row)).toBe('To learn: seen for yourself');
+    expect(ZxRows.said(row)).toBe('To learn: you saw it yourself');
   });
   // "To learn: Beatrix told you" stood under "Talk to Beatrix" (the careful reader's run of 25 December, P106).
   it('is more to learn, where the why is how the company knows some of it already (OR-11652)', () => {

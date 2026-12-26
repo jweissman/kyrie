@@ -69,6 +69,6 @@ describe('Choice › A question asked on grounds', () => {
       Topic tam_mill with tam "Ask Tam about the mill" when knows(actor, mill) once { Says "'Shut,' says Tam.". }
       Company party "You" of 1 at yard.
       Goal false.`);
-    expect(ground(said(t, 'tam'), /about the mill/)).toBe("from the brothers' letter");
+    expect(ground(said(t, 'tam'), /about the mill/)).toBe("you had it from the brothers' letter");
   });
 });

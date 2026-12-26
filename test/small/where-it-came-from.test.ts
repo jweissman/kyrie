@@ -60,7 +60,7 @@ describe('where what is known came from', () => {
     await t.play('To the taproom');
     const event = c.history.at(-1)!, feedback = ActionFeedbackView.read(c, event, snapshot);
     const drawn = Narrator.leaf(c, ScreenModel.build(c), { event, feedback, moved: true }).glanced!.situation.join(' ');
-    expect([ground(t, 't__whose'), /boots stands at the stair-foot/.test(drawn)]).toEqual(['seen for yourself', true]);
+    expect([ground(t, 't__whose'), /boots stands at the stair-foot/.test(drawn)]).toEqual(['you saw it yourself', true]);
   });
   // OR-8009: read, never seen: nothing under the churchyard had been, nor the churchyard come to.
   it('is the notice, where a notice was read', async () => {
@@ -69,9 +69,9 @@ describe('where what is known came from', () => {
       await t.play('Read the notice on the well-post');
       return [ground(t, 't__noises'), t.screen.knowledge.find(k => k.text.includes('Noises'))?.how.split(',')[0]];
     };
-    expect(await asked()).toEqual(['read in the notice', 'as the notice on the well-post has it']);
+    expect(await asked()).toEqual(['you read it in the notice', 'as the notice on the well-post has it']);
     // Broken: the reading not said to be one, the notice is the company's own eyes again.
-    expect(await asked(kyr => kyr.replace(' Assert readIn(actor, oak_u_notice).', ''))).toEqual(['seen for yourself', 'you saw it']);
+    expect(await asked(kyr => kyr.replace(' Assert readIn(actor, oak_u_notice).', ''))).toEqual(['you saw it yourself', 'you saw it']);
   });
   it('is the letter, where a letter carried was read', async () => {
     const t = await Tiny.start(`
@@ -85,6 +85,6 @@ describe('where what is known came from', () => {
       Topic owed with ida "Ask Ida what she owes" when knows(actor, debt) { Says "Nine.". }
       Goal false.`, { pages: true, horizon: ['belongings'] });
     await t.play('^Take', "the miller's letter: Read");
-    expect(ground(t, 't__owed')).toBe("read in the miller's letter");
+    expect(ground(t, 't__owed')).toBe("you read it in the miller's letter");
   });
 });

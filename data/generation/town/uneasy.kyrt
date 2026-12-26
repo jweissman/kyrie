@@ -279,7 +279,7 @@
   Relation {t}_lg_asked(group).
   Entity {t}_lg_boots: fact "A pair of boots stands at the stair-foot in {innkeeper}'s house, grey with dust.".
   Entity {t}_lg_told: fact "{innkeeper}'s lodger went down under the stones in {wild} in the spring and never came up. His trunk is still in his room under the eaves.".
-  Entity {t}_lg_book: fact "The lodger's book says the stair under the stones in {wild} goes down further than {town} believes. Cold air comes up it at night.".
+  Entity {t}_lg_book: fact "The lodger wrote that the stair under the stones in {wild} goes down further than {town} believes. Cold air comes up it at night.".
   Observe {t}_lg_seen at {t}_taproom as fixture when true "A pair of boots stands at the stair-foot, grey with dust." teaches {t}_lg_boots.
   Topic {t}_lg_ask with {t}_innkeeper "Ask {{t}_innkeeper} whose boots stand at the stair" when knows(actor, {t}_lg_boots) once {
     Says "'The lodger's, gone under the stones since spring,' says {{t}_innkeeper}. 'Open his trunk, and half of it is yours.'".
@@ -287,7 +287,11 @@
   }
   Place {t}_lg_room "the lodger's room under the eaves" is room within {t} indoors.
   Passage {t}_lg_stair "the steep stair behind the boots" is stair between {t}_taproom and {t}_lg_room hidden until {t}_lg_told.
-  Observe {t}_lg_room_scene at {t}_lg_room as fixture when true "A cot and a candle-end on a saucer. A map of {wild} is pinned over the bed, three crosses on it in ink.".
+  Observe {t}_lg_room_scene at {t}_lg_room as fixture when true "A cot and a candle-end on a saucer. A map of {wild} is pinned over it.".
+  // The map is there to be read, and says what his book does (OR-12072: it had been named, and nothing could be done
+  // with it).
+  Thing {t}_lg_map "the map over the cot" at {t}_lg_room { Tries looking. }
+  Observe {t}_lg_map_read near {t}_lg_map when tried({t}_lg_map, looking) "By the stones he has written: 'Down and down. Cold at night.'" teaches {t}_lg_book.
   Thing {t}_lg_trunk "the lodger's trunk" at {t}_lg_room {
     State strapped "A brass-bound trunk stands at the foot of the cot. Its lock is green with age.".
     State rifled "The lodger's trunk stands open and empty, its lid against the wall.".
@@ -297,7 +301,7 @@
     Time 20 minutes.
     Resolve check(actor, brawn, dc_fair).
     On success { Retract state({t}_lg_trunk, strapped). Assert state({t}_lg_trunk, rifled). Increase quantity(actor, gold) by 9. Give lantern to actor. Assert knows(actor, {t}_lg_book). }
-    Result "The lock tears out of the wood. Under a cloak lie a lantern and eighteen coins, nine of them the keeper's. At the bottom is a small book.".
+    Result "The lock tears out. Under a cloak lie a lantern, a small book and eighteen coins, nine of them the keeper's.".
     Otherwise "The lid groans and holds.".
   }
 //

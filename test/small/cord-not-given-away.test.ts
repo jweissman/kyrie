@@ -33,7 +33,7 @@ describe('the cord on the evidence', () => {
       .filter(e => known.includes(e.id)).map(e => e.name)]));
     const both = [...said].filter(l => /cord\b/.test(l) && l.includes('Alma'));
     expect(both.length).toBeGreaterThan(1);
-    const asks = /Ask Alma(?:, [^,]+,)? (?:whose cord is on the sack|about the washing-line)/;
+    const asks = /Ask Alma(?:, [^,]+,)? whose (?:cord is on the sack|washing-line the)/;
     for (const l of both) { expect(l).toMatch(asks); }
   }, 20000);
 });
