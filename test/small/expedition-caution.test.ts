@@ -119,6 +119,11 @@ describe('the expeditions\' caution', () => {
     expect(QuantityStaging.dose(ids, 'party_1')).toBe(ids[1]);
     expect(QuantityStaging.dose(ids.slice(1), 's1_traveller_person')).toBeUndefined();
   });
+  it('tends the hurt with a spell that heals, never with whatever may be cast on them (OR-11683: Light, 1,327 times)', () => {
+    const rows = ['light_divine', 'inflict_light_wounds', 'cure'].map(x => `field_spell(region__member_a,${x},region__member_b)`);
+    expect(QuantityCaution.cure(rows, 'b')).toBe(rows[2]);
+    expect(QuantityCaution.cure(rows.slice(0, 2), 'b')).toBeUndefined();
+  });
   it('says of the adit\'s goblins what such fights come to, over many draws (OR-1921)', () => {
     // The reckoning plays the fight the company fights (the same fighters, the same place, the same engine), so what it
     // says holds over draws: s4's two losses there were its first two draws, both in the tail. Two warriors of the
