@@ -98,10 +98,10 @@ Feature: Each calling with something of its own
     Sources: OR-2513's remainder, 29 November
     When: M22-beta, World
 
-  Scenario: Asymmetric capabilities: the drain is a way only for a company with a ranger to read the ground
+  Scenario: Only a ranger can read the grass for signs of the drain
     Spec: test/the-long-man-company.test.ts
     In: The Long Man, the ranger's drain
-    Test: is not a way for a company that has no ranger: the ground is read by a ranger or not at all
+    Test: keeps reading the grass exclusive to a ranger even when a pole can sound the stone
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
       Platform › Role & Perspective
       Shifts on the Same World: "Asymmetric capabilities and limits"

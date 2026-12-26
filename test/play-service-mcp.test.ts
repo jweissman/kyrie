@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'bun:test';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose';
+import { PlayOAuth } from '../src/cli/service/play-oauth';
+import { Serve } from '../src/cli/serve';
+import { PlayHttpServer } from '../src/cli/service/play-http-server';
+import { PlayService } from '../src/cli/service/play-service';
+import { MemorySessionRepository } from '../src/cli/service/memory-session-repository';
+import { Table } from './support/table';
+
+describe('remote play authentication', () => {
+  it('advertises its pinned resource and accepts only owner access tokens for MCP', async () => {
+    const resource = 'https://play.example/mcp', issuer = 'https://login.example/';
+    const { publicKey, privateKey } = await generateKeyPair('ES256');
+    const oauth = new PlayOAuth(resource, issuer, 'owner', createLocalJWKSet({ keys: [await exportJWK(publicKey)] }));
+    const server = new PlayHttpServer(new PlayService(new MemorySessionRepository()), {
+      port: 0, hostname: '127.0.0.1', data: '.cache/play-service-test', oauth, maxSessions: 1,
+      timeoutMs: 5000, maxRssMb: 2048, allowedHosts: [],
+    });
+    const base = 'http://127.0.0.1:' + (await server.start()).port;
+    try {
+      const response = await fetch(base + '/mcp');
+      expect(response.status).toBe(401);
+      expect(response.headers.get('www-authenticate')).toContain('https://play.example/.well-known/');
+      const metadata = await fetch(base + '/.well-known/oauth-protected-resource/mcp');
+      expect(await metadata.json()).toMatchObject({ resource, authorization_servers: [issuer] });
+      for (const [sub, aud, scope, expiry] of [['visitor', resource, 'kyrie:play', '5m'],
+        ['owner', 'other', 'kyrie:play', '5m'], ['owner', resource, 'unrelated', '5m'],
+        ['owner', resource, 'kyrie:play', '1s ago'], ['owner', resource, 'kyrie:play', '5m']] as const) {
+        const jwt = await new SignJWT({ scope }).setProtectedHeader({ alg: 'ES256' }).setSubject(sub)
+          .setIssuer(issuer).setAudience(aud).setIssuedAt().setExpirationTime(expiry).sign(privateKey);
+        if (sub !== 'owner' || aud !== resource || scope !== 'kyrie:play' || expiry !== '5m') {
+          expect((await fetch(base + '/mcp', { headers: { authorization: 'Bearer ' + jwt } })).status).toBe(401);
+          continue;
+        }
+        const client = await Table.join(base, jwt);
+        try { expect(await Table.call(client, 'capabilities', {})).toMatchObject({ access: { role: 'dm' } }); }
+        finally { await client.close(); }
+        expect((await Table.request(base, jwt, 'list_sessions', {})).status).toBe(401);
+      }
+    } finally { server.stop(); }
+  }, 30000);
+  it('rejects anonymous play and supports MCP discovery and invocation over Streamable HTTP', async () => {
+    const credential = crypto.randomUUID();
+    const service = new PlayService(new MemorySessionRepository()), server = new PlayHttpServer(service, {
+      port: 0, hostname: '127.0.0.1', data: '.cache/play-service-test', dmToken: credential, maxSessions: 2,
+      timeoutMs: 5000, maxRssMb: 2048, allowedHosts: [],
+    });
+    const listener = await server.start(), base = `http://127.0.0.1:${listener.port}`;
+    try {
+      const unauthorized = await fetch(`${base}/v1/list_sessions`, { method: 'POST', body: '{}' });
+      expect(unauthorized.status).toBe(401);
+      expect((await fetch(base + '/mcp', { method: 'POST', headers: {
+        authorization: 'Bearer ' + credential, origin: 'https://other.example' } })).status).toBe(403);
+
+      const client = new Client({ name: 'kyrie-service-test', version: '1.0.0' });
+      const transport = new StreamableHTTPClientTransport(new URL(`${base}/mcp`), {
+        requestInit: { headers: { authorization: 'Bearer ' + credential } },
+      });
+      await client.connect(transport);
+      const tools = await client.listTools();
+      const names = tools.tools.map(t => t.name);
+      const query = { schemas: true };
+      const registry = await Table.call(client, 'capabilities', query);
+      expect(names).toEqual(registry.operations as string[]);
+      const local = await new Serve().handle({ operation: 'capabilities', input: query });
+      expect(JSON.parse(JSON.stringify(local))).toEqual({ result: registry });
+      const http = await Table.request(base, credential, 'capabilities', query);
+      expect(await http.json()).toEqual({ ok: true, result: registry });
+      expect((await Table.request(base, credential, 'list_sessions', { unexpected: true })).status).toBe(400);
+      expect((await client.callTool({ name: 'list_sessions', arguments: { unexpected: true } })).isError).toBe(true);
+      for (const tool of tools.tools) {
+        const schemas = registry.schemas as { name: string; inputSchema: typeof tool.inputSchema }[];
+        const entry = schemas.find(x => x.name === tool.name);
+        expect(tool.inputSchema.properties).toEqual(entry?.inputSchema.properties);
+      }
+      for (const name of ['catalog', 'command', 'inspect', 'teleplay']) { expect(names).toContain(name); }
+      const called = await client.callTool({ name: 'capabilities', arguments: {} });
+      expect(called.isError).not.toBe(true);
+      expect(called.structuredContent).toMatchObject({ version: 1 });
+      await client.close();
+    } finally { server.stop(); }
+  }, 30000);
+});

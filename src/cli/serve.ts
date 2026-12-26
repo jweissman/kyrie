@@ -13,6 +13,8 @@ import { EntityCard } from '../ui/entity-card';
 import { Doable, type Row } from '../presentation/doable';
 import type { Promoted } from '../presentation/glance-types';
 import type { CampaignEvent } from '../record/command-event';
+import { PlayService, type ServiceCall } from './service/play-service';
+import { MemorySessionRepository } from './service/memory-session-repository';
 
 // One long-lived game over standard input and output, a JSON object a line each way (the forward-design record's
 // second prototype): a world started once, then looked at and played by the same choice ids the page sends, without
@@ -25,6 +27,7 @@ import type { CampaignEvent } from '../record/command-event';
 export interface Request { op: string; id?: string; world?: string; origin?: string; as?: string; mode?: string;
   checkpoint?: SessionCheckpoint }
 export class Serve {
+  private readonly service = new PlayService(new MemorySessionRepository());
   private session?: PlaySession;
   // What came of the last act, which the view is told from until the next (as the runner's turn is: MT-18, serve's
   // four had been the glance's of no act, where the runner's and the page's were of what had just come of one).
@@ -87,7 +90,8 @@ export class Serve {
   static told(e: CampaignEvent): string[] {
     return [...(e.perceptions ?? []).map(p => p.text), ...e.response ? [e.response] : []];
   }
-  async handle(r: Request): Promise<object> {
+  async handle(r: Request | ServiceCall): Promise<object> {
+    if ('operation' in r) { return { result: await this.service.call(r, { role: 'dm' }) }; }
     if (r.op === 'start') {
       const [raceId = 'human', classId = 'warrior', name = 'Wren'] = (r.as ?? '').split('/');
       this.session = await DrawnWorld.start(r.world ?? 'kahitude', { origin: r.origin ?? 'debt',
@@ -115,7 +119,10 @@ export class Serve {
       default: throw new Error(`No such op: ${r.op}`);
     }
   }
-  static async main(): Promise<number> {
+  static async main(args: string[] = []): Promise<number> {
+    if (args.includes('--http')) {
+      return (await import('./service/play-http-server')).PlayHttpServer.main(args.filter(a => a !== '--http'));
+    }
     const serve = new Serve(), lines = createInterface({ input: process.stdin });
     for await (const line of lines) {
       if (!line.trim()) { continue; }

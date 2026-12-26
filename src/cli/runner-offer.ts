@@ -23,6 +23,18 @@ type Glance = NonNullable<Leaf['glance']>;
 // opener with its rows under it, never done by its first (the speaking door's gold opener had been done as "Push and
 // pull": cold play 5, CL-34). The rest an opener's rows each its own, by lens, every row by the command that does it.
 export class RunnerOffer {
+  static choices(current: Said, fighting: boolean, running: boolean, hidden: () => Offered[]): Offered[] {
+    const visible = [...current.offer.primary, ...current.offer.rest];
+    if (fighting) { return visible; }
+    if (!running) { return []; }
+    const under = hidden();
+    const choices = new Map<string, Offered>();
+    for (const row of this.flat([...visible, ...under])) {
+      const key = row.does ?? row.id;
+      if (!choices.has(key)) { choices.set(key, row); }
+    }
+    return [...choices.values()];
+  }
   // The rail as every client lists it (RailMarks, OR-8296), the runner's turn's rail.
   static railed(frame: Framed): { rail?: Railed[] } { return RailMarks.listed(frame); }
   // Each row done here with nothing new to give said spent, as the page draws it grey (Glance.spent, OR-6700).

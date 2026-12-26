@@ -54,15 +54,40 @@ Feature: Saving and loading
       (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
-  @OR-7740 @P3 @direction
-  Scenario: A play server and character accounts, after beta
-    Wanted: A play server once performance and memory are under control (it would trim the start and permit character
-      accounts); productization (free to play, gems for cosmetics) hypothetical, wanting a services layer | the owner, 4
-      December: held for M25 or later
+  Scenario: An invited advisor and the host can find the same decision after reconnecting
+    Spec: test/the-long-man-company.test.ts
+    In: remote play transport
+    Test: shares one campaign with an invited advisor across transports and a restart
+
+  Scenario: A DM can draw a relief situation and resolve a promise to the workers
+    Spec: test/the-long-man-company.test.ts
+    In: authenticated DM tools
+    Test: draws two different situations, binds terms before a roll, and leaves the original deals playable
+
+  Scenario: Two invited players and a DM see one record of a ruling and a fight
+    Spec: test/the-long-man-company.test.ts
+    In: an evening at the table
+    Test: keeps the same adjudication and combat for the DM and two invited players
+
+  @OR-7740 @P1 @requirement
+  Scenario: Two people share one authoritative private campaign remotely
+    Wanted: One authenticated play-service boundary used by local JSONL, HTTP and MCP; durable explicit session ids,
+      expected revisions and idempotent mutations; player and DM inspection kept apart; canonical receipts and
+      teleplays readable without shell or filesystem authority; one Fly Machine and volume, with no external database
       Archaeology (21 Dec, P16): before accounts and services, a local play server as an experimental instrument: an
       external agent given a bounded authoritative interface to creation, campaign loading, observation and action, so
       that it can play, narrate or oppose another player without inventing world state | the owner's archaeology, 21
       December (asks/2026-12-16-archaeology.md, P16).
-    Status: open (7 Dec, register-1207)
-    How: held
-    When: M25
+    Status: open (25 Dec, the owner's agentic-DM commission supersedes the 4 Dec M25 hold)
+    How: first slice in src/cli/service; test/play-service and test/play-service-mcp
+    Sources: doc/architecture/play-service.md; the owner, 25 Dec
+
+  @OR-11597 @P3 @direction
+  Scenario: KyrHub, a portable static player and invited hosted rooms
+    Wanted: immutable shareable and remixable Kyr releases with provenance; a sandboxed static `kyr-player` which can
+      load a pinned bundle; invited rooms where people, human DMs and participant-scoped agents share one authoritative
+      campaign; guests may join without making billing, inference custody or a universal game currency prerequisites
+    Status: open (25 Dec, product direction; not part of the private-play acceptance)
+    How: preserve content/build identity, portable checkpoints, principal/participant/actor/author separation and one
+      play-service boundary now; prove an invited room and static bundle before accounts, billing or marketplace work
+    Sources: doc/architecture/kyrhub-product-direction.md; the owner, 25 Dec

@@ -51,11 +51,13 @@ export class ModuleExtension {
   // globals: what the extension names by the world's own names (party), which it is given where it declares none.
   static header(host: Module, scope: string, own: Module, at: { rules: Module; globals: readonly string[] }):
     { module: Module; declared: string[] } {
-    const local = new HostNames(scope), apart = new Set([...at.rules.entities.map(e => e.id), ...this.names(at.rules),
-      ...this.names(own), ...own.entities.map(e => e.id)]);
+    // An entity may share a name with a relation. Merrow's galleries are "inside", also the
+    // belongings relation. Dropping that place from the header left every room without its parent.
+    const local = new HostNames(scope), apart = new Set([...this.names(at.rules), ...this.names(own)]);
     const taken = { local, apart, global: new Set(at.globals) };
+    const entities = { ...taken, apart: new Set([...at.rules.entities, ...own.entities].map(e => e.id)) };
     const header = local.of({ kinds: this.ours(host.kinds, taken, k => k),
-      entities: this.ours(host.entities, taken, e => e.id), relations: this.ours(host.relations, taken, f => f.name),
+      entities: this.ours(host.entities, entities, e => e.id), relations: this.ours(host.relations, taken, f => f.name),
       measures: this.ours(host.measures, taken, f => f.name), queries: this.ours(host.queries, taken, q => q.name) });
     return { module: { ...own, kinds: [...header.kinds, ...own.kinds], entities: [...header.entities, ...own.entities],
       relations: [...header.relations, ...own.relations], measures: [...header.measures, ...own.measures],

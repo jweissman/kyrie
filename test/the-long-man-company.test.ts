@@ -1,4 +1,13 @@
 import { describe, expect, it } from 'bun:test';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { Serve } from '../src/cli/serve';
+import { PlayHttpServer } from '../src/cli/service/play-http-server';
+import { PlayService } from '../src/cli/service/play-service';
+import { MemorySessionRepository } from '../src/cli/service/memory-session-repository';
+import { Table } from './support/table';
 import { Journey } from '../src/session/journey';
 
 // The Long Man, what the company is for (doc/imbar/adventures/the-long-man.md (archived: docs-prune-2026-12-28)): the
@@ -23,9 +32,10 @@ describe('The Long Man, the ranger\'s drain', () => {
     expect(j.holds('state', 'grate', 'locked')).toBe(true);
     expect(j.holds('holding', 'party', 'cell_key')).toBe(false);
     expect(j.holds('hostile', 'venn', 'party')).toBe(false);
-    expect(told(j)).toMatch(/Nobody at the Hall knows you are inside the hill/);
+    expect(told(j)).toContain('The grate over the culvert is still locked.');
+    expect(told(j)).not.toContain('Nobody at the Hall knows you are inside the hill');
   }, 240000);
-  it('is not a way for a company that has no ranger: the ground is read by a ranger or not at all', async () => {
+  it('keeps reading the grass exclusive to a ranger even when a pole can sound the stone', async () => {
     const j = await Journey.start(home, 'drain-without', {
       party: [{ name: 'Bran', raceId: 'human', classId: 'warrior' }, { name: 'Dori', raceId: 'dwarf', classId: 'cleric' },
         { name: 'Fenn', raceId: 'human', classId: 'thief' }] });
@@ -129,4 +139,208 @@ describe('The Long Man, its keeper and the sluice', () => {
     await j.play('=+2');
     expect(told(j)).toMatch(/long arm comes round/);
   }, 60000);
+});
+
+describe('remote play transport', () => {
+  it('shares one campaign with an invited advisor across transports and a restart', async () => {
+    const repo = new MemorySessionRepository(), token = crypto.randomUUID(), host = crypto.randomUUID();
+    const server = new PlayHttpServer(new PlayService(repo), { port: 0, hostname: '127.0.0.1',
+      data: '.cache/play-service-test', dmToken: host, maxSessions: 2, timeoutMs: 120000, maxRssMb: 2048,
+      allowedHosts: [], seats: [{ token, principal: 'guest', role: 'advisor', ...Table.room }] });
+    const base = 'http://127.0.0.1:' + (await server.start()).port, guest = await Table.join(base, token);
+    try {
+      const input = { id: 'item:pole' }, local = await new Serve().handle({ operation: 'info', input });
+      const book = await Table.call(guest, 'info', input);
+      expect(JSON.parse(JSON.stringify(local))).toEqual({ result: book });
+      expect(await (await Table.request(base, token, 'info', input)).json()).toEqual({ ok: true, result: book });
+      const start = { ...Table.room, campaign: home,
+        character: { name: 'Fen', calling: 'ranger' } };
+      const begun = await Table.request(base, host, 'start_session', start);
+      expect(await begun.json()).toMatchObject({ ok: true, result: { manifest: {
+        company: [{ name: 'Fen' }, { name: 'Bran' }, { name: 'Dori' }] } } });
+      const target = await Table.call(guest, 'focus', { ...Table.room, id: 'longman__ridge' });
+      expect(target?.actions).toContainEqual(expect.objectContaining({ id: Table.inspect.actionId }));
+      const suggestion = { ...Table.inspect, requestId: 's1', intent: 'Read the ridge' };
+      expect(await Table.call(guest, 'suggest', suggestion)).toMatchObject({ category: 'intention', by: 'guest' });
+      const command = { ...Table.inspect, requestId: 't1', suggestionId: 's1' };
+      expect((await Table.request(base, token, 'command', command)).status).toBe(403);
+      expect((await Table.request(base, token, 'observe', { sessionId: 'other' })).status).toBe(403);
+      expect((await guest.callTool({ name: 'inspect', arguments: { ...input, ...Table.room } })).isError).toBe(true);
+      const [a, b] = await Promise.all([Table.request(base, host, 'command', command),
+        Table.request(base, host, 'command', command)]);
+      const result = await a.json() as { result: { receipt: object } };
+      expect(await b.json()).toEqual(result);
+      const receipt = result.result.receipt;
+      expect(receipt).toMatchObject({ suggestionId: 's1', revisionAfter: 1,
+        consequences: [expect.objectContaining({ kind: 'learned', what: 'longman__rush_line' })] });
+      expect(receipt).not.toHaveProperty('changes');
+      expect((await Table.call(guest, 'history', Table.room))?.receipts).toEqual([receipt]);
+      const after = new PlayService(repo);
+      const replay = await after.call({ operation: 'command', input: command }, { role: 'dm' });
+      expect(JSON.parse(JSON.stringify(replay))).toEqual(result.result);
+      await expect(after.call({ operation: 'command', input: { ...command, actionId: 'wait_hour' } },
+        { role: 'dm' })).rejects.toThrow('reuse');
+    } finally { await guest.close(); server.stop(); }
+  }, 180000);
+});
+
+describe('authenticated DM tools', () => {
+  it('draws two different situations, binds terms before a roll, and leaves the original deals playable', async () => {
+    const repo = new MemorySessionRepository(), host = crypto.randomUUID(), playerToken = crypto.randomUUID();
+    const server = new PlayHttpServer(new PlayService(repo), { port: 0, hostname: '127.0.0.1',
+      data: '.cache/play-service-test', dmToken: host, playerToken, maxSessions: 3,
+      timeoutMs: 120000, maxRssMb: 2048, allowedHosts: [] });
+    const base = 'http://127.0.0.1:' + (await server.start()).port, dm = await Table.join(base, host);
+    try {
+      const setup = { seed: 'rain', situation: { id: 'merrow_relief', pressure: 'lean' } };
+      const preview = await Table.call(dm, 'draw_situation', setup);
+      expect(preview).toMatchObject({ category: 'authorial', need: 'bread', deadline: 'ten' });
+      expect((await Table.request(base, playerToken, 'draw_situation', setup)).status).toBe(403);
+      for (const need of ['bread', 'wages']) {
+        const sessionId = 'relief-' + need;
+        const start = { sessionId, ...setup, campaign: preview.campaign,
+          ...need === 'wages' ? { situation: { ...setup.situation, need, deadline: 'noon' } } : {} };
+        if (need === 'bread') { await Table.call(dm, 'start_session', start); }
+        else { expect((await Table.request(base, host, 'start_session', start)).status).toBe(200); }
+        const act = (actionId: string, expectedRevision: number) => Table.call(dm, 'command',
+          { sessionId, actionId, expectedRevision, requestId: 'turn-' + expectedRevision });
+        const plan = { sessionId, form: 'stand_surety', actor: 'party', target: 'longman__folk',
+          expectedRevision: 2, intent: 'Work on credit', reason: 'Keep cash for provisions' };
+        await act('go(longman__south_road,longman__green)', 0);
+        const terms = await act('longman__hear_terms', 1);
+        expect(JSON.stringify(terms.receipt)).toContain(need === 'bread' ? 'food' : 'crown');
+        const before = await Table.call(dm, 'available_actions', { sessionId });
+        const ids = (before.actions as { id: string }[]).map(a => a.id);
+        const job = ids.find(id => id.startsWith('longman__equip_crew'));
+        if (!job) { throw new Error('No crew offer among ' + ids.join(', ')); }
+        expect(JSON.stringify(before)).not.toContain('stand_surety');
+        if (need === 'wages') {
+          expect(await act(job, 2)).toMatchObject({ receipt: { consequences: expect.arrayContaining([
+            expect.objectContaining({ kind: 'spent', of: 'gold', quantity: 1 }),
+          ]) } });
+          const status = await Table.call(dm, 'inspect', { sessionId, view: 'topology', id: 'longman__folk' });
+          expect(status.rows).toContainEqual({ name: 'at', args: ['longman__folk', 'longman__springs'] });
+          continue;
+        }
+        await expect(Table.call(dm, 'propose_adjudication', { ...plan, intent: job })).rejects.toThrow('ordinary');
+        const { proposalId } = await Table.call(dm, 'propose_adjudication', plan);
+        const resolve = { ...plan, proposalId, requestId: 'oath' };
+        expect((await Table.request(base, playerToken, 'adjudicate', resolve)).status).toBe(403);
+        expect((await Table.request(base, host, 'adjudicate', { ...resolve, roll: 20 })).status).toBe(400);
+        expect(await Table.call(dm, 'available_actions', { sessionId })).toEqual(before);
+        const rolled = await Table.call(dm, 'adjudicate', resolve);
+        expect(rolled).toMatchObject({ revision: 3, receipt: { category: 'adjudicated', outcome: 'failure',
+          adjudication: { effects: expect.arrayContaining([{ name: 'scorns', args: ['longman__folk', 'party'] }]) },
+          checks: [expect.objectContaining({ skill: 'persuasion', success: false })] } });
+        expect(await Table.call(dm, 'adjudicate', resolve)).toEqual(rolled);
+        const saved = new PlayService(repo);
+        expect(await saved.call({ operation: 'resume_session', input: { sessionId } }, { role: 'player' }))
+          .toMatchObject({ session: { revision: 3 } });
+        await expect(Table.call(dm, 'propose_adjudication', { ...plan, expectedRevision: 3 })).rejects.toThrow('unused');
+        expect(await act(job, 3)).toMatchObject({ receipt: { consequences: expect.arrayContaining([
+          expect.objectContaining({ kind: 'spent', of: 'rations', quantity: 1 }),
+        ]) } });
+      }
+    } finally { await dm.close(); server.stop(); }
+  }, 300000);
+
+  it('names the actual deal even when the same talk row changes from a question to a purchase', async () => {
+    const service = new PlayService(new MemorySessionRepository()), sessionId = 'market', role = 'dm';
+    await service.call({ operation: 'start_session', input: { sessionId,
+      campaign: home } }, { role });
+    const act = (actionId: string, expectedRevision: number) => service.call({ operation: 'command',
+      input: { sessionId, expectedRevision, requestId: 'turn' + expectedRevision, actionId } }, { role });
+    await act('look_closely(longman__ridge)', 0);
+    await act('go(longman__south_road,longman__green)', 1);
+    const offered = async () => (await service.call({ operation: 'available_actions', input: { sessionId } },
+      { role }) as { actions: { id: string; label: string }[] }).actions;
+    expect((await offered()).find(r => r.id === 'longman__folk_rushes')?.label).toContain('water');
+    await act('longman__folk_rushes', 2);
+    expect((await offered()).find(r => r.id === 'longman__hire_spades')?.label).toContain('four crowns');
+    await expect(act('longman__folk_rushes', 3)).rejects.toThrow('Action not offered');
+    await expect(act('longman__folk#talk', 3)).rejects.toThrow('Action not offered');
+    const paid = await act('longman__hire_spades', 3);
+    expect(paid).toMatchObject({ revision: 4, receipt: { consequences: expect.arrayContaining([
+      expect.objectContaining({ kind: 'spent', of: 'gold', quantity: 4 }),
+    ]) } });
+    const script = await service.call({ operation: 'teleplay', input: { sessionId, format: 'dialogue' } }, { role });
+    expect(JSON.stringify(script)).toContain('Four crowns');
+    const where = await service.call({ operation: 'inspect', input: { sessionId, id: 'longman__folk',
+      view: 'topology' } }, { role });
+    expect(where).toMatchObject({ rows: expect.arrayContaining([
+      { name: 'at', args: ['longman__folk', 'longman__springs'] },
+    ]) });
+    const autoplay = { operation: 'autoplay', input: { sessionId, requestId: 'look-about', expectedRevision: 4,
+      policy: 'investigate', steps: 2 } };
+    await expect(service.call(autoplay, { role: 'player' })).rejects.toThrow('DM authority');
+    expect(await service.call(autoplay, { role })).toMatchObject({ revision: 6, category: 'canonical' });
+    await expect(service.call(autoplay, { role })).rejects.toThrow('Revision conflict');
+  }, 240000);
+});
+
+describe('an evening at the table', () => {
+  it('keeps the same adjudication and combat for the DM and two invited players', async () => {
+    const host = crypto.randomUUID(), path = await mkdtemp(join(tmpdir(), 'kyrie-table-'));
+    const room = { sessionId: 'the-four-spades' }, seats = ['fen', 'bran'].map(principal =>
+      ({ ...room, principal, token: crypto.randomUUID(), role: 'player' as const }));
+    const server = new PlayHttpServer(PlayService.files(path), { port: 0, hostname: '127.0.0.1', data: path,
+      dmToken: host, maxSessions: 1, timeoutMs: 120000, maxRssMb: 2048, allowedHosts: [], seats });
+    const base = 'http://127.0.0.1:' + (await server.start()).port;
+    const [dm, fen, bran] = await Promise.all([host, seats[0]!.token, seats[1]!.token].map(t => Table.join(base, t)));
+    try {
+      await Table.call(dm!, 'start_session', { ...room, seed: 'rain', campaign: home,
+        situation: { id: 'merrow_relief', pressure: 'lean' } });
+      for (const client of [fen!, bran!]) {
+        expect(await Table.call(client, 'list_sessions', {})).toMatchObject({ sessions: [{ id: room.sessionId }] });
+        expect(await Table.call(client, 'resume_session', room)).toMatchObject({ session: { revision: 0 } });
+      }
+      let revision = 0;
+      const command = async (client: Client, actionId: string) => {
+        const options = await Table.call(client, 'available_actions', room);
+        const ids = (options.actions as { id: string }[]).map(a => a.id);
+        expect(ids).toContain(actionId);
+        const response = await Table.call(client, 'command', { ...room, actionId, expectedRevision: revision,
+          requestId: 'turn-' + revision });
+        expect(response.revision).toBe(++revision);
+        return response;
+      };
+      await command(fen!, 'go(longman__south_road,longman__green)');
+      await command(bran!, 'longman__hear_terms');
+      const terms = { ...room, expectedRevision: revision, form: 'stand_surety', actor: 'party',
+        target: 'longman__folk', intent: 'Promise them their wages', reason: 'Save the food for tonight' };
+      const { proposalId } = await Table.call(dm!, 'propose_adjudication', terms);
+      const pledge = { ...terms, proposalId, requestId: 'promise' };
+      const outcome = await Table.call(dm!, 'adjudicate', pledge);
+      expect(outcome.revision).toBe(++revision);
+      await command(fen!, 'go(longman__hall_lane,longman__yard)');
+      await command(bran!, 'go(longman__crest_steps,longman__crest)');
+      const interrupted = await command(fen!, 'wait_for_dark');
+      expect(JSON.stringify(interrupted.receipt)).toContain('handcart');
+      const villagers = await Table.call(dm!, 'inspect', { ...room, view: 'topology', id: 'longman__folk' });
+      expect(villagers.rows).toContainEqual({ name: 'at', args: ['longman__folk', 'longman__green'] });
+      await command(fen!, 'wait_for_dark');
+      let response = await command(bran!, 'attack(longman__mower)');
+      expect(response.pending).toBe(true);
+      const before = revision - 1;
+      expect((await Table.call(fen!, 'history', room)).receipts).toHaveLength(before);
+      response = await command(fen!, 'fight:auto');
+      for (let i = 0; i < 20 && response.pending; i++) { response = await command(bran!, 'fight:through'); }
+      expect(response.pending).toBe(false);
+      const history = await Table.call(fen!, 'history', { ...room, limit: 100 });
+      expect(history.receipts).toHaveLength(revision);
+      expect((history.receipts as unknown[]).slice(0, 3)).toEqual([expect.objectContaining({ by: 'fen' }),
+        expect.objectContaining({ by: 'bran' }), expect.objectContaining({ by: 'dm', category: 'adjudicated' })]);
+      expect(await Table.call(bran!, 'history', { ...room, limit: 100 })).toEqual(history);
+      await Table.call(dm!, 'checkpoint', room);
+      const saved = PlayService.files(path);
+      expect(await saved.call({ operation: 'resume_session', input: room }, { role: 'player' }))
+        .toMatchObject({ session: { revision }, pending: false });
+      expect(await saved.call({ operation: 'history', input: { ...room, limit: 100 } }, { role: 'player' }))
+        .toEqual(history);
+    } finally {
+      await Promise.all([dm!, fen!, bran!].map(client => client.close()));
+      server.stop();
+      await rm(path, { recursive: true, force: true });
+    }
+  }, 240000);
 });

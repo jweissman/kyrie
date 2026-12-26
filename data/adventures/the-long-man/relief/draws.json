@@ -1,0 +1,15 @@
+{
+  "tables": {
+    "need": {
+      "discriminator": "pressure",
+      "groups": {
+        "lean": [{"__value": "bread", "__weight": 3}, {"__value": "wages", "__weight": 1}],
+        "indebted": [{"__value": "bread", "__weight": 1}, {"__value": "wages", "__weight": 3}]
+      }
+    },
+    "arrival": {"discriminator": "hour", "groups": {"either": ["ten", "noon"]}}
+  },
+  "templates": {
+    "relief": {"__no_id": true, "need": "=lookup(need, #pressure)", "deadline": "=lookup(arrival, 'either')"}
+  }
+}

@@ -75,6 +75,7 @@ what, read [verification.md](verification.md); for what is open, read [the regis
 | `src/registry`, `src/handbook` | the Orsino registry and its adaptation; the generated PHB, DMG and MM, and the Encyclopedia |
 | `src/autoplay` | the laboratory: invariants every step keeps, failures shrunk |
 | `src/cli` | `bin/kyrie` (`kyrie.ts`): the terminal client and every authoring and checking tool |
+| `src/cli/service` | the private play-service boundary: durable session identity, HTTP and MCP adapters around `PlaySession` |
 | `web/engine`, `web/reader` | the browser: the engine in a worker, its composition root (a client, MT-16); the page and its stage |
 | `data/rules` | the rule modules every world loads (passages, needs, people, elements…) |
 | `data/imbar` | the canon: Imbar, its planes and their thresholds, the House of Doors, installed first in every world with the same ids |
@@ -126,6 +127,8 @@ describe the code as it was: check what they say against the code before you act
 Kept here, because they are maintained or generated:
 - [verification.md](verification.md) and doc/architecture/performance.md (archived: docs-prune-2026-12-28): the checks
   and the measures.
+- [kyrhub-product-direction.md](kyrhub-product-direction.md): the staged path from portable Kyr worlds to invited,
+  agent-assisted hosted rooms.
 - [pages.md](pages.md): publishing the page.
 - [domain-model.md](domain-model.md): the catalogs' families (cited by `src/canon/schema.ts`).
 - [orsino-coverage.md](orsino-coverage.md) (generated), [orsino-inventory.md](orsino-inventory.md) (generated),

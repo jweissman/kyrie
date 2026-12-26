@@ -3,6 +3,118 @@ id: longman
 title: The Long Man
 description: Merrowdale: a dry dale under a long straight ridge the village calls the Long Man, a lake behind it, and three days before the autumn storm.
 ---
+SITUATION road-scene at road_end
+[id road_scene] *The south road comes up out of the willows into a dale of black, wet-smelling earth. At its head a long green ridge lies across the valley, dead straight, like a sleeper under a blanket. A village of grey stone sits below it with its back to the hill.*
+---
+SITUATION green-scene at green
+[id green_scene] [when not drowned(green)] *A green with a well and a lime tree, and grey houses with their backs to the hill. The chapel stands at the low end by the beck; the Drowned Ox faces it across the grass. Up the lane, the Hall's roofs show at the north end of the Long Man.*
+---
+SITUATION green-drowned at green
+[id green_drowned] [when drowned(green)] *Brown water stands over the green to the height of a man's waist, and moves. The lime tree is full of thatch.*
+---
+SITUATION taproom-scene at taproom
+[id taproom_scene] *A low taproom smelling of peat and wet wool. A sign over the hearth shows an ox up to its horns in water, which the landlord says is a joke.*
+---
+SITUATION nave-scene at nave
+[id nave_scene] *A plain chapel with a floor of flagstones worn into hollows. By the door stands the font: a square grey pillar, smooth as soap, notched all the way up one edge. The highest notch is level with the roof-beam.*
+---
+SITUATION vestry-scene at vestry
+[id vestry_scene] *A cupboard of a room that smells of candle-ends and damp wool. The parish register is chained to a shelf by a chain too long for it, so that it lies on the floor between visits like a tired dog. A basin of cold water; a surplice on a nail, mended in a thread of a different white.*
+---
+SITUATION millhouse-scene at millhouse
+[id millhouse_scene] [when not drowned(millhouse)] *The whole millhouse shakes with the wheel, and the shake gets into your teeth. Flour hangs so thick that the lamp has a halo, and the cat asleep on the sacks is white to the whiskers.*
+---
+SITUATION race-scene at race
+[id race_scene] *The mill race runs full and loud along its stone channel to the wheel, fuller than a beck this size has any right to.*
+---
+SITUATION reeve-scene at reeve_room
+[id reeve_scene] *A kitchen with a peat fire and a cat, and on pegs by the door the tools of forty years of ditching: spades, a slasher, a long hook, every handle worn to the dent of one pair of hands. The room smells of wet dog and boiled onions, and the clock is eleven minutes slow and always has been.*
+---
+SITUATION yard-scene at yard
+[id yard_scene] *A cobbled yard under the north end of the Long Man, where the ridge rises behind the Hall like a wall behind a house. The hill is so close that the sun leaves the yard an hour before it leaves the green. A pump with a rag tied round its handle; a mounting-block; a kennel with no dog.*
+---
+SITUATION yard-smashed at yard
+[id yard_smashed] [when state(cart, smashed)] *Something walked through the yard gate without opening it.*
+---
+SITUATION study-scene at study
+[id study_scene] *A steward's study: a fire banked to last the night, and a desk heaped with bills, each weighted down with a different thing from the Hall, a pestle, a horse-brass, a stone egg. The accounts stand in a row of ledgers whose spines have been re-lettered so often that the leather has gone to felt.*
+---
+SITUATION chamber-scene at chamber
+[id chamber_scene] *A narrow bedchamber over the yard. The grate is cold, the jug on the washstand has a crack mended with wax, and the bed-curtains are the green of a pond in October. The window looks straight up at the hill, so that whoever sleeps here wakes to it.*
+---
+SITUATION cellar-scene at cellar
+[id cellar_scene] *The Hall cellar is old at the back, older than the Hall: walls of smooth grey stone, fitted without mortar. Barrels stand along them, and the air at the back is colder than a cellar's should be.*
+---
+SITUATION bar-seen at cellar
+[id bar_seen] [when at(bar, cellar)] *An iron bar leans against the barrels, one end bright with scraped bronze.*
+---
+SITUATION field-scene at low_field
+[id field_scene] [when not drowned(low_field) and state(cuts, open)] *A low field of black earth under the Long Man. The furrows hold water, and the grass is the bright green of a meadow that is turning into a bog.*
+---
+SITUATION field-drowned at low_field
+[id field_drowned] [when drowned(low_field)] *The low field is under a hand's depth of water. The furrows are gone; reeds are coming up through it.*
+---
+SITUATION springs-scene at springs
+[id springs_scene] *At the foot of the Long Man a row of small springs comes out of the turf, clear and very cold. They run into a ditch that runs to the mill.*
+---
+SITUATION landing-scene at landing
+[id landing_scene] *A stone landing where the beck widens below the mill, with iron rings for mooring, worn bright on the downstream side only, where every rope that was ever tied here has pulled to be gone.*
+---
+SITUATION hollow-door-scene at hollow_door
+[id hollow_door_scene] *At the south end of the Long Man the beck comes out of the hill through a great round arch, smooth and pale as a tooth, glazed blue-green where the water runs. An iron grate closes it, newer than the arch by a thousand years.*
+---
+SITUATION downriver-scene at downriver
+[id downriver_scene] *Below the landing the beck slides away south between pollard willows, their heads cut off for firewood, toward the river and the towns.*
+---
+SITUATION folk-here at green
+[id folk_here] [when at(folk, green) and not storming() and not dark()] *A few people are at the well, and stop talking to watch you come.*
+---
+SITUATION crew-work at springs
+[id crew_work] [when at(folk, springs) and crewDue() > 0] *Four villagers are driving stakes across the spring-heads.*
+---
+SITUATION field-spared at low_field
+[id field_spared] [when state(cuts, staunched) and not drowned(low_field)
+   ] *The furrows end in little pools. Earth shows between them. Up on the ridge the rushes are still shaking.*
+---
+SITUATION study-stripped at study
+[id study_stripped] [when ruined(venn)] *The dresser by the fire is bare: the Hall's plate has gone downriver on the Heron.*
+---
+SITUATION ox-bailing at taproom
+[id ox_bailing] [when drowned(low_field) and not drawn(hollow) and not broke(long_man)] *Martin Pask is bailing his cellar by the bucket and swearing at the hill. 'Never in my life,' he says. 'Not once, not in a wet year.'*
+---
+SITUATION cass-at-ox at taproom
+[id cass_at_ox] [when at(cass, taproom)] *Cass Rowell sits alone by the fire with her boots on the fender, reading a letter and moving her lips.*
+---
+SITUATION green-night at green
+[id green_night] [when dark() and not drowned(green)] *The green is dark. Somebody's dog barks once.*
+---
+SITUATION ox-evening-first at taproom
+[id ox_evening_first] [when at(folk, taproom) and watch(clock) < 144] *The taproom is full and loud. Everybody has an opinion about the steward's notice, and nobody means to go up the hill after dark to earn it.*
+---
+SITUATION ox-evening-second at taproom
+[id ox_evening_second] [when at(folk, taproom) and watch(clock) >= 144 and not state(leak_gate, mended) and not drawn(hollow)] *The talk in the Ox is of the barge, and of the low field, where Ned Rook went in over his boots this afternoon by the springs, on ground that was dry at Lammas.*
+---
+SITUATION ox-evening-eased at taproom
+[id ox_evening_eased] [when at(folk, taproom) and watch(clock) >= 144 and (state(leak_gate, mended) or drawn(hollow))] *The talk in the Ox is of the barge, and of the springs at the foot of the Long Man, which ran clear this morning for the first time since Lammas.*
+---
+SITUATION hob-watching at springs
+[id hob_watching] [when at(hob, springs)] *Hob Teller stands at the springs in the dusk with a spade over his shoulder, looking at the water as a man looks at a debt.*
+---
+SITUATION dunnet-sling at yard
+[id dunnet_sling] [when hurt(dunnet) and at(dunnet, yard)] *Dunnet sits on the mounting-block with his arm in a sling of sacking and his jaw set.*
+---
+SITUATION dunnet-at-chapel at nave
+[id dunnet_at_chapel] [when at(dunnet, nave)] *Dunnet sits on the bench by the font with Pell's lantern on his knees.*
+---
+SITUATION pell-mourned at green
+[id pell_mourned] [when pellKnown() and at(folk, green) and not dark()] *At the well they are talking low about Pell, and nobody says the steward's name, and everyone means it.*
+---
+SITUATION venn-waits at landing
+[id venn_waits] [when exposed(venn) and at(venn, landing)] *Aldous Venn sits on the Heron's hatch with a valise on his knees, and does not look up at the hill.*
+---
+SITUATION heron-scene at landing
+[id heron_scene] [when at(cass, landing)] *The barge Heron lies at the landing, low in the water, with a brown sail furled and two bargemen sitting on the hatch.*
+---
 // The people of Merrow, and what they want.
 PERSON venn: Aldous Venn, at study
 Role "steward of the Hall". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
@@ -58,6 +170,9 @@ MARTIN. Storm coming. Gammer Coller says. It is the one thing in Merrow I have e
 ---
 PERSON folk: the people of Merrow, at green
 Role "villagers". Ancestry human. Numbers 4. Peaceable.
+---
+THING ridge: the straight ridge above Merrow, at road_end
+STILL. A band of rushes runs along the foot of the ridge.
 ---
 THING cart: the cart under the tarpaulin, at yard
 Holds.
@@ -172,7 +287,7 @@ SCENE hob-springs with hob
 > [id hob_springs] [when not confessed(hob)] Ask Hob Teller about the springs
 HOB. Blessed springs. My father's wheel stood still every dry summer. This one turns day and night.
 *He does not look toward the hill.*
-> [id hob_cuts] [if you know cuts_known] [when not confessed(hob)] Show Hob Teller the spade-cuts at the springs
+> [id hob_cuts] [if you know cuts_known] [when not confessed(hob) and state(cuts, open) and crewDue() == 0] Show Hob Teller the spade-cuts at the springs
 *Hob goes white, then red. 'It was the drought,' he says. 'A few spits with the spade, in the spring, to let them run. They've run harder every week since.' He looks at his mill, the lowest house in Merrow. 'I'll stake them and clay them over tomorrow, before light. God help me, I'll do it.'*
 (Assert confessed(hob).)
 ---

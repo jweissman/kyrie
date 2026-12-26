@@ -33,16 +33,6 @@ Module longman "The Long Man" {
     On success { Assert state(cellar_door, unbarred). Assert hostile(venn, actor). }
     Result "You hammer on the oak until your hands ache. At last the bar scrapes off its brackets, and Dunnet's face looks in at you, white. 'The steward will hear of this,' he says, and he is right.".
   }
-  Observe crest_scene at crest when not dark() "The crest of the Long Man is a dead-level walk of turf, wide as a lane. On one hand the dale falls away to Merrow's roofs; on the other, a long way down, lies Hollow Water, black and still, filling the valley to the hills. Nothing grows on the crest higher than a hand: every sapling has been cut off at the root, clean.".
-  Observe crest_night at crest when dark() "By night the crest is a pale road between two darks: the dale's, with a few lights in it, and the lake's, with none.".
-  Observe sinkhole_scene at crest when true "Halfway along, the turf has fallen into a raw hole a cart wide. Water drips somewhere far down in it.".
-  Observe gauge_scene at gauge_head when true "At the north end of the crest a square grey stone stands over a square shaft going down into the hill. Notches are cut down every edge of the shaft, deeper than the light goes.".
-  Observe gallery_scene at gallery when true "A tunnel lined with smooth grey stone, tall and narrow, as if cut for something taller than a man. The air is dry and still. Ways go off to either hand.".
-  Observe sluice_scene at sluice when true "A chamber over the culvert, where the beck runs loud below an iron grating. Two great wheels, pale as old tallow, stand on their edges, set round with teeth of green bronze, and a third, smaller, works the shutter of the bottom sluice.".
-  Observe rest_scene at rest when true "A niche in the gallery wall, taller than two men, with a ledge at the back and tools laid on it in order: blades, hooks, a stone trowel, each lying exactly where a hand would put it down. Notches run in close rows up the walls.".
-  Observe leak_scene at leak when not state(leak_gate, mended) "Water comes through a crack in the inner face of the gallery, a sheet of it, and runs away under the floor.".
-  Observe leak_mended at leak when state(leak_gate, mended) "The wall of the gallery is wet, and no more.".
-  Observe shaft_scene at shaft_foot when true "The bottom of a square shaft. Notches climb its four edges up into the dark, and the stone of the shaft-side toward the lake sweats.".
   Rule mower_rises when dark() and at(mower, rest) and able(mower) and not hunting(mower) { Assert at(mower, crest). }
   Rule mower_returns when not dark() and not at(mower, rest) and able(mower) { Assert at(mower, rest). Retract hunting(mower). }
   Relation hunting(group).
@@ -53,7 +43,6 @@ Module longman "The Long Man" {
   }
   Relation hurt(group).
   Observe mower_crest at crest when dark() and at(mower, crest) "The Mower walks the crest, slowly, the length of it and back. Every few paces it stoops, and a long blade flicks, and something small falls." teaches mower_keeps.
-  Observe count_matched at rest when knows(party, last_count) "The last row of notches on the niche wall is a count of days, and it stops at forty-one.".
   Observe mower_resting at rest when at(mower, rest) and able(mower) "The Mower stands in its niche: a figure taller than two men, grey and too smooth, with its long arms at its sides and a face like a blank mask. It does not move. On its breastplate, in the light, a row of notches." .
   Observe mower_yard at yard when at(mower, yard) "The Mower stands in the yard by the overturned cart, its blank face turned toward the cellar." .
   Discovery keeper_named "The notches on the Mower's breastplate, read: KEEPER OF THE WALL." {
@@ -88,11 +77,14 @@ Module longman "The Long Man" {
   }
   // What the Wet took: the man who went in with Dunnet for the teeth.
   Item lantern "a miner's lantern" is tin_lantern at leak.
-  Observe pell_seen at leak when at(lantern, leak) "At the far end of the gallery, half sunk in the clay, a man's lantern lies on its side, its glass packed with mud.".
   Rule wet_slumps at leak when state(leak_gate, mended) and at(wet, leak) says "The Wet sags, and sags, and is a heap of clay on the floor, and then is only floor." { Assert at(wet, core). }
   Observe sluice_looked near bottom_sluice when tried(bottom_sluice, looking) "A shutter of grey stone in a groove, worked by the small wheel. The groove is worn as smooth as the font: it has gone up and down ten thousand times, and the last time not long ago.".
   Rule culvert_fills when state(bottom_sluice, open) and state(culvert_water, low) says "Somewhere below, the water changes its voice." { Assert state(culvert_water, high). }
   Rule culvert_drains when state(bottom_sluice, shut) and state(culvert_water, high) { Assert state(culvert_water, low). }
+  Observe culvert_loud beside culvert as event when tried(grate, listening) and state(culvert_water, high)
+    "Water hammers the roof of the culvert. You can feel each blow through the soles of your boots.".
+  Observe culvert_quiet beside culvert as event when tried(grate, listening) and state(culvert_water, low)
+    "Over the clatter of the beck on stone you hear the slow drip from the roof of the culvert.".
   // It turns to the company first, then comes at it: whoever goes from it, or shuts the sluice, is not followed.
   Rule mower_guards_sluice when state(bottom_sluice, open) and together(mower, party) and able(mower) and not sluiceMinded(party) says "The Mower turns its blank face toward the open sluice, and then toward you." { Assert sluiceMinded(party). Assert warned(mower, party). Assert halts(mower, party). Set patience(mower) to watch(clock) + 1. }
   Rule mower_guards_wall when sluiceMinded(party) and state(bottom_sluice, open) and warned(mower, party) and together(mower, party) and able(mower) and patience(mower) <= watch(clock) says "The Mower's long arm comes round, with the blade at the end of it." { Retract warned(mower, party). Assert assails(mower, party). }
@@ -110,7 +102,8 @@ Module longman "The Long Man" {
   // lake is drawn down.
   Relation storming(). Relation broke(place). Relation drowned(place). Relation drawn(place).
   Rule storm_comes when watch(clock) >= 312 and not storming() and not calm(long_man) says "The wind goes round to the north, and the rain comes in over the fell in grey ropes." { Assert storming(). }
-  Rule field_wets when watch(clock) >= 240 and not state(leak_gate, mended) and not drowned(low_field) { Assert drowned(low_field). }
+  Rule field_wets when watch(clock) >= 240 and not state(leak_gate, mended) and state(cuts, open)
+    and not drowned(low_field) { Assert drowned(low_field). }
   Rule long_man_breaks when watch(clock) >= 396 and not state(leak_gate, mended) and not drawn(hollow) and not broke(long_man)
     says "In the dark, under the noise of the rain, there is another noise, very deep, like a wall falling a long way off. Then the sound of water." {
     Assert broke(long_man). Assert drowned(low_field). Assert drowned(green).

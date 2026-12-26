@@ -1,0 +1,23 @@
+Module longman "The Long Man" {
+  Measure hiringEnds().
+  Initially Assert hallCompetes(party).
+  Relation reliefAsked(group). Relation dealLost(group). Relation suretyTried(group).
+  Relation owesSpades(group).
+  Observe levy_road at road_end when not reliefAsked(party) and watch(clock) < hiringEnds()
+    "Four people with spades are waiting by the well below. A fifth is coming down from the Hall with a handcart. The last flat strip of dry land between the springs and the cottages is no broader than the cart.".
+  Observe levy_green at green when at(folk, green) and watch(clock) < hiringEnds() and not reliefAsked(party)
+    "The carter wants the four for the Hall. The woman with the eggs has one foot on his wheel.".
+  Rule carter_wins when watch(clock) >= hiringEnds() and not dealLost(party) and not hiredCrew(party)
+    and at(folk, green) and state(cuts, open) and not confessed(hob)
+    says "The handcart rattles up the hill. Four spades go with it." {
+    Assert dealLost(party).
+  }
+  Observe cart_left at green when dealLost(party) and state(cuts, open)
+    "Someone has scratched a message in the dust beside the well. HOB AT THE MILL HAS A SPADE.".
+  Action settle_pledge "Pay the four crowns you promised" at green with folk for 4 gold {
+    Requires owesSpades(actor).
+    Time 1 minute.
+    On success { Retract owesSpades(actor). Retract inDebtTo(actor, folk). }
+    Result "The woman counts the coins twice. Then she breaks the tally over her knee and gives you both halves.".
+  }
+}

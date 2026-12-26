@@ -2291,6 +2291,16 @@ Weighed and left: a check at authoring time for a rule whose changes touch nothi
 
 Source: asks/2026-12-25-watch-every-press.md. Adds to: DR-428. Capability: IV-experience/narration.feature. Rows: OR-11504.
 
+### DR-431 · A DM can draw a situation and put an extraordinary act to the world · 2026-12-25 · active
+
+The private game needs both before launch. A DM sets the pressures and may leave particulars to Deem. Install the
+kept draw before play. Once playing, use the offered acts first. An extraordinary proposal states the stakes before
+the engine checks it. The company can read what happened independently of the DM. The first proof is the crew at
+Merrow and a promise of wages on credit. A wider choice of forms costs an admission rule and an outcome test for
+each. One Fly app can serve the first games. Reserve Neon for the Hub's shared room and release records.
+
+Source: asks/2026-12-25-private-play.md. Capability: VI-platform/saves.feature. Rows: OR-7740, OR-11597.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

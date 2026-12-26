@@ -65,11 +65,20 @@ export class ActConsequences {
     words: false | { names: readonly string[] } }): ActConsequence[] {
     const { before, combat, action, success, words } = by, world = host.world;
     const written = success ? action.success : action.failure;
-    return this.of(host.playerActor, before, world, { combat, id: action.id, goals: host.installations,
+    const consequences = this.of(host.playerActor, before, world, { combat, id: action.id, goals: host.installations,
       on: Object.values(action.bindings ?? {}),
       regarded: written.flatMap(c => RegardConsequences.relations.has(c.call.name) ? [c.call.args[0]!] : []),
       delta: by.seen.noted.changes.length ? world.delta(before) : by.delta, ...words ? { said: words.names,
         wrote: written.map(c => c.call.name) } : {} });
+    // Only the thing operated by this command. Consequent state changes elsewhere can be hidden.
+    const { thing, origin, result } = action.bindings ?? {};
+    if (success && action.schema === 'change_thing' && thing && origin && result && origin !== result
+      && before.test(ModuleWriter.call('state', thing, origin))
+      && world.test(ModuleWriter.call('state', thing, result))) {
+      consequences.push({ kind: 'changed', thing, from: origin, to: result, handled: 'covered',
+        witness: ToldWitness.act(action.id) });
+    }
+    return consequences;
   }
   // A way opened that the company saw open, by what is seen of it or of what barred it as it is now (an observation
   // about either, perceived as the act was told: "Where the arch was bricked there is a doorway"), is covered by those

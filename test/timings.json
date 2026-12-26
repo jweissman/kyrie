@@ -1028,6 +1028,8 @@
     "test/placed-told.test.ts": 17250,
     "test/placements-a1.test.ts": 24908,
     "test/play-parts.test.ts": 2278,
+    "test/play-service-mcp.test.ts": 368,
+    "test/play-service.test.ts": 2088,
     "test/play-session.test.ts": 32866,
     "test/play-structure.test.ts": 44503,
     "test/play-tool-choices.test.ts": 558,

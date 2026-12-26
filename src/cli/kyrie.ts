@@ -62,7 +62,7 @@ export class KyrieCli {
     '           bin/kyrie run --world <seed> [--origin o] [--as race/calling/Name] [--transcript out.jsonl] (JSON lines)',
     '           bin/kyrie read record|render|note|replay|scene <dir> … (a journey read as the player met it, for review)',
     '           bin/kyrie review record|replay|step|render <dir> … (a played journey step by step: frames, delta, makers)',
-    '           bin/kyrie serve                    (one game over stdin/stdout, a JSON line each way: see src/cli/serve.ts)',
+    '           bin/kyrie serve [--http] | remote [--mcp] <operation|tools> [JSON] | info <symbol> [sessionId]',
     '           bin/kyrie campaign <campaign.json> [seed] | replay <transcript.json>',
     'Author:    bin/kyrie new <id> ["Title"] | new scene|item|chapter|character <id> --in <adventure> | new site <id>',
     '           bin/kyrie lint [campaign.json] [--world seed] [--errors] [--inventory] [--exports] | compile <module.kyr> | names <surname ...>',
@@ -116,7 +116,16 @@ export class KyrieCli {
       case 'bestiary': return BestiaryTool.main(rest);
       case 'playtext': await Playtext.main(rest); return 0;
       case 'play': return PlayTool.main(rest);
-      case 'serve': return Serve.main();
+      case 'serve': return Serve.main(rest);
+      case 'remote': return (await import('./remote-play')).RemotePlay.main(rest);
+      case 'info': {
+        if (argument) {
+          return (await import('./remote-play')).RemotePlay.main(['info', JSON.stringify({ sessionId: argument, id: path })]);
+        }
+        const answer = await new Serve().handle({ operation: 'info', input: { id: path } }) as { result: unknown };
+        console.log(JSON.stringify(answer.result, null, 2));
+        return 0;
+      }
       case 'inspect': return InspectTool.main(rest);
       case 'keep': return this.keep(path, argument);
       case 'verify': return VerifyTool.main(rest);

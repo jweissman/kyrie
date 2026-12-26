@@ -1,0 +1,371 @@
+{
+  "room": "merrow-watch",
+  "manifest": {
+    "name": "Reed Lanterns",
+    "seed": "merrow",
+    "campaign": "data/campaigns/the-long-man.campaign.json",
+    "specified": [
+      "name",
+      "campaign",
+      "character"
+    ],
+    "character": {
+      "name": "Fen Rill",
+      "ancestry": "human",
+      "calling": "ranger",
+      "background": "navigator"
+    },
+    "generated": [],
+    "unsupported": [],
+    "company": [
+      {
+        "id": "longman__party_1",
+        "name": "Fen Rill",
+        "ancestry": "human",
+        "calling": "ranger",
+        "background": "navigator"
+      },
+      {
+        "id": "longman__party_2",
+        "name": "Bran",
+        "ancestry": "human",
+        "calling": "warrior",
+        "background": "locksmith"
+      },
+      {
+        "id": "longman__party_3",
+        "name": "Dori",
+        "ancestry": "dwarf",
+        "calling": "cleric",
+        "background": "medic"
+      }
+    ],
+    "moduleDigest": "32b4099d9b7fb24a67b7f66e40016d9b6e50a286876c338bdfec04d4d26f9a0f",
+    "build": "9968a3d86da619c0229d83ffaf9c6db82e96afdf47a18294a91eb1b8dc777251"
+  },
+  "opening": [
+    "The south road comes up out of the willows into a dale of black, wet-smelling earth. At its head a long green ridge lies across the valley, dead straight, like a sleeper under a blanket.",
+    "You see the straight ridge above Merrow."
+  ],
+  "record": [
+    {
+      "revisionAfter": 1,
+      "command": "longman__ridge#look",
+      "action": "look_closely(party,longman__ridge,longman__road_end)",
+      "act": {
+        "installation": "probing",
+        "declaration": "look_closely"
+      },
+      "worldStep": 1,
+      "location": "longman__road_end",
+      "dialogue": [],
+      "narration": [
+        "You look closely at the straight ridge above Merrow.",
+        "One silver thread comes out of the rushes. It crosses the dyke into the low field. A man in the furrow has taken off his boots. Ask at the well where that water comes from."
+      ],
+      "digest": "1811.331.1w2zays.208lew.0.hjnbnf",
+      "consequences": [],
+      "checks": [],
+      "suggestionId": "fen-rill-0"
+    },
+    {
+      "revisionAfter": 2,
+      "command": "exit:longman__green",
+      "action": "go(party,longman__south_road,longman__road_end,longman__green)",
+      "act": {
+        "installation": "world_passages",
+        "declaration": "go"
+      },
+      "worldStep": 2,
+      "location": "longman__green",
+      "dialogue": [],
+      "narration": [
+        "A green with a well and a lime tree, and grey houses with their backs to the hill. The chapel stands at the low end by the beck; the Drowned Ox faces it across the grass.",
+        "A few people are at the well, and stop talking to watch you come."
+      ],
+      "digest": "1813.333.o1ysgj.1wul2xp.3.hjnbnf",
+      "consequences": [
+        {
+          "kind": "moved",
+          "to": "longman__green",
+          "handled": "covered"
+        }
+      ],
+      "checks": []
+    },
+    {
+      "revisionAfter": 3,
+      "command": "longman__folk_long_man",
+      "action": "longman__folk_long_man(party,longman__green)",
+      "act": {
+        "installation": "longman",
+        "declaration": "folk_long_man"
+      },
+      "worldStep": 3,
+      "location": "longman__green",
+      "dialogue": [
+        {
+          "by": "longman__folk",
+          "text": "‘The Long Man’s barrow,’ says a woman with a basket of eggs. ‘There’s a giant king under it, that the Long Folk buried with his gold. You don’t go up there after dark.’ She nods at the ridge."
+        }
+      ],
+      "narration": [
+        "‘The Long Man’s barrow,’ says a woman with a basket of eggs. ‘There’s a giant king under it, that the Long Folk buried with his gold. You don’t go up there after dark.’ She nods at the ridge."
+      ],
+      "digest": "1814.333.317w7w.betmi5.3.hjnbnf",
+      "consequences": [],
+      "checks": [],
+      "suggestionId": "fen-rill-2"
+    },
+    {
+      "revisionAfter": 4,
+      "command": "longman__folk#talk",
+      "action": "longman__folk_rushes(party,longman__green)",
+      "act": {
+        "installation": "longman",
+        "declaration": "folk_rushes"
+      },
+      "worldStep": 4,
+      "location": "longman__green",
+      "dialogue": [
+        {
+          "by": "longman__folk",
+          "text": "‘Four crowns buys you four spades, or try the miller for nothing. Take the dyke path to the Weeping Springs. Look at the turf under the water before you speak to him.’"
+        }
+      ],
+      "narration": [
+        "‘Four crowns buys you four spades, or try the miller for nothing. Take the dyke path to the Weeping Springs. Look at the turf under the water before you speak to him.’"
+      ],
+      "digest": "1817.333.nelbhk.12vtj8.3.hjnbnf",
+      "consequences": [
+        {
+          "kind": "learned",
+          "who": "party",
+          "what": "longman__spring_work",
+          "handled": "covered"
+        }
+      ],
+      "checks": [],
+      "suggestionId": "fen-rill-3"
+    },
+    {
+      "revisionAfter": 5,
+      "command": "follow:longman__stem_springs",
+      "worldStep": 5,
+      "location": "longman__green",
+      "dialogue": [],
+      "narration": [],
+      "digest": "1817.333.nelbhk.12vtj8.3.hjnbnf",
+      "consequences": [],
+      "checks": [],
+      "suggestionId": "fen-rill-4"
+    },
+    {
+      "revisionAfter": 6,
+      "command": "exit:longman__low_field",
+      "action": "go(party,longman__dyke_path,longman__green,longman__low_field)",
+      "act": {
+        "installation": "world_passages",
+        "declaration": "go"
+      },
+      "worldStep": 6,
+      "location": "longman__low_field",
+      "dialogue": [],
+      "narration": [
+        "A low field of black earth under the Long Man. The furrows hold water, and the grass is the bright green of a meadow that is turning into a bog."
+      ],
+      "digest": "1818.333.cvtasr.1nj66he.5.hjnbnf",
+      "consequences": [
+        {
+          "kind": "moved",
+          "to": "longman__low_field",
+          "handled": "covered"
+        }
+      ],
+      "checks": []
+    },
+    {
+      "revisionAfter": 7,
+      "command": "exit:longman__springs",
+      "action": "go(party,longman__spring_path,longman__low_field,longman__springs)",
+      "act": {
+        "installation": "world_passages",
+        "declaration": "go"
+      },
+      "worldStep": 7,
+      "location": "longman__springs",
+      "dialogue": [],
+      "narration": [
+        "At the foot of the Long Man a row of small springs comes out of the turf, clear and very cold. They run into a ditch that runs to the mill.",
+        "You see the spring-heads."
+      ],
+      "digest": "1819.333.gn7o6d.cl1dz5.7.hjnbnf",
+      "consequences": [
+        {
+          "kind": "moved",
+          "to": "longman__springs",
+          "handled": "covered"
+        }
+      ],
+      "checks": []
+    },
+    {
+      "revisionAfter": 8,
+      "command": "longman__cuts#look",
+      "action": "look_closely(party,longman__cuts,longman__springs)",
+      "act": {
+        "installation": "probing",
+        "declaration": "look_closely"
+      },
+      "worldStep": 8,
+      "location": "longman__springs",
+      "dialogue": [],
+      "narration": [
+        "You look closely at the spring-heads.",
+        "Under the water the turf is cut in clean square bites, too regular for water to have made. A spade did this, not long ago."
+      ],
+      "digest": "1822.333.1gohgmo.11wskmj.7.hjnbnf",
+      "consequences": [],
+      "checks": [],
+      "suggestionId": "fen-rill-7"
+    },
+    {
+      "revisionAfter": 9,
+      "command": "company/0:Walk the ditch at the springs, and read where the water goes (Fen Rill)",
+      "action": "longman__read_the_ground(party,longman__springs,longman__member_party_1)",
+      "act": {
+        "installation": "longman",
+        "declaration": "read_the_ground"
+      },
+      "worldStep": 9,
+      "location": "longman__springs",
+      "dialogue": [],
+      "narration": [
+        "Fen Rill walks the spring-ditch end to end with the flat of a hand on the turf, and stops where the grass turns from bent to straight. ‘Two cuts,’ Fen Rill says. ‘This one is the Mower’s: clean, the same width as its blade. And under it, older, laid with stone by somebody with a line.’ A flag has been lifted and set back so well that you would have gone past it. Under the flag a drain goes down into the dark, dry, and wide enough for a man bent double, and the air that comes up it smells of wet iron and the inside of a bell."
+      ],
+      "digest": "1823.334.1t8vqi3.1qiqdk2.10.hjnbnf",
+      "consequences": [
+        {
+          "kind": "learned",
+          "who": "party",
+          "what": "longman__drain_known",
+          "handled": "covered"
+        }
+      ],
+      "checks": []
+    },
+    {
+      "revisionAfter": 10,
+      "command": "light_item(longman__party_2__torch)",
+      "action": "light_item(party,longman__party_2__torch,torch,longman__member_party_2)",
+      "act": {
+        "installation": "belongings",
+        "declaration": "light_item"
+      },
+      "worldStep": 10,
+      "location": "longman__springs",
+      "dialogue": [],
+      "narration": [
+        "Bran lights a torch."
+      ],
+      "digest": "1825.334.19dawmz.17bk2ki.10.hjnbnf",
+      "consequences": [
+        {
+          "kind": "spent",
+          "item": "longman__party_2__torch",
+          "name": "a torch",
+          "by": "longman__member_party_2",
+          "owner": "Bran",
+          "handled": "covered"
+        }
+      ],
+      "checks": [],
+      "suggestionId": "fen-rill-9"
+    },
+    {
+      "revisionAfter": 11,
+      "command": "exit:longman__sluice",
+      "action": "go(party,longman__reeve_drain,longman__springs,longman__sluice)",
+      "act": {
+        "installation": "world_passages",
+        "declaration": "go"
+      },
+      "worldStep": 11,
+      "location": "longman__sluice",
+      "dialogue": [],
+      "narration": [
+        "A chamber over the culvert, where the beck runs loud below an iron grating. Two great wheels, pale as old tallow, stand on their edges, set round with teeth of green bronze, and a third, smaller, works the shutter of the bottom sluice.",
+        "You see the bottom sluice."
+      ],
+      "digest": "1828.333.1ua2uxt.14klbpe.13.hjnbnf",
+      "consequences": [
+        {
+          "kind": "moved",
+          "to": "longman__sluice",
+          "handled": "covered"
+        }
+      ],
+      "checks": []
+    },
+    {
+      "revisionAfter": 12,
+      "command": "longman__bottom_sluice/0:Look closely",
+      "action": "look_closely(party,longman__bottom_sluice,longman__sluice)",
+      "act": {
+        "installation": "probing",
+        "declaration": "look_closely"
+      },
+      "worldStep": 12,
+      "location": "longman__sluice",
+      "dialogue": [],
+      "narration": [
+        "You look closely at the bottom sluice.",
+        "A shutter of grey stone in a groove, worked by the small wheel. The groove is worn as smooth as the font: it has gone up and down ten thousand times, and the last time not long ago."
+      ],
+      "digest": "1829.333.1fysi8q.19k7mpw.13.hjnbnf",
+      "consequences": [],
+      "checks": [],
+      "suggestionId": "fen-rill-11"
+    },
+    {
+      "revisionAfter": 13,
+      "command": "longman__bottom_sluice#look",
+      "action": "change_thing(party,longman__bottom_sluice_open_it,longman__bottom_sluice,longman__shut,longman__open)",
+      "act": {
+        "installation": "world_passages",
+        "declaration": "change_thing"
+      },
+      "worldStep": 13,
+      "location": "longman__sluice",
+      "dialogue": [],
+      "narration": [
+        "Bran sets their shoulder to it and heaves. It gives with a groan you hope nobody heard.",
+        "Somewhere below, the water changes its voice.",
+        "The culvert is full to the roof with fast brown water."
+      ],
+      "digest": "1830.334.15c2lmb.htz2mh.14.hjnbnf",
+      "consequences": [],
+      "checks": [],
+      "suggestionId": "fen-rill-12"
+    },
+    {
+      "revisionAfter": 14,
+      "command": "exit:longman__hollow_door/0:Look at the iron grate/0:Listen at it",
+      "action": "listen(party,longman__grate,longman__sluice)",
+      "act": {
+        "installation": "probing",
+        "declaration": "listen"
+      },
+      "worldStep": 14,
+      "location": "longman__sluice",
+      "dialogue": [],
+      "narration": [
+        "You put an ear to the iron grate, and hold your breath. There is nothing to hear from it."
+      ],
+      "digest": "1831.334.12s11p6.1f4xpql.14.hjnbnf",
+      "consequences": [],
+      "checks": [],
+      "suggestionId": "fen-rill-13"
+    }
+  ]
+}

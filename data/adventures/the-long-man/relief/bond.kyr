@@ -1,0 +1,14 @@
+Module longman "The Long Man" {
+  Action stand_surety "Ask the crew to take your word for four crowns" at green before folk {
+    Requires reliefAsked(actor) and not hostile(folk, actor) and not scorns(folk, actor)
+      and not inDebtTo(actor, folk) and not suretyTried(actor) and not confessed(hob)
+      and watch(clock) < hiringEnds() and state(cuts, open) and crewDue() == 0 and not hiredCrew(actor).
+    Time 3 minutes.
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Assert suretyTried(actor). Assert owesSpades(actor). Assert inDebtTo(actor, folk).
+      Assert hiredCrew(actor). Set crewDue() to watch(clock) + 12. Assert at(folk, springs). }
+    On failure { Assert suretyTried(actor). Assert scorns(folk, actor). }
+    Result "The woman cuts four notches into a stick. 'Come back to the well in two hours. Bring four crowns.' She hands you half the tally. The four set out for the springs.".
+    Otherwise "The carter laughs. 'That's what the last lot said.' The woman puts the tally stick away. 'Show me something I can take home.'".
+  }
+}

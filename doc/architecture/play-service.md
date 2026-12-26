@@ -1,0 +1,357 @@
+# Private play with Kyrie
+
+Two people can share one saved company. A room has one authoritative `PlaySession`. A human host or a trusted agent
+can drive it. A collaborator can join with their own room credential, suggest what to do and compare what the DM says
+with the exact engine record. This is a private server for trusted participants. Public matchmaking, identity
+management, separate PC controllers and general DM adjudication remain open.
+
+## Play tonight from a development machine
+
+Use the reviewed commit on a trusted computer that can stay awake. Start with a clean checkout, the pinned Bun
+1.4.3 and OpenSSL. Run the bootstrap in the lead's section below once. The guest needs Bun and the same installed
+client checkout for these examples. No cloud account or model key is needed for two humans.
+
+1. On the host open one terminal in the project and run `bash scripts/machine/play-evening.sh host`. This binds
+   the service to **127.0.0.1:3000**. Check `curl -fsS http://127.0.0.1:3000/readyz`. Keep this process running.
+   Saves and independent host and guest keys are outside the checkout in
+   `$XDG_STATE_HOME/kyrie/merrow` (default `~/.local/state/kyrie/merrow`). Use a dedicated `KYRIE_TABLE_DIR`
+   in every host terminal to select a different save directory. Restrict access to this account.
+2. In a second terminal run `bash scripts/machine/play-evening.sh start`. This is a reproducible Long Man room,
+   with the original company and a private Deem draw. For custom characters use the **dm** command below with
+   `start_session` and your own choices **instead of** the preset, keeping sessionId merrow. To prevent spoilers
+   read the DM material in a different conversation from the player's.
+3. On the host check `tailscale status` and `tailscale serve status`. Use a dedicated device or a free HTTPS port
+   if there is already a proxy. Enable MagicDNS and HTTPS certificates if required. Restrict the tailnet grant to
+   the collaborator and the selected device and port. Run `tailscale serve --bg http://127.0.0.1:3000` on the
+   **same machine**. Copy the exact HTTPS origin it prints. With WSL or containers, verify that the machine
+   running tailscaled can reach the loopback URL before continuing.
+4. Send only **player.key** through a secure file channel to the guest. Keep **host.key**, private files and
+   snapshots on the host. The guest must have access to that tailnet service. Check `curl -fsS "$KYRIE_URL/readyz"`
+   from the guest. An unauthenticated POST to `$KYRIE_URL/mcp` must give 401. The key permits playing and reading
+   the merrow company, with no DM or create authority. Both humans can take turns directly.
+
+```sh
+# Guest terminal. Substitute the URL from tailscale serve and the private file location.
+export KYRIE_URL=https://device.example-tailnet.ts.net
+export KYRIE_PLAYER_FILE="$HOME/.local/state/kyrie/player.key"
+chmod 600 "$KYRIE_PLAYER_FILE"
+bash scripts/machine/play-evening.sh player --mcp resume_session '{"sessionId":"merrow"}'
+bash scripts/machine/play-evening.sh player available_actions '{"sessionId":"merrow"}'
+bash scripts/machine/play-evening.sh player suggest '{"sessionId":"merrow","expectedRevision":0,"requestId":"guest-1","intent":"Find out who wants those spades."}'
+# Host terminal
+bash scripts/machine/play-evening.sh dm suggestions '{"sessionId":"merrow"}'
+bash scripts/machine/play-evening.sh dm --mcp command '{"sessionId":"merrow","expectedRevision":0,"requestId":"host-1","suggestionId":"guest-1","actionId":"go(longman__south_road,longman__green)"}'
+bash scripts/machine/play-evening.sh dm inspect '{"sessionId":"merrow","view":"clocks"}'
+```
+
+Finish a fight before stopping. Checkpoint, stop the host and back up the sessions directory and the exact Git
+commit privately. Restart **host** and use **resume_session**. To revoke the guest, stop the host, move the guest
+credential to protected offline storage and restart to generate a fresh key. Remove this proxy only with
+`tailscale serve --https=443 off` if it was created on the default port. Check `tailscale serve status` again.
+Never reset other services on a shared device.
+
+### Which DM client can reach it?
+
+- An MCP client running on either invited machine can connect to the Serve URL plus **/mcp** with its own
+  bearer header. A local agent with CLI access can run the wrapper directly. Do not copy keys into chat.
+- The ChatGPT custom app runs its connector remotely. Unless the workspace has a private network integration,
+  it cannot route to your laptop's loopback or tailnet address. A browser on the tailnet does not change this.
+  [Tailscale Serve](https://tailscale.com/kb/1312/serve) alone covers the private clients.
+- For a temporary ChatGPT trial without Fly, [Funnel](https://tailscale.com/kb/1311/tailscale-funnel) is an
+  **internet-facing** option. Use a dedicated device, a fresh table directory and explicit approval from its
+  owner. Verify the identity provider and the four OAuth settings below first. Use the device's exact HTTPS
+  origin plus /mcp as the resource. Do not run Serve and Funnel on the same port. If the tailnet permits it,
+  `tailscale funnel --bg http://127.0.0.1:3000` publishes the entire service, including the HTTP API and
+  public health endpoints. Verify the OAuth challenge from outside the tailnet before connecting ChatGPT.
+  Turn that listener off with `tailscale funnel --https=443 off`, check `tailscale funnel status` and verify
+  external access has ended. Never enable anonymous play to get past discovery. The wrapper does not operate
+  Tailscale or arrange the issuer. No Funnel or ChatGPT connection was exercised in the cloud checkout.
+
+### First five minutes for the DM
+
+Ask each person who they are, what they owe and which stranger they would disappoint to keep a promise.
+Choose a company and a pressure. Draw privately before starting, or take the preset blind. Ask what the party
+can see. Present the ordinary routes first. Have someone else read the clock and the last receipt after a risky
+move. At the well, listen to the crew before discussing terms. If the players propose credit, show the terms
+before asking them to commit. After every interrupted wait, observe and decide again. Let the people decide
+whether the field or the wall needs them more. The field can stay dry for a time while the danger remains.
+
+Keep the recording in two columns during the debrief. Quote canonical lines with receipt IDs on the left.
+On the right put the DM's interpretations, any declined intention and the missing action that would have made
+it playable. Ask who changed their mind when the world answered and what they would do at the next watch.
+
+## Configure an advisor and a custom party
+
+Use Bun 1.4.3 in a bootstrapped checkout. Generate independent credentials on the server with shell tracing off.
+Store them in a password manager and distribute only the invited seat's token to the collaborator over a secure
+channel. The example does not print them. Keep private state outside the source and web trees.
+
+```sh
+export KYRIE_DM_TOKEN="$(openssl rand -hex 32)"
+export GUEST_TOKEN="$(openssl rand -hex 32)"
+export KYRIE_SEATS="$(bun -e 'console.log(JSON.stringify([{principal:"river",role:"advisor",sessionId:"merrow",token:process.env.GUEST_TOKEN}]))')"
+bin/kyrie serve --http --host 127.0.0.1 --port 3000 --data .cache/play-service
+```
+
+Each client needs `KYRIE_URL` set to the HTTPS origin or `http://127.0.0.1:3000` locally, and `KYRIE_TOKEN` set to
+that client's credential by its secret manager. In a second terminal with the host credential, run the following.
+
+```sh
+bin/kyrie remote tools
+bin/kyrie remote --mcp start_session '{"sessionId":"merrow","name":"Reed Lanterns","campaign":"data/campaigns/the-long-man.campaign.json","seed":"merrow","character":{"name":"Fen Rill","ancestry":"human","calling":"ranger","background":"navigator"}}'
+bin/kyrie remote focus '{"sessionId":"merrow"}'
+bin/kyrie remote available_actions '{"sessionId":"merrow"}'
+```
+
+With the invited credential, read the same campaign and propose the first move.
+
+```sh
+bin/kyrie remote --mcp resume_session '{"sessionId":"merrow"}'
+bin/kyrie remote suggest '{"sessionId":"merrow","expectedRevision":0,"requestId":"river-1","intent":"Examine the ridge","actionId":"look_closely(longman__ridge)"}'
+```
+
+The host can read the proposal and agree to it. On later turns use the current revision and IDs.
+
+```sh
+bin/kyrie remote suggestions '{"sessionId":"merrow"}'
+bin/kyrie remote command '{"sessionId":"merrow","expectedRevision":0,"requestId":"host-1","suggestionId":"river-1","actionId":"look_closely(longman__ridge)"}'
+bin/kyrie remote history '{"sessionId":"merrow","from":0,"limit":1}'
+bin/kyrie remote teleplay '{"sessionId":"merrow","format":"canonical"}'
+bin/kyrie info item:pole
+bin/kyrie info longman__ridge merrow
+```
+
+Read the worker's price, the miller's story and the storm warning closely. An intervention can succeed locally while
+the dale is still in danger. A company that lacks a ranger has another way to investigate the water.
+
+For two people both taking turns directly use a room seat with role `player`. An `advisor` can only read and
+suggest. An `observer` can only read player material, including current suggestions. A room `dm` can also inspect
+truth and run autoplay. The optional global `KYRIE_PLAYER_TOKEN` and `KYRIE_DM_TOKEN` can create and access every
+room, so do not use them for guest seats. Seats require unique principals and tokens of at least 32 characters.
+Changing seats requires restarting the host. Neither a character name nor an MCP session confers authority.
+
+## Capability matrix and schema guide
+
+The command registry in `src/cli/service/play-registry.ts` defines each operation's schema, description,
+mutation flag and permission. Use `bin/kyrie remote tools` for MCP discovery. Send
+`{"operation":"capabilities","input":{"schemas":true}}` to local JSONL or POST `{"schemas":true}` to
+/v1/capabilities for the same authorized command set. A seat can see only the operations its role permits.
+The host still checks room and field access on each request. The ordinary API accepts JSON at
+`POST /v1/<operation>` with `Authorization: Bearer …` and returns `{ok,result}` or `{ok:false,error}`.
+MCP Streamable HTTP is at `/mcp`. Local `bin/kyrie serve` accepts one `{"operation":"…","input":{…}}` per line,
+uses an in-memory repository and has local DM authority. Legacy `op` requests still work on their original local
+session. They share the engine and checkpoints with the service and keep their original projection adapter.
+Use one dialect for a session.
+
+| Existing CLI or engine capability | HTTP, MCP and service JSONL operation | Inputs and boundaries |
+|---|---|---|
+| Discovery and creation | `capabilities`, `catalog`, `create_character` | Optional catalog category including abilities. Draft with seed and optional character. |
+| Campaign start | `start_session` | Unique sessionId, optional name. Choose an exact catalog campaign and optional seed, or world as a generated seed. |
+| Saved lives | `list_sessions`, `resume_session`, `checkpoint` | List takes no arguments. Others take sessionId. Checkpoint re-saves the current commit. |
+| Current play | `observe`, `available_actions`, `focus` | sessionId, optional subject id for focus. Inspecting the menu costs no time. Only command can enact a look. |
+| Collaboration | `suggest`, `suggestions` | Suggest takes sessionId, expectedRevision, requestId, intent and optional actionId. Eight per revision, 500 characters each. Read with sessionId. |
+| Runner | `command` | sessionId, expectedRevision, requestId, actionId and optional suggestionId. A proposal naming a move binds that exact move. |
+| Encyclopedia / card | `info` | Catalog id such as item:pole or calling:ranger. Add sessionId to use a campaign instance id instead. |
+| Author card | `inspect` | DM only. sessionId and id, or a view with optional id filter and paging. Views include topology, beliefs, allegiances, undertakings and clocks. |
+| Event history | `history` | sessionId and optional from, limit up to 100, scope player or dm. Default omits raw bindings, hidden writes and timings. |
+| Journey reading | `teleplay` | sessionId, optional from, limit up to 200 and format complete, canonical or dialogue. Zero-based receipt slices. |
+| Situation setup | `draw_situation`, `start_session`, `inspect` | DM only. Seed and situation with id merrow_relief, pressure lean or indebted, optional need bread or wages and deadline ten or noon. Read back with view situation. |
+| Off-menu request | `propose_adjudication`, `adjudicate` | DM only. sessionId, expectedRevision, actor party, target longman__folk, form stand_surety, intent and reason. Add returned proposalId and requestId to commit. |
+| Autoplay lab | `autoplay` | DM only. sessionId, expectedRevision, requestId, policy investigate or wander, steps 1–8. Commits each move. Use a test room. Stops for manual combat. |
+| Raw inspect, probes, compilation, eval, files, shell, repository and browser automation | Excluded | Local developer operations. No arbitrary code or authoring over the play API. |
+| Freeform setup, independent NPC orders and general adjudication | Missing | No external facts or dice results can be submitted. |
+
+Character keys are name, ancestry, calling, background and generated-only standing. Defaults are Wren, human and
+warrior. The seed rolls attributes. For an authored game omit character to retain the original company, give a lead
+to replace just that character, or give a full party array of one to six characters subject to campaign requirements.
+Generated options include origin, opening and chain (salvage, carry or recover). The manifest records the installed
+module digest, build, seed and realized company. Arbitrary settings, rules, region, new scenario facts and prose
+prompts are outside this contract. An authored opening and a party variation do not constitute general staging.
+
+Service revision orders decisions, even a focus change with no world step. The runner turn, transcript world step and
+fictional clock are independent. Never act by a label. Use the refreshed id of the grounded action. Retry a command
+or suggestion with the same principal, requestId and identical input. The last 32 responses are cached. Older ids
+are refused, and stale revisions conflict. Retry start with the same id and configuration. After a timeout ask for
+history before doing anything else. An autoplay batch can have a committed prefix. Retrying against its old revision
+is refused. The server never rolls back already committed steps to satisfy a retry.
+
+For a canonical reading request teleplay and quote only its lines. For a literary reading keep those lines intact,
+append a separate **Interpretation** with the receipt ids and never assert that the gloss is engine output. Suggestions
+are untrusted player intentions. Neither they nor a DM's gloss enter canonical history. There is no server-side
+gloss archive yet. Dialogue consists of typed speech actually presented, including a continuation only when read.
+Quoted text embedded in an ordinary result can appear only in narration. Full history is available independently of
+the DM. A state digest is for comparison against the same build and is not a signed attestation.
+
+
+## Set a situation before the first watch
+
+The owner can play this part as a game. Decide whether the crew is hungry or in debt, then let Deem surprise you
+about how much time you have and what the crew will accept. Pressure weights the table. Supply either need or
+deadline to fix it, or both to stage an exact combination. Keep the draw private until the company asks at the well.
+
+```sh
+bin/kyrie remote --mcp draw_situation '{"seed":"rain","situation":{"id":"merrow_relief","pressure":"lean"}}'
+bin/kyrie remote start_session '{"sessionId":"levy","seed":"rain","campaign":"data/campaigns/the-long-man.campaign.json","situation":{"id":"merrow_relief","pressure":"lean"}}'
+bin/kyrie remote inspect '{"sessionId":"levy","view":"situation"}'
+bin/kyrie remote command '{"sessionId":"levy","expectedRevision":0,"requestId":"walk","actionId":"go(longman__south_road,longman__green)"}'
+bin/kyrie remote command '{"sessionId":"levy","expectedRevision":1,"requestId":"ask","actionId":"longman__hear_terms"}'
+bin/kyrie remote inspect '{"sessionId":"levy","view":"clocks"}'
+bin/kyrie remote available_actions '{"sessionId":"levy"}'
+```
+
+Try a second sessionId with `{"id":"merrow_relief","pressure":"indebted","need":"wages","deadline":"noon"}`.
+The typed fields select installed Kyr fragments. Deem runs with the same key at preview and installation. The server
+records the draw and any overrides in DM setup. A late crew leaves with the Hall's carter. Timely provisioning costs
+a ration or a crown and sends actual workers to the springs. The miller is a separate way forward. These actions
+change a field's prospects and buy time. They cannot alone defeat the storm. No setup operation edits a running world.
+
+## Agree the stakes before rolling
+
+Try offered ids first, including a sequence if the company agrees. The server catches an exact id or label match.
+It cannot infer equivalence of two sentences. If the company wants to hire on credit at the well, use this one
+extension after hearing the crew. Intent and reason will be public. Never put a secret or a hidden plot in them.
+
+```sh
+plan='{"sessionId":"levy","expectedRevision":2,"actor":"party","target":"longman__folk","form":"stand_surety","intent":"Work on credit","reason":"Keep cash for provisions"}'
+proposal="$(bin/kyrie remote --mcp propose_adjudication "$plan")"
+printf '%s\n' "$proposal" | jq .terms
+# After the party agrees, submit the original terms with that digest.
+resolution="$(jq -c --arg p "$(printf '%s' "$proposal" | jq -r .proposalId)" '.+{proposalId:$p,requestId:"pledge"}' <<<"$plan")"
+bin/kyrie remote --mcp adjudicate "$resolution"
+bin/kyrie remote history '{"sessionId":"levy","from":2}'
+```
+
+A proposal installs a reviewed action on a private copy and checks whether the crew can hear it and will listen.
+Existing debt, hostility, a prior refusal, a missed deadline or absent workers can disqualify it. The offer binds
+the session, build, module, revision, actor, reason and terms. Resolution reconstructs and checks the offer, then
+runs the engine check once. No caller supplies a result, source program, effect list, skill bonus or DC. Success
+moves the crew and creates a four-crown obligation payable when they return. Failure earns scorn. Both consume the
+attempt and three minutes. Read the adjudicated receipt for the actual individual who rolled, arithmetic, effects
+and unedited narration. This uses Kyr's existing guarded action and command lifecycle. The
+[Mercy experiment](../../packages/kyr-lang/doc/design/bounded-adjudication-spike.md) stays offline.
+
+## Connect clients
+
+An SDK client can use the Streamable HTTP transport with the bearer header supplied at connection time. It can
+disconnect after every turn. Room identity is in the operation arguments. The local integration spec tests real
+SDK initialization, discovery and invocation, a scoped guest, a signed token and rejection paths.
+
+For ChatGPT use OAuth. Do not assume the custom app UI accepts a manually supplied bearer header. Follow
+[OpenAI's authentication guide](https://developers.openai.com/apps-sdk/build/auth/) for current client registration
+and callback requirements. This build implements the resource server only.
+
+1. Choose an HTTPS OAuth authorization server that supports authorization code with PKCE S256, discovery, the
+   client's registration method, resource indicators and refresh. Register the actual ChatGPT callback supplied by
+   that client. Restrict assignment to the owner's account. Require consent for `kyrie:play`.
+2. Set `KYRIE_MCP_RESOURCE=https://<app>.fly.dev/mcp`, exact `KYRIE_OAUTH_ISSUER`, HTTPS `KYRIE_OAUTH_JWKS`
+   and the owner's immutable subject in `KYRIE_OAUTH_OWNER` on the host. The JWT access token must carry that
+   audience, issuer and subject, scope as a space-separated string, exp and iat, with RS256 or ES256. OAuth grants
+   global DM access at /mcp only. Give the collaborator a scoped HTTP or SDK seat.
+3. Verify unauthenticated POST /mcp returns 401 with a resource_metadata challenge and that
+   /.well-known/oauth-protected-resource/mcp names that exact issuer and resource. Test rejection of another
+   subject. In a workspace that permits developer mode, create a custom app for the HTTPS /mcp URL, choose OAuth,
+   authorize, list tools, read a known room, confirm one command and reconnect. Verify the same receipt from the
+   guest account. Keep the app private. Keep write confirmations enabled.
+
+No live issuer, Fly address or ChatGPT end-to-end result is claimed. Without client-side confirmation the SDK
+path is the tested way in. Keep offline bearer credentials separate from access tokens.
+
+## Lead's first deployment
+
+Use a clean checkout at the reviewed commit with the pinned Bun. From the repository root install with
+`bun install --frozen-lockfile --ignore-scripts`, then run `scripts/machine/heavy.sh bash scripts/bootstrap-artifacts.sh`.
+The fast check uses tsgo for both projects. Run each gate separately and check its status.
+
+```sh
+bun run check:fast
+scripts/machine/heavy.sh bun run test:small
+scripts/machine/heavy.sh bun test test/play-service.test.ts test/play-service-mcp.test.ts test/serve.test.ts test/the-long-man-company.test.ts test/the-long-man.test.ts packages/kyr-lang/test/adjudication.test.ts
+scripts/machine/heavy.sh docker build -t kyrie-play:review .
+docker run --rm -p 127.0.0.1:3000:3000 -v kyrie-review:/data -e KYRIE_DM_TOKEN -e KYRIE_SEATS kyrie-play:review
+```
+
+Repeat the two-client walk above, stop and start the container with the same volume and image, then ask for
+`resume_session` and the last receipt from a fresh connection. Check that an advisor cannot command, inspect or
+open another session. Request the branch's full CI run for the game and rules changes before landing. Leave the
+nightly and landing to the lead.
+
+Use the following only after choosing a Fly organization, budget and unique app name. Set APP and ORG in the
+shell, replace the placeholder app in fly.toml and use the same region for the app and volume. Run with shell
+tracing disabled. The default mounts a single volume in iad. Do not scale out a file-backed writer.
+
+```sh
+fly auth login
+fly apps create "$APP" --org "$ORG"
+fly volumes create kyrie_data -a "$APP" --region iad --size 1
+printf 'KYRIE_DM_TOKEN=%s\nKYRIE_SEATS=%s\n' "$KYRIE_DM_TOKEN" "$KYRIE_SEATS" | fly secrets import -a "$APP" --stage
+fly deploy -a "$APP" --ha=false
+fly machine list -a "$APP"
+export KYRIE_URL="https://$APP.fly.dev"
+curl -fsS "$KYRIE_URL/healthz"
+curl -fsS "$KYRIE_URL/readyz"
+bin/kyrie remote --mcp list_sessions
+```
+
+The Machine stays running by default. This costs continuous compute and avoids an automatic idle stop while
+someone is considering a combat decision. After the table has finished combat and saved, an operator can stop
+the Machine and let an incoming request wake it. Confirm pricing before provisioning.
+
+Use the same secret import via stdin for the four OAuth variables when the issuer exists. Verify that only one
+Machine exists, that it has /data, and that HTTP redirects to HTTPS. Keep the release image digest, commit and
+capabilities.build with each backup. Test `fly machine restart "$MACHINE" -a "$APP"` and a cold start before
+inviting players. Requests log operation, status, duration and RSS. Never enable body or header logging.
+
+A single shared CPU with 2 GiB and a 1 GiB volume is the starting estimate. The earlier cold loop here measured
+about 160 MiB idle, 234–292 MiB with an authored room, 5.9 seconds for setup and 1.5 seconds for a first move.
+A later Docker run under concurrent test load showed 173 MiB before play, 408 MiB after cold setup, and
+438 MiB after adjudications in two active rooms. The first start took 35 seconds, the second 4.1 seconds.
+The two ordinary commands in the warm room took 1.49 and 1.84 seconds. A container restart recovered the
+first room in 13 seconds and a repeated pledge returned the same digest without another roll. A separate
+generated-world start, command and restore test took 149 seconds in total. Use authored rooms for the first
+evening. Allow startup time, particularly when planning a live demonstration. These are local observations. Measure again on the selected Machine. Defaults cap stored rooms at four and block
+new loads above 1536 MiB. Request bodies stop at 256 KiB. A 120 s HTTP deadline can end the response while
+work finishes. Synchronous engine work cannot be preempted by a timer. Fly's memory limit is the hard bound.
+Use this with invited participants. Monitor free space, save growth and latency. The full session file is rewritten
+at each checkpoint. Rotate finished rooms to protected offline archives between restarts.
+
+## Release rehearsal for Westernesse and Tethys
+
+Use **Private play rehearsal** in Actions on main after the reviewed change lands. It is manually dispatched and
+has read-only repository permission. It never reads Fly credentials. It builds from the exact selected commit,
+uses an ephemeral local credential and Docker volume, checks anonymous rejection, then starts The Long Man
+(merrow) and The Ship That Answered (halcyon). Each must commit a turn, save, restart, resume at revision one,
+return an identical receipt and serve a teleplay. The same rehearsal runs locally after the Docker build above
+with `scripts/machine/heavy.sh bash scripts/machine/private-play-smoke.sh`. It requires Docker, curl, jq and OpenSSL.
+The script cleans up only the container and disposable volume that it created.
+
+For launch, nominate one candidate after a green full branch check and the lead's nightly review. A push to main
+can be unrelated to play and its fast lane omits expensive service tests. A nightly can validate a different SHA.
+Neither should deploy a game by itself. If rehearsal becomes automatic, trigger it for a successful main push
+CI run which changed the engine, settings, rules, data, dependencies or image. Check out that run's head_sha
+and build only from the trusted repository. Keep a separate manual promotion with approval, single concurrency,
+an immutable image reference and the backup drill below. Initially, promote at a scheduled table break. Rehearse
+again when a dependency or build changes. Browser publishing stays with pages.yml. The service image ships
+the installed data for both settings, without a static site or user-supplied code.
+
+The current release gate covers the **service**. Keep the existing browser boot and full branch checks for the
+player. A future Hub release needs two independently approved project manifests before it can offer Chat on both
+title cards. [The Hub design](kyrhub-product-direction.md) gives the longer release and database boundary.
+
+## Recovery drill
+
+1. Pause writers. Finish combat and issue checkpoint. Save the player-visible last revision and digest. A fight
+   is one uncommitted command until it resolves. A process crash during combat resumes before that fight.
+2. With the Machine running, use `umask 077` and
+   `fly ssh sftp get /data/sessions/merrow.json ./merrow.json -a "$APP"`.
+   Back up every room separately to encrypted storage off the volume. These files hold private DM material.
+   Fly snapshots are a second layer. The index is disposable and rebuilt from the rooms.
+3. Rehearse on an isolated copy using the original image and a new volume. Check resume, digest, dialogue and a
+   duplicate command. A mismatched build refuses to resume. Never bypass that guard by editing a checkpoint.
+4. For production recovery, block client access, save a copy of the damaged file and keep the Machine running for
+   SFTP. Upload with `fly ssh sftp put ./merrow.json /data/restore.tmp -a "$APP"`. Use
+   `fly ssh console -a "$APP" -C "sh -ec 'chmod 600 /data/restore.tmp && chown bun:bun /data/restore.tmp && mv /data/restore.tmp /data/sessions/merrow.json'"`.
+   Restart immediately to clear any live session. Check the original revision and digest with a fresh client before
+   allowing writes. For a lost volume, attach an empty volume in the same region to a single replacement Machine
+   running the pinned image and restore all rooms before switching traffic.
+
+See [the cold evidence](play-service-cold-tests.md) and [release and room design](kyrhub-product-direction.md).
