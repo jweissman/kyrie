@@ -7,6 +7,8 @@ import { DreamOpponents } from '../../src/campaign/dream-opponents';
 import { EngineRehearsal } from '../../web/engine/engine-rehearsal';
 import { PlaySession } from '../../src/session/play-session';
 import { Tiny } from '../support/tiny';
+import { KyrTemplates } from '../../src/world/kyr-template';
+import { RegionUndertown } from '../../src/world/region-undertown';
 import { HeroPage } from '../../src/frame/hero-page';
 import { Heroes } from '../../src/presentation/hero-shown';
 import { CharacterSheets } from '../../src/presentation/character-sheet';
@@ -37,19 +39,13 @@ describe('the hero page', () => {
       ['Rehearse a fight', undefined], ['Back', undefined]]);
   });
   it('learns a reported opponent in a dream and keeps only its first lesson', async () => {
-    const lesson = yard + `
-      Entity red_dragon: creaturekind "red dragon".
-      Entity report: fact "A red dragon passed above the western road.".
-      Initially Assert tellsOfFoe(report, red_dragon).
-      Action listen "Hear the drover" at yard {
-        Requires not knows(actor, report). On success { Assert knows(actor, report). }
-        Result "The drover holds out a blackened bell.".
-      }`;
+    const lesson = yard + 'Person low_innkeeper "the innkeeper" at yard { Role "the innkeeper". Peaceable. }'
+      + KyrTemplates.written(RegionUndertown.template, 'dragon', { t: 'low', innkeeperat: 'yard' });
     const game = await Tiny.start(lesson.replace('of 2', 'of 1'), { horizon: ['discovery'] }), session = game.session;
     const desk = new EngineRehearsal(), open = () => desk.take(session, { kind: 'rehearsal', move: 'memories' })!;
     expect(open().rows).toEqual([]); desk.close();
     expect(desk.take(session, { kind: 'rehearsal', move: 'start-hold' })).toBeNull();
-    await game.play('Hear the drover');
+    await game.perform('t__low_u_dragon_story');
     const before = session.checkpoint(), dragon = 'foe:dragon/red_lineage';
     let page = open();
     const take = (move: string) => page = desk.take(session, { kind: 'rehearsal', move, revision: page.revision, bout: page.bout })!;

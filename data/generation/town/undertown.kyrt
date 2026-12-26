@@ -61,14 +61,6 @@
   Observe {t}_u_store_lock_shut near {t}_u_store_lock of {t}_u_store_lock when state({t}_u_store_lock, locked) "A padlock the size of a fist hangs on the corn-store door, its hasp bolted through the old oak.".
   Place {t}_u_yard "the churchyard" is room within {t} outdoors.
   Passage {t}_u_yard_gate "the lych-gate" is gate between {t}_green and {t}_u_yard.
-  Entity red_dragon: creaturekind "red dragon".
-  Observe {t}_u_sheep_bell at {innkeeperat} as fixture when not knows(party, {t}_u_dragon_word) "A sheep bell hangs by the hearth, its brass run like wax.".
-  Entity {t}_u_dragon_word: fact "A drover saw a red dragon above the western road.".
-  Initially Assert tellsOfFoe({t}_u_dragon_word, red_dragon).
-  Topic {t}_u_dragon_story with {t}_innkeeper "Ask about the scorched sheep bell" when not knows(actor, {t}_u_dragon_word) once {
-    Says "'Red dragon,' says the innkeeper. 'Our drover saw the sheep run at its shadow. The fire came after.'".
-    On discuss { Assert knows(actor, {t}_u_dragon_word). }
-  }
   Place {t}_u_pit "the old quarry pit" is room within {t} outdoors.
   Passage {t}_u_pit_path "the path down into the old quarry" is path between {t}_green and {t}_u_pit taking 5 minutes.
   // The quarry pit, a place worth returning to (M21's RI-01; the owner, 14 November: knowing more of the world gives
@@ -1092,32 +1084,6 @@
     On success { Assert knows(actor, {t}_u_vault_found). }
     Result "Three clicks under your thumb. The flag sinks, then slides aside. A stair goes down into the dark.".
   }
-  Discovery {t}_u_glass_spares "The glass keeps the wounds its doubles give.".
-  Discovery {t}_u_glass_lesson "The company beat its doubles in the standing glass.".
-  Thing {t}_u_company_glass "the standing glass" at {t}_u_undercroft is scenery {
-    Wonder magical rare for spiritual "In the standing glass your hand rises before you lift it.".
-    State silvered "A handprint shines on the silver.".
-    State clouded "Breath has fogged the glass from within.".
-    Change polish "Polish the clouded glass" from clouded to silvered.
-  }
-  Action {t}_u_face_glass "Stand before the glass and face your doubles" at {t}_u_undercroft {
-    Requires state({t}_u_company_glass, silvered) and not metReflection(actor) and not benighted(actor).
-    Description "The glass takes the blows. Beat your doubles here to meet them again in dreams.".
-    Resolve reflection(actor).
-    On success { Assert metReflection(actor). Assert knows(actor, {t}_u_glass_lesson). }
-    On failure {
-      Assert knows(actor, {t}_u_glass_spares). Retract state({t}_u_company_glass, silvered). Assert state({t}_u_company_glass, clouded).
-    }
-    Result "The last double bows. Close your eyes. The glass is still there.".
-    Otherwise "Your doubles hold the field. The glass clouds. Your wounds stay on the other side.".
-  }
-  Discovery {t}_u_glass_whim "The standing glass gave the company a small wish.".
-  Action {t}_u_ask_glass(actor: group, member: member) "Let {member} ask the glass for a small wish" {
-    Requires at(actor, {t}_u_undercroft) and state({t}_u_company_glass, silvered) and metReflection(actor) and dreamExperience(actor) >= 3 and memberOf(member, actor) and awake(member) and not holdsPerk(member, whims) and not knows(actor, {t}_u_glass_whim).
-    Resolve bestow(member, whims).
-    On success { Assert knows(actor, {t}_u_glass_whim). }
-    Result "{member} opens an empty hand and speaks a wish. Sleep will bring the cantrip back.".
-  }
   Action {t}_u_flag_read "Read the ring of letters on the flag" at {t}_u_undercroft {
     Requires capable(actor, lore) and not knows(actor, {t}_u_letters) and not knows(actor, {t}_u_vault_found) and not benighted(actor).
     Time 1.
@@ -1245,4 +1211,42 @@
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the carter's boy whether he saw the cart go" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
     Says "'I held the horse while he loaded sacks under the Fellowship's seal,' says the boy. 'He said he'd be back by dark. I'll search, for nothing.'".
     On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 0. }
+  }
+
+--- dragon
+  Entity red_dragon: creaturekind "red dragon".
+  Observe {t}_u_sheep_bell at {innkeeperat} as fixture when not knows(party, {t}_u_dragon_word) "A sheep bell hangs by the hearth, its brass run like wax.".
+  Entity {t}_u_dragon_word: fact "A drover saw a red dragon above the western road.".
+  Initially Assert tellsOfFoe({t}_u_dragon_word, red_dragon).
+  Topic {t}_u_dragon_story with {t}_innkeeper "Ask about the scorched sheep bell" when not knows(actor, {t}_u_dragon_word) once {
+    Says "'Red dragon,' says the innkeeper. 'Our drover saw the sheep run at its shadow. The fire came after.'".
+    On discuss { Assert knows(actor, {t}_u_dragon_word). }
+  }
+
+--- glass
+  Discovery {t}_u_glass_spares "The glass keeps the wounds its doubles give.".
+  Discovery {t}_u_glass_lesson "The company beat its doubles in the standing glass.".
+  Thing {t}_u_company_glass "the standing glass" at {glassat} is scenery {
+    Wonder magical rare for spiritual "In the standing glass your hand rises before you lift it.".
+    State silvered "A handprint shines on the silver.".
+    State clouded "Breath has fogged the glass from within.".
+    Change polish "Polish the clouded glass" from clouded to silvered.
+  }
+  Action {t}_u_face_glass "Stand before the glass and face your doubles" at {glassat} {
+    Requires state({t}_u_company_glass, silvered) and not metReflection(actor) and not benighted(actor).
+    Description "The glass takes the blows. Beat your doubles here to meet them again in dreams.".
+    Resolve reflection(actor).
+    On success { Assert metReflection(actor). Assert knows(actor, {t}_u_glass_lesson). }
+    On failure {
+      Assert knows(actor, {t}_u_glass_spares). Retract state({t}_u_company_glass, silvered). Assert state({t}_u_company_glass, clouded).
+    }
+    Result "The last double bows. Close your eyes. The glass is still there.".
+    Otherwise "Your doubles hold the field. The glass clouds. Your wounds stay on the other side.".
+  }
+  Discovery {t}_u_glass_whim "The standing glass gave the company a small wish.".
+  Action {t}_u_ask_glass(actor: group, member: member) "Let {member} ask the glass for a small wish" {
+    Requires at(actor, {glassat}) and state({t}_u_company_glass, silvered) and metReflection(actor) and dreamExperience(actor) >= 3 and memberOf(member, actor) and awake(member) and not holdsPerk(member, whims) and not knows(actor, {t}_u_glass_whim).
+    Resolve bestow(member, whims).
+    On success { Assert knows(actor, {t}_u_glass_whim). }
+    Result "{member} opens an empty hand and speaks a wish. Sleep will bring the cantrip back.".
   }
