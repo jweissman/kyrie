@@ -15,12 +15,15 @@ export class SceneAims {
     return beats.flatMap(b => {
       if (b.kind !== 'plain' || !b.text.trim()) { return []; }
       const m = /^(\w+):\s*(.+?);\s*when\s+(.+?)(?:;\s*until\s+(.+?))?(?:;\s*toward\s+(.+))?$/.exec(b.text.trim());
-      if (!m) { throw new Error(`${file.file}:${b.line}: an aim is <id>: <what it says>; when <words>[; until <words>][; toward <what>]`); }
-      const said = (words: string) => SceneHeads.said(words, file.file, b.line).replace(/\byou\b/g, 'party');
-      const until = m[4] ? ` until ${said(m[4])}` : '';
+      if (!m) { throw new Error(`${file.file}:${b.line}: an aim is <id>: <what it says>; when <words>`
+        + '[; until <words>][; toward <what>]'); }
+      const until = m[4] ? ` until ${this.said(m[4], file, b.line)}` : '';
       const toward = m[5] ? ` toward ${this.toward(m[5], names, { file, line: b.line })}` : '';
-      return [`Objective ${m[1]} when ${said(m[3]!)}${until}${toward} ${JSON.stringify(m[2]!.trim())}.`];
+      return [`Objective ${m[1]} when ${this.said(m[3]!, file, b.line)}${until}${toward} ${JSON.stringify(m[2]!.trim())}.`];
     });
+  }
+  private static said(words: string, file: SceneFile, line: number): string {
+    return SceneHeads.said(words, file.file, line).replace(/\byou\b/g, 'party');
   }
   // What an aim leads toward: someone of the cast, a thing, or a place of the sets, by its words.
   static toward(words: string, names: SceneNames, at: { file: SceneFile; line: number }): string {
