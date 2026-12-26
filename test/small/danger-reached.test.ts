@@ -147,6 +147,19 @@ describe('a place in the pitch dark', () => {
     expect(MenuCensus.undrawn(frame)).toEqual([]);
     expect(MenuCensus.crowded(frame)).toEqual([]);
   });
+  // Nor beside a danger every act on whom has its own row (OR-11679: in the hall of the bones, the banshees there, the
+  // three ways on, a second light and the waits were on no page).
+  it('turns to it beside a danger too, whose own acts all stand on the page', async () => {
+    const t = await Tiny.start(cellar.replace('Goal false.', `Person beetles "the beetles in the spoil" at cellar {
+      Role "beetles as long as a forearm". Species beetle. Numbers 1. Level 1. Temperament defensive. Lair cellar. }
+      Goal false.`), { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery'],
+      party: [{ name: 'Wynn', raceId: 'human', classId: 'ranger', gear: ['candle', 'torch'] }] as never });
+    const frame = await Glanced.of(t.session).frame(), first = MenuTree.question(frame, { kind: 'place', page: 0 }).place!.rows;
+    expect(first.slice(0, 2).map(r => r.command)).toEqual(['light_item(t__party_1__torch)', 'attack(t__beetles)']);
+    expect(rows(frame)).toContain('More…');
+    expect([...MenuCensus.presses(frame).keys()]).toContain('light_item(t__party_1__candle)');
+    expect([MenuCensus.undrawn(frame), MenuCensus.crowded(frame)]).toEqual([[], []]);
+  });
   // Nor where every row of it stays, the light and two ways that the aim bears on (OR-10850: in the undercroft under
   // Porthalen the waits and whoever stood there were on no row): one of the two is turned to with the rest.
   it('turns to it though two ways that the aim bears on fill it beside the light', async () => {

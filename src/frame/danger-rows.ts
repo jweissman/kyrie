@@ -67,17 +67,22 @@ export class DangerRows {
     // An open way on not yet taken has its row too (OR-10864), so a danger's own rows leave it one.
     const ways = OnwardRows.missing(frame, menu, [...by.golden, ...by.came ? [by.came] : []]).length > 0;
     if (!acts.length && !(ways && this.fills(p))) {
-      return { ...this.blind(frame, p, at, by.mine), on: [], held: [] };
+      const laid = this.blind(frame, p, at, by.mine);
+      return { ...laid, on: [], held: laid.four.filter(c => c === this.more) };
     }
     p.spare = Number(ways);
     this.filled(p);
     const head = p.four.findLastIndex(c => danger.has(c.id) || light.has(c.id)) + 1;
     const turn = p.on.length ? [this.turn(here)] : [], off = new Set([...acts, ...p.on].map(c => c.id));
     const same = at.four.findIndex((c, i) => p.four[i] !== c);
-    return { four: [...p.four.slice(0, head), ...p.own, ...turn, ...p.four.slice(head)],
-      on: QuestionPages.counted(p.on, this.heading), held: [...p.own, ...turn],
+    const seated = { four: [...p.four.slice(0, head), ...p.own, ...turn, ...p.four.slice(head)],
       bumped: [...p.put, ...at.bumped].filter(c => !off.has(c.id)), kept: at.kept.filter(c => !off.has(c.id)),
       promoted: Math.min(at.promoted, head, same < 0 ? head : same) };
+    // The danger's row turns on to the rest in the dark (paged); where it has none, More… does (OR-11679).
+    const laid = turn.length ? seated
+      : this.blind(frame, { ...p, four: [...seated.four], put: [], own: [], stays: [...p.stays, ...p.own] }, seated, by.mine);
+    return { ...laid, on: QuestionPages.counted(p.on, this.heading),
+      held: [...p.own, ...turn, ...laid.four.filter(c => c === this.more)] };
   }
   // In the pitch dark the rest is no lens away: where the page has not room for it all, a counted row, More…, turns to
   // it (doc/design/menu-items.md rule 2), last before the way back. The company's own are the person lens's, which is
