@@ -94,7 +94,8 @@ export class CombatModel {
       order: (state.order ?? []).filter((id, i) => !i || state.combatants.some(f => f.id === id && f.hp > 0))
         .map(id => id === state.you ? 'You' : told.get(id) ?? id),
       laws: [...new Set(state.combatants.flatMap(f => f.statuses.map(s => s.id)).filter(id => ConditionSense.law(id)))]
-        .map(id => ({ name: ConditionSense.name(id), text: ConditionSense.exact(id)!.description })),
+        .map(id => ({ name: ConditionSense.name(id), text: ConditionSense.exact(id)!.description }))
+        .concat(this.areas(state)),
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),
       round: RoundsTold.reached(battle), head: RoundsTold.head(RoundsTold.reached(battle)),
       exchanges: this.exchanged(battle, called, said),
@@ -102,6 +103,16 @@ export class CombatModel {
     };
     const threshold = FightThreshold.of(screen);
     return threshold ? { ...screen, threshold } : screen;
+  }
+  private static areas(state: BattleState) {
+    const rows = new Map<string, number[]>();
+    for (const { name, zone, remaining } of state.areas ?? []) {
+      const where = zone === 'press' ? 'the press' : zone === 'fighters' ? 'your rear' : 'their rear';
+      const key = name + ' in ' + where;
+      rows.set(key, [...rows.get(key) ?? [], remaining]);
+    }
+    return Array.from(rows, ([name, turns]) => ({ name,
+      text: turns.map(n => n === 1 ? 'Last round' : n + ' rounds left').join(', ') + '.' }));
   }
   // The face of one of a people who came at a foe's call (Summoning.calls), whom the world holds nowhere: of their
   // people and calling, as the company's own are, and nobody's here already; none where nobody here has one.

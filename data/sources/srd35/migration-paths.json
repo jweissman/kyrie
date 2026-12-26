@@ -1,0 +1,318 @@
+[
+  {
+    "id": "burst", "title": "Target restrictions and saves",
+    "proof": "Compare saves, exclusions, scaling and condition lifetimes on actual targets.",
+    "spells": [
+      "banishment", "calm-animals", "chaos-hammer", "charm-animal", "command-greater",
+      "command-plants", "command-undead", "control-plants", "crushing-despair", "darkvision",
+      "dismissal", "dominate-animal", "feeblemind", "flame-strike", "glitterdust",
+      "good-hope", "halt-undead", "hideous-laughter", "neutralize-poison", "orders-wrath",
+      "poison", "ray-of-exhaustion", "remove-paralysis", "scare", "searing-light",
+      "see-invisibility", "shield", "slay-living", "touch-of-fatigue", "touch-of-idiocy",
+      "unholy-blight", "virtue"
+    ]
+  },
+  {
+    "id": "body", "title": "Body changes",
+    "proof": "Apply a form and its equipment restrictions, then restore the same inventory.",
+    "spells": [
+      "alter-self", "animal-growth", "animal-shapes", "baleful-polymorph", "enlarge-person-mass",
+      "gaseous-form", "polymorph-any-object", "reduce-animal", "reduce-person", "reduce-person-mass",
+      "righteous-might", "statue", "transformation", "tree-shape"
+    ]
+  },
+  {
+    "id": "summon", "title": "Summon tables",
+    "proof": "Select a legal creature by tier and environment. Check dismissal, control and multiple bodies.",
+    "spells": [
+      "creeping-doom", "elemental-swarm", "insect-plague", "mount", "phantom-steed",
+      "shambler", "summon-natures-ally-i", "summon-natures-ally-ii", "summon-natures-ally-iii", "summon-natures-ally-iv",
+      "summon-natures-ally-ix", "summon-natures-ally-v", "summon-natures-ally-vi", "summon-natures-ally-vii", "summon-natures-ally-viii"
+    ]
+  },
+  {
+    "id": "followers", "title": "Persistent creatures",
+    "proof": "Bind a created or changed creature to a campaign identity and resolve ownership on expiry.",
+    "spells": [
+      "animate-objects", "animate-plants", "awaken", "changestaff", "create-greater-undead",
+      "create-undead", "giant-vermin", "liveoak", "simulacrum"
+    ]
+  },
+  {
+    "id": "planar", "title": "Planar bargains",
+    "proof": "Call a creature with a binding, service, payment, escape and return path.",
+    "spells": [
+      "gate", "planar-ally", "planar-ally-greater", "planar-ally-lesser", "planar-binding",
+      "planar-binding-greater", "planar-binding-lesser"
+    ]
+  },
+  {
+    "id": "focus", "title": "Concentration",
+    "proof": "Spend actions to maintain the effect and release it on interruption. Track individual exposures.",
+    "spells": [
+      "animal-trance", "enthrall", "hypnotic-pattern", "lullaby", "mirage-arcana",
+      "mislead", "rage", "rainbow-pattern", "scintillating-pattern", "storm-of-vengeance",
+      "telekinesis", "veil"
+    ]
+  },
+  {
+    "id": "sweep", "title": "Detection",
+    "proof": "Advance a focused scan in stages. Filter actual hidden facts and reveal only an earned result.",
+    "spells": [
+      "arcane-sight", "arcane-sight-greater", "deathwatch", "detect-animals-or-plants", "detect-chaos",
+      "detect-evil", "detect-good", "detect-law", "detect-magic", "detect-poison",
+      "detect-scrying", "detect-snares-and-pits", "detect-undead", "discern-lies", "find-traps",
+      "read-magic", "undetectable-alignment"
+    ]
+  },
+  {
+    "id": "remote", "title": "Remote perception",
+    "proof": "Read a bounded view of another place without moving the party or granting physical interaction.",
+    "spells": [
+      "arcane-eye", "clairaudience-clairvoyance", "discern-location", "false-vision", "locate-creature",
+      "locate-object", "mages-private-sanctum", "misdirection", "nondetection", "obscure-object",
+      "prying-eyes", "prying-eyes-greater", "screen", "scrying", "scrying-greater",
+      "status"
+    ]
+  },
+  {
+    "id": "oracle", "title": "Questions and lore",
+    "proof": "Answer a bounded question from a world fact with an explicit unknown result.",
+    "spells": [
+      "commune", "commune-with-nature", "contact-other-plane", "divination", "legend-lore",
+      "speak-with-animals", "speak-with-dead", "speak-with-plants", "stone-tell", "vision"
+    ]
+  },
+  {
+    "id": "messages", "title": "Communication",
+    "proof": "Choose a known recipient, transmit speech or a message and handle a reply.",
+    "spells": [
+      "animal-messenger", "demand", "dream", "message", "sculpt-sound",
+      "sending", "telepathic-bond", "tongues", "ventriloquism", "whispering-wind"
+    ]
+  },
+  {
+    "id": "route", "title": "Travel",
+    "proof": "Validate route, range and party membership. Commit the arrival and handle an invalid destination.",
+    "spells": [
+      "astral-projection", "ethereal-jaunt", "etherealness", "find-the-path", "helping-hand",
+      "know-direction", "passwall", "phase-door", "refuge", "shadow-walk",
+      "teleport", "teleport-greater", "teleport-object", "teleportation-circle", "transport-via-plants",
+      "tree-stride", "wind-walk", "word-of-recall"
+    ]
+  },
+  {
+    "id": "movement", "title": "Movement modes",
+    "proof": "Allow a specific crossing while the effect lasts and resolve loss of support.",
+    "spells": [
+      "air-walk", "expeditious-retreat", "feather-fall", "freedom-of-movement", "jump",
+      "levitate", "longstrider", "meld-into-stone", "overland-flight", "spider-climb",
+      "water-breathing", "water-walk"
+    ]
+  },
+  {
+    "id": "terrain", "title": "Terrain and weather",
+    "proof": "Change a site's actual traversability, weather, resource yield or terrain for a measured interval.",
+    "spells": [
+      "control-water", "control-weather", "control-winds", "diminish-plants", "move-earth",
+      "plant-growth", "soften-earth-and-stone", "transmute-mud-to-rock", "transmute-rock-to-mud"
+    ]
+  },
+  {
+    "id": "surface", "title": "Affected ground",
+    "proof": "Track entry, footing and exit in addition to exposure in a stationary area.",
+    "spells": [
+      "black-tentacles", "grease", "reverse-gravity", "sleet-storm", "solid-fog",
+      "spike-stones", "web"
+    ]
+  },
+  {
+    "id": "cloud", "title": "Exposure and wind",
+    "proof": "Remember a creature's failed save, handle time after exit and move or disperse the cloud.",
+    "spells": [
+      "mind-fog", "stinking-cloud"
+    ]
+  },
+  {
+    "id": "ward", "title": "Site wards",
+    "proof": "Bind eligibility and consequences to a place and its threshold. Handle entry and departure.",
+    "spells": [
+      "alarm", "consecrate", "desecrate", "dimensional-lock", "forbiddance",
+      "guards-and-wards", "hallow", "sympathetic-vibration", "unhallow", "zone-of-truth"
+    ]
+  },
+  {
+    "id": "aura", "title": "Mobile areas",
+    "proof": "Move an area with its bearer and re-evaluate entrants, exclusions and the bearer’s allies.",
+    "spells": [
+      "antilife-shell", "antiplant-shell", "invisibility-purge", "invisibility-sphere", "magic-circle-against-evil",
+      "magic-circle-against-good", "magic-circle-against-law", "repel-metal-or-stone", "repel-vermin", "repel-wood",
+      "repulsion", "zone-of-silence"
+    ]
+  },
+  {
+    "id": "wall", "title": "Barriers",
+    "proof": "Block attacks or crossing and resolve passage, breach and expiry separately.",
+    "spells": [
+      "forcecage", "prismatic-sphere", "prismatic-wall", "resilient-sphere", "telekinetic-sphere",
+      "wall-of-fire", "wall-of-force", "wall-of-ice", "wall-of-iron", "wall-of-stone",
+      "wall-of-thorns", "wind-wall"
+    ]
+  },
+  {
+    "id": "repeat", "title": "Directed spells",
+    "proof": "Keep an effect in play across turns and choose a new target, direction or action without spending a second slot.",
+    "spells": [
+      "call-lightning", "call-lightning-storm", "chill-touch", "eyebite", "flaming-sphere",
+      "mages-faithful-hound", "mages-sword", "produce-flame", "spectral-hand", "spiritual-weapon",
+      "sunbeam", "whirlwind"
+    ]
+  },
+  {
+    "id": "hands", "title": "Force constructs",
+    "proof": "Keep a destructible force body with reach, attacks and opposed checks.",
+    "spells": [
+      "clenched-fist", "crushing-hand", "forceful-hand", "grasping-hand", "interposing-hand"
+    ]
+  },
+  {
+    "id": "trigger", "title": "Runes and traps",
+    "proof": "Attach a trigger to a thing, check bypass and sight, then spend it exactly once.",
+    "spells": [
+      "explosive-runes", "fire-seeds", "fire-trap", "glyph-of-warding-greater", "illusory-script",
+      "magic-mouth", "phantom-trap", "programmed-image", "sepia-snake-sigil", "snare",
+      "symbol-of-death", "symbol-of-fear", "symbol-of-pain", "symbol-of-persuasion", "symbol-of-sleep",
+      "symbol-of-stunning", "symbol-of-weakness"
+    ]
+  },
+  {
+    "id": "image", "title": "Illusions",
+    "proof": "Keep an image or disguise in a place. Track interaction and disbelief by observer.",
+    "spells": [
+      "disguise-self", "ghost-sound", "hallucinatory-terrain", "illusory-wall", "permanent-image",
+      "persistent-image", "project-image", "seeming"
+    ]
+  },
+  {
+    "id": "copy", "title": "Spell delegation",
+    "proof": "Choose a legal subordinate spell and preserve its cost, effective level and restrictions.",
+    "spells": [
+      "limited-wish", "miracle", "shades", "shadow-conjuration", "shadow-conjuration-greater",
+      "shadow-evocation", "shadow-evocation-greater", "wish"
+    ]
+  },
+  {
+    "id": "creation", "title": "Create objects",
+    "proof": "Allocate inventory identities, capacity, value and expiry. Prevent resale of a temporary creation.",
+    "spells": [
+      "create-food-and-water", "create-water", "fabricate", "major-creation", "minor-creation",
+      "summon-instrument"
+    ]
+  },
+  {
+    "id": "shelter", "title": "Shelter and storage",
+    "proof": "Give a temporary space an entrance, contents, and a safe exit at expiry.",
+    "spells": [
+      "floating-disk", "instant-summons", "mages-magnificent-mansion", "rope-trick", "secret-chest",
+      "secure-shelter", "tiny-hut", "unseen-servant"
+    ]
+  },
+  {
+    "id": "object", "title": "Object interaction",
+    "proof": "Select a present object by identity, material and state. Resolve permission and write the result to the same object.",
+    "spells": [
+      "analyze-dweomer", "animate-rope", "arcane-lock", "arcane-mark", "bless-water",
+      "continual-flame", "curse-water", "erase", "hold-portal", "identify",
+      "ironwood", "mage-hand", "magic-aura", "make-whole", "mending",
+      "open-close", "prestidigitation", "purify-food-and-drink", "rusting-grasp", "secret-page",
+      "shrink-item", "stone-shape", "transmute-metal-to-wood", "warp-wood", "wood-shape"
+    ]
+  },
+  {
+    "id": "equipment", "title": "Gear enchantments",
+    "proof": "Apply to one equipped instance. Use that instance on attack, drop, transfer and expiry.",
+    "spells": [
+      "align-weapon", "bless-weapon", "chill-metal", "disrupting-weapon", "flame-arrow",
+      "flame-blade", "heat-metal", "holy-sword", "keen-edge", "magic-fang",
+      "magic-fang-greater", "magic-stone", "magic-vestment", "magic-weapon", "magic-weapon-greater",
+      "shillelagh", "spellstaff"
+    ]
+  },
+  {
+    "id": "interrupt", "title": "Defensive reactions",
+    "proof": "Match the source and recipient of a hit or spell before resolving it. Limit triggers and prevent loops.",
+    "spells": [
+      "cloak-of-chaos", "dimensional-anchor", "dispel-chaos", "dispel-evil", "dispel-good",
+      "dispel-law", "fire-shield", "globe-of-invulnerability-lesser", "holy-aura", "protection-from-arrows",
+      "protection-from-spells", "sanctuary", "shield-of-law", "shield-other", "spell-immunity",
+      "spell-immunity-greater", "unholy-aura"
+    ]
+  },
+  {
+    "id": "suppress", "title": "Magic removal",
+    "proof": "Distinguish suppression from ending a cast. Check provenance and restore effects on exit.",
+    "spells": [
+      "antimagic-field", "break-enchantment", "delay-poison", "mages-disjunction", "permanency",
+      "remove-curse"
+    ]
+  },
+  {
+    "id": "orders", "title": "Orders and memory",
+    "proof": "Give a specific order or an aversion and check it against later choices, actions or memories.",
+    "spells": [
+      "antipathy", "binding", "geas-lesser", "geas-quest", "mark-of-justice",
+      "modify-memory", "song-of-discord", "suggestion", "suggestion-mass", "sympathy"
+    ]
+  },
+  {
+    "id": "custody", "title": "Absent and dead",
+    "proof": "Preserve identity, return conditions and custody of a body or soul across travel and rest.",
+    "spells": [
+      "clone", "gentle-repose", "imprisonment", "magic-jar", "reincarnate",
+      "sequester", "soul-bind", "temporal-stasis", "trap-the-soul"
+    ]
+  },
+  {
+    "id": "slots", "title": "Spell resources",
+    "proof": "Restrict a recovered, lent or readied spell to the right slots and duration.",
+    "spells": [
+      "contingency", "imbue-with-spell-ability", "mages-lucubration", "mnemonic-enhancer"
+    ]
+  },
+  {
+    "id": "checks", "title": "Situational bonuses",
+    "proof": "Select eligible checks and consume a one-use blessing only when applied.",
+    "spells": [
+      "glibness", "guidance", "moment-of-prescience"
+    ]
+  },
+  {
+    "id": "pool", "title": "Hit Dice budgets",
+    "proof": "Roll a shared budget, enforce individual limits and resolve selection order before saves.",
+    "spells": [
+      "circle-of-death", "hypnotism", "undeath-to-death"
+    ]
+  },
+  {
+    "id": "terrainEffects", "title": "Environmental interaction",
+    "proof": "Check for plants, fire, wind or darkness and resolve the change to the surroundings.",
+    "spells": [
+      "blight", "deeper-darkness", "endure-elements", "faerie-fire", "gust-of-wind",
+      "pyrotechnics", "quench"
+    ]
+  },
+  {
+    "id": "concealment", "title": "Selective perception",
+    "proof": "Apply concealment or denial only to eligible observers and attacks.",
+    "spells": [
+      "blink", "hide-from-animals", "hide-from-undead", "pass-without-trace"
+    ]
+  },
+  {
+    "id": "life", "title": "Life and allegiance",
+    "proof": "Check the relationship or state of the subject, persist the consequence and define its release.",
+    "spells": [
+      "atonement", "death-knell", "enervation", "heal-mount", "heroes-feast"
+    ]
+  }
+]

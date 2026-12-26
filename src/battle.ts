@@ -1,3 +1,4 @@
+import { SpellAreas } from './spell-areas';
 import { ApparentTime } from './apparent-time'; import { Summoning } from './summoning';
 import { FightEnd } from './fight-end'; import { Flight } from './rules/flight';
 import { FightOptions, type Standing } from './fight-options'; import { Conditions } from './ports/conditions';
@@ -19,6 +20,7 @@ import type { BattleState, CombatEvent, Command, EncounterParticipant, Fighter, 
 // initiative bonus) and every untimed condition ticks down; on its turn a creature's cooldowns tick, a creature with
 // noActions loses the turn, and after acting its conditions' turn-end effects happen.
 export class Battle {
+  private readonly areas = new SpellAreas();
   private fighters: Fighter[]; private readonly catalogContext: ItemCatalog;
   // Foes that fled the fight: gone from it, but still themselves when it is over.
   private departed: Fighter[] = [];
@@ -145,6 +147,7 @@ export class Battle {
   get acting(): string { return this.outcome ? '' : this.order[this.cursor]!; }
   private read(combatants: Fighter[]): BattleState {
     return { combatants, turn: this.turn, ...this.terms.yields ? { bout: true as const } : {},
+      ...this.areas.any && !this.outcome ? { areas: this.areas.read() } : {},
       ...this.you ? { you: this.you } : {},
       actor: this.acting, outcome: this.outcome,
       ...(this.intents.size ? { intents: Object.fromEntries([...this.intents].map(([id, c]) => [id, { ...c }])) } : {}),
@@ -341,7 +344,7 @@ export class Battle {
   private context(actor?: Fighter): EffectContext {
     return { ...actor ? { actor } : {}, ...actor?.team === 'fighters' ? { sure: !!this.opening, tries: this.held } : {},
       fighters: this.fighters, turn: this.turn, events: this.history, ...this.terms.yields ? { bout: true } : {},
-      content: this.content, abilities: this.kit.ids, retreat: false, location: null,
+      content: this.content, areas: this.areas, abilities: this.kit.ids, retreat: false, location: null,
       expressions: this.expressions, hook: AbilityUse.hooks.bind(AbilityUse),
       lapse: AbilityUse.lapse.bind(AbilityUse) };
   }
@@ -356,30 +359,25 @@ export class Battle {
     this.expressions.keyed(`${this.rounds + 1}:morale`); this.rout();
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
-    const rolls = living.map(f => {
-      const m = Effects.modifiers(f), dice = this.expressions.keyed(`${this.rounds}:${this.draws.of(f.id)}:i`);
-      return { id: f.id, roll: Fighting.d20(() => dice.number('1d20'), m)
-        + Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0) };
-    });
-    rolls.sort((a, b) => b.roll - a.roll);
-    // In the moment, the side that saw the other first goes first, each in the order it rolled.
-    if (this.opening) {
-      const ours = this.moment === 'seen' ? 1 : -1;
-      rolls.sort((a, b) => (this.first(b.id) - this.first(a.id)) * ours);
-    }
+    const rolls = BattleRoll.initiative(living, this.expressions, this.draws,
+      { round: this.rounds, opening: this.opening });
     this.order = rolls.map(r => r.id);
     this.cursor = 0;
     this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);
     for (const f of living) {
       // One who guards themselves guards until their own next turn (standDown).
       for (const s of f.statuses.filter(c => !c.clock && !c.waits && !Effects.status(c.id).braces)) { s.remaining--; }
-      Effects.expire(f, s => !s.clock, this.context());
+    }
+    if (this.areas.any) { this.areas.renew(living); }
+    for (const f of living) { Effects.expire(f, s => !s.clock, this.context()); }
+    if (this.areas.any) {
+      this.areas.advance(this.context(), this.rounds, this.draws, AbilityUse.effectOn);
+      this.finishIfEliminated(); if (this.outcome) { return; }
     }
     this.declare();
     // A heavy blow is gathered, and lands, before anyone else acts in the round (HeavyBlow).
     this.order = rolls.sort((a, b) => Number(this.heavy(b.id)) - Number(this.heavy(a.id))).map(r => r.id);
   }
-  private first(id: string): number { return Number(this.fighters.find(f => f.id === id)?.team === 'fighters'); }
   // Combat.round: a foe that has turned to flight leaves before anyone rolls, and what it summoned goes with it; and
   // a band that breaks, broken (see Morale).
   private rout() {
@@ -416,7 +414,9 @@ export class Battle {
     do {
       if (this.turn >= this.maxTurns) { this.finish('draw', 'turn-limit'); return; }
       this.cursor++;
-      if (this.cursor >= this.order.length) { this.round(); }
+      if (this.cursor >= this.order.length) {
+        this.round(); if (this.outcome) { return; }
+      }
       this.turn++;
     } while (!this.actor() || this.actor().hp === 0);
   }

@@ -86,7 +86,8 @@ export class PlayChapters {
     }
     const touches = [...new Set(effects.flatMap(effect => effect.touch
       ? [effect.touch === 'melee' ? 'Melee' : 'Ranged'] : []))];
-    const durations = [...new Set(effects.flatMap(effect => effect.kind === 'apply'
+    const zone = runtime?.spell?.zoneDuration;
+    const durations = zone ? [MechanicsText.duration(zone)] : [...new Set(effects.flatMap(effect => effect.kind === 'apply'
       ? [this.lasting(effect.status, effect.duration, effect.clock)] : []))];
     const facts: [string, string][] = [
       ['Saving throw', saves.size ? [...saves].join('; ') : 'None'],

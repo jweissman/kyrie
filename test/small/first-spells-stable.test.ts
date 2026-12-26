@@ -20,14 +20,14 @@ const added = 'synthetic_scrying';
 const original = Creation.spellbook.bind(Creation);
 const ways = Object.keys(Canon.traits).filter(id => Canon.traits[id]?.spellAccess?.tradition === 'arcane');
 const keys = Array.from({ length: 120 }, (_, i) => `region__party_${i}:spells`);
-const withAdded = () => spyOn(Creation, 'spellbook').mockImplementation((tradition, level, restriction) => {
-  const base = original(tradition, level, restriction);
+const withAdded = () => spyOn(Creation, 'spellbook').mockImplementation((tradition, level, restriction, native) => {
+  const base = original(tradition, level, restriction, native);
   const fits = tradition === 'arcane' && level === 1 && (!restriction || restriction === 'divination');
   return fits ? [...base, added].sort() : base;
 });
 const without = (gone: string) => spyOn(Creation, 'spellbook')
-  .mockImplementation((tradition, level, restriction) =>
-    original(tradition, level, restriction).filter(id => id !== gone));
+  .mockImplementation((tradition, level, restriction, native) =>
+    original(tradition, level, restriction, native).filter(id => id !== gone));
 // Whether the spells with the new one are those without it, or the new one in place of exactly one of them.
 const onlyWhereChosen = (before: string[], after: string[], spell: string) => after.includes(spell)
   ? after.filter(id => id !== spell).every(id => before.includes(id)) && after.length === before.length

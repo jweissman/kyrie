@@ -76,7 +76,7 @@ export class AbilityUse {
       : context.recipients!.filter(f => effect.target === 'dead ally' ? f.hp === 0 : f.hp > 0);
     // An area falls on whoever stands where it reaches, friend or foe, not on whom its words name (see Positions).
     const chosen = context.aim && actor && Positions.spread(effect)
-      ? Positions.caught(actor, context.aim.at, context.aim.area, context.fighters)
+      ? context.aim.caught ?? Positions.caught(actor, context.aim.at, context.aim.area, context.fighters)
       : effect.target === 'random enemy' || effect.target === 'random enemies'
       ? context.drawn ??= SpellTargets.draw(effect, candidates, expressions, context)
       : Targeting.selected(effect.target) ? candidates.filter(f => f.id === targetId) : candidates;
@@ -127,13 +127,13 @@ export class AbilityUse {
     const laid = context.applies, resisting = context.resisting; context.applies = AbilityUse.lays(ability.effects);
     context.drawn = undefined; context.aim = area ? { area, at: chosenId } : undefined;
     const targetId = (actor && AbilityUse.guard(ability, actor, chosenId, context.fighters)?.id) ?? chosenId;
-    context.expressions = expressions;
-    context.hook ??= AbilityUse.hooks.bind(AbilityUse);
+    context.expressions = expressions; context.hook ??= AbilityUse.hooks.bind(AbilityUse);
     const effects = ability.effects.filter(effect => AbilityUse.conditionMet(effect, actor, context, expressions));
     // An ability with no effects (Orsino's wait), or whose conditions all fail, resolves without touching anyone.
     if (effects.length && effects.every(e => !AbilityUse.targets(e, targetId, expressions, context).length
       && !['defend', 'flee', 'travel'].includes(e.kind))) { throw new Error('No eligible ability target'); }
     if (actor && !context.free) { AbilityUse.spend(actor, ability, chosenId); }
+    if (actor && ability.spell?.zoneDuration) { context.areas?.place(ability, actor, context); }
     context.spell = !!ability.spell;
     context.spellCastId = ability.spell
       ? `${priorCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`

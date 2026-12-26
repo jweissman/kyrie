@@ -28,7 +28,8 @@ export class GenerationSpells {
     })).sort((a, b) => a.localId.localeCompare(b.localId));
     return {
       srdSpell: { discriminator: 'pool', groups: this.groups(source,
-        entry => [entry.family, entry.school, `grade:${entry.grade}`, ...entry.missing.map(cap => `missing:${cap}`)]) },
+        entry => [entry.family, entry.school, `grade:${entry.grade}`, entry.path ? `path:${entry.path}` : '',
+          ...entry.missing.map(cap => `missing:${cap}`)]) },
       localSpell: { discriminator: 'pool', groups: this.groups(local,
         entry => [entry.tradition, entry.school, entry.srd ? 'mapped' : 'unmapped']) },
     };

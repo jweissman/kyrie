@@ -73,14 +73,17 @@ export class Positions {
     }
     return standing.filter(f => struck.has(f.id));
   }
-  // Where an ability that names nobody is aimed: a line at each foe it can see (where it runs depends on whom it is
+  // A protective cloud can cover an allied rank. Aim a line at each visible foe (its course depends on whom it is
   // aimed at); any other area at each place a foe it can see stands in, by the first foe there; anything else at its
   // user.
-  static aims(actor: Fighter, fighters: readonly Fighter[], ability: Pick<ArenaAbility, 'id' | 'effects' | 'area'>):
+  static aims(actor: Fighter, fighters: readonly Fighter[], ability: Pick<ArenaAbility, 'id' | 'effects' | 'area' | 'spell'>):
     Fighter[] {
     if (!this.area(ability)) { return [actor]; }
     const foes = Targeting.candidates('enemy', actor, [...fighters]), seen = new Set<Zone>();
     if (this.area(ability) === 'line') { return foes; }
+    if (ability.spell?.zoneDuration && ability.effects.every(e => e.target === 'all')) {
+      foes.push(...Targeting.candidates('ally', actor, [...fighters]).filter(f => f.id !== actor.id));
+    }
     return foes.filter(f => {
       const z = this.zone(f, fighters);
       return !seen.has(z) && !!seen.add(z);

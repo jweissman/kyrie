@@ -147,6 +147,7 @@ export type CombatEvent = (
     // own facts for telling its end (FightEnd).
     beaten?: string[]; unhurt?: true }) & { visibility?: 'private' };
 export interface BattleState {
+  areas?: { spell: string; name: string; zone: import('./rules/positions').Zone; remaining: number }[];
   combatants: Fighter[]; turn: number; actor: string; outcome: Outcome | null;
   // What each creature on the other side declared it means to do this round, and who acts next, in order.
   intents?: Record<string, Command>; order?: string[];

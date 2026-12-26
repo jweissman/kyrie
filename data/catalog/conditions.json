@@ -1,6 +1,15 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "fogged": {
+      "name": "In fog",
+      "description": "Mist hides part of the target. One attack in five misses.",
+      "lifetime": "encounter",
+      "modifiers": {"concealment": 20},
+      "source": {"kyr": true},
+      "begins": "Fog closes around {target}.",
+      "ends": "{target} emerges from the fog."
+    },
     "srd_dancing": {
       "name": "Dancing",
       "description": "Can only dance. Armour worsens by four and Reflex saves take a −10 penalty.",

@@ -2908,6 +2908,7 @@
     "test/spell-groups.test.ts": 3080,
     "test/arcane-corrections.test.ts": 1064,
     "test/divine-corrections.test.ts": 1186,
-    "test/high-magic.test.ts": 913
+    "test/high-magic.test.ts": 913,
+    "test/spell-areas.test.ts": 1281
   }
 }

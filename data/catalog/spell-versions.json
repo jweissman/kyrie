@@ -38,5 +38,7 @@
   "nightmare_arcane": {"from": "nightmare", "list": "Sor/Wiz", "level": 5},
   "cloudkill_arcane": {"from": "cloudkill", "list": "Sor/Wiz", "level": 5},
   "earthquake_divine": {"from": "earthquake", "list": "Clr", "level": 8, "domain": "nature"},
-  "symbol_of_insanity_divine": {"from": "symbol_of_insanity", "list": "Clr", "level": 8, "domain": "chaos"}
+  "symbol_of_insanity_divine": {"from": "symbol_of_insanity", "list": "Clr", "level": 8, "domain": "chaos"},
+  "acid_fog_ocean": {"from": "acid_fog", "list": "Water", "level": 7, "domain": "ocean"},
+  "fog_cloud_ocean": {"from": "fog_cloud", "list": "Water", "level": 2, "domain": "ocean"}
 }

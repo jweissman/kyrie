@@ -2434,6 +2434,14 @@ dreams, the three lesser forms and the two calls of the Mint. A domain without a
 teaches its first study. This changes the opening choices and gives up some unique prayers.
 Source: asks/2026-12-25-spell-pruning.md. Amends: DR-436, DR-437. Capability: I-play/spellcasting.feature.
 
+### DR-450 · Count SRD titles and prove shared rules in play · 2026-12-25 · active
+
+Give each unmapped title one first task. Count it once across lists. A mapped title may still need
+rules work. Start with stationary clouds that stay in a battle zone and affect its new occupants.
+The first exposure counts against the duration. Later exposures use round boundaries. Movement of
+a cloud and persistence outside battle remain open.
+Source: asks/2026-12-25-spell-engine.md. Adds to: DR-449. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

@@ -1,6 +1,42 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "fog_cloud": {
+      "name": "Fog Cloud",
+      "kind": "spell",
+      "description": "Fill one rank with fog for ten minutes per level or until battle ends. Attacks against those inside have a 20% miss chance.",
+      "effects": [{"kind": "apply", "status": "fogged", "target": "all", "duration": 1, "dispellable": false}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "conjuration", "zoneDuration": {"kind": "deem", "expression": "100 * #castingLevel"}},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:fog-cloud", "conversion": "srd35-westernesse-v1", "notes": "Uses one zone and partial concealment. Distance, wind, water and the fog outside combat are omitted. The caster is spared. The first pulse counts as one round. Further pulses occur at the round boundary."},
+      "area": "burst"
+    },
+    "acid_fog": {
+      "name": "Acid Fog",
+      "kind": "spell",
+      "description": "Fill one rank with acid fog for one round per level. Everyone caught takes 2d6 acid damage now and each round, and gains 20% concealment.",
+      "effects": [
+        {"kind": "apply", "status": "fogged", "target": "enemies", "duration": 1, "dispellable": false},
+        {"kind": "damage", "target": "enemies", "damageType": "acid", "amount": {"kind": "deem", "expression": "2d6"}, "triggers": false}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 6, "school": "conjuration", "zoneDuration": {"kind": "deem", "expression": "#castingLevel"}},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:acid-fog", "conversion": "srd35-westernesse-v1", "notes": "A fixed battle zone. Omits damage to objects, impaired movement and wind dispersal. The caster is spared. The first pulse counts as one round. Further pulses occur at the round boundary."},
+      "area": "burst"
+    },
+    "incendiary_cloud": {
+      "name": "Incendiary Cloud",
+      "kind": "spell",
+      "description": "Burn one rank for 4d6 fire damage now and each round for one round per level. Reflex halves each hit. Smoke gives 20% concealment.",
+      "effects": [
+        {"kind": "apply", "status": "fogged", "target": "enemies", "duration": 1, "dispellable": false},
+        {"kind": "damage", "target": "enemies", "damageType": "fire", "amount": {"kind": "deem", "expression": "4d6"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "conjuration", "zoneDuration": {"kind": "deem", "expression": "#castingLevel"}},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:incendiary-cloud", "conversion": "srd35-westernesse-v1", "notes": "A fixed battle zone. Omits drift, steering, wind dispersal and damage to objects. The caster is spared. The first pulse counts as one round. Further pulses occur at the round boundary."},
+      "area": "burst"
+    },
     "gravity": {
       "name": "Gravity Crush",
       "kind": "spell",

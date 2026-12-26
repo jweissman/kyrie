@@ -42,7 +42,8 @@ export class FirstHand {
   }
   // The set: of every hand of so many, the one that serves the most of the three, first with what is known already and
   // then of itself; then the one with the most of its own art, one at least; then whose blow is worth its slot; then
-  // one that mends or reads, sooner than one laid on a band; and then by a hash of the spells and the way, so that two
+  // one that mends or reads, sooner than one laid on a band. Prefer a safe spell of the art itself so an unrelated
+  // reading keeps the specialist’s ward in hand. Break ties by a hash of the spells and the way, so that two
   // ways of one tradition do not set out alike.
   static of(from: { open: string[]; school: string[]; count: number; skills?: readonly string[] }, known: string[],
     key: string): string[] {
@@ -50,7 +51,7 @@ export class FirstHand {
     // loses if a spell of the school is available. Keep the original order for ties.
     const read = new Map([...from.open, ...known].map(id => [id, {
       uses: FirstHand.idle(id, from.skills ?? []) ? 0 : FirstHand.bits(id), blow: FirstHand.blow(id),
-      own: from.school.includes(id) ? 1 : 0, safe: FirstHand.kept(id) ? 1 : 0,
+      own: from.school.includes(id) ? 1 : 0, safe: FirstHand.kept(id) ? from.school.includes(id) ? 2 : 1 : 0,
       drawn: Expressions.seed(`${id}:${key}`) % 1000 }]));
     const has = known.reduce((n, id) => n | read.get(id)!.uses, 0);
     let best: string[] = [], most = -Infinity;

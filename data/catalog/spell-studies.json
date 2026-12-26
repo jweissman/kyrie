@@ -14,13 +14,13 @@
   "conjuration": [
     ["acid_splash", "animate_animal", "soot_cloud"],
     ["armor", "obscuring_mist", "summon_monster"],
-    ["acid_arrow", "summon_monster_ii", "summon_vermin"],
+    ["acid_arrow", "summon_monster_ii", "fog_cloud"],
     ["summon_monster_iii", "sandstorm", "flight"],
     ["summon_monster_iv", "summon_elemental_arcane", "ice_storm"],
     ["cloudkill_arcane", "summon_monster_v", "poison_cloud"],
-    ["summon_monster_vi", "summon_greater_elemental", "gravity"],
+    ["summon_monster_vi", "summon_greater_elemental", "acid_fog"],
     ["summon_monster_vii", "plane_shift", "warp"],
-    ["summon_monster_viii", "maze", "chaos_storm"],
+    ["summon_monster_viii", "maze", "incendiary_cloud"],
     ["summon_monster_ix", "meteor_swarm", "shapechange"]
   ],
   "divination": [
@@ -206,12 +206,12 @@
   "ocean": [
     ["salt_spray", "gust", "cleanse"],
     ["aqua_bolt", "obscuring_mist_divine", "heat_drain"],
-    ["hold_animal", "ion_shield", "protection_from_darkness"],
+    ["hold_animal", "ion_shield", "fog_cloud_ocean"],
     ["tidal_wave", "cloudburst", "protection_from_fire"],
     ["neptunes_blessing", "storm_wind", "thunderstorm"],
     ["ice_shard", "abyssal_shield", "cold_fire"],
     ["flood", "summon_elemental", "summon_monster_vi_divine"],
-    ["tempest", "heart_of_the_wild", "summon_monster_vii_divine"],
+    ["tempest", "heart_of_the_wild", "acid_fog_ocean"],
     ["horrid_wilting_ocean", "zephyrwild", "stormsurge"],
     ["oceans_wrath", "maelstrom", "black_hole"]
   ],
