@@ -54,6 +54,34 @@ command = """jq -er '[.gates[] | select(.id == "exit-3")] | select(length == 1) 
 unit = "%"
 inputs = ["doc/architecture/health.json"]
 
+# The landing queue on trial (DR-435): hs keeps the queue, waits for each commit's own CI and lets one runner work;
+# our own gate and push are what land. entry.sh owns its push, so [land] has no publish.
+[land]
+trunk = "main"
+trunk_status = "kyrie.trunk"
+ci_status = "kyrie.ci"
+ci_poll = 60
+ci_timeout = 5400
+queue_support = "kyrie.land"
+
+[support."kyrie.trunk"]
+description = "What CI says of main's newest commit"
+command = "bun scripts/landing/ci-status.ts --trunk"
+permissions = ["repository:read", "network:github"]
+
+[support."kyrie.ci"]
+description = "What CI says of one commit: exit 0 green, 1 red, 2 running, 3 unknown"
+command = "bun scripts/landing/ci-status.ts \"$@\""
+shell = true
+permissions = ["repository:read", "network:github"]
+
+[support."kyrie.land"]
+description = "Gate one queued entry and land it (rebase, check:fast, test:small, push, main's CI, the owner's fast-forward)"
+command = "scripts/landing/entry.sh \"$@\""
+shell = true
+timeout = 7200
+permissions = ["repository:write", "network:github"]
+
 [report.kyrie-task-cost]
 description = "Local Kyrie task receipts by task and outcome, with average elapsed milliseconds"
 sql = "select capability, status, count(*) as runs, round(avg(duration_ms)) as avg_ms from receipt where capability like 'repo:kyrie.%' group by capability, status order by capability, status"
