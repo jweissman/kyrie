@@ -14,6 +14,7 @@ import { Journey } from '../src/session/journey';
 // shipped party (ranger, warrior,
 // cleric) played by the labels a player sees. Nothing here is given, put or asserted except where a test says so.
 const home = 'data/campaigns/the-long-man.campaign.json';
+type Pursued = { revision: number; stopped: unknown; receipts: unknown[] };
 const told = (j: Journey) => j.taken.map(x => `${x.page} ${x.told}`).join('\n');
 // (the page curls its quotes; a pattern here steers clear of them)
 
@@ -276,6 +277,22 @@ describe('authenticated DM tools', () => {
     expect(await service.call(autoplay, { role })).toMatchObject({ revision: 6, category: 'canonical' });
     await expect(service.call(autoplay, { role })).rejects.toThrow('Revision conflict');
   }, 240000);
+  it('pursues a plan past mere moving to the first conversation; a lab walker stops at the same moments', async () => {
+    const service = new PlayService(new MemorySessionRepository()), sessionId = 'pursued', role = 'dm' as const;
+    await service.call({ operation: 'start_session', input: { sessionId, campaign: home, seed: 'merrow' } }, { role });
+    const pursue = (requestId: string, expectedRevision: number, plan: string[]) => service.call({
+      operation: 'pursue', input: { sessionId, requestId, expectedRevision, plan } }, { role }) as Promise<Pursued>;
+    const green = 'go(longman__south_road,longman__green)';
+    const walked = await pursue('walk', 0, [green, 'talk_to(longman__folk)', 'examine(longman__notice)']);
+    expect(walked).toMatchObject({ revision: 2, receipts: { length: 2 },
+      stopped: { reason: 'conversation', step: 2, actionId: 'talk_to(longman__folk)' } });
+    expect(await pursue('nowhere', 2, [green])).toMatchObject({ revision: 2,
+      stopped: { reason: 'not offered', step: 0, actionId: green } });
+    const walker = await service.call({ operation: 'autoplay', input: { sessionId, requestId: 'lab',
+      expectedRevision: 2, policy: 'follow', steps: 24, stopAt: 'moment' } }, { role }) as Pursued;
+    expect(walker.stopped).not.toBe('limit');
+    expect(walker.revision).toBeLessThan(2 + 24);
+  }, 60000);
 });
 
 describe('an evening at the table', () => {

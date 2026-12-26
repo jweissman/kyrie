@@ -24,6 +24,11 @@ export class PlayAdjudication {
     const proposal = this.proposal.parse(input), { stored, current, runner } = live;
     const { session } = runner, revision = stored.receipts.at(-1)?.revisionAfter ?? 0;
     if (proposal.expectedRevision !== revision) { throw new Error('Revision conflict'); }
+    // A fall, a death and a system shock are the dice's alone: nothing is adjudicated while anyone lies fallen.
+    const { campaign } = session;
+    if (campaign.partyIds.some(id => campaign.creatureStore.get(id).state.hp <= 0)) {
+      throw new Error('No adjudication while anyone in the company has fallen');
+    }
     if (!stored.setup || session.acting || stored.receipts.some(r => r.adjudication)) {
       throw new Error('Requires an unused Merrow relief situation between commands');
     }

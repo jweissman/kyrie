@@ -86,6 +86,15 @@ A model connected as DM reads the same guidance as the server's MCP instructions
 `narration` (src/cli/service/play-narration.ts). It chooses or shapes a campaign, stays in one scene with one
 company, commits only offered actions, adjudicates what the player asks for, plays the opposition only through the
 engine, and tells the player "you" in plain paragraphs with action and reported speech in italics.
+Before the guide come a short welcome and four ground rules: never break; always be closing; narrate honestly,
+never adjudicating a fall, a death or a system shock (the service refuses while anyone has fallen); never read out
+or number the actions. Start and resume return the rules again as `groundRules` (DR-469).
+
+Where the time goes. Each request's log line carries the tool, `serviceMs`, `encodeMs`, `bytes` and the receipt.
+In ChatGPT's first game through the tunnel the median gap between tool calls was 3.6 s. The server took a median
+205 ms of it and the engine 123 ms. The MCP handshake's three extra round trips took 0.66 s: protocol 2026-07-28's
+`server/discover` is answered 400 by the SDK, and the client falls back to `initialize`. The rest is the model's.
+A plan through `pursue` saves a round trip for each step it passes through.
 
 Keep the recording in two columns during the debrief. Quote canonical lines with receipt IDs on the left.
 On the right put the DM's interpretations, any declined intention and the missing action that would have made
@@ -168,7 +177,8 @@ Use one dialect for a session.
 | Journey reading | `teleplay` | sessionId, optional from, limit up to 200 and format complete, canonical or dialogue. Zero-based receipt slices. |
 | Situation setup | `draw_situation`, `start_session`, `inspect` | DM only. Seed and situation with id merrow_relief, pressure lean or indebted, optional need bread or wages and deadline ten or noon. Read back with view situation. |
 | Off-menu request | `propose_adjudication`, `adjudicate` | DM only. sessionId, expectedRevision, actor party, target longman__folk, form stand_surety, intent and reason. Add returned proposalId and requestId to commit. |
-| Autoplay lab | `autoplay` | DM only. sessionId, expectedRevision, requestId, policy investigate or wander, steps 1–8. Commits each move. Use a test room. Stops for manual combat. |
+| Pursuit | `pursue` | sessionId, expectedRevision, requestId and a plan of one to eight offered action ids. Commits them in order. Stops before one no longer offered and after a discovery, expense, risk, conversation, harm, condition, setback, growth, fight or ending, and says why. |
+| Autoplay lab | `autoplay` | DM only. sessionId, expectedRevision, requestId, any lab temper but gold, steps 1–24, optional stopAt fight or moment. A walker chooses among the offered actions and commits each move. Use a test room. Stops for manual combat, or with moment wherever pursue would. |
 | Raw inspect, probes, compilation, eval, files, shell, repository and browser automation | Excluded | Local developer operations. No arbitrary code or authoring over the play API. |
 | Freeform setup, independent NPC orders and general adjudication | Missing | No external facts or dice results can be submitted. |
 

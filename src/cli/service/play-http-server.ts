@@ -51,6 +51,7 @@ export class PlayHttpServer {
 
   async fetch(request: Request): Promise<Response> {
     const began = performance.now(), url = new URL(request.url), requestId = crypto.randomUUID();
+    const trace: Record<string, unknown> = {};
     let status = 500, operation: string | undefined;
     try {
       if (!this.hostAllowed(request)) { status = 421; return this.json(status, { error: 'Host not allowed' }); }
@@ -79,7 +80,7 @@ export class PlayHttpServer {
       }
       if (url.pathname === '/mcp') {
         operation = 'mcp';
-        const response = await this.bounded(this.mcp.handle(request, authenticated));
+        const response = await this.bounded(this.mcp.handle(request, authenticated, trace));
         status = response.status;
         return response;
       }
@@ -99,7 +100,7 @@ export class PlayHttpServer {
       return failure;
     } finally {
       this.log({ event: 'request', requestId, method: request.method, operation,
-        status, ms: Math.round(performance.now() - began), rssMb: this.rss() });
+        status, ms: Math.round(performance.now() - began), rssMb: this.rss(), ...trace });
     }
   }
 

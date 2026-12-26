@@ -8,7 +8,7 @@ import { AwaitedStagings } from '../../campaign/awaited-stagings';
 import { CountryCache } from '../../campaign/country-cache';
 import { DrawnWorld } from '../../composition/drawn-world';
 import { Frontier } from '../../world/frontier';
-import { AutoPlayer } from '../../autoplay/player';
+import { AutoPlayer, type PolicyName } from '../../autoplay/player';
 import { Draw } from '../../autoplay/draw';
 import { AutoplayRun } from '../../autoplay/run';
 import { PlayInquiry } from './play-inquiry';
@@ -17,9 +17,11 @@ import { PlaySituation } from './play-situation';
 import { PlayAdjudication } from './play-adjudication';
 import { PlayRecord } from './play-record';
 import { PlayNarration } from './play-narration';
+import { PlayPursuit } from './play-pursuit';
 import { PlayRegistry } from './play-registry';
 import { PlayHandbook } from './play-handbook';
-import { FileSessionRepository, type Suggestion, type SessionRepository, type StoredSession } from './session-repository';
+import { FileSessionRepository, type Suggestion, type SessionRepository, type StoredSession,
+  type ServiceReceipt } from './session-repository';
 
 export type ServiceRole = 'player' | 'dm' | 'advisor' | 'observer';
 export interface ServiceAccess { role: ServiceRole; principal?: string; sessionId?: string }
@@ -81,6 +83,7 @@ export class PlayService {
       }
       case 'adjudicate': return this.mutate(live, { operation, input }, access);
       case 'autoplay': return this.autoplay(live, input, access);
+      case 'pursue': return this.pursue(live, input, access);
       case 'resume_session': return this.summary(live);
       case 'observe': return { ...at, observation: PlayRecord.observation(current, runner) };
       case 'available_actions': return { ...at, actions: runner.choices(current).map(PlayRecord.row) };
@@ -105,7 +108,7 @@ export class PlayService {
         'Merrow relief setup and surety adjudication', 'DM relation views and capped autoplay'],
       unsupported: ['separate character controllers', 'natural-language world creation', 'arbitrary scenario particulars',
         'general NPC command authority', 'freeform adjudication', 'raw fact mutation', 'mid-command checkpointing'],
-      narration: PlayNarration.guide };
+      narration: PlayNarration.all() };
   }
   catalog(input: Input = {}) {
     const c = Creation.catalog();
@@ -140,7 +143,7 @@ export class PlayService {
     const last = stored.receipts.at(-1);
     return { session: FileSessionRepository.summary(stored), manifest: stored.manifest,
       observation: PlayRecord.observation(current, runner),
-      pending: runner.session.acting, lastReceipt: last && PlayRecord.player(last) };
+      pending: runner.session.acting, lastReceipt: last && PlayRecord.player(last), groundRules: PlayNarration.rules };
   }
   private focus({ runner, current, stored }: LiveSession, input: Input) {
     if (runner.session.acting) { throw new Error('Finish the fight before inspecting the scene'); }
@@ -244,9 +247,9 @@ export class PlayService {
   }
   private async autoplay(live: LiveSession, input: Input, access: ServiceAccess) {
     const { stored, runner } = live, { session } = runner, start = this.revision(stored);
-    const id = this.required(input, 'requestId'), count = Number(input.steps), policy = input.policy;
-    if (!Number.isInteger(count) || count < 1 || count > 8 || id.length > 64
-      || (policy !== 'investigate' && policy !== 'wander')) { throw new Error('Invalid policy, requestId or steps'); }
+    const id = this.required(input, 'requestId'), count = Number(input.steps), policy = input.policy as PolicyName;
+    if (!Number.isInteger(count) || count < 1 || count > AutoPlayer.stretch || id.length > 64
+      || !PlayPursuit.walkers.includes(policy)) { throw new Error('Invalid policy, requestId or steps'); }
     if (input.expectedRevision !== start) { throw new Error(`Revision conflict: current ${start}. Read history.`); }
     if (session.acting) { throw new Error('Finish the fight before autoplay'); }
     const player = new AutoPlayer(policy, new Draw(`${session.seed}:${start}:${policy}`));
@@ -259,11 +262,38 @@ export class PlayService {
         destinations: situation.destinations.filter(d => offered.has('travel:' + d.id)) });
       if (!move) { stopped = 'no policy move'; break; }
       const actionId = move.kind === 'command' ? move.id : 'travel:' + move.to;
-      await this.mutate(live, { operation: 'command', input: { sessionId: stored.id, expectedRevision: start + step,
-        requestId: `auto:${id}:${step}`, actionId } }, { ...access, principal: `autoplay:${policy}:${access.principal ?? access.role}` });
+      const done = await this.mutate(live, { operation: 'command', input: { sessionId: stored.id,
+        expectedRevision: start + step, requestId: `auto:${id}:${step}`, actionId } },
+      { ...access, principal: `autoplay:${policy}:${access.principal ?? access.role}` }) as
+        { receipt: Partial<ServiceReceipt>; observation: Partial<Said> };
+      const moment = input.stopAt === 'moment' && PlayPursuit.stop(done.receipt, done.observation);
+      if (moment) { stopped = moment; break; }
     }
     return { revision: this.revision(stored), policy, pending: session.acting, stopped,
       ...PlayRecord.script(stored, { from: start, limit: count }) };
+  }
+  // Commits a plan of offered actions until one is no longer offered or a receipt holds something the player should
+  // meet in the moment (PlayPursuit). Each step is an ordinary command with its own request id.
+  private async pursue(live: LiveSession, input: Input, access: ServiceAccess) {
+    const { stored, runner } = live, start = this.revision(stored), id = this.required(input, 'requestId');
+    const plan = input.plan as string[], receipts: unknown[] = [];
+    let stopped: { reason: string; step: number; actionId?: string } = { reason: 'done', step: plan.length };
+    for (const [step, actionId] of plan.entries()) {
+      if (runner.session.acting || !runner.session.campaign.running) {
+        stopped = { reason: runner.session.acting ? 'fight' : 'ended', step }; break;
+      }
+      if (!runner.choices(live.current).some(a => (a.does ?? a.id) === actionId)) {
+        stopped = { reason: 'not offered', step, actionId }; break;
+      }
+      const done = await this.mutate(live, { operation: 'command', input: { sessionId: stored.id, actionId,
+        expectedRevision: start + step, requestId: `${id}:${step}` } }, access) as
+        { receipt: Partial<ServiceReceipt>; observation: Partial<Said> };
+      receipts.push(done.receipt);
+      const reason = PlayPursuit.stop(done.receipt, done.observation);
+      if (reason) { stopped = { reason, step: step + 1, actionId }; break; }
+    }
+    return { sessionId: stored.id, revision: this.revision(stored), stopped, receipts,
+      observation: PlayRecord.observation(live.current, runner), pending: runner.session.acting };
   }
   private capacity() {
     if (this.live.size >= this.limit || process.memoryUsage().rss > this.maxRssMb * 1024 * 1024) {

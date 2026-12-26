@@ -1,0 +1,24 @@
+{
+  "committed": 41,
+  "playerTurns": 45,
+  "commandsPerPlayerTurn": 0.91,
+  "pursueCalls": 2,
+  "stops": {"harm": 1, "done": 1},
+  "dialogueLinesFromEngine": 11,
+  "dialogueLinesQuotedVerbatim": 11,
+  "companionSpeechInNarrationNotInDialogue": 6,
+  "capabilityOffersMade": 5,
+  "capabilitiesUsed": 3,
+  "unsupportedWishes": [
+    "speak to the barefoot man in the furrow (low field)",
+    "Elen's elf sight in the dark",
+    "Bran (locksmith) picks the iron grate",
+    "speak to / study the Mower",
+    "light the miner's lantern",
+    "answer Bran and Dori's argument on the green (pursue walked through it, no choice offered)",
+    "ask Dunnet about his arm (as Bran advised)"
+  ],
+  "fights": 0,
+  "endedAt": "Day 1, 2:35 p.m., the Hall yard, mid-conversation with Dunnet after 41 committed actions (cap reached); adventure unfinished, Mower 'beyond the company', the Wet avoided",
+  "wallMinutes": 3
+}

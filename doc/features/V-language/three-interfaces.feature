@@ -10,6 +10,18 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Test: rejects anonymous play and supports MCP discovery and invocation over Streamable HTTP
     Sources: the owner, 26 December (asks/2026-12-26-narrator-guide.md); DR-468
 
+  Scenario: A narrator pursues its own plan only to the next moment that is the player's
+    Spec: test/the-long-man-company.test.ts
+    In: authenticated DM tools
+    Test: pursues a plan past mere moving to the first conversation; a lab walker stops at the same moments
+    Sources: the owner, 26 December (asks/2026-12-26-dm-fidelity-and-ground-rules.md); DR-469
+
+  Scenario: Nothing is adjudicated while anyone in the company has fallen
+    Spec: test/play-pursuit.test.ts
+    In: adjudication beside a fall
+    Test: refuses to adjudicate while anyone in the company has fallen: a fall, a death and a system shock are the dice's
+    Sources: the owner, 26 December (asks/2026-12-26-dm-fidelity-and-ground-rules.md); DR-469
+
   @OR-8136 @P2 @requirement
   Scenario: Minimal Studio: from a scene on the page to its source line, edited, linted and replayed
     Wanted: On the page in a dev mode each line and row carries its source (bound identity's file and line, OR-7968); open
@@ -59,3 +71,23 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       OR-2159's author and actor, the yard's sparring and OR-8473's headless advance; their unifying purpose stated
       here for the first time. No slice or queue row; the next mission decides when
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12010 @P2 @direction
+  Scenario: Every useful act of building, testing or playing Kyrie is reachable over MCP
+    Wanted: A connected agent can do over MCP whatever a contributor does at the command line to build, test or
+      play Kyrie: draw and play a world, set a lab walker going, run a capability's met scenarios, read the
+      encyclopedia, lint Kyr, each within its role's permission | the owner, 26 December
+      (asks/2026-12-26-dm-fidelity-and-ground-rules.md)
+    How: a census of bin/kyrie's verbs and scripts/support's tools against the play service's registry, each gap
+      a row; the lab walker on a live session is the first (autoplay, DR-469)
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12011 @P2 @requirement
+  Scenario: A narrator adjudicates a player's own attempt in the world's vocabulary
+    Wanted: A player's explicit attempt, which no offered action covers, is proposed with a skill, a difficulty and
+      its effects as Mercy phrases, shown as terms, and on assent resolved by a keyed check and written to the world
+      as an action like any other; hit points, conditions, death and magnitudes past a cap are refused by name |
+      the owner, 26 December (asks/2026-12-26-dm-fidelity-and-ground-rules.md)
+    How: doc/design/adjudication-by-mercy.md (DR-469): one act's phrases lowered to a one-action Kyr module,
+      installed on a copy as the Merrow surety is
+    Status: open (26 Dec): designed, not built

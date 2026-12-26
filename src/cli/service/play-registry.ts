@@ -2,6 +2,7 @@ import { PlayInquiry } from './play-inquiry';
 import { PlaySituation } from './play-situation';
 import { PlayAdjudication } from './play-adjudication';
 import { PlaySetup } from './play-setup';
+import { PlayPursuit } from './play-pursuit';
 import { z } from 'zod';
 import type { ServiceAccess } from './play-service';
 
@@ -60,12 +61,15 @@ export class PlayRegistry {
       inputSchema: z.strictObject({ ...session, id: z.string().min(1).optional(),
         view: z.enum([...PlayInquiry.views, 'situation']).optional(),
         ...page }) },
-    { permission: 'dm', name: 'autoplay', description: 'DM only. Advance a test campaign by up to eight actual commands. Each step commits independently. Stops for fights. Check history after a timeout.',
+    { permission: 'dm', name: 'autoplay', description: 'DM only. Let one of the lab\'s walkers choose among the offered actions for up to 24 commands. Each step commits independently. Stops for fights, or with stopAt moment wherever pursue would. Check history after a timeout.',
       inputSchema: z.strictObject({ ...session, expectedRevision: z.number().int().nonnegative(),
-        requestId: z.string().min(1).max(64), policy: z.enum(['investigate', 'wander']),
-        steps: z.number().int().min(1).max(8) }), mutates: true },
+        requestId: z.string().min(1).max(64), policy: z.enum(PlayPursuit.walkers as [string, ...string[]]),
+        steps: z.number().int().min(1).max(24), stopAt: z.enum(['fight', 'moment']).optional() }), mutates: true },
     { name: 'history', description: 'Read durable canonical command receipts.',
       inputSchema: z.strictObject({ ...session, ...page, limit: z.number().int().min(1).max(100).optional(), scope: z.enum(['player', 'dm']).optional() }) },
+    { permission: 'decision', name: 'pursue', description: 'Commit up to eight offered actions in order. Stops after a discovery, expense, risk, conversation, harm, condition, setback, growth, fight or ending, or before an action no longer offered, and says why.',
+      inputSchema: z.strictObject({ ...session, expectedRevision: z.number().int().nonnegative(),
+        requestId: z.string().min(1).max(64), plan: z.array(z.string().min(1)).min(1).max(8) }), mutates: true },
     { permission: 'decision', name: 'checkpoint', description: 'Persist the current committed session checkpoint.',
       inputSchema: z.strictObject(session), mutates: true },
     { name: 'teleplay', description: 'Read unedited canonical gameplay in bounded scenes.',
