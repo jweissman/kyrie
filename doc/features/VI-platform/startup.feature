@@ -1119,7 +1119,8 @@ Feature: Start-up and loading
     How: one generated region given to the composition's ledger as typed values, the planner, the kits' order, the keyed draws,
       the refusals and the binder as they are. Held beside the present way on ten seeds: identities, commitments in their
       order, slots, refusals and reasons, modules, and the inn's last rumour (a count of placements would miss a keeper
-      exchanged). Then the country is written once
+      exchanged), and one placement made impossible on purpose, refused with the same reason both ways, the ten seeds
+      refusing none. Then the country is written once. For the boundary, not for speed; after OR-11899 (DR-469)
     When: M22-beta, Instruments
 
   @OR-11897 @P2 @requirement
@@ -1176,6 +1177,9 @@ Feature: Start-up and loading
       watch passed, the legal acts, the first frame, and a first act pressed at once, each its own number beside what is kept
       in memory | a review the owner passed on, 26 December (asks/2026-12-26-openable-world.md; DR-437)
     Status: open (26 Dec): a start's installs, bindings, drawing and composing are timed in the experience gate already
+    How: scripts/performance/rooms.ts, which times rooms already, given matched seeds and repeated runs: a fresh country, a
+      second room on it, a process begun again, and a first act pressed at once; for each the stages, the whole time and
+      the memory kept, and the spread between runs; beside it the browser's first frame that can be acted on (DR-469)
     When: M22-beta, Instruments
 
   @OR-11297 @P3 @direction

@@ -225,7 +225,7 @@ Module lab "The undercroft at Lowmouth" {
     Says "'The grain is going out by the cartload,' says {low_merchant}. A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
-  Objective low_u_door_owed when low_u_hasp_noted(low_u_store_lock) and state(low_u_store_lock, torn) and not low_u_docked(low_u_store_lock) toward low_u_store "{low_merchant} will know you by the splinters. Set the corn-store's hasp back, or be docked for the door.".
+  Objective low_u_door_owed when low_u_hasp_noted(low_u_store_lock) until not state(low_u_store_lock, torn) or low_u_docked(low_u_store_lock) toward low_u_store "{low_merchant} will know you by the splinters. Set the corn-store's hasp back, or be docked for the door.".
   Rule low_u_door_mended when low_u_hasp_noted(low_u_store_lock) and state(low_u_store_lock, open) and together(low_merchant, party) and not low_u_mended(low_u_store_lock)
     says "{low_merchant} has been to look at the corn-store door. 'New bolts,' {low_merchant} says, and nods once." {
     Assert low_u_mended(low_u_store_lock).
@@ -422,7 +422,7 @@ Module lab "The undercroft at Lowmouth" {
   Observe low_u_hobb_ferreting near low_u_hobb as sign when low_u_hobb_out() "Dannel Hobb is at the foot of the pit with a ferret inside his coat. He goes into the adit as far as the daylight reaches, and comes out again, pleased with himself.".
   Objective low_u_spiders_job_aim when low_u_given(low_u_spiders_job) and not low_u_done(low_u_spiders_job) toward low_u_gallery by low_u_pit "Burn the spiders out of {low_u_adit} under {low_u_pit} at Lowmouth.".
   Objective low_u_spiders_job_eggs when low_u_done(low_u_spiders_job) and knows(party, low_u_spiders_eggs) and state(low_u_eggs, hanging) and able(low_u_mother) toward low_u_brood "Deal with the spiders' mother in {low_u_brood} behind the quarry's gallery, and burn her eggs, or the spiders will come again.".
-  Objective low_u_spiders_job_burn when low_u_done(low_u_spiders_job) and knows(party, low_u_spiders_eggs) and state(low_u_eggs, hanging) and not able(low_u_mother) toward low_u_brood "Burn the spiders' eggs in {low_u_brood} behind the quarry's gallery, or the spiders will come again.".
+  Objective low_u_spiders_job_burn when low_u_done(low_u_spiders_job) and knows(party, low_u_spiders_eggs) and not able(low_u_mother) until not state(low_u_eggs, hanging) toward low_u_brood "Burn the spiders' eggs in {low_u_brood} behind the quarry's gallery, or the spiders will come again.".
   Topic low_u_spiders_job_paid with low_innkeeper "Tell {low_innkeeper} the spiders in the old quarry are dead, and their eggs burned" when low_u_done(low_u_spiders_job) and state(low_u_eggs, burnt) and not low_u_halved(low_u_spiders_job) and not low_u_paid(low_u_spiders_job) once {
     Says "{low_innkeeper} counts out 12 coin, and sets a clay pot and a coil of good rope beside it. 'Fireman's salve, and the rope from the gate,' says {low_innkeeper}. 'We'll not want it now.'".
     On discuss { Increase quantity(actor, gold) by 12. Give fireproof_salve to actor. Give rope to actor. Assert low_u_paid(low_u_spiders_job). Retract knows(actor, low_u_spiders_job). }
@@ -599,7 +599,7 @@ Module lab "The undercroft at Lowmouth" {
     On success { Decrease quantity(actor, gold) by 10. Assert tolerates(low_u_keeper, actor). Retract warned(low_u_keeper, actor). Retract assails(low_u_keeper, actor). }
     Result "You lay the coins at its feet and say the words off the page. Its head follows the coins down. Then it sits, the way an old man sits.".
   }
-  Objective low_u_vault_sought when knows(party, low_u_vault_found) and able(low_u_keeper) and not tolerates(low_u_keeper, party) toward low_u_vault "Something keeps {low_u_vault} under the undercroft.".
+  Objective low_u_vault_sought when knows(party, low_u_vault_found) until not able(low_u_keeper) or tolerates(low_u_keeper, party) toward low_u_vault "Something keeps {low_u_vault} under the undercroft.".
   Person low_u_hand "Amice Thorne" at low_green {
     Role "a sellsword between masters, sitting on the well-kerb with a notched blade across her knees". Ancestry human. Calling warrior. Level 1. Peaceable. Manner grim. Pronouns she.
   }

@@ -2666,6 +2666,20 @@ The lead's calls, which can be taken back:
 - **Every useful act of building, testing or playing is to be reachable over MCP.** That is a direction, recorded as OR-12010, not yet a census.
 Source: asks/2026-12-26-dm-fidelity-and-ground-rules.md. Adds to: DR-468, DR-045, DR-016. Capability: V-language/three-interfaces.feature.
 
+### DR-470 · One meaning for an undertaking from its declaration to its outcome, and a prepared country whose cost is known · 2026-12-26 · active
+
+The owner passed on a review of main at 79405209ad. It holds two milestones done: a small country opened from Kyr and from values, and two rooms of one country kept apart through a restart. The roadmap it asks for is taken, in its order; the lead's calls, which can be taken back:
+
+- **An aim's end, now.** The word for it (`until`, OR-11551) is built. What is next is the review's own: the act that ends an aim records which aim, and whether it was done, lapsed or set aside, and the page reads that record (OR-11552); then the readers that still take a condition as written (OR-11678). The words "Your aim is met" are said of an end that came, never of a circumstance that went.
+- **The cost of opening, now, beside it.** One build and matched seeds: a fresh country, a second room on it, a process begun again, and a first act pressed at once, with what recurs in each and the spread between runs (OR-11899), before any other work is done for speed. The figure for speed that follows is said before the change and read whole after it, p95 and memory with it.
+- **The count of pages with an aim is an instrument, not a goal.** An aim is written where a story has a stake, and an adventure is done when somebody recognises how it came out and offers something to take or pass by. DR-467's rule stands: none is made up by the engine.
+- **Two rules of price, next in the Game** (OR-11962, OR-11961): the toll says what everybody pays; a haggle won says what one buyer pays for one purchase. A bargain holds until it is used or runs out, whatever the toll's rule sets beside it, and whoever keeps the inn can say why food is dear from what they know.
+- **The typed way into placement stays at P2, for the boundary and not for speed** (OR-11296). A helper would have had it lowered, the saving being 2 to 4 in a hundred. What it gives is a country's rooms and ways as values that placement reads, which the next consumer needs. It begins once the timings are fixed, and it is held to a placement made impossible on purpose, since none of the ten seeds refuses one.
+- **Then** the story of the same kind in Tethys (OR-11669, with what it cost its author, OR-9280), a change with a name only if both stories repeat one (OR-11271), and the thing seen, earned and used on the next outing (OR-11670).
+- **The package waits** (`kyr-world`) until those consumers have settled what it would show.
+- **The verdict is read at one revision,** as DR-467 has it. The first such reading is of 79405209.
+Source: asks/2026-12-26-one-meaning-and-measured-cost.md. Adds to: DR-467, DR-437, DR-439. Capability: I-play/gold-thread.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
