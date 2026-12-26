@@ -57,7 +57,7 @@
       "to": 6,
       "key": 3,
       "name": "the lead shutter",
-      "clue": "A cord runs up into the middle drum."
+      "clue": "The shutter hangs by a cord that runs into the middle drum."
     },
     {
       "from": 2,
@@ -211,13 +211,13 @@
         2,
         3
       ],
-      "seen": "The wages lie under little brass hands. One hand grips a frayed length of cart rope. Another wears a signet.",
+      "seen": "The dead are paid here: disks of metal lie in rows, each held down by a little brass hand. One hand grips a frayed length of cart rope. Another wears a signet.",
       "answers": [
         "Slip the disk from the rope hand",
         "Lift the signet"
       ],
       "safe": 0,
-      "after": "A gap in the carter’s smile matches Senn’s. You tuck the coin inside your cuff.",
+      "after": "The disk is a penny with the carter’s face on it, gap-toothed like Senn. You tuck it inside your cuff.",
       "prize": [
         "pole",
         "rope",
@@ -253,13 +253,13 @@
         5,
         6
       ],
-      "seen": "The last pair wear hares’ heads. Hare tracks end at a patch of tiles. Three drums stand on the tiles, only the middle one has a skin.",
+      "seen": "The two officers by the far door wear hares’ heads. Their tracks stop short of a patch of loose tiles. Three drums stand on the tiles. Only the middle one has a skin, and a cord runs up out of it to a lead shutter.",
       "answers": [
         "Beat the middle drum",
         "Cut the middle skin"
       ],
       "safe": 1,
-      "after": "The trip cord inside goes slack. A lead shutter lifts before the king.",
+      "after": "The cord inside goes slack and the lead shutter lifts. Behind it a stone king sits with his mouth open.",
       "fight": {
         "species": "mummy",
         "count": 2,
@@ -295,13 +295,13 @@
       "links": [
         17
       ],
-      "seen": "No keyhole. Through the grille you can see a brass hook and its shadow. The shadow sways in a draught. The hook is still.",
+      "seen": "The iron grille has no keyhole. Through it you can see a brass hook and its shadow. The shadow sways in a draught. The hook is still.",
       "answers": [
         "Catch a loop around the shadow",
         "Fish for the brass hook"
       ],
       "safe": 0,
-      "after": "A thread of black silk comes away in your hands. Hot air spills up from the foundry.",
+      "after": "The shadow is a thread of black silk. It comes away in your hands and the grille swings open. Hot air spills up from the foundry.",
       "prize": [
         "jeweled_crown",
         "diamond_necklace"
@@ -314,13 +314,13 @@
         7,
         8
       ],
-      "seen": "A king on little wheels opens his mouth wide. A pike ends cleanly at the black circle between his teeth. Wheel tracks curve away from the pike.",
+      "seen": "A stone king on little wheels holds his mouth wide open. Somebody has pushed a pike into it: the shaft ends, cut clean, at a black circle between his teeth. Wheel tracks curve away to one side.",
       "answers": [
         "Test the black circle with a fingertip",
         "Roll the king sideways by his train"
       ],
       "safe": 1,
-      "after": "The king rolls away. The black ball stays in the air above a long iron cradle. It eats the end of the pike without a sound.",
+      "after": "The king rolls aside. The black ball that filled his mouth stays in the air, at the end of a long iron cradle. It eats the pike without a sound. Anything rolled down the cradle would go the same way.",
       "prize": [
         "red_diamond"
       ]
@@ -332,7 +332,7 @@
         8,
         10
       ],
-      "seen": "The lift is tied to a dead man’s belt. His feet have worn a groove above the floor.",
+      "seen": "A dead man hangs by his belt from the rope of a lift, as its counterweight. His feet swing just clear of the floor.",
       "answers": [
         "Undo the dead man’s belt",
         "Take the strain on the capstan"
@@ -382,13 +382,13 @@
         10,
         11
       ],
-      "seen": "A clay bowl fills from below. The hour marks run downwards, the word ‘midday’ is reflected above the rim.",
+      "seen": "A great clay bowl fills with water from below. It is a clock: the hour marks run down the inside to the floor. The word ‘midday’ is written nowhere on it, but its reflection hangs above the rim.",
       "answers": [
         "Follow the marks to the floor",
         "Read the reflection from below"
       ],
       "safe": 1,
-      "after": "A silver fish spits up the missing hour.",
+      "after": "The bowl drains. In the mud at the bottom a silver fish spits up the missing hour.",
       "prize": [
         "aquamarine",
         "oil_flask"
