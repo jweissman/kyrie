@@ -108,7 +108,7 @@ describe('what the scene tells', () => {
       Goal false.`, line = 'A sack lies by the door, tied at the neck.';
     const t = await Tiny.start(hut, { horizon: ['probing', 'inhabitants'] });
     const drawn = () => { const q = asked(t); return { rows: q.place!.rows.map(r => r.label),
-      said: ZxPlay.told({ state: {} } as never, { question: q } as never).map(l => l.text).join(' ') }; };
+      said: ZxPlay.told({ state: {} } as never, { question: q, leaf: {} } as never).map(l => l.text).join(' ') }; };
     await t.play('To the hut');
     const come = drawn();
     expect(come.rows).toContain('Untie the sack');

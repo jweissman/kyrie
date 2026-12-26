@@ -135,7 +135,7 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     const told = SceneTold.needing([said], [{ kind: 'next', text: 'The yoke' }, { kind: 'asked', text: 'Choose.' }]);
     expect(told.flatMap(p => ZxPlay.part(p)).map(l => l.text)).toEqual(['The yoke', 'Choose.', said]);
     // A grave act's own asking is the page's, last of all, and not said twice.
-    const app = { state: { frame: { question: { told, armed: { said: 'Choose.' } } } } } as unknown as ReaderApp;
+    const app = { state: { frame: { leaf: {}, question: { told, armed: { said: 'Choose.' } } } } } as unknown as ReaderApp;
     expect(ZxPlay.told(app, app.state.frame!).map(l => l.text)).toEqual(['The yoke', said]);
   });
 });

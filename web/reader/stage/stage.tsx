@@ -7,6 +7,7 @@ import { FictionalTime } from '../../../src/time/fictional-time';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { ToastLine } from './toast-line';
+import { WhereTold } from '../../../src/frame/where-told';
 import { PlanView } from '../plan-view';
 import { WorldStage } from './world-stage';
 import { TalkStage } from './talk-stage';
@@ -82,14 +83,7 @@ export class Stage {
     return mode;
   }
   // "Hillfells · Gothgiba" and "Morning · snowy · 4 Wolfmoon": where, and when.
-  // On a level of a site, the level first, then the site: "The long halls, the old dead under Brightbridge" (the
-  // heading had never said which level the company was on: NVR-17).
-  static where(frame: Frame): string[] {
-    const path = frame.screen.path, level = path.findLast(p => p.kind === 'level');
-    if (level) { return [level.name, path.findLast(p => p.kind === 'site' || p.kind === 'building')?.name ?? frame.title]; }
-    const named = path.filter(p => ['settlement', 'site', 'wilderness'].includes(p.kind)).map(p => p.name);
-    return [frame.title, ...named.filter(n => n !== frame.title)].slice(0, 3);
-  }
+  static where(frame: Frame): string[] { return WhereTold.path(frame); }
   static when(frame: Frame): string[] {
     const s = frame.screen, part = FictionalTime.part(s.elapsed);
     return [Words.upper(part), s.weather ?? '', s.date?.short ?? ''].filter(Boolean);
@@ -99,9 +93,7 @@ export class Stage {
   // rows (OR-513).
   // With the app, the place's own mark leads it, in place of the hour's (see PlaceMark).
   static When({ frame, extra, app }: { frame: Frame; extra?: string; app?: ReaderApp }) {
-    // From the nearest to the widest, none said twice (the market-place of a town says the town).
-    const [country, ...within] = Stage.where(frame), all = [...extra ? [extra] : [], ...within.toReversed(), country!];
-    const where = all.filter((w, i) => w && !all.slice(0, i).some(o => o.toLowerCase().includes(w.toLowerCase())));
+    const where = WhereTold.nearest(frame, extra);
     return (
       <p className={`when light-${FictionalTime.part(frame.screen.elapsed)}${app ? ' marked' : ''}`} data-id="clock">
         {app && <PlaceMark.View app={app} />}
