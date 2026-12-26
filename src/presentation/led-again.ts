@@ -1,3 +1,4 @@
+import { Beginnings } from './beginnings';
 import { CreatureDelta, type CampaignEvent } from '../record';
 import type { CampaignView } from '../campaign-view';
 import { Delta, type Changed, type WorldDelta } from 'kyr-lang';
@@ -103,11 +104,9 @@ export class LedAgain {
     if (!r || r.actor !== actor || log.length < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
       r = { actor, read: 0, mark: 0, at: new Map(), ticks: new Set(), done: new Map(), seen: new Set(), came: new Map(),
         acted: 0, stops: new Map() };
-      for (const c of campaign.module.initial) {
-        if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
-      }
       this.logs.set(log, r);
     }
+    Beginnings.into(r.at, campaign.module);
     const company = this.company(campaign, actor), leads = this.leads.get(log);
     for (; r.read < log.length; r.read++) {
       const event = log[r.read]!;

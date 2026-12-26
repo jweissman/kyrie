@@ -2964,6 +2964,10 @@
     "test/small/journey-round-a-foe.test.ts": 2400,
     "test/kept-apart.test.ts": 605,
     "test/room-country-lives.test.ts": 2020,
-    "test/room-files.test.ts": 6910
+    "test/room-files.test.ts": 6910,
+    "test/small/aim-ended.test.ts": 4200,
+    "test/small/condition-read-by-name.test.ts": 3700,
+    "test/small/road-people-after.test.ts": 6900,
+    "test/small/seen-in-joined-country.test.ts": 1950
   }
 }

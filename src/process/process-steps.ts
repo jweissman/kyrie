@@ -1,4 +1,4 @@
-import { type Call, type Module, type Operator, ModuleWriter } from 'kyr-lang';
+import { type Module, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource, ProcessStep } from './process-view';
@@ -16,9 +16,9 @@ export class ProcessSteps {
     });
   }
   private static bars(from: ProcessSource, act: Operator): string[] {
-    const actor = from.playerActor ?? 'party';
-    return this.written(from.module, act).never
-      .filter(c => from.world.test(ModuleWriter.call(c.name, ...c.args.map(() => actor)))).map(c => c.name);
+    const actor = from.playerActor ?? 'party', { never, who } = this.written(from.module, act);
+    return never.filter(p => from.world.test(ModuleWriter.conditionCalls(p, c => ({ ...c,
+      args: c.args.map(x => (x === who ? actor : x)) })))).map(p => (p.kind === 'call' ? p.name : 'hour'));
   }
   // The acts that bring whoever does them to a place they name, for as long as their module is held.
   private static bringing(module: Module, at: string): readonly Operator[] {
@@ -36,13 +36,14 @@ export class ProcessSteps {
     return all.get(at) ?? [];
   }
   // As it is written, for as long as its module is held; and what it wants not to be so of the one who does it.
-  private static written(module: Module, act: Operator): Omit<ProcessStep, 'bars'> & { never: Call[] } {
+  private static written(module: Module, act: Operator): Omit<ProcessStep, 'bars'> & { never: Predicate[]; who?: string } {
     return ProcessMemo.of(module, `step|${act.id}`, () => {
       const params = (act.parameters ?? []).map(p => p.name), [who] = params;
       const placed = ProcessNeeds.atoms(module, act.requires).filter(c => c.name === 'at' && this.named(c.args[1]!, params));
       const at = placed.find(c => c.args[0] === who)?.args[1];
       return { act: act.id, ...at === undefined ? {} : { at },
-        never: this.never(module, act, who).filter(c => !this.stood(module, c.name)),
+        never: this.never(module, act, who).filter(p => p.kind !== 'call' || !this.stood(module, p.name)),
+        ...who === undefined ? {} : { who },
         wants: placed.filter(c => c.args[1] === at && this.named(c.args[0]!, params)).map(c => c.args[0]!) };
     });
   }
@@ -59,10 +60,10 @@ export class ProcessSteps {
   // (the cellar watched after dark is gone to by day, and waited in). Nor what the act makes so of itself, a guard
   // against doing it again: that act done is spent, not waited for (the lead asked on the green had read as waiting,
   // and nothing led to the map: CI, 7 December).
-  private static never(module: Module, act: Operator, who: string | undefined): Call[] {
+  // What a name says of the hour bars as the hour does (not lullday(): the week's count is not at its sixth day).
+  private static never(module: Module, act: Operator, who: string | undefined): Predicate[] {
     const own = new Set([...act.success, ...act.failure].flatMap(c => c.kind === 'assert' ? [c.call.name] : []));
-    return ProcessNeeds.parts(module, act.requires)
-      .flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value] : [])
-      .filter(c => c.name !== 'at' && !own.has(c.name) && c.args.every(a => a === who));
+    return ProcessNeeds.ends(module, act.requires).filter(p => ProcessNeeds.reads(p)
+      .every(c => c.name !== 'at' && !own.has(c.name) && c.args.every(a => a === who || (a === 'clock' && p.kind !== 'call'))));
   }
 }

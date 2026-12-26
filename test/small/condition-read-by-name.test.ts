@@ -45,6 +45,14 @@ const pit = `${yard}
   Initially Assert given(party). Initially Assert sitting(yard).
   Action wait_out "Sit in the straw" at yard { Requires given(actor) and sitting(yard). Time 6. Result "Nobody comes.". }
   Objective aim when <held: given(party) and sitting(yard)> "Nothing to do but wait.".`;
+const valley = `${yard}
+  Action lie "Lie by the stone until the road opens" at yard {
+    Requires not (<open: hour(clock) >= 19 and dark() or given(party)>). Time until hour 19. Result "The road opens.". }
+  Objective aim when not <done: called(party)> and not (<evening: hour(clock) >= 19>) toward yard "Wait until the road opens.".`;
+const turf = `${yard}
+  Action rest_on "Sit on till evening" at yard { Time until hour 19. Result "It is evening.". }
+  Action cut "Cut turf" at yard { Requires not (<late: hour(clock) >= 19>). Time 1. On success { Assert called(actor). } Result "Cut.". }
+  Objective aim when not <done: called(party)> "Cut the turf by day.".`;
 const grant = `${yard}
   Thing grant "the grant" at yard { State shut "It is folded.". State read "The seal is the reeve's.".
     Change construe "Read the grant" from shut to read needing lore. }
@@ -77,6 +85,21 @@ describe('a condition named and one written out', () => {
       const [written, named] = await both(kyr);
       expect(written!.openings).toEqual([{ act: `t__${act}`, at: 't__yard' }]);
       expect(named!.openings).toEqual(written!.openings);
+    }
+  });
+  it('end alike with the hour a story counts by, and are opened by the wait for it, whatever else would open it', async () => {
+    const [written, named] = await both(valley);
+    expect(written!.waitsOn.comes).toBeGreaterThan(0);
+    expect(written!.openings).toEqual([{ act: 't__lie', at: 't__yard' }]);
+    expect([named!.waitsOn.comes, named!.openings]).toEqual([written!.waitsOn.comes, written!.openings]);
+  });
+  it('are barred alike by the hour, once it is late', async () => {
+    for (const named of [false, true]) {
+      const t = await Spelt.start(turf, named);
+      const bars = () => Processes.find(t.campaign, 't__aim')!.steps.map(x => x.bars.length);
+      expect(bars()).toEqual([0]);
+      await t.perform(t.campaign.offered().find(o => o.id.startsWith('t__rest_on'))!.id);
+      expect(bars()).toEqual([1]);
     }
   });
   it('are barred alike from a fact seen only once something is so', async () => {

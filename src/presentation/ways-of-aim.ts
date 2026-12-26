@@ -9,6 +9,7 @@ import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
+import { Knowing } from './knowing';
 import { type Bar, LedAgain, type Stop } from './led-again';
 import { PlayerRevision } from './player-revision';
 import { Shut } from './shut';
@@ -54,7 +55,15 @@ export class WaysOfAim {
   static stopped(campaign: Campaign, place: string): Stop | undefined {
     const led = LedAgain.of(campaign), was = led.stop(place), stop = was?.kept ? undefined : led.stopped(place);
     if (stop) { return stop.bar && !stop.bar.works && Shut.opened(campaign, stop.bar) ? undefined : stop; }
-    return was && !was.bar && this.still(campaign, was, place) ? was : undefined;
+    return was && !was.bar && this.still(campaign, was, place) ? was : this.had(campaign, place);
+  }
+  // Where someone the aim's step is with, stood beside before it was followed, waits for something else first
+  // (AimLeads.waiting): a stop, as if the page there had said so.
+  private static had(campaign: Campaign, place: string): Stop | undefined {
+    const at = AimLeading.stand(campaign, { place: { id: Knowing.here(campaign) ?? '' } });
+    return place !== at.here && CompanyRecall.of(campaign).been(place)
+      && AimLeads.waiting(campaign, AimLeading.of(campaign, at)?.next ?? []).has(place)
+      ? { said: AimAside.unfound, held: false } : undefined;
   }
   // Whether a stop met at a place, or further in from it, stands no more: what held the way there, or barred it, can be
   // seen to now. Such a place is not finished with, though nothing has been done since but to sleep: Palelake, left for

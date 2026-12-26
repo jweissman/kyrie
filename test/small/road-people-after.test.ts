@@ -19,7 +19,8 @@ class Road {
       Company party "You" of 1 at road. Initially Set quantity(party, gold) to 9.
       Initially Set quantity(party, rations) to 3.
       ${KyrTemplates.runs([...base, section].flatMap(s => s.lines),
-        { approach: 'road', inn: 'taproom', home: 'lane', folk: 'human' }, 'prologue').join('\n')} Goal false.`);
+        { approach: 'road', inn: 'taproom', home: 'lane', folk: 'human' }, 'prologue').join('\n')} Goal false.`,
+      { horizon: ['services', 'needs', 'probing', 'belongings', 'inhabitants'] });
   }
   // An act done by its id, or by the first offered of its kind; not done where the road does not offer it (a fight).
   static async act(t: Tiny, id: string): Promise<boolean> {

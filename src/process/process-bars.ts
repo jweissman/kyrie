@@ -1,4 +1,4 @@
-import { type Call, type Module, type Observation, type Operator, ModuleWriter } from 'kyr-lang';
+import { type Module, type Observation, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessBar, ProcessSource } from './process-view';
 
@@ -52,13 +52,12 @@ export class ProcessBars {
   }
   // An act's conditions that name nothing of who does it nor where (no parameter, no unknown), each with whether it
   // must hold: those at the top of its conditions alone, never what lies under an "or".
-  private static ground(module: Module, a: Operator): [boolean, Call][] {
+  private static ground(module: Module, a: Operator): [boolean, Predicate][] {
     const named = new Set([...(a.parameters ?? []).map(p => p.name), 'actor']);
-    return ProcessNeeds.parts(module, a.requires).flatMap((l): [boolean, Call][] => l.kind === 'call'
-      ? this.free(l, named) ? [[true, l]] : []
-      : l.kind === 'not' && l.value.kind === 'call' && this.free(l.value, named) ? [[false, l.value]] : []);
+    return ProcessNeeds.parts(module, a.requires).flatMap((l): [boolean, Predicate][] => l.kind === 'call' ? [[true, l]]
+      : l.kind === 'not' ? [[false, l.value]] : []).filter(([, p]) => this.free(p, named));
   }
-  private static free(c: Call, named: Set<string>): boolean {
-    return c.args.every(x => !named.has(x) && !x.startsWith('?'));
+  private static free(p: Predicate, named: Set<string>): boolean {
+    return ProcessNeeds.reads(p).every(c => c.args.every(x => !named.has(x) && !x.startsWith('?')));
   }
 }

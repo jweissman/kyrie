@@ -56,14 +56,14 @@ export class GlanceReading {
       new Set([...screen.aimed ?? []].filter(id => !named.has(id) && id !== campaign.playerActor)));
     const spent = new Set([...AimLeads.spent(campaign, screen, named)].filter(id => !WaysOfAim.reopened(campaign, id)));
     const by = [...screen.around ?? [], ...screen.destinations ?? []];
-    const idle = new Set([...by.map(d => d.id), ...screen.exits.map(e => e.destination.id), ...named, ...held]
+    const idle = new Set([...by.map(d => d.id), ...screen.exits.map(e => e.destination.id), ...named, ...held, ...spent]
       // Never idle while the aim followed is unmet where it names, or on its way: twice in Mik's shop without asking
       // him, the gold had gone out of the town for good (the laboratory's lost turns); passed twice over Lowmouth's
       // green, the way out of the general store toward Ironkeep had been nobody's (EX-01's navigational confusion).
       // What it names and has nothing more for now is spent instead (AimLeads.spent).
       // Nor where a light is to be had, with the dark ahead and nothing to see by (see CompanyLight).
-      .filter(id => (recall.idle(id) && !named.has(id)
-        && !this.sells(campaign, id, seller ?? undefined)) || spent.has(id)));
+      .filter(id => !this.sells(campaign, id, seller ?? undefined)
+        && ((recall.idle(id) && !named.has(id)) || spent.has(id))));
     return { named, held, idle };
   }
   private static about(page: GlancePage, aims: Aims) {

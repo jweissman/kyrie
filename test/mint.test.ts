@@ -31,7 +31,7 @@ describe('the Mint of the Dead', () => {
     expect(offered(t, 't__mint_notice')).toBeUndefined();
     await play(t, 'carrier', 'go(t__inn_path', 'advice', 'take_item(t__mint_light',
       'go(t__inn_path', 'go(t__mint_road');
-    expect(JSON.stringify(t.screen)).toContain('four to six adventurers of tenth level');
+    expect(JSON.stringify(t.screen)).toContain('fewer than four or below the tenth level');
     expect(t.world.test(ModuleWriter.call('t__mint_alarm'))).toBe(false);
     await play(t, 'go(t__mint_enter', '1_try0', 'go(t__mint_1_mint_2');
     expect(offered(t, 'go(t__mint_2_mint_9')).toBeUndefined();

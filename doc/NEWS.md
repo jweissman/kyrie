@@ -158,6 +158,13 @@ unchanged: would a player willingly make a fifth expedition?
   a hundred and twenty pages a led warrior went thirty with nothing in hand, where it had gone fifty-eight.
 - **An aim says what it is for,** apart from when it holds, by a word of its own (`until`); what only guards it is no
   longer led to be undone (OR-11551).
+- **How an aim ended is on the record** of the act that ended it: met, or past doing, and by what. The page reads it from
+  there, and whatever looks into an aim's condition reads one with a name as it reads one written out (OR-11552,
+  OR-11678).
+- **People met far from home are remembered:** whoever the company stood beside in a country it had walked into was
+  forgotten as it left the room, so that the page would not lead back to them from next door (OR-12073).
+- **The road into town** is left behind on arriving: whoever was met there is told as they are now, and the heir's first
+  aim says when it is met. Those were the two basic faults of the blind run of 26 December (OR-12060, OR-12061).
 - **A journey goes round what has warned the company off,** by the next way it knows; where there is none, the page says
   what holds the way and leads to what else is in hand (OR-12000). The king's howe has an aim for its middle stretch: the
   same warrior goes eight pages of a hundred and thirty with nothing in hand (OR-12040).
@@ -165,6 +172,7 @@ unchanged: would a player willingly make a fifth expedition?
 - **The default page says what the painted one does:** a contract holds the two dresses to the same words, and
   what only one of them said, both say (OR-11900 to OR-11919).
 - **Two rooms of one world:** the second opens in about half the first's time and two thirds of its memory (OR-11960).
+  Each is kept as its own life with their country once beside them: two take 24 MB of disk where they took 43 (OR-7740).
 - **The register read down:** of 544 live defects 349 are left, each set against the tree, and the rest ranked by the
   causes they share (DR-466).
 

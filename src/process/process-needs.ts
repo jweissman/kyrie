@@ -94,6 +94,11 @@ export class ProcessNeeds {
     return p ? this.conjuncts(Bearing.opened(p, name => name.includes('__') ? QueryIndex.of(module, name) : undefined))
       : [];
   }
+  // What would end a condition, by each part it wants not so: a fact, or, a name said out, whatever the name says (not
+  // lullday(), that the week's count is not at its sixth day).
+  static ends(module: Module, p: Predicate | undefined): Predicate[] {
+    return this.parts(module, p).flatMap(x => x.kind === 'not' ? [x.value] : []);
+  }
   // A condition's parts under its ands, as they are written.
   static conjuncts(p: Predicate | undefined): Predicate[] {
     return !p ? [] : p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : [p];

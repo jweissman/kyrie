@@ -1,0 +1,171 @@
+> look
+> shot
+> press #1
+> look
+> shot
+> press The encyclopedia
+> look
+> shot
+> press #4
+> shot
+> look
+> press The Player
+> key Escape
+> shot
+> press New Game
+> shot
+> press Create a character
+> press #5
+> shot
+> look
+> press #1
+> press A woman
+> press The Hart
+> shot
+> press More…
+> hold The Lantern
+> press Hero
+> press Aristocrat
+> press Prince
+> look
+> hold Aristocrat
+> shot
+> press Orabel
+> hold Orabel
+> press Keen-eyed
+> press Long Stride
+> press More…
+> press #2
+> press #3
+> press More…
+> press More…
+> press More…
+> hold Haggler
+> press More…
+> shot
+> press More…
+> press Set out into
+> shot
+> press Go on
+> shot
+> press Go on
+> shot
+> press Take an end
+> press Go on
+> shot
+> press Yourself
+> press Your character
+> shot
+> press Abilities and
+> press Back
+> press Something else
+> press What you mean
+> press Follow Hire
+> press Back
+> press Back
+> press Back to the scene
+> shot
+> press To the overturned cart
+> shot
+> press To Alarion
+> shot
+> press Talk to the woodcutter
+> press #5
+> press Sit with
+> press Ask the woodcutter to join
+> press Take your leave
+> shot
+> press Ask what the matter
+> press Say you are going up
+> press Say you go together
+> press Ask who drew the map
+> shot
+> press Ask about the fell
+> press Something else
+> press Ask about the lock-up
+> press Ask what work
+> press Something else
+> press Pay 5 coin
+> press Ask for news
+> press Ask whose boots
+> press Ask about the Chalk
+> press Something else
+> press Ask for news
+> press Pay 10 coin
+> press Ask what the Company
+> press Take your leave
+> shot
+> press Read Senn
+> shot
+> press Ask whether he
+> press Ask Aelric to join
+> press Ask about the towers
+> press Take your leave
+> press Ways, people
+> shot
+> press Next page
+> press Next page
+> press Back
+> press Ways, people
+> press To the lodger
+> shot
+> press Ways, people
+> press Things
+> press Search here
+> press Force the
+> press Take up this aim
+> press To the shrine
+> shot
+> press Talk to Tan
+> press Something else
+> press Say a spiral
+> press Ask about burying
+> press Ask what the matter
+> press Ask Tan to speak
+> press Ask what the shrine
+> press Pay 10 coin to have the thatch
+> press Something else
+> press Trade
+> press Back
+> press Take your leave
+> press To Fenris
+> shot
+> press Talk to Fenris
+> press Ask about the second
+> press Trade
+> press Buy…
+> shot
+> press A lantern
+> press A torch
+> press More… (1
+> press More… (2
+> press Back
+> press Buy…
+> press More…
+> press A flask
+> press Trade
+> press Buy…
+> press More…
+> press A flask
+> press Back
+> press Take your leave
+> press Go out and hold
+> shot
+> press To the bailey
+> shot
+> press Ways, people
+> press Next page
+> press Next page
+> press People
+> press Back
+> key Escape
+> shot
+> key Escape
+> press Back
+> press Back
+> press To the lock-up
+> shot
+> press Look closely at the sack
+> press Ask Hob what
+> shot
+> press Ask Hob to go on

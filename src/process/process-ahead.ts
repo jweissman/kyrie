@@ -43,8 +43,8 @@ export class ProcessAhead {
     return hours.sort((a, b) => a - b)[0];
   }
   private static ends({ module, playerActor }: ProcessSource, when: Predicate): Ends {
-    const of = ProcessNeeds.parts(module, when).flatMap((p): Predicate[] => p.kind === 'compare' ? [{ kind: 'not', value: p }]
-      : p.kind === 'not' && p.value.kind === 'call' ? [p.value] : []);
+    const of = [...ProcessNeeds.ends(module, when), ...ProcessNeeds.parts(module, when)
+      .flatMap((p): Predicate[] => p.kind === 'compare' ? [{ kind: 'not', value: p }] : [])];
     const wanted = of.flatMap((p): Wanted[] => Bearing.asked(p, 'up', name => QueryIndex.of(module, name)));
     const acts = module.actions.filter(a => this.brings(a, wanted, playerActor ?? 'party'));
     return { of, acts, dated: of.length > 0 && acts.every(a => ClockAhead.dated(module, a.requires)

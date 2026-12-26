@@ -1,3 +1,4 @@
+import { Beginnings } from './beginnings';
 import type { Names } from './known-names';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { type Change, ModuleWriter, ObservationText } from 'kyr-lang';
@@ -18,10 +19,7 @@ export class Chronicle {
   // Rebuilt from the authoritative event log, so it is identical after save/restore and in every host.
   static of(campaign: CampaignView, actor: string, labels: Names): ChronicleEntry[] {
     const entries: ChronicleEntry[] = [];
-    const at = new Map<string, string>();
-    for (const c of campaign.module.initial) {
-      if (c.kind === 'assert' && c.call.name === 'at') { at.set(c.call.args[0]!, c.call.args[1]!); }
-    }
+    const at = new Map(Beginnings.of(campaign.module));
     // Drawn as fighters only the creatures some fight of the log names (see Fought).
     const names = CombatProjection.told(campaign.catalog, Fought.of(campaign, campaign.history),
       campaign.readout.partyIds);

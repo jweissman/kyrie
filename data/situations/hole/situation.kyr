@@ -1,5 +1,5 @@
 Module hole "Hiding from the army" {
-  Description "An army came over the hills in the morning, and the company went to ground in a farm's old hiding-hole under a hurdle as it rushed over. Five things are down there with it: the army's dog, the farm's crock of coin, names cut in the roof-post, the hurdle pinned by a horse that went down across it, and the army's standard, dropped, hanging through the gap. A straggler of the army sits on the dead horse to sell the drummer to its provost. The way out is past him: talked, bought or tricked off the horse, or met in the yard by the creep the dog came in by; then the country after: the burned farm and the road the army took.".
+  Description "An army came over the hills in the morning, and the company went to ground in a farm's old hiding-hole under a hurdle. The army's dog, the farm's crock of coin and the army's standard are down there with it, and a straggler sits on the dead horse that pins the hurdle. Then the country after: the burned farm, and the road the army took.".
   Entity party: group "Your company".
   Place hole "the hole" is room.
   Place farm "the farm" is room.
