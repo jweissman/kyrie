@@ -34,7 +34,7 @@ const cases: Case[] = [
       'Cross by Seddon’s keeper-line',
       'Hold the chalk causeway against Sergeant Chale']],
   ['tailrace', 'tailrace', 'tailrace', 'sill', 'road', 'holding(actor, tr_herring)',
-    '205a09b27d108fa0', [
+    'b707b9fb1df3531c', [
       'Turn over the flat stone beside the loch road',
       'Offer the blank coin as a mill token',
       'Show the company’s place on the Ash board',
@@ -228,6 +228,9 @@ async function digest(c: Case): Promise<string> {
 // the ridge shows its rushes and offers Look closely. Set those two aside and all eight paths match, blow for blow.
 // Re-pinned 26 December (OR-11893, a pretence says that it is one): eleven moved by one row, "Pretend to … you are
 // after the same thing" where it had said "Tell …"; that row said as before, all thirteen come to their old digests.
+// Re-pinned 26 December (objectives-1226), compared path by path against the commit before: tailrace's moved by one
+// paragraph of its road alone, now two, since the wheel that "stands quite still" is told only while the calf lies
+// wedged in its race; the same words in the same order, and every row, blow and outcome byte for byte the same.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {
