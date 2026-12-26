@@ -98,6 +98,7 @@ export class EngineWordFamilies {
     ['src/presentation/ground-words.ts', /\^Ask /, 'word-review'],
     ['src/presentation/guarded.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/held-acts.ts', /follow:|travel:/, 'requests'],
+    ['src/presentation/held-acts.ts', /aim\.text\.indexOf\(name\)/, 'shaping'],
     ['src/presentation/information-view.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/introduced.ts', /startsWith\(label\)/, 'shaping'],
     ['src/presentation/itinerary.ts', /toward\.told\.includes/, 'id-lists'],

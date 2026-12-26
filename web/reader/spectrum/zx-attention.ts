@@ -11,10 +11,11 @@ import type { ZxRow } from './zx-rows';
 export class ZxAttention {
   // How the engine is told (EngineClient.request), where there is one (set by the page: ReaderApp).
   static tell?: (request: Request) => Promise<unknown>;
-  static readonly more = 'zx-more';
+  // The frame's own rows, which turn a list's pages: none the session's.
+  static readonly own = (id: string): boolean => id === 'zx-more' || id === 'zx-earlier';
   // The rows a screen drawn anew offers, told; answered with the row the session says is attended, if it is among them.
   static async offered(rows: readonly { id: string }[]): Promise<number> {
-    const available = rows.map(r => r.id).filter(id => id !== ZxAttention.more);
+    const available = rows.map(r => r.id).filter(id => !ZxAttention.own(id));
     const state = await ZxAttention.tell?.({ kind: 'attention', event: { kind: 'offered', available } });
     const at = (state as AttentionState | undefined)?.attended;
     return at ? rows.findIndex(r => r.id === at) : -1;
@@ -22,7 +23,7 @@ export class ZxAttention {
   // A row lit, told (not waited on).
   static lit(rows: readonly { id: string }[], i: number): void {
     const id = rows[i]?.id;
-    if (id && id !== ZxAttention.more) { void ZxAttention.tell?.({ kind: 'attention', event: { kind: 'attend', id } }); }
+    if (id && !ZxAttention.own(id)) { void ZxAttention.tell?.({ kind: 'attention', event: { kind: 'attend', id } }); }
   }
   static use(rows: readonly ZxRow[], lit: number, light: (n: number) => void): void {
     const moved = useRef(false), first = useRef(lit);

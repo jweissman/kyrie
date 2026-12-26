@@ -6,6 +6,7 @@ import { PlaySession } from '../../src/session/play-session';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
 import type { ReaderApp } from '../../web/reader/reader-app';
+import { RowDepths } from '../../web/reader/stage/row-depths';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 
 // A try limit on a check (CB-05): `Resolve check(…) once.` is a try spent whatever comes of it. Failed, the plea is
@@ -71,8 +72,8 @@ describe('a check tried once', () => {
     const drawn = rows.map(c => ZxPlay.row(app, c, { depths })).filter(r => /^(?:Sit|Plead)/.test(r.label));
     // Not said again in the line under the rows, which says the rest of what a lit one weighs.
     expect(drawn.map(r => [r.label, r.price, r.say]).sort()).toEqual([
-      ['Plead with Hild to open the gate', 'one try', expect.stringMatching(/^[^·]+$/)],
-      ['Plead with Wat to open the gate', 'one try', expect.stringMatching(/^[^·]+$/)],
+      ['Plead with Hild to open the gate', 'one try · unlikely', undefined],
+      ['Plead with Wat to open the gate', 'one try · unlikely', undefined],
       ['Sit down across from Wat Underwood', '1 coin', 'And let him deal you in, a penny a hand']]);
   });
   // "Work out the missing wheel's teeth" took two hours, and only the lit row's line under the rows said so (OR-11654:
@@ -87,8 +88,9 @@ describe('a check tried once', () => {
     const app = { state: { frame: { ...frame, question: { focus: { kind: 'place' } } } },
       props: { query: new URLSearchParams() } } as unknown as ReaderApp;
     const drawn = rows.map(c => ZxPlay.row(app, c, { depths }));
-    expect(drawn.find(r => r.label.startsWith('Work'))).toMatchObject({ price: '2h', say: expect.not.stringContaining('2h') });
-    expect(drawn.filter(r => r.label.startsWith('Plead')).map(r => r.price)).toEqual([undefined, undefined]);
+    expect(drawn.find(r => r.label.startsWith('Work'))).toMatchObject({ price: '2h · unlikely' });
+    expect(drawn.find(r => r.label.startsWith('Work'))!.say ?? '').not.toMatch(/2h|unlikely/);
+    expect(drawn.filter(r => r.label.startsWith('Plead')).map(r => r.price)).toEqual(['unlikely', 'unlikely']);
   });
   // The same of a row made anew for a page or a lens, which had held the act's words and command alone.
   it('says what a press takes on a page and in a lens too, where the act is a thing\'s', async () => {
@@ -103,5 +105,33 @@ describe('a check tried once', () => {
       .filter(d => d.title.startsWith('Sit'));
     expect(sits.length).toBeGreaterThan(1);
     expect(sits.map(d => d.stake)).toEqual(sits.map(() => '1 coin'));
+  });
+  // OR-12069 (the blind run at 79405209, P81: a trunk's roll was found out by pressing): its odds with its one try.
+  it('says how the try looks beside its one try, where the row\'s few words leave both out', async () => {
+    const t = await Tiny.start(yard(true).replace('"Plead with {keeper} to open the gate"', '"Force the hasp of the gate {keeper} keeps"'),
+      { party, horizon: [], pages: true });
+    const { depths } = MenuTree.question({ screen: t.screen, leaf: t.leaf } as unknown as Frame, { kind: 'place' }).place!;
+    const forced = Object.values(depths!).filter(d => d.title.startsWith('Force'));
+    expect(forced.length).toBeGreaterThan(0);
+    for (const d of forced) {
+      const [, odds, once] = d.title.split(' · ');
+      expect([once, d.stake]).toEqual(['one try', `one try · ${odds}`]);
+      // Each once: a title drawn whole says both itself.
+      expect([RowDepths.beside(d, d.title), RowDepths.beside(d, d.intent)]).toEqual([undefined, d.stake]);
+    }
+  });
+  // OR-12068 (the same run, P45: a walk of an hour and a half was found out by walking it).
+  it('says the hours of a way of an hour or more on its row, lit or not, whole or in few words', async () => {
+    const t = await Tiny.start(`${yard(false)}
+      Place fell "the fell" is room outdoors.
+      Place lane "the lane" is room outdoors.
+      Passage track "the drove track" is path between yard and fell taking 90 minutes.
+      Passage gate "the lane gate" is path between yard and lane taking 5 minutes.`, { party, horizon: [], pages: true });
+    const q = MenuTree.question({ screen: t.screen, leaf: t.leaf } as unknown as Frame, { kind: 'place' });
+    const all = [q.place!, ...Object.values(q.lenses ?? {})].flatMap(x => Object.values(x.depths ?? {}));
+    const long = all.filter(d => /drove track|the fell/.test(d.title)), short = all.filter(d => /the lane/.test(d.title));
+    expect([long.length > 0, short.length > 0]).toEqual([true, true]);
+    expect(long.map(d => RowDepths.beside(d, d.title))).toEqual(long.map(() => '1h 30m'));
+    expect(short.map(d => d.stake)).toEqual(short.map(() => undefined));
   });
 });

@@ -68,6 +68,8 @@ export interface Act {
   costs?: number;
   // The minutes a try that may fail spends, an hour or more (ChoiceWording.spends).
   spends?: number;
+  // How its try looks to whoever would make it (ChoiceWording.odds).
+  looks?: string;
   // Whether, failed, it cannot be tried again (ChoiceWording.closes).
   final?: true;
   // Whether it rules out others said to the same person (Alternatives.said): never said as the talk opens (OR-10432).

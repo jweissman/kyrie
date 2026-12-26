@@ -227,7 +227,7 @@
     Time 6.
     Resolve tutor(pupil, woodcraft).
     On success { Decrease quantity(actor, gold) by 5. Increase quantity({dealer}, gold) by 5. }
-    Result "{{dealer}} takes {pupil} {lesson}.".
+    Result "{{dealer}} takes {pupil} {lesson}. {pupil} knows woodcraft now.".
   }
   // The herb brought down is a fetch only until it is shown (OR-1503: an exchange, its crux understanding): shown it,
   // they trust the company with why those who worked there left, which opens the hut (the lamp under the bench, gear by
