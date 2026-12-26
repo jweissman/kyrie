@@ -17,6 +17,7 @@ class Start {
   static async of(standing: string) {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
       '--opening', 'none', '--standing', standing]));
+    const comes = journey.screen().prose.join(' ');
     await journey.step('To the landing at Streamhold');
     const c = journey.session.campaign, w = c.world, n = (name: string, ...args: string[]) =>
       w.number(ModuleWriter.call(name, ...args));
@@ -24,15 +25,20 @@ class Start {
     const station = w.related('stationOf').find(x => x.args[0] === 'party')?.args[1];
     const aims = (journey.screen().aims ?? []).map(a => a.id).filter(id => id.startsWith('standing__'));
     return { purse: n('quantity', 'party', 'gold'), station, weapon: f.equipment.weapon.id,
-      armour: f.equipment.armorAc, known: n('standingWith', 'region__s1_priest', 'party'), aims };
+      armour: f.equipment.armorAc, known: n('standingWith', 'region__s1_priest', 'party'), aims, comes };
   }
 }
 // OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Oakhythe is
 // Streamhold).
 describe('Character › Each standing\'s start', () => {
   it('sets out each of the four with its own purse, kit, name and clock', async () => {
-    const [commoner, hero, aristocrat, prince] = await Promise.all(['commoner', 'hero', 'aristocrat', 'prince']
-      .map(s => Start.of(s)));
+    const said: string[] = [];
+    const [commoner, hero, aristocrat, prince] = (await Promise.all(['commoner', 'hero', 'aristocrat', 'prince']
+      .map(s => Start.of(s)))).map(({ comes, ...start }) => { said.push(comes); return start; });
+    // What each has come to do is said on the first page, an heir's and a prince's by which business it is (OR-12079).
+    const work = /looking for work and short of coin/;
+    expect(said.map(x => [work, /to win back its money/, /a deed that will win you your seat/].map(w => w.test(x))))
+      .toEqual([[true, false, false], [true, false, false], [false, true, false], [false, false, true]]);
     expect(commoner).toEqual({ purse: 0, station: 'station_commoner', weapon: 'dagger', armour: 0, known: 0,
       aims: ['standing__living'] });
     expect(hero).toEqual({ purse: 12, station: undefined, weapon: hero!.weapon, armour: 5, known: 0,

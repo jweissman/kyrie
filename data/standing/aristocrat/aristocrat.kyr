@@ -18,12 +18,12 @@ Module standing "An aristocrat" {
   // situation"): not work, which is beneath a house, but a crew to command, hired; until someone travels with it.
   Entity hiring: fact "Those who would go anywhere for coin are found at {taproom}".
   Initially Assert established(hiring). Initially Assert knows(party, hiring). Initially Assert leadsTo(hiring, taproom).
-  Objective house_crew when stationOf(party, station_aristocrat) until travelsWith(?r, party) toward taproom "Hire a crew: at {taproom} there are those who would go anywhere for coin.".
+  Objective house_crew when stationOf(party, station_aristocrat) until travelsWith(?r, party) toward taproom "Hire a crew: some at {taproom} would go anywhere for coin.".
   Relation called(group).
   Objective house_debt when stationOf(party, station_aristocrat) and not called(party) "Keep 9,000 coin for your house's creditor. His man comes on the fifth day.".
   Event debt_met when watch(clock) >= 576 and not called(party) and stationOf(party, station_aristocrat) and quantity(party, gold) >= 9000 "The creditor's man finds you, with a mule. You count out nine thousand coin, and he goes." then {
     Assert called(party). Decrease quantity(party, gold) by 9000. }
-  Event debt_unmet when watch(clock) >= 576 and not called(party) and stationOf(party, station_aristocrat) and quantity(party, gold) < 9000 "The creditor's man comes for nine thousand coin, and you do not have it. By evening {home} knows your house is ruined. Nobody makes way for you now." then {
+  Event debt_unmet when watch(clock) >= 576 and not called(party) and stationOf(party, station_aristocrat) and quantity(party, gold) < 9000 "The creditor's man comes for nine thousand coin, and you do not have it. By evening {home} knows your house is ruined." then {
     Assert called(party). Retract stationOf(party, station_aristocrat). Assert stationOf(party, station_commoner).
     Set standingWith(storekeeper, party) to 0. Set standingWith(housekeeper, party) to 0. Set standingWith(shrinekeeper, party) to 0. }
   Goal false.

@@ -108,7 +108,7 @@ Module trial "A neighbour on trial" {
   Query justiceIn() means at(justice, lockup).
   Query justiceDue() means begun(lockup) and watch(clock) >= begunAt(lockup) + 72 and state(charge, pending).
   Entity hearing_known: fact "The lord's justice hears the charge against {accused} at first light. A fine of 7 coin, paid to him, lets a man go.".
-  Event justice_comes at lockup when at(justice, lockup) and state(charge, pending) and not knows(party, hearing_known) "The lord's justice rides up to the lock-up with a book under his arm, and looks through the bars. 'I hear it at dawn,' he says. 'Seven coin of fine lets him go, if anybody has seven coin.'" teaches hearing_known then { }
+  Event justice_comes at lockup when at(justice, lockup) and state(charge, pending) and not knows(party, hearing_known) "The lord's justice rides up to the lock-up with a book under his arm. 'I hear it at dawn,' he says. 'Seven coin of fine lets him go, if anybody has seven coin.'" teaches hearing_known then { }
   Relation justiceDeaf(group).
   Entity dc_justice: difficulty "against the justice".
   Initially Set toBeat(dc_justice) to 16.
@@ -154,7 +154,7 @@ Module trial "A neighbour on trial" {
 
   // ── Left: heard at first light, and he is put out of the town ──────────────────────────────────────────────────
   Rule condemned heard at lockup when at(justice, lockup) and state(charge, pending) and watch(clock) >= begunAt(lockup) + 84
-    and hour(clock) >= 6 and hour(clock) < 10 says "At first light the justice reads the charge aloud at the lock-up's door, and the sentence: {accused} is put out of the town, and his strip of ground goes to the lord." {
+    and hour(clock) >= 6 and hour(clock) < 10 says "At first light the justice reads the sentence at the lock-up's door: {accused} is put out of the town, and his strip of ground goes to the lord." {
     Retract state(charge, pending). Assert state(charge, condemned). Retract at(accused, lockup). Retract at(justice, lockup).
     Assert trial_lost(party). }
 
