@@ -1286,7 +1286,23 @@ Feature: Fights that cost
       each blow, a skin that takes a little of each, a shared guard and a first blow slipped: fought through the ordinary
       resolution, each colour beating two others and losing to two, three of them first and then all five, with no colour's
       bonus and no table of winners. What the rules can already say, and what needed a general form, is told | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
-    Status: open (26 Dec)
+    Spec: test/small/virtue-ring.test.ts
+    In: the same harm dealt five ways, against five guards
+    Test: makes a ring of the first three, and of all five, each beating two and losing to two
+    Status: closed (26 Dec, virtue-lab-1226): bun scripts/balance/virtue-ring.ts. Twenty-four harm of each of the five
+      ways through each of the five guards comes, through the ordinary resolution, to the figures reckoned by hand, all
+      twenty-five: red beats blue and gold, green red and gold, blue green and violet, gold blue and violet, violet red
+      and green; red, green and blue are a ring by themselves. No colour has a bonus, no table names a winner, and the
+      laboratory's conditions and acts are installed for its own fights alone (scripts/balance/laboratory.ts). The nine
+      things asked of the rules are answered one by one in scripts/balance/virtue-kit.ts. One general form was added, to
+      a reduction laid on its holder (LaidReduction): the least it leaves of a blow (a cap, or never the whole of it), a
+      count of the harms it answers, and the kinds it answers; no content says any of them, and ordinary fights are as
+      they were. Fought to the end the ring is a tendency: with harm thrown about its mean, guards renewed every turn
+      and one of the two first to act throughout, it holds from 24 to 192 hit points, Green over Gold and Gold over
+      Violet its weak links (85 and 66 in 100 at 96, give or take 5; at 24 Green over Gold is 53, no more than even).
+      Gold's over Violet is a lead in time alone: about even at 384 and 768, and Violet's by 1,536 (69). With harm always
+      the same Green and Gold are even up to 96, whoever acts first winning; and with guards renewed every third turn
+      the ring does not hold from 96 up
     How: scripts/balance/duels.ts fights every pair and finds the rings; the laboratory is no part of the game
     When: M22-gamma, Instruments
 
@@ -1296,6 +1312,9 @@ Feature: Fights that cost
       by what that calling can do (a heavy strike, a concentrated spell, a gathered blow); read with one virtue changed and
       nothing else: harm given and kept off, guards used, targets chosen and what was spent | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
     Status: open (26 Dec)
+    How: scripts/balance/virtue-borne.ts reads the first instance, one red virtue on a warrior and on a mage at levels 1, 5
+      and 9, each against its own twin (test/small/virtue-borne); wanted still, the other callings and levels, and more
+      foes than one, so that targets are chosen
     When: M22-gamma, Instruments
 
   @OR-11942 @P3 @direction
