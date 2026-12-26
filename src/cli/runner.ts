@@ -485,10 +485,7 @@ export class Runner {
   }
   // A menu of the place turned to, or an aim taken up, in no time: the place is not told whole again, as the page
   // leaves its telling where it was (OR-11699: Trade and Back told s0's shrine three times over). A look asked for is.
-  private turnedTo(): Said {
-    const said = this.said('look'), place = new Set(said.scene.prose);
-    return { ...said, moment: 'inspect', scene: { lines: said.scene.lines.filter(l => !place.has(l)), prose: [] } };
-  }
+  private turnedTo(): Said { return RunnerSaid.turned(this.said('look')); }
   // The question the turn as it stands asks (the session's focus), its frame told as the turn was.
   private asking(screen: Screen): Question | undefined {
     if (!this.with) { return undefined; }

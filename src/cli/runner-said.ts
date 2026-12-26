@@ -20,6 +20,11 @@ export class RunnerSaid {
     return { ...you ? { you } : {}, ...rest.length ? { company: rest } : {},
       ...screen.bonds?.length ? { bonds: screen.bonds.map(b => b.line) } : {} };
   }
+  // The place looked at again, as something else is turned to: all it says of the place left out.
+  static turned(said: Said): Said {
+    const place = new Set(said.scene.prose);
+    return { ...said, moment: 'inspect', scene: { lines: said.scene.lines.filter(l => !place.has(l)), prose: [] } };
+  }
   // The story's end as the page's last page tells it (AB-04: an agent had been left with an empty offer and no word of
   // how it came to it).
   static ended(c: PlaySession['campaign']): Pick<Said, 'end' | 'ending'> {
