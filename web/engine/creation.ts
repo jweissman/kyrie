@@ -291,15 +291,16 @@ export class Creation {
   private static people(ancestry: string, offers?: Setting['offers']): string {
     return !offers?.ancestries || offers.ancestries.includes(ancestry) ? ancestry : offers.ancestries[0] ?? ancestry;
   }
-  // Only the reasons the country offers for coming into it (generate's origins), where nothing else of it is asked: a
-  // life begun by name with no past (PlayTool.given) had drawn the country's names for a protagonist it never made
-  // (a seventh of a second of every scripted start: OR-7774).
+  // Only the reasons the country offers for coming into it (generate's origins), by their ids, where nothing else of it
+  // is asked: a life begun by name with no past (PlayTool.given) had drawn the country's names for a protagonist it
+  // never made (a seventh of a second of every scripted start: OR-7774), and had read every origin's Kyr for the
+  // opening each tells, to take the first of them by name (a fortieth of one: OR-7850).
   // kept: the countries a player's starts keep, which keep its drawing on disk where they have a store (OR-7850).
   static async origins(seed: string, source: BundleSource = Scenarios.source(), kept?: CountryCache)
-    : Promise<Setting['origins']> {
+    : Promise<string[]> {
     await ParsePack.ready();
     const { region, placements } = await WorldDrawings.of(seed, source, {}, kept);
-    return Origins.choices(await Origins.load(source), region, placements, Content.vocabulary());
+    return Origins.offered(await Origins.load(source), region, placements);
   }
   // The country first, then what is set in it. Its texts are the same whoever comes into it for the same reason (only
   // the campaign's manifest differs, and an origin's own text by the protagonist's name), so they are read while the

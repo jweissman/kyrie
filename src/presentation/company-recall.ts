@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { VisitedPlaces } from './visited-places';
-import { EntityIndex, Spatial, type Entity, type Module, type WorldDelta, Delta } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity, type Module, type World, type WorldDelta, Delta } from 'kyr-lang';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import { Presence } from './presence';
@@ -11,7 +11,8 @@ import type { Screen } from './screen-types';
 // showed is new) and with the last. Read from the event log as VisitedPlaces reads it: kept per log, read on from where
 // the last reading stopped, and from the start again if the log was cut back or its last entry rewritten.
 interface Read {
-  actor: string; read: number; last?: CampaignEvent; at: Map<string, string>;
+  // begun: the world it was read in, where nothing was done yet.
+  actor: string; read: number; begun?: World; last?: CampaignEvent; at: Map<string, string>;
   // Up to the command before the last: the places been to, the observations seen (by id and by their words).
   visited: Set<string>; seen: Set<string>; texts: Set<string>;
   // Up to the command before the last: whom the company has spoken with, and what it has done where.
@@ -69,9 +70,14 @@ export class CompanyRecall {
   static of(campaign: CampaignView): CompanyRecall {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
     let kept = this.logs.get(log), r = kept?.r;
-    if (!r || r.actor !== actor || log.length - 1 < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
-      r = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(), talked: new Set(),
-        done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
+    // With nothing yet done, it remembers how the world begins, and is read again only where that is another world: a
+    // page asks for it of each trader and each thing of an aim, and each asking of a first page had gone through every
+    // first fact of the world (OR-7850).
+    const begun = log.length ? undefined : campaign.world;
+    if (!r || r.actor !== actor || (begun ? r.begun !== begun : log.length - 1 < r.read)
+      || (r.read > 0 && log[r.read - 1] !== r.last)) {
+      r = { actor, read: 0, ...begun ? { begun } : {}, at: new Map(), visited: new Set(), seen: new Set(),
+        texts: new Set(), talked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
         lit: false, behind: [], acts: 0, stay: 0, idle: new Map(),
         failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
         recalled: new Map() };

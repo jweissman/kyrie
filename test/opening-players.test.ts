@@ -568,7 +568,7 @@ describe("World › Wenna's knowledge, paced", () => {
 // and at every turn the telling's contract holds (ToldContract, OR-10066: a roll, a bargain). The life: ToldWalk.gytha.
 describe('the careful reader\'s third run, replayed', () => {
   it('tells the debt over the dark as the life begins', async () => {
-    const debt = (await Creation.origins('talirawe'))?.find(o => o.id === 'debt');
+    const debt = (await new Creation().generate('talirawe')).origins?.find(o => o.id === 'debt');
     expect(debt?.opening?.beats[0])
       .toMatch(/^You owe Myriil, who keeps the store, fifty coin for .+ you lost at the ford last spring\./);
   }, 60000);

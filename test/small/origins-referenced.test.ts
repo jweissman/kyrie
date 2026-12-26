@@ -23,5 +23,8 @@ describe('the lives a country with the reference settlement offers', () => {
     expect(offered.map(o => [o.id, Origins.begins(binder(o.id), region, placements)?.split('_')[0]]))
       .toEqual(offered.map(o => [o.id, town.id]));
     expect(offered.map(o => o.id)).not.toContain('kin');
+    // Asked for by their ids alone, the same, none of their texts read.
+    expect(Origins.offered(loaded.map(o => ({ ...o, source: 'unread' })), region, placements))
+      .toEqual(offered.map(o => o.id));
   });
 });
