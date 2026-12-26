@@ -2612,6 +2612,16 @@ Source: asks/2026-12-26-virtue-tournament.md. Adds to: DR-431. Capability: I-pla
 - **The setting's words stay with the setting:** `RegionLedger` knows innkeepers and priests, and is a producer; what the kernel's side takes is identities, relations, constraints and commitments.
 Source: asks/2026-12-26-prepare-once-open-twice.md. Adds to: DR-437, DR-360. Capability: VI-platform/startup.feature.
 
+### DR-466 · Every live defect is given one verdict, and no batch files more than it closes · 2026-12-26 · active
+
+"It might be good to try to staunch the bleeding at some point too and get an agent to triage/derisk/prune our 500+ open defects." Counted: 544 live, none at P0 or P1. On 22 December there were 471, 24 of them at P0 or P1: the worst were closed, and the count rose by 73. The lead's calls, which can be taken back:
+
+- **One verdict a row, each with its evidence:** *mended already* (a spec or a replay on today's code shows it); *its place is gone* (the page, component or adventure it names is no longer there, named with what replaced it); *a duplicate* (of the row that names the cause); *a want, not a fault* (moved to its capability's file); *let go* (a P3 no one has met again, that blocks nothing and stands in no direction of the owner's: a line of the record, which can be revived); or *true*, and then its cause.
+- **True rows are gathered by cause,** and the causes are ranked by how many rows one mend would close and whether a first hour meets them. The defects' helper mends from the head of that list, not row by row.
+- **A verdict never hides one.** A row that turns out worse than its priority is raised the same day, P0 and P1 with it, though the gate reads none today. Doubt keeps a row live.
+- **The inflow:** a fault mended on the branch that found it is told in the commit and not filed; a new sighting of a known cause is added to that cause's row; and each landing batch says how many it filed and how many it closed, the first not above the second. It is a reading and not a gate, so that no one leaves a fault unfiled to pass.
+Source: asks/2026-12-26-triage-open-defects.md. Adds to: DR-002. Capability: architecture.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
