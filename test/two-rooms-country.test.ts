@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
 import { HeadsBuild } from '../scripts/heads-build';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayService } from '../src/cli/service/play-service';
+import { Costs } from '../src/costs';
 import { Digest } from '../src/session/digest';
 import { PlaySession } from '../src/session/play-session';
 import { Composition } from '../src/world/compose/composition';
@@ -25,6 +26,12 @@ class CountryRooms {
   async hour(sessionId: string): Promise<void> {
     await this.call('command', { sessionId, expectedRevision: 0, requestId: 'hour', actionId: 'wait_hour' });
   }
+  // What an opening was made of, as the instrument that times it reads it (scripts/performance/openings, OR-11899).
+  static async stages(work: () => Promise<unknown>): Promise<string[]> {
+    const mark = Costs.mark();
+    await work();
+    return Object.keys(Costs.since(mark));
+  }
   async kept(id: string) { return (await this.shelf.repository.read(id))!.checkpoint; }
 }
 describe('two rooms opened in one generated country', () => {
@@ -35,10 +42,14 @@ describe('two rooms opened in one generated country', () => {
     WorldDrawings.forget(NodeBundleSource.shared);
     const placed = spyOn(Composition, 'expand');
     try {
-      await rooms.open('a');
+      const fresh = await CountryRooms.stages(() => rooms.open('a'));
+      expect(fresh).toEqual(expect.arrayContaining(['drawing', 'written', 'kits', 'read', 'made', 'install', 'legal',
+        'frame', 'module digest', 'saved', 'room kept']));
       expect(placed).toHaveBeenCalledTimes(1);
       const [country] = shelf.countries as [string], once = shelf.written(country);
-      await rooms.open('b');
+      const second = await CountryRooms.stages(() => rooms.open('b'));
+      expect(second).toEqual(expect.arrayContaining(['country', 'install', 'legal', 'frame', 'room kept']));
+      expect(second.filter(s => ['drawing', 'kits', 'made', 'parse'].includes(s))).toEqual([]);
       await rooms.open('c', { name: 'Fen', calling: 'ranger' });
       expect(placed).toHaveBeenCalledTimes(1);
       expect([shelf.files, shelf.written(country)]).toEqual([['a.json', 'b.json', 'c.json', country], once]);
@@ -50,5 +61,11 @@ describe('two rooms opened in one generated country', () => {
     expect(JSON.stringify(await rooms.kept('a')) === JSON.stringify(a)).toBe(true);
     const digest = Digest.of(PlaySession.resume(await rooms.kept('b')).campaign);
     expect(digest).not.toBe(Digest.of(PlaySession.resume(a).campaign));
+  }, 120000);
+  it('are taken up by the process begun again with nothing of their country made', async () => {
+    const again = await CountryRooms.stages(() => PlayService.files(shelf.directory).call({ operation: 'resume_session',
+      input: { sessionId: 'a' } }, { role: 'dm' }));
+    expect(again).toEqual(expect.arrayContaining(['room read', 'restored', 'legal', 'frame']));
+    expect(again.filter(s => ['drawing', 'written', 'kits', 'made', 'install', 'country'].includes(s))).toEqual([]);
   }, 120000);
 });

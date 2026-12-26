@@ -111,7 +111,10 @@ Feature: Saving and loading
       test/room-country-lives): on s0 2.6 MB a room beside one country of 18.8, where each room was 21.4, and a later
       command 0.15 s where it was 0.8 (26 Dec, `bun scripts/performance/rooms.ts`). Next: a country beyond a march, drawn
       in play, is its room's own, 8 MB written by every command after it; and half of a new room's file is the facts
-      projected as a company comes in, the same for every life there
+      projected as a company comes in, the same for every life there. And a restart: restoring a room is 1.0 to 1.1 s of
+      the 2.1 to 2.6 it takes to be answered (`rooms.ts --openings`), over a third of it every creature's facts worked out
+      again to check the ones the same build wrote, which a room known to be as it was written need not be asked (its
+      country is known by its digest already; its own file is not)
     Sources: doc/architecture/play-service.md; the owner, 25 Dec
 
   @OR-11597 @P3 @direction
