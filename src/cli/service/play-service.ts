@@ -23,11 +23,12 @@ import { PlayNarration } from './play-narration';
 import { PlayPursuit } from './play-pursuit';
 import { PlayRegistry } from './play-registry';
 import { PlayHandbook } from './play-handbook';
+import { PlayRooms } from './play-rooms';
 import { FileSessionRepository, type Suggestion, type SessionRepository, type StoredSession,
   type ServiceReceipt } from './session-repository';
 
 export type ServiceRole = 'player' | 'dm' | 'advisor' | 'observer';
-export interface ServiceAccess { role: ServiceRole; principal?: string; sessionId?: string }
+export interface ServiceAccess { role: ServiceRole; principal?: string; sessionId?: string; tenant?: string }
 export interface ServiceCall { operation: string; input?: Record<string, unknown> }
 interface LiveSession { stored: StoredSession; runner: Runner; current: Said }
 type Input = Record<string, unknown>;
@@ -56,13 +57,14 @@ export class PlayService {
     if (operation === 'draw_country') { return PlayCountry.draw(input); }
     if (operation === 'info' && input.sessionId === undefined) { return PlayHandbook.info(this.required(input, 'id')); }
     if (operation === 'list_sessions') {
-      return { sessions: (await this.repository.list()).filter(s => !access.sessionId || s.id === access.sessionId)
+      return { sessions: (await this.repository.list())
+        .filter(s => (!access.sessionId || s.id === access.sessionId) && PlayRooms.visible(access, s.owner))
         .map(({ build, ...s }) => ({ ...s, resumable: this.current(build) })) };
     }
     if (operation === 'start_session') {
       const id = input.sessionId === undefined ? crypto.randomUUID() : this.required(input, 'sessionId');
       if (!FileSessionRepository.idPattern.test(id)) { throw new Error('Invalid sessionId'); }
-      return this.lock(':start', () => this.lock(id, () => this.start(id, input)));
+      return this.lock(':start', () => this.lock(id, () => this.start(id, input, access)));
     }
     const id = this.required(input, 'sessionId');
     if (!FileSessionRepository.idPattern.test(id)) { throw new Error('Invalid sessionId'); }
@@ -72,6 +74,7 @@ export class PlayService {
   private async inRoom({ operation, input = {} }: ServiceCall, id: string, access: ServiceAccess) {
     const stored = this.live.get(id)?.stored ?? await this.repository.read(id);
     if (!stored) { throw new Error(`No session ${id}`); }
+    PlayRooms.enter(access, stored);
     if (operation === 'history') {
       const dm = input.scope === 'dm', from = Math.max(0, Number(input.from ?? 0));
       const end = from + Math.min(100, Math.max(1, Number(input.limit ?? 20)));
@@ -134,20 +137,24 @@ export class PlayService {
     if (!Object.hasOwn(catalog, category)) { throw new Error(`No catalog category ${category}`); }
     return { category, entries: catalog[category as keyof typeof catalog] };
   }
-  private async start(id: string, input: Input) {
+  private async start(id: string, input: Input, access: ServiceAccess) {
     const existing = await this.repository.read(id);
     if (existing) {
+      PlayRooms.enter(access, existing);
       if (existing.startKey !== this.key(input)) { throw new Error('Session already exists with different choices'); }
-      return this.inRoom({ operation: 'resume_session' }, id, { role: 'dm' });
+      return this.inRoom({ operation: 'resume_session' }, id, { role: 'dm', tenant: access.tenant });
     }
-    // A save another build made cannot be resumed here without a DM's say, so it holds no room's place.
-    const held = (await this.repository.list()).filter(s => this.current(s.build));
+    // A save another build made cannot be resumed here without a DM's say, so it holds no room's place. A tenant's
+    // limit is its own rooms'.
+    const held = (await this.repository.list())
+      .filter(s => this.current(s.build) && PlayRooms.visible(access, s.owner));
     if (held.length >= this.limit) { throw new Error('Session limit reached'); }
     this.capacity();
     const { session, manifest, setup, prepared } = await PlaySetup.begin(input, this.countries);
     manifest.build = PlayRecord.build();
     const runner = new Runner(session), current = runner.said(), now = new Date().toISOString();
-    const stored: StoredSession = { version: 1, id, createdAt: now, updatedAt: now, manifest, startKey: this.key(input),
+    const stored: StoredSession = { version: 1, id, ...PlayRooms.owned(access), createdAt: now, updatedAt: now,
+      manifest, startKey: this.key(input),
       country: await this.repository.country?.(prepared), checkpoint: session.checkpoint(true), setup,
       opening: PlayRecord.opening(current, runner), receipts: [], requests: {} };
     const live = { stored, runner, current };
@@ -316,15 +323,23 @@ export class PlayService {
     return { sessionId: stored.id, revision: this.revision(stored), stopped, receipts,
       observation: PlayRecord.observation(live.current, runner), pending: runner.session.acting };
   }
+  // Rooms are put down, least recently entered first, before a new one is refused.
   private capacity() {
-    if (this.live.size >= this.limit || process.memoryUsage().rss > this.maxRssMb * 1024 * 1024) {
+    for (let idle; this.full() && (idle = PlayRooms.idle(this.live, id => this.locks.has(id)));) {
+      this.live.delete(idle);
+      (globalThis as { Bun?: { gc(sync: boolean): void } }).Bun?.gc(true);
+    }
+    if (this.full()) {
       throw new Error('Session capacity reached');
     }
+  }
+  private full(): boolean {
+    return this.live.size >= this.limit || process.memoryUsage().rss > this.maxRssMb * 1024 * 1024;
   }
   private current(build: string | undefined) { return !build || build === PlayRecord.build(); }
   private load(stored: StoredSession, across = false): LiveSession {
     const found = this.live.get(stored.id);
-    if (found) { return found; }
+    if (found) { this.live.delete(stored.id); this.live.set(stored.id, found); return found; }
     this.capacity();
     if (!across && !this.current(stored.manifest.build)) {
       throw new Error('Incompatible build: resume with the recorded release, or (DM) resume_session with acrossBuilds');

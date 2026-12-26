@@ -65,6 +65,8 @@ export interface StoredSession {
   version: 1;
   country?: RoomCountry;
   id: string;
+  // The tenant that opened it, at a hosted table (PlayRooms); none for an operator's or a seat's room.
+  owner?: string;
   createdAt: string;
   updatedAt: string;
   manifest: ServiceManifest;
@@ -92,6 +94,7 @@ export interface SessionSummary {
   revision: number;
   character: string;
   build?: string;
+  owner?: string;
 }
 
 export interface SessionRepository {
@@ -169,6 +172,7 @@ export class FileSessionRepository implements SessionRepository {
       scenario: session.checkpoint.transcript.scenario, seed: session.checkpoint.transcript.seed,
       revision: session.receipts.at(-1)?.revisionAfter ?? session.checkpoint.transcript.steps.length,
       character: session.manifest.company?.map(m => m.name).join(', ') ?? session.manifest.character?.name
-        ?? 'the campaign company', ...session.manifest.build ? { build: session.manifest.build } : {} };
+        ?? 'the campaign company', ...session.manifest.build ? { build: session.manifest.build } : {},
+      ...session.owner ? { owner: session.owner } : {} };
   }
 }

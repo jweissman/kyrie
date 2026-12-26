@@ -13,7 +13,8 @@ describe('remote play authentication', () => {
   it('advertises its pinned resource and accepts only owner access tokens for MCP', async () => {
     const resource = 'https://play.example/mcp', issuer = 'https://login.example/';
     const { publicKey, privateKey } = await generateKeyPair('ES256');
-    const oauth = new PlayOAuth(resource, issuer, 'owner', createLocalJWKSet({ keys: [await exportJWK(publicKey)] }));
+    const oauth = new PlayOAuth(resource, issuer, { owner: 'owner' },
+      createLocalJWKSet({ keys: [await exportJWK(publicKey)] }));
     const server = new PlayHttpServer(new PlayService(new MemorySessionRepository()), {
       port: 0, hostname: '127.0.0.1', data: '.cache/play-service-test', oauth, maxSessions: 1,
       timeoutMs: 5000, maxRssMb: 2048, allowedHosts: [],
@@ -41,6 +42,19 @@ describe('remote play authentication', () => {
       }
     } finally { server.stop(); }
   }, 30000);
+  it('makes each admitted player account a tenant of its own rooms and leaves the owner over all', async () => {
+    const resource = 'https://play.example/mcp', issuer = 'https://login.example/';
+    const { publicKey, privateKey } = await generateKeyPair('ES256');
+    const oauth = new PlayOAuth(resource, issuer, { owner: 'owner', players: new Set(['ada', 'bo']) },
+      createLocalJWKSet({ keys: [await exportJWK(publicKey)] }));
+    const access = async (sub: string) => oauth.authenticate(new Request(resource, { headers: { authorization:
+      'Bearer ' + await new SignJWT({ scope: 'kyrie:play' }).setProtectedHeader({ alg: 'ES256' }).setSubject(sub)
+        .setIssuer(issuer).setAudience(resource).setIssuedAt().setExpirationTime('5m').sign(privateKey) } }));
+    const [owner, ada, again, bo, visitor] = await Promise.all(['owner', 'ada', 'ada', 'bo', 'visitor'].map(access));
+    expect(owner).toEqual({ role: 'dm', principal: 'dm' });
+    expect([ada?.role, ada?.principal, /^t[0-9a-f]{20}$/.test(ada?.tenant ?? '')]).toEqual(['dm', ada?.tenant, true]);
+    expect([again?.tenant === ada?.tenant, bo?.tenant === ada?.tenant, visitor]).toEqual([true, false, undefined]);
+  });
   it('rejects anonymous play and supports MCP discovery and invocation over Streamable HTTP', async () => {
     const credential = crypto.randomUUID();
     const service = new PlayService(new MemorySessionRepository()), server = new PlayHttpServer(service, {

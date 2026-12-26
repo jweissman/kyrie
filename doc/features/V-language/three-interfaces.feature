@@ -125,3 +125,70 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       | the owner, 26 December (asks/2026-12-26-campaign-design.md)
     How: Likeness, Scenery and Portraits' ids as /paintings/<id>.webp on the site; later an Apps SDK widget
     Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  Scenario: Each account at a hosted table keeps its own rooms, and an idle room makes way for a new one
+    Spec: test/hosted-table.test.ts
+    In: a hosted table
+    Test: keeps each tenant to its own rooms and puts down an idle room before refusing one
+    Sources: the owner, 26 December (asks/2026-12-26-hosted-table.md); DR-473
+
+  Scenario: An admitted account signs in as a tenant of its own rooms, the owner over all
+    Spec: test/play-service-mcp.test.ts
+    In: remote play authentication
+    Test: makes each admitted player account a tenant of its own rooms and leaves the owner over all
+    Sources: the owner, 26 December (asks/2026-12-26-hosted-table.md); DR-473
+
+  @OR-12021 @P1 @requirement
+  Scenario: A hosted table is smoked on every deploy
+    Wanted: a workflow, after each deploy, checks readyz, the 401 challenge and its metadata, then starts, observes
+      and commands a room over MCP against the deployed URL, keeping its timings beside doc/design/hosted-table.md
+      | the owner, 26 December (asks/2026-12-26-hosted-table.md)
+    How: a spec run with the host's URL and a smoke account's token; the deploy fails if it does
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12022 @P2 @requirement
+  Scenario: A DM puts a room down for good, or archives it
+    Wanted: delete_session and archive_session for the room's DM; an archived room is listed apart and resumed on
+      request
+      | the owner, 26 December (asks/2026-12-26-hosted-table.md)
+    How: FileSessionRepository moves the file under archive/; the index forgets it; the country stays while a room
+      uses it
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12023 @P2 @requirement
+  Scenario: A player takes a campaign home, and brings one back
+    Wanted: export_session returns the room as one file (its country with it); import_session opens it as a new room
+      | the owner, 26 December (asks/2026-12-26-hosted-table.md)
+    How: the version 1 whole-room form already read; a build pin and a check on import; the save promise (DR-013)
+      priced
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12024 @P2 @requirement
+  Scenario: An account asks who it is, what it keeps and what is left
+    Wanted: whoami returns the access, the rooms owned and the limits (rooms kept, live rooms, memory)
+      | the owner, 26 December (asks/2026-12-26-hosted-table.md)
+    How: a read-only operation over ServiceAccess and the repository's list
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12025 @P3 @requirement
+  Scenario: A player tells the makers something went wrong, with the moment
+    Wanted: report records a short note with the room, its revision and last receipt, for the operator to read
+      | the owner, 26 December (asks/2026-12-26-hosted-table.md)
+    How: a reports/ file beside the rooms, capped per account; never in the room's history
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12026 @P2 @requirement
+  Scenario: Admission follows an entitlement the issuer signs
+    Wanted: an account is admitted while its token carries an entitlement claim (a paid plan), not by a list in the
+      host's environment
+      | the owner, 26 December (asks/2026-12-26-hosted-table.md)
+    How: a claim named by KYRIE_OAUTH_ENTITLEMENT, set by the issuer from Stripe; KYRIE_OAUTH_PLAYERS kept for the
+      owner's friends
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12027 @P3 @requirement
+  Scenario: Rooms in memory are limited apart from rooms kept
+    Wanted: the most live rooms and each account's most kept rooms are two settings, not one KYRIE_MAX_SESSIONS
+      | the owner, 26 December (asks/2026-12-26-hosted-table.md)
+    How: KYRIE_MAX_LIVE beside KYRIE_MAX_SESSIONS; the RSS ceiling unchanged
+    Status: open (26 Dec): recorded, not activated; in no slice or queue

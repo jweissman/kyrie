@@ -290,7 +290,11 @@ and callback requirements. This build implements the resource server only.
 2. Set `KYRIE_MCP_RESOURCE=https://<app>.fly.dev/mcp`, exact `KYRIE_OAUTH_ISSUER`, HTTPS `KYRIE_OAUTH_JWKS`
    and the owner's immutable subject in `KYRIE_OAUTH_OWNER` on the host. The JWT access token must carry that
    audience, issuer and subject, scope as a space-separated string, exp and iat, with RS256 or ES256. OAuth grants
-   global DM access at /mcp only. Give the collaborator a scoped HTTP or SDK seat.
+   the owner global DM access at /mcp only. Give the collaborator a scoped HTTP or SDK seat, or admit their account:
+   `KYRIE_OAUTH_PLAYERS` (a comma list of subjects, or `*`) makes each admitted account a tenant, a DM over the
+   rooms it opened alone, with its own room limit; another tenant's room is answered as absent (DR-473,
+   [hosted-table.md](../design/hosted-table.md)). At `KYRIE_MAX_SESSIONS` live rooms or `KYRIE_MAX_RSS_MB`, the
+   least recently entered idle room is put down and read back when next entered; a room in a fight never is.
 3. Verify unauthenticated POST /mcp returns 401 with a resource_metadata challenge and that
    /.well-known/oauth-protected-resource/mcp names that exact issuer and resource. Test rejection of another
    subject. In a workspace that permits developer mode, create a custom app for the HTTPS /mcp URL, choose OAuth,

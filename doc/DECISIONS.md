@@ -2724,6 +2724,19 @@ The lead's calls, which can be taken back:
 
 Source: asks/2026-12-26-campaign-design.md. Adds to: DR-471, DR-469, DR-376. Capability: V-language/three-interfaces.feature.
 
+### DR-473 · A hosted table: the player's own model narrates, each account keeps its own rooms, and an idle room makes way · 2026-12-26 · active
+
+"It might be time to think about productionizing so I am able to play even when this machine is offline ... figuring out some simple user auth strategy, developing simple marketing copy and instructions for setup, bootstrapping the onboarding flow ... make sure the API has the right verbs and capabilities -- we should inventory those as part of this".
+
+The lead's calls, which can be taken back (doc/design/hosted-table.md):
+
+- **Bring your own narrator.** The player's ChatGPT or Claude pays for the model; Kyrie hosts the engine behind the same MCP. Its cost is a live room's memory (230 to 460 MB measured), not inference or disk.
+- **Accounts are tenants.** `KYRIE_OAUTH_PLAYERS` (subjects, or `*`) admits accounts the issuer signs in; each is a DM over the rooms it opened alone, another's answered as absent, its room limit its own (PlayRooms). The owner stays a DM over all. Kyrie stays a resource server; sign-in is a hosted issuer's (AuthKit or any that signs JWTs for /mcp).
+- **An idle room makes way.** At the room or memory ceiling the least recently entered room no request is in and no fight holds is put down, and read back when entered again; a new room is refused only when none is idle.
+- **Deployed on the owner's word only.** Fly is configured, never deployed; it, the issuer and any money are the owner's accounts. Money waits for players who come back (the bible's fifth expedition) and for a save promise (DR-013).
+
+Source: asks/2026-12-26-hosted-table.md. Adds to: DR-468, DR-469, DR-472. Capability: V-language/three-interfaces.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
