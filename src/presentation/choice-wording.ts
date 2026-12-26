@@ -64,8 +64,8 @@ export class ChoiceWording {
     if (resolve?.name === 'prepare' && this.spent(campaign, resolve)) { name += ' · ready after the next rest'; }
     // A perk says what it changes, by the row that takes it: it is for good (OR-10881).
     const perk = resolve?.name === 'perk' && Traits.declared(resolve.args[1]!);
-    // One a rule goes by changes nothing on the sheet: its own words say what it lets them do (PerkWord).
-    const changed = perk && PerkText.changes(perk);
+    // One a rule goes by changes nothing on the sheet: its own words say what it lets them do (PerkText.row, PerkWord).
+    const changed = perk && PerkText.row(perk);
     if (changed) { name += ` · ${changed}`; }
     // What is someone else's says so before it is taken (cold play 5, CL-39's 33: the Hall's silver music box had been
     // "Collect a silver music box for Ilse", nothing said of whose it was until the steward showed the company out).

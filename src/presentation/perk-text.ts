@@ -39,6 +39,22 @@ export class PerkText {
     const says = t.description ?? '', rest = `${says.charAt(0).toLowerCase()}${says.slice(1)}`;
     return !who || !says ? says : TraitPerks.own(t) ? says.replace(/^You\b/, () => who) : `With ${who} along, ${rest}`;
   }
+  // Said as one is taken up: a trait's perk by what it lets its holder do, and what it changes on the sheet after it
+  // (OR-11688: of Back Way "Back Way (skilled in stealth)" had been all, and nothing of the watcher it leads past); any
+  // other by its name and what it changes; one that changes nothing there, a rule's, by its sentence alone (OR-11094).
+  static taken(t: Trait, who?: string): string | undefined {
+    const changed = this.changes(t), lets = t.category === 'perk' ? this.lets(t, who) : '';
+    if (!changed) { return lets || undefined; }
+    return lets && TraitPerks.of(t) ? `${lets.replace(/\.$/, '')} (${changed}).`
+      : `${who ? `${who}: ` : ''}${t.name} (${changed}).`;
+  }
+  // What the row that takes a perk says of it: what it changes on the sheet, or, of one that changes nothing there, the
+  // first clause of its sentence (OR-11688: "Take Cleave" stood beside "Take Iron Will · +2 to will saves"). A trait's
+  // is told above the rows, whole (PerkAsked.told).
+  static row(t: Trait): string {
+    const clause = /^[^,:;.]+/.exec(t.description ?? '')?.[0] ?? '';
+    return this.changes(t) || (TraitPerks.of(t) ? '' : `${clause.charAt(0).toLowerCase()}${clause.slice(1)}`);
+  }
   // The same on a character's page, which is theirs whoever reads it: one of their own had said "You can" of a
   // companion.
   static sheet(t: Trait): string {

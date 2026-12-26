@@ -7,6 +7,7 @@ import { Advancement } from '../../src/rules/advancement';
 import { TraitPerks } from '../../src/rules/trait-perks';
 import { Persona } from '../../src/ports/persona';
 import { Traits } from '../../src/ports/traits';
+import { PerkText } from '../../src/presentation/perk-text';
 import { QualityWords } from '../../src/presentation/quality-words';
 import type { Creature } from '../../src/creature';
 import { MercyPerks } from 'kyr-lang';
@@ -92,5 +93,24 @@ describe('a perk for a trait', () => {
     expect(read('level >= 2', 'Grant second_wnd.')).toEqual([
       'sly.mercy:1: perk sly grants second_wnd, which is no ability of the catalog']);
     expect(PerkForms.read().length).toBeGreaterThan(0);
+  });
+  // Its own sentence is told as it is taken, and not its change on the sheet alone (OR-11688).
+  it('says as it is taken what it lets them do, whatever it changes on the sheet', () => {
+    const taken = (id: string, who?: string) => PerkText.taken(Traits.of(id)!, who);
+    expect(taken('back_way')).toBe('You can lead the company quietly past a watcher, with no fight and no bargain '
+      + '(skilled in stealth).');
+    expect(taken('back_way', 'Wenna')).toBe('With Wenna along, you can lead the company quietly past a watcher, with no '
+      + 'fight and no bargain (skilled in stealth).');
+    for (const p of PerkForms.declared().filter(d => TraitPerks.from(d.offered))) {
+      expect(taken(p.id)).toStartWith(Traits.of(p.id)!.description!.replace(/\.$/, ''));
+    }
+    expect([taken('iron_will'), taken('iron_will', 'Wenna')])
+      .toEqual(['Iron Will (+2 to will saves).', 'Wenna: Iron Will (+2 to will saves).']);
+  });
+  // Every row that takes one says something of it, or it is told above the rows (PerkAsked.told).
+  it('leaves no perk a bare name on the row that takes it', () => {
+    const perks = Object.values(Traits.table()).filter(t => t.category === 'perk');
+    expect(perks.filter(t => !TraitPerks.of(t) && !PerkText.row(t)).map(t => t.name)).toEqual([]);
+    expect(PerkText.row(perks.find(t => t.name === 'Cleave')!)).toBe('a blow that fells one foe goes on into the next');
   });
 });
