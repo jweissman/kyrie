@@ -36,9 +36,11 @@ export class HitDicePool {
   // Where an ability with a pool may be aimed: only where it would hold someone, never at those all of more.
   static aims(ability: ArenaAbility, actor: Fighter, targets: readonly Fighter[], fighters: readonly Fighter[]):
     readonly Fighter[] {
-    const pool = ability.effects.find(e => e.hitDice !== undefined);
-    const ranged = ability.effects.length > 0
-      && ability.effects.every(effect => effect.targetHitDice || effect.targetWithoutStatus);
+    let pool: Effect | undefined, ranged = ability.effects.length > 0;
+    for (const effect of ability.effects) {
+      if (effect.hitDice !== undefined) { pool ??= effect; }
+      ranged &&= !!(effect.targetHitDice ?? effect.targetWithoutStatus);
+    }
     if (!pool && !ranged) { return targets; }
     const area = Positions.area(ability);
     return targets.filter(target => {

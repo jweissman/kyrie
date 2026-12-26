@@ -1,5 +1,6 @@
-import { Caches, type Amount } from 'kyr-lang';
+import { Caches, type Amount, type ArenaAbility } from 'kyr-lang';
 import { AbilityUse } from './ability-use';
+import { Content } from './content';
 import { Effects } from './effects';
 import type { BattleState, Fighter } from './model';
 import { Quarry } from './quarry';
@@ -29,6 +30,7 @@ export class Reckoned {
   private read?: Record<string, number>;
   private prey?: { of: string | undefined };
   private threats?: readonly Threat[];
+  private waiting?: readonly ArenaAbility[];
   constructor(readonly actor: Fighter) {}
   private get context(): Record<string, number> { return this.read ??= Effects.context(this.actor); }
   // What a heal mends on the average, its dice at their mean at the actor's values (a cure of one point mends one: a
@@ -51,6 +53,13 @@ export class Reckoned {
   // stands: the same whichever of its commands is weighed, and worked out again for each of them (OR-8587).
   quarry(state: BattleState): string | undefined { return (this.prey ??= { of: Quarry.of(state, this.actor) }).of; }
   against(reckon: () => readonly Threat[]): readonly Threat[] { return this.threats ??= reckon(); }
+  // Those of its abilities that wait on a condition, and are rested.
+  get techniques(): readonly ArenaAbility[] {
+    return this.waiting ??= this.actor.abilities.flatMap(id => {
+      const a = Content.ability(id);
+      return a?.requires && !this.actor.cooldowns?.[id] ? [a] : [];
+    });
+  }
   // Whether what an effect waits on holds of the actor (Effect's when).
   holds(condition: string): boolean { return Reckoned.average.condition(condition, this.context); }
   // How much of what one has left the actor's own blow takes on the average, by the chance that it lands.

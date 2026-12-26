@@ -110,7 +110,7 @@ export class Tactics {
               : (caught ?? state.combatants).filter(f => f.team !== actor.team && f.hp > 0));
           }
           else if (!target.statuses.some(s => s.id === effect.status) && !(effect.target === 'self' && kept)) {
-            score += 6 + Tactics.opens(actor, effect.status, target);
+            score += 6 + Tactics.opens(known, effect.status, target);
             kept ||= effect.target === 'self' || effect.target === 'party';
           }
           // A foe's own power (a ghoul's touch) falls on whom its kind goes for, as its blows do.
@@ -125,13 +125,9 @@ export class Tactics {
   // A condition that one of the actor's own techniques waits for is taken before a blow: a thief had hidden and struck
   // from hiding in none of its fights, since hiding alone does no harm (OR-10499). So is one laid on the enemy that
   // serves instead (the thief's Dirty Trick, which blinds: OR-10606), where the technique cannot be used already.
-  private static opens(actor: Fighter, status: string, target: Fighter): number {
-    return actor.abilities.some(id => {
-      const a = Content.ability(id);
-      if (!a?.requires || actor.cooldowns?.[id]) { return false; }
-      return target === actor ? a.requires.status === status
-        : !!a.requires.orEnemy?.includes(status) && !FightOptions.placed(actor, a);
-    }) ? 14 : 0;
+  private static opens({ actor, techniques }: Reckoned, status: string, target: Fighter): number {
+    return techniques.some(a => target === actor ? a.requires!.status === status
+      : !!a.requires!.orEnemy?.includes(status) && !FightOptions.placed(actor, a)) ? 14 : 0;
   }
   // How much surer a power's harm is to fell the one it is aimed at than the actor's own blow would be, in the
   // score's tens: the chance that it lands (a blow's d20 against what the SRD's to-hit needs; a touch's own odds; a

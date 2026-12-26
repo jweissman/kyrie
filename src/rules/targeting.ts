@@ -26,12 +26,13 @@ export class Targeting {
     if (f.hp === 0) { return false; }
     // One out of reach (Orsino's untargetable: invulnerable, mazed, time-walking) is aimed at by no one but itself.
     // Orsino lets whoever aims at it save to reach it after all; Kyr's is beyond reach while it lasts.
-    if (f.id !== actor.id && Effecting.given.modifiers(f).untargetable) { return false; }
+    const its = f === actor ? own : Effecting.given.modifiers(f);
+    if (f.id !== actor.id && its.untargetable) { return false; }
     if (target === 'creature' || target === 'all') { return true; }
     if (!Targeting.hostile.has(target)) { return friend || f.id === actor.id; }
     // The one foe gone for is never one unseen (Orsino's invisible), unless the invisible are seen; what falls on
     // every foe falls on them too.
-    if (target === 'enemy' && !friend && !own.seeInvisible && Effecting.given.modifiers(f).invisible) { return false; }
+    if (target === 'enemy' && !friend && !own.seeInvisible && its.invisible) { return false; }
     return !friend && f.id !== actor.id;
   }
   private static readonly hostile: ReadonlySet<Target> = new Set(['enemy', 'enemies', 'random enemy', 'random enemies']);
