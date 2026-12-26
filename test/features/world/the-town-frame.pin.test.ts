@@ -53,23 +53,27 @@ class Walk {
 // bench-1's first town holds the boundary stones' quarrel since OR-10361's keyed draw, and the life begins sent to
 // look at them: the priest is led for the stones first (a stranger, talked to: "Talk to … — ask about the stones"), and
 // for the bones in the churchyard once that is asked.
+// The ways are named as their rows are: with no aim followed, the bones under this town are offered before the stones
+// over the hills (OR-11676), in words that say the churchyard and the crypt too.
+const up = '^(Up|Out) to the churchyard';
 const asked = [' about the stones$', ': the bones in the churchyard$'];
 describe('the first town\'s frame', () => {
   it('under the churchyard, the sexton\'s selling and the bone-pickers, laid by putting back what was taken',
     async () => {
       const walk = await Walk.begun('bench-1');
       await walk.play(['^To the market-place', '^Read the notice', '^To the shrine', ...asked,
-        '^To the market-place', '^To the churchyard', 'Job Dunstall', '^Down to the crypt', 'light a torch', 'ossuary']);
+        '^To the market-place', '^To the churchyard', 'Job Dunstall', '^Down to the crypt', 'light a torch',
+        '^To the ossuary']);
       // The stripped shelves are seen before the sexton will say what he did.
       expect(walk.holds('knows', 'party', 'region__s1_u_pickers_why')).toBe(true);
       // His talk is led for who opened the old shelves in the ossuary, asked whole (OR-802: too long for its row).
-      await walk.play(['^To the crypt', 'churchyard', '^Talk to Job Dunstall$']);
+      await walk.play(['^To the crypt', up, '^Talk to Job Dunstall$']);
       expect(walk.holds('knows', 'party', 'region__s1_u_sexton_sold')).toBe(true);
       await walk.play(['^To the market-place', '^To the shrine', /who keeps copies of the bone-house book/.source]);
       expect(walk.holds('knows', 'party', 'region__s1_u_burial_chapter')).toBe(true);
       const before = walk.session.campaign.fighters[0]!.experience;
-      await walk.play(['^Take your leave', '^To the market-place', 'churchyard', 'crypt', 'ossuary',
-        '^Put the grave-goods back']);
+      await walk.play(['^Take your leave', '^To the market-place', '^To the churchyard', '^Down to the crypt',
+        '^To the ossuary', '^Put the grave-goods back']);
       expect(walk.holds('region__s1_u_done', 'region__s1_u_pickers_job')).toBe(true);
       // Its experience the world's, and the Log's: no longer said in the flow (the owner, 29 November).
       // A human leads, a Fast Learner: a tenth more than the job's 150 (FieldUse.learned).
@@ -82,9 +86,9 @@ describe('the first town\'s frame', () => {
   it('talks at the inn of the sexton found out, once the bone-pickers are laid by what he gave back', async () => {
     const walk = await Walk.begun('bench-1');
     await walk.play(['^To the market-place', '^Read the notice', '^To the shrine', ...asked,
-      '^To the market-place', '^To the churchyard', '^Down to the crypt', 'light a torch', 'ossuary', '^To the crypt',
-      'churchyard', '^Talk to Job Dunstall$', 'crypt', 'ossuary', '^Put the grave-goods back', '^To the crypt',
-      'churchyard', '^To the market-place', '^Into the Gentle Eagle']);
+      '^To the market-place', '^To the churchyard', '^Down to the crypt', 'light a torch', '^To the ossuary',
+      '^To the crypt', up, '^Talk to Job Dunstall$', '^Down to the crypt', '^To the ossuary',
+      '^Put the grave-goods back', '^To the crypt', up, '^To the market-place', '^Into the Gentle Eagle']);
     expect(walk.s.scene.lines.join(' ')).toMatch(/Job Dunstall was in last night,. says/);
   }, 300000);
   it('in the quarry, the she-bear\'s den and her wolves, a real fight, and the house pays', async () => {

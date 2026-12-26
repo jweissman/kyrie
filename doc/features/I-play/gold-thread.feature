@@ -771,11 +771,17 @@ Feature: Aims and the gold thread
     Test: leads to the other work that lies nearest the aim that waits, before any further off
     Sources: OR-11676; DR-423
 
-  Scenario: A band that lets the company be shuts nothing of its site behind it
-    Spec: test/small/gold-site-rest.test.ts
-    In: gold on through a site's rooms been to
-    Test: leads back in past a band that lets the company be, and nowhere past the same band where it does not
-    Sources: OR-11676
+  Scenario: While an aim waits, a band that lets the company be shuts nothing of its site behind it
+    Spec: test/small/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads on past a band that lets the company be, and not past the same band where it does not
+    Sources: OR-11676; DR-423
+
+  Scenario: With a level earned, the room before a stop leads home to a bed as the stop does
+    Spec: test/small/gold-rests-grown.test.ts
+    In: a level earned and not yet taken
+    Test: is led home from a room whose way comes to such a stop too, and not on in for more of the site
+    Sources: OR-11676; OR-11106
 
   Scenario: Before a way into what is beyond the company, the gold leads back to the rooms of the site not yet seen
     Spec: test/small/gold-site-rest.test.ts
