@@ -76,4 +76,10 @@
   :root .fight.layout-field.active-time > .slot > .turn { height: auto; min-height: 38px; max-height: 76px; }
   :root .fight.layout-field.active-time > .slot > .moves { flex: none; margin-block: 0; padding-block: 6px 0; }
   :root .fight.layout-field.active-time > .slot > .moves::after { display: none; }
+  /* In a crowd the field is longer than its room: its last line fades there, and is never cut through. */
+  :root .fight.layout-field.active-time:has(.side.foes > .fighter:nth-child(5)) > [data-slot="narrative"] {
+    mask-image: linear-gradient(180deg, #000 calc(100% - 20px), transparent); }
+  /* A third row at the threshold is paid for between its paragraphs, so that its last line stands whole. */
+  :root .fight.layout-field.threshold > .slot > .moves { padding-top: 6px; }
+  .fight.threshold .before :is(p, .against) { margin-bottom: 6px; }
 }

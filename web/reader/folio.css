@@ -177,7 +177,7 @@
 :root [data-theme="folio"] .character :is(.member-profile, .study-spread, .training) { max-width: 74rem; margin: 0 auto; }
 :root [data-theme="folio"] .character :is(.profile-details, .study-spread, .training) { display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); align-items: start; }
-:root [data-theme="folio"] .character .member-profile > .head-of { padding: 8px 0 clamp(16px, 4vh, 36px); gap: clamp(16px, 3vw, 44px); }
+:root [data-theme="folio"] .character .member-profile > .head-of { padding: 8px 0 clamp(10px, 2.8vw, 36px); gap: clamp(16px, 3vw, 44px); }
 :root [data-theme="folio"] .character .member-profile .head-of .likeness { width: clamp(88px, 13vw, 172px); }
 :root [data-theme="folio"] .character .member-profile .who { font-size: var(--fs-title); }
 :root [data-theme="folio"] .character .member-profile .hero-bars { margin-block: 8px; }
@@ -325,7 +325,7 @@
   :root [data-theme="folio"] .character :is(.profile-details, .study-spread, .training) { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  :root [data-theme="folio"] .character .head-of .likeness { width: 72px; }
+  :root [data-theme="folio"] .character :is(.head-of, .member-profile .head-of) .likeness { width: 72px; }
   :root [data-theme="folio"] > .members.roster > .act { width: 50px; }
   :root [data-theme="folio"] > .members.roster > .act .face { width: 40px; }
   :root [data-theme="folio"] .character .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }

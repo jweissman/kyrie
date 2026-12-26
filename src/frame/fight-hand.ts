@@ -40,7 +40,7 @@ export class FightHand {
     const active = this.choices(sections, 'tempo')[0];
     const round = { id: this.rounds, label: 'Fight by rounds', tone: 'ability' as const };
     return flee && { title: '', rows: [{ id: this.engage, label: 'Engage', tone: 'ability' as const,
-      ...active ? { command: active.command, note: active.label } : {} }, flee,
+      ...active ? { command: active.command, note: 'in active time' } : {} }, flee,
       ...this.choices(sections, 'words'), ...active ? [round] : []].slice(0, this.room),
     to: { [this.engage]: this.top, ...active ? { [this.rounds]: this.top } : {} } };
   }
