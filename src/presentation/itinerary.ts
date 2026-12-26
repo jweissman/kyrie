@@ -83,7 +83,8 @@ export class Itineraries {
     const roam = this.roams(campaign, destination);
     const quick = this.by(campaign, destination, { roam })
       ?? (roam ? this.by(campaign, destination, { roam: false }) : undefined) ?? this.toward(campaign, destination);
-    return WaysRound.of(campaign, quick, on => this.by(campaign, quick!.id, { ...on, roam }));
+    return WaysRound.of(Guarded.beyond.bind(Guarded, campaign), quick,
+      on => this.by(campaign, quick!.id, { ...on, roam }));
   }
   private static by(campaign: CampaignView, destination: string, on: Over): Itinerary | undefined {
     return this.route(campaign, destination, { ...on, clear: true }) ?? this.route(campaign, destination, on);
