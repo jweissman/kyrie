@@ -17,9 +17,9 @@ export interface WayInfo {
 }
 
 // A way on from where the company stands: where it goes, whether nothing open crosses it, and then what bars it, where
-// a thing does (the speaking door, sealed; the winch's wheel); or, crossed but at a risk (a snare on it to handle in
-// place first), risk.
-export interface WayOn { to: string; barred: boolean; bars?: string; risk?: boolean }
+// a thing does (the speaking door, sealed; the winch's wheel), or that someone there holds it (guarded); or, crossed
+// but at a risk (a snare on it to handle in place first), risk.
+export interface WayOn { to: string; barred: boolean; bars?: string; guarded?: true; risk?: boolean }
 
 // The ways from a place as the world has them for one company (OR-10374: the runtime's to say, where the player had
 // worked it out): first-class passages (connects/on/guards/needs/revealedBy), which of them show to it, and what
@@ -148,14 +148,16 @@ export class Ways {
   // risk, whatever the company carries to make it safe (the lead's ruling of 19 December: the rows had called it barred
   // where one way of making it safe wanted gear), and said crossed at a risk (risk: no way there open, a hazard on it).
   on(here: string): WayOn[] {
-    const shut = new Map<string, boolean>(), open = new Set<string>();
+    const shut = new Map<string, boolean>(), open = new Set<string>(), guarded = new Set<string>();
     for (const way of this.ways(here)) {
       shut.set(way.to, (shut.get(way.to) ?? true) && ['blocked', 'guarded', 'needs'].includes(way.status));
       if (way.status === 'open') { open.add(way.to); }
+      if (way.status === 'guarded') { guarded.add(way.to); }
     }
     return [...shut].map(([to, barred]) => {
       const bars = barred ? WayBars.at({ world: this.world }, here, to) : undefined;
-      return { to, barred, ...bars ? { bars } : {}, ...!barred && !open.has(to) ? { risk: true } : {} };
+      return { to, barred, ...bars ? { bars } : {}, ...barred && !bars && guarded.has(to) ? { guarded: true } : {},
+        ...!barred && !open.has(to) ? { risk: true } : {} };
     });
   }
   // The ways read in an earlier world of this one's line, if nothing they read has been written since (or nothing of

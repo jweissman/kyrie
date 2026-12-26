@@ -759,6 +759,12 @@ Feature: Aims and the gold thread
     Test: leads back to the rest of the site from before what is beyond the company, to a room further in than any it knows
     Sources: OR-11621
 
+  Scenario: Every other room seen, the gold leads to a band that holds the way on and that the company should beat
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads, the rest seen, to a band that holds the way on and that the company should beat, and to no other
+    Sources: OR-11622; DR-424
+
   Scenario: An aim set aside because it waited is taken up again first once someone has come along, by the player's own press
     Spec: test/small/aim-again.test.ts
     In: an aim set aside because it waited

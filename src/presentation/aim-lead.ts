@@ -238,7 +238,20 @@ export class AimLeading {
       const from = way[i - 1];
       return !!from && been.has(from) && this.sealed(campaign, { from, to });
     }));
-    return { way: [...risky.values()][0] ?? past, shunned: shunned.size, risk: risky.size > 0 };
+    return { way: [...risky.values()][0] ?? past ?? [...shut.values()].find(way => this.fought(campaign, here, way)),
+      shunned: shunned.size, risk: risky.size > 0 };
+  }
+  // Whether all that shuts a way is a band holding it that the company should beat, and nothing on it is beyond the
+  // company: with every other room seen, the way on is past them (OR-11622: the portal stone levered off the barrow's
+  // stair, and the burned men standing before it no match for three, the barrow was "still to be explored", nothing
+  // gold; from the town it led back down, to nothing).
+  private static fought(campaign: CampaignView, here: string, way: string[]): boolean {
+    return way.map((to, i) => ({ from: way[i - 1] ?? here, to })).every(l => !Guarded.refused(campaign, l.to)
+      && (!this.sealed(campaign, l) || this.guarded(campaign, l)));
+  }
+  private static guarded(campaign: CampaignView, leg: { from: string; to: string }): boolean {
+    return Guarded.fallOn(campaign, leg.from) && !Guarded.refused(campaign, leg.from)
+      && KnownWays.stand(campaign, leg.from).ways.some(w => w.to === leg.to && w.guarded);
   }
   // A leg barred where nothing that bars it is there to be worked at, or the company has nothing to work it with.
   private static sealed(campaign: CampaignView, leg: { from: string; to: string }): boolean {
@@ -420,8 +433,9 @@ export class AimLeading {
   private static further(campaign: CampaignView, stand: Stand, def: Objective, near: { source: string; p: string }):
     AimLead | undefined {
     const recall = CompanyRecall.of(campaign);
-    return near.source === 'beyond' && stand.ways.every(w => w.barred || recall.been(w.to) || Guarded.refused(campaign, w.to))
-      && !this.way(campaign, stand.here, near.p).length ? this.unfinished(campaign, stand, def.id) : undefined;
+    return near.source === 'beyond' && !this.way(campaign, stand.here, near.p).length
+      && stand.ways.every(w => w.barred || recall.been(w.to) || Guarded.refused(campaign, w.to))
+      ? this.unfinished(campaign, stand, def.id) : undefined;
   }
   // The site a place is in; or, under the ground with no site over it, the ground under the place it is within: the
   // rooms under a town are one site to what an aim waits on there (the first quarter hour's census, 19 November: the
