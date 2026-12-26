@@ -420,7 +420,7 @@ export class LedAgain {
     const aimed = (again && was!.aimed) || this.aimed.has([...as[1]][0]!);
     done.set(as[0], { mark: r.mark, times: again ? was!.times + 1 : 1, whys, aim, aimed, step, bore, to,
       came: r.comings.get(here) ?? 0,
-      ...whom && LeadBears.own(as[0], as[1]) ? { whom: { id: whom, named: r.named.get(whom) ?? 0 } } : {},
+      ...whom && LeadBears.own(as[0], whom, as[1]) ? { whom: { id: whom, named: r.named.get(whom) ?? 0 } } : {},
       ...goes && step && LeadBears.road(as[1]) ? {
         road: { to: goes, named: r.named.get(goes) ?? 0 },
       } : {} });

@@ -37,7 +37,7 @@ export class Processes {
   }
   // The aims the company would hold by learning any one of these facts: each waits on that, and on nothing else that is
   // not so already (OR-11795).
-  static given(campaign: ProcessSource, facts: readonly string[]): readonly Objective[] {
+  static opened(campaign: ProcessSource, facts: readonly string[]): readonly Objective[] {
     const w = campaign.world, by = this.waiting(campaign);
     return this.near(campaign, facts.flatMap(f => by.get(f) ?? []).filter(x => !w.test(x.aim.when)
       && x.rest.every(p => w.test(p))).map(x => x.aim));

@@ -59,7 +59,7 @@
   // The toll's coin is put on the meal once and taken off once, as a haggle's is, and never set as a price: what a
   // haggle or a thanks has won stays won under it, and after it (OR-11962). Whoever heard the grumbling hears of the
   // fall (OR-11961).
-  Relation {t}_toll_priced(). Relation {t}_toll_heard().
+  Relation {t}_toll_priced(). Relation {t}_toll_heard() private.
   Rule {t}_dear when ({!tolled}) and not {t}_toll_priced() {
     Assert {t}_toll_priced(). Increase goodsPrice({t}_innkeeper, rations) by 1.
   }

@@ -355,7 +355,7 @@
   Initially Assert cardTable({t}_cards). Initially Assert dealerLeads({t}_cards, face_magician).
   Relation {t}_cards_watched(group). Relation {t}_cards_slipped(group).
   Relation {t}_cards_won(group). Relation {t}_cards_lost(group). Relation {t}_cards_laid(group).
-  Relation {t}_cards_walked(group). Relation {t}_cards_caught(group). Relation {t}_cards_told(group).
+  Relation {t}_cards_walked(group) private. Relation {t}_cards_caught(group). Relation {t}_cards_told(group).
   // The stake: a penny, or three against her Fool (for_fool), once beaten honestly; a hand just won, before she looks
   // at the last card (looking); and a black card she has taken (card_taken).
   Relation {t}_for_fool(group). Relation {t}_fool_won(group). Relation {t}_looking(group). Relation {t}_card_taken(group).
@@ -497,6 +497,6 @@
   Observe {t}_cards_end_lost at {t}_taproom as event when {t}_cards_lost(party) and not {t}_cards_won(party) "Morwen Ashlock's last card goes over yours. She puts the penny in her apron and lays the patience out again. 'Again tomorrow,' she says.".
   Rule {t}_cards_told_once when {t}_cards_won(party) and not {t}_cards_slipped(party) and not at(party, {t}_taproom) and not {t}_cards_told(party) { Assert {t}_cards_told(party). }
   // Leave the taproom after a game, and the window table keeps a place for you.
-  Relation {t}_cards_left(group).
+  Relation {t}_cards_left(group) private.
   Rule {t}_cards_walked_off when state({t}_cards, taken) and not at(party, {t}_taproom) and not {t}_cards_left(party) { Assert {t}_cards_left(party). }
   Observe {t}_cards_kept at {t}_taproom when {t}_cards_left(party) and at({t}_morwen, {t}_taproom) "At the window table Morwen Ashlock lays out patience. A second hand lies dealt, face down, at the empty place across from her.".
