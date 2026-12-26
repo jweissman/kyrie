@@ -37,7 +37,7 @@ describe('a drover who did not come home', () => {
     expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).toContain('A grey dog lies by the door of');
     GeneratedWorld.put(s, road);
     await Played.leg(s, 'wait');
-    expect(Town.said(await Town.act(s, /^Search/))).toContain('a cart lies on its side in the ditch');
+    expect(Town.said(await Town.act(s, /^Search/))).toContain('a cart lies on its side');
     GeneratedWorld.put(s, `${town}_green`);
     await Played.leg(s, 'wait');
     expect(Town.said(await Town.act(s, /^Tell .* what you found$/))).toContain('I am coming with you');

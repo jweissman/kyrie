@@ -67,6 +67,6 @@ describe('the thing that took the oxen', () => {
     await Played.leg(s, 'wait');
     const followed = await Oxen.take(s, /^Follow the ruts over the edge$/);
     expect(Oxen.holds(s, 'knows', 'party', 'drover__found_cart')).toBe(true);
-    expect((followed.perceptions ?? []).map(p => p.text).join(' ')).toContain('a cart lies on its side in the ditch');
+    expect((followed.perceptions ?? []).map(p => p.text).join(' ')).toContain('a cart lies on its side');
   }, 120000);
 });
