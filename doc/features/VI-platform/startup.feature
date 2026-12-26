@@ -1109,7 +1109,13 @@ Feature: Start-up and loading
     Status: open (25 Dec; 26 Dec: raised to P2, a start's speed being the one exit condition of it unmet, DR-437).
       Measured on s0, a1 and kite: the second writing costs 93, 169 and 145 ms of starts of 4.3 to 5.8 seconds, 2 to 4 in a
       hundred; the placing between the two, 327 to 505, is asked for either way. Beside it, what a country declares is
-      said as JSON (9 MB), hashed and read back within the one start, about 100 ms on s0's profile
+      said as JSON (9 MB), hashed and read back within the one start, about 100 ms on s0's profile. Read
+      again 26 Dec (maturity-1226) on ten seeds, each country drawn and placed twice: what DR-439 asks to be compared
+      (placements, slots, commitments in order, refusals, the trace, modules, the rumour) is all in RegionHeld's result and
+      agrees byte for byte, so the comparison can be made today. None of the ten refuses a placement, so refusals want a case
+      of their own. The second writing is 66 to 167 ms on eight seeds and is not made on iscoed and s22, nor for a second
+      life into a country kept. The typed facts there are (RegionLedger) say no rooms, ways or adjacencies, which the
+      placing reads of the written country: 500 to 700 rooms and 2,000 to 2,700 ways
     How: one generated region given to the composition's ledger as typed values, the planner, the kits' order, the keyed draws,
       the refusals and the binder as they are. Held beside the present way on ten seeds: identities, commitments in their
       order, slots, refusals and reasons, modules, and the inn's last rumour (a count of placements would miss a keeper
@@ -1133,23 +1139,35 @@ Feature: Start-up and loading
 
   @OR-11898 @P2 @requirement
   Scenario: A watch passes in a country nobody is playing
+    Spec: test/watch-unplayed.test.ts
+    In: a town nobody is playing
+    Test: fires the rules the campaign does, in its order, and stands as it does after every watch
     Wanted: The settling of rules is called with a world, its bound rules, a clock and its draws given to it, and no campaign:
       a toll set up and taken away, prices and stock following, in the same order and with the same results as the campaign's
       own passes, the keeper made or held back. What the kernel still asks of a host is named by it. Combat, people's own
       decisions and the telling stay with the campaign | two reviews the owner passed on, 26 December (asks/2026-12-26-openable-world.md, asks/2026-12-26-prepare-once-open-twice.md; DR-437, DR-439)
-    Status: open (26 Dec): the toll held back already answers as the country made whole does (OR-11295)
-    How: CampaignTick.rules is the operation; TickHost is what it asks of a campaign today
+    Status: closed (26 Dec, maturity-1226): CampaignTick.rules asks a RuleHost, a world and its module's rules, and a firing's
+      world taken as the host's own (commitPaid, the one duty moved: the purses had been counted within the settling). The
+      clock and the watch's dice are facts written before it (CampaignTick.clock). Who plays and what they were told
+      are asked only where somebody does. Four lives of a town of two roads (three seeds, and one its keeper held
+      back), some 290 watches each, agree with the campaign's own after every watch, in what fired, in its order, and in all
+      that stands
     When: M22-gamma, Instruments
 
   @OR-11960 @P2 @requirement
   Scenario: A town prepared once is opened twice, and one life's change is its own
+    Spec: test/town-opened-twice.test.ts
+    In: a town prepared once and opened twice
+    Test: is dear in the life that had a road tolled, and in the other as it was
     Wanted: Two roads and one inn. A toll on the east road makes the inn dear in life A, and life B keeps its price and stock.
       With the east keeper held back, a watch that would restock passes and does not, and absence and count answer as the
       town made whole does. A west toll set up and the east one lifted, the inn is still dear. Kept before dawn and taken up
       again, the last toll lifted and the watch crossed, the kept life and the one played straight through agree on price,
       stock and the order of what happened, and one ration comes in. Played, the inn asks the price, and the page says why
       as far as the character can know it | a review the owner passed on, 26 December (asks/2026-12-26-prepare-once-open-twice.md; DR-439)
-    Status: open (26 Dec)
+    Status: closed (26 Dec, maturity-1226): it was so already, and the spec holds each clause; nothing of the engine was
+      changed for it. So it is of two rooms of the play service, through a restart (test/two-rooms). Nobody at the inn
+      can be asked why (OR-11961), and a haggle won there is put back by the toll's own rule (OR-11962)
     When: M22-gamma, Instruments
 
   @OR-11899 @P2 @requirement

@@ -69,6 +69,16 @@ Feature: Saving and loading
     In: an evening at the table
     Test: keeps the same adjudication and combat for the DM and two invited players
 
+  Scenario: Two rooms opened from one prepared town are two lives, through a restart
+    Spec: test/two-rooms.test.ts
+    In: two rooms opened from one prepared town
+    Test: keep their own price, stock and receipts, and their places by the same ids, through a restart
+
+  Scenario: A second room into a generated country has nothing of it made again
+    Spec: test/two-rooms-country.test.ts
+    In: two rooms opened in one generated country
+    Test: have it drawn and its stories placed once, and are two lives
+
   @OR-7740 @P1 @requirement
   Scenario: Two people share one authoritative private campaign remotely
     Wanted: One authenticated play-service boundary used by local JSONL, HTTP and MCP; durable explicit session ids,
@@ -79,7 +89,12 @@ Feature: Saving and loading
       that it can play, narrate or oppose another player without inventing world state | the owner's archaeology, 21
       December (asks/2026-12-16-archaeology.md, P16).
     Status: open (25 Dec, the owner's agentic-DM commission supersedes the 4 Dec M25 hold)
-    How: first slice in src/cli/service; test/play-service and test/play-service-mcp
+    How: first slice in src/cli/service; test/play-service and test/play-service-mcp. The rooms of one service share the
+      countries they are opened in (CountryCache, test/two-rooms-country). What they do not share is each room's file:
+      13.7 of its 20.6 MB on s0 is the world's module, which changes only as something is installed, and every command
+      writes it again, a second or more of the 1.5 to 1.9 a command took (26 Dec, a loaded machine). The country kept once
+      beside its rooms, by its moduleDigest, and each file its own life, is the next step
+      (`bun scripts/performance/rooms.ts` times it)
     Sources: doc/architecture/play-service.md; the owner, 25 Dec
 
   @OR-11597 @P3 @direction

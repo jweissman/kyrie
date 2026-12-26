@@ -38,6 +38,7 @@ import { Earned } from 'kyr-lang';
 import { Traces, type Came } from './traces';
 import type { Happened } from './happened';
 
+type Asked = ReturnType<typeof PlayTool.parse> & { countries?: CountryCache };
 export class PlayTool {
   static readonly usage = 'usage: kyrie play <campaign.json> [--as race/calling/Name[/background]]'
     + ' | --world <seed> [--origin o] [--as race/calling/Name[/background]]'
@@ -72,7 +73,8 @@ export class PlayTool {
   // the terminal's play, the instruments that time a start): a life's country made once and each life installed into
   // a copy of it (OR-7774). None, and every world is drawn whole, as a spec's is.
   static countries?: CountryCache;
-  static async start(o: ReturnType<typeof PlayTool.parse>, watch?: Stopwatch, made?: CreatureGenerationContext)
+  // o.countries: a host's own, where it starts lives beside others (the play service's rooms), in place of these.
+  static async start(o: Asked, watch?: Stopwatch, made?: CreatureGenerationContext)
     : Promise<{ journey: Journey; lead: string[]; source?: BundleSource; report?: WorldReport }> {
     // --strict-atlas: every glance fails on a coloured claim the company has no grounds for (Grounds, OR-2033).
     const started = await PlayTool.begun(o, watch, made);
@@ -86,7 +88,7 @@ export class PlayTool {
     const open = ItemCatalog.canon.ancestry(raceId)?.classes ?? ['ranger'];
     return open.includes('ranger') ? 'ranger' : open[0]!;
   }
-  private static async begun(o: ReturnType<typeof PlayTool.parse>, watch?: Stopwatch, made?: CreatureGenerationContext)
+  private static async begun(o: Asked, watch?: Stopwatch, made?: CreatureGenerationContext)
     : Promise<{ journey: Journey; lead: string[]; source?: BundleSource; report?: WorldReport }> {
     if (o.part) { return PlayParts.start(o.part.kind, o.part.id, o.part.into, o.part.context); }
     // A world made ahead for this very start, where one is kept (StartSnapshots: the terminal's and the gate's store).
@@ -117,11 +119,11 @@ export class PlayTool {
     // world gate's census of every band a country holds; the reads census's per-turn work). --frame: those nearer held
     // through the first frame too, as the page begins a life (PendingPlacements.soon; the quality gate's start).
     const origin = o.origin ?? await Stopwatch.in(watch, 'Asking where it begins',
-      () => PlayTool.given(o.world!, made ?? one, !!made));
+      () => PlayTool.given(o.world!, made ?? one, !!made, o.countries));
     const drawn = { party: [made ?? one], origin,
       ...o.chain ? { chain: o.chain } : {}, ...opening ? { opening } : {}, ...o.whole ? {} : { lazy: o.frame ? 'frame' as const : true } };
     const { session, world } = await DrawnWorld.drawn(o.world, drawn, NodeBundleSource.shared,
-      { watch, countries: PlayTool.countries });
+      { watch, countries: o.countries ?? PlayTool.countries });
     // An origin whose premise this world has not placed is not offered (creation leaves its card out: Origins.choices),
     // nor begun by name: --as herbs on a1 had set out with "No aim is held".
     if (!session.campaign.module.entities.some(e => e.id.startsWith('origin__'))) {
@@ -147,10 +149,11 @@ export class PlayTool {
   }
   // Where the world gives a life to begin, by the engine's own creation flow: the country drawn as the page draws it,
   // the past named in --as chosen as its kind, and the circumstance it asks for (see CreationFlow.circumstance).
-  static async given(seed: string, member: CreatureGenerationContext, made = false): Promise<string | undefined> {
+  static async given(seed: string, member: CreatureGenerationContext, made = false, countries = PlayTool.countries):
+    Promise<string | undefined> {
     // Begun by name, with no past named: only the reasons it offers are read (Creation.origins).
     if (!made && !member.backgroundId) {
-      const origins = await Creation.origins(seed, NodeBundleSource.shared, PlayTool.countries);
+      const origins = await Creation.origins(seed, NodeBundleSource.shared, countries);
       return origins.find(id => id === 'wanderer') ?? origins[0];
     }
     const setting = await new Creation().generate(seed, undefined, NodeBundleSource.shared);

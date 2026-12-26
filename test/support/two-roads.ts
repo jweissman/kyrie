@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { ModuleParser } from 'kyr-lang';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
@@ -74,6 +75,14 @@ export class TwoRoads {
       Object.fromEntries(Object.entries(TwoRoads.files(asked)).map(([f, text]) => [`${at}/${f}`, text])));
   }
   static prepared(asked: TownAsked = {}): TwoRoads { return new TwoRoads(asked); }
+  // The town as files on disk, for a host that reads a campaign by its path (the play service): its manifest's path.
+  static written(directory: string, asked: TownAsked = {}): string {
+    for (const [file, text] of Object.entries(this.files(asked))) {
+      mkdirSync(dirname(join(directory, file)), { recursive: true });
+      writeFileSync(join(directory, file), text);
+    }
+    return join(directory, 'town.campaign.json');
+  }
   // A life opened of it: assembled at the first, and every one after of the same seed the campaign's own copy of that
   // (Campaign.loads). held: with whoever may wait held back.
   async open({ held = false, seed = 'oak' } = {}): Promise<TownLife> {

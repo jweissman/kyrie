@@ -2,14 +2,14 @@ import { describe, expect, it } from 'bun:test';
 import { PendingPlacements } from '../src/campaign/pending-placements';
 import { WhyFact } from '../src/cli/why-fact';
 import { Digest } from '../src/session/digest';
-import { TownLife } from './support/town-life';
+import { TownLife, type Toll } from './support/town-life';
 import { TwoRoads } from './support/two-roads';
 
 // A town prepared once and opened twice (OR-11960, DR-439), through the ordinary campaign: what one life does to the
 // inn's trade is that life's alone, goes by both its roads, is kept and taken up again as it was, and is said to
 // whoever comes in. It wanted nothing new of the engine: this holds what is so.
 const grumbling = 'Everyone here is grumbling about the toll on the road: food is dearer for it, and there is less of it.';
-const open = [false, true, 0], tolled = [true, false, 1];
+const open: Toll = [false, true, 0], tolled: Toll = [true, false, 1];
 describe('a town prepared once and opened twice', () => {
   it('is dear in the life that had a road tolled, and in the other as it was', async () => {
     const town = TwoRoads.prepared(), a = await town.open(), b = await town.open(), as = Digest.of(b.campaign);

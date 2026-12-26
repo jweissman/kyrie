@@ -4,6 +4,8 @@ import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Journey } from '../../src/session/journey';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
 
+// What a road answers: whether it is tolled, whether by nobody, and by how many.
+export type Toll = [tolled: boolean, nobody: boolean, by: number];
 // One life opened of the town of two roads (TwoRoads), played by the page's own labels, and what a spec reads of it.
 export class TownLife {
   readonly journey: Journey;
@@ -15,8 +17,8 @@ export class TownLife {
     const read = (name: string) => this.campaign.world.number(ModuleWriter.call(name, 'town__oak_innkeeper', 'rations'));
     return [read('goodsPrice'), read('quantity')];
   }
-  // Each road, east and west: whether it is tolled, whether by nobody, and by how many.
-  get tolls(): [tolled: boolean, nobody: boolean, by: number][] {
+  // Each road, east and west.
+  get tolls(): Toll[] {
     return ['east', 'west'].map(r => [this.asks(`tolls(?who, town__${r})`), this.asks(`not tolls(?who, town__${r})`),
       [1, 2].filter(n => this.asks(`count(tolls(?who, town__${r})) >= ${n}`)).length]);
   }

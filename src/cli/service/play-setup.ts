@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { Creation } from '../../../web/engine/creation';
 import { Scenarios } from '../../../web/scenarios';
 import { CompanyChoices } from '../../campaign/company-choices';
+import type { CountryCache } from '../../campaign/country-cache';
 import { NodeBundleSource } from '../../campaign/node-bundle-source';
 import { PlaySituation } from './play-situation';
 import { PlayTool } from '../play-tool';
@@ -47,7 +48,8 @@ export class PlaySetup {
     const given = this.draft.parse(input), character = this.chosen(given.character);
     return { world: given.seed, character, rolled: Creation.rolled(given.seed, character.calling) };
   }
-  static async begin(input: Record<string, unknown>) {
+  // countries: those the service's rooms are opened in, kept (CountryCache).
+  static async begin(input: Record<string, unknown>, countries?: CountryCache) {
     if (input.world !== undefined && typeof input.world !== 'string') {
       throw new Error('Invalid world: expected a seed string');
     }
@@ -66,7 +68,7 @@ export class PlaySetup {
     if (options.situation && campaign !== PlaySituation.campaign) { throw new Error('Relief requires The Long Man'); }
     const setup = options.situation && PlaySituation.draw({ seed: chosenSeed, situation: options.situation });
     const session = campaign ? await this.authored(campaign, chosenSeed, lead, party)
-      : await this.generated(chosenSeed, lead!, { origin, opening, chain });
+      : await this.generated(chosenSeed, lead!, { origin, opening, chain, countries });
     if (setup) { await PlaySituation.install(session, setup); }
     const drawn = session.transcript.drawn;
     const specified = Object.keys(options).filter(k => k !== 'sessionId');
@@ -85,7 +87,7 @@ export class PlaySetup {
     return PlaySession.start(campaign, seed, NodeBundleSource.shared, members);
   }
   private static async generated(world: string, lead: Character, options: Pick<ServiceManifest, 'opening' | 'origin'>
-    & { chain?: string }) {
+    & { chain?: string; countries?: CountryCache }) {
     const as = [lead.ancestry, lead.calling, lead.name, lead.background].filter(Boolean).join('/');
     const begun = await PlayTool.start({ ...PlayTool.parse([]), ...options, world, as, standing: lead.standing });
     return begun.journey.session;

@@ -5,6 +5,7 @@ import { EntityCard } from '../../ui/entity-card';
 import { PlaySession } from '../../session/play-session';
 import { NodeBundleSource } from '../../campaign/node-bundle-source';
 import { AwaitedStagings } from '../../campaign/awaited-stagings';
+import { CountryCache } from '../../campaign/country-cache';
 import { DrawnWorld } from '../../composition/drawn-world';
 import { Frontier } from '../../world/frontier';
 import { AutoPlayer } from '../../autoplay/player';
@@ -28,6 +29,9 @@ type Input = Record<string, unknown>;
 export class PlayService {
   private readonly live = new Map<string, LiveSession>();
   private readonly locks = new Map<string, Promise<unknown>>();
+  // The countries its rooms are opened in, each made once: a second room into one had it written, its stories placed
+  // and its modules installed again (DR-467).
+  private readonly countries = new CountryCache();
   private waiting = 0;
   constructor(private readonly repository: SessionRepository, private readonly limit = 4,
     private readonly maxRssMb = Infinity) {}
@@ -119,7 +123,7 @@ export class PlayService {
     }
     if ((await this.repository.list()).length >= this.limit) { throw new Error('Session limit reached'); }
     this.capacity();
-    const { session, manifest, setup } = await PlaySetup.begin(input);
+    const { session, manifest, setup } = await PlaySetup.begin(input, this.countries);
     manifest.build = PlayRecord.build();
     const runner = new Runner(session), current = runner.said(), now = new Date().toISOString();
     const stored: StoredSession = { version: 1, id, createdAt: now, updatedAt: now, manifest, startKey: this.key(input),
