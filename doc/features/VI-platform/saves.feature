@@ -125,6 +125,11 @@ Feature: Saving and loading
     In: what is installed in a room of the play service after it is opened
     Test: and stopped before the room names it, leaves the room as it last stood, a purchase there made once
 
+  Scenario: One life crosses into the next country and another stays, and each is taken up in its own
+    Spec: test/two-rooms-country.test.ts
+    In: two rooms opened in one generated country
+    Test: are each in its own country once one has crossed into the next, and no command writes either again
+
   @OR-7740 @P1 @requirement
   Scenario: Two people share one authoritative private campaign remotely
     Wanted: One authenticated play-service boundary used by local JSONL, HTTP and MCP; durable explicit session ids,

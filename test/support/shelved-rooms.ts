@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { Scenarios } from '../../web/scenarios';
 import { KeptFile } from '../../src/cli/service/kept-file';
 import { PlayService } from '../../src/cli/service/play-service';
+import type { PlaySession } from '../../src/session/play-session';
 import { RoomHours } from './room-hours';
 import { RoomShelf } from './room-shelf';
 import { TownRoom } from './town-room';
@@ -44,11 +45,13 @@ export class ShelvedRooms {
   async revision(sessionId: string): Promise<number> {
     return (await this.call('observe', { sessionId }) as { revision: number }).revision;
   }
-  // The live game, written out whole as every room was before.
-  live(id: string): string {
-    const live = Reflect.get(this.service, 'live') as Map<string, { runner: { session: { checkpoint(): unknown } } }>;
-    return JSON.stringify(live.get(id)!.runner.session.checkpoint());
+  // The game a room holds, once anything has been asked of it.
+  session(id: string): PlaySession {
+    const live = Reflect.get(this.service, 'live') as Map<string, { runner: { session: PlaySession } }>;
+    return live.get(id)!.runner.session;
   }
+  // The live game, written out whole as every room was before.
+  live(id: string): string { return JSON.stringify(this.session(id).checkpoint()); }
   // While this is done, the first write of each file named so stops with half of its text on the disk, as the service
   // ending there leaves it.
   async stopped(at: RegExp, work: () => Promise<unknown>): Promise<unknown> {
