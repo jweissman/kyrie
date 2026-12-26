@@ -504,3 +504,9 @@ Feature: Paintings and portraits
     How: Likeness.read asks LikenessWords.years, as the sitters do; the census before and after; likenesses in kept
       traces move
     Status: open (28 Dec)
+
+  @CP-03 @P3 @requirement
+  Scenario: A bone flute and betony have a plate of their own
+    Wanted: Missing plates: bone flute, bronze mirror, cloak, betony; new kinds show an empty square | E95, E72 (betony), M19-145
+    Status: open · progress (19 Nov, re-checked): a cloak plate and mirror plates now exist (web/reader/paintings/gear/cloak.webp, gear/mirror.webp, valuables/hand_mirror.webp). Remains: no plate for a bone flute or betony by name; the owner's art to add
+    When: later, aesthetic
