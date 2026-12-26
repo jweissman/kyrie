@@ -63,8 +63,8 @@ describe('an undertaking held to from the page', () => {
 
 // A favour is no aim (ProcessAsks): answered, its answer done, and what comes of it hours after.
 describe('a favour answered', () => {
-  const town = `Place green "the green" is room at 1, 0 outdoors.
-    Place moor "the moor" is room at 2, 0 outdoors.
+  const town = `Place green "the green" is room outdoors.
+    Place moor "the moor" is room outdoors.
     Passage lane "the lane" is path between green and moor taking 10 minutes.
     Person hob "Hob Ware" at green { Role "a drover". Ancestry human. Calling warrior. Level 2. Peaceable. Pronouns he. }
     Company party "You" of 1 at green. Initially Set quantity(party, gold) to 9.

@@ -57,9 +57,9 @@ describe('an aim whose room in no site a keeper met bars', () => {
 // Nor on one that stands where the company does (OR-11541). A warrior of s8 stood before Levan, to whom she had carried
 // a sealed letter for eleven days, and was told that the way to him was held; the letter was on no row led.
 const letter = `
-  Place hamlet "Marshland" is settlement at 0, 0.
-  Place stones "the old stones" is room within hamlet at 0, 0 outdoors.
-  Place road "the road" is room within hamlet at 1, 0 outdoors.
+  Place hamlet "Marshland" is settlement.
+  Place stones "the old stones" is room within hamlet outdoors.
+  Place road "the road" is room within hamlet outdoors.
   Passage lane "the lane" is path between road and stones.
   Person levan "Levan" at stones { Role "a merchant". Ancestry human. Peaceable. }
   Person watch "the reeve's men" at stones { Role "the reeve's men". Ancestry human. Calling warrior. Numbers 6. Level 5. }

@@ -3,6 +3,7 @@ import { Processes } from '../process';
 import { AimAdvances } from './aim-advances';
 import { AimAnswer, type Answer, type Said } from './aim-answer';
 import { AimAside } from './aim-aside';
+import { WaysOfAim } from './ways-of-aim';
 import type { AimCase } from './aim-case';
 import { AimGold } from './aim-gold';
 import { AimInstead } from './aim-instead';
@@ -104,7 +105,7 @@ export class AimLed {
     // stair up barred and dark, the gold had gone to the crypt and back nine times, nothing marked).
     const bare = c.acts.length > 0 && c.acts.every(a => a.why === 'way'), barred = c.lead.source === 'barred';
     // What bars the way is said for the bar it is, here or from before it (AimStops.before).
-    const bar = barred ? AimAside.bar(c.campaign, { thing: c.lead.next[0]!, at: c.here }, tried) : c.stops.before();
+    const bar = barred ? WaysOfAim.bar(c.campaign, { thing: c.lead.next[0]!, at: c.here }, tried) : c.stops.before();
     return AimAnswer.stands(bare ? WayPast.townward(c.campaign, c.at) : c.acts,
       bar && !barred ? c.stops.still(bar) : AimAside.frontier(c.campaign, c.here, c.lead, tried),
       { stop: { held: false, ...bar ? { bar } : {} } });

@@ -8,11 +8,11 @@ import { Tiny } from '../support/tiny';
 const horizon = ['inhabitants', 'probing', 'belongings'] as const;
 const words = ['tin', 'lead', 'brass', 'iron', 'pewter'];
 const town = `
-  Place town "Linger" is settlement at 0, 0.
-  Place green "the Green" is room within town at 0, 0 outdoors.
-  Place end "the bridge end" is room within town at 1, 0 outdoors.
-  Place mill "the mill" is site at 1, 0.
-  Place yard "the mill yard" is room within mill at 0, 0 outdoors.
+  Place town "Linger" is settlement.
+  Place green "the Green" is room within town outdoors.
+  Place end "the bridge end" is room within town outdoors.
+  Place mill "the mill" is site.
+  Place yard "the mill yard" is room within mill outdoors.
   Passage path "the bridge path" is path between green and end.
   Passage bridge "the bridge" is bridge between end and yard.
   Thing gap "the gap in the bridge" on bridge is scenery {
@@ -30,12 +30,12 @@ const town = `
   Company party "You" of 1 at green.
   Goal worked(party).`;
 const springs = `
-  Place fell "the fell" is room at 0, 0 outdoors.
-  Place lake "Palelake" is site at 1, 0.
-  Place stair "the long stair" is room within lake at 0, 0 underground.
-  Place hall "the pillared hall" is room within lake at 1, 0 underground.
-  Place niche "the wheel-room" is room within lake at 1, 1 underground.
-  Place head "the spring-head" is room within lake at 2, 0 underground.
+  Place fell "the fell" is room outdoors.
+  Place lake "Palelake" is site.
+  Place stair "the long stair" is room within lake underground.
+  Place hall "the pillared hall" is room within lake underground.
+  Place niche "the wheel-room" is room within lake underground.
+  Place head "the spring-head" is room within lake underground.
   Passage way_in "the square doorway" is doorway between fell and stair.
   Passage foot "the foot of the stair" is steps between stair and hall.
   Passage ledge "the ledge" is passage between hall and niche.

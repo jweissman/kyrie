@@ -7,14 +7,14 @@ import { AimGrown } from '../../src/presentation/aim-grown';
 // that is so no longer (OR-11543): three led lives of fourteen had come back to the undertaking they chose, one of them
 // with its friend beside it for seventy moves.
 const country = `
-  Place town "Holm" is settlement at 0, 0.
-  Place yard "the yard" is room within town at 0, 0 outdoors.
-  Place smithy "the smithy" is room within town at 1, 1 indoors.
-  Place loft "the smithy's loft" is room within town at 1, 2 indoors.
-  Place barrow "the barrow" is site at 2, 0.
-  Place mouth "the barrow's mouth" is room within barrow at 2, 0 outdoors.
-  Place hall "the hall of bones" is room within barrow at 2, 1 indoors.
-  Place pit "a pit in the hills" is room at 5, 5 outdoors.
+  Place town "Holm" is settlement.
+  Place yard "the yard" is room within town outdoors.
+  Place smithy "the smithy" is room within town indoors.
+  Place loft "the smithy's loft" is room within town indoors.
+  Place barrow "the barrow" is site.
+  Place mouth "the barrow's mouth" is room within barrow outdoors.
+  Place hall "the hall of bones" is room within barrow indoors.
+  Place pit "a pit in the hills" is room outdoors.
   Passage smithy_door "the smithy door" is door between yard and smithy.
   Passage ladder "the ladder" is stair between smithy and loft.
   Passage track "the track to the barrow" is path between yard and mouth.

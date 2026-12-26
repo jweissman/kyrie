@@ -70,7 +70,7 @@ describe('gold on through a site\'s rooms been to', () => {
   // black pool, s0's warrior was led by nothing there, the pit of bones the first of her rows, and fell in it.
   it('leads back to the rest of the site from before what is beyond the company, to a room further in than any it knows', async () => {
     const t = await Tiny.start(hold().replace('  Company party', `
-  Place pit "the pit" is room within hold at 1, 2 underground. Place den "the den" is room within hold at 1, 3 underground.
+  Place pit "the pit" is room within hold underground. Place den "the den" is room within hold underground.
   Passage chute "the chute" is shaft between crack and pit. Passage gap "the gap" is path between pit and den.
   Person bears "the bears" at pit { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair pit. }
   Company party`).replace('when not brought(jar) toward jar', 'when not been(party, den) toward hold'),

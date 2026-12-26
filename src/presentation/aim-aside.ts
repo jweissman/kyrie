@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Entity, type Objective, EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
+import { type Objective, EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { PlayerRevision } from './player-revision';
 import type { Screen } from './screen-types';
 import { Promotion, type Candidate } from './promotion';
@@ -23,9 +23,8 @@ import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
 import { AimDemand } from './aim-demand';
 import { AimHurt } from './aim-hurt';
-import { AimStand, type AimWays, type Standing } from './aim-stand';
-import { type Bar, LedAgain, type Stop } from './led-again';
-import { Processes, WayBars } from '../process'; import { FictionalTime } from '../time';
+import { AimStand, type Standing } from './aim-stand'; import { WaysOfAim } from './ways-of-aim';
+import { Processes } from '../process'; import { FictionalTime } from '../time';
 
 type Waited = NonNullable<NonNullable<CampaignView['following']>['waited']>[string];
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
@@ -214,39 +213,8 @@ export class AimAside {
   }
   // The aim's Stand where the company stands (AimStand, OR-8751), each of its readings this class's, made when asked.
   static standing(campaign: CampaignView, screen: { place: { id: string } }, lead: AimLead): AimStand {
-    return new AimStand(AimLeading.stand(campaign, screen), lead, this.ways(campaign, screen.place.id, lead),
+    return new AimStand(AimLeading.stand(campaign, screen), lead, WaysOfAim.of(campaign, screen.place.id, lead),
       AimAside.standingOf.bind(AimAside, campaign));
-  }
-  private static ways(campaign: CampaignView, here: string, lead: AimLead): AimWays {
-    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), led = LedAgain.of(campaign);
-    const { byId } = EntityIndex.of(campaign.module.entities);
-    return { name: CompanySenses.label.bind(CompanySenses, campaign), been: been.has.bind(been),
-      within: KnownWays.within.bind(KnownWays, byId),
-      from: AimLeading.along.bind(AimLeading, campaign, lead), falls: Guarded.fallOn.bind(Guarded, campaign),
-      over: this.over.bind(this, campaign, lead), called: this.called.bind(this, campaign, byId, here),
-      stopped: this.stopped.bind(this, campaign, led) };
-  }
-  private static over(campaign: CampaignView, lead: AimLead, from: string): string[] {
-    const to = CompanyRecall.where(campaign, lead.next[0]!) ?? lead.next[0]!;
-    return to === from ? [] : AimLeading.toward(campaign, from, to);
-  }
-  private static called(campaign: CampaignView, byId: Map<string, Entity>, here: string, place: string):
-    string | undefined {
-    const site = SiteOutsides.siteOf(byId, place);
-    return site && CompanySenses.label(campaign, SiteOutsides.siteOf(byId, here) === site ? place : site);
-  }
-  // What barred the way there stands no more once the company has what opens it.
-  private static stopped(campaign: CampaignView, led: LedAgain, place: string): Stop | undefined {
-    const stop = led.stopped(place), bar = stop?.bar;
-    return bar && !bar.works && this.opens(campaign, bar.thing) ? undefined : stop;
-  }
-  // A bar where it stands, and whether anything can be done to it: an act here names it (tried), or the company has
-  // what opens it and not yet the way of it.
-  static bar(campaign: CampaignView, bar: Bar, tried: boolean): Bar {
-    return tried || this.opens(campaign, bar.thing) ? { ...bar, works: true } : bar;
-  }
-  private static opens(campaign: CampaignView, thing: string): boolean {
-    return !!WayBars.opening(campaign, campaign.playerActor ?? 'party', thing)?.able;
   }
   private static standingOf(campaign: CampaignView, kind: keyof Standing, stand: Stand, lead: AimLead):
     Standing[keyof Standing] {

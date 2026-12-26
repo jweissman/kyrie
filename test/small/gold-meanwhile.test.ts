@@ -29,7 +29,7 @@ const at = async (more = '') => {
   return t;
 };
 // Someone at the inn looking for work, never met, and the telling of it.
-const told = `Place inn "the inn" is room within town at 0, 1 indoors.
+const told = `Place inn "the inn" is room within town indoors.
   Passage inn_door "the inn door" is door between yard and inn.
   Person nell "Nell" at inn { Role "a soldier". Ancestry human. Calling warrior. Peaceable. }
   Initially Assert willing(nell, party). Initially Set hire(nell) to 4.
@@ -47,8 +47,8 @@ describe('an aim beyond the company as it stands', () => {
   }, 30000);
   // Its own site first (OR-11621): in three led lives of twenty, its hands hired and still too few, an undertaking had
   // been set aside for work elsewhere with rooms of its site known of, open and never seen.
-  const side = `Place robing "the robing-room" is room within barrow at 3, 0 indoors.
-    Place nook "the bone-nook" is room within barrow at 3, 1 indoors.
+  const side = `Place robing "the robing-room" is room within barrow indoors.
+    Place nook "the bone-nook" is room within barrow indoors.
     Passage arch "the low arch" is door between mouth and robing. Passage slot "the slot" is door between mouth and nook.`;
   // The dead met in their hall and left there: the aim waits.
   const met = async (more: string) => {
@@ -67,7 +67,7 @@ describe('an aim beyond the company as it stands', () => {
     expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
   }, 30000);
   it('leads to no room past what is beyond the company, and to whoever would come before any', async () => {
-    const past = `Place crypt "the crypt" is room within barrow at 2, 2 indoors. Passage steps "the steps" is stair between hall and crypt.`;
+    const past = `Place crypt "the crypt" is room within barrow indoors. Passage steps "the steps" is stair between hall and crypt.`;
     expect(gold(await met(`${past} ${ask}`))).toEqual(['Resolve to ask at the smithy']);
     expect(gold(await met(`${side} ${told}`))).toEqual(['Enter Holm']);
   }, 30000);
@@ -103,13 +103,13 @@ describe('an aim beyond the company as it stands', () => {
   // Other work near before far (OR-11544): told at the barrow that it wants more hands, a company had been sent first
   // of all to ask after the Lull. The yard and all about it are in one hex here, a mill in the next, the map had.
   it('leads to work in this country before work that leads out of it, whichever was held first', async () => {
-    const lands = country.replace('Place town "Holm" is settlement at 0, 0.', `Place region "the Fells" is region.
-      Place t0 "the fell" is wilderness within region at 0, 0. Place t1 "the far fell" is wilderness within region at 1, 0.
-      Place town "Holm" is settlement within region at 0, 0.
-      Place farm "Farmill" is settlement within region at 1, 0. Place mill "the mill" is room within farm at 0, 0 outdoors.
+    const lands = country.replace('Place town "Holm" is settlement.', `Place region "the Fells" is region.
+      Place t0 "the fell" is wilderness within region. Place t1 "the far fell" is wilderness within region.
+      Place town "Holm" is settlement within region.
+      Place farm "Farmill" is settlement within region. Place mill "the mill" is room within farm outdoors.
       Passage out "the town's end" is path between yard and t0. Passage over "the fell road" is path between t0 and t1.
       Passage up "the mill lane" is path between t1 and mill.`)
-      .replace('is site at 2, 0', 'is site within region at 0, 0');
+      .replace('is site', 'is site within region');
     const far = 'Objective mill when not heard(party) toward mill "Ask at {mill}.".';
     const led = async (more: string) => {
       const t = await Tiny.start(lands.replace('Goal false.', `${more} Goal false.`), { party: [{ name: 'Tam', raceId: 'human',
