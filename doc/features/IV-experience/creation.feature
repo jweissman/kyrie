@@ -872,3 +872,9 @@ Feature: Character creation
     Spec: test/small/first-spells-chosen.test.ts
     In: a caster's first spells
     Test: let every school and every god attack, defend and do something outside a fight, by its own art too
+
+  @OR-9210 @P2 @direction
+  Scenario: Tethys has callings and perks of its own, conceived top down
+    Wanted: Tethys's callings and perks designed top down, six or seven (a combat telepath, a mechatronist, a programmer-at-arms…), conceived in their own right, then portraits commissioned by the owner; its peoples panhuman, with uplifted animal-folk and the Quen (proto-elves, engineered for biological immortality) | the owner, 21 December (asks/2026-12-16-tethys-counterpoint.md)
+    Status: open (21 Dec): direction, with OR-9207's design
+    When: M22-beta, World

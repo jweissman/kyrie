@@ -816,3 +816,15 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
     Test: asks a fight as every dress does: Engage or Flee first, then the blow and what would do most, by name
+
+  @OR-9208 @P2 @direction
+  Scenario: The Spectrum's constraints are used, not suffered
+    Wanted: The Spectrum's constraints used, not suffered: visual patterns for backgrounds, statics and overlays; TV-style compositions of portraits | the owner, 21 December (asks/2026-12-16-tethys-counterpoint.md)
+    Status: open (21 Dec): direction, with OR-9207's design
+    When: M22-beta, World
+
+  @OR-8693 @P2 @requirement
+  Scenario: Tethys is played in the Spectrum from the door
+    Wanted: Tethys played and looked at in the Spectrum from the door (split from OR-8691): the door's way into it now asks the Spectrum (?client=spec), and nothing has yet walked Tethys in that client: its title, its first scene and a talk at 1280 and 390, and test/world-door-browser taking the door's plate into it | the owner's play, 17 December, evening (asks/2026-12-17-playtest-title-tethys.md)
+    Status: open (17 Dec); 17 Dec, looked at: its first scene (Halcyon's docking ring) drawn in the Spectrum at 1280 and 390 by the door's address, no page error; a talk and the browser spec left
+    When: M22-beta, Game

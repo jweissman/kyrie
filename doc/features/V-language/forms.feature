@@ -1479,3 +1479,9 @@ Feature: Authoring forms and their lint
     Wanted: The scene script's speech convention forces "(CONT'D)" on a talk's first line whenever the prose left it untagged ("WENNA (CONT'D). Wenna Hale…"): the script cannot say "untagged" plainly, so raised lines read wrong | the raise builder (raise-1214, 8 December)
     Status: open (8 Dec)
     When: M22-beta, Instruments
+
+  @OR-2110 @P2 @requirement
+  Scenario: A declared verb is looked up by its head, so reading does not slow as verbs move
+    Wanted: A sentence of a declared verb is dearer to read than its grammar alternative was: the generic verb phrase (`VerbCall = ident VerbWord*`) matches Deal's and Heal's 138 catalog sentences in 33–37 ms where their alternatives took 25 (the least of 41 passes, 28 November), and the 329 census sentences parse in 102–111 ms where they took 92–101; the binding itself (VerbIndex.match) is 0.2 ms for 157 clauses. Neither a lexical phrase (`verbText`) nor trying the declared verbs before the grammar's words moved it. Wanted, the design's indexed head (typed-vocabulary.md, "Parse cost"): a verb's head looked up once and its phrase template compiled, so that compilation does not regress as verbs move | verbs-1128, OR-1332's parse cost measured before and after each verb
+    Status: open (28 Nov): measured with the census's own sentences, warm, in process; the world's start is not measured
+    When: M22-beta, Instruments

@@ -294,3 +294,9 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       homecoming (scripts/quantity/earnings.ts), the buying, and the act the thing made possible
     Status: open (25 Dec): of a hundred lives, 69 can buy a new ware at their second homecoming, where 75 is asked
     When: M22-gamma, World
+
+  @OR-10693 @P3 @requirement
+  Scenario: The world gate reads a life that speaks before it fights
+    Wanted: The careful lives speak only to what could kill them. They attack 139 times and use words seven times, though words are offered at the top of the page to every band that hears them; made to speak first, the same lives attack 92 times, go as deep, and bring home less coin and more experience | talk-1228, 28 December (the eleven careful lives, five expeditions each)
+    Status: open (28 Dec): acceptance: the world gate reads a life that speaks before it fights beside the one that fights first
+    When: M22-beta, Instruments

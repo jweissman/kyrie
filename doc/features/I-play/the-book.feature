@@ -192,6 +192,7 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       something similar; and there's similar strange prose throughout really but especially in classes ('They fear the
       large ones' for the mage description but completely unclear what the referent is!)" | the owner, 25 December
       (asks/2026-12-25-encyclopedia-anatomy.md)
+    Status: open (25 Dec); 26 Dec (triage): both lines quoted are mended (test/small/encyclopedia-coin holds the coin's); the sweep of the rest of the books is what is left
     When: M22-beta, World
 
   @OR-11474 @P3 @requirement

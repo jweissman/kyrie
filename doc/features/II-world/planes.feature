@@ -49,3 +49,9 @@ Feature: The planes
       and the spec holds every one of the twelve outer planes under a law (mutation: the Abyss's law taken out fails
       it). Not done: the integration case through a generated world and the House of Doors
     When: M21, rules
+
+  @OR-9207 @P2 @direction
+  Scenario: Tethys is conceived again as the fast counterpoint
+    Wanted: Tethys reconceived as Westernesse's fast counterpoint: in medias res, clipped dialogue, almost no narration; autocombat steered by squad-wide orders and enhanced abilities; missions on enemy outposts; the hero's path (a Sprinter-class scanship, the ultrawave, a companion aboard, an anomaly, a call back to HQ) worked backwards from the teleplay | the owner, 21 December (asks/2026-12-16-tethys-counterpoint.md)
+    Status: open (21 Dec): direction; a design document first, the teleplay first
+    When: M22-beta, World

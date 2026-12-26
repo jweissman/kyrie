@@ -21,6 +21,9 @@ describe('the first page of each of the eight original origins', () => {
     const stories = new Set(placements.map(p => p.scenario));
     const start = (seed: string, origin: string) => PlayTool.start(PlayTool.parse(
       ['--earned', '--world', seed, '--origin', origin, '--as', 'human/thief/Haze']));
+    // The drover's errand on the reference country, which no creation offers, begins by its name (OR-2426: "Unknown
+    // export s1_ud").
+    expect((await start('s0', 'kin')).journey.session.campaign.world.one('at', 'party')).toBeTruthy();
     for (const origin of ['debt', 'kin', 'herbs', 'order', 'wanderer', 'map', 'lost', 'courier']) {
       // A missing father needs the drover, and a sick child needs the fever. Check the refusal
       // where the story is absent, then actually pursue that premise in a country that holds it.

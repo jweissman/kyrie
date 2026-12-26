@@ -126,3 +126,9 @@ Feature: Playing in the terminal
       (asks/2026-12-23-found-in-transcripts.md)
     Status: open (28 Dec)
     When: M23, Game
+
+  @TB-12 @P2 @requirement
+  Scenario: `kyrie serve` is folded into the runner and retired
+    Wanted: One resolution from the glance to doable rows (Doable.of), replacing Runner.within/way/keyed, Terminal.led/way and AutoplayRun.led's `#talk` slicing (WD-15's talk/topic gap); `bin/kyrie serve` folded into the runner (checkpoint, resume, card) and retired (mission-22/audit/threads.md §1–2)
+    Status: open · progress (19 Nov, closure review): one presenter for the runner, the terminal, autoplay and the page: Doable read by each, test/small/one-projection.test.ts:46-62 (the four led alike, pressed alike) … Open: bin/kyrie serve was to be folded into the runner and retired, but stands (src/cli/kyrie.ts:89, src/cli/serve.ts) and builds its own view of the led acts from Narrator.leaf's glance.acts, not Doable: a fifth presenter no spec compares
+    When: M22

@@ -77,6 +77,13 @@ describe('the sheet\'s menu', () => {
     expect(commands(company[0]!.find(s => s.id === 'tend')!.choices).filter(c => !reached.some(r => r.has(c)))).toEqual([]);
     expect([...kinds].sort()).toEqual(['field_spell', 'light_item', 'prepare_spell', 'put_item', 'transfer_item', 'unequip_item']);
   });
+  // A spell's name is a row of the menu that reads it (OR-6193: in the old spell window it could not be pressed).
+  it('reads every spell of the sheet from a row of its own', () => {
+    const mage = frame.screen.party[0]!, read = four[0]!.get('else>read')!.rows.map(r => r.id);
+    const spells = mage.sheet!.does.filter(d => ['cantrip', 'spell'].includes(d.kind) && !d.yet);
+    expect(spells.length).toBeGreaterThan(6);
+    expect(spells.filter(d => !read.includes(`act:${d.id}`))).toEqual([]);
+  });
   it('turns to the nearest page there is where the one shown is gone, a thing given away under it', () => {
     const member = frame.screen.party[0]!.id, at = (page: string) => QuestionMenu.drawn(frame, 'company', [], { member, page }).page!.id;
     expect([at('carries>a_thing_gone'), at('gone>altogether')]).toEqual(['carries', '']);

@@ -194,3 +194,9 @@ Feature: Wonders and traps
     Test: lets a warrior cast each worked wand on its intended side and spends one charge
     Status: closed (25 Dec). The table in data/catalog/implements.json feeds the catalog and the loot tiers.
     When: M23, World
+
+  @OR-9206 @P3 @requirement
+  Scenario: A lone tower is painted for any weather, and for night
+    Wanted: A lone tower painted for any sky and for night. Cloudtower's one painting (scene-lone-tower) is sunlit; since OR-9040 (defects11-1219) a site whose own paintings fit no sky shows its own with the weather set aside, a sunlit tower under rain, and at night still the land's night painting, no tower: the ruling (paintings answer the weather) wants a weather-free painting that contradicts no sky, and one for night | the lead, on defects11-1219's report, 21 December
+    Status: open (21 Dec): a commission (art): scene-lone-tower weather-free and at night, in the corpus's manner; then OR-9040's fallback narrowed to it
+    When: M22-beta, World
