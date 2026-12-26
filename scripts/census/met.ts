@@ -8,6 +8,7 @@ import { HonestPlayer } from '../../test/support/honest-player';
 // actually end up encountered in play"): lives made as the page makes one and led by the page alone (HonestPlayer), and
 // of every catalogue what each came upon. The stage after "placed", which says only that a life could (ItemPipeline).
 //   foes      kinds fought;            spells    offered in a fight's hands, offered in a place, and cast in either;
+//   fights    each fight, by the move it began at and who was fought (OR-11676: how soon a life comes to its first);
 //   beside    kinds that stood where the company stood, fought or not (an animal seen, a beast that warned);
 //   things    carried, or named by an act the page draws; deeds    the kinds of act done;
 //   places    stood in, and the sites of the country they are of; back    moves onto ground already stood on;
@@ -21,7 +22,7 @@ import { HonestPlayer } from '../../test/support/honest-player';
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
 export interface Life {
   life: string; moves: number; stopped?: string; fell?: true;
-  foes: string[]; beside?: string[]; things: string[]; places: number; back: number;
+  foes: string[]; fights?: string[]; beside?: string[]; things: string[]; places: number; back: number;
   crossed: Record<string, number>; trail: string[];
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>; unled: Record<string, number>; aimless: number;
@@ -39,7 +40,7 @@ export class Met {
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
     const beside = new Set<string>();
     const asked = new Map<string, Set<string>>(), crossed: Record<string, number> = {}, trail: string[] = [];
-    const unled: Record<string, number> = {};
+    const unled: Record<string, number> = {}, fights: string[] = [];
     let stopped: string | undefined, n = 0, back = 0, aimless = 0, last = '', led = '';
     for (; n < moves && c.running; n++) {
       const here = c.world.one('at', 'party') ?? '';
@@ -71,7 +72,10 @@ export class Met {
         const deed = /^\w+/.exec(e.action)?.[0] ?? e.action;
         deeds[deed] = (deeds[deed] ?? 0) + 1;
         for (const x of Met.named(c, e.action)) { if (Canon.abilities[x]?.spell) { fieldCast.add(x); } }
-        Met.fought(c, e.combat, foes, cast);
+        const met = new Set<string>();
+        Met.fought(c, e.combat, met, cast);
+        for (const kind of met) { foes.add(kind); }
+        if (met.size && e.combat.some(x => x.type === 'initiative')) { fights.push(`${n} ${[...met].join('+')}`); }
       }
     }
     const known = c.readout.partyIds.flatMap(id => {
@@ -79,7 +83,7 @@ export class Met {
       return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
     }).filter(a => Canon.abilities[a]?.spell);
     return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
-      foes: [...foes], beside: [...beside], things: [...things],
+      foes: [...foes], fights, beside: [...beside], things: [...things],
       places: places.size, back, crossed, trail, unled, aimless,
       sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
       known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
