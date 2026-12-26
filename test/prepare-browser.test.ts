@@ -31,7 +31,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('preparing spells', () => {
     const prepared = page.locator('.character .spells .spell-level').first();
     expect(await prepared.locator('h4').innerText()).toMatch(/level\s*\d+ of \d+ ready/i);
     // The first spell prepared, then the first of what could be in its place.
-    await driver.choose('Prepare another spell');
+    expect(await page.locator('[data-sheet="abilities"] .sheet-asked .asked').innerText()).toBe('Prepare another spell');
     await driver.click('.sheet-menu .sheet-list .choice-row, .sheet-menu .choice-row');
     const name = (await page.locator('.sheet-menu .choice-row .row-label').first().innerText()).trim();
     await driver.click('.sheet-menu .choice-row');

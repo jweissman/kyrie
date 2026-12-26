@@ -6,6 +6,7 @@ import type { CombatScreen } from '../../src/presentation/screen-types';
 import { CombatModel } from '../../src/ui/combat-model';
 import { PlaySession } from '../../src/session/play-session';
 import type { Battle } from '../../src/battle';
+import { MenuModel } from '../../src/frame/menu-model';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { Glanced } from '../support/glanced';
 import { Tiny } from '../support/tiny';
@@ -114,9 +115,14 @@ describe('the rows of a page', () => {
   });
   it('are named so on the page\'s own menu too, the spells to prepare among them', async () => {
     const t = await Rows.start(Rows.sibyl, { ...Rows.sibyl, name: 'Bran' });
-    const menu = QuestionMenu.drawn(Glanced.of(t.session).frame(), 'here', []);
-    const labels = ChoiceList.all(menu.sections).map(c => c.label);
+    const frame = Glanced.of(t.session).frame(), menu = QuestionMenu.drawn(frame, 'here', []);
+    const rows = ChoiceList.all(menu.sections), labels = rows.map(c => c.label);
     expect(labels.filter(l => /prepare other spells/i.test(l))).toEqual(['Prepare other spells', 'Bran: prepare other spells']);
+    for (const row of rows.filter(c => /prepare other spells/i.test(c.label))) {
+      const target = MenuModel.book(row.command)!;
+      const opened = QuestionMenu.drawn(frame, 'company', [], { member: target.at, page: target.page });
+      expect([opened.page?.of, opened.page?.study]).toEqual(['prepare', 'abilities']);
+    }
     expect(labels.filter(l => /Sibyl/.test(l))).toEqual([]);
   });
   it('light a torch in the dark: the player\'s own said as it is, a companion\'s by who carries it', async () => {

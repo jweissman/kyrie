@@ -198,14 +198,14 @@ export class MenuModel {
     const id = /^advance:([^/]+)/.exec(c.id)![1]!, m = screen.party.find(x => x.id === id);
     const left = m?.development?.left ?? 1;
     return { id: c.id, label: this.does(screen, m, c, `take up ${left === 1 ? 'a development' : `${left} developments`}`),
-      tone: c.tone, command: `view:company:${id}` };
+      tone: c.tone, command: `view:company:${id}#spend` };
   }
   // Spells are prepared on the caster's page, each in place of one prepared now: here it is only said that they can
   // be (play 9 found a fold three deep, "Prepare spells › In place of Bless (first-level slot) › Dark Bolt": M17-25).
   private static preparing(c: Choice, screen: Frame['screen']): Choice {
     const id = /^prepare:([^/]+)/.exec(c.id)![1]!, m = screen.party.find(x => x.id === id);
     return { id: c.id, label: this.does(screen, m, c, 'prepare other spells'), tone: c.tone, note: 'an hour each',
-      command: `view:company:${id}` };
+      command: `view:company:${id}#prepare` };
   }
   // By who does it, the player's own said as it is ("Prepare other spells": OR-10997).
   private static does(screen: Frame['screen'], m: Frame['screen']['party'][number] | undefined, c: Choice, what: string): string {

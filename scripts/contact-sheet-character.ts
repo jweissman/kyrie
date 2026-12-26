@@ -39,7 +39,7 @@ export class SheetCharacter {
       async () => {
         await d.key('Escape'); await d.key('Escape');
         const read = page.locator('.zx-rows [data-row="read"]');
-        if (!await read.count()) { await page.locator('.zx-rows [data-row="else"]').click(); }
+        while (!await read.count()) { await page.locator('.zx-rows [data-row="else"]').click(); }
         await read.click();
       });
     await page.close();

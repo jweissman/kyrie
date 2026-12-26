@@ -19,7 +19,7 @@ type Member = { name: string; raceId: string; classId: string; backgroundId?: st
 // left of it in ticks.
 type Kit = { gear: [string, boolean][]; flame?: [string, number] };
 export interface CharacterCompany { id: string; caption: string; members: Member[]; hurt?: boolean;
-  painted?: Record<string, string>; carries?: Kit }
+  painted?: Record<string, string>; carries?: Kit; development?: boolean }
 export class CharacterCompanies {
   static readonly pool: Member[] = (companies as { companies: { members: Member[] }[] }).companies
     .flatMap(c => c.members);
@@ -35,7 +35,7 @@ export class CharacterCompanies {
       members: CharacterCompanies.pool.slice(3, 6).map(m => ({ ...m, level: 2 })) },
     { id: 'five', caption: 'a company of five at act II (fourth level): the figures earned, one by an old master\'s painting',
       members: CharacterCompanies.pool.slice(6, 11).map(m => ({ ...m, level: 4 })),
-      painted: { [CharacterCompanies.pool[10]!.name]: 'adventurer' } }];
+      development: true, painted: { [CharacterCompanies.pool[10]!.name]: 'adventurer' } }];
   private static kept = new Map<string, Promise<string>>();
   static save(company: CharacterCompany): Promise<string> {
     const had = CharacterCompanies.kept.get(company.id);
@@ -47,12 +47,13 @@ export class CharacterCompanies {
   private static async made(company: CharacterCompany): Promise<string> {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'begin', campaign: 'world', seed: 's0', party: company.members });
-    if (company.hurt || company.painted || company.carries) {
+    if (company.hurt || company.painted || company.carries || company.development) {
       const held = host as unknown as { session: PlaySession }, kept = held.session.checkpoint(), save = kept.save;
       const laid = company.hurt ? [['poisoned', 'weary'], ['bleeding', 'fevered']] : [];
       save.creatures.filter(c => company.members.some(m => m.name === c.name)).forEach((c, i) => {
         const painting = company.painted?.[c.name];
         if (painting) { c.likeness = painting; }
+        if (i === 0 && company.development) { c.state.advances = { spells: 0, ...c.state.advances, qualities: 1 }; }
         if (i === 0 && company.carries) { CharacterCompanies.kit(c, company.carries); }
         const on = laid[i] ?? [];
         if (!on.length) { return; }
