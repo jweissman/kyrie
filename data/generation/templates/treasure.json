@@ -3,7 +3,7 @@
   "__no_id": true,
   "_epic": "=1d100 > 95",
   "tier": "=defined('tier') ? #tier : (#_epic ? oneOf(major, grand, legendary) : oneOf(basic, negligible, minor))",
-  "key": "=defined('loose') ? lookup(looseTreasure, #tier) : lookup(treasure, #tier)"
+  "key": "=lookup(treasure, #tier)"
  },
  "gemstone": {
   "__no_id": true,

@@ -44,8 +44,8 @@ export class Stones {
   // Orsino's loot of a tier: what was left lying in a room by those who came after the makers.
   static loot(tier: string, key: string): string | undefined {
     try {
-      const stock: Record<string, string | boolean> = new Draw(`${key}:implements`).chance(0.2) ? { tier } : { tier, loose: true };
-      const kind = (new Content(`${key}:loot`).generate('loot', stock) as { key: string }).key;
+      const stock = new Draw(`${key}:implements`).chance(0.2) ? tier : `loose_${tier}`;
+      const kind = (new Content(`${key}:loot`).generate('loot', { tier: stock }) as { key: string }).key;
       return LootTables.unnamable.has(kind) ? undefined : kind;
     }
     catch (error) { if (/No matching options/.test(String(error))) { return undefined; } throw error; }

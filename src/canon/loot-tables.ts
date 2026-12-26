@@ -40,8 +40,8 @@ export class LootTables {
   // Deal wands and rings separately in a deep. Adding a grade to a ring leaves the draws of grave goods alone.
   private static readonly loose = LootTables.groups(LootTables.files.filter(f => f !== worked.items));
   static table(): Record<string, unknown> {
-    return { treasure: { discriminator: 'tier', groups: this.tiers },
-      looseTreasure: { discriminator: 'tier', groups: this.loose } };
+    const loose = Object.fromEntries(Object.entries(this.loose).map(([tier, kinds]) => [`loose_${tier}`, kinds]));
+    return { treasure: { discriminator: 'tier', groups: { ...this.tiers, ...loose } } };
   }
   // Kinds a country cannot name, the shared rules taking their names for a parameter (Put {cargo} in {box}): a world
   // that placed Orsino's box would not compile ("Parameter shadows entity box"). Kept in the table, so that its draws

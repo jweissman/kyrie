@@ -22,12 +22,11 @@ describe('a generated world', () => {
     }, 300000);
   }
   it('has a wonder whose power cannot be run met without failing', async () => {
-    const w = await WorldAssembler.assemble('s0', NodeBundleSource.shared,
+    const seed = 'a1', w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
-    const s = await PlaySession.start(w.path, 's0', w.source);
+    const s = await PlaySession.start(w.path, seed, w.source);
     const c = s.campaign as unknown as { world: { apply(c: Change[]): unknown }; commit(w: unknown): void };
-    // On s0, which draws the symbols (a1 did, until the sculpture joined the wonders drawn from). Wherever the world
-    // has set its symbols: the room moves as Orsino's wonders are drawn.
+    // With the maze, portrait and still fountain in the draw, a1 has the symbols again. Follow them to their room.
     // The symbols themselves, not their power (region__wonder_arcane_symbols_power, declared before them).
     const symbols = s.campaign.module.entities.find(e => /^region__wonder_arcane_symbols(_\d+)?$/.test(e.id))!.id;
     const room = s.campaign.world.one('at', symbols)!;

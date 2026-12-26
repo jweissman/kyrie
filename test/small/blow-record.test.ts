@@ -86,8 +86,8 @@ describe('a long fight\'s shown telling', () => {
     const was = FightRecord.rewritten;
     {
       const seed = 'long:5', s = scenario(seed, 5);
-      // Five times their hit points (three, until toughness took no harm off a blow: OR-11016).
-      for (const f of s.combatants) { f.maxHp *= 5; f.hp = f.maxHp; }
+      // Give the fighters enough life for a hundred frames even with the opening volleys of spells.
+      for (const f of s.combatants) { f.maxHp *= 7; f.hp = f.maxHp; }
       const battle = new Battle(s, seed, 600);
       let shown: { n: number; text: string }[] = [], frames = 0;
       // Drawn as the page draws it, at each of the company's turns and as it ends.
