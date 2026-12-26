@@ -1,11 +1,10 @@
 Module season "Hold One Season" {
   // The Ghessil Uplands as a country beyond a march: the company that comes into the Shift Market is the world's own.
-  Entity party: group "Your company".
-  Relation paid(group).
-  Event dagny_pays near dagny when (travelsWith(garret, party) or following(garret, party)) and offered(dagny, party) and at(party, mutual_hall) and not paid(party) "Dagny looks at Garret for a long moment, and then at you. She unlocks the box under the board and counts fourteen crowns onto the table. 'I keep my word,' she says. 'Sit him by the fire before he falls down.'" then {
-    Assert paid(party). Assert cameUp(garret). Increase quantity(party, gold) by 14. }
-  Event crew_brought_him_placed near dagny when at(garret, mutual_hall) and not broughtBy(garret, party) and at(party, mutual_hall) "Garret is by the hall fire with a blanket round him and a bowl in his hands, and the crew who brought him up are drinking. Dagny does not look at you.".
-  Objective find_garret_placed when not cameUp(garret) and asleep(garret) toward dagny by mutual_yard "Garret, a cutter of the Mutual, is held in an open granary vault under Quell. Dagny will pay fourteen crowns if you bring him up.".
+  Entity party: group "Your company". Relation paid(group).
+  // The job is asked for at the hall; then the way after Garret is the crew's own.
+  Objective find_garret_placed when not cameUp(garret) and asleep(garret) and not offered(dagny, party) toward dagny by mutual_yard "Garret, a cutter of the Mutual, is held in an open granary vault under Quell. Dagny will pay fourteen crowns if you bring him up.".
+  Objective fetch_garret_placed when not cameUp(garret) and asleep(garret) and not dragged(garret) and offered(dagny, party) toward garret by well_head "The crew goes down by the North Well, to the ninth vault of the granaries. Get Garret out of the light.".
+  Objective wait_garret_placed when not cameUp(garret) and asleep(garret) and dragged(garret) toward party "Garret lies in the Granary Ring, coming round slowly. It will be hours before he can walk.".
   // ── What is said of the Uplands in the country behind them, once the plateau's question is settled ───────────────────
   Entity word: fact "What is said of the Ghessil Uplands in the country behind them.".
   Entity word_covered: fact "What is said there of the Pit covered.".

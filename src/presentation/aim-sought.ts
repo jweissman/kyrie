@@ -1,0 +1,35 @@
+import { type Entity, type Module, EntityIndex, Spatial } from 'kyr-lang';
+import type { ProcessTarget } from '../process';
+import { CompanySenses } from './company-senses';
+import type { Stand } from './stand';
+
+// Someone an aim is toward, by the way its author says they are gone in after (`toward garret by well_head`): the site
+// they lie in, and whether they are found (see AimLeading).
+export class AimSought {
+  // The site a place is in; or, under the ground with no site over it, the ground under the place it is within: the
+  // rooms under a town are one site to what an aim waits on there (the first quarter hour's census, 19 November: the
+  // undercroft's flag waiting on letters cut in the drain and the ossuary, and the gold had gone back and forth
+  // between the undercroft and the charnel passage, each place's lead by a different reading).
+  static site(byId: Map<string, Entity>, id: string): string | undefined {
+    const line = Spatial.ancestry(byId, id), site = line.find(e => e.space?.kind === 'site')?.id;
+    const under = byId.get(id)?.space?.shelter === 'underground' ? line[1]?.id : undefined;
+    return site ?? (under && `${under}:under`);
+  }
+  static level(byId: Map<string, Entity>, id: string): string | undefined {
+    return Spatial.ancestry(byId, id).find(e => e.space?.kind === 'level')?.id;
+  }
+  // The site its author has put whoever it is toward in, not yet found (known: where the company knows them to be),
+  // come to by the way its author says: gone into, or its way in stood at. Its unseen rooms, or what bars the way in,
+  // are the step, never the way back (under Quell after Garret, every room had said that the way back to the well was
+  // shut, and at the well nothing: OR-11775).
+  static comeTo(module: Module, stand: Stand, t?: ProcessTarget, known?: string): string | undefined {
+    if (!t?.subject || !t.routeTo || known) { return undefined; }
+    const { byId } = EntityIndex.of(module.entities), lies = CompanySenses.kept(module, t.subject);
+    const site = lies && this.site(byId, lies);
+    return site && (stand.here === t.routeTo || this.site(byId, stand.here) === site) ? site : undefined;
+  }
+  // Whether whoever its author says it is toward is with the company now.
+  static found(stand: Stand, t?: ProcessTarget, known?: string): boolean {
+    return t?.source === 'authored' && !t.actionAt && known === stand.here;
+  }
+}

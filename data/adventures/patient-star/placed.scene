@@ -15,6 +15,11 @@ DAGNY. He is not dead. He is standing in there with his hand out, the way you'd 
 DAGNY. Bring him up. The hall pays fourteen crowns the day Garret walks into this room on his own feet. The crew goes down when it has the felt, in three days or four. Go with them, or go down alone and before them, I don't care which. Only bring him up.
 (Assert offered(dagny, actor).)
 ---
+EVENT dagny_pays when (travelsWith(garret, party) or following(garret, party)) and offered(dagny, party) and at(party, mutual_hall) and at(dagny, mutual_hall) and not paid(party)
+*Dagny looks at Garret for a long moment, and then at you. She unlocks the box under the board and counts fourteen crowns onto the table.*
+DAGNY. I keep my word. Sit him by the fire before he falls down.
+(Assert paid(party).) (Assert cameUp(garret).) (Increase quantity(party, gold) by 14.)
+---
 EVENT word_old when plateauSettled(ghessil) and not stale(word)
 (Assert stale(word).)
 ---

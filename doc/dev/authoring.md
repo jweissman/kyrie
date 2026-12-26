@@ -226,7 +226,9 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   told each time, or in the words it has for `again`.
 - `Observe` is what a place shows while its condition holds; `teaches` makes seeing it knowing it. A sign is told
   each time it holds; ambience is told the first time.
-- `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead). One that
+- `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead). For someone
+  not yet found, say by where they are gone in after (`toward garret by well_head`): the page leads there, then through
+  the rooms not yet seen, to where they are. A long errand is several aims, each with its own place. One that
   only waits, on a day or on the company's own nights, is `toward party`: it leads nowhere till there is somewhere, and
   the page says that it waits, and until when where the clock or the story's own count of days gives it. Condition
   aims on what the company *knows*, never on what happened out of its sight.

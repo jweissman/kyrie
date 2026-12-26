@@ -28,7 +28,8 @@ Module season "Hold One Season" {
   Observe square_hook at square when not dark() and kin(party, garret) and not offered(dagny, party) "Across the square the Mutual's yard gate stands open, and Dagny Ferrow's chalk-board inside has your name on it with twenty-eight crowns beside. She has sent for you twice. Your uncle Garret has stood eleven months in the light at Tamaun, and the Mutual means to go down for him in three days or four.".
   Observe square_night at square when dark() "The square is empty but for the dusk crew coming in, hoods back, grey in the face. Somebody coughs, dry and short, and does not stop for a while.".
   Observe yard_scene at mutual_yard when true "The Mutual's yard: sledges up on their ends against the wall, grit-sacks, coils of rope, and a trough of grey water where the cutters wash the glitter off their hands.".
-  Observe hall_scene at mutual_hall when true "A long room with a hearth at one end and the Mutual's tally-boards along the wall: crews, shifts, debts, chalked and rubbed out and chalked again. Your own name is up there, with a number beside it.".
+  Observe hall_scene at mutual_hall when true "A long room with a hearth at one end and the Mutual's tally-boards along the wall: crews, shifts, debts, chalked and rubbed out and chalked again.".
+  Observe hall_owed at mutual_hall when kin(party, garret) "Your own name is up there, with a number beside it.".
   Observe ward_scene at ward when true "Twenty beds, eighteen of them full. The cough here is the same cough as the square's, only slower.".
   Observe weighing_scene at weighing when true "The Glass Office's yard, in what were the Company's yards: scales, a stamp-table, blocks of clear stone stacked under red cloth, and a board by the gate that says LICENCES DRAWN FIRST OF THE MONTH.".
   Observe well_scene at well_head when true "The North Well is a round head of old cut stone, older than the town, with a stair going down inside it to the water.".
@@ -134,8 +135,9 @@ Module season "Hold One Season" {
   Event dagny_keeps_word near dagny when (travelsWith(garret, party) or following(garret, party)) and offered(dagny, party) and at(party, mutual_hall) and not forgiven(party) and kin(party, garret) "Dagny looks at Garret for a long moment, and then at you. She takes the rag off its nail and rubs out the number beside your name on the board, and chalks in another, half the size. 'Fourteen crowns,' she says. 'I keep my word. Sit him by the fire before he falls down.'" then {
     Assert forgiven(party). Assert cameUp(garret). Decrease owes(party, dagny) by 14. }
   Relation broughtBy(group, group).
-  Event crew_brought_him near dagny when at(garret, mutual_hall) and not broughtBy(garret, party) and at(party, mutual_hall) and kin(party, garret) "Garret is by the hall fire with a blanket round him and a bowl in his hands, and the crew who brought him up are drinking. Dagny does not look at you. Your number on the board is the same as it was.".
+  Event crew_brought_him near dagny when at(garret, mutual_hall) and not broughtBy(garret, party) and at(party, mutual_hall) "Garret is by the hall fire with a blanket round him and a bowl in his hands, and the crew who brought him up are drinking. Dagny does not look at you.".
   Objective find_garret when not cameUp(garret) and asleep(garret) and kin(party, garret) "Garret, your uncle, is held in an open granary vault under Quell. Dagny will halve your debt if you bring him up.".
-  Objective bring_garret when not cameUp(garret) and not asleep(garret) "Garret is awake, and slow, and hungry, a long way under Quell. Bring him up to the Mutual's hall.".
+  Objective bring_garret when not cameUp(garret) and not asleep(garret) and not travelsWith(garret, party) and not following(garret, party) toward garret "Garret is awake, and slow, and hungry, a long way under Quell.".
+  Objective lead_garret when not cameUp(garret) and not asleep(garret) and (travelsWith(garret, party) or following(garret, party)) toward mutual_hall "Bring Garret up to the Mutual's hall.".
   Objective held_alive when knows(party, garret_held) and not knows(party, doran_breathed) and not knows(party, garret_breathes) and not knows(party, prayer_label) toward garret "Are the held truly alive? In Ennick they visit theirs once a month to watch them breathe.".
 }

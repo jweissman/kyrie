@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+
+// Someone an aim is toward, gone after by a way its author names (`toward garth by head`) and not yet found (OR-11775).
+// At the way in, what bars it or the first room is the step; within, the rooms not yet seen; and with them found, here.
+// In the Patient Star, Garret was led after as far as the North Well and never down it: below, every room had said that
+// the way back to the well was shut, and in the vault where he stood the gold went out again.
+const country = `
+  Place moor "the moor" is room outdoors.
+  Place head "the well-head" is room outdoors.
+  Place deep "the Deep" is site.
+  Place foot "the foot of the well" is room within deep.
+  Place side "the side room" is room within deep.
+  Place vault "the vault" is room within deep.
+  Passage track "the track" is path between moor and head.
+  Passage stair "the stair" is stair between head and foot.
+  Passage arch "the arch" is arch between foot and side.
+  Passage door "the vault door" is doorway between foot and vault.
+  Person garth "Garth" at vault { Role "a cutter, held fast". Ancestry human. Peaceable. }
+  Company party "You" of 1 at moor.
+  Relation freed(group). Relation awake(group).
+  Action free "Drag him out of the light" at vault before garth {
+    Requires not freed(garth). Time 5 minutes. On success { Assert freed(garth). } Result "He comes like a felled tree.". }
+  Objective fetch when not freed(garth) toward garth by head "Garth is held in the Deep.".
+  Objective wait when freed(garth) and not awake(garth) toward party "Garth comes round slowly.".
+  Goal false.`;
+const start = async () => (await Tiny.start(country, { horizon: ['inhabitants'] })).follow('fetch');
+const gold = (t: Tiny) => t.gold.map(a => a.label);
+describe('someone sought in the site they are in', () => {
+  it('is gone after by the way in, through the rooms not yet seen, to where they are', async () => {
+    const t = await start();
+    const walked: string[][] = [];
+    for (let i = 0; i < 8 && t.gold.length; i++) {
+      walked.push(gold(t));
+      await t.perform(t.gold[0]!.command!);
+    }
+    expect(walked[0]).toEqual(['To the well-head']);
+    expect(walked.at(-1)).toEqual(['Drag him out of the light']);
+    expect(walked.flat().filter(l => /well-head/.test(l))).toHaveLength(1);
+    expect(t.glance.need).toEqual(['Your aim waits: there is nothing to do for it yet.']);
+  }, 30000);
+  it('is never said to be back the way the company came', async () => {
+    const t = await start();
+    await t.perform('go(t__track,t__head)');
+    await t.perform('go(t__stair,t__foot)');
+    expect(gold(t).every(l => /side room|vault/.test(l))).toBe(true);
+    expect(t.glance.continuance?.said).toBe(
+      'Nothing here is known to hold what your aim waits on: the Deep is still to be explored.');
+  }, 30000);
+});

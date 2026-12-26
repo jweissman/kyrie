@@ -17,12 +17,15 @@ describe('the Patient Star, placed in a world', () => {
     expect(square).not.toMatch(/your own knife/i);
     c.commit(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', 'season__square') },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', 'season__mutual_hall') }]));
+    const aims = () => (PlayerView.observe(j.campaign).objectives ?? []).map(o => o.text).join(' ');
+    expect(aims()).toContain('a cutter of the Mutual');
     expect(await j.play('Ask Dagny about Garret')).toContain('One of mine');
+    expect(j.page).not.toMatch(/your own name/i);
     expect(j.page).not.toMatch(/your uncle/i);
     expect(await j.play('Ask Dagny what she would have you do')).toContain('The hall pays fourteen crowns');
-    const objectives = (PlayerView.observe(j.campaign).objectives ?? []).map(o => o.text).join(' ');
-    expect(objectives).toContain('a cutter of the Mutual');
-    expect(objectives).not.toMatch(/your uncle|your debt/i);
+    // The job taken, the aim is to go down after him by the crew's own way (OR-11775).
+    expect(aims()).toContain('goes down by the North Well');
+    expect(aims()).not.toMatch(/your uncle|your debt/i);
     const gold = j.measure('quantity', 'party', 'gold');
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('travelsWith', 'season__garret', 'party') },
       { kind: 'assert', call: ModuleWriter.call('at', 'season__garret', 'season__mutual_hall') }]));

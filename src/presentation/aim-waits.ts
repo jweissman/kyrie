@@ -141,8 +141,14 @@ export class AimWaits {
     return { acts: Promotion.continued([Promotion.gild(bed), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: bed.choice, said: this.rest, need: true } };
   }
-  // Whether the aim waits for a day at all: with no place its words or its rules name, no room is explored for it.
-  static dated(campaign: CampaignView, def: Objective): boolean { return !!Processes.of(campaign, def).waitsOn.due; }
+  // Whether the aim waits for a day at all, or only waits, by its author's word: with no place its words or its rules
+  // name, no room is explored for it.
+  static dated(campaign: CampaignView, def: Objective): boolean {
+    return !!Processes.of(campaign, def).waitsOn.due || this.only(campaign, def);
+  }
+  private static only(campaign: CampaignView, def: Objective): boolean {
+    return !!def.toward?.includes(campaign.playerActor ?? 'party');
+  }
   // What stands, said: how long until its day, and the coin it wants then.
   static dueSaid(campaign: CampaignView, def: Objective): string | undefined {
     const { due } = Processes.of(campaign, def).waitsOn;
@@ -158,7 +164,7 @@ export class AimWaits {
   static readonly meanwhile = 'Your aim waits: there is nothing to do for it yet.';
   static ahead(campaign: CampaignView, def: Objective): string | undefined {
     const { comes } = Processes.of(campaign, def).waitsOn;
-    if (comes === undefined) { return def.toward?.includes(campaign.playerActor ?? 'party') ? this.meanwhile : undefined; }
+    if (comes === undefined) { return this.only(campaign, def) ? this.meanwhile : undefined; }
     if (Undertakings.later(campaign, comes)) { return `Your aim waits for its day, ${Undertakings.until(campaign, comes)}.`; }
     const [, hour] = FictionalTime.at(comes).split(', ');
     return `Your aim waits until ${hour}, ${FictionalTime.spoken(comes - campaign.elapsed)} from now.`;

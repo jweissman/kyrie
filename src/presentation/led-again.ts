@@ -47,7 +47,9 @@ export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' 
 // stops: each by the aim and the place, with how much had been done when the company was last shown it (acted: the mark
 // without the steps that brought only somewhere new, and with each rest, which may put a fight within reach), and how
 // many times running it has come to the same stop there.
+// ticks: the measures that move by themselves, seen to while the company only walked or waited (LedAgain.ticks).
 interface Read { actor: string; read: number; last?: CampaignEvent; mark: number; at: Map<string, string>;
+  ticks: Set<string>;
   done: Map<string, Map<string, Done>>; seen: Set<string>; came: Map<string, number>; stepped?: Stepped; gold?: Gold;
   acted: number; stops: Map<string, Stop & { acted: number; times: number }> }
 // ends: where each aim followed since the last command was shown to stop here (taking up another is no command: the
@@ -96,7 +98,7 @@ export class LedAgain {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
     let r = this.logs.get(log);
     if (!r || r.actor !== actor || log.length < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
-      r = { actor, read: 0, mark: 0, at: new Map(), done: new Map(), seen: new Set(), came: new Map(),
+      r = { actor, read: 0, mark: 0, at: new Map(), ticks: new Set(), done: new Map(), seen: new Set(), came: new Map(),
         acted: 0, stops: new Map() };
       for (const c of campaign.module.initial) {
         if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
@@ -239,7 +241,8 @@ export class LedAgain {
     // about its hours meanwhile (a walker waited after each journey, and the town's comings and goings had hidden a
     // round of Brockminster, the road and Windtower).
     const moved = r.at.get(r.actor) !== here, passed = moved || this.idle.test(event.action);
-    const fresh = delta.changes.map(c => [Delta.line(c), c] as const)
+    const ticks = this.ticks(r, delta, passed);
+    const fresh = delta.changes.filter(c => !ticks.has(c)).map(c => [Delta.line(c), c] as const)
       .filter(([key, c]) => !r.seen.has(key) && this.story(c, passed, at.company));
     for (const [key] of fresh) { r.seen.add(key); }
     if (fresh.length) { r.mark++; }
@@ -263,6 +266,16 @@ export class LedAgain {
     const was = r.done.get(here)?.get(as[0]);
     this.record(r, here, as, { aim: at.aim, step: at.step && as !== journey });
     if (journey && as !== journey) { r.stepped = { here, step: as[0], ...was ? { was } : {}, journey, aim: at.aim }; }
+  }
+  // A measure that has moved while the company only walked or waited moves by itself, and is no part of the story when
+  // it moves during an act (Tamaun's gardens, greener or browner by the watch, and the light a body has taken: the
+  // great mirror, cranked to and fro, was led to seventeen times running, OR-11776); never what is carried, coin among
+  // it, which is spent on a road as at a counter.
+  private static ticks(r: Read, delta: WorldDelta, passed: boolean): Set<Changed> {
+    const own = delta.changes.filter(c => c.value !== undefined && c.name !== 'quantity')
+      .map(c => [`${c.name}(${c.args.join()})`, c] as const);
+    if (passed) { own.forEach(([key]) => r.ticks.add(key)); }
+    return new Set(own.filter(([key]) => r.ticks.has(key)).map(([, c]) => c));
   }
   // Someone come along, or a level gained: what was beyond the company is to be reckoned again, and no stop for it
   // stands for having been said (s7's warrior came to a stop in the barrow alone, "more hands first", got a friend at
