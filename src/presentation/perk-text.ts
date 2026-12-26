@@ -48,12 +48,12 @@ export class PerkText {
     return lets && TraitPerks.of(t) ? `${lets.replace(/\.$/, '')} (${changed}).`
       : `${who ? `${who}: ` : ''}${t.name} (${changed}).`;
   }
-  // What the row that takes a perk says of it: what it changes on the sheet, or, of one that changes nothing there, the
-  // first clause of its sentence (OR-11688: "Take Cleave" stood beside "Take Iron Will · +2 to will saves"). A trait's
+  // What the row that takes a perk says of it: what it changes on the sheet, or, of one that changes nothing there, its
+  // sentence (OR-11688: "Take Cleave" stood beside "Take Iron Will · +2 to will saves"). A trait's
   // is told above the rows, whole (PerkAsked.told).
   static row(t: Trait): string {
-    const clause = /^[^,:;.]+/.exec(t.description ?? '')?.[0] ?? '';
-    return this.changes(t) || (TraitPerks.of(t) ? '' : `${clause.charAt(0).toLowerCase()}${clause.slice(1)}`);
+    const says = (t.description ?? '').replace(/\.$/, '');
+    return this.changes(t) || (TraitPerks.of(t) ? '' : `${says.charAt(0).toLowerCase()}${says.slice(1)}`);
   }
   // The same on a character's page, which is theirs whoever reads it: one of their own had said "You can" of a
   // companion.

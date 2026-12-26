@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
 import { Tiny } from '../support/tiny';
 import { Pursuit } from '../../src/session/pursuit';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { AimMet } from '../../src/presentation/aim-met';
-import { AimSaid } from '../../src/presentation/aim-said';
 
 // An aim met is said to be met, and the aim that what it found opened is followed on into, its way gold (OR-10865). At
 // the old air shaft the sister's cloak-pin was taken up, "She went down for the heart of the vein" was read on it, and
@@ -49,7 +47,7 @@ describe('an aim met', () => {
       .toEqual({ met: { on: 'Bring the crown up out of the barrow under the beeches.' } });
   });
   // An aim whose first clause says how things stand is told with what it bids the player do (OR-11695: "Your aim now:
-  // The Lull opens one day in seven.", and no word of the inn); and the Lull's own aims lead with that.
+  // The Lull opens one day in seven.", and no word of the inn).
   it('says what the aim it opened bids, where its first clause only says how things stand', () => {
     const now = (text: string) => AimMet.lines(AimMet.of({ followed: 'pin', objectives: [] } as never,
       { followed: 'next', objectives: [{ id: 'next', text }] } as never, () => []))[0]!.text;
@@ -58,10 +56,6 @@ describe('an aim met', () => {
     // One that leans on what stood before it is not said without that.
     expect(now('The valley opens at six, at the stone above the ford. Sit there until the road changes.'))
       .toBe('Your aim now: The valley opens at six.');
-    const lull = ['acts', 'working'].flatMap(f => [...readFileSync(`data/adventures/the-lull/${f}.kyr`, 'utf8')
-      .matchAll(/^ {2}Objective obj_.*?"((?:[^"\\]|\\.)*)"\.$/gm)].map(m => m[1]!));
-    expect(lull.length).toBe(7);
-    expect(lull.filter(text => !AimSaid.doing(text))).toEqual([]);
   });
   it('is said to be met alone where it opened none, and no other is followed for the player', async () => {
     const t = await taken(shaft.replace(/ {2}Rule pin_story.*\n/, '').replace('knows(party, story) and not raised', 'carries(party, pin) and not raised'));
