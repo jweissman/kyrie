@@ -193,7 +193,7 @@ Module undercroft "Shut in under the shrine" {
   Relation gotOut(group).
   Rule got_out when been(party, deep) and not gotOut(party) { Assert gotOut(party). }
   Objective shut_in_out when not benighted(party) and not travelsWith(fellow, party) and not archFound(party) and not gotOut(party) toward fellow, cellar "{fellow} is shut in down here with you. Keep together, and find the way out.".
-  Objective shut_in_way when travelsWith(fellow, party) and state(trapdoor, closed_down) and not archFound(party) and not gotOut(party) toward trapdoor "Get out of the undercroft: the steps go up to the trapdoor.".
+  Objective shut_in_way when travelsWith(fellow, party) until not state(trapdoor, closed_down) or archFound(party) or gotOut(party) toward trapdoor "Get out of the undercroft: the steps go up to the trapdoor.".
   // Led first to the talk, while it is untried (as the hole's Hob and the oubliette's Morrow: never the fight as the
   // one golden path); the talk spent, to the office or the old way.
   Objective shut_in_keeper when state(trapdoor, pinned) and knows(party, held) and not keeperTalked(party) and not keeperAnswered(party) and not keeperDeaf(party) and not gotOut(party) "{keeper} has salted the trapdoor against the dead. Tell her you are living.".

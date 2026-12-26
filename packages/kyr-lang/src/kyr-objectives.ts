@@ -1,4 +1,5 @@
-import type { Objective } from './module';
+import { Bearing } from './bearing';
+import type { Objective, Predicate } from './module';
 import type { World } from './world';
 
 // An aim the world holds for the company: its id, and the entities it leads toward, in order (a person, a place).
@@ -12,5 +13,8 @@ export class KyrObjectives {
   static held(world: World): KyrAim[] {
     return (world.module.objectives ?? []).filter(o => world.test(o.when)).map(o => this.aim(o));
   }
+  // What of an aim's condition is to end for it to be done: what its author says it is for (until …), and all of it
+  // where nothing is said. The rest, no longer so, leaves the aim to lapse with nothing done.
+  static ending(o: Objective): Predicate { return o.until ? Bearing.undone(o.until) : o.when; }
   private static aim(o: Objective): KyrAim { return { id: o.id, toward: [...o.toward ?? []] }; }
 }

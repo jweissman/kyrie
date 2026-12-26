@@ -153,6 +153,17 @@ unchanged: would a player willingly make a fifth expedition?
 - **A first screen sooner:** a new life is on its first page in about a sixth less time (OR-7850).
 - **What will not wait keeps its row,** light or dark; and the hurt man carried up from below is heard of in the town, and
   turns home by himself where the company goes down again (OR-11890, OR-11891).
+- **A homecoming:** whoever of the first town told of a ruin hears how it ended, pays for what was found there, and
+  speaks of the next; Pellam's fair, con and drowned are asked of the company as aims of its own (OR-11793, DR-467). Of
+  a hundred and twenty pages a led warrior goes thirty with nothing in hand, where it had gone fifty-eight.
+- **An aim says what it is for,** apart from when it holds, by a word of its own (`until`); what only guards it is no
+  longer led to be undone (OR-11551).
+- **Drumble and Crowle,** two new adventures, each heard of in the first town and led to an ending.
+- **The default page says what the painted one does:** a contract holds the two dresses to the same words, and
+  what only one of them said, both say (OR-11900 to OR-11919).
+- **Two rooms of one world:** the second opens in about half the first's time and two thirds of its memory (OR-11960).
+- **The register read down:** of 544 live defects 349 are left, each set against the tree, and the rest ranked by the
+  causes they share (DR-466).
 
 ## Next to land
 

@@ -165,7 +165,7 @@ Module trial "A neighbour on trial" {
   Objective trial_shame when knows(party, cord_known) and state(charge, pending) and at(accuser, green) and not accuserDeaf(party) toward accuser "Ask {accuser} about the washing-line by the green, plaited as the sack's cord is.".
   // Refused by his neighbour, what is left is said (a gold-ignorer's cold play on tafofuwe: "one try" at her had closed
   // the aim with no word of what could be done next): the keeper's word before the justice, who comes.
-  Objective trial_vouch when accuserDeaf(party) and state(charge, pending) and not vouched(keeper) and not justiceIn() toward keeper "{accuser} will not hear of it. Ask {keeper} to speak for {accused} when the justice comes.".
-  Objective trial_speak when at(justice, lockup) and state(charge, pending) and not justiceDeaf(party) toward justice "The justice has come. Speak for {accused}, or pay his fine.".
+  Objective trial_vouch when accuserDeaf(party) and state(charge, pending) and not justiceIn() until vouched(keeper) toward keeper "{accuser} will not hear of it. Ask {keeper} to speak for {accused} when the justice comes.".
+  Objective trial_speak when at(justice, lockup) and not justiceDeaf(party) until not state(charge, pending) toward justice "The justice has come. Speak for {accused}, or pay his fine.".
   Goal trial_cleared(party).
 }

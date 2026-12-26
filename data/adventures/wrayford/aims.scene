@@ -18,6 +18,7 @@ title: The Third Night
 ## Glossary
 the company is a stranger here: stranger(party)
 the three hang yet: state(rail, hanging)
+the three are cut down: not state(rail, hanging)
 the company was taken for it: takenForIt(party)
 the reeve has said why: knows(party, hulme_reasons)
 the decree is read: knows(party, decree_known)
@@ -36,8 +37,10 @@ the company is in the Acre: at(party, wades_acre)
 the graves are dug: state(graves, dug)
 all three have their graves: buried(wat_dead) and buried(dunstan_dead) and buried(joss_dead)
 the dead were buried by night: buriedByNight(wray)
-the sergeant minds the rail: gaultLets(party) and not riderPeaceBought(riders)
+the sergeant minds the rail: gaultLets(party) and not riderPeaceBought(riders) and not asleep(gault)
+the sergeant looks away: riderPeaceBought(riders) or asleep(gault)
 Kit is held for the rail: kitBlamed(kit) and kitTaken(kit)
+Kit is free of it: not (kitBlamed(kit) and kitTaken(kit))
 Kit has told his plan: knows(party, kit_plan)
 the carters are out: cartersOut(carters)
 the carters are taken: cartersTaken(carters)
@@ -52,21 +55,21 @@ the boy lies in ice: jennetIced(jennet)
 ## Aims
 see_the_rail: Three carters hang off the gatehouse at Wrayford's bridge. Find out why.; when the company is a stranger here and the three hang yet and not the decree is read and not the third night is told; toward the gate road
 ask_the_widow: Wat Pardoe, one of the three on the rail, had a house in Wain Row. Ask his people about him.; when the company is a stranger here and the three hang yet and the decree is read and not the third night is told; toward the pardoe kitchen
-bury_the_dead: Wrayford buries its dead on the third day, or they do not rest. Three men have hung on the gatehouse rail since the night of the rising.; when the third night is told and the three hang yet and not the sergeant minds the rail and not the dead were buried by night and not the company was taken for it; toward the gatehouse
-past_the_sergeant: Sergeant Gault sits by the rail, and will not have them touched.; when the third night is told and the three hang yet and the sergeant minds the rail and not the company was taken for it; toward Sergeant Gault
+bury_the_dead: Wrayford buries its dead on the third day, or they do not rest. Three men have hung on the gatehouse rail since the night of the rising.; when the third night is told and not the sergeant minds the rail and not the company was taken for it; until the three are cut down or the dead were buried by night; toward the gatehouse
+past_the_sergeant: Sergeant Gault sits by the rail, and will not have them touched.; when the third night is told and the sergeant minds the rail; until the sergeant looks away or the three are cut down or the company was taken for it; toward Sergeant Gault
 ask_the_reeve: Whatever is cut down, the riders hang there again by morning. The reeve, Simon Hulme, gave the order, and could give another.; when the three hang yet and the company was taken for it and not the reeve has said why; toward Simon Hulme
 off_the_leads: The three are down, and lie on the gatehouse leads.; when the dead want burying and they lie on the leads and nobody bears them; toward the gate leads
-out_of_the_yard: The reeve's men have the dead under a sheet in the Guildhall yard.; when the dead want burying and they lie in the yard and not they lie on the leads and nobody bears them; toward the reeve yard
-up_from_the_bank: The dead lie on the bank under the first arch.; when the dead want burying and they lie on the bank and not they lie on the leads and not they lie in the yard and nobody bears them; toward the under arches
-up_the_ferry_stair: The dead lie at the south ferry-stair.; when the dead want burying and they lie on the ferry stair and not any lies this side of the water and nobody bears them; toward the south stair
+out_of_the_yard: The reeve's men have the dead under a sheet in the Guildhall yard.; when the dead want burying and they lie in the yard and not they lie on the leads; until one is borne; toward the reeve yard
+up_from_the_bank: The dead lie on the bank under the first arch.; when the dead want burying and they lie on the bank and not they lie on the leads and not they lie in the yard; until one is borne; toward the under arches
+up_the_ferry_stair: The dead lie at the south ferry-stair.; when the dead want burying and they lie on the ferry stair and not any lies this side of the water; until one is borne; toward the south stair
 bear_them_over: You bear the dead of Wrayford to Saint Wade's Acre, over the water.; when the dead want burying and not the company is in the Acre and one is on a shoulder; toward the wades acre
 set_them_down: Lay the dead by the church door in Saint Wade's Acre.; when the dead want burying and the company is in the Acre and one is borne; toward the wades acre
-graves_for_them: The dead lie in Saint Wade's Acre, and no graves are dug.; when the dead want burying and they lie in the Acre and not any lies this side of the water and not they lie on the ferry stair and not the graves are dug and nobody bears them; toward the wades acre
-lay_them_down: The graves are dug. Lay the dead in them.; when the dead want burying and they lie in the Acre and not any lies this side of the water and not they lie on the ferry stair and the graves are dug and not all three have their graves and nobody bears them; toward the wades acre
-free_kit: The reeve, Simon Hulme, holds Kit Pardoe in the Guildhall cellar for the three you cut down. The decree hangs whoever touched them.; when Kit is held for the rail and not the captain has his answer; toward Simon Hulme
+graves_for_them: The dead lie in Saint Wade's Acre, and no graves are dug.; when the dead want burying and they lie in the Acre and not any lies this side of the water and not they lie on the ferry stair and nobody bears them; until the graves are dug; toward the wades acre
+lay_them_down: The graves are dug. Lay the dead in them.; when the dead want burying and they lie in the Acre and not any lies this side of the water and not they lie on the ferry stair and the graves are dug and nobody bears them; until all three have their graves; toward the wades acre
+free_kit: The reeve, Simon Hulme, holds Kit Pardoe in the Guildhall cellar for the three you cut down. The decree hangs whoever touched them.; when not the captain has his answer; until Kit is free of it; toward Simon Hulme
 kit_at_midnight: At midnight on the second night Kit Pardoe and the young carters mean to burn the Bridge Company's counting-house.; when Kit has told his plan and not the carters are out and not the carters are taken
 answer_the_captain: The lord's captain asks Wrayford one question: is it in rebellion?; when the captain's question is known and not the captain has his answer; toward the guild hall
-before_the_captain: The rail is bare. The lord's captain comes at dusk on the third day.; when all three have their graves and the decree is read and not Kit is held for the rail and not the captain is come and not the captain's question is known; toward party
-meet_the_captain: The lord's captain sups in the Guildhall tonight.; when all three have their graves and the decree is read and not Kit is held for the rail and the captain is come and not the captain's question is known and not the captain has his answer; toward the guild hall
+before_the_captain: The rail is bare. The lord's captain comes at dusk on the third day.; when all three have their graves and the decree is read and not Kit is held for the rail; until the captain is come or the captain's question is known; toward party
+meet_the_captain: The lord's captain sups in the Guildhall tonight.; when all three have their graves and the decree is read and not Kit is held for the rail and the captain is come; until the captain's question is known or the captain has his answer; toward the guild hall
 who_wrote_the_letter: Someone in Wrayford wrote to the riders at midnight, naming the road the carters took. The hand has not been matched.; when the letter is read and not the hand is matched; toward the quoin shop
 ice_for_the_boy: In the Hill's ice-house the blocks lie in the straw. In a front room on the bridge a boy has lain under a sheet for four days.; when the ice is found and not the boy lies in ice

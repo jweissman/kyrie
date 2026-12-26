@@ -156,8 +156,8 @@ Module stranded "A beast in the race" {
 
   // ── What the company is after, once it has been down to the race (a town's trouble is found, never handed out:
   // AGENTS.md's first town; none takes the lead from the deep before it is met) ───────────────────────────────────
-  Objective stuck_feed when knows(party, fed_known) and fed(beast) < 2 and state(beast, wedged) and not reeveStayed(party) toward beast "{beast} is too weak to swim. Feed it with {child}.".
-  Objective stuck_sluice when knows(party, sluice_known) and fed(beast) >= 2 and state(sluice, down) and state(beast, wedged) and not reeveStayed(party) toward sluice "{beast} can swim now. Raise the sluice and float it out.".
-  Objective stuck_reeve when at(reeve, race) and state(beast, wedged) and fed(beast) < 2 and not reeveDeaf(party) and not reeveStayed(party) toward reeve "The reeve has come for {beast}. Talk him out of it, or buy it from him.".
+  Objective stuck_feed when knows(party, fed_known) and state(beast, wedged) and not reeveStayed(party) until fed(beast) >= 2 toward beast "{beast} is too weak to swim. Feed it with {child}.".
+  Objective stuck_sluice when knows(party, sluice_known) and fed(beast) >= 2 and not reeveStayed(party) until not state(sluice, down) or not state(beast, wedged) toward sluice "{beast} can swim now. Raise the sluice and float it out.".
+  Objective stuck_reeve when at(reeve, race) and state(beast, wedged) and fed(beast) < 2 and not reeveDeaf(party) until reeveStayed(party) toward reeve "The reeve has come for {beast}. Talk him out of it, or buy it from him.".
   Goal stranded_freed(party).
 }

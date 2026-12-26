@@ -253,12 +253,12 @@ Module hole "Hiding from the army" {
   Relation gotOut(group).
   Rule got_out when been(party, farm) and not gotOut(party) { Assert gotOut(party). }
   Objective hidden_out when not benighted(party) and not travelsWith(fellow, party) and not creepFound(party) and not gotOut(party) toward fellow, hole "{fellow} is down here with you. Keep together, and get out.".
-  Objective hidden_way when travelsWith(fellow, party) and state(hurdle, closed_down) and not creepFound(party) and not gotOut(party) toward hurdle "Get out of the hole: the hurdle is overhead.".
+  Objective hidden_way when travelsWith(fellow, party) until not state(hurdle, closed_down) or creepFound(party) or gotOut(party) toward hurdle "Get out of the hole: the hurdle is overhead.".
   // Led first to the talk, while it is untried (as the oubliette's yard leads to Morrow's: never the fight as the one
   // golden path); the talk spent, to the trick, the crock or the creep.
   Objective hidden_hob when state(hurdle, pinned) and at(straggler, farm) and able(straggler) and not routed(straggler) and knows(party, held) and not hobTalked(party) and not hobDeaf(party) and not gotOut(party) "Hob sits on the dead horse over the hurdle, to sell {fellow}. Talk him off it.".
   Objective hidden_past when state(hurdle, pinned) and at(straggler, farm) and able(straggler) and not routed(straggler) and hobDeaf(party) and not creepFound(party) and not gotOut(party) "Hob will not hear you. Trick him, buy him off, or find the way the dog came in.".
-  Objective hidden_creep when state(hurdle, pinned) and not at(straggler, farm) and not creepFound(party) and not gotOut(party) "The hurdle is pinned from above. The dog got in here some other way: find it, or heave the horse off.".
+  Objective hidden_creep when not at(straggler, farm) until not state(hurdle, pinned) or creepFound(party) or gotOut(party) "The hurdle is pinned from above. The dog got in here some other way: find it, or heave the horse off.".
   Objective hidden_dog when creepFound(party) and not dogClear(party) and not gotOut(party) toward dog "The army's dog stands in the mouth of the creep. Get past it.".
   Objective hidden_go when creepFound(party) and dogClear(party) and not gotOut(party) toward farm "Go out by the creep, the way the dog came in.".
   Objective hidden_farm when gotOut(party) and not hobDone(party) and not knows(party, head_mark) and not state(standard, raised) toward straggler "Someone is going through what the fire left of the farm. Whatever was taken from the standard went with the army's stragglers.".

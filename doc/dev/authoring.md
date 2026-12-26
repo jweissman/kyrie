@@ -234,6 +234,11 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   only waits, on a day or on the company's own nights, is `toward party`: it leads nowhere till there is somewhere, and
   the page says that it waits, and until when where the clock or the story's own count of days gives it. Condition
   aims on what the company *knows*, never on what happened out of its sight.
+  What stands beside a `not` is taken for the aim's guard, and only the `not` for its end: `drained() and not
+  lifted(grate)` is for lifting the grate. Where that is the wrong way round, or there is more than one `not`, say the
+  end: `when knows(party, grant) and not tollDeaf(party) until not state(chain, up)` is held while the one holds and the
+  other does not, and the page leads to what brings the end about and to nothing else. A script says it the same way
+  (`; when …; until …; toward …`).
   An aim that waits on `not knows(party, x)` is said to be met when x is learned where the aim leads. Where learning
   it puts the aim aside instead (a bounty on one who turns out to guard the valley), name that by a `Query` of its own.
 - `Query` names a condition for reuse. `Milestone` gives a peaceful solution its experience; lint advises one when a

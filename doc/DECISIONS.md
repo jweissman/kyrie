@@ -2632,7 +2632,7 @@ The owner passed on a review of main at bdb489a902: "when a player finishes or s
 The lead's calls, which can be taken back:
 
 - **Mended in that order, and not with an aim the engine makes up.** Whoever told of a ruin hears of its end, answers it with something of their own (pay for what was found, or the next thing they know), and may be passed by. Then an author's Objective where a story has its stakes already, Pellam first, each held by what the company has learned.
-- **Over, lapsed and set aside are three things** (OR-11551): the language says which part of an aim is its end, by a word of its own, before any page tells the difference.
+- **Over, lapsed and set aside are three things** (OR-11551): the language says which part of an aim is its end, by a word of its own (`Objective … when … until …`, 26 December), before any page tells the difference.
 - **Two rooms before the rumour path.** The review would have the typed placement (OR-11296) built next. It is kept third: measured, the writing it saves is 93 to 169 ms of a start of four to six seconds, while two rooms opened from one preparation, one toll changed, the service stopped and both resumed (OR-11960) say what a prepared country lacks. The play service is the second consumer that contract asks for.
 - **One build, read both ways.** Once the batches in hand are on main, its performance, its world gate and a blind run at the site are read at the one revision; the readings of 24 December are not carried forward.
 - **Three answers at the close-out, kept apart:** whether three blind runs in a row clear the bar; whether a consequence is recognised and used over two outings (OR-11670); and which speeds the deployed build meets.
