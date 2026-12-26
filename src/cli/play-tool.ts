@@ -18,6 +18,7 @@
 // --strict-atlas fails on any coloured claim the company has no grounds for (Grounds, the Atlas epistemology census).
 import { readFile } from 'node:fs/promises';
 import type { CreatureGenerationContext } from '../content';
+import { Canon } from '../canon/canon';
 import { Stopwatch } from '../stopwatch';
 import type { CountryCache } from '../campaign/country-cache';
 import { Journey } from '../session/journey';
@@ -80,13 +81,18 @@ export class PlayTool {
     if (o.earned) { Earned.grant(started.journey.session.campaign); }
     return started;
   }
+  // The calling of somebody named by their people alone (--as=dwarf): a ranger, or the first their people may follow.
+  static calling(raceId: string): string {
+    const open = Canon.ancestries[raceId]?.classes ?? ['ranger'];
+    return open.includes('ranger') ? 'ranger' : open[0]!;
+  }
   private static async begun(o: ReturnType<typeof PlayTool.parse>, watch?: Stopwatch, made?: CreatureGenerationContext)
     : Promise<{ journey: Journey; lead: string[]; source?: BundleSource; report?: WorldReport }> {
     if (o.part) { return PlayParts.start(o.part.kind, o.part.id, o.part.into, o.part.context); }
     // A world made ahead for this very start, where one is kept (StartSnapshots: the terminal's and the gate's store).
     const kept = o.world ? await PlayTool.snapshot(o, made) : undefined;
     if (kept) { return kept; }
-    const [raceId = 'human', classId = 'ranger', name = 'Aud', backgroundId] =
+    const [raceId = 'human', classId = PlayTool.calling(raceId), name = 'Aud', backgroundId] =
       (o.as ?? '').split('/').map(x => x.trim() || undefined);
     // A campaign played as someone of the player's choosing (race/calling/Name[/background]), not its own company.
     if (!o.world) {

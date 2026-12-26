@@ -63,7 +63,8 @@ export class Differs {
   static async begun(host: EngineHost, seed: string, life?: Life): Promise<PlaySession> {
     const setting = await host.handle({ kind: 'world', seed }) as { terrain?: string };
     let state = await host.handle({ kind: 'creation', step: 'origin', value: this.origin }) as CreationState;
-    for (const [step, value] of [['perk', 'tactician'], ...life?.steps ?? []]) {
+    // A human whatever the country's own people: s8's life was a dwarf, who may be no mage or ranger (25 December).
+    for (const [step, value] of [['you', 'human'], ['perk', 'tactician'], ...life?.steps ?? []]) {
       state = await host.handle({ kind: 'creation', step, value } as never) as CreationState;
     }
     const member: Member = { ...state.member, name: 'Oswin', pronouns: 'he', ...this.temper('counselor') };
