@@ -111,17 +111,21 @@ export class TallyTown {
     return Tiny.start(this.kyr(key, coin, extra, second), { horizon: second ? [...this.horizon, 'people'] : this.horizon,
       seed: 'tally', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['torch'] } as never] });
   }
+  // Told by the keeper, as it was met, who is not up.
+  static readonly unup = ['Initially Assert established(oak_unup).', 'Initially Assert knows(party, oak_unup).'];
   // The town with its second expedition (TownReturn): hailed already, where asked, as a first return leaves it.
   // comers: the first level's newcomers come in since the company came up (else in the workings beyond).
   static second(o: { hailed?: boolean; comers?: boolean } = {}): Promise<Tiny> {
     return this.start(TallyTown.quiet, 30, o.hailed ? ['Initially Assert oak_hail(party).',
-      'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 432.'] : [], o.comers ? 'comers' : true);
+      'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 432.',
+      ...this.unup] : [], o.comers ? 'comers' : true);
   }
   // The second expedition with the Company's old hand and the Pendles' arcs (OR-7452): met already, with coin enough
   // for her price, and whatever the spec asserts of the world besides.
   static pendles(extra: string[] = []): Promise<Tiny> {
     return Tiny.start(this.kyr(TallyTown.quiet, TownReturn.fee, ['Initially Assert oak_hail(party).',
-      'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 4320.', ...extra], 'veteran'),
+      'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 4320.',
+      ...this.unup, ...extra], 'veteran'),
     { horizon: [...this.horizon, 'people'], seed: 'tally',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['torch'] } as never] });
   }

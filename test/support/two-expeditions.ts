@@ -215,7 +215,7 @@ export class TwoExpeditions {
     await this.maybe(`^(Tell ${dealer} the (lamp|mark|work)|Give ${dealer} .*tally-stick)`); await this.answered();
     if (choice === 'main') { return; }
     this.scene = 'choice';
-    await this.act('what the Company will stand you');
+    await this.act(`after ${this.name('overdue')}`);
     this.told.stands = this.steps.at(-1)!.told.join(' ');
     if (choice === 'hand') {
       this.scene = 'taken-hand';
