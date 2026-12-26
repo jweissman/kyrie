@@ -70,9 +70,11 @@ describe('World › Gold to the help', () => {
     // Out to the stair, at the first level's own depth since the stair is one down from the hill (OR-9201: it had been
     // four down, and the way up to it from the deep's doorway said Down). The way back says where it goes (OR-8550).
     expect(gold()).toEqual(['Back to the stair under the fallen stones']);
-    expect(f.leaf.glance?.need?.some(n => /ask Alma, at the stair under the fallen stones/.test(n))).toBe(true);
+    // Heard in the dark on the way down, and nothing more: nobody has said her name (Strangers).
+    const asked = /ask whoever you heard, at the stair under the fallen stones/;
+    expect(f.leaf.glance?.need?.some(n => asked.test(n))).toBe(true);
     f = await host.handle(MenuModel.request('go(region__s1_ud_in,region__s1_ud)')) as Frame;
-    expect(gold()).toContain('Talk to Alma');
+    expect(gold()).toContain('Talk to someone');
   }, 120000);
 });
 

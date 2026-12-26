@@ -22,9 +22,9 @@ describe('the ledge below the vault (OR-311)', () => {
     GeneratedWorld.put(s, 's1_ud');
     let said = r.said('look');
     // Led by the talk, whether she would come down asked within it (OR-802: a question too long is its talk).
-    const waiting = s.campaign.module.entities.find(e => e.id === 'region__s1_ud_waiting')!;
-    const ask = rows(said).find(x => x.label === `Talk to ${waiting.name.split(', ')[0]}`);
-    expect(ask?.label).toBeDefined();
+    // By whatever they are called before there is a light to see them by (Strangers).
+    const ask = rows(said).find(x => x.id === 'region__s1_ud_waiting#talk');
+    expect(ask?.label).toBe('Talk to someone');
     said = await AsMeant.ask(r, JSON.stringify({ act: ask!.id })) as Said;
     expect(s.campaign.world.test(ModuleWriter.call('willing', 'region__s1_ud_waiting', 'party'))).toBe(true);
     // The stair is dark: a torch lit first, as the page leads.

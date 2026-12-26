@@ -143,7 +143,7 @@ export class ChoiceGrouping {
     send_for: { slot: 'camp', path: ['{choice}'] }, send_back: { slot: 'camp', path: ['{choice}'] },
     // Never beside the way in, as a place's own is (draw_out): the way stays a way, led to as for anybody else. By
     // the place, for the company knows no more of it: "the band next door" was of nobody told of (OR-11648).
-    rouse: { slot: 'camp', param: 'whence', path: ['Rouse what is near', 'In {whence}'], alone: 'Rouse what is in {whence}' },
+    rouse: { slot: 'camp', param: 'whence', path: ['Rouse what is near', 'In {whence}'], alone: 'Rouse {whence}' },
     teach_companion: { slot: 'camp', param: 'pupil', path: ['Teach a companion', '{skill}, to {pupil}'] },
     look_over: { slot: 'item', param: 'ware', path: ['Look it over'], alone: 'Look {ware} over' },
     // What one who lies senseless was carrying is taken from the pack, under the thing in their keeping, beside what

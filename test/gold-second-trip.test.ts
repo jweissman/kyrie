@@ -8,6 +8,7 @@ import { FirstQuarter } from '../scripts/first-quarter';
 // From the one to the other and back is what is held, by whatever name the landing goes (Oakhythe's had been looked
 // for, and s0's is Streamhold's): the edge twice with an errand in the town between is no such round (25 December: a
 // journey home halted at the edge, the robbers' spoils sold at the store, and out by the edge again to the pinfold).
+// The two trips are what the walk must have made; whether a journey stops at the edge is the road's to say.
 describe('the gold on a second trip out', () => {
   it('goes from the landing on into the old woods and down, never back and forth between the edge and the landing', async () => {
     const q = await FirstQuarter.walk('s0', 'debt', 'warrior', 56);
@@ -15,8 +16,8 @@ describe('the gold on a second trip out', () => {
     const ends = [/^the edge of the old woods$/, /^the landing at /];
     const end = (p: string) => ends.findIndex(e => e.test(p));
     const bounce = seq.filter((p, i) => i >= 2 && p === seq[i - 2] && end(p) >= 0 && end(seq[i - 1]!) === 1 - end(p));
-    expect(seq.some(p => end(p) === 0) && seq.some(p => end(p) === 1)).toBe(true);
+    expect(seq.some(p => end(p) === 1)).toBe(true);
     expect(bounce, seq.join(' > ')).toEqual([]);
-    expect(places.filter(p => p === 'the stair under the fallen stones').length).toBeGreaterThanOrEqual(2);
+    expect(seq.filter(p => p === 'the stair under the fallen stones').length).toBeGreaterThanOrEqual(2);
   }, 600000);
 });

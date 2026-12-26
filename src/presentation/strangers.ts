@@ -1,3 +1,4 @@
+import { CampaignReading } from './campaign-reading';
 import { CharacterFacts } from '../rules/character-facts';
 import { CompanyRecall } from './company-recall';
 import { Knowing } from './knowing';
@@ -12,7 +13,7 @@ import { Words } from './words';
 // careful-reader-v3-11, P90). Known: spoken with, seen by some light, the company's own family, named by an aim it
 // holds, by something it knows or by what is told of the place ("says Wenna, through the bars", in the pit); and
 // whoever warns it off, who has stood up and said so. Beasts and the like are told by what they are, as they sound
-// ("the rats").
+// ("the rats"), and so is whatever is called "it" (a book that talks).
 // Read of the player's revision of the game (PlayerRevision), which whoever asks holds the campaign of.
 type Of = Pick<PlayerRevision, 'campaign'>;
 export class Strangers {
@@ -23,15 +24,24 @@ export class Strangers {
   static of({ campaign }: Of): ReadonlyMap<string, string> {
     return PlayerRevision.of(campaign).reading('strangers', () => {
       const view = PlayerView.observe(campaign);
-      if (!view.observations.some(o => o.id === Presence.darkness.id)) { return new Map<string, string>(); }
-      const recall = CompanyRecall.of(campaign), stake = Stakes.of(campaign), knowing = Knowing.of(campaign);
+      if (!this.dark(view)) { return new Map<string, string>(); }
       const strange = view.present.filter(p => !p.state && p.members?.length === 1 && this.person(p.members[0]!.raceId)
-        && !recall.talkedTo(p.id) && !recall.sighted(p.id) && !stake.has(p.id)
-        && !knowing.acquainted(p.id) && !Knowing.warns(campaign, p.id)
-        && !this.told([...view.knowledge, ...view.observations], p.name));
+        && CampaignReading.pronoun(campaign, p.id) !== 'it' && this.unmet({ campaign }, p));
       const words = [...this.words];
       return new Map(strange.map((p, i) => [p.id, words[i] ?? words.at(-1)!]));
     });
+  }
+  private static dark(view: { observations: readonly { id: string }[] }): boolean {
+    return view.observations.some(o => o.id === Presence.darkness.id);
+  }
+  // Whether the company knows no name for them, wherever they are: they have been heard at most, and do not stand
+  // before it in the light.
+  static unmet({ campaign }: Of, p: { id: string; name: string }): boolean {
+    const view = PlayerView.observe(campaign), recall = CompanyRecall.of(campaign), knowing = Knowing.of(campaign);
+    if (!this.dark(view) && view.present.some(x => x.id === p.id)) { return false; }
+    return !recall.talkedTo(p.id) && !recall.sighted(p.id) && !Stakes.of(campaign).has(p.id)
+      && !knowing.acquainted(p.id) && !Knowing.warns(campaign, p.id)
+      && !this.told([...view.knowledge, ...view.observations], p.name);
   }
   // What they are called in the dark: by what they are, or by name where the company knows it.
   static called(at: Of, p: { id: string; name: string }): string {

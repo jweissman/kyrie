@@ -114,7 +114,12 @@ export class Affordances {
   // Where the aim's fight would end the one who goes alone and someone to take along is led from here (Outmatched's
   // help), the ways toward the fight lead no more, and stay plain rows (OR-412). So too where a ward is to be raised
   // before the way on (Wards): it is raised first, and the way led after (OR-2662).
+  // And of several lights the brightest alone is led with (Kindling's first): of a torch and a candle both led, the
+  // candle had kept its place where a marked row took the torch's.
   private static unled(c: Candidate, all: Candidate[]): Candidate {
+    if (c.kind === 'light') {
+      return all.find(x => x.kind === 'light') === c ? c : { ...c, whys: c.whys.filter(w => w !== 'dark') };
+    }
     const first = (['help', 'ward'] as const).find(w => all.some(x => x.whys.includes(w)));
     return !['way', 'travel', 'step'].includes(c.kind) || !first || c.whys.includes(first)
       ? c : { ...c, whys: c.whys.filter(w => !['named', 'toward', 'held', 'advance'].includes(w)) };

@@ -7,6 +7,7 @@ import type { Screen } from './screen-types';
 import { Companions } from './companions';
 import { DangerSense } from './danger-sense';
 import { CompanyRecall } from './company-recall';
+import { Strangers } from './strangers';
 import { CompanySenses } from './company-senses';
 import { PlayerView } from './player-view';
 import { CharacterSheets } from './character-sheet';
@@ -138,10 +139,10 @@ export class Outmatched {
     return `${why} ${this.asked(campaign, who)}`;
   }
   // Who to take along, and where, said as a need ("ask Arlen, at the taproom of the Laughing Flame, to go with you"):
-  // where the company knows them to be (OR-881).
+  // where the company knows them to be (OR-881); by no name, where they were only heard in the dark (Strangers).
   static asked(campaign: CampaignView, who: string): string {
-    const at = CompanyRecall.where(campaign, who);
-    return `ask ${CompanySenses.label(campaign, who)}${at ? `, at ${CompanySenses.label(campaign, at)},` : ''} to go with you.`;
+    const at = CompanyRecall.where(campaign, who), name = CompanySenses.label(campaign, who);
+    return `ask ${Strangers.unmet({ campaign }, { id: who, name }) ? 'whoever you heard' : name}${at ? `, at ${CompanySenses.label(campaign, at)},` : ''} to go with you.`;
   }
   // Someone who could go with the company: of those who could join it, the first.
   static help(campaign: CampaignView): string | undefined { return [...Companions.possible(campaign)][0]; }

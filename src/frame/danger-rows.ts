@@ -80,7 +80,8 @@ export class DangerRows {
       promoted: Math.min(at.promoted, head, same < 0 ? head : same) };
     // The danger's row turns on to the rest in the dark (paged); where it has none, More… does (OR-11679).
     const laid = turn.length ? seated
-      : this.blind(frame, { ...p, four: [...seated.four], put: [], own: [], stays: [...p.stays, ...p.own] }, seated, by.mine);
+      : this.blind(frame, { ...p, four: [...seated.four], put: [], own: [], stays: [...p.stays, ...p.own] }, seated,
+        by.mine);
     return { ...laid, on: QuestionPages.counted(p.on, this.heading),
       held: [...p.own, ...turn, ...laid.four.filter(c => c === this.more)] };
   }

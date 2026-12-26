@@ -14,7 +14,7 @@ import { ReferenceSettlement } from '../../../src/world/reference-settlement';
 // with someone on the ledge who would come down with the company for a fee, and below, a fight. Nowhere but the town,
 // its woods and the deep place under them is gone to. The shrine is not on the way: the walk had come by it only
 // because the stones' fact told no way to them, and a night was slept there between (OR-1972).
-type Row = { label: string; opens?: Row[] };
+type Row = { id: string; label: string; opens?: Row[] };
 const flat = (rs: Row[]): Row[] => rs.flatMap(x => [x, ...flat(x.opens ?? [])]);
 describe('World › The start is the dungeon', () => {
   it('leads a new life from the town to the stones and down into resistance, and nowhere else', async () => {
@@ -26,14 +26,14 @@ describe('World › The start is the dungeon', () => {
     const purse = r.said('look').purse?.coin ?? 0;
     const store = ReferenceSettlement.provisions.concat(ReferenceSettlement.arms).reduce((t, [, fee]) => t + fee, 0);
     expect(purse).toBeLessThan(store / 4);
-    let fights = 0, ledge: string[] = [], waited: string | undefined;
+    let fights = 0, ledge: Row[] = [], waited: string | undefined;
     for (let i = 0; i < 70 && c.running && fights === 0; i++) {
       const at = c.world.one('at', 'party') ?? '';
       been.add(at);
       if (at === 'region__s1_ud' && !ledge.length) {
         const said = r.said('look');
         const offered = [...said.offer.primary, ...said.offer.rest, ...Object.values(said.offer.lenses ?? {}).flat()];
-        ledge = flat(offered as Row[]).map(x => x.label);
+        ledge = flat(offered as Row[]);
         waited = c.world.one('at', 'region__s1_ud_waiting');
       }
       if (!await h.step()) { break; }
@@ -44,11 +44,13 @@ describe('World › The start is the dungeon', () => {
     expect(been.has('region__s1_taproom') && been.has('region__s1_wood_stones')).toBe(true);
     expect([...been].some(p => p.startsWith('region__s1_ud_'))).toBe(true);
     // Someone on the ledge, inside, to take on for a fee, and talked to there (as the company comes to it: taken on, he
-    // is of the company).
+    // is of the company), whatever they are called before there is a light to see them by (Strangers).
     const waiting = c.module.entities.find(e => e.id === 'region__s1_ud_waiting')!;
     expect(waited).toBe('region__s1_ud');
     expect(c.world.number({ kind: 'call', name: 'hire', args: [waiting.id] })).toBeGreaterThan(0);
-    expect(ledge.some(l => l.includes(waiting.name.split(', ')[0]!))).toBe(true);
+    expect(ledge.some(l => l.id === `${waiting.id}#talk`)).toBe(true);
+    // And of the lights carried, the brightest is led with.
+    expect(ledge.find(l => l.id.startsWith('light:'))?.label).toBe('Light a torch');
     expect(fights).toBeGreaterThan(0);
   });
 });
