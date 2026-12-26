@@ -18,6 +18,7 @@ import { DrawnEmblems } from '../presentation/drawn-emblems';
 import { Identity } from '../presentation/identity';
 import { EncyclopediaManual } from './encyclopedia-manual';
 import { EncyclopediaPeeks } from './encyclopedia-peeks';
+import { EncyclopediaIndex } from './encyclopedia-index';
 import { EncyclopediaReading } from './encyclopedia-reading';
 
 // The Encyclopedia as pages of a book in parchment and ink (see css): a title page of chapters and a search over every
@@ -74,12 +75,12 @@ export class EncyclopediaHtml implements EntryInks {
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
       + `<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${Folio.ink.table}">`
       + `<title>${EncyclopediaHtml.esc(title)}</title><style>${Folio.book}${Folio.plates}${EncyclopediaHtml.css}${
-        EncyclopediaShelf.css}${EncyclopediaPeeks.css}</style>`
+        EncyclopediaShelf.css}${EncyclopediaIndex.css}${EncyclopediaPeeks.css}</style>`
       + `<script>${EncyclopediaHtml.within}</script></head><body>${Folio.keys}`
       + `<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
         Signs.whither.Out}</span>The game</a><nav class="book-rail" aria-label="Chapters">${home}${nav && `<div class="sheets">${nav}</div>`}</nav></header>`
       + `<div class="leaf"><div class="folio">${body}</div></div>`
-      + `${this.peeks.json(body)}<script>${EncyclopediaReading.script}${EncyclopediaHtml.script}${
+      + `${this.peeks.json(body)}<script>${EncyclopediaIndex.script}${EncyclopediaReading.script}${EncyclopediaHtml.script}${
         EncyclopediaPeeks.script}</script></body></html>\n`;
   }
   // The opening page asks which book (OR-8503: EncyclopediaShelf), then holds the search over every entry, for
@@ -112,15 +113,15 @@ export class EncyclopediaHtml implements EntryInks {
   }
   chapter(c: Chapter): string {
     const lead = EncyclopediaWords.html(c.lede, this.where, 'lede');
-    const body = `<main class="layout" id="book"><header class="chapter-head">${EncyclopediaContents.over(c)}`
-      + `<h1>${EncyclopediaHtml.esc(c.title)}</h1>${EncyclopediaHtml.opening(c.id)}${lead}${
-        this.gathering.chapter(c.id)}</header>`
+    const body = `<main class="layout" id="book"><header class="chapter-head"><div class="chapter-name">${EncyclopediaContents.over(c)}`
+      + `<h1>${EncyclopediaHtml.esc(c.title)}</h1></div><div class="chapter-intro">${EncyclopediaHtml.opening(c.id)}${lead}${
+        this.gathering.chapter(c.id)}</div></header>`
       + `<aside class="toc"><input type="search" id="find" placeholder="Search ${
         EncyclopediaHtml.esc(c.title.toLowerCase())}" aria-label="Search chapter">`
       + `<details id="chapter-contents" open><summary>Contents</summary><nav aria-label="Contents">${
-        this.contents.toc(c)}</nav></details></aside><div class="chapter-text">${
+        this.contents.toc(c)}</nav></details><ul id="chapter-results"></ul><p id="nothing" role="status" hidden>No entries match.</p></aside><div class="chapter-text">${
         c.sections.map(s => this.section(s, 2)).join('')}`
-      + '<p id="nothing" hidden>Nothing here by that name.</p></div></main>';
+      + '</div></main>';
     return this.page(`${c.title} · ${EncyclopediaHtml.title}`, body, c.id);
   }
   // The plate the chapter opens with, beside its first words (OR-10941), or none.
@@ -266,7 +267,7 @@ ${EncyclopediaGathering.css}
    right; an initial where a chapter begins, nowhere else, in the rubric's red. */
 p { text-align: left; hyphens: manual; }
 .lede + .lede, .intro + .intro { margin-top: 0; text-indent: 1.4em; }
-.chapter-head :is(h1, .opening) + .lede::first-letter { float: left; margin: .06em .08em 0 0;
+.chapter-intro > .lede:first-of-type::first-letter { float: left; margin: .06em .08em 0 0;
   font: 400 3.1em/.82 var(--told); color: var(--rubric); }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; font: 400 16px/1.4 var(--told); margin: 8px 0 18px;
@@ -316,9 +317,7 @@ ${EncyclopediaManual.css}
   const entry = EncyclopediaReading.find(asked.get('entry') || '');
   document.documentElement.classList.remove('entry-asked');
   if (entry && EncyclopediaReading.read(entry)) { return; }
-  if (find) { find.addEventListener('input', () => { const q = find.value.trim().toLowerCase(); let any = false;
-    document.querySelectorAll('.item').forEach(el => { const on = !q || el.textContent.toLowerCase().includes(q);
-      el.hidden = !on; any = any || on; }); document.getElementById('nothing').hidden = any; }); }
+  if (find) { EncyclopediaIndex.bind(find, document.getElementById('book'), asked.get('find')); }
   const all = document.getElementById('find-all'), found = document.getElementById('found');
   const noResults = document.getElementById('no-results');
   if (all) { const index = JSON.parse(document.getElementById('index').textContent);

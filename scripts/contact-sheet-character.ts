@@ -55,10 +55,16 @@ export class SheetCharacter {
         d.page.locator('.inventory .body-plan').scrollIntoViewIfNeeded());
     }
     await cam.step('menu-thing', `The character, ${caption}: one of it`,
-      () => d.click('.sheet-menu .choice-row >> nth=1'));
+      () => d.click(list === 'carries' ? '.gear-choice >> nth=0' : '.sheet-menu .choice-row >> nth=0'));
     await cam.step('menu-back', `The character, ${caption}: back at the first page`, async () => {
       await d.key('Escape'); await d.key('Escape');
     });
+  }
+  static async training(cam: SheetCamera, d: MonoDriver, caption: string) {
+    if (await d.page.locator('.sheet-menu [data-choice="spend"]').count()) {
+      await cam.step('development', `Development, ${caption}`, () => d.click('.sheet-menu [data-choice="spend"]'));
+      await d.key('Escape');
+    }
   }
   // Each of the others turned to, by their faces.
   static async turned(cam: SheetCamera, d: MonoDriver, page: Page, caption: string): Promise<void> {
@@ -101,6 +107,10 @@ export class SheetCharacter {
       });
       // What they do (section B, slice 2), scrolled to its head: on a phone it follows the body, below the first view.
       await cam.step('does', `The character, ${company.caption}: what they do`, async () => {
+        while (!await page.locator('.sheet-menu [data-choice="read"]').count()) {
+          await d.click('.sheet-menu [data-choice="else"]');
+        }
+        await d.click('.sheet-menu [data-choice="read"]');
         await page.evaluate(() => document.querySelector('.character .does')?.scrollIntoView({ block: 'start' }));
         await d.settle();
       });
@@ -117,6 +127,8 @@ export class SheetCharacter {
         await d.settle();
       });
       await page.evaluate(() => document.querySelectorAll('.folio-leaf, .book-page').forEach(e => { e.scrollTop = 0; }));
+      while (await page.locator('.sheet-menu').getAttribute('data-sheet-page')) { await d.key('Escape'); }
+      await SheetCharacter.training(cam, d, company.caption);
       await SheetCharacter.menu(cam, d, company.caption);
       await SheetCharacter.dressed(run, text, company.caption, company.id);
       await SheetCharacter.turned(cam, d, page, company.caption);

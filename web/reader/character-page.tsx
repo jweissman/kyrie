@@ -8,6 +8,8 @@ import { Words } from '../../src/presentation/words';
 import { Surfaces } from '../../src/presentation/surfaces';
 import { CompanyGoals } from './company-goals';
 import { InventoryPage } from './inventory-page';
+import { Heroes } from '../../src/presentation/hero-shown';
+import { HeroPage } from './hero-page';
 import { CharacterDoes } from './character-does';
 
 // The company sheet keeps the person, their abilities, progress and ties together. Opening the inventory
@@ -25,37 +27,28 @@ export class CharacterPage {
       <article className="character" data-region="party" aria-label={`${m.name}: character`}>
         {/* A thing put on told too: it may take another off (OR-11207). */}
         {exchange?.act && (exchange.act === 'equip_item' || CharacterPage.grows.has(exchange.act)) && <Told.Happened exchange={exchange} />}
-        <div className="sheet-frame">
-          <div className="col one">
-            <section className="body" aria-label="The character and the body">
-              <header className={`head-of${m.likeness ? ' faced' : ''}`}>
-                {m.likeness && <CharacterPage.Likeness frame={m.likeness} className="likeness" img="sat" />}
-                <div className="who-is">
-                  <h2 className="who">{Typography.curl(m.name)}</h2>
-                  <p className="line-of">{Words.upper(m.line)}, level {m.level}</p>
-                </div>
-              </header>
-              <CharacterPage.Body member={m} />
-              <CharacterPage.Qualities member={m} of={of} />
-              <CharacterPage.Saves member={m} />
-              <CharacterPage.Persona member={m} />
-            </section>
-          </div>
-          <div className="col two">
-            <div className="acts-of">
-              <CharacterPage.Development member={m} />
-              <section className="does" aria-label="What they do">
-                <CharacterDoes.View member={m} of={of} />
-                {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}
-                <CharacterPage.Fighting member={m} />
-              </section>
-            </div>
-          </div>
-          <div className="col three">
-            <CharacterPage.Build member={m} />
-            <CharacterPage.Stands app={app} member={m} screen={screen} />
-          </div>
-        </div>
+        {page?.study === 'abilities' ? <div className="study-spread">
+          <section className="does" aria-label="Abilities"><CharacterDoes.View member={m} of={of} />
+            {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}
+            <CharacterPage.Fighting member={m} /></section>
+          <div className="reference"><CharacterPage.Qualities member={m} of={of} />
+            <CharacterPage.Saves member={m} /><CharacterPage.Persona member={m} /></div>
+        </div> : page?.study === 'development' ? <div className="training">
+          <CharacterPage.Development member={m} /><CharacterPage.Build member={m} /></div>
+        : <div className="member-profile">
+          <header className={`head-of${m.likeness ? ' faced' : ''}`}>
+            {m.likeness && <CharacterPage.Likeness frame={m.likeness} className="likeness" img="sat" />}
+            <div className="who-is"><h2 className="who">{Typography.curl(m.name)}</h2>
+              <p className="line-of">{Words.upper(m.line)}, level {m.level}</p>
+              {m.sheet?.persona?.like && <p className="portrait-words">{Typography.curl(m.sheet.persona.like)}</p>}
+              {m.background && <p className="line-of">{Typography.curl(`Once ${Words.article(m.background.toLowerCase())}.`)}</p>}</div>
+            {!!m.sheet?.qualities.length && <ul className="hero-bars" aria-label="Attributes">{m.sheet.qualities.map(q =>
+              <HeroPage.Bar key={q.id} bar={Heroes.bar(q)} passive />)}</ul>}
+          </header>
+          <div className="profile-details"><section className="condition" aria-label="Condition">
+            <CharacterPage.Body member={m} /><CharacterPage.Stands app={app} screen={screen} />
+          </section><CharacterPage.Build member={m} /></div>
+        </div>}
       </article>
     );
   }
@@ -207,12 +200,10 @@ export class CharacterPage {
   // what is told of who they are does not say it already; the company's bonds (the book's fifth tier: BondsShown, each
   // by name, word and step); and the company's goals while no scribe keeps a journal. Station, distinctions and the
   // name heard are the design's later slices.
-  static Stands({ app, member: m, screen }: { app: ReaderApp; member: MemberRow; screen: Screen }) {
+  static Stands({ app, screen }: { app: ReaderApp; screen: Screen }) {
     const bonds = screen.bonds ?? [], goals = !Surfaces.has(screen, 'the_journal');
-    const was = m.background?.toLowerCase(), once = was && !m.sheet?.persona?.told.toLowerCase().includes(was);
-    if (!once && !bonds.length && !goals) { return null; }
+    if (!bonds.length && !goals) { return null; }
     return <section className="stands" aria-label="Where they stand in the world">
-      {once && <p className="once">{Typography.curl(`Once ${Words.article(was)}.`)}</p>}
       {bonds.length > 0 && <section className="bonds"><h3>Bonds</h3><p className="skill-line">{bonds.map((b, i) =>
         <span key={b.id}>{i > 0 && ' · '}{Typography.curl(b.line)}</span>)}</p></section>}
       {goals && <CompanyGoals.View frame={app.state.frame!} />}

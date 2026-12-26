@@ -70,7 +70,7 @@ export class Heroes {
     const [across, down] = f?.at ?? [0.5, 0.4];
     return f && { src: f.medium, across: Math.round(across * 100), down: Math.round(down * 100) };
   }
-  private static bar(q: QualityRow): HeroBar {
+  static bar(q: QualityRow): HeroBar {
     const changed = q.score !== q.base ? `, ${q.base} of their own` : '';
     return { id: q.id, short: q.short, name: q.name, mod: this.signed(q.mod), high: this.height(q.score),
       ...changed ? { born: this.height(q.base) } : {},

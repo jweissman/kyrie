@@ -78,3 +78,33 @@
   .inventory .carries { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start; column-gap: clamp(18px, 2.6vw, 40px); }
 }
+
+/* The equipment board is itself the engine's inventory list, with its return in the fixed menu foot. */
+:root:root .shell #page[data-sheet="pack"] { grid-template: "head" auto "company" auto "menu" minmax(0, 1fr) / minmax(0, 1fr); }
+:root:root [data-sheet="pack"] > .sheet-menu { max-height: none; border: 0; padding: 0 var(--safe-r) 0 var(--safe-l); }
+.pack-scroll { overflow-y: auto; flex: 1; min-height: 0; container: pack / inline-size; overscroll-behavior: contain; }
+.pack-scroll .kit > h2 { margin: 12px 0; font: 400 var(--fs-title)/1.12 var(--told); }
+.pack-scroll .inventory { max-width: 70rem; margin-inline: auto; padding: 8px 4px 18px; }
+:root [data-sheet="pack"] .kit { border: 0; }
+[data-sheet="pack"] .sheet-menu > ol { padding-top: 8px; border-top: 1px solid var(--edge); }
+:root [data-sheet="pack"] .gear-choice { appearance: none; position: relative; display: grid; align-self: stretch;
+  width: 100%; height: 100%; box-sizing: border-box; padding: 0; margin: 0; border: 0; border-radius: 2px;
+  color: var(--ink); background: var(--raised); text-align: left; cursor: pointer; }
+:root [data-sheet="pack"] .gear-choice::before, :root [data-sheet="pack"] .gear-choice::after { display: none; }
+:root [data-sheet="pack"] .gear-choice:is(.sel, :hover, :focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
+:root [data-sheet="pack"] .gear-choice .pack-tile { display: grid; justify-items: center; text-align: center; padding: 8px 4px; }
+.slot-plate { width: 42px; height: 42px; object-fit: contain; }
+@container pack (min-width: 680px) {
+  .pack-scroll .carries { display: grid; grid-template-columns: minmax(16rem, .9fr) minmax(0, 1.1fr);
+    column-gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .pack-scroll .pack-account { grid-column: 1 / -1; }
+}
+
+/* In one hand the occupied slots lead. Empty slots keep their names in a single wrapping line below them. */
+@container pack (max-width: 679px) {
+  :root [data-sheet="pack"] .character ul.body-plan { display: flex; flex-wrap: wrap; gap: 5px; }
+  :root [data-sheet="pack"] .body-plan > li:not(.empty) { flex: 1 0 28%; max-width: 50%; }
+  :root [data-sheet="pack"] .body-plan .cell.empty { order: 1; border: 0; }
+  :root [data-sheet="pack"] .body-plan .empty .worn-thing { min-height: 0; padding: 2px 5px; }
+  :root [data-sheet="pack"] .body-plan .empty .slot { text-transform: none; letter-spacing: 0; }
+}

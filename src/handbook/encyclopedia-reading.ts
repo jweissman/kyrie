@@ -14,6 +14,8 @@ const EncyclopediaReading = {
   },
   read(entry) {
     const layout = document.getElementById('book'), chapter = layout?.querySelector('h1');
+    const find = new URLSearchParams(location.search).get('find');
+    const turns = EncyclopediaIndex.turns(entry, find);
     const article = entry.matches('article.entry') ? entry : this.row(entry);
     const title = article && article.querySelector('h3');
     if (!layout || !chapter || !title) { return false; }
@@ -22,13 +24,14 @@ const EncyclopediaReading = {
     heading.append(...(title.querySelector('a.entry-name') || title).childNodes);
     title.replaceWith(heading);
     const back = document.createElement('a'), line = document.createElement('p');
-    back.href = location.pathname + '#' + encodeURIComponent(entry.id);
-    back.textContent = 'Back to ' + chapter.textContent;
+    back.href = find ? '?' + new URLSearchParams({ find }) : location.pathname + '#' + encodeURIComponent(entry.id);
+    back.textContent = find ? 'Back to results' : 'Back to ' + chapter.textContent;
     line.append(back);
     const main = document.createElement('main'), kind = article.querySelector(':scope > .kind');
     if (kind) { heading.after(kind); }
     main.className = 'reading';
     main.append(line, article);
+    if (turns) { main.append(turns); }
     layout.replaceWith(main);
     return true;
   },

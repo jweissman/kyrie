@@ -546,7 +546,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (s.exploring) { LensHeld.hold(app); app.setState({ exploring: undefined }); }
     else if (s.view !== 'here' && s.view !== 'map') {
       const back = app.menu.page?.back;
-      app.setState({ view: back === undefined ? 'here' : s.view, sheet: back, cursor: 0 });
+      if (back === undefined) { app.setState({ view: 'here', sheet: back, cursor: 0 }); }
+      else { SheetRows.turn(app, back); }
     }
     else if (s.frame?.question?.focus.kind === 'talk' && s.frame.question.focus.trading && app.menu.talk) {
       app.choose(app.menu.choices.find(c => c.id === TalkQuestion.back) ?? app.menu.talk.leave);

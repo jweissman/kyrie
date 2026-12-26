@@ -88,9 +88,11 @@ describe('the sheet\'s menu', () => {
       menu: QuestionMenu.drawn(frame, 'company', [], { member, page }) }) as never;
     expect(renderToStaticMarkup(createElement(CharacterPage.View, { app: app('') }))).not.toMatch(/<(button|a|input|summary)\b|data-(action|act|choice)=/);
     const html = renderToStaticMarkup(createElement(SheetRows.View, { app: app('carries') })), carries = four[0]!.get('carries')!;
-    const [list = '', rest = ''] = html.split('</ol>');
-    expect([carries.list! > 3, list.includes('data-list'), list.match(/data-choice=/g)?.length]).toEqual([true, true, carries.list]);
-    expect(rest.match(/data-choice="[^"]*"/g)).toEqual([`data-choice="${SheetMenu.scene.id}"`]);
+    const [board = '', foot = ''] = html.split('<ol');
+    expect(board).toContain('class="pack-scroll"');
+    const ids = [...board.matchAll(/data-choice="([^"]+)"/g)].map(m => m[1]).sort();
+    expect(ids).toEqual(carries.rows.slice(0, carries.list).map(c => c.id).sort());
+    expect(foot.match(/data-choice="[^"]*"/g)).toEqual([`data-choice="${SheetMenu.scene.id}"`]);
     const zx = carries.rows.map(r => ({ id: r.id, label: r.label, go: () => undefined }));
     const fixed = carries.rows.length - carries.list!;
     const turned = [0, 1].map(page => ZxScreen.paged(zx, { per: 4, page, fixed }));
@@ -104,6 +106,10 @@ describe('the sheet\'s menu', () => {
       return { page: menu.page!, html: renderToStaticMarkup(createElement(CharacterPage.View, { app })) };
     };
     const character = draw(''), pack = draw('carries');
+    const read = [...four[0]!.values()].find(p => p.of === 'read')!;
+    expect(draw(read.id).html).toContain('class="study-spread"');
+    expect(read.rail.every(c => MenuModel.book(c.command)?.page === 'read')).toBe(true);
+    expect(character.html).not.toContain('class="study-spread"');
     expect(character.html).toContain('class="body-of"');
     expect(character.html).not.toContain('class="body-plan"');
     expect(pack.html).toContain('class="body-plan"');
