@@ -9,13 +9,13 @@ import { Coinage } from './coinage';
 // onOffensiveCasting), and on each enemy the ability killed, the holder's rewards (onKill: gold, experience, a status
 // such as a war horde's blood frenzy).
 export class PerkTriggers {
-  static after(ability: ArenaAbility, actor: Fighter | undefined, alive: Set<string>, context: EffectContext) {
+  static after(ability: ArenaAbility, actor: Fighter | undefined, alive: readonly Fighter[], context: EffectContext) {
     if (!actor) { return; }
     const at = { ...actor.environment ? { environment: actor.environment } : {} };
-    const enemies = context.fighters.filter(f => f.team !== actor.team);
     if (ability.resist) {
+      const enemies = context.fighters.filter(f => f.team !== actor.team);
       for (const extra of Perks.triggers(actor.traits, 'onOffensiveCasting', at)) {
-        for (const target of enemies.filter(f => alive.has(f.id) && f.hp > 0)) {
+        for (const target of enemies.filter(f => alive.includes(f) && f.hp > 0)) {
           const values = Effecting.given.context(actor, context.castingLevel);
           const amount = context.expressions!.number(extra.amount, values);
           Effecting.given.apply({ kind: 'damage', amount: { kind: 'literal', value: amount }, damageType: extra.damageType,
@@ -23,7 +23,7 @@ export class PerkTriggers {
         }
       }
     }
-    const killed = enemies.filter(f => alive.has(f.id) && f.hp === 0);
+    const killed = context.fighters.filter(f => f.hp === 0 && f.team !== actor.team && alive.includes(f));
     for (const reward of killed.flatMap(() => Perks.triggers(actor.traits, 'onKill', at))) {
       if (reward.status) {
         Effecting.given.apply({ kind: 'apply', status: reward.status, duration: 1, target: 'self' }, actor, 0, context);

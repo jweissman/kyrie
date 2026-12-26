@@ -86,9 +86,10 @@ export class Defenses {
       damage = Math.max(least, Math.floor(damage * (1 - Math.min(1, resistance))));
     }
     else if (resistance < 0) { damage = Math.floor(damage * (1 + Math.abs(resistance))); }
-    const flat = Math.max(0, ...[...defenses, ...Defenses.flat(modifiers.resist)].filter(d => d.kind === 'resistance' && d.mode === 'flat'
-      && Defenses.selects(d.to, blow.type, blow.physical))
-      .map(d => Defenses.amount((d as { amount: number | string }).amount, blow.evaluate)));
+    const flat = !defenses.length && !modifiers.resist ? 0
+      : Math.max(0, ...[...defenses, ...Defenses.flat(modifiers.resist)].filter(d => d.kind === 'resistance'
+        && d.mode === 'flat' && Defenses.selects(d.to, blow.type, blow.physical))
+        .map(d => Defenses.amount((d as { amount: number | string }).amount, blow.evaluate)));
     if (flat > 0 && damage > 0) { guarded.push({ defense: 'resistance', amount: Math.min(flat, damage), to: blow.type }); }
     damage = Math.max(0, damage - flat);
     const { reduction, typed } = Defenses.reduction(mitigation);

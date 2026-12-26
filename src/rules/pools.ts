@@ -1,4 +1,6 @@
 import type { ConditionInstance } from '../creature';
+import type { Values } from './draws';
+import type { Expressions } from './expressions';
 import type { Modifiers } from './modifiers';
 
 // What stands between harm and its holder's hit points, told apart (OR-11181, DR-402), each a number that harm spends:
@@ -19,9 +21,11 @@ export class Pools {
   // The order a harm meets them, what its defenses turned already taken off it.
   static readonly order: readonly PoolKind[] = ['barrier', 'absorption', 'temporary'];
   // What a condition laid now holds, thrown by its giver's values; none of a kind it names none of.
-  static laid(m: Modifiers, thrown: (text: string) => number): Laid {
-    const barrier = m.barrier ? thrown(m.barrier) : 0, tempHp = m.tempHp ? thrown(m.tempHp) : 0;
-    const absorbs = Object.entries(m.absorbs ?? {}).map(([to, text]) => [to, thrown(text)] as const);
+  static laid(m: Modifiers, dice: Expressions | undefined, values: Values): Laid {
+    if (!dice) { return {}; }
+    const barrier = m.barrier ? dice.number(m.barrier, values) : 0;
+    const tempHp = m.tempHp ? dice.number(m.tempHp, values) : 0;
+    const absorbs = Object.entries(m.absorbs ?? {}).map(([to, text]) => [to, dice.number(text, values)] as const);
     return { ...barrier > 0 ? { barrier } : {}, ...tempHp > 0 ? { tempHp } : {},
       ...absorbs.length ? { absorbs: Object.fromEntries(absorbs) } : {} };
   }

@@ -29,6 +29,10 @@ export class Morale {
     if (test === 'half') { at.tested.add('first'); }
     return standing;
   }
+  // Whether no test could be due of a band, whatever its heart: none of it down or gone, or tried at half already.
+  static whole(fighters: readonly Fighter[], departed: readonly Fighter[], tested: ReadonlySet<string>): boolean {
+    return tested.has('half') || (!departed.length && fighters.every(f => f.team === 'fighters' || f.hp > 0 || f.summoner));
+  }
   // The SRD's morale (the DMG's optional rule, faithful to it): once half a band is down, each of it standing makes a
   // DC 10 Wisdom save, and whoever fails it flees; whoever makes it fights on. A band is tested once in a fight.
   // Only a band its author has said nothing of (Terms.morale), and only thinking creatures (see Battle): a pack, the
@@ -58,6 +62,7 @@ export class Morale {
   // won, if the bout is over.
   static yielded(fighters: Fighter[], upright: ReadonlySet<string>, at: { events: CombatEvent[]; turn: number }):
     Outcome | undefined {
+    if (!fighters.some(f => f.hp === 0)) { return undefined; }
     const stood = fighters.filter(f => upright.has(f.id) && !f.summoner), fallen = stood.filter(f => f.hp === 0);
     const sides = new Set((['fighters', 'goblins'] as const).filter(team =>
       2 * fallen.filter(f => f.team === team).length > stood.filter(f => f.team === team).length));
