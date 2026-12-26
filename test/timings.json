@@ -2968,6 +2968,7 @@
     "test/kept-apart.test.ts": 605,
     "test/room-country-lives.test.ts": 2020,
     "test/room-files.test.ts": 6910,
-    "test/supper-kitchen.test.ts": 5000
+    "test/supper-kitchen.test.ts": 5000,
+    "test/voices-own-town.test.ts": 16000
   }
 }

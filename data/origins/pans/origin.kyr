@@ -1,8 +1,11 @@
 Module origin "The salt-pans" {
   Kind chapter. Entity title: chapter "The salt-pans".
   Entity party: group "You".
-  Place shop "The salt-house" is room.
-  Entity salter: group "The salter". Entity cold: fact "The pans are going cold". Entity work: fact "Work at the pans".
+  Place shop "The salt-house" is room. Place home "Home" is settlement.
+  Entity salter: group "The salter". Entity cold: fact "The pans go cold". Entity work: fact "Work at the pans".
+  // Their own town, and they have never been away from it: its people, the salter first, take them for one of their own
+  // (OR-8043: "A stranger!").
+  Initially Assert homeOf(party, home). Initially Assert been(party, home).
   Relation wagePaid(group).
   // A week's wage owed both ways: the salter owes it, and cannot pay it until the salt is sold.
   Entity wage: fact "{merchant} owes you a week's wage, eighteen coin. It cannot be paid until the season's salt is sold.".

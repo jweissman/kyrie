@@ -57,6 +57,14 @@ describe('a panorama', () => {
     expect(html.match(/<p /g)).toHaveLength(1);
     expect(html).toContain('Paliduslac (a square doorway in a hillside in Beorquudu)');
   });
+  // "To the south, not far off, the march-stone of Cloudwold; to the south, not far off, the reed landing." (OR-8011)
+  it('says a way once, whatever lies along it as far off', () => {
+    const seen = (bearing: string, place: string, look = place) => ({ bearing, distance: 'not far off', place, seen: look });
+    expect(Panorama.said([seen('north', 'the crag'), seen('south', 'the march-stone of Cloudwold'),
+      seen('south', 'the reed landing'), seen('south', 'Paliduslac', 'a square doorway')]))
+      .toBe('To the north, not far off, the crag; to the south, not far off: the march-stone of Cloudwold, the reed '
+        + 'landing and Paliduslac (a square doorway).');
+  });
   it('leaves out of the margin what it says itself', () => {
     const { sights } = Moments.of(lines);
     const noted = (text: string) => ({ kind: 'learned' as const, text });

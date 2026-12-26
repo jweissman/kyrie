@@ -1,5 +1,5 @@
 {
-  "about": "Someone is spoken to: how they take it, by whether they have spoken with the company before (moment first or again; heard, where they have only put in a word or greeted it, and it has yet to speak to them), who the company is to them (bond), their manner, and the hour. Said once, when the company turns its attention to them; what can be put to them follows. Someone whose question the company left unanswered (asking) asks it again, whatever else they are: {question} is the last of it. A greeting asks nothing the company has no way to answer. A stranger goes by what is seen of the company: the calling of the one who plays, a station other than a hero’s, one of the speaker’s own people among them, and what an innkeeper, a shopkeeper or a shrine’s keeper (house) looks for in each. No speaker greets the company twice in the same words. Someone with a temper of their own (wary, territorial, defensive, as a place's dwellers are) takes it in that temper, whoever they are to the company. Someone fretting, grieving or angry (as what they are doing says: Odile pacing the terrace) takes it as they are, whatever their manner.",
+  "about": "Someone is spoken to: how they take it, by whether they have spoken with the company before (moment first or again; heard, where they have only put in a word or greeted it, and it has yet to speak to them), who the company is to them (bond), their manner, and the hour. Said once, when the company turns its attention to them; what can be put to them follows. Someone whose question the company left unanswered (asking) asks it again, whatever else they are: {question} is the last of it. A greeting asks nothing the company has no way to answer. A stranger goes by what is seen of the company: the calling of the one who plays, a station other than a hero’s, one of the speaker’s own people among them, and what an innkeeper, a shopkeeper or a shrine’s keeper (house) looks for in each. What its words would be false of is under unless: a stranger’s are never a neighbour’s, a creditor’s, a friend’s or one’s own family’s (known). No speaker greets the company twice in the same words. Someone with a temper of their own (wary, territorial, defensive, as a place's dwellers are) takes it in that temper, whoever they are to the company. Someone fretting, grieving or angry (as what they are doing says: Odile pacing the terrace) takes it as they are, whatever their manner.",
   "kinds": [
     "address"
   ],
@@ -25,6 +25,7 @@
       "when": {
         "moment": "first"
       },
+      "unless": { "known": "yes" },
       "speech": true, "text": "{Actor} looks up, and cannot place you. ‘Yes?’"
     },
     {
@@ -39,6 +40,7 @@
       "when": {
         "moment": "first"
       },
+      "unless": { "known": "yes" },
       "speech": true, "text": "‘You’re not from here,’ [say|says] {actor}."
     },
     {
@@ -46,6 +48,7 @@
       "when": {
         "moment": "first"
       },
+      "unless": { "known": "yes" },
       "speech": true, "text": "{Actor} looks at you as at a stranger. ‘Can I help you?’"
     },
     {
@@ -75,6 +78,7 @@
         "moment": "first",
         "time": "night"
       },
+      "unless": { "known": "yes" },
       "speech": true, "text": "{Actor} peers at you in the bad light. ‘It’s late to be making acquaintances.’"
     },
     {
@@ -99,6 +103,7 @@
         "moment": "first",
         "manner": "cheerful"
       },
+      "unless": { "known": "yes" },
       "speech": true, "text": "‘A new face,’ [say|says] {actor}, and [are|is] plainly glad of one."
     },
     {
@@ -123,6 +128,7 @@
         "moment": "first",
         "manner": "cheerful"
       },
+      "unless": { "known": "yes" },
       "speech": true, "text": "‘A stranger!’ [say|says] {actor}. ‘Sit. Ask.’"
     },
     {
@@ -280,6 +286,7 @@
         "moment": "first",
         "manner": "jovial"
       },
+      "unless": { "known": "yes" },
       "speech": true, "text": "‘Now then!’ [say|says] {actor}, loudly. ‘A new face!’"
     },
     {
@@ -288,6 +295,7 @@
         "moment": "first",
         "manner": "jovial"
       },
+      "unless": { "known": "yes" },
       "speech": true, "text": "‘Come in, come in, whoever you are,’ [say|says] {actor}. ‘Everybody else has.’"
     },
     {
@@ -320,6 +328,7 @@
         "moment": "first",
         "manner": "compassionate"
       },
+      "unless": { "known": "yes" },
       "speech": true, "text": "{Actor} takes in your road dust. ‘What do you need?’"
     },
     {
@@ -368,6 +377,7 @@
         "moment": "first",
         "manner": "proud"
       },
+      "unless": { "known": "yes" },
       "speech": true, "text": "‘I don’t know you,’ [say|says] {actor}."
     },
     {
@@ -569,6 +579,22 @@
         "moment": "again"
       },
       "text": "{Actor} nods to you the way the place nods to its own."
+    },
+    {
+      "id": "address.neighbour.again.2",
+      "when": {
+        "bond": "neighbour",
+        "moment": "again"
+      },
+      "text": "{Actor} [lift|lifts] a hand to you, and [go|goes] on with what {they} [were|was] doing."
+    },
+    {
+      "id": "address.neighbour.again.3",
+      "when": {
+        "bond": "neighbour",
+        "moment": "again"
+      },
+      "speech": true, "text": "‘You again,’ [say|says] {actor}, and [make|makes] room."
     },
     {
       "id": "address.fellow.again",
