@@ -18,7 +18,7 @@
 // --strict-atlas fails on any coloured claim the company has no grounds for (Grounds, the Atlas epistemology census).
 import { readFile } from 'node:fs/promises';
 import type { CreatureGenerationContext } from '../content';
-import { Canon } from '../canon/canon';
+import { ItemCatalog } from '../item-catalog';
 import { Stopwatch } from '../stopwatch';
 import type { CountryCache } from '../campaign/country-cache';
 import { Journey } from '../session/journey';
@@ -83,7 +83,7 @@ export class PlayTool {
   }
   // The calling of somebody named by their people alone (--as=dwarf): a ranger, or the first their people may follow.
   static calling(raceId: string): string {
-    const open = Canon.ancestries[raceId]?.classes ?? ['ranger'];
+    const open = ItemCatalog.canon.ancestry(raceId)?.classes ?? ['ranger'];
     return open.includes('ranger') ? 'ranger' : open[0]!;
   }
   private static async begun(o: ReturnType<typeof PlayTool.parse>, watch?: Stopwatch, made?: CreatureGenerationContext)

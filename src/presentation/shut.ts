@@ -1,9 +1,10 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex, ItemNames, type World, ObservationText } from 'kyr-lang';
+import { EntityIndex, ItemNames, type World } from 'kyr-lang';
 import { Acts, WayBars, type WayFind, WayFinds } from '../process';
 import { Means } from './means';
 import { PresenterNode } from './presenter-graph';
 import { VisitedPlaces } from './visited-places';
+import { CompanySenses } from './company-senses';
 
 // What shuts the company out of where its aim goes, met there already: a thing on the only known way that bars it
 // (the muniment-press door, locked), that the company has stood before and has nothing to open (not one of its
@@ -54,7 +55,7 @@ export class Shut {
   private static wanting(campaign: CampaignView, party: string, bar: string): Shutting | undefined {
     const barring = Shut.barred.of(campaign.world, { party, bar });
     if (!barring) { return undefined; }
-    const { needs } = barring, name = ObservationText.label(campaign.world, bar);
+    const { needs } = barring, name = CompanySenses.label(campaign, bar);
     const been = VisitedPlaces.of(campaign, party), found = Shut.found(campaign, barring, been);
     return { bar, name, needs, from: Means.sources(campaign, needs).filter(s => s.at && been.has(s.at))
       .map(s => ({ seller: s.seller, kind: s.kind })), ...found ? { found } : {} };
@@ -103,7 +104,7 @@ export class Shut {
   // the company has none of them."
   static said(campaign: CampaignView, s: Shutting): string {
     const byId = EntityIndex.of(campaign.module.entities).byId;
-    const label = ObservationText.label.bind(ObservationText, campaign.world);
+    const label = CompanySenses.label.bind(CompanySenses, campaign);
     const named = s.needs.map(n => Means.item(campaign.catalog, n)
       ? ItemNames.called(Means.item(campaign.catalog, n)!)
       : (byId.has(n) ? label(n) : n.replace(/_/g, ' ')).toLowerCase());

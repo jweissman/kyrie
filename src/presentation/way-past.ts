@@ -1,4 +1,4 @@
-import { EntityIndex, Spatial, type Entity, ObservationText } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import { ContestedOpening, Processes } from '../process';
 import type { Continuance } from './aim-answer';
@@ -15,6 +15,7 @@ import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { SiteOutsides } from './site-outsides';
 import { Undertakings } from './undertakings';
+import { CompanySenses } from './company-senses';
 
 // The one way there passes a band: where it goes to, its first place from here, the band's own place and who they are,
 // and whether they were last seen there.
@@ -107,7 +108,7 @@ export class WayPast {
     return !!band && !about?.has(band) && !about?.has(place);
   }
   static said(campaign: CampaignView, { whither, place, band, seen }: Past): string {
-    const name = ObservationText.label(campaign.world, place);
+    const name = CompanySenses.label(campaign, place);
     const who = Guarded.named(campaign, band);
     return `${whither} is by ${name}, where ${seen ? `${who} ${Guarded.many(campaign, who) ? 'are' : 'is'}`
       : 'something waits that you may not get past'}.`;

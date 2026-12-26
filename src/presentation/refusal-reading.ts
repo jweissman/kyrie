@@ -4,6 +4,7 @@ import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
 import { PlayerRevision } from './player-revision';
 import { RefusalReasons } from '../process';
+import { CompanySenses } from './company-senses';
 // A full company's offer, read beside a refused service (Withheld reads both from here).
 export { FullReading } from './full-reading';
 
@@ -62,7 +63,7 @@ export class RefusalReading {
   static why(campaign: CampaignView, r: Refused): string {
     if (r.reason) { return r.reason; }
     // By the name they go by, not with what they are ("Joan", not "Joan, the landlady of the Bell").
-    const name = ObservationText.label(campaign.world, r.host);
+    const name = CompanySenses.label(campaign, r.host);
     return `${name.charAt(0).toUpperCase()}${name.slice(1)} will not serve you.`;
   }
 }

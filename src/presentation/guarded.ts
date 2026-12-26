@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex, ModuleWriter, ObservationText } from 'kyr-lang';
+import { EntityIndex, ModuleWriter } from 'kyr-lang';
 import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import { Passages } from './passages';
@@ -8,6 +8,7 @@ import { SiteOutsides } from './site-outsides';
 import { DangerSense } from './danger-sense';
 import { Knowing } from './knowing';
 import { Keepers } from '../process';
+import { CompanySenses } from './company-senses';
 
 // How a keeper so named holds a way: as many, as one that could only fell the one who plays, and what is wanted first.
 interface Held { many?: boolean; felling?: boolean; first?: string }
@@ -93,7 +94,7 @@ export class Guarded {
         && Passages.leaves(campaign.module, here, [p]))
         .find(p => !SiteOutsides.open({ world: Guarded.world(campaign), byId }, p, x => !Guarded.over(campaign, x)));
       const site = held && (SiteOutsides.siteOf(byId, held) ?? held);
-      return site && `By all they say of ${ObservationText.label(campaign.world, site)}, what keeps it is more than `
+      return site && `By all they say of ${CompanySenses.label(campaign, site)}, what keeps it is more than `
         + `the company can take as it stands: ${AimGrown.first(CompanyLodging.earned(campaign))}`;
     });
   }
@@ -130,7 +131,7 @@ export class Guarded {
   // (OR-11052: "The sleepers' hall: the wolves are beyond it", said in the sleepers' hall).
   static at(campaign: CampaignView, at: { room: string; here: string }, keeper: string): string {
     const held = Guarded.held(campaign, at.room, keeper), { many, felling, first } = held;
-    if (at.room !== at.here) { return Guarded.said(ObservationText.label(campaign.world, at.room), keeper, held); }
+    if (at.room !== at.here) { return Guarded.said(CompanySenses.label(campaign, at.room), keeper, held); }
     return `${Guarded.upper(keeper)} here ${many ? 'are' : 'is'} ${felling ? `no fight to begin as you are: ${this.fell}`
       : 'beyond the company as it is'}; ${first}`;
   }
