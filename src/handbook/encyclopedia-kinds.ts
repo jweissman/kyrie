@@ -1,5 +1,6 @@
 import kinds from '../../data/rules/encyclopedia-kinds.json';
 import met from '../../data/generation/scenes/wonders.json';
+import world from '../../data/generation/scenes/orsino-world.json';
 import individual from '../../data/catalog/items/wonders.json';
 import worked from '../../data/catalog/items/implements.generated.json';
 import type { CanonItemReader } from './catalog';
@@ -38,7 +39,12 @@ export class EncyclopediaKinds {
     return { id: `wonder:${id}`, title: title.charAt(0).toUpperCase() + title.slice(1), status: 'kyr',
       kind: `${this.titles[k][1]}, ${w.where === 'wild' ? 'in the wild country' : 'within the old makers\' works'}`,
       seen: [w.seen], text: [w.taken], facts: [...w.sign ? [['Noticed', w.sign] as [string, string]] : [],
-        ['Approached', w.verb], ['Afterwards', w.after]] };
+        ['Approached', w.verb], ['Afterwards', w.after]], refs: this.taught(id) };
+  }
+  // The spells a wonder teaches, by their own ids: two lists' versions of one share its name (Time Stop).
+  private static taught(id: string): string[] {
+    const { effect = '' } = (world.wonders as Record<string, { effect?: string }>)[id] ?? {};
+    return [...effect.matchAll(/\bTeach (\w+) to\b/g)].map(m => `ability:${m[1]}`);
   }
   // The things of power: treasure, worn and wielded or used up, the relics among them (the owner, 28 December: "I
   // couldn't find staff of power under magic items").
