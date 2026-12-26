@@ -4,6 +4,7 @@ import { SkillReading } from '../../src/presentation/skill-reading';
 import { Crossings } from '../../test/support/crossings';
 import { FirstHour } from '../../test/support/first-hour';
 import { HonestPlayer } from '../../test/support/honest-player';
+import { PageLacks } from './page-lacks';
 
 // What a life meets (DR-395; the owner, 28 December: "It's no use if we add a bunch of things to the game that don't
 // actually end up encountered in play"): lives made as the page makes one and led by the page alone (HonestPlayer), and
@@ -21,6 +22,8 @@ import { HonestPlayer } from '../../test/support/honest-player';
 //             a life apart (OR-11102);
 //   unled     the moves with an aim held and nothing leading toward it, by why the page said so; aimless    those with
 //             no aim held at all (OR-11282: an intention made, and its thread lost);
+//   lacks     pages that show no way never taken where there is one, or no work where the aim is beyond the company
+//             (PageLacks): which, its move and its place;
 //   stopped   the page led nowhere before the moves were done; fell    the company did;
 //   asked     what an act there asked for that nobody of the company had, and at how many places.
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
@@ -30,6 +33,7 @@ export interface Life {
   crossed: Record<string, number>; came?: Record<string, number>; trail: string[];
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>; unled: Record<string, number>; aimless: number;
+  lacks?: string[];
 }
 export class Met {
   static readonly callings = ['warrior', 'mage', 'thief', 'cleric'];
@@ -44,7 +48,7 @@ export class Met {
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
     const beside = new Set<string>(), came: Record<string, number> = {};
     const asked = new Map<string, Set<string>>(), crossed: Record<string, number> = {}, trail: string[] = [];
-    const unled: Record<string, number> = {}, fights: string[] = [], walk = new Crossings(s);
+    const unled: Record<string, number> = {}, fights: string[] = [], walk = new Crossings(s), lacks: string[] = [];
     let stopped: string | undefined, n = 0, aimless = 0, walked = 0;
     for (; n < moves && c.running; n++) {
       const here = c.world.one('at', 'party') ?? '';
@@ -52,6 +56,7 @@ export class Met {
       const { glance: g, screen } = h.glanced, lead = g.acts[0];
       const led = lead ? `${lead.why}${lead.continues ? ' gold' : ''}` : 'none';
       const aim = screen.aims?.find(a => a.followed)?.id;
+      lacks.push(...PageLacks.of(h.glanced).map(k => `${k} ${n} ${here}`));
       if (!aim) { aimless++; } else if (!g.acts.some(a => a.continues)) {
         const why = Met.unled(g.continuance?.said);
         unled[why] = (unled[why] ?? 0) + 1;
@@ -81,17 +86,21 @@ export class Met {
         if (met.size && e.combat.some(x => x.type === 'initiative')) { fights.push(`${n} ${[...met].join('+')}`); }
       }
     }
-    const known = c.readout.partyIds.flatMap(id => {
-      const x = c.readout.creatures.find(k => k.id === id);
-      return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
-    }).filter(a => Canon.abilities[a]?.spell);
     return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
       foes: [...foes], fights, beside: [...beside], things: [...things],
       places: places.size, back: Object.values(came).reduce((a, b) => a + b, 0), crossed, came, walked,
-      trail, unled, aimless,
+      trail, unled, aimless, lacks,
       sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
-      known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
+      known: this.known(c), field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
+  }
+  // The spells the company knows.
+  private static known(c: Pick<CampaignView, 'readout'>): string[] {
+    const known = c.readout.partyIds.flatMap(id => {
+      const x = c.readout.creatures.find(k => k.id === id);
+      return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
+    });
+    return [...new Set(known.filter(a => Canon.abilities[a]?.spell))];
   }
   // The catalogue's ids among an act's arguments: a thing's own id ends in its kind.
   static named(c: Pick<CampaignView, 'catalog'>, id: string): string[] {

@@ -5,6 +5,7 @@ import type { RatchetLedger } from '../ratchet-merge';
 import type { Crossed } from '../../test/support/crossings';
 import { ItemPipeline } from './item-pipeline';
 import { Met, type Life } from './met';
+import type { Lack } from './page-lacks';
 
 // What led lives meet, read every night (OR-11102, DR-395): scripts/census/met.ts over sixteen lives (four countries,
 // four callings), a country to a process, and what they came upon held by ratchets (ratchets.json: met.<reading>). A
@@ -35,7 +36,9 @@ export class MetNight {
   // leading toward it (unled) and no aim held (aimless) as shares of its acts (%);
   // ground lost: of the moves back, those with nothing got, nothing changed there, no rest wanted and no new way
   // (Crossings, OR-11283; 'crossed again', every move back, is said beside it till 26 January, and holds nothing);
-  // and the lives that came to a page leading nowhere, or fell, before their moves were done (OR-11106, OR-11107).
+  // the lives that came to a page leading nowhere, or fell, before their moves were done (OR-11106, OR-11107);
+  // and of all their pages, those that lack a way never taken, or work for a company whose aim is beyond it
+  // (PageLacks), said and holding nothing.
   static read(lives: readonly Life[]): Record<string, number> {
     return { foes: this.middling(lives, l => l.foes.length), 'foes all': this.all(lives, l => l.foes).length,
       things: this.middling(lives, l => l.things.length), 'things all': this.all(lives, l => l.things).length,
@@ -47,7 +50,11 @@ export class MetNight {
       'ground lost': this.middling(lives, l => this.share(l.came?.empty ?? 0, l)),
       unled: this.middling(lives, l => this.share(this.total(l.unled), l)),
       aimless: this.middling(lives, l => this.share(l.aimless, l)),
-      'ran out': lives.filter(l => l.stopped).length, fell: lives.filter(l => l.fell).length };
+      'ran out': lives.filter(l => l.stopped).length, fell: lives.filter(l => l.fell).length,
+      'ways unshown': this.lacking(lives, 'unshown'), 'no work shown': this.lacking(lives, 'workless') };
+  }
+  private static lacking(lives: readonly Life[], what: Lack): number {
+    return lives.flatMap(l => l.lacks ?? []).filter(l => l.startsWith(what)).length;
   }
   static ledger(now: Record<string, number>): RatchetLedger {
     const held = Object.entries(now).filter(([k]) => [...this.rising, ...this.falling].includes(k));
@@ -83,6 +90,7 @@ export class MetNight {
       ...Object.entries(now).map(([k, n]) => `| ${k} | ${n} | ${kept[k] ?? 'none'} |`), '',
       `Led back over their own ground by: ${this.crossed(lives).map(([k, n]) => `${k} ${n}`).join(', ')}.`, '',
       `Come back to it: ${this.came(lives).map(([k, n]) => `${this.kinds[k as Crossed]} ${n}`).join(', ') || 'never'}.`, '',
+      `Pages that lack something: ${lives.flatMap(l => (l.lacks ?? []).map(x => `${l.life} ${x}`)).join(', ') || 'none'}.`, '',
       `An aim held and nothing leading toward it: ${this.unled(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'never'}.`, '',
       ...lives.map(l => `- ${l.life}: ${l.moves} moves, ${this.share(l.back, l)} in a hundred of them back, ${l.came?.empty ?? 0} for nothing${l.stopped
         ? `, stopped (${l.stopped.slice(0, 60)})` : ''}${l.fell ? ', fell' : ''}`), '',

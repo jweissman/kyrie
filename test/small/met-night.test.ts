@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Met, type Life } from '../../scripts/census/met';
 import { MetNight } from '../../scripts/census/met-night';
+import { PageLacks } from '../../scripts/census/page-lacks';
 import { Tiny } from '../support/tiny';
 
 // What led lives meet, read every night (OR-11102): the reading of lives already walked; the walk itself is the
@@ -16,13 +17,14 @@ class Lives {
     this.of('a warrior', { foes: ['wolf', 'beetle'], things: ['torch'], back: 10, walked: 40,
       crossed: { out: 10 }, came: { empty: 4, rest: 6 }, asked: { lore: 1, stealth: 1 }, fell: true, unled: { 'beyond the company': 20, other: 4 } }),
     this.of('a thief', { foes: ['wolf', 'beetle', 'troll'], things: ['torch', 'rope', 'candle'], back: 20, walked: 50,
-      crossed: { 'advance gold': 12, out: 8 }, came: { empty: 7, way: 13 }, unled: { 'beyond the company': 9 }, aimless: 30 })];
+      crossed: { 'advance gold': 12, out: 8 }, came: { empty: 7, way: 13 }, unled: { 'beyond the company': 9 }, aimless: 30,
+      lacks: ['unshown 3 region__s1_fork', 'unshown 9 region__s1_moor', 'workless 9 region__s1_moor'] })];
 }
 describe('what led lives meet, read every night', () => {
   it('counts the kinds a middling life meets, the kinds any did, and what of its acts was walking', () => {
     expect(MetNight.read(Lives.three)).toEqual({ foes: 2, 'foes all': 3, things: 2, 'things all': 3, sites: 1,
       'spells known': 0, 'spells cast': 0, 'spells cast all': 2, walked: 50, 'crossed again': 20, 'ground lost': 7, unled: 9,
-      aimless: 5, 'ran out': 0, fell: 1 });
+      aimless: 5, 'ran out': 0, fell: 1, 'ways unshown': 2, 'no work shown': 1 });
     expect(MetNight.asked(Lives.three)).toEqual([['lore', 3], ['stealth', 1]]);
   });
   // An intention made and its thread lost (OR-11282): what the page said of it, most first.
@@ -56,6 +58,21 @@ describe('what led lives meet, read every night', () => {
     expect(MetNight.table(Lives.three, now, now)).toContain(
       'Come back to it: ground lost 23, with something got or an aim taken up 18, by a new way 13, for a bed or a cure 6.');
     expect(MetNight.short(now, { ...now, 'ground lost': 5 })).toEqual(['ground lost: 7, kept 5']);
+  });
+  // Out of doors with a way never taken and none shown, or told that the aim is beyond the company and shown no work
+  // (OR-11106): said, each with its life and move, and holding nothing.
+  it('names the pages that show no way never taken, or no work for a company its aim is beyond', async () => {
+    const now = MetNight.read(Lives.three);
+    expect(MetNight.table(Lives.three, now, now)).toContain('Pages that lack something: a thief unshown 3 region__s1_fork, ');
+    expect(Object.keys(MetNight.ledger(now))).not.toContain('met.ways unshown');
+    const t = await Tiny.start(`Place green "the green" is room outdoors. Place lane "the lane" is room outdoors.
+      Passage gate "the gate" is path between green and lane. Company party "You" of 1 at green. Goal false.`, { horizon: [] });
+    const { glance, screen } = t;
+    expect(PageLacks.of({ glance, screen })).toEqual([]);
+    expect(PageLacks.of({ glance: { ...glance, acts: [] }, screen })).toEqual(['unshown']);
+    const said = 'The goblins are beyond the company as it is.';
+    const beyond = { ...glance, acts: [], continuance: { kind: 'frontier' as const, said } };
+    expect(PageLacks.of({ glance: beyond, screen: { ...screen, exits: [] } })).toEqual(['workless']);
   });
   it('names what is placed in the world and met by none of them', () => {
     const { things } = MetNight.unmet(Lives.three);
