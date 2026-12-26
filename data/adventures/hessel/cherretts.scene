@@ -175,7 +175,7 @@ MOPSA. He's doubled her drops since she put him in her will. I can't prove it an
 (Assert mopsaToldHartopp(mopsa).)
 > [id mopsa_laugh] [once] [when mopsaToldHartopp(mopsa) and not laughedWith(party) and not shockedAt(party)] Laugh, about the warming-pan
 *You laugh, and after a moment so does she, properly, with her head back, a laugh that nobody in the Circus has ever heard out of Mrs Cherrett's companion.*
-MRS (wiping her eyes). Nobody's laughed. They've been shocked, or sorry for me, or they've asked if I gave him encouragement. You're the first that laughed.
+MOPSA (wiping her eyes). Nobody's laughed. They've been shocked, or sorry for me, or they've asked if I gave him encouragement. You're the first that laughed.
 (Assert laughedWith(party).) (Increase mopsaRegard(mopsa) by 1.)
 > [id mopsa_shocked] [once] [when mopsaToldHartopp(mopsa) and not laughedWith(party) and not shockedAt(party)] Ask her whether she gave him any encouragement
 *Mopsa looks at you with no expression whatever.*
@@ -198,11 +198,11 @@ MOPSA. Ma'am. Dr Hartopp has doubled your drops since you put him in your will, 
 MRS. Impudence. You're dismissed.
 *Then:*
 MRS. Is it true?
-MRS. Yes, ma'am.
+MOPSA. Yes, ma'am.
 *A long silence.*
-MOPSA (says Mrs Cherrett). Then you're not dismissed. Give me that bottle. No; throw it on the fire. Dr Hartopp can whistle for his hundred pounds.
+MRS (says Mrs Cherrett). Then you're not dismissed. Give me that bottle. No; throw it on the fire. Dr Hartopp can whistle for his hundred pounds.
 *And to you, low, as Mopsa goes out of the room very fast:*
-MOPSA. Did you put her up to that?
+MRS. Did you put her up to that?
 *You say yes.*
-MOPSA (says Mrs Cherrett). Good.
+MRS (says Mrs Cherrett). Good.
 (Assert mopsaPromised(mopsa).) (Assert stoppedBy(cherrett, mopsa).) (Increase mopsaRegard(mopsa) by 2.) (Increase softened(cherrett) by 1.)

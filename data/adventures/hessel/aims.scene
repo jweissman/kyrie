@@ -1,0 +1,136 @@
+---
+id: hessel
+title: The Banns at Hessel
+flags: goneUp, sundayKept, ballDressed
+---
+// What there is to do in the last days of the Season, one thing at a time: the runaway chair and the old woman out of
+// it; the drops that will kill her by Tuesday; Ismay, whose banns are read on Sunday to the wrong man; Rob, and the girl
+// at the window; the house she is shut in, and who knocks at it; Mr Twiss's Rooms; Mopsa's house; the Ball; and Tuesday
+// morning, when Mrs Cherrett sends for her legs. Dr Ottery's road to Orm, and the licences sold there, have no aim: they
+// take the company off the hill for a day of the four, and are for whoever asks him why he is packing.
+
+## Glossary
+no chair has run: not chairRan(cherrett)
+a chair is loose: chairLoose(cherrett)
+the chair is stopped: chairRan(cherrett) and not chairLoose(cherrett)
+Kit is to be turned off: chairThrown(cherrett) and not kitDefended(kit) and not kitDismissed(kit)
+Kit is spoken for: kitDefended(kit)
+Mrs Cherrett has asked: cherrettAsked(party)
+the company is her legs: legs(party) or legsLost(party)
+there is time: not seasonOver() and not fifthDay() and not gone(cherrett) and not (fourthDay() and hour(clock) >= 18 and householdAdmitted(cherrett) and failing(cherrett) < 4 and not lastDanceAsked(party))
+the drops are to be stopped: legs(party) and not (not dosed(cherrett) or not doubled(cherrett))
+Ismay is to be spoken for: legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and not (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story))
+the Rooms are shut to her: legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and not (householdAdmitted(cherrett) or twissOffended(party))
+the chairs are to be seen to: legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and not (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party))
+Rob is to be asked: legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and not (knows(party, rob_loves_window) or celiaOut(celia))
+Rob is to be helped: legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and (knows(party, rob_loves_window) or celiaOut(celia)) and not (celiaHasPoem(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth)))
+Sir Gervase is to be told: legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and (knows(party, rob_loves_window) or celiaOut(celia)) and (celiaHasPoem(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and not (gervaseKnows(gervase) or (carthReunited(carth) or nanFled(nan) or gervaseFought(gervase) or thrownOut(party)))
+Mopsa is to be settled: legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and (knows(party, rob_loves_window) or celiaOut(celia)) and (celiaHasPoem(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and (gervaseKnows(gervase) or (carthReunited(carth) or nanFled(nan) or gervaseFought(gervase) or thrownOut(party))) and not (mopsaHouse(mopsa) or softened(cherrett) < 1 or twissFavour(twiss) < 2 and not mopsaCharacter(mopsa))
+the door is to be opened: legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and (knows(party, rob_loves_window) or celiaOut(celia)) and (celiaHasPoem(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and (gervaseKnows(gervase) or (carthReunited(carth) or nanFled(nan) or gervaseFought(gervase) or thrownOut(party))) and (mopsaHouse(mopsa) or softened(cherrett) < 1 or twissFavour(twiss) < 2 and not mopsaCharacter(mopsa)) and (celiaLikesRob(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and not (carthReunited(carth) or nanFled(nan) or gervaseFought(gervase) or thrownOut(party))
+Mopsa has told: mopsaToldHartopp(mopsa) or knows(party, drops_doubled)
+Jem is asked: jemAsked(jem) or knows(party, drops_doubled)
+the drops are found out: knows(party, drops_doubled)
+Mopsa has named her terms: mopsaAskedTerms(mopsa) or not dosed(cherrett)
+Mopsa has spoken: mopsaPromised(mopsa) or not dosed(cherrett)
+Mopsa would say whom: mopsaRegard(mopsa) >= 2 and not knows(party, ismay_loves_kit)
+Ismay's heart is known: knows(party, ismay_loves_kit)
+Kit's violet is seen: knows(party, kit_violet)
+Ismay has her violet: ismayKnowsViolet(ismay)
+Ismay will not be alone: ismayStoodBy(ismay)
+the navvy is told of: knows(party, navvy_story)
+Mrs Cherrett is told of Kit: cherrettToldKit(cherrett)
+Kit is blessed: cherrettBlessesKit(cherrett)
+Rob's window is known: knows(party, rob_loves_window)
+the form is known: knows(party, twiss_form)
+she will regret it: knows(party, cherrett_will_regret)
+the Rooms are open to her: householdAdmitted(cherrett)
+the fares are known: knows(party, fares_cut)
+the fares are mended: faresRestored(chairmen)
+Celia is seen: knows(party, celia_candle)
+Rob has a true line: poemLines(rob) >= 1
+the poem is made: poemMade(rob)
+the poem is carried: carries(party, rob_poem) or celiaHasPoem(celia)
+Celia has the poem: celiaHasPoem(celia)
+the window is to be tried: not triedWindow(party) and hour(clock) >= 19 and hour(clock) < 23
+the window has been tried: triedWindow(party) or celiaHasPoem(celia)
+Celia is at the crack: state(drawing_window, ajar) and hour(clock) >= 19 and hour(clock) < 23 and celiaHasPoem(celia) and not celiaLikesRob(celia)
+the knock is seen: knows(party, knocker_seen) or knows(party, nan_is_lady)
+Mrs Brannagh is won: brannaghTrust(brannagh) >= 2
+the knock is to be watched for: (legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and (knows(party, rob_loves_window) or celiaOut(celia)) and not (celiaHasPoem(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and (carries(party, rob_poem) or celiaHasPoem(celia)) and not (not triedWindow(party) and hour(clock) >= 19 and hour(clock) < 23) or legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and (knows(party, rob_loves_window) or celiaOut(celia)) and (celiaHasPoem(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and not (gervaseKnows(gervase) or (carthReunited(carth) or nanFled(nan) or gervaseFought(gervase) or thrownOut(party))) and not (state(drawing_window, ajar) and hour(clock) >= 19 and hour(clock) < 23 and celiaHasPoem(celia) and not celiaLikesRob(celia))) and not (knows(party, knocker_seen) or knows(party, nan_is_lady))
+Celia may be asked: state(drawing_window, ajar) and hour(clock) >= 19 and hour(clock) < 23 and celiaHasPoem(celia) and not celiaLikesRob(celia) and not (legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and (knows(party, rob_loves_window) or celiaOut(celia)) and not (celiaHasPoem(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth)))) or legs(party) and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and (knows(party, rob_loves_window) or celiaOut(celia)) and (celiaHasPoem(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and (gervaseKnows(gervase) or (carthReunited(carth) or nanFled(nan) or gervaseFought(gervase) or thrownOut(party))) and (mopsaHouse(mopsa) or softened(cherrett) < 1 or twissFavour(twiss) < 2 and not mopsaCharacter(mopsa)) and not (celiaLikesRob(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth)))
+Celia has answered: celiaLikesRob(celia)
+the knock is accounted for: knows(party, nan_is_lady)
+the company has gone up: goneUp(party)
+Sir Gervase has heard of the letter: received(party)
+Sir Gervase knows she lives: gervaseKnows(gervase)
+Sir Gervase has told it: gervaseTold(gervase)
+the door is opened: carthReunited(carth)
+Mopsa has said what she wants: knows(party, mopsa_wants)
+Mopsa has money: mopsaFunded(mopsa)
+Mopsa has a character: mopsaCharacter(mopsa)
+Mopsa is fetched: following(mopsa, party) or sawHouse(party)
+Mopsa has her house: mopsaHouse(mopsa)
+Sunday is to be kept: legs(party) and not gone(cherrett) and not seasonOver() and not fifthDay() and (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and (knows(party, rob_loves_window) or celiaOut(celia)) and (celiaHasPoem(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and (gervaseKnows(gervase) or (carthReunited(carth) or nanFled(nan) or gervaseFought(gervase) or thrownOut(party))) and (mopsaHouse(mopsa) or softened(cherrett) < 1 or twissFavour(twiss) < 2 and not mopsaCharacter(mopsa)) and (celiaLikesRob(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and (carthReunited(carth) or nanFled(nan) or gervaseFought(gervase) or thrownOut(party)) and dayN(hessel_town) <= 3 and not (thirdDay() and hour(clock) >= 17) and cherrettBlessesKit(cherrett) and not sundayKept(party)
+Sunday is kept: sundayKept(party)
+she has one Ball left: legs(party) and not gone(cherrett) and not seasonOver() and not fifthDay() and householdAdmitted(cherrett) and failing(cherrett) < 4 and not lastDanceAsked(party) and (fourthDay() and hour(clock) >= 18 or (not dosed(cherrett) or not doubled(cherrett)) and (cherrettBlessesKit(cherrett) or kitEngaged(kit) or ismayJilted(ismay) or shockedAt(party) and not knows(party, navvy_story)) and (householdAdmitted(cherrett) or twissOffended(party)) and (faresRestored(chairmen) or strikeOver(chairmen) or stoodWith(party)) and (knows(party, rob_loves_window) or celiaOut(celia)) and (celiaHasPoem(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and (gervaseKnows(gervase) or (carthReunited(carth) or nanFled(nan) or gervaseFought(gervase) or thrownOut(party))) and (mopsaHouse(mopsa) or softened(cherrett) < 1 or twissFavour(twiss) < 2 and not mopsaCharacter(mopsa)) and (celiaLikesRob(celia) or (celiaOut(celia) or windowNailed(carth) or carthReunited(carth))) and (carthReunited(carth) or nanFled(nan) or gervaseFought(gervase) or thrownOut(party)) and (sundayKept(party) or thirdDay() and hour(clock) >= 17 or fourthDay() or not cherrettBlessesKit(cherrett)))
+she is dressed: ballDressed(party) or fourthDay() and hour(clock) >= 19
+the last dance is asked for: lastDanceAsked(party)
+she is living: not gone(cherrett)
+the Season is ending: legs(party) and not seasonOver() and (fifthDay() or fourthDay() and lastDanceAsked(party))
+she did not wake: fifthDay() and not seasonOver() and legs(party) and gone(cherrett)
+the company is paid: thanked(party)
+Kit has a pole to give: (kitEngaged(kit) or cherrettBlessesKit(cherrett)) and at(kit_pole, limbo)
+Kit has given it: not at(kit_pole, limbo)
+the coaches are gone: seasonOver()
+---
+## Aims
+season_chair: Four days are left of the Season at Hessel, and a rich old woman there is buying husbands for her family. The town meets in the Abbey Yard.; when there is time and no chair has run; until the chair is stopped; toward abbey_yard
+season_catch: A bath-chair is loose on the Parade, with an old woman in it. Stop it.; when there is time and a chair is loose; until the chair is stopped; toward abbey_yard
+season_blame: Kit Danby let go of the chair, and Mrs Cherrett will turn him off for it tonight. Speak for him.; when there is time and the chair is stopped and Kit is to be turned off and not no chair has run; until Kit is spoken for; toward cherrett
+season_hurt: Mrs Abigail Cherrett, who was in the chair, has no family by her but a maid. Ask if she is hurt.; when there is time and the chair is stopped and not Kit is to be turned off and not Mrs Cherrett has asked; until Mrs Cherrett has asked; toward cherrett
+season_legs: Mrs Cherrett has four days to settle three people in life, and cannot walk. Tell her that you will be her legs.; when there is time and the chair is stopped and not Kit is to be turned off and Mrs Cherrett has asked and not the company is her legs; until the company is her legs; toward cherrett
+season_mopsa: Mopsa Gedge reads aloud to Mrs Cherrett, and sees who comes to the house. Ask her about the physician.; when there is time and the drops are to be stopped and not Mopsa has told; until Mopsa has told; toward cherrett_parlour
+season_jem: Mopsa thinks that Dr Hartopp doubled the old woman's drops when she put him in her will. The apothecary's boy, on Doctors' Walk, would know.; when there is time and the drops are to be stopped and Mopsa has told and not Jem is asked; until Jem is asked; toward apothecary
+season_till: Jem Mallender will say what is in the drops, for two coin.; when there is time and the drops are to be stopped and Jem is asked and not the drops are found out; until the drops are found out; toward jem
+season_dare: Forty drops a night will kill Mrs Cherrett by Tuesday, and she laughs at whoever says so. Ask Mopsa to say it.; when there is time and the drops are to be stopped and the drops are found out and not Mopsa has named her terms; until Mopsa has named her terms; toward cherrett_parlour
+season_street: Mopsa will be turned off for it, she thinks. Promise that she will not be in the street.; when there is time and the drops are to be stopped and the drops are found out and Mopsa has named her terms; until Mopsa has spoken; toward cherrett_parlour
+season_whom: Ismay Cherrett is to marry Rupert Wenlock on Monday, and does not say whether she likes him. Ask Mopsa whom she loves.; when there is time and Ismay is to be spoken for and Mopsa would say whom; until Ismay's heart is known; toward cherrett_parlour
+season_book: Kit Danby, the young chairman, reads between fares. Ask him what the book is.; when there is time and Ismay is to be spoken for and not Mopsa would say whom and not Kit's violet is seen; until Kit's violet is seen; toward kit
+season_violet: Kit keeps a violet of Ismay's pressed in his book, and she does not know it. Tell her.; when there is time and Ismay is to be spoken for and Kit's violet is seen and not Mopsa would say whom and not Ismay has her violet; until Ismay has her violet; toward cherrett_parlour
+season_beside: Ismay says yes to whatever her grandmother asks. Tell her that you will be in the room.; when there is time and Ismay is to be spoken for and Ismay has her violet and not Ismay will not be alone; until Ismay will not be alone; toward cherrett_parlour
+season_navvy: Mrs Cherrett will not hear of a chairman. Ask Mopsa how she came to marry, herself.; when there is time and Ismay is to be spoken for and Ismay has her violet and Ismay will not be alone and not the navvy is told of; until the navvy is told of; toward cherrett_parlour
+season_tell: Tell Mrs Cherrett whom Ismay loves, before the banns are read on Sunday.; when there is time and Ismay is to be spoken for and Ismay has her violet and Ismay will not be alone and the navvy is told of and not Mrs Cherrett is told of Kit; until Mrs Cherrett is told of Kit; toward cherrett_parlour
+season_bless: At nineteen Abigail Cherrett went out of a window to a navvy. Remind her.; when there is time and Ismay is to be spoken for and Ismay has her violet and Ismay will not be alone and the navvy is told of and Mrs Cherrett is told of Kit; until Kit is blessed; toward cherrett_parlour
+season_form: Mrs Cherrett is barred from the Rooms for laughing, and has one Ball left. Mopsa knows how Mr Twiss is apologised to.; when there is time and the Rooms are shut to her and not the form is known; until the form is known; toward cherrett_parlour
+season_regret: Mr Twiss wants regret, and Mrs Cherrett does not regret it. Tell her what it costs Ismay.; when there is time and the Rooms are shut to her and the form is known and not she will regret it; until she will regret it; toward cherrett_parlour
+season_twiss: Express Mrs Cherrett's regret to Mr Twiss, in his own parlour, in form.; when there is time and the Rooms are shut to her and the form is known and she will regret it; until the Rooms are open to her; toward twiss_parlour
+season_lanyon: Mrs Cherrett goes to the Ball by chair or not at all, and the chairmen on Stall Street are grumbling. Ask Big Lanyon why.; when there is time and the chairs are to be seen to and not the fares are known; until the fares are known; toward stall_street
+season_fares: With the fare at sixpence there will be no chairs on the night of the Ball. Tell Mr Twiss.; when there is time and the chairs are to be seen to and the fares are known; until the fares are mended; toward twiss_parlour
+season_rob: Rob Cherrett is to be engaged by Monday to a Miss Pinnock, and lies all afternoon on the Crescent lawn. Ask him what he is looking at.; when there is time and Rob is to be asked; until Rob's window is known; toward crescent
+season_candle: A girl in the shuttered house comes to the window at dusk, with a candle. See her, for Rob, who has only made her up.; when there is time and Rob is to be helped and not Celia is seen and not the poem is made; until Celia is seen; toward crescent
+season_line: Rob's lady is pale and pensive. The girl at the window is looking at the grass. Give him the line.; when there is time and Rob is to be helped and Celia is seen and not Rob has a true line and not the poem is made; until Rob has a true line; toward rob
+season_fair: Rob will cross things out until he is thirty. Tell him that the poem is finished.; when there is time and Rob is to be helped and Rob has a true line and not the poem is made; until the poem is made; toward rob
+season_fold: Rob has left his poem on the Crescent lawn, for you to carry.; when there is time and Rob is to be helped and the poem is made and not the poem is carried; until the poem is carried; toward crescent
+season_pane: Carth House opens to nobody, but there is a crack in the shutter, over the area railings. Put the poem through it, while her candle is there.; when there is time and Rob is to be helped and the poem is carried and the window is to be tried; until the window has been tried; toward crescent
+season_night: Somebody knocks at that house at two every morning, and nobody in Hessel says who. Sleep on the lawn, and see.; when there is time and the knock is to be watched for; until the knock is seen; toward crescent
+season_coal: Mrs Brannagh, who keeps Carth House, is in the area at eight in the morning, counting coal. Give her the poem.; when there is time and Rob is to be helped and the poem is carried and not the window is to be tried and the knock is seen; until Celia has the poem; toward carth_area
+season_crack: Celia Carth has Rob's poem, and is at the crack in the shutter from dusk, with her candle. Ask her about it.; when there is time and Celia may be asked; until Celia has answered; toward crescent
+season_why: Mrs Brannagh has kept the fires in at Carth House for nine years. She is in the area at eight, for the coal. Ask her why.; when there is time and Sir Gervase is to be told and not Celia is at the crack and the knock is seen and not Mrs Brannagh is won; until Mrs Brannagh is won; toward carth_area
+season_knock: Mrs Brannagh knows who it is that knocks at two. Ask her.; when there is time and Sir Gervase is to be told and not Celia is at the crack and the knock is seen and Mrs Brannagh is won and not the knock is accounted for; until the knock is accounted for; toward brannagh
+season_up: Sir Gervase Carth put his wife out in the snow, nine years ago, over a letter that was from her brother. Nobody has told him. Ask Mrs Brannagh to take you up.; when there is time and Sir Gervase is to be told and not Celia is at the crack and the knock is accounted for and not Sir Gervase has heard of the letter and not the company has gone up; until the company has gone up; toward brannagh
+season_letter: Sir Gervase draws on whoever comes in. Tell him whose letter it was.; when there is time and Sir Gervase is to be told and not Celia is at the crack and the knock is accounted for and the company has gone up and not Sir Gervase has heard of the letter; until Sir Gervase has heard of the letter; toward carth_study
+season_lives: Lady Carth is alive, and washes linen in the Old Town. Tell her husband.; when there is time and Sir Gervase is to be told and not Celia is at the crack and the knock is accounted for and Sir Gervase has heard of the letter; until Sir Gervase knows she lives; toward gervase
+season_want: Mrs Cherrett means to marry Mopsa off, kindly, to a widower with five children. Ask Mopsa what she wants.; when there is time and Mopsa is to be settled and not Mopsa has said what she wants; until Mopsa has said what she wants; toward cherrett_parlour
+season_character: Mopsa wants Number Four, Quay Lane, and to answer the door to nobody she does not like. Its agent wants a character of her. Mr Twiss would write one.; when there is time and Mopsa is to be settled and Mopsa has said what she wants and not Mopsa has a character; until Mopsa has a character; toward twiss_parlour
+season_settle: Number Four is forty coin down. Ask Mrs Cherrett for it.; when there is time and Mopsa is to be settled and Mopsa has said what she wants and Mopsa has a character and not Mopsa has money; until Mopsa has money; toward cherrett_parlour
+season_see: Mopsa has only ever looked at the house from the end of the lane. Ask her to come down and see it.; when there is time and Mopsa is to be settled and Mopsa has money and Mopsa has a character and not Mopsa is fetched; until Mopsa is fetched; toward cherrett_parlour
+season_lease: Take Mopsa to Mr Gilmour, at Number Four, with the money and the character.; when there is time and Mopsa is to be settled and Mopsa has money and Mopsa has a character and Mopsa is fetched; until Mopsa has her house; toward no_four
+season_sit: Sir Gervase sits up in his hall at night, facing the door. Sit up with him.; when there is time and the door is to be opened and Sir Gervase knows she lives and not Sir Gervase has told it; until Sir Gervase has told it; toward carth_hall
+season_open: Lady Carth will come in if her husband opens to her with his own hand. When she knocks, at two, tell him so.; when there is time and the door is to be opened and Sir Gervase knows she lives and Sir Gervase has told it; until the door is opened; toward carth_hall
+season_sunday: There are no banns to read on Sunday. Mrs Cherrett has asked Kit Danby to tea, and you.; when Sunday is to be kept; until Sunday is kept; toward cherrett_parlour
+season_dress: The Closing Ball is on Monday at seven, and Mrs Cherrett wants her legs.; when she has one Ball left and not she is dressed; until she is dressed; toward cherrett_parlour
+season_dance: Mr Twiss stops the band at eleven, and Mrs Cherrett will not see another Season. Ask him for one dance more.; when she has one Ball left and she is dressed; until the last dance is asked for; toward ballroom
+season_morning: Mrs Cherrett goes home on Tuesday, and will send for her legs at nine.; when the Season is ending and she is living and not the company is paid; until the company is paid; toward cherrett_parlour
+season_blinds: The blinds of Mrs Cherrett's lodgings are down. Go up.; when she did not wake and not the company is paid; until the company is paid; toward cherrett_parlour
+season_pole: Kit Danby will not carry again, and is on Stall Street in his Sunday coat. Go down and see him.; when the Season is ending and the company is paid and Kit has a pole to give; until Kit has given it; toward stall_street
+season_coaches: The coaches go at noon from the Abbey Yard. See the household off.; when the Season is ending and the company is paid and not Kit has a pole to give; until the coaches are gone; toward abbey_yard

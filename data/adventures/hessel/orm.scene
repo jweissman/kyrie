@@ -18,7 +18,7 @@ JOINS:
 OTTERY (picking up his bag). Lead on. Somebody had better come along and keep you alive. You've a gift for walking into things.
 ---
 SITUATION ottery-waiting at beacon
-[if ottery is at beacon] [when secondDay() and hour(clock) < 8 and not otteryOnRoad(ottery)] *Dr Ottery is standing on the Beacon in his slept-in coat with his bag at his feet, looking down at Hessel in the early sun as if he were adding it up and getting the wrong answer.*
+[if ottery is at beacon] [when secondDay() and hour(clock) < 8 and not otteryOnRoad(ottery)] *Dr Ottery is standing on the Beacon in his slept-in coat with his bag at his feet, looking down at Hessel in the early sun.*
 ---
 // Promised a witness at seven and left to walk alone, he says so.
 SITUATION ottery-struck-promised at hospital

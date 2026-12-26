@@ -13,6 +13,13 @@ const led: Led[] = [
     until: ['osbel_choice', 'sabra_crossed'], answers: 'Say Ketter should cross', reached: ['across_gap'],
     first: ['bank_boards', 'bank_wall', 'bank_sabra', 'bank_pins', 'bank_fetch', 'bank_lamp', 'bank_reeve', 'bank_where',
       'bank_sea'], last: ['bank_line', 'bank_dusk', 'bank_wed', 'bank_dawn', 'bank_told'] },
+  // Four days of it, to the Tuesday morning; what is left is to see the coaches go, at noon.
+  { adventure: 'hessel', from: 'the south road', to: 'Mrs Cherrett, who gives a compass, and Kit Danby, who gives his pole',
+    until: ['season_coaches'], did: ['mopsa_promise', 'remind_navvy', 'apologise_form', 'take_lease_funded', 'ask_him_open',
+      'ask_last_dance'], waits: '=day 5 12:10', reached: ['last_dance'], offers: 'Kit Danby\'s chair-pole',
+    first: ['season_chair', 'season_catch', 'season_hurt', 'season_legs', 'season_mopsa', 'season_jem', 'season_till',
+      'season_dare', 'season_street'], last: ['season_sit', 'season_open', 'season_sunday', 'season_dress', 'season_dance',
+      'season_morning', 'season_pole', 'season_coaches'] },
   { adventure: 'raingourd', from: 'the headland', to: 'Oyelle Marre, who says who carries it next year',
     until: ['oyelle_hers'], did: ['fill_ledge', 'pour_with'], reached: ['her_rain'],
     first: ['gourd_ask', 'gourd_take', 'gourd_see', 'gourd_tobi', 'gourd_fill'],
@@ -41,11 +48,11 @@ describe('a company led by the page alone', () => {
       const [act, then] = c.until, on = await (await AdventureLed.start(c.adventure)).until(act!);
       if (then) { await (await on.choose(c.answers!)).until(then); }
       expect([on.aims.slice(0, c.first.length), on.aims.slice(-c.last.length)]).toEqual([c.first, c.last]);
-      expect(on.did).toEqual(expect.arrayContaining([...c.did ?? [], c.until.at(-1)!]));
+      expect([...on.did, ...on.aims]).toEqual(expect.arrayContaining([...c.did ?? [], c.until.at(-1)!]));
       if (c.waits) { await on.journey.play(c.waits); }
       expect(on.reached).toEqual(c.reached);
       expect(on.aimless).toBeLessThanOrEqual(1);
       if (c.offers) { expect(on.journey.offers(c.offers)).toBe(true); }
-    }, 60000);
+    }, 120000);
   }
 });

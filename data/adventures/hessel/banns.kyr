@@ -8,7 +8,7 @@ Module hessel "The Banns at Hessel" {
     Says "'The Cherrett and Wenlock banns.' Mr Pyne turns the register round so you can see the two entries in his own careful hand. 'Sunday will be the third time of asking.' He swallows. 'I have read banns for two years. Forty-one couples. At If any of you know cause, or just impediment, I pause, as the rubric directs, for the space of a breath, and nobody has ever said anything.' He looks at the vestry window. 'I dream about it. I dream someone stands up, and I don't know what to do, and the whole church looks at me, and I wake up.' He tries to laugh. 'Every Saturday night.'".
   }
   Topic pyne_warned with pyne "Tell Mr Pyne what he will hear on Sunday if he pauses long enough: that Rupert Wenlock is married already" answering pyne_dream when knows(actor, rupert_married) and not pyneReady(pyne) and not bannsDone(ebbas) and not bannsWithdrawn(ebbas) once {
-    Says "Mr Pyne sits down. He goes very white, and then, oddly, he goes calm, the way a man does when the thing he has been dreading turns out to be a thing. 'Married,' he says. 'Then it is an impediment. A true one.' He takes up the prayer book and finds the place. 'The rubric says pause. It does not say for how long.' He looks at you. 'I shall pause,' says Mr Pyne, 'until somebody says something, if it takes all morning. And I shall look at Mr Wenlock while I do it.'".
+    Says "Mr Pyne sits down. He goes very white, and then, oddly, calm. 'Married,' he says. 'Then it is an impediment. A true one.' He takes up the prayer book and finds the place. 'The rubric says pause. It does not say for how long.' He looks at you. 'I shall pause,' says Mr Pyne, 'until somebody says something, if it takes all morning. And I shall look at Mr Wenlock while I do it.'".
     On discuss { Assert pyneReady(pyne). }
   }
   // ── The third reading ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -33,27 +33,27 @@ Module hessel "The Banns at Hessel" {
     Requires inPause() and knows(actor, rupert_married) and not bannsStopped(ebbas).
     Time 2 minutes.
     On success { Assert bannsStopped(ebbas). Assert bannsWithdrawn(ebbas). Assert stoppedByCompany(ebbas). Assert scandal(wenlock). }
-    Result "You stand up. Every head in Saint Ebba's turns, with the sound a field of barley makes. You say it: that the Honourable Rupert Wenlock has a wife living, Hetty Wenlock, born Quiney, milliner, of Quay Lane, and a son. Mr Pyne closes the book. 'Then these banns are void,' he says, in a voice that does not shake at all; he sounds, if anything, relieved. Across the aisle Lady Wenlock rises, and walks out of the church without looking at anyone, and Rupert sits with his head bowed, and Mrs Scrope is already halfway to the door.".
+    Result "You stand up. Every head in Saint Ebba's turns, with the sound a field of barley makes. You say it: that the Honourable Rupert Wenlock has a wife living, Hetty Wenlock, born Quiney, milliner, of Quay Lane, and a son. Mr Pyne closes the book. 'Then these banns are void,' he says, in a voice that does not shake at all. Lady Wenlock rises, and walks out of the church without looking at anyone, and Rupert sits with his head bowed, and Mrs Scrope is already halfway to the door.".
   }
   Action rupert_rises "Look at Rupert Wenlock, and wait" at ebba_nave {
     Description "He swore every Sunday he would.".
     Requires inPause() and at(rupert, ebba_nave) and (rupertBrave(rupert) or rupertConfessed(rupert) and pyneReady(pyne)) and not bannsStopped(ebbas).
     Time 2 minutes.
     On success { Assert bannsStopped(ebbas). Assert bannsWithdrawn(ebbas). Assert stoppedByRupert(ebbas). Assert rupertSpoke(rupert). }
-    Result "Rupert Wenlock feels you looking. He looks back. Then, very slowly, as if his legs belonged to somebody else, he stands up in the Wenlock pew, with his pill-box in his hand, and says to the whole of Saint Ebba's in a voice that cracks on the first word and then does not: 'I do. I know cause. I have a wife. Her name is Hetty and she makes bonnets in Quay Lane and we have a son called Jack. I'm sorry, Miss Cherrett. I'm so sorry. I should have said it the first time.' He sits down. Nobody breathes. Then, from the back of the church, where the servants and the chairmen stand, a man's voice says, 'Well done, sir,' and it is Big Lanyon.".
+    Result "Rupert Wenlock looks back at you. Then, very slowly, he stands up in the Wenlock pew, with his pill-box in his hand, and says in a voice that cracks on the first word and then does not: 'I do. I know cause. I have a wife. Her name is Hetty and she makes bonnets in Quay Lane and we have a son called Jack. I'm sorry, Miss Cherrett. I'm so sorry. I should have said it the first time.' He sits down. Then, from the back of the church, where the servants and the chairmen stand, a man's voice says, 'Well done, sir,' and it is Big Lanyon.".
   }
   Relation rupertSpoke(group).
   Action hetty_speaks "Bring Hetty Quiney forward with the baby" at ebba_nave {
     Requires inPause() and following(hetty, actor) and not bannsStopped(ebbas).
     Time 2 minutes.
     On success { Assert bannsStopped(ebbas). Assert bannsWithdrawn(ebbas). Assert stoppedByHetty(ebbas). Assert scandal(wenlock). Retract following(hetty, actor). Assert at(hetty, ebba_nave). }
-    Result "Hetty Quiney walks up the aisle of Saint Ebba's in her best bonnet with Jack on her hip, and stops by the Wenlock pew, and says to Mr Pyne quite clearly: 'He's mine. We were married in Bristol, two years since, and that's his son.' Jack, seeing his father, holds out his arms and shouts. Rupert takes him. It is the only thing he could have done, and he does it.".
+    Result "Hetty Quiney walks up the aisle of Saint Ebba's in her best bonnet with Jack on her hip, and stops by the Wenlock pew, and says to Mr Pyne: 'He's mine. We were married in Bristol, two years since, and that's his son.' Jack, seeing his father, holds out his arms and shouts. Rupert takes him.".
   }
   Action ismay_stands "Stand up beside Ismay, if she means to say anything" at ebba_nave {
     Requires inPause() and at(ismay, ebba_nave) and ismayBrave(ismay) and not bannsStopped(ebbas) and not ismayObjected(ebbas).
     Time 2 minutes.
     On success { Assert ismayObjected(ebbas). }
-    Result "You stand up, and after a moment, so does Ismay, beside you, with her prayer book shut on her finger. 'I don't consent,' she says, to Mr Pyne, to the church, to her grandmother. 'I'm sorry, Mr Wenlock. I don't consent to it.' Mr Pyne looks at her with enormous sympathy. 'Miss Cherrett,' he says gently, 'that is not an impediment. That is an opinion.' And somebody laughs, and then the whole church laughs, not unkindly, and Ismay goes scarlet and does not sit down.".
+    Result "You stand up, and after a moment, so does Ismay, beside you, with her prayer book shut on her finger. 'I don't consent,' she says. 'I'm sorry, Mr Wenlock. I don't consent to it.' Mr Pyne looks at her with enormous sympathy. 'Miss Cherrett,' he says gently, 'that is not an impediment. That is an opinion.' And the whole church laughs, not unkindly, and Ismay goes scarlet and does not sit down.".
   }
   // Ismay's opinion, said aloud in church, makes Rupert ashamed to be less brave than she was, if he has confessed to
   // anyone at all.
@@ -75,7 +75,7 @@ Module hessel "The Banns at Hessel" {
   Rule wedding_on_steps when weddingNow() and bannsDone(ebbas) and not bannsWithdrawn(ebbas) and not weddingBroken(ebbas) {
     Assert weddingBroken(ebbas). Assert bannsWithdrawn(ebbas). Assert scandal(wenlock). Assert ismayJilted(ismay). Assert at(hetty, abbey_yard). }
   Relation ismayJilted(group).
-  Rule wedding_told at abbey_yard when weddingBroken(ebbas) and weddingNow() and not spread(wedding_told) says "At ten o'clock the Abbey Yard is full of the Season come to see the canal money marry the peerage. On the steps of Saint Ebba's a young woman in a good bonnet is standing with a baby on her hip, not making a scene; only standing. Rupert Wenlock comes across the yard in a blue coat with a flower in it, and sees her, and stops. He stands there in front of the whole Season until the sexton coughs. Then he goes up the steps, past the church door, to her, and takes the baby, and stands beside her; and the Season understands, all at once, the way a crowd does. Inside the church Ismay Cherrett is waiting at the altar on her grandmother's arm, and Mr Pyne has to go and tell her." { Assert spread(wedding_told). }
+  Rule wedding_told at abbey_yard when weddingBroken(ebbas) and weddingNow() and not spread(wedding_told) says "At ten o'clock the Abbey Yard is full of the Season come to see the canal money marry the peerage. On the steps of Saint Ebba's a young woman in a good bonnet is standing with a baby on her hip, not making a scene. Rupert Wenlock comes across the yard in a blue coat with a flower in it, and sees her, and stops, until the sexton coughs. Then he goes up the steps to her, and takes the baby, and stands beside her; and the Season understands. Inside the church Ismay Cherrett is waiting at the altar on her grandmother's arm, and Mr Pyne has to go and tell her." { Assert spread(wedding_told). }
   Entity wedding_told: fact "the wedding at Saint Ebba's".
   // ── A licence from Orm ────────────────────────────────────────────────────────────────────────────────────────────
   // The bishop's surrogate at Orm grants marriage licences, without banns, for a fee; his clerk at the gate will sell, for ten coin,

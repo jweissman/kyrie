@@ -25,3 +25,24 @@ SITUATION kit-dancing-seen at ballroom
 // At midnight everyone goes home.
 EVENT ball_home_cherrett when fifthDay() and hour(clock) < 6 and atBall(cherrett)
 (Retract atBall(cherrett).)
+---
+// The days between, for a company whose errands are done: Kit asked to tea, Mrs Cherrett dressed, the Ball seen out,
+// and the coaches waited for.
+SITUATION household-days at cherrett_parlour
+> [id sunday_tea] [once] [if legs] [when thirdDay() and hour(clock) >= 7 and hour(clock) < 17 and cherrettBlessesKit(cherrett) and not gone(cherrett)] Spend Sunday with the household
+*At Saint Ebba's Mr Pyne turns two leaves of the register together, and reads no banns. At four Kit Danby comes to tea by the front door, and sits on one of the chairs nobody sits on. Ismay pours. Her hand is quite steady, and the cup is full, and she goes on pouring.*
+MRS ABIGAIL CHERRETT. That's enough tea, girl.
+(Time until hour 18.) (sundayKept)
+> [id dress_cherrett] [once] [if legs] [when fourthDay() and hour(clock) >= 7 and hour(clock) < 19 and householdAdmitted(cherrett) and failing(cherrett) < 4] Get Mrs Cherrett ready for the Ball
+*It takes three maids, the pudding-cloth purse, and all the diamonds. At seven she is carried across the Circus like a ship being launched.*
+(Time until hour 19.) (ballDressed) (party to ballroom)
+---
+SITUATION ball-out at ballroom
+> [id ball_out] [if cherrett is at ballroom] [when ballNight() and not (hour(clock) >= 23) and not cherrettDanced(cherrett)] See the Ball out, from beside Mrs Cherrett's chair
+*She beats time on the footplate with her stick. By the fourth dance she has told you what everybody in the room is worth.*
+(Time until hour 23.)
+---
+SITUATION coaches-out at abbey_yard
+> [id coaches_wait] [if thanked] [when fifthDay() and not (hour(clock) >= 12)] Wait for the coaches
+*The coachmen swear at one another, and at the trunks.*
+(Time until hour 12.)

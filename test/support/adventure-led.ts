@@ -71,9 +71,9 @@ export class AdventureLed {
     this.player.glanced.look();
     return this;
   }
-  // Goes on by the page until this act is done, or it leads nowhere, or so many pages have gone.
+  // Goes on by the page until this act is done, or this aim given, or it leads nowhere, or so many pages have gone.
   async until(act: string, most = 160): Promise<this> {
-    for (let n = 0; n < most && this.journey.campaign.running && !this.did.includes(act); n++) {
+    for (let n = 0; n < most && this.journey.campaign.running && ![...this.did, ...this.aims].includes(act); n++) {
       const aim = this.aim, from = this.journey.campaign.history.length;
       if (aim && this.aims.at(-1) !== aim) { this.aims.push(aim); }
       if (!aim) { this.aimless++; }

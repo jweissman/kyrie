@@ -76,7 +76,7 @@ AGAIN:
 *Nan Bellamy wipes her arms on her apron.*
 ---
 SITUATION knock-from-hall at carth_hall
-[if nan is at crescent] [when not carthReunited(carth)] *A knock. Once. The whole hall seems to hear it: the fires, the clocks, the furs. Sir Gervase is on his feet in front of his chair, facing the door, with his hands at his sides. He does not move toward it.*
+[if nan is at crescent] [when not carthReunited(carth)] *A knock. Once. Sir Gervase is on his feet in front of his chair, facing the door, with his hands at his sides. He does not move toward it.*
 ---
 EVENT asked_resets when askedToOpen(gervase) and not at(nan, crescent) and not carthReunited(carth)
 (Retract askedToOpen(gervase).) (Retract spread(he_cannot_told).)
@@ -106,3 +106,33 @@ CELIA. Alive.
 *She puts the bread down.*
 CELIA. Take me. Now. Please.
 (Assert acceptsEscort(celia, actor).) (Assert following(celia, actor).) (Assert celiaAway(celia).)
+---
+SITUATION lawn-dusk at crescent
+> [id lawn_dusk] [if rob is at crescent] [if you know rob_loves_window] [unless you know celia_candle] [when hour(clock) >= 12 and hour(clock) < 19 and not celiaOut(celia) and not windowNailed(carth)] Stay on the lawn with Rob until dusk
+*The Season goes in to dress for the Rooms. Rob does not move, or write, until it is dark and the candle has come and gone. Then he walks you down to the Two Poles.*
+(Time until hour 19.) (learn celia_candle) (party to two_poles)
+---
+// The crack in the shutter, at dusk, once she has had a good poem: she asks after him herself.
+SITUATION celia-crack at crescent
+> [id celia_crack] [when state(drawing_window, ajar) and at(celia, carth_drawing) and celiaHasPoem(celia) and not celiaLikesRob(celia)] Ask the girl at the crack in the shutter whether she had the poem
+CELIA CARTH. Is he the one who lies on the grass? (beat) Tell him to stand up. I can't see his face. And Brannagh cried, so she will let you in.
+(Assert celiaWants(celia).) (Assert celiaLikesRob(celia).) (Increase brannaghTrust(brannagh) by 1.)
+---
+SITUATION lawn-night at crescent
+> [id lawn_night] [unless you know knocker_seen] [when hour(clock) >= 19 and knows(party, celia_candle) and not carthReunited(carth) and not nanFled(nan)] Sleep on the Crescent lawn, and see who knocks at two
+*It is as warm as a room. At two a woman in a grey cloak goes past you to the steps of Carth House, and knocks once. Nobody opens. At eight the coal-cart wakes you.*
+(Time until hour 8.) (Resolve recover(actor).) (Set lastSlept(actor) to watch(clock) + untilMorning(clock).) (Retract weary(actor).) (learn knocker_seen)
+---
+SCENE brannagh-up with brannagh
+> [id brannagh_up] [once] [if you know nan_is_lady] [when brannaghTrust(brannagh) >= 2 and not received(party) and not carthReunited(carth) and at(gervase, carth_study)] Ask Mrs Brannagh to take you up to Sir Gervase
+*She goes before you up the back stair with a candle, and knocks at a door, and stands aside from it.*
+MRS BRANNAGH. Somebody to see you, sir.
+(goneUp) (party to carth_study)
+---
+SITUATION hall-stair at carth_hall
+> [id stair_ten] [when tolerates(gervase, party) and hour(clock) >= 2 and not (hour(clock) >= 22) and not gervaseTold(gervase) and not carthReunited(carth)] Sit on the stair until Sir Gervase comes down
+*The clocks say two. Mrs Brannagh makes up both fires, and makes them up again.*
+(Time until hour 22.)
+> [id stair_two] [when gervaseTold(gervase) and (hour(clock) >= 22 or hour(clock) < 2) and not at(nan, crescent) and not carthReunited(carth) and not nanFled(nan)] Sit on with Sir Gervase until the knock
+*Neither of you speaks again.*
+(Time until hour 2.)

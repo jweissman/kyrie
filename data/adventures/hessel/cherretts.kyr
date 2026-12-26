@@ -13,7 +13,7 @@ Module hessel "The Banns at Hessel" {
   Rule cherrett_bed when (hour(clock) >= 22 or hour(clock) < 8 or bedbound(cherrett) and not lingering(cherrett) or gone(cherrett)) and not at(cherrett, cherrett_bedroom) and not atBall(cherrett) and chairRan(cherrett) { Assert at(cherrett, cherrett_bedroom). }
   Rule cherrett_mends when bedbound(cherrett) and dayN(hessel_town) >= 2 and hour(clock) >= 8 { Retract bedbound(cherrett). }
   Query secondDayOnRoad() means false.
-  Observe cherrett_parlour_scene at cherrett_parlour when not visitedBefore(cherrett_parlour) "Mrs Cherrett's parlour: rented furniture, too good for anyone to sit on, and on top of it everything Mrs Cherrett has brought from home, which is a great deal, including a stuffed pike, a canal map of three counties framed in oak, and a footstool made of an elephant's foot. The window looks down over the Circus lawn.".
+  Observe cherrett_parlour_scene at cherrett_parlour when not visitedBefore(cherrett_parlour) "Mrs Cherrett's parlour: rented furniture, too good for anyone to sit on, and on top of it everything Mrs Cherrett has brought from home: a stuffed pike, a canal map of three counties framed in oak, and a footstool made of an elephant's foot. The window looks down over the Circus lawn.".
   Observe cherrett_parlour_again at cherrett_parlour when visitedBefore(cherrett_parlour) "Mrs Cherrett's parlour: the pike, the canal map, the elephant's foot.".
   Observe cherrett_bed_scene at cherrett_bedroom when true "Mrs Cherrett's bedroom: a great curtained bed, a fire kept in in all weathers, and a dressing-table crowded with pins and powders and bottles.".
   Observe cherrett_awake at cherrett_parlour when at(cherrett, cherrett_parlour) and failing(cherrett) < 3 and not gone(cherrett) "Mrs Cherrett sits in the middle of it all like the stuffed pike's mother, with her stick across her knees, and misses nothing.".
@@ -27,7 +27,7 @@ Module hessel "The Banns at Hessel" {
   Relation chairThrown(group). Measure chairWatch(group).
   Hazard chair_blow "The bath-chair's wheel, and the railings" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   // Only once she is up, from eight (OR-1347): at seven her chair had run, and her bed taken her out of the yard at once.
-  Event chair_runs at abbey_yard when at(party, abbey_yard) and daytime() and hour(clock) >= 8 and cameToHessel(party) and not chairRan(cherrett) and not gone(cherrett) and not bedbound(cherrett) and failing(cherrett) < 4 "Somebody at the top of the Parade screams, and then everybody does. Down the hill toward you, gathering speed on the ridged paving, comes a bath-chair, a great wicker thing on three iron wheels, and in it, upright and furious and holding on to her bonnet, a very large old woman in purple. Behind it, much too far behind it, a chairman in a blue coat is running and shouting. The chair is aimed at the Pump Room colonnade, and the colonnade is stone." then {
+  Event chair_runs at abbey_yard when at(party, abbey_yard) and daytime() and hour(clock) >= 8 and cameToHessel(party) and not chairRan(cherrett) and not gone(cherrett) and not bedbound(cherrett) and failing(cherrett) < 4 "Somebody at the top of the Parade screams, and then everybody does. Down the hill toward you, gathering speed on the ridged paving, comes a bath-chair, a wicker thing on three iron wheels, and in it, upright and furious and holding on to her bonnet, a very large old woman in purple. Much too far behind it a chairman in a blue coat is running. The chair is aimed at the Pump Room colonnade, and the colonnade is stone." then {
     Assert chairRan(cherrett). Assert chairLoose(cherrett). Set chairWatch(cherrett) to watch(clock).
     Assert at(cherrett, abbey_yard). Assert at(kit, abbey_yard). Assert lingering(cherrett). Assert kitAway(kit). }
   // For half an hour after, the old woman and the chairman are in the Abbey Yard, being stared at.
@@ -40,15 +40,15 @@ Module hessel "The Banns at Hessel" {
     Resolve check(actor, brawn, dc_fair).
     On success { Retract chairLoose(cherrett). Assert chairCaught(cherrett). Increase goodwill(chairmen) by 1. }
     On failure { Retract chairLoose(cherrett). Assert chairThrown(cherrett). Assert chairTried(party). Assert bedbound(cherrett). Assert strikes(chair_blow, party). }
-    Result "You plant your feet on the ridges and take the chair's handle full in the chest, and for a moment it is a question which of you is going to go on down the hill. Then it stops. The old woman in it lets go of her bonnet. 'Well,' she says, looking at you. 'Well, well.' The whole Abbey Yard is staring. A man in the Pump Room colonnade begins, for some reason, to clap.".
-    Otherwise "You get a hand to the handle and the chair takes you off your feet and goes on with you under it, and hits the bottom step of the colonnade, and turns over. The old woman comes out of it like a sack off a cart. People run. When they have her up she is sitting on the step with her bonnet over one eye and her ankle swelling, saying words a canal gang would know. They are going to carry her up the hill to her lodgings in the Circus, in her own chair.".
+    Result "You plant your feet on the ridges and take the chair's handle full in the chest. Then it stops. The old woman in it lets go of her bonnet. 'Well,' she says, looking at you. 'Well, well.' The whole Abbey Yard is staring. A man in the Pump Room colonnade begins, for some reason, to clap.".
+    Otherwise "You get a hand to the handle and the chair takes you off your feet and goes on with you under it, and hits the bottom step of the colonnade, and turns over. The old woman comes out of it like a sack off a cart. When they have her up she is sitting on the step with her bonnet over one eye and her ankle swelling, saying words a canal gang would know. They are going to carry her up to her lodgings in the Circus, in her own chair.".
   }
   Action steer_chair "Seize the side of the chair and drag it round into the church railings" at abbey_yard {
     Description "It will stop. It will not stop gently.".
     Requires chairLoose(cherrett).
     Time 1 minute.
     On success { Retract chairLoose(cherrett). Assert chairSteered(cherrett). Assert strikes(chair_blow, party). }
-    Result "You catch the side of the chair as it comes level and haul it round, and it leaves the colonnade and goes instead into the railings of Saint Ebba's with a noise like a dropped dresser, and stops, half in and half out of them, with a wheel going round in the air. Your arm is wrenched half out of its socket. The old woman in it straightens her bonnet. 'That,' she says, 'is the second time in my life a stranger has thrown me at a church.'".
+    Result "You catch the side of the chair as it comes level and haul it round, and it goes instead into the railings of Saint Ebba's with a noise like a dropped dresser, and stops, with a wheel going round in the air. Your arm is wrenched half out of its socket. The old woman in it straightens her bonnet. 'That,' she says, 'is the second time in my life a stranger has thrown me at a church.'".
   }
   // Whatever else the company does, the chair goes on: the next watch it hits the colonnade.
   Rule chair_crashes at abbey_yard when chairLoose(cherrett) and watch(clock) > chairWatch(cherrett) says "The chair goes past you and hits the bottom step of the colonnade and turns over, and the old woman comes out of it like a sack off a cart. When the crowd has her up she is sitting on the step with her ankle swelling, swearing like a canal gang. They are going to carry her up to her lodgings in the Circus, in her own chair." {
@@ -86,11 +86,11 @@ Module hessel "The Banns at Hessel" {
   }
   Relation chairTried(group).
   Topic cherrett_watched with cherrett "Tell Mrs Cherrett you are new in Hessel, and want work" when chairThrown(cherrett) and not chairTried(party) and not cherrettAsked(party) once {
-    Says "Mrs Cherrett looks at you from where they have propped her, with her bad ankle up on somebody's hat-box. 'You were in the Abbey Yard,' she says. 'I saw you. You stood and watched, like the rest of them.' You admit it. 'Well, you're honest, which is more than the rest of them, and you've come up the hill to say so, which is more again.' She pats the coverlet. 'I'm in a town where I couldn't get up a hill, and now I can't get up at all. I've a granddaughter to marry, and a great-nephew, and a companion, by the Closing Ball. I'll pay you to be my legs. Fetch and carry; go where I can't; tell me what's what. And next time a chair comes down a hill at you, do something.'".
+    Says "Mrs Cherrett looks at you from where they have propped her, with her bad ankle up on somebody's hat-box. 'You were in the Abbey Yard,' she says. 'You stood and watched, like the rest of them.' You admit it. 'Well, you've come up the hill to say so, which is more than they have.' She pats the coverlet. 'I'm in a town where I couldn't get up a hill, and now I can't get up at all. I've a granddaughter to marry, and a great-nephew, and a companion, by the Closing Ball. I'll pay you to be my legs. Fetch and carry; go where I can't; tell me what's what. And next time a chair comes down a hill at you, do something.'".
     On discuss { Assert cherrettAsked(party). }
   }
-  Topic say_yes with cherrett "Tell Mrs Cherrett you will be her legs for the Season" when cherrettAsked(party) and not legs(party) and at(cherrett, ?p) and (at(party, cherrett_parlour) or at(party, cherrett_bedroom)) once {
-    Says "'Good,' she says, and counts five coins into your hand out of a purse like a pudding-cloth. 'That's for now. There's more for results.' She settles back. 'Now. Here's what I want. Ismay, my granddaughter, is to marry the Honourable Rupert Wenlock on Monday; the banns are read the third time on Sunday, at Saint Ebba's; you'll see it isn't spoiled. Rob, my great-nephew, has my money after me and nothing in his head but poetry, and he's to be engaged by the Ball on Monday to a sensible girl, I've three in mind. And Mopsa, my companion, is twenty-eight and has no money and a tongue on her, and she must be married off before she's a poor relation, which is the worst thing a woman can be, I've seen it.' She folds her hands on her stick. 'And Mr Twiss has barred me from his Rooms, for laughing at a minuet, so none of it can be done at the Ball unless that's mended. Well? Go on.'".
+  Topic say_yes with cherrett "Tell Mrs Cherrett you will be her legs for the Season" when cherrettAsked(party) and not legs(party) once {
+    Says "'Good,' she says, and counts five coins into your hand out of a purse like a pudding-cloth. 'That's for now. There's more for results.' She settles back. 'Now. Here's what I want. Ismay, my granddaughter, is to marry the Honourable Rupert Wenlock on Monday; the banns are read the third time on Sunday, at Saint Ebba's; you'll see it isn't spoiled. Rob, my great-nephew, has my money after me and nothing in his head but poetry, and he's to be engaged by the Ball on Monday to a sensible girl, I've three in mind. And Mopsa, my companion, is twenty-eight and has no money and a tongue on her, and she must be married off before she's a poor relation, which is the worst thing a woman can be.' She folds her hands on her stick. 'And Mr Twiss has barred me from his Rooms, for laughing at a minuet, so none of it can be done at the Ball unless that's mended. Well? Go on.'".
     On discuss { Assert legs(party). Increase quantity(actor, gold) by 5. }
   }
   // The question she puts, once the company has been her legs a day: what would you do?
@@ -101,7 +101,7 @@ Module hessel "The Banns at Hessel" {
     On discuss { Assert saidLetChoose(party). Increase softened(cherrett) by 1. }
   }
   Topic answer_money with cherrett "Tell her: marry them to money and name, and let love come after" when cherrettAskedPlace(party) and not saidLetChoose(party) and not saidMoney(party) and not saidAskThem(party) once {
-    Says "'That's what I'm doing,' says Mrs Cherrett, pleased. 'That's sense. That's what anyone with any sense would tell me.' She nods at you, as at a convert. It is only later, going down the stairs, that you remember she asked because she wanted someone to tell her something else.".
+    Says "'That's what I'm doing,' says Mrs Cherrett, pleased. 'That's sense.' She nods at you, as at a convert. It is only later, going down the stairs, that you think she wanted someone to tell her something else.".
     On discuss { Assert saidMoney(party). }
   }
   Topic answer_ask with cherrett "Tell her: ask them, each one, what they want, and listen to the answer" when cherrettAskedPlace(party) and not saidLetChoose(party) and not saidMoney(party) and not saidAskThem(party) once {
@@ -139,11 +139,11 @@ Module hessel "The Banns at Hessel" {
     Requires gone(cherrett) and capable(actor, rites) and not prayedFor(cherrett).
     Time 2.
     On success { Assert prayedFor(cherrett). }
-    Result "You say them by the great curtained bed, the old words, plainly, and Mopsa stands at the foot of it with her hands folded and says the responses she has not said since her father's funeral, and Ismay, who does not know them, holds her grandmother's hand. When it is done Mopsa says, 'She'd have talked all through that,' and then has to go out of the room.".
+    Result "You say them by the great curtained bed, the old words, plainly, and Mopsa stands at the foot of it and says the responses, and Ismay, who does not know them, holds her grandmother's hand. When it is done Mopsa says, 'She'd have talked all through that,' and then has to go out of the room.".
   }
   Initially Assert state(canal_map, hung).
   Discovery josiah_line "On Mrs Cherrett's canal map one line is in red pencil: the Lim cut, Josiah's last survey, which would have brought the coal barges up the valley to Hessel, and stops on the down above the town.".
-  Observe canal_map_looked near canal_map when tried(canal_map, looking) and not seenOnce(josiah_line) "Three canals in black ink, engraved, with their locks marked like the rungs of ladders: the Delve, the Wem, the Long Navigation. And a fourth, in red pencil, by hand: from the head of the Delve up the Lim valley, through the meadows below the bridge, round the shoulder of the down, and stopping, in a little blot, a mile short of Hessel. Somebody has written beside the blot, in pencil, very small, in a hand that pressed hard: here." teaches josiah_line.
+  Observe canal_map_looked near canal_map when tried(canal_map, looking) and not seenOnce(josiah_line) "Three canals in black ink, engraved, with their locks marked like the rungs of ladders: the Delve, the Wem, the Long Navigation. And a fourth, in red pencil, by hand: from the head of the Delve up the Lim valley, through the meadows below the bridge, round the shoulder of the down, and stopping, in a little blot, a mile short of Hessel. Beside the blot, very small, in a hand that pressed hard: here." teaches josiah_line.
   Initially Assert teachesAt(josiah_line, cherrett_parlour).
   Topic cherrett_red_line with cherrett "Ask Mrs Cherrett about the red line on the canal map" when knows(actor, josiah_line) and not gone(cherrett) and cherrettUp() once {
     Says "Mrs Cherrett does not look at the map. She knows where it is. 'The Lim cut,' she says. 'Coal up the valley at half what the carriers ask, and stone down it, and the chairmen's boys on the barges instead of the poles.' She turns her stick in her hands. 'The Corporation said it would spoil the view from the Crescent. Josiah came up to talk them round, the spring of the Great Snow, and walked the line himself, in the wet, with that compass, and took a chill on the down, and was dead in a fortnight in the Two Poles, in the back room.' She laughs, not the coal-scuttle laugh. 'He'd marked the place he stopped. Here, he wrote. I've never known if he meant here's where the cut stops, or here's where I do.' A pause. 'That's why I come to Hessel. Not the waters. The waters are muck.'".
@@ -164,7 +164,7 @@ Module hessel "The Banns at Hessel" {
   }
   Discovery cherrett_knows_drops "Mrs Cherrett knows her drops are laudanum. She takes them because her nights are bad, and she will not stop for being told what is in them.".
   Topic ask_stop_drops with cherrett "Ask Mrs Cherrett to stop taking Dr Hartopp's drops" when not gone(cherrett) and dosed(cherrett) and (knows(actor, drops_label) or knows(actor, drops_doubled)) once only {
-    Says "'The drops?' Mrs Cherrett laughs. 'I know what's in them, child. Poppy. I'm not a fool. I take them because at three in the morning my heart goes like a man knocking to be let in, and with them I sleep through it.' She pats your hand. 'Dr Hartopp is a fool and a fop and he'll have a hundred pounds of me when I'm gone, and I don't grudge it. He makes the nights short.' You start to say something about the dose, and she has already turned to ask for her shawl.".
+    Says "'The drops?' Mrs Cherrett laughs. 'I know what's in them, child. Poppy. I'm not a fool. I take them because at three in the morning my heart goes like a man knocking to be let in, and with them I sleep through it.' She pats your hand. 'Dr Hartopp is a fool and a fop and he'll have a hundred pounds of me when I'm gone, and I don't grudge it. He makes the nights short.' She has already turned to ask for her shawl.".
     On discuss { Assert knows(actor, cherrett_knows_drops). }
   }
   // Who can stop her: someone she loves, asking. Ismay, once she has the courage to ask her grandmother for anything;
@@ -185,7 +185,7 @@ Module hessel "The Banns at Hessel" {
   // Mopsa will do it, if she is asked and trusts the company enough: her hands are steadier, and she is expected.
   Event mopsa_swaps near mopsa when keeps(mopsa, ?w) and itemKind(?w, pump_bottle) and knows(party, drops_doubled) and mopsaRegard(mopsa) >= 2 and state(drops_bottle, full) "Mopsa weighs the bottle in her hand. 'Water,' she says. 'Hot water from a marble urn, threepence a glass, the cure for everything. The joke is that it's the honest thing in the house.' She puts it in her pocket. 'Tonight. She won't notice; she doesn't look at the bottle, she looks at the clock.'" then {
     Assert mopsaSwapping(mopsa). Assert state(drops_bottle, watered). }
-  Event mopsa_puzzled near mopsa when keeps(mopsa, ?w) and itemKind(?w, pump_bottle) and (not knows(party, drops_doubled) or mopsaRegard(mopsa) < 2) and state(drops_bottle, full) "Mopsa looks at the bottle, and at you. 'Thank you,' she says. 'I've always wanted a bottle of hot water. I shall keep it by me.' She puts it on the mantelpiece, between the stuffed pike and the clock, and looks at you as if you were a riddle she has decided not to guess.".
+  Event mopsa_puzzled near mopsa when keeps(mopsa, ?w) and itemKind(?w, pump_bottle) and (not knows(party, drops_doubled) or mopsaRegard(mopsa) < 2) and state(drops_bottle, full) "Mopsa looks at the bottle, and at you. 'Thank you,' she says. 'I've always wanted a bottle of hot water. I shall keep it by me.' She puts it on the mantelpiece, between the stuffed pike and the clock, and goes back to her book.".
   // At noon, while her grandmother sleeps after the Pump Room, she walks up to the Sham Castle with a book, alone.
   Query ismayNoon() means hour(clock) == 12 and not gone(cherrett) and not readingNow().
   Observe ismay_at_castle at sham_castle when at(ismay, sham_castle) and not kitEngaged(kit) "Ismay Cherrett is sitting in the shade at the back of the Sham Castle on a fallen stone, with a book she is not reading, where nobody in the Crescent can see her.".
@@ -202,7 +202,7 @@ Module hessel "The Banns at Hessel" {
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, ismay_loves_kit). }
     On failure { Assert triedReadIsmay(actor). }
-    Result "You watch her for a quarter of an hour. Every time the young chairman below turns a page, Ismay stops writing. Every time he looks up at the windows, she looks down at the ledger. When he laughs at something one of the others says, she smiles, and does not know she has. Below, the young chairman turns his page again, and she loses her place in the column.".
+    Result "You watch her for a quarter of an hour. Every time the young chairman below turns a page, Ismay stops writing. Every time he looks up at the windows, she looks down at the ledger. When he laughs at something one of the others says, she smiles, and does not know she has.".
     Otherwise "You watch her for a quarter of an hour, and she does her accounts, and you learn a great deal about the price of candles.".
   }
   Relation triedReadIsmay(group).
@@ -213,17 +213,17 @@ Module hessel "The Banns at Hessel" {
     Says "'He's kind,' says Ismay. 'He's very kind. He's frightened of his mother and he likes beetles. He has never once looked at me as if he saw me.' She is quiet. 'I don't think he wants to marry me any more than I want to marry him. I think he's frightened of something else, and I don't know what.' She looks at the window. 'The banns have been read twice. On Sunday it's the third time. Then it's done.'".
   }
   Topic ismay_chair with ismay "Ask Ismay where she was when her grandmother's chair ran away" when knows(actor, kit_looked) and ismayKnowsViolet(ismay) once {
-    Says "Ismay's pen stops. 'On the Circus steps,' she says. 'I'd come out to see them take her down the hill. I do, most mornings.' She looks at the ink on her finger as if it had written something without her. 'He looked up, and I waved. I've never waved at anybody in my life. I don't know why I did it.' Then, very low: 'And Grandmother went down the Parade on her own, faster than the mail coach, because I waved.' She does not laugh, and then she does, helplessly, with her hand over her mouth, for the first time since you have known her.".
+    Says "Ismay's pen stops. 'On the Circus steps,' she says. 'I'd come out to see them take her down the hill. I do, most mornings.' She looks at the ink on her finger as if it had written something without her. 'He looked up, and I waved. I've never waved at anybody in my life. I don't know why I did it.' Then, very low: 'And Grandmother went down the Parade on her own, faster than the mail coach, because I waved.' Then she laughs, helplessly, with her hand over her mouth.".
   }
   Topic ismay_kit_told with ismay "Tell Ismay that Kit Danby keeps her violet pressed in his book" when knows(actor, kit_violet) and not ismayKnowsViolet(ismay) once {
-    Says "Ismay goes white and then red and then white again, and puts her pen down very carefully as if it might go off. 'The violet,' she says. 'I dropped it on the Parade. In the spring. He picked it up and gave it back and I said keep it. I said keep it.' She looks at you. 'He kept it?' Then, because she is herself: 'Why are you telling me this? What do you want?'".
+    Says "Ismay goes white and then red, and puts her pen down very carefully. 'The violet,' she says. 'I dropped it on the Parade. In the spring. He picked it up and gave it back and I said keep it. I said keep it.' She looks at you. 'He kept it?' Then, because she is herself: 'Why are you telling me this? What do you want?'".
     On discuss { Assert ismayKnowsViolet(ismay). Assert knows(actor, ismay_loves_kit). }
   }
   Relation ismayKnowsViolet(group).
   Kind ismay_note "a folded note in Ismay Cherrett's hand" is treasure worth 0 weighing 0.
   Item ismays_note "Ismay's note" is ismay_note at limbo.
   Topic ismay_writes with ismay "Tell Ismay you will carry a note to Kit, if she writes one" when ismayKnowsViolet(ismay) and not noteWritten(ismay) and not grandmotherBy() once {
-    Says "She looks round, as if someone might be listening, though nobody is. Then she tears a page out of the back of her ledger (it is the first time in her life, you suspect, that she has torn a ledger) and writes quickly, and folds it twice. 'Don't read it,' she says. 'It isn't anything. It says where I walk at noon.' She puts it down beside her for you to take, and looks away. Her hand is shaking. 'Give it to him, not to the others. They'll laugh.'".
+    Says "She tears a page out of the back of her ledger, and writes quickly, and folds it twice. 'Don't read it,' she says. 'It isn't anything. It says where I walk at noon.' She puts it down beside her for you to take. Her hand is shaking. 'Give it to him, not to the others. They'll laugh.'".
     On discuss { Assert noteWritten(ismay). }
   }
   Relation noteWritten(group).
@@ -239,7 +239,7 @@ Module hessel "The Banns at Hessel" {
   // Once she is brave, and knows the drops are doubled, she asks her grandmother to stop: the first thing she has ever
   // asked her for.
   Topic ismay_drops with ismay "Tell Ismay that Dr Hartopp has doubled her grandmother's drops" when knows(actor, drops_doubled) and dosed(cherrett) and not gone(cherrett) once {
-    Says "Ismay listens with her pen in her hand. When you have finished she puts it down. 'Forty,' she says. 'I've seen the bills. It went up a month ago. I thought it was the price.' She stands up. 'I'm going to ask her,' she says, and then, as if hearing it, sits down again. 'I've never asked her for anything. Not once. Not a ribbon. You don't, with Grandmother; you wait to be given.'".
+    Says "Ismay listens with her pen in her hand. When you have finished she puts it down. 'Forty,' she says. 'I've seen the bills. It went up a month ago. I thought it was the price.' She stands up. 'I'm going to ask her,' she says, and sits down again. 'I've never asked her for anything. Not once. Not a ribbon. You don't, with Grandmother; you wait to be given.'".
     On discuss { Assert ismayKnowsDrops(ismay). }
   }
   Relation ismayKnowsDrops(group).
@@ -249,14 +249,14 @@ Module hessel "The Banns at Hessel" {
       and ismayKnowsDrops(ismay) and ismayBrave(ismay) and dosed(cherrett) and not gone(cherrett).
     Time 2.
     On success { Assert stoppedBy(cherrett, ismay). Increase softened(cherrett) by 1. }
-    Result "Ismay goes and kneels by her grandmother's chair, which nobody has seen her do since she was six, and says, 'Grandmother, I want you to stop taking Dr Hartopp's drops. He's doubled them. I don't want you to die asleep.' Mrs Cherrett looks at her granddaughter. 'You've never asked me for anything,' she says. 'Not a ribbon.' 'I'm asking now.' The old woman puts her great hand on Ismay's head. 'Then you can have it,' she says. 'God knows you can have it. Fetch me a hot brick for my feet instead, and tell that man he's dismissed.'".
+    Result "Ismay goes and kneels by her grandmother's chair, and says, 'Grandmother, I want you to stop taking Dr Hartopp's drops. He's doubled them. I don't want you to die asleep.' Mrs Cherrett looks at her granddaughter. 'You've never asked me for anything,' she says. 'Not a ribbon.' 'I'm asking now.' The old woman puts her great hand on Ismay's head. 'Then you can have it,' she says. 'God knows you can have it. Fetch me a hot brick for my feet instead, and tell that man he's dismissed.'".
   }
   Relation robAway(group).
   Discovery rob_loves_window "Rob Cherrett is in love with a face he has seen at a window of Carth House, the shuttered house at the end of the Crescent, by candlelight, at dusk. He has never spoken to her. He has written eleven poems.".
   Measure mopsaRegard(group).
   Relation mopsaHouse(group). Relation mopsaDismissed(group).
   Relation mopsaAway(group).
-  Discovery twiss_form "To make an apology to Mr Twiss that he will accept: it must be made in his own parlour, between ten and six, by somebody of the household, in so many words, with the Rule that was broken named and the word 'regret' in it, not 'sorry'. Mr Twiss holds that 'sorry' is for servants and dogs.".
+  Discovery twiss_form "To make an apology to Mr Twiss that he will accept: it must be made in his own parlour, between ten and six, by somebody of the household, with the Rule that was broken named and the word 'regret' in it, not 'sorry'. Mr Twiss holds that 'sorry' is for servants and dogs.".
   Discovery navvy_story "Mrs Cherrett's father meant her to marry a chandler with a shop. She ran off at nineteen with Josiah Cherrett, a navvy with a shovel and nothing else, and cooked for his gangs on the cuts for twenty years before there was any money at all.".
   Discovery mopsa_wants "Mopsa Gedge wants the lease of Number Four, Quay Lane, a lodging-house in the Old Town, to be her own mistress in it: forty coin down to the agent, Mr Gilmour, and a character from someone he respects.".
   Relation mopsaToldHartopp(group).

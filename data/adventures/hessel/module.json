@@ -28,7 +28,8 @@
     "count.scene",
     "company.kyr",
     "lore.kyr",
-    "lore.scene"
+    "lore.scene",
+    "aims.scene"
   ],
   "rules": [
     "world"
