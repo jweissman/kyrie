@@ -129,6 +129,7 @@
         "outside": "?approach",
         "road": "?road",
         "gate": "hold.gate",
+        "keep": "hold.site",
         "yard": "hold.yard",
         "hall": "hold.hall",
         "den": "hold.den",

@@ -13,6 +13,7 @@
     "road",
     "town",
     "gate",
+    "keep",
     "yard",
     "hall",
     "den",
@@ -39,6 +40,9 @@
     },
     "gate": {
       "type": "passage"
+    },
+    "keep": {
+      "type": "place"
     },
     "yard": {
       "type": "place"

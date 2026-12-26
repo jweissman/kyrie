@@ -35,15 +35,18 @@ interface Done { mark: number; times: number; whys: Set<Why>; aim: string; aimed
 // A step taken as one the place led, where a journey led beside it begins the same way (see take): the record it
 // replaced, should the next command be the journey's second leg.
 interface Stepped { here: string; step: string; was?: Done; journey: readonly [string, Set<Why>]; aim: string }
-// The company's last move, where the page led it for the aim: from where, to where, and how the story stood then.
-interface Gold { from: string; to: string; mark: number; aim: string }
+// The company's last move, where the page led it for the aim: from where, to where, and how the story stood then; and
+// whether only for an aim held, not the one followed (held).
+interface Gold { from: string; to: string; mark: number; aim: string; held: boolean }
 // Where the page said that the aim followed goes no further (AimContinuity's frontier): what it said, and whether what
 // holds the aim there is beyond the company (held), or nothing was known there to go on by; and what bars its way, if
 // anything does (bar): the thing, where it stands, and whether something could be done to it then (works). hands: that
 // more of them would do, whom to ask said already in it (asked) or not (more). kept: that the world says so of the
-// place itself, from wherever it is asked, so that it is asked again (WaysOfAim.stopped).
+// place itself, from wherever it is asked, so that it is asked again (WaysOfAim.stopped). risks: the place its way goes
+// on to at a risk, where that alone stopped it: no stop to a company that stands there (OR-11778).
 export interface Bar { thing: string; at: string; works?: true }
-export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more'; kept?: true }
+export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more'; kept?: true;
+  risks?: string }
 // stops: each by the aim and the place, with how much had been done when the company was last shown it (acted: the mark
 // without the steps that brought only somewhere new, and with each rest, which may put a fight within reach), and how
 // many times running it has come to the same stop there.
@@ -184,12 +187,15 @@ export class LedAgain {
   // leads there was nothing the aim could do yet and the gold led out to look further, and on the road below it led
   // back up, for the leads are the place the aim names; talirawe's warrior). Fled from a place, or come out of it by a
   // way that was not the aim's, the aim's way back is once allowed, as it was (again).
+  // Nor is the way back for the aim followed one that turns, where an aim only held led out: taken from the light-box
+  // to the stones for the one, a thief who had the other was told how far off its barrow was, by the light-box, and
+  // shown no row that went there (OR-11780).
   private turned(campaign: CampaignView, place: string, c: Candidate): boolean {
-    return c.whys.some(w => LedAgain.aimed.has(w)) && this.back(campaign, place, c.command);
+    return c.whys.some(w => LedAgain.aimed.has(w)) && this.back(campaign, place, c.command, LedAgain.waits(c.whys));
   }
-  back(campaign: CampaignView, place: string, command: string | undefined): boolean {
+  back(campaign: CampaignView, place: string, command: string | undefined, held = false): boolean {
     const g = this.r.gold;
-    return !!g && !!command && g.to === place && g.mark === this.r.mark && g.aim === this.aim
+    return !!g && !!command && (held || !g.held) && g.to === place && g.mark === this.r.mark && g.aim === this.aim
       && PlayerFrame.of(campaign).row(command)?.action.bindings?.destination === g.from;
   }
   // A step from one place to another by a way of the place, not a journey (travel:): a journey's legs pass hours, and
@@ -261,7 +267,10 @@ export class LedAgain {
     if (moved && to) { if (as) { r.came.set(to, r.mark); } else { r.came.delete(to); } }
     // Somewhere new, or something learnt on the way, is the story moved on: the way back from it is the aim's again.
     const gold = moved && !fresh.length && !!as && this.aimed.has([...as[1]][0]!);
-    if (moved) { r.gold = gold && here && to ? { from: here, to, mark: r.mark, aim: at.aim } : undefined; }
+    if (moved) {
+      r.gold = gold && here && to
+        ? { from: here, to, mark: r.mark, aim: at.aim, held: this.waits([...as[1]]) } : undefined;
+    }
     if (!here || !as) { return; }
     const was = r.done.get(here)?.get(as[0]);
     this.record(r, here, as, { aim: at.aim, step: at.step && as !== journey });

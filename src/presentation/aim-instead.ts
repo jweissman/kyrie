@@ -1,3 +1,4 @@
+import { Provocation } from '../process';
 import { AimAnswer, type Aimed, type Led, type Said } from './aim-answer';
 import { AimBesides } from './aim-besides';
 import type { AimCase } from './aim-case';
@@ -31,7 +32,11 @@ export class AimInstead {
   // that takes it is the gold (AimGrown.led); else what the company is led to meanwhile (AimMeanwhile).
   static grown<T extends Aimed>(c: AimCase, told: T): T | Said {
     const { campaign, open } = c, said = told.continuance?.said;
-    if (!said || c.bearing.some(x => !x.exit && x.kind !== 'travel')) { return told; }
+    // A step of the aim's own here comes first, but no calling out of the very band that is beyond the company: at the
+    // foot of a barrow's stair it had kept the way up to a bed from being gold for six pages (OR-11781).
+    if (!said || c.bearing.some(x => !x.exit && x.kind !== 'travel' && !Provocation.draws.has(x.does ?? ''))) {
+      return told;
+    }
     if (told.stop) { told = { ...told, stop: { hands: 'more', ...told.stop } }; }
     // The aim stops here whatever is led meanwhile (told's stop), or its own way comes straight back in.
     if (!CompanyLodging.earned(campaign)) { return { ...told, ...AimMeanwhile.led(c, told) }; }

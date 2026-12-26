@@ -118,6 +118,18 @@ describe('a level earned and not yet taken', () => {
       Relation rolled`).replace('of 1 at yard', 'of 1 at mouth')));
     expect(t.gold.map(a => a.label)).toEqual([]);
   }, 30000);
+  // Nor is calling that band out a step of the aim's: at the foot of a barrow's stair a field marshal's one act upon
+  // the gallery beyond her had kept the way up to a bed from being gold for six pages (OR-11781, s0's cleric).
+  it('is led home though the band that is beyond the company can be roused from there', async () => {
+    const world = town.replace('Goal false.', `Person dead "the restless dead" at hall { Role "bones, and awake".
+      Species wolf. Numbers 4. Level 4. Temperament savage. Lair hall. } Goal false.`)
+      .replace('toward mouth', 'toward hall');
+    const t = Grown.earned((await Tiny.start(world, { horizon: ['services', 'needs', 'inhabitants', 'roles', 'conflict'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior', role: 'fieldmarshal' }] })).follow('delve'));
+    await t.play('>t__mouth');
+    expect(t.journey.choices().map(c => c.command?.split('(')[0])).toContain('rouse');
+    expect(t.gold.map(a => a.label)).toEqual(['Enter Holm']);
+  }, 30000);
   it('is not led to a night it has no coin for', async () => {
     const t = Grown.earned(await Grown.at('delve', beyond.replace('to 5.', 'to 0.')));
     await t.play('>t__mouth', 'Roll a stone down into the hall of bones');

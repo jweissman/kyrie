@@ -25,8 +25,10 @@ export class AimStops {
     const on = this.ways.from(this.screen.place.id), from = on.findIndex(p => this.ways.within(p, to));
     for (const place of from < 0 ? [to] : row.choice.startsWith('travel:') ? on : on.slice(from)) {
       const stop = this.ways.stopped(place);
-      if (stop?.held) { return stop; }
-      if (stop && this.ways.ends(place)) {
+      // A risk run is none: past the wolf at the shaft head, the gold back by the old stope had stopped there still, at
+      // "To the shaft head: your aim's way, at a risk" (OR-11778).
+      if (stop?.held && stop.risks !== this.screen.place.id) { return stop; }
+      if (stop && !stop.held && this.ways.ends(place)) {
         return { said: stop.bar ? this.still(stop.bar) : this.ways.waits()
           ?? `Nothing at ${this.ways.name(place)} bears on your aim now: what it waits on is still to be found.` };
       }

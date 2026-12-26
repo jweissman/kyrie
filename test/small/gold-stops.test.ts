@@ -182,6 +182,17 @@ describe('an aim that has come to a stop', () => {
     expect([said('travel:house'), said('exit:gate', 'exit:gate'), said('travel:town')])
       .toEqual([held.said, held.said, undefined]);
   });
+  // Held there by a risk on the way on alone, which the company has run: from past it, that is no stop (OR-11778: at
+  // the shaft head, past the wolf, "To the shaft head: your aim's way, at a risk", and nothing gold for four pages).
+  it('is led back through where only a risk held it, from the place past the risk', () => {
+    const stop = { said: 'By the gate, at a risk.', held: true, risks: 'gate' }, ways = { from: () => ['landing', 'lodge'],
+      been: () => true, falls: () => false, name: (p: string) => p, over: () => [], called: () => undefined,
+      waits: () => undefined, ends: () => true, within: (p: string, whole: string) => p === whole,
+      stopped: (p: string) => p === 'landing' ? stop : undefined };
+    const exits = [{ id: 'exit:landing', destination: { id: 'landing' } }], row = { choice: 'x', exit: 'exit:landing' };
+    const said = (id: string) => new AimStops({ place: { id }, exits } as unknown as Screen, ways).said(row);
+    expect([said('gate'), said('lodge')]).toEqual([undefined, stop.said]);
+  });
   // Where what it wants there is hands, the way to the one the company knows of leads on from every room its way comes
   // back to the stop from, and not from the stop alone (OR-11544): in the barrow s0's wizard was led out of the
   // cross-chamber toward the inn as far as the long passage, and there by nothing, and went to and fro.

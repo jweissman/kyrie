@@ -411,7 +411,7 @@ export class AimAside {
     if (!Itineraries.plan(campaign, bar) && !this.been(campaign, bar)) {
       const at = AimLeading.lying(campaign, lead);
       if (at.some(id => AimLeading.unknown(campaign, here, id))) {
-        return this.unknown(campaign, bar);
+        return this.unknown(campaign, bar, this.barring(campaign, here));
       }
       if (at[0] === bar && !byId.get(bar)?.space) {
         return due ?? (def && AimWaits.ahead(campaign, def)) ?? this.unfound;
@@ -480,8 +480,16 @@ export class AimAside {
       || (this.beside(campaign, here, id) && !this.been(campaign, id) && this.wayless(campaign, here, id)));
     return to && this.unknown(campaign, to);
   }
-  private static unknown(campaign: CampaignView, place: string): string {
-    return `You do not know the way to ${CompanySenses.label(campaign, place)} yet.`;
+  private static unknown(campaign: CampaignView, place: string, on = ''): string {
+    return `You do not know the way to ${CompanySenses.label(campaign, place)} yet${on}.`;
+  }
+  // What stands across every way on from here that the company has not been by, where something does: it is the reason,
+  // and what to try. At a fold below a king's howe the page had said that the way there was not known, and no more, the
+  // one gap up onto the ridge strung with tins, and both ways past them led (OR-11779).
+  private static barring(campaign: CampaignView, here: string): string {
+    const on = KnownWays.stand(campaign, here).ways.filter(w => !this.been(campaign, w.to)), bar = on[0]?.bars;
+    return bar && on.every(w => w.barred && !!w.bars)
+      ? `, and ${CompanySenses.label(campaign, bar)} bars the way on from here` : '';
   }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   // An aim whose place is known, no way there shut, and nothing offered here leads to it (frontier): how far off it is

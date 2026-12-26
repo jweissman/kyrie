@@ -40,4 +40,12 @@ describe('the rest of a site', () => {
     const t = await led(works.replace('  Objective bottom', `${flue}  Objective bottom`));
     expect(t.gold.map(a => [a.command, a.label])).toEqual([['travel:t__hall', 'To the hall']]);
   });
+  // The nearest of it down a drop the page leads nobody down: at the head of the ore pass, a dead end but for it,
+  // nothing was gold for three presses, and the rest of the old workings the other way (OR-11778, s4's cleric).
+  it('is led to the other way from a dead end but for a drop there is no coming back by', async () => {
+    const t = await led(works.replace('  Passage drop "the drop" is path between nook and pit.',
+      '  Passage drop "the ore pass" is shaft between cell and pit one way. Relation rung(group).')
+      .replace('been(party, pit) toward pit', 'rung(party) toward works'));
+    expect(t.gold.map(a => [a.command, a.label])).toEqual([['travel:t__hall', 'To the hall']]);
+  });
 });

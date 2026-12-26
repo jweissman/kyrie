@@ -80,7 +80,8 @@ describe('a way led once', () => {
     expect(bare()).toEqual(['t__store', 't__ride']);
   });
   // The aim's gold never turns back on itself: led out for the aim to a place already been, nothing come of it, the way
-  // straight back is not the aim's; led out for anything else, it is (OR-8125: Wrayford's gatehouse and the road).
+  // straight back is not the aim's; led out for anything else, an aim only held among it, it is (OR-8125: Wrayford's
+  // gatehouse and the road; OR-11780: the light-box, and the stones).
   it('is not led straight back for the aim where the aim has just led the company out', async () => {
     const back = async (out: Promoted['why']) => {
       const t = await Tiny.start(stone, { horizon: ['inhabitants', 'probing'] });
@@ -90,6 +91,6 @@ describe('a way led once', () => {
       return LedAgain.hold(t.campaign, 't__ride', [{ choice: 't__stones', command: 'go(t__slope,t__stones)',
         label: 'back', kind: 'way', whys: ['toward'], order: 0, marks: [], visited: true } as Candidate])[0]!.held ?? false;
     };
-    expect([await back('advance'), await back('leads')]).toEqual([true, false]);
+    expect([await back('advance'), await back('leads'), await back('held')]).toEqual([true, false, false]);
   });
 });

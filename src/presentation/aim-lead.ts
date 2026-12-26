@@ -209,40 +209,41 @@ export class AimLeading {
   private static restOf(campaign: CampaignView, here: string, site: string):
     { way?: string[]; shunned: number; risk?: boolean } {
     const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
-    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), shunned = new Set<string>();
-    const shut = new Map<string, string[]>(), risky = new Map<string, string[]>();
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), read = new Set<string>();
+    // The ways to those passed over, in the order they were read.
+    const shut: string[][] = [], risky: string[][] = [], drops: string[][] = [], shunned: string[][] = [];
     // Past a way something bars too: what bars it is a step of its own (the portal stone's counterweight at the
     // back-stone), and the rooms beyond are still to be gone to. One shut with nothing there to open it by (water to
     // the gallery's roof) only where no other is left: the gold had gone down to the drowned stair's foot for it, and
     // up again for a room it could go to, over and over (owner10's commoner).
     const over = { able: true, barred: true, ...inside ? { area: site } : {} };
     for (let tries = 0; tries < 8; tries++) {
-      const near = KnownWays.way(campaign, here, id => !been.has(id) && !shunned.has(id) && !shut.has(id)
-        && !risky.has(id) && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
+      const near = KnownWays.way(campaign, here, id => !been.has(id) && !read.has(id)
+        && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
       const room = near?.legs.at(-1)?.to;
       // Round a way shut, where there is one open: a level's known way, shut since something changed on it, had left
       // the forecourt with nothing to go on by, the passage beside it open (s0, the repetition census).
       const round = near?.legs.some(l => this.sealed(campaign, l)) ? KnownWays.way(campaign, here, id => id === room,
         { ...over, barred: false }) : undefined, way = round ?? near;
       if (!way || !room) { break; }
-      const legs = way.legs.map(l => l.to);
-      if (Stranded.shuns(campaign, [here, ...legs])) {
-        shunned.add(room);
-        continue;
-      }
-      const sealed = way.legs.some(l => this.sealed(campaign, l));
-      if (!sealed && !legs.some(id => Guarded.dreading(campaign, id))) { return { way: legs, shunned: shunned.size }; }
-      (sealed ? shut : risky).set(room, legs);
+      const legs = way.legs.map(l => l.to), all = [here, ...legs];
+      // Down a drop there is no coming back by, only where nothing else is left (Stranded.on): at the head of the ore
+      // pass, a dead end but for it, nothing had been gold, the rest of the workings the other way (OR-11778).
+      const last = Stranded.shuns(campaign, all) ? shunned : way.legs.some(l => this.sealed(campaign, l)) ? shut
+        : Stranded.on(campaign, all) ? drops : legs.some(id => Guarded.dreading(campaign, id)) ? risky : undefined;
+      if (!last) { return { way: legs, shunned: shunned.length }; }
+      read.add(room);
+      last.push(legs);
     }
     // Never back to one the company has stood before and found shut: the cage of the old workings is down, its wheel
     // wants a crowbar, and every room of the adit had led to the shaft, whose head led out again (OR-11324: sixty of a
     // life's ninety presses). Before it, it is what bars the way, and is said.
-    const past = [...shut.values()].find(way => !way.some((to, i) => {
+    const past = shut.find(way => !way.some((to, i) => {
       const from = way[i - 1];
       return !!from && been.has(from) && this.sealed(campaign, { from, to });
     }));
-    return { way: [...risky.values()][0] ?? past ?? [...shut.values()].find(way => this.fought(campaign, here, way)),
-      shunned: shunned.size, risk: risky.size > 0 };
+    return { way: risky[0] ?? drops[0] ?? past ?? shut.find(way => this.fought(campaign, here, way)),
+      shunned: shunned.length, risk: risky.length > 0 };
   }
   // Whether all that shuts a way is a band holding it that the company should beat, and nothing on it is beyond the
   // company: with every other room seen, the way on is past them (OR-11622: the portal stone levered off the barrow's

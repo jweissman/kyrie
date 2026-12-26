@@ -126,7 +126,10 @@ export class AimLed {
     if (way) { return AimAnswer.gold(AimAnswer.plain(c.acts), way, said, this.walk(c, way)); }
     if (unlit && !!next && unlit.has(next)) { return this.unlit(c); }
     const risky = AimAside.risked(c.cands, AimAnswer.grave, x => c.to(x) === next);
-    const told = AimAnswer.stands(c.acts, risky ?? said, { stop: { held: !!risky } });
+    // Said again from elsewhere, where there is no such row, by the place and never the row.
+    const risks = risky && next ? { risks: next, said: `Your aim's way goes on by ${c.stand.ways.name(next)}, at a risk.` }
+      : {};
+    const told = AimAnswer.stands(c.acts, risky ?? said, { stop: { held: !!risky, ...risks } });
     return !risky && AimAside.held(c.campaign, c.lead) ? AimInstead.grown(c, told) : told;
   }
   // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back

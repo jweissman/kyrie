@@ -71,9 +71,10 @@ export class Stranded {
   static shuns(campaign: CampaignView, places: readonly string[]): boolean {
     return places.slice(1).some(p => Guarded.dreaded(campaign, p)) || this.fells(campaign, places);
   }
-  // A room next to a place whose fight its row would ask of again (Guarded.dreading), or that lies over such a snare.
+  // A room next to a place whose fight its row would ask of again (Guarded.dreading), or that lies over such a snare or
+  // down such a drop.
   static dreading(campaign: CampaignView, from: string, to: string): string | undefined {
-    return Guarded.dreading(campaign, to) ?? (this.fells(campaign, [from, to]) ? to : undefined);
+    return Guarded.dreading(campaign, to) ?? (this.on(campaign, [from, to]) ? to : undefined);
   }
   static refused(campaign: CampaignView, from: string, to: string): boolean {
     return Guarded.refused(campaign, to) || this.fells(campaign, [from, to]);

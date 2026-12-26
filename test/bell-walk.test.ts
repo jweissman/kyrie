@@ -4,6 +4,8 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Itineraries } from '../src/presentation/itinerary';
+import { Narrator } from '../src/presentation/narrator';
+import { Pursuit } from '../src/session/pursuit';
 
 // The expedition the diagnosis of 30 October chose to repair, walked in by the default company from the bridge-foot
 // of Brightbridge in kite, coming home, and played only by what the aims say and the page offers: the empty frame
@@ -41,6 +43,12 @@ describe('the bell the hobs took, walked in from the bridge-foot', () => {
     // Re-pinned on purpose: OR-8722's rename in the library's Common (Lonecrag is Lonelyhill, Brockfield is Fieldkeep).
     expect(j.screen().path.map(p => p.name)).toContain('Lonelyhill');
     expect(j.offers('Out to Joygate')).toBe(true);
+    // Come in for the bell, the gold goes on into the hold; it had said that no way to the bell was known from here
+    // (OR-11782).
+    Pursuit.follow(j.campaign, 'raidersFolk__bell_within');
+    expect(Narrator.leaf(j.campaign, j.screen()).glance?.acts.find(a => a.continues)?.exit)
+      .toBe('exit:raidersHold__cavern');
+    Pursuit.follow(j.campaign);
     await j.play('>raidersHold__cache', '^Light a torch', '^a chapel handbell: Take');
     expect(Walk.told(j)).toContain('THIEVES!');
     expect(Walk.told(j)).toContain('nobody here will let you by');

@@ -55,7 +55,8 @@ export class AimAnswer {
     return { acts, continuance: { ...continuance, need: true } };
   }
   // None gold, and why. stop: that the aim goes no further from here, held or not (AimStops).
-  static stands(acts: Promoted[], said: string, on: { need?: true; stop?: Omit<Stop, 'said'> } = { need: true }): Said {
+  static stands(acts: Promoted[], said: string,
+    on: { need?: true; stop?: Omit<Stop, 'said'> & Partial<Stop> } = { need: true }): Said {
     return { acts, continuance: { kind: 'frontier', said, ...on.need ? { need: true } : {} },
       ...on.stop ? { stop: { said, ...on.stop } } : {} };
   }

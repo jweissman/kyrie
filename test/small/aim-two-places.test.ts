@@ -32,3 +32,37 @@ describe('an aim that names two places', () => {
       said: 'This is where your aim is, but nothing that would further it can be done here now.' });
   });
 });
+
+// Toward a place no known way comes to, from where the one way on not yet gone by is barred: what bars it is said too,
+// being the reason, and what to try (OR-11779). At the fold below a king's howe, the gap up onto the ridge strung with
+// tins and both ways past them led, the page had said that the way to the howe was not known, and no more.
+const ridge = `
+  Place road "the road" is room outdoors.
+  Place hill "the long ridge" is site.
+  Place fold "the old sheepfold" is room within hill outdoors.
+  Place rise "the heather rise" is room within hill outdoors.
+  Place howe "the king-howe" is site.
+  Place hall "the hall" is room within howe indoors.
+  Passage sheepway "the sheep-way" is track between road and fold.
+  Passage gap "the gap in the wall" is path between fold and rise.
+  Passage door "the great stone" is doorway between rise and hall.
+  Thing tins "the line of tins" on gap is scenery {
+    State strung blocking "A line of tins is strung across the gap.".
+    State cut "The line hangs slack.".
+    Change snip "Cut the thread" from strung to cut.
+  }
+  Company party "You" of 1 at road.
+  Relation told(group).
+  Objective torc when not told(party) toward howe "The clerk will pay for the torc of the king-howe.".
+  Goal false.`;
+describe('an aim toward a place no known way comes to', () => {
+  it('says what bars the one way on not yet gone by, and leads what is done about it', async () => {
+    const t = (await Tiny.start(ridge, { horizon: ['probing'] })).follow('torc');
+    await t.perform('go(t__sheepway,t__fold)');
+    const unknown = 'You do not know the way to the king-howe yet';
+    expect(said(t)?.said).toBe(`${unknown}, and the line of tins bars the way on from here.`);
+    expect(t.glance.acts.map(a => a.label)).toContain('Cut the thread');
+    await t.play('Cut the thread');
+    expect(said(t)?.said ?? unknown).not.toContain('bars the way');
+  });
+});

@@ -61,9 +61,10 @@ describe('gold on through a site\'s rooms been to', () => {
   Company party`), { horizon: ['probing', 'inhabitants'] });
       return t.follow('jar').play('To the hall', 'To a spy-crack');
     };
-    for (const chute of ['', ' one way']) {
+    // Nor first down a drop there is no coming back by, quiet though it is (OR-11778).
+    for (const [chute, quiet] of [['', /pit/], [' one way', /hall/]] as const) {
       expect(golden(await at(chute, bears))).toEqual([expect.stringMatching(/hall/)]);
-      expect(golden(await at(chute, ''))).toEqual([expect.stringMatching(/pit/)]);
+      expect(golden(await at(chute, ''))).toEqual([expect.stringMatching(quiet)]);
     }
   });
   // To come to a room further in that no way it knows of goes to (OR-11621): five rooms of the barrow unseen behind the
