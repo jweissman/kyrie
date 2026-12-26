@@ -1,18 +1,17 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { AimSaid } from '../../src/presentation/aim-said';
-import { HeldActs } from '../../src/presentation/held-acts';
 
 // The row that takes an aim up is said by its act, never by the aim's statement (OR-6900), and never stands beside
 // the way it leads by (OR-6901). On the lost sister's first page the four had read "Your sister went into the fallen
 // stones" (the aim's first clause, how things stand) beside "To the fallen stones under the beeches" (the way there).
-const world = (aim: string) => `
+const world = (aim: string, toward = 'stones') => `
   Place yard "the yard" is room outdoors.
   Place stones "the fallen stones" is room outdoors.
   Passage gate "the gate" is path between yard and stones.
   Company party "You" of 1 at yard.
   Person wat "Wat" at yard { Role "a carter". Ancestry human. Peaceable. Pronouns he. }
-  Objective gone when true toward stones "${aim}".
+  Objective gone when true toward ${toward} "${aim}".
   Entity named: fact "Where she went". Initially Assert established(named). Initially Assert knows(party, named).
   Initially Assert leadsTo(named, stones).
   Goal false.`;
@@ -30,10 +29,15 @@ describe('the row that takes an aim up', () => {
     await t.perform(take!.command!);
     expect(t.glance.acts.some(a => /stones/.test(a.label) && a.command !== 'follow:t__gone')).toBe(true);
   });
-  it('is said by taking it up where the aim only says how things stand, its words beside it', async () => {
-    const t = await Tiny.start(world('Fifty coin by market day, owed to Wat.'), { horizon: ['probing', 'inhabitants'] });
-    const take = t.glance.acts.find(a => a.command === 'follow:t__gone');
-    expect(take).toMatchObject({ label: HeldActs.taking, note: 'Fifty coin by market day' });
+  // "Take up this aim" had stood lit on five pages of a blind run at 390 wide, where the words beside it are dropped,
+  // and had not said which (OR-12065).
+  it('is said by whom or what the aim is about where it only says how things stand, its words beside it', async () => {
+    const take = async (aim: string, toward?: string) => (await Tiny.start(world(aim, toward), { horizon: ['probing', 'inhabitants'] }))
+      .glance.acts.find(a => a.command === 'follow:t__gone');
+    expect(await take('Fifty coin by market day, owed to {wat}.', 'wat'))
+      .toMatchObject({ label: 'Resolve to see about Wat', note: 'Fifty coin by market day' });
+    expect(await take('Fifty coin by market day.'))
+      .toMatchObject({ label: 'Resolve to see about the fallen stones', note: 'Fifty coin by market day' });
   });
   it('reads an act only from a verb that bids, never from a name or a statement', () => {
     expect(AimSaid.act('Look along the road between Mistshaw and Millholm for your father.')).toBe('Look for your father');
