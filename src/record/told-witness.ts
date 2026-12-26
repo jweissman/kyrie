@@ -10,7 +10,7 @@ import type { CampaignEvent } from './command-event';
 // - fight:<what>: the part's own record: a condition come or gone, a lesson, what a gain gave (each by whom it fell on
 //   and what), the blow, heal or return that left someone where they stand (fight:hp:<who>:<left>), that they acted in
 //   it (fight:acted:<who>), or its end (fight:end);
-// - note:<fact>: the journal, drawn from what the company knows; at:<place>: the place it has come to.
+// - note:<fact or aim>: the journal, drawn from what the company knows and holds; at:<place>: the place it has come to.
 export type Witness = `${'act' | 'rule' | 'observation' | 'fight' | 'note' | 'at'}:${string}`;
 type Told = Pick<CampaignEvent, 'action' | 'response' | 'perceptions' | 'unsaid' | 'combat' | 'prelude'>;
 export class ToldWitness {

@@ -29,14 +29,16 @@ export class AimsConcluded {
     const reasons = this.reasons(company, before, after, act);
     return (after.module.objectives ?? []).flatMap((o): ActConsequence[] => {
       if (!(o.until ?? reasons.length) || !before.test(o.when) || after.test(o.when)) { return []; }
-      const aim = { kind: 'aim' as const, aim: o.id }, waits = this.waits(o, after.module);
+      // Told where it was followed (AimMet), and in the journal, whichever it was.
+      const aim = { kind: 'aim' as const, aim: o.id, handled: 'covered' as const };
+      const own = `note:${o.id}` as const, waits = this.waits(o, after.module);
       const why = reasons.find(r => [...r.reads].some(x => waits.has(x))
         && (!r.there || this.led(o, company, after, act.on ?? [])));
       if (o.until && !after.test(o.until)) {
-        return [{ ...aim, ended: 'lapsed', by: this.gone(o, before, after), handled: 'told' }];
+        return [{ ...aim, ended: 'lapsed', by: this.gone(o, before, after), witness: own }];
       }
-      return why ? [{ ...aim, ended: 'met', by: why.by, handled: 'covered', witness: why.witness }]
-        : o.until ? [{ ...aim, ended: 'met', by: this.come(o.until, before, after), handled: 'told' }] : [];
+      return why ? [{ ...aim, ended: 'met', by: why.by, witness: why.witness }]
+        : o.until ? [{ ...aim, ended: 'met', by: this.come(o.until, before, after), witness: own }] : [];
     });
   }
   // The first fact of a condition that the act brought about, and of what an aim stood on, that it took away.
