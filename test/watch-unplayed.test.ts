@@ -28,6 +28,6 @@ describe('a town nobody is playing', () => {
       for (const f of played.flatMap(w => w.fired)) { seen.add(f.split(/[@:]/)[0]!); }
     }
     expect([...seen].filter(r => r.startsWith('town__')).sort()).toEqual(['bars', 'carter', 'lifts', 'oak_cheap',
-      'oak_dear', 'oak_restock', 'supper'].map(r => `town__${r}`));
+      'oak_dear', 'oak_restock', 'oak_toll_over', 'oak_toll_told', 'supper'].map(r => `town__${r}`));
   }, 30000);
 });
