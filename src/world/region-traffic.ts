@@ -52,7 +52,7 @@ export class RegionTraffic {
   // What the people on the country's roads are called, who spend their nights at its inns.
   static names(region: Region): string[] { return this.travellers(region).map(t => t.name); }
   private static traveller(region: Region, road: Road, key: string, used: Set<string>): Traveller {
-    const draw = new Draw(`${road.way}:traveller`), ancestry = road.from.folk ?? region.ancestry;
+    const draw = new Draw(`${RegionKey.of(region)}:${road.way}:traveller`), ancestry = road.from.folk ?? region.ancestry;
     const pronoun = key === 'family' ? draw.pick(['she', 'he']) : draw.chance(0.05) ? 'they' : draw.pick(['she', 'he']);
     const given = folk.given as unknown as Record<string, Record<string, string[]>>;
     const names = given[ancestry] ?? given.human!;

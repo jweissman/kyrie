@@ -104,7 +104,10 @@ listed by test/small/slice-stat-blocks (`owed`, line 38): sixteen of them, fourt
   real: the canon read among one installation's kinds was given to the next, whose own kind of that name means another
   thing (`ModuleCanon.parsed`); and an adventure's head was kept without how its declarations are written, as values
   or as their Kyr (`AdventureHeads.kept`). Held by test/small/kind-definition-keys and test/small/heads-made. The
-  draws are left: OR-11177, OR-8740, OR-10651 and R11-06.
+  draws above ground (OR-11177) have their country in their key: over 40 worlds the wolves of the first den had been
+  one kind of wolf in all 40, and are in 7 at most now. Held by test/worlds-apart-above. Every world's travellers,
+  gardens and gossip moved once, and of 245 specs that walk a world only the kept climb of Wren's tower had to be
+  re-pinned. Left: OR-8740, whose life drawn at creation is keyed by its country's name, OR-10651 and R11-06.
 - **9, long acts.** AR-15 is the cause, that a wait does not stop at a warning; BO-06, R9-05 and PL-04 are met by most
   lives. It wants a design, not a patch.
 
