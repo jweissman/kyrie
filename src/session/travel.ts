@@ -17,10 +17,11 @@ import { ToldConsequences } from '../presentation/told-consequences';
 // passed: what came on a leg that asked nothing of the player and so did not stop it, in the words a stop would
 // have said. told: what the leg brought, one line each, in order (a light run out, words said in passing, water gone
 // round); own, where the leg's own telling tells it.
-// to: where it was bound, come to or not.
+// to: where it was bound, come to or not. by: the rule whose words stopped it on that leg (Attention.by).
 export interface Journeyed {
   to: string;
-  legs: { command: string; said: string; event: CampaignEvent; passed?: string; told?: Brought[] }[];
+  legs: { command: string; said: string; event: CampaignEvent; passed?: string; told?: Brought[];
+    by?: string }[];
   arrived: boolean; stopped?: string;
 }
 // at: where on the way the world's words were said, for a telling of a leg passed (GR-07).
@@ -144,6 +145,11 @@ export class Travel {
         text: b.at && b.at !== all[n - 1]?.at ? this.placed(b.at, b.text) : b.text, ...b.kept
         ? { kept: true as const } : {}, ...b.consequences ? { consequences: b.consequences } : {} }))
       : this.found(l).map(text => ({ text })));
+  }
+  // Why a journey stopped, for the line that says it (Glance.came), with the rule whose words those were.
+  static why(done: Journeyed): { stopped?: string; by?: string } {
+    const by = done.legs.at(-1)?.by;
+    return { ...done.stopped ? { stopped: done.stopped } : {}, ...by ? { by } : {} };
   }
   // What a leg brought that its own telling does not tell (water gone round): for a telling of every leg's own.
   static found(leg: Journeyed['legs'][number]): string[] { return (leg.told ?? []).filter(b => !b.own).map(b => b.text); }
@@ -275,6 +281,7 @@ export class Travel {
     { leg, made }: { leg: Leg & { inward?: boolean }; made: Journeyed['legs'][number] }): string | undefined {
     const attention = this.attention(campaign, event, before, leg);
     if (attention.passed) { made.passed = attention.passed; }
+    if (attention.by) { made.by = attention.by; }
     return attention.requiresDecision ? attention.stop : undefined;
   }
   // The engine's account of attention where a leg comes (see ArrivalAttention): why the player is needed there, if
@@ -294,7 +301,9 @@ export class Travel {
     const groups = this.groups(campaign), hostile = groups.some(g => this.hostile(campaign, g));
     const reasons: AttentionReason[] = [...heard.reasons, ...asks,
       ...hostile ? ['hostile' as const] : groups.length ? ['tolerated' as const] : []];
-    if (heard.why && asks.length) { return { requiresDecision: true, reasons, stop: heard.why }; }
+    if (heard.why && asks.length) {
+      return { requiresDecision: true, reasons, stop: heard.why, ...heard.by ? { by: heard.by } : {} };
+    }
     if (hostile) { return { requiresDecision: true, reasons, stop: 'There is danger here' }; }
     const passed = heard.why ? { passed: heard.why } : {}, after = this.after(now, before, !!leg.inward);
     return after ? { requiresDecision: true, reasons: [...reasons, after.reason], stop: after.stop, ...passed }
@@ -320,8 +329,8 @@ export class Travel {
   // journey stopped at a shieling for "'Summer huts,' says Taklinn", and said so as "Summer huts,’ says Taklinn".
   // Not what the world says that was held back as told lately (see RuleWords).
   private static heard(campaign: Campaign, event: CampaignEvent, here: string | undefined):
-    { why?: string; reasons: AttentionReason[] } {
-    const all = RuleWords.said(event), said = all.find(p => !this.aside(campaign, p.id))?.text;
+    { why?: string; by?: string; reasons: AttentionReason[] } {
+    const all = RuleWords.said(event), first = all.find(p => !this.aside(campaign, p.id)), said = first?.text;
     const at = campaign.world.relates('staged') && campaign.world.related('staged').some(r => r.args[0] === here);
     const staged = at && this.fresh(campaign, event);
     const reasons: AttentionReason[] = [...said ? ['said' as const] : [],
@@ -329,7 +338,7 @@ export class Travel {
       ...staged ? ['staged' as const] : at ? ['seen' as const] : []];
     const why = said ? this.gist(said) || 'Something is said to you here'
       : staged ? 'Something is going on here' : undefined;
-    return { ...why ? { why } : {}, reasons };
+    return { ...why ? { why } : {}, ...said ? { by: `rule:${first!.id.split('@')[0]!}` } : {}, reasons };
   }
   // Whether where a leg has come asks anything of the player (ArrivalAttention.asks).
   static weighty(campaign: Campaign): boolean { return ArrivalAttention.asks(campaign).length > 0; }

@@ -164,8 +164,7 @@ export class Runner {
     if (!done || done === this.seenJourney || !leaf.glance) { return leaf; }
     this.seenJourney = done;
     const place = screen.place.name, to = Travel.named(this.campaign, done.to) ?? place;
-    const travel = { to, arrived: done.arrived, legs: [{ place, at: screen.clock }],
-      ...done.stopped ? { stopped: done.stopped } : {} };
+    const travel = { to, arrived: done.arrived, legs: [{ place, at: screen.clock }], ...Travel.why(done) };
     return done.arrived ? leaf : { ...leaf, glance: Glance.came(leaf.glance, travel, leaf) };
   }
   // The turn as it stands: arriving (the first, and after a move), or what came of the last act.

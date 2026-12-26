@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Runner } from '../../src/cli/runner';
 import { Glance } from '../../src/presentation/glance';
+import { Travel } from '../../src/session/travel';
 import type { Leaf } from '../../src/presentation/narrator';
 
 // One line is not told over and over in a short life (OR-11699: on s0 "They stand their ground and watch you" was told
@@ -28,13 +29,34 @@ describe('a band that warns the company', () => {
   }, 20000);
   // Why a journey stopped is the warning itself, told under it with their name gone into "They".
   it('is not told twice on the page a journey stops at', () => {
-    const came = (line: string) => Glance.came({} as Parameters<typeof Glance.came>[0], { to: 'the north recess', arrived: false,
-      stopped: `The beetles ${words}`, legs: [{ place: 'the cross-chamber', at: '9:00 a.m.' }] },
-    { situation: [], changed: [], exchange: { lines: [{ text: line, kind: 'event' }] } } as unknown as Leaf).came;
-    expect(came(`They ${words}. They will not wait long.`)).toBe('You stopped short of the north recess.');
+    const by = 'rule:temper_warns';
+    const came = (line: string, source?: string) => Glance.came({} as Parameters<typeof Glance.came>[0], { to: 'the north recess',
+      arrived: false, stopped: `The beetles ${words}`, by, legs: [{ place: 'the cross-chamber', at: '9:00 a.m.' }] },
+    { situation: [], changed: [], exchange: { lines: [{ text: line, kind: 'event', source }] } } as unknown as Leaf).came;
+    expect(came(`They ${words}. They will not wait long.`, by)).toBe('You stopped short of the north recess.');
     expect(came(`The beetles ${words}. They will not wait long.`)).toBe('You stopped short of the north recess.');
-    expect(came('It is evening.')).toBe(`You stopped short of the north recess. The beetles ${words}.`);
+    expect(came('It is evening.', 'rule:evening')).toBe(`You stopped short of the north recess. The beetles ${words}.`);
   });
+  it('is not told twice where a journey is really stopped by it', async () => {
+    const t = await Tiny.start(`
+      Place lane "The lane" is room.
+      Place hut "The hut" is room.
+      Place mill "The mill" is room.
+      Passage door "the hut's door" is door between lane and hut.
+      Passage track "the mill track" is path between lane and mill.
+      Company party "You" of 1 at mill.
+      Person toll "the goblins" at lane { Role "what holds the lane". Species goblin. Numbers 2. Level 1. Temperament territorial. }
+      Goal false.`, { horizon: ['inhabitants'] });
+    for (const way of ['t__track,t__lane', 't__door,t__hut']) { await t.perform(`go(${way})`); }
+    const done = await Travel.go({ campaign: t.campaign, perform: async command => {
+      await t.perform(command);
+      return t.campaign.history.at(-1)!;
+    } }, 't__mill');
+    expect(Travel.why(done)).toEqual({ stopped: 'The goblins would still have you gone', by: 'rule:temper_warns' });
+    expect(t.leaf.exchange?.lines[0]).toMatchObject({ text: 'The goblins would still have you gone.', source: 'rule:temper_warns' });
+    expect(Glance.came({} as Parameters<typeof Glance.came>[0], { to: 'the mill', arrived: done.arrived, ...Travel.why(done),
+      legs: [{ place: 'the lane', at: '9:00 a.m.' }] }, t.leaf).came).toBe('You stopped short of the mill.');
+  }, 20000);
   // Nor is the place told whole again for a menu of it opened and shut (Trade, then Back: s0's shrine three times).
   it('is not made again by a menu of the place opened and shut, and is by a look asked for', async () => {
     const t = await Tiny.start(`

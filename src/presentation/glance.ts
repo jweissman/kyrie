@@ -13,7 +13,6 @@ import { LeadsOn } from './leads-on';
 import { LedAgain } from './led-again';
 import { LedPages } from './led-pages';
 import { LedUnchosen } from './led-unchosen';
-import { Introduced } from './introduced';
 import type { Leaf, Told } from './narrator';
 import { Offers } from './offer';
 import { PlayerFrame } from './player-frame';
@@ -110,14 +109,17 @@ export class Glance {
   // of it (its legs are the journey's own part of the telling: OR-2081; "You are weary" alone had not said that the
   // place pressed for was not come to: OR-11211).
   // Why it stopped is not said again over a page that tells it (Gatesend's thanks, told at its green itself).
-  static came(glance: View, travel: { to: string; arrived: boolean; stopped?: string;
+  // Known by the rule whose words it is (by), where a line is made from it: the warning a journey stops at is told
+  // under it with their name gone into "They" (OR-11699).
+  static came(glance: View, travel: { to: string; arrived: boolean; stopped?: string; by?: string;
     legs: { place: string; at: string }[] }, leaf?: Pick<Leaf, 'situation' | 'changed' | 'exchange'>): View {
-    const last = travel.legs.at(-1), { to, stopped } = travel; if (!last) { return glance; }
-    const lines = [...leaf?.situation ?? [], ...leaf?.changed ?? [], ...leaf?.exchange?.lines.map(l => l.text) ?? []];
+    const last = travel.legs.at(-1), { to, stopped, by } = travel; if (!last) { return glance; }
+    const told = [...leaf?.situation ?? [], ...leaf?.changed ?? [], ...leaf?.exchange?.lines.map(l => l.text) ?? []].join(' ');
+    const drawn = !!by && !!leaf?.exchange?.lines.some(l => l.source === by);
     const via = [...new Set(travel.legs.slice(0, -1).map(l => l.place))].slice(-2);
     // The hour ends with its own stop ("1:32 p.m."), and is not given a second ("1:32 p.m..").
     const at = last.at.replace(/\.$/, ''), came = travel.arrived ? `${via.length ? `By ${via.join(' and ')}, to` : 'To'} ${to}: ${at}.`
-      : stopped ? `You stopped short of ${to}.${lines.some(l => Introduced.tells(l, stopped)) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
+      : stopped ? `You stopped short of ${to}.${drawn || told.includes(stopped) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
     return { ...glance, came };
   }
   // The company's state, said only when something is wrong: who is low or down, in words and never as a count (the

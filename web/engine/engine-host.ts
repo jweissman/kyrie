@@ -316,7 +316,7 @@ export class EngineHost {
     const to = plan?.name ?? Travel.named(session.campaign, destination) ?? 'where you set out for';
     const travel = { to, arrived: done.arrived, legs, ...done.stopped ? { stopped: done.stopped } : {} };
     // The journey is one line of the glance where it ends; its legs stay with the place's full telling.
-    const glance = frame.leaf.glance && Glance.came(frame.leaf.glance, travel, frame.leaf);
+    const glance = frame.leaf.glance && Glance.came(frame.leaf.glance, { ...travel, ...Travel.why(done) }, frame.leaf);
     // Its question asked again over the glance as it now is, and the journey made (what the scene tells: SceneTold).
     return this.asked(glance ? { ...frame, leaf: { ...frame.leaf, glance }, travel } : { ...frame, travel });
   }

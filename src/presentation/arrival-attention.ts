@@ -36,8 +36,10 @@ export type AttentionReason =
   // payoff (spoils, a sale, a lesson), someone who would join, a marvel, a sign, a thing not yet looked at.
   | 'threat' | 'warning' | 'answer' | 'aim' | 'payoff' | 'companion' | 'wonder' | 'sign' | 'unlooked';
 // requiresDecision: whether the journey stops here. stop: in the words the page shows under where it stopped; passed:
-// what came on the leg and asked nothing, in the words a stop would have said.
-export interface Attention { requiresDecision: boolean; reasons: AttentionReason[]; stop?: string; passed?: string }
+// what came on the leg and asked nothing, in the words a stop would have said. by: the rule whose words the stop is, as
+// the line told of them names it (ExchangeLine.source).
+export interface Attention { requiresDecision: boolean; reasons: AttentionReason[]; stop?: string; by?: string;
+  passed?: string }
 
 // What the attention reads of the rows: the frame's whole, or the rows of the schemas its reasons read
 // (AttentionReads); what each is done to (PlayerFrame.bound), and each by its command, the first (PlayerFrame.row).
