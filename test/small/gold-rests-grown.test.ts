@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import { LevelEarned } from '../support/level-earned';
 import { Tiny } from '../support/tiny';
 import { GoldBreach } from '../support/gold-breach';
 import { AimGrown } from '../../src/presentation/aim-grown';
-import { Advancement } from '../../src/rules/advancement';
-import type { CreatureStore } from '../../src/creature-store';
 
 // A level earned is taken at the next night under a roof, and nothing had led to one (OR-11141): kite's warrior had the
 // second level's experience by her thirty-third move, went by the inn twice, and stood before what was beyond her,
@@ -36,13 +35,7 @@ class Grown {
   }
   // who: which of the company has the second level's experience, the one who plays first.
   static earned(t: Tiny, who = 0): Tiny {
-    const c = t.campaign, lease = (c as unknown as { creatures: CreatureStore }).creatures
-      .acquire([c.readout.partyIds[who]!]);
-    try {
-      lease.creatures[0]!.state.experience = Advancement.threshold(2);
-      lease.commit(lease.creatures);
-    } finally { lease.release(); }
-    c.refreshProjection();
+    LevelEarned.by(t.campaign, who);
     return t.look(true);
   }
 }

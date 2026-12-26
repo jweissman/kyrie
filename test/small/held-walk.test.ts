@@ -6,6 +6,7 @@ import { Pursuit } from '../../src/session/pursuit';
 import { Crossings } from '../support/crossings';
 import { HeldWalk } from '../support/held-walk';
 import { HonestPlayer } from '../support/honest-player';
+import { LevelEarned } from '../support/level-earned';
 import { TallyTown as T } from '../support/tally-town';
 import { Tiny } from '../support/tiny';
 import { Undertaken } from '../support/undertaken';
@@ -51,6 +52,25 @@ describe('an undertaking held to from the page', () => {
     expect(walk.lost).toMatchObject({ n: 0, place: 't__oak_taproom', follows: 't__vigil',
       by: 'held, in the Notes alone; the page follows t__vigil' });
     expect(walk.lost!.rows).toContain('*To the green');
+  }, 20_000);
+  // The perk a level brings is asked for first on every page until it is taken, before the aim's own row, and a led
+  // life held to never took one: the rest of it was read so.
+  it('is gone on with by a player who takes the perk the page asks for first, and by no other', async () => {
+    const taken = async (perks: boolean) => {
+      const t = await Tiny.start(`Place inn "the inn" is room indoors.
+  Company party "You" of 1 at inn. Initially Set quantity(party, gold) to 5.
+  Person keeper "Branwen" at inn { Profession priest. Peaceable. Offers lodging "a pallet by the fire" for 1 coin. }
+  Goal false.`, { horizon: ['services', 'needs', 'inhabitants'],
+        party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });
+      LevelEarned.by(t.campaign);
+      await t.perform(PlayerView.choices(t.campaign).find(r => r.choice.id.startsWith('take_lodging('))!.choice.id);
+      const player = Object.assign(new HonestPlayer(t.session), { perks });
+      const asks = () => t.look(true).glance.offer?.primary.filter(o => o.command?.startsWith('take_perk(')).length;
+      const asked = asks();
+      await player.step();
+      return [asked, asks()];
+    };
+    expect([await taken(true), await taken(false)]).toEqual([[3, 0], [3, 3]]);
   }, 20_000);
   it('tells a wait and a bar, each with its reason, from words that say only that nothing goes on', () => {
     const kept = (said: string) => Undertaken.told(said).kept;

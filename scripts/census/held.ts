@@ -33,7 +33,10 @@ export class Held {
   readonly undertaken: HeldTo[] = [];
   moves = 0;
   stopped: string | undefined;
-  private constructor(s: ConstructorParameters<typeof HonestPlayer>[0]) { this.h = new HonestPlayer(s); }
+  private constructor(s: ConstructorParameters<typeof HonestPlayer>[0]) {
+    this.h = new HonestPlayer(s);
+    this.h.perks = true;
+  }
   static async life(seed: string, calling: string, moves: number, most: number): Promise<HeldLife> {
     const { s } = await FirstHour.made(calling, undefined, seed), held = new Held(s);
     while (held.moves < moves && s.campaign.running && !held.stopped) {

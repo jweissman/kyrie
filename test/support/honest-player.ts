@@ -36,6 +36,10 @@ export class HonestPlayer {
   // none, and the page's own lead is taken.
   static readonly urgent: ReadonlySet<Promoted['why']> = new Set(['helpless', 'dark', 'answer', 'danger', 'warned']);
   holds?: (acts: readonly Promoted[]) => Promoted | undefined;
+  // Whether they take the perk the page asks for as the first of its rows (PerkAsked), as whoever reads them would:
+  // left be, it is asked for on every page after, before the aim's own row, and the rest of a life was read so (the led
+  // lives held to, 26 December). The walks pinned by what they are led to leave it.
+  perks = false;
   // passes: the rows this player leaves be, by their choice (an aim offered that they would rather not take up).
   // nth: which they take where the page leads with several ends of a story and with none of them first (OR-11112),
   // or with several answers to one who asks.
@@ -62,6 +66,12 @@ export class HonestPlayer {
   // Takes the page's lead, once; false when the page leads with nothing new.
   async step(): Promise<boolean> {
     this.arrived = undefined;
+    const perk = this.perks ? this.g.glance.offer?.primary.find(o => o.command?.startsWith('take_perk(')) : undefined;
+    if (perk?.command) {
+      this.log.push(`  perk: ${perk.label}`);
+      await this.perform(perk.command);
+      return true;
+    }
     const g = this.g, lead = this.lead, here = this.s.campaign.world.one('at', 'party') ?? '';
     const opened = lead && !lead.command ? this.opened(lead.choice) : undefined;
     // The same lead at the same place a third time, nothing having happened between (LedAgain's mark): the page has
