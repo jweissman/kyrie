@@ -65,7 +65,7 @@ describe('the Encyclopedia of Imbar', () => {
     expect(magic).toContain('<span class="label">Effect</span>');
     const charm = /<article class="item entry" id="ability-charm">[^]*?<\/article>/.exec(magic)![0];
     expect(charm).toContain('<dt>Saving throw</dt> <dd>Charm (DC');
-    expect(charm).toContain('<dt>Duration</dt> <dd>3 turns</dd>');
+    expect(charm).toContain('<dt>Duration</dt> <dd>600 turns at the first casting level, 6000 turns at the tenth</dd>');
     expect(charm.indexOf('class="seen"')).toBeLessThan(charm.indexOf('class="statblock"'));
     expect(charm.indexOf('class="statblock"')).toBeLessThan(charm.indexOf('class="rules'));
 

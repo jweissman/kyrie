@@ -21,7 +21,7 @@
     Resolve check(actor, lockwork, dc_fair).
     On success { Retract state({id}, sealed). Assert state({id}, open). Assert {id}_picked(). }
     On failure { Assert {id}_picked(). Assert strikes({id}_cold, actor). }
-    Result "A click. The lid rises.".
+    Result "You find a catch. It turns. The lid rises.".
     Otherwise "The catch sticks. Frost bites your fingers.".
   }
 --- right
@@ -203,7 +203,7 @@
   Hazard {id}_blast "the blast" means "Deal ({harm}) fire damage to ally unless dexterity save against (12).".
   Thing {id} {!label} at {room} {
     State primed {!seen}.
-    State made_safe "{called} lies split beside its fuse.".
+    State made_safe "{called} lies in two halves beside its fuse.".
     State gone_off "The blast blackened the floor.".
   }
   Action {id}_draw(actor: group) "Draw the fuse of {the}" {
@@ -214,7 +214,7 @@
     On success { Assert state({id}, made_safe). }
     On failure { Assert state({id}, gone_off). Assert strikes({id}_blast, actor). }
     Result "You ease the fuse free.".
-    Otherwise "A spark. Then {the} explodes.".
+    Otherwise "A spark. Then {the} goes off.".
   }
   // Its safety said in what its row has room for (OR-11569: "Set the blasting charge off", the rest cut). Whoever else is
   // in the room is caught in it, and the page says so (OR-11587: rats beside it had not stirred).
@@ -232,7 +232,7 @@
       and at(?g, {room}) and able(?g) and not company(?g).
     Time 1.
     On success { Assert state({id}, gone_off). Assert strikes({id}_blast, ?g). }
-    Result "From outside, you strike it with a stone. It springs beside them.".
+    Result "From outside, you strike it with a stone. It goes off beside them.".
   }
 --- vessel
   Hazard {id}_drain "the cold of the vessel" means "Deal ({harm}) necrotic damage to ally unless constitution save against (12).".

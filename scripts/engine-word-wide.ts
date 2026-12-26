@@ -131,7 +131,6 @@ export class EngineWordWide {
     ['src/campaign/clock-shift.ts', /prefix/, 'namespace'],
     ['src/campaign/company-choices.ts', /slice\(0, 3\)/, 'typed-in'],
     ['src/counted.ts', /./, 'agreement'],
-    ['src/campaign/creature-facts.ts', /enem/, 'catalog-words'],
     ['src/campaign/creature-facts.ts', /temper_words_/, 'kind-by-name'],
     ['src/campaign/engagement.ts', /__arrives/, 'kind-by-name'],
     ['src/campaign/environment.ts', /temper_/, 'kind-by-name'],

@@ -190,6 +190,8 @@ export class EngineWordFamilies {
     ['src/campaign/staged-situations.ts', /search\(pattern\)/, 'kyr-syntax'],
     ['src/campaign/story-casts.ts', /Module\\s/, 'kyr-syntax'],
     ['src/campaign/venturing-surveys.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/rules/amounts.ts', /const half =|!.*test\(half\[1\]/, 'typed-in'],
+    ['src/presentation/mechanics-text.ts', /test\(d\.expression\)/, 'catalog-words'],
     ['src/rules/amounts.ts', /\\d\+\$/, 'typed-in'],
     ['src/rules/positions.ts', /this\.line\.indexOf/, 'id-lists'],
     ['src/session/checkpoint-store.ts', /test\(name\)/, 'typed-in'],

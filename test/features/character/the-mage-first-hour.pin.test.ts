@@ -4,7 +4,7 @@ import { Tiny } from '../../support/tiny';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › The mage's first hour (the owner, 28
 // November, "really dialing things back": a human of four callings; register OR-2090). Under the fallen stones the
 // way down is dark, and a mage needs no candle: Light, the spell every mage learns as an apprentice, is cast out of a
-// fight on whoever is to carry it, from one of the day's two first-level slots, and the dark is no longer the
+// fight on whoever is to carry it. A cantrip leaves the first-level slots ready and the dark is no longer the
 // company's. A warrior has no such spell to cast. On the kernel, care and the canon (the spells), in a fragment.
 const world = [
   'Place s "the stair under the fallen stones" is room underground.',
@@ -16,13 +16,13 @@ const lit = (t: Tiny) => t.campaign.fighters[0]!.statuses.some(x => x.id === 'li
 // The row as a company of one says it ("Cast Light"; with others beside, "Cast Light on yourself").
 const light = (t: Tiny) => t.journey.choices().map(c => c.label).filter(l => /^Cast Light/.test(l));
 describe('Character › The mage\'s first hour', () => {
-  it('casts Light in the dark out of a fight, from a first-level slot, and the company sees', async () => {
+  it('casts Light as a cantrip in the dark and keeps a first-level slot ready', async () => {
     const t = await Tiny.start(world, { party: as('mage'), horizon: ['care', 'canon'] });
     expect(lit(t)).toBe(false);
     expect(light(t)).toEqual(['Cast Light']);
     const slots = t.campaign.fighters[0]!.slots![0]!;
     await t.play('Cast Light');
-    expect(t.campaign.fighters[0]!.slots![0]).toBe(slots - 1);
+    expect(t.campaign.fighters[0]!.slots![0]).toBe(slots);
     expect(lit(t)).toBe(true);
   });
   it('offers a warrior no spell to see by', async () => {
