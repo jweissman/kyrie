@@ -90,7 +90,7 @@ export class EngineWordWide {
     ['src/presentation/told-search.ts', /rations/, 'kind-by-name'],
     ['src/presentation/typography.ts', /./, 'shaping'],
     ['src/presentation/undertakings.ts', /_sought/, 'kind-by-name'],
-    ['src/presentation/way-names.ts', / of /, 'shaping'],
+    ['src/presentation/way-names.ts', / of |exec\(said\)|test\(first\)|startsWith\(first\)/, 'shaping'],
     ['src/presentation/way-past.ts', /exit\.endsWith/, 'row-ids'],
     ['src/presentation/words.ts', /\^Day/, 'own-words-back'],
     ['src/presentation/words.ts', /\$\{(t|w)\}|whose/, 'shaping'],
