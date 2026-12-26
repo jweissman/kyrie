@@ -1,59 +1,73 @@
 import type { Fighter } from '../model';
 import type { ArenaAbility, Effect, Target } from 'kyr-lang';
 import { Effecting } from './effecting';
+import type { Modifiers } from './modifiers';
+import type { Reach } from './reach';
 import { FighterBody } from './fighter-body';
 import { ActorValues } from './actor-values';
 import { Conditions } from '../ports/conditions';
 
-// Whom each kind of target comes to for one actor as the fight stands, and their ids.
-export type Reached = Map<Target, { all: Fighter[]; ids: ReadonlySet<string> }>;
+type Effects = ArenaAbility['effects'];
 export class Targeting {
+  static candidates(target: Target, actor: Fighter, fighters: Fighter[]): Fighter[] {
+    const own = Effecting.given.modifiers(actor);
+    return fighters.filter(f => Targeting.comes(target, actor, f, own));
+  }
+  // Whether one is among those a kind of target comes to for an actor (own: the actor's modifiers).
   // A creature whose allegiance has changed (Orsino's charm) sees its own side as the enemy and the other as friends;
   // to everyone else it is still on the side it began on.
-  static candidates(target: Target, actor: Fighter, fighters: Fighter[]): Fighter[] {
-    const own = Effecting.given.modifiers(actor), turned = !!own.changeAllegiance, sees = !!own.seeInvisible;
+  private static comes(target: Target, actor: Fighter, f: Fighter, own: Modifiers): boolean {
     // What the act names and the place (it, here) are no one in a fight: an ability aimed only so is not offered there.
-    if (target === 'it' || target === 'here') { return []; }
-    const enemy = target === 'enemy' || target === 'enemies' || target === 'random enemy' || target === 'random enemies';
+    if (target === 'it' || target === 'here') { return false; }
     // Itself is itself, whatever it is under: looked for first, and no one else's conditions read.
-    if (target === 'self') { return fighters.filter(f => f.id === actor.id && f.hp !== 0); }
-    return fighters.filter(f => {
-      const friend = (f.team === actor.team) !== turned;
-      if (target === 'dead ally') { return f.hp === 0 && friend; }
-      if (f.hp === 0) { return false; }
-      // One out of reach (Orsino's untargetable: invulnerable, mazed, time-walking) is aimed at by no one but itself.
-      // Orsino lets whoever aims at it save to reach it after all; Kyr's is beyond reach while it lasts.
-      if (f.id !== actor.id && Effecting.given.modifiers(f).untargetable) { return false; }
-      if (target === 'creature') { return true; }
-      if (target === 'all') { return true; }
-      // The one foe gone for is never one unseen (Orsino's invisible), unless the invisible are seen; what falls on
-      // every foe falls on them too.
-      if (target === 'enemy' && !friend && !sees && Effecting.given.modifiers(f).invisible) {
-        return false;
-      }
-      return enemy ? !friend && f.id !== actor.id : friend || f.id === actor.id;
-    });
+    if (target === 'self') { return f.id === actor.id && f.hp !== 0; }
+    const friend = (f.team === actor.team) !== !!own.changeAllegiance;
+    if (target === 'dead ally') { return f.hp === 0 && friend; }
+    if (f.hp === 0) { return false; }
+    // One out of reach (Orsino's untargetable: invulnerable, mazed, time-walking) is aimed at by no one but itself.
+    // Orsino lets whoever aims at it save to reach it after all; Kyr's is beyond reach while it lasts.
+    if (f.id !== actor.id && Effecting.given.modifiers(f).untargetable) { return false; }
+    if (target === 'creature' || target === 'all') { return true; }
+    if (!Targeting.hostile.has(target)) { return friend || f.id === actor.id; }
+    // The one foe gone for is never one unseen (Orsino's invisible), unless the invisible are seen; what falls on
+    // every foe falls on them too.
+    if (target === 'enemy' && !friend && !own.seeInvisible && Effecting.given.modifiers(f).invisible) { return false; }
+    return !friend && f.id !== actor.id;
   }
-  // Whom each of an ability's effects can be aimed at, of the kind it needs when the whole ability needs one (charm on
-  // people, turn undead on the dead), by id; none if any reaches no one, when the ability is not offered at all.
+  private static readonly hostile: ReadonlySet<Target> = new Set(['enemy', 'enemies', 'random enemy', 'random enemies']);
+  // The kind each of an ability's effects needs of whom it falls on, where every one of them needs one (charm on
+  // people, turn undead on the dead).
+  private static kinds(effects: Effects): boolean { return effects.every(effect => effect.targetTrait); }
+  // Whom an ability can be aimed at: each its aimed effects could all fall on, of the kind they need when the whole
+  // ability needs one; none if any of its effects reaches no one, when the ability is not offered at all. undefined
+  // where it is aimed at nobody (Positions.aims).
   // Reckoned once an ability: it had been reckoned again for every fighter weighed as a target, most of the time a
-  // forecast's trials spent (OR-114). known: whom each kind of target comes to for this actor as the fight stands,
-  // for one who asks of ability after ability (FightOptions), so that each is worked out once for them all.
-  static reach(effects: ArenaAbility['effects'], actor: Fighter, fighters: Fighter[],
-    known: Reached = new Map()): Map<ArenaAbility['effects'][number], ReadonlySet<string>> | undefined {
-    const kind = effects.every(effect => effect.targetTrait), reach = new Map<ArenaAbility['effects'][number], ReadonlySet<string>>();
+  // forecast's trials spent (OR-114).
+  static aimed(effects: Effects, reach: Reach): readonly Fighter[] | undefined {
+    const kind = Targeting.kinds(effects);
+    let aimed: readonly Fighter[] | undefined;
     for (const effect of effects) {
-      let whom = known.get(effect.target);
-      if (!whom) {
-        const all = Targeting.candidates(effect.target, actor, fighters);
-        known.set(effect.target, whom = { all, ids: new Set(all.map(f => f.id)) });
-      }
-      const ids = !kind ? whom.ids
-        : new Set(whom.all.filter(f => Targeting.bears(f, effect.targetTrait!)).map(f => f.id));
-      if (!ids.size) { return undefined; }
-      reach.set(effect, ids);
+      const all = reach.of(effect.target), whom = kind ? all.filter(f => Targeting.bears(f, effect.targetTrait!)) : all;
+      if (!whom.length) { return []; }
+      if (Targeting.selected(effect.target)) { aimed = aimed?.filter(f => whom.includes(f)) ?? whom; }
     }
-    return reach;
+    return aimed;
+  }
+  // Whether one in particular is among them, read of that one alone: a fight asks it of every blow meant after every
+  // act, and had worked out whom each could be aimed at to answer it. undefined where it is aimed at nobody.
+  static aimable(effects: Effects, actor: Fighter, target: Fighter, fighters: Fighter[]): boolean | undefined {
+    const by = { actor, own: Effecting.given.modifiers(actor), kind: Targeting.kinds(effects) };
+    let aimed: true | undefined;
+    for (const effect of effects) {
+      if (Targeting.selected(effect.target)) {
+        if (!Targeting.falls(effect, target, by)) { return false; }
+        aimed = true;
+      } else if (!fighters.some(f => Targeting.falls(effect, f, by))) { return false; }
+    }
+    return aimed;
+  }
+  private static falls(effect: Effect, f: Fighter, by: { actor: Fighter; own: Modifiers; kind: boolean }): boolean {
+    return Targeting.comes(effect.target, by.actor, f, by.own) && (!by.kind || Targeting.bears(f, effect.targetTrait!));
   }
   // Whether a creature is of the kind an effect wants (the SRD's "one animal", "one humanoid", "undead"): a trait it
   // bears, or its body's kind or type (a wolf is an animal and a beast, though no trait says so: Orsino's Hold Animal

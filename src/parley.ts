@@ -26,11 +26,11 @@ export class Parley {
   // Whether the other side would hear it: each of them standing a thinking creature, and the fight gone against them.
   static heard(catalog: ItemCatalog, fighters: readonly Fighter[], departed: number, bout: boolean): boolean {
     const foes = fighters.filter(f => f.team !== 'fighters' && !f.summoner), standing = foes.filter(f => f.hp > 0);
-    if (bout || !standing.length || !standing.every(f => this.thinking(catalog, f))) { return false; }
+    if (bout || !standing.length || !(departed > 0 || standing.length < foes.length
+      || standing.every(f => f.hp <= f.maxHp / 2)) || !standing.every(f => this.thinking(catalog, f))) { return false; }
     // And in a tongue they speak: each of them shares one with someone of the company standing (Draconic, to kobolds).
     const ours = new Set(fighters.filter(f => f.team === 'fighters' && f.hp > 0).flatMap(f => this.tongues(catalog, f)));
-    if (!standing.every(f => this.tongues(catalog, f).some(t => ours.has(t)))) { return false; }
-    return departed > 0 || standing.length < foes.length || standing.every(f => f.hp <= f.maxHp / 2);
+    return standing.every(f => this.tongues(catalog, f).some(t => ours.has(t)));
   }
   // The tongues a fighter speaks (OR-2632): its people's or its kind's (Ancestry.tongues, Species.tongues: Common where
   // none is said), and any it has learnt (a tongue's trait: tongue_draconic). A tongue is knowledge its holder has.
