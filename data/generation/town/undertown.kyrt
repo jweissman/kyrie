@@ -828,7 +828,7 @@
   }
   Rule {t}_u_spiders_cleared when not able({t}_u_spiders) and not {t}_u_done({t}_u_spiders_job) { Assert {t}_u_done({t}_u_spiders_job). }
   // The town answers it: with the spiders gone the Hobb boy is let out again, and goes back to the quarry with a ferret.
-  Relation {t}_u_hobb_out().
+  Relation {t}_u_hobb_out() private.
   Rule {t}_u_hobb_lets_out when {t}_u_done({t}_u_spiders_job) and not at(party, {innkeeperat}) and not {t}_u_hobb_out() { Assert {t}_u_hobb_out(). Retract at({t}_u_hobb, {innkeeperat}). Assert at({t}_u_hobb, {t}_u_pit). }
   Observe {t}_u_hobb_ferreting near {t}_u_hobb as sign when {t}_u_hobb_out() "Dannel Hobb is at the foot of the pit with a ferret inside his coat. He goes into the adit as far as the daylight reaches, and comes out again, pleased with himself.".
   // Toward where the spiders are, the gallery past the adit: toward the adit, the gold had led back out of the
