@@ -15,8 +15,8 @@ const shop = (gold: number) => `
   Action find_purse(actor: group, site: place) "Pick up the purse" at shop { On success { Increase quantity(actor, gold) by 20. } }
   Initially Set quantity(party, gold) to ${gold}.
   Goal false.`;
-const asked = async (gold: number) => {
-  const t = await Tiny.start(shop(gold), { horizon: ['conflict'], party: [{ name: 'Oswy', raceId: 'human', classId: 'warrior' }] });
+const asked = async (gold: number, more = '', horizon: string[] = []) => {
+  const t = await Tiny.start(shop(gold) + more, { horizon: ['conflict', ...horizon], party: [{ name: 'Oswy', raceId: 'human', classId: 'warrior' }] });
   await t.play('Talk to Fendrel');
   return t.perform('t__come');
 };
@@ -32,4 +32,14 @@ it('is told what they will come for where the purse is short of it, and is asked
 it('is told nothing of it where the coin is there, the asking standing in their talk', async () => {
   const t = await asked(30);
   expect([told(t), t.journey.offers(join)]).toEqual([[], true]);
+});
+// A dealer keeps coin in the house, and has it again by morning (belongings.kyr's purse). Come along, they keep none
+// apart from the company's: Cillian of Valestead hired out of his shop, the first night slept after had stopped the
+// game (s12's mage led a hundred moves, 26 December).
+it('keeps no purse of a house they have left, and the company sleeps on', async () => {
+  const t = await asked(30, '\n  Initially Assert buysValuables(fendrel). Initially Set purse(fendrel) to 400.',
+    ['belongings']);
+  await t.play(join);
+  for (const until of ['wait_for_dark', 'wait_for_light', 'wait_for_dark']) { await t.perform(until); }
+  expect(t.world.related('travelsWith').map(r => r.args)).toEqual([['t__fendrel', 'party']]);
 });
