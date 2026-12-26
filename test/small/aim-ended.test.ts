@@ -45,6 +45,27 @@ describe('an aim ended, written out and by its names', () => {
     });
   }
 });
+// Another taken up while the first may still be done: no act ended it, so nothing is said of it nor kept; and taken up
+// again it is led as it was, and met (the review of 26 December, DR-471).
+describe('an aim set aside for another, and taken up again', () => {
+  for (const [how, aim] of Object.entries(spelt)) {
+    it(`is as it was, and is met (${how})`, async () => {
+      const t = (await Tiny.start(beacon(aim).replace('Goal false.', `Objective rest when not rested() toward gate
+        "Rest at the gate.". Relation rested(). Goal false.`), { horizon: ['services', 'needs', 'probing'] })).follow('signal');
+      const led = () => t.look().glance.acts.filter(a => a.continues).map(a => a.label);
+      const first = led();
+      expect(first).toEqual(['Light the beacon']);
+      const kept = t.campaign.history.length;
+      t.follow('rest');
+      expect([t.campaign.history.length, (t.screen.aims ?? []).map(a => a.id).sort()])
+        .toEqual([kept, ['t__rest', 't__signal']]);
+      t.follow('signal');
+      expect(led()).toEqual(first);
+      await t.perform(PlayerView.choices(t.campaign).find(c => c.choice.name === 'Light the beacon')!.choice.id);
+      expect(ended(t)).toEqual([['t__signal', 'met', 't__lit(t__leads)']]);
+    });
+  }
+});
 // Two steps of one errand, each an aim for the same end: the first is led on to the second, which is followed in its
 // place; nothing is lost by it, whatever the two are called (OR-12076; Dova Osei's favour in Tethys had read "Your aim
 // is past doing" as she was spoken to).

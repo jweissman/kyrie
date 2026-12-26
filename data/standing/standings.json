@@ -37,8 +37,8 @@
     {
       "id": "aristocrat",
       "name": "Aristocrat",
-      "line": "Ten thousand coin, a known name, and a debt.",
-      "say": "Your house's name opens doors and its coin buys widely. You were raised to be obeyed, not to fight: you hire those who do. On the fifth day its creditor calls for a hundred.",
+      "line": "Ten thousand coin, a known name, and most of it owed.",
+      "say": "Your house's name opens doors and its coin buys widely. You were raised to be obeyed, not to fight: you hire those who do. On the fifth day its creditor calls for nine thousand.",
       "known": 1,
       "calling": "noble",
       "facts": [
@@ -46,7 +46,7 @@
         ["Calling", "None: a house. Others fight and delve for you, for coin"],
         ["Carries", "A dagger, and the purse that hires the rest"],
         ["Known to", "The town's people know your house"],
-        ["Owes", "100 coin to the house's creditor, called on the fifth day. Unmet, the house's name is lost"],
+        ["Owes", "9,000 coin to the house's creditor, called on the fifth day. Unmet, the house's name is lost"],
         ["Beneath you", "Hiring on, and working for your keep"],
         ["Reaches", "Every undertaking"]
       ]

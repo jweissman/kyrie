@@ -81,7 +81,10 @@ describe('a check tried once', () => {
   it('says on its row the hours a try that may fail takes, once, and nothing of the minutes of a short one', async () => {
     const slow = yard(false).replace(/}\s*$/, `}
       Action count(actor: group, site: place) "Work out the teeth of the wheel" { Requires able(actor) and at(actor, site).
-        Time 2 hours. Resolve check(actor, lore, dc_fair). Result "Forty-two.". Otherwise "It will not come out even.". }`);
+        Time 2 hours. Resolve check(actor, lore, dc_fair). Result "Forty-two.". Otherwise "It will not come out even.". }
+      Action lesson(actor: group, site: place) "Pay Hild 2 coin to teach you to read the wheel" { Requires able(actor) and at(actor, site) and quantity(actor, gold) >= 2.
+        Time 1 hour. On success { Decrease quantity(actor, gold) by 2. } Result "She shows you.". }
+      Initially Set quantity(party, gold) to 3.`);
     const t = await Tiny.start(slow, { party, horizon: [], pages: true });
     const frame = { screen: t.screen, leaf: t.leaf } as unknown as Frame;
     const { rows, depths } = MenuTree.question(frame, { kind: 'place' }).place!;
@@ -91,6 +94,10 @@ describe('a check tried once', () => {
     expect(drawn.find(r => r.label.startsWith('Work'))).toMatchObject({ price: '2h · unlikely' });
     expect(drawn.find(r => r.label.startsWith('Work'))!.say ?? '').not.toMatch(/2h|unlikely/);
     expect(drawn.filter(r => r.label.startsWith('Plead')).map(r => r.price)).toEqual(['unlikely', 'unlikely']);
+    // What is paid for says its hour beside its coin, where nothing of it can fail (OR-12071: a lesson's was not said).
+    const all = [rows, ...Object.values(MenuTree.question(frame, { kind: 'place' }).lenses ?? {})
+      .flatMap(l => Object.values(l.levels).map(v => v.rows))].flat();
+    expect(all.find(r => r.label.startsWith('Pay Hild'))).toMatchObject({ costs: 2, spends: 60 });
   });
   // The same of a row made anew for a page or a lens, which had held the act's words and command alone.
   it('says what a press takes on a page and in a lens too, where the act is a thing\'s', async () => {

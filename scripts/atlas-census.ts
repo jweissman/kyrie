@@ -52,11 +52,13 @@ export class AtlasCensus {
   // is, before what the old folk say; the witness's word, told as told, is held to its grounds with the rest.
   // Re-premised 26 December (DR-441): the talk opens with the matter in the town, for the drover's red dragon is told
   // on it; so the map by the door is asked of, and the bell after the barrow and what the old folk say of it.
+  // And again that day (OR-11795): the talk opens with what the old folk say, and the matter of the town, which Finnan
+  // has to give, stands first until it is asked; the barrow after it.
   static readonly steps: readonly string[] = ['Talk to Samwise', 'Ask what the matter is',
     'Take your leave', 'Take up this aim', 'To the landing at Streamhold', "To Finnan's house",
     'Talk to Finnan', 'Say you are going up to the old stones', 'Say you know no one here',
-    'Ask who drew the map', 'Ask about the barrow', 'Ask Finnan to go on', 'Ask Finnan to go on',
-    'Ask what the old folk say', 'Ask Finnan to go on', "Ask about the shrine's bell",
+    'Ask who drew the map', 'Ask what the matter is', 'Ask about the barrow', 'Ask Finnan to go on',
+    'Ask Finnan to go on', "Ask about the shrine's bell",
     'Take your leave', 'Talk to Thea', 'Ask Thea to join',
     'Take your leave', 'To the landing at Streamhold', "To Levan's store", 'To the landing at Streamhold',
     'Into the old woods above Streamhold',
@@ -75,16 +77,33 @@ export class AtlasCensus {
       let frame = await host.handle({ kind: 'set-out', rolled: true, opening: 'none' }) as Frame;
       this.read(frame, 0, 'set out', out);
       for (const [n, step] of steps.entries()) {
-        const row = this.rows(frame).rows.find(r => r.label.startsWith(step));
+        frame = await this.turned(host, frame, { step, n, out });
+        const row = this.row(frame, step);
         if (!row) { throw new Error(`step ${n + 1}: no row "${step}" among ${this.labels(frame)}`); }
-        const command = row.command ?? row.id;
-        frame = await host.handle(command.startsWith('travel:') ? { kind: 'travel', destination: command.slice(7) }
-          : { kind: 'perform', command }) as Frame;
+        frame = await this.press(host, row);
         this.read(frame, n + 1, row.label, out);
         out.steps = n + 1;
       }
       return out;
     } finally { Grounds.mode = was; }
+  }
+  private static row(f: Frame, step: string) { return this.rows(f).rows.find(r => r.label.startsWith(step)); }
+  private static async press(host: EngineHost, row: Choice): Promise<Frame> {
+    const command = row.command ?? row.id;
+    return await host.handle(command.startsWith('travel:') ? { kind: 'travel', destination: command.slice(7) }
+      : { kind: 'perform', command }) as Frame;
+  }
+  // The question's pages turned until the step's row stands on one, each page's claims read as they are seen, as
+  // a careful player turns them.
+  private static async turned(host: EngineHost, from: Frame, at: { step: string; n: number; out: Walked }): Promise<Frame> {
+    let frame = from;
+    for (let pages = 0; pages < 5 && !this.row(frame, at.step); pages += 1) {
+      const more = this.row(frame, 'Something else…');
+      if (!more) { return frame; }
+      frame = await this.press(host, more);
+      this.read(frame, at.n, more.label, at.out);
+    }
+    return frame;
   }
   private static labels(f: Frame): string { return this.rows(f).rows.map(r => r.label).join(' | '); }
   // The question's rows and the leaves each one's mark is the fold of: at the place, or in a talk.

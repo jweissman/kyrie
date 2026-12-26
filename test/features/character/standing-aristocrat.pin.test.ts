@@ -11,8 +11,8 @@ import { TalkWay } from '../../support/talk-way';
 // game"; doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28); the feature map's
 // standing-start). On s0, the reference town, an
 // aristocrat sets out with ten thousand coin (the wealth chart: OR-7451), a name the town's three know, and the house's
-// debt: a hundred, called on
-// the fifth day. Plate bought off the dearer shelf and worn is what the fights strike at (the armour class a blow must
+// debt: nine thousand, called on the fifth day (a hundred until 26 December, which nobody with ten thousand could fail:
+// OR-12062). Plate bought off the dearer shelf and worn is what the fights strike at (the armour class a blow must
 // beat). Hiring on is beneath a house. The debt met, the purse pays it and the house stands; spent past it, the
 // creditor's man finds nothing, the house's name is lost, and the life is a commoner's, who can be taken on at the
 // store.
@@ -45,9 +45,7 @@ class Aristocrat {
       while (n('watch', 'clock') < 576) { await act('^To the landing'); await act('^To the shrine'); await act('^Take a pallet'); }
       await act('^To the landing');
     };
-    // The purse made so (Journey.coin): a house spent down past its debt, which the store's shelves no longer reach.
-    const spent = (coin: number) => { journey.coin(coin); s = r.said('look'); };
-    return { act, pack, n, holds, ac, nights, labels, spent, told: () => log.join(' ') };
+    return { act, pack, n, holds, ac, nights, labels, told: () => log.join(' ') };
   }
 }
 describe('Character › The aristocrat starts rich, with a clock running', () => {
@@ -67,17 +65,16 @@ describe('Character › The aristocrat starts rich, with a clock running', () =>
     expect(a.ac()).toBe(chain - 2);
     await a.nights();
     // The creditor's man paid from the purse: the house stands.
-    expect(a.told()).toMatch(/You count a hundred coin into it/);
-    expect(a.n('quantity', 'party', 'gold')).toBeLessThan(9900 - 99);
+    expect(a.told()).toMatch(/You count out nine thousand coin/);
+    expect(a.n('quantity', 'party', 'gold')).toBeLessThanOrEqual(900);
     expect(a.holds('stationOf', 'party', 'station_aristocrat')).toBe(true);
   }, 60_000);
   it('loses the house\'s name when the purse is spent past the debt, and can be taken on after', async () => {
     const a = await Aristocrat.start();
-    await a.act('^To the landing'); await a.act("^To Levan's store");
-    // At ten thousand coin no shelf spends a house down past its debt (the wealth chart, OR-7451; the debt's size is
-    // OR-7517): the purse is made what three dear suits had left of three hundred.
-    await a.act('plate mail'); a.spent(70);
-    expect(a.n('quantity', 'party', 'gold')).toBe(70);
+    await a.act('^To the landing'); await a.act("^To Finnan's house");
+    // One belt off the dearest shelf is enough.
+    await a.act('belt of giant strength');
+    expect(a.n('quantity', 'party', 'gold')).toBeLessThan(9000);
     await a.nights();
     expect(a.told()).toMatch(/your house is ruined/);
     expect([a.holds('stationOf', 'party', 'station_aristocrat'), a.holds('stationOf', 'party', 'station_commoner'),
