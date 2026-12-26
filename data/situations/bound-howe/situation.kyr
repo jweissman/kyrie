@@ -647,10 +647,13 @@ Module bound_howe "The Bound Howe" {
   Observe taproom_walkers at taproom when host_abroad() and not dark() "Someone has scratched a line of salt across the threshold of the taproom, and nobody will say who.".
 
   // ---- Aims.
-  Objective ridge_aim when knows(party, ridge_told) and day(clock) >= 3 and not been(party, lee) and not been(party, hearth) toward outside "A salvage crew is digging into a king's howe on the ridge above {outside}; the shire-reeve's clerk wants its torc; and an old woman keeps the dead's rest from a hearth to the north.".
-  Objective warden_aim when knows(party, warden_told) and not trusted(warden, party) toward hearth "An old woman keeps a fire on the ridge in sight of the howe. She knows what the dead will bear, and she wants salt.".
+  Objective ridge_aim when knows(party, ridge_told) and day(clock) >= 3 and not been(party, lee) and not been(party, hearth) toward outside "A salvage crew is digging into a king's howe on the ridge above {outside}; an old woman keeps the dead's rest from a hearth to the north.".
+  // Between the ridge and the king's door, where the page had led about the camp and the stones by nothing for twenty
+  // presses (OR-11795): the diggers' days are short, and the door is the other way in.
+  Objective door_aim when (been(party, lee) or been(party, hearth)) and crew_digging() and not state(face_wall, broken) until been(party, forecourt) toward forecourt "The diggers will be through the howe's flank within days. The king's own door is past the standing stones.".
+  Objective warden_aim when knows(party, warden_told) and not trusted(warden, party) toward hearth "The old woman at the fire on the ridge knows what the dead will bear, and she wants salt.".
   Objective levy_aim when knows(party, levy_told) and not levy_met(party) and not bound_broken(party) toward clerk "The shire-reeve's clerk will pay by the weight for the torc of the king of the howe, or for any torc of the Barrow-Kin.".
-  Objective howe_aim when been(party, forecourt) and not been(party, throne) toward forecourt "The king of the Barrow-Kin sits on his seat at the heart of the howe, with his sword across his knees. The way in is the great stone, the gallery, and the steps up.".
+  Objective howe_aim when been(party, forecourt) and not been(party, throne) toward forecourt "The king of the Barrow-Kin sits at the heart of the howe, his sword across his knees: past the great stone, along the gallery, up the steps.".
   Objective plan_aim when (knows(party, sketch_read) or knows(party, tally_read) or knows(party, plate_read)) and not knows(party, plan_whole) toward outside "Three hands drew the plan of the howe: the diggers' sketch, the warden's tally, the cairn's plate. Put them together.".
   Objective close_aim when been(party, throne) and not howe_kept(party) and not bound_broken(party) toward forecourt "Whatever was taken, shut the door behind you.".
   Objective report_aim when (holding(party, king_torc) or holding(party, kin_torc)) and not levy_met(party) toward clerk "Take the torc to the shire-reeve's clerk, who will pay by the weight.".
