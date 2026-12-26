@@ -1,0 +1,52 @@
+import type { Predicate, VocabularyContext } from 'kyr-lang';
+import { RegionGeography } from './region-geography';
+import { RegionRumours } from './region-rumours';
+import { RegionSites } from './region-sites';
+import type { Region, Site } from './region-writer';
+import { KyrTemplates } from './kyr-template';
+import { WrittenKyr } from './written-kyr';
+import text from '../../data/generation/works/homecoming.kyrt' with { type: 'text' };
+
+// What a work's end is answered by (OR-11793; DR-467). Its aim is to go and see, over in its far room, and nobody had
+// heard what was found there. Whoever of the nearest town told of the work now does (the hook its plan drew), or its
+// innkeeper; they pay for its makers' rich thing where it holds one, and know of the next. Its Kyr is the author's,
+// in data/generation/works/homecoming.kyrt.
+export class RegionHomecoming {
+  static readonly template = KyrTemplates.parse(text);
+  static work(region: Region, site: Site, at: { written: string[]; values: Record<string, string>;
+    taken: Record<string, string>; vocabulary: VocabularyContext }): string[] {
+    const { written, values } = at, w = site.id, { module } = WrittenKyr.of(written, at.vocabulary);
+    const aim = module.objectives?.find(o => o.id === `${w}_sought`), far = aim && this.far(aim.when);
+    if (!far) { return []; }
+    // The traveller of the next town, who may tell of it, is no one to come home to: gone on, or never met.
+    const told = module.actions.find(a => a.id === `${w}_hook`)?.speaker, town = `${values.town}_`;
+    const hearer = told?.startsWith(town) ? told : values.keeper!;
+    const wanted = module.entities.some(e => e.type === 'itemkind' && e.id === values.rich);
+    const near = this.near(region, site, at.taken), to = { w, far, hearer, town: values.town! };
+    return [...this.declared('told', { ...to, known: near.map(n => n.known).join(' '),
+      ...wanted ? { wanted: 'yes', rich: values.rich!, richname: values.richname!, price: values.richworth! } : {} }),
+    ...near.flatMap(n => this.declared('next', { ...to, ...n }))];
+  }
+  private static declared(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.declaredWhere(this.template, group, values, 'homecoming');
+  }
+  // The room an aim is over in: the one it says the company has not been to.
+  private static far(when: Predicate): string | undefined {
+    if (when.kind === 'and') { return this.far(when.left) ?? this.far(when.right); }
+    return when.kind === 'not' && when.value.kind === 'call' && when.value.name === 'been' ? when.value.args[1] : undefined;
+  }
+  // The two nearest other works an innkeeper would tell a newcomer of (RegionRumours.told), none a story has taken: the
+  // second is spoken of where the company has been to the first (s8's third tower was answered with its second).
+  private static near(region: Region, site: Site, taken: Record<string, string>): Record<string, string>[] {
+    const from = RegionGeography.spot(region, site.cell!);
+    const near = RegionRumours.told(region).filter(s => s.site !== site && s.site.work && !taken[s.site.id]
+      && s.site.cell !== undefined).map(s => ({ s,
+      d: Math.hypot(...RegionGeography.spot(region, s.site.cell!).map((v, i) => v - from[i]!)) }))
+      .sort((a, b) => a.d - b.d).slice(0, 2).map(n => n.s);
+    return near.map((s, i) => {
+      const next = s.site.id, open = `${i ? `been(party, ${near[0]!.site.id}) and ` : ''}not been(party, ${next})`;
+      return { next, n: String(i + 1), open, nextwhere: RegionSites.where(s, region),
+        known: `If ${open} { Assert knows(actor, ${next}_named). Assert knows(actor, ${next}_found). }` };
+    });
+  }
+}

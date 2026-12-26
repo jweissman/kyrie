@@ -101,12 +101,12 @@ Module hessel "The Banns at Hessel" {
     Says "'A chairman!' Mrs Cherrett's stick hits the floor so hard the pike rattles in its case. 'A chairman! My granddaughter, that I've brought up to be a lady, that I've had taught French and the harp! A man that carries people for ninepence!' She is scarlet. 'Ismay! Is it true?'".
     On discuss { Assert cherrettToldKit(cherrett). }
   }
-  Topic remind_navvy with cherrett "Remind Mrs Cherrett that at nineteen she went out of a window to a navvy with a shovel" when cherrettToldKit(cherrett) and knows(actor, navvy_story) and not cherrettBlessesKit(cherrett) and ismayStoodBy(ismay) and not gone(cherrett) once {
+  Topic remind_navvy with cherrett "Remind Mrs Cherrett that at nineteen she climbed out to a navvy" when cherrettToldKit(cherrett) and knows(actor, navvy_story) and not cherrettBlessesKit(cherrett) and ismayStoodBy(ismay) and not gone(cherrett) once {
     Says "There is a terrible silence. Mrs Cherrett looks at you; at the stuffed pike, as if for a second opinion; at Ismay, who has come and stood by your side with her ledger held against her chest like a shield. 'Is it true, girl?' says Mrs Cherrett again, quite quietly. 'Yes, Grandmother.' The old woman's face works. Then she begins to laugh: the laugh, the coal-scuttle laugh, the one that got her barred from the Rooms; it goes on and on, and she wipes her eyes with the pudding-cloth purse. 'A window,' she says. 'It was a ground-floor window. Josiah held the ladder anyway, the great fool, and carried me up the aisle at Wem like a sack of meal, with Father's dogs in the porch.' She holds out her hand to Ismay. 'Send for the boy,' she says. 'Send for him. And somebody write to that Wenlock woman and tell her I'm very sorry. No. Tell her I regret it.'".
     On discuss { Assert cherrettBlessesKit(cherrett). Retract kitDismissed(kit). Assert bannsWithdrawn(ebbas). Assert withdrawnByCherrett(ebbas). Increase softened(cherrett) by 1. }
   }
   Relation withdrawnByCherrett(place).
-  Topic remind_navvy_alone with cherrett "Remind Mrs Cherrett that at nineteen she went out of a window to a navvy with a shovel" when cherrettToldKit(cherrett) and knows(actor, navvy_story) and not cherrettBlessesKit(cherrett) and not ismayStoodBy(ismay) and not gone(cherrett) once {
+  Topic remind_navvy_alone with cherrett "Remind Mrs Cherrett that at nineteen she climbed out to a navvy" when cherrettToldKit(cherrett) and knows(actor, navvy_story) and not cherrettBlessesKit(cherrett) and not ismayStoodBy(ismay) and not gone(cherrett) once {
     Says "Mrs Cherrett's mouth opens and shuts. She looks at Ismay. 'Well? Is it true, girl?' And Ismay, who has said yes, Grandmother, to every question her grandmother has asked her for twenty-one years, says, white to the lips, 'No, Grandmother.' Mrs Cherrett sits back. 'There,' she says to you. 'Navvies. Windows. Mind your own business.'".
     On discuss { Assert ismayDenied(ismay). }
   }

@@ -41,7 +41,7 @@ Module gaunt "A Winter in Carth" {
     Says "The hands go still on the bars. 'She said that,' says Hern's voice. Then, a long while after: 'Once. Aye. A fishmonger's wife, and a week's fast, when I was fifteen. I was sorry all week. For her.' A cough. 'She was in the next pen. She'd remember.' Then, very quietly: 'If it's true, it's not giving in. Is it.'".
     On discuss { Assert hernHeardHawise(hern). Increase hernReasons(hern) by 1. }
   }
-  Topic gaol_live_love with hern "Tell Hern you would rather he lived, because one man can be sorry for another, and you are" when hernGaoled(hern) and saidLove(actor) and not toldToLive(hern) once {
+  Topic gaol_live_love with hern "Tell Hern you are sorry for him, and would rather he lived" when hernGaoled(hern) and saidLove(actor) and not toldToLive(hern) once {
     Says "Hern looks at you over his knees. 'You said on the road that one man being sorry for another is what love is,' he says. 'I've had that in my head ever since, and I can't get it out, and I've tried.' 'Well,' he says, when he has done, 'you're a dangerous person to walk forty miles with.' He scratches his foot. 'I'd thought I'd go out of the Gate of Ash like a man in a story. I'd thought that was the end of it.' He coughs. 'I've not thought about after. There's never been an after, for a proxy. You finish, you're paid, you go and stand in the next pen.'".
     On discuss { Assert toldToLive(hern). Increase hernReasons(hern) by 1. }
   }
@@ -49,11 +49,11 @@ Module gaunt "A Winter in Carth" {
     Says "Hern looks at you over his knees. 'You said on the road we owe the dead the finishing of what they were doing,' he says. 'Kell was kneeling. I'm walking. You'd have me finish walking, would you, and not stop at a gate.' 'Well,' he says, when he has done, 'you're a dangerous person to walk forty miles with.' He scratches his foot. 'I'd thought I'd go out of the Gate of Ash like a man in a story. I'd thought that was the end of it.' He coughs. 'I've not thought about after. There's never been an after, for a proxy. You finish, you're paid, you go and stand in the next pen.'".
     On discuss { Assert toldToLive(hern). Increase hernReasons(hern) by 1. }
   }
-  Topic gaol_live_chosen with hern "Tell Hern you would rather he lived, since neither of you is who you were on the road" when hernGaoled(hern) and saidChosen(actor) and not saidLove(actor) and not saidFinish(actor) and not toldToLive(hern) once {
+  Topic gaol_live_chosen with hern "Tell Hern to live: neither of you is who you were" when hernGaoled(hern) and saidChosen(actor) and not saidLove(actor) and not saidFinish(actor) and not toldToLive(hern) once {
     Says "Hern looks at you over his knees. 'Not who I was that morning, you said, at the Fork,' he says. 'And keep it anyway. I've been turning that over on this bed like a stone in my pocket.' 'Well,' he says, when he has done, 'you're a dangerous person to walk forty miles with.' He scratches his foot. 'I'd thought I'd go out of the Gate of Ash like a man in a story. I'd thought that was the end of it.' He coughs. 'I've not thought about after. There's never been an after, for a proxy. You finish, you're paid, you go and stand in the next pen.'".
     On discuss { Assert toldToLive(hern). Increase hernReasons(hern) by 1. }
   }
-  Topic window_live_love with hern_window "Tell Hern you would rather he lived, because one man can be sorry for another, and you are" when saidLove(actor) and not toldToLive(hern) once {
+  Topic window_live_love with hern_window "Tell Hern you are sorry for him, and would rather he lived" when saidLove(actor) and not toldToLive(hern) once {
     Says "'You said on the road that one man being sorry for another is what love is,' says the voice at the bars. 'I've had that in my head ever since, and I can't get it out, and I've tried.' Then: 'You're a dangerous person to walk with.' A long cough. 'I'd thought the Gate of Ash was the end of the story. Proxies don't get an after. I'll think about it. I'll think about it on the bed, on tiptoe.'".
     On discuss { Assert toldToLive(hern). Increase hernReasons(hern) by 1. }
   }
@@ -61,7 +61,7 @@ Module gaunt "A Winter in Carth" {
     Says "'You said on the road we owe the dead the finishing of what they were doing,' says the voice at the bars. 'Kell was kneeling. I'm walking. You'd have me finish walking, would you, and not stop at a gate.' Then: 'You're a dangerous person to walk with.' A long cough. 'I'd thought the Gate of Ash was the end of the story. Proxies don't get an after. I'll think about it. I'll think about it on the bed, on tiptoe.'".
     On discuss { Assert toldToLive(hern). Increase hernReasons(hern) by 1. }
   }
-  Topic window_live_chosen with hern_window "Tell Hern you would rather he lived, since neither of you is who you were on the road" when saidChosen(actor) and not saidLove(actor) and not saidFinish(actor) and not toldToLive(hern) once {
+  Topic window_live_chosen with hern_window "Tell Hern to live: neither of you is who you were" when saidChosen(actor) and not saidLove(actor) and not saidFinish(actor) and not toldToLive(hern) once {
     Says "'Not who I was that morning, you said, at the Fork,' says the voice at the bars. 'And keep it anyway. I've been turning that over on this bed like a stone in my pocket.' Then: 'You're a dangerous person to walk with.' A long cough. 'I'd thought the Gate of Ash was the end of the story. Proxies don't get an after. I'll think about it. I'll think about it on the bed, on tiptoe.'".
     On discuss { Assert toldToLive(hern). Increase hernReasons(hern) by 1. }
   }

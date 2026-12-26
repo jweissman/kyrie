@@ -139,21 +139,21 @@ Module ombra "The Book of Faces" {
   Discovery mg_lead_measure "The research follows Measure: a likeness is a promise kept to a measure; a mask can be made to fit, and an Office to fail to.".
   Discovery mg_lead_cost "The research follows Cost: a likeness is a face given; its price can be paid by one, or shared among many.".
   Action mg_lead_form "Follow Form: a likeness is a holding, taken and shown" at collegium_study {
-    Grave "A research has one lead. The other two understandings become footnotes, and the footnotes will not be cast.".
+    Grave "A research has one lead, and the other two become footnotes.".
     Requires mg_sources_known(actor) and not mg_led(actor).
     Time 6.
     On success { Assert mg_led(actor). Assert mg_led_form(actor). Assert knows(actor, mg_lead_form). }
     Result "You write it up by the study lamp: a likeness is not a shape but a holding, and the spell, if there is a spell, is an act of seeing what holds a face. A fine, cold, exact clarity comes over the page. It is the kind of understanding that has no use for anything it can see, and is at its best on lies.".
   }
   Action mg_lead_measure "Follow Measure: a likeness is a promise kept to a measure" at collegium_study {
-    Grave "A research has one lead. The other two understandings become footnotes, and the footnotes will not be cast.".
+    Grave "A research has one lead, and the other two become footnotes.".
     Requires mg_sources_known(actor) and not mg_led(actor).
     Time 6.
     On success { Assert mg_led(actor). Assert mg_led_measure(actor). Assert knows(actor, mg_lead_measure). }
     Result "You write it up by the study lamp: a likeness is a promise, and the spell, if there is a spell, is the keeping of one: a face made to fit by being held to a measure by both sides, or made not to, by one side letting go. The page has a quiet, fair, civic quality. It is the kind of understanding that rules the Row and cannot, for the life of it, be moved to feel anything.".
   }
   Action mg_lead_cost "Follow Cost: a likeness is a face given" at collegium_study {
-    Grave "A research has one lead. The other two understandings become footnotes, and the footnotes will not be cast.".
+    Grave "A research has one lead, and the other two become footnotes.".
     Requires mg_sources_known(actor) and not mg_led(actor).
     Time 6.
     On success { Assert mg_led(actor). Assert mg_led_cost(actor). Assert knows(actor, mg_lead_cost). }

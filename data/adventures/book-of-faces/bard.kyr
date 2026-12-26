@@ -738,7 +738,7 @@ Module ombra "The Book of Faces" {
     On failure { Assert bd_played(actor). Set bd_venue(actor) to 2. Set bd_when(actor) to watch(clock). Retract bd_reacted(actor). Retract bd_flopped(actor). Retract bd_venue_told(actor). Retract bd_nerve_told(actor). Retract bd_nerve_good(actor).
       Assert handPlayed(party, hand_lampoon). Increase heat(actor) by 1. Decrease bd_craft(actor) by 2 or to nothing. Assert bd_nerve_bad(actor). }
     Result "You step into the chalk line with the Hall at your back and the jar at your front, and the lantern is set down at your feet.".
-    Otherwise "You step into the chalk line with the Hall at your back and the jar at your front, and the lantern is set down at your feet.".
+    Otherwise "You step into the chalk line, and the lantern is set down at your feet.".
   }
   Relation bd_nerve_good(group). Relation bd_nerve_bad(group). Relation bd_nerve_told(group).
   Relation bd_lacke_laughed(group). Relation bd_lacke_stung(group). Relation bd_lacke_spent(group). Relation bd_candid_weak(group). Relation bd_candid_strong(group).

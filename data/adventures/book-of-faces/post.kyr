@@ -491,7 +491,7 @@ Module ombra "The Book of Faces" {
     Otherwise "The sack is heavier than it looks and the Crow who has it does not let go; there is a brief and entirely silent tug of war, which the Rule wins. The sack goes into the fire in the Crow's hands, and the Book goes up with it, and Mistress Dunnage says its number, as she has said all the others.".
   }
   Action ps_snatch_slip "Slip the third sack of the seventh line out of the line while Mabel spills a table of letters" at dlo_furnace before strake {
-    Grave "A sack taken from the Burning is not a Nobody's any more. If it goes wrong, the sack goes in with the Book in it.".
+    Grave "If it goes wrong, the sack goes in with the Book in it.".
     Requires ps_mabel_trusts(actor) and ps_burning() and (ps_rack_known(actor) or ps_book_found(actor))
       and not carries(actor, book_of_faces) and not ps_book_burned(actor) and masked(actor).
     Time 2 minutes.

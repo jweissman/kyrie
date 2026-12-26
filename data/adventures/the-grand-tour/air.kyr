@@ -49,7 +49,7 @@ Module sennet "The Grand Tour" {
     On discuss { Assert heardOf(sylphs, perrin_alive). Assert toldAlive(actor). Increase talk(actor) by 2. }
   }
   Topic sylphs_pushed with sylphs "Tell the sylphs that it was the Rector of the House of Doors who pushed Perrin Halyard" when knows(actor, quance_pushed) and not heardOf(sylphs, quance_pushed) once {
-    Grave "Whatever is said in the Gallery is down in Cloudgate within the hour, and in Sennet, and in the House of Doors.".
+    Grave "Whatever is said in the Gallery is down in Cloudgate within the hour.".
     Says "The sylphs do not believe it; they never believe anything. But they have never in their lives had anything so good to not believe. They go out of the Gallery like a flock of starlings off a field.".
     On discuss { Assert heardOf(sylphs, quance_pushed). Assert heardOf(sylphs, perrin_alive). Assert toldAlive(actor). Increase talk(actor) by 3. }
   }

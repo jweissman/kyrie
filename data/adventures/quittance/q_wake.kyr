@@ -187,7 +187,7 @@ Module quittance "Quittance" {
     On success { Assert wk_plantW(actor). Assert wk_fraud(actor). }
     On failure { Assert wk_exposed(actor). }
     Result "You say it to him nine times, with feeling, and on the tenth he says it back in Mr Teague's own breathy bass. It would not stand up in a court. It will stand up in a front room.".
-    Otherwise "You say it nine times and on the tenth Fusby says it back in your voice. It is quite unmistakably your voice. He is delighted with it.".
+    Otherwise "On the tenth time Fusby says it back, delighted, in your own voice.".
   }
   // The whim: easy, uncovered, in company, Fusby may speak of his own accord; coaxed, he speaks at once; showy, he runs.
   Rule wk_whim when at(party, teague_front) and state(wk_cage, open) and wk_mood(wk_fusby) >= 2 and wk_pos(wk_fusby) < 7 and wk_cue(wk_fusby) == 0 and dice(clock) <= 22 { Increase wk_cue(wk_fusby) by 1. }

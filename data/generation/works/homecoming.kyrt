@@ -1,0 +1,18 @@
+# homecoming: whoever told of a work hears what was found at the end of it (src/world/region-homecoming.ts)
+// A Kyr template (see src/world/kyr-template.ts). A work's aim is over in its far room ({far}), and nobody had answered
+// it: twenty-seven pages with nothing held came after one tower (OR-11793). {hearer} is who of the nearest town ({town})
+// told of it, or its innkeeper. `told` is every work's; `wanted` where it holds a rich thing of its makers' ({rich},
+// {richname}), for which they then pay {price}, its worth; `next` is each of the two works nearest ({next}, {nextwhere}),
+// spoken of where the company has yet to see it ({open}), which the telling makes known ({known}).
+--- told
+  Relation {w}_answered().
+  Relation {w}_onward().
+  Objective {w}_word when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() toward {hearer} by {town}_green "Tell {{hearer}} what you found in {{w}}.".
+  Topic {w}_home with {hearer} "Tell {{hearer}} what you found in {{w}}" when been(actor, {far}) and not {w}_answered() once {
+    Says "'To the far end of it?' {{hearer}} has it from you room by room.".
+    On discuss { Assert {w}_answered(). {!known} }
+  }
+--- told if wanted
+  Rule {w}_wanted heard near {hearer} when {w}_answered() and pays({hearer}, {rich}) < {price} says "'There was always said to be {richname} in there,' says {{hearer}}. 'Put it in my hand and I'll give you {price} coin.'" { Set pays({hearer}, {rich}) to {price}. Increase quantity({hearer}, gold) by {price}. }
+--- next
+  Rule {w}_next{n} heard near {hearer} when {w}_answered() and not {w}_onward() and {!open} says "'Nobody has ever come back to me about {{next}}, in {nextwhere}.'" { Assert {w}_onward(). }

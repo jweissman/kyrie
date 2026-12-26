@@ -3,6 +3,7 @@
   "source": [
     "clock.kyr",
     "clock.scene",
+    "aims.kyr",
     "city.kyr",
     "streets.scene",
     "frosts.kyr",

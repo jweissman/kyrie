@@ -126,8 +126,8 @@ Module sennet "The Grand Tour" {
   // With the Rector in the Watch-house, the House sends its chaplain, who did not know the boy, and says so.
   Occasion letting_down_plain "the letting-down of Perrin Halyard" at balustrade when day(clock) == 3 and hour(clock) >= 12 and rectorTaken(quance) {
     Matter eulogy_amis "Six Halyard footmen carry the white coffin out of the Ascension Chapel to the Balustrade and set it on the rail. The House of Doors has sent its chaplain, Brother Amis, since its Rector is in the Watch-house on Fish Street, and the whole of Cloudgate knows why. He says that he did not know the young man, and that Veyra asks us to remember the absent traveller, and to promise him a path home; and then, looking at the white box, that he will not say anything else, since it seems to him that this one may find his own." for 30 minutes.
-    Matter lowering_plain "The footmen take the ropes. The coffin goes over the rail and down the face of the rock into the cloud, slowly, the ropes creaking, until the cloud has it." for 20 minutes.
-    Matter let_go_plain "At a sign from the Dowager the footmen let go the ropes, all at once, and they snake over the rail after it, and are gone." for 10 minutes.
-    Closes "Cloudgate stands at the Balustrade a while longer, looking at the cloud, and then goes in to lunch.".
+    Matter lowering_plain "The footmen take the ropes, and the coffin goes down the face of the rock into the cloud." for 20 minutes.
+    Matter let_go_plain "The Dowager nods, and the footmen let the ropes go after it." for 10 minutes.
+    Closes "Cloudgate goes in to lunch.".
   }
 }

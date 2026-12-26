@@ -24,6 +24,7 @@ import { RegionStock } from './region-stock';
 import { RegionDwellers } from './region-dwellers';
 import { WrittenKyr } from './written-kyr';
 import { RegionMarvels } from './region-marvels';
+import { RegionHomecoming } from './region-homecoming';
 import { RegionRiddles } from './region-riddles';
 import { Draw } from './land/draw';
 import { Foundings } from './founding';
@@ -70,7 +71,8 @@ export class RegionWorks {
       ...RegionRenewal.work(region, site, { plan, written, values, vocabulary }),
       ...RegionStock.work(region, site, { great: !!plan.great, written, values, vocabulary }),
       ...RegionMarvels.work(region, site, { plan: work.plan, written, vocabulary }),
-      ...RegionRiddles.work(region, site, written, vocabulary)];
+      ...RegionRiddles.work(region, site, written, vocabulary),
+      ...RegionHomecoming.work(region, site, { written, values, taken, vocabulary })];
   }
   // What a work's plan is given to say: the work's ids and names, its makers, and the kingdom after them.
   private static values(region: Region, site: Site, work: Work): Record<string, string> {
@@ -146,7 +148,8 @@ export class RegionWorks {
     return { common, commonname: this.called(common), rich, richname: this.called(rich), great,
       cache, cachename: this.called(cache),
       greatname: this.called(great),
-      premium: String(2 * this.worth(common)), richpremium: String(Math.round(1.5 * this.worth(rich))) };
+      premium: String(2 * this.worth(common)), richpremium: String(Math.round(1.5 * this.worth(rich))),
+      richworth: String(this.worth(rich)) };
   }
   private static worth(id: string): number { return Canon.item(id)?.value ?? 10;
   }

@@ -30,7 +30,7 @@ Module drove "The held drove" {
   Entity held_seen: fact "The customs-men at {town} hold a drover behind their grille, four head short of their clerk's count. His boy waits on the quay.".
   Initially Assert askedOf(held_seen, owain).
   Observe held_sight at green as sign when not freed(party) and knows(party, held) "Across the green the customs-house door stands open, and a customs-man in the Rì's blue leans on the jamb with his staff. From the pens beyond comes the bawling of cattle nobody has fed.".
-  Observe held_seen_sight at green as sign when not freed(party) and not knows(party, held) "Across the green the customs-house door stands open, and a customs-man in the Rì's blue leans on the jamb with his staff. From the pens beyond comes the bawling of cattle nobody has fed." teaches held_seen.
+  Observe held_seen_sight at green as sign when not freed(party) and not knows(party, held) "Across the green the customs-house door stands open, and from the pens beyond comes the bawling of cattle nobody has fed." teaches held_seen.
   Observe customs_scene at customs when not freed(party) "A long counter, a strongbox chained to the wall, and a window barred like a gaol's. Through a grille at the back a big man in a drover's cloak sits on a bench with his hands between his knees.".
   Observe customs_after at customs when freed(party) "A long counter and a strongbox chained to the wall. The grille at the back stands open on an empty bench.".
   Observe mardle_says at customs as sign when not freed(party) and not sent(party) and not knows(party, clerk_count) "'Forty head at the march-stone,' Mardle is saying to the customs-man, with a finger on the tally-book. 'Thirty-six in the pens. Four hidden from the Rì.'" teaches clerk_count.

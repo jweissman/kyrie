@@ -677,6 +677,7 @@
     "test/hollins.test.ts": 118945,
     "test/holt-keep.test.ts": 7289,
     "test/homecoming.test.ts": 22453,
+    "test/ruins-answered.test.ts": 3200,
     "test/honest-catalog.test.ts": 397,
     "test/honest-start.test.ts": 78724,
     "test/host-transitions-golden.test.ts": 12150,

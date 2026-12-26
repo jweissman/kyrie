@@ -193,7 +193,7 @@ Module longman "The Long Man" {
   Discovery cuts_known "Someone has cut the Weeping Springs wider with a spade, this year: the edges are still square." {
     Found by searching springs "Under the water the turf is cut in clean square bites, too regular for water to have made. A spade did this, not long ago.".
   }
-  Observe cuts_looked near cuts when tried(cuts, looking) "Under the water the turf is cut in clean square bites, too regular for water to have made. A spade did this, not long ago." teaches cuts_known.
+  Observe cuts_looked near cuts when tried(cuts, looking) "Under the water the turf is cut in clean square bites. A spade did this." teaches cuts_known.
   Item rod "the dyke-reeve's rod" is sluice_rod at reeve_room hidden until rod_seen owned by nell.
   Discovery rod_seen "Gammer Coller keeps an old rod shod in notched bronze, the dyke-reeve's rod, by her door.".
   Initially Assert serves(hands, cass). Initially Set quantity(cass, gold) to 60.

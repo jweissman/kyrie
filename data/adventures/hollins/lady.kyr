@@ -25,14 +25,14 @@ Module hollins "Behind the Wainscot" {
   // What comes of it depends on what has gone before.
   Relation daredOn(group). Measure daredDay(group).
   Query ladySitting(p: place) means at(lady, p) and ladyUp() and (at(lady, chart_table) or at(lady, tea_table)).
-  Action step_out_ready(actor: group, site: place) "Step out into the light on the table, where she can see you, and speak to her" {
+  Action step_out_ready(actor: group, site: place) "Step out where she can see you, and speak to her" {
     Grave "Whatever she does, she will have seen you.".
     Requires able(actor) and company(actor) and at(actor, site) and ladySitting(site) and ladyUnaware() and primedReady().
     Time 1.
     On success { Assert steppedOut(actor). }
     Result "You walk out into the light on the table and stand there and look up. Her hand stops. She bends, slowly, until her face is close enough that you can see the lines of it like the contours on a map, and her breath comes over you warm, and her eyes, milky at the rims, find you, and stop. 'You,' she says. 'Somebody has been trying to tell me something, in my own house, for days. Was it you?' And when you answer, she shuts her eyes, and opens them, and you are still there. 'I am not ill,' she says. 'I am not ill, Dorothea. Go and walk in the garden.'".
   }
-  Action step_out_doubt(actor: group, site: place) "Step out into the light on the table, where she can see you, and speak to her" {
+  Action step_out_doubt(actor: group, site: place) "Step out where she can see you, and speak to her" {
     Grave "Whatever she does, she will have seen you.".
     Requires able(actor) and company(actor) and at(actor, site) and ladySitting(site) and ladyUnaware() and primedOnce() and daredDay(actor) != dayN(hollins).
     Time 1.
@@ -43,7 +43,7 @@ Module hollins "Behind the Wainscot" {
     Otherwise "She sees you. She makes a sound you will not forget, a long breath in, like someone at the edge of water, and turns her face away. 'No,' she says. 'Dorothea, no, I will not, take it away,' and Mrs Pyecroft's hand comes down out of nowhere with a napkin like a sail, and you have to run for the edge of the table and the rope.".
   }
   Hazard swept "A giant's hand, sweeping" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
-  Action step_out_cold(actor: group, site: place) "Step out into the light on the table, where she can see you, and speak to her" {
+  Action step_out_cold(actor: group, site: place) "Step out where she can see you, and speak to her" {
     Grave "Nothing has prepared her for you. Whatever she does, she will have seen you.".
     Requires able(actor) and company(actor) and at(actor, site) and ladySitting(site) and ladyUnaware() and primedNever() and daredDay(actor) != dayN(hollins).
     Time 1.
