@@ -26,7 +26,7 @@ import type { Act, Screen } from './screen-types';
 import { TalkingWith } from './talking-with';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
-import { WaysLed, type Aims } from './ways-led';
+import { WaysLed, type Aims } from './ways-led'; import { WaysOfAim } from './ways-of-aim';
 
 type Rows = ReturnType<typeof PlayerFrame.of>['rows'];
 interface Offered { rows: Rows; schema: Map<string, string>; args: Map<string, string[]> }
@@ -54,7 +54,8 @@ export class GlanceReading {
     const seller = screen.aims?.some(a => a.followed) ? sellers : null, named = AimPlaces.of(page, seller);
     const held = AimPlaces.inside(page,
       new Set([...screen.aimed ?? []].filter(id => !named.has(id) && id !== campaign.playerActor)));
-    const spent = AimLeads.spent(campaign, screen, named), by = [...screen.around ?? [], ...screen.destinations ?? []];
+    const spent = new Set([...AimLeads.spent(campaign, screen, named)].filter(id => !WaysOfAim.reopened(campaign, id)));
+    const by = [...screen.around ?? [], ...screen.destinations ?? []];
     const idle = new Set([...by.map(d => d.id), ...screen.exits.map(e => e.destination.id), ...named, ...held]
       // Never idle while the aim followed is unmet where it names, or on its way: twice in Mik's shop without asking
       // him, the gold had gone out of the town for good (the laboratory's lost turns); passed twice over Lowmouth's

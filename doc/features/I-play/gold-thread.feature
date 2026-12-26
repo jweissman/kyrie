@@ -867,6 +867,18 @@ Feature: Aims and the gold thread
     Test: stands when what was listened at is gone from, and is not led straight back to
     Sources: OR-11708
 
+  Scenario: What holds the wheel that would drain the way is what the page says stops the aim, until it holds it no more
+    Spec: test/small/bar-said-again.test.ts
+    In: a wheel held by what is beyond the company
+    Test: is said to be, from the hall, the stair and the door, and is led back to once the company can take them
+    Sources: OR-11711
+
+  Scenario: In a town, with nothing there for any aim, whoever has something to tell is led to before the pastimes
+    Spec: test/small/promotion-obligations.test.ts
+    In: the four, by obligation
+    Test: comes to whoever has something to tell before the place's pastimes, where nothing here is for any aim
+    Sources: OR-11710
+
   Scenario: The gold leads on to the rest of the site before a way in among what could end the company
     Spec: test/small/gold-site-rest.test.ts
     In: gold on through a site's rooms been to

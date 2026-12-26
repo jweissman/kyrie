@@ -1,6 +1,8 @@
 import type { CampaignView } from '../campaign-view';
 import { EntityIndex, ItemNames, type World } from 'kyr-lang';
 import { Acts, WayBars, type WayFind, WayFinds } from '../process';
+import type { AimLead } from './aim-lead';
+import { KnownWays } from './known-ways';
 import { Means } from './means';
 import { PresenterNode } from './presenter-graph';
 import { VisitedPlaces } from './visited-places';
@@ -38,24 +40,58 @@ export class Shut {
   }
   // The thing that bars the known way, and the place before it, where the company has what opens it (the old press
   // key in hand, OR-172): that place, and then the thing, are the aim's step.
-  static opens(campaign: CampaignView, from: string, ways: { able: boolean; legs: string[] }):
+  static opens(campaign: CampaignView, from: string, ways: { able: boolean; legs: readonly string[] }):
     { bar: string; before: string } | undefined {
     const party = campaign.playerActor;
     if (!party || ways.able) { return undefined; }
     let at = from;
     for (const to of ways.legs) {
       const bar = WayBars.thing(campaign, at, to);
-      if (bar) { return WayBars.opening(campaign, party, bar)?.able ? { bar, before: at } : undefined; }
+      if (bar) { return this.able(campaign, bar) ? { bar, before: at } : this.turned(campaign, at, bar); }
       at = to;
     }
     return undefined;
+  }
+  // What bars a way, as the aim's step: itself; or, where a thing standing elsewhere opens it (WayBars.gear), known and
+  // to be worked with what the company has, that thing, and its place first. In the hall under Palelake the black water
+  // barred the way "and nothing here opens it yet", the wheel that drains it in the next room, seen, hounds before it
+  // that the company could not have beaten then and could after a night's sleep (OR-11711).
+  static step(campaign: CampaignView, here: string, aim: string, bar: string): AimLead {
+    const by = this.turned(campaign, here, bar);
+    return by && by.before !== here ? { aim, source: 'toward', next: [by.before] }
+      : { aim, source: 'barred', next: [by?.bar ?? bar] };
+  }
+  // The aim's step where something bars a way further along it that the company has what opens: to the place that is
+  // opened at, and there, what is worked. From the stair over the hall, down to it and on to the wheel's room; and in
+  // that room the wheel, not the way back to the black water. way: its places, the first of them here.
+  static lead(campaign: CampaignView, aim: string, [here, ...legs]: readonly string[]): AimLead | undefined {
+    const open = here && this.opens(campaign, here, { able: false, legs });
+    return !open ? undefined : open.before === here ? { aim, source: 'barred', next: [open.bar] }
+      : { aim, source: 'toward', next: [open.before] };
+  }
+  // Whether what bars a way would be opened by the company as it is, by its own change or by what it knows elsewhere.
+  static opened(campaign: CampaignView, bar: { thing: string; at: string }): boolean {
+    return this.able(campaign, bar.thing) || !!this.turned(campaign, bar.at, bar.thing);
+  }
+  private static able(campaign: CampaignView, bar: string): boolean {
+    return !!WayBars.opening(campaign, campaign.playerActor ?? 'party', bar)?.able;
+  }
+  // The thing elsewhere that opens a bar, and its place, where the company has been there, can go there and has what
+  // working it asks.
+  private static turned(campaign: CampaignView, from: string, bar: string):
+    { bar: string; before: string } | undefined {
+    const party = campaign.playerActor ?? 'party', by = WayBars.gear(campaign, party, bar);
+    return by?.able && VisitedPlaces.of(campaign, party).has(by.at)
+      && (by.at === from || !!KnownWays.way(campaign, from, id => id === by.at, { able: true }))
+      ? { bar: by.gear, before: by.at } : undefined;
   }
   // Whether what bars a way can be worked by the company, come to it from there: with what it has, and never gear that
   // stands in a room it has not been to. The winding wheel is over the shaft, and at the shaft's foot, a crowbar in the
   // pack, the gold had gone to and fro for thirty presses to be let up by it (talirawe's thief, OR-11790).
   static workable(campaign: CampaignView, from: string, bar: string): boolean {
     const party = campaign.playerActor ?? 'party', { able, at } = WayBars.opening(campaign, party, bar) ?? {};
-    return !!able && (!at || at === from || VisitedPlaces.of(campaign, party).has(at));
+    return (!!able && (!at || at === from || VisitedPlaces.of(campaign, party).has(at)))
+      || !!this.turned(campaign, from, bar);
   }
   // What the company would need to change it, where it has none: its changes from the state it is in, each asking
   // something the company does not meet.

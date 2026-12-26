@@ -76,11 +76,8 @@ export class AimMeans {
       const ways = this.ways(campaign, here, place), found = Shut.of(campaign, here, ways)?.found;
       if (found) { return { aim: def.id, source: 'means', next: [found.waits ?? found.teller ?? found.item] }; }
       // What opens it in hand: to the place before what bars the way, and there, what bars it.
-      const open = Shut.opens(campaign, here, ways);
-      if (open) {
-        return open.before === here ? { aim: def.id, source: 'barred', next: [open.bar] }
-          : { aim: def.id, source: 'toward', next: [open.before] };
-      }
+      const open = ways.able ? undefined : Shut.lead(campaign, def.id, [here, ...ways.legs]);
+      if (open) { return open; }
     }
     return undefined;
   }

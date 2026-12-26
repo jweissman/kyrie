@@ -70,7 +70,7 @@ export class LedAgain {
   static readonly passing = new Set(['at', 'stoodAt', 'tookWay', 'arrivedAt', 'lingered', 'warned', 'patience',
     'hungry', 'nextMeal', 'weary', 'lastSlept', ...CreatureDelta.names]);
   // The reasons that are the aim's (see Why).
-  private static readonly aimed = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward', 'held', 'help']);
+  static readonly aimed = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward', 'held', 'help']);
   // What is led for the time it takes (a wait for the day, a night's camp): its time is what changes.
   private static readonly timed = new Set(['wait', 'rest', 'camp', 'study']);
   // A command that lets time pass and does nothing else.
@@ -157,6 +157,13 @@ export class LedAgain {
   // The same, lapsed or not.
   stop(place: string): (Stop & { acted: number; times: number }) | undefined {
     return this.r.stops.get(`${this.aim}|${place}`);
+  }
+  // Where the aim followed was stopped by what is beyond the company, or bars its way, then or now.
+  get halts(): Set<string> {
+    return new Set([...this.r.stops].flatMap(([at, stop]) => {
+      const i = at.lastIndexOf('|');
+      return at.slice(0, i) === this.aim && (stop.held || stop.bar) ? [at.slice(i + 1)] : [];
+    }));
   }
   // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
   // since: the aim had nothing to do there then, and would have nothing now (the town's encounters of 6 December: a

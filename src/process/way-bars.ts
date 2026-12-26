@@ -50,6 +50,36 @@ export class WayBars {
     return { able: changes.some(c => w.test(ModuleWriter.call('equippedFor', party, c))), ...at ? { at } : {},
       needs: [...new Set(changes.flatMap(c => w.related('needs', c).map(r => r.args[1]!)))] };
   }
+  // What stands elsewhere and opens a thing by a rule of its place, the thing having no change of its own: the wheel in
+  // its room that drains the black water out of the hall (OR-11711), and what working it asks, from the state it is in.
+  static gear(at: At, party: string, thing: string): WayOpening & { gear: string; at: string } | undefined {
+    for (const gear of this.geared(at.world.module).get(thing) ?? []) {
+      const opening = this.opening(at, party, gear);
+      if (opening?.at) { return { ...opening, at: opening.at, gear }; }
+    }
+    return undefined;
+  }
+  // Each thing that a rule puts in a state that bars its way no more, with the others that rule asks the state of.
+  private static geared(module: Module): ReadonlyMap<string, string[]> {
+    return ProcessMemo.of(module, 'geared', () => {
+      const out = new Map<string, string[]>(), blocks = (module.initial ?? []).filter(c => c.call.name === 'blocksWhen')
+        .map(c => c.call.args), barring = new Set(blocks.map(([t]) => t!));
+      for (const r of module.rules ?? []) {
+        const freed = r.effects.flatMap(c => c.kind === 'assert' && c.call.name === 'state' && barring.has(c.call.args[0]!)
+          && !blocks.some(b => b[0] === c.call.args[0] && b[1] === c.call.args[1]) ? [c.call.args[0]!] : []);
+        for (const thing of freed) {
+          out.set(thing, [...out.get(thing) ?? [], ...this.asked(r).filter(id => id !== thing)]);
+        }
+      }
+      return out;
+    });
+  }
+  // The things whose state a rule asks.
+  private static asked(rule: WorldRule): string[] {
+    const out: string[] = [];
+    ModuleWriter.conditionCalls(rule.when, c => { if (c.name === 'state') { out.push(c.args[0]!); } return c; });
+    return out;
+  }
   // The way a rule opens, where it is one that does: a way that opens only while something holds (Passage … opening
   // when …) is kept shut by a fact, unopened(way), and what opens it takes that fact away (WorldConstructs.opening;
   // OR-9547: never known by how the rule's id is spelled).
@@ -83,10 +113,8 @@ export class WayBars {
     return ProcessMemo.of(module, 'turning', () => {
       const out = new Map<string, string[]>();
       for (const r of module.rules ?? []) {
-        const way = this.opened(r), gears: string[] = [];
-        if (!way) { continue; }
-        ModuleWriter.conditionCalls(r.when, c => { if (c.name === 'state') { gears.push(c.args[0]!); } return c; });
-        out.set(way, gears);
+        const way = this.opened(r);
+        if (way) { out.set(way, this.asked(r)); }
       }
       return out;
     });

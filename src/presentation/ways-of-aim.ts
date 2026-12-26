@@ -1,5 +1,4 @@
 import { type Entity, EntityIndex } from 'kyr-lang';
-import { WayBars } from '../process';
 import type { AimCase } from './aim-case';
 import { AimAside } from './aim-aside';
 import { AimLeading, type AimLead } from './aim-lead';
@@ -12,6 +11,7 @@ import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
 import { type Bar, LedAgain, type Stop } from './led-again';
 import { PlayerRevision } from './player-revision';
+import { Shut } from './shut';
 import { SiteOutsides } from './site-outsides';
 import { Stranded } from './stranded';
 import { Undertakings } from './undertakings';
@@ -53,8 +53,20 @@ export class WaysOfAim {
   // and past that while there is still no going on from there.
   static stopped(campaign: Campaign, place: string): Stop | undefined {
     const led = LedAgain.of(campaign), was = led.stop(place), stop = was?.kept ? undefined : led.stopped(place);
-    if (stop) { return stop.bar && !stop.bar.works && this.opens(campaign, stop.bar.thing) ? undefined : stop; }
+    if (stop) { return stop.bar && !stop.bar.works && Shut.opened(campaign, stop.bar) ? undefined : stop; }
     return was && !was.bar && this.still(campaign, was, place) ? was : undefined;
+  }
+  // Whether a stop met at a place, or further in from it, stands no more: what held the way there, or barred it, can be
+  // seen to now. Such a place is not finished with, though nothing has been done since but to sleep: Palelake, left for
+  // its hounds, was led to no more for twenty-four pages of town, once a night had made them a fight to be had
+  // (OR-11711).
+  static reopened(campaign: Campaign, place: string): boolean {
+    const met = LedAgain.of(campaign).halts;
+    if (!met.size) { return false; }
+    const lead = AimLeading.of(campaign, AimLeading.stand(campaign, { place: { id: place } }));
+    const on = lead?.next.length ? AimLeading.along(campaign, lead, place) : [];
+    const there = [place, ...on].filter(p => met.has(p));
+    return there.length > 0 && !there.some(p => this.stopped(campaign, p));
   }
   private static still(campaign: Campaign, stop: Stop, place: string): boolean {
     return PlayerRevision.of(campaign).reading(`stop|${campaign.following?.id ?? ''}|${place}|${stop.held}`,
@@ -80,9 +92,6 @@ export class WaysOfAim {
   // A bar where it stands, and whether anything can be done to it: an act here names it (tried), or the company has
   // what opens it and not yet the way of it.
   static bar(campaign: Campaign, bar: Bar, tried: boolean): Bar {
-    return tried || this.opens(campaign, bar.thing) ? { ...bar, works: true } : bar;
-  }
-  private static opens(campaign: Campaign, thing: string): boolean {
-    return !!WayBars.opening(campaign, campaign.playerActor ?? 'party', thing)?.able;
+    return tried || Shut.opened(campaign, bar) ? { ...bar, works: true } : bar;
   }
 }

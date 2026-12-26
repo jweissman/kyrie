@@ -7,7 +7,7 @@ import { Emphasis } from './emphasis';
 import { Obligations, type Weighed } from './obligations';
 import { FourWhys } from './four-why';
 import { LensKept } from './lens-kept'; import { DailyNeeds, type Want } from './daily-needs';
-import { MarkedFirst } from './marked-first';
+import { Adrift } from './adrift'; import { MarkedFirst } from './marked-first';
 
 // What a choice is, as far as leading with it goes: talking to someone, an act on someone or something, an attack, a
 // way (a step across the open country apart), a journey about the town, lighting a light, waiting, studying (preparing
@@ -119,14 +119,14 @@ export class Promotion {
     // led with in Explore, a companion there, and no companion on its row): all, the reasons it is drawn by.
     const eligible = cands.filter(c => !c.barred && !c.held && !c.spent).map(c => ({ c, all: this.allowed(c, s) }))
       .map(x => ({ ...x, whys: x.all.filter(w => w !== 'companion' || !this.way(x.c) || x.c.whys.includes('entry')) }))
-      .filter(x => x.whys.length).map(x => ({ ...x, best: this.best(x.whys) }))
-      .map(x => ({ ...x, marked: MarkedFirst.bears(x) }));
+      .filter(x => x.whys.length).map(x => ({ ...x, best: this.best(x.whys), marked: MarkedFirst.bears(x) }));
     // A risk of the place's own (skittles) is led with only when there is nothing else.
     const choices = new Set(eligible.map(x => x.c.choice));
     const fit = eligible.filter(x => !(x.c.own && x.c.risk && x.best === 'own' && choices.size > 1));
     // Of the place's own acts, its own (the notice of jobs on the well-post) before a thing's found in it (a forged
     // seal's receipt): the town's offer to everyone first (the integration of the adventure branch).
-    return fit.sort((a, b) => this.ranked(a) - this.ranked(b) || Number(a.c.kind === 'attack')
+    const at = new Adrift(fit, this.rank('life'));
+    return fit.sort((a, b) => at.rank(a, this.ranked(a)) - at.rank(b, this.ranked(b)) || Number(a.c.kind === 'attack')
       - Number(b.c.kind === 'attack') || Number(!!b.c.need) - Number(!!a.c.need) || this.found(a) - this.found(b) || a.c.order - b.c.order);
   }
   // The ways led with for no more than someone perceived along them (see fits), for a plain act's place.

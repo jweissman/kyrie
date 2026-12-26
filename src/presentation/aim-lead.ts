@@ -312,7 +312,7 @@ export class AimLeading {
     const into = this.weighed(campaign, stand, inward).find(e => !e.barred), bar = inward.find(e => e.barred)?.bars;
     // What bars the only way in is the step, as any bar is (AT-14: a winch's wheel had been a 'deeper' lead, and the
     // gold went on elsewhere).
-    if (!into && bar) { return { aim, source: 'barred', next: [bar] }; }
+    if (!into && bar) { return Shut.step(campaign, stand.here, aim, bar); }
     // Nor in among dwellers that could end the one who plays while another room of the site is still to be gone to
     // past none: the rest of it first, back through rooms been to. A mage of four hit points and her friend had been
     // led down to the bone hounds with two rooms of the barrow over them unseen; and s4's warrior down the ore pass
@@ -346,7 +346,7 @@ export class AimLeading {
     // Where the open way on is passed by (held) and its first step is by a way something bars, what bars it (the wheel
     // of a cage's shaft: a mage had been led to its head, out of it, and straight back, the wheel on no row led).
     const bar = held ? stand.ways.find(w => w.to === first && w.barred)?.bars : undefined;
-    if (bar) { return { aim, source: 'barred', next: [bar] }; }
+    if (bar) { return Shut.step(campaign, stand.here, aim, bar); }
     return first && SiteOutsides.siteOf(byId, first) === site ? { aim, source: 'deeper', next: [first] } : undefined;
   }
   // What the aim names lying on another level of the site the company is in, and a room of that level known: the way
@@ -367,7 +367,7 @@ export class AimLeading {
     if (!first) { return undefined; }
     // The first way there barred (the stair under the back-stone, its wheel jammed): what bars it is the step.
     const exit = stand.ways.find(e => e.to === first), bar = exit?.barred ? exit.bars : undefined;
-    if (bar) { return { aim, source: 'barred', next: [bar] }; }
+    if (bar) { return Shut.step(campaign, stand.here, aim, bar); }
     // The room of it come to been in, and nothing of that level left it can go to (the drowned gallery past the stair's
     // foot, full to its roof): not the step, which had led down to the foot, and from there back up to the rest of the
     // site, in a round.
@@ -428,8 +428,8 @@ export class AimLeading {
     const near = found.map(([source, p]) => ({ source, p, way: this.toward(campaign, here, p) }))
       .filter(x => x.way.length > 1).toSorted((a, b) => a.way.length - b.way.length)[0];
     if (!near) { return undefined; }
-    const exit = stand.ways.find(e => e.to === near.way[1]), bar = exit?.barred ? exit.bars : undefined;
-    if (bar) { return { aim: def.id, source: 'barred', next: [bar] }; }
+    const exit = stand.ways.find(e => e.to === near.way[1]), open = Shut.lead(campaign, def.id, near.way);
+    if (open || (exit?.barred && exit.bars)) { return open ?? { aim: def.id, source: 'barred', next: [exit!.bars!] }; }
     // Barred by nothing standing on it, but for want of what the company has not got (Cloudtower's broken stair to the
     // door, wanting climbing or a coil of rope): whoever sells what would open it is the step, where the company knows
     // of one (AimMeans.lead), never the ring-room beyond, which nothing here goes on toward (OR-8980: the gold had said
