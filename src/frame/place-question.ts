@@ -101,9 +101,10 @@ export class PlaceQuestion {
     // A thing looked at is asked here too, in the one frame (OR-8669: looking at cards had drawn a page of its own),
     // what it is said above its acts.
     const thing = opener.focus ? undefined : scene.subjects.find(x => `${x.id}#look` === opener.id);
-    const says = opener.focus ?? thing?.about ?? thing?.note;
+    const about = opener.focus ?? thing?.about ?? thing?.note;
     // What it asks first (the riddle's words, each grave or a risk, together on the first page), then the tries on it.
     const all = Attending.all(opener.children!).filter(c => c.command && !c.children?.length);
+    const says = all.length ? about : [about, ...this.closed(opener)].filter(Boolean).join(' ');
     const first = all.filter(c => this.staked(c) || !!c.cast && all.some(o => this.staked(o) && this.same(o, c)));
     const rows = [...first, ...all.filter(c => !first.includes(c))];
     // Four at a time, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): its words and tries, More…
@@ -116,6 +117,12 @@ export class PlaceQuestion {
       rows: [...acts, { ...turn, label: this.further }, ...asked.back ? [asked.back] : []] } : asked;
     return this.greyed(frame, { ...counted, page: { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 },
       ...says ? { says: this.unsaid(frame, says) } : {} });
+  }
+  // Why nothing can be done with a thing looked at, where nothing can: the marks on a lintel in the old script were
+  // looked at and said again, with only Back, and no word that lore would read them (OR-11650).
+  private static closed(opener: Choice): string[] {
+    return Attending.all(opener.children!).filter(c => c.disabled)
+      .map(c => `You cannot ${(c.alone ?? c.label).replace(/^./, x => x.toLowerCase())}. ${c.disabled!}`);
   }
   private static staked(c: Choice): boolean { return !!c.grave || !!c.risk; }
   // One act done by hand and with a spell cast for it, which stand side by side.

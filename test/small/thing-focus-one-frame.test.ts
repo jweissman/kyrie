@@ -100,6 +100,19 @@ describe('a thing of several acts, looked at', () => {
     expect(after.lines!.map(l => l.text).join(' ')).toContain('One more card is turned.');
     expect(after.rows!.map(r => r.label)).not.toContain('Back');
   });
+  // The marks on a lintel in the old script, looked at by a company with no lore, were said again with only Back
+  // (OR-11650: the careful reader's run of 25 December, P102).
+  it('says why, where nothing can be done with it, and never only what the scene has said', async () => {
+    const marks = `Place ledge "the ledge" is room underground. Company party "You" of 1 at ledge.
+      Thing makers "the marks on the lintel" at ledge { State unread "Marks are cut along the lintel in the old script.".
+        State read "They are the makers' own.".
+        Change read "Read the marks on the lintel" from unread to read needing lore. } Goal false.`;
+    const t = await Tiny.start(marks, { horizon: ['probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'ranger' }] });
+    await t.perform('focus:ask:t__makers#look');
+    const asked = framed(t.look()).question!.place!;
+    expect(asked.rows.map(r => r.label)).toEqual(['Back']);
+    expect(asked.says).toBe('You cannot read the marks on the lintel. Needs lore: no one in the company can use it now.');
+  });
   it('is turned away from by Escape, as by its Back', async () => {
     const t = await Tiny.start(table, { horizon: ['probing'] });
     const back = (focus: Focus) => {
