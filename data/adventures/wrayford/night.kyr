@@ -98,9 +98,7 @@ Module wrayford "The Third Night" {
     On success { Assert gaveSelfUp(actor). Assert arrestedParty(actor). Assert reckoned(wray). Assert at(actor, guild_cellar). Assert heldInCellar(actor). }
     Result "Simon Hulme hears you out with his eyes shut. 'I know,' he says at last. 'I knew when I heard. Who else.' He calls his constable. At the door of the cellar he puts his hand on your shoulder, once, and takes it away.".
   }
-  // Kit taken for what you did: you may take his place, and he is let go for it (night.scene, kit_let_go). Asked by a
-  // name of its own, so that no aim takes handing yourself in for its next step: that is yours to choose (OR-11583).
-  Query ownedTo() means gaveSelfUp(party).
+  // Kit taken for what you did: you may take his place, and he is let go for it (night.scene, kit_let_go).
   Action free_kit(actor: group, site: place) "Tell the reeve it was you who cut them down, not Kit, and that he is to let your brother go" before hulme {
     Grave "He will have to take you for it.".
     Requires kitBlamed(kit) and kitTaken(kit) and not gaveSelfUp(actor) and homecomer(actor) and not dark().

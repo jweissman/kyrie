@@ -55,10 +55,11 @@ export class AimGold {
   // down (the ore pass, looked down first) stays the step; but not one with something in wait below it that the page
   // leads into no fight with (Guarded.hostile), there being no coming back. A fight a company should win is no reason
   // to turn round, the drop's row saying that something waits: refused, the aim had led talirawe's warrior from the
-  // ore pass out of the deep and in again.
+  // ore pass out of the deep and in again. Nor an act that asks first for what it costs for good (AimAnswer.grave: to
+  // own to it before the reeve, who "will have to take you for it", OR-11596): led, and said, and the player's to do.
   static risks(c: AimCase, a: Pick<Promoted, 'marks' | 'exit'> | undefined): boolean {
     const has = new Set(a?.marks.map(m => m.kind)), to = a && c.to(a);
-    return !!a?.marks.some(m => m.kind === 'fight' && !!m.ask)
+    return has.has('grave') || !!a?.marks.some(m => m.kind === 'fight' && !!m.ask)
       || (has.has('one-way') && has.has('lurks') && !!to && Guarded.hostile(c.campaign, to));
   }
   // The gold off the lead's way: back to a place been to, or where another way here goes on it.

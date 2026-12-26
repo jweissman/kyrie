@@ -113,7 +113,7 @@ SCENE kit-sworn-for with gault
     (Retract kitBlamed(kit).) (Retract kitTaken(kit).) (Assert at(kit, carters_yards).) (Assert kitStoodDown(kit).) (Increase kitTrust(kit) by 2.)
 ---
 // Whoever owns to it is taken in his place, and he goes free.
-EVENT kit_let_go when ownedTo() and kitBlamed(kit) and kitTaken(kit)
+EVENT kit_let_go when gaveSelfUp(party) and kitBlamed(kit) and kitTaken(kit)
 (Retract kitBlamed(kit).) (Retract kitTaken(kit).) (Assert at(kit, carters_yards).) (Assert kitStoodDown(kit).) (Increase kitTrust(kit) by 2.)
 ---
 SITUATION stop-maudie

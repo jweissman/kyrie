@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { AimAdvances } from '../src/presentation/aim-advances';
 import { PlayerFrame } from '../src/presentation/player-frame';
 import { Pursuit } from '../src/session/pursuit';
+import { Glanced } from './support/glanced';
 import { Wrayford, build, w } from './support/wrayford';
 
 // The Third Night's small adventures, each played by the labels a player sees from the steps in test/fixtures/wrayford,
@@ -161,12 +162,13 @@ describe('The Third Night: Kit Pardoe, held for the three the company cut down',
     expect([g.holds('kitTaken', 'kit'), aimed()]).toEqual([false, false]);
     await g.play('Out to the Bridge End', 'Wait until dark', 'Make camp', '=142');
     expect([g.holds('kitTaken', 'kit'), aimed()]).toEqual([true, true]);
-    // To hand oneself in is offered before the reeve, with what it costs, and is never the aim's next step, which the
-    // page would have in gold (OR-11596).
+    // To hand oneself in is offered before the reeve, with what it costs, and is never the page's gold: what an act
+    // costs for good is the player's to choose (OR-11596).
     await g.play('To the Market Cross', 'To Mercer Hill', 'Into the reeve\'s house');
     Pursuit.follow(g.j.campaign, w('free_kit'));
-    const { rows } = PlayerFrame.of(g.j.campaign), own = rows.find(r => r.choice.name.startsWith('Tell the reeve it was you'));
-    expect([!!own?.action.grave, AimAdvances.of(g.j.campaign, rows).has(own!.choice.id)]).toEqual([true, false]);
+    const own = PlayerFrame.of(g.j.campaign).rows.find(r => r.choice.name.startsWith('Tell the reeve it was you'))!;
+    const gold = Glanced.of(g.j.session).glance.acts.filter(a => a.continues).map(a => a.command);
+    expect([!!own.action.grave, gold.includes(own.choice.id)]).toEqual([true, false]);
     await g.play('Out to Mercer Hill', 'To the Market Cross', 'To the Bridge End', 'Into the gatehouse', 'Ask Gault to tell the reeve that the ropes rotted');
     expect([g.holds('kitTaken', 'kit'), aimed()]).toEqual([false, false]);
   }, 240000);
@@ -186,7 +188,12 @@ describe('The Third Night: the three in the ground, and nobody held for them', (
       return [aim, ...rows.filter(r => toward.has(r.choice.id)).map(r => r.choice.name)];
     };
     const hall = expect.stringMatching(/to the Guildhall's long hall$/) as string;
-    expect(led()).toEqual([w('before_the_captain'), hall]);
+    // Nothing leads to the hall till she is come to it, on the third day (OR-11705): led there on the second, a life
+    // had been told in it that nothing could be done, and led in again from every room beside it.
+    expect(led()).toEqual([w('before_the_captain')]);
+    g.j.assert(w('captainHere'), w('wray'));
+    await g.play('Wait a while');
+    expect(led()).toEqual([w('meet_the_captain'), hall]);
     // Once she has said on the road what she comes to ask, her question is the aim, and is asked in the same place.
     g.j.assert('knows', 'party', w('captain_question'));
     await g.play('Wait a while');
