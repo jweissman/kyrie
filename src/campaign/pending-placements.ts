@@ -327,12 +327,14 @@ export class PendingPlacements {
   // innkeeper) is where the company stands or one of `toward` (where an act offered goes). Between frames six hours
   // ahead (dueAhead); after a command, as it stands (nearing).
   static readonly dueAhead = 36;
-  // Those held to their day that are due now, as between frames (dueAhead): taken up by the session's own step before
-  // the next, where nothing took them up between (the runner, the terminal), as the page's host takes them up.
-  static dueNow(campaign: Campaign, toward: readonly string[]): string[] {
+  // Those held to their day that are due now, as between frames (dueAhead), an act offered here going to them among
+  // them: taken up by the session's own step before the next, where nothing took them up between (the runner, the
+  // terminal), as the page's host takes them up.
+  static dueNow(campaign: Campaign): string[] {
+    if (!this.held(campaign).some(p => p.due !== undefined)) { return []; }
+    const toward = campaign.offered().flatMap(a => Crossing.whither(a) ?? []);
     return this.timed(campaign, toward, this.dueAhead).map(p => p.id);
   }
-  static holdsDue(campaign: Campaign): boolean { return this.held(campaign).some(p => p.due !== undefined); }
   private static timed(campaign: Campaign, toward: readonly string[], ahead: number): PendingPlacement[] {
     const held = this.held(campaign).filter(p => p.due !== undefined);
     if (!held.length) { return []; }
