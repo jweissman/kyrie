@@ -168,7 +168,16 @@ export class AimAside {
   // (AimBarred.far): a warrior told that what keeps Cloudtower is beyond one alone was never led there again.
   static keeps(campaign: CampaignView, from: string): boolean {
     const stand = AimLeading.stand(campaign, { place: { id: from } }), said = this.kept(campaign, from);
-    return !!said && said !== this.unmapped && said !== this.far(campaign, stand, AimLeading.of(campaign, stand)!);
+    return said ? said !== this.unmapped && said !== this.far(campaign, stand, AimLeading.of(campaign, stand)!)
+      : this.walked(campaign, stand);
+  }
+  // Every way on from there been along since, so that the aim's step reads as there itself: what is left of its site
+  // still lies past what the company cannot take (AimLeading.dreadedRest). Asked no further, a stop at the door of a
+  // hold was let go once the hall inside had been looked into, its bears standing there, and from the moor the gold
+  // went back in to them.
+  private static walked(campaign: CampaignView, stand: Stand): boolean {
+    const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, stand.here);
+    return AimLeading.of(campaign, stand)?.source === 'here' && !!site && AimLeading.dreadedRest(campaign, stand.here, site);
   }
   // What the aim followed waits on as it is set aside, from here, and how many the company were; none where it stands
   // open. And whether one set aside waits on it still.

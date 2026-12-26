@@ -108,6 +108,22 @@ describe('gold on through a site\'s rooms been to', () => {
     await t.follow('jar').play('To the hall', 'To a spy-crack', 'To the passage', 'To a spy-crack', 'To the hall');
     expect(golden(t)).toEqual([expect.stringMatching(/crack|passage/)]);
   });
+  // The stop at the door is asked of the world again from the moor (WaysOfAim.stopped), every way on from the door
+  // been along by then: let go, the gold had gone back in to the bears where the pages between were not looked at
+  // (OR-11714).
+  it('leads back in to none of it past what could end the company, the pages on the way looked at or not', async () => {
+    const out = async (looked: boolean) => {
+      const t = (await Tiny.start(hold().replace('  Company party', `
+  Person bears "the bears" at hall { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair hall. }
+  Company party`), { horizon: ['probing', 'inhabitants'] })).follow('jar');
+      const steps = ['To the hall', 'To the door of the hold', 'Out to the moor'];
+      if (!looked) { return golden(await t.play(...steps)); }
+      for (const step of steps) { await t.play(step); }
+      return golden(t);
+    };
+    expect(await out(false)).toEqual([]);
+    expect(await out(true)).toEqual([]);
+  });
   // A map's cross at the fallen stones, searched and nothing there: the rest of the woods had led out to their edge,
   // and the edge back to the stones, the place the aim names, seven times over (OR-11102, tazegoze's cleric).
   it('leads out of the room the aim names toward the rest of the site once, not back to it and out again', async () => {
