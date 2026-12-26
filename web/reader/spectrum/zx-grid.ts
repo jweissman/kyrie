@@ -105,12 +105,14 @@ export class ZxGrids {
   // moves when a row is lit or a line told. On a desk the foes and the actions side by side under the status line, a
   // cell in and three apart (the actions the wider, two fifths to three, their rows and keys the longer words), and
   // the log the whole width under them, a cell above the console's line; on a phone the
-  // three stacked the whole width, foes, actions, log, a row of the painting between each. The painting shows only in
+  // three stacked the whole width, foes, actions, log, a row of the painting between each: the foes a quarter of the
+  // height, room for three and what each means to do (at a fifth the third's name was cut nine turns of thirteen, over
+  // a log with rows to spare: OR-12066). The painting shows only in
   // the cells outside them.
   static field(grid: ZxGrid): ZxField {
     const { cols, rows } = grid;
     if (grid.phone) {
-      const foes = Math.max(4, Math.round(rows * 0.2)), actions = Math.max(6, Math.round(rows * 0.35));
+      const foes = Math.max(4, Math.round(rows * 0.26)), actions = Math.max(6, Math.round(rows * 0.35));
       const logTop = 1 + foes + 1 + actions + 1;
       return { foes: { left: 0, top: 1, width: cols, height: foes },
         actions: { left: 0, top: 1 + foes + 1, width: cols, height: actions },

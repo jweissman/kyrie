@@ -67,8 +67,8 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     // The actions the wider (their rows and keys the longer words).
     expect(ZxGrids.field(ZxGrids.of(1280, 800, 1))).toEqual({ foes: { left: 1, top: 2, width: 14, height: 11 },
       actions: { left: 18, top: 2, width: 20, height: 11 }, log: { left: 1, top: 15, width: 37, height: 7 } });
-    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 1, width: 17, height: 8 },
-      actions: { left: 0, top: 10, width: 17, height: 13 }, log: { left: 0, top: 24, width: 17, height: 13 } });
+    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 1, width: 17, height: 10 },
+      actions: { left: 0, top: 12, width: 17, height: 13 }, log: { left: 0, top: 26, width: 17, height: 11 } });
     // A laptop's short windows, 1366 by 650 and 1536 by 730 (nineteen and twenty-one rows): the actions their least,
     // ten cells, the log a cell nearer them, and still a cell above the console's line (OR-8748: nine had cut the
     // keys).
