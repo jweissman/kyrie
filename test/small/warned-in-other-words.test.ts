@@ -23,8 +23,10 @@ describe('a band that warns the company', () => {
       if (to === 'lane') { met.push('scene' in said ? said.scene.lines.join(' ') : said.error); }
     }
     expect(met.map(m => m.includes(words))).toEqual([true, false, false]);
-    expect(met[1]).toContain('They would still have you gone.');
-    expect(met[2]).toContain('They will wait no longer than before.');
+    // Known by now, they are named by the warning, and not said to be here before it.
+    expect(met[1]).toContain('The beetles would still have you gone. In');
+    expect(met[2]).toContain('The beetles will wait no longer than before.');
+    for (const m of met.slice(1)) { expect(m).not.toContain('The beetles are here'); }
     for (const m of met) { expect(m).toMatch(/In (?:\d+|a few) minutes they will be on you\./); }
   }, 20000);
   // Why a journey stopped is the warning itself, told under it with their name gone into "They".
@@ -53,7 +55,9 @@ describe('a band that warns the company', () => {
       return t.campaign.history.at(-1)!;
     } }, 't__mill');
     expect(Travel.why(done)).toEqual({ stopped: 'The goblins would still have you gone', by: 'rule:temper_warns' });
-    expect(t.leaf.exchange?.lines[0]).toMatchObject({ text: 'The goblins would still have you gone.', source: 'rule:temper_warns' });
+    expect(t.leaf.exchange?.lines[0]).toMatchObject({
+      text: expect.stringMatching(/^The goblins would still have you gone\. You have \d+ minutes, no more\.$/),
+      source: 'rule:temper_warns' });
     expect(Glance.came({} as Parameters<typeof Glance.came>[0], { to: 'the mill', arrived: done.arrived, ...Travel.why(done),
       legs: [{ place: 'the lane', at: '9:00 a.m.' }] }, t.leaf).came).toBe('You stopped short of the mill.');
   }, 20000);

@@ -2944,6 +2944,7 @@
     "test/field-magic.test.ts": 9900,
     "test/evocation.test.ts": 902,
     "test/metamagic.test.ts": 1342,
-    "test/arcane-migration.test.ts": 2020
+    "test/arcane-migration.test.ts": 2020,
+    "test/small/arrival-in-three.test.ts": 932
   }
 }

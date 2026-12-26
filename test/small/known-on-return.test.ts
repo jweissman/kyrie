@@ -33,7 +33,10 @@ describe('what a company knows, come back to', () => {
     await t.perform('go(t__gate,t__yard)');
     expect(t.glance.changed).toEqual([]);
     await t.perform('go(t__gate,t__shed)');
-    expect(t.glance.life).toMatchObject({ text: 'The wolves are here.', danger: true });
+    // Known, they are only said to be there, by the warning they give (Introduced.warned), told once on the page.
+    expect(t.glance.life).toMatchObject({ danger: true });
+    expect(t.glance.life!.text).toMatch(/^The wolves [^,]*\. In .* they will be on you\.$/);
+    expect(t.leaf.glanced?.unsaid).toContain(t.glance.life!.text);
     const { situation, presence, changed } = t.look().leaf;
     expect([...situation, ...presence, ...changed].join(' ')).toContain('The tripwire is made safe.');
   });

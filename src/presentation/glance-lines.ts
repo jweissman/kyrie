@@ -34,7 +34,7 @@ export class GlanceLines {
   // apart: what an opening told just before (Telling.apart), said again in no line here; where it met someone on the
   // road, what lies about them is its telling's, and no list of what is here follows it (OR-1687).
   static of(campaign: CampaignView, screen: Screen, at: { arrival: Arrival; recall: CompanyRecall; kept: Line[];
-    changed: string[]; gone?: string[]; delta?: WorldDelta;
+    changed: string[]; gone?: string[]; spent?: number; delta?: WorldDelta;
     apart?: { texts: ReadonlySet<string>; met: boolean } }): Lines {
     const defs = this.defs(campaign.module), present = this.present(screen);
     // The place's own; else, where no line is its own (an opening's, an origin's), one set at it about nothing.
@@ -56,7 +56,7 @@ export class GlanceLines {
     const passing = new Set(screen.observed.filter(o => ['weather', 'ambience'].includes(this.def(defs, o.id)?.aspect ?? ''))
       .map(o => Typography.curl(FictionalTime.prose(o.text))));
     const back = ['return', 'resume'].includes(at.arrival);
-    const waits = this.waiting(screen, defs, [sight?.text, life?.text, ...at.gone ?? []]);
+    const waits = this.waiting(screen, defs, [sight?.text, life?.text], at.spent ?? 0);
     const told = back ? [...new Set([...at.changed.filter(t => !waits.has(t)),
       ...this.left(campaign, screen, defs)])] : [];
     const changed = told.map(t => Typography.curl(t))
@@ -65,15 +65,37 @@ export class GlanceLines {
     const pointed = new Set(screen.observed.flatMap(l => this.named(this.def(defs, l.id)?.text ?? '')));
     const contents = ['first', 'opening'].includes(at.arrival) && !screen.dark && !at.apart?.met
       ? this.contents(campaign, screen, { defs, told: [sight?.id, life?.id, life?.subject], charge }) : undefined;
-    return { ...sight ? { sight } : {}, ...said ? { life: said } : {}, ...contents ? { contents } : {}, changed,
-      pointed, ...life?.subject ? { lived: life.subject } : {} };
+    const lines = { ...sight ? { sight } : {}, ...said ? { life: said } : {}, ...contents ? { contents } : {} };
+    return { ...at.spent === undefined ? lines : this.within(screen, lines, at.spent), changed, pointed,
+      ...life?.subject ? { lived: life.subject } : {} };
+  }
+  // What a place come to is told by at once, within a scene's three sentences (SceneBudget), as the page has told it
+  // since Mission 21 and the terminal had not: what came of coming here first (spent), the place's lead, who or what is
+  // about, what lies here, and the lead's second sentence, in that order as far as they go; the rest waits for a look.
+  // A house come to had told its fire, its herbs, whom the keeper points out, the cards on the table and then what the
+  // keeper says, seventeen clauses. A danger, whoever warns, a sound that marks a way and what someone the company has
+  // a stake in is about (no id: life) are told whatever the room.
+  private static within(screen: Screen, { sight, life, contents }: Pick<Lines, 'sight' | 'life' | 'contents'>,
+    spent: number): Pick<Lines, 'sight' | 'life' | 'contents'> {
+    const own = life?.subject ? screen.people.find(p => p.id === life.subject) : undefined;
+    const pressing = !!life && (!!life.danger || !!life.sounds
+      || !!own && (!!own.stake && !life.id || own.id === screen.warned?.id));
+    let room = SceneBudget.sentences - spent - (sight ? 1 : 0);
+    const alive = life && (pressing || room > 0) ? life : undefined;
+    room -= alive ? 1 : 0;
+    const lying = room > 0 ? contents : undefined;
+    room -= lying ? 1 : 0;
+    const seen = sight && room <= 0 ? { ...sight, text: this.sentences(sight.text)[0]! } : sight;
+    return { ...seen ? { sight: seen } : {}, ...alive ? { life: alive } : {}, ...lying ? { contents: lying } : {} };
   }
   // Come back to, where the place, its life and what was heard on coming have had their three sentences (SceneBudget),
   // a further word of the place's own that has come to hold since (the card saying the loft is to let, over the
   // keeper's news and his word of who is not up from below) waits for a look. Never a clue, nor a thing changed: those
   // are told.
-  private static waiting(screen: Screen, defs: Map<string, Observation>, told: (string | undefined)[]): Set<string> {
-    if (told.reduce((n, t) => n + (t ? SceneBudget.count(t) : 0), 0) < SceneBudget.sentences) { return new Set(); }
+  private static waiting(screen: Screen, defs: Map<string, Observation>, told: (string | undefined)[], spent: number):
+    Set<string> {
+    const said = told.reduce((n, t) => n + (t ? SceneBudget.count(t) : 0), spent);
+    if (said < SceneBudget.sentences) { return new Set(); }
     return new Set(screen.observed.filter(o => {
       const def = this.def(defs, o.id), aspect = def?.aspect ?? 'fixture';
       return !!def && !def.about && !SceneBudget.bears({ ...def, aspect }) && SceneBudget.standing.has(aspect);
@@ -198,11 +220,16 @@ export class GlanceLines {
     if (threat) {
       // Its looks the first time it is met; after that it is known, and is only said to be here.
       const met = at.arrival !== 'opening' && !!at.recall.sawAt(threat.id);
-      return { text: this.curl(threat.says?.[0] ?? this.here(threat, { warned: at.warned.has(threat.id), met })),
-        subject: threat.id, danger: true };
+      const here = this.here(threat, { warned: at.warned.has(threat.id), met });
+      return { text: this.curl(threat.says?.[0] ?? here.text), subject: threat.id, danger: true,
+        ...here.bare && !threat.says?.length ? { bare: true as const } : {} };
     }
     const warner = screen.warned && people.find(p => p.id === screen.warned!.id);
-    if (warner) { return { text: this.curl(warner.says?.[0] ?? this.here(warner)), subject: warner.id }; }
+    if (warner) {
+      const here = this.here(warner);
+      return { text: this.curl(warner.says?.[0] ?? here.text), subject: warner.id,
+        ...here.bare && !warner.says?.length ? { bare: true as const } : {} };
+    }
     const fresh = this.fresh.bind(this, first, at.recall);
     // Something heard from the next room, which the way there is marked by: the barrow's whetstone had been held for a
     // look, the north recess marked heard and nothing heard in the prose (cold play 4, CL-48).
@@ -239,7 +266,7 @@ export class GlanceLines {
   // met: seen before, its looks known: "Each is a decaying body with vacant eyes and stiff movements." had followed
   // the mound's dead into every room they were met in.
   private static here(row: TargetRow, { warned = false, met = false }: { warned?: boolean; met?: boolean } = {}):
-    string {
+    { text: string; bare?: true } {
     const name = row.name.split(', ')[0]!, kind = row.kind === 'person' ? undefined : row.entry?.name.toLowerCase();
     // By the kind's last word, one or many of it ("the wolves" says wolf, and is not told "wolfs").
     const last = kind?.split(' ').at(-1), lower = name.toLowerCase();
@@ -251,10 +278,10 @@ export class GlanceLines {
     // one arrival); the rest is its card's.
     const first = !met && row.entry?.looks && Sentences.split(row.entry.looks)[0];
     const looks = first && `${this.clause(first, last).replace(/[.!?]$/, '')}.`;
-    if (!looks) { return `${called}${what}.`; }
+    if (!looks) { return { text: `${called}${what}.`, ...what ? {} : { bare: true } }; }
     const like = `${looks.charAt(0).toLowerCase()}${looks.slice(1)}`;
-    if (row.many) { return named ? `${called}, each ${like}` : `${called}${what}. Each is ${like}`; }
-    return warned ? looks : `${called}${what}. ${looks}`;
+    if (row.many) { return { text: named ? `${called}, each ${like}` : `${called}${what}. Each is ${like}` }; }
+    return { text: warned ? looks : `${called}${what}. ${looks}` };
   }
   // A sentence's first clause, whole: a comma between the words before its noun does not end it. "The forgotten
   // centipedes are here, each a long." had cut "A long, many-legged centipede" at its first comma, and "Each is a

@@ -64,7 +64,7 @@ describe('a danger come to in play', () => {
     expect(t.glance.life).toMatchObject({ subject: 't__rats', danger: true });
     expect(t.glance.life?.text).toMatch(/^The rats under the corn-store are here/);
     const lines = (t.leaf.exchange?.lines ?? []).map(l => l.text);
-    expect(lines).toContain('They stand their ground and watch you.');
+    expect(lines[0]).toMatch(/^They stand their ground and watch you\. In \d+ minutes they will be on you\.$/);
     expect(lines.filter(l => /rats under the corn-store/.test(l))).toEqual([]);
   });
 });

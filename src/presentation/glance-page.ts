@@ -23,8 +23,9 @@ import { Threshold } from './threshold';
 // opened: an opening told why the company came just before, so the first place does not say the aim again (OWN-17).
 // apart: what that opening told (its beats, the meeting on the road), said again in no line of the first place's.
 // gone: what was seen or heard on coming and shows no more, told with the place this once (Leaf.gone).
+// spent: how many sentences what came of coming here has told (SceneBudget.came), where the company has come somewhere.
 export interface Telling { kept: { id: string; text: string }[]; known: boolean; changed: string[]; opened?: boolean;
-  gone?: string[]; apart?: { texts: ReadonlySet<string>; met: boolean } }
+  gone?: string[]; spent?: number; apart?: { texts: ReadonlySet<string>; met: boolean } }
 
 // One pass over the page in the making: its name, and what it leaves of what it is given (GlanceRows, GlanceLeads).
 export interface GlancePass<T> { readonly name: string; of(made: T, page: GlancePage): T }

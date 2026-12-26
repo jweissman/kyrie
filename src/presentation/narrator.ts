@@ -7,6 +7,7 @@ import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-w
 import type { CampaignView } from '../campaign-view'; import { ConsequencesRead, type CampaignEvent } from '../record';
 import type { Observation, Shelter, WorldDelta } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
+import { WarningWait } from './warning-wait';
 import type { Screen, TargetRow } from './screen-types';
 import { ActionFeedbackView, type ActionFeedback, type Tally } from './action-feedback';
 import { FictionalTime } from '../time';
@@ -153,8 +154,8 @@ export class Narrator {
     const seen = this.presence(screen, this.fought(campaign, told)), presence = seen.lines
       .filter(p => !echoed.has(Narration.sentence(p)) && !placed.includes(p) && !familiar.has(p));
     // How long a warning will wait follows what was told, the warning first (play 9 read the wait before the warning).
-    const wait = screen.warned && exchange ? this.waits(screen.warned, screen) : undefined;
-    if (wait) { exchange!.lines.push({ text: this.waits(screen.warned!, screen, exchange!.lines), kind: 'event' }); }
+    const wait = screen.warned && exchange ? WarningWait.said(screen.warned, screen) : undefined;
+    if (wait) { exchange!.lines = WarningWait.told(screen, exchange!.lines); }
     if (wait && presence.includes(wait)) { presence.splice(presence.indexOf(wait), 1); }
     // What has changed is told once: not again when the exchange told it, nor when it is who is here and doing what,
     // nor when it is told with the place as seen on coming and gone since (a sign whose seeing taught what it says).
@@ -179,11 +180,14 @@ export class Narrator {
       ...seen.roll && presence.includes(seen.roll) ? { roll: seen.roll } : {},
     });
     // And, as an aim followed is seen through, what pulls next (see Succession, PL-06).
+    const spent = told?.moved ? SceneBudget.came(arrival, gone, glanced.unsaid) : undefined;
     const glance = Costs.time('glance', () => Glance.of(campaign, screen, told, { kept,
-      known, changed: fresh, gone, opened: !!opening, ...opening ? { apart: this.apart(screen, opening) } : {} }));
-    const whole = { ...ToldOnce.changed(glance, leaf), ...Succession.next(campaign, screen, told),
+      known, changed: fresh, gone, ...spent === undefined ? {} : { spent }, opened: !!opening,
+      ...opening ? { apart: this.apart(screen, opening) } : {} }));
+    const whole = { ...ToldOnce.changed(Introduced.warned(glance, leaf, screen), leaf),
+      ...Succession.next(campaign, screen, told),
       ...Compass.of(campaign, screen, glance) };
-    return LedPages.with({ ...Introduced.said(leaf, glance, screen), ...Toasts.on(campaign, told?.event, leaf),
+    return LedPages.with({ ...Introduced.said(leaf, whole, screen), ...Toasts.on(campaign, told?.event, leaf),
       instruments: Instruments.of(campaign, screen),
       glance: Likenesses.with(LensSubjects.with(campaign, screen, whole), screen) }, LedPages.of(glance));
   }
@@ -392,24 +396,9 @@ export class Narrator {
     if (roll) { lines.push(roll); }
     // How long whoever warns the company off will wait (the Banns at Hessel's friction 23: the rest of a watch, and
     // nothing on the page said so).
-    if (screen.warned) { lines.push(this.waits(screen.warned, screen)); }
+    if (screen.warned) { lines.push(WarningWait.said(screen.warned, screen)); }
     // Two of a kind doing the same (two goats at one hedge) are told once.
     return { lines: lines.filter((l, i) => lines.indexOf(l) === i), ...roll ? { roll } : {} };
-  }
-  // A beast does not bargain: it comes on when the time is up (round 10, S: "will give you N minutes, no more" of every
-  // monster). That it watches is its warning's to say, once ("The eels stand their ground and watch you" had stood over
-  // "The eels are watching you": careful-reader-v3-11, P112). Whoever can speak gives the company its minutes.
-  // after: the lines it follows, which have named them.
-  static waits(w: { by: string; left: number; id?: string }, screen?: Pick<Screen, 'people'>,
-    after: readonly { text: string }[] = []): string {
-    const time = w.left <= 5 ? 'a few minutes' : `${w.left} minutes`, who = screen?.people.find(p => p.id === w.id);
-    // A device does not watch, it goes off (OR-1863: a blasting charge that "will be on you").
-    if (who?.device) { return `Stay, and in ${time} ${w.by.replace(/^(a|an|A|An) /, 'the ')} will go off.`; }
-    if (who?.kind === 'creature' || who?.kind === 'animal') {
-      const by = w.by.replace(/^(a|an|the) /i, 'the '), named = after.some(l => l.text.toLowerCase().includes(by.toLowerCase()));
-      return `In ${time} ${!named ? by : who.many ? 'they' : 'it'} will be on you.`;
-    }
-    return `${this.upper(w.by)} will give you ${time}, no more.`;
   }
   static readonly bare = new RegExp(`^(${['the', 'a', 'an', 'his', 'her', 'their', 'your', 'my', 'our', 'who', 'whose',
     'of', 'in', 'at', 'on', 'from', 'with', 'by', 'under', 'out', 'off', 'back', 'home', 'newly', 'lately'].join('|')}) `, 'i');

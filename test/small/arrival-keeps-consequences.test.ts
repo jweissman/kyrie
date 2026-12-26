@@ -34,9 +34,11 @@ describe('a warning on arriving', () => {
   Goal false.`, { horizon: ['inhabitants'] });
     await t.perform('go(t__gate,t__hall)');
     const lines = t.leaf.exchange!.lines, warning = lines.filter(l => l.halts).map(l => l.text);
-    expect(warning).toEqual(['The grey dog gets up off the stones. Its hackles rise. It waits.']);
+    // Its wait with it, as one thing said (WarningWait).
+    expect(warning).toEqual([expect.stringMatching(
+      /^The grey dog gets up off the stones\. Its hackles rise\. It waits\. In \d+ minutes it will be on you\.$/)]);
     const first: ExchangeLine = { text: 'The old kings lie here. Their shields hang in two rows. No one has swept.', kind: 'telling' };
     const told = SceneBudget.typed([{ parts: [{ text: 'It is pitch dark.' }] }], [], [], SceneBudget.arriving({}, [first, ...lines]));
-    expect(told.unsaid).toEqual(lines.filter(l => !l.halts).map(l => l.text));
+    expect(told.unsaid ?? []).toEqual(lines.filter(l => !l.halts).map(l => l.text));
   });
 });

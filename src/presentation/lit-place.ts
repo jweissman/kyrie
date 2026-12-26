@@ -5,6 +5,7 @@ import type { Exchange, ExchangeLine } from './narrator';
 import type { PlayerSnapshot } from './player-view';
 import { Presence } from './presence';
 import { SceneBudget } from './scene-budget';
+import { Sentences } from './sentences';
 
 type Seen = { line: ExchangeLine; def: Observation };
 // A place first seen by a light lit where the company stands is told as a place come to is, in its three sentences
@@ -28,17 +29,24 @@ export class LitPlace {
   private static glanced(at: Lighting, lines: ExchangeLine[]): ExchangeLine[] {
     const seen = this.seen(at, lines), scene = seen.find(s => this.scene(s.def, at.here));
     if (!scene || at.recall.saw(scene.def.id)) { return lines; }
-    const text = GlanceLines.trim(scene.line.text), others = seen.filter(s => s !== scene);
+    const others = seen.filter(s => s !== scene);
     // A trap set harms as it stands, and a band's leavings warn of it: said, as a clue is.
     const whole = others.filter(s => this.bears(at, s) || at.warns(s.def)
       || (!!s.def.about && at.traps.get(s.def.about)));
-    let room = [text, ...whole.map(s => s.line.text)]
-      .reduce((n, t) => n - SceneBudget.count(t), SceneBudget.sentences);
-    const held = new Set(others.filter(s => !whole.includes(s) && (room -= SceneBudget.count(s.line.text)) < 0)
-      .map(s => s.line));
-    if (!held.size) { return lines; }
-    const contents = at.contents({ defs: at.defs,
-      told: seen.filter(s => !held.has(s.line)).flatMap(s => [s.def.about, s.def.place]) });
+    // So is anything that came of it besides (a hall beheld), and the place then by its first sentence.
+    const news = lines.filter(l => !l.update && l.kind !== 'telling' && !seen.some(s => s.line === l));
+    const spent = [...news, ...whole.map(s => s.line)].reduce((n, l) => n + SceneBudget.count(l.text), 0);
+    const trimmed = GlanceLines.trim(scene.line.text);
+    const text = spent + SceneBudget.count(trimmed) > SceneBudget.sentences ? Sentences.split(trimmed)[0]! : trimmed;
+    let room = SceneBudget.sentences - spent - SceneBudget.count(text);
+    const held = new Set(others.filter(s => {
+      const fits = whole.includes(s) || SceneBudget.count(s.line.text) <= room;
+      room -= fits && !whole.includes(s) ? SceneBudget.count(s.line.text) : 0;
+      return !fits;
+    }).map(s => s.line));
+    if (!held.size && text === trimmed) { return lines; }
+    const contents = room > 0 ? at.contents({ defs: at.defs,
+      told: seen.filter(s => !held.has(s.line)).flatMap(s => [s.def.about, s.def.place]) }) : undefined;
     const last = lines.findLastIndex(l => seen.some(s => s.line === l) && !held.has(l));
     return lines.flatMap((l, i) => held.has(l) ? [] : [l === scene.line ? { ...l, text } : l,
       ...i === last && contents ? [{ text: contents.text, kind: 'change' as const }] : []]);

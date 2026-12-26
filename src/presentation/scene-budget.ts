@@ -122,11 +122,17 @@ export class SceneBudget {
   // the words of what stops it there, to be answered first (a warning's: the king's rising in his barrow had been held
   // behind the two sentences of what his level was for).
   static arriving(event: Pick<CampaignEvent, 'consequences'>, lines: readonly ExchangeLine[]):
-    { text: string; kind: string }[] {
+    { text: string; kind: string; update?: true }[] {
     const kept = (event.consequences ?? []).some(o => o.kind === 'joined' || o.kind === 'parted');
     return lines.filter(l => l.kind !== 'roll' && l.kind !== 'fight')
       .map(l => l.asks || l.halts || kept && l.source?.startsWith('rule:') || (!l.update && !!l.consequences?.length)
         ? { ...l, kind: 'change' } : l);
+  }
+  // How many sentences what came of coming here has told, for the glance's own lines to give way to
+  // (GlanceLines.within).
+  static came(arrival: { text: string; update?: true }[], gone: readonly string[], unsaid: string[] = []): number {
+    const held = new Set(unsaid), told = arrival.filter(l => !l.update && !held.has(l.text)).map(l => l.text);
+    return [...told, ...gone].reduce((n, t) => n + SceneBudget.count(t), 0);
   }
   // Which lines of what came of coming here the glance tells: the first, any that is not the telling of it (a change,
   // a revelation, a turn of a fight), and the rest while room is left.
