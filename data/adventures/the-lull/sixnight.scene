@@ -3,7 +3,7 @@ id: lull
 title: The Lull
 ---
 THING bridge_gap: the gap in the Shift Bridge, on shift_bridge is scenery
-BROKEN (blocking). The Shift Bridge is down: two old piers, and the leat running deep and quick between them.
+BROKEN (blocking). The Shift Bridge is down.
 MENDED. The Shift Bridge is whole again, new oak over old stone.
 ---
 THING beam: the beam across the Mill doors, at mill_floor

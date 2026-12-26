@@ -87,7 +87,7 @@ Module arcology "The Numbered House" {
   // --- the Drawer Gallery --------------------------------------------------------------------------------------
   Observe drawers_scene at drawers when true "A gallery of drawers, floor to roof, each with a brass face and a number, and rolling ladders on rails to reach the high ones. A reading-desk stands in the middle of it with a book chained open on the slope. One bank of drawers has a notched ring fixed in the middle of its face, as big as a dinner-plate.".
   Observe drawers_wet at drawers when water(house, wet_high) "The lowest rows stand a hand in water, and the brass has gone green; damp has got into the numbering, and a few of the drawers have swelled shut.".
-  Observe drawers_dry at drawers when water(house, wet_low) "The air is as dry as a held breath. The brass faces of the drawers are bright, and the paper in the open ones has gone brittle at the edges, and curled.".
+  Observe drawers_dry at drawers when water(house, wet_low) "The brass faces of the drawers are bright, and the paper in the open ones has gone brittle at the edges, and curled.".
   Measure notch(entity). Measure target(entity). Relation pressed(thing).
   Initially Set notch(ring) to 1. Initially Set target(ring) to (1d5+1).
   Thing ring "the notched ring on the drawer-face" at drawers {

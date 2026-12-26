@@ -18,7 +18,7 @@ Module arcology "The Numbered House" {
     State read "The upper count is the road as the Posts laid it, straight; the lower is the road as they were made to lay it, and the difference is the Bend. Under both, in a smaller and later hand: NOT TO BE STRAIGHTENED.".
     Change read "Read the figures on the milestone" from unread to read needing lore.
   }
-  Observe bend_felt at outside as sign when state(bend_stone, unread) "Someone has been at the milestone with a chisel who meant it, and has cut a third line beneath the two, and a fourth over that, and then given up.".
+  Observe bend_felt at outside as sign when state(bend_stone, unread) "Someone has cut a third line beneath the two with a chisel, and a fourth over that, and then given up.".
 
   // --- the Landing ---------------------------------------------------------------------------------------------
   Observe landing_scene at landing when true "A broad shelf of dressed stone runs along the foot of the terraces, wide enough to turn a post-wagon, and behind it stand doors three times the height of a man, the colour of old brass. One has swung a hand's breadth open. Warm air comes out of the gap, smelling of oil and rain-wet metal.".
@@ -66,7 +66,7 @@ Module arcology "The Numbered House" {
     State waiting "The tall post at the end of the lane has a dial in its face, a brass tray under it, and a plate of numerals; its needle rests at nothing.".
     State counted "The needle of the dial stands at the figure it was given, and the post is warm to the touch, as if it had thought about it.".
   }
-  Observe post_plate at lodge of post as reading when state(post, waiting) "The plate under the dial has one line cut on it, and it is a question: HOW MANY ARE YOU, AND HOW MANY LED? It does not say which hand to count with.".
+  Observe post_plate at lodge of post as reading when state(post, waiting) "The plate under the dial has one line cut on it, and it is a question: HOW MANY ARE YOU, AND HOW MANY LED?".
   // The numbers on the plate, one to six.
   Measure numeral(fact).
   Entity n_one: fact "one". Initially Set numeral(n_one) to 1. Entity n_two: fact "two". Initially Set numeral(n_two) to 2. Entity n_three: fact "three". Initially Set numeral(n_three) to 3.

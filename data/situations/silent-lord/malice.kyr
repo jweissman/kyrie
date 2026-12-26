@@ -182,7 +182,7 @@ Module silent_lord "The silent lord" {
   }
   // The warrior reads the disposition of the garrison.
   Rule warrior_garrison when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, ward) and entered(house) and now(p_dawn) once
-    says "{?m} watches the garrison drill by the well for as long as it takes the marshal to walk its length. 'Thirty-one,' {?m} says. 'Twenty of them are the marshal's, and they will do what he says if he says it twice. Eight are the sergeant's, and they stand with their weight on the wrong foot, because they were never taught to stand in a rank.' A nod to the stables. 'And the three who do not drill at all. The marshal does not look at them, and they do not look at him. That is a garrison with a knife in it.'" teaches garrison_read {
+    says "{?m} watches the garrison drill by the well for as long as it takes the marshal to walk its length. 'Thirty-one,' {?m} says. 'Twenty of them are the marshal's, and they will do what he says if he says it twice. Eight are the sergeant's, and they stand with their weight on the wrong foot, because they were never taught to stand in a rank.' A nod to the stables. 'And the three who do not drill at all. The marshal does not look at them, and they do not look at him.'" teaches garrison_read {
   }
   Discovery garrison_read "The garrison is twenty of the marshal's men, eight of the sergeant's, and three of Thole's who do not drill; the marshal does not look at them.".
   Topic marshal_disposition with marshal "Tell {marshal} you know his garrison is twenty and eight and three" when knows(actor, garrison_read) and not befriended(marshal, actor) once {

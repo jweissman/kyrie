@@ -354,7 +354,7 @@ Module circus "Wapshott's Peregrine Circus" {
     says "Mumchance comes on behind you with his ladder, and for three minutes the two of you play the oldest joke there is: he is trying to climb the ladder and you are trying to help him, and every time you help him he falls off. On the last fall you catch him, and he looks at you, and you look at him, and the house, which has been laughing so hard it has gone quiet, makes a noise like a dam going. In the wings, Mumchance's face does not move. His eyes are wet." {
     Assert turnPaid(party). }
   Rule clown_fair near ringpost when fairTurn(party) and booked(party, turn_clown)
-    says "You and Mumchance play the ladder: he climbs, you help, he falls. It gets its laughs, honest ones. Afterwards Mumchance pats your shoulder once, which is a sentence in him." { Assert turnPaid(party). }
+    says "You and Mumchance play the ladder: he climbs, you help, he falls. It gets its laughs, honest ones. Afterwards Mumchance pats your shoulder once." { Assert turnPaid(party). }
   Rule clown_flop near ringpost when flop(party) and booked(party, turn_clown)
     says "You and Mumchance play the ladder, and you are always half a beat behind him, so that he has to wait for you to fall over, and a clown who waits is not funny. He covers for you with a look at the house, a look that says: this is my nephew, he means well. They laugh at the look." { Assert turnPaid(party). }
   Rule tumble_triumph near ringpost when triumph(party) and booked(party, turn_tumble)

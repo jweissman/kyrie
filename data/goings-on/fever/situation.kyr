@@ -65,10 +65,10 @@ Module fever "A fever on the green" {
 
   // The same day, the child sleeps; from the next, she is up (play 9 was told "she sat up this morning" minutes after).
   Topic mother_sleeping with mother "Ask {mother} how the child is" when mended(mother) and day(clock) == mendedOn(mother) once {
-    Says "'Asleep,' says {mother}. 'Properly asleep, not that other thing.' She takes your hand in both of hers, and does not say anything else, and does not need to.".
+    Says "'Asleep,' says {mother}. 'Properly asleep, not that other thing.' She takes your hand in both of hers.".
   }
   Topic mother_thanks with mother "Ask {mother} how the child is" when mended(mother) and day(clock) > mendedOn(mother) once {
-    Says "'She sat up this morning and asked for bread,' says {mother}. 'Bread.' She takes your hand in both of hers, and does not say anything else, and does not need to.".
+    Says "'She sat up this morning and asked for bread,' says {mother}. 'Bread.' She takes your hand in both of hers.".
   }
   Topic sister_thanks with sister "Speak with {sister}" when mended(mother) and not offered(sister) once {
     Says "{sister} is the child's elder sister. 'She is eating,' she says. 'You fetched the herbs when nobody else would. Ask me along, and I will come. I can pull my weight.'".

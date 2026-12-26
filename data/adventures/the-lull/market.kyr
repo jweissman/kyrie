@@ -89,6 +89,6 @@ Module lull "The Lull" {
     Requires nanPartner(nan) and lullOpen() and hour(clock) < 14 and not nanCarried(actor).
     Time 24.
     On success { Increase quantity(actor, gold) by 4. Assert nanCarried(actor). }
-    Result "You stand on the Green with the tray round your neck and smile, and the Lull women come, and buy, ribbons mostly, for babies; and at two Nan counts the take on the trestle and pushes your third across. Four coin. It stays in your hand, because you will be over the Tump with it before sunset. You find you do not look at the Post on your way out.".
+    Result "You stand on the Green with the tray round your neck and smile, and the Lull women come, and buy, ribbons mostly, for babies; and at two Nan counts the take on the trestle and pushes your third across. Four coin. It stays in your hand, because you will be over the Tump with it before sunset.".
   }
 }
