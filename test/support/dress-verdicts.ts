@@ -1,6 +1,7 @@
-import type { Frame } from '../../src/creation/protocol';
+import type { Entry, Frame } from '../../src/creation/protocol';
 import type { Question } from '../../src/frame/talk-question';
 import type { PlaceAsked } from '../../src/frame/place-question';
+import type { Priced } from '../../src/frame/trade-question';
 import type { TalkAsked } from '../../src/frame/talk-question';
 import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
 import type { Choice } from '../../src/presentation/choice-list';
@@ -119,13 +120,23 @@ export class DressVerdicts {
   // What the page itself holds that a player is told, the engine's words or the browser's (never the frame's).
   static readonly page = new ToldFields<Pick<AppState, 'stalled' | 'error' | 'unkept' | 'help' | 'pending' | 'step' | 'stage'
     | 'story' | 'outdoors' | 'charted' | 'mapPage' | 'walking' | 'ball' | 'aside'>>().all({
-    both: ['stalled', 'error', 'unkept', 'help', 'pending', 'step', 'stage', 'outdoors', 'charted', 'mapPage',
+    both: ['stalled', 'error', 'unkept', 'help', 'pending', 'step', 'stage', 'story', 'outdoors', 'charted', 'mapPage',
       'ball', 'aside'],
-    'painted only: the whole story; the Spectrum\'s log is the last lines the frame carries (OR-11917)': ['story'],
     'painted only: a journey drawn as a mark walked over the board': ['walking'],
+  });
+  // An entry of the log (StoryTold), and what a ware of a trade says beside its words.
+  static readonly entry = new ToldFields<Entry>().all({
+    both: ['placeName', 'said', 'lines', 'notes'],
+    'engine: whether the place is the last one\'s, and which entries came since': ['id', 'place'],
+    'neither: the hour stands in what is told where it matters, and the line for tests': ['at', 'elapsed', 'arrival',
+      'tone', 'title'],
+  });
+  static readonly priced = new ToldFields<Priced>().all({
+    both: ['coin', 'left', 'use', 'versus', 'dear'],
+    'spectrum only: a sale\'s price has a plus before it; its row says "Sell" in both': ['fetches'],
   });
   static readonly every = { combat: this.combat, combatant: this.combatant, member: this.member, sheet: this.sheet,
     act: this.act, development: this.development, leaf: this.leaf, frame: this.frame, question: this.question,
     place: this.place, talk: this.talk, choice: this.choice, glance: this.glance,
-    screen: this.screen, page: this.page };
+    screen: this.screen, page: this.page, entry: this.entry, priced: this.priced };
 }

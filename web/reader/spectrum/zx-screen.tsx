@@ -51,6 +51,8 @@ export interface ZxParts {
   picture?: ZxPicture;
   head?: string[]; emblem?: string; status?: string; diamond?: { tone?: string; words: string[] };
   title?: string; lines: ZxLine[]; rows: ZxRow[];
+  // Lines read from their end, the newest at the foot and the older scrolled back to (the log), as a telling's are.
+  newest?: true;
   // What a grave act chosen once asks before it is done: the newest of what is told, whole, its row saying only that it
   // is chosen again (Grave.again; the painted page's: SceneTold.asking).
   asked?: string;

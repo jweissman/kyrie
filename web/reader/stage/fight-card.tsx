@@ -70,9 +70,7 @@ export class FightCard {
   private static named(f: CombatantRow, foe?: boolean): string { return foe ? Words.upper(f.told ?? f.name) : Words.short(f.name); }
   // How hurt, in words: nothing of one unhurt; of a foe in the dark, only whether it stands.
   private static hurt(f: CombatantRow, unseen?: boolean): string | undefined {
-    const out = FightTold.out(f);
-    if (out) { return out; }
-    return unseen ? 'standing' : f.hp < f.maxHp ? Words.hurt(f.hp, f.maxHp) : undefined;
+    return FightTold.out(f) ?? FightTold.unseen(f, unseen) ?? (f.hp < f.maxHp ? Words.hurt(f.hp, f.maxHp) : undefined);
   }
   // One of the company's hit points in number, to a hand over them and to a reader: how many are left is the bar's to
   // show (the owner, 28 December: "I still don't like this "1 of 2" style we have for presenting HP").

@@ -2,7 +2,6 @@ import type { Entry, Frame } from '../../src/creation/protocol';
 import type { Screen } from '../../src/presentation/screen-types';
 import type { ReaderApp } from './reader-app';
 import { useRef, useState } from 'react';
-import { Words } from '../../src/presentation/words';
 import { StorySearch } from './story-search';
 import { Scrolled } from './stage/scrolled';
 import { Told } from './stage/told';
@@ -10,6 +9,7 @@ import { Typography } from '../../src/presentation/typography';
 import { CharacterPage } from './character-page';
 import { BoardField } from './board-field';
 import { Notebook, type Note } from '../../src/frame/notebook';
+import { StoryTold, type StoryPart } from '../../src/frame/story-told';
 
 // What takes the right-hand side's place when asked for: your notes (what is unfinished, what you know, and how sure
 // you can be of it), the story so far, the company. It is read; what can be done from it, the way back to what is here
@@ -18,7 +18,7 @@ export class Sheet {
   static View({ app }: { app: ReaderApp }) {
     const s = app.state, frame = s.frame!;
     const body = s.view === 'journal' ? <Sheet.Journal app={app} frame={frame} />
-      : s.view === 'story' ? <Sheet.Story entries={Sheet.whole(s.story, frame.entries)} /> : <CharacterPage.View app={app} />;
+      : s.view === 'story' ? <Sheet.Story entries={StoryTold.whole(s.story, frame.entries)} /> : <CharacterPage.View app={app} />;
     return (
       <section className={`sheet view-${s.view}`} data-region="details" aria-label={s.view}>
         {body}
@@ -84,13 +84,13 @@ export class Sheet {
           {n.facts.map(f => <p key={f.text}>{Typography.curl(f.text)}
             {f.how && <span className="how">{Typography.curl(f.how)}</span>}</p>)}
           {n.parts && <ul className="note-parts">{n.parts.map(p => <li key={p.text} data-done={p.done || undefined}>
-            {Typography.curl(Sheet.part(p))}</li>)}</ul>}
+            {Typography.curl(Sheet.aimed(p))}</li>)}</ul>}
         </div>
       </article>
     );
   }
   // A part of the aim, said done in words, never by colour alone (OR-468).
-  static part(p: { text: string; done: boolean }): string {
+  static aimed(p: { text: string; done: boolean }): string {
     const said = p.text.charAt(0).toUpperCase() + p.text.slice(1);
     return p.done ? `${said}: done.` : `${said}.`;
   }
@@ -98,19 +98,12 @@ export class Sheet {
   static charted(screen: Screen, id: string): string {
     return screen.region?.land ? BoardField.whither(screen.region, id) ?? id : id;
   }
-  // The story as asked for, and whatever has happened since it came.
-  static whole(story: Entry[] | undefined, recent: Entry[]): Entry[] {
-    const last = story?.at(-1)?.id ?? -1;
-    return story ? [...story, ...recent.filter(e => e.id > last)] : recent;
-  }
   // Everything so far, place by place; what was said before is not set down again (the owner, 3 November: the same
   // answer to the same question twice was two entries), only that it was. The engine's log (the owner, 29 November:
   // "a separate 'engine log' where you can see game history for full details", reviewable from the Notes): what was
   // told, and under it what was got and spent, the experience and the levels, which the flow no longer tells.
   static Story({ entries: all }: { entries: Entry[] }) {
     const [query, ask] = useState(''), entries = StorySearch.filter(all, query);
-    let place = '';
-    const told = new Set<string>();
     return (
       <article className="story" aria-label="The log" data-region="log">
         <h2>The log</h2>
@@ -118,20 +111,19 @@ export class Sheet {
         <p className="story-search"><input type="search" value={query} placeholder="Search the story" aria-label="Search the story"
           data-action="story-search" onChange={e => ask(e.target.value)} />
           {query && <span className="how">{entries.length === 1 ? '1 entry' : `${entries.length} entries`}</span>}</p>
-        {entries.length ? entries.map(e => {
-          const chapter = e.place !== place ? <h3 key={`h${e.id}`}>{Words.upper(e.placeName)}</h3> : null;
-          place = e.place;
-          // A line of a few words (time passes, a door opens) is said again as often as it happens.
-          const fresh = e.lines.filter(l => l.length < 60 || !told.has(l)), again = e.lines.length > 0 && !fresh.length;
-          e.lines.forEach(l => told.add(l));
-          return <div key={e.id}>{chapter}
-            {e.said && !Words.restates(Words.echo(Words.lastSaid(e.said)), e.lines[0])
-              && <p className="you">{Words.echo(Words.lastSaid(e.said))}</p>}
-            {again ? <p className="again">The same as before.</p> : fresh.map((l, i) => <p key={i}><Told.Said text={l} /></p>)}
-            {e.notes.map((n, i) => <p key={`n${i}`} className="logged">{Typography.curl(n)}</p>)}</div>;
-        }) : <p className="none">{query ? 'Nothing in the story says that.' : 'Nothing has happened yet.'}</p>}
+        {entries.length ? StoryTold.entries(entries).map(e => <div key={e.id}>{e.parts.map(Sheet.part)}</div>)
+          : <p className="none">{query ? 'Nothing in the story says that.' : StoryTold.none}</p>}
       </article>
     );
+  }
+  private static part(this: void, p: StoryPart, i: number) {
+    switch (p.kind) {
+      case 'heading': return <h3 key={i}>{p.text}</h3>;
+      case 'you': return <p key={i} className="you">{p.text}</p>;
+      case 'told': return <p key={i}><Told.Said text={p.text} /></p>;
+      case 'again': return <p key={i} className="again">{p.text}</p>;
+      case 'note': return <p key={i} className="logged">{Typography.curl(p.text)}</p>;
+    }
   }
   // When the company next eats, or that it is hungry: the ration clock had to be found out by resting and waiting
   // (the cold review's "rest and food are interesting but opaque", REV-14).

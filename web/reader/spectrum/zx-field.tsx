@@ -13,7 +13,8 @@ import { ZxJuice } from './zx-juice';
 // last, then how the fight stands, scrolling within its height by whole lines. Where each region stands is the grid's (ZxGrids.field), never its words': lighting a
 // row or telling a line moves no box. The painting shows only in the cells outside them.
 export interface ZxFoe {
-  id: string; name: string; value: string; bar: number;
+  // bar: how much of it is left, none of one the company cannot see (its cells then blank, nothing moved).
+  id: string; name: string; value: string; bar?: number;
   // Its conditions as the engine names them (those that hurt and those that help), in a line under its name.
   marks: string[];
   // What it is, where it is known and its name has not said it, and whom it goes for and what that costs them where it
@@ -86,7 +87,8 @@ export class ZxField {
   // The steps the number a blow cost rises by, a quarter of a line each, its ink stepping down after the third.
   static readonly rise = 6;
   // A bar of eight cells (or as many as given), whole blocks and the rest dotted.
-  static bar(part: number, cells = 8): string {
+  static bar(part: number | undefined, cells = 8): string {
+    if (part === undefined) { return '\u00a0'.repeat(cells); }
     const n = Math.max(0, Math.min(cells, Math.round(part * cells)));
     return `${'█'.repeat(n)}${'░'.repeat(cells - n)}`;
   }

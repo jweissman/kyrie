@@ -105,6 +105,10 @@ export class FightTold {
   static out(f: Pick<CombatantRow, 'down' | 'hp' | 'yielded'>): 'down' | 'yields' | undefined {
     return f.yielded ? 'yields' : f.down || f.hp <= 0 ? 'down' : undefined;
   }
+  // Of a foe in the dark, only whether it stands: how hurt it is cannot be seen, and no page counts it (OR-11916).
+  static unseen(foe: Pick<CombatantRow, 'down' | 'hp' | 'yielded'>, dark?: boolean): 'standing' | undefined {
+    return dark && !this.out(foe) ? 'standing' : undefined;
+  }
   // What a foe means to do this round (CombatantRow.intent, "Bite → Wenna", and .harm): with what, at whom, and what
   // it costs them; none of one fallen, or who means nothing yet.
   static meant({ down, intent, harm }: Pick<CombatantRow, 'down' | 'intent' | 'harm'>): Meant | undefined {

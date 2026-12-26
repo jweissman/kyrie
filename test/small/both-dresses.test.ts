@@ -1,18 +1,28 @@
 import { describe, expect, it } from 'bun:test';
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { Frame } from '../../src/creation/protocol';
+import type { Entry, Frame } from '../../src/creation/protocol';
 import type { SheetPage } from '../../src/frame/sheet-menu';
 import { SheetMenu } from '../../src/frame/sheet-menu';
 import { CharacterSheet as SheetRowsOf } from '../../src/frame/character-sheet';
 import type { CombatScreen, CombatantRow, MemberRow } from '../../src/presentation/screen-types';
+import type { Choice } from '../../src/presentation/choice-list';
+import { StoryTold } from '../../src/frame/story-told';
+import type { TalkAsked } from '../../src/frame/talk-question';
+import { TradeQuestion } from '../../src/frame/trade-question';
+import type { Ware } from '../../src/frame/wares';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { CharacterPage } from '../../web/reader/character-page';
+import { Sheet } from '../../web/reader/sheet';
 import { SheetRows } from '../../web/reader/sheet-rows';
+import { Act } from '../../web/reader/stage/act';
 import { FightAtThreshold } from '../../web/reader/stage/fight-at-threshold';
 import { FightStage } from '../../web/reader/stage/fight-stage';
+import { TalkStage } from '../../web/reader/stage/talk-stage';
 import { ZxGrids } from '../../web/reader/spectrum/zx-grid';
+import { ZxScreen } from '../../web/reader/spectrum/zx-screen';
 import { ZxSides } from '../../web/reader/spectrum/zx-sides';
+import { ZxTrade } from '../../web/reader/spectrum/zx-trade';
 import { DressVerdicts } from '../support/dress-verdicts';
 
 // What the engine tells, both dresses of the page tell, or say by name why not (OR-11914). That every field is decided
@@ -86,6 +96,31 @@ class Dresses {
     return { painted: Dresses.drawn(...painted),
       spectrum: Dresses.drawn(...apps.map(app => createElement(ZxSides.Book, { app }))) };
   }
+  // The log: two entries asked for, and one come since, with an answer told twice.
+  static log(): { painted: string; spectrum: string } {
+    const entry = (id: number, over: object) => ({ id, at: '', elapsed: 0, place: 'stair', placeName: 'zstair', tone: 'act',
+      title: '', notes: [], lines: [], ...over }) as unknown as Entry;
+    const long = `Zlong ${'and on '.repeat(12)}`, first = entry(1, { said: 'Press the zdoor', lines: ['It gives.', long] });
+    const story = [first, entry(2, { said: 'Press it again', lines: [long], notes: ['zcoin spent'] })];
+    const app = Dresses.app({ view: 'story', story, frame: Dresses.frame({ entries: [story[1],
+      entry(3, { place: 'yard', placeName: 'zyard', lines: ['Zsince.'] })] }) });
+    return { painted: Dresses.drawn(createElement(Sheet.View, { app })),
+      spectrum: Dresses.drawn(createElement(ZxSides.Book, { app })) };
+  }
+  // A counter: a lamp, armour beyond the purse, and a spear better than what is carried.
+  static trade(): { painted: string; spectrum: string } {
+    const buy = (id: string, command?: string, versus?: string) => ({ id, label: `Z${id}`, tone: 'person',
+      ...command ? { command } : { disabled: 'It costs 100 coin.' }, ...versus ? { versus } : {} }) as Choice;
+    const wares: Ware[] = [{ name: 'lamp', kind: 'lamp', price: 7, stock: 2, use: 'zburns oil', buy: buy('lamp', 'buy(lamp)') },
+      { name: 'plate', kind: 'plate', price: 100, stock: 1, use: 'zarmour', buy: buy('plate') },
+      { name: 'spear', kind: 'spear', price: 3, stock: 1, use: 'zweapon', buy: buy('spear', 'buy(spear)', 'zbetter') }];
+    const asked = TradeQuestion.rows({ sales: [], services: [], wares, short: [] }, { page: 0, who: 'Zkeeper', purse: 12 });
+    const talk = { talk: { subject: { id: 'k', name: 'Zkeeper' } }, trading: true, ...asked, marks: {}, lines: [], buys: [] };
+    const app = Dresses.app({ frame: Dresses.frame({ question: { talk } }) });
+    const q = talk as unknown as TalkAsked, parts = ZxTrade.parts(app), said = parts.rows.map(r => r.say).join('\n');
+    return { painted: Dresses.drawn(createElement(TalkStage.Trading, { app, q, draw: Act.draw(app) })),
+      spectrum: `${said}\n${Dresses.drawn(createElement(ZxScreen.View, { parts }))}` };
+  }
   static has(want: Words[string] | undefined, side: 'painted' | 'spectrum', page: string): boolean {
     if (typeof want === 'string') { return page.toLowerCase().includes(want.toLowerCase()); }
     return !!want?.[side].test(page);
@@ -135,6 +170,20 @@ describe('what the engine tells, in both dresses', () => {
       does: 'zburn', spellcasting: 'zslot', burden: 'zburden', specialty: 'zabout', born: 'zgift', heart: 'zmend', perks: 'zlets',
       persona: 'zpersona' };
     expect(Dresses.untold(DressVerdicts.sheet.both, facts, sheet)).toEqual([]);
+  });
+  it('tells the log whole on both pages: where, what was done, what was told once, and what was spent', () => {
+    const log = Dresses.log(), words: Words = { placeName: 'zyard', said: 'Press the zdoor', lines: 'Zsince.', notes: 'zcoin spent' };
+    expect(Dresses.untold(DressVerdicts.entry.both, words, log)).toEqual([]);
+    for (const page of [log.painted, log.spectrum]) {
+      expect([page.split('Zlong').length - 1, page.split('Zstair').length - 1]).toEqual([1, 1]);
+      expect(page).toContain(StoryTold.again);
+    }
+  });
+  it('tells what a ware costs, what it is for and how it compares on both counters', () => {
+    const trade = Dresses.trade(), words: Words = { coin: '7', left: '2 left', use: 'zburns oil', versus: 'zbetter',
+      dear: { painted: /choice-row shut[^>]*data-choice="plate"/, spectrum: /dear/ } };
+    expect(Dresses.untold(DressVerdicts.priced.both, words, trade)).toEqual([]);
+    for (const page of [trade.painted, trade.spectrum]) { expect(page).not.toContain('zweapon'); }
   });
   it('tells an act\'s figures and a development\'s changes on both sheets', () => {
     const act: Words = { name: 'zburn', kind: 'spell', level: 'first level', yet: 'zsand', dice: 'zdice', average: '2.5', cost: 'zcost',

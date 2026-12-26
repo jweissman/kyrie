@@ -3,6 +3,7 @@ import { Glyphs } from '../creation/glyphs';
 import { DigitSettle } from '../digit-settle';
 import type { Talk } from '../../../src/presentation/attending';
 import type { Choice } from '../../../src/presentation/choice-list';
+import { ChoicePrice } from '../../../src/presentation/choice-price';
 import type { ReaderApp } from '../reader-app';
 import { TalkLines, type TalkLine } from '../../../src/frame/talk-lines';
 import { Typography } from '../../../src/presentation/typography';
@@ -281,7 +282,7 @@ export class TalkStage {
     // Beyond the purse, it is quieter and says nothing more: what the company has is said once, above.
     return <li key={c.id} className={mark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={c} draw={draw}
       quiet={!!p?.dear} number={n} label={label} {...ChoiceRow.mark(mark)}
-      aside={p?.versus ? `${ware} · ${p.versus}` : ware} /></li>;
+      aside={[ware, ChoicePrice.beside(c)].filter(Boolean).join(' · ')} /></li>;
   }
   // A question already put stays to be put again, quieter, and says so; one the last answer opened is marked new.
   // What pays the company is marked green, as the likeness that has something for it is (see Owed), and said so to a
