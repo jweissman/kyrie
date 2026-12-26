@@ -11,7 +11,8 @@ import { ToldConsequences } from './told-consequences';
 // on with no aim, no gold and no word of either (impatient-presser-v3-4, P113).
 export class AimMet {
   // Met where the act's own record has it so (AimsConcluded, OR-11280): an aim that lapsed, whatever else was seen
-  // through beside it, or was let go of, is not said to be met.
+  // through beside it, or was let go of, is not said to be met; and one led on to the next aim for the same end is said
+  // by that next alone (OR-12076).
   // events: the act, and the journey's legs it ended (ToldConsequences.units).
   static of(before: PlayerSnapshot, after: PlayerSnapshot, events: () => readonly CampaignEvent[]):
     Pick<ActionFeedback, 'met' | 'turned' | 'past'> {
@@ -25,7 +26,7 @@ export class AimMet {
     // In a clause or two: the whole of it is the Book's, and the party's aside's.
     const on = next && AimSaid.told(FictionalTime.prose(next));
     return ended === 'met' ? { met: on ? { on } : {} }
-      : { ...ended ? { past: true } : {}, ...on ? { turned: { on } } : {} };
+      : { ...ended === 'lapsed' ? { past: true } : {}, ...on ? { turned: { on } } : {} };
   }
   // One that a story put another in place of is not said to be met, and what is followed now is said all the same: a
   // ladder found behind the wheel had turned "the cut wall goes up to the sky" into a spider to be got past, and the

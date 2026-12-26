@@ -100,7 +100,7 @@ export class Pursuit {
       // offers the word first (Undertakings.rank). Her errand done at the shrine, a mage of four hit points had been
       // sent on so for the bane the writing told of, back down the barrow, and died there (OR-8125).
       const aside = this.aside(kept ?? {}, a => now.has(a));
-      const next = (part.length === 1 ? part[0] : (come || lone)
+      const next = this.ledOn(campaign, followed, held) ?? (part.length === 1 ? part[0] : (come || lone)
         ?? (this.told(campaign, now) ? undefined : Undertakings.opened(campaign, followed, arisen)))
         ?? (aside.aside ? undefined : this.meanwhile(campaign, story, held));
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
@@ -113,6 +113,12 @@ export class Pursuit {
       current.following = { id: next.id, chosen: true,
         ...passed ? this.aside({ ...aside, waited: this.waiting(campaign, aside.waited) }, () => true) : aside };
     }
+  }
+  // The aim the one followed was led on to, held for the same end, as the act's own record has it (AimsConcluded).
+  private static ledOn(campaign: Campaign, followed: string, held: readonly Objective[]): Objective | undefined {
+    const by = (campaign.history.at(-1)?.consequences ?? [])
+      .flatMap(c => c.kind === 'aim' && c.aim === followed && c.ended === 'led-on' ? [c.by] : [])[0];
+    return by === undefined ? undefined : held.find(o => o.id === by);
   }
   // A story's next part past the edge of the hex, told of and not held before the map is had (Processes.past,
   // OR-11254): the one other aim of it still held, meanwhile. The sea-gate wound shut and the reeve to be told over the

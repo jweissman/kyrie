@@ -24,8 +24,9 @@ import type { Witness } from './told-witness';
 // - moved: the company come somewhere (at);
 // - fight-ended: a fight over, and how (its end event);
 // - aim: an aim the act ended, and how: met, by the place, the milestone, the module, what was found out or whom it
-//   met, or the fact its author says it is for; or lapsed, by the fact it stood on that went (AimsConcluded, OR-11280,
-//   OR-11508, OR-11552). One the player sets aside is no act's, and is not here (Pursuit);
+//   met, or the fact its author says it is for; or led on, by the aim held now for the same end (OR-12076); or lapsed,
+//   by the fact it stood on that went (AimsConcluded, OR-11280, OR-11508, OR-11552). One the player sets aside is no
+//   act's, and is not here (Pursuit);
 // - experience, mana: one of the company's risen or fallen (amount, signed), and a level earned by it, not yet taken
 //   (level-ready), or one taken (level): read from what the command changed of its creatures (BodyConsequences,
 //   OR-10210), by its creature;
@@ -55,7 +56,7 @@ export type ActConsequence = (
   | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }
   | { kind: 'moved'; to: string }
   | { kind: 'fight-ended'; outcome: string }
-  | { kind: 'aim'; aim: string; ended: 'met' | 'lapsed'; by: string }
+  | { kind: 'aim'; aim: string; ended: 'met' | 'lapsed' | 'led-on'; by: string }
   | { kind: 'experience' | 'mana'; who: string; name: string; amount: number; left: number }
   | { kind: 'health'; who: string; name: string; amount: number; left: number; most: number }
   | { kind: 'level-ready' | 'level'; who: string; name: string; level: number; hp?: { gained: number; most: number } }

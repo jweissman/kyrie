@@ -45,6 +45,39 @@ describe('an aim ended, written out and by its names', () => {
     });
   }
 });
+// Two steps of one errand, each an aim for the same end: the first is led on to the second, which is followed in its
+// place; nothing is lost by it, whatever the two are called (OR-12076; Dova Osei's favour in Tethys had read "Your aim
+// is past doing" as she was spoken to).
+describe('an aim led on to the next step of its errand', () => {
+  const errand = (first: string, second: string) => `
+    Place gate "the gate" is settlement.
+    Place leads "the leads" is room within gate outdoors.
+    Company party "You" of 1 at leads.
+    Relation asked(). Relation lit(place).
+    Query beaconLit() means lit(leads).
+    Action ask "Ask for the key" at leads { Requires not asked(). Time 1.
+      On success { Assert asked(). } Result "It is in your hand.". }
+    Action light "Light the beacon" at leads { Requires asked() and not lit(leads). Time 1.
+      On success { Assert lit(leads). } Result "It burns.". }
+    Objective key when not asked() until ${first} toward leads "Ask for the key of the beacon.".
+    Objective signal when asked() until ${second} toward leads "Light the beacon for the watch.".
+    Goal false.`;
+  for (const [first, second] of [['lit(leads)', 'lit(leads)'], ['beaconLit()', 'lit(leads)'],
+    ['beaconLit()', 'beaconLit()']] as const) {
+    it(`is not lost, and the next is followed: ${first}, ${second}`, async () => {
+      const t = (await Tiny.start(errand(first, second), { horizon: ['services', 'needs', 'probing'] })).follow('key');
+      const press = (name: string) => t.perform(PlayerView.choices(t.campaign)
+        .find(c => c.choice.name === name)!.choice.id);
+      const said = () => (t.leaf.exchange?.lines ?? []).map(l => l.text).filter(l => /aim/i.test(l));
+      await press('Ask for the key');
+      expect(ended(t)).toEqual([['t__key', 'led-on', 't__signal']]);
+      expect(said()).toEqual(['Your aim now: Light the beacon for the watch.']);
+      await press('Light the beacon');
+      expect(ended(t)).toEqual([['t__signal', 'met', 't__lit(t__leads)']]);
+      expect(said()).toEqual(['Your aim is met.']);
+    });
+  }
+});
 // The aim and the milestone that turn on one thing, either of them by its name: with only one named, the aim was gone
 // and nothing said.
 describe('an aim met by a milestone', () => {

@@ -21,9 +21,10 @@ export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[];
 // out or whom it was to meet (OR-11508: "Ask at Finnan's house after the work", asked, was on no page after, with no
 // word). The same learned anywhere else leaves the aim to lapse: nobody asked on the lane after all.
 // Where its author says what it is for (until …), it is met as that comes to be so, and by nothing else.
-// Or it lapses: what it stood on goes, and what its author says it is for has not come (OR-11552, DR-470). The record
-// has which, and by what, and the page reads it there. Of one whose author does not say, and which nothing seen through
-// accounts for, neither can be told, and nothing is recorded of it.
+// Or it lapses: what it stood on goes, and what its author says it is for has not come (OR-11552, DR-470); or it is led
+// on, where another aim is held now for the same end (OR-12076). The record has which, and by what, and the page reads
+// it there. Of one whose author does not say, and which nothing seen through accounts for, neither can be told, and
+// nothing is recorded of it.
 export class AimsConcluded {
   static of(company: string, before: World, after: World, act: Concluding): ActConsequence[] {
     const reasons = this.reasons(company, before, after, act);
@@ -35,11 +36,20 @@ export class AimsConcluded {
       const why = reasons.find(r => [...r.reads].some(x => waits.has(x))
         && (!r.there || this.led(o, company, after, act.on ?? [])));
       if (o.until && !after.test(o.until)) {
-        return [{ ...aim, ended: 'lapsed', by: this.gone(o, before, after), witness: own }];
+        const on = this.next(o, after);
+        return [on ? { ...aim, ended: 'led-on', by: on, witness: own }
+          : { ...aim, ended: 'lapsed', by: this.gone(o, before, after), witness: own }];
       }
       return why ? [{ ...aim, ended: 'met', by: why.by, witness: why.witness }]
         : o.until ? [{ ...aim, ended: 'met', by: this.come(o.until, before, after), witness: own }] : [];
     });
+  }
+  // The aim now held for the same end, a further step of one errand (Dova Osei spoken to, and then Okafor told of her):
+  // the first is led on to it, and nothing is lost.
+  private static next(o: Objective, after: World): string | undefined {
+    const end = JSON.stringify(this.opened(o.until!, after.module));
+    return after.module.objectives?.find(x => x.id !== o.id && x.until
+      && JSON.stringify(this.opened(x.until, after.module)) === end && after.test(x.when))?.id;
   }
   // The first fact of a condition that the act brought about, and of what an aim stood on, that it took away.
   private static come(p: Predicate, before: World, after: World): string {
