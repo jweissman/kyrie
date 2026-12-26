@@ -74,14 +74,15 @@ describe('Character › Each calling\'s first hour', () => {
     expect(fallen(lives).length, `fallen: ${fallen(lives).join(', ')}`).toBeLessThanOrEqual(falls);
   }, 240000);
   // Fifty moves in four countries, as the thief's and the ranger's are forty (24 December, OR-11018: a foe's blow lands
-  // as often as the SRD says). How she fights is read of the lives that fight, a candle lit no blow: nine hit points
+  // as often as the SRD says). How she fights is read of the lives that fight, a candle lit or a camp made no blow
+  // (on s4 she meets no fight in the fifty, since a floor's coins are had before other work): nine hit points
   // are led into no band that could fell them, and since the levels are drawn with their worlds and held at their gates
   // (25 December, OR-11175, OR-11176) three of the four turn back from the first band they meet, to the town for hands.
   it('as a monk: down under the stones, in flurries and kicks, three of four standing', async () => {
     const lives = await walked('monk', 50, true);
     for (const [, h] of lives) { found(h); }
     expect(lives.flatMap(([seed, h]) => unled(h).map(l => `${seed}: ${l}`))).toEqual([]);
-    const fought = lives.filter(([, h]) => [...h.used.keys()].some(x => !x.startsWith('item-')));
+    const fought = lives.filter(([, h]) => [...h.used.keys()].some(x => !x.startsWith('item-') && x !== 'camp_recovery'));
     expect(fought.length).toBeGreaterThan(0);
     expect(fought.filter(([, h]) => !['flurry_of_blows', 'roundhouse'].some(x => h.used.has(x))).map(([seed]) => seed))
       .toEqual([]);

@@ -68,4 +68,15 @@ describe('an aim beyond the company as it stands', () => {
     await t.perform('change_thing(t__mouth_coins_gather)');
     expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
   }, 30000);
+  // Over a pot of coins at the head of an ore pass, s4's mage had been led down it feet first, to what lay in wait.
+  it('has what lies here had before a way that asks a risk, and says where to look for hands over it', async () => {
+    const t = await at(['Place pit "the pit" is room within barrow indoors.',
+      'Passage pass "the ore pass" is path between mouth and pit one way.', ...DeepRooms.coins('mouth', 9)].join('\n'));
+    await t.play('To the hall of bones');
+    await t.play('To the barrow\'s mouth');
+    const { acts, continuance } = t.glance;
+    expect(acts[0]?.subject).toBe('t__mouth_coins');
+    expect(acts.slice(0, -1).some(a => a.marks.some(m => !!m.ask))).toBe(false);
+    expect(continuance?.said).toEndWith(`${AimGrown.more} Look for either at Holm.`);
+  }, 30000);
 });

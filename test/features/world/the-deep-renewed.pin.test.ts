@@ -9,7 +9,7 @@ import { Environment } from '../../../src/campaign/environment';
 import { Tiny } from '../../support/tiny';
 
 // Each probe on the kernel and the packages it reads (OR-407).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants', 'probing'], ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings'], ...options });
 
 // The deep renewed (OR-1622): a level emptied is not emptied for good. Bands wait beyond the workings one after
 // another; the first moves into a room the company emptied, the first dawn after it is gone off the level, and once

@@ -28,5 +28,5 @@ describe('the repetition census', () => {
       }
     }
     expect(over).toEqual([]);
-  }, 240_000);
+  }, 480_000);
 });

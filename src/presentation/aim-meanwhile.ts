@@ -43,8 +43,12 @@ export class AimMeanwhile {
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
     // What lies here to be had comes before work elsewhere: a life in the gallery of a barrow's halls had been led out
     // to ask a question in the town, over a burst coffer's coins at its feet, and came back by the same rooms for them.
-    if (aim.open.some(c => this.lying(c))) { return undefined; }
     const other = HeldLead.instead(campaign, screen);
+    if (aim.open.some(c => this.lying(c))) {
+      const at = other || told.continuance?.kind !== 'frontier' ? undefined : this.home(aim)?.name;
+      const over = at ? this.look(said, at) : said;
+      return { acts: this.first(told.acts), continuance: { ...told.continuance!, said: over } };
+    }
     if (other) {
       const rest = AimBesides.of(told.acts).filter(a => a.choice !== other.choice);
       return { acts: [{ ...other, continues: true as const }, ...rest].slice(0, Promotion.all),
@@ -59,12 +63,20 @@ export class AimMeanwhile {
     }
     const home = this.home(aim);
     if (!home) { return undefined; }
-    const look = `${said} Look for either at ${home.name}.`;
+    const look = this.look(said, home.name);
     // Said, and not led, where the way home is straight back out by the way the gold has just brought the company in.
     return LedAgain.of(campaign).back(campaign, screen.place.id, home.step.command)
       ? { acts: told.acts, continuance: { ...told.continuance, said: look } }
       : AimGrown.led(told.acts, home.step, look);
   }
+  private static look(said: string, town: string): string { return `${said} Look for either at ${town}.`; }
+  // What there is to do here before any way from it, and last the ways that ask first, being a risk: over a pot of
+  // coins at the head of the ore pass, s4's mage was led down it feet first, to what lay in wait, and died of it.
+  private static first(acts: readonly Promoted[]): Promoted[] {
+    const ways = acts.filter(a => a.exit);
+    return [...acts.filter(a => !a.exit), ...ways.filter(a => !this.asks(a)), ...ways.filter(a => this.asks(a))];
+  }
+  private static asks(a: Promoted): boolean { return a.marks.some(m => !!m.ask); }
   // A treasure lying here, or loose coin, to be had by one act at no risk (never a buyer's offer, which stands).
   private static lying(c: Candidate): boolean {
     return !c.barred && !c.sale && !c.marks.length && c.whys.includes('spoils');
