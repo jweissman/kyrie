@@ -1,5 +1,5 @@
-import { type Call, type Module, type Objective, type Predicate, type Query, type Wanted, type Way, Bearing, KyrObjectives,
-  ModuleWriter, QueryIndex } from 'kyr-lang';
+import { type Call, type Module, type Objective, type Predicate, type Query, type Wanted, type Way, Bearing,
+  KyrObjectives, ModuleWriter, QueryIndex } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 
@@ -49,9 +49,9 @@ export class ProcessNeeds {
   }
   // Its own condition, the conditions it names read through. But an aim's guard is left alone, named or written out: a
   // condition asked beside something still to be done (`drained(party) and not lifted(grate)`) says when the aim holds,
-  // not what it is for. The guard undone, the aim is gone and nothing is done, so that is no step: the mill's grating to
-  // be lifted, the gold had gone to paying Morrow off (OR-11288). Where a `not` cannot tell the two apart, its author
-  // says what it is for (until …), and that is all that is read (OR-11551).
+  // not what it is for. The guard undone, the aim is gone and nothing is done, so that is no step: the mill's grating
+  // to be lifted, the gold had gone to paying Morrow off (OR-11288). Where a `not` cannot tell the two apart, its
+  // author says what it is for (until …), and that is all that is read (OR-11551).
   private static asked(module: Module, of: Objective, way: Way): Wanted[] {
     const parts = this.conjuncts(Bearing.through(KyrObjectives.ending(of), name => this.named(module, name)));
     const guarded = way === 'down' && !of.until && parts.some(p => p.kind === 'not');

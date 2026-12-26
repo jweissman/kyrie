@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Bearing, ModuleWriter } from 'kyr-lang';
+import { Bearing, ModuleWriter, type Wanted } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { Processes } from '../../src/process';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -124,8 +124,8 @@ describe('its end said by its author (OR-11551)', () => {
   it('and either of two ends is', async () => {
     expect(await steps('endEither')).toEqual(['Light the beacon']);
     const t = await page();
-    expect(Processes.of(t.campaign, when(t, 'endEither')).waitsOn.calls.map(c => `${c.way} ${c.name}`))
-      .toEqual(expect.arrayContaining(['up t__rung', 'up t__lit']));
+    const calls: readonly Wanted[] = Processes.of(t.campaign, when(t, 'endEither')).waitsOn.calls;
+    expect(calls.map(c => `${c.way} ${c.name}`)).toEqual(expect.arrayContaining(['up t__rung', 'up t__lit']));
   }, 30000);
   it('is over as its end comes, and lapses as what it stood on goes', async () => {
     const t = await start();
