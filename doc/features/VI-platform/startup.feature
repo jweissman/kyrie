@@ -741,6 +741,8 @@ Feature: Start-up and loading
       one at the press. The page and an hour waited at once, together, five a side: a1 8.3 -> 6.8 s, kite 8.5 -> 7.7, a3
       12.3 -> 12.1, which is nothing. The press alone is later, 1.1 to 2.1 s -> 2.5 to 4.5. Made in two batches where the
       company begins among them (iscoed), the two together had cost 0.5 to 0.7 s more, so there it is one, as before
+      The batch is the same whoever asks for it: a journey set out on before the page had come to it left out what was
+      due, and what is seen from the green was not learned there (test/journey-receipt and prepared-toward, on kite)
     When: M22-beta, Instruments
 
   @OR-9361 @P1 @requirement

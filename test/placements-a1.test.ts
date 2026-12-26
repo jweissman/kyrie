@@ -48,14 +48,21 @@ describe('the first page of a life in a1', () => {
     const said = new Runner(s).said(), { exits, plan, place, people, things } = ScreenModel.of(s.framed());
     return JSON.stringify({ said, rows: PlayerView.choices(s.campaign), exits, plan, place, people, things });
   };
+  const countries = new CountryCache();
+  const opened = async () => (await PlayTool.start({ ...PlayTool.parse(['--world', 'a1', '--as', 'human/warrior/Wren',
+    '--frame']), countries })).journey.session;
   it('has none of the stories one way off made for it, and says what it says once they are', async () => {
-    const o = PlayTool.parse(['--world', 'a1', '--as', 'human/warrior/Wren', '--frame']);
-    const s = (await PlayTool.start({ ...o, countries: new CountryCache() })).journey.session;
+    const s = await opened();
     const first = told(s), held = PendingPlacements.held(s.campaign).length;
     expect([held, PendingPlacements.neared(s.campaign)]).toEqual([17, []]);
     await s.soon();
     expect(PendingPlacements.neared(s.campaign).length).toBeGreaterThan(8);
     expect(told(s)).toBe(first);
     expect([await s.takeUp(), s.transcript.steps.length]).toEqual([false, 1]);
+    // The same batch where a journey is set out on before the page has come to it, those held to their day with it: the
+    // two had been two worlds (test/journey-receipt on kite, OR-9363).
+    const other = await opened(), [to] = ScreenModel.of(other.framed()).exits;
+    await other.command({ key: `travel:${to!.destination.id}` });
+    expect(other.transcript.steps[0]).toEqual(s.transcript.steps[0]);
   }, 120000);
 });
