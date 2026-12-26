@@ -4,6 +4,7 @@ import { ForecastTool } from '../../src/cli/forecast-tool';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { ForecastKeys } from '../../src/presentation/forecast-key';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { Tiny } from '../support/tiny';
 import { ItemCatalog } from '../../src/item-catalog';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Creature } from '../../src/creature';
@@ -26,6 +27,15 @@ const told = (campaign: Campaign, order: 'here first' | 'there first') => {
   });
   return { out, played: DangerSense.played - from };
 };
+// One of the company under this condition alone, or none.
+const lit = (c: Campaign, who: string, id?: string) => {
+  const store = (c as unknown as { creatures: CreatureStore }).creatures, lease = store.acquire([who]);
+  try {
+    lease.creatures[0]!.state.conditions = id ? [{ id, remaining: 1, clock: 'until-removed', source: who }] : [];
+    lease.commit(lease.creatures);
+  } finally { lease.release(); }
+  c.refreshProjection();
+};
 
 describe('a forecast kept by what it depends on', () => {
   // Each begins with nothing kept: another spec's game of the same world and life is the same game.
@@ -33,19 +43,28 @@ describe('a forecast kept by what it depends on', () => {
   // The burned men of s0's barrow were "no match" to three by a torch, and by a candle "you could fall" (OR-11623).
   it('is one fight by a torch, a candle or no flame, and another for one laid on their back', async () => {
     const c = await begun(), first = told(c, 'here first'), wenna = c.readout.partyIds[0]!;
-    const under = (id?: string) => {
-      const store = (c as unknown as { creatures: CreatureStore }).creatures, lease = store.acquire([wenna]);
-      try {
-        const state = lease.creatures[0]!.state;
-        state.conditions = id ? [{ id, remaining: 1, clock: 'until-removed', source: wenna }] : [];
-        lease.commit(lease.creatures);
-      } finally { lease.release(); }
-      c.refreshProjection();
-      return told(c, 'here first');
-    };
+    const under = (id?: string) => { lit(c, wenna, id); return told(c, 'here first'); };
     for (const flame of ['torchlit', 'candlelit', 'lit', undefined]) { expect(under(flame)).toEqual({ ...first, played: 0 }); }
     expect(under('prone').played).toBeGreaterThan(0);
   });
+  // And the fight a band falls on the company with, foreseen from two rooms off with the torch in one hand and come to
+  // with it in another's: its row had said what the first of them reckoned, whichever that was (OR-11926).
+  it('is one fight when the band falls on the company, whoever has the torch', async () => {
+    const c = (await Tiny.start(`Place lair "the side chamber" is room underground.
+      Person rats "the rats" at lair { Role "rats". Species rat. Numbers 6. Level 1. Temperament ambush. Lair lair. }
+      Company party "You" of 2 at lair.
+      Goal false.`, { horizon: ['inhabitants', 'canon'], party })).campaign;
+    const [one, two] = c.readout.partyIds as [string, string];
+    const upon = ([first, second]: (string | undefined)[]) => {
+      lit(c, one, first); lit(c, two, second);
+      DangerSense.forget();
+      const from = DangerSense.played, said = DangerSense.assault(c, 't__rats');
+      return { said, played: DangerSense.played - from };
+    };
+    const by = [['torchlit', undefined], [undefined, 'torchlit'], [undefined, undefined]].map(upon);
+    expect(by[0]!.played).toBeGreaterThan(0);
+    expect(by.slice(1)).toEqual([by[0]!, by[0]!]);
+  }, 30000);
   it('reads kept as it reads made afresh, in either order', async () => {
     const a = await begun(), first = told(a, 'here first'), again = told(a, 'here first');
     expect(first.played).toBeGreaterThan(0);

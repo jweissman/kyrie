@@ -22,9 +22,9 @@ export class ProcessActs {
     // Found for a module this one was joined from, with the acts the join appended (ModuleLine; OR-4881: the first
     // telling leg after a join had gone through every act of the world again for it).
     const near = ModuleLine.nearest(module, m => ProcessMemo.had<ReadonlySet<string>>(m, key));
-    const added = near && ModuleLine.added(near.from.actions, module.actions);
+    const added = near && ModuleLine.added(near.from.actions, module.actions), names = new Set(calls.map(c => c.name));
     return new Set([...near && added ? near.was : [],
-      ...(near && added ? added : module.actions).filter(a => this.could(module, a, calls)
+      ...(near && added ? added : module.actions).filter(a => (this.names(a, names) && this.could(module, a, calls))
         || (coin && (/^sell/.test(a.id) || (a.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity')))).map(a => a.id)]);
   }
   // Those that might by any way at all (ProcessView.mightBy). A search too: what it waits on may be found by searching
@@ -37,6 +37,13 @@ export class ProcessActs {
         || (coin && !!a.parameters?.some(p => p.name === 'buyer'))
         || WorldMade.written(a.success ?? []).some(c => c.call && names.has(c.call.name))).map(a => a.id));
     });
+  }
+  // Whether what it brings names a relation waited on at all, asked before it is told over: of the twelve
+  // hundred acts of the golden walk's world some ten do, and a set of wants had cost 6 ms where it costs 2.
+  private static names(schema: Operator, names: ReadonlySet<string>): boolean {
+    const by = schema.resolve?.name;
+    return (by === 'acquire' && names.has('carries')) || (by === 'combat' && (names.has('able') || names.has('dead')))
+      || WorldMade.written(schema.success ?? []).some(c => !!c.call && names.has(c.call.name));
   }
   // Whether an act of this schema could bring about one of these, as match has it of what it brings: a call of the
   // same relation whose every argument is one of its parameters (bound to anything) or meets.
