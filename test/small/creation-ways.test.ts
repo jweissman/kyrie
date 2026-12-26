@@ -68,7 +68,9 @@ describe('a life before, and a caster\'s art', () => {
     const flow = made(['presenting', 'he'], ['you', 'human'], ['sign', 'sign_ship'], ['calling', 'mage']);
     expect(flow.current()).toBe('specialty');
     const school = step(flow, 'specialty')!;
-    expect([school.ask, school.cards.length]).toEqual(['Which art did you learn?', 8]);
+    expect(school.ask).toBe('Which art did you learn?');
+    expect(school.cards.slice(0, -1)).toHaveLength(8);
+    expect(school.cards.at(-1)!.id).toBe('minor_schools');
     expect(school.cards.find(c => c.id === 'evoker')!.entry!.groups!.map(g => g.heading)).toEqual(['At will', 'First level']);
     flow.choose('specialty', 'evoker');
     expect([flow.member.traits, flow.current(), flow.life()[0]]).toEqual([['evoker'], 'before', 'A human evoker.']);

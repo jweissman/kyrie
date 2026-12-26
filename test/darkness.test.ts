@@ -39,17 +39,16 @@ describe('light and the dark', () => {
     expect(Dark.benighted(s)).toBe(true);
     expect(s.campaign.events.flatMap(e => e.combat).some(e => e.type === 'expire' && e.detail === 'torchlit')).toBe(true);
   }, 60000);
-  it('a mage can conjure a light for two hours instead', async () => {
+  it('a first-level mage can conjure light for one watch', async () => {
     // Every mage learns Light as an apprentice; Ivo starts the day with it prepared.
     const s = await Dark.play('delvers', ...Dark.toStores);
     await Played.leg(s, 'field_spell(march__member_party_3,conjure_light,march__member_party_3)');
     expect(s.campaign.world.test(ModuleWriter.call('capable', 'party', 'light'))).toBe(true);
     // The page says so, as it says what a torch has left (the cold playtest read "Nothing lit" under its Light).
     expect(ScreenModel.build(s.campaign).expedition.light).toMatch(/^Ivo's conjured light, .+ left · /);
-    // Twelve watches of ten minutes, the first spent in the casting.
-    for (let i = 0; i < 10; i++) { await Played.leg(s, 'wait'); }
-    expect(s.campaign.world.test(ModuleWriter.call('capable', 'party', 'light'))).toBe(true);
-    for (let i = 0; i < 2; i++) { await Played.leg(s, 'wait'); }
+    const mage = s.campaign.fighters.find(f => f.name === 'Ivo')!;
+    expect(mage.statuses.find(c => c.id === 'lit')?.remaining).toBe(1);
+    await Played.leg(s, 'wait');
     expect(s.campaign.world.test(ModuleWriter.call('capable', 'party', 'light'))).toBe(false);
   }, 60000);
 });

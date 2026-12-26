@@ -49,10 +49,10 @@ Feature: Each calling with something of its own
     In: Character › The monk's first hour
     Test: offers a warrior no tumble over it
 
-  Scenario: casts Light in the dark out of a fight, from a first-level slot, and the company sees
+  Scenario: casts Light as a cantrip in the dark and keeps a first-level slot ready
     Spec: test/features/character/the-mage-first-hour.pin.test.ts
     In: Character › The mage's first hour
-    Test: casts Light in the dark out of a fight, from a first-level slot, and the company sees
+    Test: casts Light as a cantrip in the dark and keeps a first-level slot ready
 
   Scenario: offers a warrior no spell to see by
     Spec: test/features/character/the-mage-first-hour.pin.test.ts

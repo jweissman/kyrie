@@ -40,8 +40,8 @@
     "belief": {},
     "ambitions": {},
     "canon": {
-      "care": "canCast: Plane Shift and conjured supplies",
-      "belongings": "Give: conjured berries and venom go into the pack"
+      "care": "canCast, levelOf: spell availability and the travelling party’s size",
+      "belongings": "handed: Give puts conjured berries and venom in the pack"
     },
     "fantasy": {
       "belongings": "learned: what Teach lowers to, a lesson learned",
