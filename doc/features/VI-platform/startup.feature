@@ -516,6 +516,14 @@ Feature: Start-up and loading
       country restored settled registers as projected the kits' actors, never projected before it was kept, so a
       narrower re-reading leaves their facts unwritten (tried: 3,100 facts fewer); first the country's projection kept
       as it stands at its keeping
+    Note: a company one way off a green has no story made for its first page (26 Dec, framed-1226;
+      test/placements-a1). Of 14 seeds, a1, kite, a3 and orrery made six to nine there, for a way offered to the
+      green; left out, nothing the page or the terminal says changed but the town's plan, which was laid out again round
+      each. A town's own places are now laid first and a going-on's about them (PlanPlaces), so none moves as one is
+      taken up, where 22 to 25 of 24 to 27 had; a few of the going-ons' ways are drawn longer for it. One process a start,
+      the two sides in turn, five a side, medians to the first page: a1 7.1 -> 4.2 s, kite 7.2 -> 5.2, a3 10.5 -> 7.3 (a
+      busier hour). Read with the press after it, OR-9363. A company that begins among them (iscoed) has eleven made
+      before its page, eight of them because it stands there, as before
     Note: the drawn stories (28 Dec, gaps-1228; OR-10481): none is installed at the start now, each coming in by the
       command that comes to it. The start's fall is within the noise of six countries timed here, so it is CI's to say
     Note: lazy activation's third batch (19 Dec, lazy2-1219; design-lazy-activation.md): a kit placement's tellers wait
@@ -669,6 +677,19 @@ Feature: Start-up and loading
       came in; everyone's projection is 0.3 to 0.5 s of that room's 1.9 to 2.8
     When: M22-beta, after r5
 
+  @OR-12120 @P2 @requirement
+  Scenario: A room the same build wrote is opened again without its facts being worked out again
+    Wanted: A process begun again answers from a room kept on disk in 2.1 to 2.6 s, and about 1.0 s of it is the room
+      restored (`rooms.ts --openings`, s0, a1, kite and iscoed). Over a third of that is every creature's facts worked out
+      again to check the ones the same build wrote (CreatureFacts.saved). A room of the same build, known to be as it was
+      written, is taken as settled: some 0.35 to 0.4 s less, by the profile and not yet tried | OR-11899's reading, 26
+      December
+    Status: open (26 Dec)
+    How: a digest on the room's own file first, its country's being known by one already, so that a damaged room, or one
+      another build wrote, is still checked and refused as now. Then: the same room opened both ways is the same byte for
+      byte, Projection.against finds nothing, and a restart's restore is shorter by what it saves, on the same seeds
+    When: M22-beta, Instruments
+
   @OR-9360 @P2 @requirement
   Scenario: A near placement waits past the first act to the day its first hook may fire, its record the same
     Spec: test/lazy-placements-s0.test.ts
@@ -715,6 +736,11 @@ Feature: Start-up and loading
       placing 160 -> 133 ms, prepare 85 -> 59, the take-up 881 -> 874, the first act pressed at once 3520 -> 3479 (the
       walk whole 3139-3170). Still open: the placing writes every list and name a module touches afresh, twenty times a
       take-up. The health page's condition 3 reads atOnce beside the first act, against its 1.5 s
+    Note: a company one way off a green (26 Dec, framed-1226): nothing made before its first page, and what is held and
+      what is due already taken up as one batch after it (PlaySession.soon), where there had been one before the page and
+      one at the press. The page and an hour waited at once, together, five a side: a1 8.3 -> 6.8 s, kite 8.5 -> 7.7, a3
+      12.3 -> 12.1, which is nothing. The press alone is later, 1.1 to 2.1 s -> 2.5 to 4.5. Made in two batches where the
+      company begins among them (iscoed), the two together had cost 0.5 to 0.7 s more, so there it is one, as before
     When: M22-beta, Instruments
 
   @OR-9361 @P1 @requirement
