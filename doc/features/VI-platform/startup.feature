@@ -1167,8 +1167,8 @@ Feature: Start-up and loading
       stock and the order of what happened, and one ration comes in. Played, the inn asks the price, and the page says why
       as far as the character can know it | a review the owner passed on, 26 December (asks/2026-12-26-prepare-once-open-twice.md; DR-439)
     Status: closed (26 Dec, maturity-1226): it was so already, and the spec holds each clause; nothing of the engine was
-      changed for it. So it is of two rooms of the play service, through a restart (test/two-rooms). Nobody at the inn
-      can be asked why (OR-11961), and a haggle won there is put back by the toll's own rule (OR-11962)
+      changed for it. So it is of two rooms of the play service, through a restart (test/two-rooms). Whoever keeps the
+      inn is asked why food is dear (OR-11961), and a haggle won there is kept (OR-11962)
     When: M22-gamma, Instruments
 
   @OR-11899 @P2 @requirement

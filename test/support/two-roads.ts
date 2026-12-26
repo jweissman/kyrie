@@ -21,7 +21,7 @@ export class TwoRoads {
   private static readonly horizon = new Horizon(['services', 'exploring']);
   private static trade(): string {
     const template = KyrTemplates.parse(readFileSync('data/generation/town/settlement.kyrt', 'utf8'));
-    return KyrTemplates.fill(KyrTemplates.met(template, 'trade', {}), { t: 'oak', price: '2', dear: '3', stock: '6',
+    return KyrTemplates.fill(KyrTemplates.met(template, 'trade', {}), { t: 'oak', stock: '6',
       tolled: roads.map(r => `tolls(?collector, ${r})`).join(' or '),
       open: roads.map(r => `not tolls(?collector, ${r})`).join(' and '), at: 'oak_taproom' }).join('\n');
   }

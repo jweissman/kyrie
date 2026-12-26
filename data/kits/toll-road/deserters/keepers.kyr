@@ -1,5 +1,5 @@
 Module toll_deserters "Deserters on the road" {
-  Description "Deserters from a war nobody here remembers, who have made a stretch of road theirs. They stop whoever comes and take a toll, eat a ration a night, and buy their bread on credit from an inn that cannot refuse them. When the inn has nothing to sell, they come and take it.".
+  Description "Deserters from a war nobody here remembers, who take a toll on the road and buy bread on credit from an inn that cannot refuse them. When it has nothing to sell, they come and take it.".
   Entity party: group "Your company".
   Place post "The road they keep" is room.
   Place market "The settlement they buy from" is room.

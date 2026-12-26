@@ -56,10 +56,23 @@
 --- trader seen if scene
   Observe {id}_scene at {id} as fixture when true "{scene}".
 --- trade
-  Rule {t}_dear when ({!tolled}) and goodsPrice({t}_innkeeper, rations) < {dear} { Set goodsPrice({t}_innkeeper, rations) to {dear}. }
-  Rule {t}_cheap when {!open} and goodsPrice({t}_innkeeper, rations) > {price} { Set goodsPrice({t}_innkeeper, rations) to {price}. }
+  // The toll's coin is put on the meal once and taken off once, as a haggle's is, and never set as a price: what a
+  // haggle or a thanks has won stays won under it, and after it (OR-11962). Whoever heard the grumbling hears of the
+  // fall (OR-11961).
+  Relation {t}_toll_priced(). Relation {t}_toll_heard().
+  Rule {t}_dear when ({!tolled}) and not {t}_toll_priced() {
+    Assert {t}_toll_priced(). Increase goodsPrice({t}_innkeeper, rations) by 1.
+  }
+  Rule {t}_cheap when {!open} and {t}_toll_priced() {
+    Retract {t}_toll_priced(). If goodsPrice({t}_innkeeper, rations) > 1, Decrease goodsPrice({t}_innkeeper, rations) by 1.
+  }
   Rule {t}_restock when untilLight(clock) == 1 and {!open} and losses({t}_green) < 3 and quantity({t}_innkeeper, rations) < {stock} { Increase quantity({t}_innkeeper, rations) by 1. }
-  Observe {t}_tolled at {at} when {!tolled} "Everyone here is grumbling about the toll on the road: food is dearer for it, and there is less of it.".
+  Observe {t}_tolled at {at} when {!tolled} "Everyone here grumbles about {?collector} and the toll on the road. Food is dearer, and there is less of it.".
+  Rule {t}_toll_told when {t}_toll_priced() and at(party, {at}) and not {t}_toll_heard() { Assert {t}_toll_heard(). }
+  Rule {t}_toll_over when {!open} and {t}_toll_heard() and at(party, {at}) says "‘No more toll,’ {{t}_innkeeper} says. ‘Meals are a coin cheaper.’" { Retract {t}_toll_heard(). }
+  Topic {t}_dear_asked with {t}_innkeeper "Ask why food is dear" when {t}_toll_priced() once {
+    Says "‘The toll. The carter pays at the bar, and I pay the carter. It is a coin on each meal until the road is open.’".
+  }
 --- holy
   Thing {t}_altar "{name}" at {at} is shrine { }
   Initially Assert shrineOf({t}_altar, faith_{domain}). Initially Set offering({t}_altar) to {offering}.
