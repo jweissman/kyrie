@@ -30,6 +30,7 @@
     "test/observed-kyr.test.ts": 9,
     "test/rule-writes-bound.test.ts": 8,
     "test/world-placing.test.ts": 7,
+    "test/world-two-ways.test.ts": 20,
     "test/distinct.test.ts": 6,
     "test/transition-perceived.test.ts": 6,
     "test/value-kinds.test.ts": 6,
