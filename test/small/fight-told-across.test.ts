@@ -26,6 +26,8 @@ const howe = `
     Role "the king's last thane". Species revenant. Level 1. Temperament territorial. Lair throne.
     Warns "The thane by the seat turns his skull toward you.".
   }
+  Objective crowned when not knows(party, crown) toward throne "Find the king's crown in {throne}.".
+  Entity crown: fact "Where the king's crown is.".
   Goal false.`;
 const fought = async () => {
   const t = await Tiny.start(howe, { horizon: ['inhabitants', 'belongings'],
@@ -34,8 +36,10 @@ const fought = async () => {
   await t.perform('go(t__high,t__throne)');
   t.campaign.commitWorld(t.world.apply([{ kind: 'set', call: ModuleWriter.call('patience', 't__king'),
     value: ModuleWriter.number(0) }]));
-  const frames: NonNullable<Frame['combat']>[] = [];
-  const host = new EngineHost(m => { if (m.kind === 'frame' && m.frame.combat) { frames.push(m.frame.combat); } });
+  const frames: NonNullable<Frame['combat']>[] = [], aims: string[][] = [];
+  const host = new EngineHost(m => {
+    if (m.kind === 'frame' && m.frame.combat) { frames.push(m.frame.combat); aims.push(m.frame.screen.objectives); }
+  });
   (host as unknown as { session: PlaySession }).session = t.session;
   let settled = false;
   const done = (host.handle({ kind: 'perform', command: 'light_item(t__party_1__candle)' }) as Promise<Frame>)
@@ -45,11 +49,14 @@ const fought = async () => {
     await new Promise(r => setTimeout(r, 0));
   }
   const last = await done;
-  return { frames: [...frames, ...last.combat ? [last.combat] : []], t };
+  return { frames: [...frames, ...last.combat ? [last.combat] : []], aims, last, t };
 };
 describe('a fight that falls on the company as another ends', () => {
   it('goes on from its telling: grown at its end, its round never going back', async () => {
-    const was = FightRecord.rewritten, { frames, t } = await fought();
+    const was = FightRecord.rewritten, { frames, aims, last, t } = await fought();
+    // An aim is held through a fight, and not told as taken up again at its end (GR-12).
+    expect([...new Set(aims.map(a => a.join(' ')))]).toEqual(['Find the king\'s crown in the high chamber.']);
+    expect(last.leaf.exchange?.lines.map(l => l.text).join(' ')).not.toContain('crown');
     expect(t.campaign.history.at(-1)!.combat.filter(e => e.type === 'end')).toHaveLength(2);
     const onset = t.campaign.history.at(-1)!.prelude!.onsets![0]!.told;
     expect(onset).toEqual(['The barrow-thane comes at you.']);

@@ -608,7 +608,11 @@ Feature: Aims and the gold thread
     Wanted: "Set out for Gatesend" was offered across the hex on the one-menu census's walk as a version of OR-10378's
       branch sent it (DR-033: ways to another hex only on the map); the walk no longer goes there, so no spec holds it |
       the builder of OR-10378, 28 December, not reproduced since
-    Status: open (28 Dec)
+    Spec: test/small/beyond-the-hex.test.ts
+    In: a way beyond the hex, the map had
+    Test: is never led by the scene with no aim of it: the causeway west is the map's
+    Status: closed (26 Dec, batch-triage): the contract is held in a fragment, not on the walk that first showed it: with
+      the map shut no row of the four sets out across the hex, and an aim beyond it leads in gold to the map
     When: M22-beta r5, Game
 
   Scenario: is never a room that would only bring about what is done already

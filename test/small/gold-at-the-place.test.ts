@@ -73,6 +73,20 @@ describe('gold at the place the aim names', () => {
     await t.perform(t.gold[0]!.command!);
     expect(t.world.test({ kind: 'call', name: 'knows', args: [t.campaign.playerActor!, 't__found_cart'] })).toBe(true);
   });
+  // A way hidden until something no search teaches is known: the search is offered, and is no step of the aim (OR-2325).
+  it('is not on the search where nothing searching finds would open the way', async () => {
+    const t = await start(`
+  Place under "the undercroft" is room indoors.
+  Place far "the far vault" is room indoors.
+  Company party "You" of 1 at under.
+  Entity told: fact "There is an arch behind the wall.".
+  Passage arch "the arch" is passage between under and far hidden until told.
+  Objective beyond when not been(party, far) toward far "Get into {far}.".
+  Goal false.`);
+    t.follow('beyond');
+    expect(t.journey.choices().some(c => /^Search/.test(c.label))).toBe(true);
+    expect(golden(t)).toEqual([]);
+  });
   // The way down open at last, what would shut it again is no step along it (OR-10540: toward the heart of the vein the
   // gold had led to wall the stair up, and then to break the wall down again).
   it('is never on what would bar the way it leads by', async () => {

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { TallyTown as T } from '../support/tally-town';
 import { Environment } from '../../src/campaign/environment';
 import { ModuleWriter } from 'kyr-lang';
+import { TownReturn } from '../../src/world/town-return';
 
 // The second expedition set by the first return (data/generation/town/notice.kyrt's return groups,
 // src/world/town-return.ts; the owner's focus strike, 29 November, late night), in the tally-board's fragment
@@ -82,6 +83,14 @@ describe('the second expedition', () => {
         .toEqual([kit === 'bless', kit === 'bless']);
       if (kit === 'bless') { expect(T.told(t)).toMatch(/The gnolls catch the ash on your brow and draw back/); }
     }
+  });
+  // Newcomers of the dead are the dead's as whoever the deep was written with (OR-4661): the blessing's rules read
+  // both by the one relation, told of each band by its kind.
+  it('counts the dead who come in later among the dead the blessing holds off', () => {
+    const town = T.town(T.quiet, true), at = { ...town, ...town.overdue, overdue: 'Swein Pendle',
+      bands: town.bands.map(b => b.id === T.comers.id ? { ...b, species: 'skeleton' } : b),
+      undead: (species: string) => species === 'skeleton' } as unknown as Parameters<typeof TownReturn.lines>[0];
+    expect(TownReturn.lines(at).join('\n')).toContain(`Initially Assert oak_dead(${T.comers.id}).`);
   });
   // Never to a company still below (OR-7002: "since you came up" had been told in the passage-grave's guard-chamber,
   // the deep's levels being within the town): the news waits until it is up.
