@@ -76,7 +76,8 @@ export class ZxWalk {
     if (next) { tried.add(`${place}|${next.text}`); }
     return next;
   }
-  static stair(place: string): boolean { return /stair/i.test(place); }
+  // By the word, never a part of one: at Alistair's store, on a country drawn new, the walk had read itself arrived.
+  static stair(place: string): boolean { return /\bstair/i.test(place); }
   // The row the walk to the stair takes here (toTheStair), the place's tried rows kept in tried.
   static pick<R extends Pick<ZxWalkRow, 'text' | 'gold'>>(rows: R[], place: string, template: string | null,
     tried: Set<string>): R {

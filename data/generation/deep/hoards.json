@@ -1,5 +1,5 @@
 {
-  "about": "How the coin left in a deep site's room lies there, how the place looks once it is gathered and what it is called: one drawn for each room (DeepRooms.coins). Add one to add a way.",
+  "about": "How the coin left in a deep site's room lies there, how the place looks once it is gathered and what it is called: dealt to a site's rooms, none twice while another is left (DeepRooms.dealt). Add one to add a way.",
   "left_about": "What an earlier party left at the camp where they turned back (or did not), a deep site's special room: one thing drawn from each of these, as Orsino's shop of that kind would sell it (data/generation/scenes/orsino-world.json#shops), the first always and each after it one time in two. A party setting out against the worst carried a wand or a ring of minor protection, and a scroll or a draught.",
   "left": ["magic_items", "dispensary"],
   "_carried_about": "How the coin a band of newcomers carried lies where they fell (src/world/deep/deep-carried.ts): one drawn for each band, as the hoards are.",
@@ -41,6 +41,22 @@
     [
       "A rusted coffer has burst at its seams, and coins lie in the rust around it.",
       "A rusted coffer lies burst open and empty.", "a burst coffer"
+    ],
+    [
+      "Coins are set out in a row along a fallen beam, counted and left.",
+      "A row of clean rings marks the dust on a fallen beam.", "coins set out on a beam"
+    ],
+    [
+      "A boot stands by itself against the wall with coins packed into the toe.",
+      "A boot lies on its side against the wall, empty.", "a boot full of coins"
+    ],
+    [
+      "Coins lie in the ash of a dead fire, black on one side.",
+      "Raked ash lies cold on the floor.", "coins in the ash"
+    ],
+    [
+      "An iron-bound box has lost its bottom, and coins lie under it in a square heap.",
+      "An iron-bound box stands over bare floor.", "a box with no bottom"
     ]
   ]
 }

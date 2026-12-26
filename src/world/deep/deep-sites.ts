@@ -58,6 +58,7 @@ export class DeepSites {
       plan?: DeepPlan }): Generator<string[], void> {
     const plan = at.plan ?? this.plan(region, site, at), { purpose, layout, key, content } = plan, values = at.values;
     const handled = this.handled(layout, content), order = DeepOrder.lines(layout, content, { purpose, key });
+    const dealt = DeepRooms.dealt(content, { key, purpose });
     // What the kingdom after the makers did with it, and what its fall left there.
     const after = [...purpose.after?.[values.kingdomkind!] ?? [], ...purpose.fallen?.[values.fallen!] ?? []];
     const outside = (at.wooded ? purpose.wooded ?? purpose.outside : at.buried ? purpose.under ?? purpose.outside
@@ -74,7 +75,8 @@ export class DeepSites {
       ...DeepShortcuts.lines(layout, purpose.mechanisms.shortcuts ?? [])];
     yield [
       // The earlier party's first camp is found first, from the top; those further down are the same party's again.
-      ...content.flatMap(c => DeepRooms.lines(c, { site: site.id, key, purpose, ...this.fragment(region, purpose),
+      ...content.flatMap(c => DeepRooms.lines(c, { site: site.id, key, purpose, dealt,
+        ...this.fragment(region, purpose),
         ...content.find(x => x.special) ? { first: content.find(x => x.special)!.room.id } : {} })),
       ...this.ore(purpose, layout), ...this.rest(purpose, layout, content), ...DeepSounds.listening(layout),
       ...DeepHistory.finds(layout, purpose), ...DeepCache.lines(layout, purpose, { values, key }), ...order];

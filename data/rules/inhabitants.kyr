@@ -415,9 +415,10 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // band that talks takes the company for its own kind and lets it be, and says what it would say to its own (a deep
   // site's band says what, DeepParley); seen through, it falls on the company at once. Believed, it holds while the
   // company is there; gone, and a night to think it over, the band knows it was lied to, and falls on the company the
-  // next time it is met.
+  // next time it is met. Its row says that it is a pretence: "Tell the cantor you are after the same thing" had been
+  // pressed as the truth, and answered as a lie (OR-11893).
   Relation deceived(group, group). Relation seenThrough(group, group).
-  Action pass_off(actor: group, hearers: group, site: place) "Tell {hearers} you are after the same thing" before hearers {
+  Action pass_off(actor: group, hearers: group, site: place) "Pretend to {hearers} you are after the same thing" before hearers {
     Time 2 minutes.
     Requires able(hearers) and talks(hearers)
       and temperament(hearers, ?t) and hears(?t) and not tolerates(hearers, actor) and not assails(hearers, actor)
