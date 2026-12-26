@@ -19,7 +19,7 @@ import { Words } from './words';
 // press key on its nail behind the Hall kitchen's dresser, that Orla Pennick tells of).
 export interface Found { item: string; at?: string; teller?: string; waits?: string; telling?: string }
 export interface Shutting {
-  bar: string; name: string; needs: string[]; from: { seller: string; kind: string }[]; found?: Found;
+  bar: string; name: string; needs: string[]; from: { seller: string; kind: string; at?: string }[]; found?: Found;
 }
 // A thing that bars a way as the world has it, apart from where the company has been: what it needs, and in order each
 // thing of a kind it wants (WayFinds), the first of them somewhere been being the one found (see found).
@@ -30,11 +30,16 @@ export class Shut {
   static of(campaign: CampaignView, from: string, ways: { able: boolean; legs: string[] }): Shutting | undefined {
     const party = campaign.playerActor;
     if (!party || ways.able) { return undefined; }
-    const been = VisitedPlaces.of(campaign, party);
+    const bar = this.passed(campaign, from, ways);
+    return bar && VisitedPlaces.of(campaign, party).has(bar.at) ? Shut.wanting(campaign, party, bar.thing) : undefined;
+  }
+  // The first thing that bars a known way, and the place before it.
+  static passed(campaign: CampaignView, from: string, ways: { able: boolean; legs: readonly string[] }):
+    { thing: string; at: string } | undefined {
     let at = from;
-    for (const to of ways.legs) {
-      const bar = WayBars.thing(campaign, at, to);
-      if (bar) { return been.has(at) ? Shut.wanting(campaign, party, bar) : undefined; }
+    for (const to of ways.able ? [] : ways.legs) {
+      const thing = WayBars.thing(campaign, at, to);
+      if (thing) { return { thing, at }; }
       at = to;
     }
     return undefined;
@@ -45,13 +50,8 @@ export class Shut {
     { bar: string; before: string } | undefined {
     const party = campaign.playerActor;
     if (!party || ways.able) { return undefined; }
-    let at = from;
-    for (const to of ways.legs) {
-      const bar = WayBars.thing(campaign, at, to);
-      if (bar) { return this.able(campaign, bar) ? { bar, before: at } : this.turned(campaign, at, bar); }
-      at = to;
-    }
-    return undefined;
+    const { thing: bar, at } = this.passed(campaign, from, ways) ?? {};
+    return !bar ? undefined : this.able(campaign, bar) ? { bar, before: at! } : this.turned(campaign, at!, bar);
   }
   // What bars a way, as the aim's step: itself; or, where a thing standing elsewhere opens it (WayBars.gear), known and
   // to be worked with what the company has, that thing, and its place first. In the hall under Palelake the black water
@@ -94,6 +94,11 @@ export class Shut {
     return (!!able && (!at || at === from || VisitedPlaces.of(campaign, party).has(at)))
       || !!this.turned(campaign, from, bar);
   }
+  // What a bar the company has stood before wants, where it has nothing that would open it, here or elsewhere.
+  static short(campaign: CampaignView, bar: { thing: string; at: string }): Shutting | undefined {
+    return VisitedPlaces.of(campaign, campaign.playerActor ?? 'party').has(bar.at) && !this.opened(campaign, bar)
+      ? this.wanting(campaign, campaign.playerActor ?? 'party', bar.thing) : undefined;
+  }
   // The same said of a bar the company has stood before, where it asks for something that could be had. The fall of
   // earth in Swallet's portal barred the way "and nothing here opens it yet", for want of a shovel sold in the town
   // (OR-11723).
@@ -115,7 +120,7 @@ export class Shut {
     const { needs } = barring, name = CompanySenses.label(campaign, bar);
     const been = VisitedPlaces.of(campaign, party), found = Shut.found(campaign, barring, been);
     return { bar, name, needs, from: Means.sources(campaign, needs).filter(s => s.at && been.has(s.at))
-      .map(s => ({ seller: s.seller, kind: s.kind })), ...found ? { found } : {} };
+      .map(s => ({ seller: s.seller, kind: s.kind, at: s.at! })), ...found ? { found } : {} };
   }
   // A thing barring a way, as the world has it (Barring), a node of the presenter graph keyed by the company and the
   // thing (OR-9743): held from one world to the next while nothing it read is written, where it had been worked out

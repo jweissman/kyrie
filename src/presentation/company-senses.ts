@@ -5,6 +5,7 @@ import { ModuleWriter, ObservationText, type Entity, type Objective,
 import type { Ways } from '../process';
 import { RegionIds } from '../region-ids';
 import { AimWords } from './aim-words';
+import { CompanyRecall } from './company-recall';
 import type { Candidate } from './promotion';
 import type { CardTable, Screen } from './screen-types';
 
@@ -52,6 +53,18 @@ export class CompanySenses {
   static affordable(w: World, actor: string, who: string): boolean {
     if (!w.measures('hire')) { return true; }
     return w.number(ModuleWriter.call('hire', who)) <= w.number(ModuleWriter.call('quantity', actor, 'gold'));
+  }
+  // Whether a seller will not serve the company, as it knows, having met them (Cillian of Valestead, a crowbar on his
+  // shelf and every page of his shop led to asking him of something else).
+  static refused(campaign: CampaignView, seller: string): boolean {
+    const w = campaign.world, party = campaign.playerActor ?? 'party';
+    return w.relates('refusesService') && w.test(ModuleWriter.call('refusesService', seller, party))
+      && (CompanyRecall.of(campaign).sighted(seller) || w.one('at', seller) === w.one('at', party));
+  }
+  // What a seller asks for a kind, as far as is known away from the counter: a good's price, or a kind's worth.
+  static asks(campaign: CampaignView, { seller, kind }: { seller: string; kind: string }): number {
+    const w = campaign.world, asked = ModuleWriter.call('goodsPrice', seller, kind);
+    return w.measures('goodsPrice') && w.number(asked) > 0 ? w.number(asked) : campaign.catalog.find(kind)?.value ?? 0;
   }
   // The hand at a card table the company sits at, as it sees it (the arcana's rules keep it: data/rules/arcana.kyr):
   // the tricks each side has taken, the dealer's leader face up, the company's own, and the cards it carries.

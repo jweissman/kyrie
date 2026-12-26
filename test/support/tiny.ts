@@ -87,6 +87,8 @@ export class Tiny {
   get glance(): Glance { return this.leaf.glance!; }
   // What the page leads with in gold: the next step of the one aim followed (the owner, 12 November), and nothing else.
   get gold() { return this.glance.acts.filter(a => a.continues || a.aspects.includes('undertaking')); }
+  // The page as what is led again is told by it (LedAgain.led).
+  get page() { return { campaign: this.campaign, here: this.where()! }; }
   where(who = 'party'): string | undefined { return this.journey.at(who); }
   // The aim chosen in the notes (Follow this), by its id in the module, or none.
   follow(aim?: string): this {

@@ -6,18 +6,19 @@ that would hold it. For the lead and the builders.
 
 The causes were found by reading every live row and, for those below, the code each names. The number of rows a mend
 would close is a judgement, not a measurement: a row is counted only where its own acceptance would be met. "First
-hour" says whether a new life in the reference game meets it.
+hour" says whether a new life in the reference game meets it. Causes 1, 2, 3, 4 and 8 were mended the same day, each
+with the number of rows that it did close.
 
 | | Cause | One mend closes | Rows in the family | First hour |
 |---|---|---|---|---|
-| 1 | Anything new anywhere counts as the story moving, so the page leads to the same act again | 8 | 14 | yes |
-| 2 | A line of voice is chosen by manner and bond, and not by what stands between the two | 5 | 11 | yes |
-| 3 | Five scrollers do not use the one cover for a line cut through | 5 | 22 | yes |
-| 4 | Where the aim stops, the page says what bars it, and does not lead to whoever has the opener | 5 | 23 | yes |
+| 1 | Anything new anywhere counts as the story moving, so the page leads to the same act again | 8 (mended: 5) | 14 | yes |
+| 2 | A line of voice is chosen by manner and bond, and not by what stands between the two | 5 (mended: 3) | 11 | yes |
+| 3 | Five scrollers do not use the one cover for a line cut through | 5 (mended: 5) | 22 | yes |
+| 4 | Where the aim stops, the page says what bars it, and does not lead to whoever has the opener | 5 (mended: 1) | 23 | yes |
 | 5 | The first dungeons' kinds fight by Orsino's numbers | 5 | 7 | yes |
 | 6 | A condition is read as it is written, and a name in it is not opened | 4 | 8 | seldom |
 | 7 | The scene compiler drops or misreads a line and says nothing | 2 (mended here) | 9 | no |
-| 8 | A draw or a cache is keyed without its world | 4 | 8 | seldom |
+| 8 | A draw or a cache is keyed without its world | 4 (mended: 4) | 8 | seldom |
 | 9 | An act of hours is one step, with nothing told inside it | 4 | 10 | yes |
 | 10 | The page reads the world's truth, and not what the company knows | 3 | 8 | yes |
 | 11 | The prose names a thing the world does not hold | none; each its own | 10 | yes |
@@ -33,14 +34,14 @@ question fifty-seven times. Beside it, `timed` (line 75) lets a camp be led agai
   that bears on the aim or another step of it; a talk for what they have heard or sell, the company come there again;
   a way for no aim, something of where it goes or of the aim. The mark itself still moves with every new fact, since a
   place not led from before has nothing else to go by. Held by test/small/idle-aim, test/small/way-led-once and
-  test/supper-kitchen.
+  test/leaving.
 - Rows closed: OR-9576, OR-11163, OR-10845, OR-10843, OR-11721. OR-11329 is left for its other half, that the page says
   when a sleep will do good. OR-8071 is not of this cause: it wants the care to say that no healer can be paid.
 - Twelve lives of a hundred acts, before and after: a lead taken again where it was taken 189 times and then 168, a
   third time or more 50 and 39, within ten acts 103 and 87, pages with nothing led 1 and none, aims finished 111 and
   109. The two that finished fewer (s48's warrior, thorn's cleric), read on to two hundred acts, finish 20 before and 21
-  after, and lead again 89 times and then 65. The page overrated it: most of what is led twice in these lives is led for a reason that
-  had come.
+  after, and lead again 89 times and then 65. The page overrated it: most of what is led twice in these lives is led
+  for a reason that had come.
 - The first mend tried held too much. With any way out of a new room no longer the aim's, s0's warrior was led by a
   flute in a barrow's recess and finished 7 aims where it had finished 12.
 - A company come to a town by night with its aim's way at a risk is led in to a bed, and by the aim straight out again
@@ -51,36 +52,54 @@ manner, the hour and whether someone is held. It does not give whether an errand
 are in trouble themselves; so Leif, paid, calls "Come back and tell me how it goes!" (data/voice/farewell.json:9), and
 a boy trapped by a beast says that nothing is keeping him here (data/voice/join.json:26).
 
-- Mended (26 December). The tables are given `errand` (out, or done: `Errands`), `plight`, `known` and `home`, and a
-  line may say what its words would be false of (`unless`), which a match on `when` could not; the pans' origin says
-  whose town Porthalen is. Beside them, a name is said as far as its first comma, and sights on one bearing together.
-  Held by test/small/greeted-by-sight over the tables, and test/voices-own-town over Iscoed's three lives.
+- Mended (26 December). The tables are given `errand` (out, or done: `Processes.given`), `plight`, `known` and `home`,
+  and a line may say what its words would be false of (`unless`), which a match on `when` could not; the pans' origin
+  says whose town Porthalen is. Beside them, a name is said as far as its first comma, and sights on one bearing
+  together. Held by test/small/greeted-by-sight over the tables, and test/voice over Iscoed's three lives.
 - Rows closed: OR-8011, OR-7995, OR-8043. Left, each its own: OR-7994 (a merchant's stock answer about the town,
   src/world/town-matters.ts:33), CL-63, and OR-8044, whose acceptance wants a census of Iscoed's topics.
 
 **3. Lines cut through.** `web/reader/stage/scrolled.ts` measures a line shown in part and covers it with a sign that
-more is to be read. A scroller has it only by asking (`Scrolled.useCue`), and these do not: `.dialogue .answer >
-.choosing`, `.lines` and the upright `.talk .dialogue` (web/reader/talk.css:78, 51, 181), `.zx-foes` with `.zx-log`,
-and `.zx-coming` (web/reader/spectrum.css:113, 118).
+more is to be read. A scroller had it only by asking (`Scrolled.useCue`), and these did not: `.dialogue .answer >
+.choosing`, `.lines` and the upright `.talk .dialogue` (web/reader/talk.css), `.zx-foes` with `.zx-log`, and
+`.zx-coming` (web/reader/spectrum.css).
 
-- Rows: OR-10907, OR-11013, OR-11631, OR-11630, OR-8019. The other seventeen are names and captions cut by an
+- Mended (26 December). A talk, upright and at a desk, a fight's telling and its newest lines, and the Spectrum's foes
+  and what they mean to do now show a line whole or not at all, with the one sign that there is more; the painted
+  page's cover is said once, in foundations.css. An outlined paragraph's edge goes with its first line and its last
+  (`Scrolled.edges`). Held by test/talk-composed-browser and test/fight-fit-browser at 1280 and 390, and the contact
+  sheets' own `cut`, which now measures a scroller inside its borders.
+- `useCue` alone was not enough on the Spectrum: with four foes at 1280 there was no room for even three lines of what
+  they mean to do together. Four or more are drawn smaller there (`ZxField.whole`), what each means on one line of its
+  own.
+- Rows closed: OR-10907, OR-11013, OR-11631, OR-11630, OR-8019. The other seventeen are names and captions cut by an
   ellipsis, or a region too short for its words, and each wants its own room.
-- Smallest mend: `useCue` on those five, and its cover said once in foundations.css where it is now said five times.
-- Risk: low in the code. It is a change to the page, so it is to be looked at, at 1280 and 390 (DR-019).
-- Spec: the contact sheet's own `cut` (scripts/contact-sheet-geometry-kit.ts:70) over a talk with a card told and a
-  fight of four foes; neither is in its walks today, which is why it reads none.
 
 **4. A stop with no opener.** `src/presentation/aim-led.ts:103` (`stands`) says what bars the aim's way and hands over
 to whatever is near. `AimMeans.unshut` (src/presentation/aim-means.ts:71) leads to whoever tells where a key lies, and
 passes over whoever sells what the bar wants.
 
-- Mended here, the saying of it (OR-11723): a bar the company stands at, or has stood at, says what it wants and who
+- Mended first, the saying of it (OR-11723): a bar the company stands at, or has stood at, says what it wants and who
   sells it, as one seen from further off did already (`Shut.wants`, `Shut.stood`; test/small/bar-said-again).
-- Rows left: OR-11549, OR-10841, OR-10842, OR-10887, R11-04.
-- Smallest next mend: with nothing found, `unshut` gives the first known seller (`Shut.of(…).from`) as its step, and
-  `kinds` counts what the bar wants, so that the buying is gold too; after that, another aim held that has a step.
-- Risk: middling. It sends led lives back to town from a shut door. Full lane, and the gold's rounds read.
-- Spec: the same fragment, gone on with: from the bridge end to the pedlar, the shovel bought, the gap filled.
+- Mended (26 December). From the bar, and from anywhere its way comes to it, the aim's step is whoever the company
+  knows sells what it wants, where it has the coin (`AimMeans.opener`), the buying in gold too, and then the way back.
+  Whoever is known to refuse the company is passed over, there and wherever a seller is said (`Means.sources`), and
+  whoever has gone from where they were last seen comes after the rest. Where nothing it knows of opens the bar,
+  another aim held that has a step is offered, in gold (`AimMeanwhile.barred`).
+- Two things stood in the way that the page had not named: the lead beside a site is `beyond` or `toward` and never
+  `barred`, so that the bar was not known a room off; and a place that had said that nothing there bore on the aim went
+  on saying so once its step was somebody there (`WaysOfAim.ends`).
+- Row closed: OR-11549. Left: OR-10841 and OR-10842 are their adventures' own, OR-10887 is a company hurt and held in,
+  and R11-04 is an aim short of coin. While the one known seller is out, the page says still what the bar wants and who
+  sells it, and leads no further.
+- Led lives of a hundred acts, with this mend and without it on one build. s7's thief, whose portal at Swallet the row
+  names, is led to Usk, buys the shovel, digs the portal out and is through it by the seventieth, where the hundred had
+  ended with it shut. The next bar inside it, the Calx Gate, is of the same kind and does not say what its wheel wants,
+  and that life goes to and fro before it: 19 leads taken twice, and not 11. s12's mage has a crowbar and Goldford's
+  strongroom open by the twenty-third and finishes 4 aims in 44 acts, falling by night on the howe, where one had been
+  finished in the 96 before a hired storekeeper stopped the game (OR-12021, mended with this). s4's mage, one of the
+  company down, goes round the goblins by another way (13 and 11; aims finished 14 and 14), and s48's warrior is the
+  same act for act. On the build before it, ten of twelve lives were the same.
 
 **5. Orsino's numbers.** The kinds in the first two levels of data/generation/deep that no SRD block answers are
 listed by test/small/slice-stat-blocks (`owed`, line 38): sixteen of them, fourteen owed by a row.
@@ -106,8 +125,10 @@ listed by test/small/slice-stat-blocks (`owed`, line 38): sixteen of them, fourt
   or as their Kyr (`AdventureHeads.kept`). Held by test/small/kind-definition-keys and test/small/heads-made. The
   draws above ground (OR-11177) have their country in their key: over 40 worlds the wolves of the first den had been
   one kind of wolf in all 40, and are in 7 at most now. Held by test/worlds-apart-above. Every world's travellers,
-  gardens and gossip moved once, and of 245 specs that walk a world only the kept climb of Wren's tower had to be
-  re-pinned. Left: OR-8740, whose life drawn at creation is keyed by its country's name, OR-10651 and R11-06.
+  gardens and gossip moved once. Of the specs that walk a world three had to be re-pinned: the kept climb of Wren's
+  tower, the place where a son wins his first fight (test/honest-start), and which of two Nests is spoken with on
+  Gatesend's green (test/voice; the fault it found is OR-12020).
+  Left: OR-8740, whose life drawn at creation is keyed by its country's name, OR-10651 and R11-06.
 - **9, long acts.** AR-15 is the cause, that a wait does not stop at a warning; BO-06, R9-05 and PL-04 are met by most
   lives. It wants a design, not a patch.
 

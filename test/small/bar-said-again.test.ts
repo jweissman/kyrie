@@ -96,9 +96,9 @@ describe('a bar on the aim\'s way', () => {
   });
   // The buried portal of Swallet's old road, that a shovel would clear (OR-11723): seen from the town it said so, and
   // stood before, only that nothing there opened it.
+  const fall = town.replace('State broken blocking', 'Change dig "Fill it" from broken to mended needing shovel.\n    $&')
+    .replace('Role "a pedlar".', '$& Sells shovel for 3 coin from 3.');
   it('says what it wants and who sells it, stood before, where the company has none', async () => {
-    const fall = town.replace('State broken blocking', 'Change dig "Fill it" from broken to mended needing shovel.\n    $&')
-      .replace('Role "a pedlar".', '$& Sells shovel for 3 coin from 3.');
     const t = (await Tiny.start(fall, { horizon: [...horizon] })).follow('day');
     await t.play('To the bridge end');
     expect(t.glance.continuance?.said)
@@ -106,6 +106,55 @@ describe('a bar on the aim\'s way', () => {
     await t.play('To the Green');
     expect(t.glance.need)
       .toEqual(['The gap in the bridge still bars the way: it wants a shovel, and the company has none; Nan, a pedlar, sells a shovel.']);
+  });
+  // And with the coin for it, the page leads to whoever sells it, and back with it (OR-11549): it had led to neither.
+  it('is led from to whoever sells what it wants, where the company has the coin, and back to with it', async () => {
+    const t = (await Tiny.start(fall.replace('  Goal', '  Initially Set quantity(party, gold) to 5.\n  Goal'),
+      { horizon: [...horizon] })).follow('day');
+    await t.play('To the bridge end');
+    expect([t.glance.lead, t.gold.map(a => a.label)])
+      .toEqual([{ aim: 't__day', source: 'means', next: ['t__nan'], kinds: ['shovel'],
+        bar: { thing: 't__gap', at: 't__end' } }, ['To the Green']]);
+    // Whatever else she has to be asked about, and once she has been talked to as before.
+    await t.play('To the Green', 'Ask Nan about tin');
+    const shovel = 'buy_item(t__nan_shovel_1,t__member_party_1)';
+    expect(t.gold.map(a => [a.label, a.for])).toEqual([['Talk to Nan', shovel]]);
+    await t.perform(shovel);
+    expect(t.gold.map(a => a.label)).toEqual(['To the bridge end']);
+    await t.play('To the bridge end');
+    expect(t.gold.map(a => a.label)).toEqual(['Fill it']);
+  });
+  // So from two places off, the aim's step there no more than the way back toward it (Goldford's strongroom, from the
+  // town); not to one who will not serve it, once met; and where whoever sells it is out, no further, not round.
+  const off = fall.replace('  Goal', '  Initially Set quantity(party, gold) to 5.\n  Goal').replace('toward end', 'toward yard')
+    .replace('  Passage path', '  Place lane "the lane" is room within town outdoors.\n  Passage row "the row" is path between lane and green.\n$&')
+    .replace('  Topic mend', `  Rule round when tin_told(party) and at(party, end) and at(nan, green) { Retract at(nan, green). Assert at(nan, lane). }
+  Topic tick with nan "Ask {nan} for credit" when true once { Says "'Not to you,' says {nan}.". On discuss { Assert refusesService(nan, actor). } }
+$&`);
+  it('is led from so from anywhere off, to whoever will serve the company, and no further while they are out', async () => {
+    const t = (await Tiny.start(off, { horizon: [...horizon] })).follow('day');
+    const led = () => [t.glance.lead?.source, ...t.gold.map(a => a.label)];
+    await t.play('To the bridge end', 'To the Green', 'To the lane');
+    expect(led()).toEqual(['means', 'To the Green']);
+    await t.play('To the Green', 'Ask Nan about tin', 'To the bridge end');
+    expect(led()).toEqual(['means', 'To the Green']);
+    await t.play('To the Green');
+    expect([led(), t.glance.need]).toEqual([['means'], [
+      'The gap in the bridge still bars the way: it wants a shovel, and the company has none; Nan, a pedlar, sells a shovel.']]);
+    await t.play('To the lane', 'Ask Nan for credit');
+    expect(led()).toEqual(['toward']);
+  });
+  // Where nothing it could know of opens it, another aim held that has a step to take is offered, in gold.
+  it('gives way to another aim held, where nothing the company knows of opens it', async () => {
+    const toll = `Relation tolled(group).
+  Objective toll when not tolled(party) toward green "Ask on the green what the bell was rung for.".
+  Company party`;
+    const t = (await Tiny.start(town.replace('Company party', toll), { horizon: [...horizon] })).follow('day');
+    await t.play('To the bridge end');
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded', witness: 'follow:t__toll',
+      said: 'The gap in the bridge bars the way, and nothing here opens it yet. There is other work in hand meanwhile.' });
+    t.follow('toll');
+    expect(t.gold.map(a => a.label)).toEqual(['To the Green']);
   });
   // An ear laid to it is let go as the company leaves (probing's listened_again), which is no change of the bar: from
   // the portcullis of Blackgate the gold went straight back in, twice, and then the page led nowhere (OR-11708).

@@ -60,9 +60,7 @@ export class AimMeanwhile {
       const at = other || told.continuance?.kind !== 'frontier' ? undefined : this.home(aim)?.name;
       return this.stays(told, at ? this.look(said, at) : said);
     }
-    if (other) {
-      return AimAnswer.taking(other, AimBesides.of(told.acts), `${said} There is other work in hand meanwhile.`);
-    }
+    if (other) { return this.taking(other, told, said); }
     if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.goes(a))) { return undefined; }
     const untaken = this.untaken(aim);
     if (untaken) {
@@ -72,6 +70,15 @@ export class AimMeanwhile {
     const home = this.home(aim);
     if (!home) { return undefined; }
     return this.sent(aim, told, home.step, this.look(said, home.name));
+  }
+  // Barred by a thing nothing the company knows of would open: another aim held with a step to take now, as where it
+  // waits on hands (OR-11549: at the gap in the Shift Bridge three lives had been led nowhere for forty moves).
+  static barred({ campaign, screen }: AimCase, told: Said): Said {
+    const other = HeldLead.instead(campaign, screen), said = told.continuance?.said;
+    return other && said ? { ...told, ...this.taking(other, told, said) } : told;
+  }
+  private static taking(other: Promoted, told: Aimed, said: string): Said {
+    return AimAnswer.taking(other, AimBesides.of(told.acts), `${said} There is other work in hand meanwhile.`);
   }
   // Nothing to do for the aim here, and what it waits on said, the hours to it or that it is still to be found: a way
   // never taken, plain, after what is led here, where the four have room and none of them goes anywhere new. With
