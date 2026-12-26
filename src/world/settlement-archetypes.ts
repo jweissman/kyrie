@@ -63,7 +63,7 @@ export class SettlementArchetypes {
       merchant: 'sells what the woods ask for and buys what comes out of them',
       dealer: 'trades in what the woods give and hears what is seen in them',
       shop: 'A long low room under the eaves, sacks and coils of rope along one wall and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.',
-      tap: 'A fire burns in the middle of the floor and its smoke goes up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door. Whoever comes out of the woods comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench.',
+      tap: 'Smoke from a fire in the middle of the floor goes up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door. Whoever comes out of the woods comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench.',
       matters: ["'Rain on the thatch, and the price of skins,' says {keeper}. 'What comes out of the woods comes through here.'",
         "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil to go up the hill, and sell me what they bring down.'",
         "'Births and burials,' says {priest}. 'Now and then a sprain from the woods.'"],
