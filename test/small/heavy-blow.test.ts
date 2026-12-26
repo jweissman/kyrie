@@ -161,6 +161,26 @@ describe('a fight that comes at you', () => {
     while (!b.state.outcome) { b.step(b.playerControls(b.state.actor) ? await runner.controller(b) : b.chosen()); }
     expect([b.state.outcome, runner.fighting]).toEqual(['fighters', false]);
   });
+  // Every row the fight offers is taken when it is chosen, the turn after a Cleave as before it (OR-8843: "Cleave at
+  // Rat 2" offered and refused).
+  it('takes every row it offers', async () => {
+    const you = { ...new Content('w').character('warrior', 'w', 'fighters', 'human'), hp: 60, maxHp: 60 };
+    const wolves = ['f0', 'f1', 'f2'].map(id => new Content(id).creature('wolf', id, 'goblins', 1));
+    const two = new Battle({ id: 'bout', combatants: [you, ...wolves], abilities: Content.abilities, moment: 'seen' }, 'two');
+    let turns = 0;
+    while (!two.state.outcome && turns < 6) {
+      if (!two.playerControls(two.state.actor)) { two.step(two.chosen()); continue; }
+      turns++;
+      const offered = async () => { const r = new RunnerFight(), asked = r.controller(two); return { r, asked }; };
+      const ids = (await offered()).r.choices().map(c => c.id);
+      expect(ids.length).toBeGreaterThan(3);
+      for (const id of ids) { expect([id, (await offered()).r.choose(id)]).toEqual([id, true]); }
+      const { r, asked } = await offered();
+      r.choose(ids.find(id => id.startsWith('fight:cleave:')) ?? ids[0]!);
+      two.step(await asked);
+    }
+    expect(turns).toBeGreaterThan(1);
+  });
   it('is asked where it could be lost, and once you have acted', () => {
     const hard = rat(1, 'owlbear'), easy = rat(10);
     expect(Foregone.met(hard)).toBe(false);
