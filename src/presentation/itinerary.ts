@@ -471,7 +471,7 @@ export class Itineraries {
     const graph = KnownWays.graph(campaign, false, false, true), enclosed = this.enclosed.bind(this, campaign);
     const walks = new SiteWalks({ byId, been: VisitedPlaces.of(campaign, campaign.playerActor!),
       tree: KnownWays.tree(campaign, here, { clear: true, back: true }), on: graph,
-      falls: Guarded.fallOn.bind(Guarded, campaign) });
+      falls: Guarded.fallOn.bind(Guarded, campaign), held: Guarded.beyond.bind(Guarded, campaign) });
     const out = enclosed(here) ? KnownWays.way(campaign, here, id => !enclosed(id), { back: true }) : undefined;
     return walks.of(here, out).map(w => ({ id: w.id, to: w.id, name: this.label(campaign, w.id), legs: w.way.legs,
       minutes: w.way.minutes, site: true as const, ...w.out ? { out: w.out } : {} }));

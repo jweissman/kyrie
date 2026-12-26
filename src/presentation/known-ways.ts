@@ -228,13 +228,6 @@ export class KnownWays {
   static first(campaign: CampaignView, from: string, to: (id: string) => boolean, over: Over = {}): string | undefined {
     return this.way(campaign, from, to, over)?.legs[0]?.to;
   }
-  // The first place on the way the gold leads by: the quickest open the whole of it (past no snare set nor keeper),
-  // where there is one; else the quickest the company can take. The gold is never on a way at a risk, so where the
-  // quickest had one, nothing led by it, though a clear way went round: in the Delvers' hall, the rune across the way
-  // out, the gold had gone further in, and in the next room straight back (OR-10863).
-  static led(campaign: CampaignView, from: string, to: (id: string) => boolean, over: Over = {}): string | undefined {
-    return this.first(campaign, from, to, { ...over, clear: true }) ?? this.first(campaign, from, to, over);
-  }
   // The places on the way to the nearest place of the hex the company knows of and has not been to, by the ways it can
   // take, the first first and that place last; none where the way leaves the hex, which is the map's (Passages.leaves;
   // the owner, 25 November). A tract of open country is no such place: what a way leads on to (see LeadsOn, OR-1502).

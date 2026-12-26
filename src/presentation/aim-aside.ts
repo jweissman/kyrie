@@ -512,7 +512,10 @@ export class AimAside {
   // goes on along it now" had been said for all of these: at the foot of a locked tower (KnownWays.shut), and in open
   // country an hour and a half from the door.
   private static onward(campaign: CampaignView, to: string): string {
-    const plan = Itineraries.plan(campaign, to), name = CompanySenses.label(campaign, to);
+    // Of someone, to where the company knows them to be: at the ore pass, two rooms from the miner it had found, the
+    // page had said that it knew no way to them (OR-11797).
+    const plan = Itineraries.plan(campaign, CompanyRecall.where(campaign, to) ?? to);
+    const name = CompanySenses.label(campaign, to);
     if (!plan?.legs.length) { return `You know of ${name}, and of no way there from here.`; }
     const first = CompanySenses.label(campaign, plan.legs[0]!.to), on = plan.legs.length > 1;
     const far = `${this.time(plan.minutes)} from here${on ? `, by ${first}` : ''}`;

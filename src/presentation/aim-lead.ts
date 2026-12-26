@@ -458,7 +458,7 @@ export class AimLeading {
   }
   // The places on the known way to the lead's step, the first first: where the company knows it to be, or, where no way
   // it knows comes there, into the site it is a room of (mouth), or as near as the building or settlement
-  // it stands in (the bridge, for its gatehouse, the ward's stair shut); by the way the gold leads by (KnownWays.led).
+  // it stands in (the bridge, for its gatehouse, the ward's stair shut); by the way the gold leads by (Guarded.way).
   static along(campaign: CampaignView, lead: AimLead, here: string): string[] {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     // What is left of a site is a way of several rooms, led by its first: the way goes on to the room (OR-11318).
@@ -480,9 +480,7 @@ export class AimLeading {
   }
   private static readonly wholes = new Set<string>(['building', 'settlement']);
   private static gone(campaign: CampaignView, here: string, to: (id: string) => boolean): string[] {
-    const way = KnownWays.way(campaign, here, to, { able: true, clear: true })
-      ?? KnownWays.way(campaign, here, to, { able: true });
-    return way?.legs.map(l => l.to) ?? [];
+    return Guarded.way(campaign, here, to, { able: true })?.legs.map(l => l.to) ?? [];
   }
   // Toward a place in a site by the ways known: there, where they go there; else as far as they go into that site, to
   // the nearest room of it the company knows of and has not been in (the well-room beyond the hall, from the porch):
@@ -560,7 +558,10 @@ export class AimLeading {
     return PlayerRevision.of(campaign).reading(`aim told|${here}|${places.join(',')}`, () => {
       for (const place of places) {
         const next = this.unknown(campaign, here, place) ? KnownWays.told(campaign, place) : undefined;
-        const step = next && KnownWays.first(campaign, here, id => id === next, { able: true });
+        const [on, ...more] = next ? KnownWays.stand(campaign, here).ways : [];
+        // By the one way out of here, where no way known goes there (OR-11798).
+        const step = next && (KnownWays.first(campaign, here, id => id === next, { able: true })
+          ?? (more.length || on?.barred ? undefined : on?.to));
         if (step) { return step; }
       }
       return undefined;

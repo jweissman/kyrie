@@ -131,7 +131,7 @@ export class WaysLed {
     // The nearest by the known ways (KnownWays), its first step by a way open now (the bailey's breach down to the door
     // is barred).
     const open = new Map(screen.exits.filter(e => !e.blocked).map(e => [e.destination.id, e.id]));
-    const first = KnownWays.led(campaign, here, id => places.includes(id), { first: new Set(open.keys()) });
+    const first = Guarded.step(campaign, here, id => places.includes(id), { first: new Set(open.keys()) });
     return first && open.get(first);
   }
   // The ways into a site (a barrow, a cave, a ruin) not yet taken, or further into the one the company is in, by the
@@ -187,7 +187,7 @@ export class WaysLed {
   // known ways (KnownWays), the quickest first, or only those the company can take now (able).
   private static leading(campaign: At['campaign'],
     at: { here: string; id: string; byId: Map<string, Entity>; area?: string; able?: boolean }): string | undefined {
-    return KnownWays.led(campaign, at.here, id => Itineraries.within(at.byId, id, at.id),
+    return Guarded.step(campaign, at.here, id => Itineraries.within(at.byId, id, at.id),
       { ...at.area ? { area: at.area } : { legs: 2 }, ...at.able ? { able: true } : {} });
   }
   // Every choice that goes where the aims name: the ways, the walks about the town, the journeys known; those of the

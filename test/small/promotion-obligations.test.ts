@@ -26,8 +26,8 @@ describe('the four, by obligation', () => {
     const priest = cand('priest', 'talk', ['hurt'], { subject: 'priest' }), cure = cand('mend:hob', 'tend', ['hurt']);
     expect(four([priest, cure])).toEqual(['mend:hob', 'priest']);
   });
-  // In kite's market-place a notice, three oranges, an arm-wrestle, a dog, a kite and a conker had led a life for twelve
-  // pages before the one who had work for it: the next aim is theirs to give (OR-11710).
+  // In kite's market-place a notice, three oranges, an arm-wrestle, a dog, a kite and a conker had led a life
+  // for twelve pages before the one who had work for it: the next aim is theirs to give (OR-11710).
   it('comes to whoever has something to tell before the place\'s pastimes, where nothing here is for any aim', () => {
     const notice = cand('notice', 'act', ['own'], { subject: 'notice' }), dog = cand('dog', 'act', ['life'], { subject: 'dog' });
     const agent = cand('agent', 'talk', ['asked'], { subject: 'agent' }), way = cand('way', 'way', ['held'], { exit: 'way' });

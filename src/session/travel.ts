@@ -4,6 +4,7 @@ import { ModuleWriter, ObservationText, EntityIndex, type WorldRule } from 'kyr-
 import { FictionalTime } from '../time';
 import { PlayerFrame } from '../presentation/player-frame';
 import { Itineraries, type Itinerary, type Leg } from '../presentation/itinerary';
+import { Guarded } from '../presentation/guarded';
 import { KnownWays } from '../presentation/known-ways';
 import { Ways } from '../process';
 import { Overland } from '../presentation/overland';
@@ -98,8 +99,8 @@ export class Travel {
     if (!quick?.legs.some(l => Ways.single(campaign.world, l))) { return quick; }
     const roam = quick.legs.some(l => Overland.reckoned(l.passage));
     for (const clear of [true, false]) {
-      const round = KnownWays.tree(campaign, quick.legs[0]!.from, { clear, roam, back: true }).best.get(quick.to);
-      if (round?.legs.length) { return { ...quick, legs: round.legs, minutes: round.minutes }; }
+      const round = Guarded.round(campaign, quick.legs[0]!.from, quick, { clear, roam });
+      if (round) { return { ...quick, legs: round.legs, minutes: round.minutes }; }
     }
     return quick;
   }

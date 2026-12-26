@@ -6,7 +6,6 @@ import { AimStride } from './aim-stride';
 import { CompanyRecall } from './company-recall';
 import type { Promoted } from './glance-types';
 import { Guarded } from './guarded';
-import { KnownWays } from './known-ways';
 import { Undertakings } from './undertakings';
 
 // Whether the row the glance's own reading made gold is the aim's step, each a rule of the aim's order (AimOrder).
@@ -88,7 +87,7 @@ export class AimGold {
   private static astray(c: AimCase): boolean {
     // Only a way gilded as toward the aim's place: never one led for what the step needs (the chandler's, for a light).
     if (c.lead.source !== 'toward' || !c.back || c.gold?.why !== 'toward') { return false; }
-    const first = KnownWays.led(c.campaign, c.here, id => c.lead.next.includes(id), { able: true });
+    const first = Guarded.step(c.campaign, c.here, id => c.lead.next.includes(id), { able: true });
     return !!first && first !== c.back.destination.id && c.eligible.some(x => !!x.exit && c.to(x) === first);
   }
   // Whether a way goes toward where what the aim waits on lies hidden, is to be learned or is to be come to, which the
@@ -100,6 +99,6 @@ export class AimGold {
     const waits = Undertakings.waits(campaign), there = new Set([...waits.searched, ...AimAdvances.taughtAt(campaign),
       ...waits.reached, ...named.flatMap(id => CompanyRecall.whereabouts(campaign, screen, id) ?? [])]);
     return there.has(to) || (there.size > 0
-      && KnownWays.led(campaign, here, id => there.has(id), { able: true }) === to);
+      && Guarded.step(campaign, here, id => there.has(id), { able: true }) === to);
   }
 }

@@ -6,7 +6,7 @@ import { PlayerFrame } from './player-frame';
 import { Itineraries } from './itinerary';
 import { Undertakings } from './undertakings';
 import { AimLeading, type AimLead } from './aim-lead';
-import { KnownWays } from './known-ways';
+import { Guarded } from './guarded';
 import { Passages } from './passages';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
@@ -52,7 +52,7 @@ export class AimActing {
     // Or the first leg of the way the frontier says is known (Itineraries.plan), where the step is a site and its
     // known way goes on to a room within it: the wood's edge had said the way toward the barrow known, and no way of
     // its own had acted on it, so the gold went round by the green and the store (OR-8860).
-    const first = KnownWays.led(campaign, here, id => id !== here && step.has(id), { able: true })
+    const first = Guarded.step(campaign, here, id => id !== here && step.has(id), { able: true })
       ?? this.planned(campaign, here, lead)
       ?? AimLeading.mouth(campaign, AimLeading.stand(campaign, screen), new Set(lead.next));
     // Where the step is to stand here until the day (AimPlaced), the wait for first light acts on it.

@@ -130,7 +130,14 @@ export class Undertaken {
     const told = this.own(followed) && said ? Undertaken.told(said) : undefined;
     if (told && told.kept !== 'nothing') { return told; }
     if (lead && HonestPlayer.urgent.has(lead.why)) { return { kept: 'bar', by: `first: ${lead.label}` }; }
-    return told ?? { kept: 'nothing', by: this.why(g, followed) };
+    return told ?? this.aside() ?? { kept: 'nothing', by: this.why(g, followed) };
+  }
+  // Set aside for other work, and waiting still on what the page said it waited on (AimAgain, which leads back to it
+  // once it does not).
+  private aside(): Given | undefined {
+    const c = this.session.campaign, { aside = [], waited = {} } = c.following ?? {};
+    const id = aside.find(x => this.own(x) && AimAside.waits(c, x, waited[x]));
+    return id ? { kept: 'bar', by: 'set aside, and still waiting on what it waited on' } : undefined;
   }
   private why(g: Glanced, followed: string | undefined): string {
     if (this.kind === 'favour') { return 'no aim, and no word of what is to come of it'; }
@@ -142,9 +149,11 @@ export class Undertaken {
   }
   // The page's sentences where an aim has no step, by what each gives: a time or a state that will pass; what bars the
   // way, named, and so what would lift it; or no more than that nothing goes on (each a loss: a player is told that
-  // the thread is lost, and not why). A sentence that is none of these is a loss until somebody lists it.
+  // the thread is lost, and not why). A sentence that is none of these is a loss until somebody lists it. What is led
+  // before it, said, is a wait: an answer somebody has a use for by an hour, an aim set aside that can be tried again.
   private static readonly waits = [AimWaits.slept, AimWaits.light, /^Your aim waits (for|until) /,
-    /^Your aim wants \d+ coin/, /^You are (weary|hurt)/, /^You are ready for level/];
+    /^Your aim wants \d+ coin/, /^You are (weary|hurt)/, /^You are ready for level/,
+    /^What is asked of you will not wait/, /can be tried again\.$/];
   private static readonly bars = [AimLed.dark, AimAside.unmapped, AimAside.forked,
     /^Your aim waits: (?!nothing)/, /^Your aim's fight is beyond/, / bars? the way/, /^The way on is held by/,
     /^The way on, to .+ is held by/, /as it stands: /, /beyond (it|them|you), and beyond/,

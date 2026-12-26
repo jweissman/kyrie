@@ -89,6 +89,12 @@ describe('an aim whose place is known, and nothing here leads there', () => {
   it('says how far it is and by where, its place by its whole name', async () => {
     expect(said(await walked())).toBe('The sea-bank at Holm is 50 minutes from here, by the drove lane.');
   });
+  // At the ore pass, two rooms from the miner it had found, the page knew "no way there from here" (OR-11798).
+  it('says so of someone too, by where the company knows them to be', async () => {
+    const t = await walked('Person levan "Levan" at bank { Role "the bank-reeve". Ancestry human. Peaceable. Pronouns he. }');
+    expect(AimAside.frontier(t.campaign, 't__green', { aim: 't__see', source: 'toward', next: ['t__levan'] }, false))
+      .toBe('Levan is 50 minutes from here, by the drove lane.');
+  });
   it('says what bars the way, where no other is known', async () => {
     const t = await walked(`Thing gate "the bank gate" on down { State open "Open.". State locked blocking "It is locked.".
       Change shut_it "Shut the bank gate" from open to locked. }`, ['change_thing(t__gate_shut_it)']);
@@ -133,6 +139,24 @@ describe('an aim in a place no known way comes to', () => {
     const deed = `Relation proven(group). Rule done when been(party, stair) and not proven(party) { Assert proven(party). }
       Objective aim when not proven(party) "Do a deed below the green.".`;
     expect((await goes(woods('', deed))).out).toEqual(['edge', 'stones', 'stair']);
+  }, 30000);
+  // Down a chute into a cellar, the way told of begins at the green, and no way known goes back to it: the way out of
+  // the cellar is the step, where there is one alone (OR-11798: Wrayford's guild cellar, and the aim lost there).
+  const cellar = (more = '') => woods().replace('Company party', `
+    Place cellar "the cellar" is room indoors. Place lane "the back lane" is room outdoors.
+    Place well "the well-room" is room indoors.
+    Passage chute "the chute" is shaft between green and cellar one way.
+    Passage out "the cellar steps" is stair between cellar and lane.
+    Passage round "the lane" is path between lane and green. ${more}
+    Company party`);
+  const dropped = async (more?: string) => {
+    const t = await Tiny.start(cellar(more), { horizon: ['probing'] });
+    await t.perform('go(t__chute,t__cellar)');
+    return gold(t.follow('aim'));
+  };
+  it('leads by the one way out of where no way known goes back', async () => {
+    expect(await dropped()).toEqual(['To the back lane']);
+    expect(await dropped('Passage niche "the niche" is doorway between cellar and well.')).toEqual([]);
   }, 30000);
   // A way only a skill would find is no way whoever told of the place told of.
   it('says the way is not known where it lies hidden, and leads to nothing found out for the company', async () => {

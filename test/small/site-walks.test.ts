@@ -82,3 +82,56 @@ describe('the walks inside a site', () => {
     expect(t.where()).toBe('t__hall');
   });
 });
+// The gold's step and a site's walk are read by one way (Guarded.way, OR-11797). At the ore pass of the workings the
+// walk to the shaft bottom went round the drop, by the shaft head; stopped there by a render that would have the
+// company gone, the gold led back to the ore pass to go down it, whose walk led round it again, three times over.
+const mine = (keeper = '') => `
+  Place yard "the yard" is room outdoors.
+  Place works "the old workings" is site.
+  Place head "the shaft head" is room within works underground.
+  Place pass "the ore pass" is room within works underground.
+  Place bin "the ore bin" is room within works underground.
+  Place stope "the stope" is room within works underground.
+  Place foot "the shaft bottom" is room within works underground.
+  Place sump "the sump" is room within works underground.
+  Passage steps "the steps" is stair between yard and head.
+  Passage arch "the arch" is path between head and pass.
+  Passage chute "the chute" is shaft between pass and bin one way.
+  Passage drift "the drift" is path between bin and foot.
+  Passage gut "the gut" is path between head and stope.
+  Passage winze "the winze" is path between stope and foot taking 20 minutes.
+  Passage crack "the crack" is path between foot and sump.
+  ${keeper}
+  Relation found(group).
+  Action take(actor: group, site: place) "Take up the silver cup" {
+    Requires able(actor) and at(actor, site) and at(actor, foot) and been(actor, pass).
+    Time 1 minute.
+    On success { Assert found(actor). }
+    Result "It is light, and old.".
+  }
+  Objective find when not found(party) toward foot "Find the cup, at the bottom of the shaft.".
+  Company party "You" of 1 at yard.
+  Goal found(party).`;
+const round = ['steps,t__head', 'arch,t__pass', 'chute,t__bin', 'drift,t__foot', 'winze,t__stope', 'gut,t__head'];
+const bears = 'Person bears "the bears" at head { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair head. }';
+describe('the way led within a site', () => {
+  const at = async (keeper: string) => {
+    const t = await Tiny.start(mine(keeper), { horizon: ['inhabitants', 'probing', 'belongings'] });
+    for (const s of round) { await t.perform(`go(t__${s})`); }
+    return t.follow('find');
+  };
+  const golds = (t: Tiny) => t.gold.map(a => a.command);
+  it('goes round a drop there is no coming back by, in the gold as in the walk', async () => {
+    const t = await at('');
+    expect(golds(t)).toEqual(['travel:t__foot']);
+    await t.perform('go(t__arch,t__pass)');
+    expect([golds(t), (t.screen.around ?? []).map(d => [d.name, d.stops])]).toEqual([['travel:t__foot'],
+      [['the shaft bottom', ['t__head', 't__stope', 't__foot']], ['the yard', ['t__head', 't__yard']]]]);
+  });
+  it('goes through no room held by someone beyond the company who has warned it off: down the drop, or on from there', async () => {
+    const t = await at(bears);
+    expect(golds(t)).toEqual(['go(t__gut,t__stope)']);
+    await t.perform('go(t__arch,t__pass)');
+    expect([golds(t), (t.screen.around ?? []).map(d => d.name)]).toEqual([['go(t__chute,t__bin)'], ['the yard']]);
+  });
+});

@@ -921,6 +921,18 @@ Feature: Aims and the gold thread
     Test: says so where a band that could end the company stands before the way to what is left
     Sources: OR-11794
 
+  Scenario: The gold and the walk within a site go one way round a drop, and through no room held (OR-11797)
+    Spec: test/small/site-walks.test.ts
+    In: the way led within a site
+    Test: goes through no room held by someone beyond the company who has warned it off: down the drop, or on from there
+    Sources: OR-11797
+
+  Scenario: Where no way known goes to a place told of, the one way out of here is the step (OR-11798)
+    Spec: test/small/aim-reasons.test.ts
+    In: an aim in a place no known way comes to
+    Test: leads by the one way out of where no way known goes back
+    Sources: OR-11798
+
   Scenario: What is left of a site past a fight that could fell the one who plays, the hurt rest first and come back whole
     Spec: test/small/gold-rests-hurt.test.ts
     In: the gold hurt, what is left of a site past a fight that could fell the one who plays

@@ -7,8 +7,9 @@ import { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
 import { DangerSense } from './danger-sense';
 import { Knowing } from './knowing';
-import { Keepers } from '../process';
+import { Keepers, Ways } from '../process';
 import { CompanySenses } from './company-senses';
+import { KnownWays, type Over, type Way } from './known-ways';
 
 // How a keeper so named holds a way: as many, as one that could only fell the one who plays, and what is wanted first.
 interface Held { many?: boolean; felling?: boolean; first?: string }
@@ -39,7 +40,7 @@ export class Guarded {
   }
   // By its name alone ("the keeper of the vault"), not the role said after it.
   static named(campaign: CampaignView, keeper: string): string {
-    return (campaign.module.entities.find(e => e.id === keeper)?.name ?? keeper).split(', ')[0]!;
+    return (EntityIndex.of(campaign.module.entities).byId.get(keeper)?.name ?? keeper).split(', ')[0]!;
   }
   // Or any band met there whose fights would fell the one who plays as the company stands (OR-412): the page leads
   // into none, and the aim's way back in to it had been led again at once, the weir route's buck rat to and fro.
@@ -180,6 +181,31 @@ export class Guarded {
   static many(campaign: CampaignView, keeper: string): boolean {
     const ids = Object.keys(campaign.readout.inhabitants).filter(g => Guarded.named(campaign, g) === keeper);
     return ids.some(g => (campaign.readout.inhabitants[g]?.length ?? 0) > 1);
+  }
+  // The way the page leads by, among the ways the company knows (KnownWays): the gold's step, a walk within a site and
+  // a journey set out on are laid by it alike, so that none goes back on another (OR-11797: a walk to the shaft bottom
+  // had gone round the ore pass, a drop there is no coming back by, through a shaft head a render held; stopped there,
+  // the gold went back to the ore pass to go down it, whose walk went round it again).
+  // The quickest open the whole of it (past no snare set nor keeper), where there is one; else the quickest the
+  // company can take. The gold is never on a way at a risk, so where the quickest had one, nothing led by it, though a
+  // clear way went round: in the Delvers' hall, the rune across the way out, the gold had gone further in, and in the
+  // next room straight back (OR-10863).
+  static way(campaign: CampaignView, from: string, to: (id: string) => boolean, over: Over = {}): Way | undefined {
+    const clear = { ...over, clear: true }, open = KnownWays.way(campaign, from, to, clear);
+    return open ? this.round(campaign, from, open, clear) ?? open : KnownWays.way(campaign, from, to, over);
+  }
+  // The first place on it.
+  static step(campaign: CampaignView, from: string, to: (id: string) => boolean, over: Over = {}): string | undefined {
+    return this.way(campaign, from, to, over)?.legs[0]?.to;
+  }
+  // Of a way that goes down a drop there is no coming back by, the way round it to the same place; none where it goes
+  // down none, where none goes round, or where that goes through a room held by someone who has warned the company off,
+  // and is beyond it.
+  static round(campaign: CampaignView, from: string, way: Pick<Way, 'legs'>, over: Over = {}): Way | undefined {
+    const at = way.legs.at(-1)?.to;
+    if (!way.legs.some(l => Ways.single(Guarded.world(campaign), l))) { return undefined; }
+    const round = KnownWays.way(campaign, from, id => id === at, { ...over, back: true });
+    return round?.legs.some(l => !!this.beyond(campaign, l.to)) ? undefined : round;
   }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
 }

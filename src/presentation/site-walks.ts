@@ -10,9 +10,11 @@ export interface SiteWalk { id: string; way: Way; out?: true }
 // the way out of the workings on the page all along (OR-11318). Its rooms with nothing left in them are not listed, so
 // that the walks say where the site is still open, and are few.
 export class SiteWalks {
-  // tree: the walks from here by the ways open now; on: where the ways known from a place go, those barred too.
+  // tree: the walks from here by the ways open now; on: where the ways known from a place go, those barred too; held:
+  // who holds a room, beyond the company and having warned it off, which no walk goes through (Guarded.way).
   constructor(private readonly at: { byId: Map<string, Entity>; been: ReadonlySet<string>; tree: Tree;
-    on: ReadonlyMap<string, readonly { to: string }[]>; falls: (place: string) => boolean }) {}
+    on: ReadonlyMap<string, readonly { to: string }[]>; falls: (place: string) => boolean;
+    held: (place: string) => string | undefined }) {}
   // out: the way to the nearest place out of doors by the open ways, as the compass has it (Compass.out), if any.
   of(here: string, out?: Way): SiteWalk[] {
     const { been, tree } = this.at, site = this.site(here);
@@ -20,7 +22,8 @@ export class SiteWalks {
     const rooms = tree.order.flatMap(id => {
       const way = tree.best.get(id)!;
       return id !== here && way.legs.length > 1 && this.site(id) === site && way.legs.every(l => been.has(l.to))
-        && (this.at.on.get(id) ?? []).some(w => !been.has(w.to) || this.at.falls(w.to)) ? [{ id, way }] : [];
+        && (this.at.on.get(id) ?? []).some(w => !been.has(w.to) || this.at.falls(w.to))
+        && !way.legs.some(l => this.at.held(l.to)) ? [{ id, way }] : [];
     });
     const to = out && out.legs.length > 1 ? out.legs.at(-1)!.to : undefined;
     return [...rooms, ...out && to && !this.holds(to, here) ? [{ id: to, way: out, out: true as const }] : []];
