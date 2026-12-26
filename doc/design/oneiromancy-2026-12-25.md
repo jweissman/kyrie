@@ -117,6 +117,6 @@ one dream XP. One, three and six distinct lessons bring the first three ranks of
 company can read the next opponent’s declared intention. Each rank reveals one more opponent in readiness order. Bodies, kit, the waking clock and ordinary experience
 stay as they stood when the company gathered.
 
-A silvered glass stands in the undercroft. The company has to meet its own doubles there and win before it can call
+A silvered glass stands in the far room of the first depth beneath the starting woods, or in the undercroft of a town built above the old workings. The company has to meet its own doubles there and win before it can call
 them back in rehearsal. With three dream XP, a return to the beaten glass lets one waking member learn Whims.
 The player chooses the recipient. Whim follows its own limit of one cast between nights of sleep.

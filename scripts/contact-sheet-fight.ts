@@ -64,7 +64,9 @@ export class SheetFight {
       }
       // KYRIE_FIGHT_BLOWS=1: the fight fought on by the company's own tactics (T), its first blows told and then its
       // end, the way on under it (OR-8004: on a phone the newest lines and the end had been drawn twice in one view).
-      if (process.env.KYRIE_FIGHT_BLOWS && !zx) { await SheetFight.blows(page, d, cam); }
+      if (process.env.KYRIE_FIGHT_BLOWS && !zx && !await page.locator('.fight.ended, .fight-told').count()) {
+        await SheetFight.blows(page, d, cam);
+      }
       await page.close();
     }
   }
@@ -111,15 +113,27 @@ export class SheetFight {
   // The turn a heavy blow is gathered against, what answers it among the hand's rows with its stake (HeavyBlow,
   // OR-3304): come to by the company's own tactics, a turn at a time.
   static async answer(page: Page, d: MonoDriver, cam: SheetCamera): Promise<void> {
-    await cam.step('answer', 'A heavy blow gathered, and what answers it among the rows', async () => {
-      const risen = page.locator('.fight .hand-menu > *', { hasText: /turns (?:it|its .+?) aside|breaks (?:it|its .+?)\b/i });
-      for (let i = 0; i < 24 && !await risen.count(); i++) {
+    if (cam.broken) { return; }
+    const caption = 'A heavy blow gathered, and what answers it among the rows';
+    const risen = page.locator('.fight .hand-menu > *', { hasText: /turns (?:it|its .+?) aside|breaks (?:it|its .+?)\b/i });
+    const ended = page.locator('.fight.ended, .fight-told');
+    try {
+      for (let i = 0; i < 24 && !await risen.count() && !await ended.count(); i++) {
         const { combat, choices } = await d.inspect();
         if (!combat || combat.outcome) { break; }
         const wait = choices.find(c => c.id === 'ability:wait' && !c.disabled);
         if (wait) { await d.act(wait.id); } else { await d.key('t'); }
       }
-      await risen.first().waitFor({ timeout: 1000 }); await page.waitForTimeout(600);
+    } catch (error) {
+      await cam.step('answer', caption, () => Promise.reject(error)); return;
+    }
+    if (await ended.count()) {
+      await cam.step('end-before-answer', 'The fight ends before the company can answer a heavy blow',
+        () => ended.first().waitFor({ state: 'visible' }));
+      return;
+    }
+    await cam.step('answer', caption, async () => {
+      await risen.first().waitFor({ state: 'visible', timeout: 1000 });
       await SheetFight.fits(page, 'answer');
     });
   }

@@ -27,7 +27,7 @@
   :root .fight.active-time > .slot > .status { grid-column: 1 / -1; grid-row: 1; padding: 0; }
   :root .fight.active-time > .slot > .fight-moment { grid-column: 1 / -1; grid-row: 2; }
   :root .fight.layout-field.active-time > .slot > .side.ours { grid-column: 1; grid-row: 3; align-self: start;
-    margin: 0; padding: 0; width: 100%; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); --row: 62px; }
+    margin: 0; padding: 0; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(12rem, calc(50% - 2px)), 1fr)); --row: 62px; }
   :root .fight.layout-field.active-time > .slot > .sides { display: block; grid-column: 2; grid-row: 3; margin: 0;
     padding: 0; width: 100%; min-height: 0; max-height: none; }
   :root .fight.layout-field.active-time .sides > .field { padding: 0; }
@@ -58,4 +58,22 @@
 @media (min-width: 601px) and (max-width: 899px), (min-width: 601px) and (orientation: portrait) {
   :root .fight.layout-field.active-time:not(.threshold) > .slot > .fight-moment { grid-row: 2; }
   :root .fight.layout-field.active-time:not(.threshold) > .slot > .law { grid-row: auto; }
+}
+
+/* The command hand holds its four touch targets inside the phone's safe zone. A long exchange or a crowd can be
+   read in the field above it, including the fight record when it is opened. */
+@media (max-width: 600px) {
+  :root .fight.layout-field.active-time { box-sizing: border-box; padding-bottom: var(--safe-b); }
+  :root .fight.layout-field.active-time > [data-slot="narrative"] { display: flex; flex-direction: column;
+    flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  :root .fight.layout-field.active-time > .slot > .sides { flex: none; min-height: 0; overflow: visible;
+    padding-block: 3px 6px; }
+  :root .fight.active-time .side.foes:has(> .fighter:nth-child(3)) { --row: 46px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root .fight.active-time > .slot > :is(.side.ours, .telling) { flex: none; }
+  :root .fight.layout-field.active-time.reading > .slot > .telling > .beat { flex: none; height: clamp(6rem, 18vh, 12rem);
+    max-height: none; }
+  :root .fight.layout-field.active-time > .slot > .turn { height: auto; min-height: 38px; max-height: 76px; }
+  :root .fight.layout-field.active-time > .slot > .moves { flex: none; margin-block: 0; padding-block: 6px 0; }
+  :root .fight.layout-field.active-time > .slot > .moves::after { display: none; }
 }

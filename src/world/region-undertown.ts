@@ -73,7 +73,7 @@ export class RegionUndertown {
   // of so many, and where each who pays stands.
   static values(t: string, town: string, company: number, standing: Record<'merchant' | 'priest' | 'innkeeper', string>)
     : Record<string, string> {
-    return { t, town, brood: company > 1 ? '2' : '1',
+    return { t, town, glassat: `${t}_u_undercroft`, brood: company > 1 ? '2' : '1',
       // A pack of the small kind, and a pair of the middling: never one rat called the rats (the owner, 8 November).
       // A lone company's pack is two: three rats killed a lone first-level mage two times in three, the first job's
       // very fight (the owner, 15 November: "I died"; 33 % won against three, 65 % against two).
@@ -224,7 +224,8 @@ export class RegionUndertown {
     const deep = DeepSites.lines(region, site, { purpose, values, rivals: false, buried: s.name, wooded, plan })
       .filter(l => !(taken && /^\s*Measure deepWater/.test(ModuleSource.text([l])[0]!)));
     // Under the woods, the way up to the stones drawn for the world, and the deep's second door off it (its vent).
-    const beside = DeepSites.beside(plan.purpose, plan.layout);
+    const beside = DeepSites.beside(plan.purpose, plan.layout), depths = this.depths(plan.layout);
+    const dreams = { t, innkeeperat: values.keeperat, glassat: depths.first! };
     return [...wooded ? RegionWoods.lines(s, { w, site: site.name, old: makers.epithet,
       approach: FirstDeep.approach(region),
       archetype: ReferenceSettlement.archetype(region),
@@ -233,11 +234,12 @@ export class RegionUndertown {
       : this.vaulted(s, { w, site: site.name }),
       // The measures every deep site declares are the country's already when it has one of its own.
       ...deep,
+      ...wooded ? ['dragon', 'glass'].flatMap(group => KyrTemplates.group(this.template, group, dreams, 'undertown')) : [],
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
       ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, plan, x => DeepSites.defenses(x))
         : [],
       ...this.below(region, s, { w, site: site.name, deep: { ...beside,
-        ...this.depths(plan.layout),
+        ...depths,
         house: wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper') } }),
       ...this.tally(region, s, { site, plan, wooded })];
   }

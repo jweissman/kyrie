@@ -63,7 +63,8 @@ export class CharacterCompanies {
       });
       let world = new World(save.module, save.state.world);
       const report = world.related('tellsOfFoe').find(f => f.args[1] === 'red_dragon');
-      if (report) { world = world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', held.session.campaign.playerActor!, report.args[0]!) }]); }
+      if (!report) { throw new Error('The innkeeper has no account of the red dragon.'); }
+      world = world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', held.session.campaign.playerActor!, report.args[0]!) }]);
       save.state.world = CreatureFacts.project(world, save.definition!.actors,
         new CreatureStore(ItemCatalog.of(save.module.catalog), save.creatures)).snapshot;
       held.session = PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept);
