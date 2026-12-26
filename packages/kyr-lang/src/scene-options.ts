@@ -297,6 +297,7 @@ export class SceneOptions {
   // What a run of lines tells as one passage: narration as written, each line said in quotes (who says it is the
   // row's speaker or the event's), and the acts in it.
   private static told(beats: readonly Beat[], at: PageWhere) {
+    ScenePages.unguarded(beats, at);
     const lines: EventLine[] = [], acts: { text: string; line: number }[] = [];
     for (const b of beats) {
       if (b.kind === 'speech') {
