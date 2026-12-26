@@ -119,9 +119,9 @@ Module sennet "The Grand Tour" {
   Query funeralHour() means day(clock) == 3 and hour(clock) >= 11 and hour(clock) < 13 and (rectorFree() or not perrinUp(party)).
   Occasion letting_down "the letting-down of Perrin Halyard" at balustrade when day(clock) == 3 and hour(clock) >= 12 and not rectorTaken(quance) {
     Matter eulogy "Six Halyard footmen carry the white coffin out of the Ascension Chapel to the Balustrade and set it on the rail, and the Rector of the House of Doors steps forward in her gown of four colours, and speaks without notes: of a boy who could read Aenean like a menu and was kind, which they never are at that age; of a Doorward who believed that every door is a promise to someone on the other side of it; of the bay, which does not give back what it is given. Half the Promenade is crying. The Dowager stands like a post. Aubrey Halyard, at the back, holds on to an orange tree." for 30 minutes.
-    Matter lowering "The footmen take the ropes. The coffin goes over the rail and down the face of the rock into the cloud, slowly, the ropes creaking, until the cloud has it." for 20 minutes.
-    Matter let_go "At a sign from the Dowager the footmen let go the ropes, all at once, and they snake over the rail after it, and are gone." for 10 minutes.
-    Closes "Cloudgate stands at the Balustrade a while longer, looking at the cloud, and then goes in to lunch.".
+    Matter lowering "The footmen take the ropes. The coffin goes over the rail and down the face of the rock into the cloud, the ropes creaking." for 20 minutes.
+    Matter let_go "At a sign from the Dowager the footmen let go the ropes, and they snake over the rail after it." for 10 minutes.
+    Closes "Cloudgate stands at the Balustrade a while longer, looking at the cloud, and goes in to lunch.".
   }
   // With the Rector in the Watch-house, the House sends its chaplain, who did not know the boy, and says so.
   Occasion letting_down_plain "the letting-down of Perrin Halyard" at balustrade when day(clock) == 3 and hour(clock) >= 12 and rectorTaken(quance) and not perrinUp(party) {

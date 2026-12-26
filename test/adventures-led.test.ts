@@ -6,7 +6,7 @@ import { AdventureLed } from './support/adventure-led';
 // word said after it to the one who asked for the thing, or had most to lose by it. An adventure given its aims
 // (its aims.scene) has a row here, and no spec file of its own.
 interface Led { adventure: string; from: string; to: string; until: string[]; answers?: string; first: string[];
-  last: string[]; did?: string[]; reached: string[]; offers?: string; waits?: string }
+  last: string[]; did?: string[]; reached: string[]; offers?: string[]; takes?: string; waits?: string }
 const led: Led[] = [
   // The one choice of the Going Bank that the page leaves to the player: whether Ketter crosses or rides its hill.
   { adventure: 'goingbank', from: 'the short bridge', to: 'Sabra Yarrow, who says where Ketter will sleep and gives rope',
@@ -16,7 +16,7 @@ const led: Led[] = [
   // Four days of it, to the Tuesday morning; what is left is to see the coaches go, at noon.
   { adventure: 'hessel', from: 'the south road', to: 'Mrs Cherrett, who gives a compass, and Kit Danby, who gives his pole',
     until: ['season_coaches'], did: ['mopsa_promise', 'remind_navvy', 'apologise_form', 'take_lease_funded', 'ask_him_open',
-      'ask_last_dance'], waits: '=day 5 12:10', reached: ['last_dance'], offers: 'Kit Danby\'s chair-pole',
+      'ask_last_dance'], waits: '=day 5 12:10', reached: ['last_dance'], offers: ['Pack › Kit Danby', 'Pack › Josiah Cherrett'],
     first: ['season_chair', 'season_catch', 'season_hurt', 'season_legs', 'season_mopsa', 'season_jem', 'season_till',
       'season_dare', 'season_street'], last: ['season_sit', 'season_open', 'season_sunday', 'season_dress', 'season_dance',
       'season_morning', 'season_pole', 'season_coaches'] },
@@ -30,7 +30,7 @@ const led: Led[] = [
     first: ['fall_ask', 'fall_penny', 'fall_bylaw', 'fall_present', 'fall_why', 'fall_back', 'fall_supper', 'fall_breath',
       'fall_guards', 'fall_table', 'fall_mercy', 'fall_perrin'], last: ['fall_tell', 'fall_come', 'fall_stairs',
       'fall_hill', 'fall_coffin', 'fall_letters', 'fall_guest', 'fall_candles', 'fall_sorry', 'fall_wind', 'fall_feather'],
-    offers: 'To the Gallery of Winds' },
+    takes: 'To the Gallery of Winds' },
   // Its ending is told at six in the evening, some hours after the last of them is spoken to.
   { adventure: 'stillhours', from: 'the forest road', to: 'Edda Wendle, who offers the first door\'s step',
     until: ['edda_shore'], did: ['edda_go', 'haber_fund'], waits: '=+27', reached: ['both'],
@@ -39,7 +39,7 @@ const led: Led[] = [
     last: ['door_heart', 'door_watch', 'door_pay', 'door_mere', 'door_step'] },
   { adventure: 'tailrace', from: 'the loch road', to: 'Agnel Thord, who asked to be told', until: ['agnel_told'],
     reached: ['lit_water'], first: ['calf_see', 'calf_ask', 'calf_hay', 'calf_cocks', 'calf_mallet'], last: ['calf_told'],
-    offers: 'Take two flasks of Agnel\'s lamp-oil' },
+    offers: ['Take two flasks of Agnel\'s lamp-oil'] },
   { adventure: 'warmwall', from: 'the drove road', to: 'Maud Veale, who gives a cot on whichever side', until: ['maud_draught'],
     reached: ['door_in_the_wall'], first: ['wall_spring', 'wall_maud', 'wall_nesta', 'wall_duet', 'wall_song', 'wall_wheels',
       'wall_word', 'wall_why', 'wall_green', 'wall_pear', 'wall_step', 'wall_bar'],
@@ -51,7 +51,8 @@ const led: Led[] = [
 ];
 // The lesser ends of them, where the company goes its own way at some point (what it plays there), and what the same
 // person says to it then.
-const otherwise = [
+const otherwise: { adventure: string; way: string; from: string; plays: string[]; to: string; says?: string;
+  sees?: string; never?: string[] }[] = [
   { adventure: 'raingourd', way: 'fills the gourd from the pool', from: 'oyelle_carry', plays: ['>praingourd__pool',
     'Fill the gourd from the pool', '>praingourd__waterfront', 'Pour the gourd out'], to: 'oyelle_goat', says: 'Goat' },
   { adventure: 'raingourd', way: 'does not ask Oyelle down', from: 'oyelle_carry', plays: ['>praingourd__cove', 'Talk to Tobi',
@@ -61,6 +62,11 @@ const otherwise = [
     'whether the wheel will turn'], to: 'agnel_lost', says: 'I grind with my back to it' },
   { adventure: 'warmwall', way: 'leaves the wall standing', from: 'wall_tell', plays: ['=day 3 21:30'], to: 'maud_even',
     says: 'Even' },
+  // Perrin at his own letting-down, the company beside him until it would have been over: his mother knows him, and
+  // nobody speaks over the empty box or lets it down a second time.
+  { adventure: 'the-grand-tour', way: 'stays at the rail with Perrin past noon', from: 'perrin_goes_up',
+    plays: ['=day 3 13:30'], to: 'perrin_goes_up', sees: 'You are thin',
+    never: ['chime against the stone', 'The footmen take the ropes', 'let the ropes go', 'let go the ropes'] },
 ];
 describe('a company led by the page alone', () => {
   for (const c of led) {
@@ -72,7 +78,8 @@ describe('a company led by the page alone', () => {
       if (c.waits) { await on.journey.play(c.waits); }
       expect(on.reached).toEqual(c.reached);
       expect(on.aimless).toBeLessThanOrEqual(1);
-      if (c.offers) { expect(on.journey.offers(c.offers)).toBe(true); }
+      expect((c.offers ?? []).filter(row => !on.journey.offers(row))).toEqual([]);
+      if (c.takes) { expect(on.journey.takes(c.takes)).toBe(true); }
     }, 120000);
   }
   for (const c of otherwise) {
@@ -80,7 +87,9 @@ describe('a company led by the page alone', () => {
       const on = await (await AdventureLed.start(c.adventure)).until(c.from);
       await (await on.choose(...c.plays)).until(c.to);
       expect(on.did).toContain(c.to);
-      expect(on.heard(c.says)).toBe(true);
+      if (c.says) { expect(on.heard(c.says)).toBe(true); }
+      if (c.sees) { expect(on.told(c.sees)).toBe(true); }
+      expect((c.never ?? []).filter(words => on.told(words))).toEqual([]);
     }, 120000);
   }
 });

@@ -47,6 +47,17 @@ describe("Wet Drusilla", () => {
     expect(reached(j, 'marooned')).toBe(true);
   }, 60000);
 
+  // The gangplank goes with her; and nine days later there is a sail for whoever waits with Perpetua.
+  it('takes her gangplank with her, and the company comes home by the next sail', async () => {
+    const { journey: j } = await AdventureLed.start('wetdrusilla');
+    await j.play(...steps.prep, '=day 1 19:30', 'Into the Magnanimous');
+    expect(j.takes('Into the Contrary Mary')).toBe(true);
+    await j.play('=day 2 08:30');
+    expect(j.takes('Into the Contrary Mary')).toBe(false);
+    await j.play('To the hold of the Magnanimous', 'Wait with Perpetua for the next sail home');
+    expect(j.at('party')).toBe('pwetdrusilla__quay');
+  }, 60000);
+
   it('stops the sledge-folk with the chorus, and learns the fifth verse from them', async () => {
     const j = await start();
     await j.play(...voyage, ...steps.chorus_open, 'Stand at the rail and sing the chorus',

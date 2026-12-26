@@ -192,6 +192,10 @@ EVENT mourners_part when day(clock) == 3 and hour(clock) >= 13 and rectorAbout(q
 SITUATION eulogy-hands at balustrade
 [when matterOpen(eulogy) and rectorFree() and capable(party, insight)] *The Rector's voice does not shake once. But all the time she speaks she holds the rail of the Balustrade with her left hand, and the knuckles of it are white as the rail.*
 ---
+EVENT burial_stops once when perrinUp(party) and rectorTaken(quance) and occasionBegun(letting_down) and not matterDone(let_go)
+*The footmen look at Perrin Halyard, and carry the white box away.*
+(Retract matterOpen(eulogy).) (Retract matterOpen(lowering).) (Retract matterOpen(let_go).) (Assert matterDone(eulogy).) (Assert matterDone(lowering).) (Assert matterDone(let_go).) (Assert occasionOver(letting_down).)
+---
 EVENT coffin_gone when (matterDone(let_go) or matterDone(let_go_plain) or perrinUp(party) and rectorTaken(quance)) and state(coffin, lying)
 (coffin is gone)
 ---

@@ -78,6 +78,11 @@ export class AdventureLed {
   }
   // Whether anybody has said this to the company.
   heard(words: string): boolean { return this.journey.campaign.history.some(e => e.response?.includes(words)); }
+  // Whether the company has been told this at all: said to it, or seen or heard where it stood.
+  told(words: string): boolean {
+    const { history } = this.journey.campaign;
+    return this.heard(words) || history.some(e => JSON.stringify(e.perceptions ?? []).includes(words));
+  }
   // Goes on by the page until this act is done, or this aim given, or it leads nowhere, or so many pages have gone.
   async until(act: string, most = 160): Promise<this> {
     for (let n = 0; n < most && this.journey.campaign.running && ![...this.did, ...this.aims].includes(act); n++) {
