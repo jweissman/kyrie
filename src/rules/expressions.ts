@@ -17,6 +17,8 @@ export class Expressions {
   // every turn, and most turns' are never drawn from (OR-10391).
   private readonly streams = new Map<string, Draws>();
   private key = '';
+  // The key's, once it has been drawn from.
+  private stream?: Draws;
   // What a seed comes to, or a seed and what is written after it (from: what the first part came to), so that a long
   // seed is read through once for all its streams.
   static seed(seed: string, from = 2166136261): number {
@@ -30,8 +32,12 @@ export class Expressions {
   // Draws from here on from the stream of a key (a fight's round and whose turn it is: Battle), each key its own,
   // seeded by the seed and the key: random draws keyed by stable identity, not one sequential stream (AGENTS.md), so
   // that what one drawer does never moves another's dice (OR-6302). The empty key is the seed's own stream.
-  keyed(key: string): this { this.key = key; return this; }
-  private get draws(): Draws {
+  keyed(key: string): this {
+    if (key !== this.key) { this.key = key; this.stream = undefined; }
+    return this;
+  }
+  private get draws(): Draws { return this.stream ??= this.opened(); }
+  private opened(): Draws {
     let stream = this.streams.get(this.key);
     if (!stream) {
       const seed = this.key ? Expressions.seed(this.key, this.keys ??= Expressions.seed(`${this.base}|`))
@@ -57,7 +63,7 @@ export class Expressions {
   // One draw from a key's own stream, the stream being drawn from left where it was (a dispel's check, by its casting).
   numberAt(key: string, expression: string, context: Values = {}): number {
     const prior = this.key;
-    try { return this.keyed(key).number(expression, context); } finally { this.key = prior; }
+    try { return this.keyed(key).number(expression, context); } finally { this.keyed(prior); }
   }
   condition(expression: string, context: Values): boolean {
     const result = this.draws.evaluate(expression, context);
