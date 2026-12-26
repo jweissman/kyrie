@@ -90,7 +90,7 @@
   // grief about the king's door are asked by), not the way down, which no one needs telling once they stand there.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, under the beeches. Nobody in {town} goes there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
-  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones in the old woods a stair goes down into the dark. Take more light than you think you need.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones in the old woods. Take more light than you think you need.".
   // The woods go on without the company (OR-641), by the world's own clock: woundwort grows back on the ride a few
   // days after it is picked (the dealer's rules, below), and not in winter; some nights after the old boar is killed a
   // young one takes its wallow; rain shows the boar's runs to anyone; and once the company has been down under the
@@ -153,11 +153,11 @@
   // Both of the dealer's questions are for a company not yet below: left open they stood before the draught, and the
   // gold talk opened on "Say you are going up to the old stones" to one come back from under them.
   Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you {whither}" when addressed({dealer}, actor) and not been(actor, {w}) once {
-    Says "{{dealer}} looks at your {eyed} before your face. '{stranger} What brings you {whither}?'".
+    Says "{{dealer}} looks at your {eyed}. 'What brings you {whither}?'".
     On discuss { Assert {t}_wood_met(actor). }
   }
   Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when not been(actor, {w}) {
-    Says "'{herb}, then,' says {{dealer}}. 'Bring me a bunch, and I'll make you a healing draught. {grows}'".
+    Says "'Bring me a bunch of {bunch},' says {{dealer}}, 'and I'll make you a healing draught. {grows}'".
     On discuss { Assert knows(actor, {t}_wood_wort). Assert {t}_wood_steeps(actor). }
   }
   // The herbs' loop (OR-11051, DR-381): a bunch brought to the one who knows herbs is a draught to go down with, for
@@ -240,10 +240,9 @@
   }
 // What the woods' dealer says of them, as the `dealer` says it.
 --- folk
->> warned: I buy woundwort. Keep out of the holly: there's a boar.
+>> warned: Keep out of the holly: there's a boar.
 >> whither: up to the old woods
 >> eyed: boots
->> stranger: You're not from here.
 >> up: up
 >> herb: Woundwort
 >> bunch: woundwort
@@ -489,7 +488,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last boat the headland stands out into the sea, grey stones along its back." teaches {t}_wood_seen.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the headland. Nobody in {town} goes out there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the headland's stones.".
-  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the headland a stair goes down into the dark. Take more light than seems sensible.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the headland. Take more light than seems sensible.".
   // The headland goes on without the company, by the world's own clock: scurvy-grass grows back, and not in
   // winter; some nights after the conger is killed a young one comes in on the tide; rain shows the ledges to anyone;
   // and once the company has been down under the stones, the next gale brings a piece of the cliff-edge down, with
@@ -521,10 +520,9 @@
     buyer bound to {dealer}.
   }
 --- coastfolk
->> warned: I buy scurvy-grass. Stay off the ledges by the pool: a conger took a man's arm there last spring.
+>> warned: Stay off the ledges by the pool: a conger took a man's arm there last spring.
 >> whither: out to the headland
 >> eyed: hands
->> stranger: You're no fisher.
 >> up: out
 >> herb: Scurvy-grass
 >> bunch: scurvy-grass
@@ -715,7 +713,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last staithe the reeds go out flat to the sky. Far out, an island stands up with grey stones along its back." teaches {t}_wood_seen.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the island in the fen. Nobody in {town} goes out there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones in the fen.".
-  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the island in the fen a stair goes down into the dark. Take more light than seems sensible.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the island in the fen. Take more light than seems sensible.".
   // The fen goes on without the company, by the world's own clock: bog-myrtle grows back, and not in winter;
   // some nights after the pike is killed a young one comes up the runs into the mere; rain shows the runs to anyone;
   // and once the company has been down under the stones, the next gale tears a bank of the mere away, with something
@@ -747,10 +745,9 @@
     buyer bound to {dealer}.
   }
 --- marshfolk
->> warned: I buy bog-myrtle. Mind the reed-runs to the mere: a pike took a dog there last summer.
+>> warned: Mind the reed-runs to the mere: a pike took a dog there last summer.
 >> whither: out to the fen
 >> eyed: boots
->> stranger: You're no reed-cutter.
 >> up: out
 >> herb: Bog-myrtle
 >> bunch: bog-myrtle
@@ -943,7 +940,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last roofs the fell goes up in grey scree. High on its shoulder, grey stones stand against the sky." teaches {t}_wood_seen.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones stand {lie}, on the shoulder of the fell. Nobody in {town} goes up there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones on the fell.".
-  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the shoulder of the fell a stair goes down into the dark. Take more light than seems sensible.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the shoulder of the fell. Take more light than seems sensible.".
   // The fell goes on without the company, by the world's own clock: the thyme grows back, and not in winter;
   // some nights after the bear is killed a young one comes up the trod into the cave; rain shows the trod to anyone;
   // and once the company has been down under the stones, the next gale brings a slide of scree down, with something
@@ -975,10 +972,9 @@
     buyer bound to {dealer}.
   }
 --- mountainfolk
->> warned: I buy wild thyme. Mind the trod under the crag: a bear took a ewe there last summer.
+>> warned: Mind the trod under the crag: a bear took a ewe there last summer.
 >> whither: up the fell
 >> eyed: boots
->> stranger: You're no shepherd.
 >> up: up
 >> herb: Wild thyme
 >> bunch: wild thyme

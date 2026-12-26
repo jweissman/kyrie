@@ -597,7 +597,7 @@
     "told": "{keeper} hears you out about the Lull, the stone and the bridge and the Watching, and is quiet a while. 'One day in seven,' {keeper} says at last. 'I've often thought I could do with that.' Then, after a moment: 'Or maybe not. Maybe I'd mean too little of it.'"
    },
    "lead": {
-    "seen": "A pedlar's handcart stands on {heart}. On it is a bolt of good cloth, half of it unravelled into loose thread.",
+    "seen": "A pedlar's handcart stands on {heart}, with a bolt of good cloth on it half unravelled into thread.",
     "ask": "innkeeper",
     "about": "the unravelled cloth",
     "says": "'Lull cloth,' says {who}. 'It is woven past Sixways, up in the north, in a valley you can walk into one day in seven. Anything made there without meaning it comes apart at sunset.'"

@@ -75,6 +75,6 @@ Module lull "The Lull" {
     Time untilLull(clock).
     Interrupted when threatened(actor).
     On success { Increase lastSlept(actor) by stoneMark(actor). Retract weary(actor). Set stoneMark(actor) to 0. }
-    Result "You sit with your back to the stone and watch the road go round the bare hill and come back, all day, and sleep in your coat against the stone, and wake, and watch it again; people come and go past you from Sixways and do not remark it, because people do. Then one morning at six the light changes, the way it does, and there is another road, going down.".
+    Result "You sit against the stone and sleep there in your coat. One morning at six the light changes.".
   }
 }

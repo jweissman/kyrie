@@ -48,7 +48,7 @@ describe('what a calling notices', () => {
     const ranger = await Noticed.start(den, 'ranger'), warrior = await Noticed.start(den, 'warrior'), mage = await Noticed.start(den, 'mage');
     for (const t of [ranger, warrior, mage]) { await Noticed.go(t, 'hall'); }
     expect(Noticed.told(ranger)).toContain('There are droppings by the way to the den, full of fur.');
-    expect(Noticed.told(warrior)).toContain('The floor of the den is clawed');
+    expect(Noticed.told(warrior)).toContain('The claw marks on the floor of the den all go backwards.');
     expect([Noticed.holds(mage, 'artRead', 't__gang', 'party'), /droppings|clawed/.test(Noticed.told(mage))]).toEqual([false, false]);
     await Noticed.go(ranger, 'den');
     expect(Noticed.act(ranger, 'try_art(')!.id).toContain('dc_easy');

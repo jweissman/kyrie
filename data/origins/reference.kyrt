@@ -12,7 +12,7 @@
 // The sister's pin, her mark and what she went down for.
 --- pin
   Entity story: fact "{story}".
-  Rule pin_story when carries(party, pin) and not knows(party, story) says "Under her mark on the pin she scratched two words more: {word}. She went down for {short}." teaches story { }
+  Rule pin_story when carries(party, pin) and not knows(party, story) says "Under her mark on the pin she scratched a few words more: {short}." teaches story { }
 // The wager won, whoever held the money says what is at the bottom, which nobody has laid money on.
 --- wager
   Entity story: fact "{story}".

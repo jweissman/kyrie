@@ -3,7 +3,7 @@ id: lull
 title: The Lull
 ---
 CHAPTER ch_sixways: Sixways when at(party, ?p) and sixwaysRoom(?p) and not cameIn(party)
-*Six days of the week Sixways is a hamlet on the march with too many carts for its size, and the seventh it is a door. Everyone here lives by the Lull: they cart for it, buy its cloth, sell it what it will not make, marry into it, wait for it. They count its days on a board by the pump and a stone on the rise. They say of someone who has gone in and not come out for a long while that they are lingering, and they do not say it unkindly.*
+*Everyone here lives by the Lull, a valley that opens one day in seven.*
 ---
 CHAPTER ch_first: The First Lullday when cameIn(party) and dayOne()
 *It is the holy day. It has been the holy day in this valley for fifty-seven years, which is four hundred of the world's, and nobody you meet here has done anything today that they did not mean to. The road you came in by will be there until midnight.*

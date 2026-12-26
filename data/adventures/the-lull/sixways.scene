@@ -5,7 +5,7 @@ description: Sixways, a hamlet on the march that lives by a valley you can walk 
 ---
 // ── What Sixways is ───────────────────────────────────────────────────────────────────────────────────────────────
 SITUATION march-scene at march_road
-*The march road comes over the last rise and down into a hamlet of one street: flint walls, low thatch, a pump, and more carts than so few houses need. At every door there hangs a curtain of the same grey-gold cloth, and every one of them looks new. Beyond the roofs the road climbs on to a standing stone on a bare green rise, and stops.*
+*The march road comes down into a hamlet of one street, with more carts than so few houses need. At every door hangs a curtain of the same grey-gold cloth, and every one looks new. Beyond the roofs the road climbs on to a standing stone on a bare green rise, and stops.*
 ---
 SITUATION street-scene at sx_street
 [id street_scene] [when not dark()] *Sixways street: the pump, the inn, a carter's yard, a herbwife's door with bunches hung in the porch, and the lane to a row of three cottages that stand a little apart. The road up the rise to the Fold-stone is where the Lull opens, when it opens; the Waiting Woman has a window on it.*
@@ -36,7 +36,7 @@ SITUATION spring-scene at sx_spring
 ---
 SITUATION stone-scene at fold_stone
 [id stone_scene] *The Fold-stone is a grey stone, waist-high, on the bare top of the rise, notched along both edges with seven notches to a row, row on row, so many that the lower ones are worn to dimples. Nothing hangs on it but the weather. From it the road goes on round a bare green hill, and comes back to the stone.*
-[id stone_open] [when lullOpen()] *There is another road from the stone this morning: down, through a gap in the turf that was not there, into a valley full of beech trees and smoke and birds, with a town in it, and a mill.*
+[id stone_open] [when lullOpen()] *There is another road, going down from the stone through a gap in the turf to a valley with a town in it.*
 [id stone_count] [when lullCycle(clock) < 6 and not weekReturned(lull_country)] *The newest notches on the stone say that the Lull is {lullDaysAway(clock) in words} days off.*
 ---
 EVENT days_away when lullDaysAway(clock) != 6 - lullCycle(clock)

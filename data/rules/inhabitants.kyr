@@ -40,7 +40,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // begins and retracted as it ends; while it stands the frame offers only its own moves and the ways out (Engaged).
   Relation engaged_in(group, entity).
   // Plain words for a creature whose place gives it none, by temperament: temper_words_<temperament>_<what>.
-  Entity temper_words_territorial_warning: fact "{?g} stands its ground and watches you. It will not wait long.".
+  Entity temper_words_territorial_warning: fact "{?g} stands its ground and watches you.".
   Entity temper_words_territorial_onslaught: fact "{?g} comes at you.".
   // A defensive one comes on only where it stays in its lair (temper_defends), and lets a company that keeps its
   // distance go by: said so (impatient-presser-v3-3, P95 and P116: "will not let you come any nearer" had read as a
@@ -66,7 +66,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Entity temper_words_wary_withdraw: fact "{?g} slips away from you.".
   Entity temper_words_proud_withdraw: fact "{?g} turns its back on you, and stalks off.".
   // The same words for a band of more than one, where they differ.
-  Entity temper_words_territorial_warning_many: fact "{?g} stand their ground and watch you. They will not wait long.".
+  Entity temper_words_territorial_warning_many: fact "{?g} stand their ground and watch you.".
   Entity temper_words_territorial_onslaught_many: fact "{?g} come at you.".
   Entity temper_words_defensive_onslaught_many: fact "{?g} come at you to drive you off.".
   Entity temper_words_savage_onslaught_many: fact "{?g} come at you without a sound.".
@@ -89,7 +89,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Entity temper_words_warned: fact "{?g} would still have you gone.".
   Entity temper_words_warned_more: fact "{?g} will wait no longer than before.".
   // And for one who is someone, not something (a robbers' captain): not "it", and no he or she.
-  Entity temper_words_territorial_warning_person: fact "{?g} stands and watches you, and will not wait long.".
+  Entity temper_words_territorial_warning_person: fact "{?g} stands and watches you.".
   Entity temper_words_ambush_warning_person: fact "{?g} waits here, and you see them before they move.".
   Entity temper_words_obedient_warning_person: fact "{?g} stands across the way and tells you to go no further.".
   Entity temper_words_obedient_onslaught_person: fact "{?g} comes at you, as ordered.".
@@ -471,7 +471,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Relation artTell(bandart, bandsort, fact). Relation artRead(group, group). Measure artLooks(group).
   Entity art_office_seen: fact "Nobody tied the hands of the dead in {?p}, or shut their eyes. They were never finished.".
     Initially Assert artTell(art_office, sort_dead, art_office_seen).
-  Entity art_drive_seen: fact "The floor of {?p} is clawed, and all one way: backwards. Whatever is in there gives ground.".
+  Entity art_drive_seen: fact "The claw marks on the floor of {?p} all go backwards. Whatever is in there gives ground.".
     Initially Assert artTell(art_drive, sort_beast, art_drive_seen).
   Entity art_stone_seen: fact "Every drip in {?p} is answered by a scrabble. Whatever is in there goes by its ears.".
     Initially Assert artTell(art_stone, sort_beast, art_stone_seen).
