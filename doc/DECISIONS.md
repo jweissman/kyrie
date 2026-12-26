@@ -2620,7 +2620,7 @@ Source: asks/2026-12-26-prepare-once-open-twice.md. Adds to: DR-437, DR-360. Cap
 - **True rows are gathered by cause,** and the causes are ranked by how many rows one mend would close and whether a first hour meets them. The defects' helper mends from the head of that list, not row by row.
 - **A verdict never hides one.** A row that turns out worse than its priority is raised the same day, P0 and P1 with it, though the gate reads none today. Doubt keeps a row live.
 - **The inflow:** a fault mended on the branch that found it is told in the commit and not filed; a new sighting of a known cause is added to that cause's row; and each landing batch says how many it filed and how many it closed, the first not above the second. It is a reading and not a gate, so that no one leaves a fault unfiled to pass.
-Source: asks/2026-12-26-triage-open-defects.md. Adds to: DR-002. Capability: architecture.
+Source: asks/2026-12-26-triage-open-defects.md. Adds to: DR-002. Capability: VI-platform/docs.feature.
 
 ## Done
 
