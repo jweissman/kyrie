@@ -1,0 +1,91 @@
+import { createHash } from 'node:crypto';
+import { z } from 'zod';
+import { Creation } from '../../../web/engine/creation';
+import { Scenarios } from '../../../web/scenarios';
+import { CompanyChoices } from '../../campaign/company-choices';
+import { NodeBundleSource } from '../../campaign/node-bundle-source';
+import { PlaySituation } from './play-situation';
+import { PlayTool } from '../play-tool';
+import { PlayerView } from '../../presentation/player-view';
+import { PlaySession } from '../../session/play-session';
+import type { ServiceManifest } from './session-repository';
+
+const word = z.string().trim().min(1).max(80).regex(/^[a-zA-Z0-9_-]+$/);
+const name = z.string().trim().min(1).max(40).regex(/^[^{}"\\/\p{Cc}]+$/u);
+const character = z.object({ name: name.optional(), ancestry: word.optional(), calling: word.optional(),
+  background: word.optional(), standing: word.describe('Generated worlds only').optional() }).strict();
+const seed = z.string().trim().min(1).max(100).regex(/^[^/\\\p{Cc}]+$/u);
+type Character = NonNullable<ServiceManifest['character']>;
+export class PlaySetup {
+  static readonly draft = z.object({ seed, character: character.optional() }).strict();
+  static readonly schema = z.object({
+    sessionId: word.max(64).describe('Reuse this room id on retry').optional(),
+    name: name.describe('Name for the saved campaign').optional(),
+    campaign: z.string().min(1).max(160).optional(), world: seed.optional(), seed: seed.optional(),
+    origin: word.optional(), opening: word.optional(), chain: z.enum(['salvage', 'carry', 'recover'], { error: 'Invalid chain: expected salvage, carry or recover' }).optional(),
+    character: character.describe('Replaces the lead of an authored company, retaining the other members').optional(),
+    situation: PlaySituation.choices.optional(),
+    party: z.array(character).min(1).max(6).describe('Entire authored company, in seat order').optional(),
+  }).strict();
+
+  private static chosen(c: z.infer<typeof character> = {}): Character {
+    const choice = { name: 'Wren', ancestry: 'human', calling: 'warrior', ...c };
+    const refused = CompanyChoices.refused(this.member(choice));
+    if (refused) { throw new Error(`Invalid character: ${refused}`); }
+    if (c.standing && !Creation.catalog().standings?.some(s => s.id === c.standing)) {
+      throw new Error('Invalid character standing');
+    }
+    return choice;
+  }
+  private static member(c: Character) {
+    return { name: c.name, raceId: c.ancestry, classId: c.calling,
+      ...c.background ? { backgroundId: c.background } : {}, ...c.standing ? { standing: c.standing } : {} };
+  }
+  static create(input: unknown) {
+    const given = this.draft.parse(input), character = this.chosen(given.character);
+    return { world: given.seed, character, rolled: Creation.rolled(given.seed, character.calling) };
+  }
+  static async begin(input: Record<string, unknown>) {
+    if (input.world !== undefined && typeof input.world !== 'string') {
+      throw new Error('Invalid world: expected a seed string');
+    }
+    const options = this.schema.parse(input), { campaign, origin, opening, chain, party } = options;
+    if (campaign && options.world) { throw new Error('Choose either campaign or world'); }
+    if (options.world && options.seed) { throw new Error('Use world alone as the generated seed'); }
+    if (party && (!campaign || options.character)) { throw new Error('Choose party alone for an authored campaign'); }
+    if (campaign && (origin || opening || chain)) { throw new Error('Invalid generated options for campaign'); }
+    const listed = Scenarios.list.find(s => s.manifest === campaign);
+    if (campaign && !listed) { throw new Error(`No catalog campaign ${campaign}`); }
+    const chosenSeed = options.seed ?? options.world ?? listed?.seed ?? 's0';
+    const lead = !campaign || options.character ? this.chosen(options.character) : undefined;
+    if (campaign && (lead?.standing || party?.some(m => m.standing))) {
+      throw new Error('Character standing is supported for generated worlds only');
+    }
+    if (options.situation && campaign !== PlaySituation.campaign) { throw new Error('Relief requires The Long Man'); }
+    const setup = options.situation && PlaySituation.draw({ seed: chosenSeed, situation: options.situation });
+    const session = campaign ? await this.authored(campaign, chosenSeed, lead, party)
+      : await this.generated(chosenSeed, lead!, { origin, opening, chain });
+    if (setup) { await PlaySituation.install(session, setup); }
+    const drawn = session.transcript.drawn;
+    const specified = Object.keys(options).filter(k => k !== 'sessionId');
+    if (campaign && !lead && !party) { specified.push('campaignParty'); }
+    const manifest: ServiceManifest = { name: options.name ?? listed?.title ?? chosenSeed, seed: session.seed,
+      ...campaign ? { campaign } : { world: chosenSeed, origin: drawn?.origin, opening: drawn?.opening },
+      specified, character: lead, generated: campaign ? [] : ['country', ...origin ? [] : ['origin']], unsupported: [],
+      company: PlayerView.observe(session.campaign).party.map(m => ({ id: m.id, name: m.name, ancestry: m.raceId,
+        calling: m.classId, background: m.backgroundId })),
+      moduleDigest: createHash('sha256').update(JSON.stringify(session.campaign.module)).digest('hex') };
+    return { session, manifest, setup };
+  }
+  private static authored(campaign: string, seed: string, lead?: Character, party?: z.infer<typeof character>[]) {
+    const members = party?.map(m => this.member(this.chosen(m))) ?? (lead
+      ? [this.member(lead), ...new Creation().setting(campaign).party.slice(1)] : undefined);
+    return PlaySession.start(campaign, seed, NodeBundleSource.shared, members);
+  }
+  private static async generated(world: string, lead: Character, options: Pick<ServiceManifest, 'opening' | 'origin'>
+    & { chain?: string }) {
+    const as = [lead.ancestry, lead.calling, lead.name, lead.background].filter(Boolean).join('/');
+    const begun = await PlayTool.start({ ...PlayTool.parse([]), ...options, world, as, standing: lead.standing });
+    return begun.journey.session;
+  }
+}

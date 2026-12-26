@@ -7,7 +7,7 @@ import { AtomicFile } from './atomic-file';
 // engine directly, and the Orsino sources are only for the registry tools, so neither is bundled again; an adventure's
 // own specs (data/adventures/<id>/specs) are its tests, which no page plays.
 export class AssetCatalog {
-  static readonly skipped = /^(catalog|sources|paintings)\/|^adventures\/[^/]+\/specs\//;
+  static readonly skipped = /^(catalog|sources|paintings|service)\/|^adventures\/[^/]+\/specs\//;
   // What a campaign's bundle source reads: Kyr and its manifests, and an opening's templates (data/openings/<id>/
   // after.kyrt, read as a life comes out of it: StockOpenings), which the page had not been given (CI, 24 November).
   // A module written as scene scripts (.scene, OR-5630; a person's own, .persona, OR-7445) and the phrases they are

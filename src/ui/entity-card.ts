@@ -38,11 +38,24 @@ export interface Card {
 }
 
 export class EntityCard {
+  // The scene already distinguishes a thing with no remaining act from one no longer in sight.
+  static subjects(campaign: CampaignView) {
+    const scene = SceneModel.build(ScreenModel.build(campaign));
+    return [...scene.subjects, ...scene.still ?? []].map(({ id, name, kind, choices }) =>
+      ({ id, name, kind, choices: choices.flatMap(c => c.command ?? []) }));
+  }
+  static recognized(campaign: CampaignView, id: string): boolean {
+    const known = Knowing.of(campaign);
+    return known.inView.has(id) || known.visited.has(id) || known.perceived.knowledge.some(k => k.id === id)
+      || !!known.perceived.spatial?.exits.some(e => e.id === id || e.destination === id)
+      || this.subjects(campaign).some(s => s.id === id);
+  }
   static of(campaign: CampaignView, id: string, mode: 'player' | 'author' = 'player'): Card | undefined {
     const world = campaign.world, entity = campaign.module.entities.find(e => e.id === id);
     if (!entity) { return undefined; }
     const company = campaign.playerActor ?? 'party';
-    const screen = ScreenModel.build(campaign), subject = SceneModel.build(screen).subjects.find(s => s.id === id);
+    const screen = ScreenModel.build(campaign), scene = SceneModel.build(screen);
+    const subject = [...scene.subjects, ...scene.still ?? []].find(s => s.id === id);
     // Here, as the company sees it (Knowing.present): someone there unseen is not (the knowledge boundary, OR-527).
     const present = !!subject || Knowing.of(campaign).present.has(id);
     const author = mode === 'author';

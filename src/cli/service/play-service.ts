@@ -1,0 +1,320 @@
+import { createHash } from 'node:crypto';
+import { Creation } from '../../../web/engine/creation';
+import { Runner, type Said } from '../runner';
+import { EntityCard } from '../../ui/entity-card';
+import { PlaySession } from '../../session/play-session';
+import { NodeBundleSource } from '../../campaign/node-bundle-source';
+import { AwaitedStagings } from '../../campaign/awaited-stagings';
+import { DrawnWorld } from '../../composition/drawn-world';
+import { Frontier } from '../../world/frontier';
+import { AutoPlayer } from '../../autoplay/player';
+import { Draw } from '../../autoplay/draw';
+import { AutoplayRun } from '../../autoplay/run';
+import { PlayInquiry } from './play-inquiry';
+import { PlaySetup } from './play-setup';
+import { PlaySituation } from './play-situation';
+import { PlayAdjudication } from './play-adjudication';
+import { PlayRecord } from './play-record';
+import { PlayRegistry } from './play-registry';
+import { PlayHandbook } from './play-handbook';
+import { FileSessionRepository, type Suggestion, type SessionRepository, type StoredSession } from './session-repository';
+
+export type ServiceRole = 'player' | 'dm' | 'advisor' | 'observer';
+export interface ServiceAccess { role: ServiceRole; principal?: string; sessionId?: string }
+export interface ServiceCall { operation: string; input?: Record<string, unknown> }
+interface LiveSession { stored: StoredSession; runner: Runner; current: Said }
+type Input = Record<string, unknown>;
+
+export class PlayService {
+  private readonly live = new Map<string, LiveSession>();
+  private readonly locks = new Map<string, Promise<unknown>>();
+  private waiting = 0;
+  constructor(private readonly repository: SessionRepository, private readonly limit = 4,
+    private readonly maxRssMb = Infinity) {}
+
+  static files(directory: string, limit?: number, maxRssMb?: number): PlayService {
+    return new PlayService(new FileSessionRepository(directory), limit, maxRssMb);
+  }
+
+  async call({ operation, input = {} }: ServiceCall, access: ServiceAccess): Promise<unknown> {
+    if (!input || Array.isArray(input) || typeof input !== 'object') { throw new Error('Invalid input'); }
+    input = PlayRegistry.admit(operation, input, access);
+    if (operation === 'capabilities') { return this.capabilities(access, !!input.schemas); }
+    if (operation === 'catalog') { return this.catalog(input); }
+    if (operation === 'create_character') { return PlaySetup.create(input); }
+    if (operation === 'draw_situation') { return PlaySituation.draw(input); }
+    if (operation === 'info' && input.sessionId === undefined) { return PlayHandbook.info(this.required(input, 'id')); }
+    if (operation === 'list_sessions') {
+      return { sessions: (await this.repository.list()).filter(s => !access.sessionId || s.id === access.sessionId) };
+    }
+    if (operation === 'start_session') {
+      const id = input.sessionId === undefined ? crypto.randomUUID() : this.required(input, 'sessionId');
+      if (!FileSessionRepository.idPattern.test(id)) { throw new Error('Invalid sessionId'); }
+      return this.lock(':start', () => this.lock(id, () => this.start(id, input)));
+    }
+    const id = this.required(input, 'sessionId');
+    if (!FileSessionRepository.idPattern.test(id)) { throw new Error('Invalid sessionId'); }
+    if (access.sessionId && access.sessionId !== id) { throw new Error('Room authority required'); }
+    return this.lock(id, () => this.inRoom({ operation, input }, id, access));
+  }
+  private async inRoom({ operation, input = {} }: ServiceCall, id: string, access: ServiceAccess) {
+    const stored = this.live.get(id)?.stored ?? await this.repository.read(id);
+    if (!stored) { throw new Error(`No session ${id}`); }
+    if (operation === 'history') {
+      const dm = input.scope === 'dm', from = Math.max(0, Number(input.from ?? 0));
+      const end = from + Math.min(100, Math.max(1, Number(input.limit ?? 20)));
+      const receipts = PlayRecord.committed(stored).slice(from, end);
+      return { sessionId: id, scope: dm ? 'dm' : 'player', from, receipts: dm ? receipts : receipts.map(PlayRecord.player) };
+    }
+    if (operation === 'teleplay') { return PlayRecord.script(stored, input); }
+    const live = this.load(stored), { current, runner } = live, revision = this.revision(stored);
+    const at = { sessionId: id, revision, pending: runner.session.acting };
+    switch (operation) {
+      case 'propose_adjudication': {
+        const { terms, proposalId } = await PlayAdjudication.prepare(live, input);
+        return { terms, proposalId, status: 'proposed' };
+      }
+      case 'adjudicate': return this.mutate(live, { operation, input }, access);
+      case 'autoplay': return this.autoplay(live, input, access);
+      case 'resume_session': return this.summary(live);
+      case 'observe': return { ...at, observation: PlayRecord.observation(current, runner) };
+      case 'available_actions': return { ...at, actions: runner.choices(current).map(PlayRecord.row) };
+      case 'focus': return this.focus(live, input);
+      case 'suggestions': return { ...at, suggestions: stored.suggestions?.filter(s => s.revision === revision) ?? [] };
+      case 'suggest': case 'command': return this.mutate(live, { operation, input }, access);
+      case 'info': case 'inspect': return this.info(live, input, operation === 'inspect' || input.scope === 'dm');
+      case 'checkpoint': {
+        if (runner.session.acting) { throw new Error('Checkpoint only between campaign commands'); }
+        await this.persist(live);
+        return { ...at, savedAt: stored.updatedAt };
+      }
+      default: throw new Error(`No such play-service operation: ${operation}`);
+    }
+  }
+
+  capabilities(access: ServiceAccess = { role: 'player' }, schemas = false) {
+    return { version: 1, operations: PlayRegistry.for(access).map(c => c.name), access, build: PlayRecord.build(),
+      ...schemas ? { schemas: PlayRegistry.schemas(access) } : {},
+      available: ['authored company or explicit party', 'seeded character drafts', 'shared company commands',
+        'room suggestions are untrusted player text', 'read-only focus', 'canonical receipts and teleplay',
+        'Merrow relief setup and surety adjudication', 'DM relation views and capped autoplay'],
+      unsupported: ['separate character controllers', 'natural-language world creation', 'arbitrary scenario particulars',
+        'general NPC command authority', 'freeform adjudication', 'raw fact mutation', 'mid-command checkpointing'] };
+  }
+  catalog(input: Input = {}) {
+    const c = Creation.catalog();
+    const catalog = { campaigns: c.campaigns, ancestries: c.ancestries, callings: c.callings,
+      backgrounds: c.backgrounds, perks: c.perks, standings: c.standings ?? [], signs: c.signs };
+    const category = this.text(input.category);
+    if (!category) { return { ...catalog, note: 'Origins depend on the world. Request abilities separately.' }; }
+    if (category === 'abilities') { return { category, entries: PlayHandbook.abilities() }; }
+    if (!Object.hasOwn(catalog, category)) { throw new Error(`No catalog category ${category}`); }
+    return { category, entries: catalog[category as keyof typeof catalog] };
+  }
+  private async start(id: string, input: Input) {
+    const existing = await this.repository.read(id);
+    if (existing) {
+      if (existing.startKey !== this.key(input)) { throw new Error('Session already exists with different choices'); }
+      return this.inRoom({ operation: 'resume_session' }, id, { role: 'dm' });
+    }
+    if ((await this.repository.list()).length >= this.limit) { throw new Error('Session limit reached'); }
+    this.capacity();
+    const { session, manifest, setup } = await PlaySetup.begin(input);
+    manifest.build = PlayRecord.build();
+    const runner = new Runner(session), current = runner.said(), now = new Date().toISOString();
+    const stored: StoredSession = { version: 1, id, createdAt: now, updatedAt: now, manifest, startKey: this.key(input),
+      checkpoint: session.checkpoint(), setup, opening: PlayRecord.opening(current, runner),
+      receipts: [], requests: {} };
+    const live = { stored, runner, current };
+    await this.repository.write(stored);
+    this.live.set(id, live);
+    return this.summary(live);
+  }
+  private summary({ stored, current, runner }: LiveSession) {
+    const last = stored.receipts.at(-1);
+    return { session: FileSessionRepository.summary(stored), manifest: stored.manifest,
+      observation: PlayRecord.observation(current, runner),
+      pending: runner.session.acting, lastReceipt: last && PlayRecord.player(last) };
+  }
+  private focus({ runner, current, stored }: LiveSession, input: Input) {
+    if (runner.session.acting) { throw new Error('Finish the fight before inspecting the scene'); }
+    const subjects = EntityCard.subjects(runner.session.campaign);
+    const at = { sessionId: stored.id, revision: this.revision(stored) };
+    if (input.id === undefined) {
+      return { ...at, subjects: subjects.map(({ id, name, kind }) => ({ id, name, kind })) };
+    }
+    const subject = subjects.find(s => s.id === input.id);
+    if (!subject) { throw new Error('No such visible subject'); }
+    const card = EntityCard.of(runner.session.campaign, subject.id)!;
+    const ids = new Set([...subject.choices, ...card.acts.map(a => a.choice)]);
+    const actions = runner.choices(current).filter(a => ids.has(a.does ?? a.id)).map(PlayRecord.row);
+    return { ...at, id: subject.id, name: subject.name, seen: card.seen, known: card.known, actions };
+  }
+  private info({ runner, stored }: LiveSession, input: Input, dm: boolean) {
+    if (runner.session.acting) { throw new Error('Finish the fight before inspecting the scene'); }
+    const campaign = runner.session.campaign;
+    if (dm && input.view !== undefined) {
+      if (input.view === 'situation') { return { scope: 'dm', situation: stored.setup ?? null }; }
+      return { sessionId: stored.id, revision: this.revision(stored), scope: 'dm', ...PlayInquiry.read(campaign, input) };
+    }
+    const id = this.required(input, 'id');
+    const known = EntityCard.recognized(campaign, id);
+    const card = (dm || known) && EntityCard.of(campaign, id, dm ? 'author' : 'player');
+    if (!card) { throw new Error('No entity in this view'); }
+    return { sessionId: stored.id, revision: this.revision(stored), scope: dm ? 'dm' : 'player',
+      kind: 'instance', known, card: dm ? card : { ...card, ties: undefined } };
+  }
+
+  private async mutate(live: LiveSession, { operation, input = {} }: ServiceCall, access: ServiceAccess) {
+    const { stored, runner, current } = live, { session } = runner;
+    const requestId = this.required(input, 'requestId'), by = access.principal ?? access.role;
+    if (requestId.length > 100 || Object.hasOwn(Object.prototype, requestId)) { throw new Error('Invalid requestId'); }
+    const fingerprint = this.key({ operation, input, by });
+    const repeated = stored.requests['id:' + requestId];
+    if (repeated) {
+      if (repeated.fingerprint !== fingerprint) { throw new Error('Invalid reuse of requestId'); }
+      return repeated.response;
+    }
+    if (stored.receipts.some(r => r.id === requestId) || stored.suggestions?.some(s => s.id === requestId)) {
+      throw new Error('Request already recorded. Read history and suggestions.');
+    }
+    const before = this.revision(stored);
+    if (input.expectedRevision !== before) { throw new Error(`Revision conflict: current ${before}`); }
+    if (operation === 'adjudicate') { return this.adjudicate(live, input, { fingerprint, by, before }); }
+    const command = operation === 'command' || input.actionId !== undefined ? this.required(input, 'actionId') : '';
+    if (command && !runner.choices(current).some(a => (a.does ?? a.id) === command)) {
+      throw new Error('Action not offered. Read available_actions.');
+    }
+    if (operation === 'suggest') {
+      if (session.acting) { throw new Error('Finish the fight before suggesting another action'); }
+      const intent = this.required(input, 'intent');
+      const suggestions = stored.suggestions ??= [];
+      if (intent.length > 500 || suggestions.filter(s => s.revision === before).length >= 8) {
+        throw new Error('Invalid suggestion: 500 characters, 8 per revision');
+      }
+      const suggestion: Suggestion = { id: requestId, revision: before, intent, by, category: 'intention',
+        ...command ? { actionId: command } : {} };
+      suggestions.push(suggestion);
+      stored.requests['id:' + requestId] = { operation, fingerprint, response: suggestion };
+      await this.persist(live);
+      return suggestion;
+    }
+    const suggestionId = this.text(input.suggestionId);
+    if (suggestionId && !stored.suggestions?.some(s => s.id === suggestionId && s.revision === before
+      && (!s.actionId || s.actionId === command))) { throw new Error('Invalid or stale suggestion'); }
+    const take = { requestId, by, before, command, suggestionId, history: session.campaign.history.length,
+      location: current.at ?? stored.receipts.at(-1)?.location, speaker: session.focus.owed?.by };
+    try {
+      return await this.commit(live, take, fingerprint);
+    } catch (error) {
+      this.live.delete(stored.id);
+      throw error;
+    }
+  }
+  private async adjudicate(live: LiveSession, input: Input, call: { fingerprint: string; by: string; before: number }) {
+    const { proposalId, requestId, ...proposal } = PlayAdjudication.resolution.parse(input);
+    const prepared = await PlayAdjudication.prepare(live, proposal);
+    if (prepared.proposalId !== proposalId) { throw new Error('Adjudication terms changed'); }
+    const { terms, staged } = prepared;
+    staged.stored = { ...live.stored, requests: { ...live.stored.requests }, receipts: [...live.stored.receipts] };
+    const result = await this.commit(staged, { requestId, before: call.before, by: call.by, command: terms.actionId,
+      history: live.runner.session.campaign.history.length, location: live.current.at,
+      adjudication: { proposalId, terms } }, call.fingerprint);
+    this.live.set(live.stored.id, staged);
+    return result;
+  }
+  private async commit(live: LiveSession, take: import('./play-record').Taken, fingerprint: string) {
+    const { runner, stored } = live, { session } = runner, { command, requestId } = take;
+    const output = await runner.ask(JSON.stringify({ act: command }));
+    if ('error' in output) { throw new Error(output.error); }
+    live.current = output;
+    const receipt = PlayRecord.receipt(stored, runner, take, output);
+    stored.receipts.push(receipt);
+    const response = { sessionId: stored.id, revision: receipt.revisionAfter, receipt: PlayRecord.player(receipt),
+      observation: PlayRecord.observation(output, runner), pending: session.acting };
+    stored.requests['id:' + requestId] = { operation: take.adjudication ? 'adjudicate' : 'command', fingerprint, response };
+    if (!session.acting) { await this.persist(live); }
+    return response;
+  }
+  private async autoplay(live: LiveSession, input: Input, access: ServiceAccess) {
+    const { stored, runner } = live, { session } = runner, start = this.revision(stored);
+    const id = this.required(input, 'requestId'), count = Number(input.steps), policy = input.policy;
+    if (!Number.isInteger(count) || count < 1 || count > 8 || id.length > 64
+      || (policy !== 'investigate' && policy !== 'wander')) { throw new Error('Invalid policy, requestId or steps'); }
+    if (input.expectedRevision !== start) { throw new Error(`Revision conflict: current ${start}. Read history.`); }
+    if (session.acting) { throw new Error('Finish the fight before autoplay'); }
+    const player = new AutoPlayer(policy, new Draw(`${session.seed}:${start}:${policy}`));
+    let stopped = 'limit';
+    for (let step = 0; step < count; step++) {
+      if (session.acting || !session.campaign.running) { stopped = session.acting ? 'fight' : 'ended'; break; }
+      const situation = AutoplayRun.situation(session, step);
+      const offered = new Set(runner.choices(live.current).map(r => r.does ?? r.id));
+      const move = player.next({ ...situation, offered: situation.offered.filter(r => offered.has(r.id)),
+        destinations: situation.destinations.filter(d => offered.has('travel:' + d.id)) });
+      if (!move) { stopped = 'no policy move'; break; }
+      const actionId = move.kind === 'command' ? move.id : 'travel:' + move.to;
+      await this.mutate(live, { operation: 'command', input: { sessionId: stored.id, expectedRevision: start + step,
+        requestId: `auto:${id}:${step}`, actionId } }, { ...access, principal: `autoplay:${policy}:${access.principal ?? access.role}` });
+    }
+    return { revision: this.revision(stored), policy, pending: session.acting, stopped,
+      ...PlayRecord.script(stored, { from: start, limit: count }) };
+  }
+  private capacity() {
+    if (this.live.size >= this.limit || process.memoryUsage().rss > this.maxRssMb * 1024 * 1024) {
+      throw new Error('Session capacity reached');
+    }
+  }
+  private load(stored: StoredSession): LiveSession {
+    const found = this.live.get(stored.id);
+    if (found) { return found; }
+    this.capacity();
+    if (stored.manifest.build && stored.manifest.build !== PlayRecord.build()) {
+      throw new Error('Incompatible build: resume with the recorded release');
+    }
+    const session = PlaySession.resume(stored.checkpoint, { owned: true, trusted: true });
+    const drawn = stored.checkpoint.transcript.drawn;
+    if (drawn) { session.extend(new Frontier(session.seed, NodeBundleSource.shared, DrawnWorld.options(drawn))); }
+    else { session.extend(new AwaitedStagings(NodeBundleSource.shared)); }
+    const runner = new Runner(session, stored.receipts.at(-1)?.turn ?? stored.receipts.length);
+    const live = { stored, runner, current: runner.said() };
+    this.live.set(stored.id, live);
+    return live;
+  }
+  private async persist(live: LiveSession): Promise<void> {
+    const { stored, runner } = live;
+    try {
+      stored.checkpoint = runner.session.checkpoint();
+      stored.updatedAt = new Date().toISOString();
+      for (const key of Object.keys(stored.requests).slice(0, -32)) { delete stored.requests[key]; }
+      await this.repository.write(stored);
+    } catch (error) {
+      // No reader may see a failed write. The next request reloads the last atomically committed file.
+      this.live.delete(stored.id);
+      throw error;
+    }
+  }
+  private revision(stored: StoredSession): number {
+    return stored.receipts.at(-1)?.revisionAfter ?? stored.checkpoint.transcript.steps.length;
+  }
+  private key(input: Input): string {
+    const stable = JSON.stringify(input, (_k, v) => v && typeof v === 'object' && !Array.isArray(v)
+      ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
+    return createHash('sha256').update(stable).digest('hex');
+  }
+  private async lock<T>(id: string, run: () => Promise<T>): Promise<T> {
+    if (this.waiting >= 16) { throw new Error('Request queue full'); }
+    this.waiting++;
+    const before = this.locks.get(id) ?? Promise.resolve(), next = before.catch(() => undefined).then(run);
+    this.locks.set(id, next);
+    try { return await next; } finally {
+      this.waiting--;
+      if (this.locks.get(id) === next) { this.locks.delete(id); }
+    }
+  }
+  private required(input: Input, name: string): string {
+    const value = this.text(input[name]);
+    if (!value) { throw new Error(`${name} is required`); }
+    return value;
+  }
+  private text(value: unknown): string | undefined { return typeof value === 'string' && value.trim() ? value.trim() : undefined; }
+}

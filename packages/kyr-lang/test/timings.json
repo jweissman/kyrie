@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/adjudication.test.ts": 8,
     "test/shared-facts.test.ts": 1069,
     "test/public-exports.test.ts": 818,
     "test/grammar-recipes.test.ts": 676,

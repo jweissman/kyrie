@@ -317,9 +317,14 @@ Feature: Spellcasting
     Wanted: Wish as a mode, Mercy's proving case: under a wish the four gain a variant of every act the ontology knows
       ("… by wish", its guards lifted, the wish's own cost paid) and a composer of changes grounded against the world
       (a thing made whole, a way opened, a form changed), all derived from Mercy's vocabulary, none authored | the
-      owner, 28 November, evening (doc/design/direction-2026-11-28-two-kyrs.md, Mercy's proving cases)
+      owner, 28 November, evening (doc/design/direction-2026-11-28-two-kyrs.md, Mercy's proving cases). A things or
+      environment lens may focus, then contemplate, a grounded object or feature; ordinary extraordinary use first
+      imitates a lower-level transition, while novel wish, miracle, dream, reality or probability manipulation is a
+      validated Mercy plan with its own cost, physical admission and explicit social or political resistance, usable
+      through every client rather than privileged by MCP | the owner, 25 December
     Status: open (28 Nov)
-    How: a direction, after the command census (OR-2157)
+    How: a direction, after the command census (OR-2157); the remote boundary and guardrail sketch is
+      doc/architecture/play-service.md, Mercy, focus and bounded adjudication
     When: M22-gamma, Instruments
 
   @CF-05 @P2 @requirement

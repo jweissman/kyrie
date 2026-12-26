@@ -1,0 +1,25 @@
+name: Private play rehearsal
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the reviewed service
+        run: docker build -t kyrie-play:review .
+      - name: Verify both installed campaigns across a restart
+        run: scripts/machine/heavy.sh bash scripts/machine/private-play-smoke.sh
+      - name: Record the candidate
+        run: |
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD >> "$GITHUB_STEP_SUMMARY"
+          docker image inspect --format '{{.Id}}' kyrie-play:review >> "$GITHUB_STEP_SUMMARY"

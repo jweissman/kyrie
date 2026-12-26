@@ -534,6 +534,11 @@
     "id": "OR-9867",
     "owner": "The lead, with blind players and a judge",
     "accept": "three runs in a row pass on version 3 of the reference loop, each above 60 of 100"
+   },
+   {
+    "id": "OR-7740",
+    "owner": "the remote-play builder (25 Dec commission)",
+    "accept": "one authenticated durable campaign through a common service, HTTP and MCP; local JSONL compatible; restart, retry and player/DM boundaries proved; deployed only with the owner's Fly and ChatGPT authority"
    }
   ],
   "urgent": []

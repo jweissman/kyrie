@@ -2903,6 +2903,8 @@
     "test/small/gold-meanwhile.test.ts": 4200,
     "test/small/mustered-fights.test.ts": 943,
     "test/small/landing-ci.test.ts": 764,
-    "test/small/held-settles.test.ts": 1900
+    "test/small/held-settles.test.ts": 1900,
+    "test/play-service-mcp.test.ts": 368,
+    "test/play-service.test.ts": 2088
   }
 }

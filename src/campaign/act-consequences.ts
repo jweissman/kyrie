@@ -66,11 +66,20 @@ export class ActConsequences {
     words: false | { names: readonly string[] } }): ActConsequence[] {
     const { before, combat, action, success, words } = by, world = host.world;
     const written = success ? action.success : action.failure;
-    return this.of(host.playerActor, before, world, { combat, id: action.id, goals: host.installations,
+    const consequences = this.of(host.playerActor, before, world, { combat, id: action.id, goals: host.installations,
       on: Object.values(action.bindings ?? {}),
       regarded: written.flatMap(c => RegardConsequences.relations.has(c.call.name) ? [c.call.args[0]!] : []),
       delta: by.seen.noted.changes.length ? world.delta(before) : by.delta, ...words ? { said: words.names,
         wrote: written.map(c => c.call.name) } : {} });
+    // Only the thing operated by this command. Consequent state changes elsewhere can be hidden.
+    const { thing, origin, result } = action.bindings ?? {};
+    if (success && action.schema === 'change_thing' && thing && origin && result && origin !== result
+      && before.test(ModuleWriter.call('state', thing, origin))
+      && world.test(ModuleWriter.call('state', thing, result))) {
+      consequences.push({ kind: 'changed', thing, from: origin, to: result, handled: 'covered',
+        witness: ToldWitness.act(action.id) });
+    }
+    return consequences;
   }
   // A way opened that the company saw open, by what is seen of it or of what barred it as it is now (an observation
   // about either, perceived as the act was told: "Where the arch was bricked there is a doorway"), is covered by those
@@ -79,7 +88,7 @@ export class ActConsequences {
     perceptions: P[] | undefined, module: Module): void {
     if (!perceptions) { return; }
     event.perceptions = perceptions;
-    if (!event.consequences?.some(c => ['joined', 'parted', 'opened', 'gone-off'].includes(c.kind))) { return; }
+    if (!event.consequences?.some(c => ['joined', 'parted', 'opened', 'gone-off', 'changed'].includes(c.kind))) { return; }
     const heard = new Map(perceptions.map(p => [p.id.split('@')[0]!, p.id]));
     // Whoever a rule's words, heard, brought into the company or sent from it ("Usk stops at his own door"): told by
     // them. The rule that moved that one, not any that moves someone.
@@ -94,6 +103,14 @@ export class ActConsequences {
         const by = ruled.find(r => r.at === (c.kind === 'gone-off' || !!c.place) && (r.who === c.who
           || (r.who.startsWith('?') && this.bound(r.id).includes(c.who))));
         return by ? this.covered(c, `rule:${by.id}`) : c;
+      }
+      // A Thing's new state can speak for itself. A coincident observation about the same
+      // object is no witness unless it describes precisely the state the action produced.
+      if (c.kind === 'changed') {
+        const state = module.observations?.find(o => heard.has(o.id) && o.about === c.thing
+          && o.when?.kind === 'call' && o.when.name === 'state'
+          && o.when.args[0] === c.thing && o.when.args[1] === c.to);
+        return state ? this.covered(c, `observation:${heard.get(state.id)!}`) : c;
       }
       const seen = c.kind === 'opened' ? [c.way, ...c.through ?? []].map(x => about.get(x)).find(x => x) : undefined;
       return seen ? this.covered(c, `observation:${seen}`) : c;

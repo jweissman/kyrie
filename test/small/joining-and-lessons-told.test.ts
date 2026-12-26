@@ -63,7 +63,9 @@ describe('a spell learned, told by its lesson or by the engine (OR-8575)', () =>
     const t = await act(await Tiny.start(hall, { horizon: ['fantasy'] }), 'change_thing');
     expect(t.campaign.history.at(-1)?.consequences).toEqual([{ kind: 'learned', who: 't__member_party_1',
       what: 'meteor_swarm', name: 'Meteor Swarm', owner: expect.any(String), handled: 'covered',
-      witness: 'fight:learn:t__party_1:meteor_swarm' }]);
+      witness: 'fight:learn:t__party_1:meteor_swarm' },
+      { kind: 'changed', thing: 't__glass', from: 't__unwoken', to: 't__woken', handled: 'covered',
+        witness: 'observation:t__glass__woken' }]);
     expect(lines(t).filter(l => /learn Meteor Swarm/.test(l))).toEqual(['You learn Meteor Swarm.']);
   });
   it('tells a spell come with no line of its lesson', async () => {

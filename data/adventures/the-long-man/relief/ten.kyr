@@ -1,0 +1,7 @@
+Module longman "The Long Man" {
+  Initially Set hiringEnds() to 12.
+  Observe carter_due at green when watch(clock) < hiringEnds() and not hiredCrew(party)
+    "The carter calls, 'At ten you're the Hall's!'".
+  Objective choose_work when watch(clock) < hiringEnds() and state(cuts, open) and crewDue() == 0 and not confessed(hob)
+    toward green "Hire the well crew before ten.".
+}

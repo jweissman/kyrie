@@ -3,6 +3,45 @@ id: longman
 title: The Long Man
 description: The Long Man: the crest a figure walks at night, and the grey galleries inside the hill.
 ---
+SITUATION crest-scene at crest
+[id crest_scene] [when not dark()] *A level lane of turf divides Merrow's roofs from the black expanse of Hollow Water. Nothing grows a hand high. Every sapling has been cut clean at the root.*
+---
+SITUATION crest-night at crest
+[id crest_night] [when dark()] *The crest runs pale between two darks. Merrow has a few lights. The lake has none.*
+---
+SITUATION sinkhole-scene at crest
+[id sinkhole_scene] *Halfway along, a cart-wide hole tears the turf. Far below, water drips.*
+---
+SITUATION gauge-scene at gauge_head
+[id gauge_scene] *A square stone crowns a shaft at the north end. Notches descend each edge beyond the light.*
+---
+SITUATION gallery-scene at gallery
+[id gallery_scene] *Ways branch left and right. Dry, still air. The smooth grey tunnel would suit someone taller and narrower than a man.*
+---
+SITUATION sluice-scene at sluice
+[id sluice_scene] *The beck roars underfoot through iron bars. Green bronze teeth stud two wheels pale as tallow. A smaller wheel works the bottom shutter.*
+---
+SITUATION rest-scene at rest
+[id rest_scene] *A niche in the gallery wall, taller than two men, with a ledge at the back and tools laid on it in order: blades, hooks, a stone trowel, each lying exactly where a hand would put it down. Notches run in close rows up the walls.*
+---
+SITUATION mower-resting at rest
+[id mower_resting] [when at(mower, rest) and able(mower)] *The Mower stands in its niche: a figure taller than two men, grey and too smooth, with its long arms at its sides and a face like a blank mask. It does not move. On its breastplate, in the light, a row of notches.*
+---
+SITUATION leak-scene at leak
+[id leak_scene] [when not state(leak_gate, mended)] *Water sheets through a crack in the gallery wall and vanishes underfoot.*
+---
+SITUATION leak-mended at leak
+[id leak_mended] [when state(leak_gate, mended)] *The wall of the gallery is wet, and no more.*
+---
+SITUATION shaft-scene at shaft_foot
+[id shaft_scene] *Notches climb four corners into darkness. The stone nearest the lake sweats.*
+---
+SITUATION count-matched at rest
+[id count_matched] [when knows(party, last_count)] *The last row counts days. Forty-one, then nothing.*
+---
+SITUATION pell-seen at leak
+[id pell_seen] [when at(lantern, leak)] *A man's lantern lies half buried in clay at the gallery's end, its glass packed with mud.*
+---
 // The bar is on the cellar side: only someone in the cellar can lift it.
 THING cellar_door: the door in the broken wall, on broken_wall
 BARRED (blocking). A heavy door closes the hole broken through the wall, barred on the cellar side.

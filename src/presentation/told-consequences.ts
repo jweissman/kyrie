@@ -40,7 +40,7 @@ export class ToldConsequences {
       : this.owned(campaign, came, ['now carry', 'now carries'], solo),
       ...this.owned(campaign, things.filter(c => c.kind === 'spent'), ['no longer carry', 'no longer carries'], solo),
       ...this.putBy(left), ...search.parts,
-      ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
+      ...this.changed(campaign, left), ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
     const counts = left.filter(ConsequencesRead.held).filter(c => !search.told.has(c));
     const goods = ToldConsequences.goods(campaign, event, counts);
     const held = counts.filter(c => !goods.includes(c)), bodies = ToldBodies.of(campaign.readout.partyIds, left);
@@ -206,6 +206,16 @@ export class ToldConsequences {
     const verb = food && Delta.named(campaign.changed(event), 'nextMeal').length ? 'eat' : 'give up';
     return this.sentence([`you ${verb} ${c.quantity === 1 ? Words.article(name) : Words.many(c.quantity, name)} (${
       c.left ? `${c.left} left` : 'none left'})`]);
+  }
+  private static changed(campaign: CampaignView, left: readonly ActConsequence[]): string[] {
+    const parts: string[] = [];
+    for (const c of left) {
+      if (c.kind !== 'changed') { continue; }
+      const { entities } = campaign.module;
+      const thing = entities.find(e => e.id === c.thing), state = entities.find(e => e.id === c.to);
+      if (thing && state) { parts.push(thing.name + ' is now ' + state.name); }
+    }
+    return parts;
   }
   private static ways(left: readonly ActConsequence[]): string[] {
     const ways = left.flatMap(c => c.kind === 'opened' ? [c.name] : []);

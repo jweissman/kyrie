@@ -1,0 +1,15 @@
+Module longman "The Long Man" {
+  Topic hear_terms with folk "Ask why the spades are idle" when at(folk, green)
+    and watch(clock) < hiringEnds() and state(cuts, open) and crewDue() == 0 once {
+    Says "'Haven't eaten since yesterday. A day's food buys four spades.'".
+    On discuss { Assert reliefAsked(actor). Assert knows(actor, spring_work). }
+  }
+  Action equip_crew "Give the crew a day's food" at green before folk {
+    Requires reliefAsked(actor) and quantity(actor, rations) >= 1 and watch(clock) < hiringEnds()
+      and state(cuts, open) and crewDue() == 0 and not confessed(hob) and not hiredCrew(actor).
+    Time 1 minute.
+    On success { Decrease quantity(actor, rations) by 1. Increase quantity(folk, rations) by 1.
+      Assert hiredCrew(actor). Set crewDue() to watch(clock) + 12. Assert at(folk, springs). }
+    Result "A spade quarters the loaf. 'Back in two hours.' The carter stands aside.".
+  }
+}

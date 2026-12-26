@@ -16,6 +16,7 @@ import type { Witness } from './told-witness';
 // - led-out: whoever follows it, come up with it out of the deep into the open air (lame: on a bad leg; LedOut);
 // - condition: a condition come on one of the company, or gone: weariness and hunger, the company's, from the world;
 //   the rest, a creature's (a torch's light, a fever), read as experience is (BodyConsequences);
+// - changed: the thing the company itself operated, from its old condition to its new one;
 // - opened: a way the company could not pass before and can now;
 // - learned: something the company knows now (knows), or a spell or art one of them has (learned), by its typed
 //   identity: told by the engine unless its lesson's line (a learn event, "Wenna learns Meteor Swarm.") or the act's
@@ -48,6 +49,7 @@ export type ActConsequence = (
   | { kind: 'led-out'; who: string; name: string; lame?: true }
   | { kind: 'gone-off'; who: string; name: string; thing?: true; place?: string; holding?: string[] }
   | { kind: 'opened'; way: string; name: string; through?: string[] }
+  | { kind: 'changed'; thing: string; from: string; to: string }
   | { kind: 'condition'; who: string; name?: string; condition: string; gained: boolean }
   | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }
   | { kind: 'moved'; to: string }

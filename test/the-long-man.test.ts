@@ -45,6 +45,44 @@ class Dale {
 }
 
 describe('The Long Man', () => {
+  it('lets an observant company buy time for the field, without saving the wall', async () => {
+    const s = await Dale.start();
+    const [look] = await Dale.act(s, 'look closely');
+    expect(look?.consequences).toContainEqual(expect.objectContaining({ kind: 'learned', what: 'longman__rush_line' }));
+    await Dale.act(s, '^To Merrow green', 'floodwater', 'Pay four crowns');
+    expect(Dale.holds(s, 'at', 'longman__folk', 'longman__springs')).toBe(true);
+    await Dale.act(s, '^Wait an hour');
+    expect(Dale.holds(s, 'state', 'longman__cuts', 'longman__open')).toBe(true);
+    await Dale.act(s, '^Wait an hour');
+    expect(Dale.holds(s, 'at', 'longman__folk', 'longman__green')).toBe(true);
+    expect(Dale.holds(s, 'state', 'longman__cuts', 'longman__staunched')).toBe(true);
+    expect(Dale.holds(s, 'knows', 'party', 'longman__cuts_known')).toBe(false);
+    await Dale.act(s, 'Ask how the field is holding');
+    expect(Dale.holds(s, 'knows', 'party', 'longman__cuts_known')).toBe(true);
+    await Dale.until(s, 241);
+    expect(Dale.holds(s, 'longman__drowned', 'longman__low_field')).toBe(false);
+    await Dale.until(s, 400);
+    expect(Dale.holds(s, 'longman__drowned', 'longman__low_field')).toBe(true);
+    expect(Dale.holds(s, 'longman__lostToWater', 'longman__folk')).toBe(true);
+  }, 180000);
+  it('lets a company without a ranger sound the hidden drain with a pole', async () => {
+    const s = await PlaySession.start('data/campaigns/the-long-man.campaign.json', 'merrow', NodeBundleSource.shared, [
+      { name: 'Fen', raceId: 'human', classId: 'thief' }, { name: 'Bran', raceId: 'human', classId: 'warrior' },
+      { name: 'Dori', raceId: 'dwarf', classId: 'cleric' },
+    ]);
+    await Dale.act(s, '^To Merrow green', '^To the low field', '^To the Weeping Springs');
+    expect(Dale.holds(s, 'knows', 'party', 'longman__drain_known')).toBe(false);
+    const probe = await Dale.act(s, 'prod.*pole');
+    expect(Dale.said(probe)).toContain('iron shoe rings');
+    expect(Dale.holds(s, 'knows', 'party', 'longman__drain_known')).toBe(true);
+    await Dale.act(s, '^To the sluice chamber', 'light');
+    expect(Dale.holds(s, 'at', 'party', 'longman__sluice')).toBe(true);
+    const [turn] = await Dale.act(s, 'open the bottom sluice');
+    expect(turn?.consequences).toContainEqual(expect.objectContaining({ kind: 'changed', thing: 'longman__bottom_sluice',
+      from: 'longman__shut', to: 'longman__open' }));
+    expect(turn?.consequences).not.toContainEqual(expect.objectContaining({ thing: 'longman__culvert_water' }));
+    expect(Dale.said(await Dale.act(s, 'listen at the culvert'))).toContain('Water hammers');
+  }, 120000);
   it('walks its keeper on the crest at night, and down to the yard after the bronze', async () => {
     const s = await Dale.start();
     await Dale.act(s, '^To Merrow green', '^To the Hall yard', '^To the crest');
@@ -81,6 +119,8 @@ describe('The Long Man', () => {
   it('breaks on the third night if nothing is done, and takes the low town and whoever is in it', async () => {
     const s = await Dale.start();
     await Dale.act(s, '^To Merrow green');
+    await Dale.until(s, 241);
+    expect(Dale.holds(s, 'longman__drowned', 'longman__low_field')).toBe(true);
     expect(await Dale.until(s, 400)).toContain('like a wall falling');
     expect(Dale.holds(s, 'longman__lostToWater', 'longman__folk')).toBe(true);
     const party = s.campaign.readout.creatures.filter(c => s.campaign.readout.partyIds.includes(c.id));

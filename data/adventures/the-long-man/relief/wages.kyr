@@ -1,0 +1,14 @@
+Module longman "The Long Man" {
+  Topic hear_terms with folk "Ask why the spades are idle" when at(folk, green)
+    and watch(clock) < hiringEnds() and state(cuts, open) and crewDue() == 0 once {
+    Says "'The chapel paid three shares. One crown more buys the fourth.'".
+    On discuss { Assert reliefAsked(actor). Assert knows(actor, spring_work). }
+  }
+  Action equip_crew "Pay the crew's last crown" at green with folk for 1 gold {
+    Requires reliefAsked(actor) and watch(clock) < hiringEnds()
+      and state(cuts, open) and crewDue() == 0 and not confessed(hob) and not hiredCrew(actor).
+    Time 1 minute.
+    On success { Assert hiredCrew(actor). Set crewDue() to watch(clock) + 12. Assert at(folk, springs). }
+    Result "She knots your crown into her apron. 'Back in two hours.' The carter stands aside.".
+  }
+}

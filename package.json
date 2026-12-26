@@ -21,14 +21,17 @@
     "typescript": "^5"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "deem": "git+https://github.com:443/jweissman/deem.git#12cebde050de752ab484f1d84055c7a54d63a38a",
     "eslint": "^10.13.0",
+    "jose": "^6.3.1",
     "kyr-lang": "workspace:*",
     "languages": "git+https://github.com:443/jweissman/languages.git#5251e821399d1d5a2f38921126291067c97a37c5",
     "ohm-js": "^17.5.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "three": "0.169.0"
+    "three": "0.169.0",
+    "zod": "^4.6.7"
   },
   "scripts": {
     "postinstall": "bash scripts/bootstrap-artifacts.sh",

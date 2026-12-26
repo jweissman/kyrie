@@ -4,7 +4,7 @@ title: The Long Man
 description: What the company can do by what it is, and a little of what Merrow does when nobody is asking it: the ranger's drain, the priest's sermon, the reeve's rod given away, two clocks that disagree, and what two strangers' papers mean here.
 ---
 SITUATION drain-came at sluice
-[if you know drain_known] [unless grate is open] *The drain comes up under the floor of the chamber through a hole no wider than a pail, and the grate over the culvert is still locked. Nobody at the Hall knows you are inside the hill.*
+[if you know drain_known] [unless grate is open] *The drain comes up under the floor of the chamber through a gap just wide enough for a pair of shoulders. The grate over the culvert is still locked.*
 ---
 SCENE ysolt-sermon with ysolt
 > [id ysolt_sermon] [once] [if you know notches_known] [when convinced(ysolt) and not sermonChanged(ysolt)] Ask Mother Ysolt what she will preach on Sunday, now

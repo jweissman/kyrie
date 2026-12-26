@@ -144,8 +144,15 @@ export class Runner {
   get leaf(): Leaf | undefined { return this.leafed; }
   // What came of the last act, as the turn was told from it (serve's view of the same turn: the parity measure).
   get last(): Told | undefined { return this.told; }
-  constructor(private current: PlaySession) {}
+  constructor(private current: PlaySession, initialTurn = 0) { this.n = initialTurn; }
   get session(): PlaySession { return this.current; }
+  // Include rows folded under openers and in the pack. Only the fight's hand is legal while a move is pending.
+  choices(current: Said): Offered[] {
+    return RunnerOffer.choices(current, this.fight.fighting, this.campaign.running, () => {
+      const screen = this.standing.screen;
+      return this.offer(screen, this.glanced(), this.asking(screen)).under;
+    });
+  }
   // Every presentation said so far, as a terminal walk keeps them, for the scene budget (TerminalWalk.budget).
   get scenes(): Presented[] { return this.scene.told.map(t => ({ ...t, sentences: TerminalWalk.count(t.lines) })); }
   private get campaign() { return this.session.campaign; }
