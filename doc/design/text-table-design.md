@@ -1,7 +1,7 @@
 # Designing a world at the text table
 
 What a narrator connected over the play service (CLI, JSONL, MCP) may say of a generated world before it is drawn,
-what it costs to let them say more, and in what order. Ruling: DR-472. Asks:
+what it costs to let them say more, and in what order. Ruling: DR-473. Asks:
 [2026-12-26-campaign-design.md](../architecture/mission-22/beta/asks/2026-12-26-campaign-design.md).
 
 The principle: a design is an *input to the draw*, never a patch on what was drawn. The narrator names a value the
@@ -34,7 +34,7 @@ people, the towns, the stories placed) as for a country that came out so. The de
    Small per table, many tables; `bun run quantity` would hold it.
 3. **Adventures chosen** (OR-12019): which of the library's scenarios a country holds, by id, through the existing
    `Ask.library`/`standing` knobs. Small; the knobs exist for specs.
-4. **A premise the narrator writes**: a module installed at the start through the ruling machinery (DR-471), vetted
+4. **A premise the narrator writes**: a module installed at the start through the ruling machinery (DR-472), vetted
    change by change. Large; it inherits every rule of RulingVet.
-5. **Pictures** (OR-12020): each place and person's painting as a link (`/paintings/<id>.webp` from Likeness, Scenery
+5. **Pictures** (OR-12028): each place and person's painting as a link (`/paintings/<id>.webp` from Likeness, Scenery
    and Portraits), later an Apps SDK widget. Small for links.

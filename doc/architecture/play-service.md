@@ -175,7 +175,7 @@ Use one dialect for a session.
 | Author card | `inspect` | DM only. sessionId and id, or a view with optional id filter and paging. Views include topology, beliefs, allegiances, undertakings and clocks. |
 | Event history | `history` | sessionId and optional from, limit up to 100, scope player or dm. Default omits raw bindings, hidden writes and timings. |
 | Journey reading | `teleplay` | sessionId, optional from, limit up to 200 and format complete, canonical or dialogue. Zero-based receipt slices. |
-| World design | `draw_country`, `start_session` | Generated worlds only. `country` names `terrain`, `people` and `faith` from `capabilities.design.country`; `draw_country` previews the country and its origins, read only; `origin` chooses where a life begins; `opening` is none unless named (DR-472). CLI: `--country terrain=marsh,people=dwarf,faith=death`. |
+| World design | `draw_country`, `start_session` | Generated worlds only. `country` names `terrain`, `people` and `faith` from `capabilities.design.country`; `draw_country` previews the country and its origins, read only; `origin` chooses where a life begins; `opening` is none unless named (DR-473). CLI: `--country terrain=marsh,people=dwarf,faith=death`. |
 | Situation setup | `draw_situation`, `start_session`, `inspect` | DM only. Seed and situation with id merrow_relief, pressure lean or indebted, optional need bread or wages and deadline ten or noon. Read back with view situation. |
 | Off-menu request | `propose_adjudication`, `adjudicate` | DM only. sessionId, expectedRevision, actor party, target longman__folk, form stand_surety, intent and reason. Add returned proposalId and requestId to commit. |
 | Ruling an attempt | `propose_ruling`, `rule` | DM only. sessionId, expectedRevision, actor party, label, intent, reason, minutes, optional skill and difficulty (together), optional `with` someone present and `standing`, success effects (1–6) and failure effects (0–4) as Mercy phrases or single Kyr changes, result and otherwise. Read terms.effects, then add proposalId and requestId to commit. See "Ruling an attempt". |
@@ -186,7 +186,7 @@ Use one dialect for a session.
 
 ### Ruling an attempt
 
-A player's explicit attempt that no offered action covers is ruled in two calls (DR-471;
+A player's explicit attempt that no offered action covers is ruled in two calls (DR-472;
 [the design](../design/adjudication-by-mercy.md)). `propose_ruling` writes one Kyr action extending the place's own
 module, compiles it on a private copy and vets what it compiled to; its terms carry `effects`, the vetted changes as
 they will be written. `rule`, with the same terms, the proposalId and a requestId, commits it: a keyed check, an
@@ -292,7 +292,7 @@ and callback requirements. This build implements the resource server only.
    audience, issuer and subject, scope as a space-separated string, exp and iat, with RS256 or ES256. OAuth grants
    the owner global DM access at /mcp only. Give the collaborator a scoped HTTP or SDK seat, or admit their account:
    `KYRIE_OAUTH_PLAYERS` (a comma list of subjects, or `*`) makes each admitted account a tenant, a DM over the
-   rooms it opened alone, with its own room limit; another tenant's room is answered as absent (DR-473,
+   rooms it opened alone, with its own room limit; another tenant's room is answered as absent (DR-474,
    [hosted-table.md](../design/hosted-table.md)). At `KYRIE_MAX_SESSIONS` live rooms or `KYRIE_MAX_RSS_MB`, the
    least recently entered idle room is put down and read back when next entered; a room in a fight never is.
 3. Verify unauthenticated POST /mcp returns 401 with a resource_metadata challenge and that

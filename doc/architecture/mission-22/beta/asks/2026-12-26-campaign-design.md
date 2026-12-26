@@ -18,4 +18,4 @@ The owner's words, word for word, in the order they came:
 > It would be nice for DMs to be able to specify time of day and setting to start out -- and whether or not there will
 > be an opening (ideally "no openings" I think)
 
-Distilled: DR-472.
+Distilled: DR-473.

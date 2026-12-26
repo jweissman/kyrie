@@ -1,6 +1,6 @@
 # Open-ended adjudication through Mercy phrases
 
-Built as `propose_ruling` and `rule` (DR-471; first designed under DR-469, OR-12011). What follows the next heading
+Built as `propose_ruling` and `rule` (DR-472; first designed under DR-469, OR-12011). What follows the next heading
 is the design as it was proposed; "As built" says where it went further. The owner asked, on 26 December, to "round out adjudication into general
 open-ended Mercy eval".
 
@@ -70,7 +70,7 @@ growing what an author may write: one vocabulary, one set of guarantees.
 The first two are the risk: run-time compilation must stay within a command's time budget (the engine's median
 is 123 ms a command today).
 
-## As built (DR-471)
+## As built (DR-472)
 
 - **Phrases or Kyr changes.** An effect is a Mercy phrase or one Kyr change of names alone (src/cli/service/play-ruling.ts).
   Free Kyr was first refused; it is accepted now because the guard moved from the words to what they compile to.

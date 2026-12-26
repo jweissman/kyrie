@@ -10,4 +10,4 @@ The owner's words, word for word:
 > bootstrapping the onboarding flow. It's also probably important to do quality-testing throughout and make sure the
 > API has the right verbs and capabilities -- we should inventory those as part of this)
 
-Distilled as DR-473; the sprint's findings are [doc/design/hosted-table.md](../../../../design/hosted-table.md).
+Distilled as DR-474; the sprint's findings are [doc/design/hosted-table.md](../../../../design/hosted-table.md).

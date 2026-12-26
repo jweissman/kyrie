@@ -1,6 +1,6 @@
 # A hosted table: Kyrie as an AI narrator's engine, played from anywhere
 
-A design sprint, 26 December ([the ask](../architecture/mission-22/beta/asks/2026-12-26-hosted-table.md), DR-473).
+A design sprint, 26 December ([the ask](../architecture/mission-22/beta/asks/2026-12-26-hosted-table.md), DR-474).
 The goal is play while the tower is off, as the first brick of a paid service. The operator's manual stays
 [play-service.md](../architecture/play-service.md); this page says what to build, in what order, and what it costs.
 
@@ -30,7 +30,7 @@ The goal is play while the tower is off, as the first brick of a paid service. T
   - The platforms decide. A directory rule or a connector change can close the door, so Claude and MCP registries
     are kept open as well as ChatGPT.
   - The narration is only as good as the host's model. The narrator guide, the ground rules and the rulings vet
-    (DR-468, DR-469, DR-471) are Kyrie's lever over it, and cold plays measure it.
+    (DR-468, DR-469, DR-472) are Kyrie's lever over it, and cold plays measure it.
   - No save-compatibility promise yet (DR-013). A paying player's campaign must survive a release. Today a DM
     resumes across builds by hand (`acrossBuilds`). The promise must be priced before money is taken; taking a campaign home is its first step (OR-12023).
 
@@ -46,7 +46,7 @@ The goal is play while the tower is off, as the first brick of a paid service. T
 | A room read back after it was put down | not timed apart; test/hosted-table proves it plays on |
 
 The probe was one service with three rooms, a GC after each, on WSL. These numbers are not a gate. Before beta, a
-deploy smoke measures them on the host (OR-12021).
+deploy smoke measures them on the host (OR-12029).
 
 ## Hosting
 
@@ -81,7 +81,7 @@ issuer.
 | --- | --- | --- |
 | Rooms per account, idle rooms put down (built) | done | a limit for live rooms apart from kept ones (OR-12027) |
 | Deploy for the owner alone, OAuth via AuthKit | an hour of the owner's | Stripe, as an entitlement claim the issuer adds (OR-12026) |
-| A deploy smoke: readyz, the 401 challenge, start, observe, command (OR-12021) | a spec and a workflow | a synthetic play every night against the host |
+| A deploy smoke: readyz, the 401 challenge, start, observe, command (OR-12029) | a spec and a workflow | a synthetic play every night against the host |
 | A room deleted or archived by its DM (OR-12022) | small | export and import of a save (OR-12023) |
 | whoami: the account, its rooms and limits (OR-12024) | small | usage and quota, the save promise priced |
 | A word to the makers from the table (OR-12025) | small | a public status page |
@@ -110,7 +110,7 @@ What a hosted player lacks, each a wanted row:
 - To take a campaign home, or bring one (OR-12023).
 - To ask who they are, what they keep and what is left (OR-12024).
 - To tell the makers something went wrong, with the receipt (OR-12025).
-- The paintings of places and people as links (OR-12020, already wanted).
+- The paintings of places and people as links (OR-12028, already wanted).
 - The time of day a life begins (OR-12017, already wanted).
 
 ## The landing copy
@@ -147,7 +147,7 @@ Either way, the first thing the narrator reads is the welcome and the ground rul
 2. **The door.** `list_sessions`: an account with rooms is offered its campaigns to resume; one without is offered
    a new one.
 3. **The design.** `catalog` and `draw_country`: the narrator shapes the country with the player (terrain, people,
-   faith) and offers the origins it allows. The opening is none unless one is named (DR-472).
+   faith) and offers the origins it allows. The opening is none unless one is named (DR-473).
 4. **The character.** `create_character`, a draft the player accepts or redraws.
 5. **The first scene.** `start_session`, then `observe`: the narrator tells the scene in the second person and asks
    what you do.
@@ -156,6 +156,6 @@ Either way, the first thing the narrator reads is the welcome and the ground rul
 
 - **On every push:** test/hosted-table (tenants, limits, a room put down and read back) and the OAuth tenant pin in
   test/play-service-mcp.
-- **On every deploy:** the smoke (OR-12021) against the deployed URL, its numbers kept beside this page's.
+- **On every deploy:** the smoke (OR-12029) against the deployed URL, its numbers kept beside this page's.
 - **Each week of beta:** a cold play by an agent through the hosted /mcp, on the acceptance ladder (DR-016),
   compared with the strict DM's transcript. A cold agent's success is never called a human's acceptance.

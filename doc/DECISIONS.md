@@ -2662,7 +2662,7 @@ The lead's calls, which can be taken back:
 - **The walker stays the DM's.** `autoplay` lets the lab's walkers choose among the offered actions: every temper but the gold, which acts outside the command path; up to 24 steps (one stretch); and, with `stopAt: 'moment'`, it stops wherever pursue would. A player-scoped narrator cannot set one going.
 - **Death is the dice's, mechanically.** `propose_adjudication` and `adjudicate` refuse while anyone in the company has fallen; a fall, a death and a system shock are never adjudicated.
 - **Latency is told apart by layer.** Every HTTP request's log line carries the tool, the service's milliseconds, the encoding's, the bytes and the receipt. Measured on ChatGPT's first 131-receipt game: the median gap between its tool calls was 3.62 s, of which the server took 205 ms (p90 437) and the engine 123 ms (p90 239). The MCP handshake's extra three round trips through the tunnel took 0.66 s: the SDK answers 400 to protocol 2026-07-28's `server/discover`, and the client falls back to `initialize`. The rest is the model's. The lever on Kyrie's side is the handshake; the narrator's own pace is the larger one, which the ground rules and `pursue` address.
-- **Open-ended adjudication by Mercy is designed, not built** (built: DR-471). doc/design/adjudication-by-mercy.md: a proposal names a skill, a difficulty and its effects only as Mercy phrases from the scene library, and is lowered to one Kyr action installed on a copy as the Merrow surety is. Refused by name: hit points, conditions, death, and magnitudes past a cap. Its risk is compiling at run time within a command's budget. Recorded as OR-12011.
+- **Open-ended adjudication by Mercy is designed, not built** (built: DR-472). doc/design/adjudication-by-mercy.md: a proposal names a skill, a difficulty and its effects only as Mercy phrases from the scene library, and is lowered to one Kyr action installed on a copy as the Merrow surety is. Refused by name: hit points, conditions, death, and magnitudes past a cap. Its risk is compiling at run time within a command's budget. Recorded as OR-12011.
 - **Every useful act of building, testing or playing is to be reachable over MCP.** That is a direction, recorded as OR-12010, not yet a census.
 Source: asks/2026-12-26-dm-fidelity-and-ground-rules.md. Adds to: DR-468, DR-045, DR-016. Capability: V-language/three-interfaces.feature.
 
@@ -2692,7 +2692,7 @@ The owner passed on a second review of main at 79405209ad. It puts the save boun
 - **`kyr-world` waits,** as DR-470 has it: the artifact on the disk is the first thing that is world and not turn, and need not settle what a prepared country is.
 Source: asks/2026-12-26-save-boundary-first.md. Adds to: DR-470, DR-467. Capability: VI-platform/saves.feature.
 
-### DR-471 · A narrator rules a player's own attempt: one action, written from Mercy phrases or Kyr changes, compiled on a copy and vetted change by change · 2026-12-26 · active
+### DR-472 · A narrator rules a player's own attempt: one action, written from Mercy phrases or Kyr changes, compiled on a copy and vetted change by change · 2026-12-26 · active
 
 "Let's try to make a much deeper pass for adjudication if we can!", then "It really needs to be as fully general/powerful as we can make it."
 
@@ -2709,7 +2709,7 @@ The lead's calls, which can be taken back:
 
 Source: asks/2026-12-26-deeper-adjudication.md. Adds to: DR-469, DR-045, DR-013. Capability: V-language/three-interfaces.feature.
 
-### DR-472 · A narrator designs a generated world before it is drawn: its country, where a life begins, and no opening unless named · 2026-12-26 · active
+### DR-473 · A narrator designs a generated world before it is drawn: its country, where a life begins, and no opening unless named · 2026-12-26 · active
 
 "Let's try to think about campaign _design_ as well, ie the DM should be able to define at least some things about the world", then "It would be nice for DMs to be able to specify time of day and setting to start out -- and whether or not there will be an opening (ideally "no openings" I think)".
 
@@ -2722,9 +2722,9 @@ The lead's calls, which can be taken back:
 - **The hour is not faked** (OR-12017): beginning later by waiting is the player's act and loses the origin's first-hour lines; doc/design/text-table-design.md sets out the real build.
 - **DR-234 holds:** a text-table option is reachable by every text-table player; the browser may offer it later.
 
-Source: asks/2026-12-26-campaign-design.md. Adds to: DR-471, DR-469, DR-376. Capability: V-language/three-interfaces.feature.
+Source: asks/2026-12-26-campaign-design.md. Adds to: DR-472, DR-469, DR-376. Capability: V-language/three-interfaces.feature.
 
-### DR-473 · A hosted table: the player's own model narrates, each account keeps its own rooms, and an idle room makes way · 2026-12-26 · active
+### DR-474 · A hosted table: the player's own model narrates, each account keeps its own rooms, and an idle room makes way · 2026-12-26 · active
 
 "It might be time to think about productionizing so I am able to play even when this machine is offline ... figuring out some simple user auth strategy, developing simple marketing copy and instructions for setup, bootstrapping the onboarding flow ... make sure the API has the right verbs and capabilities -- we should inventory those as part of this".
 
@@ -2735,7 +2735,7 @@ The lead's calls, which can be taken back (doc/design/hosted-table.md):
 - **An idle room makes way.** At the room or memory ceiling the least recently entered room no request is in and no fight holds is put down, and read back when entered again; a new room is refused only when none is idle.
 - **Deployed on the owner's word only.** Fly is configured, never deployed; it, the issuer and any money are the owner's accounts. Money waits for players who come back (the bible's fifth expedition) and for a save promise (DR-013).
 
-Source: asks/2026-12-26-hosted-table.md. Adds to: DR-468, DR-469, DR-472. Capability: V-language/three-interfaces.feature.
+Source: asks/2026-12-26-hosted-table.md. Adds to: DR-468, DR-469, DR-473. Capability: V-language/three-interfaces.feature.
 
 ## Done
 

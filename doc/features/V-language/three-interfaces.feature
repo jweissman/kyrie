@@ -87,13 +87,13 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     In: a ruling at the table
     Test: rolls, writes its change to the world, keeps it through a reload, and is not ruled twice
     Sources: the owner, 26 December (asks/2026-12-26-dm-fidelity-and-ground-rules.md,
-      asks/2026-12-26-deeper-adjudication.md); DR-471
+      asks/2026-12-26-deeper-adjudication.md); DR-472
 
   Scenario: A narrator designs a generated country before it is drawn, previews it and begins in it as previewed
     Spec: test/two-rooms-country.test.ts
     In: a country designed for a room
     Test: is drawn as said, begun as previewed and kept
-    Sources: the owner, 26 December (asks/2026-12-26-campaign-design.md); DR-472
+    Sources: the owner, 26 December (asks/2026-12-26-campaign-design.md); DR-473
 
   @OR-12017 @P2 @requirement
   Scenario: A narrator chooses the hour a life begins
@@ -119,7 +119,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     How: the drawing's existing library and standing asks (WorldDrawings.Ask), validated against the library
     Status: open (26 Dec): recorded, not activated; in no slice or queue
 
-  @OR-12020 @P3 @requirement
+  @OR-12028 @P3 @requirement
   Scenario: The text table links each place's and person's painting
     Wanted: an observation names the painting of the place and of each person in it as a link a chat client can show
       | the owner, 26 December (asks/2026-12-26-campaign-design.md)
@@ -130,15 +130,15 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Spec: test/hosted-table.test.ts
     In: a hosted table
     Test: keeps each tenant to its own rooms and puts down an idle room before refusing one
-    Sources: the owner, 26 December (asks/2026-12-26-hosted-table.md); DR-473
+    Sources: the owner, 26 December (asks/2026-12-26-hosted-table.md); DR-474
 
   Scenario: An admitted account signs in as a tenant of its own rooms, the owner over all
     Spec: test/play-service-mcp.test.ts
     In: remote play authentication
     Test: makes each admitted player account a tenant of its own rooms and leaves the owner over all
-    Sources: the owner, 26 December (asks/2026-12-26-hosted-table.md); DR-473
+    Sources: the owner, 26 December (asks/2026-12-26-hosted-table.md); DR-474
 
-  @OR-12021 @P1 @requirement
+  @OR-12029 @P1 @requirement
   Scenario: A hosted table is smoked on every deploy
     Wanted: a workflow, after each deploy, checks readyz, the 401 challenge and its metadata, then starts, observes
       and commands a room over MCP against the deployed URL, keeping its timings beside doc/design/hosted-table.md
