@@ -277,8 +277,8 @@ export class AimAside {
       }
     }
     // Or open country on the only way there, where the company would be stopped.
-    const held = Guarded.beyond.bind(Guarded, campaign);
-    return [...step].flatMap(to => (to !== here && WaysRound.stopped(held, Itineraries.plan(campaign, to))) || [])[0];
+    return WaysRound.barred(Guarded.beyond.bind(Guarded, campaign), VisitedPlaces.of(campaign, campaign.playerActor!),
+      () => [...step].flatMap(to => to === here ? [] : [Itineraries.plan(campaign, to)]));
   }
   // Whether the lead's step lies across the hex with no map carried (KnownWays.unmapped), the lead's ruling on OR-8741
   // (19 December: unmapped is the lead's step's, never a row the aims pass by), where the company was told it lies

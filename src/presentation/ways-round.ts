@@ -21,6 +21,13 @@ export class WaysRound {
     }
     return undefined;
   }
+  // The first of such stretches on any of several ways (laid), which are laid only for a company that something it has
+  // been warned off by keeps out of open country it has walked: a journey had been planned to every step of the aim's,
+  // each turn, to find nothing on it (OR-12075).
+  static barred(held: Held, been: Iterable<string>, laid: () => readonly (Laid | undefined)[]): Stopped | undefined {
+    if (![...been].some(p => LandModel.tract.test(p) && held(p))) { return undefined; }
+    return laid().flatMap(way => this.stopped(held, way) ?? [])[0];
+  }
   // The same journey laid again (by) into none of those; the quick one where every way known goes through some.
   static of<T extends Laid>(held: Held, quick: T | undefined, by: (over: Over) => T | undefined):
     T | undefined {
