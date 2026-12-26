@@ -1,6 +1,6 @@
 {
- "written": "2026-12-24T08:48:53.523Z",
- "by": "nightly run 51541802343",
+ "written": "2026-12-26T15:05:00.513Z",
+ "by": "nightly run 51965072060",
  "readings": {
   "verdict": {
    "said": "the owner's last verdict of play is 2 of 10, and no fifth expedition made willingly",
@@ -9,39 +9,39 @@
    "fresh": 14
   },
   "cold": {
-   "said": "cold rounds: 34 kept, 27 counting (reference-loop v2, the terminal runner, headless: 29 to 48, the median 39); 0 above 60 of 100. Another 12 failed without a score in the same period",
-   "at": "2026-12-24T08:48:53.523Z",
-   "from": "the tree at 2ebebcdde",
+   "said": "cold rounds: 34 kept, 27 counting (reference-loop v2, the terminal runner, headless: 29 to 48, the median 39); 0 above 60 of 100. Another 19 failed without a score in the same period",
+   "at": "2026-12-26T15:05:00.513Z",
+   "from": "the tree at 86125ea71",
    "fresh": 2
   },
   "defects": {
-   "said": "1 P0 and 2 P1 open in the supported slice",
-   "at": "2026-12-24T08:48:53.523Z",
-   "from": "the tree at 2ebebcdde",
+   "said": "0 P0 and 0 P1 open in the supported slice",
+   "at": "2026-12-26T15:05:00.513Z",
+   "from": "the tree at 86125ea71",
    "fresh": 2
   },
   "features": {
-   "said": "185 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (187 represented, 2 with one open)",
-   "at": "2026-12-24T08:48:53.523Z",
-   "from": "the tree at 2ebebcdde",
+   "said": "196 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (196 represented, 0 with one open)",
+   "at": "2026-12-26T15:05:00.513Z",
+   "from": "the tree at 86125ea71",
    "fresh": 2
   },
   "parity": {
    "said": "the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed",
-   "at": "2026-12-24T08:48:53.523Z",
-   "from": "the tree at 2ebebcdde",
+   "at": "2026-12-26T15:05:00.513Z",
+   "from": "the tree at 86125ea71",
    "fresh": 2
   },
   "debt": {
    "said": "stranded authored content 17, moves without a worthwhile lead 1",
-   "at": "2026-12-24T08:48:53.523Z",
-   "from": "the tree at 2ebebcdde",
+   "at": "2026-12-26T15:05:00.513Z",
+   "from": "the tree at 86125ea71",
    "fresh": 2
   },
   "exit": {
-   "said": "5 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
-   "at": "2026-12-24T08:48:53.523Z",
-   "from": "the tree at 2ebebcdde",
+   "said": "6 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
+   "at": "2026-12-26T15:05:00.513Z",
+   "from": "the tree at 86125ea71",
    "fresh": 2
   },
   "quality": {
@@ -145,8 +145,8 @@
   },
   "atlas": {
    "said": "the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified",
-   "at": "2026-12-24T08:48:53.523Z",
-   "from": "Atlas census, nightly run 51541802343",
+   "at": "2026-12-26T15:05:00.512Z",
+   "from": "Atlas census, nightly run 51965072060",
    "fresh": 2
   },
   "guards": {
@@ -156,15 +156,15 @@
    "fresh": 2
   },
   "opening": {
-   "said": "6 of 6 walks free of gamebreakers in their first 30 presses; 0 found",
-   "at": "2026-12-24T08:35:20.639Z",
-   "from": "the opening walks, nightly run 51541802343",
+   "said": "7 of 7 walks free of gamebreakers in their first 30 presses; 0 found",
+   "at": "2026-12-26T15:04:59.242Z",
+   "from": "the opening walks, nightly run 51965072060",
    "fresh": 2
   },
   "soak": {
-   "said": "longest life: mage 61 days (alive at the day cap), monk 61 days (alive at the day cap), ranger 61 days (alive at the day cap), thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), mystic 60 days (alive at the day cap); 504 lives over 84 runs, 25 with a broken invariant",
-   "at": "2026-12-24T06:50:32.275Z",
-   "from": "the soak's runs to run 84",
+   "said": "longest life: mage 61 days (alive at the day cap), monk 61 days (alive at the day cap), ranger 61 days (alive at the day cap), thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), mystic 61 days (alive at the day cap); 557 lives over 93 runs, 25 with a broken invariant",
+   "at": "2026-12-26T12:47:08.116Z",
+   "from": "the soak's runs to run 93",
    "fresh": 2
   },
   "funnel": {
@@ -174,15 +174,15 @@
    "fresh": 2
   },
   "change": {
-   "said": "16 existing specs (including 0 pins) edited across 10 content commits, peak 10. Target under ten per content commit, excluding new specs. With engine or client edits, 41 existing specs (including 5 pins) edited across 10 content commits, peak 12",
-   "at": "2026-12-24T08:48:53.523Z",
-   "from": "first-parent git history, the tree at 2ebebcdde",
+   "said": "10 existing specs (including 2 pins) edited across 10 content commits, peak 4. Target under ten per content commit, excluding new specs. With engine or client edits, 24 existing specs (including 0 pins) edited across 10 content commits, peak 6",
+   "at": "2026-12-26T15:05:00.513Z",
+   "from": "first-parent git history, the tree at 86125ea71",
    "fresh": 2
   },
   "played": {
-   "said": "careful-reader (3 runs) 6.7 findings per 100 inputs (previous three 5.4) [telling 0.5, reckoning 1.5, acts 0.5, world 0.7, other 0.5, unclassified 3.0], reached town, town, unknown, no scores through c44f3b41. impatient-presser (3 runs) 10.5 findings per 100 inputs [telling 2.6, reckoning 1.9, acts 0.4, world 1.5, other 1.5, unclassified 2.6], reached level 2, level 3, unknown, no scores through c44f3b41",
-   "at": "2026-12-24T08:48:53.523Z",
-   "from": "rendered v3 logs, the tree at 2ebebcdde",
+   "said": "careful-reader (3 runs) 6.7 findings per 100 inputs (previous three 3.8) [telling 0.5, reckoning 1.5, acts 0.5, world 0.7, other 0.5, unclassified 3.0], reached town, town, unknown, no scores through c44f3b41. impatient-presser (3 runs) 10.5 findings per 100 inputs (previous three 6.4) [telling 2.6, reckoning 1.9, acts 0.4, world 1.5, other 1.5, unclassified 2.6], reached level 2, level 3, unknown, no scores through c44f3b41",
+   "at": "2026-12-26T15:05:00.513Z",
+   "from": "rendered v3 logs, the tree at 86125ea71",
    "fresh": 2
   }
  },
@@ -195,19 +195,15 @@
    "criteria": [
     {
      "name": "P0 and P1 defects live in the supported slice",
-     "reading": "3 (1 P0) of 326 declared",
+     "reading": "0 (0 P0) of 340 declared",
      "target": "0",
-     "met": false,
-     "blockers": [
-      "OR-9660",
-      "OR-8125",
-      "OR-9665"
-     ]
+     "met": true,
+     "blockers": []
     }
    ],
-   "met": false,
-   "readiness": 0,
-   "proved": false
+   "met": true,
+   "readiness": 100,
+   "proved": true
   },
   {
    "id": "exit-2",
@@ -270,42 +266,42 @@
    "criteria": [
     {
      "name": "New life to first frame (headless ms)",
-     "reading": "4.12 s",
+     "reading": "4.73 s",
      "target": "< 1 s",
      "met": false,
      "blockers": []
     },
     {
      "name": "New life to first act answered (headless ms)",
-     "reading": "4.24 s",
+     "reading": "4.85 s",
      "target": "< 1.5 s",
      "met": false,
      "blockers": []
     },
     {
      "name": "New life to first act pressed at once, what was held through the first frame taken up first (headless ms)",
-     "reading": "6.06 s",
+     "reading": "—",
      "target": "< 1.5 s",
      "met": false,
      "blockers": []
     },
     {
      "name": "Median decision, act and legal actions (headless ms)",
-     "reading": "21 ms",
+     "reading": "17 ms",
      "target": "< 15 ms",
      "met": false,
      "blockers": []
     },
     {
      "name": "Median turn setting out on no journey (headless ms)",
-     "reading": "83 ms",
+     "reading": "63 ms",
      "target": "< 30 ms",
      "met": false,
      "blockers": []
     },
     {
      "name": "Median journey leg (headless ms)",
-     "reading": "19.9 ms",
+     "reading": "17 ms",
      "target": "< 5 ms",
      "met": false,
      "blockers": []
@@ -347,21 +343,21 @@
     },
     {
      "name": "p95 decision, act and legal actions (headless ms)",
-     "reading": "43 ms",
+     "reading": "49 ms",
      "target": "its ratchet",
      "met": null,
      "blockers": []
     },
     {
      "name": "p95 turn setting out on no journey (headless ms)",
-     "reading": "136 ms",
+     "reading": "119 ms",
      "target": "its ratchet",
      "met": null,
      "blockers": []
     },
     {
      "name": "p95 journey leg (headless ms)",
-     "reading": "87.3 ms",
+     "reading": "91.3 ms",
      "target": "its ratchet",
      "met": null,
      "blockers": []
@@ -750,7 +746,7 @@
    "criteria": [
     {
      "name": "Player's Handbook: entries played faithfully or adapted",
-     "reading": "1173 of 1233 (95%)",
+     "reading": "1200 of 1234 (97%)",
      "target": "none set",
      "met": null,
      "blockers": []
@@ -771,14 +767,14 @@
     },
     {
      "name": "Orsino's entries executable or better",
-     "reading": "1266 of 2651 (48%)",
+     "reading": "1287 of 2651 (49%)",
      "target": "none set",
      "met": null,
      "blockers": []
     },
     {
      "name": "catalog spells passing the SRD in resolution",
-     "reading": "54 of 337 (168 with an SRD counterpart)",
+     "reading": "184 of 559 (331 with an SRD counterpart)",
      "target": "none set",
      "met": null,
      "blockers": []
@@ -788,7 +784,7 @@
    "readiness": null
   }
  ],
- "gatesAt": "2026-12-24T08:48:53.523Z",
+ "gatesAt": "2026-12-26T15:05:00.513Z",
  "tracks": [
   {
    "id": "language",
@@ -807,8 +803,8 @@
     "gate 6": "met",
     "open rows": 164
    },
-   "at": "2026-12-24T08:48:53.523Z",
-   "moved": "Since 23 Dec 10:09: nothing moved."
+   "at": "2026-12-26T15:05:00.513Z",
+   "moved": "Since 24 Dec 08:48: nothing moved."
   },
   {
    "id": "expressivity",
@@ -842,8 +838,8 @@
     "Coordinate-free local and strategic topology": "one row open",
     "open rows": 15
    },
-   "at": "2026-12-24T08:48:53.523Z",
-   "moved": "Since 23 Dec 10:09: Item state change, one row open to ripe; Three social approaches by fact and skill, one row open to ripe; One-way waterfall and released cargo, one row open to ripe; A state-gated updraft exception, one row open to ripe; open rows, 18 to 15."
+   "at": "2026-12-26T15:05:00.513Z",
+   "moved": "Since 24 Dec 08:48: nothing moved."
   },
   {
    "id": "maturity",
@@ -851,9 +847,9 @@
    "lines": [
     "4 of 6 properties hold; not yet: Property 3: the player has an authoritative participation contract (waits on OR-10785); Property 4: clients determine no meaning (waits on OR-8714, OR-2801) (gates.json, the registers).",
     "The extraction gate: 4 of 6 conditions met; not yet: player tests off the campaign's internals (waits on OR-8471); narrow public imports (waits on OR-10785) (gates.json, the registers).",
-    "Words read for meaning: 125, in src/presentation, src/narrative, src/frame, src/ui, src/campaign, src/rules, src/session, src/process, src/record, src/time, src/counted.ts (scripts/engine-word-reads.ts).",
-    "The player's imports of the runtime: 21 of 434 files import src/campaign (scripts/player-contract.ts).",
-    "Open rows: 311 (58 at P0 or P1) in the platform aspect (the registers)."
+    "Words read for meaning: 123, in src/presentation, src/narrative, src/frame, src/ui, src/campaign, src/rules, src/session, src/process, src/record, src/time, src/counted.ts (scripts/engine-word-reads.ts).",
+    "The player's imports of the runtime: 21 of 512 files import src/campaign (scripts/player-contract.ts).",
+    "Open rows: 320 (56 at P0 or P1) in the platform aspect (the registers)."
    ],
    "marks": {
     "property 1": "met",
@@ -868,13 +864,13 @@
     "player tests off the campaign's internals": "not met",
     "narrow public imports": "not met",
     "a real scenario through the lifecycle": "met",
-    "words read for meaning": 125,
+    "words read for meaning": 123,
     "folders read for them": 11,
     "player files that import the campaign": 21,
-    "open rows": 311
+    "open rows": 320
    },
-   "at": "2026-12-24T08:48:53.523Z",
-   "moved": "Since 23 Dec 10:09: property 5, not met to met; words read for meaning, 129 to 125; folders read for them, 8 to 11; player files that import the campaign, 82 to 21; open rows, 316 to 311."
+   "at": "2026-12-26T15:05:00.513Z",
+   "moved": "Since 24 Dec 08:48: words read for meaning, 125 to 123; open rows, 311 to 320."
   }
  ]
 }
