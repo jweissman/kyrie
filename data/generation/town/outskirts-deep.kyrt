@@ -146,7 +146,7 @@
   }
   Relation {t}_roadwood_open(group). Relation {t}_roadwood_shared(group). Relation {t}_roadwood_hall(group).
   Entity {t}_roadwood_grant: fact "The Empire's grant of the road, in the Hall's muniments: fifty paces either side of the road belong to the road, not to the Hall or the town; whoever cuts there owes the road its keeping.".
-  Topic {t}_reeve_chain with {t}_reeve "Ask {{t}_reeve} about the chain at the Hall" when been(party, {t}_manor_front) once {
+  Topic {t}_reeve_chain with {t}_reeve "Ask {{t}_reeve} about the chain at the Hall" when true once {
     Says "'The chain went up across the old road six years ago,' says {{t}_reeve}. 'My father was put out of the Hall for saying the road-wood was not theirs. Find the paper: there is always one.'".
     On discuss { Assert {t}_roadwood_open(party). }
   }
@@ -185,7 +185,7 @@
     Says "{{t}_manor_steward} reads it, folds it, and puts it in her sleeve. 'The chain stays until the family decides.' She gives you a handful of silver and does not meet your eye.".
     On discuss { Give 15 gold to actor. Assert {t}_roadwood_hall(party). }
   }
-  Objective {t}_roadwood_aim_read when {t}_roadwood_open(party) and not knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) toward {t}_manor_muniments "Find the paper that says whose the road-wood is. {{t}_reeve} says there is always one.".
+  Objective {t}_roadwood_aim_read when {t}_roadwood_open(party) and been(party, {t}_manor_front) and not knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) toward {t}_manor_muniments "Find the paper that says whose the road-wood is. {{t}_reeve} says there is always one.".
   Objective {t}_roadwood_aim_tell when knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) toward {t}_reeve "Take what the grant says to {{t}_reeve} on the green, or to the Hall's steward: they will not want the same answer.".
   Observe {t}_roadwood_talk at {t}_green when {t}_roadwood_shared(party) "The wardens are cutting the road-wood again, in a line, with a licence-stick each, and a boy running ahead of them with a billhook trimming the verge. It is the first time anyone has seen the road clear in six years, and the Hall's carts are on it.".
   Observe {t}_roadwood_sour at {t}_green when {t}_roadwood_hall(party) "The wood-wardens go about with their hats low. Nobody has told the reeve anything, and he knows, and the whole green knows he knows.".
