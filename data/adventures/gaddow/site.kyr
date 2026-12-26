@@ -1,38 +1,223 @@
 Module gaddow "The Orchard on the Water" {
-  Description "Gaddow Steps, a flight of three locks on one of Josiah Cherrett's canals, on Wassail Night: a narrowboat of fireworks at the bottom, a parish at the top, a dry cut between them, and three lock-keepers who do not speak.".
+  // Gaddow Steps: three locks one above another on a canal of Josiah Cherrett's (Hessel's Mrs Cherrett is his widow), a
+  // parish at the top of them and a mill on the feeder above. A boat of fireworks lies under the lowest and there is
+  // water to raise her one lock of the three. Wassail Night is the night of the day after the company comes, counted
+  // from that coming (cameDay), so that a company of a generated world, which comes when it comes, has the same day.
+  Description "Gaddow Steps, a flight of three locks on one of Josiah Cherrett's canals, the day before Wassail Night: a narrowboat of fireworks at the bottom, a parish at the top, a dry cut between them, and three lock-keepers who do not speak.".
   Place country "the Gaddow cut" is region within imbar.
-  Place steps "Gaddow Steps" is settlement within country at 0, 0.
-  Place upper "Upper Gaddow" is settlement within country at 1, 0.
-  Place millhamlet "Bray's Mill" is settlement within country at 0, 1.
-
-  Place road "the towpath at the Foot" is room within steps at 0, 0 outdoors.
-  Place duchess "the Duchess lock" is room within steps at 0, 1 outdoors.
-  Place deck "the narrowboat Mrs Applewhite" is room within steps at 1, 1.
-  Place pond "the Duchess's pocket" is room within steps at 1, 2 outdoors.
-  Place duchess_house "Nell Lowrie's kitchen" is room within steps at 0, 2.
-  Place meg "Long Meg lock" is room within steps at 0, 3 outdoors.
-  Place meg_pocket "Long Meg's pocket" is room within steps at 1, 3 outdoors.
-  Place meg_house "Gil Marrick's kitchen" is room within steps at 0, 4.
-  Place nan "Old Nan lock" is room within steps at 0, 5 outdoors.
-  Place nan_kitchen "Edda Poll's kitchen" is room within steps at 1, 5.
-  Place head "the head basin" is room within upper at 0, 0 outdoors.
-  Place mere "the mere" is room within millhamlet at 0, 0 outdoors.
-  Place mill "Bray's mill" is room within millhamlet at 1, 0.
-
+  Place steps "Gaddow Steps" is settlement within country.
+  Place upper "Upper Gaddow" is settlement within country.
+  Place millhamlet "Bray's Mill" is settlement within country.
+  Place road "the towpath at the Foot" is room within steps outdoors.
+  Place duchess "the Duchess lock" is room within steps outdoors.
+  Place deck "the narrowboat Mrs Applewhite" is room within steps.
+  Place pond "the Duchess's pocket" is room within steps outdoors.
+  Place duchess_house "Nell Lowick's kitchen" is room within steps.
+  Place meg "Long Meg lock" is room within steps outdoors.
+  Place meg_pocket "Long Meg's pocket" is room within steps outdoors.
+  Place meg_house "Gil Darrick's kitchen" is room within steps.
+  Place nan "Old Nan lock" is room within steps outdoors.
+  Place nan_kitchen "Edda Poll's kitchen" is room within steps.
+  Place head "the head basin" is room within upper outdoors.
+  Place mere "the mere" is room within millhamlet outdoors.
+  Place mill "Bray's mill" is room within millhamlet.
   Passage tow_foot "the towpath" is path between road and duchess taking 5 minutes.
   Passage tow_low "the towpath" is path between duchess and meg taking 10 minutes.
   Passage tow_high "the towpath" is path between meg and nan taking 10 minutes.
   Passage tow_head "the towpath along the head pound" is path between nan and head taking 10 minutes.
-  Passage gang_low "the gangplank" is path between duchess and deck taking 1 minute
-    opening when barge_low() "The Mrs Applewhite is not at the Duchess now.".
-  Passage gang_high "the gangplank" is path between head and deck taking 1 minute
-    opening when barge_high() "The Mrs Applewhite is not at the head basin yet.".
+  Passage gang_low "the gangplank" is path between duchess and deck taking 1 minute opening when barge_low() "The Mrs Applewhite is not at the Duchess now.".
+  Passage gang_high "the gangplank" is path between head and deck taking 1 minute opening when barge_high() "The Mrs Applewhite is not at the head basin yet.".
   Passage to_pond "the duck-pond path" is path between duchess and pond taking 2 minutes.
   Passage duchess_door "Nell's door" is door between duchess and duchess_house.
   Passage to_meg_pocket "the reed path" is path between meg and meg_pocket taking 3 minutes.
   Passage meg_door "Gil's door" is door between meg and meg_house.
-  Passage nan_door "Edda's door" is door between nan and nan_kitchen
-    opening when eddaOpen(party) "The door is shut, and nobody has answered it.".
+  Passage nan_door "Edda's door" is door between nan and nan_kitchen opening when eddaOpen(party) "The door is shut, and nobody has answered it.".
   Passage to_mere "the lane to the mere" is path between head and mere taking 25 minutes.
   Passage to_mill "the leat path" is path between mere and mill taking 10 minutes.
+
+  // The days, and the end.
+  // The hours something waits for are kept as the watch they fall on, so that an aim that waits says for how long.
+  Relation come(group). Measure cameDay(group). Measure cartsWatch(group). Measure nightWatch(group).
+  Relation cartsHere(group). Relation nightOpen(group).
+  Rule comes when within(party, country) and not come(party) { Assert come(party). Set cameDay(party) to day(clock). Set cartsWatch(party) to day(clock) * 144. Set nightWatch(party) to day(clock) * 144 + 84. }
+  Rule carts_day when come(party) and watch(clock) >= cartsWatch(party) and not cartsHere(party) { Assert cartsHere(party). }
+  Rule night_opens when come(party) and watch(clock) >= nightWatch(party) and not nightOpen(party) { Assert nightOpen(party). }
+  Query wassail() means day(clock) == cameDay(party) + 1.
+  Query nightOver() means come(party) and day(clock) > cameDay(party) + 1.
+  Relation burnt(group). Relation passed(group). Relation firedHead(group). Relation firedLow(group).
+  Query over() means burnt(party) or passed(party) or firedHead(party) or firedLow(party).
+
+  // The water. The flight takes three lockfuls to raise a boat, and the mere has one: each pocket worked is another, and
+  // so is Bray's leat.
+  Entity cut: identity "the cut".
+  Measure water(entity). Initially Set water(cut) to 1.
+  Query barge_low() means state(barge, low).
+  Query barge_high() means state(barge, high).
+  Query dry() means barge_low() and water(cut) < 3 and not orchardHead(party) and not over().
+  Relation haveKey(group). Relation gilCross(group). Relation gilRefused(group). Relation ducksMoved(group). Relation brayDeal(group). Relation reeveHands(group). Relation tollyTrust(group).
+  // The three keepers, and how the other two come to know.
+  Relation knocked(group). Relation eddaOpen(group). Relation eddaConfessed(group). Relation eddaWilling(group). Relation eddaBetrayed(group). Relation eddaPromised(group). Relation eddaRefused(group).
+  Relation gilSoft(group). Relation nellSoft(group). Relation reconciled(group).
+  Relation curtained(group). Relation supperSent(group). Relation supperSet(group). Measure supperDay(group). Measure supperWatch(group). Relation tableLaid(group). Relation atTable(group).
+  Query settled_how() means eddaPromised(party) or eddaWilling(party) or eddaBetrayed(party).
+  Query supperToday() means tableLaid(party) and not reconciled(party) and day(clock) == supperDay(party) and hour(clock) < 15.
+  Query keepersWait() means supperSent(party) and not reconciled(party).
+  // The Orchard, lit in three.
+  Relation orchardHead(group). Relation handCarried(group). Relation lowAgreed(group). Relation lampShown(group).
+  Relation boardMoved(group). Relation trunkLit(group). Relation whiteLit(group). Relation redLit(group).
+  Query boardReady() means nightOpen(party) and not nightOver() and (orchardHead(party) or lowAgreed(party)) and not trunkLit(party) and not over().
+
+  Discovery lamp_seen "A horse-lamp stands lit on the hatch of the Mrs Applewhite, with the glass open and the hatch open under it.".
+  Discovery lamp_warned "Mrs Quinnell will have no flame aboard the Mrs Applewhite.".
+  Discovery orchard_known "The Orchard is three hundred and six shells, nine rockets and a trunk of pipes, made by Perdita Quinnell over three winters.".
+  Discovery dry_cut "The cut is low after a dry autumn. The mere has water for one lockful, and the flight takes three.".
+  Discovery pocket_idea "Josiah Cherrett built a side-pond beside each lock, a pocket, that saves water at every filling. Nobody has worked the pockets in thirty years.".
+  Discovery plan_known "Cherrett's order for the pockets: Long Meg's first, from the reed path, with a brass key; then the Duchess's, with not a duck in it. Each saves a lockful.".
+  Discovery edda_deaf "Edda Poll cannot hear the horn, nor a knock. She reads a voice from the mouth.".
+  Discovery perdita_sight "Perdita Quinnell can no longer see her fuse-board.".
+  Discovery feud_known "The keepers of Gaddow Steps have not spoken in eleven years. Each says the horn was not answered.".
+  Discovery cherrett_word "Josiah Cherrett told a girl of nine that a canal was a long argument with the ground.".
+  Discovery lamps_known "On Wassail Night the three keepers used to light their lamps together. For eleven years they have been lit one at a time.".
+  Entity seat_witness: fact "Edda Poll will come to Dun Rì, and read across the hall the words said behind a hand; the Ash has asked how many boats of men her lock will pass in a night.".
+
+  Thing barge "the Mrs Applewhite" at duchess {
+    State low "The narrowboat lies low in the pound, tarred black, with sacking piled on her cabin roof.".
+    State high "The narrowboat is tied up at the wharf with her tiller shipped.".
+    State gone "Black staves float in the pound.".
+  }
+  Initially Assert state(barge, low).
+  Thing lamp "Tolly's horse-lamp" at deck {
+    State lit "The lamp's glass is open and its wick is bright.".
+    State out "The lamp's glass is shut, and it is out.".
+  }
+  Initially Assert state(lamp, lit).
+  Thing pocket_meg "Long Meg's pocket-hatch" at meg_pocket {
+    State sealed "The hatch is down under its hasp.".
+    State raised "The hatch is up.".
+  }
+  Initially Assert state(pocket_meg, sealed).
+  Thing pocket_duchess "the Duchess's pocket-hatch" at pond {
+    State sealed "The sluice-hatch is down.".
+    State raised "The sluice-hatch is up.".
+  }
+  Initially Assert state(pocket_duchess, sealed).
+  Thing leat "Bray's leat-gate" at mill {
+    State sealed "The leat-gate is down, with water standing behind it.".
+    State raised "The leat-gate is up, and the leat is running toward the cut.".
+  }
+  Initially Assert state(leat, sealed).
+
+  // What Edda Poll is told of her secret is no Promise: that makes an aim of it, and there is nothing to do for this one.
+  Promise bray_roof "to put the Orchard where he can see it from his roof" to bray
+    kept when redLit(party) and orchardHead(party) "On the roof of Bray's mill a small round figure has not moved since the first shell."
+    broken when redLit(party) and not orchardHead(party) or burnt(party) or passed(party) "Orrin Bray sits up on his roof till one in the morning with a cushion and a flask.".
+
+  // Told by the company, the other two are told against her; at her own table, by her. Whichever of them was told has
+  // told the other by dusk.
+  Rule told_behind when (gilSoft(party) or nellSoft(party)) and not eddaWilling(party) and not reconciled(party) and not eddaBetrayed(party) { Assert eddaBetrayed(party). Retract eddaOpen(party). }
+  Rule told_on when eddaBetrayed(party) and wassail() and hour(clock) >= 17 and not (gilSoft(party) and nellSoft(party)) { Assert gilSoft(party). Assert nellSoft(party). }
+  Rule supper_day when supperSent(party) and not supperSet(party) { Assert supperSet(party). Set supperDay(party) to day(clock). If hour(clock) >= 14, Increase supperDay(party) by 1. Set supperWatch(party) to (supperDay(party) - 1) * 144. }
+  Rule table_laid when supperSet(party) and watch(clock) >= supperWatch(party) and not tableLaid(party) { Assert tableLaid(party). }
+  // The day after, Gil goes up and stands at her window.
+  Rule door_at_noon when eddaBetrayed(party) and nightOver() and hour(clock) >= 12 { Retract eddaBetrayed(party). Assert reconciled(party). Assert eddaOpen(party). }
+  // The Orchard as fire, for whoever is aboard when it goes up in the pound.
+  Hazard orchard_fire "The Orchard" means { Deal (1d6) fire damage to ally unless dexterity save against (12). }
+  Rule rest_go_up when trunkLit(party) and not redLit(party) and nightOver() { Assert whiteLit(party). Assert redLit(party). }
+  Rule fired_head when redLit(party) and orchardHead(party) and (lampShown(party) or not reconciled(party) or nightOver()) and not firedHead(party) { Assert firedHead(party). }
+  Rule fired_low when redLit(party) and not orchardHead(party) and not firedLow(party) { Assert firedLow(party). }
+  // Left where she lay, she goes up with the rains.
+  Rule rains_come when passed(party) and barge_low() and day(clock) > cameDay(party) + 5 { Assert state(barge, high). Assert at(barge, head). Assert at(perdita, head). Assert at(tolly, head). }
+
+  // The finale is done before Perdita, wherever she is: over the head basin, or in the pound where the boat lies.
+  Action bad_light(actor: group, site: place) "Tell Perdita it is time" before perdita {
+    Requires nightOpen(party) and boardReady() and not knows(actor, perdita_sight).
+    Time 10 minutes.
+    On success { Assert knows(actor, perdita_sight). }
+    Result "Perdita puts her thumb on the fuse-board, and moves it along, and stops. 'It is in a bad light,' she says. There are four lanterns round it. You wait, and she waits, and at last she holds the board out to you.".
+  }
+  Action call_trunk(actor: group, site: place) "Take the taper and read Perdita the board" before perdita {
+    Requires nightOpen(party) and boardReady() and knows(actor, perdita_sight).
+    Time 5 minutes.
+    On success { Assert trunkLit(party). }
+    Result "Perdita puts the taper in your hand and her thumb on the first line of the board. 'Eleven. Say it back.' You say it back, and touch the taper to the trunk-fuse. For a moment there is nothing but a hiss. Then the first of the nine rockets goes up with a flat hard crack, and the trunk comes out of the dark: a column of slow gold sparks, thick as a man, branching at the top.".
+  }
+  Action call_white(actor: group, site: place) "Call the white blossom" before perdita {
+    Requires trunkLit(actor) and not whiteLit(actor).
+    Time 5 minutes.
+    On success { Assert whiteLit(actor). }
+    Result "'Thirty-one to sixty,' Perdita says, and for the first time her voice is not quite level. 'Do not hurry. It is not a race, it is a tree.' You light them in the order she gives. The white shells go up in threes, burst, hang, and fall slowly, and the sky over the trunk is covered with a blossom that makes no sound at all.".
+  }
+  Action call_red(actor: group, site: place) "Call the red apples" before perdita {
+    Requires whiteLit(actor) and not redLit(actor).
+    Time 5 minutes.
+    On success { Assert redLit(actor). }
+    Result "'Now,' says Perdita. 'All of them, and then stand away.' You light the last board in one pass. The red shells go up together and break together. For the length of a breath the whole tree is hung with fruit, each apple lit from within, and the water below holds every one of them upside down.".
+  }
+
+  // Who is to tell the other two is the player's to settle with Edda, and neither way is led before the other.
+  Situation keepers "The three keepers of Gaddow Steps" at nan_kitchen {
+    Core secret "the thing Edda Poll has not told the other two" of edda resolved when eddaPromised(party) or eddaWilling(party) or eddaBetrayed(party).
+    Turn "the other two know why the horn was never answered" when gilSoft(party) or nellSoft(party).
+    Done when reconciled(party) or eddaBetrayed(party) or over().
+  }
+
+  // What there is to do, one thing after another. Each aim says outright the one thing that ends it, and asks the rest by
+  // name: a condition asked by name beside it says when the aim stands, and is no step of it (OR-11288).
+  Query lampFirst() means knows(party, lamp_seen) and state(lamp, lit).
+  Query free() means not over() and not lampFirst().
+  Query aground() means dry() and free().
+  Query shutOut() means aground() and not eddaOpen(party) and not eddaBetrayed(party).
+  Query letIn() means aground() and eddaOpen(party).
+  Query untold() means free() and not settled_how().
+  Query tableNext() means free() and eddaWilling(party) and not reconciled(party).
+  Query pocketsNext() means knows(party, plan_known) and settled_how() and (not eddaWilling(party) or reconciled(party)) and aground().
+  Query keyFriend() means gilSoft(party) or reconciled(party).
+  Query nellFriend() means nellSoft(party) or reconciled(party).
+  Query keyAskable() means pocketsNext() and (keyFriend() or not gilRefused(party)).
+  Query keyRefused() means pocketsNext() and not haveKey(party) and not keyFriend() and gilRefused(party).
+  Query firstWater() means pocketsNext() and (state(pocket_meg, raised) or state(leat, raised)).
+  Query nellCold() means firstWater() and not nellFriend() and not ducksMoved(party).
+  Query ducksRefused() means pocketsNext() and not nellFriend() and done(n_move_no).
+  Query handsNext() means aground() and eddaBetrayed(party) and not knows(party, plan_known) and knows(party, dry_cut).
+  Query lateNow() means aground() and wassail() and hour(clock) >= 18.
+  Query lightable() means not nightOver() and (orchardHead(party) or (lowAgreed(party) and wassail() and hour(clock) >= 18)).
+  Objective lamp_out when knows(party, lamp_seen) and not state(lamp, out) toward deck "A lamp is burning on the hatch of the boat of fireworks. Have the horse-boy put it out.".
+  Objective ask_cut when come(party) and aground() and not knows(party, dry_cut) toward duchess "A boat of fireworks lies at the bottom lock and is not moving. Ask the lock-keeper there how the cut stands.".
+  Objective ask_boat when knows(party, dry_cut) and aground() and not knows(party, orchard_known) toward deck "Ask Perdita Quinnell, aboard the Mrs Applewhite, about the fireworks that have to go up the hill.".
+  Objective ask_water when knows(party, dry_cut) and knows(party, orchard_known) and aground() and not knows(party, pocket_idea) toward duchess "The flight takes three lockfuls and the mere has one. Ask the lock-keepers where more water is to be had.".
+  Objective ask_top when knows(party, pocket_idea) and knows(party, orchard_known) and shutOut() and not knocked(party) toward nan "Only the keeper of the top lock could open Cherrett's pockets. Go up to Old Nan and knock at her door.".
+  Objective ask_window when knocked(party) and shutOut() and not eddaOpen(party) toward nan "Edda Poll is at home, and did not come to your knock. Get her to look at you.".
+  Objective ask_door when letIn() and not eddaConfessed(party) toward nan_kitchen "Edda Poll has let you in. Ask her why nobody answers that door.".
+  Objective ask_plan when letIn() and eddaConfessed(party) and not knows(party, plan_known) toward nan_kitchen "Ask Edda Poll about Josiah Cherrett's pockets.".
+  Objective who_tells when knows(party, plan_known) and eddaConfessed(party) and untold() and not eddaRefused(party) and not done(e_secret) toward nan_kitchen "Edda Poll is deaf, and the other two keepers do not know it. Settle with her who is to tell them, or whether anybody is.".
+  Objective ask_lamps when eddaRefused(party) and untold() and not knows(party, lamps_known) toward head "Edda Poll says to ask in Upper Gaddow about the lamps on the locks.".
+  Objective tell_lamps when eddaRefused(party) and untold() and knows(party, lamps_known) and not eddaWilling(party) toward nan_kitchen "Tell Edda Poll that Upper Gaddow still talks of the night three lamps were lit together.".
+  Objective carry_notes when tableNext() and not supperSent(party) toward nan_kitchen "Edda Poll will have the other two to her table. Carry her notes down to them.".
+  Objective to_supper when tableNext() and supperSent(party) and not atTable(party) toward nan_kitchen "Edda Poll has asked the other two to her table for two o'clock. Be there when they come.".
+  Objective ask_key when keyAskable() and not haveKey(party) toward meg "Long Meg's pocket opens with a brass key. Ask Gil Darrick for it, on his lock.".
+  Objective ask_leat when keyRefused() and not done(b_leat) toward mill "Gil Darrick will not lend his key. Orrin Bray, at the mill past the mere, has water behind a gate.".
+  Objective buy_leat when keyRefused() and done(b_leat) and not brayDeal(party) toward mill "Orrin Bray will not lift his leat-gate for nothing. Settle a price with him.".
+  Objective lift_leat when brayDeal(party) and aground() and not state(leat, raised) toward mill "Orrin Bray's leat is yours to open. Raise the gate.".
+  Objective cut_reeds when pocketsNext() and haveKey(party) and not state(pocket_meg, raised) toward meg_pocket "You have the key to Long Meg's pocket. Cut the reeds there and raise the hatch.".
+  Objective nell_ducks when nellCold() and not done(n_move_no) toward duchess "The Duchess's pocket is worked with not a duck in it. Ask Nell Lowick to move hers.".
+  Objective ask_ducks when firstWater() and nellFriend() and not ducksMoved(party) toward duchess "The Duchess's pocket is worked with not a duck in it. Ask Nell Lowick to move hers.".
+  Objective lure_them when firstWater() and ducksRefused() and not ducksMoved(party) toward pond "Nell Lowick will not move her ducks. They would follow bread.".
+  Objective open_pond when firstWater() and ducksMoved(party) and not state(pocket_duchess, raised) toward pond "The ducks are off the Duchess's pocket. Raise the hatch.".
+  Objective take_up when free() and water(cut) >= 3 and not orchardHead(party) toward duchess "There are three lockfuls in the cut. Take the Mrs Applewhite up to the head basin.".
+  Objective ask_hands when handsNext() and not reeveHands(party) toward head "Without Edda Poll's plan the pockets stay shut. Ask in Upper Gaddow for hands to carry the shells up.".
+  Objective to_carry when aground() and reeveHands(party) and not nightOver() and not handCarried(party) toward duchess "The Wassail Society comes down to the bottom lock with barrows at five on Wassail Night. Be there to load them.".
+  Objective ask_low when lateNow() and not lowAgreed(party) toward perdita "The boat will not be up by midnight. Ask Perdita Quinnell whether the Orchard could go off where it lies.".
+  Objective board_out when free() and boardReady() and not knows(party, perdita_sight) toward perdita "It is ten o'clock. Tell Perdita Quinnell so.".
+  Objective light_trunk when free() and lightable() and not trunkLit(party) toward perdita "The Orchard goes up at ten on Wassail Night. Be with Perdita Quinnell when it does.".
+  Objective light_white when free() and trunkLit(party) and not whiteLit(party) toward perdita "The trunk is lit. The white shells are next.".
+  Objective light_red when free() and whiteLit(party) and not redLit(party) toward perdita "The white is up. The red apples are the last of it.".
+  Objective show_lamp when free() and redLit(party) and orchardHead(party) and reconciled(party) and not lampShown(party) toward head "Three keepers are watching the hill for a light. Show them the wharf lamp.".
+
+  Milestone m_deaf "learned Edda Poll's secret" worth 60 when knows(party, edda_deaf).
+  Milestone m_plan "had Cherrett's order for the pockets" worth 40 when knows(party, plan_known).
+  Milestone m_supper "sat the three keepers down at one table" worth 120 when reconciled(party) and supperSet(party).
+  Milestone m_water "found three lockfuls in a dry cut" worth 80 when water(cut) >= 3.
+  Milestone m_lamp "saved the Orchard from a horse-lamp" worth 40 when state(lamp, out) and not burnt(party).
+  Milestone m_sight "learned that Perdita Quinnell cannot see her board" worth 40 when knows(party, perdita_sight).
+  Milestone m_bray "kept the miller his roof" worth 30 when promiseKept(bray_roof).
 }

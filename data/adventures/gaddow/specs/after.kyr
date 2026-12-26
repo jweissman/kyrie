@@ -1,0 +1,36 @@
+// The days after: what Gaddow Steps comes to once its chapter has closed, in a world that goes on past it.
+Module gaddow_after "The Orchard on the Water, the days after" {
+  Spec noon "the day after, Gil stands at Edda Poll's window, and she opens at noon" seed gaddow in "after.campaign.json" from arrive {
+    Roll pass.
+    Play lamp, edda, betray, "=until nightOver() and hour(clock) >= 11".
+    Expect eddaBetrayed(party) and not eddaOpen(party).
+    Play "=until hour(clock) >= 12".
+    Expect reconciled(party) and eddaOpen(party).
+  }
+
+  Spec thrown "a company aboard at the spark is thrown clear onto the lock" seed gaddow in "after.campaign.json" from arrive {
+    Play ">deck", "=until burnt(party)".
+    Expect at(party, duchess).
+  }
+
+  Spec rains "by the end of the week the rains lift the boat that was left where it lay" seed gaddow in "after.campaign.json" from arrive {
+    Play lamp, ">duchess", "=until nightOver()".
+    Expect reached(e_without) and barge_low().
+    Play "=until barge_high()".
+    Expect at(perdita, head).
+  }
+
+  Spec secret "the secret kept, Edda Poll has her lock still once Wassail Night is over" seed gaddow in "after.campaign.json" from arrive {
+    Roll pass.
+    Play lamp, edda, "Tell Edda that nobody", ">duchess", "=until nightOver()".
+    Expect eddaPromised(party) and not eddaBetrayed(party).
+  }
+
+  Spec roofless "Orrin Bray, promised a tree over the head basin, has none to see when it is lit in the pound" seed gaddow in
+    "after.campaign.json" from arrive {
+    Roll pass.
+    Play lamp, board, "Ask Perdita why", ">duchess", "Ask Nell how the cut stands", ">deck", "Ask Perdita whether the Orchard could go off here".
+    Play ">mill", "Ask Orrin Bray about the leat", "Promise Orrin Bray", ">deck", ten, fire.
+    Expect promiseBroken(bray_roof).
+  }
+}

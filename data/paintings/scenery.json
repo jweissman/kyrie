@@ -172,7 +172,16 @@
     "longline__road": ["scene-sea-cliffs", "scene-seacoast-dusk", "scene-coast-fog", "scene-coast-rain"],
     "longline__slip": ["scene-coast-hamlet", "scene-seacoast-dusk", "scene-coast-fog", "scene-coast-rain"],
     "longline__launch": ["scene-seacoast", "scene-seacoast-dusk", "scene-coast-fog", "scene-coast-rain"],
-    "longline__ledge": ["scene-coast-cliffs-foot", "scene-seacoast-dusk", "scene-coast-fog", "scene-coast-rain"]
+    "longline__ledge": ["scene-coast-cliffs-foot", "scene-seacoast-dusk", "scene-coast-fog", "scene-coast-rain"],
+    "gaddow__road": ["scene-valley-road", "scene-river-vale-night", "scene-river-vale", "scene-great-oak-view-rain", "scene-great-oak-view-fog"],
+    "gaddow__duchess": ["scene-landing", "scene-river-vale-night", "scene-river-vale", "scene-staithe", "scene-town-waterside-fog"],
+    "gaddow__deck": ["scene-landing", "scene-harbor-dusk", "scene-staithe", "scene-town-waterside-fog"],
+    "gaddow__pond": "scene-valley-pond",
+    "gaddow__meg": ["scene-valley-river", "scene-river-vale-night", "scene-river-vale", "scene-great-oak-view-rain", "scene-great-oak-view-fog"],
+    "gaddow__nan": ["scene-hamlet", "scene-river-vale-night", "scene-river-vale", "scene-great-oak-view-rain", "scene-great-oak-view-fog"],
+    "gaddow__head": ["scene-valley-hamlet", "scene-valley-hamlet-night", "scene-town-waterside-rain", "scene-town-waterside-fog"],
+    "gaddow__mere": ["scene-lake-view", "scene-reed-ricks", "scene-reed-landing"],
+    "gaddow__mill": "scene-mill-floor"
   },
   "kinds": [
     {"kind": "throne", "words": ["throne", "throne-room"], "room": ["scene-cave-throne"]},

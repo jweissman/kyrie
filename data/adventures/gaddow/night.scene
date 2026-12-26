@@ -1,0 +1,48 @@
+---
+id: gaddow
+title: The Orchard on the Water
+---
+// The spark: a naked light over black powder and straw, till one o'clock on Wassail Day.
+EVENT spark heard within country when state(lamp, lit) and barge_low() and (wassail() and hour(clock) >= 13 or nightOver()) and not over()
+*There is a small, quite ordinary sound, like a mallet on a wet board. Then the Mrs Applewhite opens along her seam, and the Orchard goes up in the bottom pound, all of it at once, in daylight, where nobody can see its colours. Smoke stands over the Duchess till dusk.*
+(burnt) (Assert state(barge, gone).) (Assert state(lamp, out).) (Assert at(perdita, duchess_house).) (Assert at(tolly, duchess).)
+---
+// Nobody stays aboard a boat that has gone up.
+EVENT thrown when burnt(party) and at(party, deck)
+*The planks have gone from under you. You are on your back on the lock-side, wet through, with the horse going by.*
+(Assert strikes(orchard_fire, party).) (Assert at(party, duchess).)
+---
+EVENT midnight heard within country when nightOver() and not trunkLit(party) and not over()
+*The bell in Upper Gaddow strikes twelve, and nothing goes up.*
+(passed)
+---
+// Edda reads a mouth as far off as she can see it: the two of them are told on their own locks, under her window.
+EVENT seen_told heard within steps when eddaBetrayed(party) and not curtained(party)
+*Up the hill Edda Poll is standing at her window. She can read a mouth as far off as she can see one. She draws the curtain.*
+(curtained)
+---
+// The notes having gone, the other two come at two o'clock whether or not the company does.
+EVENT supper_without heard within country when keepersWait() and supperSet(party) and (day(clock) == supperDay(party) and hour(clock) >= 16 or day(clock) > supperDay(party))
+*Three hats hang on the pegs in Edda Poll's kitchen. She has told the other two herself, and they are still there.*
+(reconciled) (gilSoft) (nellSoft)
+---
+ENDING e_three: The Orchard in Bloom when firedHead(party) and reconciled(party) and not handCarried(party) and within(party, country)
+*The parish makes no sound at all. The last red apple goes out in the water, and three lamps stand on the dark hill, one above another. Perdita Quinnell, who cannot see the Orchard, can see them. She says so, to nobody, and nobody tells her it is not possible. In the spring the horn at Gaddow Steps is taken down and hung in the Duchess's kitchen, and the keepers go up and down the flight to each other's suppers by lamp-light, and are tiresome about it.*
+---
+ENDING e_two: The Orchard, and Two Lamps when firedHead(party) and not handCarried(party) and eddaBetrayed(party) and within(party, country)
+*The Orchard goes up the way Perdita made it, trunk, blossom, apples, and the parish stands under it with its cups. Down the hill a lamp shows at Long Meg, and another at the Duchess, in three counts, to the top of the flight. Old Nan's window is dark. In the morning Gil Darrick climbs to the top lock with his hat in his hands and stands at the window for a long time. The door does not open until noon. It opens on a woman who looks at his mouth and says, 'You were told, I suppose.' He says that he was. She sets a third place, and a fourth, and they sit down to it with nothing at all to say.*
+---
+ENDING e_apart: The Orchard, and Three Dark Doors when firedHead(party) and not handCarried(party) and not reconciled(party) and not eddaBetrayed(party) and within(party, country)
+*The Orchard goes up the way Perdita made it, and the parish stands under it with its cups. The lamps on the locks have been lit one after another, Long Meg's, the Duchess's, Old Nan's, with an hour between them, as they were last year. Nobody is surprised. Perdita Quinnell stands with her face turned to the sound, and is thanked by forty people for the best night of their lives. She says that she was glad to do it, and that she was not able to see the end. The keepers go back to their doors.*
+---
+ENDING e_bruised: The Orchard, Carried when firedHead(party) and handCarried(party) and within(party, country)
+*The Orchard blooms ragged over the head basin. The trunk is straight and the white is good, but a third of the red apples fail to rise and a dozen break low, in the reeds. Perdita Quinnell, who has known every shell by its weight, says nothing at all. The parish does not know. It carried a firework up a hill on its own two feet, and goes home talking of it, and on the way the Reeve takes off her ribbon and ties it on a barrow. The locks stand dry in the dark, one above another.*
+---
+ENDING e_glow: A Glow Over the Trees when firedLow(party) and within(party, country)
+*The whole tree goes up in the pound, below the hill, in four minutes. Upper Gaddow sees a glow over the trees and goes on with its song. Nell Lowick stands on her lock-beam and Gil Darrick on his, and Edda Poll is at her window. They watch a tree bloom over a ditch. Perdita Quinnell stands with her face up, and when the last of it goes out she says, 'There. That was a tree.' Canon the horse, on the towpath, is the only one who has not looked up.*
+---
+ENDING e_burnt: The Early Spring when burnt(party) and within(party, country)
+*There is no Orchard. On Wassail Night the parish of Upper Gaddow stands round the head basin, and sings its song, and goes home. Perdita Quinnell sits in Nell Lowick's kitchen with her feet in a bowl and her coat over a chair. Tolly was thrown clear. The horse swam. The pound at the Duchess is full of black water and the staves of a boat that was thirty years old and had never been late. All three keepers saw the smoke, each from a different door.*
+---
+ENDING e_without: Wassail Without when passed(party) and within(party, country)
+*Midnight goes by on Wassail Night with nothing over the head basin but the sky. The parish waits a little. The Reeve says that it is a pity, and starts the song. The Orchard lies where it lay, three hundred and six shells under sacking, and Perdita Quinnell sits with her hand on a tub and does not turn her head. By the end of the week it rains, and the mere fills, and the cut is high.*

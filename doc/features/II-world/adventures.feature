@@ -969,6 +969,11 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into longline by its sign on the green
 
+  Scenario: leads a life from the first town into gaddow by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into gaddow by its sign on the green
+
   Scenario: the hill is kept: two remember, Eluned reads the name, the valley answers
     Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is kept: two remember, Eluned reads the name, the valley answers
@@ -1068,6 +1073,86 @@ Feature: Adventures and their endings
   Scenario: the turn comes and goes with the Widow on the ground
     Spec: data/adventures/longline/specs/turn.kyr
     Test: the turn comes and goes with the Widow on the ground
+
+  Scenario: Edda Poll does not answer a knock, and opens to a face at the window
+    Spec: data/adventures/gaddow/specs/water.kyr
+    Test: Edda Poll does not answer a knock, and opens to a face at the window
+
+  Scenario: the flight tried with one lockful sinks back, and says how the cut stands
+    Spec: data/adventures/gaddow/specs/water.kyr
+    Test: the flight tried with one lockful sinks back, and says how the cut stands
+
+  Scenario: refused the key, the company has Bray's leat for a promise, and the Orchard is seen from his roof
+    Spec: data/adventures/gaddow/specs/water.kyr
+    Test: refused the key, the company has Bray's leat for a promise, and the Orchard is seen from his roof
+
+  Scenario: Bray's leat is bought for eight gold, and nobody is promised a roof
+    Spec: data/adventures/gaddow/specs/water.kyr
+    Test: Bray's leat is bought for eight gold, and nobody is promised a roof
+
+  Scenario: the key lifted, the ducks led off with bread and the secret kept: the Orchard goes up over three dark doors
+    Spec: data/adventures/gaddow/specs/water.kyr
+    Test: the key lifted, the ducks led off with bread and the secret kept: the Orchard goes up over three dark doors
+
+  Scenario: caught at the tin, the company has no key of Gil's asking, and Bray's gate is still to be had
+    Spec: data/adventures/gaddow/specs/water.kyr
+    Test: caught at the tin, the company has no key of Gil's asking, and Bray's gate is still to be had
+
+  Scenario: the keepers at one table, the pockets worked, the Orchard in bloom, and three lamps answered by hand
+    Spec: data/adventures/gaddow/specs/night.kyr
+    Test: the keepers at one table, the pockets worked, the Orchard in bloom, and three lamps answered by hand
+
+  Scenario: refused at the first asking, Edda Poll is brought round by three lamps the parish remembers
+    Spec: data/adventures/gaddow/specs/night.kyr
+    Test: refused at the first asking, Edda Poll is brought round by three lamps the parish remembers
+
+  Scenario: the notes carried and the table missed, the three of them sit down without the company
+    Spec: data/adventures/gaddow/specs/night.kyr
+    Test: the notes carried and the table missed, the three of them sit down without the company
+
+  Scenario: Edda Poll told of behind her back shuts her door, and two lamps are shown
+    Spec: data/adventures/gaddow/specs/night.kyr
+    Test: Edda Poll told of behind her back shuts her door, and two lamps are shown
+
+  Scenario: a company that never asked learns at the fuse-board that Perdita Quinnell cannot see it
+    Spec: data/adventures/gaddow/specs/night.kyr
+    Test: a company that never asked learns at the fuse-board that Perdita Quinnell cannot see it
+
+  Scenario: the parish carries the shells up the hill, and a third of the red apples fail
+    Spec: data/adventures/gaddow/specs/night.kyr
+    Test: the parish carries the shells up the hill, and a third of the red apples fail
+
+  Scenario: with no water, the Orchard is lit where she lies
+    Spec: data/adventures/gaddow/specs/night.kyr
+    Test: with no water, the Orchard is lit where she lies
+
+  Scenario: the lamp left lit burns the Orchard on the afternoon of Wassail Day
+    Spec: data/adventures/gaddow/specs/night.kyr
+    Test: the lamp left lit burns the Orchard on the afternoon of Wassail Day
+
+  Scenario: nothing done, midnight passes on Wassail Night
+    Spec: data/adventures/gaddow/specs/night.kyr
+    Test: nothing done, midnight passes on Wassail Night
+
+  Scenario: the day after, Gil stands at Edda Poll's window, and she opens at noon
+    Spec: data/adventures/gaddow/specs/after.kyr
+    Test: the day after, Gil stands at Edda Poll's window, and she opens at noon
+
+  Scenario: a company aboard at the spark is thrown clear onto the lock
+    Spec: data/adventures/gaddow/specs/after.kyr
+    Test: a company aboard at the spark is thrown clear onto the lock
+
+  Scenario: by the end of the week the rains lift the boat that was left where it lay
+    Spec: data/adventures/gaddow/specs/after.kyr
+    Test: by the end of the week the rains lift the boat that was left where it lay
+
+  Scenario: the secret kept, Edda Poll has her lock still once Wassail Night is over
+    Spec: data/adventures/gaddow/specs/after.kyr
+    Test: the secret kept, Edda Poll has her lock still once Wassail Night is over
+
+  Scenario: Orrin Bray, promised a tree over the head basin, has none to see when it is lit in the pound
+    Spec: data/adventures/gaddow/specs/after.kyr
+    Test: Orrin Bray, promised a tree over the head basin, has none to see when it is lit in the pound
 
   Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
     Spec: test/adventures-played-census-1.test.ts
@@ -1231,6 +1316,26 @@ Feature: Adventures and their endings
       missed; the journeys nobody had tried (you ride, Corvin rides, the decoy, no word sent) are its specs
     How: two interiors painted; a canon fact as Sallowfield's (data/imbar/events.kyr); the fire seen from the slip and
       the green
+    When: M22-beta, World
+
+  @OR-11756 @P3 @requirement
+  Scenario: The Orchard on the Water's thin parts: the same cut every time, no picture of its own, and Hessel not told
+    Wanted: The Orchard on the Water's thin parts. Nothing in it is drawn by the life: the same pocket is choked and the
+      same keeper is deaf each time it is met. Its flight is one act, where three locks are worked, and its water is a
+      count. It has no painting of its own; its places are shown by kind. What came of Wassail Night is told at the
+      country's inns and nowhere else: no fact of the canon holds it, and Hessel's Mrs Cherrett, whose letter Edda Poll
+      has not answered, hears nothing of what her husband told a girl of nine. Its pages have
+      not been looked at at 1280 and 390, and no person has played it | its friction.md (4be09b05e0,
+      adventure/gaddow-steps), integrated 26 December
+    Status: open (26 Dec): mended at integration: it was in no country, and is a province now, south, on heath, fell or
+      meadow, led to from the first town by a boy with paper squibs; its night is counted from the company's coming; a
+      refusal is remembered, and each has another way on; the three lamps the Reeve speaks of move Edda Poll to tell the
+      others herself, and at the end the player shows the wharf lamp and is answered; Bray's roof is a promise, kept or
+      broken; whoever is aboard at the spark is thrown clear; the notes carried and the table missed, the keepers sit
+      down without the company; the days after can be walked about in; the ways nobody had tried (Bray's leat bought or
+      promised, the key lifted, the ducks led off with bread, the parish's barrows) are its specs
+    How: the choked pocket and what ails the keeper drawn from a table (Deem); a painting of the flight; a canon fact as
+      Sallowfield's (data/imbar/events.kyr); a line of Mrs Cherrett's that asks after Edda Poll
     When: M22-beta, World
 
   @OR-11309 @P2 @requirement

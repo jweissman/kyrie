@@ -1,4 +1,10 @@
 Module gaddow "The Orchard on the Water" {
   // The country beyond a march of a generated world: the company that comes in by the road is the world's own.
   Entity party: group "Your company".
+  // What is said of Gaddow Steps in the country behind it: old news once Wassail Night is over, and by which way.
+  Entity word: fact "The talk of Gaddow Steps in the country behind it.".
+  Entity word_lamps: fact "That three lamps answered each other on Gaddow Steps.".
+  Entity word_low: fact "That the Orchard went up in the bottom pound.".
+  Entity word_burnt: fact "That the Mrs Applewhite blew up in daylight.".
+  Entity word_none: fact "That nothing went up on Wassail Night.".
 }

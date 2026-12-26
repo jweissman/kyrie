@@ -4,10 +4,9 @@
     "site.scene",
     "site.kyr",
     "people.scene",
-    "flight.kyr",
-    "acts.kyr",
-    "endings.kyr",
-    "placed.kyr"
+    "night.scene",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -24,11 +23,23 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_lamps",
+    "word_low",
+    "word_burnt",
+    "word_none"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_lamps",
+    "word_low",
+    "word_burnt",
+    "word_none"
+  ]
 }

@@ -1,0 +1,77 @@
+// Wassail Night: the keepers' table, the spark on the hatch, and the ways the Orchard is lit or is not.
+Module gaddow_night "The Orchard on the Water, the night" {
+  Spec bloom "the keepers at one table, the pockets worked, the Orchard in bloom, and three lamps answered by hand" seed gaddow from
+    arrive {
+    Roll pass.
+    Play lamp, board, edda, notes, supper.
+    Expect reconciled(party) and hour(clock) == 16.
+    Play pockets.
+    Expect water(cut) == 3.
+    Play flight.
+    Expect water(cut) == 0 and at(perdita, head).
+    Play ten, fire.
+    Expect not firedHead(party).
+    Play "Take the wharf lamp".
+    Expect reached(e_three).
+  }
+
+  Spec lamps "refused at the first asking, Edda Poll is brought round by three lamps the parish remembers" seed gaddow from arrive {
+    Roll pass.
+    Play lamp, board, edda.
+    Roll fail.
+    Play "Ask Edda to tell the others".
+    Expect not eddaWilling(party).
+    Play ">head", "Ask the Reeve about Wassail Night", "Ask the Reeve about the lamps", ">nan_kitchen", "Tell Edda that the parish remembers".
+    Expect eddaWilling(party).
+  }
+
+  Spec absent "the notes carried and the table missed, the three of them sit down without the company" seed gaddow from arrive {
+    Roll pass.
+    Play lamp, board, edda, notes, ">duchess", "=until hour(clock) >= 17".
+    Expect reconciled(party).
+  }
+
+  Spec betrayed "Edda Poll told of behind her back shuts her door, and two lamps are shown" seed gaddow from arrive {
+    Roll pass.
+    Play lamp, board, edda, betray.
+    Expect eddaBetrayed(party) and not eddaOpen(party).
+    Play pockets, flight, ten, fire.
+    Expect reached(e_two).
+  }
+
+  Spec taper "a company that never asked learns at the fuse-board that Perdita Quinnell cannot see it" seed gaddow from arrive {
+    Roll pass.
+    Play lamp, edda, notes, supper, pockets, flight, ten.
+    Expect no choice "Take the taper".
+    Play "Tell Perdita it is time".
+    Expect knows(party, perdita_sight).
+    Play fire, "Take the wharf lamp".
+    Expect reached(e_three).
+  }
+
+  Spec carried "the parish carries the shells up the hill, and a third of the red apples fail" seed gaddow from arrive {
+    Roll pass.
+    Play lamp, board, ">duchess", "Ask Nell how the cut stands", ">head", "Ask the Reeve for hands".
+    Play "=until wassail() and hour(clock) >= 12", ">duchess", "Wait for the Wassail Society".
+    Expect at(perdita, head) and hour(clock) == 22.
+    Play fire.
+    Expect reached(e_bruised).
+  }
+
+  Spec low "with no water, the Orchard is lit where she lies" seed gaddow from arrive {
+    Roll pass.
+    Play lamp, board, "Ask Perdita why", ">duchess", "Ask Nell how the cut stands", ">deck", "Ask Perdita whether the Orchard could go off here".
+    Play ten, fire.
+    Expect reached(e_glow).
+  }
+
+  Spec spark "the lamp left lit burns the Orchard on the afternoon of Wassail Day" seed gaddow from arrive {
+    Play "=until burnt(party)".
+    Expect hour(clock) == 13 and reached(e_burnt).
+  }
+
+  Spec without "nothing done, midnight passes on Wassail Night" seed gaddow from arrive {
+    Play lamp, "=until nightOver()".
+    Expect reached(e_without).
+  }
+}

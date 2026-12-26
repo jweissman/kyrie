@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "Gaddow Steps, and the days after",
+  "modules": [
+    { "id": "gaddow", "bundle": "../module.json", "chapter": true }
+  ],
+  "party": [
+    { "name": "Tester", "raceId": "elf", "classId": "ranger", "backgroundId": "hunter" }
+  ]
+}

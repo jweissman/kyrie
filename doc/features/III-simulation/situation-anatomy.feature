@@ -94,6 +94,24 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     How: DR-396; bricks as OR-11104's; who carries it out drawn as complications (own-kin's socket)
     When: M22-beta, World
 
+  @OR-11757 @P3 @requirement
+  Scenario: Two shapes from The Orchard on the Water written as bricks: a secret kept for a livelihood, and a thing due
+    Wanted: Two situations of The Orchard on the Water (data/adventures/gaddow) are whole without its canal, and are
+      named here to be written as bricks. A secret kept for a livelihood (a situation of livelihood; people.scene, Edda
+      Poll's kitchen): somebody hides a failing that would lose them their place, and others who do not know of it have
+      made a grievance out of what it caused; the company, once told, may keep it, bring them to tell it at their own
+      table, or tell it behind their back. Its sockets are the one who hides it, the failing and the place it would
+      cost, those with the grievance, and what each believes happened. A thing to be got up by an hour (a frame of
+      passage; site.scene and people.scene, the water): something heavy or breakable has to be somewhere by a set hour,
+      what would carry it is short by two parts of three, and several people each hold a part, with a price, a refusal
+      or a quarrel of their own; there is a worse way that wants none of them, and a way to do it where it lies. Its
+      sockets are the thing, the hour, the parts and who holds each. Acceptance: each a `.scene` of the library, met in a
+      generated country by a led life, the adventure's words fewer by what was distilled | The Orchard on the Water,
+      integrated 26 December
+    Status: open (26 Dec)
+    How: DR-396; bricks as OR-11104's; those who hold a part drawn as complications (own-kin's socket)
+    When: M22-beta, World
+
   @OR-11110
   Scenario: A brick is staged by name or by asking for any that fits, and its socket filled by a lesser one (OR-11110)
     Spec: test/small/bricks.test.ts

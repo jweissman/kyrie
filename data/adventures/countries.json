@@ -2222,6 +2222,64 @@
     "about": "the crooked stitch",
     "says": "'Pennow kites, from Skelling Head,' says {who}. 'Every one has a stitch wrong, and nobody there will say why. One goes out over the sea every dusk, on a mile of line.'"
    }
+  },
+  {
+   "id": "gaddow",
+   "province": true,
+   "late": true,
+   "bundle": "gaddow/placed.json",
+   "entry": "road",
+   "marker": "perdita",
+   "eponym": true,
+   "side": "south",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "heath",
+    "fell",
+    "meadow"
+   ],
+   "name": "the Gaddow cut",
+   "topic": "Gaddow Steps, where a boat of fireworks lies under three locks and there is no water to bring it up",
+   "terrain": "hills",
+   "rumour": "'South on the cut there is Gaddow Steps,' says {keeper}. 'It is three locks, and three keepers who have not spoken in eleven years. A boat of fireworks lies at the bottom one, with no water to bring it up.' {keeper} shrugs. 'Edda Poll keeps the top lock. The succession is open at Dun Rì, and the Ash has sent to ask her how many boats she can pass in a night.'",
+   "heard": "South on the cut lies Gaddow Steps, where a boat of fireworks waits under three locks and the three keepers have not spoken in eleven years. The Rì's succession is open, and the Ash has asked how many boats the locks can pass in a night.",
+   "skyline": "three white lock-gates one above another on a hill, and a parish hanging apple-boughs at the top of it",
+   "far": "three locks climb a hill, and their keepers do not speak",
+   "after": {
+    "talk": "The carters up from the Gaddow cut say a tree of fire stood over the head basin on Wassail Night for four minutes, and they are still arguing about the colour of the apples.",
+    "told": "{keeper} hears you out about the Orchard, and Perdita Quinnell, who made it and could not see it. 'Three winters,' {keeper} says, 'for four minutes.' {keeper} looks at the fire for a while. 'Well. I have baked bread for less.'",
+    "by": {
+     "lamps": {
+      "talk": "The carters up from the Gaddow cut say there was a tree of fire over the head basin on Wassail Night, and that when it was out three lamps answered each other down the hill.",
+      "told": "{keeper} hears you out about the three keepers. 'Eleven years,' {keeper} says, 'and it was that she could not hear.' {keeper} takes the lamp off its hook, covers it with a hand, and uncovers it, one, two, three."
+     },
+     "low": {
+      "talk": "The carters up from the Gaddow cut say the parish got a glow over the trees for its money this Wassail, and sang the song twice.",
+      "told": "{keeper} hears you out about the tree that was lit in a ditch. 'Who saw it?' {keeper} asks. You count them: three keepers, a boy and a horse. 'That is more than see most things,' {keeper} says."
+     },
+     "burnt": {
+      "talk": "The carters up from the Gaddow cut say a boat of fireworks went up at the bottom lock in broad daylight. It was heard at the mere.",
+      "told": "{keeper} hears you out about the boat. 'A lamp,' {keeper} says. 'On the hatch.' {keeper} gets up and shuts the glass of the one over the bar."
+     },
+     "none": {
+      "talk": "The carters up from the Gaddow cut say the parish stood round its basin till midnight on Wassail Night and nothing went up. The boat is still there.",
+      "told": "{keeper} hears you out about Wassail Night. 'Three hundred and six,' {keeper} says, 'and not one lit.' {keeper} asks whether they will keep till next year. You do not know."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A boy on {heart} is selling paper squibs from a tray. THE ORCHARD AT GADDOW STEPS ON WASSAIL NIGHT is printed on each, under a red tree.",
+    "ask": "innkeeper",
+    "about": "the paper squibs",
+    "says": "'From Gaddow Steps,' says {who}. 'Three locks on a canal, and three keepers who have not spoken in eleven years. There is a boat of fireworks at the bottom one, and no water to bring it up.'"
+   }
   }
  ]
 }

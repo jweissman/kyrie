@@ -1,0 +1,61 @@
+{
+  "arrive": [
+    ">duchess"
+  ],
+  "lamp": [
+    ">deck",
+    "Ask Tolly about the lamp",
+    "Ask Tolly to put the lamp out"
+  ],
+  "board": [
+    "Ask Perdita about the fireworks",
+    "Ask Perdita to show you the fuse-board"
+  ],
+  "edda": [
+    ">duchess",
+    "Ask Nell how the cut stands",
+    ">nan",
+    "Knock at Edda",
+    "Go round to the window",
+    ">nan_kitchen",
+    "Ask Edda whether she can hear",
+    "Ask Edda about the pockets"
+  ],
+  "notes": [
+    "Ask Edda to tell the others",
+    "Tell Edda you will carry"
+  ],
+  "supper": [
+    "=until hour(clock) >= 13",
+    "Wait for two o'clock"
+  ],
+  "betray": [
+    ">meg",
+    "Tell Gil that Edda",
+    ">duchess",
+    "Tell Nell that Edda"
+  ],
+  "pockets": [
+    ">meg",
+    "Ask Gil for the pocket-key",
+    ">meg_pocket",
+    "Cut the reeds",
+    ">duchess",
+    "Ask Nell to move the ducks",
+    ">pond",
+    "Raise the Duchess's pocket-hatch"
+  ],
+  "flight": [
+    ">duchess",
+    "Take the Mrs Applewhite up"
+  ],
+  "ten": [
+    "=until wassail() and hour(clock) >= 8",
+    "Sit with Perdita until ten"
+  ],
+  "fire": [
+    "Take the taper",
+    "Call the white",
+    "Call the red"
+  ]
+}

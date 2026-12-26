@@ -1,0 +1,51 @@
+// The water: three lockfuls out of a dry cut, and the three keepers it has to be asked of.
+Module gaddow_water "The Orchard on the Water, its water" {
+  Spec knock "Edda Poll does not answer a knock, and opens to a face at the window" seed gaddow from arrive {
+    Play ">nan", "Knock at Edda".
+    Expect not eddaOpen(party).
+    Play "Go round to the window".
+    Expect eddaOpen(party).
+  }
+
+  Spec dry "the flight tried with one lockful sinks back, and says how the cut stands" seed gaddow from arrive {
+    Play lamp, ">duchess", "Try the flight".
+    Expect knows(party, dry_cut) and barge_low().
+  }
+
+  Spec leat "refused the key, the company has Bray's leat for a promise, and the Orchard is seen from his roof" seed gaddow from arrive {
+    Roll pass.
+    Play lamp, board, edda, "Tell Edda that nobody".
+    Roll fail.
+    Play ">meg", "Ask Gil to lend you the pocket-key".
+    Expect not haveKey(party).
+    Play ">mill", "Ask Orrin Bray about the mere", "Ask Orrin Bray about the leat", "Promise Orrin Bray", "Raise the leat-gate".
+    Play ">duchess", "Ask Nell to move the ducks off".
+    Expect not ducksMoved(party).
+    Play ">pond", "Draw the ducks off", "Raise the Duchess's pocket-hatch".
+    Expect water(cut) == 3 and refusesService(nell, party).
+    Play ">duchess", "Say sorry to Nell".
+    Expect not refusesService(nell, party).
+    Play "Take the Mrs Applewhite up", ten, fire.
+    Expect reached(e_apart) and promiseKept(bray_roof).
+  }
+
+  Spec paid "Bray's leat is bought for eight gold, and nobody is promised a roof" seed gaddow from arrive {
+    Play lamp, ">mill", "Ask Orrin Bray about the mere", "Ask Orrin Bray about the leat", "Pay Orrin Bray", "Raise the leat-gate".
+    Expect water(cut) == 2 and not promiseMade(bray_roof).
+  }
+
+  Spec bread "the key lifted, the ducks led off with bread and the secret kept: the Orchard goes up over three dark doors" seed gaddow from
+    arrive {
+    Roll pass.
+    Play lamp, board, edda, "Tell Edda that nobody", ">meg_house", "Slip the pocket-key", ">meg_pocket", "Cut the reeds".
+    Play ">pond", "Draw the ducks off", "Raise the Duchess's pocket-hatch", flight, ten, fire.
+    Expect eddaPromised(party) and reached(e_apart).
+  }
+
+  Spec caught "caught at the tin, the company has no key of Gil's asking, and Bray's gate is still to be had" seed gaddow from arrive {
+    Roll fail.
+    Play ">meg_house", "Slip the pocket-key".
+    Expect gilCross(party) and not haveKey(party).
+    Expect no choice "Slip the pocket-key".
+  }
+}

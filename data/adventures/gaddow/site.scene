@@ -1,45 +1,104 @@
 ---
 id: gaddow
 title: The Orchard on the Water
-description: Gaddow Steps, a flight of three locks on Josiah Cherrett's Wem-side cut, on Wassail Night. A narrowboat of fireworks at the bottom, a parish at the top, a dry cut between them, and three lock-keepers who have not spoken in eleven years.
+description: Gaddow Steps, a flight of three locks on Josiah Cherrett's Wem-side cut, on the eve of Wassail Night. A narrowboat of fireworks at the bottom, a parish at the top, a dry cut between them, and three lock-keepers who have not spoken in eleven years.
 ---
 SITUATION road-scene at road
-*The towpath comes down a long field to a stone bridge, and past the bridge the cut begins: black water, a reed bank, and at the end of it, a gate. A hundred yards on, three more gates climb the hill one above another with their lamps unlit. On the near bank a narrowboat is moored with a barge-horse asleep on its feet beside her.*
+*The towpath comes down a long field to a stone bridge, and past the bridge the cut begins: black water, a reed bank, and at the end of it a gate. Beyond it more gates climb the hill, one above another, with their lamps unlit. On the near bank a barge-horse stands asleep on its feet.*
 ---
 SITUATION duchess-scene at duchess
-[id duchess_scene] *The Duchess is the lowest of the three locks, and the Mrs Applewhite lies in the pound under her gate. A chimney smokes in the keeper's house. The Duchess's pocket, the duck-pond beside her, is down a path to the east; above her on the hill is Long Meg.*
-[id duchess_lamp] [if lamp is lit] [as sign] *On the barge's hatch a boy sits with an open horse-lamp. The hatch under it is open.*
+[id duchess_scene] *The Duchess is the lowest of the three locks. A chimney smokes in the keeper's house. Her pocket, the duck-pond, is down a path beside her, and Long Meg is above her on the hill.*
+[id duchess_lamp] [when state(lamp, lit) and not over()] [as sign] [teaches lamp_seen] *On the hatch of the boat below the gate a boy sits by an open horse-lamp. The hatch is open under it.*
+> [id try_flight] [when dry() and not knows(actor, dry_cut)] Try the flight with what water there is
+*You fill the Duchess, and the boat rises a foot. The pound above sinks to its sill and stops. There is no more to come down, and she settles back.*
+(30 minutes) (learn dry_cut)
+> [id work_flight] [when barge_low() and water(cut) >= 3 and state(lamp, out) and not over()] Take the Mrs Applewhite up the flight
+*You go up with her. At every lock a keeper is at the paddles. The pound above empties as the one below it fills, and the Mrs Applewhite rises past each gate in her own time, black and wet, until the head basin is level with her gunwale and half the parish has come down to the wharf to look.*
+(3 hours) (Assert state(barge, high).) (orchardHead) (Set water(cut) to 0.) (Assert at(barge, head).) (Assert at(perdita, head).) (Assert at(tolly, head).) (Assert at(actor, head).)
+> [id carry_up] [when cartsHere(party) and reeveHands(actor) and dry() and wassail() and hour(clock) < 18] Wait for the Wassail Society, and carry the shells up by hand-cart
+*They come at five, forty of them, with barrows. It takes five hours. The shells go up in sacking, in tubs, and in the arms of people who have to be told every ten yards to walk. Perdita goes ahead of the first cart with her hand on the wall. You drop nothing yourself. You cannot answer for the other forty.*
+(Time until hour 22.) (orchardHead) (Assert handCarried(party).) (Assert at(perdita, head).) (Assert at(tolly, head).) (Assert at(actor, head).)
 ---
 SITUATION deck-scene at deck
-[id deck_scene] [if barge is low] *The Mrs Applewhite's hold is full to the beams, packed in straw: tubs of shells, tarred pipe, coils of fuse, and a plank board nailed with slates and tapers. Perdita Quint has a stool by the board and a lamp that is not lit.*
-[id deck_scene_high] [unless barge is low] *The Mrs Applewhite's hold has been opened to the sky: tubs of shells, tarred pipe, coils of fuse, and a plank board nailed with slates and tapers.*
+[id deck_scene] [when barge_low()] *The hold is full to the beams, packed in straw: tubs of shells, tarred pipe, coils of fuse, and a plank board nailed with slates and tapers. There is a stool by the board, and a lamp over it that is not lit.*
+[id deck_scene_high] [when barge_high()] *The hold has been opened to the sky, and the straw is bare where the tubs stood. A stool is still by the place where the fuse-board was.*
+> [id sit_deck] [when lowAgreed(actor) and barge_low() and wassail() and not nightOpen(party) and not over()] Sit with Perdita until ten
+*You sit on the cabin step. Perdita lays out the tapers by touch and says her numbers over under her breath. Twice she asks you the hour.*
+(Time until hour 22.) (learn orchard_known)
+---
+SITUATION house-scene at duchess_house
+*A low warm kitchen with a bucket of crusts by the door. Nineteen names are chalked on the wall over it, in order of rank, from Archbishop to Bursar.*
 ---
 SITUATION pond-scene at pond
-[id pond_scene] [unless pocket_duchess is raised] *A square pond, brown and still, with a sluice-gate on the side toward the lock, almost hidden by weed. Nineteen ducks. A board nailed to the fence says THE BISHOPS in a small hand, and under it, THE GATE IS NOT A STILE.*
-[id pond_scene_open] [if pocket_duchess is raised] *The pond is a hollow in the ground, with a shine of water in the bottom, and a sluice running out of it to the lock.*
+[id pond_scene] [when state(pocket_duchess, sealed)] *A square brown pond, with a sluice-gate on the side toward the lock, almost hidden by weed. A board nailed to the fence says THE BISHOPS in a small hand, and under it, THE GATE IS NOT A STILE.*
+[id pond_ducks] [when not ducksMoved(party)] *There are nineteen ducks on it.*
+[id pond_scene_open] [when state(pocket_duchess, raised)] *The pond is a hollow in the ground, with a shine of water in the bottom, and a sluice running out of it to the lock.*
+> [id lure_ducks] [when not ducksMoved(actor) and quantity(actor, rations) >= 1 and not over()] Draw the ducks off with a ration of bread
+*You break the bread and walk backward along the bank, and nineteen ducks come after you in a line, through the gate and into the lock reach. From the kitchen window Nell Lowick watches you do it.*
+(30 minutes) (ducksMoved) (Decrease quantity(actor, rations) by 1.) (Assert refusesService(nell, actor).)
+> [id open_duchess_pocket] [if you know plan_known] [when state(pocket_duchess, sealed) and ducksMoved(actor) and not over()] Raise the Duchess's pocket-hatch
+*The hatch is stiff, and then it is not. The pond runs out to the lock in a long brown rope, and the pound beside it rises a hand.*
+(30 minutes) (Assert state(pocket_duchess, raised).) (Increase water(cut) by 1.)
 ---
 SITUATION meg-scene at meg
-*Long Meg has a beam as long as a cart. The gate is painted white. A man in a leather apron sits on the beam with a clay pipe, looking at the hill and the lock above it as if they owed him money.*
+*Long Meg has a white gate, and a beam as long as a cart. A reed path goes off on one side of her, and the keeper's kitchen stands on the other.*
+[id meg_lamp] [when wassail() and dark() and not reconciled(party)] [as feature] *The lamp is lit at Long Meg. Old Nan and the Duchess are dark.*
+[id meg_lamps] [when wassail() and dark() and reconciled(party)] [as feature] *A lamp is lit at every lock on the hill, three of them, one above another.*
 ---
 SITUATION meg-pocket-scene at meg_pocket
-[id meg_pocket_scene] [unless pocket_meg is raised] *A pond of reeds, taller than a man, with a rusted iron hatch at the near end under a hasp. The reeds have grown thick enough that no one has looked at it in thirty years. A cast mark on the hatch reads J.C. NO. 2.*
-[id meg_pocket_open] [if pocket_meg is raised] *The reeds are cut and the pocket is full to its bank, quiet, with a hatch standing open on a clean iron sill.*
+[id meg_pocket_scene] [when state(pocket_meg, sealed)] *A pond of reeds, taller than a man, with a rusted iron hatch at the near end. Nobody has cut a way to it in thirty years. A cast mark on the hatch reads J.C. NO. 2.*
+[id meg_pocket_open] [when state(pocket_meg, raised)] *The reeds are cut, and water stands to the bank, quiet, above a clean iron sill.*
+> [id open_meg_pocket] [if you know plan_known] [when state(pocket_meg, sealed) and haveKey(actor) and not over()] Cut the reeds and raise the pocket-hatch
+*The hasp comes off with the brass key, and the hatch after an hour's work with a bar. When it lifts, the pocket begins to run into the lock beside it.*
+(90 minutes) (Assert state(pocket_meg, raised).) (Increase water(cut) by 1.)
 ---
 SITUATION meg-house-scene at meg_house
-*A kitchen with a settle, a barge-horn on a nail, a table with one plate and one chair, and a tobacco tin on the mantel with a key-ring tied round it with string.*
+*A kitchen with a settle, a barge-horn on a nail, and a table with one plate and one chair.*
+[id meg_tin] [when not haveKey(party) and not gilCross(party)] [as feature] *On the mantel is a tobacco tin with a brass key tied round it with string.*
+> [id filch_key] [when not haveKey(actor) and not gilCross(actor) and not gilSoft(actor) and not reconciled(actor)] Slip the pocket-key off Gil's tin
+*You lift the loop over the lip of the tin with two fingers, and walk out into the air with a brass key in your pocket.*
+(10 minutes) (check stealth fair) (haveKey)
+OTHERWISE:
+*A hinge sounds behind you. Gil Darrick stands in the door with his pipe in his hand. He looks at the tin, and at you. He puts the tin in his apron pocket and says nothing.*
+(gilCross)
 ---
 SITUATION nan-scene at nan
-[id nan_scene] *Old Nan is the top lock of the flight, with the head pound lying above it, calm and shallow and level with its sill. The keeper's house stands with its back to the pound. Its door is green. Beside it, an unlit lamp hangs from a bracket, and at the end of the house, behind a clean window, a woman sits at a table with a teapot.*
-[id nan_door] [unless eddaOpen] [as sign] *The door is shut. There is a brass knocker in the shape of a fish.*
+[id nan_scene] *Old Nan is the top lock of the flight, and the head pound lies above her, level with her sill. The keeper's house has a green door. An unlit lamp hangs on a bracket beside it, and at the end of the house, behind a clean window, a woman sits at a table with a teapot.*
+[id nan_door] [when not eddaOpen(party) and not eddaBetrayed(party)] [as sign] *The door is shut. It has a brass knocker in the shape of a fish.*
+[id nan_dark] [when eddaBetrayed(party)] [as sign] *The green door is shut, and the curtain is drawn across the window.*
+> [id knock_nan] [when not knocked(actor) and not eddaOpen(actor) and not eddaBetrayed(actor)] Knock at Edda Poll's door
+*The fish is cold and heavy. You knock four times and wait, and knock again. Nobody comes. In the window at the end of the house the woman pours her tea.*
+(5 minutes) (knocked)
+> [id show_yourself] [when not eddaOpen(actor) and not eddaBetrayed(actor) and (knocked(actor) or done(t_upstairs) or knows(actor, edda_deaf))] Go round to the window and let her see you
+*You go round the end of the house and stand at the window with your hands in sight. The woman raises her eyes to your mouth, and looks at it for some time. Then she gets up, goes to the green door, and opens it.*
+(10 minutes) (eddaOpen)
 ---
 SITUATION nan-kitchen-scene at nan_kitchen
-*The kitchen is scrubbed to the grain. A teapot and two cups, a slate, a clock, a barge-horn on a nail, and nothing out of place. On the inside of the green door, under three coats of paint, runs a faint pattern of lines and letters.*
+*The kitchen is scrubbed to the grain: a teapot and two cups, a slate, a clock, a barge-horn on a nail. On the inside of the green door, under three coats of paint, runs a faint pattern of lines and letters.*
+> [id supper] [when tableLaid(party) and supperToday() and not over()] Wait for two o'clock, and sit down to Edda Poll's table
+*At two the door opens and Gil Darrick comes in with his hat in his hand and his pipe in his pocket. Nell Lowick is behind him in her good coat, with mud on it. Neither looks at the other. Edda has laid three places and a fourth for you, and pours, and sits, and looks at the table.*
+EDDA. I cannot hear. I have not heard the horn since the flood. I did not say, because I would lose the lock.
+*Nobody speaks. The clock on the dresser is quite loud.*
+NELL (roughly). I called you nine times through that window.
+EDDA. I saw you. I thought you were at the kettle.
+*It is the stupidest thing anyone has said all day, and Gil laughs, and cannot stop, and Nell throws a spoon at him. By four they have settled it: no more horn, but a lamp, shown from lock to lock in three counts, for Edda to see. They have agreed on the water too, and on Cherrett's plan.*
+(Time until hour 16.) (Assert atTable(party).) (reconciled) (gilSoft) (nellSoft) (Retract refusesService(nell, actor).)
 ---
 SITUATION head-scene at head
-[id head_scene] *The head basin is a long stone pool with a wharf on the village side, and the village standing round it in its good coats. Boys have hung apple-boughs on the railings. There is a cider-cart under the lime tree, and no one in Upper Gaddow has yet looked at the sky with a feeling of confidence.*
+[id head_scene] *The head basin is a long stone pool with a wharf on the village side. Boys have hung apple-boughs on the railings, and there is a cider-cart under the lime tree.*
+[id head_shells] [when orchardHead(party) and not over()] [as sign] *The Orchard stands along the wharf in its tubs, under sacking, with four lanterns round the fuse-board.*
+> [id sit_head] [when orchardHead(actor) and wassail() and not nightOpen(party) and not over()] Sit with Perdita until ten
+*You sit on a tub beside her. The parish comes and goes with cider. She says her numbers over under her breath, and twice she asks you the hour.*
+(Time until hour 22.) (learn orchard_known)
+> [id answer_lamps] [when redLit(actor) and orchardHead(actor) and reconciled(actor) and not lampShown(actor)] Take the wharf lamp and show it down the hill, three counts
+*You lift the lamp off its hook, and cover it with your hat, and uncover it: one, two, three. The hill is dark. Then a light shows at Long Meg and goes out, one, two, three. A light at the Duchess, one, two, three. Edda Poll, at the top lock, has her lamp in both hands, and she answers last.*
+(5 minutes) (lampShown)
 ---
 SITUATION mere-scene at mere
-*The mere is a long shallow of reeds and mud with a stone sluice at one end, and a ring of dry ground where the water has been. A heron stands in the middle of it, in the open, as if it were a field.*
+*The mere is a long shallow of reeds and mud with a stone sluice at one end, and a ring of dry ground where the water has been. A heron stands in the middle of it.*
 ---
 SITUATION mill-scene at mill
-*A water-mill on a leat, its wheel at a stand, a miller's cat in the sun on the mill-race wall, and a flight of whitewashed steps up to a roof from which the whole of the cut could be seen.*
+*A water-mill with its wheel at a stand, a miller's cat on the wall of the race, and a flight of whitewashed steps up to a flat roof.*
+> [id open_leat] [when brayDeal(actor) and state(leat, sealed) and not over()] Raise the leat-gate
+*Orrin Bray puts his shoulder to the windlass with you. The gate comes up, and the leat begins to run, slowly at first, toward the head pound and the flight.*
+(30 minutes) (Assert state(leat, raised).) (Increase water(cut) by 1.)

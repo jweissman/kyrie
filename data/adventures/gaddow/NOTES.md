@@ -12,7 +12,7 @@ The author's path (doc/authoring/checklist.md), in this order:
   bin/kyrie inspect --why fact data/campaigns/gaddow.campaign.json "<fact>"   why is something so, or not?
   bin/kyrie reach data/campaigns/gaddow.campaign.json --detail   what does a curious player never reach?
   bin/kyrie voice repeats data/adventures/gaddow   which of your phrases come again and again?
-  bun test test/gaddow.test.ts   do its journeys play as written?
+  KYRIE_ADVENTURE=gaddow bun test test/adventures.test.ts   do its journeys play as written?
   bin/kyrie verify gaddow [--played "who, when, how far"]   all of it at once, before you hand it in
 People or scenes in files of their own, if you like: bin/kyrie new character <id> --in gaddow [--major|--companion|…], bin/kyrie new scene <id> --in gaddow.
 ```

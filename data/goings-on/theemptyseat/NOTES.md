@@ -127,6 +127,7 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | the Skirl — Gwenllian Rennick | Sings the wall's gate shut and open in two voices with her apprentice, so that it stands on the beat between them. If the Span gave under the wedding, she does not sing at all, and Corrie sings both parts flat. |
 | the Doon commote — Nest Hobday | Sets a cup before the empty chair for whoever is on no list, and reads the Ash's count of her sister's hill against it. If the hill was sealed off the Sheet, she sets the cup out all the same, and cannot say who told her to. |
 | the Skelling Shore — Ysolt Kestrow | Flies a kite over the walls with the wardens' order pinned to its line, and says who paid for forty of them and what they are to lift. If the Widow never flew, she brings the order and no kite, and will not say whose bridle it is. |
+| the Gaddow cut — Edda Poll | Sits across the hall from the whisperers and says aloud, for those who cannot hear them, what the Ash paid for forty boats and how many locks it bought. If the other two keepers were told her secret behind her back, she names Gil Darrick among the bought before she asks him, and he is not. |
 
 ### The second bell: the offer that almost works
 

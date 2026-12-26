@@ -1,0 +1,18 @@
+---
+id: gaddow
+title: The Orchard on the Water
+---
+EVENT word_old when over() and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_lamps_old when firedHead(party) and lampShown(party) and not stale(word_lamps)
+(Assert stale(word_lamps).)
+---
+EVENT word_low_old when firedLow(party) and not stale(word_low)
+(Assert stale(word_low).)
+---
+EVENT word_burnt_old when burnt(party) and not stale(word_burnt)
+(Assert stale(word_burnt).)
+---
+EVENT word_none_old when passed(party) and not stale(word_none)
+(Assert stale(word_none).)
