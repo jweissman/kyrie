@@ -759,6 +759,24 @@ Feature: Aims and the gold thread
     Test: leads to no room past what is beyond the company, and to whoever would come before any
     Sources: OR-11621; DR-423
 
+  Scenario: A snare on the way to a room of the site not yet seen is seen to safely, and the room led to after
+    Spec: test/small/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads to what is safely done at a snare on the way to such a room, and then into it
+    Sources: OR-11676; DR-423
+
+  Scenario: Of the other work a waiting company holds, the nearest to the aim that waits is led to first
+    Spec: test/small/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads to the other work that lies nearest the aim that waits, before any further off
+    Sources: OR-11676; DR-423
+
+  Scenario: A band that lets the company be shuts nothing of its site behind it
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads back in past a band that lets the company be, and nowhere past the same band where it does not
+    Sources: OR-11676
+
   Scenario: Before a way into what is beyond the company, the gold leads back to the rooms of the site not yet seen
     Spec: test/small/gold-site-rest.test.ts
     In: gold on through a site's rooms been to
@@ -800,6 +818,12 @@ Feature: Aims and the gold thread
     In: a bar on the aim's way
     Test: is said again up the stair and at the door as the water in the hall, and led back to once it has run down
     Sources: OR-11542
+
+  Scenario: A bar listened at and gone from still bars the way, and is not led straight back to
+    Spec: test/small/bar-said-again.test.ts
+    In: a bar on the aim's way
+    Test: stands when what was listened at is gone from, and is not led straight back to
+    Sources: OR-11708
 
   Scenario: The gold leads on to the rest of the site before a way in among what could end the company
     Spec: test/small/gold-site-rest.test.ts
