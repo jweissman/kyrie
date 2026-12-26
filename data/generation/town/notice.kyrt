@@ -98,7 +98,7 @@
   // level. Found (their chalk at {room}), it is a deed; left past two days, a shirking the board shows until paid off.
   Rule {t}_duty_call heard at {house} when rankIn(party, {t}_co) >= 2 and watch(clock) >= {t}_co_since(party) + 144 and not {t}_duty(party) says "'A party of ours is two days overdue in {levelname},' says {{keeper}}. 'Go down to {roomname} and see.'" said by {keeper} { Assert {t}_duty(party). Set {t}_duty_by(party) to watch(clock) + 288. }
   Objective {t}_duty_aim when {t}_duty(party) and not {t}_duty_met(party) and not {t}_co_shirked(party) toward {room} "Go down to {{room}} in {levelname}, for the party overdue.".
-  Rule {t}_duty_found when {t}_duty(party) and at(party, {room}) and not {t}_duty_met(party) says "Fresh chalk on the wall: the overdue party's mark, and an arrow up the way out. They came up another way." { Assert {t}_duty_met(party). }
+  Rule {t}_duty_found when {t}_duty(party) and at(party, {room}) and not {t}_duty_met(party) says "Fresh chalk on the wall: the overdue party's mark, and an arrow up the way out." { Assert {t}_duty_met(party). }
   Topic {t}_duty_report with {keeper} "Tell {{keeper}} the overdue party came up another way" when {t}_duty_met(actor) and not {t}_duty_told(actor) once {
     Says "'Then they owe you a drink,' says {{keeper}}, and chalks a mark by your name.".
     On discuss { Assert {t}_duty_told(actor). Increase deedsFor(actor, {t}_co) by 1. Retract {t}_co_shirked(actor). }
@@ -185,7 +185,7 @@
     Requires able(actor) and at(actor, site) and at(actor, {room}) and {t}_taken({j}) and not {t}_ledge_lit() and holding(actor, lamp_oil).
     Time 1.
     On success { Spend lamp_oil from actor. Assert {t}_ledge_lit(). Retract unlit({room}). Assert {t}_done({j}). }
-    Result "The lamp on its hook takes, and the ledge is lit.".
+    Result "The lamp takes, and the ledge is lit.".
   }
   Observe {j}_lamp_seen at {room} as fixture when {t}_ledge_lit() "The Company's lamp burns on its hook over the ledge.".
 --- mark
@@ -206,7 +206,7 @@
   // A tally-hand who went down and did not come up: their tally-stick found where they fell, brought back to the board.
   Kind {j}_stick_kind "{lostname}'s tally-stick" is gear worth 1 weighing 1 described "A hazel stick notched along one edge, {lostname}'s name cut in the other.".
   Discovery {j}_found "In the dust lies a notched hazel stick: {lostname}'s tally." {
-    Found by searching {room} "Your hand closes on a stick in the dust.".
+    Found by searching {room} "Your hand closes on a stick.".
   }
   Item {j}_stick "{lostname}'s tally-stick" is {j}_stick_kind at {room} hidden until {j}_found.
   // Held by the company (carries: this very stick, so that the aim reads it hidden in the dust, to be searched for).
@@ -272,9 +272,9 @@
   Rule {t}_stake_set when {t}_hail(party) and not {t}_stake(party) { Assert {t}_stake(party). Set {t}_stake_by(party) to watch(clock) + 432. Increase standingWith({keeper}, party) by 1. }
   // Told as met that he is not up, a company that means to go after him asks (OR-11923: his rescue had been its aim
   // before it had said a word).
-  Entity {t}_unup: fact "{lostname}'s party went down {stair}.".
+  Entity {t}_unup: fact "{lostname} is not up.".
   Topic {t}_stands with {keeper} "Ask {{keeper}} after {lostname}" when knows(actor, {t}_unup) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
-    Says "'He was to wait at the foot of {stair},' says {{keeper}}. 'The Company stands you one of two. {handname} to go down with you, or {priestname}'s blessing against the dead.'".
+    Says "'He was to wait at the foot of {stair},' says {{keeper}}. 'One of two: {handname} to go down with you, or {priestname}'s blessing against the dead.'".
     On discuss { Assert {t}_stood(actor). }
   }
   // Asked of her at the fire once the keeper has said what the Company stands (in the keeper's talk it had come after

@@ -1364,7 +1364,7 @@
     "test/small/care.test.ts": 739,
     "test/small/career-proof.test.ts": 2203,
     "test/small/carried-together.test.ts": 1892,
-    "test/small/catalog-port.test.ts": 419,
+    "test/small/catalog-port.test.ts": 700,
     "test/small/chance-retried.test.ts": 1126,
     "test/small/character-within-reach.test.ts": 1341,
     "test/small/charge-situated.test.ts": 270,
@@ -2972,7 +2972,6 @@
     "test/stage-ledger.test.ts": 900,
     "test/small/typed-placement.test.ts": 1070,
     "test/small/expedition-care.test.ts": 1300,
-    "test/small/host-heard-out.test.ts": 1400,
-    "test/small/kinds-joined-afresh.test.ts": 950
+    "test/small/host-heard-out.test.ts": 1400
   }
 }
