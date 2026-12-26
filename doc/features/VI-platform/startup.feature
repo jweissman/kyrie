@@ -1189,9 +1189,9 @@ Feature: Start-up and loading
       9.6 s and 158 to 217 MB kept; a second room in it 1.9 to 2.8 s and 33 to 62 MB; the process begun again 2.1 to 2.6 s
       and 96 to 144 MB; the page's start to its first frame 6.0 to 7.8 s, and a first act pressed there at once 0.4 to
       1.4 s more, the act itself (an hour, six watches) 0.11 to 0.14 of it. Asked for again in the second room: who comes
-      installed (0.8 to 1.3 s), the first frame (0.4 to 0.6), the room written, its module hashed (0.2); on a restart, the
-      room read and restored (1.2 to 1.4, the restore alone 36 to 50 in a hundred of it in every run) and the first frame
-      (0.7 to 1.1). On a1, kite and iscoed 1.4 to 2.2 s of the page's start is what it held back, made before the first
+      installed (0.8 to 1.3 s), the first frame (0.4 to 0.6), the room written and its module hashed (0.2 to 0.3 each); on
+      a restart, the room read and restored (1.2 to 1.4, the restore alone 36 to 50 in a hundred of the restart in every
+      run) and the first frame (0.7 to 1.1). On a1, kite and iscoed 1.4 to 2.2 s of the page's start is what it held back, made before the first
       frame all the same, since that frame reads it
     When: M22-beta, Instruments
 
