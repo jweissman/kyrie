@@ -677,7 +677,7 @@
     "test/hollins.test.ts": 118945,
     "test/holt-keep.test.ts": 7289,
     "test/homecoming.test.ts": 22453,
-    "test/ruins-answered.test.ts": 3200,
+    "test/ruins-answered.test.ts": 9000,
     "test/honest-catalog.test.ts": 397,
     "test/honest-start.test.ts": 78724,
     "test/host-transitions-golden.test.ts": 12150,
@@ -1639,7 +1639,7 @@
     "test/small/generation-setting.test.ts": 3886,
     "test/small/given-named.test.ts": 847,
     "test/small/given-remedy.test.ts": 745,
-    "test/small/given-what-is-wanted.test.ts": 1300,
+    "test/small/given-what-is-wanted.test.ts": 1700,
     "test/small/glyph-and-told-ground.test.ts": 346,
     "test/small/gnoll-incomers.test.ts": 2545,
     "test/small/goes-first.test.ts": 1424,
@@ -2976,6 +2976,7 @@
     "test/small/riddle-unanswered.test.ts": 1300,
     "test/worlds-apart-above.test.ts": 6000,
     "test/play-ruling.test.ts": 300,
-    "test/hosted-table.test.ts": 18000
+    "test/hosted-table.test.ts": 18000,
+    "test/small/aim-somebody-placed.test.ts": 1900
   }
 }

@@ -68,12 +68,10 @@ Module thrume "Thrume" {
   Discovery thrume_known "Thrume is not a mountain. It is a titan, sleeping, and the range is its body; the red salt is its blood. The giants of the Shoulder are its keepers, and the mine is a wound.".
   Relation saltReturned(group). Relation saltWanted(group).
   Event salt_given near rememberer when keeps(rememberer, ?s) and itemKind(?s, heart_salt)
-    "The Rememberer holds the red salt against her blind eyes, then against her cheek, as you would a sick child's forehead. 'Warm,' she says. 'He is warm. They have cut him to the blood.'" then {
-    Assert saltReturned(rememberer).
-  }
+    "The Rememberer holds the red salt against her blind eyes, then against her cheek, as you would a sick child's forehead. 'Warm,' she says. 'He is warm. They have cut him to the blood.'" then { Assert saltReturned(rememberer). }
   Discovery song_known "The keepers' song, as the Rememberer sang it: the names of the old ones, one by one, and Thrume's last. A song is a thing remembered by the living; nothing that eats forgetting can eat it.".
   // The thane: his terms, his ring, and the miners.
-  Relation sworn(group).
+  Relation sworn(group). Relation razed(place). Relation hurt(group).
   Kind keepers_ring "the keepers' ring, a band of grey stone the size of a hub" is treasure worth 0 weighing 2.
   Item thane_ring "the keepers' ring" is keepers_ring at limbo.
   Discovery sump_ladder "At the sump of the Number Four hangs a ladder that goes deeper than the miners ever went. They did not put it there." {
@@ -81,8 +79,6 @@ Module thrume "Thrume" {
     Found by searching vein_foot "A ladder of fine grey rope hangs out of a hole in the cave roof, swaying in the warm air. It goes up toward the workings.".
   }
   // Skarn throws down the thane if the hold is roused and blood is spilled; the young bloods go to war.
-  Relation razed(place).
-  Relation hurt(group).
   Objective free_miners when not freed(aud) and not razed(scree) toward pens "Forty miners are held in the Shoulder Hall, and the young bloods mean to kill them on the second night.".
   // What she keeps is told for what the miners found, which Aud Brenning hid (OR-12074): the aim had led back to her
   // with nothing in hand, and said that what it waited on was still to be found.
