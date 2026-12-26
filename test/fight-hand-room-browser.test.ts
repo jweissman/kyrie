@@ -13,8 +13,8 @@ import { SheetHour } from '../scripts/contact-sheet-hour';
 // with Flee faded under it … the game's most important page"): the rows seen whole, each inside the safe zone and
 // inside what the hand's own scroller shows, at a desk's 1280 by 800 and an upright tablet's 820 by 1180 all four of
 // the fight's kinds of move and more, on a phone's 390 by 844 three at least; the hand ending at the zone's foot
-// (OR-8297) is not paid for by rows out of view. The contact sheets' first fight (SheetHour: a1's warrior, the wolves
-// at the bailey, three of them on the field), its rows read as its picture is taken.
+// (OR-8297) is not paid for by rows out of view. The contact sheets' fight (SheetHour.toFight: two against three), its
+// rows read as its picture is taken.
 const rows = (page: Page) => page.locator('.fight .hand-menu > button').count();
 const whole = (page: Page) => page.evaluate(() => {
   const zone = innerHeight * 0.9, rows = [...document.querySelectorAll('.fight .hand-menu > button')];

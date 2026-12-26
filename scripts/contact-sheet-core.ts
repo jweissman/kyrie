@@ -45,7 +45,7 @@ export class SheetCore {
     await SheetCore.fight(page, d, cam, hour);
     await page.close();
   }
-  // The first fight the engine's leads go to, as the hour's walk finds it.
+  // The hour's stated fight.
   private static async fight(page: Page, d: MonoDriver, cam: SheetCamera, hour: SheetHour): Promise<void> {
     await cam.step('combat', 'A fight: the company to act', async () => {
       if (await page.locator('[data-action="trade-back"]').count()) { await d.click('[data-action="trade-back"]'); }

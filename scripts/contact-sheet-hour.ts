@@ -5,6 +5,7 @@ import { MonoDriver, type ChoiceShape } from '../test/support/mono-driver';
 import { LensPages } from '../test/support/lens-pages';
 import type { SheetCamera } from './contact-sheet-camera';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
+import { FightSave } from '../test/support/fight-save';
 import { PlacePages } from '../test/support/place-pages';
 import { Rail } from '../test/support/rail';
 
@@ -12,8 +13,8 @@ import { Rail } from '../test/support/rail';
 // Millholm's green and asked Bask the salter what the matter is, and broke on its first page once a1's life began
 // elsewhere): set out with the life creation offers, the first way the place offers taken, the lenses where they are
 // earned, the book's pages, the first person on offer talked with and a check among what can be said to them (else a
-// check offered where the company stands), its outcome told; a stall's goods where there is trade; the first fight
-// the ways lead to, its end and after; and the map where it is earned.
+// check offered where the company stands), its outcome told; a stall's goods where there is trade; a stated fight, its
+// end and after; and the map where it is earned.
 export class SheetHour {
   // A check's row, by the odds the engine words it with (ChoiceWording.chances): what a talk check is pictured by.
   static readonly check = /· (likely|an even chance|unlikely)\b/;
@@ -110,40 +111,17 @@ export class SheetHour {
     }
     return false;
   }
-  // The first fight the engine's leads go to, the company to act in it (the hour's walk and the core sheet's).
+  // A stated fight, two against three in the deep, the company to act in it (the hour's walk, the core sheet's and the
+  // hand's room): opened from its save, a candle lit, the band on them. It had been walked to by the page's leads, a
+  // score of steps, and found none once a lone traveller was led to town for company before Ironkeep's wolves.
   async toFight(): Promise<void> {
     const { page, d } = this;
-    const aim = (await d.offered()).find(c => c.id.startsWith('follow:'));
-    if (aim) { await d.pick(c => c.id === aim.id, aim.label); }
-    for (let n = 0; n < 20; n++) {
-      // A led act that opened a conversation (the map-maker's loft) is left, as a player leaves it, to go on.
-      await d.away();
-      const leave = (await d.offered()).find(c => /#leave$/.test(c.id) && !c.disabled);
-      if (leave) { await d.pick(c => c.id === leave.id, leave.label); }
-      const offered = await d.offered(), attack = offered.find(c => /\/0:Attack$/.test(c.id) && !c.disabled);
-      if (attack) {
-        await d.pick(c => c.id === attack.id, attack.label);
-        await page.waitForFunction(SheetHour.ours, null, { timeout: 30000 });
-        return;
-      }
-      const led = (await d.inspect()).glance?.acts.find(a => SheetHour.leads.includes(a.why)
-        && !this.visited.has(a.choice) && offered.some(c => c.id === a.choice));
-      if (led) {
-        this.visited.add(led.choice);
-        await d.pick(c => c.id === led.choice, led.choice);
-        await this.setOut();
-        continue;
-      }
-      await this.onward();
-    }
-    throw new Error('no fight within a score of steps');
-  }
-  // A journey led to is the map's, opened on where it goes (view:map): set out on, as a player does who asked for it.
-  private async setOut(): Promise<void> {
-    const { page, d } = this, go = '.plan [data-action="set-out"]';
-    if (!await page.locator('.field-land.board').count()) { return; }
-    await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 180000 });
-    if (await page.locator(go).count()) { await MonoDriver.press(page, go); await d.settle(); }
+    await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(await FightSave.text(2, 3))})`);
+    await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
+    await d.settle();
+    await d.pick(c => /^light:.*candle/.test(c.id), 'a candle');
+    await page.waitForSelector('.fight .hand-menu > *', { timeout: 30000 });
+    await page.waitForFunction(SheetHour.ours, null, { timeout: 30000 });
   }
   // Someone on offer who keeps a stall, talked with until the talk offers their goods: each person on offer in turn
   // (five at most, none twice), the talk's pages turned for its trade; where no one here keeps one, the first way on,
@@ -175,9 +153,7 @@ export class SheetHour {
     }
     return undefined;
   }
-  // The first fight the engine's leads go to: the aim taken up where one is offered, then at each place a fight row
-  // on offer taken, else the row the place leads with toward the aim or deeper in, else a way not yet gone by; a
-  // score of steps at most.
+  // The stated fight (toFight), from its threshold to its end.
   async fight(): Promise<void> {
     const { page, d, cam } = this;
     const found = await cam.step('threshold', 'A fight: at its threshold', () => this.toFight());
@@ -190,9 +166,6 @@ export class SheetHour {
     await cam.step('fight-end', "A fight's end", () => this.fought());
     await cam.step('after-fight', 'After the fight', () => d.pick(c => c.id === 'onward', 'go on'));
   }
-  // What the place leads with that goes on: the aim's next step, a way toward it, deeper into a site, on to somewhere
-  // not yet been (glance-types' Why).
-  static readonly leads = ['danger', 'advance', 'bound', 'named', 'toward', 'deeper', 'onward', 'leads'];
   // The next way the engine offers, not yet gone by (the first if all have been).
   private async onward(): Promise<void> {
     const ways = (await this.d.offered()).filter(c => /^(exit|travel):/.test(c.id) && !c.disabled);
