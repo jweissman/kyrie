@@ -66,7 +66,7 @@ Module trial "A neighbour on trial" {
     Tries looking.
   }
   Entity cord_known: fact "The cord tied round the sack by the lock-up's door is plaited three-ply, as a washing-line by the green is.".
-  Observe cord_read near evidence when tried(evidence, looking) and state(charge, pending) "Round the sack's neck is a cord plaited three-ply, an odd, careful way. You have seen it on a washing-line by the green." teaches cord_known.
+  Observe cord_read near evidence when tried(evidence, looking) and state(charge, pending) "The cord round the sack's neck is plaited three-ply, an odd, careful way, as a washing-line by the green is." teaches cord_known.
 
   // ── The accuser: shamed out of it ───────────────────────────────────────────────────────────────────────────────
   Relation withdrawn(group). Relation accuserDeaf(group).

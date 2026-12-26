@@ -356,27 +356,27 @@
     Result "‘Father walks again. Ask the keeper.’".
   }
   Topic mint_carrier with {t}_innkeeper "Ask about Senn’s notice" when knows(actor, mint_letter) and not mint_burial() once {
-    Says "‘Buried last week, back for wages. Senn’s tied him down. Ask the priest.’".
+    Says "‘We buried him last week, and he got up again for his wages. She has tied him to his cart. Ask the priest.’".
     On discuss { Assert knows(actor, mint_debt). }
   }
-  Entity mint_debt: fact "Beyond the Hall of Six, feed the king the carter’s penny.".
+  Entity mint_debt: fact "The dead carter walks until the penny with his face on it goes into the stone king’s mouth, down in the Mint.".
   Topic mint_advice with {t}_priest "Ask about burying the carter" when knows(actor, mint_debt) and not mint_burial() once {
-    Says "‘Use the black mouth’s cradle. Take his wife’s wand outside.’".
+    Says "‘They have struck his face on a penny. Roll it into the stone king’s mouth and he will lie still. His wife left a wand by the well: take it, it burns the dead.’".
     On discuss { Assert at(mint_light, {t}_green). Assert knows(actor, mint_debt). }
   }
   Item mint_light "the carter’s wand of First Light" is wand_of_first_light nowhere.
-  Observe mint_gift at {t}_green when at(mint_light, {t}_green) "Silver glints. The wand burns the dead.".
-  Observe mint_warning at mint_stone as fixture when not mint_alarm() "The Mint of the Dead. Turn back. Bring four to six adventurers of tenth level or higher. Enter and Orra sends troops to {town} in six hours.".
-  Observe mint_cart at mint_stone when not mint_freed() "Senn grapples a corpse. ‘His penny’s in the Court. Feed the king!’" teaches mint_debt.
-  Observe mint_law at mint_stone as sign when not mint_alarm() "Hourly a skeleton dog faces its portrait penny.".
+  Observe mint_gift at {t}_green when at(mint_light, {t}_green) "A silver wand lies by the well.".
+  Observe mint_warning at mint_stone as fixture when not mint_alarm() "The Mint of the Dead. Turn back, if you are fewer than four or below the tenth level. Go in, and Orra’s troops are in {town} within six hours.".
+  Observe mint_cart at mint_stone when not mint_freed() "A cart lies on its side. Senn, the carter’s daughter, holds down a struggling corpse. ‘It’s my father,’ she says. ‘They have his face on a penny in there. Put it in the stone king’s mouth!’" teaches mint_debt.
+  Observe mint_law at mint_stone as sign when not mint_alarm() "Once an hour a dog of bones comes up the road, and looks at its own face on a penny.".
   Relation mint_freed(). Relation mint_burial().
-  Action mint_erase "Feed the carter’s penny by cradle" at mint_6 {
+  Action mint_erase "Roll the carter’s penny into the king’s mouth" at mint_6 {
     Requires mint_1_solved() and mint_6_solved() and not mint_freed().
     Time 1.
     On success { Assert mint_freed(). }
-    Result "His face vanishes. Outside, an axle drops.".
+    Result "The penny is gone, and the face with it. Up on the road a body falls.".
   }
-  Observe mint_still at mint_stone when mint_freed() and not mint_burial() "The corpse stills. Senn offers a spade.".
+  Observe mint_still at mint_stone when mint_freed() and not mint_burial() "The corpse lies still. Senn holds out a spade.".
   Action mint_bury "Dig beside Senn" at mint_stone {
     Requires mint_freed() and not mint_burial().
     Time 60 minutes.

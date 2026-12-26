@@ -1,5 +1,5 @@
 Module ravine "Fallen into the ravine" {
-  Description "The ground gave way in the flank of the old House, and the company has fallen into the ravine it opened, beside another who fell with it, hurt. Five things are down there with it: a cave spider, a purse in the scree, numbers painted on the cut wall, the sheer wall itself, and a wheel of the House still turning in the dark. Teague, the salvager's partner, stands at the lip of the cut with the rope, and will not let it down until she gives up the House's copper. The way out is past him: talked, bought or tricked away from the rope, or come up to by the service ladder behind the wheel, through the House's levels.".
+  Description "The ground gave way in the flank of the old House, and the company has fallen into the ravine it opened, beside another who fell with it, hurt. Teague, the salvager's partner, stands at the lip with the rope, and will not let it down until she gives up the House's copper. The other way out is a service ladder behind the wheel.".
   Entity party: group "Your company".
   Place ravine "the ravine" is room.
   Place deep "the gallery" is room.

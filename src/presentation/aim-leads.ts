@@ -10,6 +10,7 @@ import { Undertakings } from './undertakings';
 import type { Screen } from './screen-types';
 import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';
+import { CompanySenses } from './company-senses';
 import { CampaignReading } from './campaign-reading';
 import { KnownWays } from './known-ways';
 import { Acts, Processes } from '../process';
@@ -66,7 +67,9 @@ export class AimLeads {
   static spent(campaign: CampaignView, screen: Screen, named: ReadonlySet<string>): Set<string> {
     const been = new Set(screen.map.filter(p => p.visited).map(p => p.id)), here = screen.place.id;
     // Only a place already left can be spent. No route or gate is needed to clear an unseen destination.
-    const visited = [...named].filter(id => id !== here && been.has(id));
+    // Nor where someone it names waits for something else first (waiting).
+    const visited = [...new Set([...named, ...this.waiting(campaign, named)])]
+      .filter(id => id !== here && been.has(id));
     if (!visited.length) { return new Set(); }
     // Never the place the aim's author says it is gone to by, while that is still to be taken: the rat-runs, been to
     // for the rats, are the way down to the old drain, and from the corn-merchant's nothing had been gold (the first
@@ -171,6 +174,19 @@ export class AimLeads {
     const w = campaign.world;
     return new Set([...named].filter(id => w.test(ModuleWriter.call('able', id)))
       .flatMap(id => CompanyRecall.where(campaign, id) ?? []));
+  }
+  // Where someone the aim names, who could further it, has nothing for it as things are, and is still where the company
+  // last saw them: the Rememberer at the giants' hearth, until she is brought the salt. The hall beside her had led in
+  // to her, and she back out (OR-12073). One gone unseen is still sought where they were, and one whom nothing is asked
+  // of (an aim to find them) is come to all the same.
+  static waiting(campaign: CampaignView, named: Iterable<string>): Set<string> {
+    const def = Undertakings.followed(campaign);
+    const seen = [...CompanySenses.standing(campaign, named)].flatMap(([at, ids]) =>
+      ids.filter(id => CompanyRecall.where(campaign, id) === at).map(id => [id, at] as const));
+    if (!def || !seen.length) { return new Set(); }
+    const acts = new Set(Processes.of(campaign, def).steps.map(s => s.act));
+    const could = new Set(campaign.module.actions.flatMap(a => a.speaker && acts.has(a.id) ? [a.speaker] : []));
+    return new Set(seen.flatMap(([id, at]) => could.has(id) && !this.there(campaign, at) ? [at] : []));
   }
   static there(campaign: CampaignView, place: string): boolean {
     const key = `${Undertakings.followed(campaign)?.id ?? ''}|${place}`;

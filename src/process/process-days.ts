@@ -34,7 +34,7 @@ export class ProcessDays {
   // Each act or rule that would end it, by what it wants that waits for an hour; none where one wants nothing that
   // does, or where it could end by what is learned or counted.
   private static read(module: Module, when: Predicate): Waited[] | undefined {
-    const parts = ProcessNeeds.parts(module, when), ends = parts.flatMap(p => p.kind === 'not' ? [p.value] : []);
+    const parts = ProcessNeeds.parts(module, when), ends = ProcessNeeds.ends(module, when);
     if (parts.some(p => p.kind !== 'not' && p.kind !== 'call')) { return undefined; }
     const ways = ends.flatMap(e => e.kind !== 'call' || e.name === 'knows' ? [[]] : this.makers(module, e)
       .map(m => this.waited(module, m)));

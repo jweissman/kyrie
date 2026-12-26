@@ -111,7 +111,7 @@
     Role "a boy down in the bracken with a hare in a snare" when not answered(party).
     Role "a thin boy with bracken in his hair". Ancestry {folk}. Peaceable. Pronouns he. Manner proud.
   }
-  Observe meeting near poacher when not answered(party) "A boy is kneeling in the bracken by the road. He has a hare in a wire snare. Up the road a man whistles twice and calls a dog. It is the gamekeeper, and the hare is his master's. If the keeper finds the boy with it, the boy will be taken for a poacher. The boy holds the hare against his chest and looks at you.".
+  Observe meeting near poacher when not answered(party) "A boy is kneeling in the bracken by the road with a hare in a wire snare. The gamekeeper whistles twice up the road, and the hare is his master's. The boy holds it against his chest and looks at you.".
   Entity hare_hidden: fact "On the way into {home} you stood in the road and talked the keeper past a poacher's boy.".
   Entity hare_given: fact "On the way into {home} you held a poacher's boy for the keeper, who paid you for it.".
   Entity hare_bought: fact "On the way into {home} you bought a snared hare off a poacher's boy, the keeper's whistle coming.".

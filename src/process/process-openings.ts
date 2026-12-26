@@ -46,9 +46,18 @@ export class ProcessOpenings {
     const waits = this.waits(at.module);
     if (!waits.length) { return []; }
     return ProcessMemo.of(at.module, key, () => {
-      const wanted = new Set(wants().map(p => JSON.stringify(p)));
-      return waits.filter(w => ProcessNeeds.parts(at.module, w.until).every(p => wanted.has(JSON.stringify(p))));
-    }).filter(w => !at.world.test(w.until)).map(w => ({ act: w.act, at: w.at }));
+      const wanted = wants();
+      return waits.filter(w => wanted.some(p => this.brings(w.until, p)));
+    }).filter(w => !at.world.test(w.until)).map(w => ({ act: w.act, at: w.at }))
+      .filter((w, n, all) => all.findIndex(x => x.act === w.act && x.at === w.at) === n);
+  }
+  // Whether one condition come about brings another with it: the same, a part of it, or either arm of what asks for
+  // one or the other (the valley is open on its day from six, or on every day once the week has come back to it).
+  private static brings(until: Predicate, want: Predicate): boolean {
+    if (JSON.stringify(until) === JSON.stringify(want)) { return true; }
+    if (want.kind === 'or') { return this.brings(until, want.left) || this.brings(until, want.right); }
+    if (want.kind === 'and') { return this.brings(until, want.left) && this.brings(until, want.right); }
+    return until.kind === 'and' && (this.brings(until.left, want) || this.brings(until.right, want));
   }
   // The acts that last until the clock comes round to something, each with what is not so while it can be done.
   private static waits(module: Module): (ProcessWait & { until: Predicate })[] {
@@ -75,7 +84,7 @@ export class ProcessOpenings {
   }
   // What a process wants to come about: what would end it, and all that a rule or an act making that so asks for.
   private static wants(module: Module, of: Objective): Predicate[] {
-    const ends = ProcessNeeds.parts(module, KyrObjectives.ending(of)).flatMap(p => p.kind === 'not' ? [p.value] : []);
+    const ends = ProcessNeeds.ends(module, KyrObjectives.ending(of));
     const by = [...(module.rules ?? []).map(r => ({ when: r.when, made: r.effects })),
       ...module.actions.map(a => ({ when: a.requires, made: a.success }))];
     return [...ends, ...by.filter(x => x.made.some(c => c.kind === 'assert'

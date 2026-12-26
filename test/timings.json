@@ -2926,6 +2926,7 @@
     "test/small/warned-in-other-words.test.ts": 1530,
     "test/small/cord-not-given-away.test.ts": 1270,
     "test/small/a-row-leaves.test.ts": 1350,
+    "test/small/aim-ended.test.ts": 4200,
     "test/mint.test.ts": 5460,
     "test/mint-hunts.test.ts": 8020,
     "test/mint-hexes.test.ts": 3830,
@@ -2960,7 +2961,10 @@
     "test/watch-unplayed.test.ts": 3700,
     "test/small/spectrum-unkept.test.ts": 570,
     "test/small/both-dresses.test.ts": 1015,
+    "test/small/condition-read-by-name.test.ts": 3700,
     "test/small/journey-round-a-foe.test.ts": 2400,
+    "test/small/road-people-after.test.ts": 6900,
+    "test/small/seen-in-joined-country.test.ts": 1950,
     "test/kept-apart.test.ts": 605,
     "test/room-country-lives.test.ts": 2020,
     "test/room-files.test.ts": 6910

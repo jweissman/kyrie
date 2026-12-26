@@ -1,3 +1,4 @@
+import { Beginnings } from './beginnings';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { VisitedPlaces } from './visited-places';
 import { EntityIndex, Spatial, type Entity, type Module, type WorldDelta, Delta } from 'kyr-lang';
@@ -80,6 +81,7 @@ export class CompanyRecall {
     if (!r || r.actor !== actor || log.length - 1 < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
       r = this.begun(campaign, actor); this.logs.set(log, kept = { r });
     }
+    this.joined(r, Beginnings.into(r.at, campaign.module));
     for (; r.read < log.length - 1; r.read++) { this.take(campaign, r, log[r.read]!); }
     r.last = log[r.read - 1];
     const last = log.at(-1), { module } = campaign;
@@ -95,9 +97,7 @@ export class CompanyRecall {
       lit: false, behind: [], acts: 0, stay: 0, idle: new Map(),
       failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
       recalled: new Map() };
-    for (const c of campaign.module.initial) {
-      if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
-    }
+    Beginnings.into(r.at, campaign.module);
     if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); this.sight(campaign, r); }
     return r;
   }
@@ -174,6 +174,11 @@ export class CompanyRecall {
   private static met(r: Read, place: string) {
     for (const id of this.missing(r, place)) { r.saw.delete(id); }
     for (const [id, at] of r.at) { if (at === place && id !== r.actor) { r.saw.set(id, place); } }
+  }
+  // Whoever begins where the company stands, in what has been taken up since it came there: seen there.
+  private static joined(r: Read, begun: readonly string[]) {
+    const here = r.at.get(r.actor);
+    for (const id of begun) { if (here && id !== r.actor && r.at.get(id) === here) { r.saw.set(id, here); } }
   }
   // Those beside the company where there is light to see them by: no unlit place, or a light with it (capable).
   private static sight(campaign: CampaignView, r: Read, delta?: WorldDelta) {

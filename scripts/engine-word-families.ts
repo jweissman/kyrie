@@ -203,7 +203,6 @@ export class EngineWordFamilies {
     ['src/session/travel.ts', /exec\(said\)/, 'shaping'],
     ['src/session/travel.ts', /An\?\|The\|You/, 'articles'],
     ['src/process/acts.ts', /ModuleWriter\.call/, 'world-query'],
-    ['src/process/process-steps.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/process/ways.ts', /siuo/, 'agreement'],
     ...EngineWordWide.reads,
   ];

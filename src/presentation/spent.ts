@@ -1,3 +1,4 @@
+import { Beginnings } from './beginnings';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { type Changed, type WorldDelta } from 'kyr-lang';
 import type { Candidate } from './promotion';
@@ -72,11 +73,9 @@ export class Spent {
     let r = this.logs.get(log);
     if (!r || r.actor !== actor || log.length < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
       r = { actor, read: 0, at: new Map(), done: new Map(), marks: new Map() };
-      for (const c of campaign.module.initial) {
-        if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
-      }
       this.logs.set(log, r);
     }
+    Beginnings.into(r.at, campaign.module);
     for (; r.read < log.length; r.read++) { this.take(r, log[r.read]!, campaign.changed(log[r.read]!)); }
     r.last = log[r.read - 1];
     return r;

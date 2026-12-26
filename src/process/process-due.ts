@@ -14,8 +14,7 @@ export class ProcessDues {
     return ProcessMemo.of(module, `due|${id}`, () => this.read(module, when));
   }
   private static read(module: Module, when: Predicate): ProcessDue | undefined {
-    const ends = ProcessNeeds.parts(module, when).flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value] : []);
-    const by = ends.map(c => this.making(module, c));
+    const by = ProcessNeeds.ends(module, when).map(p => p.kind === 'call' ? this.making(module, p) : undefined);
     if (!by.length || by.some(rules => !rules?.every(r => this.least(module, r.when, 'watch', 'clock').length))) {
       return undefined;
     }

@@ -1,3 +1,4 @@
+import { Beginnings } from './beginnings';
 import { PlayerRevision } from './player-revision';
 import { ToldPlaces, type CampaignEvent } from '../record';
 import type { CampaignView } from '../campaign-view';
@@ -23,14 +24,10 @@ export class VisitedPlaces {
     let t = PlayerRevision.keeping ? this.travels.get(log) : undefined;
     if (!t || t.actor !== actor || log.length < t.read || (t.read > 0 && log[t.read - 1] !== t.last)) {
       t = { actor, read: 0, at: new Map(), visited: new Set(), came: 0, told: new Map() };
-      for (const c of campaign.module.initial) {
-        if (c.kind !== 'assert' || c.call.name !== 'at') { continue; }
-        // Where everything starts, so that a ship that has not yet moved is somewhere (see aboard).
-        t.at.set(c.call.args[0]!, c.call.args[1]!);
-        if (c.call.args[0] === actor) { t.visited.add(c.call.args[1]!); }
-      }
       if (PlayerRevision.keeping) { this.travels.set(log, t); }
     }
+    // Where everything starts, so that a ship that has not yet moved is somewhere (see aboard).
+    if (Beginnings.into(t.at, campaign.module).includes(actor)) { t.visited.add(t.at.get(actor)!); }
     const decks = this.decks(campaign);
     for (; t.read < log.length; t.read++) {
       const delta = campaign.changed(log[t.read]!);
