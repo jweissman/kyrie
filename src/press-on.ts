@@ -92,10 +92,11 @@ export class PressOn {
       const meant = foe.windup ?? (pending.has(foe.id) ? state.intents?.[foe.id] : undefined);
       const ability = meant && battle.repertoire.find(a => a.id === meant.ability);
       if (!meant || !ability) { continue; }
+      const count = state.clock && !ability.windup ? (state.order ?? []).filter(id => id === foe.id).length : 1;
       const harm = PressOn.worst(foe, ability);
       for (const f of PressOn.reached(ability, meant.target, ours)) {
         const was = out.get(f.id), heavier = !was || harm > was.heaviest;
-        out.set(f.id, { harm: (was?.harm ?? 0) + harm, heaviest: heavier ? harm : was!.heaviest,
+        out.set(f.id, { harm: (was?.harm ?? 0) + harm * Math.max(1, count), heaviest: heavier ? harm : was!.heaviest,
           by: heavier ? foe.id : was!.by });
       }
     }

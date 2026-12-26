@@ -22,26 +22,31 @@ export class FightHand {
   static readonly more = 'hand:more';
   static readonly threshold = 'threshold';
   static readonly engage = 'hand:engage';
+  static readonly rounds = 'hand:rounds';
   // The kinds of move a hand opens, by section and as it says them.
   static readonly kinds: [string, string][] = [['abilities', 'Abilities'], ['spells', 'Spells'], ['carried', 'Items'],
     ['orders', 'Company orders'], ['other', 'Other']];
   static kindId(kind: string): string { return `hand:kind:${kind}`; }
   private static readonly arts = new Set(['abilities', 'spells'].map(k => FightHand.kindId(k)));
   // threshold: whether the fight stands at its threshold (CombatScreen.threshold), asked before the hand's first rows.
-  static of(sections: Section[], threshold = false): Hand {
-    const hand = this.hand(sections), at = threshold && this.opening(sections);
+  static of(sections: Section[], threshold = false, timed = false): Hand {
+    const hand = this.hand(sections, timed), at = threshold && this.opening(sections);
     return at ? { levels: { ...hand.levels, [this.threshold]: [at] }, opens: this.threshold } : hand;
   }
   // The fight's threshold (OR-10899, DR-378): Engage, which turns to the hand's first rows, and the way out; a call to
   // yield besides, where the foes themselves would hear one. None where there is no way out to choose.
   private static opening(sections: Section[]): HandPage | undefined {
     const flee = sections.flatMap(s => s.choices).find(c => c.id === 'ability:flee');
-    return flee && { title: '', rows: [{ id: this.engage, label: 'Engage', tone: 'ability' as const }, flee,
-      ...this.choices(sections, 'words')].slice(0, this.room), to: { [this.engage]: this.top } };
+    const active = this.choices(sections, 'tempo')[0];
+    const round = { id: this.rounds, label: 'Fight by rounds', tone: 'ability' as const };
+    return flee && { title: '', rows: [{ id: this.engage, label: 'Engage', tone: 'ability' as const,
+      ...active ? { command: active.command, note: active.label } : {} }, flee,
+      ...this.choices(sections, 'words'), ...active ? [round] : []].slice(0, this.room),
+    to: { [this.engage]: this.top, ...active ? { [this.rounds]: this.top } : {} } };
   }
-  private static hand(sections: Section[]): Hand {
+  private static hand(sections: Section[], timed: boolean): Hand {
     const strike = this.choices(sections, 'strike'), levels: Record<string, HandPage[]> = {};
-    const onward = this.choices(sections, 'onward')[0];
+    const onward = this.choices(sections, 'onward')[0] ?? this.choices(sections, 'clock')[0];
     const orders = this.choices(sections, 'orders');
     if (orders.length && !this.choices(sections, 'pace').length) {
       const flee = sections.flatMap(s => s.choices).filter(c => c.id === 'ability:flee');
@@ -66,8 +71,11 @@ export class FightHand {
     const named = this.own(sections).slice(0, Math.max(1, this.room - 2 - answer.length - out.length - on.length));
     const more = kinds.filter(k => k.moves.some(m => !named.includes(m))).map(k => ({ id: this.kindId(k.id),
       label: k.title, tone: 'ability' as const })), arts = more.filter(k => this.arts.has(k.id));
-    const all = [...strike.slice(0, 1), ...answer, ...named, ...out, ...on, ...arts, ...this.choices(sections, 'away'),
-      ...more.filter(k => !arts.includes(k)), ...this.choices(sections, 'words'), ...on.length ? [] : turn];
+    const ordersFirst = more.filter(k => timed && k.id === this.kindId('orders'));
+    const now = timed ? [...ordersFirst, ...out, ...on, ...named] : [...named, ...out, ...on];
+    const later = more.filter(k => !arts.includes(k) && !ordersFirst.includes(k));
+    const all = [...strike.slice(0, 1), ...answer, ...now, ...arts, ...this.choices(sections, 'away'),
+      ...later, ...this.choices(sections, 'words'), ...on.length ? [] : turn];
     if (all.length <= this.room) {
       levels[this.top] = [{ title: '', rows: all, to: turns }];
       this.kept(levels, kinds, this.top, all);

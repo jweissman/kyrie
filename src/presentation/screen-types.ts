@@ -461,6 +461,7 @@ export interface RegionChart {
     across?: Record<string, string> };
 }
 export interface CombatScreen {
+  time?: { beat: number; full: number; move: string; mark?: string; threat?: string; running?: true };
   company?: { direct: boolean; order: import('../model').CompanyOrder };
   turn: number; actor: string; actorName: string; ours: boolean; outcome: string | null;
   // The one who plays, by the fighter they are; and whose turn it is, in words ("Your turn", "The rat acts"), none
@@ -545,6 +546,7 @@ export interface CombatScreen {
   cost?: string[];
 }
 export interface CombatantRow extends Stands {
+  readiness?: { points: number; full: number; role: string };
   id: string; name: string; line: string; hp: number; maxHp: number; mana: number; maxMana: number;
   // line: what they are, where it is known and their name has not said it: "level 2 human thief" of the company,
   // "human warrior" of a foe.

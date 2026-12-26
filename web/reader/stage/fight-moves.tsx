@@ -71,7 +71,7 @@ export class FightMoves {
           // Engage begins the fight: a blow's mark, as an attack's row has (OR-10899).
           if (c.id === FightHand.engage) {
             return <ChoiceRow.Button key={c.id} className="move main" data={{ action: 'engage', choice: c.id }}
-              onClick={() => go(to)} plain="blow" label={c.label} />;
+              onClick={() => c.command ? app.choose(c) : go(to)} plain="blow" label={c.label} aside={c.note} />;
           }
           if (to) { return <FightMoves.KindRow key={c.id} row={c} to={to} go={go} />; }
           if (c.id === strike?.id) {
@@ -104,7 +104,8 @@ export class FightMoves {
   }
   // The hand as the engine asks it (Question.hand), else as the engine works it out from the fight's sections.
   static hand(app: ReaderApp): Hand {
-    return app.state.frame?.question?.hand ?? FightHand.of(app.menu.sections, !!app.state.frame?.combat?.threshold);
+    const frame = app.state.frame;
+    return frame?.question?.hand ?? FightHand.of(app.menu.sections, !!frame?.combat?.threshold, !!frame?.combat?.time);
   }
   // Whom to aim at, asked in place of the hand's rows (OR-1296; OR-116's targets beside the act had become a second
   // menu under the first): each the act's own target, with how likely it is, as well as the reticle on its card. The

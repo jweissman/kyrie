@@ -36,12 +36,12 @@ export class PlainBlows {
   }
   // A fight played out until nothing is left to do: the company's every turn its plain blow (plain), else as the game's
   // tactics choose; the foes each by the blow it has shown it means (Battle.chosen).
-  static fight(battle: Battle, company: ReadonlySet<string>, plain?: boolean): void {
+  static fight(battle: Battle, company: ReadonlySet<string>, plain?: boolean, order?: import('../model').CompanyOrder): void {
     for (let actor = battle.acting; actor; actor = battle.acting) {
       // A foe's blow is the one it means, most turns: what else it could do is not worked out to strike it.
       if (!company.has(actor)) { battle.step(battle.chosen()); continue; }
       const legal = battle.legalCommands(), blow = plain ? PlainBlows.turn(battle, legal) : undefined;
-      battle.step(blow ?? Tactics.choose(battle.view, battle.plain(legal)));
+      battle.step(blow ?? (battle.activeTime ? battle.chosen(order ?? 'strike') : Tactics.choose(battle.view, battle.plain(legal))));
     }
   }
 }

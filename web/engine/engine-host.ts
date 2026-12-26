@@ -8,7 +8,7 @@ import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { FictionalTime } from '../../src/time/fictional-time';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { ScreenModel } from '../../src/ui/screen-model'; import { CombatModel } from '../../src/ui/combat-model';
-import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing'; import { FightStopped } from '../../src/ui/fight-stopped';
+import { FightFlow } from './fight-flow'; import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing'; import { FightStopped } from '../../src/ui/fight-stopped';
 import type { Battle } from '../../src/battle'; import { Travel } from '../../src/session/travel';
 import type { Command } from '../../src/model';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -48,7 +48,8 @@ interface Context { said: string; move: boolean; named: boolean; way?: string; t
 // The engine's side of play. It holds the one PlaySession, carries out what the player chose, and answers with a
 // frame: everything the page draws. A fight pauses on each of the company's turns until the page sends a choice.
 export class EngineHost {
-  private readonly rehearsal = new EngineRehearsal();
+  private readonly rehearsal = new EngineRehearsal(() => this.saving(),
+    () => this.post({ kind: 'frame', frame: this.settled() }));
   // Whether a game is kept after each frame. A spec worker keeps none unless it proves keeping: each keying held its
   // world for seconds, and a spec of many lives piled them to some 3 GB (OR-7963; test/support/lean-caches).
   static keeps = true; private session?: PlaySession;
@@ -124,7 +125,9 @@ export class EngineHost {
       case 'perform': return this.turn && EngineAside.arms(this.session!, request.command) ? this.frame()
         : this.command(() => this.repeats.stale(request) ?? this.repeats.pressed(request)
           ?? this.whole(request.command));
-      case 'fight': this.pressing = !!request.through; this.fight(request.choice); return null;
+      case 'fight': if (!this.flow.held(request.choice, () => { this.pressing = false; this.post({ kind: 'frame', frame: this.frame() }); })) {
+        this.pressing = !!request.through; this.fight(request.choice);
+      } return null;
       case 'travel': return this.command(() => this.repeats.stale(request) ?? this.travel(request.destination));
       case 'plan': this.sought = request.destination; this.ahead();
         return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
@@ -272,7 +275,7 @@ export class EngineHost {
   // The game left for another: a fight of its that waits on the player is fought on by the game's tactics, so that its
   // command can end, and whatever it then does is written nowhere. The game begun or opened now.
   private abandon(): number {
-    const turn = this.turn; this.rehearsal.close();
+    const turn = this.turn; this.flow.clear(); this.rehearsal.close();
     this.turn = undefined; this.fought = undefined; this.busy = undefined; this.working = Promise.resolve();
     this.bound = undefined; this.last = undefined; this.aside.forget();
     if (turn) { turn.resolve(Tactics.choose(turn.battle.state, turn.battle.plain(turn.battle.legalCommands()))); }
@@ -367,16 +370,16 @@ export class EngineHost {
   // Pressed on to its end (the cold review's REV-16: a fight decided, then clicked through blow by blow): each turn of
   // the company's fought by its own tactics, until the fight ends or the engine's one rule stops it (see PressOn),
   // which says why (Pressing.halted).
-  private pressing = false; private readonly pressed = new Pressing();
+  private pressing = false; private readonly pressed = new Pressing(); private readonly flow = new FightFlow();
   readonly controller = (battle: Battle) => new Promise<Command>(resolve => {
     // A fight begins where the company now is (it may have just come there), not where the page last showed it.
     if (!this.opening.length) {
       this.opening = FightBegun.opening(this.session?.campaign, this.began, this.doing); this.screen = undefined;
     }
-    this.pressing ||= Foregone.met(battle);
+    this.pressing ||= !battle.activeTime && Foregone.met(battle);
     const pressed = this.pressed.next(battle, this.pressing, this.session && BandNames.of(this.session.campaign));
-    if (pressed.command) { resolve(pressed.command); return; }
-    this.pressing = false;
+    if (pressed.command && !battle.activeTime) { resolve(pressed.command); return; }
+    this.pressing = this.flow.next(battle, pressed.command, c => this.fight(c));
     this.turn = { battle, resolve }; this.fought = battle; this.post({ kind: 'frame', frame: this.frame() });
     this.underway.turned();
     // The fight's standing reckoned after the frame has gone (OR-1351), the frame sent again where it moved.
@@ -384,12 +387,9 @@ export class EngineHost {
   });
   // The companion's choice, as one of the commands the fight allows them now; none, and they fight on their own.
   // Whatever was armed in the turn is let go by it.
-  private fight(choice?: string) {
+  private fight(choice?: string | Command) {
     const turn = this.turn; if (!turn) { return; }
-    const [ability, target] = (choice ?? '').split('>'), battle = turn.battle, legal = battle.legalCommands();
-    const chosen = choice ? legal.find(c => c.actor === battle.state.actor && c.ability === ability
-      && (!target || c.target === target)) : Tactics.choose(battle.state, battle.plain(legal));
-    if (!chosen) { throw new Error('That is no longer possible.'); }
+    const chosen = typeof choice === 'object' ? choice : FightFlow.choice(turn.battle, choice);
     this.turn = undefined; this.session?.arm(undefined); turn.resolve(chosen);
   }
   // An act and its frame, one (ActWhole): where the frame cannot be built, the act is taken back whole. A journey's
@@ -529,7 +529,7 @@ export class EngineHost {
       // A fight that ended the story is held too, ahead of the end: the last act chosen in it had gone unseen, the
       // page turning to the end as it was struck (the cold playtest's "my last strike's result never shown": CMB-02).
       ...this.turn ? { combat: FightStopped.waits(CombatModel.build(this.turn.battle, BandNames.of(campaign), faces,
-        { said, quick: true }), this.turn.battle, this.pressed, BandNames.of(campaign)) }
+        { said, quick: true, moving: this.flow.running }), this.turn.battle, this.pressed, BandNames.of(campaign)) }
         : this.fought && this.told
           ? { combat: CombatModel.ended(this.fought, this.told.event.combat,
             { called: BandNames.of(campaign), faces, said }) } : {},

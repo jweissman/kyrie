@@ -18,6 +18,7 @@ export type Dated = Pick<CampaignState, 'calendar' | 'night' | 'canonless'>;
 export interface CampaignState {
   seed: string; world: WorldState; party: Fighter[]; creatures: Creature[];
   partyIds: string[]; inhabitants: Record<string, string[]>; elapsed: number; deadline: number;
+  dreamLessons?: string[];
   // Minutes spent since the last whole watch (less than ten): small actions take minutes, not watches.
   minutes?: number;
   // What rules with words for again the company has heard once (see RuleTelling.of).

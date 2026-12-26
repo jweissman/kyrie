@@ -188,6 +188,14 @@ export class HeavyBlow {
       return n + worth * whole * undone;
     }, 0));
   }
+  // A guard stands, over a companion or for oneself, until the guard's own next turn.
+  static standDown(guard: Fighter, fighters: Fighter[], context: EffectContext) {
+    for (const f of fighters) {
+      if (!f.statuses.some(s => HeavyBlow.guarding(s, guard))) { continue; }
+      f.statuses.filter(s => HeavyBlow.guarding(s, guard)).forEach(s => { s.remaining = 0; });
+      Effects.expire(f, s => HeavyBlow.guarding(s, guard), context);
+    }
+  }
   static guarding(s: Fighter['statuses'][number], guard: Fighter): boolean {
     const held = Effects.status(s.id);
     return s.by === guard.id && !!(held.guard ?? held.braces);

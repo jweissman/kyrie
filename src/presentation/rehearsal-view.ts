@@ -4,7 +4,13 @@ import type { CompanyOrder } from '../model';
 export interface RehearsalFighter {
   id: string; name: string; hp: number; maxHp: number; points: number; role: string; ours: boolean;
 }
+export interface DreamPage {
+  kind: 'memories' | 'opponent'; plate?: string | undefined; bout: number; revision: number; title: string; lines: string[];
+  rows: Choice[]; list?: number; running: false;
+}
+export type RehearsalPage = RehearsalView | DreamPage;
 export interface RehearsalView {
+  kind: 'bout'; opponent: string; study?: string; foresight?: string;
   bout: number; revision: number; title: string; order: CompanyOrder; tick: number; full: number; actor: string;
   fighters: RehearsalFighter[]; lines: string[]; rows: Choice[]; running: boolean;
   outcome?: string; costs?: string[]; list?: number;

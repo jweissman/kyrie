@@ -69,6 +69,8 @@ export class SheetCharacter {
     });
   }
   static async training(cam: SheetCamera, d: MonoDriver, caption: string) {
+    const first = d.page.locator('.members.roster > .act').first();
+    if (await first.count()) { await first.click(); await d.settle(); await this.still(d.page); }
     if (await d.page.locator('.sheet-menu [data-choice="spend"]').count()) {
       await cam.step('development', `Development, ${caption}`, () => d.click('.sheet-menu [data-choice="spend"]'));
       await d.key('Escape');
@@ -91,10 +93,17 @@ export class SheetCharacter {
       for (let i = 0; i < 5 && !await d.page.locator(door).count(); i++) { await d.click('.sheet-menu [data-choice="else"]'); }
       await d.click(door); await d.page.waitForSelector('.company-gallery'); await SheetCharacter.still(d.page);
     });
-    await cam.step('rehearsal', `The company holds the line against its doubles, ${caption}`, async () => {
+    await cam.step('memories', `The company's remembered opponents, ${caption}`, async () => {
+      await d.click('[data-choice="trial:memories"]'); await d.page.waitForSelector('[data-choice^="trial:foe:"]');
+    });
+    await cam.step('rehearsal', `The company rehearses the dragon in the drover’s account, ${caption}`, async () => {
+      await d.click('[data-choice="trial:foe:dragon/red_lineage"]');
       await d.click('[data-choice="trial:start-hold"]'); await d.page.waitForSelector('.trial-field');
       await d.click('[data-choice="trial:play"]'); await d.page.waitForSelector('.trial-exchanges li');
-      await d.click('[data-choice="trial:pause"]'); await d.page.waitForSelector('[data-choice="trial:play"]');
+      if (await d.page.locator('[data-choice="trial:pause"]').count()) {
+        await d.click('[data-choice="trial:pause"]');
+      }
+      await d.page.waitForSelector('[data-choice="trial:play"], [data-choice="trial:again"]');
     });
   }
   static async walk(run: SheetRun): Promise<void> {

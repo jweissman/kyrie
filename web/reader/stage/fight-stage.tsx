@@ -10,6 +10,7 @@ import { PageFrame } from '../page-frame';
 import { FightMoves, type Aiming } from './fight-moves';
 import { FightPlay } from './fight-play';
 import { FightAtThreshold } from './fight-at-threshold';
+import { FightMoment } from './fight-moment';
 import { FightCard } from './fight-card';
 import { FightWorn } from './fight-worn';
 import { Act } from './act';
@@ -30,7 +31,7 @@ export class FightStage {
   static View({ app }: { app: ReaderApp }) {
     const [engaged, engage] = useState(false), opens = FightMoves.hand(app).opens;
     return opens && !engaged ? <FightAtThreshold.View app={app} opens={opens} engage={() => { engage(true); }} />
-      : <FightStage.Fought app={app} across={engaged} />;
+      : <FightStage.Fought app={app} across={engaged || !!app.state.frame?.combat?.time} />;
   }
   // The acts and the sides each say when more of them lies below (see Scrolled).
   static Fought({ app, across }: { app: ReaderApp; across: boolean }) {
@@ -99,12 +100,12 @@ export class FightStage {
     // one card (FightCard); the telling under its own heading, which holds the way to the whole fight; whose
     // turn; the rows.
     return (
-      <PageFrame.View kind="fight" className={`fight${across ? ' across' : ''}${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''} layout-field${log ? ' reading' : ''}${asked.outcome ? ' ended' : ''}${beat ? ' playing' : ''}`}
+      <PageFrame.View kind="fight" className={`fight${asked.time ? ' active-time' : ''}${across ? ' across' : ''}${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''} layout-field${log ? ' reading' : ''}${asked.outcome ? ' ended' : ''}${beat ? ' playing' : ''}`}
         header={<div className="status">
           <p className="head-line"><FightStage.Head combat={combat} /><span className="sep" aria-hidden="true"> · </span>
             <span data-id="place">{Typography.curl(frame.screen.place.name)}</span></p>
-          <FightStage.Order order={combat.outcome ? [] : combat.order} /></div>}
-        narrative={<>{(combat.laws ?? []).map(l => <p key={l.name} className="law"><b>{l.name}.</b> {l.text}</p>)}
+          <FightStage.Order order={combat.outcome ? [] : combat.order} timed={!!asked.time} /></div>}
+        narrative={<>{asked.time && <FightMoment.View combat={asked} />}{(combat.laws ?? []).map(l => <p key={l.name} className="law"><b>{l.name}.</b> {l.text}</p>)}
         <div className="sides" ref={sides}>
           {/* The field of cards: the foes', and beside it the company's, by the one card (FightCard). */}
           <div className={`field${shake}`} ref={field}>
@@ -139,7 +140,7 @@ export class FightStage {
   // so that nothing under the head moves.
   // One line, however narrow the page: those who would wrap onto a second are not drawn, and the last drawn says more
   // follow (on a phone a band of three had wrapped the line, and everything under it moved down a line's height).
-  static Order({ order }: { order: readonly string[] }) {
+  static Order({ order, timed }: { order: readonly string[]; timed?: boolean }) {
     const list = useRef<HTMLOListElement>(null), names = order.join('\n');
     useLayoutEffect(() => {
       const ol = list.current;
@@ -149,7 +150,7 @@ export class FightStage {
       return seen.disconnect.bind(seen);
     }, [names]);
     return <p className="order-line" data-region="order">{order.length > 1 && <>
-      <span className="order-label">This round</span>
+      <span className="order-label">{timed ? 'Coming up' : 'This round'}</span>
       <ol className="order" ref={list} aria-label="Who acts this round, in turn">{order.map((n, i) => <li key={`${i}:${n}`}
         className={i ? undefined : 'next'}>{Typography.curl(Words.upper(n))}</li>)}</ol></>}</p>;
   }

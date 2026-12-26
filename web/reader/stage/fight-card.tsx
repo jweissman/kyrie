@@ -52,6 +52,9 @@ export class FightCard {
           {!foe && !out && <span className="points">{FightCard.points(f)}</span>}
         </div>
       </div>
+      {f.readiness && <span className="readiness" role="meter" aria-label={`${f.name} readiness`}
+        aria-valuenow={f.readiness.points} aria-valuemin={0} aria-valuemax={f.readiness.full}>
+        <i style={{ width: `${100 * f.readiness.points / f.readiness.full}%` }} /></span>}
       <FightCard.Shield fighter={f} />
       {/* The reticle over the card: the act's own target, drawn as every choice is (OR-94). */}
       {target && app && <Act.View choice={target} draw={Act.draw(app)} quiet variant="glyph" className="pick"

@@ -96,17 +96,8 @@ export class CommandCoordinator {
       while (!battle.state.outcome) {
         const actor = battle.state.combatants.find(f => f.id === battle.state.actor)!;
         const player = battle.playerControls(actor.id);
-        if (player && actor.summoner && !battle.company && battle.you && actor.team === 'fighters') {
-          CompanyFight.join(battle, new Set([battle.you]));
-        }
-        if (player && battle.company) { combat.push(await battle.company.advance(hands.fight, hands.kept)); continue; }
-        const chosen = player ? await hands.fight(battle) : battle.chosen();
-        if (!battle.legalCommands().some(c => c.actor === chosen.actor && c.ability === chosen.ability
-          && c.target === chosen.target)) {
-          throw new Error('Illegal combat command');
-        }
-        if (player) { combat.push({ ...chosen }); }
-        battle.step(chosen);
+        if (player) { combat.push(await CompanyFight.play(battle, hands.fight, hands.kept)); }
+        else { battle.step(battle.chosen()); }
       }
       barked.push(...CombatTelling.barks(battle.events, battle.state)); fights.push(battle);
     }));

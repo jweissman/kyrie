@@ -13,6 +13,7 @@ export class Digest {
       const part = `${c.id}:${c.state.hp}:${c.base.level}:${c.state.experience};`;
       for (let i = 0; i < part.length; i++) { hash = Math.imul(hash ^ part.charCodeAt(i), 16777619); }
     }
-    return `${campaign.world.key()}.${read.elapsed}.${(hash >>> 0).toString(36)}`;
+    const dreams = read.dreamLessons?.length ? '.' + read.dreamLessons.map(encodeURIComponent).join(',') : '';
+    return `${campaign.world.key()}.${read.elapsed}.${(hash >>> 0).toString(36)}${dreams}`;
   }
 }

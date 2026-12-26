@@ -32,7 +32,7 @@ export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bou
 
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
-type Place = ReturnType<typeof Environment.encounter> & { moment?: Moment; catalog: ItemCatalog };
+type Place = ReturnType<typeof Environment.encounter> & { moment?: Moment; activeTime?: boolean; order?: import('../model').CompanyOrder; catalog: ItemCatalog };
 // A fight to forecast: who would fight it and where, and what its forecast depends on (ForecastKey): its name and its
 // whole key written out, made once for it (each of up to 192 trials is kept by them).
 export interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; id: string; canon: string; place: Place }
@@ -260,8 +260,9 @@ export class DangerSense {
   // opens: seen as it began, the company strikes first.
   static of(battle: Battle): Reckoning {
     const set = this.joining(battle);
-    const reckoning = this.scope.foreseen.get(this.lineup(set.ours, set.foes)) ?? this.forecast(set);
-    this.lately.set(battle, reckoning);
+    const seen = battle.activeTime ? undefined : this.scope.foreseen.get(this.lineup(set.ours, set.foes));
+    const reckoning = seen ?? this.forecast(set);
+    this.lately.set(battle, { active: battle.activeTime, reckoning });
     return reckoning;
   }
   // The same read of the fight alone, never of what was told of it before: what a player who is not at the page decides
@@ -274,7 +275,9 @@ export class DangerSense {
     const { ours, foes } = this.fighters(battle);
     // On its own terms: a bout joined had been played out as a fight to the death, and said to be no bout (OR-10211).
     const terms = Object.keys(battle.terms).length ? { terms: battle.terms } : {};
-    const place = { laws: [], ...battle.opening ? { moment: battle.opening } : {}, ...terms, catalog: battle.catalog };
+    const clock = battle.activeTime ? { activeTime: true, order: battle.company?.order ?? 'strike' as const } : {};
+    const place = { laws: [], ...clock, ...battle.opening ? { moment: battle.opening } : {},
+      ...terms, catalog: battle.catalog };
     return this.sides(ours, foes, this.joined(battle), place);
   }
   // The reckoning of a fight as it stands where it is known already (foreseen, or played out before), else the one it
@@ -282,11 +285,13 @@ export class DangerSense {
   // after (OR-1351: some 85 ms of trials had stood between every blow and the frame answering it).
   static known(battle: Battle): { reckoning?: Reckoning; fresh: boolean } {
     const set = this.joining(battle), scope = this.scope;
-    const now = scope.foreseen.get(this.lineup(set.ours, set.foes)) ?? scope.reckoned.get(set.id, set.canon);
-    const reckoning = now ?? this.lately.get(battle);
+    const seen = battle.activeTime ? undefined : scope.foreseen.get(this.lineup(set.ours, set.foes));
+    const last = this.lately.get(battle);
+    const now = seen ?? scope.reckoned.get(set.id, set.canon);
+    const reckoning = now ?? (last?.active === battle.activeTime ? last.reckoning : undefined);
     return { ...reckoning ? { reckoning } : {}, fresh: !!now };
   }
-  private static readonly lately = new WeakMap<Battle, Reckoning>();
+  private static readonly lately = new WeakMap<Battle, { active: boolean; reckoning: Reckoning }>();
   // Reckoned after the moment (a host's frame already sent): moved is called where the reckoning is not the one known.
   // still: whether the fight is still the one the host waits on; one gone on from (its turn answered, the fight over, a
   // new game begun) is not reckoned again, its fighters let go of (a reckoning after it had thrown between commands).
@@ -463,7 +468,7 @@ export class DangerSense {
     // the company's tactics instead, two gnolls a warrior and her companion beat one time in two had been reckoned
     // "you would likely beat them" (OR-4290, the second descent's trials). The company by turns as the game's tactics
     // play it and by plain blows, as a player who only presses Attack does (PlainBlows: the careful readers' yard).
-    PlainBlows.fight(battle, new Set(ours.map(c => c.id)), plain);
+    PlainBlows.fight(battle, new Set(ours.map(c => c.id)), plain, place.order);
     return battle;
   }
   // The rounds a fight with a group would take, played out as the reckoning plays it (the same fighters as they stand,

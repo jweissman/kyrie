@@ -1,5 +1,5 @@
 import { RehearsalDesk } from './rehearsal-desk';
-import type { RehearsalView } from '../../src/presentation/rehearsal-view';
+import type { RehearsalPage } from '../../src/presentation/rehearsal-view';
 import { Followed } from './followed';
 import type { BookData } from '../../src/presentation/books';
 import { BooksSeasoned } from './books-seasoned';
@@ -118,7 +118,7 @@ export interface AppState {
   memorial?: import('../../src/memorial').Memorial;
   frame?: Frame; view: View; cursor: number; hovered?: string; member: string;
   // The page of the open sheet's own menu that is shown (SheetMenu, OR-8545): its first where none is said.
-  sheet?: string; trial?: RehearsalView;
+  sheet?: string; trial?: RehearsalPage;
   // The aim the player follows, chosen in the Notes (see Followed).
   // When the page of a new game's opening up came (its page and the opening itself are the engine's question:
   // OpeningQuestion, OR-2412), so that it is read before it is gone on from (see PrologueStage.next).
@@ -315,7 +315,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // Not kept (the browser's storage is full, or refused): the player is told, and given the save to take.
     else if (!this.state.unkept) { this.setState({ unkept: true }); }
   }
-  private built?: { frame?: Frame; view: View; open: string[]; member: string; sheet?: string; trial?: RehearsalView; menu: Menu };
+  private built?: { frame?: Frame; view: View; open: string[]; member: string; sheet?: string; trial?: RehearsalPage; menu: Menu };
   // What can be chosen now, drawn once for each frame, view, member and page shown and open choices:
   // the engine's question as it is (QuestionMenu.drawn, OR-2803: a talk's rows, the resting scene's, a fight's hand,
   // the pack and the company's pages), as every client has it.

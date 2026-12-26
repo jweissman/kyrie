@@ -1,3 +1,4 @@
+import { ReadyClock } from '../ready-clock';
 import { CompanyOrders } from '../company-orders';
 import type { ArenaAbility } from 'kyr-lang';
 import type { Command } from '../model';
@@ -8,7 +9,7 @@ export interface ActionChoice { ability: ArenaAbility; commands: Command[]; requ
 export class CombatChoices {
   static actions(legal: Command[], abilities: ArenaAbility[]): ActionChoice[] {
     const choices: ActionChoice[] = [];
-    const orders = CompanyOrders.powers.filter(a => legal.some(c => c.ability === a.id));
+    const orders = [...CompanyOrders.powers, ReadyClock.engage].filter(a => legal.some(c => c.ability === a.id));
     for (const ability of orders.length ? [...abilities, ...orders] : abilities) {
       const commands = legal.filter(command => command.ability === ability.id);
       if (!commands.length) { continue; }

@@ -6,6 +6,7 @@ import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import { CombatModel } from '../src/ui/combat-model';
 import { ChoiceList } from '../src/presentation/choice-list';
+import { FightFlow } from '../web/engine/fight-flow';
 import { FightHand } from '../src/frame/fight-hand';
 import { Tactics } from '../src/tactics';
 import type { Command, CompanyOrder, Fighter } from '../src/model';
@@ -205,5 +206,83 @@ describe('commanding a live company', () => {
     const replay = await run(played.commands);
     expect(replay.events).toEqual(played.events);
     expect(replay.commands).toEqual(played.commands);
+  });
+});
+
+describe('an active-time encounter', () => {
+  const crew = () => [
+    { ...Fight.content.character('cleric', 'kyr', 'fighters'), hp: 36, maxHp: 36, abilities: ['cure', 'defend'],
+      prepared: [['cure', 'cure']], ready: [['cure', 'cure']], maxSlots: [2], slots: [2], speed: 6 },
+    { ...Fight.content.character('warrior', 'lee', 'fighters'), hp: 12, maxHp: 32, abilities: ['guard'], speed: 2 },
+    { ...Fight.content.creature('wolf', 'wolf', 'goblins'), hp: 38, maxHp: 38, abilities: [], speed: 4 },
+  ];
+  function encounter(seed: string) {
+    const cast = crew(), store = new CreatureStore(ItemCatalog.canon, cast.map(f => CombatProjection.creature(f)));
+    const battle = Battle.encounter(store, cast.map(f => ({ creatureId: f.id, team: f.team })), { seed, moment: 'seen' });
+    battle.you = 'kyr'; battle.offerTime = true; battle.rights = new Set(['kyr']);
+    return { b: battle, store };
+  }
+  async function play(seed: string, order?: CompanyOrder, recorded?: Command[]) {
+    const { b, store } = encounter(seed), before = store.snapshot, commands: Command[] = [];
+    const acts = [];
+    while (b.acting) {
+      if (b.playerControls(b.acting)) {
+        const chosen = await CompanyFight.play(b, async battle => {
+          if (recorded) { return recorded[commands.length]!; }
+          const legal = battle.legalCommands(), tempo = legal.find(c => c.ability === 'engage_time');
+          return order && tempo ? tempo : legal.find(c => c.ability === `company_${order ?? 'strike'}`) ?? battle.chosen();
+        }, !!recorded);
+        commands.push(chosen);
+      } else { b.step(b.chosen()); }
+      if (b.view.clock) { acts.push({ actor: b.acting, at: b.view.clock.tick }); }
+    }
+    expect(store.snapshot).not.toEqual(before);
+    const result = { commands, acts, events: b.events, cost: store.snapshot.filter(f => f.id !== 'wolf')
+      .map(f => [f.state.hp, ...(f.state.slots ?? [])]) };
+    b.close(); return result;
+  }
+  it('engages through the threshold, holding the same ready fighter and offering real orders and a paused clock', async () => {
+    const { b, store } = encounter('stand'), actor = b.acting, before = store.snapshot;
+    await CompanyFight.play(b, async turn => {
+      const screen = CombatModel.build(turn, undefined, undefined, { quick: true });
+      const hand = FightHand.of(ChoiceList.combat(screen), true);
+      expect(hand.levels.threshold![0]!.rows[0]).toMatchObject({ id: 'hand:engage', command: 'engage_time>' });
+      return turn.legalCommands().find(c => c.ability === 'engage_time')!;
+    });
+    expect(b.acting).toBe(actor); expect(store.snapshot).toEqual(before);
+    const screen = CombatModel.build(b, undefined, undefined, { quick: true });
+    expect(screen.time!.move.length).toBeGreaterThan(0); expect(screen.threshold).toBeUndefined();
+    expect(screen.allies.find(c => c.id === actor)!.readiness!.points).toBe(screen.time!.full);
+    expect(screen.foes[0]!.readiness!.points).toBeLessThan(screen.time!.full);
+    const moving = CombatModel.build(b, undefined, undefined, { quick: true, moving: true });
+    expect(FightHand.of(ChoiceList.combat(moving)).levels.hand![0]!.rows.map(c => c.label)).toEqual(['Pause combat']);
+    const pace = new FightFlow(5), word = b.chosen(), tick = b.view.clock!.tick;
+    let moved = 0;
+    expect(pace.next(b, word, () => { moved++; })).toBe(true);
+    expect(pace.held('hold_time', () => undefined)).toBe(true);
+    await Bun.sleep(12);
+    expect(moved).toBe(0); expect(b.view.clock!.tick).toBe(tick);
+    pace.next(b, word, () => { moved++; }); await Bun.sleep(12); expect(moved).toBe(1);
+    b.close();
+  });
+  it('keeps ordinary transcripts in rounds and replays timed battles exactly, with different company costs on paired dice', async () => {
+    const legacy = await play('old');
+    expect(legacy.acts).toHaveLength(0);
+    const { b: ordinary, store } = encounter('old');
+    ordinary.offerTime = false; ordinary.rights = undefined;
+    while (ordinary.acting) { ordinary.step(ordinary.chosen()); }
+    expect(legacy.events).toEqual(ordinary.events);
+    expect(legacy.cost).toEqual(store.snapshot.filter(f => f.id !== 'wolf').map(f => [f.state.hp, ...(f.state.slots ?? [])]));
+    ordinary.close();
+    expect((await play('old', undefined, legacy.commands)).events).toEqual(legacy.events);
+    let different = 0;
+    for (const seed of ['morning', 'noon', 'vespers', 'night']) {
+      const strike = await play(seed, 'strike'), hold = await play(seed, 'hold');
+      expect(hold.commands[0]!.ability).toBe('engage_time');
+      expect((await play(seed, undefined, hold.commands)).events).toEqual(hold.events);
+      expect(hold.acts.map(a => a.at)).toEqual(hold.acts.map(a => a.at).sort((a, b) => a - b));
+      if (JSON.stringify(strike.cost) !== JSON.stringify(hold.cost)) { different++; }
+    }
+    expect(different).toBeGreaterThan(0);
   });
 });

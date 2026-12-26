@@ -109,7 +109,7 @@ export class MenuTree {
     const question = { ...menu ? { ...focused, ...this.rested(menu) } : focused, ...views.length ? { views } : {} };
     const fight = frame.combat && SheetTree.fight(frame.combat);
     const asked = !fight ? question
-      : { ...question, fight, hand: FightHand.of(fight.sections, !!frame.combat?.threshold) };
+      : { ...question, fight, hand: FightHand.of(fight.sections, !!frame.combat?.threshold, !!frame.combat?.time) };
     // The grave act chosen once, where it is still offered (OR-2802).
     const armed = ArmedRow.of(focus.armed, asked);
     return armed ? { ...asked, armed, ...asked.told ? { told: SceneTold.asking(asked.told, armed) } : {} } : asked;

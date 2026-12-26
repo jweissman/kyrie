@@ -1007,15 +1007,25 @@ Feature: Fights that cost
     Test: asks two things, Engage and the way out, and a third only where the foes would hear a call to yield
     Status: closed (28 Dec: DR-378)
 
-  Scenario: The company tries an order against its doubles without spending anything in play
+  Scenario: A creature known by report can teach a dream lesson before the company meets it
     Spec: test/small/hero-page.test.ts
     In: the hero page
-    Test: rehearses a mirror bout on the clock without changing the company or its save
+    Test: learns a reported opponent in a dream and keeps only its first lesson
+
+  Scenario: A victory in the physical glass admits the company’s doubles to rehearsal
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: unlocks the doubles only by winning the local glass and remembers the band from an ordinary fight
 
   Scenario: A hireling acts on a company order while a sworn ally may choose a personal move
     Spec: test/turn-structure.test.ts
     In: commanding a live company
     Test: gives the protagonist and a sworn ally their own blows and lets a hireling carry out the company order
+
+  Scenario: Engage starts the readiness clock and gives the company orders and a pause
+    Spec: test/turn-structure.test.ts
+    In: an active-time encounter
+    Test: engages through the threshold, holding the same ready fighter and offering real orders and a paused clock
 
   @OR-10930 @P2 @direction
   Scenario: A fight in active time, the company leaned by one order

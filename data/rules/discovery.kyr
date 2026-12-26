@@ -44,6 +44,10 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   Relation stale(fact).
   // Whoever is told of something has heard of it: a town's people, not the company (what it is told, it knows).
   Relation heardOf(group, entity).
+  // A witness can name a creature or a band in an account the listener keeps.
+  Relation tellsOfFoe(fact, entity).
+  Kind creaturekind.
+  Relation metReflection(group). Measure dreamExperience(group).
   // What was done in one place is heard of in the next. An author says a thing done is noised abroad: the fact of it, as
   // people tell it; the place it was done in, which it is asked after by; and whose talk it is (the inn's, the
   // counter's, the shrine's). A day after, whoever hears that talk where word goes to from there has heard of it: the

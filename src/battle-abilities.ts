@@ -1,5 +1,8 @@
 import type { ArenaAbility } from 'kyr-lang';
-import type { Command } from './model';
+import { Content } from './content';
+import { ItemCatalog } from './item-catalog';
+import { Parley } from './parley';
+import type { Command, Fighter } from './model';
 import { AbilityIndex } from './rules/ability-index';
 
 // A fight's abilities by id, each with its place in the fight's order, their ids once, and what each creature could do
@@ -11,6 +14,14 @@ export class BattleAbilities {
   readonly ids: string[];
   private readonly lists: Map<string, readonly ArenaAbility[]>;
   private readonly could = new Map<string, { key: string; commands: Command[] }>();
+  static for(supplied: ArenaAbility[], fighters: Fighter[]): ArenaAbility[] {
+    const base = Parley.worded(supplied === Content.abilities ? Content.abilities
+      : structuredClone(supplied));
+    const carried = [...new Map(fighters.flatMap(f => Object.keys(f.stock ?? {})
+      .map(id => [id, f] as const)))].filter(([id]) => !base.some(a => a.id === id))
+      .map(([id, f]) => structuredClone(ItemCatalog.fought(f, id)!));
+    return carried.length ? [...base, ...carried] : base;
+  }
   constructor(abilities: readonly ArenaAbility[]) {
     const index = AbilityIndex.of(abilities);
     this.byId = index.byId; this.ids = index.ids; this.lists = index.lists;

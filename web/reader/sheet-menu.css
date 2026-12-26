@@ -156,3 +156,10 @@
 @media (max-width: 1100px) {
   :root [data-sheet="rehearsal"]:has(.sheet-list) > .sheet-menu { max-height: 48dvh; }
 }
+.company-table[data-dream] .company-plate { --height: 124px; --portrait: 178px; }
+.trial-field .trial-study, .trial-field .trial-sight { margin-block: .7em; font: 500 var(--fs-body)/1.45 var(--told); }
+.trial-field .trial-sides { margin-block: .85rem 1rem; }
+.trial-field [data-ready] .trial-meter { outline: 1px solid var(--ink); outline-offset: 1px; }
+.dream-plate { display: block; width: min(100%, 28rem); height: clamp(100px, 24vh, 225px);
+  object-fit: contain; object-position: left center; margin: .75rem 0; }
+.trial-role { grid-column: 1 / -1; font: 400 .78rem/1.25 var(--do); color: var(--dim); }

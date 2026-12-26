@@ -141,7 +141,7 @@ describe('the rows of a page', () => {
     let last: Battle | undefined;
     await t.journey.fight('^Attack', b => { last = b; seen.push(CombatModel.build(b)); return PlaySession.auto(b); });
     seen.push(CombatModel.ended(last!, last!.events));
-    expect([...new Set(seen.map(s => s.whose))].sort()).toEqual(expect.arrayContaining(['Give the company its orders', 'Your turn']));
+    expect([...new Set(seen.map(s => s.whose))].sort()).toEqual(expect.arrayContaining(["Bran's turn", 'Your turn']));
     expect(seen[0]!.order).toEqual(expect.arrayContaining(['You', 'Bran']));
     expect(seen.at(-1)!.cost!.join(' ')).toMatch(/^You (\d+ of \d+|unhurt)/);
     expect(seen.flatMap(s => [s.whose, ...s.order, ...s.cost ?? [], ...s.foes.map(f => f.intent ?? '')])

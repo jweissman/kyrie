@@ -198,6 +198,7 @@
   }
   Observe {j}_mark_seen at {room} as fixture when {t}_marked({room}) "{coup}'s mark is chalked on the wall here.".
 --- slay
+  Initially Assert tellsOfFoe({j}, {band}).
   // A bounty on one band, by name: done when it is dead or driven off (a band that flees the fight is routed).
   Rule {j}_slain when (dead({band}) or routed({band})) and {t}_taken({j}) and not {t}_done({j}) { Assert {t}_done({j}). }
   Rule {j}_slain_before when (dead({band}) or routed({band})) and not {t}_taken({j}) and not {t}_done({j}) { Assert {t}_done({j}). }

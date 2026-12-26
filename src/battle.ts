@@ -24,7 +24,7 @@ export class Battle {
   private departed: Fighter[] = [];
   private abilities: ArenaAbility[]; private expressions: Expressions; private kit: BattleAbilities;
   private readonly options: FightOptions;
-  private readonly active?: { clock: ReadyClock; tactics: CompanyTactics };
+  private active?: { clock: ReadyClock; tactics: CompanyTactics };
   private content: Content; private order: string[] = []; private draws: BattleDraws;
   private cursor = 0; private turn = 1;
   private outcome: Outcome | null = null; private history: CombatEvent[] = [];
@@ -58,16 +58,9 @@ export class Battle {
     // The catalog's abilities are never changed, so a fight over them reads them as they are; others are copied. What
     // the company carries to use up is fought with as abilities of this fight's own (see ItemCatalog.stock).
     // And words, which every fight has, as it has waiting (see Parley).
-    const base = Parley.worded(scenario.abilities === Content.abilities ? Content.abilities
-      : structuredClone(scenario.abilities));
-    const carried = [...new Map(this.fighters.flatMap(f => Object.keys(f.stock ?? {})
-      .map(id => [id, f] as const)))].filter(([id]) => !base.some(a => a.id === id))
-      .map(([id, f]) => structuredClone(ItemCatalog.fought(f, id)!));
-    this.abilities = carried.length ? [...base, ...carried] : base; this.kit = new BattleAbilities(this.abilities);
-    if (scenario.activeTime) {
-      const tactics = new CompanyTactics(this.kit);
-      this.active = { tactics, clock: new ReadyClock(f => tactics.role(f)) };
-    }
+    this.abilities = BattleAbilities.for(scenario.abilities, this.fighters);
+    this.kit = new BattleAbilities(this.abilities);
+    if (scenario.activeTime) { this.active = CompanyTactics.timed(this.kit); }
     this.options = new FightOptions(this.kit);
     try { BattleRoll.validate(this.fighters, this.abilities); } catch (error) { this.lease?.release(); throw error; }
     // One of no campaign's (an arena's) is of the catalog's kinds alone; a campaign's is leased from its store.
@@ -84,6 +77,14 @@ export class Battle {
     for (const f of [...this.fighters]) { AbilityUse.hooks(f, 'onCombatStart', f, this.context(f)); }
     if (!this.outcome) { this.round(); this.startTurn(); }
     this.commit();
+  }
+  // A live encounter offers the tempo at its opening. A kept ordinary move still begins an ordinary fight.
+  offerTime = false; rights?: ReadonlySet<string>;
+  get activeTime(): boolean { return !!this.active; }
+  private beginTime(): CombatEvent[] {
+    this.active = CompanyTactics.timed(this.kit);
+    this.order = this.active.clock.engage(this.fighters, this.record, this.order, this.acting);
+    this.cursor = 0; this.kit.forget(); return [];
   }
   // What a fight is fought under that is not the fighters' own (the place's laws, a company's weariness, its
   // readiness for what it waited for) is held by the fight, and goes with it: it is never written back onto a
@@ -181,8 +182,12 @@ export class Battle {
   parley(): number { return Parley.odds(this.actor(), this.fighters, this.refused); }
   legalCommands(): Command[] {
     if (this.outcome) { return []; }
-    const own = this.impulse?.actor === this.acting ? [{ ...this.impulse }] : this.commandsFor(this.actor());
-    return this.company?.hand(own) ?? own;
+    const own = this.personal(), hand = this.company?.hand(own) ?? own;
+    return this.offerTime && this.playerControls(this.acting)
+      ? [...hand, { actor: this.acting, ability: ReadyClock.engage.id, target: this.acting }] : hand;
+  }
+  private personal(): Command[] {
+    return this.impulse?.actor === this.acting ? [{ ...this.impulse }] : this.commandsFor(this.actor());
   }
   // Orsino's control: the company commands its own unless they are turned (charmed); domination hands control to the
   // other side, so a dominated foe is the company's to command and a dominated companion is not.
@@ -202,10 +207,10 @@ export class Battle {
   // if it still can (its target may have fallen, or it may be compelled), and otherwise does the best it can.
   chosen(order?: CompanyOrder): Command {
     const actor = this.actor(), automatic = this.company?.automatic;
-    if (automatic) { return automatic; }
+    if (automatic && !order) { return automatic; }
     const tactics = this.active?.tactics ?? this.company?.using(order);
     if (tactics && actor.team === 'fighters' && this.playerControls(actor.id)) {
-      const legal = this.ungathered(this.plain(this.legalCommands()));
+      const legal = this.ungathered(this.plain(this.personal()));
       return tactics.choose(this.view, legal, order ?? this.company?.order ?? 'strike');
     }
     const intent = this.intents.get(actor.id);
@@ -223,15 +228,6 @@ export class Battle {
     const actor = this.fighters.find(f => f.id === legal[0]?.actor);
     const own = legal.filter(c => !actor?.stock?.[c.ability]);
     return own.length ? own : legal;
-  }
-  // A thing used up in the fight is gone from what its carrier has to use; the next of its kind is what is used after.
-  private spend(actor: Fighter, ability: string) {
-    const [used, ...rest] = actor.stock?.[ability] ?? [];
-    if (!used) { return; }
-    // A wand used is a charge gone from it, and only the last charge spends it.
-    (actor.spent ??= []).push(used); if (CombatProjection.discharge(actor, used)) { return; }
-    actor.stock![ability] = rest;
-    if (rest[0]) { actor.abilitySources![ability] = { ...actor.abilitySources![ability]!, id: rest[0] }; }
   }
   // Each creature on the other side decides what it means to do as the round begins, on what it can see then; the
   // company sees those intents and can answer them before they land. One winding up a blow means to land it.
@@ -271,11 +267,15 @@ export class Battle {
   step(command: Command): CombatEvent[] {
     if (!this.could(command)) { throw new Error('Illegal combat command'); }
     const actor = this.actor();
+    if (this.offerTime && this.playerControls(actor.id)) {
+      this.offerTime = false;
+      if (command.ability === ReadyClock.engage.id) { return this.beginTime(); }
+    }
     const ability = this.kit.take(command.ability)!; this.expressions.keyed(`${this.rounds}:${this.draws.of(actor.id)}`);
     const start = this.history.length;
     // A creature on the other side winds up a big blow before it lands: this turn it gathers itself.
     if (ability.windup && actor.team !== 'fighters' && !this.winding(actor, command)) {
-      actor.windup = { ...command };
+      actor.windup = { ...command }; this.active?.clock.gathered(actor, this.fighters);
       this.history.push({ type: 'windup', turn: this.turn, actor: actor.id, target: command.target,
         detail: Telegraph.gesture(actor, ability) });
       this.endTurn(actor);
@@ -290,7 +290,7 @@ export class Battle {
     if (actor.abilitySources?.[ability.id]) { context.source = actor.abilitySources[ability.id]; }
     AttackRoutine.strike(actor, ability.id, this.history, () => { AbilityUse.perform(ability, command.target,
       this.expressions, context); return (this.fighters.find(f => f.id === command.target)?.hp ?? 0) <= 0; });
-    this.spend(actor, ability.id);
+    CombatProjection.spend(actor, ability.id);
     for (const { foe, by } of HeavyBlow.goaded(this.fighters)) { HeavyBlow.lose(foe, this.kit, this.context(), by); }
     if (landing) { HeavyBlow.overreached(actor, start, this.context(actor)); }
     if (actor.team === 'fighters' && ability.effects.some(e => e.kind === 'flee') && !context.retreat) { this.held++; }
@@ -413,13 +413,16 @@ export class Battle {
   private others(f: Fighter): boolean {
     return this.fighters.some(x => x !== f && x.team === f.team && x.hp > 0 && x.summoner !== f.id);
   }
+  private waits(): boolean {
+    const f = this.actor(); return !f || f.hp === 0 || !!this.active?.clock.holds(f, this.fighters);
+  }
   private advance() {
     do {
       if (this.turn >= this.maxTurns) { this.finish('draw', 'turn-limit'); return; }
       this.cursor++;
       if (this.cursor >= this.order.length) { this.round(); }
       this.turn++;
-    } while (!this.actor() || this.actor().hp === 0);
+    } while (this.waits());
     this.startTurn();
   }
   // Combat.turn's start: cooldowns tick; a creature with noActions loses the turn.
@@ -433,7 +436,8 @@ export class Battle {
       // Its turn has come: what others laid on it tells on it now, and runs down from here.
       // And a barrier it put up is down (see Pools).
       for (const s of actor.statuses) { delete s.waits; delete s.barrier; }
-      this.standDown(actor);
+      this.active?.clock.called(actor.id);
+      HeavyBlow.standDown(actor, this.fighters, this.context());
       this.finishIfEliminated();
       if (this.outcome) { return; }
       if (actor.hp > 0 && !actor.statuses.some(s => Effects.skips(s.id))) {
@@ -449,15 +453,7 @@ export class Battle {
         this.cursor++;
         if (this.cursor >= this.order.length) { this.round(); }
         this.turn++;
-      } while (!this.actor() || this.actor().hp === 0);
-    }
-  }
-  // A guard stands, over a companion or for oneself, until the guard's own next turn.
-  private standDown(guard: Fighter) {
-    for (const f of this.fighters) {
-      if (!f.statuses.some(s => HeavyBlow.guarding(s, guard))) { continue; }
-      f.statuses.filter(s => HeavyBlow.guarding(s, guard)).forEach(s => { s.remaining = 0; });
-      Effects.expire(f, s => HeavyBlow.guarding(s, guard), this.context());
+      } while (this.waits());
     }
   }
   private finishIfEliminated() {

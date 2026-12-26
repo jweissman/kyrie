@@ -1,4 +1,4 @@
-import { World } from 'kyr-lang';
+import { World, ModuleWriter } from 'kyr-lang';
 import companies from '../../data/campaigns/companies.json';
 import { EngineHost } from '../../web/engine/engine-host';
 import { PlaySession } from '../../src/session/play-session';
@@ -61,7 +61,10 @@ export class CharacterCompanies {
         c.state.hp = Math.max(1, Math.floor(c.base.maxHp / 3));
         c.state.conditions = [...c.state.conditions, ...on.map(id => ({ id, remaining: 30, clock: 'world-time' as const }))];
       });
-      save.state.world = CreatureFacts.project(new World(save.module, save.state.world), save.definition!.actors,
+      let world = new World(save.module, save.state.world);
+      const report = world.related('tellsOfFoe').find(f => f.args[1] === 'red_dragon');
+      if (report) { world = world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', held.session.campaign.playerActor!, report.args[0]!) }]); }
+      save.state.world = CreatureFacts.project(world, save.definition!.actors,
         new CreatureStore(ItemCatalog.of(save.module.catalog), save.creatures)).snapshot;
       held.session = PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept);
     }

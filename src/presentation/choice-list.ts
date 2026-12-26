@@ -399,9 +399,9 @@ export class ChoiceList {
   static combat(c: CombatScreen): Section[] {
     // A fight that has ended is held on its page, how it ended and what it was worth, until the player goes on.
     if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: [this.onward] }]; }
-    if (!c.ours) { return []; }
+    if (!c.ours || c.time?.running) { return c.time?.running ? FightPace.held() : []; }
     const risen = FightStakes.risen(c.abilities);
-    const titles: Record<string, string> = { orders: 'Company orders', strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', abilities: 'Abilities', spells: 'Spells',
+    const titles: Record<string, string> = { tempo: 'Engage', orders: 'Company orders', strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', abilities: 'Abilities', spells: 'Spells',
       carried: 'What you carry', words: 'Words', other: 'Defend, wait or withdraw' }, dire = ['grave', 'deadly'];
     // A fight the company's blows barely bite, by the third round, offers its way out on the hand, saying why (out;
     // OR-1858: FightTurn); one reckoned grave or deadly among its other rows, not behind Other (away; OR-1391), its
@@ -432,7 +432,7 @@ export class ChoiceList {
   }
   private static readonly last = ['defend', 'wait', 'flee'];
   private static readonly kinds: Record<string, string> = { melee: 'strike', ranged: 'strike', demand: 'words',
-    company_strike: 'orders', company_hold: 'orders', defend: 'other', wait: 'other', flee: 'other' };
+    engage_time: 'tempo', company_strike: 'orders', company_hold: 'orders', defend: 'other', wait: 'other', flee: 'other' };
   private static readonly onward: Choice = { id: 'onward', label: 'Go on', tone: 'way' };
   private static kind(a: CombatScreen['abilities'][number]): string {
     return ChoiceList.kinds[a.id] ?? (a.carried !== undefined ? 'carried' : a.spell ? 'spells' : 'abilities');

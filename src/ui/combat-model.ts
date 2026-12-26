@@ -41,15 +41,17 @@ import { FightThreshold } from '../presentation/fight-threshold'; import { Fight
 // never in the telling. The company's own are shown by their portraits, and a foe who is someone by
 // their own likeness (faces, by id: CompanyPortraits, Portraits.foes), where they have one; a creature by its kind's
 // painting.
+interface FightViewOptions { said?: ReadonlyMap<string, string>; quick?: boolean; moving?: boolean }
 export class CombatModel {
   // said: the words each of the company is spoken of in (he, she, they), where the world says them (see Barks).
   // quick: the standing as it is known now (DangerSense.known), never played out here; the host's, which reckons it
   // after the frame has gone (OR-1351).
   static build(battle: Battle, called?: ReadonlyMap<string, string>, faces?: ReadonlyMap<string, Face>,
-    { said, quick = false }: { said?: ReadonlyMap<string, string>; quick?: boolean } = {}): CombatScreen {
+    { said, quick = false, moving = false }: FightViewOptions = {}): CombatScreen {
     const standing = battle.opening || battle.state.outcome ? undefined
       : quick ? DangerSense.known(battle).reckoning : DangerSense.of(battle);
-    const moment = battle.opening && !battle.state.outcome ? DangerSense.of(battle) : undefined;
+    const moment = battle.opening && !battle.state.outcome
+      ? quick && battle.activeTime ? DangerSense.known(battle).reckoning : DangerSense.of(battle) : undefined;
     const state = this.called(battle.state, called), actor = state.combatants.find(f => f.id === state.actor);
     const ours = !!actor && battle.playerControls(actor.id), portraits = PresentationResources.creaturePortraits();
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
@@ -99,8 +101,25 @@ export class CombatModel {
       exchanges: this.exchanged(battle, called, said),
       ...state.outcome ? { cost: this.cost(battle.events, state) } : {},
     };
+    return this.engaged(battle, state, screen, { moving, told });
+  }
+  private static engaged(battle: Battle, state: BattleState, screen: CombatScreen,
+    { moving, told }: { moving: boolean; told: ReadonlyMap<string, string> }): CombatScreen {
+    if (state.clock && !state.outcome) {
+      screen.time = { ...this.tempo(battle, state, screen, told), ...moving ? { running: true } : {} }; return screen;
+    }
     const threshold = FightThreshold.of(screen);
     return threshold ? { ...screen, threshold } : screen;
+  }
+  private static tempo(battle: Battle, state: BattleState, screen: CombatScreen,
+    told: ReadonlyMap<string, string>): NonNullable<CombatScreen['time']> {
+    const move = battle.chosen(battle.company?.order ?? 'strike'), ability = battle.repertoire.find(a => a.id === move.ability);
+    const target = state.combatants.find(f => f.id === move.target);
+    const threat = (state.order ?? []).map(id => screen.foes.find(f => f.id === id && f.intent)).find(f => f);
+    const name = ability ? this.named(ability, state.combatants.find(f => f.id === state.actor)) : move.ability;
+    return { beat: state.clock!.tick, full: state.clock!.full, move: name,
+      ...target && target.id !== state.actor ? { mark: target.id === state.you ? 'you' : told.get(target.id) ?? target.name } : {},
+      ...threat ? { threat: threat.id } : {} };
   }
   // The face of one of a people who came at a foe's call (Summoning.calls), whom the world holds nowhere: of their
   // people and calling, as the company's own are, and nobody's here already; none where nobody here has one.
@@ -227,8 +246,9 @@ export class CombatModel {
   private static row(catalog: ItemCatalog, f: BattleState['combatants'][number], state: BattleState,
     { face, told, yielded }: { face?: Face | undefined; told: ReadonlyMap<string, string>; yielded?: boolean }):
     CombatantRow {
-    const apart = told.get(f.id);
+    const apart = told.get(f.id), meter = state.clock?.fighters.find(m => m.id === f.id);
     return { id: f.id, name: f.name, ...apart && apart !== f.name ? { told: apart } : {},
+      ...meter ? { readiness: { points: meter.points, full: state.clock!.full, role: meter.role } } : {},
       line: this.what(catalog, f), hp: f.hp, maxHp: f.maxHp,
       mana: f.mana, maxMana: f.maxMana, ...(f.maxSlots ? { slots: [...f.slots ?? []], maxSlots: [...f.maxSlots] } : {}),
       // Nothing of the fallen: what they were under is over.

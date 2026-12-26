@@ -1,3 +1,4 @@
+import { ReadyClock } from './ready-clock';
 import { CompanyOrders } from './company-orders';
 import { RuleConstants } from './ports/rule-constants';
 import { AbilityUse } from './ability-use';
@@ -174,6 +175,7 @@ export class Tactics {
       || (e.kind === 'apply' && e.target !== 'self' && Effects.skips(e.status))) ? 12 : 0;
   }
   static choose(state: BattleState, all: Command[]): Command {
+    if (all.at(-1)?.ability === ReadyClock.engage.id) { all = all.slice(0, -1); }
     if (CompanyOrders.read(all[0])) { return all[0]!; }
     const actor = state.combatants.find(f => f.id === state.actor)!;
     // A device does what it was made to do whenever it can (a bomb's fuse, a ward's silence), as Orsino's do; it has
