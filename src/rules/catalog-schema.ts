@@ -259,6 +259,9 @@ export interface Species {
   // A kind met one at a time, never in a band (a lich, a vampire, a dragon): what composes an encounter (Parties) never
   // makes more than one of it.
   alone?: boolean;
+  // The least level one drawn for a place is met at (Parties): of a kind whose name says a power its first levels have
+  // not (a lich, a vampire).
+  least?: number;
   statistics?: Statistics; abilities?: string[]; traits?: string[];
   // Its typed defenses (see Defenses): immunity, resistance flat or fractional, reduction unless an attack's tag
   // passes it, regeneration unless harm of a kind stops it. The old resistance map (Orsino's fractions) is still

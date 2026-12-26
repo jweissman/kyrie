@@ -13,6 +13,9 @@ export interface Member {
 // Who is met together: a first kind, and perhaps a second beside it (a hound pack with the ghoul it follows); one
 // beyond what the place's danger would give is overwhelming, met rarely, and warns before it comes on.
 export interface Party { members: Member[]; overwhelming?: boolean }
+// Where a party is composed for: its habitats and danger, and what it may hold (see Parties.compose).
+export interface Place { habitats: readonly string[]; challenge: number; draw: Draw; most?: number; company?: number;
+  without?: string[]; fair?: boolean; living?: Living }
 // The kinds that live in some habitats, each with how common it is.
 export type Living = readonly (readonly [string, number])[];
 
@@ -70,8 +73,15 @@ export class Parties {
   static budget(challenge: number, company = 4): number { return 2 * challenge * company / 4; }
   // without: the kinds a place has already, whatever breed (Parties.kind). fair: none beyond the budget, and
   // none that lies in wait or falls on whoever comes in. living: the eligible kinds, where its caller has them.
-  static compose(at: { habitats: readonly string[]; challenge: number; draw: Draw; most?: number; company?: number;
-    without?: string[]; fair?: boolean; living?: Living }): Party | undefined {
+  // One weaker than its kind's name says (Species.least) is drawn again without it: "the beloved lich" had stood on the
+  // second level of s0's barrow, of the third level (OR-11694). Drawn again, not left out from the first, so that
+  // where none came up the draw is as it was.
+  static compose(at: Place): Party | undefined {
+    const party = this.composed(at);
+    const beyond = party?.members.filter(m => (Canon.creature(m.species).least ?? 0) > m.level) ?? [];
+    return beyond.length ? this.compose({ ...at, without: [...at.without ?? [], ...beyond.map(m => this.kind(m))] }) : party;
+  }
+  private static composed(at: Place): Party | undefined {
     const budget = this.budget(at.challenge, at.company), draw = at.draw;
     const kinds = (at.living ?? this.eligible(at.habitats)).filter(([species]) =>
       !at.without?.includes(this.kind({ species })) && !(at.fair && ['ambush', 'savage'].includes(Canon.temperament(species) ?? '')));
