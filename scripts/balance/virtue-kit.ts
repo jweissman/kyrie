@@ -10,7 +10,7 @@ import { Laboratory } from './laboratory';
 // ways to deal the same harm and five ways to guard, one of each a colour, written as the catalogs write an ability and
 // a condition and resolved as any is. No colour has a bonus over another, and nothing here says who beats whom.
 // They are installed for the laboratory's fights alone (VirtueKit.within), never in data/, so no play can meet them
-// (DR-234; test/small/virtue-ring holds it).
+// (DR-234; test/virtue-ring holds it).
 //
 // The nine things the owner asked whether the rules can say:
 // - packets and many blows: today (a damage with a count is so many separate blows: Volley);

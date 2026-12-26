@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { VirtueBorne } from '../../scripts/balance/virtue-borne';
-import { Content } from '../../src/content';
+import { VirtueBorne } from '../scripts/balance/virtue-borne';
+import { Content } from '../src/content';
 
 // One virtue on real characters (OR-11941's first instance; asks/2026-12-26-virtue-tournament.md, DR-438): the same
 // three conditions, knowing no calling, borne by a warrior and by a mage against their own twins, and the same fights

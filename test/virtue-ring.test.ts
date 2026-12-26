@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
-import { Duels } from '../../scripts/balance/duels';
-import { VirtueKit, type Virtue } from '../../scripts/balance/virtue-kit';
-import { VirtueRing } from '../../scripts/balance/virtue-ring';
-import { Canon } from '../../src/canon/canon';
-import { Content } from '../../src/content';
-import { Effects } from '../../src/effects';
-import type { CombatEvent } from '../../src/model';
-import { ModifierSet, type LaidReduction } from '../../src/rules/modifiers';
+import { Duels } from '../scripts/balance/duels';
+import { VirtueKit, type Virtue } from '../scripts/balance/virtue-kit';
+import { VirtueRing } from '../scripts/balance/virtue-ring';
+import { Canon } from '../src/canon/canon';
+import { Content } from '../src/content';
+import { Effects } from '../src/effects';
+import type { CombatEvent } from '../src/model';
+import { ModifierSet, type LaidReduction } from '../src/rules/modifiers';
 
 // The laboratory of virtues (the owner, 26 December: asks/2026-12-26-virtue-tournament.md; DR-438; OR-11940): the same
 // harm dealt five ways against five guards, by the game's own resolution, and who comes off the better read from it.

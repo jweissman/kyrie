@@ -1288,7 +1288,7 @@ Feature: Fights that cost
       each blow, a skin that takes a little of each, a shared guard and a first blow slipped: fought through the ordinary
       resolution, each colour beating two others and losing to two, three of them first and then all five, with no colour's
       bonus and no table of winners. What the rules can already say, and what needed a general form, is told | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
-    Spec: test/small/virtue-ring.test.ts
+    Spec: test/virtue-ring.test.ts
     In: the same harm dealt five ways, against five guards
     Test: makes a ring of the first three, and of all five, each beating two and losing to two
     Status: closed (26 Dec, virtue-lab-1226): bun scripts/balance/virtue-ring.ts. Twenty-four harm of each of the five
@@ -1315,7 +1315,7 @@ Feature: Fights that cost
       nothing else: harm given and kept off, guards used, targets chosen and what was spent | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
     Status: open (26 Dec)
     How: scripts/balance/virtue-borne.ts reads the first instance, one red virtue on a warrior and on a mage at levels 1, 5
-      and 9, each against its own twin (test/small/virtue-borne); wanted still, the other callings and levels, and more
+      and 9, each against its own twin (test/virtue-borne); wanted still, the other callings and levels, and more
       foes than one, so that targets are chosen
     When: M22-gamma, Instruments
 
