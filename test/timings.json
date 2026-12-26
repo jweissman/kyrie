@@ -2970,6 +2970,7 @@
     "test/small/road-people-after.test.ts": 6900,
     "test/small/seen-in-joined-country.test.ts": 1950,
     "test/adventures-led.test.ts": 18000,
-    "test/stage-ledger.test.ts": 900
+    "test/stage-ledger.test.ts": 900,
+    "test/small/expedition-care.test.ts": 1300
   }
 }

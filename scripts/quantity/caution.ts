@@ -5,6 +5,7 @@ import type { CombatEvent, Fighter } from '../../src/model';
 import type { Battle } from '../../src/battle';
 import { FightTurn } from '../../src/fight-turn';
 import { Content } from '../../src/content';
+import { QuantityCare } from './care';
 import { QuantityStaging } from './staging';
 
 // The careful company of the five expeditions (OR-1860): what a player who reads the page does with what it says of a
@@ -90,12 +91,6 @@ export class QuantityCaution {
     return !!to && w.related('at').some(r => r.args[1] === to && w.test({ kind: 'call', name: 'able', args: [r.args[0]!] })
       && !w.test({ kind: 'call', name: 'tolerates', args: [r.args[0]!, 'party'] }) && this.mortal(s, r.args[0]!));
   }
-  // Whether everyone of the company standing is at three quarters or more (or at so much).
-  static whole(s: PlaySession, part = 0.75): boolean {
-    const c = s.campaign;
-    return c.readout.creatures.filter(k => c.readout.partyIds.includes(k.id) && k.state.hp > 0)
-      .every(k => k.state.hp >= k.base.maxHp * part);
-  }
   // Whether a fight is broken off: anyone of the company down to a third; or down to half, the foes still more than
   // half their strength.
   // And a fight the page says the company's blows barely bite (FightTurn, OR-1858), once it is costing the company
@@ -124,8 +119,7 @@ export class QuantityCaution {
   // Without a cure ready, what it carries to bind a hurt with (QuantityStaging.dose, OR-1920: s0's company, without a
   // healer, had come home from the first fight below on three expeditions running).
   static tend(s: PlaySession): string | undefined {
-    const c = s.campaign, worst = c.readout.creatures.filter(k => c.readout.partyIds.includes(k.id) && k.state.hp > 0)
-      .sort((a, b) => a.state.hp / a.base.maxHp - b.state.hp / b.base.maxHp)[0];
+    const worst = QuantityCare.standing(s).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
     const member = worst && worst.id.replace(/^(region|origin)__/, '');
     if (!member) { return undefined; }
     const ids = Journey.of(s).choices().map(x => x.command);
@@ -150,11 +144,11 @@ export class QuantityCaution {
   // Tended until no one is below three fifths, or there is nothing more to tend with, or a tending mends nothing:
   // whether it is mended.
   static async mend(s: PlaySession, act: (id?: string) => Promise<unknown>): Promise<boolean> {
-    for (let tend = this.tend(s); tend && !this.whole(s, 0.6); tend = this.tend(s)) {
+    for (let tend = this.tend(s); tend && !QuantityCare.whole(s, 0.6); tend = this.tend(s)) {
       const before = this.strength(s);
       if (!await act(tend) || this.strength(s) <= before) { break; }
     }
-    return this.whole(s, 0.6);
+    return QuantityCare.whole(s, 0.6);
   }
   // Whoever of the company stands now, by id.
   static standing(s: PlaySession): Set<string> {
