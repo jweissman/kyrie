@@ -23,6 +23,17 @@ describe('the expeditions\' answers', () => {
     expect(QuantityExpeditions.words(asked, new Set())).toBe('cap_tells');
     expect(QuantityExpeditions.words(asked, new Set(['cap_tells']))).toBe('talk_round(cap)');
   });
+  // A calling's own way (OR-11383) stands in the lie's place on the page, and the walker had passed by it (OR-11921).
+  it('take a calling\'s own way past a band at the best odds, and say the office only of the dead that could end it', () => {
+    const beasts = [row('try_art(rats,wary,druid,easy,den)', 'Drive the rats off · likely · one try'),
+      row('face_down(rats)', 'Warn them off · unlikely · one try')];
+    expect(QuantityExpeditions.words(beasts, new Set())).toBe('try_art(rats,wary,druid,easy,den)');
+    expect(QuantityExpeditions.words([row('talk_round(cap)', 'Ask the captain to let you by · an even chance · one try'),
+      row('try_art(cap,sworn)', 'Give the captain the sign · an even chance · one try')], new Set())).toBe('talk_round(cap)');
+    const office = [row('office_at(mourners,hall,hard,stair)', 'Say the office at the door of the hall · likely · one try')];
+    expect(QuantityExpeditions.words(office, new Set(), g => g === 'mourners')).toBe('office_at(mourners,hall,hard,stair)');
+    expect(QuantityExpeditions.words(office, new Set(), () => false)).toBeUndefined();
+  });
   it('take up what lies about by the act, not its words, and keep the gear they go down with (OR-1620)', () => {
     const kinds: Record<string, string> = { mirror: 'bronze_mirror', ring: 'ring_of_protection', brand: 'torch' };
     const kind = (act: string) => kinds[/\(([^,)]+)/.exec(act)?.[1] ?? ''] ?? '';
@@ -52,9 +63,9 @@ describe('the expeditions\' answers', () => {
     expect(QuantityExpeditions.onward(ways, { ...at, seek: 'go(g,mourners)' })).toBe('go(g,well)');
   });
   it('count each command as the answer it is', () => {
-    expect(['attack(cap)', 'pass_off(cap)', 'face_down(cap)', 'cap_tells', 'listen(door)', 'change_thing(seal)',
-      'go(a,b)'].map(id => QuantityExpeditions.answer(id))).toEqual(['fight', 'lie', 'threaten', 'ask', 'listen', 'work',
-      undefined]);
+    expect(['attack(cap)', 'pass_off(cap)', 'try_art(rats)', 'office_at(dead)', 'face_down(cap)', 'cap_tells',
+      'listen(door)', 'change_thing(seal)', 'go(a,b)'].map(id => QuantityExpeditions.answer(id)))
+      .toEqual(['fight', 'lie', 'art', 'art', 'threaten', 'ask', 'listen', 'work', undefined]);
   });
 });
 
