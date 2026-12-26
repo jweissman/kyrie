@@ -45,6 +45,15 @@ describe('an aim that waits for a day its story counts', () => {
         On success { Assert mended(city). } }`, 'and not mended(city)');
     expect(t.glance.need).toContain(lost);
   }, 30000);
+  // An aim toward the company itself waits by its author's word (doc/dev/authoring.md): said to, where no day can be
+  // reckoned for it (a letter that comes when it comes), and nowhere is led to for it.
+  it('is said to wait where its author has it toward the company, with no day to be reckoned', async () => {
+    const t = await Tiny.start(`Place green "the green" is room outdoors. Company party "You" of 1 at green.
+      Relation answered(group).
+      Objective letter when not answered(party) toward party "Wait for the answer to your letter.". Goal false.`, { horizon: [] });
+    t.follow('letter');
+    expect([t.glance.need, t.gold]).toEqual([['Your aim waits: there is nothing to do for it yet.'], []]);
+  }, 30000);
   // The Lull's Working Day waits on two of its nights, and its people lie down in the evening.
   it('says the hour an act for it can be done here, where only the hour keeps it', async () => {
     const t = await Tiny.start(`Place green "the green" is room outdoors. Company party "You" of 1 at green.

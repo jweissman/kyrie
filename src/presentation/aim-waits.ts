@@ -153,10 +153,12 @@ export class AimWaits {
         : `Your aim waits for its day, ${when}. You have the ${due.coin} coin it wants.`;
   }
   // What stands, said, where time alone brings the aim's end, by whatever count of days its story keeps, or the hour of
-  // an act for it that is done here (ProcessWaits.comes, OR-11706): until when, and how long that is.
+  // an act for it that is done here (ProcessWaits.comes, OR-11706): until when, and how long that is. An aim written
+  // toward the company itself only waits, by its author's word: where no day is to be reckoned, that it does.
+  static readonly meanwhile = 'Your aim waits: there is nothing to do for it yet.';
   static ahead(campaign: CampaignView, def: Objective): string | undefined {
     const { comes } = Processes.of(campaign, def).waitsOn;
-    if (comes === undefined) { return undefined; }
+    if (comes === undefined) { return def.toward?.includes(campaign.playerActor ?? 'party') ? this.meanwhile : undefined; }
     if (Undertakings.later(campaign, comes)) { return `Your aim waits for its day, ${Undertakings.until(campaign, comes)}.`; }
     const [, hour] = FictionalTime.at(comes).split(', ');
     return `Your aim waits until ${hour}, ${FictionalTime.spoken(comes - campaign.elapsed)} from now.`;
