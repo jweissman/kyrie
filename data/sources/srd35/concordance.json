@@ -224,6 +224,14 @@
   "spider/great": {
    "srd": "monstrous-spider-medium"
   },
+  "spider/pit": {
+   "srd": "monstrous-spider-small",
+   "carries": {
+    "poison": "rider:venom_weak",
+    "web": "ensnare"
+   },
+   "notes": "Its poison carried as Strength damage on the world's clock, as the long centipede's; its web is Orsino's Ensnare."
+  },
   "spider/great/cave": {
    "srd": "monstrous-spider-medium"
   },
@@ -691,6 +699,7 @@
   "rat/great": "test/midden-rat.test.ts",
   "rat/midden": "test/midden-rat.test.ts",
   "centipede/long": "test/long-centipede.test.ts",
+  "spider/pit": "test/pit-spider.test.ts",
   "rat/cellar": "test/fixed-stat-block.test.ts",
   "magic_missile": "test/magic-missile.test.ts",
   "divine_favor": "test/divine-favor.test.ts",

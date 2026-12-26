@@ -529,6 +529,7 @@
           "diminished", "despairing",
           "weakened",
           "major_weakened",
+          "venom_weak",
           "enfeebled",
           "fatigue",
           "weary",
@@ -639,6 +640,7 @@
           "poison",
           "poisoned",
           "centipede_venom",
+          "spider_venom",
           "poisoning_blade",
           "toxicity",
           "greater_toxicity"

@@ -239,9 +239,9 @@ describe('SRD fidelity rows', () => {
     // The base rat's fixed attack bonus now matches the SRD's 50% chance against AC 15.
     expect(CreatureFidelity.row('rat').hit).toEqual({ verdict: 'exact', ours: '50%', theirs: '50%' });
     const rows = [...SpellFidelity.rows(), ...CreatureFidelity.rows()];
-    // Proved only where the concordance names a focused test: the SRD rat's, the long centipede's and the midden rat's
-    // (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40, 42, 44, 45, 48 to
-    // 50, 52, 55 and 58, and the Inflict Wounds family.
+    // Proved only where the concordance names a focused test: the SRD rat's, the long centipede's, the pit spider's and
+    // the midden rat's (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40,
+    // 42, 44, 45, 48 to 50, 52, 55 and 58, and the Inflict Wounds family.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       'burning_hands',
       'calm_emotions', 'centipede/long', 'chain_lightning', 'color_spray', 'command', 'comprehend_languages', 'comprehend_languages_divine', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'daze', 'deep_slumber', 'delayed_blast_fireball', 'detect_secret_doors', 'displacement', 'disrupt_undead', 'divine_favor', 'doom',
@@ -261,7 +261,7 @@ describe('SRD fidelity rows', () => {
       'power_word_blind', 'power_word_stun', 'power_word_blind_divine', 'power_word_stun_divine',
       'power_word_kill', 'death', 'goodberry', 'mind_reading',
       'detect_thoughts_divine',
-      'hold_person_mass', 'implosion', 'phantasmal_killer', 'shapechange', 'spellturning', 'stoneskin',
+      'hold_person_mass', 'implosion', 'phantasmal_killer', 'shapechange', 'spellturning', 'spider/pit', 'stoneskin',
       'summon_monster', 'summon_monster_divine', 'summon_monster_ii', 'summon_monster_ii_divine',
       'summon_monster_iii', 'summon_monster_iii_divine', 'summon_monster_iv', 'summon_monster_iv_divine',
       'summon_monster_ix', 'summon_monster_ix_divine', 'summon_monster_v', 'summon_monster_v_divine',

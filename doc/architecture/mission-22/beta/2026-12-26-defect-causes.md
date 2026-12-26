@@ -108,6 +108,10 @@ listed by test/small/slice-stat-blocks (`owed`, line 38): sixteen of them, fourt
 - Smallest mend: one kind a landing, the cave spider first, since the old workings field it in every world.
 - Risk: high. Placed together on 26 December, five breeds moved 44 of CI's world walks.
 - Spec: slice-stat-blocks, whose list only shortens, and the world gate read before and after.
+- Begun (26 December): the old workings' cave spider is the SRD's Small monstrous spider (spider/pit), held by
+  test/pit-spider. The row had said the Medium. Over two hundred fights a lone thief of the first level beat the
+  spider as it was 48 times in a hundred, the Medium 20 and the Small 74; and the deep's own words, as big as a cat,
+  are the Small's.
 
 ## The next
 

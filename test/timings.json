@@ -2977,6 +2977,7 @@
     "test/worlds-apart-above.test.ts": 6000,
     "test/play-ruling.test.ts": 300,
     "test/hosted-table.test.ts": 18000,
-    "test/small/aim-somebody-placed.test.ts": 1900
+    "test/small/aim-somebody-placed.test.ts": 1900,
+    "test/pit-spider.test.ts": 1500
   }
 }

@@ -1722,6 +1722,40 @@
         "notes": "The SRD Medium monstrous centipede's poison's secondary damage (srd-proving-cases.md, case 63): a watch after the bite, a second save against 10, or 1d3 more Dexterity off (Numbed). Its kind of harm is poison, so what ends a poison by its kind ends it before it works (Cleanse, whose pattern is poison), and the Numbed it has laid stays, as the SRD's damage already dealt does; the antidote, which names the poisoned it ends, does not. Adapted: a watch of ten minutes, where the SRD's is one."
       }
     },
+    "venom_weak": {
+      "name": "Weak with venom",
+      "description": "Venom in the blood: weaker in the arms, by as much as it took, for a day.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "perAmount": { "attributes": { "strength": -1 } },
+      "stacking": "accrue",
+      "begins": "{target}'s arms go heavy as the venom takes.",
+      "ends": "The strength comes back to {target}'s arms.",
+      "source": {
+        "kyr": true,
+        "srd35": "monster:monstrous-spider-small",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD's Strength damage by a poison, as Numbed is its Dexterity damage: a point off for each it was laid with, a second laying adding its own, for a day on the world's clock. Adapted: it all comes back at the day's end, where the SRD's comes back a point a day."
+      }
+    },
+    "spider_venom": {
+      "name": "Venom working",
+      "description": "A pit spider's venom not done with its work: within a watch it takes more, unless it is shaken off.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "saveKind": "poison",
+      "begins": "The bite on {target} throbs: the venom is still working.",
+      "ends": "The venom in {target} has done what it will.",
+      "hooks": {
+        "onExpire": [{ "kind": "apply", "status": "venom_weak", "duration": 144, "clock": "world-time", "amount": { "kind": "deem", "expression": "1d3" }, "target": "self", "save": { "kind": "poison", "difficulty": { "kind": "literal", "value": 10 } } }]
+      },
+      "source": {
+        "kyr": true,
+        "srd35": "monster:monstrous-spider-small",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD Small monstrous spider's poison's secondary damage, a watch after the bite, as the long centipede's (centipede_venom): a second save against 10, or 1d3 more Strength off (Weak with venom)."
+      }
+    },
     "filth_fever": {
       "name": "Filth fever coming on",
       "description": "A bite gone bad: a fever is coming on, and in a day or three it will take its toll, unless it is cured first.",
