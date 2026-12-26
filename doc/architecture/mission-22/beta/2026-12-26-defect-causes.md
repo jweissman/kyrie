@@ -29,13 +29,20 @@ lead is not repeated while the story's mark stands still, and any new fact at al
 piece of news told, a way in or out. So a storekeeper was led to some sixty times and a warrior was led to one
 question fifty-seven times. Beside it, `timed` (line 75) lets a camp be led again whether or not it healed anyone.
 
-- Rows: OR-9576, OR-11163, OR-10845, OR-10843, OR-11329, OR-11713, OR-8071, OR-11721. Near them: OR-176, OR-9939,
-  OR-10840, OR-11036, OR-11165, OR-11168.
-- Smallest mend: keep with each lead the reasons it was led for (`Done.whys` has them), and let it be led again only
-  when a change bears on one of those reasons; take a rest out of `timed` when the last one mended nobody.
-- Risk: middling. Every led walk may move, so it wants a full lane and the gold's kept traces walked again.
-- Spec: a case in test/small/idle-aim: a keeper with three wares and nothing for the aim is led to once; a teller with
-  five pieces of news is led to once for a coming.
+- Mended (26 December). What a lead was led for is what lets it be led again (`LeadBears`): one for the aim, something
+  that bears on the aim or another step of it; a talk for what they have heard or sell, the company come there again;
+  a way for no aim, something of where it goes or of the aim. The mark itself still moves with every new fact, since a
+  place not led from before has nothing else to go by. Held by test/small/idle-aim, test/small/way-led-once and
+  test/supper-kitchen.
+- Rows closed: OR-9576, OR-11163, OR-10845, OR-10843, OR-11721. OR-11329 is left for its other half, that the page says
+  when a sleep will do good. OR-8071 is not of this cause: it wants the care to say that no healer can be paid.
+- Twelve lives of a hundred acts, before and after: a lead taken again where it was taken 189 times and then 168, a
+  third time or more 50 and 39, within ten acts 103 and 87, pages with nothing led 1 and none, aims finished 111 and
+  109. The page overrated it: most of what is led twice in these lives is led for a reason that had come.
+- The first mend tried held too much. With any way out of a new room no longer the aim's, s0's warrior was led by a
+  flute in a barrow's recess and finished 7 aims where it had finished 12.
+- A company come to a town by night with its aim's way at a risk is led in to a bed, and by the aim straight out again
+  (s48's warrior, moves 85 and 86). That is cause 4's: the stop is not known from the next room.
 
 **2. Voices.** `src/narrative/voice-context.ts:18` (`VoiceContext.of`) gives the tables in data/voice the bond, the
 manner, the hour and whether someone is held. It does not give whether an errand of theirs is still out, or that they
