@@ -48,9 +48,10 @@ describe('work laid out by its stages', () => {
     const opening = (installed: number, kept: number): Opening => ({ stages: { unmarked: 1, project: installed / 4,
       install: installed * 3 / 4, 'room kept': kept }, whole: installed + kept + 1, heap: 10, load: 1 });
     const runs: Runs = { s0: [900, 1000, 1400].map(ms => ({ fresh: opening(ms, 300), second: opening(200, ms / 10),
-      again: opening(0, 2), pressed: opening(ms, 0) })) };
+      again: opening(0, 2), page: opening(ms, 0), pressed: opening(500, 0) })) };
     const said = OpeningsTable.seed('s0', runs.s0!);
-    expect(said).toContain('| installed | 1000 (900–1400) | 200 (200–200) | 0 (0–0) | 1000 (900–1400) |');
+    expect(said).toContain('| installed | 1000 (900–1400) | 200 (200–200) | 0 (0–0) | 1000 (900–1400) | 500 (500–500) |');
+    expect(said).toContain('- From the start to the first act answered, pressed at once: 1502 (1402–1902).');
     expect(said).toContain('- In the second room again: installed 200, room kept 100.');
     expect(said).toContain('- After the process begins again: nothing.');
     expect(said.find(l => l.startsWith('- Largest')))

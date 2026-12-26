@@ -41,6 +41,8 @@ export class OpeningsTable {
       ...this.parts.map(p => this.row(p.name, ways.map(w => this.spread(runs.map(r => this.sum(r[w], p)))))),
       this.row('**whole**', ways.map(w => this.spread(runs.map(r => r[w].whole)))),
       this.row('heap kept, MB', ways.map(w => this.spread(runs.map(r => r[w].heap)))), '',
+      `- From the start to the first act answered, pressed at once: ${
+        this.spread(runs.map(r => r.page.whole + r.pressed.whole))}.`,
       `- In the second room again: ${this.listed(this.parts, runs, 'second')}.`,
       `- After the process begins again: ${this.listed(this.parts, runs, 'again')}.`,
       `- Largest: ${ways.map(w => this.largest(runs, w)).join('; ')}.`, ''];
