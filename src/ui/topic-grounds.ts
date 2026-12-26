@@ -6,10 +6,10 @@ import { GroundRules } from '../presentation/ground-rules';
 // needed to ask him these questions?"). A question about something in particular is offered only on grounds the
 // company has (composition by contrast: something seen, read or heard, a deduction, a check), and its row says which,
 // briefly: "you had it from the brothers' letter", "Veyas told you", "you saw it yourself". The ground is read from the
-// topic's own condition, never declared by its author: what in it the company must know, or have been to; and how it came to know
-// it, as the company's own knowledge holds it (the projection's: PlayerSnapshot.knowledge, never the world). A
-// question anyone may put to anyone (what the matter is, news, where they are going) has no ground in its condition,
-// and says none.
+// topic's own condition, never declared by its author: what in it the company must know, or have been to; and how it
+// came to know it, as the company's own knowledge holds it (the projection's: PlayerSnapshot.knowledge, never the
+// world). A question anyone may put to anyone (what the matter is, news, where they are going) has no ground in its
+// condition, and says none.
 type Ground = { kind: 'knows' | 'been'; on: string };
 type Seen = Pick<PlayerSnapshot, 'knowledge' | 'map'>;
 interface Names { get(id: string): string | undefined }
