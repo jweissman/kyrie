@@ -1,5 +1,6 @@
 import { InertAct, ToldPlaces, type CampaignEvent } from '../record';
 import type { Campaign } from '../campaign/campaign';
+import { CompanyFight } from '../company-fight';
 import type { Battle } from '../battle';
 import type { Command } from '../model';
 import { Costs } from '../costs';
@@ -52,7 +53,7 @@ export interface Hands {
     after(campaign: Campaign, act: { command: string; event: CampaignEvent; ahead: Ahead; fought: boolean }): void };
   fight(battle: Battle): Promise<Command>;
   expander?: { expand(campaign: Campaign): Promise<unknown> };
-  steps: number;
+  steps: number; kept?: boolean;
 }
 // The command resolved: its act, the aims held before it, and the question it puts (see PlaySession.resolving).
 export interface Resolved { id: string; aims: string[]; asked?: string }
@@ -95,6 +96,10 @@ export class CommandCoordinator {
       while (!battle.state.outcome) {
         const actor = battle.state.combatants.find(f => f.id === battle.state.actor)!;
         const player = battle.playerControls(actor.id);
+        if (player && actor.summoner && !battle.company && battle.you && actor.team === 'fighters') {
+          CompanyFight.join(battle, new Set([battle.you]));
+        }
+        if (player && battle.company) { combat.push(await battle.company.advance(hands.fight, hands.kept)); continue; }
         const chosen = player ? await hands.fight(battle) : battle.chosen();
         if (!battle.legalCommands().some(c => c.actor === chosen.actor && c.ability === chosen.ability
           && c.target === chosen.target)) {

@@ -24,7 +24,7 @@ export class FightHand {
   static readonly engage = 'hand:engage';
   // The kinds of move a hand opens, by section and as it says them.
   static readonly kinds: [string, string][] = [['abilities', 'Abilities'], ['spells', 'Spells'], ['carried', 'Items'],
-    ['other', 'Other']];
+    ['orders', 'Company orders'], ['other', 'Other']];
   static kindId(kind: string): string { return `hand:kind:${kind}`; }
   private static readonly arts = new Set(['abilities', 'spells'].map(k => FightHand.kindId(k)));
   // threshold: whether the fight stands at its threshold (CombatScreen.threshold), asked before the hand's first rows.
@@ -42,6 +42,11 @@ export class FightHand {
   private static hand(sections: Section[]): Hand {
     const strike = this.choices(sections, 'strike'), levels: Record<string, HandPage[]> = {};
     const onward = this.choices(sections, 'onward')[0];
+    const orders = this.choices(sections, 'orders');
+    if (orders.length && !this.choices(sections, 'pace').length) {
+      const flee = sections.flatMap(s => s.choices).filter(c => c.id === 'ability:flee');
+      return { levels: { [this.top]: [{ title: 'Company orders', rows: [...orders, ...flee], to: {} }] } };
+    }
     if (onward) { return { levels: { [this.top]: [{ title: '', rows: [onward], to: {} }] } }; }
     // Each kind there is, its moves flat (a fold of "other abilities" opened in it, never a list in a list).
     // The fight fought on (FightPace.on), where it is offered, stands beside the blow, never under More…; the one

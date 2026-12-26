@@ -1,4 +1,4 @@
-import { SpellTargets } from './rules/spell-targets';
+import { CompanyOrders } from './company-orders';
 import { RuleConstants } from './ports/rule-constants';
 import { AbilityUse } from './ability-use';
 import { Bodies } from './ports/bodies';
@@ -48,8 +48,7 @@ export class Tactics {
   // The most an ability's harm comes to on one it falls on: its dice at their highest (3d6 is eighteen).
   static worst(ability: ArenaAbility, actor: Fighter, known = new Reckoned(actor)): number {
     return ability.effects.reduce((n, e) => n + (e.kind !== 'damage' && e.kind !== 'drain' || !e.amount ? 0
-      : e.kind === 'damage' && e.against ? Math.max(known.highest(e.amount), known.highest(e.against.amount))
-        : known.highest(e.amount)), 0);
+      : known.highest(e.amount)), 0);
   }
   // The most one blow of the actor's weapon comes to (a kind's routine, each of its weapons in turn): its dice at
   // their highest, a critical's addition and the strength or dexterity behind it (Fighting.weaponDamage), before the
@@ -67,22 +66,19 @@ export class Tactics {
   static score(state: BattleState, command: Command, known?: Reckoned): number {
     const actor = known?.actor ?? state.combatants.find(f => f.id === command.actor)!;
     known ??= new Reckoned(actor);
-    const aimed = state.combatants.find(f => f.id === command.target)!;
+    const target = state.combatants.find(f => f.id === command.target)!;
     // A thing carried to use up is scored as what using it does, as it was carried in (see ItemCatalog.fought).
     // Words (Parley) are no blow, and score nothing.
     const ability = known.ability(command.ability) ?? ItemCatalog.fought(actor, command.ability);
     if (!ability) { return 0; }
     const area = Positions.area(ability);
-    const group = ability.effects.find(e => e.group);
-    const caught = group ? SpellTargets.pick(group, actor, command.target, { fighters: state.combatants, area })
-      : area ? Positions.caught(actor, command.target, area, state.combatants) : undefined;
-    const target = group ? caught?.find(f => f.team !== actor.team) ?? aimed : aimed;
+    const caught = area ? Positions.caught(actor, command.target, area, state.combatants) : undefined;
     const ours = caught?.filter(f => f.team === actor.team) ?? [], friends = ours.length;
     let score = Tactics.friendly(ability, known, ours), kept = false;
     for (const effect of ability.effects) {
       // What could not touch them counts for nothing (Color Spray's three effects, one for each band of Hit Dice, had
       // been counted all three at a rat).
-      if (effect.target !== 'self' && !Targeting.eligible(effect, target, actor)) { continue; }
+      if (effect.target !== 'self' && !Targeting.eligible(effect, target)) { continue; }
       switch (effect.kind) {
         case 'attack': case 'damage': case 'drain': {
           const all = effect.target === 'enemies' || effect.target === 'random enemies';
@@ -100,9 +96,6 @@ export class Tactics {
         }
         // A call for one more (Summoning.calls), before any blow where its side is the fewer.
         case 'summon': score += Summoning.calls(ability) && Summoning.wouldCall(actor, state.combatants) ? 60 : 0; break;
-        case 'kill':
-          if (effect.group && caught) { score += 15 * (caught.length - friends) - 85 * friends; }
-          break;
         case 'enervate': score += target.team !== actor.team ? 15 : 0; break;
         case 'heal': score += Math.min(target.maxHp - target.hp, known.mean(effect.amount), 10) * 3; break;
         case 'revive': score += 40; break;
@@ -183,6 +176,7 @@ export class Tactics {
       || (e.kind === 'apply' && e.target !== 'self' && Effects.skips(e.status))) ? 12 : 0;
   }
   static choose(state: BattleState, all: readonly Command[]): Command {
+    if (CompanyOrders.read(all[0])) { return all[0]!; }
     const actor = state.combatants.find(f => f.id === state.actor)!;
     // A device does what it was made to do whenever it can (a bomb's fuse, a ward's silence), as Orsino's do; it has
     // no judgement to weigh a blow against it.

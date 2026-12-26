@@ -45,7 +45,7 @@ export class Shrinker {
       for (const step of steps) {
         if (!s.campaign.running) { break; }
         if (!PlayerFrame.of(s.campaign).rows.some(c => c.choice.id === step.command)) { continue; }
-        await AutoplayRun.played(s, step.command, new Following(step.combat ?? []).next);
+        await AutoplayRun.played(s, step.command, PlaySession.scripted(new Following(step.combat ?? []).next));
       }
       if (last && s.campaign.running) { await this.move(s, last); }
     } catch (error) { return (error as Error).message; }

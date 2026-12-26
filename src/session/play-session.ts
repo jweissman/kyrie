@@ -352,7 +352,7 @@ export class PlaySession {
   // What of the session the command's transaction works with (CommandCoordinator's Hands).
   private hands(controller: CombatController): Hands {
     return { attending: this.attending, fight: this.asked.bind(this, controller), steps: this.steps.length,
-      ...this.expander ? { expander: this.expander } : {} };
+      kept: PlaySession.scripts.has(controller), ...this.expander ? { expander: this.expander } : {} };
   }
   private replaying = false;
   // The command's action, and the aims held before it; the step of the aim to follow, done, takes the aim up first
@@ -491,12 +491,13 @@ export class PlaySession {
   static auto(this: void, battle: Battle): Promise<Command> {
     return Promise.resolve(Tactics.choose(battle.state, battle.plain(battle.legalCommands())));
   }
-  static scripted(commands: Command[]): CombatController {
-    return PlaySession.next.bind(undefined, structuredClone(commands));
+  private static readonly scripts = new WeakSet<CombatController>();
+  static scripted(record: Command[] | CombatController): CombatController {
+    const controller = typeof record === 'function' ? record : PlaySession.next.bind(undefined, structuredClone(record));
+    PlaySession.scripts.add(controller); return controller;
   }
   private static next(this: void, queue: Command[], _battle: Battle): Promise<Command> {
-    const next = queue.shift();
-    return next ? Promise.resolve(next) : Promise.reject(new Error('Transcript ended during combat'));
+    const next = queue.shift(); return next ? Promise.resolve(next) : Promise.reject(new Error('Transcript ended during combat'));
   }
   async replay(steps: TranscriptStep[]): Promise<void> {
     this.replaying = true;

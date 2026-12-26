@@ -1,3 +1,4 @@
+import { CompanyOrders } from '../company-orders';
 import type { ArenaAbility } from 'kyr-lang';
 import type { Command } from '../model';
 import { Targeting } from '../rules/targeting';
@@ -7,7 +8,8 @@ export interface ActionChoice { ability: ArenaAbility; commands: Command[]; requ
 export class CombatChoices {
   static actions(legal: Command[], abilities: ArenaAbility[]): ActionChoice[] {
     const choices: ActionChoice[] = [];
-    for (const ability of abilities) {
+    const orders = CompanyOrders.powers.filter(a => legal.some(c => c.ability === a.id));
+    for (const ability of orders.length ? [...abilities, ...orders] : abilities) {
       const commands = legal.filter(command => command.ability === ability.id);
       if (!commands.length) { continue; }
       // An area is aimed too: at where one of the foes stands (see Positions).

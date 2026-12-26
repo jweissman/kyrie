@@ -67,7 +67,7 @@ export class HeavyBlow {
     return !gatherer ? [] : band.filter(f => f !== gatherer).sort((a, b) => b.hp - a.hp).flatMap(f => legal(f)
       .find(c => c.target === gatherer.id && HeavyBlow.screens(Content.ability(c.ability))) ?? []).slice(0, 1);
   }
-  private static screens(ability: ArenaAbility | undefined): boolean {
+  static screens(ability: ArenaAbility | undefined): boolean {
     return !!ability?.effects.some(e => e.kind === 'apply' && e.target === 'ally' && Effects.status(e.status).guard);
   }
   // The harm an act's events did one fighter, by anyone but itself.

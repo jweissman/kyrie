@@ -11,7 +11,8 @@ import type { InstalledModule, CampaignActor, CampaignDefinition, CampaignInstan
 import { CreatureStore } from '../creature-store'; import { HeldConditions } from './held-conditions';
 import { Projection } from './projection'; import { CampaignGrounding } from './campaign-grounding';
 import type { Creature } from '../creature'; import { Membership, type LiveCache } from './membership';
-import { CampaignPlan } from './campaign-plan'; import { Battle } from '../arena';
+import { CampaignPlan } from './campaign-plan'; import { CompanyCommand } from './company-command'; import { CompanyFight } from '../company-fight';
+import { Battle } from '../arena';
 import { LoadCache, type Assembly } from './load-cache'; import { CombatProjection } from '../combat-projection';
 import { Content, type CreatureGenerationContext } from '../content';
 import type { CombatEvent, Fighter } from '../model'; import { CommittedWorld } from './committed-world';
@@ -247,7 +248,9 @@ export class Campaign implements WatchHost {
   plan(moduleId?: string) { return CampaignPlan.plan(this, moduleId); }
   encounterBattle(actionId: string, assault = false): Battle {
     const { seed, participants, options } = this.encounterOf(actionId, assault), you = this.partyIds[0];
-    return Object.assign(Battle.encounter(this.creatures, participants, { seed, ...options }), { you });
+    const battle = Battle.encounter(this.creatures, participants, { seed, ...options });
+    battle.you = you;
+    return CompanyFight.join(battle, CompanyCommand.of(this));
   }
   encounterOf(actionId: string, assault = false): Encounter {
     const action = this.operator(actionId);

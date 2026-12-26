@@ -7,6 +7,7 @@ export class FightPace {
   // it is left to fight it by the company's own tactics, and the fight fought on, each turn so, until something changes
   // (on). Their commands are the fight's own (fight:auto, fight:through).
   static of(c: CombatScreen): Section[] {
+    if (c.company && !c.company.direct) { return []; }
     const choices: Choice[] = [{ id: 'fight:auto', label: this.turn(c.actorName, !!c.you && c.you === c.actor), tone: 'ability',
       command: 'fight:auto', note: 'by your own tactics' },
     ...this.on(c, FightThreshold.acted(c))];
