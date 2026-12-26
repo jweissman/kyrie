@@ -1,5 +1,5 @@
 Module cave_hold "A cave hold" {
-  Description "A cave in a hillside behind a screen of brambles: a mouth where the watch sits, a smoky cavern, a ledge up a notched log where the chief sleeps, a pit for captives, a dry side-cave for plunder, a crack that looks out over the road, and a chimney that comes out on the hillside above.".
+  Description "A cave in a hillside, with a crack over the road and a chimney for other ways out.".
   Entity party: group "Your company".
   Place land "The region" is region.
   Place outside "The approach" is room.

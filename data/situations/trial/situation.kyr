@@ -1,5 +1,5 @@
 Module trial "A neighbour on trial" {
-  Description "A man of the town is held in the lock-up for the lord's justice, who rides in to hear the charge: that he took what was the lord's. His neighbour swore it, and the thing was found by his door. He is cleared by talk, his neighbour shamed out of the charge, his fine paid, or the lock broken and he gone into the night; left, the justice hears it and puts him out of the town.".
+  Description "A man of the town is held for the lord's justice, on his neighbour's word, for taking what was the lord's. Left alone, the justice hears it and puts him out of the town.".
   Entity party: group "Your company".
   // What the staging binds: the town, the green the lock-up stands behind, and the keeper of its shrine, who knows
   // the accused.

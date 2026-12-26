@@ -1,5 +1,5 @@
 Module kit_teller "One who tells of a placement" {
-  Description "Someone who has heard what people say of a kit's placement, and tells it when asked: whoever keeps the inn where the word is heard, or the inn of the settlement nearest that. What they are asked about is what the kit's hook calls it (the bell the hobs took), given as the topic the composer installs this with, once for each who tells it (see KitWord).".
+  Description "Whoever keeps the inn where a placement is talked of, or the nearest inn to it, tells it when asked. The composer installs this once for each who tells it, with the topic asked about (see KitWord).".
   Entity party: group "Your company".
   Entity word: fact "What people say of it".
   Entity teller: group "Who tells it".

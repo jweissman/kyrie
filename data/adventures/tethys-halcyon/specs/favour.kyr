@@ -1,0 +1,62 @@
+Module halcyon_favour "Tethys: Sully's favour for Dova Osei, each way it can go" {
+  Spec desk "Dova Osei given a desk in operations for what she knows, with no roll, and the core woken as she says"
+    seed "halcyon-desk" {
+    Play "To the station concourse", "To the Gilded Comet", "Talk to Sully", "Ask Sully about the woman on the concourse",
+      "Say you will help her", "To the station concourse", "Talk to Dova Osei", "Ask Dova about her last ship",
+      "To station operations", "Tell Okafor there is a core engineer on the concourse".
+    Expect at(dova, ops).
+    Expect told "I did not ask".
+    Expect no choice "Ask Ilse Varga to lose Dova's debt".
+    Play "Ask Dova about the silent outpost", "=18:00".
+    Expect at(dova, ops).
+    Given state(shuttle, free).
+    Play "To the station concourse", "To Halcyon's docking ring", "To the landing pad on Tethys IV",
+      "Into the survey outpost", "To the outpost laboratory", "Feed the core from its standby line".
+    Expect knows(party, relay_found).
+    Expect no choice "Warm the core".
+  }
+  Spec ledger "Dova Osei's debt lost by Ilse Varga, and Dova at the Comet, where Sully pours before he is asked"
+    seed "halcyon-ledger" {
+    Roll pass.
+    Play "To the station concourse", "To the Gilded Comet".
+    Expect no choice "Ask Ilse Varga to lose Dova's debt".
+    Play "Ask Sully about the woman on the concourse", "Say you will help her", "Ask Ilse Varga to lose Dova's debt".
+    Expect at(dova, comet).
+    Play "To the station concourse", "To the Gilded Comet", "Talk to Sully".
+    Expect told "Paid for".
+  }
+  Spec refused "the favour refused, and Sully serving the table behind first, before the hauler departs and after"
+    seed "halcyon-refused" {
+    Play "To the station concourse", "To the Gilded Comet", "Talk to Sully", "Ask Sully about the woman on the concourse",
+      "Say it is no business of yours", "To the station concourse", "To the Gilded Comet", "Talk to Sully".
+    Expect told "Sully serves the table behind you first".
+    Expect not agreed(party).
+    Expect at(dova, concourse).
+    Play "To the station concourse", "=18:00".
+    Expect not at(dova, concourse).
+  }
+  Spec late "the favour run out: Varga's price not met, six o'clock come, and Dova Osei gone on the hauler"
+    seed "halcyon-late" {
+    Roll fail.
+    Play "To the station concourse", "To the Gilded Comet", "Talk to Sully", "Ask Sully about the woman on the concourse",
+      "Say you will help her", "Ask Ilse Varga to lose Dova's debt".
+    Expect no choice "Ask Ilse Varga to lose Dova's debt".
+    Play "To the station concourse", "Talk to Dova Osei", "Ask Dova about her last ship", "To station operations".
+    Expect choice "Tell Okafor there is a core engineer on the concourse".
+    Play "=18:00".
+    Expect state(board, departed).
+    Expect not kept(dova).
+    Expect no choice "Tell Okafor there is a core engineer on the concourse".
+    Play "To the station concourse", "To the Gilded Comet", "Talk to Sully".
+    Expect told "Her glass is still on the bar".
+  }
+  Spec unheard "the favour never heard of: Dova Osei gone when the company is back from Tethys IV, and nothing said of her"
+    seed "halcyon-unheard" {
+    Coin 12.
+    Play "Pay Malvane's berth fees", "To the landing pad on Tethys IV", "To Halcyon's docking ring", "To the station concourse".
+    Expect state(board, departed).
+    Expect not at(dova, concourse).
+    Play "To the Gilded Comet", "Talk to Sully".
+    Expect no choice "Ask Sully about the woman on the concourse".
+  }
+}

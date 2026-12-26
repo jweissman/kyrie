@@ -1,5 +1,5 @@
 Module bound_howe "The Bound Howe" {
-  Description "A king's howe on a wind-scoured ridge, and a week in which four parties are racing for or against it. The shire-reeve's licence-men are cutting through the howe's flank; a second company, with a patron's letter and a ram, is a day behind them; an old woman keeps the dead's rest with a hearth and a tally-stick; and the dead themselves answer every door that is opened. Whoever is first, the howe is not the same after. Go in prepared, go in quietly, go in by the robbers' shaft, break the cutting, turn a captain, or seal it, and decide what the country pays.".
+  Description "A king's howe on a ridge, and a week in which four parties race for it or against it: the licence-men, a second company, an old woman and the dead.".
   Entity party: group "Your company".
   Place land "The ridge country" is region.
   Place outside "The foot of the ridge" is room.

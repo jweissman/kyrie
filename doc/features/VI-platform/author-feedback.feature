@@ -59,7 +59,9 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
       (doc/architecture/mission-22/beta/archaeology-reconciliation.md (archived: docs-prune-2026-12-28), P14): the
       exercise
       repeated on each gamma commission, its numbers kept beside it, read by the next mission; BRIEF.md §11's
-      authorial leverage the condition it informs
+      authorial leverage the condition it informs. The second exercise, a favour in Tethys (26 December, OR-11669): no
+      native change, 62 lines, twenty-one minutes, twelve papercuts
+      (doc/architecture/mission-22/beta/authoring/2026-12-26-tethys-favour.md)
     Status: open (21 Dec): recorded, not activated; in no slice or queue
 
   @OR-9994 @P1 @direction

@@ -8,6 +8,10 @@ import type { Frame } from '../src/creation/protocol';
 import { Journey } from '../src/session/journey';
 import type { PlaySession } from '../src/session/play-session';
 import './support/hosts-let-go';
+import { PlayerView } from '../src/presentation/player-view';
+import { HeldWalk } from './support/held-walk';
+import { HonestPlayer } from './support/honest-player';
+import { Undertaken } from './support/undertaken';
 import { Scenery } from '../src/ui/scenery';
 
 // BRIEF §5D's last proof: a non-Westernesse scenario coexists with a Westernesse campaign in one process. The allotment
@@ -185,4 +189,41 @@ describe('Tethys\'s paintings and portraits', () => {
     j.put('party', 'halcyon__dock');
     expect(j.screen().people.some(p => /Rook Malvane/.test(p.name))).toBe(true);
   }, 60000);
+});
+
+// Sully's favour for Dova Osei (OR-11669; data/adventures/tethys-halcyon), taken up from his question on the Tethys
+// campaign and held to from the page alone (HeldWalk), as an undertaking of the first country is: the way it can go is
+// the adventure's own specs' (specs/favour.kyr), and what the page gives toward it at each press is held here (in this
+// file, which plays the campaign already, and not one more in test/small: the count above).
+const favour = async (roll: 'pass' | 'fail', ...first: string[]) => {
+  const j = await Journey.start(campaign, 'halcyon-held');
+  j.roll(roll);
+  await j.play('To the station concourse', ...first, 'To the Gilded Comet', 'Ask Sully about the woman on the concourse');
+  const player = new HonestPlayer(j.session);
+  const yes = PlayerView.choices(j.campaign).find(r => r.choice.name === 'Say you will help her')!;
+  return { j, player, work: (await Undertaken.by(player.glanced, yes.choice.id))! };
+};
+const told = (player: HonestPlayer) => (player.glanced.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
+describe('the favour asked aboard Halcyon Station, held to from the page', () => {
+  it('is led every press to its real end, by the broker or by the desk Okafor gives, whether Dova was met before or after', async () => {
+    const met = 'Ask Dova about her last ship';
+    for (const [roll, place, ...first] of [['pass', 'comet'], ['fail', 'ops'], ['fail', 'ops', met]] as const) {
+      const { j, player, work } = await favour(roll, ...first);
+      expect([work.kind, work.of, work.over]).toEqual(['job', 'halcyon__barkeep', false]);
+      expect(work.promised).toContain('6:00 p.m.');
+      const walk = await HeldWalk.of(player, work, 12);
+      expect([walk.stopped, walk.lost, walk.untrue]).toEqual([undefined, undefined, undefined]);
+      expect([work.over, j.at('dova')]).toEqual([true, `halcyon__${place}`]);
+      expect(told(player)).toContain('Your aim is met');
+    }
+  }, 20_000);
+  it('is past doing, and never met, once the hour it is wanted by has come', async () => {
+    const { j, player, work } = await favour('fail');
+    await player.step();
+    await j.play('=59');
+    await player.glanced.perform('wait(party)');
+    expect([work.over, j.holds('kept', 'dova')]).toEqual([true, false]);
+    expect(told(player)).toContain('Your aim is past doing');
+    expect(told(player)).not.toContain('met');
+  }, 20_000);
 });

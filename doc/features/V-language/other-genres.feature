@@ -63,14 +63,20 @@ Feature: A world of ships, engines, instruments and crews without Westernesse's 
     Status: open (15 Dec)
     When: M22-beta, World
 
-  @OR-11669 @P2 @requirement
+  @OR-11669
   Scenario: A timed favour written in Tethys, and what it cost to write
-    Wanted: A favour asked aboard, of someone other than the one who asks, that may be refused, runs out, and is
-      remembered after; played through by the walk that holds one undertaking (OR-11282). Kept beside it: native files
-      touched, Kyr and scene forms used, the time from edit to proof, and each place its author had to read the engine
-      | a review the owner passed on, 25 December
+    Spec: test/boundary-coexist.test.ts
+    In: the favour asked aboard Halcyon Station, held to from the page
+    Test: is led every press to its real end, by the broker or by the desk Okafor gives, whether Dova was met before or after
+    Status: closed (26 Dec, tethys-favour-1226): Sully asks it for Dova Osei, who asks nobody; it may be refused, and he
+      remembers; it runs out at a stated hour; it is done by a check or with no roll, and she is then somewhere else, with
+      a way to wake the outpost's core. Each way it can go is a spec of the adventure's (specs/favour.kyr), and the
+      walk that holds one undertaking (OR-11282) is led at every press. No native file is changed. Its forms, times,
+      papercuts and the one look into the engine are kept in
+      doc/architecture/mission-22/beta/authoring/2026-12-26-tethys-favour.md | a review the owner passed on, 25 December
       (asks/2026-12-25-twenty-problems.md; DR-433, 12)
-    How: written with no native line, and each one found necessary named as a candidate for the language; its measure is
-      OR-9280's, against the herb-dealer's fifteen lines, four minutes, no native file and four points of friction
-    Status: open (25 Dec)
-    When: M22-beta, World
+
+  Scenario: The favour aboard Halcyon Station runs out, and is not called met
+    Spec: test/boundary-coexist.test.ts
+    In: the favour asked aboard Halcyon Station, held to from the page
+    Test: is past doing, and never met, once the hour it is wanted by has come

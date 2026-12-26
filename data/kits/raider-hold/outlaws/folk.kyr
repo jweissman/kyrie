@@ -1,5 +1,5 @@
 Module outlaw_folk "Outlaws" {
-  Description "Outlaws under Sir Hamo Ashdown, a knight who lost his lands and his name in somebody else's war. They hold up travellers on the road by day for road-money, take a tithe from the market when they please, keep a mercer for ransom, and will not refuse a challenge to fight.".
+  Description "Outlaws under Sir Hamo Ashdown, who lost his lands in somebody else's war, and will not refuse a challenge.".
   Entity party: group "Your company".
   Place outside "The approach" is room.
   Place road "The road they watch" is room.

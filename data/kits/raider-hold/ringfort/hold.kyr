@@ -1,5 +1,5 @@
 Module ringfort "A ring-fort" {
-  Description "An old earth ring on a rise: a ditch and a bank topped with stakes, a stake gate, a yard, a long hall roofed with turf over a store-pit, a lookout mound, and a souterrain from the pit that comes out among the gorse below.".
+  Description "An old earth ring on a rise, with a souterrain for another way out.".
   Entity party: group "Your company".
   Place land "The region" is region.
   Place outside "The approach" is room.

@@ -79,6 +79,72 @@ Module halcyon "Tethys: The Ship That Answered" {
   }
   Person barkeep "Sully" at comet { Role "the Comet's barkeep". Ancestry human. Peaceable. Pronouns he.
     Greets "Sully polishes a glass that has been clean since the war. 'Varga drinks with Malvane on Tuesdays,' he says, to nobody. 'Today is Tuesday.'".
+    Greets again "Sully pours before you ask. 'Paid for,' he says." when kept(dova).
+    Greets again "Sully serves the table behind you first." when declined(party).
+    Greets again "'Two years,' says Sully. Her glass is still on the bar." when agreed(party) and state(board, departed).
+  }
+
+  // A favour (OR-11669): Sully asks it for Dova Osei, who will not ask. It runs out as the ore hauler departs, at
+  // watch 60, and the hour is said wherever it is told from that one number. Its answers and its aims are named alike
+  // but for their last word, so that the page goes on from one to the next.
+  Measure departs(thing).
+  Thing board "the departures board" at concourse {
+    State due "The departures board says ORE HAULER, {departs(board) as time}.".
+    State departed "The departures board says ORE HAULER, DEPARTED.".
+  }
+  Initially Assert state(board, due). Initially Set departs(board) to 60.
+  Relation agreed(group). Relation declined(group). Relation vargaDeaf(group). Relation kept(group).
+  Entity dova_debt: fact "The ore hauler takes Dova Osei when her air runs out, to work off the debt.".
+  Entity dova_cores: fact "Dova Osei kept a liner's core for nine years.".
+  Entity core_fed: fact "A cold core is fed from its own standby line, a little at a time.".
+  Person dova "Dova Osei" at concourse { Role "late of the liner Pallas". Ancestry human. Peaceable. Pronouns she.
+    Greets "'I am not begging,' says Dova Osei from the top of her bag. 'I am sitting.'" when at(dova, concourse).
+    Greets "'Ask me something,' says Dova Osei. 'I am paid to answer.'" when kept(dova).
+  }
+  Topic sully_dova with barkeep "Ask Sully about the woman on the concourse" when at(dova, concourse) once {
+    Says "'Dova Osei. Her ship left without her,' Sully says. 'At {departs(board) as time} her air runs out, and the ore hauler takes her for two years to pay for it. She won't ask anybody. I'm asking.'".
+    On discuss { Assert knows(actor, dova_debt). }
+  }
+  Topic dova_air_yes with barkeep "Say you will help her" answering sully_dova when true {
+    Says "'Don't tell her it was me,' says Sully.".
+    On discuss { Assert agreed(actor). }
+  }
+  Topic dova_air_no with barkeep "Say it is no business of yours" answering sully_dova when true {
+    Says "Sully takes your glass away. It was not empty.".
+    On discuss { Assert declined(actor). }
+  }
+  Topic dova_ship with dova "Ask Dova about her last ship" when at(dova, concourse) once {
+    Says "'I kept the Pallas's core for nine years,' says Dova. 'Then I slept through one sailing bell.'".
+    On discuss { Assert knows(actor, dova_cores). }
+  }
+  Topic okafor_dova with chief "Tell Okafor there is a core engineer on the concourse" when knows(actor, dova_cores) and knows(actor, dova_debt) and at(dova, concourse) once {
+    Says "Okafor looks up from all three screens. 'My outpost is nine days dead, and she is sitting on a bag? Her air is mine to pay.' She calls down, and Dova Osei comes up with her bag.".
+    On discuss { Assert kept(dova). Assert at(dova, ops). }
+  }
+  Action varga_dova "Ask Ilse Varga to lose Dova's debt" at comet with broker {
+    Requires knows(actor, dova_debt) and at(dova, concourse) and not vargaDeaf(actor).
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Assert kept(dova). Assert at(dova, comet). }
+    On failure { Assert vargaDeaf(actor). }
+    Result "'A debt is a line in a table,' says Varga, and deletes it. Sully goes out to the concourse, and comes back carrying a bag.".
+    Otherwise "'I could,' says Varga. 'You have nothing I want yet.'".
+  }
+  Rule dova_thanks heard near dova when kept(dova) once says "'I did not ask,' says Dova Osei. 'Thank you.'" said by dova { }
+  Rule dova_taken heard at concourse when watch(clock) >= departs(board) and at(dova, concourse)
+    says "Two stewards come for Dova Osei. She carries her own bag." { Retract at(dova, concourse). }
+  Rule hauler_departs heard within halcyon when watch(clock) >= departs(board) and state(board, due)
+    says "The deck shudders. The ore hauler has departed." { Retract state(board, due). Assert state(board, departed). }
+  Objective dova_air_ask when agreed(party) and state(board, due) until knows(party, dova_cores) or kept(dova) toward dova "Talk to Dova Osei, on the concourse. The ore hauler takes her at {departs(board) as time}.".
+  Objective dova_air_kept when agreed(party) and state(board, due) and knows(party, dova_cores) until kept(dova) toward chief by ops "Keep Dova Osei off the ore hauler. It departs at {departs(board) as time}, and Okafor, in operations, needs a core engineer.".
+  Topic dova_core with dova "Ask Dova about the silent outpost" when kept(dova) and not powered(lab) once {
+    Says "'Nine days? Then its core is cold,' says Dova. 'Never restart a cold core. Feed it from its own standby line, a little at a time.'".
+    On discuss { Assert knows(actor, core_fed). }
+  }
+  Action feed_core "Feed the core from its standby line, as Dova said" at lab {
+    Requires knows(actor, core_fed) and not powered(lab).
+    Time 1.
+    On success { Assert powered(lab). Assert knows(actor, relay_found). Assert knows(actor, fault_found). }
+    Result "The core takes a little, asks for more, and wakes.".
   }
 
   // Westernesse, on the set over the bar (DR-393; the owner, 28 December: "Westernesse is a show in the tethys universe

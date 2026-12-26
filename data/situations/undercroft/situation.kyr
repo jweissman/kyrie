@@ -1,5 +1,5 @@
 Module undercroft "Shut in under the shrine" {
-  Description "A storm has brought the roof of the shrine down across the trapdoor of its undercroft, and the company is shut in below in the dark. Five things are down there with it: a rat, a coin, words scratched on the wall, the trapdoor and the shrine's broken orrery. The keeper has wedged the fallen beam over the trapdoor and salted its edge against the dead, who walk the old way on a storm night. The way out is past her: talked round, answered with the shrine's office, or come round to by the old way through the far wall, into the barrow where the orrery's missing gear lies.".
+  Description "A storm has shut the company in under the shrine, in the dark. The way out is past the keeper who wedged the trapdoor, or by the old way through the far wall into the barrow.".
   Entity party: group "Your company".
   Place cellar "the undercroft" is room.
   Place above "the shrine" is room.
