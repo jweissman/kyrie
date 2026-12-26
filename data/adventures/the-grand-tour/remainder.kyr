@@ -29,7 +29,7 @@ Module sennet "The Grand Tour" {
   Person sabe "Orrel Sabe" at rem_deck {
     Role "Captain of the Slow Watch of the Remainder". Ancestry human. Calling cleric. Level 6. Peaceable. Pronouns he. Manner stoic.
     Likeness "abbess".
-    Greets "A very old man is seated on a coil of something at the foot of the mast with a slate on his knee, counting under his breath. He counts to eleven, and stops, and begins again. 'The eleventh,' he says, finishing, and does not look up. 'The Watch does not speak to a stranger before the second bell. There is a bench.'".
+    Greets "A very old man is seated at the foot of the mast with a slate on his knee, counting under his breath. He counts to eleven, and stops, and begins again. 'The eleventh,' he says, finishing, and does not look up. 'The Watch does not speak to a stranger before the second bell. There is a bench.'".
   }
   Person tamsin "Tamsin Quaye" at rem_count {
     Role "Reckoner of the Second Watch". Ancestry human. Calling mage. Level 4. Peaceable. Pronouns she. Manner jovial.
@@ -165,7 +165,7 @@ Module sennet "The Grand Tour" {
   // The hour with nobody to ask: the Watch is at its work, and the company sees something of the ship and is not told.
   Relation railSeen(group).
   Rule rail_unasked at rem_deck when onboard(party) and not secondBell(party) and watch(clock) >= boardedAt(party) + 2 and not railSeen(party)
-    says "Along the lee rail someone has set out a row of shallow dishes, and in each a heap of something grey and fine as flour. A woman goes down the row with a feather, drawing in every heap a short straight line. Behind her the first heap is smoothing itself flat again, from the edges in. At the hatch a man has a hand lifted to his brow, as if for a sail, and is looking at the low place in the sky where the ruling thins. You ask him. He goes below." {
+    says "Along the lee rail someone has set out a row of shallow dishes, and in each a heap of something grey and fine as flour. A woman goes down the row with a feather, drawing in every heap a short straight line. Behind her the first heap is smoothing itself flat again, from the edges in. At the hatch a man has a hand lifted to his brow, as if for a sail, and is looking at the low place in the sky where the ruling thins. You ask him. He goes below. Whatever it is, you will have to look at it without being told." {
     Assert railSeen(party).
   }
   Rule second_bell at rem_deck when onboard(party) and secondBell(party) and not belled(party)
@@ -194,7 +194,7 @@ Module sennet "The Grand Tour" {
     Requires holding(actor, pharos_lens) and not steadied(remainder).
     Time 6.
     On success { Spend pharos_lens from actor. Assert steadied(remainder). Assert befell(remainder_steadied). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack). }
-    Result "You go up the mast. The ring takes the lens as a hand takes a hand. A moment after, the green glass catches a light that has no source, and the whole of the ruled sky turns, very slowly, and finds a point in it to be arranged about. On the count-room's chart, a hundred feet below, a pin stops. Orrel Sabe lays down his slate. He does not count.".
+    Result "The ring takes the lens as a hand takes a hand. A moment after, the green glass catches a light that has no source, and the whole of the ruled sky turns, very slowly, and finds a point in it to be arranged about. On the count-room's chart, a hundred feet below, a pin stops. Orrel Sabe lays down his slate. He does not count.".
   }
   // ── The Divider ────────────────────────────────────────────────────────────────────────────────────────────────
   // The slack is thin and thinning, and a company that lingers in it is a thing the count has not yet divided. After
