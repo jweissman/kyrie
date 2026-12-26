@@ -158,6 +158,8 @@ unchanged: would a player willingly make a fifth expedition?
   a hundred and twenty pages a led warrior went thirty with nothing in hand, where it had gone fifty-eight.
 - **An aim says what it is for,** apart from when it holds, by a word of its own (`until`); what only guards it is no
   longer led to be undone (OR-11551).
+- **A toll on the road is explained at the inn,** and a haggle won there is kept: the toll's coin goes on a meal once and
+  comes off once, whoever keeps the inn says why food is dear when asked, and says when it is over (OR-11961, OR-11962).
 - **How an aim ended is on the record** of the act that ended it: met, or past doing, and by what. The page reads it from
   there, and whatever looks into an aim's condition reads one with a name as it reads one written out (OR-11552,
   OR-11678).

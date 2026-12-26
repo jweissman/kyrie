@@ -83,10 +83,10 @@ export class CountryLines {
   private static economy(s: Settlement, region: Region): string[] {
     const ways = RegionGeography.roads(region).filter(r => r.from.id === s.id || r.to.id === s.id).map(r => r.way);
     if (!ways.length) { return []; }
-    const { price, stock } = SettlementWriter.stock(s, region);
+    const { stock } = SettlementWriter.stock(s, region);
     return KyrTemplates.declaredWhere(SettlementWriter.template, 'trade', { t: s.id,
       tolled: ways.map(w => `tolls(?collector, ${w})`).join(' or '),
-      open: ways.map(w => `not tolls(?collector, ${w})`).join(' and '), dear: `${price + 1}`, price: `${price}`,
-      stock: `${stock}`, at: SettlementWriter.standing(region, s, 'innkeeper') }, 'settlement');
+      open: ways.map(w => `not tolls(?collector, ${w})`).join(' and '), stock: `${stock}`,
+      at: SettlementWriter.standing(region, s, 'innkeeper') }, 'settlement');
   }
 }
