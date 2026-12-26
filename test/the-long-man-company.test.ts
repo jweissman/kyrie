@@ -7,6 +7,7 @@ import { Serve } from '../src/cli/serve';
 import { PlayHttpServer } from '../src/cli/service/play-http-server';
 import { PlayService } from '../src/cli/service/play-service';
 import { MemorySessionRepository } from '../src/cli/service/memory-session-repository';
+import { ShelvedRooms } from './support/shelved-rooms';
 import { Table } from './support/table';
 import { Journey } from '../src/session/journey';
 
@@ -426,6 +427,28 @@ describe('a ruling at the table', () => {
     expect(done.receipt.checks).toMatchObject([{ actor: 'longman__party_2', edge: 1, dice: [19, 17], success: true }]);
     expect(done.receipt.narration).toEqual(['A whole crown.']);
     expect(done.receipt.consequences).toMatchObject([{ of: 'gold', quantity: 3 }]);
+  }, 60000);
+  // It is an act written into the place's own module on a copy of the game, and the room's own from then on: on the
+  // disk it is kept as anything installed in a room is (RoomInstalls, OR-12121).
+  it('is written once in its room, and by no command after, beside a country left as it was', async () => {
+    const rooms = new ShelvedRooms(), { shelf } = rooms, label = 'Ask for a few coppers';
+    await rooms.call('start_session', { sessionId: 'a', campaign: home, seed: 'merrow' });
+    const [country] = shelf.countries as [string], was = shelf.written(country);
+    const ruling = { sessionId: 'a', expectedRevision: 0, actor: 'party', label, intent: 'I ask for coppers',
+      reason: 'they are paid today', minutes: 10, standing: true, skill: 'persuasion', difficulty: 'dc_fair',
+      success: ['+2 gold'], result: 'Two coppers.', otherwise: 'Nobody spares a thing.' };
+    const { proposalId } = await rooms.call('propose_ruling', ruling) as { proposalId: string };
+    await rooms.call('rule', { ...ruling, proposalId, requestId: 'coppers' });
+    const [ruled] = shelf.installed as [string], once = shelf.written(ruled);
+    expect([ruled, 'a.json'].map(f => shelf.text(f).includes(`"name":"${label}"`))).toEqual([true, false]);
+    await rooms.hour('a', 1);
+    const before = [await rooms.offers('a'), rooms.live('a')];
+    rooms.again();
+    expect([await rooms.offers('a'), rooms.live('a')]).toEqual(before);
+    await rooms.hour('a', 2);
+    expect([shelf.installed, shelf.written(ruled), shelf.written(country), shelf.own('a.json')])
+      .toEqual([[ruled], once, was, []]);
+    shelf.clear();
   }, 60000);
 });
 
