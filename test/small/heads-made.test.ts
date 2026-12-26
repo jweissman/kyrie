@@ -83,7 +83,8 @@ describe('the adventures\' heads, before the worlds that need them', () => {
       delete HeadDrafts.built;
       ParseCache.store = { get: key => kept.get(key) as Module | undefined, set: (key, m) => { kept.set(key, m); } };
       expect([await drawn(false), await drawn(true), await drawn(false)]).toEqual([['lines'], ['text'], ['lines']]);
-      expect(kept.size).toBe(2);
+      // Of the heads alone: a text read beside them is kept in the store too, where no other file has read it yet.
+      expect([...kept.keys()].filter(k => k.startsWith('\u0006head:')).length).toBe(2);
     } finally {
       ModuleSource.asText = false; ParseCache.store = was; if (built) { HeadDrafts.built = built; }
     }

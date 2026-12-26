@@ -3,7 +3,7 @@ import { Bestiary } from '../ports/bestiary';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
 import { Interruption } from '../campaign/interruption';
-import { Errands } from './errands';
+import { Processes } from '../process';
 import { Owed } from './owed';
 import type { CampaignView } from '../campaign-view';
 import type { Happening } from './happening';
@@ -110,7 +110,7 @@ export class VoiceContext {
   // with a beast between him and the day had joined with "It's not as if anything is keeping me here").
   private static owes(campaign: CampaignView, h: Happening, shelter: string): { errand?: string; plight?: string } {
     const actor = h.actor ?? '';
-    if (h.kind === 'farewell') { return { errand: Errands.out(campaign, actor) ? 'out' : 'done' }; }
+    if (h.kind === 'farewell') { return { errand: Processes.given(campaign, actor) ? 'out' : 'done' }; }
     return h.kind === 'join' && (shelter === 'underground' || this.mood(campaign, actor).mood) ? { plight: 'yes' } : {};
   }
   private static home(campaign: CampaignView, company: string): string | undefined {

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { DrawnWorld } from '../src/composition/drawn-world';
+import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
@@ -215,5 +217,37 @@ describe('a companion\'s own words', () => {
     for (const step of ['yard gate', 'back door', 'Ask Wat to join', 'back door']) { await Household.act(s, step); }
     const e = await Household.act(s, 'yard gate');
     expect((e.perceptions ?? []).map(p => p.text)).toContain('Wat stops at the gate and looks down the lane, the way Father went with the cart.');
+  }, 60000);
+});
+
+// Each of Iscoed's three lives is taken by the one it begins beside as the life its opening told (OR-8043): a hand of
+// the salt-pans, told by the salter "I can't leave the pans. You can", had been met at the next word with "Holgar takes
+// in your road dust", and on the landing of his own town with "A stranger!".
+const strange = /stranger|new face|road dust|know you,|not from here|cannot place|You.re back/i;
+describe('the one each of Iscoed\'s lives begins beside', () => {
+  const begun = async (origin: string) => Journey.of(await DrawnWorld.start('iscoed', { origin,
+    party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+  // What somebody says as the company turns to them, by its line's id and its words; and they are left again.
+  const met = async (j: Journey, who: string) => {
+    await j.play(`Talk to ${who}`);
+    const said = j.session.campaign.history.at(-1)!.voiced?.find(v => v.kind === 'address');
+    await j.play('Take your leave');
+    return { id: said?.id ?? '', text: said?.text ?? '' };
+  };
+  it('takes a hand of the salt-pans as one of the town\'s own, and so does the town', async () => {
+    const j = await begun('pans'), salter = await met(j, 'Holgar');
+    expect(salter.id).toMatch(/^(own|address\.neighbour\.again)/);
+    expect(salter.text).not.toMatch(strange);
+    await j.play('To the landing at Porthalen');
+    for (const who of ['Gwil', 'Ffion Wyn']) { expect((await met(j, who)).text).not.toMatch(strange); }
+  }, 60000);
+  // Nest, who has just told the heir who she is, says no more on being turned to until the gate is shut (herself, and
+  // not Nest Read, who waits on the same green in this country: OR-12020).
+  it('takes a drover as a cousin, and the heir to the weir as no stranger', async () => {
+    const drove = await begun('drove'), weir = await begun('weir');
+    const owain = await met(drove, 'Owain'), nest = await met(weir, 'Nest$');
+    expect(owain.id).toMatch(/^(own|address\.kin)/);
+    expect(nest.id).toBe('');
+    expect(owain.text).not.toMatch(strange);
   }, 60000);
 });
