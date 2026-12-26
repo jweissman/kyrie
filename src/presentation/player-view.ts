@@ -5,7 +5,7 @@ import { PresentedNames } from './presented-names';
 import { ReadoutReads } from '../campaign/readout-reads';
 import { Crossing } from '../campaign/crossing';
 import { SpellActs } from '../record';
-import { ContestedOpening } from '../process';
+import { ContestedOpening, Ways } from '../process';
 import { OwnWords } from './own-words';
 import { type Operator, Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
   EntityIndex, KyrObservations, WorldReads, Delta, type Objective } from 'kyr-lang';
@@ -152,7 +152,7 @@ export class PlayerView {
     // Nothing can be done to someone the company does not see.
     const once = SpellActs.once(offered);
     const seen = world.module.seen ? once.filter(a => this.sees(world, actor, a)) : once;
-    const visible = OwnWords.unasked(world.module, seen);
+    const visible = OwnWords.unasked(world.module, this.awaited(world, actor, seen));
     // A row whose wording throws is dropped and counted, the rest drawn (the soft prune: PlayCensus.row).
     const rows = ActionPresentation.choices(visible, campaign.schemaList).flatMap(row => PlayCensus.row(() => {
       row.choice.time = ActionTime.of(row.action, world);
@@ -207,6 +207,12 @@ export class PlayerView {
     const what = Object.entries(row.action.bindings ?? {}).filter(([, v]) => types.get(v)?.type !== 'member')
       .map(([k, v]) => `${k}=${world.one('itemKind', v) ?? v}`);
     return `${row.action.schema}|${row.choice.keyed ?? row.choice.name}|${what.join(',')}`;
+  }
+  // Nor is the dark waited for by whoever stands in it already (a lightless cellar at noon: "The light goes. It is
+  // dark."). The page alone had left that row out, and the terminal and the runner offered it (OR-11685).
+  private static awaited(world: World, actor: string, offered: readonly Operator[]): readonly Operator[] {
+    const dusk = offered.some(a => a.schema === 'wait_for_dark') && Ways.dark(world, actor);
+    return dusk ? offered.filter(a => a.schema !== 'wait_for_dark') : offered;
   }
   private static sees(world: World, actor: string, action: Operator): boolean {
     const seen = world.module.seen ?? {};

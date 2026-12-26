@@ -90,10 +90,9 @@ export class PlaceRest {
   }
   // A row that would do nothing (OR-6160): no command, and no page of its own (a way whose acts an engagement held
   // back); or the look at what the company is engaged in, every move of which is among the four (the cards on the
-  // window table while the hand is dealt: its page would be the four again); or the dark waited for by one who stands
-  // in it already (a lightless cellar at noon: "The light goes. It is dark.").
+  // window table while the hand is dealt: its page would be the four again).
   private static idle(frame: Pick<Frame, 'screen'>, menu: MenuNode, c: Choice, led: ReadonlySet<string>): boolean {
-    if (c.command || c.focus) { return !!frame.screen.dark && c.does === 'wait_for_dark'; }
+    if (c.command || c.focus) { return false; }
     const engaged = frame.screen.warned ? undefined : frame.screen.engaged?.id;
     if (!/#(look|talk)$/.test(c.id)) { return !c.children?.length; }
     if (c.id !== `${engaged}#look`) { return false; }

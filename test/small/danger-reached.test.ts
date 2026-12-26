@@ -4,6 +4,7 @@ import { Glanced } from '../support/glanced';
 import { MenuCensus } from '../support/menu-census';
 import { WaysShown } from '../support/ways-shown';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { PlayerFrame } from '../../src/presentation/player-frame';
 import type { Frame } from '../../src/creation/protocol';
 
 // Someone here who means the company harm is met where they stand, and everything that can be done about them is on
@@ -146,6 +147,14 @@ describe('a place in the pitch dark', () => {
     expect(waits).not.toContain('wait_for_dark');
     expect(MenuCensus.undrawn(frame)).toEqual([]);
     expect(MenuCensus.crowded(frame)).toEqual([]);
+  });
+  // In no client: the page alone had left that wait out, and the terminal and the runner offered it (OR-11685).
+  it('offers the dark to wait for to no one who stands in it, whatever draws the rows', async () => {
+    const waits = (t: Tiny) => PlayerFrame.of(t.campaign).rows.map(r => r.choice.id).filter(c => c.startsWith('wait_for'));
+    const t = await Tiny.start(cellar, { horizon: ['belongings', 'inhabitants', 'discovery'] });
+    expect(waits(t)).toEqual([]);
+    await t.perform('go(t__stair,t__hall)');
+    expect(waits(t)).toEqual(['wait_for_dark']);
   });
   // Nor beside a danger every act on whom has its own row (OR-11679: in the hall of the bones, the banshees there, the
   // three ways on, a second light and the waits were on no page).
