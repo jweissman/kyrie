@@ -102,6 +102,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       await turn.click();
       expect(new URL(page.url()).search).toBe(target!);
       await page.getByRole('link', { name: 'Back to results' }).click();
+      await page.locator('.searching #chapter-results a').first().waitFor();
       expect(await page.locator('#find').inputValue()).toBe('battleaxe');
       expect(await page.locator('#chapter-results a').first().innerText()).toMatch(/battleaxe/i);
     } finally { await page.close(); }
@@ -126,7 +127,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       await page.goto(`file://${join(site, 'encyclopedia', 'magic.html')}`);
       const contents = page.locator('#chapter-contents');
       expect(await contents.getAttribute('open')).toBeNull();
-      expect(await page.getByRole('searchbox', { name: 'Search chapter' }).isVisible()).toBe(true);
+      const field = page.getByRole('searchbox', { name: 'Search chapter' });
+      expect(await field.isVisible()).toBe(true);
+      const box = await field.boundingBox();
+      expect(box!.y + box!.height).toBeLessThan(844);
       await contents.locator('summary').first().click();
       await contents.getByRole('link', { name: 'Spells by calling and level' }).click();
       expect(new URL(page.url()).hash).toBe('#spells-by-calling');

@@ -55,6 +55,7 @@ export class SheetEncyclopedia {
           await page.locator('#chapter-results a').first().click();
           await page.locator('.page-turns a').first().click();
           await page.getByRole('link', { name: 'Back to results' }).click();
+          await page.locator('.searching #chapter-results a').first().waitFor();
           if (await page.locator('#find').inputValue() !== 'battleaxe') { throw new Error('Search lost on return'); }
         }
         const hover = SheetEncyclopedia.hovered[id];
