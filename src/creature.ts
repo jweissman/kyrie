@@ -23,6 +23,8 @@ export interface ConditionInstance {
   amount?: number;
   // The save its holder makes again on each turn it loses to it, a success ending it (see ShakingOff).
   again?: { kind: string; difficulty: number };
+  // An ability check spends the turn and has neither save bonuses nor a limit on successes.
+  escape?: { stat: string; difficulty: number };
 }
 // charges: the uses a charged thing has left (a wand), where it has been used; its kind's charges until then.
 export interface ItemInstance {

@@ -1,4 +1,7 @@
+import { Fighting } from './fighting';
+import { ActorValues } from './actor-values';
 import { Conditions } from '../ports/conditions';
+import type { Attribute } from './catalog-schema';
 import { Effecting } from './effecting';
 import type { EffectContext } from '../effect-context';
 import type { Expressions } from './expressions';
@@ -9,6 +12,15 @@ import type { Fighter } from '../model';
 // the effect"): a condition laid by a save marked `again` keeps the save and its difficulty, and its holder, on each
 // turn it loses to it, saves again; a success ends it, and the turn is spent on the effort.
 export class ShakingOff {
+  static validate(effect: Effect) {
+    if (effect.kind !== 'apply' || effect.escape === undefined) { return; }
+    const check = effect.escape;
+    if (!check || !ActorValues.attributes.includes(check.stat as Attribute)
+      || !Number.isSafeInteger(check.difficulty) || check.difficulty < 1
+      || effect.save?.again || effect.clock || !Conditions.skips(effect.status)) {
+      throw new Error('An escape check needs a round-based hold, one attribute and a positive whole difficulty');
+    }
+  }
   static mark(effect: Effect, target: Fighter, actor: Fighter | undefined,
     context: { expressions: Expressions; castingLevel?: number }) {
     if (effect.kind !== 'apply' || !effect.save?.again || !effect.save.kind) { return; }
@@ -31,15 +43,28 @@ export class ShakingOff {
   // the turn lost ("You cannot act: prone, this turn only."), which had been told with no reason.
   private static lost(holder: Fighter): { held?: string; left?: number } {
     const [most] = holder.statuses.filter(s => Conditions.skips(s.id)).sort((a, b) => b.remaining - a.remaining);
-    return !most ? {} : { held: most.id, ...most.clock || most.again ? {} : { left: Math.max(0, most.remaining - 1) } };
+    return !most ? {} : { held: most.id, ...most.clock || most.again || most.escape ? {}
+      : { left: Math.max(0, most.remaining - 1) } };
+  }
+  private static escape(holder: Fighter, { stat, difficulty }: { stat: string; difficulty: number },
+    context: EffectContext) {
+    const engine = Effecting.given;
+    const die = Fighting.d20(() => context.expressions!.number('1d20'), engine.modifiers(holder));
+    const modifier = Fighting.statMod(engine.scores(holder)[stat as Attribute]);
+    const rolled = die + modifier, success = rolled >= difficulty;
+    context.events.push({ type: 'check', turn: context.turn, actor: holder.id, skill: 'escape',
+      die, stat, modifier, rolled, difficulty, success });
+    return success;
   }
   // The turn lost, and what took it.
   static tick(holder: Fighter, context: EffectContext): { held?: string; left?: number } {
     const lost = this.lost(holder);
-    for (const s of holder.statuses.filter(s => s.again && holder.hp > 0)) {
-      if (Effecting.given.save(holder, s.again!.kind, s.again!.difficulty, context)) { s.remaining = 0; }
+    if (holder.hp <= 0) { return lost; }
+    for (const s of holder.statuses) {
+      if (s.escape ? this.escape(holder, s.escape, context)
+        : s.again && Effecting.given.save(holder, s.again.kind, s.again.difficulty, context)) { s.remaining = 0; }
     }
-    Effecting.given.expire(holder, s => !!s.again && s.remaining <= 0, context);
+    Effecting.given.expire(holder, s => !!(s.again || s.escape) && s.remaining <= 0, context);
     return lost;
   }
 }

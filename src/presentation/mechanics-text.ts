@@ -63,7 +63,7 @@ export class MechanicsText {
     const spell = !ability.spell || elsewhere.kind ? [] : ability.spell.level ? [`${an} ${kind} spell of the ${Spellcasting.ordinal(level)} level.`]
       : [];
     // A power whose doing is the world's says what it is for (Empathy: "The feeling under what someone says").
-    const complex = ability.spell?.sustain || ability.effects.some(e => 'survive' in e && e.survive);
+    const complex = ability.spell?.sustain || ability.effects.some(e => 'survive' in e || 'escape' in e);
     const summary = complex && ability.description ? ability.description : text ? `${this.capitalize(text)}.` : ability.description ?? ability.name;
     return { summary, details: [...details, ...spell, ...costs] };
   }

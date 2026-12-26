@@ -199,6 +199,61 @@ describe('specialist studies', () => {
   });
 });
 
+describe('escape from Maze', () => {
+  it('spends a whole turn escaping Maze with Intelligence and no initial save', () => {
+    const victim = { ...foe(), intelligence: 50 }, mage = adept(['maze', 'wait']);
+    const b = new Battle({ id: 'escape', combatants: [mage, victim], abilities: Content.abilities }, 'maze', 60);
+    b.step(b.legalCommands().find(c => c.ability === 'maze')!);
+    const checks = b.events.filter(e => e.type === 'check');
+    expect(checks).toHaveLength(1);
+    expect(checks[0]).toMatchObject({ actor: victim.id, stat: 'intelligence', modifier: 20,
+      difficulty: 20, success: true });
+    expect(b.events.some(e => e.type === 'save')).toBe(false);
+    expect(b.events.some(e => e.type === 'skip' && e.actor === victim.id)).toBe(true);
+    expect(b.events.some(e => e.type === 'expire' && e.detail === 'mazed')).toBe(true);
+    expect(b.state.actor).toBe(mage.id);
+    expect(SpellFidelity.row('maze', 'maze').grades.resolution).toBe('pass');
+  });
+  it('lets a trapped foe try each round and returns it after the hundredth failure', () => {
+    const victim = { ...foe('lost', 90), intelligence: 1, level: 20 }, mage = adept(['maze', 'wait']);
+    const b = new Battle({ id: 'lost', combatants: [mage, victim], abilities: Content.abilities }, 'maze', 300);
+    b.step(b.legalCommands().find(c => c.ability === 'maze')!);
+    for (let round = 1; round < 100; round++) {
+      expect(b.state.actor).toBe(mage.id);
+      expect(b.state.combatants.find(f => f.id === victim.id)!.statuses.some(s => s.id === 'mazed')).toBe(true);
+      b.step(b.legalCommands().find(c => c.ability === 'wait')!);
+    }
+    const checks = b.events.filter(e => e.type === 'check');
+    expect(checks).toHaveLength(100);
+    expect(checks.every(c => !c.success && c.modifier === -5)).toBe(true);
+    expect(b.events.filter(e => e.type === 'expire' && e.detail === 'mazed')).toHaveLength(1);
+    expect(b.state.combatants.find(f => f.id === victim.id)!.statuses.some(s => s.id === 'mazed')).toBe(false);
+  });
+  it('respects spell resistance and keeps shorter banishments free of escape rolls', () => {
+    const victim = foe(), mage = adept(['maze']), { cast, context } = trial(mage, [victim]);
+    victim.statuses.push({ id: 'resistant_to_spells', remaining: 4, amount: 80 });
+    cast('maze', victim.id);
+    expect(context.events.find(e => e.type === 'resist')).toMatchObject({ success: false });
+    expect(victim.statuses.some(s => s.id === 'mazed')).toBe(false);
+    Effects.condition({ kind: 'apply', target: 'enemy', status: 'mazed', duration: 2 }, victim, context);
+    expect(victim.statuses.find(s => s.id === 'mazed')?.escape).toBeUndefined();
+  });
+  it('rejects an escape check without a lost turn or with an unknown ability', () => {
+    const effect = { kind: 'apply', target: 'enemy', status: 'mazed', duration: 2,
+      escape: { stat: 'intelligence', difficulty: 20 } } as const;
+    for (const bad of [{ ...effect, status: 'lit' }, { ...effect, clock: 'world-time' as const },
+      { ...effect, escape: { stat: 'level', difficulty: 20 } }, { ...effect, escape: { stat: 'wisdom', difficulty: 0 } }]) {
+      expect(() => Effects.validate(bad, [])).toThrow('escape check');
+    }
+  });
+  it('reports the wrong escape difficulty even with a matching round limit', () => {
+    const spell = structuredClone(Canon.abilities.maze!);
+    const hold = spell.effects!.find(e => e.kind === 'apply')!;
+    hold.escape!.difficulty = 19;
+    expect(SpellFidelity.row('maze', 'maze', spell).duration.verdict).toBe('differs');
+  });
+});
+
 describe('high magic and its lesser forms', () => {
   it('allows one private action for Borrowed Moment and 1d4+1 for Time Stop without touching a foe', () => {
     for (const id of ['quicksilver_soles', 'time_stop']) {

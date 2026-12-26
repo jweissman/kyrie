@@ -658,7 +658,8 @@
   "disintegrate": "test/spell-studies.test.ts",
   "dancing_lights": "test/spell-studies.test.ts",
   "finger_of_death": "test/spell-studies.test.ts",
-  "ice_storm": "test/spell-studies.test.ts"
+  "ice_storm": "test/spell-studies.test.ts",
+  "maze": "test/spell-studies.test.ts"
  },
  "conversions": {
   "sound_burst": {

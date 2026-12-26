@@ -20,6 +20,7 @@ import { KindDefenses, type Hit } from './kind-defenses';
 import { PlaceLaws } from './rules/place-laws';
 import { GatheredModifiers } from './gathered-modifiers';
 import { SaveOutcome } from './rules/save-outcome';
+import { ShakingOff } from './rules/shaking-off';
 import { Lasting } from './rules/lasting'; import { HitDicePool } from './rules/hit-dice-pool';
 import { Images } from './rules/images'; import { Pools, type Kept, type Stands } from './rules/pools';
 import { ConditionAmount } from './rules/condition-amount';
@@ -101,7 +102,8 @@ export class Effects {
       && !RuleConstants.damageTypes.includes(effect.damageType!)) {
       throw new Error(`Unknown damage type ${effect.damageType}`);
     }
-    SaveOutcome.validate(effect); HitDicePool.validateRange(effect); Targeting.validate(effect);
+    SaveOutcome.validate(effect); ShakingOff.validate(effect);
+    HitDicePool.validateRange(effect); Targeting.validate(effect);
     if (effect.save && (effect.save.stat === undefined) === (effect.save.kind === undefined)) {
       throw new Error('A save names either an attribute or a save category');
     }
@@ -430,7 +432,7 @@ export class Effects {
     target.statuses.push({ id: effect.status, remaining: rounds + longer, ...effect.clock ? { clock: effect.clock }: {},
       ...!effect.clock && context.actor && context.actor.id !== target.id ? { waits: true } : {},
       ...context.source ? { source: context.source.id } : {}, ...context.actor ? { by: context.actor.id } : {},
-      ...Dispel.metadata(effect, context),
+      ...Dispel.metadata(effect, context), ...effect.escape ? { escape: effect.escape } : {},
       ...pools, ...images ? { images } : {}, ...ConditionAmount.held(amount, prior) });
     const laid = Pools.drawn(pools);
     Effects.detail(context, target, { type: 'status', detail: effect.status, amount: rounds,

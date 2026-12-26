@@ -2399,6 +2399,12 @@ Let a company exploit the Mint’s law of wages once. Recalling a column relieve
 soldiers to a vault. Let equipment, a spell or a fight decide the price of using the press.
 Source: asks/2026-12-25-false-pay.md. Adds to: DR-435. Capability: II-world/deep-sites.feature.
 
+### DR-445 · One SRD rule at a time · 2026-12-25 · active
+
+Take one engine blocker through a playable spell. Maze tests a full turn spent escaping a hold by
+an ability check. Only an effect that asks for the check gives its captive that chance.
+Source: asks/2026-12-25-maze.md. Adds to: DR-022, DR-443. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
