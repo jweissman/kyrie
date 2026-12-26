@@ -75,6 +75,25 @@ exposed and concealment is a flat 20%. The clock ends with the fight. Distance, 
 slowed movement and damage to objects remain outside this model. Mind Fog and Stinking Cloud
 need exposure history and effects after exit. Grease and Web also need movement rules.
 
+## Checks for the spells already in play
+
+Read the Spells table from `bun scripts/srd-fidelity.ts` by SRD title. Count a title as passing
+resolution if any of its local versions passes. Among the 76 with no passing version, 23 appear at
+level seven or higher for wizards or clerics. The ninth-level cases are Meteor Swarm, Energy Drain
+and Freedom. Across all levels 42 have a save or difficulty discrepancy in every version. Check
+the list used to compute the difficulty and the timing of the save before changing a number.
+
+For 27 titles a version differs on just one resolution field. These are triage leads. The scan
+does not count clauses it cannot represent.
+
+- Thirteen differ on duration. Compare the spell clock and the lasting consequences separately.
+  For example, the first condition in Prismatic Spray has a clock, even though the spray is
+  instantaneous. For Power Word Stun, check each hit point band against its own dice.
+- Ten differ on targeting. Test Scorching Ray against both one target and several, with separate
+  attack rolls. For Knock check the number of closures opened on a single object.
+- Four differ on attack delivery. Check Bestow Curse, Polymorph, Raise Dead and Irresistible Dance
+  against the recipient's willingness. A touch range alone does not establish an attack roll.
+
 ## The high levels
 
 Among spells listed at levels seven through nine for wizards or clerics, the concordance has the

@@ -82,7 +82,9 @@ export class Positions {
     const foes = Targeting.candidates('enemy', actor, [...fighters]), seen = new Set<Zone>();
     if (this.area(ability) === 'line') { return foes; }
     if (ability.spell?.zoneDuration && ability.effects.every(e => e.target === 'all')) {
-      foes.push(...Targeting.candidates('ally', actor, [...fighters]).filter(f => f.id !== actor.id));
+      for (const ally of Targeting.candidates('ally', actor, [...fighters])) {
+        if (ally.id !== actor.id) { foes.push(ally); }
+      }
     }
     return foes.filter(f => {
       const z = this.zone(f, fighters);
