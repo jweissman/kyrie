@@ -70,3 +70,18 @@ describe('a second press of a choice held', () => {
     expect(said).toEqual(['arm elf', 'Elf (press it again, or hold it, to take it)', 'arm ', 'take elf']);
   });
 });
+describe('the key that asks why', () => {
+  // It had answered "Nothing stands out here." under a row lit in gold, and again under a red one (careful-reader-
+  // v3-11, P47, P111): of a marked row it says why that row is marked, then what the diamond holds.
+  const row = (id: string, more: Partial<ZxRow> = {}): ZxRow => ({ id, label: id, go: () => undefined, ...more });
+  const gold = row('stones', { tone: 'gold', more: 'Your aim: the map marks them' }), plain = row('lane');
+  const parts = (rows: ZxRow[], words: string[] = []) => ({ kind: 'page' as const, id: 'p', lines: [], rows,
+    diamond: { words } });
+  it('says of a marked row why it is marked, and never that nothing stands out beside one', () => {
+    expect(ZxKeys.why(parts([gold, plain]), gold)).toBe('Your aim: the map marks them');
+    expect(ZxKeys.why(parts([gold, plain], ['To learn: the sack']), gold))
+      .toBe('Your aim: the map marks them · Here: To learn: the sack.');
+    expect(ZxKeys.why(parts([gold, plain]), plain)).toBe('Nothing else stands out here.');
+    expect(ZxKeys.why(parts([plain]), plain)).toBe('Nothing stands out here.');
+  });
+});
