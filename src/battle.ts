@@ -11,7 +11,7 @@ import { Tactics } from './tactics'; import { Parley } from './parley'; import {
 import { Quarry } from './quarry'; 
 import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
 import { BattleAbilities } from './battle-abilities'; import { BattleDraws } from './battle-draws';
-import { HeavyBlow } from './heavy-blow'; import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
+import { HeavyBlow } from './heavy-blow'; import { Intents } from './intents'; import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
 import type { BattleState, CombatEvent, Command, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
 
 // Orsino's combat loop (Combat.round and Combat.turn): each round everyone rolls initiative (d20 + DEX modifier +
@@ -27,7 +27,7 @@ export class Battle {
   private cursor = 0; private turn = 1;
   private outcome: Outcome | null = null; private history: CombatEvent[] = [];
   // What each creature on the other side means to do this round, decided as the round begins.
-  private intents = new Map<string, Command>();
+  private intents = new Intents();
   // Actions left in the current turn (Orsino's attacksPerTurn with extraAttacksPerTurn), and the one thing a creature
   // acting at random has fallen on doing.
   private actions = 1; private impulse?: Command;
@@ -121,9 +121,9 @@ export class Battle {
   get acting(): string { return this.outcome ? '' : this.order[this.cursor]!; }
   // The same as it stands for one whose turn it is, or were it theirs.
   private seen(actor: string): BattleState {
-    const { terms, you, outcome, intents, departed, barked } = this;
+    const { terms, you, outcome, departed, barked } = this, intents = this.intents.record;
     return { combatants: this.fighters, turn: this.turn, ...terms.yields ? { bout: true as const } : {},
-      ...you ? { you } : {}, actor, outcome, ...intents.size ? { intents: Object.fromEntries(intents) } : {},
+      ...you ? { you } : {}, actor, outcome, ...intents ? { intents } : {},
       order: this.order.slice(this.cursor), ...barked.length ? { barked } : {},
       ...departed.length ? { departed: departed.map(f => ({ id: f.id, name: f.name })) } : {} };
   }
@@ -138,7 +138,7 @@ export class Battle {
   get events(): CombatEvent[] { return structuredClone(this.history); }
   // What happened, uncopied, to be read only (three copies of a rehearsal's events had been a tenth of its cost).
   get record(): readonly CombatEvent[] { return this.history; }
-  private actor(): Fighter { return this.fighters.find(f => f.id === this.order[this.cursor])!; }
+  private actor(): Fighter { const id = this.order[this.cursor]; return this.fighters.find(f => f.id === id)!; }
   // What a creature may do as the fight stands (see FightOptions).
   usable(actor: Fighter): ArenaAbility[] { return this.options.usable(actor, this.standing()); }
   private standing(): Standing {
@@ -205,7 +205,7 @@ export class Battle {
   private declare() {
     // The first round's, before anything has happened, are the same in every fight of a muster.
     const first = this.muster?.quiet && this.rounds === 1 && this.history.length === 1 ? this.muster : undefined;
-    this.intents = new Map(first?.meant);
+    this.intents = new Intents(first?.meant);
     if (first?.meant) { return; }
     const theirs = this.fighters.filter(x => x.hp > 0 && x.team !== 'fighters');
     // One of a band gathers a heavy blow at a time, each of those who could in turn; and none where the company, having

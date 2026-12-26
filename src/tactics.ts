@@ -1,7 +1,6 @@
 import { RuleConstants } from './ports/rule-constants';
 import { AbilityUse } from './ability-use';
 import { Bodies } from './ports/bodies';
-import { Content } from './content';
 import { Effects } from './effects';
 import { ItemCatalog } from './item-catalog';
 import { KindDefenses } from './kind-defenses';
@@ -69,7 +68,7 @@ export class Tactics {
     const target = state.combatants.find(f => f.id === command.target)!;
     // A thing carried to use up is scored as what using it does, as it was carried in (see ItemCatalog.fought).
     // Words (Parley) are no blow, and score nothing.
-    const ability = Content.ability(command.ability) ?? ItemCatalog.fought(actor, command.ability);
+    const ability = known.ability(command.ability) ?? ItemCatalog.fought(actor, command.ability);
     if (!ability) { return 0; }
     const area = Positions.area(ability);
     const caught = area ? Positions.caught(actor, command.target, area, state.combatants) : undefined;
@@ -169,8 +168,8 @@ export class Tactics {
   static order(a: string, b: string): number { return a < b ? -1 : a > b ? 1 : 0; }
   // A creature's own power is used before a plain blow when it hurts or holds (a drain, a paralysing touch), not one
   // that only hinders (a curse, a fear), which would have the barrow-dead cursing instead of striking.
-  private static own(actor: Fighter, c: Command): number {
-    const power = actor.innate?.includes(c.ability) ? Content.ability(c.ability) : undefined;
+  private static own(known: Reckoned, c: Command): number {
+    const power = known.actor.innate?.includes(c.ability) ? known.ability(c.ability) : undefined;
     // A hold of its nature, no spell, is its own as well (the mummy's despair, once a day).
     return power?.effects.some(e => (power.spell && ['damage', 'drain'].includes(e.kind))
       || (e.kind === 'apply' && e.target !== 'self' && Effects.skips(e.status))) ? 12 : 0;
@@ -189,7 +188,7 @@ export class Tactics {
     const known = new Reckoned(actor);
     let best: Command | undefined, most = 0;
     for (const command of legal) {
-      const score = Tactics.score(state, command, known) + Tactics.own(actor, command);
+      const score = Tactics.score(state, command, known) + Tactics.own(known, command);
       if (!best || (score - most || Tactics.first(actor, best, command)) > 0) { best = command; most = score; }
     }
     if (!best) { throw new Error('No legal tactical command'); }

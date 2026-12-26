@@ -24,16 +24,16 @@ export class Targeting {
     const friend = (f.team === actor.team) !== !!own.changeAllegiance;
     if (target === 'dead ally') { return f.hp === 0 && friend; }
     if (f.hp === 0) { return false; }
+    // Whose side it is on is asked before what it is under, which takes the longer to read.
+    const itself = f.id === actor.id;
+    if (target !== 'creature' && target !== 'all' && (friend || itself) === Targeting.hostile.has(target)) { return false; }
     // One out of reach (Orsino's untargetable: invulnerable, mazed, time-walking) is aimed at by no one but itself.
     // Orsino lets whoever aims at it save to reach it after all; Kyr's is beyond reach while it lasts.
-    const its = f === actor ? own : Effecting.given.modifiers(f);
-    if (f.id !== actor.id && its.untargetable) { return false; }
-    if (target === 'creature' || target === 'all') { return true; }
-    if (!Targeting.hostile.has(target)) { return friend || f.id === actor.id; }
     // The one foe gone for is never one unseen (Orsino's invisible), unless the invisible are seen; what falls on
     // every foe falls on them too.
-    if (target === 'enemy' && !friend && !own.seeInvisible && its.invisible) { return false; }
-    return !friend && f.id !== actor.id;
+    if (itself) { return true; }
+    const its = Effecting.given.modifiers(f);
+    return !its.untargetable && !(target === 'enemy' && !own.seeInvisible && its.invisible);
   }
   private static readonly hostile: ReadonlySet<Target> = new Set(['enemy', 'enemies', 'random enemy', 'random enemies']);
   // The kind each of an ability's effects needs of whom it falls on, where every one of them needs one (charm on
