@@ -2737,6 +2737,19 @@ The lead's calls, which can be taken back (doc/design/hosted-table.md):
 
 Source: asks/2026-12-26-hosted-table.md. Adds to: DR-468, DR-469, DR-473. Capability: V-language/three-interfaces.feature.
 
+### DR-475 · What a narrator can reach: a ruling's consequence comes due later, a country holds the adventures chosen for it, and a room keeps its narrator's notes · 2026-12-26 · active
+
+"Let's do another pass really trying to identify what's possible here with adjudication and the broader campaign management/design side of things".
+
+The lead's calls, which can be taken back (doc/design/dm-reach.md, the survey of every lever with its cost):
+
+- **What comes due later.** A ruling's `later` (1 to 72 hours, on success, failure or either) is a measure set to its due watch and a rule that keeps it once, wherever the company is, its words heard only where it was ruled: in the world from the moment it is ruled (DR-045), vetted under the ruling's caps, and never a gain on a failure's side or either.
+- **Chosen adventures.** `country.adventures` names up to four scenarios, placed first where the country can hold them and refused with the library's reason where it cannot; kept in Drawn.country, so replays and the country beyond draw the same.
+- **The room's desk.** `note` keeps the narrator's private notes with the room, never read by play; `close_session` puts a room aside (closed/), no longer listed, resumed or counted.
+- **Not built, costed:** a companion's or a contested check and degrees of success need the dice port; a narrator still makes no one and nothing new, and never moves the opposition, only brings an engine clock forward.
+
+Source: asks/2026-12-26-dm-reach.md. Adds to: DR-472, DR-473, DR-474. Capability: V-language/three-interfaces.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

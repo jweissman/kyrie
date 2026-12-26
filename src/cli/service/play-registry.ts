@@ -4,6 +4,7 @@ import { PlayAdjudication } from './play-adjudication';
 import { PlayRuling } from './play-ruling';
 import { PlaySetup } from './play-setup';
 import { PlayPursuit } from './play-pursuit';
+import { PlayDesk } from './play-desk';
 import { z } from 'zod';
 import type { ServiceAccess } from './play-service';
 
@@ -80,6 +81,10 @@ export class PlayRegistry {
         requestId: z.string().min(1).max(64), plan: z.array(z.string().min(1)).min(1).max(8) }), mutates: true },
     { permission: 'decision', name: 'checkpoint', description: 'Persist the current committed session checkpoint.',
       inputSchema: z.strictObject(session), mutates: true },
+    { permission: 'dm', name: 'note', description: 'DM only. Keep a private note in the room (a thread, a plan, a promise the table made): read back on any later visit. Never read by play.',
+      inputSchema: PlayDesk.note, mutates: true },
+    { permission: 'dm', name: 'close_session', description: 'DM only. Put a room away: no longer listed, resumable or counted against the limit.',
+      inputSchema: PlayDesk.close, mutates: true },
     { name: 'teleplay', description: 'Read unedited canonical gameplay in bounded scenes.',
       inputSchema: z.strictObject({ ...session, ...page, format: z.enum(['complete', 'canonical', 'dialogue']).optional() }) },
   ];

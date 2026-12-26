@@ -45,7 +45,7 @@ export interface Transcript {
 // something else, so that what stands in every country does not move under it (the register's AB-13, R88).
 export interface Drawn { party: CreatureGenerationContext[]; terrain?: string; origin?: string; memorial?: Memorial;
   // The debt's chain fixed (salvage, carry, recover: DebtShapes); the country as a narrator said it (CountryDesigns).
-  standing?: string[]; chain?: string; country?: Partial<Record<'terrain' | 'people' | 'faith', string>>;
+  standing?: string[]; chain?: string; country?: Partial<Record<'terrain' | 'people' | 'faith', string>> & { adventures?: string[] };
   // A stock opening chosen at creation, begun in ahead of the origin (see StockOpenings): none where none was chosen.
   opening?: string;
   // Its far placements held back until first neared (see PendingPlacements): a replay draws it so again; 'frame', and

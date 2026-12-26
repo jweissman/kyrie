@@ -24,7 +24,7 @@ export class PlayMcp {
   }
   private tool(server: McpServer, access: ServiceAccess, tool: PlayOperation, trace: Record<string, unknown>) {
     server.registerTool(tool.name, { description: tool.description, inputSchema: tool.inputSchema,
-      annotations: { readOnlyHint: !tool.mutates, destructiveHint: false,
+      annotations: { readOnlyHint: !tool.mutates, destructiveHint: tool.name === 'close_session',
         idempotentHint: tool.name === 'command' || !tool.mutates } },
     async input => {
       const began = performance.now();

@@ -116,8 +116,12 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
   Scenario: A narrator chooses which adventures a generated country holds
     Wanted: draw_country and start_session name scenarios from the library by id, and the country holds those
       | the owner, 26 December (asks/2026-12-26-campaign-design.md)
+    Spec: test/two-rooms-country.test.ts
+    In: a country designed for a room
+    Test: is drawn as said, begun as previewed and kept
     How: the drawing's existing library and standing asks (WorldDrawings.Ask), validated against the library
-    Status: open (26 Dec): recorded, not activated; in no slice or queue
+    Status: closed (26 Dec, dm-depth-1226): country.adventures, placed first by settle, refused with the library's
+      reason where the country cannot hold one (DR-475)
 
   @OR-12028 @P3 @requirement
   Scenario: The text table links each place's and person's painting
@@ -147,12 +151,77 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Status: open (26 Dec): recorded, not activated; in no slice or queue
 
   @OR-12022 @P2 @requirement
-  Scenario: A DM puts a room down for good, or archives it
+  Scenario: A DM puts a room away
     Wanted: delete_session and archive_session for the room's DM; an archived room is listed apart and resumed on
       request
       | the owner, 26 December (asks/2026-12-26-hosted-table.md)
-    How: FileSessionRepository moves the file under archive/; the index forgets it; the country stays while a room
-      uses it
+    Spec: test/hosted-table.test.ts
+    In: a hosted table
+    Test: keeps a narrator's notes and puts a room away to make way for another
+    How: FileSessionRepository moves the file under closed/; the index forgets it
+    Status: closed (26 Dec, dm-depth-1226): close_session puts a room aside, no longer listed, resumed or counted;
+      listing, reopening and deleting for good split to OR-12030 (DR-475)
+
+  @OR-12030 @P2 @requirement
+  Scenario: A DM lists the rooms put away, reopens one, or deletes one for good
+    Wanted: closed rooms listed apart for their DM, reopened on request, or deleted with their country when no room
+      uses it | the owner, 26 December (asks/2026-12-26-hosted-table.md, asks/2026-12-26-dm-reach.md)
+    How: the files under closed/<id>.<when>.json; a list and a reopen verb on PlayDesk; a delete confirmed as
+      close_session is
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  Scenario: A narrator keeps private notes with a room across conversations
+    Spec: test/hosted-table.test.ts
+    In: a hosted table
+    Test: keeps a narrator's notes and puts a room away to make way for another
+    Sources: the owner, 26 December (asks/2026-12-26-dm-reach.md); DR-475
+
+  Scenario: A ruling's consequence comes due later, once, as the world keeps it
+    Spec: test/the-long-man-company.test.ts
+    In: a ruling at the table
+    Test: comes due later, once, as the world keeps it
+    Sources: the owner, 26 December (asks/2026-12-26-dm-reach.md); DR-475
+
+  @OR-12031 @P2 @requirement
+  Scenario: A narrator rules a contested check
+    Wanted: a ruling sets the company's skill against a person's, the person's own skill setting the difficulty
+      | the owner, 26 December (asks/2026-12-26-dm-reach.md)
+    How: a contest resolution in the dice port and Kyr's semantics (doc/design/dm-reach.md)
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12032 @P2 @requirement
+  Scenario: A companion makes a ruling's check
+    Wanted: a ruling names the member who attempts it, and the receipt says who rolled with whose skill
+      | the owner, 26 December (asks/2026-12-26-dm-reach.md)
+    How: the dice port's check widened from the company to a member (doc/design/dm-reach.md)
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12033 @P3 @requirement
+  Scenario: A ruling has a near miss as well as a success and a failure
+    Wanted: a ruling's partial side, kept by a margin of the roll, vetted as a failure's
+      | the owner, 26 December (asks/2026-12-26-dm-reach.md)
+    How: an On partial side in Kyr's grammar and the dice port's margin; held until contests show it is wanted
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12034 @P2 @requirement
+  Scenario: A narrator's premise of told things
+    Wanted: start_session takes rumours and grudges the company has heard, written as told things the world can
+      confirm or not | the owner, 26 December (asks/2026-12-26-dm-reach.md)
+    How: heardOf and noised installed at the start through the ruling vet (doc/design/dm-reach.md)
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12035 @P3 @direction
+  Scenario: A narrator plays the opposition by bringing its clocks forward
+    Wanted: a narrator hastens an ambition's or a power's next stage, the engine choosing its move and the receipt
+      saying who hastened it | the owner, 26 December (asks/2026-12-26-dm-reach.md)
+    How: ambitions.kyr's stage clocks brought forward by a vetted ruling-like change
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12036 @P3 @requirement
+  Scenario: A DM forks a room at a revision
+    Wanted: a new room replayed from another's record up to a revision, the original untouched
+      | the owner, 26 December (asks/2026-12-26-dm-reach.md)
+    How: a prefix of the transcript replayed into a new room (PlaySession.resume)
     Status: open (26 Dec): recorded, not activated; in no slice or queue
 
   @OR-12023 @P2 @requirement

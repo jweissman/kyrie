@@ -15,9 +15,12 @@ const statement = /^(Assert|Retract|Increase|Decrease|Give|Spend|Set) [\w ,()+-]
 export interface RulingTerms {
   form: 'ruling'; label: string; intent: string; reason: string; actionId: string; key: string; host: string;
   at: string; with?: string; minutes: number; check?: { skill: string; difficulty: string }; standing: boolean;
-  success: string[]; failure: string[]; result: string; otherwise?: string;
-  effects?: { success: string[]; failure: string[] };
+  success: string[]; failure: string[]; result: string; otherwise?: string; later?: Later;
+  effects?: { success: string[]; failure: string[]; later?: string[] };
 }
+// What comes due of a ruling, so many hours after it went one way (or either): kept by the world from the moment it
+// is ruled (DR-045), and happening wherever the company is then, its words heard only where it was ruled.
+export interface Later { hours: number; on: 'success' | 'failure' | 'either'; says: string; effects: string[] }
 export interface RulingPlace { host: string; hostName: string; here: string; entities: readonly Entity[] }
 type Proposed = z.infer<typeof PlayRuling.proposal>;
 interface Read { statements: string[]; needs?: string }
@@ -41,6 +44,9 @@ export class PlayRuling {
       + 'changes ("Assert grateful(hob, actor).", "Increase standingWith(nell, actor) by 1.")'),
     failure: this.effects(0, 4).optional().describe('On a failed check: costs and told things only'),
     result: this.prose(240), otherwise: this.prose(240).optional(),
+    later: z.object({ hours: z.number().int().min(1).max(72), on: z.enum(['success', 'failure', 'either']),
+      says: this.prose(240), effects: this.effects(1, 4) }).strict().optional()
+      .describe('What comes due hours later: a promise kept, a debt called, word that gets round'),
   }).strict();
   static readonly resolution = this.proposal.extend({
     requestId: z.string().min(1).max(100), proposalId: z.string().length(64),
@@ -62,6 +68,9 @@ export class PlayRuling {
     if (!skill !== !difficulty) { throw new Error('Name skill and difficulty together, or neither'); }
     if (!skill && (failure.length || otherwise)) { throw new Error('Without a check there is no failure to rule'); }
     if (skill && !otherwise) { throw new Error('A check needs its otherwise line'); }
+    if (proposal.later && proposal.later.on !== 'success' && !skill) {
+      throw new Error('Without a check, only a success comes due later');
+    }
     const won = proposal.success.map(p => this.read(p, place, library));
     const lost = failure.map(p => this.read(p, place, library));
     const present = proposal.with === undefined ? undefined : this.entity(proposal.with, place);
@@ -74,23 +83,39 @@ export class PlayRuling {
       actionId: `${place.host}__ruling_${key}(party,${at})`, minutes: proposal.minutes,
       ...skill ? { check: { skill, difficulty: difficulty! } } : {}, standing: !!proposal.standing,
       success: proposal.success, failure, result: this.clean(proposal.result),
-      ...otherwise ? { otherwise: this.clean(otherwise) } : {} };
-    return { terms, kyr: this.kyr(terms, place, { won, lost, present }) };
+      ...otherwise ? { otherwise: this.clean(otherwise) } : {},
+      ...proposal.later ? { later: { ...proposal.later, says: this.clean(proposal.later.says) } } : {} };
+    const due = proposal.later?.effects.map(p => this.read(p, place, library));
+    return { terms, kyr: this.kyr(terms, place, { won, lost, present, ...due ? { due } : {} }) };
   }
   // One action, latched: once ever, or (standing) once a day, either way it goes.
   private static kyr(terms: RulingTerms, place: RulingPlace,
-    { won, lost, present }: { won: Read[]; lost: Read[]; present?: string }): string {
+    { won, lost, present, due }: { won: Read[]; lost: Read[]; present?: string; due?: Read[] }): string {
     const k = terms.key, needs = [...won, ...lost].flatMap(r => r.needs ? [r.needs] : []);
     const latch = terms.standing ? [`Measure ruledNext_${k}(group).`, `day(clock) >= ruledNext_${k}(actor)`,
       `Set ruledNext_${k}(actor) to day(clock) + 1.`] : [`Relation ruled_${k}(group).`, `not ruled_${k}(actor)`,
       `Assert ruled_${k}(actor).`];
-    return [`Module ${place.host} "${this.clean(place.hostName)}" {`, `  ${latch[0]}`,
+    const later = terms.later && due ? this.due(terms.later, k, place.here, due) : undefined;
+    const sides = later ? [later.on.includes('success') ? latch[2] + ' ' + later.set : latch[2]!,
+      later.on.includes('failure') ? latch[2] + ' ' + later.set : latch[2]!] : [latch[2]!, latch[2]!];
+    return [`Module ${place.host} "${this.clean(place.hostName)}" {`, `  ${latch[0]}`, ...later ? later.lines : [],
       `  Action ruling_${k} "${terms.label}" at ${place.here}${present ? ` with ${present}` : ''} {`,
       `    Requires ${[latch[1], ...needs].join(' and ')}.`, `    Time ${terms.minutes} minutes.`,
       ...terms.check ? [`    Resolve check(actor, ${terms.check.skill}, ${terms.check.difficulty}).`] : [],
-      `    On success { ${this.body(latch[2]!, won)} }`, ...terms.check ? [`    On failure { ${this.body(latch[2]!, lost)} }`] : [],
+      `    On success { ${this.body(sides[0]!, won)} }`, ...terms.check ? [`    On failure { ${this.body(sides[1]!, lost)} }`] : [],
       `    Result "${terms.result}".`, ...terms.otherwise ? [`    Otherwise "${terms.otherwise}".`] : [], '  }', '}'].join('\n');
   }
+  // A measure set to the watch it falls due (a watch is ten minutes), and the rule that keeps it then, once.
+  private static due(later: Later, k: string, here: string, due: Read[]) {
+    const when = [`dueAt_${k}(party) >= 1`, `watch(clock) >= dueAt_${k}(party)`,
+      ...due.flatMap(r => r.needs ? [this.party(r.needs)] : [])].join(' and ');
+    const effects = [`Set dueAt_${k}(party) to 0.`, ...due.flatMap(r => r.statements.map(t => this.party(t)))].join(' ');
+    return { on: later.on === 'either' ? ['success', 'failure'] : [later.on],
+      set: `Set dueAt_${k}(actor) to watch(clock) + ${later.hours * 6}.`,
+      lines: [`  Measure dueAt_${k}(group).`, `  Rule ruling_${k}_due heard at ${here} when ${when} says "${later.says}" { ${effects} }`] };
+  }
+  // A rule has no actor: the company is the party.
+  private static party(text: string): string { return text.replace(/\bactor\b/g, 'party'); }
   private static body(latch: string, side: Read[]): string { return [latch, ...side.flatMap(r => r.statements)].join(' '); }
   private static read(words: string, place: RulingPlace, library: MercyPhrases): Read {
     return statement.test(words) ? this.statement(words, place) : this.phrase(words, place, library);

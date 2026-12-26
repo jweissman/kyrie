@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rename } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Campaign } from '../../campaign/campaign';
 import type { SessionCheckpoint } from '../../session/play-session';
@@ -73,6 +73,8 @@ export interface StoredSession {
   setup?: import('./play-situation').Situation;
   startKey?: string;
   suggestions?: Suggestion[];
+  // The narrator's own notes, private to the room's DM (PlayDesk): never read by play.
+  notes?: { revision: number; text: string }[];
   opening?: string[];
   checkpoint: SessionCheckpoint;
   receipts: ServiceReceipt[];
@@ -105,6 +107,8 @@ export interface SessionRepository {
   write(session: StoredSession): Promise<void>;
   // The country a room is opened in, as it was prepared, kept for the room to be written against.
   country?(prepared: Campaign): Promise<RoomCountry>;
+  // Put a room away: no longer listed, read or counted; kept aside where a repository can (PlayDesk).
+  close?(id: string): Promise<void>;
 }
 
 export class FileSessionRepository implements SessionRepository {
@@ -155,6 +159,14 @@ export class FileSessionRepository implements SessionRepository {
     await KeptFile.write(path, text);
     this.summaries?.set(session.id, summary);
     // A failed index refresh cannot uncommit the file already renamed above. Restart scans the session files.
+    await this.refresh().catch(() => console.warn(JSON.stringify({ event: 'index_refresh_failed' })));
+  }
+  // Moved aside, not deleted: an operator can put it back by hand (closed/<id>.<when>.json).
+  async close(id: string): Promise<void> {
+    const aside = join(this.directory, 'closed');
+    await mkdir(aside, { recursive: true });
+    await rename(this.path(id), join(aside, `${id}.${Date.now()}.json`));
+    this.summaries?.delete(id);
     await this.refresh().catch(() => console.warn(JSON.stringify({ event: 'index_refresh_failed' })));
   }
   private static kept(session: StoredSession): StoredSession | KeptRoom {

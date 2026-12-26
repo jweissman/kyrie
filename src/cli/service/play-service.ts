@@ -17,6 +17,7 @@ import { PlaySituation } from './play-situation';
 import { PlayCountry } from './play-country';
 import { PlayAdjudication } from './play-adjudication';
 import { PlayRuling } from './play-ruling';
+import { PlayDesk } from './play-desk';
 import { RulingVet } from './play-ruling-vet';
 import { PlayRecord } from './play-record';
 import { PlayNarration } from './play-narration';
@@ -75,13 +76,9 @@ export class PlayService {
     const stored = this.live.get(id)?.stored ?? await this.repository.read(id);
     if (!stored) { throw new Error(`No session ${id}`); }
     PlayRooms.enter(access, stored);
-    if (operation === 'history') {
-      const dm = input.scope === 'dm', from = Math.max(0, Number(input.from ?? 0));
-      const end = from + Math.min(100, Math.max(1, Number(input.limit ?? 20)));
-      const receipts = PlayRecord.committed(stored).slice(from, end);
-      return { sessionId: id, scope: dm ? 'dm' : 'player', from, receipts: dm ? receipts : receipts.map(PlayRecord.player) };
+    if (PlayDesk.operations.has(operation)) {
+      return PlayDesk.answer(operation, input, stored, { repository: this.repository, live: this.live });
     }
-    if (operation === 'teleplay') { return PlayRecord.script(stored, input); }
     const across = operation === 'resume_session' && input.acrossBuilds === true && access.role === 'dm';
     const live = this.load(stored, across), { current, runner } = live, revision = this.revision(stored);
     const at = { sessionId: id, revision, pending: runner.session.acting };

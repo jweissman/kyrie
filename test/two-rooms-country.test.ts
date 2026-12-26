@@ -71,13 +71,15 @@ describe('two rooms opened in one generated country', () => {
 });
 // A narrator shapes the country before it is drawn (CountryDesigns): previewed, then begun as previewed, its design
 // kept in the transcript so a room resumed draws the country beyond from the same; an authored campaign takes none.
+// The adventures chosen for it are placed ahead of those drawn (OR-12019): here two towns the draw had not chosen.
 describe('a country designed for a room', () => {
-  const country = { terrain: 'marsh', people: 'dwarf', faith: 'death' };
+  const country = { terrain: 'marsh', people: 'dwarf', faith: 'death', adventures: ['disputation', 'quarrel'] };
   it('is drawn as said, begun as previewed and kept', async () => {
     const rooms = new CountryRooms(), call = (operation: string, input: Record<string, unknown>) =>
       rooms.service.call({ operation, input }, { role: 'dm' }) as Promise<Record<string, unknown>>;
     const preview = await call('draw_country', { seed: 's0', country });
     expect(preview).toMatchObject({ terrain: 'marsh', people: 'dwarf', faith: 'death' });
+    expect(preview.adventures).toEqual(expect.arrayContaining(country.adventures));
     const [origin] = preview.origins as { id: string; choice: string }[];
     expect(origin!.choice).not.toContain('{');
     const begun = await call('start_session', { sessionId: 'd', world: 's0', country, origin: origin!.id,
@@ -90,6 +92,8 @@ describe('a country designed for a room', () => {
     expect(kept.transcript.drawn?.country).toEqual(country);
     expect(world.one('terrain', 'region__region')).toEndWith('marsh');
     await expect(call('draw_country', { seed: 's0', country: { people: 'gnome' } })).rejects.toThrow(/people/);
+    await expect(call('start_session', { sessionId: 'g', world: 's0', character: { name: 'Wren', calling: 'warrior' },
+      country: { terrain: 'marsh', adventures: ['brood-hollow'] } })).rejects.toThrow('brood-hollow wants terrain');
     await expect(call('start_session', { sessionId: 'f', world: 's0', opening: 'cellar',
       character: { name: 'Wren', calling: 'warrior' } })).rejects.toThrow(/opening/);
     await expect(call('start_session', { sessionId: 'e', campaign: 'the-long-man',
