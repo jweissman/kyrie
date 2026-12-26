@@ -44,9 +44,16 @@ export class Attending {
       // Said as an act, as a person's is ("Talk to …"): a row is never a bare name in lower case (OR-7266: "the marks
       // on the kerb-stones" among the four).
       return { ...s, choices: [{ id: `${s.id}#look`, label: `Look at ${s.name}`, tone: 'thing', opens: 'look',
-        children: s.choices }] };
+        children: s.choices, ...this.riddles(s) ? { focus: s.about } : {} }] };
     }
     return s;
+  }
+  // A thing that puts one question, its acts the answers to it: two or more that ask the same thing first (Grave), as a
+  // casket's words do. It is read whole and answered under what it says, as a riddle's door is (Choice.focus, CL-34):
+  // its answers had stood loose among the scene's rows, their riddle held back by the scene's budget (OR-11892).
+  private static riddles(s: SceneSubject): boolean {
+    const asked = this.all(s.choices).flatMap(c => c.grave && !c.disabled ? [c.grave] : []);
+    return !!s.about && new Set(asked).size < asked.length;
   }
   // An occasion the company is engaged in (a hand of cards), not a threat: its own moves, each its own row, never
   // behind a look at it that a client must open first (OR-6160: at Morwen Ashlock's table the four had been "the cards

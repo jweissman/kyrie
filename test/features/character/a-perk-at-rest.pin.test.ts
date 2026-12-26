@@ -131,16 +131,17 @@ const slips = (t: Tiny) => page(t).rows.filter(r => r.command?.startsWith('slip_
 describe('Character › A trait\'s perk', () => {
   it('is offered by the word on its taker\'s page, which the page says, first of the level\'s perks', async () => {
     const crafty = page(await rested({ cunning: 5 })), devout = page(await rested({ faith: 5 }));
-    expect(crafty.asked).toEqual(['Being crafty, you could take Back Way: you can lead the company quietly past a '
+    const asks = 'You have a perk to choose, one of these. ';
+    expect(crafty.asked).toEqual([`${asks}Being crafty, you could take Back Way: you can lead the company quietly past a `
       + 'watcher, with no fight and no bargain.']);
     expect(crafty.rows[0]!.label).toBe('Take Back Way · skilled in stealth');
-    expect(devout.asked).toEqual(['Being devout, you could take Keeps the Hours: you can say the rites that give the '
+    expect(devout.asked).toEqual([`${asks}Being devout, you could take Keeps the Hours: you can say the rites that give the `
       + 'dead rest.']);
     expect(devout.rows[0]!.label).toBe('Take Keeps the Hours · skilled in rites');
-    // A companion's is said of the company they go with; one of no such word is told of none.
+    // A companion's is said of the company they go with; one of no such word is told only that there is one to choose.
     expect(page(await rested({ cunning: 6 }, 1)).asked[0])
-      .toStartWith('Being manipulative, Wenna could take Back Way. With ');
-    expect(page(await rested({})).asked).toEqual([]);
+      .toStartWith('Wenna has a perk to choose, one of these. Being manipulative, Wenna could take Back Way. With ');
+    expect(page(await rested({})).asked).toEqual([asks.trim()]);
   });
   it('is theirs once taken: what it lets them do is the company\'s to do, and no more is asked', async () => {
     const t = await rested({ cunning: 5 });

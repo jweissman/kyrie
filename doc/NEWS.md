@@ -148,12 +148,15 @@ unchanged: would a player willingly make a fifth expedition?
   OR-11889). A blind player's failed run of 26 December came down to these: seven of its nine faults.
 - **Told where it happens:** what a wand or a draught did, on the page it was used from; a light that ran out, as the
   fight in the dark begins; the hit points a level gave (OR-11887, OR-11888, OR-11884).
+- **A riddle is read before it is answered:** a casket in a deep is read whole and its words asked alike under it; the
+  page had led the right one by itself (OR-11892).
+- **A first screen sooner:** a new life is on its first page in about a sixth less time (OR-7850).
 - **What will not wait keeps its row,** light or dark; and the hurt man carried up from below is heard of in the town, and
   turns home by himself where the company goes down again (OR-11890, OR-11891).
 
 ## Next to land
 
-- **A first screen sooner,** by what a fresh start builds and need not (OR-7850).
+- **A first screen sooner still,** by making less of the country before it is met (OR-7850, OR-11295).
 - **Fewer words in the first hour:** what is said twice, and the longest screens.
 
 ## After that

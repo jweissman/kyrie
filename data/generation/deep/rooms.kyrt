@@ -25,20 +25,25 @@
     Otherwise "The catch sticks. Frost bites your fingers.".
   }
 --- right
-  // A word on the casket, the right one: {n} its place in the row, {word} the word, {unit} "letter" or "word".
+  // A word on the casket, the right one: {n} its place in the row, {word} the word, {unit} "letter" or "word". Asked
+  // first, every word alike, as the speaking door's are (works/riddle-door.kyrt): the wrong ones alone had been marked
+  // a risk, and the page led the right one, the one act with none, before it had told the riddle (OR-11892).
   Action {id}_word{n}(actor: group) "Press the {unit} “{word}” on the casket" {
+    Grave "Pressing one answers the riddle; a wrong one, and the casket breathes cold.".
     Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor).
     Time 1.
     On success { Retract state({id}, sealed). Assert state({id}, open). }
     Result "The {unit} sinks. The lid opens.".
   }
 --- wrong
-  // A wrong one: it breathes.
+  // A wrong one: it breathes, and stays down in its hollow, so that it is not pressed again (OR-5444).
+  Relation {id}_sunk{n}().
   Action {id}_word{n}(actor: group) "Press the {unit} “{word}” on the casket" {
-    Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor).
+    Grave "Pressing one answers the riddle; a wrong one, and the casket breathes cold.".
+    Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor) and not {id}_sunk{n}().
     Time 1.
-    On success { Assert strikes({id}_cold, actor). }
-    Result "The {unit} rebounds. Frost bites.".
+    On success { Assert strikes({id}_cold, actor). Assert {id}_sunk{n}(). }
+    Result "The {unit} sinks and stays down. Frost bites.".
   }
 --- coins
   // Coin left lying: {lying}, {gathered} and {name} from hoards.json; {count} in words. One press (OR-8133, OR-2080).
