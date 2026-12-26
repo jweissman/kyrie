@@ -2979,6 +2979,7 @@
     "test/hosted-table.test.ts": 18000,
     "test/small/aim-somebody-placed.test.ts": 1900,
     "test/pit-spider.test.ts": 1500,
-    "test/plan-guests.test.ts": 20
+    "test/plan-guests.test.ts": 20,
+    "test/room-installs.test.ts": 6000
   }
 }
