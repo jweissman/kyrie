@@ -2345,6 +2345,18 @@ The ground is partly laid: an author gives ways and no coordinates (DR-426), and
 
 Source: asks/2026-12-25-spatial-plugin.md. Adds to: DR-005, DR-011, DR-012, DR-247, DR-426. Capability: VI-platform/layers.feature. Rows: OR-11671 to OR-11674.
 
+### DR-435 · The landing queue is tried as hs's, with our own gate as its hands; and four branches come in by turn · 2026-12-25 · held
+
+`hs landing` was made from this repository's tools. It can keep the queue (each entry an exact commit, its state and its reason in a log that is only added to), wait for a commit's own green CI, let one runner work at a time, stop on a red main, and say where the time went. By its `queue_support` setting a repository's own scripts stay what gates and pushes.
+
+- **What is tried:** `scripts/landing/gate.sh` and `land.sh` land as they do now; `hs landing` takes the place of the lead's waiting by hand and of `queue.sh`. First in a scratch clone with a remote of its own, where a red CI, a branch that moved, a runner killed half way and a red main are each made to happen; then on three real landings.
+- **It is kept only if** those four come out right, no landing needs a hand that would not have needed one before, and `hs landing queue` says truly what stands where. Otherwise the scripts stay, and what was found is passed on to its author.
+- **The branches, by what each risks:** `adventure/gaddow-steps` with a helper now; then `design/reading-room-1225` and `content/arcane-migrations-20261225`, each once its author has stopped and its own CI is green; then the private play service (pull request 103), read for what it opens to a network before it lands, and run on the tailnet with the owner afterwards.
+
+Trade-off: the trial costs an hour of the lead's time in the sprint's last days. The lead's waiting on CI by hand costs more than that each day.
+
+Source: asks/2026-12-25-landing-and-branches.md. Adds to: DR-352, DR-412. Capability: VI-platform/testing.feature. Rows: OR-7740, OR-11597.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
