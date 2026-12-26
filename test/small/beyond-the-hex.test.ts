@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { Played } from '../support/played';
 import { DoableJourneys } from '../../src/presentation/doable-journeys';
 import { Doable } from '../../src/presentation/doable';
+import { AimAside } from '../../src/presentation/aim-aside';
 
 // Ways to another hex appear only on the map, the map had or not (the owner, 25 November: "The scene's menu offers
 // only the ways within its hex; crossing hexes begins by opening the map, and an aim whose way leaves the hex leads,
@@ -54,6 +55,17 @@ describe('a way beyond the hex, the map had', () => {
     const led = Doable.flat(Doable.of(t.glance, t.screen)).filter(r => /^view:map:/.test(r.does ?? ''));
     expect(led.map(r => r.does)).toEqual(['view:map:t__barrow']);
     expect(led[0]!.witnesses.some(w => w.aspects.includes('undertaking'))).toBe(true);
+  });
+  // Told of the barrow's keepers, the page leads to what is nearer first, and to the barrow after all. What is told of
+  // a place across the hex is told wherever the company stands, and so holds it off from no place it stood in
+  // (OR-11691: a warrior told so of Cloudtower had been held off it for good).
+  it('is led to again, whatever is told of its keepers, from any place the company stood in', async () => {
+    const t = await Tiny.start(fen.replace('toward barrow', 'toward mouth').replace('  Company', `
+  Person ogres "the ogres" at mouth { Role "ogres". Species ogre. Numbers 6. Temperament territorial. }
+  Company`), { chart, horizon: ['belongings', 'care', 'conflict', 'inhabitants'], earned: true });
+    await Played.leg(t.session, 'follow:t__mound');
+    expect(AimAside.kept(t.campaign, 't__green')).toMatch(/^By all they say of Lacrimerecs/);
+    expect(AimAside.keeps(t.campaign, 't__green')).toBe(false);
   });
 });
 

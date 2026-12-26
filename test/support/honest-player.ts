@@ -117,16 +117,7 @@ export class HonestPlayer {
       this.log.push(`  leaves: ${out.choice.name}`);
       await this.perform(out.choice.id);
     } else if (lead.command?.startsWith('travel:')) {
-      Walked.drawn(g.screen, lead.command);
-      const done = await Travel.go({ campaign: this.s.campaign,
-        perform: (c: string, _said: string, act: string) => this.reads ? this.leg(c, act)
-          : Played.leg(this.s, c, this.g.fights, act) }, lead.command.slice('travel:'.length));
-      this.log.push(`  journey: ${done.arrived ? 'arrived' : done.stopped}`);
-      // A moment's pause to be told of where it stopped; none where none is to be had (a fight met on the way), nor
-      // where the company is warned off: a pause there spends the patience of whoever warns it, and no page led to one
-      // (owner10's commoner, stopped by three bailiffs on the Rim, stood a moment, and all three came on).
-      if (!ScreenModel.build(this.s.campaign).warned
-        && PlayerView.choices(this.s.campaign).some(r => r.choice.id === 'wait')) { await g.perform('wait'); } else { g.look(); }
+      await this.journey(lead.command);
     } else if (opened) {
       // A look the page opens, led with (a riddle read, CL-34): the act within it in the aim's gold, else its rows as
       // the page shows them, the next not yet tried: a player who knows nothing guesses, in order.
@@ -144,6 +135,19 @@ export class HonestPlayer {
       await this.perform(lead.command);
     }
     return true;
+  }
+  // A journey set out on, as the page leads it or as the map draws it (travel:).
+  async journey(command: string): Promise<void> {
+    Walked.drawn(this.g.screen, command);
+    const done = await Travel.go({ campaign: this.s.campaign,
+      perform: (c: string, _said: string, act: string) => this.reads ? this.leg(c, act)
+        : Played.leg(this.s, c, this.g.fights, act) }, command.slice('travel:'.length));
+    this.log.push(`  journey: ${done.arrived ? 'arrived' : done.stopped}`);
+    // A moment's pause to be told of where it stopped; none where none is to be had (a fight met on the way), nor
+    // where the company is warned off: a pause there spends the patience of whoever warns it, and no page led to one
+    // (owner10's commoner, stopped by three bailiffs on the Rim, stood a moment, and all three came on).
+    if (!ScreenModel.build(this.s.campaign).warned
+      && PlayerView.choices(this.s.campaign).some(r => r.choice.id === 'wait')) { await this.g.perform('wait'); } else { this.g.look(); }
   }
   // Every act it takes is one a client draws (Walked): never a way across the hex with no map carried (OR-7280).
   private perform(command: string) {

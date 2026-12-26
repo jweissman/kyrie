@@ -58,16 +58,11 @@ export class WaysOfAim {
   }
   private static still(campaign: Campaign, stop: Stop, place: string): boolean {
     return PlayerRevision.of(campaign).reading(`stop|${campaign.following?.id ?? ''}|${place}|${stop.held}`,
-      () => stop.held ? this.beyond(campaign, place) : this.stranded(campaign, place));
+      () => stop.held ? AimAside.keeps(campaign, place) : this.stranded(campaign, place));
   }
   // A stop as the page says it here: whether the world says so of this place too.
   static met(campaign: Campaign, here: string, stop: Stop | undefined): Stop | undefined {
     return stop?.held && !stop.bar && this.still(campaign, stop, here) ? { ...stop, kept: true } : stop;
-  }
-  // One for what is beyond the company: while anything there still is. Its want of a map is not of that place alone.
-  private static beyond(campaign: Campaign, place: string): boolean {
-    const said = AimAside.kept(campaign, place);
-    return !!said && said !== AimAside.unmapped;
   }
   // One with nothing there to go on by: while the aim's step, asked from there, is somewhere else and no way the
   // company could be led by goes on to it, and nothing done there would bring the aim about (OR-11690: a winding-house

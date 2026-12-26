@@ -191,8 +191,10 @@ export class MenuCensus {
           && !(!n && ([DangerRows.id, OnwardRows.id].includes(r.id) || dark && r.id === PlaceQuestion.more))
           && !(n && r === turns && (own || led))
           && (/^(Back|Something else|More)\b/.test(r.label) || /^focus:page:/.test(r.command ?? '')
-            // An act that begins with the word (Leave an offering, at a shrine) leaves nothing.
-            || /^Leave\b/.test(r.label) && !/^make_offering\(/.test(r.command ?? '')));
+            // An act of the world that begins with the word is no way off the page (Leave an offering, at a shrine;
+            // Leave the riddle for another day, which hangs the chalk back on its string): only the leave taken of
+            // someone is.
+            || /^Leave\b/.test(r.label) && !/^(?!take_leave\()\w+\(/.test(r.command ?? '')));
         const items = q.rows.length + (n && led ? q.controls.length : 0);
         return [...items > 4 ? [`page ${n}: ${items} rows`] : [],
           ...turning.map(r => `page ${n}: a row "${r.label}"`)];

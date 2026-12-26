@@ -178,12 +178,20 @@ export class GoldRounds {
       const broke = this.breach(c, g, h.glanced.screen);
       if (broke) { breaches.push(`move ${n}: ${broke}`); }
       frontiers.push(k?.kind === 'frontier' ? k.said : undefined); marks.push(LedAgain.of(c).mark);
-      if (!(await h.step())) { break; }
+      if (!(await h.step()) && !(await this.kept(h, work.replace(/_sought$/, '')))) { break; }
       set = h.log.some((l, i) => i > 0 && /journey:/.test(l) && /Set out/.test(h.log[i - 1] ?? ''));
       if (within < 0 && c.world.one('at', 'party') === inside) { within = n; }
     }
     return { work, mapped, set, within, far: frontiers.some(f => /^By all they say of/.test(f ?? '')), breaches: [...breaches, ...this.stalls(frontiers, marks)],
       log: h.log.slice(-12) };
+  }
+  // Where the page leads by nothing but another aim to take up, one who keeps to theirs sets out for it by the map.
+  private static async kept(h: HonestPlayer, to: string): Promise<boolean> {
+    const { glance, screen } = h.glanced;
+    const other = glance.acts.length > 0 && glance.acts.every(a => a.choice.startsWith('follow:'));
+    if (!other || !screen.destinations?.some(d => d.id === to)) { return false; }
+    await h.journey(`travel:${to}`);
+    return true;
   }
   // The day let go by, or the night, whichever the place offers.
   private static async waited(h: HonestPlayer): Promise<boolean> {

@@ -193,8 +193,8 @@ export class WayPast {
     const here = Knowing.here(campaign), town = this.townly(campaign);
     // In the town already, no way of it is the way to it (OR-2430: the green and the store had each led to the other).
     const first = here && !town(here) ? this.first(campaign, here, town) : undefined;
-    // By a row that can be taken: at a portal half buried in scree, "Dig the portal out", with no shovel to dig, was all
-    // the page led with, and the open way back past the scree was not led by (OR-11720).
+    // By a row that can be taken: at a portal half buried in scree, "Dig the portal out", with no shovel to dig, was
+    // all the page led with, and the open way back past the scree was not led by (OR-11720).
     return first ? cands.find(c => !!c.exit && !c.barred && c.exit.endsWith(first)) : undefined;
   }
   // The way toward the town by a band met there that a company would likely beat, though one of them could fall in it,

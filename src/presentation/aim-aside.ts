@@ -163,6 +163,13 @@ export class AimAside {
     return !lead?.next[0] ? undefined : this.against(campaign, stand, lead)
       ?? (this.held(campaign, lead) ? this.deeper(campaign, stand, lead) : undefined);
   }
+  // The same, of what is at that place or past it alone: neither the want of a map, nor what is told of a place across
+  // the hex, which is as true of any other place, and by which the aim goes on after all once nothing nearer leads
+  // (AimBarred.far): a warrior told that what keeps Cloudtower is beyond one alone was never led there again.
+  static keeps(campaign: CampaignView, from: string): boolean {
+    const stand = AimLeading.stand(campaign, { place: { id: from } }), said = this.kept(campaign, from);
+    return !!said && said !== this.unmapped && said !== this.far(campaign, stand, AimLeading.of(campaign, stand)!);
+  }
   // What the aim followed waits on as it is set aside, from here, and how many the company were; none where it stands
   // open. And whether one set aside waits on it still.
   static waited(campaign: CampaignView): Waited | undefined {
