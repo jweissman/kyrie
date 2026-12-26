@@ -1,6 +1,7 @@
 import { PlayInquiry } from './play-inquiry';
 import { PlaySituation } from './play-situation';
 import { PlayAdjudication } from './play-adjudication';
+import { PlayRuling } from './play-ruling';
 import { PlaySetup } from './play-setup';
 import { PlayPursuit } from './play-pursuit';
 import { z } from 'zod';
@@ -27,6 +28,10 @@ export class PlayRegistry {
       inputSchema: PlayAdjudication.proposal },
     { permission: 'dm', name: 'adjudicate', description: 'After agreeing the terms, repeat the original proposal arguments with proposalId and a fresh requestId. Rolls once and commits through the campaign.',
       inputSchema: PlayAdjudication.resolution, mutates: true },
+    { permission: 'dm', name: 'propose_ruling', description: 'Only on the player\'s own attempt that no offered action covers. Write its effects in Mercy phrases (capabilities.adjudication). A gain needs a check. Never a death, a fall, travel or the world\'s secrets. No dice are drawn.',
+      inputSchema: PlayRuling.proposal },
+    { permission: 'dm', name: 'rule', description: 'After telling the player the terms, repeat the proposal arguments with proposalId and a fresh requestId. Rolls once; the world keeps the outcome.',
+      inputSchema: PlayRuling.resolution, mutates: true },
     { name: 'capabilities', description: 'Read first: the play service capabilities, explicit limitations and how to narrate.',
       inputSchema: z.strictObject({ schemas: z.boolean().optional() }) },
     { name: 'catalog', description: 'List supported campaigns and rules-valid character choices.',
@@ -47,7 +52,8 @@ export class PlayRegistry {
     { name: 'list_sessions', description: 'List durable campaigns and saved lives.',
       inputSchema: z.strictObject({}) },
     { name: 'resume_session', description: 'Resume a campaign without creating a new world.',
-      inputSchema: z.strictObject(session) },
+      inputSchema: z.strictObject({ ...session, acrossBuilds: z.boolean().optional()
+        .describe('DM only: try a save another build made (list_sessions says resumable: false) on this one') }) },
     { name: 'observe', description: 'Read the compact authoritative player-facing observation.',
       inputSchema: z.strictObject(session) },
     { name: 'available_actions', description: 'Read legal actions by stable engine identity.',

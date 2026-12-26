@@ -361,3 +361,45 @@ describe('an evening at the table', () => {
     }
   }, 240000);
 });
+
+describe('a ruling at the table', () => {
+  it('rolls, writes its change to the world, keeps it through a reload, and is not ruled twice', async () => {
+    const repo = new MemorySessionRepository(), role = 'dm' as const, sessionId = 'ruled';
+    const call = <T,>(service: PlayService, operation: string, input: object) =>
+      service.call({ operation, input: { sessionId, ...input } }, { role }) as Promise<T>;
+    const service = new PlayService(repo);
+    await call(service, 'start_session', { campaign: home, seed: 'merrow' });
+    const ask = { sessionId, expectedRevision: 0, actor: 'party', reason: 'a busker', minutes: 30,
+      difficulty: 'dc_fair', label: 'Ask for a few coppers', intent: 'I ask around for a few coppers', skill: 'persuasion', success: ['+2 gold'], result: 'Two coppers.', otherwise: 'Nobody spares a thing.' };
+    const proposed = await call<{ proposalId: string; terms: { effects: object } }>(service, 'propose_ruling', ask);
+    expect(proposed.terms.effects).toEqual({ success: ['increase quantity(party, gold) by 2'], failure: [] });
+    const done = await call<{ revision: number; receipt: object }>(service, 'rule',
+      { ...ask, proposalId: proposed.proposalId, requestId: 'r1' });
+    expect(done.receipt).toMatchObject({ category: 'adjudicated', checks: [{ skill: 'persuasion' }] });
+    const again = { ...ask, expectedRevision: done.revision };
+    await expect(call(new PlayService(repo), 'propose_ruling', again)).rejects.toThrow('Already ruled');
+  });
+});
+
+describe('a save another build made', () => {
+  it('holds no room\'s place, says it is not resumable, and resumes only at a DM\'s word', async () => {
+    const repo = new MemorySessionRepository(), dm = { role: 'dm' as const };
+    const call = <T = object,>(service: PlayService, operation: string, input: Record<string, unknown>) =>
+      service.call({ operation, input }, dm) as Promise<T>;
+    const longMan = { campaign: home, seed: 'merrow' };
+    await call(new PlayService(repo, 1), 'start_session', { sessionId: 'old', ...longMan });
+    const saved = (await repo.read('old'))!;
+    await repo.write({ ...saved, manifest: { ...saved.manifest, build: 'an-earlier-build' } });
+    const after = new PlayService(repo, 1);
+    expect(await call(after, 'list_sessions', {})).toMatchObject({ sessions: [{ id: 'old', resumable: false }] });
+    await expect(call(after, 'resume_session', { sessionId: 'old' })).rejects.toThrow('Incompatible build');
+    await expect(after.call({ operation: 'resume_session', input: { sessionId: 'old', acrossBuilds: true } },
+      { role: 'player' })).rejects.toThrow();
+    expect(await call(after, 'start_session', { sessionId: 'new', ...longMan })).toMatchObject({ session: { id: 'new' } });
+    const across = new PlayService(repo, 4);
+    expect(await call(across, 'resume_session', { sessionId: 'old', acrossBuilds: true }))
+      .toMatchObject({ session: { id: 'old' } });
+    expect((await call<{ sessions: { resumable: boolean }[] }>(across, 'list_sessions', {})).sessions
+      .every(s => s.resumable)).toBe(true);
+  }, 60000);
+});

@@ -3,7 +3,7 @@
 Two people can share one saved company. A room has one authoritative `PlaySession`. A human host or a trusted agent
 can drive it. A collaborator can join with their own room credential, suggest what to do and compare what the DM says
 with the exact engine record. This is a private server for trusted participants. Public matchmaking, identity
-management, separate PC controllers and general DM adjudication remain open.
+management and separate PC controllers remain open.
 
 ## Play tonight from a development machine
 
@@ -177,10 +177,32 @@ Use one dialect for a session.
 | Journey reading | `teleplay` | sessionId, optional from, limit up to 200 and format complete, canonical or dialogue. Zero-based receipt slices. |
 | Situation setup | `draw_situation`, `start_session`, `inspect` | DM only. Seed and situation with id merrow_relief, pressure lean or indebted, optional need bread or wages and deadline ten or noon. Read back with view situation. |
 | Off-menu request | `propose_adjudication`, `adjudicate` | DM only. sessionId, expectedRevision, actor party, target longman__folk, form stand_surety, intent and reason. Add returned proposalId and requestId to commit. |
+| Ruling an attempt | `propose_ruling`, `rule` | DM only. sessionId, expectedRevision, actor party, label, intent, reason, minutes, optional skill and difficulty (together), optional `with` someone present and `standing`, success effects (1–6) and failure effects (0–4) as Mercy phrases or single Kyr changes, result and otherwise. Read terms.effects, then add proposalId and requestId to commit. See "Ruling an attempt". |
 | Pursuit | `pursue` | sessionId, expectedRevision, requestId and a plan of one to eight offered action ids. Commits them in order. Stops before one no longer offered and after a discovery, expense, risk, conversation, harm, condition, setback, growth, fight or ending, and says why. |
 | Autoplay lab | `autoplay` | DM only. sessionId, expectedRevision, requestId, any lab temper but gold, steps 1–24, optional stopAt fight or moment. A walker chooses among the offered actions and commits each move. Use a test room. Stops for manual combat, or with moment wherever pursue would. |
 | Raw inspect, probes, compilation, eval, files, shell, repository and browser automation | Excluded | Local developer operations. No arbitrary code or authoring over the play API. |
-| Freeform setup, independent NPC orders and general adjudication | Missing | No external facts or dice results can be submitted. |
+| Freeform setup and independent NPC orders | Missing | No external facts or dice results can be submitted. |
+
+### Ruling an attempt
+
+A player's explicit attempt that no offered action covers is ruled in two calls (DR-470;
+[the design](../design/adjudication-by-mercy.md)). `propose_ruling` writes one Kyr action extending the place's own
+module, compiles it on a private copy and vets what it compiled to; its terms carry `effects`, the vetted changes as
+they will be written. `rule`, with the same terms, the proposalId and a requestId, commits it: a keyed check, an
+`adjudicated` receipt, its consequences the world's delta. `capabilities.adjudication` lists the phrases, the refused
+ones with why, the shared relations open to a ruling and the caps. `with` names someone by id or name who must be
+present for the act to be offered.
+
+A save another build made is listed `resumable: false` and holds no room's place; a DM may try it on this build with
+`resume_session` and `acrossBuilds: true`, after which it is saved under this build (no save-compatibility promise,
+DR-013).
+
+```json
+{"sessionId":"s","expectedRevision":4,"actor":"party","label":"Ask around for a few coppers",
+ "intent":"I ask the mowers at the well for a few coppers","reason":"they are paid today","minutes":10,
+ "skill":"persuasion","difficulty":"dc_fair","success":["+2 gold"],
+ "result":"Two coppers, and a look.","otherwise":"Nobody spares a thing."}
+```
 
 Character keys are name, ancestry, calling, background and generated-only standing. Defaults are Wren, human and
 warrior. The seed rolls attributes. For an authored game omit character to retain the original company, give a lead

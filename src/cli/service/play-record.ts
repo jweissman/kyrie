@@ -61,6 +61,8 @@ export class PlayRecord {
   }
   private static adjudication(take: Taken, runner: Runner) {
     if (!take.adjudication) { return; }
+    // A ruling's effects are its receipt's own consequences, told from its delta as any act's.
+    if (take.adjudication.terms.form === 'ruling') { return take.adjudication; }
     // Only the public facts of this bargain. Never expose the raw delta to prove an outcome.
     const effects = runner.session.campaign.world.view.relations.filter(({ name, args }) =>
       ['longman__suretyTried', 'longman__owesSpades', 'longman__hiredCrew'].includes(name) && args[0] === 'party'
