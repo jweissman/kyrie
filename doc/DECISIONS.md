@@ -2737,6 +2737,18 @@ The lead's calls, which can be taken back (doc/design/hosted-table.md):
 
 Source: asks/2026-12-26-hosted-table.md. Adds to: DR-468, DR-469, DR-473. Capability: V-language/three-interfaces.feature.
 
+### DR-475 · The first frame makes only what it shows; then a blind second outing · 2026-12-26 · active
+
+The owner passed on a third review, of main at 17e6702766, "if they help with our sequencing". It asks four things in an order, and the order is taken. The lead's calls, which can be taken back:
+
+- **The first frame's demand** (OR-7850, OR-11899). Asked which read of the first page pulls each held-back story in, the answer was: none. On twelve lives begun on the way in to a town, or at its edge, six to eight stories were made before the frame because one row leads to the green they stand on, and the frame is the same to the letter without them. Two things did turn on them. The town's plan was set out again round each as it came, so it now lays the town's own places first; and one row told of a way in that nobody had found (OR-12160), which was a fault. A life begun a step from its green now makes none of them first: 7.1 to 4.2 s on a1, 7.2 to 5.2 on kite, 10.5 to 7.3 on a3. **The cost:** a hand that presses at once waits longer for its first act (1.1 to 2.6 s on a1), though page and press together are shorter or the same; and a few ways on the town's plan cross that did not.
+- **An ordinary turn is its own number** (OR-12075), read by the experience gate's walk and never by how fast a room is written. The same walk is read at each landing of this batch, and the next cut goes to the view it names.
+- **A blind second outing** is the next play that is read: a stranger comes back to a town with something done or left undone, unprompted. What is recorded is the first place a consequence is overlooked, misunderstood, or understood and passed by: three findings, not one.
+- **The next cut of the platform** is the country taken up past a march (OR-12121): a command after it writes none of what has not changed, and both countries are resumed as they were. It is built and is landing after the first frame.
+- **An effect a story says three times** (OR-11271): one of the three in Tethys is first written with a rule that exists, and the two are compared for when it happens, what is recorded and how it reads, before any word is added to Kyr.
+- **No further package is split off** until it can be said who would use it, what work it saves and what would be seen.
+Source: asks/2026-12-26-first-frame-demand.md. Adds to: DR-471, DR-470. Capability: VI-platform/startup.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
