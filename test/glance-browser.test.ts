@@ -202,14 +202,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at a glance', () => {
     expect(errors).toEqual([]);
     await page.close();
   }, 120000);
-  it('comes to Freezeland Street by its own line and someone at their doings', async () => {
+  it('comes to Freezeland Street by its own line and what befalls the company there, and no one else', async () => {
     const steps = await Glancing.freezeland();
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: false, query: '?campaign=the-liberty-of-the-ice' });
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     for (const step of steps) { await Glancing.act(page, d, step); }
     expect((await d.inspect()).glance?.sight).toBe('pellam__freezeland_scene');
-    expect(await page.locator('[data-region="glance"] .life').count()).toBe(1);
+    // A purse lifted and a preacher's hail are the whole page (GlanceLines.within; test/glance-liberty).
+    expect(await page.locator('[data-region="told"]').innerText()).toContain('Somebody knocks into you in the crush');
+    expect(await page.locator('[data-region="glance"] .life').count()).toBe(0);
     expect(await Glancing.quiet(page)).toEqual({ scroll: false, panes: 0, led: true });
     await Glancing.shot(page, 'pellam');
     expect(errors).toEqual([]);

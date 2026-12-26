@@ -15,15 +15,15 @@
  "steps": [
   {
    "command": "go(region__s1_approach_way,region__s1_green)",
-   "digest": "65081.5771.iv3m2e.b7vxvs.1.d9h2dv"
+   "digest": "65083.5771.1xj1hhd.171frxl.1.d9h2dv"
   },
   {
    "command": "go(region__s1_shrine_door,region__s1_shrine)",
-   "digest": "65084.5771.d5ejzx.1gnwy70.1.d9h2dv"
+   "digest": "65086.5771.1rtcfew.dgcq9p.1.d9h2dv"
   },
   {
    "command": "change_thing(region__s1_shrine_view_climb)",
-   "digest": "65091.5771.jhw9e7.g32h83.1.d9h2dv"
+   "digest": "65093.5771.1y5u4t6.1bwmb9w.1.d9h2dv"
   }
  ],
  "complete": true
