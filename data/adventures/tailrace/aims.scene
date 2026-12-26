@@ -1,0 +1,80 @@
+---
+id: tailrace
+title: The Calf in the Tail-Race
+flags: agnelTold, hornLent, maricJoined
+---
+// What there is to do at Tolt, from the stopped wheel to the top of the tide on the third night. One is held at a time,
+// and each hands on to the next whatever order they are done in: the calf seen, what would lift him asked, the meadow
+// warned and cleared, the mallet lent, the calf fed and the splinter out of him, the way over the bar walked and the
+// harpoon there turned from his mother, the logs drawn, the horn blown, the morning, and Agnel, who
+// asked to be told. The gauger's knives come before
+// any of them, from the hour he is in the Ladle until he waits.
+
+## Glossary
+the calf lies wedged: state(calf, wedged)
+the calf is afloat: state(calf, afloat)
+the calf is gone: state(calf, gone)
+the calf is seen: been(party, tailrace)
+the sill is told of: knows(party, sill_known)
+the knives are out: gaugerOn() and not stayed(party)
+the gauger waits: stayed(party)
+the way to free him is known: state(calf, wedged) and been(party, tailrace) and knows(party, sill_known) and not (gaugerOn() and not stayed(party))
+Agnel would press for him: pressPledged(party)
+the lamps are told of: knows(party, lampboy_known)
+Ulkin is warned: ulkinWarned(party)
+the hay is up: hayMoved(party)
+the mallet is lent: holding(party, tr_mallet)
+the sill can be drawn: ulkinWarned(party) and hayMoved(party) and holding(party, tr_mallet)
+the calf is fed: fed(calf) >= 3
+the splinter is seen: knows(party, scar_known)
+Mabet would hold him: knows(party, hold_known)
+the splinter is drawn: splinterDrawn(party)
+the calf can swim: fed(calf) >= 3 and (splinterDrawn(party) or not knows(party, scar_known))
+the bar is reached: been(party, bar_head)
+Maric has said why: knows(party, plan_known)
+the company stands with Maric: maricJoined(party)
+Maric is turned: maricYields(party)
+the horn is promised: hornLent(party) or maricCalls(party)
+Maric is done with: maricJoined(party) or (maricYields(party) and (hornLent(party) or maricCalls(party)))
+the tide tops: tideOn()
+the logs are out: state(sill_logs, drawn)
+the horn is lent: hornLent(party)
+the horn is blown: hornSounded(party)
+the morning is come: dawnOn()
+Agnel has been told: agnelTold(party)
+---
+## Aims
+calf_see: A whale calf is wedged in the race of Tolt's tide-mill, and the wheel has not turned in eleven days. Go and see him.; when the calf lies wedged; until the calf is seen; toward tailrace
+calf_ask: Ask Agnel Thord, the miller, how the calf could be got out.; when the calf lies wedged and the calf is seen; until the sill is told of; toward agnel
+calf_knives: The Rì's gauger has come to boil the calf. Have him hold his knives until the tide has turned.; when the calf lies wedged and the calf is seen and the sill is told of and the knives are out and not Agnel would press for him; until the gauger waits; toward taproom
+calf_lamps: Agnel would press lamp-oil for the Rì in the calf's place. Ask the gauger, Waric Holle, about his lamps.; when the calf lies wedged and the calf is seen and the sill is told of and the knives are out and Agnel would press for him; until the lamps are told of; toward taproom
+calf_oil: Offer Waric Holle the mill's oil in the calf's place.; when the calf lies wedged and the calf is seen and the sill is told of and the knives are out and Agnel would press for him and the lamps are told of; until the gauger waits; toward taproom
+calf_hay: The tide of the third night will lift the calf, and drown Hobin Ulkin's meadow. Warn him.; when the way to free him is known; until Ulkin is warned; toward ulkin
+calf_cocks: Help Ulkin carry his hay up the bank before the tide.; when the way to free him is known and Ulkin is warned; until the hay is up; toward ulkin
+calf_mallet: Ask Agnel for the mallet that draws the stop-logs.; when the way to free him is known and Ulkin is warned and the hay is up; until the mallet is lent; toward agnel
+calf_feed: Give the calf three good feeds, of herring or cold water down his back, or he will not have the strength to swim.; when the way to free him is known and the sill can be drawn; until the calf is fed; toward calf
+calf_scar: An oak splinter, nailed with brass, is healed into the calf's flank. Ask Mabet about it.; when the way to free him is known and the sill can be drawn and the calf is fed and the splinter is seen and not the splinter is drawn; until Mabet would hold him; toward mabet
+calf_splinter: Mabet will hold the calf's head. Draw the splinter out.; when the way to free him is known and the sill can be drawn and the calf is fed and the splinter is seen and Mabet would hold him; until the splinter is drawn; toward tailrace
+calf_bar: The calf must swim out over the bar. Walk the spit, and see what lies in his way.; when the way to free him is known and the sill can be drawn and the calf can swim; until the bar is reached; toward bar_head
+calf_hunter: A man sits on the bar-head beside a harpoon. Ask what he waits for.; when the way to free him is known and the sill can be drawn and the calf can swim and the bar is reached; until Maric has said why; toward maric
+calf_mother: Maric Selle means to harpoon the calf's mother when she comes in for him. Turn him from it.; when the way to free him is known and the sill can be drawn and the calf can swim and Maric has said why and not the company stands with Maric; until Maric is turned; toward maric
+calf_lend: Maric has laid the harpoon down. Ask him for the horn she answers.; when the way to free him is known and the sill can be drawn and the calf can swim and Maric is turned; until the horn is promised; toward maric
+calf_wait: All is ready for the calf. The tide tops at dusk on the third night, and not before.; when the way to free him is known and the sill can be drawn and the calf can swim and Maric is done with; until the tide tops; toward party
+calf_tide: The tide is at the top. Draw the stop-logs, and the sea will lift the calf.; when the way to free him is known and the sill can be drawn and the calf can swim and Maric is done with and the tide tops; until the logs are out; toward sill
+calf_horn: The calf is afloat, and nobody has told him the way. Sound the horn.; when the calf is afloat and the horn is lent; until the horn is blown
+calf_dawn: The calf is out over the bar. Stay in Tolt until morning, and see what the sea leaves.; when the calf is gone; until the morning is come; toward party
+calf_told: Agnel Thord asked to be told how it went.; when the calf is gone and the morning is come; until Agnel has been told; toward agnel
+---
+// ── The miller, who asked to be told ───────────────────────────────────────────────────────────────────────────
+SCENE agnel-told with agnel
+> [id agnel_told] [once] [if calf is gone] [when the morning is come] Tell Agnel how the calf went
+AGNEL. I was lying under the press with my boots on, and I felt the floor go. So I know when. I did not know he looked back.
+*She sets a hand on the wheel-post, and the flour on it shakes.*
+AGNEL. That is the first of the pressing, by the door. Take a flask or two for the road.
+(Agnel has been told)
+> [id agnel_oil] [once] [when Agnel has been told] Take two flasks of Agnel's lamp-oil
+AGNEL. Now it is quits. Shut the gate.
+(+2 lamp_oil)
+> [id agnel_lost] [once] [unless calf is wedged] [unless calf is gone] [unless calf is afloat] Ask Agnel whether the wheel will turn now
+AGNEL. It turns. I grind with my back to it. Mabet has gone home, and I have not asked her to come in tomorrow.
+*She does not offer you a seat.*

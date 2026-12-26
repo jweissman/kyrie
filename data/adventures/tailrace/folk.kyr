@@ -1,12 +1,11 @@
 Module tailrace "The Calf in the Tail-Race" {
   Entity seat_witness: fact "Mabet will send Dun Rì her vegetable list and the mill's oil figures; the royal lamps need not be fed with a living calf.".
-  Relation hornLent(group). Relation boilNow(group). Relation maricJoined(group).
   Discovery hay_known "Agnel will not draw the sill until Hobin Ulkin has been told the sea is coming over his meadow.".
   Discovery parsnip_known "Mabet calls the calf Parsnip. He has heard all the other vegetables.".
   Discovery kind_asked "Mabet wants to know whether you are the boiling kind or the other kind.".
   Discovery hold_known "Mabet will hold the calf's head while the splinter is pulled. Her hands are too small to pull it herself.".
   Discovery knock_known "Ulkin says the sea is polite: every tide it knocks at the dyke, and if nobody answers it goes round by the back.".
-  Discovery mother_known "Waric Holle will not go near the Dam. His licence says nothing of a mother, and the man who tried at Gannet Reach is a story now.".
+  Discovery mother_known "Waric Holle will not go near the Dam: his licence says nothing of a mother.".
   Discovery lamp_asked "Waric will not take rape-oil for the calf from anyone who does not know what a lamp is for.".
   Discovery shut_known "The last time the Rì's boilers took a calf at Tolt, its mother lay on the bar until the herring left. Tolt has no herring for fourteen years.".
   Topic mabet_out with mabet "Say you have come to get him out" answering mabet_asks when knows(party, kind_asked) {
@@ -21,7 +20,7 @@ Module tailrace "The Calf in the Tail-Race" {
     Says "'That is not an answer,' says Mabet. 'That is the weather.' She opens the list again. 'You may stand over there until you have fed him three times. Then we will see what sort of weather you are.'".
     On discuss { Assert mabetAsked(actor). Set feedBar(actor) to 3. }
   }
-  Topic waric_begin with waric "Tell Waric he may begin" when knows(party, law_known) and state(calf, wedged) once {
+  Topic waric_begin with waric "Tell Waric he may begin" when knows(party, law_known) and state(calf, wedged) and not stayed(party) once {
     Grave "The calf will be boiled. It cannot be undone, and the mother will not forget it.".
     Says "Waric looks at you for a moment as if he had hoped for another answer. 'The finder's fifth is yours,' he says, and counts twelve coin onto the table, and goes out to the men and the copper.".
     On discuss { Increase quantity(actor, gold) by 12. Assert boilNow(actor). }

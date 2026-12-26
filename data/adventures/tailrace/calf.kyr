@@ -8,7 +8,7 @@ Module tailrace "The Calf in the Tail-Race" {
   Relation pressPledged(group). Relation stayed(group). Relation knivesHidden(group). Relation waricWary(group).
   Relation ulkinWarned(group). Relation hayMoved(group). Relation mallet_lent(group). Relation sillForced(group).
   Relation maricYields(group). Relation maricCalls(group). Relation hornSounded(group). Relation damAnswered(group).
-  Relation harpooned(group). Relation lightSeen(group). Relation fateTold(entity).
+  Relation boilNow(group). Relation harpooned(group). Relation lightSeen(group). Relation fateTold(entity).
   Discovery law_known "A great fish in the Rì's water is the Rì's, to be boiled for the lamps of the Star-Readers' towers. The gauger's boilers begin on the dawn of the third day.".
   Discovery lampboy_known "Waric Holle trimmed wicks in a Star-Reader's tower for nine years. The lamps have cost more since the whalers stopped coming.".
   Discovery press_known "The mill's rape-press stands idle while the wheel is stopped. Turning, it gives forty gallons of lamp-oil a week.".

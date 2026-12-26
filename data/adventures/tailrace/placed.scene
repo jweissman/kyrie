@@ -1,0 +1,13 @@
+---
+id: tailrace
+title: The Calf in the Tail-Race
+---
+// What the first town tells of it once it is over (countries.json, after).
+EVENT word_old when (state(calf, gone) or state(calf, butchered) or state(calf, dead)) and dawnOn() and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_boiled_old when state(calf, butchered) and not stale(word_boiled)
+(Assert stale(word_boiled).)
+---
+EVENT word_lost_old when state(calf, dead) and not stale(word_lost)
+(Assert stale(word_lost).)

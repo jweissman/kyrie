@@ -1,0 +1,82 @@
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
+import { Journey } from '../../src/session/journey';
+import { PlaySession } from '../../src/session/play-session';
+import countries from '../../data/adventures/countries.json';
+import { HonestPlayer } from './honest-player';
+import { Placed } from './placed';
+
+// An adventure as a drawn country holds it (its placed.json, each ending a chapter's), on its own: its company set
+// down where its road comes in, and led by the page alone (HonestPlayer), waiting as a player would where the page says
+// that its aim waits. For what a company is given to do there, from the first reason to go to whoever answers for how
+// it came out (the owner's review of 26 December): the aims it follows in order, and the pages it had none on. It has
+// a purse and three days' bread, as a company come by the road has.
+const host = `Place land "the downs" is wilderness. Place green "the green" is room within land outdoors.
+  Company party "You" of 1 at green.
+  Initially Set quantity(party, gold) to 14. Initially Set quantity(party, rations) to 6.`;
+// What is seen to before waiting: food, a bed, an answer.
+const needs = new Set(['hungry', 'night', 'answer']);
+export class AdventureLed {
+  readonly aims: string[] = [];
+  readonly did: string[] = [];
+  aimless = 0;
+  private constructor(private readonly id: string, readonly journey: Journey, private readonly player: HonestPlayer) {}
+  static async start(adventure: string, calling = 'warrior', passes?: RegExp): Promise<AdventureLed> {
+    const c = countries.countries.find(x => x.bundle.startsWith(`${adventure}/`))!, id = `p${c.id}`, dir = `alone/${id}`;
+    const source = new OverlayBundleSource(NodeBundleSource.shared, {
+      [`${dir}/host.kyr`]: `Module host "A host for one adventure" {\n${host}\n}`,
+      [`${dir}/module.json`]: JSON.stringify({ version: 1, source: 'host.kyr', rules: ['world'], globals: ['party'],
+        exports: { party: 'party' } }),
+      [`${dir}/alone.campaign.json`]: JSON.stringify({ version: 1, name: 'One adventure alone',
+        modules: [{ id: 'host', bundle: 'module.json' }, { id, bundle: `../../data/adventures/${c.bundle}`,
+          imports: { party: 'host.party' }, chapter: true }],
+        party: [{ name: 'Mira', raceId: 'human', classId: calling }] }) });
+    const session = await PlaySession.start(source.resolve(`${dir}/alone.campaign.json`), 'alone', source);
+    const player = new HonestPlayer(session, passes);
+    player.perks = true;
+    const led = new AdventureLed(id, Journey.of(session, true), player);
+    Placed.at(led.journey, `${id}__${await this.entry(c)}`, false);
+    player.glanced.look();
+    return led;
+  }
+  // The place its road comes in at: a name of its own, or one it exports (an island's road is its headland).
+  private static async entry({ bundle, entry }: { bundle: string; entry: string }): Promise<string> {
+    const placed = await Bun.file(`data/adventures/${bundle}`).json() as { exports?: Record<string, string> };
+    return placed.exports?.[entry] ?? entry;
+  }
+  // As long as the page says its aim waits, in tens of minutes, six hours at most at a time.
+  private static wait(said: string): number {
+    const [, hours] = /(\d+) hours?/.exec(said.replace('an hour', '1 hour')) ?? [], [, minutes] = /(\d+) minutes?/.exec(said) ?? [];
+    return Math.min(36, Math.ceil((Number(hours ?? 0) * 60 + Number(minutes ?? 0)) / 10) || 36);
+  }
+  private own(id: string): string { return id.replaceAll(`${this.id}__`, ''); }
+  get reached(): string[] {
+    const w = this.journey.campaign.world;
+    return w.relates('reached') ? w.related('reached').map(r => this.own(r.args[0]!)) : [];
+  }
+  get aim(): string | undefined {
+    const f = this.player.glanced.screen.aims?.find(a => a.followed)?.id;
+    return f && this.own(f);
+  }
+  // What a player chooses where the page leaves the choice to them, by its label.
+  async choose(...labels: string[]): Promise<this> {
+    await this.journey.play(...labels);
+    this.player.glanced.look();
+    return this;
+  }
+  // Goes on by the page until this act is done, or it leads nowhere, or so many pages have gone.
+  async until(act: string, most = 160): Promise<this> {
+    for (let n = 0; n < most && this.journey.campaign.running && !this.did.includes(act); n++) {
+      const aim = this.aim, from = this.journey.campaign.history.length;
+      if (aim && this.aims.at(-1) !== aim) { this.aims.push(aim); }
+      if (!aim) { this.aimless++; }
+      const said = this.player.glanced.glance.continuance?.said ?? '';
+      if (/^Your aim waits (for its day|until)/.test(said) && !needs.has(this.player.glanced.glance.acts[0]?.why ?? '')) {
+        await this.journey.play(`=+${AdventureLed.wait(said)}`);
+        this.player.glanced.look();
+      } else if (!await this.player.step()) { break; }
+      this.did.push(...this.journey.campaign.history.slice(from).map(e => this.own(e.action).replace(/\(.*$/, '')));
+    }
+    return this;
+  }
+}

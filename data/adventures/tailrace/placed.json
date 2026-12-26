@@ -2,6 +2,7 @@
   "version": 1,
   "source": [
     "site.scene",
+    "aims.scene",
     "site.kyr",
     "calf.scene",
     "calf.kyr",
@@ -11,7 +12,8 @@
     "tide.kyr",
     "count.scene",
     "count.kyr",
-    "placed.kyr"
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -33,11 +35,19 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_boiled",
+    "word_lost"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_boiled",
+    "word_lost"
+  ]
 }
