@@ -2969,10 +2969,6 @@
     "test/small/condition-read-by-name.test.ts": 3700,
     "test/small/road-people-after.test.ts": 6900,
     "test/small/seen-in-joined-country.test.ts": 1950,
-    "test/aims-goingbank.test.ts": 4800,
-    "test/aims-raingourd.test.ts": 4000,
-    "test/aims-stillhours.test.ts": 2400,
-    "test/aims-tailrace.test.ts": 3900,
-    "test/aims-warmwall.test.ts": 3800
+    "test/adventures-led.test.ts": 18000
   }
 }
