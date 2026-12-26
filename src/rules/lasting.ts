@@ -1,6 +1,7 @@
 import { Amounts } from './amounts';
 import type { Amount } from 'kyr-lang';
 import type { Expressions } from './expressions';
+import type { Values } from './draws';
 
 // How long what an effect lays lasts (srd-proving-cases.md case 44): a number of turns, or an expression its
 // caster's values settle as it is laid, as temporary hit points and images are thrown (the SRD's "1 round/level" is
@@ -12,7 +13,7 @@ export type Duration = number | Amount;
 export class Lasting {
   static readonly nominal = 5;
   // Its turns as it is laid, by its caster's values and the fight's stream (the nominal caster's mean, without one).
-  static laid(duration: Duration, expressions: Expressions | undefined, values: Record<string, number>): number {
+  static laid(duration: Duration, expressions: Expressions | undefined, values: Values): number {
     if (typeof duration === 'number') { return duration; }
     if (duration.kind === 'literal') { return duration.value; }
     return Math.max(0, Math.floor(expressions ? expressions.number(duration.expression, values)
