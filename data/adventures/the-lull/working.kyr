@@ -25,8 +25,8 @@ Module lull "The Lull" {
   // Toward the bridge it mends (M21's playability list, PL-14), on the day: two nights off when Corin tells of it, and
   // till then toward the company itself, whose nights it waits on (OR-11704: led to the bridge, a life had stood there
   // fifty turns; and led to Corin, who sits on it, for thirty).
-  Objective obj_working_sleep when knows(party, working_day_plan) and not workingBegun(lull_country) and not workingOver(lull_country) and weeksAsleep(party) < 2 toward party "The Weekday Club mends the Shift Bridge on your third Lullday. Lie down Lull-fashion when evening comes.".
-  Objective obj_working when knows(party, working_day_plan) and not workingOver(lull_country) and (workingBegun(lull_country) or weeksAsleep(party) >= 2) toward mill_bridge "The Weekday Club mends the Shift Bridge for wages, from dawn to dusk.".
+  Objective obj_working_sleep when knows(party, working_day_plan) and not workingBegun(lull_country) and not workingOver(lull_country) and weeksAsleep(party) < 2 toward party "Lie down Lull-fashion when evening comes. The Weekday Club mends the Shift Bridge on your third Lullday.".
+  Objective obj_working when knows(party, working_day_plan) and not workingOver(lull_country) and (workingBegun(lull_country) or weeksAsleep(party) >= 2) toward mill_bridge "Be at the Shift Bridge while the Weekday Club mends it for wages.".
   // The wages, from Haskett.
   Kind purse_kind "a purse of Haskett's wages" is gear worth 30 weighing 0 described "A heavy leather purse with M.H. stamped on it: thirty coin, for the wages of the Working Day.".
   Item wages is purse_kind at limbo.

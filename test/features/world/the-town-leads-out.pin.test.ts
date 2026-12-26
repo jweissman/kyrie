@@ -99,7 +99,7 @@ describe('World › The town leads out', () => {
       // The aim true afterwards: the Lull's own, its gold the road on into it, by the way within the hex; then the inn,
       // its keeper asked; the Fold-stone, and sat down there until the valley opens, never round again (OR-10561); and
       // in, by the road that opens.
-      const [ask, wait, go] = ['The Lull opens one day in seven', 'The Lull opens at six in the morning', 'The road goes'];
+      const [ask, wait, go] = ['Ask at the Waiting Woman', 'Wait at the Fold-stone', 'Go down into the Lull'];
       for (const [aim, to] of [[ask, 'march_road'], [ask, 'sx_street'], [ask, 'sx_taproom'], [ask, 'sx_taproom'],
         [wait, 'sx_street'], [wait, 'fold_stone'], [wait, 'fold_stone'], [go, 'tump_shoulder']] as const) {
         expect(w.s.aim).toStartWith(aim);

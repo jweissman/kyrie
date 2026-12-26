@@ -62,7 +62,7 @@ describe('World › The town leads on', () => {
     // on into, whose gold goes on, act by act, to the first of the country's people.
     // By its first clause, the whole of it the aside's (AimMet).
     expect(r.w.steps.at(-1)!.told.join(' ')).toContain(
-      `Your aim is met. Your aim now: ${Typography.curl(AimSaid.title(r.w.s.aim!))}.`);
+      `Your aim is met. Your aim now: ${Typography.curl(AimSaid.told(r.w.s.aim!))}`);
     const folk = () => r.w.world.related('at').some(a => a.args[1] === r.w.at() && a.args[0]!.startsWith(`p${country}__`)
       && r.w.campaign.module.actions.some(o => o.speaker === a.args[0]));
     for (let i = 0; i < 6 && !folk(); i++) {

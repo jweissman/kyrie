@@ -19,8 +19,8 @@ export class AimMet {
     if (!was || now.some(o => o.id === was)) { return {}; }
     const met = events().some(e => ToldConsequences.all(e).some(c => c.kind === 'aim' && c.aim === was));
     const next = now.find(o => o.id === after.followed)?.text;
-    // By its first clause: the whole of it is the Book's, and the party's aside's.
-    const on = next && `${AimSaid.title(FictionalTime.prose(next))}.`;
+    // In a clause or two: the whole of it is the Book's, and the party's aside's.
+    const on = next && AimSaid.told(FictionalTime.prose(next));
     return met ? { met: on ? { on } : {} } : on ? { turned: { on } } : {};
   }
   // One that a story put another in place of is not said to be met, and what is followed now is said all the same: a

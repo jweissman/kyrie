@@ -69,14 +69,21 @@ export class AimSaid {
   // how things stand. "Your sister went into the fallen stones" had stood as a row beside the way there, a statement
   // where an act belongs (OR-6900). Its first sentence where that leads with what to do; else a later one that does,
   // its "there" said as the place the aim is about (there: that place's name, where the company knows it), and none
-  // that leans on the sentence before ("it", "them"); else none, and the row is said by taking it up (HeldActs).
+  // that leans on the sentence before ("it", "them") in the words the row has room for; else none, and the row is said
+  // by taking it up (HeldActs).
   static act(aim: string, there?: string): string | undefined {
     const sentences = aim.split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean);
     if (sentences[0] && this.doing(sentences[0])) { return this.short(aim); }
-    const placed = sentences.slice(1).filter(x => this.doing(x))
-      .map(x => there ? x.replace(/\bthere\b/, there) : x)
+    return sentences.slice(1).filter(x => this.doing(x))
+      .map(x => this.short(there ? x.replace(/\bthere\b/, there) : x))
       .find(x => !/\b(?:there|it|them)\b/i.test(x));
-    return placed ? this.short(placed) : undefined;
+  }
+  // The aim as it is told in the line that says what is followed now (AimMet): its first clause, and where that says how
+  // things stand, what the aim says to do with it. "Your aim now: The Lull opens one day in seven." had been the whole
+  // of it, a thing known (OR-11695).
+  static told(aim: string): string {
+    const title = this.title(aim), act = this.doing(aim) ? undefined : this.act(aim);
+    return `${title}.${act ? ` ${act}.` : ''}`;
   }
   // Whether a sentence leads with what to do: its first word one of the verbs an aim bids by. A closed list, as the
   // articles are: a name leads as a verb does ("Linnet Pennard is in labour", "Slay Avarrax"), and an aim whose verb
@@ -87,7 +94,7 @@ export class AimSaid {
   static readonly verbs = new Set(['answer', 'ask', 'be', 'bring', 'buy', 'carry', 'catch', 'clear', 'climb',
     'come', 'cross', 'decide', 'defend', 'deliver', 'draw', 'drive', 'earn', 'escape', 'fetch', 'find', 'follow',
     'free', 'get', 'give', 'go', 'guard', 'have', 'hear', 'help', 'hire', 'hunt', 'keep', 'kill', 'learn', 'leave',
-    'lift', 'light', 'listen', 'look', 'make', 'meet', 'mend', 'open', 'pay', 'pick', 'plead', 'protect', 'put',
+    'lie', 'lift', 'light', 'listen', 'look', 'make', 'meet', 'mend', 'open', 'pay', 'pick', 'plead', 'protect', 'put',
     'quiet', 'reach', 'read', 'recover', 'rescue', 'return', 'ride', 'ring', 'save', 'search', 'see', 'seek',
     'sell', 'send', 'set', 'settle', 'show', 'slay', 'speak', 'spring', 'stop', 'take', 'talk', 'taste', 'tell',
     'track', 'visit', 'wait', 'wake', 'walk', 'warn', 'watch', 'win', 'write']);
