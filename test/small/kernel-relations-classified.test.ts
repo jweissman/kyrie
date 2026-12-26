@@ -55,7 +55,7 @@ const classified = (name: string, k: Kernel) => k.kept.has(name)
 const latent: readonly string[] = ['admits', 'assails', 'assumesFalse', 'believes', 'calledIn', 'cameHome',
   'cardGiven', 'cardWithheld', 'companion', 'company', 'conviction', 'deceived', 'dismissed', 'doubts', 'earned',
   'exposedTo', 'following', 'granted', 'heardOf', 'heeded', 'hermitSees', 'holds', 'honored', 'hostile',
-  'hushed', 'learnedFrom', 'levelDrained', 'levelOf', 'petted', 'reasoned', 'refusesService', 'renounced', 'scorns',
+  'hushed', 'levelDrained', 'levelOf', 'petted', 'reasoned', 'refusesService', 'renounced', 'scorns',
   'seenThrough', 'setIn', 'slain', 'slotted', 'spares', 'swayedBy', 'tierGiven', 'travelling', 'unseen', 'vacant',
   'wearing'];
 describe('every relation the kernel changes in play is classified (OR-9518)', () => {

@@ -52,7 +52,7 @@
   // last ate: each descent costs a ration, and a company gone down with none goes hungry, and fights weary. Come up
   // and gone down again, it eats again. Whether it is below is one question of no variable
   // ({site}_below), so that a step about the country asks that again and not the whole rule (test/reads-census).
-  Relation downBelow(group).
+  Relation downBelow(group) private.
   Query {site}_below() means at(party, ?p) and deepLevelOf(?p, ?l).
   Rule {site}_going_down when eats(party) and {site}_below() and not downBelow(party) and nextMeal(party) > watch(clock) + 6 { Assert downBelow(party). Set nextMeal(party) to watch(clock) + 6. }
   Rule {site}_gone_down when eats(party) and {site}_below() and not downBelow(party) and nextMeal(party) <= watch(clock) + 6 { Assert downBelow(party). }
