@@ -49,7 +49,8 @@ Feature: Saving and loading
     Wanted: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB of it the
       compiled module); wanted: durable save schemas, content digests and references to immutable content, with
       migrations and cache-empty restore tests (Stage 5)
-    Status: open (29 Nov)
+    Status: open (29 Nov); the play service's rooms refer to their country by its digest (26 Dec, OR-7740), and a save
+      file taken elsewhere is still whole
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was MT-27
       (doc/architecture/record.md)
     When: re-heard, 29 Nov
@@ -79,6 +80,21 @@ Feature: Saving and loading
     In: two rooms opened in one generated country
     Test: have it drawn and its stories placed once, and are two lives
 
+  Scenario: A room's file is its own life, and the country it was opened in is kept once beside it
+    Spec: test/room-files.test.ts
+    In: the files of a play service's rooms
+    Test: are one country, written once, and a life each, which is all a command writes
+
+  Scenario: A room opens with the very country it names, or says why it does not
+    Spec: test/room-files.test.ts
+    In: the files of a play service's rooms
+    Test: open with the very country they name or not at all, and none is made in its place
+
+  Scenario: A play service killed as it writes has kept every command it answered
+    Spec: test/room-files.test.ts
+    In: a play service stopped as it writes
+    Test: killed at any moment, has kept every hour it answered and at most the one it was at
+
   @OR-7740 @P1 @requirement
   Scenario: Two people share one authoritative private campaign remotely
     Wanted: One authenticated play-service boundary used by local JSONL, HTTP and MCP; durable explicit session ids,
@@ -90,11 +106,12 @@ Feature: Saving and loading
       December (asks/2026-12-16-archaeology.md, P16).
     Status: open (25 Dec, the owner's agentic-DM commission supersedes the 4 Dec M25 hold)
     How: first slice in src/cli/service; test/play-service and test/play-service-mcp. The rooms of one service share the
-      countries they are opened in (CountryCache, test/two-rooms-country). What they do not share is each room's file:
-      13.7 of its 20.6 MB on s0 is the world's module, which changes only as something is installed, and every command
-      writes it again, a second or more of the 1.5 to 1.9 a command took (26 Dec, a loaded machine). The country kept once
-      beside its rooms, by its moduleDigest, and each file its own life, is the next step
-      (`bun scripts/performance/rooms.ts` times it)
+      countries they are opened in (CountryCache, test/two-rooms-country), and each country is kept once beside them, by
+      the digest of what it is, a room's file its own life alone (RoomCountries, KeptApart; test/room-files,
+      test/room-country-lives): on s0 2.6 MB a room beside one country of 18.8, where each room was 21.4, and a later
+      command 0.15 s where it was 0.8 (26 Dec, `bun scripts/performance/rooms.ts`). Next: a country beyond a march, drawn
+      in play, is its room's own, 8 MB written by every command after it; and half of a new room's file is the facts
+      projected as a company comes in, the same for every life there
     Sources: doc/architecture/play-service.md; the owner, 25 Dec
 
   @OR-11597 @P3 @direction

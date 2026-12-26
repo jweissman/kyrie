@@ -2955,11 +2955,14 @@
     "data/adventures/drumble/specs": 11000,
     "data/adventures/crowle/specs": 12600,
     "test/town-opened-twice.test.ts": 5200,
-    "test/two-rooms-country.test.ts": 12000,
+    "test/two-rooms-country.test.ts": 12160,
     "test/two-rooms.test.ts": 3600,
     "test/watch-unplayed.test.ts": 3700,
     "test/small/spectrum-unkept.test.ts": 570,
     "test/small/both-dresses.test.ts": 1015,
-    "test/small/journey-round-a-foe.test.ts": 2400
+    "test/small/journey-round-a-foe.test.ts": 2400,
+    "test/kept-apart.test.ts": 605,
+    "test/room-country-lives.test.ts": 2020,
+    "test/room-files.test.ts": 6910
   }
 }

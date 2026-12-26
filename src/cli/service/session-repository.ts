@@ -1,6 +1,10 @@
-import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { Campaign } from '../../campaign/campaign';
 import type { SessionCheckpoint } from '../../session/play-session';
+import { KeptFile } from './kept-file';
+import { RoomCountries } from './room-countries';
+import type { RoomCountry, RoomSave } from './room-country';
 
 export interface ServiceManifest {
   name?: string;
@@ -55,8 +59,10 @@ export interface Suggestion {
   id: string; by: string; revision: number; intent: string; actionId?: string; category: 'intention';
 }
 export interface StoredResponse { operation: string; response: unknown; fingerprint?: string }
+// country: the one its room was opened in, where its repository keeps countries apart from rooms.
 export interface StoredSession {
   version: 1;
+  country?: RoomCountry;
   id: string;
   createdAt: string;
   updatedAt: string;
@@ -69,6 +75,11 @@ export interface StoredSession {
   receipts: ServiceReceipt[];
   requests: Record<string, StoredResponse>;
 }
+
+// A room's own file: its life alone, and the country it needs by its digest (RoomCountries). One of version 1 is the
+// whole room, its world with it, as every room was kept until 26 December: it is read as it is.
+type KeptRoom = Omit<StoredSession, 'version' | 'country' | 'checkpoint'> & { version: 2; country: string;
+  checkpoint: Omit<SessionCheckpoint, 'save'> & { save: RoomSave } };
 
 export interface SessionSummary {
   id: string;
@@ -84,13 +95,19 @@ export interface SessionSummary {
 export interface SessionRepository {
   list(): Promise<SessionSummary[]>;
   read(id: string): Promise<StoredSession | undefined>;
+  // The session is written out before anything is waited for: its checkpoint may be the live game's own (PlaySession.
+  // checkpoint), which plays on once this is done.
   write(session: StoredSession): Promise<void>;
+  // The country a room is opened in, as it was prepared, kept for the room to be written against.
+  country?(prepared: Campaign): Promise<RoomCountry>;
 }
 
 export class FileSessionRepository implements SessionRepository {
   private summaries?: Map<string, SessionSummary>;
   static readonly idPattern = /^(?!index$)[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
-  constructor(readonly directory: string) {}
+  private readonly countries: RoomCountries;
+  constructor(readonly directory: string) { this.countries = new RoomCountries(directory); }
+  country(prepared: Campaign): Promise<RoomCountry> { return this.countries.of(prepared); }
   private path(id: string): string {
     if (!FileSessionRepository.idPattern.test(id)) { throw new Error('Session ids use 1-64 letters, digits, _ or -'); }
     return join(this.directory, `${id}.json`);
@@ -104,36 +121,44 @@ export class FileSessionRepository implements SessionRepository {
     for (const name of await readdir(this.directory)) {
       if (!name.endsWith('.json') || name === 'index.json') { continue; }
       try {
-        const stored = JSON.parse(await readFile(join(this.directory, name), 'utf8')) as StoredSession;
-        out.push(FileSessionRepository.summary(stored));
+        const kept = JSON.parse(await readFile(join(this.directory, name), 'utf8')) as StoredSession | KeptRoom;
+        out.push(FileSessionRepository.summary(kept));
       } catch { /* An unreadable session is not advertised as resumable. */ }
     }
     this.summaries = new Map(out.map(s => [s.id, s]));
     return out.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }
   async read(id: string): Promise<StoredSession | undefined> {
-    try { return JSON.parse(await readFile(this.path(id), 'utf8')) as StoredSession; }
-    catch (error) {
-      if ((error as NodeJS.ErrnoException).code === 'ENOENT') { return undefined; }
+    const path = this.path(id), text = await readFile(path, 'utf8').catch((error: unknown) => {
+      if (KeptFile.absent(error)) { return undefined; }
       throw error;
-    }
+    });
+    if (text === undefined) { return undefined; }
+    const kept = JSON.parse(text) as StoredSession | KeptRoom;
+    if (kept.version === 1) { return kept; }
+    const country = await this.countries.read(kept.country), { checkpoint } = kept;
+    return { ...kept, version: 1, country, checkpoint: { ...checkpoint, save: country.whole(checkpoint.save) } };
   }
   async write(session: StoredSession): Promise<void> {
+    const path = this.path(session.id), text = `${JSON.stringify(FileSessionRepository.kept(session))}\n`;
+    const summary = FileSessionRepository.summary(session);
     await mkdir(this.directory, { recursive: true });
-    const path = this.path(session.id), temporary = `${path}.${crypto.randomUUID()}.tmp`;
-    await writeFile(temporary, `${JSON.stringify(session)}\n`, { mode: 0o600, flush: true });
-    await rename(temporary, path);
-    this.summaries?.set(session.id, FileSessionRepository.summary(session));
+    await KeptFile.write(path, text);
+    this.summaries?.set(session.id, summary);
     // A failed index refresh cannot uncommit the file already renamed above. Restart scans the session files.
     await this.refresh().catch(() => console.warn(JSON.stringify({ event: 'index_refresh_failed' })));
   }
-  private async refresh(): Promise<void> {
-    const summaries = await this.list(), index = join(this.directory, 'index.json');
-    const indexTemporary = `${index}.${crypto.randomUUID()}.tmp`;
-    await writeFile(indexTemporary, `${JSON.stringify({ version: 1, sessions: summaries }, null, 2)}\n`, { mode: 0o600 });
-    await rename(indexTemporary, index);
+  private static kept(session: StoredSession): StoredSession | KeptRoom {
+    const { country, checkpoint } = session;
+    return country ? { ...session, version: 2, country: country.digest,
+      checkpoint: { ...checkpoint, save: country.apart(checkpoint.save) } } : session;
   }
-  static summary(session: StoredSession): SessionSummary {
+  private async refresh(): Promise<void> {
+    const sessions = await this.list();
+    await KeptFile.write(join(this.directory, 'index.json'), `${JSON.stringify({ version: 1, sessions }, null, 2)}\n`,
+      false);
+  }
+  static summary(session: StoredSession | KeptRoom): SessionSummary {
     return { id: session.id, name: session.manifest.name, createdAt: session.createdAt, updatedAt: session.updatedAt,
       scenario: session.checkpoint.transcript.scenario, seed: session.checkpoint.transcript.seed,
       revision: session.receipts.at(-1)?.revisionAfter ?? session.checkpoint.transcript.steps.length,
