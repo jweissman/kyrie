@@ -18,7 +18,7 @@ import ratchet from './opening-drawn.baseline.json';
 // a real choice that later play reads.
 const callings = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
 const standings = ['hero', 'commoner', 'hero', 'aristocrat', 'hero', 'commoner', 'prince'];
-const life = (setting: Setting, i: number) => {
+const life = (setting: Setting, i: number, name?: string) => {
   const made = new EngineCreation();
   made.begun(setting, { campaign: 'world', seed: 's0' });
   made.choose('presenting', ['she', 'he', 'they'][i % 3]!);
@@ -26,13 +26,15 @@ const life = (setting: Setting, i: number) => {
   if (standing !== 'hero') { made.choose('standing', standing); }
   // A house's heir takes its one calling, not asked.
   if (standing !== 'aristocrat') { made.choose('calling', callings[i % callings.length]!); }
+  if (name) { made.choose('name', name); }
   return made.starting();
 };
-const begun = async (n: number) => {
+const begun = async (n: number, mages: readonly string[] = []) => {
   const setting = await new Creation().generate('s0', undefined, NodeBundleSource.shared);
   const loaded = await Origins.load(NodeBundleSource.shared), region = WorldAssembler.region('s0', [0, 0]);
-  return Array.from({ length: n }, (_, i) => {
-    const s = life(setting, i), member = s.party[0]!;
+  const lives = Array.from({ length: n }, (_, i) => life(setting, i));
+  return [...lives, ...mages.map(name => life(setting, 1, name))].map(s => {
+    const member = s.party[0]!;
     const origin = loaded.find(o => o.manifest.id === s.origin)!.manifest;
     const met = Origins.met(origin, region, [], member);
     return { origin: origin.id, met, member, scene: `${origin.id}:${met ?? 'under a roof'}`, act: met ?? origin.id };
@@ -41,7 +43,9 @@ const begun = async (n: number) => {
 
 describe('the opening, drawn', () => {
   it('begins sixty lives on s0 in many first scenes and first acts, none of them every other life\'s', async () => {
-    const lives = await begun(60);
+    // Beside them eight mages, each of a name of her own: a reason is drawn by who the life is, and the mages of one
+    // world, who alone are sent by the brothers, have three names between them.
+    const all = await begun(60, ['Ada', 'Bryn', 'Cass', 'Dell', 'Esme', 'Fay', 'Greta', 'Ines']), lives = all.slice(0, 60);
     const scenes = new Set(lives.map(l => l.scene)), acts = new Set(lives.map(l => l.act));
     expect(scenes.size).toBeGreaterThanOrEqual(ratchet.scenes);
     expect(acts.size).toBeGreaterThanOrEqual(ratchet.acts);
@@ -51,10 +55,10 @@ describe('the opening, drawn', () => {
     // fits none, and is had by its name alone (DR-092).
     const fits = (await Origins.load(NodeBundleSource.shared)).filter(o => o.manifest.fits?.callings?.length !== 0);
     const offered = (await new Creation().generate('s0', undefined, NodeBundleSource.shared)).origins!.map(o => o.id);
-    expect([...new Set(lives.map(l => l.origin))].sort())
+    expect([...new Set(all.map(l => l.origin))].sort())
       .toEqual(offered.filter(id => fits.some(o => o.manifest.id === id)).sort());
     // The brothers' errand only for those who read the old script, and not every one of them.
-    expect(lives.filter(l => l.origin === 'order').every(l => ['mage', 'mystic'].includes(l.member.classId!))).toBe(true);
+    expect(all.filter(l => l.origin === 'order').every(l => ['mage', 'mystic'].includes(l.member.classId!))).toBe(true);
     // A house's heir comes on its house's business, over the hills: no debt, no dead man's map.
     expect(lives.filter(l => ['aristocrat', 'prince'].includes(l.member.standing ?? '')).map(l => l.origin)
       .every(o => o === 'wanderer')).toBe(true);

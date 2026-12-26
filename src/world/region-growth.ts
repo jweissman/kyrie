@@ -6,6 +6,7 @@ import { RegionGeography } from './region-geography';
 import { RegionZones } from './region-zones';
 import { RegionRoads } from './region-roads';
 import { ModuleSource } from './kyr-values';
+import { RegionKey } from './region-key';
 import type { Region } from './region-writer';
 import type { Plant } from '../rules/catalog-schema';
 
@@ -45,6 +46,10 @@ export class RegionGrowth {
     return [...fits.filter(([, o]) => !o.abundance).slice(0, 2),
       ...fits.filter(([id, o]) => o.abundance && new Draw(`${place.id}:${id}`).chance(this.odds(o, rocks)))];
   }
+  // Drawn by the country as well as the place, whose id every country has (DR-013, OR-11177).
+  private static keyed(region: Region, place: { id: string; climate?: string }): { id: string; climate?: string } {
+    return { ...place, id: RegionKey.town(region, place) };
+  }
   private static odds(o: Plant, rocks: Set<string>): number {
     return Math.min(1, (o.abundance ?? 0) / 10 * (o.grounds?.some(g => rocks.has(g)) ? 2 : 1));
   }
@@ -83,7 +88,7 @@ export class RegionGrowth {
   private static planted(region: Region): { place: { id: string; cells: number[] }; here: [string, Plant][] }[] {
     return region.settlements.filter(t => t.cell !== undefined).map(t => {
       const place = { id: `${t.id}_green`, cells: [t.cell!], climate: RegionWeather.climate(region) };
-      return { place, here: this.grown(place, new Set(['settlement']), this.rocks(region, place.cells))
+      return { place, here: this.grown(this.keyed(region, place), new Set(['settlement']), this.rocks(region, place.cells))
         .filter(([, o]) => o.abundance).slice(0, this.gardens) };
     });
   }
@@ -116,7 +121,8 @@ export class RegionGrowth {
     const roads = new Set(RegionGeography.roads(region).map(r => r.way)), greens = new Set<string>();
     const climate = RegionWeather.climate(region);
     const wild = this.places(region).map(place => ({ place,
-      here: this.grown({ ...place, climate }, this.habitats(region, place.cells), this.rocks(region, place.cells)) }));
+      here: this.grown(this.keyed(region, { ...place, climate }), this.habitats(region, place.cells),
+        this.rocks(region, place.cells)) }));
     const gardens = this.planted(region);
     for (const g of gardens) { greens.add(g.place.id); }
     for (const { place, here } of [...wild, ...gardens]) {
