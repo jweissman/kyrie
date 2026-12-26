@@ -51,6 +51,7 @@ export class CountryCache {
     if (!kept) { return undefined; }
     if (CountryCache.ids(await hold(kept)) !== CountryCache.ids(PendingPlacements.held(kept))) { return undefined; }
     const campaign = kept.copy();
+    campaign.cameInto = kept;
     return { campaign, held: new Set(PendingPlacements.held(campaign).flatMap(p => p.requests.map(r => r.id))) };
   }
   private static ids(held: readonly PendingPlacement[]): string { return held.map(p => p.id).join('\u0000'); }
@@ -72,7 +73,9 @@ export class CountryCache {
   // The country as it stands, kept (a copy: the one given goes on to be the life's); written to the store too, and
   // whether it was checked whole (JoinedCheck), so that the life restored from it is checked for what joins it.
   keep(key: string, campaign: Campaign): void {
-    this.kept.set(key, campaign.copy());
+    const country = campaign.copy();
+    this.kept.set(key, country);
+    campaign.cameInto = country;
     if (this.store?.write) {
       const text = JSON.stringify({ key, save: campaign.save(true), checked: JoinedCheck.held(campaign.module),
         projected: campaign.projected });
