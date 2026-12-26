@@ -226,7 +226,8 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   told each time, or in the words it has for `again`.
 - `Observe` is what a place shows while its condition holds; `teaches` makes seeing it knowing it. A sign is told
   each time it holds; ambience is told the first time.
-- `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead). Condition
+- `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead; one that
+  only waits, on a day or on the company's own nights, is `toward party`, and leads nowhere till there is somewhere). Condition
   aims on what the company *knows*, never on what happened out of its sight.
   An aim that waits on `not knows(party, x)` is said to be met when x is learned where the aim leads. Where learning
   it puts the aim aside instead (a bounty on one who turns out to guard the valley), name that by a `Query` of its own.
