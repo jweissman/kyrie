@@ -106,13 +106,15 @@ export class RowDepth {
     const rest = title.slice(intent.length).replace(/^[\s,;:·—–-]+/, '').trim();
     return rest && !this.repeats(intent, rest) ? this.upper(rest) : undefined;
   }
-  // Each colour the row bears, in the one precedence (Emphasis), with the first ground that entitles it.
+  // Each colour the row bears, in the one precedence (Emphasis), with the first ground that entitles it. Never that
+  // somebody may have something for you: "To gain: the woodcutter may have something for you" told nothing the green
+  // beside it did not (25 December). What is owed or would be bought is known, and is said.
   static why(leaves: readonly Leaf[]): Why[] {
     const grounds = leaves.flatMap(l => l.witnesses.flatMap(w => w.grounds ?? []));
     const borne = new Set(leaves.flatMap(l => l.witnesses.flatMap(w => w.aspects)));
     return [...Emphasis.ranked([...borne]), ...borne.has('companionship') ? ['companionship' as const] : []]
       .flatMap(a => {
-        const g = grounds.find(x => x.aspect === a);
+        const g = grounds.find(x => x.aspect === a && !(a === 'payoff' && x.courtesy));
         return g ? [{ aspect: a, means: this.means(g), said: g.said, source: g.source, signal: g.signal }] : [];
       });
   }

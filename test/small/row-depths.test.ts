@@ -129,6 +129,15 @@ describe('a row\'s second look (OR-2270)', () => {
     expect(RowDepth.of('Ask Eamon for news of the beeches beyond the mill-race').more).toBe('beside');
     expect(RowDepth.of('Talk to Eamon', knowing).more).toBe('beside');
   });
+  // "To gain: the woodcutter may have something for you" told nothing (25 December).
+  it('says what is to be gained only where it is known', () => {
+    const gains = (...grounds: object[]) => [{ witnesses: [{ aspects: ['payoff'], grounds }] }] as unknown as Leaf[];
+    const may = { aspect: 'payoff', said: 'Wat may have something for you', source: 'inference', signal: 'uncertain',
+      courtesy: true };
+    const owed = { aspect: 'payoff', said: 'Wat would buy what you carry', source: 'inference', signal: 'inferred' };
+    expect(RowDepth.of('Talk to Wat', gains(may)).more).toBeUndefined();
+    expect(RowDepth.look(RowDepth.of('Talk to Wat', gains(may, owed)))).toEqual(['To gain: Wat would buy what you carry']);
+  });
   it('is reached by the row\'s own press where the engine holds the row, beside it where a press takes it', () => {
     expect(RowDepth.of('Talk to Eamon', knowing, Presses.hold('Talk to him')).more).toBe('press');
     expect(RowDepth.of('Talk to Eamon', knowing, Presses.tap).more).toBe('beside');
