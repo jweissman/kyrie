@@ -473,7 +473,20 @@ Feature: Start-up and loading
       (what the one hex does not yet need, installed when it is), the start's fall measured on an equivalent workload
       (the quality gate's startSteady on CI, from 28 December; startRatio, 1363 at the open, before it) and the next target set from it. Exit condition 3 reads
       this row
-    Status: open (28 Dec, opened again the day it was closed). turn-1228 (28 Dec) takes two costs out of it: the
+    Status: open (28 Dec, opened again the day it was closed). start-1226 (26 Dec) takes work done twice out of a
+      country drawn afresh and of its composing. Kyr is read in little more than half the time (a rule's spaces passed
+      over as characters, an alternative entered only where its first word stands next); a file's values are taken from
+      their lines and written and read once, and its parse is kept for every set of rules it is read beside (54 texts of
+      72 KB parsed at a start of s0, from 65 of 174); an installed module's checks, dice and names are looked up, and
+      copied only where they change; a first page makes the company's beginning once, from 65 times. Read by
+      scripts/performance/fresh-start.ts rounds against c2080e4e41, one process each, the two trees in turn, five rounds,
+      medians: s0's first frame 5185 -> 4284 ms and first act 5465 -> 4474, every round faster by 773 to 1032 at the
+      frame; on a busier machine s0 5632 -> 4717 and 6063 -> 4894, a1 6000 -> 5273 and 7626 -> 7037 (four of a1's five
+      rounds faster). A quieter hour's stages of s0: asking where it begins 273 -> 196, drawing the country 1758 -> 1403,
+      composing the world 2628 -> 2172. Ten seeds' countries, worlds and first pages are the same by digest. The target
+      is not met. What is left is spread: the largest single parts are the template declarations no other world has read
+      (185 ms, 843 of them on s0) and the shared rules composed, checked and named again for each of 22 modules (100 to
+      200). turn-1228 (28 Dec) takes two costs out of it: the
       generation setting's formulas are read ahead by the install (test/small/kept-formulas; 185 read by the grammar at a
       start, 132 ms, now 51, 24 ms), and the first aims read a town's rooms from the troubles drawn, not from its whole
       undertown written (test/small/first-aims-rooms; 33 ms a town, now under 1); and the setting's catalogs are
