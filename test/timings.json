@@ -2957,6 +2957,7 @@
     "test/two-rooms-country.test.ts": 12000,
     "test/two-rooms.test.ts": 3600,
     "test/watch-unplayed.test.ts": 3700,
-    "test/small/sheet-facts.test.ts": 683
+    "test/small/sheet-facts.test.ts": 683,
+    "test/small/spectrum-unkept.test.ts": 570
   }
 }

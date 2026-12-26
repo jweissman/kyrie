@@ -19,6 +19,11 @@ export class ZxConsole {
   // The way to the party's aside (DR-382): the engine's quiet mark (OpeningPages.mark), drawn at the console line's
   // right, by the diamond, on every page of play.
   static readonly Aside = createContext<ZxAsideMark | undefined>(undefined);
+  // The game no longer kept, in the painted notice's words, and its one control (Notices.Unkept, OR-11910): this dress
+  // had said nothing of it, and a player lost the life they thought was saved. Said in the box, over the rows, and in
+  // the console line, where the fight says it too; nothing of it lies over the words.
+  static readonly Unkept = createContext<{ said: string; go: () => void } | undefined>(undefined);
+  static readonly unkept = 'NOT KEPT';
   // The status line's words: the page, and the hour where play has one (the machine's name was dropped for the room:
   // the owner, 29 November), and the air's first word as the engine says it (Frame.atmosphere's words: the weather,
   // else the light: RAIN, NIGHT), so that what moves is said as well as drawn (and said alone where it is still, under

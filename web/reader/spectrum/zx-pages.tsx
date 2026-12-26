@@ -6,6 +6,7 @@ import { OpeningPages, type PageRow } from '../../../src/creation/opening-pages'
 import { Identity } from '../../../src/presentation/identity';
 import { Typography } from '../../../src/presentation/typography';
 import { BeginMenu } from '../begin-menu';
+import { Notices } from '../notices';
 import { Shell } from '../shell';
 import { EndingPage } from '../../../src/presentation/ending-page';
 import { OptionsPage } from '../options-page';
@@ -109,6 +110,17 @@ export class ZxPages {
         ...e.lines.map(t => ({ text: ZxPages.plain(t), kind: 'told' })),
         ...e.did.length ? [{ text: ZxPages.plain(`What you did: ${e.did.join(' ')}`) }] : [],
         ...e.fellows ? [{ text: ZxPages.plain(e.fellows) }] : []], rows, lit: 0 };
+  }
+  // The keys, asked for with ? (Notices.Help on the painted page, OR-11911: here nothing had come of it, and Escape
+  // was spent putting away what was never drawn): the machine's own, then those of the page's it lets through.
+  static readonly own: readonly (readonly [string, string])[] = [['Q A', 'move between choices'], ['ENTER', 'do it'],
+    ['1-9', 'do one at once'], ['O P', 'turn a page of choices'], ['ESC', 'go back'],
+    ['D', 'why the lit choice is marked'], ['M', 'sound']];
+  static readonly passed: ReadonlySet<string> = new Set(['J', 'I', 'C', 'H', 'T']);
+  static keys(app: ReaderApp): ZxParts {
+    const keys = [...ZxPages.own, ...Notices.keys.filter(([k]) => ZxPages.passed.has(k))];
+    return { kind: 'page', id: 'keys', title: 'Keys', lines: keys.map(([k, does]) => ({ text: `${k}: ${does}` })),
+      rows: [{ id: 'keys-away', label: 'Back', go: app.back }], lit: 0, back: app.back };
   }
   // The wait while a country is drawn and its people placed: what is being done, and how far, in blocks; the way in's
   // painting once it is up.

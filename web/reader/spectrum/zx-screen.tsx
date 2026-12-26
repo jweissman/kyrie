@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, 
 import { PageFrame } from '../page-frame';
 import { CommitHold } from '../commit-hold';
 import { PressGuard } from '../press-guard';
+import { Notices } from '../notices';
 import { ZxPainting } from './zx-painting';
 import { ZxRows, type ZxRow } from './zx-rows';
 import { ZxGrids, type ZxGrid } from './zx-grid';
@@ -135,9 +136,11 @@ export class ZxScreen {
       {parts.field
         ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
         : <ZxScreen.Box grid={grid} pictured={!!parts.picture}>{text}
-          {parts.toast !== undefined && <p className="zx-toast" data-id="toasts" role="status">{parts.toast}</p>}{menu}</ZxScreen.Box>}
+          {parts.toast !== undefined && <p className="zx-toast" data-id="toasts" role="status">{parts.toast}</p>}
+          <ZxScreen.Unkept />{menu}</ZxScreen.Box>}
       <p className="zx-console" data-region="console"><span className="zx-console-line">{useContext(ZxConsole.Line)}</span>
         {parts.rail?.map(m => <ZxScreen.Mark key={m.id} mark={m} />)}
+        <ZxScreen.Save />
         <ZxScreen.Aside /></p>
       <ZxScreen.Diamond parts={parts} say={say} />
     </div>;
@@ -151,6 +154,17 @@ export class ZxScreen {
       data-action="aside" aria-label={mark.said} aria-expanded={false} onClick={mark.go}>
       <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
         <path d={ZxScreen.cells(ZxScreen.udg.the_aside!)} /></svg></button>;
+  }
+  // That the game can no longer be kept, over the rows as what an act came to is; and the save to take instead, a mark in
+  // the console line on every page, the fight's among them (Notices.Unkept, OR-11910).
+  private static Unkept() {
+    const unkept = useContext(ZxConsole.Unkept);
+    return unkept ? <p className="zx-toast" data-id="unkept" role="alert">{unkept.said}</p> : null;
+  }
+  private static Save() {
+    const unkept = useContext(ZxConsole.Unkept);
+    return unkept ? <ZxScreen.Mark mark={{ id: 'download', label: Notices.save, said: `${Notices.save}. ${unkept.said}`,
+      go: unkept.go }} /> : null;
   }
   // A mark of the rail: its emblem a cell of the machine's own graphics (a UDG: ZxScreen.udg), in the dim ink, bright
   // under the hand or the keys; its words said to a pointer and a reader.

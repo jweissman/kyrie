@@ -30,7 +30,7 @@ export class ZxKeys {
     if (document.querySelector('.enc-overlay')) { return; }
     // The party's aside over the screen has the keys (ReaderKeys), and its own rows and the mark their own Enter.
     if (document.documentElement.dataset.aside === 'over'
-      || ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement | null)?.closest?.('.aside, .zx-game'))) { return; }
+      || ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement | null)?.closest?.('.aside, .zx-game, [data-action="download"]'))) { return; }
     if ((e.target as HTMLElement | null)?.closest?.('input, textarea')) {
       if (e.key === 'Escape') { (e.target as HTMLElement).blur(); }
       return;
