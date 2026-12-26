@@ -35,6 +35,9 @@ export class Campaign implements WatchHost {
   private creatures: CreatureStore; private record = new CommandRecord(this); private encounter = 0;
   // A check made to come out so, for a test (see Checks.make; Journey.roll).
   forced?: 'pass' | 'fail'; private definition?: CampaignDefinition;
+  // The country this life came into, as it is kept for other lives, nobody of this one in it (CountryCache): none, for
+  // a campaign made whole, taken up from a save, or copied.
+  cameInto?: Campaign;
   // command: the command a session has open here, from resolved to committed (what came of it drawn, told, its step
   // kept): no save and no frame is made of it meanwhile (MT-24, command-receipt.md: a save had held the command's world
   // without its step). Set and closed by the session (PlaySession.perform); see closeCommand. fighting: a fight of it

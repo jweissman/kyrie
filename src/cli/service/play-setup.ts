@@ -48,7 +48,8 @@ export class PlaySetup {
     const given = this.draft.parse(input), character = this.chosen(given.character);
     return { world: given.seed, character, rolled: Creation.rolled(given.seed, character.calling) };
   }
-  // countries: those the service's rooms are opened in, kept (CountryCache).
+  // countries: those the service's rooms are opened in, kept (CountryCache). prepared: the country this one was opened
+  // in, before whoever came into it, and before what the host sets up; an authored campaign's is itself as it opens.
   static async begin(input: Record<string, unknown>, countries?: CountryCache) {
     if (input.world !== undefined && typeof input.world !== 'string') {
       throw new Error('Invalid world: expected a seed string');
@@ -69,6 +70,7 @@ export class PlaySetup {
     const setup = options.situation && PlaySituation.draw({ seed: chosenSeed, situation: options.situation });
     const session = campaign ? await this.authored(campaign, chosenSeed, lead, party)
       : await this.generated(chosenSeed, lead!, { origin, opening, chain, countries });
+    const prepared = session.campaign.cameInto ?? session.campaign.copy();
     if (setup) { await PlaySituation.install(session, setup); }
     const drawn = session.transcript.drawn;
     const specified = Object.keys(options).filter(k => k !== 'sessionId');
@@ -79,7 +81,7 @@ export class PlaySetup {
       company: PlayerView.observe(session.campaign).party.map(m => ({ id: m.id, name: m.name, ancestry: m.raceId,
         calling: m.classId, background: m.backgroundId })),
       moduleDigest: createHash('sha256').update(JSON.stringify(session.campaign.module)).digest('hex') };
-    return { session, manifest, setup };
+    return { session, manifest, setup, prepared };
   }
   private static authored(campaign: string, seed: string, lead?: Character, party?: z.infer<typeof character>[]) {
     const members = party?.map(m => this.member(this.chosen(m))) ?? (lead

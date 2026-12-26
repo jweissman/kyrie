@@ -128,12 +128,12 @@ export class PlayService {
     }
     if ((await this.repository.list()).length >= this.limit) { throw new Error('Session limit reached'); }
     this.capacity();
-    const { session, manifest, setup } = await PlaySetup.begin(input, this.countries);
+    const { session, manifest, setup, prepared } = await PlaySetup.begin(input, this.countries);
     manifest.build = PlayRecord.build();
     const runner = new Runner(session), current = runner.said(), now = new Date().toISOString();
     const stored: StoredSession = { version: 1, id, createdAt: now, updatedAt: now, manifest, startKey: this.key(input),
-      checkpoint: session.checkpoint(), setup, opening: PlayRecord.opening(current, runner),
-      receipts: [], requests: {} };
+      country: await this.repository.country?.(prepared), checkpoint: session.checkpoint(true), setup,
+      opening: PlayRecord.opening(current, runner), receipts: [], requests: {} };
     const live = { stored, runner, current };
     await this.repository.write(stored);
     this.live.set(id, live);
@@ -319,7 +319,8 @@ export class PlayService {
   private async persist(live: LiveSession): Promise<void> {
     const { stored, runner } = live;
     try {
-      stored.checkpoint = runner.session.checkpoint();
+      // Not a copy: it is written out as it stands, before the room goes on.
+      stored.checkpoint = runner.session.checkpoint(true);
       stored.updatedAt = new Date().toISOString();
       for (const key of Object.keys(stored.requests).slice(0, -32)) { delete stored.requests[key]; }
       await this.repository.write(stored);
