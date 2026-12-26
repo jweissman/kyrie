@@ -1,4 +1,5 @@
 import { Deem, StandardLibrary, type DeemFunc, type DeemValue } from 'deem';
+import { CastingLevel } from './casting-level';
 
 export type Values = Record<string, number> | (() => Record<string, number>);
 // One key's draws (Expressions.keyed), seeded. Dice alone (1d20: seven in ten of all that a fight asks) are thrown at
@@ -18,6 +19,6 @@ export class Draws {
     const dice = Draws.dice.exec(expression);
     if (dice) { return (this.given.roll ?? this.drawn.roll!)(Number(dice[1]), Number(dice[2])); }
     this.runtime ??= new Deem({ stdlib: { ...this.drawn, ...this.given } });
-    return this.runtime.evaluate(expression, typeof context === 'function' ? context() : context);
+    return this.runtime.evaluate(CastingLevel.expand(expression), typeof context === 'function' ? context() : context);
   }
 }

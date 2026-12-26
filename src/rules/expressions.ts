@@ -1,7 +1,6 @@
 import type { DeemFunc } from 'deem';
 import { Draws, type Values } from './draws';
 import { Fighting } from './fighting';
-import { CastingLevel } from './casting-level';
 import type { Amount } from 'kyr-lang';
 
 // Deem's expressions as the rules throw them, seeded: the kernel's own functions (an ability score's modifier), and
@@ -44,12 +43,12 @@ export class Expressions {
     return stream;
   }
   integer(expression: string, context: Values = {}): number {
-    const value = this.draws.evaluate(CastingLevel.expand(expression), context);
+    const value = this.draws.evaluate(expression, context);
     if (typeof value !== 'number' || !Number.isSafeInteger(value)) { throw new Error('Expected a safe integer'); }
     return value;
   }
   number(expression: string, context: Values = {}): number {
-    const value = this.draws.evaluate(CastingLevel.expand(expression), context);
+    const value = this.draws.evaluate(expression, context);
     if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || !Number.isSafeInteger(value)) {
       throw new Error(`Expected a nonnegative safe integer from (${expression}), got ${String(value)}`);
     }
@@ -61,7 +60,7 @@ export class Expressions {
     try { return this.keyed(key).number(expression, context); } finally { this.key = prior; }
   }
   condition(expression: string, context: Values): boolean {
-    const result = this.draws.evaluate(CastingLevel.expand(expression), context);
+    const result = this.draws.evaluate(expression, context);
     if (typeof result !== 'boolean') { throw new Error(`Expected boolean from (${expression})`); }
     return result;
   }
