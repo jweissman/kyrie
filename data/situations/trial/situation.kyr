@@ -59,19 +59,20 @@ Module trial "A neighbour on trial" {
     Says "'{stolen},' says {accused}. 'Found at my place, and I never put it there. {accuser} swore to it. She's wanted my strip of ground since she buried her husband.'".
     On discuss { Assert knows(actor, charge_known). Assert knows(actor, grudge_known). }
   }
-  // What was found, kept in a sack by the door for the justice: the cord on it is hers.
+  // What was found, kept in a sack by the door for the justice: the cord on it is hers, which her answer tells, and no
+  // row, aim or fact before it (OR-11687: "Show Isot her own cord on the sack" had given the riddle's answer away).
   Thing evidence "the sack by the door" at lockup {
     State kept "A sack lies by the lock-up's door, tied at the neck: what was found {hidden}, kept for the justice to see.".
     Tries looking.
   }
-  Entity cord_known: fact "The cord tied round the sack by the lock-up's door is plaited three-ply, the way {accuser} plaits her washing-lines and nobody else in the town does.".
+  Entity cord_known: fact "The cord tied round the sack by the lock-up's door is plaited three-ply, as a washing-line by the green is.".
   Observe cord_read near evidence when tried(evidence, looking) and state(charge, pending) "Round the sack's neck is a cord plaited three-ply, an odd, careful way. You have seen it on a washing-line by the green." teaches cord_known.
 
   // ── The accuser: shamed out of it ───────────────────────────────────────────────────────────────────────────────
   Relation withdrawn(group). Relation accuserDeaf(group).
   Entity dc_accuser: difficulty "against her pride".
   Initially Set toBeat(dc_accuser) to 13.
-  Action shame_accuser(actor: group, site: place) "Tell {accuser} her own cord is on the sack" with accuser {
+  Action shame_accuser(actor: group, site: place) "Ask {accuser} whose cord is on the sack" with accuser {
     Description "Before the green, where her neighbours can hear. Fail, and she will not hear of it again.".
     Requires able(actor) and at(actor, site) and at(actor, green) and state(charge, pending)
       and knows(actor, cord_known) and knows(actor, grudge_known) and not accuserDeaf(actor).
@@ -161,7 +162,7 @@ Module trial "A neighbour on trial" {
 
   // ── What the company is after, once it has been to the lock-up ──────────────────────────────────────────────────
   Objective trial_look when knows(party, charge_known) and state(charge, pending) and not knows(party, cord_known) toward evidence "{accused} says he never took {stolen}. Look in the sack by the door.".
-  Objective trial_shame when knows(party, cord_known) and state(charge, pending) and at(accuser, green) and not accuserDeaf(party) toward accuser "The cord is {accuser}'s. Tell her so before the green.".
+  Objective trial_shame when knows(party, cord_known) and state(charge, pending) and at(accuser, green) and not accuserDeaf(party) toward accuser "Ask {accuser} about the washing-line by the green, plaited as the sack's cord is.".
   // Refused by his neighbour, what is left is said (a gold-ignorer's cold play on tafofuwe: "one try" at her had closed
   // the aim with no word of what could be done next): the keeper's word before the justice, who comes.
   Objective trial_vouch when accuserDeaf(party) and state(charge, pending) and not vouched(keeper) and not justiceIn() toward keeper "{accuser} will not hear of it. Ask {keeper} to speak for {accused} when the justice comes.".

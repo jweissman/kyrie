@@ -70,7 +70,7 @@ ${given}  }
     const t = await there(broken);
     await played(t, broken, 'Look closely');
     expect(t.journey.holds('knows', 'party', id('cord_known'))).toBe(true);
-    await played(t, broken, 'To the green', [`Tell ${name(t, 'accuser')} her own cord`, 'pass']);
+    await played(t, broken, 'To the green', [`Ask ${name(t, 'accuser')} whose cord`, 'pass']);
     expect(charge(t, 'cleared')).toBe(true);
     expect(flag(t, 'trial_cleared')).toBe(true);
     expect(t.where(id('accused'))).toBe('t__square');
@@ -83,8 +83,8 @@ ${given}  }
     expect(page()).toContain('loading his cart');
     // Refused, she will not hear of it again, and the keeper's word before the justice is what is left.
     const deaf = await there([]);
-    await played(deaf, [], 'Look closely', 'To the green', [`Tell ${name(deaf, 'accuser')} her own cord`, 'fail']);
-    expect(deaf.journey.offers(`Tell ${name(deaf, 'accuser')} her own cord`)).toBe(false);
+    await played(deaf, [], 'Look closely', 'To the green', [`Ask ${name(deaf, 'accuser')} whose cord`, 'fail']);
+    expect(deaf.journey.offers(`Ask ${name(deaf, 'accuser')} whose cord`)).toBe(false);
     Pursuit.follow(deaf.campaign, id('trial_vouch'));
     deaf.look();
     expect(deaf.gold.length).toBe(1);
