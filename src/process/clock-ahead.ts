@@ -4,6 +4,7 @@ import { FictionalTime, type Night } from '../time/fictional-time';
 import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
+import type { ProcessSource } from './process-view';
 
 // The rules that turn something as time goes by, in their module's order, and whether any of them reads the clock.
 interface Turning { rules: readonly WorldRule[]; clocked: boolean }
@@ -12,7 +13,8 @@ interface Turning { rules: readonly WorldRule[]; clocked: boolean }
 // at each dawn since the company came; the Lull's week, which turns at midnight), and an aim that waited on that count
 // was said to be lost, for only a rule that reads the world's watches was read as waiting for a day. The rules that
 // turn what is asked are run on from the world as it stands, hour by hour, in a copy of it that no one is given: no
-// story's count is known here, nor what any is called.
+// story's count is known here, nor what any is called. Nor does time alone move the company or fill its purse: a rule
+// that asks where it is asks it of where it stands (OR-11799).
 export class ClockAhead {
   // How far ahead is read. What comes later than this is no day to wait for.
   private static readonly days = 14;
@@ -20,9 +22,8 @@ export class ClockAhead {
   private static readonly clock = ['watch', 'hour', 'day'];
   // The first watch from now at which one of these holds; none where none comes to within the days read. turned: the
   // parts of them that time is to turn, where the rest is so already.
-  static first({ module, world }: { module: Module; world: World }, wants: readonly Predicate[], turned = wants):
-    number | undefined {
-    const { rules, clocked } = this.turning(module, turned);
+  static first(source: ProcessSource, wants: readonly Predicate[], turned = wants): number | undefined {
+    const { module, world } = source, { rules, clocked } = this.turning(source, turned);
     if (!clocked) { return undefined; }
     const now = world.number(ModuleWriter.call('watch', 'clock')), night = this.night(world, now);
     const last = now + this.days * 24 * this.hour;
@@ -65,7 +66,7 @@ export class ClockAhead {
       .filter(n => !module.rules![n]!.effects.some(e => e.call.args.some(a => a.startsWith('?'))));
   }
   // Whether time turns anything a condition asks.
-  static turns(module: Module, p: Predicate): boolean { return this.turning(module, [p]).clocked; }
+  static turns(at: ProcessSource, p: Predicate): boolean { return this.turning(at, [p]).clocked; }
   // An hour's rules, asked again while they write, as the hour's watches ask them.
   private static passed(world: World, rules: readonly WorldRule[]): World {
     let next = world;
@@ -75,9 +76,13 @@ export class ClockAhead {
     }
     return next;
   }
-  // The rules that move what these ask, what those rules ask, and so on back.
-  private static turning(module: Module, wants: readonly Predicate[]): Turning {
-    return ProcessMemo.of(module, `turning|${JSON.stringify(wants)}`, () => {
+  // The rules that move what these ask, what those rules ask, and so on back; but not back through where the company
+  // is or what is in its purse, which every road and every reward of every story moves. One evening of the Lull's had
+  // been looked for by four hundred and twenty rules, a circus's fortnight of shows among them, for twenty-five
+  // (OR-11799).
+  static turning({ module, playerActor: party = 'party' }: Pick<ProcessSource, 'module' | 'playerActor'>,
+    wants: readonly Predicate[]): Turning {
+    return ProcessMemo.of(module, `turning|${party}|${JSON.stringify(wants)}`, () => {
       const seen = new Set<string>(), picked = new Set<number>();
       let asked = wants.flatMap(p => this.asked(module, p));
       while (asked.length) {
@@ -86,7 +91,7 @@ export class ClockAhead {
         const by = this.moving(module, fresh).filter(n => !picked.has(n));
         for (const n of by) { picked.add(n); }
         asked = by.flatMap(n => [module.rules![n]!.when, ...module.rules![n]!.effects])
-          .flatMap(p => this.asked(module, p));
+          .flatMap(p => this.asked(module, p)).filter(c => !(c.args[0] === party && ['at', 'quantity'].includes(c.name)));
       }
       return { rules: [...picked].sort((a, b) => a - b).map(n => module.rules![n]!),
         clocked: seen.has('dark()') || this.clock.some(name => seen.has(`${name}(clock)`)) };

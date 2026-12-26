@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
+import { ClockAhead } from '../../src/process/clock-ahead';
 import { Tiny } from '../support/tiny';
 
 // An aim that nothing but time brings to its end is said to wait, and until when, by whatever measure its story counts
@@ -46,6 +48,18 @@ describe('an aim that waits for a day its story counts', () => {
     expect(rows()).toEqual(['Ring the cracked bell', 'To the lane']);
     await t.play('To the lane', 'To the market cross');
     expect(rows()).toEqual(['Ring the cracked bell']);
+  }, 30000);
+  // Another story's days are not run to find this one's (OR-11799): a fair that shows wherever the company stands, and
+  // a coach that carries it off, had come in by the one word that the captain's rule asks where the company is.
+  it('is reckoned by its own story alone, whatever other stories do with the company', async () => {
+    const t = await start(`Measure shows(place).
+      Rule coach when shows(city) >= 9 and at(party, lane) { Retract at(party, lane). Assert at(party, cross). }
+      Rule fair when hour(clock) == 20 and at(party, cross) { Increase shows(city) by 1. }
+      Rule stays when come(city) and at(party, lane) { Increase dawns(city) by 1. }`);
+    const at = { module: t.campaign.world.module, playerActor: 'party' };
+    const rules = ClockAhead.turning(at, [ModuleWriter.call('t__come', 't__city')]).rules;
+    expect(rules.map(r => r.id).sort()).toEqual(['t__comes', 't__dawn', 't__day', 't__stays']);
+    expect(t.glance.need).toContain('Your aim waits for its day, in 2 days.');
   }, 30000);
   // The spring tide is no day to wait for where a gate is to be mended before it.
   it('is not said to wait where something to be done would end it too', async () => {
