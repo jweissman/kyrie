@@ -86,7 +86,8 @@ describe('under the town the company begins in', () => {
     await Town.take(s, /^Take the stone stair/, /^Light a torch/, /^Take an arch stacked/);
     expect(c.world.test(ModuleWriter.call('knows', 'party', 'region__s1_u_dead_raised'))).toBe(true);
     // The way round behind him is a row as the company comes in, the candle not yet looked at (GR-21).
-    expect(PlayerView.choices(c).some(x => /^Creep round behind the bone-heaps and pinch out/.test(x.choice.name))).toBe(true);
+    expect(PlayerView.choices(c).map(x => x.choice.name))
+      .toContainEqual(expect.stringMatching(/^Creep round behind the bone-heaps and pinch out/));
     // His dead stand by while he does; he fought and fallen, they would turn on the living, and the candle lays them.
     Wounded.at(c, 'region__s1_u_raiser');
     await Town.take(s, /^Attack the man with the black candle/);

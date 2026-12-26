@@ -73,7 +73,8 @@ describe('gold at the place the aim names', () => {
     await t.perform(t.gold[0]!.command!);
     expect(t.world.test({ kind: 'call', name: 'knows', args: [t.campaign.playerActor!, 't__found_cart'] })).toBe(true);
   });
-  // A way hidden until something no search teaches is known: the search is offered, and is no step of the aim (OR-2325).
+  // A way hidden until something no search teaches is known: the search is offered, and is no step of the aim
+  // (OR-2325).
   it('is not on the search where nothing searching finds would open the way', async () => {
     const t = await start(`
   Place under "the undercroft" is room indoors.
