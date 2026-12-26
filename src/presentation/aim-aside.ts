@@ -203,11 +203,13 @@ export class AimAside {
       ?? (guard ? Guarded.at(campaign, { room: guard.room, here: stand.here }, guard.keeper) : undefined)
       ?? (across ? this.unmapped : undefined);
   }
-  // In the site the aim followed names whole, its lead's step here (AimContinuity's within, OR-7351).
+  // In the site the aim followed names whole, its lead's step here (AimContinuity's within, OR-7351); or where a room
+  // of it that it goes to is further in than any way known (OR-11791: the barrow's robbers beyond her and a hound past
+  // them, s7's mage was told that she did not know the way to the embalmers' room, and led nowhere).
   private static within(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
     const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, stand.here);
-    const def = Undertakings.followed(campaign);
-    return lead.source === 'here' && !!site && !!def && Processes.of(campaign, def).about.has(site);
+    const def = Undertakings.followed(campaign), about = def && [...Processes.of(campaign, def).about];
+    return lead.source === 'here' && !!site && !!about?.some(id => id === site || this.further(campaign, stand.here, id));
   }
   // Nothing here known to hold what the aim waits on, said by the site here or a way on goes into; or, the way on held
   // by dwellers the company reckons could end it, that (OR-10378: at the back-stone, the bone hounds at the stair's
@@ -476,6 +478,10 @@ export class AimAside {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, here);
     return !!site && !!byId.get(place)?.space && SiteOutsides.siteOf(byId, place) === site;
   }
+  // A room of that site never been to, that no way known comes to.
+  private static further(campaign: CampaignView, here: string, place: string): boolean {
+    return this.beside(campaign, here, place) && !this.been(campaign, place) && this.wayless(campaign, here, place);
+  }
   private static wayless(campaign: CampaignView, here: string, place: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     return !KnownWays.way(campaign, here, id => KnownWays.within(byId, id, place), { barred: true });
@@ -486,7 +492,7 @@ export class AimAside {
   // (the foreman's office under the Blind Shaft, from the bat chimney).
   private static apart(campaign: CampaignView, here: string, def: Objective): string | undefined {
     const to = [...Processes.of(campaign, def).about].find(id => AimLeading.unknown(campaign, here, id)
-      || (this.beside(campaign, here, id) && !this.been(campaign, id) && this.wayless(campaign, here, id)));
+      || this.further(campaign, here, id));
     return to && this.unknown(campaign, to);
   }
   private static unknown(campaign: CampaignView, place: string, on = ''): string {

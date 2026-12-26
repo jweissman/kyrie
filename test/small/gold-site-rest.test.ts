@@ -202,7 +202,11 @@ describe('gold on through a site\'s rooms been to', () => {
     expect(golden(fast)).toEqual([]);
     expect(fast.glance.continuance).toMatchObject({ kind: 'frontier', said: expect.stringMatching(/wheel bars the way/) });
   });
-  // Nor to gear that stands where the company has not been (OR-11790): a mine's winding wheel over its shaft, and from
+});
+
+// What is left of a site, all of it past more than the company can take, is said to be so, and other work led to.
+describe('the rest of a site held beyond the company', () => {
+  // Not to gear that stands where the company has not been (OR-11790): a mine's winding wheel over its shaft, and from
   // the shaft's foot, a crowbar in the pack, the gold had gone to and fro for it, the last room but that held by bears.
   it('leads to no way worked from its other side alone, and says what holds what is left', async () => {
     const at = (stands: string) => Tiny.start(hold().replace('toward jar', 'toward hold')
@@ -220,5 +224,34 @@ describe('gold on through a site\'s rooms been to', () => {
     expect(golden(over)).toEqual([]);
     expect(over.glance.continuance?.said).toBe('Nothing more of the hold is open to the company as it stands: '
       + 'more hands, or more seasoning, first.');
+  });
+  // Nor is a room told of, further into the site than any way known, only said to have no known way to it (OR-11791):
+  // the barrow's robbers beyond her, s7's mage, sent to its embalmers' room, was told that and led nowhere.
+  it('says what holds what is left where the room the aim names is past it', async () => {
+    const t = await Tiny.start(hold().replace('toward jar', 'toward den').replace('  Company party', `
+  Place den "the den" is room within hold indoors. Passage gap "the gap" is path between store and den.
+  Person bears "the bears" at store { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair store. }
+  Company party`), { horizon: ['probing', 'inhabitants'] });
+    await t.follow('jar').play('To the hall', 'To a spy-crack', 'To the hall', 'To the passage', 'To the hall');
+    expect(golden(t)).toEqual([]);
+    expect(t.glance.continuance?.said).toBe('Nothing more of the hold is open to the company as it stands: '
+      + 'more hands, or more seasoning, first.');
+  });
+  // Nor held by the band that stands before the way on: from the robbers' camp, the burned men before the barrow's
+  // stair and all else of it seen, a life was told that the aim was here and nothing could be done for it.
+  it('says so where a band that could end the company stands before the way to what is left', async () => {
+    const at = async (who: string) => {
+      const t = await Tiny.start(hold().replace('toward jar', 'toward hold').replace('of 1 at door', 'of 2 at door')
+        .replace('  Company party', `
+  Person wardens "the wardens" at hall { Role "a band". Species ${who}. Temperament territorial. Lair hall. Guards arch.
+    State wardens_holding blocking "The wardens stand across the way.". Warns "They watch you.". Comes "They come at you.". }
+  Initially Assert barsFrom(wardens, hall).
+  Company party`), { horizon: ['probing', 'inhabitants'], party: [{ name: 'Sib', raceId: 'human', classId: 'warrior' },
+        { name: 'Car', raceId: 'human', classId: 'warrior' }] });
+      return t.follow('jar').play('To the hall', 'To a spy-crack');
+    };
+    expect((await at('bear. Numbers 3')).glance.continuance?.said).toBe('Nothing more of the hold is open to the company '
+      + 'as it stands: more hands, or more seasoning, first.');
+    expect(golden(await at('rat. Numbers 1'))).toEqual([expect.stringMatching(/hall/)]);
   });
 });

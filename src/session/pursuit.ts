@@ -24,16 +24,18 @@ export class Pursuit {
     const held = new Set(Undertakings.held(campaign).map(o => o.id));
     const left = was?.chosen && was.id !== id && held.has(was.id) ? was.id : undefined;
     const on = left && id ? AimAside.waited(campaign) : undefined;
-    // One that waits on that no longer is offered first of all (AimAgain); passed over for another, it waits its turn
-    // (resume): three of them in a taproom, each job s4's warrior took from the board had been led past, in gold, for
-    // the workings he had set aside (OR-11789).
-    const waits = Object.fromEntries(Object.entries(kept?.waited ?? {})
-      .filter(([a, w]) => AimAside.waits(campaign, a, w)));
     const aside = this.aside({ aside: [...kept?.aside ?? [], ...left ? [left] : []],
-      waited: { ...waits, ...on ? { [left!]: on } : {} } }, a => a !== id);
+      waited: { ...this.waiting(campaign, kept?.waited), ...on ? { [left!]: on } : {} } }, a => a !== id);
     delete current.resume;
     if (!id) { delete current.following; return; }
     current.following = { id, chosen: true, ...aside };
+  }
+  // What each set aside waited on, but for one that waits on it no longer. That is offered first of all (AimAgain); and
+  // passed over for another by the player's own press, in the notes or by asking for a job, it waits its turn (resume):
+  // three of them in a taproom, each job s4's warrior took from the board had been led past, in gold, for the workings
+  // he had set aside (OR-11789).
+  private static waiting(campaign: Campaign, waited: Record<string, Waited> = {}): Record<string, Waited> {
+    return Object.fromEntries(Object.entries(waited).filter(([id, was]) => AimAside.waits(campaign, id, was)));
   }
   // Of the aims set aside, those there are still to go back to, with what each waited on; nothing, where there is none.
   private static aside({ aside = [], waited = {} }: SetAside, still: (id: string) => boolean): SetAside {
@@ -107,7 +109,9 @@ export class Pursuit {
       // Gone back to once the command has ended, where it has a step then (see resume).
       // (Never at an adventure's door: come to where the town's word led, what was set aside is not gone back to.)
       if (!next) { delete current.following; if (aside.aside && !led) { current.resume = aside; } return; }
-      current.following = { id: next.id, chosen: true, ...aside };
+      const passed = !!asked && Undertakings.part(next.id, asked);
+      current.following = { id: next.id, chosen: true,
+        ...passed ? this.aside({ ...aside, waited: this.waiting(campaign, aside.waited) }, () => true) : aside };
     }
   }
   // A story's next part past the edge of the hex, told of and not held before the map is had (Processes.past,

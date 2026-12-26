@@ -37,11 +37,19 @@ const country = `
   Objective ask when not heard(party) toward loft "Ask in {loft}.".
   Objective work when not told(party) toward wat "Ask {wat} what work is chalked on his board.".
   Goal false.`;
-const start = () => Tiny.start(country, { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
+// A job to be asked for, and what it asks.
+const errand = `
+  Relation sent(group).
+  Topic chore_ask with wat "Ask {wat} for an errand" when not sent(actor) { Says "'Look in the loft,' says {wat}.".
+    On discuss { Assert sent(actor). } }
+  Objective chore_work_aim when not sent(party) toward wat "Ask {wat} for an errand.".
+  Objective chore_aim when sent(party) and not heard(party) toward loft "Ask in {loft} for {wat}.".
+  Goal false.`;
+const start = (more = '  Goal false.') => Tiny.start(country.replace('  Goal false.', more), { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
   horizon: ['services', 'needs', 'inhabitants', 'bonds'] });
 const gold = (t: Tiny) => t.gold.map(a => a.label), again = 'Resolve to go down into the barrow';
-const waiting = async () => {
-  const t = (await start()).follow('delve');
+const waiting = async (more?: string) => {
+  const t = (await start(more)).follow('delve');
   await t.play('To the barrow\'s mouth');
   expect(t.glance.continuance?.said).toContain(AimGrown.more);
   t.follow('ask');
@@ -85,6 +93,15 @@ describe('an aim set aside because it waited', () => {
     expect([t.campaign.following?.id, gold(t)]).toEqual(['t__ask', ['To the smithy\'s loft']]);
     await t.play('To the smithy\'s loft', 'Ask in the loft');
     expect(t.campaign.following?.id).toBe('t__delve');
+  }, 30000);
+  it('is offered first no more once a job is asked for in its place', async () => {
+    const t = await waiting(errand);
+    t.follow('chore_work_aim');
+    await t.play('Ask Nell along');
+    await t.perform('recruit(t__nell)');
+    expect(gold(t)).toEqual([again]);
+    await t.play('Ask Wat for an errand');
+    expect([t.campaign.following?.id, gold(t)]).toEqual(['t__chore_aim', ['To the smithy\'s loft']]);
   }, 30000);
   it('is offered when what held it is gone, as well, and says that', async () => {
     const t = await waiting();

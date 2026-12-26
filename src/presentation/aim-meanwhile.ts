@@ -73,6 +73,15 @@ export class AimMeanwhile {
     if (!home) { return undefined; }
     return this.sent(aim, told, home.step, this.look(said, home.name));
   }
+  // Nothing to do for the aim here, and what it waits on said, the hours to it or that it is still to be found: a way
+  // never taken, plain, after what is led here, where the four have room and none of them goes anywhere new. With
+  // eleven hours to an evening of the Lull's, its green had shown a ribbon and a talk, and a dozen doors under Go…
+  // (OR-11106). Not under the ground, where a way on is weighed first (AimLed.inward).
+  static passing(aim: AimCase, acts: Promoted[]): Promoted[] {
+    const full = acts.length >= Promotion.all || !!aim.screen.place.underground || acts.some(a => this.goes(a));
+    const way = full ? undefined : this.untaken(aim);
+    return way ? [...acts, way] : acts;
+  }
   // From a room whose way on comes to such a stop, the stop said as it was there: the same hands (OR-11544: told in the
   // barrow's cross-chamber to ask one at the inn, the way out gold, s0's wizard came into the long passage, nothing
   // gold there, and went to and fro between the two).
@@ -185,7 +194,7 @@ export class AimMeanwhile {
   // Someone it knows of elsewhere, by the way to them, who and where said (to): the walk there, where the page offers
   // it as one; else home, where they are in the first town; else the first step of the way there.
   private static known(aim: AimCase): { step: Candidate; said: string } | undefined {
-    const help = Outmatched.helper(aim.campaign), step = this.to(aim, help);
+    const help = Outmatched.helper(aim.campaign), step = this.to(aim, help) ?? (help && this.camp(aim, help.at));
     const at = help && (EntityIndex.of(aim.campaign.module.entities).byId.get(help.at)?.name ?? help.at);
     return step && help ? { step, said: `${Words.upper(Outmatched.called(aim.campaign, help.who))}, at ${at}, ${
       help.paid ? 'is looking for work' : 'might come along'}.` } : undefined;
@@ -198,6 +207,15 @@ export class AimMeanwhile {
     return open.find(c => c.choice === `travel:${help.at}` || aim.to(c) === help.at)
       ?? (WayPast.townly(campaign)(help.at) ? this.home(aim)?.step : undefined)
       ?? this.toward(aim, open, WayPast.first(campaign, here, id => id === help.at));
+  }
+  // Where the way there is one the page asks about, and it is dark: the night waited out here first. The cold come down
+  // on the pass between, s8's warrior was led home at one field, forgetting who was at the old stones, and back toward
+  // them at the next, till midnight (OR-11792).
+  private static camp(aim: AimCase, to: string): Candidate | undefined {
+    const { campaign, screen, open } = aim;
+    const way = this.toward(aim, open, WayPast.first(campaign, screen.place.id, id => id === to));
+    return way && !way.barred
+      ? open.find(c => c.whys.includes('exposed') && !c.barred && !c.marks.some(m => !!m.ask)) : undefined;
   }
   private static toward(aim: AimCase, open: Candidate[], first?: string): Candidate | undefined {
     return first ? open.find(c => !!c.exit && aim.to(c) === first) : undefined;

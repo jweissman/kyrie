@@ -240,20 +240,26 @@ export class AimLeading {
       const from = way[i - 1];
       return !!from && been.has(from) && this.sealed(campaign, { from, to });
     }));
-    return { way: risky[0] ?? drops[0] ?? past ?? shut.find(way => this.fought(campaign, here, way)),
-      shunned: shunned.length, risk: risky.length > 0 };
+    const way = risky[0] ?? drops[0] ?? past ?? shut.find(w => this.fought(campaign, here, w));
+    // Shut by a band it could lose to is past what the company can take too (the barrow's stair, the burned men before
+    // it: from the robbers' camp, all else seen, "nothing that would further it can be done here now").
+    const kept = way ? [] : shut.filter(w => this.legs(here, w)
+      .some(l => Guarded.refused(campaign, l.from) && this.manned(campaign, l)));
+    return { way, shunned: shunned.length + kept.length, risk: risky.length > 0 };
+  }
+  private static legs(here: string, way: string[]): { from: string; to: string }[] {
+    return way.map((to, i) => ({ from: way[i - 1] ?? here, to }));
   }
   // Whether all that shuts a way is a band holding it that the company should beat, and nothing on it is beyond the
   // company: with every other room seen, the way on is past them (OR-11622: the portal stone levered off the barrow's
   // stair, and the burned men standing before it no match for three, the barrow was "still to be explored", nothing
   // gold; from the town it led back down, to nothing).
   private static fought(campaign: CampaignView, here: string, way: string[]): boolean {
-    return way.map((to, i) => ({ from: way[i - 1] ?? here, to })).every(l => !Guarded.refused(campaign, l.to)
-      && (!this.sealed(campaign, l) || this.guarded(campaign, l)));
+    return this.legs(here, way).every(l => !Guarded.refused(campaign, l.to) && (!this.sealed(campaign, l)
+      || (Guarded.fallOn(campaign, l.from) && !Guarded.refused(campaign, l.from) && this.manned(campaign, l))));
   }
-  private static guarded(campaign: CampaignView, leg: { from: string; to: string }): boolean {
-    return Guarded.fallOn(campaign, leg.from) && !Guarded.refused(campaign, leg.from)
-      && KnownWays.stand(campaign, leg.from).ways.some(w => w.to === leg.to && w.guarded);
+  private static manned(campaign: CampaignView, leg: { from: string; to: string }): boolean {
+    return KnownWays.stand(campaign, leg.from).ways.some(w => w.to === leg.to && w.guarded);
   }
   // A leg barred where nothing that bars it is there to be worked at, or the company has nothing to work it with, or
   // cannot come to it.

@@ -37,6 +37,16 @@ describe('an aim that waits for a day its story counts', () => {
     await t.play('=+288');
     expect(t.glance.need?.join(' ')).toMatch(/Your aim waits until 7:00 p\.m\., 1\d hours.* from now\./);
   }, 30000);
+  // Eleven hours to an evening of the Lull's, its green had shown a ribbon and a talk, and a dozen doors only under Go…
+  // (OR-11106): a way never taken follows what is here, plain, while the four have room; one gone along does not.
+  it('shows one way never taken after what is here, and none once all are been along', async () => {
+    const t = await start(`Action ring(actor: group, site: place) "Ring the cracked bell" {
+      Requires able(actor) and at(actor, site) and at(actor, cross). On success { Assert mended(city). } }`);
+    const rows = () => t.glance.acts.map(a => `${a.label}${a.continues ? ' gold' : ''}`);
+    expect(rows()).toEqual(['Ring the cracked bell', 'To the lane']);
+    await t.play('To the lane', 'To the market cross');
+    expect(rows()).toEqual(['Ring the cracked bell']);
+  }, 30000);
   // The spring tide is no day to wait for where a gate is to be mended before it.
   it('is not said to wait where something to be done would end it too', async () => {
     const t = await start(`Entity plank: thing "a plank".

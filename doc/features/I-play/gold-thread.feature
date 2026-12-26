@@ -723,6 +723,18 @@ Feature: Aims and the gold thread
     Test: leads home to the town, where hands and work are to be looked for, and nowhere from the town
     Sources: OR-11106; DR-423
 
+  Scenario: Someone who would come along is past a hill deadly by night: a camp is led to, and the page says still who and where
+    Spec: test/small/gold-meanwhile-night.test.ts
+    In: someone to ask along, past a hill that is deadly by night
+    Test: is led to by day, and by night a camp is, the page still saying who and where
+    Sources: OR-11792
+
+  Scenario: While its aim waits on the hour or a day, the page shows a way never taken after what is here
+    Spec: test/small/aim-waits-by-story-days.test.ts
+    In: an aim that waits for a day its story counts
+    Test: shows one way never taken after what is here, and none once all are been along
+    Sources: OR-11106; DR-423
+
   Scenario: While its aim is beyond the company, the page leads to another aim it holds that has a step to take
     Spec: test/small/gold-meanwhile.test.ts
     In: an aim beyond the company as it stands
@@ -819,6 +831,12 @@ Feature: Aims and the gold thread
     Test: is offered first no more once another is taken up in its place, and is gone back to when that is done
     Sources: OR-11789
 
+  Scenario: An aim that could be tried again is not led to before a job asked for in its place (OR-11789)
+    Spec: test/small/aim-again.test.ts
+    In: an aim set aside because it waited
+    Test: is offered first no more once a job is asked for in its place
+    Sources: OR-11789
+
   Scenario: An aim set aside because it waited is kept while it has no step, and taken up when it has one
     Spec: test/small/aim-again.test.ts
     In: an aim set aside because it waited
@@ -876,8 +894,20 @@ Feature: Aims and the gold thread
 
   Scenario: The gold leads to no gear standing where the company has not been, and says what holds what is left (OR-11790)
     Spec: test/small/gold-site-rest.test.ts
-    In: gold on through a site's rooms been to
+    In: the rest of a site held beyond the company
     Test: leads to no way worked from its other side alone, and says what holds what is left
+
+  Scenario: A room the aim names past what holds the rest of its site is said to be so, not to have no known way (OR-11791)
+    Spec: test/small/gold-site-rest.test.ts
+    In: the rest of a site held beyond the company
+    Test: says what holds what is left where the room the aim names is past it
+    Sources: OR-11791
+
+  Scenario: A site all seen but what lies past a band before its stair is said to want more hands, or more seasoning (OR-11794)
+    Spec: test/small/gold-site-rest.test.ts
+    In: the rest of a site held beyond the company
+    Test: says so where a band that could end the company stands before the way to what is left
+    Sources: OR-11794
 
   Scenario: What is left of a site past a fight that could fell the one who plays, the hurt rest first and come back whole
     Spec: test/small/gold-rests-hurt.test.ts

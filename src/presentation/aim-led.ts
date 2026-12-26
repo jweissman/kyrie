@@ -7,6 +7,7 @@ import { WaysOfAim } from './ways-of-aim';
 import type { AimCase } from './aim-case';
 import { AimGold } from './aim-gold';
 import { AimInstead } from './aim-instead';
+import { AimMeanwhile } from './aim-meanwhile';
 import { AimStride } from './aim-stride';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
@@ -105,9 +106,10 @@ export class AimLed {
     const bare = c.acts.length > 0 && c.acts.every(a => a.why === 'way'), barred = c.lead.source === 'barred';
     // What bars the way is said for the bar it is, here or from before it (AimStops.before).
     const bar = barred ? WaysOfAim.bar(c.campaign, { thing: c.lead.next[0]!, at: c.here }, tried) : c.stops.before();
-    return AimAnswer.stands(bare ? WayPast.townward(c.campaign, c.at) : c.acts,
+    const told = AimAnswer.stands(bare ? WayPast.townward(c.campaign, c.at) : c.acts,
       bar && !barred ? c.stops.still(bar) : AimAside.frontier(c.campaign, c.here, c.lead, tried),
       { stop: { held: false, ...bar ? { bar } : {} } });
+    return bar ? told : { ...told, acts: AimMeanwhile.passing(c, told.acts) };
   }
   // Further into a site the aim is in, nothing within known to hold what it waits on: the way on into a room not been
   // to, the lead's first, is its step, gold, the frontier said beside it; a way into a fight that could end the
