@@ -6,6 +6,7 @@ import { Roads } from './land/roads';
 import { KyrTemplates } from './kyr-template';
 import { RegionEcology } from './region-ecology';
 import { RegionGeography, type Road } from './region-geography';
+import { RegionKey } from './region-key';
 import type { Region } from './region-writer';
 
 interface WayNames { land: string; way: string; out: string; on: string; kind: string; scene: string }
@@ -142,7 +143,7 @@ export class RegionRoads {
   // walked both ways, so it is named for neither end: the Karavor road, taken up from Gothgiba or down to Muzgkom.
   private static own(road: Road, region: Region): WayNames {
     const { from, to, form } = road, name = form?.name ?? '';
-    const draw = new Draw(`${road.way}:prose`), bridge = road.route.crossings[0]?.kind === 'bridge';
+    const draw = new Draw(`${RegionKey.of(region)}:${road.way}:prose`), bridge = road.route.crossings[0]?.kind === 'bridge';
     switch (form?.form) {
       case 'river': return { land: `the vale of the ${name}`, way: `the ${bridge ? 'bridge over' : 'ford of'} the ${name}`,
         kind: bridge ? 'bridge' : 'ford', out: `the ${name} road`,

@@ -2969,6 +2969,8 @@
     "test/room-country-lives.test.ts": 2020,
     "test/room-files.test.ts": 6910,
     "test/supper-kitchen.test.ts": 5000,
-    "test/voices-own-town.test.ts": 16000
+    "test/voices-own-town.test.ts": 16000,
+    "test/worlds-apart-above.test.ts": 6000,
+    "test/lines-whole-browser.test.ts": 300
   }
 }

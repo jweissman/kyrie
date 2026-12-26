@@ -107,10 +107,10 @@ export class RegionEcology {
   // What makes the beasts of one den other than their kind: in a barrow or a ruin, sometimes the dead of it (skeletal
   // wolves, which the rites will lay down); else the variations its country gives it (data/catalog/variations.json:
   // frost wolves where the winters are long, starving ones on the fells), and sometimes an Orsino aspect drawn by
-  // rarity (venomous, ancient). Drawn by the site, so each den is its own.
+  // rarity (venomous, ancient). Drawn by the country and the site, so each den is its own.
   static variant(site: Site, beast: Beast, at: { habitat: string; region: Region }):
     Beast & { aspect?: string; template?: string } {
-    const draw = new Draw(`${site.id}:variant`), habitat = at.habitat;
+    const draw = new Draw(`${RegionKey.town(at.region, site)}:variant`), habitat = at.habitat;
     if (['barrow', 'ruin'].includes(habitat) && beast.nature === 'wild' && draw.chance(0.4)) {
       // Any of Orsino's undead templates (the undeath variations), not two of them written here.
       const template = draw.pick(CreatureVariants.templates);
