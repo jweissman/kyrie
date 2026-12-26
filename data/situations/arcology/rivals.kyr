@@ -9,8 +9,10 @@ Module arcology "The Numbered House" {
   // down the House a stage at a time (ten hours a stage): the stair wedged, the capstans wound, the tablets asked, the drawer prised and
   // the governor taken, the disc ridden, the camp struck. What it does stays done, for the company and for the town.
   // A company that never comes finds, from the ninth day, a House the Collegium has been through.
-  Measure rivalStage(entity). Measure rivalAt(entity).
-  Relation wedged(thing). Relation crewHasGov(thing). Relation crewRolled(thing). Relation quillHushed(thing).
+  // How far it has got is kept private: a company learns it from what stands wedged, wound or empty when it comes.
+  Measure rivalStage(entity) private. Measure rivalAt(entity) private.
+  Relation wedged(thing) private. Relation crewHasGov(thing) private. Relation crewRolled(thing) private.
+  Relation quillHushed(thing).
   Relation quillAlly(group). Relation crewAlly(group). Relation cowed(group).
   Relation toldQuill(group). Relation paidShare(group). Relation paidFee(group).
 

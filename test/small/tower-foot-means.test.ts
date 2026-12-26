@@ -73,4 +73,24 @@ describe('a tower whose way in wants climbing or a rope', () => {
     await t.perform('go(t__up,t__floor)');
     expect(t.gold.map(a => a.label)).toEqual(['To the ring-room']);
   });
+  // The chandler asks something of her own across the counter the rope lies on: answering her is the way to it, never
+  // "Nothing here bears on your aim now" (a prince on s2, at the store for iron spikes; OR-11640).
+  it('answers the chandler first, in gold, where she asks something before she sells', async () => {
+    const asks = `Topic nest_why with nest "Nest asks what you want with a tower" when addressed(nest, actor) once {
+        Says "'What do you want up there?' says Nest.". }
+      Topic nest_look with nest "Say you want to look" answering nest_why when true { Says "'Look, then,' says Nest.". }
+      Entity wind: fact "The wind is up on the fell.".
+      Topic nest_wind with nest "Ask Nest about the weather" when true once { Says "'Wind,' says Nest.".
+        On discuss { Assert knows(actor, wind). } }
+      Goal false.`;
+    const t = (await Tiny.start(tower.replace('Goal false.', asks), { party,
+      horizon: ['belongings', 'services', 'inhabitants'] })).follow('climb');
+    for (const id of ['go(t__track,t__foot)', 'go(t__track,t__green)', 'go(t__shop_door,t__shop)', 't__nest_wind']) {
+      await t.perform(id);
+    }
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: 'Nest waits for your answer first.' });
+    expect(t.gold.map(a => a.label)).toEqual(['Talk to Nest']);
+    await t.perform('t__nest_look');
+    expect(t.gold.map(a => a.for)).toEqual(['buy_item(t__nest_rope_1,t__member_party_1)']);
+  });
 });
