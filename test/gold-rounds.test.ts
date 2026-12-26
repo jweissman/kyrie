@@ -7,12 +7,13 @@ import { GoldRounds } from './support/gold-rounds';
 // happened between, and never a page that leads nothing without saying what stands (a frontier). A census held at
 // zero: each lead reads one target from every place, or a frontier the page names (AimLeading.rest, Guarded.dreaded,
 // AimLeading.ahead). And at every turn the gold keeps its contract (GoldRounds.breach, OR-8752).
-// The first ten lives here, the second ten in test/gold-rounds-b.test.ts: one test of twenty had
-// taken eight and a half minutes, the last shard of every run waiting on it (12 December). CI's suite and the night's.
-describe('the gold over twenty lives, the first ten', () => {
+// The first five lives here, the others in -b, -d and -e: one test of twenty had taken eight and a half minutes, the
+// last shard of every run waiting on it (12 December), and one of ten seventeen (26 December). CI's suite and the
+// night's.
+describe('the gold over twenty lives, the first five', () => {
   it('never goes round between two places, nor stops without a word', async () => {
     const found: string[] = [];
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 5; i++) {
       const r = await GoldRounds.walk(i, 80);
       found.push(...r.rounds.map(x => `${r.life}: ${x}`), ...r.stopped ? [`${r.life}: ${r.stopped}`] : [],
         ...r.breaches.map(x => `${r.life}: ${x}`));

@@ -12,12 +12,14 @@ export class ArrivingBeside {
     const { module, world } = campaign, place = world.one('at', group);
     if (!place || !world.relates('beside')) { return []; }
     const beside = new Set(world.related('beside').flatMap(r => r.args[0] === group ? [r.args[1]!]
-      : r.args[1] === group ? [r.args[0]!] : []));
+      : r.args[1] === group ? [r.args[0]!] : []).filter(who => !world.one('at', who)));
+    // Nobody beside it is still to come: no rule of the world's need be read (every one had been, for each fight
+    // weighed, a tenth of a led life's whole time: the profile of 26 December).
+    if (!beside.size) { return []; }
     return (module.rules ?? []).flatMap(r => {
       const to = r.effects.find(e => e.kind === 'assert' && e.call.name === 'at')?.call.args;
       const who = to?.[0];
-      if (!who || to[1] !== place || !beside.has(who) || !Conjuncts.nowhere(r.when, who, place)
-        || world.one('at', who)) { return []; }
+      if (!who || to[1] !== place || !beside.has(who) || !Conjuncts.nowhere(r.when, who, place)) { return []; }
       return world.test(this.there(r.when, who, place)) ? [who] : [];
     });
   }

@@ -26,9 +26,11 @@ export class Keepers {
   // questions a still turn of the golden walk: OR-8596).
   static bands(campaign: Pick<CampaignView, 'world' | 'playerActor' | 'readout'>, place: string): string[] {
     const w = campaign.world, ours = new Set([campaign.playerActor, ...campaign.readout.partyIds]);
-    const there = Nearby.standing(w, place);
-    return Object.keys(campaign.readout.inhabitants).filter(g => !ours.has(g) && there.has(g) && w.one('at', g) === place
-      && w.test(ModuleWriter.call('able', g)) && !this.peaceable(w, [g]));
+    const { inhabitants } = campaign.readout;
+    const here = [...Nearby.standing(w, place)].filter(g => Object.hasOwn(inhabitants, g) && !ours.has(g)
+      && w.one('at', g) === place && w.test(ModuleWriter.call('able', g)) && !this.peaceable(w, [g]));
+    // In the order the world keeps its bands.
+    return here.length < 2 ? here : Object.keys(inhabitants).filter(g => here.includes(g));
   }
   private static peaceable(w: At['world'], who: Call['args']): boolean {
     return w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', ...who));
@@ -49,9 +51,24 @@ export class Keepers {
   // of the dead, is no answer to one who has not read it (it had made the keeper answered for every company, and the
   // way back in to it the aim's again: the gold walk to and fro between the vault and the undercroft).
   static answered(campaign: At & Pick<CampaignView, 'schemaList'>, keeper: string): boolean {
-    const named = this.naming(campaign), party = campaign.playerActor ?? 'party';
-    return [...campaign.schemaList, ...campaign.module.actions].some(o => this.names(named, o).has(keeper)
-      && this.asked(o.requires).every(f => campaign.world.test(ModuleWriter.call('knows', party, f))));
+    const party = campaign.playerActor ?? 'party';
+    return this.acts(campaign, keeper).some(o => this.asked(o.requires)
+      .every(f => campaign.world.test(ModuleWriter.call('knows', party, f))));
+  }
+  // The acts that name one, found once for a module and a keeper: every act of the world had been gone through for each
+  // keeper of each room weighed, a fourteenth of a led life's whole time (the profile of 26 December).
+  private static acts(campaign: At & Pick<CampaignView, 'schemaList'>, keeper: string): readonly Operator[] {
+    const { module, schemaList } = campaign;
+    const kept = ProcessMemo.of(module, 'answering', () => new WeakMap<readonly Operator[],
+      Map<string, readonly Operator[]>>());
+    const by = kept.get(schemaList) ?? new Map<string, readonly Operator[]>();
+    kept.set(schemaList, by);
+    const had = by.get(keeper);
+    if (had) { return had; }
+    const named = this.naming(campaign);
+    const acts = [...schemaList, ...module.actions].filter(o => this.names(named, o).has(keeper));
+    by.set(keeper, acts);
+    return acts;
   }
   // Every name in what an act asks and does, gathered once for each act (every act of the world had been gone through
   // again for every keeper asked of, each glance), and carried on to a module joined from another, whose acts are the
