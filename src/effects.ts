@@ -35,8 +35,8 @@ export class Effects {
     return id;
   }
   static status(id: string): Condition {
-    const condition = Content.statuses[id];
-    if (!condition || !Object.hasOwn(Content.statuses, id)) { throw new Error(`Unknown status ${id}`); }
+    const statuses = Content.statuses, condition = statuses[id];
+    if (!condition || !Object.hasOwn(statuses, id)) { throw new Error(`Unknown status ${id}`); }
     return condition;
   }
   // Whether a condition outlasts a fight: one that lasts until it is lifted (a curse, a disease), or one that runs on
@@ -48,9 +48,12 @@ export class Effects {
   static skips(id: string): boolean { return Conditions.skips(id); }
   // Orsino's gatherEffects (see GatheredModifiers).
   static modifiers(fighter: Fighter): Modifiers { return GatheredModifiers.of(fighter); }
-  static hooks(fighter: Fighter, key: HookKey): Effect[] {
-    return [...[...new Set(fighter.statuses.map(s => s.id))].flatMap(id => Effects.status(id).hooks?.[key] ?? []),
-      ...fighter.equipment?.hooks?.[key] ?? [], ...key === 'onCombatStart' ? Perks.triggers(fighter.traits, key) : []];
+  static hooks(fighter: Fighter, key: HookKey): readonly Effect[] {
+    const { statuses } = fighter, worn = fighter.equipment?.hooks?.[key] ?? [];
+    const perks = key === 'onCombatStart' ? Perks.triggers(fighter.traits, key) : [];
+    if (!perks.length && !statuses.some(s => Effects.status(s.id).hooks?.[key])) { return worn; }
+    const held = [...new Set(statuses.map(s => s.id))].flatMap(id => Effects.status(id).hooks?.[key] ?? []);
+    return [...held, ...worn, ...perks];
   }
   // Orsino's effectiveStats: scores with attribute modifiers added.
   static scores(fighter: Fighter): Record<Attribute, number> {
@@ -73,7 +76,6 @@ export class Effects {
     return (m.saveVersusAll ?? 0) + (kind ? m.saves?.[kind] ?? 0 : 0) + broad + block;
   }
   static immune(f: Fighter, kind: string): boolean { return Effects.modifiers(f).immune?.includes(kind) ?? false; }
-  static hitDice(fighter: Fighter): number { return ActorValues.hitDice(fighter); }
   // Deem values for an actor's expressions (ActorValues): its scores, #level, #castingLevel and #bonusSpellDC.
   static context(actor: Fighter, castingLevel?: number): Record<string, number> {
     const values = ActorValues.of(actor, Effects.modifiers(actor).bonusSpellDC ?? 0);
@@ -82,7 +84,7 @@ export class Effects {
   static dice(value: Dice | undefined, context: EffectContext, actor?: Fighter): number {
     if (value === undefined || typeof value === 'number') { return value ?? 0; }
     if (!context.expressions) { throw new Error('Dice bonuses need a seeded expression stream'); }
-    return context.expressions.integer(value, actor ? Effects.context(actor, context.castingLevel) : {});
+    return context.expressions.integer(value, () => actor ? Effects.context(actor, context.castingLevel) : {});
   }
   static validate(effect: Effect, abilities: string[]) {
     if (!['attack', 'damage', 'heal', 'drain', 'enervate', 'revive', 'defend', 'flee', 'apply', 'remove', 'kill', 'gain',
@@ -255,7 +257,7 @@ export class Effects {
   // A condition is said to end when none of it is left: one burn of two (from two fires) running out is not the
   // holder no longer burning (the follow-up review read "is not burning" beside Burning).
   static expire(target: Fighter, ticking: (s: Fighter['statuses'][number]) => boolean, context: EffectContext) {
-    const ended = target.statuses.filter(s => ticking(s) && s.remaining <= 0);
+    const ended = target.statuses.filter(s => s.remaining <= 0 && ticking(s)); if (!ended.length) { return; }
     target.statuses = target.statuses.filter(s => !ended.includes(s));
     for (const s of ended) {
       if (!target.statuses.some(x => x.id === s.id) && ended.find(x => x.id === s.id) === s) {
@@ -272,6 +274,8 @@ export class Effects {
   // What tells on a creature at the end of its turn: the conditions it holds, and what it is by nature (a troll's
   // regeneration, Orsino's trait onTurnEnd: it had been kept and never run; the owner, 6 November, OSR mechanics).
   static turnEnd(actor: Fighter, context: EffectContext) {
+    // All of these are among what its modifiers are gathered from: most turns there is none.
+    if (!Effects.modifiers(actor).onTurnEnd) { KindDefenses.regenerate(actor, context); return; }
     for (const s of actor.statuses.filter(c => !c.clock)) { Effects.periodic(actor, s.id, s.source, context); }
     for (const t of actor.traits ?? []) {
       Effects.periodicOf(actor, Traits.of(t)?.modifiers?.onTurnEnd ?? [], t, context);
@@ -289,7 +293,7 @@ export class Effects {
     for (const p of ticks) {
       if (target.hp === 0) { return; }
       const amount = /^\d+$/.test(p.amount) ? Number(p.amount)
-        : context.expressions!.number(p.amount, Effects.context(target));
+        : context.expressions!.number(p.amount, () => Effects.context(target));
       const tick = { ...context, actor: undefined, source: { id: source, kind: 'ability' as const } };
       if (p.kind === 'damage') { Effects.damage(target, { amount, type: p.damageType!, triggers: p.triggers }, tick); }
       else { Effects.hp(target, amount, tick, { healing: true }); }
@@ -410,8 +414,8 @@ export class Effects {
     // same spell cast again each round (a red dragon frozen throughout by a first-level mage's frostbite).
     if (Effects.skips(effect.status) && target.statuses.some(s => s.id === effect.status)) { return; }
     // How long it lasts, by its caster's values as it is laid (see Lasting): one that comes to no turns lays nothing.
-    const rounds = Lasting.laid(effect.duration, context.expressions,
-      Effects.context(context.actor ?? target, context.castingLevel));
+    const by = context.actor ?? target, { castingLevel, expressions } = context;
+    const rounds = Lasting.laid(effect.duration, expressions, () => Effects.context(by, castingLevel));
     if (rounds < 1) { return; }
     const status = Effects.status(effect.status);
     const prior = ConditionAmount.prior(status.stacking, target.statuses, effect.status);
@@ -419,11 +423,9 @@ export class Effects {
     const out = Flames.out(target.statuses, effect.status);
     target.statuses = target.statuses.filter(s => !out.includes(s) && (s.id !== effect.status
       || (status.stacking === 'source-refresh' && s.source !== context.source?.id)));
-    const pools = context.expressions ? Pools.laid(status.modifiers, text => context.expressions!.number(text,
-      Effects.context(context.actor ?? target, context.castingLevel))) : {};
+    const pools = Pools.laid(status.modifiers, expressions, () => Effects.context(by, castingLevel));
     const images = Images.laid(status.modifiers.images, context, target);
-    const amount = ConditionAmount.laid(effect.amount, context.expressions,
-      Effects.context(context.actor ?? target, context.castingLevel));
+    const amount = ConditionAmount.laid(effect.amount, expressions, () => Effects.context(by, castingLevel));
     // A perk can make every status its holder applies last longer (a troupe's resonant harmony), and a flame they
     // light burn longer, by hours of six watches (the Lantern's gift: OR-118).
     const at = context.actor?.environment ? { environment: context.actor.environment } : {};

@@ -46,11 +46,11 @@ export class AbilityUse {
   private static readonly checked = new WeakMap<ArenaAbility, readonly string[]>();
   private static validate(ability: ArenaAbility, context: EffectContext) {
     const actor = context.actor;
-    if (![ability.cost ?? 0, ability.cooldown ?? 0].every(n => Number.isSafeInteger(n) && n >= 0)) {
-      throw new Error('Invalid ability cost or cooldown');
-    }
-    // Its effects as written are checked once for the fight's repertoire (they never change).
+    // As it is written it is checked once for the fight's repertoire (it never changes).
     if (AbilityUse.checked.get(ability) !== context.abilities) {
+      if (![ability.cost ?? 0, ability.cooldown ?? 0].every(n => Number.isSafeInteger(n) && n >= 0)) {
+        throw new Error('Invalid ability cost or cooldown');
+      }
       ability.effects.forEach(e => Effects.validate(e, context.abilities));
       AbilityUse.checked.set(ability, context.abilities);
     }
@@ -64,14 +64,17 @@ export class AbilityUse {
   private static targets(effect: Effect, targetId: string, expressions: Expressions,
     context: EffectContext): Fighter[] {
     const actor = context.actor;
-    const candidates = actor ? Targeting.candidates(effect.target, actor, context.recipients ?? context.fighters)
-      : context.recipients!.filter(f => effect.target === 'dead ally' ? f.hp === 0 : f.hp > 0);
+    // The one it is aimed at alone, where it falls on no other.
+    const all = context.recipients ?? context.fighters;
+    const among = Targeting.selected(effect.target) ? all.filter(f => f.id === targetId) : all;
+    const candidates = actor ? Targeting.candidates(effect.target, actor, among)
+      : among.filter(f => effect.target === 'dead ally' ? f.hp === 0 : f.hp > 0);
     // An area falls on whoever stands where it reaches, friend or foe, not on whom its words name (see Positions).
     const chosen = context.aim && actor && Positions.spread(effect)
       ? Positions.caught(actor, context.aim.at, context.aim.area, context.fighters)
       : effect.target === 'random enemy' || effect.target === 'random enemies'
       ? context.drawn ??= AbilityUse.draw(effect, candidates, expressions, context)
-      : Targeting.selected(effect.target) ? candidates.filter(f => f.id === targetId) : candidates;
+      : candidates;
     const chained = actor && effect.chain
       ? Chain.targets(effect, chosen, { actor, context, expressions }) : chosen;
     const eligible = chained.filter(f => Targeting.eligible(effect, f));
@@ -106,17 +109,10 @@ export class AbilityUse {
     context.hook ??= AbilityUse.hooks.bind(AbilityUse);
     const effects = ability.effects.filter(effect => AbilityUse.conditionMet(effect, actor, context, expressions));
     // An ability with no effects (Orsino's wait), or whose conditions all fail, resolves without touching anyone.
-    if (effects.length && effects.every(e => !AbilityUse.targets(e, targetId, expressions, context).length
+    const first = effects[0] && AbilityUse.targets(effects[0], targetId, expressions, context);
+    if (first && effects.every((e, i) => !(i ? AbilityUse.targets(e, targetId, expressions, context) : first).length
       && !['defend', 'flee', 'travel'].includes(e.kind))) { throw new Error('No eligible ability target'); }
-    if (actor && !context.free) {
-      Spellcasting.spend(actor, ability);
-      // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
-      if (ability.cooldown || !AbilityUse.weapon.includes(ability.id)) {
-        // A creature's innate spell, with no slot to spend, rests twice its level in turns before it is cast again.
-        const rests = ability.spell && actor.innate?.includes(ability.id) ? ability.spell.level * 2 : 0;
-        actor.cooldowns[ability.id] = Math.max(ability.cooldown ?? 0, rests) + 1;
-      }
-    }
+    if (actor && !context.free) { AbilityUse.pay(actor, ability); }
     context.spell = !!ability.spell;
     context.spellCastId = ability.spell
       ? `${priorCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
@@ -130,12 +126,14 @@ export class AbilityUse {
     }
     const resisted = AbilityUse.resisted({ ability, effects, targetId, expressions, context, area: !!area });
     let applied = 0, failed = 0;
-    const touched = new Set<string>(), alive = new Set(context.fighters.filter(f => f.hp > 0).map(f => f.id));
+    const touched = new Set<string>(), alive = context.fighters.filter(f => f.hp > 0);
     for (const [i, effect] of effects.entries()) {
-      const targets = AbilityUse.targets(effect, targetId, expressions, context);
+      // The first falls on whom it was found to (a chain is thrown for again as it leaps).
+      const targets = first && !i && !effect.chain ? first : AbilityUse.targets(effect, targetId, expressions, context);
       let success = ['defend', 'flee', 'travel'].includes(effect.kind) && !targets.length;
       if (success) { Effects.apply(effect, actor!, 0, context); }
-      for (const target of AbilityUse.landings(effect, targets, expressions, context)) {
+      const struck = Volley.of(effect) && actor ? AbilityUse.volley(effect, targets, expressions, context) : targets;
+      for (const target of struck) {
         touched.add(target.id);
         const took = AbilityUse.effectOn(effect, target, { expressions, context, resisted: resisted.has(target.id),
           ability: ability.id });
@@ -155,6 +153,14 @@ export class AbilityUse {
     return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
   }
+  private static pay(actor: Fighter, ability: ArenaAbility) {
+    Spellcasting.spend(actor, ability);
+    // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
+    if (!ability.cooldown && AbilityUse.weapon.includes(ability.id)) { return; }
+    // A creature's innate spell, with no slot to spend, rests twice its level in turns before it is cast again.
+    const rests = ability.spell && actor.innate?.includes(ability.id) ? ability.spell.level * 2 : 0;
+    actor.cooldowns[ability.id] = Math.max(ability.cooldown ?? 0, rests) + 1;
+  }
   private static independent(effect: Effect, next?: Effect): boolean {
     return !!(effect.targetHitDice || effect.targetWithoutStatus || (next?.kind === 'attack' && next.with));
   }
@@ -172,12 +178,11 @@ export class AbilityUse {
     }
     return resisted;
   }
-  // Whom an effect lands on, each of its targets once; or for a volley, each of its blows as it is about to be dealt
-  // (Volley), the chosen foe until it falls and then the next standing: read one blow at a time, after the last landed.
-  private static *landings(effect: Effect, targets: Fighter[], expressions: Expressions, context: EffectContext) {
+  // Whom a volley lands on (Volley), each of its blows as it is about to be dealt: the chosen foe until it falls and
+  // then the next standing, read one blow at a time, after the last landed. Any other effect lands on its targets once.
+  private static *volley(effect: Effect, targets: Fighter[], expressions: Expressions, context: EffectContext) {
     for (const aimed of targets) {
-      if (!Volley.of(effect) || !context.actor) { yield aimed; continue; }
-      const blows = expressions.amount(effect.count!, Effects.context(context.actor, context.castingLevel));
+      const blows = expressions.amount(effect.count!, Effects.context(context.actor!, context.castingLevel));
       for (let n = 0; n < blows; n++) {
         const target = Volley.next(aimed, context.fighters);
         if (!target) { return; }
@@ -192,11 +197,24 @@ export class AbilityUse {
     Fighter | undefined {
     const target = ability.effects.some(e => e.target === 'enemy') ? fighters.find(f => f.id === targetId) : undefined;
     if (!target || target.team === actor.team) { return undefined; }
-    return target.statuses.filter(s => Conditions.of(s.id)?.guard && s.by)
+    return target.statuses.filter(s => s.by && Conditions.of(s.id)?.guard)
       .map(s => fighters.find(f => f.id === s.by))
       .find(g => g && g.id !== target.id && g.hp > 0 && g.team === target.team
         && !g.statuses.some(s => Effects.skips(s.id))
         && ability.effects.some(e => e.target === 'enemy' && Targeting.eligible(e, g)));
+  }
+  // A guard stands, over a companion or for oneself, until the guard's own next turn.
+  static standDown(guard: Fighter, context: EffectContext) {
+    for (const f of context.fighters) {
+      if (!f.statuses.some(s => AbilityUse.guarding(s, guard))) { continue; }
+      f.statuses.filter(s => AbilityUse.guarding(s, guard)).forEach(s => { s.remaining = 0; });
+      Effects.expire(f, s => AbilityUse.guarding(s, guard), context);
+    }
+  }
+  private static guarding(s: Fighter['statuses'][number], guard: Fighter): boolean {
+    if (s.by !== guard.id) { return false; }
+    const held = Effects.status(s.id);
+    return !!(held.guard ?? held.braces);
   }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
   // resisted spell), or not at all.
@@ -287,7 +305,7 @@ export class AbilityUse {
       AbilityUse.hooks(actor, 'onAttackResolved', target, context);
       return false;
     }
-    const rolled = expressions.number(attacker.weapon.damage, Effects.context(actor, context.castingLevel));
+    const rolled = expressions.number(attacker.weapon.damage, () => Effects.context(actor, context.castingLevel));
     const melee = Effects.dice(attacker.modifiers.bonusMeleeDamage, context, actor);
     const damage = Fighting.weaponDamage(attacker, rolled, roll.critical, melee);
     const before = target.hp;
@@ -335,13 +353,16 @@ export class AbilityUse {
   }
   // The conditions a list of effects lays on itself, by their canonical ids.
   static lays(effects: readonly Effect[]): ReadonlySet<string> {
-    return new Set(effects.flatMap(e => e.kind === 'apply' ? [Conditions.resolve(e.status)] : []));
+    return effects.some(e => e.kind === 'apply')
+      ? new Set(effects.flatMap(e => e.kind === 'apply' ? [Conditions.resolve(e.status)] : [])) : AbilityUse.nothing;
   }
+  private static readonly nothing: ReadonlySet<string> = new Set();
   // What the blow that landed carries (its kind's riders: the SRD adaptation briefing, §4): each on what it struck, as
   // the attack's own consequence, after its harm and only on a hit; saved against as the rider says.
   private static ride(actor: Fighter, target: Fighter, riders: Effect[] | undefined, context: EffectContext) {
+    if (!riders?.length) { return; }
     const inner: EffectContext = { ...context, actor, hooking: true };
-    for (const rider of riders ?? []) {
+    for (const rider of riders) {
       if (target.hp === 0 || actor.hp === 0) { return; }
       AbilityUse.effectOn(rider, target, { expressions: context.expressions!, context: inner });
     }
@@ -368,8 +389,8 @@ export class AbilityUse {
   // A status or item hook: each effect touches the holder (target self) or the hook's subject (the creature hit, the
   // attacker who missed, or the holder itself for onAttack). Hooks do not trigger further hooks.
   static hooks(holder: Fighter, key: HookKey, subject: Fighter, context: EffectContext) {
-    const effects = Effects.hooks(holder, key);
-    if (!effects.length || context.hooking) { return; }
+    const effects = context.hooking ? [] : Effects.hooks(holder, key);
+    if (!effects.length) { return; }
     const inner: EffectContext = { ...context, actor: holder, hooking: true };
     for (const effect of effects) {
       const target = effect.target === 'self' ? holder : subject;
