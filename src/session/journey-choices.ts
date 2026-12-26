@@ -15,8 +15,12 @@ export class JourneyChoices {
   // The choices a screen offers, its rows' leaves each with its heading (Journey.choices).
   static listed(screen: Screen): Offered[] {
     const out: Offered[] = [];
+    const ways = this.entered(screen);
     for (const section of ChoiceList.explore(screen)) {
-      for (const c of this.leaves(section.choices)) { out.push({ ...c, full: `${section.title}: ${c.label}` }); }
+      for (const c of this.leaves(section.choices)) {
+        const way = ways.get(c.command), was = way && ChoiceList.byWay(way, c.label);
+        out.push({ ...c, full: `${section.title}: ${c.label}`, ...was && was !== c.label ? { was } : {} });
+      }
     }
     for (const section of ChoiceList.pack(screen)) {
       for (const c of this.leaves(section.choices, 'Pack › ')) { out.push({ ...c, full: c.label }); }
@@ -25,6 +29,12 @@ export class JourneyChoices {
       for (const c of this.acts(item.acts, `${item.name}: `)) { out.push({ ...c, full: c.label }); }
     }
     return out;
+  }
+  // The ways in told by their place alone, no other way in being known (OR-12160), by the command that goes in: a step
+  // written with the way's own name ("Into the keep by the gate") is that way still.
+  private static entered(screen: Screen): Map<string, Screen['exits'][number]> {
+    return new Map(screen.exits.filter(e => e.transition === 'enter' && !e.several && !e.oneWay)
+      .flatMap(e => e.acts.flatMap(a => a.command ? [[a.command, e] as const] : [])));
   }
   static leaves(list: Choice[], trail = ''): Leaf[] {
     return list.flatMap(c => c.children ? this.leaves(c.children, `${trail}${c.label} › `)

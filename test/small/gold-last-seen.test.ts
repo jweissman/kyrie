@@ -40,7 +40,7 @@ describe('the gold toward someone the aim names', () => {
     // Been to the mill first, so that a plan to it is the company's to make; then Glen seen at his forge.
     const t = await Tiny.start(towns('mill'), { horizon: ['conflict'] });
     t.follow('find');
-    await t.play('To Millholm market', 'Into the Plough by the front', 'Out to the Plough\'s yard', 'To Brightford green',
+    await t.play('To Millholm market', 'Into the Plough', 'Out to the Plough\'s yard', 'To Brightford green',
       'To Glen\'s forge');
     await t.play('To Brightford green', 'To the Plough', 'Into the Plough by the back');
     // In the taproom Glen has gone down to the mill, unseen: the gold is the way back toward his forge.
@@ -52,7 +52,7 @@ describe('the gold toward someone the aim names', () => {
   it('leads no more to where they were last seen once the company has come there and found them gone', async () => {
     const t = await Tiny.start(towns('mill'), { horizon: ['conflict'] });
     t.follow('find');
-    await t.play('To Millholm market', 'Into the Plough by the front', 'Out to the Plough\'s yard', 'To Brightford green',
+    await t.play('To Millholm market', 'Into the Plough', 'Out to the Plough\'s yard', 'To Brightford green',
       'To Glen\'s forge', 'To Brightford green', 'To the Plough', 'Into the Plough by the back');
     expect(CompanyRecall.where(t.campaign, 't__glen')).toBe('t__forge');
     await t.play('Out to the Plough\'s yard', 'To Brightford green', 'To Glen\'s forge');
@@ -65,7 +65,7 @@ describe('the gold toward someone the aim names', () => {
     // Brightford been to, Glen never seen: his forge there is not where the company knows him to be.
     const t = await Tiny.start(towns('bf_green'), { horizon: ['conflict'] });
     t.follow('find');
-    await t.play('To the Plough', 'Into the Plough by the back');
+    await t.play('To the Plough', 'Into the Plough');
     expect(t.where('glen')).toBe('t__forge');
     expect(gold(t)).toEqual([]);
   }, 60000);

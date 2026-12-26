@@ -165,12 +165,16 @@ export class ChoiceList {
     const still = this.alike(told), choices = exits.flatMap((e, i) => {
       const label = still.has(told[i]!) && e.way ? `${told[i]!} by ${this.inline(e.way)}`
         : twice.has(labels[i]!) ? told[i]!
-          : (e.several && e.transition === 'enter' || e.oneWay) && e.way && !WayNames.named(e.way, e.scope ?? e.destination.name)
-            ? `${labels[i]!} by ${this.inline(WayNames.unrepeated(e.way, e.scope))}` : labels[i]!;
+          : e.several && e.transition === 'enter' || e.oneWay ? this.byWay(e, labels[i]!) : labels[i]!;
       return this.way(e, OutOf.once(label)).map(c => e.local ? { ...c, local: true } : c).map(c => e.oneWay && c.command
         ? { ...c, grave: ChoiceList.oneWay } : c);
     });
     return { id: 'ways', title: 'Ways on', tone: 'way', glyph: '→', choices };
+  }
+  // A way in, told by its own name, where that says more than the place's.
+  static byWay(e: ExitRow, label: string): string {
+    return e.way && !WayNames.named(e.way, e.scope ?? e.destination.name)
+      ? `${label} by ${this.inline(WayNames.unrepeated(e.way, e.scope))}` : label;
   }
   // The word a way's label leads with, before another place's name: none for a place whose name says where it is.
   private static lead(label: string, room: string): string {

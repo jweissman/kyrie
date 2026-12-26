@@ -45,6 +45,8 @@ describe('a way out, by its name', () => {
     const into = () => ChoiceList.ways(ScreenModel.build(t.campaign).exits).choices.map(c => c.label)
       .filter(l => /Into/.test(l));
     expect(into()).toEqual(['Into the Horn']);
+    // A step written with the way's own name is that way still.
+    await t.play('Into the Horn by the door', 'Out to the square');
     await t.play('To the moor', 'To the back lane');
     expect(into()).toEqual(['Into the Horn by the cellar hatch']);
   });
