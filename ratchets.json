@@ -96,7 +96,7 @@
   "creature-pipeline.placed": {"direction":"max","value":130},
   "creature-pipeline.shown": {"direction":"max","value":39},
   "creature-pipeline.usable": {"direction":"max","value":137},
-  "empty-words.indeterminate": {"direction":"min","value":224},
+  "empty-words.indeterminate": {"direction":"min","value":222},
   "empty-words.similes": {"direction":"min","value":59},
   "empty-words.stock": {"direction":"min","value":9},
   "engine-word-reads.escaped": {"direction":"min","value":0},

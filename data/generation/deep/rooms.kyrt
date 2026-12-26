@@ -683,7 +683,7 @@
     On success { Assert mint_pinned({room}). }
     Result "The door holds.".
   }
-  Observe {id}_caught at {room} when mint_pinned({room}) "Something heaves at the tunnel door. It holds.".
+  Observe {id}_caught at {room} when mint_pinned({room}) "A beast heaves at the tunnel door. The door holds.".
   // Reinforce the guard while it holds. Without it, double back to the last way the company used.
   Query {id}_turn() means at(party, {room}) and stoodAt(party, {room}) and {id}_ready() and (watch(clock) >= arrivedAt(party) + 2 or mint_noise({room})).
   Query {id}_rear(p: place) means tookWay(party, ?w) and connects(?w, p, {room}) and not (at({flank}_guard, {flank}) and able({flank}_guard) and not routed({flank}_guard)).
