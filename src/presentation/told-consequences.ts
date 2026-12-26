@@ -154,23 +154,30 @@ export class ToldConsequences {
     // Led up out of the deep, and come out with it (OR-11201).
     const out = left.flatMap(c => c.kind === 'led-out' ? [`${c.name} ${Counted.several(c.name)
       ? c.lame ? 'limp' : 'come' : c.lame ? 'limps' : 'comes'} out behind you, into the open air`] : []);
+    // Would come, for more than the purse holds: what they wait for, else said nowhere.
+    const agreed = left.flatMap(c => c.kind === 'agreed' ? [`${c.name} will come for ${c.hire} coin, and you have ${
+      c.have || 'none'}`] : []);
     return [...this.off(left), ...joined.length ? [`${Words.listed(joined)} ${joined.length === 1 ? 'joins' : 'join'} you`] : [],
-      ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : [], ...behind, ...out];
+      ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : [],
+      ...behind, ...out, ...agreed];
   }
   // Gone off while the company stayed (OR-11382), by where they go: three by name, or two and the others, as of a
-  // market emptying at dusk. A thing does not go: it is taken.
+  // market emptying at dusk. A thing is gone, with what lay in it: taken (a cart), or of itself (a storm's edge, what
+  // lives in a cistern).
   private static off(left: readonly ActConsequence[]): string[] {
-    const gone = left.flatMap(c => c.kind === 'gone-off' ? [c] : []);
-    return [...this.offTo(gone.filter(c => !c.thing), { one: 'goes', more: 'go' }),
-      ...this.offTo(gone.filter(c => c.thing).map(c => ({ ...c, name: Words.definite(c.name) })),
-        { one: 'is taken', more: 'are taken' })];
+    const gone = left.flatMap(c => c.kind === 'gone-off' ? [c] : []), lost = { one: 'is gone', more: 'are gone' };
+    const things = gone.filter(c => c.thing).map(c => ({ ...c, name: Words.definite(c.name) }));
+    return [...this.offTo(gone.filter(c => !c.thing), { one: 'goes off', more: 'go off' }),
+      ...this.offTo(things.filter(c => !c.holding), lost),
+      ...things.flatMap(c => c.holding ? this.offTo([c], lost).map(said =>
+        `${said}, with ${Words.listed(c.holding!.map(x => Words.definite(x)))} in it`) : [])];
   }
   private static offTo(gone: readonly { name: string; place?: string }[],
     verb: { one: string; more: string }): string[] {
     return [...Map.groupBy(gone, c => c.place ?? '')].map(([place, all]) => {
       const names = all.map(c => c.name);
       return `${Words.listed(names.length > 3 ? [...names.slice(0, 2), 'the others'] : names)} ${
-        names.length > 1 || Counted.several(names[0]!) ? verb.more : verb.one} off${place ? ` to ${place}` : ''}`;
+        names.length > 1 || Counted.several(names[0]!) ? verb.more : verb.one}${place ? ` to ${place}` : ''}`;
     });
   }
   // A spell or art no line said was learned, by whoever has it now: "you learn Meteor Swarm" (OR-8575).

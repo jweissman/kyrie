@@ -10,6 +10,7 @@ import { Travel } from '../../src/session/travel';
 import { TerminalScene } from '../../src/cli/terminal-scene';
 import { Runner } from '../../src/cli/runner';
 import { JourneyLeg } from '../../src/record/journey-leg';
+import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Toasts, type Toast } from '../../src/presentation/toasts';
 import type { Leaf } from '../../src/presentation/narrator';
 import type { CampaignEvent } from '../../src/record/command-event';
@@ -40,6 +41,9 @@ const market = `
   Topic word with ama "Ask Ama about the seam" when true once { Says "'Under the mill.'". On discuss { Assert knows(actor, seam). } }
   Topic toll with ama "Pay Ama the toll" when true once { Says "'Go on, then.'". On discuss { Decrease quantity(actor, gold) by 3. } }
   Action plead(actor: group) "Plead with the carter" { Requires at(actor, green). Resolve check(actor, persuasion, dc_fair) once. }
+  Action argue(actor: group, taker: member) "Argue the toll down with the carter" {
+    Requires at(actor, green) and memberOf(taker, actor). Resolve check(actor, persuasion, dc_fair) once.
+  }
   Observe scene at green when true "Grass, and a pump.".
   Goal false.`;
 const start = () => Tiny.start(market, { horizon: ['belongings', 'needs'], party });
@@ -102,6 +106,15 @@ describe('what an act came to', () => {
     told.push(said(t.leaf).map(x => x.replace(/(made|missed), (\w+) [\d]+ against [\d]+$/, 'came, $2 N against N')));
     expect(told).toEqual([['coin: −3 coin (7 now)'], [], [],
       ['check:0:0:persuasion: Plead with the carter: came, persuasion N against N']]);
+  });
+  // "Tell Mistress Pratt that the ring was pawned … not the lord's (Joan): missed", told to Joan by herself.
+  it('names nobody the row of what was tried does not', async () => {
+    const t = await start(), id = t.campaign.offered().find(o => o.id.startsWith('t__argue('))!.id;
+    const row = PlayerFrame.of(t.campaign).rows.find(r => r.action.id === id)?.choice.name;
+    await t.perform(id);
+    const [check] = (t.leaf.toasts ?? []).filter(x => x.kind === 'check');
+    expect(row).toStartWith('Argue the toll down with the carter · ');
+    expect(check?.text).toStartWith('Argue the toll down with the carter: ');
   });
   it('is each kind, by what the result has of it', () => {
     expect(of(part([

@@ -2893,6 +2893,8 @@
     "test/small/a-callings-way-past.test.ts": 5500,
     "test/small/noticed-by-a-calling.test.ts": 2500,
     "test/small/cold-houses.test.ts": 5000,
-    "test/small/old-ties.test.ts": 2600
+    "test/small/old-ties.test.ts": 2600,
+    "test/small/agreed-for-a-hire.test.ts": 1300,
+    "test/small/people-and-callings.test.ts": 960
   }
 }

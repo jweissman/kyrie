@@ -182,8 +182,9 @@ export class PlayerView {
     const said = new Set<string>();
     return rows.filter(row => { const key = this.alike(world, row); return !said.has(key) && !!said.add(key); });
   }
-  // A row's words where the one who plays stands in it (OR-10997), its other places filled as every row's are.
-  private static yours(campaign: CampaignView, action: Operator, who: { you: string; lone: boolean }) {
+  // A row's words where the one who plays stands in it (OR-10997), its other places filled as every row's are; and an
+  // act's told of once it is done (Toasts), which had said them by name ("… not the lord's (Joan): missed").
+  static yours(campaign: CampaignView, action: Operator, who: { you: string; lone: boolean }) {
     const schema = ActIndex.of(campaign.schemaList).get(action.schema);
     const said = schema && RowPerson.said(schema, action, who);
     return said === undefined ? undefined : campaign.operators.reworded(schema!, said, action.bindings!, who.you);

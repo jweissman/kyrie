@@ -21,7 +21,7 @@ export interface AnswersAt { company: string; on: ReadonlySet<string>; moved?: W
 export class ActAnswers {
   // Every kind there is, so that a declaration that names none of them is refused (test/small/atlas-keeps).
   static readonly kinds: Readonly<Record<ActAnswer, true>> = { acquired: true, spent: true, joined: true, parted: true,
-    'led-out': true, 'gone-off': true, 'put-by': true, condition: true, opened: true, learned: true, moved: true,
+    agreed: true, 'led-out': true, 'gone-off': true, 'put-by': true, condition: true, opened: true, learned: true, moved: true,
     'fight-ended': true, aim: true, experience: true, mana: true,
     health: true, 'level-ready': true, level: true, regard: true, answered: true, tried: true, struck: true,
     swayed: true, willing: true, confronted: true, arrived: true };

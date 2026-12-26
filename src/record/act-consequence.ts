@@ -11,7 +11,8 @@ import type { Witness } from './told-witness';
 //   memberOf, of a member's body, where nothing of theirs travelling says it already); parted too, whoever follows it
 //   (following) and is not where it is now, with where they are (place, as it is called: OR-10870);
 // - gone-off: someone else who stood where the company stays, or a thing, gone somewhere else (place, where the company
-//   knows it: GoneOff, OR-11382);
+//   knows it; holding, what was seen lying in it: GoneOff, OR-11382);
+// - agreed: someone who said they would come, for a hire the purse cannot meet yet (hire; have: Agreed);
 // - led-out: whoever follows it, come up with it out of the deep into the open air (lame: on a bad leg; LedOut);
 // - condition: a condition come on one of the company, or gone: weariness and hunger, the company's, from the world;
 //   the rest, a creature's (a torch's light, a fever), read as experience is (BodyConsequences);
@@ -43,8 +44,9 @@ export type ActConsequence = (
   | { kind: 'acquired' | 'spent'; of: string; name: string; quantity: number; left: number }
   | { kind: 'put-by'; thing: string; name: string; by: string }
   | { kind: 'joined' | 'parted'; who: string; name: string; place?: string }
+  | { kind: 'agreed'; who: string; name: string; hire: number; have: number }
   | { kind: 'led-out'; who: string; name: string; lame?: true }
-  | { kind: 'gone-off'; who: string; name: string; thing?: true; place?: string }
+  | { kind: 'gone-off'; who: string; name: string; thing?: true; place?: string; holding?: string[] }
   | { kind: 'opened'; way: string; name: string; through?: string[] }
   | { kind: 'condition'; who: string; name?: string; condition: string; gained: boolean }
   | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }

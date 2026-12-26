@@ -1,5 +1,6 @@
 import { ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
+import { Agreed } from './agreed';
 import { AimsConcluded, type Concluding } from './aims-concluded';
 import { GoneOff } from './gone-off';
 import { LedOut } from './led-out';
@@ -33,7 +34,7 @@ export class ActConsequences {
       ...this.people(changes, company, before, after).map(c => worded || said.has(c.who)
         ? this.covered(c, words) : c),
       ...this.behind(company, before, after).map(c => said.has(c.who) ? this.covered(c, words) : c),
-      ...LedOut.of(company, before, after), ...PutBy.of(changes, members, after),
+      ...Agreed.of(changes, company, after), ...LedOut.of(company, before, after), ...PutBy.of(changes, members, after),
       ...(combat.length ? [] : GoneOff.of(delta, company, before, after)).map(c => act.wrote?.includes('at')
         ? this.covered(c, words) : c),
       ...this.opened(changes, company, before, after),

@@ -1,6 +1,8 @@
 import { EntityIndex } from 'kyr-lang';
+import { CampaignReading } from './campaign-reading';
 import { DungeonCrossed } from './dungeon-crossed';
 import { NarratorWords } from './narrator-words';
+import { PlayerView } from './player-view';
 import { ToldBodies } from './told-bodies';
 import { ToldConsequences } from './told-consequences';
 import { ToldRegard } from './told-regard';
@@ -205,9 +207,11 @@ export class Toasts {
           e.rolled} against ${e.difficulty}` }] : [];
       }));
   }
-  // What was tried, by its row's words, else the act's own name where it has one in words.
+  // What was tried, by its row's words, else the act's own, said of the one who plays as a row's are.
   private static act(campaign: Parameters<typeof Toasts.of>[0], event: Event, asked?: string): string | undefined {
-    const named = [asked, campaign.operator(event.action)?.name].find(x => x && !x.includes('__'));
+    const did = campaign.operator(event.action), who = CampaignReading.player(campaign);
+    const own = did && ((who && PlayerView.yours(campaign, did, who)) ?? did.name);
+    const named = [asked, own].find(x => x && !x.includes('__'));
     return named && Words.upper(named.split(' · ')[0]!.replace(/[.!?]$/, ''));
   }
   private static maker(campaign: Parameters<typeof Toasts.of>[0], who: string, you: string | undefined): string {
