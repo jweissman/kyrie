@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 import { Laboratory } from '../../scripts/laboratory';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';
+import { RunnerFidelity } from '../../src/cli/runner-fidelity';
+import { PlaySession } from '../../src/session/play-session';
+import { Tiny } from '../support/tiny';
 import { Costs } from '../../src/costs';
 
 // The laboratory (M21's consolidated priority 3): the first town's undertown alone on a host of a few lines, played
@@ -11,6 +14,22 @@ import { Costs } from '../../src/costs';
 describe('the laboratory', () => {
   it('is the undertown as its template and host write it now', () => {
     expect(readFileSync(Laboratory.file, 'utf8')).toBe(Laboratory.text());
+  });
+  it('lets a defeated company learn the glass spares its wounds and polish it for a rematch', async () => {
+    const town = Laboratory.text(), glass = town.slice(town.indexOf('  Discovery low_u_glass_spares'),
+      town.indexOf('  Action low_u_flag_read'));
+    const t = await Tiny.start('Place low_u_undercroft "the undercroft" is room outdoors. '
+      + 'Company party "You" of 1 at low_u_undercroft.' + glass, { horizon: ['discovery', 'conflict'] });
+    const c = t.campaign, face = () => c.offered().find(o => o.name.includes('face your doubles'));
+    const save = c.save(), kept = await RunnerFidelity.of(t.glance, () => PlaySession.fromSave(structuredClone(save)));
+    expect(kept.broken.filter(row => row.includes('standing glass'))).toEqual([]);
+    const before = c.creatureStore.peek(c.partyIds[0]!).state.hp;
+    c.execute(face()!.id, b => b.close());
+    expect(face()).toBeUndefined();
+    expect(c.world.related('knows', c.playerActor).map(r => r.args[1])).toContain('t__low_u_glass_spares');
+    expect(c.creatureStore.peek(c.partyIds[0]!).state.hp).toBe(before);
+    c.execute(c.offered().find(o => o.name.includes('Polish the clouded glass'))!.id);
+    expect(face()).toBeDefined();
   });
   it('starts drawing no country, and says the same first turn every time', async () => {
     const said = async () => {

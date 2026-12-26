@@ -67,14 +67,10 @@ Module lab "The undercroft at Lowmouth" {
   Place low_u_yard "the churchyard" is room within low outdoors.
   Passage low_u_yard_gate "the lych-gate" is gate between low_green and low_u_yard.
   Entity red_dragon: creaturekind "red dragon".
-  Thing low_u_sheep_bell "the scorched sheep bell" at low_taproom is scenery {
-    State hanging "A sheep bell hangs by the hearth, its brass run like wax.".
-    State rung "Its strap is burnt through.".
-    Change ring "Turn the scorched bell over" from hanging to rung.
-  }
+  Observe low_u_sheep_bell at low_taproom as fixture when not knows(party, low_u_dragon_word) "A sheep bell hangs by the hearth, its brass run like wax.".
   Entity low_u_dragon_word: fact "A drover saw a red dragon above the western road.".
   Initially Assert tellsOfFoe(low_u_dragon_word, red_dragon).
-  Topic low_u_dragon_story with low_innkeeper "Ask about the scorched sheep bell" when state(low_u_sheep_bell, rung) and not knows(actor, low_u_dragon_word) once {
+  Topic low_u_dragon_story with low_innkeeper "Ask about the scorched sheep bell" when not knows(actor, low_u_dragon_word) once {
     Says "'Red dragon,' says the innkeeper. 'Our drover saw the sheep run at its shadow. The fire came after.'".
     On discuss { Assert knows(actor, low_u_dragon_word). }
   }
@@ -572,18 +568,24 @@ Module lab "The undercroft at Lowmouth" {
     On success { Assert knows(actor, low_u_vault_found). }
     Result "Three clicks under your thumb. The flag sinks, then slides aside. A stair goes down into the dark.".
   }
+  Discovery low_u_glass_spares "The glass keeps the wounds its doubles give.".
   Discovery low_u_glass_lesson "The company beat its doubles in the standing glass.".
   Thing low_u_company_glass "the standing glass" at low_u_undercroft is scenery {
-    Marvel.
-    State silvered "In the standing glass your hand rises before you lift it.".
+    Wonder magical rare for spiritual "In the standing glass your hand rises before you lift it.".
+    State silvered "A handprint shines on the silver.".
+    State clouded "Breath has fogged the glass from within.".
+    Change polish "Polish the clouded glass" from clouded to silvered.
   }
   Action low_u_face_glass "Stand before the glass and face your doubles" at low_u_undercroft {
     Requires state(low_u_company_glass, silvered) and not metReflection(actor) and not benighted(actor).
     Description "The glass takes the blows. Beat your doubles here to meet them again in dreams.".
     Resolve reflection(actor).
     On success { Assert metReflection(actor). Assert knows(actor, low_u_glass_lesson). }
+    On failure {
+      Assert knows(actor, low_u_glass_spares). Retract state(low_u_company_glass, silvered). Assert state(low_u_company_glass, clouded).
+    }
     Result "The last double bows. Close your eyes. The glass is still there.".
-    Otherwise "Your doubles hold the field. The glass cools.".
+    Otherwise "Your doubles hold the field. The glass clouds. Your wounds stay on the other side.".
   }
   Discovery low_u_glass_whim "The standing glass gave the company a small wish.".
   Action low_u_ask_glass(actor: group, member: member) "Let {member} ask the glass for a small wish" {
