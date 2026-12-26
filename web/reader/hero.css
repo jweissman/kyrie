@@ -2,7 +2,8 @@
    sitter's column and what they are beside it. Setting out, the making's last page, and Your character are this one
    page. Details are said in the line kept for them; nothing here floats, moves or blinks. ---- */
 .hero-page { display: grid; grid-template-columns: minmax(300px, 44%) minmax(0, 1fr); height: var(--frame-h);
-  overflow: hidden; position: relative;
+  overflow: hidden; position: relative; }
+.hero-bars {
   /* The six lights, in the order the attributes are read, STR to CHA: a spectrum of the page's own, cast through the
      bars alone and never on a word (DR-035), so that none is read as an opportunity's colour; each told from its
      neighbours by one who sees no red or no green (their lightness goes up and down with their hue). */

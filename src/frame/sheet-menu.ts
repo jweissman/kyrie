@@ -16,6 +16,7 @@ export interface SheetPage {
   id: string; ask: string; says: string[]; rows: Choice[]; list?: number; of?: string; back?: string;
   // The inventory and the particular thing in hand, inherited by its pages of acts.
   inventory?: { item?: string };
+  study?: 'abilities' | 'development';
   // The company by their faces, whose page it is chosen there: the page's rail, never among its rows.
   rail: Choice[];
 }
@@ -23,9 +24,9 @@ export interface SheetPage {
 export interface SheetAt { member?: string; page?: string }
 
 // A page before its rows are laid: what it asks, and the choices on it, those with others under them each a page.
-interface SheetAsk extends Pick<SheetPage, 'inventory'> { ask: string; choices: Door[]; of?: string; says?: string[]; list?: number }
+interface SheetAsk extends Pick<SheetPage, 'inventory' | 'study'> { ask: string; choices: Door[]; of?: string; says?: string[]; list?: number }
 // A choice on a page, and what the page it opens tells, where that is more than its own note and about.
-type Door = Choice & Pick<SheetPage, 'inventory'> & { says?: string[] };
+type Door = Choice & Pick<SheetPage, 'inventory' | 'study'> & { says?: string[] };
 
 // The menus of the sheets that are read over the scene (the character, the notes, the log), worked out for every
 // client: a client holds only which page of one is shown, and turns to another by its row (SheetMenu.turned). Options
@@ -48,7 +49,8 @@ export class SheetMenu {
     const rail = screen.party.length > 1 ? sections.find(s => s.id === 'members')?.choices ?? [] : [];
     const pages = this.laid({ ask: m.name, choices: this.folded(this.doors(screen, m, sections, notes)) });
     const page = this.found(pages, at.page, []);
-    return page && { ...page, rail: rail.map(c => ({ ...c, command: `view:company:${c.id}${page.inventory ? '#carries' : ''}` })) };
+    const companionPage = page?.inventory ? '#carries' : page?.study === 'abilities' ? '#read' : '';
+    return page && { ...page, rail: rail.map(c => ({ ...c, command: `view:company:${c.id}${companionPage}` })) };
   }
   // The notes': each note one of a list (held up as a card where the client draws cards: PageHints.present), its own
   // page what is known of it and what can be done of it.
@@ -78,12 +80,12 @@ export class SheetMenu {
     return sections.find(s => s.id === id)?.choices ?? [];
   }
   // What waits to be decided of them: a development to spend, a spell to prepare, what they can do now.
-  private static deciding(m: MemberRow, sections: Section[]): Choice[] {
+  private static deciding(m: MemberRow, sections: Section[]): Door[] {
     const spend = this.of(sections, 'development'), prepare = this.of(sections, 'prepare'), acts = this.of(sections, 'acts');
     const left = m.development?.left ?? 1;
-    return [...spend.length ? [{ id: 'spend', label: left === 1 ? 'Spend a development' : `Spend ${left} developments`,
+    return [...spend.length ? [{ id: 'spend', study: 'development' as const, label: left === 1 ? 'Spend a development' : `Spend ${left} developments`,
       tone: 'member' as const, about: 'Taken at once, and for good.', children: spend }] : [],
-    ...prepare.length ? [{ id: 'prepare', label: 'Prepare another spell', tone: 'spell' as const, children: prepare }] : [],
+    ...prepare.length ? [{ id: 'prepare', study: 'abilities' as const, label: 'Prepare another spell', tone: 'spell' as const, children: prepare }] : [],
     ...acts.length === 1 && !acts[0]!.children ? acts
       : acts.length ? [{ id: 'acts', label: `What ${m.name} can do now`, tone: 'member' as const, children: acts }] : []];
   }
@@ -96,7 +98,7 @@ export class SheetMenu {
       ...m.sheet || things.length ? [{ id: 'carries', inventory: {}, label: `What ${m.name} carries`,
         tone: 'item' as const, children: things }] : [],
       ...deciding.slice(1),
-      ...m.sheet ? [{ id: 'read', label: 'Read an act or a quality', tone: 'member' as const, children: this.read(m) }] : [],
+      ...m.sheet ? [{ id: 'read', study: 'abilities' as const, label: 'Abilities and qualities', tone: 'member' as const, children: this.read(m) }] : [],
       ...aims.length ? [{ id: this.aims, label: Notebook.titles.matter, tone: 'company' as const,
         says: aims.flatMap(n => this.aimed(n)), children: aims.flatMap(n => this.noted(n)) }] : []];
   }
@@ -143,12 +145,15 @@ export class SheetMenu {
   }
   private static lay(pages: Map<string, Omit<SheetPage, 'rail'>>, id: string, p: SheetAsk, back?: string) {
     const rows = p.choices.map(c => this.turning(c, this.under(id, c)));
-    const list = p.list ?? (rows.length > this.most ? rows.length : 0);
+    const pack = p.inventory && !p.inventory.item;
+    const list = p.list ?? (pack || rows.length > this.most ? rows.length : 0);
     pages.set(id, { id, ask: p.ask, says: p.says ?? [], ...p.of && { of: p.of },
-      ...p.inventory && { inventory: p.inventory }, ...back === undefined ? {} : { back }, ...list ? { list } : {},
+      ...p.inventory && { inventory: p.inventory }, ...p.study && { study: p.study },
+      ...back === undefined ? {} : { back }, ...list ? { list } : {},
       rows: [...rows, back === undefined ? this.scene : { ...this.scene, label: 'Back', command: `sheet:${back}` }] });
     for (const c of p.choices.filter(x => x.children)) {
-      this.lay(pages, this.under(id, c), { inventory: c.inventory ?? p.inventory, ask: c.label.replace(/…$/, ''), of: c.id, choices: c.children!,
+      this.lay(pages, this.under(id, c), { inventory: c.inventory ?? p.inventory, study: c.study ?? p.study,
+        ask: c.label.replace(/…$/, ''), of: c.id, choices: c.children!,
         says: c.says ?? [c.note, c.about].flatMap(s => s ? [Words.upper(s)] : []) }, id);
     }
   }
@@ -158,7 +163,7 @@ export class SheetMenu {
   private static turning(c: Door, page: string): Choice {
     if (!c.children) { return c; }
     const row: Door = { ...c, command: `sheet:${page}` };
-    delete row.children; delete row.about; delete row.says; delete row.inventory;
+    delete row.children; delete row.about; delete row.says; delete row.inventory; delete row.study;
     return row;
   }
   // The page asked for, a door by its name alone wherever it is folded (Something else…); one no longer there (the

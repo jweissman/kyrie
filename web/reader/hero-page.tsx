@@ -68,9 +68,9 @@ export class HeroPage {
   }
   // A bar as tall as the score, in its attribute's own light; where the score is changed now, a rule at what it was
   // born at. Its modifier and its short name under it, in ink.
-  static Bar({ bar: b }: { bar: HeroBar }) {
+  static Bar({ bar: b, passive }: { bar: HeroBar; passive?: boolean }) {
     const lights = { '--high': `${b.high * 100}%`, ...b.born === undefined ? {} : { '--born': `${b.born * 100}%` } } as CSSProperties;
-    return <li data-quality={b.id} {...HeroPage.at(b)}>
+    return <li data-quality={b.id} {...passive ? { 'aria-label': b.said } : HeroPage.at(b)}>
       <span className="hero-bar" aria-hidden="true" style={lights}><i />{b.born !== undefined && <u />}</span>
       <b className="hero-mod" aria-hidden="true">{b.mod}</b>
       <span className="hero-short" aria-hidden="true">{b.short}</span></li>;

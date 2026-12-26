@@ -851,7 +851,7 @@ Feature: Character creation
       (asks/2026-12-24-playtest-fights-pages.md; DR-389)
     Status: open (28 Dec)
     How: the gear page is proved in test/small/sheet-menu.test.ts. It opens the pack, reads a thing, turns to
-      another member's pack and recovers after a thing goes. Growth and cards remain open under this row.
+      another member's pack and recovers after a thing goes. Growth opens its own development page. Card placement remains open.
     When: M22-beta, Game
 
   @OR-10937 @P1 @requirement

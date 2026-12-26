@@ -36,17 +36,11 @@ describe('Interface › The backstage owns the page', () => {
     expect(sheet.body).toMatch(/box-shadow: none/);
     expect(rule(/^\.shell:has\(\[data-theme="folio"\]\)$/)[0]!.body).toMatch(/var\(--folio-paper\)/);
   });
-  // Recomposed 11 December (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 1): the
-  // frame of three columns, the first
-  // its own width (the character and the body), the likeness 96 px, the qualities three by two.
-  it('sets the character in a frame of three columns: the body, their abilities and their progress', () => {
-    const body = (s: string) => rules.filter(r => r.selector.includes(s)).map(r => r.body).join(' ');
-    expect(body('.character .head-of .likeness')).toMatch(/width: 96px/);
-    expect(body('.character .head-of .who')).toMatch(/var\(--fs-title\)/);
-    expect(rules.find(r => r.selector === ':root [data-theme="folio"] .character .values')?.body)
-      .toMatch(/repeat\(3, minmax\(0, 1fr\)\)/);
-    expect(rules.find(r => r.selector === ':root [data-theme="folio"] .character .sheet-frame')?.body)
-      .toMatch(/grid-template-columns: 288px minmax\(0, 1fr\) 312px/);
-    expect(body('.character .gauge .bar')).toMatch(/height: 8px/);
+  it('gives the portrait and condition their own profile and opens the reference separately', () => {
+    const profile = readFileSync('web/reader/character-page.tsx', 'utf8');
+    expect(profile).toContain('className="member-profile"');
+    expect(profile).toContain("page?.study === 'abilities'");
+    expect(profile).toContain("page?.study === 'development'");
+    expect(rule(/\.member-profile > \.head-of/)).toHaveLength(1);
   });
 });

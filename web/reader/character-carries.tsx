@@ -3,7 +3,7 @@ import type { Section } from '../../src/presentation/choice-list';
 import type { WornSlot } from '../../src/presentation/worn-slots';
 import { Typography } from '../../src/presentation/typography';
 import { Words } from '../../src/presentation/words';
-import { PackGrid } from './pack-grid';
+import { PackGrid, type PackChoice } from './pack-grid';
 import { Counted } from '../../src/counted';
 import { PackAlight } from '../../src/presentation/pack-alight';
 
@@ -17,29 +17,30 @@ import { PackAlight } from '../../src/presentation/pack-alight';
 // there (of) is marked here, wherever it is drawn.
 export class CharacterCarries {
   // The stows the pack draws under the body plan: what is worn is in the body plan already.
-  static readonly stows = PackGrid.stows.filter(([stow]) => stow !== 'worn');
-  static View({ member: m, screen, carried, of }: { member: MemberRow; screen: Screen; carried?: Section; of?: string }) {
+  static View({ member: m, screen, carried, of, choose }: { member: MemberRow; screen: Screen; carried?: Section; of?: string; choose?: PackChoice }) {
     // A flame borne is the body plan's light cell (lit, or put out and carried), not a row of the pack again (PackAlight).
-    const sheet = m.sheet, alight = new Set(PackAlight.rows(screen, m.id).map(c => c.id));
-    const section = carried && (sheet ? { ...carried, choices: carried.choices.filter(c => !alight.has(c.id)) } : carried);
+    const sheet = m.sheet, placed = new Set(sheet?.worn.flatMap(w => w.item ? [w.item.id] : []) ?? []);
+    if (sheet) { for (const c of PackAlight.rows(screen, m.id)) { placed.add(c.id); } }
+    const section = carried && { ...carried, choices: carried.choices.filter(c => !placed.has(c.id)) };
     return <section className="carries">
       <div className="pack-account">{sheet && <p className="burden">{Typography.curl(sheet.burden.said)}</p>}
         <p className="how">{CharacterCarries.purse(screen)}</p></div>
       {sheet && <section className="body-plan-of" aria-label="Worn and in hand"><h3>Worn and in hand</h3>
         <ul className="body-plan">{sheet.worn.map(w => <li key={w.cell} data-cell={w.cell} style={{ gridArea: w.cell }}
           className={`cell${w.item || w.flame ? '' : ' empty'}`}>
-          <CharacterCarries.Cell slot={w} chosen={!!of && w.item?.id === of}
-            shown={screen.items.find(i => i.id === w.item?.id)?.name} />
+          {PackGrid.wrap(w.item?.id ?? w.cell, <CharacterCarries.Cell slot={w} chosen={!!of && w.item?.id === of}
+            item={screen.items.find(i => i.id === w.item?.id)} />, w.item ? choose : undefined)}
         </li>)}</ul></section>}
-      {section ? <PackGrid.Owner section={section} items={screen.items} stows={CharacterCarries.stows} of={of} />
+      {section ? <PackGrid.Owner section={section} items={screen.items} of={of} choose={choose} />
         : <CharacterCarries.Named member={m} screen={screen} />}
     </section>;
   }
   // A cell of the body plan: the slot's name, and the thing worn in it, or the flame borne (lit, or put out and
   // carried, with what is left of it), or nothing.
-  static Cell({ slot: w, chosen, shown }: { slot: WornSlot; chosen: boolean; shown?: string }) {
+  static Cell({ slot: w, chosen, item }: { slot: WornSlot; chosen: boolean; item?: Screen['items'][number] }) {
     return <span className={`worn-thing${chosen ? ' chosen' : ''}`}><span className="slot">{w.slot}</span>
-      {w.item && <span className="worn-name">{Typography.curl(Words.upper((shown ?? w.item.name).replace(/^(a|an|some) /i, '')))}</span>}
+      {item?.plate && !item.plate.card && <img className="slot-plate" src={item.plate.src} alt="" decoding="async" />}
+      {w.item && <span className="worn-name">{Typography.curl(Words.upper((item?.name ?? w.item.name).replace(/^(a|an|some) /i, '')))}</span>}
       {w.flame && <span className="flame">{w.flame.name}<small>{Typography.curl(w.flame.said)}</small></span>}</span>;
   }
   // Where the pack's section is not offered (a member asleep, a page with no acts): what is worn and what is carried,

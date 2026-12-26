@@ -173,10 +173,22 @@
 :root [data-theme="folio"] > .members.roster > .act.here .face { box-shadow: 0 0 0 2px var(--folio-paper), 0 0 0 3.5px var(--ink); }
 :root [data-theme="folio"] > .members.roster > .act.here > .n { color: var(--ink); }
 :root [data-theme="folio"] > .members.roster > .act:focus-visible .face { box-shadow: 0 0 0 2px var(--folio-paper), 0 0 0 3.5px var(--ink); }
-/* The frame: three columns, each its sections one under the other, each section under a rule. */
-:root [data-theme="folio"] .character .sheet-frame { display: grid; grid-template-columns: 288px minmax(0, 1fr) 312px; gap: 0 clamp(20px, 2.2vw, 28px);
-  align-items: start; }
-:root [data-theme="folio"] .character :is(.col, .acts-of) { display: grid; align-content: start; min-width: 0; }
+/* A companion's portrait and condition on their profile. Their abilities and training open on their own leaves. */
+:root [data-theme="folio"] .character :is(.member-profile, .study-spread, .training) { max-width: 74rem; margin: 0 auto; }
+:root [data-theme="folio"] .character :is(.profile-details, .study-spread, .training) { display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); align-items: start; }
+:root [data-theme="folio"] .character .member-profile > .head-of { padding: 8px 0 clamp(16px, 4vh, 36px); gap: clamp(16px, 3vw, 44px); }
+:root [data-theme="folio"] .character .member-profile .likeness { width: clamp(96px, 15vw, 196px); }
+:root [data-theme="folio"] .character .member-profile .who { font-size: var(--fs-title); }
+:root [data-theme="folio"] .character .member-profile .hero-bars { margin-block: 8px; }
+@container folio (min-width: 680px) {
+  :root [data-theme="folio"] .character .member-profile .head-of.faced:has(.hero-bars) {
+    grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+:root [data-theme="folio"] .character .portrait-words { max-width: 48ch; margin: .65em 0 0;
+  font: italic 400 var(--fs-body)/1.4 var(--told); }
+:root [data-theme="folio"] .roster .member-hp { color: var(--dim); white-space: nowrap;
+  font: 400 var(--fs-caption)/1.2 var(--do); font-variant-numeric: tabular-nums; }
 :root [data-theme="folio"] .character :is(.body, .development, .does, .build, .kit, .stands) { min-width: 0; margin: 0 0 18px; padding: 0;
   border-top: 1px solid var(--edge); }
 :root [data-theme="folio"] .character .acts-of > .development + .does { margin-top: 0; }
@@ -313,24 +325,10 @@
    they stand beside it. What is read is the container and never the shell: a size container there leaves the whole
    window unpainted as the phase changes (Chromium). */
 .book-frame[data-theme="folio"] > .book { container: folio / inline-size; }
-@container folio (max-width: 1190px) {
-  :root [data-theme="folio"] .character .sheet-frame { grid-template-columns: minmax(260px, 288px) minmax(0, 1fr);
-    grid-template-areas: "one acts-of" "build stands"; }
-  :root [data-theme="folio"] .character :is(.col.two, .col.three) { display: contents; }
-  :root [data-theme="folio"] .character .col.one { grid-area: one; }
-  :root [data-theme="folio"] .character .acts-of { grid-area: acts-of; }
-  :root [data-theme="folio"] .character .stands { grid-area: stands; }
-  :root [data-theme="folio"] .character .build { grid-area: build; }
+@container folio (max-width: 620px) {
+  :root [data-theme="folio"] .character :is(.profile-details, .study-spread, .training) { grid-template-columns: minmax(0, 1fr); }
 }
-/* On a phone, read down the body, development, abilities, progress and ties. */
 @media (max-width: 640px) {
-  :root [data-theme="folio"] .character .sheet-frame { display: flex; flex-direction: column; align-items: stretch; }
-  :root [data-theme="folio"] .character :is(.col, .acts-of) { display: contents; }
-  :root [data-theme="folio"] .character .body { order: 1; }
-  :root [data-theme="folio"] .character .development { order: 2; }
-  :root [data-theme="folio"] .character .does { order: 3; }
-  :root [data-theme="folio"] .character .build { order: 5; }
-  :root [data-theme="folio"] .character .stands { order: 6; }
   :root [data-theme="folio"] .character .head-of .likeness { width: 72px; }
   :root [data-theme="folio"] > .members.roster > .act { width: 50px; }
   :root [data-theme="folio"] > .members.roster > .act .face { width: 40px; }

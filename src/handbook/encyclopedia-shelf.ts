@@ -2,6 +2,7 @@ import { Wikilinks } from 'kyr-lang';
 import type { Section } from './model';
 import type { Chapter } from './encyclopedia';
 import { EncyclopediaBooks, type Book } from './encyclopedia-books';
+import { EncyclopediaPlates } from './encyclopedia-plates';
 import { EncyclopediaParts } from './encyclopedia-parts';
 import { HandbookHtml } from './render-html';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
@@ -34,16 +35,22 @@ export class EncyclopediaShelf {
       + `<script>${EncyclopediaShelf.gate}</script>`;
   }
   // A book's card: its emblem, its title, what it is for, and its subjects named.
+  private static frontispiece(b: Book): string {
+    const chapters: Record<string, string> = { players: 'arms', bestiary: 'creatures', referee: 'wonders' };
+    const chapter = chapters[b.id];
+    const plate = chapter && EncyclopediaPlates.opening(chapter);
+    return plate ? `<img class="frontispiece" src="../${this.esc(plate.src)}" alt="" width="${plate.width}" height="${plate.height}">` : '';
+  }
   private bookCard(b: Book): string {
     const subjects = b.chapters.flatMap(id => this.chapters.filter(c => c.id === id)).map(c => c.title);
     return `<a class="card big" href="${b.id}.html" data-book="${b.id}"${b.id === EncyclopediaBooks.kept
-      ? ' data-kept hidden' : ''}>${EncyclopediaShelf.card(b.title, b.lede, b.emblem, subjects.join(' · '))}</a>`;
+      ? ' data-kept hidden' : ''}>${EncyclopediaShelf.frontispiece(b)}${EncyclopediaShelf.card(b.title, b.lede, b.emblem, subjects.join(' · '))}</a>`;
   }
   // A book's own page: its subjects as cards, most urgent first, then its index.
   book(b: Book, contents: string): string {
     const cards = b.chapters.flatMap(id => this.chapters.filter(c => c.id === id)).map(c => this.subjectCard(c));
-    return EncyclopediaShelf.imprint(true) + `<h1>${EncyclopediaShelf.esc(b.title)}`
-      + `</h1><p class="lede">${EncyclopediaShelf.esc(b.lede)}</p><nav class="four subjects" aria-label="Subjects">${
+    return EncyclopediaShelf.imprint(true) + `<header class="volume-title">${EncyclopediaShelf.frontispiece(b)}<div><h1>${EncyclopediaShelf.esc(b.title)}`
+      + `</h1><p class="lede">${EncyclopediaShelf.esc(b.lede)}</p><a class="index-link" href="#contents-head">Index</a></div></header><nav class="four subjects" aria-label="Subjects">${
         cards.join('')}</nav>${contents}`;
   }
   private subjectCard(c: Chapter): string {
@@ -93,5 +100,26 @@ export class EncyclopediaShelf {
 .card .figures { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; margin-block: 4px 0; }
 .folio .card:hover { text-decoration: none; }
 .card:is(:hover, :focus-visible) h2 { text-decoration: underline 1px var(--ink); text-underline-offset: 4px; }
+.books-three .card.big { grid-template: auto auto 1fr auto / 34px minmax(0, 1fr); border-block: 0;
+  align-content: start; gap: 6px 10px; padding: 0 0 16px; }
+.frontispiece { display: block; width: 100%; height: auto; object-fit: contain; }
+.books-three .card .frontispiece { grid-column: 1 / -1; margin-bottom: 7px; }
+.books-three .card.big .card-emblem { width: 34px; grid-row: 2; align-self: center; }
+.books-three .card.big h2 { align-self: center; }
+.books-three .card.big :is(p, .n) { grid-column: 1 / -1; }
+.volume-title { display: grid; grid-template-columns: minmax(135px, 1fr) 2fr; align-items: center;
+  gap: clamp(14px, 4vw, 54px); padding-block: 12px 18px; border-bottom: 3px double var(--rule); }
+.volume-title h1 { margin: 0; } .volume-title .lede { margin-block: 8px; }
+.index-link { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .books-three { grid-template-columns: 1fr; gap: 16px; }
+  .books-three .card.big { grid-template: auto auto auto / 32% 24px 1fr; border-bottom: 1px solid var(--rule); }
+  .books-three .card.big .frontispiece { grid-area: 1 / 1 / 4 / 2; align-self: start; margin: 0; }
+  .books-three .card.big .card-emblem { grid-area: 1 / 2; width: 24px; }
+  .books-three .card.big h2 { grid-area: 1 / 3; font-size: 22px; }
+  .books-three .card.big :is(p, .n) { grid-column: 2 / -1; }
+  .volume-title { grid-template-columns: 30% minmax(0, 1fr); }
+  .volume-title h1 { font-size: 30px; } .volume-title .lede { font-size: 16px; }
+}
 `;
 }

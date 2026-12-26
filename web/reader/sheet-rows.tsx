@@ -6,6 +6,7 @@ import { SheetMenu } from '../../src/frame/sheet-menu';
 import { Typography } from '../../src/presentation/typography';
 import { Act } from './stage/act';
 import { ChoiceRow } from './stage/choice-row';
+import { InventoryPage } from './inventory-page';
 import { CardWhole } from './card-whole';
 import { CharacterPage } from './character-page';
 import { PageFrame } from './page-frame';
@@ -22,11 +23,11 @@ export class SheetRows {
     // A list longer than its room says so at its foot, as what is read does (OR-9801).
     Scrolled.useCue(list, `${app.state.member}:${page?.id}`);
     if (!page) { return null; }
-    const at = page.list ?? 0;
+    const at = page.list ?? 0, pack = page.inventory && !page.inventory.item;
     return <div className="sheet-menu" {...PageFrame.slot('menu')} data-sheet-page={page.id}>
-      {over}
+      {pack ? <InventoryPage.Board app={app} page={page} /> : over}
       {page.id !== '' && !page.inventory && app.state.view === 'company' && <SheetRows.Asked page={page} />}
-      {!over && at > 0 && <ol ref={list} className="led sheet-list" data-list aria-label={page.ask}>{page.rows.slice(0, at).map(c =>
+      {!pack && !over && at > 0 && <ol ref={list} className="led sheet-list" data-list aria-label={page.ask}>{page.rows.slice(0, at).map(c =>
         <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>}
       <ol className="led" aria-label="What can be done">{page.rows.slice(at).map(c =>
         <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>
@@ -52,22 +53,35 @@ export class SheetRows {
     const here = party.find(p => p.id === app.state.member) ?? party[0];
     return <nav {...PageFrame.slot('rail')} className="members roster" aria-label="The company">{rail.map(c => {
       const x = party.find(p => p.id === c.id);
-      return <Act.View key={c.id} choice={c} draw={Act.draw(app)} variant="glyph" said={`${c.label}, ${c.note ?? ''}`}
+      return <Act.View key={c.id} choice={c} draw={Act.draw(app)} variant="glyph" said={[c.label, c.note, x && `${x.hp} of ${x.maxHp} hit points`].filter(Boolean).join(', ')}
         className={`member${c.id === here?.id ? ' here' : ''}`}>
         {x?.likeness ? <CharacterPage.Likeness frame={x.likeness} className="face" />
           : <span className="face initial" aria-hidden="true">{c.label.charAt(0)}</span>}
-        <span className="n">{c.label}</span></Act.View>;
+        <span className="n">{c.label}</span>
+        {x && <span className="member-hp">{x.hp} / {x.maxHp} HP</span>}</Act.View>;
     })}</nav>;
   }
   // What a row of a sheet does that is the client's own to do: a page of the sheet turned to, an entry of the
   // encyclopedia opened over it, a card's whole picture. Whether it was one of these.
   static take(app: ReaderApp, c: Choice): boolean {
     const page = SheetMenu.turned(c.command), [, kind, at = ''] = /^(read|whole):(.+)$/.exec(c.command ?? '') ?? [];
-    if (page !== undefined) { app.setState({ sheet: page, cursor: 0 }); }
+    if (page !== undefined) { SheetRows.turn(app, page); }
     else if (kind === 'read') { app.setState({ entry: at }); }
     else if (kind === 'whole') { SheetRows.whole(app, at); }
     else { return false; }
     return true;
+  }
+  // Put the item back in the player's hand when the inventory board comes back into view.
+  static turn(app: ReaderApp, sheet: string) {
+    const from = app.menu.page, item = from?.back === sheet && from.inventory?.item === from.of ? from.of : undefined;
+    app.setState({ view: app.state.view, sheet, cursor: 0 }, () => {
+      if (!item || app.state.sheet !== sheet) { return; }
+      const cursor = app.menu.choices.findIndex(c => c.id === item);
+      const tile = document.querySelector<HTMLElement>(`.pack-scroll [data-choice="${CSS.escape(item)}"]`);
+      if (cursor >= 0 && tile) {
+        app.setState({ cursor }); tile.focus({ preventScroll: true }); tile.scrollIntoView({ block: 'nearest' });
+      }
+    });
   }
   // A card carried, its picture over the whole screen (OR-8188).
   private static whole(app: ReaderApp, id: string) {

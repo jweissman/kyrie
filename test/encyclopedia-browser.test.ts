@@ -95,6 +95,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       expect((await first.innerText()).trim().toLowerCase()).toBe('battleaxe');
       await first.click();
       expect(new URL(page.url()).searchParams.get('entry')).toBe('item-battleaxe');
+      await page.goto(`file://${join(site, 'encyclopedia', 'arms.html')}`);
+      await page.getByRole('searchbox', { name: 'Search chapter' }).fill('battleaxe');
+      await page.locator('#chapter-results a').first().click();
+      const turn = page.locator('.page-turns a').first(), target = await turn.getAttribute('href');
+      await turn.click();
+      expect(new URL(page.url()).search).toBe(target!);
+      await page.getByRole('link', { name: 'Back to results' }).click();
+      expect(await page.locator('#find').inputValue()).toBe('battleaxe');
+      expect(await page.locator('#chapter-results a').first().innerText()).toMatch(/battleaxe/i);
     } finally { await page.close(); }
   }, 30000);
 

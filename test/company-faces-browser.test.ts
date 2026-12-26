@@ -42,10 +42,10 @@ class Frames {
         ? [`${at}: the company's row is ${getComputedStyle(roster).position}`] : [];
       // Across the top of the page, above the frame's columns
       // (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28)).
-      const frame = box(document.querySelector('.character .sheet-frame')!), nav = roster ? box(roster) : undefined;
+      const frame = box(document.querySelector('.character .member-profile')!), nav = roster ? box(roster) : undefined;
       if (nav && nav.bottom > frame.top + 0.5) { floating.push(`${at}: not above the frame`); }
       const words = [...document.querySelectorAll(
-        '.character :is(.who-is, .values, .saves, .sheet-frame, .gauges, .development, .progress)')];
+        '.character :is(.who-is, .values, .saves, .member-profile, .gauges, .development, .progress)')];
       const over = !nav ? [] : words.filter(w => {
         const b = box(w);
         return b.width > 0 && b.left < nav.right - 0.5 && b.right > nav.left + 0.5 && b.top < nav.bottom - 0.5

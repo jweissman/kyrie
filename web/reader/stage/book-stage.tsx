@@ -33,12 +33,12 @@ export class BookStage {
     const cards = app.state.view === 'journal' && app.menu.page?.id === '';
     // What is read says at its foot where there is more of it (OR-9801).
     const read = useRef<HTMLDivElement>(null);
-    const inventory = app.menu.page?.inventory;
-    const reading = [app.state.view, app.state.member, inventory && (inventory.item ?? 'carries')].join(':');
+    const page = app.menu.page, inventory = page?.inventory, pack = inventory && !inventory.item;
+    const reading = [app.state.view, app.state.member, page?.study, inventory && (inventory.item ?? 'carries')].join(':');
     Scrolled.useCue(read, reading);
     return (
       <div className="book-frame" id="page" {...folio ? { 'data-theme': folio } : {}}
-        {...map ? {} : { 'data-sheet': cards ? 'cards' : inventory ? 'inventory' : 'read' }}>
+        {...map ? {} : { 'data-sheet': cards ? 'cards' : pack ? 'pack' : inventory ? 'inventory' : page?.study ?? 'read' }}>
         <header className="book-head" {...PageFrame.slot('header')}>
           {/* Where the company is, said over what is read; the way back to it is the menu's last row (SheetMenu.scene,
               OR-8545). The country's map, which has no menu of rows, keeps its own word back. */}
@@ -51,12 +51,12 @@ export class BookStage {
             data-action="country" onClick={() => toCountry(true)}>The country</button></nav>}
         </header>
         {!map && <SheetRows.Roster app={app} />}
-        <div key={reading} ref={read} className={folio ? 'book folio-leaf' : 'book'} {...PageFrame.slot('narrative')}>
+        {!pack && <div key={reading} ref={read} className={folio ? 'book folio-leaf' : 'book'} {...PageFrame.slot('narrative')}>
           <div className={map ? 'book-page map-page' : 'book-page folio-sheet'}>
             {!map ? <Sheet.View app={app} /> : plan
               ? <PlanView.View screen={frame.screen} /> : <MapView.View app={app} screen={frame.screen} />}
           </div>
-        </div>
+        </div>}
         {!map && <SheetRows.View app={app} {...cards ? { over: <Sheet.Cards app={app} frame={frame} /> } : {}} />}
       </div>
     );

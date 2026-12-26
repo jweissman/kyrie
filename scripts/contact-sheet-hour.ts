@@ -63,7 +63,7 @@ export class SheetHour {
       // From the pack, a thing's entry in the encyclopedia, opened over the game (EncyclopediaOverlay), then put away.
       const entry = '.sheet-menu [data-choice^="entry:"]';
       if (key === 'i' && !cam.broken) {
-        await cam.step('pack-thing', 'A thing carried, chosen from the menu', () => d.click('.sheet-list .choice-row >> nth=0'));
+        await cam.step('pack-thing', 'A thing carried, chosen from the menu', () => d.click('.gear-choice >> nth=0'));
       }
       if (key === 'i' && !cam.broken && await page.locator(entry).count()) {
         await cam.step('encyclopedia-entry', 'The encyclopedia over the game: a thing\'s entry', async () => {

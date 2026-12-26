@@ -25,6 +25,7 @@ export class SheetEncyclopedia {
     ['weapons', 'arms.html#weapons', 'The encyclopedia: the weapons, each variant under its base'],
     ['wonders', 'wonders.html', 'The encyclopedia: the wonders, by their kinds'],
     ['wonder', 'wonders.html?entry=wonder-celestial-observatory', 'The encyclopedia: a wonder, read on its own'],
+    ['index-results', 'arms.html', 'The chapter index opens a named weapon'],
     ['weapon', 'arms.html?entry=item-battleaxe', 'The encyclopedia: a weapon, read on its own'],
     ['people', 'peoples.html?entry=species-locatah', 'The encyclopedia: a people met abroad, the Locatah'],
     ['lives', 'lives.html#backgrounds', 'The encyclopedia: the kinds of life, each glyph on its name (OR-9991)'],
@@ -49,9 +50,18 @@ export class SheetEncyclopedia {
         if (href.includes('?entry=')) {
           await page.locator('main article h1').waitFor();
         }
+        if (id === 'index-results') {
+          await page.locator('#find').fill('battleaxe');
+          await page.locator('#chapter-results a').first().click();
+          await page.locator('.page-turns a').first().click();
+          await page.getByRole('link', { name: 'Back to results' }).click();
+          if (await page.locator('#find').inputValue() !== 'battleaxe') { throw new Error('Search lost on return'); }
+        }
         const hover = SheetEncyclopedia.hovered[id];
         if (hover) { await page.locator(hover).first().hover(); await page.locator('#peek:not([hidden])').waitFor(); }
         await page.evaluate(() => document.fonts.ready);
+        const spill = await page.locator('.leaf').evaluate(el => el.scrollWidth - el.clientWidth);
+        if (spill > 1) { throw new Error(`${href} extends ${spill}px beyond the leaf`); }
       });
     }
     await page.close();
