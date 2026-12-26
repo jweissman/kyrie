@@ -1,5 +1,6 @@
 {
  "outputs": [
+    {"path":"data/catalog/items/implements.generated.json","producer":"scripts/generation-implements.ts","when":"install"},
     {"path":"data/catalog/orsino/abilities.json","producer":"scripts/orsino-catalog-build.ts","when":"install"},
     {"path":"data/catalog/orsino/backgrounds.json","producer":"scripts/orsino-catalog-build.ts","when":"install"},
     {"path":"data/catalog/orsino/blessings.json","producer":"scripts/orsino-catalog-build.ts","when":"install"},

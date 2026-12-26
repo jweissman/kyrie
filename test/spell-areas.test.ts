@@ -73,6 +73,19 @@ describe('spells that stay in a battle zone', () => {
     };
     expect(run()).toEqual(run());
   });
+  it('halves only the successful defender’s fire damage on the cast and the following round', () => {
+    const b = fight('incendiary_cloud', [ally(), { ...foe(), level: 20, dexterity: 20 }]);
+    advance(b);
+    const fire = b.record.flatMap(e => e.type === 'damage' && e.damageType === 'fire' ? [e] : []);
+    expect(fire.map(e => [e.target, !!e.modifiers?.halfSave])).toEqual([
+      ['ally', false], ['foe', true], ['ally', false], ['foe', true]
+    ]);
+    for (const hit of fire) {
+      expect(hit.rolled).toBeGreaterThanOrEqual(4);
+      expect(hit.rolled).toBeLessThanOrEqual(24);
+      expect(hit.amount).toBe(hit.target === 'foe' ? Math.floor(hit.rolled / 2) : hit.rolled);
+    }
+  });
   it('gives both traditions the same cloud with their own slot and clock', () => {
     for (const id of ['fog_cloud', 'fog_cloud_ocean', 'acid_fog', 'acid_fog_ocean']) {
       const b = fight(id, [foe(), bow()]);
