@@ -78,6 +78,9 @@ describe('remote play authentication', () => {
         expect(JSON.stringify(tool.inputSchema)).not.toMatch(/\\\\[pP]\{/);
       }
       for (const name of ['catalog', 'command', 'inspect', 'teleplay']) { expect(names).toContain(name); }
+      const guide = registry.narration as string[];
+      expect(guide.length).toBeGreaterThan(0);
+      for (const line of guide) { expect(client.getInstructions()).toContain(line); }
       const called = await client.callTool({ name: 'capabilities', arguments: {} });
       expect(called.isError).not.toBe(true);
       expect(called.structuredContent).toMatchObject({ version: 1 });

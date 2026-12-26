@@ -1,5 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
+import { PlayNarration } from './play-narration';
 import { PlayRegistry, type PlayOperation } from './play-registry';
 import type { PlayService, ServiceAccess } from './play-service';
 
@@ -14,7 +15,8 @@ export class PlayMcp {
     return transport.handleRequest(request);
   }
   private server(access: ServiceAccess): McpServer {
-    const server = new McpServer({ name: 'kyrie-play', version: '0.1.0' }, { maxToolInputElements: 200 });
+    const server = new McpServer({ name: 'kyrie-play', version: '0.1.0' }, { maxToolInputElements: 200,
+      instructions: PlayNarration.instructions() });
     for (const tool of PlayRegistry.for(access)) { this.tool(server, access, tool); }
     return server;
   }

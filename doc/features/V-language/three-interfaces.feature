@@ -4,6 +4,12 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Player, author and procedural agent meeting one authoritative fiction
 
+  Scenario: A model that connects reads how to narrate, at the handshake and in capabilities
+    Spec: test/play-service-mcp.test.ts
+    In: remote play authentication
+    Test: rejects anonymous play and supports MCP discovery and invocation over Streamable HTTP
+    Sources: the owner, 26 December (asks/2026-12-26-narrator-guide.md); DR-468
+
   @OR-8136 @P2 @requirement
   Scenario: Minimal Studio: from a scene on the page to its source line, edited, linted and replayed
     Wanted: On the page in a dev mode each line and row carries its source (bound identity's file and line, OR-7968); open

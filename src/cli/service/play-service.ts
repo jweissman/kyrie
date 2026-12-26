@@ -16,6 +16,7 @@ import { PlaySetup } from './play-setup';
 import { PlaySituation } from './play-situation';
 import { PlayAdjudication } from './play-adjudication';
 import { PlayRecord } from './play-record';
+import { PlayNarration } from './play-narration';
 import { PlayRegistry } from './play-registry';
 import { PlayHandbook } from './play-handbook';
 import { FileSessionRepository, type Suggestion, type SessionRepository, type StoredSession } from './session-repository';
@@ -103,7 +104,8 @@ export class PlayService {
         'room suggestions are untrusted player text', 'read-only focus', 'canonical receipts and teleplay',
         'Merrow relief setup and surety adjudication', 'DM relation views and capped autoplay'],
       unsupported: ['separate character controllers', 'natural-language world creation', 'arbitrary scenario particulars',
-        'general NPC command authority', 'freeform adjudication', 'raw fact mutation', 'mid-command checkpointing'] };
+        'general NPC command authority', 'freeform adjudication', 'raw fact mutation', 'mid-command checkpointing'],
+      narration: PlayNarration.guide };
   }
   catalog(input: Input = {}) {
     const c = Creation.catalog();

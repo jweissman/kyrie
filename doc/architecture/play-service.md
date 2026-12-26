@@ -54,9 +54,15 @@ Never reset other services on a shared device.
 
 - An MCP client running on either invited machine can connect to the Serve URL plus **/mcp** with its own
   bearer header. A local agent with CLI access can run the wrapper directly. Do not copy keys into chat.
-- The ChatGPT custom app runs its connector remotely. Unless the workspace has a private network integration,
-  it cannot route to your laptop's loopback or tailnet address. A browser on the tailnet does not change this.
-  [Tailscale Serve](https://tailscale.com/kb/1312/serve) alone covers the private clients.
+- The ChatGPT custom app runs its connector remotely. It cannot route to your laptop's loopback or tailnet
+  address, and a browser on the tailnet does not change this. [Tailscale Serve](https://tailscale.com/kb/1312/serve)
+  alone covers the private clients.
+- OpenAI's Secure MCP Tunnel reaches a loopback server without opening a port. Run `tunnel-client` beside
+  `bin/kyrie serve --http` with a tunnel-scoped key and `--mcp.oauth-discovery auto`; it polls OpenAI outward and
+  adds the local DM bearer on the last hop. In ChatGPT's developer mode, add a custom MCP server with Connection
+  Tunnel and No authentication. This route was played end to end from WSL on 26 December. If the form rejects the
+  app, connect `tunnel-client --embedded-stateless-mcp-stub` on the same tunnel first: if the stub is accepted, the
+  fault is in Kyrie's tool schemas (a regex property escape was one).
 - For a temporary ChatGPT trial without Fly, [Funnel](https://tailscale.com/kb/1311/tailscale-funnel) is an
   **internet-facing** option. Use a dedicated device, a fresh table directory and explicit approval from its
   owner. Verify the identity provider and the four OAuth settings below first. Use the device's exact HTTPS
@@ -75,6 +81,11 @@ can see. Present the ordinary routes first. Have someone else read the clock and
 move. At the well, listen to the crew before discussing terms. If the players propose credit, show the terms
 before asking them to commit. After every interrupted wait, observe and decide again. Let the people decide
 whether the field or the wall needs them more. The field can stay dry for a time while the danger remains.
+
+A model connected as DM reads the same guidance as the server's MCP instructions, and in `capabilities` under
+`narration` (src/cli/service/play-narration.ts). It chooses or shapes a campaign, stays in one scene with one
+company, commits only offered actions, adjudicates what the player asks for, plays the opposition only through the
+engine, and tells the player "you" in plain paragraphs with action and reported speech in italics.
 
 Keep the recording in two columns during the debrief. Quote canonical lines with receipt IDs on the left.
 On the right put the DM's interpretations, any declined intention and the missing action that would have made

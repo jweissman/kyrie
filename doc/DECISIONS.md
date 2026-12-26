@@ -2639,6 +2639,17 @@ The lead's calls, which can be taken back:
 - **A second setting's story of the same kind** waits for the first two mends and the two rooms.
 Source: asks/2026-12-26-homecoming-and-two-rooms.md. Adds to: DR-437, DR-439, DR-433. Capability: I-play/gold-thread.feature.
 
+### DR-468 · A model that connects is taught to narrate before it plays: one guide, sent at the handshake and in capabilities · 2026-12-26 · active
+
+"It could be good to have narrator styles described so there's a consistent gloss when chatbots connect. 'Learn how to narrate' somehow as part of their onboarding trail." The owner's points: choose or design an interesting campaign; stay within a scene and a character; invent no actions once the game has started, but adjudicate the player's own; play a strategic adversary without narrativizing; the player is always "you", in-world, an adventuring band, with italics for direct action and indirect speech and simple formatting otherwise.
+
+The lead's calls, which can be taken back:
+
+- **One guide, two channels.** It lives in src/cli/service/play-narration.ts. It is sent as the MCP server's instructions at the handshake, and returned by `capabilities` as `narration`, so the CLI, the HTTP API and MCP read the same words. It is not a separate tool: a model that never calls one would never read it.
+- **Each point is bounded by what the tools can do.** "Design" a campaign means shaping one from a world seed, a drafted character and a private situation; natural-language world creation is still unsupported. To adjudicate, the model names the offered action nearest the player's request, proposes an adjudication where one applies, or says plainly that it cannot be done yet; freeform adjudication is not offered. The adversary is played as choosing which threat to bring forward, never as moves the engine did not make.
+- **Instructions do not cure fictionalizing.** They narrow it, but a model will still fill a thin observation. The lasting cure is the engine's: observations and receipts rich enough to retell (DR-120's typed consequences), and an adjudication path wide enough that a player's request reaches the world rather than the prose (DR-045). A teleplay checked against its receipts can then measure how often the narrator outruns the record.
+Source: asks/2026-12-26-narrator-guide.md. Adds to: DR-045, DR-283. Capability: V-language/three-interfaces.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

@@ -26,7 +26,7 @@ export class PlayRegistry {
       inputSchema: PlayAdjudication.proposal },
     { permission: 'dm', name: 'adjudicate', description: 'After agreeing the terms, repeat the original proposal arguments with proposalId and a fresh requestId. Rolls once and commits through the campaign.',
       inputSchema: PlayAdjudication.resolution, mutates: true },
-    { name: 'capabilities', description: 'Read the play service capabilities and explicit limitations.',
+    { name: 'capabilities', description: 'Read first: the play service capabilities, explicit limitations and how to narrate.',
       inputSchema: z.strictObject({ schemas: z.boolean().optional() }) },
     { name: 'catalog', description: 'List supported campaigns and rules-valid character choices.',
       inputSchema: z.strictObject({ category: z.enum(['campaigns', 'ancestries', 'callings', 'backgrounds', 'perks',
