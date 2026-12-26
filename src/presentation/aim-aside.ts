@@ -22,6 +22,7 @@ import { AimWaits } from './aim-waits';
 import { CompanySenses } from './company-senses';
 import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
+import { WaysRound } from './ways-round';
 import { AimDemand } from './aim-demand';
 import { AimHurt } from './aim-hurt';
 import { AimStand, type Standing } from './aim-stand'; import { WaysOfAim } from './ways-of-aim';
@@ -275,7 +276,9 @@ export class AimAside {
         return { room: room!, keeper, step: at };
       }
     }
-    return undefined;
+    // Or open country on the only way there, where the company would be stopped.
+    return [...step].filter(to => to !== here)
+      .flatMap(to => WaysRound.stopped(campaign, Itineraries.plan(campaign, to)) ?? [])[0];
   }
   // Whether the lead's step lies across the hex with no map carried (KnownWays.unmapped), the lead's ruling on OR-8741
   // (19 December: unmapped is the lead's step's, never a row the aims pass by), where the company was told it lies
