@@ -473,6 +473,18 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
    47 and 51 differ from the walk installed whole, as before. Against main (interleaved, warm, quickest of three): to
    the first frame 3017 -> 2991 ms, taken up between frames 1210 -> 680, the first act pressed at once 4390 -> 3808
    (the walk whole, to its first act, 3400-3531).
+22. **The press before the batch** (26 December, press-1226; OR-9363). What waited through the first frame need not be
+   taken up before a command that asks nothing of it. PendingPlacements.first says which: an act done where the company
+   stands, none of the batch there, over within the life's first hour. TakingUp.before lets it through, in every client
+   alike, and the batch is then taken up as one taken up late is, caught up through the watches it waited. It stays one
+   batch: split by where its stories stand, a press into the green took 8 of a1's 11 and paid 0.3 to 0.5 s more after
+   it. Two bounds were found by trying. A wait for the dark comes out otherwise (who travels the roads by then), so the
+   first hour is the limit; and a way gone by met someone in the adit whose painting changed once the town's people were
+   in the world (test/lazy-placements-s0), since a story that waits only through the first frame is painted in the
+   world's order, not after everyone (PendingPlacements.mayWait). Painted last, a way could go first as well, at the
+   price of the town's people being painted from a share of the paintings. On a1 a toll's price in two towns further on
+   is written a watch later than with the batch first, and the world is then the same.
+   The page gives the batch up at its next module for such a press, and has to turn its loop to hear one at all.
 
 ## Restoring the lists of deferred placements (r5, OR-7850)
 

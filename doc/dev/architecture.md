@@ -244,7 +244,8 @@ The path through the session:
 command(given)
   ├─ before = PlayerView.seen(campaign)            (unless quiet)
   ├─ CommandCarrier.carried                        src/session/command-carrier.ts
-  │    ├─ take up what the world held back first   (soon(): PendingPlacements)
+  │    ├─ take up what the world held back first   (TakingUp.before; one done where the company stands, in the
+  │    │                                            life's first hour, goes before it: PendingPlacements.first)
   │    ├─ travel:<place>  → Travel.go, leg by leg  (each leg is a command again, movement {leg})
   │    ├─ follow:, focus:, take-up:  → the session's own steps, no world act
   │    └─ anything else   → resolve the act, then performing()

@@ -99,10 +99,11 @@ describe('the golden walk held back and whole', () => {
     }
   }, 300000);
   // What is near held through the first frame too (OR-7850), as the page begins a life: its first frame reads none of
-  // it, and it is taken up by the session's own step before the first command (the page's between frames), in the
-  // world's order; the walk the same life, what the company could know at every step and its record byte for byte.
-  // Its people are painted after everyone else, as a far placement's (PendingPlacements.mayWait), so the faces are
-  // its own, and no one's changes on the way. With them the first town's goings-on (the pans, the sea-gate, the
+  // it, and it is taken up by the session's own step before the first command that may not go before it
+  // (PendingPlacements.first, OR-9363: here the third, the way down to someone not yet met), in the world's order (the
+  // page's between frames); the walk the same life, what the company could know at every step and its record byte for
+  // byte. Its people are painted after everyone else, as a far placement's (PendingPlacements.mayWait), so the faces
+  // are its own, and no one's changes on the way. With them the first town's goings-on (the pans, the sea-gate, the
   // evening, the shore) and the raiders' hold, which wait only through the first frame (LazyUnit.frame), their
   // tellers apart. The howe and the arcology wait on past the first act to the day their first hook may fire
   // (ScenarioManifest.due, OR-9360), or until a place each binds is where the company stands or an act offered goes;
@@ -113,10 +114,12 @@ describe('the golden walk held back and whole', () => {
     const near = ['factors', 'iscoedpans', 'iscoedgate', 'iscoedevening', 'iscoedshore', 'den', 'raiders', 'tinker4'],
       due = ['arcology', 'boundhowe', 'price'];
     expect(framed.held).toEqual(expect.arrayContaining([...near, ...due, ...lazy.held]));
-    expect(framed.session.transcript.steps[0]!.command).toBe(`take-up:${near.join(',')}`);
+    const steps = framed.session.transcript.steps.map(s => s.command), taking = steps.findIndex(c => c.startsWith('take-up:'));
+    expect([steps.slice(0, taking), steps[taking]]).toEqual([['light_item(region__party_1__torch)',
+      'take_item(adit__bait,region__member_party_1)'], `take-up:${near.join(',')}`]);
     // The howe and the arcology held to their day (OR-9360), each taken up by a step of its own before the command
     // that would read it, the same life.
-    const later = framed.session.transcript.steps.slice(1).map(s => s.command).filter(c => c.startsWith('take-up:'));
+    const later = steps.slice(taking + 1).filter(c => c.startsWith('take-up:'));
     for (const id of due) { expect(later.some(c => c.slice('take-up:'.length).split(',').includes(id))).toBe(true); }
     expect(Object.keys(framed.faces).sort()).toEqual(Object.keys(lazy.faces).sort());
     expect(Object.entries(framed.faces).filter(([, f]) => f.length > 1)).toEqual([]);

@@ -6,6 +6,8 @@ import { Runner } from '../src/cli/runner';
 import { PlayerView } from '../src/presentation/player-view';
 import type { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
+import { EngineHost } from '../web/engine/engine-host';
+import { EngineTakeUp } from '../web/engine/engine-take-up';
 
 // The PL-07 placements in a1 (the lead's decisions of 13 November,
 // doc/architecture/mission-21/rules/placements.md (archived: docs-prune-2026-12-28)):
@@ -48,9 +50,15 @@ describe('the first page of a life in a1', () => {
     const said = new Runner(s).said(), { exits, plan, place, people, things } = ScreenModel.of(s.framed());
     return JSON.stringify({ said, rows: PlayerView.choices(s.campaign), exits, plan, place, people, things });
   };
+  const done = (s: PlaySession) => s.transcript.steps.map(x => x.command.replace(/^(take-up):.*/, '$1'));
+  // A press comes by a message, heard only as the loop turns.
+  const later = () => new Promise(go => { setTimeout(go, 20); });
   const countries = new CountryCache();
   const opened = async () => (await PlayTool.start({ ...PlayTool.parse(['--world', 'a1', '--as', 'human/warrior/Wren',
     '--frame']), countries })).journey.session;
+  // One such life drawn for the presses below, each a copy of it.
+  let life: Promise<PlaySession> | undefined;
+  const begun = async () => (await (life ??= opened())).copy();
   it('has none of the stories one way off made for it, and says what it says once they are', async () => {
     const s = await opened();
     const first = told(s), held = PendingPlacements.held(s.campaign).length;
@@ -64,5 +72,69 @@ describe('the first page of a life in a1', () => {
     const other = await opened(), [to] = ScreenModel.of(other.framed()).exits;
     await other.command({ key: `travel:${to!.destination.id}` });
     expect(other.transcript.steps[0]).toEqual(s.transcript.steps[0]);
+  }, 120000);
+  // What is done on the road in and stays there asks nothing of them (PendingPlacements.first, OR-9363): it is answered
+  // first, and told as it is with them made. The world is then the same as well, but for what a rule of the country's
+  // own answers them with in its next watch: the price a toll puts on a ration in two towns further on.
+  it('answers what is done beside the road before they are made, and the world is the same a command later', async () => {
+    const [soon, late] = [await begun(), await begun()], both = [soon, late], talk = 'talk_to(origin__carter)';
+    const facts = (s: PlaySession) => s.campaign.world.snapshot.relations.map(f => `${f.name}(${f.args.join()})`);
+    await soon.soon();
+    for (const s of both) { await s.command({ key: talk }); }
+    expect([done(soon), done(late)]).toEqual([['take-up', talk], [talk]]);
+    expect(told(late)).toBe(told(soon));
+    await late.soon();
+    expect(told(late)).toBe(told(soon));
+    const has = new Set(facts(late));
+    expect(facts(soon).filter(f => !has.has(f)).sort()).toEqual(['region__s4_toll_priced()', 'region__s5_toll_priced()']);
+    for (const s of both) { await s.command({ key: 'wait' }); }
+    expect([told(late) === told(soon), late.campaign.world.key() === soon.campaign.world.key()]).toEqual([true, true]);
+    // More than one, and an hour waited, for the first hour of the life and no longer; and never the way to the green,
+    // where most of them stand.
+    const [long, going] = [await begun(), await begun()], way = 'go(region__s1_approach_way,region__s1_green)';
+    for (const key of [talk, 'wait_hour', 'wait']) { await long.command({ key }); }
+    await going.command({ key: way });
+    expect([done(long), done(going)]).toEqual([[talk, 'wait_hour', 'take-up', 'wait'], ['take-up', way]]);
+  }, 120000);
+  // The page takes them up as the player reads (EngineTakeUp), and hears a press between one of their modules and the
+  // next: they are given up for such a press, the world put back as it was, and made whole before any other.
+  it('gives them up for such a press while the page is making them, and for no other', async () => {
+    const s = await begun(), up = new EngineTakeUp(() => ({ toward: [] }), () => undefined);
+    const was = [s.campaign.world.key(), told(s)];
+    const taking = up.soon(s);
+    await later();
+    await up.yieldTo('wait_hour');
+    expect([await taking, s.holding(), s.campaign.world.key(), told(s)]).toEqual([false, true, ...was]);
+  }, 120000);
+  const hosted = async () => {
+    const s = await begun(), host = new EngineHost(() => undefined);
+    host.adopt(s);
+    await later();
+    expect([s.acting, done(s)]).toEqual([true, []]);
+    return { s, host };
+  };
+  it('answers such a press first on the page, and begins them again after it', async () => {
+    const way = 'go(region__s1_approach_way,region__s1_green)', pressed = [];
+    for (const command of ['wait_hour', way]) {
+      const { s, host } = await hosted();
+      await host.handle({ kind: 'perform', command });
+      const first = done(s);
+      await later();
+      await host.handle({ kind: 'idle' });
+      pressed.push([first, done(s)]);
+    }
+    expect(pressed).toEqual([[['wait_hour'], ['wait_hour', 'take-up']], [['take-up', way], ['take-up', way]]]);
+  }, 120000);
+  // Between two of their modules the world stands half made: what else the page asks of it then, and a keep, wait.
+  it('reads nothing of the world for the page while they are being made', async () => {
+    const { s, host } = await hosted(), read: boolean[] = [], keeping = s.keeping.bind(s);
+    s.keeping = (...a) => { read.push(s.acting); return keeping(...a); };
+    EngineHost.keeps = true;
+    try {
+      const asked = (['lens', 'receipts', 'unbind'] as const).map(kind => host.handle({ kind }));
+      await Promise.all(asked.slice(1).map(x => x.then(() => read.push(s.acting))));
+      await later();
+    } finally { EngineHost.keeps = false; }
+    expect([read.length > 2, read.includes(true), done(s)]).toEqual([true, false, ['take-up']]);
   }, 120000);
 });

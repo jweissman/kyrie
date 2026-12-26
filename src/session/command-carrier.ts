@@ -15,11 +15,11 @@ export type CombatController = (battle: Battle) => Promise<Command>;
 // with the row's id as its key (CommandCoordinator, OR-8696).
 export type Known = string | { act: string };
 // What the carrier works with of the session (PlaySession), given to it rather than reached for: its campaign, what the
-// world held through the first frame taken up first (soon), the one way it does a command once resolved (performed),
+// world held back taken up first where it must be (before), the one way it does a command once resolved (performed),
 // and where it keeps the journey last set out on (journeyed; given none, that journey is over).
 export interface Carrying {
   campaign: Campaign;
-  soon(): Promise<void>;
+  before(command: string): Promise<void>;
   performed(command: string, controller: CombatController, id?: Known): Promise<CampaignEvent>;
   journeyed(done?: Journeyed): void;
 }
@@ -34,7 +34,7 @@ export class CommandCarrier {
   }
   static async carried(s: Carrying, given: Given, controller: CombatController): Promise<CampaignEvent> {
     const { key: command, movement = 'local' } = given;
-    if (!CommandCarrier.taking(command)) { await s.soon(); }
+    if (!CommandCarrier.taking(command)) { await s.before(given.act ?? command); }
     if (command.startsWith('travel:')) { return this.journey(s, command.slice('travel:'.length), controller); }
     if (command.startsWith('dream:') || command.startsWith('follow:') || Focusing.is(command) || CommandCarrier.taking(command)) {
       return s.performed(command, controller);
