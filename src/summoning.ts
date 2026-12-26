@@ -45,7 +45,8 @@ export class Summoning {
     const rounds = effect.duration === undefined ? undefined : Lasting.laid(effect.duration, expressions,
       Effecting.given.context(owner, context.castingLevel));
     if (rounds === 0) { return; }
-    const count = effect.amount ? Math.max(0, expressions.amount(effect.amount, Summoning.values(owner))) : 1;
+    const count = effect.amount ? Math.max(0, expressions.amount(effect.amount,
+      Effecting.given.context(owner, context.castingLevel))) : 1;
     for (let i = 0; i < count; i++) {
       const pool = Summoning.pool(effect, owner);
       const drawn = pool[pool.length > 1 ? expressions.number(`1d${pool.length}`) - 1 : 0]!;
@@ -128,9 +129,5 @@ export class Summoning {
     let n = context.fighters.length;
     while (had.has(`summon-${n}-${context.turn}`)) { n++; }
     return `summon-${n}-${context.turn}`;
-  }
-  private static values(owner: Fighter): Record<string, number> {
-    return { level: owner.level, strength: owner.strength, dexterity: owner.dexterity, constitution: owner.constitution,
-      intelligence: owner.intelligence, wisdom: owner.wisdom, charisma: owner.charisma };
   }
 }

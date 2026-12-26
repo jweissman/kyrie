@@ -34,8 +34,11 @@ export class CompoundEffects {
     const candidates = aimed ? Targeting.candidates(aimed.target, actor, options.context.fighters) : [];
     // An area it casts is let loose where this one is aimed (a scroll of fireball read at the foe's rear).
     const loose = Positions.area(inner) ? target.id : actor.id;
-    const chosen = !aimed ? loose : candidates.some(c => c.id === target.id) ? target.id : candidates[0]?.id;
+    const recipient = candidates.find(c => c.id === target.id) ?? candidates[0];
+    const chosen = !aimed ? loose : recipient?.id;
     if (!chosen) { return false; }
+    // An incidental spell such as a randomly drawn Flare can find its victim already immune to another dose.
+    if (aimed && recipient && inner.effects.length === 1 && !Targeting.eligible(aimed, recipient)) { return false; }
     const castingLevel = effect.castingLevel ?? options.context.castingLevel;
     const result = AbilityUse.perform(inner, chosen, options.expressions, {
       ...options.context, ...castingLevel === undefined ? {} : { castingLevel }, free: true

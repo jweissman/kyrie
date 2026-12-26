@@ -1,0 +1,1 @@
+For every arcane school, please have a subagent with an eye for low-hanging correctness fixes go through each spell *possibly* including engine changes but ideally just changing some numbers or adding an effect

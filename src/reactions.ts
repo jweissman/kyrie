@@ -1,5 +1,6 @@
 import { AbilityUse } from './ability-use';
 import { Effects, type EffectContext } from './effects';
+import { Positions } from './rules/positions';
 import { Targeting } from './rules/targeting';
 import type { ArenaAbility, Effect } from 'kyr-lang';
 import type { Fighter } from './model';
@@ -47,7 +48,8 @@ export class Reactions {
   // After a spell: the caster's own onOffensiveCasting, then what the other side answers to casting.
   static cast(ability: ArenaAbility, actor: Fighter | undefined, context: EffectContext) {
     if (!actor || !ability.spell) { return; }
-    const offensive = ability.effects.some(e => ['enemy', 'enemies', 'random enemy', 'random enemies'].includes(e.target));
+    const offensive = ability.effects.some(e => ['enemy', 'enemies', 'random enemy', 'random enemies'].includes(e.target)
+      || e.target === 'all' && !!Positions.area(ability));
     if (offensive) {
       AbilityUse.hooks(actor, 'onOffensiveCasting', actor, context);
       Reactions.provoke(actor, () => ['onEnemyOffensiveCasting'], context);

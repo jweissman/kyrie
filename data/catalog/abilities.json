@@ -1,14 +1,378 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "cathexis": {
+      "name": "Cathexis",
+      "kind": "spell",
+      "description": "Drain the life force from multiple enemies to heal yourself.",
+      "effects": [{"kind": "drain", "amount": {"kind": "deem", "expression": "4d6 + #castingLevel"}, "damageType": "true", "target": "enemies", "onResist": "half"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "necromancy"},
+      "resist": {"kind": "magic", "difficulty": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:cathexis", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "chill_blood": {
+      "name": "Chill Blood",
+      "kind": "spell",
+      "description": "Deal 3d3 cold damage plus one per two caster levels on a melee touch. Reflex prevents three rounds of slowness.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d3+floor(#castingLevel/2)"}, "damageType": "cold", "target": "enemy", "touch": "melee", "triggers": false},
+        {"kind": "apply", "status": "slow", "duration": 3, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "necromancy"},
+      "source": {"orsino": "arcaneSpell:chill_blood", "fidelity": "adapted", "notes": "The melee touch must land before the save against slowness."}
+    },
+    "dismal_ray": {
+      "name": "Dismal Ray",
+      "kind": "spell",
+      "description": "Deal 3d6 necrotic damage with a ray. Fortitude prevents weakness. A weakened victim must save against despair.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "necrotic", "target": "enemy", "touch": "ranged", "triggers": false},
+        {"kind": "apply", "status": "weakened", "duration": 3, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}},
+        {"kind": "apply", "status": "despair", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "necromancy"},
+      "source": {"orsino": "arcaneSpell:dismal_ray", "fidelity": "adapted", "notes": "The ray must land before the saves against weakness and despair."}
+    },
+    "distraction": {
+      "name": "Distraction",
+      "kind": "spell",
+      "description": "One foe loses 1 on attacks and damage and 5 evasion for 3 rounds. Will negates.",
+      "effects": [{"kind": "apply", "status": "distracted", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "enchantment"},
+      "source": {"orsino": "arcaneSpell:distraction", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "drench": {
+      "name": "Drench",
+      "kind": "spell",
+      "description": "Soak one foe for three rounds. It takes −2 on attacks and becomes vulnerable to cold and lightning. Reflex negates.",
+      "effects": [{"kind": "apply", "status": "drenched", "duration": 3, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "transmutation"},
+      "source": {"orsino": "arcaneSpell:drench", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "electric_arc": {
+      "name": "Electric Arc",
+      "kind": "spell",
+      "description": "An arc of electricity jumps to multiple targets.",
+      "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "2d8"}, "damageType": "lightning", "target": "enemy", "onResist": "half", "chain": {"count": {"kind": "deem", "expression": "1+floor(#castingLevel/2)"}, "ratio": 0.5}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "evocation"},
+      "resist": {"kind": "magic", "difficulty": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:electric_arc", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "greater_contagion": {
+      "name": "Greater Contagion",
+      "kind": "spell",
+      "description": "Infect multiple enemies with a deadly disease that worsens rapidly.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "5d6 + #castingLevel"}, "damageType": "necrotic", "target": "enemies", "onResist": "half"},
+        {"kind": "apply", "status": "disease", "duration": 3, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "necromancy"},
+      "resist": {"kind": "magic", "difficulty": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:greater_contagion", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "greater_distraction": {
+      "name": "Greater Distraction",
+      "kind": "spell",
+      "description": "Each foe loses 2 on attacks and damage and 10 evasion for 7 rounds. Will negates.",
+      "effects": [{"kind": "apply", "status": "major_distracted", "duration": 7, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "enchantment"},
+      "source": {"orsino": "arcaneSpell:greater_distraction", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "hex": {
+      "name": "Hex",
+      "kind": "spell",
+      "description": "Curse an enemy, causing misfortune.",
+      "effects": [{"kind": "apply", "status": "hexed", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "necromancy"},
+      "source": {"orsino": "arcaneSpell:hex", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "major_weakness": {
+      "name": "Major Weakness",
+      "kind": "spell",
+      "description": "Greatly reduce an enemy's damage output.",
+      "effects": [{"kind": "apply", "status": "major_weakened", "duration": 3, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "necromancy"},
+      "source": {"orsino": "arcaneSpell:major_weakness", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "mass_confuse": {
+      "name": "Mass Confusion",
+      "kind": "spell",
+      "description": "Confuse multiple enemies, causing them to act randomly.",
+      "effects": [{"kind": "apply", "status": "confused", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "illusion"},
+      "source": {"orsino": "arcaneSpell:mass_confuse", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "mass_distraction": {
+      "name": "Major Distraction",
+      "kind": "spell",
+      "description": "Each foe loses 1 on attacks and damage and 5 evasion for 5 rounds. Will negates.",
+      "effects": [{"kind": "apply", "status": "distracted", "duration": 5, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 6, "school": "enchantment"},
+      "source": {"orsino": "arcaneSpell:mass_distraction", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "mass_weakness": {
+      "name": "Mass Weakness",
+      "kind": "spell",
+      "description": "Reduce the damage output of multiple enemies.",
+      "effects": [{"kind": "apply", "status": "weakened", "duration": 3, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 6, "school": "necromancy"},
+      "source": {"orsino": "arcaneSpell:mass_weakness", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "minor_distract": {
+      "name": "Minor Distraction",
+      "kind": "spell",
+      "description": "One foe loses 1 on attacks and damage and 5 evasion for 1 round. Will negates.",
+      "effects": [{"kind": "apply", "status": "distracted", "duration": 1, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 0, "school": "enchantment"},
+      "source": {"orsino": "arcaneSpell:minor_distract", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "pain": {
+      "name": "Pain",
+      "kind": "spell",
+      "description": "Inflict intense pain on an enemy, causing ongoing damage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "2d6"}, "damageType": "psychic", "target": "enemy", "onResist": "half"},
+        {"kind": "apply", "status": "agony", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "necromancy"},
+      "resist": {"kind": "magic", "difficulty": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:pain", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "pestilence": {
+      "name": "Pestilence",
+      "kind": "spell",
+      "description": "Unleash a deadly plague upon all enemies.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "2d6"}, "damageType": "necrotic", "target": "enemies", "onResist": "half"},
+        {"kind": "apply", "status": "disease", "duration": 3, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 5, "school": "necromancy"},
+      "resist": {"kind": "magic", "difficulty": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:pestilence", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "poison_cloud": {
+      "name": "Poison Cloud",
+      "kind": "spell",
+      "description": "Poison everyone in the burst for 3d4 damage plus one per level. Fortitude halves damage.",
+      "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "3d4+#castingLevel"}, "damageType": "poison", "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}, "triggers": false}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 5, "school": "conjuration"},
+      "source": {"orsino": "arcaneSpell:poison_cloud", "fidelity": "adapted", "notes": "Each creature in the burst receives a Fortitude save."}
+    },
+    "psionic_blast": {
+      "name": "Mind Melt",
+      "kind": "spell",
+      "description": "Deal 2d6 psychic damage to each foe. A failed stun save leaves the victim stunned for three rounds. Charm can also turn foes against their allies.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "2d6"}, "damageType": "psychic", "target": "enemies"},
+        {"kind": "apply", "status": "stun", "duration": 3, "target": "enemies", "save": {"kind": "stun", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}},
+        {"kind": "apply", "status": "charmed", "duration": 3, "target": "enemies", "save": {"kind": "charm", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "enchantment"},
+      "source": {"orsino": "arcaneSpell:psionic_blast", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "quieten": {
+      "name": "Quieten",
+      "kind": "spell",
+      "description": "Silence everyone in the burst for ten rounds, friend or foe. Will negates.",
+      "effects": [{"kind": "apply", "status": "silence", "duration": 10, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 6, "school": "abjuration", "resistance": true},
+      "source": {"orsino": "arcaneSpell:quieten", "fidelity": "adapted", "notes": "One battle zone stands for the area. Each creature saves separately."},
+      "area": "burst"
+    },
+    "sandstorm": {
+      "name": "Sandstorm",
+      "kind": "spell",
+      "description": "Create a swirling sandstorm that damages and blinds enemies within it for 3 rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "bludgeoning", "target": "enemies"},
+        {"kind": "apply", "status": "blinded", "duration": 3, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "evocation"},
+      "source": {"orsino": "arcaneSpell:sandstorm", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "scald": {
+      "name": "Scald",
+      "kind": "spell",
+      "description": "Blast an enemy with superheated steam.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d4"}, "damageType": "fire", "target": "enemy", "onResist": "half"},
+        {"kind": "apply", "status": "scalded", "duration": 3, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 0, "school": "evocation"},
+      "resist": {"kind": "magic", "difficulty": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:scald", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "scourge": {
+      "name": "Scourge",
+      "kind": "spell",
+      "description": "Inflict necrotic damage and disease upon an enemy.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "4d6"}, "damageType": "necrotic", "target": "enemy", "onResist": "half"},
+        {"kind": "apply", "status": "disease", "duration": 3, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "necromancy"},
+      "resist": {"kind": "magic", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:scourge", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "shock_pulse": {
+      "name": "Shock Pulse",
+      "kind": "spell",
+      "description": "Release a pulse of electrical energy that arcs to additional targets.",
+      "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "1d4"}, "damageType": "lightning", "target": "enemy", "onResist": "half", "chain": {"count": {"kind": "deem", "expression": "1+floor(#castingLevel/2)"}, "ratio": 0.5}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 0, "school": "evocation"},
+      "resist": {"kind": "magic", "difficulty": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:shock_pulse", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "shrieking_missile": {
+      "name": "Shrieking Missile",
+      "kind": "spell",
+      "description": "Fire a missile that emits a horrifying shriek.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d3+#castingLevel"}, "damageType": "necrotic", "target": "enemy"},
+        {"kind": "apply", "status": "fear", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "necromancy"},
+      "source": {"orsino": "arcaneSpell:shrieking_missile", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "thunderclap": {
+      "name": "Thunderclap",
+      "kind": "spell",
+      "description": "Create a burst of thunderous sound that damages and deafens enemies nearby.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d3"}, "damageType": "sonic", "target": "enemies", "onResist": "half"},
+        {"kind": "apply", "status": "deafened", "duration": 5, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "evocation"},
+      "resist": {"kind": "magic", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:thunderclap", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "warp": {
+      "name": "Warp Enemy",
+      "kind": "spell",
+      "description": "Distort the fabric of reality around an enemy, causing unpredictable effects.",
+      "effects": [
+        {"kind": "random", "effects": [{"kind": "apply", "status": "stun", "duration": 3, "target": "enemy", "save": {"kind": "stun", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "slow", "duration": 3, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "weakened", "duration": 3, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "distracted", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "target": "enemy"},
+        {"kind": "random", "effects": [{"kind": "apply", "status": "cursed", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "insane", "duration": 3, "target": "enemy", "save": {"kind": "insanity", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "charmed", "duration": 3, "target": "enemy", "save": {"kind": "charm", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "fear", "duration": 3, "target": "enemy", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "target": "enemy"}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "transmutation"},
+      "source": {"orsino": "arcaneSpell:warp", "fidelity": "adapted", "notes": "Keeps the Orsino effects with save difficulty based on the spell level and casting score."}
+    },
+    "mass_domination": {
+      "name": "Mass Domination",
+      "kind": "spell",
+      "description": "Turn humanoid foes against their allies for three rounds. Will negates.",
+      "effects": [{"kind": "apply", "status": "dominated", "duration": 3, "target": "enemies", "targetTrait": "humanoid", "save": {"kind": "charm", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetWithoutTrait": "undead"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "enchantment", "resistance": true},
+      "source": {"orsino": "arcaneSpell:mass_domination", "fidelity": "adapted", "notes": "Each humanoid resists control separately."}
+    },
+    "ghost_touch": {
+      "name": "Ghost Touch",
+      "kind": "spell",
+      "description": "Your hits deal an extra 1d3 necrotic damage for three rounds.",
+      "effects": [{"kind": "apply", "status": "ghost_touch", "duration": 3, "target": "self"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 0, "school": "transmutation"},
+      "source": {"orsino": "arcaneSpell:ghost_touch", "fidelity": "adapted", "notes": "The magic empowers attacks by the caster."}
+    },
+    "disruption": {
+      "name": "Disruption",
+      "kind": "spell",
+      "description": "For five rounds each hit by one ally deals 2d6 extra damage and another 3d6 radiant damage to undead and constructs.",
+      "effects": [{"kind": "apply", "status": "disrupting", "duration": 5, "target": "ally"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "abjuration"},
+      "source": {"orsino": "arcaneSpell:disruption", "fidelity": "adapted", "notes": "The weapon strikes its victim on a hit."}
+    },
+    "dissolving_touch": {
+      "name": "Dissolving Touch",
+      "kind": "spell",
+      "description": "Deal 4d6 acid damage on a melee touch.",
+      "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "4d6"}, "damageType": "acid", "target": "enemy", "touch": "melee", "triggers": false}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 6, "school": "conjuration"},
+      "source": {"orsino": "arcaneSpell:dissolving_touch", "fidelity": "adapted", "notes": "The acid requires a melee touch."}
+    },
+    "acid_spray": {
+      "name": "Acid Spray",
+      "kind": "spell",
+      "description": "Spray everyone in a cone with acid for 3d6 damage. Reflex halves damage.",
+      "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "acid", "target": "enemies", "onResist": "half", "triggers": false}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "conjuration"},
+      "resist": {"kind": "reflex", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:acid_spray", "fidelity": "adapted", "notes": "Each creature in the cone can dodge."}
+    },
+    "mass_mind_blank": {
+      "name": "Mass Mind Blank",
+      "kind": "spell",
+      "description": "Ward the company for one hour. Gain +2 on Will saves, halve psychic damage and resist charm, fear, insanity and sleep outright.",
+      "effects": [{"kind": "apply", "status": "mind_blank", "duration": 6, "target": "allies", "clock": "world-time"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "divination"},
+      "source": {"orsino": "arcaneSpell:mass_mind_blank", "fidelity": "adapted", "notes": "Six watches give the promised hour."}
+    },
+    "revelation": {
+      "name": "Revelation",
+      "kind": "spell",
+      "description": "Reveal hidden, invisible and disguised foes, even under Greater Invisibility.",
+      "effects": [{"kind": "remove", "status": "", "pattern": "hidden|invisible|greater_invisible|disguised", "target": "enemies"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 5, "school": "divination"},
+      "source": {"orsino": "arcaneSpell:revelation", "fidelity": "adapted", "notes": "Greater Invisibility is a separate magical condition."}
+    },
+    "second_sight": {
+      "name": "Second Sight",
+      "kind": "spell",
+      "description": "For two rounds one ally sees invisible foes and gains +5 to hit and +10 evasion.",
+      "effects": [{"kind": "apply", "status": "second_sight", "duration": 2, "target": "ally"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "divination"},
+      "source": {"orsino": "arcaneSpell:second_sight", "fidelity": "adapted", "notes": "Names the bonuses from Second Sight."}
+    },
+    "minor_foretelling": {
+      "name": "Minor Foretelling",
+      "kind": "spell",
+      "description": "Give an ally +2 on attacks, +2 to spell difficulty and +3 on saves against magic for three rounds.",
+      "effects": [{"kind": "apply", "status": "focus", "duration": 3, "target": "ally"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 0, "school": "divination"},
+      "source": {"orsino": "arcaneSpell:minor_foretelling", "fidelity": "adapted", "notes": "Names the bonuses from Focus."}
+    },
     "maze": {
       "name": "Maze",
       "kind": "spell",
-      "description": "Banish one foe for up to 100 rounds. No save. Each turn the captive spends the round trying to escape with a DC 20 Intelligence check.",
-      "effects": [{"kind": "apply", "status": "mazed", "target": "enemy", "duration": 100, "targetWithoutTrait": "inanimate", "escape": {"stat": "intelligence", "difficulty": 20}}],
+      "description": "Banish one foe for up to 100 rounds. No save. Each turn the captive spends the round trying to escape with a DC 20 Intelligence check. Minotaurs and inanimate creatures are immune.",
+      "effects": [{"kind": "apply", "status": "mazed", "target": "enemy", "duration": 100, "targetWithoutTrait": "inanimate", "escape": {"stat": "intelligence", "difficulty": 20}, "targetWithoutRace": "minotaur"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 8, "school": "conjuration", "resistance": true},
-      "source": {"orsino": "arcaneSpell:maze", "fidelity": "adapted", "srd35": "spell:maze", "conversion": "srd35-westernesse-v1", "notes": "A captive checks Intelligence automatically each lost turn. The fight retains its position and excludes inanimate targets. No travel from the maze or separate minotaur immunity is modeled."}
+      "source": {"orsino": "arcaneSpell:maze", "fidelity": "adapted", "srd35": "spell:maze", "conversion": "srd35-westernesse-v1", "notes": "A captive checks Intelligence automatically each lost turn. Kyr retains its position and omits planar travel out of the maze."}
     },
     "power_word_stun": {
       "name": "Power Word Stun",
@@ -93,8 +457,8 @@
     "fear_cone": {
       "name": "Fear",
       "kind": "spell",
-      "description": "Panic takes a cone of living enemies for one round per level. A successful Will save shortens the fear to one round.",
-      "effects": [{"kind": "apply", "status": "fear", "target": "enemies", "duration": {"kind": "deem", "expression": "max(2, #castingLevel)"}, "targetTrait": "living", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesser": 1}}],
+      "description": "Panic grips living creatures in the cone, friend or foe, for one round per level. A successful Will save limits fear to one round.",
+      "effects": [{"kind": "apply", "status": "fear", "target": "enemies", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "living", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesser": 1}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 4, "school": "necromancy", "resistance": true},
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:fear", "conversion": "srd35-westernesse-v1", "notes": "A successful save leaves Kyr’s one round of fear. The rule does not distinguish shaken from panicked."},
@@ -212,10 +576,8 @@
     "animate_dead": {
       "name": "Animate Dead",
       "kind": "spell",
-      "description": "Bind souls to your service.",
-      "effects": [
-        {"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 40, "traits": ["undead"]}
-      ],
+      "description": "Raise one fallen ally as undead with 40% of their hit points. A destroyed undead ally cannot rise again.",
+      "effects": [{"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 40, "traits": ["undead"], "targetWithoutTrait": "undead"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 4, "school": "necromancy"},
       "source": {"orsino": "arcaneSpell:animate_dead", "fidelity": "adapted", "srd35": "spell:animate-dead", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
@@ -245,43 +607,41 @@
     "confusion": {
       "name": "Confusion",
       "kind": "spell",
-      "description": "Leave enemies acting at random for one round per caster level. Will negates.",
-      "effects": [
-        {"kind": "apply", "status": "confused", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
-      ],
+      "description": "Confuse everyone in the burst for one round per level, friend or foe. Will negates.",
+      "effects": [{"kind": "apply", "status": "confused", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 4, "school": "enchantment", "resistance": true},
-      "source": {"orsino": "arcaneSpell:confusion", "fidelity": "adapted", "srd35": "spell:confusion", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
+      "source": {"orsino": "arcaneSpell:confusion", "fidelity": "adapted", "srd35": "spell:confusion", "conversion": "srd35-westernesse-v1", "notes": "One battle zone stands for the area. Each creature saves separately."},
+      "area": "burst"
     },
     "dancing_lights": {
       "name": "Dancing Lights",
       "kind": "spell",
       "description": "Set a cluster of lights dancing around one companion for a minute.",
-      "effects": [{"kind": "apply", "status": "lit", "target": "ally", "duration": 10, "clock": "world-time"}],
+      "effects": [{"kind": "apply", "status": "lit", "target": "ally", "duration": {"kind": "deem", "expression": "10"}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 0, "school": "evocation"},
-      "source": {"orsino": "arcaneSpell:dancing_lights", "fidelity": "adapted", "srd35": "spell:dancing-lights", "conversion": "srd35-westernesse-v1", "notes": "The lights travel with one willing bearer. The caster cannot steer them separately."}
+      "source": {"orsino": "arcaneSpell:dancing_lights", "fidelity": "adapted", "srd35": "spell:dancing-lights", "conversion": "srd35-westernesse-v1", "notes": "The lights follow a companion for ten combat rounds or one watch on the field clock."}
     },
     "earthquake": {
       "name": "Earthquake",
       "kind": "spell",
-      "description": "Cause the ground to shake.",
+      "description": "Shake everyone in the burst for 3d8 bludgeoning damage. Reflex negates. A separate Reflex save keeps the victim standing.",
       "effects": [
         {"kind": "damage", "amount": {"kind": "deem", "expression": "3d8"}, "damageType": "bludgeoning", "target": "enemies", "onResist": "negate"},
-        {"kind": "apply", "status": "prone", "duration": 1, "target": "enemies", "save": {"kind": "stun", "difficulty": {"kind": "deem", "expression": "12 + #level + #bonusSpellDC"}}}
+        {"kind": "apply", "status": "prone", "duration": 1, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 7, "school": "evocation"},
-      "resist": {"kind": "magic", "difficulty": "15 + #bonusSpellDC"},
-      "source": {"orsino": "arcaneSpell:earthquake", "fidelity": "adapted", "srd35": "spell:earthquake", "conversion": "srd35-westernesse-v1", "notes": "Uses Earth 7 as a local arcane adaptation. See the concordance for differences in resolution."}
+      "resist": {"kind": "reflex", "difficulty": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"orsino": "arcaneSpell:earthquake", "fidelity": "adapted", "srd35": "spell:earthquake", "conversion": "srd35-westernesse-v1", "notes": "Uses Earth 7. The tremor covers one rank. Terrain and structural collapse are omitted."},
+      "area": "burst"
     },
     "enlarge": {
       "name": "Enlarge",
       "kind": "spell",
-      "description": "Increase an ally's size and strength.",
-      "effects": [
-        {"kind": "apply", "status": "enlarged", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}
-      ],
+      "description": "Enlarge one humanoid ally for one minute per level. Gain 2 Strength and lose 2 Dexterity, 1 AC and 1 on attacks.",
+      "effects": [{"kind": "apply", "status": "grown_tall", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "targetTrait": "humanoid"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 1, "school": "transmutation", "resistance": true, "like": "enlarge_person"},
       "source": {"orsino": "arcaneSpell:enlarge", "fidelity": "adapted", "srd35": "spell:enlarge-person", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
@@ -300,10 +660,8 @@
     "fire_storm": {
       "name": "Fire Storm",
       "kind": "spell",
-      "description": "Scorch enemies for 1d6 fire damage per caster level, up to 20d6. Reflex halves damage.",
-      "effects": [
-        {"kind": "damage", "amount": {"kind": "deem", "expression": "roll(cappedLevel(20), 6)"}, "damageType": "fire", "target": "enemies", "onResist": "half", "triggers": false}
-      ],
+      "description": "Scorch everyone in the burst for 1d6 fire damage per caster level, up to 20d6. Reflex halves damage.",
+      "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "roll(cappedLevel(20), 6)"}, "damageType": "fire", "target": "enemies", "onResist": "half", "triggers": false}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 8, "school": "evocation", "resistance": true},
       "resist": {"kind": "reflex", "difficulty": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
@@ -312,10 +670,8 @@
     "flight": {
       "name": "Fly",
       "kind": "spell",
-      "description": "Grant the ability to fly for a short duration.",
-      "effects": [
-        {"kind": "apply", "status": "flight", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}
-      ],
+      "description": "Give one ally flight for one minute per level.",
+      "effects": [{"kind": "apply", "status": "flight", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 3, "school": "transmutation"},
       "source": {"orsino": "arcaneSpell:flight", "fidelity": "adapted", "srd35": "spell:fly", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
@@ -323,13 +679,11 @@
     "foresight": {
       "name": "Foresight",
       "kind": "spell",
-      "description": "Sharpen an ally’s senses and warn them of danger for ten minutes per caster level.",
-      "effects": [
-        {"kind": "apply", "status": "foresight_ward", "target": "ally", "duration": {"kind": "deem", "expression": "#castingLevel"}, "clock": "world-time"}
-      ],
+      "description": "Anticipate danger for ten minutes per level. Gain +2 AC, +2 Reflex and +2 initiative.",
+      "effects": [{"kind": "apply", "status": "foresight_ward", "target": "self", "duration": {"kind": "deem", "expression": "#castingLevel"}, "clock": "world-time"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 9, "school": "divination"},
-      "source": {"orsino": "arcaneSpell:foresight", "fidelity": "adapted", "srd35": "spell:foresight", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
+      "source": {"orsino": "arcaneSpell:foresight", "fidelity": "adapted", "srd35": "spell:foresight", "conversion": "srd35-westernesse-v1", "notes": "The caster takes the defensive bonuses. Initiative stands for early warning."}
     },
     "image": {
       "name": "Major Image",
@@ -384,13 +738,11 @@
     "obscuring_mist": {
       "name": "Obscuring Mist",
       "kind": "spell",
-      "description": "Create a mist that obscures vision.",
-      "effects": [
-        {"kind": "apply", "status": "hidden", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "self"}
-      ],
+      "description": "Shroud one ally in mist for one minute per level. The mist aids stealth and gives attacks a 20% chance to miss.",
+      "effects": [{"kind": "apply", "status": "misted", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:obscuring_mist", "fidelity": "adapted", "srd35": "spell:obscuring-mist", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
+      "source": {"orsino": "arcaneSpell:obscuring_mist", "fidelity": "adapted", "srd35": "spell:obscuring-mist", "conversion": "srd35-westernesse-v1", "notes": "As with the divine version, the fog travels with the chosen companion."}
     },
     "perfect_turning": {
       "name": "Perfect Turning",
@@ -407,7 +759,7 @@
       "name": "Polymorph",
       "kind": "spell",
       "description": "Give a willing ally the strength and hide of a bear for one minute per caster level.",
-      "effects": [{"kind": "apply", "status": "polymorphed", "target": "ally", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}}],
+      "effects": [{"kind": "apply", "status": "polymorphed", "target": "ally", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "targetTrait": "living"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 4, "school": "transmutation"},
       "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "Uses the SRD willing target and duration. A fixed bear form changes physical attributes and hide. Hit points and equipment stay with the subject. Heteraeos retains the hostile transformation."}
@@ -415,11 +767,15 @@
     "prismatic_spray": {
       "name": "Prismatic Spray",
       "kind": "spell",
-      "description": "A dazzling array of multicolored beams springs from your hand.",
-      "effects": [{"kind": "cycle", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "1d3+1"}, "damageType": "fire", "target": "random enemies", "onResist": "half"}, {"kind": "damage", "amount": {"kind": "deem", "expression": "1d4"}, "damageType": "force", "target": "random enemies", "onResist": "half"}, {"kind": "damage", "amount": {"kind": "deem", "expression": "1d3"}, "damageType": "poison", "target": "random enemies", "onResist": "half"}, {"kind": "damage", "amount": {"kind": "deem", "expression": "1d3"}, "damageType": "lightning", "target": "random enemies", "onResist": "half"}, {"kind": "damage", "amount": {"kind": "deem", "expression": "1d2"}, "damageType": "acid", "target": "random enemies", "onResist": "half"}, {"kind": "damage", "amount": {"kind": "deem", "expression": "1d4"}, "damageType": "cold", "target": "random enemies", "onResist": "half"}, {"kind": "cast", "ability": "flesh_to_stone", "target": "random enemies"}, {"kind": "damage", "amount": {"kind": "deem", "expression": "1d4"}, "damageType": "psychic", "target": "random enemies", "onResist": "half"}, {"kind": "damage", "amount": {"kind": "deem", "expression": "1d2+1"}, "damageType": "radiant", "target": "random enemies", "onResist": "half"}, {"kind": "damage", "amount": {"kind": "deem", "expression": "1d2"}, "damageType": "necrotic", "target": "random enemies", "onResist": "half"}], "target": "random enemies", "count": {"kind": "deem", "expression": "7 + round(#level / 2)"}}],
+      "description": "A cone blinds creatures of 8 Hit Dice or fewer for 2d4 rounds. A random ray strikes each creature, friend or foe, with fire, acid, lightning, poison, petrification, madness or exile.",
+      "effects": [
+        {"kind": "apply", "status": "blinded", "target": "enemies", "duration": {"kind": "deem", "expression": "2d4"}, "targetHitDice": {"max": 8}},
+        {"kind": "random", "target": "enemies", "effects": [{"kind": "damage", "target": "enemy", "damageType": "fire", "amount": {"kind": "deem", "expression": "20"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "damage", "target": "enemy", "damageType": "acid", "amount": {"kind": "deem", "expression": "40"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "damage", "target": "enemy", "damageType": "lightning", "amount": {"kind": "deem", "expression": "80"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "kill", "target": "enemy", "save": {"kind": "poison", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "petrified", "target": "enemy", "duration": 1000, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "insane", "target": "enemy", "duration": 1, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "clock": "until-removed", "dispellable": false}, {"kind": "apply", "status": "mazed", "target": "enemy", "duration": 1000, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}]}
+      ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 7, "school": "evocation", "resistance": true},
-      "source": {"orsino": "arcaneSpell:prismatic_spray", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution.", "srd35": "spell:prismatic-spray", "conversion": "srd35-westernesse-v1"}
+      "source": {"orsino": "arcaneSpell:prismatic_spray", "fidelity": "adapted", "srd35": "spell:prismatic-spray", "conversion": "srd35-westernesse-v1", "notes": "One of seven rays per creature. No double ray or Constitution damage on surviving poison. Exile and petrification last for this encounter."},
+      "area": "cone"
     },
     "shapechange": {
       "name": "Shapechange",
@@ -436,13 +792,12 @@
     "silence": {
       "name": "Silence",
       "kind": "spell",
-      "description": "Silence foes for one minute per caster level. Will negates.",
-      "effects": [
-        {"kind": "apply", "status": "silence", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
-      ],
+      "description": "Silence everyone in the burst, friend or foe, for one minute per level. Will negates.",
+      "effects": [{"kind": "apply", "status": "silence", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 2, "school": "illusion", "resistance": true},
-      "source": {"orsino": "arcaneSpell:silence", "fidelity": "adapted", "srd35": "spell:silence", "conversion": "srd35-westernesse-v1", "notes": "Uses Clr 2 as a local arcane adaptation. See the concordance for differences in resolution."}
+      "source": {"orsino": "arcaneSpell:silence", "fidelity": "adapted", "srd35": "spell:silence", "conversion": "srd35-westernesse-v1", "notes": "An immediate burst stands for the emanation. Each listener saves separately."},
+      "area": "burst"
     },
     "slow": {
       "name": "Slow",
@@ -456,10 +811,8 @@
     "spellturning": {
       "name": "Spell Turning",
       "kind": "spell",
-      "description": "Reflect 1d4+6 levels of targeted spells. The ward lets touch and area spells through.",
-      "effects": [
-        {"kind": "apply", "status": "spellturn", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "target": "self", "amount": {"kind": "deem", "expression": "1d4 + 6"}}
-      ],
+      "description": "Reflect 1d4+6 levels of targeted spells for ten minutes per level. The ward cannot turn a touch or an area spell.",
+      "effects": [{"kind": "apply", "status": "spellturn", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "self", "amount": {"kind": "deem", "expression": "1d4 + 6"}, "clock": "world-time"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 7, "school": "abjuration"},
       "source": {"orsino": "arcaneSpell:spellturning", "fidelity": "adapted", "srd35": "spell:spell-turning", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. Only whole, directly targeted spells turn. Excess levels break the ward. No resonance."}
@@ -500,13 +853,11 @@
     "summon_vermin": {
       "name": "Summon Vermin",
       "kind": "spell",
-      "description": "Summon a swarm of vermin to harass your enemies.",
-      "effects": [
-        {"kind": "summon", "creature": "rat", "target": "self", "from": ["rat", "spider", "centipede"], "amount": {"kind": "deem", "expression": "1d4 + floor(#level / 2)"}}
-      ],
+      "description": "Call a swarm of bats, rats or spiders for two rounds.",
+      "effects": [{"kind": "summon", "creature": "rat", "target": "self", "from": ["rat", "spider", "bat"], "amount": {"kind": "deem", "expression": "1d4 + floor(#castingLevel / 2)"}, "duration": 2}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 2, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_vermin", "fidelity": "adapted", "srd35": "spell:summon-swarm", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
+      "source": {"orsino": "arcaneSpell:summon_vermin", "fidelity": "adapted", "srd35": "spell:summon-swarm", "conversion": "srd35-westernesse-v1", "notes": "The swarm is a band of allies. The caster releases concentration immediately, leaving two rounds."}
     },
     "time_stop": {
       "name": "Time Stop",
@@ -522,13 +873,11 @@
     "weird": {
       "name": "Weird",
       "kind": "spell",
-      "description": "Each living foe sees its worst fear. A Will save dispels the vision. Otherwise the foe dies unless it makes a Fortitude save, taking 3d6 damage and a round of stun instead.",
-      "effects": [
-        {"kind": "kill", "target": "enemies", "targetTrait": "living", "onResist": "negate", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "survive": {"kind": "deem", "expression": "3d6"}, "stun": "stun"}
-      ],
+      "description": "Each living foe in one rank sees its worst fear. A Will save dispels the vision. Otherwise the foe dies unless it makes a Fortitude save, taking 3d6 damage and a round of stun instead.",
+      "effects": [{"kind": "kill", "target": "enemy", "targetTrait": "living", "onResist": "negate", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "survive": {"kind": "deem", "expression": "3d6"}, "stun": "stun", "group": {"all": true}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 9, "school": "illusion", "resistance": true},
-      "source": {"orsino": "arcaneSpell:weird", "fidelity": "adapted", "srd35": "spell:weird", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. Will disbelieves before Fortitude is rolled. Dream reversal and Strength damage are omitted."},
+      "source": {"orsino": "arcaneSpell:weird", "fidelity": "adapted", "srd35": "spell:weird", "conversion": "srd35-westernesse-v1", "notes": "One battle zone stands for thirty feet. The survivor loses a turn and takes damage. Temporary Strength damage is omitted."},
       "resist": {"kind": "will", "difficulty": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}
     },
     "confuse": {
@@ -622,24 +971,20 @@
     "hold_person_mass": {
       "name": "Mass Hold Person",
       "kind": "spell",
-      "description": "Paralyze humanoid enemies for one round per caster level. Each round brings another Will save.",
-      "effects": [
-        {"kind": "apply", "status": "paralyzed", "target": "enemies", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "humanoid", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "again": true}}
-      ],
+      "description": "Paralyze humanoid foes in one rank for one round per level. Each can save against the hold each round.",
+      "effects": [{"kind": "apply", "status": "paralyzed", "target": "enemy", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "humanoid", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "again": true}, "group": {"all": true}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 7, "school": "enchantment", "resistance": true},
-      "source": {"kyr": true, "srd35": "spell:hold-person-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. Eligible enemies in the fight replace the thirty-foot grouping."}
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:hold-person-mass", "conversion": "srd35-westernesse-v1", "notes": "One battle zone stands for thirty feet. The captive spends a turn on each further Will save."}
     },
     "hold_monster_mass": {
       "name": "Mass Hold Monster",
       "kind": "spell",
-      "description": "Paralyze living enemies for one round per caster level. Each victim can try a Will save every round.",
-      "effects": [
-        {"kind": "apply", "status": "paralyzed", "target": "enemies", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "living", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "again": true}}
-      ],
+      "description": "Paralyze living foes in one rank for one round per level. Each can save against the hold each round.",
+      "effects": [{"kind": "apply", "status": "paralyzed", "target": "enemy", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "living", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "again": true}, "group": {"all": true}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 9, "school": "enchantment", "resistance": true},
-      "source": {"kyr": true, "srd35": "spell:hold-monster-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. Eligible enemies in the fight replace the thirty-foot grouping."}
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:hold-monster-mass", "conversion": "srd35-westernesse-v1", "notes": "One battle zone stands for thirty feet. The captive spends a turn on each further Will save."}
     },
     "charm_monster": {
       "name": "Charm Monster",
@@ -2845,13 +3190,15 @@
       "source": {"kyr": true}
     },
     "the_red_thread": {
-      "name": "Expose Prey", "kind": "spell",
+      "name": "Expose Prey",
+      "kind": "spell",
       "description": "Strip concealment from one foe. A failed Will save marks it as prey for three rounds, two easier to hit and taking an extra 1d8 damage when struck.",
       "effects": [
-        {"kind": "remove", "status": "concealed", "target": "enemy"},
+        {"kind": "remove", "status": "", "target": "enemy", "pattern": "concealed|displaced"},
         {"kind": "apply", "status": "prey", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
       ],
-      "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "divination", "resistance": true},
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "divination", "resistance": true},
       "source": {"kyr": true}
     },
     "the_last_heartbeat": {
@@ -3336,13 +3683,15 @@
       "source": {"kyr": true}
     },
     "glass_marrow": {
-      "name": "Brittle Bones", "kind": "spell",
-      "description": "Turn one foe’s bones to glass for 6d6 piercing damage, halved on a Fortitude save. A second failed Fortitude save leaves it paralyzed for two rounds.",
+      "name": "Brittle Bones",
+      "kind": "spell",
+      "description": "Turn one foe’s bones to glass for 6d6 piercing damage, halved on a Fortitude save. A separate Fortitude save prevents two rounds of paralysis.",
       "effects": [
         {"kind": "damage", "amount": {"kind": "deem", "expression": "6d6"}, "damageType": "piercing", "target": "enemy", "triggers": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
         {"kind": "apply", "status": "paralyzed", "duration": 2, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
       ],
-      "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "transmutation", "resistance": true},
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 5, "school": "transmutation", "resistance": true},
       "source": {"kyr": true}
     },
     "the_long_stride": {
@@ -3529,11 +3878,10 @@
     "cats_grace_mass": {
       "name": "Cat's Grace, Mass",
       "kind": "spell",
-      "description": "Give every ally in the encounter a cat's grace: Dexterity rises by four for a minute per caster level.",
-      "effects": [{ "kind": "apply", "status": "srd_agile", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
-      "spell": { "tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true },
-      "source": { "kyr": true, "srd35": "spell:cats-grace-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's sixth-level mass transmutation: +4 enhancement Dexterity for a minute per caster level, up to one creature per level within range. Kyr affects every ally in the encounter; range and the per-level cap are omitted. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+      "description": "Lend the grace of a cat to one ally per level in a single rank. Each gains 4 Dexterity for one minute per level.",
+      "effects": [{"kind": "apply", "status": "srd_agile", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "group": {"creaturesPerLevel": 1}}],
+      "spell": {"tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:cats-grace-mass", "conversion": "srd35-westernesse-v1", "notes": "One battle zone stands for thirty feet. The chosen ally takes priority."}
     },
     "eagles_splendor": {
       "name": "Eagle's Splendor",
@@ -3565,11 +3913,10 @@
     "foxs_cunning_mass": {
       "name": "Fox's Cunning, Mass",
       "kind": "spell",
-      "description": "Give every ally in the encounter a fox's cunning: Intelligence rises by four for a minute per caster level.",
-      "effects": [{ "kind": "apply", "status": "srd_cunning", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
-      "spell": { "tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true },
-      "source": { "kyr": true, "srd35": "spell:foxs-cunning-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's sixth-level mass transmutation: +4 enhancement Intelligence for a minute per caster level, up to one creature per level within range. Kyr affects every ally in the encounter; range and the per-level cap are omitted. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+      "description": "Sharpen the wits of one ally per level in the chosen rank. Each gains 4 Intelligence for one minute per level.",
+      "effects": [{"kind": "apply", "status": "srd_cunning", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "group": {"creaturesPerLevel": 1}}],
+      "spell": {"tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:foxs-cunning-mass", "conversion": "srd35-westernesse-v1", "notes": "One battle zone stands for thirty feet. The chosen ally takes priority."}
     },
     "owls_wisdom": {
       "name": "Owl's Wisdom",
@@ -3900,15 +4247,12 @@
       "kind": "spell",
       "description": "Press one foe with sudden weight, dealing 1d4 force damage and possibly knocking them prone.",
       "effects": [
-        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d4" }, "damageType": "force",
-          "target": "enemy", "triggers": false },
-        { "kind": "apply", "status": "prone", "duration": 1, "target": "enemy",
-          "save": { "kind": "fortitude", "difficulty": { "kind": "deem",
-            "expression": "11 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC" } } }
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d4"}, "damageType": "force", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "prone", "duration": 1, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
       ],
       "cost": 1,
-      "spell": { "tradition": "arcane", "level": 1, "school": "evocation", "resistance": true },
-      "source": { "kyr": true, "notes": "A first-level pressure spell for an evoker: one foe takes 1d4 force and saves against falling prone. It does not move the target between places." }
+      "spell": {"tradition": "arcane", "level": 1, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "notes": "A first-level pressure spell for an evoker: one foe takes 1d4 force and saves against falling prone. It does not move the target between places."}
     },
     "gravity_well": {
       "name": "Gravity Well",
@@ -3916,14 +4260,13 @@
       "description": "Crush the place you choose with sudden weight: 3d6 force damage, halved by a Fortitude save, and a fall for those who fail.",
       "area": "burst",
       "effects": [
-        { "kind": "damage", "amount": { "kind": "deem", "expression": "3d6" }, "damageType": "force",
-          "target": "all", "onResist": "half", "triggers": false },
-        { "kind": "apply", "status": "prone", "duration": 1, "target": "all", "onResist": "negate" }
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "force", "target": "all", "onResist": "half", "triggers": false},
+        {"kind": "apply", "status": "prone", "duration": 1, "target": "all", "onResist": "negate"}
       ],
-      "resist": { "kind": "fortitude", "difficulty": "13 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC" },
+      "resist": {"kind": "fortitude", "difficulty": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
       "cost": 1,
-      "spell": { "tradition": "arcane", "level": 3, "school": "evocation", "resistance": true },
-      "source": { "kyr": true, "notes": "A third-level pressure burst: a single Fortitude save per creature halves 3d6 force and prevents falling prone. It catches allies in the burst and does not pull creatures between positions." }
+      "spell": {"tradition": "arcane", "level": 3, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "notes": "A third-level pressure burst: a single Fortitude save per creature halves 3d6 force and prevents falling prone. It catches allies in the burst and does not pull creatures between positions."}
     },
     "scorching_ray": {
       "name": "Scorching Ray",
@@ -4028,28 +4371,12 @@
     "whim": {
       "name": "Whim",
       "kind": "spell",
-      "description": "A small wish, answered by chance: you cast on one foe one of six cantrips you need not have learned, a ray of frost, a flare, a gust, a whip of thorns, a curse or a drain of life. One a night: it comes back with a night's sleep and with no shorter rest.",
-      "effects": [
-        {
-          "kind": "random",
-          "target": "enemy",
-          "effects": [
-            { "kind": "cast", "ability": "ray_of_frost", "target": "enemy" },
-            { "kind": "cast", "ability": "flare", "target": "enemy" },
-            { "kind": "cast", "ability": "gust", "target": "enemy" },
-            { "kind": "cast", "ability": "thorn_whip", "target": "enemy" },
-            { "kind": "cast", "ability": "curse", "target": "enemy" },
-            { "kind": "cast", "ability": "minor_life_drain", "target": "enemy" }
-          ]
-        }
-      ],
+      "description": "Once a night, cast one random cantrip on a foe. Draw Ray of Frost, Flare, Gust, Thorn Whip, Sunmark or Minor Drain.",
+      "effects": [{"kind": "random", "target": "enemy", "effects": [{"kind": "cast", "ability": "ray_of_frost", "target": "enemy"}, {"kind": "cast", "ability": "flare", "target": "enemy"}, {"kind": "cast", "ability": "gust", "target": "enemy"}, {"kind": "cast", "ability": "thorn_whip", "target": "enemy"}, {"kind": "cast", "ability": "sunmark", "target": "enemy"}, {"kind": "cast", "ability": "minor_life_drain", "target": "enemy"}]}],
       "uses": 1,
       "recharges": "night",
-      "spell": { "tradition": "arcane", "level": 0, "school": "illusion", "secret": true },
-      "source": {
-        "kyr": true,
-        "notes": "Oneiromancy's first wish (the owner, 25 December: \"'whims' -- tiny limited wishes -- as early capabilities\"; OR-9691; doc/design/oneiromancy-2026-12-25.md). The SRD's Wish duplicates a spell of the eighth level or lower and Limited Wish one of the sixth; a whim is the same reach at the bottom of the ladder, a cantrip the caster need not know, of either tradition (two arcane, four divine), cast at no cost by the rules' own cast. It is drawn (random), not chosen: nothing in a fight's rows chooses among spells not known, and the choosing is the summit's. Of the illusion school, as the SRD's Dream is, and its shadow spells that copy the spells of other schools (the SRD's Wish is universal, a school the catalog has not). One use, given back by a night and by no shorter rest (recharges: night). Secret: in no spellbook, so no draw, creation pick, level's choice or foe's preparation takes it; a grant gives it (the Whims perk, data/rules/perks.mercy)."
-      }
+      "spell": {"tradition": "arcane", "level": 0, "school": "illusion", "secret": true},
+      "source": {"kyr": true, "notes": "Oneiromancy's first wish (the owner, 25 December: \"'whims' -- tiny limited wishes -- as early capabilities\"; OR-9691; doc/design/oneiromancy-2026-12-25.md). The SRD's Wish duplicates a spell of the eighth level or lower and Limited Wish one of the sixth; a whim is the same reach at the bottom of the ladder, a cantrip the caster need not know, of either tradition (two arcane, four divine), cast at no cost by the rules' own cast. It is drawn (random), not chosen: nothing in a fight's rows chooses among spells not known, and the choosing is the summit's. Of the illusion school, as the SRD's Dream is, and its shadow spells that copy the spells of other schools (the SRD's Wish is universal, a school the catalog has not). One use, given back by a night and by no shorter rest (recharges: night). Secret: in no spellbook, so no draw, creation pick, level's choice or foe's preparation takes it; a grant gives it (the Whims perk, data/rules/perks.mercy)."}
     },
     "chain_lightning": {
       "name": "Chain Lightning",
@@ -4566,19 +4893,11 @@
     "mirror_image": {
       "name": "Mirror Image",
       "kind": "spell",
-      "description": "Figments of you stand all about you for a minute, 1d4 of them and one more for every three levels you have; a blow or a touch meant for you may fall on one of them instead, and a figment struck is gone.",
-      "effects": [
-        { "kind": "apply", "status": "mirror_images", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "self" }
-      ],
+      "description": "Create 1d4 images plus one per three caster levels, up to eight, for one minute per level. Each hit on an image destroys it.",
+      "effects": [{"kind": "apply", "status": "mirror_images", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "self"}],
       "cost": 1,
-      "spell": { "tradition": "arcane", "level": 2, "school": "illusion" },
-      "source": {
-        "orsino": "arcaneSpell:mirror_image",
-        "srd35": "spell:mirror-image",
-        "conversion": "srd35-westernesse-v1",
-        "fidelity": "adapted",
-        "notes": "The SRD's Mirror Image (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 40): second level, illusion, on the caster, 1d4 images and one each three casting levels to eight (by #castingLevel, thrown as it is cast); each attack roll at the caster falls on the caster or an image, each as likely, and one at an image is struck as though it wore nothing, a hit putting it out (Images). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the images' moving within five feet; a foe that cannot see being fooled the less; the images' own size. Before, Orsino's two harder to hit, +2 to every save and an evasion of 15, for three rounds."
-      }
+      "spell": {"tradition": "arcane", "level": 2, "school": "illusion"},
+      "source": {"orsino": "arcaneSpell:mirror_image", "srd35": "spell:mirror-image", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Mirror Image (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 40): second level, illusion, on the caster, 1d4 images and one each three casting levels to eight (by #castingLevel, thrown as it is cast); each attack roll at the caster falls on the caster or an image, each as likely, and one at an image is struck as though it wore nothing, a hit putting it out (Images). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the images' moving within five feet; a foe that cannot see being fooled the less; the images' own size. Before, Orsino's two harder to hit, +2 to every save and an evasion of 15, for three rounds."}
     },
     "mass_curse": {
       "name": "Bane",
@@ -4663,12 +4982,13 @@
         "notes": "The SRD's Color Spray affects creatures in a cone after one Will save: up to two Hit Dice are unconscious, blinded and stunned for 2d4 rounds, then blinded and stunned for 1d4, then stunned for one; three or four are blinded and stunned for 1d4, then stunned for one; five or more are stunned for one. Kyr excludes undead, constructs and creatures with the blinded condition; natural sightlessness and other mind-affecting immunities, helplessness, and exact distances are not fully represented. The save DC includes half the caster level under Kyr's save conversion." }
     },
     "true_strike": {
-      "name": "True Strike", "kind": "spell",
-      "description": "See where to strike: your next attack gains +20 to hit and ignores concealment.",
-      "effects": [{ "kind": "apply", "status": "true_strike_focus", "duration": 2, "target": "self" }],
-      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "divination" },
-      "source": { "kyr": true, "srd35": "spell:true-strike", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's True Strike grants +20 to the caster's next attack roll, ignoring concealment. Kyr holds the insight through the next round and consumes it on the next weapon or touch attack, hit or miss; encounter end and its round boundary limit the duration." }
+      "name": "True Strike",
+      "kind": "spell",
+      "description": "Gain +20 to hit and ignore concealment on your next attack through the end of the next round, hit or miss.",
+      "effects": [{"kind": "apply", "status": "true_strike_focus", "duration": 2, "target": "self"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "divination"},
+      "source": {"kyr": true, "srd35": "spell:true-strike", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's True Strike grants +20 to the caster's next attack roll, ignoring concealment. Kyr holds the insight through the next round and consumes it on the next weapon or touch attack, hit or miss; encounter end and its round boundary limit the duration."}
     },
     "entropic_shield": {
       "name": "Entropic Shield", "kind": "spell",
@@ -4703,36 +5023,40 @@
         "notes": "The SRD's Protection from Good on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
     },
     "protection_from_evil_arcane": {
-      "name": "Protection from Evil", "kind": "spell",
-      "description": "A protective ward.",
-      "effects": [{ "kind": "apply", "status": "warded_from_evil", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
-      "source": { "kyr": true, "srd35": "spell:protection-from-evil", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The arcane SRD Protection from Evil, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only evil ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
+      "name": "Protection from Evil",
+      "kind": "spell",
+      "description": "For one minute per level a ward against evil grants an ally +2 AC, +2 on saves and immunity to charm.",
+      "effects": [{"kind": "apply", "status": "warded_from_evil", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-evil", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Evil, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only evil ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "protection_from_chaos_arcane": {
-      "name": "Protection from Chaos", "kind": "spell",
-      "description": "A protective ward.",
-      "effects": [{ "kind": "apply", "status": "warded_from_chaos", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane" },
-      "source": { "kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The arcane SRD Protection from Chaos, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only chaotic ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
+      "name": "Protection from Chaos",
+      "kind": "spell",
+      "description": "Steady an ally against chaos for one minute per level. Gain +2 AC, +2 on saves and immunity to charm.",
+      "effects": [{"kind": "apply", "status": "warded_from_chaos", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Chaos, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only chaotic ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "protection_from_good_arcane": {
-      "name": "Protection from Good", "kind": "spell",
-      "description": "A protective ward.",
-      "effects": [{ "kind": "apply", "status": "warded_from_good", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane" },
-      "source": { "kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The arcane SRD Protection from Good, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
+      "name": "Protection from Good",
+      "kind": "spell",
+      "description": "A ward against good blocks charm and grants one ally +2 on saves and AC for one minute per level.",
+      "effects": [{"kind": "apply", "status": "warded_from_good", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Good, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "protection_from_law_arcane": {
-      "name": "Protection from Law", "kind": "spell",
-      "description": "A protective ward.",
-      "effects": [{ "kind": "apply", "status": "warded_from_law", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane" },
-      "source": { "kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The arcane SRD Protection from Law, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only lawful ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
+      "name": "Protection from Law",
+      "kind": "spell",
+      "description": "Shield an ally from law and charm for one minute per level, adding 2 to AC and saves.",
+      "effects": [{"kind": "apply", "status": "warded_from_law", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Law, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only lawful ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "magic_circle_chaos": {
       "name": "Magic Circle Against Chaos",
@@ -4825,9 +5149,7 @@
       "name": "Paralyzing Touch",
       "kind": "spell",
       "description": "Paralyze a humanoid with a melee touch for 1d6+2 rounds. Fortitude negates.",
-      "effects": [
-        {"kind": "apply", "status": "paralyzed", "duration": {"kind": "deem", "expression": "1d6 + 2"}, "target": "enemy", "targetTrait": "humanoid", "touch": "melee", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
-      ],
+      "effects": [{"kind": "apply", "status": "paralyzed", "duration": {"kind": "deem", "expression": "1d6 + 2"}, "target": "enemy", "targetTrait": "humanoid", "touch": "melee", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetWithoutTrait": "undead"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 2, "school": "necromancy", "resistance": true},
       "source": {"orsino": "arcaneSpell:paralyzing_touch", "srd35": "spell:ghoul-touch", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. Paralysis lasts 1d6+2 rounds. The secondary stench is omitted."}
@@ -4898,31 +5220,10 @@
       "name": "Burning Hands",
       "kind": "spell",
       "description": "A fan of flame leaps from your fingertips, 1d4 for every level you have, to five, on everyone between you and where you aim it, friend or foe; whoever throws themselves clear takes half.",
-      "effects": [
-        {
-          "kind": "damage",
-          "amount": { "kind": "deem", "expression": "roll(cappedLevel(5), 4)" },
-          "damageType": "fire",
-          "target": "enemies",
-          "save": {
-            "kind": "reflex",
-            "difficulty": {
-              "kind": "deem",
-              "expression": "11 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"
-            },
-            "success": "half"
-          }
-        }
-      ],
+      "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "roll(cappedLevel(5), 4)"}, "damageType": "fire", "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"}, "success": "half"}, "triggers": false}],
       "cost": 1,
-      "spell": { "tradition": "arcane", "level": 1, "school": "evocation", "resistance": true },
-      "source": {
-        "orsino": "arcaneSpell:burning_hands",
-        "srd35": "spell:burning-hands",
-        "conversion": "srd35-westernesse-v1",
-        "fidelity": "adapted",
-        "notes": "The SRD's Burning Hands (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 12): first level, 1d4 fire a casting level to 5d4 at the fifth (by #castingLevel), a cone (the rules' areas), a Reflex save for half at the SRD's difficulty and half the casting level (case 7's conversion). Omitted: setting things alight. Before, Orsino's second level and 2d6 on every foe, no save. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
-      }
+      "spell": {"tradition": "arcane", "level": 1, "school": "evocation", "resistance": true},
+      "source": {"orsino": "arcaneSpell:burning_hands", "srd35": "spell:burning-hands", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Burning Hands (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 12): first level, 1d4 fire a casting level to 5d4 at the fifth (by #castingLevel), a cone (the rules' areas), a Reflex save for half at the SRD's difficulty and half the casting level (case 7's conversion). Omitted: setting things alight. Before, Orsino's second level and 2d6 on every foe, no save. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."}
     },
     "acid_splash": {
       "name": "Acid Splash",
@@ -4951,26 +5252,11 @@
     "flare": {
       "name": "Flare",
       "kind": "spell",
-      "description": "A hard point of light bursts before one foe; unless it masters the glare, its attacks are less sure for a minute.",
-      "effects": [{
-        "kind": "apply",
-        "status": "dazzled",
-        "duration": 10,
-        "target": "enemy",
-        "save": {
-          "kind": "fortitude",
-          "difficulty": { "kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC" }
-        }
-      }],
+      "description": "Dazzle one foe for a minute. It takes −1 on attacks. Fortitude negates. An already dazzled foe is safe.",
+      "effects": [{"kind": "apply", "status": "dazzled", "duration": 10, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetWithoutStatus": "dazzled"}],
       "cost": 1,
-      "spell": { "tradition": "arcane", "level": 0, "school": "evocation", "resistance": true },
-      "source": {
-        "kyr": true,
-        "srd35": "spell:flare",
-        "conversion": "srd35-westernesse-v1",
-        "fidelity": "adapted",
-        "notes": "The SRD's Flare: an evocation cantrip with the light descriptor, one foe, Fortitude negates, spell resistance, dazzled for one minute. Kyr keeps the dazzled attack penalty; sight-based checks are omitted until checks carry their senses. Close range is abstracted, and cantrips are cast at will."
-      }
+      "spell": {"tradition": "arcane", "level": 0, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:flare", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Flare: an evocation cantrip with the light descriptor, one foe, Fortitude negates, spell resistance, dazzled for one minute. Kyr keeps the dazzled attack penalty; sight-based checks are omitted until checks carry their senses. Close range is abstracted, and cantrips are cast at will."}
     },
     "shatter": {
       "name": "Shatter",
@@ -5000,16 +5286,12 @@
     "delayed_blast_fireball": {
       "name": "Delayed Blast Fireball",
       "kind": "spell",
-      "description": "A bead of fire bursts where you aim it, dealing 1d6 per caster level up to 20d6 to every foe; a quick dodge halves the blast.",
-      "effects": [{ "kind": "damage", "amount": { "kind": "deem", "expression": "roll(cappedLevel(20), 6)" },
-        "damageType": "fire", "triggers": false, "target": "enemies", "save": { "kind": "reflex",
-          "difficulty": { "kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC" },
-          "success": "half" } }],
+      "description": "A bead of fire bursts at once for 1d6 fire damage per level, up to 20d6. Friends can be caught. Reflex halves damage.",
+      "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "roll(cappedLevel(20), 6)"}, "damageType": "fire", "triggers": false, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"}, "success": "half"}}],
       "cost": 1,
       "area": "burst",
-      "spell": { "tradition": "arcane", "level": 7, "school": "evocation", "resistance": true },
-      "source": { "kyr": true, "srd35": "spell:delayed-blast-fireball", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's Delayed Blast Fireball: seventh-level evocation, 1d6 fire per caster level to 20d6, burst, Reflex half, Spell Resistance. Kyr uses the Fireball burst and damage pipeline. Omitted: the optional one-to-five round delay, long range, and setting objects alight." }
+      "spell": {"tradition": "arcane", "level": 7, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:delayed-blast-fireball", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Delayed Blast Fireball: seventh-level evocation, 1d6 fire per caster level to 20d6, burst, Reflex half, Spell Resistance. Kyr uses the Fireball burst and damage pipeline. Omitted: the optional one-to-five round delay, long range, and setting objects alight."}
     },
     "disrupt_undead": {
       "name": "Disrupt Undead",
@@ -5039,32 +5321,14 @@
     "acid_arrow": {
       "name": "Acid Arrow",
       "kind": "spell",
-      "description": "An arrow of acid flies from your hand at one foe: 2d4 if the shot lands, and the acid clings and burns 2d4 more at the end of each of its turns, a turn for every three levels you have.",
+      "description": "A ranged touch deals 2d4 acid damage. It burns for another 2d4 each round for one round per three caster levels, up to six extra rounds.",
       "effects": [
-        {
-          "kind": "damage",
-          "amount": { "kind": "deem", "expression": "2d4" },
-          "damageType": "acid",
-          "target": "enemy",
-          "touch": "ranged",
-          "triggers": false
-        },
-        {
-          "kind": "apply",
-          "status": "acid_clinging",
-          "duration": { "kind": "deem", "expression": "min(floor(#castingLevel / 3), 6)" },
-          "target": "enemy"
-        }
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "2d4"}, "damageType": "acid", "target": "enemy", "touch": "ranged", "triggers": false},
+        {"kind": "apply", "status": "acid_clinging", "duration": {"kind": "deem", "expression": "min(floor(#castingLevel / 3), 6)"}, "target": "enemy"}
       ],
       "cost": 1,
-      "spell": { "tradition": "arcane", "level": 2, "school": "conjuration" },
-      "source": {
-        "orsino": "arcaneSpell:acid_arrow",
-        "srd35": "spell:acid-arrow",
-        "conversion": "srd35-westernesse-v1",
-        "fidelity": "adapted",
-        "notes": "The SRD's Acid Arrow (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 44): second level (Orsino's first), conjuration, one foe a ranged touch attack lands on (Touch), 2d4 acid, and the acid clinging (acid_clinging: 2d4 acid at the end of its holder's turn) for a round every three casting levels, to six at the eighteenth (Lasting: none at the first and second). No spell resistance (the SRD's). Its acid sets off none of Orsino's acid burn (triggers: false), which the SRD's has not. Omitted: the arrow's range. Before, Orsino's sure 1d4 acid on one foe at the first level, and its acid burn."
-      }
+      "spell": {"tradition": "arcane", "level": 2, "school": "conjuration"},
+      "source": {"orsino": "arcaneSpell:acid_arrow", "srd35": "spell:acid-arrow", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Acid Arrow (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 44): second level (Orsino's first), conjuration, one foe a ranged touch attack lands on (Touch), 2d4 acid, and the acid clinging (acid_clinging: 2d4 acid at the end of its holder's turn) for a round every three casting levels, to six at the eighteenth (Lasting: none at the first and second). No spell resistance (the SRD's). Its acid sets off none of Orsino's acid burn (triggers: false), which the SRD's has not. Omitted: the arrow's range. Before, Orsino's sure 1d4 acid on one foe at the first level, and its acid burn."}
     },
     "ray_of_frost": {
       "name": "Ray of Frost",
@@ -5283,10 +5547,8 @@
     "obscuring_mist_divine": {
       "name": "Obscuring Mist",
       "kind": "spell",
-      "description": "Wrap an ally in mist for one minute per caster level.",
-      "effects": [
-        {"kind": "apply", "status": "misted", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}
-      ],
+      "description": "Shroud an ally in mist for one minute per level. The mist aids stealth and gives attacks a 20% chance to miss.",
+      "effects": [{"kind": "apply", "status": "misted", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
       "spell": {"tradition": "divine", "level": 1, "school": "conjuration"},
       "source": {"kyr": true, "notes": "Uses the Clr slot and the SRD school. In the field, a fraction of a ten-minute watch lasts until the next tick.", "srd35": "spell:obscuring-mist", "conversion": "srd35-westernesse-v1", "fidelity": "adapted"}
     },
@@ -5310,10 +5572,8 @@
     "enlarge_person": {
       "name": "Enlarge Person",
       "kind": "spell",
-      "description": "Give an ally the strength and reach of a giant for one minute per caster level.",
-      "effects": [
-        {"kind": "apply", "status": "grown_tall", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}
-      ],
+      "description": "Enlarge one humanoid ally for one minute per level. Gain 2 Strength and lose 2 Dexterity, 1 AC and 1 on attacks.",
+      "effects": [{"kind": "apply", "status": "grown_tall", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "targetTrait": "humanoid"}],
       "spell": {"tradition": "arcane", "level": 1, "school": "transmutation"},
       "source": {"kyr": true, "notes": "Uses the Sor/Wiz slot and the SRD school. In the field, a fraction of a ten-minute watch lasts until the next tick.", "srd35": "spell:enlarge-person", "conversion": "srd35-westernesse-v1", "fidelity": "adapted"}
     },
@@ -5959,7 +6219,15 @@
       "spell": {"tradition": "divine", "level": 6, "school": "evocation", "domain": "law", "resistance": true},
       "source": {"orsino": "divineSpell:blade_barrier", "srd35": "spell:blade-barrier", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. See the concordance for differences in resolution."}
     },
-    "contagion": {"name": "Contagion", "kind": "spell", "description": "Infect enemies with a virulent disease that worsens over time.", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "6d8 + #level"}, "damageType": "necrotic", "target": "enemies", "onResist": "half"}, {"kind": "apply", "status": "disease", "duration": 3, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "18 + #level + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "necromancy"}, "resist": {"kind": "magic", "difficulty": "15 + #bonusSpellDC"}, "source": {"orsino": "arcaneSpell:contagion", "srd35": "spell:contagion", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Contagion by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): fourth level (Orsino's seventh). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the fourth level, after every draw a life begins with."}},
+    "contagion": {
+      "name": "Contagion",
+      "kind": "spell",
+      "description": "Infect one living foe with a melee touch. Disease weakens Constitution and saves until cured. Fortitude negates.",
+      "effects": [{"kind": "apply", "status": "disease", "target": "enemy", "duration": 1, "touch": "melee", "targetTrait": "living", "clock": "until-removed", "dispellable": false, "save": {"kind": "disease", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "necromancy", "resistance": true},
+      "source": {"orsino": "arcaneSpell:contagion", "fidelity": "adapted", "srd35": "spell:contagion", "conversion": "srd35-westernesse-v1", "notes": "The infection takes effect at once. One curable disease stands for the choice of afflictions and later recovery checks."}
+    },
     "control_undead": {
       "name": "Control Undead",
       "kind": "spell",
@@ -5982,7 +6250,7 @@
     "ice_storm": {
       "name": "Ice Storm",
       "kind": "spell",
-      "description": "Hail strikes the enemy ranks for 3d6 bludgeoning damage and 2d6 cold damage. No save.",
+      "description": "Hail strikes everyone in the burst for 3d6 bludgeoning damage and 2d6 cold damage. No save.",
       "effects": [
         {"kind": "damage", "target": "enemies", "damageType": "bludgeoning", "amount": {"kind": "deem", "expression": "3d6"}, "triggers": false},
         {"kind": "damage", "target": "enemies", "damageType": "cold", "amount": {"kind": "deem", "expression": "2d6"}, "triggers": false}
@@ -5992,7 +6260,15 @@
       "source": {"orsino": "arcaneSpell:ice_storm", "fidelity": "adapted", "srd35": "spell:ice-storm", "conversion": "srd35-westernesse-v1", "notes": "The hail strikes once. The lingering penalty to movement and listening for a full round is not simulated."},
       "area": "burst"
     },
-    "insanity": {"name": "Insanity", "kind": "spell", "description": "Drive an enemy mad, causing them to act unpredictably.", "effects": [{"kind": "apply", "status": "insane", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + #level + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "enchantment"}, "source": {"orsino": "arcaneSpell:insanity", "srd35": "spell:insanity", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Insanity by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): seventh level (Orsino's fifth), its school enchantment (Orsino's necromancy). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the fifth level, after every draw a life begins with."}},
+    "insanity": {
+      "name": "Insanity",
+      "kind": "spell",
+      "description": "Drive one living foe mad until cured. Will negates.",
+      "effects": [{"kind": "apply", "status": "insane", "target": "enemy", "duration": 1, "clock": "until-removed", "dispellable": false, "targetTrait": "living", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "enchantment", "resistance": true},
+      "source": {"orsino": "arcaneSpell:insanity", "fidelity": "adapted", "srd35": "spell:insanity", "conversion": "srd35-westernesse-v1", "notes": "An instantaneous affliction lasts until cured."}
+    },
     "invulnerability": {
       "name": "Globe of Invulnerability",
       "kind": "spell",
@@ -6015,7 +6291,15 @@
       "source": {"orsino": "arcaneSpell:mass_charm", "fidelity": "adapted", "srd35": "spell:charm-monster-mass", "conversion": "srd35-westernesse-v1", "notes": "One zone stands for thirty feet. Charm changes allegiance for combat. The day per level clock ends with the encounter."}
     },
     "true_resurrection": {"name":"True Resurrection","kind":"spell","description":"Call a dead ally back to life, fully restored and without loss of level.","effects":[{"kind":"revive","amount":{"kind":"literal","value":1},"target":"dead ally","percent":100}],"cost":1,"spell":{"tradition":"divine","level":9,"school":"conjuration","domain":"life"},"source":{"kyr":true,"srd35":"spell:true-resurrection","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's ninth-level True Resurrection restores full hit points without level or Constitution loss. Kyr restores a represented dead ally at full health. Omitted: the 25,000 gp material component, ten-minute casting time, death-age limit, recreating a destroyed body, and restrictions on constructs, undead and death by old age."}},
-    "haste": {"name":"Haste","kind":"spell","description":"The one you touch moves and strikes more surely for a round per level.","effects":[{"kind":"apply","status":"srd_hastened","duration":{"kind":"deem","expression":"#castingLevel"},"target":"ally"}],"cost":1,"spell":{"tradition":"arcane","level":3,"school":"transmutation"},"source":{"orsino":"arcaneSpell:haste","srd35":"spell:haste","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Haste: transmutation 3, +1 attack, dodge AC and Reflex for one round per caster level. Kyr uses a separate status so Orsino's Dex and initiative bonuses do not leak into this spell. Omitted: doubled movement and the additional attack during a full attack; Kyr's extra action could also cast another spell, so it is not used as a substitute. Its Will-less harmless target, range and one-creature-per-level breadth are reduced to one willing ally."}},
+    "haste": {
+      "name": "Haste",
+      "kind": "spell",
+      "description": "Quicken one ally per level in a single rank for one round per level. Each gains +1 on attacks, AC and Reflex. Cancels Slow.",
+      "effects": [{"kind": "apply", "status": "srd_hastened", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "ally", "group": {"creaturesPerLevel": 1}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "transmutation"},
+      "source": {"orsino": "arcaneSpell:haste", "fidelity": "adapted", "srd35": "spell:haste", "conversion": "srd35-westernesse-v1", "notes": "One battle zone stands for thirty feet. Haste omits movement speed and the extra strike on a full attack."}
+    },
     "horrid_wilting": {
       "name": "Horrid Wilting",
       "kind": "spell",
@@ -6039,15 +6323,14 @@
     "meteor_swarm": {
       "name": "Meteor Swarm",
       "kind": "spell",
-      "description": "Produces a swarm of meteors that strike multiple enemies, causing massive fire and bludgeoning damage.",
+      "description": "Hurl four meteors at distinct foes. Each explosion deals 6d6 fire damage, halved by Reflex. A direct hit adds 2d6 bludgeoning damage.",
       "effects": [
-        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "fire", "target": "random enemies", "onResist": "half", "count": {"kind": "deem", "expression": "5 + floor(#level / 2)"}},
-        {"kind": "damage", "amount": {"kind": "deem", "expression": "2d6"}, "damageType": "bludgeoning", "target": "random enemies", "onResist": "half", "count": {"kind": "deem", "expression": "5 + floor(#level / 2)"}}
+        {"kind": "damage", "target": "random enemies", "damageType": "fire", "amount": {"kind": "deem", "expression": "6d6"}, "triggers": false, "count": {"kind": "literal", "value": 4}, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "damage", "target": "random enemies", "damageType": "bludgeoning", "amount": {"kind": "deem", "expression": "2d6"}, "triggers": false, "count": {"kind": "literal", "value": 4}, "touch": "ranged"}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 9, "school": "evocation", "resistance": true},
-      "resist": {"kind": "magic", "difficulty": "15 + #bonusSpellDC"},
-      "source": {"orsino": "arcaneSpell:meteor_swarm", "srd35": "spell:meteor-swarm", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Meteor Swarm by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): ninth level (Orsino's seventh). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the seventh level, after every draw a life begins with."}
+      "source": {"orsino": "arcaneSpell:meteor_swarm", "fidelity": "adapted", "srd35": "spell:meteor-swarm", "conversion": "srd35-westernesse-v1", "notes": "Each meteor has one foe. The ranged touches can miss. Kyr omits overlapping spreads and allows the fire save on direct hits."}
     },
     "polar_ray": {
       "name": "Polar Ray",
@@ -6118,13 +6401,11 @@
     "true_sight": {
       "name": "True Seeing",
       "kind": "spell",
-      "description": "See through illusions, invisibility, and magical darkness for 10 minutes.",
-      "effects": [
-        {"kind": "apply", "status": "truesight", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}
-      ],
+      "description": "For one minute per level, one ally sees invisible foes and can pick out the original among mirror images.",
+      "effects": [{"kind": "apply", "status": "truesight", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 6, "school": "divination"},
-      "source": {"orsino": "arcaneSpell:true_sight", "srd35": "spell:true-seeing", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
+      "source": {"orsino": "arcaneSpell:true_sight", "fidelity": "adapted", "srd35": "spell:true-seeing", "conversion": "srd35-westernesse-v1", "notes": "Sight defeats invisibility and Mirror Image. Other illusions, darkness and transformation remain separate."}
     },
     "cloudkill": {
       "name": "Cloudkill",
@@ -6240,10 +6521,8 @@
     "protection_from_fire": {
       "name": "Protection from Fire",
       "kind": "spell",
-      "description": "Close a skin of water about yourself or one of the company: it takes the harm of fire until it has taken all it can, twelve for every level you have.",
-      "effects": [
-        {"kind": "apply", "status": "protected_from_fire", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "target": "ally"}
-      ],
+      "description": "Shield one ally from 12 points of fire damage per level, up to 120, for ten minutes per level.",
+      "effects": [{"kind": "apply", "status": "protected_from_fire", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "target": "ally"}],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 3, "school": "abjuration", "domain": "ocean"},
       "source": {"orsino": "divineSpell:protection_from_fire", "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. See the concordance for differences in resolution."}
@@ -6298,22 +6577,20 @@
     "symbol_of_insanity": {
       "name": "Symbol of Insanity",
       "kind": "spell",
-      "description": "Insanity-inducing symbol that affects all enemies within range.",
-      "effects": [{"kind": "apply", "status": "insane", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + #level + #bonusSpellDC"}}}],
+      "description": "Unleash the symbol at once. Drive living foes mad until cured. Will negates.",
+      "effects": [{"kind": "apply", "status": "insane", "target": "enemies", "duration": 1, "clock": "until-removed", "dispellable": false, "targetTrait": "living", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 8, "school": "enchantment", "resistance": true},
-      "source": {"orsino": "arcaneSpell:symbol_of_insanity", "srd35": "spell:symbol-of-insanity", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Symbol of Insanity by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school enchantment (Orsino's illusion). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the eighth level, after every draw a life begins with."}
+      "source": {"orsino": "arcaneSpell:symbol_of_insanity", "fidelity": "adapted", "srd35": "spell:symbol-of-insanity", "conversion": "srd35-westernesse-v1", "notes": "An instantaneous affliction lasts until cured. The symbol fires immediately without a trap trigger."}
     },
     "glyph_of_warding": {
       "name": "Glyph of Warding",
       "kind": "spell",
-      "description": "Create a magical glyph that triggers a terrifying illusion when activated.",
-      "effects": [
-        {"kind": "apply", "status": "warding_glyph", "duration": 1, "target": "self", "clock": "until-removed"}
-      ],
+      "description": "The next attacker to hurt you must make a Will save or suffer one round of fear. The glyph then fades.",
+      "effects": [{"kind": "apply", "status": "warding_glyph", "duration": 1, "target": "self", "clock": "until-removed"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 3, "school": "abjuration"},
-      "source": {"orsino": "arcaneSpell:glyph_of_warding", "srd35": "spell:glyph-of-warding", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses Clr 3 as a local arcane adaptation. See the concordance for differences in resolution."}
+      "source": {"orsino": "arcaneSpell:glyph_of_warding", "fidelity": "adapted", "srd35": "spell:glyph-of-warding", "conversion": "srd35-westernesse-v1", "notes": "A carried glyph holds a fear effect. Kyr omits the inscribed surface and configurable trigger."}
     },
     "power_attack": {"name": "Power Attack", "kind": "technique", "description": "Put the whole body behind the blow: two harder to land, and two more harm where it lands.", "effects": [{"kind": "apply", "status": "swinging_hard", "duration": 1, "target": "self"}, {"kind": "attack", "target": "enemy"}], "source": {"kyr": true, "srd35": "feat:power-attack", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD 3.5's Power Attack: a number taken from the attack roll and added to the harm of melee blows until one's next turn. Here the number is two, where the SRD lets it be chosen up to the base attack bonus, and a weapon held in both hands does not double it. Had by the feat alone (data/rules/perks.mercy)."}},
     "combat_expertise": {"name": "Combat Expertise", "kind": "technique", "description": "Strike with the guard kept up: two harder to land, and two harder to hit until your next turn.", "effects": [{"kind": "apply", "status": "fighting_warily", "duration": 1, "target": "self"}, {"kind": "attack", "target": "enemy"}], "source": {"kyr": true, "srd35": "feat:combat-expertise", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD 3.5's Combat Expertise: a number taken from the attack roll and added to Armor Class until one's next turn. Here the number is two, where the SRD lets it be chosen up to five. Had by the feat alone (data/rules/perks.mercy)."}}
