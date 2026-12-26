@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { HonestPlayer } from '../support/honest-player';
+import { Attending } from '../../src/presentation/attending';
 import { PlayerView } from '../../src/presentation/player-view';
+import { SceneModel } from '../../src/presentation/scene';
+import { TalkFocus } from '../../src/presentation/talk-focus';
 import { Tiny } from '../support/tiny';
 
 // Each probe on the kernel and the packages it reads (OR-407).
@@ -91,12 +93,25 @@ describe('someone with nothing for the aim', () => {
     await t.perform(`go(${way})`);
     return t;
   };
+  // The page's lead taken while it is Eldon, as its reader takes it: the reply it marks, or else the first it shows.
+  const asked = async (t: Tiny, most: number) => {
+    const said: string[] = [];
+    for (let n = 0; n < most; n++) {
+      const lead = t.glance.acts[0], { screen } = t, { weighty = [], paying = [] } = screen;
+      if (lead?.subject !== 't__eldon') { break; }
+      const replies = Attending.all(Attending.place(SceneModel.build(screen)).subjects
+        .find(x => x.id === lead.subject)?.choices ?? []).filter(c => c.command);
+      const pick = replies.find(c => c.command === lead.for) ?? TalkFocus.of(replies, { asked: [],
+        marked: lead.inside?.map(i => i.command) ?? [], weighty, paying }).salient[0]!;
+      said.push(pick.label);
+      await t.perform(pick.command!);
+    }
+    return said;
+  };
   const led = (t: Tiny, who: string) => t.glance.acts.filter(a => a.subject === who);
   it('is led to for each thing of their own, and never for all the news they have', async () => {
-    const t = await start('t__inn_door,t__inn'), h = new HonestPlayer(t.session);
-    for (let n = 0; n < 8 && h.glanced.glance.acts[0]?.subject === 't__eldon'; n++) { await h.step(); }
-    expect(h.log.filter(l => l.startsWith('  says: '))).toEqual(['  says: Ask Eldon about his leg',
-      '  says: Ask Eldon about the ox']);
+    const t = await start('t__inn_door,t__inn');
+    expect(await asked(t, 8)).toEqual(['Ask Eldon about his leg', 'Ask Eldon about the ox']);
     // What he has heard is there to be asked for still.
     expect(PlayerView.choices(t.campaign).filter(c => /^t__far_/.test(c.choice.id)).length).toBe(lands.length);
   });
@@ -107,11 +122,9 @@ describe('someone with nothing for the aim', () => {
   Relation paid(group).
   Topic due with eldon "Ask Eldon for the two coin he owes you" when not paid(actor) once {
     Says "'There,' says Eldon.". On discuss { Assert paid(actor). Increase quantity(actor, gold) by 2. } }`);
-    const h = new HonestPlayer(t.session), led = h.glanced.glance.acts.find(a => a.subject === 't__eldon');
-    expect([led?.why, led?.for]).toEqual(['owed', 't__due']);
-    for (let n = 0; n < 3; n++) { await h.step(); }
-    expect(h.log.filter(l => l.startsWith('  says: '))).toEqual(['  says: Ask for the two coin he owes you',
-      '  says: Ask Eldon about his leg', '  says: Ask Eldon about the ox']);
+    expect(led(t, 't__eldon').map(a => [a.why, a.for])).toEqual([['owed', 't__due']]);
+    expect(await asked(t, 3)).toEqual(['Ask for the two coin he owes you', 'Ask Eldon about his leg',
+      'Ask Eldon about the ox']);
   });
   it('is led to once for the shop, and never for each thing on the shelf', async () => {
     const t = await start('t__shop_door,t__shop'), seen = [led(t, 't__garret').length];

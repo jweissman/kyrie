@@ -769,7 +769,7 @@
     "test/learned-at-once.test.ts": 1040,
     "test/learned-said.test.ts": 172,
     "test/leaven-placed.test.ts": 20000,
-    "test/leaving.test.ts": 10808,
+    "test/leaving.test.ts": 15800,
     "test/legality.test.ts": 1013,
     "test/lens-all-browser.test.ts": 530,
     "test/lens-rows-valid.test.ts": 26886,
@@ -2447,7 +2447,7 @@
     "test/variants.test.ts": 622,
     "test/vault-keeper.test.ts": 35761,
     "test/voice-repeats.test.ts": 23,
-    "test/voice.test.ts": 23086,
+    "test/voice.test.ts": 39000,
     "test/walk-clock.test.ts": 54156,
     "test/walk-danger.test.ts": 185704,
     "test/walk-draw.test.ts": 1239,
@@ -2903,7 +2903,7 @@
     "test/small/noticed-by-a-calling.test.ts": 2500,
     "test/cold-houses.test.ts": 5000,
     "test/small/old-ties.test.ts": 2600,
-    "test/small/agreed-for-a-hire.test.ts": 1300,
+    "test/small/agreed-for-a-hire.test.ts": 1500,
     "test/small/people-and-callings.test.ts": 960,
     "test/small/held-walk.test.ts": 4174,
     "test/small/aim-again.test.ts": 4800,
@@ -2971,9 +2971,6 @@
     "test/small/seen-in-joined-country.test.ts": 1950,
     "test/adventures-led.test.ts": 18000,
     "test/stage-ledger.test.ts": 900,
-    "test/supper-kitchen.test.ts": 5000,
-    "test/voices-own-town.test.ts": 16000,
-    "test/worlds-apart-above.test.ts": 6000,
-    "test/lines-whole-browser.test.ts": 300
+    "test/worlds-apart-above.test.ts": 6000
   }
 }
