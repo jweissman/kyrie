@@ -70,15 +70,21 @@ ${given}  }
     const t = await there(broken);
     await played(t, broken, 'Look closely');
     expect(t.journey.holds('knows', 'party', id('cord_known'))).toBe(true);
-    await played(t, broken, 'To the green', [`Show ${name(t, 'accuser')} her own cord`, 'pass']);
+    await played(t, broken, 'To the green', [`Tell ${name(t, 'accuser')} her own cord`, 'pass']);
     expect(charge(t, 'cleared')).toBe(true);
     expect(flag(t, 'trial_cleared')).toBe(true);
     expect(t.where(id('accused'))).toBe('t__square');
     expect(t.journey.holds('grateful', id('accused'), 'party')).toBe(true);
+    // Let out on this page, he is not at his cart on it too, "as if nothing had happened"; an hour on, he is. And she
+    // looks round at her neighbours, for nobody brought the cord: it is on the sack by the lock-up (OR-11656).
+    const page = () => JSON.stringify([t.look().leaf, t.screen.people]);
+    expect([page().includes('loading his cart'), page().includes('looks at the cord')]).toEqual([false, false]);
+    await played(t, broken, 'Wait an hour');
+    expect(page()).toContain('loading his cart');
     // Refused, she will not hear of it again, and the keeper's word before the justice is what is left.
     const deaf = await there([]);
-    await played(deaf, [], 'Look closely', 'To the green', [`Show ${name(deaf, 'accuser')} her own cord`, 'fail']);
-    expect(deaf.journey.offers(`Show ${name(deaf, 'accuser')} her own cord`)).toBe(false);
+    await played(deaf, [], 'Look closely', 'To the green', [`Tell ${name(deaf, 'accuser')} her own cord`, 'fail']);
+    expect(deaf.journey.offers(`Tell ${name(deaf, 'accuser')} her own cord`)).toBe(false);
     Pursuit.follow(deaf.campaign, id('trial_vouch'));
     deaf.look();
     expect(deaf.gold.length).toBe(1);

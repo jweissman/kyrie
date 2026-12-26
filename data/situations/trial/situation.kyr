@@ -71,7 +71,7 @@ Module trial "A neighbour on trial" {
   Relation withdrawn(group). Relation accuserDeaf(group).
   Entity dc_accuser: difficulty "against her pride".
   Initially Set toBeat(dc_accuser) to 13.
-  Action shame_accuser(actor: group, site: place) "Show {accuser} her own cord on the sack" with accuser {
+  Action shame_accuser(actor: group, site: place) "Tell {accuser} her own cord is on the sack" with accuser {
     Description "Before the green, where her neighbours can hear. Fail, and she will not hear of it again.".
     Requires able(actor) and at(actor, site) and at(actor, green) and state(charge, pending)
       and knows(actor, cord_known) and knows(actor, grudge_known) and not accuserDeaf(actor).
@@ -79,12 +79,12 @@ Module trial "A neighbour on trial" {
     Resolve check(actor, persuasion, dc_accuser).
     On success { Assert withdrawn(actor). }
     On failure { Assert accuserDeaf(actor). }
-    Result "{accuser} looks at the cord, and at the faces round the well. 'I may have been mistook,' she says, and goes to the lock-up to have the bar drawn. She pays the costs out of her apron.".
+    Result "{accuser} looks round at the faces by the well. 'I may have been mistook,' she says, and goes to the lock-up to have the bar drawn. She pays the costs out of her apron.".
     Otherwise "'Anybody can plait a cord,' says {accuser}, loudly, and turns her back on you.".
   }
   Rule withdrawn_freed when withdrawn(party) and state(charge, pending) says "The bar comes off the lock-up's door, and {accused} walks out blinking into the green." {
     Retract state(charge, pending). Assert state(charge, cleared). Assert trial_cleared(party). Retract at(accused, lockup).
-    Assert at(accused, green). Assert grateful(accused, party). }
+    Assert at(accused, green). Assert grateful(accused, party). Set freedAt(lockup) to watch(clock). }
 
   // ── The keeper of the shrine vouches for him ───────────────────────────────────────────────────────────────────
   Relation vouched(entity).
@@ -125,7 +125,8 @@ Module trial "A neighbour on trial" {
     Result "The justice counts the coins into a bag and writes in his book. 'Fined,' he says, and chalks it on the door. The bar comes off, and {accused} goes out without looking at you.".
   }
   Rule set_free when not state(charge, pending) and not state(charge, condemned) and not state(charge, fled) and at(accused, lockup) {
-    Retract at(accused, lockup). Assert at(accused, green). Assert grateful(accused, party). Retract at(justice, lockup). }
+    Retract at(accused, lockup). Assert at(accused, green). Assert grateful(accused, party). Retract at(justice, lockup).
+    Set freedAt(lockup) to watch(clock). }
 
   // ── The bar forced, while the justice is away ──────────────────────────────────────────────────────────────────
   Entity dc_bar: difficulty "against the bar".
@@ -150,14 +151,17 @@ Module trial "A neighbour on trial" {
 
   // ── What the world keeps ────────────────────────────────────────────────────────────────────────────────────────
   Relation trial_cleared(group). Relation trial_paid(group). Relation trial_fled(group). Relation trial_lost(group).
-  Observe accused_home at green of accused when trial_cleared(party) or trial_paid(party) "{accused} is loading his cart by the well as if nothing had happened, and nods to you.".
+  // An hour on: he had walked out blinking and been at his cart "as if nothing had happened" on the one page (OR-11656).
+  Measure freedAt(place).
+  Query homeAgain() means watch(clock) >= freedAt(lockup) + 6 and (trial_cleared(party) or trial_paid(party)).
+  Observe accused_home at green of accused when homeAgain() "{accused} is loading his cart by the well as if nothing had happened, and nods to you.".
   Observe empty_house at green as fixture when trial_fled(party) or trial_lost(party) "A house by the green stands shut, its cart-shed empty.".
-  Observe accuser_shamed at green as fixture when withdrawn(party) "Nobody stands near {accuser}'s door to talk, as they used to.".
+  Observe accuser_shamed at green as fixture when withdrawn(party) and homeAgain() "Nobody stands near {accuser}'s door to talk, as they used to.".
   Milestone m_cleared "cleared a man of the town of a charge" worth 100 when trial_cleared(party).
 
   // ── What the company is after, once it has been to the lock-up ──────────────────────────────────────────────────
   Objective trial_look when knows(party, charge_known) and state(charge, pending) and not knows(party, cord_known) toward evidence "{accused} says he never took {stolen}. Look in the sack by the door.".
-  Objective trial_shame when knows(party, cord_known) and state(charge, pending) and at(accuser, green) and not accuserDeaf(party) toward accuser "The cord is {accuser}'s. Show it to her before the green.".
+  Objective trial_shame when knows(party, cord_known) and state(charge, pending) and at(accuser, green) and not accuserDeaf(party) toward accuser "The cord is {accuser}'s. Tell her so before the green.".
   // Refused by his neighbour, what is left is said (a gold-ignorer's cold play on tafofuwe: "one try" at her had closed
   // the aim with no word of what could be done next): the keeper's word before the justice, who comes.
   Objective trial_vouch when accuserDeaf(party) and state(charge, pending) and not vouched(keeper) and not justiceIn() toward keeper "{accuser} will not hear of it. Ask {keeper} to speak for {accused} when the justice comes.".
