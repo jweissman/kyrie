@@ -26,21 +26,21 @@ describe('the plan of a town', () => {
     Stood.campaign = (await DrawnWorld.start('thorn', { origin: 'wanderer',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] }, NodeBundleSource.shared)).campaign;
   }, 120000);
-  // Re-pinned on purpose: OR-8722's rename in the library's Common (Sedgeminster is Fenrest).
+  // Re-pinned on purpose: no town is made a word for open country, and the names drawn moved (OR-11615).
   it('sets each place it knows a way to in a cell of its own, the company where it stands', () => {
-    const plan = Stood.at('the gate-yard of Fenrest')!;
-    expect(plan).toMatchObject({ kind: 'settlement', name: 'Fenrest' });
-    expect(plan.cells.filter(c => c.here).map(c => c.name)).toEqual(['the gate-yard of Fenrest']);
+    const plan = Stood.at('the gate-yard of Swamprest')!;
+    expect(plan).toMatchObject({ kind: 'settlement', name: 'Swamprest' });
+    expect(plan.cells.filter(c => c.here).map(c => c.name)).toEqual(['the gate-yard of Swamprest']);
     expect(new Set(plan.cells.map(c => `${c.x},${c.y}`)).size).toBe(plan.cells.length);
     const house = plan.cells.find(c => c.building)!;
-    expect(house).toMatchObject({ name: 'the brothers\' house at Fenrest', indoors: true });
+    expect(house).toMatchObject({ name: 'the brothers\' house at Swamprest', indoors: true });
     // Gone into by its door: the room of it the yard leads into.
     expect(house.id).not.toBe('region__s5_inn');
     const here = plan.cells.find(c => c.here)!.id;
     expect(plan.lanes.some(l => [l.from, l.to].includes(here) && [l.from, l.to].includes(house.id))).toBe(true);
   });
   it('from a building of a room or two, is the town\'s, with the building where the company is', () => {
-    const plan = Stood.at('the guest-hall of Fenrest')!;
+    const plan = Stood.at('the guest-hall of Swamprest')!;
     expect(plan.kind).toBe('settlement');
     expect(plan.cells.filter(c => c.here)).toEqual([expect.objectContaining({ building: true })]);
   });
