@@ -133,7 +133,7 @@ export class GroundRules {
     // v3-11, P87): coin to be gathered, or a treasure to be taken up.
     if (whys.includes('spoils') && at.screen.things.some(t => t.id === who && t.valuable)) {
       return { source: 'perception', signal: 'immediate', said: `${
-        op?.id.startsWith('change_thing') ? 'coin' : name ?? 'it'}, yours for the taking` };
+        op?.id === 'change_thing' ? 'coin' : name ?? 'it'}, yours for the taking` };
     }
     if (whys.includes('spoils')) {
       return { source: 'inference', signal: 'inferred', said: `${name ?? 'they'} would buy what you carry` };
