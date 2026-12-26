@@ -5,6 +5,7 @@ import { ModuleBundle } from './module-bundle';
 import { OverlayBundleSource } from './overlay-bundle-source';
 import { Crossing } from './crossing';
 import { CampaignTick, type Happening } from './campaign-tick';
+import { ActionTime } from '../time/action-time';
 import { FictionalTime } from '../time/fictional-time';
 import { EntityIndex, Spatial, type Call } from 'kyr-lang';
 import { Costs } from '../costs';
@@ -28,6 +29,9 @@ export interface LazyUnit { id: string; modules: string[]; files?: string[]; wor
 // placement whose places the company has not come to holds no hook that can fire. A word, not Infinity, so that a game
 // kept holds it as it is.
 export type Due = number | 'neared';
+// Whether a taking up is to be given up, asked between one module's install and the next (PendingPlacements.takeUp):
+// waited for, since a host has to turn its loop to hear a press at all, and no install turns it.
+export type Stop = () => boolean | Promise<boolean>;
 // A placement the world holds back until the company nears it: its requests as the world drew them apart (StoryCasts:
 // so its people are named as they would have been), the places of the world it binds (its sites, its towns' rooms,
 // the carriers of its word) by entity id, and the generated files it is read from, kept with the game so that a game
@@ -132,9 +136,9 @@ export class PendingPlacements {
   // After each command: those the company now stands near, or has had a place of shown it (see revealed), taken up;
   // what they say in the watch they are taken up in is told with the command (see heard).
   static async nearing(campaign: Campaign, source: BundleSource): Promise<string[]> {
-    const near = this.within(campaign, this.near), shown = this.revealed(campaign).filter(p => !near.includes(p));
-    const timed = this.timed(campaign, [], 0).filter(p => !near.includes(p) && !shown.includes(p));
-    const due = [...near, ...shown, ...timed], said: Happening[] = [...this.aheadSaid.get(campaign) ?? []];
+    const due = [...new Set([...this.within(campaign, this.near), ...this.revealed(campaign),
+      ...this.timed(campaign, [], 0), ...this.come(campaign)])];
+    const said: Happening[] = [...this.aheadSaid.get(campaign) ?? []];
     this.aheadSaid.delete(campaign);
     said.push(...await this.take(campaign, due, source));
     this.heard(campaign, said);
@@ -164,7 +168,7 @@ export class PendingPlacements {
   // stop: asked between one module's install and the next; where it says so, the taking up is given up (Stopped),
   // for its session to put the world back as it was (a command pressed meanwhile goes first: EngineTakeUp).
   static async takeUp(campaign: Campaign, ids: readonly string[], source: BundleSource,
-    stop?: () => boolean): Promise<Happening[]> {
+    stop?: Stop): Promise<Happening[]> {
     const want = new Set(ids), said = await this.take(campaign, this.held(campaign).filter(x => want.has(x.id)), source,
       stop);
     // Told with the next command, as it nears (see nearing).
@@ -204,6 +208,31 @@ export class PendingPlacements {
   static soon(campaign: Campaign, due: readonly string[] = []): string[] {
     return this.held(campaign).filter(p => p.soon || due.includes(p.id)).map(p => p.id);
   }
+  // How long into a life an act may still be done before what is held through the first frame is taken up (first).
+  static readonly early = 60;
+  // The acts offered that may be, by id (OR-9363): done where the company stands, with none of it there, and over
+  // within the life's first hour by their own time. What they come to is told the same with it or without, and it is
+  // caught up after them as one taken up late is. A company one way off a green had waited two seconds for the town's
+  // stories before a word to the carter beside it. A way gone by is no such act, wherever it leads: into the green most
+  // of them stand there, and anywhere else whoever is met before the town's people are in the world is painted before
+  // them, and changes face as they come (the lad down the golden walk's adit). Nor is a wait for the dark: who travels
+  // the roads by then is not whom the town would have had.
+  static first(campaign: Campaign): Set<string> {
+    const w = campaign.world, { elapsed } = campaign.tickState.current, held = this.held(campaign);
+    const left = this.early - elapsed * FictionalTime.minutesPerTick;
+    if (left <= 0 || !held.some(p => p.soon)) { return new Set(); }
+    const ids = new Set(this.soon(campaign, this.dueNow(campaign))), batch = held.filter(p => ids.has(p.id));
+    const here = w.one('at', campaign.playerActor ?? 'party') ?? '';
+    if (this.among(campaign, batch, [here]).length) { return new Set(); }
+    return new Set(campaign.offered().filter(a => !Crossing.whither(a) && ActionTime.minutes(a, w) <= left)
+      .map(a => a.id));
+  }
+  // What waited through the first frame and has not been taken up since, all of it, where an act done before it has
+  // brought the company among it by some way of its own (a cart ridden, a hand taken).
+  private static come(campaign: Campaign): PendingPlacement[] {
+    const soon = this.held(campaign).filter(p => p.soon), w = campaign.world;
+    return this.among(campaign, soon, [w.one('at', campaign.playerActor ?? 'party') ?? '']).length ? soon : [];
+  }
   // Where what is held through the first frame is read from where its session is given no other (a game resumed from a
   // checkpoint in the process that drew it, with no frontier of its own: the source the world was drawn from).
   static assembled?: BundleSource;
@@ -242,20 +271,20 @@ export class PendingPlacements {
   // last is in (each placement's last had projected everyone again: five taken up at once, five projections, OR-7850);
   // then each caught up, the names the world held standing where they stood (World.placed: the clock wound back).
   private static async take(campaign: Campaign, ps: readonly PendingPlacement[], source: BundleSource,
-    stop?: () => boolean): Promise<Happening[]> {
+    stop?: Stop): Promise<Happening[]> {
     const current = campaign.tickState.current, ids = new Set(ps.map(p => p.id));
     const taking = current.held?.filter(x => ids.has(x.id)) ?? [];
     if (!taking.length) { return []; }
     return Costs.timed('taken up', () => this.making(campaign, taking, source, stop));
   }
   private static async making(campaign: Campaign, taking: readonly PendingPlacement[], source: BundleSource,
-    stop?: () => boolean): Promise<Happening[]> {
+    stop?: Stop): Promise<Happening[]> {
     const current = campaign.tickState.current, ids = new Set(taking.map(p => p.id));
     current.held = current.held!.filter(x => !ids.has(x.id));
     current.neared = [...current.neared ?? [], ...taking.map(p => ({ id: p.id, at: current.elapsed }))];
     const requests = taking.flatMap(p => [this.source(p, source)].flatMap(from => p.requests.map(r => ({ r, from }))));
     for (const [i, { r, from }] of requests.entries()) {
-      if (stop?.()) { throw new Error(PendingPlacements.stopped); }
+      if (await stop?.()) { throw new Error(PendingPlacements.stopped); }
       await this.before(campaign, r, source);
       await campaign.install({ ...r, bundle: this.found(r.bundle, source), begun: 0 }, from, false,
         i === requests.length - 1);
@@ -316,10 +345,12 @@ export class PendingPlacements {
     return p.files ? new OverlayBundleSource(source, Object.fromEntries(Object.entries(p.files)
       .map(([path, text]) => [this.found(path, source), text]))) : source;
   }
-  // Those held back whose places lie within so many hexes of where the company stands, in the world's order.
+  // Those held back whose places lie within so many hexes of where the company stands, in the world's order. Not those
+  // held to their day, nor those that waited through the first frame, which are taken up by where they stand (timed,
+  // come): only parsed ahead with the rest.
   private static within(campaign: Campaign, hexes: number): PendingPlacement[] {
     const held = this.held(campaign), here = campaign.world.one('at', 'party') ?? '';
-    return held.filter(p => (p.due === undefined || hexes >= this.ahead)
+    return held.filter(p => ((p.due === undefined && !p.soon) || hexes >= this.ahead)
       && (Crossing.hexes(campaign.module, here, p.places) ?? Infinity) <= hexes);
   }
   // Those held to the day their first hook may fire (PendingPlacement.due), taken up now: the day, where it has one,
@@ -339,10 +370,16 @@ export class PendingPlacements {
     const held = this.held(campaign).filter(p => p.due !== undefined);
     if (!held.length) { return []; }
     const w = campaign.world, now = campaign.tickState.current.elapsed;
-    const company = new Set(['party', campaign.playerActor ?? 'party']);
-    const read = new Set([w.one('at', campaign.playerActor ?? 'party') ?? w.one('at', 'party') ?? '', ...toward]);
-    return held.filter(p => (p.due !== 'neared' && now + ahead >= this.begins(p.due!))
-      || p.places.some(x => !company.has(x) && (read.has(x) || read.has(w.one('at', x) ?? ''))));
+    const here = w.one('at', campaign.playerActor ?? 'party') ?? w.one('at', 'party') ?? '';
+    const read = new Set(this.among(campaign, held, [here, ...toward]));
+    return held.filter(p => read.has(p) || (p.due !== 'neared' && now + ahead >= this.begins(p.due!)));
+  }
+  // Those of them that bind one of these places, or someone who stands in one (the first town's innkeeper); the
+  // company itself, which every one binds, aside.
+  private static among(campaign: Campaign, ps: readonly PendingPlacement[], places: readonly string[])
+    : PendingPlacement[] {
+    const w = campaign.world, company = new Set(['party', campaign.playerActor ?? 'party']), read = new Set(places);
+    return ps.filter(p => p.places.some(x => !company.has(x) && (read.has(x) || read.has(w.one('at', x) ?? ''))));
   }
   // The watch the day begins at (FictionalTime: the clock's first watch is 8 a.m. on day 1).
   private static begins(day: number): number {

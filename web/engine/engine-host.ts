@@ -93,6 +93,7 @@ export class EngineHost {
   // The game begun, for a client in the same process (the terminal) that plays it on the same session.
   get played(): PlaySession | undefined { return this.session; } warm() { this.starts.warmRules(); }
   async handle(request: Request): Promise<unknown> {
+    if (EngineTakeUp.waits.has(request.kind)) { await this.up.settled(); }
     if (request.kind === 'rehearsal') { return this.busy !== undefined || this.turn ? null : this.rehearsal.take(this.session, request); }
     EngineHost.live?.add(this); this.up.still = false;
     // What a developer needs to reproduce what the player sees (the oracle, OR-1151): asked, it changes nothing, not
@@ -118,13 +119,12 @@ export class EngineHost {
       case 'set-out': return this.begin({ ...this.made.setting(request.origin, request.rolled),
         ...request.apart ? { apart: true } : {}, ...request.opening ? { opening: request.opening } : {} });
       case 'preview': return Creation.preview(request.party, request.generated);
-      case 'begin': return this.begin(request);
-      case 'ready': this.starts.prepare(request); return null;
+      case 'begin': return this.begin(request); case 'ready': this.starts.prepare(request); return null;
       case 'resume': return this.resume(request.saved, { world: request.world, apart: request.apart });
       // A grave move of a fight chosen once (OR-2802), within the battle's turn: armed, and the frame told again.
       case 'perform': return this.turn && EngineAside.arms(this.session!, request.command) ? this.frame()
         : this.command(() => this.repeats.stale(request) ?? this.repeats.pressed(request)
-          ?? this.whole(request.command));
+          ?? this.whole(request.command), request.command);
       case 'fight': if (!this.flow.held(request.choice, () => { this.pressing = false; this.post({ kind: 'frame', frame: this.frame() }); })) {
         this.pressing = !!request.through; this.fight(request.choice);
       } return null;
@@ -142,9 +142,9 @@ export class EngineHost {
         return this.session ? JSON.stringify({ build: BuildStamp.current, checkpoint: this.session.checkpoint(true),
           log: this.log, ...this.bound ? { bound: this.bound } : {} }) : null;
       // Every surface earned (the oracle's; a spec's earned stage, OR-1245), and the frame drawn again with them.
-      // What was committed, once what is being taken up between frames is (a session's own step, as a checkpoint
-      // waits for it): read meanwhile, a take-up under way was counted with the next command (OR-8825).
-      case 'story': return this.log; case 'receipts': await this.up.settled(); return this.session?.receipts ?? []; case 'earn': await this.up.settled(); Earned.grant(this.session?.campaign); return this.session ? this.settled() : null;
+      // Both once what is being taken up between frames is (EngineTakeUp.waits): read meanwhile, a take-up under way
+      // was counted with the next command (OR-8825).
+      case 'story': return this.log; case 'receipts': return this.session?.receipts ?? []; case 'earn': Earned.grant(this.session?.campaign); return this.session ? this.settled() : null;
     }
   }
   // A choice in the making of a life, and the start it now asks for made ready meanwhile (see EngineStarts.readying)
@@ -266,11 +266,12 @@ export class EngineHost {
   }
   // One command at a time in a game: another, while one is under way, is not done, and leaves that one as it was (a
   // fight waiting on the player went unanswerable: the review's A2); nor refused, but answered (EngineUnderway).
-  private command<T>(run: () => Promise<T>): Promise<T> {
+  // pressed: the act asked for, which what is being taken up may be given up for (EngineTakeUp.yieldTo).
+  private command<T>(run: () => Promise<T>, pressed?: string): Promise<T> {
     const busy = this.busy === this.game && this.underway.answer(this.working, this.aside, this.turn && this.frame());
     if (busy) { return busy as Promise<T>; }
     const game = this.busy = this.game, asked = performance.now();
-    const done = this.up.yieldTo().then(() => { this.waited = performance.now() - asked; return run(); })
+    const done = this.up.yieldTo(pressed).then(() => { this.waited = performance.now() - asked; return run(); })
       .finally(() => { if (this.busy === game) { this.busy = undefined; } });
     this.working = done.catch(() => undefined); return done;
   }
@@ -542,8 +543,8 @@ export class EngineHost {
       ...going, ...Serials.shown(campaign, this.told?.event), transcript: session.transcript });
   }
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
-  protected readonly aside = new EngineAside(() => ({ session: this.session, screen: this.screen,
-    acting: this.busy === this.game && !this.turn && this.working }), m => this.post(m), () => this.up.heard());
+  protected readonly aside = new EngineAside(() => ({ session: this.session, screen: this.screen, acting: this.up.under
+    || this.busy === this.game && !this.turn && this.working }), m => this.post(m), () => this.up.heard());
   // A command of the session's own done (an aim followed, the focus), held as the last, and the game kept.
   private readonly keeping = (done: Commanded) => { this.commanded = done; this.saving(); };
   protected asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }

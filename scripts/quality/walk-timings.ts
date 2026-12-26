@@ -50,9 +50,11 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //               as the page's host takes it up while the player reads: PendingPlacements.soon)
 //   atOnce:     the start and its first act measured together, the act pressed at once (OR-9361; the owner's review of
 //               21 December, item 5.7: "a faster frame followed by a slower first act is not a gain"): the first
-//               frame, what the world held through it taken up (a press waits for it: EngineTakeUp.soon), and the
-//               first act answered. `first` leaves the take-up to the reading between, as a player who reads first
-//               meets it; atOnce is the first act of one who does not
+//               frame, what the world held through it taken up (EngineTakeUp.soon), and the first act answered, as
+//               a press waits for it that goes where what was held stands; one that stays on the road in goes before
+//               it (PendingPlacements.first, OR-9363) and is answered sooner than this says. `first` leaves the
+//               take-up to the reading between, as a player who reads first meets it; atOnce is the first act of one
+//               who does not
 //   ahead:      the same start taken up from its world made ahead (StartSnapshots, OR-2710: kept as the walk began,
 //               then taken up in a new process, as a player's is) and its first frame told; aheadFirst, its first act
 //   turn:       the median turn, every turn of the walk

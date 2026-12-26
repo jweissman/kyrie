@@ -8,6 +8,7 @@ import { Career } from './career';
 import { WorldAssembler } from './world-assembler';
 import { Turns } from './turns';
 import { ModuleBundle, type BundleRequest } from '../campaign/module-bundle';
+import type { Stop } from '../campaign/pending-placements';
 import { AwaitedStagings } from '../campaign/awaited-stagings';
 import { WorldGrid } from './world-grid';
 import { WorldShape } from './world-shape';
@@ -116,7 +117,7 @@ export class Frontier {
   due(campaign: Campaign, toward: readonly string[] = []): string[] {
     return ModuleBundle.pending.due(campaign, toward);
   }
-  takeUp(campaign: Campaign, ids: readonly string[], stop?: () => boolean) {
+  takeUp(campaign: Campaign, ids: readonly string[], stop?: Stop) {
     return ModuleBundle.pending.takeUp(campaign, ids, this.base, stop);
   }
   // The province a place is a way into: its gate on the country's land, or its way within the first town's own hex

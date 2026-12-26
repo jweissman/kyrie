@@ -15,7 +15,8 @@
 // Each reading is the first frame and the first act together (OR-9361; the owner's review of 21 December, item 5.7):
 // the start, its first frame told, what the world held through it taken up (none unless --frame), and the first row it
 // offers answered; startMs is the start alone, as it was read before. --frame: begun as the page begins a life (what is
-// near held through the first frame: PlayTool's --frame), the take-up waited for, as a press at once waits for it.
+// near held through the first frame: PlayTool's --frame), the take-up waited for, as a press at once waits for it that
+// goes where what was held stands (one that stays on the road in goes before it: PendingPlacements.first, OR-9363).
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PlayTool } from '../../src/cli/play-tool';
