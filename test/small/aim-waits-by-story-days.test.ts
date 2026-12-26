@@ -78,6 +78,16 @@ describe('an aim that waits for a day its story counts', () => {
     t.follow('letter');
     expect([t.glance.need, t.gold]).toEqual([['Your aim waits: there is nothing to do for it yet.'], []]);
   }, 30000);
+  // The Still Hours' day ends at nine, and an aim of its day waits for no nine o'clock: its end is that Edda is told
+  // (OR-12041; the guard an aim is held under had been read for its end).
+  it('is not said to wait for the hour that only shuts it, where its author says what ends it', async () => {
+    const aim = (ends: string) => Tiny.start(`Place green "the green" is room outdoors. Company party "You" of 1 at green.
+      Place step "the step" is room outdoors. Relation told(group). Query night() means hour(clock) >= 21.
+      Objective truth when not night() ${ends} "Tell Edda how he went.". Goal false.`, { horizon: [] });
+    const said = async (ends: string) => (await aim(ends)).follow('truth').glance.need?.join(' ') ?? '';
+    expect(await said('until night()')).toContain('Your aim waits until 9:00 p.m.');
+    expect(await said('until told(party)')).not.toContain('Your aim waits');
+  }, 30000);
   // The Lull's Working Day waits on two of its nights, and its people lie down in the evening.
   it('says the hour an act for it can be done here, where only the hour keeps it', async () => {
     const t = await Tiny.start(`Place green "the green" is room outdoors. Company party "You" of 1 at green.

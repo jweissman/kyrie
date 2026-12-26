@@ -127,6 +127,13 @@ describe('an aim met', () => {
     const t = await taken(shaft.replace(/ {2}Milestone.*\n/, ''));
     expect(told(t)).toEqual(['Your aim now: Bring the heart of the vein up out of the workings.']);
   });
+  // The story's own end leaves the last aim met, and nothing to go on to: the door knocked through at the Warm Wall was
+  // told down to its last lamp, and then "Your aim now: The drove goes down in the morning." (OR-12045).
+  it('says no aim to go on to once the story it is in has ended', async () => {
+    const t = await taken(`${shaft}
+      Ending found "What was left of her" when carries(party, pin) "You go no further.".`);
+    expect([t.campaign.running, told(t)]).toEqual([false, ['Your aim is met.']]);
+  });
   it('is not said where none was followed, nor of one that ends with nothing seen through', async () => {
     expect(told(await taken(shaft, false))).toEqual([]);
     expect(told(await taken(shaft.replace(/ {2}Milestone.*\n/, ''))).filter(l => l.startsWith('Your aim is met'))).toEqual([]);

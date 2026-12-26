@@ -19,7 +19,9 @@ export class AimMet {
     if (!was || now.some(o => o.id === was)) { return {}; }
     const ended = events().flatMap(e => ToldConsequences.all(e))
       .flatMap(c => c.kind === 'aim' && c.aim === was ? [c.ended] : [])[0];
-    const next = now.find(o => o.id === after.followed)?.text;
+    // None after the story's own end: the Warm Wall's drove goes down in the morning, and there is no morning to play
+    // (OR-12045).
+    const next = after.running === false ? undefined : now.find(o => o.id === after.followed)?.text;
     // In a clause or two: the whole of it is the Book's, and the party's aside's.
     const on = next && AimSaid.told(FictionalTime.prose(next));
     return ended === 'met' ? { met: on ? { on } : {} }
