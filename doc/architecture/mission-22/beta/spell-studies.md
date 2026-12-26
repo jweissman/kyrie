@@ -1,8 +1,8 @@
 # Spell studies and the SRD lists
 
 Each of the eight schools and eighteen domains teaches three spells per level, cantrips included.
-The 780 places in data/catalog/spell-studies.json draw on 368 spells. Of those, 262 come from Orsino
-and 216 have an SRD comparison. The groups overlap. The first spell can fill the specialist's first
+The 780 places in data/catalog/spell-studies.json draw on 371 spells. Of those, 260 come from Orsino
+and 220 have an SRD comparison. The groups overlap. The first spell can fill the specialist's first
 pick at that level. The other studies lead the list of lessons on advancement. Where a domain lacks a
 cantrip of its own, the first study supplies it. The test in test/spell-studies.test.ts checks each
 lesson against the spells a seventeenth-level caster knows or can learn.
@@ -24,8 +24,8 @@ fifth slot, available at level nine. test/small/raise-afield.test.ts checks both
 
 ## Reading the comparison
 
-The 266 spell entries in the concordance cover 204 distinct SRD records. Both traditions can teach a spell.
-The comparison uses the wizard or cleric level where available. For 38 local adaptations
+The 271 spell entries in the concordance cover 207 distinct SRD records. Both traditions can teach a spell.
+The comparison uses the wizard or cleric level where available. For 40 local adaptations
 test/srd-spell-structure.test.ts also checks the named alternative list. Those rows still fail the
 class-list comparison. The remaining catalog has no such match. The duration comparison samples
 caster levels 1, 5, 10 and 20. A match on the clock alone says nothing about an effect's other rules.
@@ -42,6 +42,39 @@ for the spells available to play. The Orsino registry has 285 entries in its two
 Chant and Meditate are techniques. The other 283 have playable spells. The registry check in
 test/high-magic.test.ts covers both families. A playable spell can still omit a source rule.
 
+## The first rule to prove
+
+Run `bun scripts/srd-manifest.ts` to regenerate the task table and its title lists in
+`doc/architecture/mission-21/rules/srd-manifest.md`. The assignments in
+`data/sources/srd35/migration-paths.json` pick one starting point per title. A spell can need
+several rules. The report drops mapped titles from each task automatically. The authoring pools
+use the same groups, for example `path:route`.
+
+The three clouds took the unmapped count from 401 to 398 of 605. Of those 398, 312 appear on the
+wizard or cleric lists, 67 at level seven or higher on either list. The
+other 86 appear only on other lists. The field scan flags no missing rule for 134, yet the text
+can still require new behaviour. Of the 207 mapped titles, 76 still fall short on resolution,
+26 pass the measured fields and 105 also have play evidence. These checks cannot certify every
+clause of a spell.
+
+- For high levels start with travel. Of 18 titles, 15 are on the two lists and eight are high
+  level. Test a destination the caster knows, a blocked arrival and the same companions arriving
+  once. A portal still needs a return path. Defensive reactions have six high-level titles. Test
+  a reflected spell against another reflector and prove that a single casting terminates.
+- For breadth start with selecting a real object. The 25 object interactions and 17 gear
+  enchantments need different follow-up tests. Move an enchanted weapon between hands and owners
+  and check that its benefit expires on the item. Then change a lock and try the same door again.
+- A scan of nearby facts (17 titles) can share filters with remote perception (16). Test that
+  discovering a chest from afar gives no means to open it. Only three of the 15 summon-table
+  candidates occur on the two lists.
+
+Fog Cloud, Acid Fog and Incendiary Cloud now leave an area in the chosen rank. The Water domain
+also has the first two. Casting counts as the first round. Each new round checks the occupants
+again, using the original caster's values and fresh saves. The caster is spared, companions are
+exposed and concealment is a flat 20%. The clock ends with the fight. Distance, wind, drift,
+slowed movement and damage to objects remain outside this model. Mind Fog and Stinking Cloud
+need exposure history and effects after exit. Grease and Web also need movement rules.
+
 ## The high levels
 
 Among spells listed at levels seven through nine for wizards or clerics, the concordance has the
@@ -50,7 +83,7 @@ following coverage. Count an SRD title once per list, even if its playable versi
 | Level | Sorcerer or wizard | Cleric |
 | --- | --- | --- |
 | 7 | 12 of 35 | 11 of 18 |
-| 8 | 12 of 35 | 6 of 17 |
+| 8 | 13 of 35 | 6 of 17 |
 | 9 | 12 of 24 | 5 of 11 |
 
 The four words now compare each creature’s Hit Dice with the actual caster level. They can catch

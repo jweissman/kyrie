@@ -5,10 +5,11 @@
 // structured fields (school, descriptors, name, target, duration, save, dice: no rules text is extracted), the
 // capabilities it would need, and an execution grade: E3 where its resolution passes the fidelity census and a focused
 // test proves its play identity, E2 where its resolution passes, E1 where it is mapped and castable, E0 where it is
-// unmapped (with what blocks it, or ready where it needs nothing the engine lacks). A family is a proposal, never an
+// unmapped, with a primary task and any flags the fields suggest. A family is a proposal, never an
 // approval (the strategy's §9). Writes doc/architecture/mission-21/rules/srd-manifest.md and .json.
 //   bun scripts/srd-manifest.ts [--check]
 import { readFileSync } from 'node:fs';
+import paths from '../data/sources/srd35/migration-paths.json';
 import srd from '../data/sources/srd35/spells.json';
 import { SpellFidelity, type SpellRow, type SrdSpell } from '../src/cli/srd-spell-fidelity';
 import { AtomicFile } from '../src/cli/atomic-file';
@@ -16,7 +17,7 @@ import { AtomicFile } from '../src/cli/atomic-file';
 type Grade = 'E0' | 'E1' | 'E2' | 'E3';
 export interface SrdManifestEntry {
   id: string; name: string; levels: string; school: string; family: string; needs: string[];
-  missing: string[]; mapped?: string; grade: Grade }
+  missing: string[]; mapped?: string; grade: Grade; path?: string }
 
 export class SrdManifest {
   static readonly spells = (srd as unknown as { spells: Record<string, SrdSpell> }).spells;
@@ -24,7 +25,7 @@ export class SrdManifest {
   // saves, damage and healing scaled by casting level, conditions with a duration, field casting and planar travel,
   // and the melee and ranged touch (srd-proving-cases.md case 35). Everything else a record needs is missing, and
   // blocks it.
-  static readonly present = new Set(['area.burst', 'area.cone', 'area.line', 'area.chain', 'effect.harm', 'effect.heal',
+  static readonly present = new Set(['area.burst', 'area.repeatingBurst', 'area.cone', 'area.line', 'area.chain', 'effect.harm', 'effect.heal',
     'effect.condition', 'effect.travel', 'effect.remove', 'effect.dispel.targeted', 'effect.dispel.greater', 'duration.converted',
     'attack.meleeTouch', 'attack.rangedTouch', 'resist.spell']);
   // Families by name first (what a spell is for), then by its fields.
@@ -65,6 +66,15 @@ export class SrdManifest {
   static needs(s: SrdSpell, family: string): string[] {
     const t = s.targets.toLowerCase(), d = s.duration.toLowerCase(), name = s.name.replace(/[\u2018\u2019]/g, "'").toLowerCase();
     const out = new Set([this.effects[family]!]);
+    if (['fog cloud', 'incendiary cloud', 'acid fog'].includes(name)) {
+      out.delete('area.persistent');
+      out.add('area.repeatingBurst');
+    }
+    if (['mind fog', 'stinking cloud'].includes(name)) {
+      out.delete('area.persistent');
+      out.add('area.repeatingBurst');
+      out.add('area.exposure');
+    }
     if (family === 'removal') {
       if (name === 'dispel magic') { out.delete('effect.remove'); out.add('effect.dispel.targeted'); }
       else if (name === 'dispel magic, greater') { out.delete('effect.remove'); out.add('effect.dispel.greater'); }
@@ -85,6 +95,13 @@ export class SrdManifest {
     return [...out].sort();
   }
   static entries(): SrdManifestEntry[] {
+    const route = new Map<string, string>();
+    for (const path of paths) {
+      for (const id of path.spells) {
+        if (!Object.hasOwn(this.spells, id) || route.has(id)) { throw new Error(`Invalid migration assignment: ${id}`); }
+        route.set(id, path.id);
+      }
+    }
     const rows = new Map<string, SpellRow>();
     for (const row of SpellFidelity.rows()) {
       const previous = rows.get(row.srd);
@@ -96,6 +113,7 @@ export class SrdManifest {
       const passes = row?.grades.resolution === 'pass';
       const grade: Grade = !row ? 'E0' : passes && row.grades.identity === 'proved' ? 'E3' : passes ? 'E2' : 'E1';
       return { id, name: s.name, school: s.school, family, needs, missing, grade,
+        ...!row && route.has(id) ? { path: route.get(id)! } : {},
         levels: Object.entries(s.levels).map(([list, n]) => `${list} ${n}`).join(', '), ...ours ? { mapped: ours } : {} };
     }).sort((a, b) => a.id.localeCompare(b.id));
   }
@@ -108,6 +126,33 @@ export class SrdManifest {
   private static tally(this: void, es: SrdManifestEntry[], f: (e: SrdManifestEntry) => boolean): number {
     return es.filter(f).length;
   }
+  // Count titles once, regardless of multiple local implementations or overlapping spell lists.
+  // A path names the first proof to attempt. Retain its assignments as migrations land, but count only E0.
+  static work(es: SrdManifestEntry[]) {
+    const gaps = es.filter(e => e.grade === 'E0');
+    return paths.map(path => {
+      const ids = gaps.filter(e => e.path === path.id).map(e => e.id);
+      const ranks = ids.map(id => {
+        const levels = this.spells[id]!.levels;
+        return Math.max(levels['Sor/Wiz'] ?? -1, levels.Clr ?? -1);
+      });
+      return { ...path, spells: ids, core: ranks.filter(n => n >= 0).length, high: ranks.filter(n => n >= 7).length };
+    }).filter(p => p.spells.length)
+      .sort((a, b) => b.high - a.high || b.core - a.core || b.spells.length - a.spells.length);
+  }
+  private static priorities(es: SrdManifestEntry[]): string[] {
+    const rows = this.work(es);
+    const gaps = es.filter(e => e.grade === 'E0');
+    const core = rows.reduce((sum, r) => sum + r.core, 0);
+    const high = rows.reduce((sum, r) => sum + r.high, 0);
+    return ['## First proofs for the remaining spells', '',
+      `Of ${gaps.length} unmapped titles, ${core} appear on the wizard or cleric lists and ${high}`,
+      'appear there at level seven or higher. Each title has one primary task. Other dependencies can remain.',
+      `Unassigned titles remaining in the source lists number ${gaps.filter(e => !e.path).length}.`, '',
+      '| Task | All | Wizard or cleric | Level 7+ on either | First proof |', '|---|---:|---:|---:|---|',
+      ...rows.map(p => `| ${p.title} | ${p.spells.length} | ${p.core} | ${p.high} | ${p.proof} |`),
+      '', '## Titles by task', '', ...rows.map(p => `- **${p.title}** (${p.id}) — ${p.spells.join(', ')}`), ''];
+  }
   static report(es: SrdManifestEntry[]): string {
     const count = this.counter(es), grades = ['E0', 'E1', 'E2', 'E3'] as const;
     const families = [...new Set(es.map(e => e.family))].sort();
@@ -118,14 +163,14 @@ export class SrdManifest {
     return ['# The SRD spell manifest', '',
       `Generated by \`bun scripts/srd-manifest.ts\` from data/sources/srd35/spells.json and the fidelity census (the`,
       'SRD migration strategy, Phase A). Families are proposed from structured fields, never approved; the catch-all',
-      '`world` is what no field placed, to be reviewed. Grades: E3 resolution passes and play identity proved, E2',
+      '`world` holds the records the fields did not classify. Grades: E3 resolution passes and play identity proved, E2',
       'resolution passes, E1 mapped and castable, E0 unmapped. Do not edit by hand.', '',
       `**${es.length} records**, every one visible: ${grades.map(g => `${g} ${count(e => e.grade === g)}`).join(', ')}.`,
-      `Unmapped and needing nothing the engine lacks (E0, ready for a family adapter): ${count(e => e.grade === 'E0' && !e.missing.length)}.`,
-      '', '## By family', '', '| Family | Records | Mapped (E1+) | E0 ready | E0 blocked |', '|---|---:|---:|---:|---:|',
+      `Unmapped titles with no gap flagged by the field scan (manual review still needed): ${count(e => e.grade === 'E0' && !e.missing.length)}.`,
+      '', ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
       ...families.map(f => `| ${f} | ${count(e => e.family === f)} | ${count(e => e.family === f && e.grade !== 'E0')} | ${count(e => e.family === f && e.grade === 'E0' && !e.missing.length)} | ${count(e => e.family === f && e.grade === 'E0' && e.missing.length > 0)} |`),
-      '', '## Capability demand', '', 'What each missing capability blocks among the unmapped records, and how many it alone blocks (built, they',
-      'become ready).', '', '| Capability | Blocks | Alone |', '|---|---:|---:|',
+      '', '## Field scan', '', 'Flags overlap. A sole flag may still conceal other dependencies in the spell text.',
+      '', '| Capability | Flagged | Sole flag |', '|---|---:|---:|',
       ...demand.map(d => `| ${d.c} | ${d.blocks} | ${d.alone} |`),
       '', '## Every record', '', '| SRD id | Name | Lists | Family | Grade | Missing | Westernesse |', '|---|---|---|---|---|---|---|',
       ...es.map(e => `| ${e.id} | ${e.name} | ${e.levels} | ${e.family} | ${e.grade} | ${e.missing.join(', ') || '—'} | ${e.mapped ?? '—'} |`),

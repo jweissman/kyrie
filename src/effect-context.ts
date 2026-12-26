@@ -30,7 +30,8 @@ export interface EffectContext {
   // The creatures an ability drew at random, drawn once for all its effects and its resist saves.
   drawn?: Fighter[];
   // Where an area is let loose, and its shape: whoever stands there is caught (see Positions).
-  aim?: { area: Area; at: string };
+  aim?: { area: Area; at: string; caught?: Fighter[] };
+  areas?: import('./spell-areas').SpellAreas;
   // An ability another one casts (Orsino's cast effect) costs nothing.
   free?: boolean;
   // A spell that allows spell resistance being cast: whom it has got past, or not, checked once each (SpellResistance).

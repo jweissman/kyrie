@@ -484,6 +484,7 @@
           "mirror_images",
           "minor_figment",
           "major_figment",
+          "fogged",
           "misted",
           "unremarked"
         ],

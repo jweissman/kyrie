@@ -164,6 +164,8 @@ export class SpellFidelity {
   // How long what it lays lasts, at the same four casting levels as harm. The former census called every duration
   // of twenty rounds or more `long`, falsely making a minute, ten minutes and an hour the same spell duration.
   private static lasts(a: Ability): string {
+    const zone = a.spell?.zoneDuration;
+    if (zone) { return this.duration(this.levels.map(level => Lasting.at(zone, level))); }
     if (a.spell?.sustain) { return `concentration (up to ${a.spell.sustain} rounds)`; }
     const laid = a.effects?.find(e => e.kind === 'apply' || e.kind === 'summon' && e.duration !== undefined);
     if (!laid || !('duration' in laid) || !laid.duration) { return 'instant'; }

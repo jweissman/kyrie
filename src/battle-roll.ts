@@ -1,3 +1,7 @@
+import { SpellAreas } from './spell-areas';
+import { Fighting } from './rules/fighting';
+import type { BattleDraws } from './battle-draws';
+import type { Expressions } from './rules/expressions';
 import { Content } from './content';
 import { Effects } from './effects';
 import type { Battle } from './battle';
@@ -8,6 +12,21 @@ type ArenaAbility = Battle['repertoire'][number];
 
 // Who and what a fight is fought with, found sound before it begins (Battle's own, kept apart from its loop).
 export class BattleRoll {
+  static initiative(living: Fighter[], expressions: Expressions, draws: BattleDraws,
+    { round, opening }: { round: number; opening: Battle['opening'] }) {
+    const rolls = living.map(f => {
+      const m = Effects.modifiers(f), dice = expressions.keyed(`${round}:${draws.of(f.id)}:i`);
+      return { id: f.id, roll: Fighting.d20(() => dice.number('1d20'), m)
+        + Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0) };
+    });
+    rolls.sort((a, b) => b.roll - a.roll);
+    if (opening) {
+      const ours = opening === 'seen' ? 1 : -1;
+      const first = new Set(living.filter(f => f.team === 'fighters').map(f => f.id));
+      rolls.sort((a, b) => (Number(first.has(b.id)) - Number(first.has(a.id))) * ours);
+    }
+    return rolls;
+  }
   // The ability lists found sound, by their length then (see validate).
   private static readonly sound = new WeakMap<ArenaAbility[], number>();
   // And each ability found sound, whatever list it is in, where nothing of it turns on the list: one that teaches
@@ -53,6 +72,7 @@ export class BattleRoll {
       for (const n of [ability.cost ?? 0, ability.cooldown ?? 0]) {
         if (!Number.isSafeInteger(n) || n < 0) { throw new Error('Invalid ability cost/cooldown'); }
       }
+      SpellAreas.validate(ability);
       ability.effects.forEach(effect => Effects.validate(effect, abilityIds));
       if (!ability.effects.some(e => BattleRoll.teaches(e))) { BattleRoll.found.add(ability); }
     }

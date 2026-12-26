@@ -6,7 +6,7 @@ import { Targeting } from '../rules/targeting';
 export class EffectSummary {
   // The short effect template cannot express a group limit, alternate harm or a conditional escape.
   static complex(ability: ArenaAbility): boolean {
-    return !!ability.spell?.sustain || ability.effects.some(e =>
+    return !!ability.spell?.sustain || !!ability.spell?.zoneDuration || ability.effects.some(e =>
       (e.kind === 'remove' && e.dispel === 'greater') || e.targetHitDice?.casterMinus !== undefined ||
       e.group || 'against' in e || 'survive' in e || 'escape' in e || e.targetWithoutRace);
   }

@@ -81,6 +81,7 @@ export class EffectSentences {
   }
 
   private static apply(e: Extract<Effect, { kind: 'apply' }>): Printed {
+    if (e.dispellable !== undefined) { return { lacks: 'apply.dispellable' }; }
     if (e.escape) { return { lacks: 'apply.escape' }; }
     if (e.amount) { return { lacks: 'apply.amount' }; }
     if (typeof e.duration !== 'number') { return { lacks: 'apply.duration' }; }

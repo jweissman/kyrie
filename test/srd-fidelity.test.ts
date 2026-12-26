@@ -82,6 +82,22 @@ describe('the SRD fidelity census', () => {
     expect(new Content('spell:local-fireball').generate('local_spell_record', { id: 'fireball' }))
       .toMatchObject({ id: 'fireball', localId: 'fireball', tradition: 'arcane', srd: 'fireball' });
   });
+  it('gives each unmapped SRD title one primary task and counts each list overlap once', () => {
+    const entries = SrdManifest.entries(), work = SrdManifest.work(entries);
+    const gaps = entries.filter(r => r.grade === 'E0').map(r => r.id);
+    expect(work.flatMap(r => r.spells).sort()).toEqual(gaps.sort());
+    const wizard = gaps.filter(id => 'Sor/Wiz' in SrdManifest.spells[id]!.levels);
+    const cleric = gaps.filter(id => 'Clr' in SrdManifest.spells[id]!.levels);
+    expect(work.reduce((n, r) => n + r.core, 0)).toBe(new Set([...wizard, ...cleric]).size);
+    expect(work.reduce((n, r) => n + r.high, 0)).toBe(gaps.filter(id => Object.entries(SrdManifest.spells[id]!.levels)
+      .some(([list, level]) => ['Sor/Wiz', 'Clr'].includes(list) && level >= 7)).length);
+    expect(entries.filter(r => r.grade !== 'E0' && r.path)).toEqual([]);
+    expect(entries.find(r => r.id === 'acid-fog')).toMatchObject({ grade: 'E3', missing: [] });
+    expect(entries.find(r => r.id === 'stinking-cloud')?.missing).toContain('area.exposure');
+    const next = entries.find(e => e.grade === 'E0')!;
+    expect(SrdManifest.work(entries.map(e => e === next ? { ...e, grade: 'E1' } : e))
+      .flatMap(r => r.spells)).not.toContain(next.id);
+  });
   it('grades all four mapped mass cures through existing effects', () => {
     expect(SrdManifest.main([])).toBe(0);
     const records = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-manifest.json', 'utf8')) as {
@@ -238,6 +254,7 @@ describe('SRD fidelity rows', () => {
       'freezing_sphere', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
       'irresistible_dance', 'freedom', 'waves_of_fatigue', 'waves_of_exhaustion',
       'regenerate',
+      'acid_fog', 'fog_cloud', 'incendiary_cloud', 'acid_fog_ocean', 'fog_cloud_ocean',
       'summon_monster_viii', 'summon_monster_viii_divine', 'time_stop', 'weird'].sort());
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',
       identity: 'unassessed' });

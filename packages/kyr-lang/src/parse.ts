@@ -79,7 +79,8 @@ export interface ArenaAbility {
   description?: string;
   // A spell spends a slot and is gated by its level; a technique with a level is gated the same way.
   // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
-  spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string; sustain?: number; resistance?: boolean };
+  spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string; sustain?: number;
+    resistance?: boolean; zoneDuration?: number | Amount };
   level?: number;
   resist?: { kind: string; difficulty: Amount };
   // orEnemy: conditions of the one aimed at, any of which serves as well as the user's own status does.

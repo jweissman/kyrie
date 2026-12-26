@@ -1,0 +1,116 @@
+import { describe, expect, it } from 'bun:test';
+import { Battle, type Fighter } from '../src/arena';
+import { Content } from '../src/content';
+import { Effects } from '../src/effects';
+import { ItemCatalog } from '../src/item-catalog';
+import { CombatModel } from '../src/ui/combat-model';
+import { SpellAreas } from '../src/spell-areas';
+import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
+import { PlayChapters } from '../src/handbook/phb-play';
+import { adept, foe, lookup } from './support/spell-trial';
+import type { ArenaAbility } from 'kyr-lang';
+
+const ally = () => ({ ...foe('ally'), team: 'fighters' as const });
+const bow = () => {
+  const f = foe('archer');
+  f.equipment.weapon = ItemCatalog.canon.weapon('shortbow');
+  return f;
+};
+const fight = (id: string, others: Fighter[], level?: number) => {
+  const mage = adept([id]);
+  if (id.endsWith('_ocean')) { mage.classId = 'cleric'; mage.wisdom = 22; }
+  const scroll: ArenaAbility = { id: 'scroll', name: 'Scroll', effects: [
+    { kind: 'cast', target: 'enemy', ability: id, castingLevel: level! }] };
+  if (level) { mage.abilities = [scroll.id]; }
+  const b = new Battle({ id: 'clouds', combatants: [mage, ...others],
+    abilities: level ? [...Content.abilities, scroll] : Content.abilities }, 'swamp', 80);
+  expect(b.acting).toBe('mage');
+  const command = b.legalCommands().find(c => c.ability === (level ? scroll.id : id) && c.target === 'foe');
+  expect(command, id).toBeDefined();
+  b.step(command!);
+  return b;
+};
+const rounds = (b: Battle) => b.record.filter(e => e.type === 'initiative').length;
+const advance = (b: Battle) => {
+  const start = rounds(b);
+  for (let i = 0; i < 12 && rounds(b) === start && !b.state.outcome; i++) {
+    b.step(b.legalCommands().find(c => c.ability === 'wait')!);
+  }
+  expect(rounds(b)).toBe(start + 1);
+};
+const hits = (b: Battle) => b.record.flatMap(e => e.type === 'damage' ? [e.target] : []);
+const covered = (b: Battle) => b.state.combatants.filter(f => f.hp && Effects.modifiers(f).concealment).map(f => f.id);
+
+describe('spells that stay in a battle zone', () => {
+  it('holds the press after the original target falls and catches the next occupant', () => {
+    const b = fight('acid_fog', [ally(), { ...foe(), hp: 1 }, bow()], 2);
+    expect(hits(b)).toEqual(['ally', 'foe']);
+    expect(covered(b)).toEqual(['ally']);
+    expect(b.state.areas).toEqual([{ spell: 'acid_fog', name: 'Acid Fog', zone: 'press', remaining: 2 }]);
+    expect(CombatModel.build(b, undefined, undefined, { quick: true }).laws)
+      .toContainEqual({ name: 'Acid Fog in the press', text: '2 rounds left.' });
+    advance(b);
+    expect(hits(b)).toEqual(['ally', 'foe', 'ally', 'archer']);
+    expect(covered(b)).toEqual(['ally', 'archer']);
+    expect(b.state.areas![0]!.remaining).toBe(1);
+    advance(b);
+    expect(b.state.areas).toBeUndefined();
+    expect(covered(b)).toEqual([]);
+    expect(hits(b)).toHaveLength(4);
+    expect(b.record.filter(e => e.type === 'action' && e.command.ability === 'acid_fog')).toHaveLength(1);
+  });
+  it('rolls a fresh Reflex save for each exposure and spends a single slot', () => {
+    const run = () => {
+      const b = fight('incendiary_cloud', [ally(), foe(), bow()]);
+      advance(b);
+      advance(b);
+      const saves = b.record.flatMap(e => e.type === 'save' ? [[e.target, e.kind, e.difficulty]] : []);
+      expect(saves).toEqual(Array(3).fill([['ally', 'reflex', 24], ['foe', 'reflex', 24]]).flat());
+      expect(b.state.combatants[0]!.slots![7]).toBe(1);
+      expect(b.state.areas![0]!.remaining).toBe(15);
+      expect(hits(b)).toEqual(['ally', 'foe', 'ally', 'foe', 'ally', 'foe']);
+      return b.record;
+    };
+    expect(run()).toEqual(run());
+  });
+  it('gives both traditions the same cloud with their own slot and clock', () => {
+    for (const id of ['fog_cloud', 'fog_cloud_ocean', 'acid_fog', 'acid_fog_ocean']) {
+      const b = fight(id, [foe(), bow()]);
+      const acid = id.startsWith('acid');
+      const slot = acid ? id.endsWith('_ocean') ? 7 : 6 : 2;
+      expect(b.state.combatants[0]!.slots![slot - 1]).toBe(1);
+      expect(b.state.areas![0]!.remaining).toBe(acid ? 17 : 1700);
+      advance(b);
+      expect(covered(b)).toEqual(['foe']);
+      expect(hits(b)).toHaveLength(acid ? 2 : 0);
+      expect(b.record.filter(e => e.type === 'status' && e.detail === 'fogged')).toHaveLength(1);
+      expect(SpellFidelity.row(id, SpellFidelity.map[id]!).duration.verdict).toBe('exact');
+      expect(Object.fromEntries(PlayChapters.spell(id, 9).facts!).Duration).toContain('level');
+      b.close();
+      expect(b.state.areas).toBeUndefined();
+    }
+  });
+  it('can conceal the friendly rear without also protecting a foe', () => {
+    const b = new Battle({ id: 'cover', combatants: [adept(['fog_cloud', 'acid_fog']), ally(),
+      { ...bow(), team: 'fighters' }, foe()], abilities: Content.abilities }, 'cover', 80);
+    const cover = b.legalCommands().filter(c => c.target === 'archer');
+    expect(cover.map(c => c.ability)).toEqual(['fog_cloud']);
+    b.step(cover[0]!);
+    expect(covered(b)).toEqual(['archer']);
+    expect(b.state.areas?.[0]?.zone).toBe('fighters');
+  });
+  it('ends combat once when a later pulse kills the last foe', () => {
+    const b = fight('acid_fog', [{ ...foe(), hp: 13 }], 8);
+    for (let i = 0; i < 7 && !b.state.outcome; i++) { advance(b); }
+    expect(b.state.outcome).toBe('fighters');
+    expect(b.record.filter(e => e.type === 'end')).toHaveLength(1);
+    expect(b.record.at(-1)?.type).toBe('end');
+  });
+  it('rejects ambiguous clocks, resistance, and effects that would cast again', () => {
+    const fog = lookup('acid_fog');
+    for (const change of [{ area: 'line' }, { spell: { ...fog.spell, zoneDuration: 0 } },
+      { spell: { ...fog.spell, resistance: true } }, { effects: [{ kind: 'cast', ability: 'acid_fog', target: 'enemy' }] }]) {
+      expect(() => SpellAreas.validate({ ...fog, ...change } as ArenaAbility)).toThrow('lingering burst');
+    }
+  });
+});

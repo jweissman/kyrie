@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A cloud outlasts its target and catches the next archer to enter the press
+    Spec: test/spell-areas.test.ts
+    In: spells that stay in a battle zone
+    Test: holds the press after the original target falls and catches the next occupant
+
+  Scenario: Each outstanding SRD spell has a first task even if it belongs to several lists
+    Spec: test/srd-fidelity.test.ts
+    In: the SRD fidelity census
+    Test: gives each unmapped SRD title one primary task and counts each list overlap once
+
   Scenario: Harm can leave a wounded defender standing
     Spec: test/divine-corrections.test.ts
     In: clerical prayers in the press

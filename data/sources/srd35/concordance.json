@@ -548,7 +548,12 @@
   "nightmare_arcane": "nightmare",
   "cloudkill_arcane": "cloudkill",
   "earthquake_divine": "earthquake",
-  "symbol_of_insanity_divine": "symbol-of-insanity"
+  "symbol_of_insanity_divine": "symbol-of-insanity",
+  "fog_cloud": "fog-cloud",
+  "acid_fog": "acid-fog",
+  "incendiary_cloud": "incendiary-cloud",
+  "acid_fog_ocean": "acid-fog",
+  "fog_cloud_ocean": "fog-cloud"
  },
  "identities": {
   "boar/wild": "test/wild-boar.test.ts",
@@ -723,7 +728,12 @@
   "freedom": "test/high-magic.test.ts",
   "waves_of_fatigue": "test/high-magic.test.ts",
   "waves_of_exhaustion": "test/high-magic.test.ts",
-  "regenerate": "test/high-magic.test.ts"
+  "regenerate": "test/high-magic.test.ts",
+  "acid_fog": "test/spell-areas.test.ts",
+  "fog_cloud": "test/spell-areas.test.ts",
+  "incendiary_cloud": "test/spell-areas.test.ts",
+  "acid_fog_ocean": "test/spell-areas.test.ts",
+  "fog_cloud_ocean": "test/spell-areas.test.ts"
  },
  "conversions": {
   "sound_burst": {
@@ -1057,6 +1067,8 @@
   "chain_lightning_divine": "Air",
   "shapechange_divine": "Animal",
   "power_word_blind_divine": "War",
-  "power_word_stun_divine": "War"
+  "power_word_stun_divine": "War",
+  "acid_fog_ocean": "Water",
+  "fog_cloud_ocean": "Water"
  }
 }
