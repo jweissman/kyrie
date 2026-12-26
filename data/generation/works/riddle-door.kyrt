@@ -8,7 +8,7 @@
   Relation {id}_door(thing).
   Initially Assert {id}_door({id}).
   Thing {id} "the speaking door" on {way} {
-    State sealed blocking "A door of one grey stone fills the way in, without hinge or handle. Words are cut deep across it in the old script, and under them, in a later hand, scratched small, what they say: ‘{question}’ Below is a row of words with a hollow beside each, worn smooth by fingers.".
+    State sealed blocking "A door of one grey stone fills the way in. Words are cut deep across it in the old script, and under them, in a later hand, what they say: ‘{question}’ Below is a row of words with a hollow beside each, worn smooth by fingers.".
     State open "The stone door stands turned on its pivot, and the way in is open.".
   }
 --- right

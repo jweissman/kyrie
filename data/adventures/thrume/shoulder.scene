@@ -42,7 +42,7 @@ SITUATION stairhead-scene at stair_head
 *A stair as wide as a road goes down into the mountain in long flights, the treads worn into dips by enormous feet. The air coming up it is warm, and smells faintly of blood and salt.*
 ---
 PERSON morrach: Thane Mórrach, at thane_seat
-Role "thane of the Shoulder Hall". Species shoulder_giant. Level 12. Peaceable.
+Role "thane of the Shoulder Hall". Species shoulder_giant. Level 12. Peaceable. Pronouns he.
 State presiding "Thane Mórrach sits the high seat with his hands on his knees: grey-bearded, heavy, very still, and twice as tall as the door you came in by.".
 State deposed "Thane Mórrach sits on the floor beside the high seat with his hands bound in front of him in a ship's cable. Skarn sits the seat.".
 ---
@@ -55,10 +55,10 @@ Role "young giants spoiling for a war". Species shoulder_giant. Level 7. Numbers
 Uses go, assail. Plans 6 steps.
 ---
 PERSON rememberer: the Rememberer, at hearth
-Role "the thane's mother, keeper of the song". Species shoulder_giant. Level 10. Peaceable. Wants heart_salt.
-*The Rememberer sits at the long hearth with her hands on her knees, as large and still as a standing stone, and the fire throws her shadow up the wall to the rafters. When she speaks the whole hall seems to lean in. 'A small one,' she says, 'who walked up the road. I have not spoken to a small one since the song was shorter.'*
+Role "the thane's mother, keeper of the song". Species shoulder_giant. Level 10. Peaceable. Pronouns she. Wants heart_salt.
+*The Rememberer sits at the long hearth with her hands on her knees, as large and still as a standing stone, and the fire throws her shadow up to the rafters. When she speaks the whole hall seems to lean in. 'A small one,' she says, 'who walked up the road. I have not spoken to a small one since the song was shorter.'*
 AGAIN:
-*The Rememberer has not moved, and the shadow has moved for her. 'You came back,' she says. 'It takes the small ones a very long time to come back. I counted. It was less time than I had been told it would be.'*
+*The Rememberer has not moved, and the shadow has moved for her. 'You came back,' she says. 'It takes the small ones a very long time to come back. I counted.'*
 ---
 PERSON wolves: the hold's wolves, at kennels
 Role "frost wolves the size of ponies". Species frost_wolf. Numbers 2. Temperament territorial.
@@ -126,7 +126,8 @@ AUD. I kept a piece back. It's in the midden under us, wrapped in my shirt. I do
 ---
 SCENE rememberer-keeps with rememberer
 > [id rememberer_keeps] [once] [when not saltReturned(rememberer)] Ask the old giantess by the hearth what she keeps
-*The Rememberer turns her blind face down toward your voice, from very high up. 'Small ones,' she says, in a voice like wind in a chimney. 'I keep the song. Somebody must. The young ones would rather keep a war.' Her hand, as long as you are, moves over the pillar beside her, over the tiny endless writing. 'Your miners cut deep at the bottom of their hole, and found something red, and warm. If any of it has come up into the light, bring it to me. Then I will tell you whose it is.'*
+*The Rememberer turns her blind face down toward your voice. 'Small ones,' she says, in a voice like wind in a chimney. 'I keep the song. Somebody must. The young ones would rather keep a war.' Her hand, as long as you are, moves over the tiny endless writing beside her. 'Your miners cut deep at the bottom of their hole, and found something red, and warm. If any of it has come up, bring it to me. Then I will tell you whose it is.'*
+(Assert saltWanted(rememberer).)
 > [id rememberer_truth] [once] [when saltReturned(rememberer)] Ask the Rememberer who is warm
 *She turns her face to you and takes her hand from the pillar for the first time. 'Sit, small ones. Your Margravine thinks she is mining a mountain. There is no mountain. Thrume is the last of the old ones, and he is asleep, and the hills are the shape he sleeps in. We keep him. Your miners have cut him to the blood, and he is beginning to dream.' Her hand finds the pillar beside her. 'When he dreams, things walk. You have one in our cellar.'*
 (learn thrume_known)

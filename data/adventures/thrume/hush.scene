@@ -63,7 +63,7 @@ SCENE col-thanks with col
 ---
 // The Houses.
 PERSON lady_lull: the Lady of Lull, at lull_hall
-Role "head of House Lull". Species court_kin. Level 10. Peaceable.
+Role "head of House Lull". Species court_kin. Level 10. Peaceable. Pronouns she.
 ---
 SCENE lull-bargain with lady_lull
 > [id lull_bargain] [unless lullPact] Ask the Lady of Lull what House Lull wants
@@ -80,7 +80,7 @@ EVENT pallor_sees when at(party, pallor_hall) and not roused(hushc)
 ---
 // The Abbess and her Eye.
 PERSON abbess: the Abbess of Hush, at spire_top
-Role "the Abbess of Hush". Species court_kin. Level 14. Peaceable.
+Role "the Abbess of Hush". Species court_kin. Level 14. Peaceable. Pronouns she.
 Objects "The Abbess's long hands go still. Every thrall in Hush turns, at once, toward you. Then the soft grey people come.".
 ---
 EVENT abbess_to_choir when exhaling(fells) and at(abbess, spire_top)

@@ -37,7 +37,7 @@
     Change heave "Heave the portcullis up and wedge it" from down to up needing brawn.
   }
   Observe {w}_gate_scene at {w}_gate when true "A vaulted passage through the gatehouse, murder-holes in the roof, a guardroom on either side with its door gone. Names and tallies are scratched into the plaster where men waited out their watches.".
-  Observe {w}_bailey_scene at {w}_bailey when true "The bailey is grass and nettles round a well-head. Lean-to roofs once ran along the inside of the wall; their beam-holes are a row of black squares in the stone. The keep's hall steps go up on one side, and stone steps climb the curtain wall on the other.".
+  Observe {w}_bailey_scene at {w}_bailey when true "The bailey is grass and nettles round a well-head. Lean-to roofs once ran along the inside of the wall. The keep's hall steps go up on one side, and stone steps climb the curtain wall on the other.".
   Observe {w}_hall_scene at {w}_hall when true "The great hall fills the keep's first floor, open now to the sky where the floors above have fallen in. A hearth wide enough to stand in takes up one wall. A stair goes up inside the thickness of the other.".
   Observe {w}_solar_scene at {w}_solar when true "The lord's chamber has kept its roof. A bed-frame, a bench under the window, and an iron-bound chest that no one has managed to carry off.".
   Observe {w}_cellar_scene at {w}_cellar when true "A vaulted undercroft under the bailey, dry and cold, where the keep kept its stores. Racks for barrels stand empty along the walls.".

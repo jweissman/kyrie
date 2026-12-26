@@ -113,6 +113,14 @@ describe('a check tried once', () => {
     expect(sits.length).toBeGreaterThan(1);
     expect(sits.map(d => d.stake)).toEqual(sits.map(() => '1 coin'));
   });
+  it('says one coin once, where the act\'s own words name it', async () => {
+    const t = await Tiny.start(yard(true).replace(/}\s*$/, `}
+      Action buy "Buy the hare for a coin" at yard {
+        Requires quantity(actor, gold) >= 1. On success { Decrease quantity(actor, gold) by 1. } }
+      Initially Set quantity(party, gold) to 3.`), { party, horizon: [] });
+    const names = PlayerView.choices(t.campaign).map(r => r.choice.name);
+    expect(names.filter(n => n.startsWith('Buy'))).toEqual(['Buy the hare for a coin']);
+  });
   // OR-12069 (the blind run at 79405209, P81: a trunk's roll was found out by pressing): its odds with its one try.
   it('says how the try looks beside its one try, where the row\'s few words leave both out', async () => {
     const t = await Tiny.start(yard(true).replace('"Plead with {keeper} to open the gate"', '"Force the hasp of the gate {keeper} keeps"'),

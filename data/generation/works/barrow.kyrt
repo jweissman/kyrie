@@ -59,7 +59,7 @@
   Observe {w}_passage_scene at {w}_passage when true "A passage of great flat stones set on edge, roofed with more, so low you go bent. The floor is dry earth. It smells of nothing at all.".
   Observe {w}_left_scene at {w}_left when true "A small chamber off the passage. Bones lie on a shelf of stone, laid out with care, the skulls together at one end.".
   Observe {w}_right_scene at {w}_right when true "A small chamber off the passage, the bones in it heaped as if swept aside. Pots stand along the wall, sealed.".
-  Observe {w}_end_scene at {w}_end when true "The end chamber is larger, and higher. One of the dead lies alone on a slab, not heaped with the others: whoever it was, they were laid down last and laid down carefully.".
+  Observe {w}_end_scene at {w}_end when true "The end chamber is larger, and higher. One of the dead lies alone on a slab, not heaped with the others: whoever it was, they were laid down last, and carefully.".
 --- shape grave 1 if shape1
   Place {w}_passage "the sun-passage" is room within {w}_site underground.
   Place {w}_end "the round chamber" is room within {w}_site underground.
@@ -69,7 +69,7 @@
   Passage {w}_north "the mouth of the west recess" is doorway between {w}_end and {w}_left.
   Passage {w}_south "the mouth of the east recess" is doorway between {w}_end and {w}_right.
   Observe {w}_passage_scene at {w}_passage when true "A long straight passage of standing slabs, so long the entrance is a grey square behind you. Spirals and lozenges are pecked into the slabs at shoulder height, and the floor rises as you go in, so that the sun at its rising on one morning of the year would shine straight up it.".
-  Observe {w}_end_scene at {w}_end when true "The passage opens into a round chamber roofed with great slabs, each laid a hand further in than the one below, until a single stone closes the top far above. On the basin-stone in the middle lies one of the dead alone, laid down last and laid down carefully.".
+  Observe {w}_end_scene at {w}_end when true "The passage opens into a round chamber roofed with great slabs, each laid a hand further in than the one below, until a single stone closes the top far above. On the basin-stone in the middle lies one of the dead alone, laid down last, and carefully.".
   Observe {w}_left_scene at {w}_left when true "A recess off the round chamber. Bones lie on a shelf of stone, laid out with care, the skulls together at one end.".
   Observe {w}_right_scene at {w}_right when true "A recess off the round chamber, the bones in it heaped as if swept aside. Pots stand along the wall, sealed.".
 --- shape cairn 1 if shape2
@@ -82,7 +82,7 @@
   Passage {w}_south "the drop into the lower chamber" is shaft between {w}_end and {w}_right needing rope or climbing.
   Observe {w}_passage_scene at {w}_passage when true "A short passage of piled stone, corbelled so close overhead that you go stooping between walls laid without a gap.".
   Observe {w}_left_scene at {w}_left when true "A cell off the passage no bigger than a cupboard. Bones lie on a shelf of stone, laid out with care, the skulls together at one end.".
-  Observe {w}_end_scene at {w}_end when true "The upper chamber is high and narrow, a beehive of stone. One of the dead lies alone on a slab, laid down last and laid down carefully. In the floor a square opening goes down into the dark, and cold comes up out of it.".
+  Observe {w}_end_scene at {w}_end when true "The upper chamber is high and narrow, a beehive of stone. One of the dead lies alone on a slab, laid down last, and carefully. In the floor a square opening goes down into the dark, and cold comes up out of it.".
   Observe {w}_right_scene at {w}_right when true "Below the upper chamber, a second chamber, older, cut down into the rock itself. The bones here are heaped as if swept aside. Pots stand along the wall, sealed.".
 --- sign flute 1 if greatart
   Observe {w}_answered at {w}_passage as revelation when state({w}_flute_bone, played) "Then, from very far off, faint as breath, another flute answers: from {greatwhere}, where the greatest of the barrows of {epithet} must lie." teaches {greatfound}.

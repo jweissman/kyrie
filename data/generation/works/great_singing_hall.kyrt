@@ -7,7 +7,7 @@
 @danger 3
 @great yes
 --- outside
-  Observe {w}_face at {w} when true "The whole face of a cliff has been sung into a face: a woman's, with her eyes shut and her mouth open, as high as a tower. Her mouth is the door. Wind going into it makes a note so low you feel it in your teeth rather than hear it.".
+  Observe {w}_face at {w} when true "The whole face of a cliff has been sung into a face: a woman's, with her eyes shut and her mouth open, as high as a tower. Her mouth is the door. Wind going into it makes a note so low you feel it in your teeth.".
   Observe {w}_cut at {w} when true "Along the brow of the great face the letters of the old script flow into the stone: {oldup}." teaches {w}_named.
 --- base
   Place {w}_site "{name}" is site within {land}.

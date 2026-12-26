@@ -217,9 +217,9 @@ export class Affordances {
     const open = choices.filter(c => this.command(c) && !c.disabled && (words || !this.risky(c)) && this.kind(c, r) !== 'attack'
       && !Attending.leaving(c) && r.schema.get(this.command(c) ?? '') !== 'take_leave' && !r.again?.has(this.command(c)!));
     // The one the aim followed waits on before any other (Morrow, to be told he cannot pay, was led to be paid:
-    // OR-11083).
+    // OR-11083), what is given them no less (the red salt, brought to a giantess, was led to by nothing: OR-12074).
     const safe = open.filter(c => !this.risky(c));
-    return safe.find(c => c.own && r.advances?.has(this.command(c)!)) ?? safe.find(c => c.own) ?? safe[0] ?? open[0];
+    return safe.find(c => r.advances?.has(this.command(c)!)) ?? safe.find(c => c.own) ?? safe[0] ?? open[0];
   }
   // Someone is led for the question a lead sent the company to ask them (the notice's job: Holgar had been led for the
   // old kingdom, OR-199): a question put to someone, so only ever among a person's (TalkWeight.sought). Not while the

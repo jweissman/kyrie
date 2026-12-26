@@ -1,31 +1,46 @@
 import type { Predicate, VocabularyContext } from 'kyr-lang';
 import { RegionGeography } from './region-geography';
+import { RegionRenewal } from './region-renewal';
 import { RegionRumours } from './region-rumours';
 import { RegionSites } from './region-sites';
+import { RegionStock } from './region-stock';
 import type { Region, Site } from './region-writer';
+import type { WorkPlan } from './history/work-plans';
 import { KyrTemplates } from './kyr-template';
 import { WrittenKyr } from './written-kyr';
 import text from '../../data/generation/works/renewal.kyrt' with { type: 'text' };
 
 // What a work's end is answered by (OR-11793; DR-467). Its aim is to go and see, over in its far room, and nobody had
 // heard what was found there. Whoever of the nearest town told of the work now does (the hook its plan drew), or its
-// innkeeper; they pay for its makers' rich thing where it holds one, and know of the next. Its Kyr is the author's,
-// in data/generation/works/renewal.kyrt.
+// innkeeper. They answer what was done there: what lived in it dead or left be, its treasure in hand or not
+// (OR-12078); and know of the next. Its Kyr is the author's, in data/generation/works/renewal.kyrt.
 export class RegionHomecoming {
   static readonly template = KyrTemplates.parse(text);
-  static work(region: Region, site: Site, at: { written: string[]; values: Record<string, string>;
+  static work(region: Region, site: Site, at: { plan: WorkPlan; written: string[]; values: Record<string, string>;
     taken: Record<string, string>; vocabulary: VocabularyContext }): string[] {
-    const { written, values } = at, w = site.id, { module } = WrittenKyr.of(written, at.vocabulary);
+    const { written, values } = at, w = site.id, kyr = WrittenKyr.of(written, at.vocabulary), { module } = kyr;
     const aim = module.objectives?.find(o => o.id === `${w}_sought`), far = aim && this.far(aim.when);
     if (!far) { return []; }
     // The traveller of the next town, who may tell of it, is no one to come home to: gone on, or never met.
     const told = module.actions.find(a => a.id === `${w}_hook`)?.speaker, town = `${values.town}_`;
     const hearer = told?.startsWith(town) ? told : values.keeper!;
-    const wanted = module.entities.some(e => e.type === 'itemkind' && e.id === values.rich);
+    const treasure = module.initial.flatMap(c => c.kind === 'assert' && c.call.name === 'itemKind'
+      && c.call.args[1] === values.rich ? [c.call.args[0]!] : [])[0];
     const near = this.near(region, site, at.taken), to = { w, far, hearer, town: values.town! };
     return [...this.declared('told', { ...to, known: near.map(n => n.known).join(' '),
-      ...wanted ? { wanted: 'yes', rich: values.rich!, richname: values.richname!, price: values.richworth! } : {} }),
+      ...this.lived(region, site, at.plan, kyr),
+      ...treasure ? { wanted: 'yes', treasure, rich: values.rich!, richname: values.richname!,
+        price: values.richworth! } : {} }),
     ...near.flatMap(n => this.declared('next', { ...to, ...n }))];
+  }
+  // What lives there that the company may have to answer for: the first of those its plan wrote who are not peaceable,
+  // or what dens in it, and the room they are met in; and what will move in after them. Nobody where nothing would: a
+  // great work's keeper is a story of its own.
+  private static lived(region: Region, site: Site, plan: WorkPlan, kyr: WrittenKyr): Record<string, string> {
+    const taken = RegionRenewal.taken(region, site, plan);
+    const who = taken && (kyr.dwellers()[0] ?? RegionStock.denned(region, site, { great: false, kyr }));
+    return who ? { dweller: who.id, seen: who.room, lair: taken.lair, comers: taken.comers, told: taken.told,
+      thanks: taken.thanks } : {};
   }
   private static declared(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.declaredWhere(this.template, group, values, 'homecoming');

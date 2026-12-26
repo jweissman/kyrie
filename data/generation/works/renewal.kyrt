@@ -8,9 +8,13 @@
 // not the peaceable, dead; or the company been in its den); {thanks} the shepherds' purse.
 // `told` and `next` are what its end is answered by (src/world/region-homecoming.ts). A work's aim is over in its far
 // room ({far}), and nobody had answered it: twenty-seven pages with nothing held came after one tower (OR-11793).
-// {hearer} is who of the nearest town ({town}) told of it, or its innkeeper. `told` is every work's; `told if wanted`
-// where it holds a rich thing of its makers' ({rich}, {richname}), for which they then pay {price}, its worth; `next`
-// is each of the two works nearest ({next}, {nextwhere}), spoken of where the company has yet to see it ({open}), which
+// {hearer} is who of the nearest town ({town}) told of it, or its innkeeper. They answer what was done there (OR-12078),
+// where something lives in it that its kind of country would send again: {dweller} never met, or left where it was
+// ({seen}: the company been in its room), and then the shepherds' purse is theirs to earn or leave ({w}_hunt); or dead,
+// and one thing more is asked, to be taken or refused, where beasts will move in ({lair}: see `work`): smoke it out, and
+// none will; refused, whatever moves in is told them. `told if wanted` is where the work holds a rich thing of its
+// makers' ({treasure}, of the kind {rich}, called {richname}), for which they then pay {price}, its worth; `next` is
+// each of the two works nearest ({next}, {nextwhere}), spoken of where the company has yet to see it ({open}), which
 // the telling makes known ({known}).
 --- region
   Relation emptied(place) private. Measure nightsEmpty(place) private. Relation cleared(place).
@@ -19,10 +23,10 @@
   Person {comers} {!name} at elsewhere {
     Role "{role}, moved into {site} while it stood empty". Species {species}. Numbers {count}. Level {level}. Temperament territorial. Lair {lair}.
   }
-  Initially Set nightsEmpty({w}) to {nights}.
+  Initially Set nightsEmpty({w}) to {nights}. Relation {w}_smoked().
   Rule {w}_emptied when {!empty} and not emptied({w}) { Assert emptied({w}). }
   Rule {w}_quiet when emptied({w}) and untilLight(clock) == 1 and nightsEmpty({w}) > 0 { Decrease nightsEmpty({w}) by 1. }
-  Rule {w}_taken when emptied({w}) and nightsEmpty({w}) == 0 and at({comers}, elsewhere) { Assert at({comers}, {lair}). }
+  Rule {w}_taken when emptied({w}) and nightsEmpty({w}) == 0 and at({comers}, elsewhere) and not {w}_smoked() { Assert at({comers}, {lair}). }
   Observe {w}_taken_sign at {town}_green when at({comers}, {lair}) and able({comers}) "The flocks have been brought in close to the houses, and the gate on the road toward {site} is shut before dark.".
   Topic {w}_news with {keeper} "Ask {{keeper}} what is out at {site} now" when at({comers}, {lair}) and able({comers}) once {
     Says "'{told}, that's what,' says {{keeper}}. 'Moved into {site} while it stood empty, and nobody goes out that way now. It wants clearing again.'".
@@ -35,11 +39,58 @@
   Relation {w}_answered().
   Relation {w}_onward().
   Objective {w}_word when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() toward {hearer} by {town}_green "Bring {{hearer}} word of {{w}}.".
+--- told unless dweller
   Topic {w}_home with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() once {
     Says "'To the far end of it?' {{hearer}} has it from you room by room.".
     On discuss { Assert {w}_answered(). {!known} }
   }
+--- told if dweller
+  Relation {w}_hunted(). Relation {w}_dealt(). Relation {w}_asked(). Relation {w}_refused(). Relation {w}_paid().
+  Topic {w}_home with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() and able({dweller}) and not been(actor, {seen}) once {
+    Says "'And never met {{dweller}}?' {{hearer}} whistles. 'The shepherds would pay {thanks} coin to see that done.'".
+    On discuss { Assert {w}_answered(). {!known} }
+  }
+  Topic {w}_left with {hearer} "Tell {{hearer}} you left {{dweller}} be" when been(actor, {far}) and not {w}_answered() and able({dweller}) and been(actor, {seen}) once {
+    Says "'Still there, then.' {{hearer}} lets out a breath. 'The shepherds would pay {thanks} coin to see it done.'".
+    On discuss { Assert {w}_answered(). {!known} }
+  }
+  Topic {w}_hunt with {hearer} "Say you will deal with {{dweller}}" when {w}_answered() and able({dweller}) and not {w}_hunted() once {
+    Says "'Go carefully,' says {{hearer}}.".
+    On discuss { Assert {w}_hunted(). }
+  }
+  Objective {w}_hunting when {w}_hunted() until not able({dweller}) toward {dweller} "Deal with {{dweller}} at {{w}}: {thanks} coin.".
+  Objective {w}_hunt_over when {w}_hunted() and not able({dweller}) until {w}_dealt() toward {hearer} by {town}_green "Tell {{hearer}} you have dealt with {{dweller}}.".
+  Topic {w}_dead with {hearer} "Tell {{hearer}} you have dealt with {{dweller}}" when been(actor, {far}) and not able({dweller}) and not {w}_dealt() once {
+    Says "'Then something else will move in,' says {{hearer}}. 'Smoke out {{lair}} and nothing will. There's 10 coin in it.'".
+    On discuss { Assert {w}_dealt(). If {w}_hunted() { Increase quantity(actor, gold) by {thanks}. } }
+  }
+  Topic {w}_take with {hearer} "Say you will smoke it out" answering {w}_dead when true {
+    Says "'Do it this week,' says {{hearer}}.".
+    On discuss { Assert {w}_answered(). Assert {w}_asked(). {!known} }
+  }
+  Topic {w}_leave with {hearer} "Say you are done with the place" answering {w}_dead when true {
+    Says "'As you like,' says {{hearer}}.".
+    On discuss { Assert {w}_answered(). Assert {w}_refused(). {!known} }
+  }
+  Objective {w}_smoking when {w}_asked() until {w}_smoked() toward {lair} "Smoke out {{lair}} for {{hearer}}: 10 coin.".
+  Action {w}_smoke "Smoke out {{lair}}" at {lair} {
+    Requires {w}_asked() and not {w}_smoked() and not (at({comers}, {lair}) and able({comers})).
+    Time 20 minutes.
+    On success { Assert {w}_smoked(). }
+    Result "You burn damp straw until the whole place stinks of it.".
+  }
+  Observe {w}_smoke_kept at {lair} when {w}_smoked() "It stinks of old smoke here. Nothing has slept in it since.".
+  Objective {w}_smelt when {w}_asked() and {w}_smoked() until {w}_paid() toward {hearer} by {town}_green "Tell {{hearer}} {{lair}} is smoked out.".
+  Topic {w}_told_smoked with {hearer} "Tell {{hearer}} {{lair}} is smoked out" when {w}_asked() and {w}_smoked() and not {w}_paid() once {
+    Says "'We smelt it from here.' {{hearer}} counts out 10 coin.".
+    On discuss { Assert {w}_paid(). Increase quantity(actor, gold) by 10. }
+  }
+  Rule {w}_regret heard near {hearer} when {w}_refused() and at({comers}, {lair}) and able({comers}) says "'You were done with the place,' says {{hearer}}. '{told} moved in.'" { Retract {w}_refused(). }
 --- told if wanted
-  Rule {w}_wanted heard near {hearer} when {w}_answered() and pays({hearer}, {rich}) < {price} says "'There was always said to be {richname} in there,' says {{hearer}}. 'Put it in my hand and I'll give you {price} coin.'" { Set pays({hearer}, {rich}) to {price}. Increase quantity({hearer}, gold) by {price}. }
+  Topic {w}_shown with {hearer} "Show {{hearer}} {richname}" when been(actor, {far}) and carries(party, {treasure}) and pays({hearer}, {rich}) < {price} once {
+    Says "'So that was in there.' {{hearer}} turns it to the light. '{price} coin, if you'll part with it.'".
+    On discuss { Set pays({hearer}, {rich}) to {price}. Increase quantity({hearer}, gold) by {price}. }
+  }
+  Rule {w}_wanted heard near {hearer} when {w}_answered() and not carries(party, {treasure}) and pays({hearer}, {rich}) < {price} says "'There should be {richname} in there,' says {{hearer}}. 'Bring it, and I'll give you {price} coin.'" { Set pays({hearer}, {rich}) to {price}. Increase quantity({hearer}, gold) by {price}. }
 --- next
   Rule {w}_next{n} heard near {hearer} when {w}_answered() and not {w}_onward() and {!open} says "'Nobody has ever come back to me about {{next}}, in {nextwhere}.'" { Assert {w}_onward(). }

@@ -20,12 +20,21 @@ export class RegionStock {
   static work(region: Region, site: Site, at: { great: boolean; written: string[]; values: Record<string, string>;
     vocabulary: VocabularyContext }):
     string[] {
-    if (at.great) { return []; }
-    const kyr = WrittenKyr.of(at.written, at.vocabulary), rooms = this.bare(kyr);
-    const draw = new Draw(`${RegionKey.of(region)}:${site.id}:stock`);
-    if (rooms.length < 2) { return []; }
-    const [den, cache] = draw.shuffle(rooms.slice(1));
-    return [...this.den(region, site, { room: den!, kyr }), ...cache ? this.cache(site, cache, at.values) : []];
+    const kyr = WrittenKyr.of(at.written, at.vocabulary), [den, cache] = this.rooms(region, site, { ...at, kyr });
+    if (!den) { return []; }
+    return [...this.den(region, site, { room: den, kyr }), ...cache ? this.cache(site, cache, at.values) : []];
+  }
+  // Who dens in a room of a work, beside whoever its plan keeps there: none in a great one, or where no beast would.
+  static denned(region: Region, site: Site, at: { great: boolean; kyr: WrittenKyr }):
+    { id: string; room: string } | undefined {
+    const [room] = this.rooms(region, site, at);
+    return room && RegionEcology.den(region, RegionEcology.habitat(region, site))
+      ? { id: `${site.id}_denned`, room } : undefined;
+  }
+  // The room a beast dens in and the one something was put by in, drawn from those no one lives in but the first.
+  private static rooms(region: Region, site: Site, { great, kyr }: { great: boolean; kyr: WrittenKyr }): string[] {
+    const rooms = great ? [] : this.bare(kyr);
+    return rooms.length < 2 ? [] : new Draw(`${RegionKey.of(region)}:${site.id}:stock`).shuffle(rooms.slice(1));
   }
   // The rooms no one lives in, in the order the plan wrote them (a room with a thing of its own in it is still one a
   // beast may den in, or something be put by in): read from the written Kyr parsed, its places and who is at or lairs

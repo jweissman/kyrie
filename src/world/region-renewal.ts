@@ -26,23 +26,29 @@ export class RegionRenewal {
   static work(region: Region, site: Site, at: {
     plan: WorkPlan; written: string[]; values: Record<string, string>; vocabulary: VocabularyContext
   }): string[] {
-    const { plan, written, values, vocabulary } = at;
-    if (!plan.lair || plan.great) { return []; }
-    const habitat = RegionEcology.habitat(region, site), beast = RegionEcology.den(region, habitat);
-    if (!beast) { return []; }
-    const q = JSON.stringify, w = site.id, lair = `${w}_${plan.lair}`, comers = `${w}_newcomers`;
+    const { plan, written, values, vocabulary } = at, taken = this.taken(region, site, plan);
+    if (!taken) { return []; }
+    const q = JSON.stringify, w = site.id, { beast, lair, comers, told, thanks } = taken;
     const draw = new Draw(`${RegionKey.of(region)}:${w}:renewal`), nights = 4 + Math.floor(draw.next() * 6);
-    const thanks = 10 * (2 + plan.danger + beast.count), they = beast.label.replace(/^the /, '');
+    const they = beast.label.replace(/^the /, '');
     // Empty when whoever the work held is dead (not the peaceable, who live there); when it held no one, once the
     // company has been in its den.
     const kyr = WrittenKyr.of(written, vocabulary), held = kyr.people().filter(p => !kyr.peaceable(p));
     const empty = held.length ? held.map(p => `not able(${p})`).join(' and ') : `at(party, ${lair})`;
     return [...KyrTemplates.group(this.template, 'work', { w, lair, comers, name: q(beast.label),
-      told: beast.label.replace(/^t/, 'T'), role: beast.role, site: site.name, species: beast.species,
+      told, role: beast.role, site: site.name, species: beast.species,
       count: String(beast.count), level: String(plan.danger + 1), nights: String(nights), empty, town: values.town!,
-      keeper: values.keeper!, they, are: beast.count > 1 ? 'are' : 'is', thanks: String(thanks) }, 'renewal'),
+      keeper: values.keeper!, they, are: beast.count > 1 ? 'are' : 'is', thanks }, 'renewal'),
     // Moved in, they are heard from the rooms beside theirs as whoever was there before them was.
     ...RegionDwellers.lines(kyr, { id: comers, room: lair, temperament: 'territorial',
       ...DeepSounds.of(beast.species) })];
+  }
+  // Who moves into a work left empty, into which room of it, and what the shepherds give to be rid of them: none where
+  // the plan keeps no den, or the country has no beast to den in it.
+  static taken(region: Region, site: Site, plan: WorkPlan): { beast: NonNullable<ReturnType<typeof RegionEcology.den>>;
+    lair: string; comers: string; told: string; thanks: string } | undefined {
+    const beast = plan.lair && !plan.great ? RegionEcology.den(region, RegionEcology.habitat(region, site)) : undefined;
+    return beast && { beast, lair: `${site.id}_${plan.lair}`, comers: `${site.id}_newcomers`,
+      told: beast.label.replace(/^t/, 'T'), thanks: String(10 * (2 + plan.danger + beast.count)) };
   }
 }

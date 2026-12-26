@@ -31,7 +31,8 @@ export class ProcessNeeds {
       const { when } = module.rules![at]!;
       this.step(toward, Bearing.asked(when, 'up', name => this.named(module, name)).map(c => sure ? c : { ...c, way: undefined }), met);
     }
-    this.byActs(module, read, toward);
+    const placed = this.placed(of, wanted);
+    this.byActs(module, [...read, ...placed], toward);
     // One who is to travel with the company is first willing to (people.kyr's recruit): asked along, they are the step.
     // A house's heir sent to the inn to hire a crew had been told there that nothing would further it, beside a
     // traveller who would have come for the asking (OR-10931).
@@ -45,7 +46,14 @@ export class ProcessNeeds {
       this.step(toward, [{ ...ModuleWriter.call('following', w.args[0]!, '?company'), way: 'up' }], [w]);
     }
     const calls = [...wanted, ...toward.keys()].filter(c => !['at', 'quantity'].includes(c.name));
-    return { calls, toward };
+    return { calls: [...placed, ...calls], toward };
+  }
+  // Somebody's being in a place, where that is what the aim is for (until …): waited on by the acts that take them
+  // there (OR-12077). By no rule, for those that move everyone alike (whoever follows, whoever keeps hours) would make
+  // every step of anyone's the aim's.
+  private static placed(of: Objective, wanted: readonly Wanted[]): Wanted[] {
+    return !of.until ? [] : wanted.filter(w => w.name === 'at' && w.way !== 'down' && Bringing.named(w)
+      && !w.args[0]!.startsWith('?') && !['party', 'actor'].includes(w.args[0]!));
   }
   // Its own condition, the conditions it names read through. But an aim's guard is left alone, named or written out: a
   // condition asked beside something still to be done (`drained(party) and not lifted(grate)`) says when the aim holds,

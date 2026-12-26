@@ -31,7 +31,7 @@ SITUATION tower-dream at eye_tower
 *A slender tower of white stone, and from its top a bridge goes out over nothing: no cloud, no sky, no hills below, only grey, going down and down.*
 ---
 PERSON dream_abbess: "the Abbess, dreaming", at eye_tower
-Role "as she is in his dream: tall, grey, crowned with sleep". Species court_kin. Level 14. Peaceable.
+Role "as she is in his dream: tall, grey, crowned with sleep". Species court_kin. Level 14. Peaceable. Pronouns she.
 ---
 SCENE abbess-offer with dream_abbess
 > [id abbess_offer] [once only] Speak to the Abbess at the bridge

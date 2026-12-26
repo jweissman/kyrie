@@ -135,7 +135,7 @@ Module halcyon "Tethys: The Ship That Answered" {
   Rule hauler_departs heard within halcyon when watch(clock) >= departs(board) and state(board, due)
     says "The deck shudders. The ore hauler has departed." { Retract state(board, due). Assert state(board, departed). }
   Objective dova_air_ask when agreed(party) and state(board, due) until knows(party, dova_cores) or kept(dova) toward dova "Talk to Dova Osei, on the concourse. The ore hauler takes her at {departs(board) as time}.".
-  Objective dova_air_kept when agreed(party) and state(board, due) and knows(party, dova_cores) until kept(dova) toward chief by ops "Keep Dova Osei off the ore hauler. It departs at {departs(board) as time}, and Okafor, in operations, needs a core engineer.".
+  Objective dova_air_kept when agreed(party) and state(board, due) and knows(party, dova_cores) until at(dova, ops) or at(dova, comet) toward chief by ops "Keep Dova Osei off the ore hauler. It departs at {departs(board) as time}, and Okafor, in operations, needs a core engineer.".
   Topic dova_core with dova "Ask Dova about the silent outpost" when kept(dova) and not powered(lab) once {
     Says "'Nine days? Then its core is cold,' says Dova. 'Never restart a cold core. Feed it from its own standby line, a little at a time.'".
     On discuss { Assert knows(actor, core_fed). }

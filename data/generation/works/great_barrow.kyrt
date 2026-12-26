@@ -7,7 +7,7 @@
 @danger 3
 @great yes
 --- outside
-  Observe {w}_howe at {w} when true "A howe three times the size of any other in the country lies along the ridge, steep-sided and green, ringed at its foot by standing stones taller than a man on a horse. Inside the ring nothing grazes. The grass there is long and grey, and it does not move in the wind.".
+  Observe {w}_howe at {w} when true "A howe three times the size of any other in the country lies along the ridge, steep-sided and green, ringed at its foot by standing stones taller than a man on a horse. Inside the ring the grass is long and grey, and does not move in the wind.".
   Observe {w}_cut at {w} when true "On the lintel of the entrance, cut deep in the old script and filled with something dark: {oldup}." teaches {w}_named.
 --- base
   Place {w}_site "{name}" is site within {land}.

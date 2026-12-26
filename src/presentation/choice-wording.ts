@@ -5,6 +5,7 @@ import { Checks, type Odds } from '../rules/checks';
 import { Harm } from '../rules/harm';
 import type { CampaignView } from '../campaign-view';
 import type { Creature } from '../creature';
+import { ChoicePrice } from './choice-price';
 import { OutOf } from './out-of';
 import { ActIndex } from './act-index';
 import { Patience } from './patience';
@@ -43,7 +44,7 @@ export class ChoiceWording {
     // healing, a lesson, a toll. "Take a bed and supper from Warryn" had taken three coin unsaid (OR-694, cold play
     // 2). A hire says its own fee (its row's), and words that say the price already are not said twice.
     const fee = action.schema === 'recruit' ? 0 : this.fee(world, action, campaign.playerActor);
-    if (fee > 0 && !name.includes(`${fee} coin`)) { name += ` · ${fee} coin`; }
+    if (fee > 0 && !ChoicePrice.says(name, fee)) { name += ` · ${fee} coin`; }
     // A check says how it looks to the one who would make it: likely, an even chance, beyond you; who of the company
     // makes it, where it is not the one who plays (OR-10164, OR-10272: "Tell Morrow he has no right" had rolled
     // Wenna's persuasion, nothing on the row saying she would speak); and one that cannot be tried again if it fails
