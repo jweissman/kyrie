@@ -204,14 +204,25 @@ export class GroundRules {
   private static held(at: GroundsAt, g: { kind: 'knows' | 'been'; on: string }): Made | undefined {
     if (g.kind === 'been') {
       return this.knowing(at).visited.has(g.on) ? { source: 'memory', signal: 'inferred', fact: g.on,
-        said: `been to ${CompanySenses.label(at.campaign, g.on).split(', ')[0]}` } : undefined;
+        said: `you have been to ${CompanySenses.label(at.campaign, g.on).split(', ')[0]}` } : undefined;
     }
     const k = this.knowing(at).knows(g.on) ? this.view(at).knowledge.find(x => x.id === g.on) : undefined;
     if (!k) { return undefined; }
-    const by = k.from?.split(', ')[0], said = { heard: by ? `${by} told you some of it` : 'heard said',
-      found: by ? `from ${by}` : 'found for yourself', read: by ? `read in ${by}` : 'read for yourself',
-      seen: 'seen for yourself', did: 'your own doing' }[k.source ?? 'did'] ?? 'known';
+    const by = k.from?.split(', ')[0], said = k.source === 'heard' && by ? `${by} told you some of it`
+      : this.came(k.source ?? 'did', by) ?? 'known';
     return { ...this.source(k.source), signal: 'inferred', said, fact: g.on, ...by ? { from: by } : {} };
+  }
+  // How a thing was come to be known, by whom or what: words that stand by themselves, for a phone draws them alone at
+  // its foot (OR-12072: "seen for yourself").
+  static came(source: Known, by?: string): string | undefined {
+    switch (source) {
+      case 'heard': return by ? `${by} told you` : 'you heard it said';
+      case 'found': return by ? `you had it from ${by}` : 'you found it yourself';
+      case 'read': return by ? `you read it in ${by}` : 'you read it yourself';
+      case 'seen': return 'you saw it yourself';
+      case 'did': return 'you did it yourself';
+      default: return undefined;
+    }
   }
   private static source(s: Known): { source: Source } {
     const by: Record<string, Source> = { seen: 'perception', heard: 'testimony', read: 'reading', found: 'reading',

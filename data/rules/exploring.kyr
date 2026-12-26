@@ -35,7 +35,7 @@ Module world_exploring "What an hour off the tracks turns up" {
   }
   Query hourGone(a: group, w: place) means exploring(a, w) and exploreDue(a) == watch(clock).
   Query comesTo(a: group, f: fact) means hourGone(a, ?w) and placeNext(a, ?w, f) and not soonerFound(a, ?w, f).
-  Action explore(actor: group, site: place, wilds: place) "Explore {wilds}" {
+  Action explore(actor: group, site: place, wilds: place) "Explore {wilds}, off its tracks" {
     Description "Leave the tracks for an hour, and see what is there.".
     Requires able(actor) and company(actor) and at(actor, site) and exploredFrom(site, ?by, wilds)
       and not dark() and untilDark(clock) > 6 and not benighted(actor) and not threatened(actor)

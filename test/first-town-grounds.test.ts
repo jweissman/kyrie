@@ -18,7 +18,7 @@ describe('a fresh life\'s first town', () => {
     const grounds = FirstQuestions.census(journey.session).flatMap(a => a.grounds);
     expect(grounds.map(([label]) => label).join(' | ')).not.toMatch(/about the old woods|king-barrow|walled stair/);
     expect(grounds.filter(([label]) => /old folk say/.test(label))).toEqual([
-      ['Ask what the old folk say of the old halls under the beeches', "from the brothers' letter"]]);
+      ['Ask what the old folk say of the old halls under the beeches', "you had it from the brothers' letter"]]);
     const anyone = new RegExp(['what the matter is', 'news of', 'for news$', 'where (he|she|they) (is|are) going',
       'the country (off the road|round about)', 'about the wood$', 'whether .* would come'].join('|'));
     expect(grounds.filter(([label, by]) => !by && !anyone.test(label) && !/brothers' letter/.test(label))).toEqual([]);

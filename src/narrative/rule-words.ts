@@ -99,13 +99,15 @@ export class RuleWords {
   // The question someone has put to the company that it has not answered, by the company's own record: the last they
   // put, unless something said since answers it (Operator.answers; PutQuestions). As they last asked it, its last
   // sentence that asks, without what led up to it ("What brings you up to the old woods?"). They ask it again when the
-  // company turns to them again, and remark on it unanswered (OR-10821).
-  static asked(campaign: CampaignView, person: string): string | undefined {
+  // company turns to them again, and remark on it unanswered (OR-10821). passed: not once they have gone on to answer
+  // the company since (Tan told her news, and then "Keep it to yourself, then", of her own question: OR-12072).
+  static asked(campaign: CampaignView, person: string, passed = false): string | undefined {
     const answered = new Set<string>();
     for (const e of [...campaign.history].reverse()) {
       const by = this.askers(campaign.module, e.perceptions);
       const put = e.perceptions?.find(p => by.get(p.id) === person);
       if (put) { return answered.has(put.id.split('@')[0]!) ? undefined : this.asking(put.text); }
+      if (passed && e.speaker === person) { return undefined; }
       const answers = campaign.operator(e.action)?.answers;
       if (answers) { answered.add(`${answers}_put`); }
     }

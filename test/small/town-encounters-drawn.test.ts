@@ -65,6 +65,14 @@ describe('the first town\'s encounters, drawn', () => {
     expect(t.world.number(call('quantity', 'party', 'gold'))).toBe(9);
     expect(t.world.test(call('knows', 'party', 't__town_lg_book'))).toBe(true);
   }, 30000);
+  // The map over his cot had been named and could not be looked at (OR-12072): it says what his book does.
+  it('the lodger\'s map: read, where the trunk will not give', async () => {
+    const t = await start('lodger');
+    for (const step of ['go(party,t__town_inn_door', 'talk_to(party,t__town_innkeeper', 't__town_lg_ask(',
+      'go(party,t__town_lg_stair']) { await act(t, step); }
+    await until(t, 'look_closely(party,t__town_lg_map', () => t.world.test(call('knows', 'party', 't__town_lg_book')));
+    expect(t.world.test(call('state', 't__town_lg_trunk', 't__strapped'))).toBe(true);
+  }, 30000);
   it('the stray goat: asked after on the green, found at the fold, coaxed home, and paid for in cheese', async () => {
     const t = await start('goat');
     await act(t, 'wait(party');
