@@ -111,9 +111,13 @@ export class Guarded {
     return Keepers.bands(campaign, place).find(g => !Knowing.tolerates(campaign, g)
       && DangerSense.asks(campaign, g));
   }
-  // Any of these: a place the page leads into for no aim while the company is as it is.
+  // Any of these: a place the page leads into for no aim while the company is as it is. Never for a band that lets it
+  // be (as hostile): the goblins s4's monk had sat down with under the air shaft had shut the whole of the old workings
+  // behind them, and he was led away to another country (OR-11676). What is left of a site is read more narrowly, past
+  // no such band (dreaded): in the hobs' hold, their parley won, the gold had led by the bell in the side-cave and
+  // through the cavern, and the captive was left in his pit.
   static refused(campaign: CampaignView, place: string): boolean {
-    return !!this.beyond(campaign, place) || this.dreaded(campaign, place) || !!this.dreading(campaign, place);
+    return !!this.beyond(campaign, place) || this.hostile(campaign, place) || !!this.dreading(campaign, place);
   }
   // Whether one that warned the company off a place stands there against it still, that an act it knows of answers.
   static parleys(campaign: CampaignView, place: string): boolean {

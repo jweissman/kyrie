@@ -83,6 +83,23 @@ describe('an aim beyond the company as it stands', () => {
     expect(gold(await met(`${past} ${ask}`))).toEqual(['Resolve to ask at the smithy']);
     expect(gold(await met(`${side} ${told}`))).toEqual(['Enter Holm']);
   }, 30000);
+  // OR-11676: s4's monk had sat down with the goblins under the air shaft, and nothing past them was led to: he was
+  // sent over the fields, and to another country.
+  it('leads on past a band that lets the company be, and not past the same band where it does not', async () => {
+    const band = (word: string) => `Place robing "the robing-room" is room within barrow indoors.
+      Place nook "the bone-nook" is room within barrow indoors.
+      Passage arch "the low arch" is door between mouth and robing.
+      Passage slot "the slot" is door between robing and nook.
+      Person gobs "the goblins" at robing { Role "squatters". Species wolf. Numbers 4. Level 4. Lair robing. }
+      ${word} ${ask}`;
+    const past = async (word: string) => {
+      const t = await met(band(word));
+      for (const to of ['robing', 'mouth']) { await t.perform(`go(t__arch,t__${to})`); }
+      return gold(t);
+    };
+    expect(await past('Initially Assert tolerates(gobs, party).')).toEqual(['To the robing-room']);
+    expect(await past('')).toEqual(['Resolve to ask at the smithy']);
+  }, 30000);
   // OR-11676: come in by the workings' other way, s4's thief and two hired were turned back at a tripwire, a pole in
   // the pack, to another aim across the fields.
   it('leads to what is safely done at a snare on the way to such a room, and then into it', async () => {
