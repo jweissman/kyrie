@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A prisoner of Maze spends a turn finding the exit
+    Spec: test/spell-studies.test.ts
+    In: escape from Maze
+    Test: spends a whole turn escaping Maze with Intelligence and no initial save
+
+  Scenario: Maze releases its prisoner after ten minutes
+    Spec: test/spell-studies.test.ts
+    In: escape from Maze
+    Test: lets a trapped foe try each round and returns it after the hundredth failure
+
   Scenario: A teacher borrows a spell at the level of the teacher's list
     Spec: test/spell-lists.test.ts
     In: the same spell on different lists

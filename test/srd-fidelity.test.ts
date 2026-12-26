@@ -220,7 +220,7 @@ describe('SRD fidelity rows', () => {
       'wail_of_the_banshee_death', 'weakness',
       'hold_monster', 'hold_monster_law', 'hold_monster_mass', 'hold_person_arcane',
       'daylight_arcane', 'dimension_door', 'greater_shout', 'shout',
-      'dancing_lights', 'disintegrate', 'finger_of_death', 'ice_storm',
+      'dancing_lights', 'disintegrate', 'finger_of_death', 'ice_storm', 'maze',
       'minor_image', 'image', 'polymorph', 'spell_resistance',
       'power_word_blind', 'power_word_stun', 'power_word_blind_divine', 'power_word_stun_divine',
       'power_word_kill', 'death', 'goodberry', 'mind_reading',

@@ -166,6 +166,9 @@ export class SpellFidelity {
     const laid = a.effects?.find(e => e.kind === 'apply' || e.kind === 'summon' && e.duration !== undefined);
     if (!laid || !('duration' in laid) || !laid.duration) { return 'instant'; }
     if (laid.kind === 'apply' && laid.clock === 'until-removed') { return 'permanent'; }
+    if (laid.kind === 'apply' && laid.escape && typeof laid.duration === 'number' && !laid.clock) {
+      return `up to ${laid.duration} rounds, ${laid.escape.stat} DC ${laid.escape.difficulty} each turn`;
+    }
     const duration = laid.duration;
     if (typeof duration !== 'number' && duration.kind === 'deem' && /^\d+d\d+/.test(duration.expression)) {
       return duration.expression.replace(/\s/g, '') + ' rounds';
@@ -179,6 +182,8 @@ export class SpellFidelity {
   }
   private static theirs(s: SrdSpell): string {
     const d = s.duration.toLowerCase().replace(/^until expended or /, '');
+    // The duration table defers to the body of Maze (SRD 3.5, spells-m-o, Maze).
+    if (s.name === 'Maze' && d === 'see text') { return 'up to 100 rounds, intelligence DC 20 each turn'; }
     const rolled = /^(\d+d\d+(?:\+\d+)?) rounds/.exec(d);
     if (rolled) { return rolled[1] + ' rounds'; }
     if (d.startsWith('instantaneous')) { return 'instant'; }

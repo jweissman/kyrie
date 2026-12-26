@@ -2,7 +2,7 @@ import type { Effect } from 'kyr-lang';
 import { Port } from '../ports/port';
 import type { EffectContext } from '../effect-context';
 import type { Fighter } from '../model';
-import type { Condition } from './catalog-schema';
+import type { Attribute, Condition } from './catalog-schema';
 import type { Combatant } from './fighting';
 import type { Modifiers } from './modifiers';
 
@@ -14,6 +14,7 @@ export interface EffectEngine {
   // Deem values for an actor's expressions (ActorValues with its gathered bonuses).
   context(actor: Fighter, castingLevel?: number): Record<string, number>;
   // Orsino's gatherEffects: a fighter's modifiers from everything it holds.
+  scores(fighter: Fighter): Record<Attribute, number>;
   modifiers(fighter: Fighter): Modifiers;
   immune(fighter: Fighter, kind: string): boolean;
   combatant(fighter: Fighter): Combatant;

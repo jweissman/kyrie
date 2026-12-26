@@ -1,6 +1,15 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "maze": {
+      "name": "Maze",
+      "kind": "spell",
+      "description": "Banish one foe for up to 100 rounds. No save. Each turn the captive spends the round trying to escape with a DC 20 Intelligence check.",
+      "effects": [{"kind": "apply", "status": "mazed", "target": "enemy", "duration": 100, "targetWithoutTrait": "inanimate", "escape": {"stat": "intelligence", "difficulty": 20}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "conjuration", "resistance": true},
+      "source": {"orsino": "arcaneSpell:maze", "fidelity": "adapted", "srd35": "spell:maze", "conversion": "srd35-westernesse-v1", "notes": "A captive checks Intelligence automatically each lost turn. The fight retains its position and excludes inanimate targets. No travel from the maze or separate minotaur immunity is modeled."}
+    },
     "power_word_stun": {
       "name": "Power Word Stun",
       "kind": "spell",

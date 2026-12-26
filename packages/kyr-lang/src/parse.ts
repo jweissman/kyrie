@@ -32,7 +32,8 @@ type EffectBody =
   // duration: turns, or an expression its caster's values settle as it is laid (see Lasting).
   // amount: what it is laid with, thrown by its caster's values (see ConditionAmount).
   | { kind: 'apply'; status: string; duration: number | Amount; clock?: 'owner-turn' | 'world-time' | 'until-removed';
-    target: Target; amount?: Amount; dispellable?: boolean }
+    target: Target; amount?: Amount; dispellable?: boolean;
+    escape?: { stat: string; difficulty: number } }
   // pattern: Orsino's removeStatus, a case-insensitive pattern over condition names ("hidden|invisible", ".*").
   | { kind: 'remove'; status: string; target: Target; pattern?: string; dispel?: true }
   | { kind: 'kill'; target: Target; survive?: Amount; stun?: string }
