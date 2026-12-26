@@ -828,3 +828,49 @@ Feature: The Spectrum: the player descaled, a rendering option
     Wanted: Tethys played and looked at in the Spectrum from the door (split from OR-8691): the door's way into it now asks the Spectrum (?client=spec), and nothing has yet walked Tethys in that client: its title, its first scene and a talk at 1280 and 390, and test/world-door-browser taking the door's plate into it | the owner's play, 17 December, evening (asks/2026-12-17-playtest-title-tethys.md)
     Status: open (17 Dec); 17 Dec, looked at: its first scene (Halcyon's docking ring) drawn in the Spectrum at 1280 and 390 by the door's address, no page error; a talk and the browser spec left
     When: M22-beta, Game
+
+  Scenario: reaches every place the painted map sets out for, four rows at most a page
+    Spec: test/features/interface/spectrum-draws-the-map.pin.test.ts
+    In: Interface › The Spectrum draws its own map
+    Test: reaches every place the painted map sets out for, four rows at most a page
+
+  Scenario: says of each way what the painted card says: when it comes there, what it eats, and what would go wrong
+    Spec: test/features/interface/spectrum-draws-the-map.pin.test.ts
+    In: Interface › The Spectrum draws its own map
+    Test: says of each way what the painted card says: when it comes there, what it eats, and what would go wrong
+
+  Scenario: leads with the place the map was opened at, though it is no journey of the list's
+    Spec: test/features/interface/spectrum-draws-the-map.pin.test.ts
+    In: Interface › The Spectrum draws its own map
+    Test: leads with the place the map was opened at, though it is no journey of the list's
+
+  Scenario: tells the plan of a level under ground, where the painted page draws it
+    Spec: test/features/interface/spectrum-draws-the-map.pin.test.ts
+    In: Interface › The Spectrum draws its own map
+    Test: tells the plan of a level under ground, where the painted page draws it
+
+  Scenario: says where a journey was stopped, and leaves only the map to be put away where something holds them
+    Spec: test/features/interface/spectrum-draws-the-map.pin.test.ts
+    In: Interface › The Spectrum draws its own map
+    Test: says where a journey was stopped, and leaves only the map to be put away where something holds them
+
+  Scenario: counts no foe it cannot see: in the dark, only whether each stands (OR-11916)
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: counts no foe it cannot see: in the dark, only whether each stands (OR-11916)
+
+  Scenario: tells what the engine tells of a fight: who stands there, how it is reckoned, who acts next, what it cost (OR-11900)
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: tells what the engine tells of a fight: who stands there, how it is reckoned, who acts next, what it cost
+      (OR-11900)
+
+  Scenario: says what a foe is, whom it goes for and what that costs, and one who yields as out of the fight (OR-11901)
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: says what a foe is, whom it goes for and what that costs, and one who yields as out of the fight (OR-11901)
+
+  Scenario: says a fight in active time: whether time runs, who acts and what falls next (OR-11903)
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: says a fight in active time: whether time runs, who acts and what falls next (OR-11903)

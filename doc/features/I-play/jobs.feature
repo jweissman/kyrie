@@ -265,3 +265,8 @@ Feature: Jobs, debts and payoffs
     Spec: test/small/second-expedition.test.ts
     In: the second expedition
     Test: hears from him in the town, and sees him turn home where it goes down again; the Company pays after
+
+  Scenario: counts the dead who come in later among the dead the blessing holds off
+    Spec: test/small/second-expedition.test.ts
+    In: the second expedition
+    Test: counts the dead who come in later among the dead the blessing holds off
