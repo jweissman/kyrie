@@ -3,6 +3,7 @@ import { VisitedPlaces } from './visited-places';
 import { EntityIndex, Spatial, type Entity, type Module, type WorldDelta, Delta } from 'kyr-lang';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
+import { Presence } from './presence';
 import type { Screen } from './screen-types';
 
 // What the company remembers of its own story, for the glance (see Glance): where it has been, whom it has spoken
@@ -20,6 +21,8 @@ interface Read {
   // Where the company last stood in a place with each one and each thing it has been in a place with: where it last
   // saw them, which is all it knows of where they are (OR-880).
   saw: Map<string, string>;
+  // Whom it has been beside with light to see them by, and whether it has a light now (Strangers).
+  sighted: Set<string>; lit: boolean;
   // Where the company came from to where it was before the last command.
   came?: string;
   // The rooms behind the company on its way here, the nearest last, none of them twice: come again to one of them, it
@@ -68,13 +71,14 @@ export class CompanyRecall {
     let kept = this.logs.get(log), r = kept?.r;
     if (!r || r.actor !== actor || log.length - 1 < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
       r = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(), talked: new Set(),
-        done: new Map(), spoke: new Map(), saw: new Map(), behind: [], acts: 0, stay: 0, idle: new Map(),
+        done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
+        lit: false, behind: [], acts: 0, stay: 0, idle: new Map(),
         failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
         recalled: new Map() };
       for (const c of campaign.module.initial) {
         if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
       }
-      if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); }
+      if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); this.sight(campaign, r); }
       this.logs.set(log, kept = { r });
     }
     for (; r.read < log.length - 1; r.read++) { this.take(campaign, r, log[r.read]!); }
@@ -136,6 +140,7 @@ export class CompanyRecall {
       this.arrived(r, delta, there);
       for (const [id, to] of this.went(r, delta, there)) { if (to) { r.saw.set(id, to); } else { r.saw.delete(id); } }
     }
+    this.sight(campaign, r, delta);
     if (here && there && there !== here) {
       if (!r.stay) { r.idle.set(here, { at: r.acts, times: CompanyRecall.times(r, here) + 1 }); }
       r.stay = 0;
@@ -157,6 +162,15 @@ export class CompanyRecall {
   private static met(r: Read, place: string) {
     for (const id of this.missing(r, place)) { r.saw.delete(id); }
     for (const [id, at] of r.at) { if (at === place && id !== r.actor) { r.saw.set(id, place); } }
+  }
+  // Those beside the company where there is light to see them by: no unlit place, or a light with it (capable).
+  private static sight(campaign: CampaignView, r: Read, delta?: WorldDelta) {
+    const there = r.at.get(r.actor);
+    if (delta && Delta.has(delta, '+', 'capable', [r.actor, 'light'])) { r.lit = true; }
+    if (there && (r.lit || !Presence.unlit(campaign, there))) {
+      for (const [id, at] of r.saw) { if (at === there) { r.sighted.add(id); } }
+    }
+    if (delta && Delta.has(delta, '-', 'capable', [r.actor, 'light'])) { r.lit = false; }
   }
   // Those last seen in the place it comes to who are elsewhere now: it sees that they are gone, and knows no more where
   // they are. The gold had led a warrior on from where Garret was last seen into the rooms beyond, and from each of
@@ -288,6 +302,8 @@ export class CompanyRecall {
     return [...ids].map(id => this.whereabouts(campaign, screen, id) ?? id);
   }
   read(text: string): boolean { return this.r.texts.has(text); }
+  // Whether the company has been beside them with light to see them by, before the last command.
+  sighted(id: string): boolean { return this.r.sighted.has(id); }
   // Whether the company has spoken with them, the last command included.
   talkedTo(id: string): boolean { return this.r.talked.has(id) || this.lastly.talked.has(id); }
   // Whether it has done this here, the last command included.

@@ -16,7 +16,7 @@ import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences'; import { AimMet } from './aim-met';
 import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
-import { Succession } from './succession'; import { Readings } from './readings';
+import { Strangers } from './strangers'; import { Succession } from './succession'; import { Readings } from './readings';
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
 import { ToldOnce } from './told-once'; import { FightFates } from './fight-fates'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
@@ -387,9 +387,7 @@ export class Narrator {
       lines.push(`${on.has(box) ? 'On' : 'In'} ${box.replace(/^an? /, 'the ')}: ${what}.`);
     }
     // In the dark they are heard, not seen: by what they are, close by.
-    const heard = screen.people.filter(p => !p.companion && !p.state).map(p => this.short(p.name));
-    const all = heard.length > 1 ? `${heard.slice(0, -1).join(', ')} and ${heard.at(-1)}` : heard[0];
-    if (screen.dark) { return { lines: all ? [`In the dark you can hear ${all} close by.`] : [] }; }
+    if (screen.dark) { return { lines: Strangers.heard(screen.people).map(who => `In the dark you can hear ${who} close by.`) }; }
     const roll = this.roll(named);
     if (roll) { lines.push(roll); }
     // How long whoever warns the company off will wait (the Banns at Hessel's friction 23: the rest of a watch, and

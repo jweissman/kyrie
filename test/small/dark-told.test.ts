@@ -26,4 +26,35 @@ describe('the dark', () => {
     expect(SceneTold.dark({ ...bare, exits: [] }, ['No light'])).toBeUndefined();
     expect(SceneTold.dark({ ...bare, exits: [{ ...way, blocked: 'Sheer walls.' }] }, ['No light'])).toBeUndefined();
   });
+  // "In the dark you can hear Beatrix close by", of a woman never met, seen or told of (careful-reader-v3-11, P90): a
+  // voice is nobody's name, in the scene, on her row and in its why, till a light shows her or she is spoken to.
+  it('names nobody the company does not know, till a light shows them or they are spoken to', async () => {
+    const world = `Place mouth "the mouth" is room outdoors. Place gallery "the gallery" is room underground.
+      Passage inway "the way in" is passage between mouth and gallery.
+      Initially Assert unlit(gallery).
+      Company party "You" of 1 at mouth.
+      Person bea "Beatrix" at gallery { Role "a warrior who came alone". Ancestry human. Peaceable. Pronouns she.
+        Greets "Beatrix nods to you.". }
+      Person miller "the miller" at gallery { Role "a miller". Ancestry human. Peaceable. Pronouns he. }
+      Goal false.`;
+    const start = async () => {
+      const t = await Tiny.start(world, { horizon: ['inhabitants', 'belongings'],
+        party: [{ name: 'Wynn', raceId: 'human', classId: 'ranger', gear: ['torch'] }] as never });
+      return t.perform('go(t__inway,t__gallery)');
+    };
+    const page = (t: Tiny) => [...t.leaf.presence, ...t.glance.offer!.primary.map(o => o.label),
+      ...t.screen.people.map(p => p.name)].join(' | ');
+    const t = await start();
+    expect(t.leaf.presence).toEqual(['In the dark you can hear the miller and someone breathing close by.']);
+    expect(page(t)).not.toContain('Beatrix');
+    expect(t.journey.offers('Talk to someone')).toBe(true);
+    await t.perform('light_item(t__party_1__torch)');
+    expect(page(t)).toContain('Beatrix, a warrior who came alone');
+    // The torch out again: seen once, she is known.
+    await t.perform('wait_hour');
+    expect(t.leaf.presence.join(' ')).toMatch(/In the dark you can hear .*Beatrix/);
+    const asked = await start();
+    await asked.play('Talk to someone');
+    expect(page(asked)).toContain('Beatrix');
+  });
 });

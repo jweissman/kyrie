@@ -7,7 +7,7 @@ import { Emblems } from '../presentation/emblems'; import { EncyclopediaEntry } 
 import { CharacterSheets } from '../presentation/character-sheet';
 import { EntityIndex, ModuleWriter, type Entity, Earned, type World, ObservationText } from 'kyr-lang';
 import { Passages } from '../presentation/passages';
-import { KnownNames } from '../presentation/known-names'; import { Engaged } from '../presentation/engaged';
+import { KnownNames } from '../presentation/known-names'; import { Strangers } from '../presentation/strangers'; import { Engaged } from '../presentation/engaged';
 import { MechanicsText } from '../presentation/mechanics-text';
 import { SpellSchools } from '../presentation/spell-schools';
 import { Portraits } from './portraits'; import { Treasure } from '../presentation/treasure'; import { Owed } from '../narrative/owed'; import { BackgroundCatalog } from '../rules/background-catalog';
@@ -325,7 +325,7 @@ export class ScreenModel {
       // architecture review's H5: exact hit points beside "In the dark you can hear…").
       const look = dark || p.state || (playable && !p.members?.some(m => m.classId && m.classId !== 'commoner'))
         ? undefined : this.look(catalog, p.members ?? []);
-      const name = Band.last(p, dark ? p.name.split(', ')[0]! : this.called(w, p.id, p.name));
+      const name = Band.last(p, dark ? Strangers.called(at.campaign, p) : this.called(w, p.id, p.name));
       // A painting is of one person, of a people painted (see Sittings): not a band of goblins.
       const likened = playable && (p.members?.length ?? 1) === 1;
       // A creature is shown by its kind's painting, where its kind has one, and so is a band of a people met as

@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Call, Operator, Predicate } from 'kyr-lang';
 import type { Screen } from './screen-types';
+import { Strangers } from './strangers';
 import { Knowing } from './knowing';
 import { Undertakings } from './undertakings';
 import { CompanySenses } from './company-senses';
@@ -225,6 +226,7 @@ export class GroundRules {
     return o && (at.screen.aims?.find(a => a.id === o.id) ?? { text: o.text });
   }
   static name(at: GroundsAt, who: string): string {
-    return CompanySenses.label(at.campaign, who).split(', ')[0] || 'someone';
+    return Strangers.of(at.campaign).has(who) ? Strangers.word
+      : CompanySenses.label(at.campaign, who).split(', ')[0] || Strangers.word;
   }
 }
