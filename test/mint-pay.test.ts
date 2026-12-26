@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import type { CreatureStore } from '../../src/creature-store';
-import { at, body, foes, offered, play, start } from '../support/mint';
+import type { CreatureStore } from '../src/creature-store';
+import { at, body, foes, offered, play, start } from './support/mint';
 
 const wait = `Action mint_six "Study the order of march" at mint_1 { Time 360 minutes. }
   Action mint_two "Wait two hours" at mint_1 { Time 120 minutes. }`;

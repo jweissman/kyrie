@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { GreatWorks } from '../../scripts/great-works';
-import { at, body, foes, offered, play, start } from '../support/mint';
-import key from '../../data/generation/deep/mint.json';
+import { GreatWorks } from '../scripts/great-works';
+import { at, body, foes, offered, play, start } from './support/mint';
+import key from '../data/generation/deep/mint.json';
 
 const wait = `Action mint_six "Study the order of march" at mint_1 { Time 360 minutes. }
   Action mint_two "Wait two hours" at mint_1 { Time 120 minutes. }

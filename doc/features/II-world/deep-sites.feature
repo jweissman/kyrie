@@ -63,25 +63,25 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     When: M22-gamma, World
 
   Scenario: The first town offers the Mint and a way to thin the guard before fighting
-    Spec: test/small/mint.test.ts
+    Spec: test/mint.test.ts
     In: the Mint of the Dead
     Test: warns a novice before the alarm and lets the company draw two pairs out on successive bells
     Sources: DR-444, asks/2026-12-25-mint-integration.md
 
   Scenario: The Mint takes a town and sends the second company round it
-    Spec: test/small/mint.test.ts
+    Spec: test/mint.test.ts
     In: the Mint of the Dead
     Test: marches by the milestone and outflanks a town already taken
     Sources: DR-444, asks/2026-12-25-mint-integration.md
 
   Scenario: A forged order exposes the seal but troops on the road keep marching
-    Spec: test/small/mint.test.ts
+    Spec: test/mint.test.ts
     In: the Mint of the Dead
     Test: diverts the vanguard at the beacons and leaves it in the field after the seal breaks
     Sources: DR-444, asks/2026-12-25-mint-integration.md
 
   Scenario: Two levels lie behind the die
-    Spec: test/small/mint.test.ts
+    Spec: test/mint.test.ts
     In: the Mint of the Dead
     Test: opens the nursery and then the vault by breaking the die and freeing the boy
     Sources: DR-444, asks/2026-12-25-mint-integration.md
@@ -97,67 +97,67 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     When: M22-gamma, World
 
   Scenario: A marvel buys a hunting pack time to reinforce the next room
-    Spec: test/small/mint-hunts.test.ts
+    Spec: test/mint-hunts.test.ts
     In: the Mint hunting pits
     Test: puts the hunters beside the guard on the second turn and marks the ambush
     Sources: DR-445, asks/2026-12-25-mint-hunts.md
 
   Scenario: A broken guard changes the hunters’ tactics
-    Spec: test/small/mint-hunts.test.ts
+    Spec: test/mint-hunts.test.ts
     In: the Mint hunting pits
     Test: cuts off the retreat instead after the guard has broken
     Sources: DR-445, asks/2026-12-25-mint-hunts.md
 
   Scenario: The undercroft can be explored one pit at a time
-    Spec: test/small/mint-hunts.test.ts
+    Spec: test/mint-hunts.test.ts
     In: the Mint hunting pits
     Test: spends an hour per stair and keeps each find and its way back
     Sources: DR-445, asks/2026-12-25-mint-hunts.md
 
   Scenario: The menagerie can keep any beast
-    Spec: test/small/mint-hunts.test.ts
+    Spec: test/mint-hunts.test.ts
     In: the Mint hunting pits
     Test: deals three different pens by seed from the whole bestiary of beasts
     Sources: DR-445, asks/2026-12-25-mint-hunts.md
 
   Scenario: Greed opens every occupied pen
-    Spec: test/small/mint-hunts.test.ts
+    Spec: test/mint-hunts.test.ts
     In: the Mint hunting pits
     Test: unleashes every occupied pen in one fight when the gold comes down
     Sources: DR-445, asks/2026-12-25-mint-hunts.md
 
   Scenario: A single bond can support many different houses
-    Spec: test/small/mint-hexes.test.ts
+    Spec: test/mint-hexes.test.ts
     In: buried Mints
     Test: changes routes, posts, prizes and marching order even for the same creditor
     Sources: DR-446, asks/2026-12-25-mint-hexes.md
 
   Scenario: A person named on the road can prevent a sortie
-    Spec: test/small/mint-hexes.test.ts
+    Spec: test/mint-hexes.test.ts
     In: buried Mints
     Test: lets a named townsfolk contact bind one column before it can march
     Sources: DR-446, asks/2026-12-25-mint-hexes.md
 
   Scenario: Excavating another hex leaves the first house awake
-    Spec: test/small/mint-hexes.test.ts
+    Spec: test/mint-hexes.test.ts
     In: buried Mints
     Test: keeps two excavations on their own hexes with separate armies and treasure
     Sources: DR-446, asks/2026-12-25-mint-hexes.md
 
   Scenario: The pay follows the portrait and the soldiers follow the pay
-    Spec: test/small/mint-pay.test.ts
+    Spec: test/mint-pay.test.ts
     In: the false pay office
     Test: draws a company off the road, reinforces the vault and wakes the bailiff
     Sources: DR-455, asks/2026-12-25-false-pay.md
 
   Scenario: The forgers can relieve a single town
-    Spec: test/small/mint-pay.test.ts
+    Spec: test/mint-pay.test.ts
     In: the false pay office
     Test: returns a levy, diverts only one column and leaves the bailiff hanging
     Sources: DR-455, asks/2026-12-25-false-pay.md
 
   Scenario: One note can cost a wand
-    Spec: test/small/mint-pay.test.ts
+    Spec: test/mint-pay.test.ts
     In: the false pay office
     Test: shatters the glass trip bar at the cost of the wand and leaves the press usable
     Sources: DR-455, asks/2026-12-25-false-pay.md

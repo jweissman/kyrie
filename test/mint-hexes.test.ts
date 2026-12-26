@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleSource, ModuleWriter } from 'kyr-lang';
-import { Tiny } from '../support/tiny';
-import { offered, play } from '../support/mint';
-import { MintSite } from '../../src/world/deep/mint';
-import data from '../../data/generation/deep/mint.json';
-import { MintPlans } from '../../src/world/deep/mint-plans';
-import { Frontier } from '../../src/world/frontier';
-import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
-import { HexBoundary } from '../../src/hex-boundary';
-import { Itineraries } from '../../src/presentation/itinerary';
+import { Tiny } from './support/tiny';
+import { offered, play } from './support/mint';
+import { MintSite } from '../src/world/deep/mint';
+import data from '../data/generation/deep/mint.json';
+import { MintPlans } from '../src/world/deep/mint-plans';
+import { Frontier } from '../src/world/frontier';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { HexBoundary } from '../src/hex-boundary';
+import { Itineraries } from '../src/presentation/itinerary';
 
 const town = { id: 'town', name: 'Larch', merchant: 'Kat', priest: 'Ed', innkeeper: 'Jan' };
 const steps = (t: Tiny) => async (id: string) => {

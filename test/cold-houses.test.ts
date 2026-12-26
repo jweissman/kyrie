@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { ColdHouses } from '../../src/world/cold-houses';
-import { ModuleSource } from '../../src/world/kyr-values';
-import { TownNatures } from '../../src/world/town-natures';
-import { CompanyLodging } from '../../src/presentation/company-lodging';
-import { RefusalReading } from '../../src/presentation/refusal-reading';
-import { MenuTree } from '../../src/frame/menu-tree';
-import type { Frame } from '../../src/creation/protocol';
-import { Tiny } from '../support/tiny';
+import { ColdHouses } from '../src/world/cold-houses';
+import { ModuleSource } from '../src/world/kyr-values';
+import { TownNatures } from '../src/world/town-natures';
+import { CompanyLodging } from '../src/presentation/company-lodging';
+import { RefusalReading } from '../src/presentation/refusal-reading';
+import { MenuTree } from '../src/frame/menu-tree';
+import type { Frame } from '../src/creation/protocol';
+import { Tiny } from './support/tiny';
 
 // Whoever keeps an inn or a shop and will not deal with a company for what it is (OR-11386): said as it comes in, the
 // reason given on what is refused, and mended by coin, by work, or by what that calling notices in the house.

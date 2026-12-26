@@ -670,7 +670,7 @@
   "fire_shield": "test/evocation.test.ts",
   "interposing_hand": "test/evocation.test.ts",
   "crushing_hand": "test/evocation.test.ts",
-  "shatter": "test/small/mint-pay.test.ts",
+  "shatter": "test/mint-pay.test.ts",
   "conjure_light": "test/features/character/the-mage-first-hour.pin.test.ts",
   "greater_teleport": "test/field-magic.test.ts",
   "greater_teleport_travel": "test/field-magic.test.ts",

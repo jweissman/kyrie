@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { MintHunts } from '../../src/world/deep/mint-hunts';
-import { Canon } from '../../src/canon/canon';
-import { Ways } from '../../src/process/ways';
-import { Engagement } from '../../src/campaign/engagement';
-import { at, foes, offered, play, start } from '../support/mint';
-import key from '../../data/generation/deep/mint-hunts.json';
+import { MintHunts } from '../src/world/deep/mint-hunts';
+import { Canon } from '../src/canon/canon';
+import { Ways } from '../src/process/ways';
+import { Engagement } from '../src/campaign/engagement';
+import { at, foes, offered, play, start } from './support/mint';
+import key from '../data/generation/deep/mint-hunts.json';
 
 const bag = 'Item nails "a bag of spikes" is iron_spikes at ';
 const turn = 'Action mint_turn "Watch the glass" at mint_9 { Time 10 minutes. }';
