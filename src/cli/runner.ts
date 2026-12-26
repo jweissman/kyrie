@@ -291,16 +291,17 @@ export class Runner {
     return this.told && Narrator.leaf(c, this.standing.screen, this.told).exchange;
   }
   // While the agent reads what was said: what the attention reads of every act worked out (AttentionReads.ready), and
-  // the fights an act here could lead to reckoned ahead, as the page's host
-  // reckons them between frames (DangerAhead, OR-4540), so that a step into a foe's room reads its danger kept. Each
-  // fight is the one the turn would play, so nothing said changes; only when it is played.
+  // the fights an act here could lead to reckoned ahead, as the page's host reckons them between frames (DangerAhead,
+  // OR-4540), so that a step into a foe's room reads its danger kept, and a step into the room before it (two ways on,
+  // as the host has reckoned since OR-10391: the runner's had stayed at one, so that the gate's walk timed fights no
+  // one at a page waits for, OR-11924). Each fight is the one the turn would play, so nothing said changes; only when
+  // it is played.
   idle(): void {
     const c = this.campaign;
     if (!c.running || this.fight.fighting || c.command) { return; }
     this.session.spend('background', () => {
       AttentionReads.ready(c);
-      const ahead = ReckonedAhead.of(c, 1);
-      for (let n = 0; n < 400 && ReckonedAhead.next(c, ahead, 1); n++) { /* one fight at a time */ }
+      for (const ahead = ReckonedAhead.of(c); ReckonedAhead.next(c, ahead);) { /* a few fights at a time */ }
     });
   }
   // A line from an agent, answered by what the turn then says, or an error. Never thrown (the owner, 30 November;

@@ -47,6 +47,25 @@ describe('a band a step on, reckoned while the player reads', () => {
     });
 });
 
+// A foe two ways on is told of a step nearer (what waits past the next room), and the page's host reckons that far
+// while the player reads (OR-10391). The runner had stopped at one way, so that an agent's turn, and the experience
+// gate's walk, waited for fights that no one at a page waits for (OR-11924: 192 of them on one step of its walk).
+describe('a band two ways on, reckoned while the agent reads', () => {
+  it('is played out before the step that brings it one way on', async () => {
+    const t = await Tiny.start(world(true).replace('Passage arch', `Place porch "the porch" is room underground.
+      Passage door "the door" is passage between porch and hall.
+      Passage arch`).replace('of 1 at hall', 'of 1 at porch'), { horizon: ['inhabitants', 'canon'],
+      party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+    DangerSense.forget();
+    const c = t.session.campaign, r = new Runner(t.session);
+    r.said();
+    expect([DangerSense.near(c, 1), DangerSense.near(c, 2)]).toEqual([[], ['t__rats']]);
+    r.idle();
+    const from = DangerSense.played;
+    expect([DangerSense.step(c, 't__rats', 1), DangerSense.played - from]).toEqual([true, 0]);
+  });
+});
+
 // Two games open in one process (a spec that walks several lives, an instrument that reads a dozen), each reckoning
 // ahead a few fights at a time by turns: the forecasts kept had been one game's alone, each step of one letting go
 // what the other had just played, and neither was ever done (OR-11338: three lives walked to the first deep and left
