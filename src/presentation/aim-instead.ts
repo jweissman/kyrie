@@ -1,5 +1,5 @@
 import { Provocation } from '../process';
-import { AimAnswer, type Aimed, type Led, type Said } from './aim-answer';
+import { AimAnswer, type Aimed, type Ended, type Led, type Said } from './aim-answer';
 import { AimBesides } from './aim-besides';
 import type { AimCase } from './aim-case';
 import { AimGrown } from './aim-grown';
@@ -31,7 +31,7 @@ export class AimInstead {
   // What keeps the aim is beyond the company as it stands, said so in told: with a level earned, the way to the night
   // that takes it is the gold (AimGrown.led); else what the company is led to meanwhile (AimMeanwhile).
   static grown<T extends Aimed>(c: AimCase, told: T): T | Said {
-    const { campaign, open } = c, said = told.continuance?.said;
+    const { campaign } = c, said = told.continuance?.said;
     // A step of the aim's own here comes first, but no calling out of the very band that is beyond the company: at the
     // foot of a barrow's stair it had kept the way up to a bed from being gold for six pages (OR-11781).
     if (!said || c.bearing.some(x => !x.exit && x.kind !== 'travel' && !Provocation.draws.has(x.does ?? ''))) {
@@ -40,8 +40,19 @@ export class AimInstead {
     if (told.stop) { told = { ...told, stop: { hands: 'more', ...told.stop } }; }
     // The aim stops here whatever is led meanwhile (told's stop), or its own way comes straight back in.
     if (!CompanyLodging.earned(campaign)) { return { ...told, ...AimMeanwhile.led(c, told) }; }
-    if (!CompanyLodging.payable(campaign)) { return told; }
-    const bed = AimGrown.bed(open) ?? (WayPast.townly(campaign)(c.here) ? undefined : c.care(false).bed);
-    return bed ? { ...told, ...AimGrown.led(told.acts, bed, said) } : told;
+    return { ...told, ...this.roofed(c, told, said) };
+  }
+  // The same from a room whose way on comes to such a stop (AimLed.ended): the hands it wants there or what is not yet
+  // seen (AimMeanwhile.past), but with a level earned the way to its night from here too. The stair's foot had led a
+  // monk up toward his bed, and the back-stone over it down again for more of the barrow, five times (OR-11676).
+  static past(c: AimCase, at: Ended): Said {
+    const told = AimAnswer.stands(this.besides(c), at.said);
+    return at.hands && CompanyLodging.earned(c.campaign) ? this.roofed(c, told, at.said) ?? told
+      : AimMeanwhile.past(c, at, told);
+  }
+  private static roofed(c: AimCase, told: Aimed, said: string): Said | undefined {
+    if (!CompanyLodging.payable(c.campaign)) { return undefined; }
+    const bed = AimGrown.bed(c.open) ?? (WayPast.townly(c.campaign)(c.here) ? undefined : c.care(false).bed);
+    return bed && AimGrown.led(told.acts, bed, said);
   }
 }

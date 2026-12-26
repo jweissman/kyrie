@@ -3,6 +3,7 @@ import { LevelEarned } from '../support/level-earned';
 import { Tiny } from '../support/tiny';
 import { GoldBreach } from '../support/gold-breach';
 import { AimGrown } from '../../src/presentation/aim-grown';
+import { LedAgain } from '../../src/presentation/led-again';
 
 // A level earned is taken at the next night under a roof, and nothing had led to one (OR-11141): kite's warrior had the
 // second level's experience by her thirty-third move, went by the inn twice, and stood before what was beyond her,
@@ -97,6 +98,24 @@ describe('a level earned and not yet taken', () => {
     Action roll(actor: group, to: place) "Roll a stone down into {to}" {
       Requires able(actor) and at(actor, mouth) and not rolled(actor) and at(dead, to). On success { Assert rolled(actor). } }
     Goal false.`).replace('toward mouth', 'toward hall');
+  // s0's monk, five times between the back-stone and the stair's foot under it: the foot, where his aim stopped, led up
+  // toward his bed, and the back-stone down again for what was still to be seen past the foot.
+  it('is led home from a room whose way comes to such a stop too, and not on in for more of the site', async () => {
+    const deep = town.replace('Goal false.', `Place porch "the porch" is room within barrow outdoors.
+      Place cell "the side cell" is room within barrow indoors. Passage slab "the slab" is path between mouth and porch.
+      Passage slit "the slit" is path between porch and cell. Goal false.`)
+      .replace('between mouth and hall', 'between porch and hall').replace('toward mouth', 'toward hall');
+    const from = async (earned: boolean) => {
+      const t = await Grown.at('delve', deep);
+      await t.play('To the barrow\'s mouth', 'To the porch');
+      if (earned) { Grown.earned(t); }
+      LedAgain.led(t.campaign, [], [], { said: 'More hands first.', held: true, hands: 'more' });
+      await t.perform('go(t__slab,t__mouth)');
+      return [t.gold.map(a => a.label), t.glance.continuance?.said];
+    };
+    expect(await from(false)).toEqual([['To the porch'], 'More hands first. There is more of the barrow to be seen first.']);
+    expect(await from(true)).toEqual([['Enter Holm'], 'More hands first.']);
+  }, 30000);
   it('leaves a step of the aim in the room first, and is led home once it is done', async () => {
     const t = Grown.earned(await Grown.at('delve', beyond));
     await t.play('>t__mouth');

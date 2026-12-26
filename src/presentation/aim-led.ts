@@ -7,7 +7,6 @@ import { WaysOfAim } from './ways-of-aim';
 import type { AimCase } from './aim-case';
 import { AimGold } from './aim-gold';
 import { AimInstead } from './aim-instead';
-import { AimMeanwhile } from './aim-meanwhile';
 import { AimStride } from './aim-stride';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
@@ -70,10 +69,10 @@ export class AimLed {
     return into?.continuance.kind === 'gilded' ? into : undefined;
   }
   // Its way comes to a stop further on (AimStops): that said here as it was there, and what leads besides, or the way
-  // to the hands it waits on there (AimMeanwhile.past).
+  // to the hands it waits on there (AimInstead.past).
   static ended(c: AimCase): Said | undefined {
     const at = c.at.ended ?? c.stops.ended(c.acting(c.able));
-    return at && AimMeanwhile.past(c, at, AimAnswer.stands(AimInstead.besides(c), at.said));
+    return at && AimInstead.past(c, at);
   }
   // The step just tried here and not come off, where nothing led it again (a fresh try at the aim's step is led, and
   // gold: CompanyRecall.missed, OR-241): never said to be nothing that bears on the aim (cold play 5's 10, CL-33:
