@@ -29,13 +29,19 @@ describe('the second expedition', () => {
     expect(T.told(t)).toMatch(/'You are back, Wenna,' says Finnan\./);
     expect(T.told(t)).toMatch(/'Swein Pendle's party went down the stair three days ago and is not up\.'/);
     expect(T.told(t)).toMatch(/Your way down to the far room is chalked on the tally-board/);
+    // His rescue is not handed to it with the word of him: it is an aim once the company asks after him (OR-11923).
+    const find = 'Find Swein Pendle, at the foot of the stair.';
+    expect(T.aims(t)).not.toContain(find);
+    await t.play('^Ask Finnan after Swein Pendle');
+    expect(T.told(t)).toMatch(/'He was to wait at the foot of the stair,' says Finnan/);
+    expect(T.aims(t)).toContain(find);
     // Made sure (data/rules/passages.kyr's secured): gone down to from the town in one act (Descents; CI's walk).
     expect(T.holds(t, 'secured', 't__oak_ud_c')).toBe(true);
   });
   it('stands one of two, and the one not taken is closed where it is asked, saying why', async () => {
     for (const kit of ['hand', 'bless'] as const) {
       const t = await T.second({ hailed: true });
-      await t.play('^Ask Finnan what the Company will stand you');
+      await t.play('^Ask Finnan after Swein Pendle');
       expect(T.told(t))
         .toMatch(/Juliana Pendle to go down with you, or Samwise's blessing against the dead/);
       // Who may come in below while the company is up, rumoured where the choice is put (the first level's newcomers).
@@ -67,7 +73,7 @@ describe('the second expedition', () => {
       const t = await T.second({ hailed: true, comers: true });
       // Told in the town by whoever the company is with (the board's keeper at her fire, here), grounded in who has
       // come in; else as the town has it.
-      await t.play('^Ask Finnan what the Company will stand you');
+      await t.play('^Ask Finnan after Swein Pendle');
       expect(T.holds(t, 'forewarned', 'party', gnolls)).toBe(true);
       expect(T.told(t)).toMatch(/The gnolls have gone down into the first level since you came up,[’'] says Finnan\./);
       expect(T.told(t)).toMatch(/A charcoal-burner saw them go/);
@@ -98,7 +104,7 @@ describe('the second expedition', () => {
     const t = await T.second({ hailed: true, comers: true });
     const gnolls = 't__oak_ud_one_newcomers', forget = () => t.campaign.commitWorld(t.campaign.world.apply([
       { kind: 'retract', call: ModuleWriter.call('forewarned', 'party', gnolls) }]));
-    await t.play('^Ask Finnan what the Company will stand you');
+    await t.play('^Ask Finnan after Swein Pendle');
     await down(t);
     forget();
     await t.play('^Wait a while');
