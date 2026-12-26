@@ -7,22 +7,23 @@ import type { Call, Change, Entity, Signature, WorldDefinition } from '../src/wo
 // generator would hand them over (World's own file is all that way needs: test/world-alone, test/language-alone), and
 // once of Kyr by the ordinary binder. They are the same world: who and what there is, the facts it begins with, what is
 // answered of it, and what one change changes.
-const call = (name: string, ...args: string[]): Call => ({ kind: 'call', name, args });
-const set = (name: string, of: string, value: number): Change => ({ kind: 'set', call: call(name, of),
-  value: { kind: 'number', value } });
 class Country {
+  static call(name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
+  static set(name: string, of: string, value: number): Change {
+    return { kind: 'set', call: this.call(name, of), value: { kind: 'number', value } };
+  }
   private static place(id: string, name: string): Entity { return { id, type: 'place', name }; }
   private static signature(name: string, ...types: string[]): Signature { return { name, types, exclusive: false }; }
   static values(): World<WorldDefinition> {
-    const tolled = { kind: 'and' as const, left: call('joins', '?road', 'a', 'b'), right: call('kept', '?by', '?road') };
+    const tolled = { kind: 'and' as const, left: this.call('joins', '?road', 'a', 'b'), right: this.call('kept', '?by', '?road') };
     return new World<WorldDefinition>({
-      entities: [this.place('inn', 'the Bell'), this.place('store', 'the store'), { id: 'road', type: 'road', name: 'the low road' },
-        { id: 'keeper', type: 'person', name: 'the toll-keeper' }],
+      entities: [this.place('inn', 'the Bell'), this.place('store', 'the store'),
+        { id: 'road', type: 'road', name: 'the low road' }, { id: 'keeper', type: 'person', name: 'the toll-keeper' }],
       relations: [this.signature('joins', 'road', 'place', 'place'), this.signature('kept', 'person', 'road')],
       measures: [this.signature('stock', 'place'), this.signature('price', 'place')],
       queries: [{ name: 'tolled', parameters: [{ name: 'a', type: 'place' }, { name: 'b', type: 'place' }], body: tolled }],
-    }).apply([{ kind: 'assert', call: call('joins', 'road', 'inn', 'store') },
-      { kind: 'assert', call: call('kept', 'keeper', 'road') }, set('stock', 'store', 6), set('price', 'store', 3)]);
+    }).apply([{ kind: 'assert', call: this.call('joins', 'road', 'inn', 'store') },
+      { kind: 'assert', call: this.call('kept', 'keeper', 'road') }, this.set('stock', 'store', 6), this.set('price', 'store', 3)]);
   }
   static kyr(): World<WorldDefinition> {
     const module = ModuleParser.parse(`Module low_road "The low road" {
@@ -38,25 +39,30 @@ class Country {
     }`);
     return new World<WorldDefinition>(module).apply(module.initial);
   }
+  // The places a road joins that somebody keeps the toll of.
+  static tolled(this: void, w: World<WorldDefinition>): unknown[] {
+    return [...w.solve(Country.call('tolled', '?a', '?b'), {})].map(b => [b['?a'], b['?b']]);
+  }
+  static declared({ module: m }: World<WorldDefinition>): unknown[] {
+    return [...[m.relations, m.measures].map(all => all.map(({ name, types }) => [name, types])),
+      m.entities.map(({ id, type, name }) => [id, type, name])];
+  }
 }
-const pairs = (w: World<WorldDefinition>) => [...w.solve(call('tolled', '?a', '?b'), {})].map(b => [b['?a'], b['?b']]);
 describe('a small country opened of values, and of Kyr', () => {
   const values = Country.values(), kyr = Country.kyr();
   it('has the same people and places, of the same kinds, and may hold the same facts', () => {
-    const declared = ({ module: m }: World<WorldDefinition>) => [m.entities.map(({ id, type, name }) => [id, type, name]),
-      [m.relations, m.measures].map(all => all.map(({ name, types }) => [name, types]))];
-    expect(declared(kyr)).toEqual(declared(values));
+    expect(Country.declared(kyr)).toEqual(Country.declared(values));
   });
   it('is the same world as it begins, and answers alike', () => {
     expect([kyr.sameAs(values), values.sameAs(kyr)]).toEqual([true, true]);
-    expect([kyr, values].map(pairs)).toEqual([[['inn', 'store']], [['inn', 'store']]]);
-    expect([kyr, values].map(w => [w.number(call('stock', 'store')), w.number(call('price', 'store'))]))
+    expect([kyr, values].map(Country.tolled)).toEqual([[['inn', 'store']], [['inn', 'store']]]);
+    expect([kyr, values].map(w => [w.number(Country.call('stock', 'store')), w.number(Country.call('price', 'store'))]))
       .toEqual([[6, 3], [6, 3]]);
   });
-  it('is changed alike: the keeper gone, the road is tolled by nobody, and the one delta says the other\'s', () => {
-    const freed: Change[] = [{ kind: 'retract', call: call('kept', 'keeper', 'road') }, set('price', 'store', 2)];
+  it('is changed alike: the keeper gone, the road is tolled by nobody, and one delta says the other\'s', () => {
+    const freed: Change[] = [{ kind: 'retract', call: Country.call('kept', 'keeper', 'road') }, Country.set('price', 'store', 2)];
     const [a, b] = [kyr.apply(freed), values.apply(freed)] as const, delta = a.delta(kyr);
-    expect([pairs(a), pairs(b), a.sameAs(b)]).toEqual([[], [], true]);
+    expect([Country.tolled(a), Country.tolled(b), a.sameAs(b)]).toEqual([[], [], true]);
     expect(delta).toEqual(b.delta(values));
     expect(delta.changes.map(c => `${c.sign} ${c.name}`).sort()).toEqual(['+ price', '- kept', '- price']);
     // And each made of the other's facts, as one would be opened from what the other kept.

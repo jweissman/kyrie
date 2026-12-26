@@ -1106,8 +1106,14 @@ Feature: Start-up and loading
     Wanted: A country is written whole, read back, its stories placed, and its rumours written again. Its commitments
       (RegionLedger) give the stories what they read of the written country, so that the placing needs no writing | a
       review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
-    Status: open (25 Dec; 26 Dec: raised to P2, a start's speed being the one exit condition of it unmet, DR-437)
-    How: the two ledgers held side by side over ten seeds, every difference named, before either is trusted alone
+    Status: open (25 Dec; 26 Dec: raised to P2, a start's speed being the one exit condition of it unmet, DR-437).
+      Measured on s0, a1 and kite: the second writing costs 93, 169 and 145 ms of starts of 4.3 to 5.8 seconds, 2 to 4 in a
+      hundred; the placing between the two, 327 to 505, is asked for either way. Beside it, what a country declares is
+      said as JSON (9 MB), hashed and read back within the one start, about 100 ms on s0's profile
+    How: one generated region given to the composition's ledger as typed values, the planner, the kits' order, the keyed draws,
+      the refusals and the binder as they are. Held beside the present way on ten seeds: identities, commitments in their
+      order, slots, refusals and reasons, modules, and the inn's last rumour (a count of placements would miss a keeper
+      exchanged). Then the country is written once
     When: M22-beta, Instruments
 
   @OR-11897 @P2 @requirement
@@ -1125,12 +1131,25 @@ Feature: Start-up and loading
       host is in its rules, which only a campaign runs (OR-11898)
     When: M22-beta, Instruments
 
-  @OR-11898 @P3 @direction
+  @OR-11898 @P2 @requirement
   Scenario: A watch passes in a country nobody is playing
-    Wanted: A country opened without a campaign is moved on a watch by its own rules, a toll set up and taken away, prices
-      and stock following, the same whether the keeper is made or held back, and a campaign opened on that same state after.
-      What the kernel still asks of a host (the clock, the draws, the reckoned measures) is named by it | a review the owner passed on, 26 December (asks/2026-12-26-openable-world.md; DR-437)
+    Wanted: The settling of rules is called with a world, its bound rules, a clock and its draws given to it, and no campaign:
+      a toll set up and taken away, prices and stock following, in the same order and with the same results as the campaign's
+      own passes, the keeper made or held back. What the kernel still asks of a host is named by it. Combat, people's own
+      decisions and the telling stay with the campaign | two reviews the owner passed on, 26 December (asks/2026-12-26-openable-world.md, asks/2026-12-26-prepare-once-open-twice.md; DR-437, DR-439)
     Status: open (26 Dec): the toll held back already answers as the country made whole does (OR-11295)
+    How: CampaignTick.rules is the operation; TickHost is what it asks of a campaign today
+    When: M22-gamma, Instruments
+
+  @OR-11960 @P2 @requirement
+  Scenario: A town prepared once is opened twice, and one life's change is its own
+    Wanted: Two roads and one inn. A toll on the east road makes the inn dear in life A, and life B keeps its price and stock.
+      With the east keeper held back, a watch that would restock passes and does not, and absence and count answer as the
+      town made whole does. A west toll set up and the east one lifted, the inn is still dear. Kept before dawn and taken up
+      again, the last toll lifted and the watch crossed, the kept life and the one played straight through agree on price,
+      stock and the order of what happened, and one ration comes in. Played, the inn asks the price, and the page says why
+      as far as the character can know it | a review the owner passed on, 26 December (asks/2026-12-26-prepare-once-open-twice.md; DR-439)
+    Status: open (26 Dec)
     When: M22-gamma, Instruments
 
   @OR-11899 @P2 @requirement

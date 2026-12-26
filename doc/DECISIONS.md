@@ -2601,6 +2601,17 @@ Source: asks/2026-12-26-openable-world.md. Adds to: DR-114, DR-403, DR-414. Capa
 - **"Generosity through simulation"** is gamma's preparation: the domains there are, what can be done in each, and the few additions that would unlock most (OR-11945).
 Source: asks/2026-12-26-virtue-tournament.md. Adds to: DR-431. Capability: I-play/fights.feature.
 
+### DR-439 · One or two helpers audit and derisk the maturity path all the time; the first thing asked of them is a town prepared once and opened twice · 2026-12-26 · active
+
+"Increasingly think we should have 1-2 agents auditing and derisking maturity path continuously more or less." So a stream of its own, beside defects and the world: it reads the path ahead of the builders, proves or breaks the next boundary with the least code that will do it, and leaves a contract, a measurement or a row rather than a rival branch. It counts within the five or six helpers there may be at once. The lead's calls, which can be taken back:
+
+- **What it hands over, each time:** what is already true (reviews and rows run behind the code), what the next step needs and what it costs, measured, and one small thing that can land. Where a step is not worth its price it says so, and the row is lowered or closed.
+- **The milestone on the board** is the review's: prepare a town once, open it twice, change the economy in one life, resume it, and show why the price changed (OR-11960). Its contract is two tolled roads and one inn, in which one toll lifted leaves the inn dear.
+- **First, who moves a watch on:** the settling of rules called with its world, its rules, its clock and its draws given to it, the campaign's own order and results matched before a second duty is moved (OR-11898).
+- **The rumour path has a cutover and a ceiling:** ten seeds the same in identities, commitments in their order, slots, refusals and reasons, modules and the inn's last rumour, then one writing (OR-11296). Measured, the second writing is 2 to 4 in a hundred of a start; it is worth doing for the seam as much as for the time.
+- **The setting's words stay with the setting:** `RegionLedger` knows innkeepers and priests, and is a producer; what the kernel's side takes is identities, relations, constraints and commitments.
+Source: asks/2026-12-26-prepare-once-open-twice.md. Adds to: DR-437, DR-360. Capability: VI-platform/startup.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
