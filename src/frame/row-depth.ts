@@ -1,4 +1,4 @@
-import type { Aspect, Signal, Source } from '../presentation/glance-types';
+import type { Aspect, Ground, Signal, Source } from '../presentation/glance-types';
 import type { Leaf } from '../presentation/fold';
 import { Emphasis } from '../presentation/emphasis';
 import { DailyNeeds } from '../presentation/daily-needs';
@@ -32,7 +32,8 @@ export interface Depth { intent: string; title: string; says?: string; stake?: s
 // What a row stakes, as its act says it.
 export type Staked = Pick<Choice, 'costs' | 'final' | 'disabled'>;
 // What of a depth a second look is said from.
-interface Weighed { title: string; says: string; why: readonly Pick<Why, 'aspect' | 'said'>[] }
+type Colour = Pick<Why, 'aspect' | 'said'> & Partial<Pick<Why, 'means'>>;
+interface Weighed { title: string; says: string; why: readonly Colour[] }
 export class RowDepth {
   // How many characters one of the four holds on its first line on a phone: measured on the built page at 390 wide (28
   // November: Source Sans 3 at 15.5 px, the row's words about 270 px; four long titles broke after 28, 34, 34 and 41
@@ -78,13 +79,13 @@ export class RowDepth {
   static weighed(depth: Partial<Weighed>, drawn?: string, { note = '', gilded = true }: { note?: string;
     gilded?: boolean } = {}): { costs: string[]; rest: string[] } {
     const why = (depth.why ?? []).filter(w => gilded || w.aspect !== 'undertaking')
-      .map(w => ({ danger: w.aspect === 'danger', said: `${this.upper(Emphasis.word(w.aspect))}: ${w.said}` }))
+      .map(w => ({ danger: w.aspect === 'danger', said: `${this.upper(w.means ?? Emphasis.word(w.aspect))}: ${w.said}` }))
       .filter(w => drawn === undefined || !this.repeats(drawn, w.said));
     const beyond = depth.says && drawn !== undefined && drawn !== depth.title ? [depth.says] : [];
     const own = [...beyond, ...why.filter(w => w.danger).map(w => w.said)];
     // Nor is a note a colour's why says after it ("seen for yourself · To learn: seen for yourself": OR-11586).
     const rest = why.filter(w => !w.danger).map(w => w.said);
-    const noted = note && !own.some(l => l.includes(note)) && !rest.some(l => l.endsWith(`: ${note}`))
+    const noted = note && !own.some(l => l.includes(note)) && !rest.some(l => l.includes(`: ${note}`))
       && !this.repeats([drawn ?? '', ...own].join(' '), note);
     return { costs: noted ? [note, ...own] : own, rest };
   }
@@ -105,8 +106,14 @@ export class RowDepth {
     return [...Emphasis.ranked([...borne]), ...borne.has('companionship') ? ['companionship' as const] : []]
       .flatMap(a => {
         const g = grounds.find(x => x.aspect === a);
-        return g ? [{ aspect: a, means: Emphasis.word(a), said: g.said, source: g.source, signal: g.signal }] : [];
+        return g ? [{ aspect: a, means: this.means(g), said: g.said, source: g.source, signal: g.signal }] : [];
       });
+  }
+  // A colour's word, which its ground is said after: more of a thing where the ground is how it is known already ("To
+  // learn more: Beatrix told you some of it"; "To learn: Beatrix told you" was a broken line, OR-11652).
+  private static means(g: Pick<Ground, 'aspect' | 'source' | 'fact'>): string {
+    const known = g.aspect === 'knowledge' && (!!g.fact || g.source === 'testimony');
+    return `${Emphasis.word(g.aspect)}${known ? ' more' : ''}`;
   }
   // The title where it fits; else its words taken down, a step at a time, to what it is: the act before what is said
   // beside it (" · likely"), before the clause after it (", and say what you found"), the act after the talk that

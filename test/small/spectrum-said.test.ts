@@ -8,7 +8,9 @@ import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
 import { Grave } from '../../src/presentation/grave';
 import { Presses } from '../../src/presentation/press';
-import type { Depth, Why } from '../../src/frame/row-depth';
+import { Emphasis } from '../../src/presentation/emphasis';
+import type { Ground } from '../../src/presentation/glance-types';
+import { RowDepth, type Depth, type Why } from '../../src/frame/row-depth';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 import { ZxSaid } from '../../web/reader/spectrum/zx-said';
 import { ZxRows } from '../../web/reader/spectrum/zx-rows';
@@ -23,7 +25,7 @@ class Said {
     .replace(/\/\*[\s\S]*?\*\//g, '');
   static readonly wolves: Choice = { id: 'attack', label: 'Attack the wolves of the hollow', tone: 'creature',
     command: 'attack(wolves)', note: '10 minutes', grave: 'they are more than the company can take' } as Choice;
-  static why(aspect: Why['aspect'], said: string): Why { return { aspect, means: aspect, said } as Why; }
+  static why(aspect: Why['aspect'], said: string): Why { return { aspect, means: Emphasis.word(aspect), said } as Why; }
   static row(armed: boolean) {
     const c = Said.wolves, depth: Depth = { intent: c.label, title: c.label, why: [Said.why('undertaking', 'the wolves stand in its way'),
       Said.why('danger', 'more than the company can take')] };
@@ -48,6 +50,18 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     const said = 'seen for yourself', asks = 'Ask whose boots stand there';
     const row = ZxRows.words('t', asks, { t: { intent: asks, title: asks, why: [Said.why('knowledge', said)] } }, said);
     expect(ZxRows.said(row)).toBe('To learn: seen for yourself');
+  });
+  // "To learn: Beatrix told you" stood under "Talk to Beatrix" (the careful reader's run of 25 December, P106).
+  it('is more to learn, where the why is how the company knows some of it already (OR-11652)', () => {
+    const asks = 'Ask Beatrix about the sluices', said = (ground: Partial<Ground>, note = '') => {
+      const g = { aspect: 'knowledge', signal: 'inferred', ...ground } as Ground;
+      const why = RowDepth.why([{ witnesses: [{ aspects: ['knowledge'], grounds: [g] }] }] as never);
+      return ZxRows.said(ZxRows.words('t', asks, { t: { intent: asks, title: asks, why } }, note));
+    };
+    expect(said({ source: 'testimony', fact: 'sluices', said: 'Beatrix told you some of it' }, 'Beatrix told you'))
+      .toBe('To learn more: Beatrix told you some of it');
+    expect(said({ source: 'perception', said: 'a closer look would tell you something' }))
+      .toBe('To learn: a closer look would tell you something');
   });
   it('has its room under the rows whichever row is lit, a held row\'s asking and all, and is never cut there', () => {
     const card = { id: 'card', label: 'The Wick', say: 'Gift: you never grow weary. Price: no candle lit is ever yours.',

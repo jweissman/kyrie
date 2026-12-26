@@ -79,7 +79,7 @@ describe('a coloured claim\'s grounds', () => {
     const t = await start(['Initially Assert established(rumour). Initially Assert knows(party, rumour).',
       'Initially Assert toldBy(party, eamon, rumour).'].join(' '));
     expect(grounds(t, 't__eamon_beeches')).toMatchObject([{ aspect: 'knowledge', source: 'testimony',
-      signal: 'inferred', said: 'Eamon told you', fact: 't__rumour' }]);
+      signal: 'inferred', said: 'Eamon told you some of it', fact: 't__rumour' }]);
   });
   it('keeps each claim with no ground in census mode, with why, and fails the glance in strict mode', async () => {
     const t = await start();

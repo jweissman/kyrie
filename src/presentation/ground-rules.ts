@@ -156,7 +156,7 @@ export class GroundRules {
   static companion(at: GroundsAt, who: string): Made | undefined {
     const name = this.name(at, who);
     if (this.knowing(at).acquainted(who) && this.knowing(at).willing(who)) {
-      return { source: 'testimony', signal: 'immediate', said: `${name} said they would come`, from: name };
+      return { source: 'testimony', signal: 'immediate', said: `${name} would come, and said so`, from: name };
     }
     const first = CompanySenses.label(at.campaign, who).split(/[ ,]/)[0]!.replace(/[^\p{L}'’-]/gu, '');
     const named = new RegExp(`(^|[^\\p{L}])${first}([^\\p{L}]|$)`, 'u');
@@ -210,7 +210,7 @@ export class GroundRules {
     }
     const k = this.knowing(at).knows(g.on) ? this.view(at).knowledge.find(x => x.id === g.on) : undefined;
     if (!k) { return undefined; }
-    const by = k.from?.split(', ')[0], said = { heard: by ? `${by} told you` : 'heard said',
+    const by = k.from?.split(', ')[0], said = { heard: by ? `${by} told you some of it` : 'heard said',
       found: by ? `from ${by}` : 'found for yourself', read: by ? `read in ${by}` : 'read for yourself',
       seen: 'seen for yourself', did: 'your own doing' }[k.source ?? 'did'] ?? 'known';
     return { ...this.source(k.source), signal: 'inferred', said, fact: g.on, ...by ? { from: by } : {} };
