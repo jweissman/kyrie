@@ -35,7 +35,7 @@ SITUATION spring-scene at sx_spring
 *Behind the inn a spring comes out of the hillside under a lip of rock, cold and very clear, with a draught breathing out of the dark above the water. It smells of wet stone, and, faintly, of wool.*
 ---
 SITUATION stone-scene at fold_stone
-[id stone_scene] *The Fold-stone is a grey stone, waist-high, on the bare top of the rise, notched along both edges with seven notches to a row, row on row, so many that the lower ones are worn to dimples. Nothing hangs on it but the weather. From it the road goes on round a bare green hill, and comes back to the stone.*
+[id stone_scene] *The Fold-stone is a grey stone, waist-high, on the bare top of the rise, notched along both edges with seven notches to a row, row on row, so many that the lower ones are worn to dimples. From it the road goes on round a bare green hill, and comes back to the stone.*
 [id stone_open] [when lullOpen()] *There is another road, going down from the stone through a gap in the turf to a valley with a town in it.*
 [id stone_count] [when lullCycle(clock) < 6 and not weekReturned(lull_country)] *The newest notches on the stone say that the Lull is {lullDaysAway(clock) in words} days off.*
 ---
