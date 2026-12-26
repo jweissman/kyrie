@@ -175,14 +175,20 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => [f.name, f.value, f.means]))
       .toEqual([['Morrow', '7/7', 'human thief · at you, for 1 to 6'], ['Nab', 'yields', undefined]]);
     expect(Fight.html(combat)).toContain('<span class="zx-foe-means">human thief · at you, for 1 to 6</span>');
+    // Said once of those alike, the first of them still in the fight.
+    const alike = (id: string, over = {}) => Fight.fighter(id, id, 7, { line: 'human thief', intent: 'Stab → you', ...over });
+    combat.foes = [alike('a', { down: true, hp: 0 }), alike('b'), alike('c')];
+    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => f.means)).toEqual([undefined, 'human thief · at you', 'at you']);
   });
   it('says a fight in active time: whether time runs, who acts and what falls next (OR-11903)', () => {
     const combat = { ...Fight.screen(0), time: { beat: 3, full: 10, move: 'Strike', mark: 'the first rat', threat: 'rat1' },
       company: { direct: false, order: 'strike' }, order: ['Wenna', 'the first rat'] } as CombatScreen;
     combat.foes[0]!.intent = 'Bite → Wenna'; combat.foes[0]!.harm = '1 to 4';
     const said = (c: CombatScreen) => ZxSides.field(Fight.app(c).state.frame!).log.map(l => l.text);
-    expect(said(combat).slice(-3)).toEqual(['Time held · Beat 3. Wenna Holt: Strike → the first rat',
-      'Next threat: The first rat: Bite → Wenna, for 1 to 4', 'Coming up: Wenna, The first rat']);
+    expect(said(combat).slice(-2)).toEqual(['Time held · Beat 3. Wenna Holt: Strike → the first rat',
+      'Coming up: Wenna, The first rat']);
+    // Whose blow falls next, on that foe's row, so that the last blows keep their room in the log.
+    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => f.means)).toEqual(['next, at Wenna, for 1 to 4', undefined, undefined]);
     expect(said({ ...combat, time: { ...combat.time!, running: true, threat: undefined } }).slice(-3)).toEqual([
       'In motion · Beat 3. Wenna Holt: Strike → the first rat', 'Company order: Strike', 'Coming up: Wenna, The first rat']);
   });
