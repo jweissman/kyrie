@@ -19,7 +19,7 @@ export class ProcessAhead {
   static of(at: ProcessSource, of: Objective): number | undefined {
     const ends = ProcessMemo.of(at.module, `ends|${of.id}|${at.playerActor}`, () => this.ends(at, of.when));
     const now = [this.alone(at, ends), this.allowed(at, ends)].filter(x => x !== undefined);
-    return now.length ? Math.min(...now) : undefined;
+    return now.sort((a, b) => a - b)[0];
   }
   // Ended by time alone; none where an act that waits for no day would end it too (a gate to be mended before the
   // spring tide: the tide is no day to wait for).
@@ -40,7 +40,7 @@ export class ProcessAhead {
       return not.length && hour ? [{ as, not }] : [];
     });
     const hours = asked.flatMap(({ as, not }) => ClockAhead.first(at, [as], not) ?? []);
-    return hours.length ? Math.min(...hours) : undefined;
+    return hours.sort((a, b) => a - b)[0];
   }
   private static ends({ module, playerActor }: ProcessSource, when: Predicate): Ends {
     const of = ProcessNeeds.conjuncts(when).flatMap((p): Predicate[] => p.kind === 'compare' ? [{ kind: 'not', value: p }]
