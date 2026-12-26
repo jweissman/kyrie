@@ -296,12 +296,12 @@ export class QuantityExpeditions {
   static readonly odds = ['sure', 'likely', 'an even chance'];
   static readonly ways = ['talk_round(', 'try_art(', 'office_at(', 'pass_off(', 'face_down('];
   static words(offered: readonly { command: string; label: string }[], tried: Set<string>,
-    mortal: (group: string) => boolean = () => true): string | undefined {
+    mortal?: (group: string) => boolean): string | undefined {
     const verbs = this.ways;
     const ask = offered.find(c => /_tells$/.test(c.command) && !tried.has(c.command));
     if (ask) { return ask.command; }
     return offered.filter(c => verbs.some(v => c.command.startsWith(v)) && this.rank(c.label) >= 0
-      && (!c.command.startsWith('office_at(') || c.command.slice(10, -1).split(',').some(mortal)))
+      && (!c.command.startsWith('office_at(') || !mortal || c.command.slice(10, -1).split(',').some(mortal)))
       .sort((a, b) => this.rank(a.label) - this.rank(b.label)
         || verbs.findIndex(v => a.command.startsWith(v)) - verbs.findIndex(v => b.command.startsWith(v)))[0]?.command;
   }
