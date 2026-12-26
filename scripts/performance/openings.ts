@@ -15,18 +15,18 @@ import { StageLedger, type Part } from './stage-ledger';
 export interface Opening { stages: Record<string, number>; whole: number; heap: number; load: number }
 type Read = Record<string, Opening>;
 
-// Opening a country already determined timed apart from making it (OR-11899): on one build and the same seeds, the four
+// Opening a country already determined timed apart from making it (OR-11899): on one build and the same seeds, the
 // ways a country is opened, each by its parts, the parts adding up to the whole (StageLedger). Each run is three
 // processes, so that nothing of one is warm for another but what is kept on disk between processes (the parses, as on
 // any machine that has played once: one run of each seed first, uncounted):
 //   fresh     a room of the play service opened in a country nobody has made
 //   second    another room opened in it, in the same process
 //   again     the process begun again, and the first room taken up from its file
-//   pressed   a life begun as the page begins one (what lies near held back through the first frame), its first frame
-//             told and an hour waited at once, before anything held back is made
+//   page      a life begun as the page begins one (what lies near held back through the first frame), to that frame
+//   pressed   and an hour waited there at once, before anything held back is made: the press answered, its frame told
 // The `first frame` of each is what the runner tells; the browser's own is CI's to read (test/play-first-act-browser).
 export class Openings {
-  static readonly ways = ['fresh', 'second', 'again', 'pressed'] as const;
+  static readonly ways = ['fresh', 'second', 'again', 'page', 'pressed'] as const;
   static readonly seeds = ['s0', 'a1', 'kite', 'iscoed'];
   // In the order a moment is given to them: what is held back made is one part, whatever it is made of, and a source
   // read or bound is one wherever it is asked for. Within a part, the inner stage before the one that holds it.
@@ -69,17 +69,16 @@ export class Openings {
       { role: 'dm' })) };
   }
   static async pressed(world: string): Promise<Read> {
-    const held: Runner[] = [], pressed = await this.read(async () => {
+    const held: Runner[] = [], page = await this.read(async () => {
       const { journey } = await PlayTool.start({ ...PlayTool.parse(['--world', world, '--as', 'human/warrior/Wren',
         '--frame']), countries: new CountryCache() });
-      const runner = new Runner(journey.session);
-      held.push(runner);
-      runner.said();
-      const answer = await runner.ask(JSON.stringify({ act: 'wait_hour' }));
-      if ('error' in answer) { throw new Error(answer.error); }
+      held.push(new Runner(journey.session));
+      held[0]!.said();
     });
-    if (!held.length) { throw new Error('Nothing was begun'); }
-    return { pressed };
+    return { page, pressed: await this.read(async () => {
+      const answer = await held[0]!.ask(JSON.stringify({ act: 'wait_hour' }));
+      if ('error' in answer) { throw new Error(answer.error); }
+    }) };
   }
   private static process(...how: string[]): Read {
     const p = spawnSync('bun', [join(import.meta.dir, 'rooms.ts'), '--opening', ...how],
