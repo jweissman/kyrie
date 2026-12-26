@@ -91,17 +91,14 @@ describe('of a thing the condition names', () => {
     expect(await led('hangingWritten')).toEqual(['Cut the three down from the rail']);
     expect(await led('hangingNamed')).toEqual(await led('hangingWritten'));
   }, 30000);
-  // ProcessNaming.reading takes the names in the condition as written, and stops at the Query's.
-  it.failing('and is about that thing (OR-11559)', async () => {
+  it('and is about that thing (OR-11559)', async () => {
     expect(await about('hangingNamed')).toEqual(await about('hangingWritten'));
   }, 30000);
-  // ProcessNeeds leaves a whole Query closed where any part of it looks for whoever answers, its named facts too.
-  it.failing('and leads there with a part beside it that anyone answers (OR-11559)', async () => {
+  it('and leads there with a part beside it that anyone answers (OR-11559)', async () => {
     expect(await led('besideWritten')).toEqual(['Cut the three down from the rail']);
     expect(await led('besideNamed')).toEqual(await led('besideWritten'));
   }, 30000);
-  // ProcessNeeds opens the aim's own condition alone, never the rule's or the act's a step back.
-  it.failing('and leads there where a rule asks it by its name, a step back (OR-11559)', async () => {
+  it('and leads there where a rule asks it by its name, a step back (OR-11559)', async () => {
     expect(await led('signalWritten')).toEqual(['Light the beacon']);
     expect(await led('signalNamed')).toEqual(await led('signalWritten'));
   }, 30000);
@@ -127,26 +124,22 @@ describe('of anyone who answers', () => {
       expect((await about(id)).filter(x => /ann|ned/.test(x))).toEqual([]);
     }
   }, 30000);
-  // Each fact is held against an act alone, so whoever swears is a step: the page leads to Ned, who is no healer.
-  it.failing('leads to the one who would answer all of it, and to nobody else, written out (OR-11550)', async () => {
+  it('leads to the one who would answer all of it, and to nobody else, written out (OR-11550)', async () => {
     expect(await led('helpWritten')).toEqual(['Ask Ann to swear to you']);
   }, 30000);
-  // The Query is left closed, so that nobody is a step, not even Ann.
-  it.failing('and by its name (OR-11550)', async () => {
+  it('and by its name (OR-11550)', async () => {
     expect(await led('helpNamed')).toEqual(['Ask Ann to swear to you']);
   }, 30000);
   it('has a step in each of them where any one would do, written out', async () => {
     expect(await steps('anyoneWritten')).toEqual(['Ask Ann to swear to you', 'Ask Ned to swear to you']);
   }, 30000);
-  // Left closed, as above.
-  it.failing('and by its name, where any one would do (OR-11559)', async () => {
+  it('and by its name, where any one would do (OR-11559)', async () => {
     expect(await steps('anyoneNamed')).toEqual(await steps('anyoneWritten'));
   }, 30000);
-  // Bearing puts a Query's body in the asker's place under the names it was written in: the two become one person.
-  it.failing('looks for its own one, apart from the one its asker looks for (OR-11559)', async () => {
+  it('looks for its own one, apart from the one its asker looks for (OR-11559)', async () => {
     const named = (await page()).campaign.module.queries.find(q => q.name.endsWith('swornOne'))!;
     const read = Bearing.asked({ kind: 'and', left: ModuleWriter.call('healer', '?w'),
-      right: ModuleWriter.call(named.name) }, 'up', [named]);
+      right: ModuleWriter.call(named.name) }, 'up', name => name === named.name ? named : undefined);
     const sought = (fact: string) => read.find(c => c.name.endsWith(fact))!.args[0];
     expect(sought('healer')).toBe('?w');
     expect(sought('sworn')).not.toBe('?w');

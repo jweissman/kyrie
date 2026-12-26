@@ -1,4 +1,5 @@
-import { type Call, type Module, type Predicate, type Wanted, type Way, Bearing, ModuleWriter } from 'kyr-lang';
+import { type Call, type Module, type Predicate, type Query, type Wanted, type Way, Bearing, ModuleWriter,
+  QueryIndex } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 
@@ -28,7 +29,7 @@ export class ProcessNeeds {
     const read = wanted.filter(w => !['at', 'quantity'].includes(w.name));
     for (const [at, met] of Bringing.rules(module, read)) {
       const { when } = module.rules![at]!;
-      this.step(toward, Bearing.asked(when).map(c => sure ? c : { ...c, way: undefined }), met);
+      this.step(toward, Bearing.asked(when, 'up', name => this.named(module, name)).map(c => sure ? c : { ...c, way: undefined }), met);
     }
     this.byActs(module, read, toward);
     // One who is to travel with the company is first willing to (people.kyr's recruit): asked along, they are the step.
@@ -51,16 +52,15 @@ export class ProcessNeeds {
   // for. The guard undone, the aim is gone and nothing is done, so that is no step: the mill's grating to be lifted,
   // the gold had gone to paying Morrow off (OR-11288).
   private static asked(module: Module, when: Predicate, way: Way): Wanted[] {
-    const named = this.namedConditions(module), parts = this.conjuncts(when);
+    const parts = this.conjuncts(when);
     const guarded = way === 'down' && parts.some(p => p.kind === 'not');
-    return parts.flatMap(p => Bearing.asked(p, way, guarded && p.kind !== 'not' ? [] : named));
+    return parts.flatMap(p => Bearing.asked(p, way,
+      name => guarded && p.kind !== 'not' ? undefined : this.named(module, name)));
   }
-  // The conditions its module names, read through to what they say (OR-11288). Not one that looks for whoever or
-  // whatever answers (a potion in anybody's pack: memberOf(?m, party)), of which anyone who joined and anything taken
-  // up would be a step; nor what is carried, which is waited on by that name (ProcessWaiting).
-  private static namedConditions(module: Module) {
-    return module.queries.filter(q => q.name !== 'carries'
-      && !Bearing.asked(q.body).some(c => c.args.some(x => x.startsWith('?'))));
+  // The conditions its module names, read through to what they say (OR-11288, OR-11559); but for what is carried, which
+  // is waited on by that name (ProcessWaiting).
+  private static named(module: Module, name: string): Query | undefined {
+    return name === 'carries' ? undefined : QueryIndex.of(module, name);
   }
   // And an act that brings it about, for what it needs to be known, been to or held first: the lettered flag
   // pressed lifts it, and pressing it wants the letters known, which are found by searching where they are cut; the
@@ -72,8 +72,9 @@ export class ProcessNeeds {
     const direct = read.filter(w => !(w.name === 'knows' && taught.has(w.args.at(-1) ?? '')));
     for (const [at, met] of Bringing.acts(module, direct)) {
       const act = module.actions[at]!, params = new Set((act.parameters ?? []).map(x => x.name));
-      this.step(toward, Bearing.asked(act.requires).filter(c => ['knows', 'been', 'carries'].includes(c.name))
-        .map(c => Bringing.free(params, c)).filter(c => Bringing.named(c)), met);
+      this.step(toward, Bearing.asked(act.requires, 'up', name => this.named(module, name))
+        .filter(c => ['knows', 'been', 'carries'].includes(c.name))
+        .map(({ rest: _, ...c }) => Bringing.free(params, c)).filter(c => Bringing.named(c)), met);
     }
   }
   private static step(toward: Map<Wanted, Wanted[]>, needs: Wanted[], brought: Wanted[]) {

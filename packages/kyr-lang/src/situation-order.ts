@@ -59,11 +59,12 @@ export class SituationOrder {
   // wants it (Bearing), and not where it undoes it: a gate slammed shut had waited on the quiet dog, and one kicked
   // open, the dog woken by it, on nothing (OR-11256). Run as the module is made, after its declarations.
   static serve(module: Module): void {
+    const named = new Map((module.queries ?? []).map(q => [q.name, q]));
     for (const r of (module.semantic ?? []).filter(x => x.kind === 'situation')) {
       const ids = r.lowered.entities.slice(1).map(e => e.slice(r.name.length + 1));
       const resolved = new Map(ids.map((id, n) => [id, r.requires[n]!]));
       const phases = new Map(r.phases.filter(p => resolved.has(p.id)).map(p => [p.id, p]));
-      const read = new Map(ids.map(id => [id, Bearing.asked(resolved.get(id)!, 'up', module.queries ?? [])]));
+      const read = new Map(ids.map(id => [id, Bearing.asked(resolved.get(id)!, 'up', name => named.get(name))]));
       for (const a of module.actions) {
         const moved = Bearing.moved(a.success as Change[]);
         const served = this.served(read, moved, a), sure = this.served(read, moved.filter(m => !m.maybe), a);

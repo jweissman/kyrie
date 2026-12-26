@@ -34,8 +34,10 @@ describe('an aim asked through a named condition', () => {
     expect(await led('stillHanging()')).toEqual(written);
     expect(await led('hangsOn(rail)')).toEqual(written);
   }, 30000);
-  it('but not where the condition looks for whoever answers it', async () => {
-    expect(await led('someoneUp()')).toEqual([]);
+  // A part of it anyone answers hides nothing: written out, it leads there too (OR-11559).
+  it('and where a part of the condition looks for whoever answers it', async () => {
+    expect(await led('someoneUp()')).toEqual(await led('memberOf(?m, party) and state(rail, hanging)'));
+    expect(await led('someoneUp()')).toEqual(['Cut the three down from the rail']);
   }, 30000);
   it('and through one named in another', async () => {
     expect(await led('anyLeft()')).toEqual(await led('state(rail, hanging) and not rung(gate)'));

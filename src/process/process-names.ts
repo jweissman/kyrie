@@ -1,4 +1,5 @@
-import { type Call, type Module, type Objective, type World, EntityIndex, ModuleWriter, ObservationText, Spatial } from 'kyr-lang';
+import { type Call, type Module, type Objective, type World, Bearing, EntityIndex, ModuleWriter, ObservationText,
+  QueryIndex, Spatial } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
 import type { ProcessNames, ProcessSource, ProcessTarget } from './process-view';
 
@@ -45,13 +46,13 @@ export class ProcessNaming {
   // Everything its words name (or its condition, when its words name nothing): what the company has been told. Read
   // once for each process of a module: the page asks it at every glance.
   static said(module: Module, o: Objective): ReadonlySet<string> {
-    return ProcessMemo.of(module, `said|${o.id}`, () => this.reading(o));
+    return ProcessMemo.of(module, `said|${o.id}`, () => this.reading(module, o));
   }
-  private static reading(o: Objective): Set<string> {
+  private static reading(module: Module, o: Objective): Set<string> {
     const ids = new Set<string>();
     ObservationText.map(o.text, call => { call.args.forEach(a => ids.add(a)); return ''; }, id => { ids.add(id); return ''; });
     if (!ids.size) {
-      ModuleWriter.conditionCalls(o.when, call => { call.args.forEach(a => ids.add(a)); return call; });
+      Bearing.asked(o.when, 'up', name => QueryIndex.of(module, name)).forEach(c => { c.args.forEach(a => ids.add(a)); });
     }
     return ids;
   }

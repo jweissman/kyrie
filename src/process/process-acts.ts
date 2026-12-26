@@ -1,5 +1,6 @@
 import { type Call, type Module, type Operator, type World, type Wanted, type Way, Bearing, ModuleLine, ModuleWriter, WorldMade } from 'kyr-lang';
 import { Bringing } from './bringing';
+import { ProcessAnswers } from './process-answers';
 import { ProcessMemo } from './process-memo';
 
 // What an act brings about, and which way; the thing taken, where it takes one.
@@ -70,8 +71,11 @@ export class ProcessActs {
   // carried put into a casket as well as taken out of it (OR-11125).
   static advance({ module, world }: { module: Module; world: World }, calls: readonly Wanted[], action: Operator):
     boolean {
-    return this.brings(action).some(c => calls.some(x => this.displaces(module, c, x) ? this.held(world, x)
-      : this.match(c, x) && Bearing.with(x, c) && this.held(world, x) === (c.kind === 'retract')));
+    return this.brings(action).some(c => calls.some(any => {
+      const x = any.rest ? ProcessAnswers.of({ module, world }, any, c.call) : any;
+      return !!x && (this.displaces(module, c, x) ? this.held(world, x)
+        : this.match(c, any) && Bearing.with(x, c) && this.held(world, x) === (c.kind === 'retract'));
+    }));
   }
   // A thing taken is what is waited on only where the process names that thing: an aim that reads whatever is carried
   // (the debt, worth selling or not) was advanced by every flower gathered on a green.

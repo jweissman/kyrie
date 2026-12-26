@@ -386,7 +386,7 @@ o_ruse: Bank the fire, and take Kell as he comes down.; when you know Wenna's pl
 o_kell: Take Kell as he steps off the ladder.; when Kell is on the ladder and the ruse is untried
 o_drain: The drain goes out under the wall.; when Kell knows the ruse and the grate is bolted and you are in the pit and you are out of the wheel-pit and you are not caged; toward the wheelpit
 o_pit: Up the ladder, through the grate.; when the grate is forced and you have yet to see the cellar and you are not caged; toward the cellar
-o_hide: Morrow is on his way down. Hide.; when Morrow is on his way and he has yet to come down and you are in the cellar and you have never taken his word and the grate is forced
+o_hide: Morrow is on his way down. Hide.; when Morrow is on his way and he has yet to come down and you are in the cellar and you have never taken his word and the grate is forced; toward the cellar
 o_still: Lie still.; when you lie hidden and you are in the cellar
 o_gear: Fetch your gear from the cellar.; when you are out of the pit and your gear lies in the heap and the heap is not yet gathered and you are in the mill; toward the cellar
 o_miller: Cut Aled Hale loose from his wheel-shaft.; when you have seen the cellar and Aled is roped in the cellar and you are in the mill and the company has room and you are not caged; toward Aled
