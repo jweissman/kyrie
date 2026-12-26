@@ -107,6 +107,7 @@ export class CatalogContext {
       ...item.slot ? { slot: item.slot } : {}, ...item.modifiers ? { modifiers: item.modifiers } : {},
       ...item.hooks ? { hooks: item.hooks } : {}, ...item.weapon ? { weapon: item.weapon } : {},
       ...item.armor ? { armor: item.armor } : {}, ...item.use ? { use: item.use } : {},
+      ...item.charges !== undefined ? { charges: item.charges } : {},
       ...item.casterLevel !== undefined ? { casterLevel: item.casterLevel } : {},
       ...item.grants?.skill ? { capability: item.grants.skill } : {},
       ...item.grants?.ability ? { ability: item.grants.ability } : {},
@@ -369,7 +370,7 @@ export class CatalogContext {
 
     // A body's own blows carry its kind's riders (see Statistics.riders); a weapon in hand carries none of them.
     return { modifiers: ModifierSet.sum(this.held(creature)), hooks,
-      weapon: wielded ? this.weapon(wielded.definition, undefined, wielded.material)
+      weapon: wielded ? { ...this.weapon(wielded.definition, undefined, wielded.material), instance: wielded.id }
         : natural?.strikes ? routine![0]! : this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural),
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac
         + StatExpressions.armor(natural.armorBonus, { level: creature.base.level }) : 0,

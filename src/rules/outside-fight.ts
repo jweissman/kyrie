@@ -1,3 +1,8 @@
+import { WeaponMagic } from './weapon-magic';
+import { Lasting } from './lasting';
+import { RuleConstants } from '../ports/rule-constants';
+import type { Creature } from '../creature';
+import type { ItemCatalog } from '../item-catalog';
 import type { ArenaAbility } from 'kyr-lang';
 import { Conditions } from '../ports/conditions';
 import { AbilityIndex } from './ability-index';
@@ -6,6 +11,29 @@ import { Repertoire } from './repertoire';
 // What an ability is outside a fight, read from its effects: one of two kinds a field takes (FieldUse, which casts
 // them), and what a caster's first spells are weighed by (FirstHand).
 export class OutsideFight {
+  // Whether an ability would do anything for someone: heal a hurt, lift something they have, or lay on something
+  // they have not, or renew it once half of it is spent (a lantern topped up before going down).
+  // What would do them good: for the dead, only a raising (a healing does not mend the dead); for the living, a
+  // healing where they are hurt, a cleansing of what they carry, a ward they have not got.
+  static helps(a: ArenaAbility, c: Creature, catalog?: ItemCatalog): boolean {
+    const held = c.state.conditions;
+    if (held.some(s => s.id === RuleConstants.combat.ids.slain)) { return a.effects.some(e => e.kind === 'revive'); }
+    return a.effects.some(e => (e.kind === 'heal' && c.state.hp < c.base.maxHp)
+      || (e.kind === 'remove' && held.some(s => s.id === e.status))
+      || (e.kind === 'apply' && (catalog && WeaponMagic.binds(e) ? WeaponMagic.useful(c, catalog, e.status)
+        : !held.some(s => s.id === e.status && s.remaining * 2 > Lasting.at(e.duration, Lasting.nominal)))));
+  }
+  // A wand's spell must leave something behind. An encounter-only ward vanishes as the field act ends.
+  static relief(item?: ArenaAbility): ArenaAbility | undefined {
+    if (!item || item.effects.every(e => /enem/.test(e.target))) { return undefined; }
+    const cast = item.effects.find(e => e.kind === 'cast');
+    if (!cast) { return item; }
+    const a = this.of(cast.ability);
+    if (a?.effects.every(e => e.kind === 'apply' && Conditions.of(e.status)?.lifetime === 'encounter')) {
+      return undefined;
+    }
+    return a;
+  }
   // A healing, a cleansing, a lasting ward; or a raising of the dead as themselves (Raise Dead, Resurrection: not one
   // that raises them as something else, animate_dead's undead).
   static safe(id: string): boolean {

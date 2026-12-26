@@ -1,3 +1,4 @@
+import { PlaceFacts } from './place-facts';
 import { EntityIndex } from './entity-index';
 import type { Call, Predicate, WorldDefinition } from './world-definition';
 
@@ -9,7 +10,7 @@ import type { Call, Predicate, WorldDefinition } from './world-definition';
 // the one looking as its viewer. The rules ask it: the lights in the dome, seen only after dark, had warned the company
 // off and come on at mid-afternoon (OR-8041).
 export class ComputedRelations {
-  static readonly names: ReadonlySet<string> = new Set(['distinct', 'within', 'sees']);
+  static readonly names: ReadonlySet<string> = new Set(['distinct', 'within', 'sees', 'samePlane']);
   static has(name: string): boolean { return this.names.has(name); }
   static test(world: { module: WorldDefinition; one(name: string, first: string): string | undefined;
     test?(p: Predicate, bindings?: Record<string, string>): boolean }, call: Call): boolean {
@@ -20,6 +21,11 @@ export class ComputedRelations {
       return !seen || !!world.test?.(seen, { '?viewer': first });
     }
     const byId = EntityIndex.of(world.module.entities).byId;
+    if (call.name === 'samePlane') {
+      const find = byId.get.bind(byId);
+      const plane = PlaceFacts.ancestry(find, first).find(p => p.space?.kind === 'plane');
+      return !!plane && PlaceFacts.ancestry(find, second).some(p => p.id === plane.id);
+    }
     const start = byId.get(first)?.type === 'place' ? first : world.one('at', first);
     for (let p = start; p; p = byId.get(p)?.space?.parent) { if (p === second) { return true; } }
     return false;

@@ -2442,6 +2442,13 @@ The first exposure counts against the duration. Later exposures use round bounda
 a cloud and persistence outside battle remain open.
 Source: asks/2026-12-25-spell-engine.md. Adds to: DR-449. Capability: I-play/spellcasting.feature.
 
+### DR-451 · Follow a spell through the world · 2026-12-25 · active
+
+Prove travel with a company and a paid arrival. Give repairs a particular object and a visible
+change of state. Keep a weapon enchantment on the blade through a handoff and test it against
+a monster’s defences. A wand uses its own caster level in the field as in a fight.
+Source: asks/2026-12-25-field-magic.md. Adds to: DR-450. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

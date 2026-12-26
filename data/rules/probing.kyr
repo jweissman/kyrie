@@ -10,6 +10,18 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
     Assert suits(?t, opening). }
   Rule opened_by_art when tried(?t, opening) and changeOf(?c, ?t) and needs(?c, lockwork) and changeFrom(?c, ?s)
     and state(?t, ?s) and changeTo(?c, ?r) { Retract state(?t, ?s). Assert state(?t, ?r). }
+  // The author supplies both states of one repair. A small break also accepts the lesser spell.
+  Entity patching: verb "mended". Entity rejoining: verb "made whole".
+  Relation repairTo(entity, condition, condition). Relation smallBreak(entity).
+  Rule can_rejoin when repairTo(?t, ?from, ?to) and state(?t, ?from) and not suits(?t, rejoining) {
+    Assert suits(?t, rejoining). }
+  Rule can_patch when smallBreak(?t) and suits(?t, rejoining) and not suits(?t, patching) {
+    Assert suits(?t, patching). }
+  Rule made_whole when repairTo(?t, ?from, ?to) and state(?t, ?from)
+    and (tried(?t, rejoining) or (smallBreak(?t) and tried(?t, patching))) {
+    Assert state(?t, ?to). }
+  Rule repair_done when repairTo(?t, ?from, ?to) and state(?t, ?to) {
+    Retract suits(?t, patching). Retract suits(?t, rejoining). Retract repairTo(?t, ?from, ?to). }
   // Traced by art (Detect Secret Doors: `Try tracing on it.`; OR-11120): how a thing opens that is made not to look so.
   Entity tracing: verb "traced".
   // One hurt, tended (elements.kyr's positive_energy). A boat's seam wants a mender too, and suits no such thing.
@@ -48,7 +60,7 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
       and equippedFor(actor, prodding) and suits(target, prodding) and not tried(target, prodding)
       and not harmless(target) and not undone(target).
     On success { Assert tried(target, prodding). }
-    Result "You prod {target} with the pole, from as far off as it allows.".
+    Result "You prod {target} at full reach.".
   }
   Action pry(actor: group, target: entity, site: place) "Pry at {target} with the bar" {
     Time 3 minutes.
@@ -56,7 +68,7 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
       and equippedFor(actor, prying) and suits(target, prying) and not tried(target, prying)
       and not undone(target).
     On success { Assert tried(target, prying). }
-    Result "You get the bar into {target} and lean on it.".
+    Result "You wedge the bar into {target} and lean.".
   }
   Action burn(actor: group, target: entity, site: place) "Hold a flame to {target}" {
     Time 2 minutes.

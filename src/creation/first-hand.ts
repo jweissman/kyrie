@@ -1,3 +1,4 @@
+import { WeaponMagic } from '../rules/weapon-magic';
 import type { ArenaAbility, Effect } from 'kyr-lang';
 import { Content } from '../content';
 import { Amounts } from '../rules/amounts';
@@ -32,7 +33,9 @@ export class FirstHand {
   }
   // Used where nobody is fighting, and laid on nobody against their will.
   private static kept(id: string): boolean {
-    return OutsideFight.safe(id) || !!Content.ability(id)?.effects.some(e => e.kind === 'try');
+    // A weapon spell can be cast before a battle, but its benefit is confined to the fight.
+    const effects = Content.ability(id)?.effects ?? [];
+    return (OutsideFight.safe(id) && !effects.some(WeaponMagic.binds)) || effects.some(e => e.kind === 'try');
   }
   // Whether it lends nothing but skills its caster has already (Comprehend Languages, to a mage, who knows the old
   // letters: the third of every abjurer's hand, and never once of use in it; OR-11120).

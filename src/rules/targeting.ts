@@ -1,3 +1,4 @@
+import { WeaponMagic } from './weapon-magic';
 import type { Fighter } from '../model';
 import type { ArenaAbility, Effect, Target } from 'kyr-lang';
 import { Effecting } from './effecting';
@@ -51,7 +52,8 @@ export class Targeting {
   // for one who asks of ability after ability (FightOptions), so that each is worked out once for them all.
   static reach(effects: ArenaAbility['effects'], actor: Fighter, fighters: Fighter[],
     known: Reached = new Map()): Map<ArenaAbility['effects'][number], ReadonlySet<string>> | undefined {
-    const kind = effects.every(e => e.targetTrait || e.targetWithoutTrait || e.targetWithoutRace);
+    const kind = effects.every(e => e.targetTrait || e.targetWithoutTrait || e.targetWithoutRace
+      || WeaponMagic.binds(e));
     const either = Targeting.wounds(effects);
     const reach = new Map<ArenaAbility['effects'][number], ReadonlySet<string>>();
     for (const effect of effects) {
@@ -97,6 +99,7 @@ export class Targeting {
     return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
   private static matches(effect: Effect, fighter: Fighter): boolean {
+    if (WeaponMagic.binds(effect) && !WeaponMagic.eligible(fighter.equipment?.weapon)) { return false; }
     // A mass infliction reserves its limited places for creatures it can help or hurt.
     if (effect.kind === 'heal' && effect.targetTrait === 'undead' && fighter.hp >= fighter.maxHp) { return false; }
     if (effect.targetWithoutRace && effect.targetWithoutRace === fighter.raceId) { return false; }

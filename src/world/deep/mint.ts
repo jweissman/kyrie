@@ -60,6 +60,7 @@ export class MintSite {
         { id, n: String(i), act, after, hurt: r.id === 6 ? data.mouth : trap.hurt })),
       ...fight ? this.section('fight', { id, label: fight.label, role: fight.label,
         count: String(fight.count), rank: String(fight.rank), species: fight.species }) : [],
+      ...r.risk ? this.section(floor < 2 ? 'split' : 'shattered', { id }) : [],
       ...r.risk ? this.section('coffer', { id }) : [],
       ...r.prize.flatMap((kind, i) => this.section(r.risk ? 'risk' : 'clean',
         { id, kind, n: String(i), item: DeepRooms.called(kind) })),

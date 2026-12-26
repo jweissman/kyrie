@@ -1,7 +1,6 @@
+import { OutsideFight } from '../rules/outside-fight';
 import { Counted } from '../counted';
 import { ModuleLine } from 'kyr-lang';
-import { RuleConstants } from '../ports/rule-constants';
-import { Lasting } from '../rules/lasting';
 import { Tended } from '../rules/tended';
 import { CharacterFacts } from '../rules/character-facts';
 import { Spellcasting } from '../rules/spellcasting';
@@ -292,10 +291,10 @@ export class CreatureFacts {
     changes.push(...this.burden(scope, reference, c));
     changes.push(...this.calling(c, reference, scope, learned));
     const known = new Set([...learned, ...Object.keys(scope.catalog.abilities(c))]);
-    const useful = scope.field.filter(a => CreatureFacts.helps(a, c) && !Tended.blocks(a, c));
+    const useful = scope.field.filter(a => CreatureFacts.helps(a, c, scope.catalog) && !Tended.blocks(a, c));
     if (has.has('relieves')) {
       changes.push(...this.set(scope, 'relieves', reference, this.relievers(scope)
-        .filter(r => !r.remedy || this.helps(r.remedy, c)).map(r => r.id)));
+        .filter(r => !r.remedy || this.helps(r.remedy, c, scope.catalog)).map(r => r.id)));
     }
     // Orsino's gate outside combat too: a spell or levelled skill above ⌈level / 2⌉ cannot be used yet.
     // And, for the company alone, a spell it could cast at a band outside a fight (CF-03: FieldUse.cast).
@@ -326,16 +325,7 @@ export class CreatureFacts {
       ...scope.has.has('learned') ? this.set(scope, 'learned', reference, learned.filter(id => scope.abilityIds.has(id)))
         : []];
   }
-  // Whether an ability would do anything for someone: heal a hurt, lift something they have, or lay on something
-  // they have not, or renew it once half of it is spent (a lantern topped up before going down).
-  // What would do them good: for the dead, only a raising (a healing does not mend the dead); for the living, a
-  // healing where they are hurt, a cleansing of what they carry, a ward they have not got.
-  static helps(a: ArenaAbility, c: Creature): boolean {
-    if (c.state.conditions.some(s => s.id === RuleConstants.combat.ids.slain)) { return a.effects.some(e => e.kind === 'revive'); }
-    return a.effects.some(e => (e.kind === 'heal' && c.state.hp < c.base.maxHp)
-      || (e.kind === 'remove' && c.state.conditions.some(s => s.id === e.status))
-      || (e.kind === 'apply' && !c.state.conditions.some(s => s.id === e.status && s.remaining * 2 > Lasting.at(e.duration, Lasting.nominal))));
-  }
+  static readonly helps = OutsideFight.helps;
   // A kind of thing used up on someone relieves them if it would help them; one that is no remedy (it does what it
   // does, whoever takes it) always does, but one aimed at a foe (a flask of fire to throw) is for a fight, not for one
   // of the company. Kept by the kind's use as well as its id (see ItemCatalog.use).
@@ -347,7 +337,7 @@ export class CreatureFacts {
   private static reliefOf(members: readonly Creature[], scope: Scope): Change[] {
     if (!scope.has.has('memberOf') || !scope.has.has('relieves')) { return []; }
     return members.flatMap(c => this.set(scope, 'relieves', scope.references.get(c.id)!, this.relievers(scope)
-      .filter(r => !r.remedy || this.helps(r.remedy, c)).map(r => r.id)));
+      .filter(r => !r.remedy || this.helps(r.remedy, c, scope.catalog)).map(r => r.id)));
   }
   private static relievers(scope: Scope): { id: string; remedy?: ArenaAbility }[] {
     const kept = this.relieving.get(scope);
@@ -360,12 +350,7 @@ export class CreatureFacts {
     this.relieving.set(scope, found);
     return found;
   }
-  // What a kind of thing does used up on one of the company, where it is for them and not for a foe.
-  // A thing that casts does what the spell does (a scroll of healing helps the hurt, and nobody else).
-  static relief(catalog: ItemCatalog, kind: string): ArenaAbility | undefined {
-    const a = catalog.use(kind), casts = a?.effects.flatMap(e => (e.kind === 'cast' ? [e.ability] : []));
-    if (!a || a.effects.every(e => /enem/.test(e.target))) { return undefined; }
-    return Content.abilities.find(b => b.id === casts![0]) ?? a; }
+  static relief(catalog: ItemCatalog, kind: string) { return OutsideFight.relief(catalog.use(kind)); }
   // One that relieves only those it would help (see helps), not whoever takes it.
   static remedy(a: ArenaAbility): boolean { return a.effects.some(e => ['heal', 'remove', 'apply'].includes(e.kind)); }
   // The relations the projection writes from a member to many things: item first for what a member owns or wears,

@@ -1,4 +1,4 @@
-import { RuleConstants } from './ports/rule-constants';
+import { WeaponMagic } from './rules/weapon-magic'; import { RuleConstants } from './ports/rule-constants';
 import { Flight } from './rules/flight'; import { Conditions } from './ports/conditions'; import { Traits } from './ports/traits';
 import { FixedStatBlock } from './rules/fixed-stat-block';
 import { ActorValues } from './rules/actor-values'; import { Spellcasting } from './rules/spellcasting';
@@ -63,7 +63,7 @@ export class Effects {
     const scores = Effects.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter, scores);
     return { level: fighter.level, strength: scores.strength, dexterity: scores.dexterity,
       armorAc: fighter.equipment?.armorAc ?? 0, hide: fighter.equipment?.hide ?? 0,
-      weapon: fighter.equipment?.weapon ?? { ...RuleConstants.combat.fist },
+      weapon: WeaponMagic.profile(fighter, fighter.equipment?.weapon ?? RuleConstants.combat.fist),
       modifiers: Effects.modifiers(fighter), ...fixedToHit !== undefined ? { fixedToHit } : {} };
   }
   static saveModifier(fighter: Fighter, kind?: string): number {

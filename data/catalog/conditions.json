@@ -1,6 +1,22 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "enchanted_weapon": {
+      "name": "Magic Weapon",
+      "description": "The weapon carries a +1 enhancement to hit and damage.",
+      "lifetime": "persistent", "stacking": "source-refresh", "weaponEnhancement": true,
+      "modifiers": {}, "source": {"kyr": true},
+      "begins": "A thread of light runs along {target}’s weapon.",
+      "ends": "The light fades from a weapon carried by {target}."
+    },
+    "greater_enchanted_weapon": {
+      "name": "Greater Magic Weapon",
+      "description": "The weapon carries up to +5 to hit and damage. Only the strongest enhancement applies.",
+      "lifetime": "persistent", "stacking": "source-refresh", "weaponEnhancement": true,
+      "modifiers": {}, "source": {"kyr": true},
+      "begins": "A thread of light runs along {target}’s weapon.",
+      "ends": "The light fades from a weapon carried by {target}."
+    },
     "fogged": {
       "name": "In fog",
       "description": "Mist hides part of the target. One attack in five misses.",

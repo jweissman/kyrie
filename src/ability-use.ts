@@ -1,3 +1,4 @@
+import { WeaponMagic } from './rules/weapon-magic';
 import { SpellTargets } from './rules/spell-targets';
 import { ApparentTime } from './apparent-time';
 import { SpellTurning } from './spell-wards';
@@ -290,10 +291,10 @@ export class AbilityUse {
       }
     }
     const sourceBound = effect.kind === 'apply' && Effects.status(effect.status).stacking === 'source-refresh';
-    const effectContext = sourceBound && actor && !context.source ? { ...context,
-      source: { id: `${actor.id}:${options.ability ?? 'hook'}`, kind: 'ability' as const } } : context;
-    const start = context.events.length;
-    const protect = took === 'partial' && effect.save?.leaveOne;
+    const effectContext = WeaponMagic.binds(effect) ? WeaponMagic.bound(context, target)
+      : sourceBound && actor && !context.source ? { ...context,
+        source: { id: `${actor.id}:${options.ability ?? 'hook'}`, kind: 'ability' as const } } : context;
+    const start = context.events.length, protect = took === 'partial' && effect.save?.leaveOne;
     Effects.apply(protect ? { ...landed, leaveOne: true } : landed, target, amount, effectContext);
     ShakingOff.mark(effect, target, actor, { expressions, castingLevel: context.castingLevel });
     // Orsino's onHeal: the healer's own statuses answer its healing (a healer marked for judgment burns).

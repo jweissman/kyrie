@@ -1,4 +1,8 @@
 {
+  "greater_teleport_travel": {"from": "greater_teleport", "list": "Travel", "level": 7, "domain": "travel"},
+  "mend_object_divine": {"from": "mend_object", "list": "Clr", "level": 0, "domain": "magic"},
+  "magic_weapon_divine": {"from": "magic_weapon", "list": "Clr", "level": 1, "domain": "war"},
+  "greater_magic_weapon_divine": {"from": "greater_magic_weapon", "list": "Clr", "level": 4, "domain": "war"},
   "horrid_wilting_ocean": {"from": "horrid_wilting", "list": "Water", "level": 8, "domain": "ocean"},
   "wail_of_the_banshee_death": {"from": "wail_of_the_banshee", "list": "Death", "level": 9, "domain": "death"},
   "detect_secret_doors_divine": {"from": "detect_secret_doors", "list": "Knowledge", "level": 1, "domain": "knowledge"},

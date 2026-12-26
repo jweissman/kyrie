@@ -4,6 +4,31 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A mage and a priest of Travel can each take their company back to a town
+    Spec: test/field-magic.test.ts
+    In: travel by a prepared spell
+    Test: lands both lists at a visited open square on this plane for one slot
+
+  Scenario: A priest can name a sanctuary before leaving town
+    Spec: test/field-magic.test.ts
+    In: travel by a prepared spell
+    Test: keeps a sanctuary and spends the prayer on return
+
+  Scenario: Mending can save the company a blast of frost in the Mint
+    Spec: test/field-magic.test.ts
+    In: repairs in the field
+    Test: mends the vent of one solved coffer and takes the treasure without the frost
+
+  Scenario: An enchanted blade passes a guard against ordinary steel even after a handoff
+    Spec: test/field-magic.test.ts
+    In: magic on a particular weapon
+    Test: follows the blade between hands, passes the unicorn’s guard and expires
+
+  Scenario: A wand keeps its own power and remaining charges in the field
+    Spec: test/field-magic.test.ts
+    In: magic on a particular weapon
+    Test: uses the wand’s own level and charges in the field and keeps battle-only wards for battle
+
   Scenario: A cloud outlasts its target and catches the next archer to enter the press
     Spec: test/spell-areas.test.ts
     In: spells that stay in a battle zone

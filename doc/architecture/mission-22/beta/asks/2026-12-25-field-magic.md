@@ -1,0 +1,1 @@
+Would you like to try a few subagents working at engine blockers -- I like your suggestions: `tackle travel next for high-level magic, then object interaction and equipment enchantments for breadth`, but maybe there's few other work streams related to this that would help unblock more items/spells/monsters/etc

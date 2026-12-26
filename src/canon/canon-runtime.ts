@@ -70,7 +70,8 @@ export class CanonRuntime {
       ...this.area(id, a) ? { area: this.area(id, a)! } : {},
       ...a.resist ? { resist: { kind: a.resist.kind, difficulty: this.amount(a.resist.difficulty) } } : {} };
     if (a.effects) { return { id, name: a.name, effects: a.effects, ...common, description: a.description ?? a.name }; }
-    return { ...parseAbility(id, a.name, a.effect!, FantasyVerbs.resolve), description: a.effect!, ...common };
+    return { ...parseAbility(id, a.name, a.effect!, FantasyVerbs.resolve),
+      description: (a.world && a.description) || a.effect!, ...common };
   }
   // The shape of what it lets loose, its own or the rules' for it (Orsino's areas name none: see Positions).
   static area(id: string, a: Ability): Area | undefined {
