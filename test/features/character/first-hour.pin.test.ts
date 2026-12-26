@@ -46,16 +46,19 @@ const found = (h: Awaited<ReturnType<typeof made>>) => {
   expect([...h.offered].filter(l => /\bthe old dead\b/.test(l))).toEqual([]);
 };
 describe('Character › Each calling\'s first hour', () => {
-  // Eighty moves, two friends found and the robbers' captain fought. His own aim left waiting, he had been out in the
-  // Lull on the town's word by the ninety-fifth (OR-8125). Since an aim that waits leads on to the rest of its own site
-  // (OR-11621), he keeps to what he took up: beats the burned men at the back-stone, comes out for a bed and goes back,
-  // breaks the seal-stone at the king's door, and is in the king's grave, the third level down, by the seventieth. How
-  // he fights is held in the fragment beside this one.
-  it('as a warrior: down under the stones, and by his own aim to the king\'s grave', async () => {
-    const h = await made('warrior', 80);
-    begun(h);
-    expect(h.places.some(p => /_ud_grave_/.test(p)), h.log.join('\n')).toBe(true);
-  }, 60000);
+  // Eighty moves in four countries, his own aim kept to: since an aim that waits leads on to the rest of its own site
+  // (OR-11621), he fights his way through the first level of it and goes down to the second. On s0 the burned men at the
+  // back-stone could fell one of the three who stand before them, and he is led off to other work (OR-11676); it had
+  // been held to the king's grave there, by a reckoning that a candle turned (OR-11623). How he fights is held in the
+  // fragment beside this one.
+  it('as a warrior: by his own aim to the second level under the stones, in three countries of four', async () => {
+    const lives = await walked('warrior', 80, true);
+    for (const [, h] of lives) { begun(h); }
+    const levels = (h: Awaited<ReturnType<typeof made>>) =>
+      new Set([...h.places].flatMap(p => /_ud_([a-z]+)_/.exec(p)?.[1] ?? [])).size;
+    const gone = lives.map(([seed, h]) => `${seed}: ${levels(h)}`);
+    expect(lives.filter(([, h]) => levels(h) >= 2).length, gone.join(', ')).toBeGreaterThanOrEqual(3);
+  }, 300000);
   it('as a mage: down under the stones, with Light to see by', async () => {
     const h = await made('mage', 34);
     begun(h);

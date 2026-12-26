@@ -203,10 +203,13 @@ export class RepetitionCensus {
     }
     return { walk: w.name, player: w.player, turns, trips: this.trips(turns) };
   }
-  // Of the four, the followed aim's own steps, as the glance led them (by its reasons: LedUnchosen.aims).
+  // Of the four, the followed aim's own steps, as the glance led them (by its reasons: LedUnchosen.aims); in the dark a
+  // light to hand is the first of them, led for the dark (test/small/dark-first): the wanderer who goes about a barrow
+  // for thirteen turns and lights nothing is shown one thing to do, and it is the right one.
   static aimed(r: Runner, said: Said): string[] {
     const offer = r.leaf?.glance?.offer?.primary ?? [], s = { aimed: !!said.aims?.some(a => a.followed) };
-    return offer.filter(o => LedUnchosen.aims(o.whys ?? [], s)).map(o => o.label);
+    return offer.filter(o => LedUnchosen.aims(o.whys ?? [], s) || (s.aimed && o.whys?.includes('dark')))
+      .map(o => o.label);
   }
   // The stretches below ground, each with its rooms, foes (a fight in a room) and finds (things gained below), and
   // how much of it the stretch before had.

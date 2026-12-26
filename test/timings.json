@@ -2625,7 +2625,7 @@
     "test/eelbell-two-bells.test.ts": 38460,
     "test/escape-walks.test.ts": 334002,
     "test/features/character/a-diviners-cantrip.pin.test.ts": 1216,
-    "test/features/character/first-hour.pin.test.ts": 231733,
+    "test/features/character/first-hour.pin.test.ts": 366000,
     "test/features/character/lineage-gifts.pin.test.ts": 985,
     "test/features/character/standing-aristocrat.pin.test.ts": 34728,
     "test/features/character/standing-starts.pin.test.ts": 36000,

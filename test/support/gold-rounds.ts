@@ -13,6 +13,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import standings from '../../data/standing/standings.json';
 import { ToldContract, type ToldKind } from './told-contract';
 import { TurnContract } from './turn-contract';
+import { PlaceShelter } from '../../src/place-shelter';
 import { PlaySession } from '../../src/session/play-session';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -127,16 +128,19 @@ export class GoldRounds {
   }
   // One life followed until it stands somewhere the walk is for (in an adventure: OR-8125), or its moves are done, or
   // the page leads with nothing: where it came, after how many moves; and how far toward an adventure it had come at
-  // most (AdventureCensus.step, DR-385), with the move it first came so far at; fell: whether the company did.
+  // most (AdventureCensus.step, DR-385), with the move it first came so far at; fell: whether the company did. Moves
+  // under the ground are not counted (up to as many again): a life busy with the deep of its own town is not adrift.
   static async until(life: Life, moves: number, there: (place: string) => boolean):
     Promise<{ life: string; at: string; moves: number; step: Step; since: number; fell: boolean }> {
     const { host, life: name } = await this.begun(life), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
     const at = () => c.world.one('at', 'party') ?? '';
     let n = 0, step: Step = 'none', since = 0;
-    for (; ; n++) {
+    for (let all = 0; ; all++) {
       const now = AdventureCensus.step(at(), Undertakings.held(c).map(o => o.id), Undertakings.followed(c)?.id);
       if (AdventureCensus.further(now, step)) { step = now; since = n; }
-      if (n >= moves || !c.running || there(at()) || !(await h.step())) { break; }
+      const below = PlaceShelter.of(c, at()) === 'underground';
+      if (n >= moves || all >= 2 * moves || !c.running || there(at()) || !(await h.step())) { break; }
+      n += below ? 0 : 1;
     }
     return { life: name, at: at(), moves: n, step, since, fell: !c.running };
   }

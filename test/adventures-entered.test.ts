@@ -7,7 +7,10 @@ import kept from '../ratchets.json';
 // hero warrior, thief and mage and a commoner, each followed by the page's leads alone, and whether each is drawn into
 // an adventure of the hex within a hundred and twenty moves: gone into, a place of its own stood in
 // (AdventureCensus.inside), not its way in alone. The first hour is the barrow's, and the town leads on from the first
-// homecoming. Each one's move is printed: the 21st to the 77th as last read, on their second or third expedition.
+// homecoming. Moves under the ground are not counted (GoldRounds.until): since an aim that waits leads on to the rest
+// of its own site (OR-11621), s4's warrior spends most of its first hundred and twenty in the old workings, five fights
+// and two levels, brings Osbert Tolley up from the shaft bottom, and only then has time for anything else. Each one's
+// move is printed: the 21st to the 77th as last read, on their second or third expedition.
 // The adventures entered on a seed are held by a ratchet that only rises.
 // A life lost on the way, in a fight, is the dice's and no lead's: one of a seed's four at most (25 December: s4's
 // thief and the one beside them, both of the first level, fell to a grey wolf in three rounds at the shaft head, where
