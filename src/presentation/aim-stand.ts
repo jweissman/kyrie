@@ -38,6 +38,8 @@ export interface AimWays {
   called(place: string): string | undefined;
   // A place as the company knows it by name.
   name(place: string): string;
+  // What a bar wants that the company has not got, and who has it, after how it bars the way (Shut.wants).
+  wants(thing: string, bars: string): string | undefined;
   // Until when the aim waits, said, where time alone brings its end or an act for it (AimWaits.ahead).
   waits(): string | undefined;
 }

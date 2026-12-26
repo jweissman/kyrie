@@ -94,6 +94,19 @@ describe('a bar on the aim\'s way', () => {
     await t.play('To the pillared hall');
     expect(t.gold.map(a => a.label)).toEqual(['To the spring-head']);
   });
+  // The buried portal of Swallet's old road, that a shovel would clear (OR-11723): seen from the town it said so, and
+  // stood before, only that nothing there opened it.
+  it('says what it wants and who sells it, stood before, where the company has none', async () => {
+    const fall = town.replace('State broken blocking', 'Change dig "Fill it" from broken to mended needing shovel.\n    $&')
+      .replace('Role "a pedlar".', '$& Sells shovel for 3 coin from 3.');
+    const t = (await Tiny.start(fall, { horizon: [...horizon] })).follow('day');
+    await t.play('To the bridge end');
+    expect(t.glance.continuance?.said)
+      .toBe('The gap in the bridge bars the way: it wants a shovel, and the company has none; Nan, a pedlar, sells a shovel.');
+    await t.play('To the Green');
+    expect(t.glance.need)
+      .toEqual(['The gap in the bridge still bars the way: it wants a shovel, and the company has none; Nan, a pedlar, sells a shovel.']);
+  });
   // An ear laid to it is let go as the company leaves (probing's listened_again), which is no change of the bar: from
   // the portcullis of Blackgate the gold went straight back in, twice, and then the page led nowhere (OR-11708).
   it('stands when what was listened at is gone from, and is not led straight back to', async () => {

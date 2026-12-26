@@ -115,7 +115,7 @@ describe('an aim that has come to a stop', () => {
   // it, once for a stone put on a heap on the way. What the world has now is asked, not how much has been done.
   it('is led back to where it was shut out only once the company has what opens it', async () => {
     const t = (await Tiny.start(strong, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
-    const said = 'The strongroom\'s padlock bars the way: it wants a crowbar, and the company has none of them.';
+    const said = 'The strongroom\'s padlock bars the way: it wants a crowbar, and the company has none.';
     expect([t.gold.map(a => a.label), t.glance.continuance?.said]).toEqual([[], said]);
     for (const go of ['storedoor,t__green', 'forgedoor,t__forge']) { await t.perform(`go(t__${go})`); }
     await t.play('Ask the smith about iron');
@@ -134,7 +134,7 @@ describe('an aim that has come to a stop', () => {
     t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('tried', 't__lock', 'listening') }]));
     await t.perform('go(t__storedoor,t__green)');
     expect([t.gold.map(a => a.label), t.glance.continuance?.said])
-      .toEqual([[], 'The strongroom\'s padlock still bars the way, and nothing has opened it yet.']);
+      .toEqual([[], 'The strongroom\'s padlock still bars the way: it wants a crowbar, and the company has none.']);
   });
   // The page of the aim taken up had stood for both: s7's commoner took up another at the barrow's mouth, went out by
   // it, and was led back in for the first, twice over.
@@ -173,7 +173,7 @@ describe('an aim that has come to a stop', () => {
   it('is not led back to by a journey that goes through where it stopped, and is by one that does not', () => {
     const rooms = new Set(['landing', 'lodge']), held = { said: 'More hands first.', held: true };
     const ways = { from: () => ['gate', 'landing', 'lodge'], been: () => true, falls: () => false, name: (p: string) => p,
-      over: () => [], called: () => undefined, waits: () => undefined, ends: () => false,
+      over: () => [], called: () => undefined, wants: () => undefined, waits: () => undefined, ends: () => false,
       within: (p: string, whole: string) => p === whole || (whole === 'house' && rooms.has(p)),
       stopped: (p: string) => p === 'landing' ? held : undefined };
     const screen = { place: { id: 'road' }, exits: [{ id: 'exit:gate', destination: { id: 'gate' } }],
@@ -187,8 +187,8 @@ describe('an aim that has come to a stop', () => {
   it('is led back through where only a risk held it, from the place past the risk', () => {
     const stop = { said: 'By the gate, at a risk.', held: true, risks: 'gate' }, ways = { from: () => ['landing', 'lodge'],
       been: () => true, falls: () => false, name: (p: string) => p, over: () => [], called: () => undefined,
-      waits: () => undefined, ends: () => true, within: (p: string, whole: string) => p === whole,
-      stopped: (p: string) => p === 'landing' ? stop : undefined };
+      wants: () => undefined, waits: () => undefined, ends: () => true,
+      within: (p: string, whole: string) => p === whole, stopped: (p: string) => p === 'landing' ? stop : undefined };
     const exits = [{ id: 'exit:landing', destination: { id: 'landing' } }], row = { choice: 'x', exit: 'exit:landing' };
     const said = (id: string) => new AimStops({ place: { id }, exits } as unknown as Screen, ways).said(row);
     expect([said('gate'), said('lodge')]).toEqual([undefined, stop.said]);

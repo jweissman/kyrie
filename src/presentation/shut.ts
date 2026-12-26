@@ -94,6 +94,19 @@ export class Shut {
     return (!!able && (!at || at === from || VisitedPlaces.of(campaign, party).has(at)))
       || !!this.turned(campaign, from, bar);
   }
+  // The same said of a bar the company has stood before, where it asks for something that could be had. The fall of
+  // earth in Swallet's portal barred the way "and nothing here opens it yet", for want of a shovel sold in the town
+  // (OR-11723).
+  static wants(campaign: CampaignView, bar: string, bars?: string): string | undefined {
+    const shut = this.wanting(campaign, campaign.playerActor ?? 'party', bar);
+    return shut?.needs.length ? this.said(campaign, shut, bars) : undefined;
+  }
+  // The same of the bar the company stands at. tried: something can be done to it here, though none of it the step yet.
+  static stood(campaign: CampaignView, bar: string, tried: boolean): string {
+    const name = this.upper(CompanySenses.label(campaign, bar));
+    return tried ? `${name} bars the way, and what opens it is still to be worked out.`
+      : this.wants(campaign, bar) ?? `${name} bars the way, and nothing here opens it yet.`;
+  }
   // What the company would need to change it, where it has none: its changes from the state it is in, each asking
   // something the company does not meet.
   private static wanting(campaign: CampaignView, party: string, bar: string): Shutting | undefined {
@@ -145,8 +158,8 @@ export class Shut {
     });
   }
   // Said as a need: "The muniment-press door bars the way: it wants the old press key, lockwork or a crowbar, and
-  // the company has none of them."
-  static said(campaign: CampaignView, s: Shutting): string {
+  // the company has none of them." bars: how it bars it, said again from elsewhere ("still bars the way at the mill").
+  static said(campaign: CampaignView, s: Shutting, bars = 'bars the way'): string {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const label = CompanySenses.label.bind(CompanySenses, campaign);
     const named = s.needs.map(n => Means.item(campaign.catalog, n)
@@ -158,13 +171,13 @@ export class Shut {
       const first = f.waits ? `, once ${label(f.waits)} are seen to` : '';
       const by = f.teller ? `${Shut.upper(label(f.teller))} knows where ${thing} is${first}`
         : `${Shut.upper(thing)} lies in ${label(f.at!)}`;
-      return `${Shut.upper(s.name)} bars the way: it wants ${list}. ${by}.`;
+      return `${Shut.upper(s.name)} ${bars}: it wants ${list}. ${by}.`;
     }
     const who = s.from[0] && (byId.get(s.from[0].seller)?.name ?? s.from[0].seller);
     const sold = s.from[0] && `; ${Words.seller(who!)} sells ${
       ItemNames.called(Means.item(campaign.catalog, s.from[0].kind) ?? s.from[0].kind)}`;
-    return `${Shut.upper(s.name)} bars the way: it wants ${list}, and the company has none`
-      + ` of them${sold ?? ''}.`;
+    return `${Shut.upper(s.name)} ${bars}: it wants ${list}, and the company has none`
+      + `${named.length > 1 ? ' of them' : ''}${sold ?? ''}.`;
   }
   private static upper(x: string): string { return `${x.charAt(0).toUpperCase()}${x.slice(1)}`; }
 }

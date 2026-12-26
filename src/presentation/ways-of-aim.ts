@@ -30,7 +30,7 @@ export class WaysOfAim {
       from: AimLeading.along.bind(AimLeading, campaign, lead), falls: Guarded.fallOn.bind(Guarded, campaign),
       over: this.over.bind(this, campaign, lead), called: this.called.bind(this, campaign, byId, here),
       stopped: this.stopped.bind(this, campaign), ends: this.ends.bind(this, campaign, lead),
-      waits: this.waits.bind(this, campaign) };
+      waits: this.waits.bind(this, campaign), wants: Shut.wants.bind(Shut, campaign) };
   }
   private static waits(campaign: Campaign): string | undefined {
     const def = Undertakings.followed(campaign);

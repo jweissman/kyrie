@@ -41,10 +41,11 @@ export class AimStops {
   before(): Bar | undefined {
     return this.ways.over(this.screen.place.id).map(place => this.ways.stopped(place)?.bar).find(Boolean);
   }
-  // A bar said again from elsewhere: it, and where.
+  // A bar said again from elsewhere: it, and where, and what it wants, where that is something to be had (OR-11723).
   still({ thing, at, works }: Bar): string {
     const name = this.ways.name(thing), where = this.ways.called(at);
-    return `${name.charAt(0).toUpperCase()}${name.slice(1)} still bars the way${where ? ` at ${where}` : ''}, and `
+    const bars = `still bars the way${where ? ` at ${where}` : ''}`, wants = works ? undefined : this.ways.wants(thing, bars);
+    return wants ?? `${name.charAt(0).toUpperCase()}${name.slice(1)} ${bars}, and `
       + (works ? 'what opens it is still to be worked out.' : 'nothing has opened it yet.');
   }
   // The same of the first of the rows that act on the lead's step.
