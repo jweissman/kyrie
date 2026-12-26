@@ -10,8 +10,10 @@ export class EffectSummary {
   static complex(ability: ArenaAbility): boolean {
     return !!(ability.world && ability.spell) || !!ability.spell?.sustain || !!ability.spell?.zoneDuration
       || ability.effects.some(e =>
-        (e.kind === 'remove' && e.dispel === 'greater') || e.targetHitDice?.casterMinus !== undefined ||
-        (e.kind === 'apply' && (Conditions.of(e.status)?.strike || Conditions.of(e.status)?.interposes)) ||
+        (e.kind === 'remove' && e.dispel && e.dispel !== true) || e.targetHitDice?.casterMinus !== undefined ||
+        e.save?.lesserStatus || e.rolledHitDice ||
+        (e.kind === 'apply' && (Conditions.of(e.status)?.strike || Conditions.of(e.status)?.interposes
+          || Conditions.of(e.status)?.pursuit || Conditions.of(e.status)?.stopsSpell !== undefined)) ||
         WeaponMagic.binds(e) || e.group || 'against' in e || 'survive' in e || 'escape' in e || e.targetWithoutRace);
   }
   // Whom an area catches where it is aimed (see Positions).

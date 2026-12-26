@@ -38,7 +38,7 @@ export interface Modifiers {
   concealment?: number;
   // Worked out as a fighter's are gathered, never written in a catalog (ModifierSet.twice).
   savesTwice?: Record<string, number>;
-  rangedConcealment?: number;
+  rangedConcealment?: number; noMissiles?: boolean;
   // A flat resistance to a kind of harm (the SRD's Resist Energy, srd-proving-cases.md case 38): that much off each
   // blow of it, after any fraction; of two sources, the better for each kind, never summed (the SRD's rule).
   resist?: Record<string, number>;
@@ -55,7 +55,7 @@ export interface Modifiers {
   rerollNaturalOnes?: boolean; xpMultiplier?: number;
   // The SRD's Blind-Fight: in a melee, a blow lost to concealment is thrown for once more (Fighting.attack). And its
   // Spell Penetration: that much on the caster's throw against a creature's spell resistance (SpellResistance).
-  rerollConcealment?: boolean; spellPenetration?: number;
+  rerollConcealment?: boolean; spellPenetration?: number; missChance?: number; weaponPenalty?: number;
   // Orsino's untargetable (invulnerable, mazed, time-walking): no one but its holder aims anything at it, nor catches
   // it in what falls on many (see Targeting.candidates).
   untargetable?: boolean;
@@ -63,20 +63,20 @@ export interface Modifiers {
 export type DiceModifier = 'bonusDamage' | 'bonusMeleeDamage' | 'bonusHealing';
 export type NumericModifier = 'toHit' | 'ac' | 'hide' | 'evasion' | 'damageReduction' | 'criticalRangeIncrease' | 'initiative'
   | 'allRolls' | 'saveVersusAll' | 'bonusSpellDC' | 'bonusSpellDamage' | 'extraAttacksPerTurn' | 'reflectDamagePercent'
-  | 'spellPenetration';
+  | 'spellPenetration' | 'missChance' | 'weaponPenalty';
 export type FlagModifier = 'noActions' | 'noSpellcasting' | 'randomActions' | 'changeAllegiance' | 'controlledActions'
-  | 'flee' | 'invisible' | 'seeInvisible' | 'ignoreConcealment' | 'rerollNaturalOnes' | 'untargetable'
+  | 'noMissiles' | 'flee' | 'invisible' | 'seeInvisible' | 'ignoreConcealment' | 'rerollNaturalOnes' | 'untargetable'
   | 'rerollConcealment';
 
 export class ModifierSet {
   static readonly numeric: NumericModifier[] = ['toHit', 'ac', 'hide', 'evasion', 'damageReduction', 'criticalRangeIncrease',
     'initiative', 'allRolls', 'saveVersusAll', 'bonusSpellDC', 'bonusSpellDamage', 'extraAttacksPerTurn',
     // Orsino's reflect: the share of a blow (0.25, 0.5, 0.75) its holder sends back on whoever dealt it.
-    'reflectDamagePercent', 'spellPenetration'];
+    'reflectDamagePercent', 'spellPenetration', 'missChance', 'weaponPenalty'];
   static readonly dice: DiceModifier[] = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing'];
   static readonly broadSaves = ['fortitude', 'reflex', 'will'];
   static readonly flags: FlagModifier[] = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance',
-    'controlledActions', 'flee', 'invisible', 'seeInvisible', 'ignoreConcealment', 'rerollNaturalOnes', 'untargetable',
+    'controlledActions', 'noMissiles', 'flee', 'invisible', 'seeInvisible', 'ignoreConcealment', 'rerollNaturalOnes', 'untargetable',
     'rerollConcealment'];
   static readonly keys = [...ModifierSet.numeric, ...ModifierSet.dice, ...ModifierSet.flags, 'saves', 'attributes',
     'resistances', 'immune', 'barrier', 'absorbs', 'tempHp', 'reduces', 'onTurnEnd', 'force', 'resist', 'images',
@@ -140,6 +140,9 @@ export class ModifierSet {
     }
     for (const key of ModifierSet.numeric) {
       if (m[key] !== undefined && !Number.isFinite(m[key])) { throw new Error(`${where}: ${key} must be a number`); }
+    }
+    if (m.missChance !== undefined && (m.missChance < 0 || m.missChance > 100)) {
+      throw new Error(`${where}: missChance must be a percentage`);
     }
     if (m.rangedConcealment !== undefined
       && !(Number.isFinite(m.rangedConcealment) && m.rangedConcealment >= 0 && m.rangedConcealment <= 100)) {

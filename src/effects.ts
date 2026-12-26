@@ -55,9 +55,7 @@ export class Effects {
   }
   // Orsino's effectiveStats: scores with attribute modifiers added.
   static scores(fighter: Fighter): Record<Attribute, number> {
-    const m = Effects.modifiers(fighter).attributes ?? {}, out = {} as Record<Attribute, number>;
-    for (const a of ATTRIBUTES) { out[a] = Math.max(1, fighter[a] + (m[a] ?? 0)); }
-    return out;
+    return ActorValues.scores(fighter, Effects.modifiers(fighter).attributes);
   }
   static combatant(fighter: Fighter): Combatant {
     return StrikeMagic.combatant(fighter);
@@ -162,7 +160,8 @@ export class Effects {
     }
     const attribute = RuleConstants.saveKinds[kind] as Attribute;
     const die = Fighting.d20(() => context.expressions!.number('1d20'), Effects.modifiers(target));
-    const modifier = Fighting.statMod(Effects.scores(target)[attribute]), bonus = Effects.saveModifier(target, kind);
+    const modifier = Fighting.statMod(Effects.scores(target)[attribute]);
+    const bonus = Effects.saveModifier(target, kind) + StrikeMagic.saveBonus(target, context);
     const total = die + modifier + target.level + bonus;
     const limit = (target.saved?.[kind] ?? 0) >= RuleConstants.saveLimit;
     const success = !limit && total >= difficulty;
@@ -193,6 +192,7 @@ export class Effects {
         ...Pools.total(kept) ? { kept } : {}, ...hit.critical ? { critical: hit.critical } : {},
         ...KindDefenses.account(mitigated) };
     }
+    if (applied > 0) { Dispel.breakOnDamage(target, context); }
     Effects.aftermath(target, type, context, applied > 0 && hit.triggers !== false);
     if (back > 0) { Effects.damage(actor!, { amount: back, type }, { ...context, actor: target, reflected: true }); }
     return applied;
@@ -265,7 +265,7 @@ export class Effects {
   // What tells on a creature at the end of its turn: the conditions it holds, and what it is by nature (a troll's
   // regeneration, Orsino's trait onTurnEnd: it had been kept and never run; the owner, 6 November, OSR mechanics).
   static turnEnd(actor: Fighter, context: EffectContext) {
-    StrikeMagic.crush(actor, context);
+    StrikeMagic.pursue(actor, context);
     for (const s of actor.statuses.filter(c => !c.clock)) { Effects.periodic(actor, s.id, s.source, context); }
     for (const t of actor.traits ?? []) {
       Effects.periodicOf(actor, Traits.of(t)?.modifiers?.onTurnEnd ?? [], t, context);
@@ -353,7 +353,8 @@ export class Effects {
         // Removing what a creature does not have is not news. A pattern removes every condition it names: by its id,
         // its kind of harm (poison, disease, fear) or its name. By name alone, "cure disease" lifted nothing from the
         // Diseased, nor the restorations Kyr's lasting Poisoned (the review's A5).
-        const removed = effect.dispel ? Dispel.conditions(target.statuses, context, effect.dispel === 'greater' ? 20 : 10)
+        const removed = effect.dispel ? Dispel.conditions(target.statuses, context,
+          effect.dispel === 'all' ? 'all' : effect.dispel === 'greater' ? 20 : 10)
           : target.statuses.filter(s => Effects.removes(effect, s.id));
         LevelDrain.without(target, removed);
         for (const s of removed) { Effects.detail(context, target, { type: 'remove', detail: s.id }); }
@@ -409,6 +410,7 @@ export class Effects {
     if (rounds < 1) { return; }
     const status = Effects.status(effect.status);
     if (Dispel.counter(status.counters, target, context)) { return; }
+    Dispel.counter(status.supersedes, target, context);
     if (context.field && !effect.clock && status.lifetime === 'persistent' && typeof effect.duration !== 'number') {
       return Effects.condition({ ...effect, duration: Math.ceil(rounds / 100), clock: 'world-time' }, target, context);
     }

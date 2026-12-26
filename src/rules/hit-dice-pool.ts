@@ -1,3 +1,5 @@
+import type { EffectContext } from '../effect-context';
+import { Amounts } from './amounts';
 import { SpellTargets } from './spell-targets';
 import { Effecting } from './effecting';
 import { ActorValues } from './actor-values';
@@ -14,6 +16,8 @@ import type { Fighter } from '../model';
 export class HitDicePool {
   static validateRange(effect: Effect) {
     SpellTargets.validate(effect);
+    if (effect.rolledHitDice && (effect.hitDice !== undefined || effect.group || effect.target !== 'enemies'
+      || !Amounts.valid(Amounts.text(effect.rolledHitDice)))) { throw new Error('Invalid rolled Hit Dice pool'); }
     const range = effect.targetHitDice;
     if (range?.casterMinus === undefined) { this.bounds(range, 'Hit Dice'); }
     else if (!Number.isSafeInteger(range.casterMinus) || range.casterMinus < 0 || effect.target !== 'enemies'
@@ -28,6 +32,13 @@ export class HitDicePool {
       throw new Error(`Invalid target ${unit} range`);
     }
   }
+  // Once per burst, after payment. A preview has no right to draw from the caster's stream.
+  static roll(effect: Effect, fighters: Fighter[], context: EffectContext): Fighter[] {
+    if (!effect.rolledHitDice) { return fighters; }
+    const values = context.actor ? Effecting.given.context(context.actor, context.castingLevel) : context.values ?? {};
+    const hitDice = context.expressions!.amount(effect.rolledHitDice, values);
+    return this.held({ hitDice, save: effect.save }, fighters);
+  }
   static held(effect: Pick<Effect, 'hitDice' | 'save'>, fighters: readonly Fighter[]): Fighter[] {
     if (effect.hitDice === undefined) { return [...fighters]; }
     const proof = new Set(fighters.filter(f => HitDicePool.proof(effect, f)).map(f => f.id)), held = new Set(proof);
@@ -40,6 +51,9 @@ export class HitDicePool {
       held.add(f.id);
     }
     return fighters.filter(f => held.has(f.id));
+  }
+  static candidates(effect: Effect, caught: Fighter[], actor: Fighter) {
+    return this.held(effect, caught.filter(f => Targeting.eligible(effect, f, actor)));
   }
   // Where an ability with a pool may be aimed: only where it would hold someone, never at those all of more.
   static aims(ability: ArenaAbility, actor: Fighter, targets: Fighter[], fighters: readonly Fighter[]): Fighter[] {
@@ -54,7 +68,7 @@ export class HitDicePool {
     if (!pool && !ranged) { return targets; }
     return targets.filter(target => {
       const caught = area ? Positions.caught(actor, target.id, area, fighters) : [target];
-      if (pool && !HitDicePool.held(pool, caught).length) { return false; }
+      if (pool && !this.candidates(pool, caught, actor).length) { return false; }
       return !ranged || ability.effects.some(effect => caught.some(f => Targeting.eligible(effect, f, actor)));
     });
   }

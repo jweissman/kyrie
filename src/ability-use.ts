@@ -1,3 +1,4 @@
+import { SaveOutcome } from './rules/save-outcome';
 import { Metamagic } from './rules/metamagic'; import { StrikeMagic } from './rules/strike-magic';
 import { WeaponMagic } from './rules/weapon-magic'; import { SpellTargets } from './rules/spell-targets';
 import { ApparentTime } from './apparent-time';
@@ -42,7 +43,7 @@ export class AbilityUse {
     const stat = Effects.scores(target)[save.stat as keyof ReturnType<typeof Effects.scores>];
     if (stat === undefined) { throw new Error(`Unknown saving stat ${save.stat}`); }
     const die = Fighting.d20(() => expressions.number('1d20'), Effects.modifiers(target));
-    const modifier = Fighting.statMod(stat) + Effects.saveModifier(target);
+    const modifier = Fighting.statMod(stat) + Effects.saveModifier(target) + StrikeMagic.saveBonus(target, context);
     const total = die + modifier, success = total >= difficulty;
     context.events.push({ type: 'save', turn, actor, target: target.id, rolled: total, die, modifier, stat: save.stat,
       difficulty, success });
@@ -125,8 +126,8 @@ export class AbilityUse {
     const split = Targeting.wounds(ability.effects);
     if (split) { context = AbilityUse.woundTargets(ability.effects, context); }
     const actor = context.actor, outer = context.drawn, aimed = context.aim, area = actor && Positions.area(ability);
-    const priorSpell = context.spell, priorCastId = context.spellCastId;
-    const laid = context.applies, resisting = context.resisting; context.applies = AbilityUse.lays(ability.effects);
+    const { spell: priorSpell, spellCastId: priorCastId, applies: laid, resisting } = context;
+    context.applies = AbilityUse.lays(ability.effects);
     context.drawn = undefined; context.aim = area ? { area, at: chosenId } : undefined;
     const targetId = (actor && AbilityUse.guard(ability, actor, chosenId, context.fighters)?.id) ?? chosenId;
     context.expressions = expressions; context.hook ??= AbilityUse.hooks.bind(AbilityUse);
@@ -152,13 +153,14 @@ export class AbilityUse {
       : turned.effects.filter(e => AbilityUse.conditionMet(e, actor, context, expressions));
     const resisted = AbilityUse.resisted({ ability, effects: landed, targetId, expressions, context,
       area: !!area || turned !== ability });
-    let applied = 0, failed = 0;
+    let applied = 0, failed = 0; const blocked = new Set<string>();
     const touched = new Set<string>(), alive = new Set(context.fighters.filter(f => f.hp > 0).map(f => f.id));
     for (const [i, effect] of landed.entries()) {
       const targets = AbilityUse.targets(effect, targetId, expressions, context);
       let success = ['defend', 'flee', 'travel'].includes(effect.kind) && !targets.length;
       if (success) { Effects.apply(effect, actor!, 0, context); }
       for (const target of AbilityUse.landings(effect, targets, expressions, context)) {
+        if (!SpellTurning.admitted(ability, target, context, blocked)) { continue; }
         touched.add(target.id);
         const took = AbilityUse.effectOn(effect, target, { expressions, context, resisted: resisted.has(target.id),
           ability: Metamagic.original(ability.id) });
@@ -167,19 +169,15 @@ export class AbilityUse {
       }
       // What follows a blow that missed is not done, unless it is a blow of the body's own (a bite after the blade:
       // the SRD's full attack, each blow its own roll).
-      const next = landed[i + 1];
-      if (!success && !split && !this.independent(effect, next)) { break; }
+      if (!success && !split && !SaveOutcome.independent(effect, landed[i + 1])) { break; }
     }
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
     context.spell = priorSpell; context.spellCastId = priorCastId;
     if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context); }
     context.drawn = outer; context.aim = aimed; context.applies = laid;
-    context.spell = priorSpell; context.spellCastId = priorCastId; context.resisting = resisting;
+    context.resisting = resisting;
     return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
-  }
-  private static independent(effect: Effect, next?: Effect): boolean {
-    return !!(effect.targetHitDice || effect.targetHp || effect.targetWithoutStatus || (next?.kind === 'attack' && next.with));
   }
   private static resisted(options: { ability: ArenaAbility; effects: Effect[]; targetId: string;
     expressions: Expressions; context: EffectContext; area: boolean }): Set<string> {
@@ -189,7 +187,7 @@ export class AbilityUse {
       const dc = expressions.amount(ability.resist.difficulty, Effects.context(actor, context.castingLevel));
       const touched = new Set(effects.flatMap(e => AbilityUse.targets(e, targetId, expressions, context)));
       for (const target of [...touched].filter(t => area || t.team !== actor.team)) {
-        if (!SpellResistance.overcomes(target, context)) { continue; }
+        if (SpellTurning.ward(ability, actor, target) || !SpellResistance.overcomes(target, context)) { continue; }
         if (Effects.save(target, ability.resist.kind, dc, context)) { resisted.add(target.id); }
       }
     }
@@ -198,7 +196,7 @@ export class AbilityUse {
   // Whom an effect lands on, each of its targets once; or for a volley, each of its blows as it is about to be dealt
   // (Volley), the chosen foe until it falls and then the next standing: read one blow at a time, after the last landed.
   private static *landings(effect: Effect, targets: Fighter[], expressions: Expressions, context: EffectContext) {
-    for (const aimed of targets) {
+    for (const aimed of HitDicePool.roll(effect, targets, context)) {
       if (!Volley.of(effect) || !context.actor) { yield aimed; continue; }
       const blows = expressions.amount(effect.count!, Effects.context(context.actor, context.castingLevel));
       for (let n = 0; n < blows; n++) {
@@ -224,8 +222,8 @@ export class AbilityUse {
   }
   private static partial(effect: Effect, target: Fighter, { context, expressions }: {
     context: EffectContext; expressions: Expressions }, values: Record<string, number>) {
-    if (effect.kind === 'apply' && effect.save?.lesser) {
-      Effects.apply({ ...effect, duration: effect.save.lesser }, target, 0, context);
+    if (effect.kind === 'apply' && (effect.save?.lesser || effect.save?.lesserStatus)) {
+      Effects.apply(SaveOutcome.reduced(effect, target), target, 0, context);
       return true;
     }
     if (effect.kind === 'damage' && effect.survive) {

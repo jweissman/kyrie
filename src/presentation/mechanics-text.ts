@@ -27,7 +27,7 @@ export interface AbilityText { summary: string; details: string[] }
 // long it lasts (its stat line, where that says one of each).
 export interface Told {
   slot?: number; link?(status: string): string | undefined;
-  elsewhere?: { kind?: boolean; again?: boolean; dc?: boolean; lasting?: boolean };
+  elsewhere?: { kind?: boolean; touch?: boolean; again?: boolean; dc?: boolean; lasting?: boolean };
 }
 
 // Player-facing text derived from typed mechanics, so what an ability is said to do is what it does. With an actor's
@@ -146,7 +146,7 @@ export class MechanicsText {
       e.targetHitDice ? `only creatures with ${e.targetHitDice.min && e.targetHitDice.max
         ? `${e.targetHitDice.min} to ${e.targetHitDice.max}` : e.targetHitDice.max
           ? `at most ${e.targetHitDice.max}` : `at least ${e.targetHitDice.min}`} Hit Dice` : '',
-      e.touch ? `only if ${e.touch === 'ranged' ? 'a ranged' : 'a'} touch attack lands, worn armour not counting` : '',
+      e.touch && !told?.elsewhere?.touch ? `only if ${e.touch === 'ranged' ? 'a ranged' : 'a'} touch attack lands, worn armour not counting` : '',
       e.chain ? `leaping from them to ${this.amount(e.chain.count, actor)} other foes, each struck once, each taking ${e.chain.ratio === 0.5 ? 'half' : `${e.chain.ratio} of`} what the first took` : '',
       e.save && !(e.kind === 'kill' && e.survive) ? this.save(e.save, told?.elsewhere?.dc ? null : actor) : '',
       e.onResist ? `${e.onResist === 'half' ? 'halved' : 'none'} if resisted` : '',

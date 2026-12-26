@@ -1,6 +1,372 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "animal_growth": {
+      "name": "Animal Growth",
+      "kind": "spell",
+      "description": "Double the size of one animal ally per two levels in the same rank for one minute per level. They gain strength, tougher hide and resistance to ordinary weapons.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "animal_growth", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "targetTrait": "animal", "group": {"levelsPerCreature": 2}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 5, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:animal-growth", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing animals only. Ends with battle. No reach, space, attack die change, bursts through walls or extra hit points from Constitution."}
+    },
+    "rage": {
+      "name": "Rage",
+      "kind": "spell",
+      "description": "For one round per level, one living ally per three levels gains +2 Strength and Constitution and +1 Will. Each loses two armour and cannot cast.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "battle_rage", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "living", "group": {"levelsPerCreature": 3}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "enchantment", "subschool": "compulsion"},
+      "source": {"kyr": true, "srd35": "spell:rage", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing allies in one rank. Uses the duration after concentration ends. No extra hit points or skill restrictions."}
+    },
+    "hypnotic_pattern": {
+      "name": "Hypnotic Pattern",
+      "kind": "spell",
+      "description": "Fascinate up to 2d4 Hit Dice plus one per level up to ten in a burst for two rounds, weakest first. Will negates. Damage breaks the spell on one creature.",
+      "effects": [{"kind": "apply", "target": "enemies", "status": "fascinated", "duration": 2, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetTrait": "living", "targetWithoutStatus": "blinded", "rolledHitDice": {"kind": "deem", "expression": "2d4 + cappedLevel(10)"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "illusion", "subschool": "pattern", "resistance": true},
+      "area": "burst",
+      "source": {"kyr": true, "srd35": "spell:hypnotic-pattern", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the duration after concentration ends. Stays in one rank. Damage breaks fascination, other threats do not. Living creatures with sight stand in for susceptible minds."}
+    },
+    "rainbow_pattern": {
+      "name": "Rainbow Pattern",
+      "kind": "spell",
+      "description": "Fascinate up to 24 Hit Dice in a burst for one round per level, weakest first. Will negates. Damage breaks the spell on one creature.",
+      "effects": [{"kind": "apply", "target": "enemies", "status": "fascinated", "duration": {"kind": "deem", "expression": "#castingLevel"}, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetTrait": "living", "targetWithoutStatus": "blinded", "hitDice": 24}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "illusion", "subschool": "pattern", "resistance": true},
+      "area": "burst",
+      "source": {"kyr": true, "srd35": "spell:rainbow-pattern", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the duration after concentration ends. Stays in one rank. Damage breaks fascination, other threats do not. Living creatures with sight stand in for susceptible minds."}
+    },
+    "solid_fog": {
+      "name": "Solid Fog",
+      "kind": "spell",
+      "description": "Fill one rank with dense fog for a minute per level. Missiles fail. Melee blows lose two to hit and two damage. One blow in five goes astray.",
+      "effects": [{"kind": "apply", "target": "all", "status": "thick_fog", "duration": 1, "dispellable": false}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "conjuration", "subschool": "creation", "zoneDuration": {"kind": "deem", "expression": "10 * #castingLevel"}},
+      "area": "burst",
+      "source": {"kyr": true, "srd35": "spell:solid-fog", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The caster is spared. No effect on movement, falling or wind. Uses the battle clock."}
+    },
+    "stinking_cloud": {
+      "name": "Stinking Cloud",
+      "kind": "spell",
+      "description": "Fog one rank for one round per level. Each round living creatures must save on Fortitude or lose their actions in the cloud and for 1d4 + 1 rounds afterward.",
+      "effects": [
+        {"kind": "apply", "target": "all", "status": "fogged", "duration": 1, "dispellable": false},
+        {"kind": "apply", "target": "enemies", "status": "sick_from_cloud", "duration": {"kind": "deem", "expression": "1d4 + 2"}, "dispellable": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetTrait": "living"}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "conjuration", "subschool": "creation", "zoneDuration": {"kind": "deem", "expression": "#castingLevel"}},
+      "area": "burst",
+      "source": {"kyr": true, "srd35": "spell:stinking-cloud", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Each failed save rolls the first round and a separate tail. The caster is spared. Nausea costs the turn. No wind or movement action."}
+    },
+    "touch_of_fatigue": {
+      "name": "Touch of Fatigue",
+      "kind": "spell",
+      "description": "A melee touch fatigues a living foe for one round per level. Fortitude negates.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "srd_fatigued", "duration": {"kind": "deem", "expression": "#castingLevel"}, "touch": "melee", "targetWithoutStatus": "srd_fatigued", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetTrait": "living"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 0, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:touch-of-fatigue", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. No running or charging actions."}
+    },
+    "force_shield": {
+      "name": "Shield",
+      "kind": "spell",
+      "description": "A disk of force gives you +4 armour and stops Magic Missile for one minute per level.",
+      "effects": [{"kind": "apply", "target": "self", "status": "shield_disk", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:shield", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. Armour uses Kyrie’s AC modifier. No shield type stacking rule."}
+    },
+    "reduce_person": {
+      "name": "Reduce Person",
+      "kind": "spell",
+      "description": "Halve the height of a willing humanoid for one minute per level. This counters Enlarge Person.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "diminished", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "targetTrait": "humanoid"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:reduce-person", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing subjects only. Weapon size and carrying capacity stay fixed."}
+    },
+    "see_invisibility": {
+      "name": "See Invisibility",
+      "kind": "spell",
+      "description": "See invisible creatures for ten minutes per level.",
+      "effects": [{"kind": "apply", "target": "self", "status": "truesight", "duration": {"kind": "deem", "expression": "#castingLevel"}, "clock": "world-time"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "divination"},
+      "source": {"kyr": true, "srd35": "spell:see-invisibility", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "No ethereal targets or distance limit."}
+    },
+    "scare": {
+      "name": "Scare",
+      "kind": "spell",
+      "description": "Frighten one living foe per three levels, each under six Hit Dice, for one round per level. A Will save leaves one round of shaking.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "fear", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"levelsPerCreature": 3}, "targetHitDice": {"max": 5}, "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesser": 1, "lesserStatus": "srd_shaken"}, "targetTrait": "living"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:scare", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. Uses the fear save and attack penalties in place of compelled flight."}
+    },
+    "command_undead": {
+      "name": "Command Undead",
+      "kind": "spell",
+      "description": "Turn one undead foe against its allies until the fight ends. Will negates.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "charmed", "duration": {"kind": "deem", "expression": "14400 * #castingLevel"}, "targetTrait": "undead", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:command-undead", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. Every undead gets a Will save. No opposed orders or control outside combat."}
+    },
+    "hideous_laughter": {
+      "name": "Hideous Laughter",
+      "kind": "spell",
+      "description": "One living foe falls down laughing for one round per level. Will negates.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "laughing", "duration": {"kind": "deem", "expression": "#castingLevel"}, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetTrait": "living"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "enchantment", "subschool": "compulsion", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:hideous-laughter", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. The living restriction stands for a mind. No type bonus to the save or separate standing action."}
+    },
+    "touch_of_idiocy": {
+      "name": "Touch of Idiocy",
+      "kind": "spell",
+      "description": "A melee touch lowers Intelligence, Wisdom and Charisma by a single roll of 1d6 for ten minutes per level.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "witless", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "touch": "melee", "amount": {"kind": "deem", "expression": "1d6"}, "targetTrait": "living"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "enchantment", "subschool": "compulsion", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:touch-of-idiocy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. Effective scores reach a floor of one. A lower score alone does not remove access to spells."}
+    },
+    "glitterdust": {
+      "name": "Glitterdust",
+      "kind": "spell",
+      "description": "Outline a rank in gold. Invisibility ends. A Will save prevents blindness for one round per level.",
+      "effects": [
+        {"kind": "remove", "target": "enemies", "pattern": "invisible|greater_invisible", "status": ""},
+        {"kind": "apply", "target": "enemies", "status": "blinded", "duration": {"kind": "deem", "expression": "#castingLevel"}, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "conjuration", "subschool": "creation"},
+      "area": "burst",
+      "source": {"kyr": true, "srd35": "spell:glitterdust", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Removes current invisibility in a burst. Does not forbid a fresh casting or penalize a hiding skill."}
+    },
+    "protection_from_arrows": {
+      "name": "Protection From Arrows",
+      "kind": "spell",
+      "description": "Ignore ten damage from each ordinary missile for one hour per level. The ward stops ten damage per level in all, up to 100.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "arrow_ward", "duration": {"kind": "deem", "expression": "600 * #castingLevel"}, "amount": {"kind": "deem", "expression": "10 * cappedLevel(10)"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-arrows", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. A missile is a weapon fired or thrown. Piercing spells are not weapons."}
+    },
+    "blink": {
+      "name": "Blink",
+      "kind": "spell",
+      "description": "Blink for one round per level. Half of incoming blows and one in five of your own miss.",
+      "effects": [{"kind": "apply", "target": "self", "status": "flickering", "duration": {"kind": "deem", "expression": "#castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:blink", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. Concealment and outgoing miss chance only. No movement through matter, spell failure or ethereal travel."}
+    },
+    "halt_undead": {
+      "name": "Halt Undead",
+      "kind": "spell",
+      "description": "Hold up to three undead in a rank for one round per level. Will negates. Damage breaks the hold.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "halted_dead", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "undead", "group": {"limit": 3}, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:halt-undead", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. Every undead receives a Will save."}
+    },
+    "ray_of_exhaustion": {
+      "name": "Ray of Exhaustion",
+      "kind": "spell",
+      "description": "A ray exhausts one living foe for one minute per level. Fortitude leaves fatigue. A fatigued foe becomes exhausted either way.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "exhausted", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "touch": "ranged", "targetWithoutStatus": "exhausted", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesserStatus": "srd_fatigued"}, "targetTrait": "living"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:ray-of-exhaustion", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. Strength and Dexterity penalties only."}
+    },
+    "magic_circle_evil": {
+      "name": "Magic Circle Against Evil",
+      "kind": "spell",
+      "description": "A circle against evil gives allies in one rank +2 armour, +2 saves and immunity to charm for ten minutes per level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "warded_from_evil", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "group": {"all": true}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:magic-circle-against-evil", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. As with Magic Circle against Chaos, protection is broad. No binding diagram or barrier to physical entry."}
+    },
+    "magic_circle_good": {
+      "name": "Magic Circle Against Good",
+      "kind": "spell",
+      "description": "A circle against good gives allies in one rank +2 armour, +2 saves and immunity to charm for ten minutes per level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "warded_from_good", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "group": {"all": true}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:magic-circle-against-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. As with Magic Circle against Chaos, protection is broad. No binding diagram or barrier to physical entry."}
+    },
+    "magic_circle_law": {
+      "name": "Magic Circle Against Law",
+      "kind": "spell",
+      "description": "A circle against law gives allies in one rank +2 armour, +2 saves and immunity to charm for ten minutes per level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "warded_from_law", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "group": {"all": true}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:magic-circle-against-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. As with Magic Circle against Chaos, protection is broad. No binding diagram or barrier to physical entry."}
+    },
+    "invisibility_sphere": {
+      "name": "Invisibility Sphere",
+      "kind": "spell",
+      "description": "Hide a companion and allies in that rank for one minute per level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "invisible", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "group": {"all": true}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "illusion", "subschool": "glamer"},
+      "source": {"kyr": true, "srd35": "spell:invisibility-sphere", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. The recipients are chosen at casting. No moving radius or observer within the sphere."}
+    },
+    "crushing_despair": {
+      "name": "Crushing Despair",
+      "kind": "spell",
+      "description": "A cone of despair costs two points on attacks, weapon damage and saves for one minute per level. Will negates.",
+      "effects": [{"kind": "apply", "target": "enemies", "status": "despairing", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "enchantment", "subschool": "compulsion", "resistance": true},
+      "area": "cone",
+      "source": {"kyr": true, "srd35": "spell:crushing-despair", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. No penalty to skill checks outside battle."}
+    },
+    "enlarge_person_mass": {
+      "name": "Mass Enlarge Person",
+      "kind": "spell",
+      "description": "Enlarge up to one willing humanoid per level in a single rank for one minute per level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "grown_tall", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "group": {"creaturesPerLevel": 1}, "targetTrait": "humanoid"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:enlarge-person-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing subjects only. One rank stands for a group within thirty feet. Equipment keeps its ordinary profile."}
+    },
+    "reduce_person_mass": {
+      "name": "Mass Reduce Person",
+      "kind": "spell",
+      "description": "Reduce up to one willing humanoid per level in a single rank for one minute per level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "diminished", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "group": {"creaturesPerLevel": 1}, "targetTrait": "humanoid"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:reduce-person-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing subjects only. One rank stands for a group within thirty feet. Equipment keeps its ordinary profile."}
+    },
+    "globe_of_invulnerability_lesser": {
+      "name": "Lesser Globe of Invulnerability",
+      "kind": "spell",
+      "description": "Block incoming spells of third level or lower for one round per level. A targeted dispel can break the globe.",
+      "effects": [{"kind": "apply", "target": "self", "status": "lesser_globe", "duration": {"kind": "deem", "expression": "#castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:globe-of-invulnerability-lesser", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Personal ward. No stationary radius. Spells cast by the bearer pass through."}
+    },
+    "remove_curse": {
+      "name": "Remove Curse",
+      "kind": "spell",
+      "description": "Lift curses from a companion by touch.",
+      "effects": [{"kind": "remove", "target": "ally", "pattern": "cursed", "status": ""}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:remove-curse", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Removes conditions named as curses. No cursed equipment or opposed caster level."}
+    },
+    "feeblemind": {
+      "name": "Feeblemind",
+      "kind": "spell",
+      "description": "Reduce Intelligence and Charisma to one and prevent spellcasting until Heal or Mass Heal lifts the affliction. Will negates.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "broken_mind", "duration": 1, "targetWithoutTrait": "undead|construct", "clock": "until-removed", "dispellable": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 5, "school": "enchantment", "subschool": "compulsion", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:feeblemind", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "No arcane penalty to this save. No change to language or conversations."}
+    },
+    "overland_flight": {
+      "name": "Overland Flight",
+      "kind": "spell",
+      "description": "Fly for one hour per level. In combat the flight improves armour and evasion.",
+      "effects": [{"kind": "apply", "target": "self", "status": "flight", "duration": {"kind": "deem", "expression": "6 * #castingLevel"}, "clock": "world-time"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 5, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:overland-flight", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses Fly’s airborne state. The world has no aerial pathfinding or change to overland speed."}
+    },
+    "circle_of_death": {
+      "name": "Circle of Death",
+      "kind": "spell",
+      "description": "Destroy 1d4 Hit Dice of living creatures per level, up to 20d4, in a burst. The weakest fall first. Nine Hit Dice or more protect completely. Fortitude negates.",
+      "effects": [{"kind": "kill", "target": "enemies", "targetTrait": "living", "targetHitDice": {"max": 8}, "rolledHitDice": {"kind": "deem", "expression": "roll(cappedLevel(20), 4)"}, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 6, "school": "necromancy", "resistance": true},
+      "area": "burst",
+      "source": {"kyr": true, "srd35": "spell:circle-of-death", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One pool per cast. Equal Hit Dice use encounter order. The caster is spared. No pearl cost."}
+    },
+    "undeath_to_death": {
+      "name": "Undeath to Death",
+      "kind": "spell",
+      "description": "Destroy 1d4 Hit Dice of undead creatures per level, up to 20d4, in a burst. The weakest fall first. Nine Hit Dice or more protect completely. Will negates.",
+      "effects": [{"kind": "kill", "target": "enemies", "targetTrait": "undead", "targetHitDice": {"max": 8}, "rolledHitDice": {"kind": "deem", "expression": "roll(cappedLevel(20), 4)"}, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 6, "school": "necromancy", "resistance": true},
+      "area": "burst",
+      "source": {"kyr": true, "srd35": "spell:undeath-to-death", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One pool per cast. Equal Hit Dice use encounter order. The caster is spared. No pearl cost."}
+    },
+    "transformation": {
+      "name": "Transformation",
+      "kind": "spell",
+      "description": "Trade spellcasting for +4 Strength, Dexterity, Constitution and natural armour and +5 Fortitude for one round per level.",
+      "effects": [{"kind": "apply", "target": "self", "status": "battle_form", "duration": {"kind": "deem", "expression": "#castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 6, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:transformation", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Leaves base attack and proficiencies unchanged. No material potion."}
+    },
+    "forceful_hand": {
+      "name": "Forceful Hand",
+      "kind": "spell",
+      "description": "For one round per level, the hand gives cover against one foe and tries to drive it back with a +14 Strength check.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "forceful_palm", "duration": {"kind": "deem", "expression": "#castingLevel"}, "amount": {"kind": "deem", "expression": "#castingScore"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 6, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:forceful-hand", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One mode, a fixed opponent and one attempt at the end of its turn. No separate body or movement. The sword uses Kyrie’s critical rule without a confirmation roll."}
+    },
+    "grasping_hand": {
+      "name": "Grasping Hand",
+      "kind": "spell",
+      "description": "A hand pursues one foe for one round per level. Each successful grapple hinders attacks, lowers Dexterity and prevents casting for a round.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "grasping_palm", "duration": {"kind": "deem", "expression": "#castingLevel"}, "amount": {"kind": "deem", "expression": "#castingScore"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:grasping-hand", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One mode, a fixed opponent and one attempt at the end of its turn. No separate body or movement. The sword uses Kyrie’s critical rule without a confirmation roll."}
+    },
+    "mages_sword": {
+      "name": "Mage's Sword",
+      "kind": "spell",
+      "description": "A sword attacks one foe for one round per level. Each hit deals 4d6+3 force damage, doubled on a 19 or 20.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "force_sword", "duration": {"kind": "deem", "expression": "#castingLevel"}, "amount": {"kind": "deem", "expression": "#castingScore"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:mages-sword", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One mode, a fixed opponent and one attempt at the end of its turn. No separate body or movement. The sword uses Kyrie’s critical rule without a confirmation roll."}
+    },
+    "clenched_fist": {
+      "name": "Clenched Fist",
+      "kind": "spell",
+      "description": "A fist strikes at one foe for one round per level. Each hit deals 1d8+11 force damage and stuns for a round unless Fortitude holds.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "clenched_palm", "duration": {"kind": "deem", "expression": "#castingLevel"}, "amount": {"kind": "deem", "expression": "#castingScore"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:clenched-fist", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One mode, a fixed opponent and one attempt at the end of its turn. No separate body or movement. The sword uses Kyrie’s critical rule without a confirmation roll."}
+    },
+    "protection_from_spells": {
+      "name": "Protection From Spells",
+      "kind": "spell",
+      "description": "Give up to one ally per four levels +8 on saves against spells for ten minutes per level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "spell_shelter", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "group": {"levelsPerCreature": 4}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-spells", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. A group in one rank. No material diamonds. Applies to spells and spell-like effects cast as spells."}
+    },
+    "mages_disjunction": {
+      "name": "Mage's Disjunction",
+      "kind": "spell",
+      "description": "End all dispellable conditions in a burst, including your allies’ spells. Mundane conditions remain.",
+      "effects": [{"kind": "remove", "target": "enemies", "pattern": ".*", "status": "", "dispel": "all"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "abjuration"},
+      "area": "burst",
+      "source": {"kyr": true, "srd35": "spell:mages-disjunction", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The burst spares the caster. Magic items, artifacts, independent areas and summoned bodies remain intact."}
+    },
     "fire_shield": {
       "name": "Fire Shield",
       "kind": "spell",
@@ -2019,7 +2385,7 @@
       "description": "Restore ten hit points per caster level, up to 150, and clear afflictions from one ally.",
       "effects": [
         {"kind": "heal", "amount": {"kind": "deem", "expression": "min(150, 10 * #castingLevel)"}, "target": "ally"},
-        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|fevered|insane|nauseated|numbed|poison|sickened|stun|stunned", "target": "ally"}
+        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|poison|sickened|stun|stunned", "target": "ally"}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 6, "domain": "life", "school": "conjuration"},
@@ -4072,12 +4438,11 @@
     "magic_circle_chaos": {
       "name": "Magic Circle Against Chaos",
       "kind": "spell",
-      "description": "A circle of order wards an ally: blows turn aside, harm finds them steadier, and chaos cannot bend their will.",
-      "effects": [{ "kind": "apply", "status": "warded_from_chaos", "duration": { "kind": "deem", "expression": "100 * #castingLevel" }, "target": "ally" }],
+      "description": "A circle against chaos gives allies in one rank +2 armour, +2 saves and immunity to charm for ten minutes per level.",
+      "effects": [{"kind": "apply", "status": "warded_from_chaos", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "target": "ally", "group": {"all": true}}],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 3, "domain": "law", "school": "abjuration" },
-      "source": { "kyr": true, "srd35": "spell:magic-circle-against-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's Magic Circle Against Chaos: Law domain 3, abjuration, ten minutes per caster level; +2 deflection to AC, +2 saves, and protection from mental control. Kyr applies the represented ward to one touched ally. Adapted against all foes because alignments are not modeled. Omitted: the 10-foot emanation, the barrier against bodily contact by chaotic summoned creatures, and protection from possession; the harmless save is omitted for a willing target." }
+      "spell": {"tradition": "divine", "level": 3, "domain": "law", "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:magic-circle-against-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "As with the other circles, the ward extends to allies in one rank against all alignments. No binding diagram or barrier to entry."}
     },
     "command": {
       "name": "Command",
@@ -5244,13 +5609,11 @@
     "invulnerability": {
       "name": "Globe of Invulnerability",
       "kind": "spell",
-      "description": "Become nearly impervious to all damage for a short duration.",
-      "effects": [
-        {"kind": "apply", "status": "invulnerable", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "self"}
-      ],
+      "description": "Stop incoming spells through fourth level for one round per caster level. A targeted dispel can break the globe.",
+      "effects": [{"kind": "apply", "status": "greater_globe", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "self"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 6, "school": "abjuration"},
-      "source": {"orsino": "arcaneSpell:invulnerability", "srd35": "spell:globe-of-invulnerability", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
+      "source": {"orsino": "arcaneSpell:invulnerability", "srd35": "spell:globe-of-invulnerability", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Protects the caster alone. No stationary boundary, movement across it or suppression of existing spells."}
     },
     "major_restoration": {
       "name": "Major Restoration",
@@ -5305,7 +5668,7 @@
       "description": "Restore each ally by ten points per caster level, to 250, and clear the afflictions a Heal can end.",
       "effects": [
         {"kind": "heal", "amount": {"kind": "deem", "expression": "min(250, 10 * #castingLevel)"}, "target": "allies"},
-        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|fevered|insane|nauseated|numbed|poison|sickened|stun|stunned", "target": "allies"}
+        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|poison|sickened|stun|stunned", "target": "allies"}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 9, "school": "conjuration", "domain": "life"},

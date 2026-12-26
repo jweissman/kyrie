@@ -19,6 +19,12 @@ describe('the sheet census', () => {
     expect(now.dead).toBeLessThanOrEqual(held.dead);
     expect(now.unread).toBeLessThanOrEqual(held.unread);
   });
+  it('shows penalties to blows, sight and missile cover', () => {
+    const hidden = census.hidden.flatMap(h => h.readings);
+    for (const key of ['missChance', 'weaponPenalty', 'noMissiles', 'rangedConcealment', 'seeInvisible']) {
+      expect(hidden).not.toContain('mod:' + key);
+    }
+  });
   it('shows lost actions and lost spellcasting on the sheet', () => {
     const hidden = census.hidden.filter(h => h.readings.some(r => ['mod:noActions', 'mod:noSpellcasting'].includes(r)));
     expect(hidden).toEqual([]);

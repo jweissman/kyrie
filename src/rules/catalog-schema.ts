@@ -48,7 +48,15 @@ export interface Condition {
   // Personal actions while the initiative order stands still, or a reserve of spell levels to turn.
   // A ward answers a melee hit. A hand follows one opponent, keeping its caster's identity.
   interposes?: true;
-  strike?: { when: 'melee-hit' | 'grapple'; damageType: string; amount: Amount };
+  // Against a particular spell, or spells through a given level. Other saves are unchanged.
+  stopsSpell?: string | number; spellSave?: number;
+  fixes?: Partial<Record<Attribute, number>>; missileWard?: number; supersedes?: string; breakOnDamage?: boolean;
+  // An ongoing force attacks the marked creature once each round.
+  rear?: true;
+  pursuit?: { attack: number; damage?: Amount; grapple?: number; push?: number; hold?: string;
+    stun?: { status: string; level: number }; threat?: number };
+
+  strike?: { when: 'melee-hit'; damageType: string; amount: Amount };
   privateTime?: true; turnSpells?: true; weaponEnhancement?: true; spellResistance?: true;
   singleAction?: true; seesImages?: true; counters?: string;
   // What each point of the amount it was laid with adds (see ConditionAmount: Ray of Enfeeblement's Strength −1).

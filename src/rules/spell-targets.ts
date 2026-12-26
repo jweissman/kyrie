@@ -14,10 +14,11 @@ export class SpellTargets {
   static validate(e: Effect) {
     const g = e.group;
     if (!g) { return; }
-    const scaled = 'hitDicePerLevel' in g ? g.hitDicePerLevel : 'creaturesPerLevel' in g ? g.creaturesPerLevel : 0;
-    if (['all', 'creaturesPerLevel', 'hitDicePerLevel'].filter(k => k in g).length !== 1
+    const scaled = 'hitDicePerLevel' in g ? g.hitDicePerLevel : 'creaturesPerLevel' in g ? g.creaturesPerLevel
+      : 'levelsPerCreature' in g ? g.levelsPerCreature : 'limit' in g ? g.limit : 0;
+    if (['all', 'creaturesPerLevel', 'hitDicePerLevel', 'levelsPerCreature', 'limit'].filter(k => k in g).length !== 1
       || e.chain || e.count || e.hitDice !== undefined || !['ally', 'enemy', 'enemies'].includes(e.target)
-      || ('all' in g ? g.all !== true || e.target === 'ally' : !Number.isSafeInteger(scaled) || scaled < 1)
+      || ('all' in g ? g.all !== true : !Number.isSafeInteger(scaled) || scaled < 1)
       || ('hitDicePerLevel' in g && e.target !== 'enemy')) {
       throw new Error('Invalid spell group');
     }
@@ -32,13 +33,15 @@ export class SpellTargets {
     if ('all' in g && effect.target === 'enemies') { return eligible; }
     const caster = level ?? CastingLevel.of(actor, ActorValues.hitDice(actor));
     // All in the same burst are equally close. Break ties in encounter order.
-    if (area && 'creaturesPerLevel' in g) { return eligible.slice(0, caster * g.creaturesPerLevel); }
+    const limit = 'creaturesPerLevel' in g ? caster * g.creaturesPerLevel
+      : 'levelsPerCreature' in g ? Math.floor(caster / g.levelsPerCreature) : 'limit' in g ? g.limit : undefined;
+    if (area && limit !== undefined) { return eligible.slice(0, limit); }
     const first = eligible.find(f => f.id === aim);
     if (!first) { return []; }
     const zone = Positions.zone(first, fighters);
     const others = eligible.filter(f => f !== first && Positions.zone(f, fighters) === zone);
     if ('all' in g) { return [first, ...others]; }
-    if ('creaturesPerLevel' in g) { return [first, ...others].slice(0, caster * g.creaturesPerLevel); }
+    if (!('hitDicePerLevel' in g)) { return [first, ...others].slice(0, limit); }
     // After the chosen creature take the lightest first. Resistances and saves never refund a place.
     let left = caster * g.hitDicePerLevel - ActorValues.hitDice(first);
     if (left < 0) { return g.atLeastOne ? [first] : []; }

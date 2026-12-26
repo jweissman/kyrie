@@ -55,7 +55,7 @@ export class EncyclopediaProse {
   private static elsewhere(e: Entry): NonNullable<Told['elsewhere']> {
     const spell = !!Abilities.of(e.id.slice('ability:'.length))?.spell, save = this.fact(e, 'Saving throw');
     const lasting = this.fact(e, 'Duration');
-    return { kind: spell || !!this.fact(e, 'Cost'), again: !!this.fact(e, 'Again after'),
+    return { kind: spell || !!this.fact(e, 'Cost'), touch: !!this.fact(e, 'Touch attack'), again: !!this.fact(e, 'Again after'),
       dc: !!save && save !== 'None' && !save.includes(';'), lasting: !!lasting && !lasting.includes(';') };
   }
   private static fact(e: Entry, key: string): string | undefined { return e.facts?.find(([k]) => k === key)?.[1]; }

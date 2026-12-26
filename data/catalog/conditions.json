@@ -1,6 +1,242 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "animal_growth": {
+      "name": "Animal Growth",
+      "description": "Gains eight Strength, four Constitution, two hide, four on saves and protection against ordinary weapons. Loses two Dexterity.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"strength": 8, "constitution": 4, "dexterity": -2}, "hide": 2, "saveVersusAll": 4, "reduces": {"amount": 10, "unless": ["magic"]}},
+      "source": {"kyr": true},
+      "begins": "{target} doubles in size.",
+      "ends": "{target} shrinks to normal size."
+    },
+    "battle_rage": {
+      "name": "Rage",
+      "description": "Two more Strength and Constitution. One better on Will saves. Two worse armour.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"strength": 2, "constitution": 2}, "ac": 2, "saves": {"will": 1}, "noSpellcasting": true},
+      "source": {"kyr": true},
+      "begins": "{target} bellows in fury.",
+      "ends": "The fury leaves {target}."
+    },
+    "fascinated": {
+      "name": "Fascinated",
+      "description": "Watches the lights until hurt.",
+      "lifetime": "encounter",
+      "modifiers": {"noActions": true},
+      "breakOnDamage": true,
+      "source": {"kyr": true},
+      "begins": "{target} stands gazing at the lights.",
+      "ends": "{target} looks away."
+    },
+    "sick_from_cloud": {
+      "name": "Nauseated",
+      "description": "Cannot act while sick.",
+      "lifetime": "encounter",
+      "modifiers": {"noActions": true},
+      "source": {"kyr": true},
+      "begins": "{target} doubles over, retching.",
+      "ends": "{target} can breathe again."
+    },
+    "thick_fog": {
+      "name": "Solid Fog",
+      "description": "Missiles fail. Other blows lose two to hit and two damage. One blow in five misses.",
+      "lifetime": "encounter",
+      "modifiers": {"toHit": -2, "weaponPenalty": 2, "concealment": 20, "rangedConcealment": 100, "noMissiles": true},
+      "source": {"kyr": true},
+      "begins": "The fog closes around {target}.",
+      "ends": "The fog clears around {target}."
+    },
+    "shield_disk": {
+      "name": "Shield",
+      "description": "Four points of armour. Magic Missile cannot pass.",
+      "lifetime": "encounter",
+      "modifiers": {"ac": -4},
+      "stopsSpell": "magic_missile",
+      "source": {"kyr": true},
+      "begins": "A clear disk rises before {target}.",
+      "ends": "The disk vanishes."
+    },
+    "lesser_globe": {
+      "name": "Lesser Globe",
+      "description": "Spells through third level cannot enter.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "stopsSpell": 3,
+      "source": {"kyr": true},
+      "begins": "A thin sphere of light closes around {target}.",
+      "ends": "The sphere breaks."
+    },
+    "greater_globe": {
+      "name": "Globe of Invulnerability",
+      "description": "Spells through fourth level cannot enter.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "stopsSpell": 4,
+      "source": {"kyr": true},
+      "begins": "The air hardens around {target}.",
+      "ends": "The globe falls away."
+    },
+    "spell_shelter": {
+      "name": "Protection from Spells",
+      "description": "Add 8 to saves against spells.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "spellSave": 8,
+      "source": {"kyr": true},
+      "begins": "Diamonds of light surround {target}.",
+      "ends": "The last spark goes out."
+    },
+    "diminished": {
+      "name": "Reduced",
+      "description": "Two more Dexterity, two less Strength and a point each to hit and armour.",
+      "lifetime": "persistent",
+      "modifiers": {"attributes": {"strength": -2, "dexterity": 2}, "toHit": 1, "ac": -1},
+      "counters": "grown_tall",
+      "source": {"kyr": true},
+      "begins": "{target} shrinks to half height.",
+      "ends": "{target} returns to full height."
+    },
+    "witless": {
+      "name": "Touch of Idiocy",
+      "description": "Intelligence, Wisdom and Charisma fall by the same roll.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": {"attributes": {"intelligence": -1, "wisdom": -1, "charisma": -1}},
+      "source": {"kyr": true},
+      "begins": "A dull look settles on {target}.",
+      "ends": "The dull look clears."
+    },
+    "despairing": {
+      "name": "Crushing Despair",
+      "description": "Two less on attacks, saves and weapon damage.",
+      "lifetime": "encounter",
+      "modifiers": {"toHit": -2, "saveVersusAll": -2, "weaponPenalty": 2},
+      "source": {"kyr": true},
+      "begins": "{target} bows under a sudden grief.",
+      "ends": "The grief lifts."
+    },
+    "laughing": {
+      "name": "Hideous Laughter",
+      "description": "No actions while laughing.",
+      "lifetime": "encounter",
+      "modifiers": {"noActions": true},
+      "source": {"kyr": true},
+      "begins": "{target} falls down laughing.",
+      "ends": "{target} catches breath."
+    },
+    "halted_dead": {
+      "name": "Halt Undead",
+      "description": "Held still until struck.",
+      "lifetime": "encounter",
+      "modifiers": {"noActions": true},
+      "source": {"kyr": true},
+      "begins": "{target} stops in mid-stride.",
+      "ends": "{target} moves again.",
+      "breakOnDamage": true
+    },
+    "flickering": {
+      "name": "Blink",
+      "description": "Half of incoming blows and one in five of your own go astray.",
+      "lifetime": "encounter",
+      "modifiers": {"concealment": 50, "missChance": 20},
+      "source": {"kyr": true},
+      "begins": "{target} flickers in and out of sight.",
+      "ends": "{target} comes back into focus."
+    },
+    "broken_mind": {
+      "name": "Feeblemind",
+      "description": "Intelligence and Charisma fall to one. No spellcasting until healed.",
+      "lifetime": "persistent",
+      "modifiers": {"noSpellcasting": true},
+      "fixes": {"intelligence": 1, "charisma": 1},
+      "source": {"kyr": true},
+      "begins": "Words desert {target}.",
+      "ends": "Speech returns to {target}."
+    },
+    "battle_form": {
+      "name": "Transformation",
+      "description": "Four more Strength, Dexterity, Constitution and hide. Five more on Fortitude saves. No spellcasting.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"strength": 4, "dexterity": 4, "constitution": 4}, "hide": 4, "saves": {"fortitude": 5}, "noSpellcasting": true},
+      "source": {"kyr": true},
+      "begins": "Muscle knots across the shoulders of {target}.",
+      "ends": "The sudden strength leaves {target}."
+    },
+    "rearward": {
+      "name": "Driven Back",
+      "description": "Forced into the rear rank.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "rear": true,
+      "source": {"kyr": true},
+      "begins": "{target} is driven back.",
+      "ends": "{target} regains ground."
+    },
+    "held_fast": {
+      "name": "Held Fast",
+      "description": "Four less Dexterity and two less on attacks. Cannot cast.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"dexterity": -4}, "toHit": -2, "noSpellcasting": true},
+      "source": {"kyr": true},
+      "begins": "The fingers close on {target}.",
+      "ends": "The grip loosens."
+    },
+    "arrow_ward": {
+      "name": "Protection from Arrows",
+      "description": "Stops up to ten damage from each ordinary missile while the ward holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "missileWard": 10,
+      "source": {"kyr": true},
+      "begins": "A veil of wind surrounds {target}.",
+      "ends": "The wind falls still."
+    },
+    "forceful_palm": {
+      "name": "Forceful Hand",
+      "description": "Push one foe into its rear rank with a +14 opposed Strength check each round. You have cover against it.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "stacking": "source-refresh",
+      "pursuit": {"attack": 0, "push": 14, "hold": "rearward"},
+      "interposes": true,
+      "source": {"kyr": true},
+      "begins": "Forceful Hand hovers over {target}.",
+      "ends": "Forceful Hand fades."
+    },
+    "grasping_palm": {
+      "name": "Grasping Hand",
+      "description": "A hand tries to seize one foe each round. A hold impairs attacks and Dexterity and prevents casting for one round.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "stacking": "source-refresh",
+      "pursuit": {"attack": 9, "grapple": 14, "hold": "held_fast"},
+      "source": {"kyr": true},
+      "begins": "Grasping Hand hovers over {target}.",
+      "ends": "Grasping Hand fades."
+    },
+    "force_sword": {
+      "name": "Mage's Sword",
+      "description": "A sword attacks one foe each round for 4d6+3 force damage. It strikes twice as hard on a 19 or 20.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "stacking": "source-refresh",
+      "pursuit": {"attack": 3, "damage": {"kind": "deem", "expression": "4d6 + 3"}, "threat": 19},
+      "source": {"kyr": true},
+      "begins": "Mage's Sword hovers over {target}.",
+      "ends": "Mage's Sword fades."
+    },
+    "clenched_palm": {
+      "name": "Clenched Fist",
+      "description": "A fist strikes one foe each round for 1d8+11 force damage. On a hit, Fortitude prevents a round of stun.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "stacking": "source-refresh",
+      "pursuit": {"attack": 10, "damage": {"kind": "deem", "expression": "1d8 + 11"}, "stun": {"level": 8, "status": "stun"}},
+      "source": {"kyr": true},
+      "begins": "Clenched Fist hovers over {target}.",
+      "ends": "Clenched Fist fades."
+    },
     "in_darkness": {
       "name": "Magical Darkness", "description": "One blow in five misses in the dark. Daylight clears it.",
       "lifetime": "encounter", "modifiers": {"concealment": 20},
@@ -18,7 +254,7 @@
     },
     "crushing_grip": {
       "name": "Crushing Hand", "description": "A hand of force tries to crush this foe each turn.",
-      "lifetime": "encounter", "modifiers": {}, "strike": {"when": "grapple", "damageType": "force", "amount": {"kind": "deem", "expression": "2d6 + 12"}}, "stacking": "source-refresh",
+      "lifetime": "encounter", "modifiers": {}, "pursuit": {"attack": 11, "grapple": 16, "damage": {"kind": "deem", "expression": "2d6 + 12"}}, "stacking": "source-refresh",
       "source": {"kyr": true}, "begins": "Great fingers reach for {target}.", "ends": "The fingers dissolve."
     },
     "enchanted_weapon": {
@@ -65,6 +301,7 @@
       "ends": "{target} recovers."
     },
     "exhausted": {
+      "supersedes": "srd_fatigued",
       "name": "Exhausted",
       "description": "Strength and Dexterity fall by six.",
       "lifetime": "encounter",
@@ -537,6 +774,7 @@
       }
     },
     "grown_tall": {
+      "counters": "diminished",
       "name": "Enlarged",
       "description": "Twice their height: stronger, slower on their feet, and easier to hit.",
       "lifetime": "persistent",

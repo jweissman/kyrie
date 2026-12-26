@@ -317,9 +317,7 @@ export class CharacterSheets {
   }
   private static acting(f: ReturnType<typeof CombatProjection.fighter>): Bearing[] {
     const m = Effects.modifiers(f), n = Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0);
-    const limits = [m.noActions && 'cannot act', m.noSpellcasting && 'cannot cast spells'].filter(Boolean);
-    return [...n ? [{ label: 'To act first', value: `${this.signed(n)} on the roll` }] : [],
-      ...limits.length ? [{ label: 'Restrictions', value: limits.join(', ') }] : []];
+    return [...n ? [{ label: 'To act first', value: `${this.signed(n)} on the roll` }] : [], ...WeaponMeasure.conditions(m)];
   }
   // What harms them less, or not at all, and what harms them more: their kind's, their traits', what they wear and
   // what they are under (the sheet census: a cold-proof ring had been nowhere on the sheet).

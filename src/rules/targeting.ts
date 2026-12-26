@@ -111,7 +111,8 @@ export class Targeting {
     if (hp && (fighter.hp < (hp.min ?? 1) || fighter.hp > (hp.max ?? Infinity))) { return false; }
     return this.matches(effect, fighter) && this.withinHitDice(effect, fighter, actor, level)
       && (!effect.targetWithoutStatus || !fighter.statuses.some(status =>
-        Conditions.resolve(status.id) === Conditions.resolve(effect.targetWithoutStatus!)));
+        Conditions.resolve(status.id) === Conditions.resolve(effect.targetWithoutStatus!)
+        || Conditions.of(status.id)?.supersedes === effect.targetWithoutStatus));
   }
   static validate(effect: Effect) {
     if (effect.targetWithoutStatus !== undefined && (typeof effect.targetWithoutStatus !== 'string'

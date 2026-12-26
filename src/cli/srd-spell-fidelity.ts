@@ -99,7 +99,9 @@ export class SpellFidelity {
     if (direct) { return direct; }
     // A reactive strike is measured per successful hit, like a ray. Its trigger needs separate play evidence.
     for (const e of a.effects ?? []) {
-      const strike = e.kind === 'apply' && Conditions.of(e.status)?.strike;
+      if (e.kind !== 'apply') { continue; }
+      const { strike, pursuit } = Conditions.of(e.status) ?? {};
+      if (pursuit?.damage) { return { kind: 'damage', target: 'enemy', damageType: 'force', amount: pursuit.damage }; }
       if (strike) {
         return { kind: 'damage', target: 'enemy', damageType: strike.damageType, amount: strike.amount };
       }

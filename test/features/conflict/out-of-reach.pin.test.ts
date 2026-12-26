@@ -5,7 +5,7 @@ import { Targeting } from '../../../src/rules/targeting';
 import type { Fighter } from '../../../src/model';
 import abilities from '../../../data/catalog/orsino/abilities.json';
 
-// One out of reach (Orsino's untargetable: Globe of Invulnerability's and Aegis of Faith's invulnerable, a time-walker)
+// One out of reach (Orsino's untargetable: Aegis of Faith's invulnerable, a time-walker)
 // is aimed at by no one but itself while it lasts (the content-wiring audit's tenth rank, 3 December): the two spells
 // had been unsupported for want of it.
 const c = new Content('out-of-reach');

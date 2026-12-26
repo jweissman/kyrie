@@ -41,6 +41,7 @@ describe('the spells shown at creation', () => {
       const effects = Content.abilities.find(a => a.id === s.id)!.effects
         .flatMap(e => e.kind === 'random' || e.kind === 'cycle' ? e.effects : [e]);
       const rolled = effects.flatMap(e => [
+        ...e.rolledHitDice ? [MechanicsText.amount(e.rolledHitDice, SpellLines.actor)] : [],
         ...'amount' in e && e.amount ? [MechanicsText.amount(e.amount, SpellLines.actor)] : [],
         ...e.kind === 'apply' ? [MechanicsText.duration(e.duration, e.clock)] : []]).join(' ').replace(/\s+/g, '');
       for (const die of `${s.line} ${s.does}`.match(/\d+d\d+/g) ?? []) {

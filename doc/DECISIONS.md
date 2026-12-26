@@ -2461,6 +2461,12 @@ Offer a different casting of a known spell through a feat and a higher slot. The
 fight, and the cost and result must be visible before the spell is cast. The spell in the book stays the same.
 Source: asks/2026-12-25-metamagic.md. Adds to: DR-179. Capability: I-play/spellcasting.feature. Rows: OR-8184.
 
+### DR-454 · Review the whole wizard list · 2026-12-25 · active
+
+Compare each SRD wizard title with the arcane book. Count a shared spell when the wizard can
+learn it at the listed level. Prove the cast and record the limits of each adaptation.
+Source: asks/2026-12-25-arcane-migration.md. Adds to: DR-179. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

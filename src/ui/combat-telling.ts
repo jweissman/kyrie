@@ -124,7 +124,7 @@ export class CombatTelling {
     // told after it as "steps in front of Carlin and takes it", a miss had read "bite misses Wenna. Wenna steps in
     // front of Carlin and takes it" (cold play 2, CL-11).
     const stepped = group.filter((e): e is Of<'intercept'> => e.type === 'intercept')
-      .map(e => e.turned ? `${told.name(e.actor)} turns the spell back on ${told.name(e.target)}.`
+      .map(e => e.ward ? `${e.ward} protects ${told.name(e.actor)}.` : e.turned ? `${told.name(e.actor)} turns the spell back on ${told.name(e.target)}.`
         : `${told.name(e.actor)} steps in front of ${told.name(e.target)}.`);
     // Each blow of an act told with what it did: a routine of several (a ghoul's claws, claws and bite) had been
     // told by its first alone, and the harm of the others taken as told, so that a turn said "for 6" and cost 10, or

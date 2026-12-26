@@ -1,3 +1,4 @@
+import { Conditions } from '../ports/conditions';
 import { AbilityIndex } from './ability-index';
 import { Repertoire } from './repertoire';
 import { Formations } from './formations';
@@ -27,6 +28,7 @@ export type Zone = 'press' | Team;
 export class Positions {
   static readonly line: readonly Zone[] = ['fighters', 'press', 'goblins'];
   static zone(f: Fighter, fighters: readonly Fighter[]): Zone {
+    if (f.statuses.some(s => Conditions.of(s.id)?.rear)) { return f.team; }
     if (!Formations.rear(f)) { return 'press'; }
     return fighters.some(o => o.team === f.team && o.hp > 0 && !Formations.rear(o)) ? f.team : 'press';
   }

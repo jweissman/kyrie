@@ -8,7 +8,7 @@ export type Printed = { sentence: string } | { lacks: string };
 
 export class EffectSentences {
   // The modifiers the grammar has no word for, each named as the census counts it.
-  private static readonly modifiers = ['group', 'count', 'hitDice', 'targetHitDice', 'targetHp', 'targetWithoutStatus', 'targetWithoutRace', 'chain', 'touch', 'triggers'] as const;
+  private static readonly modifiers = ['group', 'count', 'hitDice', 'rolledHitDice', 'targetHitDice', 'targetHp', 'targetWithoutStatus', 'targetWithoutRace', 'chain', 'touch', 'triggers'] as const;
   private static readonly targets = new Set(['dead ally', 'random enemy', 'enemies', 'allies', 'party', 'enemy', 'ally',
     'self', 'all', 'it', 'here']);
 
@@ -60,7 +60,8 @@ export class EffectSentences {
       case 'defend': return { sentence: 'Defend' };
       case 'flee': return e.certain ? { lacks: 'flee.certain' } : { sentence: 'Flee' };
       case 'apply': return this.apply(e);
-      case 'remove': return e.pattern === undefined ? { sentence: `Remove ${e.status} from ${e.target}` }
+      case 'remove': return e.dispel ? { lacks: 'remove.dispel' }
+        : e.pattern === undefined ? { sentence: `Remove ${e.status} from ${e.target}` }
         : e.status !== '' || !/^[^"\\|()[\]*+?.^$]+(\|[^"\\|()[\]*+?.^$]+)*$/.test(e.pattern) ? { lacks: 'remove.pattern' }
           : { sentence: `Remove any of ${e.pattern.split('|').map(n => JSON.stringify(n)).join(', ')} from ${e.target}` };
       case 'drain': return e.damageType !== undefined ? { lacks: 'drain.damageType' }

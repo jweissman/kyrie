@@ -8,10 +8,21 @@ export class ConditionValidation {
   static of(c: Condition): string[] {
     const armours = Object.values(Canon.items).map(i => i.armor?.type);
     return [['persistent', 'encounter'].includes(c.lifetime) ? '' : `unknown lifetime ${c.lifetime}`,
-      !c.strike || (['melee-hit', 'grapple'].includes(c.strike.when)
+      c.stopsSpell === undefined || (typeof c.stopsSpell === 'string' ? !!Canon.abilities[c.stopsSpell]
+        : Number.isInteger(c.stopsSpell) && c.stopsSpell >= 0 && c.stopsSpell <= 9) ? '' : 'invalid spell exclusion',
+      !c.supersedes || Canon.conditions[c.supersedes] ? '' : 'unknown lesser condition',
+      c.missileWard === undefined || (Number.isInteger(c.missileWard) && c.missileWard > 0) ? '' : 'invalid missile ward',
+      c.breakOnDamage === undefined || typeof c.breakOnDamage === 'boolean' ? '' : 'invalid release on damage',
+      Object.values(c.fixes ?? {}).every(n => Number.isInteger(n) && n > 0) ? '' : 'invalid fixed score',
+      c.spellSave === undefined || (Number.isInteger(c.spellSave) && c.spellSave > 0) ? '' : 'invalid spell save bonus',
+      !c.pursuit || (c.stacking === 'source-refresh' && Number.isInteger(c.pursuit.attack)
+        && (c.pursuit.damage ? Amounts.valid(Amounts.text(c.pursuit.damage)) : !!c.pursuit.hold)
+        && (!c.pursuit.hold || ((c.pursuit.grapple || c.pursuit.push) && Canon.conditions[c.pursuit.hold]))
+        && (!c.pursuit.stun || Canon.conditions[c.pursuit.stun.status])) ? '' : 'invalid pursuing force',
+      !c.strike || (c.strike.when === 'melee-hit'
         && Canon.rules.damageTypes.includes(c.strike.damageType) && c.strike.amount
         && Amounts.valid(Amounts.text(c.strike.amount))) ? '' : 'invalid strike',
-      (!c.interposes && c.strike?.when !== 'grapple') || c.stacking === 'source-refresh' ? ''
+      !c.interposes || c.stacking === 'source-refresh' ? ''
         : 'a force hand needs a separate source per caster',
       !c.weaponEnhancement || (c.lifetime === 'persistent' && c.stacking === 'source-refresh') ? ''
         : 'a weapon enhancement must be persistent and refresh by source',

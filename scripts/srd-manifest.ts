@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import paths from '../data/sources/srd35/migration-paths.json';
 import srd from '../data/sources/srd35/spells.json';
 import { SpellFidelity, type SpellRow, type SrdSpell } from '../src/cli/srd-spell-fidelity';
+import { Canon } from '../src/canon/canon';
 import { AtomicFile } from '../src/cli/atomic-file';
 
 type Grade = 'E0' | 'E1' | 'E2' | 'E3';
@@ -27,6 +28,7 @@ export class SrdManifest {
   // blocks it.
   static readonly present = new Set(['area.burst', 'area.repeatingBurst', 'area.cone', 'area.line', 'area.chain', 'effect.harm', 'effect.heal',
     'effect.condition', 'effect.travel', 'effect.remove', 'effect.dispel.targeted', 'effect.dispel.greater', 'duration.converted',
+    'area.exposure', 'effect.dispel.area',
     'attack.meleeTouch', 'attack.rangedTouch', 'resist.spell']);
   // Families by name first (what a spell is for), then by its fields.
   static readonly named: [string, RegExp][] = [
@@ -66,7 +68,7 @@ export class SrdManifest {
   static needs(s: SrdSpell, family: string): string[] {
     const t = s.targets.toLowerCase(), d = s.duration.toLowerCase(), name = s.name.replace(/[\u2018\u2019]/g, "'").toLowerCase();
     const out = new Set([this.effects[family]!]);
-    if (['fog cloud', 'incendiary cloud', 'acid fog'].includes(name)) {
+    if (['fog cloud', 'incendiary cloud', 'acid fog', 'solid fog'].includes(name)) {
       out.delete('area.persistent');
       out.add('area.repeatingBurst');
     }
@@ -74,12 +76,14 @@ export class SrdManifest {
       out.delete('area.persistent');
       out.add('area.repeatingBurst');
       out.add('area.exposure');
+      if (name === 'mind fog') { out.add('save.oncePerArea'); }
     }
     if (family === 'removal') {
       if (name === 'dispel magic') { out.delete('effect.remove'); out.add('effect.dispel.targeted'); }
       else if (name === 'dispel magic, greater') { out.delete('effect.remove'); out.add('effect.dispel.greater'); }
-      else if (name === 'antimagic field' || name === "mage's disjunction") {
-        out.delete('effect.remove'); out.add('effect.dispel.area');
+      else if (name === 'antimagic field') { out.delete('effect.remove'); out.add('effect.suppress'); }
+      else if (name === "mage's disjunction") {
+        out.delete('effect.remove'); out.add('effect.dispel.area'); out.add('effect.dispel.item');
       }
     }
     if (/^yes/i.test(s.sr) && !/harmless/i.test(s.sr)) { out.add('resist.spell'); }
@@ -153,6 +157,26 @@ export class SrdManifest {
       ...rows.map(p => `| ${p.title} | ${p.spells.length} | ${p.core} | ${p.high} | ${p.proof} |`),
       '', '## Titles by task', '', ...rows.map(p => `- **${p.title}** (${p.id}) — ${p.spells.join(', ')}`), ''];
   }
+  // A divine version alone does not put a title in the wizard's book. Count by SRD title, even
+  // when both a hand entry and an Orsino adaptation survive on the same list.
+  static wizard() {
+    const known = new Set(Object.entries(SpellFidelity.map).flatMap(([id, key]) => {
+      const a = Canon.abilities[id], level = this.spells[key]?.levels['Sor/Wiz'];
+      return a?.spell?.tradition === 'arcane' && !a.unsupported && a.spell.level === level ? [key] : [];
+    }));
+    return Array.from({ length: 10 }, (_, level) => {
+      const titles = Object.keys(this.spells).filter(k => this.spells[k]!.levels['Sor/Wiz'] === level);
+      return { level, total: titles.length, mapped: titles.filter(k => known.has(k)),
+        gaps: titles.filter(k => !known.has(k)).sort() };
+    });
+  }
+  private static wizardReport(): string[] {
+    return ['## Wizard list', '',
+      'An arcane version at the wizard level counts once. The resolution grades below are separate.', '',
+      '| Level | Arcane | Total | Remaining SRD titles |', '|---|---:|---:|---|',
+      ...this.wizard().map(r => '| ' + r.level + ' | ' + r.mapped.length + ' | ' + r.total
+        + ' | ' + (r.gaps.join(', ') || '—') + ' |'), ''];
+  }
   static report(es: SrdManifestEntry[]): string {
     const count = this.counter(es), grades = ['E0', 'E1', 'E2', 'E3'] as const;
     const families = [...new Set(es.map(e => e.family))].sort();
@@ -167,7 +191,7 @@ export class SrdManifest {
       'resolution passes, E1 mapped and castable, E0 unmapped. Do not edit by hand.', '',
       `**${es.length} records**, every one visible: ${grades.map(g => `${g} ${count(e => e.grade === g)}`).join(', ')}.`,
       `Unmapped titles with no gap flagged by the field scan (manual review still needed): ${count(e => e.grade === 'E0' && !e.missing.length)}.`,
-      '', ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
+      '', ...this.wizardReport(), ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
       ...families.map(f => `| ${f} | ${count(e => e.family === f)} | ${count(e => e.family === f && e.grade !== 'E0')} | ${count(e => e.family === f && e.grade === 'E0' && !e.missing.length)} | ${count(e => e.family === f && e.grade === 'E0' && e.missing.length > 0)} |`),
       '', '## Field scan', '', 'Flags overlap. A sole flag may still conceal other dependencies in the spell text.',
       '', '| Capability | Flagged | Sole flag |', '|---|---:|---:|',

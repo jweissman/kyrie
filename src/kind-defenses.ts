@@ -78,20 +78,36 @@ export class KindDefenses {
     if (mitigated.amount > 0 && Defenses.stops(KindDefenses.of(target), type, RuleConstants.physicalDamage)) {
       target.unmended = type;
     }
-    const held = mitigated.guarded?.find(g => g.defense === 'reduction');
-    if (held) { this.spendReduction(target, hit, held.amount, context); }
+    if (mitigated.guarded) { this.spendReduction(target, hit, mitigated, context); }
     return mitigated;
   }
-  // A limited ward pays only for damage actually stopped. A bypass costs nothing.
-  private static spendReduction(target: Fighter, hit: Hit, prevented: number, context: EffectContext) {
+  private static missile(tags: string[] | undefined, spell: boolean) {
+    return !spell && tags?.includes('missile') && !tags.includes('magic');
+  }
+  private static arrows(target: Fighter, tags: string[] | undefined, spell: boolean): Defense[] {
+    if (!this.missile(tags, spell)) { return []; }
+    return target.statuses.flatMap(s => {
+      const ward = Conditions.of(s.id)?.missileWard;
+      return ward && s.amount ? [{ kind: 'reduction' as const, amount: Math.min(ward, s.amount) }] : [];
+    });
+  }
+  // A limited ward pays only for damage actually stopped. A lesser ward or a bypass costs nothing.
+  private static spendReduction(target: Fighter, hit: Hit, result: Mitigated, context: EffectContext) {
+    const prevented = result.guarded?.find(g => g.defense === 'reduction')?.amount;
+    if (!prevented) { return; }
+    const missile = this.missile(hit.tags, !!context.spell);
     for (const s of target.statuses) {
-      const ward = s.amount && Conditions.of(s.id)?.modifiers.reduces;
-      if (!ward || ward.unless?.some(tag => hit.tags?.includes(tag))) { continue; }
-      s.amount! -= Math.min(prevented, ward.amount, s.amount!);
+      if (!s.amount) { continue; }
+      const status = Conditions.of(s.id), ward = status?.modifiers.reduces;
+      const limit = missile && status?.missileWard ? status.missileWard : ward?.amount;
+      if (!limit || Math.min(limit, s.amount) !== result.reduction
+        || ward?.unless?.some(tag => hit.tags?.includes(tag) || (context.spell && tag === 'magic'))) { continue; }
+      s.amount -= Math.min(prevented, s.amount);
       if (s.amount === 0) {
         s.remaining = 0;
         Effects.expire(target, x => x === s, context);
       }
+      break;
     }
   }
   // The same reckoned alone, nothing written on whoever it is aimed at (HarmAhead asks it of a blow not yet struck).
@@ -100,7 +116,8 @@ export class KindDefenses {
     // Met as the kind every defense names it by (electric as lightning: KindDefenses.met), struck or only reckoned.
     const type = KindDefenses.met(hit.type);
     return Fighting.mitigate(hit.amount, type, { bonus: hit.bonus, defender: Effects.modifiers(target),
-      physical: RuleConstants.physicalDamage, defenses: KindDefenses.of(target),
+      physical: RuleConstants.physicalDamage,
+      defenses: [...KindDefenses.of(target), ...this.arrows(target, hit.tags, spell)],
       tags: [type, ...hit.tags ?? [], ...spell ? ['spell', 'magic'] : []],
       ...hit.least ? { least: true } : {}, ...evaluate ? { evaluate } : {} });
   }

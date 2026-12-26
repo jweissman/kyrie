@@ -1,9 +1,21 @@
+import { Conditions } from '../ports/conditions';
+import type { Fighter } from '../model';
 import type { Effect } from 'kyr-lang';
 import { Lasting } from './lasting';
 
 // A save can negate an effect, halve damage or leave a shorter hold (Cause Fear).
 // A shared save can also halve a rolled duration, as for Greater Shout's deafness.
 export class SaveOutcome {
+  static independent(effect: Effect, next?: Effect): boolean {
+    return !!(effect.targetHitDice || effect.targetHp || effect.targetWithoutStatus
+      || (next?.kind === 'attack' && next.with));
+  }
+  static reduced(effect: Extract<Effect, { kind: 'apply' }>, target: Fighter): Effect {
+    const lesser = effect.save?.lesserStatus;
+    if (lesser && Conditions.of(effect.status)?.supersedes === lesser
+      && target.statuses.some(s => s.id === lesser)) { return effect; }
+    return { ...effect, duration: effect.save?.lesser ?? effect.duration, status: lesser ?? effect.status };
+  }
   static validate(effect: Effect) {
     for (const amount of [...('amount' in effect ? [effect.amount] : []),
       ...(effect.kind === 'damage' && effect.against ? [effect.against.amount] : []),
@@ -19,8 +31,12 @@ export class SaveOutcome {
       throw new Error('Alternate damage needs a target kind');
     }
     if (effect.kind === 'remove' && effect.dispel !== undefined && effect.dispel !== true
-      && effect.dispel !== 'greater') { throw new Error('Invalid dispel check'); }
+      && !['greater', 'all'].includes(effect.dispel)) { throw new Error('Invalid dispel check'); }
     const harms = effect.kind === 'damage' || effect.kind === 'drain';
+    if (effect.save?.lesserStatus !== undefined && (effect.kind !== 'apply'
+      || effect.save.success || !Conditions.of(effect.save.lesserStatus))) {
+      throw new Error('Invalid lesser condition');
+    }
     if (effect.onResist && !harms
       && effect.kind !== 'apply' && !((effect.kind === 'remove' || effect.kind === 'kill') && effect.onResist === 'negate')) {
       throw new Error('Only damage or duration halves on a resisted spell');

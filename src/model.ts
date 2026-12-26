@@ -122,7 +122,7 @@ export type CombatEvent = (
     racial?: number }
   // A guard takes a blow meant for the one they guard; a creature winds up a big blow, or loses it (to a stun, or by:
   // to whoever goaded it onto themselves).
-  | { type: 'intercept'; turned?: true; turn: number; actor: string; target: string }
+  | { type: 'intercept'; ward?: string; turned?: true; turn: number; actor: string; target: string }
   // A caster's check against a creature's spell resistance: d20 and casting level against it (see SpellResistance).
   | { type: 'resist'; turn: number; actor: string; target: string; die: number; level: number; rolled: number;
     difficulty: number; success: boolean }

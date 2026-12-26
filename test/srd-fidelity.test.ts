@@ -81,7 +81,8 @@ describe('the SRD fidelity census', () => {
     expect(records.find(r => r.id === 'scorching-ray')).toMatchObject({ grade: 'E1', mapped: 'scorching_ray' });
     expect(records.find(r => r.id === 'sound-burst')).toMatchObject({ grade: 'E3', mapped: 'sound_burst' });
     expect(records.find(r => r.id === 'dispel-magic-greater')?.missing).toEqual([]);
-    expect(records.find(r => r.id === 'antimagic-field')?.missing).toContain('effect.dispel.area');
+    expect(records.find(r => r.id === 'antimagic-field')?.missing).toContain('effect.suppress');
+    expect(records.find(r => r.id === 'mages-disjunction')?.missing).toContain('effect.dispel.item');
     expect(records.find(r => r.id === 'true-resurrection'))
       .toMatchObject({ grade: 'E3', mapped: 'true_resurrection', missing: [] });
     expect(records.find(r => r.id === 'heal-mass'))
@@ -93,6 +94,12 @@ describe('the SRD fidelity census', () => {
   });
   it('gives each unmapped SRD title one primary task and counts each list overlap once', () => {
     const entries = SrdManifest.entries(), work = SrdManifest.work(entries);
+    const byLevel = SrdManifest.wizard();
+    expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 40, 43, 42, 35, 35, 24]);
+    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(189);
+    expect(byLevel[3]!.mapped).toContain('vampiric-touch');
+    expect(SpellFidelity.row('scare', 'scare').target).toMatchObject({ ours: 'several', theirs: 'several' });
+    expect(byLevel.flatMap(r => r.gaps).every(k => !byLevel.some(r => r.mapped.includes(k)))).toBe(true);
     const gaps = entries.filter(r => r.grade === 'E0').map(r => r.id);
     expect(work.flatMap(r => r.spells).sort()).toEqual(gaps.sort());
     const wizard = gaps.filter(id => 'Sor/Wiz' in SrdManifest.spells[id]!.levels);
@@ -102,7 +109,8 @@ describe('the SRD fidelity census', () => {
       .some(([list, level]) => ['Sor/Wiz', 'Clr'].includes(list) && level >= 7)).length);
     expect(entries.filter(r => r.grade !== 'E0' && r.path)).toEqual([]);
     expect(entries.find(r => r.id === 'acid-fog')).toMatchObject({ grade: 'E3', missing: [] });
-    expect(entries.find(r => r.id === 'stinking-cloud')?.missing).toContain('area.exposure');
+    expect(entries.find(r => r.id === 'stinking-cloud')?.missing).not.toContain('area.exposure');
+    expect(entries.find(r => r.id === 'mind-fog')?.missing).toContain('save.oncePerArea');
     const next = entries.find(e => e.grade === 'E0')!;
     expect(SrdManifest.work(entries.map(e => e === next ? { ...e, grade: 'E1' } : e))
       .flatMap(r => r.spells)).not.toContain(next.id);
@@ -265,6 +273,18 @@ describe('SRD fidelity rows', () => {
       'regenerate',
       'earthquake', 'earthquake_divine', 'sunburst_arcane', 'fire_shield', 'interposing_hand', 'crushing_hand',
       'shatter', 'conjure_light', 'create_darkness_arcane',
+      'blink', 'bulls_strength_arcane', 'circle_of_death',
+      'clenched_fist', 'command_undead', 'crushing_despair', 'curse_arcane',
+      'eagles_splendor_arcane', 'enlarge_person_mass', 'feeblemind', 'force_shield',
+      'forceful_hand', 'glitterdust', 'globe_of_invulnerability_lesser', 'grasping_hand',
+      'halt_undead', 'hideous_laughter', 'invisibility_sphere', 'invulnerability',
+      'life_drain_arcane', 'mages_disjunction', 'mages_sword', 'magic_circle_chaos_arcane',
+      'magic_circle_evil', 'magic_circle_good', 'magic_circle_law', 'overland_flight',
+      'owls_wisdom_arcane', 'protection_from_arrows', 'protection_from_spells', 'ray_of_exhaustion',
+      'reduce_person', 'reduce_person_mass', 'remove_curse', 'resist_fire_arcane',
+      'scare', 'see_invisibility', 'touch_of_fatigue', 'touch_of_idiocy',
+      'transformation', 'undeath_to_death',
+      'animal_growth', 'rage', 'hypnotic_pattern', 'rainbow_pattern', 'solid_fog', 'stinking_cloud',
       'greater_magic_weapon', 'greater_magic_weapon_divine', 'greater_teleport', 'greater_teleport_travel',
       'magic_weapon', 'magic_weapon_divine', 'make_whole', 'mend_object', 'mend_object_divine', 'word_of_recall',
       'acid_fog', 'fog_cloud', 'incendiary_cloud', 'acid_fog_ocean', 'fog_cloud_ocean',
