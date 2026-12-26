@@ -1,4 +1,5 @@
-import { type Call, DeclaredReads, type Observation, type Operator, ModuleLine, ModuleWriter } from 'kyr-lang';
+import { type Call, DeclaredReads, type Observation, type Operator, ModuleLine, ModuleWriter,
+  Transitions } from 'kyr-lang';
 import { Nearby } from '../campaign/nearby';
 import type { CampaignView } from '../campaign-view';
 import { ProcessMemo } from './process-memo';
@@ -79,9 +80,15 @@ export class Keepers {
     return ProcessMemo.of(module, part, () => ModuleLine.nearest(module, m =>
       ProcessMemo.had<WeakMap<Operator, ReadonlySet<string>>>(m, part))?.was ?? new WeakMap());
   }
+  // Of what is said to somebody, only who it is said to and what it does: one who asks after a beast, or is told that
+  // it lives, does nothing about it (OR-12161: a lone warrior was led to a tower a wyvern keeps with no word of it,
+  // since whoever sent the company there would hear that it was left alive).
   private static names(kept: WeakMap<Operator, ReadonlySet<string>>, o: Operator): ReadonlySet<string> {
     let names = kept.get(o);
-    if (!names) { names = new Set(this.strings([o.requires, o.success, o.failure])); kept.set(o, names); }
+    if (!names) {
+      names = new Set(this.strings([Transitions.speaker(o) ?? o.requires, o.success, o.failure]));
+      kept.set(o, names);
+    }
     return names;
   }
   private static strings(p: unknown): string[] {

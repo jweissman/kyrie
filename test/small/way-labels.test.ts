@@ -26,6 +26,28 @@ describe('a way out, by its name', () => {
     expect(labels.join(' | ')).not.toMatch(/to the Lull to /);
     expect(labels).toContainEqual(expect.stringMatching(/the mill road to Swale mill/));
   });
+  // A place with a way in that the company knows nothing of is told as one with a single way in: "by the door" had said
+  // that there was another (OR-12160). Come on the other, each is told by its own name.
+  it('does not tell of another way in that the company has not come on', async () => {
+    const t = await Tiny.start(`
+      Place reave "Reave" is settlement.
+      Place square "the square" is room within reave outdoors.
+      Place lane "the back lane" is room within reave outdoors.
+      Place moor "the moor" is room outdoors.
+      Place horn "the Horn" is building within reave.
+      Place taproom "the taproom" is room within horn.
+      Passage door "the door" is door between square and taproom.
+      Passage hatch "the cellar hatch" is door between lane and taproom.
+      Passage out "the moor road" is road between square and moor taking 1 hour.
+      Passage back "the sheep track" is road between moor and lane taking 1 hour.
+      Company party "You" of 1 at square.
+      Goal false.`, { horizon: [] });
+    const into = () => ChoiceList.ways(ScreenModel.build(t.campaign).exits).choices.map(c => c.label)
+      .filter(l => /Into/.test(l));
+    expect(into()).toEqual(['Into the Horn']);
+    await t.play('To the moor', 'To the back lane');
+    expect(into()).toEqual(['Into the Horn by the cellar hatch']);
+  });
   // A way off a road, told by how far out of a town it leaves it, to fields named for the town too: the town once
   // ("Take the road, half an hour out of Rainhaven to open fields south of Rainhaven": M21's own play).
   it('names a town once where the way off a road and the stretch it comes to are both named for it', async () => {

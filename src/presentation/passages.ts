@@ -111,10 +111,17 @@ export class Passages {
       .filter(e => !Spatial.ancestry(this.entities, origin).some(o => o.id === e.id));
     return transition === 'enter' ? crossed.at(-1) : crossed[0];
   }
-  // How many ways lead into an enclosure from outside it, of all the world's ways, known or not (read once for a
-  // world's places and ways: WaysInto).
-  private ways(enclosure: string): number {
-    return new Set(WaysInto.of(this.relations('connects'), EntityIndex.of(this.world.module.entities), enclosure)).size;
+  // Whether more ways than one lead into an enclosure from outside it (WaysInto), each from a place the company has
+  // been in, or could step to from here (from): one out of a place it knows nothing of had told on itself in the row's
+  // words ("Into the Stone Horn by the door", to one who knew of no other way), and had the story whose way it was
+  // made before the first frame (OR-12160).
+  private several(enclosure: string, from: ReadonlySet<string>): boolean {
+    const connects = this.relations('connects'), index = EntityIndex.of(this.world.module.entities);
+    if (new Set(WaysInto.of(connects, index, enclosure)).size < 2) { return false; }
+    const ends = WaysInto.ends(connects), held = index.held(enclosure);
+    const known = [...from].filter(id => !held.has(id)).flatMap(id => ends.get(id) ?? [])
+      .filter(c => from.has(c.args[1]!) && !held.has(c.args[1]!) && held.has(c.args[2]!));
+    return new Set(known.map(c => c.args[0])).size > 1;
   }
   private inside(id: string, enclosure: string): boolean {
     return Spatial.ancestry(this.entities, id).some(e => e.id === enclosure);
@@ -167,17 +174,20 @@ export class Passages {
         ...prior?.oneWay ? { oneWay: true } : {}, ...prior?.unmarked ? { unmarked: true } : {},
         ...prior?.keyed ? { keyed: true } : {} });
     }
-    return [...merged.values()].map(k => this.row(here, k, grouped.get(k.destination)?.acts ?? [], options.visited))
+    const from = new Set([here, ...options.visited, ...merged.keys()]);
+    return [...merged.values()].map(k => this.row(here, k, grouped.get(k.destination)?.acts ?? [],
+      { visited: options.visited, from }))
       .sort((a, b) => Number(!!a.blocked) - Number(!!b.blocked) || Passages.order(a) - Passages.order(b)
         || a.destination.name.localeCompare(b.destination.name));
   }
-  private row(here: string, k: Known, acts: Act[], visited: Set<string>): ExitRow {
+  private row(here: string, k: Known, acts: Act[], { visited, from }: { visited: Set<string>; from: Set<string> }):
+    ExitRow {
     const transition = k.mode && k.mode !== 'walk' ? k.mode : this.transition(here, k.destination);
     const scope = this.scope(here, k.destination, transition);
     // An enclosure entered by more than one way (the Strongrooms, through the black wall and up the drowned city's
     // drain) is entered by the way's own name.
     const entered = transition === 'enter' && k.way ? this.crossed(here, k.destination, transition) : undefined;
-    const several = !!entered && this.ways(entered.id) > 1;
+    const several = !!entered && this.several(entered.id, from);
     const area = Spatial.ancestry(this.entities, here).find(e => ['settlement', 'site'].includes(e.space!.kind));
     const local = !!area && Spatial.ancestry(this.entities, k.destination).some(e => e.id === area.id);
     const crosses = this.crosses(here, k.destination, transition);
