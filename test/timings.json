@@ -2950,6 +2950,7 @@
     "test/small/company-begun.test.ts": 1231,
     "test/small/sheet-facts.test.ts": 683,
     "test/small/spectrum-unkept.test.ts": 570,
-    "test/small/where-told.test.ts": 650
+    "test/small/where-told.test.ts": 650,
+    "test/small/both-dresses.test.ts": 770
   }
 }
