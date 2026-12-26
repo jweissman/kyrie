@@ -88,3 +88,15 @@ Feature: Voices and dialogue
       head on one side and has no room for what they are; and a caption across the painting's foot, far from what is
       said and over the likeness's hands. Where and when are no longer said in a talk: the aside has them
     When: M22-beta, Game
+
+  @DN-05 @P2 @requirement
+  Scenario: An authored greeting is a sentence or two, its prices, history and rumours in questions
+    Wanted: Greetings in a sentence or two, with their prices, history and rumours moved into named questions (the audit's §5)
+    Status: open (19 Nov, audit): the voice table's greetings are each a sentence or two (data/voice/greet.json, none over two); open: the authored greetings of the town templates and modules (`Greets` in Kyr) carrying prices, history and rumours, not yet censused or moved into named questions (BL-10's template half)
+    When: M22
+
+  @OR-9502 @P2 @direction
+  Scenario: The language has sonority: no longer flat, heavy and harsh
+    Wanted: The language's mouthfeel: harsh and flat, heavy, without sonority or radiance (the owner: "interminably, insufferably dull"); the owner's running sample begins "Then stand where the ladder lands." | the owner, 21 December (asks/2026-12-16-dialogue-and-review2.md)
+    Status: open (21 Dec): direction (editorial): a rewrite of the dialogue waits on dialogue modelled as conversation (OR-9500); the sample kept on this row
+    When: M22-beta, World

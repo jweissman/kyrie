@@ -18,6 +18,20 @@ const stair = `
   Observe stair_dark at stair as sound when benighted(party) "Your foot finds the edge of a ledge. Far below, water drips into water.".
   Goal false.`;
 const sentences = (t: string) => Typography.curl(t).match(/[^.!?]+[.!?]+/g)?.map(s => s.trim()) ?? [];
+// A sentence that a thing's state and a sign that teaches both say, in one room, is told once, with neither cut by hand
+// (OR-404, the Weather Drove).
+describe('a thing and a sign with the same words', () => {
+  it('are told once, and the sign still teaches', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.
+      Entity broken_known: fact "The gate is broken.".
+      Thing gate "the gate" at yard { State broken "The gate hangs from one hinge.". State whole "The gate is whole.". }
+      Observe hinge at yard of gate when state(gate, broken) "The gate hangs from one hinge." teaches broken_known.
+      Goal false.`, { horizon: ['probing'] });
+    const told = [...t.screen.observed.map(o => o.text), ...t.screen.things.flatMap(x => x.says ?? [])];
+    expect(told).toEqual(['The gate hangs from one hinge.']);
+    expect(t.leaf.situation.filter(s => s.includes('hangs from one hinge'))).toHaveLength(1);
+  });
+});
 describe('the stair in the dark', () => {
   it('tells each of its sentences once', async () => {
     const t = await Tiny.start(stair, { horizon: ['belongings'] });

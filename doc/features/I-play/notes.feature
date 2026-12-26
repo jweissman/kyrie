@@ -72,3 +72,9 @@ Feature: Notes, journal and recap
     Spec: test/features/interface/your-encyclopedia.pin.test.ts
     In: Interface › Your notes, your encyclopedia
     Test: draws them as the encyclopedia's cards, with no row of the page's own but the book's
+
+  @NP-21 @P2 @requirement
+  Scenario: The Notes and the Story project one record, or are ruled two with what keeps them agreeing
+    Wanted: The Notes and the Story are two records (the Story's entries, the Notes' facts) joined only by the act's time: one record both project, or the ruling that two are right with what keeps them agreeing (split from NP-03, 20 November)
+    Status: open (20 Nov)
+    When: M22, lead

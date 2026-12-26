@@ -5514,6 +5514,54 @@
    "was": "defect",
    "pri": "P3",
    "why": "26 Dec, triage (DR-466): the hex view's data, wanted by OR-9204; nothing told today is untrue for the want of it."
+  },
+  "OR-9203": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): filed as a direction by its own words, designed with OR-9204 and OR-9205."
+  },
+  "OA-06": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): what each leg brings is told, and a leg stops only for what asks something of the company; what is left is a telling to add."
+  },
+  "OR-773": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a spec that is wanted; no receipt was found wrong."
+  },
+  "NM-15": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): the plan has its ways up and down; the kinds of room were never claimed."
+  },
+  "NP-21": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): how the record is kept; no act was found told differently in the two (test/small/deed-and-note)."
+  },
+  "DN-05": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a rewrite the audit asked for, the voice table's half done; no contract is broken by a longer greeting."
+  },
+  "OR-9502": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): filed as a direction, editorial, that waits on dialogue modelled as conversation (OR-9500)."
+  },
+  "OR-11232": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a reading that was never made; each line it finds is then a defect of its own."
   }
  },
  "blockedBy": {
@@ -5529,11 +5577,8 @@
   "R11-02": "AP-03",
   "BO-11": "AP-03",
   "OR-137": "AX-04",
-  "OR-23": "OR-2402",
   "OR-127": "AX-04",
   "OR-145": "AX-05",
-  "OR-182": "AX-05",
-  "CO-03": "OR-310",
   "WD-12": "OR-310",
   "BO-12": "OR-310",
   "OR-454": "OR-442",
@@ -5549,14 +5594,11 @@
   "OA-14": "OR-442",
   "CP-04": "OR-442",
   "OR-46": "OR-442",
-  "WD-17": "OR-310",
   "US-04": "OR-310",
   "PL-31": "AP-03",
   "AP-11": "AP-03",
   "OR-533": "OR-741",
   "AP-13": "OR-741",
-  "R7-04": "OR-741",
-  "NM-07": "OR-741",
   "NP-19": "OR-743",
   "NP-18": "OR-743",
   "PL-29": "OR-743",
