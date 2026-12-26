@@ -2902,6 +2902,7 @@
     "test/small/bar-said-again.test.ts": 2600,
     "test/small/gold-meanwhile.test.ts": 4200,
     "test/small/mustered-fights.test.ts": 943,
-    "test/small/landing-ci.test.ts": 764
+    "test/small/landing-ci.test.ts": 764,
+    "test/small/held-settles.test.ts": 1900
   }
 }

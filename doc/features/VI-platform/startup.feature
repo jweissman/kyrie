@@ -1079,12 +1079,13 @@ Feature: Start-up and loading
 
   @OR-11295 @P2 @requirement
   Scenario: What is not made yet is never taken for what is not there
-    Wanted: An inn charges more and a store is not restocked while a road into the town is tolled, and whoever keeps the
-      toll may be held back until neared: with them unmade, the inn must charge as if they stood there. For this one
-      relation: whether it holds, whether none does and how many do each give the answer the country made whole gives,
-      before and after they are made | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
-    Status: open (25 Dec)
-    How: a question put to what is unmade is answered by what is settled of it, or makes it, and never by its absence
+    Spec: test/small/held-settles.test.ts
+    In: what a placement held back has settled
+    Test: answers as the world installed whole does, before whoever keeps the toll is made and after
+    Status: closed (26 Dec, batch-1226a): a kit that may wait says what it has settled that others ask after
+      (KitManifest.settles), and it stands in the world from the start. On s0 to s3 the toll had been held back while
+      the towns its road joins charged the open road's price and went on being restocked. Whether the road is tolled,
+      whether by nobody and by how many each answer as the country made whole answers, before and after they are made
     When: M22-beta, Instruments
 
   @OR-11296 @P3 @direction

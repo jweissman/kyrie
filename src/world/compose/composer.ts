@@ -1,7 +1,7 @@
 import type { DeemValue } from 'deem';
 import type { BundleSource } from '../../campaign/bundle-source';
 import type { BundleRequest } from '../../campaign/module-bundle';
-import { ModuleParser } from 'kyr-lang';
+import { ModuleParser, type Call } from 'kyr-lang';
 import { Geography } from './geography';
 import type { Ledger } from './ledger';
 import type { Kit, KitModule } from './kit';
@@ -22,6 +22,8 @@ export interface Placement {
   lazy?: true | 'frame';
   // How long it waits past the first act where it lies near (KitManifest.due): a day, or 'neared'.
   due?: number | 'neared';
+  // What it has settled that stands in the world while it waits (KitManifest.settles).
+  settles?: Call[];
   // Those who tell of it (its word's tellers, KitWord), each of which may wait apart from it until the company nears
   // them: they hold no one and nothing of theirs is read but in their own inn (OR-7850).
   tellers?: string[];
@@ -56,13 +58,29 @@ export class Composer {
     const place = named[kit.manifest.claims?.[0] ?? ''];
     return { kit: kit.manifest.id, id: request.id, bindings: named, choices, entities, modules,
       ...kit.manifest.declines ? { declines: kit.manifest.declines } : {},
-      ...says && place ? { told: { place, says } } : {}, ...Composer.waits(kit), ...tellers.length ? { tellers } : {} };
+      ...says && place ? { told: { place, says } } : {}, ...Composer.waits(kit),
+      ...Composer.settled(kit, request.id, named), ...tellers.length ? { tellers } : {} };
   }
   // Whether a placement of its kit may wait, and how long where it lies near (KitManifest.lazy, KitManifest.due).
   private static waits(kit: Kit): Pick<Placement, 'lazy' | 'due'> {
     const { lazy, due } = kit.manifest;
     if (!lazy) { return {}; }
     return { lazy: lazy === 'frame' ? 'frame' : true, ...due ? { due: due === 'neared' ? due : due.day } : {} };
+  }
+  // What it settles, of its own people as they will be named once installed and of what it is bound to.
+  private static settled(kit: Kit, id: string, bindings: Record<string, string>): Pick<Placement, 'settles'> {
+    const { lazy, settles } = kit.manifest;
+    if (!lazy || !settles?.length) { return {}; }
+    return { settles: settles.map(text => {
+      const fact = ModuleParser.predicate(Composer.exports(id, text)
+        .replace(/\?(\w+)/g, (_, slot: string) => bindings[slot]!));
+      if (fact.kind !== 'call') { throw new Error(`Kit ${kit.manifest.id} settles ${text}, which is no fact`); }
+      return fact;
+    }) };
+  }
+  // $module.export, as what one of a placement's modules exports is known once installed.
+  private static exports(id: string, text: string): string {
+    return text.replace(/\$(\w+)\.(\w+)/g, (_, m: string, e: string) => Geography.id(Composer.install(id, m), e));
   }
   // A kit module's installation id: the placement's id and the module's (knot and hold make knotHold).
   static install(placement: string, module: string): string {
@@ -95,9 +113,8 @@ export class Composer {
   private establish(kit: Kit, at: { step: string; id: string; planned: Plan; entities: Record<string, string> }) {
     const facts = [...kit.manifest.provides, ...(kit.manifest.claims ?? []).map(s => `taken(?${s}, ${kit.manifest.id})`)];
     // $module.export names something one of the kit's own modules exports, as the ledger knows it once installed.
-    this.planner.establish(facts.map(text => text.replace(/@(\w+)/g, (_, n: string) => at.entities[n]!)
-      .replace(/\$(\w+)\.(\w+)/g, (_, m: string, e: string) => Geography.id(Composer.install(at.id, m), e))),
-    at.planned, { step: at.step, by: { by: `kit:${at.step}` } });
+    this.planner.establish(facts.map(text => Composer.exports(at.id, text.replace(/@(\w+)/g,
+      (_, n: string) => at.entities[n]!))), at.planned, { step: at.step, by: { by: `kit:${at.step}` } });
   }
   private request(m: KitModule, at: { kit: Kit; request: KitRequest; bindings: Record<string, string>;
     choices: Record<string, string> }): BundleRequest {

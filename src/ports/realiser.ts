@@ -1,4 +1,4 @@
-import type { VocabularyContext } from 'kyr-lang';
+import type { Call, VocabularyContext } from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import { Port } from './port';
@@ -19,10 +19,10 @@ export type ManifestEntry = BundleRequest | KitEntry;
 // (Composition.of); and what of it may wait until the company nears it (its kits' placements that say so: OR-7850),
 // which PendingPlacements holds back as it holds a scenario's; word: a teller of one held apart from it; frame: one
 // that waits only through the first frame (LazyUnit.frame); due: how long one near waits past the first act
-// (LazyUnit.due)
+// (LazyUnit.due); settles: what it has settled that stands in the world meanwhile (LazyUnit.settles)
 export interface Realised {
   modules: BundleRequest[];
-  lazy?: { id: string; modules: string[]; word?: true; frame?: true; due?: number | 'neared' }[];
+  lazy?: { id: string; modules: string[]; word?: true; frame?: true; due?: number | 'neared'; settles?: Call[] }[];
 }
 export interface RealiseAt { seed: string; source: BundleSource; vocabulary: VocabularyContext }
 export interface RealiserDomain {

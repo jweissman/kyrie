@@ -6,7 +6,7 @@ import { OverlayBundleSource } from './overlay-bundle-source';
 import { Crossing } from './crossing';
 import { CampaignTick, type Happening } from './campaign-tick';
 import { FictionalTime } from '../time/fictional-time';
-import { EntityIndex, Spatial } from 'kyr-lang';
+import { EntityIndex, Spatial, type Call } from 'kyr-lang';
 import { Costs } from '../costs';
 
 // What a world's manifest offers to hold back (written by the world assembler for a placement whose scenario says it
@@ -17,7 +17,11 @@ import { Costs } from '../costs';
 // scenario keeps installed from the first command on wherever the company begins (ScenarioManifest.lazy 'frame').
 // due: the day its first hook in a first town may fire (ScenarioManifest.due, KitManifest.due), or 'neared', none
 // (see Due): see PendingPlacement.due.
-export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true; frame?: true; due?: Due }
+// settles: what it has settled that the rest of the world asks after while it waits (KitManifest.settles): it stands in
+// the world from the start, as the world installed whole has it, so that what is not made yet is never taken for what
+// is not there (an inn on a tolled road charging as if the road were open: OR-11295).
+export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true; frame?: true; due?: Due;
+  settles?: readonly Call[] }
 // How long a placement nearer than `apart` is held past the first act: to the day its first hook may fire, or, where
 // none of its rules is timed (the toll-road's, the price on the raiders': each fires only where the company is),
 // 'neared': no day, until a place it binds is where the company stands or where an act offered goes (OR-9513). A
@@ -69,6 +73,8 @@ export class PendingPlacements {
     at: { source: BundleSource; path: string; start?: string; frame?: boolean }): Promise<PendingPlacement[]> {
     const held = this.fit(campaign, units, modules, { start: at.start, ...at.frame ? { apart: 0 } : {} });
     if (held.some(h => this.isSoon(h))) { this.assembled = at.source; }
+    const settled = held.flatMap(h => h.unit.settles ?? []);
+    if (settled.length) { campaign.commitWorld(campaign.world.apply(settled.map(call => ({ kind: 'assert', call })))); }
     return Promise.all(held.map(async ({ unit, requests, places, far }) => ({ id: unit.id, places,
       ...this.isSoon({ unit, far }) ? unit.due !== undefined ? { due: unit.due } : { soon: true as const } : {},
       requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),

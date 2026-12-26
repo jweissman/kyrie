@@ -92,7 +92,8 @@ export class Composition {
     const lazy = placements.flatMap(p => p.lazy === 'frame' ? [{ id: p.id, frame: true as const,
       modules: p.modules.map(m => m.id).filter(id => !p.tellers?.includes(id)), ...Composition.due(p) },
     ...this.tellers(p)]
-      : p.lazy ? [{ id: p.id, modules: p.modules.map(m => m.id), ...Composition.due(p) }] : this.tellers(p));
+      : p.lazy ? [{ id: p.id, modules: p.modules.map(m => m.id), ...Composition.due(p),
+        ...p.settles ? { settles: p.settles } : {} }] : this.tellers(p));
     return lazy.length ? { lazy } : {};
   }
   private static due(p: Placement): { due?: number | 'neared' } { return p.due !== undefined ? { due: p.due } : {}; }

@@ -51,6 +51,11 @@ export interface KitManifest {
   // timed and each fires only where the company is, 'neared' (OR-9513). Said only where it is so: the oracle holds the
   // record.
   due?: { day: number } | 'neared';
+  // What a placement held back has settled that others ask after before its modules are in, in the vocabulary of the
+  // world (`tolls($keepers.keepers, ?post)`, its module's people by the module's own names for them): who tolls a road
+  // is asked by the price of a meal in the towns it joins, whether whoever keeps the toll is made or not. It stands
+  // from the world's start (OR-11295).
+  settles?: string[];
 }
 export interface Kit { path: string; manifest: KitManifest; tables: Record<string, DeemValue> }
 
