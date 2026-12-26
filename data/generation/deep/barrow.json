@@ -122,7 +122,7 @@
           "known": "The captain is waiting, sword out. A night was long enough to think over what you said you were after."
         } },
       { "species": "zombie", "count": 2, "label": "the burned men", "role": "two zombies", "temperament": "territorial" },
-      { "species": "spider", "count": 2, "label": "the grave-spiders", "role": "two spiders", "temperament": "territorial", "variations": ["springing"] }
+      { "species": "spider/pit", "count": 2, "label": "the grave-spiders", "role": "two spiders", "temperament": "territorial", "variations": ["springing"] }
     ] },
     { "depth": 1, "groups": [
       { "species": "hound/skeletal", "count": 1, "label": "the great hound", "role": "the king's own hound, knitted of bones bigger than a horse's", "temperament": "territorial", "heard": "Claws click on the stone in {room}, to and fro, with a great weight on them.", "variations": ["great"] },
