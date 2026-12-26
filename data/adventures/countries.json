@@ -1165,6 +1165,24 @@
    "heard": "West, up on the fell, the drove road ends at Seethe: a bath-house on a hot spring, one long roof with a brick wall through it and a door to each side. The Rì's succession is open as the Ash advances. Maud Veale says the bath-house wall is older than every claimant.",
    "skyline": "a long roof smoking at both ends, high on a black-walled fell",
    "far": "a bath-house on a hot spring is one roof with a wall through the middle of it",
+   "after": {
+    "talk": "The drovers down from the west say that Seethe is hot at one end and cold at the other, as it should be, and that the two keepers have been heard speaking.",
+    "told": "{keeper} hears you out about the two wheels. 'Through a hatch,' {keeper} says. 'Thirty-one years, and it was the price of lye.' {keeper} goes and has a word with the cook, whom {keeper} has not spoken to since the spring.",
+    "by": {
+     "step": {
+      "talk": "The drovers down from the west say a man was let die on the step at Seethe, and that it was not the first.",
+      "told": "{keeper} hears you out about the man on the step. 'And there were lamps lit,' {keeper} says. 'On both sides.' That night the door is left on the latch."
+     },
+     "cold": {
+      "talk": "The drovers down from the west say the bath-house at Seethe is cold from end to end, and up for sale.",
+      "told": "{keeper} hears you out about the spring. 'Each of them only wanted what the other had,' {keeper} says, and pulls the shutter to."
+     },
+     "door": {
+      "talk": "The drovers down from the west say there is a hole in the wall at Seethe, and two old women shouting through it about a curtain.",
+      "told": "{keeper} hears you out about the maul and the bricked arch. 'And what did they say?' {keeper} asks. You say that each told the other she had got old. {keeper} laughs until it is necessary to sit down."
+     }
+    }
+   },
    "eponym": true,
    "lead": {
     "seen": "A drover on {heart} smells of sulphur and hot stone. He has come down the drove road from Seethe.",
@@ -1234,6 +1252,16 @@
    "heard": "Out past the point lies Palla on Lantana Cay, a village on stilts round a bay. At the end of the dry its gourd goes up to the falls to bring the rains, and this year it has not gone. The Rì's succession is open as the Ash advances. Oyelle Marre will not promise a rain the gourd has not brought.",
    "skyline": "white houses on stilts round a green bay, and a coaster at anchor off the point",
    "far": "a village on stilts waits on its rains, and the gourd that brings them has not gone up to the falls",
+   "after": {
+    "talk": "The coasters are sailing again. It has rained on Palla, and they say there that a stranger carried the gourd.",
+    "told": "{keeper} hears you out about the falls and the stone. 'It would have rained,' {keeper} says. 'I would not have told her so either.'",
+    "by": {
+     "hers": {
+      "talk": "The coasters are sailing again. It has rained on Palla, and Oyelle Marre came down the hill on two people's arms to pour the gourd herself.",
+      "told": "{keeper} hears you out about Oyelle and the goat-track. 'Fifty-one,' {keeper} says, and laughs. 'She will be sitting by her door next year, waiting to be fetched.'"
+     }
+    }
+   },
    "lead": {
     "seen": "A coaster's boy sits on the shrine's step with an empty gourd in his lap, waiting for rain.",
     "ask": "priest",
@@ -1301,6 +1329,24 @@
    "heard": "North at Tarrow Lip a bridge of plaited grass crosses the Gape to Ketter. This spring it came out nine paces short of the far bank. The Rì's succession is open as the Ash advances. Pipit Anstey says the wedding will not wait for the court.",
    "skyline": "a long green hill beyond a gorge, and a thread of bridge that stops short of it",
    "far": "a grass-rope bridge over a gorge came out short of the far bank this spring",
+   "after": {
+    "talk": "The bridge at Tarrow Lip is down, and the village on the far side has gone with the hill it stood on. The carters do not like to say how many were on it.",
+    "told": "{keeper} hears you out about the Gape. 'And somebody there knew,' {keeper} says, and says nothing else until you have drunk up.",
+    "by": {
+     "torn": {
+      "talk": "The carters say a pinwright nailed Ketter's hill to the near bank, and it tore. The long road round the Gape is full of people with their beds on their backs.",
+      "told": "{keeper} hears you out about the nine pins. 'He had done one before, I suppose,' {keeper} says. 'They always have.'"
+     },
+     "ride": {
+      "talk": "The carters say that Ketter has gone down to the sea, hill and church and all, with its people on it, and has sent back for rope.",
+      "told": "{keeper} hears you out about the hill that walks. 'And they stayed on it,' {keeper} says, and looks out of the window at the nearest hill for some time."
+     },
+     "crossed": {
+      "talk": "The carters say every house at Tarrow Lip has a family from Ketter in it, and the hill they came off is gone.",
+      "told": "{keeper} hears you out about the hand-line, and the hundred and forty who came over by it. 'And the cows?' {keeper} asks. You say that the cows came last."
+     }
+    }
+   },
    "lead": {
     "seen": "A plait of dry grass hangs on the shrine's door, tied in a wedding knot.",
     "ask": "priest",
@@ -1334,6 +1380,20 @@
    "heard": "East at the head of a sea-loch lies Tolt, whose tide-mill has stood still eleven days with a whale calf in its race. The Rì's succession is open as the Ash advances. Mabet says no gauger may boil the whale calf before the mill has its wheel back.",
    "skyline": "a long grey sea-loch shut by a bar of pale sand, and a great mill-wheel standing still",
    "far": "a whale calf is wedged in a tide-mill's race at the head of a sea-loch",
+   "after": {
+    "talk": "The carts from the loch road come with flour again. The wheel at Tolt is turning, the carters say, and the calf went out over the bar on the night tide.",
+    "told": "{keeper} hears you out about the calf and the tide. 'Eleven days,' {keeper} says, 'and he only wanted lifting.' {keeper} sets a loaf on the bar. 'That is Tolt flour. Have the end of it.'",
+    "by": {
+     "boiled": {
+      "talk": "The carts from the loch road come with flour again. They boiled the calf on the hard at Tolt, the carters say, and the herring have left the loch.",
+      "told": "{keeper} hears you out about the copper on the hard. 'So we have the flour,' {keeper} says, and does not cut the loaf."
+     },
+     "lost": {
+      "talk": "The wheel at Tolt turns again, the carters say, and there is a long mound in the meadow there that nobody will graze.",
+      "told": "{keeper} hears you out about the calf. 'Somebody went, at any rate,' {keeper} says."
+     }
+    }
+   },
    "eponym": true,
    "lead": {
     "seen": "A dray stands at the trough on {heart} with a copper on it, big enough to boil a cow in.",
@@ -1763,6 +1823,20 @@
    "heard": "South lies Haywad, which the Sellow Wood walks through once in thirty-one years, going round whatever stands still and through whatever moves. Its Marshal hires strangers to hold its doorways. The Rì's succession is open as the Ash advances.",
    "skyline": "a dark wood standing very close behind a village, as if it had come to the door",
    "far": "a wood gets up and walks through a village once in thirty-one years, and the village stands still to let it by",
+   "after": {
+    "talk": "The wood has been through Haywad and lain down at the mere, the carters say, and the south road is a mile wide where it went.",
+    "told": "{keeper} hears you out about the doorways and the woman with the bundle. 'Thirty-one years,' {keeper} says, 'and she went with a comb and two clean shirts.' {keeper} asks how it is done, the standing still, and tries it, for about a breath.",
+    "by": {
+     "both": {
+      "talk": "The wood has been through Haywad, the carters say, and the village wants a new Marshal: the old one went off with it, on her daughter's arm.",
+      "told": "{keeper} hears you out about Edda Wendle and the branch like a gangway. 'At sixty-six,' {keeper} says. 'On that knee.' And then: 'Good.'"
+     },
+     "stayed": {
+      "talk": "The wood has been through Haywad, the carters say. It asked for one of its own back, and she told it no.",
+      "told": "{keeper} hears you out about Tibyl Sellow, and the oldest of the wood waiting at her step. 'And then it only went,' {keeper} says. {keeper} looks at the door a while, and props it open."
+     }
+    }
+   },
    "eponym": true,
    "lead": {
     "seen": "A pedlar on {heart} sells seedlings in a bread-crock. Each has four leaves, all facing one way.",
