@@ -2899,6 +2899,7 @@
     "test/small/held-walk.test.ts": 4174,
     "test/small/aim-again.test.ts": 4800,
     "test/small/bar-said-again.test.ts": 2600,
-    "test/small/gold-meanwhile.test.ts": 4200
+    "test/small/gold-meanwhile.test.ts": 4200,
+    "test/small/mustered-fights.test.ts": 943
   }
 }
