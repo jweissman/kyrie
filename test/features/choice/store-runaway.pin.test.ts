@@ -13,6 +13,9 @@ import { RunnerFind } from '../../support/runner-find';
 // days, the merchant lays poison, and she is gone.
 const job = 'region__s1_u_runaway_job';
 const said = (s: Said) => s.scene.lines.join(' ');
+// The way there, never the aim offered with no other followed, whose words name the shop too ("Resolve to tell Falkor
+// at Falkor's herb-shop", offered once the girl is dealt with, before work that leads out of the country: OR-11676).
+const shop = /^To Falkor's herb-shop/;
 class Store {
   static async start() {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'kite', '--origin', 'wanderer',
@@ -34,7 +37,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     const { journey: j, r } = await Store.start();
     let s = await Store.walk(r, r.said() as Said, /^(To|Out to) the market/, /^Read the notice/);
     expect(said(s)).toContain('Something is eating the grain in the old corn-store at night.');
-    s = await Store.walk(r, s, /herb-shop/, /^Falkor: what is at the grain$/);
+    s = await Store.walk(r, s, shop, /^Falkor: what is at the grain$/);
     // What she asks, and by when: two days, or poison under the grain (the axe of 29 November cut it to one turn).
     expect(said(s)).toMatch(/Rid me of it in two days, or I lay poison/);
     const given = Store.fork(j);
@@ -48,7 +51,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     // Where she is sent: to the shrine, or up to the merchant.
     const handed = Store.fork(j);
     s = await Store.walk(r, s, /^Send the girl to Carmine/, /^To the corn-store cellar/, /^Up to the old corn-store/,
-      /herb-shop/, /^Tell Falkor a runaway child ate the grain/);
+      shop, /^Tell Falkor a runaway child ate the grain/);
     expect(said(s)).toMatch(/A child\. On my corn, all winter/);
     // Kept, she tells what she saw below: the letters on the drain's keystone, the vault's way.
     s = await Store.walk(r, s, /^(To|Out to) the market/, /^To the shrine/,
@@ -66,7 +69,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     expect(said(h)).toMatch(/Back at the mill\. You did what you were paid for/);
     // The bounty is asked by its short title, or, too long for one, by Falkor's plain talk, which asks it whole
     // (OR-802).
-    h = await Store.walk(handed.r, h, /herb-shop/,
+    h = await Store.walk(handed.r, h, shop,
       /^(Ask Falkor for the ten coin|Falkor: the ten coin|Talk to Falkor$)/);
     expect(handed.journey.holds('region__s1_u_paid', job)).toBe(true);
     expect([j, handed.journey].map(x => x.campaign.events.some(e => e.combat.some(c => c.type === 'attack'))))
