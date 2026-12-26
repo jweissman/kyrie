@@ -27,9 +27,12 @@ export class HealthPace {
   }
   // The registers as they are and as they were (the record in full and its archive, until 28 December).
   static readonly registers = [...RegisterTickets.history, 'doc/features'];
-  // Each id's first day in the registers' history, in one pass of git's log (about two seconds).
+  // Each id's first day in the registers' history, in one pass of git's log (about two seconds here). Room is given for
+  // the texts each change is built from: a fresh clone keeps the buglist's thousands of versions as changes on one
+  // another, and with git's own small store each was built again from its first.
   static filings(root: string): Map<string, string> {
-    const log = spawnSync('git', ['log', '--reverse', '--format=@%as', '--unified=0', '-p', '--', ...this.registers],
+    const log = spawnSync('git', ['-c', 'core.deltaBaseCacheLimit=1g', 'log', '--reverse', '--format=@%as', '--unified=0',
+      '-p', '--', ...this.registers],
       { cwd: root, encoding: 'utf8', maxBuffer: 1 << 30 }).stdout ?? '';
     const first = new Map<string, string>();
     let day = '';
