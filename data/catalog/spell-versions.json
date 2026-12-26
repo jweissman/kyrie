@@ -1,4 +1,5 @@
 {
+  "create_darkness_arcane": {"from": "create_darkness", "list": "Sor/Wiz", "level": 2},
   "greater_teleport_travel": {"from": "greater_teleport", "list": "Travel", "level": 7, "domain": "travel"},
   "mend_object_divine": {"from": "mend_object", "list": "Clr", "level": 0, "domain": "magic"},
   "magic_weapon_divine": {"from": "magic_weapon", "list": "Clr", "level": 1, "domain": "war"},

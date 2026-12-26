@@ -37,7 +37,7 @@ export class SpellVersions {
       version.effects = version.effects.map(e => {
         if (!e.save) { return e; }
         const d = e.save.difficulty;
-        if (d.kind !== 'deem') { throw new Error(`Fixed save DC for ${version.name}`); }
+        if (d.kind === 'literal') { return e; } // A hazard like falling rock has the same DC on every list.
         return { ...e, save: { ...e.save, difficulty: { ...d, expression: this.dc(d.expression, from, to) } } };
       });
     }

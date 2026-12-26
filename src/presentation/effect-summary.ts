@@ -1,3 +1,4 @@
+import { Conditions } from '../ports/conditions';
 import { WeaponMagic } from '../rules/weapon-magic';
 import type { Area, ArenaAbility, Effect } from 'kyr-lang';
 import { Positions } from '../rules/positions';
@@ -10,6 +11,7 @@ export class EffectSummary {
     return !!(ability.world && ability.spell) || !!ability.spell?.sustain || !!ability.spell?.zoneDuration
       || ability.effects.some(e =>
         (e.kind === 'remove' && e.dispel === 'greater') || e.targetHitDice?.casterMinus !== undefined ||
+        (e.kind === 'apply' && (Conditions.of(e.status)?.strike || Conditions.of(e.status)?.interposes)) ||
         WeaponMagic.binds(e) || e.group || 'against' in e || 'survive' in e || 'escape' in e || e.targetWithoutRace);
   }
   // Whom an area catches where it is aimed (see Positions).

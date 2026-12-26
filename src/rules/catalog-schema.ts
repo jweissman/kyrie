@@ -46,6 +46,9 @@ export interface Condition {
   // Its holder is braced until their own next turn: a heavy blow gathered against them is turned (HeavyBlow).
   braces?: true;
   // Personal actions while the initiative order stands still, or a reserve of spell levels to turn.
+  // A ward answers a melee hit. A hand follows one opponent, keeping its caster's identity.
+  interposes?: true;
+  strike?: { when: 'melee-hit' | 'grapple'; damageType: string; amount: Amount };
   privateTime?: true; turnSpells?: true; weaponEnhancement?: true; spellResistance?: true;
   singleAction?: true; seesImages?: true; counters?: string;
   // What each point of the amount it was laid with adds (see ConditionAmount: Ray of Enfeeblement's Strength −1).

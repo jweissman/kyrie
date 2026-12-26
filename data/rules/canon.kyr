@@ -42,7 +42,7 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
       and canCast(caster, greater_teleport) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival).
     Resolve invoke(greater_teleport, caster, arrival).
-    Result "You arrive at {arrival} with a crack.".
+    Result "You reach {arrival}.".
   }
   Action greater_teleport_travel(actor: group, caster: member, arrival: place, site: place) "Have {caster} pray for Greater Teleport to {arrival}" {
     Time 1 minute.
@@ -50,11 +50,11 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
       and canCast(caster, greater_teleport_travel) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival).
     Resolve invoke(greater_teleport_travel, caster, arrival).
-    Result "You arrive at {arrival} with a crack.".
+    Result "You reach {arrival}.".
   }
   Action name_sanctuary(actor: group, caster: member, site: place) "Have {caster} name {site} as sanctuary" {
     Time 1 minute.
-    Description "Replace your previous sanctuary for Word of Recall.".
+    Description "Replace your sanctuary for Word of Recall.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
       and canCast(caster, word_of_recall) and settled(site) and not closed(site) and not sanctuaryOf(caster, site)
       and samePlane(site, site).

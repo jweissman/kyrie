@@ -1,11 +1,42 @@
 # Spell studies and the SRD lists
 
 Each of the eight schools and eighteen domains teaches three spells per level, cantrips included.
-The 780 places in data/catalog/spell-studies.json draw on 379 spells. Of those, 258 come from Orsino
-and 229 have an SRD comparison. The groups overlap. The first spell can fill the specialist's first
+The 780 places in data/catalog/spell-studies.json draw on 382 spells. Of those, 254 come from Orsino
+and 235 have an SRD comparison. The groups overlap. The first spell can fill the specialist's first
 pick at that level. The other studies lead the list of lessons on advancement. Where a domain lacks a
 cantrip of its own, the first study supplies it. The test in test/spell-studies.test.ts checks each
 lesson against the spells a seventeenth-level caster knows or can learn.
+
+## Evocation
+
+A caster can take three evocations at each level. The first spell heads the lessons.
+The other two give different reasons to prepare a slot. At level zero the school teaches
+all its cantrips. The table lists three examples.
+
+| Level | Lessons | Choice in play |
+| --- | --- | --- |
+| 0 | Flare, Ray of Frost, Dancing Lights | Dazzle, deal cold damage or light the way. |
+| 1 | Magic Missile, Burning Hands, Shocking Grasp | Guaranteed aim, a cone or a touch. |
+| 2 | Scorching Ray, Shatter, Create Darkness | Aim several rays, break a device or conceal a rank. |
+| 3 | Lightning Bolt, Fireball, Daylight | Strike a line, hit a cluster or lift darkness from a companion. |
+| 4 | Ice Storm, Shout, Fire Shield | Strike through a strong save, deafen a cone or punish melee hits. |
+| 5 | Cone of Cold, Chaos Bolt, Interposing Hand | Sweep a cone, risk a random damage type or screen one foe. |
+| 6 | Freezing Sphere, Chain Lightning, Gravity Crush | Burst with cold, arc between foes or strike with force. |
+| 7 | Delayed Blast Fireball, Prismatic Spray, Earthquake | Burn a rank, risk a random ray or knock creatures down. |
+| 8 | Sunburst, Polar Ray, Greater Shout | Blind a rank, freeze one foe or stun a cone. |
+| 9 | Meteor Swarm, Death Wave, Crushing Hand | Spread the impacts, strike every enemy or keep after one foe. |
+
+Chaos Bolt, Gravity Crush and Death Wave come from Orsino. Earthquake uses Earth 7 and combines
+cave-in damage with the open-ground knockdown. The two Reflex saves stay at DC 15 on both lists.
+Darkness follows the recipients in one rank. Daylight removes it from the chosen ally, leaving
+Blur untouched. Fire Shield uses the warm form, including spell resistance on retaliation. It omits
+reach, emitted light and full protection on a successful cold save.
+
+The hands keep one opponent throughout the fight or until they expire or are dispelled. Interposing
+Hand gives the caster cover against that opponent. Crushing Hand rolls contact and an opposed grapple
+on each turn of its target. The defender adds level and Strength modifier. A successful hold deals
+2d6+12 force damage. The hand has no separate body, redirect, restraint or push. The damage comparison
+reads the dice for one successful trigger. The tests in test/evocation.test.ts exercise the trigger.
 
 ## Changes to the draw (OR-9875)
 
@@ -24,7 +55,7 @@ fifth slot, available at level nine. test/small/raise-afield.test.ts checks both
 
 ## Reading the comparison
 
-The 281 spell entries in the concordance cover 213 distinct SRD records. Both traditions can teach a spell.
+The 285 spell entries in the concordance cover 216 distinct SRD records. Both traditions can teach a spell.
 The comparison uses the wizard or cleric level where available. For 41 local adaptations
 test/srd-spell-structure.test.ts also checks the named alternative list. Those rows still fail the
 class-list comparison. The remaining catalog has no such match. The duration comparison samples
@@ -51,10 +82,11 @@ several rules. The report drops mapped titles from each task automatically. The 
 use the same groups, for example `path:route`.
 
 The clouds took the unmapped count from 401 to 398 of 605. Six field spells took it to 392.
-Of these, 306 appear on the wizard or cleric lists, 66 at level seven or higher on either list.
-The other 86 appear only on other lists. The field scan flags no missing rule for 132, yet the text
-can still require new behaviour. Of the 213 mapped titles, 80 still fall short on resolution,
-26 pass the measured fields and 107 also have play evidence. These checks cannot certify every
+Fire Shield, Interposing Hand and Crushing Hand took it to 389.
+Of these, 303 appear on the wizard or cleric lists, 65 at level seven or higher on either list.
+The other 86 appear only on other lists. The field scan flags no missing rule for 130, yet the text
+can still require new behaviour. Of the 216 mapped titles, 80 still fall short on resolution,
+25 pass the measured fields and 111 also have play evidence. These checks cannot certify every
 clause of a spell.
 
 The journeys in test/field-magic.test.ts use one slot for the whole company. Greater Teleport
@@ -119,7 +151,7 @@ following coverage. Count an SRD title once per list, even if its playable versi
 | --- | --- | --- |
 | 7 | 13 of 35 | 11 of 18 |
 | 8 | 13 of 35 | 6 of 17 |
-| 9 | 12 of 24 | 5 of 11 |
+| 9 | 13 of 24 | 5 of 11 |
 
 The four words now compare each creature’s Hit Dice with the actual caster level. They can catch
 friends. Aimed bursts stand in for the spread around the speaker. Banishment needs a home plane
@@ -127,9 +159,9 @@ for each creature. Energy Drain uses the same lasting drain as a wraith and omit
 saving throw. Greater Dispel Magic raises the targeted check's cap to twenty. It lacks area and
 counterspell modes. Freezing Sphere explodes at once and leaves water surfaces unchanged.
 
-Fourteen ninth-level titles across the two lists still lack a comparison. Gate, Astral Projection,
+Thirteen ninth-level titles across the two lists still lack a comparison. Gate, Astral Projection,
 Etherealness and Teleportation Circle need travel and return rules. Imprisonment, Soul Bind and
-Refuge need persistent custody or a destination. The remaining titles are Crushing Hand, Mage’s
+Refuge need persistent custody or a destination. The remaining titles are Mage’s
 Disjunction, Miracle, Prismatic Sphere, Shades, Storm of Vengeance and Wish.
 
 ## The cycles
