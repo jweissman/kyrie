@@ -66,14 +66,14 @@ export class ModuleNamespace {
       bindings.imports[e.id] ?? ((this.ruleEntities.has(e.id) || bindings.globals.includes(e.id)
         || ModuleNamespace.canonical.includes(e.type)) ? e.id : scope + e.id)]));
     // The language's receipt relation is one for every installation (WorldReceipts), its keys each installation's.
-    const shared = [...rules.relations, ...rules.measures, ...rules.queries].map(f => f.name)
-      .concat(WorldReceipts.relation);
+    const shared = new Set([...rules.relations, ...rules.measures, ...rules.queries].map(f => f.name));
+    shared.add(WorldReceipts.relation);
     // A relation or measure imported (KX-03) is the installed one its manifest binds it to; the shared rules' keep
     // their names; the rest are the installation's own.
     this.functions = Object.fromEntries([...instance.module.relations, ...instance.module.measures,
       ...instance.module.queries].map(f => [f.name, this.bound(f.name)
-        ?? (shared.includes(f.name) ? f.name : scope + f.name)]));
-    this.own = new Set(Object.keys(this.functions).filter(n => !shared.includes(n) && !this.bound(n)));
+        ?? (shared.has(f.name) ? f.name : scope + f.name)]));
+    this.own = new Set(Object.keys(this.functions).filter(n => !shared.has(n) && !this.bound(n)));
     this.kinds = Object.fromEntries(instance.module.kinds.map(k => [k, rules.kinds.includes(k) ? k : scope + k]));
     for (const id of this.renamed()) { this.entities[id] = scope + id; }
     this.names = { entities: this.entities, functions: this.functions, kinds: this.kinds };
