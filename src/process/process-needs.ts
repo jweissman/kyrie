@@ -1,5 +1,5 @@
-import { type Call, type Module, type Predicate, type Query, type Wanted, type Way, Bearing, ModuleWriter,
-  QueryIndex } from 'kyr-lang';
+import { type Call, type Module, type Objective, type Predicate, type Query, type Wanted, type Way, Bearing, KyrObjectives,
+  ModuleWriter, QueryIndex } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 
@@ -13,11 +13,11 @@ export class ProcessNeeds {
   // kept, and a rule doses the child); never where the company is, nor what is in the purse, which every way and
   // every torch changes. Read once for each process of a module.
   // way: an aim is met as its condition ends (down); a situation read as one, as its incidents' come to hold (up).
-  static of(module: Module, id: string, when: Predicate, way: Way): Waited {
-    return ProcessMemo.of(module, `waits|${id}`, () => this.read(module, when, way));
+  static of(module: Module, of: Objective, way: Way): Waited {
+    return ProcessMemo.of(module, `waits|${of.id}`, () => this.read(module, of, way));
   }
-  private static read(module: Module, when: Predicate, way: Way): Waited {
-    const wanted = this.asked(module, when, way), toward = new Map<Wanted, Wanted[]>();
+  private static read(module: Module, of: Objective, way: Way): Waited {
+    const wanted = this.asked(module, of, way), toward = new Map<Wanted, Wanted[]>();
     // An aim that may end in more ways than one may end badly, and which is which is not said: what would bring one of
     // its ends about by a rule is waited on either way (the votes that carry the sale of a plot, and those against).
     const sure = way === 'up' || new Set(wanted.filter(w => w.way === 'up').map(w => w.name)).size < 2;
@@ -47,15 +47,16 @@ export class ProcessNeeds {
     const calls = [...wanted, ...toward.keys()].filter(c => !['at', 'quantity'].includes(c.name));
     return { calls, toward };
   }
-  // Its own condition, the conditions it names read through. But an aim's guard is left by its name: a condition asked
-  // beside something still to be done (`drained(party) and not lifted(grate)`) says when the aim holds, not what it is
-  // for. The guard undone, the aim is gone and nothing is done, so that is no step: the mill's grating to be lifted,
-  // the gold had gone to paying Morrow off (OR-11288).
-  private static asked(module: Module, when: Predicate, way: Way): Wanted[] {
-    const parts = this.conjuncts(when);
-    const guarded = way === 'down' && parts.some(p => p.kind === 'not');
-    return parts.flatMap(p => Bearing.asked(p, way,
-      name => guarded && p.kind !== 'not' ? undefined : this.named(module, name)));
+  // Its own condition, the conditions it names read through. But an aim's guard is left alone, named or written out: a
+  // condition asked beside something still to be done (`drained(party) and not lifted(grate)`) says when the aim holds,
+  // not what it is for. The guard undone, the aim is gone and nothing is done, so that is no step: the mill's grating to
+  // be lifted, the gold had gone to paying Morrow off (OR-11288). Where a `not` cannot tell the two apart, its author
+  // says what it is for (until …), and that is all that is read (OR-11551).
+  private static asked(module: Module, of: Objective, way: Way): Wanted[] {
+    const parts = this.conjuncts(Bearing.through(KyrObjectives.ending(of), name => this.named(module, name)));
+    const guarded = way === 'down' && !of.until && parts.some(p => p.kind === 'not');
+    return parts.filter(p => !guarded || p.kind === 'not')
+      .flatMap(p => Bearing.asked(p, way, name => this.named(module, name)));
   }
   // The conditions its module names, read through to what they say (OR-11288, OR-11559); but for what is carried, which
   // is waited on by that name (ProcessWaiting).

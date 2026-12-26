@@ -1,4 +1,5 @@
-import type { Call, Change, Module, Objective, Predicate, Value, World } from 'kyr-lang';
+import { type Call, type Change, type Module, type Objective, type Predicate, type Value, type World,
+  KyrObjectives } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
@@ -20,7 +21,7 @@ interface Maker { act: boolean; asks?: Predicate; own: ReadonlySet<string> }
 export class ProcessDays {
   // The first such hour, in watches; none where anything could end it sooner, or what waits for the hour is so.
   static of(at: Pick<ProcessSource, 'module' | 'world'>, of: Objective): number | undefined {
-    const ways = ProcessMemo.of(at.module, `days|${of.id}`, () => this.read(at.module, of.when));
+    const ways = ProcessMemo.of(at.module, `days|${of.id}`, () => this.read(at.module, KyrObjectives.ending(of)));
     if (!ways?.length || ways.some(w => w.every(x => at.world.test(x.want)))) { return undefined; }
     // Each way by the last hour it waits for; the first of the ways.
     return this.sorted(ways.flatMap(w => this.sorted(w.filter(x => !at.world.test(x.want))

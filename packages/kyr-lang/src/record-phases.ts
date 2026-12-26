@@ -10,7 +10,10 @@ export class RecordPhases {
   static lower(module: Module): Module {
     const records = new Map((module.semantic ?? []).map(r => [r.name, r]));
     if (!records.size) { return module; }
-    for (const o of module.objectives ?? []) { o.when = this.read(o.when, records); }
+    for (const o of module.objectives ?? []) {
+      o.when = this.read(o.when, records);
+      if (o.until) { o.until = this.read(o.until, records); }
+    }
     return module;
   }
   private static read(p: Predicate, records: Map<string, NonNullable<Module['semantic']>[number]>): Predicate {

@@ -491,7 +491,7 @@
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
   // The torn door is the next thing asked, in the merchant's own words (FF-06): set back, it is forgiven.
-  Objective {t}_u_door_owed when {t}_u_hasp_noted({t}_u_store_lock) and state({t}_u_store_lock, torn) and not {t}_u_docked({t}_u_store_lock) toward {t}_u_store "{{t}_merchant} will know you by the splinters. Set the corn-store's hasp back, or be docked for the door.".
+  Objective {t}_u_door_owed when {t}_u_hasp_noted({t}_u_store_lock) until not state({t}_u_store_lock, torn) or {t}_u_docked({t}_u_store_lock) toward {t}_u_store "{{t}_merchant} will know you by the splinters. Set the corn-store's hasp back, or be docked for the door.".
   Rule {t}_u_door_mended when {t}_u_hasp_noted({t}_u_store_lock) and state({t}_u_store_lock, open) and together({t}_merchant, party) and not {t}_u_mended({t}_u_store_lock)
     says "{{t}_merchant} has been to look at the corn-store door. 'New bolts,' {{t}_merchant} says, and nods once." {
     Assert {t}_u_mended({t}_u_store_lock).
@@ -837,7 +837,7 @@
   Objective {t}_u_spiders_job_eggs when {t}_u_done({t}_u_spiders_job) and knows(party, {t}_u_spiders_eggs) and state({t}_u_eggs, hanging) and able({t}_u_mother) toward {t}_u_brood "Deal with the spiders' mother in {{t}_u_brood} behind the quarry's gallery, and burn her eggs, or the spiders will come again.".
   // With her dead, what is left is the eggs: "deal with the spiders' mother" had stood under the fight that killed her
   // (round 10, R 100).
-  Objective {t}_u_spiders_job_burn when {t}_u_done({t}_u_spiders_job) and knows(party, {t}_u_spiders_eggs) and state({t}_u_eggs, hanging) and not able({t}_u_mother) toward {t}_u_brood "Burn the spiders' eggs in {{t}_u_brood} behind the quarry's gallery, or the spiders will come again.".
+  Objective {t}_u_spiders_job_burn when {t}_u_done({t}_u_spiders_job) and knows(party, {t}_u_spiders_eggs) and not able({t}_u_mother) until not state({t}_u_eggs, hanging) toward {t}_u_brood "Burn the spiders' eggs in {{t}_u_brood} behind the quarry's gallery, or the spiders will come again.".
   Topic {t}_u_spiders_job_paid with {t}_innkeeper "Tell {{t}_innkeeper} the spiders in the old quarry are dead, and their eggs burned" when {t}_u_done({t}_u_spiders_job) and state({t}_u_eggs, burnt) and not {t}_u_halved({t}_u_spiders_job) and not {t}_u_paid({t}_u_spiders_job) once {
     Says "{{t}_innkeeper} counts out 12 coin, and sets a clay pot and a coil of good rope beside it. 'Fireman's salve, and the rope from the gate,' says {{t}_innkeeper}. 'We'll not want it now.'".
     On discuss { Increase quantity(actor, gold) by 12. Give fireproof_salve to actor. Give rope to actor. Assert {t}_u_paid({t}_u_spiders_job). Retract knows(actor, {t}_u_spiders_job). }
@@ -1132,7 +1132,7 @@
     On success { Decrease quantity(actor, gold) by 10. Assert tolerates({t}_u_keeper, actor). Retract warned({t}_u_keeper, actor). Retract assails({t}_u_keeper, actor). }
     Result "You lay the coins at its feet and say the words off the page. Its head follows the coins down. Then it sits, the way an old man sits.".
   }
-  Objective {t}_u_vault_sought when knows(party, {t}_u_vault_found) and able({t}_u_keeper) and not tolerates({t}_u_keeper, party) toward {t}_u_vault "Something keeps {{t}_u_vault} under the undercroft.".
+  Objective {t}_u_vault_sought when knows(party, {t}_u_vault_found) until not able({t}_u_keeper) or tolerates({t}_u_keeper, party) toward {t}_u_vault "Something keeps {{t}_u_vault} under the undercroft.".
 --- hand sellsword 1
   // Someone on the green who would come along (the owner, 19 November, AT-08: in the very first space, in general,
   // someone recruitable; the first choices, companions or alone). Its own draw (keyed), so no other draw moves. Each

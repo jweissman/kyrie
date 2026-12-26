@@ -104,7 +104,7 @@ Module halcyon "Tethys: The Ship That Answered" {
 
   // One aim at a time, each led to its next step from the first frame (OR-8620): the outpost's had stood from the start
   // with its way shut by the clamp, and nothing led to lifting it.
-  Objective clamped when state(shuttle, clamped) and not knows(party, okafor_timers) and not asked(party) toward malvane "Get Malvane's clamp off your shuttle's hatch.".
+  Objective clamped when not knows(party, okafor_timers) and not asked(party) until not state(shuttle, clamped) toward malvane "Get Malvane's clamp off your shuttle's hatch.".
   Objective word when state(shuttle, clamped) and not knows(party, okafor_timers) and asked(party) toward ops "Ask Chief Okafor, in operations, about the Gloriana.".
   Objective bargain when state(shuttle, clamped) and knows(party, okafor_timers) toward malvane "Tell Malvane what Okafor told you.".
   Objective outpost when knows(party, outpost_dark) and not state(shuttle, clamped) and not knows(party, relay_found) toward lab "Find out why the survey outpost on Tethys IV went silent.".

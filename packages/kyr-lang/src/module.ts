@@ -138,7 +138,8 @@ export type ObservationView = { part: 'sight'; bearing: string; reach: string; s
 // there and to nothing else its words name (see Stakes.named).
 // route: where a way toward it leads until the company is there or at what it is toward (toward crypt by yard: the
 // churchyard is gone to, and the crypt under it found from there).
-export interface Objective { id: string; when: Predicate; text: string; toward?: string[]; route?: string }
+// until: what it is for, where its author says; its condition holds that it is not so yet.
+export interface Objective { id: string; when: Predicate; until?: Predicate; text: string; toward?: string[]; route?: string }
 // A role while something holds; whole, what they are called instead of their name and role ("Known as").
 export interface Person { role?: string; roles?: { role: string; when: Predicate; whole?: boolean }[];
   // Set where it stands as a device (Device turret.), not met as a creature of a kind (Species wolf.): a claim the

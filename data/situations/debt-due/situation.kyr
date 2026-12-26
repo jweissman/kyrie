@@ -125,7 +125,7 @@ Module debt_due "A debt come due" {
   // ── What the company is after ────────────────────────────────────────────────────────────────────────────────────
   Objective due_settle when knows(party, terms_known) and not deaf(party) and not dueSettled(party) toward collector "{collector} has come for {piece}. Talk her into forgiving the debt, or settle it.".
   Objective due_promise when deaf(party) and not promised(keeper) and state(piece_set, set) and not dueSettled(party) toward keeper "{collector} will not forgive the debt. Ask {keeper} to swear the measures honest without {piece}.".
-  Objective due_prise when promised(keeper) and state(piece_set, set) and not dueSettled(party) toward piece_set "{keeper} has sworn the measures. Prise {piece} out for {collector}.".
+  Objective due_prise when promised(keeper) until not state(piece_set, set) or dueSettled(party) toward piece_set "{keeper} has sworn the measures. Prise {piece} out for {collector}.".
   Objective due_give when state(piece_set, loose) and at(collector, green) toward collector "Give {piece} to {collector}.".
   Goal forgave(party) or bought(party) or debt_kept(party).
 }

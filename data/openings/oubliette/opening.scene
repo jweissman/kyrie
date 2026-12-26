@@ -288,6 +288,7 @@ Morrow is before you: (at(captain, yard) and at(you, yard)) or (at(captain, cell
 Morrow is alive: not dead(captain)
 Morrow is dead: dead(captain)
 Morrow is not routed: not routed(captain)
+Morrow is routed: routed(captain)
 Morrow is gone: not holds(captain, yard)
 the mill is free of Morrow: not holds(captain, yard)
 Morrow's side is broken: routed(captain) or routed(riders) or dead(captain)
@@ -343,6 +344,7 @@ you are let out: knows(captain, ban) and not captured(captain, you) and at(you, 
 // The ways out.
 you slipped out: done(slip_out_by_the_wheel_slot_to_the_ford) or done(walk_out_by_the_ford_gate)
 the wheel-slot is untried: not done(slip_out_by_the_wheel_slot_to_the_ford) and not witnessed(captain, flight)
+the wheel-slot is tried: done(slip_out_by_the_wheel_slot_to_the_ford) or witnessed(captain, flight)
 Morrow has not seen you on the wheel: not witnessed(captain, flight)
 you are on the road below the mill: at(you, road) and not at(you, wheelpit)
 you go out at the ford gate: at(you, road) and not at(you, yard)
@@ -380,33 +382,33 @@ MILL HELD: The mill at the ford (at the pit)
 ---
 ## Aims
 o_dark: Pitch dark. Make a light.; when the pit is dark and you are in the pit and you hold no more than three matches and the draught still stands
-o_morrow: Morrow stands over the only way out. Hear his price.; when Morrow is at the grate and you are in the pit and the grate still holds and you are not caged
-o_out: Kell has the key. Ask Wenna how to get out.; when the pit is lit and Wenna is at the grille and Morrow is not at the grate and you are in the pit and you have yet to hear Wenna's plan and Kell is on the grate and the grate still holds and you are not caged
-o_ruse: Bank the fire, and take Kell as he comes down.; when you know Wenna's plan and the ruse is untried and Kell is not on the ladder and the grate still holds and Kell is on the grate and you are in the pit and you are not caged; toward the pit grate
+o_morrow: Morrow stands over the only way out. Hear his price.; when Morrow is at the grate and you are in the pit and the grate still holds and you are not caged; until Morrow is not at the grate
+o_out: Kell has the key. Ask Wenna how to get out.; when the pit is lit and Wenna is at the grille and Morrow is not at the grate and you are in the pit and Kell is on the grate and the grate still holds and you are not caged; until you know Wenna's plan
+o_ruse: Bank the fire, and take Kell as he comes down.; when you know Wenna's plan and the grate still holds and Kell is on the grate and you are in the pit and you are not caged; until Kell is on the ladder or Kell knows the ruse; toward the pit grate
 o_kell: Take Kell as he steps off the ladder.; when Kell is on the ladder and the ruse is untried
-o_drain: The drain goes out under the wall.; when Kell knows the ruse and the grate is bolted and you are in the pit and you are out of the wheel-pit and you are not caged; toward the wheelpit
-o_pit: Up the ladder, through the grate.; when the grate is forced and you have yet to see the cellar and you are not caged; toward the cellar
+o_drain: The drain goes out under the wall.; when Kell knows the ruse and the grate is bolted and you are in the pit and you are not caged; until you are in the wheel-pit; toward the wheelpit
+o_pit: Up the ladder, through the grate.; when the grate is forced and you are not caged; until you have seen the cellar; toward the cellar
 o_hide: Morrow is on his way down. Hide.; when Morrow is on his way and he has yet to come down and you are in the cellar and you have never taken his word and the grate is forced; toward the cellar
 o_still: Lie still.; when you lie hidden and you are in the cellar
 o_gear: Fetch your gear from the cellar.; when you are out of the pit and your gear lies in the heap and the heap is not yet gathered and you are in the mill; toward the cellar
-o_miller: Cut Aled Hale loose from his wheel-shaft.; when you have seen the cellar and Aled is roped in the cellar and you are in the mill and the company has room and you are not caged; toward Aled
-o_up: Shut the sluice, past the loft.; when what you came for lies under the race and the race has yet to stop and you are in the mill and you are not caged and you have yet to see the grinding floor; toward the stones
-o_loft: Shut the sluice, past the loft.; when what you came for lies under the race and the race has yet to stop and you are in the mill and you are not caged and you have seen the grinding floor and you have yet to see the loft; toward the loft
-o_bank: Shut the sluice, past the loft.; when what you came for lies under the race and the race has yet to stop and you are in the mill and you are not caged and you have seen the grinding floor and you have seen the loft; toward the bank
-o_girl: Get Wenna out from under the wheel.; when you have seen the cellar and you have yet to see the wheel-pit and Wenna is under it and the race has yet to stop; toward the wheelpit
+o_miller: Cut Aled Hale loose from his wheel-shaft.; when you have seen the cellar and Aled is roped in the cellar and you are in the mill and the company has room and you are not caged; until Aled is free; toward Aled
+o_up: Shut the sluice, past the loft.; when what you came for lies under the race and you are in the mill and you are not caged; until the race is dry or you have seen the grinding floor; toward the stones
+o_loft: Shut the sluice, past the loft.; when what you came for lies under the race and you are in the mill and you are not caged and you have seen the grinding floor; until the race is dry or you have seen the loft; toward the loft
+o_bank: Shut the sluice, past the loft.; when what you came for lies under the race and you are in the mill and you are not caged and you have seen the grinding floor and you have seen the loft; until the race is dry; toward the bank
+o_girl: Get Wenna out from under the wheel.; when you have seen the cellar and Wenna is under it; until the race is dry or you have seen the wheel-pit; toward the wheelpit
 o_wenna: The iron bar will lift Wenna's grating.; when the bar will lift it and the grating is down; toward the wheelpit
 o_rats: Drive the rats off.; when the race is dry and you are in the wheel-pit and the rats are in the wheel-pit and the rats are not dealt with; toward the race rats
 o_pen: The water is off Wenna's grating. Lift it.; when the water is off it and the grating is down; toward the wheelpit
 o_learn: Ask Kell what Morrow pays him.; when there is his pay to ask after and you have yet to learn his debt; toward Kell
 o_turn_round: The steps are roped. Go round by the ladder.; when you have business in the yard and you are in the cellar and the bell-weight hangs; toward the stones
 o_turn: Morrow can't pay his six. Say so.; when there is his debt to tell him and the debt is untold; toward the yard
-o_ask: Morrow wants the silver by noon. Ask Aled.; when you have seen the cellar and his price is still to be found and Aled has yet to tell of the silver and Aled is still alive and you are in the mill; toward Aled
+o_ask: Morrow wants the silver by noon. Ask Aled.; when you have seen the cellar and his price is still to be found and Aled is still alive and you are in the mill; until you know where the silver lies; toward Aled
 o_dig: The race is off the loose flag. Lift it.; when the silver is still his price and you know where the silver lies and the race is dry and the flag has yet to be lifted and you are in the mill; toward the wheelpit
 o_take: Take up the silver.; when the silver is still his price and the silver is dug up and you are in the mill; toward the toll-silver
-o_gate: Morrow is down below, and nobody keeps the gate. Get the Hales out.; when Morrow is in the cellar and Morrow holds the mill and the bell is quiet and you are in the yard and Aled is with you and Wenna is with you and you are not caged; toward the road
+o_gate: Morrow is down below, and nobody keeps the gate. Get the Hales out.; when Morrow is in the cellar and Morrow holds the mill and the bell is quiet and Aled is with you and Wenna is with you and you are not caged; until you are out of the yard; toward the road
 o_pay: Take Morrow his silver.; when the silver is still his price and you carry the toll-silver and the silver is unpaid and you are in the mill and the steps are no trap to you; toward the yard
-o_yard: Captain Morrow keeps the mill yard. Put him out.; when you have seen the cellar and Morrow holds the mill and you have no word of Morrow's and you are in the mill and you are not caged and Morrow is not routed; toward the yard
-o_slip: Morrow is too much for you. The wheel-slot goes out.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and you are not caged; toward the wheelpit
+o_yard: Captain Morrow keeps the mill yard. Put him out.; when you have seen the cellar and you have no word of Morrow's and you are in the mill and you are not caged; until the mill is free of Morrow or Morrow is routed; toward the yard
+o_slip: Morrow is too much for you. The wheel-slot goes out.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and Morrow is not routed and you are not caged; until the wheel-slot is tried; toward the wheelpit
 o_caged: You are bolted in. Wait it out.; when you are caged and the cage is bolted
 o_let_out: Climb out of the pit.; when you are caged and the cage is unbolted and Kell is free
 ---

@@ -10,20 +10,20 @@
 --- salvage near
   Place near "the old place" is site.
 --- salvage alone if alone
-  Objective owing_out when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) toward near "By market day you owe {creditor} {owed(loan)} coin. The nearest of the old places {keeper} told of is {near}: what is in such places could pay it.".
+  Objective owing_out when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) until owed(loan) <= 0 toward near "By market day you owe {creditor} {owed(loan)} coin. The nearest of the old places {keeper} told of is {near}: what is in such places could pay it.".
 --- salvage led unless alone
-  Objective owing_out when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and not nearSpent(party) toward near "By market day you owe {creditor} {owed(loan)} coin. The nearest of the old places {keeper} told of is {near}: what is in such places could pay it.".
+  Objective owing_out when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and not nearSpent(party) until owed(loan) <= 0 toward near "By market day you owe {creditor} {owed(loan)} coin. The nearest of the old places {keeper} told of is {near}: what is in such places could pay it.".
   Place further "the next old place" is site.
   Relation nearSpent(group).
   Rule near_spent when been(party, near) and at(party, shop) and owed(loan) > 0 and not nearSpent(party) { Assert nearSpent(party). }
 --- salvage twice if twice
-  Objective owing_further when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and nearSpent(party) toward further "By market day you owe {creditor} {owed(loan)} coin, and {near} has not paid it. The next {keeper} told of is {further}: what is in such places could pay it.".
+  Objective owing_further when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and nearSpent(party) until owed(loan) <= 0 toward further "By market day you owe {creditor} {owed(loan)} coin, and {near} has not paid it. The next {keeper} told of is {further}: what is in such places could pay it.".
 --- salvage thrice if thrice
-  Objective owing_further when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and nearSpent(party) and not furtherSpent(party) toward further "By market day you owe {creditor} {owed(loan)} coin, and {near} has not paid it. The next {keeper} told of is {further}: what is in such places could pay it.".
+  Objective owing_further when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and nearSpent(party) and not furtherSpent(party) until owed(loan) <= 0 toward further "By market day you owe {creditor} {owed(loan)} coin, and {near} has not paid it. The next {keeper} told of is {further}: what is in such places could pay it.".
   Place furthest "the last old place" is site.
   Relation furtherSpent(group).
   Rule further_spent when nearSpent(party) and been(party, further) and not within(party, further) and owed(loan) > 0 and not furtherSpent(party) { Assert furtherSpent(party). }
-  Objective owing_furthest when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and furtherSpent(party) toward furthest "By market day you owe {creditor} {owed(loan)} coin, and neither {near} nor {further} has paid it. The last {keeper} told of is {furthest}: what is in such places could pay it.".
+  Objective owing_furthest when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and furtherSpent(party) until owed(loan) <= 0 toward furthest "By market day you owe {creditor} {owed(loan)} coin, and neither {near} nor {further} has paid it. The last {keeper} told of is {furthest}: what is in such places could pay it.".
 // carry: the creditor's own trade sets the work: a load carried to the merchant of the nearest other town, and what
 // that merchant owes the creditor carried back, and the debt is square.
 --- carry

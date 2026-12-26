@@ -20,7 +20,7 @@ export class Bearing {
   static asked(p: Predicate | Value, way: Way | undefined = 'up', named: Named = Bearing.unnamed,
     beside: readonly Predicate[] = []): Wanted[] {
     switch (p.kind) {
-      case 'call': return this.through(p, way, named, beside);
+      case 'call': return this.call(p, way, named, beside);
       case 'not': return this.asked(p.value, this.turned(way), named, beside);
       case 'count': return this.asked(p.of, way, named, beside);
       case 'and': return [...this.asking(p.left, way, named, [...beside, p.right]),
@@ -32,6 +32,17 @@ export class Bearing {
       default: return [];
     }
   }
+  // A condition's not being so, its parts said apart as an author writes them (not this and not that), so that whoever
+  // reads a condition part by part reads this one too.
+  static undone(p: Predicate): Predicate {
+    switch (p.kind) {
+      case 'not': return p.value;
+      case 'or': return { kind: 'and', left: this.undone(p.left), right: this.undone(p.right) };
+      case 'compare': return { ...p, operator: Bearing.against[p.operator] };
+      default: return { kind: 'not', value: p };
+    }
+  }
+  private static readonly against = { '<': '>=', '>=': '<', '>': '<=', '<=': '>', '==': '!=', '!=': '==' } as const;
   private static both(p: { left: Predicate | Value; right: Predicate | Value }, [left, right]: (Way | undefined)[],
     named: Named, beside: readonly Predicate[]): Wanted[] {
     return [...this.asking(p.left, left, named, beside), ...this.asking(p.right, right, named, beside)];
@@ -43,13 +54,18 @@ export class Bearing {
     return way ? this.asked(p, way, named, beside)
       : this.asked(p, 'up', named, beside).map(({ way: _, ...fact }) => fact);
   }
-  private static through(c: Call, way: Way | undefined, named: Named, beside: readonly Predicate[]): Wanted[] {
+  private static call(c: Call, way: Way | undefined, named: Named, beside: readonly Predicate[]): Wanted[] {
     const q = named(c.name);
     if (!q) {
       const rest = beside.filter(b => this.shared(c, b));
       return [{ kind: c.kind, name: c.name, args: [...c.args], ...way ? { way } : {}, ...rest.length ? { rest } : {} }];
     }
     return this.asking(this.told(q, c), way, name => name === q.name ? undefined : named(name), beside);
+  }
+  // A condition that is a name and no more, as what the name says, however many names deep.
+  static through(p: Predicate, named: Named): Predicate {
+    const q = p.kind === 'call' ? named(p.name) : undefined;
+    return q ? this.through(this.told(q, p as Call), name => name === q.name ? undefined : named(name)) : p;
   }
   // What a query says, of what its asker asks it of. Whoever it looks for itself is its own, and not one its asker
   // looks for by the same letter: `healer(?w) and helped()` had become of one person.

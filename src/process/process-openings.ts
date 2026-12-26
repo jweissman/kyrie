@@ -1,4 +1,4 @@
-import type { Module, Objective, Operator, Predicate } from 'kyr-lang';
+import { type Module, type Objective, type Operator, type Predicate, KyrObjectives } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
@@ -75,7 +75,7 @@ export class ProcessOpenings {
   }
   // What a process wants to come about: what would end it, and all that a rule or an act making that so asks for.
   private static wants(module: Module, of: Objective): Predicate[] {
-    const ends = ProcessNeeds.conjuncts(of.when).flatMap(p => p.kind === 'not' ? [p.value] : []);
+    const ends = ProcessNeeds.conjuncts(KyrObjectives.ending(of)).flatMap(p => p.kind === 'not' ? [p.value] : []);
     const by = [...(module.rules ?? []).map(r => ({ when: r.when, made: r.effects })),
       ...module.actions.map(a => ({ when: a.requires, made: a.success }))];
     return [...ends, ...by.filter(x => x.made.some(c => c.kind === 'assert'

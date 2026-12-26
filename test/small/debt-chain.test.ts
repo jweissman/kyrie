@@ -12,9 +12,9 @@ describe('the debt\'s chain', () => {
   it('goes on to the last old place, once the next is been to and left', () => {
     const kyr = chain({ near: 1, further: 1, furthest: 1 });
     const told = 'and knows(party, told) and';
-    expect(kyr).toContain(`${told} nearSpent(party) and not furtherSpent(party) toward further`);
+    expect(kyr).toContain(`${told} nearSpent(party) and not furtherSpent(party) until owed(loan) <= 0 toward further`);
     expect(kyr).toContain('Rule further_spent when nearSpent(party) and been(party, further) and not within(party, further)');
-    expect(kyr).toContain(`${told} furtherSpent(party) toward furthest`);
+    expect(kyr).toContain(`${told} furtherSpent(party) until owed(loan) <= 0 toward furthest`);
   });
   it('stops where fewer were told of', () => {
     expect(chain({ near: 1, further: 1 })).not.toContain('furtherSpent');

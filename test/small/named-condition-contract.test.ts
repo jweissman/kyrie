@@ -13,7 +13,8 @@ import { PlayerView } from '../../src/presentation/player-view';
 //   but it names nobody, and an act is a step toward it only where the one that act is of answers all the rest of it:
 //   Ann, a healer, once sworn; never Ned, who is none. Where any of several would do, each is a step.
 // And asked beside something still to be done, any of them is the aim's guard: when it holds, not its end.
-// Each case left failing is wrong in today's engine, for the reason given over it, and names its row.
+// Each case left failing is wrong in today's engine, for the reason given over it, and names its row. An aim whose
+// author says its end (until …) is read by that alone.
 const aims = {
   hangingWritten: 'state(rail, hanging)', hangingNamed: 'hanging()', hangingAsked: 'hangs(rail)',
   helpWritten: 'not (sworn(?w, party) and healer(?w))', helpNamed: 'not helped()',
@@ -21,6 +22,8 @@ const aims = {
   besideWritten: 'state(rail, hanging) and memberOf(?m, party)', besideNamed: 'hangingBeside()',
   signalWritten: 'not rung(gate)', signalNamed: 'not answered(gate)',
   guardWritten: 'state(rail, hanging) and not lit(leads)', guardNamed: 'hanging() and not lit(leads)',
+  endSaid: 'not lit(leads) until not state(rail, hanging)', endNamed: 'not lit(leads) until not hanging()',
+  endEither: 'state(rail, hanging) until rung(gate) or lit(leads)',
 };
 const gatehouse = `
   Place gate "the gate" is settlement.
@@ -107,9 +110,28 @@ describe('asked beside something still to be done', () => {
   it('is no step undone, by its name', async () => {
     expect(await steps('guardNamed')).toEqual(['Light the beacon']);
   }, 30000);
-  // Every part of the aim's condition is waited on to end, whichever of them it is for.
-  it.failing('nor written out (OR-11551)', async () => {
+  it('nor written out (OR-11551)', async () => {
     expect(await steps('guardWritten')).toEqual(['Light the beacon']);
+  }, 30000);
+});
+// Where a `not` is the guard, and what is asked beside it is the end, no reading of the two can tell: the author's own
+// word does (Objective … when … until …), and it is held while the one holds and the other does not.
+describe('its end said by its author (OR-11551)', () => {
+  it('is what is waited on, and nothing beside it, written out or by its name', async () => {
+    expect(await steps('endSaid')).toEqual(['Cut the three down from the rail']);
+    expect(await steps('endNamed')).toEqual(['Cut the three down from the rail']);
+  }, 30000);
+  it('and either of two ends is', async () => {
+    expect(await steps('endEither')).toEqual(['Light the beacon']);
+    const t = await page();
+    expect(Processes.of(t.campaign, when(t, 'endEither')).waitsOn.calls.map(c => `${c.way} ${c.name}`))
+      .toEqual(expect.arrayContaining(['up t__rung', 'up t__lit']));
+  }, 30000);
+  it('is over as its end comes, and lapses as what it stood on goes', async () => {
+    const t = await start();
+    expect(open(t, 'endSaid', 'endEither')).toEqual([true, true]);
+    await t.play('Light the beacon');
+    expect(open(t, 'endSaid', 'endEither')).toEqual([false, false]);
   }, 30000);
 });
 describe('of a thing its asker names', () => {
