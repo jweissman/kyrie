@@ -6,7 +6,7 @@ import { Voice } from '../../src/narrative/voice';
 // A stranger takes the company by what is seen of it (OR-11380: of twenty-two lives stood before the same people, not
 // one had been greeted by what it is), and nobody greets it twice in the same words.
 const world = (more = '') => `
-  Place green "the green" is room at 0, 0 outdoors.
+  Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
   Person finnan "Finnan" at green { Role "an innkeeper". Ancestry dwarf. Peaceable. Pronouns he. Manner grim. }
   Person wend "Wend" at green { Role "a hayward". Ancestry human. Peaceable. Pronouns she. Manner grim. }

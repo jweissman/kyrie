@@ -4,8 +4,8 @@ import { Tiny } from '../support/tiny';
 // Each calling has a way past some kind of band that no other has (OR-11383), a row of one table: offered with its
 // odds to whoever is of the calling and before the kind it works on, and leaving the place other than it was.
 const kyr = (sort: string, band: string) => `
-  Place hall "the hall" is room at 0, 0.
-  Place den "the den" is room at 1, 0.
+  Place hall "the hall" is room.
+  Place den "the den" is room.
   Passage arch "the arch" is doorway between hall and den taking 1 minute.
   Company party "You" of 1 at hall.
   ${band}
@@ -41,13 +41,13 @@ class Way {
 describe('a calling\'s own way past a band', () => {
   it('is offered to that calling alone, by the kind of band it is, one row and in the lie\'s place', async () => {
     // One world to a calling: a kind of band in each of three rooms, one beyond another.
-    const rooms = Object.entries(bands).map(([sort, band], i) => `Place ${sort} "the ${sort} room" is room at ${i + 1}, 0.
+    const rooms = Object.entries(bands).map(([sort, band], i) => `Place ${sort} "the ${sort} room" is room.
       Passage to_${sort} "a way" is doorway between ${Object.keys(bands)[i - 1] ?? 'hall'} and ${sort} taking 1 minute.
       ${band.replace('Person gang', `Person g_${sort}`).replace('at den', `at ${sort}`)}
       Initially Assert bandSort(g_${sort}, sort_${sort}).`).join('\n');
     const had: Record<string, string[]> = {};
     for (const classId of callings) {
-      const t = await Tiny.start(`Place hall "the hall" is room at 0, 0. Company party "You" of 1 at hall. ${rooms} Goal false.`,
+      const t = await Tiny.start(`Place hall "the hall" is room. Company party "You" of 1 at hall. ${rooms} Goal false.`,
         { horizon: ['inhabitants'], party: [{ name: 'Aud', raceId: 'human', classId, level: 2 }] });
       const go = (to: string) => t.perform(t.session.campaign.offered()
         .find(o => o.id.startsWith('go(') && o.id.endsWith(`,t__${to})`))!.id);

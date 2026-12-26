@@ -6,9 +6,9 @@ import { Tiny } from '../support/tiny';
 // What one calling notices that no other does (OR-11385): the band next door, whose own way past it is the easier for
 // it; and a thing wrong under a town's roof, which whoever keeps the house is the better for being shown.
 const den = `
-  Place hall "the hall" is room at 0, 0.
-  Place den "the den" is room at 1, 0.
-  Place stair "the stair" is room at 0, 1.
+  Place hall "the hall" is room.
+  Place den "the den" is room.
+  Place stair "the stair" is room.
   Passage foot "the foot of the stair" is doorway between stair and hall taking 1 minute.
   Passage arch "the arch" is doorway between hall and den taking 1 minute.
   Company party "You" of 1 at stair.
@@ -16,9 +16,9 @@ const den = `
   Initially Assert bandSort(gang, sort_beast). Goal false.`;
 const houses = `
   Place town "Ley" is settlement.
-  Place lane "the lane" is room within town at 0, 0 outdoors.
-  ${[['inn', 'inn_talk', 'Finnan'], ['shop', 'shop_talk', 'Wat'], ['shrine', 'shrine_talk', 'Mel']].map(([id, talk, name], i) => `
-  Place ${id} "the ${id}" is room within town at ${i + 1}, 0 indoors.
+  Place lane "the lane" is room within town outdoors.
+  ${[['inn', 'inn_talk', 'Finnan'], ['shop', 'shop_talk', 'Wat'], ['shrine', 'shrine_talk', 'Mel']].map(([id, talk, name]) => `
+  Place ${id} "the ${id}" is room within town indoors.
   Passage to_${id} "the door" is doorway between lane and ${id} taking 1 minute.
   Person k_${id} "${name}" at ${id} { Role "a keeper". Peaceable. Pronouns she. Sells lamp_oil for 3 coin from 6. }
   Initially Assert hearsTalk(k_${id}, town, ${talk}).`).join('')}

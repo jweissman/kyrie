@@ -13,8 +13,8 @@ class Tie {
     const past = Overlays.catalog[id]!, lines = OldTies.write(past.contact!.text, OldTies.wants[past.kind]!, turns).split('\n');
     const own = lines.filter(l => !/^(Module|\}| {2}(Entity|Place|Goal) )/.test(l)).join('\n').replaceAll('keeper', 'finnan');
     const t = await Tiny.start(`
-      Place lane "the lane" is room at 0, 0 outdoors.
-      Place room "the house" is room at 1, 0 indoors.
+      Place lane "the lane" is room outdoors.
+      Place room "the house" is room indoors.
       Passage door "the door" is doorway between lane and room taking 1 minute.
       Company party "You" of 1 at lane.
       Person finnan "Finnan" at room { Role "an innkeeper". Peaceable. Pronouns he. }

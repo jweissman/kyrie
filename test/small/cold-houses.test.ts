@@ -16,8 +16,8 @@ class Cold {
     const talk = role === 'innkeeper' ? 'inn_talk' : 'shop_talk';
     const rules = ModuleSource.text(ModuleSource.written(() => ColdHouses.write(role, nature, { k: 'finnan', room: 'house' })));
     const t = await Tiny.start(`
-      Place lane "the lane" is room at 0, 0 outdoors.
-      Place house "the house" is room at 1, 0 indoors.
+      Place lane "the lane" is room outdoors.
+      Place house "the house" is room indoors.
       Passage door "the door" is doorway between lane and house taking 1 minute.
       Company party "You" of 1 at lane.
       Person finnan "Finnan" at house { Role "a keeper". Peaceable. Pronouns he. Sells lamp_oil for 1 coin from 6.
