@@ -202,7 +202,7 @@ mostly drawing the country and composing the campaign. Read the numbers, never q
   [doc/architecture/health.json](../architecture/health.json));
 - `bun scripts/performance/start-stages.ts [--kept|--countries|--title|--frame] [--runs n]` times a start's stages here;
 - `bun scripts/performance/rooms.ts [--world s0]` times rooms of the play service opened from one country: each
-  opened, its first command, its memory, and each taken up by a new process.
+  opened, what they hold on disk, the first command and those after it, its memory, and each taken up by a new process.
 - `bun run performance` writes the map of costs by layer.
 
 Beta's targets ([BRIEF.md](../architecture/mission-22/beta/BRIEF.md)): input acknowledged within 100 ms; a browser

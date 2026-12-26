@@ -47,7 +47,7 @@ export class PlayRecord {
     delete visible.kept;
     delete visible.broken;
     if (said.moment === 'fight') { return visible; }
-    const { offer, led } = said, { elapsed, minutes } = runner.session.campaign.state;
+    const { offer, led } = said, { elapsed, minutes } = runner.session.campaign;
     const lenses = offer.lenses && Object.fromEntries(Object.entries(offer.lenses).map(([k, rows]) =>
       [k, rows.map(PlayRecord.row)]));
     return { ...visible, clock: FictionalTime.at(elapsed, minutes), offer: { ...offer,
