@@ -200,16 +200,10 @@
 @media (max-width: 899px), (orientation: portrait) { .fight .sides > .field { display: contents; } }
 /* More of the field or the telling below than is in view: its foot fades (see Scrolled). */
 .fight .sides > :is(.field, .beat)[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }
-/* The telling over the rows (OR-8024) says so as a told column does (rest.css; Scrolled.whole), never by a mask, which
+/* The telling over the rows (OR-8024) says so as a told column does (foundations.css), never by a mask, which
    fades its backing too and had let a bright sky under the older blows (OR-10332): a line is shown whole or not at all,
    under a band of the telling's own dark as tall as the line it would cut, with the sign that it goes on, at its foot
    and at its head (OR-11491: the newest blow's second line had stood half cut at 1280 by 800). */
-.fight .telling > .beat[data-more]::after, .fight .telling > .beat[data-above]::before { content: ''; position: sticky;
-  z-index: 1; display: block; pointer-events: none; background: var(--sign) no-repeat 50% calc(100% - 3px) var(--ground); }
-.fight .telling > .beat[data-more]::after { bottom: calc(-1 * var(--pad-foot, 0px)); height: var(--cut-foot, 14px);
-  margin: calc(-1 * var(--cut-foot, 14px)) 0 0; }
-.fight .telling > .beat[data-above]::before { top: calc(-1 * var(--pad-head, 0px)); height: var(--cut-head, 14px);
-  margin: 0 0 calc(-1 * var(--cut-head, 14px)); transform: scaleY(-1); }
 @media (min-width: 900px) and (orientation: landscape) {
   .fight.fight:where(.page-frame) { display: grid; column-gap: 0; }
   .fight > .slot > .status { grid-column: 1; grid-row: 1; }
@@ -412,12 +406,19 @@
   .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; height: 100px;
     padding-top: 4px;
     flex: none; flex-flow: column nowrap; justify-content: flex-end; align-items: stretch; overflow: hidden; }
-  /* What is new scrolls within the turn's fixed region, from the company's own act (FightStage.useRead, OR-10872), what
-     goes on under a fade at its foot; read on, or once the fight is over, what came before under a fade at its head, as
-     the wide log fades: the rows under it never move. */
-  .fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  .fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 8px); }
-  .fight .turn .fresh[data-more]:not([data-above]) { mask-image: linear-gradient(0deg, transparent, #000 8px); }
+  /* What is new scrolls within the turn's fixed region, from the company's own act (FightStage.useRead, OR-10872), the
+     rows under it never moving. A line that would be cut at its foot, or at its head once it is read on, is not shown
+     (Scrolled): a fade had gone through the middle of one ("The zombie's claws catch Naivara"). The telling's sign
+     stands beside the words, in a margin of their own, the region being two lines tall and neither to spare for it. */
+  .fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; --sign-tall: 0;
+    padding-right: 20px; }
+  .fight .turn .fresh > :first-child { margin-top: 0; }
+  .fight .turn .fresh:is([data-more], [data-above]) { --head: 0px; --foot: 0px; --up: none; --down: none;
+    background: var(--up) no-repeat 100% 7px, var(--down) no-repeat 100% calc(100% - 7px);
+    mask: linear-gradient(#000, #000) no-repeat 100% 0 / 20px 100%,
+      linear-gradient(180deg, transparent var(--head), #000 0, #000 calc(100% - var(--foot)), transparent 0); }
+  .fight .turn .fresh[data-more] { --foot: var(--cut-foot, 0px); --down: var(--sign); }
+  .fight .turn .fresh[data-above] { --head: var(--cut-head, 0px); --up: var(--sign-up); }
 }
 @media (max-width: 600px) {
   .fight .hand-detail, .fight .hand-detail:not(:has(.aiming, .whom)) { display: grid; min-height: 40px; }

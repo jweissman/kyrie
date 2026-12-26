@@ -36,14 +36,16 @@ export class ZxField {
   // aimed: the fighter the lit row is aimed at, as the engine's row says it; children: the actions' own.
   static View({ grid, field, aimed, children }: { grid: ZxGrid; field: ZxFieldParts; aimed?: string;
     children: ReactNode }) {
-    const at = ZxGrids.field(grid);
+    const at = ZxGrids.field(grid), coming = field.coming ?? [], many = field.foes.length > ZxField.whole;
+    const foes = useRef<HTMLUListElement>(null);
+    Scrolled.useCue(foes, field.foes.map(f => `${f.id} ${f.means ?? ''}`).join());
     return <>
       <ZxField.Region name="foes" rect={at.foes} grid={grid}>
-        <ul className="zx-foes" aria-label="Whom you face">{field.foes.map(f => <ZxField.Foe key={f.id} foe={f}
-          aimed={aimed === f.id} />)}</ul>
+        <ul className={`zx-foes${many ? ' many' : ''}`} aria-label="Whom you face" ref={foes}>{field.foes.map(f =>
+          <ZxField.Foe key={f.id} foe={f} aimed={aimed === f.id} many={many} />)}</ul>
         {/* What is coming gives way before the foes do: it scrolls within its own room (OR-4284: at 1366 by 650 three
             banshees' intents had squeezed the foes' list out of sight). */}
-        {(field.coming ?? []).length > 0 && <ZxField.Coming lines={field.coming!} />}
+        {coming.length > 0 && <ZxField.Coming lines={coming} />}
       </ZxField.Region>
       <ZxField.Region name="actions" rect={at.actions} grid={grid}>{children}</ZxField.Region>
       <ZxField.Region name="log" rect={at.log} grid={grid}><ZxField.Log lines={field.log} /></ZxField.Region>
@@ -67,7 +69,7 @@ export class ZxField {
   }
   // A foe: the cell that says it acts, its name and numbers; under them its bar and its conditions. Lit (ink and paper
   // swapped, nothing moved) where the lit row is aimed at it.
-  private static Foe({ foe, aimed }: { foe: ZxFoe; aimed: boolean }) {
+  private static Foe({ foe, aimed, many }: { foe: ZxFoe; aimed: boolean; many: boolean }) {
     const ref = useRef<HTMLLIElement>(null);
     useLayoutEffect(() => { if (aimed) { ref.current?.scrollIntoView?.({ block: 'nearest' }); } }, [aimed]);
     // Struck: its sprite in inverse a moment, and what it cost rising over the sprite (never over its words).
@@ -76,7 +78,8 @@ export class ZxField {
     return <li ref={ref} className={`zx-foe${aimed ? ' lit' : ''}${foe.down ? ' down' : ''}${foe.acting ? ' acting' : ''}${
       foe.sprite ? ' sprited' : ''}`} data-foe={foe.id} {...aimed ? { 'aria-current': true } : {}}>
       {foe.sprite && <span className="zx-foe-sprite" aria-hidden="true">
-        <ZxSprite.View src={foe.sprite} inverse={aimed !== hit} {...foe.down ? { down: true } : {}} />
+        <ZxSprite.View src={foe.sprite} inverse={aimed !== hit} {...foe.down ? { down: true } : {}}
+          {...many ? { size: ZxField.small } : {}} />
         {rose >= 0 && foe.struck && <span className="zx-hit" data-step={rose}
           style={{ transform: `translateY(-${rose * 0.25}em)` }}>-{foe.struck.amount}</span>}</span>}
       <span className="zx-foe-turn" aria-hidden="true">{foe.acting ? '>' : ''}</span>
@@ -87,6 +90,10 @@ export class ZxField {
       {foe.means && <span className="zx-foe-means">{foe.means}</span>}
     </li>;
   }
+  // How many foes are drawn at their whole size; where there are more each is drawn smaller, in the same proportions
+  // (three cells by three and a half: spectrum.css), so that what they mean to do has room under them (OR-11631).
+  static readonly whole = 3;
+  static readonly small: [number, number] = [24, 28];
   // What someone is under, in a line of words, a count never parted from the name it counts.
   static marks(marks: readonly string[]): string {
     return marks.map(m => m.replace(/ (\d+)$/, '\u00a0$1')).join(', ');

@@ -63,16 +63,16 @@
 .zx-now { margin: 0 0 1em; }
 .zx-now:last-child { margin-bottom: 0; }
 /* A line is drawn whole or not at all (Scrolled.whole), and where more is told above what is shown or below it, a
-   small arrow in the dim ink says so, on the paper over the line it covers (OR-11203; the painted page's: rest.css).
+   small arrow in the dim ink says so, on the paper over the line it covers (OR-11203; the painted page's: foundations.css).
    The one at the foot lies over the words' own end and adds nothing to them: laid under them, its own height was more
    to read, and it stood on over the last line of words that had room (Morrow's question at 390 by 664). */
-:is(.zx-text, .zx-coming)[data-above]::before, :is(.zx-text, .zx-coming)[data-more]::after { position: sticky;
-  z-index: 1; display: block; box-sizing: border-box; pointer-events: none; text-align: center; line-height: 1; color: var(--zx-dim);
+:is(.zx-text, .zx-foes, .zx-coming)[data-above]::before, :is(.zx-text, .zx-foes, .zx-coming)[data-more]::after {
+  position: sticky; z-index: 1; flex: none; display: block; box-sizing: border-box; pointer-events: none; text-align: center; line-height: 1; color: var(--zx-dim);
   background: var(--zx-paper); }
-.zx-coming[data-above]::before, .zx-text[data-above]::before { content: '▲'; top: 0; height: var(--cut-head, 1.25em);
+:is(.zx-text, .zx-foes, .zx-coming)[data-above]::before { content: '▲'; top: 0; height: var(--cut-head, 1.25em);
   margin: 0 0 calc(-1 * var(--cut-head, 1.25em)); }
-.zx-coming[data-more]::after, .zx-text[data-more]::after { content: '▼'; bottom: 0; height: var(--cut-foot, 1.25em); padding-top: calc(var(--cut-foot, 1.25em) - 1em);
-  margin: calc(-1 * var(--cut-foot, 1.25em)) 0 0; }
+:is(.zx-text, .zx-foes, .zx-coming)[data-more]::after { content: '▼'; bottom: 0; height: var(--cut-foot, 1.25em);
+  padding-top: calc(var(--cut-foot, 1.25em) - 1em); margin: calc(-1 * var(--cut-foot, 1.25em)) 0 0; }
 /* At a desk the sign says the key that reads on (ZxTold.turn, OR-11919). */
 .zx:not(.phone) .zx-text[data-above]::before { content: '▲ PGUP'; }
 .zx:not(.phone) .zx-text[data-more]::after { content: '▼ PGDN'; }
@@ -115,12 +115,17 @@
   padding: calc(var(--zx-cell) / 2) 1ch; }
 .zx-foes, .zx-log { flex: 0 1 auto; min-height: 0; margin: 0; padding: 0; overflow-y: auto; scrollbar-width: none; }
 .zx-foes::-webkit-scrollbar, .zx-log::-webkit-scrollbar { display: none; }
-.zx-foes { list-style: none; display: flex; flex-direction: column; gap: 0.5em; }
+.zx-foes { --apart: .25em; list-style: none; display: flex; flex-direction: column; gap: var(--apart); }
 /* The foes whole first, what is coming in what room they leave (OR-4284). */
 .zx-foes-region .zx-foes { flex: 0 0 auto; max-height: 100%; }
 .zx-coming { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .zx-foes-region .zx-coming .zx-line + .zx-line { margin-top: 1em; }
 .zx-coming::-webkit-scrollbar { display: none; }
+/* The sign takes no gap of the rows' own (OR-11631: what four foes meant to do had ended on the upper half of a line),
+   and stands clear of the words over it. */
+.zx-foes, .zx-coming { scroll-padding: 1.25em 0; }
+.zx-foes[data-more]::after { margin-top: calc(-1 * var(--apart) - var(--cut-foot, 1.25em)); }
+.zx-foes[data-above]::before { margin-bottom: calc(-1 * var(--apart) - var(--cut-head, 1.25em)); }
 .zx-foe { flex: none; display: grid; grid-template-columns: 1ch minmax(0, 1fr) auto; column-gap: 1ch; line-height: 1.25;
   background: var(--zx-paper); }
 .zx-foe-state { grid-column: 2 / 4; display: flex; gap: 1ch; min-width: 0; }
@@ -139,6 +144,13 @@
 .zx-foe.sprited .zx-foe-means { grid-column: 3 / 5; }
 .zx-foe-sprite { grid-row: span 3; position: relative; width: 4ch; height: 4.5em; overflow: hidden; }
 .zx-sprite { display: block; width: 4ch; height: 4.5em; image-rendering: pixelated; image-rendering: crisp-edges; }
+/* Four foes or more (ZxField.whole): each drawn smaller, three cells by three and a half, one under another, the cell
+   that says who acts all that stands between its sprite and its words, so that "at Naivara, for 4 to 7" is one line of
+   the region at 1280 by 800, and there is room under them for what four together mean to do (OR-11631). */
+.zx-foes.many { --apart: 0em; }
+.zx-foes.many .zx-foe.sprited { grid-template-columns: 3ch 1ch minmax(0, 1fr) auto; column-gap: 0; min-height: 3.5em; }
+.zx-foes.many .zx-gauge-value { padding-left: 1ch; }
+.zx-foes.many :is(.zx-foe-sprite, .zx-sprite) { width: 3ch; height: 3.5em; }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
   background: var(--zx-paper); }
 .zx-hit[data-step="3"], .zx-hit[data-step="4"] { color: var(--zx-ink); }
