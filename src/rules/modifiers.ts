@@ -9,6 +9,15 @@ export interface Periodic { kind: 'damage' | 'heal'; amount: string; damageType?
 // Conditions, traits, equipment and a creature's kind all contribute through this one vocabulary.
 // Bonuses Orsino evaluates with Deem at each use may be dice ("1d4"); sums of dice are kept as one expression.
 export type Dice = number | string;
+// A reduction laid on its holder: so much off each blow, unless the attack carries a tag that passes it. And three
+// things it may say besides (the laboratory of virtues, OR-11940), which nothing in play says yet, nor the sheet tells
+// (PoolsTold):
+// - to: the kinds of harm it answers, where that is not blows alone (all: whatever comes, harm put off among it);
+// - least: what it leaves of a harm that was more. Three off and never less than one is amount 3, least 1; a cap of
+//   eight on each blow is an amount past any blow's, least 8;
+// - spentBy: harm, the amount its condition was laid with is how many harms it answers, one spent by each it takes
+//   anything from, and it ends with the last (a parry of two blows); unsaid, that amount is the points it stops.
+export interface LaidReduction { amount: number; unless?: string[]; to?: string[]; least?: number; spentBy?: 'harm' }
 export interface Modifiers {
   toHit?: number; ac?: number; evasion?: number;
   // An enhancement of its holder's natural armour (Barkskin's): its hide made harder, never beside the hide it has
@@ -44,7 +53,7 @@ export interface Modifiers {
   resist?: Record<string, number>;
   // A reduction of blows laid on its holder (the SRD's Stoneskin, 10/adamantine): that much off each, but one whose tag
   // passes it; of two reductions the better, whatever gives them (see Defenses).
-  reduces?: { amount: number; unless?: string[] };
+  reduces?: LaidReduction;
   // Orsino's flee status: a foe so marked leaves the fight when the next round begins.
   flee?: boolean;
   // Orsino's invisible: no one picks it out as the one foe they go for, unless they see the invisible (truesight).
@@ -189,6 +198,11 @@ export class ModifierSet {
     if (strange) { throw new Error(`${where}: unknown damage type ${strange}`); }
     if (m.reduces && !(Number.isSafeInteger(m.reduces.amount) && m.reduces.amount > 0)) {
       throw new Error(`${where}: a reduction is a whole number off each blow`);
+    }
+    const { least = 0, to = [], spentBy = 'harm' } = m.reduces ?? {};
+    if (!Number.isSafeInteger(least) || least < 0 || (spentBy as string) !== 'harm'
+      || to.some(type => type !== 'all' && !harms.includes(type))) {
+      throw new Error(`${where}: a reduction leaves a whole number, answers known harms and is spent by harm`);
     }
   }
 }

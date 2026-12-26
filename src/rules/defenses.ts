@@ -10,7 +10,7 @@ export type DamageSelector = string;
 export type Defense =
   | { kind: 'immunity'; to: DamageSelector[] }
   | { kind: 'resistance'; to: DamageSelector[]; amount: number | string; mode: 'flat' | 'fraction' }
-  | { kind: 'reduction'; amount: number | string; unless?: string[]; to?: DamageSelector[] }
+  | { kind: 'reduction'; amount: number | string; unless?: string[]; to?: DamageSelector[]; least?: number }
   | { kind: 'regeneration'; amount: number | string; stoppedBy?: DamageSelector[] }
   // Spell resistance: a spell that allows it falls on this one only past a caster's check (see SpellResistance).
   | { kind: 'spellResistance'; amount: number };
@@ -92,7 +92,7 @@ export class Defenses {
         .map(d => Defenses.amount((d as { amount: number | string }).amount, blow.evaluate)));
     if (flat > 0 && damage > 0) { guarded.push({ defense: 'resistance', amount: Math.min(flat, damage), to: blow.type }); }
     damage = Math.max(0, damage - flat);
-    const { reduction, typed } = Defenses.reduction(mitigation);
+    const { reduction, typed } = Defenses.reduction(mitigation, damage);
     // Orsino's untyped reduction is told as it was (the event's reduction); a typed one is named as what held.
     if (typed && reduction > 0 && damage > 0) {
       guarded.push({ defense: 'reduction', amount: Math.min(reduction, damage) });
@@ -105,19 +105,24 @@ export class Defenses {
   // over blows (by default) that a tag of the attack's passes. Reductions do not stack; the best holds (the SRD's
   // rule).
   // A reduction better than what held, which a tag passed, is said as passed (silver passed its guard).
+  // damage: what has come as far as this of the blow.
   private static reduction({ blow, modifiers, defenses, bypassed }: { blow: Blow; modifiers: Modifiers;
-    defenses: readonly Defense[]; bypassed: Guarded[] }):
+    defenses: readonly Defense[]; bypassed: Guarded[] }, damage: number):
     { reduction: number; typed: boolean } {
     let best = modifiers.damageReduction ?? 0, typed = false, passed: Guarded | undefined;
     for (const d of [...defenses, ...Defenses.laid(modifiers.reduces)]) {
       if (d.kind !== 'reduction' || !Defenses.selects(d.to, blow.type, blow.physical)) { continue; }
-      const amount = Defenses.amount(d.amount, blow.evaluate);
+      const amount = Defenses.taken(Defenses.amount(d.amount, blow.evaluate), d.least, damage);
       const by = (d.unless ?? []).find(tag => blow.tags?.includes(tag));
       if (by) { if (amount > (passed?.amount ?? 0)) { passed = { defense: 'reduction', amount, by }; } continue; }
       if (amount > best) { best = amount; typed = true; }
     }
     if (passed && passed.amount > best) { bypassed.push(passed); }
     return { reduction: best, typed };
+  }
+  // What a reduction takes of a harm: its amount, or as much of it as leaves the least it says it leaves.
+  static taken(amount: number, least: number | undefined, damage: number): number {
+    return least === undefined ? amount : Math.min(amount, Math.max(0, damage - least));
   }
   // How a defense's amount is had: a number as it is, dice thrown by the caller's stream (or their mean, without one).
   private static amount(amount: number | string, thrown?: (text: string) => number): number {

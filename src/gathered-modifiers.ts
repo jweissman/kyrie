@@ -76,7 +76,8 @@ export class GatheredModifiers {
       const statuses = Content.statuses, condition = statuses[id];
       if (!condition || !Object.hasOwn(statuses, id)) { throw new Error(`Unknown status ${id}`); }
       const reduction = condition.modifiers.reduces;
-      const left = reduction && fighter.statuses.find(s => s.id === id)?.amount;
+      // What is left of one that stops so many points is the most it can stop; one spent by the harm stops as it did.
+      const left = reduction && !reduction.spentBy ? fighter.statuses.find(s => s.id === id)?.amount : undefined;
       return reduction && left !== undefined && left < reduction.amount
         ? { ...condition.modifiers, reduces: { ...reduction, amount: left } } : condition.modifiers;
     });

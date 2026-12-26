@@ -91,7 +91,8 @@ export class KindDefenses {
       return ward && s.amount ? [{ kind: 'reduction' as const, amount: Math.min(ward, s.amount) }] : [];
     });
   }
-  // A limited ward pays only for damage actually stopped. A lesser ward or a bypass costs nothing.
+  // A limited ward pays only for damage actually stopped, by the point or by the harm (LaidReduction.spentBy). A lesser
+  // ward or a bypass costs nothing.
   private static spendReduction(target: Fighter, hit: Hit, result: Mitigated, context: EffectContext) {
     const prevented = result.guarded?.find(g => g.defense === 'reduction')?.amount;
     if (!prevented) { return; }
@@ -100,9 +101,11 @@ export class KindDefenses {
       if (!s.amount) { continue; }
       const status = Conditions.of(s.id), ward = status?.modifiers.reduces;
       const limit = missile && status?.missileWard ? status.missileWard : ward?.amount;
-      if (!limit || Math.min(limit, s.amount) !== result.reduction
+      const each = ward?.spentBy === 'harm', most = limit && (each ? limit : Math.min(limit, s.amount));
+      if (!most || Defenses.taken(most, ward?.least, result.amount + prevented) !== result.reduction
+        || (each && !Defenses.selects(ward.to, KindDefenses.met(hit.type), RuleConstants.physicalDamage))
         || ward?.unless?.some(tag => hit.tags?.includes(tag) || (context.spell && tag === 'magic'))) { continue; }
-      s.amount -= Math.min(prevented, s.amount);
+      s.amount -= each ? 1 : Math.min(prevented, s.amount);
       if (s.amount === 0) {
         s.remaining = 0;
         Effects.expire(target, x => x === s, context);
