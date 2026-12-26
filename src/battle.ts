@@ -360,13 +360,12 @@ export class Battle {
     this.order = rolls.map(r => r.id);
     this.cursor = 0;
     this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);
-    const at = this.context();
+    if (this.areas.any) { this.areas.renew(living); }
     for (const f of living) {
       // One who guards themselves guards until their own next turn (AbilityUse.standDown).
       for (const s of f.statuses.filter(c => !c.clock && !c.waits && !Effects.status(c.id).braces)) { s.remaining--; }
+      Effects.expire(f, s => !s.clock, this.context());
     }
-    if (this.areas.any) { this.areas.renew(living); }
-    for (const f of living) { Effects.expire(f, s => !s.clock, this.context()); }
     if (this.areas.any) {
       this.areas.advance(this.context(), this.rounds, this.draws, AbilityUse.effectOn);
       this.finishIfEliminated(); if (this.outcome) { return; }
@@ -443,9 +442,8 @@ export class Battle {
       }
       // A creature that loses its turn loses the blow it was winding up.
       if (actor.windup) { HeavyBlow.lose(actor, this.kit, this.context()); }
-      delete actor.channel;
-      this.history.push({ type: 'skip', turn: this.turn, actor: actor.id, ...ShakingOff.tick(actor, this.context(actor)) });
-      this.nextActor();
+      delete actor.channel; const lost = ShakingOff.tick(actor, this.context(actor));
+      this.history.push({ type: 'skip', turn: this.turn, actor: actor.id, ...lost }); this.nextActor();
     }
   }
   private finishIfEliminated() {

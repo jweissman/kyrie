@@ -53,7 +53,7 @@ export class SpellAreas {
     return fighters.filter(f => f.id !== caster && f.hp > 0 && Positions.zone(f, fighters) === zone
       && !Effects.modifiers(f).untargetable);
   }
-  // Keep continuous cover through expiry without keeping a spent ward against the next pulse.
+  // Grant the coming round just before the ordinary decrement. Spent wards expire before the next pulse.
   renew(living: Fighter[]) {
     this.active = this.active.filter(area => --area.remaining > 0);
     for (const { ability, zone, caster } of this.active) {
@@ -61,7 +61,7 @@ export class SpellAreas {
         if (e.kind !== 'apply' || e.save) { continue; }
         for (const f of this.occupants(zone, caster, living)) {
           const held = f.statuses.find(s => s.id === e.status);
-          if (held && Targeting.eligible(e, f)) { held.remaining = Math.max(1, held.remaining); }
+          if (held && Targeting.eligible(e, f)) { held.remaining = Math.max(2, held.remaining); }
         }
       }
     }
