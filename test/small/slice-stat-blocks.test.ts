@@ -52,7 +52,6 @@ const owed: Record<string, string> = {
   'automaton': 'no SRD entry (Orsino\'s automaton)',
   'wraith': 'OR-10321: the SRD wraith',
   'grey_render': 'OR-10321: the SRD gray render',
-  'spider': 'OR-10321: the SRD Medium monstrous spider, two at the portal stone',
 };
 describe('the reference slice\'s fights, by the SRD\'s stat blocks', () => {
   const kinds = Slice.kinds();

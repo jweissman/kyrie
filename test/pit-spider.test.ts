@@ -13,10 +13,11 @@ import { Expressions } from '../src/rules/expressions';
 import { Fighting } from '../src/rules/fighting';
 import { Tactics } from '../src/tactics';
 
-// The pit spider by the SRD Small monstrous spider's numbers (OR-10321): a breed of the spider, as big as a cat, alone
-// in the props of the old workings' first level. Four hit points at any rank; a bite of 1d4-2 at the SRD's +4; AC 14 as
-// Westernesse 7; saves of +2, +3 and +0; its poison a save against 10 or 1d3 off Strength (venom_weak, for a day of the
-// world's), and a watch later a second save or 1d3 more, which accrues.
+// The pit spider by the SRD Small monstrous spider's numbers (OR-10321): a breed of the spider, as big as a cat,
+// alone in the props of the old workings' first level, and two at the barrow's portal stone. Four hit points at any
+// rank; a bite of 1d4-2 at the SRD's +4; AC 14 as Westernesse 7; saves of +2, +3 and +0; its poison a save against
+// 10 or 1d3 off Strength (venom_weak, for a day of the world's), and a watch later a second save or 1d3 more, which
+// accrues.
 const c = new Content('pit-spider');
 const kinds = ['fortitude', 'reflex', 'will'];
 const sheet = (k: Creature) => {

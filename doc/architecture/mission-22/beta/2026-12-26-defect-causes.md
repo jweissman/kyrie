@@ -111,7 +111,7 @@ listed by test/small/slice-stat-blocks (`owed`, line 38): sixteen of them, fourt
 - Begun (26 December): the old workings' cave spider is the SRD's Small monstrous spider (spider/pit), held by
   test/pit-spider. The row had said the Medium. Over two hundred fights a lone thief of the first level beat the
   spider as it was 48 times in a hundred, the Medium 20 and the Small 74; and the deep's own words, as big as a cat,
-  are the Small's.
+  are the Small's. The two at the barrow's portal stone are the same breed.
 
 ## The next
 
