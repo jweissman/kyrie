@@ -1,8 +1,6 @@
 import kinds from '../../data/rules/encyclopedia-kinds.json';
 import met from '../../data/generation/scenes/wonders.json';
-import world from '../../data/generation/scenes/orsino-world.json';
-import individual from '../../data/catalog/items/wonders.json';
-import worked from '../../data/catalog/items/implements.generated.json';
+import catalogWonders from '../../data/catalog/items/wonders.json';
 import type { CanonItemReader } from './catalog';
 import type { Entry, Section } from './model';
 import { CompanyChapters } from './phb-company';
@@ -17,8 +15,10 @@ export class EncyclopediaKinds {
   static readonly relics: ReadonlySet<string> = new Set(kinds.relics);
   static readonly peoples: Readonly<Record<string, string>> = kinds.peoples;
   // Every thing of power in the catalog's wonders file: treasure, unless marked a relic.
-  static readonly powers: ReadonlySet<string> = new Set(
-    [...Object.keys(individual.items), ...Object.keys(worked.items)]);
+  static readonly powers: ReadonlySet<string> = new Set(Object.keys(catalogWonders.items));
+  static shelved(id: string | undefined, equipment: boolean): boolean {
+    return !equipment || !id?.startsWith('item:') || !this.powers.has(id.slice(5));
+  }
   private static readonly titles: Record<WonderKind, [string, string]> = {
     instrument: ['Instruments', 'an instrument'], engine: ['Engines', 'an engine'],
     phenomenon: ['Phenomena', 'a phenomenon'] };
@@ -39,17 +39,12 @@ export class EncyclopediaKinds {
     return { id: `wonder:${id}`, title: title.charAt(0).toUpperCase() + title.slice(1), status: 'kyr',
       kind: `${this.titles[k][1]}, ${w.where === 'wild' ? 'in the wild country' : 'within the old makers\' works'}`,
       seen: [w.seen], text: [w.taken], facts: [...w.sign ? [['Noticed', w.sign] as [string, string]] : [],
-        ['Approached', w.verb], ['Afterwards', w.after]], refs: this.taught(id) };
-  }
-  // The spells a wonder teaches, by their own ids: two lists' versions of one share its name (Time Stop).
-  private static taught(id: string): string[] {
-    const { effect = '' } = (world.wonders as Record<string, { effect?: string }>)[id] ?? {};
-    return [...effect.matchAll(/\bTeach (\w+) to\b/g)].map(m => `ability:${m[1]}`);
+        ['Approached', w.verb], ['Afterwards', w.after]] };
   }
   // The things of power: treasure, worn and wielded or used up, the relics among them (the owner, 28 December: "I
   // couldn't find staff of power under magic items").
   static treasure(items: CanonItemReader): Section[] {
-    const all = [...this.powers].flatMap(id => {
+    const all = Object.keys(catalogWonders.items).flatMap(id => {
       const i = items.definition(id);
       return i ? [CompanyChapters.item(id, i)] : [];
     }).sort((a, b) => a.title.localeCompare(b.title));

@@ -612,10 +612,8 @@ Module lab "The undercroft at Lowmouth" {
   Observe low_u_sheep_bell at low_taproom as fixture when not knows(party, low_u_dragon_word) "A sheep bell hangs by the hearth, its brass run like wax.".
   Entity low_u_dragon_word: fact "A drover saw a red dragon above the western road.".
   Initially Assert tellsOfFoe(low_u_dragon_word, red_dragon).
-  Topic low_u_dragon_story with low_innkeeper "Ask about the scorched sheep bell" when not knows(actor, low_u_dragon_word) once {
-    Says "'Red dragon,' says the innkeeper. 'Our drover saw the sheep run at its shadow. The fire came after.'".
-    On discuss { Assert knows(actor, low_u_dragon_word). }
-  }
+  Rule low_u_dragon_story heard at low_taproom when together(low_innkeeper, party) and toldMatter(low_innkeeper, party) and not knows(party, low_u_dragon_word)
+    says "The innkeeper lifts the scorched bell. 'Red dragon. Our drover saw the sheep run at its shadow. The fire came after.'" said by low_innkeeper teaches low_u_dragon_word { }
   Discovery low_u_glass_spares "The glass keeps the wounds its doubles give.".
   Discovery low_u_glass_lesson "The company beat its doubles in the standing glass.".
   Thing low_u_company_glass "the standing glass" at low_u_undercroft is scenery {

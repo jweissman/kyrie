@@ -1218,10 +1218,8 @@
   Observe {t}_u_sheep_bell at {innkeeperat} as fixture when not knows(party, {t}_u_dragon_word) "A sheep bell hangs by the hearth, its brass run like wax.".
   Entity {t}_u_dragon_word: fact "A drover saw a red dragon above the western road.".
   Initially Assert tellsOfFoe({t}_u_dragon_word, red_dragon).
-  Topic {t}_u_dragon_story with {t}_innkeeper "Ask about the scorched sheep bell" when not knows(actor, {t}_u_dragon_word) once {
-    Says "'Red dragon,' says the innkeeper. 'Our drover saw the sheep run at its shadow. The fire came after.'".
-    On discuss { Assert knows(actor, {t}_u_dragon_word). }
-  }
+  Rule {t}_u_dragon_story heard at {innkeeperat} when together({t}_innkeeper, party) and toldMatter({t}_innkeeper, party) and not knows(party, {t}_u_dragon_word)
+    says "The innkeeper lifts the scorched bell. 'Red dragon. Our drover saw the sheep run at its shadow. The fire came after.'" said by {t}_innkeeper teaches {t}_u_dragon_word { }
 
 --- glass
   Discovery {t}_u_glass_spares "The glass keeps the wounds its doubles give.".

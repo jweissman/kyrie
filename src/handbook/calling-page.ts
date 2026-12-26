@@ -191,7 +191,7 @@ export class CallingPage {
     return `<article class="item entry calling-page" id="${anchor}"><h3>${figure}${esc(e.title)}</h3>`
       + (own.kind ?? (e.kind ? `<p class="kind">${esc(e.kind)}</p>` : ''))
       + (epigram ? `<p class="seen epigram">${esc(epigram)}</p>` : '') + (StatBlock.html(e, esc) ?? '')
-      + `<div class="scroll"><table class="levels"><thead><tr><th>Level</th><th>Experience</th>${casts}<th>Brings</th><th>Takes</th></tr>`
+      + `<div class="scroll"><table class="levels"><caption>Advancement</caption><thead><tr><th>Level</th><th>Experience</th>${casts}<th>Brings</th><th>Takes</th></tr>`
       + `</thead><tbody>${levels}</tbody></table></div>`
       + (classId ? CallingPage.aspects(classId, e.ways ?? [], esc) : '')
       + text + parts

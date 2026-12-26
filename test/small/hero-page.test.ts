@@ -40,12 +40,14 @@ describe('the hero page', () => {
   });
   it('learns a reported opponent in a dream and keeps only its first lesson', async () => {
     const lesson = yard + 'Person low_innkeeper "the innkeeper" at yard { Role "the innkeeper". Peaceable. }'
+      + 'Topic low_innkeeper_matter with low_innkeeper "Ask for news" when not toldMatter(low_innkeeper, actor) once { '
+      + 'Says "The drover came in tonight.". On discuss { Assert toldMatter(low_innkeeper, actor). } }'
       + KyrTemplates.written(RegionUndertown.template, 'dragon', { t: 'low', innkeeperat: 'yard' });
     const game = await Tiny.start(lesson.replace('of 2', 'of 1'), { horizon: ['discovery'] }), session = game.session;
     const desk = new EngineRehearsal(), open = () => desk.take(session, { kind: 'rehearsal', move: 'memories' })!;
     expect(open().rows).toEqual([]); desk.close();
     expect(desk.take(session, { kind: 'rehearsal', move: 'start-hold' })).toBeNull();
-    await game.perform('t__low_u_dragon_story');
+    await game.perform('t__low_innkeeper_matter');
     const before = session.checkpoint(), dragon = 'foe:dragon/red_lineage';
     let page = open();
     const take = (move: string) => page = desk.take(session, { kind: 'rehearsal', move, revision: page.revision, bout: page.bout })!;

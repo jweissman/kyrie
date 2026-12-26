@@ -1,4 +1,5 @@
 import { Wikilinks, type WikiIndex } from 'kyr-lang';
+import type { Section } from './model';
 import type { Where } from './encyclopedia';
 import { HandbookHtml } from './render-html';
 
@@ -6,6 +7,16 @@ import { HandbookHtml } from './render-html';
 // entry it names, resolved against the book's own entries as the page is built; one naming no entry fails the build
 // there.
 export class EncyclopediaWords {
+  static section(s: Section): string {
+    return s.anchor ?? HandbookHtml.anchor(s.id);
+  }
+  static address(sections: Section[], entries: Set<string>): void {
+    for (const s of sections) {
+      const id = HandbookHtml.anchor(s.id);
+      if (entries.has(id)) { s.anchor = 'order-' + id; }
+      if (s.sections) { this.address(s.sections, entries); }
+    }
+  }
   static leaf(id: string, chapter = ''): string {
     return `${chapter ? `${chapter}.html` : ''}?entry=${encodeURIComponent(HandbookHtml.anchor(id))}`;
   }

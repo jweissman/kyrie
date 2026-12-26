@@ -49,7 +49,8 @@ export class RegionUndertown {
     // many of the first foes a trouble sets, for the company that takes it (M19-87).
     const t = s.id, standing = { merchant: SettlementWriter.standing(region, s, 'merchant'),
       priest: SettlementWriter.standing(region, s, 'priest'), innkeeper: SettlementWriter.standing(region, s, 'innkeeper') };
-    const sections = this.chosen(region, s, fix);
+    const sections = this.chosen(region, s, fix)
+      .filter(section => section.group !== 'glass' || !region.history || !this.purpose(region));
     const values = { ...this.values(t, s.name, company, standing), ratsbane: this.ratsbane(s),
       ...sections.some(x => x.group === 'hand') ? this.hand(region, t) : {} };
     return [...sections.flatMap(x => KyrTemplates.declared(x.lines, values, 'undertown')), ...this.catacombs(region, s),
@@ -234,7 +235,8 @@ export class RegionUndertown {
       : this.vaulted(s, { w, site: site.name }),
       // The measures every deep site declares are the country's already when it has one of its own.
       ...deep,
-      ...wooded ? ['dragon', 'glass'].flatMap(group => KyrTemplates.group(this.template, group, dreams, 'undertown')) : [],
+      ...KyrTemplates.group(this.template, 'glass', dreams, 'undertown'),
+      ...wooded ? KyrTemplates.group(this.template, 'dragon', dreams, 'undertown') : [],
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
       ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, plan, x => DeepSites.defenses(x))
         : [],
