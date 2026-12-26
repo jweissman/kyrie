@@ -100,6 +100,7 @@ export class ScenePages {
   }
   // A choice's beats cut at OTHERWISE: (what a failed check tells and does), and what it opens and closes.
   private static outcome(beats: readonly Beat[], at: PageWhere, link?: string) {
+    this.unguarded(beats, at);
     const cut = beats.findIndex(b => b.kind === 'transition' && b.word === 'OTHERWISE:');
     const won = cut < 0 ? beats : beats.slice(0, cut), lost = cut < 0 ? [] : beats.slice(cut + 1);
     const told = SceneTold.told(won, at), failed = SceneTold.told(lost, at);
@@ -158,7 +159,8 @@ export class ScenePages {
       // As values where all of it is (OR-8395): what it does, its predicament taken where it is played once.
       const won = o.changes && head.once ? [...o.changes, SceneValues.fact(`Assert ${taken}(actor).`)!] : o.changes;
       SceneLinks.shut(choice.link, at, { line: choice.line, who: 'actor', held: requires, made: won });
-      this.emit(at, choice.line, SceneValues.action({ id, label: choice.label, once: false, site: true,
+      // Done once where the choice says so; where the page does, its predicament taken holds it (taken).
+      this.emit(at, choice.line, SceneValues.action({ id, label: choice.label, once: h.once && !head.once, site: true,
         requires, parts: [...new Set([...o.acts.parts, ...o.worse.parts])],
         success: o.success, failure: o.failure, ...h.with ? { speaker: h.with } : {},
         ...o.told.text ? { result: o.told.text } : {}, ...o.failed.text ? { otherwise: o.failed.text } : {},
@@ -205,6 +207,11 @@ export class ScenePages {
       const id = h.id ?? `${at.page}_${i + 1}`;
       at.origins[id] = { file: at.file, line: choice.line };
       this.unspent([o.acts], at.file, 'a talk');
+      // Nor what a failed answer would do: it is told, and a talk has no line that does it (OR-11750).
+      if (o.failure.length) {
+        throw new Error(`${at.file}:${choice.line}: ${choice.label}: what OTHERWISE: does is done nowhere in a talk, which `
+          + 'only tells it (put the check to a choice of a SITUATION)');
+      }
       SceneLinks.shut(choice.link, at, { line: choice.line, who: 'actor', held: when, made: o.changes });
       const resolve = o.acts.parts.filter(p => p.startsWith('Resolve'));
       // As values, where all it does is (OR-8393); a check it puts (Resolve) is the dialect's part, still its Kyr.
@@ -232,13 +239,14 @@ export class ScenePages {
       throw new Error(`${at.file}:${lost.line}: ${this.lineSaid(lost)}a line of the talk ${page.id} `
         + 'before its first choice is told nowhere (put it under a > choice, or on a page at the place it is seen)');
     }
-    // Nor a guard on a line within a choice's answer, which the answer tells whatever holds: the line said, its
-    // condition dropped (the guard is the choice's own, `> [when …]`).
-    const guarded = this.choices(page).flatMap(c => c.beats).find(b => 'guards' in b && b.guards.length > 0);
-    if (guarded) {
-      throw new Error(`${at.file}:${guarded.line}: ${this.lineSaid(guarded)}a guarded line in `
-        + `the talk ${page.id}'s answer is told whatever holds (guard the > choice, or make it a choice of its own)`);
-    }
+  }
+  // Nor a guard on a line told with others as one passage (a choice's answer, an EVENT page, an ending), which is told
+  // whatever holds: the line said, its condition dropped (OR-9181 in a talk; OR-11510, OR-11750 on every other page).
+  static unguarded(beats: readonly Beat[], at: PageWhere): void {
+    const line = beats.find(b => 'guards' in b && b.guards.length > 0);
+    if (!line) { return; }
+    throw new Error(`${at.file}:${line.line}: ${this.lineSaid(line)}a guarded line of ${at.page} is told whatever holds `
+      + '(guard the choice or the page, or give the line one of its own)');
   }
   private static lineSaid(b: Beat): string {
     const said = 'text' in b ? b.text : 'words' in b ? b.words : '';
@@ -312,6 +320,7 @@ export class ScenePages {
   private static ending(page: ScenePage, head: Head, at: PageWhere): void {
     const title = /^:\s*(.*?)\s*(?:\bwhen\b.*)?$/.exec(page.head)?.[1];
     if (!title) { throw new Error(`${at.file}:${page.line}: ${page.kind} ${page.id}: Title when <condition>`); }
+    this.unguarded(page.beats, at);
     const told = SceneTold.told(page.beats, { ...at, who: 'party' }).text;
     this.emit(at, page.line, `${page.kind === 'ENDING' ? 'Ending' : 'Chapter'} ${at.page} ${this.quoted(title)} when `
       + `${SceneConditions.join(this.conditions(head, at, 'party')) || 'true'} ${this.quoted(told)}.`);
@@ -379,6 +388,7 @@ export class ScenePages {
     }
     for (const [word, beats] of sections.filter(([, beats]) => beats.length)) {
       const lines: import('./module').EventLine[] = [];
+      this.unguarded(beats, at);
       const told = SceneTold.told(beats, { ...at, who: 'party', own: page.id }, lines).text;
       const cry = ['Warns', 'Comes', 'Pleads'].includes(word) && lines.some(l => l.by) ? lines : undefined;
       parts.push(`${word} ${cry ? ModuleWriter.passage(cry) : this.quoted(told)}.`);

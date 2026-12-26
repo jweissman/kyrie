@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { MercyPhrases, SceneCast, SceneLowering, SceneScript, SceneTraps } from 'kyr-lang';
+import { DeclaredLines, MercyPhrases, SceneCast, SceneLowering, SceneScript, SceneTraps } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
 // The scene dialect's traps (the oubliette's rebuild, 9 December: a debugging loop lost to each), each said at the
@@ -56,8 +56,30 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
       .toMatch(/^trap\.scene:13:\d+: Moll turns her back\.: a line of the talk moll-talk before its first choice/);
     expect(talk('MOLL. Who asks?', '> Ask Moll her name', 'MOLL. Moll.')).toMatch(/^trap\.scene:13:\d+: Who asks\?: a line/);
     expect(talk('> Ask Moll her name', 'MOLL. Moll.', '[when the cell is dark] *Moll turns her back.*'))
-      .toMatch(/^trap\.scene:15:\d+: Moll turns her back\.: a guarded line in the talk moll-talk's answer/);
+      .toMatch(/^trap\.scene:15:\d+: Moll turns her back\.: a guarded line of moll_talk is told whatever holds/);
     expect(talk('> [when the cell is dark] Ask Moll her name', 'MOLL. Moll.', '*Moll turns her back.*')).toBe('lowered');
+  });
+  // The same on every other page, where the line was told whatever the season (OR-11510, OR-11750); and what a failed
+  // answer of a talk would do, which was done nowhere.
+  it('refuses a guarded line under a choice and on an EVENT page, and an effect of a talk\'s OTHERWISE:', () => {
+    const page = (...lines: string[]) => lower([...head, ...lines].join('\n'));
+    const told = ['*The straw is dry.*', '[when the cell is dark] *Something moves in it.*'];
+    expect(page('SITUATION the-straw at cell', '> Turn the straw over', ...told))
+      .toMatch(/^trap\.scene:15:\d+: Something moves in it\.: a guarded line of the_straw is told whatever holds/);
+    expect(page('SCENE THE STRAW at cell', '* Turn the straw over [1 minute]', ...told)).toMatch(/^trap\.scene:15:\d+: Something moves/);
+    expect(page('EVENT straw-stirs at cell when the cell is dark', ...told)).toMatch(/^trap\.scene:14:\d+: Something moves/);
+    expect(page('SITUATION the-straw at cell', '> Turn the straw over', told[0]!, '> [when the cell is dark] Listen to it',
+      '*Something moves in it.*')).toBe('lowered');
+    const asked = ['SCENE moll-talk with moll', '> Ask Moll her name', 'MOLL. Moll.', 'OTHERWISE:', 'MOLL. No.'];
+    expect(page(...asked)).toBe('lowered');
+    expect(page(...asked, '(refused)')).toMatch(/^trap\.scene:13:\d+: Ask Moll her name: what OTHERWISE: does/);
+  });
+  // And an act of a SITUATION said to be done once is done once (OR-11750: it had been offered again and again).
+  it('offers a choice of a SITUATION once where it says so', () => {
+    const lowered = (line: string) => DeclaredLines.text(SceneLowering.lower([{ file: 'trap.scene',
+      text: [...head, 'SITUATION the-straw at cell', line, '*It is dry.*'].join('\n') }], phrases).modules[0]!.kyr);
+    expect(lowered('> [once] Turn the straw over')).toMatch(/"Turn the straw over" once \{/);
+    expect(lowered('> Turn the straw over')).toMatch(/"Turn the straw over" \{/);
   });
   // Seeing is knowing (Perceptions.witness), but a life's first page is shown before any act has perceived it: what
   // it shows teaches at the first act, which had told the line again with what came of it (TaughtSigns).
