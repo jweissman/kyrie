@@ -822,6 +822,7 @@
     "test/long-cell-music.test.ts": 7977,
     "test/long-cell-play.test.ts": 9904,
     "test/long-centipede.test.ts": 505,
+    "test/pit-spider.test.ts": 1500,
     "test/long-convoy-capture.test.ts": 14323,
     "test/long-count.test.ts": 54114,
     "test/long-displaced.test.ts": 16823,
