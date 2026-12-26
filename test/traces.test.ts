@@ -8,8 +8,8 @@ import { Traces, type Kept } from '../src/cli/traces';
 // or `kyrie keep <transcript.json> <name>`, played again, and held to where it came to when it was kept.
 // Re-pinned in r5 (OR-5443). The town's initial hire changes from 200 to 300. The three tower steps keep the
 // same commands, watch, place and words (scripts/trace-repin.ts, run 50666972773).
-// Re-pinned, 26 December (objectives-1226): the Warm Wall's own words cut to pay for its aims (test/adventures-led): the
-// two traces of it end where they ended, by the same commands, each told with those sentences gone and nothing else.
+// Re-pinned, 26 December (objectives-1226): the Warm Wall's own words cut to pay for its aims (test/adventures-led):
+// the two traces of it end where they ended, by the same commands, each told with those sentences gone alone.
 // Re-pinned: wren-tower-climbed's digests (three steps) by scripts/trace-repin.ts, 30 November (guard-1130,
 // OR-4703): a creature's gear id holds no slash now (Overlays.gearId: shortbow/small is ..._shortbow_small), which
 // moves the world's key where a small folk's gear is; every event of the replay and of the golden walk, its turns
