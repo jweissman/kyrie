@@ -173,3 +173,9 @@ Feature: Engagements and warnings
     How: Terms has part of it (yields, breaks, morale, skittish: src/model.ts): a duel's rules, each side's object and what follows are to be terms too, beside OR-2335 (surrender as an agreement) and OR-7753 (a yield kept)
     Status: open (25 Dec)
     When: M22-gamma, Game
+
+  @HP-05 @P2 @requirement
+  Scenario: A fight pressed on to its end states its time, its harm and the risk of pursuit first
+    Wanted: Full combat should earn the interruption: after calling Edda, `auto` played routine blows with the whole table printed. Wants: a foregone encounter concluded or bypassed with one deliberate input that states its time, harm, expenditure and pursuit risk; the exchange kept in a log; one authoritative account of each blow (roll and applied damage never competing). Joins BP-01 and OP-03 (a foregone fight told over the place) · Partly (15 Nov): a foregone fight was already one act (BP-01). A fight of some danger can now be pressed on to its end with one input once the player judges it settled (`end` headless, `e` in the picker): the company's tactics play it through and ask again only if it turns, someone below a third (TerminalFight's onward, Terminal.act; test/small/fight-to-the-end, four rats and a third-level warrior, mutation-checked). Open: stating time, harm and pursuit risk before it is pressed; one account of each blow
+    Status: open · progress (19 Nov, audit): a foregone fight is one act (BP-01); a fight pressed on to its end with one input (test/small/fight-to-the-end); one account of each blow (test/small/fight-said-once, BP-02); a fight the company could lose says its odds and the help (CL-52). Open: its time, harm and pursuit risk stated before it is pressed on
+    When: M21, the terminal

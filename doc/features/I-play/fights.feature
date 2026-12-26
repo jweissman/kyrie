@@ -51,6 +51,8 @@ Feature: Fights that cost
     How: a band's strength read against the company at the fight's start (its challenge against the company's
       levels, the forecast seeing it through Battle.encounter), not the generator's company of one; then the pin over
       fight-reading's replay, in the nightly lane (26 s)
+      The world gate's `forced` (expeditions of five sent back hurt, or lost) read over several nights and given a band
+      with it, and a warrior's three expeditions sent home hurt at least once (OR-7536)
     When: M22-beta, Game
 
   Scenario: are two in every life, and each leaves something the world keeps beyond the experience it gave
@@ -1339,3 +1341,9 @@ Feature: Fights that cost
     How: after OR-11600; the measures are read from the fight's own record (CombatEvent), as Yard's tally is, and none is reckoned apart
     Status: open (25 Dec)
     When: M22-gamma, Game
+
+  @OR-8013 @P3 @requirement
+  Scenario: The fight's quick key takes the one way on at a fight's end
+    Wanted: N12. (A requirement) T, the fight's quick key, does nothing on the fight's end. The impatient player pressed T after the last blow, and the page stayed (o019→o020, o128→o129→o130): `Go on` is the one row and T is not offered. Wanted: the fight's own quick key, held through a fight, takes its one way on at the end, as Enter does; or the page says Go on is the key. A wanted scenario of fights' feature file | cold play impatient-presser-1, 7 Dec: P19, P119–P120
+    Status: open (7 Dec)
+    When: M22-beta, Game

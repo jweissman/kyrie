@@ -5484,6 +5484,24 @@
    "was": "defect",
    "pri": "P3",
    "why": "26 Dec, triage (DR-466): nothing told is untrue; the count beside a ware is a thing to add, as what is worn is said now (src/ui/purchase-compare.ts)."
+  },
+  "OR-8013": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): filed as a requirement by its own words; Go on answers Enter, as it says."
+  },
+  "HP-05": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a foregone fight is one act, a fight is pressed on to its end with one input, and each blow has one account; what is left, its time and its harm said before it, is a thing to add."
+  },
+  "R10-12": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): its faults are mended or held by rows of their own (OR-7545, OP-04); what is left is a rule to choose."
   }
  },
  "blockedBy": {
@@ -5530,7 +5548,6 @@
   "NP-19": "OR-743",
   "NP-18": "OR-743",
   "PL-29": "OR-743",
-  "T24-09": "OR-743",
   "OR-195": "OR-743",
   "CO-19": "OR-743",
   "CP-15": "OR-743",
