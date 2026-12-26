@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
-import { EncyclopediaData } from '../../src/handbook/encyclopedia-data';
-import { BookPages, type BookSources } from '../../src/creation/book-pages';
-import type { BookEntry, BookSection } from '../../src/presentation/books';
-import { Creation } from '../../web/engine/creation';
+import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { CatalogContext } from '../src/item-catalog';
+import { Handbooks } from '../src/handbook/handbooks';
+import { HandbookPublisher } from '../src/handbook/publish';
+import { EncyclopediaData } from '../src/handbook/encyclopedia-data';
+import { BookPages, type BookSources } from '../src/creation/book-pages';
+import type { BookEntry, BookSection } from '../src/presentation/books';
+import { Creation } from '../web/engine/creation';
 
 // A navigational read of the books in the frame (OR-8552; the owner, 13 December: "it just feels very broken
 // navigationally and ontologically"): from the question of the books, every page the frame's rows lead to, walked

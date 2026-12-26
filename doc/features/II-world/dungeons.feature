@@ -5,7 +5,7 @@
 Feature: Dungeons and sites
 
   Scenario: generated traps scale their DC by deep-level depth
-    Spec: test/small/deep-country.test.ts
+    Spec: test/deep-country.test.ts
     In: the first dungeon's own country
     Test: scales generated trap DC tiers with depth
 
@@ -61,17 +61,17 @@ Feature: Dungeons and sites
     Test: holds what its level has most of, and no room of the level but a camp holds more
 
   Scenario: The way down of each makers' level is held by a leader of its own, who gathers a blow in sight (OR-11176)
-    Spec: test/small/deep-gates.test.ts
+    Spec: test/deep-gates.test.ts
     In: the gate of a makers' level
     Test: is held by one of them in every deep, always as itself and at its post, with no fight more on the level
 
   Scenario: Who holds a makers' level's way down differs from world to world, never one kind twice in a deep (OR-11176)
-    Spec: test/small/deep-gates.test.ts
+    Spec: test/deep-gates.test.ts
     In: the gate of a makers' level
     Test: is held by any of them, from world to world, and never by one kind at two gates of a deep
 
   Scenario: The Book says who holds the way down of a makers' level, and another way down where it has one (OR-11176)
-    Spec: test/small/deep-gates.test.ts
+    Spec: test/deep-gates.test.ts
     In: the gate of a makers' level
     Test: is named in the Book with who holds it, and with another way down where the level has one
 
@@ -193,12 +193,12 @@ Feature: Dungeons and sites
     Test: leaves half of its rooms or more open, whichever one is shut
 
   Scenario: is in its own lair again by the first dawn the company is off the level
-    Spec: test/small/deep-homeward.test.ts
+    Spec: test/deep-homeward.test.ts
     In: a band that went about its level
     Test: is in its own lair again by the first dawn the company is off the level
 
   Scenario: stays where it is while the company is on the level, or where others hold its lair
-    Spec: test/small/deep-homeward.test.ts
+    Spec: test/deep-homeward.test.ts
     In: a band that went about its level
     Test: stays where it is while the company is on the level, or where others hold its lair
 
@@ -239,7 +239,7 @@ Feature: Dungeons and sites
     Sources: OR-10695
 
   Scenario: can be spoken with, and goes once warned off; a beast cannot, nor whatever keeps the bottom
-    Spec: test/small/deep-spoken.test.ts
+    Spec: test/deep-spoken.test.ts
     In: a band of the deep that has speech
     Test: can be spoken with, and goes once warned off; a beast cannot, nor whatever keeps the bottom
 
@@ -587,22 +587,22 @@ Feature: Dungeons and sites
 
 
   Scenario: The first dungeon under a fen, the fells or the snow holds the country's own on its first level
-    Spec: test/small/deep-country.test.ts
+    Spec: test/deep-country.test.ts
     In: the first dungeon's own country
     Test: holds the country's bands and leaders on the first level, the level's other draws as they were
 
   Scenario: The first dungeon in the woods is the woods' as written, and elsewhere the country's habitat below
-    Spec: test/small/deep-country.test.ts
+    Spec: test/deep-country.test.ts
     In: the first dungeon's own country
     Test: leaves the woods' deep as written, and dresses the fen's, the fells' and the snow's
 
   Scenario: The first dungeon's country bands of kinds the canon has, no stronger than its own first level
-    Spec: test/small/deep-country.test.ts
+    Spec: test/deep-country.test.ts
     In: the first dungeon's own country
     Test: writes every band of a kind the canon has, no stronger than the deep's own first level
 
   Scenario: The first dungeon's levels below draw the country's habitat's creatures, none of it in the woods
-    Spec: test/small/deep-country.test.ts
+    Spec: test/deep-country.test.ts
     In: the first dungeon's own country
     Test: draws the country's habitat's creatures below the first level, and nothing of it in the woods
 
@@ -705,7 +705,7 @@ Feature: Dungeons and sites
 
   @OR-8901 @P3 @requirement
   Scenario: The first dungeon's second level led by more than its kind's two
-    Spec: test/small/deep-country.test.ts
+    Spec: test/deep-country.test.ts
     In: the first dungeon's own country
     Test: holds the country's leaders on the second level, no heavier, the level's other draws as they were
     Status: closed (19 Dec, vary8-1219): under a country it was not written for, a room of the second level held by one

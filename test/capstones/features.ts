@@ -14,7 +14,7 @@ export class Features {
   static readonly all: Feature[] = [
     // 1. Core loop and narrative
     { id: 'creation', section: 1, name: 'Character creation', priority: 'P0', claim: 'partial',
-      proof: ['test/small/creation-flow.test.ts', 'test/composed-creation-browser.test.ts'],
+      proof: ['test/creation-flow.test.ts', 'test/composed-creation-browser.test.ts'],
       gap: 'why, ancestry, sign, calling, before-life, how one presents and a name are chosen; no starting trait, stats by calling' },
     { id: 'hybrid', section: 1, name: 'Hybrid input', priority: 'P0', claim: 'partial',
       proof: ['test/small/terminal-awkward.test.ts', 'test/interaction-contract-browser.test.ts'],

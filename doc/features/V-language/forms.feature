@@ -1016,7 +1016,7 @@ Feature: Authoring forms and their lint
     Test: goes to whoever it is paid to by the phrase, never by a hand-written line beside it
     Status: closed (13 Dec) for the scene dialect: gold paid to someone is one phrase, "pay Widow Arkle 6 gold"
       (scene.mercy's payTo: the guard, the gold taken and given), its payee named first so that it reads one way
-      (test/small/phrase-collisions); the 19 scripts that paid and gave by hand converted by a codemod, the corpus
+      (test/phrase-collisions); the 19 scripts that paid and gave by hand converted by a codemod, the corpus
       digest unchanged (1151 texts, 0 differ), the corpus oracle green; a cast's stock was a form already (Sells).
       Kyr's Actions and Topics, and `using up <kind>`, split to OR-8483
     Note: 13 Dec, checked: the dialect's 218 "for N coin" are a cast's stock (Sells, already a form); an act's price is still a phrase (33 "(pay N gold") or hand-written Kyr, so the form is wanted for acts in both (language-unblock-2026-12-13.md)
@@ -1114,7 +1114,7 @@ Feature: Authoring forms and their lint
   @OR-7450 @P2 @direction
   Scenario: A script's phrases read words by pattern, not by the type of what fills them
     Wanted: A script's phrases read words by pattern, not by the type of what fills them, so two phrases can read the
-      same words (test/small/phrase-collisions holds thirty such sites) | an external review, 3 December
+      same words (test/phrase-collisions holds thirty such sites) | an external review, 3 December
     Status: open (4 Dec)
     How: a phrase's holes typed by what they bind to on the symbol table, the reading the one whose holes bind; the
       collisions' ratchet then falls to none

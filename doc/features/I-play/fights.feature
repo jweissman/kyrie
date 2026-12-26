@@ -945,7 +945,7 @@ Feature: Fights that cost
   Scenario: Who beats whom goes round, by calling first
     Wanted: Loops of advantage as in rock, paper, scissors, ideally of five | the owner, 28 December
       (asks/2026-12-22-sheet-encyclopedia-loops.md)
-    Spec: test/small/duel-loops.test.ts
+    Spec: test/duel-loops.test.ts
     In: a loop of five paths at the sixth level
     Test: has each beat the next more often than not
     Status: closed (28 Dec): a loop of five at the sixth level, by a calling and its path: a cleric of light beats a
@@ -962,7 +962,7 @@ Feature: Fights that cost
     Wanted: Among ten strong paths the thief wins 16 duels in 100 at the third level and 12 at the fifth, and beats none
       of the seven of a warrior or a cleric; among all thirty-three the thief wins 40. No loop of advantage passes
       through the thief | the lead, 28 December (scripts/balance/duels.ts --of=paths, 80 duels a pair)
-    Spec: test/small/duel-loops.test.ts
+    Spec: test/duel-loops.test.ts
     In: a loop of five paths at the sixth level
     Test: has each beat the next more often than not
     Status: closed (28 Dec, body-1228): the thief is one of the kept loop of five: beats a conjurer, who beats a cleric of
@@ -995,7 +995,7 @@ Feature: Fights that cost
       leather a bludgeon's stunning, cloth has nothing to shred), and a bludgeon stuns for one turn, not three; so a
       quarterstaff no longer beats a greatsword three times in four, but armour's class still settles most duels, and
       no loop holds at 55 (--of=arms, 60 duels a pair at levels 1, 4 and 8). Among the paths it goes round at the
-      third level now, warrior over mage over cleric over warrior (test/small/duel-loops). A swing of about 25 in 100
+      third level now, warrior over mage over cleric over warrior (test/duel-loops). A swing of about 25 in 100
       closes one among arms: a bludgeon in studded leather over a point in mail, which beats a point in leather, which
       beats the bludgeon; an armour's class worse by two against a bludgeon in mail is the old game's own rule for it.
       Every fight of the game would move, so it waits for a week whose readings it can have to itself
@@ -1268,7 +1268,7 @@ Feature: Fights that cost
 
   @OR-11337 @P3
   Scenario: The resting scene's menu on the left and a fight's on the right, tried beside what stands
-    Spec: test/small/lookbook.test.ts
+    Spec: test/lookbook.test.ts
     In: the lookbook
     Test: shows the resting scene and a fight with their sides exchanged, and the game has no switch for it
     Status: closed (25 Dec: the owner's play, "we could experiment with the opposite flow (normal resting scene menu on the

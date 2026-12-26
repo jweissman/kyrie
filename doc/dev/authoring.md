@@ -11,7 +11,7 @@ engine is built, see [architecture.md](architecture.md).
 
 **Read this first: the corpus has a word budget.** Everything a player can read (Kyr strings, scene speech, labels,
 told lines) is counted by `bun scripts/corpus-words.ts [--areas]`. The budget is 500,000 words, and the corpus holds
-about three times that. `test/small/corpus-words.test.ts` fails any change that adds words while the corpus is over
+about three times that. `test/corpus-words.test.ts` fails any change that adds words while the corpus is over
 budget. So **new words need room made first**: prune or decompose a story that is not working into reusable situations
 and kits (never delete it), write the fall back with `bun scripts/corpus-words.ts --write`, then add. The cheapest room
 is a line written out once for each of several places: a relation says which they are, and one line tells it of any
@@ -519,7 +519,7 @@ wrong at its line.
   said of the place. One with words of their own for it has a Topic of yours: add `Assert ownWords(near, rim_off).`
 - An element's own Kyr is a few plain shapes (a Person has no hours, a place no things). What changes, or goes by the
   clock, belongs in the situation it stages, which is ordinary Kyr (data/situations/pound-heifer).
-- Its specs: the story in a Tiny world (test/small/picayunes), its line in `Wild.plays` (test/wild-meetings), and
+- Its specs: the story in a Tiny world (test/picayunes), its line in `Wild.plays` (test/wild-meetings), and
   test/lake-elements, which holds every chain to the same.
 - It moves nothing drawn before it, but a country that has it is another world: a kept trace there is re-pinned (§10).
 
@@ -806,7 +806,7 @@ bin/kyrie play --world <seed> ">region__s1_s4_way" "Hold the horse's head" "Put 
 A world where it fits may still draw another in its place, and then only `fits ditch` is said: try the next seed. A
 world takes about a minute to draw here; run it under heavy.sh.
 
-**8. What it costs.** `test/small/corpus-words` fails until room is made for its words. The library entry moves other
+**8. What it costs.** `test/corpus-words` fails until room is made for its words. The library entry moves other
 placements in the worlds it lands in (§7).
 
 Land the module and its probe spec first, and the library entry separately, with its re-pinned traces. If the

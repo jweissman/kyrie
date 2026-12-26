@@ -7,7 +7,7 @@ Feature: Shared rules and mechanisms over one-off scripts
     branches.
 
   Scenario: Composable rules: each package installs and plays with only what it declares
-    Spec: test/small/rule-packages.test.ts
+    Spec: test/rule-packages.test.ts
     In: the shared rules, as packages
     Test: installs and plays each package with only what it declares
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),

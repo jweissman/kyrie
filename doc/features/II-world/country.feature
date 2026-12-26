@@ -476,12 +476,12 @@ Feature: Countries and regions
     Test: is come to, asked, and helped: the heifer
 
   Scenario: The pinder sleeps by night, and the gate can be lifted: a chain is on it afterwards, and the fine dearer (OR-10482)
-    Spec: test/small/picayunes.test.ts
+    Spec: test/picayunes.test.ts
     In: a picayune
     Test: or by night, with its keeper asleep: a chain on the gate from then on, and the fine dearer
 
   Scenario: Once the pinder has refused, the night is waited for beside the heifer, so that her aim has a step by day (OR-10482)
-    Spec: test/small/picayunes.test.ts
+    Spec: test/picayunes.test.ts
     In: a picayune
     Test: and once he has refused to forgive her, the night is waited for beside her pound
 
@@ -506,7 +506,7 @@ Feature: Countries and regions
     Test: is heard of in the nearest town, by one of its people and nowhere else, and not where no town is near
 
   Scenario: How such a story ended is told to somebody of the town, as it ended, once (OR-8127)
-    Spec: test/small/picayunes.test.ts
+    Spec: test/picayunes.test.ts
     In: a picayune
     Test: is told of to somebody of the town as it ended, and not before
 

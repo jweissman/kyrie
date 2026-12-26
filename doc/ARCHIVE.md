@@ -362,7 +362,7 @@ names it), beta/workbench/ (scripts/health/exit.ts reads it) and rca/escapes.jso
 
 The adventures' NOTES.md and friction notes, the Empty Seat's design chapters and the Walk of the Milestones' working
 document; each module is its data, and its manifest says what it is. The Empty Seat's NOTES.md keeps the Act III sketch
-alone, which test/small/succession-witnesses reads.
+alone, which test/succession-witnesses reads.
 
 - `data/adventures/{borrowedbell,candlewing,cleave,dryfleet,eelbell,glassfall,goingbank,haywad,hexworth}/NOTES.md`
 - `data/adventures/{latethunder,leaven,leaving,lowlight,ombry,overexall,pitchpass,rejoinder,ridgerace,romance}/NOTES.md`

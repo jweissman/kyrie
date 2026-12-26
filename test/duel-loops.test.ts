@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { Duels } from '../../scripts/balance/duels';
-import { FirstSpells } from '../../src/creation/first-spells';
-import { Canon } from '../../src/canon/canon';
-import { Progression } from '../../src/handbook/progression';
-import { Callings } from '../../src/ports/callings';
+import { Duels } from '../scripts/balance/duels';
+import { FirstSpells } from '../src/creation/first-spells';
+import { Canon } from '../src/canon/canon';
+import { Progression } from '../src/handbook/progression';
+import { Callings } from '../src/ports/callings';
 
 // The loops among who beats whom (the owner, 28 December: "can we have longer, ideally 5-node graphs of rps-like
 // loops"; OR-10499): no calling's path is the best of all, since each of these five is beaten by another of them. The

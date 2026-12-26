@@ -222,6 +222,6 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Test: is told on the way, and stops no journey
 
   Scenario: Whoever keeps to the page brings a small story to its end, there and back (OR-11113)
-    Spec: test/small/picayunes.test.ts
+    Spec: test/picayunes.test.ts
     In: a picayune kept to by the page alone
     Test: is brought to its end, there and back

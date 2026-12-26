@@ -13,7 +13,7 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 // - a phase drawn with no page at all: a phase's page (ReaderApp's) whose file neither draws PageFrame.View, nor makes
 //   a page, nor hands it to the stage;
 // - a client's: a specimen one client draws and the other does not (Specimen.apart).
-// Its count is held by doc/lookbook/frame-census.json, which only falls (test/small/lookbook).
+// Its count is held by doc/lookbook/frame-census.json, which only falls (test/lookbook).
 export interface Divergence { kind: 'page' | 'phase' | 'client'; at: string; what: string }
 export class FrameCensus {
   static readonly root = join(import.meta.dir, '../..');
@@ -74,7 +74,7 @@ export class FrameCensus {
   static text(): string {
     const divergences = FrameCensus.divergences();
     return `${JSON.stringify({ about: 'What does not go through the one frame (src/cli/frame-census.ts): written by '
-      + '`bin/kyrie lookbook`; its count only falls (test/small/lookbook).', count: this.kept().count, divergences },
+      + '`bin/kyrie lookbook`; its count only falls (test/lookbook).', count: this.kept().count, divergences },
     null, 1)}\n`;
   }
 }

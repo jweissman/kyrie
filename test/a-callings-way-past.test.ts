@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
+import { Tiny } from './support/tiny';
 
 // Each calling has a way past some kind of band that no other has (OR-11383), a row of one table: offered with its
 // odds to whoever is of the calling and before the kind it works on, and leaving the place other than it was.

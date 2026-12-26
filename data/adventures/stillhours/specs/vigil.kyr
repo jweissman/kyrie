@@ -56,7 +56,7 @@ Module stillhours_vigil "The Still Hours, the vigil" {
     Expect eddaLate(party) and reached(late).
   }
 
-  // The bell given to Sorel is played as data/situations/cats-bell now (test/small/picayunes).
+  // The bell given to Sorel is played as data/situations/cats-bell now (test/picayunes).
 
 
 

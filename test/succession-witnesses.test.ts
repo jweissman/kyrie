@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { Countries } from '../../src/world/countries';
+import { Countries } from '../src/world/countries';
 import { DeclaredLines, MercyPhrases, ModuleParser, SceneLowering, SceneModules, VocabularyContext } from 'kyr-lang';
-import { Knowing } from '../../src/presentation/knowing';
-import { PlayerFrame } from '../../src/presentation/player-frame';
-import { Tiny } from '../support/tiny';
+import { Knowing } from '../src/presentation/knowing';
+import { PlayerFrame } from '../src/presentation/player-frame';
+import { Tiny } from './support/tiny';
 
 const phrases = MercyPhrases.library(readFileSync('data/rules/scene.mercy', 'utf8'), 'data/rules/scene.mercy');
 const witnesses = Countries.provinces.map(country => {

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
-import { DeepPurposes } from '../../src/world/deep/deep-purposes';
-import { DeepSites } from '../../src/world/deep/deep-sites';
-import { KyrTemplates } from '../../src/world/kyr-template';
-import { ModuleSource } from '../../src/world/kyr-values';
-import type { Region, Site } from '../../src/world/region-writer';
-import { Played } from '../support/played';
-import { Tiny } from '../support/tiny';
+import { DeepPurposes } from '../src/world/deep/deep-purposes';
+import { DeepSites } from '../src/world/deep/deep-sites';
+import { KyrTemplates } from '../src/world/kyr-template';
+import { ModuleSource } from '../src/world/kyr-values';
+import type { Region, Site } from '../src/world/region-writer';
+import { Played } from './support/played';
+import { Tiny } from './support/tiny';
 
 // What went about a deep level and came on the company goes home again (OR-10660). Nothing had sent it back: on 15 of
 // the careful lives' 33 later expeditions a band stood where it had last met them, most often at the foot of the stair

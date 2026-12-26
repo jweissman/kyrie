@@ -80,7 +80,7 @@ Feature: Architecture and layers
     Sources: AR-05 (ar05-1201)
 
   Scenario: The kernel declares nothing of a fight: its two acts and their words are a package a world names
-    Spec: test/small/rule-packages.test.ts
+    Spec: test/rule-packages.test.ts
     In: the shared rules, as packages
     Test: declares nothing of a fight in the kernel: no act of it, and none of the words conflict has for one
     Sources: BX-02's remainder; data/rules/conflict.kyr holds attack and assail, and routed, yields, breaks, yielded,
@@ -1776,7 +1776,7 @@ Feature: Architecture and layers
       it and tells what is seen of it there, and is undone with that command. The four stories of the land's chains
       begin so as the company comes to the shore or the mill, and each says what is left of it (`Left`) once walked away
       from; following, leaving and taking up again are OR-10480's, with nothing added. Played in four drawn countries
-      (test/wild-meetings) and tiny ones (test/small/picayunes). The turn that brings one in takes about 150 ms more than
+      (test/wild-meetings) and tiny ones (test/picayunes). The turn that brings one in takes about 150 ms more than
       one that does not (six countries), its files read ahead while the player reads
     When: M22-beta r5
 
@@ -1845,7 +1845,7 @@ Feature: Architecture and layers
     When: M22-beta r5
 
   Scenario: Whoever goes along with a company has a home, kin and something to tell that the planner bound for them
-    Spec: test/small/fellows-planned.test.ts
+    Spec: test/fellows-planned.test.ts
     In: whoever goes along, planned
     Test: has all that is said of them there in the country as written
     Sources: DR-363; asks/2026-12-22-world-substrate.md, its fifth step (OR-10482)

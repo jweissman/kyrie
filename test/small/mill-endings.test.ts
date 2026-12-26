@@ -6,7 +6,7 @@ import { Wounded } from '../support/wounded';
 // How the mill at the ford ends (DR-390, OR-11019): sold, turned, read to, penned, fought, slipped out of or thrown
 // back into; each asks for something learned or won below, each is paid by what it resolved, and each leaves the
 // mill, the Hales, the captain and his paymaster as it found them to be. Bought, slipped out of, and what is left to do
-// after: test/small/mill-after.
+// after: test/mill-after.
 const { id, bound, kellTaken } = MillEnds, cellar = 'To the wheel cellar', stones = 'Up to the grinding floor';
 const loft = [stones, 'To the sack loft', 'Look in Morrow'], captain = id('captain'), yard = 'To the mill yard';
 

@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleParser } from 'kyr-lang';
-import { Content } from '../../src/content';
-import '../../src/campaign/node-bundle-source';
-import type { Kit } from '../../src/world/compose/kit';
-import { Ledger } from '../../src/world/compose/ledger';
-import { Planner } from '../../src/world/compose/planner';
-import { Trace } from '../../src/world/compose/trace';
-import { RegionFellows } from '../../src/world/region-fellows';
-import { RegionWriter } from '../../src/world/region-writer';
-import { WorldAssembler } from '../../src/world/world-assembler';
+import { Content } from '../src/content';
+import '../src/campaign/node-bundle-source';
+import type { Kit } from '../src/world/compose/kit';
+import { Ledger } from '../src/world/compose/ledger';
+import { Planner } from '../src/world/compose/planner';
+import { Trace } from '../src/world/compose/trace';
+import { RegionFellows } from '../src/world/region-fellows';
+import { RegionWriter } from '../src/world/region-writer';
+import { WorldAssembler } from '../src/world/world-assembler';
 
 // Whoever goes along with a company has a home, someone of theirs there, and something their calling has taught them,
 // bound by the planner from the country as drawn (data/kits/fellow; OR-10482's fifth step). Whatever it binds must be

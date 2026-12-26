@@ -3,7 +3,7 @@ import { SceneTexts } from '../../src/cli/scene-texts';
 
 // The stable ids of a module's declarations (OR-7875): what saves, replays, kept traces and the register key on. A
 // raise to scene scripts keeps every one; the raiser fails where the lowered scripts and the Kyr left beside them
-// declare another set than the Kyr it raised, and test/small/scene-raise-ids holds the raised adventures to theirs.
+// declare another set than the Kyr it raised, and test/scene-raise-ids holds the raised adventures to theirs.
 export class RaisedIds {
   private static readonly head = new RegExp(String.raw`^ {2,}(Topic|Action|Observe|Rule|Ending|Chapter|Person|Thing`
     + String.raw`|Place|Discovery|Milestone|Promise|Measure|Entity|Relation|Query|Kind|Passage) (\w+)`, 'gm');

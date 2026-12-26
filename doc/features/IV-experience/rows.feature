@@ -568,12 +568,12 @@ Feature: Rows, lenses and the frame
     Test: says a row's second look, once asked for, in one reserved line of fixed height, never under the row
 
   Scenario: draws every element by the game's own component, by import
-    Spec: test/small/lookbook.test.ts
+    Spec: test/lookbook.test.ts
     In: the lookbook
     Test: draws every element by the game's own component, by import
 
   Scenario: counts what does not go through the one frame, and the count only falls
-    Spec: test/small/lookbook.test.ts
+    Spec: test/lookbook.test.ts
     In: the lookbook
     Test: counts what does not go through the one frame, and the count only falls
 
@@ -586,7 +586,7 @@ Feature: Rows, lenses and the frame
       no rail slot); the campaigns' and an authored company's pages draw no frame; and the place-mark, the stages
       rail, the creation card and the calling's figure are drawn by the painted page alone. Wanted: each page drawn by
       PageFrame.View (the Spectrum's screen its dress of it), the census falling to none | lookbook-1129, 29 November
-    Status: open (29 Nov): the census's count only falls (test/small/lookbook); each page moved through the frame is
+    Status: open (29 Nov): the census's count only falls (test/lookbook); each page moved through the frame is
       one divergence fewer, written by `bin/kyrie lookbook`. Fourteen at first; the thing looked at went on 28
       December, its page deleted (OR-9300)
     How: the frame's slots given what WorldStage lays out today (its painting, head, told column, menu and rail),

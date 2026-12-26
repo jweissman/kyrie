@@ -23,7 +23,7 @@ import { RowStates, type Specimen } from './specimen';
 // The elements (OR-543's first part): each part of a page drawn by the game's own component from the lookbook's rows,
 // in the smallest context its stylesheet reads (the painted page's world page; the Spectrum's screen), in each state.
 // Nothing here draws anything of its own: a component, its props from the rows, and the page around it (only the
-// containers its stylesheet reads: Elements.context, held by test/small/lookbook).
+// containers its stylesheet reads: Elements.context, held by test/lookbook).
 export class Elements {
   // The painted page's ground for an element: the world page its stylesheets read.
   static Mono({ children }: { children: ReactNode }) {

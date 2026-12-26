@@ -13,7 +13,7 @@ import { Specimens } from '../../web/lookbook/specimens';
 import type { LookbookRowSet } from '../../web/lookbook/lookbook-app';
 
 // The lookbook written (OR-543): its specimens' markup, the record a change to a component shows in
-// (doc/lookbook/specimens.html, held fresh by test/small/lookbook); and the pages published beside the handbooks
+// (doc/lookbook/specimens.html, held fresh by test/lookbook); and the pages published beside the handbooks
 // (out/site/lookbook: the lookbook itself, a page for each specimen to be drawn in, its script and stylesheet), whose
 // specimens the game's own components draw in the browser from the same rows.
 export class LookbookSite {

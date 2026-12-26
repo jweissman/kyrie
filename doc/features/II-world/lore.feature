@@ -357,7 +357,7 @@ Feature: Lore, history and the codex
   @OR-8552 @P1 @defect
   Scenario: The encyclopedia hangs together: whole accounts, true tables of contents
     Wanted: The encyclopedia is quite disappointing: no individual (member) pages; an ancestry's prose broken apart under "how they are seen" and "a life begun as one"; tables of contents impoverished, not showing a page's structure; broken navigationally and ontologically. Acceptance: each ancestry one account; each page's contents its sections as they stand; every member its page (OR-8504) | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md (archived: docs-decisions-2026-12-28))
-    Spec: test/small/book-walk.test.ts
+    Spec: test/book-walk.test.ts
     In: a navigational read of the books
     Test: reaches every member of the book from the question, each on a page of its own
     Status: closed (10 Dec, encyc2-1210): every ancestry one continuous account (the catalog's `account`, its five

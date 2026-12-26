@@ -232,7 +232,7 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Wanted: Almost anything that can be a wikilink is one (a tongue named under a people, Quenya under the Elves,
       links to Tongues), found by a census of the books' words that name an entry and are not linked, held by a
       ratchet that only falls | the owner, 24 December (asks/2026-12-17-encyclopedia-design.md)
-    Spec: test/small/book-links.test.ts
+    Spec: test/book-links.test.ts
     In: the books' links
     Test: links a people's tongue to its entry, its gifts to theirs and its callings to theirs
     Status: closed (25 Dec, books3-1225): EncyclopediaLinks reads every place of the books (a chapter's lede, a
@@ -393,7 +393,7 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       the best; drawn from what the tournament finds strongest among items, as inspiration for more of the kind. Accepted
       where, borne by casters of three callings at three levels, no staff is best in more than half the readings
       | the owner, 28 December (asks/2026-12-22-sheet-encyclopedia-loops.md)
-    Spec: test/small/duel-loops.test.ts
+    Spec: test/duel-loops.test.ts
     In: great staves
     Test: are each the best for somebody: the Long Hour for a mage, the Closed Circle for a cleric, Power for a mystic
     Status: closed (28 Dec): the duels found that the Staff of Power was worth no more to a mage than a quarterstaff,

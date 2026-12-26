@@ -145,7 +145,7 @@ Feature: Adventures and their endings
     Status: open (27 Nov). Wanted
     How: one reunion in the city that reads the actual instance (a witness's install), proved with a dead witness, a
       hired witness and one whose local outcome was adverse; the provincial `seat_witness` facts are its hooks
-      (test/small/succession-witnesses)
+      (test/succession-witnesses)
     When: M22-beta, World
 
   @OR-2105 @P2 @direction
@@ -1791,7 +1791,7 @@ Feature: Adventures and their endings
 
   @OR-9584 @P1 @requirement
   Scenario: One count of the corpus, read from what a player reads: Kyr, templates and scene scripts alike
-    Spec: test/small/corpus-words.test.ts
+    Spec: test/corpus-words.test.ts
     In: the one count reads what a player reads
     Test: counts a scene's label, told line and speech, and neither its direction nor its effects
     Sources: gamma-prep.md's step 1 (OR-9509): scripts/corpus-words.ts lowers each work's scene scripts by the

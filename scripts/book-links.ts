@@ -4,7 +4,7 @@
 // rules, parts and facts, a table's cells) for the names of its entries (EncyclopediaLinks), and counts, chapter by
 // chapter, the places that name an entry and do not link to it: each place and entry once. The books link what they
 // can as they are built; what is left is a name several entries share that nothing settles, for its author to link by
-// hand. Each chapter's count is a ratchet that only falls (ratchets.json, book-links.*; test/small/book-links holds
+// hand. Each chapter's count is a ratchet that only falls (ratchets.json, book-links.*; test/book-links holds
 // it).
 //   bun scripts/book-links.ts            say it: the counts, and every name left
 //   bun scripts/book-links.ts --write    write the counts back to ratchets.json where they fell

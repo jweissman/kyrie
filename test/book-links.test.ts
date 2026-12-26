@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { BookLinks } from '../../scripts/book-links';
-import { Ratchets } from '../../scripts/ratchet-ledger';
-import { BookRepetition } from '../../scripts/book-repetition';
+import { BookLinks } from '../scripts/book-links';
+import { Ratchets } from '../scripts/ratchet-ledger';
+import { BookRepetition } from '../scripts/book-repetition';
 
 // Everything that can be a wikilink is one (the owner, 24 December: "Almost anything that _can_ be a wikilink should
 // be. 'Quenya' reference under Elves? Link to Tongues page for Quenya."; OR-9992): the books link each entry the first

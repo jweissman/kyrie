@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { MillAlone } from '../support/mill-alone';
-import { MillEnds } from '../support/mill-ends';
-import { Wounded } from '../support/wounded';
+import { MillAlone } from './support/mill-alone';
+import { MillEnds } from './support/mill-ends';
+import { Wounded } from './support/wounded';
 
 // The mill bought back, slipped out of, or left with someone still bound in it (DR-390, OR-11019; its other ends:
 // test/small/mill-endings).

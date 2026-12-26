@@ -6,7 +6,7 @@ import type { BundleSource } from './bundle-source';
 // nothing of conflict; every other package names the packages it reads, each with the names it reads of it. The rules
 // a manifest names are installed with what they declare they read, and with nothing else, in the order the declaration
 // lists them, which is the standard set's own (ModuleBundle.ruleNames). The standard set ("world") is closed under
-// what its packages read, its canon or not (test/small/rule-packages), so a world is installed as it always was.
+// what its packages read, its canon or not (test/rule-packages), so a world is installed as it always was.
 export interface RulePackageDeclaration {
   version: 1;
   kernel: string[];
@@ -49,7 +49,7 @@ export class RulePackages {
     return this.names.filter(n => seen.has(n));
   }
   // A manifest's shared rules as they are installed: the standard set as it is listed (closed already: nothing it
-  // reads lies outside it, which test/small/rule-packages holds), anything less with its closure.
+  // reads lies outside it, which test/rule-packages holds), anything less with its closure.
   static async installed(names: readonly string[], standard: boolean, source: BundleSource):
     Promise<readonly string[]> {
     return standard ? names : (await this.of(source)).closure(names);

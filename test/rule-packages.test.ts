@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
-import { Tiny } from '../support/tiny';
-import { ModuleBundle } from '../../src/campaign/module-bundle';
-import { RulePackages, type RulePackageDeclaration } from '../../src/campaign/rule-packages';
-import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
-import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { Tiny } from './support/tiny';
+import { ModuleBundle } from '../src/campaign/module-bundle';
+import { RulePackages, type RulePackageDeclaration } from '../src/campaign/rule-packages';
+import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleParser } from 'kyr-lang';
 
 // The shared rules as packages (BX-02): each file of data/rules declares, in data/rules/packages.json, the packages it

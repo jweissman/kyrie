@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { PlaySession } from '../../src/session/play-session';
-import { Journey } from '../../src/session/journey';
-import { Barks } from '../../src/narrative/barks';
-import { Battle } from '../../src/battle';
-import { CombatTelling } from '../../src/ui/combat-telling';
-import { Played } from '../support/played';
+import { Tiny } from './support/tiny';
+import { PlaySession } from '../src/session/play-session';
+import { Journey } from '../src/session/journey';
+import { Barks } from '../src/narrative/barks';
+import { Battle } from '../src/battle';
+import { CombatTelling } from '../src/ui/combat-telling';
+import { Played } from './support/played';
 
 // What a companion says in a fight is remembered past it (CL-37: "Gesk sneers: 'Pathetic.'" in three fights running):
 // the lines said are kept in the campaign's record of what has been told (CampaignEvent.voiced, kind bark), and a

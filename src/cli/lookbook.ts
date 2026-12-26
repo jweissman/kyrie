@@ -4,7 +4,7 @@
 // (bin/kyrie lookbook [--html out/site/lookbook]). Run it after a change to a component of the page or the rows.
 // `bin/kyrie lookbook --check` writes nothing and says where the rows or the specimens kept differ from those made now
 // `bin/kyrie lookbook --watch` serves it live while a page is designed (LookbookWatch).
-// (test/small/lookbook runs it in a process of its own, so that nothing another spec left drawn is drawn into them).
+// (test/lookbook runs it in a process of its own, so that nothing another spec left drawn is drawn into them).
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { LookbookRows } from './lookbook-rows';

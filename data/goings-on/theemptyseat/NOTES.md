@@ -1,6 +1,6 @@
 # The Empty Seat: notes
 
-The Act III sketch, the one part of these notes a spec reads (test/small/succession-witnesses: every province's
+The Act III sketch, the one part of these notes a spec reads (test/succession-witnesses: every province's
 witness is named in it). The rest (the current slice, the conversation audit, the Guild's commissions, the five
 institutions, the implemented Act IV and its follow-up) and the design chapters beside it (ACT-IV.md, HIGH-CITY.md,
 MATHEMATICAL-WORLD.md) are at the tag docs-compact-2026-12-28; the going-on itself is its data, and what its authors

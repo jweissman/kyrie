@@ -162,7 +162,7 @@ Feature: Paintings and portraits
       every frame and element is drawn from them by the game's own page and components, in both clients, its markup
       kept in doc/lookbook/specimens.html; the palette from Emphasis with the colour grammar; the one frame outlined;
       published at out/site/lookbook beside the handbooks. The terrains are OR-2541's
-    Spec: test/small/lookbook.test.ts
+    Spec: test/lookbook.test.ts
     In: the lookbook
     Test: builds: its rows are the engine's answers now, and its specimens what the components draw of them now
     Note: 14 December, the owner: "over time we should also build up a whole design system with foundations and atoms

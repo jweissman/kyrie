@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { Canon } from '../../src/canon/canon';
-import { DeepPurposes } from '../../src/world/deep/deep-purposes';
-import { DeepSites } from '../../src/world/deep/deep-sites';
-import { ModuleSource } from '../../src/world/kyr-values';
-import type { Region, Site } from '../../src/world/region-writer';
+import { Canon } from '../src/canon/canon';
+import { DeepPurposes } from '../src/world/deep/deep-purposes';
+import { DeepSites } from '../src/world/deep/deep-sites';
+import { ModuleSource } from '../src/world/kyr-values';
+import type { Region, Site } from '../src/world/region-writer';
 
 // Every band of the deep that has speech, and a temper that hears words, can be spoken with, and once warned off it
 // goes (OR-10690): one of a people could be, and one written by its kind (the singing halls' cantors, the king's men)

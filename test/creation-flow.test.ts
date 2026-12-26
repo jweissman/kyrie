@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { Creation } from '../../web/engine/creation';
-import { CreationFlow } from '../../src/creation/creation-flow';
-import type { Setting } from '../../src/creation/protocol';
-import { TerminalCreation } from '../../src/cli/terminal-creation';
-import { EngineHost } from '../../web/engine/engine-host';
-import type { Asking } from '../../src/cli/terminal-input';
+import { Creation } from '../web/engine/creation';
+import { CreationFlow } from '../src/creation/creation-flow';
+import type { Setting } from '../src/creation/protocol';
+import { TerminalCreation } from '../src/cli/terminal-creation';
+import { EngineHost } from '../web/engine/engine-host';
+import type { Asking } from '../src/cli/terminal-input';
 
 // Making the protagonist is one flow in the engine (CreationFlow): its steps, their cards and what a choice settles,
 // so that no client keeps its own script (the owner, 14 November). The page's rules as they stood: a people narrows

@@ -5567,7 +5567,7 @@
    "kind": "direction",
    "was": "defect",
    "pri": "P2",
-   "why": "26 Dec, triage (DR-466): the owner's budget, a direction by its own words; held meanwhile by a ratchet that only falls (test/small/corpus-words)."
+   "why": "26 Dec, triage (DR-466): the owner's budget, a direction by its own words; held meanwhile by a ratchet that only falls (test/corpus-words)."
   },
   "OR-8052": {
    "kind": "requirement",

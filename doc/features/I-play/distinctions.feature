@@ -40,7 +40,7 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
     Test: is by the calling of whoever comes, as the keeper of that house takes it
 
   Scenario: Each calling has a way past some kind of band that no other has, at its odds (OR-11383)
-    Spec: test/small/a-callings-way-past.test.ts
+    Spec: test/a-callings-way-past.test.ts
     In: a calling's own way past a band
     Test: is offered to that calling alone, by the kind of band it is, one row and in the lie's place
 

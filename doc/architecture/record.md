@@ -162,7 +162,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | BP-08 | Classificatory labels on the visible page ("to learn", "to gain", "worth a look", "for you", "by the rules", "In play, by the rules"): off the page, kept for screen readers and the colourless… | fixed | P1 |  |
 | BP-09 | Press-and-hold to choose a creation card read as the game ignoring the… | superseded (16 Nov) | P0 |  |
 | BX-01 | The setting/framework boundary: can another setting define and execute its own game… | bankrupt (29 Nov) | P2 |  |
-| BX-02 | The shared rules cannot be taken in part: a world of its… | closed (27 Nov): test/small/rule-packages | P1 |  |
+| BX-02 | The shared rules cannot be taken in part: a world of its… | closed (27 Nov): test/rule-packages | P1 |  |
 | C1 | One repeatable unit of play (evidence → plan → resistance → consequence… | reference: lives in FH-01; forward design | — |  |
 | C2 | The atlas over-classifies: known, suspected, uninterpreted | reference: lives in forward design A; atlas synthesis | — |  |
 | C3 | Character perception must not become class-gated content | reference: lives in R7-02; forward design A | — |  |
@@ -507,7 +507,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-21 | test/mage-play "keeps a companion…" fails on main and on the base before… | fixed (16 Nov, diagnosed): test/mage-play | P1 |  |
 | OR-22 | A white first frame before the dark studio mark (review-e729 f000) (mission-22/review-e729.md) | fixed on m22 | P2 |  |
 | OR-24 | The first scene arrives half-built and then rearranges: loader copy left in… | fixed on m22 | P1 |  |
-| OR-25 | Creation's defaults leak across callings: a mage's "before" step lights no row… | fixed (17 Nov): test/small/creation-flow | P1 |  |
+| OR-25 | Creation's defaults leak across callings: a mage's "before" step lights no row… | fixed (17 Nov): test/creation-flow | P1 |  |
 | OR-26 | Creation's summary uses words the player never saw (abjurer, artificer, a sling)… | fixed on m22: src/creation/creation-flow.ts | P2 |  |
 | OR-27 | Phone: the × overlaps the location line; Set out now wraps to… | fixed on m22 | P1 |  |
 | OR-29 | A check's dice on the opening's prose pages and in a place's… | fixed on m22: test/small/talk-how | P2 |  |
@@ -526,7 +526,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-44 | Slow to reach the game: keys only once the title's reveal is… | duplicate (1 Dec, register-1201) | P2 | startup |
 | OR-47 | The menu jumps about 32 px as an act is taken: the… | fixed (17 Nov): test/menu-still-browser | P1 |  |
 | OR-48 | Phone conversation: rows half under a mask, a reply's first line faded… | fixed (17 Nov): test/reply-in-view-browser | P1 |  |
-| OR-50 | Creation shows a life before it is chosen: the elf and the… | fixed (17 Nov): test/small/creation-flow | P1 |  |
+| OR-50 | Creation shows a life before it is chosen: the elf and the… | fixed (17 Nov): test/creation-flow | P1 |  |
 | OR-52 | The opening's Continue is a third control (centred; boxed on desktop, bare… | duplicate of OR-31 (19 Nov, audit) | P2 |  |
 | OR-53 | Small: a greyed magnifier in the rail when there is nothing to… | fixed (17 Nov): test/reader-browser | P3 |  |
 | OR-54 | On a phone no reticle at all while holding; the row's fill… | fixed (17 Nov): test/hold-fill-browser | P1 |  |
@@ -721,7 +721,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-400 | The Weather Drove can stall: the Widow called but never turned, the… | closed (24 Nov): test/weatherdrove | P1 |  |
 | OR-403 | The lint advises anchoring what cannot be anchored: an ending, a chapter… | duplicate (25 Nov) | P3 |  |
 | OR-406 | The Weather Drove's nineteen topics whose words are all they do (Bessie's… | closed (24 Nov): test/small/inert-acts | P3 |  |
-| OR-407 | Clear horizons for evaluation (the owner, 24 November: "just testing a tiny… | closed (27 Nov): test/small/rule-packages | P1 |  |
+| OR-407 | Clear horizons for evaluation (the owner, 24 November: "just testing a tiny… | closed (27 Nov): test/rule-packages | P1 |  |
 | OR-411 | Nothing marked in a site gone through: on iscoed's gold-follower, seven turns… | closed (25 Nov): test/small/frontier | P2 |  |
 | OR-412 | The page led into a fight that could end the life of… | closed (24 Nov): test/small/no-lead-into-death | P1 |  |
 | OR-413 | A combat place quests return a company to does not restock: what… | closed (24 Nov): data/generation/town/undertown.kyrt | P2 |  |
@@ -996,7 +996,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-1561 | A move aimed from a kind opened in a fight (a spell… | closed (27 Nov): test/small/whom-in-place | P2 |  |
 | OR-1563 | Whom to strike stood away from the menu on a wide screen:… | closed (27 Nov): test/small/whom-in-place | P1 |  |
 | OR-1564 | test/fight-geometry-browser holds nothing on main: its walk to the rats pressed Bask's… | closed (r5) · 27 Nov: test/fight-geometry-browser | P2 | fights |
-| OR-1580 | The kernel still declares the two acts of conflict (split from BX-02) | closed (28 Dec, conflict-1228): test/small/rule-packages | P1 | architecture |
+| OR-1580 | The kernel still declares the two acts of conflict (split from BX-02) | closed (28 Dec, conflict-1228): test/rule-packages | P1 | architecture |
 | OR-1600 | A move re-grounds most of what the company may do to find… | closed (27 Nov, perf2-1127): test/small/grounding-by-place | P1 |  |
 | OR-1601 | The screen's chart is worked out again on 44 of the golden… | closed (27 Nov, perf2-1127): test/small/chart-kept-here | P2 |  |
 | OR-1620 | The five expeditions' delver took up nothing but coins: its policy took… | closed (27 Nov): test/small/expedition-answers | P1 |  |
@@ -1433,12 +1433,12 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-7828 | scene-raise carries a topic's `once only` / `once` into its condition, which… | closed (8 Dec, raise-1214): test/small/scene-raise-shapes | P2 | forms |
 | OR-7829 | A raised Give of a catalog item does not bind in the… | closed (8 Dec, raise-1214): test/small/scene-raise-shapes | P2 | forms |
 | OR-7830 | scene-raise's raised speech lowers to `said_<id>()` calls the module never declares, so… | closed (9 Dec): test/small/adventures-raised | P2 | forms |
-| OR-7831 | scene-raise renames observations: windfall's orchard_2…orchard_4, orchard_still and orchard_fire come back as orchard_0_2…orchard_0_7,… | closed (8 Dec, raise-1214): test/small/scene-raise-ids | P2 | forms |
+| OR-7831 | scene-raise renames observations: windfall's orchard_2…orchard_4, orchard_still and orchard_fire come back as orchard_0_2…orchard_0_7,… | closed (8 Dec, raise-1214): test/scene-raise-ids | P2 | forms |
 | OR-7833 | scene-raise writes forms its own lowering refuses: a person placed nowhere (thrume… | closed (8 Dec, raise-1214): test/small/scene-raise-shapes | P2 | forms |
-| OR-7834 | scene-raise writes acts and guards that read two ways in data/rules/scene.mercy, so… | closed (9 Dec): test/small/phrase-collisions | P2 | forms |
+| OR-7834 | scene-raise writes acts and guards that read two ways in data/rules/scene.mercy, so… | closed (9 Dec): test/phrase-collisions | P2 | forms |
 | OR-7845 | doc/architecture/features.json conflicted on nearly every rebase: each branch adds "OR-NNNN": "<feature>" lines… | closed (9 Dec, tools-1209): test/small/features-merge | P1 | testing |
 | OR-7861 | A find set on the loft's shelf is told twice, the second… | closed (9 Dec, defects-1223): test/features/world/the-loft-kept.pin | P2 | lodging |
-| OR-7875 | A raise to scene scripts must keep every declaration's stable id: scripts/scene-raise.ts… | closed (9 Dec, ids-1209): test/small/scene-raise-ids | P1 | forms |
+| OR-7875 | A raise to scene scripts must keep every declaration's stable id: scripts/scene-raise.ts… | closed (9 Dec, ids-1209): test/scene-raise-ids | P1 | forms |
 | OR-7919 | A speech inside an event's narration is not read as speech when… | closed (6 Dec, pulp-1211): test/small/said-by | P2 | openings |
 | OR-7963 | A spec that begins reference worlds costs about 3 GB of memory… | closed (7 Dec, r3-1213): test/features/world/gold-to-help.pin | P1 | testing |
 | OR-7975 | A module's rules are not fired at its start by the host,… | closed (8 Dec, rest-1213): test/lazy-placements-s0 | P2 | rules-meet |
@@ -1861,7 +1861,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | PF-02 | The runner (the terminal's agents, the walkers) offered an opener done by… | fixed | P1 |  |
 | PF-03 | Every remaining break is the `held` why (an aim heard of, not… | fixed | P1 |  |
 | PG-01 | Character standing as a progression framework (the owner, 19 November, doc/design/directions-2026-11-19.md (archived: docs-prune-2026-12-28) §3):… | bankrupt (29 Nov) | P3 |  |
-| PL-01 | The headless terminal hid the page's promises: no signals, no Follow, an… | fixed: test/small/terminal-piped | P1 |  |
+| PL-01 | The headless terminal hid the page's promises: no signals, no Follow, an… | fixed: test/terminal-piped | P1 |  |
 | PL-02 | A journey's fights were fought for the player (headless `travel:` legs used… | fixed: test/small/journey-fight | P1 |  |
 | PL-03 | Blue ("to learn") on an act that teaches nothing: the wagoner's "Offer… | fixed: test/small/blue-teaches | P1 |  |
 | PL-05 | Gold on whatever has its own act at the place the aim… | fixed: test/small/gold-at-the-place | P0 |  |
@@ -1991,14 +1991,14 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | T24-08 | The standing modules' people written human in a dwarf or elf country; the reader a mage… | fixed · 13 Nov: test/overlays | — |  |
 | T24-10 | The CI never keeps the parse store; every job parses every text | fixed: .github/workflows/ci.yml | P2 |  |
 | T24-11 | `Campaign.install` of a province costs more the more are installed (quadratic over… | bankrupt (29 Nov) | P2 |  |
-| T24-12 | The terminal's numpad shortcuts (7/9/1/3) shadowed the numbers 1 and 3 of… | fixed · 13 Nov: test/small/terminal-piped | — |  |
+| T24-12 | The terminal's numpad shortcuts (7/9/1/3) shadowed the numbers 1 and 3 of… | fixed · 13 Nov: test/terminal-piped | — |  |
 | T24-13 | The road in described the ditched cart twice, nearly word for word… | fixed · 13 Nov: test/terminal-road-in | — |  |
-| T24-14 | Cold review A (headless, integrated build, a1 kin warrior, 94 commands): the terminal's foreground left out the question an aim waits on (only under `all`, eight times); its fight… | fixed · 13 Nov: test/small/terminal-piped | — |  |
+| T24-14 | Cold review A (headless, integrated build, a1 kin warrior, 94 commands): the terminal's foreground left out the question an aim waits on (only under `all`, eight times); its fight… | fixed · 13 Nov: test/terminal-piped | — |  |
 | T24-15 | Review A: time said against time spent: the 8-minute road took about… | fixed for the terminal (where both were seen): test/small/stated-time | P2 |  |
 | T24-16 | Review A: contradictions: Odo "has said nothing since the ditch" just after a story; the aim… | duplicate of NP-01 | P2 |  |
 | T24-17 | Review A: grammar of groups ("a cave spiders… is here", "a dead things raised"); the lantern filled twice; a nest searched says nothing; the antidote handed over is not offered when a companion… | fixed (13 Nov): test/small/last-of-band | P2 |  |
 | T24-18 | Review A: every notice job is a small dungeon of 2–4 rooms;… | closed (20 Nov, ad0b402da): test/small/larger-place | P1 |  |
-| T24-19 | Cold review B (headless, pine, elf thief): a stated option ("Creep round … pinch out the black candle") could not be taken by its label; empty talk ("waits to be told why he should"; "one of him says" of a lone man); a hare said put in the hands not in the pack; the aim switched without a word and back; raw markdown (`*habit*`); `q` prints a stack trace; doubled way labels ("Take the road… | closed (20 Nov, tribunal): test/small/terminal-piped | P1 |  |
+| T24-19 | Cold review B (headless, pine, elf thief): a stated option ("Creep round … pinch out the black candle") could not be taken by its label; empty talk ("waits to be told why he should"; "one of him says" of a lone man); a hare said put in the hands not in the pack; the aim switched without a word and back; raw markdown (`*habit*`); `q` prints a stack trace; doubled way labels ("Take the road… | closed (20 Nov, tribunal): test/terminal-piped | P1 |  |
 | T24-20 | Names in the first half hour are old-tongue and foreign (Merscfaenn, Neblalac,… | closed (20 Nov, tribunal): test/old-names | P1 |  |
 | T24-25 | Three of cold review B's fixes unpinned: the hare said to go… | bankrupt (29 Nov) | P2 |  |
 | TB-01 | One projection, 1:1 semantic parity: the terminal and the page agree, from… | duplicate (20 Nov) | P1 |  |
@@ -2081,7 +2081,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | WB-07 | Whether the Account bible is withdrawn as a corpus-wide authoring mandate and… | bankrupt (29 Nov) | P2 |  |
 | WD-05 | Every origin that begins on the way into a town begins with… | closed (20 Nov, tribunal): test/iscoed-opening | P1 |  |
 | WD-08 | The first hour has three dramatic shapes: go to the nearest lesser… | duplicate of OR-84 (20 Nov, tribunal) | P1 |  |
-| WD-11 | A drawn country's life is matched to one kind of past: CreationFlow.circumstance… | fixed (17 Nov): test/small/creation-flow | P2 |  |
+| WD-11 | A drawn country's life is matched to one kind of past: CreationFlow.circumstance… | fixed (17 Nov): test/creation-flow | P2 |  |
 | WD-12 | The first town is the provinces' crossroads: from Porthalen's landing 45 ways… | closed (25 Nov): test/small/first-town-provinces | P1 |  |
 | WD-14 | A module cannot begin the company in a place of its own:… | bankrupt (29 Nov) | P3 |  |
 | WM-01 | The world forgets: the Gaffer "comes off his fleeces" after death; the… | closed (20 Nov): test/golden-told | P1 |  |

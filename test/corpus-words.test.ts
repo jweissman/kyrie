@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { CorpusWords } from '../../scripts/corpus-words';
-import { Ratchets } from '../../scripts/ratchet-ledger';
+import { CorpusWords } from '../scripts/corpus-words';
+import { Ratchets } from '../scripts/ratchet-ledger';
 
 // The corpus's words against its budget (OR-9211; the owner, 21 December: half a million words): the whole may only
 // fall until it is within the budget, a fall written back (`bun scripts/corpus-words.ts --write`) so that the count

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { Processes } from '../../src/process';
-import { HonestPlayer } from '../support/honest-player';
+import { Tiny } from './support/tiny';
+import { Processes } from '../src/process';
+import { HonestPlayer } from './support/honest-player';
 
 // The small stories a generated element may have (data/generation/wild/chains.kyrt; OR-10375), each staged in a tiny
 // world on somebody by some water and played to its end, where it is found: what was done is there to see after.

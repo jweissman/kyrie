@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'bun:test';
 import { DeclaredLines } from 'kyr-lang';
-import { Canon } from '../../src/canon/canon';
-import { CreatureVariants } from '../../src/creature-variants';
-import { DeepBelow } from '../../src/world/deep/deep-below';
-import { DeepGates } from '../../src/world/deep/deep-gates';
-import { DeepKnown } from '../../src/world/deep/deep-known';
-import { DeepLayouts } from '../../src/world/deep/deep-layout';
-import { DeepPlans } from '../../src/world/deep/deep-plan';
-import { DeepRooms } from '../../src/world/deep/deep-rooms';
-import { DeepPurposes, type DeepGroup, type DeepPurpose } from '../../src/world/deep/deep-purposes';
-import { DeepTold } from '../../src/world/deep/deep-told';
+import { Canon } from '../src/canon/canon';
+import { CreatureVariants } from '../src/creature-variants';
+import { DeepBelow } from '../src/world/deep/deep-below';
+import { DeepGates } from '../src/world/deep/deep-gates';
+import { DeepKnown } from '../src/world/deep/deep-known';
+import { DeepLayouts } from '../src/world/deep/deep-layout';
+import { DeepPlans } from '../src/world/deep/deep-plan';
+import { DeepRooms } from '../src/world/deep/deep-rooms';
+import { DeepPurposes, type DeepGroup, type DeepPurpose } from '../src/world/deep/deep-purposes';
+import { DeepTold } from '../src/world/deep/deep-told';
 
 // Each makers' level's way down is held by a leader of its own (OR-11176; the owner, 24 December: "these dungeons feel
 // like 2 levels and maybe 10 (very boring) combats"). None of 40 barrows had anyone of the king's at his door: whoever

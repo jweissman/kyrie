@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
-import { Canon } from '../../src/canon/canon';
-import { Challenge } from '../../src/world/challenge';
-import { Parties } from '../../src/world/parties';
-import { DeepCountries } from '../../src/world/deep/deep-country';
-import world from '../../data/generation/scenes/orsino-world.json';
-import { DeepLayouts } from '../../src/world/deep/deep-layout';
-import { DeepPacing } from '../../src/world/deep/deep-pacing';
-import { DeepPurposes, type DeepGroup, type DeepPurpose } from '../../src/world/deep/deep-purposes';
+import { Canon } from '../src/canon/canon';
+import { Challenge } from '../src/world/challenge';
+import { Parties } from '../src/world/parties';
+import { DeepCountries } from '../src/world/deep/deep-country';
+import world from '../data/generation/scenes/orsino-world.json';
+import { DeepLayouts } from '../src/world/deep/deep-layout';
+import { DeepPacing } from '../src/world/deep/deep-pacing';
+import { DeepPurposes, type DeepGroup, type DeepPurpose } from '../src/world/deep/deep-purposes';
 
 // The first dungeon's own country (DeepCountries; data/generation/deep/country.json): under a fen, the fells or the
 // snow its first level holds the country's bands and leaders beside the deep's own, and the levels below the country's
