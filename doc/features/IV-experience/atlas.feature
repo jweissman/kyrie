@@ -378,3 +378,15 @@ Feature: The Atlas: marks and their witnesses
       three of wonder. A risk run that did not strike on the one roll replayed is read as a chance, not a promise
       broken
     When: M22-beta, Game
+
+  @OR-9217 @P2 @direction
+  Scenario: The rail's instruments are tinted by what they hold, the map and the compass by their ways
+    Wanted: The rail's two kinds held consistently: instruments tinted by what they hold (the diamond by every lens's pips; the map and the compass by the pips of every way they hold), and lenses, each a pip where it holds an indicated act; the misfits (the book's backstage and character pages, and Yourself) out of the rail into the hamburger's aside (OR-8668, amended: the word 'Game' gone, the aside unfolding useful stats and a synopsis of the party's roster) | the owner, 21 December (asks/2026-12-16-rail-kinds.md)
+    Status: open (21 Dec): direction. The book out of the rail and into the party's aside, opened by the aim there, 28 December (DR-382, DR-389); Yourself is a lens and one of the rail's; left: the map and the compass tinted by the ways they hold
+    When: M22-beta, Game
+
+  @OR-9219 @P2 @direction
+  Scenario: The four favour acts that are marked, four intentions in four colours where they can
+    Wanted: Indicated acts promoted ahead of unindicated ones, reconciled with the four's other heuristics (four different colours, four different intentions: doc/design/menu-items.md) | the owner, 21 December (asks/2026-12-16-rail-kinds.md)
+    Status: open (21 Dec): direction
+    When: M22-beta, Game

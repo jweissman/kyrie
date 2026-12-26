@@ -5424,6 +5424,66 @@
    "was": "defect",
    "pri": "P2",
    "why": "9 Dec (defects-1222): attacking again at once the one the company yielded to breaks no claimed contract (a yield holds the foe back, Query confronts); how long a yield should hold the company back is a design call; the told half was not reproduced on a fragment"
+  },
+  "OR-9204": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): filed as a direction by its own words, designed with OR-9203 and OR-9205; no contract the game claims is broken."
+  },
+  "OR-9205": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): filed as a direction by its own words; today's compass keeps the contract it claims, the lens of places."
+  },
+  "OR-9511": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): filed as a direction by its own words, after OR-9204's hex view."
+  },
+  "OR-9217": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): filed as a direction by its own words; what is left of it, the map and the compass tinted by the ways they hold, is a thing to add."
+  },
+  "OR-9218": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): filed as a direction by its own words; it is a lens now, and what it should be is a design."
+  },
+  "OR-9219": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): filed as a direction by its own words; the four's order is ruled and kept (test/small/atlas-outweighs)."
+  },
+  "OR-141": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): how the page is built; no page was found where the three disagree before a player."
+  },
+  "UI-11": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): every fault it named is mended or ruled; what is left is an audit never made."
+  },
+  "OR-6197": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a spec that is wanted, not a fault seen; the Spectrum's walk by keys alone stands meanwhile (test/spectrum-browser)."
+  },
+  "UI-14": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): nothing told is untrue; the count beside a ware is a thing to add, as what is worn is said now (src/ui/purchase-compare.ts)."
   }
  },
  "blockedBy": {
@@ -5472,10 +5532,8 @@
   "PL-29": "OR-743",
   "T24-09": "OR-743",
   "OR-195": "OR-743",
-  "GR-23": "OR-743",
   "CO-19": "OR-743",
   "CP-15": "OR-743",
-  "GR-21": "OR-743",
   "CL-50": "OR-743",
   "OR-881": "OR-741",
   "OR-920": "OR-741",

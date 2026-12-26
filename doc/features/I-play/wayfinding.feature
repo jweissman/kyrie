@@ -418,3 +418,21 @@ Feature: Wayfinding and bearings
       wherever a site is laid out in levels under the ground (Depth.dungeon, Depth.where); a cellar is said only by how
       deep it is, as before. Coming into it, going from one level to another and coming out are told once, with what
       else the act came to (DungeonCrossed): "Into the dungeon, level 1". Other ground is named by the head's own line
+
+  @OR-9204 @P2 @direction
+  Scenario: The hex view: a hex's places and how they connect, and a cutaway of a place of many parts
+    Wanted: The hex view: the hex's major accessible outdoor places and how they connect, and for a complex place (a city, a dungeon, an academy, a temple) a structure view, an architectural cutaway of its places and connections | the owner, 21 December (asks/2026-12-16-topology-compass.md)
+    Status: open (21 Dec): direction, designed with OR-9203 and OR-9205; the hex as the company knows it is an engine view in the party's aside (25 Dec, HexView: test/small/hex-view), and the page draws it as the world map zoomed in on it (OR-11261: test/small/hex-glance); left, the structure view of a complex place; 21 Dec night, the owner (asks/2026-12-16-hex-zoom.md): the hex view is the world map zoomed into the hex, never a drawing of its own, rich with the hex's places, roads, rivers and the adventures' ways in; topology first, mapped onto the hex's space, props of fitting geometry, the company's portrait hovered as on the hexcrawl map
+    When: M22-beta, Game
+
+  @OR-9205 @P2 @direction
+  Scenario: The compass is an instrument that raises the map of the hex, a destination pointed at and travelled to
+    Wanted: The compass an instrument: activated, it surfaces the local hex map with its places, a destination pointed at and travelled to; deep in a structure it points outdoors, within a bound on pathfinding (never through a labyrinth) | the owner, 21 December (asks/2026-12-16-topology-compass.md)
+    Status: open (21 Dec): direction, designed with OR-9203 and OR-9204; today the compass is the places lens's mark. 25 Dec: the local hex map is an engine view (HexView) in the party's aside, read only; no destination is pointed at on it yet
+    When: M22-beta, Game
+
+  @OR-9511 @P2 @direction
+  Scenario: One map at four scales, from the scene to the hex, the hexcrawl and whole countries
+    Wanted: Zooming out: a world-scale act, had where the map is earned, from the scene to the compass layer (the hex view), to the hexcrawl map, to a strategic view of whole countries, each the same map at a coarser scale, slowly zoomed | the owner, 21 December (asks/2026-12-16-hex-zoom.md)
+    Status: open (21 Dec): direction: one map projection at four scales; the strategic view perhaps an instrument of its own (a planetary map of countries), a stage of creation for it only if it costs the start nothing; under the map's rulings (an in-world instrument, earned; nothing flashes)
+    When: M22-beta, Game
