@@ -134,7 +134,7 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
   scripts/test-lane.ts images)` in a full worktree).
 - **Landing:** `scripts/landing/land.sh <sha>` (an explicit sha; it changes the sha). The lead gates with
   `scripts/landing/gate.sh` (`WT= TAG= SHA=`), stacks batches with `scripts/landing/stack.sh`, and lands in order
-  through `scripts/landing/queue.sh <file>` (plain lines together, `solo…` and `mend…` alone). Batch landings: each
+  through `hs landing` (DR-435: `enqueue <sha> --needs-ci --reason … --apply`, then `run --apply`). Batch landings: each
   push cancels main's CI (the owner, 26 November). Run `bun run test:small` before landing prose. Main's push CI runs
   the push lane only: a branch that changes what a page offers, the rules, data, the gold, forecasts, fights or lives
   gets a green full-lane run (`gh workflow run ci.yml --ref <branch>`) first. Main's nightly is read every morning; red

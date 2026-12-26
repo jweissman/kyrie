@@ -347,7 +347,7 @@ holds no deploy.
 | [gate.sh](../../scripts/landing/gate.sh) (`WT= TAG= SHA=`) | Works in a throwaway worktree (`/var/tmp/kyrie/wt-gate`) at the sha. It rebases, installs, runs the reverts guard, then check:fast and test:small under heavy.sh, ahead of every run that waits, each retried once on failure. If main moved it rebases again; it calls land.sh with `KYRIE_LAND_FF` set to the owner's checkout. It holds `gate.lock` throughout: one gate at a time. Logs are in `/var/tmp/kyrie/logs/<tag>-*.log`. |
 | [land.sh](../../scripts/landing/land.sh) `<sha>` | Under a lock, in `/var/tmp/kyrie/wt-land`, it waits until main's push and Pages runs are idle. If main moved, it rebases with the merge drivers, re-bootstraps and runs check:fast. It runs the full `bun run lint`, then lists the register rows that cite a changed spec (`READ AGAIN:`). It pushes and watches its own CI run by head sha, printing `CI GREEN` or `CI RED`. It fast-forwards `KYRIE_LAND_FF` only to a green main. |
 | [stack.sh](../../scripts/landing/stack.sh) `<sha>…` | Cherry-picks a batch onto the current worktree's HEAD, resolving the register's files as the rebase does. Any other conflict stops with `STOP at <sha>: <file>` (exit 2). It refuses the owner's checkout. |
-| [queue.sh](../../scripts/landing/queue.sh) `[--watch] <file>` | Lands a queue file's lines in order (below). |
+| [entry.sh](../../scripts/landing/entry.sh) `<sha>…` | What `hs landing` runs for each entry of the queue (below): it asks for the branch's evidence, stacks several commits off main where there are several, then calls gate.sh. |
 | [finish.sh](../../scripts/landing/finish.sh), [full.sh](../../scripts/landing/full.sh) | Run the branch's full CI lane (section 3). |
 | [fold.sh](../../scripts/landing/fold.sh) `<since> <branch>` | Cherry-picks a helper's commits onto the branch checked out here, with the mechanical conflicts resolved; it stops at any other. |
 
@@ -356,33 +356,32 @@ main. To ask whether a commit has landed, run `git cherry origin/main <sha>`; no
 
 ### The queue
 
-One runner over one file replaces hand-made chains of waits. Add your line to the file already running, never start a
-second beside it:
-
-```
-# a comment; a line the runner has taken becomes "# done <tag> …", "# failed <tag> …" or "# red <tag> …"
-mytag  <date>-mything  <sha>              a branch's head, gated and landed as it is
-batch  -               <sha>,<sha>        a batch, stacked by stack.sh in a fresh worktree off main, gated once
-mend-x <date>-mend     <sha>              a mend: lands alone, and runs even while main is red
-solo-y <date>-y        <sha>              lands alone
-```
+`hs landing` keeps the queue (DR-435) and our own scripts do the landing. Each entry is an exact commit, with its state
+and its reason in a log that is only added to. One runner works at a time. Run it from a worktree on main's newest
+scripts, never from the owner's checkout, and leave that worktree's `scripts/landing` alone while it runs:
 
 ```sh
-scripts/support queue-add /var/tmp/kyrie/queue.txt mytag <date>-mything <sha>
-cd /var/tmp/kyrie/<a worktree> || exit 1; scripts/landing/queue.sh --watch /var/tmp/kyrie/queue.txt
+git fetch -q origin
+scripts/support landing enqueue <sha> --needs-ci --reason "what it is" --apply      # one branch's head
+scripts/support landing enqueue <sha>,<sha> --batch --reason "…" --apply            # a batch: stacked, gated once
+scripts/support landing enqueue <sha> --tag mend --reason "…" --apply               # a mend: runs while main is red
+scripts/support landing run --apply                                                 # in the background, to a log
+scripts/support landing queue --all                                                 # what stands where, and why
 ```
 
-- **Before each landing,** the queue reads main's last push run. If it is red, the queue stops (exit 3) unless the
-  tag begins `mend`.
-- **Batching:** plain lines waiting in a row land together. They are stacked, gated once, and main's CI is waited on
-  once. A batch that fails its gate is taken again, one line at a time, so that the failing line is named.
-- **After a red:** if a landing leaves main red, the queue marks the line `red` and stops (exit 4). A person mends or
-  reverts it, then restarts the queue.
+- **Before each landing** it reads main's last push run and stops if that is red (exit 3), but for an entry tagged
+  `mend`. With `--needs-ci` it waits for the commit's own CI, and refuses the entry if that is red.
+- **After a red:** if a landing leaves main red the runner stops (exit 4). A person mends or reverts it.
+- **What it refuses for a person to settle:** a ref that has moved, a loosened ratchet, a deletion of what main touched
+  lately. The entry says what to do next. A newer commit of the same branch is a new entry: retire the old one
+  (`landing retire <id> --reason … --apply`).
+- **A runner that dies** leaves its entry where it stood, and the next run goes on from there.
+- **It says "landed on local main only, not pushed"** of every landing, because it does not know that land.sh pushes.
+  Read `PUSHED` and `CI GREEN` in `/var/tmp/kyrie/logs/q-<sha>-land.log`.
 - **Branch evidence.** A head that changes the player, the runtime, Kyr, the world, the canon, game data or browser play
   needs a green dispatch of ci.yml at that very commit, with every suite shard present and green
-  ([evidence.ts](../../scripts/landing/evidence.ts)); a mend needs it too. Each commit of a hand-picked batch is asked
-  separately, so prefer a single tested branch head for a series. Without it the queue stops before it edits the file
-  (exit 5): dispatch the run, and restart the queue once it is green. A red scheduled nightly only warns, to keep the
+  ([evidence.ts](../../scripts/landing/evidence.ts), asked by entry.sh); a mend needs it too. Each commit of a batch is
+  asked separately, so prefer a single tested branch head for a series. A red scheduled nightly only warns, to keep the
   way open for its repair.
 
 ### Reading CI
@@ -582,10 +581,10 @@ mechanism each has.
 
 | Rule | By |
 |---|---|
-| A change to play, rules, data or rows goes green on a dispatched full-lane run before it lands | evidence.ts, in queue.sh |
-| Never land onto a red main, except a mend | queue.sh (a tag `mend…`) |
+| A change to play, rules, data or rows goes green on a dispatched full-lane run before it lands | evidence.ts, in entry.sh |
+| Never land onto a red main, except a mend | hs landing (`--tag mend`) |
 | Fast-forward the owner's checkout only to a green main | land.sh (`FF HELD`) |
-| What is ready lands in one batch: one gate, one wait for CI | queue.sh |
+| What is ready lands in one batch: one gate, one wait for CI | hs landing (`--batch`) |
 | A stack must not delete what main touched lately | reverts-guard.sh in gate.sh |
 | The register's conflicts are resolved by row, never by taking one side | merge-drivers.sh, rebase-register.sh, stack.sh |
 | No test over ten seconds on the push lane; every new spec has a kept time | test-lane.ts, `test/small/push-lane`, `test/small/untimed-held` |
