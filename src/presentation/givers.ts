@@ -8,7 +8,7 @@ export class Givers {
   // Each such question, by its row, with whom it is put to.
   static of(frame: PlayerFrame): ReadonlyMap<string, string> {
     return frame.reading('givers', () => new Map(frame.spoken.filter(r => !r.action.addressee && !r.action.recalls
-      && Processes.given(frame.campaign, frame.knowing.taught(r.action)).length > 0)
+      && Processes.opened(frame.campaign, frame.knowing.taught(r.action)).length > 0)
       .map(r => [r.choice.id, r.action.speaker!])));
   }
   // Who has something to be asked now, of the revision's one offer (OR-7964), never the campaign asked again; and who

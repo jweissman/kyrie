@@ -25,9 +25,9 @@ export class LeadBears {
   }
   private static readonly grown: ReadonlySet<string> = new Set(['memberOf', 'travelsWith', 'creatureLevel', 'capable',
     'holdsPerk']);
-  // Whether a talk was led for no more than what they have to say.
-  static own(command: string, whys: Iterable<Why>): boolean {
-    return command.startsWith('talk_to(') && [...whys].every(w => this.theirs.has(w));
+  // Whether the act led was a talk with them, and led for no more than what they have to say.
+  static own(command: string, whom: string, whys: Iterable<Why>): boolean {
+    return command === `talk_to(${whom})` && [...whys].every(w => this.theirs.has(w));
   }
   // Whether nothing a talk has still to say is its teller's own: what they have heard alone, of which there is always
   // more, or nothing (a keeper's wares). Each question to the cook of Haddle Cross, and her pot after it, is a step
