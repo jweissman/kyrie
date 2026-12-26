@@ -7,10 +7,13 @@ import { SymbolTable, VocabularyContext, ActionIdentities, Diagnostics, type Act
 // before anything of it is installed. What it binds to is the act's identity, its installation's own (installation)
 // or the shared rules module's that declared it, never the name the installation will store it by.
 export class ActionBinding {
-  // A file's own copy, parsed: its references to acts said where they were written, in it.
+  // A file's parse: its references to acts said where they were written, in it (nothing of the parse written: it is
+  // the one kept, ModuleBundle.own).
   static filed(module: Module, path: string): Module {
-    for (const r of module.bound?.acts ?? []) { r.file ??= Diagnostics.short(path); }
-    return module;
+    const acts = module.bound?.acts;
+    if (!acts?.some(r => r.file === undefined)) { return module; }
+    const file = Diagnostics.short(path);
+    return { ...module, bound: { ...module.bound, acts: acts.map(r => r.file === undefined ? { ...r, file } : r) } };
   }
   // As a module is loaded: its request's id, or the host's it is a part of (ModuleExtension), whose acts are its own.
   static of(id: string, host: { record: { id: string }; module: Module } | undefined, own: Module, rules: Module) {

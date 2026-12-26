@@ -97,9 +97,10 @@ export class ModuleMade {
   // read by (relative, absolute), and the parse kept had kept its first reader's. Each is placed again as this reader
   // knows the lowering, its line too: its first reader may have known no script for it (OR-10972: the lint's, its map
   // let go among some hundreds of them), another's, or this one with other lines about it (OR-11010).
-  static filed(module: Module, text: string): void {
-    if (!SceneMap.of(text) || !module.bound?.acts.length) { return; }
-    module.bound = ActionIdentities.references(module, SymbolReferences.of(module), this.authored.bind(this, text));
+  static filed<M extends Module>(module: M, text: string): M {
+    if (!SceneMap.of(text) || !module.bound?.acts.length) { return module; }
+    return { ...module, bound: ActionIdentities.references(module, SymbolReferences.of(module),
+      this.authored.bind(this, text)) };
   }
   // The line its author wrote of a line and column of a lowered script's Kyr (SceneMap), where the Kyr is one.
   private static authored(text: string, line: number, column: number, named?: string) {

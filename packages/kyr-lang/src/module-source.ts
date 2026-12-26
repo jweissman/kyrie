@@ -5,6 +5,7 @@ import { ModuleWriter } from './module-writer';
 import { TemplatedPredicates } from './templated-predicates';
 import { TemplateShapes } from './template-shapes';
 import { DeclaredLines } from './declared-lines';
+import { FileValues } from './file-values';
 import type { Field } from './module-made';
 import { PersonParser } from './person-parser';
 import { PersonParts, type PersonPart } from './person-parts';
@@ -274,9 +275,9 @@ export class ModuleSource {
   }
   static read(line: string): Declared { return DeclaredLines.read(line); }
   // A value's line as the Kyr it stands for (written now, for a fact: DeclaredLines.kyr).
-  static twin(line: string): string { return DeclaredLines.kyr(DeclaredLines.read(line)); }
+  static twin(line: string): string { return DeclaredLines.twin(line); }
   // How wide a value's line is as its Kyr (a file is parted by its size), without writing a fact's Kyr.
-  static width(line: string): number { return DeclaredLines.width(DeclaredLines.read(line)); }
+  static width(line: string): number { return DeclaredLines.wide(line); }
   // A writer's lines as Kyr, each value written as its line (for inspection, and for what reads a writer's words).
   static text(lines: readonly string[]): string[] {
     return lines.map(l => ModuleSource.is(l) ? ModuleSource.twin(l) : l);
@@ -286,31 +287,35 @@ export class ModuleSource {
   // text as empty ones, so that what follows it keeps its line (a situation's record says the line it was written on:
   // SemanticRecords), and the grammar has only white space to pass over for it.
   static parted(file: string, lines: string[], start = 0): { text: string[]; source: FileSource } {
-    const text: string[] = [], declared: Declared[] = [];
+    const { text, ir } = ModuleSource.filed(file, lines, start);
+    return { text, source: ir ? JSON.parse(ir) as FileSource : { file, declared: [] } };
+  }
+  // The same as what is written of it: beside the text, what was declared (ir, the FileSource as JSON, each value as
+  // its line has it, never read to be written again) and the Kyr it stands for; neither where nothing was.
+  static filed(file: string, lines: readonly string[], start = 0): { text: string[]; ir?: string; kyr?: string } {
+    const text: string[] = [], declared: string[] = [], kyr: string[] = [];
     let at = start;
     for (const line of lines) {
-      if (ModuleSource.is(line)) {
-        const all = DeclaredLines.all(line), n = DeclaredLines.lines(all[0]!);
-        declared.push(...all.map(d => ({ ...d, at })));
-        for (let i = 0; i < n; i++) { text.push(''); }
-        at += n; continue;
-      }
-      text.push(line); at += line.length + 1;
+      if (!ModuleSource.is(line)) { text.push(line); at += line.length + 1; continue; }
+      const twin = ModuleSource.twin(line);
+      declared.push(DeclaredLines.placed(line, at)); kyr.push(twin);
+      for (let i = twin.indexOf('\n'); i >= 0; i = twin.indexOf('\n', i + 1)) { text.push(''); at++; }
+      text.push(''); at++;
     }
-    return { text, source: { file, declared } };
+    return { text, ...declared.length ? { ir: `{"file":${JSON.stringify(file)},"declared":[${declared.join(',')}]}`,
+      kyr: kyr.join('\n') } : {} };
   }
   // What was declared for each of a module's own files as values, in their order (none where nothing was), read from
   // beside them as its manifest names them (ir): for its loading, and for the composer reading its places and ways.
+  // (A memo of the files read held 49 MB, and was never hit under a budget with no time lost: cache-spike.md, 7
+  // December.)
   static sources(manifest: { source: string | string[]; ir?: Record<string, string> }, path: string,
     source: { read(path: string): Promise<string>; resolve(relative: string, from?: string): string }):
-    Promise<(FileSource | undefined)[]> {
+    Promise<(FileValues | undefined)[]> {
     const files = typeof manifest.source === 'string' ? [manifest.source] : manifest.source;
     return Promise.all(files.map(async f => manifest.ir?.[f]
-      ? ModuleSource.parsed(await source.read(source.resolve(manifest.ir[f], path))) : undefined));
+      ? new FileValues(await source.read(source.resolve(manifest.ir[f], path))) : undefined));
   }
-  // What was declared beside a file, read from its text: a memo of the files read held 49 MB, and was never hit under a
-  // budget with no time lost (cache-spike.md, 7 December).
-  private static parsed(text: string): FileSource { return JSON.parse(text) as FileSource; }
   // A file's text with what was declared beside it put back where its lines were (see parted): the file as its writer
   // wrote it, for what reads a file's words (who the country's people are, as they come).
   // In one pass from the start, each declaration's Kyr in place of its empty lines (put back from the end, each into
@@ -335,9 +340,5 @@ export class ModuleSource {
       out = `${out.slice(0, at)}${DeclaredLines.kyr(d)}\n${out.slice(at + DeclaredLines.lines(d))}`;
     }
     return out;
-  }
-  // The Kyr the declarations stand for, as a file to read (never parsed in play).
-  static kyr(source: FileSource): string {
-    return source.declared.filter(d => !d.joined).map(d => DeclaredLines.kyr(d)).join('\n');
   }
 }

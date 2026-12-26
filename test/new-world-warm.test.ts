@@ -47,7 +47,7 @@ describe('a new world, warm', () => {
     const keyed = new Map<string, { text: string; declared: Parameters<typeof ModuleParser.chunkedWithin>[2] }>();
     const key = KeptParses.key.bind(KeptParses);
     const keying = spyOn(KeptParses, 'key').mockImplementation((context, text, declared = []) => {
-      const k = key(context, text, declared); keyed.set(k, { text, declared }); return k;
+      const k = key(context, text, declared); keyed.set(k, { text, declared: 'declared' in declared ? declared.declared : declared }); return k;
     });
     const kept = spyOn(ParseCache, 'set');
     const run = await Warm.start(y);

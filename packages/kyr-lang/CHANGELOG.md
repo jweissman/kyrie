@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.18.0: what was declared beside a file as values is a `FileValues`, the JSON kept of it, read only where the values are asked for (`ModuleSource.sources` gives them); a file's parse as it is kept, uncopied, is `ModuleParser.keptWithin`, where `KeptParses.of` was (`KeptParses.declared` is gone); and `ModuleSource.filed` is what is written of a file's lines, each value as its line has it, where `ModuleSource.kyr` wrote their Kyr of what `parted` gave.
 - 0.17.0: `Effect` can limit a group to a fixed number or one per several levels, roll a pool of Hit Dice and end every dispellable condition. `Save.lesserStatus` leaves a different condition on a successful save.
 - 0.16.0: `Effect` supports group budgets, target limits, greater dispels, escape checks and survival damage. `Save.leaveOne` can keep a target alive. World travel can compare two places with `samePlane`.
 - 0.15.0: a condition the module names is read through its name wherever it is asked how what is done bears on it: `Bearing.asked` takes how a name is looked up (`Named`) where it took the queries in a list, whoever a named condition looks for itself is its own and not its asker's by the same letter, and a fact wanted says what else is asked of the same unknown (`Wanted.rest`: `sworn(?w, party) and healer(?w)` wants somebody sworn, of a healer).

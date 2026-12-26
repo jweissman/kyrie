@@ -37,8 +37,7 @@ export class ScenarioWord {
   static of(s: ScenarioManifest, placement: Placement, at: { region: Region; contacts: Contact[] }) {
     const made = ModuleSource.written(() => this.made(s, placement, at));
     if (!made) { return undefined; }
-    const { text, source } = ModuleSource.parted(this.file, made.lines);
-    const ir = source.declared.length ? JSON.stringify(source) : undefined;
+    const { text, ir } = ModuleSource.filed(this.file, made.lines);
     return { source: text.join('\n'), imports: made.imports, ...ir ? { ir } : {},
       manifest: { ...made.manifest, ...ir ? { ir: { [this.file]: `${this.file}.ir.json` } } : {} } };
   }

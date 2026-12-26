@@ -33,9 +33,9 @@ export class AdventureHearsay {
     const told = town ? RegionGates.led(region, town).filter(p => heads.has(Provinces.install(p.country))) : [];
     if (!town || !told.length) { return; }
     const dir = requests[0]!.bundle.replace(/region\/module\.json$/, this.id), imports: Record<string, string> = {};
-    const { text: kyr, source } = ModuleSource.parted('hearsay.kyr', ModuleSource.written(() =>
+    const { text: kyr, ir } = ModuleSource.filed('hearsay.kyr', ModuleSource.written(() =>
       this.lines(town.id, this.order(region, told), imports)));
-    files[`${dir}/hearsay.kyr`] = kyr.join('\n'); files[`${dir}/hearsay.kyr.ir.json`] = JSON.stringify(source);
+    files[`${dir}/hearsay.kyr`] = kyr.join('\n'); files[`${dir}/hearsay.kyr.ir.json`] = ir!;
     files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'hearsay.kyr', rules: ['world'],
       globals: ['party'], imports: Object.keys(imports), ir: { 'hearsay.kyr': 'hearsay.kyr.ir.json' },
       roles: Object.fromEntries(Object.keys(imports).map(n => [n, { type: this.kind(n) }])) });

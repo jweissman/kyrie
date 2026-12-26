@@ -35,4 +35,18 @@ describe('a fact a generator asserts', () => {
     expect(source.declared.map(d => d.at)).toEqual([24, 25]);
     expect(ModuleSource.whole(text.join('\n'), source)).toContain(kyr);
   });
+  it('and what is written of a value, its Kyr, its width and its JSON, is read from its line as it stands', () => {
+    const named = { field: { field: 'description', value: 'a "kyr": of 3' }, kyr: '  Description "a \\"kyr\\": of 3".\n  .',
+      provenance, pad: 2 } as unknown as Declared, set = { initial: ModuleSource.set('depth', ['s'], 3), provenance } as Declared;
+    const lines = [line, DeclaredLines.line(named), DeclaredLines.line(set), ModuleSource.sharing([named, set], true)];
+    for (const l of lines) {
+      expect(ModuleSource.twin(l)).toBe(DeclaredLines.kyr(ModuleSource.read(l)));
+      expect(ModuleSource.width(l)).toBe(DeclaredLines.width(ModuleSource.read(l)));
+    }
+    const { text, ir, kyr: twins } = ModuleSource.filed('f', lines, 5), all = lines.map(l => DeclaredLines.all(l));
+    expect(text).toHaveLength(twins!.split('\n').length);
+    expect(JSON.parse(ir!)).toEqual({ file: 'f', declared: [[5, 0], [6, 1], [8, 2], [9, 3]].flatMap(([at, i]) =>
+      all[i!]!.map(d => ({ ...d, at }))) });
+    expect(ModuleSource.filed('f', ['  Goal false.'])).toEqual({ text: ['  Goal false.'] });
+  });
 });

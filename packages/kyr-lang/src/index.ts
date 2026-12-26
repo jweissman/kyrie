@@ -23,6 +23,7 @@ export { EndingOrder } from './ending-order';
 export { Endings, type EndingSpec } from './endings';
 export { EngineOwned } from './engine-owned';
 export { EntityIndex } from './entity-index';
+export { FileValues } from './file-values';
 export { Goers } from './goers';
 export { Grammars } from './grammars';
 export { FactJoin, type JoinedFacts } from './fact-join';

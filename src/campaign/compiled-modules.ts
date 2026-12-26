@@ -69,16 +69,16 @@ export class CompiledModules {
       return file === undefined ? r : { ...r, span: { ...r.span!, file } };
     }) };
   }
-  // Given a store that copies, written out as it is (the store's writing is its copy, made before the caller changes
-  // it) beside the readings it keeps already, and kept nowhere else; otherwise a copy kept, in the process and the
-  // store.
+  // Given a store that copies, written out as it is beside the readings it keeps already, and kept nowhere else;
+  // otherwise kept itself, in the process and the store: whoever compiled it writes nothing of it, as whoever takes it
+  // up again does not (get, shared).
   static set(context: VocabularyContext, key: string, compiled: Compiled, reads: KindReads) {
     const store = ParseCache.store;
     if (store?.copies) {
       store.set(key, context.keep(this.stored(key), { value: compiled, reads }) as unknown as Module);
       return;
     }
-    const variants = context.keep(this.kept.get(key), { value: PlainCopy.of(compiled), reads });
+    const variants = context.keep(this.kept.get(key), { value: compiled, reads });
     this.remember(key, variants);
     store?.set(key, variants as unknown as Module);
   }
