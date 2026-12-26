@@ -2042,3 +2042,8 @@ Feature: Adventures and their endings
     How: from the bricks (DR-396), the bell's place in the dungeon's plan, a companion's favour where one goes along
       (OR-11135); then the same forms on the toll-dish
     When: M22-beta, World
+
+  Scenario: his neighbour has her say, to whoever asks before anything is known, and the gold goes on from it
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: his neighbour has her say, to whoever asks before anything is known, and the gold goes on from it

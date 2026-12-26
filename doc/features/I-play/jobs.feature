@@ -270,3 +270,8 @@ Feature: Jobs, debts and payoffs
     Spec: test/small/second-expedition.test.ts
     In: the second expedition
     Test: counts the dead who come in later among the dead the blessing holds off
+
+  Scenario: is gone on from, once done, by an aim followed or one offered, and the census breaks where there is neither
+    Spec: test/features/choice/first-aims-followed.pin.test.ts
+    In: Choice and consequence › The First Aims followed
+    Test: is gone on from, once done, by an aim followed or one offered, and the census breaks where there is neither
