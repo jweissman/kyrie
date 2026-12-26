@@ -17,7 +17,7 @@ import type { PlaySession } from '../../src/session/play-session';
 describe('what the next page reads, worked out ahead', () => {
   const yard = 'Place aheadyard "the yard" is room outdoors. Company party "You" of 1 at aheadyard.';
   // The world's first holdings just taken up (PlaySession.soon), and nothing charged.
-  const taken = (s: PlaySession) => ({ campaign: s.campaign, soon: () => Promise.resolve(true),
+  const taken = (s: PlaySession) => ({ campaign: s.campaign, soon: () => Promise.resolve(true), first: () => new Set(),
     charging: () => () => undefined }) as unknown as PlaySession;
   const watched = () => ({ ready: spyOn(AttentionReads, 'ready'), cast: spyOn(EngineTakeUp, 'cast'),
     built: spyOn(ScreenModel, 'build'), told: spyOn(Narrator, 'leaf'), doors: spyOn(HexBoundary, 'ready'),

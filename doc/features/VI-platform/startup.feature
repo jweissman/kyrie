@@ -743,7 +743,25 @@ Feature: Start-up and loading
       company begins among them (iscoed), the two together had cost 0.5 to 0.7 s more, so there it is one, as before
       The batch is the same whoever asks for it: a journey set out on before the page had come to it left out what was
       due, and what is seen from the green was not learned there (test/journey-receipt and prepared-toward, on kite)
+    Note: a press that stays goes before the batch (26 Dec, press-1226; test/placements-a1): an act done where the
+      company stands, with none of what is held there, in the life's first hour (PendingPlacements.first). Through the
+      page's own host, a life a process, the two sides in turn, medians of four, the machine busy (load 8 to 18): a
+      word to whoever is on the road, pressed half a second after the first page, a1 3.0 -> 0.29 s, kite 2.8 -> 0.21,
+      a3 2.6 -> 0.21, s0 0.58 -> 0.51 (its batch is all but done by then); at once after it, a1 3.6 -> 0.55; a second
+      press straight after the first is answered in 0.13 -> 0.18. Every such row and pairs of them, over nine lives, 268
+      runs: every page, and the world a watch later, as with the batch first. The way into the green waits as before (a1
+      4.6 and 3.5 s, their ranges one), and so does any other way: who is met on it before the town's people are in the
+      world changes face as they come. Still open for those, and so is the batch's own cost. The page had heard no press
+      while it made a batch, whose installs never turned the worker's loop; it does so now between two modules of this
+      one. What is come near later (EngineTakeUp.run: four times on the golden walk, 470 to 990 ms each) still hears a
+      press only at its end, though it is asked at every module whether to give up
     When: M22-beta, Instruments
+
+  Scenario: A press that stays on the road in is answered before the first town's stories are made
+    Spec: test/placements-a1.test.ts
+    In: the first page of a life in a1
+    Test: answers such a press first on the page, and begins them again after it
+    Sources: OR-9363, whose way into the town is still to be made as quick
 
   @OR-9361 @P1 @requirement
   Scenario: The first frame and the first act are read together

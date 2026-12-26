@@ -11,10 +11,10 @@ import type { Command } from '../model';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import type { Memorial } from '../memorial';
-import { Crossing } from '../campaign/crossing';
 import { AwaitedStagings } from '../campaign/awaited-stagings';
-import { PendingPlacements } from '../campaign/pending-placements';
-import { Travel, type Journeyed } from './travel';
+import type { Journeyed } from './travel';
+import { TakingUp, type Expander } from './taking-up';
+import type { Stop } from '../campaign/pending-placements';
 import { HexBoundary } from '../hex-boundary';
 import { Undertakings } from '../presentation/undertakings'; import { HeldLead } from '../presentation/held-lead';
 import { HeldActs } from '../presentation/held-acts';
@@ -24,7 +24,6 @@ import { RepeatGuard } from './repeat-guard';
 import { KeptRecord } from './kept-record';
 import { SaidRecord, type Said } from './said-record';
 import { SessionFocus, type Focused, type Told } from './session-focus';
-import type { Happening } from '../campaign/campaign-tick';
 import { Focusing, type Focus, type Conversation } from './focus';
 import type { Told as Opened } from '../presentation/prologue';
 import type { Owed } from '../presentation/speech-turns';
@@ -64,14 +63,7 @@ export interface SessionMark {
   campaign: ReturnType<Campaign['mark']>; steps: number; receipts: number; focus: ReturnType<SessionFocus['mark']>;
   last?: OpenCommand; journeyed?: Journeyed; repeats: ReturnType<RepeatGuard['mark']>;
 }
-// What comes of a command beyond the world's act (the country beyond drawn, what the world held back taken up); and,
-// where the world holds back placements (Frontier), those within reach to take up between frames, and taking them up
-// (see takeUp).
-export interface Expander {
-  expand(campaign: Campaign): Promise<unknown>;
-  due?(campaign: Campaign, toward?: readonly string[]): string[];
-  takeUp?(campaign: Campaign, ids: readonly string[], stop?: () => boolean): Promise<Happening[]>;
-}
+export type { Expander } from './taking-up';
 export type { Receipt, Spent, Timings } from './open-command';
 
 // Host-neutral play loop shared by the browser, CLI replay and tests. Kyr remains the sole rules authority:
@@ -135,8 +127,8 @@ export class PlaySession {
   private party?: CreatureGenerationContext[];
   private drawn?: Drawn;
   // What the world draws as the company goes (the country beyond a march-stone, see Frontier): drawn as part of the
-  // command, so that the same commands replayed draw the same world.
-  private expander?: Expander;
+  // command, so that the same commands replayed draw the same world; and what the world held back, taken up.
+  private readonly held: TakingUp;
   // What the company attends to, and the conversation under way (SessionFocus): the session's, not the world's.
   private attending: SessionFocus;
   // What the player was told of each command (SaidRecord).
@@ -144,6 +136,7 @@ export class PlaySession {
   private constructor(readonly campaign: Campaign, history: Omit<Transcript, 'version'>, focused?: Focused,
     said?: [number, Said][]) {
     this.attending = new SessionFocus(focused); this.record = new SaidRecord(said);
+    this.held = new TakingUp(this, this.takingUp.bind(this));
     // The player's revision reads the question and the session's view from here (the sixth review's second step).
     PlayerView.attend(campaign, this.attending);
     this.party = structuredClone(history.party); this.drawn = structuredClone(history.drawn);
@@ -224,7 +217,7 @@ export class PlaySession {
   get revision(): number { return this.steps.filter(s => !PlaySession.taking(s.command) && !s.command.startsWith('dream:')).length; }
   // Whether an offer made at a revision is one the game has moved on from (Given.at); none said, it is taken as now's.
   stale(at: number | undefined): boolean { return at !== undefined && at !== this.revision; }
-  extend(expander: Expander): this { this.expander = expander; return this; }
+  extend(expander: Expander): this { this.held.expander = expander; return this; }
   drawnFor(drawn: Drawn): this { this.drawn = structuredClone(drawn); return this; }
   // live: to be written out at once, so not copied (see Campaign.save).
   // The game between commands: one taken while a command is under way (the country beyond it still being drawn) held
@@ -266,7 +259,7 @@ export class PlaySession {
   }
   // What of the session a command is carried with (CommandCarrier's Carrying).
   private get carrying(): Carrying {
-    return { campaign: this.campaign, soon: this.soon.bind(this), performed: this.perform.bind(this),
+    return { campaign: this.campaign, before: this.held.before.bind(this.held), performed: this.perform.bind(this),
       journeyed: this.went.bind(this) };
   }
   private went(done?: Journeyed): void { if (done) { this.journeyed = done; } else { delete this.journeyed; } }
@@ -327,9 +320,6 @@ export class PlaySession {
   private async performing(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
     this.seal();
     if (this.replaying && command.startsWith('dream:')) { return this.own(this.aside(command)); }
-    if (!PlaySession.taking(command)) { await this.soon(); }
-    const due = PlaySession.taking(command) ? [] : this.dueNow(command);
-    if (due.length) { await this.takingUp(`take-up:${due.join(',')}`); }
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (PlaySession.taking(command)) { return this.own(await this.takingUp(command)); }
     if (command.startsWith('follow:') || Focusing.is(command)) { return this.own(this.aside(command)); }
@@ -353,7 +343,7 @@ export class PlaySession {
   // What of the session the command's transaction works with (CommandCoordinator's Hands).
   private hands(controller: CombatController): Hands {
     return { attending: this.attending, fight: this.asked.bind(this, controller), steps: this.steps.length,
-      kept: PlaySession.scripts.has(controller), ...this.expander ? { expander: this.expander } : {} };
+      kept: PlaySession.scripts.has(controller), ...this.held.expander ? { expander: this.held.expander } : {} };
   }
   private replaying = false;
   // The command's action, and the aims held before it; the step of the aim to follow, done, takes the aim up first
@@ -367,76 +357,18 @@ export class PlaySession {
     return { id, aims: Undertakings.held(this.campaign).map(o => o.id),
       ...action?.topic ? { asked: action.schema ?? action.id } : {} };
   }
-  // What the world held back that the company has come within reach of, taken up between frames, while the player
-  // reads (OR-6680): a step of the session's own (take-up:<ids>), kept in the transcript with its digest as follow:'s
-  // is, so that a replay takes them up where it stands; the command that then comes near them finds them in the world
-  // and pays nothing for them (a1's way to the tower had taken three up, 300-400 ms of the act). Nothing, where
-  // nothing is due or a command is open. What they say in the watch they are taken up in is told with the next
-  // command, as what was taken up after a command is told with it (PendingPlacements: heard, as it nears).
-  // toward: where one act could bring the company (see PendingPlacements.due), besides where its offered acts go: the
-  // host's walks and journeys, the way bound for.
-  // stop: asked as it goes; where it says so, it is given up and the world put back as it was (see EngineTakeUp).
-  async takeUp(toward: readonly string[] = [], stop?: () => boolean): Promise<boolean> {
-    // What the world held through the first frame goes first, alone (see soon); then what is due.
-    if (this.held() && !this.busy) { await this.soon(); PlayerView.observe(this.campaign); return true; }
-    if (this.busy || !this.expander?.takeUp || !this.expander.due) { return false; }
-    const goes = this.campaign.offered().flatMap(a => Crossing.whither(a) ?? []);
-    const due = this.expander.due(this.campaign, [...goes, ...toward]);
-    if (!due.length) { return false; }
-    this.stopping = stop;
-    try { await this.perform(`take-up:${due.join(',')}`); } finally { this.stopping = undefined; }
-    // What the company perceives now, worked out while the player still reads: the next command asks it first (as
-    // the frame had it before the step), and would work it out then (a1's first way after one: 80 ms).
-    PlayerView.observe(this.campaign);
-    return true;
-  }
+  // What the world held back taken up between frames, while the player reads (TakingUp): what the company has come
+  // within reach of, and what waited through the first frame, which some commands may go before (first).
+  takeUp(toward: readonly string[] = [], stop?: Stop): Promise<boolean> { return this.held.near(toward, stop); }
+  soon(stop?: Stop): Promise<void> { return this.held.soon(stop); }
+  first(): ReadonlySet<string> { return this.held.first(); }
+  holding(): boolean { return this.held.holding(); }
   static taking(command: string): boolean { return CommandCarrier.taking(command); }
-  // Whether the world holds anything through the first frame (PendingPlacements.soon) that this session can take up;
-  // holding: and could take it up now, no command open.
-  private held(): boolean { return !!this.taker && PendingPlacements.soon(this.campaign).length > 0; }
-  holding(): boolean { return !this.busy && this.held(); }
-  // What the world held only through the first frame, taken up by the session's own step before any other, in every
-  // client alike: between frames where the page's host takes it up (EngineTakeUp, takeUp), else before the first step
-  // asked of it (the terminal, the runner, a hand pressing at once), the same step, so that every client's transcript
-  // and world are the same and a replay takes it where it was taken.
-  // Once, whoever asks first (a command pressed while the page takes it up waits for it); never within a command. With
-  // it what is held to its day and due already, one batch, projected once; and that whoever asks, a journey set out on
-  // first among them, or the world would turn on whether the page had come to it before the hand did.
-  async soon(): Promise<void> {
-    this.seal();
-    if (this.soonTaken) { return this.soonTaken; }
-    if (this.busy || !this.held()) { return; }
-    const ids = PendingPlacements.soon(this.campaign, PendingPlacements.dueNow(this.campaign));
-    const taking = this.soonTaken = this.takingUp(`take-up:${ids.join(',')}`)
-      .then(() => undefined).finally(() => { if (this.soonTaken === taking) { this.soonTaken = undefined; } });
-    return taking;
-  }
-  private soonTaken?: Promise<void>;
-  // What the world holds to its day (PendingPlacement.due) that is due now, taken up by the session's own step before
-  // the next command, in every client alike, as the page's host takes it up between frames (EngineTakeUp): the
-  // terminal and the runner had taken it after the command that brought it, whose own record then lacked it (OR-9360).
-  // Never as a journey sets out or within its legs (Travel.journeying), which draw nothing of it.
-  private dueNow(command: string): string[] {
-    const journeying = command.startsWith('travel:') || Travel.journeying(this.campaign);
-    return this.busy || !this.taker || journeying ? [] : PendingPlacements.dueNow(this.campaign);
-  }
-  // How what is held back is taken up: the session's frontier's, or where it has none (a game resumed from a
-  // checkpoint), from where its world was drawn in this process (PendingPlacements.assembled).
-  private get taker(): Expander['takeUp'] {
-    const e = this.expander;
-    return e?.takeUp?.bind(e) ?? (PendingPlacements.assembled ? this.assembled.bind(this) : undefined);
-  }
-  private assembled(c: Campaign, ids: readonly string[], stop?: () => boolean) {
-    return PendingPlacements.takeUp(c, ids, PendingPlacements.assembled!, stop);
-  }
-  private stopping?: () => boolean;
   private async takingUp(command: string): Promise<CampaignEvent> {
-    const taker = this.taker;
-    if (!taker) { throw new Error(`Nothing held back can be taken up here (${command})`); }
+    this.seal();
     const mark = this.campaign.mark(), open = this.last = new OpenCommand(command);
     try {
-      await open.timed('expand', () => taker(this.campaign,
-        command.slice('take-up:'.length).split(',').filter(Boolean), this.stopping));
+      await open.timed('expand', () => this.held.join(command));
       this.steps.push({ command, digest: open.time('checkpoint', () => Digest.of(this.campaign)) });
       this.receipts.push(open.receipt(this.steps.length, 'success'));
     } catch (error) {

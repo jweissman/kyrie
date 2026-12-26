@@ -1,4 +1,3 @@
-import type { CampaignSave } from '../campaign/campaign';
 import type { SessionCheckpoint } from './play-session';
 import { Identity } from '../presentation/identity';
 import { KeptShape } from '../kept/kept-shape';
@@ -50,7 +49,7 @@ export class CheckpointStore {
   }
   // Accepts either a session checkpoint or a bare Kyr CampaignSave (as written by the CLI `save` command); anything
   // else, or either of another shape or version, is refused whole, said why (KeptRecord, KeptShape).
-  static parse(text: string): SessionCheckpoint | CampaignSave {
+  static parse(text: string): SessionCheckpoint | SessionCheckpoint['save'] {
     let value: unknown;
     try { value = JSON.parse(text); } catch { throw KeptShape.refused('file', 'it is not JSON'); }
     if (value && typeof value === 'object' && 'transcript' in value) {

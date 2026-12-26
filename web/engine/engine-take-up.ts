@@ -2,6 +2,7 @@ import type { Expander, PlaySession } from '../../src/session/play-session';
 import { CommandCarrier } from '../../src/session/command-carrier';
 import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
+import type { Request } from '../../src/creation/protocol';
 import type { Screen } from '../../src/presentation/screen-types';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { Acts } from '../../src/process';
@@ -22,6 +23,9 @@ import { WorldKeying } from './world-keying';
 // what it comes near itself, as before.
 export class EngineTakeUp {
   private taking?: Promise<boolean>; private yielding = false;
+  // The command pressed meanwhile, where the page said it; and whether what waited through the first frame was given
+  // up for one (soon).
+  private pressed = ''; private givenUp = false;
   // reach: the way bound for or asked after, and the frame (where its walks and journeys go: a journey is one command).
   // again: the game kept again, once something is taken up.
   constructor(private readonly reach: () => { toward: (string | undefined)[]; screen?: Screen },
@@ -139,22 +143,44 @@ export class EngineTakeUp {
     // What the world held through the first frame taken up first (soon): the country beyond is drawn from the world
     // as it will stand (its names, its paintings, what it holds back), not as it stood at the start.
     const charged = session.charging('background');
-    this.preparing = this.soon(session).then(() => frontier.prepare(session.campaign, toward)).catch(() => undefined)
+    this.preparing = this.soon(session)
+      .then(() => this.givenUp ? undefined : frontier.prepare(session.campaign, toward)).catch(() => undefined)
       .finally(() => { this.preparing = undefined; charged(); });
   }
   // What the world held through the first frame (PlaySession.soon), taken up at once after it, as what is being taken
-  // up: a command pressed, a keep or a grant waits for it (settled), and it is never given up for one. What the next
-  // frame would read of it is worked out after a turn in which a press is heard, and left to the press where one was
-  // (OR-7110: the first press of a life had waited a fifth of a second behind it).
+  // up: a command pressed, a keep or a grant waits for it (settled). It is given up only for a command that may go
+  // before it (first: a word to the carter on the road in had waited two seconds for the town's stories, OR-9363), and
+  // is then begun again after that command's frame, as after the first (clear). A press is heard between one module
+  // and the next (asks): the installs wait for nothing but each other, and a press made as they ran had waited for the
+  // last of them. What the next frame would read of it is worked out after another such turn, and left to the press
+  // where one was made (OR-7110: the first press of a life had waited a fifth of a second behind it).
   soon(session: PlaySession): Promise<boolean> {
     if (this.taking) { return this.taking; }
-    const charged = session.charging('background');
-    this.yielding = false;
-    const taking: Promise<boolean> = this.taking = session.soon()
-      .then(() => this.warmed(session), () => false)
+    const charged = session.charging('background'), first = session.first();
+    this.yielding = this.givenUp = false;
+    const taking: Promise<boolean> = this.taking = session.soon(() => this.asks(first))
+      .then(() => this.warmed(session), () => !(this.givenUp = true))
       .finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
   }
+  private async asks(first: ReadonlySet<string>): Promise<boolean> {
+    if (!this.yielding) { await new Promise<void>(EngineTakeUp.turn); }
+    return this.yielding && first.has(this.pressed);
+  }
+  // A turn of the loop with no timer, which a browser may slow in a tab put away (a dozen of them had left the batch
+  // to the press made on coming back to it): a message sent to itself, heard after those already come. Bun hears its
+  // own before any other, and has setImmediate instead.
+  private static turn(this: void, go: () => void): void {
+    if (typeof setImmediate === 'function') { setImmediate(go); return; }
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = go;
+    port2.postMessage(0);
+  }
+  // What is being taken up, if anything: the world stands half made between two of its modules, and nothing reads it
+  // then but a press that has it given up. What the page asks of it waits (waits, by the request), as a keep does
+  // (first), and what is laid beside a frame (EngineBetween).
+  get under(): Promise<unknown> | undefined { return this.taking; }
+  static readonly waits = new Set<Request['kind']>(['rehearsal', 'plan', 'unbind', 'receipts', 'earn']);
   private async warmed(session: PlaySession): Promise<boolean> {
     await this.heard();
     await this.readAhead(session);
@@ -172,7 +198,7 @@ export class EngineTakeUp {
     const fresh = session !== this.cleared && !session?.transcript.steps.some(s => !CommandCarrier.taking(s.command));
     this.cleared = session;
     await this.first(session); await this.heard(fresh ? EngineTakeUp.crossing : 0);
-    for (let act = acting(); act; act = acting()) { await act; await this.heard(); }
+    for (let act = acting(); act; act = acting()) { await act; await this.first(session); await this.heard(); }
   }
   private cleared?: PlaySession;
   // A turn of the worker's loop, for a press made during a long step to be heard before the next; over at once
@@ -183,16 +209,18 @@ export class EngineTakeUp {
   private wakes: (() => void)[] = [];
   private wake() { for (const go of this.wakes.splice(0)) { go(); } }
   static readonly crossing = 50;
-  // What the world held through the first frame, taken up now where nothing holds it off (EngineHost.saving).
+  // What the world held through the first frame, taken up now where nothing holds it off (EngineHost.saving); and
+  // whatever is being taken up already, waited for.
   first(session: PlaySession | undefined): Promise<unknown> {
-    return !this.still && session?.holding() ? this.soon(session) : Promise.resolve();
+    return !this.still && session?.holding() ? this.soon(session) : this.settled();
   }
   // Settled: whatever is being taken up, taken up.
   settled(): Promise<unknown> { return this.taking ?? Promise.resolve(); }
   // A command pressed: what is being taken up is given up at its next module and put back (the command that then
-  // comes near takes it up as before), so that no press waits on more than one module's install.
-  yieldTo(): Promise<unknown> {
-    this.asked++; this.yielding = !!this.taking; this.wake();
+  // comes near takes it up as before), so that no press waits on more than one module's install; what waited through
+  // the first frame, only for a press that may go before it (soon).
+  yieldTo(pressed = ''): Promise<unknown> {
+    this.asked++; this.yielding = !!this.taking; this.pressed = pressed; this.wake();
     return this.settled();
   }
   // Let go (EngineHost.letGo): nothing more armed while the player reads (taken up, prepared, its danger reckoned)
