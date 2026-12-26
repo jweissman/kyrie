@@ -41,6 +41,9 @@ describe('an act that outlasts a keeper\'s patience', () => {
       said: 'The spiders will not wait for it, and it means a fight: A fight with them could be lost.' })]);
     expect(t.gold).toEqual([]);
     expect(t.glance.continuance).toMatchObject({ kind: 'led', said: 'Break the wall down: your aim\'s way, at a risk.' });
+    // Nor first of the four, as the gold had put it: the way back from them leads (OR-11709: a mage of k7, led to unsay
+    // the glyph past the little dragons that had warned her off, died of it).
+    expect(t.glance.acts.map(a => a.why)).toEqual(['retreat', act.why]);
   });
   it('is gold still where the fight is no danger, its row saying who will not wait', async () => {
     const { act, row } = await come('"the rat" at head { Role "a rat". Species rat. Numbers 1. Level 1.', 6);
