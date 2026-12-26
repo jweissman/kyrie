@@ -1,9 +1,10 @@
 import type { Battle } from './battle';
 import { Content } from './content';
 import { Effects } from './effects';
-import type { CombatEvent, Fighter } from './model';
+import type { CombatEvent, Fighter, Terms } from './model';
 import type { ItemCatalog } from './item-catalog';
 import { Traits } from './ports/traits';
+import { Morale } from './rules/morale';
 
 type ArenaAbility = Battle['repertoire'][number];
 
@@ -50,6 +51,19 @@ export class Parley {
     if (!band.length) { return undefined; }
     if (band.every(f => this.beast(catalog, f))) { return skittish ? 'beasts' : undefined; }
     return band.every(f => this.thinking(catalog, f)) ? 'thinking' : undefined;
+  }
+  // A band no author waits on the fall of, as its heart is tried (Morale.due): a thinking band once half of it is down;
+  // a band of beasts at the first of it fallen, and again at half. Each of it standing makes its morale save; who
+  // loses heart.
+  static shaken(fighters: Fighter[], departed: Fighter[], at: Omit<Parameters<typeof Morale.shaken>[1], 'difficulty'>
+    & { terms: Terms; tested: Set<string>; catalog: ItemCatalog }): Fighter[] {
+    if (!at.terms.morale || Morale.whole(fighters, departed, at.tested)) { return []; }
+    const foes = fighters.filter(f => f.team !== 'fighters' && f.hp > 0 && !f.summoner);
+    // A band of beasts loses heart only where it is skittish (wary); a pack set on to guard holds (Bowle's mastiffs).
+    const heart = this.heart(at.catalog, foes, !!at.terms.skittish);
+    const band = heart ? Morale.due(fighters, departed, { tested: at.tested, beasts: heart === 'beasts' }) : [];
+    return !band.length ? [] : Morale.shaken(band.map(f => ({ f, wisdom: Effects.scores(f).wisdom })),
+      { ...at, difficulty: heart === 'beasts' ? Morale.wary : Morale.courage });
   }
   // An animal of flesh.
   static beast(catalog: ItemCatalog, f: Fighter): boolean {

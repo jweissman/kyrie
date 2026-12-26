@@ -437,7 +437,7 @@ export class DangerSense {
     let joined = braced.get(set.id, set.canon);
     if (!joined) {
       const { catalog, ...where } = set.place, store = new CreatureStore(catalog, [...set.ours, ...set.foes]);
-      const battle = Battle.encounter(store, this.opposed(set.ours, set.foes),
+      const battle = Battle.encounter(store, Muster.opposed(set.ours, set.foes),
         { seed: `${set.key.seed}:braced`, ...where, moment, rehearsed: true });
       joined = braced.set(set.id, set.canon, this.joining(battle));
     }
@@ -496,13 +496,8 @@ export class DangerSense {
     }
     // (The store copies what it is given.)
     const store = new CreatureStore(catalog, [...ours, ...foes]), all = [...ours, ...foes].map(c => store.peek(c.id));
-    const sides = this.opposed(ours, foes), muster = new Muster(catalog, all, sides, where);
+    const sides = Muster.opposed(ours, foes), muster = new Muster(catalog, all, sides, where);
     return this.scope.last = { seen, ours, foes, place, catalog, store, sides, muster };
-  }
-  // Each side of a fight, as an encounter takes them.
-  private static opposed(ours: readonly Creature[], foes: readonly Creature[]): Encounter['participants'] {
-    return [...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
-      ...foes.map(c => ({ creatureId: c.id, team: 'goblins' as const }))];
   }
   // How many of a company fall, on the mean, in the fights it wins before it is told one of them could (see judge):
   // the fight hard at a fifth, and one said to go down in a fight still fair at a tenth (ForecastCalibration.downed).

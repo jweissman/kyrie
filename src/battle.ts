@@ -9,8 +9,7 @@ import { Fighting } from './rules/fighting';
 import { Morale } from './rules/morale'; import { ShakingOff } from './rules/shaking-off';
 import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
 import { Quarry } from './quarry'; import { ReadyClock } from './ready-clock'; import { CompanyTactics } from './company-tactics';
-import type { CompanyFight } from './company-fight';
-import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
+import type { CompanyFight } from './company-fight'; import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
 import { BattleAbilities } from './battle-abilities'; import { BattleDraws } from './battle-draws';
 import { HeavyBlow } from './heavy-blow'; import { Intents } from './intents'; import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
 import type { BattleState, CombatEvent, Command, CompanyOrder, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
@@ -52,8 +51,8 @@ export class Battle {
     if (scenario.activeTime && !scenario.rehearsed) { throw new Error('Active time requires a rehearsal'); }
     this.moment = scenario.moment; this.rehearsed = !!scenario.rehearsed;
     // A rehearsal's are made for it alone (Battle.encounter), and need no copy.
-    this.fighters = scenario.rehearsed && (!scenario.activeTime || lease)
-      ? [...scenario.combatants] : structuredClone(scenario.combatants);
+    const own = scenario.rehearsed && (!scenario.activeTime || lease);
+    this.fighters = own ? [...scenario.combatants] : structuredClone(scenario.combatants);
     this.terms = scenario.terms ?? {}; this.upright = new Set(this.fighters.filter(f => f.hp > 0).map(f => f.id));
     this.muster = scenario.muster;
     this.abilities = this.muster?.abilities ?? Muster.armed(scenario.abilities, this.fighters);
@@ -169,13 +168,12 @@ export class Battle {
   // The same uncopied, to be read only, as view is.
   get offered(): readonly Command[] {
     if (this.outcome) { return []; }
-    const own = this.personal(), hand = this.company?.hand(own) ?? own;
-    return this.offerTime && this.playerControls(this.acting)
-      ? [...hand, { actor: this.acting, ability: ReadyClock.engage.id, target: this.acting }] : hand;
+    const actor = this.acting, own = this.personal(), hand = this.company?.hand(own) ?? own;
+    return this.offerTime && this.playerControls(actor) ? [...hand, ReadyClock.engaging(actor)] : hand;
   }
+  // What whoever acts now could do of itself, whatever the company is asked for them.
   private personal(): readonly Command[] {
-    const actor = this.actor();
-    return this.impulse?.actor === actor.id ? [this.impulse] : this.commandsFor(actor);
+    return this.impulse?.actor === this.acting ? [this.impulse] : this.commandsFor(this.actor());
   }
   // Orsino's control: the company commands its own unless they are turned (charmed); domination hands control to the
   // other side, so a dominated foe is the company's to command and a dominated companion is not.
@@ -198,8 +196,8 @@ export class Battle {
     if (automatic && !order) { return automatic; }
     const tactics = this.active?.tactics ?? this.company?.using(order);
     if (tactics && actor.team === 'fighters' && this.playerControls(actor.id)) {
-      const legal = this.ungathered(this.plain(this.personal()));
-      return tactics.choose(this.view, legal, order ?? this.company?.order ?? 'strike');
+      return { ...tactics.choose(this.view, this.ungathered(this.plain(this.personal())),
+        order ?? this.company?.order ?? 'strike') };
     }
     const intent = this.intents.get(actor.id);
     return intent && this.could(intent) ? { ...intent }
@@ -392,25 +390,15 @@ export class Battle {
   // Combat.round: a foe that has turned to flight leaves before anyone rolls, and what it summoned goes with it; and
   // a band that breaks, broken (see Morale).
   private rout() {
-    const broken = this.terms.breaks ? Morale.broken(this.fighters, this.departed) : this.shaken();
+    const broken = this.terms.breaks ? Morale.broken(this.fighters, this.departed)
+      : Parley.shaken(this.fighters, this.departed, { terms: this.terms, tested: this.tested, catalog: this.catalog,
+        turn: this.turn, events: this.history, dice: this.expressions });
     if (broken.length) { this.broke = true; }
     for (const f of new Set([...this.fighters.filter(x => x.hp > 0 && x.team !== 'fighters' && Effects.modifiers(x).flee),
       ...broken])) {
       this.depart(f);
       this.history.push({ type: 'flee', turn: this.turn, actor: f.id, success: true });
     }
-  }
-  // A band no author waits on the fall of, as its heart is tried (Morale.due): a thinking band once half of it is down;
-  // a band of beasts at the first of it fallen, and again at half. Each of it standing makes its morale save.
-  private shaken(): Fighter[] {
-    if (!this.terms.morale || Morale.whole(this.fighters, this.departed, this.tested)) { return []; }
-    const foes = this.fighters.filter(f => f.team !== 'fighters' && f.hp > 0 && !f.summoner);
-    // A band of beasts loses heart only where it is skittish (wary); a pack set on to guard holds (Bowle's mastiffs).
-    const heart = Parley.heart(this.catalog, foes, !!this.terms.skittish);
-    const band = heart ? Morale.due(this.fighters, this.departed, { tested: this.tested, beasts: heart === 'beasts' }) : [];
-    return !band.length ? [] : Morale.shaken(band.map(f => ({ f, wisdom: Effects.scores(f).wisdom })),
-      { turn: this.turn, events: this.history, dice: this.expressions,
-        difficulty: heart === 'beasts' ? Morale.wary : Morale.courage });
   }
   private depart(f: Fighter) {
     for (const g of [f, ...this.fighters.filter(s => s.summoner === f.id)]) {
@@ -422,15 +410,18 @@ export class Battle {
   private others(f: Fighter): boolean {
     return this.fighters.some(x => x !== f && x.team === f.team && x.hp > 0 && x.summoner !== f.id);
   }
+  // Whether whoever is next cannot act yet: down, or holding a blow gathered until each it was gathered before has
+  // had a turn (ReadyClock).
   private waits(): boolean {
     const f = this.actor(); return !f || f.hp === 0 || !!this.active?.clock.holds(f, this.fighters);
+  }
+  private passes() {
+    this.cursor++; if (this.cursor >= this.order.length) { this.round(); } this.turn++;
   }
   private advance() {
     do {
       if (this.turn >= this.maxTurns) { this.finish('draw', 'turn-limit'); return; }
-      this.cursor++;
-      if (this.cursor >= this.order.length) { this.round(); }
-      this.turn++;
+      this.passes();
     } while (this.waits());
     this.startTurn();
   }
@@ -458,11 +449,7 @@ export class Battle {
       if (actor.windup) { HeavyBlow.lose(actor, this.kit, this.context()); }
       this.history.push({ type: 'skip', turn: this.turn, actor: actor.id, ...ShakingOff.tick(actor, this.context(actor)) });
       if (this.turn >= this.maxTurns) { this.finish('draw', 'turn-limit'); return; }
-      do {
-        this.cursor++;
-        if (this.cursor >= this.order.length) { this.round(); }
-        this.turn++;
-      } while (this.waits());
+      do { this.passes(); } while (this.waits());
     }
   }
   private finishIfEliminated() {

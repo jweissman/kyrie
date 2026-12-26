@@ -55,6 +55,11 @@ export class Muster {
     BattleRoll.validate(this.fighters, this.abilities);
     this.quiet = !this.fighters.some(f => Effects.hooks(f, 'onCombatStart').length);
   }
+  // Each side of a fight, as an encounter takes them.
+  static opposed(ours: readonly Creature[], foes: readonly Creature[]): Pick<EncounterParticipant, 'creatureId' | 'team'>[] {
+    return [...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
+      ...foes.map(c => ({ creatureId: c.id, team: 'goblins' as const }))];
+  }
   private static holding(id: string): ConditionInstance {
     return { id, remaining: 1, clock: 'until-removed', source: Muster.held };
   }

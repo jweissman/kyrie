@@ -1,11 +1,13 @@
 import type { ArenaAbility } from 'kyr-lang';
-import type { CombatEvent, CombatRole, Fighter, Moment, Readiness } from './model';
+import type { CombatEvent, CombatRole, Command, Fighter, Moment, Readiness } from './model';
 
 // A round is ten beats. At the ordinary pace each beat adds ten points; one hundred buys a turn. Remainders carry
 // between rounds. The opening initiative roll seeds a fighter's meter; later rolls decide simultaneous arrivals.
 export class ReadyClock {
   static readonly engage: ArenaAbility = { id: 'engage_time', name: 'Engage in active time', effects: [],
     description: 'Faster combatants act more often. Time waits for your command.' };
+  // The choice to engage in it, as whoever acts now makes it.
+  static engaging(actor: string): Command { return { actor, ability: this.engage.id, target: actor }; }
   static readonly full = 100;
   static readonly beats = 10;
   private roundAt = -1;

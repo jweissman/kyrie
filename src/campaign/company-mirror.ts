@@ -1,6 +1,7 @@
 import { Battle } from '../battle';
 import { Content } from '../content';
 import type { DreamOpponent } from '../model';
+import { Muster } from '../muster';
 import { CreatureStore } from '../creature-store';
 import type { Campaign } from './campaign';
 import { CompanyCommand } from './company-command';
@@ -25,9 +26,8 @@ export class CompanyMirror {
       return other;
     });
     const store = new CreatureStore(campaign.catalog, [...ours, ...doubles]);
-    const battle = Battle.encounter(store, [...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
-      ...doubles.map(c => ({ creatureId: c.id, team: 'goblins' as const }))],
-    { seed, rehearsed: true, activeTime: true, maxTurns: 96 });
+    const battle = Battle.encounter(store, Muster.opposed(ours, doubles),
+      { seed, rehearsed: true, activeTime: true, maxTurns: 96 });
     battle.you = campaign.partyIds[0];
     return { battle, rights: CompanyCommand.of(campaign) };
   }
