@@ -18,7 +18,7 @@ type Case = [adventure: string, campaign: string, module: string, coin: string, 
   digest: string, acts: string[]];
 const cases: Case[] = [
   ['skeel', 'skeel', 'skeel', 'church', 'coast_road', 'holding(actor, pilchard_pie)',
-    'e91abf5c028bd72e', [
+    'bff466f94a838320', [
       'Lift the loose flagstone behind Lir Who Gives',
       'Offer the green coin as the first wreck payment',
       'Show the company’s place on the Ash board',
@@ -26,7 +26,7 @@ const cases: Case[] = [
       'Throw Jago’s pie to the Cawse hounds',
       'Keep Jory Bracken from claiming the shipwrecked']],
   ['skerrow', 'skerrow', 'skerrow', 'lamp_room', 'shore_road', 'lined(actor)',
-    'b164eb3378114abe', [
+    'c0ec10f072936e56', [
       'Lift the brass-edged tile under the lamp-room mat',
       'Offer the old coin as the keeper’s due',
       'Show the company’s place on the Ash board',
@@ -43,7 +43,7 @@ const cases: Case[] = [
       'Hold the sill against the deserters']],
   ['the-dorothea', 'the-dorothea', 'dorothea', 'pharos_lamp', 'road_end',
     'booked(actor) and holding(actor, dorothea_netting)',
-    '373aa5a633dd05c9', [
+    'bb760346da468764', [
       'Prise out the freshly puttied pane',
       'Offer the old coin as passage through the road books',
       'Show the company’s place on the Ash board',
@@ -51,7 +51,7 @@ const cases: Case[] = [
       'Lay Bascom’s netting across the booked gangway',
       'Keep Captain Dorr’s press-gang off the quay road']],
   ['the-long-man', 'the-long-man', 'longman', 'rest', 'road_end', 'noticedCart(dunnet)',
-    'b2cab5e4fe4dda18', [
+    '32c350322fe3825e', [
       'Lift the stone bowl in the keeper’s niche',
       'Offer the old coin as the mill-keeper’s water mark',
       'Show the company’s place on the Ash board',
@@ -59,7 +59,7 @@ const cases: Case[] = [
       'Take Dunnet’s marked cart-way past the sluice',
       'Stop Surveyor Stour at the water-measure']],
   ['thrume', 'thrume', 'thrume', 'lantern_back', 'salt_road', 'holding(actor, hush_stone)',
-    '9bf2976e3c67d9f0', [
+    'cde1c8487e40de21', [
       'Lift the board at the end of the salt seam',
       'Offer the blank coin as the price of an empty bed',
       'Show the company’s place on the Ash board',
@@ -67,7 +67,7 @@ const cases: Case[] = [
       'Carry Hesper’s hush-stone through the salt watch',
       'Break Deacon Lo’s watch at the salt road']],
   ['warmwall', 'warmwall', 'warmwall', 'cold_wheel', 'road', 'holding(actor, wm_maul)',
-    '867f87066fb070c9', [
+    '77a01f27b5620e00', [
       'Pull the old wedge from the cold wheelhouse door',
       'Offer the old bath coin as a place in the queue',
       'Show the company’s place on the Ash board',
@@ -75,7 +75,7 @@ const cases: Case[] = [
       'Lift the wheelhouse hatch with Nesta’s maul',
       'Hold the cold-wheel road against Sergeant Crake']],
   ['wetdrusilla', 'wetdrusilla', 'wetdrusilla', 'bilge', 'road', 'holding(actor, ds_bucket)',
-    '58e157bbe4e56d31', [
+    '435d9dbd85509a9f', [
       'Lift the bright-nailed plank under the third rib',
       'Offer the old coin as the Mary’s passage mark',
       'Show the company’s place on the Ash board',
@@ -83,7 +83,7 @@ const cases: Case[] = [
       'Pay the cask-haulers with Alfie’s bucket',
       'Keep Captain Hedd off the Mary’s water casks']],
   ['what-tessary-owes', 'what-tessary-owes', 'tessary', 'cistern', 'causeway_end', 'holding(actor, tide_table)',
-    '82bdfc5eae178dcf', [
+    '1e3f342d140048f8', [
       'Search the rush-filled hollow in the causeway stone',
       'Offer the old coin as surety for the causeway',
       'Show the company’s place on the Ash board',
@@ -99,7 +99,7 @@ const cases: Case[] = [
       'Set Tamsin’s sack down as the orchard tithe',
       'Keep Warden Venn from closing the windfall road']],
   ['winter-in-carth', 'a-winter-in-carth', 'gaunt', 'deadfall', 'cross_road', 'following(hern, actor)',
-    'ac2625fff2dbe767', [
+    'c9329eedb9538466', [
       'Search the yew roots below the white thread',
       'Offer the worn coin as the penitent’s old due',
       'Show the company’s place on the Ash board',
@@ -107,7 +107,7 @@ const cases: Case[] = [
       'Follow Hern over the old fell path',
       'Keep Sister Ord from levying the deadfall road']],
   ['wrayford', 'the-third-night', 'wrayford', 'counting_room', 'drove_road', 'holding(actor, bridge_token_kind)',
-    'dd2297024fc5c358', [
+    '702ad18e004b7f76', [
       'Pry up the new nails in the Bridge Company’s counting-house',
       'Offer the old toll coin as the bridge-company’s first due',
       'Show the company’s place on the Ash board',
@@ -115,7 +115,7 @@ const cases: Case[] = [
       'Show Pinch’s bridge token at the bar',
       'Hold the bridge against Captain Latter']],
   ['wrongboat', 'wrongboat', 'wrongboat', 'hold', 'road', 'bessAlly(actor)',
-    '88c300d1a74a48b7', [
+    '9e8c72d557c72dea', [
       'Cut the red sailcloth from the onion sack in the Mary’s hold',
       'Offer the blank coin as the old ferrymen’s toll',
       'Show the company’s place on the Ash board',
@@ -226,6 +226,8 @@ async function digest(c: Case): Promise<string> {
 // moved by five words gone from one sentence, "at eight in the morning"; everything else byte for byte the same.
 // Re-pinned 25 December (OR-7740), compared path by path against main. On the seven road starts in the Long Man
 // the ridge shows its rushes and offers Look closely. Set those two aside and all eight paths match, blow for blow.
+// Re-pinned 26 December (OR-11893, a pretence says that it is one): eleven moved by one row, "Pretend to … you are
+// after the same thing" where it had said "Tell …"; that row said as before, all thirteen come to their old digests.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

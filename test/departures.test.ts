@@ -72,11 +72,14 @@ describe('a return to the first town', () => {
     }
   });
   it('from deeper than the board has chalked, sets the next out to it in one act', () => {
-    // A later departure has a place below made sure that the second (the first return's chalk) had not: on s0
-    // 0, 2, 2, 2, 2 before. A life that never goes deeper than its first return's chalk (s4's, since its warrior
-    // cleaves: 0, 1, 1, 1, 1, the second level's stair head on its first) has that alone.
-    const routes = lives.map(l => l.departures.map(d => d.secured.size));
-    expect(routes.map(r => Math.max(...r) > r[0]!)).toEqual(lives.map(() => true));
+    // A life that came home from below the first level and set out again has a place below made sure that its first
+    // departure had not; and one of them a place its second had not (the first return's chalk): on s0 0, 0, 2, 2, 2.
+    // It had been asked of both lives, whatever they reached; s4's now reaches the second level on its fifth trip
+    // (26 December, OR-11896: a pull in its first room), and sets out no sixth time.
+    const deeper = lives.filter(l => l.trips.slice(0, -1).some(t => t.approach.deepest > 0));
+    const routes = deeper.map(l => l.departures.map(d => d.secured.size));
+    expect(routes.length).toBeGreaterThan(0);
+    expect(routes.map(r => Math.max(...r) > r[0]!)).toEqual(routes.map(() => true));
     expect(routes.some(r => Math.max(...r) > (r[1] ?? 0))).toBe(true);
   });
 });
