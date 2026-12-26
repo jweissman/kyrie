@@ -11,11 +11,11 @@ class Lives {
       field: [], cast: [], fieldCast: [], asked: {}, crossed: {}, trail: [], unled: {}, aimless: 0, ...over };
   }
   static readonly three = [
-    this.of('a mage', { foes: ['wolf'], things: ['rope', 'torch'], back: 30, deeds: { go: 60 }, known: ['cure', 'light'],
+    this.of('a mage', { foes: ['wolf'], things: ['rope', 'torch'], back: 30, walked: 60, known: ['cure', 'light'],
       cast: ['cure'], fieldCast: ['cure', 'light'], asked: { lore: 2 }, came: { got: 18, empty: 12 }, aimless: 5 }),
-    this.of('a warrior', { foes: ['wolf', 'beetle'], things: ['torch'], back: 10, deeds: { go: 40 },
+    this.of('a warrior', { foes: ['wolf', 'beetle'], things: ['torch'], back: 10, walked: 40,
       crossed: { out: 10 }, came: { empty: 4, rest: 6 }, asked: { lore: 1, stealth: 1 }, fell: true, unled: { 'beyond the company': 20, other: 4 } }),
-    this.of('a thief', { foes: ['wolf', 'beetle', 'troll'], things: ['torch', 'rope', 'candle'], back: 20, deeds: { go: 50 },
+    this.of('a thief', { foes: ['wolf', 'beetle', 'troll'], things: ['torch', 'rope', 'candle'], back: 20, walked: 50,
       crossed: { 'advance gold': 12, out: 8 }, came: { empty: 7, way: 13 }, unled: { 'beyond the company': 9 }, aimless: 30 })];
 }
 describe('what led lives meet, read every night', () => {
@@ -39,6 +39,8 @@ describe('what led lives meet, read every night', () => {
       'walked: 50, kept 40']);
     expect(MetNight.ledger(now)['met.walked']).toEqual({ direction: 'min', value: 50 });
     expect(MetNight.ledger(now)['met.foes']).toEqual({ direction: 'max', value: 2 });
+    // Every move back is told and not held: what is held of them is the ground lost.
+    expect(Object.keys(MetNight.ledger(now))).not.toContain('met.crossed again');
   });
   // Sixteen lives crossed their own ground more by a third in a day, and nothing said what had led them back.
   it('says what the page led them back over their own ground by, most first, and each life by itself', () => {

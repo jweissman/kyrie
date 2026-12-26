@@ -13,6 +13,7 @@ import { HonestPlayer } from '../../test/support/honest-player';
 //   beside    kinds that stood where the company stood, fought or not (an animal seen, a beast that warned);
 //   things    carried, or named by an act the page draws; deeds    the kinds of act done;
 //   places    stood in, and the sites of the country they are of; back    moves onto ground already stood on;
+//   walked    moves that ended in another place, a journey one however many its legs (deeds.go counts each leg);
 //   crossed   those moves by the reason the page led with (Why; gold where it was the aim's step);
 //   came      those moves by what the company had that it had not when it was last there (Crossings, OR-11283): empty
 //             is ground lost, and the rest is coming back;
@@ -25,7 +26,7 @@ import { HonestPlayer } from '../../test/support/honest-player';
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
 export interface Life {
   life: string; moves: number; stopped?: string; fell?: true;
-  foes: string[]; fights?: string[]; beside?: string[]; things: string[]; places: number; back: number;
+  foes: string[]; fights?: string[]; beside?: string[]; things: string[]; places: number; back: number; walked?: number;
   crossed: Record<string, number>; came?: Record<string, number>; trail: string[];
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>; unled: Record<string, number>; aimless: number;
@@ -41,11 +42,10 @@ export class Met {
     const { s } = await FirstHour.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
-    const beside = new Set<string>();
+    const beside = new Set<string>(), came: Record<string, number> = {};
     const asked = new Map<string, Set<string>>(), crossed: Record<string, number> = {}, trail: string[] = [];
-    const unled: Record<string, number> = {}, fights: string[] = [], came: Record<string, number> = {};
-    const walk = new Crossings(s);
-    let stopped: string | undefined, n = 0, aimless = 0;
+    const unled: Record<string, number> = {}, fights: string[] = [], walk = new Crossings(s);
+    let stopped: string | undefined, n = 0, aimless = 0, walked = 0;
     for (; n < moves && c.running; n++) {
       const here = c.world.one('at', 'party') ?? '';
       places.add(here);
@@ -69,6 +69,7 @@ export class Met {
       const from = c.history.length, need = Crossings.need(h.glanced);
       try { if (!await h.step()) { stopped = 'nothing led'; break; } } catch (e) { stopped = String(e).slice(0, 160); break; }
       const again = walk.after(need);
+      if (c.world.one('at', 'party') !== here) { walked++; }
       if (again) { for (const [of, k] of [[crossed, led], [came, again.as]] as const) { of[k] = (of[k] ?? 0) + 1; } }
       for (const e of c.history.slice(from)) {
         const deed = /^\w+/.exec(e.action)?.[0] ?? e.action;
@@ -86,7 +87,8 @@ export class Met {
     }).filter(a => Canon.abilities[a]?.spell);
     return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
       foes: [...foes], fights, beside: [...beside], things: [...things],
-      places: places.size, back: Object.values(came).reduce((a, b) => a + b, 0), crossed, came, trail, unled, aimless,
+      places: places.size, back: Object.values(came).reduce((a, b) => a + b, 0), crossed, came, walked,
+      trail, unled, aimless,
       sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
       known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };

@@ -828,8 +828,9 @@ Feature: Testing instruments
     Sources: a review the owner passed on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)
     Status: closed (26 Dec, batch-1226a): each move onto ground already stood on is read by what the company has got, taken
       up or been told since it was last there, by whether the place has changed, by the rest it is led to and by the way
-      it came (test/support/crossings); the night holds the first kind alone, ground lost, and says every move back
-      beside it till 26 January
+      it came (test/support/crossings); the night holds the first kind alone, ground lost (5 in a hundred moves of a
+      middling life), and says every move back beside it till 26 January. Walking is counted by the press too, a journey
+      one however many its legs: 53 in a hundred, where the legs had read 76
 
   @OR-11285 @P3 @direction
   Scenario: A rule's conditions are tried in the order that costs least, however they are written

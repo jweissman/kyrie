@@ -16,7 +16,7 @@ export class MetNight {
   static readonly slack = 0.1;
   static readonly rising = ['foes', 'foes all', 'things', 'things all', 'sites', 'spells known', 'spells cast',
     'spells cast all'];
-  static readonly falling = ['walked', 'crossed again', 'ground lost', 'unled', 'aimless', 'ran out', 'fell'];
+  static readonly falling = ['walked', 'ground lost', 'unled', 'aimless', 'ran out', 'fell'];
   // How the company came back to a place, in words.
   static readonly kinds: Record<Crossed, string> = { got: 'with something got or an aim taken up', changed: 'the place changed',
     rest: 'for a bed or a cure', way: 'by a new way', empty: 'ground lost' };
@@ -34,7 +34,7 @@ export class MetNight {
   // Kinds a middling life meets, and the kinds any of them did; walking, crossing again, an aim held with nothing
   // leading toward it (unled) and no aim held (aimless) as shares of its acts (%);
   // ground lost: of the moves back, those with nothing got, nothing changed there, no rest wanted and no new way
-  // (Crossings, OR-11283; 'crossed again', every move back, is said beside it till 26 January);
+  // (Crossings, OR-11283; 'crossed again', every move back, is said beside it till 26 January, and holds nothing);
   // and the lives that came to a page leading nowhere, or fell, before their moves were done (OR-11106, OR-11107).
   static read(lives: readonly Life[]): Record<string, number> {
     return { foes: this.middling(lives, l => l.foes.length), 'foes all': this.all(lives, l => l.foes).length,
@@ -42,7 +42,7 @@ export class MetNight {
       sites: this.middling(lives, l => l.sites.length), 'spells known': this.middling(lives, l => l.known.length),
       'spells cast': this.middling(lives, l => this.casts(l).length),
       'spells cast all': this.all(lives, l => this.casts(l)).length,
-      walked: this.middling(lives, l => this.share(l.deeds.go ?? 0, l)),
+      walked: this.middling(lives, l => this.share(l.walked ?? 0, l)),
       'crossed again': this.middling(lives, l => this.share(l.back, l)),
       'ground lost': this.middling(lives, l => this.share(l.came?.empty ?? 0, l)),
       unled: this.middling(lives, l => this.share(this.total(l.unled), l)),
@@ -50,8 +50,9 @@ export class MetNight {
       'ran out': lives.filter(l => l.stopped).length, fell: lives.filter(l => l.fell).length };
   }
   static ledger(now: Record<string, number>): RatchetLedger {
-    return Object.fromEntries(Object.entries(now).map(([k, value]) =>
-      [`met.${k}`, { direction: this.falling.includes(k) ? 'min' as const : 'max' as const, value }]));
+    const held = Object.entries(now).filter(([k]) => [...this.rising, ...this.falling].includes(k));
+    return Object.fromEntries(held.map(([k, value]) => [`met.${k}`,
+      { direction: this.falling.includes(k) ? 'min' as const : 'max' as const, value }]));
   }
   // The readings further from the kept than a tenth, in words.
   static short(now: Record<string, number>, kept: Record<string, number>): string[] {
