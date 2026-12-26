@@ -1,9 +1,13 @@
 import { Caches, type Amount } from 'kyr-lang';
 import { AbilityUse } from './ability-use';
 import { Effects } from './effects';
-import type { Fighter } from './model';
+import type { BattleState, Fighter } from './model';
+import { Quarry } from './quarry';
 import { Expressions } from './rules/expressions';
 
+// A blow or a call gathered against a side: by whom, and what it is worth to undo it. at: whom of the side a blow is
+// aimed at (none for a call).
+export interface Threat { foe: Fighter; worth: number; at?: Fighter }
 // What a fighter's harm and mending come to, its dice at their mean, their least or their most, as it stands: for one
 // choice of the tactics', which weighs dozens of commands by the same few amounts and asked each of them again for
 // every one (OR-10492). Made for a choice and let go with it, since what a fighter is moves with every act.
@@ -23,6 +27,8 @@ export class Reckoned {
   private readonly fewest = new Map<string, number>();
   private readonly blows = new Map<string, { lands: number; harm: number }>();
   private read?: Record<string, number>;
+  private prey?: { of: string | undefined };
+  private threats?: readonly Threat[];
   constructor(readonly actor: Fighter) {}
   private get context(): Record<string, number> { return this.read ??= Effects.context(this.actor); }
   // What a heal mends on the average, its dice at their mean at the actor's values (a cure of one point mends one: a
@@ -41,6 +47,10 @@ export class Reckoned {
     return this.once(this.fewest, amount, () => Reckoned.minimum.harm(Reckoned.written('least', amount,
       n => n, text => text), this.context));
   }
+  // Whom its kind would go for (Quarry.of), and what is gathered against its side (HeavyBlow.answers), as the fight
+  // stands: the same whichever of its commands is weighed, and worked out again for each of them (OR-8587).
+  quarry(state: BattleState): string | undefined { return (this.prey ??= { of: Quarry.of(state, this.actor) }).of; }
+  against(reckon: () => readonly Threat[]): readonly Threat[] { return this.threats ??= reckon(); }
   // Whether what an effect waits on holds of the actor (Effect's when).
   holds(condition: string): boolean { return Reckoned.average.condition(condition, this.context); }
   // How much of what one has left the actor's own blow takes on the average, by the chance that it lands.

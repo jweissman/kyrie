@@ -30,7 +30,7 @@ export class BattleRoll {
     }
     return had;
   }
-  static validate(fighters: Fighter[], abilities: ArenaAbility[]) {
+  static validate(fighters: readonly Fighter[], abilities: ArenaAbility[]) {
     const ids = new Set(fighters.map(f => f.id));
     if (ids.size !== fighters.length || !ids.size) { throw new Error('Combatants need unique IDs'); }
     const { abilityIds, known } = BattleRoll.ided(abilities);

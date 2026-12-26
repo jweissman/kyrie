@@ -14,7 +14,7 @@ import { GeneratedWorld } from './support/generated';
 import { Played } from './support/played';
 
 // What a fight is fought under (a company's weariness, its readiness for what it waited for, the place's laws) is the
-// fight's, and goes with it (Battle.held). Before, a fight wrote a weary company's weariness onto whoever fought, for
+// fight's, and goes with it (Muster.held). Before, a fight wrote a weary company's weariness onto whoever fought, for
 // good, and the next weary fight added it again: "Invalid creature conditions", met by the owner attacking a raiding
 // party and in a cave gallery, and by What Tessary Owes's author, set upon by the ebb-runners (its friction E3).
 class Weary {

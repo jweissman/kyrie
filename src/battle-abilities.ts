@@ -10,7 +10,7 @@ export class BattleAbilities {
   private readonly byId: ReadonlyMap<string, { a: ArenaAbility; at: number }>;
   readonly ids: string[];
   private readonly lists: Map<string, readonly ArenaAbility[]>;
-  private readonly could = new Map<string, { key: string; commands: Command[] }>();
+  private readonly could = new Map<string, { key: string; commands: readonly Command[] }>();
   constructor(abilities: readonly ArenaAbility[]) {
     const index = AbilityIndex.of(abilities);
     this.byId = index.byId; this.ids = index.ids; this.lists = index.lists;
@@ -33,11 +33,16 @@ export class BattleAbilities {
     return list;
   }
   private static readonly most = 500;
-  // What a creature could do, worked out only when the fight has moved on since (key), and given as copies.
-  commands(id: string, key: string, work: () => Command[]): Command[] {
+  // What a creature could do, worked out only when the fight has moved on since (key), to be read only.
+  commands(id: string, key: string, work: () => readonly Command[]): readonly Command[] {
     let had = this.could.get(id);
     if (had?.key !== key) { had = { key, commands: work() }; this.could.set(id, had); }
-    return had.commands.map(c => ({ ...c }));
+    return had.commands;
+  }
+  // Whether a command is one of those themselves, the fight not moved on since.
+  holds(command: Command, key: string): boolean {
+    const had = this.could.get(command.actor);
+    return had?.key === key && had.commands.includes(command);
   }
   forget(): void { this.could.clear(); }
 }

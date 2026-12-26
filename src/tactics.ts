@@ -88,7 +88,7 @@ export class Tactics {
           // The company finishes whoever is nearest falling; a foe goes for whom its kind would (see Quarry), and a
           // blow at all of them (a turret's volley) falls on that one too.
           score += actor.team === 'fighters' ? Math.max(0, 8 - target.hp)
-            : all || Quarry.of(state, actor) === target.id ? 8 : 0;
+            : all || known.quarry(state) === target.id ? 8 : 0;
           const type = effect.kind === 'attack' ? actor.equipment?.weapon?.type ?? 'bludgeoning'
             : effect.kind === 'damage' ? effect.damageType : effect.damageType ?? 'necrotic';
           score -= Tactics.blunted(Tactics.resistance(target, type));
@@ -114,7 +114,7 @@ export class Tactics {
             kept ||= effect.target === 'self' || effect.target === 'party';
           }
           // A foe's own power (a ghoul's touch) falls on whom its kind goes for, as its blows do.
-          if (actor.team !== 'fighters' && target.team !== actor.team && Quarry.of(state, actor) === target.id) { score += 8; }
+          if (actor.team !== 'fighters' && target.team !== actor.team && known.quarry(state) === target.id) { score += 8; }
           break;
         default: break;
       }
@@ -157,9 +157,16 @@ export class Tactics {
     const of = Math.min(1, mean / hp), half = Math.min(1, mean / 2 / hp), saved = !!ability.resist;
     return e.onResist === 'half' && saved ? (of + half) / 2 : e.onResist === 'negate' && saved ? of / 2 : of;
   }
-  private static rank(order: string[], command: Command): number {
-    const i = order.indexOf(command.ability);
-    return i < 0 ? order.length : i;
+  // An act's place among the actor's own, as it holds them; then its weapon. Running is the last of what it might do,
+  // never a blow's equal (a pike with no bite of its own beside its jaws had fled the company it was holding level
+  // with, its flee written before them).
+  private static rank({ abilities }: Fighter, { ability }: Command): number {
+    const i = ability === 'flee' ? -1 : abilities.indexOf(ability), last = ['melee', 'ranged', 'flee'].indexOf(ability);
+    return i >= 0 ? i : abilities.length + (last < 0 ? 3 : last);
+  }
+  // Which of two that score alike comes first: below nothing, the first given.
+  private static first(actor: Fighter, a: Command, b: Command): number {
+    return Tactics.rank(actor, a) - Tactics.rank(actor, b) || Tactics.order(a.target, b.target);
   }
   // Ties broken by the targets' ids as written, not as the host's language sorts them (a reader in Tallinn saw another
   // enemy struck: the architecture review's H6).
@@ -172,7 +179,7 @@ export class Tactics {
     return power?.effects.some(e => (power.spell && ['damage', 'drain'].includes(e.kind))
       || (e.kind === 'apply' && e.target !== 'self' && Effects.skips(e.status))) ? 12 : 0;
   }
-  static choose(state: BattleState, all: Command[]): Command {
+  static choose(state: BattleState, all: readonly Command[]): Command {
     const actor = state.combatants.find(f => f.id === state.actor)!;
     // A device does what it was made to do whenever it can (a bomb's fuse, a ward's silence), as Orsino's do; it has
     // no judgement to weigh a blow against it.
@@ -181,17 +188,15 @@ export class Tactics {
     // ground is the player's to take (OR-2630): a fight the tactics fight is fought as it was.
     const fought = all.filter(c => c.ability !== 'demand' && c.ability !== 'take_high_ground');
     const legal = powers.length ? powers : fought.length ? fought : all;
-    // Running is the last of what it might do, never a blow's equal (a pike with no bite of its own beside its jaws had
-    // fled the company it was holding level with, its flee written before them).
-    const order = [...actor.abilities.filter(a => a !== 'flee'), 'melee', 'ranged', 'flee'];
     // A creature's own powers (a ghoul's paralysing touch, a vampire's charm) are what makes it what it is: used when
     // they are ready, before a plain blow; their rest keeps them from every turn (see AbilityUse).
     const known = new Reckoned(actor);
-    const ranked = legal.map(command => ({ command,
-      score: Tactics.score(state, command, known) + Tactics.own(actor, command) }))
-      .sort((a, b) => b.score - a.score || Tactics.rank(order, a.command) - Tactics.rank(order, b.command)
-        || Tactics.order(a.command.target, b.command.target));
-    if (!ranked[0]) { throw new Error('No legal tactical command'); }
-    return ranked[0].command;
+    let best: Command | undefined, most = 0;
+    for (const command of legal) {
+      const score = Tactics.score(state, command, known) + Tactics.own(actor, command);
+      if (!best || (score - most || Tactics.first(actor, best, command)) > 0) { best = command; most = score; }
+    }
+    if (!best) { throw new Error('No legal tactical command'); }
+    return best;
   }
 }

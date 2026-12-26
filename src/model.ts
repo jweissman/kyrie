@@ -67,6 +67,9 @@ export interface Fighter {
 export type Moment = 'seen' | 'sprung';
 export interface Scenario {
   id: string; combatants: Fighter[]; abilities: ArenaAbility[]; moment?: Moment; terms?: Terms;
+  // Those who fight made ready already (Muster), found sound, and all they fight with: else what is carried is added to
+  // the abilities.
+  muster?: { readonly abilities: ArenaAbility[]; readonly quiet: boolean; meant?: ReadonlyMap<string, Command> };
   // Played out only to be reckoned, never kept step by step (see Battle's rehearsed).
   rehearsed?: boolean;
 }

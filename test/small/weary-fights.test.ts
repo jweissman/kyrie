@@ -4,7 +4,7 @@ import { PlaySession } from '../../src/session/play-session';
 import { ModuleWriter } from 'kyr-lang';
 import { Played } from '../support/played';
 
-// What a fight is fought under (a company's weariness) is the fight's, and goes with it (Battle.held): before, a weary
+// What a fight is fought under (a company's weariness) is the fight's, and goes with it (Muster.held): before, a weary
 // fight wrote the weariness onto whoever fought, for good, and the next weary fight added it again: "Invalid creature
 // conditions" (the owner, attacking in a cave gallery; What Tessary Owes's E3). A weary company fights in one gallery,
 // goes on into the next, and fights again; and the game is the same kept and opened, and played again from its
