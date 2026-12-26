@@ -11,14 +11,12 @@ import { Effects } from '../effects';
 import { Burden } from '../rules/burden';
 import { Fighting } from '../rules/fighting';
 import { Checks } from '../rules/checks';
-import { Advancement } from '../rules/advancement';
 import { Searching } from '../rules/searching';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import { Overlays } from '../overlays';
 import { CreatureSchema, type Attribute, type Creature } from '../creature';
 import type { CampaignView } from '../campaign-view';
 import { ModuleWriter } from 'kyr-lang';
-import { Openings } from './openings';
 import { MechanicsText } from './mechanics-text';
 import { PoolsTold } from './pools-told';
 import { SkyGifts } from '../rules/sky-gifts';
@@ -125,22 +123,13 @@ export class CharacterSheets {
     intelligence: 'old histories, scripts and the workings of magic; a mage\'s spells',
     wisdom: 'reading people and country; tending wounds; holding out against fear and charms; a cleric\'s prayers',
     charisma: 'talking people round, or down; a lie that holds; a bard\'s songs' };
-  // A member of a campaign's company: their sheet, and their development with what the world offers of it now.
+  // A member of a campaign's company, by their sheet (what a level lets them make of themselves: Developments).
   // Where the member stands is unlit or not (at.unlit): a flame borne is lit there, or put out and carried.
-  static of(campaign: CampaignView, c: Creature, at: { ref?: string; offered: Set<string>; unlit?: boolean }) {
-    const world = campaign.world;
-    const named = this.capabilities(campaign.module.entities);
-    const asleep = !!at.ref && world.relates('awake') && !world.test(ModuleWriter.call('awake', at.ref));
+  static of(campaign: CampaignView, c: Creature, at: { ref?: string; unlit?: boolean }) {
     const catalog = campaign.catalog;
-    // What a skill would open is asked only of a member with a development to make (OR-861): every member's sheet on
-    // every page had read it, most with none to make.
-    const developing = !!c.state.advances?.qualities && c.state.hp > 0;
-    const development = this.development(catalog, c, {
-      ...at, ...developing ? { opens: Openings.of(campaign) } : {}, named,
-      why: asleep ? `Not while ${c.name} sleeps` : 'Not just now' });
     const kept = this.sheet(catalog, c), sheet = { ...kept, worn: WornSlots.lit(kept.worn, c, !!at.unlit) };
     const persona = at.ref ? this.persona(campaign, at.ref, c) : undefined;
-    return { sheet: persona ? { ...sheet, persona } : sheet, ...development ? { development } : {} };
+    return { sheet: persona ? { ...sheet, persona } : sheet };
   }
   // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), told by what
   // stands out in them (PersonaStory), never its figures. None where the world holds none of it. The words that grade
@@ -167,17 +156,6 @@ export class CharacterSheets {
     return `${Content.race(catalog, c.raceId)?.name ?? c.raceId} ${Content.classes[c.classId ?? '']?.name ?? ''}`
       .trim().toLowerCase();
   }
-  // The module's skills, found once for its entities (again where they grow), not by going through every entity for
-  // every member's sheet on every page (OR-863).
-  private static capabilities(entities: CampaignView['module']['entities']): ReadonlySet<string> {
-    const had = this.named.get(entities);
-    if (had?.length === entities.length) { return had.ids; }
-    const ids = new Set(entities.filter(e => e.type === 'capability').map(e => e.id));
-    this.named.set(entities, { length: entities.length, ids });
-    return ids;
-  }
-  private static readonly named = new WeakMap<CampaignView['module']['entities'],
-    { length: number; ids: ReadonlySet<string> }>();
   // Someone the company could ask to join, seen before it asks: the cold playtest could not see what a recruit could
   // do until they had joined, and paid for it.
   // called: as the page calls them, whose name may not be known yet.
@@ -427,46 +405,8 @@ export class CharacterSheets {
   private static raised(c: Creature, id: string): boolean {
     return !!Checks.qualities[id] && Checks.racial(c, id) !== 0;
   }
-  // A level's development: what is left to spend, and each way of spending it with what it would change; where the
-  // engine offers it now, the command that spends it (`offered`: the member's commands, by id), and where it does
-  // not, why not (`why`). Only skills the world has a use for are offered (`named`): a cleric was shown "Reading the
-  // dead" in a world where nothing reads it, and could not take it.
-  static development(catalog: ItemCatalog, c: Creature, at: { ref?: string; offered?: Set<string>;
-    opens?: Map<string, string[]>;
-    named?: ReadonlySet<string>; why?: string } = {}): Development | undefined {
-    const left = c.state.advances?.qualities ?? 0;
-    if (!left || c.state.hp === 0) { return undefined; }
-    const skills = Advancement.teachable(catalog, c).filter(s => !at.named || at.named.has(s));
-    const options = [...CreatureSchema.attributes.map(q => this.quality(catalog, c, q)),
-      ...skills.map(s => ({ ...this.skill(catalog, c, s), ...at.opens?.get(s) ? { opens: at.opens.get(s)! } : {} }))];
-    return { left, options: options.map(o => {
-      const command = `${o.kind === 'quality' ? 'raise_quality' : 'learn_skill'}(${at.ref},${o.id})`;
-      return at.ref && at.offered?.has(command) ? { ...o, command } : { ...o, why: at.why ?? 'Not just now' };
-    }) };
-  }
-  private static quality(catalog: ItemCatalog, c: Creature, q: Attribute): DevelopmentOption {
-    const after = structuredClone(c);
-    after.base[q]++;
-    const changes = this.compare(catalog, c, after);
-    // Every check resting on the quality moves together: its modifier, before any training.
-    const resting = Object.entries(Checks.qualities).filter(([id, at]) => at === q && CharacterFacts.given.skills()[id])
-      .map(([id]) => id);
-    const [was, now] = [c.base[q], after.base[q]].map(score => Math.floor((score - 10) / 2));
-    if (resting.length && was !== now) {
-      changes.push(`Checks on ${this.list(resting.map(id => CharacterFacts.given.skills()[id]!.name.toLowerCase()))}: `
-        + `${this.signed(was!)} → ${this.signed(now!)}`);
-    }
-    return { kind: 'quality', id: q, name: this.names[q], text: `${c.base[q]} → ${c.base[q] + 1}`,
-      changes: changes.length ? changes : ['Nothing yet: the next point after it will tell'] };
-  }
-  private static skill(catalog: ItemCatalog, c: Creature, id: string): DevelopmentOption {
-    const after = structuredClone(c), skill = CharacterFacts.given.skills()[id]!;
-    after.state.skills = [...after.state.skills ?? [], id];
-    return { kind: 'skill', id, name: skill.name, text: skill.description,
-      changes: [`A check on it: ${this.signed(Checks.total(catalog, c, id))} → ${this.signed(Checks.total(catalog, after, id))}`] };
-  }
   // What differs between two sheets, said as the player would want it: "To land a blow: 9 → 8 or more".
-  private static compare(catalog: ItemCatalog, before: Creature, after: Creature): string[] {
+  static compare(catalog: ItemCatalog, before: Creature, after: Creature): string[] {
     const [a, b] = [this.sheet(catalog, before), this.sheet(catalog, after)];
     return [...this.differing(a.fighting, b.fighting), ...this.differing(a.saves, b.saves)];
   }
@@ -475,8 +415,14 @@ export class CharacterSheets {
   private static differing(a: Bearing[], b: Bearing[]): string[] {
     const was = new Map(a.map(r => [r.label, r.value])), now = new Map(b.map(r => [r.label, r.value]));
     return [...new Set([...was.keys(), ...now.keys()])].filter(l => was.get(l) !== now.get(l))
-      .map(l => was.has(l) && now.has(l) ? `${l}: ${was.get(l)!} → ${now.get(l)!}` : now.has(l) ? `${l}: ${now.get(l)!}`
-        : `${l}: ${was.get(l)!} → none`);
+      .map(l => was.has(l) && now.has(l) ? `${l}: ${this.untailed(was.get(l)!, now.get(l)!)} → ${now.get(l)!}`
+        : now.has(l) ? `${l}: ${now.get(l)!}` : `${l}: ${was.get(l)!} → none`);
+  }
+  // A value before, without the words both end in, which are said once: "40 → 42, carrying 11".
+  private static untailed(before: string, after: string): string {
+    const [was, now] = [before.split(' '), after.split(' ')];
+    while (was.length > 1 && now.length > 1 && was.at(-1) === now.at(-1)) { was.pop(); now.pop(); }
+    return was.join(' ').replace(/,$/, '');
   }
   static signed(n: number): string { return n >= 0 ? `+${n}` : `−${-n}`; }
   static list(items: string[]): string {

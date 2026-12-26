@@ -266,6 +266,8 @@ export interface MemberRow {
   // The member as the rules have them (qualities as they stand, how they fight and are fought, saves, skills), and a
   // level's development still to spend, each way with what it would change (see CharacterSheets).
   sheet?: CharacterSheet; development?: Development;
+  // What the last thing done, a development spent on them, made of it (Developments.made).
+  made?: string;
   // The painting chosen to be them, where one was (the protagonist's, at creation).
   portrait?: { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
     card?: CardPicture };

@@ -53,7 +53,7 @@ export class ScreenBeside {
   }
   // A member of a screen of its rows alone (OR-9570), their sheet, abilities and overlays fields that throw when read:
   // a list of the rows reads only what each can be told to do (ChoiceList.pack's tending, explore's preparing).
-  static readonly sheets: readonly (keyof MemberRow)[] = ['abilities', 'overlays', 'sheet', 'development'];
+  static readonly sheets: readonly (keyof MemberRow)[] = ['abilities', 'overlays', 'sheet', 'development', 'made'];
   static sheeted<T extends object>(member: T): T & Pick<MemberRow, 'abilities' | 'overlays'> {
     const fields = Object.fromEntries(ScreenBeside.sheets.map(k => [k, { enumerable: true, get: this.thrown }]));
     return Object.defineProperties(member, fields) as T & Pick<MemberRow, 'abilities' | 'overlays'>;

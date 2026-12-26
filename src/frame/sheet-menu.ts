@@ -44,7 +44,9 @@ export class SheetMenu {
     const m = screen.party.find(x => x.id === at.member) ?? screen.party[0];
     if (!m) { return undefined; }
     const rail = screen.party.length > 1 ? sections.find(s => s.id === 'members')?.choices ?? [] : [];
-    return this.found(this.laid({ ask: m.name, choices: this.folded(this.doors(screen, m, sections, notes)) }), at.page,
+    // A development just spent, and what it made of them, in the place of the row it was spent from (OR-11593).
+    return this.found(this.laid({ ask: m.name, says: m.made ? [m.made] : [],
+      choices: this.folded(this.doors(screen, m, sections, notes)) }), at.page,
       rail.map(c => ({ ...c, command: `view:company:${c.id}` })));
   }
   // The notes': each note one of a list (held up as a card where the client draws cards: PageHints.present), its own
@@ -75,11 +77,12 @@ export class SheetMenu {
     return sections.find(s => s.id === id)?.choices ?? [];
   }
   // What waits to be decided of them: a development to spend, a spell to prepare, what they can do now.
-  private static deciding(m: MemberRow, sections: Section[]): Choice[] {
+  private static deciding(m: MemberRow, sections: Section[]): Door[] {
     const spend = this.of(sections, 'development'), prepare = this.of(sections, 'prepare'), acts = this.of(sections, 'acts');
     const left = m.development?.left ?? 1;
     return [...spend.length ? [{ id: 'spend', label: left === 1 ? 'Spend a development' : `Spend ${left} developments`,
-      tone: 'member' as const, about: 'Taken at once, and for good.', children: spend }] : [],
+      tone: 'member' as const, about: 'Taken at once, and for good.', children: spend,
+      ...m.made ? { says: [m.made, 'Taken at once, and for good.'] } : {} }] : [],
     ...prepare.length ? [{ id: 'prepare', label: 'Prepare another spell', tone: 'spell' as const, children: prepare }] : [],
     ...acts.length === 1 && !acts[0]!.children ? acts
       : acts.length ? [{ id: 'acts', label: `What ${m.name} can do now`, tone: 'member' as const, children: acts }] : []];

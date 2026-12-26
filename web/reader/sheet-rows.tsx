@@ -27,19 +27,20 @@ export class SheetRows {
     const at = page.list ?? 0;
     return <div className="sheet-menu" {...PageFrame.slot('menu')} data-sheet-page={page.id}>
       {over}
-      {page.id !== '' && app.state.view === 'company' && <SheetRows.Asked app={app} page={page} />}
+      {(page.id !== '' || page.says.length > 0) && app.state.view === 'company' && <SheetRows.Asked app={app} page={page} />}
       {!over && at > 0 && <ol ref={list} className="led sheet-list" data-list aria-label={page.ask}>{page.rows.slice(0, at).map(c =>
         <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>}
       <ol className="led" aria-label="What can be done">{page.rows.slice(at).map(c =>
         <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>
     </div>;
   }
-  // What the page is about: a thing carried by its plate, its heading, and what the engine says of it.
+  // What the page is about: a thing carried by its plate, its heading, and what the engine says of it. The first page
+  // is headed by the sheet itself.
   private static Asked({ app, page }: { app: ReaderApp; page: SheetPage }) {
     const item = app.state.frame?.screen.items.find(i => i.id === page.of);
     return <div className="sheet-asked" aria-live="polite">
       {item?.plate && <SheetRows.Plate item={item} />}
-      <h2 className="asked">{Typography.curl(page.ask)}</h2>
+      {page.id !== '' && <h2 className="asked">{Typography.curl(page.ask)}</h2>}
       {page.says.map(s => <p key={s}>{Typography.curl(s)}</p>)}
     </div>;
   }

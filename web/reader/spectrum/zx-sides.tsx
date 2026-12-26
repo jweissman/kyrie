@@ -109,7 +109,7 @@ export class ZxSides {
       ...m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) }
         : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
       diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
-      lines: first && m ? [...ZxSides.who(m), ...ZxSides.bonds(frame.screen)] : ZxSides.read(app, s.view === 'company' ? m : undefined),
+      lines: first && m ? [...ZxSides.who(m), ...ZxSides.read(app, undefined), ...ZxSides.bonds(frame.screen)] : ZxSides.read(app, s.view === 'company' ? m : undefined),
       gauges: first && m ? ZxSides.stats(m) : [], rows, ...fixed ? { fixed } : {}, lit: 0, ...rail.length ? { rail } : {},
       ...ZxPlay.asked(frame), back: app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }

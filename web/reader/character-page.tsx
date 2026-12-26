@@ -22,9 +22,9 @@ import { CharacterDoes } from './character-does';
 // one column: A, a development to spend, B, C, E, D. A level's development, when there is one, opens column two.
 export class CharacterPage {
   // What is done from the sheet, told on it when done: by the act's name, which the page had read off its words
-  // ("Have …", "Raise …", "Take up …": AR-05).
-  static readonly grows: ReadonlySet<string> = new Set(['raise_quality', 'learn_skill', 'learn_spell', 'take_feat',
-    'prepare_spell', 'field_spell']);
+  // ("Have …", "Raise …", "Take up …": AR-05). A quality raised and a skill taken up are the menu's to say, with what
+  // each changed (Developments.made, OR-11593).
+  static readonly grows: ReadonlySet<string> = new Set(['learn_spell', 'take_feat', 'prepare_spell', 'field_spell']);
   static View({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, screen = frame.screen, of = app.menu.page?.of;
     const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!, exchange = frame.leaf.exchange;

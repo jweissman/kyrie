@@ -14,6 +14,7 @@ import { GeneratedWorld } from './support/generated';
 import { Checks } from '../src/rules/checks';
 import { PartyCapabilities } from '../src/rules/party-capabilities';
 import { CharacterSheets } from '../src/presentation/character-sheet';
+import { Developments } from '../src/presentation/developments';
 import { Played } from './support/played';
 
 describe('advancement', () => {
@@ -252,7 +253,7 @@ describe('a development on the sheet', () => {
     hild.state.experience = Advancement.threshold(2);
     Advancement.train(hild, 'dev');
     expect(Advancement.teachable(ItemCatalog.canon, hild)).toContain('reading_the_dead');
-    const d = CharacterSheets.development(ItemCatalog.canon, hild, { ref: 'r', offered: new Set(['raise_quality(r,strength)']),
+    const d = Developments.development(ItemCatalog.canon, hild, { ref: 'r', offered: new Set(['raise_quality(r,strength)']),
       named: new Set(['lore', 'persuasion', 'woodcraft']), why: 'Not while Hild sleeps' })!;
     expect(d.options.filter(o => o.kind === 'skill').map(o => o.id)).toEqual(['lore', 'persuasion', 'woodcraft']);
     expect(d.options.find(o => o.id === 'strength')).toMatchObject({ command: 'raise_quality(r,strength)' });

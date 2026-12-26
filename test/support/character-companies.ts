@@ -19,7 +19,9 @@ type Member = { name: string; raceId: string; classId: string; backgroundId?: st
 // left of it in ticks.
 type Kit = { gear: [string, boolean][]; flame?: [string, number] };
 export interface CharacterCompany { id: string; caption: string; members: Member[]; hurt?: boolean;
-  painted?: Record<string, string>; carries?: Kit }
+  painted?: Record<string, string>; carries?: Kit
+  // So many developments each has still to spend.
+  develops?: number }
 export class CharacterCompanies {
   static readonly pool: Member[] = (companies as { companies: { members: Member[] }[] }).companies
     .flatMap(c => c.members);
@@ -47,13 +49,14 @@ export class CharacterCompanies {
   private static async made(company: CharacterCompany): Promise<string> {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'begin', campaign: 'world', seed: 's0', party: company.members });
-    if (company.hurt || company.painted || company.carries) {
+    if (company.hurt || company.painted || company.carries || company.develops) {
       const held = host as unknown as { session: PlaySession }, kept = held.session.checkpoint(), save = kept.save;
       const laid = company.hurt ? [['poisoned', 'weary'], ['bleeding', 'fevered']] : [];
       save.creatures.filter(c => company.members.some(m => m.name === c.name)).forEach((c, i) => {
         const painting = company.painted?.[c.name];
         if (painting) { c.likeness = painting; }
         if (i === 0 && company.carries) { CharacterCompanies.kit(c, company.carries); }
+        if (company.develops) { c.state.advances = { qualities: company.develops, spells: 0, perks: 0 }; }
         const on = laid[i] ?? [];
         if (!on.length) { return; }
         c.state.hp = Math.max(1, Math.floor(c.base.maxHp / 3));
