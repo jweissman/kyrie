@@ -4,6 +4,7 @@ import type { PlaySession } from '../../src/session/play-session';
 import type { CombatEvent, Fighter } from '../../src/model';
 import type { Battle } from '../../src/battle';
 import { FightTurn } from '../../src/fight-turn';
+import { Content } from '../../src/content';
 import { QuantityStaging } from './staging';
 
 // The careful company of the five expeditions (OR-1860): what a player who reads the page does with what it says of a
@@ -128,13 +129,30 @@ export class QuantityCaution {
     const member = worst && worst.id.replace(/^(region|origin)__/, '');
     if (!member) { return undefined; }
     const ids = Journey.of(s).choices().map(x => x.command);
-    return ids.find(id => id.startsWith('field_spell(') && id.endsWith(`member_${member})`))
-      ?? QuantityStaging.dose(ids, member);
+    return this.cure(ids, member) ?? QuantityStaging.dose(ids, member);
   }
-  // Tended until no one is below three fifths, or there is nothing more to tend with: whether it is mended.
+  // A cure ready for one of the company, among the rows offered (field_spell(caster, spell, target)): a spell that
+  // heals, and no other cast on them. Any spell had done, until Light could be cast on a companion: s10's company, its
+  // cleric hurt, lit her 1,327 times over and went no further, and the world gate had been stopped at half an hour with
+  // nothing read (OR-11683).
+  static cure(ids: readonly string[], member: string): string | undefined {
+    return ids.find(id => id.startsWith('field_spell(') && id.endsWith(`member_${member})`)
+      && this.heals(id.split(/[(,]/)[2]!));
+  }
+  private static heals(spell: string): boolean {
+    const does = Content.abilities.find(a => a.id === spell)?.effects.map(e => e.kind) ?? [];
+    return does.includes('heal') && !does.includes('damage');
+  }
+  // What strength the company has, all told.
+  private static strength({ campaign: { readout } }: PlaySession): number {
+    return readout.creatures.reduce((n, k) => n + (readout.partyIds.includes(k.id) ? k.state.hp : 0), 0);
+  }
+  // Tended until no one is below three fifths, or there is nothing more to tend with, or a tending mends nothing:
+  // whether it is mended.
   static async mend(s: PlaySession, act: (id?: string) => Promise<unknown>): Promise<boolean> {
     for (let tend = this.tend(s); tend && !this.whole(s, 0.6); tend = this.tend(s)) {
-      if (!await act(tend)) { break; }
+      const before = this.strength(s);
+      if (!await act(tend) || this.strength(s) <= before) { break; }
     }
     return this.whole(s, 0.6);
   }
