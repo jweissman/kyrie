@@ -103,7 +103,8 @@ export class Scrolled {
     const zoom = el.currentCSSZoom || 1, top = el.getBoundingClientRect().top + el.clientTop * zoom;
     const under = Array.from(el.querySelectorAll<HTMLElement>(Scrolled.stays))
       .filter(e => getComputedStyle(e).position === 'sticky').map(e => e.getBoundingClientRect().bottom);
-    return { zoom, top: Math.max(top, ...under), bottom: top + el.clientHeight * zoom, under: under.length > 0 };
+    return { zoom, top: under.reduce((a, b) => Math.max(a, b), top), bottom: top + el.clientHeight * zoom,
+      under: under.length > 0 };
   }
   private static pictures(el: HTMLElement): DOMRect[] {
     return Array.from(el.querySelectorAll('img, canvas'), e => e.getBoundingClientRect());
@@ -129,7 +130,8 @@ export class Scrolled {
       if (!parseFloat(getComputedStyle(p).borderBottomWidth)) { return []; }
       const box = p.getBoundingClientRect(), own = lines.filter(r => r.top >= box.top && r.bottom <= box.bottom);
       if (!own.length) { return []; }
-      const { x, width } = box, first = Math.min(...own.map(r => r.bottom)), last = Math.max(...own.map(r => r.top));
+      const { x, width } = box, first = own.reduce((y, r) => Math.min(y, r.bottom), box.bottom);
+      const last = own.reduce((y, r) => Math.max(y, r.top), box.top);
       return [new DOMRect(x, box.top, width, first - box.top), new DOMRect(x, last, width, box.bottom - last)];
     });
   }

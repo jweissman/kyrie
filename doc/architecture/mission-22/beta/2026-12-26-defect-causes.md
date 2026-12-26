@@ -31,10 +31,10 @@ piece of news told, a way in or out. So a storekeeper was led to some sixty time
 question fifty-seven times. Beside it, `timed` (line 75) lets a camp be led again whether or not it healed anyone.
 
 - Mended (26 December). What a lead was led for is what lets it be led again (`LeadBears`): one for the aim, something
-  that bears on the aim or another step of it; a talk for what they have heard or sell, the company come there again;
-  a way for no aim, something of where it goes or of the aim. The mark itself still moves with every new fact, since a
-  place not led from before has nothing else to go by. Held by test/small/idle-aim, test/small/way-led-once and
-  test/leaving.
+  that bears on the aim (a failed try that left its own check easier among it, OR-8094) or another step of it; a talk
+  for what they have heard or sell, the company come there again; a way for no aim, something of where it goes or of
+  the aim. The mark itself still moves with every new fact, since a place not led from before has nothing else to go
+  by. Held by test/small/idle-aim, test/small/way-led-once and test/leaving.
 - Rows closed: OR-9576, OR-11163, OR-10845, OR-10843, OR-11721. OR-11329 is left for its other half, that the page says
   when a sleep will do good. OR-8071 is not of this cause: it wants the care to say that no healer can be paid.
 - Twelve lives of a hundred acts, before and after: a lead taken again where it was taken 189 times and then 168, a
