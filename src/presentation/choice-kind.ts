@@ -9,6 +9,9 @@ export class ChoiceKind {
   }
   static longest(acts: Act[]): number { return Math.max(0, ...this.leaves(acts).map(a => a.minutes ?? 0)); }
   static readonly waits = new Set(['wait', 'wait_hour', 'wait_for_light', 'wait_for_dark', 'wait_watch']);
+  // Those called by how long they last ("Wait an hour", "Rest six hours"), whose time is not said beside them again
+  // (OR-11686).
+  static readonly spans = new Set(['wait_hour', 'rest']);
   // The turning of the day, the time lens's: the waits, and a night's or six hours' rest.
   static readonly time = new Set([...this.waits, 'rest', 'rest_unfed', 'camp']);
   // Care of the company's own, though its action binds the place it is taken at (roles.kyr's hour, OR-11095): it
