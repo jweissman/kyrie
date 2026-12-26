@@ -1,6 +1,6 @@
 import { CampaignTick } from '../campaign/campaign-tick';
 import type { Journey, Taken } from '../session/journey';
-import type { World } from 'kyr-lang';
+import { World, type Call } from 'kyr-lang';
 import { WhySources, type SourceLine } from './why-sources';
 import { WhyWriter } from './why-writer';
 import { WhyUnheld } from './why-unheld';
@@ -9,7 +9,8 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Composition } from '../world/compose/composition';
 
-// A fact asked after: its relation, and each argument, or undefined where any will do (at(region__s1_merchant, ?)).
+// A fact asked after: its relation (or measure), and each argument, or undefined where any will do
+// (at(region__s1_merchant, ?)).
 export interface Asked { name: string; args: (string | undefined)[] }
 // A change a rule made, as the witness saw it.
 interface Heard { rule: string; change: string }
@@ -30,19 +31,25 @@ export class WhyFact {
     const args = m[2] === undefined ? [] : m[2].split(',').map(a => a.trim());
     return { name: m[1]!, args: args.map(a => !a || a.startsWith('?') || a === '_' ? undefined : a) };
   }
-  // A relation a module declared is asked by its own name (rung), as its namespace knows it (yard__rung), where only
-  // one module has it.
+  // A relation or a measure a module declared is asked by its own name (rung), as its namespace knows it (yard__rung),
+  // where only one module has it.
   static resolved(world: World, asked: Asked): Asked {
-    if (world.relates(asked.name)) { return asked; }
-    const own = world.module.relations.filter(r => r.name.endsWith(`__${asked.name}`));
+    if (this.known(world, asked)) { return asked; }
+    const own = [...world.module.relations, ...world.module.measures].filter(r => r.name.endsWith(`__${asked.name}`));
     return own.length === 1 ? { ...asked, name: own[0]!.name } : asked;
   }
   static shown(asked: Asked): string { return `${asked.name}(${asked.args.map(a => a ?? '?').join(', ')})`; }
-  // The facts of a world that answer what is asked.
+  private static known(world: World, asked: Asked): boolean {
+    return world.relates(asked.name) || world.measures(asked.name);
+  }
+  // The facts of a world that answer what is asked, and what each measure that does stands at (a price: OR-11960).
   static holding(world: World, asked: Asked): string[] {
-    if (!world.relates(asked.name)) { return []; }
-    return world.related(asked.name).filter(f => asked.args.every((a, i) => a === undefined || f.args[i] === a))
-      .map(f => `${f.name}(${f.args.join(', ')})`);
+    return [...world.relates(asked.name) ? world.related(asked.name).filter(f => this.fits(f, asked))
+      .map(f => World.format(f)) : [], ...[...world.held(asked.name)[1]?.values() ?? []]
+      .filter(m => this.fits(m.call, asked)).map(m => `${World.format(m.call)} = ${m.value}`)];
+  }
+  private static fits(fact: Call, asked: Asked): boolean {
+    return asked.args.every((a, i) => a === undefined || fact.args[i] === a);
   }
   // A change as CampaignEvent.changes says it ("+ at(a, b)", "- keyholder(party, l)") answers what is asked.
   static answers(change: string, asked: Asked): boolean {
@@ -95,14 +102,14 @@ export class WhyFact {
     typeof WhyFact.play>>): Promise<string[]> {
     const now = this.holding(j.campaign.world, asked);
     const lines = [`why ${this.shown(asked)}:`, ...now.length ? now.map(f => `  holds: ${f}`) : ['  holds: nothing'
-      + (j.campaign.world.relates(asked.name) ? ' of it' : `; nothing in the rules is called ${asked.name}`)]];
+      + (this.known(j.campaign.world, asked) ? ' of it' : `; nothing in the rules is called ${asked.name}`)]];
     lines.push(played.outset.length ? `  held as play began: ${played.outset.join(', ')}` : '  held as play began: none');
     if (sources) {
       lines.push(...await this.written(sources, asked, played.outset), ...await this.assembled(sources, asked, now));
     }
     if (!played.moved.length) { lines.push('  in play: no step changed it'); }
     // One that does not hold: what could write it, and the first part of each one's condition that fails now.
-    if (!now.length && j.campaign.world.relates(asked.name)) { lines.push(...WhyUnheld.report(j.campaign, asked)); }
+    if (!now.length && this.known(j.campaign.world, asked)) { lines.push(...WhyUnheld.report(j.campaign, asked)); }
     for (const m of played.moved) {
       lines.push(`  in play: "${m.label}" (${m.act}):`);
       for (const c of m.changes) { lines.push(`    ${c.change}, by ${c.by}${await this.where(sources, c.by)}`); }
