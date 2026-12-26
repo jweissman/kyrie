@@ -1028,6 +1028,11 @@ Feature: Start-up and loading
       one framework that owns its order (the act, the world woken by what changed, the page's views), each view
       registered with what it reads and worked out only when the page draws it; and "fewer things a turn" a measure,
       the readings a turn asks for (about 280 a still turn), held by the experience gate as a count that only falls
+    Note: measured again on main at 82a066ae, 25 December (nightly 51876650896), against 51752214824, two machines of one
+      speed (the fixed reckoning 24.95 and 24.67 ms): the median turn 106 ms, where it was 102; of a turn's mean the
+      projection 61.2 ms, where it was 45.7, and the background 48.1, where it was 26.7; the slowest still turn 1070,
+      where it was 426. The start fell from 4728 to 4579, and a press at once from 6077 to 6014. So the views come first
+      (DR-433), and before them what the projection and the background took on since
     When: M22-beta, Instruments
 
   @OR-8705 @P2 @direction
