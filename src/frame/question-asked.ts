@@ -36,11 +36,12 @@ export class QuestionAsked {
     }
     // What the act's telling owes of what was said, before the question that offers asking for it (SpeechOwed).
     session.owe(frame.leaf.exchange);
-    const place = frame.screen.place?.id, before = session.told?.question?.things;
-    const question: Question = { ...RowsTold.of(MenuTree.question(frame, session.focus, session.conversation,
-      session.campaign), { revision: session.revision, ...place ? { place } : {}, ...before ? { before } : {} }),
-    ...session.lens ? { lens: session.lens } : {} };
-    session.questioned({ screen: frame.screen, glance: frame.leaf.glance, question });
+    const place = frame.screen.place?.id, before = session.told?.things;
+    const page = RowsTold.of(MenuTree.question(frame, session.focus, session.conversation, session.campaign),
+      { revision: session.revision, ...place ? { place } : {}, ...before ? { before } : {} });
+    const question: Question = { ...page.question, ...session.lens ? { lens: session.lens } : {} };
+    session.questioned({ screen: frame.screen, glance: frame.leaf.glance, question,
+      ...page.things ? { things: page.things } : {} });
     return { ...frame, question, revision: session.revision };
   }
   // A line with words (the company's own, where nothing was said by it, is none).

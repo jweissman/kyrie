@@ -156,7 +156,7 @@ Module trial "A neighbour on trial" {
   Query homeAgain() means watch(clock) >= freedAt(lockup) + 6 and (trial_cleared(party) or trial_paid(party)).
   Observe accused_home at green of accused when homeAgain() "{accused} is loading his cart by the well as if nothing had happened, and nods to you.".
   Observe empty_house at green as fixture when trial_fled(party) or trial_lost(party) "A house by the green stands shut, its cart-shed empty.".
-  Observe accuser_shamed at green as fixture when withdrawn(party) and homeAgain() "Nobody stands near {accuser}'s door to talk, as they used to.".
+  Observe accuser_shamed at green as fixture when withdrawn(party) and homeAgain() "Nobody stops to talk at {accuser}'s door now.".
   Milestone m_cleared "cleared a man of the town of a charge" worth 100 when trial_cleared(party).
 
   // ── What the company is after, once it has been to the lock-up ──────────────────────────────────────────────────

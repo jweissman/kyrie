@@ -10,7 +10,9 @@ import { Words } from './words';
 // Someone close by in the dark whom the company does not know by name: heard, and no more, till a light shows them or
 // they are spoken to ("In the dark you can hear Beatrix close by" had named a woman nobody had met, seen or told of:
 // careful-reader-v3-11, P90). Known: spoken with, seen by some light, the company's own family, named by an aim it
-// holds or by something it knows. Beasts and the like are told by what they are, as they sound ("the rats").
+// holds, by something it knows or by what is told of the place ("says Wenna, through the bars", in the pit); and
+// whoever warns it off, who has stood up and said so. Beasts and the like are told by what they are, as they sound
+// ("the rats").
 // Read of the player's revision of the game (PlayerRevision), which whoever asks holds the campaign of.
 type Of = Pick<PlayerRevision, 'campaign'>;
 export class Strangers {
@@ -25,7 +27,8 @@ export class Strangers {
       const recall = CompanyRecall.of(campaign), stake = Stakes.of(campaign), knowing = Knowing.of(campaign);
       const strange = view.present.filter(p => !p.state && p.members?.length === 1 && this.person(p.members[0]!.raceId)
         && !recall.talkedTo(p.id) && !recall.sighted(p.id) && !stake.has(p.id)
-        && !knowing.acquainted(p.id) && !this.told(view.knowledge, p.name));
+        && !knowing.acquainted(p.id) && !Knowing.warns(campaign, p.id)
+        && !this.told([...view.knowledge, ...view.observations], p.name));
       const words = [...this.words];
       return new Map(strange.map((p, i) => [p.id, words[i] ?? words.at(-1)!]));
     });

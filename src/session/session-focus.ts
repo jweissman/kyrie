@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import type { Frame } from '../creation/protocol';
 import type { Question } from '../frame/talk-question';
+import type { ThingsTold } from '../frame/rows-told';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Operator } from 'kyr-lang';
 import { Focusing, type Focus, type Conversation } from './focus';
@@ -15,8 +16,9 @@ import type { Told as Opened } from '../presentation/prologue';
 export interface Focused { focus: Focus; conversation?: Conversation }
 // An act about to be done, as the focus reads it after it (see ahead).
 export interface Ahead { op?: Operator; at?: string; elapsed: number; heard?: string[] }
-// The frame last told (its screen and glance) and the question asked of it.
-export interface Told { screen: Frame['screen']; glance: Frame['leaf']['glance']; question: Question }
+// The frame last told (its screen and glance) and the question asked of it; and which of the place's things have been
+// told of in this stay (RowsTold).
+export interface Told { screen: Frame['screen']; glance: Frame['leaf']['glance']; question: Question; things?: ThingsTold }
 export class SessionFocus {
   private now: Focused = { focus: Focusing.place };
   // What was there when the company turned to someone, and the words of what was then said.
