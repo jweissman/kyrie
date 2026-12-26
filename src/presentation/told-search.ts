@@ -11,7 +11,7 @@ export class ToldSearch {
     const taken = this.items(changed, '+'), back = this.items(changed, '-');
     const went = this.among(left, 'spent', taken), came = this.among(left, 'acquired', back);
     const gone = went.length > this.few ? went : [], own = came.length > this.few ? came : [];
-    // The food that went with it is no meal of theirs (ToldConsequences.eaten); the purse's count is the log's.
+    // The food that went with it is no meal of theirs (ToldConsequences.food); the purse's count is the log's.
     const searched = !!taken.size || !!Delta.facts(changed, 'purseHeld').length;
     const food = searched ? left.filter(c => c.kind === 'spent' && 'of' in c && this.food(c.of)) : [];
     return { told: new Set([...gone, ...own, ...food]),

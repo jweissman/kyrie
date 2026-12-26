@@ -197,6 +197,27 @@ describe('a cover the result does not hold', () => {
 
 // A journey is told by its last leg (the terminal's, the runner's), with what its legs before brought: a ration eaten
 // on the first of two had been nowhere in it.
+describe('food given away', () => {
+  it('is given up and never said to be eaten, but when the company has eaten', async () => {
+    const t = await Tiny.start(`
+      Place yard "the yard" is room outdoors.
+      Company party "You" of 1 at yard.
+      Initially Set quantity(party, rations) to 3.
+      Action feed(actor: group) "Throw the dogs a day's food" {
+        Requires company(actor) and quantity(actor, rations) >= 1.
+        Time 2 minutes.
+        On success { Decrease quantity(actor, rations) by 1. }
+        Result "You throw it well up the bank.".
+      }
+      Goal false.`, { horizon: ['needs'], party });
+    set(t, 'nextMeal', t.world.number(ModuleWriter.call('watch', 'clock')) + 100, 'party');
+    const thrown = await played(t, 't__feed(party)');
+    expect(thrown.event.consequences).toMatchObject([{ kind: 'spent', of: 'rations', left: 2 }]);
+    expect(thrown.flow).toContain('You give up a ration (2 left).');
+    expect(thrown.flow.some(l => /You eat/.test(l))).toBe(false);
+  }, 20000);
+});
+
 describe('a journey', () => {
   it('tells what a leg before its last did to the company, whatever the room', async () => {
     const t = await Tiny.start(`

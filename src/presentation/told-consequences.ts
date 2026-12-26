@@ -42,15 +42,13 @@ export class ToldConsequences {
       ...this.putBy(left), ...search.parts,
       ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
     const counts = left.filter(ConsequencesRead.held).filter(c => !search.told.has(c));
-    const eaten = ToldConsequences.eaten(campaign, event, counts);
-    const held = counts.filter(c => !eaten.includes(c)), bodies = ToldBodies.of(campaign.readout.partyIds, left);
+    const food = ToldConsequences.food(campaign, event, counts);
+    const held = counts.filter(c => !food.includes(c)), bodies = ToldBodies.of(campaign.readout.partyIds, left);
     const rest = left.filter(c => (search.told.has(c) || !ConsequencesRead.held(c)) && !ToldBodies.is(c)
       && !ToldRegard.is(c));
     const told = { told: [...folded, ...rest], folds: folded.map(c => c.item) };
     return [...parts.length ? [{ text: this.sentence(parts), ...told }] : [],
-      ...eaten.map(c => ({ text: this.sentence([`you eat ${c.quantity === 1 ? 'a ration' : Words.many(c.quantity, 'ration')} (${
-        c.left ? `${c.left} left` : 'none left'})`]),
-        told: [c], folds: [] })),
+      ...food.map(c => ({ text: this.fed(campaign, event, c), told: [c], folds: [] })),
       ...bodies.ready, ...held.length ? [{ text: this.sentence(this.held(held)), told: held, folds: [],
         update: true as const }] : [], ...bodies.updates, ...ToldRegard.of(left).map(r => ({ text: `${r.text}.`,
         told: r.of, folds: [], update: true as const }))];
@@ -188,10 +186,17 @@ export class ToldConsequences {
   }
   // A ration eaten is the flow's, not the purse's count (the owner's update, ScreenEconomy): it is the company's meal,
   // and the last of them eaten unremarked had left it with nothing for a rest (impatient-presser-v3-1, P68, P134,
-  // OR-10184). Eaten: rations gone by anything but their sale or gift.
-  static eaten(campaign: CampaignView, event: CampaignEvent, held: readonly Held[]): Held[] {
+  // OR-10184). So is food given up otherwise than sold or handed over, which their own words tell.
+  private static food(campaign: CampaignView, event: CampaignEvent, held: readonly Held[]): Held[] {
     const given = ['realize', 'drop', 'transfer_item', 'give'].includes(campaign.operator(event.action)?.resolve?.name ?? '');
     return given ? [] : held.filter(c => c.kind === 'spent' && ToldSearch.food(c.of));
+  }
+  // Eaten where a meal was had (the rules' nextMeal put on), and by nothing else: a day's food thrown to two dogs had
+  // been told "You eat a ration (1 left)." (careful-reader-v3-11, P33).
+  private static fed(campaign: CampaignView, event: CampaignEvent, c: Held): string {
+    const verb = Delta.named(campaign.changed(event), 'nextMeal').length ? 'eat' : 'give up';
+    return this.sentence([`you ${verb} ${c.quantity === 1 ? 'a ration' : Words.many(c.quantity, 'ration')} (${
+      c.left ? `${c.left} left` : 'none left'})`]);
   }
   private static ways(left: readonly ActConsequence[]): string[] {
     const ways = left.flatMap(c => c.kind === 'opened' ? [c.name] : []);
