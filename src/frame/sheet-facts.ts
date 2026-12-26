@@ -80,8 +80,7 @@ export class SheetFacts {
   // One way to spend a development: what it is, what it would change and what it would open, for the row it is
   // spent by.
   static develops(o: Pick<DevelopmentOption, 'text' | 'changes' | 'opens'>): string {
-    return [o.text, ...o.changes, ...(o.opens ?? []).map(w => this.opens(w))].filter(s => !!s)
-      .map(s => /[.!?]$/.test(s!) ? s : `${s}.`).join(' ');
+    return Words.passage([o.text ?? '', ...o.changes, ...(o.opens ?? []).map(w => this.opens(w))].filter(Boolean));
   }
   static opens(what: string): string { return `Opens ${what}`; }
   static line({ head, text }: SheetFact): string { return [head, text].filter(Boolean).join(' '); }
