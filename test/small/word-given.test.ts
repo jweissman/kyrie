@@ -59,6 +59,23 @@ describe('A word given (OR-10604)', () => {
     expect(t.journey.latest).toMatch(/Marrow will let you be no longer|has run out/);
     expect(fact(t, 'tolerates', 't__foreman', 'party')).toBe(false);
   });
+  // A lone warrior had paid the Spade-Company's foreman twelve coin for the freedom of her camp, and died of her hands
+  // on the same press (OR-11547): the peace was written in the moment that their patience ran out.
+  it.each([
+    ['territorial', 'Pay Marrow for the freedom of the camp', `Action buy_leave(actor: group, site: place)
+      "Pay {foreman} for the freedom of the camp" { Requires at(actor, site) and not tolerates(foreman, actor).
+      On success { Assert admits(foreman, actor). } }`],
+    ['proud', 'Pay Marrow the price named',
+      'Initially Set tribute(foreman) to 3. Initially Set quantity(party, gold) to 30.'],
+  ])('holds in the press that buys it of a %s one, for those who serve them too', async (temper, press, more) => {
+    const t = await start(camp(more).replace('Temperament territorial', `Temperament ${temper}`)
+      .replace('"Dunnock" at shaft', '"Dunnock" at camp'));
+    await t.play('To the camp');
+    expect(t.world.related('warned')).toHaveLength(2);
+    await t.play(press);
+    expect(t.world.related('assails')).toEqual([]);
+    expect(['foreman', 'sentry'].map(who => lets(t, who))).toEqual([true, true]);
+  });
   it('is no one\'s to give for whom they serve', async () => {
     const t = await start(camp('Initially Assert admits(sentry, party).'));
     await t.play('Wait an hour');

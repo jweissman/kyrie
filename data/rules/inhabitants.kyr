@@ -171,20 +171,21 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Rule temper_waits_helpless when warned(?g, ?c) and company(?c) and not able(?c) and not dead(?c)
     and patience(?g) <= watch(clock) + 1 { Set patience(?g) to watch(clock) + 2. }
   // A warning spent: whoever stayed is fallen on (for a defensive one, only in its lair).
-  Rule temper_closes when warned(?g, ?c) and together(?g, ?c) and able(?g) and able(?c) and not routed(?g) and not tolerates(?g, ?c)
+  // Never one with their word (worded), given in the very moment the warning ran out (OR-11547).
+  Rule temper_closes when warned(?g, ?c) and together(?g, ?c) and able(?g) and able(?c) and not routed(?g) and not tolerates(?g, ?c) and not worded(?g, ?c)
     and not peaceable(?g) and patience(?g) <= watch(clock) and not temperament(?g, temper_defensive) and not temperament(?g, temper_seizing)
     and not temperament(?g, temper_obedient) and onslaught(?g, ?o) says "{?o}" {
     Assert assails(?g, ?c). Retract warned(?g, ?c).
   }
   // A seizing one takes whoever stayed, and there is no fight (What Tessary Owes' W9: two bailiffs of bronze who
   // cannot be fought were dismantled by a level-three cleric).
-  Rule temper_seizes when warned(?g, ?c) and together(?g, ?c) and able(?g) and able(?c) and not routed(?g) and not tolerates(?g, ?c)
+  Rule temper_seizes when warned(?g, ?c) and together(?g, ?c) and able(?g) and able(?c) and not routed(?g) and not tolerates(?g, ?c) and not worded(?g, ?c)
     and not peaceable(?g) and patience(?g) <= watch(clock) and temperament(?g, temper_seizing) and onslaught(?g, ?o) says "{?o}" {
     Assert captured(?g, ?c). Retract warned(?g, ?c).
   }
   Rule temper_defends when warned(?g, ?c) and temperament(?g, temper_defensive) and lair(?g, ?l) and at(?c, ?l)
     and at(?g, ?l) and able(?g) and able(?c) and not routed(?g)
-    and not tolerates(?g, ?c) and patience(?g) <= watch(clock) and onslaught(?g, ?o) says "{?o}" {
+    and not tolerates(?g, ?c) and not worded(?g, ?c) and patience(?g) <= watch(clock) and onslaught(?g, ?o) says "{?o}" {
     Assert assails(?g, ?c). Retract warned(?g, ?c).
   }
   // Gone from it, or no longer seen by it (the lights in the dome, seen only after dark, at sunrise: OR-8041), it warns
@@ -205,7 +206,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to watch(clock) + 1.
   }
   Rule temper_keeps_post when warned(?g, ?c) and temperament(?g, temper_obedient) and lair(?g, ?p) and at(?g, ?p)
-    and together(?g, ?c) and able(?g) and able(?c) and not routed(?g) and not tolerates(?g, ?c) and patience(?g) <= watch(clock)
+    and together(?g, ?c) and able(?g) and able(?c) and not routed(?g) and not tolerates(?g, ?c) and not worded(?g, ?c) and patience(?g) <= watch(clock)
     and onslaught(?g, ?o) says "{?o}" {
     Assert assails(?g, ?c). Retract warned(?g, ?c).
   }
@@ -578,7 +579,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // The room a band of the deep's newcomers moved into, held by it until it dies or is put to flight (DeepTime).
   Relation deepHeld(group, place).
   Query armed(w: passage) means on(?t, w) and state(?t, ?s) and harmsWhen(?t, ?s).
-  // A proud creature's price, paid: it lets the company be.
+  // A proud creature's price, paid: it lets the company be, and so do those who serve it (admits).
   // Said without a pronoun, which a band and one alike agree with ("Give the footpads what it asks": Hessel friction 8).
   // Offered only where a price was set: an unset tribute reads as nothing, and "the price named" had then taken no coin
   // and said it was paid (OR-1480). A proud one without a price is met by talk, a warning off or a fight.
@@ -589,7 +590,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
       and temperament(lord, temper_proud) and tribute(lord) > 0 and quantity(actor, gold) >= tribute(lord).
     On success {
       Decrease quantity(actor, gold) by tribute(lord). Increase quantity(lord, gold) by tribute(lord).
-      Assert tolerates(lord, actor). Retract warned(lord, actor).
+      Assert tolerates(lord, actor). Retract warned(lord, actor). Assert admits(lord, actor).
     }
     Result "You pay {lord}, and are let be.".
   }
