@@ -2363,7 +2363,7 @@
     "test/the-grand-tour-second.test.ts": 7408,
     "test/the-grand-tour.test.ts": 64388,
     "test/the-long-man-charter.test.ts": 15258,
-    "test/the-long-man-company.test.ts": 16550,
+    "test/the-long-man-company.test.ts": 17900,
     "test/the-long-man-trimmer.test.ts": 2001,
     "test/the-long-man.test.ts": 34880,
     "test/the-lull-browser.test.ts": 755,
@@ -2974,6 +2974,7 @@
     "test/small/expedition-care.test.ts": 1300,
     "test/small/host-heard-out.test.ts": 1900,
     "test/small/riddle-unanswered.test.ts": 1300,
-    "test/worlds-apart-above.test.ts": 6000
+    "test/worlds-apart-above.test.ts": 6000,
+    "test/play-ruling.test.ts": 300
   }
 }

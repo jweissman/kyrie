@@ -1809,6 +1809,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-11159 | The woods beside the first town are worth a walk | closed (24 Dec, misread): the 66 "dead ends" were the ways in to other countries, hidden until told of (RegionGates.leads); the wood is eleven places, eight with somebody or something there | P1 |  |
 | OR-11188 | Trade kept no mark: on the painted page its own row in the talk never drew the one it had, nor did any ware or sale inside it; it always opened on buying, and could stand behind Something else… | closed (24 Dec, instruments-1224): test/features/world/a-deal-to-the-sale.pin | P1 | trade |
 | OR-11189 | A dealer who names a price for a thing was marked by nothing with that thing in the pack; only a sale at half its worth was | closed (24 Dec, instruments-1224): src/presentation/deals.ts, test/features/world/a-deal-to-the-sale.pin | P1 | trade |
+| OR-12011 | A narrator adjudicates a player's own attempt in the world's vocabulary | closed (26 Dec): test/the-long-man-company, test/play-ruling | P2 | three-interfaces |
 | P1 | A promoted choice is a promise: a false-promise corpus | reference: lives in AP-01 (R9) | — |  |
 | P2 | Three-level navigation; never an empty scene with a way out | reference: lives in AP-07, E136 | — |  |
 | P3 | Stable control positions | reference: lives in UI-01, E136 | — |  |

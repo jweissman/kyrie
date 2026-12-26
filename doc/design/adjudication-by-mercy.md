@@ -1,6 +1,7 @@
 # Open-ended adjudication through Mercy phrases
 
-A design that is not yet built (DR-469, OR-12011). The owner asked, on 26 December, to "round out adjudication into general
+Built as `propose_ruling` and `rule` (DR-471; first designed under DR-469, OR-12011). What follows the next heading
+is the design as it was proposed; "As built" says where it went further. The owner asked, on 26 December, to "round out adjudication into general
 open-ended Mercy eval".
 
 ## Where it stands
@@ -68,3 +69,15 @@ growing what an author may write: one vocabulary, one set of guarantees.
 
 The first two are the risk: run-time compilation must stay within a command's time budget (the engine's median
 is 123 ms a command today).
+
+## As built (DR-471)
+
+- **Phrases or Kyr changes.** An effect is a Mercy phrase or one Kyr change of names alone (src/cli/service/play-ruling.ts).
+  Free Kyr was first refused; it is accepted now because the guard moved from the words to what they compile to.
+- **The vet is the authority** (src/cli/service/play-ruling-vet.ts). It reads the compiled action's changes. It
+  refuses the engine's own relations (bodies, places, powers, dice), any relation a goal or ending reads, and the
+  world's verbs that make things. A truth may be learned only if some act already teaches it. It caps gold,
+  rations, items and standing, requires a check for a gain and refuses a failure's reward.
+- **Once per attempt, or standing.** The attempt's key latches it; `standing` makes it an act of the place, once a day.
+- **Saved compiled,** so a ruling outlives a reload and a replay; the run-time compile costs 0.3–0.45 s a proposal.
+- **Spec:** test/play-ruling.test.ts (the vet and the writer); test/the-long-man-company.test.ts ("a ruling at the table").

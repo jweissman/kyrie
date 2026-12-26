@@ -29,7 +29,8 @@ export class PlayNarration {
       + 'it. Tell the player what their own character can do: their calling, their gear and their companions offer '
       + 'actions too.',
     'Adjudicate what the player asks for that is not offered: name the offered action nearest it, propose an '
-      + 'adjudication where one applies, or say plainly that the world does not offer it yet.',
+      + 'adjudication where one applies, or rule it: propose_ruling with a skill, a difficulty and its effects '
+      + '(capabilities.adjudication), shown to the player as terms, then rule. Rule only what the player tried.',
     'You may play the opposition as a strategist, choosing which threat, rival or clock to bring forward from '
       + 'observe and inspect. What they do comes from the engine alone.',
     'Something a person tells may go beyond the world when framed as told. A present change, a door now open or a '

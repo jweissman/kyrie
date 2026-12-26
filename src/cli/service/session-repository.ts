@@ -91,6 +91,7 @@ export interface SessionSummary {
   seed: string;
   revision: number;
   character: string;
+  build?: string;
 }
 
 export interface SessionRepository {
@@ -168,6 +169,6 @@ export class FileSessionRepository implements SessionRepository {
       scenario: session.checkpoint.transcript.scenario, seed: session.checkpoint.transcript.seed,
       revision: session.receipts.at(-1)?.revisionAfter ?? session.checkpoint.transcript.steps.length,
       character: session.manifest.company?.map(m => m.name).join(', ') ?? session.manifest.character?.name
-        ?? 'the campaign company' };
+        ?? 'the campaign company', ...session.manifest.build ? { build: session.manifest.build } : {} };
   }
 }

@@ -82,12 +82,9 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       a row; the lab walker on a live session is the first (autoplay, DR-469)
     Status: open (26 Dec): recorded, not activated; in no slice or queue
 
-  @OR-12011 @P2 @requirement
-  Scenario: A narrator adjudicates a player's own attempt in the world's vocabulary
-    Wanted: A player's explicit attempt, which no offered action covers, is proposed with a skill, a difficulty and
-      its effects as Mercy phrases, shown as terms, and on assent resolved by a keyed check and written to the world
-      as an action like any other; hit points, conditions, death and magnitudes past a cap are refused by name |
-      the owner, 26 December (asks/2026-12-26-dm-fidelity-and-ground-rules.md)
-    How: doc/design/adjudication-by-mercy.md (DR-469): one act's phrases lowered to a one-action Kyr module,
-      installed on a copy as the Merrow surety is
-    Status: open (26 Dec): designed, not built
+  Scenario: A narrator rules a player's own attempt, compiled to one action and vetted change by change
+    Spec: test/the-long-man-company.test.ts
+    In: a ruling at the table
+    Test: rolls, writes its change to the world, keeps it through a reload, and is not ruled twice
+    Sources: the owner, 26 December (asks/2026-12-26-dm-fidelity-and-ground-rules.md,
+      asks/2026-12-26-deeper-adjudication.md); DR-471

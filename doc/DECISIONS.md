@@ -2662,7 +2662,7 @@ The lead's calls, which can be taken back:
 - **The walker stays the DM's.** `autoplay` lets the lab's walkers choose among the offered actions: every temper but the gold, which acts outside the command path; up to 24 steps (one stretch); and, with `stopAt: 'moment'`, it stops wherever pursue would. A player-scoped narrator cannot set one going.
 - **Death is the dice's, mechanically.** `propose_adjudication` and `adjudicate` refuse while anyone in the company has fallen; a fall, a death and a system shock are never adjudicated.
 - **Latency is told apart by layer.** Every HTTP request's log line carries the tool, the service's milliseconds, the encoding's, the bytes and the receipt. Measured on ChatGPT's first 131-receipt game: the median gap between its tool calls was 3.62 s, of which the server took 205 ms (p90 437) and the engine 123 ms (p90 239). The MCP handshake's extra three round trips through the tunnel took 0.66 s: the SDK answers 400 to protocol 2026-07-28's `server/discover`, and the client falls back to `initialize`. The rest is the model's. The lever on Kyrie's side is the handshake; the narrator's own pace is the larger one, which the ground rules and `pursue` address.
-- **Open-ended adjudication by Mercy is designed, not built.** doc/design/adjudication-by-mercy.md: a proposal names a skill, a difficulty and its effects only as Mercy phrases from the scene library, and is lowered to one Kyr action installed on a copy as the Merrow surety is. Refused by name: hit points, conditions, death, and magnitudes past a cap. Its risk is compiling at run time within a command's budget. Recorded as OR-12011.
+- **Open-ended adjudication by Mercy is designed, not built** (built: DR-471). doc/design/adjudication-by-mercy.md: a proposal names a skill, a difficulty and its effects only as Mercy phrases from the scene library, and is lowered to one Kyr action installed on a copy as the Merrow surety is. Refused by name: hit points, conditions, death, and magnitudes past a cap. Its risk is compiling at run time within a command's budget. Recorded as OR-12011.
 - **Every useful act of building, testing or playing is to be reachable over MCP.** That is a direction, recorded as OR-12010, not yet a census.
 Source: asks/2026-12-26-dm-fidelity-and-ground-rules.md. Adds to: DR-468, DR-045, DR-016. Capability: V-language/three-interfaces.feature.
 
@@ -2691,6 +2691,23 @@ The owner passed on a second review of main at 79405209ad. It puts the save boun
 - **The heir's debt is nine thousand of the ten** (OR-12062, from the blind run of the same day). A hundred could not be failed. After the fifth day an heir has a thousand at most, ten times another life's purse and no longer a hundred times. The owner's purse of ten thousand stands, and so does buying widely, for four days or at the house's cost.
 - **`kyr-world` waits,** as DR-470 has it: the artifact on the disk is the first thing that is world and not turn, and need not settle what a prepared country is.
 Source: asks/2026-12-26-save-boundary-first.md. Adds to: DR-470, DR-467. Capability: VI-platform/saves.feature.
+
+### DR-471 · A narrator rules a player's own attempt: one action, written from Mercy phrases or Kyr changes, compiled on a copy and vetted change by change · 2026-12-26 · active
+
+"Let's try to make a much deeper pass for adjudication if we can!", then "It really needs to be as fully general/powerful as we can make it."
+
+The lead's calls, which can be taken back:
+
+- **A ruling is an action like any other.** `propose_ruling` writes one Kyr action, extending the place's own module (`under` its installation), installs it on a private copy, and returns its terms; `rule` names the same proposal id and commits it. Its check is the keyed draw; its receipt is `adjudicated`, its consequences the world's delta; it is saved compiled, so it outlives a reload and a replay.
+- **Its effects speak the authors' vocabulary or Kyr's.** Each effect is a Mercy phrase from data/rules/scene.mercy, its holes filled only by the place's own names, or one Kyr change (Assert, Retract, Increase, Decrease, Give, Spend, Set) of names alone: no string, block or query; another module's names are refused.
+- **The authority is the compiled change, not the words.** RulingVet reads what the action compiled to. A body, a place, a power, the dice and every goal or ending an installation reads are refused, as are the world's verbs that make things. A truth may be learned only if some act of the world already teaches it. Gold and rations are capped at 10 and items at 2, and standing moves by at most 2 per person. A gain needs a check, and a failure cannot reward. Phrases for a death, a fight, travel, a companion's own will and the dice are refused by name before compiling. Nothing is ruled while anyone has fallen (DR-469).
+- **Once, or once a day.** A ruling is latched per attempt (`ruled_<key>`). One with `standing` teaches the world an act offered again at that place, once a day (`ruledNext_<key>`). Either way the same words are not ruled twice; a standing act is then commanded like any other.
+- **`with` a person.** The act is offered only while they are there.
+- **Measured.** On the Long Man, a proposal takes 0.3–0.45 s (compiling and vetting on a copy) and a ruling 0.6 s, against the engine's median of 123 ms a command.
+- **A save another build made holds no room.** The owner found all four rooms refused as of another build, and none could be started for the room limit. Such a save is now listed `resumable: false` and not counted against the limit. A DM may try it on this build with `resume_session` and `acrossBuilds: true`, after which it is saved under this build. There is still no save-compatibility promise (DR-013). A served tree is not to be edited while it serves: the build is a hash of its sources.
+- **Not yet:** partial successes and opposed checks; a cost in time beyond the act's minutes; rulings the opposition initiates; rulings outside an adventure's own places.
+
+Source: asks/2026-12-26-deeper-adjudication.md. Adds to: DR-469, DR-045, DR-013. Capability: V-language/three-interfaces.feature.
 
 ## Done
 

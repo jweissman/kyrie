@@ -15,6 +15,8 @@ import { PlayInquiry } from './play-inquiry';
 import { PlaySetup } from './play-setup';
 import { PlaySituation } from './play-situation';
 import { PlayAdjudication } from './play-adjudication';
+import { PlayRuling } from './play-ruling';
+import { RulingVet } from './play-ruling-vet';
 import { PlayRecord } from './play-record';
 import { PlayNarration } from './play-narration';
 import { PlayPursuit } from './play-pursuit';
@@ -52,7 +54,8 @@ export class PlayService {
     if (operation === 'draw_situation') { return PlaySituation.draw(input); }
     if (operation === 'info' && input.sessionId === undefined) { return PlayHandbook.info(this.required(input, 'id')); }
     if (operation === 'list_sessions') {
-      return { sessions: (await this.repository.list()).filter(s => !access.sessionId || s.id === access.sessionId) };
+      return { sessions: (await this.repository.list()).filter(s => !access.sessionId || s.id === access.sessionId)
+        .map(({ build, ...s }) => ({ ...s, resumable: this.current(build) })) };
     }
     if (operation === 'start_session') {
       const id = input.sessionId === undefined ? crypto.randomUUID() : this.required(input, 'sessionId');
@@ -74,17 +77,22 @@ export class PlayService {
       return { sessionId: id, scope: dm ? 'dm' : 'player', from, receipts: dm ? receipts : receipts.map(PlayRecord.player) };
     }
     if (operation === 'teleplay') { return PlayRecord.script(stored, input); }
-    const live = this.load(stored), { current, runner } = live, revision = this.revision(stored);
+    const across = operation === 'resume_session' && input.acrossBuilds === true && access.role === 'dm';
+    const live = this.load(stored, across), { current, runner } = live, revision = this.revision(stored);
     const at = { sessionId: id, revision, pending: runner.session.acting };
     switch (operation) {
       case 'propose_adjudication': {
         const { terms, proposalId } = await PlayAdjudication.prepare(live, input);
         return { terms, proposalId, status: 'proposed' };
       }
-      case 'adjudicate': return this.mutate(live, { operation, input }, access);
+      case 'propose_ruling': {
+        const { terms, proposalId } = await PlayAdjudication.prepareRuling(live, input);
+        return { terms, proposalId, status: 'proposed' };
+      }
+      case 'adjudicate': case 'rule': return this.mutate(live, { operation, input }, access);
       case 'autoplay': return this.autoplay(live, input, access);
       case 'pursue': return this.pursue(live, input, access);
-      case 'resume_session': return this.summary(live);
+      case 'resume_session': if (across) { await this.persist(live); } return this.summary(live);
       case 'observe': return { ...at, observation: PlayRecord.observation(current, runner) };
       case 'available_actions': return { ...at, actions: runner.choices(current).map(PlayRecord.row) };
       case 'focus': return this.focus(live, input);
@@ -105,10 +113,13 @@ export class PlayService {
       ...schemas ? { schemas: PlayRegistry.schemas(access) } : {},
       available: ['authored company or explicit party', 'seeded character drafts', 'shared company commands',
         'room suggestions are untrusted player text', 'read-only focus', 'canonical receipts and teleplay',
-        'Merrow relief setup and surety adjudication', 'DM relation views and capped autoplay'],
+        'Merrow relief setup and surety adjudication', 'rulings on attempts in Mercy phrases',
+        'DM relation views and capped autoplay'],
       unsupported: ['separate character controllers', 'natural-language world creation', 'arbitrary scenario particulars',
-        'general NPC command authority', 'freeform adjudication', 'raw fact mutation', 'mid-command checkpointing'],
-      narration: PlayNarration.all() };
+        'general NPC command authority', 'free Kyr in a ruling', 'raw fact mutation', 'mid-command checkpointing'],
+      narration: PlayNarration.all(),
+      ...access.role === 'dm' ? { adjudication: { phrases: PlayRuling.vocabulary(), refused: PlayRuling.refused,
+        open: RulingVet.open, caps: RulingVet.caps } } : {} };
   }
   catalog(input: Input = {}) {
     const c = Creation.catalog();
@@ -126,7 +137,9 @@ export class PlayService {
       if (existing.startKey !== this.key(input)) { throw new Error('Session already exists with different choices'); }
       return this.inRoom({ operation: 'resume_session' }, id, { role: 'dm' });
     }
-    if ((await this.repository.list()).length >= this.limit) { throw new Error('Session limit reached'); }
+    // A save another build made cannot be resumed here without a DM's say, so it holds no room's place.
+    const held = (await this.repository.list()).filter(s => this.current(s.build));
+    if (held.length >= this.limit) { throw new Error('Session limit reached'); }
     this.capacity();
     const { session, manifest, setup, prepared } = await PlaySetup.begin(input, this.countries);
     manifest.build = PlayRecord.build();
@@ -189,7 +202,9 @@ export class PlayService {
     }
     const before = this.revision(stored);
     if (input.expectedRevision !== before) { throw new Error(`Revision conflict: current ${before}`); }
-    if (operation === 'adjudicate') { return this.adjudicate(live, input, { fingerprint, by, before }); }
+    if (operation === 'adjudicate' || operation === 'rule') {
+      return this.adjudicate(live, input, { fingerprint, by, before, ruling: operation === 'rule' });
+    }
     const command = operation === 'command' || input.actionId !== undefined ? this.required(input, 'actionId') : '';
     if (command && !runner.choices(current).some(a => (a.does ?? a.id) === command)) {
       throw new Error('Action not offered. Read available_actions.');
@@ -220,9 +235,12 @@ export class PlayService {
       throw error;
     }
   }
-  private async adjudicate(live: LiveSession, input: Input, call: { fingerprint: string; by: string; before: number }) {
-    const { proposalId, requestId, ...proposal } = PlayAdjudication.resolution.parse(input);
-    const prepared = await PlayAdjudication.prepare(live, proposal);
+  private async adjudicate(live: LiveSession, input: Input,
+    call: { fingerprint: string; by: string; before: number; ruling: boolean }) {
+    const { proposalId, requestId, ...proposal } = (call.ruling ? PlayRuling.resolution : PlayAdjudication.resolution)
+      .parse(input);
+    const prepared = call.ruling ? await PlayAdjudication.prepareRuling(live, proposal)
+      : await PlayAdjudication.prepare(live, proposal);
     if (prepared.proposalId !== proposalId) { throw new Error('Adjudication terms changed'); }
     const { terms, staged } = prepared;
     staged.stored = { ...live.stored, requests: { ...live.stored.requests }, receipts: [...live.stored.receipts] };
@@ -300,12 +318,13 @@ export class PlayService {
       throw new Error('Session capacity reached');
     }
   }
-  private load(stored: StoredSession): LiveSession {
+  private current(build: string | undefined) { return !build || build === PlayRecord.build(); }
+  private load(stored: StoredSession, across = false): LiveSession {
     const found = this.live.get(stored.id);
     if (found) { return found; }
     this.capacity();
-    if (stored.manifest.build && stored.manifest.build !== PlayRecord.build()) {
-      throw new Error('Incompatible build: resume with the recorded release');
+    if (!across && !this.current(stored.manifest.build)) {
+      throw new Error('Incompatible build: resume with the recorded release, or (DM) resume_session with acrossBuilds');
     }
     const session = PlaySession.resume(stored.checkpoint, { owned: true, trusted: true });
     const drawn = stored.checkpoint.transcript.drawn;
@@ -313,6 +332,8 @@ export class PlayService {
     else { session.extend(new AwaitedStagings(NodeBundleSource.shared)); }
     const runner = new Runner(session, stored.receipts.at(-1)?.turn ?? stored.receipts.length);
     const live = { stored, runner, current: runner.said() };
+    // Tried on this build at a DM's word, it is saved under it from the next commit (no save-compatibility, DR-013).
+    stored.manifest.build = PlayRecord.build();
     this.live.set(stored.id, live);
     return live;
   }
