@@ -6,9 +6,9 @@ import { ModuleGrammar } from './module-grammar';
 type Node = ohm.Node;
 type Field = { field: string; value: unknown };
 
-// An aim: its id, the condition it holds while, what it is for where its author says (Objective … when … until lit(leads)
-// …), what it is toward (… toward keeper "…": see ObjectiveTarget), and its words. Held while the one holds and the
-// other does not: `until` is kept beside, the part of the condition that ends it done (OR-11551).
+// An aim: its id, the condition it holds while, what it is for where its author says (Objective … when … until
+// lit(leads) …), what it is toward (… toward keeper "…": see ObjectiveTarget), and its words. Held while the one holds
+// and the other does not: `until` is kept beside, the part of the condition that ends it done (OR-11551).
 export class ObjectiveParser {
   static of({ id, when, until, toward, text }: Record<'id' | 'when' | 'until' | 'toward' | 'text', Node>): Field {
     const aim = toward.children[0], ids = aim?.children[1]!.asIteration().children.map(c => c.sourceString) ?? [];
