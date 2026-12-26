@@ -21,3 +21,9 @@ Feature: Things holding things, with limits of room, weight and reach
     How: ownership and place are facts already, and the company's stores and the mule stand (OR-8727's row, the pack mule); this takes back OPR-07's "the pack has no physical model" (OR-4022) as far as a container and its slots, and no further
     Status: open (25 Dec)
     When: M22-gamma, Game
+
+  @OR-8132 @P2 @requirement
+  Scenario: Containers nest, and taking reaches through what is not shut
+    Wanted: Containment is one level deep. The owner, 9 December: "is it possible to situate a book in a box on a shelf eg?" `inside(find, box)` is taken only where the box stands in the place (data/rules/belongings.kyr, take_out). Acceptance: containers nest; taking reaches through open containers to any depth, seeing stops at a shut one, putting in works at any depth, and a thing's whereabouts are told ("in the box on the shelf"); a fragment spec on the containers horizon | the owner, 9 December (asks/2026-12-09-consequences.md)
+    Status: open (9 Dec)
+    When: M22-beta, World

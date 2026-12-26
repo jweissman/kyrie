@@ -1183,3 +1183,9 @@ Feature: Start-up and loading
     Status: open (25 Dec)
     How: the caches' budget is one number (25 MB of 301 to 413 held); scripts/stack-rehearsal reads what is held
     When: M22-gamma, Instruments
+
+  @OR-2832 @P3 @requirement
+  Scenario: The first frame is timed on the deployed page
+    Wanted: The time from the address to the studio's mark is not measured on Pages (OR-2083's remainder) | OR-2083
+    Status: open (29 Nov): acceptance: a measure of the first frame with the mark on the deployed page, written here
+    When: M22-beta, Instruments

@@ -403,3 +403,9 @@ Feature: Companions and hirelings
     How: an engine page as every page is (DR-026), made last: each of its rows is OR-11601, 11602, 11604, 11605 or 11607 asked from one place
     Status: open (25 Dec)
     When: M22-gamma, Game
+
+  @HP-04 @P2 @requirement
+  Scenario: One companion is written the whole way
+    Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits
+    Status: open · progress (19 Nov, re-checked): the repeated bark fixed (CombatTelling.since, test/small/fight-barked-once). Remains: one companion authored longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no line fits
+    When: M21 (repeat), authoring (companion)

@@ -5682,6 +5682,84 @@
    "was": "defect",
    "pri": "P2",
    "why": "26 Dec, triage (DR-466): batches land together since; what is left is a path of the gate to add."
+  },
+  "OR-9206": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): an art commission, by its own words; what stands meanwhile is a chosen fallback (OR-9040), not a fault."
+  },
+  "OR-9207": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): the owner's direction of 21 December, a design first."
+  },
+  "OR-9208": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): the owner's direction of 21 December, with OR-9207's design."
+  },
+  "OR-9210": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): the owner's direction of 21 December, with OR-9207's design."
+  },
+  "HP-04": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): the fault it was filed on, one bark said twice, is mended and held (test/small/fight-barked-once); what is left was always a want."
+  },
+  "OR-8132": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): the owner's question of 9 December; nothing has claimed that boxes nest."
+  },
+  "OR-2110": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): a cost to bring down by a named design; no bound is broken by it."
+  },
+  "TB-12": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): four presenters read one resolution and are compared (test/small/one-projection); what is left is a tool to retire."
+  },
+  "OR-11701": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): a count of names an author may still want; nothing a player or an author meets goes wrong by it."
+  },
+  "OR-10693": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): its acceptance asks for a second reading beside the first; the first is not wrong."
+  },
+  "OR-8693": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "26 Dec, triage (DR-466): its first scene is looked at and sound; a talk and a browser walk are wanted."
+  },
+  "OR-2832": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): a measure nobody has taken, not a fault anyone has seen."
+  },
+  "OR-6205": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "26 Dec, triage (DR-466): the clock keeps one night by design; a night by season has never been claimed."
   }
  },
  "blockedBy": {

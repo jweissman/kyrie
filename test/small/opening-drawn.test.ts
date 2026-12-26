@@ -47,6 +47,12 @@ describe('the opening, drawn', () => {
     expect(acts.size).toBeGreaterThanOrEqual(ratchet.acts);
     const most = Math.max(...[...new Set(lives.map(l => l.origin))].map(o => lives.filter(l => l.origin === o).length));
     expect(most).toBeLessThanOrEqual(lives.length / 2);
+    // And every reason for coming that fits any calling is some life's (OR-1990: the hills had been no one's); a debt
+    // fits none, and is had by its name alone (DR-092).
+    const fits = (await Origins.load(NodeBundleSource.shared)).filter(o => o.manifest.fits?.callings?.length !== 0);
+    const offered = (await new Creation().generate('s0', undefined, NodeBundleSource.shared)).origins!.map(o => o.id);
+    expect([...new Set(lives.map(l => l.origin))].sort())
+      .toEqual(offered.filter(id => fits.some(o => o.manifest.id === id)).sort());
     // The brothers' errand only for those who read the old script, and not every one of them.
     expect(lives.filter(l => l.origin === 'order').every(l => ['mage', 'mystic'].includes(l.member.classId!))).toBe(true);
     // A house's heir comes on its house's business, over the hills: no debt, no dead man's map.

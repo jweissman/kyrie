@@ -150,3 +150,9 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       doc/design/combination-algebra-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Instruments
+
+  @OR-11701 @P3 @requirement
+  Scenario: Every relation, query and discovery declared is read by something
+    Wanted: About sixty relations, twenty-one queries and nineteen discoveries are declared and read by nothing. Some may be an author's next step; none is deleted unread | a count of the corpus's names by use, 25 December (the lead)
+    Status: open (25 Dec)
+    When: M22-beta, Instruments
