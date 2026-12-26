@@ -28,4 +28,16 @@ describe('a hosted table', () => {
     expect(done).toMatchObject({ receipt: { revisionAfter: 1 } });
     expect(await call(bo, 'observe', { sessionId: 'y' })).toMatchObject({ sessionId: 'y', revision: 0 });
   }, 60000);
+  // The narrator's notes and a room put away (PlayDesk): a note is kept with the room, read back by a later
+  // conversation; a closed room no longer lists, resumes or holds its tenant's place.
+  it('keeps a narrator\'s notes and puts a room away to make way for another', async () => {
+    await call(ada, 'note', { sessionId: 'z', text: 'The reeve owes them a favour.' });
+    const again = PlayService.files(shelf.directory, 2);
+    expect(await again.call({ operation: 'note', input: { sessionId: 'z' } }, ada))
+      .toEqual({ sessionId: 'z', notes: [{ revision: 0, text: 'The reeve owes them a favour.' }] });
+    await expect(call(bo, 'close_session', { sessionId: 'z', confirm: true })).rejects.toThrow('No session z');
+    expect(await call(ada, 'close_session', { sessionId: 'z', confirm: true })).toEqual({ sessionId: 'z', closed: true });
+    await expect(call(ada, 'observe', { sessionId: 'z' })).rejects.toThrow('No session z');
+    expect(await call(ada, 'start_session', { sessionId: 'w', ...start })).toMatchObject({ session: { id: 'w' } });
+  }, 60000);
 });

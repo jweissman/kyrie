@@ -379,6 +379,27 @@ describe('a ruling at the table', () => {
     const again = { ...ask, expectedRevision: done.revision };
     await expect(call(new PlayService(repo), 'propose_ruling', again)).rejects.toThrow('Already ruled');
   });
+  // What comes due of a ruling is written to the world as it is ruled, and happens once, hours on, wherever the
+  // company is: here the carter back for his coin an hour after the asking, however it went.
+  it('comes due later, once, as the world keeps it', async () => {
+    const service = new PlayService(new MemorySessionRepository()), sessionId = 'due';
+    const call = <T,>(operation: string, input: object) =>
+      service.call({ operation, input: { sessionId, ...input } }, { role: 'dm' }) as Promise<T>;
+    await call('start_session', { campaign: home, seed: 'merrow' });
+    const ask = { expectedRevision: 0, actor: 'party', reason: 'a busker', minutes: 30, difficulty: 'dc_fair',
+      label: 'Ask for a few coppers', intent: 'I ask around for a few coppers', skill: 'persuasion',
+      success: ['+2 gold'], result: 'Two coppers.', otherwise: 'Nobody spares a thing.',
+      later: { hours: 1, on: 'either', says: 'A carter comes back for the coin he says you cadged.', effects: ['-1 gold'] } };
+    await expect(call('propose_ruling', { ...ask, later: { ...ask.later, effects: ['+1 gold'] } }))
+      .rejects.toThrow('A failure cannot reward');
+    const proposed = await call<{ proposalId: string; terms: { effects: object } }>('propose_ruling', ask);
+    expect(proposed.terms.effects).toMatchObject({ later: ['decrease quantity(party, gold) by 1'] });
+    await call('rule', { ...ask, proposalId: proposed.proposalId, requestId: 'r' });
+    type Waited = { receipt: { narration: string[]; consequences: object[] } };
+    const wait = (n: number) => call<Waited>('command', { actionId: 'wait_hour', expectedRevision: n, requestId: `w${n}` });
+    expect((await wait(1)).receipt).toMatchObject({ narration: [ask.later.says], consequences: [{ of: 'gold', quantity: 1 }] });
+    expect((await wait(2)).receipt.narration).not.toContain(ask.later.says);
+  }, 60000);
 });
 
 describe('a save another build made', () => {

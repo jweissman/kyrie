@@ -21,10 +21,14 @@ export class RulingVet {
     noised: 'told', sleptOnBy: 'told', addressed: 'told', acquainted: 'told',
   };
 
-  static vet(action: Operator, at: Vetting): { success: string[]; failure: string[] } {
+  // later: what comes due of it (PlayRuling's Later), read as the side it comes due on, under the same caps; on
+  // either side, as a failure: a gain is never what comes of losing.
+  static vet(action: Operator, at: Vetting, later?: { effects: Change[]; won: boolean })
+    : { success: string[]; failure: string[]; later?: string[] } {
     const tally: Tally = { gold: 0, items: 0, standing: new Map() };
     const read = this.read.bind(this);
-    return { success: read(action.success, true, at, tally), failure: read(action.failure, false, at, tally) };
+    return { success: read(action.success, true, at, tally), failure: read(action.failure, false, at, tally),
+      ...later ? { later: read(later.effects, later.won, at, tally) } : {} };
   }
   private static read(changes: Change[], won: boolean, at: Vetting, tally: Tally): string[] {
     return changes.flatMap(c => {
@@ -77,7 +81,7 @@ export class RulingVet {
       tally.standing.set(who, now);
     }
   }
-  private static company(x: unknown): boolean { return x === 'actor' || x === 'party'; }
+  private static company(x: unknown): boolean { return x === 'actor' || x === 'party' || x === 'world__party'; }
   private static bare(x: unknown): string { return String(x).replace(/^\w+?__/, '').replace(/^actor$/, 'party'); }
   static said(c: Change): string {
     const v = 'value' in c ? (c.value as { value?: unknown }).value : undefined;

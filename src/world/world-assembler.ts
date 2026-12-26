@@ -100,6 +100,7 @@ export class WorldAssembler {
     // And which standing scenarios it holds, by id (all, unless said): see Drawn.standing. Its countries: CountryCache.
     // heads: false, without its adventures' heads (AdventureHeads), where only what is drawn is read.
     memorial?: Memorial; standing?: string[]; chain?: string; opening?: string; countries?: Kept; heads?: false;
+    chosen?: string[];
   } = {}): Promise<{ path: string; source: BundleSource; report: WorldReport }> {
     const vocabulary = Content.vocabulary();
     // The country as drawn for this seed and ask, its own copy (drawn once: see WorldDrawings).
@@ -177,7 +178,7 @@ export class WorldAssembler {
   // The scenarios a region is given: adventures in the wild places first, then what is going on in the
   // settlements; none placed elsewhere in the world already.
   static settle(region: Region, library: Entry[], at: { seed: string; rid: string; rounds: [number, number];
-    exclude: string[]; heralds?: Entry[]; standing?: Entry[] }) {
+    exclude: string[]; heralds?: Entry[]; standing?: Entry[]; chosen?: string[] }) {
     const context = { terrain: region.terrain, ancestry: region.ancestry, domain: region.domain };
     const eligibility = library.map(e => this.fits(e.manifest, context, region));
     const placements: Placement[] = [], claimed = new Set<string>();
@@ -190,18 +191,22 @@ export class WorldAssembler {
     }
     // Each kind's candidates are ranked once for the country, each by its own id and instance (OR-10361): an entry
     // added to the library takes a slot only by outranking one, and one that cannot be placed spends none.
-    for (const [kind, slots] of [['adventure', at.rounds[0]], ['town', at.rounds[1]]] as const) {
+    // Those a narrator chose come first, in the order chosen, each taking a slot (more, if more were chosen).
+    for (const [kind, least] of [['adventure', at.rounds[0]], ['town', at.rounds[1]]] as const) {
       const seed = RandomStreams.key(at.seed, 'world', kind === 'town' ? 'town' : 'scenario');
+      const slots = Math.max(least, library.filter((e, i) => at.chosen?.includes(e.manifest.id) && eligibility[i]!.fits
+        && (e.manifest.kind ?? 'adventure') === kind).length);
       for (let filled = 0; filled < slots;) {
         const open = library.filter((e, i) => (e.manifest.kind ?? 'adventure') === kind && eligibility[i]!.fits
           && (count.get(e.manifest.id) ?? 0) < (e.manifest.instances ?? 1)
           && this.placeable(e.manifest, region, claimed));
-        const chosen = this.choose(open, seed, count);
-        if (!chosen) { break; }
-        const n = (count.get(chosen.manifest.id) ?? 0) + 1;
-        const placement = this.place(chosen.manifest, { n, region, claimed, seed: at.seed, rid: at.rid, placements });
+        const next = at.chosen?.flatMap(id => open.filter(e => e.manifest.id === id && !count.has(id)))[0]
+          ?? this.choose(open, seed, count);
+        if (!next) { break; }
+        const n = (count.get(next.manifest.id) ?? 0) + 1;
+        const placement = this.place(next.manifest, { n, region, claimed, seed: at.seed, rid: at.rid, placements });
         // One that cannot be placed here is not tried again here.
-        count.set(chosen.manifest.id, placement ? n : Infinity);
+        count.set(next.manifest.id, placement ? n : Infinity);
         if (placement) { placements.push(placement); filled++; }
       }
     }

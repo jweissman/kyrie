@@ -19,7 +19,7 @@ import { WorldAssembler, type Entry, type Placement, type WorldReport } from './
 // opening, its calendar) is the assembler's, after.
 export interface Ask {
   library?: string; scenarios?: number; towns?: number; region?: Record<string, DeemValue>; standing?: string[];
-  chain?: string;
+  chain?: string; chosen?: string[];
 }
 export interface Drawing {
   region: Region; context: WorldReport['context']; eligibility: { fits: boolean; why?: string }[];
@@ -69,7 +69,7 @@ export class WorldDrawings {
   static forget(base: BundleSource): void { this.kept.delete(base); }
   private static key(seed: string, a: Ask): string {
     return JSON.stringify([seed, a.library ?? null, a.scenarios ?? null, a.towns ?? null, a.region ?? null,
-      a.standing ?? null, a.chain ?? null]);
+      a.standing ?? null, a.chain ?? null, ...a.chosen?.length ? [a.chosen] : []]);
   }
   // Deem draws the region; the scenarios that fit it are chosen (a Deem select over the library) and placed.
   private static async draw(seed: string, base: BundleSource, ask: Ask): Promise<Drawing> {
@@ -80,7 +80,7 @@ export class WorldDrawings {
     const standing = (await WorldAssembler.library(base, WorldAssembler.standing))
       .filter(e => (ask.standing ?? StrategicAtlas.standing(region) ?? [e.manifest.id]).includes(e.manifest.id));
     const { context, eligibility, placements } = WorldAssembler.settle(region, library, { seed, rid: RegionWriter.id,
-      heralds, standing, ...StrategicAtlas.settling(region, ask) });
+      heralds, standing, ...StrategicAtlas.settling(region, ask), ...ask.chosen ? { chosen: ask.chosen } : {} });
     // The country's provinces: its authored adventures that are parts of it, each with a way in on its land (a
     // harbour's at the head of a firth from the sea, let in then).
     region.provinces = await Provinces.regions(Provinces.flood(region, Provinces.situate(region)), base);

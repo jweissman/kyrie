@@ -269,8 +269,8 @@ export class Creation {
     // (its modules, its start), which the start draws once it is known who comes (the country drawn once: see
     // WorldDrawings). What the site's build parsed for it is read first (ParsePack).
     await ParsePack.ready();
-    const given = typeof design === 'string' ? CountryDesigns.region({}, design) : CountryDesigns.region(design);
-    const { region, placements } = await WorldDrawings.of(seed, source, given ? { region: given } : {});
+    const ask = typeof design === 'string' ? CountryDesigns.ask({}, design) : CountryDesigns.ask(design);
+    const { region, placements } = await WorldDrawings.of(seed, source, ask);
     const title = region.name;
     const origins = Origins.choices(await Origins.load(source), region, placements, Content.vocabulary());
     const held = StoryPeople.country(region), names = ProtagonistNames.drawn(region, seed, held);
@@ -303,8 +303,7 @@ export class Creation {
   static async origins(seed: string, source: BundleSource = Scenarios.source(), kept?: CountryCache,
     design?: CountryDesign): Promise<string[]> {
     await ParsePack.ready();
-    const given = CountryDesigns.region(design);
-    const { region, placements } = await WorldDrawings.of(seed, source, given ? { region: given } : {}, kept);
+    const { region, placements } = await WorldDrawings.of(seed, source, CountryDesigns.ask(design), kept);
     return Origins.offered(await Origins.load(source), region, placements);
   }
   // The country first, then what is set in it. Its texts are the same whoever comes into it for the same reason (only

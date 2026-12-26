@@ -12,4 +12,5 @@ export class MemorySessionRepository implements SessionRepository {
     // Exercise the file repository's wire format here too. Live engine frames can carry lazy accessors.
     this.sessions.set(session.id, JSON.parse(JSON.stringify(session)) as StoredSession);
   }
+  async close(id: string): Promise<void> { this.sessions.delete(id); }
 }

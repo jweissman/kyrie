@@ -11,8 +11,7 @@ import type { CountryCache } from '../campaign/country-cache';
 // terminal as in the browser, past its march-stones too. The browser draws it by the same options.
 export class DrawnWorld {
   static options(drawn: Drawn): Parameters<typeof WorldAssembler.assemble>[2] {
-    const region = CountryDesigns.region(drawn.country, drawn.terrain);
-    return { ...region ? { region } : {}, party: drawn.party,
+    return { ...CountryDesigns.ask(drawn.country, drawn.terrain), party: drawn.party,
       ...drawn.origin ? { origin: drawn.origin } : {}, ...drawn.memorial ? { memorial: drawn.memorial } : {},
       ...drawn.standing ? { standing: drawn.standing } : {}, ...drawn.chain ? { chain: drawn.chain } : {},
       ...drawn.opening ? { opening: drawn.opening } : {} };

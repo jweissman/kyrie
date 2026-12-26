@@ -64,8 +64,11 @@ export class PlayAdjudication {
       source, terms.actionId).catch((error: Error) => { throw new Error(`The ruling does not compile: ${error.message}`); });
     const compiled = staged.runner.session.campaign.schemas.find(o => o.id === `${host}__ruling_${terms.key}`);
     if (!compiled) { throw new Error('The ruling does not compile to one action'); }
+    const due = staged.runner.session.campaign.module.rules?.find(r => r.id === `${host}__ruling_${terms.key}_due`);
+    if (terms.later && !due) { throw new Error('What comes due does not compile to one rule'); }
     terms.effects = RulingVet.vet(compiled, { host, latch: `_${terms.key}`, checked: !!terms.check,
-      goals: RulingVet.goals(campaign.installations), findable: RulingVet.findable(campaign.schemas) });
+      goals: RulingVet.goals(campaign.installations), findable: RulingVet.findable(campaign.schemas) },
+    due && { effects: due.effects, won: terms.later!.on === 'success' });
     if (!action) { throw new Error('The ruling does not hold here: someone named is away, or a phrase needs what the company has not got'); }
     return { terms, proposalId: this.id(stored, terms), staged };
   }

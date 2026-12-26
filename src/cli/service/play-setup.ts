@@ -7,6 +7,7 @@ import type { CountryCache } from '../../campaign/country-cache';
 import { NodeBundleSource } from '../../campaign/node-bundle-source';
 import { Costs } from '../../costs';
 import { CountryDesigns, type CountryDesign } from '../../world/country-design';
+import { WorldDrawings } from '../../world/world-drawings';
 import { PlaySituation } from './play-situation';
 import { PlayTool } from '../play-tool';
 import { PlayerView } from '../../presentation/player-view';
@@ -22,8 +23,10 @@ const character = z.object({ name: name.optional(), ancestry: word.optional(), c
   background: word.optional(), standing: word.describe('Generated worlds only').optional() }).strict();
 const opening = z.enum(StockOpenings.named)
   .describe('A stock opening begun in first (capabilities.design.openings); none unless named').optional();
-const country = z.object({ terrain: word.optional(), people: word.optional(), faith: word.optional() }).strict()
-  .describe('Generated worlds only: the land, the people who keep it, their faith (capabilities.design.country)');
+const country = z.object({ terrain: word.optional(), people: word.optional(), faith: word.optional(),
+  adventures: z.array(word).min(1).max(4).describe('Scenario ids placed first (capabilities.design.adventures)')
+    .optional() }).strict()
+  .describe('Generated worlds only: the land, its people, their faith, its adventures (capabilities.design)');
 const seed = z.string().trim().min(1).max(100).regex(new RegExp(String.raw`^[^/\\${controls}]+$`));
 type Character = NonNullable<ServiceManifest['character']>;
 export class PlaySetup {
@@ -67,7 +70,7 @@ export class PlaySetup {
     if (options.world && options.seed) { throw new Error('Use world alone as the generated seed'); }
     if (party && (!campaign || options.character)) { throw new Error('Choose party alone for an authored campaign'); }
     if (campaign && (origin || opening || chain || design)) { throw new Error('Invalid generated options for campaign'); }
-    const refused = design && CountryDesigns.refused(design);
+    const refused = design && (CountryDesigns.refused(design) ?? await this.unplaced(options.world, design));
     if (refused) { throw new Error(`Invalid country: ${refused}`); }
     const listed = Scenarios.list.find(s => s.manifest === campaign);
     if (campaign && !listed) { throw new Error(`No catalog campaign ${campaign}`); }
@@ -94,6 +97,13 @@ export class PlaySetup {
       moduleDigest: Costs.time('module digest', () => createHash('sha256')
         .update(JSON.stringify(session.campaign.module)).digest('hex')) };
     return { session, manifest, setup, prepared };
+  }
+  // A chosen adventure this country cannot hold is refused before anything is begun (its drawing is kept:
+  // WorldDrawings).
+  private static async unplaced(world: string | undefined, design: CountryDesign): Promise<string | undefined> {
+    if (!world || !design.adventures) { return undefined; }
+    const drawing = await WorldDrawings.of(world, NodeBundleSource.shared, CountryDesigns.ask(design));
+    return CountryDesigns.unplaced(design, drawing);
   }
   private static authored(campaign: string, seed: string, lead?: Character, party?: z.infer<typeof character>[]) {
     const members = party?.map(m => this.member(this.chosen(m))) ?? (lead
