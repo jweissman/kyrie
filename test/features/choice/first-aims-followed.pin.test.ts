@@ -53,7 +53,7 @@ describe('Choice and consequence › The First Aims followed', () => {
       if (!await p.step()) { break; }
       const after = ContinuityCensus.aims(s), screen = ScreenModel.build(c), where = { walk: 'first aims', turn };
       if (screen.engaged || screen.warned) { breaches.push(...ContinuityCensus.focus(s, r.said(), screen, where)); }
-      breaches.push(...ContinuityCensus.undertaking(before, after, where));
+      breaches.push(...ContinuityCensus.undertaking(before, after, where, () => ContinuityCensus.offered(s)));
       if (after.followed && followed.at(-1) !== after.followed) { followed.push(after.followed); }
       before = after;
     }
@@ -69,6 +69,17 @@ describe('Choice and consequence › The First Aims followed', () => {
     expect([toward('aims__orient'), toward('aims__help'), toward('aims__far')])
       .toEqual([['region__s1_u_cellar'], ['region__s1_taproom'], ['region__s1_green']]);
   }, 300000);
+});
+
+// An aim done with others still held, none of them ever chosen: none is followed for the player, and the page's offer
+// of one to take up is what goes on (OR-11929). The census breaks where there is neither.
+describe('Choice and consequence › an aim done, with others still held', () => {
+  it('is gone on from by one followed or one offered, and is a breach where there is neither', () => {
+    const where = { walk: 'gold', turn: 38 }, before = { followed: 'oak' }, held = ['redkeep', 'tale'];
+    const read = (followed: string | undefined, offered: boolean) => ContinuityCensus
+      .undertaking(before, { ...followed ? { followed } : {}, held }, where, () => offered).map(b => b.invariant);
+    expect([read('redkeep', false), read(undefined, true), read(undefined, false)]).toEqual([[], [], ['undertaking']]);
+  });
 });
 
 // A new life's first aim, taken up where it begins, leads (DR-010: the gold is continuous to its destination). Where
