@@ -60,6 +60,8 @@ describe('under the town the company begins in', () => {
     await Town.take(s, /^Take a hole gnawed/, /^Take the trapdoor/, /^Rest and recover/, /^Take the trapdoor/,
       /^Take a hole gnawed/, /^Take the rats' run down/, /^Attack the old buck rat/);
     expect(c.world.test(ModuleWriter.call('able', 'region__s1_u_buck'))).toBe(false);
+    // The ring told round the buck's forefoot is of what lies under its heap, there to be found (OR-7993).
+    expect(c.world.one('at', 'region__s1_u_nest_ring')).toBe('region__s1_u_nest');
     const before = ScreenModel.build(c).purse.coin;
     await Town.take(s, /^Take the rats' run down/, /^Take a hole gnawed/, /^Take the trapdoor/,
       /^Take the corn-store door/, /^Take Xyn's door/);
@@ -83,16 +85,23 @@ describe('under the town the company begins in', () => {
     expect(c.world.test(ModuleWriter.call('knows', 'party', 'region__s1_u_dead_robbed'))).toBe(true);
     await Town.take(s, /^Take the stone stair/, /^Light a torch/, /^Take an arch stacked/);
     expect(c.world.test(ModuleWriter.call('knows', 'party', 'region__s1_u_dead_raised'))).toBe(true);
+    // The way round behind him is a row as the company comes in, the candle not yet looked at (GR-21).
+    expect(PlayerView.choices(c).some(x => /^Creep round behind the bone-heaps and pinch out/.test(x.choice.name))).toBe(true);
     // His dead stand by while he does; he fought and fallen, they would turn on the living, and the candle lays them.
     Wounded.at(c, 'region__s1_u_raiser');
     await Town.take(s, /^Attack the man with the black candle/);
     await Town.take(s, /^Pinch out the black candle/);
+    // His book, looked at where it lies, is described (GR-22).
+    expect(ScreenModel.build(c).things.find(x => x.name === 'a book of the dead')?.look).toMatch(/^A small fat book/);
     const aims = ScreenModel.build(c).objectives.join(' ');
     expect(aims).toMatch(/Tell \w+ at .* that the dead are laid, and the man who raised them gone/);
     await Town.take(s, /^Take an arch stacked/, /^Take the stone stair/, /^Take the lych-gate/,
       /^Take the shrine porch/);
+    const before = ScreenModel.build(c).purse.coin;
     expect(await Town.take(s, /^Tell \w+ the dead are laid and their raiser gone/))
       .toContain('a charm of ashwood');
+    // Fifteen said, and fifteen in the purse (OR-8007).
+    expect(ScreenModel.build(c).purse.coin).toBe(before + 15);
     const kit = c.readout.creatures[0]!.state.inventory!.map(i => i.definition);
     expect([kit.includes('ashwood_charm'), kit.filter(k => k === 'minor_healing_potion').length]).toEqual([true, 2]);
   }, 120000);
@@ -102,6 +111,10 @@ describe('under the town the company begins in', () => {
     const s = await Town.start(), c = s.campaign;
     expect([c.world.one('at', 'region__s1_u_mother'), c.world.one('at', 'region__s1_u_eggs')])
       .toEqual(['region__s1_u_brood', 'region__s1_u_brood']);
+    // And the boy says so to whoever has the job, before the quarry is gone into (R11-08).
+    await Town.take(s, /^Read the notice on the well-post/, /^Take the door of the Ancient Lantern/,
+      /^Ask Sable about the old quarry/);
+    expect(await Town.take(s, /^Ask Dannel Hobb what he saw in the old quarry/)).toContain('There\'s a big one at the back');
     const k = c as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     k.commit(k.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__s1_u_brood') }]));
     await Town.take(s, /^Light a torch/);
