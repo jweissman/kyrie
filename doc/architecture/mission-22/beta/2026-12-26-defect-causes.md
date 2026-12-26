@@ -49,12 +49,12 @@ manner, the hour and whether someone is held. It does not give whether an errand
 are in trouble themselves; so Leif, paid, calls "Come back and tell me how it goes!" (data/voice/farewell.json:9), and
 a boy trapped by a beast says that nothing is keeping him here (data/voice/join.json:26).
 
-- Rows: OR-8011, OR-7994, OR-7995, OR-8043, CL-63. OR-8044 is one string of its own
-  (data/goings-on/iscoed-drove/situation.kyr:118).
-- Smallest mend: two more fields, `errand` (out, or done) and `plight` (yes), read from facts the world has already; a
-  guard on the six or so lines that presume; and `homeOf` asserted by the pans origin.
-- Risk: low. A line falls back to its neighbours in the table. Kept walks that print such a line are pinned again.
-- Spec: one in test/small over the tables: no line that looks forward is said by someone whose errand is done.
+- Mended (26 December). The tables are given `errand` (out, or done: `Errands`), `plight`, `known` and `home`, and a
+  line may say what its words would be false of (`unless`), which a match on `when` could not; the pans' origin says
+  whose town Porthalen is. Beside them, a name is said as far as its first comma, and sights on one bearing together.
+  Held by test/small/greeted-by-sight over the tables, and test/voices-own-town over Iscoed's three lives.
+- Rows closed: OR-8011, OR-7995, OR-8043. Left, each its own: OR-7994 (a merchant's stock answer about the town,
+  src/world/town-matters.ts:33), CL-63, and OR-8044, whose acceptance wants a census of Iscoed's topics.
 
 **3. Lines cut through.** `web/reader/stage/scrolled.ts` measures a line shown in part and covers it with a sign that
 more is to be read. A scroller has it only by asking (`Scrolled.useCue`), and these do not: `.dialogue .answer >

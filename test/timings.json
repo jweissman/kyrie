@@ -2971,6 +2971,7 @@
     "test/small/seen-in-joined-country.test.ts": 1950,
     "test/adventures-led.test.ts": 18000,
     "test/stage-ledger.test.ts": 900,
-    "test/supper-kitchen.test.ts": 5000
+    "test/supper-kitchen.test.ts": 5000,
+    "test/voices-own-town.test.ts": 16000
   }
 }
