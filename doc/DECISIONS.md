@@ -2622,6 +2622,23 @@ Source: asks/2026-12-26-prepare-once-open-twice.md. Adds to: DR-437, DR-360. Cap
 - **The inflow:** a fault mended on the branch that found it is told in the commit and not filed; a new sighting of a known cause is added to that cause's row; and each landing batch says how many it filed and how many it closed, the first not above the second. It is a reading and not a gate, so that no one leaves a fault unfiled to pass.
 Source: asks/2026-12-26-triage-open-defects.md. Adds to: DR-002. Capability: VI-platform/docs.feature.
 
+### DR-467 · The next proof is a homecoming: what a finished undertaking leaves is answered by somebody, and one prepared country is opened as two rooms · 2026-12-26 · active
+
+The owner passed on a review of main at bdb489a902: "when a player finishes or sets aside an undertaking, does the world give them a reason to choose another?" It asks for homecoming for the Game, typed placement for the World, and cold play and timings on one build for Instruments. The two warriors it names were walked again page by page the same hour, and each loses its purpose at one press:
+
+- **s8's, press 17, the ring-room of Light Tower.** A ruin's aim is to go and see, and is over as its far room is reached; nobody who told of the ruin ever hears what was found, and twenty-seven pages follow with nothing held. Of the nine longest such stretches in the lives read, five begin in the far room of a ruin (s8's tower, and kite's w1 and w6, each met by two lives). What is missing is a consequence in the world.
+- **s22's, press 68, the Scale Church of Pellam.** Fifty-two pages follow in a town with a con, a landing at two on the third day and eleven endings, whose adventure declares no Objective. So do 31 of the 63 adventures. The stakes are there and told; what is missing is that the company is ever asked for its part in them.
+
+The lead's calls, which can be taken back:
+
+- **Mended in that order, and not with an aim the engine makes up.** Whoever told of a ruin hears of its end, answers it with something of their own (pay for what was found, or the next thing they know), and may be passed by. Then an author's Objective where a story has its stakes already, Pellam first, each held by what the company has learned.
+- **Over, lapsed and set aside are three things** (OR-11551): the language says which part of an aim is its end, by a word of its own, before any page tells the difference.
+- **Two rooms before the rumour path.** The review would have the typed placement (OR-11296) built next. It is kept third: measured, the writing it saves is 93 to 169 ms of a start of four to six seconds, while two rooms opened from one preparation, one toll changed, the service stopped and both resumed (OR-11960) say what a prepared country lacks. The play service is the second consumer that contract asks for.
+- **One build, read both ways.** Once the batches in hand are on main, its performance, its world gate and a blind run at the site are read at the one revision; the readings of 24 December are not carried forward.
+- **Three answers at the close-out, kept apart:** whether three blind runs in a row clear the bar; whether a consequence is recognised and used over two outings (OR-11670); and which speeds the deployed build meets.
+- **A second setting's story of the same kind** waits for the first two mends and the two rooms.
+Source: asks/2026-12-26-homecoming-and-two-rooms.md. Adds to: DR-437, DR-439, DR-433. Capability: I-play/gold-thread.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
