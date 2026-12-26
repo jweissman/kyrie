@@ -187,7 +187,7 @@ GIL. If it's water you want, ask Bray, at the mill past the mere. He's got a gat
 (gilRefused)
 ---
 // ── Edda Poll, who keeps Old Nan, and has told nobody ───────────────────────────────────────────────────────────
-PERSON edda: Edda Poll, at nan_kitchen
+PERSON edda_poll: Edda Poll, at nan_kitchen
 Role "a lock-keeper". Ancestry human. Pronouns she. Manner proud. Peaceable.
 *A very upright old woman sits at the table with her hands folded on a slate. She is looking at your mouth, not your eyes.*
 EDDA. Sit where I can see you. I am not being rude. I am being exact.
@@ -198,7 +198,7 @@ EDDA. Well? Face me.
 FAREWELL:
 EDDA. Shut the door. The draught.
 ---
-SCENE edda-talk with edda
+SCENE edda-talk with edda_poll
 > [id e_horn] [once] Ask Edda whether she can hear her own door
 EDDA. Is there somebody at it?
 *She waits, watching your mouth.*
@@ -234,7 +234,7 @@ EDDA. A clerk. He asked how many boats I would pass in a night, with men in them
 EDDA. There is a hall in Dun Rì where great men are whispering about a chair. I think that I had better go and look at it.
 (learn seat_witness)
 ---
-SITUATION edda-notes with edda
+SITUATION edda-notes with edda_poll
 > [id e_ask] [if eddaConfessed] [when not eddaWilling(actor) and not reconciled(actor) and not eddaRefused(actor) and not over()] Ask Edda to tell the others herself
 *Edda is quite still.*
 EDDA. To Gil Darrick. To Nell Lowick. At my own table.

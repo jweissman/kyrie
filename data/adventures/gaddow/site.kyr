@@ -156,7 +156,7 @@ Module gaddow "The Orchard on the Water" {
 
   // Who is to tell the other two is the player's to settle with Edda, and neither way is led before the other.
   Situation keepers "The three keepers of Gaddow Steps" at nan_kitchen {
-    Core secret "the thing Edda Poll has not told the other two" of edda resolved when eddaPromised(party) or eddaWilling(party) or eddaBetrayed(party).
+    Core secret "the thing Edda Poll has not told the other two" of edda_poll resolved when eddaPromised(party) or eddaWilling(party) or eddaBetrayed(party).
     Turn "the other two know why the horn was never answered" when gilSoft(party) or nellSoft(party).
     Done when reconciled(party) or eddaBetrayed(party) or over().
   }
