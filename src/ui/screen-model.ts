@@ -359,7 +359,7 @@ export class ScreenModel {
     return { id: p.id, kind: ['mechanism', 'door'].includes(p.type) ? 'feature' : 'thing', name: p.name,
       ...p.within ? { within: p.within, ...p.on ? { on: p.on } : {} } : {}, ...(note ? { note } : {}),
       ...(look ? { look } : {}), ...use ? { use } : {}, ...plate ? { portrait: plate } : {}, ...entry ? { entry } : {},
-      ...(p.type === 'item' && !forSale && !owner && Treasure.find(w, p.id) ? { valuable: true } : {}), acts };
+      ...(p.type === 'item' && !forSale && !owner && Treasure.find(w, p.id)) || Treasure.coin(w, p.id) ? { valuable: true } : {}, acts };
   }
   // A thing is described in its kind's own words, unless those words are only its name.
   private static described(catalog: ItemCatalog, kind: string | undefined, p: { id: string; name: string }) {

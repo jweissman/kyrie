@@ -127,7 +127,8 @@ export class ArrivalAttention {
     const schema = r.action.schema ?? r.action.id;
     if (['train_member', 'learn_spell'].includes(schema)) { return true; }
     if (Deals.is(Knowing.worn.bind(Knowing, campaign), schema, frame.bound.get(r.choice.id)?.[0])) { return true; }
-    const item = /^(take_item|take_out)\(/.test(r.choice.id) ? frame.bound.get(r.choice.id)?.[0] : undefined;
+    const item = /^(take_item|take_out)\(/.test(r.choice.id) ? frame.bound.get(r.choice.id)?.[0]
+      : schema === 'change_thing' ? r.action.bindings?.thing : undefined;
     return !!item && Knowing.spoils(campaign, item);
   }
   // Someone here who would join the company: asked along (recruit), or asked what would have them willing.

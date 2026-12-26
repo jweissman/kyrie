@@ -37,6 +37,8 @@ Module belongings "What the company carries" {
   // cold review of 1 November: a sale paid coin and experience at once, and one delve made money meaningless).
   Measure worth(itemkind). Measure dealerPays(itemkind). Relation buysValuables(group). Relation realized(item).
   Relation valuable(itemkind). Relation recovered(item).
+  // Coin lying in the open where it can be gathered, by the thing it lies as (a burst coffer): seen for what it is.
+  Relation looseCoin(entity).
   // A thing someone will not buy, whatever they buy of its kind: their own kin's.
   Relation wontBuy(group, item).
   // The trades that buy back what they sell, at half its worth (the item audit's G1: a blade or a wand brought up

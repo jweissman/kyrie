@@ -28,6 +28,22 @@ describe('a trip below', () => {
   });
 });
 
+describe('a fight easily won', () => {
+  type History = Parameters<typeof RepetitionCensus.fought>[0];
+  const met = (id: string) => ({ combat: [{ type: 'initiative', turn: 1, order: [{ id: 'hero', roll: 9 }, { id, roll: 4 }] }] });
+  const history = [met('rat_1'), { combat: [] }, met('ghoul_1')] as unknown as History;
+  const bands = new Map([['rat_1', 'rats'], ['ghoul_1', 'newcomers']]);
+  it('is one, and with whom, though it is told in a line and never stood in', () => {
+    expect(RepetitionCensus.fought(history, 1, bands)).toEqual(['newcomers']);
+    expect(RepetitionCensus.fought(history.slice(0, 2), 1, bands)).toBeUndefined();
+  });
+  it('is not the last trip\'s, with another band come into the same room', () => {
+    const down = (foes: string[]) => [{ ...turn(0, 'stair', { fight: true }), foes }, turn(1, 'green', { below: false })];
+    const same = (foes: string[]) => RepetitionCensus.trips([...down(['rats']), ...down(foes)])[1]!.same;
+    expect([same(['rats']), same(['newcomers'])]).toEqual([1, 0.5]);
+  });
+});
+
 describe('the gold follower without a lead', () => {
   it('remembers a talk row across changes of topic and the same act under another row', () => {
     const tried = new Map<string, number>();

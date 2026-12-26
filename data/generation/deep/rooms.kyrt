@@ -47,10 +47,10 @@
     State gathered "{gathered}".
     Change gather "Gather up the coins" from lying to gathered.
   }
-  Initially Assert tried({id}, looking).
+  Initially Assert tried({id}, looking). Initially Assert looseCoin({id}).
   Relation {id}_counted().
   Rule {id}_counted heard near {id} when state({id}, gathered) and not {id}_counted() says "{count} coin, all told." {
-    Assert {id}_counted(). Increase quantity(party, gold) by {coin}. }
+    Assert {id}_counted(). Retract looseCoin({id}). Increase quantity(party, gold) by {coin}. }
 --- camp
   // An earlier party's camp, with what their notebook says of what is below ({scene}, {journal}: the site's purpose's).
   // What it says is told once, as it is read, and kept among what the company knows; the notebook lies open.

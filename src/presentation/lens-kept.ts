@@ -27,7 +27,9 @@ export class LensKept {
       && !(a.for && ids.has(a.for)));
     // A way of the lens's own at a hazard's risk stands for no way led with that has none (OR-10554: "To the air
     // shaft — risk the humming thing" had stood for "To the old stope").
-    const way = undrawn.find(a => this.way(a, cands));
+    // So the way kept is one with none where the four led with any: the far bank at the Fishwater's risk had been kept,
+    // and the lower bank's way, dry, was on no row under the people's lens or the time's (OR-11665).
+    const ways = undrawn.filter(a => this.way(a, cands)), way = ways.find(a => !this.risked(a, cands)) ?? ways[0];
     const out = drawn.some(a => this.way(a, cands) && (!way || this.risked(way, cands) || !this.risked(a, cands)))
       ? undefined : way;
     const kept = undrawn.filter(a => a !== out && this.keeps(a, cands.get(a.choice)));

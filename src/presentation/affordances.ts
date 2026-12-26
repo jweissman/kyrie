@@ -270,7 +270,7 @@ export class Affordances {
     // A treasure lying here is what the delve was for: taken up, led with (the vault's rings and moonstone had been
     // under Look about once its keeper fell: OWN-57's play).
     const take = screen.things.find(t => t.id === s.id)?.valuable
-      && this.offered(leaves, r, ['take_item', 'take_out'])?.command;
+      && this.offered(leaves, r, ['take_item', 'take_out', 'change_thing'])?.command;
     // What there is to learn of someone with something to ask, and the asking that would have them come along: a
     // likeness is drawn blue, or rose, only for something within it that is (the owner, 12 November: blue pips with no
     // blue question, a rose pip and the recruiting unmarked).

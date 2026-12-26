@@ -139,5 +139,8 @@ describe('a lens over a scene with one way on', () => {
     const cands = new Map([stope, shaft, rune].map(a => [a.choice, a as unknown as Candidate]));
     const kept = (led: typeof stope) => LensKept.of([led] as unknown as Promoted[], [shaft], cands).map(a => a.choice);
     expect([kept(stope), kept(rune)]).toEqual([[stope.choice], []]);
+    // Both led, the one at a risk first, and the lens with no way of its own (the Fishwater in spate: OR-11665).
+    const both = LensKept.of([rune, stope] as unknown as Promoted[], [], cands).map(a => a.choice);
+    expect(both).toEqual([stope.choice]);
   });
 });

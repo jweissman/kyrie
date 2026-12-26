@@ -45,9 +45,10 @@ import { Ratchets } from './ratchet-ledger';
 //   bun scripts/repetition-census.ts [--steps 120] [--json out.json]
 export type Player = 'lines' | 'gold' | 'wander';
 // aimed: those of the four offered as the followed aim's own step (LedUnchosen.aims).
+// foes: whom a fight in it was with, by band: another band come into the same room is not the one that was there.
 // shown: what the world presented where it ended (Trip.shown): the bands standing there, what was perceived, by id.
 export interface Turn { n: number; at: string; four: string[]; aimed?: string[]; chose: string; told: string[];
-  fresh: boolean; engaged?: boolean; shown?: string[];
+  fresh: boolean; engaged?: boolean; shown?: string[]; foes?: string[];
   coin: number; rations: number; items: number; below: boolean; fight: boolean }
 export interface Trip { from: number; to: number; rooms: string[]; foes: string[]; finds: string[]; shown?: string[];
   same?: number }
@@ -95,6 +96,18 @@ export class RepetitionCensus {
   static below(s: PlaySession, at: string): boolean {
     return !!at && PlaceShelter.of(s.campaign, at) === 'underground';
   }
+  // Whom the company has fought since, by band (bands: each creature's but its own, as the turn began), or none if it
+  // has not: a fight easily won is told in a line and never stood in (DR-378), and is one all the same.
+  static fought(history: PlaySession['campaign']['history'], since: number, bands: ReadonlyMap<string, string>):
+    string[] | undefined {
+    const met = history.slice(since).flatMap(e => e.combat.flatMap(x => x.type === 'initiative' ? [x.order] : []));
+    return met.length ? [...new Set(met.flat().flatMap(o => bands.get(o.id) ?? []))] : undefined;
+  }
+  static bands(s: PlaySession): Map<string, string> {
+    const { inhabitants, partyIds } = s.campaign.readout, own = new Set(partyIds);
+    return new Map(Object.entries(inhabitants ?? {}).flatMap(([band, ids]) =>
+      ids.flatMap(id => own.has(id) ? [] : [[id, band] as const])));
+  }
   // Whether the company is engaged in an occasion, not a threat (a hand of cards, a riddle put), as the engine has it.
   static engaged(s: PlaySession): boolean { return !!Engagement.of(s.campaign).engaged; }
   static coin(s: PlaySession): number {
@@ -138,7 +151,7 @@ export class RepetitionCensus {
     const known = new Set(this.known(s)), held = new Set(this.things(s)), been = new Set<string>();
     let said: Said = r.said('look');
     for (let n = 0; n < (w.lines ? lines.length : w.steps) && !said.end; n++) {
-      const since = s.campaign.history.length;
+      const since = s.campaign.history.length, bands = this.bands(s);
       // The four, less a focus's own controls (focus:place, a talk's Take your leave; focus:page, its Something else…):
       // ways about the page, standing in every talk by design, never an offer passed over.
       // Nor a list the engine hints as one (more than the four: a store's wares), which stands by design while its
@@ -173,6 +186,8 @@ export class RepetitionCensus {
         said = on; told.push(...said.scene.prose);
       }
       if (!chose) { continue; }
+      const foes = this.fought(s.campaign.history, since, bands);
+      fight ||= !!foes;
       const now = said.at ?? at, learned = this.known(s).filter(k => !known.has(k)),
         gained = this.things(s).filter(t => !held.has(t));
       for (const k of learned) { known.add(k); }
@@ -181,7 +196,7 @@ export class RepetitionCensus {
       const fresh = learned.length > 0 || gained.length > 0 || !been.has(now) || fight || played;
       const shown = this.shown(s, now, since);
       turns.push({ n, at: now, four, ...aimed.length ? { aimed } : {}, chose, told, fresh,
-        ...shown.length ? { shown } : {},
+        ...shown.length ? { shown } : {}, ...foes?.length ? { foes } : {},
         ...played ? { engaged: true } : {}, coin: this.coin(s),
         rations: said.purse?.rations ?? 0,
         items: held.size, below: this.below(s, now), fight });
@@ -204,7 +219,7 @@ export class RepetitionCensus {
       if (cur) {
         cur.to = t.n;
         if (!cur.rooms.includes(t.at)) { cur.rooms.push(t.at); }
-        if (t.fight) { cur.foes.push(t.at); }
+        if (t.fight) { cur.foes.push(...t.foes ?? [t.at]); }
         if (t.items > items) { cur.finds.push(t.at); }
         for (const x of t.shown ?? []) { if (!cur.shown!.includes(`${t.at}|${x}`)) { cur.shown!.push(`${t.at}|${x}`); } }
       }

@@ -223,16 +223,23 @@ export class Knowing {
     const w = campaign.world;
     return w.relates('wearing') && !!w.one('wearing', item);
   }
-  // Whether a thing lying here is spoils to the company: a find (Valuable.find), and no one else's.
+  // Whether a thing lying here is spoils to the company: a find (Valuable.find) or loose coin, and no one else's.
   static spoils(campaign: CampaignView, item: string): boolean {
     const w = campaign.world;
-    return Knowing.find(w, item) && !Knowing.theirs(w, item, campaign.playerActor ?? 'party');
+    return (Knowing.find(w, item) || Knowing.looseCoin(w, item))
+      && !Knowing.theirs(w, item, campaign.playerActor ?? 'party');
+  }
+  // What lies loose as coin anywhere, for the schemas that gather it (AttentionReads): never said to the player.
+  static coinLying(campaign: CampaignView): string[] {
+    return campaign.world.relates('looseCoin') ? campaign.world.related('looseCoin').map(r => r.args[0]!) : [];
   }
   // Whether something is a treasure (its kind valuable, by the catalog: see Overlays.declareWorth). An engine reading,
   // read through this door by the screen too (ui/treasure).
   static valuable(w: World, id: string): boolean { return Valuable.is(w, id); }
   // Whether it is a treasure or a wonder, where it lies (OR-11202).
   static find(w: World, id: string): boolean { return Valuable.find(w, id); }
+  // Whether it is coin lying loose, to be gathered.
+  static looseCoin(w: World, id: string): boolean { return Valuable.coin(w, id); }
   // Whose a thing is, when it is someone's other than the company's: theirs, not spoils to be led to (the page led with
   // the hobs' rings in their own store after "Don't touch nothing", and brought the raiders down on a lone newcomer:
   // register M19-233).

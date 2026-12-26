@@ -31,7 +31,7 @@ export class LensWay {
     const led = leaf.glance?.acts ?? [], fresh = new Set(feedback?.opened ?? []);
     if (!led.length || !leaf.glance?.lenses) { return []; }
     const lenses = MenuTree.of({ screen, leaf } as unknown as Told).lenses ?? {};
-    const ways = led.filter(a => this.moves(a, now));
+    const ways = led.filter(a => this.moves(a, now, screen));
     const opened = moved ? [] : led.filter(a => fresh.has(a.choice) || (!!a.command && fresh.has(a.command)));
     const gold = led.filter(a => a.continues);
     const act = event?.action ?? 'look';
@@ -55,8 +55,8 @@ export class LensWay {
   // trying of a shut one (a hasp wrenched, a gangplank pushed at): it is about a way out and is none, and nine in ten
   // of the observer's first seven thousand breaches had been that (run 51837760375, OR-11382). Nor a look at what
   // stands in one ("Into the smooth porch — look at the speaking door").
-  private static moves(a: Promoted, acts: ReadonlyMap<string, Act>): boolean {
+  private static moves(a: Promoted, acts: ReadonlyMap<string, Act>, screen: Screen): boolean {
     return a.command ? /^(go|enter)\(|^travel:/.test(a.command) || !!acts.get(a.command)?.moves
-      : !!a.exit && a.exit === a.choice;
+      : !!a.exit && a.exit === a.choice && !screen.exits.some(e => e.id === a.exit && !!e.blocked);
   }
 }

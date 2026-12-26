@@ -12,6 +12,10 @@ export class Valuable {
     const kind = this.kind(w, id);
     return this.sold(w, kind) || !!kind && ItemCatalog.wonder(kind);
   }
+  // Whether it is coin lying loose, to be gathered where it lies (belongings.kyr's looseCoin): a burst coffer's.
+  static coin(w: World, id: string): boolean {
+    return w.relates('looseCoin') && w.test(ModuleWriter.call('looseCoin', id));
+  }
   private static sold(w: World, kind: string | undefined): boolean {
     return !!kind && w.test(ModuleWriter.call('valuable', kind));
   }

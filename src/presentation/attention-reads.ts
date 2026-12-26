@@ -7,6 +7,7 @@ import { AimLeads } from './aim-leads';
 import { CompanyRecall } from './company-recall';
 import { Deals } from './deals';
 import { GlanceLines } from './glance-lines';
+import { Knowing } from './knowing';
 import { Presence } from './presence';
 
 // What the attention where a leg comes reads of the acts on offer, reason by reason (OR-5412): the schemas whose rows
@@ -28,7 +29,7 @@ export class AttentionReads {
   static schemas(campaign: CampaignView, signs: readonly string[]): Set<string> {
     const families = campaign.operators.families, marvels = families.marvels(campaign);
     const want = new Set([...this.fixed(campaign.module), ...AimLeads.schemas(campaign),
-      ...families.on(campaign, [...marvels, ...signs])]);
+      ...families.on(campaign, [...marvels, ...signs, ...Knowing.coinLying(campaign)])]);
     if (signs.includes('')) { for (const s of families.searching) { want.add(s); } }
     return want;
   }

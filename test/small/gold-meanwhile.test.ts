@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { DeepRooms } from '../../src/world/deep/deep-rooms';
 import { AimGrown } from '../../src/presentation/aim-grown';
 
 // Told that what the aim goes to is beyond the company as it stands, "more hands, or more seasoning, first", the page
@@ -23,7 +24,7 @@ const country = `
   Goal false.`;
 const at = async (more = '') => {
   const t = (await Tiny.start(country.replace('Goal false.', `${more} Goal false.`), { party: [{ name: 'Tam',
-    raceId: 'human', classId: 'warrior' }], horizon: ['services', 'needs', 'inhabitants', 'bonds'] })).follow('delve');
+    raceId: 'human', classId: 'warrior' }], horizon: ['services', 'needs', 'inhabitants', 'bonds', ...more.includes('looking') ? ['probing'] : []] })).follow('delve');
   await t.play('To the barrow\'s mouth');
   return t;
 };
@@ -56,5 +57,15 @@ describe('an aim beyond the company as it stands', () => {
     expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} There is other work in hand meanwhile.`);
     t.follow('ask');
     expect(gold(t)).toEqual(['Enter Holm']);
+  }, 30000);
+  // In the gallery of a barrow's halls the gold had led a life out to ask a question in the town, past a burst coffer
+  // at its feet, and in again by the same rooms.
+  it('leads to it only once what lies here to be had is had', async () => {
+    const t = await at(['Objective ask when not heard(party) toward smithy "Ask at {smithy}.".',
+      ...DeepRooms.coins('mouth', 9)].join('\n'));
+    expect(gold(t)).toEqual([]);
+    expect(t.glance.acts.filter(a => a.aspects.includes('payoff')).map(a => a.subject)).toEqual(['t__mouth_coins']);
+    await t.perform('change_thing(t__mouth_coins_gather)');
+    expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
   }, 30000);
 });

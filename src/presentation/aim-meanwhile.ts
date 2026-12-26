@@ -41,6 +41,9 @@ export class AimMeanwhile {
     if (!said || !(told.stop ?? told.continuance?.need)) { return undefined; }
     const hand = this.hand(aim);
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
+    // What lies here to be had comes before work elsewhere: a life in the gallery of a barrow's halls had been led out
+    // to ask a question in the town, over a burst coffer's coins at its feet, and came back by the same rooms for them.
+    if (aim.open.some(c => this.lying(c))) { return undefined; }
     const other = HeldLead.instead(campaign, screen);
     if (other) {
       const rest = AimBesides.of(told.acts).filter(a => a.choice !== other.choice);
@@ -61,6 +64,10 @@ export class AimMeanwhile {
     return LedAgain.of(campaign).back(campaign, screen.place.id, home.step.command)
       ? { acts: told.acts, continuance: { ...told.continuance, said: look } }
       : AimGrown.led(told.acts, home.step, look);
+  }
+  // A treasure lying here, or loose coin, to be had by one act at no risk (never a buyer's offer, which stands).
+  private static lying(c: Candidate): boolean {
+    return !c.barred && !c.sale && !c.marks.length && c.whys.includes('spoils');
   }
   // Someone the company stands beside who could go with it, by their talk's row.
   private static hand({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {

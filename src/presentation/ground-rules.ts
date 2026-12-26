@@ -129,6 +129,12 @@ export class GroundRules {
     const row = c.command ? PlayerFrame.of(at.campaign).row(c.command) : undefined;
     const moved = row && this.knowing(at).moved(row.action);
     if (moved) { return { source: 'memory', signal: 'inferred', said: `${name ?? 'they'} would act on what you know` }; }
+    // A thing lying here, not someone who buys ("To gain: the dead man's box would buy what you carry": careful-reader-
+    // v3-11, P87): coin to be gathered, or a treasure to be taken up.
+    if (whys.includes('spoils') && at.screen.things.some(t => t.id === who && t.valuable)) {
+      return { source: 'perception', signal: 'immediate', said: `${
+        op?.id.startsWith('change_thing') ? 'coin' : name ?? 'it'}, yours for the taking` };
+    }
     if (whys.includes('spoils')) {
       return { source: 'inference', signal: 'inferred', said: `${name ?? 'they'} would buy what you carry` };
     }
