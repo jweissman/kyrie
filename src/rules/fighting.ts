@@ -23,6 +23,7 @@ export interface WeaponProfile {
 }
 // What the attack roll reads about one combatant: level, effective scores, equipment and gathered modifiers.
 export interface Combatant {
+  id?: string; shieldedFromMe?: string[];
   level: number; strength: number; dexterity: number; armorAc: number; weapon: WeaponProfile; modifiers: Modifiers;
   // Its natural armour, its hide (a lizardfolk's scales): beside what it wears.
   hide?: number;
@@ -84,9 +85,13 @@ export class Fighting {
   }
   // What the die must reach. A block's to-hit is worked out against a person's armour class, 20 less the SRD's; a
   // beast's or monster's own is written 21 less it (FixedStatBlock), so a block's blow at a block needs one more.
+  private static against(attacker: Combatant, defender: Combatant): number {
+    const cover = defender.id && attacker.shieldedFromMe?.includes(defender.id);
+    return this.armorClass(defender) - (cover ? 4 : 0);
+  }
   private static need(attacker: Combatant, defender: Combatant): number {
     const block = attacker.weapon.attackBonus !== undefined || attacker.fixedToHit !== undefined;
-    return this.thac0(attacker.level) - this.armorClass(defender) - this.toHit(attacker)
+    return this.thac0(attacker.level) - this.against(attacker, defender) - this.toHit(attacker)
       + (block && defender.fixedToHit !== undefined ? 1 : 0);
   }
   // A hit at one concealed is thrown for again (percent: d100), and misses at or under the concealment's chance.
@@ -98,7 +103,7 @@ export class Fighting {
   }
   static attack(attacker: Combatant, defender: Combatant, roll: () => number, percent?: () => number): AttackRoll {
     const toHit = this.toHit(attacker);
-    const armorClass = this.armorClass(defender);
+    const armorClass = this.against(attacker, defender);
     const need = this.need(attacker, defender);
     const natural = this.natural(roll, attacker.modifiers);
     const die = Math.max(1, natural + (attacker.modifiers.allRolls ?? 0));

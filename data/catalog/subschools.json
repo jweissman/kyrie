@@ -78,11 +78,13 @@
     "image", "minor_image", "mirror_image", "silent_image"
   ],
   "fire": [
+    "fire_shield",
     "burning_hands", "cold_fire", "delayed_blast_fireball", "fire_storm", "fireball",
     "firebolt", "kindle", "meteor_swarm", "scald", "scorching_ray",
     "shadowfire", "spark"
   ],
   "force": [
+    "crushing_hand", "interposing_hand",
     "black_hole", "disintegrate", "gravity", "gravity_press", "gravity_well",
     "magic_missile"
   ],

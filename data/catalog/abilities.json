@@ -1,6 +1,33 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "fire_shield": {
+      "name": "Fire Shield",
+      "kind": "spell",
+      "description": "Fire wreathes you for one round per level. Cold deals half damage. Each melee hit burns the attacker for 1d6 fire plus one per caster level, up to +15.",
+      "effects": [{"kind": "apply", "target": "self", "status": "warm_shield", "duration": {"kind": "deem", "expression": "#castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "evocation"},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:fire-shield", "conversion": "srd35-westernesse-v1", "notes": "Warm shield only. Retaliation checks spell resistance. Exceptional reach, shed light and evasion on a successful cold save are omitted."}
+    },
+    "interposing_hand": {
+      "name": "Interposing Hand",
+      "kind": "spell",
+      "description": "A hand of force gives you +4 cover against one foe’s attacks for one round per level.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "interposed", "duration": {"kind": "deem", "expression": "#castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 5, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:interposing-hand", "conversion": "srd35-westernesse-v1", "notes": "Keeps one opponent for the duration. The hand has no separate body, weight check, slowing or redirection."}
+    },
+    "crushing_hand": {
+      "name": "Crushing Hand",
+      "kind": "spell",
+      "description": "A hand of force tries to seize one foe each round for one round per level. Each successful grapple deals 2d6+12 force damage.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "crushing_grip", "duration": {"kind": "deem", "expression": "#castingLevel"}, "amount": {"kind": "deem", "expression": "#castingScore"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:crushing-hand", "conversion": "srd35-westernesse-v1", "notes": "Crushing mode. Touch and opposed grapple checks on the target’s turn. Level and Strength stand for its grapple bonus. No restraint, bull rush, separate body or redirection."}
+    },
     "greater_teleport": {
       "name": "Greater Teleport",
       "kind": "spell",
@@ -1608,13 +1635,11 @@
     "daylight_arcane": {
       "name": "Daylight",
       "kind": "spell",
-      "description": "Shed daylight around an ally for ten minutes per caster level.",
-      "effects": [
-        {"kind": "apply", "target": "ally", "status": "lit", "clock": "world-time", "duration": {"kind": "deem", "expression": "#castingLevel"}}
-      ],
+      "description": "Clear magical darkness from an ally. They shed daylight for ten minutes per caster level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "lit", "clock": "world-time", "duration": {"kind": "deem", "expression": "#castingLevel"}}, {"kind": "remove", "target": "ally", "status": "in_darkness"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 3, "school": "evocation"},
-      "source": {"kyr": true, "srd35": "spell:daylight", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A companion carries the light. The field has no radius or darkness contests."}
+      "source": {"kyr": true, "srd35": "spell:daylight", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "An ally carries the light and loses magical darkness. No radius or object target."}
     },
     "shout": {
       "name": "Shout",
@@ -1698,15 +1723,14 @@
     "earthquake": {
       "name": "Earthquake",
       "kind": "spell",
-      "description": "Shake everyone in the burst for 3d8 bludgeoning damage. Reflex negates. A separate Reflex save keeps the victim standing.",
+      "description": "A cave-in strikes the rank for 8d6 bludgeoning damage. Reflex DC 15 halves it. A second Reflex save at DC 15 keeps each creature standing.",
       "effects": [
-        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d8"}, "damageType": "bludgeoning", "target": "enemies", "onResist": "negate"},
-        {"kind": "apply", "status": "prone", "duration": 1, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "bludgeoning", "target": "enemies", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "literal", "value": 15}, "success": "half"}},
+        {"kind": "apply", "status": "prone", "duration": 1, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "literal", "value": 15}}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 7, "school": "evocation"},
-      "resist": {"kind": "reflex", "difficulty": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
-      "source": {"orsino": "arcaneSpell:earthquake", "fidelity": "adapted", "srd35": "spell:earthquake", "conversion": "srd35-westernesse-v1", "notes": "Uses Earth 7. The tremor covers one rank. Terrain and structural collapse are omitted."},
+      "source": {"orsino": "arcaneSpell:earthquake", "fidelity": "adapted", "srd35": "spell:earthquake", "conversion": "srd35-westernesse-v1", "notes": "Uses Earth 7. One rank combines the cave-in damage and the open-ground knockdown. No terrain selection, pinning, concentration check or structural destruction."},
       "area": "burst"
     },
     "enlarge": {
@@ -5391,20 +5415,20 @@
       "name": "Create Darkness",
       "kind": "spell",
       "description": "Shroud everyone in the burst for ten minutes per level. One attack in five misses in the dark.",
-      "effects": [{"kind": "apply", "status": "concealed", "target": "enemies", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}}],
+      "effects": [{"kind": "apply", "status": "in_darkness", "target": "enemies", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}}],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 2, "school": "evocation", "domain": "darkness"},
-      "source": {"orsino": "divineSpell:create_darkness", "fidelity": "adapted", "srd35": "spell:darkness", "conversion": "srd35-westernesse-v1", "notes": "Concealment follows the creatures caught in the burst during this fight. No object or light cancellation."},
+      "source": {"orsino": "divineSpell:create_darkness", "fidelity": "adapted", "srd35": "spell:darkness", "conversion": "srd35-westernesse-v1", "notes": "Darkness follows the creatures in the burst for this fight. Daylight clears one recipient. No object targeting."},
       "area": "burst"
     },
     "daylight": {
       "name": "Daylight",
       "kind": "spell",
-      "description": "Make a companion shine with daylight for ten minutes per level.",
-      "effects": [{"kind": "apply", "target": "ally", "status": "lit", "clock": "world-time", "duration": {"kind": "deem", "expression": "#castingLevel"}}],
+      "description": "Clear magical darkness from an ally. They shed daylight for ten minutes per caster level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "lit", "clock": "world-time", "duration": {"kind": "deem", "expression": "#castingLevel"}}, {"kind": "remove", "target": "ally", "status": "in_darkness"}],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 3, "school": "evocation", "domain": "light"},
-      "source": {"orsino": "divineSpell:daylight", "fidelity": "adapted", "srd35": "spell:daylight", "conversion": "srd35-westernesse-v1", "notes": "The same illumination as arcane Daylight. No damage, reveal or dispelling."}
+      "source": {"orsino": "divineSpell:daylight", "fidelity": "adapted", "srd35": "spell:daylight", "conversion": "srd35-westernesse-v1", "notes": "An ally carries the light and loses magical darkness. No radius or object target."}
     },
     "death_ward": {
       "name": "Death Ward",

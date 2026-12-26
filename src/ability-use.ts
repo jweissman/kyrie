@@ -1,3 +1,4 @@
+import { StrikeMagic } from './rules/strike-magic';
 import { WeaponMagic } from './rules/weapon-magic';
 import { SpellTargets } from './rules/spell-targets';
 import { ApparentTime } from './apparent-time';
@@ -310,8 +311,7 @@ export class AbilityUse {
   // carries its excess on to another living enemy, chosen from the seeded stream (Orsino uses Math.random).
   static attack(actor: Fighter, target: Fighter, context: EffectContext,
     effect: Blow & { spillover?: true } = {}): boolean {
-    const spillover = effect.spillover === true;
-    const expressions = context.expressions!;
+    const spillover = effect.spillover === true, expressions = context.expressions!;
     AbilityUse.hooks(actor, 'onAttack', actor, context);
     if (actor.hp === 0 || target.hp === 0) { return false; }
     const { attacker, defender } = AbilityUse.meeting(actor, target, effect);
@@ -335,13 +335,13 @@ export class AbilityUse {
     }
     const rolled = expressions.number(attacker.weapon.damage, Effects.context(actor, context.castingLevel));
     const melee = Effects.dice(attacker.modifiers.bonusMeleeDamage, context, actor);
-    const damage = Fighting.weaponDamage(attacker, rolled, roll.critical, melee);
-    const before = target.hp;
+    const damage = Fighting.weaponDamage(attacker, rolled, roll.critical, melee), before = target.hp;
     Effects.damage(target, { amount: damage.amount, type: attacker.weapon.type, critical: damage.critical,
       tags: Fighting.tags(attacker.weapon),
       ...attacker.weapon.damageBonus !== undefined ? { least: true } : {},
       ...attacker.weapon.triggers === false ? { triggers: false as const } : {} },
       { ...context, actor, applies: AbilityUse.lays(attacker.weapon.onHit ?? []) });
+    if (!attacker.weapon.missile) { StrikeMagic.answer(target, actor, context); }
     AbilityUse.hooks(actor, 'onAttackHit', target, context);
     AbilityUse.ride(actor, target, attacker.weapon.onHit, context);
     AbilityUse.hooks(actor, 'onAttackResolved', target, context);

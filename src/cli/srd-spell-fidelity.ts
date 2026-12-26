@@ -1,5 +1,6 @@
 import srd from '../../data/sources/srd35/spells.json';
 import concordance from '../../data/sources/srd35/concordance.json';
+import { Conditions } from '../ports/conditions';
 import { Amounts } from '../rules/amounts';
 import { Lasting } from '../rules/lasting';
 import { CanonRuntime } from '../canon/canon-runtime';
@@ -94,7 +95,16 @@ export class SpellFidelity {
     return this.same(String(a.spell!.level), theirs);
   }
   private static harm(a: Ability): Effect | undefined {
-    return a.effects?.find(e => ['damage', 'drain'].includes(e.kind)) ?? a.effects?.find(e => e.kind === 'heal');
+    const direct = a.effects?.find(e => ['damage', 'drain'].includes(e.kind)) ?? a.effects?.find(e => e.kind === 'heal');
+    if (direct) { return direct; }
+    // A reactive strike is measured per successful hit, like a ray. Its trigger needs separate play evidence.
+    for (const e of a.effects ?? []) {
+      const strike = e.kind === 'apply' && Conditions.of(e.status)?.strike;
+      if (strike) {
+        return { kind: 'damage', target: 'enemy', damageType: strike.damageType, amount: strike.amount };
+      }
+    }
+    return undefined;
   }
   // The mean of its harm (or healing) at each caster level, as the catalog's expression and as the SRD writes it.
   private static dice(a: Ability, s: SrdSpell): Field {

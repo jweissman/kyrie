@@ -48,16 +48,16 @@
     ["dominate_monster", "hold_monster_mass", "mass_domination"]
   ],
   "evocation": [
-    ["shock_pulse", "ray_of_frost", "dancing_lights"],
+    ["flare", "ray_of_frost", "dancing_lights"],
     ["magic_missile", "burning_hands", "shocking_grasp"],
-    ["scorching_ray", "shatter", "acid_spray"],
-    ["lightning_bolt", "fireball", "electric_arc"],
-    ["ice_storm", "disruption", "scourge"],
-    ["cone_of_cold", "chaos_bolt", "poison_cloud"],
-    ["freezing_sphere", "chain_lightning", "disintegrate"],
+    ["scorching_ray", "shatter", "create_darkness_arcane"],
+    ["lightning_bolt", "fireball", "daylight_arcane"],
+    ["ice_storm", "shout", "fire_shield"],
+    ["cone_of_cold", "chaos_bolt", "interposing_hand"],
+    ["freezing_sphere", "chain_lightning", "gravity"],
     ["delayed_blast_fireball", "prismatic_spray", "earthquake"],
-    ["sunburst_arcane", "polar_ray", "fire_storm"],
-    ["meteor_swarm", "death_wave", "wail_of_the_banshee"]
+    ["sunburst_arcane", "polar_ray", "greater_shout"],
+    ["meteor_swarm", "death_wave", "crushing_hand"]
   ],
   "illusion": [
     ["minor_distract", "soot_cloud", "daze"],

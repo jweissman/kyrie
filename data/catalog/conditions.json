@@ -1,6 +1,26 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "in_darkness": {
+      "name": "Magical Darkness", "description": "One blow in five misses in the dark. Daylight clears it.",
+      "lifetime": "encounter", "modifiers": {"concealment": 20},
+      "source": {"kyr": true}, "begins": "Darkness closes around {target}.", "ends": "The dark lifts around {target}."
+    },
+    "warm_shield": {
+      "name": "Warm Shield", "description": "Cold deals half damage and a melee hit burns the attacker.",
+      "lifetime": "encounter", "modifiers": {"resistances": {"cold": 0.5}}, "strike": {"when": "melee-hit", "damageType": "fire", "amount": {"kind": "deem", "expression": "1d6 + cappedLevel(15)"}},
+      "source": {"kyr": true}, "begins": "Thin flames climb {target}’s sleeves.", "ends": "The flames die away."
+    },
+    "interposed": {
+      "name": "Interposing Hand", "description": "A hand of force shields the caster from this foe.",
+      "lifetime": "encounter", "modifiers": {}, "interposes": true, "stacking": "source-refresh",
+      "source": {"kyr": true}, "begins": "A broad palm bars {target}’s way.", "ends": "The palm fades."
+    },
+    "crushing_grip": {
+      "name": "Crushing Hand", "description": "A hand of force tries to crush this foe each turn.",
+      "lifetime": "encounter", "modifiers": {}, "strike": {"when": "grapple", "damageType": "force", "amount": {"kind": "deem", "expression": "2d6 + 12"}}, "stacking": "source-refresh",
+      "source": {"kyr": true}, "begins": "Great fingers reach for {target}.", "ends": "The fingers dissolve."
+    },
     "enchanted_weapon": {
       "name": "Magic Weapon",
       "description": "The weapon carries a +1 enhancement to hit and damage.",

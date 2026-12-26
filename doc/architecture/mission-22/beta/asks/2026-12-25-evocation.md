@@ -1,0 +1,1 @@
+Let's look at evocation spells in particular. Try to assign an agent to go through each level and make sure there are 2-3 meaningful representatives from the school (greater/lesser variants are acceptable here)

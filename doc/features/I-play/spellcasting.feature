@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: Each level offers an evoker three distinct spells from the school
+    Spec: test/evocation.test.ts
+    In: evocation from cantrips to ninth level
+    Test: teaches three different evocations of the right level at every step
+
+  Scenario: An evoker can screen a single attacker
+    Spec: test/evocation.test.ts
+    In: evocation from cantrips to ninth level
+    Test: gives cover against the chosen attacker alone and only to the caster
+
+  Scenario: A creature can resist the grip of Crushing Hand on a later turn
+    Spec: test/evocation.test.ts
+    In: evocation from cantrips to ninth level
+    Test: makes a fresh contact and grapple check each turn and hurts only on a win
+
   Scenario: A mage and a priest of Travel can each take their company back to a town
     Spec: test/field-magic.test.ts
     In: travel by a prepared spell

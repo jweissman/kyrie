@@ -263,6 +263,8 @@ describe('SRD fidelity rows', () => {
       'freezing_sphere', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
       'irresistible_dance', 'freedom', 'waves_of_fatigue', 'waves_of_exhaustion',
       'regenerate',
+      'earthquake', 'earthquake_divine', 'sunburst_arcane', 'fire_shield', 'interposing_hand', 'crushing_hand',
+      'shatter', 'conjure_light', 'create_darkness_arcane',
       'greater_magic_weapon', 'greater_magic_weapon_divine', 'greater_teleport', 'greater_teleport_travel',
       'magic_weapon', 'magic_weapon_divine', 'make_whole', 'mend_object', 'mend_object_divine', 'word_of_recall',
       'acid_fog', 'fog_cloud', 'incendiary_cloud', 'acid_fog_ocean', 'fog_cloud_ocean',

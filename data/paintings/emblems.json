@@ -479,6 +479,7 @@
           "invisible",
           "greater_invisible",
           "blurred",
+          "in_darkness",
           "concealed",
           "displaced",
           "mirror_images",
@@ -507,6 +508,7 @@
           "mazed"
         ],
         "worn_marked": [
+          "interposed", "crushing_grip",
           "prey",
           "sunmarked",
           "marked_for_judgment",
@@ -560,6 +562,7 @@
           "high_ground"
         ],
         "worn_blessed": [
+          "warm_shield",
           "blessed",
           "enchanted_weapon", "greater_enchanted_weapon",
           "aided",

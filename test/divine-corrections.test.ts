@@ -70,9 +70,11 @@ describe('clerical prayers in the press', () => {
     const ally = friend(), enemy = foe();
     const { cast, context } = trial(priest('create_darkness'), [ally, enemy]);
     cast('create_darkness', enemy.id);
-    for (const f of [ally, enemy]) { expect(holds(f)).toEqual(['concealed']); }
+    for (const f of [ally, enemy]) { expect(holds(f)).toEqual(['in_darkness']); }
     expect(context.events.some(e => e.type === 'save')).toBe(false);
     trial(priest('daylight'), [ally, enemy]).cast('daylight', ally.id);
+    expect(holds(ally)).not.toContain('in_darkness');
+    expect(holds(enemy)).toContain('in_darkness');
     expect(holds(ally)).toContain('lit');
     expect(ally.statuses.find(s => s.id === 'lit')).toMatchObject({ remaining: 17, clock: 'world-time' });
     expect(enemy.hp).toBe(300);

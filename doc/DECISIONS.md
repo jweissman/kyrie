@@ -2449,6 +2449,12 @@ change of state. Keep a weapon enchantment on the blade through a handoff and te
 a monster’s defences. A wand uses its own caster level in the field as in a fight.
 Source: asks/2026-12-25-field-magic.md. Adds to: DR-450. Capability: I-play/spellcasting.feature.
 
+### DR-452 · Three evocations at each level · 2026-12-25 · active
+
+Give each level of evocation three distinct spells an evoker can learn. Keep a reason to choose
+between them, including ways to protect a caster, change the light and answer one dangerous foe.
+Source: asks/2026-12-25-evocation.md. Adds to: DR-451. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

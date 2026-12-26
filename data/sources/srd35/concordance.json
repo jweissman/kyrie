@@ -283,6 +283,10 @@
   }
  },
  "spells": {
+  "create_darkness_arcane": "darkness",
+  "fire_shield": "fire-shield",
+  "interposing_hand": "interposing-hand",
+  "crushing_hand": "crushing-hand",
   "greater_teleport": "teleport-greater",
   "greater_teleport_travel": "teleport-greater",
   "word_of_recall": "word-of-recall",
@@ -566,6 +570,15 @@
   "fog_cloud_ocean": "fog-cloud"
  },
  "identities": {
+  "create_darkness_arcane": "test/evocation.test.ts",
+  "earthquake": "test/evocation.test.ts",
+  "earthquake_divine": "test/evocation.test.ts",
+  "sunburst_arcane": "test/evocation.test.ts",
+  "fire_shield": "test/evocation.test.ts",
+  "interposing_hand": "test/evocation.test.ts",
+  "crushing_hand": "test/evocation.test.ts",
+  "shatter": "test/small/mint-pay.test.ts",
+  "conjure_light": "test/features/character/the-mage-first-hour.pin.test.ts",
   "greater_teleport": "test/field-magic.test.ts",
   "greater_teleport_travel": "test/field-magic.test.ts",
   "word_of_recall": "test/field-magic.test.ts",

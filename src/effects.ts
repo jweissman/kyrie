@@ -1,4 +1,4 @@
-import { WeaponMagic } from './rules/weapon-magic'; import { RuleConstants } from './ports/rule-constants';
+import { StrikeMagic } from './rules/strike-magic'; import { RuleConstants } from './ports/rule-constants';
 import { Flight } from './rules/flight'; import { Conditions } from './ports/conditions'; import { Traits } from './ports/traits';
 import { FixedStatBlock } from './rules/fixed-stat-block';
 import { ActorValues } from './rules/actor-values'; import { Spellcasting } from './rules/spellcasting';
@@ -60,11 +60,7 @@ export class Effects {
     return out;
   }
   static combatant(fighter: Fighter): Combatant {
-    const scores = Effects.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter, scores);
-    return { level: fighter.level, strength: scores.strength, dexterity: scores.dexterity,
-      armorAc: fighter.equipment?.armorAc ?? 0, hide: fighter.equipment?.hide ?? 0,
-      weapon: WeaponMagic.profile(fighter, fighter.equipment?.weapon ?? RuleConstants.combat.fist),
-      modifiers: Effects.modifiers(fighter), ...fixedToHit !== undefined ? { fixedToHit } : {} };
+    return StrikeMagic.combatant(fighter);
   }
   static saveModifier(fighter: Fighter, kind?: string): number {
     const m = Effects.modifiers(fighter), block = kind ? FixedStatBlock.save(fighter, kind, this.scores(fighter)) : 0;
@@ -269,6 +265,7 @@ export class Effects {
   // What tells on a creature at the end of its turn: the conditions it holds, and what it is by nature (a troll's
   // regeneration, Orsino's trait onTurnEnd: it had been kept and never run; the owner, 6 November, OSR mechanics).
   static turnEnd(actor: Fighter, context: EffectContext) {
+    StrikeMagic.crush(actor, context);
     for (const s of actor.statuses.filter(c => !c.clock)) { Effects.periodic(actor, s.id, s.source, context); }
     for (const t of actor.traits ?? []) {
       Effects.periodicOf(actor, Traits.of(t)?.modifiers?.onTurnEnd ?? [], t, context);
