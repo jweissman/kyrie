@@ -103,7 +103,9 @@ export class AimMeanwhile {
       { acts: told.acts, cands: aim.cands, world: aim.stand, chosen: true }, () => aim.care().bed);
     if (rest) { return rest; }
     const { byId } = EntityIndex.of(aim.campaign.module.entities), site = SiteOutsides.siteOf(byId, on.at(-1)!)!;
-    const said = `${stands} There is more of ${byId.get(site)!.name} to be seen first.`;
+    // Said of a site with nothing more of it open, it stands alone: the two together were each the other's denial.
+    const more = `There is more of ${byId.get(site)!.name} to be seen first.`;
+    const said = stands === aim.stand.spent ? more : `${stands} ${more}`;
     const led = AimGrown.led(told.acts, step, said);
     return !AimAnswer.risky(step) ? led : { acts: AimAnswer.ungilded(led.acts),
       continuance: { kind: 'led', witness: step.choice, need: true, said } };

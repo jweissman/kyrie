@@ -86,7 +86,7 @@ Module hob_folk "Hobs" {
   Rule bell_regained when carries(party, handbell) and not regained(handbell) { Assert regained(handbell). }
   Objective bell_sought when knows(party, bell_taken) and not been(party, outside) and not regained(handbell)
     "Hobs took a bell from its frame, and hold out at {outside}.".
-  Objective bell_within when knows(party, bell_taken) and been(party, outside) and not regained(handbell) toward keep
+  Objective bell_within when knows(party, bell_taken) and been(party, outside) and not regained(handbell) toward handbell, keep
     "The stolen bell is somewhere in the hobs' hold at {outside}, where bells hang on the walls with their clappers torn out.".
   // Got back, it belongs over the well it was taken from; hung there, what people said of it is old news.
   Objective bell_home when regained(handbell) and not hung(handbell) toward chapel

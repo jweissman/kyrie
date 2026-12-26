@@ -66,6 +66,18 @@ describe('an aim beyond the company as it stands', () => {
     await t.play('To the barrow\'s mouth');
     expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
   }, 30000);
+  // Where the nearest way there goes past what is beyond it and another does not, that is all that is said: "Nothing
+  // more of the barrow is open" had stood before it, each the other's denial (OR-11785, at the workings' spring).
+  it('says of a room come to round what is beyond the company only that it is to be seen', async () => {
+    const t = await met(`Place robing "the robing-room" is room within barrow indoors.
+      Place crypt "the crypt" is room within barrow indoors.
+      Passage arch "the low arch" is door between mouth and robing. Passage steps "the steps" is stair between hall and crypt.
+      Passage drift "a drift" is path between robing and crypt taking 30 minutes. Relation emptied(group).
+      Objective empty when not emptied(party) toward barrow "Go through the barrow.".`);
+    await t.follow('empty').play('To the robing-room', 'To the barrow\'s mouth');
+    expect(gold(t)).toEqual(['To the robing-room']);
+    expect(t.glance.continuance?.said).toBe('There is more of the barrow to be seen first.');
+  }, 30000);
   it('leads to no room past what is beyond the company, and to whoever would come before any', async () => {
     const past = `Place crypt "the crypt" is room within barrow indoors. Passage steps "the steps" is stair between hall and crypt.`;
     expect(gold(await met(`${past} ${ask}`))).toEqual(['Resolve to ask at the smithy']);

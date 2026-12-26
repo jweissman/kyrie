@@ -216,15 +216,13 @@ export class AimLeading {
     // back-stone), and the rooms beyond are still to be gone to. One shut with nothing there to open it by (water to
     // the gallery's roof) only where no other is left: the gold had gone down to the drowned stair's foot for it, and
     // up again for a room it could go to, over and over (owner10's commoner).
-    const over = { able: true, barred: true, ...inside ? { area: site } : {} };
+    const over = { able: true, barred: true, ...inside ? { area: site } : {}, shut: this.sealed.bind(this, campaign) };
     for (let tries = 0; tries < 8; tries++) {
-      const near = KnownWays.way(campaign, here, id => !been.has(id) && !read.has(id)
-        && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
-      const room = near?.legs.at(-1)?.to;
       // Round a way shut, where there is one open: a level's known way, shut since something changed on it, had left
       // the forecourt with nothing to go on by, the passage beside it open (s0, the repetition census).
-      const round = near?.legs.some(l => this.sealed(campaign, l)) ? KnownWays.way(campaign, here, id => id === room,
-        { ...over, barred: false }) : undefined, way = round ?? near;
+      const way = KnownWays.round(campaign, here, id => !been.has(id) && !read.has(id)
+        && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
+      const room = way?.legs.at(-1)?.to;
       if (!way || !room) { break; }
       const legs = way.legs.map(l => l.to), all = [here, ...legs];
       // Down a drop there is no coming back by, only where nothing else is left (Stranded.on): at the head of the ore

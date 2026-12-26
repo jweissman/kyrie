@@ -199,6 +199,18 @@ export class KnownWays {
     const tree = this.tree(campaign, from, over), at = tree.order.find(id => id !== from && to(id));
     return at === undefined ? undefined : tree.best.get(at);
   }
+  // The same, round what shuts it for good (shut) where there is a way round to that place: by no way barred, or else
+  // by open ways alone, for one held by dwellers is no barred way. With the cage of a mine's shaft down and a band at
+  // it, the haulage under it, been in by the ore pass, had been out of reach from the level over it, and the rest of
+  // the mine with it, the page saying that the aim was here (OR-11785).
+  static round(campaign: CampaignView, from: string, to: (id: string) => boolean,
+    { shut, ...over }: Over & { shut: (leg: Leg) => boolean }): Way | undefined {
+    const near = this.way(campaign, from, to, over), place = near?.legs.at(-1)?.to;
+    if (!near?.legs.some(shut)) { return near; }
+    const [open, clear] = [false, true].map(all => this.way(campaign, from, id => id === place,
+      { ...over, barred: false, ...all ? { clear: true } : {} }));
+    return [open, clear].find(w => w && !w.legs.some(shut)) ?? open ?? near;
+  }
   // Whether the places an aim's next step is about lie across the hex before the map of the land is had, so that no
   // client draws a way there (DoableJourneys.undrawn, OR-7280).
   static across(campaign: CampaignView, screen: Pick<Screen, 'place' | 'surfaces' | 'region'>, next: readonly string[]):

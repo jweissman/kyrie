@@ -95,6 +95,19 @@ describe('gold on through a site\'s rooms been to', () => {
     expect(golden(await at('rat. Numbers 1'))).toEqual([expect.stringMatching(/hall/)]);
     expect(golden(await at('bear. Numbers 3'))).toEqual([]);
   });
+  // Nor is a room past them out of reach where the company has gone round (OR-11785): the cage of a mine's shaft held,
+  // the haulage under it been in by the ore pass, and from the level over it the page said that the aim was here.
+  it('leads round a band that holds the nearer way, by a way that is open', async () => {
+    const t = await Tiny.start(hold().replace('  Company party', `
+  Passage drift "a drift" is path between crack and passage.
+  Person wardens "the wardens" at hall { Role "a band". Species bear. Numbers 3. Temperament territorial. Lair hall.
+    Guards arch.
+    State wardens_holding blocking "The wardens stand across the way.". Warns "They watch you.". Comes "They come at you.". }
+  Initially Assert barsFrom(wardens, hall).
+  Company party`), { horizon: ['probing', 'inhabitants'] });
+    await t.follow('jar').play('To the hall', 'To a spy-crack', 'To the passage', 'To a spy-crack', 'To the hall');
+    expect(golden(t)).toEqual([expect.stringMatching(/crack|passage/)]);
+  });
   // A map's cross at the fallen stones, searched and nothing there: the rest of the woods had led out to their edge,
   // and the edge back to the stones, the place the aim names, seven times over (OR-11102, tazegoze's cleric).
   it('leads out of the room the aim names toward the rest of the site once, not back to it and out again', async () => {
