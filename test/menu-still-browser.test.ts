@@ -17,6 +17,27 @@ class Rows {
       return `${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.width)},${Math.round(r.height)}`;
     }));
   }
+  // Every frame the page draws from here on, kept by the page itself: whether the act was still being taken as it was
+  // drawn (the stage busy), and where its rows stood. Read from outside at a few moments after the press, a page
+  // answered sooner had been held to where the one before it stood.
+  static watched(page: Page): Promise<void> {
+    return page.evaluate(() => {
+      const kept: { busy: boolean; rows: string[] }[] = [];
+      (window as unknown as { drawn: typeof kept }).drawn = kept;
+      const next = () => {
+        kept.push({ busy: !!document.querySelector('.stage[aria-busy="true"], .stage[aria-busy=""]'),
+          rows: [...document.querySelectorAll('.glance [data-menu] .choice-row')].map(e => {
+            const r = e.getBoundingClientRect();
+            return [r.x, r.y, r.width, r.height].map(Math.round).join();
+          }) });
+        if (kept.length < 600) { requestAnimationFrame(next); }
+      };
+      requestAnimationFrame(next);
+    });
+  }
+  static drawn(page: Page): Promise<{ busy: boolean; rows: string[] }[]> {
+    return page.evaluate(() => (window as unknown as { drawn: { busy: boolean; rows: string[] }[] }).drawn);
+  }
 }
 
 describe.skipIf(!process.env.KYRIE_BROWSER)('the menu while an act is taken', () => {
@@ -39,13 +60,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the menu while an act is taken', ()
       const row = page.locator('.glance [data-menu] .choice-row[data-act^="origin__cart"]').first();
       expect(await row.count()).toBe(1);
       const before = await Rows.boxes(page), b = (await row.boundingBox())!;
+      await Rows.watched(page);
       await page.mouse.move(b.x + 40, b.y + b.height / 2); await page.mouse.down();
       await page.mouse.up();
-      const during: string[][] = [];
-      for (let i = 0; i < 20 && !await page.locator('.stage[aria-busy]').count(); i++) { await page.waitForTimeout(10); }
-      for (let i = 0; i < 5; i++) { during.push(await Rows.boxes(page)); await page.waitForTimeout(15); }
-      for (const now of during.filter(x => x.length === before.length)) { expect(now).toEqual(before); }
       await d.settle();
+      const taken = (await Rows.drawn(page)).filter(x => x.busy);
+      expect(taken.length).toBeGreaterThan(0);
+      for (const { rows } of taken) { expect(rows).toEqual(before); }
       expect(errors).toEqual([]);
       await page.close();
     }, 240000);
