@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Bumping at Fendley",
+  "pitch": {
+    "heading": "The Bumping at Fendley",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "bounds",
+      "bundle": "../adventures/bounds/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

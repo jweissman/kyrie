@@ -1,0 +1,56 @@
+{
+  "arrive": [
+    "^To Fendley green"
+  ],
+  "quiet": [
+    "^To Fendley green",
+    "^Ask Osmund to bump you",
+    "^Ask Mabyn what she",
+    "^Tell Mabyn you were bumped",
+    "^Ask Mabyn what her grandfather",
+    "^Ask Mabyn to let you carry",
+    "^To the ford",
+    "^Give Sibba the wand",
+    "^Wait an hour",
+    "^Wait an hour",
+    "^Wait an hour",
+    "^Wait an hour",
+    "^Wait an hour"
+  ],
+  "well": [
+    "^To Fendley green",
+    "^Ask Hob about being bumped",
+    "^To the Salers",
+    "^Into the Salers",
+    "^Ask Hester if she was bumped",
+    "^Out",
+    "^To the mill",
+    "^To the culvert",
+    "^Dig where the garlic",
+    "^To the elder",
+    "^Wait an hour",
+    "^Tell Dorrit",
+    "^To the ford",
+    "^Wait an hour",
+    "^Wait an hour",
+    "^Say before both"
+  ],
+  "bout": [
+    "^To Fendley green",
+    "^To the ford",
+    "^Wait an hour",
+    "^Wait an hour",
+    "^Wait an hour",
+    "^Wait an hour",
+    "^Wait an hour"
+  ],
+  "lapse": [
+    "^To Fendley green",
+    "^To the ford",
+    "^Wait an hour",
+    "^Wait an hour",
+    "^Wait an hour",
+    "^Wait an hour",
+    "^Wait an hour"
+  ]
+}

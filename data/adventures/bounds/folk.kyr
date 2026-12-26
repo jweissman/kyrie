@@ -1,0 +1,11 @@
+Module bounds "The Bumping at Fendley" {
+  Objective step_off when hour(clock) < 9 and not bumped(party) toward green "The Bounds step off from the Cross on Fendley green at nine. The Rector wants a stranger who can follow a map, and the Cross knows how to meet one.".
+  Objective find_kneeler when knows(party, tobias_dead) and not knows(party, tobias_moved) and not resolved(party) toward culvert_corner "The book says the Kneeler stands by the elder. Nobody under fifty has been bumped on a stone that knows them, and those over fifty remember it differently. Find where it was.".
+  Objective wand_for_sibba when holding(party, ud_wand) and not sibbaTold(party) and not resolved(party) toward ford "Tobias Undler's wand was cut for Sibba Atery. Take it to the Halfway stone at the ford.".
+  Objective settle_line when atFord(party) and not resolved(party) toward ford "Fendley and Warsh stand on either bank of the brook. Settle where the line runs before dusk.".
+  Milestone bm_cross "was bumped on the churchyard cross" worth 20 when bumped(party).
+  Milestone bm_mabyn "was told what Tobias Undler did seven years ago" worth 60 when knows(party, tobias_moved).
+  Milestone bm_dug "uncovered the buried Kneeler" worth 80 when dug(party).
+  Milestone bm_sibba "gave Sibba Atery the wand and the message" worth 80 when sibbaTold(party).
+  Milestone bm_line "settled the line at the ford" worth 150 when resolved(party).
+}
