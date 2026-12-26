@@ -2578,6 +2578,29 @@ Compare each SRD wizard title with the arcane book. Count a shared spell when th
 learn it at the listed level. Prove the cast and record the limits of each adaptation.
 Source: asks/2026-12-25-arcane-migration.md. Adds to: DR-179. Capability: I-play/spellcasting.feature.
 
+### DR-437 · A country can be opened by whoever asks, and moved on by itself; the first of it is a proof and one round trip fewer · 2026-12-26 · active
+
+"I'd make the world independently openable and advanceable": a generator, a test, an authoring tool and a campaign open the same country, ask the same question and get the same answer. The line is drawn between a prepared world (silver, DR-114) and a running one (gold), and a client goes on being given only what its player knows. The lead's calls, which can be taken back:
+
+- **Already done since the review was written:** its toll standing in a country that is not all made (OR-11295), and the warrior's page that led nowhere (OR-11106). What is left of its second step is the toll moved on with nobody playing (OR-11898).
+- **In beta, only what makes a start cheaper or says where its time goes:** the stories placed before the country's texts are written (OR-11296, raised to P2 and next for a helper), since a start is the one exit condition of speed unmet; and the opening of a country timed apart from its making and from its first page (OR-11899).
+- **One small spec now:** the same inn, store and tolled road opened from typed values and from Kyr (OR-11897). It says how much is independent already, and costs no engine.
+- **In gamma, in the review's order:** the watch that passes unplayed, two rooms joined by a proposal (OR-11006), then whether `kyr-world` is a package. The trade: no package is cut in beta for a boundary only one caller uses.
+- **The sixth step is the game's own work already:** a choice that has changed a price, a way or a friend by the second homecoming (OR-11670).
+Source: asks/2026-12-26-openable-world.md. Adds to: DR-114, DR-403, DR-414. Capability: VI-platform/startup.feature.
+
+### DR-438 · Virtues in five colours are tried in a laboratory first, by what blows and guards do and never by a colour's bonus · 2026-12-26 · active
+
+"It could be a fun experiment to run?" It is run, small, and outside the game. The owner's table was reckoned by hand first: all ten matchups fall as the paper says, and two of them (Green over Gold, 18 to 16; Gold over Violet, 10 to 8) hang on two points of harm in twenty-four. The lead's calls, which can be taken back:
+
+- **The order of proof:** each blow and guard of the table through the game's own resolution, the three-colour ring and then the five (OR-11940); then the same with real characters, one virtue changed between two readings (OR-11941); only then several virtues of a colour (OR-11942) and the standing suite over callings and levels (OR-11943).
+- **No table of winners anywhere.** A colour's advantage is read from fights, as a tendency with its margin, and a ring that does not hold is reported as not holding.
+- **It uses what there is:** `scripts/balance/duels.ts` already fights every pair and finds the rings; the forecasts and the yard are the ordinary engine. What the rules cannot yet say (a cap on a blow, a limited parry, harm put off) is listed, and a general form is added only where the laboratory needs it.
+- **Nothing reaches a player from it** (DR-234), and no colour of it is the Atlas's until it is a rule of the game: an indicator says why a row matters (DR-031), never what a virtue is.
+- **It holds up nothing in beta:** one helper, and it stops at the ring of five and one pair of real characters. Virtues as a part of a character, and their kinship with the five resources (OR-11944), are gamma's.
+- **"Generosity through simulation"** is gamma's preparation: the domains there are, what can be done in each, and the few additions that would unlock most (OR-11945).
+Source: asks/2026-12-26-virtue-tournament.md. Adds to: DR-431. Capability: I-play/fights.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
