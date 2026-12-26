@@ -24,7 +24,7 @@ export class ProcessAhead {
   // Ended by time alone; none where an act that waits for no day would end it too (a gate to be mended before the
   // spring tide: the tide is no day to wait for).
   private static alone(at: ProcessSource, ends: Ends): number | undefined {
-    return ends.dated ? ClockAhead.first(at, ends.of.filter(p => ClockAhead.turns(at.module, p))) : undefined;
+    return ends.dated ? ClockAhead.first(at, ends.of.filter(p => ClockAhead.turns(at, p))) : undefined;
   }
   // An act that would end it, or bring its end nearer, done where the company stands but for the hour; never for
   // someone who is not there yet, whose hours the company may not know.
@@ -36,7 +36,7 @@ export class ProcessAhead {
       const as = ModuleWriter.conditionCalls(a.requires, c => ({ ...c,
         args: c.args.map(x => (x === who ? party : x === site ? here : x)) }));
       const not = ProcessNeeds.conjuncts(as).filter(p => !at.world.test(p));
-      const hour = not.every(p => ClockAhead.turns(at.module, p) && !ProcessNeeds.reads(p).some(c => c.name === 'at'));
+      const hour = not.every(p => ClockAhead.turns(at, p) && !ProcessNeeds.reads(p).some(c => c.name === 'at'));
       return not.length && hour ? [{ as, not }] : [];
     });
     const hours = asked.flatMap(({ as, not }) => ClockAhead.first(at, [as], not) ?? []);
