@@ -23,7 +23,7 @@ export class RegionNews {
   static of(region: Region, s: Settlement, teller = ''): Record<string, string> {
     const i = region.settlements.indexOf(s), f = Foundings.of(region, i), told = this.told.get(region);
     const kind = (tables.gossip as Record<string, string[]>)[f.kind] ?? tables.gossip.farm, key = `${teller}:${s.id}`;
-    const order = new Draw(`${s.id}:${teller}:gossip`).shuffle([...kind]), used = new Set(told?.values());
+    const order = new Draw(`${RegionKey.town(region, s)}:${teller}:gossip`).shuffle([...kind]), used = new Set(told?.values());
     const gossip = told?.get(key) ?? order.find(line => !used.has(line)) ?? order[0]!;
     told?.set(key, gossip);
     return { from: s.name, life: SettlementScenes.life(region, i) ?? '', gossip };
@@ -51,7 +51,7 @@ export class RegionNews {
   // What someone of the place has heard of a neighbour, in the travellers' words, but not as come from it that morning.
   static heard(region: Region, near: Settlement, who: { name: string; pronoun: string; key: string }): string {
     const told = tables.news.filter(t => !/this morning/.test(t)), words = this.of(region, near, who.key);
-    const text = new Draw(`${who.key}:news`).pick(told).replace(/\{Name\}/g, who.name)
+    const text = new Draw(`${RegionKey.of(region)}:${who.key}:news`).pick(told).replace(/\{Name\}/g, who.name)
       .replace(/\{(from|life|gossip)\}/g, (m, k: string) => words[k] ?? m);
     return VoiceWords.render(text, { pronoun: who.pronoun });
   }
