@@ -84,4 +84,14 @@ describe('a bar on the aim\'s way', () => {
     await t.play('To the pillared hall');
     expect(t.gold.map(a => a.label)).toEqual(['To the spring-head']);
   });
+  // An ear laid to it is let go as the company leaves (probing's listened_again), which is no change of the bar: from
+  // the portcullis of Blackgate the gold went straight back in, twice, and then the page led nowhere (OR-11708).
+  it('stands when what was listened at is gone from, and is not led straight back to', async () => {
+    const ear = springs.replace('Thing water "black water" on arch is scenery {', '$& Tries listening.');
+    const t = (await Tiny.start(ear, { horizon: [...horizon] })).follow('sought');
+    await t.play('Into Palelake', 'To the pillared hall', 'To the wheel-room', 'To the pillared hall', 'Listen at it');
+    await t.play('To the long stair');
+    expect([t.gold.map(a => a.label), t.glance.continuance?.said]).toEqual([[],
+      'Black water still bars the way at the pillared hall, and nothing has opened it yet.']);
+  });
 });
