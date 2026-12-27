@@ -62,8 +62,7 @@ export class PartyAside {
     const foot = OpeningPages.foot(!!frame && !frame.ending, !!frame);
     if (!frame) { return { id: 'aside', name: this.named, members: [], followers: [], facts: [], foot }; }
     const screen = frame.screen, fight = frame.combat?.outcome ? undefined : frame.combat;
-    // Nothing is opened from it in a fight, nor once the life is over and its end is told.
-    const shut = !!fight || (!frame.combat && (!!frame.ending || !screen.running)), aim = this.aim(screen, shut);
+    const shut = this.shut(frame), aim = this.aim(screen, shut);
     return { id: 'aside', name: this.named, when: this.when(screen),
       members: screen.party.map(m => this.member(m, shut, fight)), followers: this.followers(screen),
       facts: this.facts(screen),
@@ -71,9 +70,19 @@ export class PartyAside {
   }
   // The map of the land is opened from the hex it holds, and opening it changes no row of the page (DR-409).
   private static hex(screen: Screen, drawn: HexDrawn, shut: boolean): AsideHex {
-    const map = !shut && !screen.dark && !!screen.region?.land && Surfaces.has(screen, 'the_map');
     return { drawn, name: Words.upper(drawn.name), said: this.known(drawn),
-      ...map ? { opens: { id: 'aside:map', label: 'The map of the land', tone: 'company', command: 'view:map' } } : {} };
+      ...this.mapped(screen, shut) ? { opens: { id: 'aside:map', label: 'The map of the land', tone: 'company',
+        command: 'view:map' } } : {} };
+  }
+  private static mapped(screen: Screen, shut: boolean): boolean {
+    return !shut && !screen.dark && !!screen.region?.land && Surfaces.has(screen, 'the_map');
+  }
+  // Whether the map will be opened from the hex, before the hex has come: its room is kept a line taller for it.
+  static awaits(frame: Asided): boolean { return this.mapped(frame.screen, this.shut(frame)); }
+  // Nothing is opened from it in a fight, nor once the life is over and its end is told.
+  private static shut(frame: Asided): boolean {
+    const fight = !!frame.combat && !frame.combat.outcome;
+    return fight || (!frame.combat && (!!frame.ending || !frame.screen.running));
   }
   // Whoever the page has as with the company and as no member of it (ScreenModel.along, Portraits.joined), alive.
   private static followers(screen: Screen): AsideFollower[] {

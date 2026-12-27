@@ -54,18 +54,18 @@ export class HeldPress {
     return { 'data-press': 'hold', ...holding ? { 'data-holding': true } : {},
       ...committed ? { 'data-committed': true, 'data-taken': true, 'aria-busy': true } : {},
       style: { '--hold': `${ms}ms` } as CSSProperties,
-      onPointerDown: (e: PointerEvent) => { if (e.button === 0) { m.down(e.clientX, e.clientY, e.pointerId); } },
+      onPointerDown: (e: PointerEvent) => { if (e.button === 0) { m.down(e.clientX, e.clientY, e.pointerId, e.timeStamp); } },
       onPointerMove: (e: PointerEvent) => m.move(e.clientX, e.clientY, e.pointerId),
-      onPointerUp: (e: PointerEvent) => { PressTwice.heard(e.timeStamp); m.up(e.pointerId); },
+      onPointerUp: (e: PointerEvent) => { PressTwice.heard(e.timeStamp); m.up(e.pointerId, e.timeStamp); },
       onPointerCancel: (e: PointerEvent) => m.leave(e.pointerId),
       onPointerLeave: (e: PointerEvent) => m.leave(e.pointerId),
       onKeyDown: (e: KeyboardEvent) => {
         if (e.key !== 'Enter' && e.key !== ' ') { return; }
         e.preventDefault();
-        if (!e.repeat) { m.down(0, 0, 'key'); }
+        if (!e.repeat) { m.down(0, 0, 'key', e.timeStamp); }
       },
       onKeyUp: (e: KeyboardEvent) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); PressTwice.heard(e.timeStamp); m.up('key'); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); PressTwice.heard(e.timeStamp); m.up('key', e.timeStamp); }
       },
       onBlur: () => m.blur(document.hasFocus()),
       onClick: (e: { timeStamp: number }) => { PressTwice.heard(e.timeStamp); m.clicked(); },

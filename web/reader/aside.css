@@ -91,6 +91,7 @@
    own edges gone into the dark; what is on it named small. No drag or wheel is its: a finger on it scrolls the aside. */
 .aside-hex { --hex-h: clamp(224px, 30vh, 268px); margin: 0; display: grid; gap: 6px; justify-items: center; }
 .aside-hex.awaited:not(.told) { font: var(--type-note); height: calc(var(--hex-h) + 6px + 1lh); }
+.aside-hex.awaited.mapped:not(.told) { height: calc(var(--hex-h) + 8px + 2lh); }
 .aside-hex .field-land.board.near { position: relative; inset: auto; box-sizing: border-box;
   height: var(--hex-h);
   width: calc(100% + 48px); touch-action: pan-y; overflow: hidden; }

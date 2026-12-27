@@ -3,6 +3,9 @@
 // a finger, the mouse and the keys (Enter or Space held down, let up). A click with no press before it (a digit's, an
 // assistive technology's activation) reads it, as a tap does. It decides nothing of the game's: what reading and taking
 // do are its control's, and the engine's.
+// How long it was held is the hand's own time, by the browser's stamp on each event (at), and not only the timer's: on
+// a page busy with something else (a map being drawn, on a slow machine) the finger's lifting is heard before a timer
+// that was due long since, and a row held twice its time had been read as a tap, and nothing done (OR-12273).
 // Kept apart from the page (no DOM, no React) so that a spec can hold it to its contract by a clock of its own.
 export interface HoldClock { set: (go: () => void, ms: number) => number; clear: (id: number) => void }
 // commit: held to its time, the fill kept full and the control committed before it is taken: the hold's progress is
@@ -16,6 +19,7 @@ export class PressHold {
   // A press made, whose click (the browser's, after it) is its own and not a second act.
   private pressed = false;
   private source: number | 'key' = 0;
+  private since?: number;
   constructor(private readonly ms: number, private readonly ends: HoldEnds,
     private readonly clock: HoldClock = PressHold.window) {}
   static readonly window: HoldClock = { set: PressHold.later, clear: PressHold.clear };
@@ -23,13 +27,19 @@ export class PressHold {
   static clear(id: number) { window.clearTimeout(id); }
   get holding(): boolean { return this.timer !== undefined; }
   // key: held by the keys, which make no click after (the page keeps Enter's and Space's from making one).
-  down(x = 0, y = 0, source: number | 'key' = 0) {
+  down(x = 0, y = 0, source: number | 'key' = 0, at?: number) {
     if (this.timer !== undefined) { return; }
     this.pressed = source !== 'key';
     this.source = source;
     this.from = [x, y];
+    this.since = at;
     this.ends.holding(true);
-    this.timer = this.clock.set(() => { this.timer = undefined; this.ends.commit(); this.ends.take(); }, this.ms);
+    this.timer = this.clock.set(() => this.took(), this.ms);
+  }
+  private took() {
+    this.clock.clear(this.timer!);
+    this.timer = undefined;
+    this.ends.commit(); this.ends.take();
   }
   // Focus can move while a finger stays down (WebKit on creation, OR-10336). Only the initiating
   // pointer can release that hold. Losing the window or removing the control cancels any hold.
@@ -41,9 +51,11 @@ export class PressHold {
     if (this.source !== pointer || this.timer === undefined) { return; }
     if (Math.hypot(x - this.from[0], y - this.from[1]) > PressHold.slop) { this.cancel(); }
   }
-  // Let go: before its time a tap, which reads; after it, nothing more (it was taken).
-  up(source: number | 'key' = 0) {
+  // Let go: before its time a tap, which reads; after it, nothing more (it was taken), or, its timer not yet heard,
+  // taken now. Moved off meanwhile, it was cancelled by the move, which is heard before this.
+  up(source: number | 'key' = 0, at?: number) {
     if (this.source !== source || this.timer === undefined) { return; }
+    if (at !== undefined && this.since !== undefined && at - this.since >= this.ms) { this.took(); return; }
     this.stop();
     this.ends.read();
   }
