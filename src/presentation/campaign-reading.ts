@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { type Operator, WorldReads, EntityIndex } from 'kyr-lang';
 import { ReadoutReads } from '../campaign/readout-reads';
+import { Membership } from '../campaign/membership';
 import type { Creature } from '../creature';
 import { Roles } from '../ports/roles';
 
@@ -96,12 +97,11 @@ export class CampaignReading {
   static pronoun(campaign: CampaignView, member: string): string | undefined {
     const world = campaign.world, company = campaign.playerActor;
     if (!world.relates('pronouns')) { return undefined; }
-    const joined = world.relates('joinedAs') ? world.one('joinedAs', member) : undefined;
+    const own = Membership.pronouns(world, member), joined = world.relates('joinedAs') && world.one('joinedAs', member);
     const first = company && ReadoutReads.inhabitants(campaign, company)?.[0];
     const began = !joined && !!first
       && EntityIndex.of(campaign.module.entities).byId.get(member)?.creatureId === first;
-    return (world.one('pronouns', member) ?? (joined ? world.one('pronouns', joined) : undefined)
-      ?? (began ? world.one('pronouns', company!) : undefined))?.replace(/^pron_/, '');
+    return own ?? (began ? Membership.pronouns(world, company!) : undefined);
   }
   // Whether the campaign still stands as this reading read it (its world and parts the same): a reading kept past a
   // command (Commanded.projection) is read only while it does (ScreenModel.of).

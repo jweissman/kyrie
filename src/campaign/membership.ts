@@ -19,6 +19,11 @@ export class Membership {
   static references(world: World, group: string): string[] {
     return [...world.relatedTo('memberOf', group), ...world.relatedTo('joinedAs', group)].map(f => f.args[0]!);
   }
+  // The pronouns somebody goes by: their own, or, one of the company, those of whoever they were before they joined it.
+  static pronouns(world: World, who: string): string | undefined {
+    const joined = world.relates('joinedAs') ? world.one('joinedAs', who) : undefined;
+    return (world.one('pronouns', who) ?? (joined && world.one('pronouns', joined)))?.replace(/^pron_/, '');
+  }
   // The state as a command's checkpoint keeps it, apart from its world: copied, but for the lists of who is in each
   // group, which are replaced whenever who is in it changes (as here), never changed where they lie, so only their
   // record is copied. Copied whole, they were most of a checkpoint, some 0.26 ms an act (OR-9142).
