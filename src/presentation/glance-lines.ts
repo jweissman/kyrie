@@ -69,7 +69,9 @@ export class GlanceLines {
       ? this.contents(campaign, screen, { defs, told: [sight?.id, life?.id, life?.subject], charge }) : undefined;
     const lines = { ...sight ? { sight } : {}, ...said ? { life: said } : {}, ...contents ? { contents } : {} };
     const told = at.spent === undefined ? lines : this.within(screen, lines, at.spent, this.def(defs, life?.id ?? ''));
-    const armed = told.sight && !back ? this.armed(campaign, screen, defs) : [];
+    // Beside a danger that has just turned on the company, a trap waits for a look (the mill's yard, its captain's axe
+    // out: test/small/mill-page-words).
+    const armed = told.sight && !back && !life?.danger ? this.armed(campaign, screen, defs) : [];
     if (armed.length) { told.sight = { ...told.sight!, text: [told.sight!.text, ...armed].join(' ') }; }
     return { ...told, changed, pointed, ...life?.subject ? { lived: life.subject } : {} };
   }
@@ -133,8 +135,18 @@ export class GlanceLines {
   // What a trap that would hurt the company as it stands says of itself, whole, after the place's own sentence: see
   // Narrator.paragraphs (OR-12442).
   private static armed(campaign: CampaignView, screen: Screen, defs: Map<string, Observation>): string[] {
-    const traps = CompanySenses.traps(campaign);
-    return screen.observed.filter(o => traps.get(this.def(defs, o.id)?.about ?? '')).map(o => this.curl(FictionalTime.prose(o.text)));
+    const signs = this.signs(screen.observed, defs, CompanySenses.traps(campaign));
+    return screen.observed.filter(o => signs.has(o.id)).map(o => this.curl(FictionalTime.prose(o.text)));
+  }
+  // The lines here that are such a trap's own sign: neither why a row of it is shut ("It wants a rope.", a feature),
+  // nor one the place's own words open with, as its author has it told.
+  static signs(lines: readonly { id: string; text: string }[], defs: Map<string, Observation>,
+    traps: ReadonlyMap<string, boolean>): Set<string> {
+    const told = new Set(lines.filter(l => !this.def(defs, l.id)?.about).flatMap(l => this.sentences(l.text)));
+    return new Set(lines.filter(l => {
+      const def = this.def(defs, l.id);
+      return !!def?.about && def.aspect !== 'feature' && traps.get(def.about) && !told.has(this.sentences(l.text)[0]!);
+    }).map(l => l.id));
   }
   // The reading a place newly lit is told by, where the act told lit it.
   static lighting(campaign: CampaignView, screen: Screen, told: { feedback: { lit?: true } } | undefined,

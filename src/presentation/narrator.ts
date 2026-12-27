@@ -310,6 +310,7 @@ export class Narrator {
   private static paragraphs(lines: { id: string; text: string }[], defs: Map<string, Observation>,
     certain: ReadonlySet<string> = new Set(), traps?: ReadonlyMap<string, boolean>): { text: string; parts: Part[] }[] {
     const out: { text: string; from: string; parts: Part[] }[] = [];
+    const signs = traps && GlanceLines.signs(lines, defs, traps);
     for (const line of lines) {
       const def = Narrator.def(defs, line.id), text = FictionalTime.prose(line.text);
       const runs = !certain.has(line.id)
@@ -318,7 +319,7 @@ export class Narrator {
       const prior = out.at(-1);
       const part = { text, ...def?.teaches ? { teaches: def.teaches } : {},
         ...def?.aspect ? { aspect: def.aspect } : {},
-        ...def?.about && traps?.get(def.about) ? { asked: true as const } : {} };
+        ...signs?.has(line.id) ? { asked: true as const } : {} };
       if (prior && from && prior.from === from) { prior.text = `${prior.text} ${text}`; prior.parts.push(part); }
       else { out.push({ text, from, parts: [part] }); }
     }
