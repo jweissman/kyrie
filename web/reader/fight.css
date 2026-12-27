@@ -258,6 +258,9 @@
   /* Ended, the hand is one row (the way on): the telling takes the room the hand's rows had, so that the last blows
      and how it ended stand in view together (the owner's playtest, 13 December, OR-8422). */
   :root .fight.layout-field.fight.ended { --tell-h: clamp(10rem, calc(var(--frame-h) - var(--safe-b) - 21rem), 33rem); }
+  /* A rehearsal's end has three ways on, and room for them (DR-482). */
+  :root .fight.layout-field.fight.ended:has(.hand-menu > :nth-child(3)) {
+    --tell-h: clamp(10rem, calc(var(--frame-h) - var(--safe-b) - 21rem - 2 * (var(--choice-h) + 8px)), 33rem); }
   :root .fight.layout-field > .slot > .status { padding-right: 10px; }
   :root .fight.layout-field > .slot > .side.ours, :root .fight.layout-field .sides > .field { grid-row: 1 / -1;
     min-height: 0; overflow-y: auto; margin: 0; padding: var(--safe-t) 0 var(--safe-b); }

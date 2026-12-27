@@ -93,12 +93,7 @@ export class CommandCoordinator {
     await open.timed('execute', () => campaign.executeAsync(act, async battle => {
       // What fighters said in the fights before is not said again in this one (see Barks).
       battle.heard(Barks.before([...campaign.history.flatMap(e => e.voiced ?? []), ...barked]));
-      while (!battle.state.outcome) {
-        const actor = battle.state.combatants.find(f => f.id === battle.state.actor)!;
-        const player = battle.playerControls(actor.id);
-        if (player) { combat.push(await CompanyFight.play(battle, hands.fight, hands.kept)); }
-        else { battle.step(battle.chosen()); }
-      }
+      await CompanyFight.through(battle, hands.fight, hands.kept, combat);
       barked.push(...CombatTelling.barks(battle.events, battle.state)); fights.push(battle);
     }));
     open.reach('executed');

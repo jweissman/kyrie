@@ -4,6 +4,7 @@ import type { Transcript } from '../session/play-session';
 import type { Repeat } from '../presentation/press';
 import type { Atmosphere } from '../presentation/atmosphere';
 import type { CombatScreen, Screen } from '../presentation/screen-types';
+import type { DreamPage } from '../presentation/rehearsal-view';
 import type { Exchange, Leaf } from '../presentation/narrator';
 import type { Memorial } from '../memorial';
 import type { Question } from '../frame/talk-question';
@@ -223,6 +224,9 @@ export interface Frame {
   atmosphere?: Atmosphere;
   // The episode of the serial the act just done put on (Serials.shown, DR-393), which the client opens.
   serial?: string;
+  // The company gathered to rehearse a fight, or the foes it can bring to mind (EngineRehearsal): a frame that has it
+  // is read on the company's page. The rehearsal itself is a fight like any other (combat).
+  rehearsal?: 'ready' | DreamPage;
 }
 
 export type Request =
@@ -301,7 +305,10 @@ export type Request =
   | { kind: 'story' }
   // The receipts of the commands done in the game in play (MT-24), for automation (OR-91's evidence).
   | { kind: 'receipts' }
-  | { kind: 'rehearsal'; move: string; bout?: number; revision?: number }
+  // A fight rehearsed (DR-482): the foes that can be brought to mind (memories), one of them fought (foe:<id>), or the
+  // company again (company). Its fight is asked turn by turn as any other's is, by frames; the answer is the frame
+  // after it.
+  | { kind: 'rehearsal'; move: string }
   // Whether the page kept the world it was sent (see the saved message): until it says so, the world is sent again.
   | { kind: 'kept'; key: string; ok: boolean }
   // What a developer needs to reproduce what is seen (the oracle, OR-1151): an OracleReport.

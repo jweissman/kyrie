@@ -1283,9 +1283,44 @@ Feature: Fights that cost
       in the terminal; the campaign is the same before and after, byte for byte, won, lost or fled, but for the dream's
       lesson; the end offers it again, another opponent, or the way back; the rehearsal's own page and its timer are gone |
       the owner, 27 December (asks/2026-12-27-combat-screen-and-rehearsal.md, DR-482)
-    How: the mirror glass hands CompanyMirror's battle to the ordinary controller already (Campaign.carried, reflection)
-    Status: open (27 Dec)
+    Spec: test/small/rehearsal-fight.test.ts
+    In: a rehearsal
+    Test: leaves the campaign as it was, byte for byte, fled, won and lost, but for the lesson of a first bout
+    Status: closed (27 Dec, rehearse-1227): a foe met or heard of is chosen from the list and its fight begins at once, on
+      its own threshold (Engage, Flee, Fight by rounds). CompanyMirror's battle of copies goes to the host's one controller
+      (EngineRehearsal, CompanyFight.through), so the page, the hand, the clock, the orders, the flight and the end are the
+      fight's own, in both dresses. The page says "A rehearsal" where a fight says its place, and opens by saying the
+      company brings the foe to mind. The campaign is the same before and after, byte for byte, won, lost or fled, but for
+      the dream's lesson of a first bout won or lost; there is no captivity, death or ending of one lost, and a game saved,
+      kept or left in the middle of it is the game before it. The end offers it again, another opponent, or the way back.
+      The rehearsal's own page and its timer are gone, and with them the orders chosen beforehand and the foresight that was
+      promised for a rank. In the terminal no rehearsal can be asked for, as none could before: split as OR-12544
     When: M22-beta, Game
+
+  Scenario: A rehearsal opens on the threshold of a fight in the world, with its rows, hand and forecasts
+    Spec: test/small/rehearsal-fight.test.ts
+    In: a rehearsal
+    Test: opens on the threshold of a fight in the world, with its rows, its hand and its forecasts, under its own name
+
+  Scenario: A rehearsal is no part of the game saved, kept or left in the middle of it
+    Spec: test/small/rehearsal-fight.test.ts
+    In: a rehearsal
+    Test: is no part of the game saved, kept or left in the middle of it
+
+  Scenario: A rehearsal is drawn as a fight in both dresses, and its end leads back to the company
+    Spec: test/small/rehearsal-fight.test.ts
+    In: a rehearsal
+    Test: is drawn in both dresses as a fight, says once that it is a rehearsal, and leads back to the company
+
+  @OR-12544 @P3 @direction
+  Scenario: A fight is rehearsed at the terminal too
+    Wanted: The terminal and the runner offer the company gathered, the foes it can bring to mind, and the fight with one of
+      them, by the same rows as the page. They have no page of the company at all, so no foe can be chosen there | split from
+      OR-12540, DR-482
+    How: the rows are the engine's (SheetMenu, DreamBook, RehearsalRows) and the fight is any controller's
+      (CompanyFight.through); what is wanted is the company's pages in src/cli
+    Status: open (27 Dec)
+    When: M22-gamma, Game
 
   @OR-12541 @P1 @requirement
   Scenario: The foes are the picture of a fight's page, from its threshold to its end
@@ -1316,9 +1351,9 @@ Feature: Fights that cost
     When: M22-beta, Game
 
   @OR-11600 @P2 @requirement
-  Scenario: A rehearsal: the same fights fought by the company as it is set up, and nothing of the campaign touched
-    Wanted: Rehearsal is backstage and exclusively automatic: opponents chosen from every creature there is, wherever they are, the company's gear, abilities and roles set beforehand, one fight or many run by the ordinary rules, and no command given in it, not even to the one who plays. It takes no hour, spends nothing, gives no experience, moves no draw of the campaign's, and nothing seen in it is known to the character. Acceptance: one member's gear or role changed, the same set of fights fought again, the difference in how the company did shown, and the campaign's state the same before and after, byte for byte. It serves headless balancing first | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §1)
-    How: extend what is there: Yard.read fights a company up a ladder of foes on the ordinary engine from copies, three seeded trials a rung (src/autoplay/yard.ts), and the forecasts play fights out ahead (DangerSense). Wanted of it: the foes and the count chosen, one member changed between two readings, and the campaign held unchanged by a spec. An early user of OR-8473 (a branch of the state, DR-151); in the world, asking a master to try your arms is OR-6305 and is exercise
+  Scenario: A workshop reading: the same fights fought by the company as it is set up, and nothing of the campaign touched
+    Wanted: An instrument of the workshop, never a page of the player's: the player's rehearsal is a fight they fight themselves (DR-482, OR-12540). Here everything is automatic: opponents chosen from every creature there is, wherever they are, the company's gear, abilities and roles set beforehand, one fight or many run by the ordinary rules, and no command given in it. It takes no hour, spends nothing, gives no experience, moves no draw of the campaign's, and nothing seen in it is known to the character. Acceptance: one member's gear or role changed, the same set of fights fought again, the difference in how the company did shown, and the campaign's state the same before and after, byte for byte. It serves headless balancing first | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §1)
+    How: extend what is there: Yard.read fights a company up a ladder of foes on the ordinary engine from copies, three seeded trials a rung (src/autoplay/yard.ts), and the forecasts play fights out ahead (DangerSense). Wanted of it: the foes and the count chosen, one member changed between two readings, and the campaign held unchanged by a spec (as the player's rehearsal is: test/small/rehearsal-fight). An early user of OR-8473 (a branch of the state, DR-151); in the world, asking a master to try your arms is OR-6305 and is exercise
     Status: open (25 Dec)
     When: M22-gamma, Instruments
 
@@ -1372,12 +1407,12 @@ Feature: Fights that cost
       across callings and in mixed companies, many seeds each, the advantage told as a tendency with its spread; and the
       builds that beat everything, the virtues that do nothing and the triggers that feed themselves are found by it | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
     Status: open (26 Dec)
-    How: after OR-11940 and OR-11941, and on the rehearsal's own reading (OR-11600)
+    How: after OR-11940 and OR-11941, and on the workshop's reading of a company (OR-11600)
     When: M22-gamma, Instruments
 
   @OR-11601 @P3 @direction
-  Scenario: A rehearsal is asked for and read on the character's sheet and the company's
-    Wanted: From the sheet: the fight watched as it goes or its sum read, by standard sets of opponents, so that two readings compare. More than harm done: how often it wins and who lives, harm given and kept off, healing and what was spent, foes' acts broken up, which acts were used and which never, how it does against each kind of foe, each member and the company as a whole | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §1)
+  Scenario: What a company can do is read from many fights, member by member
+    Wanted: A reading of the workshop's, now that a player's rehearsal is one fight, fought by them (DR-482): its sum, by standard sets of opponents, so that two readings compare. More than harm done: how often it wins and who lives, harm given and kept off, healing and what was spent, foes' acts broken up, which acts were used and which never, how it does against each kind of foe, each member and the company as a whole | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §1)
     How: after OR-11600; the measures are read from the fight's own record (CombatEvent), as Yard's tally is, and none is reckoned apart
     Status: open (25 Dec)
     When: M22-gamma, Game

@@ -21,7 +21,7 @@ import { ToldFields } from './told-fields';
 export class DressVerdicts {
   static readonly combat = new ToldFields<CombatScreen>().all({
     both: ['time', 'company', 'whose', 'head', 'grind', 'halted', 'threshold', 'coming', 'foes', 'allies', 'moment',
-      'reckoned', 'known', 'standing', 'order', 'laws', 'exchanges', 'after', 'cost'],
+      'reckoned', 'known', 'standing', 'order', 'laws', 'exchanges', 'after', 'cost', 'onward'],
     'engine: whose turn, how it went and what can be done are said by whose, exchanges and the hand\'s rows':
       ['turn', 'actor', 'actorName', 'ours', 'outcome', 'you', 'round', 'abilities', 'unavailable', 'danger', 'log'],
     'painted only: which of its two layouts to draw; the Spectrum has the one the hint was named for': ['stage', 'layout'],
@@ -70,7 +70,7 @@ export class DressVerdicts {
   });
   static readonly frame = new ToldFields<Frame>().all({
     both: ['title', 'screen', 'entries', 'leaf', 'question', 'combat', 'opening', 'ending', 'travel', 'bound', 'repeat',
-      'atmosphere', 'serial'],
+      'atmosphere', 'serial', 'rehearsal'],
     'engine: read by the oracle, the census and the seasons of the books': ['revision', 'chronicle', 'transcript', 'timing'],
   });
   static readonly question = new ToldFields<Question>().all({

@@ -2717,6 +2717,7 @@
     "test/small/plain-copy.test.ts": 1100,
     "test/small/heads-file.test.ts": 300,
     "test/small/hero-page.test.ts": 1930,
+    "test/small/rehearsal-fight.test.ts": 5000,
     "test/small/sitters.test.ts": 450,
     "test/small/book-openings.test.ts": 1500,
     "test/small/dealer-asks.test.ts": 6000,

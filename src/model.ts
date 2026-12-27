@@ -8,8 +8,10 @@ import type { Equipment } from './item-catalog';
 import type { Daily } from './rules/daily-uses';
 
 export type RememberedFighter = Pick<Fighter, 'raceId' | 'classId' | 'name' | 'level'>;
+// said: as a sentence speaks of it ("the marsh hounds"); called: what each of them is called in the fight, as a band's
+// own are (BandNames: "the wolf"), none where each goes by a name of their own.
 export interface DreamOpponent {
-  id: string; name: string; source: 'Heard of' | 'Faced' | 'Beaten at the glass';
+  id: string; name: string; said: string; called?: string; source: 'Heard of' | 'Faced' | 'Beaten at the glass';
   body?: { raceId: string; classId?: string; level?: number };
   cast?: RememberedFighter[];
 }

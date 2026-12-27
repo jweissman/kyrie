@@ -39,6 +39,13 @@ export class CompanyFight {
     b.step(command);
     return command;
   }
+  // A fight fought to its end, whoever asked for it (a command of the campaign's, a rehearsal): one who plays is asked
+  // at each turn of theirs, and everyone else does as they would. given: what was chosen, in order, for the transcript.
+  static async through(b: Battle, control: (battle: Battle) => Promise<Command>, kept = false, given: Command[] = []) {
+    while (!b.view.outcome) {
+      if (b.playerControls(b.acting)) { given.push(await this.play(b, control, kept)); } else { b.step(b.chosen()); }
+    }
+  }
   get direct(): boolean {
     const { actor, combatants } = this.battle.view;
     // A dominated foe obeys the directing spell for as long as control holds (Battle.playerControls).

@@ -135,32 +135,11 @@
 .company-names { padding-block: 9px 11px !important; border-top: 1px solid #555355; text-align: center; }
 .company-names li { padding-inline: 2px; font: 500 clamp(.94rem, 1.6vw, 1.35rem)/1.18 var(--told); overflow-wrap: anywhere; }
 .company-names small { display: block; margin-top: 3px; color: #d2cdc3; font: 400 .78rem/1.3 var(--do); }
-.rehearsal-intro { margin-top: 1rem; }
-.rehearsal-intro, .trial-exchanges { max-width: 60ch; font: 400 var(--fs-body)/1.4 var(--told); }
-.trial-field header { display: flex; gap: .25rem 1rem; flex-wrap: wrap; align-items: baseline; margin-top: 1rem; }
-.trial-field h2 { font: 400 var(--fs-subtitle)/1.2 var(--told); }
-.trial-field :is(h2,h3,p) { margin: 0; }
-.trial-field .trial-exchanges { margin: .5em 0; }
-.trial-exchanges li:last-child { font-weight: 600; }
-.trial-sides { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,3vw,40px); }
-.trial-sides h3 { font: 600 .8rem/1.5 var(--do); border-bottom: 1px solid var(--edge); }
-.trial-sides li { display: grid; grid-template-columns: 1fr auto; column-gap: 4px; align-items: baseline; padding-top: 5px; }
-.trial-sides [data-ready] span { font-weight: bold; }
-.trial-meter { display: block; grid-column: 1 / -1; height: 4px; margin-block: 3px; background: var(--edge); }
-.trial-meter i { display: block; height: 100%; background: var(--ink); }
-@media (prefers-reduced-motion: no-preference) { .trial-meter i { transition: width .62s linear; } }
-.trial-costs { padding-block: 8px !important; border-block: 1px solid var(--edge); }
+.rehearsal-intro { margin-top: 1rem; max-width: 60ch; font: 400 var(--fs-body)/1.4 var(--told); }
 @container folio (max-width: 540px) {
   .company-plate { --height: 158px; --portrait: 222px; }
-  .trial-sides li { grid-template-columns: 1fr; }
 }
 @media (max-width: 1100px) {
   :root [data-sheet="rehearsal"]:has(.sheet-list) > .sheet-menu { max-height: 48dvh; }
 }
 .company-table[data-dream] .company-plate { --height: 124px; --portrait: 178px; }
-.trial-field .trial-study, .trial-field .trial-sight { margin-block: .7em; font: 500 var(--fs-body)/1.45 var(--told); }
-.trial-field .trial-sides { margin-block: .85rem 1rem; }
-.trial-field [data-ready] .trial-meter { outline: 1px solid var(--ink); outline-offset: 1px; }
-.dream-plate { display: block; width: min(100%, 28rem); height: clamp(100px, 24vh, 225px);
-  object-fit: contain; object-position: left center; margin: .75rem 0; }
-.trial-role { grid-column: 1 / -1; font: 400 .78rem/1.25 var(--do); color: var(--dim); }

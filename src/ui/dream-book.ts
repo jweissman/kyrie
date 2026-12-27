@@ -1,37 +1,39 @@
-import type { BattleState, DreamOpponent } from '../model';
-import { Content } from '../content';
+import type { CombatEvent, DreamOpponent } from '../model';
+import type { Choice } from '../presentation/choice-list';
+import { FightFates } from '../presentation/fight-fates';
+import { Words } from '../presentation/words';
 import { RehearsalRows as R, type DreamPage } from '../presentation/rehearsal-view';
 
+// What a rehearsal says of itself: whom the company can bring to mind, how the fight opens, and what its end leaves.
 export class DreamBook {
+  // Where a rehearsal is fought, said where a fight says its place.
+  static readonly place = 'A rehearsal';
   static rank(xp: number) { return Math.floor((Math.sqrt(8 * xp + 1) - 1) / 2); }
   static study(xp: number) {
     const rank = this.rank(xp), next = (rank + 1) * (rank + 2) / 2;
     return `Oneiromancy ${rank} · ${xp} dream XP · next rank at ${next}`;
   }
-  static foresight(b: BattleState, rank: number): string | undefined {
-    if (b.outcome || !rank) { return; }
-    const seen = new Set(b.order);
-    const lines = [...seen].flatMap(id => {
-      const intent = b.intents?.[id], actor = b.combatants.find(f => f.id === id);
-      if (!intent || !actor || actor.hp <= 0 || actor.team === 'fighters') { return []; }
-      const target = b.combatants.find(f => f.id === intent.target)?.name;
-      const move = Content.ability(intent.ability)?.name ?? intent.ability;
-      return [`${actor.name} intends ${move}${target && target !== actor.name ? ' against ' + target : ''}.`];
-    });
-    return lines.slice(0, rank).join(' ') || undefined;
-  }
-  static page(bout: number, foes: DreamOpponent[], learned: readonly string[], foe?: DreamOpponent): DreamPage {
-    const study = this.study(learned.length);
-    if (foe) {
-      const first = !learned.includes(foe.id);
-      return { kind: 'opponent', bout, revision: 0, title: foe.name, running: false,
-        lines: [foe.source === 'Heard of' ? 'You piece this opponent together from the telling.' : foe.source,
-          first ? 'Finish the bout, win or lose, to earn one dream XP.' : 'You have learned this opponent’s lesson.',
-          study], rows: [...R.orders(), R.row('memories', 'Choose another opponent')] };
-    }
-    return { kind: 'memories', bout, revision: 0, title: 'Remembered opponents', running: false,
-      lines: [study, foes.length ? 'Choose an opponent and an opening order.'
+  static page(foes: readonly DreamOpponent[], learned: readonly string[]): DreamPage {
+    return { title: 'Remembered opponents', list: foes.length,
+      lines: [this.study(learned.length), foes.length
+        ? 'Choose an opponent. The first bout with each, won or lost, earns one dream XP.'
         : 'The company has no opponent to call to mind yet. Ask after creatures in town, or meet one in a fight.'],
-      rows: foes.map(f => R.row('foe:' + f.id, f.name, f.source)), list: foes.length };
+      rows: foes.map(f => R.row('foe:' + f.id, Words.upper(f.name), learned.includes(f.id) ? f.source + ' · lesson learned' : f.source)) };
+  }
+  static opening(foe: DreamOpponent): string {
+    return foe.source === 'Heard of' ? `You piece ${foe.said} together from the telling.` : `You bring ${foe.said} to mind.`;
+  }
+  // The lesson a bout that is over leaves, once, won or lost; none where the company withdrew from it. learn: the
+  // lesson kept, true where it is a new one; learned: how many there are after it.
+  static lesson(events: readonly CombatEvent[], learn: () => boolean, learned: () => number): string[] {
+    const ran = FightFates.ran(events), first = !ran && learn(), xp = learned();
+    return [`${first ? 'Earned 1 dream XP.' : ran ? 'The company withdrew before the lesson was complete.'
+      : 'Lesson already learned.'} ${this.study(xp)}.`,
+    ...first && xp === 3 ? ['A standing glass you have beaten can teach one of you Whim.'] : []];
+  }
+  // The ways on from a bout that is over.
+  static onward(foe: DreamOpponent): Choice[] {
+    return [R.row('foe:' + foe.id, 'Rehearse it again'), R.row('memories', 'Choose another opponent'),
+      R.back('Back to the company')];
   }
 }

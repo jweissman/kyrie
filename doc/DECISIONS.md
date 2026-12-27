@@ -2293,6 +2293,8 @@ Source: asks/2026-12-25-watch-every-press.md. Adds to: DR-428. Capability: IV-ex
 
 ### DR-431 · Rehearsal, exercise, roles, the ensemble and a company's own practices are gamma's, grown from the machinery there is · 2026-12-25 · held
 
+(That a rehearsal is automatic is superseded by DR-482: the player's is a fight they fight. What is said of it here holds for the workshop's reading of a company, OR-11600.)
+
 "The longer-term ambition is to make individuals, companies and institutions develop increasingly distinctive capacities and policies through their activities in the world. Do not establish parallel engines for these systems." And: "Preserve the present stabilization priorities." Beta's order is as it was, which is the same as the five put first here: the first dungeon found, clear confrontations, plain combat with simple autoplay, rewards and recovery that can be read, and an expedition that can be made again.
 
 - **Rehearsal is backstage and touches nothing; exercise is in the world and costs what it gives.** The two are never one: a rehearsal gives no experience and no knowledge (OR-11600, OR-11601), and asking a master to try your arms is exercise (OR-6305, OR-11603).
@@ -2392,8 +2394,8 @@ The party can sit together for a group portrait. Transparent sittings share a gr
 own frames. Rehearsal puts copies of the company against a foe they have met or heard about. Their doubles first
 answer a standing glass, and victory there admits them to rehearsal. A first completed rehearsal against each kind
 earns dream experience in Oneiromancy. Three lessons let one member learn Whims at the beaten glass. Its actions spend the copies'
-strength and supplies. A rehearsal is automatic, as DR-431 has it: its order is chosen before it, no command is given
-in it, and the player watches, pauses or begins again. It lifts DR-431 in one thing, the dream's lesson, which the owner
+strength and supplies. ~~A rehearsal is automatic, as DR-431 has it: its order is chosen before it, no command is given
+in it, and the player watches, pauses or begins again.~~ It lifts DR-431 in one thing, the dream's lesson, which the owner
 asked for later the same day and which is no experience of the world. Exercise in the world would have its own stakes,
 including injury and experience.
 

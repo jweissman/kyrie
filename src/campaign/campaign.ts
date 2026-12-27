@@ -49,6 +49,7 @@ export class Campaign implements WatchHost {
   private held = OwnInstallation.hold(Installed.current()); vocabulary: VocabularyContext;
   get installation(): InstalledDomain { return OwnInstallation.held(this.held, this.module.catalog); }
   within<T>(run: () => T): T { return Installed.within(this.installation, run); }
+  during<T>(run: () => Promise<T>): Promise<T> { return Installed.during(this.installation, run); }
   // A campaign owns its composed instance. Restore copies and validates a save unless ownership is handed over or
   // trusted.
   constructor(seed: string, instance: CampaignInstance, vocabulary: VocabularyContext,
@@ -298,7 +299,7 @@ export class Campaign implements WatchHost {
     this.executing = true; let battle: Battle | undefined;
     try {
       if (action.resolve?.name === 'reflection') {
-        const glass = CompanyMirror.of(this, undefined, this.randomSeed(action, 'reflection'));
+        const glass = CompanyMirror.of(this, this.randomSeed(action, 'reflection'));
         battle = glass.battle; battle.rights = glass.rights;
       } else if (action.resolve?.name === 'combat') { battle = this.encounterBattle(id); }
       if (battle) { yield battle; }

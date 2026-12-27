@@ -21,7 +21,7 @@ export interface EngineHealth { commit: string; stamp: string; counts: typeof Pl
 export class EngineGuard extends EngineHost {
   static readonly protocol = new Set(['A command is already in progress', 'No game is under way',
     'That game is no longer under way.', 'Another game was begun meanwhile.']);
-  static readonly acts = new Set<Request['kind']>(['perform', 'travel']);
+  static readonly acts = new Set<Request['kind']>(['perform', 'travel', 'rehearsal']);
   static readonly starts = new Set<Request['kind']>(['begin', 'set-out', 'resume']);
   // The start's time and each decision's, for the crystal ball (CrystalBall).
   private readonly timings: { start?: number; decisions: OracleDecision[] } = { decisions: [] };
@@ -66,16 +66,19 @@ export class EngineGuard extends EngineHost {
       const message = error instanceof Error ? error.message : '';
       if (!decided || !this.played || game !== this.game
         || EngineGuard.protocol.has(message)) { throw error; }
-      return this.refused(error, 'command' in request ? request.command
-        : `travel:${(request as { destination?: string }).destination ?? ''}`);
+      return this.refused(error, EngineGuard.act(request));
     } finally { this.pending.delete(answer); }
   }
   // The frame built, its projection marked for the flight recorder (OR-9661).
   protected override settled(): Frame { return FlightMarks.projected(() => super.settled()); }
+  // An act asked of the engine, by the command its row has.
+  private static act(request: Request): string {
+    return 'command' in request ? request.command : 'move' in request ? `trial:${request.move}`
+      : `travel:${(request as { destination?: string }).destination ?? ''}`;
+  }
   // A decision as the crystal ball tells it: its act and its frame's parts (Frame.timing).
   private static decision(request: Request, timing: Frame['timing'], ms: number): OracleDecision {
-    const act = 'command' in request ? request.command : `travel:${(request as { destination?: string }).destination ?? ''}`;
-    return { ms, act, ...timing ? { parts: Object.fromEntries(Object.entries(timing)
+    return { ms, act: EngineGuard.act(request), ...timing ? { parts: Object.fromEntries(Object.entries(timing)
       .filter(([, v]) => typeof v === 'number').map(([k, v]) => [k, Math.round(v)])) } : {} };
   }
   // The checks the life played still owes made before /health is told, so that one that fails is in its counts

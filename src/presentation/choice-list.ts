@@ -375,7 +375,7 @@ export class ChoiceList {
   // fighter's id), so that a client lights the one aimed at without reading the command.
   static combat(c: CombatScreen): Section[] {
     // A fight that has ended is held on its page, how it ended and what it was worth, until the player goes on.
-    if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: [this.onward] }]; }
+    if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: c.onward ?? [this.onward] }]; }
     if (!c.ours || c.time?.running) { return c.time?.running ? FightPace.held() : []; }
     const risen = FightStakes.risen(c.abilities);
     const titles: Record<string, string> = { tempo: 'Engage', orders: 'Company orders', strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', abilities: 'Abilities', spells: 'Spells',

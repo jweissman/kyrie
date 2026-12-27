@@ -1,6 +1,7 @@
 import { Delta, ModuleWriter } from 'kyr-lang';
 import { Bestiary } from '../ports/bestiary';
 import { Content } from '../content';
+import { BandNoun } from '../rules/band-noun';
 import type { Campaign } from './campaign';
 import type { DreamOpponent } from '../model';
 import type { CampaignEvent } from '../record/command-event';
@@ -26,12 +27,11 @@ export class DreamOpponents {
       for (const f of cast) { this.add(c, found, f, 'Faced'); }
       if (cast.length) {
         const group = event.foeGroup ?? c.operator(event.action)?.resolve?.args[0];
-        const name = group && c.module.entities.find(e => e.id === group)?.name;
-        if (name) { found.set('band:' + group, { id: 'band:' + group, name, cast, source: 'Faced' }); }
+        if (group) { this.band(c, found, { id: group, cast, source: 'Faced', count: cast.length }); }
       }
     }
     if (world.relates('metReflection') && world.related('metReflection', party).length) {
-      found.set('mirror', { id: 'mirror', name: 'Your doubles', source: 'Beaten at the glass' });
+      found.set('mirror', { id: 'mirror', name: 'Your doubles', said: 'your doubles', source: 'Beaten at the glass' });
     }
     return [...found.values()].sort((a, b) => a.name < b.name ? -1 : Number(a.name > b.name));
   }
@@ -61,11 +61,23 @@ export class DreamOpponents {
       const { raceId, classId } = c.creatureStore.peek(id);
       const body = { raceId, ...classId ? { classId } : {} };
       this.add(c, found, body, 'Heard of');
-      if (id === members[0]) {
-        const name = c.module.entities.find(e => e.id === subject)?.name;
-        if (name) { found.set('band:' + subject, { id: 'band:' + subject, name, body, source: 'Heard of' }); }
-      }
+      if (id === members[0]) { this.band(c, found, { id: subject, body, source: 'Heard of', count: members.length }); }
     }
+  }
+  // A band by its name: one alone is called by it; one of several by their kind, or, of a people, as its name has them.
+  private static band(c: Campaign, found: Map<string, DreamOpponent>,
+    { count, ...told }: Pick<DreamOpponent, 'id' | 'body' | 'cast' | 'source'> & { count: number }) {
+    const name = c.module.entities.find(e => e.id === told.id)?.name, id = 'band:' + told.id;
+    if (!name) { return; }
+    const said = name.split(', ')[0]!, races = new Set((told.cast ?? [told.body!]).map(f => f.raceId)), [race] = races;
+    const one = BandNoun.one(said), people = !!race && Content.playableRaces.includes(race);
+    const kind = races.size > 1 ? undefined : people ? one && `the ${one}` : this.kind(Content.race(c.catalog, race!)?.name);
+    const called = count === 1 ? said : kind;
+    found.set(id, { ...told, id, name, said, ...called ? { called } : {} });
+  }
+  // "the umber wolf", whatever article its author named the kind with.
+  private static kind(name?: string): string | undefined {
+    return name && `the ${name.toLowerCase().replace(/^(?:a|an|the) /, '')}`;
   }
   private static add(c: Campaign, found: Map<string, DreamOpponent>, body: NonNullable<DreamOpponent['body']>,
     source: DreamOpponent['source']) {
@@ -73,7 +85,9 @@ export class DreamOpponents {
     if (!race) { return; }
     const id = classId ? `${raceId}:${classId}` : raceId;
     const name = [race.name, classId && Content.classes[classId]?.name].filter(Boolean).join(' ');
-    found.set(id, { id, name, source, body: { raceId, ...classId ? { classId } : {}, ...level ? { level } : {} } });
+    const said = this.kind(name)!;
+    found.set(id, { id, name, said, called: said, source,
+      body: { raceId, ...classId ? { classId } : {}, ...level ? { level } : {} } });
   }
   // A fight kept by an earlier build: only members of the opposing band actually recorded in its initiative.
   private static earlier(c: Campaign, e: CampaignEvent): NonNullable<CampaignEvent['foes']> {

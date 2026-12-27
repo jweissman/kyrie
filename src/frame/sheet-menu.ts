@@ -1,6 +1,6 @@
 import type { Choice, Section } from '../presentation/choice-list';
 import type { MemberRow, Screen } from '../presentation/screen-types';
-import { RehearsalRows, type RehearsalPage } from '../presentation/rehearsal-view';
+import { RehearsalRows, type DreamPage } from '../presentation/rehearsal-view';
 import type { Note, Notes } from './notebook';
 import { Notebook } from './notebook';
 import { Surfaces } from '../presentation/surfaces';
@@ -17,13 +17,15 @@ export interface SheetPage {
   id: string; ask: string; says: string[]; rows: Choice[]; list?: number; of?: string; back?: string;
   // The inventory and the particular thing in hand, inherited by its pages of acts.
   inventory?: { item?: string };
-  rehearsal?: 'ready' | RehearsalPage;
+  // The company gathered to rehearse a fight, or the foes it can bring to mind.
+  rehearsal?: 'ready' | DreamPage;
   study?: 'abilities' | 'development';
   // The company by their faces, whose page it is chosen there: the page's rail, never among its rows.
   rail: Choice[];
 }
-// What the sheet that is open is of: one of the company, or the notes; and which of its pages.
-export interface SheetAt { member?: string; page?: string; trial?: RehearsalPage }
+// What the sheet that is open is of: one of the company, or the notes; and which of its pages. dream: the page of a
+// rehearsal the frame holds (Frame.rehearsal).
+export interface SheetAt { member?: string; page?: string; dream?: SheetPage['rehearsal'] }
 
 // A page before its rows are laid: what it asks, and the choices on it, those with others under them each a page.
 interface SheetAsk extends Pick<SheetPage, 'inventory' | 'study'> { ask: string; choices: Door[]; of?: string; says?: string[]; list?: number }
@@ -53,17 +55,19 @@ export class SheetMenu {
     const pages = this.laid({ ask: m.name, says: m.made ? [m.made] : [],
       choices: this.folded(this.doors(screen, m, sections, notes)) });
     const page = this.found(pages, at.page, []);
-    if (page?.of === 'rehearsal') { return this.rehearsal(page, at.trial); }
+    if (page?.of === 'rehearsal') { return this.rehearsal(page, at.dream); }
     const companionPage = page?.inventory ? '#carries' : page?.study === 'abilities' ? '#read' : '';
     return page && { ...page, rail: rail.map(c => ({ ...c, command: `view:company:${c.id}${companionPage}` })) };
   }
-  private static rehearsal(page: SheetPage, t?: RehearsalPage): SheetPage {
-    const says = t && t.kind !== 'bout' ? t.lines : t ? [t.order === 'hold' ? 'Hold the line' : 'Strike together', ...t.lines,
-      t.outcome ?? `Next to act: ${t.fighters.find(f => f.id === t.actor)?.name ?? t.actor}`,
-      ...t.costs ?? [], ...[t.study, t.foresight].filter((s): s is string => !!s), ...t.fighters.map(f => `${f.name} · ${f.role} · ${f.hp}/${f.maxHp} HP · ${f.points}/${t.full} ready`)]
-      : ['Bring a foe to mind. The company fights with today’s gear. Wounds and spent spells fade on waking. A new opponent leaves a lesson in Oneiromancy.'];
-    return { ...page, ask: t?.title ?? 'The company together', rehearsal: t ?? 'ready', says, rail: [], list: t?.kind === 'memories' ? t.list : undefined,
-      rows: [...t?.rows ?? [RehearsalRows.row('memories', 'Choose a remembered opponent')], page.rows.at(-1)!] };
+  private static rehearsal(page: SheetPage, dream: SheetPage['rehearsal'] = 'ready'): SheetPage {
+    if (dream === 'ready') {
+      return { ...page, ask: 'The company together', rehearsal: dream, rail: [],
+        says: ['Bring a foe to mind and fight it as you would in the world, with today’s gear. Wounds, spent spells and '
+          + 'things used up come back on waking. A new opponent leaves a lesson in Oneiromancy.'],
+        rows: [RehearsalRows.row('memories', 'Choose a remembered opponent'), page.rows.at(-1)!] };
+    }
+    return { ...page, ask: dream.title, rehearsal: dream, rail: [], says: dream.lines, list: dream.list,
+      rows: [...dream.rows, RehearsalRows.back('Back')] };
   }
   // The notes': each note one of a list (held up as a card where the client draws cards: PageHints.present), its own
   // page what is known of it and what can be done of it.

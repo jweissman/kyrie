@@ -398,9 +398,9 @@ Feature: Companions and hirelings
     When: M22-beta, World
 
   @OR-11606 @P3 @direction
-  Scenario: The company's own sheet: who is out, their roles, their things, a rehearsal and their training
-    Wanted: One page of the ensemble: the company that is out looked over, roles and policies changed, gear compared and passed between them, what they share kept in order, a rehearsal run, and training given to one or to all | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §4)
-    How: an engine page as every page is (DR-026), made last: each of its rows is OR-11601, 11602, 11604, 11605 or 11607 asked from one place
+  Scenario: The company's own sheet: who is out, their roles, their things, a fight rehearsed and their training
+    Wanted: One page of the ensemble: the company that is out looked over, roles and policies changed, gear compared and passed between them, what they share kept in order, a fight rehearsed, and training given to one or to all | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §4)
+    How: an engine page as every page is (DR-026), made last: each of its rows is OR-12540 (a fight rehearsed, there since 27 December), 11602, 11604, 11605 or 11607 asked from one place
     Status: open (25 Dec)
     When: M22-gamma, Game
 

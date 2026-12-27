@@ -211,7 +211,7 @@ export class EngineTakeUp {
   // then but a press that has it given up. What the page asks of it waits (waits, by the request), as a keep does
   // (first), and what is laid beside a frame (EngineBetween).
   get under(): Promise<unknown> | undefined { return this.taking; }
-  static readonly waits = new Set<Request['kind']>(['rehearsal', 'plan', 'unbind', 'receipts', 'earn']);
+  static readonly waits = new Set<Request['kind']>(['plan', 'unbind', 'receipts', 'earn']);
   private async warmed(session: PlaySession): Promise<boolean> {
     await this.heard();
     await this.readAhead(session);

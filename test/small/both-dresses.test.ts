@@ -54,7 +54,8 @@ class Dresses {
     Dresses.combat({ foes: [{ ...Dresses.foe, acting: true }], exchanges: [{ n: 1, text: 'zexchange', detail: '', round: 1, actor: 'wenna' }], coming: ['zcoming'],
       grind: 'zgrind', halted: 'zhalted', order: ['zfirst', 'zsecond'] }),
     Dresses.combat({ time: { beat: 7, full: 9, move: 'zmove' }, company: { direct: true, order: 'hold' } }),
-    Dresses.combat({ outcome: 'fighters', after: ['zafter'], cost: ['zcost'] })];
+    Dresses.combat({ outcome: 'fighters', after: ['zafter'], cost: ['zcost'],
+      onward: [{ id: 'trial:company', label: 'Zonward', command: 'trial:company', tone: 'company' }] })];
   static readonly member = { id: 'averil', name: 'Zname', line: 'zmage', level: 4, hp: 3, maxHp: 17, mana: 2, maxMana: 19,
     conditions: ['zweary'], boons: ['zlit'], fallen: 'zfallen', background: 'Zsage', experience: 40, acts: [],
     progress: 'zprogress', toward: { level: 5, have: 40, need: 100, ready: false }, next: ['zprogress'], made: 'zmade.', gold: 0, attributes: {}, abilities: [],
@@ -86,7 +87,11 @@ class Dresses {
     try { return pages.map(p => renderToStaticMarkup(p)).join('\n').replace(/[‘’]/g, '\''); } finally { ZxGrids.now = was; }
   }
   static fought(): { painted: string; spectrum: string } {
-    const apps = Dresses.fights.map(combat => Dresses.app({ frame: Dresses.frame({ combat }), view: 'here' }));
+    const apps = Dresses.fights.map(combat => {
+      const app = Dresses.app({ frame: Dresses.frame({ combat }), view: 'here' }), choices = combat.onward;
+      // The rows of its end, as the engine asks them (FightHand).
+      return choices ? Object.assign(app, { menu: { choices, sections: [{ id: 'onward', title: '', tone: 'way', choices }] } }) : app;
+    });
     const threshold = createElement(FightAtThreshold.View, { app: apps[0]!, engage: () => undefined });
     return { painted: Dresses.drawn(threshold, ...apps.map(app => createElement(FightStage.View, { app }))),
       spectrum: Dresses.drawn(...apps.map(app => createElement(ZxSides.Fight, { app }))) };
@@ -163,7 +168,7 @@ describe('what the engine tells, in both dresses', () => {
     const words: Words = { time: 'Beat 7', company: 'Company order', whose: 'Zwhose', head: 'Zhead', grind: 'zgrind',
       halted: 'zhalted', threshold: 'zagainst', coming: 'zcoming', foes: 'ztold', allies: 'Zally', moment: 'not reached you yet',
       reckoned: 'zreckoned', known: 'zknown', standing: 'zstanding', order: 'zsecond', laws: 'zrule', exchanges: 'zexchange',
-      after: 'zafter', cost: 'zcost' };
+      after: 'zafter', cost: 'zcost', onward: 'zonward' };
     expect(Dresses.untold(DressVerdicts.combat.both, words, fought)).toEqual([]);
   });
   it('tells each fighter whole on both pages', () => {

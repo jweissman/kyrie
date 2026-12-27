@@ -1,5 +1,4 @@
-import { RehearsalDesk } from './rehearsal-desk';
-import type { RehearsalPage } from '../../src/presentation/rehearsal-view';
+import { RehearsalRows } from '../../src/presentation/rehearsal-view';
 import { Followed } from './followed';
 import type { BookData } from '../../src/presentation/books';
 import { BooksSeasoned } from './books-seasoned';
@@ -77,6 +76,8 @@ export interface FightMark {
   seen: number; hp: Record<string, number>; first: boolean; began?: Record<string, number>; low?: Record<string, number>;
   // The aim followed as the fight began (see FightStage.Aftermath).
   aim?: string;
+  // Which fight it is of those come to one upon another (a rehearsal begun again): each opens its page anew (Stage).
+  bout?: number;
 }
 export interface AppState {
   // The engine stalled, as the watchdog tells it (OR-9661): said over the page, with a way to begin again.
@@ -118,7 +119,7 @@ export interface AppState {
   memorial?: import('../../src/memorial').Memorial;
   frame?: Frame; view: View; cursor: number; hovered?: string; member: string;
   // The page of the open sheet's own menu that is shown (SheetMenu, OR-8545): its first where none is said.
-  sheet?: string; trial?: RehearsalPage;
+  sheet?: string;
   // The aim the player follows, chosen in the Notes (see Followed).
   // When the page of a new game's opening up came (its page and the opening itself are the engine's question:
   // OpeningQuestion, OR-2412), so that it is read before it is gone on from (see PrologueStage.next).
@@ -183,7 +184,6 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   readonly engine = new EngineClient(this.listen.bind(this));
   readonly keys = new ReaderKeys(this);
   readonly opening = new ReaderOpening(this);
-  readonly rehearsal = new RehearsalDesk(this);
   readonly charts = new ChartHeld(this);
   // The page's own start (the catalog read, the new game's country asked for), which automation waits on before the
   // engine's own idle (OR-121: the title is up before the country is asked for).
@@ -215,11 +215,10 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     AuthorLink.probe(this);
     this.booted = this.opening.boot();
   }
-  override componentWillUnmount() { this.rehearsal.close(); window.removeEventListener('keydown', this.keys.press); }
+  override componentWillUnmount() { window.removeEventListener('keydown', this.keys.press); }
   // A new place opens at the top; what came of something done at the same place is in view where it is told; the
   // choice the keys are on is brought into view with them.
   override componentDidUpdate(_props: unknown, prev: AppState) {
-    this.rehearsal.sync(prev);
     const frame = this.state.frame;
     if (frame && ReaderApp.shown(prev.frame) !== ReaderApp.shown(frame)) {
       performance.mark('page:drawn'); FlightRecorder.presented();
@@ -266,8 +265,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       this.setState({ frame: message.frame, cursor });
     } else if (message.kind === 'frame') {
       BooksSeasoned.mark(message.frame);
-      const combat = message.frame.combat, fight = combat ? this.state.frame?.combat ? this.state.fight
-        : { seen: 0, hp: {}, first: true, began: Object.fromEntries(combat.allies.map(f => [f.id, f.hp])),
+      const combat = message.frame.combat, was = this.state.frame?.combat;
+      const fight = combat ? was && !was.outcome ? this.state.fight
+        : { seen: 0, hp: {}, first: true, bout: (this.state.fight?.bout ?? 0) + 1, began: Object.fromEntries(combat.allies.map(f => [f.id, f.hp])),
           ...ReaderApp.aimed(message.frame) } : undefined;
       const news = [...this.state.news ?? [], ...News.of(message.frame, this.state.news)];
       this.setState({ frame: message.frame, pending: undefined, cursor: 0, open: [], hovered: undefined, fight, news,
@@ -315,15 +315,15 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // Not kept (the browser's storage is full, or refused): the player is told, and given the save to take.
     else if (!this.state.unkept) { this.setState({ unkept: true }); }
   }
-  private built?: { frame?: Frame; view: View; open: string[]; member: string; sheet?: string; trial?: RehearsalPage; menu: Menu };
+  private built?: { frame?: Frame; view: View; open: string[]; member: string; sheet?: string; menu: Menu };
   // What can be chosen now, drawn once for each frame, view, member and page shown and open choices:
   // the engine's question as it is (QuestionMenu.drawn, OR-2803: a talk's rows, the resting scene's, a fight's hand,
   // the pack and the company's pages), as every client has it.
   get menu(): Menu {
-    const { frame, view, open, member, sheet, trial } = this.state, b = this.built;
+    const { frame, view, open, member, sheet } = this.state, b = this.built;
     if (b && b.frame === frame && b.view === view && b.open === open && b.member === member
-      && b.sheet === sheet && b.trial === trial) { return b.menu; }
-    this.built = { frame, view, open, member, sheet, trial, menu: QuestionMenu.drawn(frame, view, open, { member, page: sheet, trial }) };
+      && b.sheet === sheet) { return b.menu; }
+    this.built = { frame, view, open, member, sheet, menu: QuestionMenu.drawn(frame, view, open, { member, page: sheet }) };
     return this.built.menu;
   }
   // A choice made: what it opens is shown beneath it (or put away again); a fight goes on; or the company does it.
@@ -338,8 +338,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const { frame, pending } = this.state;
     if (pending || pressed.disabled || !frame) { return; }
     const book = MenuModel.book(pressed.command);
-    // A fight's report goes on by its one row; a page opened over it is opened as from anywhere (OR-11070).
-    if (frame.combat?.outcome && this.state.view === 'here' && !book) { this.onward(); return; }
+    // A fight's report goes on by its one row; a page opened over it is opened as from anywhere (OR-11070), and a
+    // rehearsal's ways on are the engine's.
+    if (frame.combat?.outcome && this.state.view === 'here' && !book && !RehearsalRows.move(pressed.command)) {
+      this.onward(); return;
+    }
     // Someone talked to, or left, is the engine's, by the row's command (talk_to or focus:talk, take_leave or
     // focus:place).
     // A thing of several acts is the engine's focus, asked in place of the four in the one frame (OR-8669), never a
@@ -415,9 +418,10 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     this.setState({ pending: { said: 'Pressing on' }, fight: ReaderApp.mark(this.state.frame, this.state.fight) });
     void this.engine.request({ kind: 'fight', through: true });
   };
-  // On from a fight that has ended, to the place it was fought in.
+  // On from a fight that has ended, to the place it was fought in; from a rehearsal, by the last of its ways on.
   private onward() {
-    const frame = this.state.frame!;
+    const frame = this.state.frame!, back = frame.combat?.onward?.at(-1);
+    if (back) { this.choose(back); return; }
     this.setState({ frame: { ...frame, combat: undefined }, fight: undefined, cursor: 0, open: [], hovered: undefined },
       () => { LensHeld.settle(this); });
   }
@@ -426,7 +430,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const low = Object.fromEntries(c.allies.map(f => [f.id, Math.min(f.hp, prev?.low?.[f.id] ?? began?.[f.id] ?? f.hp)]));
     return { seen: (c.exchanges.at(-1)?.n ?? -1) + 1, first: false,
       hp: Object.fromEntries([...c.foes, ...c.allies].map(f => [f.id, f.hp])), ...began ? { began } : {}, low,
-      ...prev?.aim ? { aim: prev.aim } : {} };
+      ...prev?.aim ? { aim: prev.aim } : {}, ...prev?.bout ? { bout: prev.bout } : {} };
   }
   private readonly failed = (error: unknown) => { this.setState({ pending: undefined, error: Failure.said(error) }); };
   // hand: chosen by the player's hand, which the engine refuses as the act just done, again back to back, unless again.
@@ -462,7 +466,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       // Only a journey stays on the map it was walked on; anything else that crossed comes back as it would have
       // (inside Tessary an act about the Landgate had left the map up: the scratch full run of 20 November).
       // Gone on from the opening, play begins where it left the company (WorldStage.begins).
-      const outdoors = frame.question?.opening && !next.question?.opening ? WorldStage.begins(next)
+      // A rehearsal's pages are the company's, over whatever they were gathered on.
+      const outdoors = next.rehearsal ? !!this.state.outdoors || WorldStage.begins(next) : frame.question?.opening && !next.question?.opening ? WorldStage.begins(next)
         : Surfaces.has(next.screen, 'the_map') && (walked && going ? !fromScene && !next.combat
           : going && fromScene ? false : ReaderApp.outdoors(frame, next));
       const told = outdoors ? await this.charts.had(next) : next;
@@ -471,7 +476,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         open: keeps ? this.state.open : this.kept(next), hovered: keeps ? this.state.hovered : undefined,
         // Set out from the map, the journey is told where it arrives; anything else done from the map or the company
         // leaves it open.
-        view: !going && !next.combat && ['map', 'company'].includes(this.state.view) ? this.state.view : 'here', stage: '',
+        view: next.rehearsal ? 'company' : !going && !next.combat && ['map', 'company'].includes(this.state.view)
+          ? this.state.view : 'here', sheet: next.rehearsal ? 'rehearsal' : this.state.sheet, stage: '',
         outdoors, walking: undefined,
         // One lens at a time (OR-9216): the person lens turned to puts away whichever was open over the scene.
         exploring: keeps && !ReaderApp.selfTurned(frame, next) ? this.state.exploring : undefined, kept: keeps,
@@ -550,8 +556,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (s.help) { app.setState({ help: false }); }
     else if (s.exploring) { LensHeld.hold(app); app.setState({ exploring: undefined }); }
     else if (s.view !== 'here' && s.view !== 'map') {
-      const back = app.menu.page?.back;
-      if (back === undefined) { app.setState({ view: 'here', sheet: back, cursor: 0 }); }
+      const page = app.menu.page, back = page?.back, last = page?.rehearsal && page.rows.at(-1);
+      if (last && RehearsalRows.move(last.command)) { app.choose(last); }
+      else if (back === undefined) { app.setState({ view: 'here', sheet: back, cursor: 0 }); }
       else { SheetRows.turn(app, back); }
     }
     else if (s.frame?.question?.focus.kind === 'talk' && s.frame.question.focus.trading && app.menu.talk) {
