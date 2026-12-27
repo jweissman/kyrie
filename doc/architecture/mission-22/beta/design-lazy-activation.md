@@ -490,7 +490,7 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
    837), and the only one that could leave the wait without coming back at a press. They are made after it in 38 to 66
    steps, 0.4 to 0.75 s in all, the longest 138 to 200 ms: the country's own module, which is one pass, and a press
    that lands in it waits for the rest of it, once a life. Next largest, by the same question: 392 to 505 bodies made
-   for the 2 read, with their facts some 0.25 to 0.4 s, which a way into the town would then wait for; and the
+   for the 2 the page tells of, with their facts some 0.25 to 0.4 s, which every command then reads (25); and the
    country's own text, whose growth and open tracts are 36% of it (13 above) and are read, before the first page, only
    as the map of ways and distances (tried, and not built: 24).
 24. **The far country after the first page: measured, and not built** (27 December, country-1227; OR-12322). The bar set
@@ -538,6 +538,23 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
 
    It would take a slot for a part under its host, paintings shared among people not yet made, the map's far marks
    drawn before their stretches, and a join in more than one step: four changes for about a quarter of a second.
+25. **Creatures' bodies made as they are first read: not built, since every command reads them all** (27 December,
+   country-1227). Making them takes 184 ms of a start and projecting their facts 114, the two together 292 (222 to 898;
+   medians of 61 starts over a1, kite, s0 and a new prince). The page tells of two of them, so they looked like work
+   that could wait. Whose health or level is asked was then counted, by reader:
+
+   | Asked by | a1, of 392 | s0, of 506 |
+   |---|---|---|
+   | to the first frame: their facts projected (CreatureFacts) | 392 | 506 |
+   | an hour waited: the digest of its step (Digest.of) | 392 | 506 |
+   | an hour waited: whose condition runs on with the watch (FieldUse) | 392 | 506 |
+   | an hour waited: every other reader | 1 to 6 | 1 to 6 |
+
+   FieldUse asks everyone again only once some creature's record has changed. The digest is taken as every command
+   closes, and reads each creature's health, level and experience each time. The world's key in it is summed over every
+   fact too, those projected of a body among them, so no body can be missing when it is taken. Bodies left for later
+   would all be made by the first press: some 0.3 s on an hour waited, which takes 0.15 to 0.18 now, against the 50 ms
+   allowed. The digest would have to change first, and a replay and a game opened again are checked by it.
 
 ## Restoring the lists of deferred placements (r5, OR-7850)
 
