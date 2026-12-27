@@ -198,7 +198,15 @@ export class HeldActs {
   static made(aim: string): string {
     const act = AimSaid.act(aim);
     return act ? `You make it [[your aim|${AimSaid.link}]] to ${act.charAt(0).toLowerCase()}${act.slice(1)}.`
-      : `You take up [[an aim|${AimSaid.link}]]: ${AimSaid.short(aim)}.`;
+      : `You take up [[an aim|${AimSaid.link}]]: ${AimSaid.told(aim)}`;
+  }
+  // An aim as a row that follows it names it, among others held: by what it bids, else by whom or what its words
+  // are about, else by them. "Follow Twelve coin says you will not go down…" and "Follow Go down the stair" had been
+  // rows (careful-reader-v3-13, P76; OR-12764).
+  static aimNamed(screen: Pick<Screen, 'map'>, aim: { text: string; who?: string[]; places?: string[] }): string {
+    const act = HeldActs.said(screen, aim), about = HeldActs.subject(screen, aim);
+    return act ? `your aim to ${act.charAt(0).toLowerCase()}${act.slice(1)}`
+      : about && aim.text.includes(about) ? `your aim about ${about}` : `your aim: ${AimSaid.short(aim.text)}`;
   }
   // The aim by id, among the screen's, as its row says it (said).
   static saidOf(screen: Pick<Screen, 'aims' | 'map'>, aim?: string): string | undefined {
