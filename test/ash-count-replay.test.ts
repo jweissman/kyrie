@@ -34,7 +34,7 @@ const cases: Case[] = [
       'Cross by Seddon’s keeper-line',
       'Hold the chalk causeway against Sergeant Chale']],
   ['tailrace', 'tailrace', 'tailrace', 'sill', 'road', 'holding(actor, tr_herring)',
-    'b707b9fb1df3531c', [
+    '9fd172e9df55ef3f', [
       'Turn over the flat stone beside the loch road',
       'Offer the blank coin as a mill token',
       'Show the company’s place on the Ash board',
@@ -75,7 +75,7 @@ const cases: Case[] = [
       'Lift the wheelhouse hatch with Nesta’s maul',
       'Hold the cold-wheel road against Sergeant Crake']],
   ['wetdrusilla', 'wetdrusilla', 'wetdrusilla', 'bilge', 'road', 'holding(actor, ds_bucket)',
-    '435d9dbd85509a9f', [
+    '4439e3128310e194', [
       'Lift the bright-nailed plank under the third rib',
       'Offer the old coin as the Mary’s passage mark',
       'Show the company’s place on the Ash board',
@@ -233,6 +233,10 @@ async function digest(c: Case): Promise<string> {
 // wedged in its race; the same words in the same order, and every row, blow and outcome byte for byte the same.
 // Re-pinned 26 December (OR-12160, a second way in that nobody has found is not told of), compared line by line against
 // main: warmwall's moved by one line alone, "Ways on: Into the Hot Side", which had gone on "by the hatch".
+// Re-pinned 26 December (objectives2-1226), compared line by line against main: tailrace's and wetdrusilla's moved by
+// the words of one role each alone, the deserters who "seize the wheel's oil" (it had been "the tailrace wheel's") and
+// the captain who levies water "before the Mary can sail" (it had been "clear the bilge"), so that no aim toward the
+// tailrace or the bilge is read as toward them; with those words put back each comes to its old digest.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {
