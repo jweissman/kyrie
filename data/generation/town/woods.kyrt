@@ -20,9 +20,9 @@
   Passage {t}_wood_runs "the boar-runs through the holly" is path between {t}_wood_ride and {t}_wood_wallow taking 30 minutes hidden until {t}_wood_tracks.
   Passage {t}_wood_down "the dark slot between the fallen stones" is stair between {t}_wood_stones and {w} hidden until {t}_wood_door.
   Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "Oak and holly come down to the last field of {town}. A track goes in under the trees, once a cart's width, now a walker's.".
-  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The trees are a black wall above the field. The track under them is lost without a light.".
+  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The trees are a black wall above the field. The track under them is lost.".
   Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The old ride runs straight between the oaks, grassed over. Holly closes in on both sides.".
-  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "Under the trees the dark is complete. A heavy beast moves off through the holly, unhurried.".
+  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "In the dark a heavy beast moves off through the holly, unhurried.".
   Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "Knee-deep mist lies in the ride. Three deer stand in it, watch you, and are gone.".
   Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Where the ride is wet, cloven feet bigger than a pig's have churned the ground. A hip-high run, rubbed with mud and bristle, goes off through the holly." teaches {t}_wood_tracks.
   Entity {t}_wood_tracks: fact "A boar's runs go off the old ride through the holly, to wherever it wallows.".
@@ -30,9 +30,9 @@
   Observe {t}_wood_wallow_scene at {t}_wood_wallow as fixture when true "A sunk place of mud among alders, their trunks rubbed bare and caked chest-high.".
   Observe {t}_wood_wallow_reek at {t}_wood_wallow as ambience by smell when true "It smells rank: boar, and old mud.".
   // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch, and sure where it beats it well.
-  Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "Black bristles hang in the alder bark at waist height. The boar is big.".
+  Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "Black bristles hang in the alder bark at waist height.".
   Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Bracken lies pressed flat under the far alders, a bed the boar keeps by day.".
-  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} Between two of the stones, cut steps go down into the dark. Cold air comes up the steps." teaches {t}_wood_door.
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} Between two of the stones, cut steps go down into the dark. Cold air comes up them." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "On one fallen stone beside the steps, {old} cut a mark: a door, drawn shut." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "On a fallen stone beside the steps, {old} cut a door drawn shut.".
   // The door-stone, the woods' one marvel (OR-1506: the Atlas's violet met above ground, where the first hour had met
@@ -42,7 +42,7 @@
     Tries listening.
     State still "One stone lies apart from the rest, on its back, and moss will not grow on its face.".
   }
-  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "Ear to the stone, you hear it hum, low, like a bell after it is struck. Under your cheek a door is cut in its face, drawn shut." teaches {t}_wood_mark.
+  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "Ear to the stone, you hear it hum, low, like a struck bell. A door is cut in its face, drawn shut." teaches {t}_wood_mark.
   Discovery {t}_wood_door "Between two of the fallen stones a slot goes down into the dark, with steps in it.".
   // The burners' hut: what they left, and why they left (found by searching here, or told by the herb-wife once she
   // trusts the company): a lamp, and on the bench the mark the old ones cut on the stones, which the shrine-keeper asks.
@@ -50,7 +50,7 @@
   // The oil the finding says is in it is there to burn (OR-685).
   Item {t}_wood_oil "the burner's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
   Discovery {t}_wood_hut "A lamp lies under the turf bench in the burners' hut. Scratched in the bench above it is a door drawn shut." {
-    Found by searching {t}_wood_burners "Under the turf bench in the hut is a lamp with oil still in it. Scratched into the bench above it are a row of standing stones and a mark like a shut door.".
+    Found by searching {t}_wood_burners "Under the turf bench in the hut is a lamp with oil in it. Scratched above it are a row of stones and a shut door.".
   }
   Discovery {t}_wood_wort "Woundwort grows along the ride where the sun gets in." {
     Found by searching {t}_wood_ride "Woundwort stands thick in a gap where an oak came down.".
@@ -90,7 +90,7 @@
   // grief about the king's door are asked by), not the way down, which no one needs telling once they stand there.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, under the beeches. Nobody in {town} goes there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
-  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones in the old woods. Take more light than you think you need.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones in the old woods.".
   // The woods go on without the company (OR-641), by the world's own clock: woundwort grows back on the ride a few
   // days after it is picked (the dealer's rules, below), and not in winter; some nights after the old boar is killed a
   // young one takes its wallow; rain shows the boar's runs to anyone; and once the company has been down under the
@@ -376,7 +376,7 @@
     On discuss { Assert knows(actor, {t}_tr_story2). }
   }
   // The boar put down with the traveller along: the first half of the undertaking.
-  Rule {t}_tr_boar_down when travelsWith({t}_traveller, party) and not able({t}_wood_boar) and at(party, {t}_wood_wallow) and not {t}_tr_stood(party) says "{{t}_traveller} stands over the old boar a long time, then works the broken stump of its tusk free with a knife." { Assert {t}_tr_stood(party). }
+  Rule {t}_tr_boar_down when travelsWith({t}_traveller, party) and not able({t}_wood_boar) and at(party, {t}_wood_wallow) and not {t}_tr_stood(party) says "{{t}_traveller} stands over the old boar a long time, then works the stump of its tusk free with a knife." { Assert {t}_tr_stood(party). }
   // The paragon quest: the tusk laid on the friend's hearth, which only the story told finds; standing to the boar and
   // laying it to rest teaches the traveller to see the shape of a fight (the Tactician perk).
   Action {t}_tr_quest(actor: group, member: member, site: place) "Lay the boar's tusk on the cold hearth with {{t}_traveller}" {
@@ -385,7 +385,7 @@
     Time 30 minutes.
     Resolve bestow(member, tactician).
     On success { Assert {t}_tr_laid(actor). Assert {t}_tr_perk_given(member, tactician). Assert knows(actor, {t}_tr_tusk). }
-    Result "{{t}_traveller} finds the hearth by its ring of stones and sets the tusk on it. 'There,' says {{t}_traveller}, and walks back to the ride lighter.".
+    Result "{{t}_traveller} finds the hearth by its ring of stones and sets the tusk on it. 'There,' says {{t}_traveller}, and walks back lighter.".
   }
   Observe {t}_tr_tusk_seen at {t}_wood_burners as fixture when {t}_tr_laid(party) "A boar's broken tusk lies on one cold hearth, yellow against the black.".
 // The traveller's arc as every archetype's town has it, its words of the beast and of the road out in its `folk`; what
@@ -450,9 +450,9 @@
   Passage {t}_wood_runs "the ledges round to the pool" is path between {t}_wood_ride and {t}_wood_wallow taking 30 minutes hidden until {t}_wood_tracks.
   Passage {t}_wood_down "the dark slot between the fallen stones" is stair between {t}_wood_stones and {w} hidden until {t}_wood_door.
   Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "The strand ends at black rock. A path goes up the side of the headland, worn into steps where it is steep.".
-  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The headland is a black shape against the sky. The sea is loud, and the path up is lost without a light.".
+  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The headland is a black shape against the sky. The sea is loud, and the path up is lost.".
   Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The path runs along the cliff-top in short turf and thrift. Far below, the sea works at the rocks.".
-  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "On the cliff-top the dark is complete. Below you the sea booms in a cave you cannot see.".
+  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "In the dark below you the sea booms in a cave.".
   Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "A sea-fret lies on the headland. Gulls go over in it, crying, and are gone.".
   Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Gull feathers and fish-heads lie on a ledge below the path. A beast drags its kills up out of a pool there." teaches {t}_wood_tracks.
   Entity {t}_wood_tracks: fact "Ledges go round from the cliff path to a deep pool where a big beast feeds.".
@@ -461,8 +461,8 @@
   Observe {t}_wood_wallow_reek at {t}_wood_wallow as ambience by smell when true "It smells of weed, and of old fish.".
   // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch.
   Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "A gull's wing floats at the pool's edge. The weed under it is torn.".
-  Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Under the far ledge the pool goes back into the rock, darker than the rest.".
-  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, cut steps falling away into the black. Cold air comes up the steps, and the sound of the sea." teaches {t}_wood_door.
+  Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Under the far ledge the pool goes back into the rock.".
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} Between the two biggest, cut steps fall away into the black. Cold air comes up them, and the sound of the sea." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Salt-worn on the stone by the slot is a mark {old} cut there: an eye, closed." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "Beside the slot on the headland, {old} cut a closed eye in the stone.".
   // The door-stone, the headland's one marvel: it hums under the ear like a struck bell.
@@ -471,13 +471,13 @@
     Tries listening.
     State still "One stone lies apart from the rest, on its back, and lichen will not grow on its face.".
   }
-  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, the way a bell goes on after the stroke. Under your cheek its face is cut with a closed eye." teaches {t}_wood_mark.
+  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, like a struck bell. Its face is cut with a closed eye." teaches {t}_wood_mark.
   Discovery {t}_wood_door "A stepped slot runs down into the dark between the two biggest stones on the headland.".
   // The salt-boilers' hut: what they left, found by searching, or told by the net-maker once trusted.
   Item {t}_wood_lamp "a salt-boiler's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   Item {t}_wood_oil "the salt-boiler's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
   Discovery {t}_wood_hut "A lamp lies under the turf bench in the salt-boilers' hut. Above it, an eye is scratched into the bench, closed." {
-    Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's turf bench. A row of stones is scratched into the bench above it, and a closed eye.".
+    Found by searching {t}_wood_burners "A lamp with oil in it lies under the hut's turf bench. Scratched above it are a row of stones and a closed eye.".
   }
   Discovery {t}_wood_wort "Scurvy-grass grows along the cliff path where the gulls nest." {
     Found by searching {t}_wood_ride "Scurvy-grass grows thick on a ledge under the path, among the gulls' old nests.".
@@ -493,7 +493,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last boat the headland stands out into the sea, grey stones along its back." teaches {t}_wood_seen.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the headland. Nobody in {town} goes out there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the headland's stones.".
-  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the headland. Take more light than seems sensible.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the headland.".
   // The headland goes on without the company, by the world's own clock: scurvy-grass grows back, and not in
   // winter; some nights after the conger is killed a young one comes in on the tide; rain shows the ledges to anyone;
   // and once the company has been down under the stones, the next gale brings a piece of the cliff-edge down, with
@@ -674,9 +674,9 @@
   Passage {t}_wood_runs "the reed-runs out to the mere" is path between {t}_wood_ride and {t}_wood_wallow taking 30 minutes hidden until {t}_wood_tracks.
   Passage {t}_wood_down "the dark slot between the fallen stones" is stair between {t}_wood_stones and {w} hidden until {t}_wood_door.
   Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "The boards end at a bank of black peat. A causeway of laid stones goes on out into the reeds, a foot above the water.".
-  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The fen is one flat dark. Water talks among the reeds, and the causeway is lost a pace out without a light.".
+  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The fen is one flat dark. Water talks among the reeds, and the causeway is lost a pace out.".
   Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The causeway runs straight out through reeds higher than your head. Here and there a stone is gone, and the water shows under it.".
-  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "On the causeway the dark is complete. A heavy fish rolls in the water close by. The reeds hiss.".
+  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "In the dark a heavy fish rolls in the water close by. The reeds hiss.".
   Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "A white mist lies on the fen to the height of a man. A bittern booms in it, near and then far.".
   Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Duck feathers float in a run through the reeds, and a heron's leg lies on the stones, bitten through. A beast feeds off this way." teaches {t}_wood_tracks.
   Entity {t}_wood_tracks: fact "A run through the reeds goes from the causeway to a black mere where a big beast feeds.".
@@ -686,7 +686,7 @@
   // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch.
   Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "A duck's wing floats among the lily-pads. The pads round it are torn.".
   Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Under the far bank the reeds are flattened into a hollow, where a long fish lies up out of the sun.".
-  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, cut steps falling away into the black. Cold air comes up the steps, and the smell of standing water." teaches {t}_wood_door.
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} Between the two biggest, cut steps fall away into the black. Cold air comes up them, and the smell of standing water." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Under the moss on the stone by the slot is a mark {old} cut there: an eye, closed." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "Beside the slot on the island in the fen, {old} cut a closed eye in the stone.".
   // The door-stone, the fen's one marvel: it hums under the ear like a struck bell.
@@ -695,13 +695,13 @@
     Tries listening.
     State still "One stone lies apart from the rest, on its back, and the moss will not grow on its face.".
   }
-  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, the way a bell goes on after the stroke. Under your cheek its face is cut with a closed eye." teaches {t}_wood_mark.
+  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, like a struck bell. Its face is cut with a closed eye." teaches {t}_wood_mark.
   Discovery {t}_wood_door "A stepped slot runs down into the dark between the two biggest stones on the island in the fen.".
   // The reed-cutters' hut: what they left, found by searching, or told by the reed-cutter once trusted.
   Item {t}_wood_lamp "a reed-cutter's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   Item {t}_wood_oil "the reed-cutter's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
   Discovery {t}_wood_hut "A lamp lies under the bench in the reed-cutters' hut. Above it, an eye is scratched into the bench, closed." {
-    Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's bench. A row of stones is scratched into the bench above it, and a closed eye.".
+    Found by searching {t}_wood_burners "A lamp with oil in it lies under the hut's bench. Scratched above it are a row of stones and a closed eye.".
   }
   Discovery {t}_wood_wort "Bog-myrtle grows along the causeway where the stones are sunk." {
     Found by searching {t}_wood_ride "Bog-myrtle grows thick where the causeway's stones have sunk, sweet when you crush it.".
@@ -717,7 +717,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last staithe the reeds go out flat to the sky. Far out, an island stands up with grey stones along its back." teaches {t}_wood_seen.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the island in the fen. Nobody in {town} goes out there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones in the fen.".
-  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the island in the fen. Take more light than seems sensible.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the island in the fen.".
   // The fen goes on without the company, by the world's own clock: bog-myrtle grows back, and not in winter;
   // some nights after the pike is killed a young one comes up the runs into the mere; rain shows the runs to anyone;
   // and once the company has been down under the stones, the next gale tears a bank of the mere away, with something
@@ -875,7 +875,7 @@
     Time 30 minutes.
     Resolve bestow(member, tactician).
     On success { Assert {t}_tr_laid(actor). Assert {t}_tr_perk_given(member, tactician). Assert knows(actor, {t}_tr_tusk). }
-    Result "{{t}_traveller} finds the post at the end of the staithe and hangs the jaw on it. 'There,' says {{t}_traveller}, and walks back along the boards lighter.".
+    Result "{{t}_traveller} finds the post at the end of the staithe and hangs the jaw on it. 'There,' says {{t}_traveller}, and walks back lighter.".
   }
   Observe {t}_tr_tusk_seen at {t}_wood_burners as fixture when {t}_tr_laid(party) "A pike's jaw hangs on the post at the end of the staithe, white against the black water.".
 // The mountain's first town (OR-8753): a village of slate roofs under a pass, where the shepherds bring the flocks down
@@ -902,7 +902,7 @@
   Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "The lane ends at a gate in a dry-stone wall. Beyond it the drove-way goes up the fell in long turns, grey with scree.".
   Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The fell is one black shape against the stars. Stones click on the scree above, and the road is lost a pace past the gate.".
   Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The drove-way climbs between walls of piled stone. Sheep look down at you from the scree, chewing.".
-  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "On the drove-way the dark is complete. A stone comes down the scree, then another. The wind hisses in the grass.".
+  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "In the dark a stone comes down the scree, then another. The wind hisses in the grass.".
   Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "A white cloud lies along the fell at the height of the road. A raven calls in it, near and then far.".
   Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Tufts of fleece hang on the wall, and a ewe's leg lies on the stones, bitten through. A beast feeds off this way." teaches {t}_wood_tracks.
   Entity {t}_wood_tracks: fact "A sheep-trod goes from the drove-way to a cave under the crag where a big beast feeds.".
@@ -912,7 +912,7 @@
   // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch.
   Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "A ewe's fleece lies at the cave mouth, torn into strips.".
   Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Deep in the cave the floor is scraped into a hollow, lined with bracken, where a great beast lies up.".
-  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, cut steps falling away into the black. Cold air comes up the steps, and the smell of wet rock." teaches {t}_wood_door.
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} Between the two biggest, cut steps fall away into the black. Cold air comes up them, and the smell of wet rock." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Under the lichen on the stone by the slot is a mark {old} cut there: a spiral, winding in." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "Beside the slot on the shoulder of the fell, {old} cut a spiral winding in.".
   // The door-stone, the fell's one marvel: it hums under the ear like a struck bell.
@@ -921,13 +921,13 @@
     Tries listening.
     State still "One stone lies apart from the rest, on its back, and the lichen will not grow on its face.".
   }
-  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, the way a bell goes on after the stroke. Under your cheek its face is cut with a spiral, winding in." teaches {t}_wood_mark.
+  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, like a struck bell. Its face is cut with a spiral, winding in." teaches {t}_wood_mark.
   Discovery {t}_wood_door "A stepped slot runs down into the dark between the two biggest stones on the shoulder of the fell.".
   // The quarrymen's hut: what they left, found by searching, or told by the shepherd once trusted.
   Item {t}_wood_lamp "a quarryman's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   Item {t}_wood_oil "the quarryman's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
   Discovery {t}_wood_hut "A lamp lies under the bench in the quarrymen's hut. Above it, a spiral is scratched into the bench." {
-    Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's bench. A row of stones is scratched into the slate above it, and a spiral.".
+    Found by searching {t}_wood_burners "A lamp with oil in it lies under the hut's bench. Scratched above it are a row of stones and a spiral.".
   }
   Discovery {t}_wood_wort "Wild thyme grows along the drove-way where the walls have fallen." {
     Found by searching {t}_wood_ride "Wild thyme grows thick where the wall has come down, sharp when you crush it.".
@@ -943,7 +943,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last roofs the fell goes up in grey scree. High on its shoulder, grey stones stand against the sky." teaches {t}_wood_seen.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones stand {lie}, on the shoulder of the fell. Nobody in {town} goes up there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones on the fell.".
-  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the shoulder of the fell. Take more light than seems sensible.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the shoulder of the fell.".
   // The fell goes on without the company, by the world's own clock: the thyme grows back, and not in winter;
   // some nights after the bear is killed a young one comes up the trod into the cave; rain shows the trod to anyone;
   // and once the company has been down under the stones, the next gale brings a slide of scree down, with something
@@ -1101,6 +1101,6 @@
     Time 30 minutes.
     Resolve bestow(member, tactician).
     On success { Assert {t}_tr_laid(actor). Assert {t}_tr_perk_given(member, tactician). Assert knows(actor, {t}_tr_tusk). }
-    Result "{{t}_traveller} finds the cairn on the quarry floor and lays the claw on its top stone. 'There,' says {{t}_traveller}, and walks back down the track lighter.".
+    Result "{{t}_traveller} finds the cairn on the quarry floor and lays the claw on its top stone. 'There,' says {{t}_traveller}, and walks back lighter.".
   }
   Observe {t}_tr_tusk_seen at {t}_wood_burners as fixture when {t}_tr_laid(party) "A bear's claw lies on the top stone of the cairn on the quarry floor, black against the slate.".

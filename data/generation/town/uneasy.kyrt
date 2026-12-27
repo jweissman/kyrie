@@ -4,10 +4,10 @@
 // Empathy reads the unease (data/rules/minds.kyr: feels), the ring can be asked after and is let go at half its price.
 // Nobody else is told: the town stays thin to everyone else.
 --- ring
-  Entity {s}_uneasy: fact "Under the talk of prices, {innkeeper} is uneasy about the ring of protection. It came up off a dead hand, and the house would sooner be rid of it.".
+  Entity {s}_uneasy: fact "{innkeeper} is uneasy about the ring of protection. It came off a dead hand, and the house would sooner be rid of it.".
   Initially Assert feels({s}_innkeeper, {s}_uneasy).
   Topic {s}_ring with {s}_innkeeper "Ask {{s}_innkeeper} about the ring of protection" when knows(actor, {s}_uneasy) once {
-    Says "{{s}_innkeeper} lifts the lid of the chest: 'A delver took it off a finger in the barrows.' The ring goes down on the bench. 'It turns a blow, they say: a hundred and fifty coin.'".
+    Says "{{s}_innkeeper} lifts the lid of the chest: 'A delver took it off a finger in the barrows. It turns a blow, they say: a hundred and fifty coin.'".
     On discuss { Set price({s}_innkeeper_ring_of_protection_1) to 150. }
   }
 // ---- The town's own encounters, written with the ring into the reference game's first town only, drawn from a repertoire (OR-8754: every
@@ -60,8 +60,8 @@
   Thing {t}_ant_room "the bare room" at {t}_ant_upstairs {
     State bare "A good room under the eaves, bare boards and one window. Seventeen pairs of antlers lean against the wall, waiting.".
     State single "One pair hangs over the bed, small and fine. The rest are stacked in the woodshed, where she cannot count them.".
-    State lodge "The racks are pegs and a rail for cloaks now, and a lamp hangs from the biggest. Nobody could call it more antlers. Everyone would.".
-    State greenwood "The walls are washed the green of beech leaves, and there is not one antler in the room. Oswy stands in the door and sighs.".
+    State lodge "The racks are pegs and a rail for cloaks now, and a lamp hangs from the biggest.".
+    State greenwood "The walls are washed beech-leaf green, and there is not one antler in the room. Oswy stands in the door and sighs.".
     Change single "Hang one pair over the bed, and put the rest in the woodshed" from bare to single.
     Change lodge "Turn the antlers into pegs, a rail and a lamp" from bare to lodge.
     Change greenwood "Wash the walls green, and carry every antler out" from bare to greenwood.
@@ -270,7 +270,7 @@
     Time 30 minutes.
     Resolve check(actor, lore, dc_fair).
     On success { Assert {t}_wk_clean(actor). Give the_wick to actor. }
-    Result "'That's her, the mother of them all!' cries the Wizard of the Wicks, pinching out a stub no longer than a thumb. 'As I promised: the Wick. Omens in it, and there is no other.'".
+    Result "'That's her, the mother of them all!' cries the Wizard of the Wicks, pinching out a stub no longer than a thumb. 'As I promised: the Wick. Omens in it.'".
     Otherwise "'Not that one,' says the Wizard of the Wicks. 'Nor that. She's in here, I know it!'".
   }
 //
