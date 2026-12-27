@@ -547,7 +547,7 @@ export class Itineraries {
       : toward.told.includes(id) && !toward.visited.has(id) ? 2 : 3;
   }
   // What the company knows of the country, through the knowledge door (see KnownCountry).
-  private static country(campaign: CampaignView): KnownCountry {
+  static country(campaign: CampaignView): KnownCountry {
     return KnownCountry.of(campaign.world, campaign.playerActor!);
   }
   private static byId(campaign: CampaignView): Map<string, Entity> {

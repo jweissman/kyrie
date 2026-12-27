@@ -4,8 +4,7 @@ import { MercyCommands, type Entity, type Module, type World, ObservationText, E
   Earned, ModuleWriter } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import { WaysInto } from './ways-into';
-import { KeptParts } from './kept-parts';
-import { ChartModel } from './chart-model';
+import { KeptParts } from './kept-parts'; import { ChartModel } from './chart-model';
 import { HexBounds } from '../topology/hex-bounds';
 import { LandModel } from './land-model';
 import { Overland } from './overland';
@@ -18,7 +17,8 @@ import { CompanySenses } from './company-senses';
 import { SiteOutsides } from './site-outsides';
 
 // One leg of a journey: by what way, from where to where, and how long it takes.
-export interface Leg { passage: string; way: string; from: string; to: string; minutes: number }
+interface Told { from: string; to: string }
+export interface Leg extends Told { passage: string; way: string; minutes: number }
 // The nearest way to a place: its minutes and its legs, and how many of them go onto or off a road.
 export interface Way { minutes: number; legs: Leg[]; roads: number }
 // What a search goes by: only ways open now (clear), across the open country besides (roam), the ways something
@@ -253,17 +253,18 @@ export class KnownWays {
     return Passages.leaves(m, from, on) ? [] : on;
   }
   // Toward a place the company was told of that no way it knows comes to: the place one way on from the nearest it has
-  // been in, back from that place by the fewest ways (AimLeading.told), never across the open country: the map's.
-  static told(campaign: CampaignView, place: string): string | undefined {
+  // been in, back from that place by the fewest ways (AimLeading.told), never across the open country: the map's. And
+  // where it sets out from; but: never from one of those (KeptOff).
+  static told(campaign: CampaignView, place: string, but?: (id: string) => boolean): Told | undefined {
     const w = campaign.world, been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
-    const index = EntityIndex.of(campaign.module.entities), { byId } = index, seen = new Set([place]);
+    const index = EntityIndex.of(campaign.module.entities), { byId } = index, seen = new Set([place, ...been]);
     for (const queue = [place]; queue.length;) {
       const to = queue.shift()!;
       for (const way of WaysInto.of(w.related('connects'), index, to)) {
         for (const [, from, end] of w.related('connects', way).map(c => c.args)) {
           if (!this.within(byId, end!, to) || this.within(byId, from!, to)
             || !this.shows(campaign, way, from!)) { continue; }
-          if (been.has(from!)) { return end; }
+          if (been.has(from!) && !but?.(from!)) { return { from: from!, to: end! }; }
           if (!seen.has(from!) && !LandModel.tract.test(from!)) { seen.add(from!); queue.push(from!); }
         }
       }

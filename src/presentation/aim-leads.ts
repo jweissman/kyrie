@@ -146,6 +146,11 @@ export class AimLeads {
   // (the herbs on Falkor's shelves at Newmeet, a door off the market-place where the fevered child's mother stood:
   // after she was asked, nothing was gold, M21's PL-28). Only a kind they want.
   static sellers(campaign: CampaignView, def: NonNullable<ReturnType<typeof Undertakings.followed>>): string[] {
+    return [...new Set(this.shelf(campaign, def).flatMap(s => [s.by, s.at].flatMap(x => x ?? [])))];
+  }
+  // Each such thing for sale, who sells it and the shop: which of them the coin there is would buy, SupplySought.
+  static shelf(campaign: CampaignView, def: NonNullable<ReturnType<typeof Undertakings.followed>>):
+    { thing: string; by?: string; at: string }[] {
     const { sold } = Processes.of(campaign, def).waitsOn.supply;
     if (!sold.length) { return []; }
     // Those in the town the company is in, where there are any: Windscar's had been led as well as Newmeet's own.
@@ -154,10 +159,10 @@ export class AimLeads {
     const byId = EntityIndex.of(campaign.module.entities).byId, town = this.town(byId, Knowing.here(campaign) ?? '');
     const shelf = sold.flatMap(({ thing, by }) => {
       const at = CompanyRecall.shop(campaign, thing) ?? (by && CompanyRecall.shop(campaign, by));
-      return at ? [{ at, by }] : [];
+      return at ? [{ thing, at, ...by ? { by } : {} }] : [];
     });
     const near = shelf.filter(s => town && this.town(byId, s.at) === town);
-    return [...new Set((near.length ? near : shelf).flatMap(s => [s.by, s.at].flatMap(x => x ?? [])))];
+    return near.length ? near : shelf;
   }
   private static town(byId: Map<string, Entity>, place: string): string | undefined {
     return Spatial.ancestry(byId, place).find(e => e.space?.kind === 'settlement')?.id;
@@ -195,7 +200,10 @@ export class AimLeads {
   private static reckoned(campaign: CampaignView, place: string): boolean {
     const here = Knowing.here(campaign), def = Undertakings.followed(campaign);
     if (!here || here === place || !def) { return true; }
-    const rows = Acts.at(campaign, place, Processes.of(campaign, def).mightBy)
+    // What it wants kept is bought or gathered there too, once there is the coin or the way (OR-12552).
+    const { mightBy, waitsOn: { supply } } = Processes.of(campaign, def);
+    const got = [...supply.sold.length ? ['buy_item'] : [], ...supply.grown.length ? ['gather'] : []];
+    const rows = Acts.at(campaign, place, got.length ? new Set([...mightBy, ...got]) : mightBy)
       .map(action => ({ action, choice: { id: action.id } }));
     return AimAdvances.of(campaign, rows).size > 0;
   }
