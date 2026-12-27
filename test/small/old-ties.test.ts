@@ -3,6 +3,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Overlays } from '../../src/overlays';
 import { OldTies } from '../../src/world/old-ties';
 import { Words } from '../../src/presentation/words';
+import { VoiceContext } from '../../src/narrative/voice-context';
 import { Tiny } from '../support/tiny';
 
 // Somebody in the first town knew whoever has come, by what they did before, and wants one thing of them (OR-11387).
@@ -51,6 +52,12 @@ describe('somebody who knew you', () => {
     expect(Tie.told(scribe)).toContain('‘This came wrapped round a cheese. Can you read it?’');
     expect([Tie.standing(soldier), Tie.row(soldier, 'tie_help(') !== '']).toEqual([0, true]);
     expect(JSON.stringify(soldier.leaf)).toMatch(/Stand in the door · [\w ]+ · one try/);
+  });
+  // Naivara had said "A stranger!" as a road walked with her years ago was about to be told (OR-12610).
+  it('is greeted as no stranger, whoever knew them', async () => {
+    const t = await Tie.of('scribe', 's0', { more: 'Person oswy "Oswy" at room { Role "a carter". Peaceable. Pronouns he. }' });
+    const known = (who: string) => VoiceContext.of(t.campaign, { kind: 'address', actor: who }, new Set()).known;
+    expect([known('t__finnan'), known('t__oswy')]).toEqual(['yes', undefined]);
   });
   // Said with what the letter brought, it had pushed the answers off a phone's page; and Finnan had said in one breath
   // that a soldier was not from here and that he had served beside him (25 December).
