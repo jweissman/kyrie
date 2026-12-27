@@ -27,6 +27,7 @@ import { Persona } from '../ports/persona';
 import { Roles } from '../ports/roles';
 import { PersonaStory, type PersonaShown } from './persona-story';
 import { CampaignReading } from './campaign-reading';
+import { ReadoutReads } from '../campaign/readout-reads';
 import { CompanySenses } from './company-senses';
 import { BattleLines, type BattleLine } from './battle-line';
 import { DoesRows, type DoesRow, type KnownSpell, type SpellSlots } from './does-rows';
@@ -140,11 +141,12 @@ export class CharacterSheets {
     return held && this.told(campaign.catalog, c, held, { pronouns: CampaignReading.pronoun(campaign, ref),
       apart: this.toldOthers(campaign, c.id) });
   }
-  // What is told already of those of the company before somebody, or of all of it, for one not of it.
+  // What is told already of those of the company before somebody, or of all of it, for one not of it: each read by its
+  // stamp (ReadoutReads), so that a sheet is kept while none of them changes.
   private static toldOthers(campaign: CampaignView, id: string): Set<string> {
-    const { creatures, partyIds } = campaign.readout, at = partyIds.indexOf(id);
-    return PersonaStory.apart((at < 0 ? partyIds : partyIds.slice(0, at)).flatMap(m => {
-      const { persona } = creatures.find(x => x.id === m) ?? {};
+    const all = ReadoutReads.inhabitants(campaign, campaign.playerActor ?? 'party') ?? [], at = all.indexOf(id);
+    return PersonaStory.apart((at < 0 ? all : all.slice(0, at)).flatMap(m => {
+      const persona = ReadoutReads.creature(campaign, m)?.persona;
       return persona ? [Persona.unpack(persona)] : [];
     }));
   }
