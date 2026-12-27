@@ -14,8 +14,10 @@ interface Rule extends Deed { of: keyof Doings; atLeast: number }
 export class Deeds {
   private static readonly read = new WeakMap<readonly CampaignEvent[],
     { at: number; last?: CampaignEvent; won: number; camps: number }>();
+  // Each says what was come to, which stays so however many come after it: "You have won a fight" had been the account
+  // of a life that won three (impatient-presser-v3-8, P55; OR-12808).
   static readonly table: Rule[] = [
-    { id: 'first_blood', title: 'First blood', text: 'You have won a fight.', of: 'won', atLeast: 1 },
+    { id: 'first_blood', title: 'First blood', text: 'You have won your first fight.', of: 'won', atLeast: 1 },
     { id: 'blooded', title: 'Blooded', text: 'You have won five fights.', of: 'won', atLeast: 5 },
     { id: 'afield', title: 'Afield', text: 'You have been to eight places.', of: 'visited', atLeast: 8 },
     { id: 'seen_through', title: 'Seen through', text: 'You have seen an undertaking through.', of: 'done', atLeast: 1 },
