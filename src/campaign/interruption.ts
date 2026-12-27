@@ -1,5 +1,6 @@
 import { EntityIndex, type Operator, type Predicate, type World, ModuleWriter, KyrObservations, Transitions } from 'kyr-lang';
 import { Nearby } from './nearby';
+import { Happenings, type Happening } from './happening';
 
 // What broke an act off, as it is told, and the perception whose words those are, where they are one's (its id).
 export interface BrokenBy { text: string; quotes?: string }
@@ -13,11 +14,14 @@ export interface Watch {
   easy: string[];
   // Whether the company was in the dark as it began: a light can only give out on one that had it.
   dark?: boolean;
+  // Whether the company sleeps while it lasts (its transition's Meanwhile), and wakes only for what must be answered.
+  asleep?: true;
 }
 // An activity the company can be interrupted in (a wait, a rest, a rite) passes a watch at a time. It stops when its
 // interruption comes to hold having not held when it began (someone arrives), or when something happens that the
 // company perceives where it is; a watchful one also when anyone comes or goes, or what is seen there changes. What
-// stopped it is told.
+// stopped it is told. One it sleeps through is broken by what must be answered alone (Happenings.wakes): whatever else
+// is said while it sleeps waits for the morning, and is told as it wakes (OR-12523).
 export class Interruption {
   // Whether an act may be broken off as it runs: its transition's watch says what may (Transitions.watch).
   static breaks(action: Operator): boolean { return !!Transitions.watch(action)?.until; }
@@ -29,12 +33,13 @@ export class Interruption {
       held: !!until && world.test(until), present: this.present(world, player), heard: 0,
       started: elapsed, looked: this.lines(world, player).map(o => o.id),
       easy: this.easy(world, player), dark: this.dark(world, player),
+      ...kept?.meanwhile?.some(call => call.name === 'asleep') ? { asleep: true as const } : {},
       ...kept?.watchful ? { seen: this.lines(world, player).map(o => o.id) } : {} };
   }
   // Why the activity stops after this watch, if it does.
-  static check(watch: Watch, world: World, player: string, happenings: { id: string; text: string }[]):
-    BrokenBy | undefined {
-    if (happenings.length > watch.heard) { return Interruption.quoting(happenings.at(-1)!); }
+  static check(watch: Watch, world: World, player: string, happenings: Happening[]): BrokenBy | undefined {
+    const heard = happenings.slice(watch.heard).findLast(h => !watch.asleep || Happenings.wakes(h));
+    if (heard) { return Interruption.quoting(heard); }
     const text = this.changes(watch, world, player);
     return text === undefined ? undefined : { text };
   }

@@ -31,3 +31,27 @@ it('a night in a bed, broken into, is told as a rest broken, and one that is not
   expect([!!whole.event.cut, whole.event.response]).toEqual([false,
     'You eat what is put in front of you, and sleep long, under a roof.']);
 });
+
+// "Your rest is broken. ‘Two days,’ says Thamior", of a favour done the day before, and the six hours were to begin
+// again (OR-12523). What asks nothing of a company asleep waits for the morning; what must be answered wakes it.
+const green = (told: string) => `
+  Place green "the green" is room outdoors. Initially Assert restful(green).
+  Company party "You" of 1 at green. Initially Set quantity(party, rations) to 4.
+  Person hob "Hob Ware" at green { Role "a drover". Species human. Peaceable. Pronouns he. }
+  Rule told near hob when watch(clock) >= 12 once says ${told}
+  Goal false.`;
+const slept = async (told: string) => {
+  const t = await Tiny.start(green(told), { horizon: ['care', 'inhabitants', 'bonds'] });
+  await t.perform('rest(party,t__green)');
+  const event = t.campaign.history.at(-1)!;
+  return { cut: !!event.cut, watches: event.elapsed, told: (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ') };
+};
+it('a remark made in the night waits for the morning, and what must be answered breaks the rest', async () => {
+  const remark = await slept(`"'Two days,' says {hob}, out of nothing." said by hob { Increase standingWith(hob, party) by 1. }`);
+  expect([remark.cut, remark.watches]).toEqual([false, 36]);
+  expect(remark.told).toMatch(/sleep for six hours[^]*Two days/);
+  expect(remark.told).not.toContain(Interruption.unrested);
+  const warned = await slept(`"'Off my grass by sunrise,' says {hob}." said by hob { Assert warned(hob, party). }`);
+  expect([warned.cut, warned.watches]).toEqual([true, 12]);
+  expect(warned.told).toMatch(/^Your rest is broken\. .Off my grass by sunrise/);
+});
