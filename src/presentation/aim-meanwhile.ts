@@ -187,7 +187,7 @@ export class AimMeanwhile {
   private static snare(aim: AimCase, { passage, visited, oneWay, destination: { id: to } }: Screen['exits'][number]):
     boolean {
     const { byId } = EntityIndex.of(aim.campaign.module.entities);
-    return passage === 'hazard' && !visited && !this.shuns(aim, { to, oneWay: !!oneWay })
+    return passage === 'hazard' && !visited && !this.shuns(aim, { from: aim.here, to, oneWay: !!oneWay })
       && AimAside.sites(aim.campaign, aim.lead.next).has(SiteOutsides.siteOf(byId, to) ?? '');
   }
   // The ways on from here that could be led to one by: into no fight that asks again, nor the dark, nor by a drop it
@@ -206,8 +206,9 @@ export class AimMeanwhile {
       avoid: new Set(screen.exits.map(e => e.destination.id).filter(id => !by.has(id))),
       shuns: this.shuns.bind(this, aim) });
   }
-  private static shuns({ campaign }: AimCase, { to, oneWay }: { to: string; oneWay: boolean }): boolean {
-    return oneWay || Guarded.refused(campaign, to);
+  private static shuns({ campaign }: AimCase, { from, to, oneWay }: { from: string; to: string; oneWay: boolean }):
+    boolean {
+    return oneWay || Guarded.refused(campaign, to) || Guarded.warded(campaign, to, from);
   }
   // The way there gold; or said, and not led, where it is straight back out by the way the gold has just brought the
   // company in (gold-rounds, s7's commoner: into the barrow's forecourt, and back out to the one waiting at the stair).

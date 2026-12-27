@@ -60,7 +60,8 @@ export class WayPast {
   }
   // The places on that way, the first first, by no leg the one who asks shuns.
   static clear(campaign: CampaignView, here: string, to: (id: string) => boolean, { avoid, risky, shuns }:
-    { avoid?: ReadonlySet<string>; risky?: boolean; shuns?: (leg: { to: string; oneWay: boolean }) => boolean } = {}):
+    { avoid?: ReadonlySet<string>; risky?: boolean;
+      shuns?: (leg: { from: string; to: string; oneWay: boolean }) => boolean } = {}):
     string[] | undefined {
     const graph = KnownWays.graph(campaign), by = new Map<string, string[]>([[here, []]]);
     for (const open = [here]; open.length;) {
@@ -68,7 +69,7 @@ export class WayPast {
       if (at !== here && to(at)) { return on; }
       for (const w of graph.get(at) ?? []) {
         if ((risky ? w.status === 'needs' : w.status !== 'open') || by.has(w.to) || (at === here && avoid?.has(w.to))
-          || Guarded.dreading(campaign, w.to) || shuns?.(w)) { continue; }
+          || Guarded.dreading(campaign, w.to) || shuns?.({ ...w, from: at })) { continue; }
         by.set(w.to, [...on, w.to]);
         open.push(w.to);
       }
