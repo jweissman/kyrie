@@ -76,7 +76,8 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     // The turn a fixed region that clips, its lines at its foot; Fresh the part of it that shrinks and scrolls. 100 px
     // since OR-8306 (150 had stood half empty over the hand, which then had room for one row whole on a phone); its
     // head 4 px since OR-8749, room for the newest line whole (a blow's three lines had had 55 px, its head cut).
-    expect(narrow).toMatch(new RegExp('> \\.slot > \\.turn \\{ box-sizing: border-box; height: 100px;\\s*padding-top: 4px;\\s*flex: none; '
+    expect(narrow).toMatch(new RegExp('> \\.slot > \\.turn \\{ box-sizing: border-box; height: var\\(--turn-h, 100px\\);'
+      + '\\s*padding-top: 4px;\\s*flex: none; '
       + 'flex-flow: column nowrap; justify-content: flex-end;[^}]*overflow: hidden; \\}'));
     expect(narrow).toContain('.fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto;');
     // The line that would be cut is not shown, as tall as it is (Scrolled): a fade of 8 px had gone through the middle

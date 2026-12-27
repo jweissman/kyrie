@@ -18,10 +18,13 @@
   :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .turn .now { padding-right: 72px; }
   :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .telling { order: 2; align-self: flex-end;
     position: relative; margin: -24px 0 0; }
+  :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .moves { order: 3; }
+}
+/* So too on a tablet held upright (fight.css). */
+@media (max-width: 600px), (min-width: 601px) and (min-height: 900px) and (orientation: portrait) {
   .fight.layout-field:not(.threshold, .reading, .ended) .telling-title { display: none; }
   :root .fight.layout-field:not(.threshold, .reading, .ended) .telling > .telling-head { background: none; border: 0;
     margin: 0; padding: 0; }
-  :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .moves { order: 3; }
 }
 /* On a phone the hand's four rows stand on the page's foot as they do in a fight by rounds, where the threshold's own
    had stood, and what that leaves over them is the telling's: held a hand's breadth higher, it had left the newest blow

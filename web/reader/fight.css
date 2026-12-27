@@ -428,9 +428,8 @@
   :root .fight.layout-field:not(.threshold):has(.foes > .fighter:nth-child(5)) { --abreast: 2; --ranks: 3; --most: .36; }
   :root .fight.layout-field:not(.threshold):has(.foes > .fighter:nth-child(7)) { --ranks: 4; }
   /* The whole fight read, they give their room to it. */
-  :root .fight.layout-field.reading:not(.threshold) { --foes-h: calc(var(--frame-h) * .18); }
+  :root .fight.layout-field.reading:not(.threshold) { --foes-h: calc(var(--frame-h) * .18); --turn-h: 34px; }
   .fight.layout-field.reading > .slot > .turn .fresh { display: none; }
-  :root .fight.fight.layout-field.reading:not(.threshold) > .slot > .turn { height: 34px; }
   :root .fight.layout-field:not(.threshold):has(.ours > .fighter:nth-child(4)) { --ours-h: 124px; }
   :root .fight.layout-field:not(.threshold) .side.foes { --side-cols: repeat(var(--abreast), minmax(0, 1fr)); gap: 4px;
     --row: calc((var(--foes-h) - 4px * (var(--ranks) - 1)) / var(--ranks)); }
@@ -441,16 +440,14 @@
   :root .fight.layout-field:not(.threshold) > .slot > .ours:has(> .fighter:nth-child(4)) { --row: 60px;
     --side-cols: repeat(2, minmax(0, 1fr)); }
   :root .fight.layout-field:not(.threshold) > .slot > .ours:has(> .fighter:nth-child(5)) { --side-cols: repeat(3, minmax(0, 1fr)); }
-  :root .fight.layout-field:not(.threshold) > .slot > .telling { grid-row: 5; }
-  :root .fight.layout-field .telling > .beat { justify-self: stretch; box-sizing: border-box; width: 100%; }
+  :root .fight.layout-field:not(.threshold) > .slot > .telling { grid-row: var(--telling-row, 5); }
+  :root .fight.layout-field .telling > .beat { align-self: stretch; }
   /* As on a phone, the telling is its newest lines over the hand, and the way to the whole of it ends the line that says
      whose turn it is: a log of its own between the company and those lines had been a sliver with an arrow in it. */
   .fight.layout-field:not(.threshold, .reading) > .slot > .telling > .beat { display: none; }
-  .fight.layout-field:not(.threshold, .reading, .ended) .telling-title { display: none; }
-  :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .telling { grid-row: 6; align-self: end;
-    justify-self: end; position: relative; z-index: 1; margin-bottom: -4px; }
-  :root .fight.layout-field:not(.threshold, .reading, .ended) .telling > .telling-head { background: none; border: 0;
-    margin: 0; padding: 0; }
+  :root .fight.layout-field:not(.threshold, .reading, .ended) { --telling-row: 6; }
+  :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .telling { align-self: end; justify-self: end;
+    translate: 0 4px; z-index: 1; }
   :root .fight.layout-field:not(.threshold) > .slot > .turn { grid-row: 6; }
   :root .fight.layout-field:not(.threshold) > .slot > .moves { grid-row: 7; }
 }
@@ -488,7 +485,7 @@
   /* Its 100 px (OR-8306: the hand's three rows at 390) given to the newest line whole, three lines of it (OR-8749: under
      the region's own 12 px, Fresh's 6 and its last line's margin, a blow's three lines had 55 px, its head cut, a
      scroll away): 4 px at its head, and the lines' margins between them, none after the last. */
-  .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; height: 100px;
+  .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; height: var(--turn-h, 100px);
     padding-top: 4px;
     flex: none; flex-flow: column nowrap; justify-content: flex-end; align-items: stretch; overflow: hidden; }
   /* What is new scrolls within the turn's fixed region, from the company's own act (FightStage.useRead, OR-10872), the
