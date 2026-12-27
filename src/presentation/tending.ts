@@ -52,7 +52,7 @@ export class Tending {
   // A spell cast on them (field_spell(caster, technique, recipient)), or a thing used on them (use_item(dose,
   // recipient)), that heals or lifts something.
   private static mend(act: Act, screen: Screen): Means | undefined {
-    const bound = this.bind(act);
+    const bound = this.bind(act, screen);
     if (bound) { return bound; }
     const [, kind, args = ''] = /^(field_spell|use_item)\((.*)\)$/.exec(act.command!) ?? [];
     const parts = args.split(','), recipient = parts.at(-1), spell = kind === 'field_spell';
@@ -70,10 +70,13 @@ export class Tending {
   // One fallen and not dead has their wounds bound (care.kyr's bind_wounds(actor, fallen_one)): no cure reaches the
   // senseless, but this does, and it is the one tending they can have (OR-6020: "Tend Wenna" offered, and nothing for
   // Thea, down beside her).
-  private static bind(act: Act): Means | undefined {
+  // By whoever would make the check, where that is not the one who plays, who may lie senseless too (OR-12803: "Tend
+  // yourself", for a warrior at 0 of 12).
+  private static bind(act: Act, screen: Screen): Means | undefined {
     const recipient = act.does === 'bind_wounds' ? act.binds?.fallen_one : undefined;
     if (!recipient) { return undefined; }
-    return { recipient, what: this.binding.toLowerCase(), choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
+    const by = screen.party.find(m => act.hand ? m.name.startsWith(act.hand) : m.hp > 0);
+    return { recipient, ...by ? { by } : {}, what: this.binding.toLowerCase(), choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
       command: act.command!, ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
       ...act.disabled ? { disabled: act.disabled } : {} } };
   }

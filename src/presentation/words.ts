@@ -59,7 +59,7 @@ export class Words {
     'study', 'sneak', 'slip', 'risk', 'swim', 'wade', 'cross', 'dig', 'unlock', 'lock', 'cut', 'free', 'warn',
     'collect', 'get', 'untie', 'tie', 'stake', 'heave', 'fit', 'lever', 'draw', 'ring', 'bury', 'claim', 'try', 'mend',
     'raise', 'lower', 'unbar', 'fill', 'cover', 'uncover', 'strike', 'cast', 'prepare', 'learn', 'advance', 'say',
-    'accuse',
+    'accuse', 'bind',
     // And of what one calling does and no other, or an old acquaintance asks (OR-11383, OR-11385, OR-11387).
     'drive', 'fetch', 'gentle', 'point', 'pretend', 'see', 'throw', 'trim',
     // And of what is done or said in a talk (OR-8010): "Help him, for a share of the load" had stood there as a label.

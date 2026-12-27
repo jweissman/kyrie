@@ -19,6 +19,8 @@ export interface PublicChoice {
   spends?: number;
   // How its try looks to whoever would make it, as its words say it (ChoiceWording.odds).
   looks?: string;
+  // Who of the company would make its try, where it is not the one who plays (ChoiceWording.hand).
+  hand?: string;
   // Whether it rules out others said to the same person, offered now (Alternatives.said): a talk opened never says it
   // as it opens either, the words left for the player to choose among (OR-10432).
   decides?: true;

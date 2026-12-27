@@ -68,6 +68,35 @@ export class SecondPerson {
   private static readonly irregular: Record<string, string> = { is: 'are', has: 'have', does: 'do', goes: 'go',
     was: 'were', lies: 'lie', dies: 'die', ties: 'tie' };
   private static readonly none = new Set(['as', 'its', 'this', 'his', 'us', 'yes', 'towards', 'besides', 'always']);
+  // The other way: authored words that say "you" of whoever stands for the company, said of the one who does it by
+  // name, where the one who plays does not ("{Actor} gets up against you" beside a player lying senseless: OR-12803).
+  // What is said in quotation marks stands as it is.
+  static other(text: string, name: string): string {
+    return text.replace(/\b(you|your|yours|yourself)\b( [a-z]+)?/gi, (all, word: string, next: string | undefined,
+      at: number) => {
+      if (this.spoken(text, at)) { return all; }
+      const before = text.slice(0, at), whose = Object.hasOwn(this.others, word.toLowerCase()), rest = next ?? '';
+      if (/\b(neither|both|each|one|two) of $/i.test(before)) { return `them${rest}`; }
+      const said = whose ? this.others[word.toLowerCase()]!.replace('{name}', name) : name;
+      const acts = !whose && !!next && (/^ (are|have|were)$/.test(next)
+        || this.subject.test(before) && !this.settled.test(next));
+      const head = /(^|[.!?]['’”"]? )$/.test(before) ? said.charAt(0).toUpperCase() + said.slice(1) : said;
+      return `${head}${acts ? ` ${this.third(next.trim())}` : rest}`;
+    }).replace(new RegExp(`^(${name} [^.!?]*? and )(hold|lift)\\b`),
+      (_, led: string, verb: string) => led + this.third(verb));
+  }
+  private static readonly others: Record<string, string> = { your: '{name}’s', yours: '{name}’s', yourself: 'themselves' };
+  private static readonly subject = new RegExp(`(^|[.!?,;:]['’”"]? |\\b(${['when', 'as', 'if', 'until', 'before', 'after',
+    'that', 'what', 'while', 'where', 'than', 'since', 'and', 'or', 'little', 'much'].join('|')}) )$`, 'i');
+  // Said the same of anyone: a verb in the past, one that helps another, and what is no verb.
+  private static readonly settled = new RegExp(`^ (${['had', 'did', 'came', 'said', 'can', 'will', 'would', 'could', 'might',
+    'must', 'may', 'shall', 'should', 'went', 'took', 'ran', 'and', 'or', 'on', 'in', 'to', 'the', 'a', 'over', 'up',
+    'down', 'from', 'with', 'by', 'at', 'as', '\\w+ed'].join('|')})$`);
+  // A verb as it is said of one other than you: "ask" is "asks", "carry" "carries".
+  static third(verb: string): string {
+    const odd = Object.entries(this.irregular).find(([, v]) => v === verb)?.[0];
+    return odd ?? (/[^aeiou]y$/.test(verb) ? `${verb.slice(0, -1)}ies` : /(s|sh|ch|x|z|o)$/.test(verb) ? `${verb}es` : `${verb}s`);
+  }
   // A verb said of one other than you, as it is said of you; nothing where the word is no such verb.
   static verb(word: string): string | undefined {
     if (this.none.has(word) || /ss$/.test(word)) { return undefined; }

@@ -1,6 +1,7 @@
 import type { Frame } from '../creation/protocol';
 import type { Choice } from '../presentation/choice-list';
 import type { Leaf } from '../presentation/fold';
+import { Hand } from '../presentation/hand';
 import { FourWords } from './four-words';
 import type { Menu } from './menu-model';
 import type { PlaceAsked } from './place-question';
@@ -20,13 +21,14 @@ export class RowDepths {
     const titles = primary.length ? FourWords.titles({ ...g ? { glance: g } : {}, screen: frame.screen, menu })
       : new Map<string, string>();
     const depths: Record<string, Depth> = {}, stakes = new RowStakes(menu);
-    place.rows.forEach((r, i) => {
-      const led = i < place.promoted ? primary[i]?.choice : undefined;
-      const depth = RowDepth.of((led && titles.get(led)) || r.label, place.marks[r.id], r.press, stakes.of(r));
+    const party = frame.screen.party, by = Hand.of(party), rows = Hand.rows(place.rows, party);
+    rows.forEach((r, i) => {
+      const led = i < place.promoted ? primary[i]?.choice : undefined, title = led && titles.get(led);
+      const depth = RowDepth.of(title ? Hand.led(r, title, by) : r.label, place.marks[r.id], r.press, stakes.of(r));
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }
     });
-    return { ...place, depths };
+    return { ...place, rows, depths };
   }
   // Each row's depths a question holds, by the row's id and by the command it does (a client that lists acts by their
   // commands finds them so: the terminal); a lens's acts' after the place's and a talk's (OR-8558), never over them.
@@ -48,8 +50,9 @@ export class RowDepths {
       if (d && r.command && !out.has(r.command)) { out.set(r.command, d); }
     }
   }
-  static talked(talk: TalkAsked): TalkAsked {
-    return { ...talk, depths: this.each(talk.rows, talk.marks) };
+  static talked(talk: TalkAsked, frame: Pick<Frame, 'screen'>): TalkAsked {
+    const rows = Hand.rows(talk.rows, frame.screen.party);
+    return { ...talk, rows, depths: this.each(rows, talk.marks) };
   }
   private static each(rows: Choice[], marks: Record<string, Leaf[]>): Record<string, Depth> {
     return Object.fromEntries(rows.map(r => [r.id, RowDepth.of(r.label, marks[r.id], undefined, r)]));

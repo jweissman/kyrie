@@ -15,7 +15,7 @@ import { Typography } from './typography';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences'; import { AimMet } from './aim-met';
-import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
+import { Spoken } from './spoken'; import { Hand } from './hand'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Strangers } from './strangers'; import { Succession } from './succession'; import { Readings } from './readings'; import { WentBy } from './went-by'; import { RowsNamed } from './rows-named';
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
@@ -503,7 +503,7 @@ export class Narrator {
       ContestedOpening.holds(campaign));
     // Each speech its own paragraph, a speaker's turn three sentences, the rest owed (OR-2103: SpeechOwed).
     const { lines: out, owed } = this.spoken(campaign, turned, { ...event, informant, fight });
-    return { ...told.said ? { said: begun ? Narrator.begun(begun) : Spoken.said(operator, told.said) } : {},
+    return { ...told.said ? { said: begun ? Narrator.begun(begun) : Hand.saying(campaign, event, told.said) } : {},
       lines: out, ...owed ? { owed } : {}, notes: noted.map(n => Noted.said(n)), ...noted.length ? { noted } : {},
       ...act ? { act } : {},
       tone: fight ? 'fight' : event.result === 'failure' ? 'fail' : 'act', ...feedback.taken?.length

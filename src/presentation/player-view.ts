@@ -174,6 +174,8 @@ export class PlayerView {
       if (spends) { row.choice.spends = spends; }
       const odds = ChoiceWording.odds(campaign, row.action);
       if (odds) { row.choice.looks = odds; }
+      const hand = odds && ChoiceWording.hand(campaign, row.action);
+      if (hand) { row.choice.hand = hand; }
       return [row];
     }, 'word', row.action.id) ?? []);
     const deciding = Alternatives.said(rows);
