@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { MapRows } from '../../src/presentation/map-rows';
 import { MapWays } from '../../src/presentation/map-ways';
+import { PlaySession } from '../../src/session/play-session';
 import { Narrator } from '../../src/presentation/narrator';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Serve } from '../../src/cli/serve';
@@ -64,6 +66,19 @@ describe('the map\'s ways across country', () => {
     // the next is still the engine's, set out on leg by leg.
     const bare = { ...t.screen, destinations: [], roads: [], around: [], mapped: [] };
     expect(MapWays.of(bare, 'hex:2').go).toMatchObject({ command: 'travel:t__t2', label: 'Go to the far fen' });
+  });
+  // Each way out of the hex on the map's page had done the way's own act, which goes over into no other hex, and
+  // was refused when it was taken, on the page and in the runner alike (OR-12700: "That can't be done just now.").
+  it('each go where they say when taken, those into the next hex too', async () => {
+    const t = await Tiny.start(fen, { chart, horizon: ['belongings', 'care'], earned: true });
+    await walk(t, 'green_out');
+    const kept = t.session.checkpoint(), steps = MapRows.of(glance(t)!, t.screen).filter(r => r.row.step && !r.close);
+    expect(steps.map(r => r.row.does)).toEqual(['travel:t__t0', 'travel:t__t2']);
+    for (const r of steps) {
+      const s = PlaySession.resume(kept);
+      await s.command({ key: r.row.does! });
+      expect(s.campaign.world.one('at', 'party')).toBe(r.place);
+    }
   });
   it('are offered alike by serve and the terminal, a row each', async () => {
     const t = await Tiny.start(fen, { chart, horizon: [] });

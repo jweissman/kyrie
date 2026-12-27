@@ -40,7 +40,7 @@ export class MapRows {
   private static enters(screen: Screen, row: Row, to: string): boolean {
     return screen.exits.some(e => e.destination.id === to && !e.crosses && (e.id === row.id || !!row.to));
   }
-  private static kind(row: Row): number { return row.does?.startsWith('travel:') ? 0 : 1; }
+  private static kind(row: Row): number { return row.step ? 1 : 0; }
   private static rank(leaves?: Leaf[]): number {
     const i = PlaceFacets.order.findIndex(a => PlaceFacets.aspects(leaves).includes(a));
     // Where another aim goes and the company has been, or a way is led for no more than a look: after what is marked.

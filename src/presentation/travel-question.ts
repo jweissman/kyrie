@@ -8,7 +8,7 @@ import { MapRows } from './map-rows';
 import { Surfaces } from './surfaces';
 
 // Where the company may set out for from here, asked by the engine for every client: its words, and a row a place,
-// each with the command that sets out (travel:<place>, or a way's go(…)), its minutes and the kind of journey it is.
+// each with the command that sets out (travel:<place>), its minutes and the kind of journey it is.
 // The terminal had planned its own (TB-09: travel: rows made from the screen's destinations, the town's places and the
 // roads, crossings from LandCrossing, and the glance's onward ways, then folded by JourneyFold), beside the page's
 // map, which reads MapRows; both now read this, one list, in the engine's order. Why a journey stopped is the
