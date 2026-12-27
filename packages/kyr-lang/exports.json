@@ -1,5 +1,5 @@
 {
- "version": "0.18.3",
+ "version": "0.19.0",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -234,8 +234,8 @@
   "RecordNames": "interface { entities, functions, installation, module, shared }",
   "RecordSpec": "type Omit<SemanticRecord, 'id' | 'reads' | 'writes'>",
   "Rename": "interface { entities, functions, kinds }",
-  "RouteSpec": "interface { actor, id, legs, priority, span?, when? }",
-  "Routes": "class { static actions, static anywhere, static company, static company_aim, static from, static head, static leg, static legs, static lower, static parse, static place, static priority, static second }",
+  "RouteSpec": "interface { actors, id, legs, priority, span?, when? }",
+  "Routes": "class { static actions, static anywhere, static company, static company_aim, static from, static head, static hour, static leg, static legs, static lower, static parse, static place, static priority, static second }",
   "Said": "interface { forms?, time, words }",
   "Save": "type { stat?: string; kind?: string; difficulty: Amount; success?: 'negate' | 'half'; again?: true; lesser?: number; lesserStatus?: string; leaveOne?: true; }",
   "SceneAct": "interface { line, text }",
