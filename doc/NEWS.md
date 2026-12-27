@@ -296,6 +296,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **Sent back is not the end of it.** Come home from a band that sent you back, and whoever keeps the inn names it and
   says how to go in on it; the second time, the Company's old hand will go down with you for half her hire. A band drawn
   out of a room brings whoever stands beside it, and the grey render strikes twice (OR-12302, OR-12304, OR-12305).
+- **An aim beyond you says so, and what would bring it within reach.** Alone against a fight you would lose, the page says
+  who would go with you, where they are and for what coin, and leads to other work or home until you have it. A held aim
+  says what keeps you from it, and goes on to the rest of the place (OR-12516, OR-12519, OR-12552 to OR-12565).
 
 ## Next to land
 
