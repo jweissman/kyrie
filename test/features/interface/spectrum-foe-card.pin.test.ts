@@ -12,10 +12,9 @@ import { ZxStand } from '../../../web/reader/spectrum/zx-stand';
 // However many they are and whatever the window, every card is whole in the region the grid gives it, a name's width
 // beside or under its figure, and the figures as large as that leaves them. How a figure is told from its parchment
 // and stood whole in its box is test/features/interface/spectrum-juice.pin.
-const sizes = [[1280, 800, 1], [1366, 650, 1], [1536, 730, 1], [1024, 768, 1], [1920, 960, 1], [820, 1180, 2],
-  [390, 844, 3]] as const;
 describe('Interface › The Spectrum\'s foes', () => {
-  it.each(sizes)('at %i by %i stand whole in their region, one of them or six', (width, height, dpr) => {
+  it.each([[1280, 800, 1], [1366, 650, 1], [1536, 730, 1], [1024, 768, 1], [1920, 960, 1], [820, 1180, 2],
+    [390, 844, 3]] as const)('at %i by %i stand whole in their region, one of them or six', (width, height, dpr) => {
     const grid = ZxGrids.of(width, height, dpr), region = ZxGrids.field(grid).foes, faults: string[] = [];
     for (let foes = 1; foes <= 6; foes++) {
       const s = ZxStand.of(foes, region), ranks = Math.ceil(foes / s.abreast), char = ZxStand.char;

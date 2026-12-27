@@ -23,7 +23,7 @@ describe('the Spectrum\'s foes in a browser', () => {
     browser = await MonoBrowser.launch(MonoBrowser.pictures);
   }, 300000);
   afterAll(async () => { await browser?.close(); if (site) { await rm(site, { recursive: true, force: true }); } });
-  it.each([[1, 1], [2, 3], [4, 6]])('stand in the light, %i against %i', async (company, foes) => {
+  it.each([[1, 1], [2, 3], [4, 6]] as const)('stand in the light, %i against %i', async (company, foes) => {
     if (!asked) { return; }
     const { page, driver: d, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site,
       query: '?render=spectrum' });

@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { CombatantRow } from '../../../src/presentation/screen-types';
 import { Typography } from '../../../src/presentation/typography';
@@ -6,10 +7,11 @@ import { PageFrame } from '../page-frame';
 import { FightCard } from './fight-card';
 import { FightMoves } from './fight-moves';
 import { FightWorn } from './fight-worn';
+import { Scrolled } from './scrolled';
 
 // A fight's threshold (OR-10899, DR-378): the place's own composition, the place's name at the left, what is told over
-// the rows at the right. Told: who stands against the company in a sentence, how it came to this (and any blow struck
-// before one of them could act), how it is reckoned and what their skills tell. Under the place's name, the company as
+// the rows at the right. Told: who stands against the company in a sentence, how it is reckoned, which Engage or Flee
+// turns on, how it came to this (and any blow struck before one of them could act) and what their skills tell. Under the place's name, the company as
 // the fight shows them. The rows are the engine's two. Engaged, the page goes to the left and the fight comes in from
 // the right (fight.css, .across).
 export class FightAtThreshold {
@@ -34,16 +36,17 @@ export class FightAtThreshold {
       {kinds.map(f => <li key={f.id}><FightCard.Face fighter={f} /></li>)}</ul> : null;
   }
   static View({ app, opens, engage }: { app: ReaderApp; opens?: string; engage: () => void }) {
-    const frame = app.state.frame!, combat = frame.combat!, parts = FightTold.parts(frame);
+    const frame = app.state.frame!, combat = frame.combat!, parts = FightTold.parts(frame), told = useRef<HTMLDivElement>(null);
+    Scrolled.useCue(told, combat);
     const of = (...kinds: FightKind[]) => parts.filter(p => kinds.includes(p.kind)).map(p => Typography.curl(p.text));
     return <PageFrame.View kind="fight" className="fight layout-field threshold"
       header={<div className="status"><p className="head-line">
         <span data-id="place">{Typography.curl(frame.screen.place.name)}</span></p></div>}
-      narrative={<><div className="before" data-region="threshold">
+      narrative={<><div className="before" data-region="threshold" ref={told}>
         <div className="meeting"><FightAtThreshold.Met foes={combat.foes} />
           <h1 className="against">{of('against')}</h1></div>
-        {of('began', 'blow', 'latest').map((l, i) => <p key={`o${i}`} className="began">{l}</p>)}
         {of('reckoning', 'moment').map((l, i) => <p key={`m${i}`} className="reckoning" data-region="reckoning">{l}</p>)}
+        {of('began', 'blow', 'latest').map((l, i) => <p key={`o${i}`} className="began">{l}</p>)}
         {of('known').map((l, i) => <p key={`k${i}`} className="known">{l}</p>)}
       </div>
       <FightCard.Side fighters={combat.allies} />

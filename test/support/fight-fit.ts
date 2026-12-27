@@ -145,13 +145,16 @@ export class FightFit {
   }
   // Each card a picture with the fight beside it, foe and friend (OR-11132, OR-11336; the owner, 28 December: "pictures
   // should take up the entire height and be pinned to the lhs -- no borders"): the picture from the card's head to its
-  // foot at its left edge, with no edge or ground of its own, the card bare of a border too.
+  // foot at its left edge, or, of an upright card, from side to side over the words and the greater part of it (DR-482);
+  // with no edge or ground of its own, the card bare of a border too.
   static async pictures(page: Page): Promise<string[]> {
     return page.evaluate(() => [...document.querySelectorAll('.fight .fighter')].flatMap(f => {
       const face = f.querySelector(':scope > .face'), who = (f.textContent ?? '').trim().slice(0, 30);
       if (!face) { return [`a card with no picture: ${who}`]; }
       const r = f.getBoundingClientRect(), p = face.getBoundingClientRect(), s = getComputedStyle(face);
-      const off = ([['left', p.left - r.left], ['head', p.top - r.top], ['foot', r.bottom - p.bottom]] as const)
+      const over = Math.abs(r.right - p.right) < 1 && p.height > r.height * .55;
+      const foot = over ? 0 : r.bottom - p.bottom;
+      const off = ([['left', p.left - r.left], ['head', p.top - r.top], ['foot', foot]] as const)
         .filter(([, by]) => Math.abs(by) > 0.75).map(([edge, by]) => `${edge} by ${by.toFixed(1)}`);
       const edged = [s, getComputedStyle(f)]
         .some(x => parseFloat(x.borderTopWidth) + parseFloat(x.borderLeftWidth) > 0);
@@ -174,8 +177,13 @@ export class FightFit {
   // The cards' sizes, one box for all of a side (the owner, 29 November, had asked for one for both; since 27 December
   // the foes are the picture of the page and stand larger, DR-482).
   static async sizes(page: Page, side: 'foes' | 'ours'): Promise<string[]> {
-    return page.evaluate(of => [...new Set([...document.querySelectorAll(`.fight .${of} .fighter`)]
-      .map(f => { const r = f.getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; }))], side);
+    return page.evaluate(of => {
+      const all = [...document.querySelectorAll(`.fight .${of} .fighter`)].map(f => f.getBoundingClientRect());
+      // A column a half pixel wide is drawn a pixel wider on one side than on the other: one size, to the eye.
+      const alike = (a: DOMRect, b: DOMRect) => Math.abs(a.width - b.width) <= 1 && Math.abs(a.height - b.height) <= 1;
+      return all.filter((r, i) => !all.slice(0, i).some(o => alike(o, r)))
+        .map(r => `${Math.round(r.width)}x${Math.round(r.height)}`);
+    }, side);
   }
   // How much of the screen's height each foe's card stands (OR-12541), the least of them.
   static async tall(page: Page): Promise<number> {
@@ -198,6 +206,24 @@ export class FightFit {
       const lines = [...document.querySelectorAll('.fight .telling p')].map(e => e.getBoundingClientRect())
         .filter(r => r.height > 0);
       return Math.round(box.bottom - Math.max(...lines.map(r => r.bottom)));
+    });
+  }
+  // How many of the telling's lines are whole in view, and how many there are (OR-12543: with five of a company at 1280
+  // by 800 the telling had shown its two arrows and not a word).
+  static async told(page: Page): Promise<{ seen: number; lines: number }> {
+    return page.evaluate(() => {
+      // A phone tells it by the turn (.fresh), the whole of it a touch away.
+      const beat = [...document.querySelectorAll('.fight .beat, .fight .turn .fresh')].find(e => e.getClientRects().length);
+      const box = beat?.getBoundingClientRect();
+      const range = document.createRange();
+      const tops = new Map<number, boolean>();
+      for (const p of beat?.querySelectorAll('p') ?? []) {
+        range.selectNodeContents(p);
+        for (const r of range.getClientRects()) {
+          if (r.width > 0) { tops.set(Math.round(r.bottom), r.top >= box!.top - 1 && r.bottom <= box!.bottom + 1); }
+        }
+      }
+      return { seen: [...tops.values()].filter(Boolean).length, lines: tops.size };
     });
   }
   // The room in the field past its cards: the field as wide as its cards, not an empty track (the foes' track had stood

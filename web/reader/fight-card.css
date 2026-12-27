@@ -191,7 +191,7 @@
   .fight .fighter .hp { height: 8px; }
   .fight .fighter .worn { --disc: 26px; }
   .fight .fighter .cost { font-size: 44px; }
-  .fight .fighter .cost.hard { font-size: 64px; }
+  .fight .fighter .cost.hard { font-size: 46px; }
 }
 /* An upright card, one foe alone or a band's two abreast: the picture its whole width and the words under it. */
 @container fighter (min-height: 138px) and (max-aspect-ratio: 5 / 4) {
@@ -214,7 +214,7 @@
   .fight .fighter .intent :is(.sep, .what:not(:first-child)) { display: none; }
   .fight .fighter .worn { --disc: 20px; }
   .fight .fighter .cost { font-size: 36px; }
-  .fight .fighter .cost.hard { font-size: 50px; }
+  .fight .fighter .cost.hard { font-size: 46px; }
 }
 @container fighter (min-height: 138px) and (max-width: 199.9px) {
   .fight .fighter .n { font: 500 15px/1.25 var(--do); }

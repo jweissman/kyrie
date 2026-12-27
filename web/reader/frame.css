@@ -119,13 +119,12 @@ html, body { overflow: hidden; }
   --row-tone: rgb(236, 230, 217); }
 :root .title-menu .way-in.choice-row.choice-row > .row-label { font: 500 15px/1.2 var(--do); letter-spacing: .26em;
   text-transform: uppercase; padding-left: .26em; }
-/* On the title a way in is its words and no more: no ground, no edge, and its mark only while the hand or the keys are
-   on it. The rows' own face and small caps, a touch's height. */
+/* On the title a way in is its words and its mark: no ground and no edge at rest. The rows' own face and small caps, a
+   touch's height. */
 :root .title-menu.simple .way-in.choice-row.choice-row { width: auto; height: var(--title-way); min-width: 200px;
   justify-content: center; padding: 0 26px; background: none; border-color: transparent; box-shadow: none;
   color: rgba(236, 230, 217, .72); }
-:root .title-menu.simple .way-in.choice-row.choice-row > .row-mark { left: 4px; top: 13px; bottom: 13px; opacity: 0; }
-:root .title-menu.simple .way-in.choice-row.choice-row:is([data-considered], :focus-visible) > .row-mark { opacity: 1; }
+:root .title-menu.simple .way-in.choice-row.choice-row > .row-mark { left: 4px; top: 13px; bottom: 13px; }
 :root .title-menu.simple .way-in.choice-row.choice-row > .row-label { font-size: 14px; letter-spacing: .26em;
   padding-left: .26em; }
 :root .title-menu .way-in.choice-row.choice-row:is([data-considered], :focus-visible) { color: var(--ivory); }

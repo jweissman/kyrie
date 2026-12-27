@@ -1326,7 +1326,7 @@ Feature: Fights that cost
   Scenario: The foes are the picture of a fight's page, from its threshold to its end
     Spec: test/fight-fit-browser.test.ts
     In: a fight that fits its window
-    Test: in active time, %i against %i, at every size
+    Test: in active time, 2 against 3, at every size
     Wanted: "Somehow lost a lot of what made it interesting as a screen." Acceptance: at 1280 by 800 and at 1920 by 1440
       each of three foes stands at least a sixth of the screen's height with its picture from head to foot, one alone or two
       stand larger, six are whole in view, and the threshold pictures who stands there; on a phone the pictures lead the
@@ -1360,7 +1360,7 @@ Feature: Fights that cost
   Scenario: A fight's telling takes the room its lines fill
     Spec: test/fight-fit-browser.test.ts
     In: a fight that fits its window
-    Test: in active time, %i against %i, at every size
+    Test: in active time, 2 against 3, at every size
     Wanted: The largest thing on a fight's page is a black log with two lines in it. Acceptance: at a desk's width the
       telling stands at the left, over the hand, as tall as what it holds up to the room there is, its newest blow large;
       the whole fight a touch away; no empty panel at any round | the owner, 27 December

@@ -279,10 +279,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's creature and juice
     Test: draws a foe by its kind's painting as a sprite, and marks the one the last exchange struck
 
-  Scenario: cuts a creature from its parchment: the figure the ink, the ground the paper
+  Scenario: cuts a creature from its parchment, the ground between its legs too, and keeps a pale robe
     Spec: test/features/interface/spectrum-juice.pin.test.ts
     In: Interface › The Spectrum's creature and juice
-    Test: cuts a creature from its parchment: the figure the ink, the ground the paper
+    Test: cuts a creature from its parchment, the ground between its legs too, and keeps a pale robe
 
   Scenario: plays a moment once, and none of it under reduced motion
     Spec: test/features/interface/spectrum-juice.pin.test.ts
@@ -294,30 +294,15 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's creature and juice
     Test: moves no row and no words: the sheet animates nothing, the painting shakes a quarter of a cell at most
 
-  Scenario: is half again as tall as it was, its sprite's canvas the shape of its box
+  Scenario: stand abreast to three on a desk, each over six times the size of the blot it was
     Spec: test/features/interface/spectrum-foe-card.pin.test.ts
-    In: Interface › The Spectrum's foe card
-    Test: is half again as tall as it was, its sprite's canvas the shape of its box
+    In: Interface › The Spectrum's foes
+    Test: stand abreast to three on a desk, each over six times the size of the blot it was
 
-  Scenario: at 1280 by 800 the foes' region holds two whole cards
+  Scenario: at 1280 by 800 stand whole in their region, one of them or six
     Spec: test/features/interface/spectrum-foe-card.pin.test.ts
-    In: Interface › The Spectrum's foe card
-    Test: at 1280 by 800 the foes' region holds two whole cards
-
-  Scenario: at 1024 by 768 the foes' region holds two whole cards
-    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
-    In: Interface › The Spectrum's foe card
-    Test: at 1024 by 768 the foes' region holds two whole cards
-
-  Scenario: at 820 by 1180 the foes' region holds two whole cards
-    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
-    In: Interface › The Spectrum's foe card
-    Test: at 820 by 1180 the foes' region holds two whole cards
-
-  Scenario: at 390 by 844 the foes' region holds two whole cards
-    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
-    In: Interface › The Spectrum's foe card
-    Test: at 390 by 844 the foes' region holds two whole cards
+    In: Interface › The Spectrum's foes
+    Test: at 1280 by 800 stand whole in their region, one of them or six
 
   @OR-2222 @P3 @direction
   Scenario: The Spectrum
@@ -870,12 +855,12 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The fight in the Spectrum, broken apart
     Test: says what a foe is, whom it goes for and what that costs, and one who yields as out of the fight (OR-11901)
 
-  Scenario: says a fight in active time: whether time runs, who acts and what falls next (OR-11903)
+  Scenario: says of a fight in active time who comes next and whose blow falls next, and never the clock (OR-11903, OR-12542)
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
-    Test: says a fight in active time: whether time runs, who acts and what falls next (OR-11903)
+    Test: says of a fight in active time who comes next and whose blow falls next, and never the clock (OR-11903, OR-12542)
 
-  Scenario: draws them small where the region is narrow and short, and has the room for them so
+  Scenario: are drawn at that size, a person's portrait as well, with how near each is to acting along its foot
     Spec: test/features/interface/spectrum-foe-card.pin.test.ts
-    In: Interface › The Spectrum's foe card
-    Test: draws them small where the region is narrow and short, and has the room for them so
+    In: Interface › The Spectrum's foes
+    Test: are drawn at that size, a person's portrait as well, with how near each is to acting along its foot

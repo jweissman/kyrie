@@ -12,7 +12,7 @@ import { ModuleWriter, World } from 'kyr-lang';
 export interface Foes { kind: string; count: number; level: number }
 type Save = ReturnType<PlaySession['checkpoint']>['save'];
 
-// A fight of a stated shape, as the save a player opens (OR-4280): a new life in s0 of a company of one to four, put
+// A fight of a stated shape, as the save a player opens (OR-4280): a new life in s0 of a company of one to five, put
 // in the reference dungeon's hall of the bones with a band of one, three, five or six there, and whoever lives there
 // gone; a candle lit there brings the band on at once. The owner's fight of 29 November (a thief and an elf ranger
 // against three zombies) had run off the window's right edge; one warrior alone had fit. The first of the company has a
@@ -25,7 +25,7 @@ type Save = ReturnType<PlaySession['checkpoint']>['save'];
 export class FightSave {
   static readonly people = [{ name: 'Dunstan', raceId: 'human', classId: 'thief' },
     { name: 'Naivara', raceId: 'elf', classId: 'ranger' }, { name: 'Hild', raceId: 'dwarf', classId: 'cleric' },
-    { name: 'Osric', raceId: 'human', classId: 'mage' }];
+    { name: 'Osric', raceId: 'human', classId: 'mage' }, { name: 'Merrin', raceId: 'elf', classId: 'bard' }];
   // Bands by how many they are: a zombie, three banshees, five centipedes; six, banshees again (six centipedes had
   // felled a lone thief before the company's first turn, so that the fight was never drawn: OR-8672).
   static readonly bands: Record<number, Foes> = { 1: { kind: 'zombie', count: 1, level: 1 },

@@ -587,7 +587,7 @@ Feature: Testing instruments
   Scenario: The contact sheets show the Spectrum's foes
     Spec: test/spectrum-foes-browser.test.ts
     In: the Spectrum's foes in a browser
-    Test: stand in the light, %i against %i
+    Test: stand in the light, 2 against 3
     Wanted: Every sheet of a fight in the Spectrum shows no foes at all, so a page looked at every night was never seen as a
       player sees it. The sheets open their pages from files, where the browser refuses the painter its pictures' pixels.
       Acceptance: a page opened as the sheets open it draws each foe | the lead, looking at the nightly sheets of 23, 25 and

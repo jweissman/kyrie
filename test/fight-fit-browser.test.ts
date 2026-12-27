@@ -18,9 +18,10 @@ import { WholeLines } from './support/whole-lines';
 // sizes and the owner's, at the Options' Size larger too, and on a phone: every word, card, bar, tag and row inside the
 // window and inside each box that clips it (words cut by a hiding box are a fault, as the window's edge is), every face
 // inside its card, one card's box for all of a side and the foes' the larger (DR-482: each of three at least a sixth
-// of the screen's height, one or two more), no empty panel under the telling, no card under the field's fold from 1366
-// by 650 up, and the field as wide as its cards, not an empty track (the hand's column the frame's own, the
-// painting between them); and the fight in the app's own dark value,
+// of the screen's height, one or two more, six an eighth on the lowest laptop), two lines at the least of what is told,
+// no empty panel under it, no card under the field's fold from 1366 by 650 up, and the field as wide as its cards, not
+// an empty track (the hand's column the frame's own, the painting between them); and the fight in the app's own dark
+// value,
 // the painting held far down under it (the owner, 2 December, after the folio of OR-4285).
 // And its report, once it has ended, leaves the party's aside its use (the owner, 28 December, OR-11070: "the aside
 // seems broken when you're in the after-action battle report (I couldn't click or use anything?)"), in both clients,
@@ -82,13 +83,15 @@ describe('a fight that fits its window', () => {
       if (size !== 'normal') { return; }
       // Every foe in view as first drawn, on a phone as on a desk (OR-11132): six stand two and two over the hand.
       faults.push(...(await FightFit.scrolled(page)).map(f => `${at}: ${f}`));
+      const told = await FightFit.told(page);
+      if (told.seen < Math.min(2, told.lines)) { faults.push(`${at}: ${told.seen} of the telling's ${told.lines} lines in view`); }
       if (width < 900) { faults.push(...(await FightFit.hand(page)).map(f => `${at}: ${f}`)); return; }
       for (const side of ['foes', 'ours'] as const) {
         const sizes = await FightFit.sizes(page, side);
         if (sizes.length !== 1) { faults.push(`${at}: ${side} of ${sizes.length} sizes (${sizes.join(' ')})`); }
       }
       const gap = await FightFit.gap(page), tall = await FightFit.tall(page), empty = await FightFit.empty(page);
-      if (tall < (foes < 3 ? 1 / 4 : 1 / 6)) { faults.push(`${at}: a foe ${tall.toFixed(2)} of the screen's height`); }
+      if (tall < (foes < 3 ? 1 / 4 : foes < 5 ? 1 / 6 : 1 / 8)) { faults.push(`${at}: a foe ${tall.toFixed(2)} of the screen's height`); }
       if (empty > 48) { faults.push(`${at}: ${empty} px of the telling's box under its last line`); }
       if (gap > 72) { faults.push(`${at}: ${gap} px of the field's track past its cards`); }
     };
@@ -105,8 +108,9 @@ describe('a fight that fits its window', () => {
   it('a company of 4 against 6, at every size', () => fits(4, 6), 300000);
   it('a company of 1 against 6, at every size', () => fits(1, 6), 300000);
   it('a company of 4 against 1, at every size', () => fits(4, 1), 300000);
+  it('a company of 5 against 3, at every size', () => fits(5, 3), 300000);
   // In active time (DR-441, DR-482): the same page, how near each is to acting a bar on its card.
-  it.each([[1, 1], [2, 3], [4, 6], [4, 1]])('in active time, %i against %i, at every size',
+  it.each([[1, 1], [2, 3], [4, 6], [4, 1]] as const)('in active time, %i against %i, at every size',
     (ours, foes) => fits(ours, foes, 'time'), 300000);
   const answers = async (render: 'painted' | 'spectrum', stands: 'beside' | 'over') => {
     if (!asked) { return; }
