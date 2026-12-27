@@ -42,12 +42,16 @@ export class Diagnostics {
       ? next && /^[a-z]/.test(next) ? `the ${kind} ended at the stop before "${next}": "${next}" goes before its final "."`
         : `the ${kind} is finished; a new declaration (Place, Person, Rule, …) or "}" comes next`
       : kind === 'Rule' && expected === '"{"' ? 'a Rule ends with its changes in braces, "{ }" if it only says something'
-        : undefined;
+        : kind === 'Action' && expected.includes('"{"') && /^(?:once|at|with|before|for)$/.test(next ?? '') ? this.actionHead
+          : undefined;
     if (!instead) { return message; }
     const line = expected.length > 60 ? `${instead.charAt(0).toUpperCase()}${instead.slice(1)}`
       : `Expected ${expected}: ${instead}`;
     return message.replace(/^Expected .*$/m, line);
   }
+  // `Action … with broker at comet` was refused with no word of the order (Tethys's favour, papercut 1).
+  private static readonly actionHead = 'an Action says its parts in one order: its words, `once`, `at` its place, '
+    + '`with` or `before` whom, `for` its price, then "{"';
   // The names an error is about: "Duplicate entity a, b", "Parameter shadows entity x", "Invalid argument x in …",
   // "Text names unknown entity {x}", "Unknown predicate x".
   private static names(message: string): string[] {

@@ -7,8 +7,8 @@ export class LintTarget {
   static of(path: string): string {
     if (/\.campaign\.json$/.test(path)) { return this.there(path); }
     const [, root = '', id = path] = /^(.*?)data\/adventures\/([\w-]+)(?:\/.*)?$/.exec(path) ?? [];
-    const campaign = /^[\w-]+$/.test(id) && `${root}data/campaigns/${id}.campaign.json`;
-    if (campaign && existsSync(campaign)) { return campaign; }
+    const campaign = this.campaign(id, root);
+    if (campaign) { return campaign; }
     this.there(path);
     if (/\.(kyr|scene|persona)$|(^|\/)module\.json$/.test(path)) {
       throw new Error(`${path}: one file of a module, which is read with what installs it. Lint a campaign that does, `
@@ -16,6 +16,11 @@ export class LintTarget {
         + '`bin/kyrie scene play <brick>` plays a situation alone');
     }
     return path;
+  }
+  // The campaign of an adventure's id, which `kyrie play` takes as `kyrie lint` does.
+  static campaign(id = '', root = ''): string | undefined {
+    const file = `${root}data/campaigns/${id}.campaign.json`;
+    return /^[\w-]+$/.test(id) && existsSync(file) ? file : undefined;
   }
   private static there(path: string): string {
     if (!existsSync(path)) { throw new Error(`${path}: there is no such file`); }

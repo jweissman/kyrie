@@ -42,6 +42,7 @@ were looked at again for no line of the piece: to be sure that no page shows a m
 ## Papercuts
 
 1. `Action … with broker at comet` is refused with `Expected "{" or "for"`. The order is `at`, then `with`; no message says it.
+   *Mended 26 December: the refusal says the order.*
 2. **An aim whose end is somebody's being in a place is led to by nothing.** With `until` a Query of `at(dova, ops) or
    at(dova, comet)`, the page said in operations "nothing that would further it can be done here now", over the act that ends it.
    A fact written beside the move (`Assert kept(dova). Assert at(dova, ops).`) mended it.
@@ -58,7 +59,9 @@ were looked at again for no line of the piece: to be sure that no page shows a m
 9. `Given state(shuttle, free).` did not open the shuttle's way on the next press.
 10. `bin/kyrie verify` takes the campaign's name (`tethys`) and then finds no tests, the specs lying under the folder's
     (`tethys-halcyon`), a name it refuses.
+    *Mended 26 December: a campaign's specs are those of the folders it installs.*
 11. `--probe "hour clock"` ends in a stack trace; a measure is `--probe "#hour clock"`.
+    *Mended 26 December: a measure is answered with its `#` or without, and `kyrie play tethys` finds the campaign.*
 12. A spec that names the Tethys campaign counts as starting a whole world, a count that may not rise, though it is one module.
     The held walk stands in test/boundary-coexist, which plays that campaign already.
 
