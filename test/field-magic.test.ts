@@ -97,7 +97,7 @@ describe('travel by a prepared spell', () => {
 
 describe('repairs in the field', () => {
   it('mends the vent of one solved coffer and takes the treasure without the frost', async () => {
-    const t = await start('mint_4', '', body, true);
+    const t = await start('mint_4', '', body, 'mage');
     await prepare(t, 'mend_object');
     const spell = 'loose_at(t__member_party_1,mend_object,t__mint_4_box)';
     expect(offered(t, spell)).toBeUndefined();

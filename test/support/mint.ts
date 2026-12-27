@@ -4,10 +4,11 @@ import { MintSite } from '../../src/world/deep/mint';
 import { Tiny } from './tiny';
 import { Beside } from '../../src/campaign/beside';
 
-// The generated site and both greens on just the rules the road and the undercroft use.
+// The generated site and both greens on just the rules the road and the undercroft use, for a mage or a warrior of a
+// level.
 const home = { id: 'town', name: 'Larch' }, other = { id: 'ford', name: 'Ford' };
 export const body = ModuleSource.text(MintSite.lines(home, other)).join('\n');
-export const start = (at = 'town_green', extra = '', site = body, mage = false) => Tiny.start(`
+export const start = (at = 'town_green', extra = '', site = body, as: 'mage' | number = 1) => Tiny.start(`
   Place town "Larch" is settlement.
   Place town_green "the green" is room within town outdoors.
   Place town_taproom "the taproom" is room within town indoors.
@@ -22,7 +23,7 @@ export const start = (at = 'town_green', extra = '', site = body, mage = false) 
   ${site}
   ${extra}
   Goal false.`, { horizon: ['belongings', 'inhabitants', 'probing', 'exploring', 'canon', 'elements'],
-  party: [{ name: 'Ilse', raceId: 'human', classId: mage ? 'mage' : 'warrior', level: mage ? 5 : 1 }] });
+  party: [{ name: 'Ilse', raceId: 'human', classId: as === 'mage' ? 'mage' : 'warrior', level: as === 'mage' ? 5 : as }] });
 export const at = (t: Tiny, id: string) => t.world.one('at', `t__mint_${id}`);
 export const foes = (t: Tiny, band = '3_guard') => Beside.foes(t.world, t.campaign.readout, `t__mint_${band}`);
 export const offered = (t: Tiny, name: string) => t.journey.choices().find(c => c.command?.startsWith(name))?.command;
