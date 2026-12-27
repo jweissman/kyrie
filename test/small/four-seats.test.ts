@@ -58,4 +58,24 @@ describe('the resting page\'s four rows', () => {
     offer.primary = offer.primary.map(o => o.choice === 't__bell#look' ? { ...o, whys: ['favour'] } : o);
     expect(four()).toEqual(['exit:t__mill', 't__bell#look', OnwardRows.id]);
   }, 20000);
+  // Led fourth in the taproom, the innkeeper with something new to say had given her row to the way out of it, and
+  // stood on the page after (s2's warrior, led by the page alone, 27 December; OR-12411).
+  it('keep whoever has something new to say, led last, but never in place of the aim\'s step', async () => {
+    const at = await page(`
+      Place yard "the yard" is room outdoors.
+      Passage gate "the gate" is path between green and yard.`);
+    const offer = at.frame.leaf.glance!.offer!, all = [...offer.primary, ...offer.rest];
+    const led = (whys: 'anew'[]) => {
+      offer.primary = ['exit:t__wood', 'exit:t__yard', 'exit:t__mill', 't__bell#look']
+        .map(id => all.find(o => o.choice === id)!).map(o => o.choice === 't__bell#look' ? { ...o, whys } : o);
+      return new RestingPage(at.frame, at.menu, 1);
+    };
+    expect(FourSeats.of(led([])).four.map(c => c.id)).not.toContain('t__bell#look');
+    const seats = FourSeats.of(led(['anew'])), ids = seats.four.map(c => c.id);
+    expect(ids).toContain('t__bell#look');
+    expect(ids).toContain('exit:t__mill');
+    expect(ids).toHaveLength(3);
+    // The rows the page draws as the engine offers them stop where the first was put off.
+    expect(seats.promoted).toBe(1);
+  }, 20000);
 });

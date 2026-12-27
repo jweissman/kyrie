@@ -4,6 +4,7 @@ import type { Offered } from '../presentation/offer';
 import { Attending } from '../presentation/attending';
 import { Doable } from '../presentation/doable';
 import { Obligations } from '../presentation/obligations';
+import { PerkAsked } from '../presentation/perk-asked';
 import { DoableJourneys } from '../presentation/doable-journeys';
 import type { MenuNode } from './menu-tree';
 import { PlaceMarks } from './place-marks';
@@ -57,9 +58,19 @@ export class RestingPage {
     return !!c.command?.startsWith('focus:page:') || ways.has(c.id) || ways.has(c.command ?? '');
   }
   golden(c: Choice): boolean { return PlaceMarks.tone(this.menu, c) === 'gold'; }
-  // What gives its place among the four to nothing: the aim's gold, a danger, and what will not wait.
+  // What gives its place among the four to nothing: the aim's gold, a danger, what will not wait, and whoever has
+  // something new to say.
   stays(c: Choice): boolean {
-    return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? '') || c === this.pressing;
+    return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? '') || c === this.pressing || c === this.word;
+  }
+  // The first the engine leads to for something new to say to the company (Anew, OR-12411), owed a place among the four
+  // until they are spoken to: led fourth, they had been put off the page by the way out of the room. None while a perk
+  // is asked as the four (PerkAsked), which is had before anything else.
+  get word(): Choice | undefined {
+    return this.once('word', () => {
+      const primary = this.frame.leaf.glance?.offer?.primary ?? [], n = primary.findIndex(o => o.whys?.includes('anew'));
+      return n < 0 || PerkAsked.told(this.frame.screen, primary) ? undefined : this.led[n]?.[0];
+    });
   }
   // The first of what the engine offers because it will not wait (Obligations.urgent: an answer owed, a favour with its
   // hours). An arm with eight hours to be saved had led the page in the dark, and once a torch was lit gave its row to

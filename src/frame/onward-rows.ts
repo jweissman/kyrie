@@ -26,10 +26,10 @@ export class OnwardRows {
     return !!frame.leaf.glance?.onward?.some(id => c.id === id || WayBack.under(c, id));
   }
   // The way all the way out (Compass), a row of its own beside the single step back, for both can be needed
-  // (OR-10337): in place of the last of the four that is not the aim's gold.
-  static out(at: Laid, out: string | undefined, golden: (c: Choice) => boolean): Laid {
+  // (OR-10337): in place of the last of the four that may give it (stays: the aim's gold, whoever has something new).
+  static out(at: Laid, out: string | undefined, stays: (c: Choice) => boolean): Laid {
     const exit = out && at.bumped.find(c => c.command === out);
-    const put = exit ? at.four.findLastIndex(c => !golden(c)) : -1;
+    const put = exit ? at.four.findLastIndex(c => !stays(c)) : -1;
     return !exit || put < 0 ? at : { ...at, four: [...at.four.filter((_, i) => i !== put), exit],
       bumped: [at.four[put]!, ...at.bumped.filter(c => c !== exit)], promoted: Math.min(at.promoted, put) };
   }
