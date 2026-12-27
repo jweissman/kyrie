@@ -3021,6 +3021,7 @@
     "test/small/home-told.test.ts": 2900,
     "test/small/something-new.test.ts": 2957,
     "test/small/no-climb-out.test.ts": 2300,
-    "test/small/aims-by-turns.test.ts": 3700
+    "test/small/aims-by-turns.test.ts": 3700,
+    "test/small/light-two-shops.test.ts": 3000
   }
 }
