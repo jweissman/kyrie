@@ -27,6 +27,11 @@ export class WorldKeying {
     const checkpoint = session.checkpoint(true);
     if (this.held && KeptGame.still(this.held, checkpoint)) { return checkpoint; }
     const keyed = await this.keyed(checkpoint);
+    // How the game differs from it, worked out a relation at a time and kept with it (KeptGame.split), in a turn of
+    // its own: with the checkpoint after it and the state's text, 100 to 140 ms that a press had waited (OR-12075).
+    await WorldKeying.turn();
+    KeptGame.differing(keyed, session.campaign.world);
+    await WorldKeying.turn();
     for (let up = under(); up; up = under()) { await up; }
     if (!mine()) { return undefined; }
     if (this.held?.key !== keyed.key) { this.held = { ...keyed, kept: false }; }
@@ -72,7 +77,9 @@ export class WorldKeying {
     const save = checkpoint.save, base = save.state.world.relations, shape = KeptGame.shape(save.module);
     const part: WorldPart = { module: save.module, ...save.definition ? { definition: save.definition } : {}, base };
     const text = await this.written(part, turn);
-    return { key: await this.key(text, turn), part, index: KeptGame.index(base), text, shape };
+    const key = await this.key(text, turn);
+    await turn();
+    return { key, part, index: KeptGame.index(base), text, shape };
   }
   // KeptGame.key, folded a slice at a time.
   static async key(text: string, turn = WorldKeying.turn): Promise<string> {

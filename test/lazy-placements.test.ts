@@ -11,6 +11,7 @@ import { RuleWakes } from '../src/campaign/rule-wakes';
 import { Costs } from '../src/costs';
 import { Composition } from '../src/world/compose/composition';
 import { Played } from './support/played';
+import { EngineTakeUp } from '../web/engine/engine-take-up';
 
 // A placement held back until the company nears it reaches, as it is first neared, the state the same world installed
 // whole has there (PendingPlacements; lazy-provinces.md's proof, on its cheapest rung). Lowmouth and Farholm, ten hexes
@@ -157,6 +158,23 @@ describe('a placement held back until it is neared', () => {
     }
     expect(given).toBeGreaterThan(0);
     expect(LazyProof.owned(lazy.campaign, held)).toEqual(LazyProof.owned(eager.campaign, held));
+  }, 30000);
+  // As the page takes it up: a press made in the midst of it is heard at its next module, not after the last (OR-9363:
+  // each asked whether one had been made, and none gave the loop a turn to hear it).
+  it('is given up for a press made while the page is taking it up', async () => {
+    const lazy = await Lazily.start(true), up = new EngineTakeUp(() => ({ toward: [] }), () => undefined);
+    let heard = 0;
+    for (const command of walk) {
+      const before = Digest.of(lazy.campaign), taking = up.run(lazy);
+      await new Promise(resolve => { setTimeout(resolve, 0); });
+      const under = !!up.under;
+      await up.yieldTo(command);
+      const taken = await taking;
+      if (under && !taken) { heard++; expect(Digest.of(lazy.campaign)).toBe(before); }
+      expect([command, under && taken]).toEqual([command, false]);
+      await Played.perform(lazy, command);
+    }
+    expect(heard).toBeGreaterThan(0);
   }, 30000);
   it('is taken up when an earned instrument shows its place, a lookout climbed, as the world installed whole has it', async () => {
     const eager = await Lazily.start(false), lazy = await Lazily.start(true);

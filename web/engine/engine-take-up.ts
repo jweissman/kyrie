@@ -9,6 +9,7 @@ import { Acts } from '../../src/process';
 import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenViews } from '../../src/presentation/screen-views';
+import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
 import type { DangerAhead } from './danger-ahead';
 import { PresentationResources } from '../../src/ports/presentation-resources';
@@ -94,7 +95,7 @@ export class EngineTakeUp {
     const ids = [...toward,
       ...[...screen?.around ?? [], ...screen?.destinations ?? [], ...screen?.roads ?? []].map(d => d.id)];
     this.yielding = false;
-    const taking = this.taking = session.takeUp(ids.filter((x): x is string => !!x), () => this.yielding)
+    const taking = this.taking = session.takeUp(ids.filter((x): x is string => !!x), () => this.pressing())
       .then(async took => { if (took) { await this.readAhead(session); } return took; })
       .catch(() => false).finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
@@ -116,6 +117,11 @@ export class EngineTakeUp {
     yield* EngineTakeUp.standing(session);
     yield HexBoundary.ready(c.module);
     yield EngineTakeUp.sorted();
+    // What the screen is built from, each in a turn of its own: what is offered, what is perceived, and what its rows
+    // ask of the world.
+    yield void c.offered();
+    yield void PlayerView.observe(c);
+    yield void ScreenModel.rows(c);
     const screen = ScreenModel.build(c);
     yield;
     // And the rooms' plan, which the frame lays beside its screen: a place taken up has it laid out again.
@@ -164,8 +170,13 @@ export class EngineTakeUp {
     return taking;
   }
   private async asks(first: (command: string) => boolean): Promise<boolean> {
+    return await this.pressing() && first(this.pressed);
+  }
+  // Whether a press has been made since this began, one waiting heard first. What is come near was asked it at every
+  // module and heard none, its installs waiting for nothing but each other: 90 to 430 ms a turn on a1's first ways.
+  private async pressing(): Promise<boolean> {
     if (!this.yielding) { await new Promise<void>(EngineTakeUp.turn); }
-    return this.yielding && first(this.pressed);
+    return this.yielding;
   }
   // A turn of the loop with no timer, which a browser may slow in a tab put away (a dozen of them had left the batch
   // to the press made on coming back to it): a message sent to itself, heard after those already come. Bun hears its

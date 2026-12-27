@@ -38,6 +38,20 @@ describe('what the next page reads, worked out ahead', () => {
       expect(seen.built.mock.calls.length + seen.told.mock.calls.length).toBe(0);
     } finally { Object.values(seen).forEach(x => { x.mockRestore(); }); }
   });
+  // What is come near is taken up a module at a time, each asking first whether a press was made: heard only where the
+  // asking gives the loop a turn, since the installs wait for nothing but each other (OR-9363: none did).
+  it('hears a press between two modules of what is come near', async () => {
+    const t = await Tiny.start(yard, { horizon: [] }), up = new EngineTakeUp(() => ({ toward: [] }), () => undefined);
+    let modules = 0;
+    const near = { ...taken(t.session), takeUp: async (_: readonly string[], stop: () => Promise<boolean>) => {
+      while (modules < 200) { if (await stop()) { return false; } modules++; }
+      return true;
+    } } as unknown as PlaySession;
+    const taking = up.run(near);
+    setImmediate(() => { void up.yieldTo('go'); });
+    expect(await taking).toBe(false);
+    expect(modules).toBeLessThan(200);
+  });
   // The reading a while after a page (EngineTakeUp.at) goes a step at a time as well: in one piece, with everyone's
   // painting in it, a press had waited a tenth of a second and more behind it (OR-10803).
   it('a while after a page, gives way to a press between two steps', async () => {

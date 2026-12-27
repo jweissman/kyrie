@@ -112,8 +112,11 @@ describe('the first page of a life in a1', () => {
   // the give-up had put back the world and not where each joins it, so a replay's digest was not the game's (OR-12299).
   it('are the same however often they were given up, and wherever', async () => {
     const one = await begun(), whole = one.copy();
-    await whole.soon();
-    for (const at of [1, 3]) {
+    let asks = 0;
+    await whole.soon(() => { asks++; return Promise.resolve(false); });
+    // As its first modules go in, and before each part of what the last is followed by: everyone projected, the world
+    // settled, and the watches they waited run through.
+    for (const at of [1, 3, asks - 3, asks - 2, asks - 1]) {
       let asked = 0;
       const s = one.copy(), given = s.soon(() => Promise.resolve(asked++ >= at));
       expect([await given.then(() => 'made', () => 'given up'), s.holding()]).toEqual(['given up', true]);

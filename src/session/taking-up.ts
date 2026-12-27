@@ -88,8 +88,11 @@ export class TakingUp {
     if (!due.length) { return false; }
     await this.taken(due, stop);
     // What the company perceives now, worked out while the player still reads: the next command asks it first (as
-    // the frame had it before the step), and would work it out then (a1's first way after one: 80 ms).
-    PlayerView.observe(campaign);
+    // the frame had it before the step), and would work it out then (a1's first way after one: 80 ms). Left to that
+    // command where it is made already; what it may do, and what it sees, each in a turn of its own.
+    if (await stop?.()) { return true; }
+    campaign.offered();
+    if (!await stop?.()) { PlayerView.observe(campaign); }
     return true;
   }
   private async taken(ids: readonly string[], stop?: Stop): Promise<void> {

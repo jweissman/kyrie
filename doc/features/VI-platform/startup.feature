@@ -800,8 +800,18 @@ Feature: Start-up and loading
       4.6 and 3.5 s, their ranges one), and so does any other way: who is met on it before the town's people are in the
       world changes face as they come. Still open for those, and so is the batch's own cost. The page had heard no press
       while it made a batch, whose installs never turned the worker's loop; it does so now between two modules of this
-      one. What is come near later (EngineTakeUp.run: four times on the golden walk, 470 to 990 ms each) still hears a
+      one. What is come near later (EngineTakeUp.run: four times on the golden walk, 470 to 990 ms each) still heard a
       press only at its end, though it is asked at every module whether to give up
+    Note: what is come near hears a press as well (27 Dec, turn-1227; test/small/read-ahead-yields, test/lazy-placements):
+      a turn of the worker's loop before each of its modules, and before each part of what the last is followed by, in
+      this batch too: everyone projected, the world settled, the watches they waited run through (test/placements-a1:
+      given up before any of the three, the same game). What the next page reads is worked out in more steps, a
+      forecast's fights stop at eight milliseconds and not at three fights, and a world new to keep has its differences
+      found in a turn of their own. The longest that a press made while the player reads would have waited, over six
+      ways, four runs a side taken in turn, the machine busy: a1 132 -> 88 ms at the median way and 210 to 251 -> 96 to
+      186 at the worst, kite 152 -> 94 and 198 to 394 -> 106 to 336; after the first page the longest is as it was,
+      300 to 560 and 240 to 470, one module's install or everyone's projection. Still open for the way into the green
+      and for the batch's own cost
     When: M22-beta, Instruments
 
   Scenario: A press that stays on the road in is answered before the first town's stories are made

@@ -53,4 +53,15 @@ export class ModuleLine {
     for (let i = 0; i < was.length; i++) { if (was[i] !== is[i]) { return undefined; } }
     return is.slice(was.length);
   }
+  // What a list of a module joined from another holds that the other's does not, wherever it stands, in its order: as
+  // `added` says, and of one joined in the midst of what was there too (a module set where its world would have had
+  // it); undefined where something the other's held is gone. For what is carried as a set, whose order says nothing.
+  static brought<T>(was: readonly T[], is: readonly T[]): readonly T[] | undefined {
+    if (is.length < was.length) { return undefined; }
+    let i = 0;
+    while (i < was.length && was[i] === is[i]) { i++; }
+    if (i === was.length) { return is.slice(i); }
+    const had = new Set(was.slice(i)), brought = is.slice(i).filter(x => !had.has(x));
+    return had.size === was.length - i && is.length - brought.length === was.length ? brought : undefined;
+  }
 }

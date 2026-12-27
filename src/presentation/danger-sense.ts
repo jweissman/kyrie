@@ -1,3 +1,4 @@
+import { FightBudget } from './fight-budget';
 import type { ItemCatalog } from '../item-catalog';
 import { CharacterFacts } from '../rules/character-facts';
 import { Flames } from '../rules/flames';
@@ -390,42 +391,37 @@ export class DangerSense {
   }
   // Each fight played out, kept by its seed (which names the fighters as they stand: see setup), so that a fight
   // played ahead while the player reads (step, advance) is not played again when the reckoning is asked at the act.
-  // How many fights not yet played may be played now (step's one; none counted otherwise).
-  private static budget?: number;
+  // What fights not yet played may be played now (step's; none counted otherwise).
+  private static budget?: FightBudget;
   // The nth fight of a forecast, seeded by its random identity (`${seed}:${n}`) and kept by its whole key (where it is
   // fought, who can do what, under which rules): a fight played ahead where the company would stand otherwise than it
   // does is not the one it fights.
   private static trial(set: Sides, n: number): Trial {
     const tried = this.scope.tried, at = `${set.id}:${n}`, kept = tried.get(at, set.canon);
     if (kept) { return kept; }
-    if (this.budget !== undefined && this.budget-- <= 0) { throw DangerSense.pending; }
+    if (this.budget?.spent()) { throw FightBudget.pending; }
     DangerSense.played++;
     return tried.set(at, set.canon, this.fought(set.ours, set.foes, { seed: `${set.key.seed}:${n}`, plain: n % 2 === 1 },
       set.place));
   }
   // How many fights have been played out, every reckoning's (a count, for what a forecast costs: forecast-time).
   static played = 0;
-  // Made when first thrown, not as the module is loaded: an error made at the engine's start captures the stack it is
-  // made on, the whole engine's script, and where a debugger is attached (the browser lane's) that stack's places were
-  // worked out by parsing the 22 MB again (OR-7110).
-  private static made?: Error;
-  private static get pending(): Error {
-    return DangerSense.made ??= new Error('one fight played; the reckoning goes on at the next step');
-  }
   // One fight more toward the whole reckoning of a group as reckon would make it were the company in its room (the same
   // fights, in its order), played while the player reads (DangerAhead, OR-4540): whether all are played now. Only the
   // fights are kept, each by where it is fought: the reckoning is made at the act from them, as it would be (fifteen
   // fights a foe first met had cost a still turn 60 to 120 ms).
   // Its forecast is kept once all are played, so that the screen of its room reads it by its key; and then the fight
   // the band would draw the company into on its coming (braced), so that the fight it joins reads its own kept.
-  static step(campaign: CampaignView, group: string, fights = 1): boolean {
-    this.budget = fights;
+  // At most so many fights, and no more of them once `ms` is gone: a fight is two milliseconds or forty, by who is in
+  // it and whether this process has played one like it. None: only who would fight, and where, is read (setup).
+  static step(campaign: CampaignView, group: string, fights = 1, ms = Infinity): boolean {
     try {
       const set = this.setup(campaign, group);
+      this.budget = new FightBudget(fights, ms);
       if (set) { this.forecast(set); this.braced(campaign, group, set); }
       return true;
     } catch (e) {
-      if (e === DangerSense.pending) { return false; }
+      if (e === FightBudget.pending) { return false; }
       throw e;
     } finally { this.budget = undefined; }
   }

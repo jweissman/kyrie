@@ -75,6 +75,7 @@ export class Acts {
       return by;
     });
   }
+  // Carried only where the join appended (added): the first act that tells a fact is the first in the module's order.
   private static carried<T>(module: Module, part: string, none: T, read: (was: T, acts: readonly Operator[]) => T): T {
     return ProcessMemo.of(module, part, () => {
       const near = ModuleLine.nearest(module, m => ProcessMemo.had<T>(m, part));

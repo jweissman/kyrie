@@ -104,6 +104,8 @@ export class KeptGame {
       ...save.joins ? { joins: save.joins } : {}, ...introduced.length ? { introduced } : {},
       facts: live ? this.differLive(live, facts.measures, world) : this.differ(facts, world) } } };
   }
+  // Its relations gone through once, ahead of the split that asks them.
+  static differing(world: Keyed, live: World): void { this.differLive(live, [], world); }
   // The same, from the world itself. A relation it still shares with the last world kept (the same list of facts: a
   // world shares a relation with the world it was forked from until it writes it) differs as it did then, so only
   // the relations written since are gone through, not every fact (Mission 15: 63 ms a command in a country of

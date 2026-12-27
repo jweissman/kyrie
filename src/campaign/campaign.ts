@@ -19,7 +19,7 @@ import type { CombatEvent, Fighter } from '../model'; import { CommittedWorld } 
 import { CompanyMirror } from './company-mirror'; import { Beside } from './beside';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
-import type { WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
+import type { Everyone } from './campaign-types'; import type { WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { SpellActs } from '../record/spell-act'; import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
 import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandStages } from './command-stages'; import { Fought } from './fought'; import { CommandRecord } from './command-record'; import { CommandRefused } from './command-refused'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { AwaitedStagings } from './awaited-stagings'; import { EventDelta, type Changing } from '../record/event-delta';
@@ -121,8 +121,9 @@ export class Campaign implements WatchHost {
   }
 
   // checked: the joined whole checked now; everyone: every actor's creature facts projected now (by default, when the
-  // whole is checked), else nobody's until the campaign next projects them.
-  install(request: BundleRequest, source: BundleSource, checked = true, everyone = checked): Promise<void> {
+  // whole is checked), else nobody's until the campaign next projects them. Or asked before each long part of that, by
+  // whoever installs between frames and would have a press heard there (PendingPlacements.making).
+  install(request: BundleRequest, source: BundleSource, checked = true, everyone: Everyone = checked): Promise<void> {
     return Installed.during(this.installation, async () => {
       this.installBoundary();
       if (!this.definition?.installations) { throw new Error('Install modules into a bundle-based campaign'); }
@@ -150,13 +151,16 @@ export class Campaign implements WatchHost {
       if (!this.current.partyIds.length) { this.current.partyIds = [...actors.find(a => a.player)?.members ?? []]; }
       // Everyone's facts projected, by the campaign's own projection (so that what it asks next is only what changed);
       // or, joined unchecked for a game being assembled, nobody's yet: everyone's once the last is in.
+      await Campaign.heard(everyone);
       if (everyone) { Costs.time('project', () => this.refresh()); }
+      await Campaign.heard(everyone);
       // Settled unless joined unchecked and for its newcomers only, as a game assembled joins all but its last (a start
       // had asked its country's every rule once for each of its 37 installs: 0.6 s; see assemble).
       if (checked || everyone) { Costs.time('rules settled', () => CampaignTick.settle(this)); } this.updateOutcome();
       // What it stages, after it, as a scenario's modules are (StagedSituations).
       for (const r of AwaitedStagings.now(this, draft, source)) { await this.install(r, source, checked, everyone); }
   }); }
+  private static async heard(everyone: Everyone) { if (typeof everyone === 'function') { await everyone(); } }
   private installBoundary() { if (this.executing || this.creatures.hasActiveLeases) { throw new Error('Install only between commands'); } }
   // Read many times a turn (the page's observation reads both), so given as they are, for reading only.
   get installations(): readonly InstalledModule[] { return this.definition?.installations ?? []; }

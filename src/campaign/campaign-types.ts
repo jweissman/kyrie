@@ -77,3 +77,5 @@ export interface CampaignSave {
 // projected: of a settled save, the actors its projection had read (a country kept: OR-8418), where not all of them.
 export interface Restored { save: CampaignSave; owned?: boolean; trusted?: boolean; settled?: boolean;
   projected?: readonly string[] }
+// Whether an install projects everyone once it is in; or asked before each long part of doing so (Campaign.install).
+export type Everyone = boolean | (() => Promise<void>);

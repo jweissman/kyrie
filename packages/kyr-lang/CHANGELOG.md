@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.19.1: what a list of a module joined from another holds that the other's does not is said wherever it stands (`ModuleLine.brought`), as `ModuleLine.added` says it of what was appended alone.
 - 0.19.0: a Route may be of several people who go together (`Route walk for vicar, clerk and child { … }`), each leg from an hour of the day as the clock says it (`from hour 13`, `from day 2 hour 9`): `RouteSpec.actors` is a list, where `RouteSpec.actor` was one (`Routes.hour` reads the hour); and a bracket's `when`, `if` and `unless` each take a condition of the world's or a phrase of the glossary.
 - 0.18.3: `RiddleNames.of` names the riddles of a module by the state each has of having been put, as the answers to them do (`Operator.answers`).
 - 0.18.2: `Bearing.opened` is a condition with every name in it said out, however many deep, its parts apart as an author writes them: to be read part by part, never tested.

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../../src/session/play-session';
 import { ForecastTool } from '../../src/cli/forecast-tool';
 import { DangerSense } from '../../src/presentation/danger-sense';
+import { FightBudget } from '../../src/presentation/fight-budget';
 import { ReckonedAhead } from '../../src/presentation/reckoned-ahead';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { Campaign } from '../../src/campaign/campaign';
@@ -41,6 +42,14 @@ const joined = (campaign: Campaign, place: string) => {
 };
 
 describe('a fight reckoned before it is joined', () => {
+  // A step of it is all that a press made meanwhile waits: three fights whatever they took were 55 to 102 ms where a
+  // band was first met (OR-12075).
+  it('is reckoned so many fights a step, one at least, and no more once its time is gone', () => {
+    const asked = (budget: FightBudget) => Array.from({ length: 4 }, () => budget.spent());
+    expect(asked(new FightBudget(3, Infinity))).toEqual([false, false, false, true]);
+    expect(asked(new FightBudget(3, -1))).toEqual([false, true, true, true]);
+    expect(asked(new FightBudget(0, Infinity))).toEqual([true, true, true, true]);
+  });
   it('is made afresh in as few fights as settle what it says', async () => {
     const campaign = await begun(), from = DangerSense.played;
     const said = ForecastTool.bands(campaign).map(band => DangerSense.reckon(campaign, band)?.text);
@@ -60,8 +69,9 @@ describe('a fight reckoned before it is joined', () => {
   // owlbear in the thicket is shown on its room's screen, to be attacked.
   it('is joined at once where it was made while the player read', async () => {
     for (const place of ['copse', 'thicket']) {
-      const campaign = await begun(), ahead = ReckonedAhead.of(campaign);
-      while (ReckonedAhead.next(campaign, ahead)) { /* one fight at a time, as the host's idle plays them */ }
+      const campaign = await begun();
+      // A step at a time, as the host's idle takes them.
+      Array.from(ReckonedAhead.steps(campaign));
       const cost = joined(campaign, place);
       expect(cost.joins).toBe(1);
       expect(cost.fights).toBe(0);

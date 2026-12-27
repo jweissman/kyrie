@@ -30,4 +30,14 @@ describe('a line of modules', () => {
     expect(ModuleLine.descends(last, ModuleLine.mark(next))).toBe(false);
     expect(ModuleLine.descends(next, first)).toBe(true);
   });
+  // What a join brought to a list is known wherever it was set: after what was there, or in the midst of it.
+  it('says what a list was brought, at its end or in its midst, and nothing where it lost any', () => {
+    const [a, b, c, d, e] = ['a', 'b', 'c', 'd', 'e'];
+    expect(ModuleLine.brought([a, b], [a, b, c, d])).toEqual([c, d]);
+    expect(ModuleLine.brought([a, b, c], [a, d, b, e, c])).toEqual([d, e]);
+    expect(ModuleLine.added([a, b, c], [a, d, b, e, c])).toBeUndefined();
+    expect(ModuleLine.brought([a, b], [a, b])).toEqual([]);
+    expect(ModuleLine.brought([a, b, c], [a, c, d])).toBeUndefined();
+    expect(ModuleLine.brought([a, b], [a])).toBeUndefined();
+  });
 });

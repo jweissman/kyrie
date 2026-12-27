@@ -301,7 +301,7 @@ export class Runner {
     if (!c.running || this.fight.fighting || c.command) { return; }
     this.session.spend('background', () => {
       AttentionReads.ready(c);
-      for (const ahead = ReckonedAhead.of(c); ReckonedAhead.next(c, ahead);) { /* a few fights at a time */ }
+      Array.from(ReckonedAhead.steps(c));
     });
   }
   // A line from an agent, answered by what the turn then says, or an error. Never thrown (the owner, 30 November;

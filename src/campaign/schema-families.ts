@@ -23,12 +23,12 @@ export class SchemaFamilies {
   private readonly acts: readonly Operator[];
   constructor(private readonly module: Module, from?: SchemaFamilies) {
     this.acts = module.actions.slice();
-    const added = from && ModuleLine.added(from.acts, module.actions);
+    const added = from && ModuleLine.brought(from.acts, module.actions);
     if (from && added) { this.carry(from, added); }
   }
   // What the families of the module this one's was made from (the same module grown by a thing given, or one joined
-  // to more: ModuleLine) found, with the acts it appended (OR-4881: the first telling leg after either had named and
-  // typed every act of the world again, the attention's 7 to 11 ms of the leg).
+  // to more: ModuleLine) found, with the acts it brought, wherever they stand (sets, all of it; OR-4881: the first
+  // telling leg after either had named and typed every act of the world again, the attention's 7 to 11 ms of the leg).
   private carry(from: SchemaFamilies, added: readonly Operator[]) {
     if (from.typing) {
       this.typing = new Map([...from.typing].map(([t, acts]) => [t, [...acts]]));

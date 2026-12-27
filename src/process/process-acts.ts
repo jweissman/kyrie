@@ -20,10 +20,11 @@ export class ProcessActs {
     return ProcessMemo.of(module, key, () => this.finding(module, calls, coin, key));
   }
   private static finding(module: Module, calls: readonly Wanted[], coin: boolean, key: string): ReadonlySet<string> {
-    // Found for a module this one was joined from, with the acts the join appended (ModuleLine; OR-4881: the first
+    // Found for a module this one was joined from, with the acts the join brought (ModuleLine; OR-4881: the first
     // telling leg after a join had gone through every act of the world again for it).
     const near = ModuleLine.nearest(module, m => ProcessMemo.had<ReadonlySet<string>>(m, key));
-    const added = near && ModuleLine.added(near.from.actions, module.actions), names = new Set(calls.map(c => c.name));
+    const added = near && ModuleLine.brought(near.from.actions, module.actions);
+    const names = new Set(calls.map(c => c.name));
     return new Set([...near && added ? near.was : [],
       ...(near && added ? added : module.actions).filter(a => (this.names(a, names) && this.could(module, a, calls))
         || (coin && (/^sell/.test(a.id) || (a.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity')))).map(a => a.id)]);

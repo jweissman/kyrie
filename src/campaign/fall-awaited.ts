@@ -33,9 +33,9 @@ export class FallAwaited {
     return read;
   }
   // A module joined from one already read (ModuleLine: an installation's join appends to its lists, its goal the
-  // join's own): that one's with what the join appended to each part, read alone (OR-127: each module a placement
-  // joined had walked the whole module again, 25–37 ms, as the first fight after it was reckoned). Sets, so the same
-  // as read whole (test/small/fall-awaited-joined).
+  // join's own): that one's with what the join brought to each part, wherever it stands, read alone (OR-127: each
+  // module a placement joined had walked the whole module again, 25–37 ms, as the first fight after it was reckoned).
+  // Sets, so the same as read whole (test/small/fall-awaited-joined).
   private static carried(module: Parts): Read | undefined {
     const near = ModuleLine.nearest(module as Module, m => this.kept.get(m as Parts));
     const from = near?.from as Parts | undefined;
@@ -45,7 +45,7 @@ export class FallAwaited {
     if (!near || !from || goal.named.size || goal.routed.size) { return undefined; }
     const added = this.lists.map(k => {
       const [was, is] = [this.list(from[k]), this.list(module[k])];
-      return was && is ? ModuleLine.added(was, is) : undefined;
+      return was && is ? ModuleLine.brought(was, is) : undefined;
     });
     if (added.some(a => a === undefined)) { return undefined; }
     const read = { named: new Set(near.was.named), routed: new Set(near.was.routed) };

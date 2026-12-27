@@ -178,6 +178,9 @@ export class PendingPlacements {
   // What was taken up between frames said, until the next command tells it.
   private static readonly aheadSaid = new WeakMap<Campaign, Happening[]>();
   static readonly stopped = 'Taking up what the world held back was given up for a command';
+  private static async asked(this: void, stop?: Stop): Promise<void> {
+    if (await stop?.()) { throw new Error(PendingPlacements.stopped); }
+  }
   // What the placements taken up after a command said in its watch, kept with the command's result while it is open
   // and told with it (CommandResult.keep), as the world installed whole told it in that command's own: a story come
   // into by one step from two hexes off, the ringer's nod on his green. After the words of rules the step already had,
@@ -283,12 +286,16 @@ export class PendingPlacements {
     current.held = current.held!.filter(x => !ids.has(x.id));
     current.neared = [...current.neared ?? [], ...taking.map(p => ({ id: p.id, at: current.elapsed }))];
     const requests = taking.flatMap(p => [this.source(p, source)].flatMap(from => p.requests.map(r => ({ r, from }))));
+    // Asked before each module, and before each part of what the last is followed by: everyone projected, the world
+    // settled, and the watches these waited run through, which had been one turn of the loop, 220 to 290 ms (OR-9363).
+    const asked = PendingPlacements.asked.bind(undefined, stop);
     for (const [i, { r, from }] of requests.entries()) {
-      if (await stop?.()) { throw new Error(PendingPlacements.stopped); }
+      await asked();
       await this.before(campaign, r, source);
       await campaign.install({ ...r, bundle: this.found(r.bundle, source), begun: 0 }, from, false,
-        i === requests.length - 1);
+        i === requests.length - 1 && asked);
     }
+    await asked();
     const before = campaign.world, said = Costs.time('caught up',
       () => taking.flatMap(p => this.caughtUp(campaign, p.requests.map(r => r.id))));
     campaign.commitWorld(Costs.time('names placed', () => campaign.world.placed(before)));
