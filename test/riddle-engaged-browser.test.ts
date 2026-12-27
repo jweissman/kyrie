@@ -14,6 +14,7 @@ import type { MonoDriver } from './support/mono-driver';
 // first, as the page walk goes (test/page-walk-browser), by the rows a player sees: the badger in the old drift
 // fought by the page's own fight, as it stands between the company and the fallen prop (under-the-fall.pin, since
 // OR-461 to OR-464), and Ivor paid off the prop with the pinch-bar it turned up (the knot, OR-8801).
+// The drove's life, asked for by name: another of the country's reasons comes out at Gatesend (OR-12270).
 const outOfTheAdit = async (d: MonoDriver) => {
   for (const words of [/light a (torch|candle)/i, /^To the old gallery/, /^To the old drift$/, /^Attack$/,
     /^(?!Push).*old miner's pinch-bar/, /^Look at the fallen prop$/,
@@ -40,7 +41,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the old woman\'s riddle on the page
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     it(`is the menu once stopped for, her answers first, at ${size.width}`, async () => {
       const { page, errors, driver: d } = await MonoBrowser.page(browser, size,
-        { site, pointer: size.width < 600, query: '?world=iscoed' });
+        { site, pointer: size.width < 600, query: '?world=iscoed&origin=drove' });
       page.setDefaultTimeout(8000);
       await page.waitForSelector('[data-mode="create"]', { timeout: 180000 });
       await page.click('[data-action="start"]');

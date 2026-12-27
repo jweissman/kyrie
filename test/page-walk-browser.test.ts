@@ -23,6 +23,8 @@ import { PageRunner } from '../scripts/cold-play/page-runner';
 // and the bar is the dealing no die decides), under the prop, and down to the green, where the drove road's walk
 // begins. The adit's own incidents are
 // test/features/world/under-the-fall.pin's.
+// The drove is asked for by name (?origin=drove): which of Iscoed's three reasons a life made at creation comes for is
+// drawn by who it is, and one renamed had come out of the adit on the aunt's weir's green, at Gatesend (OR-12270).
 // The prop is lifted from its own drawer, opened by its likeness (pressing the likeness alone had left it down, and
 // the drift's mouth beyond it pressed with the drawer open: the driver's fallback).
 // In the dark of the fall no way on is open: the compass's mark, where the company has one, is shut (a life begins
@@ -110,7 +112,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
   }, 30000);
   it('follows an aim, searches and walks the town, by a player\'s controls', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, pointer: false, query: '?world=iscoed' });
+      { site, pointer: false, query: '?world=iscoed&origin=drove' });
     page.setDefaultTimeout(8000);
     await page.waitForSelector('[data-mode="create"]', { timeout: 180000 });
     await page.click('[data-action="start"]');
@@ -151,7 +153,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
   // The map's rows are the engine's journeys, every one reached a page at a time (MapRows, OR-152).
   it('leaves Porthalen by the map to a place across the country, by a player\'s controls (OR-152)', async () => {
     const { page, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, pointer: false, query: '?world=iscoed' });
+      { site, pointer: false, query: '?world=iscoed&origin=drove' });
     page.setDefaultTimeout(8000);
     await page.waitForSelector('[data-mode="create"]', { timeout: 180000 });
     await page.click('[data-action="start"]');

@@ -42,7 +42,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Behind the Wainscot in the browser'
     await act(d, 'To Bootscrape street');
     expect(await text(page)).toMatch(/WANTED, A RATCATCHER/);
     if (shots) { await page.screenshot({ path: `${shots}/browser-2-bootscrape.png` }); }
-    await act(d, 'To the top of the doorstep', 'by the Slot', 'To the Letterdrift');
+    // The house is told by its place alone while the company knows of no other way in (OR-12160); the way lit says
+    // that it is the Slot.
+    await act(d, 'To the top of the doorstep', 'Into the house', 'To the Letterdrift');
     expect(await text(page)).toMatch(/three hundred years of letters/);
     if (shots) { await page.screenshot({ path: `${shots}/browser-3-letterdrift.png` }); }
     await act(d, 'To the Skirting');
