@@ -80,7 +80,7 @@ export class GlanceLines {
     // Beside a danger that has just turned on the company, a trap waits for a look (the mill's yard, its captain's axe
     // out: test/small/mill-page-words).
     const armed = told.sight && !back && !life?.danger
-      ? this.armed(screen, defs, MadeOut.traps(campaign, at.delta).harms) : [];
+      ? this.armed(screen, defs, MadeOut.traps(CompanySenses.traps(campaign), defs, at.delta).harms) : [];
     if (armed.length) { told.sight = { ...told.sight!, text: [told.sight!.text, ...armed].join(' ') }; }
     return { ...told, changed, pointed, ...life?.subject ? { lived: life.subject } : {} };
   }
@@ -161,9 +161,10 @@ export class GlanceLines {
   static lighting(campaign: CampaignView, screen: Screen, told: Told | undefined, who?: string): Lighting | undefined {
     if (!told?.feedback.lit) { return undefined; }
     const recall = CompanyRecall.of(campaign), shown = screen.people.some(p => !p.companion && !recall.sighted(p.id));
-    return { here: screen.place.id, module: campaign.module, defs: CompanySenses.observations(campaign),
-      traps: MadeOut.traps(campaign, campaign.changed(told.event)), recall, ...who && shown ? { who } : {},
-      warns: Keepers.warns.bind(Keepers, campaign),
+    const defs = CompanySenses.observations(campaign);
+    return { here: screen.place.id, module: campaign.module, defs,
+      traps: MadeOut.traps(CompanySenses.traps(campaign), defs, campaign.changed(told.event)), recall,
+      ...who && shown ? { who } : {}, warns: Keepers.warns.bind(Keepers, campaign),
       contents: this.contents.bind(this, campaign, screen) };
   }
   // What the company itself left changed here (a chest it opened), as it stands now: come back to, the place had been

@@ -1,6 +1,4 @@
-import { Delta, type WorldDelta } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view';
-import { CompanySenses } from './company-senses';
+import { Delta, type Observation, type WorldDelta } from 'kyr-lang';
 
 // The traps here as their signs are to be told: those that would hurt the company as it stands (CompanySenses.traps),
 // and those this command has just made out for what they are, with what it was taught of them (facts).
@@ -13,12 +11,13 @@ export interface TrapsTold { harms: ReadonlyMap<string, boolean>; made: Readonly
 // a candle had shown the mage a glyph that shimmers, and then the glyph. The sign is kept for a look. Known by what
 // the command taught: a sight of the trap (about) whose teaching the company learned in it.
 export class MadeOut {
-  static traps(campaign: CampaignView, delta?: WorldDelta): TrapsTold {
-    const all = CompanySenses.traps(campaign), made = new Map<string, boolean>();
+  static traps(all: ReadonlyMap<string, boolean>, defs: ReadonlyMap<string, Observation>, delta?: WorldDelta):
+    TrapsTold {
+    const made = new Map<string, boolean>();
     const facts = new Set<string>();
     const learned = new Set(delta && all.size ? Delta.facts(delta, 'knows').map(args => args[1]) : []);
     if (learned.size) {
-      for (const { about, teaches } of CompanySenses.observations(campaign).values()) {
+      for (const { about, teaches } of defs.values()) {
         if (about && teaches && all.has(about) && learned.has(teaches)) { made.set(about, true); facts.add(teaches); }
       }
     }
