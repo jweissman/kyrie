@@ -89,17 +89,24 @@ export class Outmatched {
   }
   // Or whoever stands here and would go along, where one alone stands at the way into a site not yet been in, which
   // the aim goes into: asked before, and not after. Four led lives of sixteen had gone down past the one waiting at the
-  // stair, met wolves at the adit's mouth, come straight back up and asked (OR-11319). At the way in alone: said in a
-  // taproom, of a town across the country, it held the setting out up.
+  // stair, met wolves at the adit's mouth, come straight back up and asked (OR-11319). At the way in, or in a house an
+  // hour from it at most: said in a taproom, of a town across the country, it held the setting out up; and let be in
+  // the town below the stones, it was said at the stones, and the gold went straight back down for them (OR-12449).
   static beside(campaign: CampaignView, here: string): Help | undefined {
     if (!this.alone(campaign)) { return undefined; }
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const lead = AimLeading.at(campaign, { place: { id: here } }), next = lead?.next[0];
-    const site = next && lead.source === 'toward' ? SiteOutsides.siteOf(byId, next) : undefined;
-    if (!site || SiteRest.goneInto({ campaign }, site) || !KnownWays.graph(campaign).get(here)
-      ?.some(w => SiteOutsides.siteOf(byId, w.to) === site)) { return undefined; }
+    const site = next && lead.source === 'toward' ? SiteOutsides.siteOf(byId, next)
+      ?? SiteOutsides.of(campaign.world, byId).get(next) : undefined;
+    if (!site || SiteRest.goneInto({ campaign }, site) || !this.near(campaign, here, next!, site)) { return undefined; }
     const help = this.helper(campaign);
     return help?.at === here ? { ...help, before: true } : undefined;
+  }
+  private static near(campaign: CampaignView, here: string, next: string, site: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const way = KnownWays.way(campaign, here, id => id === next || SiteOutsides.siteOf(byId, id) === site,
+      { able: true });
+    return !!way && way.minutes <= 60;
   }
   // Or the fight the aim builds toward, beyond the company as it stands, however many it is: the core of a situation
   // its author declared, open still, of which the aim is a step (its installation's), a band whom the company has not

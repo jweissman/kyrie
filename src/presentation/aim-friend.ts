@@ -1,13 +1,12 @@
 import type { Promoted } from './glance-types';
 
 // Someone to take along, led where the aim's fight is beyond who goes (Outmatched), in the aim's gold; a talk with
-// them, for the asking to come along inside it.
+// them, for the asking to come along inside it, before whatever else their talk was led for (OR-12449).
 export class AimFriend {
   static asking(a: Promoted): Promoted {
-    const ask = a.for ? undefined
-      : a.inside?.find(x => x.whys?.includes('companion') || x.aspects.includes('companionship'));
+    const ask = a.inside?.find(x => x.whys?.includes('companion') || x.aspects.includes('companionship'));
     return { ...a, continues: true, aspects: ['undertaking', ...a.aspects.filter(x => x !== 'undertaking')],
-      ...ask ? { for: ask.command } : {} };
+      ...ask ? { for: ask.command, inside: [ask, ...a.inside!.filter(x => x !== ask)] } : {} };
   }
   // With no help here, and nothing of its own leading here but ways on to the unseen, the way out toward the town
   // leads in their place: whom to ask is there (OR-10869: a warrior of talirawe, told at the adit's mouth to ask

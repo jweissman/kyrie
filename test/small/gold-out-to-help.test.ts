@@ -77,15 +77,14 @@ describe('the way out to whoever would go along', () => {
   }, 60000);
   // One alone goes in with whoever stands at the way in and would go along, asked before and not after (OR-11319): four
   // led lives of sixteen had gone down past them, met what was there, come straight back up and asked.
+  const at = (hob: string) => row()
+    .replace('"Hob" at green', `"Hob" at ${hob}`).replace('Person troll "the troll" at hall { Role "a troll". Species troll. Level 6. }', '')
+    .replace('Objective slay when not dead(troll) toward troll "Put down {troll}."', 'Thing cup "a cup" at hall { State kept "A cup.". }\n  '
+      + 'Objective cup when at(cup, hall) toward workings "Find the cup, in the workings."');
+  const seeking = async (kyr: string) => (await Tiny.start(kyr, { horizon: ['conflict', 'probing', 'belongings'],
+    party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] })).follow('cup');
   it('is not gone past: one alone is led to ask whoever waits at the way in, before going in', async () => {
-    const at = (hob: string) => row()
-      .replace('"Hob" at green', `"Hob" at ${hob}`).replace('Person troll "the troll" at hall { Role "a troll". Species troll. Level 6. }', '')
-      .replace('Objective slay when not dead(troll) toward troll "Put down {troll}."', 'Thing cup "a cup" at hall { State kept "A cup.". }\n  '
-        + 'Objective cup when at(cup, hall) toward workings "Find the cup, in the workings."');
-    const led = async (hob: string) => {
-      const t = await Tiny.start(at(hob), { horizon: ['conflict', 'probing', 'belongings'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
-      return t.follow('cup').perform('go(t__lane,t__ford)');
-    };
+    const led = async (hob: string) => (await seeking(at(hob))).perform('go(t__lane,t__ford)');
     const met = await led('ford');
     expect(met.glance.continuance?.said).toBe('Before you go in alone, ask Hob, at the ford, to go with you.');
     expect(met.gold.map(a => a.label)).toEqual(['Talk to Hob']);
@@ -93,5 +92,23 @@ describe('the way out to whoever would go along', () => {
     await met.perform('recruit(t__hob)');
     expect(met.gold.map(a => a.exit)).toEqual(['exit:t__mouth']);
     expect((await led('green')).gold.map(a => a.exit)).toEqual(['exit:t__mouth']);
+  }, 60000);
+  // So in a house an hour from the way in at most, before the gold leads out of it: led to the stones over the town, a
+  // warrior was told there that nothing was open to one alone, and led straight back down to ask (OR-12449). From a
+  // town across the country the setting out is not held up for it. The row opens on the asking, before what else
+  // there is to hear of them.
+  it('is asked in the town under the way in, and not in one a journey from it', async () => {
+    const towers = `Entity seen: fact "a light is seen in the tower".
+      Topic hob_towers with hob "Ask {hob} about the towers" when not knows(party, seen) once {
+        Says "'There is a light in it some nights,' says {hob}.". On discuss { Assert knows(party, seen). } }
+      Goal false.`;
+    const up = at('green').replace('at(cup, hall) toward workings "Find the cup, in the workings."', 'not at(party, ford) toward ford "Go up to the ford."');
+    const near = await seeking(up.replace('Goal false.', towers));
+    expect(near.glance.continuance?.said).toBe('Before you go in alone, ask Hob, at the green, to go with you.');
+    expect(near.gold.map(a => a.for)).toEqual(['recruit(t__hob)']);
+    await near.perform('recruit(t__hob)');
+    expect(near.gold.map(a => a.exit)).toEqual(['exit:t__ford']);
+    const far = await seeking(up.replace(/taking 10 minutes/g, 'taking 90 minutes'));
+    expect(far.gold.map(a => a.exit)).toEqual(['exit:t__ford']);
   }, 60000);
 });

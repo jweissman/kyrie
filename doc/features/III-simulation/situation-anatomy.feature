@@ -128,6 +128,17 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Status: open (26 Dec)
     When: M22-beta, World
 
+  @OR-12456 @P2 @requirement
+  Scenario: A companion's trouble is not the same one in every life
+    Wanted: Somebody who goes with the company asks a favour of it once on each kind of ground, and there is one favour
+      for the road (the tin bird), one under a roof or the ground (the black hand) and one in a town (the dark lamp).
+      Three first hours of four read on 27 December told the black hand at the same press, on the same ledge, in the
+      same words. Two more for the road and two more for under the ground, each with an hour, a cost and something
+      that comes of it, drawn by the country and the one who asks. A blind player called the tin bird the best thing
+      in the game. Acceptance: over twelve led lives no favour is met in more than a third of them | the first hours
+      of pufopude, fowigono and nuvabefu, 27 December
+    Status: open (27 Dec)
+
   @OR-11788 @P3 @requirement
   Scenario: Who did a favour finds it kept in the Notes until what comes of it has come
     Wanted: A favour done (coin added to a stranger's, a ladder held, a bite cut out) has something come of it hours or

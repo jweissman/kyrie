@@ -85,6 +85,21 @@ describe('a room lit where a band has left its signs', () => {
     expect(await lit(true)).not.toContain('Husks');
   });
 });
+// And what is first heard there is told, whatever waits for a look: the light does not show it. Tolman's bitten hand
+// had two rows under the ledge, and no word said of any hand (OR-12450).
+describe('somebody first heard as a light is lit', () => {
+  it('is told, though the room has its three sentences', async () => {
+    const t = await Tiny.start(vault.replace('  Goal false.', `  Relation bitten(who: group).
+      Person tolman "Tolman" at yard { Role "a digger". Level 1. Species human. }
+      Observe asking at vault as sound when bitten(tolman) "Tolman pulls off a glove. The hand is black.".
+      Rule bites when at(party, vault) and not holding(party, torch) and not bitten(tolman) { Assert bitten(tolman). }
+      Goal false.`), { horizon: ['belongings', 'inhabitants'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+    await t.perform('go(t__door,t__vault)');
+    await t.perform('light_item(t__party_1__torch)');
+    expect(told(t)).toContain('Tolman pulls off a glove. The hand is black.');
+    expect(told(t).join(' ')).not.toContain('Its makers cut their name');
+  });
+});
 describe('a room seen again by a light lit again', () => {
   it('is recalled by its first sentence, what is new told whole, and the room whole on a look', async () => {
     const t = await Tiny.start(hall, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });

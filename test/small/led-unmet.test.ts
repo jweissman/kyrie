@@ -84,5 +84,9 @@ describe('a question led to someone not yet met', () => {
       .toBe('Talk to the sellsword on the green — ask what brings him here');
     expect(Doable.called('Talk to a drover\'s boy', 'Ask the drover\'s boy what he was doing on the hill'))
       .toBe('Talk to a drover\'s boy — ask what he was doing on the hill');
+    // And a greeting is the talk itself (OR-12451), where a thing given is not.
+    expect(Doable.called('Talk to Eamon', 'Talk to Eamon')).toBe('Talk to Eamon');
+    expect(Doable.called('Talk to Alison Wade', 'Speak with Alison Wade')).toBe('Talk to Alison Wade');
+    expect(Doable.called('Talk to Alison Wade', 'Give healing herbs')).toBe('Talk to Alison Wade — give healing herbs');
   });
 });
