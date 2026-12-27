@@ -27,7 +27,8 @@ export class Processes {
   // glance and the talk alike). What it read (each aim's condition) noted again wherever it is used again (WorldMemo):
   // a journey's part kept by the aims held had read none of them.
   static held(campaign: ProcessSource): ProcessView[] { return this.aims(campaign).map(o => this.of(campaign, o)); }
-  private static aims(campaign: ProcessSource): readonly Objective[] {
+  // The same, as their authors declared them.
+  static aims(campaign: ProcessSource): readonly Objective[] {
     return ProcessMemo.once(campaign, 'held', () =>
       this.near(campaign, (campaign.module.objectives ?? []).filter(o => campaign.world.test(o.when))));
   }

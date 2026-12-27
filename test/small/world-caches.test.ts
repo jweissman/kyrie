@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 // The parser first: Kyr's entry, loaded first, meets the language's inner cycle half-made (OR-542).
 import { ModuleParser, KeptReading, ModuleWriter, World, type Change, type Module, type Operator } from 'kyr-lang';
 import { WorldCaches } from '../../scripts/world-caches';
@@ -91,6 +91,17 @@ describe('a value kept for a world, used again inside a reading', () => {
       x => Undertakings.held({ world: x, module, installations: [] } as unknown as Campaign).map(o => o.id));
     expect([r.before, r.after]).toEqual([[], ['fetch']]);
     expect(r.holds).toBe(false);
+  });
+  // Asked some eighty times a turn, it had gone through every aim of the world each time (OR-12622).
+  it('the aims held, worked out once for a world, to each asker a list of its own (Undertakings)', () => {
+    const { w } = start(`Module u "U" { Kind thing. Relation sent(thing). Entity reeve: thing "the reeve". }`);
+    const objectives = ['first', 'second'].map(id => ({ id, text: id, when: call('sent', 'reeve') }));
+    const all = spyOn(objectives, 'filter'), sent = w.apply([assert('sent', 'reeve')]);
+    const campaign = { world: sent, module: { objectives }, installations: [] } as unknown as Campaign;
+    const asked = [1, 2, 3].map(() => Undertakings.held(campaign));
+    expect(all).toHaveBeenCalledTimes(1);
+    asked[0]!.pop();
+    expect(asked.map(a => a.map(o => o.id))).toEqual([['first'], ['first', 'second'], ['first', 'second']]);
   });
   it('a reading of the campaign as it stands, read as everything is (CampaignReading)', () => {
     const { w } = start(`Module r "R" { Kind thing. Relation sent(thing). Entity reeve: thing "the reeve". }`);
