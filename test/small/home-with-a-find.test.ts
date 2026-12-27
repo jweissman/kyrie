@@ -69,6 +69,16 @@ describe('a company home with a find worth coin', () => {
       Objective sloes when light(party) and not been(party, mill) toward mill "Pick the sloes at {mill} by daylight.".`);
     expect(four(t).slice(0, 2)).toEqual(["To Mabel's shop, to sell the aquamarine", '*To the old mill']);
   });
+  it('sells to one who has asked something of the company too, the talk before the way out', async () => {
+    const t = await home('far', `Topic news with mabel "Ask Mabel for the news" when true once {
+        Says "'None. And how was the road?' says Mabel.". }
+      Topic fair with mabel "Say it was fair" answering news when true once { Says "'Good,' says Mabel.". }`);
+    await t.play("^To Mabel's shop", '^Ask Mabel for the news', '^To the green', "^To Mabel's shop");
+    expect(four(t).slice(0, 2)).toEqual(['Talk to Mabel', '*To the green']);
+    const h = new HonestPlayer(t.session);
+    for (let i = 0; i < 6 && purse(t) < 100; i++) { expect(t.where()).toBe('t__shop'); await h.step(); }
+    expect(purse(t)).toBe(135);
+  });
   it('is led there beside a step the aim has in the town, and with none followed', async () => {
     expect(four(await home('word'))).toEqual(['*To the Bell', 'Down to the mine', "To Mabel's shop, to sell the aquamarine"]);
     const t = await home(undefined);

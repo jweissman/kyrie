@@ -98,7 +98,7 @@ export class Laden {
   static led(acts: Promoted[], cands: readonly Candidate[], sale: Sale | undefined, page: Stood): Promoted[] {
     const row = sale && cands.find(c => !c.barred && !c.held && !c.spent && !c.passed && this.is(c, sale, page.here));
     const was = row && acts.find(a => a.choice === row.choice);
-    if (!row || was?.continues || acts.some(a => this.first.has(a.why))) { return acts; }
+    if (!row || was?.continues || acts.some(a => a !== was && this.first.has(a.why))) { return acts; }
     const made = was && was.tier < 3 && was.why !== 'held' ? was : Promotion.ledFor(row, 'spoils', ['spoils', ...row.whys]);
     const rest = acts.filter(a => a !== was);
     const n = this.leaves(rest.find(a => a.continues), sale, page) ? 0
