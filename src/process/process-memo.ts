@@ -21,4 +21,8 @@ export class ProcessMemo {
   static once<T>({ module, world }: Pick<ProcessSource, 'module' | 'world'>, part: string, read: () => T): T {
     return this.of(module, 'worlds', () => new WorldMemo<unknown>()).of(world, part, read) as T;
   }
+  // The same, carried on to the next world while nothing it read has been written there (WorldMemo's across).
+  static carried<T>({ module, world }: Pick<ProcessSource, 'module' | 'world'>, part: string, read: () => T): T {
+    return this.of(module, 'worlds carried', () => new WorldMemo<unknown>(true)).of(world, part, read) as T;
+  }
 }

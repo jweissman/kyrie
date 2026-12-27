@@ -36,7 +36,7 @@ export class ProcessSteps {
     return all.get(at) ?? [];
   }
   // As it is written, for as long as its module is held; and what it wants not to be so of the one who does it.
-  private static written(module: Module, act: Operator): Omit<ProcessStep, 'bars'> & { never: Predicate[]; who?: string } {
+  static written(module: Module, act: Operator): Omit<ProcessStep, 'bars'> & { never: Predicate[]; who?: string } {
     return ProcessMemo.of(module, `step|${act.id}`, () => {
       const params = (act.parameters ?? []).map(p => p.name), [who] = params;
       const placed = ProcessNeeds.atoms(module, act.requires).filter(c => c.name === 'at' && this.named(c.args[1]!, params));

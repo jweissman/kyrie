@@ -1,0 +1,145 @@
+import { type Change, type Operator, type Predicate, type Wanted, type Way, Bearing, ModuleWriter, World }
+  from 'kyr-lang';
+import { Bringing } from './bringing';
+import { type ChainLink, ProcessChain } from './process-chain';
+import { ProcessActs } from './process-acts';
+import { ProcessNeeds } from './process-needs';
+import { ProcessSteps } from './process-steps';
+import type { ProcessSource } from './process-view';
+
+type Compared = Extract<Predicate, { kind: 'compare' }>;
+// Something wanted that is not so: a fact; or a measure, by the comparison it is asked by.
+interface Want { key: string; call: Wanted; told?: { operator: Compared['operator']; to: number } }
+type Asks = string[][];
+
+// The reading a chain of needs is made by (ProcessChain): from the acts that would end a process, what each asks that
+// is not so, the acts and rules that make that so, and what those ask, until nothing more is asked. Each want is read
+// once, so that acts that need each other end the reading, and no more than so many of them (most).
+export class ProcessLinks {
+  static readonly most = 64;
+  private readonly wants = new Map<string, readonly ChainLink[]>();
+  private readonly left: Want[] = [];
+  private constructor(private readonly from: ProcessSource) {}
+  // None where one of the acts that would bring what is waited on about asks nothing first (its place, and the hour,
+  // are led to and waited for as they are): there is no chain to it.
+  static of(from: ProcessSource, waited: readonly Wanted[], acts: ReadonlySet<string>): ProcessChain | undefined {
+    const links = new ProcessLinks(from), open = waited.filter(w => links.wanting(w));
+    if (!open.length || open.some(w => links.learned(w).length)) { return undefined; }
+    const ends = from.module.actions.filter(a => acts.has(a.id) && ProcessActs.could(from.module, a, open))
+      .flatMap(a => links.act(a, {}));
+    if (!ends.length || ends.some(l => !l.asks.length)) { return undefined; }
+    for (let w = links.left.shift(); w; w = links.left.shift()) { links.wants.set(w.key, links.ways(w)); }
+    return new ProcessChain(ends, links.wants);
+  }
+  private get who(): string { return this.from.playerActor ?? 'party'; }
+  private wanting(w: Wanted): boolean {
+    return ProcessLinks.ours(w.name) && ProcessActs.holds(this.from.world, w) === (w.way === 'down');
+  }
+  // The names this reads: an author's own, and what is so of a thing, held, known or been to. Where anyone is, the
+  // hour, and the company's own state (awake, able, weary) are no act's to be led for.
+  private static readonly shared = new Set(['state', 'holding', 'carries', 'knows', 'been', 'receipt']);
+  private static ours(name: string): boolean { return name.includes('__') || this.shared.has(name); }
+
+  // Every way a want may come to be so.
+  private ways(w: Want): ChainLink[] {
+    const { module } = this.from, { name, args } = w.call, last = args.at(-1) ?? '';
+    const acts = Bringing.done(module, this.who, w.call).flatMap(at => this.bringing(module.actions[at]!, w));
+    const rules = Bringing.rules(module, [w.call]).flatMap(([at]) => {
+      const rule = module.rules![at]!, asks = this.brings(rule.effects, w) || rule.teaches === last
+        ? this.asks(rule.when) : undefined;
+      // One that asks nothing more waits for an hour, or for somebody: nothing to be done.
+      return asks?.length ? [{ asks }] : [];
+    });
+    return [...acts, ...rules, ...this.learned(w.call), ...name === 'holding' ? [{ thing: last, asks: [] }] : [],
+      ...name === 'been' && !last.startsWith('?') ? [{ at: last, asks: [] }] : []];
+  }
+  // Where a fact is seen, by anyone.
+  private learned({ name, args }: Wanted): ChainLink[] {
+    return name !== 'knows' ? [] : (this.from.module.observations ?? [])
+      .filter(o => o.teaches === args.at(-1) && o.place && !o.by && !o.against)
+      .flatMap(o => { const asks = this.asks(o.when); return asks ? [{ at: o.place, asks }] : []; });
+  }
+  private bringing(act: Operator, w: Want): ChainLink[] {
+    return this.brings(act.success, w) ? this.act(act, this.bound(act, w)) : [];
+  }
+  // Whom and what an act's own names stand for, where what it does is to be the thing wanted.
+  private bound(act: Operator, { call }: Want): Record<string, string> {
+    const names = new Set((act.parameters ?? []).map(p => p.name)), who = this.doer(act);
+    const made = Bearing.moved(act.success).find(m => m.call.name === call.name && Bringing.meets(call,
+      Bringing.free(names, { ...m.call, args: m.call.args.map(x => (x === who ? this.who : x)) })));
+    return Object.fromEntries(made?.call.args.flatMap((x, i) => names.has(x) && x !== who && call.args[i]
+      && !call.args[i]!.startsWith('?') ? [[x, call.args[i]!]] : []) ?? []);
+  }
+  private doer(act: Operator): string { return act.parameters?.[0]?.name ?? 'actor'; }
+  // An act as a link; none where something it asks not to be so is, or is so already.
+  private act(act: Operator, bound: Readonly<Record<string, string>>): ChainLink[] {
+    const names = (act.parameters ?? []).map(p => p.name), as: Record<string, string> = {
+      ...Object.fromEntries(names.map(n => [n, `?${n}`])), ...bound, [this.doer(act)]: this.who };
+    const asks = this.asks(act.requires, as), { at } = ProcessSteps.written(this.from.module, act);
+    const whom = ProcessNeeds.atoms(this.from.module, act.requires).filter(c => c.name === 'at')
+      .map(c => as[c.args[0]!] ?? c.args[0]!).filter(id => id !== this.who && !id.startsWith('?'));
+    return asks ? [{ act: act.id, of: bound, ...at === undefined ? {} : { at },
+      whom: [...new Set([...act.speaker ? [act.speaker] : [], ...whom])], asks }] : [];
+  }
+
+  // What a condition asks that is not so: all of these, each by any one of its wants; none where it cannot be led for.
+  private asks(p: Predicate | undefined, as: Readonly<Record<string, string>> = {}): Asks | undefined {
+    const all: Asks = [];
+    for (const part of ProcessNeeds.parts(this.from.module, p)) {
+      const one = this.part(part, as);
+      if (!one) { return undefined; }
+      all.push(...one);
+    }
+    return all;
+  }
+  private part(p: Predicate, as: Readonly<Record<string, string>>): Asks | undefined {
+    if (p.kind === 'or') {
+      const [a, b] = [this.asks(p.left, as), this.asks(p.right, as)];
+      // Either side: each of what the one asks with each of what the other does.
+      return !a || !b ? a ?? b : a.flatMap(x => b.map(y => [...new Set([...x, ...y])]));
+    }
+    const reads = ProcessNeeds.reads(p);
+    if (!reads.length || !reads.every(c => ProcessLinks.ours(c.name))) { return []; }
+    const now = this.said(p, as);
+    if ((p.kind === 'compare' && World.variables(now)) || this.from.world.test(now)) { return []; }
+    const want = this.want(now);
+    return want && [[want.key]];
+  }
+  private said(p: Predicate, as: Readonly<Record<string, string>>): Predicate {
+    return ModuleWriter.conditionCalls(p, c => ({ ...c, args: c.args.map(x => as[x] ?? x) }));
+  }
+  // What is wanted as it is asked, to be read in its turn. What is asked not to be so is a guard, never led for: an act
+  // is not undone to be done again. Nor is a measure told against another.
+  private want(p: Predicate): Want | undefined {
+    const [call] = p.kind === 'call' ? Bearing.asked(p, 'up') : [];
+    const told = p.kind === 'compare' ? this.told(p) : undefined, want = told ?? (call && { key: World.key(call), call });
+    if (want && !this.wants.has(want.key) && this.wants.size < ProcessLinks.most) {
+      this.wants.set(want.key, []);
+      this.left.push(want);
+    }
+    return want;
+  }
+  private told(p: Compared): Want | undefined {
+    const by = p.left.kind === 'call' && p.right.kind === 'number' ? p
+      : { ...p, left: p.right, right: p.left, operator: ProcessLinks.turned[p.operator] };
+    if (by.left.kind !== 'call' || by.right.kind !== 'number') { return undefined; }
+    const now = this.from.world.number(by.left), to = by.right.value;
+    const way: Way = by.operator.startsWith('>') || (!by.operator.startsWith('<') && now < to) ? 'up' : 'down';
+    return { key: `${World.key(by.left)}${by.operator}${to}`, call: { ...by.left, way },
+      told: { operator: by.operator, to } };
+  }
+  private static readonly turned = { '<': '>', '>=': '<=', '>': '<', '<=': '>=', '==': '==', '!=': '!=' } as const;
+
+  // Whether these changes make a want so: a measure set, only to what it is wanted to be.
+  private brings(changes: readonly Change[], w: Want): boolean {
+    return !w.told || changes.some(c => c.call.name === w.call.name
+      && (c.kind !== 'set' ? Bearing.way(c.kind) === w.call.way
+        : c.value.kind !== 'number' || this.meets(c.value.value, w.told!)));
+  }
+  private meets(n: number, { operator, to }: NonNullable<Want['told']>): boolean {
+    switch (operator) {
+      case '>=': return n >= to; case '>': return n > to; case '<=': return n <= to; case '<': return n < to;
+      case '==': return n === to; default: return n !== to;
+    }
+  }
+}

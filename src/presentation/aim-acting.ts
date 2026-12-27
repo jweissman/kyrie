@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
+import { AimChain } from './aim-chain';
 import { EntityIndex } from 'kyr-lang';
 import { PlayerFrame } from './player-frame';
 import { Itineraries } from './itinerary';
@@ -96,10 +97,13 @@ export class AimActing {
     return !!def && Processes.of(campaign, def).repeats(command.split('(')[0]!);
   }
   // Whether an act done here for the aim is still its step: tried and not come off (CompanyRecall.missed, OR-241), one
-  // the aim counts on doing again, or one whose own conclusion the world has undone since (CompanyRecall.undone).
+  // the aim counts on doing again, or one whose own conclusion the world has undone since (CompanyRecall.undone); or
+  // one the aim's chain wants now, which is asked of the world and never remembered (AimChain: the trout put in again,
+  // the pot thrown out).
   static again(campaign: CampaignView, recall: CompanyRecall, here: string, command: string): boolean {
+    const act = PlayerFrame.of(campaign).row(command)?.action;
     return recall.missed(here, command) || this.repeats(campaign, command)
-      || (recall.undone(here, command) && this.wanted(campaign, command));
+      || (recall.undone(here, command) && this.wanted(campaign, command)) || (!!act && AimChain.steps(campaign, act));
   }
   // Whether what it concludes is what the aim waits on, and does not hold (Process.advancedBy).
   private static wanted(campaign: CampaignView, command: string): boolean {

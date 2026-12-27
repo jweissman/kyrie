@@ -4,6 +4,7 @@ import { type Entity, ModuleWriter, EntityIndex, Spatial, WorldMemo }
   from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { AimAdvances } from './aim-advances';
+import { AimChain } from './aim-chain';
 import { AimMeans } from './aim-means';
 import type { FrameRows } from './player-frame';
 import { Undertakings } from './undertakings';
@@ -195,8 +196,8 @@ export class AimLeads {
   private static reckoned(campaign: CampaignView, place: string): boolean {
     const here = Knowing.here(campaign), def = Undertakings.followed(campaign);
     if (!here || here === place || !def) { return true; }
-    const rows = Acts.at(campaign, place, Processes.of(campaign, def).mightBy)
-      .map(action => ({ action, choice: { id: action.id } }));
+    const might = new Set([...Processes.of(campaign, def).mightBy, ...AimChain.schemas(campaign, def)]);
+    const rows = Acts.at(campaign, place, might).map(action => ({ action, choice: { id: action.id } }));
     return AimAdvances.of(campaign, rows).size > 0;
   }
 }
