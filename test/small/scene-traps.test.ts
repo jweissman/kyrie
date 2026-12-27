@@ -41,6 +41,14 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
     const held = [...rules.matchAll(/Entity temper_(\w+): temperament/g)].map(m => m[1]!).sort();
     expect([...SceneCast.tempers].sort()).toEqual(held);
   });
+  // Two words apart are a breed and its kind (midden rats); a beast's own two are joined by a hyphen (OR-12483).
+  it('casts a beast of two words by its hyphen, and a breed before its kind', () => {
+    const cast = (who: string) => SceneLowering.lower([{ file: 'trap.scene', text: [...head, '## Cast',
+      'MOLL: Moll (in the cell)', `    ${who}; it`, '---', 'SCENE THE CELL at cell', '* Wait [1 minute]', '    *Nothing.*']
+      .join('\n') }], phrases).modules.map(m => DeclaredLines.text(m.kyr)).join('\n');
+    expect(cast('a hook-claw of the first level')).toContain('Species hook_claw.');
+    expect(cast('two midden rats')).toMatch(/Species rat\.\s+Variant midden\./);
+  });
   it('says a ";" inside a cost\'s words is what cut it', () => {
     const page = ['SCENE THE CELL at cell', '* Work the bar loose [1 minute; cost: It rings; the guard looks down.]',
       '    *It gives.*'];

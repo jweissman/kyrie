@@ -1,0 +1,49 @@
+---
+id: unread-letter
+title: The letter nobody has read
+order: complication
+stakes: truth
+rules: core, bonds
+bound:
+  home: the room, a place
+  green: the green, a place
+  asker: somebody who goes with you
+flags: told, calves, over
+---
+// Two years in a coat, because asking anybody to read it was to say that one could not.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not told(asker) and not calves(asker) and not over(asker)
+it is read: told(asker)
+it is read kindly: calves(asker)
+it has sunk in: told(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+somebody else reads it: not told(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+it is over: over(asker)
+it is settled: told(asker) or calves(asker) or over(asker)
+---
+## Stakes
+THE FAVOUR: The letter nobody has read (at home)
+    core answer: what {asker} asks; of asker; resolved when it is read or it is read kindly
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as sound] [when it is new] *{asker} puts a letter in front of you, folded very small. 'From my brother,' {they asker} says. 'Two years ago. I never learned to read. I told everybody it was good news. The cart will take him an answer in four hours.'*
+---
+SCENE THE ANSWER with asker
+* Read {asker} the letter as it stands [when nobody has answered; 10 minutes]
+    *Their mother is dead. She left {asker} the boat. He sold it, and he is sorry. {asker} has you read the last part twice.*
+    (it is read) ({asker} is obliged to you)
+* Read {asker} good news [deception against two years of waiting 12; when nobody has answered; 10 minutes]
+    success: *You read out a wedding, a mild winter and two calves. {asker} asks what the calves are called.* (it is read kindly) ({asker} likes you)
+    failure: *{asker} puts a finger on the page. 'That is a great deal of writing,' {they asker} says, 'for two calves.'* (it is read kindly) ({asker} disliked that)
+---
+EVENT heard when it is new
+({asker} wants it within 4 hours)
+---
+EVENT sorry when it has sunk in
+*'He has never said sorry before,' says {asker}. 'Not when he sank the last one.'*
+(it is over) ({asker} likes you)
+---
+EVENT carter when somebody else reads it
+*{asker} has had a carter read the letter, out loud, in the road. {They asker} folds it very small again.*
+(it is over) ({asker} disliked that)

@@ -14,6 +14,7 @@
       "belonging": [
         "own-kin",
         { "brick": "dark-lamp", "on": ["town"] },
+        { "brick": "left-wedding", "on": ["road"] },
         { "brick": "barbers-chair", "on": ["pastime"] },
         { "brick": "bean-draughts", "on": ["pastime"] },
         { "brick": "brown-dog", "on": ["pastime"] },
@@ -36,12 +37,19 @@
         { "brick": "first-loaf", "on": ["pastime"] },
         { "brick": "red-cow", "on": ["pastime"] }
       ],
-      "truth": ["missing-bell"],
+      "truth": [
+        "missing-bell",
+        { "brick": "hares-in-the-wall", "on": ["indoors"] },
+        { "brick": "unread-letter", "on": ["town"] }
+      ],
       "safety": [
         { "brick": "black-hand", "on": ["indoors"] },
-        { "brick": "dark-lamp", "on": ["town"] }
+        { "brick": "dark-lamp", "on": ["town"] },
+        { "brick": "warm-egg", "on": ["indoors"] },
+        { "brick": "white-horse", "on": ["road"] }
       ],
       "preservation": [
+        { "brick": "bad-tooth", "on": ["town"] },
         { "brick": "clock-street", "on": ["pastime"] },
         { "brick": "gap-in-the-wall", "on": ["pastime"] },
         { "brick": "shrine-garden", "on": ["pastime"] },

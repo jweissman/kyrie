@@ -1,0 +1,59 @@
+---
+id: warm-egg
+title: The egg in the blanket
+order: complication
+stakes: safety
+rules: core, bonds, conflict, inhabitants
+bound:
+  home: the place, a place
+  asker: somebody who goes with you
+cast: mother (the hook-claw)
+flags: given, kept, come, over
+---
+// Somebody has taken an egg out of a nest, and what laid it is following.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not given(asker) and not kept(asker) and not come(mother)
+the egg is put down: given(asker)
+the egg is kept: kept(asker)
+nobody follows: given(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+she has caught you up: travelsWith(asker, you) and not given(asker) and not come(mother) and favourDue(asker)
+she has come: come(mother)
+she is beaten: come(mother) and routed(mother) and not over(asker) and travelsWith(asker, you)
+it is over: over(asker)
+it is settled: given(asker) or kept(asker) or come(mother)
+---
+## Stakes
+THE FAVOUR: The egg in the blanket (at home)
+    core answer: what {asker} asks; of asker; resolved when the egg is put down or the egg is kept
+    done when it is settled
+---
+## Cast
+MOTHER: the hook-claw, who laid it (nowhere)
+    a hook-claw of the first level; she; territorial; yields
+---
+SCENE THE ASKING at home
+[as sound] [when it is new] *{asker} unrolls a blanket. In it is an egg the size of a loaf, warm, with a green stripe. 'I took it out of a nest,' {they asker} says. 'The mother has walked behind us ever since. She will be here in four hours. I would like to keep it.'*
+---
+SCENE THE ANSWER with asker
+* Have {asker} set the egg down for her [when nobody has answered; 10 minutes]
+    *You stand well off. A long animal barred with rust comes in low. It turns the egg over with its chin, and carries it out in its mouth. On each foot is a claw like a reaping-hook.*
+    (the egg is put down)
+* Let {asker} keep the egg [when nobody has answered]
+    *{asker} rolls it up again, and walks with a hand on it.*
+    (the egg is kept) ({asker} is obliged to you)
+---
+EVENT heard when it is new
+({asker} wants it within 4 hours)
+---
+EVENT quiet when nobody follows
+*{asker} looks back down the way you came. 'Nobody,' {they asker} says, and folds the blanket very small.*
+(it is over) ({asker} likes you)
+---
+EVENT caught when she has caught you up
+*A claw clicks on stone behind you, and stops. {asker} puts the blanket behind {their asker} back.*
+(she has come) (fight the hook-claw)
+---
+EVENT hatched when she is beaten
+*She goes, and looks round twice. In the blanket something knocks. What climbs out looks at {asker} first, and that is settled. It rides on {their asker} pack from then on, and eats buttons.*
+(it is over) ({asker} is obliged to you)

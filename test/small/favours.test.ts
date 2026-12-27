@@ -11,6 +11,8 @@ import type { CreatureStore } from '../../src/creature-store';
 // green who may be taken on.
 class Country {
   static readonly hour = 'Wait an hour';
+  // Those asked in a town, whose green is theirs.
+  static readonly towns = ['dark-lamp', 'bad-tooth', 'unread-letter'];
   // The lines a generated country stages its favours by (data/generation/scenes/fellows.kyrt), as they are written.
   static readonly drawn = KyrTemplates.group(RegionFellows.template, 'favours', {}, 'fellows').join('\n');
   static start(stages: string, seed = 'a', packages: string[] = []): Promise<Tiny> {
@@ -48,7 +50,7 @@ class Country {
   private static staged(brick: string): string {
     return `Stage favour "a favour" of ${brick} at ?here when travelsWith(?who, party)
     and at(party, ?here) and hasStopped(party) and mayAsk(?who) {
-    asker bound to ?who.${brick === 'dark-lamp' ? ' green bound to green.' : ''} }`;
+    asker bound to ?who.${this.towns.includes(brick) ? ' green bound to green.' : ''} }`;
   }
   // One favour alone, and Hob Ware an hour along when it is asked.
   static async asked(brick: string, seed = 'a'): Promise<Tiny> {
@@ -77,7 +79,7 @@ describe('a companion asks a favour of the company', () => {
     expect(Country.installed(t)).toEqual(['tfavourroad']);
     await t.play(...Country.hours(3));
     expect(Country.installed(t)).toEqual(['tfavourroad', 'tfavourtown']);
-    expect(Country.led(t)[0]).toMatch(/^Go out and hold the ladder for (Hob Ware|Ansa Pell)$/);
+    expect(Country.led(t)[0]).toMatch(/^(Go out|Pay the smith|Read) .*(Hob Ware|Ansa Pell)/);
   }, 20_000);
   it('stands beside the aim\'s own way on, which leads, and under a danger here', async () => {
     const t = (await Country.asked('black-hand')).follow('seen'), asked = ["Hold Hob Ware's arm, and cut out the bite",
@@ -105,6 +107,9 @@ describe('a companion asks a favour of the company', () => {
     await left.play('Tell Hob Ware it is no debt of yours', ...Country.hours(4));
     expect(left.journey.latest).toContain("'You,' he says to Hob Ware.");
     expect(left.campaign.history.some(e => (e.combat?.length ?? 0) > 0)).toBe(true);
+    // Beaten, he is routed (conflict.kyr): the scene had waited on his having yielded, which only a company does, and
+    // he had never sat down (OR-12482).
+    expect(left.journey.latest).toContain('The man with the adze sits down in the road');
   }, 30_000);
   it('a lamp lit brings an old man in; one left dark costs the company whoever asked', async () => {
     const lit = await Country.asked('dark-lamp');
@@ -170,6 +175,26 @@ describe('a companion asks a favour of the company', () => {
     expect(relations.some(r => r.name === 'home')).toBe(true);
     expect(relations.filter(r => named.has(r.name)).map(r => r.name)).toEqual([]);
   }, 20_000);
+  // The six of 27 December (OR-12456): each asks, is answered or let be, and comes back.
+  const comes: [brick: string, asks: string, answer: string, hours: number, back: string][] = [
+    ['warm-egg', 'an egg the size of a loaf', 'Have Hob Ware set the egg down for her', 5, 'folds the blanket very small'],
+    ['warm-egg', 'I would like to keep it', 'Let Hob Ware keep the egg', 4, 'A claw clicks on stone behind you'],
+    ['warm-egg', 'I would like to keep it', 'Let Hob Ware keep the egg', 6, 'and eats buttons'],
+    ['hares-in-the-wall', 'My father cut hares on everything', 'Tell Hob Ware the wall will keep', 6, 'goes'],
+    ['white-horse', 'A white horse will be the end of me', 'Walk in front of Hob Ware', 6, 'nine coins and an apple'],
+    ['white-horse', 'It is today', 'Tell Hob Ware it was a waste of a penny', 6, 'goes into the ditch'],
+    ['left-wedding', 'That is my wedding', 'Walk faster', 4, 'They put a pair of good shoes down'],
+    ['bad-tooth', 'It is a tooth', "Pay the smith, and hold Hob Ware's hand", 7, 'eats a whole onion'],
+    ['bad-tooth', 'It is a tooth', 'Tell Hob Ware it will pass', 7, 'the size of a turnip'],
+    ['unread-letter', 'I never learned to read', 'Read Hob Ware the letter as it stands', 5, 'Not when he sank the last one']];
+  for (const [brick, asks, answer, hours, back] of comes) {
+    it(`${brick}, answered "${answer}", comes back: ${back}`, async () => {
+      const t = await Country.asked(brick);
+      expect(t.journey.latest).toContain(asks);
+      await t.play(answer, ...Country.hours(hours));
+      expect(t.journey.latest).toContain(back);
+    }, 30_000);
+  }
   it('is remembered by whoever asked it', async () => {
     const lit = await Country.asked('dark-lamp'), before = Country.standing(lit);
     await lit.play('Go out and hold the ladder for Hob Ware');

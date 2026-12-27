@@ -1,0 +1,48 @@
+---
+id: hares-in-the-wall
+title: The hares in the wall
+order: complication
+stakes: truth
+rules: core, bonds
+bound:
+  home: the place, a place
+  asker: somebody who goes with you
+flags: looked, refused, over
+---
+// Somebody's father was here before them, for longer than he told.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not looked(asker) and not refused(asker) and not over(asker)
+you have looked: looked(asker)
+you have gone by: refused(asker)
+it is thought over: looked(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+it is not let be: not looked(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+it is over: over(asker)
+it is settled: looked(asker) or refused(asker) or over(asker)
+---
+## Stakes
+THE FAVOUR: The hares in the wall (at home)
+    core answer: what {asker} asks; of asker; resolved when you have looked or you have gone by
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as sound] [when it is new] *{asker} has stopped at the wall. Forty short marks are cut in it, and under them a hare. 'My father cut hares on everything,' {they asker} says. 'He told us he was two days in here. Give me an hour with it.'*
+---
+SCENE THE ANSWER with asker
+* Go over the wall with {asker} [perception against forty years of dust 12; when nobody has answered; an hour]
+    success: *Low down is a stone with a hare on it, and it turns. Behind it are eleven coins in a child's shoe. 'That was mine,' says {asker}. 'I was beaten for losing it.'* (you have looked) (+11 gold) ({asker} is obliged to you)
+    failure: *You find a second hare, a better one, and a long way under it a third with no ears.* (you have looked) ({asker} likes you)
+* Tell {asker} the wall will keep [when nobody has answered]
+    *{asker} scratches a hare beside his, badly, and comes on.*
+    (you have gone by) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} wants it within 5 hours)
+---
+EVENT counted when it is thought over
+*'Two days,' says {asker}, out of nothing. 'He never could count.' {They asker} is smiling.*
+(it is over) ({asker} likes you)
+---
+EVENT back when it is not let be
+*{asker} has put down everything of yours, in a neat row. 'I am going back to look at that wall,' {they asker} says, and goes.*
+(it is over) ({asker} leaves you for home)

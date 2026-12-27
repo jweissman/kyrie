@@ -1,0 +1,48 @@
+---
+id: white-horse
+title: The white horse
+order: complication
+stakes: safety
+rules: core, bonds
+bound:
+  home: the road, a place
+  asker: somebody who goes with you
+flags: ahead, refused, over
+---
+// A fortune told at a fair, for a penny, which was too much.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not ahead(asker) and not refused(asker) and not over(asker)
+you walk in front: ahead(asker)
+it is nonsense: refused(asker)
+the horse finds you in front: ahead(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker) and at(you, ?p) and not indoors(?p)
+the horse comes by: not ahead(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker) and at(you, ?p) and not indoors(?p)
+it is over: over(asker)
+it is settled: ahead(asker) or refused(asker) or over(asker)
+---
+## Stakes
+THE FAVOUR: The white horse (at home)
+    core answer: what {asker} asks; of asker; resolved when you walk in front or it is nonsense
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as sound] [when it is new] *'I paid a woman at a fair to tell my fortune,' says {asker}. 'A white horse will be the end of me. She said what day. It is today. Walk in front of me for five hours.'*
+---
+SCENE THE ANSWER with asker
+* Walk in front of {asker} [when nobody has answered]
+    *You walk in front. {asker} keeps a hand on your pack, and looks into every field.*
+    (you walk in front) ({asker} is obliged to you)
+* Tell {asker} it was a waste of a penny [when nobody has answered]
+    *'Yes,' says {asker}, and walks behind you anyway.*
+    (it is nonsense) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} wants it within 5 hours)
+---
+EVENT led when the horse finds you in front
+*A white horse comes down the road with nobody on it. It walks round you, puts its nose in {asker}'s collar, and breathes out. In the saddlebag are nine coins and an apple. {asker} gives it the apple at arm's length.*
+(it is over) (+9 gold)
+---
+EVENT bolted when the horse comes by
+*A white horse comes down the road at a gallop with nobody on it, and {asker} goes into the ditch. It is a deep one. {They asker} comes out green to the neck, and says nothing.*
+(it is over) ({asker} disliked that)
