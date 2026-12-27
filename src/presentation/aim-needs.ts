@@ -17,6 +17,7 @@ import { Laden } from './laden';
 import { CompanyLight } from './company-light';
 import { CompanyLodging } from './company-lodging';
 import type { Promoted } from './glance-types';
+import { LightSought } from './light-sought';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import { SiteOutsides } from './site-outsides';
@@ -94,11 +95,12 @@ export class AimNeeds {
   }
   // In the dark with nothing to see by and nothing to light, no way on into the dark is the aim's step: the way toward
   // the nearest light is (OR-590: on c3 the aim's gold had gone on from room to room under the town, the candle out).
+  // Where the company can see and the dark is ahead, whoever sells a light (LightSought).
   static light(c: AimCase): Answer | undefined {
     const lit = !c.cands.some(x => x.kind === 'light')
       && CompanyLight.of(c.campaign, c.screen, to => WayPast.light(c.campaign, c.here, to)).lit;
     const way = lit ? c.cands.find(x => x.whys.includes('retreat') && !!x.exit && c.to(x) === lit) : undefined;
-    if (!way) { return undefined; }
+    if (!way) { return LightSought.step(c); }
     // As far as one walk goes, out of the site whole where the light is on the way out (AimStride).
     const on = c.screen.around?.find(d => d.out)?.stops ?? [];
     const walk = AimStride.of(c.screen, c.stand.ways, { step: way, cands: c.cands, grave: AimAnswer.grave, on });
