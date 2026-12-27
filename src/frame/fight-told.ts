@@ -14,27 +14,23 @@ import { RoundsTold } from '../ui/rounds-told';
 // known: what the company's skills tell of the kinds it faces; law: a law of the place, by its name; round, blow,
 // latest: the rounds (RoundsTold); coming: what the other side means to do; grind, halted: the fight's turn, and why a
 // fight pressed on was handed back; after, cost, still: how it ended, what it cost, and the aim still to do; order: who
-// has yet to act this round; held, threat, orders: a fight in active time, its clock and the one acting, whose blow
-// falls next, and what the company is told to do.
+// has yet to act. The clock of a fight in active time is no part of the telling (DR-482): who acts is said over the
+// rows, how near the rest are is drawn on them, and whose blow falls next is said on that foe (threat).
 export type FightKind = 'against' | 'began' | 'reckoning' | 'moment' | 'known' | 'law' | 'round' | 'blow' | 'latest'
-  | 'coming' | 'grind' | 'halted' | 'after' | 'cost' | 'still' | 'order' | 'held' | 'threat' | 'orders';
+  | 'coming' | 'grind' | 'halted' | 'after' | 'cost' | 'still' | 'order';
 // label: what the words are, said before them; danger: how grave the reckoning is; names: the order's, each by itself.
 export interface FightPart { kind: FightKind; text: string; label?: string; danger?: Danger; names?: string[] }
-// The moment of a fight in active time: its clock; who acts, as what, doing what and to whom; and what comes next: the
-// blow that will fall on the company soonest, else the company's order.
-export interface Held { clock: string; who: string; fighter: CombatantRow; role?: string; does: string; mark?: string;
-  threat?: { who: string; does: string; harm?: string }; order?: string }
 // Whom a foe goes for, with what, and what it costs them where it lands.
 export interface Meant { what: string; at?: string; harm?: string }
 type Begun = { exchanges: readonly { actor?: string }[]; allies: readonly { id: string }[]; outcome: string | null };
 
 export class FightTold {
-  // seen: read, what the threshold told before the fight was engaged, not said again until the company has acted; aim,
+  // seen: read, what the threshold told before the fight was engaged, which its page does not say again; aim,
   // the aim followed as the fight began (still).
   static parts({ screen, combat, opening }: { screen: Screen; combat?: CombatScreen; opening: readonly string[] },
     seen: { read?: boolean; aim?: string } = {}): FightPart[] {
     if (!combat) { return []; }
-    const c = combat, over = !!c.outcome, read = !!seen.read && this.beginning(c), held = this.held(c);
+    const c = combat, over = !!c.outcome, read = !!seen.read;
     const order = this.order(c), moment = this.moment(c);
     return [...c.threshold && !read ? [{ kind: 'against' as const, text: c.threshold.against }] : [],
       ...c.standing && !read ? [{ kind: 'reckoning' as const, text: c.standing.text, danger: c.standing.danger }] : [],
@@ -46,7 +42,7 @@ export class FightTold {
       ...c.ours && !over ? this.lines('coming', c.coming) : [],
       ...c.ours && !over ? this.lines('grind', c.grind && [c.grind]) : [],
       ...c.halted && c.halted !== c.grind && !over ? this.lines('halted', [c.halted]) : [],
-      ...held ? this.active(held) : [], ...order ? [order] : [],
+      ...order ? [order] : [],
       ...this.lines('after', c.after), ...over ? this.end(c, screen, seen.aim) : []];
   }
   private static lines(kind: FightKind, said?: readonly string[] | ''): FightPart[] {
@@ -81,23 +77,9 @@ export class FightTold {
     return names.length < 2 ? undefined : { kind: 'order', label: combat.time ? 'Coming up' : 'This round',
       text: names.join(', '), names };
   }
-  static held(combat: CombatScreen): Held | undefined {
-    const clock = combat.time;
-    const fighter = combat.allies.find(f => f.id === combat.actor) ?? combat.foes.find(f => f.acting);
-    if (!clock || !fighter || combat.outcome) { return undefined; }
-    const threat = combat.foes.find(f => f.id === clock.threat), order = combat.company?.order;
-    return { clock: `${clock.running ? 'In motion' : 'Time held'} · Beat ${clock.beat}`, who: this.called(fighter), fighter,
-      ...fighter.readiness ? { role: fighter.readiness.role } : {}, does: clock.move,
-      ...clock.mark ? { mark: clock.mark } : {}, ...threat ? { threat: { who: this.called(threat),
-        does: threat.intent ?? '', ...threat.harm ? { harm: threat.harm } : {} } }
-        : order ? { order: order === 'hold' ? 'Hold' : 'Strike' } : {} };
-  }
-  private static active(h: Held): FightPart[] {
-    const { who, does, harm } = h.threat ?? { who: '', does: '' }, actor = [h.who, h.role].filter(Boolean).join(', ');
-    return [{ kind: 'held', label: h.clock, text: `${actor}: ${h.does}${h.mark ? ` → ${h.mark}` : ''}` },
-    ...h.threat ? [{ kind: 'threat' as const, label: 'Next threat',
-      text: `${who}${does ? `: ${does}` : ''}${harm ? `, for ${harm}` : ''}` }] : [],
-    ...h.order ? [{ kind: 'orders' as const, label: 'Company order', text: h.order }] : []];
+  // The foe whose blow falls next on the company, in active time: said on that foe, by every dress.
+  static threat({ time, outcome }: Pick<CombatScreen, 'time' | 'outcome'>): string | undefined {
+    return outcome ? undefined : time?.threat;
   }
   static called(f: Pick<CombatantRow, 'told' | 'name'>): string { return Words.upper(f.told ?? f.name); }
   // Out of the fight: fallen, or beaten in a bout and yielded, drawn as one beaten and never as merely hurt (OR-8422).
@@ -117,7 +99,7 @@ export class FightTold {
     return { what: what!.toLowerCase(), ...at ? { at } : {}, ...harm ? { harm } : {} };
   }
   // A part as a line of its own: its label, then its words.
-  static line({ kind, label, text }: FightPart): string {
-    return label ? `${label}${kind === 'held' ? '.' : ':'} ${text}` : text;
+  static line({ label, text }: FightPart): string {
+    return label ? `${label}: ${text}` : text;
   }
 }

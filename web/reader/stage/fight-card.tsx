@@ -20,11 +20,12 @@ import { FightWorn } from './fight-worn';
 // four bands, never its hit points (the owner, 7 November: what one can see, not what one counts), and in the dark only
 // whether it stands; one of the company's is their own, its number said where they are pointed at. Nobody unhurt has a
 // bar (DR-422). How much of it is said goes by its own box (fight-card.css), never by whose it is.
+// next: the foe whose blow falls next, said on its card (FightTold.threat).
 export interface CardParts { fighter: CombatantRow; foe?: boolean; dark?: boolean; beat?: Beat | undefined;
-  app?: ReaderApp; target?: Choice | undefined }
+  app?: ReaderApp; target?: Choice | undefined; next?: string | undefined }
 export class FightCard {
   // A side of the fight, each of it a card, over its name to a reader.
-  static Side({ fighters, foe, aiming, ...with_ }: Pick<CardParts, 'foe' | 'dark' | 'beat' | 'app'> & {
+  static Side({ fighters, foe, aiming, ...with_ }: Pick<CardParts, 'foe' | 'dark' | 'beat' | 'app' | 'next'> & {
     fighters: readonly CombatantRow[]; aiming?: Aiming | undefined }) {
     return <ul className={`side ${foe ? 'foes' : 'ours'}`} aria-label={foe ? 'Against you' : 'The company'}
       data-region={foe ? undefined : 'company'}>
@@ -32,7 +33,7 @@ export class FightCard {
     </ul>;
   }
   // Aimed at, the card is the choice: lit, with how likely it is, chosen by clicking it (see FightMoves).
-  static View({ fighter: f, foe, dark, beat, app, target }: CardParts) {
+  static View({ fighter: f, foe, dark, beat, app, target, next }: CardParts) {
     const out = FightCard.out(f), hurt = FightCard.hurt(f, foe && dark);
     const marks = [out ? ' down' : '', f.acting ? ' acting' : '', FightPlay.marks(beat, f.id),
       target ? ' target' : ''];
@@ -44,7 +45,7 @@ export class FightCard {
         {/* A foe's intent keeps its line when it has none (after it has acted, or fallen), and what each is keeps its
             own, which how likely a blow lands is said in where it is aimed at: nothing in a card moves as one comes or
             goes (CN-06; OR-7360: never over the likeness nor the card's words). */}
-        {foe && <FightCard.Intent fighter={f} />}
+        {foe && <FightCard.Intent fighter={f} next={next === f.id} />}
         <p className="who">{target ? <FightCard.Chance target={target} /> : Typography.curl(Words.upper(f.line)) || '\u00a0'}</p>
         <FightWorn.View of={f.id} worn={f.statuses} />
         <div className="state">
@@ -106,11 +107,11 @@ export class FightCard {
   }
   // What a foe means to do this round: at whom, what it costs them where it lands, then with what: "→ Ama, for 1 to 6 ·
   // strike with the javelin" (OR-11182).
-  static Intent({ fighter }: { fighter: Pick<CombatantRow, 'down' | 'intent' | 'harm'> }) {
+  static Intent({ fighter, next }: { fighter: Pick<CombatantRow, 'down' | 'intent' | 'harm'>; next?: boolean }) {
     const meant = FightTold.meant(fighter);
     if (!meant) { return <p className="intent" aria-hidden="true">{'\u00a0'}</p>; }
     const { what, at, harm } = meant;
-    return <p className="intent">{at && <span className="at">→ {Typography.curl(at)}</span>}
+    return <p className="intent">{next && <span className="next">Next </span>}{at && <span className="at">→ {Typography.curl(at)}</span>}
       {harm && <>{at && ', '}<span className="harm"><span className="for">for </span>{harm}</span></>}
       <span className="what">{(at || harm) && <span className="sep"> · </span>}{Typography.curl(what)}</span></p>;
   }
@@ -124,7 +125,7 @@ export class FightCard {
   // Their portrait (see CompanyPortraits), held about where its face sits across it and by its top, so that a panel wider
   // than tall cuts the shoulders and never the crown; a foe's painting, with no such square, as the stylesheet says. One
   // no portrait fits, or whose portrait does not come, by the first letter of their name in the same panel.
-  private static Face({ fighter: f }: { fighter: CombatantRow }) {
+  static Face({ fighter: f }: { fighter: CombatantRow }) {
     const [failed, fail] = useState(false), painted = f.face && !failed, at = f.face?.at;
     // A beast's or a monster's plate is the whole creature on its parchment, held by its middle; a person's portrait is
     // held by the face.

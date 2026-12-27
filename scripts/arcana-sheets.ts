@@ -27,7 +27,7 @@ class ArcanaSheets {
     await rm(out, { recursive: true, force: true });
     const site = given ? resolve(given) : await mkdtemp(join(tmpdir(), 'kyrie-arcana-sheets-'));
     if (!given) { await SiteBuild.site(site, {}); }
-    const browser = await MonoBrowser.launch(['--allow-file-access-from-files']), shots: SheetShot[] = [];
+    const browser = await MonoBrowser.launch(MonoBrowser.pictures), shots: SheetShot[] = [];
     try {
       const dresses = ArcanaSheets.flag(args, '--dress')?.split(',') ?? ArcanaSheets.dresses;
       for (const size of ArcanaSheets.sizes) {

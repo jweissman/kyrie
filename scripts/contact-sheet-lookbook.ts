@@ -34,7 +34,7 @@ export class LookbookSheets {
     await mkdir(out, { recursive: true });
     const site = await LookbookSheets.site();
     const server = Bun.serve({ port: 0, fetch: LookbookSheets.serve.bind(LookbookSheets, site) });
-    const browser = await MonoBrowser.launch(), shots: string[] = [], said: string[] = [];
+    const browser = await MonoBrowser.launch(MonoBrowser.pictures), shots: string[] = [], said: string[] = [];
     try {
       for (const [width, height] of sizes) {
         for (const page of pages) {

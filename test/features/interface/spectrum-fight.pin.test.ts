@@ -64,23 +64,24 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
   it('draws three regions, the foes at the top left, the actions at the top right, the log along the foot', () => {
     // A desk's 1280 by 800, thirty-nine cells by twenty-four: the foes and the actions side by side under the status
     // line, the log the whole width under them; a phone's 390 by 844, seventeen by thirty-eight: the three stacked.
-    // The actions the wider (their rows and keys the longer words).
-    expect(ZxGrids.field(ZxGrids.of(1280, 800, 1))).toEqual({ foes: { left: 1, top: 2, width: 14, height: 11 },
-      actions: { left: 18, top: 2, width: 20, height: 11 }, log: { left: 1, top: 15, width: 37, height: 7 } });
-    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 1, width: 17, height: 10 },
-      actions: { left: 0, top: 12, width: 17, height: 13 }, log: { left: 0, top: 26, width: 17, height: 11 } });
+    // The actions the wider (their rows and keys the longer words), and no taller than they need; the foes the taller
+    // (DR-482).
+    expect(ZxGrids.field(ZxGrids.of(1280, 800, 1))).toEqual({ foes: { left: 1, top: 2, width: 16, height: 11 },
+      actions: { left: 18, top: 2, width: 20, height: 10 }, log: { left: 1, top: 15, width: 37, height: 7 } });
+    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 1, width: 17, height: 14 },
+      actions: { left: 0, top: 16, width: 17, height: 11 }, log: { left: 0, top: 28, width: 17, height: 9 } });
     // A laptop's short windows, 1366 by 650 and 1536 by 730 (nineteen and twenty-one rows): the actions their least,
     // ten cells, the log a cell nearer them, and still a cell above the console's line (OR-8748: nine had cut the
     // keys).
     for (const [w, h] of [[1366, 650], [1536, 730]] as const) {
       const g = ZxGrids.of(w, h, 1), at = ZxGrids.field(g);
       expect(at.actions.height).toBe(ZxGrids.actions);
-      expect(at.log.top).toBe(at.actions.top + at.actions.height + 1);
+      expect(at.log.top).toBe(at.foes.top + at.foes.height + 1);
       expect(at.log.top + at.log.height).toBe(g.rows - 2);
     }
     const html = Fight.html();
-    expect(Fight.regions(html)).toEqual(['foes left:32px;top:64px;width:448px;height:352px',
-      'actions left:576px;top:64px;width:640px;height:352px', 'log left:32px;top:480px;width:1184px;height:224px']);
+    expect(Fight.regions(html)).toEqual(['foes left:32px;top:64px;width:512px;height:352px',
+      'actions left:576px;top:64px;width:640px;height:320px', 'log left:32px;top:480px;width:1184px;height:224px']);
     // No box of words besides them; the status line keeps the round and the company's hurt; the diamond its cell.
     expect(html).not.toContain('data-region="box"');
     expect(html).toMatch(/<span class="zx-where">Round two · The stair under the fallen stones<\/span>/);
@@ -118,11 +119,8 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect([...html.matchAll(/data-foe="([^"]+)"/g)].map(m => m[1])).toEqual(combat.foes.map(f => f.id));
     expect(ZxSides.field(app.state.frame!).foes.map(f => [f.name, f.value, f.marks]))
       .toEqual([['The first rat', '7/7', []], ['The second rat', '3/7', ['prone 1', 'guarded']], ['The third rat', 'down', []]]);
-    expect(html).toContain('<span class="zx-gauge-bar" aria-hidden="true">███░░░░░</span>'
-      + '<span class="zx-foe-marks">prone\u00a01, guarded</span>');
-    // Under them, what the other side means to do, in its own room, which gives way before the foes do (OR-4284).
-    expect(html).toContain('</ul><div class="zx-coming"><p class="zx-line zx-k-coming">The first rat means to bite Wenna.'
-      + '</p></div></div></section>');
+    expect(html).toMatch(new RegExp('data-foe="rat2".*?<i class="zx-left" style="width:37.5%"></i></span>'
+      + '<span class="zx-gauge-value">3/7</span><span class="zx-foe-marks">prone\u00a01, guarded<'));
     // The actions: the fight's hand as the engine asks it, walked a level at a time, under whose turn it is.
     const hand = FightHand.asked(app.state.frame, app.menu.sections);
     const rows = ZxTree.hand(app, hand, { path: [], go: () => undefined });
@@ -134,7 +132,7 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     combat.grind = 'Your blows barely bite them.';
     expect(ZxSides.field(app.state.frame!).log.map(l => [l.text, l.kind])).toEqual([['Rats come at you from the dark.',
       'began'], ['Round one', 'round'], ['Exchange 1: Wenna strikes.', 'blow'], ['Exchange 2: Wenna strikes.', 'latest'],
-    ['Your blows barely bite them.', 'stands']]);
+    ['The first rat means to bite Wenna.', 'coming'], ['Your blows barely bite them.', 'stands']]);
     // And what the company is under, a line after it (OR-11335): the same names and turns as the painted page's cards.
     combat.allies = [Fight.fighter('wenna', 'Wenna Holt', 12, { statuses: [Fight.under('Bleeding', 3), Fight.under('Blessed', 9)] })];
     expect(ZxSides.field(app.state.frame!).log.at(-1)).toEqual({ text: 'Wenna Holt bleeding\u00a03, blessed\u00a09.', kind: 'worn' });
@@ -157,10 +155,13 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
       standing: { danger: 'hard', text: 'You could beat them, but it could go against you, and Wenna could fall.' },
       known: ["Wenna's woodcraft: rats are the worse for fire."], laws: [{ name: 'Smoke', text: 'No one sees far.' }],
       order: ['You', 'the first rat'] } as CombatScreen;
-    const log = (c: CombatScreen, aim?: string) => ZxSides.field(Fight.app(c).state.frame!, aim).log.map(l => l.text);
-    expect(log(combat)).toEqual(['Three rats stand against you.', 'Rats come at you from the dark.',
-      "Wenna's woodcraft: rats are the worse for fire.", 'Smoke: No one sees far.',
-      'You could beat them, but it could go against you, and Wenna could fall.', 'This round: You, The first rat']);
+    const log = (c: CombatScreen) => ZxSides.field(Fight.app(c).state.frame!).log.map(l => l.text);
+    // How it is reckoned before how it came to this, as whether to engage turns on it.
+    expect(log(combat)).toEqual(['Three rats stand against you.',
+      'You could beat them, but it could go against you, and Wenna could fall.', 'Rats come at you from the dark.',
+      "Wenna's woodcraft: rats are the worse for fire.", 'Smoke: No one sees far.']);
+    // Who acts next, and what they mean to do, once it is engaged.
+    expect(log({ ...combat, threshold: undefined }).slice(-1)).toEqual(['This round: You, The first rat']);
     // Met before it closes: how near it is, after how it is reckoned from there.
     expect(log({ ...combat, standing: undefined, moment: 'seen', reckoned: 'It is more than you can take.' }))
       .toContain('It is more than you can take. They have not reached you yet.');
@@ -172,25 +173,37 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     const combat = Fight.screen();
     combat.foes = [Fight.fighter('m', 'Morrow', 7, { line: 'human thief', intent: 'Stab → you', harm: '1 to 6' }),
       Fight.fighter('n', 'Nab', 1, { line: 'Nab', yielded: true, intent: 'Stab → you' })];
-    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => [f.name, f.value, f.means]))
-      .toEqual([['Morrow', '7/7', 'human thief · at you, for 1 to 6'], ['Nab', 'yields', undefined]]);
-    expect(Fight.html(combat)).toContain('<span class="zx-foe-means">human thief · at you, for 1 to 6</span>');
+    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => [f.name, f.value, f.line, f.at, f.harm]))
+      .toEqual([['Morrow', '7/7', 'human thief', 'you', '1 to 6'], ['Nab', 'yields', undefined, undefined, undefined]]);
+    expect(Fight.html(combat)).toMatch(/zx-foe-line">human thief<.*zx-foe-at">→\u00a0you<.*zx-foe-harm">1 to 6</);
     // Said once of those alike, the first of them still in the fight.
     const alike = (id: string, over = {}) => Fight.fighter(id, id, 7, { line: 'human thief', intent: 'Stab → you', ...over });
     combat.foes = [alike('a', { down: true, hp: 0 }), alike('b'), alike('c')];
-    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => f.means)).toEqual([undefined, 'human thief · at you', 'at you']);
+    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => [f.line, f.at]))
+      .toEqual([[undefined, undefined], ['human thief', 'you'], [undefined, 'you']]);
   });
-  it('says a fight in active time: whether time runs, who acts and what falls next (OR-11903)', () => {
+  it('says of a fight in active time who comes next and whose blow falls next, and never the clock (OR-11903, OR-12542)', () => {
     const combat = { ...Fight.screen(0), time: { beat: 3, full: 10, move: 'Strike', mark: 'the first rat', threat: 'rat1' },
       company: { direct: false, order: 'strike' }, order: ['Wenna', 'the first rat'] } as CombatScreen;
     combat.foes[0]!.intent = 'Bite → Wenna'; combat.foes[0]!.harm = '1 to 4';
-    const said = (c: CombatScreen) => ZxSides.field(Fight.app(c).state.frame!).log.map(l => l.text);
-    expect(said(combat).slice(-2)).toEqual(['Time held · Beat 3. Wenna Holt: Strike → the first rat',
-      'Coming up: Wenna, The first rat']);
-    // Whose blow falls next, on that foe's row, so that the last blows keep their room in the log.
-    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => f.means)).toEqual(['next, at Wenna, for 1 to 4', undefined, undefined]);
-    expect(said({ ...combat, time: { ...combat.time!, running: true, threat: undefined } }).slice(-3)).toEqual([
-      'In motion · Beat 3. Wenna Holt: Strike → the first rat', 'Company order: Strike', 'Coming up: Wenna, The first rat']);
+    combat.foes[0]!.readiness = { points: 7, full: 10, role: 'beast' };
+    const field = (c: CombatScreen) => ZxSides.field(Fight.app(c).state.frame!);
+    expect(field(combat).log.at(-1)!.text).toBe('Coming up: Wenna, The first rat');
+    expect(field(combat).log.map(l => l.text).join(' ')).not.toMatch(/Beat|held|In motion|beast/);
+    // On that foe's row, so that the last blows keep their room in the log; and how near it is, in eighths.
+    expect(field(combat).foes.map(f => [f.next, f.at, f.harm])).toEqual([[true, 'Wenna', '1 to 4'],
+      [undefined, undefined, undefined], [undefined, undefined, undefined]]);
+    expect(field(combat).foes.map(f => f.ready)).toEqual([5, undefined, undefined]);
+  });
+  // What was reckoned and known at the threshold had been told again in the log of every round, five lines of it, over
+  // which the last blows were pushed out of view.
+  it('tells the threshold once: engaged, the log is the fight\'s own (OR-12542)', () => {
+    const combat = { ...Fight.screen(0), standing: { danger: 'hard', text: 'It could go against you.' },
+      known: ["Wenna's woodcraft: rats are the worse for fire."], threshold: { against: 'Three rats stand against you.' } } as CombatScreen;
+    const log = (read: boolean) => ZxSides.field(Fight.app(combat).state.frame!, { read }).log.map(l => l.text);
+    expect(log(false)).toContain('It could go against you.');
+    expect(log(true)).toEqual(['Rats come at you from the dark.', ...log(true).slice(1)]);
+    expect(log(true).join(' ')).not.toMatch(/against you|woodcraft/);
   });
   it('lights the foe the lit row is aimed at, as the engine\'s row names it', () => {
     const combat = Fight.screen(), app = Fight.app(combat);
@@ -207,6 +220,8 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect(html).toContain('<li class="zx-foe lit" data-foe="rat1" aria-current="true">');
     expect(html).toContain('<li class="zx-foe" data-foe="rat2">');
   });
+});
+describe('Interface › What a fight asks in the Spectrum', () => {
   // The site's own page had listed the raw kinds of move: no Engage or Flee as a fight began, and none of the fighter's
   // own moves by name, only "Abilities…" (impatient-presser-v3-7, P48 to P53; OR-11889).
   it('asks a fight as every dress does: Engage or Flee first, then the blow and what would do most, by name', () => {
@@ -220,7 +235,7 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     const rows = () => ZxTree.hand(app, hand, { path, go: p => { path = p; } });
     const press = (label: string) => { rows().find(r => r.label === label)!.go!(); };
     expect(rows().map(r => r.label)).toEqual(['Engage', 'Flee', 'Fight by rounds…']);
-    expect(rows()[0]!.say).toBe('in active time: turns come by speed; time waits for your order');
+    expect(rows()[0]!.say).toBe('turns come by speed; time waits for your order');
     press('Fight by rounds…');
     expect(rows().map(r => r.label).slice(0, 2)).toEqual(['Strike…', 'Cleave']);
     press('Strike…');

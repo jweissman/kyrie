@@ -17,15 +17,16 @@ import { WholeLines } from './support/whole-lines';
 // in for larger fights"). Companies of one to four against one to six, as the page first draws them, at a laptop's
 // sizes and the owner's, at the Options' Size larger too, and on a phone: every word, card, bar, tag and row inside the
 // window and inside each box that clips it (words cut by a hiding box are a fault, as the window's edge is), every face
-// inside its card, one card's box for foe and friend, no card under the field's fold from 1366 by 650 up, and the
-// field as wide as its cards, not an empty track (the hand's column the frame's menu column since OR-8024, the
+// inside its card, one card's box for all of a side and the foes' the larger (DR-482: each of three at least a sixth
+// of the screen's height, one or two more), no empty panel under the telling, no card under the field's fold from 1366
+// by 650 up, and the field as wide as its cards, not an empty track (the hand's column the frame's own, the
 // painting between them); and the fight in the app's own dark value,
 // the painting held far down under it (the owner, 2 December, after the folio of OR-4285).
 // And its report, once it has ended, leaves the party's aside its use (the owner, 28 December, OR-11070: "the aside
 // seems broken when you're in the after-action battle report (I couldn't click or use anything?)"), in both clients,
 // standing beside the scene and over it: a face opens the character and the aim the page their aims are kept on, each
 // closed back onto the report, which waits. The engine's half is test/small/party-aside.
-const wide = [[1366, 650], [1536, 730], [1744, 887], [1920, 960], [1280, 800]] as const;
+const wide = [[1366, 650], [1536, 730], [1744, 887], [1920, 960], [1920, 1440], [1280, 800]] as const;
 
 // Read in a browser only (KYRIE_BROWSER): each case says nothing where there is none.
 const asked = !!process.env.KYRIE_BROWSER;
@@ -82,8 +83,13 @@ describe('a fight that fits its window', () => {
       // Every foe in view as first drawn, on a phone as on a desk (OR-11132): six stand two and two over the hand.
       faults.push(...(await FightFit.scrolled(page)).map(f => `${at}: ${f}`));
       if (width < 900) { faults.push(...(await FightFit.hand(page)).map(f => `${at}: ${f}`)); return; }
-      const sizes = await FightFit.sizes(page), gap = await FightFit.gap(page);
-      if (sizes.length !== 1) { faults.push(`${at}: cards of ${sizes.length} sizes (${sizes.join(' ')})`); }
+      for (const side of ['foes', 'ours'] as const) {
+        const sizes = await FightFit.sizes(page, side);
+        if (sizes.length !== 1) { faults.push(`${at}: ${side} of ${sizes.length} sizes (${sizes.join(' ')})`); }
+      }
+      const gap = await FightFit.gap(page), tall = await FightFit.tall(page), empty = await FightFit.empty(page);
+      if (tall < (foes < 3 ? 1 / 4 : 1 / 6)) { faults.push(`${at}: a foe ${tall.toFixed(2)} of the screen's height`); }
+      if (empty > 48) { faults.push(`${at}: ${empty} px of the telling's box under its last line`); }
       if (gap > 72) { faults.push(`${at}: ${gap} px of the field's track past its cards`); }
     };
     for (const [width, height] of wide) { await look(width, height, 'normal'); }
@@ -99,7 +105,7 @@ describe('a fight that fits its window', () => {
   it('a company of 4 against 6, at every size', () => fits(4, 6), 300000);
   it('a company of 1 against 6, at every size', () => fits(1, 6), 300000);
   it('a company of 4 against 1, at every size', () => fits(4, 1), 300000);
-  // In active time (DR-441) the ready fighter stands over the two sides, their cards lower, and no word of them cut.
+  // In active time (DR-441, DR-482): the same page, how near each is to acting a bar on its card.
   it.each([[1, 1], [2, 3], [4, 6], [4, 1]])('in active time, %i against %i, at every size',
     (ours, foes) => fits(ours, foes, 'time'), 300000);
   const answers = async (render: 'painted' | 'spectrum', stands: 'beside' | 'over') => {

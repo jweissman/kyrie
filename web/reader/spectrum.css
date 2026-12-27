@@ -66,12 +66,12 @@
    small arrow in the dim ink says so, on the paper over the line it covers (OR-11203; the painted page's: foundations.css).
    The one at the foot lies over the words' own end and adds nothing to them: laid under them, its own height was more
    to read, and it stood on over the last line of words that had room (Morrow's question at 390 by 664). */
-:is(.zx-text, .zx-foes, .zx-coming)[data-above]::before, :is(.zx-text, .zx-foes, .zx-coming)[data-more]::after {
+:is(.zx-text, .zx-foes)[data-above]::before, :is(.zx-text, .zx-foes, .zx-log)[data-more]::after {
   position: sticky; z-index: 1; flex: none; display: block; box-sizing: border-box; pointer-events: none; text-align: center; line-height: 1; color: var(--zx-dim);
   background: var(--zx-paper); }
-:is(.zx-text, .zx-foes, .zx-coming)[data-above]::before { content: '▲'; top: 0; height: var(--cut-head, 1.25em);
+:is(.zx-text, .zx-foes)[data-above]::before { content: '▲'; top: 0; height: var(--cut-head, 1.25em);
   margin: 0 0 calc(-1 * var(--cut-head, 1.25em)); }
-:is(.zx-text, .zx-foes, .zx-coming)[data-more]::after { content: '▼'; bottom: 0; height: var(--cut-foot, 1.25em);
+:is(.zx-text, .zx-foes, .zx-log)[data-more]::after { content: '▼'; bottom: 0; height: var(--cut-foot, 1.25em);
   padding-top: calc(var(--cut-foot, 1.25em) - 1em); margin: calc(-1 * var(--cut-foot, 1.25em)) 0 0; }
 /* At a desk the sign says the key that reads on (ZxTold.turn, OR-11919). */
 .zx:not(.phone) .zx-text[data-above]::before { content: '▲ PGUP'; }
@@ -115,58 +115,44 @@
   padding: calc(var(--zx-cell) / 2) 1ch; }
 .zx-foes, .zx-log { flex: 0 1 auto; min-height: 0; margin: 0; padding: 0; overflow-y: auto; scrollbar-width: none; }
 .zx-foes::-webkit-scrollbar, .zx-log::-webkit-scrollbar { display: none; }
-.zx-foes { --apart: .25em; list-style: none; display: flex; flex-direction: column; gap: var(--apart); }
-/* The foes whole first, what is coming in what room they leave (OR-4284). */
-.zx-foes-region .zx-foes { flex: 0 0 auto; max-height: 100%; }
-.zx-coming { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
-.zx-foes-region .zx-coming .zx-line + .zx-line { margin-top: 1em; }
-.zx-coming::-webkit-scrollbar { display: none; }
-/* The sign takes no gap of the rows' own (OR-11631: what four foes meant to do had ended on the upper half of a line),
-   and stands clear of the words over it. */
-.zx-foes, .zx-coming { scroll-padding: 1.25em 0; }
-.zx-foes[data-more]::after { margin-top: calc(-1 * var(--apart) - var(--cut-foot, 1.25em)); }
-.zx-foes[data-above]::before { margin-bottom: calc(-1 * var(--apart) - var(--cut-head, 1.25em)); }
-.zx-foe { flex: none; display: grid; grid-template-columns: 1ch minmax(0, 1fr) auto; column-gap: 1ch; line-height: 1.25;
-  background: var(--zx-paper); }
-.zx-foe-state { grid-column: 2 / 4; display: flex; gap: 1ch; min-width: 0; }
-/* A foe's name whole at every width: wrapped to a second line where the region is narrow (at 1024 and 820 its sprite
-   leaves "THE SECOND SPIRIT" a dozen cells), never cut. */
+/* The foes (ZxStand says how a band stands, in cells): in ranks, each figure over its words or beside them; a figure stands
+   at the foot of its box, every one of a rank on one line. */
+.zx-foes { list-style: none; display: grid; grid-template-columns: repeat(var(--abreast), minmax(0, 1fr));
+  gap: calc(var(--zx-cell) / 4); grid-auto-rows: minmax(calc(var(--card-h) * var(--zx-cell)), auto); scroll-padding: 1.25em 0; }
+.zx-foe { min-width: 0; display: flex; line-height: 1.25; background: var(--zx-paper); }
+.zx-foes.under .zx-foe { flex-direction: column; align-items: center; }
+.zx-foes.beside .zx-foe { column-gap: 1ch; }
+.zx-foe-sprite { flex: none; position: relative; width: calc(var(--figure-w) * var(--zx-cell)); height: calc(var(--figure-h) * var(--zx-cell));
+  overflow: hidden; }
+.zx-sprite { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+.zx-foe-words { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; flex-direction: column; }
+.zx-foes.beside .zx-foe-words { justify-content: end; }
+/* A foe's name whole at every width: wrapped to a second line where it is narrow, never cut. */
 .zx-foe .zx-gauge-name { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
-/* A foe by its sprite (OR-3052): its kind's silhouette four cells wide by four and a half high at its left, its words
-   beside it; the number a blow cost rising over the sprite a pixel row at a time and stepping down to the dim ink,
-   once (OR-3057). Half again as tall as the four by three it was (the owner, 29 November: "sometimes they're cropped
-   — their card should be maybe 50% taller"; OR-3301): a standing creature's head and feet had been cut off. */
-.zx-foe.sprited { grid-template-columns: 4ch 1ch minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; min-height: 4.5em; }
-.zx-foe.sprited .zx-foe-state { grid-column: 3 / 5; align-self: start; flex-wrap: wrap; row-gap: 0; }
-/* Its conditions on the bar's line where they fit it, else on the two under it, which the sprite's height has. */
-.zx-foe.sprited .zx-foe-marks { max-width: 100%; max-height: 2em; line-height: 1; align-self: center; white-space: normal; }
-.zx-foe-means { grid-column: 2 / 4; color: var(--zx-dim); }
-.zx-foe.sprited .zx-foe-means { grid-column: 3 / 5; }
-.zx-foe-sprite { grid-row: span 3; position: relative; width: 4ch; height: 4.5em; overflow: hidden; }
-.zx-sprite { display: block; width: 4ch; height: 4.5em; image-rendering: pixelated; image-rendering: crisp-edges; }
-/* Four foes or more (ZxField.whole): each drawn smaller, three cells by three and a half, one under another, the cell
-   that says who acts all that stands between its sprite and its words, so that "at Naivara, for 4 to 7" is one line of
-   the region at 1280 by 800, and there is room under them for what four together mean to do (OR-11631). Each is a
-   whole number of lines high, and so is the list, so that its foot falls between two of them: at 390 by 844 four foes
-   had stood three pixels past it, their last line cut and no sign that there was more (OR-12271). On a phone a quarter
-   of a cell is over them and under, not half, which gives them the line they lacked. */
-.zx-foes.many { --apart: 0em; --clear: var(--zx-cell);
-  max-height: round(down, calc(var(--zx-h) - var(--clear)), 1.25em); }
-.zx.phone .zx-foes.many { --clear: calc(var(--zx-cell) / 2); }
-.zx.phone .zx-foes-region .zx-region-inner:has(.many) { padding-block: calc(var(--zx-cell) / 4); }
-.zx-foes.many .zx-foe.sprited { grid-template-columns: 3ch 1ch minmax(0, 1fr) auto; column-gap: 0; min-height: 3.75em; }
-.zx-foes.many .zx-foe.sprited .zx-foe-marks { max-height: 2.5em; line-height: 1.25; }
-.zx-foes.many .zx-gauge-value { padding-left: 1ch; }
-.zx-foes.many :is(.zx-foe-sprite, .zx-sprite) { width: 3ch; height: 3.5em; }
+.zx-foe .zx-gauge-value { text-align: left; white-space: nowrap; }
+:is(.zx-foe-line, .zx-foe-marks, .zx-foe-at, .zx-foe-harm) { color: var(--zx-dim); }
+.zx-foe-next { color: var(--zx-bright); }
+/* What is left of a foe, a bar the width of its card in solid ink, what is gone of it in every other pixel; and in active
+   time, under it, how near it is to acting, a line a pixel of the painting high (DR-482). Both an eighth at a time. */
+.zx-foe-bar { flex: none; position: relative; height: 0.625em; margin-bottom: 0.125em; }
+.zx-foe-bar:has(.zx-left)::before { content: ''; position: absolute; inset: 0 0 0.25em;
+  background: repeating-conic-gradient(var(--zx-dim) 0 25%, transparent 0 50%) 0 0 / 0.25em 0.25em; }
+.zx-foe-bar i { position: absolute; left: 0; }
+.zx-left { top: 0; height: 0.375em; background: var(--zx-ink); }
+.zx-ready { bottom: 0; height: 0.125em; background: var(--zx-dim); }
+/* A low card has fewer lines: whom it goes for and not what that costs, which the log says of them together, or what it
+   is under. */
+.zx-foes.brief :is(.zx-foe-harm, .zx-foe-next, .zx-foe-line, .zx-foe-marks ~ .zx-foe-at) { display: none; }
+/* Several of one kind have one plate: every second one faces the other way. */
+.zx-foe:nth-child(even) .zx-sprite { transform: scaleX(-1); }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
   background: var(--zx-paper); }
 .zx-hit[data-step="3"], .zx-hit[data-step="4"] { color: var(--zx-ink); }
 .zx-hit[data-step="5"] { color: var(--zx-dim); }
-.zx-foe-marks { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; color: var(--zx-dim); }
-.zx-foe.acting .zx-gauge-name, .zx-foe-turn { color: var(--zx-bright); }
-.zx-foe.down .zx-gauge-name, .zx-foe.down .zx-gauge-value, .zx-foe.down .zx-gauge-bar { color: var(--zx-dim); }
-.zx-foe.lit, .zx-foe.lit .zx-gauge-name, .zx-foe.lit .zx-gauge-value, .zx-foe.lit .zx-gauge-bar, .zx-foe.lit .zx-foe-marks,
-.zx-foe.lit .zx-foe-means, .zx-foe.lit .zx-foe-turn { background: var(--zx-ink); color: var(--zx-paper); }
+.zx-foe.acting .zx-gauge-name { color: var(--zx-bright); }
+.zx-foe.down :is(.zx-gauge-name, .zx-gauge-value) { color: var(--zx-dim); }
+.zx-foe.lit .zx-foe-words > * { background-color: var(--zx-ink); color: var(--zx-paper); }
+.zx-foe.lit .zx-foe-bar i { background: var(--zx-paper); }
 /* The log by whole lines (its height rounded down to them, so that scrolled to its foot no line is cut), each told
    thing hanging from its first line. */
 .zx-log { flex: none; height: round(down, calc(var(--zx-h) - var(--zx-cell)), calc(var(--zx-font) * 1.5)); }

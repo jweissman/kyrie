@@ -248,6 +248,11 @@ unchanged: would a player willingly make a fifth expedition?
 - **Whoever has something new to say** has a place among the first page's four until spoken to, after the acts the page
   marks: the boy whose hero had been given his name back stood seven presses away, and is now on the landing's first page
   (OR-12411).
+- **The foes are the picture of a fight.** They hold the page's right side from the head to the foot, each lit out of the
+  dark, and they are there already as you choose to engage or flee. Your company, what just happened and what you can do
+  stand at the left. A foe whose blow falls next says so on its own card, where a thin bar fills as its turn comes, and
+  the page no longer names its clock (DR-482, OR-12541, OR-12542, OR-12543). In the Spectrum the creatures are drawn from
+  their plates at six times their old size.
 
 ## Next to land
 

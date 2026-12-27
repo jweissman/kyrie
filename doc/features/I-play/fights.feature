@@ -1289,30 +1289,50 @@ Feature: Fights that cost
 
   @OR-12541 @P1 @requirement
   Scenario: The foes are the picture of a fight's page, from its threshold to its end
+    Spec: test/fight-fit-browser.test.ts
+    In: a fight that fits its window
+    Test: in active time, %i against %i, at every size
     Wanted: "Somehow lost a lot of what made it interesting as a screen." Acceptance: at 1280 by 800 and at 1920 by 1440
       each of three foes stands at least a sixth of the screen's height with its picture from head to foot, one alone or two
       stand larger, six are whole in view, and the threshold pictures who stands there; on a phone the pictures lead the
       page and the hand's four rows stay whole | the owner, 27 December (asks/2026-12-27-combat-screen-and-rehearsal.md,
       DR-482; asks/2026-12-23-fight-threshold-active-time.md, "approximately 1/5-1/6 the height of the screen")
-    Status: open (27 Dec)
+    Status: closed (27 Dec, fight-1227): the foes hold the page's right half from the head to the foot, each card its
+      picture running into the dark with the words at its foot. At 1280 by 800 each of three stands a quarter of the
+      screen's height and two stand two fifths, one alone has the whole height, and six are whole in view two and two; the
+      spec asks a sixth of each of three and a quarter of one or two, at six sizes up to 1920 by 1440. The threshold has the
+      same pictures. On a phone they lead the page and the hand's four rows are whole. In the Spectrum each foe is lit out
+      of the dark from its plate (test/spectrum-foes-browser.test.ts, test/features/interface/spectrum-foe-card.pin.test.ts)
     When: M22-beta, Game
 
   @OR-12542 @P1 @requirement
   Scenario: A fight's page says each thing once, and never in the engine's words
+    Spec: test/small/both-dresses.test.ts
+    In: what the engine tells, in both dresses
+    Test: tells a fight whole on both pages
     Wanted: The one acting is named in the banner, on their card, in the order and over the rows, two of them with the same
       picture, and the page says "Time held", "Beat 0" and "Skirmisher". Acceptance: no banner; whose blow falls next is
       marked on that foe's own card; how near each is to acting is a bar that fills; no beat, role or "active time" is
       printed in either dress | the owner, 27 December (asks/2026-12-27-combat-screen-and-rehearsal.md, DR-482)
-    Status: open (27 Dec)
+    Status: closed (27 Dec, fight-1227): the banner is gone, and the one acting is named over the rows and marked on their
+      own card. The foe whose blow falls next says "Next" on its card, and a thin bar at each card's foot fills as its turn
+      comes. The engine tells no page a beat, a role or the words active time any more (src/frame/fight-told.ts), so neither
+      dress prints them (test/features/interface/spectrum-fight.pin.test.ts); what was reckoned at the threshold is not told
+      again each round
     When: M22-beta, Game
 
   @OR-12543 @P1 @requirement
   Scenario: A fight's telling takes the room its lines fill
+    Spec: test/fight-fit-browser.test.ts
+    In: a fight that fits its window
+    Test: in active time, %i against %i, at every size
     Wanted: The largest thing on a fight's page is a black log with two lines in it. Acceptance: at a desk's width the
       telling stands at the left, over the hand, as tall as what it holds up to the room there is, its newest blow large;
       the whole fight a touch away; no empty panel at any round | the owner, 27 December
       (asks/2026-12-27-combat-screen-and-rehearsal.md, DR-482)
-    Status: open (27 Dec)
+    Status: closed (27 Dec, fight-1227): at a desk the telling stands at the left between the company and the hand, as tall
+      as its lines up to the room there is, its newest blow large, and the whole fight a touch away on its own heading. The
+      spec allows no more than 48 px under its last line at any of six sizes, so no panel stands empty as the rounds go
     When: M22-beta, Game
 
   @OR-11600 @P2 @requirement

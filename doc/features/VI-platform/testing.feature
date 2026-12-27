@@ -583,6 +583,19 @@ Feature: Testing instruments
       line below AA (a fight's blow, 4.38:1, OR-8444)
     When: M22-beta, Instruments
 
+  @OR-12570 @P2 @requirement
+  Scenario: The contact sheets show the Spectrum's foes
+    Spec: test/spectrum-foes-browser.test.ts
+    In: the Spectrum's foes in a browser
+    Test: stand in the light, %i against %i
+    Wanted: Every sheet of a fight in the Spectrum shows no foes at all, so a page looked at every night was never seen as a
+      player sees it. The sheets open their pages from files, where the browser refuses the painter its pictures' pixels.
+      Acceptance: a page opened as the sheets open it draws each foe | the lead, looking at the nightly sheets of 23, 25 and
+      27 December
+    Status: closed (27 Dec, fight-1227): the sheets, the lookbook's and the arcana's open their browser with the page let read
+      the pictures beside it (MonoBrowser.pictures), and the spec opens its pages the same way and finds each foe drawn
+    When: M22-beta, Instruments
+
   @OR-8479 @P2 @requirement
   Scenario: A ratchet-zero party: every open ratchet driven toward zero
     Wanted: Every ratchet in ratchets.json and the quality and quantity baselines listed with its value, its gap to zero and what zero would take; the cheap ones driven to zero first, each its own commit, the party held over the next days. Acceptance: the census written, and the count of ratchets at zero risen | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md (archived: docs-decisions-2026-12-28))

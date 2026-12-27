@@ -40,7 +40,7 @@ describe('a game that can no longer be kept, in the Spectrum', () => {
     expect(Unkept.drawn({}, { unkept: 'The world could not be written.' })).toContain('The world could not be written.');
   });
   it('keeps its control in the console line in a fight, whose box is divided', () => {
-    const html = Unkept.drawn({ kind: 'fight', field: { foes: [], coming: [], log: [] } }, { unkept: true });
+    const html = Unkept.drawn({ kind: 'fight', field: { foes: [], log: [] } }, { unkept: true });
     expect(html).toMatch(/data-action="download"[^>]*>DOWNLOAD A SAVE</);
   });
   it('says nothing while it is kept, nor before play', () => {

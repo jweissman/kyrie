@@ -8,6 +8,9 @@ import { MonoDriver } from './mono-driver';
 // (nightly's webkit lane, OR-9664): a rehearsal of Safari's engine for the iPad hang (OR-9660), never the iPad: its
 // JavaScriptCore runs on Linux threads with Linux's stacks, and Chromium's switches are not its.
 export class MonoBrowser {
+  // A page opened from its file, let read the pictures beside it: without it the Spectrum's painter is refused their
+  // pixels, and every contact sheet of its fight showed no foes (OR-12570).
+  static readonly pictures = ['--allow-file-access-from-files'];
   static async launch(args: string[] = []) {
     if (process.env.KYRIE_ENGINE === 'webkit') { return webkit.launch(); }
     const path = process.env.KYRIE_CHROMIUM;

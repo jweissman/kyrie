@@ -20,18 +20,19 @@ import { ToldFields } from './told-fields';
 // December). test/small/both-dresses holds the claims made here of a fight and a sheet to the pages as drawn.
 export class DressVerdicts {
   static readonly combat = new ToldFields<CombatScreen>().all({
-    both: ['time', 'company', 'whose', 'head', 'grind', 'halted', 'threshold', 'coming', 'foes', 'allies', 'moment',
+    both: ['whose', 'head', 'grind', 'halted', 'threshold', 'coming', 'foes', 'allies', 'moment',
       'reckoned', 'known', 'standing', 'order', 'laws', 'exchanges', 'after', 'cost'],
     'engine: whose turn, how it went and what can be done are said by whose, exchanges and the hand\'s rows':
       ['turn', 'actor', 'actorName', 'ours', 'outcome', 'you', 'round', 'abilities', 'unavailable', 'danger', 'log'],
+    'engine: a fight\'s clock is seen on each fighter and never named (DR-482), and the order followed is said on its row':
+      ['time', 'company'],
     'painted only: which of its two layouts to draw; the Spectrum has the one the hint was named for': ['stage', 'layout'],
   });
   static readonly combatant = new ToldFields<CombatantRow>().all({
     both: ['name', 'told', 'line', 'hp', 'maxHp', 'barrier', 'temporary', 'statuses', 'down', 'yielded', 'intent', 'harm',
-      'acting'],
+      'acting', 'readiness'],
     'engine: what a spell can still be cast from is said on the hand\'s own rows': ['id', 'mana', 'maxMana', 'slots', 'maxSlots'],
     'neither: the company\'s lore tells what a foe shrugs off, where it knows (CombatScreen.known)': ['defenses'],
-    'painted only: a meter in active time; both say whose act is being made and the beat it falls on': ['readiness'],
     'painted only: a likeness; the Spectrum draws a foe\'s as a sprite and none of the company\'s in a fight': ['face'],
   });
   static readonly member = new ToldFields<MemberRow>().all({

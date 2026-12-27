@@ -1,4 +1,5 @@
 import type { ReaderApp } from '../reader-app';
+import type { CombatantRow } from '../../../src/presentation/screen-types';
 import { Typography } from '../../../src/presentation/typography';
 import { FightTold, type FightKind } from '../../../src/frame/fight-told';
 import { PageFrame } from '../page-frame';
@@ -26,6 +27,12 @@ export class FightAtThreshold {
     if (key.toLowerCase() === 't') { rows[0]!.click(); return true; }
     return undefined;
   }
+  // Who is met, pictured (OR-12541): each kind of them once, by the likeness the fight draws them with; none in the dark.
+  static Met({ foes }: { foes: readonly CombatantRow[] }) {
+    const kinds = foes.filter((f, i) => f.face && foes.findIndex(x => x.face?.medium === f.face!.medium) === i).slice(0, 4);
+    return kinds.length ? <ul className="met" aria-hidden="true">
+      {kinds.map(f => <li key={f.id}><FightCard.Face fighter={f} /></li>)}</ul> : null;
+  }
   static View({ app, opens, engage }: { app: ReaderApp; opens?: string; engage: () => void }) {
     const frame = app.state.frame!, combat = frame.combat!, parts = FightTold.parts(frame);
     const of = (...kinds: FightKind[]) => parts.filter(p => kinds.includes(p.kind)).map(p => Typography.curl(p.text));
@@ -33,7 +40,8 @@ export class FightAtThreshold {
       header={<div className="status"><p className="head-line">
         <span data-id="place">{Typography.curl(frame.screen.place.name)}</span></p></div>}
       narrative={<><div className="before" data-region="threshold">
-        <h1 className="against">{of('against')}</h1>
+        <div className="meeting"><FightAtThreshold.Met foes={combat.foes} />
+          <h1 className="against">{of('against')}</h1></div>
         {of('began', 'blow', 'latest').map((l, i) => <p key={`o${i}`} className="began">{l}</p>)}
         {of('reckoning', 'moment').map((l, i) => <p key={`m${i}`} className="reckoning" data-region="reckoning">{l}</p>)}
         {of('known').map((l, i) => <p key={`k${i}`} className="known">{l}</p>)}

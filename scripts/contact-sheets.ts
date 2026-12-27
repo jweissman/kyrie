@@ -91,7 +91,7 @@ export class ContactSheets {
     await mkdir(out, { recursive: true });
     const site = await mkdtemp(join(tmpdir(), 'kyrie-sheets-site-'));
     await SiteBuild.site(site, {});
-    const browser = await MonoBrowser.launch();
+    const browser = await MonoBrowser.launch(MonoBrowser.pictures);
     const shots: SheetShot[] = [], misses: SheetMiss[] = [];
     try {
       for (const size of sizes) {

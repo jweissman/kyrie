@@ -53,7 +53,8 @@ class Dresses {
       reckoned: 'zreckoned', known: ['zknown'], laws: [{ name: 'Zlaw', text: 'zrule' }] } as Partial<CombatScreen>),
     Dresses.combat({ foes: [{ ...Dresses.foe, acting: true }], exchanges: [{ n: 1, text: 'zexchange', detail: '', round: 1, actor: 'wenna' }], coming: ['zcoming'],
       grind: 'zgrind', halted: 'zhalted', order: ['zfirst', 'zsecond'] }),
-    Dresses.combat({ time: { beat: 7, full: 9, move: 'zmove' }, company: { direct: true, order: 'hold' } }),
+    Dresses.combat({ foes: [{ ...Dresses.foe, readiness: { points: 3, full: 9, role: 'zrole' } }],
+      time: { beat: 7, full: 9, move: 'zmove' }, company: { direct: true, order: 'hold' } }),
     Dresses.combat({ outcome: 'fighters', after: ['zafter'], cost: ['zcost'] })];
   static readonly member = { id: 'averil', name: 'Zname', line: 'zmage', level: 4, hp: 3, maxHp: 17, mana: 2, maxMana: 19,
     conditions: ['zweary'], boons: ['zlit'], fallen: 'zfallen', background: 'Zsage', experience: 40, acts: [],
@@ -160,7 +161,7 @@ describe('what the engine tells, in both dresses', () => {
     }
   });
   it('tells a fight whole on both pages', () => {
-    const words: Words = { time: 'Beat 7', company: 'Company order', whose: 'Zwhose', head: 'Zhead', grind: 'zgrind',
+    const words: Words = { whose: 'Zwhose', head: 'Zhead', grind: 'zgrind',
       halted: 'zhalted', threshold: 'zagainst', coming: 'zcoming', foes: 'ztold', allies: 'Zally', moment: 'not reached you yet',
       reckoned: 'zreckoned', known: 'zknown', standing: 'zstanding', order: 'zsecond', laws: 'zrule', exchanges: 'zexchange',
       after: 'zafter', cost: 'zcost' };
@@ -170,7 +171,8 @@ describe('what the engine tells, in both dresses', () => {
     const words: Words = { name: 'Zally', told: 'ztold', line: 'zline', hp: { painted: /\b11 of 13\b/, spectrum: /11\/13/ },
       maxHp: { painted: /\b11 of 13\b/, spectrum: /11\/13/ }, barrier: 'guard',
       temporary: { painted: /13 and 5/, spectrum: /13\+5/ }, statuses: 'zprone', down: 'down', yielded: 'yields',
-      intent: 'Wenna', harm: '1 to 6', acting: { painted: /fighter acting/, spectrum: /acting/ } };
+      intent: 'Wenna', harm: '1 to 6', acting: { painted: /fighter acting/, spectrum: /acting/ },
+      readiness: { painted: /class="readiness"/, spectrum: /class="zx-ready"/ } };
     expect(Dresses.untold(DressVerdicts.combatant.both, words, fought)).toEqual([]);
   });
   it('tells a character whole on both sheets', () => {

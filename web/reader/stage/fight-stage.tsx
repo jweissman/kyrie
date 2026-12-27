@@ -9,7 +9,6 @@ import { PageFrame } from '../page-frame';
 import { FightMoves, type Aiming } from './fight-moves';
 import { FightPlay } from './fight-play';
 import { FightAtThreshold } from './fight-at-threshold';
-import { FightMoment } from './fight-moment';
 import { FightCard } from './fight-card';
 import { FightWorn } from './fight-worn';
 import { Act } from './act';
@@ -105,11 +104,11 @@ export class FightStage {
           <p className="head-line"><FightStage.Head combat={combat} /><span className="sep" aria-hidden="true"> · </span>
             <span data-id="place">{Typography.curl(frame.screen.place.name)}</span></p>
           <FightStage.Order order={FightTold.order({ ...combat, ...asked.time ? { time: asked.time } : {} })} /></div>}
-        narrative={<>{asked.time && <FightMoment.View combat={asked} />}{(combat.laws ?? []).map(l => <p key={l.name} className="law"><b>{l.name}.</b> {l.text}</p>)}
+        narrative={<>{(combat.laws ?? []).map(l => <p key={l.name} className="law"><b>{l.name}.</b> {l.text}</p>)}
         <div className="sides" ref={sides}>
           {/* The field of cards: the foes', and beside it the company's, by the one card (FightCard). */}
           <div className={`field${shake}`} ref={field}>
-            <FightCard.Side fighters={combat.foes} foe dark={!!frame.screen.dark} {...{ beat, app, aiming }} />
+            <FightCard.Side fighters={combat.foes} foe dark={!!frame.screen.dark} next={FightTold.threat(asked)} {...{ beat, app, aiming }} />
           </div>
         </div>
         <FightCard.Side fighters={combat.allies} {...{ beat, app, aiming }} />
@@ -214,7 +213,7 @@ export class FightStage {
   // What Fresh says again on a phone is marked (data-fresh) and not drawn in the log there (fight.css, OR-8004: with
   // one foe the log stood in view beside Fresh, and the newest lines and the end were read twice).
   // across: the reckoning, the moment and the lore, read at the threshold it was engaged from (FightAtThreshold), are
-  // not said again until the company has acted.
+  // not said again.
   static Field({ app, combat = app.state.frame!.combat!, first, across }: { app: ReaderApp; combat?: CombatScreen;
     first: boolean; across?: boolean }) {
     const frame = app.state.frame!, over = !!combat.outcome;
@@ -231,7 +230,7 @@ export class FightStage {
   // A part of the telling (FightTold) as the field's log draws it. The reckoning is its first line (OR-8024: it had
   // been the head's, and hidden on a phone); until the company first acts Fresh says it too on a phone, and the log's
   // copy is marked so that it is read there once. Who stands there is the threshold's page's (FightAtThreshold), the
-  // laws and who acts next the head's, the turn the rows', the clock's its own (FightMoment), what it cost Aftermath's.
+  // laws and who acts next the head's, the turn the rows', what it cost Aftermath's.
   private static Part({ part: { kind, text, danger }, combat, fresh }: { part: FightPart; combat: CombatScreen;
     fresh: boolean }) {
     const said = Typography.curl(text);
@@ -243,8 +242,8 @@ export class FightStage {
       case 'round': case 'blow': case 'latest': return <p className={`told ${kind}`} data-fresh={fresh || undefined}>{said}</p>;
       case 'halted': return <p className="moment halted" data-region="halted">{said}</p>;
       case 'after': return <p className="after" data-fresh={!!combat.outcome || undefined}>{said}</p>;
-      case 'against': case 'law': case 'order': case 'grind': case 'held': case 'threat': case 'orders': case 'cost':
-      case 'still': return null;
+      case 'against': case 'law': case 'order': case 'grind': case 'cost': case 'still':
+        return null;
     }
   }
   // What just happened, where a phone's eye is (OR-7160; the owner's sheet of 2 December: on a phone the telling stood

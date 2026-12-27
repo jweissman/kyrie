@@ -19,8 +19,8 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 //    one acting marked by a bar at its edge;
 // 3. the reckoning the telling's first line, said on a phone too (Fresh), never hidden there;
 // 4. the way to the whole fight on the telling's own heading, not in the head;
-// 5. on a wide screen the telling over the rows, in the orders' column at the left, whose turn on the rows, and the
-//    two sides at the right, the foes at the page's edge (DR-378);
+// 5. on a wide screen the foes the page's height at its right, and the company, the telling and the rows, whose turn on
+//    them, down its left (DR-378, DR-482);
 // 6. who acts this round under the head, in the field too, said as this round's.
 const fight = async (): Promise<Frame> => {
   const t = await Tiny.start(`
@@ -96,22 +96,23 @@ describe('the fight page\'s head, one line (OR-8024)', () => {
     expect(html.match(/data-action="fight-log"/g)).toHaveLength(1);
     expect(telling.indexOf('class="telling-head"')).toBeLessThan(telling.indexOf('class="beat"'));
   });
-  it('sets the orders at the left on a wide screen, the telling over the rows, and the two sides at the right', () => {
-    const wide = css.slice(css.indexOf('  :root .fight.layout-field.fight { --n: 4;'));
+  // The foes are the picture of the page (DR-482, OR-12541): the right half theirs from the head to the foot, and the
+  // company, what just happened and what can be done down the left, the hand's room fixed at its foot.
+  it('sets the foes the page\'s height at the right on a wide screen, and the company, the telling and the hand at the left', () => {
+    const wide = css.slice(css.indexOf('  :root .fight.layout-field.fight { --n: 1;'));
     const block = wide.slice(0, wide.indexOf('\n}\n'));
-    expect(block).toContain('grid-template-rows: auto auto auto var(--tell-h) auto minmax(0, 1fr)');
-    expect(block).toMatch(/\.telling > :is\(\.telling-head, \.beat\) \{\s*grid-column: 1;/);
-    expect(block).toContain('.telling > .telling-head { grid-row: 3;');
-    expect(block).toContain('.telling > .beat { grid-row: 4;');
+    expect(block).toContain('.sides > .field { grid-column: 3; grid-row: 1 / -1;');
+    const rows = ['> .side.ours { grid-column: 1; grid-row: 3;', '.telling > .telling-head { grid-row: 4;',
+      '.telling > .beat { grid-row: 5;', '> .turn { grid-row: 6; }', '> .moves { grid-row: 7;'];
+    expect(rows.filter(r => !block.includes(r))).toEqual([]);
+    expect(block).toMatch(/\.telling > :is\(\.telling-head, \.beat\) \{ grid-column: 1;/);
     expect(block).toMatch(/:is\(\.turn, \.moves\) \{ grid-column: 1;/);
-    expect(block).toContain('> .turn { grid-row: 5; }');
-    expect(block).toContain('> .moves { grid-row: 6;');
-    // The company beside its orders, the foes at the page's edge, each side its own column of one width.
-    expect(block).toContain('minmax(0, 26rem) minmax(0, 26rem)');
-    expect(block).toContain('> .side.ours { grid-column: 2; }');
-    expect(block).toContain('.sides > .field { grid-column: 3; }');
-    // Whose turn at the foot of its region, on the rows.
-    expect(css).toContain(':root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; row-gap: 6px; }');
+    // The telling has what the hand leaves it, and draws no more than its lines fill: no panel stands empty.
+    expect(block).toContain('grid-template-rows: auto auto auto auto minmax(0, 1fr) auto calc(var(--hand-h) + var(--safe-b));');
+    expect(block).toMatch(/\.telling > \.beat \{ grid-row: 5; align-self: start;/);
+    // Each foe's share of the height, by how many there are: three at a quarter each, never under a sixth or so.
+    const tall = [...block.matchAll(/--tall: ([\d.]+);/g)].map(m => Number(m[1]));
+    expect([tall[2], Math.min(...tall)]).toEqual([.25, .18]);
   });
   it('says who acts this round under the head, in the field too', () => {
     const combat = frame.combat!;

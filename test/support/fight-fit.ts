@@ -171,10 +171,34 @@ export class FightFit {
         ? [`a row under the hand's fold by ${Math.round(r.bottom - foot)}: ${(e.textContent ?? '').trim().slice(0, 30)}`] : [];
     }));
   }
-  // The cards' sizes, foe and friend: one box for both sides (the owner, 29 November).
-  static async sizes(page: Page): Promise<string[]> {
-    return page.evaluate(() => [...new Set([...document.querySelectorAll('.fight .fighter')]
-      .map(f => { const r = f.getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; }))]);
+  // The cards' sizes, one box for all of a side (the owner, 29 November, had asked for one for both; since 27 December
+  // the foes are the picture of the page and stand larger, DR-482).
+  static async sizes(page: Page, side: 'foes' | 'ours'): Promise<string[]> {
+    return page.evaluate(of => [...new Set([...document.querySelectorAll(`.fight .${of} .fighter`)]
+      .map(f => { const r = f.getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; }))], side);
+  }
+  // How much of the screen's height each foe's card stands (OR-12541), the least of them.
+  static async tall(page: Page): Promise<number> {
+    return page.evaluate(() => Math.min(...[...document.querySelectorAll('.fight .foes .fighter')]
+      .map(f => f.getBoundingClientRect().height)) / innerHeight);
+  }
+  // The Spectrum's figures (ZxSprite): each one's height as a part of the screen's, 0 where nothing is drawn on it, as
+  // where the browser refused the page its picture's pixels.
+  static async figures(page: Page): Promise<number[]> {
+    return page.evaluate(() => [...document.querySelectorAll<HTMLCanvasElement>('.zx-foe canvas.zx-sprite')].map(c => {
+      const drawn = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 < 3 && v > 128);
+      return drawn ? c.getBoundingClientRect().height / innerHeight : 0;
+    }));
+  }
+  // How far the telling's box runs on under its last line, in pixels (OR-12543: a black log with two lines in it had
+  // been the largest thing on the page).
+  static async empty(page: Page): Promise<number> {
+    return page.evaluate(() => {
+      const box = document.querySelector('.fight .telling')!.getBoundingClientRect();
+      const lines = [...document.querySelectorAll('.fight .telling p')].map(e => e.getBoundingClientRect())
+        .filter(r => r.height > 0);
+      return Math.round(box.bottom - Math.max(...lines.map(r => r.bottom)));
+    });
   }
   // The room in the field past its cards: the field as wide as its cards, not an empty track (the foes' track had stood
   // 282 px wider than its cards, OR-4280). Since OR-8024 the telling and the hand's rows are the frame's menu column at

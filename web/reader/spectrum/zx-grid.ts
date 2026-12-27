@@ -103,32 +103,30 @@ export class ZxGrids {
   // The fight broken apart (the owner, 29 November: "enemies at top left, actions at top right, history at wide log
   // along the bottom"): three regions on whole cells, each fixed by the grid and never by its words, so that nothing
   // moves when a row is lit or a line told. On a desk the foes and the actions side by side under the status line, a
-  // cell in and three apart, or as near as a cell where that would leave the foes under twelve cells (OR-12272; the
-  // actions the wider, two fifths to three, their rows and keys the longer words), and the log the whole width under
-  // them, a cell above the console's line; on a phone the
-  // three stacked the whole width, foes, actions, log, a row of the painting between each: the foes a quarter of the
-  // height, room for three and what each means to do (at a fifth the third's name was cut nine turns of thirteen, over
-  // a log with rows to spare: OR-12066). The painting shows only in
-  // the cells outside them.
+  // cell in and a cell apart, and the log the whole width under them, a cell above the console's line; on a phone the
+  // three stacked the whole width, foes, actions, log, a row of the painting between each. The painting shows only in
+  // the cells outside them. The foes have the most of the height (DR-482: they are the picture of the page): on a
+  // phone near two fifths, and at a desk all that the log leaves over its eight lines or so; the actions no more than
+  // they need.
   static field(grid: ZxGrid): ZxField {
     const { cols, rows } = grid;
     if (grid.phone) {
-      const foes = Math.max(4, Math.round(rows * 0.26)), actions = Math.max(6, Math.round(rows * 0.35));
+      const foes = Math.max(4, Math.round(rows * 0.38)), actions = Math.max(6, Math.round(rows * 0.28));
       const logTop = 1 + foes + 1 + actions + 1;
       return { foes: { left: 0, top: 1, width: cols, height: foes },
         actions: { left: 0, top: 1 + foes + 1, width: cols, height: actions },
         log: { left: 0, top: logTop, width: cols, height: Math.max(3, rows - 1 - logTop) } };
     }
-    // Rows 2 to rows - 3 for the regions, two between the top two and the log (one on a short screen); the log about
-    // three tenths of it, but the actions at least ZxGrids.actions cells.
+    // Rows 2 to rows - 3 for the regions, two between the top two and the log (one on a short screen); the log a
+    // quarter of it, but the actions at least ZxGrids.actions cells.
     const gap = rows < 22 ? 1 : 2;
-    const top = Math.max(ZxGrids.actions, rows - 4 - gap - Math.max(5, Math.round(rows * 0.3)));
+    const top = Math.max(ZxGrids.actions, rows - 4 - gap - Math.max(5, Math.round(rows * 0.28)));
     const log = Math.max(4, rows - 4 - gap - top);
-    // The actions in the menu's own column (ZxGrids.column), the foes in what is left of the width.
-    const actions = ZxGrids.column(grid);
-    const foes = Math.max(cols - 5 - actions, Math.min(ZxGrids.foes, cols - 3 - actions));
+    // The actions in the menu's own column (ZxGrids.column), the foes in what is left of the width, a cell between
+    // them.
+    const actions = ZxGrids.column(grid), foes = cols - 3 - actions;
     return { foes: { left: 1, top: 2, width: foes, height: top },
-      actions: { left: cols - 1 - actions, top: 2, width: actions, height: top },
+      actions: { left: cols - 1 - actions, top: 2, width: actions, height: ZxGrids.actions },
       log: { left: 1, top: 2 + top + gap, width: cols - 2, height: log } };
   }
   // The fight's actions' least height in cells: whose turn, four rows and More…, the line that says the lit one (two
@@ -136,10 +134,6 @@ export class ZxGrids {
   // fraction, and a row's second line spare (OR-8748: at 1366 by 650 and 1536 by 730 nine had held them to the pixel
   // but for the turn's line, and the keys' line stood under the region's foot on every page of the fight).
   static readonly actions = 10;
-  // The foes' least width in cells, where the window has it: a foe's name and numbers on one line and whom it goes for
-  // on another, drawn small (ZxField.many). At 1024 by 768 ten cells had set each on five lines or six, and the third
-  // of three had stood under the region's foot, its name unseen (OR-12272).
-  static readonly foes = 12;
   // The painting's grid: a cell more each side than the screen's, drawn a cell out past its edges, so that it reaches
   // the window's (the bleed: no border); and a region of the screen's cells as the bleed's.
   static bleed(grid: ZxGrid): ZxGrid { return { ...grid, cols: grid.cols + 2, rows: grid.rows + 2 }; }

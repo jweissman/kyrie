@@ -53,7 +53,7 @@ export class SheetFight {
         const faults = zx ? await FightFit.faults(page, false, root)
           : [...await FightFit.faults(page), ...await FightFit.scrolled(page)];
         console.log(`FIT ${zx ? 'spectrum ' : ''}${SheetWalks.label(run)} ${company}x${foes}: `
-          + (zx ? '' : `gap ${await FightFit.gap(page)}, cards ${(await FightFit.sizes(page)).join(' ')}, `)
+          + (zx ? '' : `gap ${await FightFit.gap(page)}, foes ${(await FightFit.sizes(page, 'foes')).join(' ')}, company ${(await FightFit.sizes(page, 'ours')).join(' ')}, `)
           + `${faults.length} faults`
           + faults.map(f => `\n  ${f}`).join(''));
       });

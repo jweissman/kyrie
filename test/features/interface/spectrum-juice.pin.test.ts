@@ -58,18 +58,32 @@ describe('Interface › The Spectrum\'s creature and juice', () => {
     expect(ZxSides.shake(Fight.frame(combat as unknown as Frame['combat'])).shake).toMatch(/^shake:3:0$/);
     const html = renderToStaticMarkup(createElement(ZxField.View, { grid: ZxGrids.of(1280, 800, 1), field,
       children: null }));
-    expect(html).toMatch(/<canvas class="zx-sprite" width="32" height="36"/);
+    // As large as its card lets it be, one alone (ZxStand): a third of a desk's height and more.
+    const [, wide, high] = /<canvas class="zx-sprite" width="(\d+)" height="(\d+)"/.exec(html)!.map(Number);
+    expect([wide! >= 128, high! >= 160]).toEqual([true, true]);
     expect(html).toContain('data-sprite="paintings/animals/rat.webp"');
   });
-  it('cuts a creature from its parchment: the figure the ink, the ground the paper', () => {
-    const w = 8, h = 6, rgba = new Uint8Array(w * h * 4);
-    for (let i = 0; i < w * h; i++) {
-      const x = i % w, y = Math.floor(i / w), figure = x >= 3 && x <= 4 && y >= 2 && y <= 3;
-      rgba.set(figure ? [60, 40, 30, 255] : [240, 220, 180, 255], i * 4);
+  // The plate a parchment, on it a ring of the figure's dark with a pale robe inside it, and a ground let in between
+  // its legs: the ground black wherever it is, the robe the figure's own.
+  it('cuts a creature from its parchment, the ground between its legs too, and keeps a pale robe', () => {
+    const drawn = ['..........', '..######..', '..#oooo#..', '..#oooo#..', '..######..', '..#....#..', '..######..', '..........'];
+    const colour = { '.': [240, 220, 180], '#': [60, 40, 30], o: [205, 200, 190] } as Record<string, number[]>;
+    const w = drawn[0]!.length, h = drawn.length, size = { width: w, height: h };
+    const rgba = Uint8Array.from(drawn.flatMap(row => [...row].flatMap(c => [...colour[c]!, 255])));
+    const ground = ZxSprite.ground(rgba, size), mask = ZxSprite.silhouette(rgba, ground, size);
+    expect(ground).toEqual([240, 220, 180]);
+    expect(Array.from({ length: h }, (_, y) => [...mask.slice(y * w, (y + 1) * w)].join('')))
+      .toEqual(drawn.map(row => row.replace(/\./g, '0').replace(/[#o]/g, '1')));
+    expect(ZxSprite.bounds(mask, size)).toEqual({ x: .2, y: 1 / 8, w: .6, h: 6 / 8 });
+  });
+  it('stands a figure whole in its box, however wide or tall, its feet at the foot', () => {
+    const plate = { width: 640, height: 640 }, wolf = { x: .05, y: .2, w: .9, h: .6 }, box = { width: 80, height: 112 };
+    for (const figure of [wolf, { x: .3, y: .05, w: .4, h: .9 }]) {
+      const { x, y, k } = ZxSprite.stood(figure, plate, box);
+      const left = x + figure.x * 640 * k, right = left + figure.w * 640 * k, top = y + figure.y * 640 * k;
+      expect([left >= -1e-9, right <= 80 + 1e-9, top >= -1e-9]).toEqual([true, true, true]);
+      expect(y + (figure.y + figure.h) * 640 * k).toBeCloseTo(112, 6);
     }
-    const mask = ZxSprite.silhouette(rgba, w, h);
-    expect([...mask].filter(Boolean).length).toBe(4);
-    expect(mask[2 * w + 3]).toBe(1);
   });
   it('plays a moment once, and none of it under reduced motion', () => {
     expect(ZxJuice.once('a')).toBe(true);
