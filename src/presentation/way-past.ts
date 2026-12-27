@@ -10,6 +10,7 @@ import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
+import { LedAgain } from './led-again';
 import { PlayerRevision } from './player-revision';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
@@ -143,6 +144,11 @@ export class WayPast {
       && to.get(c.exit ?? '') === past.first);
     if (!past || !way) { return at; }
     const said = this.said(campaign, past), door = past.first === past.place, gold = acts.find(a => a.continues);
+    // Said still, and led no more, where it has gone round (OR-12212): in the dark of the halls, hounds on one side and
+    // ghouls on the other, thorn's thief was led out to the one, and back from it, for as long as she pressed.
+    if (idle && way.command && LedAgain.of(campaign).again(screen.place.id, way.command, way.whys)) {
+      return { ...at, said };
+    }
     const row = door || idle ? Promotion.ledFor(way, 'out') : acts[0]!;
     const better = this.better(campaign, screen, at), rest = idle ? [] : acts.slice(1);
     const four = [...better ? [Promotion.ledFor(better, 'hurt')] : [], row,

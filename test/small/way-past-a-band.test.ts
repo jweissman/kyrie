@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { HonestPlayer } from '../support/honest-player';
 import { Tiny } from '../support/tiny';
 import type { CreatureStore } from '../../src/creature-store';
 
@@ -132,6 +133,22 @@ describe('the one way home past a band the company met there', () => {
     expect(t.screen.warned?.by).toBe('Captain Pike');
     expect(Below.led(t)).toEqual(['Out to the yard']);
     expect(t.glance.need).toContain(out);
+  });
+  // Led out to him once, and back from him, it is said and led no more while nothing has changed (OR-12212: in the
+  // dark of the halls, hounds on one side of her and ghouls on the other, a thief was led to and fro for good).
+  it('is said and not led again once the page has led there and back', async () => {
+    const bars = `Guards road. State barring blocking "He stands across the road.". Warns "He looks at you.".`;
+    const later = `${cellars().replace('at yard {', 'at den {').replace('Lair yard.', `Lair yard. ${bars}`)}
+      Place den "the den" is room underground 3 down.
+      Rule comes when at(party, vault) once { Retract at(rook, den). Assert at(rook, yard). }`;
+    const t = Below.hurt(await Below.under(later, 'yard', 'cellar', 'vault', 'cellar'));
+    const led = new HonestPlayer(t.session);
+    expect([await led.step(), await led.step()]).toEqual([true, true]);
+    expect(led.log.filter(l => l.startsWith('@'))).toEqual(['@t__cellar [out] Up to the yard',
+      '@t__yard [retreat] Down to the cellar']);
+    t.look();
+    expect(t.glance.need).toContain(out);
+    expect(Below.led(t)).not.toContain('Up to the yard');
   });
   it('is as it was with nobody there', async () => {
     const t = Below.hurt(await Below.under(cellars({ keeper: false }), 'yard', 'cellar', 'vault', 'cellar'));

@@ -68,7 +68,14 @@ export class Threshold {
     return Spatial.ancestry(byId, id).find(e => e.space?.kind === 'site')?.id;
   }
   // "Needs brawn: no one in the company can use it now." and "You would need climbing or a coil of rope." alike.
+  // Where two ways go there, both barred, what each wants (Passages): the climb past a portal stone wanted a rope, and
+  // the page had left off at "Or by the gap over the portal stone" (OR-12212).
   private static clause(reason: string, entities?: readonly Entity[]): string {
+    const [first, ...round] = reason.split(/ Or by (?=[^:.]+: )/);
+    return [this.wants(first!, entities), ...round.map(by => { const at = by.indexOf(': ');
+      return `or by ${by.slice(0, at)}: ${this.wants(this.upper(by.slice(at + 2)), entities)}`; })].join('; ');
+  }
+  private static wants(reason: string, entities?: readonly Entity[]): string {
     const said = (reason.split(':')[0] ?? reason).replace(/\.$/, '');
     return WayNames.clause(said.replace(/^(Needs|You would need)\b/, 'needs'), entities);
   }
