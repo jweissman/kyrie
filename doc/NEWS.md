@@ -309,6 +309,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **The Straw King of Nanthaver.** Two villages that had each crowned a stranger for a day are one now, and a company can
   hear of it on a green, be crowned there, and give three orders before dusk. Which of its troubles come changes from
   world to world, and what the King ordered is met the next morning (OR-12776 to OR-12783, DR-488).
+- **What a fight tells you is what happens.** The turns foretold are the turns played, a company told to hold strikes no
+  blow, and nobody is bleeding and unhurt at once. While you lie senseless, whoever acts for the company is named.
+  Whoever is described with a tool or a weapon has it: the woodcutter fights with her axe and carries her rope (OR-12800
+  to OR-12809, OR-12811).
 
 ## Next to land
 

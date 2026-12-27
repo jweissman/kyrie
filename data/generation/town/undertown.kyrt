@@ -1043,19 +1043,19 @@
     Role "{ratsrole} come up out of the deep work, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_drain.
   }
   Person {t}_u_drain_lead "the old rat that leads them" nowhere {
-    Role "a scarred old rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_drain.
+    Role "a scarred rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_drain.
   }
   Person {t}_u_charnel_rats "{rats} in the charnel passage" nowhere {
     Role "{ratsrole} come up out of the deep work, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_charnel.
   }
   Person {t}_u_charnel_lead "the old rat that leads them" nowhere {
-    Role "a scarred old rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_charnel.
+    Role "a scarred rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_charnel.
   }
   Person {t}_u_face_rats "{rats} at the working face" nowhere {
     Role "{ratsrole} come up out of the deep work, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_face.
   }
   Person {t}_u_face_lead "the old rat that leads them" nowhere {
-    Role "a scarred old rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_face.
+    Role "a scarred rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_face.
   }
   // Come on them, they are the next thing to do down here: an aim of what is seen, not of what anyone says.
   Relation {t}_u_restock_seen().
