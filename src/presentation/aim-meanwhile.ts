@@ -156,7 +156,7 @@ export class AimMeanwhile {
     if (!step || !at) { return undefined; }
     // Badly hurt, a rest or the way to a bed instead, as before any way into what is not yet seen (AimHurt).
     const rest = AimHurt.rested(aim.campaign.playerActor, aim.screen,
-      { acts: told.acts, cands: aim.cands, world: aim.stand, chosen: true }, () => aim.care().bed);
+      { acts: told.acts, cands: aim.cands, world: aim.stand, chosen: true }, () => aim.tended);
     if (rest) { return rest; }
     const { byId } = EntityIndex.of(aim.campaign.module.entities), site = SiteOutsides.siteOf(byId, at)!;
     // Said of a site with nothing more of it open, it stands alone: the two together were each the other's denial.

@@ -16,6 +16,7 @@ import { Presses } from '../../../src/presentation/press';
 import type { ZxLine, ZxParts } from './zx-screen';
 import { ZxRows, type Depths, type ZxRow } from './zx-rows';
 import { PlaceQuestion } from '../../../src/frame/place-question';
+import type { Question } from '../../../src/frame/talk-question';
 import { RailMarks } from '../../../src/frame/rail-marks';
 import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
@@ -96,7 +97,7 @@ export class ZxPlay {
     const listed = asked ? PlaceQuestion.drawn(asked).filter(c => c !== asked.self) : app.menu.choices;
     const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
     const focus = frame.question?.focus, asking = focus?.kind === 'place' && focus.asking || '';
-    const armed = frame.question?.armed, lit = armed ? Math.max(0, listed.findIndex(c => c.command === armed.command)) : ZxRows.first(rows);
+    const lit = ZxPlay.lit(listed, frame.question);
     // The place's question a page at a time, the engine's (PlaceQuestion: four rows at most, OR-8098): drawn as it is,
     // never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}:${asking}`,
@@ -105,6 +106,13 @@ export class ZxPlay {
       ...ZxPlay.asked(frame),
       lines: [...ZxPlay.told(app, frame), ...ZxPlay.now(ZxPlay.lines('says', asked?.says ? [asked.says] : []))],
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
+  }
+  // The row the light is on as the page comes: the row asked again, else the engine's own (PlaceAsked.lit), else the
+  // first with something still to give (ZxRows.first), where no question is asked.
+  static lit(listed: readonly Choice[], q?: Question): number {
+    const armed = q?.armed, id = q?.place?.lit;
+    return armed ? Math.max(0, listed.findIndex(c => c.command === armed.command))
+      : id ? Math.max(0, listed.findIndex(c => c.id === id)) : ZxRows.first(listed.map(c => ({ spent: !!c.spent, shut: c.disabled })));
   }
   // The person lens (RailMarks), the one lens the Spectrum turns to by a mark: the others' acts are the diamond's to say.
   static rail(app: ReaderApp, frame: Frame): Pick<ZxParts, 'rail'> {

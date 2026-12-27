@@ -1,0 +1,32 @@
+import { EntityIndex } from 'kyr-lang';
+import type { AimCase } from './aim-case';
+import { LedAgain } from './led-again';
+import { SiteOutsides } from './site-outsides';
+
+type Campaign = AimCase['campaign'];
+// What the page says of the way on, beside the company's own state: what bars it here (bars), and why the gold stops or
+// turns back (gold).
+export interface Wants { bars: string[]; gold: string[] }
+// Which of it the company has been told already. "What is left of the old cisterns lies past more than the company can
+// take as it stands" had stood on eighteen pages running, unread (OR-12834; impatient-presser-v3-8, P20 to P37): a
+// warning is said once, and again when it changes, and it is still what the page is led by (Glance.need).
+// - Why the gold stops is told again on coming in to a site, where it is what there is to decide by.
+// - What bars a way is told again on coming back to where it stands.
+// A page taken up from a save tells all of it, for what was told is no part of the save.
+export class NeedStood {
+  static of(campaign: Campaign, here: string, { bars, gold }: Wants): string[] {
+    if (!bars.length && !gold.length) { return []; }
+    const [last] = LedAgain.told(campaign);
+    const barred = last?.here === here ? last.wants.bars : [], stopped = this.gold(campaign, here);
+    return [...bars.filter(b => barred.includes(b)), ...gold.filter(g => stopped.includes(g))];
+  }
+  // Why the gold stopped, as last told; nothing where the company has come in to a site since.
+  private static gold(campaign: Campaign, here: string): readonly string[] {
+    const { byId } = EntityIndex.of(campaign.module.entities), site = SiteOutsides.siteOf(byId, here);
+    for (const page of LedAgain.told(campaign)) {
+      if (site && SiteOutsides.siteOf(byId, page.here) !== site) { break; }
+      if (page.wants.gold.length) { return page.wants.gold; }
+    }
+    return [];
+  }
+}

@@ -83,9 +83,10 @@ export class ReferenceOrigins {
     const lost = why === 'lost', vent = lost ? RegionUndertown.vent(region, s) : undefined;
     const outside = why === 'wager' ? undefined : this.outside(region, s, !!vent);
     return { values: { ...by.approach(region, s), work: RegionUndertown.called(region, s), where: this.where(region, s),
-      ...outside, then: this.then(region, why) },
+      ...outside, then: this.then(region, s, why), ...lost ? { ended: 'knows(party, her_word)', pinworth: '400' } : {} },
       start, imports: { approach, ...why === 'wager' ? this.down(s, 'stair', true)
         : this.down(s, vent ? 'top' : 'stones', false, vent), story: [`region.${s.id}_ud_story`, 'fact'],
+        ...lost ? { bottom: [`region.${RegionUndertown.heart(region, s)}`, 'place'] as [string, string] } : {},
         ...why !== 'map' ? { keeper: [`region.${s.id}_innkeeper`, 'group'] as [string, string] } : {} } };
   }
   // What a life is sent to in the woods above the deep, by the one name its place is drawn under, and what that is gone
@@ -98,10 +99,11 @@ export class ReferenceOrigins {
   }
   // What a reason's find opens in the reference country (OR-1505: a find decomposed into understanding, not an end):
   // the dead man's box holds his note of what lies with the old king, the sister's pin her mark and what she went
-  // down for, and whoever pays the wager says what lies further down; in each the story of the crown is known, and the
-  // aim to bring it up (the deep's own) is held.
-  private static then(region: Region, why: 'map' | 'lost' | 'wager'): string {
-    return KyrTemplates.written(this.template, { map: 'cache', lost: 'pin', wager: 'wager' }[why], this.told(region));
+  // down for, and her last sheet where that lies; and whoever pays the wager says what lies further down; in each the
+  // story of the crown is known, and the aim to bring it up (the deep's own) is held.
+  private static then(region: Region, s: Settlement, why: 'map' | 'lost' | 'wager'): string {
+    return KyrTemplates.written(this.template, { map: 'cache', lost: 'pin', wager: 'wager' }[why],
+      { ...this.told(region), deep: RegionUndertown.called(region, s) });
   }
 
   // The brothers want the makers' marks at the door under the stones copied, which the shrine-keeper shows the way to.

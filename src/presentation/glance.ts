@@ -14,6 +14,7 @@ import { LedAgain } from './led-again';
 import { LedPages } from './led-pages';
 import { LedUnchosen } from './led-unchosen';
 import type { Leaf, Told } from './narrator';
+import { NeedStood, type Wants } from './need-stood';
 import { Offers } from './offer';
 import { PlayerFrame } from './player-frame';
 import { PlayerRevision } from './player-revision';
@@ -56,21 +57,27 @@ export class Glance {
       // laid down, the window table had left "Nothing at Aiden's house bears on your aim now" to be said from the room
       // over it, of an aim that was to ask Aiden for work (OR-12607).
       () => { const stop = screen.engaged ? undefined : leads.stop;
-        LedAgain.led(page, acts, cands, WaysOfAim.met(campaign, page.here, stop));
+        LedAgain.led({ campaign, here: page.here, wants: this.wants(page) }, acts, cands,
+          WaysOfAim.met(campaign, page.here, stop));
         LedUnchosen.led(campaign, page.here, offer.primary, cands); });
   }
   // What the page says beside its rows: the aim, what is wanting, and what came of the act just done.
-  private static said(page: GlancePage): Pick<View, 'aim' | 'goal' | 'need' | 'after'> {
-    const { campaign, screen, told, reading, helped, rows: { cands }, leads: { acts, continuance, past } } = page;
+  private static said(page: GlancePage): Pick<View, 'aim' | 'goal' | 'need' | 'stood' | 'after'> {
+    const { campaign, screen, told, reading, rows: { cands } } = page, wants = this.wants(page);
     const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred),
-      !!reading.needs.dark || !!reading.needs.shops),
-      ...Threshold.barred(screen, reading.named, campaign), ...GoldSaid.drawn(continuance, helped, acts, past),
+      !!reading.needs.dark || !!reading.needs.shops), ...wants.bars, ...wants.gold,
       ...EmptyBelow.said(PlayerRevision.of(campaign), screen, cands)];
+    const stood = NeedStood.of(campaign, page.here, wants);
     const aim = this.aim(page), after = told && this.after(page, told);
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
     const goal = page.arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;
     return { ...aim ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {},
-      ...after ? { after } : {} };
+      ...stood.length ? { stood } : {}, ...after ? { after } : {} };
+  }
+  // What it says of the way on: what bars it, and why the gold stops.
+  private static wants({ campaign, screen, reading, helped, leads: { acts, continuance, past } }: GlancePage): Wants {
+    return { bars: Threshold.barred(screen, reading.named, campaign),
+      gold: GoldSaid.drawn(continuance, helped, acts, past) };
   }
   // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when the
   // aims have changed, not on every page (the owner, OWN-53: restrained, and only what is truly held).

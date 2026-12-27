@@ -234,6 +234,9 @@ export interface Glance {
   next?: Successor;
   // The company's state, said only when something is wrong (hungry, hurt, weary, in the dark).
   need?: string[];
+  // Of those, what the pages before this one have told already and nothing has changed since (NeedStood): no client
+  // says it again (SceneTold.wanted), but for a look.
+  stood?: string[];
   // Each barred way on in a site, what it needs and who has it, typed (see Threshold.leads, Means).
   leads?: import('./means').Lead[];
   // After an act: what was attempted, what came of it, what it changed, and the act it made relevant (REV-05).

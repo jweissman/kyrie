@@ -45,6 +45,11 @@ export class Ways {
     return w.related('connects').filter(c => kind.has(c.args[0]!))
       .map(({ args: [passage, from, to] }) => ({ passage: passage!, from: from!, to: to! }));
   }
+  // The ways out of a place as they are built, and where each goes.
+  static from({ world }: { world: World }, place: string): readonly { passage: string; to: string }[] {
+    return world.related('connects').flatMap(({ args: [passage, at, to] }) => at === place
+      ? [{ passage: passage!, to: to! }] : []);
+  }
   // Whether a sign where the company stands shows a way to lead deeper (leadsDeeper: DeepTold's), with light to see it.
   static deeper(w: World, actor: string, here: string, there: string): boolean {
     return w.relates('leadsDeeper') && w.related('leadsDeeper', here).some(r => r.args[1] === there)

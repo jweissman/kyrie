@@ -314,13 +314,14 @@ export class Terminal {
     // What is attended is the session's (OR-7613): the cursor comes back to it, and each move is told it.
     const folded = this.folded(offered.all), attention = session.attention;
     attention.offered([...offered.first, ...offered.all].map(c => c.id));
+    const focus = attention.attended ?? TerminalPlace.lit(turn.current?.question?.place, offered.first);
     const menu = TerminalMenus.scene({ first: offered.first,
       all: offered.rest ? [...offered.first, ...offered.rest] : offered.all.filter(c => !folded.has(c.id)),
       ...offered.lens ? { lens: offered.lens.name } : {}, instruments: turn.current?.leaf.instruments,
       ...turn.current?.screen.surfaces ? { surfaces: turn.current.screen.surfaces } : {},
       ...turn.current ? { marks: RailMarks.of(turn.current).marks } : {},
       ...session.focus.kind === 'talk' ? { with: this.whom(turn.current?.screen, session.focus.with) } : {},
-      ...attention.attended ? { focus: attention.attended } : {} });
+      ...focus ? { focus } : {} });
     const picked = await input.pick({ ...menu, attend: attention.attend.bind(attention) });
     if (!picked) { return null; }
     if ('command' in picked) {

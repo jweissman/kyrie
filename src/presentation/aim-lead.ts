@@ -274,7 +274,9 @@ export class AimLeading {
     // feet first to his death, the wheel of the cage's shaft beside it not yet looked at (OR-11102; what readies a
     // company, DR-397).
     const held = into && Stranded.dreading(campaign, stand.here, into.to);
-    return (!into || held ? this.unfinished(campaign, stand, aim, held) : undefined)
+    // Nor from within to the way out of it while a room that is none is still to be gone to (OR-12830).
+    const out = !!into && SiteRest.door({ campaign }, stand.here, into.to);
+    return (!into || held || out ? this.unfinished(campaign, stand, aim, !!held || out) : undefined)
       ?? (into ? { aim, source: 'deeper', next: [into.to] } : undefined);
   }
   // Whether whoever holds a way is one the company can go by unseen, and that could not end it: that way is open to it,
@@ -300,7 +302,7 @@ export class AimLeading {
   // gold). Only inside it: from the stair outside, the way back in had led a lone monk past Lambert, waiting there to
   // be asked along, and in alone (World › The first level led on).
   private static unfinished(campaign: CampaignView, stand: Stand, aim: string,
-    held?: string): AimLead | undefined {
+    held = false): AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, stand.here);
     const first = site ? SiteRest.first({ campaign }, stand.here, site) : undefined;
     // Where the open way on is passed by (held) and its first step is by a way something bars, what bars it (the wheel

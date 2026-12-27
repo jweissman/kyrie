@@ -152,7 +152,8 @@ describe('the terminal\'s human mode, in the awkward world', () => {
   it('makes a move at the only foe without asking at whom', async () => {
     const t = await Awkward.start();
     t.journey.put('party', 't__cellar');
-    const k = await Keyed.play(t.session, Array.from({ length: 40 }, () => 'return'));
+    // Enter alone picks no fight (RowLit): the attack is gone up to.
+    const k = await Keyed.play(t.session, ['up', ...Array.from({ length: 40 }, () => 'return')]);
     const asked = k.frames.filter(f => /at whom/.test(f.menu.title ?? ''));
     const turns = new Set(k.frames.filter(f => /'s turn$/.test(f.menu.title ?? '')).map(f => f.menu));
     expect(asked.length).toBeGreaterThan(0);
@@ -163,7 +164,7 @@ describe('the terminal\'s human mode, in the awkward world', () => {
   it('fights through the same picker: the moves, a target, back to the moves', async () => {
     const t = await Awkward.start();
     t.journey.put('party', 't__cellar');
-    const k = await Keyed.play(t.session, ['return', 'return', 'left', 'return', 'return']);
+    const k = await Keyed.play(t.session, ['up', 'return', 'return', 'left', 'return', 'return']);
     const titles = k.frames.map(f => f.menu.title ?? '');
     expect(titles).toContain('Aud\'s turn');
     expect(titles).toContain('Melee Attack: at whom?');

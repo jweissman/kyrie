@@ -434,10 +434,11 @@ export class RegionWriter {
       ...this.workings(region, company), ...StockOpenings.ids(company?.start?.opening),
       ...company ? TownHires.ids(region, RegionPractitioners.home(region, company), company.start?.place) : []];
   }
-  // The fact of the woods' deep's second door, its vent's head (RegionUndertown.vent), where it has one.
+  // The fact of the woods' deep's second door, its vent's head (RegionUndertown.vent), where it has one; and the room
+  // its prize lies in, which the lost sister's life leads to (OR-12835).
   private static vented(region: Region, s: Settlement): string[] {
-    const vent = RegionUndertown.vent(region, s);
-    return vent ? [`${s.id}_wood_top_known`] : [];
+    const vent = RegionUndertown.vent(region, s), heart = RegionUndertown.heart(region, s);
+    return [...vent ? [`${s.id}_wood_top_known`] : [], ...heart ? [heart] : []];
   }
   // The country's manifest (its company's own written apart, with its part: partManifest).
   static manifest(region: Region, taken: Record<string, string> = {}, beyond = false): RegionManifest {

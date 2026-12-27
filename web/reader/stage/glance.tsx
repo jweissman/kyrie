@@ -709,8 +709,11 @@ export class GlanceStage {
   static sparse(app: ReaderApp, acts: Promoted[], g: Glance): boolean {
     return !GlanceStage.people(app).length && acts.length + g.ways.length <= 3;
   }
-  // What the glance ranks first, as the page draws it; and where it is among the page's choices (-1, none).
+  // What the engine lights as the page comes (PlaceAsked.lit), else what the glance ranks first, as the page draws it;
+  // and where it is among the page's choices (-1, none).
   static first(app: ReaderApp): string | undefined {
+    const lit = app.state.frame?.question?.place?.lit;
+    if (lit && app.menu.choices.some(c => c.id === lit)) { return lit; }
     const first = app.state.frame?.leaf.glance?.acts[0];
     return first && GlanceStage.choice(app, first.choice)?.id;
   }

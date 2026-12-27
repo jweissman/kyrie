@@ -28,17 +28,22 @@ export class AimInstead {
   static said(c: AimCase, said: string, at: Pick<Led, 'acts' | 'cands' | 'out'> = c.at): Said {
     return AimAnswer.stands(this.besides(c, at), said, { need: true, stop: { held: true } });
   }
+  // What is done at the way in to what is beyond the company, before any going in: calling it out, looking down.
+  private static readonly before: ReadonlySet<string> = new Set([...Provocation.draws, 'look_down']);
   // What keeps the aim is beyond the company as it stands, said so in told: with a level earned, the way to the night
   // that takes it is the gold (AimGrown.led); else what the company is led to meanwhile (AimMeanwhile).
   static grown<T extends Aimed>(c: AimCase, told: T): T | Said {
     const { campaign } = c, said = told.continuance?.said;
     // A step of the aim's own here comes first, but no calling out of the very band that is beyond the company: at the
-    // foot of a barrow's stair it had kept the way up to a bed from being gold for six pages (OR-11781).
-    if (!said || c.bearing.some(x => !x.exit && x.kind !== 'travel' && !Provocation.draws.has(x.does ?? ''))) {
+    // foot of a barrow's stair it had kept the way up to a bed from being gold for six pages (OR-11781). Nor a look
+    // down the drop into it: over a great pipe, "more hands first" was said for five pages, nobody named and nothing
+    // gold, where a room off the page named the woodcutter and led back to her (OR-12831).
+    if (!said || c.bearing.some(x => !x.exit && x.kind !== 'travel' && !this.before.has(x.does ?? ''))) {
       return told;
     }
     if (told.stop) { told = { ...told, stop: { hands: 'more', ...told.stop } }; }
     // The aim stops here whatever is led meanwhile (told's stop), or its own way comes straight back in.
+    // Where neither can be come to from here, what is to be done instead is said after (AimPenned).
     if (!CompanyLodging.earned(campaign)) { return { ...told, ...AimMeanwhile.led(c, told) }; }
     return { ...told, ...this.roofed(c, told, said) };
   }
@@ -52,7 +57,7 @@ export class AimInstead {
   }
   private static roofed(c: AimCase, told: Aimed, said: string): Said | undefined {
     if (!CompanyLodging.payable(c.campaign)) { return undefined; }
-    const bed = AimGrown.bed(c.open) ?? (WayPast.townly(c.campaign)(c.here) ? undefined : c.care(false).bed);
+    const bed = AimGrown.bed(c.open) ?? (WayPast.townly(c.campaign)(c.here) ? undefined : c.abed);
     return bed && AimGrown.led(told.acts, bed, said);
   }
 }

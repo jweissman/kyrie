@@ -68,7 +68,7 @@ export class ZxRows {
   static held(row: ZxRow): boolean { return Presses.held(row.press); }
   // The row the light is on as a screen comes: the first with something still to give, a question already answered or a
   // row that cannot be taken passed over (Enter pressed again had asked the same question again), else the first.
-  static first(rows: readonly ZxRow[]): number { return Math.max(0, rows.findIndex(r => !r.spent && !r.shut)); }
+  static first(rows: readonly Pick<ZxRow, 'spent' | 'shut'>[]): number { return Math.max(0, rows.findIndex(r => !r.spent && !r.shut)); }
   // The Atlas's indicator may be a gradient, even a flowing one (the owner, 1 December: "this is allowed to be a
   // gradient, even a flowing one, on every platform"; the dress's third exception, spectrum.css): a bar of several
   // opportunities is a gradient of their colours, top to bottom and round again, that flows down it once in `flows`

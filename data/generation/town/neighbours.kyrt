@@ -188,7 +188,7 @@
     Says "'The family agrees to the grant and the licence,' says {{t}_manor_steward}. 'They ask who read the old paper, and I have told them nothing yet. Say the word, or do not.'".
     On discuss { Assert knows(actor, {t}_court_invite). }
   }
-  Entity {t}_court_invite: fact "The Hall's family, at court, has asked who read the Empire's grant of the road, and would like to know the names: a door at court, left open for whoever can read what no one else can.".
+  Entity {t}_court_invite: fact "The Hall's family, at court, has asked who read the Empire's grant of the road. A door at court is open to whoever did.".
   // ---- What the company has heard in several towns: the companions notice a pattern, and none says what it is.
   Topic {t}_iv_pattern with {t}_iv "Ask Isaure Venn whether the things you have heard belong together" when travelsWith({t}_iv, party) and heard_threads(party) >= 3 once {
     Says "Isaure Venn counts on her fingers and runs out. 'Five things, and all the same shape. I shall say nothing until it is a theory.'".

@@ -2,14 +2,22 @@ import type { Choice } from './choice-list';
 import { RowPerson } from './row-person';
 import type { Screen } from './screen-types';
 import { SpellSchools } from './spell-schools';
+import { FictionalTime } from '../time';
 
 // What would light the dark the company stands in: a lantern filled, a light carried, a spell of light.
 export class Kindling {
+  // The flame the company goes by somewhere dark is in its last minutes (time goes by tens of them, so that ten left
+  // may be one), and so is every other that burns: the next is lit from it, not after it (AimRelit, OR-12836). By the
+  // brightest alone, a warrior's friend was asked to light a candle too, straight after he had.
+  static failing(screen: Pick<Screen, 'expedition'>): boolean {
+    const { flame, alight = [] } = screen.expedition;
+    return !!flame && [flame, ...alight].every(f => f.left !== undefined && f.left <= FictionalTime.minutesPerTick);
+  }
   // In the dark, whoever carries a light can light it: the first thing anyone would do. The choice is the act that
   // lights it, known by its command, not whichever of the thing's acts comes first (Thrume's B1 set the torch down):
   // a torch is lit, and a flask of lamp oil is spent on whoever carries it.
   static choices(screen: Screen): Choice[] {
-    if (!screen.dark) { return []; }
+    if (!screen.dark && !this.failing(screen)) { return []; }
     // The lantern first, then the brightest: a torch before the candle packed before it. Each a row of the place the
     // light would show (Choice.kindles, PlaceRest.ofPlace): a torch bought for the deep had stood on the company's own
     // page alone, behind the candle in the four (careful-reader-v3-11, P90).

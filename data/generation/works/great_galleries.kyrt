@@ -54,5 +54,5 @@
   Observe {w}_doors at {w}_deepest when true "The deepest gallery ends at three iron doors, one behind another, the outermost barred, every bar welded to its hasp. The air by them is cold enough to burn. On the outermost, in the old script, cut deep: IT IS AWAKE. WE ARE GOING UP. DO NOT COME DOWN." teaches {w}_end.
   Discovery {w}_end "Under the Delvers' great forge, below the last of the star-iron, is something cold and awake, behind three iron doors they welded shut before they left the fells.".
 --- end fought 1 if fateb
-  Observe {w}_fought at {w}_deepest when true "The deepest gallery is where it ended: the last of the star-iron, and round it the bones of Delvers, a great many, killed with picks and hammers and their own blades, every one facing the vein." teaches {w}_end.
+  Observe {w}_fought at {w}_deepest when true "The deepest gallery is where it ended. Round the last of the star-iron lie the bones of a great many Delvers, killed with picks and hammers, every one facing the vein." teaches {w}_end.
   Discovery {w}_end "When the star-iron gave out, the last of the Delvers fought over the last of it in the deepest gallery under their great forge, and none of them came up.".

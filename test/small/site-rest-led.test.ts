@@ -210,6 +210,6 @@ describe('a site no company like this one has business in', () => {
     expect(read).toEqual([['t__rise', ['Into the king\'s howe'], undefined],
       ['t__court', ['Out to the heather rise'],
         `What is left of the king's howe lies past more than the company can take as it stands: ${first}`],
-      ['t__rise', ['Enter Holm'], `Nothing more of the king's howe is open to the company as it stands: ${first}`]]);
+      ['t__rise', ['Enter Holm'], `What is left of the king's howe lies past more than the company can take as it stands: ${first}`]]);
   });
 });

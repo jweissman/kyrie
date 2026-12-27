@@ -22,7 +22,8 @@ describe('the opening shown while the world is made', () => {
     expect(Origin.read('wanderer', { scene: 'The road comes out from under the trees.' }, ['hear'])).toBeUndefined();
   });
   it('begins where the opening begins, its why, where that is known', () => {
-    const lost = Origin.read('lost', { work: 'the barrow', where: 'the old woods', scene: 'The road comes out.' });
+    const lost = Origin.read('lost', { work: 'the barrow', where: 'the old woods', scene: 'The road comes out.',
+      ended: 'carries(party, pin)', pinworth: '100' });
     expect(lost?.beats[0]).toMatch(/^Your sister went into the barrow/);
   });
 });

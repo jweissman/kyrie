@@ -60,7 +60,7 @@
   Rule {t}_tie_dies heard at {t}_green when not {t}_tie_done(party) and not {t}_tie_lost(party) and ((not {t}_tie_asked(party) and watch(clock) >= 288) or ({t}_tie_asked(party) and watch(clock) >= {t}_tie_at(party) + 144)) says "Somewhere in {town} a door is shut softly, and a cloth is tied round the lamp in the window of the inn." { Assert {t}_tie_lost(party). }
   Observe {t}_tie_waning at {t}_green when watch(clock) >= 200 and not {t}_tie_lost(party) and not {t}_tie_done(party) "The herb-wife's pony stands tied at a door, and the shutters upstairs are half closed in the middle of the day. Nobody is talking above a murmur.".
   Observe {t}_tie_gone at {t}_green when {t}_tie_lost(party) and not {t}_tie_done(party) "A grey cloth is tied round the lamp in the window. The chair in the lee of the door is empty, with a rosary of dried peas still on its arm. The innkeeper sits on the step beside it.".
-  Observe {t}_tie_late_after at {t}_green when {t}_tie_lost(party) and {t}_tie_done(party) "The cloth has been taken off the lamp in the window and it burns again, low and steady, and a small grey pouch with red letters on it has been nailed up beside it on the lintel, where a man would have to look.".
+  Observe {t}_tie_late_after at {t}_green when {t}_tie_lost(party) and {t}_tie_done(party) "The cloth is off the lamp in the window and it burns again, low and steady. A small grey pouch with red letters on it is nailed up beside it, where a man would have to look.".
   Observe {t}_tie_after at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) and not {t}_tie_nan_first(party) "The lamp in the window burns with the door open now, and the innkeeper has carried a stool out to the door to sit there. In the doorway an old woman holds a grey pouch in her lap and tells the carters what she has been given.".
   Observe {t}_tie_after_nan at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) and {t}_tie_nan_first(party) "The old woman sits in the doorway with a grey pouch flat in her lap. The innkeeper has said nothing to you since you went to her first, and has twice brought out more tea than she can drink.".
   Observe {t}_tie_after_hope at {t}_green when {t}_tie_hope(party) and not {t}_tie_lost(party) "The old woman in the doorway asks every cart, 'Have you seen a lad on the road?', and every carter, who has been told what to answer, says, 'Not yet, mother.'".
@@ -71,7 +71,7 @@
   Rule {t}_tie_late_out when {t}_tie_done(party) and {t}_tie_lost(party) { Assert noised({t}_tie_too_late, {t}, inn_talk). }
 --- shape debt 3
   Relation {t}_tie_gone(group) private. Relation {t}_tie_back(group) private.
-  Kind {t}_tie_kind "a brass-bound measure" is treasure worth 6 weighing 2 described "A brass-bound dry measure with the merchant's pierced mark struck in the rim and a dent on the side: lent to somebody who needed to know how much a thing was worth, and not brought back.".
+  Kind {t}_tie_kind "a brass-bound measure" is treasure worth 6 weighing 2 described "A brass-bound dry measure with the merchant's pierced mark in the rim and a dent on the side: lent, and not brought back.".
   Item {t}_tie_token "a brass-bound measure" is {t}_tie_kind at {site}.
   Initially Assert owns({t}_merchant, {t}_tie_token).
   Person {t}_tie_heir "the surveyor's son" at {t}_green {
@@ -88,7 +88,7 @@
     On discuss { Assert knows(actor, {site}_named). }
   }
   Observe {t}_tie_seen at {site} when not holding(party, {t}_tie_kind) and not {t}_tie_done(party) and not {t}_tie_gone(party) "Under a flat stone by the way in lies a dented, brass-bound measure, put there with care.".
-  Observe {t}_tie_beaten at {site} when {t}_tie_gone(party) and not holding(party, {t}_tie_kind) and not {t}_tie_done(party) "The flat stone by the way in has been turned over, not long ago: the grass beneath it is still pressed in the shape of something round, and there are the prints of good boots, going back the way they came.".
+  Observe {t}_tie_beaten at {site} when {t}_tie_gone(party) and not holding(party, {t}_tie_kind) and not {t}_tie_done(party) "The flat stone by the way in was turned over not long ago. The grass beneath is still pressed in the shape of something round, and the prints of good boots go back the way they came.".
   // News of what was done before light, seen on the green once it is so (the tie's emptiness below), not an event that
   // breaks off whatever the company is doing there: heard, it had cut a wait for dark on the green (the integration of
   // the adventure branch, glance-kite).
@@ -117,7 +117,7 @@
     Says "{{t}_merchant} takes the measure and does not fill it. 'Four days half this market has taken home a false weight as honest.' They count out what they have.".
     On discuss { Assert {t}_tie_done(party). Give 5 gold to actor. }
   }
-  Rule {t}_tie_turns heard at {t}_green when {t}_tie_back(party) and not {t}_tie_done(party) and not {t}_tie_lost(party) and watch(clock) >= 260 says "In the market the merchant's weights are being weighed against the other measure by a woman with a basket and a hard face, and are found to be short, as they are, by a thimble; and nobody is laughing, but nobody is looking at the merchant either." { Assert {t}_tie_lost(party). }
+  Rule {t}_tie_turns heard at {t}_green when {t}_tie_back(party) and not {t}_tie_done(party) and not {t}_tie_lost(party) and watch(clock) >= 260 says "In the market a woman with a basket and a hard face weighs the merchant's weights against the other measure, and finds them short by a thimble. Nobody is laughing, and nobody is looking at the merchant." { Assert {t}_tie_lost(party). }
   Observe {t}_tie_lost_after at {t}_green when {t}_tie_lost(party) and not {t}_tie_done(party) "The merchant's stall stays shuttered now, by day as by night. The surveyor's son has the head of the market, and the brass-bound measure, and a following, and a way of saying 'mine' that has gone from a claim to a custom.".
   Observe {t}_tie_after at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) "At the stalls the weights are being set out again, matched by eye to a brass-bound measure on the merchant's counter, and people are checking them. A young man in a good coat has been seen leaving by the east road, rather earlier than he meant to.".
   Observe {t}_tie_late_after at {t}_green when {t}_tie_done(party) and {t}_tie_lost(party) "The brass-bound measure is back on the merchant's counter, and the weights are matched to it again, and customers weigh them twice, quietly, and say nothing. It will take a season to be believed.".
@@ -128,12 +128,12 @@
 --- shape custom 2
   Relation {t}_tie_cleared(group).
   Thing {t}_tie_cairn "the cairn of offerings" at {site} {
-    State fallen "A cairn of stones lies tumbled at the foot of the way in, with scraps of old bread, a bead, a knotted cord and a child's clay bird among the stones: a place where somebody has come every year, and somebody has kicked it over.".
+    State fallen "A cairn of stones lies tumbled at the foot of the way in, with scraps of old bread, a bead, a knotted cord and a child's clay bird among the stones. Somebody has come here every year, and somebody has kicked it over.".
     State mended "The cairn has been built up again, stone on stone, the bread and the bead and the clay bird set back in the top of it.".
     Change mend "Build the cairn up again, stone on stone" from fallen to mended.
   }
   Entity {t}_tie_cattle: fact "The cairn at {sitename} was not kicked over by a boy: a score of cloven hooves went across the old way in the wet, and one of them put a foot through the stones.".
-  Observe {t}_tie_hooves at {site} as sign noticed by woodcraft when state({t}_tie_cairn, fallen) "Round the foot of the cairn, pressed into the wet ground, a score of cloven prints, a day or two old, crossing the old way in a line: cattle driven through, and the nearest of them stepping square into the stones." teaches {t}_tie_cattle.
+  Observe {t}_tie_hooves at {site} as sign noticed by woodcraft when state({t}_tie_cairn, fallen) "Round the foot of the cairn, pressed into the wet ground, a score of cloven prints, a day or two old, cross the old way in a line: cattle driven through, the nearest stepping square into the stones." teaches {t}_tie_cattle.
   Person {t}_tie_boy "a drover's boy" at {t}_green {
     Role "fourteen, seen on the hill the morning after the herd crossed it". Ancestry human. Peaceable. Manner acerbic. Pronouns he.
     Greets "A boy of fourteen or so sits on the well-curb with his bundle between his feet, done with arguing. 'I was after the cattle,' he says. 'Nobody asks what I was after.'".
@@ -146,7 +146,7 @@
     Says "'The cattle got out and went across the old stones,' says the drover's boy. 'I ran after them. I did not kick anything.'".
     On discuss { Assert knows(actor, {site}_named). }
   }
-  Rule {t}_tie_blamed heard at {t}_green when state({t}_tie_cairn, fallen) and not {t}_tie_done(party) and not {t}_tie_lost(party) and watch(clock) >= 216 says "The bell at the shrine is rung once, for no service, and the town goes to the green as a town does that has decided something; and the drover's boy is set on the well-curb with his hands in front of him." { Assert {t}_tie_lost(party). }
+  Rule {t}_tie_blamed heard at {t}_green when state({t}_tie_cairn, fallen) and not {t}_tie_done(party) and not {t}_tie_lost(party) and watch(clock) >= 216 says "The bell at the shrine is rung once, for no service, and the town goes to the green, its mind made up. The drover's boy is set on the well-curb with his hands in front of him." { Assert {t}_tie_lost(party). }
   Observe {t}_tie_vigil at {t}_green when watch(clock) >= 100 and state({t}_tie_cairn, fallen) and not {t}_tie_lost(party) and not {t}_tie_done(party) "Knots of people stand at their doors with their arms folded, looking up the hill road. A child asks her mother who has spoiled the bread, and is not answered.".
   Observe {t}_tie_stocks at {t}_green when {t}_tie_lost(party) and not {t}_tie_done(party) and not {t}_tie_cleared(party) "The drover's boy sits on the well-curb with a loaf tied to his wrist, which he is to carry until the spring. The town files past, one by one, and looks at him, and says nothing. Nobody has spoken to the drover.".
   Topic {t}_tie_back with {t}_priest "Tell {{t}_priest} the cairn at {sitename} stands again" when state({t}_tie_cairn, mended) and not {t}_tie_done(party) once {
@@ -157,7 +157,7 @@
     Says "{{t}_priest} is silent as long as a prayer. 'Cattle: so the drover has a fine to pay, and the boy may go. I should not have let them find a person, when they could have found a hoof.'".
     On discuss { Assert {t}_tie_cleared(party). Assert {t}_tie_done(party). Give 6 gold to actor. }
   }
-  Observe {t}_tie_cleared_after at {t}_green when {t}_tie_cleared(party) "The drover has been seen driving his beasts down the hill road on foot behind them, with a sack of loaves on his back and a face like a man who has been spoken to by a priest. The boy sits on the well-curb eating one.".
+  Observe {t}_tie_cleared_after at {t}_green when {t}_tie_cleared(party) "The drover was seen on the hill road, on foot behind his beasts, with a sack of loaves on his back and the face of a man a priest has spoken to. The boy sits on the well-curb eating one.".
   Observe {t}_tie_after at {t}_green when {t}_tie_done(party) and not {t}_tie_cleared(party) "Somebody has chalked a small clay-bird on the well-curb, and under it, in a child's hand, a date in the spring. The drover's boy is gone from the curb; nobody remembers being sorry.".
   Entity {t}_tie_built: fact "The children's cairn above {town} is built up again, and they let a drover's boy go.".
   Entity {t}_tie_hoofed: fact "It was cattle broke the cairn above {town}. The boy they blamed is let go, and the drover pays.".

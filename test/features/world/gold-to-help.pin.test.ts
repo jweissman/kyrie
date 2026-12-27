@@ -229,12 +229,14 @@ describe('World › The leave carries the aim on', () => {
 // OR-10191): what the banner claims there, of the deep and of a healer, the world bears out.
 describe('World › The banner said true, back at the shrine', () => {
   it('claims no seasoning nor want of a healer the world does not bear out, back at the shrine', async () => {
-    // Fifteen golds end on the workings' second level, whichever of its rooms (OR-11175), since her pin's own aim is
+    // Twenty golds end on the workings' second level, whichever of its rooms (OR-11175), since the aim after her pin is
     // followed from the air shaft straight into them (OR-10865). Re-pinned 24 December, OR-11141: ten did, before both
     // slept at the shrine for the level they had earned; and at the second level the way back into the workings is led
-    // from there, where at the first it was only said to be known (that line: test/small/aim-reasons).
+    // from there, where at the first it was only said to be known (that line: test/small/aim-reasons). Re-pinned
+    // 27 December: fifteen did, before the switch at the crossing was led to at once, and the adit it opens seen
+    // (OR-12830); and the aim is the sister herself now (OR-12835), led back to by the air shaft she went in by.
     expect(await ImpatientWalk.shrine()).toEqual({ at: expect.stringMatching(/^region__s1_ud_haulage_/),
-      back: ['travel:region__s1_ud_site', []],
+      back: ['travel:region__s1_wood_top', []],
       down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', said: ImpatientWalk.tended }, []] });
   }, 120000);
 });

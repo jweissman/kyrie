@@ -556,7 +556,7 @@ export class Affordances {
     const lit = at.lightless && kind === 'wait'
       ? (c.children ?? []).find(k => r.schema.get(k.command ?? '') === 'wait_for_light') : undefined;
     const mended = kind === 'tend' && [...n.hurt].some(id => c.id === `mend:${id}`);
-    const whys: Why[] = [...kind === 'light' ? ['dark' as const] : [], ...lit ? ['dark' as const] : [],
+    const whys: Why[] = [...kind === 'light' && screen.dark ? ['dark' as const] : [], ...lit ? ['dark' as const] : [],
       ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...n.hungry && CompanyLodging.feeds(c.command, r) ? ['hungry' as const] : [],
       ...Home.abed(c, r) || n.emptied === 'dusk' && r.schema.get(c.command ?? '') === 'wait_for_dark' ? ['night' as const] : [], ...kind === 'camp' && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
       // Not a rest with nothing to eat, which mends nothing ("you would get up no better"): a hungry company had been

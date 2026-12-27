@@ -329,15 +329,11 @@ export class AimAside {
   // Nor where the step is known to lie further in, by no way from here (beyond), past what is heard to hold the way on:
   // in the keep's gate-passage, the wolves of the bailey heard, nothing at all had been led (OR-10761).
   static spent(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
-    const site = this.into(campaign, stand, lead), byId = EntityIndex.of(campaign.module.entities).byId;
+    const site = this.into(campaign, stand, lead);
     if (!site || !SiteRest.dreaded({ campaign }, stand.here, site)) { return undefined; }
-    // Where a way open from here goes on into a room of it not yet been to, the aim is still set aside (what is left
-    // lies past bands beyond the company, and the gold goes home: honest-start's debtor), but never said as "nothing
-    // more is open" beside that way, which is untrue (OR-10211; impatient-presser-v3-2, P33/P45).
-    const recall = CompanyRecall.of(campaign), name = CompanySenses.label(campaign, site);
-    const on = stand.ways.some(w => !w.barred && !recall.been(w.to) && SiteOutsides.siteOf(byId, w.to) === site);
-    const first = AimGrown.first(CompanyLodging.earned(campaign));
-    return on ? SiteRest.past(name, first) : SiteRest.spent(name, first);
+    // Never said as "nothing more is open", which is untrue beside a way open from here into a room of it not yet been
+    // to (OR-10211; impatient-presser-v3-2, P33/P45).
+    return SiteRest.past(CompanySenses.label(campaign, site), AimGrown.first(CompanyLodging.earned(campaign)));
   }
   // That site, gone into already; none where the step is something known within it.
   private static into(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {

@@ -82,7 +82,7 @@ describe('a level earned and not yet taken', () => {
     expect(wants()).toEndWith('a night under a roof first, for you are ready for level 2.');
     // And from that page on the gold goes to the night, what was said still said, till the level is taken (OR-11106).
     const gold = () => t.gold.map(a => a.label), said = 'a night under a roof first, for you are ready for level 2.';
-    expect([gold(), t.glance.continuance?.said?.endsWith(said)]).toEqual([['Enter Holm'], true]);
+    expect([gold(), t.glance.continuance?.said?.endsWith(said)]).toEqual([['Enter Holm, toward a bed'], true]);
     await t.play('To the yard');
     expect(gold()).toEqual(['To the inn, for a bed']);
     await t.play('To the inn');
@@ -114,7 +114,7 @@ describe('a level earned and not yet taken', () => {
       return [t.gold.map(a => a.label), t.glance.continuance?.said];
     };
     expect(await from(false)).toEqual([['To the porch'], 'More hands first. There is more of the barrow to be seen first.']);
-    expect(await from(true)).toEqual([['Enter Holm'], 'More hands first.']);
+    expect(await from(true)).toEqual([['Enter Holm, toward a bed'], 'More hands first.']);
   }, 30000);
   it('leaves a step of the aim in the room first, and is led home once it is done', async () => {
     const t = Grown.earned(await Grown.at('delve', beyond));
@@ -122,7 +122,7 @@ describe('a level earned and not yet taken', () => {
     expect(t.gold).toEqual([]);
     expect(t.glance.acts.map(a => a.label)).toContain('Roll a stone down into the hall of bones');
     await t.play('Roll a stone down into the hall of bones');
-    expect(t.gold.map(a => a.label)).toEqual(['Enter Holm']);
+    expect(t.gold.map(a => a.label)).toEqual(['Enter Holm, toward a bed']);
   }, 30000);
   it('is never led home in among a band that could end the company', async () => {
     const t = Grown.earned(await Grown.at('delve', beyond.replace('Relation rolled', `Person rook "Captain Rook" at yard {
@@ -140,7 +140,19 @@ describe('a level earned and not yet taken', () => {
       party: [{ name: 'Tam', raceId: 'human', classId: 'warrior', role: 'fieldmarshal' }] })).follow('delve'));
     await t.play('>t__mouth');
     expect(t.journey.choices().map(c => c.command?.split('(')[0])).toContain('rouse');
-    expect(t.gold.map(a => a.label)).toEqual(['Enter Holm']);
+    expect(t.gold.map(a => a.label)).toEqual(['Enter Holm, toward a bed']);
+  }, 30000);
+  // Nor a look down the drop into it: over a great pipe "more hands first" was said for five pages, nobody named and
+  // nothing gold, where a room off the page had led to whoever would come along (OR-12831, impatient-presser-v3-8).
+  it('is led home though there is a look to be had down the drop to what is beyond it', async () => {
+    const world = town.replace('Goal false.', `Person dead "the restless dead" at hall { Role "bones, and awake".
+      Species wolf. Numbers 4. Level 4. Lair hall. } Goal false.`).replace('toward mouth', 'toward hall')
+      .replace('"the stair" is path between mouth and hall', '"the great pipe" is shaft between mouth and hall one way');
+    const t = Grown.earned((await Tiny.start(world, { horizon: ['services', 'needs', 'inhabitants', 'probing'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] })).follow('delve'));
+    await t.play('>t__mouth');
+    expect(t.journey.choices().map(c => c.command?.split('(')[0])).toContain('look_down');
+    expect(t.gold.map(a => a.label)).toEqual(['Enter Holm, toward a bed']);
   }, 30000);
   it('is not led to a night it has no coin for', async () => {
     const t = Grown.earned(await Grown.at('delve', beyond.replace('to 5.', 'to 0.')));

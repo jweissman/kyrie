@@ -274,7 +274,7 @@ export class KnownWays {
   }
   // Whether a way shows to whoever stands where it starts: hidden from no one, or hidden till a fact is known that the
   // sight of that place teaches (the steps down between the fallen stones), for no skill of the company's.
-  private static shows(campaign: CampaignView, way: string, from: string): boolean {
+  static shows(campaign: CampaignView, way: string, from: string): boolean {
     const w = campaign.world;
     if (w.test(ModuleWriter.call('visibleTo', way, campaign.playerActor ?? 'party'))) { return true; }
     const facts = w.relates('revealedBy') ? w.related('revealedBy', way).map(r => r.args[1]!) : [];

@@ -48,7 +48,7 @@ export class AimNeeds {
   static hurt(c: AimCase, acts = c.acts, chosen?: true): Answer | undefined {
     return AimHurt.rested(c.campaign.playerActor, c.screen,
       { acts, cands: c.cands, world: c.stand, sited: this.sited.bind(this, c), ...chosen ? { chosen } : {} },
-      () => c.care().bed);
+      () => c.tended);
   }
   // Whether the aim followed goes on to somewhere in a site.
   private static sited(c: AimCase): boolean {

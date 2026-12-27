@@ -8,7 +8,7 @@ import { SettlementWriter } from './settlement-writer';
 import { DeepPurposes, type DeepPurpose } from './deep/deep-purposes';
 import { DeepSites } from './deep/deep-sites';
 import type { DeepLayout } from './deep/deep-layout';
-import type { DeepPlan } from './deep/deep-plan';
+import { DeepPlans, type DeepPlan } from './deep/deep-plan';
 import { Foundings } from './founding';
 import { RegionMarket } from './region-market';
 import { StrategicAtlas } from './strategic-atlas';
@@ -209,6 +209,14 @@ export class RegionUndertown {
     const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
     const laid = DeepSites.laid(region, site, { purpose, wooded: true });
     return DeepSites.beside(laid.purpose, laid.layout).vent;
+  }
+  // The room its prize lies in, at the bottom.
+  static heart(region: Region, s: Settlement): string | undefined {
+    const purpose = this.purpose(region);
+    if (!purpose) { return undefined; }
+    const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
+    const { layout } = DeepSites.laid(region, site, { purpose, wooded: ReferenceSettlement.is(region, s) });
+    return DeepPlans.kept(layout).heart.id;
   }
   private static catacombs(region: Region, s: Settlement): string[] {
     const purpose = this.purpose(region), taken = region.sites.find(x => x.work?.deep);

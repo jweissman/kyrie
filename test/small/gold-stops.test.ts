@@ -167,7 +167,8 @@ describe('an aim that has come to a stop', () => {
       await t.play(`Ask the smith about ${word}`);
       expect(led()).toEqual([]);
     }
-    expect(t.glance.continuance?.said).toMatch(/^Nothing more of Tallow Deep is open to the company as it stands/);
+    expect(t.glance.continuance?.said)
+      .toMatch(/^What is left of Tallow Deep lies past more than the company can take as it stands/);
   });
   it('is not led back to for a place in it that no known way comes to, by a walk or a journey', async () => {
     const t = (await Tiny.start(bridge, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');

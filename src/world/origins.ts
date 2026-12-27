@@ -291,7 +291,8 @@ export class Origins {
     const sight = Foundings.table.foundings[Foundings.of(region, region.settlements.indexOf(s)).kind].sight;
     return { scene: a.scene.replace('{home}', s.name).replace('{trade}', trade).replace('{sight}', sight), home: s.name,
       // then: what a reason's own find opens after it, where a country says (ReferenceOrigins: OR-1505); else nothing.
-      homename: s.name, region: region.name, then: '',
+      // ended, pinworth: a lost sister's story, seen through with the pin where the country says no more (OR-12835).
+      homename: s.name, region: region.name, then: '', ended: 'carries(party, pin)', pinworth: '100',
       // Where work is heard of, as one come over the hills knows it: at the inn, unless the country says (OR-1688).
       hear: ' The inn is the place to ask.' };
   }

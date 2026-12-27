@@ -131,7 +131,7 @@ export class AimLed {
   private static inward(c: AimCase): Said {
     const { unlit } = c, said = c.stand.deeper, next = c.lead.next[0], to = new Map(c.exits);
     const into = c.eligible.filter(x => !!x.exit && x.kind === 'way' && !to.get(x.exit)?.visited
-      && x.whys.includes('deeper') && !c.dark(x) && !AimAnswer.risky(x))
+      && x.whys.includes('deeper') && !c.dark(x) && !AimAnswer.risky(x) && !this.outward(c, c.to(x), next))
       .sort((a, b) => Number(c.to(b) === next) - Number(c.to(a) === next));
     const way = into[0] ?? SnareRound.safe({ eligible: c.eligible, cands: c.cands },
       { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} }) ?? this.past(c, next) ?? this.onward(c, next);
@@ -150,6 +150,12 @@ export class AimLed {
     const told = AimAnswer.stands(by ? AimAside.led(c.acts, Promotion.ledFor(by, 'deeper')).acts : c.acts, risky ?? said,
       { stop: { held: !!risky, ...risks } });
     return !risky && AimAside.held(c.campaign, c.lead) ? AimInstead.grown(c, told) : told;
+  }
+  // The way out of the site from within it, where the lead goes on elsewhere (AimLeading.deeper). Beside a switch that
+  // struck whoever went on by it, the gold had gone out to the doorway first, since that way was at no risk, and
+  // straight back to push the switch in from a distance (OR-12830).
+  private static outward({ campaign, here }: AimCase, to?: string, next?: string): boolean {
+    return !!to && !!next && to !== next && SiteRest.door({ campaign }, here, to);
   }
   // Past whoever stands across the way to the lead's step, by craft and no fight. The gate-wheel freed and the way down
   // open, a gatehouse bear before it, "Down to the foot of the stair, slip past the gatehouse bear" had stood plain
@@ -187,7 +193,8 @@ export class AimLed {
     // of an adit, the spring its one room left, a warrior was led round by the old stope toward stores past a hall of
     // goblins beyond him, and from the stope straight back.
     const legs = led ? [] : KnownWays.way(campaign, here, id => !recall.been(id) && !grave.has(id)
-      && SiteOutsides.siteOf(byId, id) === site && !Guarded.refused(campaign, id), { able: true })?.legs ?? [];
+      && !this.outward(c, id, next) && SiteOutsides.siteOf(byId, id) === site && !Guarded.refused(campaign, id),
+    { able: true })?.legs ?? [];
     const first = led ?? (Stranded.shuns(campaign, [here, ...legs.map(l => l.to)]) ? undefined : legs[0]?.to);
     if (first === undefined || (first === recall.came && this.round(c, !!led))) { return undefined; }
     return ways.find(x => x.kind === 'way' && !!x.exit && c.to(x) === first && !AimAnswer.risky(x));

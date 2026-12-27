@@ -27,7 +27,7 @@ import { GeneratedWorld } from './generated';
 // seven other seeds (sample), each followed by the page's leads alone (HonestPlayer) for so many moves. What is read is
 // whether the gold ever goes round: two places between which the company is led back and forth more than twice with
 // nothing happened between (LedAgain's mark), or the page leading with nothing and saying nothing of why (a frontier
-// said, "Nothing more of the barrow is open to the company as it stands", is true).
+// said, "What is left of the barrow lies past more than the company can take", is true).
 // installed: the modules the life's world holds at its end (an adventure entered is installed: Frontier.province).
 // breaches: each turn where the gold broke its contract (see breach). ended: whether the life ended where the
 // gold led it, or in a fight the page had not marked: an end met on a way it left ungilded and said was a hard fight is

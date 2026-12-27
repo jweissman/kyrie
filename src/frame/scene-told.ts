@@ -136,7 +136,7 @@ export class SceneTold {
       ? this.dark(screen, g.need, leaf.situation) : undefined;
     const life = this.life(at), opened = focus?.kind === 'place' ? focus.opened : undefined;
     const before = !!g.life?.danger;
-    return this.needing(g.need, [
+    return this.needing(this.wanted(g), [
       ...this.recap(at),
       ...struck && told ? [this.happened(told, { struck })] : [],
       ...g.came ? [{ kind: 'came' as const, text: g.came }] : [],
@@ -155,6 +155,10 @@ export class SceneTold {
       ...g.next ? [{ kind: 'next' as const, text: Words.upper([g.next.text, g.next.at].filter(Boolean).join(' · ')) }] : [],
       ...this.perk(at),
     ]);
+  }
+  // What the company wants for, less what the pages before have told and nothing has changed since (Glance.stood).
+  static wanted({ need = [], stood = [] }: Pick<Glance, 'need' | 'stood'>): string[] {
+    return need.filter(n => !stood.includes(n));
   }
   // The telling with what the company wants for, what bars its way on ("The stair behind the pivot-door: a door of
   // stone stands closed") and why the gold stops or turns back, the last thing told, in the telling's own hand. It had

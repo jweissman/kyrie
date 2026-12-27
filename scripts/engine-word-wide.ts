@@ -8,6 +8,7 @@ export class EngineWordWide {
     ['src/presentation/affordances.ts', /startsWith\('your '\)/, 'own-words-back'],
     ['src/presentation/aim-advances.ts', /hold_here|\^buy_|\^sell/, 'act-by-spelling'],
     ['src/presentation/aim-care.ts', /exit!\.endsWith/, 'row-ids'],
+    ['src/presentation/aim-penned.ts', /endsWith\(first\)/, 'shaping'],
     ['src/presentation/aim-said.ts', /exec\(aim\)|there\|it\|them/, 'shaping'],
     ['src/presentation/aim-words.ts', /\\s\+\[|calling/, 'shaping'],
     ['src/presentation/arrival-attention.ts', /\(attack\|go\)|\(take_item/, 'act-by-spelling'],

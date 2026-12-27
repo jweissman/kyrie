@@ -1,4 +1,5 @@
 import { FictionalTime } from '../time/fictional-time';
+import { SceneTold } from '../frame/scene-told';
 import { Sure } from '../presentation/sure';
 import { Toasts } from '../presentation/toasts';
 import { Typography } from '../presentation/typography';
@@ -138,7 +139,8 @@ export class TerminalScene {
   }
   private readonly offers = new Map<string, string>();
   private need(leaf: Leaf, whole: boolean): string[] {
-    const need = this.fresh('need', leaf.glance?.need?.join(' · '), whole);
+    const g = leaf.glance, said = g && (whole ? g.need : SceneTold.wanted(g))?.join(' · ');
+    const need = this.fresh('need', said || undefined, whole);
     return need ? [`Need: ${need}`] : [];
   }
   // The company's instruments (see Instruments): every one it can read on a look; otherwise one that bears on the
