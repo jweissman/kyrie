@@ -280,3 +280,13 @@ Feature: Jobs, debts and payoffs
     Spec: test/small/second-expedition.test.ts
     In: the second expedition
     Test: knows of a company come back that it has met him, and says what bringing him up is worth
+
+  Scenario: says what is below a level by where it is, where that is all it is called
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: says what is below a level by where it is, where that is all it is called
+
+  Scenario: shows the hurt man met by his sister, once
+    Spec: test/small/second-expedition.test.ts
+    In: the second expedition
+    Test: shows the hurt man met by his sister, once
