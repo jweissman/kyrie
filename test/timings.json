@@ -2988,6 +2988,7 @@
     "test/room-installs.test.ts": 6000,
     "test/small/author-refusals.test.ts": 2630,
     "data/adventures/bounds/specs": 12000,
-    "test/room-note.test.ts": 1900
+    "test/room-note.test.ts": 1900,
+    "test/small/budget-fought-where.test.ts": 1350
   }
 }

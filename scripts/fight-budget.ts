@@ -4,7 +4,8 @@ import type { CombatEvent } from '../src/model';
 import { PlayTool } from '../src/cli/play-tool';
 import { Environment } from '../src/campaign/environment';
 import { Advancement } from '../src/rules/advancement';
-import { ModuleWriter } from 'kyr-lang';
+import { ModuleWriter, type World } from 'kyr-lang';
+import { StockOpenings } from '../src/world/stock-openings';
 import { FirstHourBands } from './first-hour-bands';
 import { NoviceFights, type Setup } from './novice-fights';
 import { NoviceMeeting } from './novice-meeting';
@@ -72,6 +73,15 @@ export class FightBudget {
     return [...begun.readout.partyIds, ...hire].map(id => creatures.find(c => c.id === id))
       .filter((c): c is Creature => !!c).map(c => this.raised(c, level));
   }
+  // Where it is fought: where the band stands, as the page's own forecast has it (DangerSense.setup), and by no light
+  // of where the company stood when it was read. Until 26 December every band had been fought in the dark at the foot
+  // of the oubliette's stair, where the read life begins (OR-12230).
+  static place(world: World, party: string, company: string[], band: string):
+    Omit<ReturnType<typeof Environment.encounter>, 'dark'> {
+    const there = Environment.encounter(Environment.where(world, party, band), party, company, band);
+    delete there.dark;
+    return there;
+  }
   static read(begun: Campaign, band: Band & { depth: string }, company: Creature[], trials: number):
     Omit<Cost, 'calling' | 'level'> | undefined {
     const creatures = begun.readout.creatures, world = begun.world, party = begun.playerActor!;
@@ -81,7 +91,7 @@ export class FightBudget {
     if (!foes.length) { return undefined; }
     const setup: Setup = { seed: `budget:${band.id}`, catalog: begun.catalog, company, foes, lead: company[0]!.id,
       prisoners: world.relates('takesPrisoners') && world.test(ModuleWriter.call('takesPrisoners', band.id)),
-      place: Environment.encounter(world, party, company.map(c => c.id), band.id),
+      place: this.place(world, party, company.map(c => c.id), band.id),
       ...reading.moment ? { moment: reading.moment } : {} };
     const ours = new Set(company.map(c => c.id)), whole = company.reduce((n, c) => n + c.base.maxHp, 0);
     const rounds: number[] = [], hits: number[] = [], shares: number[] = [];
@@ -102,17 +112,26 @@ export class FightBudget {
       said: NoviceFights.said(setup), rounds: this.median(rounds), hits: this.median(hits),
       share: Math.round(this.median(shares) * 100) / 100, fell, won, trials };
   }
+  // The company read: as begun in the oubliette for its own bands; for the woods' and the barrow's, as begun in the
+  // first town, armed and clad. Begun in the oubliette, whose warden keeps what the prisoner carried, the one who plays
+  // had met every wolf and grave-robber with bare hands (OR-12230).
+  static async begun(calling: string, opening: string): Promise<Campaign> {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', this.callings[calling]!,
+      '--opening', opening, '--origin', 'wanderer']));
+    return journey.session.campaign;
+  }
   static async study(callings: string[], levels: number[], trials: number): Promise<Cost[]> {
     const out: Cost[] = [];
     for (const calling of callings) {
-      const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', this.callings[calling]!,
-        '--opening', 'oubliette', '--origin', 'wanderer']));
-      const begun = journey.session.campaign, bands = this.bands(begun);
-      for (const level of levels) {
-        const company = this.company(begun, level);
-        for (const band of bands) {
-          const cost = this.read(begun, band, company, trials);
-          if (cost) { out.push({ calling, level, ...cost }); }
+      for (const opening of ['oubliette', StockOpenings.none]) {
+        const begun = await this.begun(calling, opening);
+        const bands = this.bands(begun).filter(b => (b.depth === 'oubliette') === (opening === 'oubliette'));
+        for (const level of levels) {
+          const company = this.company(begun, level);
+          for (const band of bands) {
+            const cost = this.read(begun, band, company, trials);
+            if (cost) { out.push({ calling, level, ...cost }); }
+          }
         }
       }
     }
