@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: An entangled caster can lose the spell before the cloud forms
+    Spec: test/entangle.test.ts
+    In: Entangle, by the SRD's numbers
+    Test: charges one slot and tests the caster before a persistent area can form
+
+  Scenario: Training in Concentration survives the change to combat
+    Spec: test/advancement.test.ts
+    In: a skill taken up with a level
+    Test: carries learned Concentration and Skill Focus into combat without teaching the class grants
+
   Scenario: Every burst allows an independent Reflex save
     Spec: test/arcane-corrections.test.ts
     In: high arcane spells

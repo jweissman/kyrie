@@ -1,5 +1,6 @@
 import { StrikeMagic } from './rules/strike-magic'; import { RuleConstants } from './ports/rule-constants';
 import { Flight } from './rules/flight'; import { Conditions } from './ports/conditions'; import { Traits } from './ports/traits';
+import { CombatChecks } from './rules/combat-checks';
 import { SavingThrows } from './rules/saving-throws';
 import { ActorValues } from './rules/actor-values'; import { Spellcasting } from './rules/spellcasting';
 import { DailyUses } from './rules/daily-uses';
@@ -180,18 +181,16 @@ export class Effects {
     if (back > 0) { Effects.damage(actor!, { amount: back, type }, { ...context, actor: target, reflected: true }); }
     return applied;
   }
-  // A wound while sustaining a spell calls for an untrained Constitution skill check. A skill check has
+  // A wound while sustaining a spell calls for a Concentration check. A skill check has
   // no automatic success or failure. Keep its draws apart from the next attack or burst.
   private static concentrate(target: Fighter, harm: number, context: EffectContext) {
     const { channel } = target, { expressions, turn } = context;
     if (!channel || !expressions) { return; }
     const key = `concentration:${target.id}:${channel.spell}:${turn}`;
     const die = Fighting.d20(() => expressions.numberAt(key, '1d20'), Effects.modifiers(target));
-    const modifier = Fighting.statMod(Effects.scores(target).constitution), rolled = die + modifier;
-    const difficulty = 10 + harm + channel.level, success = rolled >= difficulty;
-    context.events.push({ type: 'check', actor: target.id, turn, skill: 'concentration', die, modifier,
-      stat: 'constitution', rolled, difficulty, success });
-    if (!success) { delete target.channel; }
+    const check = CombatChecks.made(target, 'concentration', { turn, die, difficulty: 10 + harm + channel.level });
+    context.events.push(check);
+    if (!check.success) { delete target.channel; }
   }
   // The rest of handleHit. A creature brought to 0 saves vs death at DC 25 and stays at 1 hit point if it succeeds.
   // A survivor of damage of a triggering kind saves (DC 15) against each condition that kind triggers (piercing:

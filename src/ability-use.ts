@@ -19,7 +19,9 @@ import { Images } from './rules/images';
 import { ShakingOff } from './rules/shaking-off';
 import { Volley } from './rules/volley'; import { Wounds } from './rules/wounds';
 import type { Expressions } from './rules/expressions';
-import type { ArenaAbility, Effect, Save } from 'kyr-lang';
+import { CombatChecks } from './rules/combat-checks';
+import { SavingThrows } from './rules/saving-throws';
+import type { ArenaAbility, Effect } from 'kyr-lang';
 import type { Fighter } from './model';
 import { Fighting, type Combatant } from './rules/fighting';
 import type { HookKey } from './rules/catalog-schema';
@@ -31,26 +33,10 @@ import { PerkTriggers } from './rules/perk-triggers';
 type Blow = Pick<Extract<Effect, { kind: 'attack' }>, 'with' | 'toHit' | 'unguarded'>;
 
 export class AbilityUse {
-  static readonly weapon = ['melee', 'ranged'];
+  static readonly weapon = Spellcasting.weapon;
+  static readonly save = SavingThrows.resolve.bind(SavingThrows);
   // What an act may do with nobody it falls on.
   private static readonly aimless: ReadonlySet<Effect['kind']> = new Set(['defend', 'flee', 'travel']);
-  // Category saves follow Orsino's handleSave: d20 (with allRolls) + the category's attribute modifier + level +
-  // saveVersus<Category> + saveVersusAll ≥ DC; immunity succeeds; only local categories exhaust their saves. Attribute
-  // saves (a Kyr hazard's "dexterity save") add the attribute modifier and saveVersusAll.
-  static save(roll: { save: Save; target: Fighter; difficulty: number }, expressions: Expressions,
-    context: EffectContext) {
-    const { save, target, difficulty } = roll;
-    if (save.kind) { return Effects.save(target, save.kind, difficulty, { ...context, expressions }); }
-    const actor = context.actor?.id ?? Effects.sourceId(context), turn = context.turn;
-    const stat = Effects.scores(target)[save.stat as keyof ReturnType<typeof Effects.scores>];
-    if (stat === undefined) { throw new Error(`Unknown saving stat ${save.stat}`); }
-    const die = Fighting.d20(() => expressions.number('1d20'), Effects.modifiers(target));
-    const modifier = Fighting.statMod(stat) + Effects.saveModifier(target) + StrikeMagic.saveBonus(target, context);
-    const total = die + modifier, success = total >= difficulty;
-    context.events.push({ type: 'save', turn, actor, target: target.id, rolled: total, die, modifier, stat: save.stat,
-      difficulty, success });
-    return success;
-  }
   private static readonly checked = new WeakMap<ArenaAbility, readonly string[]>();
   private static validate(ability: ArenaAbility, context: EffectContext) {
     const actor = context.actor;
@@ -98,22 +84,27 @@ export class AbilityUse {
     return !effect.when || expressions.condition(effect.when,
       actor ? Effects.context(actor, context.castingLevel) : context.values ?? {});
   }
-  private static spend(actor: Fighter, ability: ArenaAbility, target: string) {
-    const prior = actor.channel?.spell === ability.id ? actor.channel : undefined;
-    if (prior?.targets.includes(target)) { throw new Error('Already targeted in this casting'); }
-    if (!prior) { Spellcasting.spend(actor, ability); }
-    delete actor.channel;
-    const remaining = (prior?.remaining ?? ability.spell?.sustain ?? 1) - 1;
-    if (remaining > 0) {
-      actor.channel = { spell: ability.id, level: ability.spell!.level,
-        targets: [...prior?.targets ?? [], target], remaining };
+  private static begin(ability: ArenaAbility, chosenId: string, context: EffectContext): boolean {
+    const actor = context.actor;
+    if (actor && !context.free) { Spellcasting.commit(actor, ability, chosenId); }
+    const check = actor && CombatChecks.casting(actor, ability, context);
+    if (actor && ability.spell?.zoneDuration && (!check || check.success)) {
+      context.areas?.place(ability, actor, context);
     }
-    // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
-    if (ability.cooldown || !AbilityUse.weapon.includes(ability.id)) {
-      // A creature's innate spell, with no slot to spend, rests twice its level in turns before it is cast again.
-      const rests = ability.spell && actor.innate?.includes(ability.id) ? ability.spell.level * 2 : 0;
-      actor.cooldowns[Metamagic.original(ability.id)] = Math.max(ability.cooldown ?? 0, rests) + 1;
+    context.spell = !!ability.spell;
+    context.spellCastId = ability.spell
+      ? `${context.spellCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
+      : undefined;
+    context.resisting = ability.spell?.resistance ? new Map() : undefined;
+    context.events.push({ type: 'action', turn: context.turn,
+      command: { actor: actor?.id ?? Effects.sourceId(context), ability: ability.id, target: chosenId },
+      source: context.source ?? { id: actor!.id, kind: 'ability' } });
+    if (check) { context.events.push(check); }
+    if (check && !check.success) {
+      delete actor!.channel;
+      return false;
     }
+    return true;
   }
   // Ability.perform: pay, give each target of an offensive spell its resist save, then resolve the effects in order;
   // the first effect that succeeds on no target ends the ability (a missed attack, a saved debuff).
@@ -135,16 +126,12 @@ export class AbilityUse {
     const first = effects[0] && AbilityUse.targets(effects[0], targetId, expressions, context);
     if (first && effects.every((e, i) => !(i ? AbilityUse.targets(e, targetId, expressions, context) : first).length
       && !AbilityUse.aimless.has(e.kind))) { throw new Error('No eligible ability target'); }
-    if (actor && !context.free) { AbilityUse.spend(actor, ability, chosenId); }
-    if (actor && ability.spell?.zoneDuration) { context.areas?.place(ability, actor, context); }
-    context.spell = !!ability.spell;
-    context.spellCastId = ability.spell
-      ? `${priorCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
-      : undefined;
-    context.resisting = ability.spell?.resistance ? new Map() : undefined;
-    context.events.push({ type: 'action', turn: context.turn,
-      command: { actor: actor?.id ?? Effects.sourceId(context), ability: ability.id, target: chosenId },
-      source: context.source ?? { id: actor!.id, kind: 'ability' } });
+    if (!this.begin(ability, chosenId, context)) {
+      context.spell = priorSpell; context.spellCastId = priorCastId;
+      context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
+      return { outcome: 'failure' as const, actor: actor!.id, source: context.source?.id ?? actor!.id,
+        targets: [], mana: ability.cost ?? 0 };
+    }
     if (targetId !== chosenId) {
       context.events.push({ type: 'intercept', turn: context.turn, actor: targetId, target: chosenId });
     }

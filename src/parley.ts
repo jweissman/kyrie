@@ -4,6 +4,7 @@ import { Effects } from './effects';
 import type { CombatEvent, Fighter, Terms } from './model';
 import type { ItemCatalog } from './item-catalog';
 import { Traits } from './ports/traits';
+import { CombatChecks } from './rules/combat-checks';
 import { Morale } from './rules/morale';
 
 type ArenaAbility = Battle['repertoire'][number];
@@ -77,25 +78,17 @@ export class Parley {
     const left = foes.reduce((n, f) => n + f.hp, 0) / Math.max(1, foes.reduce((n, f) => n + f.maxHp, 0));
     return 10 + 2 * Math.max(0, foes.length - ours.length) + (left > 0.5 ? 3 : 0) + 2 * refused;
   }
-  static bonus(actor: Fighter): { stat: 'strength' | 'charisma'; modifier: number; trained: number } {
-    const scores = Effects.scores(actor), strength = Math.floor((scores.strength - 10) / 2);
-    const charisma = Math.floor((scores.charisma - 10) / 2);
-    const trained = 2 + Math.floor((Math.max(1, actor.level) - 1) / 4);
-    return strength > charisma ? { stat: 'strength', modifier: strength, trained }
-      : { stat: 'charisma', modifier: charisma, trained };
+  private static stat(actor: Fighter) {
+    const scores = Effects.scores(actor);
+    return Math.floor(scores.strength / 2) > Math.floor(scores.charisma / 2) ? 'strength' : 'charisma';
   }
-  // The chance it is made, as the hand says it.
   static odds(actor: Fighter, fighters: readonly Fighter[], refused: number): number {
-    const b = this.bonus(actor), need = this.difficulty(fighters, refused) - b.modifier - b.trained;
-    return Math.min(0.95, Math.max(0.05, (21 - need) / 20));
+    return CombatChecks.odds(actor, 'intimidation', this.difficulty(fighters, refused), this.stat(actor));
   }
-  // The call made, as the fight's record keeps it: the die given, against how much fight is left in them.
   static made(actor: Fighter, fighters: readonly Fighter[], at: { refused: number; turn: number; die: number }):
     Extract<CombatEvent, { type: 'check' }> {
-    const b = this.bonus(actor), difficulty = this.difficulty(fighters, at.refused);
-    const rolled = at.die + b.modifier + b.trained;
-    return { type: 'check', turn: at.turn, actor: actor.id, skill: 'intimidation', rolled, difficulty,
-      success: rolled >= difficulty, die: at.die, stat: b.stat, modifier: b.modifier, trained: b.trained };
+    return CombatChecks.made(actor, 'intimidation', { turn: at.turn, die: at.die, stat: this.stat(actor),
+      difficulty: this.difficulty(fighters, at.refused) });
   }
   // A fight's abilities with words added, once for each list (so that the catalog's is found sound once).
   private static readonly words = new WeakMap<ArenaAbility[], ArenaAbility[]>();

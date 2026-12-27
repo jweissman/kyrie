@@ -3,6 +3,9 @@
 The [engine audit](srd-core.md) traces shared rules that change spell outcomes,
 including the corrected fourth collateral save against Meteor Swarm.
 
+The [critical path for the 39 remaining titles](srd-core.md#critical-path-for-the-39-missing-wizard-spells)
+groups them by the first shared rule to test, starting with spells left at a place.
+
 ## Second implementation pass
 
 Every available wizard title in this table has a focused test. The census below still

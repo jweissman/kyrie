@@ -17,11 +17,13 @@ import studies from '../data/catalog/spell-studies.json';
 
 describe('the lessons of the minor schools', () => {
   it('takes a single step out of a snare, lights an ally and opens a way out for the company', () => {
-    const mage = adept(['short_step', 'daylight_arcane', 'dimension_door']), friend = { ...adept([]), id: 'friend' };
+    const mage = { ...adept(['short_step', 'daylight_arcane', 'dimension_door']), constitution: 50 };
+    const friend = { ...adept([]), id: 'friend' };
     const { context, cast } = trial(mage, [friend, foe()]);
     Effects.apply({ kind: 'apply', target: 'self', status: 'entangled', duration: 3 }, mage, 0, context);
     expect(mage.statuses.some(s => s.id === 'entangled')).toBe(true);
     cast('short_step');
+    expect(context.events.find(e => e.type === 'check')).toMatchObject({ skill: 'concentration', success: true });
     expect(mage.statuses.some(s => s.id === 'entangled')).toBe(false);
     expect(mage.statuses.find(s => s.id === 'displaced')?.remaining).toBe(1);
     expect(context.retreat).toBe(false);

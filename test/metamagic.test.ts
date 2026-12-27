@@ -46,7 +46,12 @@ describe('metamagic at the moment of casting', () => {
     expect(rows.find(r => r.command === id + '>foe')?.emblem).toBe(rows.find(r => r.command === 'fireball>foe')?.emblem);
     expect(commands(b)).toContain('fireball');
     const cast = choose(b, id);
-    expect(cast.find(e => e.type === 'damage')).toMatchObject({ amount: 60 });
+    expect(cast.find(e => e.type === 'save')).toMatchObject({ die: 20, success: true });
+    expect(cast.find(e => e.type === 'damage')).toMatchObject({ amount: 30, modifiers: { halfSave: true } });
+    const full = trial(trained(['fireball']), [foe()], 'core');
+    full.cast(id, 'foe');
+    expect(full.context.events.find(e => e.type === 'save')).toMatchObject({ success: false });
+    expect(full.context.events.find(e => e.type === 'damage')).toMatchObject({ amount: 60 });
     const ordinary = choose(fight(trained(['fireball'])), 'fireball');
     for (const events of [cast, ordinary]) {
       expect(events.find(e => e.type === 'save')).toMatchObject({ kind: 'reflex', difficulty: 25, modifier: -5 });

@@ -387,7 +387,8 @@
         "reading_the_dead",
         "insight",
         "persuasion",
-        "deception"
+        "deception",
+        "concentration"
       ],
       "practice": "Few hit points and no armour, but one well prepared can turn a fight. Lore: reads old scripts and the workings of magic."
     },
@@ -579,7 +580,8 @@
         "lore",
         "persuasion",
         "reading_the_dead",
-        "woodcraft"
+        "woodcraft",
+        "concentration"
       ],
       "specializations": [
         "vitalist",
@@ -1073,7 +1075,8 @@
         "insight",
         "stealth",
         "reading_the_dead",
-        "tumbling"
+        "tumbling",
+        "concentration"
       ],
       "practice": "A steady voice, and a memory for histories others forget."
     },
@@ -1109,7 +1112,8 @@
         "stealth",
         "climbing",
         "mending",
-        "trapwork"
+        "trapwork",
+        "concentration"
       ],
       "weapons": [
         "longsword",
@@ -1246,7 +1250,8 @@
         "stealth",
         "lore",
         "persuasion",
-        "woodcraft"
+        "woodcraft",
+        "concentration"
       ],
       "specializations": [
         "wise",
@@ -1375,7 +1380,8 @@
         "insight",
         "persuasion",
         "wayfinding",
-        "astronomy"
+        "astronomy",
+        "concentration"
       ],
       "specializations": [
         "seer",

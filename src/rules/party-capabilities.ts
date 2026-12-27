@@ -80,6 +80,11 @@ export class PartyCapabilities {
       for (const id of condition?.grants ?? []) { skills.add(id); if (this.burns(condition, c)) { unheld.add(id); } }
     }
     if (!up) { return { up, skills: new Set(), aids, unheld }; }
+    this.training(catalog, c, skills, aids);
+    return { up, skills, aids, unheld };
+  }
+  // The skills carried into combat. Conditions can change during a turn and are read at the check itself.
+  static training(catalog: ItemCatalog, c: Creature, skills = new Set<string>(), aids?: Set<string>): Set<string> {
     for (const id of [...this.taught(c), ...c.state.skills ?? [], ...Callings.of(c.classId ?? '')?.skills ?? []]) {
       skills.add(id);
     }
@@ -91,9 +96,9 @@ export class PartyCapabilities {
     for (const i of this.carried(catalog, c)) {
       const kind = catalog.get(i.definition);
       if (kind.capability) { skills.add(kind.capability); }
-      for (const id of kind.aids ?? []) { aids.add(id); }
+      for (const id of kind.aids ?? []) { aids?.add(id); }
     }
-    return { up, skills, aids, unheld };
+    return skills;
   }
   // As `has` and `brings`, by what each brings (see bearing): the same answers, every one of the company read once.
   static hasBy(catalog: ItemCatalog, id: string, bearings: readonly [Creature, Bearing][], at: PerkContext = {})

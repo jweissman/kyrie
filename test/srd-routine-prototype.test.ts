@@ -69,7 +69,9 @@ describe('staged SRD routines, not installed creatures', () => {
     // The ape's Strength 21 adds the SRD's +5 to a legacy weapon's throw of three (+6 while a score was rounded up:
     // OR-1396).
     expect(Fighting.weaponDamage(plain, 3, false).amount).toBe(8);
-    expect(Fighting.attack(plain, mark(60), () => 20).success).toBe(false);
+    expect(Fighting.attack(plain, mark(60), () => 19).success).toBe(false);
+    expect(Fighting.attack(plain, mark(60), () => 20).success).toBe(true);
+    expect(Fighting.chance(plain, mark(60))).toBe(0.05);
     expect(Fighting.attack({ ...a, modifiers: { toHit: 2 } }, mark(15), () => 10).need).toBe(6);
     const penalized = { ...a, modifiers: { allRolls: -25 } }, boosted = { ...a, modifiers: { allRolls: 25 } };
     expect(Fighting.attack(penalized, mark(60), () => 20).success).toBe(true);

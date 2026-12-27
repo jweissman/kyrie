@@ -1,3 +1,5 @@
+import type { Save } from 'kyr-lang';
+import type { Expressions } from './expressions';
 import { RuleConstants } from '../ports/rule-constants';
 import type { Attribute } from './catalog-schema';
 import type { Fighter } from '../model';
@@ -9,6 +11,24 @@ import { ModifierSet } from './modifiers';
 import { StrikeMagic } from './strike-magic';
 
 export class SavingThrows {
+  // Category saves follow Orsino's handleSave: d20 (with allRolls) + the category's attribute modifier + level +
+  // saveVersus<Category> + saveVersusAll ≥ DC; immunity succeeds; only local categories exhaust their saves. Attribute
+  // saves (a Kyr hazard's "dexterity save") add the attribute modifier and saveVersusAll.
+  static resolve(roll: { save: Save; target: Fighter; difficulty: number }, expressions: Expressions,
+    context: EffectContext) {
+    const { save, target, difficulty } = roll;
+    if (save.kind) { return Effecting.given.save(target, save.kind, difficulty, { ...context, expressions }); }
+    const actor = context.actor?.id ?? context.source?.id, turn = context.turn;
+    if (!actor) { throw new Error('Effects require a source identity'); }
+    const stat = Effecting.given.scores(target)[save.stat as Attribute];
+    if (stat === undefined) { throw new Error(`Unknown saving stat ${save.stat}`); }
+    const die = Fighting.d20(() => expressions.number('1d20'), Effecting.given.modifiers(target));
+    const modifier = Fighting.statMod(stat) + this.saveModifier(target) + StrikeMagic.saveBonus(target, context);
+    const total = die + modifier, success = total >= difficulty;
+    context.events.push({ type: 'save', turn, actor, target: target.id, rolled: total, die, modifier, stat: save.stat,
+      difficulty, success });
+    return success;
+  }
   static saveModifier(fighter: Fighter, kind?: string): number {
     const m = Effecting.given.modifiers(fighter);
     const block = kind ? FixedStatBlock.save(fighter, kind, Effecting.given.scores(fighter)) : 0;

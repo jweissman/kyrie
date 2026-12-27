@@ -11,6 +11,7 @@ import { FieldUse } from '../src/campaign/field-use';
 import { CombatProjection } from '../src/combat-projection';
 import type { World } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
+import { CombatChecks } from '../src/rules/combat-checks';
 import { Checks } from '../src/rules/checks';
 import { PartyCapabilities } from '../src/rules/party-capabilities';
 import { CharacterSheets } from '../src/presentation/character-sheet';
@@ -203,6 +204,32 @@ describe('a feat at the fifth level', () => {
 });
 
 describe('a skill taken up with a level', () => {
+  it('carries learned Concentration and Skill Focus into combat without teaching the class grants', () => {
+    const catalog = ItemCatalog.canon;
+    const mage = new Content('study').createCreature(catalog, 'ivo', { raceId: 'human', classId: 'mage' });
+    mage.state.experience = Advancement.threshold(2);
+    Advancement.train(mage, 'study');
+    const roll = () => CombatChecks.made(CombatProjection.fighter(catalog, mage, 'fighters'), 'concentration',
+      { die: 10, turn: 1, difficulty: 15 });
+    expect(roll().trained).toBe(0);
+    Advancement.school(catalog, mage, 'concentration');
+    expect(roll().trained).toBe(2);
+    mage.traits = [...mage.traits ?? [], 'skill_focus_concentration'];
+    expect(roll().racial).toBe(3);
+    expect(roll().rolled).toBe(10 + Checks.total(catalog, mage, 'concentration'));
+    const fighter = CombatProjection.fighter(catalog, mage, 'fighters');
+    expect(fighter.skills).toContain('lore');
+    expect(CombatProjection.creature(fighter, mage).state.skills).toEqual(['concentration']);
+  });
+  it('reads a skill granted by a condition only while the fighter holds it', () => {
+    const actor = new Content('mist').character('commoner', 'walker', 'fighters');
+    const trained = () => CombatChecks.bonus(actor, 'stealth').trained;
+    expect(trained()).toBe(0);
+    actor.statuses.push({ id: 'misted', remaining: 1 });
+    expect(trained()).toBe(2);
+    actor.statuses.pop();
+    expect(trained()).toBe(0);
+  });
   it('is one of the skills the calling teaches, and makes the member trained in it', () => {
     const w = new Content('skill').createCreature(ItemCatalog.canon, 'w', { raceId: 'human', classId: 'warrior' });
     expect(Advancement.teachable(ItemCatalog.canon, w)).toEqual([]);
@@ -234,6 +261,11 @@ describe('a skill taken up with a level', () => {
     await Played.leg(s, 'go(march__oar_door,march__taproom)');
     await Played.leg(s, 'take_lodging(march__maud_lodging,march__maud)');
     const ids = PlayerView.choices(s.campaign).map(c => c.choice.id);
+    const lesson = 'learn_skill(march__member_party_3,concentration)';
+    expect(ids).toContain(lesson);
+    await Played.leg(s, lesson);
+    const mage = s.campaign.state.creatures.find(c => c.id === s.campaign.state.partyIds[2])!;
+    expect(CombatProjection.fighter(ItemCatalog.canon, mage, 'fighters').skills).toContain('concentration');
     const skill = ids.find(id => id.startsWith('learn_skill(march__member_party_1,'))!;
     expect(skill).toBeDefined();
     await Played.leg(s, skill);

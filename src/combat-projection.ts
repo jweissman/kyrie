@@ -1,4 +1,5 @@
 import type { ItemCatalog } from './item-catalog';
+import { PartyCapabilities } from './rules/party-capabilities';
 import { LevelDrain } from './rules/level-drain';
 import type { Creature } from './creature';
 import { Roles } from './ports/roles';
@@ -54,9 +55,7 @@ export class CombatProjection {
         ...(original?.state.inventory ? { inventory: structuredClone(original.state.inventory
           .flatMap(i => !fighter.spent?.includes(i.id) ? [i] : fighter.charges?.[i.id]
             ? [{ ...i, charges: fighter.charges[i.id]! }] : [])) } : {}),
-        // What levels gained still have to spend, and the skills taken up with them, are no part of a fight, and come
-        // back from it as they went in (a warrior's climbing, taken up with a level, was gone at the next watch of a
-        // torch burning: found by test/growth.test.ts).
+        // Only learned skills persist. Equipment, class and background grants are projected again next fight.
         ...(original?.state.advances ? { advances: structuredClone(original.state.advances) } : {}),
         ...(original?.state.skills ? { skills: [...original.state.skills] } : {}),
         ...fighter.daily ? { daily: structuredClone(fighter.daily) } : {},
@@ -86,9 +85,11 @@ export class CombatProjection {
         name: catalog.get(id.slice(5)).name, use: catalog.get(id.slice(5)).use!,
         ...catalog.get(id.slice(5)).casterLevel !== undefined
           ? { casterLevel: catalog.get(id.slice(5)).casterLevel } : {} }])) };
+    const skills = PartyCapabilities.training(catalog, creature);
     const alignment = creature.alignment ?? catalog.bodyOf(creature.raceId)?.alignment;
     return { id: creature.id, name: creature.name, raceId: creature.raceId,
       ...alignment ? { alignment } : {},
+      ...skills.size ? { skills: [...skills] } : {},
       ...creature.classId ? { classId: creature.classId } : {},
       ...structuredClone(creature.base), hp: creature.state.hp, mana: creature.state.mana,
       ...(creature.state.slots ? { slots: [...creature.state.slots] } : {}),

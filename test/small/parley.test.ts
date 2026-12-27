@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Parley } from '../../src/parley';
 import { Battle } from '../../src/arena';
 import { Content } from '../../src/content';
 import { Tactics } from '../../src/tactics';
@@ -24,6 +25,18 @@ const bandit = (id: string, hp?: number) => {
 const demands = (b: Battle) => b.legalCommands().filter(c => c.ability === 'demand');
 
 describe('a call to yield', () => {
+  it('uses the speaker’s training and shows the fraction of rolls that succeed', () => {
+    const other = bandit('foe');
+    for (const classId of ['commoner', 'warrior']) {
+      const actor = new Content('speaker').character(classId, 'speaker', 'fighters', 'human');
+      const group = [actor, other];
+      const rolls = Array.from({ length: 20 }, (_, i) =>
+        Parley.made(actor, group, { refused: 0, turn: 1, die: i + 1 }));
+      expect(rolls[0]?.trained).toBe(classId === 'warrior' ? 2 : 0);
+      expect(Parley.odds(actor, group, 0)).toBe(rolls.filter(r => r.success).length / 20);
+      expect(Parley.odds(actor, group, 50)).toBe(0);
+    }
+  });
   it('is offered once one of a thinking band is down, with its odds and what it does', () => {
     const battle = fight([bandit('b1', 0), bandit('b2')]);
     expect(demands(battle).length).toBe(1);

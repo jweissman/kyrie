@@ -1,6 +1,15 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "entangled": {
+      "name": "Entangled",
+      "description": "Four less Dexterity and two less on attacks. Casting requires Concentration against 15 plus the spell level.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"dexterity": -4}, "toHit": -2},
+      "castingDC": 15,
+      "saveKind": "reflex",
+      "source": {"orsino": "status:entangled", "fidelity": "adapted", "notes": "The Revised 3.5 attack, Dexterity and casting penalties. The fight has no movement allowance."}
+    },
     "animal_growth": {
       "name": "Animal Growth",
       "description": "Gains eight Strength, four Constitution, two hide, four on saves and protection against ordinary weapons. Loses two Dexterity.",

@@ -16,7 +16,10 @@ describe('Conflict › Fights that cost', () => {
     // (OR-7738). Lesser False Life adds a temporary reserve for the caster. Two more with the SRD spider's venom,
     // which takes from Strength as the centipede's does from Dexterity (OR-10321). Mind Blank now has a hand entry,
     // alongside the two pattern stages, Prescience and negative vigour.
-    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(161);
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(164);
+    expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'entangled')).toMatchObject({
+      source: 'status:entangled', srd: [{ id: 'entangled', grade: 'divergent' }],
+    });
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'lesser_false_life'))
       .toMatchObject({ source: 'Kyrie', srd: [] });
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'dazed'))

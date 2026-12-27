@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import { adept, foe, trial, lookup } from './support/spell-trial';
+import { AbilityUse } from '../src/ability-use';
+import { Expressions } from '../src/rules/expressions';
+import { SpellAreas } from '../src/spell-areas';
 import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import { Effects } from '../src/effects';
@@ -29,6 +33,38 @@ const saves = (events: CombatEvent[]) => events.flatMap(e => e.type === 'save' &
 const held = (b: Battle) => b.state.combatants.flatMap(f => f.statuses.filter(s => s.id === 'entangled')
   .map(s => [f.id, s.remaining]));
 describe('Entangle, by the SRD\'s numbers', () => {
+  it('charges one slot and tests the caster before a persistent area can form', () => {
+    for (const trained of [false, true]) {
+      const actor = { ...adept(['incendiary_cloud']), constitution: 10, skills: trained ? ['concentration'] : [] };
+      const mark = foe(), { context } = trial(actor, [mark]);
+      context.areas = new SpellAreas();
+      actor.statuses.push({ id: 'entangled', remaining: 2 });
+      expect(Effects.scores(actor).dexterity).toBe(actor.dexterity - 4);
+      const dice = new Expressions('vines');
+      dice.numberAt = () => 17;
+      const result = AbilityUse.perform(lookup('incendiary_cloud'), mark.id, dice, context);
+      expect(context.events.filter(e => e.type === 'check')).toMatchObject([{
+        actor: actor.id, skill: 'concentration', difficulty: 23, die: 17, trained: trained ? 6 : 0, success: trained,
+      }]);
+      expect(actor.slots![7]).toBe(1);
+      expect(context.areas.read()).toHaveLength(trained ? 1 : 0);
+      expect(mark.hp < 300).toBe(trained);
+      if (!trained) {
+        expect(result.outcome).toBe('failure');
+        expect(context.events.map(e => e.type)).toEqual(['action', 'check']);
+        expect(context.aim).toBeUndefined();
+        expect(context.spell).toBeUndefined();
+      }
+    }
+  });
+  it('loses an interrupted Implosion without leaving a free continuation', () => {
+    const actor = { ...adept(['implosion']), constitution: 10 }, mark = foe();
+    actor.statuses.push({ id: 'entangled', remaining: 1 });
+    const { context } = trial(actor, [mark]);
+    AbilityUse.perform(lookup('implosion'), mark.id, new Expressions('failed'), context);
+    expect(context.events.at(-1)).toMatchObject({ type: 'check', difficulty: 24, success: false });
+    expect([actor.slots![8], actor.channel, mark.hp]).toEqual([1, undefined, 300]);
+  });
   it('is a first-level transmutation of Nature, a burst saved against with Reflex at case 7\'s difficulty', () => {
     const e = vines.effects[0]!;
     expect([vines.spell!.level, vines.spell!.school, vines.spell!.domain, Positions.area(vines), e.save?.kind])

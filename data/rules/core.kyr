@@ -41,6 +41,7 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // What a keeper of the deep fears that only its makers' own bane brings: the Stone-Singers' bell, the Wardens' oath.
   Entity knell: capability "The singers' knell". Entity oath: capability "The Wardens' oath".
   Entity persuasion: capability "Persuasion". Entity deception: capability "Deception".
+  Entity concentration: capability "Concentration".
   Entity intimidation: capability "Intimidation". Entity insight: capability "Insight".
   // The ring's two: going down and coming up unhurt, on the wire or off a ladder (tumbling); and holding a house
   // with a voice, an instrument or a face (performance).

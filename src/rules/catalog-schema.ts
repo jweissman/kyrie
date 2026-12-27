@@ -50,6 +50,8 @@ export interface Condition {
   interposes?: true;
   // Against a particular spell, or spells through a given level. Other saves are unchanged.
   stopsSpell?: string | string[] | number; spellSave?: number;
+  // Base difficulty of concentrating to cast while held. The spell level adds to it.
+  castingDC?: number;
   fixes?: Partial<Record<Attribute, number>>; missileWard?: number; supersedes?: string; breakOnDamage?: boolean;
   // An ongoing force attacks the marked creature once each round.
   rear?: true;

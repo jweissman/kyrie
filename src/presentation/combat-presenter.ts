@@ -153,6 +153,7 @@ export class CombatPresenter {
     if (!event.actor) { return `None of you can try it (${event.skill}).`; }
     if (!rolls && !event.unrolled) { return `${actor} ${event.success ? 'makes' : 'fails'} the ${event.skill} check.`; }
     const terms = [`${event.stat} ${event.modifier}`, ...event.trained ? [`${event.skill} ${event.trained}`] : [],
+      ...event.racial ? [`traits ${event.racial}`] : [],
       ...event.tool && event.using ? [`${(event.usingName ?? event.using.replace(/_/g, ' ')).toLowerCase()} ${event.tool}`] : []];
     if (event.unrolled) {
       if (event.proof) { return `${actor} needs no luck for it (${event.skill}: by proof against ${event.difficulty}).`; }

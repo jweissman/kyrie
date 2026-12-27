@@ -17,6 +17,82 @@ ordinary DC comparison, damage application, damage type vocabulary, healing cap,
 and slot-free cantrips. That is a conservative reading of those mechanics. It says nothing
 about every exception, every creature or the percentage of the entire rulebook implemented.
 
+## Critical path for the 39 missing wizard spells
+
+The smallest useful change in combat is to let a fighter make an individual skill check.
+The largest remaining group of missing high spells needs a spell that stays at a place.
+These are different priorities. The first fits an existing action and event. The second
+requires the world to remember a new consequence.
+
+### Training in combat
+
+[The reference catalog](../../../../data/sources/srd35/spells.json) has 605 records. Searching
+the duration field for “concentration” without regard to case finds 32. Only two of the 94
+Sor/Wiz titles at levels 7–9 qualify, Gate and Scintillating Pattern. Those numbers miss
+**casting under adverse conditions**, which matters even for instantaneous spells.
+
+[Combat projection](../../../../src/combat-projection.ts) now brings the fighter's training
+into battle. [Combat checks](../../../../src/rules/combat-checks.ts) read current scores,
+conditions, proficiency and trait bonuses at the time of the roll. They reuse the existing
+check event. This gives three outcomes that can be verified independently.
+
+- A mage can [spend a development](../../../../test/advancement.test.ts) on Concentration.
+  The same skill works with Skill Focus and on the sheet. The progression uses Kyrie's
+  proficiency, a deliberate approximation of 3.5 ranks.
+- [Casting while entangled](../../../../test/entangle.test.ts) tests the acting caster
+  once after spending the slot, before placing an area, testing spell resistance, or
+  applying damage. An eighth-level Incendiary Cloud requires 23. A roll of 17 with
+  Constitution 10 fails without training and succeeds with +6 proficiency. The same
+  check machinery handles [injury during Implosion](../../../../test/spell-studies.test.ts).
+  [Entangled](https://www.d20srd.org/srd/conditionSummary.htm#entangled) also applies
+  −2 to attacks and −4 Dexterity. Movement and escape remain open.
+- The [call to yield](../../../../test/small/parley.test.ts) uses the speaker's
+  Intimidation training. Its forecast includes certain and impossible outcomes.
+  Kyrie's choice of Strength or Charisma remains in place.
+
+The next concentration task is **ownership of an ongoing cast**. The duration list in
+[spell-durations.json](../../../../data/catalog/spell-durations.json) only excludes spells
+from extension. [Dispel](../../../../src/rules/dispel.ts) already groups conditions by cast.
+Use that identity to maintain or release all recipients together. Prove it first on Calm
+Emotions, then on Hypnotic Pattern, which keeps two rounds after concentration ends.
+An image already dispersed must stay dispersed. A second caster's effects must survive.
+
+### Remaining spells grouped by first dependency
+
+Take the Sor/Wiz titles at levels 7–9 with no corresponding value in
+[the spell concordance](../../../../data/sources/srd35/concordance.json). This gives 39 at
+this revision. Each title appears once under the first behavior I would test. This is a
+planning judgment. Several will require additional rules before they are playable.
+
+| First dependency | Count | Titles |
+| --- | ---: | --- |
+| A spell anchored at a place | 10 | Antipathy, Sympathy, Dimensional Lock, Teleportation Circle, Screen, Prismatic Wall, Prismatic Sphere, Mage’s Magnificent Mansion, Phase Door, Control Weather |
+| Observe or address a distant subject | 7 | Greater Arcane Sight, Discern Location, Demand, Project Image, Greater Prying Eyes, Greater Scrying, Vision |
+| Suspend or transform a particular subject and restore it | 7 | Binding, Sequester, Statue, Polymorph Any Object, Imprisonment, Temporal Stasis, Trap the Soul |
+| Preserve individual identity through creation, calling or death | 6 | Clone, Create Greater Undead, Simulacrum, Soul Bind, Astral Projection, Greater Planar Binding |
+| Track an individual object across owners and places | 3 | Refuge, Instant Summons, Teleport Object |
+| Decide whether a body can cross a boundary | 3 | Reverse Gravity, Forcecage, Telekinetic Sphere |
+| Resolve an existing spell under a disbelief rule | 3 | Shades, Greater Shadow Conjuration, Greater Shadow Evocation |
+
+**Next proof for high magic — Dimensional Lock.** A spell placed at one known location
+must still apply after departure, save and reload. Keep the location, caster, source cast
+and expiry. Consult the same travel rule at origin and destination in the offered choices
+and the executed act. Check an unrelated destination, expiry, dispelling and two overlapping
+locks. A place is a coarse approximation of the spell's radius. Make that limitation explicit.
+
+[SpellAreas](../../../../src/spell-areas.ts) already tracks battle zones and entry.
+[PlaneLaws](../../../../src/campaign/plane-laws.ts) reads laws at the company's location.
+[FieldUse](../../../../src/campaign/field-use.ts) pays for travel and advances creature
+conditions. The missing connection is a player-created effect whose clock belongs to a
+place even when nobody is there. After the lock, use the same record for a Teleportation
+Circle and a symbol that triggers on arrival. Keep voluntary movement distinct from a change
+of formation when someone falls.
+
+A full tactical map can wait. Of the 94 high titles, 50 have Close, Medium or Long range
+and 35 mention feet in their target text. These sets overlap. Range to the point of aim and
+membership in an area are separate tests. A rank and an explicit origin suffice to test
+several entry and duration rules before tackling exact geometry.
+
 ## Follow-up on the Revised 3.5 rules
 
 The counts, matrix and original probe results below describe the baseline at `d18780879c`.
@@ -36,11 +112,11 @@ The follow-up changes the following outcomes. It does not rescore the 5.2.1 glos
   for the entire hit that exhausts it. Resistance resumes on the next hit. The probe's Orsino
   fractions remain additive. Flat energy resistance and fractional modifiers are different
   systems. The pools still spend overlapping temporary grants together.
-- [Implosion](../../../../test/spell-studies.test.ts) uses an untrained Constitution check
+- [Implosion](../../../../test/spell-studies.test.ts) uses a Constitution-based Concentration check
   to [maintain concentration after injury](https://www.d20srd.org/srd/skills/concentration.htm).
   The DC is 10 plus the spell level and HP lost. Fully absorbed hits need no roll. Failure
   ends further attempts and the spent slot stays spent. Continuous damage still uses the full
-  amount. Kyrie has no training ranks for this skill. The channel covers successive castings
+  amount. Training now uses Kyrie's proficiency scale. The channel covers successive castings
   of one sustained spell. Duration-only effects do not acquire a concentration check.
 
 ### Remaining dependencies

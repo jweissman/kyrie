@@ -1,3 +1,5 @@
+import type { Fighter } from '../model';
+import type { ArenaAbility } from 'kyr-lang';
 import { SpellModes } from './spell-modes';
 import { Metamagic } from './metamagic';
 import { Creation } from './creation';
@@ -105,6 +107,25 @@ export class Spellcasting {
     if (ability.spell && caster.innate?.includes(ability.id ?? '')) { return true; }
     if (ability.spell) { return !this.needsSlot(ability) || this.slotFor(caster, ability) !== undefined; }
     return (ability.cost ?? 0) <= caster.mana;
+  }
+  static readonly weapon = ['melee', 'ranged'];
+  // Spend the action and its resources once, even if concentration subsequently fails.
+  static commit(actor: Fighter, ability: ArenaAbility, target: string) {
+    const prior = actor.channel?.spell === ability.id ? actor.channel : undefined;
+    if (prior?.targets.includes(target)) { throw new Error('Already targeted in this casting'); }
+    if (!prior) { Spellcasting.spend(actor, ability); }
+    delete actor.channel;
+    const remaining = (prior?.remaining ?? ability.spell?.sustain ?? 1) - 1;
+    if (remaining > 0) {
+      actor.channel = { spell: ability.id, level: ability.spell!.level,
+        targets: [...prior?.targets ?? [], target], remaining };
+    }
+    // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
+    if (ability.cooldown || !this.weapon.includes(ability.id)) {
+      // A creature's innate spell, with no slot to spend, rests twice its level in turns before it is cast again.
+      const rests = ability.spell && actor.innate?.includes(ability.id) ? ability.spell.level * 2 : 0;
+      actor.cooldowns[Metamagic.original(ability.id)] = Math.max(ability.cooldown ?? 0, rests) + 1;
+    }
   }
   static spend(caster: Caster, ability: Spell) {
     if (!SpellModes.available(caster, ability.id)) { throw new Error('Insufficient experience or caster level'); }

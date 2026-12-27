@@ -40,6 +40,8 @@ export interface Fighter {
   charges?: Record<string, number>;
   // The wielded (or natural) weapon, worn armour's ac, and equipped items' modifiers and hooks.
   equipment: Equipment;
+  // Training and equipment at muster. A condition grants its skills only while held.
+  skills?: string[];
   statuses: ConditionInstance[];
   // The creature whose call brought it into the fight, for a summoned one.
   summoner?: string;

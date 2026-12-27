@@ -1,6 +1,12 @@
 {
   "about": "Skills: capabilities a company can bring to bear. A skill is granted by a background, a class or an equipped item; who grants it is declared on the granting entry, never here.",
   "skills": {
+    "concentration": {
+      "name": "Concentration",
+      "rests": "constitution",
+      "description": "Keep a spell going when a wound threatens to break it.",
+      "source": { "kyr": true }
+    },
     "mathematics": {
       "name": "Mathematics",
       "rests": "intelligence",

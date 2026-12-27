@@ -4410,7 +4410,7 @@
       "effects": [{"kind": "apply", "status": "entangled", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"}}}],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 1, "domain": "nature", "school": "transmutation"},
-      "source": {"orsino": "divineSpell:entangle", "srd35": "spell:entangle", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Entangle (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 31): first level, its school transmutation beside Nature, a burst on friend and foe (the rules' areas made Orsino's one), each a Reflex save against case 7's difficulty for a first-level spell or entangled (Orsino's condition: two worse to hit, Dexterity five less, slower to act). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the plants it needs (Kyr's field does not say what grows there), the vines trying again each round at whoever slipped them (a persistent area: proof-slices.md, do not cross yet), the half speed of whoever saved and the Strength or Escape Artist check to tear free (Kyr's fight has no movement). Before, Orsino's three rounds against 15 and the caster's whole level."}
+      "source": {"orsino": "divineSpell:entangle", "srd35": "spell:entangle", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Entangle (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 31): first level, its school transmutation beside Nature, a burst on friend and foe (the rules' areas made Orsino's one), each a Reflex save against case 7's difficulty for a first-level spell or entangled (two worse to hit, Dexterity four less, Concentration required to cast). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the plants it needs (Kyr's field does not say what grows there), the vines trying again each round at whoever slipped them (a persistent area: proof-slices.md, do not cross yet), the half speed of whoever saved and the Strength or Escape Artist check to tear free (Kyr's fight has no movement). Before, Orsino's three rounds against 15 and the caster's whole level."}
     },
     "mirror_image": {
       "name": "Mirror Image",
@@ -5969,7 +5969,7 @@
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 9, "school": "evocation", "domain": "law", "sustain": 4, "resistance": true},
-      "source": {"orsino": "divineSpell:implosion", "srd35": "spell:implosion", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep casting on successive turns without spending another slot. Skipping a turn ends concentration. Injury tests untrained Concentration. Continuous damage uses the same check as a hit. Gaseous bodies are not distinguished."}
+      "source": {"orsino": "divineSpell:implosion", "srd35": "spell:implosion", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep casting on successive turns without spending another slot. Skipping a turn ends concentration. Injury tests Concentration, including training and skill bonuses. Continuous damage uses the same check as a hit. Gaseous bodies are not distinguished."}
     },
     "minor_restoration": {
       "name": "Minor Restoration",
