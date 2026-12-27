@@ -2250,7 +2250,7 @@
     "test/small/typography-dash.test.ts": 20,
     "test/small/typography-stress.test.ts": 23,
     "test/small/under-the-town-led-up.test.ts": 1581,
-    "test/small/undertown-inhabited.test.ts": 27,
+    "test/small/undertown-inhabited.test.ts": 1200,
     "test/small/undrawn-never-offered.test.ts": 2000,
     "test/small/unpaid-lint.test.ts": 877,
     "test/small/update-typed.test.ts": 620,
