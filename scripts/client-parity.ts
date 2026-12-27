@@ -78,7 +78,8 @@ export class ClientParity {
   private static led(frame: Frame, a: Promoted): string | undefined {
     const does = a.command ?? '', first = a.inside?.[0]?.command;
     if (!first || !does.startsWith('talk_to(')) { return first; }
-    return this.opened(frame, a) ? undefined : Doable.one(frame.leaf.glance!, frame.screen, a.choice, does).for ?? first;
+    if (this.opened(frame, a)) { return undefined; }
+    return Doable.one(frame.leaf.glance!, frame.screen, a.choice, does).for ?? first;
   }
   // What the page draws: the four, every lens's rows, the menu's every choice (what the keys and automation reach).
   static drawn(frame: Frame): { drawn: Drawn[]; app: ReaderApp; four: Promoted[] } {
