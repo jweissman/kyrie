@@ -90,7 +90,7 @@
   Observe {id}_seen at {room} when at({id}_item, {room}) {!seen}.
 --- baneaim
   // Once it is known, by whatever way, an aim toward the room it lies in until it is carried.
-  Objective {id}_aim when knows(party, {id}) and not holding(party, {item}){!until} toward {room} {!aim}.
+  Objective {id}_aim when knows(party, {id}){!until} until holding(party, {item}) toward {room} {!aim}.
 --- raised
   // Bringing up what they died for: to be done once its story is known, and told when it is first in daylight.
   Entity {site}_story: fact {!text}.
