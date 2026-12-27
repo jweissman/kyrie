@@ -17,7 +17,7 @@ import { Touch } from './rules/touch';
 import { SpellResistance } from './rules/spell-resistance';
 import { Images } from './rules/images';
 import { ShakingOff } from './rules/shaking-off';
-import { Volley } from './rules/volley';
+import { Volley } from './rules/volley'; import { Wounds } from './rules/wounds';
 import type { Expressions } from './rules/expressions';
 import type { ArenaAbility, Effect, Save } from 'kyr-lang';
 import type { Fighter } from './model';
@@ -162,8 +162,8 @@ export class AbilityUse {
       for (const target of AbilityUse.struck(effect, targets, expressions, context)) {
         if (!SpellTurning.admitted(ability, target, context, blocked)) { continue; }
         touched.add(target.id);
-        const took = AbilityUse.effectOn(effect, target, { expressions, context, resisted: resisted.has(target.id),
-          ability: Metamagic.original(ability.id) });
+        const took = !Wounds.none(effect, target, context.events) && AbilityUse.effectOn(effect, target, {
+          expressions, context, resisted: resisted.has(target.id), ability: Metamagic.original(ability.id) });
         if (took) { success = true; applied++; }
         if (took !== 'full') { failed++; }
       }
@@ -389,6 +389,7 @@ export class AbilityUse {
     const inner: EffectContext = { ...context, actor, hooking: true };
     for (const rider of riders) {
       if (target.hp === 0 || actor.hp === 0) { return; }
+      if (Wounds.none(rider, target, context.events)) { continue; }
       AbilityUse.effectOn(rider, target, { expressions: context.expressions!, context: inner });
     }
   }
