@@ -152,6 +152,20 @@ Feature: Markets and prices
       the day would take for good. Kite's life itself is held in test/town-return; the other nine lives read are in
       doc/architecture/mission-22/beta/2026-12-26-worth-saving-for.md
 
+  @OR-12757 @P2 @defect
+  Scenario: A way to where something can be sold keeps the place's name, and the sale is said beside it
+    Wanted: "To Aiden's house" became "To sell the cantor's token" in the Spectrum and on a phone, where the row is too
+      narrow for both, and a reader told to take the bell to Aiden hunted four presses for the house, the gold on the row
+      | careful-reader-v3-13, P116 to P121, 27 December
+    Spec: test/small/home-with-a-find.test.ts
+    In: a company home with a find worth coin
+    Test: keeps the place's name where the row is too narrow for both, and says the sale beside it
+    Status: closed (27 Dec, cold13-1227): the row is "To Aiden's house", and lit it says "To sell the cantor's token"; where
+      there is room it is still "To Aiden's house, to sell the cantor's token". Its colour is as it was (DR-405). A way
+      led for a bed or for food still gives up its name for the need where it cannot hold both ("Go for a bed"), which
+      the owner asked to be plain (DR-415)
+    When: M22-beta, Game
+
   @OR-12211 @P3 @requirement
   Scenario: A thing coin can open is told before the purse holds its price
     Wanted: Raising the dead (150 coin), restoration (100), the loft bought outright (15), its still-room (40) and its
