@@ -282,3 +282,24 @@ describe('the rest of a site held beyond the company', () => {
     expect(golden(await at('rat. Numbers 1'))).toEqual([expect.stringMatching(/hall/)]);
   });
 });
+// Nor is a room beside this one, not yet seen, passed over for being next to it (OR-12558): in the barrow's
+// cross-chamber, bone hounds at the back-stone past it and the north recess unseen, s0's cleric had nothing gold. And
+// from a room off, the gold went toward the dreaded one and back, round and round.
+describe('gold where the way to the room the aim waits on goes in among what could end the company', () => {
+  const at = async (from: string, ...way: string[]) => {
+    const t = await Tiny.start(hold().replace('  Company party', `
+  Place pit "the pit" is room within hold underground.
+  Passage chute "the chute" is shaft between ${from} and pit.
+  Person bears "the bears" at pit { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair pit. }
+  Company party`).replace('when not brought(jar) toward jar', 'when not been(party, pit) toward hold'),
+    { horizon: ['probing', 'inhabitants'] });
+    await t.follow('jar').play('To the hall', ...way);
+    return [t.glance.lead?.source, golden(t)];
+  };
+  it('leads to an unseen room beside this one, the dreaded one next to it', async () => {
+    expect(await at('hall', 'To a spy-crack', 'To the hall')).toEqual(['deeper', ['To the passage']]);
+  });
+  it('leads to an unseen room beside this one, the dreaded one a room off', async () => {
+    expect(await at('crack', 'To a spy-crack', 'To the hall')).toEqual(['deeper', ['To the passage']]);
+  });
+});

@@ -9,9 +9,14 @@ import { Writers } from './writers';
 export class ProcessSupplies {
   static of(from: ProcessSource, id: string, calls: readonly Call[]): ProcessSupply {
     return ProcessMemo.once(from, `${id}|${from.playerActor ?? 'party'}|supply`, () => {
-      const kinds = this.kinds(from, calls);
-      return { kinds, grown: this.grown(from, kinds), sold: this.sold(from, kinds) };
+      const kinds = this.kinds(from, calls), had = kinds.size > 0 && this.had(from, kinds);
+      return { kinds, grown: had ? [] : this.grown(from, kinds), sold: had ? [] : this.sold(from, kinds) };
     });
+  }
+  // Neither gathered nor bought while the company has any of it.
+  private static had({ world: w, playerActor }: ProcessSource, kinds: ReadonlySet<string>): boolean {
+    return w.relates('ownedItem') && w.related('ownedItem').some(r => kinds.has(w.one('itemKind', r.args[0]!) ?? '')
+      && w.test(ModuleWriter.call('memberOf', r.args[1]!, playerActor ?? 'party')));
   }
   // The kinds of thing whoever it waits on keeping something wants.
   private static kinds({ world: w }: ProcessSource, calls: readonly Call[]): ReadonlySet<string> {
@@ -25,12 +30,9 @@ export class ProcessSupplies {
     return w.related('crop').filter(r => kinds.has(w.one('itemKind', r.args[0]!) ?? ''))
       .flatMap(r => Spatial.ancestry(byId, w.one('at', r.args[1]!) ?? '').map(e => e.id));
   }
-  // None while the company has any of it.
-  private static sold({ world: w, playerActor }: ProcessSource, kinds: ReadonlySet<string>): ProcessSupply['sold'] {
+  private static sold({ world: w }: ProcessSource, kinds: ReadonlySet<string>): ProcessSupply['sold'] {
     if (!kinds.size || !w.relates('forSale')) { return []; }
-    const had = w.related('ownedItem').some(r => kinds.has(w.one('itemKind', r.args[0]!) ?? '')
-      && w.test(ModuleWriter.call('memberOf', r.args[1]!, playerActor ?? 'party')));
-    return had ? [] : w.related('forSale').map(r => r.args[0]!).filter(i => kinds.has(w.one('itemKind', i) ?? ''))
+    return w.related('forSale').map(r => r.args[0]!).filter(i => kinds.has(w.one('itemKind', i) ?? ''))
       .map(thing => { const by = w.one('soldBy', thing); return { thing, ...by ? { by } : {} }; });
   }
   // Where what is to be handed to whoever an aim is toward is said to be had, while the company has none of it: the

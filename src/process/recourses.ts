@@ -99,7 +99,7 @@ export class Recourses {
   // Whoever may yet be asked for one (Sellers), each of them once, whatever kinds they sell; or what the least costs.
   private static sold(from: From, kinds: ReadonlySet<string>, known: Acquainted): Sold | undefined {
     const wares = Lights.sold(from, kinds);
-    const { known: all, may, dear } = Sellers.of(from, wares, { dealing: known.dealing.bind(known) });
+    const { known: all, may, dear } = Sellers.of(from, wares, known);
     const hands = [...new Map(may.map(({ seller, at }) => [seller, at]))].map(([who, at]) => ({ who, at,
       ...this.toward(from, { who, at }, known, () => Lights.bought(from.offered(), who, kinds)) }));
     const hand = hands.find(h => h.near) ?? hands[0], others = hands.filter(h => h !== hand);
