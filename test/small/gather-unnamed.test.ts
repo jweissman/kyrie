@@ -13,18 +13,20 @@ const willows = `
   Item bark "some willow bark" is willow_bark in willows.
   Initially Assert crop(bark, willows).
   Goal false.`;
-const gathers = (t: Tiny) => t.journey.campaign.available().filter(a => /^Gather /.test(a.name));
+const gathers = (t: Tiny) => t.journey.campaign.available().filter(a => a.schema === 'gather');
 
 describe('what a company gathers', () => {
   it('is said without a name for a company of one', async () => {
     const t = await Tiny.start(willows, { horizon: ['growing'], party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] });
     expect(t.journey.offers('Gather some willow bark')).toBe(true);
-    expect(t.journey.offers('Gather some willow bark for Wenna')).toBe(false);
+    expect(t.journey.offers('Have Wenna gather some willow bark')).toBe(false);
     expect(gathers(t)).toHaveLength(1);
   });
   it('is one act for each member of a company of two', async () => {
     const t = await Tiny.start(willows.replace('of 1 at bank', 'of 2 at bank'), { horizon: ['growing'], party: [
       { name: 'Wenna', raceId: 'human', classId: 'ranger' }, { name: 'Carlin', raceId: 'human', classId: 'thief' }] });
-    expect(new Set(gathers(t).map(a => a.id)).size).toBe(2);
+    // Each says who gathers: "Gather amaranth for the pedlar" had read as a present to him (OR-12413).
+    expect(gathers(t).map(a => a.name).sort())
+      .toEqual(['Have Carlin gather some willow bark', 'Have Wenna gather some willow bark']);
   });
 });
