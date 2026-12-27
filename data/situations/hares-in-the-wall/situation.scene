@@ -14,7 +14,7 @@ flags: looked, refused, over
 it is new: not askedFavour(asker)
 nobody has answered: not looked(asker) and not refused(asker) and not over(asker) and not pastAnswering(asker)
 you are at the wall: at(you, home)
-you are gone on: not at(you, home)
+you are gone on: not at(you, home) and not threatened(you)
 you have looked: looked(asker)
 you have gone by: refused(asker)
 it is thought over: looked(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
@@ -37,13 +37,16 @@ SCENE THE ANSWER with asker
 * Give {asker} two hours to go back to the wall [when nobody has answered and you are gone on; 2 hours]
     *{asker} comes back with a child's shoe. 'Mine,' {they asker} says. 'It was behind the hare.'*
     (you have looked) ({asker} is obliged to you)
-* Tell {asker} the wall will keep [when nobody has answered]
+* Tell {asker} the wall will keep [when nobody has answered and you are at the wall]
     *{asker} scratches a hare beside his, badly, and comes on.*
     (you have gone by) ({asker} is refused)
 ---
 SCENE THE QUESTION with asker
 > [once] [when nobody has answered] Ask {asker} about {their asker} father
 ASKER. He went for salt, and came home without any. My mother never asked him about the salt.
+> [when nobody has answered and you are gone on] Tell {asker} the wall will keep
+*{asker} looks back once, and comes on.*
+(you have gone by) ({asker} is refused)
 ---
 EVENT heard when it is new
 ({asker} wants it within 5 hours)

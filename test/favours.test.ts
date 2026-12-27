@@ -3,6 +3,8 @@ import { RegionFellows } from '../src/world/region-fellows';
 import { KyrTemplates } from '../src/world/kyr-template';
 import { AimAsked } from '../src/presentation/aim-asked';
 import { Promotion, type Candidate } from '../src/presentation/promotion';
+import { QuestionMenu } from '../src/frame/question-menu';
+import { Glanced } from './support/glanced';
 import { Tiny } from './support/tiny';
 import type { CreatureStore } from '../src/creature-store';
 
@@ -297,7 +299,14 @@ describe('where and by whom a favour is answered', () => {
     const back = 'Give Hob Ware two hours to go back to the wall', keep = 'Tell Hob Ware the wall will keep';
     expect([over, back, keep].map(offers)).toEqual([true, false, true]);
     await t.play('To the mine');
+    // Neither in front of whoever would fall on them: in the robbers' camp they had been the page's eleventh and
+    // twelfth verb (OR-12586). And with nobody there, one row of it on the page, the other said to him in talk.
+    expect([over, back, keep].map(offers)).toEqual([false, false, false]);
+    t.journey.put('wolves', 'green');
+    t.look();
     expect([over, back, keep].map(offers)).toEqual([false, true, true]);
+    const page = QuestionMenu.drawn(Glanced.of(t.session).frame(), 'here', []).choices.map(c => c.label);
+    expect([back, keep].map(l => page.includes(l))).toEqual([true, false]);
     // Answered at the last of its hours, what comes of it comes after a while, not in the same breath.
     await t.play(...Country.hours(3), back);
     expect(t.journey.latest).toContain("comes back with a child's shoe");
