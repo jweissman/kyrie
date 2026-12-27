@@ -54,4 +54,20 @@ describe('a count', () => {
     expect([Ledger.after(w, gain), Ledger.admitted(w, spend), Ledger.after(w, spend)]).toEqual([3 + die, false, 0]);
     expect(Ledger.admitted(w, gain, spend)).toBe(true);
   });
+  // A named condition's own unknown is its own: Ann, known to two people, is one who has met anyone (OR-11555).
+  it('of a named condition counts each who answers it once, however many ways it holds of them', () => {
+    const m = ModuleParser.parse(`Module p "P" { Kind group. Kind person.
+      Relation knownTo(group, person).
+      Entity ann: group "Ann". Entity bea: group "Bea". Entity cal: group "Cal".
+      Entity wat: person "Wat". Entity jo: person "Jo".
+      Initially Assert knownTo(ann, wat). Initially Assert knownTo(ann, jo). Initially Assert knownTo(bea, wat).
+      Query met(g: group) means knownTo(g, ?p).
+      Query one() means count(met(?g)) == 1. Query two() means count(met(?g)) == 2.
+      Query ann1() means count(met(ann)) == 1. Query cal0() means count(met(cal)) == 0.
+      Query pairs() means count(knownTo(?g, ?p)) == 3. Query hers() means count(knownTo(ann, ?p)) == 2. }`);
+    new ModuleCompiler().validate(m);
+    const w = new World(m).apply(m.initial);
+    const holds = ['one', 'two', 'ann1', 'cal0', 'pairs', 'hers'].filter(name => w.test({ kind: 'call', name, args: [] }));
+    expect(holds).toEqual(['two', 'ann1', 'cal0', 'pairs', 'hers']);
+  });
 });
