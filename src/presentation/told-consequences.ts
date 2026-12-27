@@ -3,7 +3,7 @@ import type { CampaignView } from '../campaign-view'; import { ConsequencesRead,
 import { Counted } from '../counted';
 import type { ExchangeLine } from './narrator';
 import { LastingTold } from './lasting-told';
-import { Hand } from './hand';
+import { Acting } from '../narrative/acting';
 import { Words } from './words';
 import { ToldBodies } from './told-bodies';
 import { ToldRegard } from './told-regard';
@@ -214,7 +214,7 @@ export class ToldConsequences {
   private static gone(campaign: CampaignView, event: CampaignEvent, c: Held): string {
     const food = ToldSearch.food(c.of), name = food ? 'ration' : Words.bare(c.name);
     const [verb, up] = food && this.ate(campaign, event) ? ['eat', ''] : ['give', ' up'];
-    const by = Hand.did(campaign, event), does = by ? `${by} ${SecondPerson.third(verb)}` : `you ${verb}`;
+    const by = Acting.did(campaign, event), does = by ? `${by} ${SecondPerson.third(verb)}` : `you ${verb}`;
     return this.sentence([`${does}${up} ${c.quantity === 1 ? Words.article(name) : Words.many(c.quantity, name)} (${
       c.left ? `${c.left} left` : 'none left'})`]);
   }

@@ -22,7 +22,10 @@ const fight = (seed: string): Battle => {
 // A fight played out, each choice asked of the player made so; who of the company struck, and what each did.
 const played = async (seed: string, choose: (b: Battle) => Command) => {
   const b = fight(seed);
-  while (b.acting) { if (b.playerControls(b.acting)) { await b.company!.advance(x => Promise.resolve(choose(x))); } else { b.step(b.chosen()); } }
+  while (b.acting) {
+    if (!b.playerControls(b.acting)) { b.step(b.chosen()); continue; }
+    await b.company!.advance(x => Promise.resolve(choose(x)));
+  }
   const ours = b.events.flatMap(e => e.type === 'action' && company.some(([id]) => id === e.command.actor) ? [e.command] : []);
   return { ours, struck: b.events.filter(e => e.type === 'attack' && company.some(([id]) => id === e.actor)).length };
 };
