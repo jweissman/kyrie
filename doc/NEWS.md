@@ -196,6 +196,12 @@ unchanged: would a player willingly make a fifth expedition?
   (OR-12271 to OR-12274). Somebody spoken to always answers (OR-12297).
 - **Two rooms of one world:** the second opens in about half the first's time and two thirds of its memory (OR-11960).
   Each is kept as its own life with their country once beside them: two take 24 MB of disk where they took 43 (OR-7740).
+- **A second outing goes on from the first:** the rescue begun below is what the page offers at home, the keeper knows
+  who has met the delver, a companion who must be somewhere by an hour is taken there before a bed is asked for, a price
+  the purse is short of is said, and what shut the way on is remembered in the site's other rooms (OR-12170 to
+  OR-12188).
+- **An aim that leads no further** gives way to another in hand: past the march, where the dragon's aim ends for now, a
+  led warrior had been told for forty pages of a hundred that nothing there bore on it, and is told so once (OR-12237).
 - **The register read down:** of 544 live defects 349 were left, each set against the tree and ranked by the causes they
   share (DR-466).
 
