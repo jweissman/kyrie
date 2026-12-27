@@ -1189,6 +1189,9 @@ glossary's reading of the old script:
   Kind wardens_oath "the Wardens' oath-tablet" like old_glossary granting oath described "A slate tablet…".
 ```
 
+A kind like another has its weight, worth and uses, and does not stand for it: a key like the cell key opens no cell.
+An act asks for each kind that serves by name, `needing crowbar or oe_bar`.
+
 What it grants may be a skill of the catalog's or a capability the module declares itself (`Entity breath: capability
 "Breath under water".`; the Grand Tour's 9, which had written a rule on `holding` for its helm). A kind with nothing to
 wear it by (`is gear`, `is document`) brings what it grants to whoever carries it; one like a thing worn, while it is
