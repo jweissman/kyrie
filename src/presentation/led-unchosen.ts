@@ -92,10 +92,24 @@ export class LedUnchosen {
     let n = 0;
     for (let i = log.length - 1; by && n < this.after && i >= Math.max(0, log.length - this.reach); i--) {
       const at = by.get(i), came = log[i]!;
-      if (at && at.here !== here) { return false; }
+      if (at && at.here !== here) { break; }
       if (at?.shown.has(key) && !JourneyLeg.is(came) && (!this.talked(came) || this.turned(log, i, at))) { n++; }
     }
-    return n >= this.after;
+    return n >= this.after || (!!by && this.carried(by, log, key));
+  }
+  // Nor from place to place for ever: passed over by as many decisions running on the way through several places, it
+  // rests for as many, wherever they are made ("Resolve to get Lambert Pendle up", thirteen turns running about another
+  // town: OR-12182). What is said in a talk counts too: the row stood by each question put to Corin Lindsell.
+  private static carried(by: Map<number, Drawn>, log: readonly CampaignEvent[], key: string): boolean {
+    const at: string[] = [];
+    for (let i = log.length - 1, decisions = 0; i >= 0 && decisions < 2 * this.after - 1; i--) {
+      const page = by.get(i);
+      if (JourneyLeg.is(log[i]!)) { continue; }
+      decisions++;
+      if (page?.shown.has(key)) { at.push(page.here); } else { at.length = 0; }
+      if (at.length >= this.after && new Set(at).size > 1) { return true; }
+    }
+    return false;
   }
   // Seven successive offers at this place, followed by six decisions of respite. Count the rows actually
   // shown here, unlike run(), which carries a passed row across visits. Looking again spends no decision.
