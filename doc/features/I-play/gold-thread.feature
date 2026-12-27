@@ -966,11 +966,25 @@ Feature: Aims and the gold thread
 
   @OR-12641 @P2 @requirement
   Scenario: What a page promised holds until it is kept, whichever part of the game keeps it
+    Spec: test/promises-played.test.ts
+    In: an aim, over two rooms and back
+    Test: goes to its end and is carried home from there, what it becomes said as it does
     Wanted: Three promises broken in the blind outings were each made by one part of the game and broken by another, some
       presses later, where no spec looked. Acceptance: one kind of spec that plays from the promise to its keeping, in a
       fragment where a fragment will do. A bed paid for is offered at nightfall by that keeper and costs what was said.
       The weapon named at the making is the one worn, shown and struck with at the first blow. An aim followed over two
       rooms keeps its purpose, and a page come back to with nothing gained and no reason given is a failure | the owner
       passed on a review, 27 December (asks/2026-12-27-guidance-the-runtime-owns.md, DR-483)
-    Status: open (27 Dec)
+    Status: closed (27 Dec, promises-1227): one kind of spec, in fragments of a country, plays each from the promise to its
+      keeping. The bed is led to at nightfall, offered by that keeper and costs what was said. The weapon said at the making
+      is the one worn, shown and struck with at the first blow. The aim keeps its purpose over two rooms and is carried
+      home, and a page come back to with nothing gained and no reason given fails the spec
     When: M22-beta, Game
+
+  Scenario: A bed a keeper has promised is led to at nightfall, offered by them, and costs what was said
+    Spec: test/promises-played.test.ts
+    Test: is led to at nightfall, offered by them and costs what was said
+
+  Scenario: The weapon said at the making is the one worn, shown and struck with at the first blow
+    Spec: test/promises-played.test.ts
+    Test: is the one said at the making, worn, shown and struck with at the first blow

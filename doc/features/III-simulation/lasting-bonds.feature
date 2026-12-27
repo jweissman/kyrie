@@ -30,13 +30,26 @@ Feature: Relationships that outlive the situations that made them
 
   @OR-12640 @P2 @requirement
   Scenario: The bell is found, carried home and told, whoever carries it and whoever told of it
+    Spec: test/bell-come-home.test.ts
+    Test: is known at the door, answered for, hung, and spoken of again on a later day
     Wanted: The company comes home to Aiden with their mother's bell and is met as somebody who has it. Acceptance: one
       sequence, played from the press before the bell is found, in four ways, where it is the leader who carries it or
       a companion, and where the company has heard the tinker's account or never has. In each the way to Aiden is among
       the first page's rows at their door, what Aiden says names the bell and claims nothing the company was not told,
-      the bell leaves the hands that had it, and Aiden speaks of it again on a later day. Then the same is read by a
-      blind returner on the deployed build | the owner passed on a review, 27 December
-      (asks/2026-12-27-guidance-the-runtime-owns.md, DR-483); the second blind outing's findings, after OR-12603 and
-      OR-12604
+      the bell leaves the hands that had it, and Aiden speaks of it again on a later day | the owner passed on a review,
+      27 December (asks/2026-12-27-guidance-the-runtime-owns.md, DR-483); the second blind outing's findings, after
+      OR-12603 and OR-12604
+    Status: closed (27 Dec, promises-1227): played as one sequence in all four ways, the bell carried by the leader or by a
+      companion and the tinker's account heard or not: the way to the keeper's house is among the first page's rows at the
+      green, what is said there names the bell, and a tinker only where the company was told of one, the bell leaves the
+      hands that had it, and it is spoken of again on a later day. Its reading by a blind returner is OR-12647
+    When: M22-beta, Game
+
+  @OR-12647 @P2 @requirement
+  Scenario: A blind returner brings the bell home on the deployed build
+    Wanted: The bell's sequence is held by a spec, and no player has met it since it was mended. Acceptance: a blind
+      returner on the deployed build who has found the bell is led to Aiden with it, tells them, and says afterwards whose
+      it was and what became of it | the owner passed on a review, 27 December
+      (asks/2026-12-27-guidance-the-runtime-owns.md, DR-483), split from OR-12640
     Status: open (27 Dec)
     When: M22-beta, Game
