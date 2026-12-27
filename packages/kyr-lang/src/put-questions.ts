@@ -2,6 +2,7 @@ import { WorldReceipts } from './world-receipts';
 import type { Call, Change, Module, Predicate } from './module';
 
 type Action = Module['actions'][number];
+type Rule = NonNullable<Module['rules']>[number];
 
 // What someone asks of the company, and how it answers (the owner, 26 November: "enabling interlocutors to ask you
 // things, pose puzzles, let you make use of skill checks"; OR-165, OR-850). The language's lowering of a Topic's
@@ -106,7 +107,7 @@ export class PutQuestions {
   }
   // The question put, as the world's rule: when the company is speaking with them and it can be put. One at a time:
   // a second waits until the first is answered, and is put then.
-  private static rule(q: Action): NonNullable<Module['rules']>[number] {
+  private static rule(q: Action): Rule {
     const asks = PutQuestions.call(this.relation, q.speaker!, '?c'), done = this.bound(structuredClone(q.success));
     // What its words teach ("On discuss { Assert knows(actor, fact). }"), as a rule says so: says "…" teaches fact.
     const taught = q.report ? done.find(c => c.kind === 'assert' && c.call.name === 'knows' && c.call.args[0] === '?c')
@@ -117,10 +118,23 @@ export class PutQuestions {
       ...q.report ? { say: q.report } : {}, ...taught ? { teaches: taught.call.args[1]! } : {} };
   }
   // Who puts a question by a rule of the world's, if it is one (rule).
-  static putBy(rule: NonNullable<Module['rules']>[number]): string | undefined {
+  static putBy(rule: Rule): string | undefined {
     if (!rule.id.endsWith('_put') || rule.anchor !== 'near') { return undefined; }
     return rule.effects.some(e => e.kind === 'assert' && e.call.name === this.relation && e.call.args[0] === rule.place)
       ? rule.place : undefined;
+  }
+  // The questions put in a module's rules, by who puts them.
+  static by(rules: readonly Rule[]): Map<string, Rule[]> {
+    const of = new Map<string, Rule[]>();
+    for (const rule of rules) {
+      const who = this.putBy(rule);
+      if (who) { of.set(who, [...of.get(who) ?? [], rule]); }
+    }
+    return of;
+  }
+  // What it is to have spoken to somebody, which is when they put theirs.
+  static greeting(who: string, company: string): Change[] {
+    return ['addressed', 'acquainted'].map(name => ({ kind: 'assert', call: PutQuestions.call(name, who, company) }));
   }
   private static call(name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
   private static asks(speaker: string): Call { return PutQuestions.call(this.relation, speaker, 'actor'); }

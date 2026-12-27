@@ -70,7 +70,7 @@ describe('the missing bell', () => {
       const t = await Bell.start();
       await t.play(...Bell.found);
       expect(await Bell.said(t, "To Finnan's house"))
-        .toMatch(/'That was my mother's,' says Finnan, who has seen the bell in your pack\. 'A tinker went off with/);
+        .toMatch(/'That was my mother's,' says Finnan, seeing the bell\. 'A tinker went off with/);
       expect(Bell.note(t, 'A tinker went by')).toEqual(['reported', 'Finnan, herb-wife, told you']);
       expect(S.holds(t, 'bringsTheirs', 't__oak_innkeeper', 'party')).toBe(true);
       expect(await Bell.said(t, '^Talk to Finnan')).toMatch(/'Where was her bell\?'/);
@@ -81,7 +81,7 @@ describe('the missing bell', () => {
   it('told to the witness, has them own to it before the room, and make it good a day later', async () => {
     const t = await Bell.start();
     await t.play('To the green', ...Bell.told, ...Bell.found);
-    expect(await Bell.said(t, "To Finnan's house")).toMatch(/'So the tinker threw it away,' says Finnan, who has seen/);
+    expect(await Bell.said(t, "To Finnan's house")).toMatch(/'So the tinker threw it away,' says Finnan, seeing/);
     // Their mother's, it is not a thing they would buy; and not looked at, there is nothing to tell them.
     expect(Bell.offers(t, /^Sell|hand-bell to Finnan/)).toBe(false);
     expect(Bell.offers(t, /how the clapper was tied/)).toBe(false);

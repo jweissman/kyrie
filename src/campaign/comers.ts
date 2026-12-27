@@ -1,4 +1,4 @@
-import { ModuleWriter, PutQuestions, type World, type WorldRule, KyrObservations } from 'kyr-lang';
+import { ModuleWriter, PutQuestions, type World, KyrObservations } from 'kyr-lang';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
 
 // Whoever has a question for the company (PutQuestions) and is where it stands, and where that is.
@@ -11,17 +11,8 @@ export interface Asking { here?: string; who: ReadonlySet<string> }
 // anything to ask is their question's own condition: no script says that they are met. The company coming to them is
 // not their coming, and they are then spoken to as anyone is.
 export class Comers {
-  // The questions put in a module, by who puts them.
-  private static questions(rules: readonly WorldRule[]): Map<string, WorldRule[]> {
-    const of = new Map<string, WorldRule[]>();
-    for (const rule of rules) {
-      const who = PutQuestions.putBy(rule);
-      if (who) { of.set(who, [...of.get(who) ?? [], rule]); }
-    }
-    return of;
-  }
   static present(host: TickHost): Asking {
-    const { world, playerActor: player } = host, asking = this.questions(host.module.rules ?? []);
+    const { world, playerActor: player } = host, asking = PutQuestions.by(host.module.rules ?? []);
     const here = player && asking.size ? world.one('at', player) : undefined;
     return here ? { here, who: new Set([...asking.keys()].filter(who => world.one('at', who) === here)) }
       : { who: new Set() };
@@ -33,9 +24,8 @@ export class Comers {
     if (!player || !now.here || now.here !== before.here) { return now; }
     for (const who of now.who) {
       if (before.who.has(who) || !this.would(host.world, who, player)) { continue; }
-      const spoken = host.world.apply([{ kind: 'assert', call: ModuleWriter.call('addressed', who, player) },
-        { kind: 'assert', call: ModuleWriter.call('acquainted', who, player) }]);
-      const theirs = this.questions(host.module.rules ?? []).get(who)!
+      const spoken = host.world.apply(PutQuestions.greeting(who, player));
+      const theirs = PutQuestions.by(host.module.rules ?? []).get(who)!
         .filter(r => spoken.test(r.when, { '?c': player, '?s': now.here! }));
       // One it has not answered is asked still (RuleWords.asked), and nothing put again.
       if (!theirs.length && !this.holds(spoken, PutQuestions.relation, who, player)) { continue; }

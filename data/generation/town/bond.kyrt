@@ -197,6 +197,9 @@
   // Where to look is an aim, by the place's own name: a room of the deep below may be called the foot of the stair, and
   // a company told that went there twice and found nothing of her (OR-11210).
   Relation {t}_bell_sent(group).
+  // So it is an aim where Trader 2 sees the bell come home, and says whose it is and who is to have it: no aim held,
+  // the page had led the company to the store to sell it, with that just said (OR-12643).
+  Rule {t}_bell_shown when at({dealer}, {t}_taproom) and at(party, {t}_taproom) and not asleep({dealer}) and carries(party, {t}_shrine_bell) and not {t}_bell_sent(party) { Assert {t}_bell_sent(party). }
   Objective {t}_bell_find when {t}_bell_sent(party) and not {t}_shrine_bell_hung() and not {t}_bell_sold() and not carries(party, {t}_shrine_bell) toward {t}_shrine_bell "Search {{t}_ud} for {{dealer}}'s mother.".
   Objective {t}_bell_give when {t}_bell_sent(party) and carries(party, {t}_shrine_bell) toward {t}_priest "Take the shrine's bell to {{t}_priest}.".
   Topic {t}_saw_not with {dealer} "Say you did not look" answering {t}_saw when true {
