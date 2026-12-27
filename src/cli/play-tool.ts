@@ -212,7 +212,7 @@ export class PlayTool {
       return `${probe}: ${held.map(f => `(${f.args.join(', ')})`).join(' ') || 'none'}`;
     }
     // A measure is one by its name, `#` said or not: `hour clock` had ended in a stack trace (Tethys's papercut 11).
-    const bare = name.replace(/^#/, ''), { measures } = j.campaign.world.module;
+    const bare = name.replace(/^#/, ''), { measures } = j.campaign.module;
     const counted = bare !== name || measures.some(m => m.name === bare || m.name.endsWith(`__${bare}`));
     return `${probe}: ${counted ? j.measure(bare, ...args) : j.holds(bare, ...args) ? 'yes' : 'no'}`;
   }
