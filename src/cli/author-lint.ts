@@ -18,9 +18,16 @@ export class AuthorLint {
     this.greetings(lint); this.lowered(lint); this.walkers(lint); this.placesAt(lint); this.aliases(lint);
     this.goods(lint); this.unbound(lint); this.scenery(lint); this.untried(lint); this.latched(lint);
     this.nearWay(lint); this.unheard(lint); this.untied(lint); this.neverThere(lint); this.unpaid(lint);
-    this.everywhere(lint); this.situations(lint);
+    this.everywhere(lint); this.situations(lint); this.pitch(lint);
     this.inert(lint); CompanionAudit.run(lint);
     if (lint.module.entities.some(e => e.type === 'ending')) { this.opening(lint); this.growth(lint); }
+  }
+  // A campaign whose pitch is the words `bin/kyrie new` gave it.
+  static pitch(lint: CampaignLint) {
+    if (LintSource.pitchIsBlank(lint.path)) {
+      lint.add('warning', 'pitch', `its pitch is still the template's own ("${LintSource.blankPitch}"): say in two or `
+        + 'three sentences what is happening there and to whom');
+    }
   }
   // A Situation with no turn, no core, or an incident nothing can resolve (AU-55's first check, see Situations.lint).
   static situations(lint: CampaignLint) {

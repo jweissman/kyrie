@@ -12,6 +12,7 @@ import { Adventures, type Home } from './new-home';
 import { Characters } from './new-character';
 import { Sites } from './new-site';
 import { AdventureNames } from './adventure-names';
+import { LintSource } from './lint-source';
 
 export class NewTool {
   // The scaffold's test company's one member: a name that is plainly no one's, never written into an adventure.
@@ -45,7 +46,7 @@ export class NewTool {
       [`data/adventures/${id}/placed.json`]: json({ ...module, source: ['site.kyr', 'placed.kyr'], imports: ['party'],
         roles: { party: { type: 'group' } } }),
       [`data/campaigns/${id}.campaign.json`]: json({ version: 1, name: title,
-        pitch: { heading: title, text: 'What is asked, and why it matters.' },
+        pitch: { heading: title, text: LintSource.blankPitch },
         modules: [{ id, bundle: `../adventures/${id}/module.json` }],
         // A test company for playing the adventure alone (bin/kyrie play), named as what it is, so that no author
         // takes it for a character to write for (AU-22, M19-75: "Elen gains …"); a player's own company is the world's.
