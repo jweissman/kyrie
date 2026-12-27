@@ -24,12 +24,13 @@
 // out after an elk at first light. The room is made over one of three ways, kept; the hunt is a morning in the woods,
 // for a haunch smoked into rations.
 --- house antlers
+>> comes ranger
   Relation {t}_ant_asked(group). Relation {t}_ant_hunted(group). Measure {t}_ant_day(group).
   Entity {t}_ant_racks: fact "Every rack of antlers in the house was taken by Oswy Hart, who hunts for it.".
   Entity {t}_ant_room_known: fact "Oswy Hart has a bare room over the taproom to make over, and no antlers allowed in it.".
   Observe {t}_ant_hung at {t}_taproom as fixture when true "Antlers hang on every wall here: sconces made of them, hooks made of them, a chandelier of them over the fire." teaches {t}_ant_racks.
   Person {t}_ant_oswy "Oswy Hart" at {t}_taproom {
-    Role "a big, soft-spoken hunter who brings the house its venison". Ancestry human. Level 2. Peaceable. Manner cheerful. Pronouns he.
+    Role "a big hunter, soft-spoken, who brings the house its venison". Ancestry human. Calling ranger. Level 2. Peaceable. Manner cheerful. Pronouns he.
     Greets "'Mind the chandelier!' says Oswy Hart. 'It catches hats.'".
     Greets "'Still standing,' says Oswy Hart of the ceiling." when state({t}_ant_room, lodge).
     Greets "'She sleeps up there now,' says Oswy Hart. 'Says it is the only room fit to sleep in.'" when state({t}_ant_room, greenwood).
@@ -39,11 +40,18 @@
     Says "'The missus says not another pair of antlers,' says Oswy Hart. 'She says the first one is one thing. The seventeenth isn't delighting nobody.'".
     On discuss { Assert {t}_ant_asked(actor). Assert knows(actor, {t}_ant_room_known). Set {t}_ant_day(actor) to day(clock) + 1. }
   }
-  Topic {t}_ant_missus with {t}_ant_oswy "Ask Oswy Hart about the missus" when {t}_ant_asked(actor) once {
+  Topic {t}_ant_missus with {t}_ant_oswy "Ask Oswy Hart about the missus" when {t}_ant_asked(actor) and not travelsWith({t}_ant_oswy, actor) once {
     Says "'Bet's upstairs, counting antlers,' says Oswy Hart. 'Go up and help her make the room over, will you? She'll like you better than me.'".
   }
-  Topic {t}_ant_hunt with {t}_ant_oswy "Ask Oswy Hart what he hunts" when {t}_ant_asked(actor) once {
+  Topic {t}_ant_hunt with {t}_ant_oswy "Ask Oswy Hart what he hunts" when {t}_ant_asked(actor) and not travelsWith({t}_ant_oswy, actor) once {
     Says "'Elk!' says Oswy Hart. 'A bull up the ride, with a rack like a hay-rake. Come by at dawn tomorrow, and I'll not bring the head home.'".
+  }
+  // And he would come along, for what the house goes without while he is away (OR-12618); gone, there is no hunting the
+  // elk with him from the taproom, nor sending anybody up to Bet.
+  Initially Set hire({t}_ant_oswy) to 8.
+  Topic {t}_ant_join with {t}_ant_oswy "Ask Oswy Hart whether he would come along" when {t}_ant_asked(actor) and not willing({t}_ant_oswy, actor) and not travelsWith({t}_ant_oswy, actor) once {
+    Says "'Bet says a week without me is a week without antlers,' says Oswy Hart. 'Eight coin for the house while I'm gone, and I'll fetch my bow.'".
+    On discuss { Assert willing({t}_ant_oswy, actor). }
   }
   Place {t}_ant_upstairs "the bare room over the taproom" is room within {t} indoors.
   Passage {t}_ant_stair "the stair behind the settle" is stair between {t}_taproom and {t}_ant_upstairs hidden until {t}_ant_room_known.
@@ -70,7 +78,7 @@
   // morning, so the hunt is asked of him there between first light and late morning (no rule moves him: asked of the
   // golden walk's every turn, it read the clock again on each).
   Action {t}_ant_stalk(actor: group, site: place) "Go after the elk with Oswy Hart" {
-    Requires able(actor) and at(actor, site) and at({t}_ant_oswy, site) and {t}_ant_asked(actor) and not {t}_ant_hunted(actor)
+    Requires able(actor) and at(actor, site) and at({t}_ant_oswy, site) and {t}_ant_asked(actor) and not {t}_ant_hunted(actor) and not travelsWith({t}_ant_oswy, actor)
       and {t}_ant_day(actor) >= 1 and day(clock) >= {t}_ant_day(actor) and hour(clock) >= 5 and hour(clock) < 11.
     Time 3 hours.
     Resolve check(actor, woodcraft, dc_fair).
@@ -350,6 +358,7 @@
 // apprentice works on behind the shutters to finish his last clock, promised to the shrine. A wheel short, its teeth
 // are worked out with her, and the clock goes up over the shrine's door, where the town keeps it.
 --- door clock
+>> comes thief
   Relation {t}_ck_asked(group).
   Entity {t}_ck_heard: fact "A shop off the green has been shut since the winter, but it is ticking.".
   Observe {t}_ck_ticking at {t}_green as sign by sound when not state({t}_ck_clock, hung) "Across the way a shuttered shop is ticking." teaches {t}_ck_heard.
@@ -357,7 +366,7 @@
   Passage {t}_ck_door "the shuttered door" is door between {t}_green and {t}_ck_shop hidden until {t}_ck_heard.
   Observe {t}_ck_shop_scene at {t}_ck_shop as fixture when true "Clocks cover every wall, all stopped but one. On the bench a great clock lies open, its wheels in rows on a cloth.".
   Person {t}_ck_ada "Ada Tench" at {t}_ck_shop {
-    Role "the dead clockmaker's apprentice, sixteen, with oil to her elbows". Ancestry human. Level 1. Peaceable. Manner proud. Pronouns she.
+    Role "the dead clockmaker's apprentice, sixteen, with oil to her elbows". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns she.
     Greets "'Shut that! The draught gets in the springs,' says Ada Tench.".
     Greets "'Hear it?' says Ada Tench, and points out of the door. 'Every hour, to the minute.'" when state({t}_ck_clock, hung).
   }
@@ -368,6 +377,12 @@
   Topic {t}_ck_ask with {t}_ck_ada "Ask Ada Tench about the clock on the bench" when knows(actor, {t}_ck_heard) once {
     Says "'His last, promised to the shrine,' says Ada Tench. 'A wheel is missing, and I can't work out its teeth.'".
     On discuss { Assert {t}_ck_asked(actor). }
+  }
+  // The clock hung, there is nothing to keep her at the bench, and she has a trade that opens things (OR-12618).
+  Initially Set hire({t}_ck_ada) to 6.
+  Topic {t}_ck_join with {t}_ck_ada "Ask Ada Tench what she will do now" when state({t}_ck_clock, hung) and not willing({t}_ck_ada, actor) and not travelsWith({t}_ck_ada, actor) once {
+    Says "'He taught me locks before clocks,' says Ada Tench. 'Six coin for the rent of the shop, and I'll come.'".
+    On discuss { Assert willing({t}_ck_ada, actor). }
   }
   Action {t}_ck_count(actor: group, site: place) "Work out the missing wheel's teeth with Ada Tench" {
     Requires able(actor) and at(actor, site) and at({t}_ck_ada, site) and {t}_ck_asked(actor) and state({t}_ck_clock, unfinished).

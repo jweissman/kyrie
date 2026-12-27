@@ -11,8 +11,8 @@ import { Gauntlet } from './support/gauntlet';
 // Second Sight ready), and her first fight on the route is the corn-store's two rats at Gatesend. Fought there 200
 // times, the same seeds each time, in the light, by the game's own tactics, from where she and they stand at the
 // start: alone she wins 176 (88 %), her spells cast where they fell surer than her staff (OR-208: she had swung it,
-// spell and blow scoring alike before the slot, and won 110, 55 %); with Gesk, the lizardfolk warrior hired in
-// Gatesend's guest-hall for 6 of her 7 coin, all 200 (test/weir-hire walks to him). The SRD's body (28
+// spell and blow scoring alike before the slot, and won 110, 55 %); with Gesk, the warrior hired in Gatesend's
+// guest-hall for 6 of her 7 coin, all 200 (test/weir-hire walks to him). The SRD's body (28
 // December, OR-10654: 3 hit points, where she had 4) brings her alone to 157 (78.5 %). The figures are pinned within a
 // few points, so that a change to her, to the rats or to the rules that moves them is seen.
 const rats = 'region__s4_u_rats', trials = 200;

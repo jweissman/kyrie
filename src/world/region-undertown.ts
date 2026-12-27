@@ -121,6 +121,11 @@ export class RegionUndertown {
   private static chosen(region: Region, s: Settlement, fix = StrategicAtlas.fix(region, 'undertown')): KyrSection[] {
     return KyrTemplates.choose(this.template, `${RegionKey.of(region)}:${s.id}:undertown`, this.lives(region), fix);
   }
+  // The calling of the hand on the green, who would come along, where the town has one (TownHires counts them first).
+  static handed(region: Region, s: Settlement): string[] {
+    const lines = this.chosen(region, s).filter(x => x.group === 'hand').flatMap(x => x.lines);
+    return lines.flatMap(l => /\bCalling (\w+)\./.exec(l)?.[1] ?? []);
+  }
   // Which of these rooms the town's troubles have under it, by their own names, read from the troubles drawn: no line
   // is written (OR-7850: the town's whole undertown, its deep place with it, had been written to be searched).
   static rooms(region: Region, s: Settlement, names: readonly string[]): string[] {
@@ -265,8 +270,7 @@ export class RegionUndertown {
     const t = s.id, key = `${RegionKey.of(region)}:${t}:tally`, { layout } = at.plan;
     const lost = this.named(`${key}:lost`, StoryPeople.country(region));
     const party = this.named(`${key}:overdue`, [...StoryPeople.country(region), lost.handhe, lost.handshe]);
-    // (Human, as the names drawn for them are.)
-    const folk = 'human';
+    const { folk } = RegionRecruits;
     return TownTally.lines({ t, town: s.name, key, site: at.site.name, wooded: at.wooded,
       ...at.wooded ? { witness: ReferenceSettlement.archetype(region).words.witness } : {}, keeper: `${t}_innkeeper`,
       keeperName: s.innkeeper, house: this.board(region, s)!,
@@ -314,7 +318,9 @@ export class RegionUndertown {
         ...Object.values(this.hand(region, s.id))]), reserved: region.reserved });
     const calling = RegionRecruits.fighting(ancestry);
     const values = { ...at.deep, w: at.w, site: at.site, name, he: pronoun, his: pronoun === 'she' ? 'her' : 'his',
-      him: pronoun === 'she' ? 'her' : 'him', calling, fee: '6', town: s.name, folk: ancestry, t: s.id };
+      him: pronoun === 'she' ? 'her' : 'him', calling, fee: '6', town: s.name, t: s.id,
+      // Named among their own people; and of the people who are hired.
+      folk: RegionRecruits.folk };
     return KyrTemplates.choose(this.ledge, key, values)
       .flatMap(x => KyrTemplates.declared(x.lines, values, 'undertown below'));
   }

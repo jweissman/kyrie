@@ -7,7 +7,8 @@ import { Origins } from './origins';
 import { StockOpenings } from './stock-openings';
 import { Career } from './career';
 import { FirstAims } from './first-aims';
-import { RegionRecruits } from './region-recruits';
+import { RegionRecruits, type Looking } from './region-recruits';
+import { TownHires } from './town-hires';
 import { OldTies } from './old-ties';
 import { Standings } from './standings';
 import { ReferenceSettlement } from './reference-settlement';
@@ -57,7 +58,8 @@ export class WorldStart {
       ...aims ? [aims] : [], ...standing, ...told && at.party.length === 1 ? OldTies.modules(at.region, home,
         { member: at.party[0], root: at.root, files: at.files }) : []);
     if (!written || at.party.length === 1) { this.arrival(at.region, { size: at.party.length, contacts: at.contacts,
-      start: told?.start.place }, at); }
+      start: told?.start.place, calling: at.party[0]?.classId,
+      another: home && at.party.length === 1 ? TownHires.other(at.region, home, told?.start.place) : undefined }, at); }
     return told;
   }
   // The protagonist as their standing outfits them, and the coin the company sets out with (Standings).
@@ -66,7 +68,9 @@ export class WorldStart {
     return Standings.started(told, member);
   }
   // Why the company came, written as a module of its own (see RegionRecruits.arrival).
-  private static arrival(region: Region, company: { size: number; contacts: Contact[]; start?: string },
+  private static arrival(region: Region,
+    company: { size: number; contacts: Contact[]; start?: string; another?: Looking | undefined;
+      calling?: string | undefined },
     at: { files: Record<string, string>; root: string; modules: BundleRequest[] }) {
     const arrival = RegionRecruits.arrival(region, company);
     if (!arrival) { return; }

@@ -57,6 +57,10 @@ export class KyrTemplates {
     const [first, more] = all;
     return more ? { ...first!, lines: all.flatMap(s => s.lines), said: all.flatMap(s => s.said) } : first!;
   }
+  // What some sections say of themselves under one word (">> comes ranger": comes), each with the word taken off.
+  static said(sections: readonly KyrSection[], word: string): string[] {
+    return sections.flatMap(x => x.said).filter(l => l.startsWith(`${word} `)).map(l => l.slice(word.length + 1));
+  }
   // Lines with their placeholders filled; a brace round anything not a value given is left for Kyr. A value is made
   // safe to stand in a Kyr string; "{!name}" puts a value in as it is, a piece of Kyr the generator wrote (a
   // likeness, what someone sells), outside any string.

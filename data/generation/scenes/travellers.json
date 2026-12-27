@@ -1,5 +1,5 @@
 {
-  "about": "The travellers at a generated country's inns who would go along with a company (src/world/region-recruits.ts): each settlement's traveller follows one of these callings, which is a class (a drover can fight, a pilgrim pray, a tinker open locks), and says what brings them there when asked; near: the classes one turns to whose people cannot take the calling's own (a halfling scholar a bard, not a warrior: PT-13); passing: what one with no calling here says; hire: what the company knows of the inn's traveller from the first ({town}, {one}: the traveller, or 'a traveller'; {country}); hiring: what the innkeeper says while the traveller waits ({traveller} and {keeper} are the world's names for them).",
+  "about": "The travellers at a generated country's inns who would go along with a company (src/world/region-recruits.ts): each settlement's traveller follows one of these callings, which is a class (a drover can fight, a pilgrim pray, a tinker open locks), and says what brings them there when asked; near: the classes one turns to whose own people could not take the calling's (a halfling scholar a bard, not a warrior: PT-13), though whoever is for hire is human now (DR-487); passing: what one with no calling here says; hire: what the company knows from the first of one looking for work ({where} they are, {town}, {one}: who they are, or 'a traveller'; {country}): the inn's traveller, or, where that one is of the lone protagonist's own calling, another of the town's (src/world/town-hires.ts); where: how the places they may be are said ({merchant}'s {shop}); hiring: what the innkeeper says while the traveller waits, and hiringat, where another waits elsewhere ({traveller}, {another} and {keeper} are the world's names for them).",
   "callings": {
     "drover": {
       "class": "warrior",
@@ -44,6 +44,18 @@
     "mason": {
       "class": "warrior",
       "brings": "Walls. There is always somebody whose wall has fallen down, and they always want it by market day."
+    },
+    "caravan guide": {
+      "class": "ranger",
+      "brings": "The caravan went on without me while I was sick. I would have done the same."
+    },
+    "salt-carrier": {
+      "class": "warrior",
+      "brings": "Nine days' walk with salt on my back, and the price fell on the eighth."
+    },
+    "water-diviner": {
+      "class": "mystic",
+      "brings": "I found them water in the spring. It is bitter, and they blame me."
     }
   },
   "near": {
@@ -76,6 +88,8 @@
     ]
   },
   "passing": "Passing through, like everyone.",
-  "hire": "At the inn at {town}, {one} is looking for work, and would come with you for a few coins and their keep; the inns of {country}'s other towns have others.",
-  "hiring": "{keeper}{house} points out {traveller}. 'That one is looking for work.'"
+  "where": { "inn": "the inn", "shrine": "the shrine", "shop": "{merchant}'s {shop}" },
+  "hire": "At {where} at {town}, {one} is looking for work, and would come with you for a few coins and their keep; the inns of {country}'s other towns have others.",
+  "hiring": "{keeper}{house} points out {traveller}. 'That one is looking for work.'",
+  "hiringat": "{keeper}{house} nods toward the door. '{another}, at {where}. That one is looking for work.'"
 }

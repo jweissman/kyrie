@@ -404,11 +404,39 @@ Feature: Companions and hirelings
     Status: open (25 Dec)
     When: M22-gamma, Game
 
-  @OR-12618 @P1 @requirement
-  Scenario: Somebody of each calling can be hired in the town a life begins in
-    Wanted: "It would also be nice to make sure there's a recruitable character of each class in the starting town." Acceptance: over ten worlds the first town has at least one who would come along of each of the eight callings that go adventuring, those already there counted first, each a human a sitter is painted for, found where such a one would be and with a reason of their own; the town's first page says no more than it did, and what each asks is within what a first errand pays | the owner, 27 December (asks/2026-12-27-the-company-from-the-sitters.md, DR-487)
-    Status: open (27 Dec)
-    When: M22-beta, World
+  @OR-12618
+  Scenario: Somebody of each calling can be hired in the town a life begins in (OR-12618)
+    Spec: test/small/town-hires.test.ts
+    In: the hires of a first town
+    Test: are, with those already there, one of each calling that goes adventuring
+    Status: closed (27 Dec, hires-1227). Before, over ten worlds (a1, thorn, kite, mere, cov11, wren, s0, s1, s4, s22), no
+      first town had a monk or a mystic who would come, and none of the four of the reference game's kind a mage, a thief
+      or a ranger. Now each of the ten has one at the least of each of the eight. Those already there are counted first:
+      the inn's traveller, the hand on the green, Isaure, Wystan and Anselm where a town has them, and, in the reference
+      game's kind, the priest, a cleric in every one of them now, with Oswy Hart (a ranger, for eight coin) or Ada Tench
+      (a thief, for six, once her master's clock is hung), who had been there and could not be asked. Four to six are
+      written for what is left, each with a reason of their own (data/generation/scenes/travellers.kyrt): at the shrine,
+      the store, the drill-yard, the old stones or the edge of the wild, never at the inn nor in the room the life begins
+      in, whichever of a country's towns that is; they ask six or seven coin, where a first errand pays six to eight.
+      Whoever a drawn country has for hire is human, as every sitter is. The town's first page tells of nobody new, and
+      no way is marked for them until the company has been where they stand; but one who comes alone, of the inn's
+      traveller's own calling, is told of one of another calling in place of the traveller, by name, and the way there is
+      marked
+
+  Scenario: Each who can be hired in a first town is in the country's own Kyr, human, for what a first errand pays (OR-12618)
+    Spec: test/small/town-hires.test.ts
+    In: the hires of a first town
+    Test: are each somebody the town's own Kyr has, of the people the sitters are of, for what a first errand pays
+
+  Scenario: Each who can be hired in a first town has a sitter painted for them (OR-12618)
+    Spec: test/small/town-hires.test.ts
+    In: the hires of a first town
+    Test: are each somebody a sitter is painted for, as is the traveller of any trade
+
+  Scenario: One of a first town's hires is told of, met where they are, asked why, and joins for what they ask (OR-12618)
+    Spec: test/alone-told.test.ts
+    In: one who comes alone
+    Test: of the calling of the one at the inn is told of another in the town, who says why they would come, and joins
 
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way

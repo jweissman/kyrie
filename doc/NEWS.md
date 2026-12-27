@@ -302,6 +302,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **A band you beat may have somebody behind it.** The footpads of most countries answer to a society, a family or an
   unpaid regiment. Something on the dead says so, any innkeeper can tell you whose they were, and a day or two later three
   people meet you on the road with a price. Pay, talk, lie or fight, or settle it with their head at home (OR-12576).
+- **One of each calling to take on, in the town a life begins in.** A monk, a mystic and whoever else the town had
+  nobody of can be found there, each where such a one would be, with a reason to come and a price a first errand pays.
+  One who comes alone is told of somebody of another calling than their own. Whoever is for hire is human, as the
+  sitters are (OR-12618, DR-487).
 
 ## Next to land
 

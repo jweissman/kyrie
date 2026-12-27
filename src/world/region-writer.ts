@@ -21,6 +21,7 @@ import { ReferenceSettlement } from './reference-settlement';
 import { FirstAims } from './first-aims';
 import { RegionOutskirts } from './region-outskirts';
 import { RegionPractitioners } from './region-practitioners';
+import { TownHires } from './town-hires';
 import { RegionPleasures } from './region-pleasures';
 import { RegionWaterside } from './region-waterside';
 import { RegionAfoot } from './region-afoot';
@@ -342,7 +343,9 @@ export class RegionWriter {
       ...region.settlements.flatMap(t => RegionEncounters.lines(region, t)),
       // And what its inns keep shut (the shops' and the shrines' are the country's: CountryLines).
       ...region.settlements.flatMap(t => RegionShut.inn(region, t, home)),
-      ...RegionTies.lines(region), ...RegionThreads.lines(region), ...RegionMarket.letters(region));
+      ...RegionTies.lines(region), ...RegionThreads.lines(region), ...RegionMarket.letters(region),
+      // And one of each calling who would come along, where the town has nobody of it already (DR-487; TownHires).
+      ...TownHires.lines(region, home, company.start?.place));
     lines.push(...this.told('company', { name: company.size > 1 ? 'Your company' : 'You', size: `${company.size}`,
       at: company.start ? StockOpenings.place(company.start) : `${region.settlements[0]!.id}_green`,
       coin: `${company.coin ?? 12}` }));
@@ -428,7 +431,8 @@ export class RegionWriter {
   private static companyIds(region: Region, company?: Company): string[] {
     const approach = company?.start?.approach;
     return [...approach ? [`${approach.settlement}_approach`] : [], ...this.notice(region, company),
-      ...this.workings(region, company), ...StockOpenings.ids(company?.start?.opening)];
+      ...this.workings(region, company), ...StockOpenings.ids(company?.start?.opening),
+      ...company ? TownHires.ids(region, RegionPractitioners.home(region, company), company.start?.place) : []];
   }
   // The fact of the woods' deep's second door, its vent's head (RegionUndertown.vent), where it has one.
   private static vented(region: Region, s: Settlement): string[] {

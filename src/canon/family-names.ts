@@ -58,6 +58,15 @@ export class FamilyNames {
     }
     return out;
   }
+  // Somebody come to a town for work (its hires: TownHires), by their key and as they present: a given name of the
+  // incomers' own list, which none here is drawn from, so that nobody drawn apart from the country's names (a story's
+  // cast) is called otherwise for their coming; and a family name nobody here has, for they are kin to nobody.
+  static incomer(at: { key: string; as: 'she' | 'he'; taken: Iterable<string> }): string {
+    const names = [...at.taken].map(n => n.split(' '));
+    const held = new Set(names.map(n => n[0]!)), kin = new Set(names.map(n => n.at(-1)!));
+    return `${this.pick(naming.incomers[at.as], `${at.key}|given`, new Set(), held)} ${
+      this.pick(this.families.human!, `${at.key}|family`, new Set(), kin)}`;
+  }
   // A people's given names as they present, those its settled folk have first; one who is neither, anyone's first.
   static names(people: string, as: As): string[] {
     const own = this.given[people] ?? this.given.human!, more = this.more[people] ?? this.more.human!;

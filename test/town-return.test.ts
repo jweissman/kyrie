@@ -38,11 +38,14 @@ describe('back in town with what was won', () => {
   // hundred and twenty-five coin for it. Following the page she had come home with it four times and gone out with it
   // four times, ten coin in her purse, for nothing led to the counter. The rule by itself, and the row that says what a
   // find brings: test/small/home-with-a-find. Here the innkeeper has since asked for that very stone, at its whole
-  // worth, before it was found: led to her for a bed, the company sells it there and not to the dealer.
+  // worth, before it was found: led to her for a bed, the company sells it there and not to the dealer. Whoever the
+  // town has for hire at its counters (OR-12618) she leaves where they are: with Joyce Hayward along from the first
+  // day, she never goes back to the spring-head for the stone, and brings nothing home.
   it('leads to whoever buys a find brought home, before the company leaves the town again (OR-12210)', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'kite', '--as', 'human/warrior/Wenna',
       '--opening', StockOpenings.none, '--origin', 'wanderer']));
-    const c = journey.session.campaign, h = new HonestPlayer(journey.session), led: string[] = [];
+    const c = journey.session.campaign, h = new HonestPlayer(journey.session, /region__s1_hire_/);
+    const led: string[] = [];
     h.perks = true;
     const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
     const gem = () => c.world.relatedTo('memberOf', 'party').some(m => c.world.relatedTo('ownedItem', m.args[0]!)

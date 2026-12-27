@@ -2,7 +2,7 @@ Module dryfleet "The Sea Is Late" {
   Relation hesperBelieves(group). Relation samphireMoved(group). Relation samphireWarned(group). Relation philomelWarned(group).
   Relation philomelOffers(group). Relation skellowOpen(group). Relation skellowCool(group). Relation skellowAgreed(group).
   Relation pleasanceBallasted(group). Relation orloWarned(group). Relation recordRun(group). Relation windUp(group).
-  Relation returned(group). Relation pearled(group).
+  Relation returned(group). Relation returnGiven(group). Relation pearled(group).
   Measure proofTold(). Measure masqueLine().
   Discovery weep_known "The harbour at Landfall has begun to weep: the mud at the foot of the slipway is wet with brine.".
   Discovery gulls_known "Gulls have come back to the Tern Light, for the first time in nineteen years.".

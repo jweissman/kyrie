@@ -528,6 +528,10 @@ or template, `bin/kyrie lint <file>.kyrt` (it tells a line that is not Kyr where
 zzqqxx` to see it offered (an unmatched label lists every choice). `bin/kyrie deem browse|sample|compare` is the Deem
 workbench.
 
+**Who can be hired in a first town** (DR-487). `data/generation/scenes/travellers.kyrt` holds somebody of each calling,
+written only where the town has nobody of it. A person of the town who would come along says so in their own section
+(`>> comes ranger`), and is counted first.
+
 **Story-shapes** (DR-396). The choice an adventure turned on, taken out of it as a library situation whose people and
 places are roles, can be met anywhere. A first town may draw one (the `shape` group of
 `data/generation/town/uneasy.kyrt`), and the land grows them:

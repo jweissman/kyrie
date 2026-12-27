@@ -54,20 +54,24 @@ EVENT ret_town_unbelieved when returnOn() and not returned(party) and inTown() a
 (returned)
 ---
 // ── The Players give the Return ─────────────────────────────────────────────────────────────────────────────────
-EVENT line_none once when returned(party) and not exposed() and pleasanceBallasted(party) and philomelWarned(party) and masqueLine() == 0
-*Across the water the Players give the Return, nineteen hundred couplets in four minutes, at the speed of the sea. Then they reach the blank page. A silence. Then, from the pit, someone starts applauding, and it spreads.*
+EVENT line_return once when returned(party) and not exposed() and pleasanceBallasted(party) and philomelWarned(party)
+*Across the water the Players give the Return, nineteen hundred couplets in four minutes, at the speed of the sea.*
+(Assert returnGiven(party).)
 ---
-EVENT line_thanks once when returned(party) and not exposed() and pleasanceBallasted(party) and philomelWarned(party) and masqueLine() == 1
-*Across the water the Players give the Return, nineteen hundred couplets in four minutes, at the speed of the sea. The last line comes out clean and small, in one voice, across the whole dark sea: 'Thank you.'*
+EVENT line_none once when returnGiven(party) and masqueLine() == 0
+*Then they reach the blank page. A silence. Then, from the pit, someone starts applauding, and it spreads.*
 ---
-EVENT line_sorry once when returned(party) and not exposed() and pleasanceBallasted(party) and philomelWarned(party) and masqueLine() == 2
-*Across the water the Players give the Return, nineteen hundred couplets in four minutes, at the speed of the sea. The last line is only a murmur of ten boys and a Chorus of Fishwives: 'Sorry it took so long.' Nobody on the whole flat seems to be able to answer it.*
+EVENT line_thanks once when returnGiven(party) and masqueLine() == 1
+*The last line comes out clean and small, in one voice, across the whole dark sea: 'Thank you.'*
 ---
-EVENT line_late once when returned(party) and not exposed() and pleasanceBallasted(party) and philomelWarned(party) and masqueLine() == 3
-*Across the water the Players give the Return, nineteen hundred couplets in four minutes, at the speed of the sea. The last line is shouted: ten boys, four fishwives and nine salvagers in the pit: 'YOU'RE LATE!' It carries the whole way to Landfall, and the sea, which has no sense of humour, goes on coming.*
+EVENT line_sorry once when returnGiven(party) and masqueLine() == 2
+*The last line is only a murmur of ten boys and a Chorus of Fishwives: 'Sorry it took so long.' Nobody on the whole flat seems to be able to answer it.*
 ---
-EVENT line_silent once when returned(party) and not exposed() and pleasanceBallasted(party) and philomelWarned(party) and masqueLine() == 4
-*Across the water the Players give the Return, nineteen hundred couplets in four minutes, at the speed of the sea. At the last line the voices stop. One by one the Chorus goes quiet, and the boys put their hands down, and there is only the water, speaking for itself.*
+EVENT line_late once when returnGiven(party) and masqueLine() == 3
+*The last line is shouted: ten boys, four fishwives and nine salvagers in the pit: 'YOU'RE LATE!' It carries the whole way to Landfall, and the sea, which has no sense of humour, goes on coming.*
+---
+EVENT line_silent once when returnGiven(party) and masqueLine() == 4
+*At the last line the voices stop. One by one the Chorus goes quiet, and the boys put their hands down, and there is only the water, speaking for itself.*
 ---
 EVENT line_unwarned once when returned(party) and not exposed() and pleasanceBallasted(party) and not philomelWarned(party)
 *Across the water a barge goes up level, with her lamps unlit and her Players still at supper, and a boy's voice shouts 'It's the SEA' as if the ship were doing it on purpose.*

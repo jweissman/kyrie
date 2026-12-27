@@ -19,3 +19,8 @@ TOROLD. None of us has. Two hundred years I've watched men go down, and got up b
 TOROLD. Is this what it's like for you? Down there? All the time?
 *You tell him yes. He nods slowly.*
 TOROLD (he says). Then I don't know how you stand it. Or how you'd stand it any other way.
+---
+// However he was brought down (funeral.kyr: with Jory Whitlock, or alone).
+EVENT larum_buries when buriedLarum(torold) and not larumRung(torold)
+*In Larum the parson will not have him, and Bet Garside tells the parson what she thinks of that in front of the whole street, and they dig him a grave in the corner of the churchyard by the wall. At the Hour the parson rings the Mending Bell, three times, for him, and it goes up the Pass into the cloud; and somewhere at the top, at the edge of the snow, a man in blackened mail who cannot come down is listening.*
+(Assert larumRung(torold).)
