@@ -100,6 +100,8 @@ describe('the caches of what was parsed', () => {
   it('weigh a file\'s parse by its text, with values beside it or none', () => {
     ParseCache.store = undefined;
     const parses = (ModuleBundle as unknown as Open).parses as Cache<string, unknown>, context = VocabularyContext.none;
+    // Emptied first: with the budget spent by the specs before it, what is added lets something older go.
+    parses.clear();
     const weighed = (text: string, json?: string) => {
       const was = parses.bytes;
       ModuleBundle.parsed(context.fork(), { path: 'a.kyr', text }, json ? new FileValues(json) : undefined);
