@@ -28,8 +28,9 @@ export class HexGlance {
     return <HexGlance.Land key={hex.drawn.id} app={app} hex={hex} region={region} face={face} />;
   }
   // Its room kept as the aside opens, until the engine has laid it (HexHeld), so that nothing under it moves.
-  static Awaited({ told }: { told: boolean }) {
-    return <figure className={`aside-hex awaited${told ? ' told' : ''}`} aria-hidden="true" />;
+  // mapped: with the line under its name that opens the map, where the company has it (OR-12274).
+  static Awaited({ told, mapped }: { told: boolean; mapped: boolean }) {
+    return <figure className={`aside-hex awaited${told ? ' told' : ''}${mapped ? ' mapped' : ''}`} aria-hidden="true" />;
   }
   private static Name({ app, hex, words }: { app: ReaderApp; hex: AsideHex; words: (s: string) => string }) {
     const name = <span className="aside-hex-name">{words(hex.name)}</span>;
