@@ -71,7 +71,7 @@ export interface Act {
   spends?: number;
   // How its try looks to whoever would make it (ChoiceWording.odds).
   looks?: string;
-  // Who of the company would make it, where it is not the one who plays (ChoiceWording.hand).
+  // Who of the company would make it, by their id, where it is not the one who plays (ChoiceWording.hand).
   hand?: string;
   // Whether, failed, it cannot be tried again (ChoiceWording.closes).
   final?: true;

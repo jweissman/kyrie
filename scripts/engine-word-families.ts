@@ -94,6 +94,7 @@ export class EngineWordFamilies {
     ['src/presentation/glance-lines.ts', /at\.told\.includes/, 'id-lists'],
     ['src/presentation/glance.ts', /travel:/, 'requests'],
     ['src/presentation/grave.ts', /\[\.!\?\]\$/, 'shaping'],
+    ['src/presentation/hand.ts', /\[\.!\?\]\$/, 'shaping'],
     ['src/presentation/strangers.ts', /named\.test/, 'name-in-words'],
     ['src/presentation/ground-words.ts', /\^Ask /, 'word-review'],
     ['src/presentation/guarded.ts', /ModuleWriter\.call/, 'world-query'],

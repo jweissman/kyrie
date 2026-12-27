@@ -75,7 +75,7 @@ export class Tending {
   private static bind(act: Act, screen: Screen): Means | undefined {
     const recipient = act.does === 'bind_wounds' ? act.binds?.fallen_one : undefined;
     if (!recipient) { return undefined; }
-    const by = screen.party.find(m => act.hand ? m.name.startsWith(act.hand) : m.hp > 0);
+    const by = screen.party.find(m => act.hand ? m.id === act.hand : m.hp > 0);
     return { recipient, ...by ? { by } : {}, what: this.binding.toLowerCase(), choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
       command: act.command!, ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
       ...act.disabled ? { disabled: act.disabled } : {} } };
