@@ -21,7 +21,8 @@ export class VoiceContext {
     const species = this.species(campaign, actor), kind = species ? Bestiary.creature(species).kind ?? 'creature' : 'person';
     const place = world.one('at', company), shelter = (place && PlaceShelter.of(campaign, place)) ?? 'outdoors';
     const bond = this.bond(campaign, actor, company), kept = bond === 'neighbour' && this.kept(campaign, company);
-    return { bond, ...this.acquaintance.has(bond) ? { known: 'yes' } : {}, ...kept ? { home: 'kept' } : {},
+    return { bond, ...this.acquaintance.has(bond) || this.tied(campaign, h, company) ? { known: 'yes' } : {},
+      ...kept ? { home: 'kept' } : {},
       ...this.owes(campaign, h, shelter), manner: this.manner(campaign, actor),
       pronoun: this.pronoun(campaign, actor, kind), kind, ...species ? { species: this.base(species) } : {},
       ...this.temper(campaign, actor), ...this.mood(campaign, actor), ...this.owing(campaign, h),
@@ -109,6 +110,12 @@ export class VoiceContext {
   // Those who knew the company before it spoke to them, of whom nothing said to a stranger is true (OR-8043: a hand of
   // the salt-pans had his master take in his road dust, and "A stranger!" from the landing of his own town).
   private static readonly acquaintance: ReadonlySet<string> = new Set(['kin', 'neighbour', 'creditor', 'friend']);
+  // And one written as acquainted with the company before the first page, an old tie of whoever plays (OldTies):
+  // "'A stranger!' says Naivara", and the next thing said was the surveyor's road they had walked together (OR-12610).
+  private static tied(campaign: CampaignView, h: Happening, company: string): boolean {
+    return ['greet', 'address'].includes(h.kind) && campaign.world.module.initial.some(c => c.kind === 'assert'
+      && c.call.name === 'acquainted' && c.call.args[0] === h.actor && c.call.args[1] === company);
+  }
   // What the moment is to them besides: as they are left, whether anything they gave the company is still to do, and
   // they may be told of it; and as they come along, whether they are in some plight that it takes them out of
   // (OR-7995: a boy shut in an old drift with a beast between him and the day had joined with "It's not as if anything
