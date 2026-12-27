@@ -82,9 +82,12 @@ export class AimSaid {
   }
   // The aim as it is told in the line that says what is followed now (AimMet): its first clause, and where that says
   // how things stand, what the aim says to do with it. "Your aim now: The Lull opens one day in seven." had been the
-  // whole of it, a thing known (OR-11695).
+  // whole of it, a thing known (OR-11695). What it bids next may lean on its first sentence where that is told whole
+  // before it: "Your aim now: You have the bell." had left out "Take it to Aiden" (careful-reader-v3-13, P113;
+  // OR-12764).
   static told(aim: string): string {
-    const title = this.title(aim), act = this.doing(aim) ? undefined : this.act(aim);
+    const title = this.title(aim), next = aim.startsWith(`${title}. `) ? aim.slice(title.length + 2) : '';
+    const act = this.doing(aim) ? undefined : this.doing(next) ? this.short(next) : this.act(aim);
     return `${title}.${act ? ` ${act}.` : ''}`;
   }
   // Whether a sentence leads with what to do: its first word one of the verbs an aim bids by. A closed list, as the

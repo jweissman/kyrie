@@ -42,12 +42,12 @@ describe('Interface › Your notes, your encyclopedia', () => {
     const rows = (s: Screen) => Notebook.all(Notebook.of(s)).flatMap(n => n.rows.map(r => r.label));
     const all = rows(screen());
     expect(all).not.toContain('Follow this');
-    expect(all).toContain('Follow Fifty coin by market day');
-    expect(all).toContain('Follow Clear the rats from the corn-store');
+    expect(all).toContain('Follow your aim: Fifty coin by market day');
+    expect(all).toContain('Follow your aim to clear the rats from the corn-store');
     expect(all.some(l => /on the map/.test(l))).toBe(false);
     expect(rows(screen({ surfaces: ['the_map'] } as never))).toContain('Mik’s salt-house, on the map');
     const followed = Notebook.of(screen({ aims: [{ id: 'debt', text: debt, followed: true }] } as never));
-    expect(Notebook.all(followed)[0]!.rows[0]).toMatchObject({ label: 'Following Fifty coin by market day', shut: true });
+    expect(Notebook.all(followed)[0]!.rows[0]).toMatchObject({ label: 'Following your aim: Fifty coin by market day', shut: true });
     expect(Notebook.all(Notebook.of(screen())).every(n => n.rows.at(-1)?.act.kind === 'back')).toBe(true);
   });
   it('draws them as the encyclopedia\'s cards, with no row of the page\'s own but the book\'s', () => {

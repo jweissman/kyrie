@@ -61,7 +61,10 @@ describe('an aim met', () => {
       { followed: 'next', objectives: [{ id: 'next', text }] } as never, () => []))[0]!.text;
     expect(now('The valley opens one day in seven. Ask at the Woman, the inn at the ford, what it is like.'))
       .toBe('Your aim now: The valley opens one day in seven. Ask at the Woman.');
-    // One that leans on what stood before it is not said without that.
+    // One that leans on the sentence before it is said after that, told whole (OR-12764: "Your aim now: You have the
+    // bell." and no word of whom to take it to), and never without it.
+    expect(now('You have the bell. Take it to Aiden, who holds the money.'))
+      .toBe('Your aim now: You have the bell. Take it to Aiden.');
     expect(now('The valley opens at six, at the stone above the ford. Sit there until the road changes.'))
       .toBe('Your aim now: The valley opens at six.');
     // Met by the same act, the two are two sentences: the one has nothing to bid.
