@@ -15,6 +15,7 @@ import { PresenterNode } from './presenter-graph';
 import type { Stand } from './stand';
 import type { Chart, Screen } from './screen-types';
 import { CompanySenses } from './company-senses';
+import { SiteOutsides } from './site-outsides';
 
 // One leg of a journey: by what way, from where to where, and how long it takes.
 export interface Leg { passage: string; way: string; from: string; to: string; minutes: number }
@@ -70,6 +71,10 @@ export class KnownWays {
   // Every way the company knows, one barred among them, and one off into the open country, which no journey is laid
   // over (edges): for a map of them (HexView).
   static every(campaign: CampaignView): readonly WayInfo[] { return this.known(campaign, false); }
+  // The site a place the company is sent to is a room of, or stands outside of (the mound a barrow's door is in).
+  static site(campaign: CampaignView, place: string): string | undefined {
+    return SiteOutsides.site(campaign.world, EntityIndex.of(campaign.module.entities).byId, place);
+  }
   static reached(campaign: CampaignView, at: string): Reached {
     const { module, world } = campaign, ways = this.every(campaign);
     const steps = ways.filter(w => w.from === at && w.status === 'open')

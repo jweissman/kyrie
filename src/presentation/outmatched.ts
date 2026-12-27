@@ -94,10 +94,8 @@ export class Outmatched {
   // the town below the stones, it was said at the stones, and the gold went straight back down for them (OR-12449).
   static beside(campaign: CampaignView, here: string): Help | undefined {
     if (!this.alone(campaign)) { return undefined; }
-    const byId = EntityIndex.of(campaign.module.entities).byId;
     const lead = AimLeading.at(campaign, { place: { id: here } }), next = lead?.next[0];
-    const site = next && lead.source === 'toward' ? SiteOutsides.siteOf(byId, next)
-      ?? SiteOutsides.of(campaign.world, byId).get(next) : undefined;
+    const site = next && lead.source === 'toward' ? KnownWays.site(campaign, next) : undefined;
     if (!site || SiteRest.goneInto({ campaign }, site) || !this.near(campaign, here, next!, site)) { return undefined; }
     const help = this.helper(campaign);
     return help?.at === here ? { ...help, before: true } : undefined;
