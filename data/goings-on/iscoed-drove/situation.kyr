@@ -187,7 +187,7 @@ Module drove "The held drove" {
   // a word, his thanks behind a question nobody thought to ask (CL-03).
   // The world answers what was done (the defect-centres review's Centre 2; doc/history/design/drove-response-audit.md (archived: docs-archive-2026-12-28)): Owain
   // told of the four where he minds the drove, Bran saying how he came out, and the landing remembering it after.
-  Topic owain_found with owain "Tell Owain where the four lie" when knows(actor, found_drowned) and not freed(party) and not sent(party) and not owainTold(party) once {
+  Topic owain_found with owain "Tell Owain the four are drowned" when knows(actor, found_drowned) and not freed(party) and not sent(party) and not owainTold(party) once {
     Says "{owain}'s face goes still. 'All four,' he says. Then, not looking at you: 'Thanks. I couldn't go in there.'".
     On discuss { Assert owainTold(party). }
   }
