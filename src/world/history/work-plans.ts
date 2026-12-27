@@ -94,13 +94,14 @@ export class WorkPlans {
     }
   }
   // The sections a work is built from: the base and the outside, and one chosen of each other group, of the
-  // sections whose conditions its values meet.
+  // sections whose conditions its values meet. A group that is its own option ("--- depths") is always written, as a
+  // template's is (KyrTemplates.choose), and draws nothing: a draw spent on it would be every later group's too.
   static choose(plan: WorkPlan, key: string, values: Record<string, string> = {}): PlanSection[] {
     const draw = new Draw(key), groups = [...new Set(plan.sections.map(s => s.group))];
     return groups.flatMap(group => {
       const options = plan.sections.filter(s => s.group === group && (!s.when || values[s.when])
         && (!s.unless || !values[s.unless]));
-      if (['base', 'outside'].includes(group) || !options.length) { return options; }
+      if (options.every(s => s.option === group)) { return options; }
       return [draw.weighted(options.map(o => [o, o.weight] as const))];
     });
   }
