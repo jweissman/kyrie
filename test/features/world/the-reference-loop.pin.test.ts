@@ -44,6 +44,9 @@ class Newcomers {
       `newcomers-${i}`))).filter(f => f.won).length;
   }
 }
+// A night's rest, as the shrine offers it; and whether any of the company has less than such a part of its hit points.
+const rest = '^Work for .* keep|^Rest six hours';
+const under = (c: Campaign, part: number) => ScreenModel.build(c).party.some(m => m.hp < m.maxHp * part);
 describe('World › The reference loop', () => {
   it('trades with both traders, finds the way down in the old woods, descends, retreats, recovers, sells and descends again', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
@@ -150,7 +153,8 @@ describe('World › The reference loop', () => {
     for (let i = 0; i < 3 && await maybe('^Attack the'); i++) { await lit(); }
     if (at() !== P('green')) { await act(`^Out to ${heart}`); } expect(at()).toBe(P('green'));
     // Nothing left to eat (each descent eats a ration: OR-5442): the keep worked for, a night on the house.
-    await to('shrine'); await act('^Work for .* keep|^Rest six hours');
+    // The rest is broken if a companion's favour comes to its hour in it (OR-11135: the white horse), and taken again.
+    await to('shrine'); await act(rest); if (/Your rest is broken/.test(s.scene.lines.join(' '))) { await act(rest); }
     expect(ScreenModel.build(c).party.every(m => m.hp === m.maxHp)).toBe(true);
     // What the woods gave is sold where the woods' things are bought: the bunch picked on the ride is healing herbs,
     // one kind however often it is picked (OR-11051), no more a stand of its own by the plant's name.
@@ -208,7 +212,7 @@ describe('World › The reference loop', () => {
     // Out, rested, and asked again: what lies past the second level.
     await act(`^Out to ${heart}`);
     // Home with nothing left to eat (each descent eats a ration: OR-5442), the keep worked for, a night on the house.
-    await to('shrine'); await act('^Work for .* keep|^Rest six hours');
+    await to('shrine'); await act(rest);
     await talk(priest); await act('what lies past the halls');
     expect(s.scene.lines.join(' ')).toMatch(/\bTake \w+/);
     // The third trip: through the halls to the king's door, and down into the third level.
@@ -240,14 +244,16 @@ describe('World › The reference loop', () => {
         for (let i = 0; i < 40 && s.moment === 'fight' && !s.end; i++) {
           s = await r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
         }
-        await lit(); await maybe('^Attack '); await lit();
+        // Near death, as the page says of them, they pick no other fight, and go home.
+        await lit(); if (under(c, 1 / 3)) { return; } await maybe('^Attack '); await lit();
       }
     };
     await door();
     // Whoever holds the king's door costs a company of two dear: home again to mend, and back to the door they held.
-    if (ScreenModel.build(c).party.some(m => m.hp * 2 < m.maxHp)) {
-      await act(`^Out to ${heart}`); await maybe('^Tend .*: bind the wounds'); await to('shrine');
-      await act('^Work for .* keep|^Rest six hours'); await maybe('^Take a pallet'); await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
+    if (under(c, 1 / 2)) {
+      // What they fled comes after them, and stops the way out where it does: gone on with, not fought.
+      for (let i = 0; i < 4 && at() !== P('green'); i++) { await act(`^Out to ${heart}`); }
+      await maybe('^Tend .*: bind the wounds'); await to('shrine'); await act(rest); await maybe('^Take a pallet'); await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
       await act('^Light a ');
       // The journey stops where someone has moved in since the night before: dealt with, and on room by room.
       await say(`travel:${P('ud_halls_stair_foot')}`); await lit();

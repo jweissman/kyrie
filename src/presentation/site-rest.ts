@@ -157,6 +157,16 @@ export class SiteRest {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     return [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].some(id => SiteOutsides.siteOf(byId, id) === site);
   }
+  // Said in a site the aim names whole, once the company has been everywhere in it that it knows a way to, with nothing
+  // of it shut or past what it can take: the gold had led a ranger to the last room of the old workings she had not
+  // seen, and the page there had said that nothing that would further her aim could be done in it now (OR-12485).
+  static seen(at: Read, here: string, about: ReadonlySet<string>): string | undefined {
+    const site = SiteOutsides.siteOf(EntityIndex.of(at.campaign.module.entities).byId, here);
+    if (!site || !about.has(site)) { return undefined; }
+    const { way, shunned, stuck } = this.of(at, here, site);
+    return way || shunned || stuck ? undefined : `You have been everywhere in ${CompanySenses.label(at.campaign, site)} `
+      + 'that you know a way to: what your aim waits on is still to be found.';
+  }
   // Said where nothing of a site the aim goes to is left for the company to go to as it stands.
   // first: what it wants before that (AimGrown.first), in each of the three.
   static spent(name: string, first = AimGrown.more): string {

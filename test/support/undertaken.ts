@@ -160,7 +160,8 @@ export class Undertaken {
     /what keeps it is more than the company can/, /your aim's way\b.*, at a risk\.$/i, /that try did not come off/,
     / warns? you off/, / is down[,:]? /];
   private static readonly empty = [AimAside.unfound, AimAside.idled, AimWaits.now, /nothing here goes on along it now/,
-    /is still to be explored/, /^You do not know the way to/, /bears on your aim now/, AimContinuity.unfollowed];
+    /is still to be explored/, /^You have been everywhere in /, /^You do not know the way to/, /bears on your aim now/,
+    AimContinuity.unfollowed];
   static told(said: string): Given {
     const has = (words: readonly (string | RegExp)[]) =>
       words.some(w => typeof w === 'string' ? w === said : w.test(said));

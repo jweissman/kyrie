@@ -170,7 +170,10 @@ export class CompanyLodging {
     return needs.night ? 'night' : needs.weary || needs.hurt.size ? 'weary' : needs.emptied ? 'emptied' : 'grown';
   }
   // Whoever lets a bed, led to for the bed itself, never for the next thing there is to ask them (OR-10347).
-  static letting(c: Candidate): Candidate { return c.leaves?.night ? Leaves.word(c, c.leaves.night) : c; }
+  static letting(c: Candidate, why: 'night' | 'hungry' = 'night'): Candidate {
+    const met = c.leaves?.[why];
+    return met ? Leaves.word(c, met) : c;
+  }
   // A rest that rests: not one with nothing to eat (care.kyr's rest_unfed), which only says that it cannot be had. It
   // had been led to over and over: at Lugh's shrine, 28 times running (the repetition census's s0 gold-follower), and
   // in the pit under the mill, once Morrow's men had the company's food (OR-10885).

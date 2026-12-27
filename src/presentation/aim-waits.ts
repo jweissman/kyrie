@@ -131,15 +131,37 @@ export class AimWaits {
   // Where weariness bars every act the aim wants, its wait says so instead (led: until you have slept).
   static rested(campaign: CampaignView, screen: Pick<Screen, 'expedition'>, at: { acts: Promoted[]; cands: Candidate[] }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
-    if (!screen.expedition.weary || this.of(campaign)?.sleep) { return undefined; }
-    const bed = at.cands.filter(c => !c.barred && !c.held && c.whys.includes('night')).map(CompanyLodging.letting)[0];
+    return screen.expedition.weary && !this.of(campaign)?.sleep ? this.before(at, 'night', this.rest) : undefined;
+  }
+  // Hungry in a town, with food to be had there that the company can pay for (OR-12486): the same. Hungry, a company
+  // cannot camp, and what it had with it is eaten: s0's had been led from the innkeeper's out to the woods and over to
+  // another town, "To Levan's store, for food" passed by on eight pages of its four. Out of a town it goes on, for food
+  // there is a journey home; and with no coin, that an evening's work would feed it is on its row, and no more: the aim
+  // may be what pays.
+  static readonly eat = 'You are hungry: eat before you go on.';
+  static fed(campaign: CampaignView, screen: Pick<Screen, 'expedition' | 'path' | 'exits' | 'place'>,
+    at: { acts: Promoted[]; cands: Candidate[] }): { acts: Promoted[]; continuance: Continuance } | undefined {
+    if (!screen.expedition.hungry || !screen.path.some(p => p.kind === 'settlement')) { return undefined; }
+    const sold = Knowing.provisions(campaign);
+    return this.before({ ...at, cands: at.cands.filter(c => !c.whys.includes('hungry') || sold.has(this.goes(screen, c))) },
+      'hungry', this.eat);
+  }
+  // Where a row goes: by a way from here, or by a walk across the town (a journey's row); else here.
+  private static goes(screen: Pick<Screen, 'exits' | 'place'>, c: Candidate): string {
+    const way = c.exit && screen.exits.find(e => e.id === c.exit)?.destination.id;
+    return way || (/^travel:(.+)$/.exec(c.choice)?.[1] ?? screen.place.id);
+  }
+  private static before(at: { acts: Promoted[]; cands: Candidate[] }, why: 'night' | 'hungry', said: string):
+    { acts: Promoted[]; continuance: Continuance } | undefined {
+    const [met] = at.cands.filter(c => !c.barred && !c.held && c.whys.includes(why))
+      .map(c => CompanyLodging.letting(c, why));
     const gold = at.acts.find(a => a.continues), step = gold && at.cands.find(c => c.choice === gold.choice);
-    if (!bed || (step && !['way', 'travel', 'step'].includes(step.kind)) || gold?.choice === bed.choice) {
+    if (!met || (step && !['way', 'travel', 'step'].includes(step.kind)) || gold?.choice === met.choice) {
       return undefined;
     }
-    const rest = AimBesides.of(at.acts).filter(a => a.choice !== bed.choice);
-    return { acts: Promotion.continued([Promotion.gild(bed), ...rest].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: bed.choice, said: this.rest, need: true } };
+    const rest = AimBesides.of(at.acts).filter(a => a.choice !== met.choice);
+    return { acts: Promotion.continued([Promotion.gild(met), ...rest].slice(0, Promotion.all)),
+      continuance: { kind: 'gilded', witness: met.choice, said, need: true } };
   }
   // Whether the aim waits for a day at all, or only waits, by its author's word: with no place its words or its rules
   // name, no room is explored for it.

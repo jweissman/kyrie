@@ -64,6 +64,37 @@ describe('what is had of someone who can heal', () => {
   });
 });
 describe('a need, answered on the page', () => {
+  // OR-12486: s0's company had come home from the barrow with nothing to eat, and the gold led it out again.
+  it('is the gold\'s first in a town, for a company that would go out hungry; and then the aim\'s way on', async () => {
+    const t = await hungry('Relation walked(group).',
+      'Objective walk when not walked(party) toward n_road "Go out on the road.".');
+    await t.follow('walk');
+    const gold = () => t.gold.map(a => a.label);
+    expect(gold()).toEqual(['To Levan\'s store, for food']);
+    expect(t.glance.need).toContain('You are hungry: eat before you go on.');
+    // From a house across the town too, where the store is a walk and no door (s0's, at the innkeeper's).
+    await t.play('^To the mill');
+    expect(gold()).toEqual(['To Levan\'s store, for food']);
+    await t.perform(t.gold[0]!.choice);
+    expect(gold()).toEqual([expect.stringMatching(/Levan|ration/)]);
+    await t.perform(had(t, /merchant/).command!);
+    expect([gold(), t.screen.expedition.hungry]).toEqual([['To the green'], false]);
+  });
+  // An act the aim wants done here is no setting out, and stands.
+  it('is not the gold\'s before what the aim wants done here', async () => {
+    const t = await hungry('Relation rung(group).',
+      'Action ring_it "Ring the bell" at n_green { On success { Assert rung(party). } }',
+      'Objective ring when not rung(party) toward n_green "Ring the bell on the green.".');
+    await t.follow('ring');
+    expect(t.gold.map(a => a.label)).toEqual(['Ring the bell']);
+  });
+  // With no coin for it the aim's way on leads as before: the priest's supper wants an evening's work.
+  it('is not the gold\'s where the company cannot pay for it', async () => {
+    const t = await hungry(poor, 'Relation walked(group).',
+      'Objective walk when not walked(party) toward n_road "Go out on the road.".');
+    await t.follow('walk');
+    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/road/)]);
+  });
   it('is food for a hungry company: the way to it, then whoever sells it, then the ration, eaten as it is bought', async () => {
     const t = await hungry();
     expect(t.glance.need).toEqual(['Hungry']);
