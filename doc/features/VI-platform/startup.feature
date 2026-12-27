@@ -841,6 +841,21 @@ Feature: Start-up and loading
       and the game's digest are the same over seven lives, pressed on at once and at rest
     When: M22-beta, Instruments
 
+  @OR-12322 @P3 @direction
+  Scenario: The country far from the first town is made after a new life's first page
+    Wanted: The country's own module is written, parsed and installed whole before the first page, which reads the far
+      parts of it only as a map and as lists | the lead's ask after OR-12320, under the owner's review of 26 December
+      (asks/2026-12-26-first-frame-demand.md; DR-475), country-1227
+    Status: deferred (27 Dec, country-1227): tried by hand and not built (design-lazy-activation.md, 24). The bar was
+      300 ms or more off the first frame at the median and no press median over 50 ms worse. With the growth and the
+      open country over 5 hexes from the first town joined after the frame: 245 ms sooner (69 to 1344, 8 pairs over a1,
+      kite, s0 and a new prince). The join is one pass of 201 to 567 ms, which the way into the town would wait for if
+      it were made with the held stories; made after them, kite's pages change when pressed on at once (a portrait, and
+      a mark on the map). At rest the world is the same, fact for fact, in another order. The way into the town pressed
+      at once was timed in 4 pairs and the other presses not at all
+    How: a slot in the world's order for a part under its host, paintings shared among people not yet made, the map's
+      far marks drawn before their stretches, and a join in more than one step
+
   @OR-9361 @P1 @requirement
   Scenario: The first frame and the first act are read together
     Spec: test/small/start-together.test.ts
