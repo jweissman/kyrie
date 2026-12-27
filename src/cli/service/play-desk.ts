@@ -3,7 +3,8 @@ import { PlayRecord } from './play-record';
 import type { SessionRepository, StoredSession } from './session-repository';
 
 const session = { sessionId: z.string().min(1).max(64).describe('Durable Kyrie campaign session id') };
-interface Desk { repository: SessionRepository; live: Map<string, unknown> }
+// live: the games played on now, one of them perhaps in the middle of a fight.
+interface Desk { repository: SessionRepository; live: Map<string, { runner: { session: { acting: boolean } } }> }
 
 // What a room keeps beside its play, read and written without bringing its world into memory: its record (history,
 // teleplay), the narrator's own notes, and its closing. A note is the narrator's memory between conversations, never
@@ -33,7 +34,7 @@ export class PlayDesk {
         if (text) {
           stored.notes = [...stored.notes ?? [], { revision: stored.receipts.at(-1)?.revisionAfter ?? 0, text }]
             .slice(-this.kept.notes);
-          await desk.repository.write(stored);
+          await this.noted(stored, desk);
         }
         return { sessionId: id, notes: stored.notes ?? [] };
       }
@@ -44,5 +45,12 @@ export class PlayDesk {
         return { sessionId: id, closed: true };
       }
     }
+  }
+  // The room written with its notes. One with a fight under way is written whole once that is over, and until then its
+  // file is the room before it, which the note is put beside: what the live game was last written from has moved on
+  // with the fight, and is no room that can be opened (OR-12122).
+  private static async noted(stored: StoredSession, { repository, live }: Desk): Promise<void> {
+    const kept = live.get(stored.id)?.runner.session.acting ? await repository.read(stored.id) : stored;
+    if (kept) { await repository.write(Object.assign(kept, { notes: stored.notes })); }
   }
 }
