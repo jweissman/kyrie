@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import type { Frame } from '../../src/creation/protocol';
-import { EngineHost } from '../../web/engine/engine-host';
-import { ZxPlay } from '../../web/reader/spectrum/zx-play';
-import { MillAlone } from '../support/mill-alone';
-import type { Tiny } from '../support/tiny';
+import type { Frame } from '../src/creation/protocol';
+import { EngineHost } from '../web/engine/engine-host';
+import { ZxPlay } from '../web/reader/spectrum/zx-play';
+import { MillAlone } from './support/mill-alone';
+import type { Tiny } from './support/tiny';
 
 // How much a page of the mill asks to be read (the lead, 28 December: the first page under sixty words, and no page a
 // player rests on over ninety; DR-390, DR-017), along the ways through it that tell the most. Each act is done by the

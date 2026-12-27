@@ -1421,7 +1421,7 @@ Feature: Authoring forms and their lint
 
   @OR-11259 @P2 @requirement
   Scenario: Words changed in a script leave its acts who they were
-    Spec: test/small/harmless-edits.test.ts
+    Spec: test/harmless-edits.test.ts
     In: an edit of a script that says nothing new of its play
     Test: leaves every act, id and change as it was: a label changed, a page moved, a phrase added
     Wanted: A choice's id is made of its label, so "Look over the toll-dish" said "Examine the toll-dish" is another act: a
@@ -1438,12 +1438,12 @@ Feature: Authoring forms and their lint
     When: M22-beta, Instruments
 
   Scenario: An act read by the name its words gave it is refused, and the name to write said
-    Spec: test/small/harmless-edits.test.ts
+    Spec: test/harmless-edits.test.ts
     In: an edit of a script that says nothing new of its play
     Test: refuses an act read by the name its words gave it, and says the name to write
 
   Scenario: An act said on two pages is named by its page as well
-    Spec: test/small/harmless-edits.test.ts
+    Spec: test/harmless-edits.test.ts
     In: an edit of a script that says nothing new of its play
     Test: names an act said on two pages by its page as well, whichever comes first
 
@@ -1453,7 +1453,7 @@ Feature: Authoring forms and their lint
     Test: leaves every act, id and change as it was: a label changed, a page moved, a phrase added
 
   Scenario: A difficulty, an easing or a harm is said one way in a script (OR-11274)
-    Spec: test/small/harmless-edits.test.ts
+    Spec: test/harmless-edits.test.ts
     In: an edit of a script that says nothing new of its play
     Test: refuses one difficulty, one easing or one harm said two ways
 

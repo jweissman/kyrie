@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { StandingTown as S } from '../support/standing-town';
-import type { Tiny } from '../support/tiny';
-import { RegionWoods } from '../../src/world/region-woods';
-import { SettlementArchetypes } from '../../src/world/settlement-archetypes';
-import type { Settlement } from '../../src/world/region-writer';
+import { StandingTown as S } from './support/standing-town';
+import type { Tiny } from './support/tiny';
+import { RegionWoods } from '../src/world/region-woods';
+import { SettlementArchetypes } from '../src/world/settlement-archetypes';
+import type { Settlement } from '../src/world/region-writer';
 
 // The first town's people start things, and remember how they came out (OR-10824; OR-149: "people who ask, interrupt,
 // refuse and take initiative"): the one who buys what the wild gives, once the company is bound for the stones, says

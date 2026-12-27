@@ -36,12 +36,12 @@ Feature: Guilds and crafts
     Test: Gatesend: a master short of a part; a torch spoiled trying, or her salvage searched, and a trade offered
 
   Scenario: makes rank a world fact: a fee or a vouching, a bed of one's own, and a rise on three deeds
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: makes rank a world fact: a fee or a vouching, a bed of one's own, and a rise on three deeds
 
   Scenario: lets the shrine-keeper speak for one she is warm to, for nothing
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: lets the shrine-keeper speak for one she is warm to, for nothing
 

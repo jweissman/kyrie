@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
-import { WorldDrawings } from '../../src/world/world-drawings';
-import { RegionWriter } from '../../src/world/region-writer';
-import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { RegionChart } from '../../src/world/region-chart';
-import { RegionGeography } from '../../src/world/region-geography';
-import { LandModel } from '../../src/presentation/land-model';
+import { WorldDrawings } from '../src/world/world-drawings';
+import { RegionWriter } from '../src/world/region-writer';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { RegionChart } from '../src/world/region-chart';
+import { RegionGeography } from '../src/world/region-geography';
+import { LandModel } from '../src/presentation/land-model';
 
 // No two places of a country are called alike at the world level (OR-9213; the owner, 21 December: "we shouldn't
 // produce worlds with dupicate POI names at the world level"). The twins the census of the starts found

@@ -220,7 +220,7 @@ Feature: Perks that make possible what was impossible
     When: M22-beta, World
 
   Scenario: A person is one thing at heart, of the sixteen archetypes, from the start
-    Spec: test/small/roles-read.test.ts
+    Spec: test/roles-read.test.ts
     In: what a person is at heart
     Test: is one of the sixteen a person is drawn with, and the one given where one is
     Sources: DR-394; the owner, 24 December ("We could also have traits for the archetypes"). Drawn with the persona and
@@ -229,32 +229,32 @@ Feature: Perks that make possible what was impossible
       data/rules/roles.kyr); the six that wait are OR-11024 to OR-11029, below
 
   Scenario: a provider finds the company a day's food outside a town, once a day
-    Spec: test/small/roles-read.test.ts
+    Spec: test/roles-read.test.ts
     In: what a person is at heart
     Test: lets a provider find a day's food outside a town, once a day
 
   Scenario: a performer plays to an inn's room, and is known to everyone in it
-    Spec: test/small/roles-read.test.ts
+    Spec: test/roles-read.test.ts
     In: what a person is at heart
     Test: lets a performer play to a room, once, and everyone there knows the company
 
   Scenario: a champion offers a keeper help in place of asking what the matter is
-    Spec: test/small/roles-read.test.ts
+    Spec: test/roles-read.test.ts
     In: what a person is at heart
     Test: lets a champion offer help, once with each keeper, and be told the trouble
 
   Scenario: a healer sees to the company's hurts for an hour, where they may rest or once one is sorely hurt
-    Spec: test/small/roles-read.test.ts
+    Spec: test/roles-read.test.ts
     In: what a person is at heart
     Test: lets a healer see to the company's hurts, once a day, where they may rest or once one is sorely hurt
 
   Scenario: a keeper does what they are at heart for a company they are warm to
-    Spec: test/small/roles-read.test.ts
+    Spec: test/roles-read.test.ts
     In: what a person is at heart
     Test: is done by a keeper for a company they are warm to: food put by, and hurts seen to
 
   Scenario: a protector stands between a companion and a heavy blow, and turns it aside
-    Spec: test/small/roles-read.test.ts
+    Spec: test/roles-read.test.ts
     In: what a person is at heart, with somebody beside them
     Test: lets a protector stand between a companion and a blow, and turn a heavy one aside
 
@@ -264,12 +264,12 @@ Feature: Perks that make possible what was impossible
     Test: says what they are at heart among what made them, and looked at, what that lets them do and where
 
   Scenario: a supervisor sends a companion back for food
-    Spec: test/small/roles-read.test.ts
+    Spec: test/roles-read.test.ts
     In: what a person is at heart, with somebody beside them
     Test: lets a supervisor send a companion back for food when it runs short, at what a shop asks for it
 
   Scenario: a supervisor sends for a companion left waiting
-    Spec: test/small/roles-read.test.ts
+    Spec: test/roles-read.test.ts
     In: what a person is at heart, with somebody beside them
     Test: lets a supervisor send for a companion left waiting, from another place
 

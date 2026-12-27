@@ -224,7 +224,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       coin, herbs, rumours and ancient coins, on what it was spent, whether it was gone out for again, and where it
       only piled up. Said, and never a gate; on no page
       | the lead, 28 December (asks/2026-12-23-long-horizon.md), under DR-381
-    Spec: test/small/woods-go-on.test.ts
+    Spec: test/woods-go-on.test.ts
     In: the old woods
     Test: are gone back to for a draught, and again once it is gone
     Status: closed (28 Dec, loops2-1228): `bun scripts/five-loops.ts`, some ten minutes for its six lives, in no lane.
@@ -239,7 +239,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       grow back, and nobody in it asked for them but to buy a bunch for a coin. Wanted: whoever knows herbs asks for
       them, near where they grow, and gives for them something the next descent spends
       | the loops builder, 28 December, from OR-11050's reading
-    Spec: test/small/woods-go-on.test.ts
+    Spec: test/woods-go-on.test.ts
     In: the old woods
     Test: are gone back to for a draught, and again once it is gone
     Status: closed (28 Dec, loops2-1228): from the morning after the first descent a company in the town with no

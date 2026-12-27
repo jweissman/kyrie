@@ -78,7 +78,7 @@ export class GlanceLines {
     const lines = { ...sight ? { sight } : {}, ...said ? { life: said } : {}, ...contents ? { contents } : {} };
     const told = at.spent === undefined ? lines : this.within(screen, lines, at.spent, this.def(defs, life?.id ?? ''));
     // Beside a danger that has just turned on the company, a trap waits for a look (the mill's yard, its captain's axe
-    // out: test/small/mill-page-words).
+    // out: test/mill-page-words).
     const armed = told.sight && !back && !life?.danger
       ? this.armed(screen, defs, MadeOut.traps(CompanySenses.traps(campaign), defs, at.delta).harms) : [];
     if (armed.length) { told.sight = { ...told.sight!, text: [told.sight!.text, ...armed].join(' ') }; }

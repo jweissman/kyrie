@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { ColourHoldings } from '../../scripts/five-loops/colour-holdings';
-import { RegionWoods } from '../../src/world/region-woods';
-import type { Settlement } from '../../src/world/region-writer';
+import { Tiny } from './support/tiny';
+import { ColourHoldings } from '../scripts/five-loops/colour-holdings';
+import { RegionWoods } from '../src/world/region-woods';
+import type { Settlement } from '../src/world/region-writer';
 
 // The old woods go on without the company (register OR-641; the owner's direction of 25 November, §3: "repeatable,
 // with conditions that depend on the weather"), by the world's own clock and not by drawing again: woundwort picked on

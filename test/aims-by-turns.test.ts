@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { HonestPlayer } from '../support/honest-player';
-import { Tiny } from '../support/tiny';
-import { LedAgain } from '../../src/presentation/led-again';
+import { HonestPlayer } from './support/honest-player';
+import { Tiny } from './support/tiny';
+import { LedAgain } from '../src/presentation/led-again';
 
 // Of the aims held, one is offered to be taken up only while it has a step to take, and never by turns with another
 // (OR-12420). In the chapel of a keep, its gate shut for the night, kite's cleric was offered an aim in one country,

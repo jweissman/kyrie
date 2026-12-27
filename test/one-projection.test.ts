@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
-import { Atlas, type Kind, type Where } from '../support/atlas';
-import { Glanced } from '../support/glanced';
-import { MenuModel } from '../../src/frame/menu-model';
-import { QuestionMenu } from '../../src/frame/question-menu';
-import { GlanceStage } from '../../web/reader/stage/glance';
-import type { ReaderApp } from '../../web/reader/reader-app';
-import { TerminalDoable } from '../../src/cli/terminal-doable';
-import { Runner } from '../../src/cli/runner';
-import { RunnerOffer } from '../../src/cli/runner-offer';
+import { Atlas, type Kind, type Where } from './support/atlas';
+import { Glanced } from './support/glanced';
+import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
+import { GlanceStage } from '../web/reader/stage/glance';
+import type { ReaderApp } from '../web/reader/reader-app';
+import { TerminalDoable } from '../src/cli/terminal-doable';
+import { Runner } from '../src/cli/runner';
+import { RunnerOffer } from '../src/cli/runner-offer';
 
 // One projection, read alike (TB-01): from the same state the page, the terminal and the runner (the blind walkers')
 // lead with the same four acts, in the same order, each done by the same command and meaning the same thing (its

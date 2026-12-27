@@ -246,7 +246,7 @@ Feature: Lore, history and the codex
   @OR-8504 @P1 @defect
   Scenario: Every entity named in play opens its own entry
     Wanted: An individual entity's entry cannot be seen: a person, a place, a thing, a kind or a rule the player meets has no page of its own to open. Acceptance: every entity of a census of the golden walk's frames opens an entry, which says what the company knows of it (knowledge belongs to characters) | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28))
-    Spec: test/small/book-entries.test.ts
+    Spec: test/book-entries.test.ts
     In: every entity its own entry
     Test: opens whatever play links to: every creature, every thing and every name in the told words
     Status: closed (10 Dec, encyc2-1210): every entry of the book a page of its own in the frame (BookEntries, read
@@ -389,7 +389,7 @@ Feature: Lore, history and the codex
     Wanted: Since the title's mark and play's links open the one encyclopedia (the owner, 14 December: its rail, its
       front door, its chapters at once; OR-8504's note), the engine's book pages in the frame are reached by nothing:
       BookPages' question and subjects, BookEntries' sections and entries, web/reader/book-page.tsx and book-content.ts,
-      the 'book' page act and its phase, and the specs that hold them (test/small/book-entries,
+      the 'book' page act and its phase, and the specs that hold them (test/book-entries,
       test/features/interface/encyclopedia-four's in-frame cases), deleted, not kept beside it | asks/2026-12-14-encyclopedia-navigation.md (archived: docs-decisions-2026-12-28)
     Status: open (14 Dec)
     How: a census of what still reads them first (the terminal's books, the Spectrum's), each moved to the one

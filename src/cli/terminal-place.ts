@@ -12,7 +12,7 @@ import { TerminalColour, type Depth } from './terminal-colour';
 export class TerminalPlace {
   static offered(place: PlaceAsked, byId: Map<string, Listed>, at: { all: Listed[]; shown: Listed[] }):
     Offered | undefined {
-    // The first page's four are the glance's, the turn's own already (test/small/one-projection): Something else…
+    // The first page's four are the glance's, the turn's own already (test/one-projection): Something else…
     // beside them.
     // Something else… marked as the page marks it: the fold of what the pages hold out of view.
     const turn = PlaceQuestion.next(place), next = turn && { ...turn, leaves: place.marks[PlaceQuestion.more] ?? [] };

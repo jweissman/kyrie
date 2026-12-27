@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { KyrTemplates, type KyrSection } from '../../src/world/kyr-template';
-import { OriginPrologue } from '../../src/world/origin-prologue';
-import { PlayerView } from '../../src/presentation/player-view';
-import { Tiny } from '../support/tiny';
+import { KyrTemplates, type KyrSection } from '../src/world/kyr-template';
+import { OriginPrologue } from '../src/world/origin-prologue';
+import { PlayerView } from '../src/presentation/player-view';
+import { Tiny } from './support/tiny';
 
 // Whoever is met on the way in is told as they were met only while they are so (a blind run at 79405209, 26 December:
 // a woman whose door two men had just taken off her was "a woman pulling a door along the road by a rope" on the next

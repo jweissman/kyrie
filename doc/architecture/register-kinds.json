@@ -5729,7 +5729,7 @@
    "kind": "requirement",
    "was": "defect",
    "pri": "P2",
-   "why": "26 Dec, triage (DR-466): four presenters read one resolution and are compared (test/small/one-projection); what is left is a tool to retire."
+   "why": "26 Dec, triage (DR-466): four presenters read one resolution and are compared (test/one-projection); what is left is a tool to retire."
   },
   "OR-11701": {
    "kind": "requirement",

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
+import { Journey } from '../src/session/journey';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -132,5 +133,42 @@ describe('The Long Man, the company', () => {
   it('puts the warrior and the cleric at odds over the forty crowns, and lets the company choose', async () => {
     const s = await Dale.start();
     await toQuarrel(s);
+  }, 240000);
+});
+
+// The Long Man's lamp-trimmer (data/adventures/the-long-man/trimmer.kyr): a person the company meets in the chapel, who
+// trims a lamp that is lit for no one living, tells gossip that gives a thread to Skeel and to the Pharos at Skerrow,
+// and in a second beat (told what the notches count) lights a second wick.
+const trimmed = (j: Journey) => j.taken.map(x => `${x.page} ${x.told}`).join('\n');
+describe('The Long Man, the lamp-trimmer', () => {
+  it('is met in the chapel as a person, sells oil, and gives the gossip once as a thread to Skeel and to Skerrow', async () => {
+    const j = await Journey.start('data/campaigns/the-long-man.campaign.json', 'trimmer');
+    await j.play('>taproom', '>green', '>nave');
+    expect(j.at('longman__wethered')).toBe('longman__nave');
+    expect(trimmed(j)).toMatch(/Osmund Wethered, the lamp-trimmer/);
+    expect(j.offers('Ask Osmund Wethered whom the lamp by the font is lit for')).toBe(true);
+    expect(j.holds('knows', 'party', 'longman__wethered_gossip')).toBe(false);
+    await j.play('Ask Osmund Wethered whom the lamp by the font is lit for');
+    expect(trimmed(j)).toMatch(/Holm at Skeel/);
+    expect(trimmed(j)).toMatch(/Skerrow, where the Pharos is/);
+    expect(j.holds('knows', 'party', 'longman__wethered_gossip')).toBe(true);
+    expect(j.offers('Ask Osmund Wethered whom the lamp by the font is lit for')).toBe(false);
+    expect(j.offers('Tell Osmund Wethered what the notches')).toBe(false);
+  }, 240000);
+
+  it('has a second beat once the company knows what the notches count: a second wick, and the lamp burns with two flames', async () => {
+    const j = await Journey.start('data/campaigns/the-long-man.campaign.json', 'trimmer-two');
+    j.assert('knows', 'party', 'longman__notches_known');
+    j.put('party', 'longman__nave');
+    await j.play('=+1');
+    // The second beat is not offered before the first.
+    expect(j.offers('Tell Osmund Wethered what the notches')).toBe(false);
+    await j.play('Ask Osmund Wethered whom the lamp by the font is lit for');
+    expect(j.offers('Tell Osmund Wethered what the notches')).toBe(true);
+    await j.play('Tell Osmund Wethered what the notches');
+    expect(trimmed(j)).toMatch(/Light it for him until he does/);
+    expect(j.holds('twoWicks', 'party')).toBe(true);
+    await j.play('=+1');
+    expect(trimmed(j)).toMatch(/burns with two flames/);
   }, 240000);
 });

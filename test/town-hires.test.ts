@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'bun:test';
-import { Canon } from '../../src/canon/canon';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { Sitters } from '../../src/paintings/sitters';
-import type { KyrTemplate } from '../../src/world/kyr-template';
-import { ReferenceSettlement } from '../../src/world/reference-settlement';
-import { RegionOutskirts } from '../../src/world/region-outskirts';
-import { RegionRecruits } from '../../src/world/region-recruits';
-import { ModuleSource } from '../../src/world/kyr-values';
-import { RegionWriter } from '../../src/world/region-writer';
-import { TownHires } from '../../src/world/town-hires';
-import { WorldAssembler } from '../../src/world/world-assembler';
+import { Canon } from '../src/canon/canon';
+import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { Sitters } from '../src/paintings/sitters';
+import type { KyrTemplate } from '../src/world/kyr-template';
+import { ReferenceSettlement } from '../src/world/reference-settlement';
+import { RegionOutskirts } from '../src/world/region-outskirts';
+import { RegionRecruits } from '../src/world/region-recruits';
+import { ModuleSource } from '../src/world/kyr-values';
+import { RegionWriter } from '../src/world/region-writer';
+import { TownHires } from '../src/world/town-hires';
+import { WorldAssembler } from '../src/world/world-assembler';
 
 // One of each calling to be taken on in the town a life begins in (DR-487, OR-12618), read from the country's own Kyr,
 // no world begun: over ten worlds counted, four of them the reference game's kind of first town (a forest's, an elves'

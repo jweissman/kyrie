@@ -281,8 +281,8 @@
    "specs": {
     "test/aim-return": "undertakings",
     "test/small/barred-means": "undertakings",
-    "test/small/tally-board": "undertakings",
-    "test/small/second-expedition": "undertakings",
+    "test/tally-board": "undertakings",
+    "test/second-expedition": "undertakings",
     "test/small/aim-lead": "undertakings",
     "test/small/frontier": "travel",
     "test/small/held-ways": "travel",
@@ -2399,6 +2399,7 @@
   "OR-12850": "fight",
   "OR-12851": "testing",
   "OR-12852": "atlas",
+  "OR-12853": "prose",
   "OR-129": "page-ui",
   "OR-1295": "page-ui",
   "OR-1296": "fight",

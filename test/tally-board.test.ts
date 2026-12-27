@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { TallyTown as T } from '../support/tally-town';
-import { TownTally } from '../../src/world/town-tally';
+import { TallyTown as T } from './support/tally-town';
+import { TownTally } from '../src/world/town-tally';
 
 // The town's tally-board and its Company (data/generation/town/notice.kyrt's tally groups;
 // doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28);

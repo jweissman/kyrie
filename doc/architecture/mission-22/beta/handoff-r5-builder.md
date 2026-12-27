@@ -57,7 +57,7 @@ Small calls left by the register pass:
   - DECISIONS.md and AGENTS.md slimmed;
   - the register pass.
 
-  CI's full lane is green. The gate failed twice on test/small/forecast-yard timing out under load (22 s against a kept
+  CI's full lane is green. The gate failed twice on test/forecast-yard timing out under load (22 s against a kept
   6.6 s) and was being retried. Land it with
   `REVERTS_OK=1 WT=2026-12-28-sweep2 TAG=<tag> SHA=<sha> scripts/landing/gate.sh`. The reverts guard flags its
   deliberate document deletions.

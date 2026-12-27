@@ -101,7 +101,7 @@ export class ThreeClients {
   // The place's page each draws (OR-1494): the page's question, the terminal's first, the runner's primary.
   private pagePaged(): string[] {
     const place = this.page.frame.question?.place;
-    // The first page's four are the glance's offer, held alike by the rows above (test/small/one-projection).
+    // The first page's four are the glance's offer, held alike by the rows above (test/one-projection).
     return place ? [...place.page.at ? ThreeClients.headed(place) : [],
       PlaceQuestion.next(place)?.command ?? '', PlaceQuestion.previous(place)?.command ?? ''] : [];
   }

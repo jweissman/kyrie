@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { DeclaredLines, SceneLowering } from 'kyr-lang';
-import { HarmlessEdits } from '../support/harmless-edits';
+import { HarmlessEdits } from './support/harmless-edits';
 
 // Words changed in a script leave its acts who they were (OR-11259): a label changed, a page moved, a phrase added that
 // nothing says, each made in memory to every script the game holds outside its adventures (theirs are

@@ -722,7 +722,7 @@ Feature: Aims and the gold thread
     Test: is the aim's step once more, and no third time
 
   Scenario: With nothing further on and its aim beyond the company, the page leads home to look for hands or seasoning
-    Spec: test/small/gold-meanwhile.test.ts
+    Spec: test/gold-meanwhile.test.ts
     In: an aim beyond the company as it stands
     Test: leads home to the town, where hands and work are to be looked for, and nowhere from the town
     Sources: OR-11106; DR-423
@@ -740,19 +740,19 @@ Feature: Aims and the gold thread
     Sources: OR-11106; DR-423
 
   Scenario: While its aim is beyond the company, the page leads to another aim it holds that has a step to take
-    Spec: test/small/gold-meanwhile.test.ts
+    Spec: test/gold-meanwhile.test.ts
     In: an aim beyond the company as it stands
     Test: leads to another aim held that has a step to take now, first of the four, and says so
     Sources: OR-11106; DR-423
 
   Scenario: Other work for a company that waits is of this country before any that leads out of it
-    Spec: test/small/gold-meanwhile.test.ts
+    Spec: test/gold-meanwhile.test.ts
     In: an aim beyond the company as it stands
     Test: leads to work in this country before work that leads out of it, whichever was held first
     Sources: OR-11544
 
   Scenario: An aim that waits on hands leads to someone the company was told is looking for work, before any other work
-    Spec: test/small/gold-meanwhile.test.ts
+    Spec: test/gold-meanwhile.test.ts
     In: an aim beyond the company as it stands
     Test: leads to someone it was only told would come, before other work, and says who and where
     Sources: OR-11544
@@ -764,31 +764,31 @@ Feature: Aims and the gold thread
     Sources: OR-11544
 
   Scenario: An aim that waits, its hands hired or none to ask, leads to each room of its own site not yet seen, before other work
-    Spec: test/small/gold-meanwhile.test.ts
+    Spec: test/gold-meanwhile.test.ts
     In: an aim beyond the company as it stands
     Test: leads to each room of its site known of and not yet seen, before other work, and to none again
     Sources: OR-11621; DR-423
 
   Scenario: No room of the site is led to past what is beyond the company, nor any before whoever would come along
-    Spec: test/small/gold-meanwhile.test.ts
+    Spec: test/gold-meanwhile.test.ts
     In: an aim beyond the company as it stands
     Test: leads to no room past what is beyond the company, and to whoever would come before any
     Sources: OR-11621; DR-423
 
   Scenario: A snare on the way to a room of the site not yet seen is seen to safely, and the room led to after
-    Spec: test/small/gold-meanwhile.test.ts
+    Spec: test/gold-meanwhile.test.ts
     In: an aim beyond the company as it stands
     Test: leads to what is safely done at a snare on the way to such a room, and then into it
     Sources: OR-11676; DR-423
 
   Scenario: Of the other work a waiting company holds, the nearest to the aim that waits is led to first
-    Spec: test/small/gold-meanwhile.test.ts
+    Spec: test/gold-meanwhile.test.ts
     In: an aim beyond the company as it stands
     Test: leads to the other work that lies nearest the aim that waits, before any further off
     Sources: OR-11676; DR-423
 
   Scenario: While an aim waits, a band that lets the company be shuts nothing of its site behind it
-    Spec: test/small/gold-meanwhile.test.ts
+    Spec: test/gold-meanwhile.test.ts
     In: an aim beyond the company as it stands
     Test: leads on past a band that lets the company be, and not past the same band where it does not
     Sources: OR-11676; DR-423
@@ -824,25 +824,25 @@ Feature: Aims and the gold thread
     Sources: OR-11622; DR-424
 
   Scenario: An aim set aside because it waited is taken up again first once someone has come along, by the player's own press
-    Spec: test/small/aim-again.test.ts
+    Spec: test/aim-again.test.ts
     In: an aim set aside because it waited
     Test: is taken up again first once someone has come along, by the player's own press, and the page says why
     Sources: OR-11543
 
   Scenario: An aim that could be tried again, passed over for a job, is not led to before the job is done (OR-11789)
-    Spec: test/small/aim-again.test.ts
+    Spec: test/aim-again.test.ts
     In: an aim set aside because it waited
     Test: is offered first no more once another is taken up in its place, and is gone back to when that is done
     Sources: OR-11789
 
   Scenario: An aim that could be tried again is not led to before a job asked for in its place (OR-11789)
-    Spec: test/small/aim-again.test.ts
+    Spec: test/aim-again.test.ts
     In: an aim set aside because it waited
     Test: is offered first no more once a job is asked for in its place
     Sources: OR-11789
 
   Scenario: An aim set aside because it waited is kept while it has no step, and taken up when it has one
-    Spec: test/small/aim-again.test.ts
+    Spec: test/aim-again.test.ts
     In: an aim set aside because it waited
     Test: is not gone back to while it waits, when the one taken up meanwhile is done, and is kept for when it does not
     Sources: OR-11543

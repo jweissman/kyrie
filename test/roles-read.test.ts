@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'bun:test';
-import personaTables from '../../data/generation/tables/persona.json';
-import { Battle } from '../../src/arena';
-import { CampaignTick } from '../../src/campaign/campaign-tick';
-import { CombatProjection } from '../../src/combat-projection';
-import { Content } from '../../src/content';
-import type { CreatureStore } from '../../src/creature-store';
-import { ItemCatalog } from '../../src/item-catalog';
-import { Conditions } from '../../src/ports/conditions';
-import { Roles } from '../../src/ports/roles';
-import { Traits } from '../../src/ports/traits';
-import { FightAnswers } from '../../src/ui/fight-answers';
+import personaTables from '../data/generation/tables/persona.json';
+import { Battle } from '../src/arena';
+import { CampaignTick } from '../src/campaign/campaign-tick';
+import { CombatProjection } from '../src/combat-projection';
+import { Content } from '../src/content';
+import type { CreatureStore } from '../src/creature-store';
+import { ItemCatalog } from '../src/item-catalog';
+import { Conditions } from '../src/ports/conditions';
+import { Roles } from '../src/ports/roles';
+import { Traits } from '../src/ports/traits';
+import { FightAnswers } from '../src/ui/fight-answers';
 import { ModuleWriter } from 'kyr-lang';
-import { Tiny } from '../support/tiny';
+import { Tiny } from './support/tiny';
 
 // The role a person has at heart (OR-11095, DR-394), one of sixteen: drawn with them and kept on their record, and what
 // it lets them do from the start, each an act nobody without it is offered (data/rules/roles.kyr).

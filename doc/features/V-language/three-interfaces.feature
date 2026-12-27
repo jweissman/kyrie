@@ -24,7 +24,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
 
   Scenario: Somebody is made over the play service by the page's own questions, and what it does not offer is refused
     Spec: test/play-service.test.ts
-    In: the common play service
+    In: what the play service gives out and asks
     Test: replays offered creation choices on the same engine and refuses closed choices
     Sources: the owner, 27 December (asks/2026-12-27-play-qol.md); DR-490
 
@@ -36,7 +36,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
 
   Scenario: A sheet or a painting given out is a snapshot that ends within the hour, and with its room
     Spec: test/play-service.test.ts
-    In: the common play service
+    In: what the play service gives out and asks
     Test: limits share snapshots, expires them and revokes a room's links
     Sources: the owner, 27 December (asks/2026-12-27-play-qol.md); DR-490
 

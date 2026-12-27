@@ -60,6 +60,16 @@ describe('the common play service', () => {
     await expect(PlayTool.start(PlayTool.parse(['--world', 'rain', '--as', 'elf/mage/Wren',
       '--specialization', 'necromancer']))).rejects.toThrow('may not take');
   }, 10000);
+});
+
+describe('a company made over the play service', () => {
+  it('resolves a specialization into the scripted character', async () => {
+    const options = PlayTool.parse(['data/campaigns/the-long-man.campaign.json', '--as', 'human/cleric/Fen',
+      '--specialization', 'darkness']);
+    const { journey } = await PlayTool.start(options), campaign = journey.session.campaign;
+    expect(campaign.creatureStore.get(campaign.partyIds[0]!).traits).toContain('shadowmancer');
+    expect(campaign.partyIds).toHaveLength(3);
+  }, 10000);
   it('gives an authored company its chosen specializations and keeps their mechanics on reload', async () => {
     const repo = new MemorySessionRepository(), service = new PlayService(repo);
     const input = { sessionId: 'company', campaign: 'data/campaigns/the-long-man.campaign.json', seed: 'rain',
@@ -119,6 +129,9 @@ describe('the common play service', () => {
       { role: 'dm' })).toMatchObject({ manifest: { company: [{ specialization: 'shadowmancer' },
         { specialization: 'evoker' }, {}] } });
   }, 30000);
+});
+
+describe('what the play service gives out and asks', () => {
   it('limits share snapshots, expires them and revokes a room\'s links', () => {
     let now = 1000;
     const shares = new PlayShares('https://table.example', () => now);

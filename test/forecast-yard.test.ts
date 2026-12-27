@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { ItemCatalog } from '../../src/item-catalog';
-import { DangerSense } from '../../src/presentation/danger-sense';
-import { PlainBlows } from '../../src/presentation/plain-blows';
-import { ForecastCalibration, type Position } from '../../src/autoplay/forecast-calibration';
+import { ItemCatalog } from '../src/item-catalog';
+import { DangerSense } from '../src/presentation/danger-sense';
+import { PlainBlows } from '../src/presentation/plain-blows';
+import { ForecastCalibration, type Position } from '../src/autoplay/forecast-calibration';
 
 // Morrow's yard bout held to the fights it forecasts (OR-10211; the careful readers, four in five of whom lost it
 // under "you would likely beat Captain Morrow": careful-reader-v3-6, P50-P76, and careful-reader-v3-7, P57-P88). Two

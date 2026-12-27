@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
-import { QuantityCaution } from '../../scripts/quantity/caution';
-import { QuantityStaging } from '../../scripts/quantity/staging';
-import { ItemCatalog } from '../../src/item-catalog';
-import { Tiny } from '../support/tiny';
-import { Battle } from '../../src/battle';
-import { Content } from '../../src/content';
-import { CreatureStore } from '../../src/creature-store';
-import { DangerSense } from '../../src/presentation/danger-sense';
-import { Tactics } from '../../src/tactics';
+import { QuantityCaution } from '../scripts/quantity/caution';
+import { QuantityStaging } from '../scripts/quantity/staging';
+import { ItemCatalog } from '../src/item-catalog';
+import { Tiny } from './support/tiny';
+import { Battle } from '../src/battle';
+import { Content } from '../src/content';
+import { CreatureStore } from '../src/creature-store';
+import { DangerSense } from '../src/presentation/danger-sense';
+import { Tactics } from '../src/tactics';
 
 // The five expeditions' careful company (OR-1860, scripts/quantity/caution.ts): what it does with what the page says of
 // a danger. The reference seeds had lost a company on every life by lingering where the page said it could die.

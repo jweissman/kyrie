@@ -58,7 +58,7 @@ describe('the Pendles, the Company\'s people', () => {
 
   it('Swein tells three stories, finds his mother\'s camp for a perk, and keeps the Company\'s fire', async () => {
     // The first, of where the others went on to, he told as he was set down at the Company's house (OR-12371;
-    // test/small/second-expedition).
+    // test/second-expedition).
     const t = await T.pendles(['Initially Assert oak_saved(party).', 'Initially Assert willing(oak_overdue, party).',
       'Initially Assert established(oak_sw_story1). Initially Assert knows(party, oak_sw_story1).']);
     await t.play(...down, '>t__oak_ud_d', 'Ask Swein Pendle to join', 'Ask Swein Pendle who led his party on',

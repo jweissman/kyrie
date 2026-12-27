@@ -5,12 +5,12 @@
 Feature: Countries and regions
 
   Scenario: No two places of a country are called alike at the world level (OR-9213)
-    Spec: test/small/places-named-apart.test.ts
+    Spec: test/places-named-apart.test.ts
     In: a country's places
     Test: are each called by a name of their own, on three countries that had twins
 
   Scenario: No two places the map shows are called alike, march-stones and wild sites among them (OR-9583)
-    Spec: test/small/places-named-apart.test.ts
+    Spec: test/places-named-apart.test.ts
     In: a country's places
     Test: are each called by a name of their own where the map shows them, on three worlds the census found twins in
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { TrustCensus } from '../support/trust-census';
-import { AimGrown } from '../../src/presentation/aim-grown';
+import { Tiny } from './support/tiny';
+import { TrustCensus } from './support/trust-census';
+import { AimGrown } from '../src/presentation/aim-grown';
 
 // An aim set aside because it waited on more hands or more seasoning keeps what it waited on, and is come back to when
 // that is so no longer (OR-11543): three led lives of fourteen had come back to the undertaking they chose, one of them

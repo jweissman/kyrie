@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { Met, type Life } from '../../scripts/census/met';
-import { MetNight } from '../../scripts/census/met-night';
-import { PageLacks } from '../../scripts/census/page-lacks';
-import { Tiny } from '../support/tiny';
+import { Met, type Life } from '../scripts/census/met';
+import { MetNight } from '../scripts/census/met-night';
+import { PageLacks } from '../scripts/census/page-lacks';
+import { Tiny } from './support/tiny';
 
 // What led lives meet, read every night (OR-11102): the reading of lives already walked; the walk itself is the
 // nightly's own job, minutes long.

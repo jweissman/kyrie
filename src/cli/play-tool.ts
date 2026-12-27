@@ -133,7 +133,7 @@ export class PlayTool {
       if (party.party) {
         const source = NodeBundleSource.shared;
         const manifest = JSON.parse(await source.read(source.resolve(o.campaign!))) as Pick<CampaignManifest, 'party'>;
-        party.party.push(...(manifest.party?.slice(1) ?? []));
+        party.party = party.party.concat(manifest.party?.slice(1) ?? []);
       }
       return { journey: await Journey.start(o.campaign!, o.seed, party), lead: [], source: NodeBundleSource.shared };
     }

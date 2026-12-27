@@ -6,7 +6,7 @@ Feature: Belongings with a history
 
   @OR-11102 @P1 @requirement
   Scenario: What a led life meets is read every night, a stage after placed (OR-11102)
-    Spec: test/small/met-night.test.ts
+    Spec: test/met-night.test.ts
     In: what led lives meet, read every night
     Test: fails a night on which lives meet fewer kinds or walk more, by more than a tenth, and names which
 

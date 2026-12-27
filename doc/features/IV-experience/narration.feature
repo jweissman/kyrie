@@ -671,7 +671,7 @@ Feature: Narration
       forecast changed with no cause (untold), the banner beside a way on (false), counted in the gate's told measure.
       Morrow's yard bout, won 79 in 100 by the game's tactics and 74 by plain blows, was told "likely": a word that
       turns on a line the fights played to the most still sit across is said by its doubt's worse side
-      (ReckonSample.doubt; test/small/forecast-yard.test.ts, the calibration's plain blows). The armour class is one
+      (ReckonSample.doubt; test/forecast-yard.test.ts, the calibration's plain blows). The armour class is one
       reckoning (Fighting.armorParts) for the sheet, the character page and the fight, and the sheet says what it is
       made of (test/small/armour-class-one.test.ts: ring mail is 5 on Tam and 3 on Laucian, Dexterity 2 and 3 and an
       elf's agility); "a common foe needs 14" beside armour class 6 is the die the fight rolls. A fight's cost that

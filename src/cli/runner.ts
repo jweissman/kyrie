@@ -212,7 +212,7 @@ export class Runner {
     // At the place, its page of the question (OR-1494), as the page and the terminal draw it: the four and Something
     // else…, or a page after them; every other row of the scene in the rest.
     const flat = RunnerOffer.flat([...made.offer.primary, ...made.offer.rest, ...made.under]);
-    // (The first page's four are the glance's offer, the runner's primary already: test/small/one-projection.)
+    // (The first page's four are the glance's offer, the runner's primary already: test/one-projection.)
     const paged = !asked && question?.place?.page.at ? RunnerTalks.placed(question.place, flat) : undefined;
     const shown = new Set(paged?.map(o => o.id) ?? []);
     // Asking the one who last spoke to go on, after the four, as the page and the terminal draw it (SpeechOwed).

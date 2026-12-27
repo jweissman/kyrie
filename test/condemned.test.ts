@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
-import { Creation } from '../../web/engine/creation';
-import { EngineForesight } from '../../web/engine/engine-foresight';
-import { EngineCreation } from '../../web/engine/engine-creation';
-import { EngineStarts } from '../../web/engine/engine-starts';
-import { ReaderOpening } from '../../web/reader/reader-opening';
-import { Circumstances } from '../../src/creation/circumstances';
-import { CreationFlow } from '../../src/creation/creation-flow';
-import type { Member, Setting } from '../../src/creation/protocol';
+import { Creation } from '../web/engine/creation';
+import { EngineForesight } from '../web/engine/engine-foresight';
+import { EngineCreation } from '../web/engine/engine-creation';
+import { EngineStarts } from '../web/engine/engine-starts';
+import { ReaderOpening } from '../web/reader/reader-opening';
+import { Circumstances } from '../src/creation/circumstances';
+import { CreationFlow } from '../src/creation/creation-flow';
+import type { Member, Setting } from '../src/creation/protocol';
 
 // How a new life begins (OR-10895; the owner, 28 December: "Get rid of oubliette opening (ideally: it stays but is
 // gated by perks)"; DR-376): where its reason for coming has it, on the way into its town; and in the oubliette under

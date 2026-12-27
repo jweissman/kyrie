@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import type { Tiny } from '../support/tiny';
-import { MillAlone } from '../support/mill-alone';
+import type { Tiny } from './support/tiny';
+import { MillAlone } from './support/mill-alone';
 
 // Captain Morrow's round (DR-390, OR-11019): at the half of every hour he comes down to ask Aled where the silver is,
 // and stops on the cellar's last step, for he will go no lower. The company is hidden there, or found; on his word he

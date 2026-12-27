@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { Creation } from '../../web/engine/creation';
-import { CreationFlow } from '../../src/creation/creation-flow';
-import type { Setting } from '../../src/creation/protocol';
-import { TerminalCreation } from '../../src/cli/terminal-creation';
-import { EngineHost } from '../../web/engine/engine-host';
-import type { Asking } from '../../src/cli/terminal-input';
+import { Creation } from '../web/engine/creation';
+import { CreationFlow } from '../src/creation/creation-flow';
+import type { Setting } from '../src/creation/protocol';
+import { TerminalCreation } from '../src/cli/terminal-creation';
+import { EngineHost } from '../web/engine/engine-host';
+import type { Asking } from '../src/cli/terminal-input';
 
 // Creation leads with four, as every surface does (the owner, 14 November: TB-02): a step of more than four cards puts
 // first the peoples of this country, or the kinds of life that best suit the calling; the terminal shows those four

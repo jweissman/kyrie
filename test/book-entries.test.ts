@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'bun:test';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Canon } from '../../src/canon/canon';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
-import { EncyclopediaData } from '../../src/handbook/encyclopedia-data';
-import { BookEntries } from '../../src/creation/book-entries';
-import { BookPages } from '../../src/creation/book-pages';
-import { EncyclopediaEntry } from '../../src/ui/encyclopedia-entry';
-import { Books, type BookEntry, type BookSection } from '../../src/presentation/books';
+import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { CatalogContext } from '../src/item-catalog';
+import { Canon } from '../src/canon/canon';
+import { Handbooks } from '../src/handbook/handbooks';
+import { HandbookPublisher } from '../src/handbook/publish';
+import { EncyclopediaData } from '../src/handbook/encyclopedia-data';
+import { BookEntries } from '../src/creation/book-entries';
+import { BookPages } from '../src/creation/book-pages';
+import { EncyclopediaEntry } from '../src/ui/encyclopedia-entry';
+import { Books, type BookEntry, type BookSection } from '../src/presentation/books';
 
 // Every entity its own entry (OR-8504; the owner, 13 December: "you still can't see an individual entity's entries"):
 // every entry of the book a page of its own in the frame, read from the book's content (BookData) by the anchor a page

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { Gauntlet } from '../support/gauntlet';
-import { DangerSense } from '../../src/presentation/danger-sense';
+import { Gauntlet } from './support/gauntlet';
+import { DangerSense } from '../src/presentation/danger-sense';
 
 // The forecast is held to the fights it forecasts (the owner, 15 November: danger readable before the player commits;
 // CB-02, a reckoning that did not match the fight). A lone level-one mage, thief and warrior against one to four rats,

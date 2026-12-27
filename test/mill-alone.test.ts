@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { MillAlone } from '../support/mill-alone';
-import { Wounded } from '../support/wounded';
+import { MillAlone } from './support/mill-alone';
+import { Wounded } from './support/wounded';
 
 // What the mill tells and holds as it is played, on the mill alone (MillAlone), no country drawn round it.
 describe('the mill, played alone', () => {

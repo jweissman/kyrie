@@ -98,17 +98,17 @@ Feature: Jobs, debts and payoffs
     When: M22-beta, World
 
   Scenario: draws three different kinds of job on the first level, then deeper, and varies them over twenty towns
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: draws three different kinds of job on the first level, then deeper, and varies them over twenty towns
 
   Scenario: always has work: a job chalked, then the next, and the standing bounty once they are done
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: always has work: a job chalked, then the next, and the standing bounty once they are done
 
   Scenario: is never empty: asked with nothing chalked, the keeper names the standing bounty
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: is never empty: asked with nothing chalked, the keeper names the standing bounty
 
@@ -127,37 +127,37 @@ Feature: Jobs, debts and payoffs
     When: M22-beta, World
 
   Scenario: lets the shrine-keeper speak for one she is warm to, for nothing
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: lets the shrine-keeper speak for one she is warm to, for nothing
 
   Scenario: makes rank a world fact: a fee or a vouching, a bed of one's own, and a rise on three deeds
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: makes rank a world fact: a fee or a vouching, a bed of one's own, and a rise on three deeds
 
   Scenario: gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it
 
   Scenario: meets the first return by name and deed, sets the matter, and chalks the way walked to go down in one act
-    Spec: test/small/second-expedition.test.ts
+    Spec: test/second-expedition.test.ts
     In: the second expedition
     Test: meets the first return by name and deed, sets the matter, and chalks the way walked to go down in one act
 
   Scenario: stands one of two, and the one not taken is closed where it is asked, saying why
-    Spec: test/small/second-expedition.test.ts
+    Spec: test/second-expedition.test.ts
     In: the second expedition
     Test: stands one of two, and the one not taken is closed where it is asked, saying why
 
   Scenario: brings the overdue delver up: paid, the deed recorded, and owing the company his life
-    Spec: test/small/second-expedition.test.ts
+    Spec: test/second-expedition.test.ts
     In: the second expedition
     Test: brings the overdue delver up: paid, the deed recorded, and owing the company his life
 
   Scenario: tells the town of whoever came in below since, forewarned the company meets them ready, and blessed they break
-    Spec: test/small/second-expedition.test.ts
+    Spec: test/second-expedition.test.ts
     In: the second expedition
     Test: tells the town of whoever came in below since, forewarned the company meets them ready, and blessed they break
 
@@ -222,7 +222,7 @@ Feature: Jobs, debts and payoffs
     Test: every thing in Oakhythe is a seller's ware or someone's, and says its use where the engine knows one
 
   Scenario: keeps the town's news of who came in below from a company still in the deep
-    Spec: test/small/second-expedition.test.ts
+    Spec: test/second-expedition.test.ts
     In: the second expedition
     Test: keeps the town's news of who came in below from a company still in the deep
 
@@ -237,37 +237,37 @@ Feature: Jobs, debts and payoffs
     Test: asks the reeve of the sea-gate only on grounds read or seen
 
   Scenario: The tally keeper recognizes a band driven off before the bounty was posted to the company
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: recognizes a band already driven off and pays the posted price once
 
   Scenario: recognizes a band already driven off and pays the posted price once
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: recognizes a band already driven off and pays the posted price once
 
   Scenario: names the coin actually paid for the standing bounty, including the warden’s double share
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: names the coin actually paid for the standing bounty, including the warden’s double share
 
   Scenario: sends nobody to a deep whose way down is lost, and chalks its first job once the company has stood there
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: sends nobody to a deep whose way down is lost, and chalks its first job once the company has stood there
 
   Scenario: sends nobody after a band whose way in is found only by searching
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: sends nobody after a band whose way in is found only by searching
 
   Scenario: hears from him in the town, and sees him turn home where it goes down again; the Company pays after
-    Spec: test/small/second-expedition.test.ts
+    Spec: test/second-expedition.test.ts
     In: the second expedition
     Test: hears from him in the town, and sees him turn home where it goes down again; the Company pays after
 
   Scenario: counts the dead who come in later among the dead the blessing holds off
-    Spec: test/small/second-expedition.test.ts
+    Spec: test/second-expedition.test.ts
     In: the second expedition
     Test: counts the dead who come in later among the dead the blessing holds off
 
@@ -277,16 +277,16 @@ Feature: Jobs, debts and payoffs
     Test: is gone on from, once done, by an aim followed or one offered, and the census breaks where there is neither
 
   Scenario: knows of a company come back that it has met him, and says what bringing him up is worth
-    Spec: test/small/second-expedition.test.ts
+    Spec: test/second-expedition.test.ts
     In: the second expedition
     Test: knows of a company come back that it has met him, and says what bringing him up is worth
 
   Scenario: says what is below a level by where it is, where that is all it is called
-    Spec: test/small/tally-board.test.ts
+    Spec: test/tally-board.test.ts
     In: the tally-board
     Test: says what is below a level by where it is, where that is all it is called
 
   Scenario: shows the hurt man met by his sister, once
-    Spec: test/small/second-expedition.test.ts
+    Spec: test/second-expedition.test.ts
     In: the second expedition
     Test: shows the hurt man met by his sister, once

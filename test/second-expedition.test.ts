@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { TallyTown as T } from '../support/tally-town';
-import { Environment } from '../../src/campaign/environment';
+import { TallyTown as T } from './support/tally-town';
+import { Environment } from '../src/campaign/environment';
 import { ModuleWriter } from 'kyr-lang';
-import { Undertakings } from '../../src/presentation/undertakings';
-import { TownReturn } from '../../src/world/town-return';
+import { Undertakings } from '../src/presentation/undertakings';
+import { TownReturn } from '../src/world/town-return';
 
 // The second expedition set by the first return (data/generation/town/notice.kyrt's return groups,
 // src/world/town-return.ts; the owner's focus strike, 29 November, late night), in the tally-board's fragment

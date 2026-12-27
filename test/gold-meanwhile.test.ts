@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { DeepRooms } from '../../src/world/deep/deep-rooms';
-import { AimAside } from '../../src/presentation/aim-aside';
-import { AimGrown } from '../../src/presentation/aim-grown';
+import { Tiny } from './support/tiny';
+import { DeepRooms } from '../src/world/deep/deep-rooms';
+import { AimAside } from '../src/presentation/aim-aside';
+import { AimGrown } from '../src/presentation/aim-grown';
 
 // Told that what the aim goes to is beyond the company as it stands, "more hands, or more seasoning, first", the page
 // leads to the one or the other (OR-11106): s4's mage, the goblins in the adit beyond her, had gone forty moves about

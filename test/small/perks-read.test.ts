@@ -57,7 +57,7 @@ describe('the perks the rules read', () => {
   });
   it('are written of the company alone', async () => {
     const t = await held(pass, ['dares_a_bout'], ['inhabitants']);
-    // Besides what each of them is at heart (Roles.perk; test/small/roles-read), drawn with them.
+    // Besides what each of them is at heart (Roles.perk; test/roles-read), drawn with them.
     const taken = t.world.related('holdsPerk').map(r => r.args).filter(([, perk]) => !perk!.startsWith('born_'));
     expect(taken).toEqual([[expect.stringContaining('party_1'), 'dares_a_bout']]);
   });

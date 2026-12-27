@@ -308,7 +308,7 @@ Feature: Creatures with lore
     Sources: OR-11105
 
   Scenario: what led lives meet reads the kinds that stand where a life stands, a group by its members, people apart
-    Spec: test/small/met-night.test.ts
+    Spec: test/met-night.test.ts
     In: what led lives meet, read every night
     Test: reads the kinds that stand where a life stands, a group by its members, people apart
     Sources: OR-11105

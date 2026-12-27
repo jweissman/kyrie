@@ -263,7 +263,7 @@
   {
    "id": "TB-12",
    "what": "One resolution from the glance to doable rows (Doable.of), replacing Runner.within/way/keyed, Terminal.led/way and AutoplayRun.led's `#talk` slicing (WD-15's talk/topic gap); `bin/kyrie serve` folded into the runner (checkpoint, resume, card) and retired (mission-22/audit/threads.md \u00a71\u20132)",
-   "status": "fixed (19 Nov, verified (maturity-next-steps.md)): one presenter: Doable read by the runner, the terminal, autoplay and the page (GlanceStage.acted asks Doable since ad68847e1); test/small/one-projection holds no it.failing (21 pass)",
+   "status": "fixed (19 Nov, verified (maturity-next-steps.md)): one presenter: Doable read by the runner, the terminal, autoplay and the page (GlanceStage.acted asks Doable since ad68847e1); test/one-projection holds no it.failing (21 pass)",
    "feature": "terminal"
   },
   {

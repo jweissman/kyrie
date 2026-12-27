@@ -33,7 +33,7 @@ export class ColourHoldings {
     return seat?.space?.kind !== 'settlement';
   }
   // Whoever goes with the company owns its things (its creatures' own ids own nothing: read by them, every herb and
-  // draught a life carried had been read as none; held by test/small/woods-go-on).
+  // draught a life carried had been read as none; held by test/woods-go-on).
   static holdings(s: Pick<PlaySession, 'campaign'>): Holdings {
     const w = s.campaign.world, ours = new Set(['party', ...w.related('memberOf').filter(r => r.args[1] === 'party')
       .map(r => r.args[0]!)]);

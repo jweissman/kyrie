@@ -178,7 +178,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | C13 | Causal dossiers before generated mysteries | reference: lives in forward design notes | — |  |
 | C14 | Tonal centres per situation | reference: lives in NP-01, NP-04 | — |  |
 | CB-01 | First-hour fights trivial: challenge rated 1–2 in every round, most players lost… | closed (24 Nov): test/features/conflict/fights-cost.pin | P1 |  |
-| CB-02 | The fight's reckoning is unreliable: hobs reckoned "hard" never hit (level-one trial… | closed (20 Nov, tribunal): test/small/forecast-honest | P1 |  |
+| CB-02 | The fight's reckoning is unreliable: hobs reckoned "hard" never hit (level-one trial… | closed (20 Nov, tribunal): test/forecast-honest | P1 |  |
 | CB-03 | A lone first-level mage meets 11 of the 14 first-hour bands as… | closed (20 Nov): test/weir-mage-odds | P1 |  |
 | CB-04 | Placed road troubles kill any lone novice who stands and fights, a… | decided (16 Nov) | P1 |  |
 | CB-05 | A failed check is free to retry; there is no `Resolve …… | closed (20 Nov, tribunal): test/small/check-once | P1 |  |
@@ -311,7 +311,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | CP-18 | No danger on the representative route (S3-0, 20 November: the warrior's drove… | closed (20 Nov): test/gate-well-conger | P1 |  |
 | CP-20 | Paintings against the world's sky (BRIEF §3.4, "do not depict a sunny… | closed (23 Nov, scenes-1123): test/features/world/the-sky-in-the-painting.pin | P1 |  |
 | CR-02 | Two cities of Seven Towers: Gosse's Company builds its own "Dun Rierdan"… | bankrupt (29 Nov) | P2 |  |
-| CR-03 | Creation asked who one is after what one did: a man could… | fixed (19 Nov): test/small/creation-ways | P1 |  |
+| CR-03 | Creation asked who one is after what one did: a man could… | fixed (19 Nov): test/creation-ways | P1 |  |
 | DC-01 | The handoff is a draft: §4 is empty, and the register is… | fixed · 12 Nov | P1 |  |
 | DC-02 | The 74 UNT gap rows were never entered into any mission register,… | fixed | P2 |  |
 | DC-03 | R10: a drift review at each closure; a current-invariants appendix; doc freshness… | bankrupt (29 Nov) | P3 |  |
@@ -561,9 +561,9 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-85 | Variability as a direction, with deeper Kyr and Deem interactions (the owner,… | bankrupt (29 Nov) | P2 |  |
 | OR-86 | The title's Encyclopedia carries an icon; it was meant to have the… | fixed (18 Nov): test/small/title-ways | P2 |  |
 | OR-87 | "Hold" shows on more than one row at once; it should be… | fixed (18 Nov): test/hold-hint-browser | P1 |  |
-| OR-88 | Backgrounds paged; show them all on one page, each with what the… | fixed (18 Nov): test/small/creation-ways | P1 |  |
+| OR-88 | Backgrounds paged; show them all on one page, each with what the… | fixed (18 Nov): test/creation-ways | P1 |  |
 | OR-89 | A star-sign gives nothing and says little: a perk chosen with the… | fixed (18 Nov): test/small/sky-gifts | P1 |  |
-| OR-90 | Casters no longer choose a school or domain, and a trade is… | fixed (18 Nov): test/small/creation-ways | P1 |  |
+| OR-90 | Casters no longer choose a school or domain, and a trade is… | fixed (18 Nov): test/creation-ways | P1 |  |
 | OR-91 | Every input answered at once, a long press's commitment secure (the owner,… | closed (21 Nov): test/input-answered-browser | P0 |  |
 | OR-92 | The encyclopedia not faithfully carried into play and creation: the spell schools'… | fixed (18 Nov): test/small/spell-school-glyphs | P1 |  |
 | OR-93 | Explicit starting-spell selection for casters again, even on a page of its… | fixed (18 Nov): test/small/first-spells-chosen | P1 |  |
@@ -774,7 +774,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-620 | A walk keeps some 1.5 MB of heap a step (195 →… | closed (25 Nov): test/small/kept-holds-no-world | P1 |  |
 | OR-632 | Every other place the map draws planned on every turn, the map… | closed (25 Nov, routes-1125): test/small/charted-on-demand | P2 |  |
 | OR-633 | What is left of routes on demand (step 3): an ordinary turn… | closed (25 Nov): test/small/charted-on-demand | P2 |  |
-| OR-641 | The old woods are the same in every weather and do not… | closed (25 Nov): test/small/woods-go-on | P2 |  |
+| OR-641 | The old woods are the same in every weather and do not… | closed (25 Nov): test/woods-go-on | P2 |  |
 | OR-643 | The deep place under the old woods still speaks of a town… | closed (25 Nov): test/small/reference-settlement | P2 |  |
 | OR-644 | A new life begins where it is unclear how to get to… | closed (25 Nov): test/fresh-seeds | P1 |  |
 | OR-646 | The deeper levels teach nothing the first did not, said before going… | closed (25 Nov): test/small/reference-settlement | P2 |  |
@@ -928,8 +928,8 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-1249 | The Atlas's colour only in its three marks: place-marks (horizontal), action-marks (vertical)… | closed (26 Nov, earn-1126): test/small/colour-grammar | P2 |  |
 | OR-1253 | A lookout climbed shows its own neighbourhood, told once in words, without… | closed (26 Nov, earn-1126): test/vantage | P1 |  |
 | OR-1271 | New Game's "Map (your saved game's)" choice is unintelligible: it is called… | closed (27 Nov): test/begin-flow | P1 |  |
-| OR-1272 | Creation shows identity choices such as ancestry and gender as already chosen… | closed (27 Nov): test/small/creation-ways | P2 |  |
-| OR-1274 | "Roll again" over a list shown in alphabetical order ("What did you… | closed (27 Nov): test/small/creation-ways | P1 |  |
+| OR-1272 | Creation shows identity choices such as ancestry and gender as already chosen… | closed (27 Nov): test/creation-ways | P2 |  |
+| OR-1274 | "Roll again" over a list shown in alphabetical order ("What did you… | closed (27 Nov): test/creation-ways | P1 |  |
 | OR-1295 | Outside a fight, a row unfolds rows of its own ("Look at… | closed (27 Nov, flat-1126): test/small/one-flat-level | P0 |  |
 | OR-1296 | Choosing a target in a fight extends a copy of the menu… | closed (27 Nov, flat-1126): test/small/whom-in-place | P1 |  |
 | OR-1297 | The start still sends the company to the map: compactification's unity of… | closed (30 Nov, gate-1130): test/features/world/the-start-is-the-dungeon.pin | P1 | country |
@@ -983,7 +983,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-1491 | Lenses, the map and the rail without a find (the owner's playtest… | closed (27 Nov): test/one-menu-census | P1 |  |
 | OR-1492 | The backstage is more than your character (the owner's playtest of 27… | closed (27 Nov): test/small/surfaces-earned | P1 |  |
 | OR-1493 | Ovals for opponents' portraits in a fight (the owner's playtest of 27… | closed (27 Nov): test/small/fight-portraits | P2 |  |
-| OR-1494 | The terminal and the runner do not draw the place's question (OR-1490):… | closed (27 Nov): test/small/one-projection | P2 |  |
+| OR-1494 | The terminal and the runner do not draw the place's question (OR-1490):… | closed (27 Nov): test/one-projection | P2 |  |
 | OR-1495 | A big place's question runs to many pages (Iscoed's green: the four… | closed (27 Nov): test/one-menu-census | P2 |  |
 | OR-1501 | The reference game's first dungeon was hard to find: the fallen stones… | closed (27 Nov): test/features/world/the-stones-in-sight.pin | P1 |  |
 | OR-1502 | Points of interest are not legible everywhere a company stands: after the… | closed (27 Nov): test/small/frontier | P2 |  |
@@ -1045,9 +1045,9 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-1855 | A fight with five rats took about ten rounds of letting the… | closed (28 Nov): test/small/morale-shaken | P2 |  |
 | OR-1856 | The brothers' errand is split over two places and two orders: the… | closed (28 Nov): test/features/world/the-writing-copied-where-cut.pin | P2 |  |
 | OR-1857 | An act whose consequence brings a fight says nothing of it in… | closed (28 Nov): test/small/wandering | P2 |  |
-| OR-1858 | A fight the company cannot hurt is a slog: three banshees resisting… | closed (28 Nov): test/small/expedition-caution | P2 |  |
+| OR-1858 | A fight the company cannot hurt is a slog: three banshees resisting… | closed (28 Nov): test/expedition-caution | P2 |  |
 | OR-1859 | A way into the dungeon is named as a way out: at… | closed (28 Nov): test/features/world/the-stair-both-ways.pin | P2 |  |
-| OR-1860 | The world gate's five expeditions on the reference seed (s0) end at… | closed (28 Nov): test/small/expedition-caution | P1 |  |
+| OR-1860 | The world gate's five expeditions on the reference seed (s0) end at… | closed (28 Nov): test/expedition-caution | P1 |  |
 | OR-1862 | A way out of a dungeon the company has secured (a rope… | closed (28 Nov): test/descents | P3 |  |
 | OR-1863 | A fight's telegraphs and warnings in words the kind does not have:… | closed (9 Dec, defects-1222): test/small/telegraphs | P2 | engagements |
 | OR-1864 | The first band of each of the deep's levels fights to the… | closed (28 Nov): test/features/world/the-deep-renewed.pin | P2 |  |
@@ -1056,12 +1056,12 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-1880 | The rail as the owner set it (27 November, late, refining one… | closed (28 Nov, rail-1128): test/small/folded-rail | P1 |  |
 | OR-1882 | A perk chosen at creation was never held in play: CompanyChoices, which… | closed (28 Nov, rail-1128): test/small/folded-rail | P1 |  |
 | OR-1883 | Climbing to a high spot told the view as a fold-out of… | closed (28 Nov, rail-1128): test/panorama | P1 |  |
-| OR-1890 | A careful company makes no headway in the reference dungeon: the five… | closed (28 Nov): test/small/expedition-caution | P1 |  |
+| OR-1890 | A careful company makes no headway in the reference dungeon: the five… | closed (28 Nov): test/expedition-caution | P1 |  |
 | OR-1900 | A new world's Kyr that templates write is still filled as text… | closed (28 Nov, tmpl-1128): test/generated-ir | P2 |  |
 | OR-1901 | A module compiled before is kept by its texts, and its semantic… | closed (28 Nov): test/small/compiled-files | P2 |  |
 | OR-1910 | Each expedition after the first walked the same woods and rooms down… | closed (28 Nov): test/descents | P2 |  |
-| OR-1920 | The reference seed's careful company (s0) makes one fight a trip in… | closed (28 Nov): test/small/expedition-caution | P1 |  |
-| OR-1921 | A fight reckoned fair is lost twice running: s4's adit goblins (three… | closed (28 Nov): test/small/expedition-caution | P2 |  |
+| OR-1920 | The reference seed's careful company (s0) makes one fight a trip in… | closed (28 Nov): test/expedition-caution | P1 |  |
+| OR-1921 | A fight reckoned fair is lost twice running: s4's adit goblins (three… | closed (28 Nov): test/expedition-caution | P2 |  |
 | OR-1940 | The Delvers' mine under the old woods is told by its hillside:… | closed (28 Nov): test/small/deep-wooded | P2 |  |
 | OR-1950 | The page refused to draw a room next to which two bands… | closed (28 Nov): test/small/drawn-first | P1 |  |
 | OR-1951 | The careful company, whole, draws out what it cannot reckon and loses… | closed (28 Nov): test/small/heard-every | P2 |  |
@@ -1331,7 +1331,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-6902 | A talk with a warning threat is led as the danger's way… | closed (2 Dec, aimrow-1202): test/small/threat-bearing | P2 | engagements |
 | OR-7000 | The repetition census read a hand of cards as nothing new: main… | closed (2 Dec, censusfix-1202): test/repetition-census | P1 | breathing-pace |
 | OR-7001 | Asking a companion to stay tells nothing: on s0, below in the… | closed (11 Dec, bugs-1219): test/small/stay-here-told | P2 | companions |
-| OR-7002 | Town news told to a company still below as if it had… | closed (10 Dec, bugs-1219): test/small/second-expedition | P2 | news |
+| OR-7002 | Town news told to a company still below as if it had… | closed (10 Dec, bugs-1219): test/second-expedition | P2 | news |
 | OR-7100 | The deployed site's health smoke (pages.yml: scripts/health-smoke.ts on /health) has said "nothing… | closed (2 Dec, health-1202): test/health-walk | P1 | testing |
 | OR-7111 | An aim across the hex walked on foot while the map is… | superseded (25 Dec) by DR-409: test/small/aims-past-the-edge | P2 | adventures |
 | OR-7113 | The first dungeon's only way in on s7 is through a band… | closed (2 Dec, entry-1202): test/secure-entry | P1 | dungeons |
@@ -1609,7 +1609,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-9020 | A riddle, a talk's leave and the Spectrum's trade stand apart from… | closed (21 Dec, exit2-1221): test/riddle-focus | P1 | rows |
 | OR-9021 | A lens drawn only where the place's four are asked. At the… | closed (21 Dec, four3-1219): test/small/lens-pages-clients | P1 | rows |
 | OR-9040 | A site painted by the kind the map knows it for falls… | closed (20 Dec, defects11-1219): test/small/site-own-painting | P2 | paintings |
-| OR-9060 | The world gate's careful company runs from fights the page says it… | closed (16 Dec, vary10-1219): test/small/expedition-caution | P2 | engagements |
+| OR-9060 | The world gate's careful company runs from fights the page says it… | closed (16 Dec, vary10-1219): test/expedition-caution | P2 | engagements |
 | OR-9160 | The oubliette's Captain Morrow is no real danger and his confrontation touches… | closed (21 Dec): test/opening-players | P1 | openings |
 | OR-9161 | No ratchet holds the Kyr written in script folders: the oubliette is… | closed (21 Dec): test/small/script-kyr | P2 | forms |
 | OR-9162 | The script dialect is proved in one adventure only: the adit (Under… | closed (24 Dec): test/small/opening-scene | P2 | forms |
@@ -1620,7 +1620,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-9201 | A way down skips floors: from the first level to the fourth.… | closed (21 Dec, defects12-1221): test/small/depth-steps | P1 | world |
 | OR-9209 | Tethys draws paintings and portraits against its setting: from the moon to… | closed (21 Dec, defects14-1221): test/boundary-coexist | P2 | art |
 | OR-9212 | The world map shows one place and goes to another of the… | closed (21 Dec, defects12-1221): test/small/one-stonegate | P1 | travel |
-| OR-9213 | Worlds hold two places of one name at the world level (the… | closed (21 Dec, defects13-1221): test/small/places-named-apart | P2 | world |
+| OR-9213 | Worlds hold two places of one name at the world level (the… | closed (21 Dec, defects13-1221): test/places-named-apart | P2 | world |
 | OR-9215 | The diamond does not take the colours of the pips of the… | closed (21 Dec, defects13-1221): test/small/diamond-takes-pips | P2 | page-ui |
 | OR-9216 | More than one lens can be selected at once | closed (21 Dec, defects13-1221): test/small/one-lens-on | P2 | page-ui |
 | OR-9220 | The shipped Tethys took two of Imbar's leaks the platform had repaired:… | closed (21 Dec, exit-1221): test/boundary-coexist | P2 | other-genres |
@@ -1653,7 +1653,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-9575 | Two aims held lead to each other's places while the aim followed… | closed (26 Dec): test/small/idle-after-wait | P1 | gold-thread |
 | OR-9581 | The gold leads the Rì's commission round between the first town's green… | closed (r5) · 22 Dec: test/career-world | P2 | gold-thread |
 | OR-9582 | A province entered by both its ways in, in time, shows both… | closed (22 Dec, names-1222): test/frontier | P2 | adventures |
-| OR-9583 | Worlds still held two places of one name: the world gate's band… | closed (22 Dec, names-1222): test/small/places-named-apart | P2 | world |
+| OR-9583 | Worlds still held two places of one name: the world gate's band… | closed (22 Dec, names-1222): test/places-named-apart | P2 | world |
 | OR-9587 | A Parliament of Books carried 55 talk-only topics, whose words were all… | closed (23 Dec, prune-1223): test/inert-acts-corpus-1 | P3 | authoring |
 | OR-9589 | The census's curious walker wasted its steps or its days on a… | closed (23 Dec, census-1223): src/autoplay/curious.ts | P2 | adventures |
 | OR-9591 | A lazily realised adventure does not behave as the world installed whole… | closed (23 Dec): src/campaign/clock-shift.ts | P1 | architecture |
@@ -1768,7 +1768,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-10305 | Look gold for a row already drawn. P35: in the pit, Wenna's… | closed (26 Dec, drawn-1226): test/features/world/gold-to-help.pin | P1 | rows |
 | OR-10306 | "Tell Dayereth plainly what you mean to do" never said what was… | closed (26 Dec, drawn-1226): test/small/declared-words-drawn | P2 | talk-focus |
 | OR-10307 | The compass said nothing of what it did. P110–P111: pressed twice at… | closed (26 Dec, drawn-1226): test/features/world/gold-to-help.pin | P2 | rows |
-| OR-10310 | "You would likely beat Captain Morrow", and the bout was lost four… | closed (26 Dec): test/small/forecast-yard | P1 | fights |
+| OR-10310 | "You would likely beat Captain Morrow", and the bout was lost four… | closed (26 Dec): test/forecast-yard | P1 | fights |
 | OR-10311 | One goblin band, two forecasts side by side. impatient-presser-v3-3, P92: "Attack the… | closed (26 Dec): test/features/conflict/words-at-a-cost.pin | P2 | fights |
 | OR-10312 | A blockade told, and the gold walked past it. impatient-presser-v3-3, P95 and… | closed (26 Dec): test/small/gold-standoff | P1 | gold-thread |
 | OR-10313 | The gold stops without a word. impatient-presser-v3-3, P107: at the ore bin,… | closed (26 Dec): test/small/gold-contract | P1 | gold-thread |
@@ -1780,7 +1780,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-10332 | At 1280 the fight log fades the painting's dark backing away with… | closed (r5): test/small/fight-fresh-scrolls | P2 | fights |
 | OR-10333 | A sight added to a running campaign loses its placement in the… | closed (r5): test/small/perceived-parts | P2 | teaching |
 | OR-10334 | Grounding Ianto's boat counts as delivery. The salter pays for a whole… | closed (r5): test/pans-cut | P1 | jobs |
-| OR-10335 | The careful expedition buys a cloak of protection and counts it as… | closed (r5): test/small/expedition-caution | P2 | testing |
+| OR-10335 | The careful expedition buys a cloak of protection and counts it as… | closed (r5): test/expedition-caution | P2 | testing |
 | OR-10336 | In WebKit a first hold at Standing and Calling can leave creation… | closed (r5): test/small/press-hold | P1 | rows |
 | OR-10337 | The warren loses the route outside after fighting the rats. The compass… | closed (r5): test/small/way-back-on-the-compass | P2 | rows |
 | OR-10338 | Gilbert's name reads 4.34 against 4.5 on the army's road at 390. | closed (r5) | P2 | rows |
@@ -1805,7 +1805,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-10940 | Whoever a painted sitter fits is drawn as one, and no two people of a town share a sitter | closed (28 Dec, pictures-1228): test/small/sitters | P2 | art |
 | OR-10941 | The books' chapters are opened by plates in the books' own look | closed (28 Dec, pictures-1228): test/small/book-openings | P2 | art |
 | OR-11094 | A perk for each trait of the persona, offered to whoever has it | closed (28 Dec, perks-1228): test/small/trait-perks | P2 | perks-unlock |
-| OR-11095 | A standing trait for each of the sixteen archetypes | closed (24 Dec, perks-1228): test/small/roles-read; ten of them, the six that wait split into OR-11024 to OR-11029 | P2 | perks-unlock |
+| OR-11095 | A standing trait for each of the sixteen archetypes | closed (24 Dec, perks-1228): test/roles-read; ten of them, the six that wait split into OR-11024 to OR-11029 | P2 | perks-unlock |
 | OR-11159 | The woods beside the first town are worth a walk | closed (24 Dec, misread): the 66 "dead ends" were the ways in to other countries, hidden until told of (RegionGates.leads); the wood is eleven places, eight with somebody or something there | P1 |  |
 | OR-11188 | Trade kept no mark: on the painted page its own row in the talk never drew the one it had, nor did any ware or sale inside it; it always opened on buying, and could stand behind Something else… | closed (24 Dec, instruments-1224): test/features/world/a-deal-to-the-sale.pin | P1 | trade |
 | OR-11189 | A dealer who names a price for a thing was marked by nothing with that thing in the pack; only a sale at half its worth was | closed (24 Dec, instruments-1224): src/presentation/deals.ts, test/features/world/a-deal-to-the-sale.pin | P1 | trade |

@@ -406,7 +406,7 @@ Feature: Companions and hirelings
 
   @OR-12618
   Scenario: Somebody of each calling can be hired in the town a life begins in (OR-12618)
-    Spec: test/small/town-hires.test.ts
+    Spec: test/town-hires.test.ts
     In: the hires of a first town
     Test: are, with those already there, one of each calling that goes adventuring
     Status: closed (27 Dec, hires-1227). Before, over ten worlds (a1, thorn, kite, mere, cov11, wren, s0, s1, s4, s22), no
@@ -424,12 +424,12 @@ Feature: Companions and hirelings
       marked
 
   Scenario: Each who can be hired in a first town is in the country's own Kyr, human, for what a first errand pays (OR-12618)
-    Spec: test/small/town-hires.test.ts
+    Spec: test/town-hires.test.ts
     In: the hires of a first town
     Test: are each somebody the town's own Kyr has, of the people the sitters are of, for what a first errand pays
 
   Scenario: Each who can be hired in a first town has a sitter painted for them (OR-12618)
-    Spec: test/small/town-hires.test.ts
+    Spec: test/town-hires.test.ts
     In: the hires of a first town
     Test: are each somebody a sitter is painted for, as is the traveller of any trade
 

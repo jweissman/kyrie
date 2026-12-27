@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { DeepCarried } from '../../src/world/deep/deep-carried';
-import { DeepPurposes } from '../../src/world/deep/deep-purposes';
-import { DeepSites } from '../../src/world/deep/deep-sites';
-import { DeepTime } from '../../src/world/deep/deep-time';
-import { KyrTemplates } from '../../src/world/kyr-template';
-import { ModuleSource } from '../../src/world/kyr-values';
-import type { Region, Site } from '../../src/world/region-writer';
-import { Tiny } from '../support/tiny';
+import { DeepCarried } from '../src/world/deep/deep-carried';
+import { DeepPurposes } from '../src/world/deep/deep-purposes';
+import { DeepSites } from '../src/world/deep/deep-sites';
+import { DeepTime } from '../src/world/deep/deep-time';
+import { KyrTemplates } from '../src/world/kyr-template';
+import { ModuleSource } from '../src/world/kyr-values';
+import type { Region, Site } from '../src/world/region-writer';
+import { Tiny } from './support/tiny';
 
 // What a band of the deep leaves where it was, beaten without a killing (OR-10695; inhabitants.kyr, sheds): faced down,
 // its things and not its purse; yielding, all it has and its arms; talked round, nothing of its own. Left as

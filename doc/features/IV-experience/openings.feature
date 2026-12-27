@@ -339,13 +339,13 @@ Feature: Openings
 
   @OR-10895
   Scenario: A new life begins on the way into its town, never on the debt, and never dealt the oubliette (OR-10895; OR-7910 before)
-    Spec: test/small/condemned.test.ts
+    Spec: test/condemned.test.ts
     In: how a new life of the reference game begins
     Test: is on the way into its town, whatever its calling and its name, never on the debt
 
   @OR-7910
   Scenario: The oubliette is for a life that takes the perk that means it, told its first dark as it sets out (OR-10895)
-    Spec: test/small/condemned.test.ts
+    Spec: test/condemned.test.ts
     In: the condemned
     Test: is chosen, never dealt, and begins and is told in the oubliette
 
@@ -415,7 +415,7 @@ Feature: Openings
     Test: gives his word, which lets the ladder down, binds Kell, and pays nothing
 
   Scenario: Morrow's round heard first and lain hidden from (OR-11019)
-    Spec: test/small/mill-round.test.ts
+    Spec: test/mill-round.test.ts
     In: Morrow's round
     Test: is heard first, and lain hidden from, and what he owes is overheard
 

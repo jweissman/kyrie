@@ -398,7 +398,7 @@ they never change the world.
   `combat`, `travel`, `bound`, `repeat`, `atmosphere`, `ending`, `serial`, `transcript` and others. The page draws a
   `Frame`. It does not compute one.
 
-**One projection.** `test/small/one-projection.test.ts` holds that the page, the terminal and the runner lead with
+**One projection.** `test/one-projection.test.ts` holds that the page, the terminal and the runner lead with
 the same four acts in the same order, each done by the same command. `scripts/client-parity.ts` measures divergence
 nightly (zero allowed). `scripts/client-decisions.ts` counts places in `web/` that compose, page or remember rows
 for themselves (`test/small/client-decisions.test.ts`; the counts may only fall, kept with `--write`).

@@ -86,7 +86,7 @@ The page frame (OR-305) belongs here too. The frame's placement and behaviour ar
 menu, and in what order, comes from this surface.
 
 The package boundary makes the parity contract checkable. A client that imports only `kyrie-player`'s types and the
-host protocol cannot decide gameplay, because it has nothing to decide it with. `test/small/creation-four` already
+host protocol cannot decide gameplay, because it has nothing to decide it with. `test/creation-four` already
 holds the terminal to "imports nothing of creation but types", for creation alone. Extended to the whole package, it
 is the mechanical form of "full parity across clients".
 

@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { TownTally, type TallyKind } from '../../src/world/town-tally';
-import { PlayerView } from '../../src/presentation/player-view';
-import { Pursuit } from '../../src/session/pursuit';
-import { Crossings } from '../support/crossings';
-import { HeldWalk } from '../support/held-walk';
-import { HonestPlayer } from '../support/honest-player';
-import { LevelEarned } from '../support/level-earned';
-import { TallyTown as T } from '../support/tally-town';
-import { Tiny } from '../support/tiny';
-import { Undertaken } from '../support/undertaken';
+import { TownTally, type TallyKind } from '../src/world/town-tally';
+import { PlayerView } from '../src/presentation/player-view';
+import { Pursuit } from '../src/session/pursuit';
+import { Crossings } from './support/crossings';
+import { HeldWalk } from './support/held-walk';
+import { HonestPlayer } from './support/honest-player';
+import { LevelEarned } from './support/level-earned';
+import { TallyTown as T } from './support/tally-town';
+import { Tiny } from './support/tiny';
+import { Undertaken } from './support/undertaken';
 
 // The instrument that holds to one undertaking (OR-11282) and tells a coming back from a wandering back (OR-11283), on
 // the town's tally-board in small (TallyTown): what it records as work is taken, what it says each press gave toward

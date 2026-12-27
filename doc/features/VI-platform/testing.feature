@@ -819,7 +819,7 @@ Feature: Testing instruments
     Test: fails a night on which more is lost or less comes to its end, by more than a tenth, and names each thread lost
     Sources: OR-11282; DR-411
     Status: closed (26 Dec, batch-1226k): sixteen lives take up each aim, job and favour the page offers and hold to it
-      for sixty presses at most (scripts/census/held.ts; test/small/held-walk), at each press a step, a bar or a wait
+      for sixty presses at most (scripts/census/held.ts; test/held-walk), at each press a step, a bar or a wait
       said, or the thread kept as lost there; no round walked with nothing changed; what is offered after an end is
       read too. The first reading had 108 taken, 85 brought to an end and 7 lost where the page leads away; this one
       100, 78 and 2, with eighteen still held to when the walk let them go and four cut off by a death, nothing untrue
@@ -838,7 +838,7 @@ Feature: Testing instruments
 
   @OR-11283 @P2 @requirement
   Scenario: Coming back is told from wandering back
-    Spec: test/small/met-night.test.ts
+    Spec: test/met-night.test.ts
     In: what led lives meet, read every night
     Test: tells coming back from wandering back, and holds the wandering alone
     Sources: a review the owner passed on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)

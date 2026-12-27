@@ -35,27 +35,27 @@ Feature: Interlocutors who ask, test and teach
     Test: asks in turn, teaches for coin what then shows in the woods, and tests before telling
 
   Scenario: says whose mother went alone, asks who goes with the company, and is kept (OR-10824)
-    Spec: test/small/dealer-asks.test.ts
+    Spec: test/dealer-asks.test.ts
     In: the one who buys what the wild gives
     Test: says whose mother went alone, asks who goes with the company, and is kept
 
   Scenario: is overheard: whoever at the fire would come puts in a word, and is no stranger after (OR-10824)
-    Spec: test/small/dealer-asks.test.ts
+    Spec: test/dealer-asks.test.ts
     In: the one who buys what the wild gives
     Test: is overheard: whoever at the fire would come puts in a word, and is no stranger after
 
   Scenario: asks after her when the company comes back up, and says where to look (OR-10824)
-    Spec: test/small/dealer-asks.test.ts
+    Spec: test/dealer-asks.test.ts
     In: the one who buys what the wild gives
     Test: asks after her when the company comes back up, and says where to look
 
   Scenario: says what it is to see the bell for sale, and hears it hung (OR-10824)
-    Spec: test/small/dealer-asks.test.ts
+    Spec: test/dealer-asks.test.ts
     In: the one who buys what the wild gives
     Test: hears the bell hung
 
   Scenario: the store lays in what the company says it wanted under the stones, by the next day (OR-10824)
-    Spec: test/small/dealer-asks.test.ts
+    Spec: test/dealer-asks.test.ts
     In: what the store lays in
     Test: is what the company says it wanted under the stones, by the next day
 
