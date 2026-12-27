@@ -93,7 +93,8 @@ export class LedUnchosen {
     for (let i = log.length - 1; by && n < this.after && i >= Math.max(0, log.length - this.reach); i--) {
       const at = by.get(i), came = log[i]!;
       if (at && at.here !== here) { break; }
-      if (at?.shown.has(key) && !JourneyLeg.is(came) && (!this.talked(came) || this.turned(log, i, at))) { n++; }
+      if (!at?.shown.has(key) || JourneyLeg.is(came) || this.grown(came)) { continue; }
+      if (!this.talked(came) || this.turned(log, i, at)) { n++; }
     }
     return n >= this.after || (!!by && this.carried(by, log, key));
   }
@@ -104,7 +105,7 @@ export class LedUnchosen {
     const at: string[] = [];
     for (let i = log.length - 1, decisions = 0; i >= 0 && decisions < 2 * this.after - 1; i--) {
       const page = by.get(i);
-      if (JourneyLeg.is(log[i]!)) { continue; }
+      if (JourneyLeg.is(log[i]!) || this.grown(log[i]!)) { continue; }
       decisions++;
       if (page?.shown.has(key)) { at.push(page.here); } else { at.length = 0; }
       if (at.length >= this.after && new Set(at).size > 1) { return true; }
@@ -117,7 +118,7 @@ export class LedUnchosen {
     let n = 0;
     const oldest = Math.max(0, log.length - this.reach);
     for (let i = log.length - 1, decisions = 0; i >= oldest && decisions < 2 * this.after; i--) {
-      if (JourneyLeg.is(log[i]!) || this.talked(log[i]!)) { continue; }
+      if (JourneyLeg.is(log[i]!) || this.talked(log[i]!) || this.grown(log[i]!)) { continue; }
       decisions++;
       const at = by.get(i);
       if (at?.here !== here) { break; }
@@ -167,7 +168,7 @@ export class LedUnchosen {
       if (JourneyLeg.is(log[i]!)) { ended ??= log[i]!; continue; }
       const came = ended ?? log[i]!;
       ended = undefined;
-      if (this.talked(log[i]!) && !this.turned(log, i, at)) { continue; }
+      if (this.grown(came) || (this.talked(log[i]!) && !this.turned(log, i, at))) { continue; }
       if (this.chosen(campaign, came, key)) { return n; }
       for (let page = at; page; page = page.before) {
         if (!page.drawn.has(key)) { continue; }
@@ -176,6 +177,12 @@ export class LedUnchosen {
       }
     }
     return n;
+  }
+  // What a member makes of a level: asked for before the four (PerkAsked) or taken in the Book, and no row of the four
+  // passed over for it. A thief brought home by "To Leofric's apothecary, to sell the bronze mirror" had taken the
+  // company's three perks with that row the first of the page, and it was gone at the third (OR-12213).
+  private static grown({ action }: CampaignEvent): boolean {
+    return /^(take_perk|take_feat|raise_quality|learn_skill|learn_spell|prepare_spell)\(/.test(action);
   }
   // A command chosen from a talk's page: a word put to someone (its speaker), or the leave taken of them.
   static talked(event: CampaignEvent): boolean { return !!event.speaker || event.action.startsWith('take_leave('); }
