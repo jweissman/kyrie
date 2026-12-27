@@ -37,8 +37,12 @@ export class CompanySitters {
     return this.fitting(who).filter(id => this.stands.get(id)!.includes(calling));
   }
   private static calling(who: Pick<Joining, 'classId' | 'backgroundId'>): string {
-    const calling = who.classId ? Canon.resolve('classes', who.classId) : 'commoner';
+    const calling = this.called(who);
     return calling === 'commoner' && this.courtly.has(who.backgroundId ?? '') ? 'noble' : calling;
+  }
+  // Someone's calling by its own name, or none: a commoner.
+  static called({ classId }: { classId?: string | undefined }): string {
+    return classId ? Canon.resolve('classes', classId) : 'commoner';
   }
   // No child is of a company: a lad who comes along is painted as the youngest who sat.
   private static years(who: Said): Years | undefined {

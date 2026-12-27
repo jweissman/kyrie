@@ -1,6 +1,5 @@
 import portraits from '../../data/paintings/pcs.json';
 import folk from '../../data/generation/scenes/folk.json';
-import { Canon } from '../canon/canon';
 import { CompanySitters, type Joining } from './company-sitters';
 import { Likeness } from './likeness';
 import { Sitters } from './sitters';
@@ -145,8 +144,7 @@ export class CompanyPortraits {
     return !!kind && this.usable.some(p => p.class === kind && p.ancestry === who.raceId);
   }
   static kind(who: Pick<Sitting, 'classId' | 'backgroundId'>): string | undefined {
-    const resolved = who.classId ? Canon.resolve('classes', who.classId) : 'commoner';
-    const calling = this.near[resolved] ?? resolved;
+    const resolved = CompanySitters.called(who), calling = this.near[resolved] ?? resolved;
     if (calling !== 'commoner' && calling !== 'noble') {
       return !this.general.has(calling) && this.usable.some(p => p.class === calling) ? calling : undefined;
     }

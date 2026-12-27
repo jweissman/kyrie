@@ -1,5 +1,4 @@
-import { type Change, EntityIndex, WorldMade } from 'kyr-lang';
-import { Writers } from '../process/writers';
+import { type Change, EntityIndex } from 'kyr-lang';
 import type { Peopled } from '../ports/presentation-resources';
 import { CompanyPortraits } from './company-portraits';
 import { Sitters } from './sitters';
@@ -11,21 +10,28 @@ type Creature = Peopled['readout']['creatures'][number];
 // face someone is met in is the one they keep once hired, and nobody else in the world wears it.
 export class Joiners {
   // What is said of one who would come, comes, or came.
-  private static readonly ways = ['willing', 'travelsWith', 'joinedAs'];
+  private static readonly ways = new Set(['willing', 'travelsWith', 'joinedAs']);
   private static readonly known = new WeakMap<object, ReadonlySet<string>>();
   // Everyone who could be asked along, by who they are in the world.
   static of({ module }: Pick<Peopled, 'module'>): ReadonlySet<string> {
     const known = this.known.get(module);
     if (known) { return known; }
     const { byId } = EntityIndex.of(module.entities), ids = new Set<string>();
-    const acts = Writers.acts(module, this.ways).flatMap(a => [...a.success ?? [], ...a.failure ?? []]);
-    const changes: Change[] = [...acts, ...Writers.rules(module, this.ways).flatMap(r => r.effects), ...module.initial];
-    for (const c of WorldMade.written(changes)) {
-      if (c.kind !== 'assert' || !this.ways.includes(c.call.name)) { continue; }
-      for (const who of c.call.args) { if (byId.has(who)) { ids.add(who); } }
+    for (const { success = [], failure = [] } of module.actions) {
+      this.named(success, byId, ids); this.named(failure, byId, ids);
     }
+    for (const { effects } of module.rules ?? []) { this.named(effects, byId, ids); }
+    this.named(module.initial, byId, ids);
     this.known.set(module, ids);
     return ids;
+  }
+  // Whom these changes, and what they make's own, say come along.
+  private static named(changes: readonly Change[], known: ReadonlyMap<string, unknown>, ids: Set<string>): void {
+    for (const c of changes) {
+      if (c.makes) { this.named(c.makes.changes, known, ids); }
+      if (c.kind !== 'assert' || !this.ways.has(c.call.name)) { continue; }
+      for (const who of c.call.args) { if (known.has(who)) { ids.add(who); } }
+    }
   }
   // The sitters the company set out as: nobody the world holds is painted in one (one who has joined is not among them:
   // they are painted as whoever they were met as).
