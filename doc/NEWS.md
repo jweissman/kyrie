@@ -264,6 +264,12 @@ unchanged: would a player willingly make a fifth expedition?
   too early is led to again once its hour comes (OR-12375, OR-12374).
 - **A turn is a little quicker.** What an aim waits for is asked only of the acts and rules that write of it, and three
   readings made over and over in a turn are made once: some 11 to 20 ms off a still turn (OR-12620 to OR-12623).
+- **What a page promises, it keeps.** Three promises are played out to their end by a spec, and the first town's bell comes
+  home four ways: who holds it, who asks after it, and who has heard of it each know it now. Finnan, who had a question
+  about the bell, stands on the first page to put it; the company told whose bell it is is no longer led to sell it; and
+  a commoner told of a dagger has a dagger (OR-12640 to OR-12646).
+- **A favour about a wall is answered at the wall.** Away from it, one act on the page gives your companion the time to go
+  back, and never in front of someone who would fall on you (OR-12586).
 
 ## Next to land
 
