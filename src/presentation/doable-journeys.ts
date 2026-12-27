@@ -164,11 +164,13 @@ export class DoableJourneys {
   }
   // The id a row led with across the country is drawn by: map:<place> for its journey's own.
   static id(choice: string): string { return choice.replace(/^travel:/, 'map:'); }
+  // A step into the next hex is the map's, and set out on as every journey of the map's is (Travel.go): done by the
+  // way's own command it is refused (Crossing), so that every such row of the map did nothing (OR-12700).
   private static mark(r: Row, kept: Set<string>, crossing: Set<string>): Row {
-    const to = r.to;
+    const to = r.to, goes = this.reached(r);
     return r.opens ? { ...r, opens: r.opens.map(k => this.mark(k, kept, crossing)) }
-      : (r.does?.startsWith('travel:') && !JourneyFold.keeps(kept, r.does)) || (to && crossing.has(to)) ? { ...r, map: true }
-        : r;
+      : to && crossing.has(to) ? { ...r, map: true, ...goes ? { does: goes } : {} }
+        : r.does?.startsWith('travel:') && !JourneyFold.keeps(kept, r.does) ? { ...r, map: true } : r;
   }
   // Only an ordinary step can stand in for a journey. A hazardous crossing may bind the same destination.
   static step(act: { does?: string; to?: string; binds?: Record<string, string> }): string | undefined {
