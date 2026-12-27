@@ -15,6 +15,8 @@ describe('a journey step', () => {
     await j.step('~Haul the lever up');
     expect([j.taken.length, j.campaign.running]).toEqual([1, false]);
     expect(await j.step('=50')).toBe('');
+    // And the next step says when the book closed and by what, as an author waiting past a deadline must know (AU-49).
+    await expect(j.step('Go on')).rejects.toThrow(/^No \/Go on\/: the book closed at watch \d+, .*, by p__opened: "The gate grinds open .*" \(on the way to watch 50\)$/);
   }, 60000);
   it('finds a thing by part of its name, then what is done with it', async () => {
     const j = await Journey.start('test/fixtures/probes/local-kind/probe.campaign.json', 'k');
