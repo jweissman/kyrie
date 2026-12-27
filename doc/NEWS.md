@@ -186,8 +186,8 @@ unchanged: would a player willingly make a fifth expedition?
   may teach, and an aim may end in having a thing (OR-12280 to OR-12294).
 - **The Bumping at Fendley,** a new adventure of two parishes and a stone moved by night: heard of in the first town by a
   peeled wand and its card, and settled at a ford in one of five ways. Its author's friction is mended, and some of the
-  older points beside it: a count takes each who answers it once, an author's spec forms are written down, and a clash
-  that would keep a new country out of the world is said (OR-11555, OR-12296 to OR-12298).
+  older points beside it: a count takes each who answers it once, all that a spec may say is written down, and an author
+  is told of a name that would keep their country out of the world (OR-11555, OR-12296 to OR-12298).
 - **A first press on the road in** is answered in about a third of a second, where a reader who pressed half a second
   after the page came had waited three (OR-12075).
 - **The way into the Mint of the Dead** says that it is a deadly fight and asks first: it opens from the first town's
