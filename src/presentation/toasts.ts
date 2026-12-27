@@ -39,7 +39,8 @@ export class Toasts {
       of: ToldConsequences.all(e).filter(c => !drawn.has(JSON.stringify(c)) && !Toasts.fought(e, c)) }));
     const of = units.flatMap(u => u.of);
     const out = [...DungeonCrossed.of(campaign.module, units.map(u => u.event), e => campaign.changed(e)),
-      ...this.held(of, this.things(of, drawn), units.some(u => Toasts.ate(campaign, u))),
+      ...this.held(of, this.things(of, drawn), { ate: units.some(u => Toasts.ate(campaign, u)),
+        swaps: !units.some(u => Toasts.lodging.test(u.event.action)) }),
       ...this.grown(of, party, this.why(units)), ...this.bodies(of, party),
       ...this.people(of), ...this.regard(of), ...this.noted(of, party, leaf.exchange),
       ...this.rolled(campaign, units, leaf.exchange?.said)];
@@ -68,7 +69,11 @@ export class Toasts {
   // is still said: it changed hands, and no line drawn has it.
   // ate: that a meal was had, its ration said to be eaten and not only gone ("−1 ration (0 now)", come into Brookland:
   // "no word of who ate it or why", the impatient presser of 26 December, P95; OR-11886).
-  private static held(of: readonly Come[], things: readonly Toast[], ate: boolean): Toast[] {
+  // swaps: not where the coin was for a bed: a coin paid for a pallet at the shrine, and the tooth Tolman gave the
+  // company in the morning, had been "−1 coin for a dagger" (OR-12446).
+  private static readonly lodging = /^take_lodging\(/;
+  private static held(of: readonly Come[], things: readonly Toast[], { ate, swaps }: { ate: boolean; swaps: boolean }):
+    Toast[] {
     const by = new Map<string, Sum>();
     for (const c of of) {
       if (!('of' in c)) { continue; }
@@ -77,7 +82,8 @@ export class Toasts {
       by.set(c.of, { ...was, n: was.n + (got || -c.quantity), got: was.got + got, left: c.left, of: [...was.of, c] });
     }
     const purse = [...by].find(([id]) => /(^|__)gold$/.test(id))?.[1];
-    const goods = [...by.values()].filter(x => x !== purse), swapped = purse ? this.swapped(purse, goods, things) : [];
+    const goods = [...by.values()].filter(x => x !== purse);
+    const swapped = purse && swaps ? this.swapped(purse, goods, things) : [];
     const coin = purse && { id: 'coin', kind: 'coin' as const, of: [...purse.of, ...swapped.flatMap(x => x.of)],
       text: swapped.length ? `${this.signed(purse.n)} ${purse.name} for ${Words.listed(swapped.map(x => x.said))}`
         : this.sum(purse, purse.name, 'paid') };

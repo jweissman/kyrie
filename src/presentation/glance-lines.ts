@@ -69,6 +69,8 @@ export class GlanceLines {
       ? this.contents(campaign, screen, { defs, told: [sight?.id, life?.id, life?.subject], charge }) : undefined;
     const lines = { ...sight ? { sight } : {}, ...said ? { life: said } : {}, ...contents ? { contents } : {} };
     const told = at.spent === undefined ? lines : this.within(screen, lines, at.spent, this.def(defs, life?.id ?? ''));
+    const armed = told.sight && !back ? this.armed(campaign, screen, defs) : [];
+    if (armed.length) { told.sight = { ...told.sight!, text: [told.sight!.text, ...armed].join(' ') }; }
     return { ...told, changed, pointed, ...life?.subject ? { lived: life.subject } : {} };
   }
   // What a place come to is told by at once, within a scene's three sentences (SceneBudget), as the page has told it
@@ -123,13 +125,12 @@ export class GlanceLines {
       && !works.has(t.id) && (byId.get(t.id)?.type === 'item' || (byId.get(t.id)?.type === 'thing' && lined.has(t.id))));
     const ranked = [...here.filter(t => lined.has(t.id)), ...here.filter(t => !lined.has(t.id) && t.valuable),
       ...here.filter(t => !lined.has(t.id) && !t.valuable)].slice(0, this.listed);
-    const armed = this.armed(campaign, screen, at.defs);
-    if (!ranked.length) { return armed.length ? { text: armed.join(' '), subjects: [] } : undefined; }
+    if (!ranked.length) { return undefined; }
     const names = ranked.map(t => Typography.plain(t.name));
     const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]!;
-    return { text: [...armed, this.curl(`You see ${list}.`)].join(' '), subjects: ranked.map(t => t.id) };
+    return { text: this.curl(`You see ${list}.`), subjects: ranked.map(t => t.id) };
   }
-  // What a trap that would hurt the company as it stands says of itself, whole, before what lies here: see
+  // What a trap that would hurt the company as it stands says of itself, whole, after the place's own sentence: see
   // Narrator.paragraphs (OR-12442).
   private static armed(campaign: CampaignView, screen: Screen, defs: Map<string, Observation>): string[] {
     const traps = CompanySenses.traps(campaign);
@@ -239,8 +240,11 @@ export class GlanceLines {
       // Its looks the first time it is met; after that it is known, and is only said to be here.
       const met = at.arrival !== 'opening' && !!at.recall.sawAt(threat.id);
       const here = this.here(threat, { warned: at.warned.has(threat.id), met });
-      return { text: this.curl(threat.says?.[0] ?? here.text), subject: threat.id, danger: true,
-        ...here.bare && !threat.says?.length ? { bare: true as const } : {} };
+      // And whatever else here could be fought is said to be here: the frogs of pufopude's sluice were the first row's
+      // to attack, and only the eels come in after the company were told of (OR-12448).
+      const besides = people.filter(p => p.reckoning && p !== threat).map(p => this.here(p, { met: true }).text);
+      return { text: this.curl([threat.says?.[0] ?? here.text, ...besides].join(' ')), subject: threat.id, danger: true,
+        ...here.bare && !threat.says?.length && !besides.length ? { bare: true as const } : {} };
     }
     const warner = screen.warned && people.find(p => p.id === screen.warned!.id);
     if (warner) {

@@ -75,6 +75,24 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     await t.play('To the yard');
     expect(t.gold.map(a => a.label)).toEqual(["To the barrow's mouth"]);
   }, 30000);
+  // Nor led off to a bed past the mending they have with them (OR-12445): pufopude's warrior, at five of twelve, was
+  // led eight pages out of the workings to a pallet, "Let Tolman tend you: cast Cure Light Wounds" the third row of
+  // each.
+  it('leads to what mends them where they stand, before any walk to a bed', async () => {
+    const tonic = town.replace('Goal false.', `Kind day_tonic "a day tonic" is consumable worth 3
+      using "Heal (2d4) health to ally." described "A stoppered bottle of something warm.".
+      Item tonic "a day tonic" is day_tonic at yard. Goal false.`);
+    const t = (await Tiny.start(tonic, { horizon: ['services', 'needs'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] })).follow('delve');
+    await t.play('Take');
+    Hurt.to(t, () => 2);
+    expect(t.gold.map(a => a.label)).toEqual(['Tend yourself: use a day tonic']);
+    expect(t.glance.need).toContain('You are hurt: see to it before you go on into what you have not seen.');
+    expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+    await t.perform(t.gold[0]!.command!);
+    expect(t.screen.party[0]!.hp).toBeGreaterThan(2);
+    expect(t.gold.map(a => a.label)).not.toContain('Tend yourself: use a day tonic');
+  }, 30000);
   // An heir led straight from the healer back to the barrow, Hob at one of twelve beside her, fell with him in the hall
   // of the bones (OR-11106). A friend only wounded is no stop: one blow from falling, they are.
   it('leads to a bed first for a friend one blow from falling, and names them; not for one with a wound', async () => {

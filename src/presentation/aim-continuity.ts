@@ -35,8 +35,9 @@ export class AimContinuity {
       : { ...led, acts: this.homeward(campaign, screen, at, led.acts) };
   }
   private static homeward(campaign: CampaignView, screen: Screen, at: Led, acts: Led['acts']): Led['acts'] {
-    return AimHurt.homeward(campaign.playerActor, screen, acts, () => AimCare.bed(campaign, screen,
-      at.cands.filter(c => !c.held), { grave: AimAnswer.grave }).bed);
+    const actor = campaign.playerActor;
+    return AimHurt.homeward(actor, screen, acts, () => AimHurt.tended(actor, screen, at.cands)
+      ?? AimCare.bed(campaign, screen, at.cands.filter(c => !c.held), { grave: AimAnswer.grave }).bed);
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const lead = AimLeading.at(campaign, screen);

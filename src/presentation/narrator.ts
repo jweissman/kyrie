@@ -407,7 +407,8 @@ export class Narrator {
     return { lines: lines.filter((l, i) => lines.indexOf(l) === i), ...roll ? { roll } : {} };
   }
   static readonly bare = new RegExp(`^(${['the', 'a', 'an', 'his', 'her', 'their', 'your', 'my', 'our', 'who', 'whose',
-    'of', 'in', 'at', 'on', 'from', 'with', 'by', 'under', 'out', 'off', 'back', 'home', 'newly', 'lately'].join('|')}) `, 'i');
+    'of', 'in', 'at', 'on', 'from', 'with', 'by', 'under', 'out', 'off', 'back', 'home', 'newly', 'lately', 'come', 'gone',
+    'sent', 'born', 'what', 'hired for', 'late of', 'last of', 'eldest of', 'one of'].join('|')}) `, 'i');
   // Nor how old they are ("Rowan, nine years old, to be bumped", never "a nine years old": OR-12293).
   private static readonly aged = /^[\w-]+ years old\b/i;
   // "Eamon, innkeeper" is "Eamon, the innkeeper"; "Cyril, pilgrim" is "Cyril, a pilgrim".
