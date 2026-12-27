@@ -9,8 +9,8 @@ export class Witnesses {
     return world.related('memberOf').filter(r => r.args[1] === group)
       .map(r => world.module.entities.find(e => e.id === r.args[0])?.creatureId);
   }
-  private static holds(world: World, name: string, ...args: string[]): boolean {
-    return world.relates(name) && world.test(ModuleWriter.call(name, ...args));
+  private static holds(world: World, relation: string, ...args: string[]): boolean {
+    return world.relates(relation) && world.test(ModuleWriter.call(relation, ...args));
   }
   // Whether a blow of the one's told on the other.
   private static hurt(world: World, events: CombatEvent[], by: string, on: string): boolean {

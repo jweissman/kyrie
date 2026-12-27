@@ -180,13 +180,17 @@ export class VoiceContext {
     shackled: 'troubled', caged: 'troubled',
     grieving: 'grieving', mourning: 'grieving', weeping: 'grieving', angry: 'angry', bitter: 'angry',
     brooding: 'angry' };
-  // Nor is whoever will not deal with the company pleased to be spoken to (refusesService): Mik, his padlock torn off a
-  // minute before, had told whoever did it to see to that buckle (OR-12574).
+  // Nor is whoever will not deal with the company for a thing it did pleased to be spoken to: Mik, his padlock torn off
+  // a minute before, had told whoever did it to see to that buckle (OR-12574). Not one who only holds back what is not
+  // earned yet (the elders of the barrow's town, their bounty not asked for).
   private static mood(campaign: CampaignView, actor: string): { mood?: string } {
     const state = this.given(campaign, 'state', actor);
     const mood = state && this.moods[state];
-    return mood ? { mood } : this.holds(campaign, 'refusesService', actor, campaign.playerActor ?? 'party')
-      ? { mood: 'angry' } : {};
+    return mood ? { mood } : this.wronged(campaign, actor, campaign.playerActor ?? 'party') ? { mood: 'angry' } : {};
+  }
+  private static wronged(campaign: CampaignView, actor: string, company: string): boolean {
+    return this.holds(campaign, 'soured', actor, company) || this.holds(campaign, 'refusesService', actor, company)
+      && !!this.given(campaign, 'answeredFight', actor);
   }
   // Their manner as the world says it; or one of Orsino's seven, the same one each time for the same person.
   static manner(campaign: CampaignView, actor: string): string {
