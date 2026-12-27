@@ -1241,7 +1241,7 @@
     "test/silent-lord.test.ts": 174170,
     "test/silkholme.test.ts": 8121,
     "test/singing-door.test.ts": 16706,
-    "test/sister-asked.test.ts": 13909,
+    "test/sister-asked.test.ts": 21000,
     "test/site-entry.test.ts": 10483,
     "test/site-scale.test.ts": 26884,
     "test/sitting-out-the-night.test.ts": 33165,
@@ -3050,6 +3050,11 @@
     "test/small/hands-dear.test.ts": 2300,
     "test/small/hazard-not-first.test.ts": 1300,
     "test/small/seller-one-off.test.ts": 1300,
-    "test/small/held-way-down.test.ts": 3000
+    "test/small/held-way-down.test.ts": 3000,
+    "test/small/light-lit-from-the-last.test.ts": 1900,
+    "test/small/need-told-once.test.ts": 1600,
+    "test/small/no-rest-in-reach.test.ts": 1800,
+    "test/small/row-lit.test.ts": 1200,
+    "test/small/site-door-last.test.ts": 1600
   }
 }

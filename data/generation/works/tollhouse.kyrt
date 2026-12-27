@@ -65,7 +65,7 @@
   Observe {w}_plague at {w}_store when true "The bales nearest the water-door are marked with a ship's mark and a date, and none of them was ever opened. Someone painted a red cross on the warehouse doors, and nailed them shut from the outside; the nails have rusted through.".
   Observe {w}_last_plague at {w}_counting when true "Pinned over the clerks' desks, an order in the kingdom's letters: by the princes' command, no wool-ship to be unloaded, nor any man from one let ashore. The date on it is a week after the date on the bales.".
 --- fall winter 1 if fallwinter
-  Observe {w}_winter at {w}_quay when true "A row of boats lies on the bank above the water-stair, drawn up for the winter, as if the river had frozen and they had been hauled out of the ice, and nobody came back for them.".
+  Observe {w}_winter at {w}_quay when true "A row of boats lies on the bank above the water-stair, hauled out of the ice one winter, and nobody came back for them.".
   Observe {w}_last_winter at {w}_counting when true "The last ledger lies open on a desk. Its last three pages are the same entry, a month apart: no boats.".
 --- fall heirs 1 if fallheirs
   Observe {w}_heirs at {w}_hall when true "The tariff board has been painted over, half of it, with a different prince's name; and someone has scraped the new paint back off with a knife.".

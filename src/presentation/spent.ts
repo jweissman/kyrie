@@ -61,8 +61,20 @@ export class Spent {
     const to = /^to:(.+)$/.exec(LedUnchosen.key(c))?.[1];
     // A way to an idle place is spent only where nothing else leads by it (the way on through it to somewhere not yet
     // seen, out of a site, deeper: those are leads, not what is exhausted).
-    return [c.command, c.for].some(x => !!x && spent.has(x))
+    return [c.command, c.for, this.undoes(c.binds)].some(x => !!x && spent.has(x))
       || (!!to && LedUnchosen.ways.has(c.kind) && !!at.idle?.has(to) && !c.whys.length);
+  }
+  // Putting a thing back as it was, by what is put back and from what to what: done with once the company has itself
+  // put it so (a sluice swung open: "Swing the sluice-gate back" had led the page it was opened on, OR-12832), until
+  // the place changes again, as any act tried here is.
+  private static undoes({ thing, origin, result }: Record<string, string> = {}): string | undefined {
+    return thing && origin && result ? `back:${thing}:${origin}:${result}` : undefined;
+  }
+  private static undone(campaign: CampaignView, event: CampaignEvent): string | undefined {
+    const act = event.result === 'success' ? campaign.operator(event.action) : undefined;
+    if (act?.schema !== 'change_thing') { return undefined; }
+    const { thing, origin, result } = act.bindings ?? {};
+    return thing && origin && result ? this.undoes({ thing, origin: result, result: origin }) : undefined;
   }
   // What the glance carries to be drawn grey: every spent candidate's choice id and command (Glance.spent), and every
   // place with nothing new for now (Glance.idle). Never the row the aim is led by, nor where it goes, whatever was read
@@ -82,19 +94,20 @@ export class Spent {
       this.logs.set(log, r);
     }
     Beginnings.into(r.at, campaign.module);
-    for (; r.read < log.length; r.read++) { this.take(r, log[r.read]!, campaign.changed(log[r.read]!)); }
+    for (; r.read < log.length; r.read++) { this.take(r, log[r.read]!, campaign); }
     r.last = log[r.read - 1];
     return r;
   }
   // One command: the places its changes touched marked, and the act kept where it was done, after its own changes.
-  private static take(r: Read, event: CampaignEvent, delta: WorldDelta) {
-    const here = r.at.get(r.actor);
+  private static take(r: Read, event: CampaignEvent, campaign: CampaignView) {
+    const here = r.at.get(r.actor), delta: WorldDelta = campaign.changed(event);
     VisitedPlaces.moves(delta, r.at);
     const touched = new Set(delta.changes.flatMap(c => this.touched(c, here)));
     for (const p of touched) { r.marks.set(p, (r.marks.get(p) ?? 0) + 1); }
-    if (!here || !this.rests(event.action)) { return; }
+    const over = this.rests(event.action) ? event.action : this.undone(campaign, event);
+    if (!here || !over) { return; }
     const done = r.done.get(here) ?? r.done.set(here, new Map()).get(here)!;
-    done.set(event.action, { at: event.elapsed, mark: r.marks.get(here) ?? 0 });
+    done.set(over, { at: event.elapsed, mark: r.marks.get(here) ?? 0 });
   }
   // The places a change of the story touches: where the company stood as it was made, and any place it names; never
   // where the company stands, the attention paid it in passing, its body's hours (LedAgain.passing), the clock or the

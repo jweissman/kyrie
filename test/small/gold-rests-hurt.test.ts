@@ -138,7 +138,8 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
       led.push(t.gold[0]!.label);
       await t.perform(t.gold[0]!.command!);
     }
-    expect(led).toEqual(['To the mouth of the workings', "Out to the barrow's mouth", 'Make camp and sleep']);
+    expect(led).toEqual(['To the mouth of the workings, toward a bed', "Out to the barrow's mouth, toward a bed",
+      'Make camp and sleep']);
     expect(t.gold.map(a => a.label)).toEqual(['Into the old workings']);
   }, 30000);
   // By day, at the inn: her host's bed was no need of hers above half, so the page led her out to the workings again.
@@ -258,7 +259,7 @@ describe('a company badly hurt, its aim held off', () => {
     expect(t.glance.need?.join()).toContain('the troll is there, and beyond the company as it is');
     expect(led()).toEqual(['To the stope']);
     Hurt.to(t, most => Math.floor(most / 2) - 1);
-    expect(led()).toEqual(['Out to the stair under the stones', 'To the stope']);
+    expect(led()).toEqual(['Out to the stair under the stones, toward a bed', 'To the stope']);
   }, 30000);
 });
 
@@ -281,7 +282,7 @@ describe('the gold led out of a site for a hurt', () => {
   const low = (most: number) => Math.floor(most / 2) - 1;
   it('leads out of its first room, and says why', async () => {
     const t = Hurt.to(await walked(), low);
-    expect(t.gold.map(a => a.label)).toEqual(['Out to the stair under the stones']);
+    expect(t.gold.map(a => a.label)).toEqual(['Out to the stair under the stones, toward a bed']);
     expect(t.glance.need).toContain(AimHurt.said);
   }, 30000);
   it('goes on to the bed from the page outside, saying why, and in again once mended', async () => {
@@ -294,7 +295,7 @@ describe('the gold led out of a site for a hurt', () => {
       led.push(t.gold[0]!.label);
       await t.perform(t.gold[0]!.for ?? t.gold[0]!.command!);
     }
-    expect(led).toEqual(['Up to the yard', 'To the inn, for a bed', 'Talk to Branwen about a bed']);
+    expect(led).toEqual(['Up to the yard, toward a bed', 'To the inn, for a bed', 'Talk to Branwen about a bed']);
     await t.play('To the yard');
     expect(t.gold.map(a => a.label)).toEqual(['Set out for the old workings']);
   }, 30000);

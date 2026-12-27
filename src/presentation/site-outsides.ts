@@ -54,6 +54,11 @@ export class SiteOutsides {
   static door(world: World, byId: Map<string, Entity>, id: string): boolean {
     return this.joining(world, byId).doors.has(id);
   }
+  // Whether it is one that leads out of the site into no other.
+  static outward({ world }: { world: World }, byId: Map<string, Entity>, id: string): boolean {
+    const { doors, joins } = this.joining(world, byId);
+    return doors.has(id) && joins.every(([from, to]) => from !== id || !this.siteOf(byId, to));
+  }
   // Whether a room of a site can be come to from outside it through none but rooms that will do (clear), itself among
   // them, by the ways as they are built, whatever the company knows of them (Guarded.far). One no way comes to
   // at all is shut by nobody.

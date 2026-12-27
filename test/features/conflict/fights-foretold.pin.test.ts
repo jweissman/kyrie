@@ -82,7 +82,7 @@ describe('Conflict › One fact, one reckoning', async () => {
     const screen = ScreenModel.build(c);
     expect(screen.exits.some(e => /adit$/.test(e.destination.id) && !e.visited)).toBe(true);
     expect(ReckonedContract.open(c, screen)).toEqual([]);
-    expect(ImpatientWalk.glance(j).continuance?.said ?? '').not.toMatch(/Nothing more of .* is open/);
+    expect(ImpatientWalk.glance(j).continuance?.said ?? '').not.toMatch(/What is left of .* lies past/);
     Company.set(c, n => /Wenna/.test(n) ? 13 : 16);
   });
   it('says why a band\'s forecast changed, on every surface that names them, from one reckoning', async () => {

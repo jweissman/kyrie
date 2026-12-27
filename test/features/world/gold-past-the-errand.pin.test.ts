@@ -48,6 +48,8 @@ describe('World › Gold past the errand', () => {
   // found her cloak-pin at the wood's top and stood there with nothing gold and nothing said, the old stones held and
   // offered to be taken up. Her pin tells what she went down for, and the aim it opens is the chosen one carried on
   // (OR-10865; an impatient presser had stood ten presses with no gold there): one row gold, and the page says so.
+  // Re-pinned 27 December (OR-12835): the aim it opens is the sister still, who went down after what the pin tells of,
+  // where it had been the thing itself, and nobody spoke of her again.
   it("goes on into what the sister's cloak-pin tells of, once it is found, and says that the aim is met", async () => {
     const host = new EngineHost(() => undefined), c = () => host.played!.campaign;
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 's0', origin: 'lost', opening: 'none',
@@ -66,7 +68,7 @@ describe('World › Gold past the errand', () => {
     expect(walked.some(w => w.startsWith('take_item(origin__pin'))).toBe(true);
     expect(breaches).toEqual([]);
     expect(f.screen.place.id).toMatch(/_wood_top$/);
-    expect(followed(f)).toBe('region__s1_ud_bring');
+    expect(followed(f)).toBe('origin__after_her');
     expect(GoldFollower.rows(f).filter(r => r.tone === 'gold')).toHaveLength(1);
     expect((f.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain('Your aim is met: now ');
   }, 60000);

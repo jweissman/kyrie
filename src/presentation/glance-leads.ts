@@ -1,6 +1,8 @@
 import type { Aimed } from './aim-answer';
 import { AimAsked } from './aim-asked';
 import { AimContinuity } from './aim-continuity';
+import { AimPenned } from './aim-penned';
+import { AimRelit } from './aim-relit';
 import { CompanySenses } from './company-senses';
 import { DoableJourneys } from './doable-journeys';
 import { EmptyBelow } from './empty-below';
@@ -33,7 +35,7 @@ type LeadPass = GlancePass<Leads>;
 export class GlanceLeads {
   static readonly passes: readonly LeadPass[] = this.these(
     // Which acts: the aim's step, or what there is where nothing leads; before either, what is asked and will not wait.
-    'aimed', 'emptied', 'otherwise', 'asked', 'past',
+    'aimed', 'emptied', 'otherwise', 'asked', 'past', 'penned', 'relit',
     // For what: the aim or the talk each is for; the aim to take up, folded into its act or beside the rest.
     'undertaken', 'weighed', 'folded', 'pulled',
     // And what the company carries that someone in the town would buy, before it goes from there.
@@ -71,6 +73,14 @@ export class GlanceLeads {
       continuance: leads.continuance });
     return { acts, ...leads.stop ? { stop: leads.stop } : {}, ...continuance ? { continuance } : {},
       ...said ? { past: said } : {} };
+  }
+  // The aim beyond the company where it knows no way back: what is to be done instead (AimPenned).
+  static penned(leads: Leads, { campaign, screen, rows }: GlancePage): Leads {
+    return leads.past ? leads : AimPenned.led(campaign, screen, leads, rows.cands);
+  }
+  // The next light first, where the one it goes by would be out before the aim's step is done (AimRelit).
+  static relit(leads: Leads, { campaign, screen, rows }: GlancePage): Leads {
+    return AimRelit.led(campaign, screen, leads, rows.led);
   }
   static undertaken(leads: Leads, { campaign, screen }: GlancePage): Leads {
     return { ...leads, acts: Undertakings.heldFor(campaign, screen, leads.acts) };

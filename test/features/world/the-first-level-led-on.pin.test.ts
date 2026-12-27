@@ -34,9 +34,11 @@ const led = (h: Hour) => {
 describe('World › The first level led on', () => {
   // Ninety-five moves, not eighty, since 25 December: the beetles of the back-stone are beaten without her falling
   // under them (harm adds up against their gathered bite: OR-11144), so that she goes home, comes back with Thea for
-  // the robbers' camp, and has the level whole at her 77th move.
+  // the robbers' camp, and has the level whole at her 77th move. A hundred and five since 27 December: a door that
+  // leads on into the halls is no way out (OR-12830), so she sees them from the stair foot first, has the level whole
+  // at her 88th move, and is home from it by the hundredth.
   it('as a mage: led on from the first level, never twice between two rooms with nothing changed', async () => {
-    led(await FirstHour.walk('mage', 95));
+    led(await FirstHour.walk('mage', 105));
   }, 120000);
   // The monk's walk the longer: since the first level pays (OR-7354), the debt is met from it, and the walk goes
   // home to pay it before it has seen the level whole (its back-stone at the 91st move, not the 79th), then led on.

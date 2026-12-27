@@ -1,0 +1,35 @@
+import { FictionalTime } from '../time';
+import { AimAnswer, type Aimed } from './aim-answer';
+import type { AimCase } from './aim-case';
+import { Kindling } from './kindling';
+import { PlayerFrame } from './player-frame';
+import { Presence } from './presence';
+import type { Candidate } from './promotion';
+import type { Promoted } from './glance-types';
+import type { Screen } from './screen-types';
+
+type Campaign = AimCase['campaign'];
+// The light the company goes by is in its last minutes, another is to hand, and the gold goes on into the dark or to
+// what takes longer than the light has: the next is lit first, the aim's step before its own, and said. On s4 the gold
+// went on to the ore bin by a candle in its last ten minutes, a torch and a candle in the pack; it went out as the
+// company came in, and what waits there fell on the three in the dark, and all of them died (OR-12836).
+export class AimRelit {
+  static led<T extends Aimed>(campaign: Campaign, screen: Screen, at: T, cands: readonly Candidate[]): T {
+    const flame = screen.expedition.flame, gold = at.acts.find(a => a.continues);
+    if (!gold || !flame || !Kindling.failing(screen)) { return at; }
+    const light = cands.find(c => c.kind === 'light' && !c.held);
+    if (!light || light.choice === gold.choice || !this.outlasts(campaign, screen, gold)) { return at; }
+    const said = `The ${flame.kind === 'conjured' ? 'conjured light' : flame.kind} is in its last minutes: light the next before you go on.`;
+    return { ...at, ...AimAnswer.needed(AimAnswer.interim(at.acts, light, said)) };
+  }
+  // Whether the light would be out before what the gold asks is done: a way that comes out somewhere dark, or an act
+  // here longer than it has left.
+  private static outlasts(campaign: Campaign, screen: Screen, gold: Promoted): boolean {
+    const way = screen.exits.find(e => `exit:${e.id}` === gold.choice || e.destination.id === this.to(gold));
+    const to = way?.destination.id ?? this.to(gold);
+    if (to) { return Presence.unlit(campaign, to); }
+    const time = PlayerFrame.of(campaign).row(gold.command ?? '')?.choice.time ?? 0;
+    return time * FictionalTime.minutesPerTick > screen.expedition.flame!.left!;
+  }
+  private static to(gold: Promoted): string | undefined { return /^(?:exit|travel):(.+)$/.exec(gold.choice)?.[1]; }
+}

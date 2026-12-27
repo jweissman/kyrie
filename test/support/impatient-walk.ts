@@ -41,14 +41,15 @@ export class ImpatientWalk {
       j.roll(roll); await j.play(step); j.roll();
     }
   }
-  // Back at the shrine from the foot of the winze, come to by the fifteenth gold (five of them the night at the shrine
-  // and the level taken there, OR-11141); then Wenna down, Tam at four, her binding tried and failed: what the banner
-  // said each time, or where it led with nothing said, and its breaches.
+  // Back at the shrine from the foot of the winze, come to by the twentieth gold (five of them the night at the shrine
+  // and the level taken there, OR-11141; five the switch at the crossing and the adit it opens, OR-12830); then Wenna
+  // down, Tam at four, her binding tried and failed: what the banner said each time, or where it led with nothing said,
+  // and its breaches.
   static async shrine(): Promise<{ at: string | undefined; back: [string | undefined, string[]];
     down: [Glance['continuance'], string[]] }> {
     const j = await this.tam(), c = j.campaign;
     await this.out(j);
-    await this.gold(j, 15);
+    await this.gold(j, 20);
     const at = j.at('party');
     j.put('party', 'region__s1_shrine');
     const led = this.glance(j).continuance, to = led && 'witness' in led ? led.witness : undefined;

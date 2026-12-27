@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'bun:test';
+import { Kindling } from '../../src/presentation/kindling';
+import { Tiny } from '../support/tiny';
+
+// The light the company goes by in its last minutes, another to hand and the gold going on into the dark, the next is
+// lit first (AimRelit, OR-12836): a mage's gold went on to an ore bin by a candle with ten minutes left, a torch in the
+// pack; the candle went out as the three came in, and what was there fell on them in the dark and killed them.
+const cellar = `
+  Place yard "the yard" is room outdoors.
+  Place stair "the stair foot" is room underground.
+  Place hall "the hall" is room underground.
+  Passage steps "the steps" is stair between yard and stair.
+  Passage arch "the arch" is path between stair and hall.
+  Initially Assert unlit(stair). Initially Assert unlit(hall).
+  Objective bottom when not been(party, hall) toward hall "Find the bottom.".
+  Company party "You" of 1 at yard.
+  Goal false.`;
+const inside = async (kyr = cellar) => {
+  const t = (await Tiny.start(kyr, { horizon: ['belongings', 'services', 'inhabitants'] })).follow('bottom');
+  await t.perform('go(t__steps,t__stair)');
+  const torch = t.screen.items.find(i => i.kind === 'torch')!;
+  await t.perform(`light_item(${torch.id})`);
+  return t;
+};
+const spend = async (t: Tiny, left: number) => {
+  for (let i = 0; i < 12 && (t.screen.expedition.flame?.left ?? 0) > left; i++) { await t.play('Wait a while'); }
+  return t;
+};
+const golds = (t: Tiny) => t.gold.map(a => a.label);
+describe('a light in its last minutes', () => {
+  it('is lit from before the gold goes on into the dark, and the page says why', async () => {
+    const t = await inside();
+    expect(golds(t)).toEqual(['To the hall']);
+    await spend(t, 20);
+    expect(golds(t)).toEqual(['To the hall']);
+    await spend(t, 10);
+    expect(t.screen.expedition.flame).toMatchObject({ kind: 'torch', left: 10 });
+    expect(golds(t)).toHaveLength(1);
+    expect(golds(t)[0]).toMatch(/^Light a /);
+    expect(t.glance.need?.join(' ')).toBe('The torch is in its last minutes: light the next before you go on.');
+    await t.perform(t.gold[0]!.command!);
+    expect(golds(t)).toEqual(['To the hall']);
+  });
+  // A candle lit by a warrior beside his friend's torch, she was asked to light one too.
+  it('is in no last minutes while another burns beside it', async () => {
+    const { expedition } = (await spend(await inside(), 10)).screen, { alight = [] } = expedition;
+    expect(Kindling.failing({ expedition })).toBe(true);
+    const beside = { owner: 't__party_2', kind: 'candle' as const, left: 120 };
+    expect(Kindling.failing({ expedition: { ...expedition, alight: [...alight, beside] } })).toBe(false);
+  });
+  it('is left to go out where the gold goes out into the day', async () => {
+    const t = await inside(cellar.replace('Company party', `Relation told(group).
+      Objective home when been(party, stair) and not told(party) toward yard "Go up and tell them.".
+      Company party`));
+    t.follow('home');
+    await spend(t, 10);
+    expect(golds(t)).toEqual(['Up to the yard']);
+  });
+});

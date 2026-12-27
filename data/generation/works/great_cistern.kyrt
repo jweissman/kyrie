@@ -42,7 +42,7 @@
   Rule {w}_drains heard within {w}_site when state({w}_gates, open) and state({w}_mere, full) says "Far down in the dam something gives with a sound like a bell, and then the roar begins: the mere going out of the valley through gates nobody has opened in a thousand years. When at last it stops, there are houses where the water was." { Assert state({w}_mere, low). }
   Observe {w}_face_scene at {w}_face when true "A landing on the stair, cut into the inner face of the dam. The stone here is as true as the day it was laid. Below, the valley.".
   Observe {w}_street_scene at {w}_street when true "A street of stone houses at the bottom of the valley, roofs gone, doors standing, everything grey with silt and hung with weed that is already drying in the air. Fish flap in the gutters.".
-  Observe {w}_hall_scene at {w}_hall when true "At the street's end a round hall stands under a dome of glass so thick it is green, and in the middle of the floor a basin of white stone, as wide as a pond, with a rim cut all round with marks. The water in it is perfectly still.".
+  Observe {w}_hall_scene at {w}_hall when true "At the street's end a round hall stands under a dome of glass so thick it is green. In the middle of the floor is a basin of white stone, wide as a pond, its rim cut all round with marks. The water in it is perfectly still.".
   Thing {w}_basin "the basin of still water" at {w}_hall {
     State unread "The water in the basin is so still it does not seem to be water.".
     State read "You see what the Wardens saw when they looked: not your own face, but country, far off, as the crow flies, and what is moving in it.".
@@ -60,8 +60,8 @@
   // diagnosis: twelve of thirteen works had no aim, so arriving at one asked nothing).
   Objective {w}_sought when knows(party, {w}_named) and not been(party, {w}_hall) "Go down to the bottom of {{w}}: whatever {epithet} kept there is under the still water yet.".
 --- end drowned 1 if fatea
-  Observe {w}_drowned at {w}_street when state({w}_mere, low) "The street is full of the dead, and of their arms: spears and shields of a make nobody has seen in this country, and among them, unarmed, the Wardens, in their long coats, lying where the water came on them all together.".
-  Observe {w}_end_drowned at {w}_hall of {w}_basin as reading when state({w}_basin, read) "Then the water in the basin shows you the valley, as it was: an army in the street, and the Wardens on the dam, and one of them putting a hand to the first wheel, and looking down at the basin, at you, before he turns it." teaches {w}_end.
+  Observe {w}_drowned at {w}_street when state({w}_mere, low) "The street is full of the dead, and of spears and shields of a make nobody has seen in this country. The Wardens lie among them in their long coats, unarmed, where the water came on them all together.".
+  Observe {w}_end_drowned at {w}_hall of {w}_basin as reading when state({w}_basin, read) "Then the water in the basin shows you the valley as it was: an army in the street, and the Wardens on the dam. One of them puts a hand to the first wheel, and looks down at you before he turns it." teaches {w}_end.
   Discovery {w}_end "The Wardens' last war ended at their great dam: they let their enemies into the valley, and shut the gates, and drowned it, and themselves in it. One of them looked into the still water before he turned the wheel.".
 --- end dry 1 if fateb
   Observe {w}_left_whole at {w}_street when state({w}_mere, low) "Every door in the street stands open, and the houses were left in order: pots on the hearths, beds made, tools on their hooks. Nothing was taken. Whoever lived here went out with nothing in their hands.".

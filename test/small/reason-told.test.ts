@@ -116,7 +116,9 @@ describe('what a life is said to have come with and to have come for', () => {
       const drawn = new RegExp(`Place ${town.id}_wood_top "([^"]*)"`).exec(ModuleSource.text(woods).join('\n'))![1]!;
       expect(text).toContain(`Your sister went into ${drawn}, in `);
       expect(text).toContain(`At ${words.mouth} a cloak-pin`);
-      expect({ seed, told: text.includes(RegionUndertown.called(region, town)), door: / at the door/.test(text) })
+      // Until her pin is found: the aim is then to find her, down in the deep by its name (OR-12835).
+      const before = text.split('Place bottom')[0]!;
+      expect({ seed, told: before.includes(RegionUndertown.called(region, town)), door: / at the door/.test(text) })
         .toEqual({ seed, told: false, door: false });
     }
   });

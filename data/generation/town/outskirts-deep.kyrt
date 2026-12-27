@@ -204,7 +204,7 @@
   }
 --- tam silence 1
   Topic {t}_manor_boy_voice with {t}_manor_boy "Ask Wimble what he saw" when true once {
-    Says "{{t}_manor_boy} says nothing at all, for a long time, and then begins to hum, and the three notes down and the one up go round the kitchen, and the cook, at the far end of it, puts both hands flat on the table and looks at the wall.".
+    Says "{{t}_manor_boy} says nothing for a long time, and then begins to hum. The three notes down and the one up go round the kitchen. At the far end the cook puts both hands flat on the table and looks at the wall.".
   }
 --- quarrel oak 2
   Observe {t}_quarrel_oak at {t}_green when not {t}_roadwood_shared(party) "The boat-sheds are short of oak this year: the Hall has chained the road-wood, and the good timber is behind it.".

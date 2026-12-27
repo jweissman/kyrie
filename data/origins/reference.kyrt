@@ -9,10 +9,29 @@
 --- cache
   Entity story: fact "{story}".
   Rule cache_story when carries(party, cache) and not knows(party, story) says "On the back of his paper the dead man wrote what he was after: {sought}." teaches story { }
-// The sister's pin, her mark and what she went down for.
+// The sister's pin, her mark and what she went down for: after it the aim is her still. Where the prize lies ({bottom})
+// she left a last sheet, the two men having run up with her rope and her lamp, and went out alive by a way nobody else
+// has found; and once it is read, whoever keeps the inn has word of her. The pin had ended it: the aim went on to a
+// thing the company had never heard of, and nobody spoke of her again (OR-12835). {deep} is what the deep is called.
 --- pin
   Entity story: fact "{story}".
   Rule pin_story when carries(party, pin) and not knows(party, story) says "Under her mark on the pin she scratched a few words more: {short}." teaches story { }
+  Place bottom "Where it lies" is room.
+  Entity her_way: fact "Your sister went out of {deep} alive, by another way".
+  Kind her_sheet_kind "a sheet in your sister's hand" is document teaching her_way worth 0 weighing 0 described "One sheet, spotted with candle wax.".
+  Item her_sheet is her_sheet_kind at bottom.
+  Objective after_her when signFound(party) and not carries(party, her_sheet) and not knows(party, her_way) toward bottom "Find your sister. She went down into {deep} after {short}.".
+  Rule sheet_read when carries(party, her_sheet) and not knows(party, her_way) once says "'They saw what keeps it,' she writes. 'They ran up with my rope and my lamp. I have two candles. There is a draught here, not from the way we came. I am going to follow it.'" teaches her_way { }
+  Topic pin_shown with keeper "Show {keeper} your sister's pin" when carries(actor, pin) and not knows(actor, her_way) once {
+    Says "'That was on her cloak,' says {keeper}. 'The two men sold me a rope and a lamp the night they came back.'".
+  }
+  Entity her_word: fact "Your sister is alive, over the hills, and mending".
+  Objective word_of_her when knows(party, her_way) and not knows(party, her_word) toward keeper "Ask {keeper} for word of your sister: she went out of {deep} alive.".
+  Topic word_come with keeper "Ask {keeper} for word of your sister" when knows(actor, her_way) once {
+    Says "'There is word,' says {keeper}. 'She came out by a sheepfold over the hills, and the shepherd's wife has her in bed. She is mending, and wants her pin back.'".
+    On discuss { Assert knows(actor, her_word). }
+  }
+  Milestone m_sheet "found the sheet your sister left" worth 100 when knows(party, her_way).
 // The wager won, whoever held the money says what is at the bottom, which nobody has laid money on.
 --- wager
   Entity story: fact "{story}".

@@ -21,6 +21,12 @@ export class DailyNeeds {
   static lit(c: Candidate): Candidate {
     return { ...c, want: 'light', ...c.kind === 'talk' ? {} : { label: `${c.label}, for ${this.words.light}` } };
   }
+  // The way out toward a bed, led because the company is told to rest first, says so: "rest first" had stood over "Back
+  // to the overflow", and nothing on the page was a rest or said where one was (OR-12833).
+  static toward(c: Candidate): Candidate {
+    if (c.want || !(c.exit || c.kind === 'travel')) { return c; }
+    return { ...c, want: 'bed', label: `${c.label}, ${c.exit ? 'toward' : 'for'} ${this.words.bed}` };
+  }
   // What the way to a place is worth for them, and the words of it.
   static whys(place: string, needs: Pick<Needs, 'bed' | 'food' | 'sale'>): Why[] {
     return [...place === needs.bed ? ['night' as const] : [], ...place === needs.food ? ['hungry' as const] : [],
@@ -69,7 +75,7 @@ export class DailyNeeds {
     return m ? { head: m[1]!, tail: m[2]!, alone: m[3] ? `Go for ${m[3]}`
       : m[4] ? `Ask about ${m[4]}` : `To sell ${m[5]!}` } : undefined;
   }
-  private static readonly tail = (all => new RegExp(`^(.+?)(, for (${all})| about (${all})|, to sell (.+))$`))(
+  private static readonly tail = (all => new RegExp(`^(.+?)(, (?:for|toward) (${all})| about (${all})|, to sell (.+))$`))(
     Object.values(DailyNeeds.words).join('|'));
   // The journey back to the town, where nothing nearer feeds the company (Itineraries.bed lays it).
   static journey(screen: Screen, needs: Needs): Candidate[] {

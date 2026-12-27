@@ -5,7 +5,7 @@ import { Delta, EntityIndex, Spatial, type Changed, type WorldDelta } from 'kyr-
 import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
 import { CompanyRecall } from './company-recall';
-import type { GlancePage } from './glance-page';
+import type { GlancePage } from './glance-page'; import type { Wants } from './need-stood';
 import { AimLeading } from './aim-lead'; import { AimWaits } from './aim-waits';
 import { LeadBears, type Toward } from './lead-bears';
 import { PlayerFrame } from './player-frame'; import { VisitedPlaces } from './visited-places';
@@ -73,8 +73,9 @@ interface Read { actor: string; read: number; last?: CampaignEvent; mark: number
 // ends: where each aim followed since the last command was shown to stop here (taking up another is no command: the
 // page of the one taken up had stood for both, and s7's commoner was led back in to where the first had stopped).
 // till: the hour the aim followed waited for (AimWaits.till).
+// here, wants: where the page was, and what it said of the way on (NeedStood).
 interface Shown { acts: Map<string, Set<Why>>; aim: string; ends: Map<string, Stop>; toward: Toward;
-  till?: number }
+  till?: number; here: string; wants?: Wants }
 export class LedAgain {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
   // What the page led with before each command, by the command's place in the log: each act and its reasons, and the
@@ -105,7 +106,7 @@ export class LedAgain {
   }
   // What the page shown leads with now, kept against the next command (see LedPages): each act, what it is led for,
   // and every reason its candidate had; and where the aim goes no further from here, that it does not (stop).
-  static led({ campaign, here }: Pick<GlancePage, 'campaign' | 'here'>, acts: readonly Promoted[],
+  static led({ campaign, here, wants }: Pick<GlancePage, 'campaign' | 'here'> & { wants?: Wants }, acts: readonly Promoted[],
     cands: readonly Candidate[], stop?: Stop) {
     const log = campaign.history, by = this.leads.get(log) ?? this.leads.set(log, new Map()).get(log)!;
     // Every candidate's reasons for one choice: a keeper's warning is answered by an act that is a candidate of its own
@@ -115,9 +116,18 @@ export class LedAgain {
     const aim = this.following(campaign), ends = by.get(log.length)?.ends ?? new Map<string, Stop>();
     const toward = AimLeading.heading(campaign, here);
     if (stop) { ends.set(aim, { ...stop, to: toward.to }); } else { ends.delete(aim); }
-    by.set(log.length, { aim, ends, toward, ...AimWaits.till(campaign),
+    by.set(log.length, { here, ...wants ? { wants } : {}, aim, ends, toward, ...AimWaits.till(campaign),
       acts: new Map(acts.flatMap(a => [a.for, a.command].filter((c): c is string => !!c)
         .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))) });
+  }
+  // The pages shown before this one, the last first, and what each said of the way on. Not one left by a talk's act: a
+  // page in a talk draws the talk, and says none of it.
+  static *told(campaign: CampaignView): Iterable<{ here: string; wants: Wants }> {
+    const log = campaign.history, by = this.leads.get(log);
+    for (let n = log.length - 1; by && n >= 0; n--) {
+      const page = by.get(n);
+      if (page?.wants && !CompanyRecall.whom(campaign, log[n]!)) { yield { here: page.here, wants: page.wants }; }
+    }
   }
   private static following(campaign: CampaignView): string {
     const f = campaign.following;

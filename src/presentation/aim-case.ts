@@ -7,6 +7,7 @@ import type { AimLead } from './aim-lead';
 import type { AimStand } from './aim-stand';
 import { AimStops } from './aim-stops';
 import { CompanyLight } from './company-light';
+import { DailyNeeds } from './daily-needs';
 import type { Promoted } from './glance-types';
 import { Guarded } from './guarded';
 import { Promotion, type Candidate } from './promotion';
@@ -65,6 +66,15 @@ export class AimCase {
   care(cures = true): ReturnType<typeof AimCare.bed> {
     return this.once(`care ${cures}`, () => AimCare.bed(this.campaign, this.screen, this.open,
       { grave: AimAnswer.grave, cures }));
+  }
+  // The first, as a row led for it, which says so where it goes toward a bed.
+  get tended(): Candidate | undefined {
+    const { bed } = this.care();
+    return bed && bed.choice === this.care(false).bed?.choice ? DailyNeeds.toward(bed) : bed;
+  }
+  get abed(): Candidate | undefined {
+    const { bed } = this.care(false);
+    return bed && DailyNeeds.toward(bed);
   }
   // The act that makes the way on past a threat here safe, where there is one.
   round(cands: Candidate[] = this.open): Candidate | undefined {

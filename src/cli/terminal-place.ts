@@ -53,6 +53,12 @@ export class TerminalPlace {
     return { all: at.all, first, rest, more: at.all.length - first.length, ...next ? { next } : {},
       ...lensed, ...headings.length ? { headings } : {}, ...place.says ? { says: place.says } : {} };
   }
+  // The row the light rests on as the page comes (PlaceAsked.lit), by the id the turn lists it by, where it is one of
+  // the few: what the picker's cursor stands on before the player has moved it.
+  static lit(place: PlaceAsked | undefined, first: readonly Listed[]): string | undefined {
+    const row = place?.rows.find(r => r.id === place.lit);
+    return row && first.find(c => c.id === row.command || c.id === row.id)?.id;
+  }
   // The question's other pages' rows, each as the turn lists its act, but those listed already.
   private static others(place: PlaceAsked, byId: Map<string, Listed>, listed: Listed[]): Listed[] {
     const had = new Set(listed.map(c => c.id));

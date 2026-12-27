@@ -11,6 +11,7 @@ import { PlaceMarks } from './place-marks';
 import { PlaceRest } from './place-rest';
 import { QuestionPages, type Group, type Page } from './question-pages';
 import { RestingPage, type Seen } from './resting-page';
+import { RowLit } from './row-lit';
 import { WayBack } from './way-back';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { ThingAsked } from './thing-asked';
@@ -40,7 +41,8 @@ import type { Owed } from '../presentation/speech-turns';
 export interface PlaceAsked {
   // page: at, of: the page shown, of every page; own: where the person lens's pages begin (OR-8198), after the
   // place's.
-  rows: Choice[]; promoted: number; page: { at: number; of: number; top?: number; own?: number };
+  // lit: the row the light rests on as the page comes, by its id (RowLit): what Enter takes, for every client.
+  rows: Choice[]; promoted: number; page: { at: number; of: number; top?: number; own?: number }; lit?: string;
   marks: Record<string, Leaf[]>;
   controls: Choice[]; depths?: Record<string, Depth>; others?: Elsewhere[];
   // On the page after the four, the headings of its kinds (the ways from here, who is here, what is at hand, yourself).
@@ -115,8 +117,9 @@ export class PlaceQuestion {
     const turn = asked.controls.find(c => c.id === this.more), acts = asked.rows.filter(r => r !== asked.back);
     const counted = turn ? { ...asked, controls: asked.controls.filter(c => c !== turn),
       rows: [...acts, { ...turn, label: this.further }, ...asked.back ? [asked.back] : []] } : asked;
-    return this.greyed(frame, { ...counted, page: { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 },
-      ...says ? { says: this.unsaid(frame, says) } : {} });
+    const on = { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 };
+    return RowLit.on(this.greyed(frame, { ...counted, page: on,
+      ...says ? { says: this.unsaid(frame, says) } : {} }));
   }
   // Why nothing can be done with a thing looked at, where nothing can: the marks on a lintel in the old script were
   // looked at and said again, with only Back, and no word that lore would read them (OR-11650).
@@ -153,9 +156,9 @@ export class PlaceQuestion {
     // The row that asks for the rest stands among the four, not beside them (the owner, 1 December: "five menu
     // actions on one page, which violates the four"): the fourth of the four goes to the head of the rest for it.
     const asked = this.greyed(frame, this.asked(frame, page, owed ? 1 : 0));
-    if (!asked || !owed || asked.page.at) { return asked; }
+    if (!asked || !owed || asked.page.at) { return RowLit.on(asked); }
     const at = asked.promoted;
-    return { ...asked, rows: [...asked.rows.slice(0, at), SpeechOwed.row(owed), ...asked.rows.slice(at)] };
+    return RowLit.on({ ...asked, rows: [...asked.rows.slice(0, at), SpeechOwed.row(owed), ...asked.rows.slice(at)] });
   }
   // Each row the company has done here with nothing new to give, or a way to a place with nothing new for now, said
   // spent (Glance.spent, Glance.idle: Spent, OR-6700), for every client to draw grey.
