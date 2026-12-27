@@ -1,0 +1,49 @@
+import { EntityIndex } from 'kyr-lang';
+import type { Acquainted } from '../process';
+import { AimAside } from './aim-aside';
+import { AimLeading } from './aim-lead';
+import { CompanyRecall } from './company-recall';
+import { DangerSense } from './danger-sense';
+import { Itineraries } from './itinerary';
+import { KnownWays } from './known-ways';
+import type { PlayerRevision } from './player-revision';
+import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
+import { WayPast } from './way-past';
+
+// What the company knows and what it reckons, from where it stands, as the runtime asks it (Recourses, OR-8751): each
+// a reading the player keeps already. Which of them stands in an aim's way, who is to be asked for it and by what act
+// is decided there, never here.
+export class Acquaintance implements Acquainted {
+  constructor(private readonly now: PlayerRevision, private readonly here: string) {}
+  beyond(band: string): boolean { return DangerSense.beyond(this.campaign, band); }
+  fells(band: string): boolean { return !!DangerSense.there(this.campaign, band)?.mortal; }
+  slight(band: string): boolean { return (DangerSense.there(this.campaign, band)?.danger ?? 'slight') === 'slight'; }
+  where(who: string): string | undefined { return CompanyRecall.where(this.campaign, who); }
+  met(who: string): boolean { return !!CompanyRecall.of(this.campaign).sawAt(who); }
+  held(): string | undefined { return AimAside.of(this.campaign, { place: { id: this.here } }, false)?.room; }
+  // The site the aim goes into, or stands in, gone into already, with nothing more of it open from here (SiteRest).
+  spent(): string | undefined {
+    const lead = AimLeading.at(this.campaign, { place: { id: this.here } }), next = lead?.next[0];
+    if (!next || !['toward', 'deeper', 'here'].includes(lead.source)) { return undefined; }
+    const at = { campaign: this.campaign }, site = SiteOutsides.siteOf(this.places, next);
+    return site && SiteRest.goneInto(at, site) && !SiteRest.first(at, this.here, site) ? site : undefined;
+  }
+  // The site the aim goes into, never been in: at the way in, or in a house an hour from it at most. Said in a taproom,
+  // of a town across the country, it held the setting out up; and let be in the town below the stones, it was said at
+  // the stones, and the gold went straight back down for them (OR-12449).
+  entering(): string | undefined {
+    const lead = AimLeading.at(this.campaign, { place: { id: this.here } }), next = lead?.next[0];
+    const site = next && lead.source === 'toward' ? KnownWays.site(this.campaign, next) : undefined;
+    if (!site || SiteRest.goneInto({ campaign: this.campaign }, site)) { return undefined; }
+    const way = KnownWays.way(this.campaign, this.here,
+      id => id === next || SiteOutsides.siteOf(this.places, id) === site, { able: true });
+    return way && way.minutes <= 60 ? site : undefined;
+  }
+  way(to: string): { by?: string; journey: boolean } {
+    const by = to === this.here ? undefined : WayPast.first(this.campaign, this.here, id => id === to);
+    return { ...by ? { by } : {}, journey: Itineraries.destinations(this.campaign).some(d => d.id === to) };
+  }
+  private get campaign() { return this.now.campaign; }
+  private get places() { return EntityIndex.of(this.campaign.module.entities).byId; }
+}

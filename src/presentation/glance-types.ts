@@ -1,3 +1,4 @@
+import type { Recourse } from '../process';
 import type { AttentionReason } from './arrival-attention';
 import type { AfterAct } from './decision-frame';
 import type { Continuance } from './aim-answer';
@@ -242,6 +243,10 @@ export interface Glance {
   // Why the four are the four, every row of the scene led or not, and every duty they could not meet (see FourWhys):
   // what cold play and an author's diagnostics read; no client draws it.
   why?: FourWhy;
+  // What stands in the way of the aim followed that more of the company would get past, who is to be asked along for it
+  // and by what act on offer (the runtime's one record, Recourses, OR-8751): what the gold, the need, what stands
+  // beside the aim and the reasons above are each made from, given as it is to every client.
+  recourse?: Recourse;
   // How the scene's rail of lenses is drawn at rest (OR-1084, the owner, 26 November: "fade the lenses rail in the
   // resting scene, or at least let it be folded into a single icon"): folded to one emblem, the diamond, always
   // there (OR-1880), which unfolds to the lenses had when the engine says so or when taken up, by a pointer or the
@@ -304,4 +309,5 @@ export interface Conflict { duty: Duty; choice: string; label: string; held: { c
 // Why one row of the scene is led or not (see FourWhys): its duty, its best reason, in words, the led rows above it.
 export interface RowWhy { choice: string; label: string; led: boolean; duty: Duty; why?: Why; said: string;
   over?: string[] }
-export interface FourWhy { rows: RowWhy[]; conflict?: Conflict[] }
+// recourse: whoever is to be asked along for the aim, which the rows led for help are led for (Glance.recourse).
+export interface FourWhy { rows: RowWhy[]; conflict?: Conflict[]; recourse?: Recourse }

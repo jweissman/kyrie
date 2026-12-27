@@ -970,8 +970,28 @@ Feature: Incremental computation
       how s22 was told of Dharash with no row that goes there: the help is to carry its next act or journey, or what
       bars it (asks/2026-12-24-arch-critique-marginal-cost.md). Third step (25 Dec, DR-429): the policy itself is one
       order of named rules (AimOrder) over one reading of the glance (AimCase), its four methods of branches gone and
-      its answers the same. Left as above, now read in one place, AimCase and the rule that asks
+      its answers the same. Left as above, now read in one place, AimCase and the rule that asks. Fourth step (27 Dec,
+      guidance2-1227, DR-483): whoever is to be asked along for the aim is one record of the runtime's (Recourses,
+      src/process/recourses.ts): what stands in the way, a band, a site, the way into one or a keeper met; why; who, and
+      where; and the act on offer that has them along or goes toward them. The gold, the need, the aside, the page's
+      reasons, the session and a client's frame read that record, and the player answers only what the company knows and
+      reckons (Acquaintance); Outmatched's and AimAside's own readings of it are deleted, and Companions is the
+      runtime's. Left: every other obstruction (the light, a place shut or unread, a demand, a keeper with nobody to be
+      asked, a hurt or a night wanted, the way on through rooms been to, what a way seeks), each still read in
+      src/presentation, AimAside's own topology with them
     When: M22-beta, Instruments
+
+  Scenario: Who is to be asked along for an aim, and why, is one record of the runtime's, whoever reads it
+    Spec: test/small/one-recourse.test.ts
+    In: who is to be asked along for an aim
+    Test: is one record, whoever reads it: the gold, the need, the aside, the reasons, the client
+    Sources: OR-8751; the owner's review of 27 December (DR-483)
+
+  Scenario: That record stands through a change it does not turn on, and is made again for one that it does
+    Spec: test/small/one-recourse.test.ts
+    In: who is to be asked along for an aim
+    Test: stands as it was after a change it does not turn on, and is made again for one that it does
+    Sources: OR-8751; the owner's review of 27 December (DR-483)
 
   Scenario: How the aim followed goes on is one order of named rules, the first with an answer giving it (DR-429)
     Spec: test/small/aim-order.test.ts
@@ -1177,7 +1197,7 @@ Feature: Incremental computation
   Scenario: The glance keeps possible companions across turns until the company can pay
     Spec: test/small/companion-priced.test.ts
     In: one who would join for a price
-    Test: keeps the answer through a wait and checks the changed purse against a fresh reading
+    Test: is the same answer through a wait, and another once the purse has changed
     When: M22-beta, Instruments
 
   @OR-10281 @P2 @requirement

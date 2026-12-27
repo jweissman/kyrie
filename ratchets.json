@@ -341,7 +341,7 @@
   "marked-left.plain": {"direction":"min","value":4},
   "memo-census.client": {"direction":"min","value":3},
   "memo-census.lang": {"direction":"min","value":41},
-  "memo-census.player": {"direction":"min","value":75},
+  "memo-census.player": {"direction":"min","value":73},
   "memo-census.runtime": {"direction":"min","value":54},
   "memo-census.setting": {"direction":"min","value":29},
   "menu-exceptions.repeats": {"direction":"min","value":2},

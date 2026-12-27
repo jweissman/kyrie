@@ -1,3 +1,4 @@
+import { Companions } from '../process';
 import { TalkWeight } from './talk-weight';
 import { AimActing } from './aim-acting';
 import { Acquainted } from './acquainted';
@@ -8,7 +9,6 @@ import { AimMeans } from './aim-means';
 import { AimPlaces } from './aim-places';
 import { Alternatives } from './alternatives';
 import { Anew } from './anew';
-import { Companions } from './companions';
 import { CompanyLight } from './company-light';
 import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
@@ -72,9 +72,9 @@ export class GlanceReading {
   }
   private static about(page: GlancePage, aims: Aims) {
     const { campaign, screen } = page, aim = screen.aims?.find(a => a.followed)?.text;
-    const coin = Undertakings.waits(campaign).coin;
+    const coin = Undertakings.waits(campaign).coin, hand = page.recourse?.hand;
     return { ...aim ? { aim } : {}, ...coin ? { coin } : {}, ...aims, holding: AimPlaces.holding(page, aims.named),
-      occupied: AimLeads.occupied(campaign, aims.named), ...AimAside.reading(campaign, screen) };
+      occupied: AimLeads.occupied(campaign, aims.named), ...hand ? { help: hand } : {} };
   }
   // What each row is and does: its kind, whom it binds, what it touches, what it serves.
   private static offered({ campaign, screen }: GlancePage, { rows, schema, args }: Offered) {

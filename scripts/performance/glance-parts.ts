@@ -35,7 +35,7 @@ import { KnownWays } from '../../src/presentation/known-ways';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { Headings } from '../../src/presentation/headings';
 import { Undertakings } from '../../src/presentation/undertakings';
-import { Companions } from '../../src/presentation/companions';
+import { Companions } from '../../src/process';
 import { SiteOutsides } from '../../src/presentation/site-outsides';
 import { ArrivalAttention } from '../../src/presentation/arrival-attention';
 import { PlayerFrame } from '../../src/presentation/player-frame';

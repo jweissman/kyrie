@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Stakes } from '../../src/presentation/stakes';
+import { Companions } from '../../src/process';
 import { Outmatched } from '../../src/presentation/outmatched';
 import { CompanyLight } from '../../src/presentation/company-light';
 import { CompanyRecall } from '../../src/presentation/company-recall';
@@ -88,10 +89,11 @@ describe('whoever would go along', () => {
       Peaceable. Pronouns he. }
       Initially Assert willing(hob, party). Initially Set hire(hob) to 0.`), { horizon: ['belongings'] });
     // Willing, and never seen: the help to be had is no one the company could go to (before: Hob, at the lane).
-    expect(Outmatched.help(t.campaign)).toBe('t__hob');
-    expect(Outmatched.helper(t.campaign)).toBeUndefined();
+    expect([...Companions.possible(t.campaign)]).toEqual(['t__hob']);
+    expect(Outmatched.hand(t.campaign)).toBeUndefined();
     await t.play('To the lane', 'To the green');
-    expect(Outmatched.helper(t.campaign)).toEqual({ who: 't__hob', at: 't__lane' });
+    expect(Outmatched.hand(t.campaign)).toEqual({ who: 't__hob', at: 't__lane', by: 't__lane', near: true,
+      act: expect.stringMatching(/^go\(.*t__lane\)$/) });
   }, 60000);
 });
 

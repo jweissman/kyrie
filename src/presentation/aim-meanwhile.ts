@@ -1,3 +1,4 @@
+import type { Hand } from '../process';
 import { EntityIndex } from 'kyr-lang';
 import { AimBesides } from './aim-besides';
 import { AimCare } from './aim-care';
@@ -199,7 +200,7 @@ export class AimMeanwhile {
   // Someone the company stands beside who could go with it, by their talk's row; what is gold in it is the asking them
   // along (the thread census, s4: the talk with the one at the stair gold, and no row in it).
   private static hand({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {
-    const help = Outmatched.helper(campaign);
+    const help = Outmatched.hand(campaign);
     const step = help?.at === screen.place.id ? open.find(c => !c.barred && !c.exit && c.subject === help!.who
       && c.whys.some(w => w === 'companion' || w === 'help')) : undefined;
     const asking = step?.leaves?.companion ?? step?.leaves?.help;
@@ -209,26 +210,25 @@ export class AimMeanwhile {
   // Someone it knows of elsewhere, by the way to them, who and where said (to): the walk there, where the page offers
   // it as one; else home, where they are in the first town; else the first step of the way there.
   private static known(aim: AimCase): { step: Candidate; said: string } | undefined {
-    const help = Outmatched.helper(aim.campaign), step = this.to(aim, help) ?? (help && this.camp(aim, help.at));
+    const help = Outmatched.hand(aim.campaign), step = this.to(aim, help) ?? this.camp(aim, help);
     const at = help && (EntityIndex.of(aim.campaign.module.entities).byId.get(help.at)?.name ?? help.at);
     return step && help ? { step, said: `${Words.upper(Outmatched.called(aim.campaign, help.who))}, at ${at}, ${
       help.paid ? 'is looking for work' : 'might come along'}.` } : undefined;
   }
-  // The step of the way to them from here; none where they are here.
-  static to(aim: AimCase, help = Outmatched.helper(aim.campaign)): Candidate | undefined {
-    const { campaign, screen } = aim, here = screen.place.id;
-    if (!help || help.at === here) { return undefined; }
+  // The row of the way to them from here (Hand.by); none where they are here.
+  static to(aim: AimCase, help: Hand | undefined): Candidate | undefined {
+    const { campaign, screen } = aim;
+    if (!help || help.at === screen.place.id) { return undefined; }
     const open = aim.open.filter(c => !c.barred && !c.marks.some(m => !!m.ask));
     return open.find(c => c.choice === `travel:${help.at}` || aim.to(c) === help.at)
       ?? (WayPast.townly(campaign)(help.at) ? this.home(aim)?.step : undefined)
-      ?? this.toward(aim, open, WayPast.first(campaign, here, id => id === help.at));
+      ?? this.toward(aim, open, help.by);
   }
   // Where the way there is one the page asks about, and it is dark: the night waited out here first. The cold come down
   // on the pass between, s8's warrior was led home at one field, forgetting who was at the old stones, and back toward
   // them at the next, till midnight (OR-11792).
-  private static camp(aim: AimCase, to: string): Candidate | undefined {
-    const { campaign, screen, open } = aim;
-    const way = this.toward(aim, open, WayPast.first(campaign, screen.place.id, id => id === to));
+  private static camp(aim: AimCase, help: Hand | undefined): Candidate | undefined {
+    const { open } = aim, way = this.toward(aim, open, help?.by);
     return way && !way.barred
       ? open.find(c => c.whys.includes('exposed') && !c.barred && !c.marks.some(m => !!m.ask)) : undefined;
   }

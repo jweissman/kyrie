@@ -1,5 +1,4 @@
-import { Processes, WayBars } from '../process';
-import { Companions } from './companions';
+import { Companions, Processes, WayBars } from '../process';
 import type { FrameRow, FrameRows } from './player-frame';
 
 // What the glance reads of the rows by their acts alone (Glance's reading): each a set of their choices' ids.
@@ -10,8 +9,7 @@ export class RowSets {
       // said in their talk (asking them to join, for care: OR-9500), which is no question to learn by.
       speakers: this.which(rows, r => !!r.action.speaker && !r.action.addressee),
       again: this.which(rows, r => !!r.action.recalls),
-      willing: this.which(rows, r => (!!r.action.speaker && (r.action.success ?? []).some(c => c.kind === 'assert'
-        && c.call?.name === 'willing' && c.call.args[0] === r.action.speaker)) || Companions.enlists(r.action)),
+      willing: this.which(rows, r => Companions.persuades(r.action) || Companions.enlists(r.action)),
       enlists: this.which(rows, r => Companions.enlists(r.action)),
       // What gives the company a room it keeps, or a house (the rules' keepsRoom, ownsHome), by what it does.
       homing: this.which(rows, r => (r.action.success ?? []).some(c => c.kind === 'assert'

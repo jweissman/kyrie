@@ -1,17 +1,17 @@
 import type { AimLead } from './aim-lead';
-import type { Help } from './outmatched';
+import type { Recourse } from '../process';
 import type { Stand } from './stand';
 import type { Bar, Stop } from './led-again';
 
 // What stands in the aim's way, by kind: a keeper met beyond the company on its way (guard), its place shut to the
 // company (shut), its end across the hex held by what is beyond it (far) or its site spent (spent), someone here who
 // does not let the company be (demand), its step across the hex with no map (across), what it waits on lying here to
-// be found (lies), and help at hand (help).
+// be found (lies), and help at hand (help: the runtime's one record of it, Recourses).
 export interface Standing {
   guard: { room: string; keeper: string; step?: boolean } | undefined; shut: string | undefined;
   far: string | undefined;
   spent: string | undefined; demand: { keepers: string[]; said?: string } | undefined; across: boolean; lies: boolean;
-  help: Help | undefined;
+  help: Recourse | undefined;
   // within: the company is in the site the aim followed names whole, its lead's step here (on into what is not yet
   // seen of it); deeper: what is said where nothing here is known to hold what the aim waits on, the site named.
   // braces: whether what is left of the site its step goes to or is in lies only past a fight the one who plays could
