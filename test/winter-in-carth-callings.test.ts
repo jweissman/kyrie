@@ -46,7 +46,7 @@ describe('A Winter in Carth: the first leaf of the Register', () => {
     expect(a.at('hawise')).toBe('penitentiary');
     await a.play('Read the first leaf');
     expect(a.knows('first_leaf')).toBe(true);
-    expect(a.page).toMatch(/Thirty-two named; thirty-one received/);
+    expect(a.page).toMatch(/Thirty-two keys are named; thirty-one were received/);
     expect(a.page).toMatch(/It does not say where he went/);
     // Used on the woodmen: the wood is the poor's by right, and the Lady is told nothing.
     a.j.put('party', 'wood_edge');

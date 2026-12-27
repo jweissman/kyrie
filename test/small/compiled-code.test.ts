@@ -15,6 +15,9 @@ it('the code compiled as it is first reached is counted apart from what a walk k
   kept.push(...said());
   expect(CompiledCode.count() - after).toBeLessThan(10);
   expect(kept.length).toBe(80);
-  const mean = CompiledCode.mean();
+  // In a process of its own: the snapshot it takes would make every spec after this one far slower (OR-12851).
+  const mean = Number(Bun.spawnSync([process.execPath, '--eval', 'const { CompiledCode } = await import('
+    + '"./scripts/quality/compiled-code"); console.log(CompiledCode.mean());'], { cwd: `${import.meta.dir}/../..` })
+    .stdout.toString());
   expect([mean > 200, mean < 100_000]).toEqual([true, true]);
 });

@@ -142,7 +142,7 @@ Module drover "The drover who did not come home" {
   }
   Topic wife_knife with wife "Show {wife} her husband's knife" when carries(actor, knife) and told(wife)
     and not kin(actor, wife) once only {
-    Says "She gives you the knife back. 'Keep it,' she says. 'He would want it used.'".
+    Says "She shuts your hand on the knife. 'Keep it,' she says. 'He would want it used.'".
   }
   Topic son_father with son "Ask {son} about his father" when not knows(actor, found_cart) and not kin(actor, son) once {
     Says "'Three days,' says {son}. 'Mother says wait. I have waited.' He looks at the road. 'If you are going that way, I will come.'".

@@ -6,6 +6,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Portraits } from '../src/ui/portraits';
 import { Frontier } from '../src/world/frontier';
 import { Canon } from '../src/canon/canon';
+import { Joiners } from '../src/paintings/joiners';
 import { Likeness } from '../src/paintings/likeness';
 import { CompanyPortraits } from '../src/paintings/company-portraits';
 import { RegionIds } from '../src/region-ids';
@@ -113,7 +114,11 @@ describe('the people on a page', () => {
     // cook, Aggie Nunn, begins aboard the Sundial, a place of its own, and may share a painting a country away).
     const country = (id: string) => Census.country(s, id);
     const shared = Census.twice(after);
-    expect(shared.filter(([, ids]) => ids.some(id => id.startsWith('xm1y0__')))).toEqual([]);
+    // But for one who could come along (DR-487): they must be a sitter's, and with every one held, are drawn as one of
+    // the townsfolk's at home, never as another who could come (Sittings.joiner).
+    const joining = Joiners.of(s.campaign);
+    expect(shared.filter(([, ids]) => ids.some(id => id.startsWith('xm1y0__') && !joining.has(id)))).toEqual([]);
+    expect(shared.filter(([, ids]) => ids.filter(id => joining.has(id)).length > 1)).toEqual([]);
     expect(shared.filter(([, ids]) => new Set(ids.map(country)).size < ids.length)).toEqual([]);
     expect([...before].filter(([src, ids]) => after.get(src)?.[0] !== ids[0])).toEqual([]);
   }, 120000);

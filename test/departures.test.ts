@@ -41,7 +41,10 @@ const depart = (s: PlaySession): Departure => {
   return { secured: new Set(below(s)), company: us.map(c => c.name).sort(), levels: us.map(c => c.base.level).join(','),
     facts: facts(s), bands: s.campaign.module.entities.filter(e => e.type === 'group' && e.id.startsWith('region__s1_ud_')
       && s.campaign.world.test({ kind: 'call', name: 'able', args: [e.id] })).length,
-    unanswered: s.campaign.world.related('sentBack').map(x => x.args[1]!) };
+    // While whoever keeps the inn holds the Company's news of a first return, that is said alone, and the band waits
+    // its turn (bonds.kyr's hearsSent).
+    unanswered: s.campaign.world.test({ kind: 'call', name: 'holdsNews', args: ['region__s1_innkeeper'] }) ? []
+      : s.campaign.world.related('sentBack').map(x => x.args[1]!) };
 };
 // What differs at the next departure, by kind.
 const differs = (a: Departure, b: Departure, trip: Trip, last: Trip): string[] => {

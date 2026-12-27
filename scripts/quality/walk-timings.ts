@@ -89,16 +89,20 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //   readings:   a count, not a time: the kept readings a still turn asks of the world, held or worked out, on the mean
 //               (scripts/quality/readings-asked.ts; the owner, 14 December: "can we please do less than 600 things a
 //               turn", OR-8587), counted within the turn alone, not between turns
+// Those that wait for a snapshot of the heap, and are read last (CompiledCode, sized).
+type Sized = 'heap' | 'code';
+type Timed = Exclude<Walked, Sized>;
 export class WalkTimings {
   private static legs: number[] = [];
-  static async played(): Promise<Record<Walked, Reading>> {
+  private static ended?: { held: Held[]; turns: number };
+  static async played(): Promise<Record<Timed, Reading>> {
     // The start with no pack read first, in a process of its own; then the pack the page ships, made as its build
     // makes it (a process a seed, and kept by the tree's content), given to this process's start, as the page's is,
     // its making not counted.
     const packless = ShippedParses.spawned(), restore = ShippedParses.given(ShippedParses.built());
     try { return await this.walked(packless); } finally { restore(); }
   }
-  private static async walked(packless: { start: number; first: number }): Promise<Record<Walked, Reading>> {
+  private static async walked(packless: { start: number; first: number }): Promise<Record<Timed, Reading>> {
     const t0 = performance.now(), o = PlayTool.parse(GoldenWalk.args());
     // Its world made ahead as it began, before --earned (which is done after a start), the keeping not counted.
     const mark = Costs.mark(), { journey } = await PlayTool.start({ ...o, earned: false, frame: true });
@@ -132,10 +136,11 @@ export class WalkTimings {
       }
     } finally { step.restore(); this.asked.end(); }
     held.push(this.heldNow());
+    this.ended = { held, turns: turns.length };
     const wide = depths.read();
     return { ...this.started(begun, turns, costs, taken), ...this.takenAhead(ahead.dir), ...this.turned(turns),
       ...this.decided(turns), ...this.legged(turns), ...this.toFight(turns),
-      ...this.compiled(costs), ...this.read(turns), ...this.kept(held, turns.length), ...this.held(held),
+      ...this.compiled(costs), ...this.read(turns), ...this.held(held),
       ...await this.hosted(),
       packless: { value: packless.start,
         note: 'no pack and nothing parsed kept, a process of its own: reported, never a gate' },
@@ -319,8 +324,10 @@ export class WalkTimings {
     if (m.kind === 'frame' && m.frame.combat) { setTimeout(this.through.bind(this), 0); }
   }
   private static through(): void { void this.host?.handle({ kind: 'fight', through: true }); }
-  // What a turn keeps of the world: the heap's growth less the code compiled on the way (CompiledCode).
-  private static kept([from, to]: Held[], turns: number): Record<'heap' | 'code', Reading> {
+  // What a turn of the walk last played keeps of the world: the heap's growth less the code compiled on the way. Asked
+  // once nothing is left to time (CompiledCode).
+  static sized(): Record<Sized, Reading> {
+    const { held: [from, to], turns } = this.ended!;
     const compiled = (to!.functions - from!.functions) * CompiledCode.mean(), over = Math.max(1, turns - 1);
     return { heap: { value: Math.round((to!.heap - from!.heap - compiled) / 1024 / over),
       note: `${Math.round(from!.heap / 1048576)} → ${Math.round(to!.heap / 1048576)} MB over ${turns - 1} turns, `

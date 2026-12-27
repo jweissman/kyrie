@@ -177,7 +177,7 @@ export class Quality {
     if (this.want(only, 'slice')) { read.slice = this.slice(); }
     if (this.walked.some(m => this.want(only, m))) {
       const walked = await WalkTimings.played();
-      for (const m of this.walked.filter(w => this.want(only, w))) { read[m] = walked[m]; }
+      for (const [m, r] of Object.entries(walked)) { if (this.want(only, m as Walked)) { read[m as Walked] = r; } }
     }
     if (this.cased.some(m => this.want(only, m))) {
       const cased = await CaseTimings.played();
@@ -212,6 +212,8 @@ export class Quality {
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
     if (this.want(only, 'text')) { read.text = await GeneratedText.read(); }
     if (this.want(only, 'staged')) { read.staged = await StagedInstalls.read(); }
+    // Last of all: no time is read after the snapshot these take (CompiledCode).
+    if (this.want(only, 'heap')) { Object.assign(read, WalkTimings.sized()); }
     return read;
   }
   // The start against a reckoning no change to the game touches, read in the same job (OR-8672): a runner slower one
