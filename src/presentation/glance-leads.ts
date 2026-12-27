@@ -1,4 +1,3 @@
-import { ActionTime } from '../time/action-time';
 import type { Aimed } from './aim-answer';
 import { AimAsked } from './aim-asked';
 import { AimContinuity } from './aim-continuity';
@@ -46,11 +45,8 @@ export class GlanceLeads {
   }
   // What one who goes with the company has asked, where the step would run past its hour (AimAsked).
   static asked(leads: Leads, { campaign, reading, rows }: GlancePage): Leads {
-    return AimAsked.before(reading.asks, rows.led, leads, command => GlanceLeads.lasts(campaign, command));
-  }
-  private static lasts(campaign: GlancePage['campaign'], command: string): number | undefined {
-    const row = PlayerFrame.of(campaign).rows.find(r => r.choice.id === command);
-    return row && ActionTime.minutes(row.action, campaign.world);
+    const frame = PlayerFrame.of(campaign);
+    return AimAsked.before(reading.asks, rows.led, leads, command => 10 * (frame.row(command)?.choice.time ?? 0));
   }
   // A site emptied until others come in: a bed, where one is let (EmptyBelow).
   static emptied(leads: Leads, { reading, rows }: GlancePage): Leads {
