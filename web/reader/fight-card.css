@@ -221,7 +221,10 @@
   .fight .fighter :is(.intent, .who) { font-size: 12.5px; }
 }
 /* Where a card is narrow, the order at the page's head says whose blow falls next. */
-@container fighter (max-width: 240px) { .fight .fighter .intent :is(.next, .for) { display: none; } }
+@container fighter (max-width: 240px) {
+  .fight .fighter .intent :is(.next, .for) { display: none; }
+  .fight .fighter .intent .next ~ .at { margin-left: 0; }
+}
 /* A phone's: two lines beside the likeness, the bar along the card's foot. The chance of a blow is said in the rows that
    stand in the hand's place, and what they mean to do stays. */
 @container fighter (max-height: 59.9px) {
