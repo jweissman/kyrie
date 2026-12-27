@@ -59,7 +59,9 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     expect(said(s)).toMatch(/Six, for a thing I.m not to know/);
     s = await Store.walk(r, s, /^To the market(?! street)/, /^Into the Lucky Pixie/, /Show .*factor.s brass tally/);
     expect(j.holds('knows', 'party', 'region__s1_u_apprentice_factor')).toBe(true);
-    s = await Store.walk(r, s, /^Take your leave/, /^To Caw's chandlery/, /^The apprentice: the old drain/);
+    // Asked at the counter, or, with one for hire standing there too (OR-12618), under the lad's own talk.
+    s = await Store.walk(r, s, /^Take your leave/, /^To Caw's chandlery/,
+      /^(The apprentice: the old drain|Ask the apprentice about the old drain)/);
     expect(j.holds('knows', 'party', 'region__s1_u_drain_warm')).toBe(true);
     let m = await Store.walk(marched.r, marched.r.said() as Said, /^Take the apprentice up to Caw/);
     // The bounty is asked by its short title, or, too long for one, by Caw's plain talk, which asks it whole (OR-802).
