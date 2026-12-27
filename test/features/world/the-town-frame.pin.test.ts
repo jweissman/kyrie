@@ -69,7 +69,9 @@ describe('the first town\'s frame', () => {
       // His talk is led for who opened the old shelves in the ossuary, asked whole (OR-802: too long for its row).
       await walk.play(['^To the crypt', up, '^Talk to Job Dunstall$']);
       expect(walk.holds('knows', 'party', 'region__s1_u_sexton_sold')).toBe(true);
-      await walk.play(['^To the market-place', '^To the shrine', /who keeps copies of the bone-house book/.source]);
+      // So is the priest's, for who keeps copies of the bone-house book, a thing to ask since the sexton spoke
+      // (OR-12411): asked by its row in the four, where it had been found within the talk.
+      await walk.play(['^To the market-place', '^To the shrine', '^Talk to Rökkurvíg$']);
       expect(walk.holds('knows', 'party', 'region__s1_u_burial_chapter')).toBe(true);
       const before = walk.session.campaign.fighters[0]!.experience;
       await walk.play(['^Take your leave', '^To the market-place', '^To the churchyard', '^Down to the crypt',

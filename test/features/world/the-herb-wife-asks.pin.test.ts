@@ -105,7 +105,9 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     expect(rows(s).some(x => x.id === `exit:${P('ud')}`)).toBe(true);
     expect([knows('wood_door'), knows('ud_named')]).toEqual([true, false]);
     await to('wood_ride'); await to('wood_edge'); await to('green'); await to('shrine');
-    await act(talk(priest)); await act('a shut door is cut on the stones');
+    // Come back with something new to say to her, she is led to for that (OR-12411): said at one press, where she had
+    // been talked to first.
+    await act('a shut door is cut on the stones');
     expect(said()).toMatch(/stair goes down/);
     expect(knows('ud_named')).toBe(true);
   }, 120000);

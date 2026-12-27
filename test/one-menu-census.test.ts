@@ -55,8 +55,9 @@ describe('every resting page of the census walks', () => {
       for (const [turn, line] of turns.entries()) {
         // Whoever goes along and asks a favour is answered before the next line, as a player would (OR-11135); and
         // before the gold's next step, for its answers stand on the page of every place come to until it is: Carlin's
-        // had made the crypt under Porthalen a page longer (OR-11931).
-        await FavourAsked.answered(r, w.lines ? said : r.said());
+        // had made the crypt under Porthalen a page longer (OR-11931). The gold's follower looks at the page again
+        // then: where the favour was the page's first, it had pressed the answer a second time (OR-12411).
+        if (await FavourAsked.answered(r, w.lines ? said : r.said())) { honest.glanced.look(); }
         if (w.lines) { said = await AsMeant.ask(r, line); } else if (!await honest.step()) { break; }
         if (!w.lines) { r.said(); }
         const leaf = r.leaf;

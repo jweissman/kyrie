@@ -8,10 +8,11 @@ export class FavourAsked {
   static answer<Row extends Pick<Offered, 'id' | 'does'>>(rows: readonly Row[]): Row | undefined {
     return rows.find(o => /favour(?:town|road|indoors)__/.test(o.does ?? o.id));
   }
-  // Answered so, where the turn just said led with it.
-  static async answered(r: Runner, said?: Said | { error: string }): Promise<void> {
+  // Answered so, where the turn just said led with it; and whether it was.
+  static async answered(r: Runner, said?: Said | { error: string }): Promise<boolean> {
     const asked = !said || 'error' in said ? undefined : this.answer(said.offer.primary);
     if (asked) { await r.ask(JSON.stringify({ act: asked.id })); }
+    return !!asked;
   }
   // Answered so, by a player who acts by commands, where what has just come to pass has a favour asked in it.
   static async put(came: readonly Pick<CampaignEvent, 'perceptions'>[], commands: () => string[],

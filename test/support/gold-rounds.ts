@@ -203,21 +203,26 @@ export class GoldRounds {
       if (broke) { breaches.push(`move ${n}: ${broke}`); }
       frontiers.push(k?.kind === 'frontier' ? k.said : undefined); marks.push(LedAgain.of(c).mark);
       // Set out by the map, where the page leads by another aim alone, it has set out.
-      const stepped = await h.step(), mapped = !stepped && await this.kept(h, work.replace(/_sought$/, ''));
-      if (!stepped && !mapped) { break; }
-      set = mapped || h.log.some((l, i) => i > 0 && /journey:/.test(l) && /Set out/.test(h.log[i - 1] ?? ''));
+      const stepped = await h.step(), kept = stepped ? undefined : await this.kept(h, work.replace(/_sought$/, ''));
+      if (!stepped && !kept) { break; }
+      set = kept === 'set' || h.log.some((l, i) => i > 0 && /journey:/.test(l) && /Set out/.test(h.log[i - 1] ?? ''));
       if (within < 0 && c.world.one('at', 'party') === inside) { within = n; }
     }
     return { work, mapped, set, within, far: frontiers.some(f => /^By all they say of/.test(f ?? '')), breaches: [...breaches, ...this.stalls(frontiers, marks)],
       log: h.log.slice(-12) };
   }
-  // Where the page leads by nothing but another aim to take up, one who keeps to theirs sets out for it by the map.
-  private static async kept(h: HonestPlayer, to: string): Promise<boolean> {
+  // Where the page leads by nothing but another aim to take up, one who keeps to theirs sets out for it by the map; or,
+  // in a place with no map open, goes back out by the page's own way back, to set out from there (pufopude's warrior,
+  // night come on beside Blackhill, had been led into its porch, and stood there: OR-12411).
+  private static async kept(h: HonestPlayer, to: string): Promise<'set' | 'out' | undefined> {
     const { glance, screen } = h.glanced;
     const other = glance.acts.length > 0 && glance.acts.every(a => a.choice.startsWith('follow:'));
-    if (!other || !screen.destinations?.some(d => d.id === to)) { return false; }
-    await h.journey(`travel:${to}`);
-    return true;
+    if (!other) { return undefined; }
+    if (screen.destinations?.some(d => d.id === to)) { await h.journey(`travel:${to}`); return 'set'; }
+    const back = WaysShown.page(h.glanced)?.back?.command;
+    if (!back) { return undefined; }
+    await h.glanced.perform(back);
+    return 'out';
   }
   // The day let go by, or the night, whichever the place offers.
   private static async waited(h: HonestPlayer): Promise<boolean> {

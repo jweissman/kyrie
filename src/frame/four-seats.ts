@@ -50,9 +50,10 @@ export class FourSeats {
   }
   // The four are so many as the page has room for, the others put off; and the rest is every other row of the place.
   // The last are put off, but where whoever has something new to say is one of them (RestingPage.word): then the last
-  // that may give their places.
+  // that may give their places before it (RestingPage.before).
   static cut(at: Seats, page: RestingPage): Seats {
-    const { four } = at, { room, word } = page, last = four.slice(room), may = four.filter(c => !page.stays(c));
+    const { four } = at, { room, word } = page, last = four.slice(room);
+    const may = four.filter(c => !page.stays(c) && page.before(c));
     const put = word && last.includes(word) && may.length >= last.length ? may.slice(-last.length) : last;
     return { ...at, four: four.filter(c => !put.includes(c)), bumped: put, kept: PlaceRest.kept(page, four),
       promoted: Math.min(room, at.promoted, put[0] ? four.indexOf(put[0]) : room) };
@@ -66,7 +67,8 @@ export class FourSeats {
     if (!page.lensed || (came && page.golden(came)) || room < 1 || at.four.some(c => page.golden(c))) { return at; }
     const step = [...at.bumped, ...at.kept.filter(c => !PlaceRest.apart(c))].find(c => page.golden(c));
     if (!step) { return at; }
-    const put = at.four.length < room ? room : Math.max(0, at.four.findLastIndex(c => c !== page.word));
+    const last = at.four.findLastIndex(c => page.before(c)), full = at.four.length >= room;
+    const put = !full ? room : last < 0 ? at.four.findIndex(c => c === page.word) : last;
     return { ...at, four: [...at.four.filter((_, i) => i !== put), step],
       bumped: [...at.four.slice(put, put + 1), ...at.bumped.filter(c => c !== step)],
       kept: at.kept.filter(c => c !== step), promoted: Math.min(put, at.four.length, at.promoted) };

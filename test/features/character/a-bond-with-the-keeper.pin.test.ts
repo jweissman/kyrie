@@ -83,7 +83,7 @@ describe('Character › A bond with the keeper', () => {
     await to('green'); await to('shrine');
     // (Her prices are lowered as the world's rules next pass: data/rules/services.kyr's thanks_priced.)
     expect(rations()).toBe(1);
-    await act('^Talk to Samwise|^Samwise: ');
+    // Come back with the oil, she is led to for it (OR-12411): given at one press, where she had been talked to first.
     await act('flask of lamp oil');
     expect(told()).toMatch(/The shrine.s lamp is lit\./);
     expect(standing('priest')).toBe(5);
@@ -101,9 +101,8 @@ describe('Character › A bond with the keeper', () => {
     await act('^Talk to Levan|^Levan: ');
     await act('^Say you wanted more light');
     expect(standing('merchant')).toBe(4);
-    // The bell given back: it hangs in its frame, and she trusts the company.
+    // The bell given back, for which she is led to as for the oil: it hangs in its frame, and she trusts the company.
     await to('green'); await to('shrine');
-    await act('^Talk to Samwise|^Samwise: ');
     await act('the bell from under the stones');
     expect(standing('priest')).toBe(8);
     expect(told()).toMatch(/The old bell hangs in its frame by the door again\./);
