@@ -35,6 +35,13 @@ describe('a company standing together', () => {
       expect(pictures(zx)).toEqual(figures(n));
     }
   });
+  it('are named in the letters there is room for, by whole words (OR-12809)', () => {
+    const at = { left: 0, top: 0, width: 18, height: 11 };
+    const named = (name: string) => /zx-gauge-name">([^<]*)</.exec(html(createElement(ZxCompany.View, { at,
+      ours: ['a', 'b', 'c'].map(id => ({ id, name, value: '4/4' })) })))![1];
+    expect(['Sabine', 'the woodcutter', 'Colin Brook', 'a man with a very long cart', 'Bartholomew-Ann'].map(named))
+      .toEqual(['Sabine', 'woodcutter', 'Colin Brook', 'man', 'Bartholomew']);
+  });
   it('has somebody of a people nobody has sat for by their portrait, held at their face, and no frame', () => {
     const at: [number, number] = [.4, .3], face = { id: 'w', src: 's/w', medium: 'm/warrior-dwarf-woman', at };
     const h = html(createElement(Together.View, { company: [{ id: 'h', name: 'Hulda', face }] }));

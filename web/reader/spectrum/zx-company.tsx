@@ -24,8 +24,16 @@ export class ZxCompany {
   // A sitter's figure as it is drawn (scripts/sitters-figures.py: 480 by 520, the crown 72 down): the air over the crown
   // left off.
   static readonly cut = { x: 0, y: 44, w: 480, h: 440 };
+  // A name in the letters its place has, by its whole words: without its article, or its last words, before a word is
+  // cut ("the woodcutter" had stood as "the woodcut": impatient-presser-v3-8, P87; OR-12809).
+  static called(name: string, letters: number): string {
+    if (name.length <= letters) { return name; }
+    const bare = name.replace(/^(?:the|an?) /i, ''), words = bare.split(' ');
+    while (words.length > 1 && words.join(' ').length > letters) { words.pop(); }
+    return words.join(' ').replace(/(?: (?:of|with|and|in|on|from|the|an?))+$/, '').slice(0, letters);
+  }
   static View({ ours, at, aimed }: { ours: readonly ZxOurs[]; at: ZxRect; aimed?: string }) {
-    // The whole of the region, a name cut to the letters its place has.
+    // The whole of the region, a name in the letters its place has.
     const each = at.width / ours.length, tall = Math.floor((at.height - 1 - ZxCompany.words) * 2) / 2;
     const wide = Math.ceil(each * (1 + 2 * ZxCompany.over) * 2) / 2;
     return <ul className="zx-company" aria-label="Your company" data-region="status"
@@ -41,6 +49,6 @@ export class ZxCompany {
           : o.portrait && <ZxSprite.View src={o.portrait.src} by="portrait" at={o.portrait.at} inverse={hit}
             size={[Math.round(tall * 1.5) / 2 * fine, tall * fine]} {...down} />}
         <ZxCost.View struck={o.struck} /></span>}
-      <span className="zx-gauge-name">{o.name.slice(0, letters)}</span><span className="zx-gauge-value">{o.value}</span></li>;
+      <span className="zx-gauge-name">{ZxCompany.called(o.name, letters)}</span><span className="zx-gauge-value">{o.value}</span></li>;
   }
 }
