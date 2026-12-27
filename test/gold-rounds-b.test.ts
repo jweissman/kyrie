@@ -37,7 +37,8 @@ describe('an aim across the hex', () => {
 // first level, had been led back to the town's store for iron spikes, and in at move 136 of 160.)
 describe('an aim at a tower whose way in wants climbing', () => {
   it('is led to and on in, what keeps it told of first (pufopude)', async () => {
-    const r = await GoldRounds.across(fourth('pufopude'), 'in');
+    // With one of the town's hires met at the wood's edge along (OR-12618), what keeps it is not beyond the company.
+    const r = await GoldRounds.across({ ...fourth('pufopude'), unhired: true }, 'in');
     expect({ work: r.work, within: r.within >= 0, far: r.far, breaches: r.breaches }, r.log.join('\n'))
       .toEqual({ work: 'region__w1_sought', within: true, far: true, breaches: [] });
   }, 300000);

@@ -105,7 +105,9 @@ export class NoviceCountry {
     }
     return best;
   }
-  // The first town's hire: whoever there has a hire (people.kyr's recruit), the cheapest first.
+  // The first town's hire: the one its keeper points out to one who comes alone (RegionRecruits.arrival), for a town
+  // has one of each calling to be found now (TownHires); else whoever there has a hire (people.kyr's recruit), the
+  // cheapest first.
   private static hire(campaign: Campaign, town: string): Hire | undefined {
     const world = campaign.world, party = campaign.playerActor!;
     const offers = world.measured('hire').flatMap(m => {
@@ -113,7 +115,9 @@ export class NoviceCountry {
       const here = group && place && this.containing(campaign, place, 'settlement')?.id === town;
       return here ? [{ group, fee: m.value }] : [];
     }).sort((a, b) => a.fee - b.fee || NoviceCountry.order(a.group, b.group));
-    const offer = offers[0], members = offer ? campaign.readout.inhabitants[offer.group] ?? [] : [];
+    const told = world.relates('tellsWhere') ? world.related('tellsWhere').map(r => r.args[1]) : [];
+    const offer = offers.find(o => told.includes(o.group)) ?? offers[0];
+    const members = offer ? campaign.readout.inhabitants[offer.group] ?? [] : [];
     if (!offer || !members.length) { return undefined; }
     const calling = campaign.readout.creatures.find(c => c.id === members[0])?.classId ?? '';
     return { group: offer.group, name: this.named(campaign, offer.group), members, calling, fee: offer.fee,

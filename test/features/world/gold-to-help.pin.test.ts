@@ -3,6 +3,7 @@ import { EngineHost } from '../../../web/engine/engine-host';
 import { MenuModel } from '../../../src/frame/menu-model';
 import type { Frame } from '../../../src/creation/protocol';
 import { GoldFollower } from '../../support/gold-follower';
+import { GeneratedWorld } from '../../support/generated';
 import { Walked } from '../../support/walked';
 import { Attest } from '../../../src/presentation/attest';
 import { Undertakings } from '../../../src/presentation/undertakings';
@@ -27,6 +28,8 @@ describe('World › Gold to the help', () => {
     // The town's gold thread; contested openings are proved by the-contested-opening pin.
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'order', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
+    // Nobody nearer than the stair is looking for work (OR-12618: she would ask them first).
+    GeneratedWorld.unhired(host.played!);
     const jar = (x: Frame) => x.screen.aims?.find(a => a.id.endsWith('_ud_bane_aim'));
     const walked: string[] = [], helped: string[] = [], asked = new Set<string>();
     for (let acts = 0; acts < 40 && f.screen.party.length < 2; acts++) {
@@ -133,6 +136,8 @@ describe('World › One thread of gold to the help', () => {
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'talirawe', origin: 'wanderer', opening: 'none',
       party: [{ name: 'Orm', raceId: 'human', classId: 'thief' }] }) as Frame;
     const s = host.played!, c = s.campaign;
+    // The help is Thamior at the inn: nobody is looking for work at the woods' edge, on the way (OR-12618).
+    GeneratedWorld.unhired(s);
     const go = async (x: string) => { f = await host.handle(MenuModel.request(x)) as Frame; };
     for (const x of ['follow:origin__work', 'travel:region__s1_taproom', 'talk_to(region__s1_innkeeper)',
       'region__s1_wood_why_stones', 'focus:place', 'follow:region__s1_wood_go', 'travel:region__s1_wood_stones',

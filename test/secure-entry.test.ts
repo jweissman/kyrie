@@ -3,6 +3,7 @@ import { EntityIndex } from 'kyr-lang';
 import { QuantityExpeditions } from '../scripts/quantity/expeditions';
 import { QuantityStaging } from '../scripts/quantity/staging';
 import { DangerSense } from '../src/presentation/danger-sense';
+import { ReckonSample } from '../src/presentation/reckon-sample';
 import type { PlaySession } from '../src/session/play-session';
 
 // The first dungeon's way in is secure (AGENTS.md's starting world: "gear to find near a secure entry", the serious
@@ -11,7 +12,9 @@ import type { PlaySession } from '../src/session/play-session';
 // band that falls on whoever comes in, and the first band on it is one that pair can meet without the one who plays
 // falling one fight in ten, as the company's own reckoning reads it. On s7 the barrow's long passage had held three of
 // the mound's dead, who felled Wenna 24 fights in 84, and the gate's careful company never went past it.
-// Three lives played a trip each: CI's suite and the night's, never the push lane's ten seconds.
+// Three lives played a trip each: CI's suite and the night's, never the push lane's ten seconds. The first band's fight
+// is played 960 times, five times the most the page plays: s4's goblins fell Wenna 73 times of them with Rolen, a human
+// now, beside her (OR-12618; 70 with him an elf), and the page's few fell on the wrong side of one in ten.
 const way = (s: PlaySession): string[] => {
   const c = s.campaign, w = c.world, byId = EntityIndex.of(c.module.entities).byId;
   const parent = (id: string) => byId.get(id)?.space?.parent;
@@ -38,6 +41,11 @@ const bands = (s: PlaySession, room: string): string[] => {
   return w.related('at').filter(r => r.args[1] === room && groups.has(r.args[0]!) && r.args[0] !== 'party')
     .map(r => r.args[0]!).filter(g => w.test({ kind: 'call', name: 'able', args: [g] }));
 };
+const played = <T>(read: () => T): T => {
+  const { most, settled } = ReckonSample;
+  Object.assign(ReckonSample, { most: 960, settled: () => false });
+  try { return read(); } finally { Object.assign(ReckonSample, { most, settled }); }
+};
 // What the company reckons of the first band on the way, as it stands at the stair made ready, before it goes down.
 let reckoned: { first?: string; danger?: string; mortal: boolean } | undefined;
 const stage = QuantityStaging.stage.bind(QuantityStaging);
@@ -45,7 +53,7 @@ QuantityStaging.stage = async (s, by) => {
   await stage(s, by);
   const first = way(s).flatMap(r => bands(s, r)).find(g => !s.campaign.world.related('guards', g).length);
   if (!reckoned) {
-    const r = first ? DangerSense.reckon(s.campaign, first) : undefined;
+    const r = first ? played(() => DangerSense.reckon(s.campaign, first)) : undefined;
     reckoned = { ...first ? { first } : {}, ...r ? { danger: r.danger } : {}, mortal: !!r?.mortal };
   }
 };

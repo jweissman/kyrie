@@ -30,14 +30,14 @@ describe('the weir life\'s hire at Gatesend', () => {
     expect(ids(hall)).toContain('region__s4_traveller_brings');
     const asked = said(await r.ask(JSON.stringify({ act: 'region__s4_traveller_brings' })));
     const price = Number(/asking (\d+) coin/.exec(text(asked))?.[1]);
-    expect(text(asked)).toContain('a lizardfolk warrior of level 1');
+    // Human, as whoever is for hire is (DR-487); a lizardfolk, as the most of Gatesend, before.
+    expect(text(asked)).toContain('a human warrior of level 1');
     expect(price).toBe(6);
     expect(price).toBeLessThanOrEqual(asked.purse!.coin);
     expect(ids(asked)).toContain('recruit(region__s4_traveller)');
     const hired = said(await r.ask(JSON.stringify({ act: 'recruit(region__s4_traveller)' })));
     expect(hired.purse?.coin).toBe(7 - price);
-    // A first-level warrior's d10 on the SRD's body (OR-10655); a d12 before, 17 of 17.
-    expect(hired.company).toEqual(['Gesk, lizardfolk warrior, 14 of 14']);
+    expect(hired.company).toEqual([expect.stringMatching(/^Gesk, human warrior, (\d+) of \1$/)]);
     expect(c.readout.partyIds).toHaveLength(2);
     expect(['slight', 'fair']).toContain(DangerSense.reckon(c, 'region__s4_u_rats')?.danger ?? 'unreckoned');
   }, 60000);

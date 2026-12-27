@@ -14,9 +14,10 @@ import { Played } from './support/played';
 // upstairs), in the engine, for every client (toldMatter, the discovery rules').
 // The world canary's (test/canary.json): a world is drawn for each seed, and a generator, kit or goings-on that moves
 // every world can move this.
-// Each one more on 25 November for batch 16's companion by the first dungeon's entry (OR-311: "Ask whether she would
-// come down with you", data/generation/town/below.kyrt), a question about someone met, not something unheard of.
-const ratchet: Record<string, number> = { iscoed: 65, a1: 58, bavokelu: 69 };
+// Whether somebody looking for work would come along is not counted (OR-12618: a town has one of each calling that
+// goes adventuring): a question about someone met, not something unheard of. It had been, one more to each seed for
+// batch 16's companion by the first dungeon's entry (OR-311); each count fell by those, and to where it had come since.
+const ratchet: Record<string, number> = { iscoed: 59, a1: 55, bavokelu: 11 };
 const most = 4;
 // Each seed's world drawn once (a census puts the company here and there in it, and asks nothing).
 const lives = new Map<string, ReturnType<typeof FirstQuestions.life>>();

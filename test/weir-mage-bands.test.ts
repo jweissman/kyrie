@@ -8,7 +8,7 @@ import { FirstHourBands, type Banded } from '../scripts/first-hour-bands';
 // in reach of it (FirstHourBands.reach, by the country's ways) are the town's undertown and the old workings under it
 // (4 to 61 minutes), the woods' beasts and the customs-men on the road, and the Long Ridge and the king-howe (180 to
 // 241). Each fought ten seeded times to the end by the game's own tactics, from where she and they stand, alone and
-// with Gesk, the lizardfolk warrior she can hire in the guest-hall, whole (scripts/first-hour-bands.ts, with the
+// with Gesk, the warrior she can hire in the guest-hall, whole (scripts/first-hour-bands.ts, with the
 // towns').
 // Measured 24 November, 43 bands. Alone, nearly every one can kill her, and every one that can gives her a turn first
 // (it warns, holds off or lets her be), shows itself on the way in, or is heard next door. One did not: the drowned

@@ -218,6 +218,7 @@
     Says "'It can be done,' says Isaure Venn, carefully. 'I would rather you did not do it twice: the paper is older than the door.'".
   }
 --- isaure
+>> comes mage
   Person {t}_iv "Isaure Venn" at {t}_taproom {
     Role "a scholar of the old script, who has been turned back from the hill twice". Ancestry human. Calling mage. Background scholar. Level 1. Peaceable. Manner cheerful. Pronouns she.
     Greets "A young woman with ink on both cuffs rises from a table covered with paper, knocks over a candle, catches it, and says, 'You look as if you can read or, failing that, walk. Which?'".
@@ -257,6 +258,7 @@
     Says "'I left a coin,' says {{t}_anselm}. 'Then the lamp steadied, and a draught went by the back of my neck.' He is not smiling.".
   }
 --- anselm plain 1 unless station
+>> comes cleric
   Topic {t}_anselm_join with {t}_anselm "Ask {{t}_anselm} to come and see where the coins come from" when been(party, {t}_stones_under) once {
     Says "'Under the hill,' says {{t}_anselm}, very quietly. 'I should like to see what the dead keep. I will come, if you will have a clerk who prays badly when he is frightened.'".
     On discuss { Assert willing({t}_anselm, actor). Set hire({t}_anselm) to 0. }

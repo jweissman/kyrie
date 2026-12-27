@@ -27,3 +27,8 @@ EVENT after_wreck_default when courtDone(reach) and not wreckDeclared(reach) and
 ---
 EVENT after_lantern_default when courtDone(reach) and not lovedayKept(reach) and not lovedayOff(reach)
 (Assert lovedayOff(reach).)
+---
+// Asked by Loveday, who sees him or cannot (court.kyr: loveday_asks), he says the same.
+EVENT hender_owns when lovedayAsked(hender) and not henderConfessed(hender)
+*'Hender,' she says. 'Did you put the sea in my oil.' It is not a question the way she says it. He opens his mouth. Nothing comes. You watch his ears go red, slowly, from the lobes up, like a boy's. 'Yes,' he says. Then he sits down, very suddenly, as if somebody had cut a string, and puts his face in his hands, and says it all, to her, not to you: the factor's letter, the arrears, the salt company, the weeks of counting; the watered oil; the hook driven in beside his father's ring; the ship turning for the light; his hand over the lantern. And the boy on the hatch. 'I held up the lamp,' he says into his hands, 'and he looked at me, and I thought: if he lives, she's no wreck. And I walked away.' Loveday Kitto stands and listens to all of it without a word. When he has finished she puts her hand on his head, the way you would on a child's, and leaves it there.*
+(learn hender_did) (Assert henderConfessed(hender).) (Retract following(loveday, party).)

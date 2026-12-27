@@ -250,7 +250,10 @@ export class SettlementWriter {
   }
   // A townsperson's people, as a Person says it.
   static of(s: Settlement, role: 'innkeeper' | 'priest' | 'merchant' | 'traveller', region: Region): PersonPart {
-    return ['Ancestry', s.people?.[role] ?? s.folk ?? region.ancestry];
+    // Whoever may be asked along is of the people who are hired (RegionRecruits.folk): the traveller, the reference
+    // game's priest (TownStanding), and any other town's merchant (TownMerchant).
+    const hired = role === 'traveller' || role === (ReferenceSettlement.is(region, s) ? 'priest' : 'merchant');
+    return ['Ancestry', hired ? RegionRecruits.folk : s.people?.[role] ?? s.folk ?? region.ancestry];
   }
   // What a place of its size can spare: plenty in a town, a little in a hamlet, dearer (see Livelihoods.larder).
   static stock(s: Settlement, region: Region): { price: number; stock: number } {

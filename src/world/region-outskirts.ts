@@ -37,6 +37,12 @@ export class RegionOutskirts {
       .map(line => /^practises\s+(\w+)\s+(\w+)$/.exec(line))
       .flatMap(m => m ? [{ id: m[1]!, craft: m[2]! }] : []);
   }
+  // The callings of the town's people who would come along with a company, as their sections say (">> comes mage":
+  // TownHires counts them first); undefined for a town that has no outskirts written.
+  static comers(region: Region, s: Settlement): string[] | undefined {
+    const chosen = this.chosen(region, s);
+    return chosen && KyrTemplates.said(chosen.sections, 'comes');
+  }
   private static chosen(region: Region, s: Settlement, company = 3):
     { sections: KyrSection[]; filled: Record<string, string>; peopled: boolean } | undefined {
     const history = region.history, makers = history?.makers[0];

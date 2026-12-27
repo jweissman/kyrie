@@ -22,8 +22,9 @@ import { Ratchets } from './ratchet-ledger';
 //   unchosen  a row in the four turn after turn while the player does other things: its longest run, per walk; never
 //             the followed aim's own step (LedUnchosen.aims): its gold stays continuous to its destination by contract,
 //             so its staying is the aim's, not repetition (the s0 wanderer's "To the landing at Oakhythe", the way to
-//             the woods' errand from everywhere in town, had run 13 turns while it did other things). The longest run
-//             is read from the same runs, so it leaves the gold out too.
+//             the woods' errand from everywhere in town, had run 13 turns while it did other things); nor the
+//             way to a bed or a meal, for as long as the company needs one (aimed). The longest run is read from the
+//             same runs, so it leaves these out too.
 //   told      a line of narration told again, word for word, in the same walk
 //   trips     an expedition (a stretch below ground, from the town and back) whose rooms, foes and finds repeat the
 //             last one's, and what the world showed in them: the share of its rooms, foes, finds and, in each room,
@@ -62,6 +63,7 @@ export class RepetitionCensus {
   // A run of the four this long (unchosen, the player doing other things) is boredom; each turn past it is counted.
   static readonly tolerated = 8;
   static readonly steps = 120;
+  private static readonly wants: ReadonlySet<string> = new Set(['bed', 'food', 'board', 'home']);
   static walks(steps = this.steps): Walk[] {
     const kept = ContinuityCensus.walks.map(w => ({ name: w.name, world: 'a1', as: w.as, steps: w.steps ?? 0,
       player: (w.lines ? 'lines' : 'gold') as Player, ...w.lines ? { lines: w.lines } : {} }));
@@ -206,11 +208,14 @@ export class RepetitionCensus {
   }
   // Of the four, the followed aim's own steps, as the glance led them (by its reasons: LedUnchosen.aims); in the dark a
   // light to hand is the first of them, led for the dark (test/small/dark-first): the wanderer who goes about a barrow
-  // for thirteen turns and lights nothing is shown one thing to do, and it is the right one.
+  // for thirteen turns and lights nothing is shown one thing to do, and it is the right one. Nor where a worn or hungry
+  // company sleeps or is fed (DailyNeeds.want), whose place among the four is owed while the need is real (DR-415) and
+  // never given up (LedUnchosen.subject): the wanderer sat nine turns at the inn, talking, and needed a bed (OR-12618).
   static aimed(r: Runner, said: Said): string[] {
-    const offer = r.leaf?.glance?.offer?.primary ?? [], s = { aimed: !!said.aims?.some(a => a.followed) };
-    return offer.filter(o => LedUnchosen.aims(o.whys ?? [], s) || (s.aimed && o.whys?.includes('dark')))
-      .map(o => o.label);
+    const glance = r.leaf?.glance, s = { aimed: !!said.aims?.some(a => a.followed) };
+    const needed = new Set((glance?.acts ?? []).filter(a => a.want && this.wants.has(a.want)).map(a => a.choice));
+    return (glance?.offer?.primary ?? []).filter(o => LedUnchosen.aims(o.whys ?? [], s) || needed.has(o.choice)
+      || (s.aimed && o.whys?.includes('dark'))).map(o => o.label);
   }
   // The stretches below ground, each with its rooms, foes (a fight in a room) and finds (things gained below), and
   // how much of it the stretch before had.

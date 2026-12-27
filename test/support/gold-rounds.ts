@@ -21,6 +21,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 import { WaysShown } from './ways-shown';
 import { AdventureCensus, type Step } from '../../scripts/adventure-census';
 import { FictionalTime } from '../../src/time/fictional-time';
+import { GeneratedWorld } from './generated';
 
 // The gold followed over many lives (OR-2430): sixteen lives made as creation makes them, eight on s0 and eight on
 // seven other seeds (sample), each followed by the page's leads alone (HonestPlayer) for so many moves. What is read is
@@ -50,7 +51,9 @@ export interface Rounds {
 // past: how many times it is carried on past a stop the page said: the company lets the day or the night go by, and
 // follows on (OR-8551: what the owner saw came on that life's second day).
 export interface Life { seed: string; standing: string; calling: string; opening?: string; origin?: string;
-  reason?: string; past?: number; level?: number; presenting?: 'she' | 'he' | 'they' }
+  reason?: string; past?: number; level?: number; presenting?: 'she' | 'he' | 'they';
+  // The first town's hires set aside (GeneratedWorld.unhired).
+  unhired?: true }
 export class GoldRounds {
   // The lives followed, no two the same: twenty had been made on s0 by turns of presenting, standing and calling, of
   // which a standing that takes its own calling, and a presenting that changes no step, left twelve walks, five of them
@@ -81,6 +84,7 @@ export class GoldRounds {
     if (given.origin) {
       await host.handle({ kind: 'begin', campaign: 'world', seed: given.seed, origin: given.origin, opening: 'none',
         party: [{ name: 'Randal', raceId: 'human', classId: given.calling, ...given.level ? { level: given.level } : {} }] });
+      if (given.unhired) { GeneratedWorld.unhired(host.played!); }
       return { host, life: `${given.seed}: ${given.origin} ${given.calling}, ${host.played!.campaign.module.id}` };
     }
     await host.handle({ kind: 'world', seed: given.seed });

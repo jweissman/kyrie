@@ -181,10 +181,11 @@ describe('a start', () => {
       .map(c => c.state.inventory?.find(i => i.equipped && Canon.items[i.definition]?.armor)?.definition);
     expect(new Set(worn)).toEqual(new Set(['ring', 'scale', 'chainmail']));
   });
-  // A halfling scholar came as a warrior.
-  it('gives a recruit whose people cannot take their calling\'s class one near it', () => {
-    expect(['halfling', 'dwarf', 'elf'].map(folk => /Calling (\w+)\./.exec(Played.scholar(folk))?.[1]))
-      .toEqual(['bard', 'cleric', 'mage']);
+  // A halfling scholar came as a warrior. Whoever is for hire is human now, whatever the town's folk (DR-487: the
+  // people the sitters are painted of), and of the calling they were drawn with.
+  it('gives a recruit whose people cannot take their calling\'s class one near it, and is human', () => {
+    expect(['halfling', 'dwarf', 'elf'].map(folk => /Ancestry (\w+)\. Calling (\w+)\./.exec(Played.scholar(folk))
+      ?.slice(1))).toEqual([['human', 'bard'], ['human', 'cleric'], ['human', 'mage']]);
   });
 });
 

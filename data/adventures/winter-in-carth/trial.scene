@@ -25,6 +25,32 @@ AGAIN:
 SITUATION chapter-sitting at chapter_house
 [when sitting() and not verdictGiven(consistory)] *The Chapter House on Ash Day: the stone bench full of canons with ash on their foreheads, the Lady Penitentiary in the stone chair, the Wood-reeve beside her for the Guildhall, and every inch of floor behind the rope packed with the city, standing, with ash on its forehead too. In the little square of different stone in the middle of the floor stands a barefoot old man in a new grey coat, coughing into his fist.*
 ---
+// He says no, and says his piece; then what he was told on the road, or found out alone on it; then he stops. In this
+// order: each is read once as an hour goes by.
+EVENT hern_stands at chapter_house when hernAnswered(consistory) and not hernRecants(hern) and inChapter() and not hernSaysNo(hern) and not spread(hern_answer)
+*At one the Lady Penitentiary asks him: 'Ninian Hern, do you recant?' And Hern says no, and then he says it: what he came forty miles barefoot to say inside the Minster where nobody could walk past. Thirty years of other men's fasts. The stairs on his knees. Eleven hours of contrition for a draper, thinking about dinner. 'I was the best there was,' he says, 'and I was never sorry once, and nor were they, and the bells counted it.' He coughs. 'You can buy anything in Gaunt but that.' He looks round at the city behind the rope, at the ash on its foreheads.*
+(Assert hernSaysNo(hern).)
+---
+EVENT hern_stands_love when hernSaysNo(hern) and saidLove(party) and not spread(hern_answer)
+*'A man asked me on the road—' and he turns, and finds you behind the rope. 'Can one man be sorry for another, I said. And this one said: yes, that's what love is.' He lets the Chapter House hear it. 'Which you can't hire at a shilling a night. Not even from me. I was the best there was.'*
+(Assert spread(hern_answer).)
+---
+EVENT hern_stands_own when hernSaysNo(hern) and saidOwn(party) and not saidLove(party) and not spread(hern_answer)
+*'A man asked me on the road—' and he turns, and finds you behind the rope. 'Can one man be sorry for another, I said. And this one said: no; sorrow is your own, or it is nothing.' He grins. 'My heresy, from a stranger's mouth, on the king's highway, for nothing. You'll want to try them too.'*
+(Assert spread(hern_answer).)
+---
+EVENT hern_stands_trade when hernSaysNo(hern) and saidTrade(party) and not saidLove(party) and not saidOwn(party) and not spread(hern_answer)
+*'A man asked me on the road—' and he turns, and finds you behind the rope. 'Can one man be sorry for another, I said. And this one said: it's a trade like any other, and you were good at it.' He bows to you, a little. 'Which is true. Which is my whole case.'*
+(Assert spread(hern_answer).)
+---
+EVENT hern_stands_alone when hernSaysNo(hern) and not saidLove(party) and not saidOwn(party) and not saidTrade(party) and not spread(hern_answer)
+*'I asked myself on the road, coming here,' he says, 'all forty miles, by myself, whether one man can be sorry for another; and I've answered.'*
+(Assert spread(hern_answer).)
+---
+EVENT hern_stops when hernSaysNo(hern) and spread(hern_answer) and not hernStops(hern)
+*Then he stops, because he has said it, and stands on his square of stone looking pleased and frightened and old.*
+(Assert hernStops(hern).)
+---
 // Whoever is in the city and not in the Chapter House hears the verdict as the city does.
 EVENT recant_news when verdictRecant(consistory) and inTown() and not inChapter() and not spread(verdict_news)
 *At two the news comes down the Bearer's Steps faster than anyone can walk it: Barefoot Hern has recanted, in the Chapter House, in front of everybody. Nobody in the Row believes it, and then everybody does. By three he is walking down Bow Gate in a grey coat, slowly, coughing, with a crowd behind him that does not know whether to cheer, and so does not; and at the door of the Barefoot Hall somebody puts the copper on again, at three in the afternoon on Ash Day, which is not allowed.*

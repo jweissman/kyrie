@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { PlayTool } from '../src/cli/play-tool';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
@@ -36,4 +37,29 @@ describe('one who comes alone', () => {
       await Played.leg(s, ask.choice.id);
       expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).not.toContain('looking for work');
     }, 120000);
+  // One of the callings the town had nobody of, taken on (DR-487, OR-12618): in s0's Streamhold the one looking for
+  // work at Finnan's fire is a warrior, as the one who plays is, so that the notes and the house tell of another,
+  // Clarice, a nun, at the shrine (TownHires.other). The first page says nothing of anybody for hire; at the shrine
+  // she is asked whether she would come along, says why she would and for what, and is of the company from then, for
+  // coin the purse a life sets out with has.
+  it('of the calling of the one at the inn is told of another in the town, who says why they would come, and joins',
+    async () => {
+      const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
+      const known = () => ScreenModel.build(j.session.campaign).knowledge.map(k => k.text);
+      expect(j.page).not.toMatch(/Clarice|looking for work/);
+      expect(known().filter(k => k.includes('looking for work'))).toEqual([expect.stringMatching(
+        /^At the shrine at Streamhold, Clarice \w+, a nun, is looking for work/)]);
+      await j.step('To the landing at Streamhold');
+      expect(await j.step('To Finnan\'s house')).toMatch(/Clarice \w+, at the shrine\. That one is looking for work/);
+      await j.step('To the landing at Streamhold');
+      await j.step('To the shrine');
+      expect(j.offers('to join the company')).toBe(false);
+      expect(await j.step('Ask Clarice \\w+ whether she would come along')).toMatch(/Our roof came in with the snow.*Six coin/);
+      const purse = () => j.measure('quantity', 'party', 'gold'), had = purse();
+      await j.step('Ask Clarice \\w+ to join the company');
+      expect(j.holds('travelsWith', 'region__s1_hire_monk', 'party')).toBe(true);
+      expect(had - purse()).toBe(6);
+      const { world } = j.session.campaign, of = world.related('memberOf').filter(r => r.args[1] === 'party');
+      expect(of.map(r => world.one('hasCalling', r.args[0]!)).sort()).toEqual(['calling_monk', 'calling_warrior']);
+    }, 60000);
 });

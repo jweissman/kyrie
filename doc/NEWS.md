@@ -287,6 +287,10 @@ unchanged: would a player willingly make a fifth expedition?
   owner's sitters, cut out of their ground and standing side by side as one picture: in a fight, over each one's sheet,
   and on the company's own page, in the Spectrum as well. Nobody else in the world wears a companion's face. On the last
   page of making a life, Another face gives you the next sitter who fits it (DR-487, OR-12616, OR-12617, OR-12619).
+- **One of each calling to take on, in the town a life begins in.** A monk, a mystic and whoever else the town had
+  nobody of can be found there, each where such a one would be, with a reason to come and a price a first errand pays.
+  One who comes alone is told of somebody of another calling than their own. Whoever is for hire is human, as the
+  sitters are (OR-12618, DR-487).
 
 ## Next to land
 

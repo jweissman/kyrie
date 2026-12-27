@@ -192,7 +192,7 @@ export class ReferenceSettlement {
   // beast in the mill-race, a debt come due), or none: drawn by the world's seed under a salt of its own, so that the
   // encounters above are drawn as before; the salt was chosen so that the gates' reference lives and the worlds the
   // specs most walk (s0, s4, s7, g1, bakelo, journey, s and the rest of test/small/town-shapes-drawn's) draw none.
-  private static readonly written = KyrTemplates.parse(uneasy);
+  static readonly written = KyrTemplates.parse(uneasy);
   private static readonly shaped = { ...ReferenceSettlement.written,
     sections: ReferenceSettlement.written.sections.filter(x => x.group === 'shape') };
   static readonly shapeSalt = 'shapes:6323';
@@ -259,12 +259,10 @@ export class ReferenceSettlement {
   // and the old learning of a restoration) and reflection, at its altar (RegionFaith).
   private static keeper(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
     const t = s.id;
-    // A cleric, where their people may be one: one the company may come to ask along (TownStanding).
-    const people = s.people?.priest ?? s.folk ?? region.ancestry;
-    const calling: PersonPart[] = RegionRecruits.allows(people, 'cleric') ? [['Calling', 'cleric']] : [];
+    // A cleric: one the company may come to ask along (TownStanding).
     return ModuleSource.person(this.made, { id: `${t}_priest`, name: s.priest, at: `${t}_shrine`,
       parts: [['Role', SettlementWriter.called(region, s)], SettlementWriter.of(s, 'priest', region),
-        ['Profession', 'priest'], ...calling, ['Peaceable'], ...SettlementWriter.pronoun(s, 'priest', f),
+        ['Profession', 'priest'], ['Calling', 'cleric'], ['Peaceable'], ...SettlementWriter.pronoun(s, 'priest', f),
         ['Offers', 'lodging', 'a pallet by the shrine\'s fire, and a bowl of what is in the pot', 1],
         ['Offers', 'healing', 'a dressing, and a prayer said over it', 2], ['Offers', 'restoring', 'a restoration', 100]] });
   }

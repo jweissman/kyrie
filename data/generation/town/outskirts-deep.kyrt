@@ -236,6 +236,7 @@
   Observe {t}_station_deed_found at {t}_manor_muniments when state({t}_manor_deed, read) "The way to {stationname} is set down plainly in the clerk's hand: the road itself, past the ford, and the arch on the right." teaches {station}_found.
 // One man, written once: what he says at the stage-house only where the country has one.
 --- keeper
+>> comes ranger
   Person {t}_manor_keeper "Wystan Hale" at {t}_manor_front {
     Role "the gamekeeper of the Hall, once a castellan's spearman, who has been told to stand at the road-wood chain and let nobody cut". Ancestry human. Calling ranger. Background hunter. Level 2. Peaceable. Manner stoic. Pronouns he.
     Seen when hour(clock) >= 6 and hour(clock) < 20.

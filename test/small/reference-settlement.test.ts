@@ -49,8 +49,10 @@ describe('the reference game\'s settlement', () => {
     // old hand, away below until the first return, worth saving for (OR-5443). And the surveyor up the outside stair,
     // found by asking after the map by the door, who pays for word of the hex's sides (OR-11254). And
     // the owner's town encounters (6 December; uneasy.kyrt): the Harts, Garrick Thorne and Wat, the hollow's
-    // wolves, and the Wizard of the Wicks.
-    expect(own.sort()).toEqual([`${t}_ant_bet`, `${t}_ant_oswy`, `${t}_cohand`, `${t}_innkeeper`, `${t}_merchant`,
+    // wolves, and the Wizard of the Wicks. And one of each calling nobody of the town follows who would come along
+    // (DR-487: TownHires), all of them found where they are and none said on the green.
+    expect(own.sort()).toEqual([`${t}_ant_bet`, `${t}_ant_oswy`, `${t}_cohand`, `${t}_hire_bard`, `${t}_hire_mage`,
+      `${t}_hire_monk`, `${t}_hire_mystic`, `${t}_hire_thief`, `${t}_innkeeper`, `${t}_merchant`,
       `${t}_morwen`, `${t}_overdue`, `${t}_priest`, `${t}_surveyor`, `${t}_th_garrick`, `${t}_th_wat`, `${t}_th_wolves`,
       `${t}_traveller`, `${t}_veteran`, `${t}_wk_wizard`]);
     const places = [...text.matchAll(new RegExp(`^\\s*Place (${t}_\\w+) .* is room within ${t}[ .]`, 'gm'))].map(m => m[1]!);

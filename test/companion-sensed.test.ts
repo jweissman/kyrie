@@ -38,8 +38,11 @@ describe('a companion perceived', () => {
     // shrine (perceived since the adventure branch's integration, 12 November): his asking waits on the company's
     // knowing of the wayfarer, and until then nothing there can have him (test/small/aspect-truth, 19 November).
     expect(g.glance.sensed?.every(x => !!x.who)).toBe(true);
-    expect(g.glance.sensed?.map(({ who: _, ...x }) => x)).toEqual([
-      { to: 'region__s1_taproom', aspect: 'companionship', far: 1 }]);
+    // At the shrine, the one a lone warrior is told of from the first, the inn's traveller being a warrior too; not
+    // the others looking for work there and on the hill-path, whom nobody has spoken of (OR-12618).
+    expect(g.glance.sensed).toEqual([
+      { to: 'region__s1_shrine', aspect: 'companionship', far: 1, who: 'region__s1_hire_monk' },
+      { to: 'region__s1_taproom', aspect: 'companionship', far: 1, who: 'region__s1_traveller' }]);
     // Only a way there says so (the Go mark's companion is on its row: the owner, 17 November), never an asking of
     // someone elsewhere; the hand here on the green is asked here.
     expect(g.glance.acts.filter(a => a.aspects.includes('companionship') && a.subject !== 'region__s1_u_hand')

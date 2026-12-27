@@ -87,8 +87,9 @@ describe('an aim across the hex', () => {
       const said = await r.ask(JSON.stringify({ follow: o.id })) as Said;
       expect([o.id, said.going?.said]).toEqual([o.id, expect.stringMatching(beyond)]);
       // Nothing of its own: at most another aim held, to be taken up meanwhile (OR-11106, AimMeanwhile), or the way to
-      // the inn, to the one there who is told from the first page to be looking for work (OR-11544).
-      expect([o.id, said.going?.act ?? 'follow:']).toEqual([o.id, expect.stringMatching(/^(follow:|travel:region__s1_taproom$)/)]);
+      // whoever is told from the first page to be looking for work (OR-11544): at the store, by the green, since the
+      // inn's traveller is a warrior as Wenna is (OR-12618).
+      expect([o.id, said.going?.act ?? 'follow:']).toEqual([o.id, expect.stringMatching(/^(follow:|exit:region__s1_green$)/)]);
     }
     const at = { world: c.world, byId: EntityIndex.of(c.module.entities).byId };
     const one = kept.find(o => SiteOutsides.open(at, o.end!, room => room === o.end || !Guarded.over(c, room)))!;
