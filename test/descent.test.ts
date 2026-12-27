@@ -6,6 +6,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Earned, ModuleWriter } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
+import { FavourAsked } from './support/favour-asked';
 import { Quartered } from './support/quartered';
 import { WrenRecord } from './support/wren-record';
 import { Played } from './support/played';
@@ -41,6 +42,10 @@ import { Played } from './support/played';
 // November: wren's record collects and sells the lumps there are, sixteen steps fewer, and the heart comes up as
 // before.) (Since OR-423, 25 November, a town's particular rumours are told only to a company that has asked what the
 // matter is there: each record asks its innkeeper first, and the merchant before what he is asked of the deep site.)
+// (Since OR-11135, 24 December, whoever goes along asks a favour of the company, and somebody is the worse if it is not
+// answered: Gareth, with the lantern and the oil in his pack, died on the way to Speech Hollow of a bite nobody had cut
+// out, and Arlen and Aghavan went home from the first town's door. It is answered as it is asked, by the first of its
+// answers, and is in no record: which of them it is is drawn, and moves with the troubles there are.)
 class Descent {
   static choices(seed: string): string[] {
     return readFileSync(new URL(`./fixtures/descent/${seed}.choices`, import.meta.url), 'utf8').split('\n').filter(Boolean);
@@ -66,6 +71,8 @@ class Descent {
       const offered = () => PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ');
       if (!c) { throw new Error(`Choice ${i + 1}, ${step}, is not offered: ${offered()}`); }
       await Played.leg(s, c.choice.id);
+      const asked = FavourAsked.answer(PlayerView.choices(s.campaign).map(x => ({ id: x.choice.id })));
+      if (asked) { await Played.leg(s, asked.id); }
     }
     return s;
   }
@@ -91,6 +98,8 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
   // bodies, DR-367, the rats at the head of the stair fell him first: he is bound up, and Wenna sells his ewer.) The
   // still water's shore past it ends a company of the first level, and the deep renews at the stair's foot while it
   // goes home to gain one: the reading-glass is past this record.
+  // (27 December: the town over the woods is Fenstead now; and what keeps the drowned hall falls on the company as it
+  // gathers up the coins there, not as it comes in, so that Wenna has no level yet to raise her strength at.)
   it('goes down through the drained cisterns to the Wardens\' archive, by a second company in a second world', async () => {
     const s = await Descent.play('thorn', 'ranger');
     expect(s.campaign.world.one('at', 'party')).toBe('region__w8_cistern_archive');
@@ -107,7 +116,8 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
     expect(s.campaign.world.test(ModuleWriter.call('region__w8_raised'))).toBe(true);
     expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Gareth', 'Akarn']);
   }, 900000);
-  it('comes down past the dead who hold the king-barrow\'s stair, their scholar bound up at its foot', async () => {
+  // (27 December: Aghavan is on his feet at the stair's foot, two hit points left him, and there is nothing to bind.)
+  it('comes down past the dead who hold the king-barrow\'s stair, their scholar still on his feet', async () => {
     const s = await Descent.play('a1', 'warrior'), w = s.campaign.world;
     expect(w.one('at', 'party')).toBe('region__w8_halls_stair_foot');
     expect(w.test(ModuleWriter.call('dead', 'region__w8_barrow_back_stone_dwellers'))).toBe(true);
