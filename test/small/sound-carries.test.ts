@@ -18,6 +18,8 @@ const world = `
   Passage ladder "the loft ladder" is ladder between yard and loft.
   Person dogs "the yard dogs" at yard { Role "the dogs that keep the yard". Species dog. Numbers 2. Level 1. Temperament territorial. }
   Person owls "the loft's owls" at loft { Role "the owls that roost there". Species owl. Numbers 2. Level 1. Temperament territorial. }
+  Person pups "their pups" at yard { Role "the dogs' pups". Species dog. Numbers 1. Level 1. Temperament territorial. }
+  Initially Assert beside(pups, dogs).
   Initially Assert drawable(dogs). Initially Assert drawable(owls).
   Thing glass "a glass carboy" at cellar {
     State whole "A glass carboy stands in the corner, stoppered.".
@@ -48,6 +50,8 @@ describe('sound is heard beyond its place', () => {
     expect([t.where('dogs'), t.where('owls')]).toEqual(['t__yard', 't__loft']);
     await cast(t, 'thunderclap');
     expect([t.where('dogs'), t.where('owls')]).toEqual(['t__cellar', 't__loft']);
+    // And whoever stands beside them comes with them (OR-12305).
+    expect(t.where('pups')).toBe('t__cellar');
     expect(JSON.stringify(t.leaf)).toContain('The sound carries.');
     // Rung and gone: the next sound is heard afresh.
     expect(loud(t)).toBe(false);

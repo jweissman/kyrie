@@ -625,6 +625,16 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // haulage, its pump's dwellers and the newcomers come in where the cave hounds fell (OR-1950).
   Query drawnFirst(lurker: group, whence: place) means not deepHeld(lurker, whence)
     or not (drawable(?o) and able(?o) and not routed(?o) and at(?o, whence) and not deepHeld(?o, whence)).
+  // Whoever stands beside one drawn out comes with it, whichever of the party is the one drawn, and is waited for too
+  // (OR-12305): s0's burned man had come out alone and been beaten, the two rats that stand with him left where they
+  // were. What lives in the water keeps to it, and one that is beaten, or lets the company be, stays.
+  Query stoodBy(a: group, b: group) means beside(a, b) or beside(b, a).
+  Query partyOf(a: group, b: group) means stoodBy(a, b) or (stoodBy(a, ?m) and stoodBy(?m, b) and distinct(a, b)).
+  Rule drawn_with when awaits(?c, ?g) and partyOf(?h, ?g) and able(?h) and not together(?h, ?g) and at(?g, ?p) and at(?h, ?q)
+    and connects(?w, ?q, ?p) and passable(?w, ?h) and not routed(?h) and not tolerates(?h, ?c) and not keepsWater(?h) {
+    Assert at(?h, ?p). Assert awaits(?c, ?h).
+  }
+  Query comesToNoise(g: group) means drawable(g) or (partyOf(g, ?h) and drawable(?h)).
   // A query and not a plain fact among the act's needs, which the engine would join with where the company stands and
   // ask again at more of its moves (SchemaAsks; the reads census, 2,498 -> 2,502).
   Query goesIn(way: passage, site: place, whence: place) means connects(way, site, whence).
