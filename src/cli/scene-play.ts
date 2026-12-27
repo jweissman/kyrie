@@ -79,9 +79,16 @@ export class ScenePlay {
         throw new Error(e.message.replaceAll(made.as, file).replaceAll(relative(NodeBundleSource.root, made.as), file));
       });
     }
-    const source = new OverlayBundleSource(NodeBundleSource.shared, own ? {} : this.alone(dir));
+    const source = new OverlayBundleSource(NodeBundleSource.shared, own ? {} : this.scripts(dir));
     return Journey.start(own ?? join(dir, '.scene-play.campaign.json'), seed, { source });
   }
+  // A brick, or any script made for sockets or a company, begun in its small world and no more; nothing for another.
+  static async alone(file: string): Promise<void> {
+    const at = resolve(file);
+    if (this.campaign(dirname(at)) || !BrickWorld.played(at, readFileSync(at, 'utf8'))) { return; }
+    await this.start({ file: at, steps: [], seed: 'lint', print: this.silent });
+  }
+  private static silent(): void { return; }
   private static campaign(dir: string): string | undefined {
     const root = NodeBundleSource.root, bundle = readdirSync(dir).find(f => f === 'module.json');
     if (!bundle) { return undefined; }
@@ -91,7 +98,7 @@ export class ScenePlay {
     });
   }
   // The folder's scripts on the shared rules, its company its own (the scripts write their sets and company).
-  private static alone(dir: string): Record<string, string> {
+  private static scripts(dir: string): Record<string, string> {
     const source = readdirSync(dir).filter(f => SceneModules.is(f)).sort();
     // Its id the scripts' own (`id: wayworn-cult.street-debts` is wayworncult), as the lowering names its module.
     const front = source.length ? SceneScript.read(readFileSync(join(dir, source[0]!), 'utf8')).front : {};

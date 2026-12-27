@@ -142,8 +142,11 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
     Status: open (24 Dec)
     When: M22-beta, Instruments
 
-  @OR-12484 @P2 @requirement
-  Scenario: A scene that will not install is said so by its own lint
+  @OR-12484
+  Scenario: A scene that will not install is said so by its own lint (OR-12484)
+    Spec: test/small/scene-play.test.ts
+    In: a scene script played from the terminal
+    Test: is refused by the lint at its line where the brick would not install
     Wanted: Every fault of a scene that is known before play is said by `bin/kyrie scene lint` at the scene's line. Four
       found in writing six favours passed it with no error, and each was met only when a specification installed the
       scene: a skill the rules have not (strength, for brawn); a temperament in the cast with inhabitants not among its
@@ -151,5 +154,9 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
       a band beaten is routed). Acceptance: each of the four, put back in a scene in memory, is refused or warned of at
       its line by scene lint, in under ten seconds for one scene | the favours of OR-12456 and the friction they cost,
       27 December
-    Status: open (27 Dec)
+    Status: closed (27 Dec, scene-installs-1227): `bin/kyrie scene lint` puts a brick it finds no fault in into the small
+      world `scene play` makes for it, and says what stops it: the skill the rules have not, at its line; the temperament
+      without inhabitants, with the rules to add; the beast nobody has. The wait for a band to have yielded is warned of
+      at its line (SceneTraps, test/small/scene-traps). One scene takes about two seconds; the library's 43, all of which
+      stand, 24. The beast and the temperament are said of the file and not of the line
     When: M22-beta, Instruments
