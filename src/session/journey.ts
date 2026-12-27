@@ -13,7 +13,7 @@ import { PlayerView } from '../presentation/player-view';
 import { Consequences } from '../campaign/consequences';
 import type { TickHost } from '../campaign/campaign-tick';
 import { RegionIds } from '../region-ids';
-import { FictionalTime } from '../time/fictional-time';
+import { FictionalTime } from '../time';
 import { Itineraries } from '../presentation/itinerary';
 import { StepPage, type Moment } from './step-page';
 import type { Commanded, Given } from './command-coordinator';
@@ -225,8 +225,8 @@ export class Journey {
   // A step after the book has closed, on a wait it did not see the end of (AU-49: a Hexworth journey waited past the
   // fog's deadline, and its next step had been refused among nothing): when, and by what ending.
   private closed(step: string): string {
-    const settles = new Set(this.campaign.module.rules?.filter(r => r.settles).map(r => r.id)), now = this.watch();
-    const ending = this.taken.at(-1)?.event.perceptions?.find(p => settles.has(p.id.split('@')[0]!));
+    const endings = new Set(this.campaign.module.entities.filter(e => e.type === 'ending').map(e => e.id));
+    const ending = this.taken.at(-1)?.event.perceptions?.find(p => endings.has(p.id.split('@')[0]!)), now = this.watch();
     return `No /${step}/: the book closed at watch ${now}, ${FictionalTime.clock(now)}`
       + `${ending ? `, by ${ending.id}: "${ending.text}"` : ''}`
       + `${(this.bound ?? 0) > now ? ` (on the way to watch ${this.bound})` : ''}`;
