@@ -91,14 +91,14 @@ export class AbilityUse {
     const checks = actor?.channel?.spell === ability.id && !context.free ? actor.channel.resistance : undefined;
     if (actor && !context.free) { Spellcasting.commit(actor, ability, chosenId); }
     const check = actor && CombatChecks.casting(actor, ability, context);
-    if (actor && ability.spell?.zoneDuration && (!check || check.success)) {
-      context.areas?.place(ability, actor, context);
-    }
     context.spell = !!ability.spell; context.spellProfile = ability.spell;
     context.spellCastId = ability.spell
       ? `${context.spellCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
       : undefined;
     context.resisting = ability.spell?.resistance ? new Map(Object.entries(checks ?? {})) : undefined;
+    if (actor && ability.spell?.zoneDuration && (!check || check.success)) {
+      context.areas?.place(ability, actor, context);
+    }
     context.events.push({ type: 'action', turn: context.turn,
       command: { actor: actor?.id ?? Effects.sourceId(context), ability: ability.id, target: chosenId },
       source: context.source ?? { id: actor!.id, kind: 'ability' } });

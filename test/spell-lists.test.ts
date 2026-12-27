@@ -305,6 +305,7 @@ describe('arcane confinement and shadow magic', () => {
       'greater_shadow_evocation'];
     for (const id of SpellModes.choices(spells)) {
       expect(lookup(id)?.spell?.school, id).toBe('illusion');
+      expect(lookup(id).description).toContain(lookup(id.split('__')[1]!).name);
     }
     for (const id of ['shadow_evocation', 'greater_shadow_evocation__fireball']) {
       const victim = foe('foe', 100), { cast, context } = trial(adept([id.split('__')[0]!]), [victim]);
@@ -314,4 +315,20 @@ describe('arcane confinement and shadow magic', () => {
       expect(300 - victim.hp).toBeLessThanOrEqual(60 * lookup(id).spell!.shadow! / 100);
     }
   });
+});
+
+it('checks Shades against each witness once at the original caster level before disbelief', () => {
+  const mage = adept(['shades']), victim = foe();
+  victim.statuses.push({ id: 'resistant_to_spells', remaining: 20, amount: 80 });
+  const { cast, context } = trial(mage, [victim]);
+  cast('shades');
+  const actor = context.fighters.at(-1)!;
+  for (let i = 0; i < 2; i++) {
+    Effects.damage(victim, { type: 'fire', amount: 50, triggers: false }, { ...context, actor });
+  }
+  expect(context.events.filter(e => e.type === 'resist')).toMatchObject([
+    { actor: mage.id, level: 17, target: victim.id, success: false },
+  ]);
+  expect(context.events.filter(e => e.type === 'save')).toHaveLength(0);
+  expect(victim.hp).toBe(300);
 });

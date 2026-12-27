@@ -10,7 +10,7 @@ import { SpellTargets } from './rules/spell-targets';
 import { Targeting } from './rules/targeting';
 import type { AbilityUse } from './ability-use';
 
-interface Trigger {
+interface Trigger extends Pick<EffectContext, 'resisting' | 'spellCastId'> {
   origin: Fighter; inside: Set<string>; left: number;
 }
 interface ActiveArea {
@@ -71,7 +71,8 @@ export class SpellAreas {
     const e = a.effects[0]!, group = e.group;
     const left = group && 'hitPoints' in group ? group.hitPoints - SpellTargets.pick(e, caster, context.aim!.at,
       { fighters: context.fighters, area: a.area }).reduce((sum, f) => sum + f.hp, 0) : Infinity;
-    return { left, inside: new Set(caught.filter(f => Targeting.reaches(caster, f)).map(f => f.id)),
+    return { left, resisting: context.resisting, spellCastId: context.spellCastId,
+      inside: new Set(caught.filter(f => Targeting.reaches(caster, f)).map(f => f.id)),
       origin: { ...caster, statuses: [...caster.statuses] } };
   }
   private arrivals(entry: Trigger, present: Fighter[], e: Effect) {
@@ -95,7 +96,7 @@ export class SpellAreas {
       for (const e of ability.effects) {
         if (e.kind !== 'apply' || (e.save && e.duration === 1)) { continue; }
         for (const f of this.occupants(zone, caster, living, ethereal)) {
-          const held = f.statuses.find(s => s.id === e.status && (!entry || s.by === caster));
+          const held = f.statuses.find(s => s.id === e.status && (!entry || s.dispelGroup === entry.spellCastId));
           if (!held || SpellTurning.ward(ability, undefined, f) || !Targeting.eligible(e, f)) { continue; }
           // A lasting exposure rolls its recovery once. The countdown starts on leaving the area.
           if (e.save) { held.remaining++; } else { held.remaining = Math.max(2, held.remaining); }
@@ -111,7 +112,7 @@ export class SpellAreas {
       const occupants = entry ? this.arrivals(entry, present, ability.effects[0]!) : present;
       const tick = { ...context, spell: true, spellProfile: ability.spell, values, castingLevel: values.castingLevel!,
         ...entry && { actor: entry.origin, hooking: true,
-          resisting: ability.spell?.resistance ? new Map<string, boolean>() : undefined },
+          resisting: entry.resisting, spellCastId: entry.spellCastId },
         source: { id: ability.id, kind: 'ability' as const } };
       for (const f of occupants) {
         const key = `${round}:area:${turn}:${draws.of(caster)}:${ability.id}:${draws.of(f.id)}`;

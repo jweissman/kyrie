@@ -159,6 +159,7 @@ export class Effects {
     let bonus = actor && actor.id !== target.id ? Effects.dice(Effects.modifiers(actor).bonusDamage, context, actor)
       + (context.spell ? Effects.modifiers(actor).bonusSpellDamage ?? 0 : 0) : 0;
     const rolled = actor?.shadow ? Summoning.harm(target, hit.amount + bonus, context) : hit.amount;
+    if (rolled === undefined) { return 0; }
     if (actor?.shadow) { bonus = 0; }
     const mitigated = KindDefenses.mitigate(target, { ...hit, amount: rolled, bonus }, context);
     // Orsino's reflect: a share of the blow goes back on whoever dealt it, through its own defences, and the holder

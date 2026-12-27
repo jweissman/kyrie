@@ -4,6 +4,7 @@ import { CanonValidation } from '../src/canon/canon-validation';
 import { Content } from '../src/content';
 import { CreatureVariants, type Variation } from '../src/creature-variants';
 import { Effects } from '../src/effects';
+import { StatExpressions } from '../src/rules/stat-expressions';
 import { Expressions } from '../src/rules/expressions';
 import { ItemCatalog } from '../src/item-catalog';
 
@@ -62,11 +63,23 @@ describe('a stat block read over its context', () => {
       ...Object.values(Canon.species).map(s => s.statistics ?? {}),
       ...Object.entries(CreatureVariants.variations).filter(([id]) => id !== 't_grown').map(([, v]) => v)];
     expect(records.filter(r => [...Object.values(r.damage ?? {}), r.armorBonus ?? '', r.hitDice ?? '']
-      .some(x => /#/.test(x)) || /\D/.test(r.armorBonus ?? ''))).toEqual([]);
-    expect(records.filter(r => r.damage).map(r => r.damage)).toEqual([{ bite: '1d4' }, { claws: '1d3' }, { slam: '1d6+3' },
+      .some(x => /#/.test(x)) || !/^-?\d+$/.test(r.armorBonus ?? '0'))).toEqual([]);
+    for (const { armorBonus, damage } of records) {
+      for (const amount of Object.values(damage ?? {})) {
+        expect(StatExpressions.refused(amount, []), amount).toBeUndefined();
+      }
+      if (armorBonus === undefined) { continue; }
+      expect(StatExpressions.armor(armorBonus, { level: 1 })).toBe(Number(armorBonus));
+      expect(StatExpressions.armor(armorBonus, { level: 20 })).toBe(Number(armorBonus));
+    }
+  });
+  it('keeps the original natural weapons and armour by breed as the catalogue grows', () => {
+    const breeds = ['drove', 'barrow', 'royal', 'fell', 'long', 'pit', 'midden', 'wild', 'cellar', 'grey',
+      'fire', 'mound', 'flesh', 'dire'].map(id => variations[id]!);
+    expect(breeds.filter(r => r.damage).map(r => r.damage)).toEqual([{ bite: '1d4' }, { claws: '1d3' }, { slam: '1d6+3' },
       { claws: '1d6', bite: '1d8' }, { bite: '1d6' }, { bite: '1d4' },
       { gnaw: '1d4' }, { bite: '1d6' }, { mandibles: '2d4' }, { slam: '1d6' }, { gnaw: '1d4' }]);
-    expect(records.filter(r => r.armorBonus).map(r => r.armorBonus)).toEqual(['1', '1', '9', '2', '1', '1', '4',
+    expect(breeds.filter(r => r.armorBonus).map(r => r.armorBonus)).toEqual(['1', '1', '9', '2', '1', '1', '4',
       '1', '1', '3', '1', '1', '1']);
   });
 });

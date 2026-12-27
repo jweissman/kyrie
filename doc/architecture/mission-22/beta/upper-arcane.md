@@ -29,7 +29,8 @@ combat while the reference gem persists. The play proofs exercise the adapted be
   An ally can use Freedom while the fight continues. Confinement alone can end opposition without a death.
   Captivity and bound souls have no gem or prison inventory after the fight. Soul Bind denies raising a
   fallen enemy for the remaining battle.
-* Call a shadow with Shades. Compare its health to Summon Monster VIII. A witness who disbelieves takes
+* Call a shadow with Shades. Compare its health to Summon Monster VIII. Check resistance once per witness
+  against the original caster. A witness who disbelieves takes
   four fifths of the damage. The spell offers selected conjurations. A shadow keeps its model's armour and
   special abilities.
 * Prismatic Sphere uses the caster's rank. Prismatic Wall uses the chosen rank. Occupants face all seven

@@ -1,3 +1,4 @@
+import { SpellResistance } from './rules/spell-resistance';
 import { Fighting } from './rules/fighting';
 import { Lasting } from './rules/lasting';
 import { Effecting } from './rules/effecting';
@@ -45,8 +46,15 @@ export class Summoning {
   static harm(target: Fighter, amount: number, context: EffectContext) {
     const shadow = context.actor?.shadow;
     if (!shadow || context.reflected || context.actor === target) { return amount; }
+    if (!Object.hasOwn(shadow.resistance, target.id)) {
+      const actor = context.fighters.find(f => f.id === context.actor?.summoner);
+      const success = SpellResistance.check(target, { ...context, actor,
+        castingLevel: shadow.castingLevel, spellProfile: undefined });
+      if (success !== undefined) { shadow.resistance[target.id] = success; }
+    }
+    if (shadow.resistance[target.id] === false) { return; }
     if (!Object.hasOwn(shadow.disbelief, target.id)) {
-      shadow.disbelief[target.id] = Effecting.given.save(target, 'will', shadow.difficulty, context);
+      shadow.disbelief[target.id] = Effecting.given.save(target, 'will', shadow.difficulty, { ...context, spell: true });
     }
     const saved = shadow.disbelief[target.id];
     return saved ? Math.floor(amount * shadow.percent / 100) : amount;
@@ -73,6 +81,7 @@ export class Summoning {
     if (rounds === 0) { return; }
     const count = effect.amount ? Math.max(0, expressions.amount(effect.amount,
       Effecting.given.context(owner, context.castingLevel))) : 1;
+    const resistance: Record<string, boolean> = Object.create(null);
     for (let i = 0; i < count; i++) {
       const pool = Summoning.pool(effect, owner);
       const drawn = pool[pool.length > 1 ? expressions.number(`1d${pool.length}`) - 1 : 0]!;
@@ -93,7 +102,8 @@ export class Summoning {
       if (spell?.bargain && !this.agrees(owner, creature, context)) { continue; }
       if (spell?.shadow) {
         creature.hp = creature.maxHp = Math.max(1, Math.floor(creature.maxHp * spell.shadow / 100));
-        creature.shadow = { percent: spell.shadow, disbelief: Object.create(null),
+        creature.shadow = { percent: spell.shadow, disbelief: Object.create(null), resistance,
+          castingLevel: Effecting.given.context(owner, context.castingLevel).castingLevel ?? owner.level,
           difficulty: this.difficulty(owner, context) };
       }
       if (companion && !owner.companion) { owner.companion = { raceId: species, name: made.name }; }

@@ -2959,6 +2959,12 @@ Prioritise missing upper-level magic on the Sorcerer/Wizard list. Record the lim
 
 Source: asks/2026-12-27-upper-arcane.md. Capability: I-play/spellcasting.feature.
 
+### DR-498 · Review upper arcane magic · 2026-12-27 · active
+
+Check the new spells across repeated encounters with the same magic, the world clock and saved journeys.
+
+Source: asks/2026-12-27-review-arcane.md. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

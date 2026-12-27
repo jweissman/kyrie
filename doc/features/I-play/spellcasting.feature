@@ -4,6 +4,19 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A return to Mind Fog preserves the original resistance check
+    Spec: test/spell-areas.test.ts
+    Test: remembers resistance across departures and returns until a new fog is cast
+
+  Scenario: A shadow ally must overcome resistance before the witness tests the illusion
+    Spec: test/spell-lists.test.ts
+    Test: checks Shades against each witness once at the original caster level before disbelief
+
+  Scenario: A privacy ward lasts a full day after casting
+    Spec: test/field-magic.test.ts
+    In: arcane passages and privacy
+    Test: shuts the view when a friend enters a warded place
+
   Scenario: Each ninth-level title has an arcane lesson
     Spec: test/spell-lists.test.ts
     In: arcane confinement and shadow magic

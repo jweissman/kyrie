@@ -7,7 +7,9 @@ import { CombatModel } from '../src/ui/combat-model';
 import { SpellAreas } from '../src/spell-areas';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
 import { PlayChapters } from '../src/handbook/phb-play';
-import { adept, foe, lookup } from './support/spell-trial';
+import { BattleDraws } from '../src/battle-draws';
+import { AbilityUse } from '../src/ability-use';
+import { adept, foe, lookup, trial } from './support/spell-trial';
 import type { ArenaAbility } from 'kyr-lang';
 
 const ally = () => ({ ...foe('ally'), team: 'fighters' as const });
@@ -157,4 +159,31 @@ describe('crossing a magical barrier', () => {
       expect(b.record.flatMap(e => e.type === 'damage' ? [e.amount] : [])).toEqual([10, 20, 40]);
     }
   });
+});
+
+it('remembers resistance across departures and returns until a new fog is cast', () => {
+  const mage = adept(['mind_fog']), victim = foe(), areas = new SpellAreas();
+  const { context, cast } = trial(mage, [victim]), draws = new BattleDraws([mage.id, victim.id]);
+  context.areas = areas;
+  victim.statuses.push({ id: 'resistant_to_spells', remaining: 20, amount: 80 });
+  cast('mind_fog', victim.id);
+  victim.statuses.push({ id: 'rearward', remaining: 10 });
+  areas.advance(context, 2, draws, AbilityUse.effectOn);
+  victim.statuses.pop();
+  areas.advance(context, 3, draws, AbilityUse.effectOn);
+  expect(context.events.filter(e => e.type === 'resist')).toHaveLength(1);
+  cast('mind_fog', victim.id);
+  expect(context.events.filter(e => e.type === 'resist')).toHaveLength(2);
+});
+
+it('renews a lingering effect only once in overlapping fogs from the same caster', () => {
+  const mage = adept(['mind_fog']), victim = foe(), areas = new SpellAreas();
+  const { context, cast } = trial(mage, [victim]);
+  context.areas = areas;
+  cast('mind_fog', victim.id);
+  cast('mind_fog', victim.id);
+  const exposure = victim.statuses.find(s => s.id === 'weakened_will')!;
+  const remaining = exposure.remaining;
+  areas.renew([victim]);
+  expect(exposure.remaining).toBe(remaining + 1);
 });

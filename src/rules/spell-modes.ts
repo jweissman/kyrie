@@ -61,7 +61,9 @@ export class SpellModes {
     if (!copy.spell || copy.spell.level >= spell.level || copy.spell.tradition !== 'arcane'
       || !summoning && !copy.effects.every(e => e.kind === 'damage')) { return; }
     const difficulty = Amounts.of((10 + spell.level) + ' + floor((#castingScore - 10) / 2) + #bonusSpellDC');
-    return { ...copy, id, name: base.name + ' · ' + copy.name, description: base.description,
+    const description = 'Imitate ' + copy.name + '. A successful Will save reduces damage to ' + spell.shadow
+      + '%.' + (summoning ? ' The creature has ' + spell.shadow + '% of its usual health.' : '');
+    return { ...copy, id, name: base.name + ' · ' + copy.name, description,
       spell: { ...spell, instantaneous: copy.spell.instantaneous, resistance: !summoning },
       ...summoning ? {} : { resist: { kind: 'will', difficulty } },
       effects: copy.effects.map(e => e.save ? { ...e, save: { ...e.save, difficulty } } : e) };

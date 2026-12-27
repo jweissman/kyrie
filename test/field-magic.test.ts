@@ -17,6 +17,10 @@ import { Tiny } from './support/tiny';
 import { body, offered, play, start } from './support/mint';
 import { adept, content, foe, lookup, trial } from './support/spell-trial';
 
+const restoredWorld = (t: Tiny) => Campaign.restore(JSON.parse(JSON.stringify(t.campaign.save()))).world;
+const watchesLeft = (t: Tiny, id: string) => t.world.number(ModuleWriter.call('spellUntil', 't__green',
+  't__member_party_1', id)) - t.world.number(ModuleWriter.call('watch', 'clock'));
+
 describe('arcane passages and privacy', () => {
   it('scouts a route without visiting it and distinguishes an aura from its identity', async () => {
     for (const greater of [false, true]) {
@@ -38,6 +42,7 @@ describe('arcane passages and privacy', () => {
     await press(t, 'project_astral(');
     expect(t.where()).toBe('t__hillside');
     expect(storeOf(t).get(owner).state.ready![8]).toEqual([]);
+    expect(restoredWorld(t).related('silverCord')).toHaveLength(1);
     await press(t, 'end_projection(');
     expect(t.where()).toBe('t__green');
     expect(t.world.related('silverCord')).toHaveLength(0);
@@ -48,6 +53,8 @@ describe('arcane passages and privacy', () => {
     await press(t, 'bind_refuge(');
     await prepare(t, 'teleportation_circle');
     await press(t, 'draw_circle(');
+    expect(restoredWorld(t).related('circleExit')).toHaveLength(1);
+    expect(watchesLeft(t, 'teleportation_circle')).toBe(17);
     expect(storeOf(t).get(owner).state.ready![8]).toEqual([]);
     await press(t, 'cross_circle(');
     expect(t.where()).toBe('t__square');
@@ -62,8 +69,10 @@ describe('arcane passages and privacy', () => {
       const t = await road(false, 1, 17);
       await prepare(t, id, 'scrying');
       await press(t, 'hide_from_scrying(');
+      expect(watchesLeft(t, id)).toBe(144);
       await press(t, 'scry_briefly(');
-      expect(t.world.related('scrying')).toHaveLength(1);
+      expect(t.world.number(ModuleWriter.call('scryUntil', 'party', 't__nell'))
+        - t.world.number(ModuleWriter.call('watch', 'clock'))).toBe(1);
       t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 't__nell', 't__green') }]));
       expect(t.world.test(ModuleWriter.call('seesThrough', 'party', 't__nell'))).toBeFalse();
     }

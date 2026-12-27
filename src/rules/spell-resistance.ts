@@ -30,12 +30,20 @@ export class SpellResistance {
   }
   // Whether a spell that allows spell resistance gets past this one's: rolled once a casting for each creature.
   static overcomes(target: Fighter, context: EffectContext): boolean {
-    const resisting = context.resisting, actor = context.actor;
-    if (!resisting || !actor || !context.expressions) { return true; }
+    const resisting = context.resisting;
+    if (!resisting) { return true; }
     const known = resisting.get(target.id);
     if (known !== undefined) { return known; }
+    const success = this.check(target, context);
+    if (success !== undefined) { resisting.set(target.id, success); }
+    return success ?? true;
+  }
+  // A ward acquired after an unopposed exposure can still occasion the first roll.
+  static check(target: Fighter, context: EffectContext): boolean | undefined {
+    const actor = context.actor;
+    if (!actor || !context.expressions) { return; }
     const difficulty = SpellResistance.of(target, actor, context.spellProfile?.descriptors);
-    if (difficulty <= 0) { resisting.set(target.id, true); return true; }
+    if (difficulty <= 0) { return; }
     const die = context.expressions.number('1d20'),
       level = Effecting.given.context(actor, context.castingLevel).castingLevel ?? actor.level;
     // Spell Penetration (the SRD's): what its caster holds is added to the throw.
@@ -43,7 +51,6 @@ export class SpellResistance {
     const success = rolled >= difficulty;
     context.events.push({ type: 'resist', turn: context.turn, actor: actor.id, target: target.id, die, level,
       rolled, difficulty, success });
-    resisting.set(target.id, success);
     return success;
   }
 }
