@@ -184,6 +184,16 @@ unchanged: would a player willingly make a fifth expedition?
 - **An adventure's friction is mended as it comes in** (DR-480). Fendley's author wrote down some twenty points: a
   procession is one Route, a guard takes a condition or a phrase, a clue nothing teaches is said by the lint, an EVENT
   may teach, and an aim may end in having a thing (OR-12280 to OR-12294).
+- **The Bumping at Fendley,** a new adventure of two parishes and a stone moved by night: heard of in the first town by a
+  peeled wand and its card, and settled at a ford in one of five ways. Its author's friction is mended, and some of the
+  older points beside it: a count takes each who answers it once, an author's spec forms are written down, and a clash
+  that would keep a new country out of the world is said (OR-11555, OR-12296 to OR-12298).
+- **A first press on the road in** is answered in about a third of a second, where a reader who pressed half a second
+  after the page came had waited three (OR-12075).
+- **The way into the Mint of the Dead** says that it is a deadly fight and asks first: it opens from the first town's
+  inn, and whoever tried each way of the town had been dead at their eighth press (OR-12231).
+- **On a phone** four foes stand whole in a fight, and a row held to its time is taken though the page was busy
+  (OR-12271 to OR-12274). Somebody spoken to always answers (OR-12297).
 - **Two rooms of one world:** the second opens in about half the first's time and two thirds of its memory (OR-11960).
   Each is kept as its own life with their country once beside them: two take 24 MB of disk where they took 43 (OR-7740).
 - **The register read down:** of 544 live defects 349 were left, each set against the tree and ranked by the causes they
