@@ -124,6 +124,7 @@ PERSON efa: Efa Llewer, nowhere
 Role "a sergeant of the Reeve of Dun Rì". Ancestry human. Level 3. Peaceable. Manner stoic. Pronouns she.
 *A woman in her forties stands by a tired bay, with a warrant under her glove and a sprig of rowan stuck in the bridle by somebody who thought it was funny.*
 EFA LLEWER. Efa Llewer, sergeant to the Reeve of Dun Rì. I've a paper for one Nest Tudwal. Somebody has put a hat on my horse.
+Greets "A woman in her forties is sitting by the barn door with a warrant under her glove. 'Efa Llewer, sergeant to the Reeve of Dun Rì,' she says. 'I've a paper for one Nest Tudwal, and they tell me it must wait. Somebody has put a hat on my horse.'" when bellRung(party) and not over().
 Greets again "Efa Llewer is asleep on the end of a bench, with her boots off and her paper in her glove." when efaAsleep(party).
 Greets again "Efa Llewer is eating a pie, with her gloves off. 'The Reeve likes the numbers to come out,' she says. 'I'll tell him they came out.'" when nestFreeLegal().
 Greets again "'Majesty,' says Efa Llewer, without the forty tones. 'Is there a thing you'd like me to know before I do my work?'" when reignOn().

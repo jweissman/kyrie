@@ -25,6 +25,7 @@ PERSON ismay: Ismay Skene, nowhere
 Role "the miller". Ancestry human. Calling commoner. Level 2. Peaceable. Manner grim. Pronouns she.
 *A broad woman in a flour-grey apron stands with her back to a ladder, and a sack across the foot of it. The stones are idle. Today is the one day the mill does not run.*
 ISMAY SKENE. Nothing's grinding. It's the Straw King's. You can read the sign on the door as easily as I.
+Greets "A broad woman in a flour-grey apron has taken the seat by the barn door, from which one can see the mill. 'Ismay Skene,' she says. 'Nothing's grinding. It's the Straw King's.'" when bellRung(party) and not over().
 Greets "A broad woman in a flour-grey apron is filling a hopper. 'Ismay Skene,' she says, over the stones. 'If it's flour, say how much.'" when over().
 Greets again "'I'd a loaf sent down to the Stone for you,' says Ismay Skene. 'I'd do it again. I'd not forgive you again.'" when over() and kitMarches(party).
 Greets again "Ismay Skene looks at you, and at the door, until you are on the right side of it." when over() and (kitTaken(party) or kitFound(party)).
@@ -107,6 +108,7 @@ PERSON thackwray: Hannah Thackwray, nowhere
 Role "a sergeant of the Ash's muster". Ancestry human. Calling warrior. Level 4. Peaceable. Manner stoic. Pronouns she.
 *A woman in a grey coat sits with her back to the wall and her boots on the settle, eating soup. A tally-board is slung on the next chair, chalked in fives. Two privates in grey sit at the far table, not speaking.*
 HANNAH THACKWRAY. If you are the King, I am told to give you the settle. I would rather finish the soup.
+Greets "A woman in a grey coat stands by the barn doors, with a tally-board under her arm that is chalked in fives. 'Hannah Thackwray,' she says. 'Sergeant. I am told there is nothing I may do here tonight. I can count.'" when bellRung(party) and not over().
 Greets again "The Ass's head is a good deal larger than the sergeant. She wears it as she would wear any order." when asHead(party) and not over().
 Greets again "Thackwray stands by the barn doors, with her cap under her arm and her face closed." when bellRung(party) and not over().
 Greets again "Thackwray has the tally-board across her knees, and is rubbing out a stroke, and writing it again." when reignOn().

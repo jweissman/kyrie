@@ -259,58 +259,58 @@ Module strawking "The Straw King of Nanthaver" {
   Query sayOpen() means sayMare() or sayDrum() or sayRace() or sayChair() or sayMarged().
 
   // ── What there is to do ──────────────────────────────────────────────────────────────────────────────────────────
-  Objective up_cake when not crowned(party) and not over() until crowned(party) toward green "Go up to the green. There is one slice left of a very large cake, and everybody in Nanthaver is looking at the road.".
-  Objective up_knots when crowned(party) and not over() until tied(party) toward green "Stand on the green while the houses tie their knots to your cloak.".
+  Objective up_cake when not crowned(party) and not over() until crowned(party) toward green "See about the last slice of a very large cake. Everybody on Nanthaver green is looking at the road.".
+  Objective up_knots when crowned(party) and not over() until tied(party) toward green "Have the houses tie their knots to your cloak.".
   Objective up_custom when reignOn() until knows(party, custom_known) toward marged "Ask Marged Hesp what a Straw King does.".
   // The Lady's.
-  Objective lady_ask when reignOn() and knows(party, first_knot_open) and not cadwySoft(party) until knows(party, gwen_joke) toward marged "Ask Marged Hesp about the loop at the front of the crown. Nobody has tied it.".
+  Objective lady_ask when reignOn() and knows(party, first_knot_open) and not cadwySoft(party) until knows(party, gwen_joke) toward marged "Ask Marged Hesp about the loop on the crown. It is at the front, and nobody has tied it.".
   Objective lady_ears when reignOn() and knows(party, gwen_joke) and not cadwyShamed(party) until cadwySoft(party) toward cadwy by manor "Ask the steward, Cadwy Mabbot, about the ears. It was his wife who tied the first knot.".
   // The mare.
   Objective mare_ask when reignOn() and knows(party, knot_mare) and not nestSettled() until knows(party, mare_gift) toward nest by lockup "Ask Nest Tudwal what she is held for. She passed her knot out through the grating of the lock-up.".
   Objective mare_pride when reignOn() and knows(party, mare_gift) and not nestSettled() and not eurigWilling(party) until knows(party, nest_pride) toward nest by lockup "Ask Nest whether Eurig Mabbot might say it for her. He gave her the mare.".
   Objective mare_tell when reignOn() and knows(party, nest_pride) and not nestSettled() until eurigWilling(party) toward eurig by stable "Tell Eurig Mabbot what Nest said. He has not left the manor stable.".
-  Objective mare_noon when reignOn() and eurigWilling(party) and not nestSettled() and not knotOpen() until efaCame(party) toward chair "Sit in the Straw Chair until noon. Eurig Mabbot will say it to the sergeant, when there is one.".
+  Objective mare_noon when reignOn() and eurigWilling(party) and not nestSettled() and not knotOpen() until efaCame(party) toward chair "Wait in the Straw Chair until noon. Eurig Mabbot will say it to the sergeant, when there is one.".
   Objective mare_go when reignOn() and eurigWilling(party) and efaHere() and not riftMabbot(party) until nestSettled() toward eurig by stable "Fetch Eurig Mabbot from the manor stable. The sergeant is on the green.".
   Objective mare_steward when (reignOn() or sayingOn() and heardOut(party)) and cadwySoft(party) and not eurigWilling(party) and efaHere() until nestSettled() toward cadwy by manor "Ask Cadwy Mabbot to unswear his complaint. The sergeant will tear up the paper for the man who swore it.".
-  Objective mare_barn when sayingOn() and heardOut(party) and eurigWilling(party) and efaHere() until nestSettled() toward barn "Have Eurig Mabbot say it before the sergeant, in the long barn, where nobody may answer him with a writ.".
+  Objective mare_barn when sayingOn() and heardOut(party) and eurigWilling(party) and efaHere() until nestSettled() toward barn "Have Eurig Mabbot say it in the long barn. The sergeant will be there, and nobody may answer him with a writ.".
   // The drummer.
   Objective drum_mill when reignOn() and knows(party, knot_drum) and not kitFate() until knows(party, drum_heard) toward floor "Go down to Skene's mill. The miller tied her knot very tight, and said that it was for rats.".
-  Objective drum_ismay when reignOn() and knows(party, drum_heard) and not kitFate() until knows(party, kit_known) toward ismay by floor "Tell the miller, Ismay Skene, that you heard a drum.".
-  Objective drum_seeks when reignOn() and knows(party, kit_known) and not kitFate() until knows(party, sergeant_seeks) toward thackwray by inn "Ask the sergeant at the Ass and Anchor what she wants. Kit Yelland is in the loft over the stones.".
-  Objective drum_head when reignOn() and knows(party, sergeant_seeks) and not kitFate() until knows(party, head_known) toward thackwray by inn "Ask the sergeant whether she will obey the Straw King.".
+  Objective drum_ismay when reignOn() and knows(party, drum_heard) and not kitFate() until knows(party, kit_known) toward ismay by floor "Tell the miller that you heard a drum.".
+  Objective drum_seeks when reignOn() and knows(party, kit_known) and not kitFate() until knows(party, sergeant_seeks) toward thackwray by inn "Ask the sergeant at the inn what she wants. Kit Yelland is in the loft over the stones.".
+  Objective drum_head when reignOn() and knows(party, sergeant_seeks) and not kitFate() until knows(party, head_known) toward thackwray by inn "Ask the sergeant whether she will obey a King.".
   Objective drum_ass when reignOn() and knows(party, kit_known) and knows(party, head_known) and holding(party, edict_bean) and not kitFate() until asHead(party) toward chair "Have the sergeant wear the Ass's head. It is the one Edict she will take, and whoever wears it says what is so.".
-  Objective drum_needs when reignOn() and asHead(party) and not kitFate() until knows(party, sergeant_needs) toward thackwray by inn "Ask the sergeant, in the Ass's head, why one drummer matters so much.".
-  Objective drum_kit when reignOn() and knows(party, kit_known) and knows(party, sergeant_needs) and not kitFate() until kitWilling(party) toward kit by loft "Tell Kit Yelland that the sergeant has lost three drummers.".
+  Objective drum_needs when reignOn() and asHead(party) and not kitFate() until knows(party, sergeant_needs) toward thackwray by inn "Ask the sergeant why one drummer matters so much. She has the Ass's head on.".
+  Objective drum_kit when reignOn() and knows(party, kit_known) and knows(party, sergeant_needs) and not kitFate() until kitWilling(party) toward kit by loft "Tell Kit Yelland what the sergeant has lost.".
   // The wall.
-  Objective wall_ask when reignOn() and knows(party, knot_wall) until knows(party, wall_known) toward lowri by bridge "Ask the widows of the beck about the wall between them.".
+  Objective wall_ask when reignOn() and knows(party, knot_wall) until knows(party, wall_known) toward lowri by bridge "Ask the widows of the beck about their wall.".
   Objective wall_loaf when reignOn() and knows(party, wall_known) and not lowriShut(party) and not lowriTold(party) until knows(party, lowri_loaf) toward lowri by bridge "Ask Lowri Moelwyn about the loaf on her sill.".
   Objective wall_cloth when reignOn() and knows(party, wall_known) and (knows(party, lowri_loaf) or lowriShut(party)) and not anwenShut(party) and not anwenTold(party) until knows(party, anwen_cloth) toward anwen by bridge "Ask Anwen Moelwyn about the cloth she is folding.".
   Objective wall_watch when reignOn() and lowriShut(party) and anwenShut(party) and not knows(party, lowri_loaf) and not anwenTold(party) until knows(party, anwen_cloth) toward bridge "Watch the two sills from the bridge a while. Neither of the widows will say.".
-  Objective wall_lowri when reignOn() and knows(party, anwen_cloth) until lowriTold(party) toward lowri by bridge "Tell Lowri Moelwyn that her cloth is washed and folded every week.".
-  Objective wall_anwen when reignOn() and knows(party, lowri_loaf) and (lowriTold(party) or anwenShut(party) and not knows(party, anwen_cloth)) until anwenTold(party) toward anwen by bridge "Tell Anwen Moelwyn that nobody is watching from the curtain.".
-  Objective wall_rail when reignOn() and lowriTold(party) and anwenTold(party) until sistersSpoke(party) toward bridge "Sit on the rail of the beck bridge a while. Both widows have been told.".
+  Objective wall_lowri when reignOn() and knows(party, anwen_cloth) until lowriTold(party) toward lowri by bridge "Tell Lowri Moelwyn who washes her cloth.".
+  Objective wall_anwen when reignOn() and knows(party, lowri_loaf) and (lowriTold(party) or anwenShut(party) and not knows(party, anwen_cloth)) until anwenTold(party) toward anwen by bridge "Tell Anwen Moelwyn that Lowri has never looked.".
+  Objective wall_rail when reignOn() and lowriTold(party) and anwenTold(party) until sistersSpoke(party) toward bridge "Wait on the rail of the beck bridge a while. Both widows have been told.".
   // The race.
   Objective race_ask when reignOn() and knows(party, knot_race) until knows(party, veseys_barred) toward amos by lane "Ask Amos Harrowgate why nobody stands near him.".
-  Objective race_pond when reignOn() and knows(party, veseys_barred) until wrenTrusts(party) toward wren by pond "Find the Vesey girl at the mill pond, outside the bounds Amos Harrowgate has set.".
-  Objective race_dare when reignOn() and wrenTrusts(party) and knows(party, col_drowned) until knows(party, wren_dared) toward wren by pond "Ask Wren Vesey about the day Col Harrowgate drowned.".
-  Objective race_told when reignOn() and knows(party, wren_dared) until knows(party, amos_knows) toward amos by lane "Ask Amos Harrowgate, by the pump, whether he knows about the dare.".
-  Objective race_say when reignOn() and knows(party, wren_dared) and knows(party, amos_knows) until wrenWilling(party) toward wren by pond "Tell Wren Vesey that Amos has always known, and ask her to the barn tonight.".
-  Objective drum_oath when sayingOn() and heardOut(party) and sayDrum() until kitFate() toward thackwray "Put an oath in the Ass's mouth, in the long barn, where it will be kept.".
-  Objective race_barn when sayingOn() and heardOut(party) and sayRace() until wrenSpoke(party) toward barn "Have Wren Vesey say it in the long barn, where nobody may answer her with a blow.".
+  Objective race_pond when reignOn() and knows(party, veseys_barred) until wrenTrusts(party) toward wren by pond "Find the Vesey girl at the mill pond. It is outside the bounds that Amos Harrowgate has set.".
+  Objective race_dare when reignOn() and wrenTrusts(party) and knows(party, col_drowned) until knows(party, wren_dared) toward wren by pond "Ask Wren Vesey about the day Col drowned.".
+  Objective race_told when reignOn() and knows(party, wren_dared) until knows(party, amos_knows) toward amos by lane "Ask Amos Harrowgate whether he knows of the dare.".
+  Objective race_say when reignOn() and knows(party, wren_dared) and knows(party, amos_knows) until wrenWilling(party) toward wren by pond "Tell Wren Vesey that Amos has always known. She might say it herself, in the barn tonight.".
+  Objective drum_oath when sayingOn() and heardOut(party) and sayDrum() until kitFate() toward thackwray "Put an oath in the Ass's mouth. Sworn in the long barn, it will be kept.".
+  Objective race_barn when sayingOn() and heardOut(party) and sayRace() until wrenSpoke(party) toward barn "Have Wren Vesey say it in the long barn. Nobody may answer her there with a blow.".
   // The tin.
-  Objective tin_harp when reignOn() and knows(party, knot_tin) until knows(party, ifor_song) toward ifor by forge "Ask Ifor Penrose, at the forge, about the rag on his harp.".
-  Objective tin_tin when reignOn() and knows(party, ifor_song) until knows(party, ifor_read) toward ifor by forge "Ask Ifor Penrose about the tin on the shelf, with its lid wired down.".
+  Objective tin_harp when reignOn() and knows(party, knot_tin) until knows(party, ifor_song) toward ifor by forge "Ask Ifor Penrose about the rag on his harp.".
+  Objective tin_tin when reignOn() and knows(party, ifor_song) until knows(party, ifor_read) toward ifor by forge "Ask Ifor Penrose about the tin on the shelf. Its lid is wired down.".
   Objective tin_dai when reignOn() and knows(party, ifor_read) until daiOpen(party) toward dai by forge "Ask Dai Penrose about the tin on the shelf.".
-  Objective tin_read when reignOn() and daiOpen(party) and knows(party, ifor_read) until daiYielded(party) toward dai by forge "Have Ifor read his mother's last letter to his father.".
-  Objective race_chair when sayingOn() and heardOut(party) and sayChair() until amosSpoke(party) toward amos "Tell Amos Harrowgate that the King will hear what he would say to the tinker.".
+  Objective tin_read when reignOn() and daiOpen(party) and knows(party, ifor_read) until daiYielded(party) toward dai by forge "Have Ifor read his father the last letter.".
+  Objective race_chair when sayingOn() and heardOut(party) and sayChair() until amosSpoke(party) toward amos "Hear what Amos Harrowgate would say to the tinker. He has never said it.".
   // Marged's own, which nobody has tied: whoever knows of the drowning may ask whose joke it was.
-  Objective bean_tinker when reignOn() and knows(party, custom_known) and knows(party, col_drowned) until knows(party, tinker_decree) toward marged "Ask Marged Hesp what the King had said, the day Col Harrowgate drowned.".
+  Objective bean_tinker when reignOn() and knows(party, custom_known) and knows(party, col_drowned) until knows(party, tinker_decree) toward marged "Ask Marged Hesp what the King had said that day.".
   // The dusk.
-  Objective bell_sit when reignOn() and not knotOpen() and (not mareYear() or efaCame(party) or not eurigWilling(party)) until bellRung(party) toward chair "Sit out the day in the Straw Chair, until the dusk bell. There is no knot left that you can do more for.".
-  Objective up_hear when sayingOn() until heardOut(party) toward barn "Take the bench at the head of the long barn, and hear what Nanthaver has to say to its King.".
-  Objective up_marged when sayingOn() and heardOut(party) and sayMarged() until margedSpoke(party) toward marged "Ask Marged Hesp to say, before them all, what she told you.".
-  Objective up_out when sayingOn() and heardOut(party) and not sayOpen() until saidOut(party) toward barn "Ring out the Saying in the long barn, when you have heard enough.".
-  Objective up_stone when walkOn() until over() toward stone "Walk out behind the Straw Guard to the Burning Stone.".
+  Objective bell_sit when reignOn() and not knotOpen() and (not mareYear() or efaCame(party) or not eurigWilling(party)) until bellRung(party) toward chair "Wait in the Straw Chair until the dusk bell. There is no knot left that you can do more for.".
+  Objective up_hear when sayingOn() until heardOut(party) toward barn "Hear what Nanthaver has to say to its King. The bench at the head of the long barn is yours.".
+  Objective up_marged when sayingOn() and heardOut(party) and sayMarged() until margedSpoke(party) toward marged "Have Marged Hesp say it before them all.".
+  Objective up_out when sayingOn() and heardOut(party) and not sayOpen() until saidOut(party) toward barn "Ring out the Saying when you have heard enough.".
+  Objective up_stone when walkOn() until over() toward stone "Walk out behind the Guard to the Burning Stone.".
 
   Milestone mi_crowned "bit the bean and was crowned Straw King" worth 20 when crowned(party).
   Milestone mi_tinker "learned what a Straw King once decreed" worth 60 when knows(party, tinker_decree).

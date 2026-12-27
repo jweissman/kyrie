@@ -29,6 +29,7 @@ PERSON marged: Marged Hesp, at green
 Role "the baker of Nanthaver, Mistress of the Straw". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
 *A broad woman with flour to the elbows is holding a knife over the last wedge of a very large cake, and watching the road.*
 MARGED HESP. Off the road. Good. You'll do. You've feet, you came by the road, and you've never been here. Those are the three qualifications.
+Greets "'You'd feet, you came by the road, and you'd never been here,' says Marged Hesp, who has flour to the elbows. 'Those are the three qualifications. The bean does the rest.'" when crowned(party) and not over().
 Greets "A broad woman with flour to the elbows has put a cloth over what is left of a very large cake. 'Marged Hesp,' she says. 'You'll do. But I'll not crown a King for the fag-end of a day. There's a warm place by my oven, and the bean will keep till morning.'" when not crowned(party) and not morning() and not over().
 Greets "A broad woman with flour to the elbows is scraping a cake-board with the side of her knife. 'Marged Hesp,' she says. 'You're a day late, or a year early. It comes to the same.'" when over().
 Greets again "'Of course,' says Marged Hesp, 'you could have stopped.' She is scraping the cake-board. 'We crowned a ladle.'" when refused(party).
