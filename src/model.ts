@@ -137,7 +137,9 @@ export type CombatEvent = (
     // What a tool to hand added, and which kind of thing it was (thieves' tools, at a lock), by its kind's name too.
     tool?: number; using?: string; usingName?: string;
     // What its maker's nature added (a Small body's stealth, a lizardfolk's swim: Trait.checks).
-    racial?: number }
+    racial?: number;
+    // Rolled twice, keeping the higher (an edge above zero, the SRD's advantage) or the lower: both dice thrown.
+    edge?: number; dice?: number[] }
   // A guard takes a blow meant for the one they guard; a creature winds up a big blow, or loses it (to a stun, or by:
   // to whoever goaded it onto themselves).
   | { type: 'intercept'; ward?: string; turned?: true; turn: number; actor: string; target: string }

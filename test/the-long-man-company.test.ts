@@ -400,6 +400,33 @@ describe('a ruling at the table', () => {
     expect((await wait(1)).receipt).toMatchObject({ narration: [ask.later.says], consequences: [{ of: 'gold', quantity: 1 }] });
     expect((await wait(2)).receipt.narration).not.toContain(ask.later.says);
   }, 60000);
+  // Who tries, who helps, how far it went (DR-477): Bran asks, Elen helps (two dice, the higher kept), and a roll
+  // beaten by five or more adds the strong success's coin and is told in its words; and someone resists it as ten and
+  // their best at what they resist with.
+  it('is made by one of the company, helped, by degrees, or against someone', async () => {
+    const service = new PlayService(new MemorySessionRepository()), sessionId = 'by';
+    const call = <T,>(operation: string, input: object) =>
+      service.call({ operation, input: { sessionId, ...input } }, { role: 'dm' }) as Promise<T>;
+    await call('start_session', { campaign: home, seed: 'merrow' });
+    const ask = { expectedRevision: 0, actor: 'party', reason: 'a busker', minutes: 30, difficulty: 'dc_fair',
+      label: 'Ask for a few coppers', intent: 'I ask around for a few coppers', skill: 'persuasion',
+      success: ['+2 gold'], result: 'Two coppers.', otherwise: 'Nobody spares a thing.', by: 'Bran', help: 'Elen',
+      strong: { says: 'A whole crown.', effects: ['+1 gold'] }, badly: { says: 'Someone calls the reeve.' } };
+    await expect(call('propose_ruling', { ...ask, help: 'Bran' })).rejects.toThrow('cannot help themselves');
+    await expect(call('propose_ruling', { ...ask, against: 'Hob' })).rejects.toThrow('one of the two');
+    type Proposed = { proposalId: string; terms: { check: object; effects: object } };
+    const contest = await call<Proposed>('propose_ruling', { ...ask, difficulty: undefined, against: 'Hob',
+      resists: 'insight', by: undefined, help: undefined }).catch((e: Error) => e.message);
+    expect(contest).toContain('does not hold here');
+    const proposed = await call<Proposed>('propose_ruling', ask);
+    expect(proposed.terms.check).toMatchObject({ toBeat: 13, edge: 1, by: { name: 'Bran' }, help: { name: 'Elen' } });
+    expect(proposed.terms.effects).toMatchObject({ strong: ['increase quantity(party, gold) by 1'] });
+    type Done = { receipt: { checks: object[]; narration: string[]; consequences: object[] } };
+    const done = await call<Done>('rule', { ...ask, proposalId: proposed.proposalId, requestId: 'r' });
+    expect(done.receipt.checks).toMatchObject([{ actor: 'longman__party_2', edge: 1, dice: [19, 17], success: true }]);
+    expect(done.receipt.narration).toEqual(['A whole crown.']);
+    expect(done.receipt.consequences).toMatchObject([{ of: 'gold', quantity: 3 }]);
+  }, 60000);
 });
 
 describe('a save another build made', () => {

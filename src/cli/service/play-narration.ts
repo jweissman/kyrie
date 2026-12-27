@@ -33,7 +33,9 @@ export class PlayNarration {
     'Adjudicate what the player asks for that is not offered: name the offered action nearest it, propose an '
       + 'adjudication where one applies, or rule it: propose_ruling with a skill, a difficulty and its effects '
       + '(capabilities.adjudication), shown to the player as terms, then rule. Rule only what the player tried. '
-      + 'What comes of it hours on (a debt called, word getting round) is its later, kept by the world.',
+      + 'What comes of it hours on (a debt called, word getting round) is its later, kept by the world. Make it '
+      + 'particular: by who tries, help from one beside them, a hindrance you name, against someone present (their '
+      + 'own skill resists), and what a strong success or a bad failure brings. Never grant an edge for nothing.',
     'You may play the opposition as a strategist, choosing which threat, rival or clock to bring forward from '
       + 'observe and inspect. What they do comes from the engine alone.',
     'Something a person tells may go beyond the world when framed as told. A present change, a door now open or a '

@@ -186,22 +186,31 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
   Scenario: A narrator rules a contested check
     Wanted: a ruling sets the company's skill against a person's, the person's own skill setting the difficulty
       | the owner, 26 December (asks/2026-12-26-dm-reach.md)
-    How: a contest resolution in the dice port and Kyr's semantics (doc/design/dm-reach.md)
-    Status: open (26 Dec): recorded, not activated; in no slice or queue
+    Spec: test/the-long-man-company.test.ts
+    In: a ruling at the table
+    Test: is made by one of the company, helped, by degrees, or against someone
+    How: a ruling's against and resists: 10 and the opposing group's best bonus, one keyed throw
+    Status: closed (26 Dec, dm-depth-1226): a passive defence, not a second roll (DR-477)
 
   @OR-12032 @P2 @requirement
   Scenario: A companion makes a ruling's check
     Wanted: a ruling names the member who attempts it, and the receipt says who rolled with whose skill
       | the owner, 26 December (asks/2026-12-26-dm-reach.md)
-    How: the dice port's check widened from the company to a member (doc/design/dm-reach.md)
-    Status: open (26 Dec): recorded, not activated; in no slice or queue
+    Spec: test/the-long-man-company.test.ts
+    In: a ruling at the table
+    Test: is made by one of the company, helped, by degrees, or against someone
+    How: check's first argument may be a member (FieldResolver); a ruling's by and help
+    Status: closed (26 Dec, dm-depth-1226): the receipt's check names who rolled (DR-477)
 
   @OR-12033 @P3 @requirement
   Scenario: A ruling has a near miss as well as a success and a failure
     Wanted: a ruling's partial side, kept by a margin of the roll, vetted as a failure's
       | the owner, 26 December (asks/2026-12-26-dm-reach.md)
-    How: an On partial side in Kyr's grammar and the dice port's margin; held until contests show it is wanted
-    Status: open (26 Dec): recorded, not activated; in no slice or queue
+    Spec: test/the-long-man-company.test.ts
+    In: a ruling at the table
+    Test: is made by one of the company, helped, by degrees, or against someone
+    How: a difficulty's kept margin (core.kyr) read by guards and conditional results; strong and badly
+    Status: closed (26 Dec, dm-depth-1226): degrees at five, no third side (DR-477)
 
   @OR-12034 @P2 @requirement
   Scenario: A narrator's premise of told things
@@ -222,6 +231,13 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Wanted: a new room replayed from another's record up to a revision, the original untouched
       | the owner, 26 December (asks/2026-12-26-dm-reach.md)
     How: a prefix of the transcript replayed into a new room (PlaySession.resume)
+    Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12037 @P3 @requirement
+  Scenario: A ruling's check is made by the whole company together
+    Wanted: a group check, the company passing where half of those who try do (sneaking past, climbing as one)
+      | the owner, 26 December (asks/2026-12-26-deeper-adjudication.md)
+    How: a group resolution in the dice port beside check, each member's throw keyed by their id (dm-reach.md)
     Status: open (26 Dec): recorded, not activated; in no slice or queue
 
   @OR-12023 @P2 @requirement

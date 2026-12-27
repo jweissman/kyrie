@@ -165,7 +165,8 @@ export class ChoiceWording {
   }
   private static chance(campaign: CampaignView, check: Call, company?: Company): Odds | undefined {
     const at = this.made(campaign, check, company);
-    return at && Checks.odds(campaign.catalog, at.company, at.skill, { difficulty: at.difficulty, rests: at.rests });
+    return at && Checks.odds(campaign.catalog, at.company, at.skill,
+      { difficulty: at.difficulty, rests: at.rests, edge: at.edge });
   }
   // Who of the company would make the check (Checks.maker, as the roll finds them), by the first of their names, where
   // it is not the one who plays and the company is more than one.
@@ -178,10 +179,12 @@ export class ChoiceWording {
   // What a check is made by and against, as it stands: the company (as it would stand with a spell cast for the act,
   // where one is: Spells.company), its skill, how hard, and what it rests on.
   private static made(campaign: CampaignView, check: Call, supposed?: Company) {
-    const read = campaign.readout, company = supposed ?? read.creatures.filter(c => read.partyIds.includes(c.id));
+    const read = campaign.readout, { one, rests, edge } = Checks.framed(campaign.world, check);
+    const company = one ? read.creatures.filter(c => c.id === one)
+      : supposed ?? read.creatures.filter(c => read.partyIds.includes(c.id));
     const hard = Checks.known(check.args[2]!, id => Checks.measured(id,
       { world: campaign.world, catalog: campaign.catalog, creatures: read.creatures, actors: campaign.actors }));
     return hard === undefined ? undefined : { company, skill: Checks.skill(check.args[1]!), difficulty: hard,
-      rests: Checks.rests(campaign.world, check.args[1]!) };
+      rests, edge };
   }
 }

@@ -9,6 +9,7 @@ import { PlaySituation } from './play-situation';
 import { PlayRuling, type RulingTerms } from './play-ruling';
 import { RulingSource } from './play-ruling-source';
 import { RulingVet } from './play-ruling-vet';
+import { RulingCheck } from './play-ruling-check';
 import type { StoredSession } from './session-repository';
 
 export interface TableState { stored: StoredSession; runner: Runner; current: Said }
@@ -53,8 +54,10 @@ export class PlayAdjudication {
     const { campaign } = runner.session, at = current.at ?? '', host = at.split('__')[0]!;
     const installed = campaign.installations.find(m => m.id === host && !m.head);
     if (!at.includes('__') || !installed) { throw new Error('Rulings are made only in an adventure\'s own places'); }
+    const check = RulingCheck.read(proposal, { entities: campaign.module.entities, partyIds: campaign.partyIds,
+      creatures: campaign.creatureStore.live, catalog: campaign.catalog, actors: campaign.live, host });
     const { terms, kyr } = PlayRuling.write(proposal, { host, hostName: installed.name, here: at.slice(host.length + 2),
-      entities: campaign.module.entities }, PlayRuling.library());
+      entities: campaign.module.entities, check }, PlayRuling.library());
     if (campaign.schemas.some(o => o.id === `${host}__ruling_${terms.key}`)) {
       throw new Error(`Already ruled. ${terms.standing ? `A standing act: command ${terms.actionId} where offered`
         : 'The world keeps how that attempt went'}`);
