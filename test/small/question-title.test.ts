@@ -29,6 +29,11 @@ describe('a question led with', () => {
       // Asked by one of their names (a cold play, 2 December, OR-7261: "Absalom Gosse: Gosse what has happened").
       ['Talk to Absalom Gosse — ask Gosse what has happened', 'Talk to Absalom Gosse',
         'Ask Gosse what has happened', 'Absalom Gosse: what has happened'],
+      // Of somebody met, the question names nobody: they come first, or their talk (OR-12459: a taproom of ten).
+      ['Ask whether she would come along', 'Talk to Marina', 'Ask whether she would come along',
+        'Marina: whether she would come along'],
+      ['Ask whether she would come along', 'Talk to Alison Holt', 'Ask whether she would come along',
+        'Talk to Alison Holt'],
       // Short enough already, or no question: as it was.
       ['Ask Wat about Father', 'Talk to Wat', 'Ask Wat about Father', 'Ask Wat about Father'],
       ['Talk to the factor — sell the bronze crown', 'Talk to the factor', 'Sell the bronze crown',
