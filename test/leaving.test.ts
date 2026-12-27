@@ -67,23 +67,25 @@ describe("The Leaving Supper", () => {
 });
 
 // Where the aim has come to a stop, only what bears on it leads the gold back (LeadBears, LedAgain.stopped; OR-10843):
-// in Haddle Cross, with everything said to Dame Meggy Peake and the pot filled, a word with the reeve in the square had
-// led it in to her kitchen again, and one with anybody else again after that, the page saying there each time that
-// nothing bore on the supper. Her own questions are led each in turn until then, and the pot they open on.
+// in Haddle Cross, the pot cooked and nothing to be done with it until five, a word with the reeve in the square had
+// led it in to Dame Meggy Peake's kitchen again, and one with anybody else again after that, the page saying there each
+// time that nothing bore on the supper. Until then each step of it is led in turn, the pot thrown out and filled again
+// among them (OR-11332).
 describe('the kitchen of the Bell and Barrow', () => {
-  it('is no step of the supper\'s once all is said and done in it, whatever is done elsewhere', async () => {
+  it('is no step of the supper\'s while the pot waits for its hour, whatever is done elsewhere', async () => {
     const s = await PlaySession.start('data/campaigns/leaving.campaign.json', 's4', NodeBundleSource.shared);
     const p = new HonestPlayer(s), done = () => p.log.join('\n');
     let stopped = false;
     const back: string[] = [];
-    for (let n = 0; n < 30; n++) {
+    for (let n = 0; n < 34; n++) {
       const { acts, continuance } = p.glanced.glance, here = s.campaign.world.one('at', 'party');
       const kitchen = acts.find(a => a.exit === 'exit:leaving__kitchen');
       if (stopped && kitchen?.continues) { back.push(`${n} from ${here}`); }
-      stopped ||= here === 'leaving__kitchen' && !acts[0]?.subject && continuance?.kind === 'frontier';
+      stopped ||= here === 'leaving__kitchen' && /^Your aim waits until 5:00/.test(continuance?.said ?? '');
       if (!await p.step()) { break; }
     }
-    expect(done()).toMatch(/Ask Meggy what the larder holds[^]*Put the white flour in the pot/);
+    expect(done()).toMatch(/Ask Meggy what the larder holds[^]*Put the white salt in the pot/);
+    expect(done().split('Put the white salt in the pot').length).toBe(3);
     expect(done()).toMatch(/Ask the reeve about the grain[^]*Nettlefold's mill/);
     expect([stopped, back]).toEqual([true, []]);
   }, 60000);

@@ -1,5 +1,6 @@
-import type { Objective, Operator, SemanticRecord } from 'kyr-lang';
+import { type Objective, type Operator, type SemanticRecord, ModuleWriter } from 'kyr-lang';
 import { ProcessActs } from './process-acts';
+import type { ChainLink } from './process-chain';
 import { ProcessMemo } from './process-memo';
 import { ProcessNaming } from './process-names';
 import { ProcessOpenings } from './process-openings';
@@ -57,6 +58,13 @@ export class Process implements ProcessView {
   }
   advancedBy(action: Operator): boolean {
     return ProcessActs.advance(this.at, this.waitsOn.wanted, action);
+  }
+  takes(action: Operator, steps: readonly ChainLink[]): boolean {
+    const act = action.schema ?? action.id, who = this.at.playerActor ?? 'party';
+    return steps.some(s => s.act
+      ? s.act === act && Object.entries(s.of ?? {}).every(([k, v]) => action.bindings?.[k] === v)
+      : !!s.thing && ProcessActs.advance(this.at, [{ ...ModuleWriter.call('holding', who, s.thing), way: 'up' }],
+        action));
   }
   get mightBy(): ReadonlySet<string> {
     return ProcessActs.might(this.at.module, this.of.id, this.waitsOn.calls, this.waitsOn.coin);

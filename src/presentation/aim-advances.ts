@@ -4,6 +4,7 @@ import { EntityIndex, type Module, type Objective, type Operator } from 'kyr-lan
 import { InstalledBy } from '../installed-by';
 import { Acts, Processes } from '../process';
 import { Undertakings } from './undertakings';
+import { AimChain } from './aim-chain';
 import { AimLeads } from './aim-leads';
 import { ChoiceWording } from './choice-wording';
 import { CompanyRecall } from './company-recall';
@@ -63,6 +64,7 @@ export class AimAdvances {
     if (!def) { return new Set(); }
     const process = Processes.of(campaign, def), { calls, coin } = process.waitsOn;
     if (!calls.length && !coin) { return new Set(); }
+    const followed = def.id === Undertakings.followed(campaign)?.id;
     // An aim short of coin is advanced by selling (the debtor home with the hold's music box, at Tuck's, who buys such
     // things, had been led to ask him every question he knew: Mission 20), or by an act that itself puts coin in the
     // purse (Marsh Howe's den cleared, "Search Marsh Howe for what was dragged in" had been only under `all`, and the
@@ -81,7 +83,8 @@ export class AimAdvances {
     // the aim's step.
     return new Set(rows.filter(r => !r.action.movement && !/^(hold_here|call_on|part_ways|send_off)$/.test(r.action.schema ?? '') && ((r.action.schema === 'buy_item'
       && wanted.has(r.action.bindings?.form ?? '')) || (!/^buy_/.test(r.action.schema ?? '')
-      && (process.advancedBy(r.action) || this.takes(campaign, r.action, process.about, actor)
+      && (process.advancedBy(r.action) || (followed && AimChain.steps(campaign, r.action))
+        || this.takes(campaign, r.action, process.about, actor)
         || (coin && !worn.has(r.action.bindings?.ware ?? '') && this.raises(campaign, r.action, actor)))))).map(r => r.choice.id));
   }
   // The schemas whose rows of could be among of's (OR-5412: what the attention grounds for the aim, not every act):
@@ -90,7 +93,7 @@ export class AimAdvances {
     if (!def) { return new Set(); }
     // Buying, only where of reads it: something someone the aim waits on keeping wants, sold where the company knows.
     const process = Processes.of(campaign, def), { byId } = EntityIndex.of(campaign.module.entities);
-    return new Set([...process.advancesBy, ...this.taking(campaign.module)
+    return new Set([...process.advancesBy, ...AimChain.schemas(campaign, def), ...this.taking(campaign.module)
       .filter(([, to]) => [...process.about].some(id => KnownWays.within(byId, to, id))).map(([act]) => act),
       ...AimLeads.sellers(campaign, def).length ? ['buy_item'] : []]);
   }

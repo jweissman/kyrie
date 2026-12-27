@@ -1,6 +1,7 @@
 import type { Aimed, Answer } from './aim-answer';
 import { AimBarred } from './aim-barred';
 import type { AimCase } from './aim-case';
+import { AimChain } from './aim-chain';
 import { AimGold } from './aim-gold';
 import { AimLed } from './aim-led';
 import { AimNeeds } from './aim-needs';
@@ -24,7 +25,8 @@ export class AimOrder {
       'laden'),
     ...this.of(AimLed, 'forked'),
     // What stands in its way.
-    ...this.of(AimBarred, 'guard', 'shut', 'dear', 'spent', 'far'), ...this.of(AimNeeds, 'unmet'),
+    ...this.of(AimBarred, 'guard', 'shut', 'dear', 'spent', 'far'), ...this.of(AimChain, 'lacking'),
+    ...this.of(AimNeeds, 'unmet'),
     // The gold the glance's own reading gave: the step, or taken off and the case asked again.
     ...this.of(AimGold, 'here', 'mapless', 'step', 'misplaced'),
   ];

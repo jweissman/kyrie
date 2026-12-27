@@ -3,6 +3,7 @@ import { type Entity, type Objective, EntityIndex, Spatial } from 'kyr-lang';
 import type { WayOn } from '../process';
 import type { Stand } from './stand';
 import { AimAdvances } from './aim-advances';
+import { AimChain } from './aim-chain';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
 import { KnownWays } from './known-ways';
@@ -91,7 +92,10 @@ export class AimLeading {
   }
   private static step(campaign: CampaignView, stand: Stand, def: Objective): AimLead {
     const route = this.route(campaign, stand), aim = def.id, { about: named, target } = Processes.of(campaign, def);
-    if (route) { return route; }
+    // What it wants first, act by act back, where nothing that would end it can be done yet (AimChain): elsewhere than
+    // where it is gone to by its author's word, that is fetched before the way is taken.
+    const first = AimChain.lead(campaign, stand, def);
+    if (route && (!first || named.has(first.next[0]!))) { return route; }
     const placed = AimPlaced.of(campaign, def);
     if (placed) { return { aim, source: 'placed', next: [placed.place] }; }
     const waited = AimPlaced.waited(campaign, def);
@@ -103,6 +107,7 @@ export class AimLeading {
       return other.includes(stand.here) ? { aim, source: 'here', next: [stand.here] }
         : { aim, source: 'toward', next: other };
     }
+    if (first) { return first; }
     const taught = this.teacher(campaign, stand, aim);
     if (taught) { return taught; }
     // Gone in past the place it names, what it waits on further in is still the step, not the way back out to it (a

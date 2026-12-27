@@ -3,8 +3,10 @@ import { type Objective, type Wanted, type Way, Bearing, EntityIndex, KyrObjecti
 import { ProcessActs } from './process-acts';
 import { ProcessAhead } from './process-ahead';
 import { ProcessBars } from './process-bars';
+import type { ProcessChain } from './process-chain';
 import { ProcessDays } from './process-days';
 import { ProcessDues } from './process-due';
+import { ProcessLinks } from './process-links';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds, type Waited } from './process-needs';
 import { ProcessSupplies } from './process-supplies';
@@ -35,6 +37,12 @@ export class ProcessWaiting implements ProcessWaits {
     return (w.relates('refusesService') ? [...sellers] : [])
       .map(by => ({ ...ModuleWriter.call('refusesService', by, this.player), way: 'down' as const })).filter(c => w.test(c))
       .flatMap(c => [c, { ...ModuleWriter.call('sweetened', ...c.args), way: 'up' as const }]);
+  }
+  // Carried from one world to the next while nothing it read is written (WorldMemo).
+  get chain(): ProcessChain | undefined {
+    const { module } = this.at;
+    return ProcessMemo.carried(this.at, `${this.of.id}|${this.player}|chain`, () => this.coin ? undefined
+      : ProcessLinks.of(this.at, this.calls, ProcessActs.schemas(module, this.calls, false)));
   }
   get searched(): readonly string[] { return this.once('searched', () => this.hidden().map(c => c.args[1]!)); }
   // A thing it waits on that is hidden until something is found is first searched for where it is found: the

@@ -32,6 +32,16 @@ export class Bringing {
         .filter(c => this.named(c.call));
     }))), wanted);
   }
+  // The acts, by where they stand, that bring one thing about for whoever does them: of theirs too (`Assert
+  // potReady(actor)`), which acts leaves out as naming nothing.
+  static done(module: Module, who: string, wanted: Wanted): number[] {
+    return this.met(ProcessMemo.of(module, `acts bring|${who}`, () => this.byName(module.actions.map(act => {
+      const [doer, ...rest] = (act.parameters ?? []).map(x => x.name), others = new Set(rest);
+      return Handing.with(Bearing.moved(act.success)).map(({ call, way }) => ({ way,
+        call: this.free(others, { ...call, args: call.args.map(x => (x === doer ? who : x)) }) }))
+        .filter(c => this.named(c.call));
+    }))), [wanted]).map(([at]) => at);
+  }
   private static byName(each: readonly (readonly Pick<Moved, 'call' | 'way'>[])[]): ByName {
     const by = new Map<string, Brings[]>();
     each.forEach((moved, at) => {

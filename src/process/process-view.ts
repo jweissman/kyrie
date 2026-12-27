@@ -1,5 +1,6 @@
 import type { Call, Operator, SemanticKind } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
+import type { ChainLink, ProcessChain } from './process-chain';
 
 // What a process is read of: the campaign's world, its module and installations, who plays, and its record.
 export type ProcessSource = Pick<CampaignView, 'world' | 'module' | 'installations' | 'playerActor' | 'history'>;
@@ -57,6 +58,9 @@ export interface ProcessWaits {
   // What bars one of its facts from being seen; and who would teach one that is so barred everywhere it is seen.
   readonly barred: readonly ProcessBar[]; readonly teachers: readonly string[];
   readonly supply: ProcessSupply;
+  // What the acts that would end it want first, act by act back as far as that goes; none where one of them wants
+  // nothing first.
+  readonly chain?: ProcessChain | undefined;
   // Where what is to be handed to whoever it is toward is said to be had, while the company has none of it.
   readonly fetched: readonly string[];
   // Whether it is short of coin, now or by the day it ends on; and that day, where only a day ends it.
@@ -98,6 +102,8 @@ export interface ProcessView {
   // The acts, by their schemas' ids, any of which could bring about what it waits on; and whether one of them, as it
   // is offered, would.
   readonly advancesBy: ReadonlySet<string>; advancedBy(action: Operator): boolean;
+  // Whether an act as offered is one of these steps of its chain (ProcessWaits.chain).
+  takes(action: Operator, steps: readonly ChainLink[]): boolean;
   // Those that might by any way at all: any that changes a relation it waits on, whoever it is of, a fight, a find, a
   // search, and, short of coin, a sale.
   readonly mightBy: ReadonlySet<string>;

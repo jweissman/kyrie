@@ -50,7 +50,7 @@ export class ProcessActs {
   }
   // Whether an act of this schema could bring about one of these, as match has it of what it brings: a call of the
   // same relation whose every argument is one of its parameters (bound to anything) or meets.
-  private static could(module: Module, schema: Operator, calls: readonly Wanted[]): boolean {
+  static could(module: Module, schema: Operator, calls: readonly Wanted[]): boolean {
     const params = new Set((schema.parameters ?? []).map(p => p.name));
     return this.held(this.brings(schema)).some(c => calls.some(x => {
       const free = { ...c.call, args: c.call.args.map(a => params.has(a) ? '?' : a) };
