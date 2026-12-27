@@ -2998,6 +2998,7 @@
     "test/small/raised-question.test.ts": 1700,
     "test/small/rescue-kept-below.test.ts": 1300,
     "test/small/on-account.test.ts": 2500,
-    "test/small/home-with-a-find.test.ts": 4300
+    "test/small/home-with-a-find.test.ts": 4300,
+    "test/small/checks-after-frame.test.ts": 1900
   }
 }
