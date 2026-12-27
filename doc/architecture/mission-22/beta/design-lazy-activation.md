@@ -492,7 +492,52 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
    that lands in it waits for the rest of it, once a life. Next largest, by the same question: 392 to 505 bodies made
    for the 2 read, with their facts some 0.25 to 0.4 s, which a way into the town would then wait for; and the
    country's own text, whose growth and open tracts are 36% of it (13 above) and are read, before the first page, only
-   as the map of ways and distances.
+   as the map of ways and distances (tried, and not built: 24).
+24. **The far country after the first page: measured, and not built** (27 December, country-1227; OR-12322). The bar set
+   beforehand was 300 ms or more off the first frame at the median, and no press median worse by more than 50 ms.
+
+   *Reads, counted over a1, kite, s0 and a new prince.* The country's module declares 5,600 to 6,100 things with
+   28,000 to 34,600 facts, and the first page reads them 227,000 to 294,000 times. The figures by reader are estimates,
+   the asker being noted at one read in 500.
+
+   | Written by | Reads | Read by |
+   |---|---|---|
+   | region-gates | 35,600 to 43,100 | what may be done and what refuses it: the needs of every act |
+   | region-tracts | 25,600 to 44,100 | the outsides of sites (11,000 to 18,500), the chart (2,500 to 6,500), the ways |
+   | settlement-writer | 30,700 to 42,300 | the same acts' needs, the company's page, the paintings |
+   | region-growth | 11,000 to 15,100 | lists of everything by its type, its name and its place; none of it is shown |
+
+   *What each part costs, by never making it* (a process a start, the two sides in turn, pair by pair). This is more
+   than holding it could save.
+
+   | Never made | First frame sooner, median (range) | Pairs | The first page |
+   |---|---|---|---|
+   | growth | 114 ms (-1877 to 3579) | 13 | the same |
+   | what the four other towns' keepers tell of the countries beyond | 78 ms (-785 to 817) | 24 | the same |
+   | every stretch of open country, with whoever is met there | 310 ms (-3267 to 4365) | 13 | marks and ways missing |
+   | the first two, and the stretches over 5 hexes from the first town | 530 ms (44 to 3550) | 24 | the same |
+
+   The last is not a saving to be had. The kits are placed against the country's lines, and with the far stretches
+   unwritten a1's raiders hold another road. So the lines must be written first, about 100 ms of it, and only their
+   filing, reading and installing can wait.
+
+   *The trial, by hand.* The country written whole and filed without the growth and the stretches over 5 hexes away
+   (2,554 to 3,110 of its 8,282 to 9,006 lines), those installed as a part under it (ModuleExtension) once the page
+   had nothing else to take up. The first frame came 245 ms sooner at the median (69 to 1344), 4128 ms to 3898, sooner
+   in all 8 pairs, two a life, at load 6 to 9; in four of the pairs the held side always went first. The way into the
+   town pressed at once was 101 ms quicker (384 quicker to 23 slower, 4 pairs). The other presses were not timed: the
+   trial was stopped here, since it fails without them.
+   - *The join is one pass of 201 to 567 ms.* Made with the held stories, the way into the town waits for it, at
+     several times the 50 ms allowed. Made after them, only a press that lands in it waits.
+   - *Made after them, the pages change under a hand that presses on.* From kite's second page someone wears another
+     portrait, the paintings being shared among everyone the world holds, and one mark is missing from the map. The
+     ten pages of a1, s0 and the prince read the same. The digests cannot agree while some 5,400 to 6,400 facts are out.
+   - *At rest the world is the same, in another order.* Every entity, act, rule, observation and fact of the whole
+     world is there in all four lives. The digest agrees but for its last part, the creatures in their order: a part
+     joined under its host has no slot of its own (JoinOrder), the third obstacle of 13.
+
+   It would take a slot for a part under its host, paintings shared among people not yet made, the map's far marks
+   drawn before their stretches, and a join in more than one step: four changes for about a quarter of a second.
 
 ## Restoring the lists of deferred placements (r5, OR-7850)
 
