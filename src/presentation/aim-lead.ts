@@ -390,6 +390,11 @@ export class AimLeading {
     return [];
   }
   private static readonly wholes = new Set<string>(['building', 'settlement']);
+  // The places on the way the gold leads by to one place, where the company can go it now; else on the quickest known.
+  static led(campaign: CampaignView, from: string, to: string): string[] {
+    const open = this.gone(campaign, from, id => id === to);
+    return open.length ? open : this.way(campaign, from, to);
+  }
   private static gone(campaign: CampaignView, here: string, to: (id: string) => boolean): string[] {
     return Guarded.way(campaign, here, to, { able: true })?.legs.map(l => l.to) ?? [];
   }

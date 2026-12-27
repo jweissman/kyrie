@@ -118,12 +118,13 @@ export class AimAside {
     const on = ways.filter(w => (w.bars ?? KnownWays.bar(campaign, here, w.to)) === bar).map(w => w.to);
     return { here, to: here, on };
   }
-  // Where the lead's next step is, and the rooms of the known way there from here (none known: undefined).
+  // Where the lead's next step is, and the rooms of the known way there from here (none known: undefined): the way the
+  // gold goes, round a keeper where one goes round (OR-12176).
   private static way(campaign: CampaignView, screen: { place: { id: string } }, next: string):
     { here: string; to: string; on?: string[] } | undefined {
     const to = CompanyRecall.where(campaign, next), here = screen.place.id;
     if (!to) { return undefined; }
-    const known = to === here ? [] : AimLeading.way(campaign, here, to);
+    const known = to === here ? [] : AimLeading.led(campaign, here, to);
     const on = to === here || known.length ? known : undefined;
     return { here, to, ...on ? { on } : {} };
   }
