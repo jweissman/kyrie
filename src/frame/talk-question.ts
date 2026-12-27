@@ -149,8 +149,9 @@ export class TalkQuestion {
     const focused = TalkFocus.of(rest, { ...led ? { led } : {}, marked, ...heard ? { heard } : {}, asked,
       weighty: screen.weighty ?? [], paying: screen.paying ?? [], coloured });
     const trades = wares.length > 0 || focused.services.length > 0 || (counter?.buys.length ?? 0) > 0;
-    // Asking them to go on stands over the page, as the leave does, and takes a row of its four.
-    const { on, past } = SpeechOwed.rows(focus.owed, who);
+    // Asking them to go on stands over the first page, and takes a row of its four; the pages after have that row back,
+    // and hold two things apiece (OR-12758: one more at a turn, four turns to Trade).
+    const { on, past } = SpeechOwed.rows(focus.owed, who), lead = on ? 1 : 0;
     // Three rows beside the leave, everything counted (doc/design/menu-items.md rule 2: owed speech takes a slot).
     const { owed, first, room } = this.answered(focused.answers, on ? 2 : 3);
     const { sales, rest: services } = TalkFocus.parted(focused.services);
@@ -183,19 +184,19 @@ export class TalkQuestion {
     // What Trade bears is what is had within it, as its row's mark is (marks): a talk green for what they would buy had
     // put Trade past its More…, its colour counted as none.
     const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
-    const spread = this.spread(order, room, hues,
-      c => c !== 'trade' && (care.includes(c) || TalkFocus.kept(c, screen.paying ?? [])));
-    const tail = trades && !leads;
-    const later = [...order, ...tail ? ['trade' as const] : []];
+    const tail = trades && !leads ? ['trade' as const] : [], later = [...order, ...tail];
+    const said = this.stood(order, tail, { room, hues, shop: wares.length > 0,
+      kept: this.kept.bind(this, care, screen.paying ?? []) });
     const waits = owed.length > 0 && room === 1 && later.length > 1;
     // Beside an answer owed, what a colour promised, or else what the company needs of them (OR-11311: "Talk to
     // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…).
-    const promised = waits ? [...spread.filter(c => hues(c).length), ...care].slice(0, 1) : [];
-    const paged = spent ? this.rested(later, room, focus.page) : waits ? this.waiting(later, promised, focus.page)
-      : this.paged(spread, tail, room, focus.page), answers = waits && paged.at ? [] : owed;
+    const promised = waits ? [...said.filter(c => hues(c).length), ...care].slice(0, 1) : [];
+    const paged = spent ? this.rested(later, room, focus.page, wares.length ? ['trade'] : [])
+      : waits ? this.waiting(later, promised, focus.page) : Paging.of(said, room + lead, focus.page, { lead });
     const trade = { sales, services, wares, short: counter?.short ?? [] };
-    const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
-      opened: [...focused.opened], answers, shown: paged.shown, trades, ...trade,
+    const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading,
+      ...on && !paged.at ? { owed: on } : {}, asked, opened: [...focused.opened],
+      answers: waits && paged.at ? [] : owed, shown: paged.shown, trades, ...trade,
       page: { at: paged.at, of: paged.pages }, ...this.dealt(who, trade, { counter, campaign, drawn }) };
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
       purse: screen.purse.coin, drawn, asks: !!focus.asks }) : undefined;
@@ -265,26 +266,40 @@ export class TalkQuestion {
     }
     return [...head, ...tail];
   }
-  // The page of what can be said: Trade among it where it leads; where it does not, after the rest, on the first page
-  // where there is room for it (a storekeeper's had stood behind a Something else… that took the very row it wanted,
-  // 24 December), else a page down.
-  private static paged(order: (Choice | 'trade')[], tail: boolean, room: number, page: number) {
-    return Paging.of(tail ? [...order, 'trade' as const] : order, room, page);
+  // What can be said, Trade on its first page wherever more than a page of it is a shopkeeper's (OR-12758): in the
+  // place of the last there that bears no colour, else of the last that is not the aim's; never of care, nor of what
+  // pays. A reader who had bought at Ziven's counter turned four pages to find it again.
+  private static stood(asks: (Choice | 'trade')[], tail: 'trade'[], { room, hues, kept, shop }: { room: number;
+    shop: boolean; hues: (c: Choice | 'trade') => string[]; kept: (c: Choice | 'trade') => boolean }):
+    (Choice | 'trade')[] {
+    const order = [...this.spread(asks, room, hues, kept), ...tail], n = Math.max(1, room - 1);
+    if (!shop || order.length <= room || order.indexOf('trade') < n) { return order; }
+    const first = order.slice(0, n), free = first.filter(c => !kept(c)).reverse();
+    const out = free.find(c => !hues(c).length) ?? free.find(c => !hues(c).includes('undertaking'));
+    return out ? [...first.filter(c => c !== out), 'trade', out, ...order.slice(n).filter(c => c !== 'trade')] : order;
+  }
+  // What gives its place to nothing: their care, and what pays.
+  private static kept(care: Choice[], paying: string[], c: Choice | 'trade'): boolean {
+    return c !== 'trade' && (care.includes(c) || TalkFocus.kept(c, paying));
   }
   private static waiting<T>(order: T[], promised: T[], page: number): { shown: T[]; at: number; pages: number } {
     return promised.length ? { shown: promised, at: 0, pages: 1 } : this.rested(order, 3, page);
   }
   // A talk with nothing new in it: its first page the leave alone, what can be asked again on the pages after.
-  private static rested<T>(order: T[], room: number, page: number): { shown: T[]; at: number; pages: number } {
+  // lead: what stands on that first page all the same, and on none after (a shopkeeper's Trade).
+  private static rested<T>(order: T[], room: number, page: number, lead: T[] = []):
+    { shown: T[]; at: number; pages: number } {
     // A page of what can be asked again keeps a row for the turn on (Ask again…), the leave the fourth.
-    const per = Math.max(1, room - 1), pages = 1 + Math.ceil(order.length / per), at = ((page % pages) + pages) % pages;
-    return { shown: at ? order.slice((at - 1) * per, at * per) : [], at, pages };
+    const rest = order.filter(c => !lead.includes(c)), per = Math.max(1, room - 1);
+    const pages = 1 + Math.ceil(rest.length / per), at = ((page % pages) + pages) % pages;
+    return { shown: at ? rest.slice((at - 1) * per, at * per) : lead, at, pages };
   }
-  // Talking: an answer owed, the page shown (Trade in its place among it), taking leave, and the next page.
+  // Talking: an answer owed, the page shown (Trade in its place among it), taking leave, and the next page, which says
+  // which of how many this one is.
   private static talking(q: Omit<TalkAsked, 'rows' | 'marks'>, salient: Choice[], more: Choice[]): Choice[] {
+    const again = !q.trades && [...salient, ...more].every(c => this.spent(q.asked, c));
     const next = q.page.of > 1 ? [{ id: this.more, tone: 'person' as const, command: `focus:page:${q.page.at + 1}`,
-      label: !q.trades && [...salient, ...more].every(c => this.spent(q.asked, c)) ? 'Ask again…' : 'Something else…',
-      note: `${q.page.at + 1} of ${q.page.of}` }] : [];
+      label: `${again ? 'Ask again…' : 'Something else…'} (${q.page.at + 1} of ${q.page.of})` }] : [];
     return [...q.owed ? [q.owed] : [], ...q.answers, ...q.shown.map(c => c === 'trade' ? { id: this.trade, label: 'Trade', tone: 'person' as const,
       command: q.opens } : c), q.talk.leave, ...next];
   }

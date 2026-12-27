@@ -33,7 +33,7 @@ describe('a question put to the player', () => {
     await t.play('Talk to Mother Ash', 'what lies under the fallen stones');
     // Of the four, the two answers drawn first and the rest under Something else…, which the recall gilds.
     expect(gilded(t)).toEqual({ 'Say a sun, rising': false, 'Say a door, drawn shut': false, 'Take your leave': false,
-      'Something else…': true });
+      'Something else… (1 of 2)': true });
     const led = t.look().glance.acts.flatMap(a => a.inside?.map(i => i.command) ?? []);
     expect(led).toEqual(['t__rite_recall']);
   });
