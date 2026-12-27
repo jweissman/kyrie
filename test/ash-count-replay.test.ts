@@ -67,7 +67,7 @@ const cases: Case[] = [
       'Carry Hesper’s hush-stone through the salt watch',
       'Break Deacon Lo’s watch at the salt road']],
   ['warmwall', 'warmwall', 'warmwall', 'cold_wheel', 'road', 'holding(actor, wm_maul)',
-    '77a01f27b5620e00', [
+    'b756eb3538dcc05a', [
       'Pull the old wedge from the cold wheelhouse door',
       'Offer the old bath coin as a place in the queue',
       'Show the company’s place on the Ash board',
@@ -231,6 +231,8 @@ async function digest(c: Case): Promise<string> {
 // Re-pinned 26 December (objectives-1226), compared path by path against the commit before: tailrace's moved by one
 // paragraph of its road alone, now two, since the wheel that "stands quite still" is told only while the calf lies
 // wedged in its race; the same words in the same order, and every row, blow and outcome byte for byte the same.
+// Re-pinned 26 December (OR-12160, a second way in that nobody has found is not told of), compared line by line against
+// main: warmwall's moved by one line alone, "Ways on: Into the Hot Side", which had gone on "by the hatch".
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

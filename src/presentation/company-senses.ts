@@ -2,6 +2,7 @@ import { Beginnings } from './beginnings';
 import type { CampaignView } from '../campaign-view';
 import { ModuleWriter, ObservationText, type Entity, type Objective,
   type Observation, type World } from 'kyr-lang';
+import { PlaceShelter } from '../place-shelter';
 import type { Ways } from '../process';
 import { RegionIds } from '../region-ids';
 import { AimWords } from './aim-words';
@@ -116,12 +117,25 @@ export class CompanySenses {
       : undefined;
   }
   // The same, as a row leads there from where the company stands (here): on the way to the town the words name, any
-  // way toward it; once in that town, only to a room that is theirs, as its door says (homeOf: Finnan's house), never
-  // the lane they keep on, which nobody has said (OR-881, OR-10897).
+  // way toward it; once in that town, only to a room that is theirs, as its door says (homeOf: Finnan's house) or its
+  // sign (the inn or shop, under a roof, of whoever offers or sells there: with the wager's bell in hand the page had
+  // stood fifteen turns on the green, "of no way there from here", beside the inn's door: OR-12163), never the lane
+  // they keep on, which nobody has said (OR-881, OR-10897).
   static toldFrom(campaign: CampaignView, o: Objective, who: string, here: string): string | undefined {
-    const at = this.toldAt(campaign, o, who), w = campaign.world;
-    if (!at || AimWords.holding(w, at) !== AimWords.holding(w, here)) { return at; }
-    return w.relates('homeOf') && w.test(ModuleWriter.call('homeOf', who, at)) ? at : undefined;
+    const told = this.toldAt(campaign, o, who), w = campaign.world;
+    // Or one it knows by name, never yet seen in this life, where its own town has them (the innkeeper of its home).
+    const at = told ?? (this.acquainted(campaign, who) ? AimWords.whereabouts(w, who)[0] : undefined);
+    if (!at || AimWords.holding(w, at) !== AimWords.holding(w, here)) { return told; }
+    return at !== here && (w.relates('homeOf') && w.test(ModuleWriter.call('homeOf', who, at))
+      || this.sign(campaign, who, at)) ? at : undefined;
+  }
+  // Whether a place is a house of trade with someone's sign over it: under a roof, and they offer a bed or healing
+  // there, or sell goods or wares off a shelf.
+  private static sign(campaign: CampaignView, who: string, at: string): boolean {
+    const w = campaign.world;
+    return PlaceShelter.of(campaign, at) === 'indoors'
+      && (['offers', 'sells'].some(r => w.relates(r) && w.related(r, who).length > 0)
+        || w.relates('soldBy') && w.relatedTo('soldBy', who).length > 0);
   }
   // Whether someone is the company's own family (kin: the drover's son's mother), known before the life's first day.
   static family(campaign: CampaignView, who: string): boolean {

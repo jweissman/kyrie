@@ -61,6 +61,27 @@ describe('an aim written toward someone', () => {
   }, 60000);
 });
 
+// The wager won, the bell in hand, and the page fifteen turns on the green "of no way there from here", the innkeeper
+// who holds the money behind the inn's door a step off (kite's and a1's wager and lost sister: OR-12163).
+describe('an aim that names a stranger of this town', () => {
+  const to = (who: string) => `Objective pay when true toward ${who} "Take the bell to {${who}}, who holds the money.".`;
+  const led = async (who: string, more = '') => {
+    const t = await Tiny.start(hamlet(to(who) + more).replace('of 1 at green', 'of 1 at lane').replace('at lane { Role "an eel',
+      'at cellar { Role "an eel'), { horizon: ['inhabitants', 'belongings', 'services'] });
+    t.follow('pay');
+    return gold(t);
+  };
+  it('leads to the shop their sign hangs over', async () => {
+    expect(await led('mabel')).toEqual(['To Mabel\'s shop']);
+  }, 60000);
+  it('leads there too where the company has known them by name from the first', async () => {
+    expect(await led('mabel', ' Initially Assert acquainted(mabel, party).')).toEqual(['To Mabel\'s shop']);
+  }, 60000);
+  it('leads nowhere to one who keeps no house of trade: nobody has said which room is his', async () => {
+    expect(await led('osric')).toEqual([]);
+  }, 60000);
+});
+
 describe('whoever would go along', () => {
   it('is someone the company knows where to find', async () => {
     const t = await Tiny.start(hamlet(`Person hob "Hob" at lane { Role "a hired hand". Ancestry human. Calling warrior.
