@@ -1,0 +1,23 @@
+// The days after: what Fendley and Warsh come to once the chapter has closed, in a world that goes on past it.
+Module bounds_after "The Bumping at Fendley, the days after" {
+  Spec lapse "nobody settles it by dark, and the Bounds are seven years off" seed a in "after.campaign.json" from arrive {
+    Play asked, "=until lapsed(party)".
+    Expect reached(e_lapsed) and hour(clock) == 20 and not mabynBumped(party).
+    Play "=until homeAgain(party)", ">green", "Talk to Mabyn".
+    Expect told "I was going to be bumped".
+  }
+
+  Spec away "Mabyn is bumped by dark whether the company comes to the stone or not, and shows it the place next morning" seed a in "after.campaign.json" from arrive {
+    Play asked, stone, ford, rector, "Say where the Kneeler is buried", "Give the line back to the stone", ">green".
+    Expect not mabynBumped(party).
+    Play "=until homeAgain(party)".
+    Expect mabynBumped(party) and at(mabyn, green) and at(sibba, ford).
+    Play "Talk to Mabyn".
+    Expect told "I've been bumped".
+  }
+
+  Spec witness "Sibba Atery, given the word that was left for her, will say every march from memory at Dun Rì" seed a in "after.campaign.json" from arrive {
+    Play asked, child, give, "Ask Sibba if the Ash has been to Warsh".
+    Expect knows(party, seat_witness).
+  }
+}

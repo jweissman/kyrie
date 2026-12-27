@@ -1,59 +1,142 @@
 Module bounds "The Bumping at Fendley" {
-  // The Fendley marches, in late spring. Fendley and Warsh walk their common boundary once in seven years, each from its own
-  // end, and meet at one on the Warsh brook. At each mark a child is bumped against the stone so that the stone will know
-  // them. Seven years ago old Tobias Undler, Fendley's Rememberer, moved the Kneeler forty yards (the churchyard's east
-  // gatepost, stood by the elder, for a stone that knows nobody) to put the Lady Well inside Fendley's line while the village
-  // well was failing. The true stone lies buried by the culvert. Tobias is dead; his granddaughter Mabyn is to be bumped today.
+  // Fendley and Warsh walk their common boundary once in seven years, each from its own end, and meet at one on the Warsh
+  // brook. At each mark a child is bumped against the stone, so that the stone will know them. The winter before the last
+  // Bounds, Fendley's well failed; and old Tobias Undler, its Rememberer, moved the Kneeler forty yards by night, to put
+  // the Lady Well inside Fendley's line: the churchyard's east gatepost stands by the elder, for a stone that knows
+  // nobody, and the true stone lies buried by the culvert. He told his granddaughter Mabyn, who is to be bumped at these
+  // Bounds, and died in March. Sibba Atery of Warsh watched him do it, and has waited seven years for him to say so.
+  Description "Fendley and Warsh, two parishes that walk their boundary once in seven years and bump a child against each stone, so that the stone will know them.".
   Place country "the Fendley marches" is region within imbar.
   Place fendley "Fendley" is settlement within country.
-  Place salers "the Salers' house" is building within fendley.
+  Place salers_farm "the Salers' farm" is site within country.
+  Place salers "the Salers' house" is building within salers_farm.
   Place meadow_site "Pelling Meadow" is wilderness within country.
   Place brook_site "the Warsh brook" is wilderness within country.
   Place road_site "the Fendley road" is wilderness within country.
   Place road "the end of the Fendley road" is room within road_site outdoors.
   Place green "Fendley green" is room within fendley outdoors.
-  Place yard "the Salers' yard" is room within fendley outdoors.
   Place kitchen "the Salers' kitchen" is room within salers.
   Place bedroom "the Salers' bedroom" is room within salers.
   Place wheel_corner "the mill corner of Pelling Meadow" is room within meadow_site outdoors.
   Place culvert_corner "the culvert corner of Pelling Meadow" is room within meadow_site outdoors.
   Place elder_corner "the elder corner of Pelling Meadow" is room within meadow_site outdoors.
   Place ford "the ford on the Warsh brook" is room within brook_site outdoors.
+  // Where the two parishes are when they are at home, which is nobody's business.
+  Place homes "their own houses" is room within fendley.
   Passage coming_in "the last of the Fendley road" is road between road and green taking 10 minutes.
-  Passage saler_lane "the lane to the Salers'" is road between green and yard taking 20 minutes.
-  Passage saler_gate "the Salers' back door" is door between yard and kitchen taking 1 minute.
-  Passage saler_door "the line through the Salers' house" is door between kitchen and bedroom taking 1 minute.
-  Passage mill_lane "the mill lane" is road between yard and wheel_corner taking 20 minutes.
+  Passage saler_lane "the lane to the Salers'" is door between green and kitchen taking 20 minutes.
+  Passage saler_door "the line through the Salers' house" is door between kitchen and bedroom.
+  Passage meadow_path "the field path to Pelling Meadow" is path between green and elder_corner taking 25 minutes.
+  Passage saler_stile "the Salers' stile" is door between kitchen and elder_corner taking 15 minutes.
+  Passage mill_lane "the mill lane" is door between kitchen and wheel_corner taking 20 minutes.
   Passage race_bank "along the race" is path between wheel_corner and culvert_corner taking 10 minutes.
   Passage hedge_walk "along the hedge" is path between culvert_corner and elder_corner taking 10 minutes.
   Passage brook_path "down the brook" is path between culvert_corner and ford taking 25 minutes.
   Passage church_path "the church path to the ford" is path between green and ford taking 40 minutes.
   Passage elder_path "over the stile to the ford" is path between elder_corner and ford taking 30 minutes.
-  Discovery bounds_walk "Every seven years Fendley and Warsh walk their common boundary, each from its own end, and meet at one at the ford. At each mark a child is bumped against the stone, so that the stone will know them.".
-  Discovery tobias_dead "Tobias Undler, who was Fendley's Rememberer for fifty-one years and knew every mark of the bounds, died in March. The Beadle has the book; Tobias had the marks.".
-  Discovery tobias_last "Tobias's last words to the Rector were not to look at the stone, but at the child.".
-  Discovery stone_knows "Bumped on the churchyard cross, you felt the stone take your name and put it somewhere safe: a stone that knows a child is something a person can feel.".
-  Discovery tobias_sibba "Tobias Undler and Sibba Atery of Warsh were bumped on the Kneeler in the same hour, at seven, and have disputed the bounds with each other every seven years since.".
-  Discovery wand_swap "At every Bounds Tobias walked the last stretch alone to the ford and swapped peeled wands with Sibba Atery on the Halfway stone.".
-  Discovery wand_exists "Mabyn Undler carries a wand her grandfather peeled for Sibba Atery. She is not to give it up and not to say why.".
-  Discovery clue_garlic "Old Hob Pelling was bumped on the Kneeler as a boy and remembers wild garlic, so strong he was sick, and cold wet earth under him.".
-  Discovery clue_spire "Hester Saler was bumped on the Kneeler and remembers the church spire standing on the mill roof like a hat.".
-  Discovery clue_wheel "The Rector's own bump, on the Kneeler's old ground, as she was told it: the mill wheel felt through the stone, soft, like a chest.".
-  Discovery elder_gatepost "The stone by the elder, which the Beadle's book calls the Kneeler, has a hinge-hole drilled through its top and a groove where a gate once rubbed: it is a gatepost.".
-  Discovery old_stone_found "The Kneeler lies by the culvert, face up in the dug earth, with two children's sets of initials scratched side by side on it: T. U. and S. A.".
-  Discovery tobias_moved "Seven years ago Tobias Undler stood a gatepost by the elder and buried the real Kneeler by the culvert, forty yards inside Warsh, to put the Lady Well in Fendley.".
-  Discovery sibba_knew "Sibba Atery watched him do it from her window and has said nothing for seven years, waiting for him to tell her.".
-  Discovery lady_well "The Lady Well, an old spring-head in the culvert corner, serves nobody in Warsh, which has the brook; Fendley's own well failed the winter of the long frost.".
-  Observe elder_stone_seen at elder_corner when true "The stone by the elder is knee-high and grey, and the earth round its foot is heaped a little, as for a thing set later than the field. Through the top of it a hole as wide as a thumb has been drilled, and down one side runs a groove polished by something that swung." teaches elder_gatepost.
-  Observe elder_stone_quiet at elder_corner when bumped(party) "You lean a hand on the stone. It is cold, and has nothing to say to you. The churchyard cross knew you in the first bump. This stone is a table.".
-  Observe culvert_calls at culvert_corner when bumped(party) and not dug(party) "The back of your skull begins to ache in a place you last felt it on the churchyard cross. It aches most when you face the culvert.".
-  Observe culvert_garlic at culvert_corner when not dug(party) "A culvert carries the Lady Well's overflow out under the hedge. Wild garlic grows in the wet round its mouth so thick the whole corner smells like a cook's hands. Over the mill roof, small and exact, stands the church spire. The wheel is a long way off: you feel it more than hear it.".
-  Observe wheel_garlic at wheel_corner when true "The race runs under a plank at this corner, and wild garlic has taken the wet verge. A great barn stands between the meadow and the church; the spire does not show. The mill wheel is loud enough to shake the plank.".
-  Discovery elder_quiet "The stone by the elder does not know you, though you were bumped on the churchyard cross and knew it at once.".
-  Discovery elder_dug "The foot of the elder stone is dressed square, like a thing that was once built into a wall, and the earth round it is much newer than the earth around it.".
-  Relation bumped(group). Relation dug(group). Relation rectorKnows(group). Relation sibbaTold(group). Relation mabynTrust(group).
-  Relation atHouse(group). Relation atMeadow(group). Relation atFord(group). Relation lawOpen(group). Relation resolved(group).
-  Relation lineWell(group). Relation lineBack(group). Relation lineQuiet(group). Relation boutWon(group). Relation boutLost(group).
+
+  // The day of the Bounds: the company's own, if it comes before nine, or else the next; so that a company of a drawn
+  // world, which comes when it comes, has the whole of it, and an evening before it.
+  Relation come(group). Measure boundsDay(group).
+  Rule comes when within(party, country) and not come(party) { Assert come(party). Set boundsDay(party) to day(clock). If hour(clock) >= 9, Increase boundsDay(party) by 1. }
+  Query eve() means come(party) and day(clock) < boundsDay(party).
+  Query theDay() means come(party) and day(clock) == boundsDay(party).
+  Query late() means come(party) and (day(clock) > boundsDay(party) or theDay() and hour(clock) >= 20).
+  Relation abed(group). Relation atHouse(group). Relation atMeadow(group). Relation atFord(group). Relation atStone(group). Relation goneHome(group). Relation homeAgain(group).
+
+  Relation bumped(group). Relation dug(group). Relation dugWheel(group). Relation overBed(group). Relation waited(group). Relation turfCut(group). Relation wandGiven(group). Relation sconesDone(group).
+  Relation rectorKnows(group). Relation sibbaTold(group). Relation mabynTrust(group).
+  Relation lawOpen(group). Relation wellShouted(group). Relation backShouted(group).
+  Relation lineWell(group). Relation lineBack(group). Relation lineQuiet(group). Relation boutWon(group). Relation boutLost(group). Relation lapsed(group).
+  // Mabyn, bumped by the company's hands, or by somebody else's where it never came to the stone.
+  Relation mabynBumped(group).
+  Query resolved() means lineWell(party) or lineBack(party) or lineQuiet(party) or boutWon(party) or boutLost(party).
+  Query onKneeler() means lineWell(party) or lineBack(party) or lineQuiet(party).
+  Query over() means resolved() or lapsed(party).
+  Query free() means come(party) and not over().
   Query proved() means dug(party) or knows(party, sibba_knew).
+  Query moved() means proved() or knows(party, tobias_moved) or knows(party, stone_new).
+  Query opened() means lawOpen(party) and not over().
+  Query voices() means rectorKnows(party) and sibbaTold(party).
+  Rule dusk_lapses when late() and not over() { Assert lapsed(party). }
+
+  // Where the line runs is the player's to say, and none of the ways is led before another.
+  Situation the_line "Where the line runs between Fendley and Warsh" at ford {
+    Core line "the line at the Kneeler, which each parish draws its own way" of osmund resolved when lineWell(party) or lineBack(party) or lineQuiet(party) or boutWon(party) or boutLost(party).
+    Turn "both parishes hear where the Kneeler is" when lawOpen(party).
+    Done when over().
+  }
+
+  Discovery bounds_walk "Every seven years Fendley and Warsh walk their common boundary, each from its own end, and meet at one at the ford. Fendley goes by the Salers' house at nine and Pelling Meadow at eleven. At each mark a child is bumped against the stone, so that the stone will know them.".
+  // Where the parish has got to, which everybody in it can say: it leads whoever asks for one of them after them.
+  Discovery leg_salers "The parish of Fendley is at the Salers' house, until eleven.".
+  Discovery leg_elder "The parish of Fendley is in Pelling Meadow, by the elder, until one.".
+  Discovery leg_halfway "The parishes of Fendley and Warsh are at the ford.".
+  Initially Assert tellsWhere(bounds_walk, rector, green). Initially Assert tellsWhere(bounds_walk, osmund, green). Initially Assert tellsWhere(bounds_walk, mabyn, green).
+  Initially Assert tellsWhere(leg_salers, rector, kitchen). Initially Assert tellsWhere(leg_salers, osmund, kitchen). Initially Assert tellsWhere(leg_salers, mabyn, kitchen).
+  Initially Assert tellsWhere(leg_elder, rector, elder_corner). Initially Assert tellsWhere(leg_elder, osmund, elder_corner). Initially Assert tellsWhere(leg_elder, mabyn, elder_corner).
+  Initially Assert tellsWhere(leg_halfway, rector, ford). Initially Assert tellsWhere(leg_halfway, osmund, ford). Initially Assert tellsWhere(leg_halfway, mabyn, ford).
+  // Who keeps where, as they are told of: the widow at her house, the oldest man by the pond, and Warsh's two at the ford.
+  Initially Assert tellsWhere(bounds_walk, hester, kitchen). Initially Assert tellsWhere(bounds_walk, hob, green). Initially Assert tellsWhere(old_quarrel, sibba, ford). Initially Assert tellsWhere(granda_word, sibba, ford). Initially Assert tellsWhere(elder_dug, wat, ford).
+  Rule nine_strikes heard within country when atHouse(party) and not atMeadow(party) and not knows(party, leg_salers) says "Nine strikes from Fendley church. Forty people and a hamper come down the lane to the Salers' house, beating the hedges as they go." teaches leg_salers {}
+  Rule eleven_strikes heard within country when atMeadow(party) and not atFord(party) and not knows(party, leg_elder) says "Eleven strikes. Fendley goes down through Pelling Meadow to the elder, and opens its hamper on the grass." teaches leg_elder {}
+  Rule one_strikes heard within country when atFord(party) and not over() and not knows(party, leg_halfway) says "One strikes from two churches, not quite together, and two parishes come down to the ford." teaches leg_halfway {}
+  Discovery tobias_dead "Tobias Undler, who was Fendley's Rememberer for forty-nine years and knew every mark of the bounds, died in March. The Beadle has the book, and nobody has the marks.".
+  Discovery tobias_last "Tobias's last words to the Rector were not to look at the stone, but at the child.".
+  Discovery old_quarrel "Tobias Undler and Sibba Atery of Warsh were bumped on the Kneeler in the same hour, at seven, and disputed the bounds with each other at the ford all their lives.".
+  Discovery wand_exists "Mabyn Undler carries a wand that her grandfather peeled for Sibba Atery, and will not say the rest to anybody who does not know what a stone is like.".
+  Discovery granda_word "Tobias Undler's word to Sibba Atery, by way of his granddaughter: he moved the stone, and he would do it again.".
+  Discovery clue_garlic "Old Hob Pelling was bumped on the Kneeler as a boy, and remembers wild garlic, and cold water running under him.".
+  Discovery clue_spire "Hester Saler was bumped on the Kneeler, and remembers the church spire standing on the mill roof like a hat.".
+  Discovery clue_wheel "Osmund Tollow was bumped on the Kneeler, and remembers the mill wheel felt through the stone, soft, like a heart.".
+  Discovery elder_gatepost "The stone by the elder, which the Beadle's book calls the Kneeler, has a hinge-hole through its top and a groove where a gate once rubbed: it is a gatepost.".
+  Discovery gatepost_sold "The churchyard's east gatepost was sold to Tobias Undler for a shilling, the winter before the last Bounds.".
+  Discovery elder_dug "Under the stone by the elder the earth is newer than the earth around it, and there was a child's tin whistle in it, stamped WARSH FEAST.".
+  Discovery stone_new "Wat Atery's brother lost his whistle by the elder the winter before the last Bounds, when there was no stone there.".
+  Discovery where_known "Garlic and water underfoot, the spire on the mill roof, and the wheel far enough off to be soft: the Kneeler stood in the culvert corner of Pelling Meadow.".
+  Inference where_known from clue_garlic, clue_spire and clue_wheel "Put the three memories together" says "Garlic grows at the mill corner, but the barn hides the spire there, and the wheel shakes the plank. By the elder there is no garlic at all. All three of them are remembering the culvert corner.".
+  Discovery old_stone_found "The Kneeler lies buried in the culvert corner, with two children's letters scratched on it side by side: T. U. and S. A.".
+  Discovery tobias_moved "The winter before the last Bounds, Tobias Undler stood a gatepost by the elder and buried the real Kneeler by the culvert, forty yards off, to put the Lady Well in Fendley.".
+  Discovery sibba_knew "Sibba Atery watched Tobias move the stone, and has said nothing for seven years, waiting for him to tell her.".
+  Discovery lady_well "Fendley's own well failed the winter before the last Bounds. The Lady Well, in the culvert corner, serves nobody in Warsh, which has the brook.".
+  Entity seat_witness: fact "Sibba Atery will come to Dun Rì and say from memory where every march runs; the Ash has been buying up the parishes' books of bounds, so as to write them again.".
   Kind ud_wand "Tobias's wand" is treasure worth 1 weighing 1 described "A willow wand, peeled white and notched seven times near the grip, one notch for each Bounds its cutter had walked. It is meant for someone at the ford.".
+
+  // What there is to do. The two ways to the truth stand side by side: the child, whom Tobias told; and the stone, which
+  // those who were bumped on it remember. Nothing here says where it is before the company has put that together.
+  Query asked() means free() and knows(party, tobias_dead).
+  Query seeking() means asked() and not knows(party, tobias_moved).
+  Objective bounds_ask when free() and not abed(party) and at(rector, green) until knows(party, tobias_dead) toward green "Ask the Rector why you are wanted. She has sent out from Fendley for a stranger.".
+  Objective bounds_ask_after when free() and not abed(party) and not at(rector, green) until knows(party, tobias_dead) toward rector "Ask the Rector why you are wanted. She has sent out from Fendley for a stranger, and gone on with her parish.".
+  Objective bounds_scones when free() and eve() and proved() and hour(clock) < 21 until sconesDone(party) or hour(clock) >= 21 toward kitchen "Help Hester Saler with the scones. Fendley walks its Bounds in the morning, and she has a spare bed.".
+  Objective bounds_bed when abed(party) or free() and eve() and sconesDone(party) until theDay() and hour(clock) >= 6 toward kitchen "Take a bed at the Salers' house. Fendley walks its Bounds in the morning.".
+  Objective child_last when asked() until knows(party, tobias_last) toward rector "Ask the Rector for Tobias's last words. He knew where every stone stood, and told nobody.".
+  Objective child_wands when asked() and knows(party, tobias_last) until knows(party, wand_exists) toward mabyn "Ask Mabyn Undler about her two wands. Her grandfather said to look at the child.".
+  Objective child_cross when asked() and knows(party, wand_exists) and (at(osmund, green) or at(osmund, ford)) until bumped(party) toward osmund "Have Osmund Tollow bump you. Mabyn will not say the rest to anyone who does not know what it is like.".
+  Objective child_tell when asked() and knows(party, wand_exists) and bumped(party) until mabynTrust(party) toward mabyn "Tell Mabyn how it was to be bumped.".
+  Objective child_hear when asked() and mabynTrust(party) until knows(party, granda_word) toward mabyn "Ask Mabyn what her grandfather said. You know now what it is like.".
+  Objective child_carry when asked() and knows(party, granda_word) and not sibbaTold(party) until wandGiven(party) toward mabyn "Ask Mabyn for the wand. She cannot say the word that goes with it to a lady with a knife.".
+  Objective child_give when free() and holding(party, ud_wand) until sibbaTold(party) toward sibba "Give Sibba Atery the wand and the word. Tobias Undler left them for her, and she sits at the ford.".
+  Objective stone_hob when seeking() until knows(party, clue_garlic) or knows(party, tobias_moved) toward hob "Ask Hob Pelling about his own bump. He is the oldest man in Fendley, and it was on the Kneeler.".
+  Objective stone_hester when seeking() and knows(party, clue_garlic) until knows(party, clue_spire) or knows(party, tobias_moved) toward hester "Ask Hester Saler about her own bump. It was on the Kneeler too, and she lives down the lane.".
+  Objective stone_osmund when seeking() and knows(party, clue_spire) until knows(party, clue_wheel) or knows(party, tobias_moved) toward osmund "Ask Osmund Tollow about his own bump. He has the book by heart, and it does not say.".
+  Objective stone_elder when seeking() and knows(party, clue_wheel) until knows(party, elder_gatepost) or knows(party, tobias_moved) toward elder_corner "See whether the stone by the elder fits. Three people remember the Kneeler, by garlic, by the spire and by the wheel.".
+  Objective stone_put when seeking() and knows(party, clue_garlic) and knows(party, clue_spire) and knows(party, clue_wheel) and knows(party, elder_gatepost) until knows(party, where_known) or knows(party, tobias_moved) toward elder_corner "Put the three memories together. The stone by the elder fits none of them.".
+  Objective stone_dig when seeking() and knows(party, where_known) until dug(party) or knows(party, tobias_moved) toward culvert_corner "Go and dig in the culvert corner. All three memories of the Kneeler meet there.".
+  Objective told_elder when asked() and knows(party, tobias_moved) until knows(party, elder_gatepost) toward elder_corner "Look at the stone by the elder. Tobias Undler put it there, in the Kneeler's place.".
+  Objective told_rector when asked() and knows(party, elder_gatepost) until knows(party, gatepost_sold) toward rector "Tell the Rector that it is a gatepost. The stone by the elder has a hinge-hole in it.".
+  Objective told_moved when asked() and knows(party, gatepost_sold) and moved() until rectorKnows(party) toward rector "Tell the Rector that the stone was moved. She will not say it at the ford on a hole in a stone.".
+  Objective told_wat when asked() and knows(party, elder_dug) until knows(party, stone_new) toward wat "Show Wat Atery the tin whistle. It lay under the stone by the elder, and it is Warsh's. He is at the ford.".
+  Objective told_sibba when asked() and knows(party, elder_gatepost) and knows(party, old_quarrel) and not holding(party, ud_wand) until knows(party, sibba_knew) toward sibba "Ask Sibba Atery if that is the Kneeler, by the elder. She has disputed it all her life.".
+  Objective ford_wait when asked() and theDay() and moved() and (rectorKnows(party) or hour(clock) >= 12) until atFord(party) toward ford "Be at the ford at one. Fendley and Warsh meet there.".
+  Objective ford_line when atFord(party) and not over() and (proved() or sibbaTold(party) or hour(clock) >= 18) until over() toward ford "Settle where the line runs, before dusk. Both parishes are at the ford.".
+  Objective ford_dusk when lineQuiet(party) and not atStone(party) until atStone(party) toward culvert_corner "Be at the culvert corner at dusk. Sibba Atery will bring a spade.".
+  Objective ford_mabyn when onKneeler() and atStone(party) until mabynBumped(party) toward culvert_corner "Go and bump Mabyn on the Kneeler, in the culvert corner.".
+  Objective ford_elder when boutWon(party) or boutLost(party) until mabynBumped(party) toward elder_corner "Go and bump Mabyn on the elder stone.".
+
+  Milestone bm_cross "was bumped on a stone of the Bounds" worth 20 when bumped(party).
+  Milestone bm_mabyn "was told what Tobias Undler said to his granddaughter" worth 60 when knows(party, granda_word).
+  Milestone bm_dug "uncovered the buried Kneeler" worth 60 when dug(party).
+  Milestone bm_sibba "gave Sibba Atery the wand and the word" worth 80 when sibbaTold(party).
+  Milestone bm_line "settled the line at the ford" worth 100 when resolved().
 }

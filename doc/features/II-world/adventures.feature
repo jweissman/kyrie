@@ -984,6 +984,11 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into crowle by its sign on the green
 
+  Scenario: leads a life from the first town into bounds by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into bounds by its sign on the green
+
   Scenario: the hill is kept: two remember, Eluned reads the name, the valley answers
     Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is kept: two remember, Eluned reads the name, the valley answers
@@ -1276,6 +1281,58 @@ Feature: Adventures and their endings
     Spec: data/adventures/crowle/specs/egg.kyr
     Test: a proxy at Gaunt is paid to walk for the cock, and he does not burn
 
+  Scenario: nobody settles it by dark, and the Bounds are seven years off
+    Spec: data/adventures/bounds/specs/after.kyr
+    Test: nobody settles it by dark, and the Bounds are seven years off
+
+  Scenario: Mabyn is bumped by dark whether the company comes to the stone or not, and shows it the place next morning
+    Spec: data/adventures/bounds/specs/after.kyr
+    Test: Mabyn is bumped by dark whether the company comes to the stone or not, and shows it the place next morning
+
+  Scenario: Sibba Atery, given the word that was left for her, will say every march from memory at Dun Rì
+    Spec: data/adventures/bounds/specs/after.kyr
+    Test: Sibba Atery, given the word that was left for her, will say every march from memory at Dun Rì
+
+  Scenario: asked by somebody who has been bumped, Mabyn tells, and with two to speak for it the well is made the mark
+    Spec: data/adventures/bounds/specs/line.kyr
+    Test: asked by somebody who has been bumped, Mabyn tells, and with two to speak for it the well is made the mark
+
+  Scenario: three grown people's memories meet at one corner, and the stone dug up there is given back the line
+    Spec: data/adventures/bounds/specs/line.kyr
+    Test: three grown people's memories meet at one corner, and the stone dug up there is given back the line
+
+  Scenario: Sibba Atery leaves it as it is, and Mabyn is bumped at dusk on the stone that nobody was told of
+    Spec: data/adventures/bounds/specs/line.kyr
+    Test: Sibba Atery leaves it as it is, and Mabyn is bumped at dusk on the stone that nobody was told of
+
+  Scenario: a stranger shouted down at the ford is not heard again until the Rector and Sibba will speak for it
+    Spec: data/adventures/bounds/specs/line.kyr
+    Test: a stranger shouted down at the ford is not heard again until the Rector and Sibba will speak for it
+
+  Scenario: won in the brook, the line stays at a gatepost, and Mabyn is bumped on a stone that does not know her
+    Spec: data/adventures/bounds/specs/line.kyr
+    Test: won in the brook, the line stays at a gatepost, and Mabyn is bumped on a stone that does not know her
+
+  Scenario: lost in the brook, the line goes where Warsh wills it
+    Spec: data/adventures/bounds/specs/line.kyr
+    Test: lost in the brook, the line goes where Warsh wills it
+
+  Scenario: a whistle under the stone by the elder says when the stone was put there, and to whom it belongs
+    Spec: data/adventures/bounds/specs/line.kyr
+    Test: a whistle under the stone by the elder says when the stone was put there, and to whom it belongs
+
+  Scenario: garlic grows at the mill corner too, and there is no stone under it
+    Spec: data/adventures/bounds/specs/line.kyr
+    Test: garlic grows at the mill corner too, and there is no stone under it
+
+  Scenario: a company that missed the Cross may be bumped in the ford itself
+    Spec: data/adventures/bounds/specs/line.kyr
+    Test: a company that missed the Cross may be bumped in the ford itself
+
+  Scenario: one of all the parish takes off their boots to cross Hester Saler's bed, and she does not forget it
+    Spec: data/adventures/bounds/specs/line.kyr
+    Test: one of all the parish takes off their boots to cross Hester Saler's bed, and she does not forget it
+
   Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
     Spec: test/adventures-played-census-1.test.ts
     In: every adventure played from its lead (1 of 4)
@@ -1496,6 +1553,25 @@ Feature: Adventures and their endings
       or the chick met, before the others; an egg given to the toad may be taken out again; a chick carried off is kept
       at the well-house; the morning after, the Examiner has gone and Crowle has its hours, or a burnt post
     How: the hiding place first (`Initially Set … to (1d3).` and a Query), then a word at Gaunt
+    When: M22-beta, World
+
+  @OR-12250 @P3 @requirement
+  Scenario: The Bumping at Fendley's thin parts: nothing of it differs from world to world, the brook is one throw, and next Sunday is only told
+    Wanted: The Bumping at Fendley's thin parts. Where the Kneeler lies, and what three grown people remember of it, are
+      the same in every world; the corner could be drawn, as A Move at Drumble's stone is, and the memories with it. The
+      bout in the brook is one throw of the dice, and Bram Oxley is not fought by the game's own rules. None of the
+      callings has a way of its own in it. What came of the line is met afterward in what seven people say, and in the
+      country behind; the child with the bucket who asks for the water on the Sunday after is told in an ending and
+      cannot be stood beside. It has no painting of its own: its places are shown by kind. Its pages have not been
+      looked at at 1280 and 390, and no person has played it | its friction.md (75e49df10f, adventure/bounds),
+      integrated 26 December
+    Status: open (26 Dec): mended at integration: it was in no country, and is a province now, east, in hills, led to from
+      the first town by a peeled wand and its card; its day is the company's own, with an evening before it for one that
+      comes late; two ways to the truth are led side by side, the child's and the three memories'; Mabyn is bumped by the
+      player's hand, on the stone the player settled on; a way of settling the line that is shouted down is shut until
+      the Rector and Sibba Atery will speak for it; Wat Atery is met, and says when the stone by the elder was put there
+    How: the corner drawn with the seed and each memory written for all three; the bout as a fight to a wetting; a
+      Sunday at the ford a week after e_back
     When: M22-beta, World
 
   @OR-11309 @P2 @requirement

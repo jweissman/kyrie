@@ -2485,6 +2485,64 @@
     "about": "the bill on the egg-crate",
     "says": "'Crowle eggs,' says {who}. 'They keep their hours by a cock up there in the west hills, and he has laid. An Examiner has gone up to try the egg, and he may burn the bird for it.'"
    }
+  },
+  {
+   "id": "bounds",
+   "province": true,
+   "late": true,
+   "bundle": "bounds/placed.json",
+   "entry": "road",
+   "marker": "sibba",
+   "eponym": true,
+   "side": "east",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "fell",
+    "heath"
+   ],
+   "name": "the Fendley marches",
+   "topic": "Fendley, where they bump a child against every boundary stone, so that the stone will know them",
+   "terrain": "hills",
+   "rumour": "'East in the hills there is Fendley,' says {keeper}. 'They walk their bounds against Warsh every seven years, and bump a child on every stone, so that the stone will know them. The man who knew the stones died in March.' {keeper} shrugs. 'Sibba Atery knows Warsh's. The succession is open at Dun Rì, and the Ash has been at her for the book.'",
+   "heard": "East in the hills lie Fendley and Warsh, which walk their common boundary every seven years, and bump a child against each stone so that the stone will know them. The man who knew the stones is dead. The Rì's succession is open, and the Ash is buying up the parishes' books of bounds.",
+   "skyline": "two church towers a mile apart with a line of hedge between them, and a white rag on every gatepost",
+   "far": "two parishes bump their children against the boundary stones, so that the stones will know them",
+   "after": {
+    "talk": "The carters in from Fendley say the line runs through the middle of a well now, and both parishes drink from it, one on each side.",
+    "told": "{keeper} hears you out about the well, and the man who moved a stone for it by night. 'With a barrow,' {keeper} says. 'At his age.' {keeper} draws a cup of water, and looks at it before drinking.",
+    "by": {
+     "asked": {
+      "talk": "The carters in from Fendley say a girl goes down to the brook there every Sunday with a bucket, and asks Warsh for the water. So far they have always said yes.",
+      "told": "{keeper} hears you out about the girl and the bucket. 'Every week?' {keeper} asks. You say that it is every week. 'I would sooner dig,' says {keeper}, and then, after a while, 'No. I would not.'"
+     },
+     "quiet": {
+      "talk": "The carters in from Fendley say the Bounds were walked there and nobody disputed anything. The old men are quite put out about it.",
+      "told": "{keeper} hears you out about the Bounds. 'So the stones were all where they should be,' {keeper} says. You say that everybody was very satisfied. {keeper} looks at you a little longer than that deserves."
+     },
+     "brook": {
+      "talk": "The carters in from Fendley say the line there was settled by two people in a brook, and one of them was a stranger.",
+      "told": "{keeper} hears you out about the brook. 'And the child?' {keeper} asks. You say that she was bumped on a stone that did not know her. {keeper} puts a cloth round the next cup, and dries it for some time."
+     },
+     "lapsed": {
+      "talk": "The carters in from Fendley say the Bounds were never finished. It got dark, and both sides went home.",
+      "told": "{keeper} hears you out about Fendley. 'Then when is the next?' {keeper} asks. You say that it is in seven years. {keeper} works out on the bar, with a finger, how old everybody will be."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A fresh-peeled white wand stands on {heart}, with a card tied to it. A STRANGER IS WANTED AT FENDLEY, it says, WHO CAN FOLLOW A MAP. ASK FOR THE RECTOR.",
+    "ask": "innkeeper",
+    "about": "the peeled wand",
+    "says": "'Fendley walks its bounds against Warsh,' says {who}. 'They bump a child on every stone, so that it knows them. The man who knew the stones died in March, and the Rector wants a stranger who will take no side.'"
+   }
   }
  ]
 }

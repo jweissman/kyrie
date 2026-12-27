@@ -1,0 +1,74 @@
+// Where the Kneeler is, how a company comes to know it, and each way the line may be settled at the ford.
+Module bounds_line "The Bumping at Fendley, the line" {
+  Spec well "asked by somebody who has been bumped, Mabyn tells, and with two to speak for it the well is made the mark" seed a from arrive {
+    Expect no choice "Ask Mabyn what her granda said".
+    Play asked, child.
+    Expect holding(party, ud_wand) and knows(party, tobias_moved) and not dug(party).
+    Play ">elder_corner", give.
+    Expect sibbaTold(party) and not holding(party, ud_wand).
+    Play ford, rector, "Say where the Kneeler is buried", "Propose the well as the mark".
+    Expect lineWell(party) and not mabynBumped(party).
+    Play ">culvert_corner".
+    Mark page.
+    Play "Bump Mabyn on the Kneeler".
+    Expect reached(e_well).
+    Expect told since "It's got me".
+  }
+
+  Spec back "three grown people's memories meet at one corner, and the stone dug up there is given back the line" seed a from arrive {
+    Play asked, stone.
+    Expect dug(party) and not knows(party, granda_word) and not mabynTrust(party).
+    Play ford, rector, "Say where the Kneeler is buried", "Give the line back to the stone", ">culvert_corner", "Bump Mabyn on the Kneeler".
+    Expect reached(e_back).
+  }
+
+  Spec quiet "Sibba Atery leaves it as it is, and Mabyn is bumped at dusk on the stone that nobody was told of" seed a from arrive {
+    Play asked, child, give, ford, "Ask Sibba to leave it as it is", ">culvert_corner".
+    Expect no choice "Bump Mabyn".
+    Play "Cut the turf, and wait for dusk", "Bump Mabyn on the Kneeler".
+    Expect reached(e_quiet) and not lawOpen(party) and hour(clock) == 18.
+  }
+
+  Spec shouted "a stranger shouted down at the ford is not heard again until the Rector and Sibba will speak for it" seed a from arrive {
+    Roll fail.
+    Play asked, stone, ford, "Say where the Kneeler is buried", "Propose the well as the mark".
+    Expect wellShouted(party) and not over().
+    Expect no choice "Propose the well as the mark".
+    Play rector, "Give the line back to the stone".
+    Expect lineBack(party).
+  }
+
+  Spec won "won in the brook, the line stays at a gatepost, and Mabyn is bumped on a stone that does not know her" seed a from arrive {
+    Roll pass.
+    Play asked, ford, "Fight Bram Oxley in the brook", ">elder_corner", "Bump Mabyn on the elder stone".
+    Expect reached(e_brook_won) and not reached(e_brook_lost).
+  }
+
+  Spec lost "lost in the brook, the line goes where Warsh wills it" seed a from arrive {
+    Roll fail.
+    Play asked, ford, "Fight Bram Oxley in the brook", ">elder_corner", "Bump Mabyn on the elder stone".
+    Expect reached(e_brook_lost).
+  }
+
+  Spec whistle "a whistle under the stone by the elder says when the stone was put there, and to whom it belongs" seed a from arrive {
+    Play asked, ">elder_corner", "Dig by the elder stone", ">ford", "Show Wat the tin whistle", ford, rector.
+    Expect rectorKnows(party) and not proved().
+    Expect no choice "Say where the Kneeler is buried".
+  }
+
+  Spec decoy "garlic grows at the mill corner too, and there is no stone under it" seed a from arrive {
+    Play asked, ">wheel_corner", "Dig by the mill plank".
+    Expect dugWheel(party) and not proved().
+  }
+
+  Spec halfway "a company that missed the Cross may be bumped in the ford itself" seed a from arrive {
+    Play asked, "Ask Mabyn about the two wands", ford, "Have Osmund bump you on Halfway", "Tell Mabyn how it was for you".
+    Expect mabynTrust(party).
+  }
+
+  Spec boots "one of all the parish takes off their boots to cross Hester Saler's bed, and she does not forget it" seed a from arrive {
+    Expect no choice "Cross the bed".
+    Play asked, ">bedroom", "=until atHouse(party)", "Cross the bed with your boots off", ">kitchen", "Talk to Hester".
+    Expect told "It's you with the socks".
+  }
+}

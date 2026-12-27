@@ -2,14 +2,11 @@
   "version": 1,
   "source": [
     "site.scene",
+    "walk.scene",
     "site.kyr",
     "folk.scene",
-    "folk.kyr",
     "meadow.scene",
-    "walk.scene",
-    "walk.kyr",
     "ford.scene",
-    "ford.kyr",
     "company.kyr"
   ],
   "rules": [
