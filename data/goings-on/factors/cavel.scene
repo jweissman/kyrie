@@ -20,11 +20,10 @@ CAVEL. The factor weighs such pieces and asks nothing. I ask.
 CAVEL. Along the priory way, toward Bell Landing. A novice came by barefoot last winter, asking after them: Mara Venn. She wants a witness to what was lent.
 *He writes one word on the back of the rubbing: RETURN.*
 (learn bell_road)
-> [id cavel_return] [once only] [when knows(actor, bell_road) and not knows(actor, cavel_returns) and not knows(actor, cavel_keeps)] Tell Cavel to go with you to Bell Landing and answer Mara Venn
-CAVEL. I left the priory rather than be its witness. I could be one now.
-*He folds the press carefully, though he does not set it out for sale.*
-CAVEL. Ask me by the gate. If I can still say it there, I will say it.
-(learn cavel_returns)
+> [id cavel_return] [once only] [when knows(actor, bell_road) and not knows(actor, cavel_returns) and not knows(actor, cavel_keeps)] Tell Cavel to go to Bell Landing and answer Mara Venn
+CAVEL. I left the priory rather than be its witness. I could be one now. If I can still say it there, I will say it.
+*He folds the press, puts it under his arm, and goes out to the road.*
+(learn cavel_returns) (Cavel is brought to gone)
 > [id cavel_keep] [once only] [when knows(actor, bell_road) and not knows(actor, cavel_returns) and not knows(actor, cavel_keeps)] Ask Cavel to keep copying the marks and let Mara go without him
 CAVEL. A coward's work, perhaps. But if the pieces are lost, somebody will still have the marks.
 *He turns the wet sheet toward the next dry page.*

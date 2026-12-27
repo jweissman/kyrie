@@ -59,8 +59,11 @@ describe('the factor who buys old bronze', () => {
     await GeneratedWorld.travel(s, `${town}_taproom`);
     await World.choose(s, /Ask Brother Cavel what the rubbing came off/);
     await World.choose(s, /Ask Cavel where the pieces went/);
-    await World.choose(s, /Tell Cavel to go with you to Bell Landing/);
+    await World.choose(s, /Tell Cavel to go to Bell Landing/);
     expect(World.holds(s, 'knows', 'party', 'factors__cavel_returns')).toBe(true);
+    // And he goes himself: he had said that he would, and stayed at his table for good (OR-12144).
+    expect(World.holds(s, 'at', 'factors__cavel', `region__${town}_taproom`)).toBe(false);
+    expect(PlayerView.choices(s.campaign).filter(x => /Cavel/.test(x.choice.name))).toEqual([]);
     await GeneratedWorld.travel(s, 'gate_borrowedbell');
     await frontier.expand(s.campaign);
     expect(s.campaign.module.entities.some(e => e.id === 'factors__cavel')).toBe(true);
