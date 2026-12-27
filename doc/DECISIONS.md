@@ -2878,6 +2878,18 @@ The world gate counted the bands that cost a first-level company under a tenth o
 
 Source: the lead, on OR-12301 (fights-1226). Adds to: DR-441. Capability: VI-platform/testing.feature. Rows: OR-12301, OR-12302.
 
+### DR-487 · Whoever is of the company is one of the sitters, and one of each calling can be hired where a life begins · 2026-12-27 · active
+
+The owner: "player characters and recruitable party member portraits _must_ be drawn from sitters so that we can compose the party cleanly in combat and backstage scenes. It would also be nice to make sure there's a recruitable character of each class in the starting town." The sitters (DR-379) are cut out of true black by one hand at one distance, so any four of them stand together; the older portraits of player characters each bring a ground and a distance of their own. The lead's calls, each of which can be taken back:
+
+- **One face for one person.** Who is made at creation, who is hired and who joins is painted as a sitter of their calling, their sex and their years: in the talk where they are asked, on the company's page, in the fight and at the fire alike. No two of a company share one, and nobody else in the world wears one of theirs.
+- **A calling with nobody left to sit for it takes the nearest who is left,** never a portrait of another make.
+- **A people nobody has sat for is not offered.** Every sitter is human. The peoples a life is made of, and whoever a drawn country has for hire, are those with sitters; the others are met as before. An adventure's own companion of another people still comes along, in the portrait they have, its edge let go into the company's ground, until one of theirs sits.
+- **The company is one picture.** The fight, the company's page and the camp draw its people on one ground, in one light, side by side.
+- **One of each calling where a life begins.** Each of the eight callings that go adventuring has somebody in the first town who would come, counted first among those already there, each found where such a one would be, and none of them said on the town's first page.
+
+Source: asks/2026-12-27-the-company-from-the-sitters.md. Adds to: DR-379, DR-482. Capability: IV-experience/paintings.feature, I-play/companions.feature. Rows: OR-12616, OR-12617, OR-12618, OR-12619.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

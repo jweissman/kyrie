@@ -404,6 +404,12 @@ Feature: Companions and hirelings
     Status: open (25 Dec)
     When: M22-gamma, Game
 
+  @OR-12618 @P1 @requirement
+  Scenario: Somebody of each calling can be hired in the town a life begins in
+    Wanted: "It would also be nice to make sure there's a recruitable character of each class in the starting town." Acceptance: over ten worlds the first town has at least one who would come along of each of the eight callings that go adventuring, those already there counted first, each a human a sitter is painted for, found where such a one would be and with a reason of their own; the town's first page says no more than it did, and what each asks is within what a first errand pays | the owner, 27 December (asks/2026-12-27-the-company-from-the-sitters.md, DR-487)
+    Status: open (27 Dec)
+    When: M22-beta, World
+
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way
     Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits

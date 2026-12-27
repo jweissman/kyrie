@@ -372,6 +372,25 @@ Feature: Paintings and portraits
     Status: open (26 Nov): a list, after OR-1093's census, for the owner to commission from
     When: M22-beta, World
 
+  @OR-12616 @P1 @requirement
+  Scenario: Whoever is of the company is painted as one of the sitters
+    Wanted: "Player characters and recruitable party member portraits must be drawn from sitters." Acceptance: whoever is made at creation, hired or met as one who would come is painted as a sitter of their calling, sex and years, the same face in the talk, on the sheet, in the fight and at the camp; no two of a company share one, and nobody else of the world wears one of theirs; no human of a company is ever drawn in a portrait of another make | the owner, 27 December (asks/2026-12-27-the-company-from-the-sitters.md, DR-487)
+    Status: open (27 Dec)
+    How: the callings each sitter may stand for are written in the likeness record by looking at them; the census of callings by sex and years says what is thin, for the owner's next plates (OR-1096)
+    When: M22-beta, Game
+
+  @OR-12617 @P1 @requirement
+  Scenario: The company stands together as one picture, in the fight, on its own page and at the camp
+    Wanted: "So that we can compose the party cleanly in combat and backstage scenes." Acceptance: a company of one to six is drawn as cut figures on one ground, in one light and at one distance, side by side, in the fight, on the company's page and at the camp, in both dresses, at 1280 and at 390; each one's name, hurts and readiness stay theirs and readable; nothing stands over the words | the owner, 27 December (asks/2026-12-27-the-company-from-the-sitters.md, DR-487)
+    Status: open (27 Dec)
+    When: M22-beta, Game
+
+  @OR-12619 @P2 @requirement
+  Scenario: The face a life sets out with is chosen among those who fit it
+    Wanted: At creation the life's face is one of the sitters who fit its calling and how it presents, and the player may take another of them before setting out. Acceptance: the face shown is the one that sets out; another is taken by one press, with no page of its own; the choice is kept with the life | the lead, on DR-487 (asks/2026-12-27-the-company-from-the-sitters.md)
+    Status: open (27 Dec)
+    When: M22-beta, Game
+
   @OR-6083 @P3 @direction
   Scenario: Glyphs for the major perks, and spells drawn by sub-school
     Wanted: Glyphs for the major perks, and spells drawn by sub-school: every major perk a glyph unique among the
