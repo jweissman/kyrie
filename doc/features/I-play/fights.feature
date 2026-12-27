@@ -1275,6 +1275,46 @@ Feature: Fights that cost
       left, and combat's on the rhs)", asks/2026-12-25-fight-cards.md, DR-425); the trial is lookbook/sides.html, both
       dresses of both pages at a desk's width, and the game is as it was until the owner has chosen from it
 
+  @OR-12540 @P1 @requirement
+  Scenario: A rehearsal is the fight itself, and nothing is lost by losing it
+    Wanted: "The rehearsal was intended to be identical to the combat experience, just without consequences for losing --
+      it shouldn't be a separate simulator environment." Acceptance: a foe met or heard of is chosen, and the fight opens on
+      its own threshold, with the same page, hand, clock, orders, flight and end as a fight in the world, in both dresses and
+      in the terminal; the campaign is the same before and after, byte for byte, won, lost or fled, but for the dream's
+      lesson; the end offers it again, another opponent, or the way back; the rehearsal's own page and its timer are gone |
+      the owner, 27 December (asks/2026-12-27-combat-screen-and-rehearsal.md, DR-482)
+    How: the mirror glass hands CompanyMirror's battle to the ordinary controller already (Campaign.carried, reflection)
+    Status: open (27 Dec)
+    When: M22-beta, Game
+
+  @OR-12541 @P1 @requirement
+  Scenario: The foes are the picture of a fight's page, from its threshold to its end
+    Wanted: "Somehow lost a lot of what made it interesting as a screen." Acceptance: at 1280 by 800 and at 1920 by 1440
+      each of three foes stands at least a sixth of the screen's height with its picture from head to foot, one alone or two
+      stand larger, six are whole in view, and the threshold pictures who stands there; on a phone the pictures lead the
+      page and the hand's four rows stay whole | the owner, 27 December (asks/2026-12-27-combat-screen-and-rehearsal.md,
+      DR-482; asks/2026-12-23-fight-threshold-active-time.md, "approximately 1/5-1/6 the height of the screen")
+    Status: open (27 Dec)
+    When: M22-beta, Game
+
+  @OR-12542 @P1 @requirement
+  Scenario: A fight's page says each thing once, and never in the engine's words
+    Wanted: The one acting is named in the banner, on their card, in the order and over the rows, two of them with the same
+      picture, and the page says "Time held", "Beat 0" and "Skirmisher". Acceptance: no banner; whose blow falls next is
+      marked on that foe's own card; how near each is to acting is a bar that fills; no beat, role or "active time" is
+      printed in either dress | the owner, 27 December (asks/2026-12-27-combat-screen-and-rehearsal.md, DR-482)
+    Status: open (27 Dec)
+    When: M22-beta, Game
+
+  @OR-12543 @P1 @requirement
+  Scenario: A fight's telling takes the room its lines fill
+    Wanted: The largest thing on a fight's page is a black log with two lines in it. Acceptance: at a desk's width the
+      telling stands at the left, over the hand, as tall as what it holds up to the room there is, its newest blow large;
+      the whole fight a touch away; no empty panel at any round | the owner, 27 December
+      (asks/2026-12-27-combat-screen-and-rehearsal.md, DR-482)
+    Status: open (27 Dec)
+    When: M22-beta, Game
+
   @OR-11600 @P2 @requirement
   Scenario: A rehearsal: the same fights fought by the company as it is set up, and nothing of the campaign touched
     Wanted: Rehearsal is backstage and exclusively automatic: opponents chosen from every creature there is, wherever they are, the company's gear, abilities and roles set beforehand, one fight or many run by the ordinary rules, and no command given in it, not even to the one who plays. It takes no hour, spends nothing, gives no experience, moves no draw of the campaign's, and nothing seen in it is known to the character. Acceptance: one member's gear or role changed, the same set of fights fought again, the difference in how the company did shown, and the campaign's state the same before and after, byte for byte. It serves headless balancing first | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §1)

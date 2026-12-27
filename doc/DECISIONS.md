@@ -2386,6 +2386,8 @@ Source: asks/2026-12-25-books-and-backstage.md. Adds to: DR-221, DR-289, DR-377,
 
 ### DR-441 · Gather the company and rehearse its orders · 2026-12-25 · active
 
+(That a rehearsal is automatic and takes no command is superseded by DR-482.)
+
 The party can sit together for a group portrait. Transparent sittings share a ground and other likenesses have their
 own frames. Rehearsal puts copies of the company against a foe they have met or heard about. Their doubles first
 answer a standing glass, and victory there admits them to rehearsal. A first completed rehearsal against each kind
@@ -2815,6 +2817,21 @@ The experience gate had held the distinct verbs the rows offer over four first h
 The lead's call, which can be taken back: the count over all the pages held again at a bar set on the game as it is, with its reason.
 
 Source: OR-12350 (the reading, night-1227). Adds to: DR-226, DR-267. Capability: IV-experience/openings.feature. Rows: OR-12350, OR-8559.
+
+### DR-482 · The foes are the picture of a fight's page, and a rehearsal is that same fight with nothing lost by losing · 2026-12-27 · active
+
+Combat "really seems to not be as engaging now at all and somehow lost a lot of what made it interesting as a screen"; "the rehearsal was intended to be _identical_ to the combat experience, just without consequences for losing -- it shouldn't be a separate simulator environment". The lead's calls, each of which can be taken back:
+
+- **The foes hold the page's right half from the head to the foot,** each a fifth or a sixth of the screen's height as was asked on 23 December, and one or two alone larger still. They are pictured at the threshold too.
+- **The company, the telling and the hand hold the left,** in that order down the page: who fights for you, what just happened, what you can do. The banner of active time goes. What it told that nothing else did, whose blow falls next, is on that foe's card.
+- **The telling takes the room its lines fill,** and the whole fight stays a touch away. No panel stands empty.
+- **The clock is seen, not named.** How near each one is to acting is a bar on their card that fills; no page says a beat's number or a role's name.
+- **A meter of health is still drawn on the hurt alone, in oxblood** (DR-422, the owner's words); in a fight it is drawn large enough to be watched.
+- **A rehearsal is the fight's own page:** the threshold, the hand, the clock, orders, flight and the end, on copies of the company and of a foe they have met or heard of. No page is made for it. Won, lost or fled, nothing of it reaches the world but the dream's lesson, which the owner asked for. The page says it is a rehearsal, and its end offers it again, another opponent, or the way back.
+
+This takes back from DR-441, and from DR-431 before it, that a rehearsal is automatic and takes no command. The trade: trying a build by many fights at once is no longer promised to a player; it stays an instrument of the workshop (Yard.read), and OR-11600 keeps what is left of it.
+
+Source: asks/2026-12-27-combat-screen-and-rehearsal.md. Adds to: DR-378, DR-397, DR-425. Supersedes in part: DR-441, DR-431. Capability: I-play/fights.feature. Rows: OR-12540, OR-12541, OR-12542, OR-12543.
 
 ## Done
 
