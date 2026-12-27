@@ -366,9 +366,9 @@
   }
   Item mint_light "the carter’s wand of First Light" is wand_of_first_light nowhere.
   Observe mint_gift at {t}_green when at(mint_light, {t}_green) "A silver wand lies by the well.".
-  Observe mint_warning at mint_stone as fixture when not mint_alarm() "The Mint of the Dead. Turn back, if you are fewer than four or below the tenth level. Go in, and Orra’s troops march on {town} in six hours.".
-  Observe mint_cart at mint_stone when not mint_freed() "A cart lies on its side. Senn holds down a struggling corpse. ‘It’s my father, the carter,’ she says. ‘They have his face on a penny in there. Put it in the stone king’s mouth!’" teaches mint_debt.
-  Observe mint_law at mint_stone as sign when not mint_alarm() "Once an hour a dog of bones comes up the road, and looks at its own face on a penny.".
+  Observe mint_warning at mint_stone as fixture when not mint_alarm() "Go into the Mint of the Dead, and Orra’s troops march on {town} in six hours. Turn back, if you are fewer than four or below the tenth level.".
+  Observe mint_cart at mint_stone when not mint_freed() "Senn holds down a struggling corpse. ‘It’s my father, the carter,’ she says. ‘They have his face on a penny in there. Put it in the stone king’s mouth!’" teaches mint_debt.
+  Observe mint_law at mint_stone as sign when not mint_alarm() "A penny nailed to the signpost has a dog’s face on it. Paws of bare bone have circled it.".
   Relation mint_freed(). Relation mint_burial().
   Action mint_erase "Roll the carter’s penny into the king’s mouth" at mint_6 {
     Requires mint_1_solved() and mint_6_solved() and not mint_freed().
@@ -401,7 +401,7 @@
   Person mint_hounds "the hounds" at mint_3 { Role "two officers in dog masks". Species mummy. Numbers 2. Level 10. Temperament savage. }
   Person mint_hawks "the hawks" at mint_3 { Role "two feathered officers". Species mummy. Numbers 2. Level 10. Temperament savage. }
   Relation mint_west(). Relation mint_east(). Measure mint_toll(group).
-  Observe mint_posts at mint_2 when true "Two pay chutes lead to the hall of six. A note says, ‘Hounds to the west vault, then hawks to the east. Pay the hawks first and the hounds are shut in the hall.’".
+  Observe mint_posts at mint_2 when true "A note by the pay chutes says, ‘Hounds to the west vault first, then hawks to the east.’ Under it, ‘Paying the hawks first shuts the hounds in the hall of six.’".
   Action mint_dogs "Send the hounds’ pay to the west vault" at mint_2 {
     Requires not mint_west() and not mint_east().
     Time 1.
@@ -433,7 +433,7 @@
     On success { Assert mint_beacons(). }
     Result "Another fire answers down the road. {town} is warned. The dead will march on {other} instead.".
   }
-  Observe mint_orders_seen at mint_1 as sign when mint_orders() "Orders hang by the door: ‘March on {town}: {first} in six hours, {second} in twelve, the winter widows in twenty-four. If its beacons are lit, or it is taken already, march on {other}.’".
+  Observe mint_orders_seen at mint_1 as sign when mint_orders() "Orders by the door: ‘Send {first} to {town} in six hours, {second} in twelve, the winter widows in twenty-four. If its beacons are lit or it has fallen, turn on {other}.’".
   Observe mint_counter at mint_2 when mint_orders() "Chalked on the wall: ‘Guard the test die. Without its seal no order goes out.’".
   Observe mint_stopped at {t}_green when mint_alarm() and not mint_orders() "No more of the dead are coming out of the Mint. Those already on the road are still coming.".
   Observe mint_news at {t}_green when mint_orders() and not mint_beacons() "‘The dead are marching on us!’ somebody shouts. ‘Help me light the beacon!’".
@@ -450,7 +450,7 @@
   Observe mint_authority at mint_37 when mint_orders() "An order from {boss}: ‘Take ten gold off every merchant. Come back without it and be flayed.’".
 --- mint_assay
   Place mint_office "the false pay office" is room within mint_level0 underground.
-  Passage mint_pay_stair "the stair behind the drain" is stair between mint_2 and mint_office taking 5 minutes opening when mint_2_solved() "Water covers the steps. A drain board in the loft would empty them.".
+  Passage mint_pay_stair "the stair behind the drain" is stair between mint_2 and mint_office taking 5 minutes opening when mint_2_solved() "Water covers the steps.".
   Observe mint_arrows at mint_2 as sign when mint_2_solved() and not mint_struck() "A forger has chalked on the wall: ‘False pay office, down the drained stair. One false coin calls one company home. Fetch the harness from the thieves’ cut first.’".
   Thing mint_press "the forgers’ press" at mint_office {
     Marvel.
@@ -600,9 +600,9 @@
   Place mint_under "the undercroft" is level within mint.
   Place mint_grate "the sundial floor" is room within mint_under underground.
   Passage mint_drain "the runoff tunnel" is passage between mint_grate and mint_office taking 10 minutes opening when mint_2_solved() "The tunnel is full of water. Drain the sorting loft first.".
-  Passage mint_return_pipe "the coin lift" is stair between mint_41 and mint_1 taking 5 minutes opening when mint_41_solved() "The cage is held down by coins in the well at the bottom of the Mint.".
+  Passage mint_return_pipe "the coin lift" is stair between mint_41 and mint_1 taking 5 minutes opening when mint_41_solved() "Coins in the well below hold the cage down.".
   Passage mint_hatch "the pit stair" is stair between mint_2 and mint_grate taking 10 minutes.
-  Observe mint_peril at mint_2 as sign when true "A notice on the pit stair: ‘KEEP OUT. The keeper’s beasts hunt the Mint by tunnel. Stay twenty minutes where one hunts and it is behind you. Stay fifty and it attacks. Spring a trap and it sets out at once.’".
+  Observe mint_peril at mint_2 as sign when true "On the pit stair: ‘KEEP OUT. The keeper’s beasts hunt by tunnel. In twenty minutes one is behind you, in fifty it attacks. Spring a trap and it sets out at once.’".
   Observe mint_sun at mint_grate as fixture when true "Sunlight through the roof moves over the floor, and each hour lights a different stair. There are four, each to a rail over a beast’s pit.".
   Observe mint_sunset at mint_grate when dark() or untilDark(clock) <= 6 "The sun is off the floor. Without it you cannot find the stairs.".
   Initially Assert exploredFrom(mint_grate, mint_grate, mint_under).
