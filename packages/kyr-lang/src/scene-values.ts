@@ -282,7 +282,7 @@ export class SceneValues {
   // A fact asserted or retracted, or a measure set, as the dialect writes one (`Assert unlit(pit).`, a glossary's
   // phrase made so, a link's page opened), as the parser makes it; none where it is anything else.
   static fact(statement: string): Change | undefined {
-    if (/^Set /.test(statement)) { return StatementsInPlace.read(statement.trim())?.[0]; }
+    if (/^Set |\?/.test(statement)) { return StatementsInPlace.read(statement.trim())?.[0]; }
     const m = /^(Assert|Retract) (\w+)\(([\w, ]*)\)\.$/.exec(statement.trim());
     if (!m) { return undefined; }
     const args = m[3]!.split(',').map(a => a.trim()).filter(Boolean);

@@ -341,8 +341,9 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.latest).not.toMatch(/hangs from his own wheel/);
     await j.play('Attack');
     expect([grate(j, 'raised'), grate(j, 'rebolted'), aledFree(j)]).toEqual([false, true, false]);
-    // Two of the three down.
-    expect(j.latest).toMatch(/(?:falls?\.[\s\S]*){2}You are beaten, and yield/);
+    // Two of the three down, each told of once: beaten, and yielding (OR-12601).
+    expect(j.latest).toMatch(/You are beaten, and yield\. Wenna Hale is beaten, and yields\./);
+    expect(j.latest).not.toMatch(/\bfalls?\./);
     expect([pit(j), j.holds('captured', 'oubliette__captain', 'party'), j.holds('travelsWith', 'oubliette__miller', 'party')]).toEqual([true, true, false]);
     // Searched, it has nothing left on it, and Kell, bound with his own belt on the way out, is loosed as it is thrown
     // back past him: it is he who lets it out (OR-10876; a bound man walks no one out, OR-8902).
