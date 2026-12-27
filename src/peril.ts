@@ -27,9 +27,25 @@ export class Peril {
       const meant = Peril.meant(battle, foe);
       const ability = meant && battle.repertoire.find(a => a.id === meant.ability);
       if (!ability || Peril.answered(battle, foe, ability, target)) { continue; }
-      for (const blow of Peril.blows(foe, ability, target)) { spread = Spreads.add(spread, blow); }
+      const blows = Peril.blows(foe, ability, target).reduce((a, b) => Spreads.add(a, b), Spreads.at(0));
+      const up = Peril.standing(battle, foe);
+      spread = Spreads.add(spread, blows.map((p, harm) => p * up + (harm ? 0 : 1 - up)));
     }
     return Spreads.atLeast(spread, target.hp);
+  }
+  // How likely a foe is still up to strike at its turn, by the turns of the company's before it: each fells one of
+  // those who stand against them, whichever as likely, by their weapon's chance (four bats of one hit point each,
+  // waiting behind two of the company, were "no match for you" and "you could fall to the blows coming" in one breath:
+  // impatient-presser-v3-8, P87; OR-12806). Not of a blow it winds up, whose warning is for those very turns; nor
+  // while the company is told to hold, and strikes no one.
+  private static standing(battle: Battle, foe: Readonly<Fighter>): number {
+    if (foe.windup || battle.company?.order === 'hold') { return 1; }
+    const all = battle.view.combatants.filter(f => f.hp > 0), order = battle.view.order ?? [];
+    const against = all.filter(f => f.team === foe.team).length;
+    return order.slice(0, Math.max(0, order.indexOf(foe.id))).reduce((up, id) => {
+      const ours = all.find(f => f.id === id && f.team !== foe.team);
+      return up * (1 - (ours ? Spreads.atLeast(Peril.blow(ours as Fighter, foe as Fighter), foe.hp) / against : 0));
+    }, 1);
   }
   // Whether a blow meant for the target no longer finds it: a heavy one it is braced for, or any, with another in front
   // of it ("That could bring Dain down" had stood under a swing Dain was already on guard against).
