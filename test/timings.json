@@ -3051,6 +3051,7 @@
     "test/small/hazard-not-first.test.ts": 1300,
     "test/small/seller-one-off.test.ts": 1300,
     "test/small/held-way-down.test.ts": 3000,
-    "test/small/town-hires.test.ts": 3700
+    "test/small/town-hires.test.ts": 3700,
+    "data/adventures/strawking/specs": 27000
   }
 }

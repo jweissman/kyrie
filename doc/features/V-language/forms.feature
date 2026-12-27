@@ -1520,3 +1520,30 @@ Feature: Authoring forms and their lint
     Wanted: where a thing stands settled by which of several people's memories the company has put together, the memories disagreeing | The Bumping at Fendley's friction (adventure/bounds, 26 December)
     Status: deferred (26 Dec): one adventure asks for it, and there is a way that works: an Inference over the memories found, and a drawn die for which is true. Taken up when a second asks
     When: M22-beta, Instruments
+
+  @OR-12777 @P2 @requirement
+  Scenario: A choice of a talk takes time, and its OTHERWISE: does something
+    Spec: test/small/scene-traps.test.ts
+    In: the scene dialect's traps, at the author's line
+    Test: lowers a talk's choice that takes time, or whose failure does something, as an act with them
+    Wanted: a choice of a SCENE takes time, and does something where its check fails. Both were refused, and the author sent to a SITUATION with the person | both friction.md of the Straw King (adventure/strawking, adventure/the-tuning-of-saint-orrin), 27 December
+    Status: closed (27 Dec, strawking-1227): such a choice is lowered as an act with that person, offered where they stand; a question of theirs (`[asks]`) and an answer to it stay talk, and say so
+    When: M22-beta, Instruments
+
+  @OR-12778 @P2 @requirement
+  Scenario: A spec sets a drawn die, and compares as a guard does
+    Spec: packages/kyr-lang/test/adventure-specs.test.ts
+    In: an adventure's spec, given its ground
+    Test: reads a figure made so, as a drawn die, apart from a fact made so
+    Wanted: a spec sets a die the world draws, and compares a figure as a guard does. A spec of one year's troubles had to search for a seed that drew them, and wrote `= 3` where a guard writes `== 3` | both friction.md of the Straw King (adventure/strawking, adventure/the-tuning-of-saint-orrin), 27 December
+    Status: closed (27 Dec, strawking-1227): `Given measure rider() = 2.` before the first page, and `Expect measure x() == 3` beside `= 3`; the figure set and read in play is test/small/spec-play-claims
+    When: M22-beta, Instruments
+
+  @OR-12779 @P2 @requirement
+  Scenario: A scene's choice that cannot be taken back is asked again
+    Spec: test/small/scene-traps.test.ts
+    In: the scene dialect's traps, at the author's line
+    Test: writes what a choice cannot take back as the question asked before it
+    Wanted: a choice that cannot be taken back is asked again before it is done, from a scene. Kyr's `Grave` did it and no scene could say it, so each village built its count of three decrees by hand and spent one on a press | both friction.md of the Straw King (adventure/strawking, adventure/the-tuning-of-saint-orrin), 27 December
+    Status: closed (27 Dec, strawking-1227): `> [grave: That is one Great Edict of your three.] …`, of an act or a talk. The budget itself needs no new rule: three of a kind held and one a choice needs, as the Edicts' beans are (doc/dev/authoring.md, 4)
+    When: M22-beta, Instruments

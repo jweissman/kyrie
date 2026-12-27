@@ -10,7 +10,9 @@ import { AdventureLed } from './support/adventure-led';
 // word said after it to the one who asked for the thing, or had most to lose by it. An adventure given its aims
 // (its aims.scene) has a row here, and no spec file of its own.
 interface Led { adventure: string; from: string; to: string; until: string[]; answers?: string; first: string[];
-  last: string[]; did?: string[]; reached: string[]; offers?: string[]; takes?: string; waits?: string }
+  last: string[]; did?: string[]; reached: string[]; offers?: string[]; takes?: string; waits?: string;
+  // The pages on which no aim is followed, where which comes next is the player's to say (one, where it does not say).
+  pauses?: number }
 const led: Led[] = [
   // The one choice of the Going Bank that the page leaves to the player: whether Ketter crosses or rides its hill.
   { adventure: 'goingbank', from: 'the short bridge', to: 'Sabra Yarrow, who says where Ketter will sleep and gives rope',
@@ -41,6 +43,14 @@ const led: Led[] = [
     first: ['door_hire', 'door_last', 'door_orrin', 'door_truth', 'door_crowns', 'door_alive', 'door_answer', 'door_breath',
       'door_oven', 'door_sorel', 'door_pipet', 'door_nine', 'door_first'],
     last: ['door_heart', 'door_watch', 'door_pay', 'door_mere', 'door_step'] },
+  // A knot at a time, and which is next the player's (OR-12783): the Lady's, the drummer's, the race and the tin, in the
+  // year its world draws; then the barn, and the Stone, where burning and untying are the player's to choose.
+  { adventure: 'strawking', from: 'the village street', to: 'whoever tied a knot, each given their own back',
+    until: ['lay_out', 'return_knots'], answers: 'Untie each knot', reached: ['e_sworn'], pauses: 9,
+    first: ['up_cake', 'up_knots', 'up_custom', 'lady_ask', 'lady_ears', 'drum_mill', 'drum_ismay', 'drum_seeks', 'drum_head',
+      'drum_ass', 'drum_needs', 'drum_kit', 'race_ask', 'race_pond', 'race_dare', 'race_told', 'race_say'],
+    last: ['tin_harp', 'tin_tin', 'tin_dai', 'tin_read', 'bean_tinker', 'bell_sit', 'up_hear', 'race_barn', 'drum_oath',
+      'race_chair', 'up_marged', 'up_out', 'up_stone'] },
   { adventure: 'tailrace', from: 'the loch road', to: 'Agnel Thord, who asked to be told', until: ['agnel_told'],
     reached: ['lit_water'], first: ['calf_see', 'calf_ask', 'calf_hay', 'calf_cocks', 'calf_mallet'], last: ['calf_told'],
     offers: ['Take two flasks of Agnel\'s lamp-oil'] },
@@ -97,7 +107,7 @@ describe('a company led by the page alone', () => {
       expect([...on.did, ...on.aims]).toEqual(expect.arrayContaining([...c.did ?? [], c.until.at(-1)!]));
       if (c.waits) { await on.journey.play(c.waits); }
       expect(on.reached).toEqual(c.reached);
-      expect(on.aimless).toBeLessThanOrEqual(1);
+      expect(on.aimless).toBeLessThanOrEqual(c.pauses ?? 1);
       expect((c.offers ?? []).filter(row => !on.journey.offers(row))).toEqual([]);
       if (c.takes) { expect(on.journey.takes(c.takes)).toBe(true); }
     }, 120000);
