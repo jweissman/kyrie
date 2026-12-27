@@ -423,7 +423,7 @@ export class Doable {
     const words = /^Talk to (.+)$/.exec(talk)?.[1]?.split(' ') ?? [];
     const names = words.map((_, i) => words.slice(0, words.length - i).join(' '));
     // To greet them is to talk to them: "Talk to Eamon — talk to Eamon" (OR-12451).
-    if (names[0] && /^(talk to|speak with) /i.test(question) && question.endsWith(` ${names[0]}`)) { return talk; }
+    if (question === talk || question === `Speak with ${names[0]}`) { return talk; }
     const by = [...names, ...names.map(n => n.replace(/^an? /i, 'the '))]
       .find(w => !/^(the|a|an)$/i.test(w) && question.startsWith(`Ask ${w} `));
     return `${talk} — ${by ? `ask ${question.slice(`Ask ${by} `.length)}`
