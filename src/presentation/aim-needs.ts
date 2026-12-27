@@ -14,7 +14,6 @@ import { AimStandoff } from './aim-standoff';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
 import { Laden } from './laden';
-import { CompanyLight } from './company-light';
 import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
 import type { Promoted } from './glance-types';
@@ -97,9 +96,8 @@ export class AimNeeds {
   // the nearest light is (OR-590: on c3 the aim's gold had gone on from room to room under the town, the candle out).
   // Where the company can see and the dark is ahead, whoever sells a light (LightSought).
   static light(c: AimCase): Answer | undefined {
-    const lit = !c.cands.some(x => x.kind === 'light')
-      && CompanyLight.of(c.campaign, c.screen, to => WayPast.light(c.campaign, c.here, to)).lit;
-    const way = lit ? c.cands.find(x => x.whys.includes('retreat') && !!x.exit && c.to(x) === lit) : undefined;
+    const { light } = c.stand, dark = light?.why === 'within' && !c.cands.some(x => x.kind === 'light');
+    const way = dark ? AimRecourses.row(c.campaign, c.cands, light.act) : undefined;
     if (!way) { return LightSought.step(c); }
     // As far as one walk goes, out of the site whole where the light is on the way out (AimStride).
     const on = c.screen.around?.find(d => d.out)?.stops ?? [];
@@ -111,7 +109,7 @@ export class AimNeeds {
   // no keeper beyond nor shut place says more (the weir route's drain: the centipede there, the old buck rat beyond it,
   // is Guarded's to say), so that it is asked of twice.
   static met(c: AimCase): Answer | undefined {
-    const step = this.going(c) && AimRecourses.row(c.campaign, c.open, c.stand.demand?.act);
+    const step = this.going(c) && AimRecourses.row(c.campaign, c.open.filter(x => !x.barred), c.stand.demand?.act);
     return step ? AimAnswer.interim(c.acts, step) : undefined;
   }
   static unmet(c: AimCase): Answer | undefined {

@@ -979,9 +979,14 @@ Feature: Incremental computation
       runtime's. Fifth step (27 Dec, guidance3-1227): whoever holds the place the company stands in against the aim's
       way on, and the act on offer that meets them, is a record of the same kind (Recourses.demand, src/process/
       demands.ts); AimDemand is deleted, and the glance, its reasons and the frame carry every record that stands
-      (recourses). Left: every other obstruction (the light, a place shut or unread, a keeper with nobody to be asked,
-      a hurt or a night wanted, the way on through rooms been to, what a way seeks), each still read in
-      src/presentation, AimAside's own topology with them
+      (recourses). Sixth step (the same day and branch): the dark with nothing to see by, about the company or on the
+      aim's way, is a record too (Recourses.light): the way out of it, or whoever may yet be asked for a light, or the
+      least price known where there is not the coin. Whether the company has a light in hand and who sells one is the
+      runtime's (src/process/lights.ts); SellersKnown is deleted, with CompanyLight's own reading of either and
+      LightSought's choice of a seller, and what is known to be dark stays the player's (Acquaintance). Left: every
+      other obstruction (a place shut or unread, a keeper with nobody to be asked, a hurt or a night wanted, the way
+      on through rooms been to, what a way seeks), each still read in src/presentation, AimAside's own topology with
+      them
     When: M22-beta, Instruments
 
   Scenario: Who is to be asked along for an aim, and why, is one record of the runtime's, whoever reads it
@@ -1007,6 +1012,24 @@ Feature: Incremental computation
     In: whoever holds a place against the aim
     Test: stands as it was after a change it does not turn on, and is made again for one that it does
     Sources: OR-8751; OR-5903; the owner's review of 27 December (DR-483)
+
+  Scenario: The dark on an aim's way, and who sells a light, is one record, whoever reads it
+    Spec: test/small/one-light.test.ts
+    In: the dark on an aim's way, with nothing to see by
+    Test: is one record, with who sells a light and the act it is had by: the gold, the reasons, the client
+    Sources: OR-8751; OR-12551; the owner's review of 27 December (DR-483)
+
+  Scenario: The record of the dark stands through a change it does not turn on, and is made again as the purse changes
+    Spec: test/small/one-light.test.ts
+    In: the dark on an aim's way, with nothing to see by
+    Test: stands as it was after a change it does not turn on, and is made again for one that it does
+    Sources: OR-8751; OR-12551; the owner's review of 27 December (DR-483)
+
+  Scenario: In the dark with nothing to see by, the record is the way out of it
+    Spec: test/small/one-light.test.ts
+    In: the dark on an aim's way, with nothing to see by
+    Test: is the way out of it, where the company stands in it
+    Sources: OR-8751; OR-590; the owner's review of 27 December (DR-483)
 
   Scenario: How the aim followed goes on is one order of named rules, the first with an answer giving it (DR-429)
     Spec: test/small/aim-order.test.ts

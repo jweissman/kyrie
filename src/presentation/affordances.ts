@@ -78,7 +78,7 @@ export interface Reading {
     // sale: who in the town would buy what the company carries, and where (Laden).
     bed?: string; home?: true; food?: string; cold?: string; sale?: Sale;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
-    unlit?: Set<string>;
+    unlit?: ReadonlySet<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).
     dark?: Set<string>; sellers?: Set<string>; shops?: Set<string>;
     // In the dark with nothing to see by, the next place on the known way toward the nearest light (see CompanyLight).

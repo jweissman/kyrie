@@ -1,11 +1,14 @@
 import { EntityIndex } from 'kyr-lang';
-import type { Acquainted } from '../process';
+import type { Acquainted, Dealing, Ware } from '../process';
 import { AimAside } from './aim-aside';
 import { AimLeading } from './aim-lead';
+import { CompanyLight } from './company-light';
 import { CompanyRecall } from './company-recall';
+import { CompanySenses } from './company-senses';
 import { DangerSense } from './danger-sense';
 import { Itineraries } from './itinerary';
 import { KnownWays } from './known-ways';
+import { LightSought } from './light-sought';
 import type { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
@@ -50,6 +53,17 @@ export class Acquaintance implements Acquainted {
     if (!lead || step.has(this.here)) { return undefined; }
     const first = KnownWays.first(this.campaign, this.here, id => id !== this.here && step.has(id), { able: true });
     return first && first === CompanyRecall.of(this.campaign).came ? undefined : lead.next;
+  }
+  lit(): string | undefined {
+    const seen = CompanyLight.wanted(this.campaign, this.here);
+    return seen && WayPast.light(this.campaign, this.here, seen);
+  }
+  dark(): string | undefined { return LightSought.ahead(this.campaign, this.here); }
+  dealing(ware: Ware): Dealing | undefined {
+    const { campaign } = this, { seller } = ware, at = CompanyRecall.shop(campaign, seller);
+    if (!at) { return undefined; }
+    const price = CompanySenses.priced(campaign, ware), refused = CompanySenses.refused(campaign, seller);
+    return { at, met: CompanySenses.met(campaign, seller), refused, ...price === undefined ? {} : { price } };
   }
   private get campaign() { return this.now.campaign; }
   private get places() { return EntityIndex.of(this.campaign.module.entities).byId; }
