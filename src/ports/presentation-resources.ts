@@ -18,7 +18,7 @@ export interface EmblemSet { about?: string; kinds?: Record<string, string[]>; p
 export interface DrawnSheet { sheet: string; set: string; path: string; kind?: 'emblem' | 'plate'; cells: string[];
   words?: Record<string, string> }
 export interface EmblemTable { sets: Record<string, EmblemSet>; drawn?: { about?: string; sheets: DrawnSheet[] } }
-export interface PaintingLook { shows?: string; light?: string; season?: string; weather?: string }
+export interface PaintingLook { form?: string; shows?: string; light?: string; season?: string; weather?: string }
 export interface PaintingFitTable { rules: unknown[]; paintings: Record<string, PaintingLook> }
 export interface LikenessResources {
   readonly ids: ReadonlySet<string>;
