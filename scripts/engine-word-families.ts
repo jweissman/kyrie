@@ -66,7 +66,7 @@ export class EngineWordFamilies {
     ['src/presentation/affordances.ts', /startsWith\(`\$\{e\.id\}\/`\)/, 'row-ids'],
     ['src/presentation/aim-case.ts', /travel:/, 'requests'],
     ['src/presentation/aim-acting.ts', /travel:/, 'requests'],
-    ['src/presentation/aim-demand.ts', /travel:/, 'requests'],
+    ['src/presentation/aim-needs.ts', /travel:/, 'requests'],
     // An aim's names linked in its words: whom it is about is given by reference, and its words say only where the name
     // stands in them; the link's own form.
     ['src/presentation/aim-named.ts', /href\.startsWith/, 'requests'],
@@ -83,7 +83,7 @@ export class EngineWordFamilies {
     ['src/presentation/choice-words.ts', /\(on\|for\|to/, 'shaping'],
     ['src/presentation/company-bed.ts', /travel:/, 'requests'],
     ['src/presentation/company-knowledge.ts', /ModuleWriter\.call/, 'world-query'],
-    ['src/presentation/company-light.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/process/lights.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/company-preview.ts', /\[aeiou\]/, 'articles'],
     ['src/presentation/daily-needs.ts', /this\.tail\.exec/, 'shaping'],
     ['src/presentation/doable-journeys.ts', /travel:/, 'requests'],

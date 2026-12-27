@@ -4,18 +4,18 @@ import { AimAnswer, type Answer } from './aim-answer';
 import { AimAside } from './aim-aside';
 import { AimCare } from './aim-care';
 import type { AimCase } from './aim-case';
-import { AimDemand } from './aim-demand';
 import { AimFriend } from './aim-friend';
 import { AimGrown } from './aim-grown';
 import { AimHurt } from './aim-hurt';
 import { AimInstead } from './aim-instead';
 import { AimMeanwhile } from './aim-meanwhile';
+import { AimRecourses } from './aim-recourses';
 import { AimStandoff } from './aim-standoff';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
 import { Laden } from './laden';
-import { CompanyLight } from './company-light';
 import { CompanyLodging } from './company-lodging';
+import { CompanySenses } from './company-senses';
 import type { Promoted } from './glance-types';
 import { HandsSought } from './hands-sought';
 import { LightSought } from './light-sought';
@@ -98,28 +98,35 @@ export class AimNeeds {
   // the nearest light is (OR-590: on c3 the aim's gold had gone on from room to room under the town, the candle out).
   // Where the company can see and the dark is ahead, whoever sells a light (LightSought).
   static light(c: AimCase): Answer | undefined {
-    const lit = !c.cands.some(x => x.kind === 'light')
-      && CompanyLight.of(c.campaign, c.screen, to => WayPast.light(c.campaign, c.here, to)).lit;
-    const way = lit ? c.cands.find(x => x.whys.includes('retreat') && !!x.exit && c.to(x) === lit) : undefined;
+    const { light } = c.stand, dark = light?.why === 'within' && !c.cands.some(x => x.kind === 'light');
+    const way = dark ? AimRecourses.row(c.campaign, c.cands, light.act) : undefined;
     if (!way) { return LightSought.step(c); }
     // As far as one walk goes, out of the site whole where the light is on the way out (AimStride).
     const on = c.screen.around?.find(d => d.out)?.stops ?? [];
     const walk = AimStride.of(c.screen, c.stand.ways, { step: way, cands: c.cands, grave: AimAnswer.grave, on });
     return AimAnswer.gold(c.acts.filter(a => !a.continues), way, undefined, walk);
   }
-  // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it): met, it is the
-  // step; one nothing here meets is said only where no keeper beyond nor shut place says more (the weir route's drain:
-  // the centipede there, the old buck rat beyond it, is Guarded's to say), so that it is asked of twice.
+  // A demand on the aim's way met first (the runtime's record: Recourses.demand, OR-5903: the toll before the road on
+  // past it): met, it is the step, before the way on the page would lead by; one nothing here meets is said only where
+  // no keeper beyond nor shut place says more (the weir route's drain: the centipede there, the old buck rat beyond it,
+  // is Guarded's to say), so that it is asked of twice.
   static met(c: AimCase): Answer | undefined {
-    const met = this.demand(c);
-    return met && 'step' in met ? AimAnswer.interim(c.acts, met.step) : undefined;
+    const step = this.going(c) && AimRecourses.row(c.campaign, c.open.filter(x => !x.barred), c.stand.demand?.act);
+    return step ? AimAnswer.interim(c.acts, step) : undefined;
   }
   static unmet(c: AimCase): Answer | undefined {
-    const met = this.demand(c);
-    return met && 'said' in met ? AimAnswer.stands(AimAnswer.plain(c.acts, met.on), met.said) : undefined;
+    const { demand } = c.stand, on = demand && !demand.act ? this.going(c) : undefined;
+    return on && AimAnswer.stands(AimAnswer.plain(c.acts, on.choice), `The way on is held by ${
+      CompanySenses.label(c.campaign, demand!.what)}, and nothing here would let you past now.`);
   }
-  private static demand(c: AimCase): ReturnType<typeof AimDemand.of> {
-    return AimDemand.of(c.campaign, { acts: c.acts, cands: c.open, acting: c.bearing, held: c.stand.demand });
+  // The aim's way on from here, as the page leads it: a way or a journey gold, else one that acts on the lead's step;
+  // never back the way the company came.
+  private static going(c: AimCase): Candidate | undefined {
+    const on = c.gold ? c.open.find(x => x.choice === c.gold!.choice) : c.bearing.find(x => this.way(x));
+    return on && this.way(on) && !on.whys.includes('retreat') ? on : undefined;
+  }
+  private static way(c: Candidate): boolean {
+    return !!c.exit || c.kind === 'travel' || c.choice.startsWith('travel:');
   }
   // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
   // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).

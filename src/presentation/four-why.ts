@@ -11,7 +11,7 @@ import type { Recourse } from '../process';
 
 export class FourWhys {
   static of(cands: Candidate[], s: Situation, four: { choice: string; label: string; whys?: Why[] }[],
-    recourse?: Recourse): FourWhy {
+    recourses: readonly Recourse[] = []): FourWhy {
     const { weighed, passed } = Promotion.weigh(cands, s), down = !!s.down;
     // The four as obligations weigh them, a row no candidate is (a thread followed) by its own reasons.
     const held = four.map(o => weighed.get(o.choice) ?? this.stub(o, cands));
@@ -22,20 +22,29 @@ export class FourWhys {
     const ranked = [...weighed.values()].sort((a, b) => a.rank - b.rank);
     const lost = Obligations.unmet(Obligations.duties(ranked, down), held, { all: Promotion.all, down });
     const conflict = Obligations.conflicts(lost, held, { down, ranked });
-    return { rows, ...conflict.length ? { conflict } : {}, ...recourse ? { recourse } : {} };
+    return { rows, ...conflict.length ? { conflict } : {}, ...recourses.length ? { recourses } : {} };
   }
   // The explanation in lines, as the runner prints it.
   static lines(why: FourWhy): string[] {
     const rows = [...why.rows.filter(r => r.led), ...why.rows.filter(r => !r.led)];
-    return [...why.recourse ? [this.asked(why.recourse)] : [], ...rows.map(r => this.line(r)),
+    return [...(why.recourses ?? []).map(r => this.stands(r)), ...rows.map(r => this.line(r)),
       ...(why.conflict ?? []).map(c => `! ${c.label} [${c.duty}] owed a place and not led: ${c.said ? `${c.said}; ` : ''}`
         + `the four held ${c.held.map(h => `${h.choice} (${h.duty})`).join(', ')}`)];
   }
-  // What the aim followed wants more hands for, and by which act on offer: the record's own words, for an author.
-  private static asked({ by, what, why, hand, dear }: Recourse): string {
-    return `> the aim's ${by} ${what} [${why}] ${hand ? `ask ${hand.who}, at ${hand.at}${hand.act ? `: ${hand.act}` : ''}`
-      : dear ? `${dear.who}, at ${dear.at}, asks ${dear.hire} coin, more than there is`
-      : 'nobody known of to ask along'}`;
+  // What stands in the way of the aim followed, and by which act on offer it is got past: the record's own words, for
+  // an author.
+  private static stands(at: Recourse): string {
+    const by = at.why === 'dear' ? this.dear(at) : at.why === 'unread' ? `wants ${at.needs!.join(' or ')}`
+      : ['held', 'within'].includes(at.why) ? this.met(at) : this.asked(at);
+    return `> the aim's ${at.by} ${at.what} [${at.why}] ${by}`;
+  }
+  private static dear({ asks }: Recourse): string {
+    return asks ? `${asks.seller} asks ${asks.price} for ${asks.kind}` : 'no coin to ask anybody with';
+  }
+  private static met({ act }: Recourse): string { return act ? `met by ${act}` : 'nothing on offer meets it'; }
+  private static asked({ hand, dear }: Recourse): string {
+    return hand ? `ask ${hand.who}, at ${hand.at}${hand.act ? `: ${hand.act}` : ''}`
+      : dear ? `${dear.who}, at ${dear.at}, asks ${dear.hire} coin, more than there is` : 'nobody known of to ask along';
   }
   private static line(r: RowWhy): string {
     return `${r.led ? '+' : '-'} ${r.label} [${r.duty}${r.why ? `: ${r.why}` : ''}] ${r.said}`

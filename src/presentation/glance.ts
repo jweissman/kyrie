@@ -49,8 +49,8 @@ export class Glance {
       ...LeadsOn.onward(campaign, screen, page.recall), lenses,
       ...reading.legs ? { legs: reading.legs } : {},
       ...Spent.said(cands, reading.idle, leads.continuance), ...page.sensed.length ? { sensed: page.sensed } : {},
-      why: Promotion.why(leadable, s, offer.primary, page.recourse),
-      ...page.recourse ? { recourse: page.recourse } : {}, ...this.said(page),
+      why: Promotion.why(leadable, s, offer.primary, page.recourses),
+      ...page.recourses.length ? { recourses: page.recourses } : {}, ...this.said(page),
       rail: Surfaces.rail(screen, lenses, offer) }),
       // In a hand of cards the page has the hand's moves alone, and says nothing of whether the aim goes on from here:
       // laid down, the window table had left "Nothing at Aiden's house bears on your aim now" to be said from the room

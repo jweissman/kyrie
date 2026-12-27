@@ -74,7 +74,7 @@ export class GlanceReading {
   }
   private static about(page: GlancePage, aims: Aims) {
     const { campaign, screen } = page, aim = screen.aims?.find(a => a.followed)?.text;
-    const coin = Undertakings.waits(campaign).coin, hand = page.recourse?.hand;
+    const coin = Undertakings.waits(campaign).coin, { hand } = page;
     return { ...aim ? { aim } : {}, ...coin ? { coin } : {}, ...aims, holding: AimPlaces.holding(page, aims.named),
       occupied: AimLeads.occupied(campaign, aims.named), ...hand ? { help: hand } : {} };
   }

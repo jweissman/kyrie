@@ -1,4 +1,5 @@
 import { type Objective, EntityIndex, ItemNames } from 'kyr-lang';
+import { Acquaintance } from './acquaintance';
 import type { AimLead } from './aim-lead';
 import { AimLeads } from './aim-leads';
 import { CompanyRecall } from './company-recall';
@@ -6,12 +7,11 @@ import { CompanySenses } from './company-senses';
 import { Itineraries } from './itinerary';
 import { Knowing } from './knowing';
 import { Means } from './means';
-import type { PlayerRevision } from './player-revision';
-import { SellersKnown, type Ware } from './sellers-known';
+import { PlayerRevision } from './player-revision';
 import type { Stand } from './stand';
 import { Undertakings } from './undertakings';
 import { Words } from './words';
-import { Processes } from '../process';
+import { Processes, Sellers, type Ware } from '../process';
 
 type Read = Pick<PlayerRevision, 'campaign'>;
 type Kept = Ware & { at: string };
@@ -30,7 +30,7 @@ export class SupplySought {
     const wild = this.growing({ campaign }, def);
     const purse = Knowing.coin(campaign, campaign.playerActor ?? 'party') ?? 0;
     if (wild.length && !kept.some(s => CompanySenses.asks(campaign, s) <= purse)) { return wild; }
-    const known = new Set(SellersKnown.of(campaign, kept).may.map(s => s.seller));
+    const known = new Set(this.sellers({ campaign }, kept).may.map(s => s.seller));
     const out = new Set(kept.filter(s => !known.has(s.seller) && !CompanySenses.refused(campaign, s.seller))
       .map(s => s.seller));
     const shops = near.filter(s => !s.by || !out.has(s.by)).flatMap(s => [s.by, s.at].flatMap(x => x ?? []));
@@ -47,11 +47,14 @@ export class SupplySought {
     const def = Undertakings.followed(campaign), near = def ? AimLeads.shelf(campaign, def) : [];
     const [first] = this.kept({ campaign }, near);
     if (!def || !first || this.places({ campaign }, def).length) { return undefined; }
-    const { dear } = SellersKnown.of(campaign, this.kept({ campaign }, near)), of = dear ?? first;
+    const { dear } = this.sellers({ campaign }, this.kept({ campaign }, near)), of = dear ?? first;
     const wants = `Your aim wants ${ItemNames.called(Means.item(campaign.catalog, of.kind) ?? of.kind)}`;
     const seller = Words.seller(EntityIndex.of(campaign.module.entities).byId.get(of.seller)?.name ?? of.seller);
     return dear ? `${wants}, which ${seller} sells at ${dear.price} coin: more than the company has.`
       : `${wants}, sold at ${CompanySenses.label(campaign, first.at)}, and the company has no coin for it.`;
+  }
+  private static sellers({ campaign }: Read, kept: readonly Kept[]): ReturnType<typeof Sellers.of> {
+    return Sellers.of(campaign, kept, new Acquaintance(PlayerRevision.of(campaign), Knowing.here(campaign) ?? ''));
   }
   private static kept({ campaign }: Read, near: ReturnType<typeof AimLeads.shelf>): Kept[] {
     return near.flatMap(({ thing, by, at }) => {
