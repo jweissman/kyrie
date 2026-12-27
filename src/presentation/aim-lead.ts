@@ -3,9 +3,9 @@ import { type Entity, type Objective, Delta, EntityIndex, Spatial } from 'kyr-la
 import type { WayOn } from '../process';
 import type { Stand } from './stand';
 import { AimAdvances } from './aim-advances';
-import { AimChain } from './aim-chain';
+import { AimChain } from './aim-chain'; import { SupplySought } from './supply-sought';
 import { Undertakings } from './undertakings';
-import { CompanyRecall } from './company-recall';
+import { CompanyRecall } from './company-recall'; import { KeptOff } from './kept-off';
 import { KnownWays } from './known-ways'; import { Knowing } from './knowing';
 import { AimMeans } from './aim-means';
 import { AimWords } from './aim-words';
@@ -131,7 +131,7 @@ export class AimLeading {
     }
     return unshut ?? within ?? (among ? undefined : this.passed(campaign, stand, def, named))
       ?? this.level(campaign, stand, named, aim) ?? this.ahead(campaign, stand, named, aim)
-      ?? this.unreached(campaign, stand, def)
+      ?? this.unreached(campaign, stand, def) ?? SupplySought.lead(campaign, stand, def)
       // No room is explored for what only a day will bring (AimWaits.dated), nor past whoever its author says it is
       // toward, come to at last (Garret in the ninth vault's light, whom the gold had gone back out from: OR-11775).
       ?? (AimWaits.dated(campaign, def) || AimSought.found(stand, target, this.foundAt(campaign, target)) ? undefined
@@ -399,12 +399,15 @@ export class AimLeading {
   // gold and the first of the four was the pit of bones, "more than you can take", where s0's warrior fell (OR-11621).
   // Nor is a way through what could end the company, from however many rooms off: at the cross-chamber, a band at the
   // back-stone past it, nothing had been gold, and in the passage beside it the chamber was, to and fro, the robbers'
-  // camp never looked into (s7's thief: OR-12481).
+  // camp never looked into (s7's thief: OR-12481). Nor is a room beside this one, not yet seen, any less the rest of
+  // the site for being next to it: there, the north recess unseen, nothing was gold again (s0's cleric: OR-12558). But
+  // where a keeper it has met stands on that way, that is what the aim waits on, and is said (AimAside.guarded).
   private static further(campaign: CampaignView, stand: Stand, def: Objective, near: { source: string; p: string }):
     AimLead | undefined {
     const { here } = stand, recall = CompanyRecall.of(campaign), way = this.way(campaign, here, near.p);
-    return near.source === 'beyond' && (!way.length || Stranded.shuns(campaign, way))
-      && stand.ways.every(w => w.barred || recall.been(w.to) || Stranded.refused(campaign, here, w.to))
+    if (near.source !== 'beyond' || (way.length && !Stranded.shuns(campaign, way))) { return undefined; }
+    const unmet = way.length > 0 && !way.some(p => Guarded.keeper(campaign, p));
+    return unmet || stand.ways.every(w => w.barred || recall.been(w.to) || Stranded.refused(campaign, here, w.to))
       ? this.unfinished(campaign, stand, def.id) : undefined;
   }
   // The places on the quickest way from one place to another (the first first), or none: by the ways the company
@@ -519,7 +522,9 @@ export class AimLeading {
     // Read once for each of the player's revisions (the glance, the lead and what is spent each ask it).
     return PlayerRevision.of(campaign).reading(`aim told|${here}|${places.join(',')}`, () => {
       for (const place of places) {
-        const next = this.unknown(campaign, here, place) ? KnownWays.told(campaign, place) : undefined;
+        // Never on from where something warned it off, if there is another way (OR-12553).
+        const next = this.unknown(campaign, here, place)
+          ? KnownWays.told(campaign, place, KeptOff.keeps(campaign))?.to : undefined;
         const [on, ...more] = next ? KnownWays.stand(campaign, here).ways : [];
         // By the one way out of here, where no way known goes there (OR-11798).
         const step = next && (KnownWays.first(campaign, here, id => id === next, { able: true })

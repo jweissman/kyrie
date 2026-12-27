@@ -77,13 +77,15 @@ export class AimAdvances {
     const worn = Carriers.worn(campaign);
     // Read only where a thing could be bought here: who sells it is what the company recalls, a whole perception (a
     // journey's leg asks of its way alone, and builds none: OR-1361).
-    const wanted = rows.some(r => r.action.schema === 'buy_item') && AimLeads.sellers(campaign, def).length
-      ? process.waitsOn.supply.kinds : new Set<string>();
-    // Save a thing bought that someone the aim waits on keeping wants (feverwort for the fevered child: PL-28).
+    const { kinds, grown } = process.waitsOn.supply, none = new Set<string>();
+    const wanted = rows.some(r => r.action.schema === 'buy_item') && AimLeads.sellers(campaign, def).length ? kinds : none;
+    // Save a thing bought that someone the aim waits on keeping wants (feverwort for the fevered child: PL-28), or the
+    // same gathered where it grows (OR-12552).
     // Nor an order given to one who goes along (stay, come on, go your own way): what it does to who travels is not
     // the aim's step.
     return new Set(rows.filter(r => !r.action.movement && !/^(hold_here|call_on|part_ways|send_off)$/.test(r.action.schema ?? '') && ((r.action.schema === 'buy_item'
-      && wanted.has(r.action.bindings?.form ?? '')) || (!/^buy_/.test(r.action.schema ?? '')
+      && wanted.has(r.action.bindings?.form ?? '')) || (r.action.schema === 'gather' && grown.length > 0
+      && kinds.has(r.action.bindings?.form ?? '')) || (!/^buy_/.test(r.action.schema ?? '')
       && (process.advancedBy(r.action) || (followed && AimChain.steps(PlayerRevision.of(campaign), r.action))
         || this.takes(campaign, r.action, process.about, actor)
         || (coin && !worn.has(r.action.bindings?.ware ?? '') && this.raises(campaign, r.action, actor)))))).map(r => r.choice.id));
@@ -97,7 +99,8 @@ export class AimAdvances {
     return new Set([...process.advancesBy, ...AimChain.schemas(PlayerRevision.of(campaign), def),
       ...this.taking(campaign.module)
       .filter(([, to]) => [...process.about].some(id => KnownWays.within(byId, to, id))).map(([act]) => act),
-      ...AimLeads.sellers(campaign, def).length ? ['buy_item'] : []]);
+      ...AimLeads.sellers(campaign, def).length ? ['buy_item'] : [],
+      ...process.waitsOn.supply.grown.length ? ['gather'] : []]);
   }
   // Or an act, no way, that takes the company into a place the aim names from out of it: the sergeant asked to let them
   // up on the leads, where the three they would bury hang. At the foot of his stair, its door locked, the gold had gone

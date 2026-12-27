@@ -1,5 +1,4 @@
 import { EntityIndex, Spatial, type Objective } from 'kyr-lang';
-import { AimLeads } from './aim-leads';
 import { AimRoute } from './aim-route';
 import { AimWaits } from './aim-waits';
 import { AimWords } from './aim-words';
@@ -8,6 +7,7 @@ import type { GlancePage } from './glance-page';
 import { Processes } from '../process';
 import { SiteOutsides } from './site-outsides';
 import { Stakes } from './stakes';
+import { SupplySought } from './supply-sought';
 import { Undertakings } from './undertakings';
 
 type At = Pick<GlancePage, 'campaign' | 'screen'>;
@@ -90,6 +90,6 @@ export class AimPlaces {
   // shepherd's boy after he came along, never his home, and no row led there for twenty acts (OR-11106).
   private static names(campaign: At['campaign'], def: Objective): Set<string> {
     const about = AimWords.promised(def) ? [] : Processes.of(campaign, def).about;
-    return new Set([...about, ...AimLeads.sellers(campaign, def)]);
+    return new Set([...about, ...SupplySought.places(campaign, def)]);
   }
 }

@@ -9,7 +9,7 @@ import { AimLeading, type AimLead } from './aim-lead';
 import type { Stand } from './stand';
 import { Unread } from './unread';
 import { Shut } from './shut';
-import { AimMeans } from './aim-means';
+import { AimMeans } from './aim-means'; import { KeptOff } from './kept-off';
 import { KnownWays } from './known-ways'; import { Knowing } from './knowing';
 import { LightSought } from './light-sought';
 import { Guarded } from './guarded';
@@ -19,13 +19,11 @@ import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
-import { AimWaits } from './aim-waits';
-import { CompanySenses } from './company-senses';
+import { AimWaits } from './aim-waits'; import { CompanySenses } from './company-senses';
 import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
-import { WaysRound } from './ways-round';
-import { AimDemand } from './aim-demand';
-import { AimHurt } from './aim-hurt';
+import { SupplySought } from './supply-sought'; import { WaysRound } from './ways-round';
+import { AimDemand } from './aim-demand'; import { AimHurt } from './aim-hurt';
 import { AimStand, type Standing } from './aim-stand'; import { WaysOfAim } from './ways-of-aim';
 import { Processes, type Recourse } from '../process'; import { FictionalTime } from '../time';
 
@@ -201,7 +199,8 @@ export class AimAside {
     const route = AimLeading.route(campaign, stand)?.next ?? [];
     const across = KnownWays.unmapped(campaign, stand.here, [to ?? next, ...route]);
     return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead) ?? AimMeans.dear(campaign, lead)
-      ?? LightSought.dear(campaign, stand) ?? this.far(campaign, stand, lead) ?? this.spent(campaign, stand, lead)
+      ?? SupplySought.dear(campaign) ?? LightSought.dear(campaign, stand) ?? this.far(campaign, stand, lead)
+      ?? this.spent(campaign, stand, lead)
       ?? (guard ? Guarded.at(campaign, { room: guard.room, here: stand.here }, guard.keeper) : undefined)
       ?? (across ? this.unmapped : undefined);
   }
@@ -276,9 +275,10 @@ export class AimAside {
         return { room: room!, keeper, step: at };
       }
     }
-    // Or open country on the only way there, where the company would be stopped.
+    // Or open country on the only way there, where the company would be stopped; or on the only way on it knows of.
     return WaysRound.barred(Guarded.beyond.bind(Guarded, campaign), VisitedPlaces.of(campaign, campaign.playerActor!),
-      () => [...step].flatMap(to => to === here ? [] : [Itineraries.plan(campaign, to)]));
+      () => [...step].flatMap(to => to === here ? [] : [Itineraries.plan(campaign, to)]))
+      ?? KeptOff.of(campaign, here, step);
   }
   // Whether the lead's step lies across the hex with no map carried (KnownWays.unmapped), the lead's ruling on OR-8741
   // (19 December: unmapped is the lead's step's, never a row the aims pass by), where the company was told it lies
