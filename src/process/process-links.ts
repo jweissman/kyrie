@@ -3,6 +3,7 @@ import { type Change, type Operator, type Predicate, type Wanted, type Way, Bear
 import { Bringing } from './bringing';
 import { type ChainLink, ProcessChain } from './process-chain';
 import { ProcessActs } from './process-acts';
+import { ProcessAnswers } from './process-answers';
 import { ProcessNeeds } from './process-needs';
 import { ProcessSteps } from './process-steps';
 import type { ProcessSource } from './process-view';
@@ -113,8 +114,16 @@ export class ProcessLinks {
     const want = this.want(now);
     return want && [[want.key]];
   }
-  // Whether it is so now, or cannot be told: a measure of nobody named.
-  private so(p: Predicate): boolean { return (p.kind === 'compare' && World.variables(p)) || this.from.world.test(p); }
+  // Whether it is so now, or cannot be told by itself: a measure of nobody named, or a comparison with somebody only
+  // another part names (OR-11771).
+  private so(p: Predicate): boolean {
+    const asked = ProcessLinks.unnamed(p) ? undefined : ProcessAnswers.alone(p);
+    return !asked || this.from.world.test(asked);
+  }
+  private static unnamed(p: Predicate): boolean {
+    return p.kind === 'compare' ? World.variables(p) : p.kind === 'not' ? this.unnamed(p.value)
+      : (p.kind === 'and' || p.kind === 'or') && (this.unnamed(p.left) || this.unnamed(p.right));
+  }
   private said(p: Predicate, as: Readonly<Record<string, string>>): Predicate {
     return ModuleWriter.conditionCalls(p, c => ({ ...c, args: c.args.map(x => as[x] ?? x) }));
   }

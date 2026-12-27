@@ -19,7 +19,7 @@ export class ProcessAnswers {
   // A part as it can be asked by itself: without its comparisons with somebody only another part names (`distinct(?b,
   // ?c)`, ?c the company that stands there), who is nobody yet, and whom the world refuses to compare (OR-11771).
   // named: whom what is asked together with it names.
-  private static alone(p: Predicate, named: readonly string[] = []): Predicate | undefined {
+  static alone(p: Predicate, named: readonly string[] = []): Predicate | undefined {
     const known = [...named, ...this.names(p)];
     if (p.kind === 'not') {
       const value = this.alone(p.value, known);
