@@ -218,3 +218,23 @@ describe('an aim beyond the company as it stands', () => {
     expect(gold(t)).toEqual([]);
   }, 30000);
 });
+describe('an aim beyond the company in another country', () => {
+  // From a kitchen with a supper still to be made in it, fowigono's warrior had been turned back to a dragon beyond
+  // him, five hours off, and stood in the kitchen with nothing led (OR-12375).
+  it('is not taken up in place of one with nothing to do here, while the page leads on to somewhere new', async () => {
+    const kyr = country.replace('Place town "Holm" is settlement.', `Place region "the Fells" is region.
+      Place t0 "the fell" is wilderness within region. Place t1 "the far fell" is wilderness within region.
+      Place town "Holm" is settlement within region.
+      Passage out "the town's end" is path between yard and t0.
+      Passage over "the fell road" is path between t0 and t1.
+      Entity slain: fact "The dragon is slain.".
+      Objective dragon when true until knows(party, slain) "Slay it, beyond the march.".`)
+      .replace('is site', 'is site within region').replace('between yard and mouth', 'between t1 and mouth');
+    const t = (await Tiny.start(kyr, { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], earned: true,
+      horizon: ['services', 'needs', 'inhabitants', 'bonds'],
+      chart: { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {}, places: { t0: 0, t1: 1, town: 0, barrow: 1 } } }))
+      .follow('dragon');
+    expect(t.glance.acts.map(a => a.label)).toEqual(['To the smithy']);
+    expect(t.glance.continuance?.said).toBe(AimAside.unfound);
+  }, 30000);
+});

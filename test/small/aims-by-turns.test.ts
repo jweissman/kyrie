@@ -64,6 +64,17 @@ describe('the aims offered to be taken up', () => {
     expect(offered(t)).toEqual(['Resolve to go to the mill']);
   });
 
+  // Before the iron screen of Saint Arda's, three shut in under it, a company had been sent five hours off to a supper
+  // (OR-12375): what shuts the way stands here, and is to be tried.
+  it('are first one behind what shuts the way here and can be worked at', async () => {
+    const screened = `Place cistern "the cistern" is room within keep indoors.
+      Passage well "the well stair" is stair between chapel and cistern.
+      Thing grate "the iron grate" on well { State shut blocking "An iron grate is across it.". State open "It is open.". }
+      ${troll} ${abroad} Objective sunk when not been(party, cistern) toward cistern "Go down to the cistern.".`;
+    const t = await inside(keep(screened), 'vaulted', '=22:00');
+    expect(offered(t)).toEqual(['Resolve to go down to the cistern']);
+  });
+
   it('are never one shown to go no further and passed over for another, nothing having happened since', async () => {
     const t = await Tiny.start(`
       Place vale "Ness" is settlement.
