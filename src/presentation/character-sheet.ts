@@ -137,19 +137,29 @@ export class CharacterSheets {
   // says from the score the rules read (the cold rounds' "INTELLIGENCE dense" beside "Mental incisive": OR-7999).
   static persona(campaign: CampaignView, ref: string, c: Creature): PersonaShown | undefined {
     const held = CompanySenses.persona(campaign, ref, Persona.order);
-    return held && this.told(campaign.catalog, c, held, { pronouns: CampaignReading.pronoun(campaign, ref) });
+    return held && this.told(campaign.catalog, c, held, { pronouns: CampaignReading.pronoun(campaign, ref),
+      apart: this.toldOthers(campaign, c.id) });
+  }
+  // What is told already of those of the company before somebody, or of all of it, for one not of it.
+  private static toldOthers(campaign: CampaignView, id: string): Set<string> {
+    const { creatures, partyIds } = campaign.readout, at = partyIds.indexOf(id);
+    return PersonaStory.apart((at < 0 ? partyIds : partyIds.slice(0, at)).flatMap(m => {
+      const { persona } = creatures.find(x => x.id === m) ?? {};
+      return persona ? [Persona.unpack(persona)] : [];
+    }));
   }
   // Somebody told, wherever they are met (a member's page, a life being made, one who would join the company): by the
   // trade they had, the armour and the weapon they are seen with, and their persona's words.
   static told(catalog: ItemCatalog, c: Creature, held: Record<string, number>,
-    who: { pronouns?: string | undefined; name?: string }): PersonaShown {
+    who: { pronouns?: string | undefined; name?: string; apart?: ReadonlySet<string> }): PersonaShown {
     const trade = CharacterFacts.given.backgrounds()[c.backgroundId ?? ''], { worn } = this.sheet(catalog, c);
     const [armour, hand] = ['body', 'weapon'].map(s => worn.find(w => w.slot === s)?.item?.name.toLowerCase());
     // A human of no calling is as most people are: nothing to tell.
     const kind = this.kind(catalog, c).replace(/ ?commoner$/, '');
     return PersonaStory.of(who.name ?? c.name, who.pronouns, held, { ...kind !== 'human' ? { kind } : {},
       ...trade ? { trade: BackgroundCatalog.called(trade, who.pronouns).toLowerCase() } : {},
-      ...armour && armour !== 'clothing' ? { worn: armour } : {}, ...hand ? { hand } : {} });
+      ...armour && armour !== 'clothing' ? { worn: armour } : {}, ...hand ? { hand } : {},
+      ...who.apart ? { apart: who.apart } : {} });
   }
   // Their people and their calling: "elf mage".
   private static kind(catalog: ItemCatalog, c: Creature): string {
@@ -167,7 +177,8 @@ export class CharacterSheets {
     const hire = this.hire(campaign, group);
     const sheet = this.sheet(campaign.catalog, c);
     const persona = c.persona ? this.told(campaign.catalog, c, Persona.unpack(c.persona),
-      { name: (called ?? c.name).split(', ')[0]!, pronouns: CampaignReading.pronoun(campaign, group) }) : undefined;
+      { name: (called ?? c.name).split(', ')[0]!, pronouns: CampaignReading.pronoun(campaign, group),
+        apart: this.toldOthers(campaign, c.id) }) : undefined;
     const techniques = [...c.base.abilities ?? [], ...Roles.grants(c.role)]
       .map(a => Content.abilities.find(x => x.id === a)).filter(a => !!a)
       .map(a => ({ name: a.name, text: MechanicsText.full(a, { ...Object.fromEntries(CreatureSchema.attributes

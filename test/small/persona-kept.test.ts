@@ -9,6 +9,7 @@ import { QualityWords } from '../../src/presentation/quality-words';
 import { PersonaFacts } from '../../src/campaign/persona-facts';
 import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';
+import type { CreatureStore } from '../../src/creature-store';
 import { PersonaStory, type PersonaShown } from '../../src/presentation/persona-story';
 
 // Who each of the company is (eco's persona; the owner, 3 and 4 December): drawn by the person template, the one way a
@@ -31,6 +32,22 @@ const members = (s: PlaySession) => s.campaign.readout.creatures
   .filter(c => s.campaign.readout.partyIds.includes(c.id));
 
 describe('a person\'s persona', () => {
+  it('is told of each of the company in lines of their own (OR-12761)', async () => {
+    const t = await Tiny.start(`${place(2)} Initially Assert restful(yard).
+      Initially Set quantity(party, rations) to 3.`, { horizon: ['care'], party: ['Tilda', 'Edwy'].map(name => ({ name,
+      raceId: 'human', classId: 'ranger' })) });
+    // Two as hale as each other, whose hale has one line; the second of a word more, which has lines too.
+    const hale = (more: Record<string, number> = {}) => Persona.order.map(w =>
+      ({ vigor: 6, ...more } as Record<string, number>)[w] ?? 3).join('');
+    const { creatures } = t.campaign as unknown as { creatures: CreatureStore };
+    const lease = creatures.acquire(t.campaign.readout.partyIds);
+    lease.creatures.forEach((c, i) => { c.persona = hale(i ? { valor: 5 } : {}); });
+    lease.commit(lease.creatures); lease.release();
+    await t.look().perform('rest(t__yard)');
+    const told = sheets(t).map(p => p!.told);
+    expect(told.map(p => p.includes('not been ill a day'))).toEqual([true, false]);
+    expect(told[1]).toContain('Edwy');
+  });
   it('is drawn by the person template, keyed by who they are, beside the qualities and name drawn as before', () => {
     const made = (seed: string) => new Content(seed).createCreature(ItemCatalog.canon, 'hero', { raceId: 'elf',
       classId: 'mage' });
