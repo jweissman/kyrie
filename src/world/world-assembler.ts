@@ -109,7 +109,7 @@ export class WorldAssembler {
     region.calendar = RegionWeather.year(new Expressions(RandomStreams.key(seed, 'world', 'calendar')));
     // One protagonist, with an origin in this world; or a company, each with an old acquaintance somewhere in it.
     const origin = options.origin ? (await Origins.load(base)).find(o => o.manifest.id === options.origin) : undefined;
-    // Outfitted by the standing the life begins in (a commoner's own knife: Standings).
+    // Outfitted by the standing the life begins in (a commoner's own dagger: Standings).
     const party = origin ? [WorldStart.kit(Origins.protagonist(origin.manifest, (options.party ?? this.fixture)[0]!,
       { chosen: !!options.party, region, placements }))] : options.party ?? this.fixture;
     const contacts = origin ? [] : this.contacts(region, party, seed);

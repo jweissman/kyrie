@@ -98,7 +98,7 @@ describe('a life made by the engine, set out on', () => {
     const made = await Making.whole(host), f = await host.handle({ kind: 'set-out', opening: 'none' }) as Frame, now = HeroPage.of(f.screen)!.hero;
     const { likeness: before, ...shown } = made.hero!, { likeness: after, ...played } = now;
     expect(shown).toEqual(played);
-    // A commoner's own knife, no calling's arms.
+    // A commoner's own dagger, no calling's arms.
     expect([shown.line, shown.figures.find(x => x.id === 'hand')?.value]).toEqual(['Dwarf commoner, level 1', 'Dagger']);
     expect([before?.across, before?.down]).toEqual([after?.across, after?.down]);
   }, 240000);

@@ -12,7 +12,7 @@ import type { Region, Settlement } from './region-writer';
 // of the calling's (unsaid, the calling's), and the reference's facts of it; and why it is a difficult choice, where
 // it is one (the commoner's "low birth": CardDraw). Its coin is the wealth chart's (Wealth).
 export interface Standing {
-  id: string; name: string; line: string; say: string; kit?: string[]; carries?: string;
+  id: string; name: string; line: string; say: string; kit?: string[];
   calling?: string; facts: string[][]; difficult?: string;
 }
 
@@ -30,7 +30,7 @@ export class Standings {
   static of(id: string | undefined): Standing {
     return this.all.find(s => s.id === id) ?? this.all.find(s => s.id === this.default)!;
   }
-  // The protagonist as their standing outfits them: a commoner carries their own (a knife and a candle), never the
+  // The protagonist as their standing outfits them: a commoner carries their own (a dagger and a candle), never the
   // calling's arms and armour; what the origin gives them besides (a letter, a token) is still theirs. Their purse is
   // the wealth chart's alone (started), not their trade's coin besides.
   static kit(member: CreatureGenerationContext): CreatureGenerationContext {

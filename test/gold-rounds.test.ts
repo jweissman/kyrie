@@ -43,7 +43,7 @@ describe('the gold on seed owner10, a ranger from the oubliette', () => {
     expect(r.places.length).toBeGreaterThan(60);
   }, 240000);
 });
-// A commoner on owner10 (OR-8981): the commoner's own calling since OR-8850, four hit points and a knife, Wenna with
+// A commoner on owner10 (OR-8981): the commoner's own calling since OR-8850, four hit points and a dagger, Wenna with
 // her. The gold had led her from the haulage way into the pump-room, whose spiders lie in wait and spring on a company
 // with no keen eyes, and they ended her at 34 moves: the way in was reckoned by nothing (a band that lies in wait was
 // not read as falling on whoever comes in), and as met at the door, not as sprung on her (one fight in sixty, where

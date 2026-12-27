@@ -14,7 +14,7 @@ import { CompanyLight } from '../../../src/presentation/company-light';
 // owner, 29 November, evening: "The commoner shouldn't have access to most heroic-level quests and engagements — they
 // should have to 'live' in the engine, make an earning, use their fatigue points wisely"; doc/design/
 // direction-2026-11-29-standing.md; the feature map's standing-start). On s0, the reference town, a commoner sets out
-// with three coin and a knife. They hire on at the store for the day and split wood for the house, each paying a little
+// with three coin and a dagger. They hire on at the store for the day and split wood for the house, each paying a little
 // and spending their strength, until they are weary and nobody will take them on; they sleep at the shrine for a coin,
 // eat, and go back to work, day after day, the purse never below nothing and no work taken weary. At twenty coin of
 // wages the store-keeper vouches for them: the station is a hero's, said once, and the commoner's own aim is gone. On
@@ -45,7 +45,7 @@ describe('Character › The commoner lives in the engine', () => {
       expect(n('quantity', 'party', 'gold')).toBeGreaterThanOrEqual(0);
     };
     const aims = () => (s.aims ?? []).map(a => a.id);
-    // No coin and a knife (the wealth chart, OR-7451: "commoner should start with literally nothing"); nobody's; the
+    // No coin and a dagger (the wealth chart, OR-7451: "commoner should start with literally nothing"); nobody's; the
     // living to make the one aim of the standing.
     expect([n('quantity', 'party', 'gold'), holds('stationOf', 'party', 'station_commoner')]).toEqual([0, true]);
     await act('^To the landing');

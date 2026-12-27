@@ -9,10 +9,10 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
     In: Character › A standing chosen at the start
     Test: asks the standing in a phase of its own, its four by what each holds and owes, taken by a hold
 
-  Scenario: sets out with the standing chosen, the commoner with a knife and the life made saying so
+  Scenario: sets out with the standing chosen, the commoner with a dagger and the life made saying so
     Spec: test/features/character/standing-chosen.pin.test.ts
     In: Character › A standing chosen at the start
-    Test: sets out with the standing chosen, the commoner with a knife and the life made saying so
+    Test: sets out with the standing chosen, the commoner with a dagger and the life made saying so
 
   Scenario: makes an aristocrat a noble, not asked a heroic calling, and a hero a hero again
     Spec: test/features/character/standing-chosen.pin.test.ts
