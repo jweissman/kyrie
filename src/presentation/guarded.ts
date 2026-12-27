@@ -8,7 +8,7 @@ import { SiteOutsides } from './site-outsides';
 import { DangerSense } from './danger-sense';
 import { Knowing } from './knowing';
 import type { ExitRow } from './screen-types';
-import { Keepers, Ways } from '../process';
+import { Keepers, Provocation, Ways } from '../process';
 import { CompanySenses } from './company-senses';
 import { KnownWays, type Over, type Way } from './known-ways';
 
@@ -150,9 +150,13 @@ export class Guarded {
   }
   // The first band there that would fall on the company in a fight it could lose or that could end the one who plays
   // (as hostile; a door's dreaded mark), by id: no room to carry one of the company down into (AimCare.past, OR-10022).
+  // Struck at first, or, heard and one that falls on whoever comes in, as it would fall on them (Provocation.comes),
+  // which is how the row of the way in is reckoned: the dead at the stair's foot, a fair fight begun by the company and
+  // a hard one begun by them, had held the way on, marked a danger, under "still to be explored" (OR-12837).
   static dreading(campaign: CampaignView, place: string): string | undefined {
     return Keepers.bands(campaign, place).find(g => !Knowing.tolerates(campaign, g)
-      && DangerSense.asks(campaign, g));
+      && (DangerSense.asks(campaign, g) || (Provocation.comes(Guarded.world(campaign), g, campaign.playerActor)
+        && DangerSense.asks(campaign, g, true))));
   }
   // Any of these: a place the page leads into for no aim while the company is as it is. Never for a band that lets it
   // be (as hostile): the goblins s4's monk had sat down with under the air shaft had shut the whole of the old workings

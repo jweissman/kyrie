@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { DangerSense } from '../../src/presentation/danger-sense';
 import { Tiny } from '../support/tiny';
 
 // A door of the site seen from within is no more of it to be gone to while a room that is none is left (SiteRest.door,
@@ -42,5 +43,51 @@ describe('a door of the site seen from within', () => {
     const t = await inside(mill.replace('  Passage arch "the arch" is path between hall and race.',
       '  Passage arch "the arch" is path between doorway and race.'));
     expect(t.gold.map(a => a.label)).toEqual(['To the doorway']);
+  });
+});
+
+// The way on into a fight heard from the way in, fair begun by the company and one it could fall in begun by them, is
+// passed by as any such fight is, and said (Guarded.dreading, OR-12837). At the back-stone of a barrow a warrior read
+// "the barrow under the beeches is still to be explored" with nothing gold, over the stair down to the restless dead,
+// "a hard fight"; and in the cross-chamber the same again, a plain recess unseen beside the held one.
+const heard = (recess = '') => `
+  Place moor "the moor" is room outdoors.
+  Place hold "the hold" is site.
+  Place hall "the hall" is room within hold indoors.
+  Place foot "the pit" is room within hold indoors.
+  Place vault "the vault" is room within hold indoors.
+  Place passage "the passage" is room within hold indoors.
+  Passage way_in "the way in" is door between moor and passage.
+  Passage gap "a gap" is path between passage and hall.
+  Passage stair "a stair down" is path between hall and foot.
+  Passage arch "an arch" is path between foot and vault.
+  ${recess}
+  Person dead "the restless dead" at foot { Role "the dead". Species wolf. Numbers 1. Level 2.
+    Temperament savage. Lair foot. }
+  Initially Assert drawable(dead).
+  Observe breath at hall as sound when able(dead) and at(dead, foot) "A breath let out, and out, and never drawn in.".
+  Objective bottom when not been(party, vault) toward hold "Find the bottom of {hold}.".
+  Company party "You" of 1 at moor.
+  Goal false.`;
+const recess = (from: string) => `Place recess "the south recess" is room within hold indoors.
+  Passage turn "a turn in the wall" is path between ${from} and recess taking 30 minutes.`;
+const down = async (kyr: string) => {
+  const t = (await Tiny.start(kyr, { horizon: ['probing', 'inhabitants', 'belongings', 'conflict'] })).follow('bottom');
+  await t.play('Into the hold', 'To the hall');
+  // A fight that is asked of again as they fall on the company, and not as it would fall on them.
+  expect([false, true].map(coming => DangerSense.asks(t.campaign, 't__dead', coming))).toEqual([false, true]);
+  return t;
+};
+const read = (t: Tiny) => ({ gold: t.gold.map(a => a.label), said: t.glance.continuance?.said });
+describe('a way on held by a fight that is only heard', () => {
+  it('is said to be the way on, at a risk, where nothing else is left', async () => {
+    expect(read(await down(heard()))).toEqual({ gold: [], said: 'Your aim\'s way on is to the pit, at a risk.' });
+  });
+  it('is passed by for a room beside it with no such fight', async () => {
+    expect(read(await down(heard(recess('hall')))).gold).toEqual(['To the south recess']);
+  });
+  it('is turned back from to a room not yet seen, and the page says why', async () => {
+    expect(read(await down(heard(recess('passage'))))).toEqual({ gold: ['To the passage'],
+      said: 'In the pit is a fight you could fall in. Not yet seen: the south recess.' });
   });
 });

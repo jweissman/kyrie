@@ -3062,6 +3062,6 @@
     "test/small/need-told-once.test.ts": 1600,
     "test/small/no-rest-in-reach.test.ts": 1800,
     "test/small/row-lit.test.ts": 1200,
-    "test/small/site-door-last.test.ts": 1600
+    "test/small/site-door-last.test.ts": 2400
   }
 }

@@ -48,6 +48,13 @@ export class Provocation {
       && this.heard(world, g, here) && !this.holds(world, 'routed', g)
       && this.falls(world, g, b.actor) && !(b.actor && this.holds(world, 'tolerates', g, b.actor)));
   }
+  // Whether a band falls on whoever comes in to it (arrival), told of somewhere the company may stand, from wherever it
+  // stands now: what a room is weighed by before the page leads toward it (Guarded.dreading, OR-12837).
+  static comes(world: World, band: string, actor?: string): boolean {
+    return ['drawable', 'lurks'].some(r => world.relates(r) && world.related(r).some(f => f.args[0] === band))
+      && this.heard(world, band) && !this.holds(world, 'routed', band) && this.falls(world, band, actor)
+      && !(actor && this.holds(world, 'tolerates', band, actor));
+  }
   // Whether what a way's going leads into lies in wait there, its sign showing at the way (Ways.lurking).
   private static signed(action: Operator, world: World): boolean {
     const { actor, origin, destination } = action.bindings ?? {}, to = action.movement?.destination ?? destination;
@@ -61,8 +68,9 @@ export class Provocation {
   }
   // Whether the band is told of where the company stands: a sound or a sign there while the band is where it is
   // (DeepSounds' heard, or an author's own; OR-9547: never known by the observation's name).
-  private static heard(world: World, band: string, here: string): boolean {
-    return (world.module.observations ?? []).some(o => o.place === here && (o.aspect === 'sound' || o.aspect === 'sign')
+  // Or told of anywhere, where no place is given.
+  private static heard(world: World, band: string, here?: string): boolean {
+    return (world.module.observations ?? []).some(o => (!here || o.place === here) && (o.aspect === 'sound' || o.aspect === 'sign')
       && Conjuncts.asks(o.when, 'at', band) && world.test(o.when));
   }
   private static holds(world: World, name: string, ...args: string[]): boolean {

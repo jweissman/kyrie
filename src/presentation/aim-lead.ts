@@ -410,12 +410,17 @@ export class AimLeading {
   // camp never looked into (s7's thief: OR-12481). Nor is a room beside this one, not yet seen, any less the rest of
   // the site for being next to it: there, the north recess unseen, nothing was gold again (s0's cleric: OR-12558). But
   // where a keeper it has met stands on that way, that is what the aim waits on, and is said (AimAside.guarded).
-  private static further(campaign: CampaignView, stand: Stand, def: Objective, near: { source: string; p: string }):
-    AimLead | undefined {
+  // Nor, where no way it knows comes there, is the nearest room not yet seen the way on while that is a fight it could
+  // fall in: a side recess so held had left the north recess beside it in no gold, under "still to be explored"
+  // (OR-12837).
+  private static further(campaign: CampaignView, stand: Stand, def: Objective,
+    near: { source: string; p: string; way: string[] }): AimLead | undefined {
     const { here } = stand, recall = CompanyRecall.of(campaign), way = this.way(campaign, here, near.p);
     if (near.source !== 'beyond' || (way.length && !Stranded.shuns(campaign, way))) { return undefined; }
     const unmet = way.length > 0 && !way.some(p => Guarded.keeper(campaign, p));
-    return unmet || stand.ways.every(w => w.barred || recall.been(w.to) || Stranded.refused(campaign, here, w.to))
+    const risk = !way.length && near.way.slice(1).some((to, i) => Stranded.refused(campaign, near.way[i]!, to));
+    return unmet || risk
+      || stand.ways.every(w => w.barred || recall.been(w.to) || Stranded.refused(campaign, here, w.to))
       ? this.unfinished(campaign, stand, def.id) : undefined;
   }
   // The places on the quickest way from one place to another (the first first), or none: by the ways the company
