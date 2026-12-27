@@ -1,0 +1,158 @@
+---
+id: strawking
+title: The Straw King of Nanthaver
+---
+// ── What the road and the green show ────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+*The road comes down off the fell between hedges hung with ribbon, past a milestone, and turns into a long village street with a church at the top of it.*
+[id road_smoke] [when not crowned(party) and not over()] [as feature] *Smoke is going straight up from every chimney, and a bell somewhere is being struck once, flat, to see if it will do.*
+---
+SITUATION green-scene at green
+[id green_waiting] [when not crowned(party) and not over()] *The green is a trodden oval with a stack of furze and brush in the middle for the evening fire, a trestle with a cake on it, and a chair on the Moot Stone with a great deal of straw bound to it. The whole village stands round it, trying not to look at the chair.*
+[id green_day] [when crowned(party) and not over() and not bellRung(party)] *The green is a trodden oval with a stack of furze and brush in the middle, a lime tree with ribbons in it, and the Straw Chair on the Moot Stone. Nanthaver goes about its work in its good boots, and keeps one eye on you.*
+[id green_dusk] [when bellRung(party) and not over()] *There is nobody on the green. The furze is stacked for the fire, and the Straw Chair is empty on the Moot Stone.*
+[id green_after] [when over()] *The green is a trodden oval with a black patch in the middle, a lime tree with ribbons in it, and a chair that is an ordinary chair again.*
+[id frost_sky] [when weather() == 1 and crowned(party) and not bellRung(party)] [as feature] *The sky is hard and clear and the puddles are iron. Every cart-rut on the green stands up like a rope.*
+[id fog_sky] [when weather() == 2 and crowned(party) and not bellRung(party)] [as feature] *A white fog lies in the beck bottom and has begun to climb the green. By afternoon it will be at the church.*
+[id rain_sky] [when weather() == 3 and crowned(party) and not bellRung(party)] [as feature] *The north is the colour of a slate. The old people on the green keep looking at it and not saying.*
+[id green_masks] [when masked(party) and reignOn()] *Every face on the green is covered. The carpenter is a heron, and the schoolmistress a bear, and a child who is certainly somebody's child goes about as a fox, taking pies from the table and handing them to people at random.*
+[id green_table] [when tabled(party) and reignOn()] *Two long trestles have been put end to end across the middle of the green, with a place at them for every door in Nanthaver.*
+[id green_serve] [when served(party) and reignOn()] *The Reeve goes between the tables in an apron, with a tray, and nobody gives him a thing to do that he is able to do well.*
+[id green_chain] [when over() and reeveExposed(party)] [as feature] *There is a Reeve's chain on the lime tree. Nobody has the nerve to take it down.*
+[id green_chalk] [when over() and margedSpoke(party)] [as feature] *Somebody has chalked a line on the Chair, at the height of a King's chest. Nobody will say who. Children touch it going to school.*
+---
+SITUATION lane-scene at lane
+*The lane goes down from the green to the beck, past a pump, with the smithy on one side of it and the mill at the bottom.*
+---
+// ── Marged Hesp, who bakes the bean in ──────────────────────────────────────────────────────────────────────────────
+PERSON marged: Marged Hesp, at green
+Role "the baker of Nanthaver, Mistress of the Straw". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
+*A broad woman with flour to the elbows is holding a knife over the last wedge of a very large cake, and watching the road.*
+MARGED HESP. Off the road. Good. You'll do. You've feet, you came by the road, and you've never been here. Those are the three qualifications.
+Greets "A broad woman with flour to the elbows has put a cloth over what is left of a very large cake. 'Marged Hesp,' she says. 'You'll do. But I'll not crown a King for the fag-end of a day. There's a warm place by my oven, and the bean will keep till morning.'" when not crowned(party) and not morning() and not over().
+Greets "A broad woman with flour to the elbows is scraping a cake-board with the side of her knife. 'Marged Hesp,' she says. 'You're a day late, or a year early. It comes to the same.'" when over().
+Greets again "'Of course,' says Marged Hesp, 'you could have stopped.' She is scraping the cake-board. 'We crowned a ladle.'" when refused(party).
+Greets again "'You walked off in it,' says Marged Hesp. 'Thirty-four years, and nobody's walked off in it.' She sounds, if anything, impressed." when walkedOff(party).
+Greets again "Marged Hesp is on the milestone at the top of the green, looking down the road for next year's. 'I'll tell them at the gate,' she says. 'What the day's for. I've been practising it on the cat.'" when over() and margedSpoke(party).
+Greets again "Marged Hesp is scraping the cake-board with the side of her knife, which is a thing she has done after every Upturn since she was nineteen. 'I never ask what they carry,' she says. 'I just bake.'" when over().
+Greets again "Marged Hesp looks at the barn door, and then at you, and for once says nothing." when bellRung(party) and not over().
+Greets again "'Majesty,' says Marged Hesp, and then, as one does to a child who has done well at a thing, 'sit down a minute.'" when reignOn().
+AGAIN:
+*Marged Hesp looks you over for the crown's fit, as she would look at a hen she had bought, and finds fault with it, and is pleased.*
+---
+SITUATION cake at green
+[id cake_seen] [when not crowned(party) and not over() and morning()] *The cake is as wide as a cartwheel and has been cut into forty wedges, all gone but one. Round it the village is arranged in its good boots, not looking at the stranger, in the way a village does when it has already decided.*
+> [id cake_bite] [when not crowned(party) and not over() and morning()] Take the last slice of the cake
+*Marged Hesp holds it out the way you hold out a coin to a child you are not sure is clean. The crumb is dense and sweet with peel. You find the bean with a back tooth.*
+*The green goes quiet. Then forty people say 'Majesty' in forty different tones, and a boy at the back laughs and is cuffed.*
+MARGED. Spit it in your hand. Hold it up. That's the crown. Mind, it's straw, it'll itch.
+*She sets it on your head herself, with both hands, as one settles a lid. There is a loop of plaited straw at its front, left open, the width of a finger. She does not look at it. She puts a pig's bladder on a stick into your fist.*
+MARGED. That's the bauble. Don't hit anyone with it you aren't prepared to marry.
+(crowned) (Set bellAt(party) to day(clock) * 144 - 84.) (Set noonAt(party) to day(clock) * 144 - 120.) (10 minutes)
+> [id cake_sleep] [when not crowned(party) and not over() and not morning()] Sleep by Marged Hesp's oven till it is light
+*It is a brick floor with the heat still in it, and it smells of peel. Some time before dawn somebody steps over you with a tray, and says, to somebody else, that this one snores.*
+(Time until hour 6.) (Resolve recover(actor).) (Set lastSlept(actor) to day(clock) * 144 - 12.) (Retract weary(actor).)
+> [id refuse_crown] [when not crowned(party) and not over()] [grave: Nanthaver will not keep its day for you. It will crown somebody else.] Say that you are only passing through
+MARGED. Of course you are. Everybody is.
+*She does not put down the knife. She is looking along the road behind you, for the next one.*
+MARGED. The gate'll be open tomorrow. Today it's the King's.
+(refused)
+---
+// ── The knots: what the year's trouble is, and who has tied it ──────────────────────────────────────────────────────
+SITUATION knots at green
+> [id knots_tied] [when crowned(party) and not tied(party) and not over()] Stand while the houses tie their knots
+*Somebody puts a cloak on you that has been a cloak since before the church. Somewhere a drum begins. It is not a very good drum. Then the houses of Nanthaver come up one at a time with their knots of straw, and tie them on, and look at the knot and not at you.*
+*Marged Hesp counts three dry beans into your palm, off the same string as the one you bit. 'One for each Edict,' she says. 'From the Chair, so they can hear you. When they're gone, you've done giving orders.'*
+(20 minutes) (tied) (+3 edict_bean)
+---
+EVENT tie_mare when tied(party) and mareYear() and not knows(party, knot_mare)
+*A girl's arm comes out through the grating of the lock-up, as far as the elbow, with a knot in its fingers. Somebody carries it across to you. It has a grey horsehair in it.*
+(nest to lockup) (eurig to stable) (learn knot_mare)
+---
+EVENT tie_drum when tied(party) and drumYear() and not knows(party, knot_drum)
+*The miller ties hers without looking up. It is white with flour, and she pulls it very tight. 'Rats,' says Ismay Skene, though nobody has asked her. At the door of the inn a sergeant in a grey coat is watching her do it.*
+(ismay to floor) (kit to loft) (thackwray to inn) (sallender to barn) (learn knot_drum)
+---
+EVENT tie_barn when tied(party) and drumYear() and not knows(party, barn_open)
+*Across the green, in the long barn, a big man in a chain of office can be heard shouting about trestles.*
+(learn barn_open)
+---
+EVENT tie_wall when tied(party) and wallYear() and not knows(party, knot_wall)
+*Two old women come from opposite ends of the green and tie theirs at the same time, one on each shoulder. Neither of them says that she has seen the other.*
+(lowri to bridge) (anwen to bridge) (learn knot_wall)
+---
+EVENT tie_race when tied(party) and raceYear() and not knows(party, knot_race)
+*The crowd opens three paces wide, and a carter comes through the gap with a knot he has tied very small. 'Harrowgate,' he says. Nobody else says anything until he has gone back down the lane.*
+(amos to lane) (wren to pond) (learn knot_race)
+---
+EVENT tie_tin when tied(party) and tinYear() and not knows(party, knot_tin)
+*The smith's is not straw. He has made it out of wire. 'It'll burn,' says Dai Penrose. It will not.*
+(dai to forge) (ifor to forge) (learn knot_tin)
+---
+EVENT tie_lady when tied(party) and not knows(party, first_knot_open)
+*The loop at the front of the crown is the first knot, and the Lady of the Manor ties it. Everybody waits. An old man in the crowd says, 'Gwenllian,' and is hushed; and the loop is left hanging open, and Marged Hesp says that will do, that's all of them, go home.*
+(learn first_knot_open)
+---
+SCENE marged-custom with marged when reignOn()
+> [id m_custom] [once] Ask Marged what a Straw King does
+MARGED. Sits. Says three Great Edicts, from the Chair, and the parish does them, so long as it isn't a death. We've had every kind. Walked to church backward. Fed the pigs the vicar's hat. Nobody remembers who said the pig one, and nobody will admit to the hat.
+*She wipes her hands down her apron, one at a time.*
+MARGED. And you wear the knots. Each house ties one on you for its year's trouble. Then the bell goes, and there's bread in the long barn, and the Guard walk you out to the Stone and burn them, and you've a purse and a loaf and you go on your road. Till they're burned nobody's to be hit, or sued, or locked up. That's the day. Elis has the candle.
+(learn custom_known)
+> [id m_saying] [once] [if you know custom_known] Ask Marged what the bread in the long barn is for
+MARGED. Eating.
+*She finds a crumb on the board and deals with it.*
+MARGED. It's only old. Anybody may say anything to your face, in there, and you're not to answer. There was a time they did. Now they have the bread.
+(learn saying_known)
+> [id m_bean] [once] [if you know custom_known] Ask Marged why the bean was in your slice
+MARGED. It's always in the stranger's. Thirty-four years. There's always a stranger; the road being what it is.
+*She does not drop her eyes.*
+MARGED. A neighbour's decree is a neighbour's grudge. If it's one of us, the others have to be angry at him the morning after. If it's you, you're gone by dark. Nobody holds a grudge for a King who's on the Dun Rì road. They hold it for the one that stayed.
+*She looks at the road behind you.*
+MARGED. Don't say I said so.
+(learn bean_why)
+> [id m_gwen] [once] [if you know first_knot_open] Ask Marged about the loop at the front of the crown
+MARGED. The Lady's knot. She'd tie it and say nothing, and the King never knew what it was she carried. Gwenllian Mabbot did it thirty years. She died in March, and the steward will not look at it. I've asked him. I've been very polite.
+*She turns the knife over.*
+MARGED. She was funny. Not the kind that tells it; the kind that sits there while you tell it wrong. Every Upturn she'd say, Cadwy, an hour in the ears. There's a pair of ass's ears plaited for the steward each year, and he's never worn them, and she never once stopped asking. I used to think it was a joke.
+*She sets the knife down.*
+MARGED. She said he was keeping the day too tidy. She said it as if it were a thing a man could die of.
+(learn gwen_joke)
+> [id m_last] [once] [if you know custom_known] Ask Marged about the last Straw Kings
+MARGED. A pedlar, last year. He decreed every dog in Nanthaver be called Sir. They answer to it yet. Before him a drover, who had the sexton and the pig change places for a day. The pig did very well.
+*She smiles with half her mouth.*
+MARGED. Before him there was a bad one.
+> [id m_nest] [once] [if you know knot_mare] Ask Marged who is in the lock-up
+MARGED. Nest Tudwal. Horse-dealer's girl; the father's dead. The steward's sworn she stole a mare. I'll tell you what I know, which is that the whole parish saw Eurig Mabbot give her that halter on this green at midsummer, and the whole parish has since forgotten.
+*She goes at the cake-board with the knife.*
+MARGED. It's a thing the parish does. We're very good at it.
+(learn mare_gift)
+> [id m_tinker] [once] [if you know col_drowned] Ask Marged what the King decreed the day Col Harrowgate drowned
+*Her hands stop on the board.*
+MARGED. Who's been talking at the water?
+YOU. Nobody has said what the decree was.
+MARGED. A tinker. Sat in that chair like a bishop and thought himself funny. Decreed every boy in Nanthaver should jump the mill-race at noon, so that he could see them wet. Fourteen boys on the bank. Thirteen came out laughing. The Moelwyn brothers went in for the other, and neither of them could swim.
+*She looks at the straw on her sleeve.*
+MARGED. I picked him. I've picked every one. I put the bean in his slice with this hand. He went at dusk, singing, and he never knew. Nobody wrote to tell him, and nobody was brave enough to want to.
+(learn tinker_decree)
+> [id m_masks] [once] [if you know custom_known] [unless masked] Ask Marged where the masks are kept
+MARGED. In the chest under the Chair. Forty, and not one with a face anybody would know. People are wonderful brave behind a heron.
+(learn masks_known)
+---
+SITUATION m-posset with marged
+> [id m_posset] [if you know efa_cup] [when reignOn() and efaHere() and not holding(party, posset) and not efaWary(party) and not possetRefused(party)] Ask Marged for a cup of something to settle a sergeant
+*Marged looks at you for as long as it takes to count to eleven.*
+MARGED. Gout. It's for gout. I've given it to three bailiffs in my life, and one of them has not forgiven me and one of them married me, and I won't say which. (beat) The King's cup is not refused. That's the old law, and it's the only part of the old law I'd stand behind in front of a magistrate.
+*She takes a stoppered horn cup from under the trestle, where it has been, you realise, all morning.*
+(check persuasion fair) (+1 posset)
+OTHERWISE:
+MARGED. Not on a stranger's word. Ask me when you've said what it's for, and meant it.
+(possetRefused)
+---
+// ── After the day ───────────────────────────────────────────────────────────────────────────────────────────────────
+SCENE marged-after with marged when over()
+> [id seat_reflection] [once] [when not refused(party)] Ask Marged about the letter from Dun Rì
+MARGED. They've a seat to fill, and more backsides than seat. They've asked me up with a loaf.
+*She holds up a dry bean, between finger and thumb, for you to look at.*
+MARGED. I'm to bake for all of them that want it, and put this in one. Whoever bites it sits in the big chair for a day, and every soul in the town may say what they like to that face, and it's not to answer. I said, that'll thin them out.
+(learn seat_witness)

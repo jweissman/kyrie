@@ -1,0 +1,72 @@
+// The Straw King of Nanthaver, in a year when the sergeant has come about a drummer.
+Module strawking_drum "The Straw King of Nanthaver, the drummer's year" {
+  Spec refuses "a stranger who will not be crowned is let go by" seed a {
+    Play "^To Nanthaver green", "Say that you are only passing through".
+    Expect asked "It will crown somebody else". Expect reached(e_passed).
+  }
+
+  Spec found "a King who does nothing hears the drum stop when the knots are burned" seed a {
+    Given measure rider() = 2.
+    Play crown, dusk, stone, "Burn the knots".
+    Expect told "stops half through a bar". Expect reached(e_found) and not at(kit, loft).
+  }
+
+  Spec unburned "where nothing is burned there is no smoke for the sergeant to search by" seed a {
+    Given measure rider() = 2.
+    Play crown, dusk, stone, "Untie each knot".
+    Expect reached(e_hid) and at(kit, loft).
+  }
+
+  Spec oath "an oath sworn in the Ass's head frees the drummer to march unhanged" seed a {
+    Given measure rider() = 2.
+    Play crown, drumHeard, sergeant, ass, sergeantTruth.
+    Expect knows(party, sergeant_needs) and knows(party, reeve_wrote).
+    Play kitHears. Expect kitWilling(party).
+    Play dusk, hear, "Put an oath in the Ass's mouth", ring, "Stand while the Guard", "Burn the knots".
+    Expect reached(e_sworn) and grateful(ismay, party).
+  }
+
+  Spec marches "a drummer given up without an oath is flogged in the road, when the peace is over" seed a {
+    Given measure rider() = 2.
+    Play crown, drumHeard, sergeant, ass, sergeantTruth, kitHears, "Walk Kit down to the sergeant".
+    Expect kitMarches(party) and soured(ismay, party).
+    Play dusk, stone, "Burn the knots".
+    Expect told "It is twenty". Expect kitFlogged(party) and reached(e_marches).
+  }
+
+  Spec marches_unburned "and is not, that night, where the knots are given back" seed a {
+    Given measure rider() = 2.
+    Play crown, drumHeard, sergeant, ass, sergeantTruth, kitHears, "Walk Kit down to the sergeant", dusk, stone, "Untie each knot".
+    Expect told "Then it is the second halt". Expect not kitFlogged(party) and reached(e_marches).
+  }
+
+  Spec escape "a masked village lets a hare walk out by the road" seed a {
+    Given measure rider() = 2.
+    Play crown, drumHeard, "Ask what she would have the King do", ">chair", "Order all Nanthaver masked", ">loft", "Ask why he left the muster", "Ask whether he'd rather be out", "Put a mask on Kit".
+    Expect kitEscaped(party) and at(party, road) and holding(party, hare_mask).
+    Play dusk, stone, "Burn the knots".
+    Expect reached(e_escaped).
+  }
+
+  Spec tally "told where the drummer is, the sergeant takes him" seed a {
+    Given measure rider() = 2.
+    Play crown, drumHeard, ">inn", "Tell the sergeant where the drummer is".
+    Expect kitTaken(party) and not at(thackwray, inn).
+    Play dusk, stone, "Burn the knots".
+    Expect reached(e_tally).
+  }
+
+  Spec recants "a Reeve in an apron owns his letter, unsays it, and the sergeant lets the mill alone" seed a {
+    Given measure rider() = 2.
+    Play crown, sergeant, apron, "Tell the Reeve that you know whose thumb", "Ask the Reeve to go to the sergeant", "Walk the Reeve to the sergeant".
+    Expect reeveRecants(party).
+    Play dusk, stone, "Burn the knots".
+    Expect reached(e_hid).
+  }
+
+  Spec exposed "the Reeve named before the barn is a Reeve no longer" seed a {
+    Given measure rider() = 2.
+    Play crown, sergeant, apron, dusk, hear, "Name the Reeve before Nanthaver".
+    Expect reeveExposed(party).
+  }
+}

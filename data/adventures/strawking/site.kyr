@@ -1,0 +1,324 @@
+Module strawking "The Straw King of Nanthaver" {
+  // Nanthaver keeps Upturn on the first morning after the last sheaf that has a stranger in it. A cake is baked with a
+  // bean in it, and the stranger who comes in off the road gets the slice with the bean: Marged Hesp has put it there
+  // for thirty-four years, so that the parish never has to crown itself. Whoever bites it is the Straw King till the
+  // dusk bell, and the parish does three Great Edicts of the King's saying. Each house ties a knot of straw to his cloak
+  // for its trouble of the year, and at dusk the Straw Guard walk him out to the Burning Stone and burn them.
+  // Six years ago Marged picked a tinker, whose joke it was that every boy should jump the mill-race; a boy drowned,
+  // and two men going in after him. The day has a second half, the Saying, when the parish may say anything to the
+  // King's face in the long barn and he may not answer. Nobody has used it since.
+  // Four knots a year, drawn by the world: the Lady's, always; one of the two that a sergeant has come about, the grey
+  // mare or the drummer (rider); and two of the three houses, the wall, the race and the tin (spared: the one left out).
+  Description "Nanthaver, a village on a beck, on Upturn: the stranger gets the slice of cake with the bean in it, and is Straw King till the dusk bell, with the parish's troubles tied to the cloak to be burned at its boundary stone.".
+
+  Place country "the Nanthaver country" is region within imbar.
+  Place nanthaver "Nanthaver" is settlement within country.
+  Place bounds_site "the Dun Rì road beyond the parish" is wilderness within country.
+  Place mill "Skene's mill" is building within nanthaver.
+  Place road "the Nanthaver road" is room within nanthaver outdoors.
+  Place green "Nanthaver green" is room within nanthaver outdoors.
+  // The Edicts are said from it, on the Moot Stone in the middle of the green, so that the parish can hear.
+  Place chair "the Straw Chair" is room within nanthaver outdoors.
+  Place lane "the beck lane" is room within nanthaver outdoors.
+  Place belfry "the bell-loft" is room within nanthaver.
+  Place manor "the steward's hall" is room within nanthaver.
+  Place stable "the manor stable" is room within nanthaver.
+  Place lockup "the lock-up" is room within nanthaver.
+  Place inn "the Ass and Anchor" is room within nanthaver.
+  Place barn "the long barn" is room within nanthaver.
+  Place floor "the mill floor" is room within mill.
+  Place loft "the loft over the stones" is room within mill.
+  Place pond "the mill pond" is room within nanthaver outdoors.
+  Place bridge "the beck bridge" is room within nanthaver outdoors.
+  Place forge "Dai Penrose's forge" is room within nanthaver.
+  Place stone "the Burning Stone" is room within bounds_site outdoors.
+  // Where the parish is by night, which is nobody's business.
+  Place homes "their own beds" is room within nanthaver.
+
+  // The church and the inn are at the top of the street, by the milestone; the manor and the lock-up off the green; and
+  // the lane goes down from it past the pump to the smithy, the mill and the water. A way a knot is tied for is one the
+  // King has a reason to go: the rest of the parish keeps its doors to itself.
+  Passage coming_in "the village street" is road between road and green taking 5 minutes.
+  Passage tower_stair "the tower stair" is steps between road and belfry taking 5 minutes.
+  Passage inn_door "the inn door" is door between road and inn taking 2 minutes hidden until knot_drum.
+  Passage moot_step "the step of the Moot Stone" is steps between green and chair taking 1 minute.
+  Passage pound_door "the lock-up door" is door between green and lockup taking 1 minute hidden until knot_mare.
+  Passage manor_path "the manor lane" is path between green and manor taking 5 minutes.
+  Passage stable_door "the stable door" is door between manor and stable taking 2 minutes hidden until knot_mare.
+  Passage barn_doors "the barn doors" is door between manor and barn taking 3 minutes hidden until barn_open.
+  Passage lane_head "the head of the beck lane" is path between green and lane taking 3 minutes.
+  Passage forge_path "the smithy door" is door between lane and forge taking 1 minute hidden until knot_tin.
+  Passage mill_lane "the mill door" is door between lane and floor taking 5 minutes hidden until knot_drum.
+  Passage ladder "the ladder to the loft" is ladder between floor and loft taking 1 minute hidden until kit_known.
+  Passage pond_path "the pond path" is path between lane and pond taking 5 minutes hidden until knot_race.
+  Passage beck_path "the path down to the beck" is path between lane and bridge taking 3 minutes hidden until knot_wall.
+  Passage stone_road "the Dun Rì road to the Burning Stone" is road between road and stone taking 20 minutes hidden until stone_called.
+
+  // ── The day ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  // Crowned of a morning; the sergeant at noon; the bell at dusk, six o'clock, or two hours late where it is so said.
+  Measure bellAt(group). Measure noonAt(group). Measure mended().
+  // The world's own dice: the sky at dusk (1 a hard frost that rings under a hoof, 2 a fog off the beck, 3 rain from the
+  // north), which of the two a sergeant has come about (1 the mare, 2 the drummer), and the house with no knot this
+  // year (1 the wall, 2 the race, 3 the tin).
+  Measure weather(). Measure rider(). Measure spared().
+  Initially Set mended() to 0. Initially Set weather() to (1d3). Initially Set rider() to (1d2). Initially Set spared() to (1d3).
+  Query mareYear() means rider() == 1.
+  Query drumYear() means rider() == 2.
+  Query wallYear() means spared() != 1.
+  Query raceYear() means spared() != 2.
+  Query tinYear() means spared() != 3.
+  Query morning() means hour(clock) >= 5 and hour(clock) < 11.
+
+  Relation refused(group). Relation crowned(group). Relation tied(group). Relation bellRung(group). Relation heardOut(group). Relation saidOut(group). Relation unspent(group). Relation pursed(group).
+  Relation laidOut(group). Relation burned(group). Relation givenBack(group). Relation walkedOff(group). Relation wentHome(group). Relation homeAgain(group).
+  Query decided() means burned(party) or givenBack(party).
+  Query over() means decided() or walkedOff(party) or refused(party).
+  Query reignOn() means tied(party) and not bellRung(party) and not over().
+  Query sayingOn() means bellRung(party) and not saidOut(party) and not over().
+  Query walkOn() means saidOut(party) and not over().
+
+  // An Edict costs a bean of the three that Marged counts out: a King's budget is three of something in his hand.
+  Kind edict_bean "Upturn bean" is treasure worth 0 weighing 0 described "One Great Edict. Marged Hesp counts three of them into the Straw King's hand, and has the last of them back by the dusk bell.".
+  Rule beans_back when (unspent(party) or walkedOff(party)) and holding(party, edict_bean) { Spend edict_bean from party. }
+  Relation tabled(group). Relation plainDay(group). Relation masked(group). Relation bellLate(group). Relation foolDone(group). Relation boyHeard(group).
+  Relation nestOut(group). Relation asHead(group). Relation served(group).
+  Query edictSaid() means tabled(party) or plainDay(party) or masked(party) or bellLate(party) or foolDone(party) or boyHeard(party) or nestOut(party) or asHead(party) or served(party).
+
+  // The steward, and the Lady's knot.
+  Relation cadwySoft(group). Relation cadwyShamed(group). Relation cadwyTied(group).
+  // The grey mare.
+  Relation efaCame(group). Relation cadwyWithdrew(group). Relation efaAsleep(group). Relation efaWary(group). Relation possetRefused(group).
+  Relation eurigWilling(group). Relation eurigFreely(group). Relation eurigPressed(group). Relation eurigSpoke(group). Relation eurigShut(group). Relation riftMabbot(group).
+  Relation nestFled(group). Relation nestCaught(group). Relation nestTaken(group). Relation nestKept(group).
+  Query efaHere() means efaCame(party) and not efaAsleep(party).
+  Query nestFreeLegal() means cadwyWithdrew(party) or eurigSpoke(party).
+  Query nestGone() means efaAsleep(party) and not nestFreeLegal() or nestFled(party) and not nestCaught(party).
+  Query nestSettled() means nestFreeLegal() or nestGone() or nestCaught(party).
+  Rule frost_rings when bellRung(party) and nestFled(party) and not nestCaught(party) and weather() == 1 and not masked(party) and not efaAsleep(party) { Assert nestCaught(party). }
+  // The drummer in the loft.
+  Relation ismayTrusts(group). Relation kitWilling(group). Relation kitWantsOut(group). Relation reeveRecants(group). Relation reeveExposed(group).
+  Relation kitTaken(group). Relation kitFound(group). Relation kitEscaped(group). Relation kitSworn(group). Relation kitMarches(group). Relation kitFlogged(group). Relation kitHid(group).
+  Query kitFate() means kitTaken(party) or kitFound(party) or kitEscaped(party) or kitSworn(party) or kitMarches(party) or kitHid(party).
+  // The two houses on one wall.
+  Relation lowriShut(group). Relation anwenShut(group). Relation lowriTold(group). Relation anwenTold(group). Relation sistersSpoke(group).
+  // Col Harrowgate, six years in the churchyard; the Veseys barred from the green.
+  Relation wrenTrusts(group). Relation wrenWilling(group). Relation wrenSpoke(group). Relation wrenExposed(group). Relation amosSpoke(group). Relation raceMended(group).
+  Query wrenHere() means tabled(party) or wrenWilling(party).
+  // The smith, his son and the tin; and Marged Hesp, who bakes the bean in.
+  Relation daiDeaf(group). Relation daiOpen(group). Relation daiYielded(group). Relation margedSpoke(group).
+
+  // Where the day puts everybody: in the barn at the bell; at the Stone behind the King; in bed; and home by the morning.
+  Relation gathered(group). Relation walked(group). Relation dayOver(group). Measure overDay(group).
+  Rule to_barn when bellRung(party) and not gathered(party) { Assert gathered(party).
+    Assert at(marged, barn). Assert at(cadwy, barn). Assert at(elis, barn).
+    If mareYear() { Assert at(eurig, barn). }
+    If mareYear() and not nestGone() and not nestCaught(party) { Assert at(nest, barn). Assert at(efa, barn). }
+    If nestFled(party) and not efaAsleep(party) { Retract at(efa, green). }
+    If drumYear() { Assert at(ismay, barn). Assert at(sallender, barn). }
+    If drumYear() and not kitTaken(party) { Assert at(thackwray, barn). }
+    If kitMarches(party) { Assert at(kit, barn). }
+    If wallYear() { Assert at(lowri, barn). Assert at(anwen, barn). }
+    If raceYear() { Assert at(amos, barn). }
+    If raceYear() and wrenHere() { Assert at(wren, barn). }
+    If tinYear() { Assert at(dai, barn). Assert at(ifor, barn). } }
+  Rule to_stone when at(party, stone) and walkOn() and not walked(party) { Assert walked(party).
+    Assert at(marged, stone). Assert at(cadwy, stone). Assert at(elis, stone).
+    If mareYear() { Assert at(eurig, stone). }
+    If mareYear() and not nestGone() { Assert at(nest, stone). Assert at(efa, stone). }
+    If drumYear() { Assert at(ismay, stone). Assert at(sallender, stone). }
+    If kitMarches(party) or kitSworn(party) { Assert at(kit, stone). }
+    If kitMarches(party) or kitSworn(party) or kitEscaped(party) or reeveRecants(party) and not kitTaken(party) { Assert at(thackwray, stone). }
+    If drumYear() and not kitFate() and not reeveRecants(party) { Assert at(thackwray, floor). }
+    If wallYear() { Assert at(lowri, stone). Assert at(anwen, stone). }
+    If raceYear() and not wrenExposed(party) { Assert at(amos, stone). }
+    If raceYear() and wrenExposed(party) { Assert at(amos, pond). }
+    If raceYear() and wrenHere() and not wrenExposed(party) { Assert at(wren, stone). }
+    If tinYear() { Assert at(dai, stone). Assert at(ifor, stone). } }
+  Rule day_over when over() and not dayOver(party) { Assert dayOver(party). Set overDay(party) to day(clock). }
+  // By nine they are in their beds; and whoever goes by the road in the night has gone: the sergeants, the drummer who
+  // marches, the smith's boy to his mother, and a Reeve who was named before them all.
+  Query abroad() means day(clock) > overDay(party) or hour(clock) >= 21 or hour(clock) < 6.
+  Rule to_bed when dayOver(party) and not wentHome(party) and abroad() { Assert wentHome(party).
+    Assert at(marged, homes). Assert at(cadwy, homes). Assert at(elis, homes).
+    Retract at(efa, stone). Retract at(efa, barn). Retract at(efa, green).
+    Retract at(thackwray, stone). Retract at(thackwray, barn). Retract at(thackwray, floor). Retract at(thackwray, green). Retract at(thackwray, inn).
+    If kitHid(party) { Assert at(kit, homes). }
+    If not kitHid(party) { Retract at(kit, stone). Retract at(kit, barn). Retract at(kit, inn). Retract at(kit, loft). }
+    If tied(party) and tinYear() and daiYielded(party) { Retract at(ifor, stone). Retract at(ifor, barn). Retract at(ifor, forge). Retract at(ifor, green). }
+    If tied(party) and tinYear() and not daiYielded(party) { Assert at(ifor, homes). }
+    If reeveExposed(party) { Retract at(sallender, stone). Retract at(sallender, barn). }
+    If tied(party) and drumYear() and not reeveExposed(party) { Assert at(sallender, homes). }
+    If nestFreeLegal() or nestKept(party) { Assert at(nest, homes). }
+    If nestTaken(party) { Retract at(nest, stone). Retract at(nest, barn). Retract at(nest, lockup). Retract at(nest, green). }
+    If tied(party) and mareYear() { Assert at(eurig, homes). }
+    If tied(party) and drumYear() { Assert at(ismay, homes). }
+    If tied(party) and wallYear() { Assert at(lowri, homes). Assert at(anwen, homes). }
+    If tied(party) and raceYear() { Assert at(amos, homes). Assert at(wren, homes). }
+    If tied(party) and tinYear() { Assert at(dai, homes). } }
+  Rule morning_after when wentHome(party) and not homeAgain(party) and day(clock) > overDay(party) and hour(clock) >= 6 and hour(clock) < 21 { Assert homeAgain(party).
+    Assert at(marged, green). Assert at(cadwy, manor). Assert at(elis, belfry).
+    If nestKept(party) { Assert at(nest, road). }
+    If nestFreeLegal() { Assert at(nest, green). }
+    If kitHid(party) { Assert at(kit, loft). }
+    If tied(party) and mareYear() { Assert at(eurig, stable). }
+    If tied(party) and drumYear() { Assert at(ismay, floor). }
+    If tied(party) and drumYear() and not reeveExposed(party) { Assert at(sallender, barn). }
+    If tied(party) and wallYear() { Assert at(lowri, bridge). Assert at(anwen, bridge). }
+    If tied(party) and raceYear() and not wrenExposed(party) { Assert at(amos, lane). }
+    If wrenExposed(party) { Assert at(amos, pond). }
+    If raceMended(party) { Assert at(wren, lane). }
+    If tied(party) and raceYear() and not raceMended(party) { Assert at(wren, pond). }
+    If tied(party) and tinYear() { Assert at(dai, forge). }
+    If tied(party) and tinYear() and not daiYielded(party) { Assert at(ifor, forge). } }
+
+  // Two things are the player's to say, and none of the ways is led before another: a drummer's fate, a year's knots.
+  Situation the_drummer "Kit Yelland, in the loft over the stones" at loft {
+    Core drummer "the deserter in the loft, whom a sergeant has come for" of kit resolved when kitFate().
+    Turn "the sergeant is known to want a drum, and no hanging" when knows(party, sergeant_needs).
+    Done when kitFate() or over().
+  }
+  Situation the_knots "What is done with the year's knots" at stone {
+    Core knots "the year's knots, laid out on the black side of the Stone" of marged resolved when decided().
+    Turn "the King is asked, for the first time in Marged's time" when laidOut(party).
+    Done when over().
+  }
+
+  // ── What can be known ────────────────────────────────────────────────────────────────────────────────────────────
+  Discovery custom_known "The Straw King has three Great Edicts, and the parish does them, so long as they are nobody's death. At the dusk bell there is bread in the long barn; then the Straw Guard walk him out to the Burning Stone and burn the knots. Until they are burned, nobody in Nanthaver may be answered with a blow, a writ or a lock.".
+  Discovery saying_known "In the long barn, after the bell, anybody in Nanthaver may say anything to the Straw King's face, and he may not answer. Nobody has, for six years. They have the bread.".
+  Discovery bean_why "Marged Hesp bakes the bean into the stranger's slice every year, so that nobody in Nanthaver has to be angry with a neighbour. A stranger is gone by evening.".
+  Discovery first_knot_open "The Lady's knot, the first on the crown, hangs open. Gwenllian Mabbot tied it for thirty years, and died in March; her husband the steward will not look at it.".
+  Discovery gwen_joke "Every Upturn, Gwenllian Mabbot asked her husband to wear the ass's ears for one hour, and every year he said he would not; she said he was keeping the day too tidy.".
+  Discovery masks_known "There is a chest under the Straw Chair with forty masks in it, and not one with a face that anybody would know.".
+  Discovery weather_known "Elis Garner, who rings the bell, has read the sky, and it will do by dusk as he says.".
+  Discovery barn_open "The long barn is where Nanthaver has its bread on Upturn, once the dusk bell has gone.".
+  Discovery stone_called "The Straw Guard are lighting their lanterns to walk the King out to the Burning Stone.".
+  // Where the table has put those who had a door to come out of: an aim that wants one of them is led to it.
+  Discovery at_table "Every household in Nanthaver that will come has come to the table on the green.".
+  Initially Assert tellsWhere(at_table, cadwy, green). Initially Assert tellsWhere(at_table, eurig, green).
+  Initially Assert tellsWhere(at_table, lowri, green). Initially Assert tellsWhere(at_table, anwen, green).
+  Initially Assert tellsWhere(at_table, dai, green). Initially Assert tellsWhere(at_table, ifor, green).
+  // The knots tied this year.
+  Discovery knot_mare "One knot came out through the grating of the lock-up, with a grey horsehair in it. It is Nest Tudwal's, who is held there for stealing a mare.".
+  Discovery knot_drum "One knot is the miller's, Ismay Skene's. It is white with flour and pulled very tight, and she says it is for rats.".
+  Discovery knot_wall "Two knots, one on each shoulder, are Lowri and Anwen Moelwyn's, the widows of the beck, who live either side of one wall and do not speak.".
+  Discovery knot_race "One knot is Amos Harrowgate's, the carter, whom nobody in Nanthaver will stand near.".
+  Discovery knot_tin "One knot is the smith's, Dai Penrose's. He has made it out of wire, and says that it will burn.".
+  // The mare.
+  Discovery mare_gift "At midsummer Eurig Mabbot put the halter of the grey mare Pibyn into Nest Tudwal's hand on the green, before the whole parish, and said she was hers, whatever came.".
+  Discovery noon_known "A sergeant of the Reeve of Dun Rì comes for Nest Tudwal at noon.".
+  Discovery nest_pride "Nest Tudwal will not be saved by a man who has to be talked into it: if Eurig comes, he must come of himself.".
+  Discovery eurig_hides "Eurig Mabbot mucks out the mare's stall twice a day, and has not said a word to Nest since haysel.".
+  Discovery efa_rule "Efa Llewer will tear up the paper herself if the man who swore it unswears it before her, or if the son of the house says the mare was given. Otherwise she has to be at Dun Rì by Thursday.".
+  Discovery efa_cup "By custom nobody of the parish, nor any guest, may refuse the King's cup; Efa Llewer has heard what Marged Hesp's posset does to a bailiff.".
+  // The drummer.
+  Discovery sergeant_seeks "Sergeant Hannah Thackwray of the Ash's muster is lodged at the Ass and Anchor, hunting a deserter. She will search the mill when the King's peace is done, unless she is given a reason not to.".
+  Discovery drum_heard "Somewhere over the mill floor, so soft it could be rain, someone is playing a drum-roll on a sack.".
+  Discovery kit_known "Kit Yelland, a drummer deserted from the Ash's muster, is Ismay Skene's half-brother, and hides in the loft over the stones.".
+  Discovery kit_why "Kit deserted when the muster took his drum and gave him a pike. He was nineteen, and has never struck anything but a skin.".
+  Discovery head_known "Whoever wears the Ass's head on Upturn says what is so. It is the only order of the Straw King's that a sergeant of the muster will take.".
+  Discovery sergeant_needs "Thackwray's company has lost three drummers in a month. A column without a drum breaks step and then breaks.".
+  Discovery reeve_wrote "Osric Sallender, the Reeve of Nanthaver, sent word to the muster that a deserter was here. He put his thumb to the letter and a clerk wrote it.".
+  Discovery reeve_unsays "The Reeve might say to the sergeant that he misheard a drum, and that Nanthaver has nobody of that name.".
+  Discovery reeve_afraid "The Ash fined Nanthaver a fifth of its barley last Lammas for a short count of men. The Reeve was told the next short count would cost the barn.".
+  // The wall.
+  Discovery wall_known "Lowri and Anwen Moelwyn were widowed together, six years ago at the mill-race, and have not spoken since. They live either side of one wall.".
+  Discovery lowri_loaf "Lowri Moelwyn leaves a loaf under a cloth on her sill every Friday, and has never once looked to see whether it is taken.".
+  Discovery anwen_cloth "Anwen Moelwyn takes the loaf in every Friday night, and washes the cloth and leaves it folded on her own sill, and has never once looked to see whether it is seen.".
+  // The race.
+  Discovery col_drowned "Six years ago, on the Straw King's day, Col Harrowgate drowned in the mill-race. He was eleven. Hywel Moelwyn went in after him, and Rhys Moelwyn after his brother.".
+  Discovery veseys_barred "Amos Harrowgate has barred every Vesey from the green and the sight of his door since his boy Col drowned.".
+  Discovery tinker_decree "Six years ago the Straw King, a tinker, decreed for a joke that every boy of Nanthaver should jump the mill-race at noon. Three drowned of it, one of them a boy. The tinker left at dusk and never knew. Marged Hesp had picked him.".
+  Discovery wren_dared "Wren Vesey dared Col to jump the race from the high bank, with her pie for a stake, and held his coat. She has told nobody.".
+  Discovery amos_knows "Amos Harrowgate has known about the dare for six years. Col's friends told him that week. He has never said so.".
+  // The tin.
+  Discovery letters_tin "The tin on the forge shelf holds eleven letters from Dai Penrose's wife in Dun Rì, each sealed in the wax of the Harp Tower, and Dai cannot read.".
+  Discovery ifor_read "Ifor Penrose learned his letters in secret, at nine, and has read all eleven letters through the wax.".
+  Discovery ifor_song "Ifor Penrose has a harp with a rag round it, and a song that his father has never heard to the end.".
+  Entity seat_witness: fact "Marged Hesp will bake for the claimants at Dun Rì, with one bean in the batch. Whoever bites it is to sit and be told to their face by the whole town what it thinks of them, and the seat goes to nobody who answers back.".
+
+  Kind posset "Marged's posset" is treasure worth 1 weighing 1 described "A stoppered horn cup of something warm and brown, smelling of nutmeg and poppy-heads. Marged Hesp says it is for gout.".
+  Kind hare_mask "the hare's mask" is treasure worth 2 weighing 1 described "A hare's face in lath and paper, with the ears stuffed with rag. Someone went out of Nanthaver in it.".
+
+  // What is still to be done with a knot, while there is day for it. The gold goes through one knot at a time, from its
+  // first question to its last; which knot is next is the player's to say; and the Chair and the bell are what is left
+  // when none is open. So with what is to be said in the barn, and the ringing out.
+  Query ladyOpen() means knows(party, first_knot_open) and not cadwySoft(party) and not cadwyShamed(party).
+  Query mareOpen() means knows(party, knot_mare) and not nestSettled() and (not eurigWilling(party) or efaCame(party)).
+  Query drumOpen() means knows(party, knot_drum) and not kitFate() and not kitWilling(party) and (asHead(party) or holding(party, edict_bean) or not knows(party, head_known)).
+  Query wallOpen() means knows(party, knot_wall) and not sistersSpoke(party).
+  Query raceOpen() means knows(party, knot_race) and not wrenWilling(party).
+  Query tinOpen() means knows(party, knot_tin) and not daiYielded(party).
+  Query tinkerOpen() means knows(party, custom_known) and knows(party, col_drowned) and not knows(party, tinker_decree).
+  Query knotOpen() means ladyOpen() or mareOpen() or drumOpen() or wallOpen() or raceOpen() or tinOpen() or tinkerOpen().
+  Query sayMare() means mareYear() and efaHere() and not nestSettled() and (eurigWilling(party) or cadwySoft(party)).
+  Query sayDrum() means asHead(party) and kitWilling(party) and knows(party, sergeant_needs) and not kitFate().
+  Query sayRace() means wrenWilling(party) and not wrenSpoke(party) and not wrenExposed(party).
+  Query sayChair() means raceYear() and knows(party, tinker_decree) and not amosSpoke(party).
+  Query sayMarged() means knows(party, tinker_decree) and not sayChair() and not margedSpoke(party).
+  Query sayOpen() means sayMare() or sayDrum() or sayRace() or sayChair() or sayMarged().
+
+  // ── What there is to do ──────────────────────────────────────────────────────────────────────────────────────────
+  Objective up_cake when not crowned(party) and not over() until crowned(party) toward green "Go up to the green. There is one slice left of a very large cake, and everybody in Nanthaver is looking at the road.".
+  Objective up_knots when crowned(party) and not over() until tied(party) toward green "Stand on the green while the houses tie their knots to your cloak.".
+  Objective up_custom when reignOn() until knows(party, custom_known) toward marged "Ask Marged Hesp what a Straw King does.".
+  // The Lady's.
+  Objective lady_ask when reignOn() and knows(party, first_knot_open) and not cadwySoft(party) until knows(party, gwen_joke) toward marged "Ask Marged Hesp about the loop at the front of the crown. Nobody has tied it.".
+  Objective lady_ears when reignOn() and knows(party, gwen_joke) and not cadwyShamed(party) until cadwySoft(party) toward cadwy by manor "Ask the steward, Cadwy Mabbot, about the ears. It was his wife who tied the first knot.".
+  // The mare.
+  Objective mare_ask when reignOn() and knows(party, knot_mare) and not nestSettled() until knows(party, mare_gift) toward nest by lockup "Ask Nest Tudwal what she is held for. She passed her knot out through the grating of the lock-up.".
+  Objective mare_pride when reignOn() and knows(party, mare_gift) and not nestSettled() and not eurigWilling(party) until knows(party, nest_pride) toward nest by lockup "Ask Nest whether Eurig Mabbot might say it for her. He gave her the mare.".
+  Objective mare_tell when reignOn() and knows(party, nest_pride) and not nestSettled() until eurigWilling(party) toward eurig by stable "Tell Eurig Mabbot what Nest said. He has not left the manor stable.".
+  Objective mare_noon when reignOn() and eurigWilling(party) and not nestSettled() and not knotOpen() until efaCame(party) toward chair "Sit in the Straw Chair until noon. Eurig Mabbot will say it to the sergeant, when there is one.".
+  Objective mare_go when reignOn() and eurigWilling(party) and efaHere() and not riftMabbot(party) until nestSettled() toward eurig by stable "Fetch Eurig Mabbot from the manor stable. The sergeant is on the green.".
+  Objective mare_steward when (reignOn() or sayingOn() and heardOut(party)) and cadwySoft(party) and not eurigWilling(party) and efaHere() until nestSettled() toward cadwy by manor "Ask Cadwy Mabbot to unswear his complaint. The sergeant will tear up the paper for the man who swore it.".
+  Objective mare_barn when sayingOn() and heardOut(party) and eurigWilling(party) and efaHere() until nestSettled() toward barn "Have Eurig Mabbot say it before the sergeant, in the long barn, where nobody may answer him with a writ.".
+  // The drummer.
+  Objective drum_mill when reignOn() and knows(party, knot_drum) and not kitFate() until knows(party, drum_heard) toward floor "Go down to Skene's mill. The miller tied her knot very tight, and said that it was for rats.".
+  Objective drum_ismay when reignOn() and knows(party, drum_heard) and not kitFate() until knows(party, kit_known) toward ismay by floor "Tell the miller, Ismay Skene, that you heard a drum.".
+  Objective drum_seeks when reignOn() and knows(party, kit_known) and not kitFate() until knows(party, sergeant_seeks) toward thackwray by inn "Ask the sergeant at the Ass and Anchor what she wants. Kit Yelland is in the loft over the stones.".
+  Objective drum_head when reignOn() and knows(party, sergeant_seeks) and not kitFate() until knows(party, head_known) toward thackwray by inn "Ask the sergeant whether she will obey the Straw King.".
+  Objective drum_ass when reignOn() and knows(party, kit_known) and knows(party, head_known) and holding(party, edict_bean) and not kitFate() until asHead(party) toward chair "Have the sergeant wear the Ass's head. It is the one Edict she will take, and whoever wears it says what is so.".
+  Objective drum_needs when reignOn() and asHead(party) and not kitFate() until knows(party, sergeant_needs) toward thackwray by inn "Ask the sergeant, in the Ass's head, why one drummer matters so much.".
+  Objective drum_kit when reignOn() and knows(party, kit_known) and knows(party, sergeant_needs) and not kitFate() until kitWilling(party) toward kit by loft "Tell Kit Yelland that the sergeant has lost three drummers.".
+  // The wall.
+  Objective wall_ask when reignOn() and knows(party, knot_wall) until knows(party, wall_known) toward lowri by bridge "Ask the widows of the beck about the wall between them.".
+  Objective wall_loaf when reignOn() and knows(party, wall_known) and not lowriShut(party) and not lowriTold(party) until knows(party, lowri_loaf) toward lowri by bridge "Ask Lowri Moelwyn about the loaf on her sill.".
+  Objective wall_cloth when reignOn() and knows(party, wall_known) and (knows(party, lowri_loaf) or lowriShut(party)) and not anwenShut(party) and not anwenTold(party) until knows(party, anwen_cloth) toward anwen by bridge "Ask Anwen Moelwyn about the cloth she is folding.".
+  Objective wall_watch when reignOn() and lowriShut(party) and anwenShut(party) and not knows(party, lowri_loaf) and not anwenTold(party) until knows(party, anwen_cloth) toward bridge "Watch the two sills from the bridge a while. Neither of the widows will say.".
+  Objective wall_lowri when reignOn() and knows(party, anwen_cloth) until lowriTold(party) toward lowri by bridge "Tell Lowri Moelwyn that her cloth is washed and folded every week.".
+  Objective wall_anwen when reignOn() and knows(party, lowri_loaf) and (lowriTold(party) or anwenShut(party) and not knows(party, anwen_cloth)) until anwenTold(party) toward anwen by bridge "Tell Anwen Moelwyn that nobody is watching from the curtain.".
+  Objective wall_rail when reignOn() and lowriTold(party) and anwenTold(party) until sistersSpoke(party) toward bridge "Sit on the rail of the beck bridge a while. Both widows have been told.".
+  // The race.
+  Objective race_ask when reignOn() and knows(party, knot_race) until knows(party, veseys_barred) toward amos by lane "Ask Amos Harrowgate why nobody stands near him.".
+  Objective race_pond when reignOn() and knows(party, veseys_barred) until wrenTrusts(party) toward wren by pond "Find the Vesey girl at the mill pond, outside the bounds Amos Harrowgate has set.".
+  Objective race_dare when reignOn() and wrenTrusts(party) and knows(party, col_drowned) until knows(party, wren_dared) toward wren by pond "Ask Wren Vesey about the day Col Harrowgate drowned.".
+  Objective race_told when reignOn() and knows(party, wren_dared) until knows(party, amos_knows) toward amos by lane "Ask Amos Harrowgate, by the pump, whether he knows about the dare.".
+  Objective race_say when reignOn() and knows(party, wren_dared) and knows(party, amos_knows) until wrenWilling(party) toward wren by pond "Tell Wren Vesey that Amos has always known, and ask her to the barn tonight.".
+  Objective drum_oath when sayingOn() and heardOut(party) and sayDrum() until kitFate() toward thackwray "Put an oath in the Ass's mouth, in the long barn, where it will be kept.".
+  Objective race_barn when sayingOn() and heardOut(party) and sayRace() until wrenSpoke(party) toward barn "Have Wren Vesey say it in the long barn, where nobody may answer her with a blow.".
+  // The tin.
+  Objective tin_harp when reignOn() and knows(party, knot_tin) until knows(party, ifor_song) toward ifor by forge "Ask Ifor Penrose, at the forge, about the rag on his harp.".
+  Objective tin_tin when reignOn() and knows(party, ifor_song) until knows(party, ifor_read) toward ifor by forge "Ask Ifor Penrose about the tin on the shelf, with its lid wired down.".
+  Objective tin_dai when reignOn() and knows(party, ifor_read) until daiOpen(party) toward dai by forge "Ask Dai Penrose about the tin on the shelf.".
+  Objective tin_read when reignOn() and daiOpen(party) and knows(party, ifor_read) until daiYielded(party) toward dai by forge "Have Ifor read his mother's last letter to his father.".
+  Objective race_chair when sayingOn() and heardOut(party) and sayChair() until amosSpoke(party) toward amos "Tell Amos Harrowgate that the King will hear what he would say to the tinker.".
+  // Marged's own, which nobody has tied: whoever knows of the drowning may ask whose joke it was.
+  Objective bean_tinker when reignOn() and knows(party, custom_known) and knows(party, col_drowned) until knows(party, tinker_decree) toward marged "Ask Marged Hesp what the King had said, the day Col Harrowgate drowned.".
+  // The dusk.
+  Objective bell_sit when reignOn() and not knotOpen() and (not mareYear() or efaCame(party) or not eurigWilling(party)) until bellRung(party) toward chair "Sit out the day in the Straw Chair, until the dusk bell. There is no knot left that you can do more for.".
+  Objective up_hear when sayingOn() until heardOut(party) toward barn "Take the bench at the head of the long barn, and hear what Nanthaver has to say to its King.".
+  Objective up_marged when sayingOn() and heardOut(party) and sayMarged() until margedSpoke(party) toward marged "Ask Marged Hesp to say, before them all, what she told you.".
+  Objective up_out when sayingOn() and heardOut(party) and not sayOpen() until saidOut(party) toward barn "Ring out the Saying in the long barn, when you have heard enough.".
+  Objective up_stone when walkOn() until over() toward stone "Walk out behind the Straw Guard to the Burning Stone.".
+
+  Milestone mi_crowned "bit the bean and was crowned Straw King" worth 20 when crowned(party).
+  Milestone mi_tinker "learned what a Straw King once decreed" worth 60 when knows(party, tinker_decree).
+  Milestone mi_sisters "carried a loaf and a cloth across a wall" worth 60 when sistersSpoke(party).
+  Milestone mi_boy "let a boy read his father eleven years of letters" worth 60 when daiYielded(party).
+  Milestone mi_race "heard Nanthaver say to a King's face what it had never said" worth 100 when amosSpoke(party) or wrenSpoke(party).
+  Milestone mi_marged "heard Marged Hesp say what the day is for" worth 60 when margedSpoke(party).
+  Milestone mi_lady "saw the Lady's knot tied" worth 80 when cadwyTied(party).
+  Milestone mi_nest "had the paper on Nest Tudwal torn across" worth 100 when nestFreeLegal().
+  Milestone mi_oath "put an oath in an ass's mouth" worth 100 when kitSworn(party).
+}

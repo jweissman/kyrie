@@ -1,0 +1,109 @@
+// The Straw King of Nanthaver, in a year when the sergeant has come about the grey mare.
+Module strawking_mare "The Straw King of Nanthaver, the grey mare's year" {
+  Spec crowned "the stranger bites the bean and is crowned, and four of the year's troubles are tied to the cloak" seed a {
+    Given measure rider() = 1. Given measure spared() = 2.
+    Play crown.
+    Expect crowned(party) and knows(party, first_knot_open) and knows(party, knot_mare) and knows(party, knot_wall) and knows(party, knot_tin).
+    Expect not knows(party, knot_race) and not knows(party, knot_drum).
+    Expect holding(party, edict_bean).
+  }
+
+  Spec asked "an Edict is asked again before it is said, and is one of three beans" seed a {
+    Given measure rider() = 1.
+    Play crown, ">chair". Expect choice "Forbid lies".
+    Play "Forbid lies". Expect asked "one Great Edict of your three". Expect plainDay(party) and holding(party, edict_bean).
+  }
+
+  Spec free_son "told what Nest said, Eurig speaks to the sergeant of his own will and the paper is torn" seed a {
+    Given measure rider() = 1.
+    Play crown, nestSays, eurigHears.
+    Expect eurigWilling(party) and eurigFreely(party).
+    Play eurigGoes.
+    Expect eurigSpoke(party) and nestFreeLegal() and at(nest, green).
+    Expect measure mended() = 1.
+  }
+
+  Spec ears "the steward whose wife's joke is known wears the ears, and unswears the complaint before the sergeant" seed a {
+    Given measure rider() = 1.
+    Play crown, custom, gwen, ">chair", "Have the steward wear the ears".
+    Expect cadwySoft(party) and at(cadwy, green).
+    Play "=until efaCame(party)", ">green", "Ask Cadwy to unswear".
+    Expect cadwyWithdrew(party) and nestFreeLegal().
+  }
+
+  Spec ears_unlearned "the same Edict without Gwenllian's joke leaves the steward shamed, and he says so to the King's face" seed a {
+    Given measure rider() = 1.
+    Play crown, ">chair", "Have the steward play the parish's fool".
+    Expect cadwyShamed(party) and not cadwySoft(party).
+    Play dusk, hear. Expect told "It was hers to ask".
+  }
+
+  Spec supper "a son who speaks, widows who meet and a wife's joke worn bring the parish to the Stone with little to burn" seed a {
+    Given measure rider() = 1. Given measure spared() = 2. Roll pass.
+    Play crown, custom, gwen, ">chair", "Have the steward wear the ears", nestSays, eurigHears, widows, eurigGoes, dusk, stone.
+    Expect cadwyTied(party). Expect measure mended() >= 3.
+    Play "Burn the knots".
+    Expect reached(e_supper).
+  }
+
+  Spec smoke "Nest saved and nothing else mended: the knots burn, and little is different on Thursday" seed a {
+    Given measure rider() = 1.
+    Play crown, nestSays, eurigHears, eurigGoes, dusk, stone, "Burn the knots".
+    Expect reached(e_smoke).
+  }
+
+  Spec returned "the same day, the knots untied and handed back" seed a {
+    Given measure rider() = 1.
+    Play crown, nestSays, eurigHears, eurigGoes, dusk, stone, "Untie each knot".
+    Expect reached(e_returned).
+  }
+
+  Spec taken "left alone, the day ends in the knots burned, and the sergeant takes Nest" seed a {
+    Given measure rider() = 1.
+    Play crown, dusk, stone, "Burn the knots".
+    Expect reached(e_taken) and nestTaken(party) and not at(nest, stone).
+  }
+
+  Spec kept "the knots are not burned, so the King's peace is not over, and the sergeant goes home without her" seed a {
+    Given measure rider() = 1.
+    Play crown, dusk, stone, "Untie each knot".
+    Expect told "Until somebody burns one".
+    Expect reached(e_kept) and nestKept(party) and not at(efa, stone) and at(nest, stone).
+  }
+
+  Spec flight "Nest sent out on the grey mare in the rain is gone from the parish" seed a {
+    Given measure rider() = 1. Given measure weather() = 3.
+    Play crown, nestSays, ">chair", "Order the lock-up opened", ">stable", "Put Nest up on Pibyn", dusk.
+    Expect nestFled(party) and not nestCaught(party) and not at(nest, green).
+    Play stone, "Burn the knots".
+    Expect reached(e_gone).
+  }
+
+  Spec flight_frost "the same flight in a hard frost rings on the whole hill" seed a {
+    Given measure rider() = 1. Given measure weather() = 1.
+    Play crown, nestSays, ">chair", "Order the lock-up opened", ">stable", "Put Nest up on Pibyn", dusk, stone.
+    Expect nestCaught(party). Expect told "A deaf man could have followed her".
+    Play "Burn the knots".
+    Expect reached(e_taken).
+  }
+
+  Spec flight_masked "and in a mask, in the same frost, it is a heron that is heard" seed a {
+    Given measure rider() = 1. Given measure weather() = 1.
+    Play crown, custom, nestSays, ">green", "Ask Marged where the masks", ">chair", "Order all Nanthaver masked", "Order the lock-up opened", ">stable", "Put Nest up on Pibyn", dusk.
+    Expect nestFled(party) and not nestCaught(party).
+  }
+
+  Spec posset "the King's cup, with Marged's posset in it, sends the sergeant to sleep and the mare is not followed" seed a {
+    Given measure rider() = 1. Given measure weather() = 1. Roll pass.
+    Play crown, custom, "=until efaCame(party)", ">green", "Ask Efa whether she will take a cup", "Ask Marged for a cup", "Pour the King's cup for Efa".
+    Expect efaAsleep(party) and not at(nest, lockup).
+    Play dusk, stone, "Burn the knots".
+    Expect reached(e_gone).
+  }
+
+  Spec plain "under the Plain Day edict the steward says what he carries and is softened" seed a {
+    Given measure rider() = 1.
+    Play crown, ">chair", "Forbid lies", ">manor", "Ask Cadwy, under the Edict".
+    Expect cadwySoft(party) and plainDay(party).
+  }
+}

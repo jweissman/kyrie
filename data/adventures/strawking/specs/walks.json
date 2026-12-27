@@ -1,0 +1,111 @@
+{
+  "crown": [
+    "^To Nanthaver green",
+    "Take the last slice",
+    "Stand while the houses"
+  ],
+  "custom": [
+    "Ask Marged what a Straw King does"
+  ],
+  "gwen": [
+    "Ask Marged about the loop"
+  ],
+  "nestSays": [
+    ">lockup",
+    "Ask Nest what she is held for",
+    "Ask Nest whether Eurig"
+  ],
+  "eurigHears": [
+    ">stable",
+    "Tell Eurig what Nest said"
+  ],
+  "eurigGoes": [
+    "=until efaCame(party)",
+    ">stable",
+    "Go with Eurig to the sergeant"
+  ],
+  "drumHeard": [
+    ">floor",
+    "Tell her you heard a drum"
+  ],
+  "sergeant": [
+    ">inn",
+    "Ask the sergeant what she wants",
+    "Ask whether she will obey"
+  ],
+  "ass": [
+    ">chair",
+    "Have the sergeant wear the Ass"
+  ],
+  "sergeantTruth": [
+    ">green",
+    "Ask who wrote to her",
+    "Ask why one drummer matters",
+    "Ask whether she would take him"
+  ],
+  "kitHears": [
+    ">loft",
+    "Tell Kit the sergeant has lost"
+  ],
+  "apron": [
+    ">chair",
+    "Have the Reeve take off his chain",
+    ">green",
+    "Ask the Reeve, with a tray"
+  ],
+  "widows": [
+    ">bridge",
+    "Ask Lowri about the wall",
+    "Ask Anwen about the wall",
+    "Ask Lowri about the loaf",
+    "Ask Anwen about the cloth",
+    "Tell Lowri about the cloth",
+    "Tell Anwen about the loaf",
+    "Sit on the bridge rail"
+  ],
+  "amos": [
+    ">lane",
+    "Ask Amos Harrowgate why nobody"
+  ],
+  "tinker": [
+    ">green",
+    "Ask Marged what the King decreed"
+  ],
+  "wren": [
+    ">pond",
+    "Sit down on the bank",
+    "Ask about the day Col drowned"
+  ],
+  "wrenComes": [
+    ">lane",
+    "Tell Amos what Wren Vesey told you",
+    ">pond",
+    "Tell Wren that Amos has always known",
+    "Ask Wren to say it aloud"
+  ],
+  "tin": [
+    ">forge",
+    "Ask Ifor about the rag",
+    "Ask Ifor about the tin",
+    "Ask Dai about the tin",
+    "Ask Ifor to read"
+  ],
+  "dusk": [
+    ">chair",
+    "?Sit in the Straw Chair until noon",
+    "Sit in the Straw Chair until"
+  ],
+  "hear": [
+    "Hear what Nanthaver has to say"
+  ],
+  "ring": [
+    "Ring out the Saying",
+    "Walk out behind the Straw Guard"
+  ],
+  "stone": [
+    "Hear what Nanthaver has to say",
+    "Ring out the Saying",
+    "Walk out behind the Straw Guard",
+    "Stand while the Guard"
+  ]
+}

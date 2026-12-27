@@ -1,0 +1,70 @@
+// The Straw King of Nanthaver: the wall, the race and the tin, two of which are tied in any year; and Marged Hesp.
+Module strawking_houses "The Straw King of Nanthaver, the houses" {
+  Spec sisters "a loaf and a cloth carried across the wall bring the widows out together" seed a {
+    Given measure spared() = 2. Roll pass.
+    Play crown, widows.
+    Expect sistersSpoke(party). Expect measure mended() = 1.
+  }
+
+  Spec sisters_one "one of them owning to it is enough to tell the other by" seed a {
+    Given measure spared() = 2. Roll fail.
+    Play crown, ">bridge", "Ask Lowri about the wall", "Ask Lowri about the loaf". Expect not knows(party, lowri_loaf).
+    Roll pass.
+    Play "Ask Anwen about the cloth", "Tell Lowri about the cloth".
+    Expect knows(party, lowri_loaf). Play "Tell Anwen about the loaf". Expect anwenTold(party).
+  }
+
+  Spec sills "neither widow will say what is on her sill, and a boy with a fishing-rod does" seed a {
+    Given measure spared() = 2. Roll fail.
+    Play crown, ">bridge", "Ask Lowri about the wall", "Ask Lowri about the loaf", "Ask Anwen about the cloth".
+    Expect no choice "Ask Anwen about the cloth".
+    Play "watch the two sills", "Tell Lowri about the cloth", "Tell Anwen about the loaf", "Sit on the bridge rail". Expect sistersSpoke(party).
+  }
+
+  Spec boy "a boy reads his father the last of eleven letters, and goes to Dun Rì" seed a {
+    Given measure spared() = 2.
+    Play crown, tin.
+    Expect daiYielded(party).
+    Play dusk, stone. Expect told "Tell her I mended the stair".
+  }
+
+  Spec mended "a girl who is told that she is known says it herself, and the carter puts his hand down" seed a {
+    Given measure spared() = 3.
+    Play crown, amos, wren, wrenComes.
+    Expect wrenWilling(party).
+    Play dusk, hear, "Ask Wren to say what she told you", ring.
+    Expect wrenSpoke(party) and raceMended(party).
+  }
+
+  Spec heard "a King who knows what a King once decreed hears the carter say it to the chair, and Marged Hesp answers" seed a {
+    Given measure spared() = 3.
+    Play crown, ">chair", "Order one table", amos, tinker.
+    Expect knows(party, tinker_decree).
+    Play dusk, hear. Expect no choice "Ask Marged to say what she told you".
+    Play "Tell Amos the King will hear", "Ask Marged to say what she told you", ring.
+    Expect amosSpoke(party) and margedSpoke(party) and raceMended(party).
+  }
+
+  Spec marged_wall "in a year with no knot from the race, the widows' own grief is reason to ask whose joke it was" seed a {
+    Given measure spared() = 2.
+    Play crown, ">bridge", "Ask Anwen about the wall", tinker, dusk, hear, "Ask Marged to say what she told you".
+    Expect margedSpoke(party).
+  }
+
+  Spec burst "told in front of the barn, a girl runs" seed a {
+    Given measure spared() = 3.
+    Play crown, ">chair", "Order one table", amos, wren, dusk, hear, "Tell the barn what Wren Vesey did", ring, "Stand while the Guard".
+    Expect wrenExposed(party) and not raceMended(party) and at(amos, pond) and soured(wren, party).
+  }
+
+  Spec thaw "a table shared and nothing said is a small peace" seed a {
+    Given measure spared() = 3.
+    Play crown, ">chair", "Order one table", dusk, hear, "Ring out the Saying".
+    Expect told "It is no sort of peace". Expect not raceMended(party).
+  }
+
+  Spec spent "three beans, and no fourth Edict" seed a {
+    Play crown, custom, ">green", "Ask Marged where the masks", ">chair", "Forbid lies", "Order all Nanthaver masked", "Have the steward play the parish's fool".
+    Expect told "You've no Edicts left". Expect not holding(party, edict_bean). Expect no choice "Order one".
+  }
+}
