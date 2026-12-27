@@ -31,7 +31,7 @@
   Person {t}_ant_oswy "Oswy Hart" at {t}_taproom {
     Role "a big, soft-spoken hunter who brings the house its venison". Ancestry human. Level 2. Peaceable. Manner cheerful. Pronouns he.
     Greets "'Mind the chandelier!' says Oswy Hart. 'It catches hats.'".
-    Greets "'Still standing,' says Oswy Hart, and looks up at the ceiling." when state({t}_ant_room, lodge).
+    Greets "'Still standing,' says Oswy Hart of the ceiling." when state({t}_ant_room, lodge).
     Greets "'She sleeps up there now,' says Oswy Hart. 'Says it is the only room fit to sleep in.'" when state({t}_ant_room, greenwood).
     Greets "'One pair,' says Oswy Hart, and holds up a finger. 'She counted.'" when state({t}_ant_room, single).
   }
@@ -97,14 +97,14 @@
   Initially Assert refutes({t}_th_shakes, {t}_th_hero). Initially Assert supports({t}_th_pelts, {t}_th_hero).
   Initially Assert supports({t}_th_kill, {t}_th_hero).
   Entity {t}_th_wolves_known: fact "A wolf is back in a hollow off the old woods, and Garrick Thorne cannot face it.".
-  Observe {t}_th_play at {t}_green as sign when not dark() and not reasoned({t}_th_wat, {t}_th_hero) "Children in the lane fight with sticks. One is the wolf; the rest are all Garrick Thorne." teaches {t}_th_legend.
+  Observe {t}_th_play at {t}_green as sign when not dark() and not reasoned({t}_th_wat, {t}_th_hero) "Children in the lane fight with sticks. One is the wolf; the rest are Garrick Thorne." teaches {t}_th_legend.
   Person {t}_th_garrick "Garrick Thorne" at {t}_taproom {
     Role "a grey, broad old man with a famous sword he no longer draws". Ancestry human. Level 1. Peaceable. Manner proud. Pronouns he.
     Greets "'Garrick Thorne, bane of the Blackwater wolf!' says the grey man, and lifts his cup. 'Sit. Never mind the shaking.'".
     Greets "'They still come calling,' says Garrick Thorne. 'I let them.'" when conviction({t}_th_wat, {t}_th_hero) >= 3.
     Greets "'You told them,' says Garrick Thorne. 'Twenty years, and you told them in an afternoon. Sit, then.'" when reasoned({t}_th_wat, {t}_th_hero) and not {t}_th_owned({t}_th_garrick).
     Greets "'I teach them to run now,' says Garrick Thorne. 'It is the better half of it.'" when {t}_th_owned({t}_th_garrick).
-    Farewell "Garrick Thorne lifts his cup to you, in both hands.".
+    Farewell "Garrick Thorne lifts his cup in both hands.".
   }
   Topic {t}_th_ask with {t}_th_garrick "Ask Garrick Thorne about the Blackwater wolf" when knows(actor, {t}_th_legend) once {
     Says "'Twenty winters ago, on the Blackwater ice!' says Garrick Thorne, and his cup rattles. 'It came for the miller's girl, and I put my spear down its throat.'".
@@ -202,7 +202,7 @@
       Set owes({t}_th_garrick, actor) to 0. Retract inDebtTo({t}_th_garrick, actor). Assert {t}_th_owned({t}_th_garrick). Assert heardOf({t}_th_wat, {t}_th_shakes).
     }
     Result "'Curse you, but so be it,' says Garrick Thorne. 'Children! My sword-arm shakes, and I'll not lie to you.'".
-    Otherwise "'Not yet,' says Garrick Thorne. 'Not today.'".
+    Otherwise "'Not today,' says Garrick Thorne.".
   }
   Action {t}_th_stage(actor: group, site: place, thief: member) "Stage Garrick over the dead wolf for the children to find" {
     Requires able(actor) and at(actor, site) and at({t}_th_garrick, site) and memberOf(thief, actor) and hasCalling(thief, calling_thief)
@@ -212,7 +212,7 @@
     On success {
       Set owes({t}_th_garrick, actor) to 0. Retract inDebtTo({t}_th_garrick, actor). Increase quantity(actor, gold) by 15. Assert heardOf({t}_th_wat, {t}_th_kill).
     }
-    Result "'Help! In the hollow!' you shout, and the children come running. 'Back, children!' roars Garrick Thorne over the dead wolf, his bloody sword high. Later he pays you fifteen without counting.".
+    Result "'Help! In the hollow!' you shout, and the children come running. 'Back, children!' roars Garrick Thorne over the dead wolf, his bloody sword high. Later he pays you fifteen.".
     Otherwise "'Who's that with him?' says Wat, too soon. 'Home, all of you,' says Garrick Thorne.".
   }
   Observe {t}_th_hero at {t}_green as sign when conviction({t}_th_wat, {t}_th_hero) >= 3 "A wolf's pelt hangs on Garrick Thorne's door, and the children leave him flowers on the step.".

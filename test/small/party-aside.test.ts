@@ -224,7 +224,8 @@ describe('the party\'s aside, put away and unfolded', () => {
   // The owner, 28 December: "Why is there a notification on the hamburger, is there something you're supposed to do?"
   // At creation it had said "The party and your aim", and unfolded the options alone (returner-v3-1, P17; OR-12348).
   it('is said by what it unfolds: the options alone before play, the party and the aim in it', () => {
-    const said = (phase: string) => GameMark.row({ state: { phase } } as unknown as Parameters<typeof GameMark.row>[0]).said;
+    type App = Parameters<typeof GameMark.row>[0];
+    const said = (phase: string) => GameMark.row({ state: { phase } } as unknown as App).said;
     expect([said('creation'), said('play')]).toEqual(['The game\'s options', 'The party and your aim, and the game\'s options']);
   });
   it('marks what is new by the aim, where it is read, and never on the way in; read, the mark is gone', () => {
