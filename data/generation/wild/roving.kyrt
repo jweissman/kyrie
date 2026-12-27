@@ -196,7 +196,7 @@
   // A family, and the old woman who sews for it.
   Entity {r}_sign: fact "The two have the same crooked nose, and the same blue hare stitched inside the collar. One hand sewed for both of them.".
   Entity {r}_told: fact "'That's Gammer Prewett's stitching. She has nineteen grandsons, and never a one in honest work. She's at {seatname}. She'll be wanting to hear about those two.'".
-  Entity {r}_named: fact "The footpads were grandsons of Gammer Prewett, at {seatname}, and she will be asking after them.".
+  Entity {r}_named: fact "The footpads were grandsons of Gammer Prewett at {seatname}. She will be asking after them.".
   Entity {r}_heard: fact "'Some Prewetts were in,' says {?k}. 'They wanted to know who was on the road the day their cousins stopped coming home.'".
   Entity {r}_comes: fact "Three people in black armbands are walking towards you down the middle of the road. They all have the same nose, and they take off their hats. 'Gammer says twenty-five coin will bury the two of them,' says the eldest. 'She says if you'll not pay, we're to bring you instead.'".
   Entity {r}_end: fact "There is a blue hare inside each collar. The thread on the last of them is new.".

@@ -17,7 +17,7 @@ Module origin "Your aunt's weir" {
   Person nest "Nest" at hamletgreen { Role "the eel-wife of {hamlet}, who was your aunt's neighbour". Pronouns she. Peaceable. Manner acerbic.
     // Turned to after the gate is shut, she is not "Still here. I suppose that's something." (cold play 5's 7).
     Greets "Nest is on her step with her arms folded, looking up at the gatehouse, where there is no sound. 'Well,' she says, and waits for you to say it." when knows(party, shut) and not nestHeard(party).
-    Greets again "'Well,' says Nest, looking up at the gatehouse, and waits for you to say it." when knows(party, shut) and not nestHeard(party).
+    Greets again "Nest looks up at the gatehouse. 'Well,' she says, and waits for you to say it." when knows(party, shut) and not nestHeard(party).
     Greets again "'Tegwen's,' says Nest, which from her is a greeting." when nestHeard(party). }
   Initially Assert established(lease). Initially Assert knows(party, failing). Initially Assert knows(party, tide).
   // Its reason, known from the first; begun in a stock opening, once it is told (data/openings/after.kyrt).
