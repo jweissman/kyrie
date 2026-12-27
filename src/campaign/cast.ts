@@ -124,7 +124,8 @@ export class Cast {
     const folk = Content.playableRaces.includes(p.raceId ?? ''), species = Content.race(catalog, p.raceId ?? '')?.name;
     const unusable = !role || / and |,/.test(role) || role.split(' ').length > 3 || BandNoun.counted(role);
     const noun = folk ? BandNoun.one(p.name) : undefined;
-    const kind = unusable ? noun ?? species ?? p.name : role!;
+    // A role that is all of them is each of them by its one ("rats": "Rat 2", never "Rats 2", OR-12526).
+    const kind = unusable ? noun ?? species ?? p.name : Counted.several(role!) ? BandNoun.one(role!) ?? role! : role!;
     return { word: kind === noun ? noun : kind.replace(/^(a|an|the) /i, '').toLowerCase(), of: unusable && (/\w['’]s /.test(p.name) || folk && !noun) };
   }
   // What a profession means for a person in the world: what they offer, and where they spend their day.

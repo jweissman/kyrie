@@ -1,5 +1,6 @@
 import type { ExchangeLine } from './narrator';
 import type { Screen } from './screen-types';
+import { Counted } from '../counted';
 
 type Warned = { by: string; left: number; id?: string };
 // How long whoever warns the company off will wait (Patience), in words: told with the warning, which says that they
@@ -24,7 +25,8 @@ export class WarningWait {
     // A device does not watch, it goes off (OR-1863: a blasting charge that "will be on you").
     if (who?.device) { return `Stay, and in ${time} ${by} will go off.`; }
     if (who?.kind === 'creature' || who?.kind === 'animal') {
-      return `In ${time} ${!named ? by : who.many ? 'they' : 'it'} will be on you.`;
+      // One left of several is still told of by the name of them all, which this stands for (OR-12526).
+      return `In ${time} ${!named ? by : who.many || Counted.several(by) ? 'they' : 'it'} will be on you.`;
     }
     return named ? `You have ${time}, no more.`
       : `${w.by.charAt(0).toUpperCase()}${w.by.slice(1)} will give you ${time}, no more.`;

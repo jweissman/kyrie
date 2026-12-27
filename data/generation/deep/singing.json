@@ -243,7 +243,7 @@
       "readLabel": "Read what is cut over the door",
       "read": "{oldup}. WE HAVE SUNG OURSELVES INTO THE STONE. DO NOT OPEN THE STILL HALLS. {FATE}",
       "told": "Read aloud, the old words say plainly enough who is behind the door, and what will still them." },
-    "vent": { "found": "Where the long note comes from: the sounding-shaft, a smooth flue a body could climb, up to the hillside.",
+    "vent": { "found": "The long note comes down the sounding-shaft, a smooth flue that a body could climb to the hillside.",
       "sign": "Under the hum of the gallery there is another sound, a long clean note from somewhere above, like wind across the mouth of a jar.",
       "crawl": "the bend into the sounding-shaft", "rungs": "the climb up the sounding-shaft" },
     "brittle": { "role": "vault", "thing": "the niche sung shut",

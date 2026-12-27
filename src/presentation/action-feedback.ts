@@ -38,7 +38,7 @@ type Taught = { id: string; text: string; credit?: true };
 // used: of each event a thing's use brought about (an act whose source is a thing: a torch lit), the thing.
 type At = { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean;
   bouts: ReadonlyMap<CampaignEvent['combat'][number], number>;
-  used?: ReadonlyMap<CampaignEvent['combat'][number], string> };
+  used?: ReadonlyMap<CampaignEvent['combat'][number], string>; passed?: ReturnType<typeof LineMoments.passed> };
 // A count the act moved (coin, rations): what it is called, what there was and what there is (OR-5201: kept by its
 // fields where it is made, never written as words and read back).
 export interface Tally { name: string; from: number; to: number }
@@ -298,7 +298,8 @@ export class ActionFeedbackView {
     // Set upon in the midst of something done with no fight of its own (a firebomb thrown through a crack), what came
     // of it is told before the fight, not lost (two cold players learned the brood was burned only from the reward).
     const split = event.prelude?.fought ?? 0, onset = event.prelude?.response;
-    const at = { names, fight: event.combat.some(e => e.type === 'initiative'), bouts: LineMoments.bouts(event.combat) };
+    const at = { names, fight: event.combat.some(e => e.type === 'initiative'), bouts: LineMoments.bouts(event.combat),
+      passed: LineMoments.passed(event) };
     if (!event.prelude) { return this.blows(event.combat, before, at); }
     // And the roll of what was done, before what came of it: a warning-off failed into a fight told no roll (CL-10).
     const rolled = event.combat.slice(0, split).filter(e => e.type === 'check').map(e => this.line(e, at));
@@ -322,7 +323,7 @@ export class ActionFeedbackView {
     const at = { ...was, used: LineMoments.used(events) };
     // Without who moved first nor a blow's dice: a flight had been told "Initiative: the third wolf 14, … The third
     // wolf misses Wynn (rolled 5, needed 14)" (the laboratory's matrix: 33 arrivals past six sentences, all retreats).
-    const told = YieldTold.once(events).filter(e => e.type !== 'action' && e.type !== 'initiative'
+    const told = YieldTold.once(events).filter(e => e.type !== 'action' && e.type !== 'initiative' && !was.passed?.has(e)
       && !('amount' in e && e.amount === 0 && e.type !== 'damage')
       && !(e.type === 'remove' && ActionFeedbackView.lacked(before, e.target, e.detail))
       && !(e.type === 'heal' && ActionFeedbackView.parted(before, e.target, was.names)));
@@ -370,7 +371,8 @@ export class ActionFeedbackView {
   // lost once its fight was over (ToldWitness.after), which the fight's own page, closed at its end, does not tell.
   private static lapsed(event: CampaignEvent, names: Parameters<typeof CombatPresenter.format>[1]):
     { lapsed?: string[] } {
-    const after = ToldWitness.after(event), lapsed = event.combat.filter(e => e.type === 'expire'
+    const after = ToldWitness.after(event), passed = LineMoments.passed(event);
+    const lapsed = event.combat.filter(e => e.type === 'expire' && !passed.has(e)
       && (Conditions.of(e.detail)?.lifetime === 'persistent' || after.has(e)))
       .map(e => CombatPresenter.format(e, names)).filter(Boolean);
     return lapsed.length ? { lapsed } : {};

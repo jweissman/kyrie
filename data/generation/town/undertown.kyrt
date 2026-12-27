@@ -520,8 +520,8 @@
   Entity {t}_u_dead_lodger: fact "A man lodging at the inn goes out after dark. He comes back before light with grave-dirt on his boots.".
   Observe {t}_u_yard_graves at {t}_u_yard as sign when not knows(party, {t}_u_dead_robbed) "Three graves by the wall have been dug into and filled again badly. The grass is trodden flat from them to the stone door." teaches {t}_u_dead_robbed.
   Observe {t}_u_crypt_circle at {t}_u_crypt as sign when not knows(party, {t}_u_dead_raised) "On the crypt floor is a ring of chalk with marks round it. Inside it, the ends of black candles are burned to the floor." teaches {t}_u_dead_raised.
-  Person {t}_u_dead "the hungry dead of the ossuary" at {t}_u_ossuary {
-    Role "dead things raised out of the bone-heaps, hungry". Species ghoul. Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_ossuary.
+  Person {t}_u_dead "{hungry} of the ossuary" at {t}_u_ossuary {
+    Role "{hungryrole} raised out of the bone-heaps, hungry". Species ghoul. Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_ossuary.
   }
   Initially Assert tolerates({t}_u_dead, party).
   Initially Set encounterXp({t}_u_dead) to 75.
@@ -1031,20 +1031,20 @@
   Rule {t}_u_restock_drain_in when {t}_u_restocked() and {t}_u_onward_by({t}_u_warren) and not {t}_u_came({t}_u_drain_rats) { Assert {t}_u_came({t}_u_drain_rats). Assert at({t}_u_drain_rats, {t}_u_drain). Assert at({t}_u_drain_lead, {t}_u_drain). }
   Rule {t}_u_restock_charnel_in when {t}_u_restocked() and {t}_u_onward_by({t}_u_ossuary) and not {t}_u_came({t}_u_charnel_rats) { Assert {t}_u_came({t}_u_charnel_rats). Assert at({t}_u_charnel_rats, {t}_u_charnel). Assert at({t}_u_charnel_lead, {t}_u_charnel). }
   Rule {t}_u_restock_face_in when {t}_u_restocked() and {t}_u_onward_by({t}_u_gallery) and not {t}_u_came({t}_u_face_rats) { Assert {t}_u_came({t}_u_face_rats). Assert at({t}_u_face_rats, {t}_u_face). Assert at({t}_u_face_lead, {t}_u_face). }
-  Person {t}_u_drain_rats "the rats in the drain" nowhere {
-    Role "rats come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_drain.
+  Person {t}_u_drain_rats "{rats} in the drain" nowhere {
+    Role "{ratsrole} come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_drain.
   }
   Person {t}_u_drain_lead "the old rat that leads them" nowhere {
     Role "a rat grey to the tail, scarred, that the others give way to". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_drain.
   }
-  Person {t}_u_charnel_rats "the rats in the charnel passage" nowhere {
-    Role "rats come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_charnel.
+  Person {t}_u_charnel_rats "{rats} in the charnel passage" nowhere {
+    Role "{ratsrole} come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_charnel.
   }
   Person {t}_u_charnel_lead "the old rat that leads them" nowhere {
     Role "a rat grey to the tail, scarred, that the others give way to". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_charnel.
   }
-  Person {t}_u_face_rats "the rats at the working face" nowhere {
-    Role "rats come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_face.
+  Person {t}_u_face_rats "{rats} at the working face" nowhere {
+    Role "{ratsrole} come up out of the deep work after what the old ways' first troubles left, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_face.
   }
   Person {t}_u_face_lead "the old rat that leads them" nowhere {
     Role "a rat grey to the tail, scarred, that the others give way to". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_face.

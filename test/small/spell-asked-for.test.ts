@@ -76,6 +76,15 @@ describe('a spell for what an act asks', () => {
     expect(slots(t)![0]).toBe(had[0]! - 1);
     expect(t.world.test({ kind: 'call', name: 'capable', args: ['party', 'lore'] })).toBe(true);
   });
+  // Read for an hour by the light of an hour's spell, the boards had been followed by both ends of it on one page (six
+  // second outings, 27 December: OR-12527).
+  it('says nothing of a spell\'s coming and going where the act it was cast for outlasts it', async () => {
+    const t = await start(vault().replace('    Time 1.\n    On success { Assert read(). }',
+      '    Time 60 minutes.\n    On success { Assert read(). }'), { spells: ['comprehend_languages'] });
+    await t.perform(row(t, /^Read the letters/).does!);
+    expect((t.campaign.history.at(-1)?.combat ?? []).map(e => e.type)).toEqual(['action', 'status', 'expire']);
+    expect(told(t)).toBe('Edric casts Comprehend Languages. The letters say who lies here.');
+  });
   it('tries what the skill does: Knock at a lock an act asks lockwork for, sure where a hand would be tested', async () => {
     const t = await start(vault(), { spells: ['knock'] });
     const feel = row(t, /^Feel along the slab/);

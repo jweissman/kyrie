@@ -26,7 +26,7 @@ export type Turned = 'arrive' | 'act' | 'look';
 // The day and the part of it, the weather, the aim and what is needed are said when they change, and on a look. The
 // aim is said by the page's rule (AimSaid): followed, in gold; offered, by its title with how to follow it.
 export class TerminalScene {
-  private said: Partial<Record<'place' | 'time' | 'weather' | 'aim' | 'need' | 'instruments' | 'recruit', string>> = {};
+  private said: Partial<Record<'place' | 'time' | 'weather' | 'aim' | 'need' | 'instruments', string>> = {};
   // Each presentation as it was printed, by how its turn was come to: its prose (the scene's narration, what came of
   // an act), and apart from it what it says for reference (the aim, what is needed), so that a walk measures each
   // (TerminalWalk).
@@ -84,7 +84,7 @@ export class TerminalScene {
     const prose = turned === 'act' ? [...happened, ...leaf.changed.map(l => Typography.plain(l))]
       : whole || !g ? [...placed, ...happened] : [...seen, ...happened];
     // The opening's aim is the aim the place would have said (the glance leaves it to the opening: Glance.of).
-    const reference = [...this.aim(screen, g?.aim ?? leaf.prologue?.aim, whole), ...this.recruits(screen, whole),
+    const reference = [...this.aim(screen, g?.aim ?? leaf.prologue?.aim, whole), ...this.recruits(screen),
       ...this.need(leaf, whole), ...this.instruments(leaf, whole)];
     // What the act came to that the telling does not say, in one quiet line of its own after it, once (Toasts).
     const came = whole ? '' : Toasts.line(leaf), toasts = came ? [TerminalColour.ink('dim', `[${came}]`, this.depth)] : [];
@@ -125,13 +125,18 @@ export class TerminalScene {
     return [`${TerminalColour.bold(`An aim: ${Typography.plain(aim.text)}`, d)}${n ? this.o.picked ? ' · a to follow'
       : ` · follow ${n}` : ''}`];
   }
-  // Who would join the company here, and what they would bring, as the page's talk says it (RecruitSaid): said when
-  // it changes, and on a look.
-  private recruits(screen: Screen, whole: boolean): string[] {
-    const lines = (screen.people ?? [])
-      .flatMap(p => p.recruit ? [RecruitSaid.line(p.name, p.recruit, screen.purse.coin)] : []);
-    return this.fresh('recruit', lines.join('\n') || undefined, whole) ? lines : [];
+  // Who would join the company here, and what they would bring, as the page's talk says it (RecruitSaid): each once,
+  // and again only where what they bring or ask has changed, not what is in the purse. After that their row says it: an
+  // offer heard had been told whole again when the next aim was taken up beside them (OR-12530).
+  private recruits(screen: Screen): string[] {
+    return (screen.people ?? []).flatMap(p => {
+      const offer = p.recruit && RecruitSaid.line(p.name, p.recruit, Infinity);
+      if (!offer || this.offers.get(p.id) === offer) { return []; }
+      this.offers.set(p.id, offer);
+      return [RecruitSaid.line(p.name, p.recruit!, screen.purse.coin)];
+    });
   }
+  private readonly offers = new Map<string, string>();
   private need(leaf: Leaf, whole: boolean): string[] {
     const need = this.fresh('need', leaf.glance?.need?.join(' · '), whole);
     return need ? [`Need: ${need}`] : [];

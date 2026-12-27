@@ -22,6 +22,9 @@ describe('a hireling\'s calling', () => {
     }
     const lines = s.scene.lines.join('\n');
     expect(lines).toMatch(/Wenna would join the company: a human \w+ of level \d+, asking (nothing|\d+ coin)/);
+    // Once: looked round again, the same offer had been told whole a second time (OR-12530); their row says it now.
+    s = said(await r.ask('{"look":true}'));
+    expect(s.scene.lines.join('\n')).not.toContain('would join the company');
     s = said(await r.ask(JSON.stringify({ act: offered(s, /^recruit\(/)!.id })));
     expect(s.company).toEqual([expect.stringMatching(/^Wenna, human \w+, \d+ of \d+$/)]);
   });

@@ -85,9 +85,11 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Entity temper_words_proud_withdraw_many: fact "{?g} turn their backs on you, and stalk off.".
   // A band come back to warns the company in other words than at first, whatever its temper and number (OR-11699: "They
   // stand their ground and watch you" was told four times over of the beetles in one room of s0's barrow). One in wait
-  // never wished the company gone, and has the second of them alone (temper_spotted).
+  // never wished the company gone, and has the second of them alone (temper_spotted). Neither says how long: the page
+  // counts the minutes beside it, and "will wait no longer than before" had stood over ten where there were seven
+  // (OR-12529).
   Entity temper_words_warned: fact "{?g} would still have you gone.".
-  Entity temper_words_warned_more: fact "{?g} will wait no longer than before.".
+  Entity temper_words_warned_more: fact "{?g} will not give way.".
   // And for one who is someone, not something (a robbers' captain): not "it", and no he or she.
   Entity temper_words_territorial_warning_person: fact "{?g} stands and watches you.".
   Entity temper_words_ambush_warning_person: fact "{?g} waits here, and you see them before they move.".
