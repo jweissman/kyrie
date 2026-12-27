@@ -151,8 +151,11 @@ export class VoiceContext {
   }
   // Whether they have something for the company now (see Owed): the job it was sent on done, the wagoner's two coin.
   // Spoken to, they take it as that, not as a stranger with a question: after the solemn reckoning in the catacombs,
-  // Leif had grinned "before you have said anything at all" (cold play 3, CL-22). Asked only of a greeting.
+  // Leif had grinned "before you have said anything at all" (cold play 3, CL-22). Asked only of a greeting. Or whether
+  // it is word they are owed, of somewhere they have asked after (bonds.kyr's outing_named): "'Well?'" said, Elara had
+  // been turned to and "inclines her head, and says nothing".
   private static owing(campaign: CampaignView, h: Happening): { owing?: string } {
+    if (h.actor && h.kind === 'address' && this.given(campaign, 'askedAfter', h.actor)) { return { owing: 'word' }; }
     return h.actor && ['greet', 'address'].includes(h.kind) && Owed.of(campaign).has(h.actor) ? { owing: 'yes' } : {};
   }
   // What the world gives of someone (their state, their temper; or the `nth` it says of them, the talk they hear), by

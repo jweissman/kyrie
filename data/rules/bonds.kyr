@@ -115,20 +115,20 @@ Module world_bonds "Standing with people, and what each of them values" {
   // second journey. Whoever keeps a town's house and knows the company may be told of it, once, and again of the
   // first foe put down there. What is to be kept quiet at home is no peril (a wolf killed for a hero who could not).
   Relation peril(place). Relation outing(group, place) exclusive private. Relation outingNamed(group, place).
-  Relation heardOuting(group, place). Relation heardDeed(group, place).
+  Relation heardOuting(group, place). Relation heardDeed(group, place). Relation askedAfter(group, place) private.
   Query mayBeTold(g: group) means hearsTalk(g, ?town, ?talk).
   Query wonAt(c: group, s: place) means felled(c, ?g) and lair(?g, ?p) and within(?p, s).
   Rule outing_begun when peril(?s) and company(?c) and at(?c, ?p) and within(?p, ?s) and not outing(?c, ?s) { Assert outing(?c, ?s). }
   Rule outing_named heard near ?k when company(?c) and outing(?c, ?s) and not outingNamed(?c, ?s) and hearsTalk(?k, ?t, inn_talk)
     and together(?c, ?k) and alert(?k) and not hostile(?k, ?c) says "'You have been to {?s}, by your boots,' says {?k}. 'Well?'" {
-    Assert outingNamed(?c, ?s).
+    Assert outingNamed(?c, ?s). Assert askedAfter(?k, ?s).
   }
   Action tell_outing(actor: group, person: group, trip: place, site: place) "Tell {person} of {trip}" {
     Speaker person. Time 5 minutes.
     Requires able(actor) and company(actor) and outing(actor, trip) and at(actor, site) and at(person, site) and not within(site, trip)
       and mayBeTold(person) and alert(person) and acquainted(person, actor) and distinct(actor, person) and not refusesService(person, actor)
       and (not heardOuting(person, trip) or (wonAt(actor, trip) and not heardDeed(person, trip))).
-    On success { Assert heardOuting(person, trip). If wonAt(actor, trip), Assert heardDeed(person, trip).
+    On success { Assert heardOuting(person, trip). Retract askedAfter(person, trip). If wonAt(actor, trip), Assert heardDeed(person, trip).
       If esteemed(person, deed_honesty), Increase standingWith(person, actor) by 1. }
     Result "The house goes quiet to hear of {trip}, and then very loud." when wonAt(actor, trip) and hearsTalk(person, ?town, inn_talk).
     Result "{person} says a word for what died in {trip}." when wonAt(actor, trip) and hearsTalk(person, ?town, shrine_talk).

@@ -38,7 +38,7 @@ SCENE THE ANSWER with asker
     failure: *{asker} puts a finger on the page. 'That is a great deal of writing,' {they asker} says, 'for two calves.'* (it is read kindly) ({asker} disliked that)
 ---
 SCENE THE QUESTION with asker
-> [once] [when nobody has answered] Ask {asker} about {their asker} brother
+> [once] [when nobody has answered] Ask {asker} about the letter
 ASKER. He writes well, they tell me. I say I have lost my spectacles. I have been losing them since I was nine.
 ---
 EVENT heard when it is new

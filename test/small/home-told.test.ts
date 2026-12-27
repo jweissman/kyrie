@@ -45,8 +45,9 @@ class Home {
     await t.play(`Talk to ${who}`);
     return QuestionAsked.settle(t.session, MenuTree.framed({ screen: t.screen, leaf: t.leaf })).talk?.rows[0]?.label;
   }
-  static async leaving(t: Tiny, who: string): Promise<string> {
-    return ((await Played.leg(t.session, `take_leave(t__${who})`)).voiced ?? []).map(v => v.text).join(' ');
+  static leaving(t: Tiny, who: string): Promise<string> { return this.said(t, `take_leave(t__${who})`); }
+  static async said(t: Tiny, act: string): Promise<string> {
+    return ((await Played.leg(t.session, act)).voiced ?? []).map(v => v.text).join(' ');
   }
 }
 
@@ -58,6 +59,9 @@ describe('home from a journey', () => {
       .toEqual([false, 'Ask about the bell']);
     await t.play('To the green', 'To the gallery', 'To the green', 'To the inn');
     expect(t.journey.latest).toContain("'You have been to the mint of the dead, by your boots,' says Elara. 'Well?'");
+    // She waits for the answer: "'Well?' says Elara", and turned to she had inclined her head and said nothing.
+    expect(await Home.said(t, 'talk_to(t__elara)')).toMatch(/^Elara (waits to hear it|pulls out a stool for you, and waits)\.$/);
+    await Home.leaving(t, 'elara');
     expect(await Home.first(t, 'Elara')).toBe('Tell Elara of the mint of the dead');
     await t.play('Tell Elara of the mint of the dead');
     expect(t.journey.latest).toContain('the mint of the dead');

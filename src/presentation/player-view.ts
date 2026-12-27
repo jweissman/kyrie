@@ -180,9 +180,12 @@ export class PlayerView {
     for (const r of rows) { if (deciding.has(r.choice.id)) { r.choice.decides = true; } }
     // The same thing done with either of two things alike (one torch of three, a candle of the two on the shelf), or by
     // either of two members, is one choice; done to two different things worded alike (a granary plate and a song
-    // plate, each drawn with a stylus: The Patient Star's P4, the audit's F7) it is two.
+    // plate, each drawn with a stylus: The Patient Star's P4, the audit's F7) it is two. Nor is one person asked two
+    // things in the same words (two watchtowers on one country's heights, and Tolman to be asked about "the towers on
+    // the heights" twice over): the second is there to ask once the first is.
     const said = new Set<string>();
-    return rows.filter(row => { const key = this.alike(world, row); return !said.has(key) && !!said.add(key); });
+    return rows.filter(row => [this.alike(world, row), ...row.action.speaker && !row.action.resolve
+      ? [`${row.action.speaker}|${row.choice.name}`] : []].every(key => !said.has(key) && !!said.add(key)));
   }
   // A row's words where the one who plays stands in it (OR-10997), its other places filled as every row's are; and an
   // act's told of once it is done (Toasts), which had said them by name ("… not the lord's (Joan): missed").
