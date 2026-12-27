@@ -983,10 +983,11 @@ Feature: Incremental computation
       aim's way, is a record too (Recourses.light): the way out of it, or whoever may yet be asked for a light, or the
       least price known where there is not the coin. Whether the company has a light in hand and who sells one is the
       runtime's (src/process/lights.ts); SellersKnown is deleted, with CompanyLight's own reading of either and
-      LightSought's choice of a seller, and what is known to be dark stays the player's (Acquaintance). Left: every
-      other obstruction (a place shut or unread, a keeper with nobody to be asked, a hurt or a night wanted, the way
-      on through rooms been to, what a way seeks), each still read in src/presentation, AimAside's own topology with
-      them
+      LightSought's choice of a seller, and what is known to be dark stays the player's (Acquaintance). Seventh step
+      (the same): what the aim waits on to be learned in a thing nothing the company has would change is a record
+      (Recourses.unread), with what it wants; Unread has its words alone. Left: every other obstruction (a place
+      shut, a keeper with nobody to be asked, a site spent, a hurt or a night wanted, the way on through rooms been
+      to, what a way seeks), each still read in src/presentation, AimAside's own topology with them
     When: M22-beta, Instruments
 
   Scenario: Who is to be asked along for an aim, and why, is one record of the runtime's, whoever reads it
@@ -1030,6 +1031,18 @@ Feature: Incremental computation
     In: the dark on an aim's way, with nothing to see by
     Test: is the way out of it, where the company stands in it
     Sources: OR-8751; OR-590; the owner's review of 27 December (DR-483)
+
+  Scenario: What the aim waits on in a thing nothing the company has would change is one record, whoever reads it
+    Spec: test/small/one-unread.test.ts
+    In: what the aim waits on, in a thing nothing the company has would change
+    Test: is one record, with what it wants: what is said, the reasons, the client
+    Sources: OR-8751; OR-8840; the owner's review of 27 December (DR-483)
+
+  Scenario: The record of a thing unread stands through a change it does not turn on, and goes once the thing is read
+    Spec: test/small/one-unread.test.ts
+    In: what the aim waits on, in a thing nothing the company has would change
+    Test: stands as it was after a change it does not turn on, and is gone with one that it does
+    Sources: OR-8751; OR-8840; the owner's review of 27 December (DR-483)
 
   Scenario: How the aim followed goes on is one order of named rules, the first with an answer giving it (DR-429)
     Spec: test/small/aim-order.test.ts

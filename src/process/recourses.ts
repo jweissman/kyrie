@@ -24,9 +24,13 @@ export interface Hand { readonly who: string; readonly at: string; readonly paid
 // - The dark, with nothing to see by: about the company (within; act: the way toward where it can see again), or on
 //   the way (ahead; hand: whoever sells a light and may yet be asked, others: who else would do as well), or where
 //   nobody it knows of would sell one for the coin it has (dear; price: the least asked, if it knows one).
-export interface Recourse { readonly of: string; readonly by: 'band' | 'site' | 'way in' | 'keeper' | 'demand' | 'dark';
-  readonly what: string; readonly why: 'beyond' | 'better' | 'before' | 'held' | 'within' | 'ahead' | 'dear';
-  readonly hand?: Hand; readonly others?: readonly Hand[]; readonly act?: string; readonly price?: Priced }
+// - A thing where its step goes that holds what it waits on to be learned, and that the company cannot change: needs,
+//   what doing so wants, none of which it has (unread).
+export interface Recourse { readonly of: string;
+  readonly by: 'band' | 'site' | 'way in' | 'keeper' | 'demand' | 'dark' | 'thing'; readonly what: string;
+  readonly why: 'beyond' | 'better' | 'before' | 'held' | 'within' | 'ahead' | 'dear' | 'unread';
+  readonly hand?: Hand; readonly others?: readonly Hand[]; readonly act?: string; readonly price?: Priced;
+  readonly needs?: readonly string[] }
 export interface Priced { readonly who: string; readonly kind: string; readonly coin: number }
 // What the company knows of buying something of somebody: where they keep shop, whether it has met them, whether they
 // will not deal with it, and the price, once it is known.
@@ -46,6 +50,8 @@ export interface Acquainted {
   way(to: string): { by?: string; journey: boolean };
   // What the undertaking's next step is about, where it goes on from this place and not back the way the company came.
   onward(): readonly string[] | undefined;
+  // Where that step is, as far as it knows, unless the step is what bars the way there, or the means past it.
+  step(): string | undefined;
   // In the dark, the first place of the way to where it can see again; from the light, the first place it knows to be
   // dark that the undertaking's way goes into; and what it knows of a seller, where it knows them to keep shop.
   lit(): string | undefined; dark(): string | undefined; dealing(ware: Ware): Dealing | undefined;
@@ -120,6 +126,13 @@ export class Recourses {
     const [dear] = deals.flatMap(({ who, kind, price = 0 }) => (price > purse ? [{ who, kind, coin: price }] : []))
       .toSorted((a, b) => a.coin - b.coin);
     return all.length ? { why: 'dear', ...dear ? { price: dear } : {} } : undefined;
+  }
+  // What it waits on to be learned where its step goes, in a thing nothing the company has would change (the road-grant
+  // in the press, which wants lore), as the undertaking itself has it (ProcessWaits.barred).
+  static unread(from: From, aim: Objective, known: Acquainted): Recourse | undefined {
+    const { barred } = new Process(from, aim).waitsOn, at = barred.length ? known.step() : undefined;
+    const bar = barred.find(b => b.at === at);
+    return bar && this.kept(from, { of: aim.id, by: 'thing', what: bar.thing, why: 'unread', needs: bar.needs });
   }
   private static kept(from: From, now: Recourse): Recourse {
     return ProcessMemo.carried(from, `recourse|${JSON.stringify(now)}`, () => now);

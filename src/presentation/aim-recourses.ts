@@ -22,10 +22,16 @@ export class AimRecourses {
     return aim && now.reading(`light|${aim.id}|${here}`,
       () => Recourses.light(campaign, aim, new Acquaintance(now, here)));
   }
+  // What it waits on to be learned where its step goes, in a thing that nothing the company has would change.
+  static unread(campaign: Campaign, here: string): Recourse | undefined {
+    const aim = Undertakings.followed(campaign), now = PlayerRevision.of(campaign);
+    return aim && now.reading(`unread|${aim.id}|${here}`,
+      () => Recourses.unread(campaign, aim, new Acquaintance(now, here)));
+  }
   // All that stands, for the reasons and for whoever is sent the frame.
   static all(campaign: Campaign, here: string): readonly Recourse[] {
-    return [Outmatched.recourse(campaign, here), this.light(campaign, here), this.demand(campaign, here)]
-      .filter(r => !!r);
+    return [Outmatched.recourse(campaign, here), this.light(campaign, here), this.demand(campaign, here),
+      this.unread(campaign, here)].filter(r => !!r);
   }
   // The row of the page, of those given, that does a record's act.
   static row(campaign: Campaign, cands: readonly Candidate[], act: string | undefined): Candidate | undefined {

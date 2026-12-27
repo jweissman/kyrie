@@ -8,6 +8,7 @@ import { AimKindle } from './aim-kindle';
 import { AimLeading } from './aim-lead';
 import { AimMeans } from './aim-means';
 import { AimOrder } from './aim-order';
+import { AimRecourses } from './aim-recourses';
 import { CompanyRecall } from './company-recall';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
@@ -15,7 +16,6 @@ import type { Screen } from './screen-types';
 import type { Shut } from './shut';
 import { SnareRound } from './snare-round';
 import { Undertakings } from './undertakings';
-import { Unread } from './unread';
 import { WayPast } from './way-past';
 
 export type { Continuance } from './aim-answer';
@@ -75,9 +75,8 @@ export class AimContinuity {
   // Whether the aim's place is closed to the company from here, for now (a keeper beyond it, a way shut, what it
   // waits on there not to be read): what the first quarter's walker reads as the need says.
   static closed(campaign: CampaignView, from: string, to: string): boolean {
-    const def = Undertakings.followed(campaign);
     return !!Guarded.beyond(campaign, to) || !!this.shutFrom(campaign, from, to)
-      || (!!def && !!Unread.at(campaign, to, def));
+      || !!AimRecourses.unread(campaign, from);
   }
   // Whether a place is shut to the company from another (see AimMeans.shutFrom).
   static shutFrom(campaign: CampaignView, from: string, to: string): ReturnType<typeof Shut.of> {
