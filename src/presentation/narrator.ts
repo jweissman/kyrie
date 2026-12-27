@@ -141,7 +141,7 @@ export class Narrator {
     const certain = new Set(screen.observed.filter(o => o.sure).map(o => o.id)), sure = credited
       .filter(l => certain.has(l.id)).map(l => FictionalTime.prose(l.text));
     const paragraphs = PlaceParagraphs.of(credited, defs, certain,
-      MadeOut.traps(campaign, told && campaign.changed(told.event)));
+      MadeOut.traps(CompanySenses.traps(campaign), defs, told && campaign.changed(told.event)));
     const situation = paragraphs.map(p => p.text);
     // What a thing looks like is not told again with it when the place has just said it (a wonder, told as the place).
     const placed = situation.join(' ');
