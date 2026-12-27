@@ -17,8 +17,12 @@ export class ModuleDiagnosticText {
   static known(module: Module, kind: string | undefined, arg = ''): string {
     if (kind === 'place' && arg === 'nowhere') { return `: ${ModuleDiagnosticText.nowhere}`; }
     if (kind === 'fact') { return `: nothing is learned by that name; declare it (Discovery ${arg} "…"), its words as noted`; }
-    const of = module.entities.filter(e => e.type === kind).map(e => e.id);
-    return of.length && of.length <= (kind === 'capability' ? 60 : 12) ? `: no ${kind} of that name; the ${kind === 'capability' ? 'capabilities' : `${kind}s`} are ${of.join(', ')}` : '';
+    // Written as a property (`Manner gentle.`, for manner_gentle), they are named as they are written there.
+    const under = `${kind}_`, bare = arg.startsWith(under);
+    const of = module.entities.filter(e => e.type === kind)
+      .map(e => bare && e.id.startsWith(under) ? e.id.slice(under.length) : e.id);
+    const many = kind === 'capability' ? { of: 'capabilities', most: 60 } : { of: `${kind}s`, most: 12 };
+    return of.length && of.length <= many.most ? `: no ${kind} of that name; the ${many.of} are ${of.join(', ')}` : '';
   }
   // To be nowhere is to be taken from where one is, not a place to be put at (OR-12291).
   private static readonly nowhere = 'no place is called nowhere; who is to be nowhere is taken from where they are '

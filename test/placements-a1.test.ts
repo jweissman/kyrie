@@ -126,6 +126,14 @@ describe('the first page of a life in a1', () => {
     }
     expect(pressed).toEqual([[['wait_hour'], ['wait_hour', 'take-up']], [['take-up', way], ['take-up', way]]]);
   }, 120000);
+  // Turning to someone and taking leave of them change nothing of the world (Focusing): the two Escapes that leave a
+  // talk for the page's own rows had waited behind them (test/way-out-browser).
+  it('takes leave of someone at once while the page is making them, and makes them after', async () => {
+    const { s, host } = await hosted(), said = ['talk_to(origin__carter)', 'focus:place'];
+    for (const command of said) { await host.handle({ kind: 'perform', command }); expect(done(s).at(-1)).toBe(command); await later(); }
+    await host.handle({ kind: 'idle' });
+    expect(done(s)).toEqual([...said, 'take-up']);
+  }, 120000);
   // Between two of their modules the world stands half made: what else the page asks of it then, and a keep, wait.
   it('reads nothing of the world for the page while they are being made', async () => {
     const { s, host } = await hosted(), read: boolean[] = [], keeping = s.keeping.bind(s);

@@ -241,13 +241,14 @@ describe('the one each of Iscoed\'s lives begins beside', () => {
     await j.play('To the landing at Porthalen');
     for (const who of ['Gwil', 'Ffion Wyn']) { expect((await met(j, who)).text).not.toMatch(strange); }
   }, 60000);
-  // Nest, who has just told the heir who she is, says no more on being turned to until the gate is shut (herself, and
-  // not Nest Read, who waits on the same green in this country: OR-12020).
+  // Nest, who has just told the heir who she is, only turns to them on being spoken to, and says no more until the gate
+  // is shut (herself, and not Nest Read, who waits on the same green in this country: OR-12020; OR-12297).
   it('takes a drover as a cousin, and the heir to the weir as no stranger', async () => {
     const drove = await begun('drove'), weir = await begun('weir');
     const owain = await met(drove, 'Owain'), nest = await met(weir, 'Nest$');
     expect(owain.id).toMatch(/^(own|address\.kin)/);
-    expect(nest.id).toBe('');
+    expect(nest.id).toBe('own-again');
+    expect(nest.text).not.toMatch(/['‘"]\p{L}/u);
     expect(owain.text).not.toMatch(strange);
   }, 60000);
 });

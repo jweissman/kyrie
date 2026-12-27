@@ -744,7 +744,8 @@ Feature: Start-up and loading
       The batch is the same whoever asks for it: a journey set out on before the page had come to it left out what was
       due, and what is seen from the green was not learned there (test/journey-receipt and prepared-toward, on kite)
     Note: a press that stays goes before the batch (26 Dec, press-1226; test/placements-a1): an act done where the
-      company stands, with none of what is held there, in the life's first hour (PendingPlacements.first). Through the
+      company stands, with none of what is held there, in the life's first hour (PendingPlacements.first); and turning
+      to someone or taking leave of them, which change nothing of the world. Through the
       page's own host, a life a process, the two sides in turn, medians of four, the machine busy (load 8 to 18): a
       word to whoever is on the road, pressed half a second after the first page, a1 3.0 -> 0.29 s, kite 2.8 -> 0.21,
       a3 2.6 -> 0.21, s0 0.58 -> 0.51 (its batch is all but done by then); at once after it, a1 3.6 -> 0.55; a second

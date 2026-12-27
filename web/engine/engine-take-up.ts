@@ -163,9 +163,9 @@ export class EngineTakeUp {
       .finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
   }
-  private async asks(first: ReadonlySet<string>): Promise<boolean> {
+  private async asks(first: (command: string) => boolean): Promise<boolean> {
     if (!this.yielding) { await new Promise<void>(EngineTakeUp.turn); }
-    return this.yielding && first.has(this.pressed);
+    return this.yielding && first(this.pressed);
   }
   // A turn of the loop with no timer, which a browser may slow in a tab put away (a dozen of them had left the batch
   // to the press made on coming back to it): a message sent to itself, heard after those already come. Bun hears its
@@ -197,10 +197,13 @@ export class EngineTakeUp {
     const session = host.played;
     const fresh = session !== this.cleared && !session?.transcript.steps.some(s => !CommandCarrier.taking(s.command));
     this.cleared = session;
-    await this.first(session); await this.heard(fresh ? EngineTakeUp.crossing : 0);
-    for (let act = acting() || this.left(host); act; act = acting() || this.left(host)) {
-      await act; await this.first(host.played); await this.heard();
-    }
+    // Never begun again over a press that waits on its being given up: both wake at once, and begun first, the press
+    // was done with the session busy, and failed (the mill's oubliette, by its gold: OR-12299).
+    let moment = fresh ? EngineTakeUp.crossing : 0;
+    do {
+      for (let act = acting(); act; act = acting()) { await act; }
+      await this.first(host.played); await this.heard(moment); moment = 0;
+    } while (acting() || this.left(host));
   }
   // What a keep waits for besides a press: what is being taken up, or was given up for a press now done and is to be
   // taken up again. The press answered within the moment waited in `clear`, the keep had gone on in the midst of

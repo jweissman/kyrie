@@ -4,6 +4,7 @@ import { Crossing } from '../campaign/crossing';
 import { PendingPlacements, type Stop } from '../campaign/pending-placements';
 import { PlayerFrame } from '../presentation/player-frame';
 import { PlayerView } from '../presentation/player-view';
+import { Focusing } from './focus';
 import { Travel } from './travel';
 
 // What comes of a command beyond the world's act (the country beyond drawn, what the world held back taken up); and,
@@ -31,18 +32,23 @@ export class TakingUp {
   // page between frames or the next command that may not.
   async before(command: string): Promise<void> {
     await this.under?.catch(() => undefined);
-    if (this.first().has(command)) { return; }
+    if (this.first()(command)) { return; }
     await this.soon();
     const due = this.dueNow(command);
     if (due.length) { await this.taken(due); }
   }
-  // The commands that may be done before what waited through the first frame is taken up (PendingPlacements.first,
-  // OR-9363), by their acts and by their rows, as either may be asked; told while it still waits, since the page asks
-  // it of a press made as it is being taken up (EngineTakeUp.soon).
-  first(): ReadonlySet<string> {
+  // Whether a command may be done before what waited through the first frame is taken up (PendingPlacements.first,
+  // OR-9363): an act, by its own id or its row's, as either may be asked; and, wherever any may, turning to someone, a
+  // page of their talk or taking leave (Focusing), which no part of the world changes by: leave taken of the carter as
+  // the town's stories were made had waited two seconds for them. Told while it still waits, since the page asks it of
+  // a press made as it is being taken up (EngineTakeUp.soon).
+  first(): (command: string) => boolean {
     const { campaign, acting } = this.session, acts = acting ? new Set<string>() : PendingPlacements.first(campaign);
-    return acts.size ? new Set([...acts, ...PlayerFrame.of(campaign).rows.filter(r => acts.has(r.action.id))
-      .map(r => r.choice.id)]) : acts;
+    return TakingUp.goes.bind(null, acts.size ? new Set([...acts, ...PlayerFrame.of(campaign).rows
+      .filter(r => acts.has(r.action.id)).map(r => r.choice.id)]) : acts);
+  }
+  private static goes(acts: ReadonlySet<string>, command: string): boolean {
+    return acts.has(command) || (acts.size > 0 && Focusing.is(command));
   }
   // Whether the world holds anything through the first frame (PendingPlacements.soon) that this session can take up;
   // holding: and could take it up now, no command open.
