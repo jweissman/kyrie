@@ -58,9 +58,13 @@ describe('back in town with what was won', () => {
       if (had && !was && inTown()) { homes++; }
       if (had && !gem()) { sold = { homes, coin: coin() - purse }; }
     }
+    // Sold the first time home, for the hundred and twenty-five a dealer gives, or for more: since the walk home is led
+    // from any room of a site (OR-12498) she comes to the inn first, shows its keeper the door-bar, and is given twice
+    // that by her for it.
     expect(sold?.homes).toBe(1);
     expect(sold?.coin).toBeGreaterThanOrEqual(125);
-    // Where a row leads there, said by what it is and what it brings, and no aim of the company's, so never in gold.
+    // Where a dealer's counter is led to, said by what the find is and what it brings, and no aim of the company's, so
+    // never in gold (led to so in test/small/home-with-a-find).
     for (const row of led) { expect(row).toMatch(/aquamarine.*125 coin\)$/); }
   }, 300000);
   it('leads with a lesson the company has earned and can pay for, and not one it cannot', async () => {
