@@ -13,6 +13,7 @@ import { PlayerView } from '../presentation/player-view';
 import { Consequences } from '../campaign/consequences';
 import type { TickHost } from '../campaign/campaign-tick';
 import { RegionIds } from '../region-ids';
+import { FictionalTime } from '../time/fictional-time';
 import { Itineraries } from '../presentation/itinerary';
 import { StepPage, type Moment } from './step-page';
 import type { Commanded, Given } from './command-coordinator';
@@ -208,6 +209,7 @@ export class Journey {
   private chosen(step: string): Offered {
     const matched = this.matches(step), c = matched[0];
     if (!c) {
+      if (!this.campaign.running) { throw Journey.unoffered(this.closed(step)); }
       // (Not every Pack, Give or Set down row, which buried what was offered: Quittance's A14, the Tail-Race's OR-782.)
       const all = this.choices().map(x => x.label), kept = all.filter(l => !/^(Pack|Give|Unpack|Drop) |: Set/.test(l));
       const more = all.length > kept.length ? ` | and ${all.length - kept.length} to pack, give, set down or drop` : '';
@@ -220,6 +222,16 @@ export class Journey {
     }
     return c;
   }
+  // A step after the book has closed, on a wait it did not see the end of (AU-49: a Hexworth journey waited past the
+  // fog's deadline, and its next step had been refused among nothing): when, and by what ending.
+  private closed(step: string): string {
+    const settles = new Set(this.campaign.module.rules?.filter(r => r.settles).map(r => r.id)), now = this.watch();
+    const ending = this.taken.at(-1)?.event.perceptions?.find(p => settles.has(p.id.split('@')[0]!));
+    return `No /${step}/: the book closed at watch ${now}, ${FictionalTime.clock(now)}`
+      + `${ending ? `, by ${ending.id}: "${ending.text}"` : ''}`
+      + `${(this.bound ?? 0) > now ? ` (on the way to watch ${this.bound})` : ''}`;
+  }
+  private bound?: number;
   // Performs a command, and keeps what came back and what the page told of it (and, for one that cannot be undone,
   // what the page asked before it: never tested, it executed on its first choice, Hessel friction 7).
   // A step whose fight is fought as the spec says (flee, defend, a scripted order: PlaySession.scripted), not as the
@@ -371,6 +383,7 @@ export class Journey {
   }
   private static watchOf(day: number, minutes: number): number { return ((day - 1) * 1440 + minutes - 8 * 60) / 10; }
   private async until(watch: number, long: boolean): Promise<string> {
+    this.bound = watch;
     let told = '', hour: Offered | undefined; const untold = this.hoursUntold ?? Journey.untoldHours;
     while (this.campaign.running && this.watch() < watch) {
       const here = this.at(this.campaign.playerActor ?? 'party');
