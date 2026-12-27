@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { HonestPlayer } from '../support/honest-player';
 import { Tiny } from '../support/tiny';
+import { LedAgain } from '../../src/presentation/led-again';
 
 // Of the aims held, one is offered to be taken up only while it has a step to take, and never by turns with another
 // (OR-12420). In the chapel of a keep, its gate shut for the night, kite's cleric was offered an aim in one country,
@@ -76,6 +77,29 @@ describe('the aims offered to be taken up', () => {
     t.follow('ring');
     expect(offered(t)).toEqual(["Resolve to find the abbot's cup"]);
     t.follow('cup');
+    expect(offered(t)).toEqual([]);
+  });
+
+  // Nor where somebody here has just asked for it, a door the first of those had not gone by.
+  it('are none shown to go no further here, though somebody here has asked for it', async () => {
+    const t = await Tiny.start(`
+      Place green "the green" is room outdoors. Place mill "the mill" is room indoors. Place barn "the barn" is room indoors.
+      Passage mill_lane "the mill lane" is path between green and mill.
+      Passage barn_lane "the barn lane" is path between green and barn.
+      Relation asked(group). Relation found(group).
+      Person ebba "Ebba" at green { Role "a miller". Ancestry human. Peaceable. Pronouns she. }
+      Topic cup_lost with ebba "Ask Ebba about the cup" when true once { Says "'It is at the mill,' says Ebba.".
+        On discuss { Assert asked(party). } }
+      Objective ring when not found(party) toward barn "Find the ring.".
+      Objective cup when asked(party) toward mill "Find the cup.".
+      Company party "You" of 1 at green.
+      Goal false.`, { horizon: ['inhabitants', 'needs', 'people'] });
+    t.follow('ring');
+    await t.play('^Ask Ebba about the cup');
+    expect(offered(t)).toEqual(['Resolve to find the cup']);
+    t.follow('cup');
+    LedAgain.led(t.page, [], [], { said: 'Nothing here bears on it.', held: false });
+    t.follow('ring');
     expect(offered(t)).toEqual([]);
   });
 });

@@ -123,9 +123,8 @@ export class HeldLead {
   // stays, whatever else it follows, and before any other. It is said to somebody who waits for it, as an answer is, so
   // it ranks among the marked, and is drawn plain (weighs).
   private static raised(campaign: CampaignView, screen: Screen): Promoted | undefined {
-    const by = Undertakings.raised(campaign), followed = by.size ? Undertakings.followed(campaign)?.id : undefined;
-    const aim = !by.size ? undefined
-      : screen.aims?.find(a => by.has(a.id) && a.id !== followed && this.open(campaign, screen, a.id));
+    const by = Undertakings.raised(campaign), aim = !by.size ? undefined
+      : this.others(campaign, screen).find(a => by.has(a.id) && this.open(campaign, screen, a.id));
     const row = aim && HeldActs.follow({ ...screen, aims: [aim] });
     return row && { ...row, weighs: true };
   }
