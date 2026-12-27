@@ -97,6 +97,21 @@ describe('the hex the company is in', () => {
     await go(t, 't1_mouth', 'mouth');
     expect(hex(t).places.filter(p => p.aim).map(p => p.id)).toEqual(['t__barrow']);
   });
+  // The stair written in the town and an hour from it (careful-reader-v3-13, P102: "Brookland (your aim)" to a company
+  // standing over it; OR-12766).
+  it('draws a room of the town that opens on none of its others as itself, and the aim down it there', async () => {
+    const t = await start(`Place stair "the stair under the mound" is room within hythe underground 1 down.
+      Passage mouth_stair "the cut steps" is stair between mouth and stair.
+      Objective below when not looked(stair) toward stair "Go down the cut steps.".`);
+    await go(t, 'green_out', 't1');
+    await Played.leg(t.session, 'follow:t__below');
+    await go(t, 't1_mouth', 'mouth');
+    expect(hex(t).places.filter(p => p.aim).map(p => [p.id, p.name, p.kind]))
+      .toEqual([['t__stair', 'the stair under the mound', 'deep']]);
+    await go(t, 'mouth_stair', 'stair');
+    expect(place(hex(t), 'stair')).toMatchObject({ here: true });
+    expect(place(hex(t), 'hythe')).not.toHaveProperty('here');
+  });
   it('has the side walked out to on the rim, on the side it lies', async () => {
     const t = await start();
     await go(t, 'green_out', 't1');
