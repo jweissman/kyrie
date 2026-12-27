@@ -49,9 +49,10 @@ export class EngineTakeUp {
     }, EngineTakeUp.grace);
   }
   // The checks a life begun in the page owes (OwedChecks, OR-12320), made last of all that is done while the player
-  // reads, since no page and no press waits on what they say: a step at a time, given up where a press comes, gone on
-  // with when the player next reads. One that fails is said as an act the engine could not carry out is: counted, for
-  // the census and /health, and thrown under a spec (PlayCensus.refused).
+  // reads, since no page and no press waits on their answer: a step at a time, given up where a press comes, gone on
+  // with when the player next reads. Nothing is held between two steps: no take-up is under way and no command open, so
+  // a keep goes on beside them (OR-12299). One that fails is said as an act the engine could not carry out is: counted,
+  // for the census and /health, and thrown under a spec (PlayCensus.refused).
   private async checked(session: PlaySession, asked: number): Promise<void> {
     const steps = EngineTakeUp.owed(session);
     while (asked === this.asked) {

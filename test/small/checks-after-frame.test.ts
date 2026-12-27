@@ -65,6 +65,9 @@ describe('the checks of a life begun in the page', () => {
     try {
       up.at(session);
       while (!made.length) { await up.heard(); }
+      // Nothing held between two of them: a game kept meanwhile is kept (OR-12299).
+      expect([session.campaign.owed !== undefined, up.under]).toEqual([true, undefined]);
+      expect(session.checkpoint(true).save.state.elapsed).toBe(0);
       await up.yieldTo('wait_hour(party)');
       const pressed = made.length;
       await up.heard(20);
@@ -75,7 +78,7 @@ describe('the checks of a life begun in the page', () => {
       expect(JoinedCheck.held(session.campaign.module)).toBe(true);
     } finally { EngineTakeUp.grace = grace; }
   }, 9000);
-  it('say what fails as the start of a life checked first says it, and are red under a spec', async () => {
+  it('say a fault as the start of a life checked first says it, and are red under a spec', async () => {
     const unsound = await Checks.unsound();
     const refused = await Checks.life(false, 'checks-unsound', unsound).then(() => 'begun', (e: Error) => e.message);
     expect(refused).toContain('noSuchRelation');
