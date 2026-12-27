@@ -1,5 +1,6 @@
 Module assembly "What a world is made of, for assembling one" {
-  Description "The assembler's commitments are facts in this vocabulary. Geography comes from region modules; kits add powers and what they do to the land. Facts are only ever added while a world is assembled.".
+  // The assembler's commitments are facts in this vocabulary. Geography comes from region modules; kits add powers
+  // and what they do to the land. Facts are only ever added while a world is assembled.
   Kind place. Kind group. Kind entity. Kind sitekind. Kind terrainkind. Kind kit.
   // Geography, read from region modules: areas (settlements, wild country, sites) and the rooms on the ways between.
   Relation region(place). Relation terrain(place, terrainkind). Relation company(group).

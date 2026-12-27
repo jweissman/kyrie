@@ -4,6 +4,7 @@ import type { CombatantRow } from '../../../src/presentation/screen-types';
 import { Typography } from '../../../src/presentation/typography';
 import { FightTold, type FightKind } from '../../../src/frame/fight-told';
 import { PageFrame } from '../page-frame';
+import { Together } from '../together';
 import { FightCard } from './fight-card';
 import { FightMoves } from './fight-moves';
 import { FightWorn } from './fight-worn';
@@ -33,7 +34,7 @@ export class FightAtThreshold {
   static Met({ foes }: { foes: readonly CombatantRow[] }) {
     const kinds = foes.filter((f, i) => f.face && foes.findIndex(x => x.face?.medium === f.face!.medium) === i).slice(0, 4);
     return kinds.length ? <ul className="met" aria-hidden="true">
-      {kinds.map(f => <li key={f.id}><FightCard.Face fighter={f} /></li>)}</ul> : null;
+      {kinds.map(f => <li key={f.id}><Together.Face name={f.name} face={f.face} /></li>)}</ul> : null;
   }
   static View({ app, opens, engage }: { app: ReaderApp; opens?: string; engage: () => void }) {
     const frame = app.state.frame!, combat = frame.combat!, parts = FightTold.parts(frame), told = useRef<HTMLDivElement>(null);

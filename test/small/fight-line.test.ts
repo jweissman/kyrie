@@ -20,4 +20,11 @@ describe('a fight\'s line', () => {
       text: 'The fight is won.' } }));
     expect(html).toBe('<p>The fight is won.</p>');
   });
+  it('comes after how the fight began, at the head of the whole fight; before any, that is what has happened', () => {
+    const drawn = (n: number, opening: string[]) => renderToStaticMarkup(createElement(FightLog.View, { began: opening,
+      exchanges: Array.from({ length: n }, () => ({ n: 0, round: 1, detail: '', text: 'You miss the rat.' })) } as never));
+    expect(drawn(0, ['The rats come on.'])).toContain('<p class="began">The rats come on.</p></div>');
+    expect(drawn(1, ['The rats come on.'])).toMatch(/The rats come on\..*Round 1.*You miss the rat\./);
+    expect(drawn(0, [])).toContain('Nothing has happened yet.');
+  });
 });

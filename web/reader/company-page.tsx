@@ -31,7 +31,7 @@ export class CompanyPage {
                 preview={preview?.members[i]} />)}
             </ol>
           </section>
-          {preview && <section className="together" aria-label="Together">
+          {preview && <section className="between" aria-label="Together">
             <p>Between them: {preview.covered.map(c => `${c.name.toLowerCase()} (${c.who.join(', ')})`).join(', ')}.</p>
             {preview.missing.length > 0 && <p className="lack">No one has {CompanyPage.list(preview.missing)}.</p>}
             {preview.formed.map(f => <p key={f.name} className="formed">

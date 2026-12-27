@@ -22,7 +22,7 @@
     Seen when {t}_rooke_challenged(party).
     Warns "Two men push off the wall together. One grips a rusted sword.".
   }
-  Initially Set encounterXp({t}_rooke_men) to 80.
+  Initially Set encounterXp({t}_rooke_men) to 80. Initially Assert robs({t}_rooke_men).
   Observe {t}_rooke_table at {b}_green when not {t}_rooke_end(party) "Villagers queue in silence by the well, their dues knotted in cloth. A lead seal swings over the ledger.".
   Topic {t}_rooke_dues with {t}_rooke "Ask Maudlin Rooke what the dues are for" when not {t}_rooke_end(party) once {
     Says "'Somebody keeps the road clear, and somebody must be paid,' says Maudlin Rooke. 'Four crowns a hearth, under the Office's seal. You do not look like a person who has paid.'".

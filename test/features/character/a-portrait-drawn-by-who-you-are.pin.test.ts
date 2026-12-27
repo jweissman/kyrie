@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { CompanyPortraits } from '../../../src/paintings/company-portraits';
+import { CompanySitters } from '../../../src/paintings/company-sitters';
+import { Likeness } from '../../../src/paintings/likeness';
 import { CreationFlow } from '../../../src/creation/creation-flow';
 import { CreationPortrait } from '../../../src/creation/creation-portrait';
 import { Creation } from '../../../web/engine/creation';
@@ -36,9 +38,9 @@ describe('a portrait drawn by who you are', () => {
     const flow = new CreationFlow(setting, Creation.catalog());
     flow.choose('calling', 'warrior');
     flow.choose('presenting', 'he');
+    // One of the owner's sitters who could be a warrior, and a man (DR-487).
     const face = CreationPortrait.face(flow)!, m = flow.member;
-    expect(CompanyPortraits.all.find(p => p.id === face.id)).toMatchObject({ class: 'warrior', ancestry: 'human',
-      presentation: 'man' });
+    expect([CompanySitters.stands[face.id]?.includes('warrior'), Likeness.sitter(face.id)?.sex]).toEqual([true, 'man']);
     // The company's page draws the member by the name they set out with and the words the world says them in.
     const name = CreationDefaults.named(m, setting);
     expect(CompanyPortraits.member({ id: 'region__party_1', name, raceId: 'human', classId: 'warrior' },

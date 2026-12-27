@@ -81,9 +81,10 @@ export class ZxCreation {
   // Setting out: the life in a few sentences, the row that sets out, and each step's choice a row back to it.
   static go(app: ReaderApp): ZxParts {
     const name = app.state.party[0]?.name ?? '', country = app.state.setting?.title ?? 'the country';
-    const review = app.state.creation?.review ?? [], learn = app.state.creation?.learn;
+    const { review = [], learn, another } = app.state.creation ?? {};
     const rows: ZxRow[] = [{ id: 'set-out', label: `Set out into ${ZxPages.plain(country)}`, go: app.opening.begin },
       ...learn ? [{ id: 'learn', label: learn.label, go: () => app.opening.to('learn') }] : [],
+      ...another ? [{ id: 'another', label: another.label, go: app.opening.faced }] : [],
       ...review.map(r => ({ id: `review-${r.step}`, label: `${r.head}: ${ZxPages.plain(r.name)}`,
         go: () => app.opening.to(r.step) }))];
     return { kind: 'page', id: 'create:go', title: ZxPages.plain(name), rows, lit: 0, ...ZxCreation.face(app),

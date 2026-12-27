@@ -8,7 +8,7 @@ import { Act } from './stage/act';
 import { ChoiceRow } from './stage/choice-row';
 import { InventoryPage } from './inventory-page';
 import { CardWhole } from './card-whole';
-import { CharacterPage } from './character-page';
+import { Together } from './together';
 import { PageFrame } from './page-frame';
 import { Scrolled } from './stage/scrolled';
 
@@ -45,23 +45,24 @@ export class SheetRows {
     return <li><ChoiceRow.Act choice={c} draw={Act.draw(app)} plain="neutral" label={Typography.curl(c.label)}
       {...c.note ? { aside: Typography.curl(c.note) } : {}} /></li>;
   }
-  // Who of the company the page is of, chosen by their faces (OR-308, the owner's playtests of 23-24 November: the
-  // roster had taken some 40% of the page to choose among four): a small row of likenesses under the head, the one
-  // shown ringed, each its name beneath it; one with no portrait painted, their initial. It is the page's rail, always
-  // in view: it had scrolled away with the sheet.
+  // Who of the company the page is of, chosen where they stand (OR-308, the owner's playtests of 23-24 November: the
+  // roster had taken some 40% of the page to choose among four; DR-487): the company together over the page, whoever is
+  // shown forward of the others, each with their name and what is left of them. It is the page's rail, always in view:
+  // it had scrolled away with the sheet.
   static Roster({ app }: { app: ReaderApp }) {
     const rail = app.menu.page?.rail ?? [], party = app.state.frame?.screen.party ?? [];
     if (!rail.length) { return null; }
-    const here = party.find(p => p.id === app.state.member) ?? party[0];
-    return <nav {...PageFrame.slot('rail')} className="members roster" aria-label="The company">{rail.map(c => {
+    const here = party.find(p => p.id === app.state.member) ?? party[0], draw = Act.draw(app);
+    const company = rail.map(c => {
       const x = party.find(p => p.id === c.id);
-      return <Act.View key={c.id} choice={c} draw={Act.draw(app)} variant="glyph" said={[c.label, c.note, x && `${x.hp} of ${x.maxHp} hit points`].filter(Boolean).join(', ')}
-        className={`member${c.id === here?.id ? ' here' : ''}`}>
-        {x?.likeness ? <CharacterPage.Likeness frame={x.likeness} className="face" />
-          : <span className="face initial" aria-hidden="true">{c.label.charAt(0)}</span>}
-        <span className="n">{c.label}</span>
-        {x && <span className="member-hp">{x.hp} / {x.maxHp} HP</span>}</Act.View>;
-    })}</nav>;
+      return { c, stands: { id: c.id, name: c.label, face: x?.face, src: x?.likeness?.src, line: x && `${x.hp} / ${x.maxHp} HP` },
+        said: [c.label, c.note, x && `${x.hp} of ${x.maxHp} hit points`].filter(Boolean).join(', ') };
+    });
+    return <nav {...PageFrame.slot('rail')} className="members roster" aria-label="The company">
+      <Together.View company={company.map(x => x.stands)} here={here?.id} pick={id => {
+        const x = company.find(y => y.c.id === id)!;
+        return <Act.View choice={x.c} draw={draw} variant="glyph" className="member" said={x.said}><span aria-hidden="true" /></Act.View>;
+      }} /></nav>;
   }
   // What a row of a sheet does that is the client's own to do: a page of the sheet turned to, an entry of the
   // encyclopedia opened over it, a card's whole picture. Whether it was one of these.

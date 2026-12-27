@@ -75,9 +75,9 @@ export class FightStage {
         // At its foot, but never past the newest line's head: what is coming, said under it, may run under the fold
         // (OR-7360: in the field's narrower column the coming lines had pushed the newest blow above the log's top).
         // The first drawn: on an upright screen the newest are Fresh's, not the log's (data-fresh). Clear of the sign that
-        // more stands above it or below (Scrolled.sign), which covers whatever line it would cut.
+        // more stands above it or below (Scrolled.signed), which covers whatever line it would cut.
         const latest = [...el.querySelectorAll<HTMLElement>('.told.latest')].find(e => e.getClientRects().length);
-        const top = el.getBoundingClientRect().top - el.scrollTop, clear = Scrolled.sign + 2;
+        const top = el.getBoundingClientRect().top - el.scrollTop, clear = Scrolled.signed(el) + 2;
         const head = latest ? latest.getBoundingClientRect().top - top - clear : Infinity;
         // Before the company has first acted, the telling from as near its head as keeps the newest line whole in view:
         // the reckoning, its first line since OR-8024, had been cut at the top of the shorter log over the rows.
@@ -117,7 +117,7 @@ export class FightStage {
             over answer; on a phone its heading stands over the newest lines (Fresh), the log before it a scroll away. */}
         <div className="telling" data-region="telling">
           <FightStage.TellingHead log={log} show={show} />
-          <div className="beat" aria-live="polite" ref={told}>{log ? <FightLog.Memo exchanges={combat.exchanges} />
+          <div className="beat" aria-live="polite" ref={told}>{log ? <FightLog.Memo exchanges={combat.exchanges} began={s.frame!.opening} />
             : <FightStage.Field app={app} combat={combat} first={first} across={across} />}</div>
         </div>
         {/* Fresh's newest lines not while the whole fight is read: they are the log's own, and said twice beside it
@@ -186,7 +186,7 @@ export class FightStage {
             `${Words.listed(fell)} ${down.length > 1 ? 'are' : 'is'} down.`))}</p>}
           {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
           <FightStage.Aftermath app={app} />
-          {log && <FightLog.Memo exchanges={combat.exchanges} />}
+          {log && <FightLog.Memo exchanges={combat.exchanges} began={app.state.frame!.opening} />}
           <p className="fight-told-foot">
             {onward && <ChoiceRow.Act choice={onward} draw={draw} label={Typography.curl(onward.label)} />}
             <FightStage.LogMark log={log} show={show} words={log ? 'Put it away' : 'The fight, blow by blow'} />

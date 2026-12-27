@@ -4,6 +4,8 @@ import { Scrolled } from '../stage/scrolled';
 import { ZxGrids, type ZxGrid, type ZxRect } from './zx-grid';
 import { ZxSprite } from './zx-sprite';
 import { ZxStand, type ZxStanding } from './zx-stand';
+import { ZxCompany, type ZxOurs } from './zx-company';
+import { ZxCost, type ZxStruck } from './zx-cost';
 import { ZxJuice } from './zx-juice';
 
 // The fight broken apart into three regions on whole cells (the owner, 29 November: "the spectrum forces us to make
@@ -29,19 +31,17 @@ export interface ZxFoe {
   sprite?: string; face?: [number, number];
   // In active time, how near it is to acting, of eight parts.
   ready?: number;
-  // Struck by the last exchange, as the engine says it (CombatScreen's struck): by how much, and the moment's key.
-  struck?: { amount: number; key: string };
+  // Struck by the last exchange: its sprite in inverse a moment, and what it cost (ZxCost).
+  struck?: ZxStruck;
 }
-// One of the company: their name and what is left of them, and how many letters the two could ever take in this fight.
-export interface ZxOurs { name: string; value: string; widest: number; down?: boolean; acting?: boolean }
 export interface ZxFieldParts {
   foes: ZxFoe[]; log: { text: string; kind?: string }[]; company?: ZxOurs[];
 }
 export class ZxField {
   // aimed: the fighter the lit row is aimed at, as the engine's row says it; children: the actions' own.
-  static View({ grid, field, head = [], aimed, children }: { grid: ZxGrid; field: ZxFieldParts; head?: readonly string[];
-    aimed?: string; children: ReactNode }) {
-    const at = ZxGrids.field(grid), ours = field.company ?? [], per = ZxField.apart(grid, head, ours), stand = ZxStand.of(field.foes.length, at.foes), foes = useRef<HTMLUListElement>(null);
+  static View({ grid, field, aimed, children }: { grid: ZxGrid; field: ZxFieldParts; aimed?: string; children: ReactNode }) {
+    const ours = field.company ?? [], at = ZxGrids.field(grid, ours.length), stand = ZxStand.of(field.foes.length, at.foes);
+    const foes = useRef<HTMLUListElement>(null);
     Scrolled.useCue(foes, field.foes.map(f => [f.id, f.at, f.harm, ...f.marks].join(' ')).join());
     const size = { '--abreast': String(stand.abreast), '--figure-w': String(stand.width),
       '--figure-h': String(stand.height), '--card-h': String(stand.card) } as CSSProperties;
@@ -51,28 +51,21 @@ export class ZxField {
           {field.foes.map(f => <ZxField.Foe key={f.id} foe={f} aimed={aimed === f.id} stand={stand} />)}</ul>
       </ZxField.Region>
       <ZxField.Region name="actions" rect={at.actions} grid={grid}>{children}</ZxField.Region>
-      <ZxField.Region name="log" rect={at.log} grid={grid} over={per && Math.ceil(ours.length / per)}>
-        {per > 0 && <ul className="zx-company" aria-label="Your company" data-region="status"
-          style={{ gridTemplateColumns: `repeat(${per}, minmax(0, 1fr))` }}>
-          {ours.map((o, i) => <li key={i} className={o.acting ? 'acting' : o.down ? 'down' : ''}>{o.name} {o.value}</li>)}</ul>}
-        <ZxField.Log lines={field.log} /></ZxField.Region>
+      <ZxField.Region name="log" rect={at.log} grid={grid}><ZxField.Log lines={field.log} /></ZxField.Region>
+      {ours.length > 0 && <ZxField.Region name="company" rect={at.company} grid={grid}>
+        <ZxCompany.View ours={ours} at={at.company} {...aimed ? { aimed } : {}} /></ZxField.Region>}
     </>;
   }
-  // The company's numbers stand in the status line where it holds them all beside the page's head; else over the log
-  // (OR-12541: on a phone they had been "DUNSTAN 5/5 NAI…", and the head "Roun…"), so many to a line. By how long they
-  // could ever be in this fight, never by how they stand now, so that no line of the log moves as someone is hurt.
-  static apart(grid: ZxGrid, head: readonly string[], ours: readonly ZxOurs[]): number {
-    const line = grid.cols * 2, all = ours.reduce((n, o) => n + o.widest + 2, 0);
-    const widest = ours.reduce((n, o) => Math.max(n, o.widest), 0);
-    return !ours.length || head.join(' · ').length + 4 + all <= line ? 0
-      : Math.max(1, Math.floor(line / (widest + 2)));
+  // The company on a page of its own, with nobody against it.
+  static Gathered({ grid, ours }: { grid: ZxGrid; ours: readonly ZxOurs[] }) {
+    const at = ZxGrids.gathered(grid, ours.length);
+    return <ZxField.Region name="company" rect={at} grid={grid}><ZxCompany.View ours={ours} at={at} /></ZxField.Region>;
   }
   // A region: solid paper on whole cells, its place and size the grid's.
-  private static Region({ name, rect, grid, over, children }: { name: string; rect: ZxRect; grid: ZxGrid;
-    over?: number; children: ReactNode }) {
+  private static Region({ name, rect, grid, children }: { name: string; rect: ZxRect; grid: ZxGrid; children: ReactNode }) {
     const style = { left: `${rect.left * grid.cell}px`, top: `${rect.top * grid.cell}px`,
       width: `${rect.width * grid.cell}px`, height: `${rect.height * grid.cell}px`,
-      '--zx-h': `${rect.height * grid.cell}px`, ...over ? { '--zx-over': String(over) } : {} } as CSSProperties;
+      '--zx-h': `${rect.height * grid.cell}px` } as CSSProperties;
     return <section className={`zx-region zx-${name}-region`} data-region={name} style={style}>
       <div className="zx-region-inner">{children}</div></section>;
   }
@@ -81,17 +74,14 @@ export class ZxField {
   private static Foe({ foe, aimed, stand }: { foe: ZxFoe; aimed: boolean; stand: ZxStanding }) {
     const ref = useRef<HTMLLIElement>(null);
     useLayoutEffect(() => { if (aimed) { ref.current?.scrollIntoView?.({ block: 'nearest' }); } }, [aimed]);
-    // Struck: its sprite in inverse a moment, and what it cost rising over the sprite (never over its words).
     const hit = ZxJuice.use(foe.struck?.key, ZxJuice.ms.struck);
-    const rose = ZxJuice.steps(foe.struck && `${foe.struck.key}#n`, ZxField.rise, ZxJuice.ms.number);
     return <li ref={ref} className={`zx-foe${aimed ? ' lit' : ''}${foe.down ? ' down' : ''}${foe.acting ? ' acting' : ''}`}
       data-foe={foe.id} {...aimed ? { 'aria-current': true } : {}}>
       <span className="zx-foe-sprite" aria-hidden="true">
         {foe.sprite && <ZxSprite.View src={foe.sprite} inverse={hit} {...foe.down ? { down: true } : {}}
           size={[stand.width * ZxSprite.fine, stand.height * ZxSprite.fine]}
           {...foe.face ? { by: 'portrait' as const, at: foe.face } : {}} />}
-        {rose >= 0 && foe.struck && <span className="zx-hit" data-step={rose}
-          style={{ transform: `translateY(-${rose * 0.25}em)` }}>-{foe.struck.amount}</span>}</span>
+        <ZxCost.View struck={foe.struck} /></span>
       <span className="zx-foe-words"><span className="zx-gauge-name">{foe.name}</span>
         {foe.line && <span className="zx-foe-line">{foe.line}</span>}
         <span className="zx-foe-bar" aria-hidden="true">
@@ -110,8 +100,6 @@ export class ZxField {
   static marks(marks: readonly string[]): string {
     return marks.map(m => m.replace(/ (\d+)$/, '\u00a0$1')).join(', ');
   }
-  // The steps the number a blow cost rises by, a quarter of a line each, its ink stepping down after the third.
-  static readonly rise = 6;
   // A bar of eight cells (or as many as given), whole blocks and the rest dotted.
   static bar(part: number | undefined, cells = 8): string {
     if (part === undefined) { return '\u00a0'.repeat(cells); }

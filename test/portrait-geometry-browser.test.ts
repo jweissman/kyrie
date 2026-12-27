@@ -17,9 +17,9 @@ import { Turned } from './support/turned';
 interface Face { where: string; w: number; h: number; round: boolean; cover: boolean }
 class Faces {
   // A likeness in a fight is a plate, the whole height of its card, never an oval (the owner's playtest of 27 November,
-  // OR-1493), one of the company's as a foe's since the two are one card (OR-11336): none there is measured round.
+  // OR-1493), and the company stands together there and backstage (DR-487): none of these is measured round.
   static readonly selector = ['.plate .face', '.portraits .portrait .face', '.character .head-of .likeness', '.lens-face',
-    '.signature .face', '.roster .face'].join(', ');
+    '.signature .face'].join(', ');
   static async measure(page: Page, where: string): Promise<Face[]> {
     return page.evaluate(([sel, at]) => [...document.querySelectorAll(sel)].flatMap(e => {
       const r = e.getBoundingClientRect(), s = getComputedStyle(e);

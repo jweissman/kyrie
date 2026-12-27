@@ -59,7 +59,7 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
   Action prod(actor: group, target: entity, site: place) "Prod {target} with the pole" {
     Time 2 minutes.
     Requires able(actor) and at(actor, site) and probeable(target) and reaches(actor, target) and not benighted(actor)
-      and equippedFor(actor, prodding) and suits(target, prodding) and not tried(target, prodding)
+      and equippedFor(actor, prodding) and suits(target, prodding) and not tried(target, prodding) and not keptShut(target)
       and not harmless(target) and not undone(target).
     On success { Assert tried(target, prodding). }
     Result "You prod {target} at full reach.".
@@ -67,7 +67,7 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
   Action pry(actor: group, target: entity, site: place) "Pry at {target} with the bar" {
     Time 3 minutes.
     Requires able(actor) and at(actor, site) and probeable(target) and reaches(actor, target) and not benighted(actor)
-      and equippedFor(actor, prying) and suits(target, prying) and not tried(target, prying)
+      and equippedFor(actor, prying) and suits(target, prying) and not tried(target, prying) and not keptShut(target)
       and not undone(target).
     On success { Assert tried(target, prying). }
     Result "You wedge the bar into {target} and lean.".
@@ -96,7 +96,7 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
   Action listen(actor: group, target: entity, site: place) "Listen at {target}" {
     Time 2 minutes.
     Requires able(actor) and at(actor, site) and probeable(target) and reaches(actor, target)
-      and suits(target, listening) and not tried(target, listening)
+      and suits(target, listening) and not tried(target, listening) and not keptShut(target)
       and not undone(target).
     On success { Assert tried(target, listening). }
     Result "You put an ear to {target}, and hold your breath.".

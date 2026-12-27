@@ -283,6 +283,10 @@ unchanged: would a player willingly make a fifth expedition?
   come to is always told of, even when it is fought in on the way in. A step into the next hex can be taken from the map
   again, a journey to a town ends in the town, and at a door that asks a riddle the gold stops at the door (OR-12517,
   OR-12522 to OR-12530, OR-12700).
+- **The company is drawn from the sitters, and stands together.** You and whoever goes with you are each one of the
+  owner's sitters, cut out of their ground and standing side by side as one picture: in a fight, over each one's sheet,
+  and on the company's own page, in the Spectrum as well. Nobody else in the world wears a companion's face. On the last
+  page of making a life, Another face gives you the next sitter who fits it (DR-487, OR-12616, OR-12617, OR-12619).
 
 ## Next to land
 

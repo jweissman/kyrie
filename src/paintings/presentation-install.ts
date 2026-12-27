@@ -13,7 +13,8 @@ export class PresentationInstall {
   static install(): void {
     PresentationResources.provide({
       likeness: { ids: PresentationInstall.ids, src: PresentationInstall.src, portrait: PresentationInstall.portrait },
-      companyPortraits: { said: PresentationInstall.said, member: PresentationInstall.member },
+      companyPortraits: { said: PresentationInstall.said, member: PresentationInstall.member,
+        stranger: PresentationInstall.stranger, faces: PresentationInstall.faces },
       creaturePortraits: { face: PresentationInstall.face, of: PresentationInstall.creature },
       sittings: { painted: PresentationInstall.painted, of: PresentationInstall.sitting,
         band: PresentationInstall.band, ready: PresentationInstall.cast,
@@ -28,6 +29,8 @@ export class PresentationInstall {
   static portrait(id: string) { return Likeness.portrait(id); }
   static said(...args: Parameters<typeof CompanyPortraits.said>) { return CompanyPortraits.said(...args); }
   static member(...args: Parameters<typeof CompanyPortraits.member>) { return CompanyPortraits.member(...args); }
+  static stranger(...args: Parameters<typeof CompanyPortraits.stranger>) { return CompanyPortraits.stranger(...args); }
+  static faces(...args: Parameters<typeof CompanyPortraits.faces>) { return CompanyPortraits.faces(...args); }
   static face(...args: Parameters<typeof CreaturePortraits.face>) { return CreaturePortraits.face(...args); }
   static creature(...args: Parameters<typeof CreaturePortraits.of>) { return CreaturePortraits.of(...args); }
   static painted(...args: Parameters<typeof Sittings.painted>) { return Sittings.painted(...args); }

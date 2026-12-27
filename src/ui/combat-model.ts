@@ -146,8 +146,7 @@ export class CombatModel {
   // people and calling, as the company's own are, and nobody's here already; none where nobody here has one.
   private static stranger(f: Fighter, faces?: ReadonlyMap<string, Face>): Face | undefined {
     return !f.summoner || !f.classId || !faces?.size ? undefined : PresentationResources.companyPortraits()
-      .member({ id: f.id, name: '', raceId: f.raceId, classId: f.classId }, {},
-        new Set([...faces.values()].map(face => face.id)));
+      .stranger({ id: f.id, raceId: f.raceId, classId: f.classId }, new Set([...faces.values()].map(face => face.id)));
   }
   // The fight's telling as shown, kept (FightRecord): a fight met after another in the same command goes on from that
   // one's telling whole, its last blows among it, its rounds counted on (RoundsTold.before, OR-10210), so that what

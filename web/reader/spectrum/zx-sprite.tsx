@@ -14,8 +14,9 @@ import { ZxFilter } from './zx-filter';
 // square, each pixel the figure's where the cell's mean is light enough (by: 'light'), as the design system's icon is
 // at half its cell. cut: the part of the image to draw (its left, top, width and height); by: how the figure is told
 // from its ground (the parchment's colour, none for a portrait, or the sheet's light); at: where a portrait's face
-// sits, as fractions.
-export type ZxBy = 'parchment' | 'portrait' | 'light';
+// sits, as fractions. One of the owner's sitters is a figure already cut from its ground (DR-487): the cut's height
+// fills the box, its middle at the box's, and all round it is left clear, so that one stands before another.
+export type ZxBy = 'parchment' | 'portrait' | 'light' | 'figure';
 interface ZxAsked { src: string; width: number; height: number; by: ZxBy; cut?: ZxCut; at?: [number, number] }
 export interface ZxCut { x: number; y: number; w: number; h: number }
 export class ZxSprite {
@@ -25,6 +26,8 @@ export class ZxSprite {
   // distance, 0 to 441): a robe may be pale, and what shows between two legs is ground.
   static readonly apart = 60;
   static readonly flat = 34;
+  // A pixel of a mask that is neither ink nor paper.
+  static readonly clear = 2;
   private static readonly masks = new Map<string, Promise<Uint8Array | undefined>>();
   static View({ src, inverse, down, cut, size, by = 'parchment', at, className = 'zx-sprite' }: { src: string;
     inverse: boolean; down?: boolean; cut?: ZxCut; size: [number, number]; by?: ZxBy; at?: [number, number];
@@ -43,6 +46,7 @@ export class ZxSprite {
       const [fg, bg] = inverse ? [paper, ink] : [ink, paper], out = to.createImageData(width, height);
       if (mask.length !== width * height) { return; }
       for (let i = 0; i < mask.length; i++) {
+        if (mask[i] === ZxSprite.clear) { continue; }
         const c = mask[i] ? fg : bg;
         out.data[i * 4] = c[0]!; out.data[i * 4 + 1] = c[1]!; out.data[i * 4 + 2] = c[2]!; out.data[i * 4 + 3] = 255;
       }
@@ -67,7 +71,8 @@ export class ZxSprite {
       const to = plate ? ZxSprite.stood(plate.figure, box, { width, height }) : ZxSprite.covered(box, asked);
       const data = ZxSprite.drawn(img, to, { width, height });
       if (by === 'light') { return ZxSprite.lit(data, width * height); }
-      return ZxFilter.screen(plate ? ZxSprite.cleared(data, plate.ground, { width, height }) : data, { width, height }).pixels;
+      const { pixels } = ZxFilter.screen(plate ? ZxSprite.cleared(data, plate.ground, { width, height }) : data, { width, height });
+      return by === 'figure' ? pixels.map((p, i) => data[i * 4 + 3]! < 128 ? ZxSprite.clear : p) : pixels;
     } catch { return undefined; }
   }
   // An image's pixels drawn with its top left at x and y, k times its size, clear where it does not reach.
@@ -95,8 +100,9 @@ export class ZxSprite {
     return { k, x: (to.width - w * k) / 2 - figure.x * box.width * k, y: to.height - (figure.y + figure.h) * box.height * k };
   }
   // A picture covering its box: the cut, else the whole of it, held at its face where it has one, else its middle.
-  private static covered(box: { width: number; height: number }, { width, height, cut, at = [.5, .5] }: ZxAsked):
+  private static covered(box: { width: number; height: number }, { width, height, by, cut, at = [.5, .5] }: ZxAsked):
     { x: number; y: number; k: number } {
+    if (by === 'figure' && cut) { const k = height / cut.h; return { k, x: width / 2 - (cut.x + cut.w / 2) * k, y: -cut.y * k }; }
     const w = cut?.w ?? box.width, h = cut?.h ?? box.height, k = Math.max(width / w, height / h);
     const held = (to: number, size: number, share: number) => Math.min(0, Math.max(to - size * k, to / 2 - share * size * k));
     return cut ? { k, x: -cut.x * k, y: -cut.y * k } : { k, x: held(width, w, at[0]), y: held(height, h, at[1]) };

@@ -468,10 +468,10 @@ Feature: The Spectrum: the player descaled, a rendering option
       log a band along the foot always open; test/fight-geometry-browser to hold the three regions
     When: M22-beta, Game
 
-  Scenario: draws three regions, the foes at the top left, the actions at the top right, the log along the foot
+  Scenario: draws the foes at the top left, the actions at the top right, the company at the right foot and the log beside it
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
-    Test: draws three regions, the foes at the top left, the actions at the top right, the log along the foot
+    Test: draws the foes at the top left, the actions at the top right, the company at the right foot and the log beside it
 
   Scenario: fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box
     Spec: test/features/interface/spectrum-fight.pin.test.ts
@@ -859,14 +859,15 @@ Feature: The Spectrum: the player descaled, a rendering option
   Scenario: In the Spectrum's fight everyone of the company is read, and the place's name whole
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
-    Test: holds the company's numbers in the status line where they stand whole, else over the log
+    Test: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
     Wanted: On a phone the head of a fight says "Roun…" and the company's hurt is cut after its second name, so a player
       cannot see who is about to fall. Acceptance: each of the company and what is left of them in view at 390 by 844 and
       from 1280 up, five of them too, no line of the log moved as one is hurt, and the place's name whole | the lead,
       looking at the fight's pages, 27 December
-    Status: closed (27 Dec, joint-1227): where the status line does not hold them all beside the head, each of the company
-      in view on lines of their own over the log, two to a line at 390 by 844 and all on one from 1280, as many lines for
-      five hurt as for five whole, so that no line of the log is moved, and the head of a phone says the place's name whole
+    Status: closed (27 Dec, company-1227): each of the company in view with what is left of them, under their own figure,
+      where they stand together: at the right foot from 1280 up, over the actions at 390 by 844, five of them too, in a
+      room of their own, so that no line of the log is moved as one is hurt, and the head of a phone says the place's name
+      whole
     When: M22-beta, Game
 
   Scenario: says of a fight in active time who comes next and whose blow falls next, and never the clock (OR-11903, OR-12542)
@@ -884,11 +885,6 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's embers
     Test: keeps low on the title, under its name and its ways in, and goes the whole way up elsewhere (OR-12571)
 
-  Scenario: holds the company's numbers in the status line where they stand whole, else over the log
-    Spec: test/features/interface/spectrum-fight.pin.test.ts
-    In: Interface › The fight in the Spectrum, broken apart
-    Test: holds the company's numbers in the status line where they stand whole, else over the log
-
   Scenario: tells the threshold once: engaged, the log is the fight's own (OR-12542)
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
@@ -898,3 +894,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-juice.pin.test.ts
     In: Interface › The Spectrum's creature and juice
     Test: stands a figure whole in its box, however wide or tall, its feet at the foot
+
+  Scenario: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)

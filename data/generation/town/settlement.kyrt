@@ -181,3 +181,63 @@
   Rule {k}_sours when comesIn(party) and at(party, {room}) and at({k}, {room}) and alert({k}) and not turnedAway(party) and not acquainted({k}, party) and memberOf(?m, party) and awake(?m) and not companion(?m) and ({!for}) says "'Not you,' says {{k}}, and goes on wiping down the counter. {{k}_cold}" said by {k} teaches {k}_cold {
     Assert refusesService({k}, party). Assert soured({k}, party).
   }
+// A thing kept shut in a town's inn, shop and shrine, where whoever keeps the room stands by day, with something of
+// theirs in it (src/world/region-shut.ts, which says where; OR-12680; the owner, 27 December: "If I break something in
+// front of you, it could be intimidating, or make you annoyed at me"). Broken open or picked before anybody, it is
+// answered by them, by who they are (roles.kyr, OR-12574); and what is taken out of it is its owner's still
+// (belongings.kyr). The town draws which.
+--- shut_innkeeper pledges 3
+  Thing {id} "the pledge-box" at {innkeeperat} {
+    State locked closed "". State open "".
+    Change break "Break open {self}" from locked to open needing brawn or crowbar.
+    Change pick "Pick {self}" from locked to open needing lockwork.
+  }
+  Item {id}_had is simple_ring in {id} owned by {t}_innkeeper.
+  Initially Assert keyholder({t}_innkeeper, {id}).
+--- shut_innkeeper crock 2 if innkeeperin
+  Thing {id} "the brown crock on the shelf" at {innkeeperat} {
+    State locked closed "". State open "".
+    Change break "Break {self}" from locked to open needing brawn or crowbar.
+  }
+  Item {id}_had is steel_coin in {id} owned by {t}_innkeeper.
+  Initially Assert keyholder({t}_innkeeper, {id}).
+--- shut_innkeeper cupboard 2 if innkeeperin
+  Thing {id} "the spirit cupboard" at {innkeeperat} {
+    State locked closed "". State open "".
+    Change break "Break open {self}" from locked to open needing brawn or crowbar.
+    Change pick "Pick {self}" from locked to open needing lockwork.
+  }
+  Item {id}_had is smoking_pipe in {id} owned by {t}_innkeeper.
+  Initially Assert keyholder({t}_innkeeper, {id}).
+--- shut_merchant strongbox 3
+  Thing {id} "the strong-box" at {merchantat} {
+    State locked closed "". State open "".
+    Change break "Break open {self}" from locked to open needing brawn or crowbar.
+    Change pick "Pick {self}" from locked to open needing lockwork.
+  }
+  Item {id}_had is agate in {id} owned by {t}_merchant.
+  Initially Assert keyholder({t}_merchant, {id}).
+--- shut_merchant samples 2
+  Thing {id} "the sample-case" at {merchantat} {
+    State locked closed "". State open "".
+    Change break "Break open {self}" from locked to open needing brawn or crowbar.
+    Change pick "Pick {self}" from locked to open needing lockwork.
+  }
+  Item {id}_had is jade in {id} owned by {t}_merchant.
+  Initially Assert keyholder({t}_merchant, {id}).
+--- shut_priest alms 3
+  Thing {id} "the alms-box" at {priestat} {
+    State locked closed "". State open "".
+    Change break "Break open {self}" from locked to open needing brawn or crowbar.
+    Change pick "Pick {self}" from locked to open needing lockwork.
+  }
+  Item {id}_had is steel_coin in {id} owned by {t}_priest.
+  Initially Assert keyholder({t}_priest, {id}).
+--- shut_priest reliquary 2 if priestin
+  Thing {id} "the plate-cupboard" at {priestat} {
+    State locked closed "". State open "".
+    Change break "Break open {self}" from locked to open needing brawn or crowbar.
+    Change pick "Pick {self}" from locked to open needing lockwork.
+  }
+  Item {id}_had is chapel_plate in {id} owned by {t}_priest.
+  Initially Assert keyholder({t}_priest, {id}).

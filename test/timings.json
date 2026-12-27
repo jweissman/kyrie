@@ -695,7 +695,6 @@
     "test/inhabitants.test.ts": 2304,
     "test/inn-count-held.test.ts": 35000,
     "test/inn-work.test.ts": 2168,
-    "test/innkeeper-faces.test.ts": 25614,
     "test/inscriptions-spelled-once.test.ts": 3263,
     "test/inspect-tool.test.ts": 34588,
     "test/interior-walk-browser.test.ts": 556,
@@ -3048,6 +3047,9 @@
     "test/small/held-way-down.test.ts": 3000,
     "test/small/one-demand.test.ts": 2000,
     "test/small/one-light.test.ts": 3300,
-    "test/small/one-unread.test.ts": 1300
+    "test/small/one-unread.test.ts": 1300,
+    "test/company-from-the-sitters.test.ts": 24500,
+    "test/small/fight-before-somebody.test.ts": 2780,
+    "test/small/things-kept-shut.test.ts": 1900
   }
 }

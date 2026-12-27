@@ -27,7 +27,14 @@ Feature: Witnesses who remember faces, names and what happened, imperfectly
       cupboard, a shutter or a till in the rooms people keep, each with whose it is (keyholder) and what is in it.
       Acceptance: in each of ten countries the first town has three things that can be forced, one of them in a room
       with its keeper in it by day, and each holds something | the builder's study, 27 December
-    Status: open (27 Dec)
+    Spec: test/small/things-kept-shut.test.ts
+    In: what a town's keepers keep shut
+    Test: is a thing each in the first town of every country, in the room they stand in, with something of theirs in it
+    Status: closed (27 Dec, answers2-1227): the innkeeper, the merchant and the priest of every town keep one thing shut
+      where they stand (settlement.kyrt's shut_ groups, seven things, drawn by the town), broken open by brawn or a bar
+      or picked, with a thing of theirs in it. It is found under its room's things, never led with and never listened at
+      (keptShut), and each of the three answers by a manner of their own. Where the company begins in a town other than
+      the reference game's, its taproom's menu is full, and the shop keeps the third
     When: M22-beta, World
 
   @OR-12681 @P2 @requirement
@@ -36,7 +43,14 @@ Feature: Witnesses who remember faces, names and what happened, imperfectly
       no drawn or shared rule reads it. Acceptance: a peaceable person struck down before two others changes a row of
       each of them, differently by who they are, and a band of robbers put down before the same two changes them the
       other way | the builder's study, 27 December
-    Status: open (27 Dec)
+    Spec: test/small/fight-before-somebody.test.ts
+    In: a fight before somebody
+    Test: is answered by each who saw it, by who they are: one at once, and the next a watch after
+    Status: closed (27 Dec, answers2-1227): a guard, since the peaceable cannot be struck at all (conflict.kyr's attack).
+      Whoever keeps a house shuts it until the trouble is paid for, one outmatched gives way, one the fallen answered to
+      will not deal with the company until it answers for them, one with no door to shut goes and tells them; and where
+      robbers fell (robs) the same people give a bed or a coin off. A company set upon is seen to have been, and nobody
+      shuts a door for it
     How: the answers of OR-12574 (roles.kyr), read off witnessedAttack as they are off knowsForced
     When: M22-beta, Game
 

@@ -11,8 +11,8 @@ import type { Creature } from '../../src/creature';
 // the engine host begins it, kept as a save the page takes up (kyrieMono.resume): one at the first level, whole; three
 // at the second, two of them hurt and held by conditions; five at act II (the fourth level, the figures earned), the
 // last of them known by an old master's painting, as one met in it and joined is (a half-length, its face high in it:
-// Likeness.portrait's focus). Every playable people and calling has a portrait of its own, so none is drawn by an
-// initial. The members are the ready companies' own.
+// Likeness.portrait's focus). The five are human, as whoever can be hired in a drawn country is, each a sitter's
+// figure; one of the three is of a people nobody has sat for (DR-487). The members are the ready companies' own.
 type Member = { name: string; raceId: string; classId: string; backgroundId?: string; level?: number };
 // What the first member carries, in place of what they set out with, where the company is given a kit (the character
 // page's section C, slice 4): each thing by its kind, worn or not; and a flame borne, by its condition and what is
@@ -36,7 +36,7 @@ export class CharacterCompanies {
     { id: 'three', caption: 'a company of three, second level, hurt and held', hurt: true,
       members: CharacterCompanies.pool.slice(3, 6).map(m => ({ ...m, level: 2 })) },
     { id: 'five', caption: 'a company of five at act II (fourth level): the figures earned, one by an old master\'s painting',
-      members: CharacterCompanies.pool.slice(6, 11).map(m => ({ ...m, level: 4 })),
+      members: CharacterCompanies.pool.slice(6, 11).map(m => ({ ...m, raceId: 'human', level: 4 })),
       develops: 1, painted: Object.fromEntries(['sitting-soldier', 'sitting-noblewoman', 'sitting-rogue',
         'sitting-reader', 'adventurer'].map((art, i) => [CharacterCompanies.pool[i + 6]!.name, art])) }];
   private static kept = new Map<string, Promise<string>>();

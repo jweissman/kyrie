@@ -15,6 +15,7 @@ import { RegionMeetings } from './region-meetings';
 import { RegionPastimes } from './region-pastimes';
 import { RegionRoads } from './region-roads';
 import { RegionRovers } from './region-rovers';
+import { RegionShut } from './region-shut';
 import { RegionSights } from './region-sights';
 import { RegionSites } from './region-sites';
 import { MintSite } from './deep/mint';
@@ -77,6 +78,8 @@ export class CountryLines {
     yield StrategicAtlas.lines(region); yield region.settlements.flatMap(s => this.economy(s, region));
     // Where its ordinary gear and clothing are bought, kept by people named apart from everyone the country has.
     yield GeneralStores.lines(region, new Set(StoryPeople.country(region)));
+    // What each town's shop and shrine keep shut, to be forced before their keepers or behind their backs (OR-12680).
+    yield region.settlements.flatMap(s => RegionShut.lines(region, s));
   }
   // Trade comes and goes by the roads. While anyone tolls a road into a settlement its inn's meal is dearer and
   // is not made good; when the roads are open, and the farms have not been robbed, the inn restocks a sack a day.

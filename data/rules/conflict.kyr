@@ -8,8 +8,9 @@ Module world_conflict "Falling on another, and the fight it starts" {
   // Who brought a band down, the last of it in a fight of theirs: the deed itself, whatever else it died of
   // (Aftermath.felled). The fight's own lines tell it.
   Relation felled(group, group) private.
-  // Who saw whom fall on whom (Witnesses).
-  Relation witnessedAttack(group, group, group).
+  // Who saw whom fall on whom (Witnesses); and a band that lives off whoever comes by, which people are glad to see
+  // put down (roles.kyr's answers to a fight seen).
+  Relation witnessedAttack(group, group, group). Relation robs(group).
   // One the company is bound not to strike first (a card's vow: data/rules/arcana.kyr): it is not attacked while it
   // has not fallen on the company.
   Relation spares(group, group).

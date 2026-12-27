@@ -34,6 +34,8 @@ export interface CreationState {
   // second act, the steps to change among (CreationPortrait, OR-2256).
   // learn: a caster's row that opens the choice of its first spells, given until then (CreationSpells).
   learn?: { label: string };
+  // another: a row that gives the life another of the faces it could have (CreationPortrait.next), where there is one.
+  another?: { label: string };
   portrait: Portrait; stages: Stage[]; change: typeof CreationPortrait.change;
   // The life made, as its own page will show it once it has set out (EngineHero, DR-377): at setting out, and at a
   // step that goes on to it, so that the page is whole at the press and never waits on an engine making a start ready.
@@ -77,12 +79,15 @@ export class EngineCreation {
       portrait: CreationPortrait.of(flow), stages: CreationPortrait.stages(flow), change: CreationPortrait.change,
       ...[flow.current(), flow.next()].includes('go') ? { hero: this.hero(flow) } : {},
       ...learn ? { learn } : {},
+      ...CreationPortrait.faces(flow).length > 1 ? { another: CreationPortrait.another } : {},
       ...flow.beside(-1) ? { back: flow.beside(-1) } : {} };
   }
   choose(step: CreationChoice, value: string): CreationState {
     const flow = this.made(), at = flow.current();
     if (step === 'page') { this.turned = { at, n: this.turned.at === at ? this.turned.n + 1 : 1 }; return this.state(); }
+    if (step === 'likeness') { CreationPortrait.next(flow); return this.state(); }
     flow.choose(step, value);
+    CreationPortrait.fitted(flow);
     if (flow.current() !== this.turned.at) { this.turned = { at: '', n: 0 }; }
     return this.state();
   }

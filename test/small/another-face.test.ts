@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'bun:test';
+import { CompanyPortraits } from '../../src/paintings/company-portraits';
+import { CompanySitters } from '../../src/paintings/company-sitters';
+import { Likeness } from '../../src/paintings/likeness';
+import { CreationDefaults } from '../../src/creation/creation-defaults';
+import { CreationFlow } from '../../src/creation/creation-flow';
+import { CreationPortrait } from '../../src/creation/creation-portrait';
+import { Creation } from '../../web/engine/creation';
+import type { Setting } from '../../src/creation/protocol';
+
+// The face a life sets out with is one of the owner's sitters who fit it, and another of them is a press away
+// (DR-487, OR-12619): in turn, round to its own again; let go when the life is changed into one it does not fit; and
+// kept with the life that sets out.
+const names = { human: { she: ['Wenna'], he: ['Hamo'], they: ['Wren'] } };
+const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' },
+  origins: [{ id: 'debt', title: 'A debt', choice: 'You owe money' }], names,
+  party: [Creation.protagonist('human', 'another-face', names)] };
+
+describe('another face for a life', () => {
+  const made = (calling: string, as: string) => {
+    const flow = new CreationFlow(setting, Creation.catalog());
+    flow.choose('calling', calling); flow.choose('presenting', as);
+    return flow;
+  };
+  const shown = (flow: CreationFlow) => CreationPortrait.face(flow)!.id;
+  it('gives each who fits in turn, its own first and round to it again', () => {
+    for (const [calling, as, sex] of [['warrior', 'she', 'woman'], ['mage', 'he', 'man']] as const) {
+      const flow = made(calling, as), own = shown(flow), all = CreationPortrait.faces(flow), seen = [own];
+      expect(all[0]).toBe(own);
+      for (let n = 1; n < all.length; n++) { CreationPortrait.next(flow); seen.push(shown(flow)); }
+      expect(seen).toEqual(all);
+      expect(all.length).toBeGreaterThan(3);
+      const fits = (id: string) => CompanySitters.stands[id]!.includes(calling) && Likeness.sitter(id)!.sex === sex;
+      expect(all.filter(id => !fits(id))).toEqual([]);
+      CreationPortrait.next(flow);
+      expect(shown(flow)).toBe(own);
+    }
+  });
+  it('is let go when the life becomes one it does not fit, and kept while it fits', () => {
+    const flow = made('warrior', 'she');
+    CreationPortrait.next(flow);
+    const taken = shown(flow);
+    CreationPortrait.fitted(flow);
+    expect(shown(flow)).toBe(taken);
+    flow.choose('presenting', 'he'); CreationPortrait.fitted(flow);
+    expect(flow.member.likeness).toBeUndefined();
+    expect(Likeness.sitter(shown(flow))!.sex).toBe('man');
+  });
+  it('is the face the company\'s page shows once it has set out', () => {
+    const flow = made('cleric', 'she');
+    CreationPortrait.next(flow);
+    const m = flow.member, likeness = m.likeness!, name = CreationDefaults.named(m, setting);
+    expect(CompanyPortraits.member({ id: 'region__party_1', name, raceId: 'human', classId: 'cleric' },
+      { pronoun: 'pron_she', likeness })).toEqual(CreationPortrait.face(flow)!);
+  });
+});

@@ -79,6 +79,9 @@ Module silent_lord "The silent lord" {
     Greets "Three men of the garrison look up from a game of knucklebones on the guardroom step, and one of them nods, and the other two decide that he has done enough nodding for all of them.".
   }
   Initially Set encounterXp(gatewatch) to 70.
+  // Whom each answers to, who hears of a hand raised to them (roles.kyr, OR-12681).
+  Initially Assert serves(doorward, castellan). Initially Assert serves(night_guard, marshal).
+  Initially Assert serves(gatewatch, marshal). Initially Assert serves(hounds, houndsman).
   Initially Set encounterXp(bravos) to 80.
   Initially Assert tolerates(old_dog, party).
 

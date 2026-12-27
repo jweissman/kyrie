@@ -20,11 +20,34 @@ export class CreationPortrait {
   // CompanyPortraits, drawn by its people, calling, background, how it presents and the name it sets out with), the
   // same in every dress: none until its people and calling are chosen.
   static face(flow: CreationFlow): Face | undefined {
+    const asked = CreationPortrait.asked(flow), { likeness } = flow.member;
+    return asked && PresentationResources.companyPortraits().member(asked.who,
+      { ...asked.said, ...likeness ? { likeness } : {} });
+  }
+  // The faces the life could have, its own first (OR-12619, DR-487): the owner's sitters of its calling and of how it
+  // presents. Asked for another (a press at setting out), it has the next of them, and after the last the first again;
+  // chosen, it is kept with the life; and a life changed since into one it does not fit has its own.
+  static readonly another = { label: 'Another face' };
+  static faces(flow: CreationFlow): string[] {
+    const asked = CreationPortrait.asked(flow);
+    return asked ? PresentationResources.companyPortraits().faces(asked.who, asked.said) : [];
+  }
+  static next(flow: CreationFlow): void {
+    const all = CreationPortrait.faces(flow), { likeness } = flow.member, at = likeness ? all.indexOf(likeness) : 0;
+    const to = all[(at + 1) % (all.length || 1)];
+    if (to) { flow.member.likeness = to; }
+  }
+  static fitted(flow: CreationFlow): void {
+    const { likeness } = flow.member;
+    if (likeness && !CreationPortrait.faces(flow).includes(likeness)) { delete flow.member.likeness; }
+  }
+  private static asked(flow: CreationFlow) {
     const m = flow.member;
     if (!m.raceId || !m.classId) { return undefined; }
     const name = CreationDefaults.named(m, flow.setting);
-    return PresentationResources.companyPortraits().member({ id: name, name, raceId: m.raceId, classId: m.classId,
-      ...m.backgroundId ? { backgroundId: m.backgroundId } : {} }, m.pronouns ? { pronoun: `pron_${m.pronouns}` } : {});
+    return { who: { id: name, name, raceId: m.raceId, classId: m.classId,
+      ...m.backgroundId ? { backgroundId: m.backgroundId } : {} },
+      said: m.pronouns ? { pronoun: `pron_${m.pronouns}` } : {} };
   }
   // The making's stages: its phases, each a few of the steps asked (CreationPortrait.phases), and setting out; each
   // done, here, or ahead, and its steps so; a phase begun gone back to at its first step. Only the steps the engine

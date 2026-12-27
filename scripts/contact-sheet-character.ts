@@ -69,7 +69,7 @@ export class SheetCharacter {
     });
   }
   static async training(cam: SheetCamera, d: MonoDriver, caption: string) {
-    const first = d.page.locator('.members.roster > .act').first();
+    const first = d.page.locator('.members.roster .act').first();
     if (await first.count()) { await first.click(); await d.settle(); await this.still(d.page); }
     if (await d.page.locator('.sheet-menu [data-choice="spend"]').count()) {
       await cam.step('development', `Development, ${caption}`, () => d.click('.sheet-menu [data-choice="spend"]'));
@@ -78,7 +78,7 @@ export class SheetCharacter {
   }
   // Each of the others turned to, by their faces.
   static async turned(cam: SheetCamera, d: MonoDriver, page: Page, caption: string): Promise<void> {
-    const faces = page.locator('.members.roster > .act');
+    const faces = page.locator('.members.roster .act');
     for (let i = 1; i < await faces.count(); i++) {
       await cam.step(`member-${i + 1}`, `The character, ${caption}: the ${['', 'second', 'third', 'fourth',
         'fifth'][i]} of them`, async () => {
@@ -91,7 +91,7 @@ export class SheetCharacter {
     await cam.step('together', `The company together, ${caption}`, async () => {
       const door = '.sheet-menu [data-choice="rehearsal"]';
       for (let i = 0; i < 5 && !await d.page.locator(door).count(); i++) { await d.click('.sheet-menu [data-choice="else"]'); }
-      await d.click(door); await d.page.waitForSelector('.company-gallery'); await SheetCharacter.still(d.page);
+      await d.click(door); await d.page.waitForSelector('.company-table .together'); await SheetCharacter.still(d.page);
     });
     await cam.step('memories', `The company's remembered opponents, ${caption}`, async () => {
       await d.click('[data-choice="trial:memories"]'); await d.page.waitForSelector('[data-choice^="trial:foe:"]');
@@ -106,7 +106,7 @@ export class SheetCharacter {
       await d.fight(() => d.key('t'), true); await d.page.waitForSelector('[data-choice="trial:company"]');
     });
     await cam.step('rehearsal-over', `Back from the dragon, ${caption}`, async () => {
-      await d.click('[data-choice="trial:company"]'); await d.page.waitForSelector('.company-gallery');
+      await d.click('[data-choice="trial:company"]'); await d.page.waitForSelector('.company-table .together');
     });
   }
   static async walk(run: SheetRun): Promise<void> {

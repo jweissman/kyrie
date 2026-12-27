@@ -71,11 +71,11 @@ export class FightTold {
     return [combat.reckoned, near].filter(Boolean).join(' ');
   }
   // Who acts this round, in turn, the next first (initiative is drawn again each round, so it is said as this round's);
-  // none where one is left, or the fight is over.
+  // none where one is left, or the fight is over. A line of it says the next four: what a hand is chosen by.
   static order(combat: Pick<CombatScreen, 'order' | 'time' | 'outcome'>): FightPart | undefined {
     const names = combat.outcome ? [] : combat.order.map(n => Words.upper(n));
     return names.length < 2 ? undefined : { kind: 'order', label: combat.time ? 'Coming up' : 'This round',
-      text: names.join(', '), names };
+      text: names.slice(0, 4).join(', '), names };
   }
   // The foe whose blow falls next on the company, in active time: said on that foe, by every dress.
   static threat({ time, outcome }: Pick<CombatScreen, 'time' | 'outcome'>): string | undefined {

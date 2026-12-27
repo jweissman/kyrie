@@ -80,10 +80,15 @@ export class Scrolled {
   // sign's own height at least (--sign-tall: none, where it stands beside the words), and as much as the column keeps
   // clear of what is scrolled to (scroll-padding).
   static readonly sign = 14;
+  // How tall the sign stands over a column's own lines: nothing, where it is beside the words.
+  static signed(el: HTMLElement): number {
+    const beside = parseFloat(getComputedStyle(el).getPropertyValue('--sign-tall'));
+    return Number.isNaN(beside) ? Scrolled.sign : beside;
+  }
   private static whole(el: HTMLElement, lines: readonly DOMRect[], view: View) {
     const own = getComputedStyle(el), { zoom } = view, clear = { foot: parseFloat(own.scrollPaddingBottom) || 0,
       head: view.under ? 0 : parseFloat(own.scrollPaddingTop) || 0 };
-    const beside = parseFloat(own.getPropertyValue('--sign-tall')), sign = Number.isNaN(beside) ? Scrolled.sign : beside;
+    const sign = Scrolled.signed(el);
     const cut = { foot: Math.max(sign, clear.foot) * zoom, head: Math.max(sign, clear.head) * zoom };
     const at = { foot: view.bottom - cut.foot + 1, head: view.top + cut.head - 1 };
     for (const r of lines) {
