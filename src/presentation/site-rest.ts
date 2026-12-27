@@ -1,4 +1,4 @@
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, Spatial } from 'kyr-lang';
 import { AimGrown } from './aim-grown';
 import type { AimLead } from './aim-lead';
 import { CompanySenses } from './company-senses';
@@ -52,11 +52,27 @@ export class SiteRest {
   }
   // What shuts the way on to all that is left of the site a lead is in, or goes to whole, and where it was stood
   // before: a stair behind a pivot-door was a bar at the stair's head alone, and the next room had nothing for the aim.
-  static stuck(at: Read, here: string, { source, next }: AimLead): Rest['stuck'] {
+  // Or that is gone into from here (mouth), where the aim goes to here (goal).
+  static stuck(at: Read, here: string, { source, next }: AimLead, goal?: string): Rest['stuck'] {
     const byId = EntityIndex.of(at.campaign.module.entities).byId;
-    const site = source === 'here' ? SiteOutsides.siteOf(byId, here)
+    const site = source === 'here' ? SiteOutsides.siteOf(byId, here) ?? this.mouth(at, here, goal)
       : source === 'toward' ? next.find(id => byId.get(id)?.space?.kind === 'site') : undefined;
     return site ? this.of(at, here, site).stuck : undefined;
+  }
+  // From there, once the company has what opens it: where that is stood before.
+  static reopened(at: Read, here: string, { source }: AimLead, goal?: string): string | undefined {
+    const site = source === 'here' ? this.mouth(at, here, goal) : undefined;
+    const bar = site && Shut.passed(at.campaign, here, { able: false, legs: this.way(at, here, site) ?? [] });
+    return bar && VisitedPlaces.of(at.campaign, at.campaign.playerActor ?? 'party').has(bar.at) ? bar.at : undefined;
+  }
+  // The site gone into before from here, a place outside it that the aim goes to (the buried portal of Swallet's old
+  // road, its gate rusted fast at the far end: OR-12564). Never from a town's own ground, where the aim's business is
+  // its people's, whatever lies under it.
+  private static mouth(at: Read, here: string, goal?: string): string | undefined {
+    const byId = EntityIndex.of(at.campaign.module.entities).byId;
+    if (goal !== here || Spatial.ancestry(byId, here).some(e => e.space?.kind === 'settlement')) { return undefined; }
+    return KnownWays.stand(at.campaign, here).ways.map(w => SiteOutsides.siteOf(byId, w.to))
+      .find(site => !!site && this.goneInto(at, site));
   }
   // Whether what is left of the site lies only past a fight the one who plays could fall in: read from within it, from
   // a room been to where the company is elsewhere, so that it is the same from the shrine in the town, which no known
