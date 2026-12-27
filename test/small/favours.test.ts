@@ -30,9 +30,10 @@ class Country {
     Resolve enlist(who, actor). On success { Assert travelsWith(who, actor). Retract at(who, green). } }
   ${stages}`, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing', ...packages], seed });
   }
-  // The same, with a priestess at the inn who lets a pallet to a company that is weary; or the green to rest on.
-  static async abed(brick: string, more = 'Initially Assert weary(party).'): Promise<Tiny> {
-    const t = await this.start(`${this.staged(brick)} ${more} Initially Set quantity(party, rations) to 4.
+  // The same, with a priestess at the inn who lets a pallet to a company that is weary, and the green to rest on.
+  static async abed(brick: string): Promise<Tiny> {
+    const t = await this.start(`${this.staged(brick)} Initially Set quantity(party, rations) to 4.
+  Initially Assert weary(party). Initially Assert restful(green).
   Person ruth "Ruth Coll" at inn { Role "priestess". Ancestry human. Peaceable. Pronouns she.
     Offers lodging "a pallet by the fire" for 1 coin. }`, 'a', ['services', 'needs']);
     return t.play('Take Hob Ware on', this.hour, 'To the moor', this.hour, 'To the green');
@@ -154,12 +155,12 @@ describe('a companion asks a favour of the company', () => {
   // pallet, and whoever had asked was dead in the morning (OR-12170: three led lives of the site's own four worlds).
   it('is led before a night\'s bed asked for in a talk, and before a rest led where no aim leads', async () => {
     const answers = ["Hold Hob Ware's arm, and cut out the bite", 'Tell Hob Ware to put the glove back'];
-    const led = (t: Tiny) => Country.led(t).filter(l => !l.startsWith('Take ')).slice(0, 3);
-    const inn = await (await Country.abed('black-hand')).play('To the inn');
-    expect(led(inn)).toEqual([...answers, 'Talk to Ruth Coll about a bed']);
-    const green = await Country.abed('black-hand', 'Initially Assert restful(green).');
-    await green.play('Take Ansa Pell on', ...Country.hours(2));
-    expect(led(Country.hurt(green))).toEqual([...answers, 'Rest six hours']);
+    const led = (at: Tiny) => Country.led(at).filter(l => !l.startsWith('Take ')).slice(0, 3);
+    const t = await Country.abed('black-hand');
+    await t.play('To the inn');
+    expect(led(t)).toEqual([...answers, 'Talk to Ruth Coll about a bed']);
+    await t.play('To the green', 'Take Ansa Pell on', ...Country.hours(2));
+    expect(led(Country.hurt(t))).toEqual([...answers, 'Rest six hours']);
   }, 30_000);
   // A brick's place is its `home`, which is a word of the shared rules too (home(group, place)): bound to a place, it
   // had renamed theirs, and a second module at that place was refused, the life with it (OR-11164).
