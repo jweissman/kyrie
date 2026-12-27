@@ -2,12 +2,13 @@
 
 The one page that says where things stand now. Its head is the product verdict, then whether play can be trusted, then
 whether delivery is healthy, all three generated from one reading at one revision: the nightly writes
-[architecture/health.json](architecture/health.json), [health.md](architecture/health.md), this page's head and
-[exit.md](architecture/mission-22/beta/exit.md) in the same commit. Nothing below the head repeats a count. What is
-ruled now, by area, is [DECISIONS.md](DECISIONS.md); what the documentation holds is
-[INVENTORY.md](INVENTORY.md).
+[architecture/health.json](architecture/health.json), [health.md](architecture/health.md) and this page's head in the
+same commit. Nothing below the head repeats a count. What is ruled now, by area, is [DECISIONS.md](DECISIONS.md). Two
+pages are made when asked for and are not in the repository: the exit conditions
+(`bun scripts/planning-instruments.ts exit --write`) and what the documentation holds (`bun scripts/doc-inventory.ts
+--write`).
 
-**Last reconciled: 25 December 2026.** Its dates stood at the 28th until the calendar was read against the clock; a date
+**Last reconciled: 26 December 2026.** Its dates stood at the 28th until the calendar was read against the clock; a date
 from 4 December on, here and under this page, is read with [architecture/calendar.md](architecture/calendar.md).
 The news of the work: [NEWS.md](NEWS.md).
 
@@ -49,23 +50,23 @@ Read by nightly run 51965072060, written 26 Dec 15:05 UTC; what the tree holds r
 <!-- status:end -->
 
 Each reading names its source; one the nightly did not make tonight says "not measured since", never a stale number.
-The exit conditions are told at four levels (implemented, structurally proved, cold-agent verified, human accepted) in
-[exit.md](architecture/mission-22/beta/exit.md), which states the revision it was written at.
+The exit conditions are told at four levels (implemented, structurally proved, cold-agent verified, human accepted) by
+`bun scripts/planning-instruments.ts exit`, at the revision it is run on.
 
 ## The mission
 
 **M22-beta is being closed out** ([its brief](architecture/mission-22/beta/BRIEF.md); its fifth revision,
-[r5](architecture/mission-22/beta/r5.md)), in [the sprint that ends on 4
-January](architecture/mission-22/beta/sprint-2026-12-28-beta.md). It serves one thing: a five-expedition life on the
+[r5](architecture/mission-22/beta/r5.md)), in [the sprint that ends on 30
+December](architecture/mission-22/beta/sprint-2026-12-28-beta.md). It serves one thing: a five-expedition life on the
 reference town, made fun. After it comes [gamma](architecture/mission-22/gamma/COMMISSION.md), creative expansion
 through the machinery beta leaves.
 
 | | Where it stands |
 |---|---|
 | What stopped an author (r5's seven gaps) | closed: a story, a generated chain and a new kind of place can be added in Kyr alone |
-| Trust | proved: the clients agree, no mark breaks its promise, a command is whole or undone |
-| The first fifteen minutes with no P0, and no P1 that blocks | open: lives led by the page still walk back over their own ground, one aim fills and empties a casket, and not all of the first hour can be followed by ear. The iPad's hang is closed for now, on the owner's word |
-| Responsive play | an ordinary act answers in time; a world made ahead opens at once; one drawn on the spot is far off its budget |
+| Trust | proved in structure: the clients agree, a command is whole or undone, and the nightly's walks and censuses look for a mark that breaks its promise. Not yet shown in play: the last two blind runs failed on the gold and on an aim's end, their rows closed since and the runs not played again |
+| The first fifteen minutes with no P0, and no P1 that blocks | the gate reads none known; blind runs still meet new ones. Lives led by the page still walk back over their own ground, and six callings' first hours have been read as a listener hears them, the rest not. The iPad's hang is closed for now, on the owner's word |
+| Responsive play | a press is acknowledged in time; an ordinary act settles a little over its budget at a phone's size; a world made ahead opens at once; one drawn on the spot is far off its budget |
 | Played quality, by blind runs | open: three in a row above 60 of 100 are asked for, and none has been yet |
 
 **Three directions lead the work** (the owner, 28 December; [DECISIONS.md](DECISIONS.md)):
@@ -87,8 +88,8 @@ scripts/health/tracks.ts`, `scripts/support health` and `bun scripts/corpus-ledg
 | The runtime | runs a society with no fight, no fantasy and no client | the fight is still orchestrated inside the campaign |
 | The command | one transaction, one result, typed consequences | an offered row does not yet carry its act's identity to the receipt |
 | The projection | one for every client; gold and colours held to their promises by nightly censuses | some meaning is still read from words, none of it deciding anything; a few files import the campaign |
-| Speed | acts, charts and rows are incremental, each against a cold oracle | none of the targets is met on the nightly's runner; a new life drawn on the spot takes seconds |
-| The clients | decide nothing | an older tablet can hang |
+| Speed | acts, charts and rows are incremental, each against a cold oracle | none of the headless targets is met on the nightly's runner; a new life drawn on the spot takes seconds |
+| The clients | decide nothing of the game | an older tablet can hang; the page still groups some rows by itself |
 | Persistence | saves, replay and digests exact | no compatibility between versions is promised; saves carry compiled declarations |
 | The instruments | the page's promises, a life's meetings and the world's numbers read nightly; any spec's walk can be watched for what no act should do | too many specs hold a transcript, so that content moves several of them |
 
@@ -120,8 +121,10 @@ defects in [the buglist](architecture/bugs.md), and closed rows in the record. R
 - **No human has accepted a build**, and no exit condition is human accepted.
 - **A led life still meets too little:** few fights, few kinds of foe, and much ground crossed twice.
 - **Most spells answer nothing outside a fight.**
-- **The performance targets are unmet** but for an ordinary act in the browser.
+- **The performance targets are unmet** but for a press's acknowledgement, an ordinary act at a desk's size and a
+  prepared world's first frame.
 
 ## Where to try it
 
-The page is built from `main` once its whole suite has passed: https://jweissman.github.io/kyrie/.
+The page is built from `main` once a push's checks have passed; the whole suite runs at night:
+https://jweissman.github.io/kyrie/.

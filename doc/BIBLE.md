@@ -381,7 +381,8 @@ The mission's own brief and its present revision are linked from there, as is th
 
 ## 9. Open decisions
 
-Nothing waits on the owner. Design calls are the lead's to make and write down, each with its trade-off, and any can be
+One thing waits on the owner: whether the table is hosted, for it needs accounts of the owner's and money
+([DR-474](DECISIONS.md)). Design calls are the lead's to make and write down, each with its trade-off, and any can be
 taken back ([DR-359](DECISIONS.md)). A decision that is truly the owner's is written here until it is taken: something
 that cannot be undone, or that goes outward.
 

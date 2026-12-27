@@ -175,8 +175,8 @@ unchanged: would a player willingly make a fifth expedition?
   what only one of them said, both say (OR-11900 to OR-11919).
 - **Two rooms of one world:** the second opens in about half the first's time and two thirds of its memory (OR-11960).
   Each is kept as its own life with their country once beside them: two take 24 MB of disk where they took 43 (OR-7740).
-- **The register read down:** of 544 live defects 349 are left, each set against the tree, and the rest ranked by the
-  causes they share (DR-466).
+- **The register read down:** of 544 live defects 349 were left, each set against the tree and ranked by the causes they
+  share (DR-466).
 
 ## Next to land
 

@@ -10,7 +10,7 @@ it, fight, talk, trade and come back stronger. The rules follow the fifth-editio
 from illuminated books and old adventure games.
 
 **Play it at [jweissman.github.io/kyrie](https://jweissman.github.io/kyrie/).** The site is rebuilt from the `main`
-branch each time its tests pass, so it is always the latest version.
+branch each time a push's checks pass, so it is always the latest version.
 
 ## The parts
 
