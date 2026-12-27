@@ -36,10 +36,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at rest, and the pack', () 
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
   it.each([[1280, 800], [1024, 1366]] as const)('at %ix%i', async (width, height) => {
-    const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=kite&origin=wanderer' });
-    await page.waitForSelector('[data-action="start"]', { timeout: 120000 });
-    await d.click('[data-action="start"]');
-    await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
+    const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=kite' });
+    // A scripted life, which meets the wagoner and his cart (MonoBrowser.scripted): one made at creation meets whom its
+    // name draws, and renamed had met no wagoner (OR-12270).
+    await MonoBrowser.scripted(page, 'kite', 'wanderer'); await d.settle();
     await d.enter();
     await d.talk();
     const carter = '.surface .portraits li[data-subject="origin__carter"]';
