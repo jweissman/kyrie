@@ -63,6 +63,33 @@ describe('a node of the presenter graph', () => {
     expect(outer.kept?.reads).toContain('at');
     expect(KeptReading.holds(w0.apply(move('reeve', 'green', 'mill')), outer.kept!)).toBe(false);
   });
+  // The nodes under it are found by their keys as what they read is noted: an ask that notes them again asks the keys
+  // again (OR-12621: a screen asks the one search of the ways some fifty times).
+  it('notes all under it once in each reading, however often it is asked there', () => {
+    const w0 = start(), w1 = w0.apply(move('miller', 'green', 'mill'));
+    let keys = 0;
+    const where = new PresenterNode<string, number>('where', { key: who => { keys++; return who; },
+      read: (world, who) => world.related('at', who).length });
+    const said = new PresenterNode<string, string>('said', { key: who => who,
+      read: (world, who) => `${who} ${where.of(world, who)}` });
+    const noting = (read: () => void) => { keys = 0; read(); return keys; };
+    const reading = (w: World, asks: number) => KeptReading.read(w, () => {
+      for (let i = 0; i < asks; i++) { said.of(w, 'reeve'); }
+    }).kept!;
+    said.of(w0, 'reeve');
+    expect(noting(() => said.of(w0, 'reeve'))).toBe(0);
+    const once = noting(() => reading(w0, 1));
+    expect(once).toBeGreaterThan(0);
+    expect(noting(() => reading(w0, 5))).toBe(once);
+    // Each reading is told all of it, one within another too, and in the next world.
+    const outer = KeptReading.read(w0, () => { said.of(w0, 'reeve'); return reading(w0, 2); });
+    for (const kept of [reading(w0, 1), reading(w1, 3), outer.kept!, outer.value]) {
+      expect([kept.reads, [...kept.picks!.get('at')!]]).toEqual([['at'], ['0\u0000reeve']]);
+    }
+    // A reading of two worlds is told of each.
+    expect(noting(() => KeptReading.read(w0, () => { said.of(w0, 'reeve'); said.of(w1, 'reeve'); })))
+      .toBeGreaterThan(once);
+  });
   it('is held by its oracle to the node worked out whole', () => {
     let n = 0;
     const drifting = new PresenterNode<string, number>('drifting', { key: k => k, read: () => n++ });

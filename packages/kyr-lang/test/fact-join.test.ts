@@ -42,6 +42,20 @@ class Joins {
   }
 }
 
+// What a reading within another was told, the outer has been once the inner ends; one apart tells it nothing.
+describe('a reading told of a thing (OR-12621)', () => {
+  it('is told it once, and each reading for itself', () => {
+    const it = {}, told: boolean[] = [];
+    told.push(WorldReads.fresh(it));
+    WorldReads.of(() => { told.push(WorldReads.fresh(it), WorldReads.fresh(it)); });
+    WorldReads.of(() => {
+      WorldReads.apart(() => told.push(WorldReads.fresh(it)));
+      WorldReads.of(() => told.push(WorldReads.fresh(it)));
+      told.push(WorldReads.fresh(it));
+    });
+    expect(told).toEqual([false, true, false, true, true, false]);
+  });
+});
 describe('a conjunction of facts asked whether it holds (OR-9141)', () => {
   it('records only the unmet need, including its nested reads, and unwinds on errors', () => {
     const w = Joins.seeded(1), depth = WorldReads.depth;
