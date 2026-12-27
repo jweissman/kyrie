@@ -181,8 +181,10 @@ export class LedUnchosen {
   // What a member makes of a level: asked for before the four (PerkAsked) or taken in the Book, and no row of the four
   // passed over for it. A thief brought home by "To Leofric's apothecary, to sell the bronze mirror" had taken the
   // company's three perks with that row the first of the page, and it was gone at the third (OR-12213).
+  private static readonly growing: ReadonlySet<string> = new Set(['take_perk', 'take_feat', 'raise_quality',
+    'learn_skill', 'learn_spell', 'prepare_spell']);
   private static grown({ action }: CampaignEvent): boolean {
-    return /^(take_perk|take_feat|raise_quality|learn_skill|learn_spell|prepare_spell)\(/.test(action);
+    return this.growing.has(action.split('(')[0]!);
   }
   // A command chosen from a talk's page: a word put to someone (its speaker), or the leave taken of them.
   static talked(event: CampaignEvent): boolean { return !!event.speaker || event.action.startsWith('take_leave('); }
