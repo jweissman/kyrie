@@ -66,6 +66,18 @@ describe('somebody told by what stands out in them', () => {
     expect(mean('words')).toBeLessThan(0.16);
     expect(mean('sentences')).toBeLessThan(0.12);
   });
+  // Edwy had "not been ill a day in his life" beside Tilda, who had not in hers (careful-reader-v3-13, P108; OR-12761).
+  it('is told apart from the others of the company: by another line of the same word, else by their next word', () => {
+    const [one, two] = [{ ...plain(), vigor: 6, valor: 5 }, { ...plain(), vigor: 6, faith: 5, wit: 2 }];
+    const apart = PersonaStory.apart([one]), ill = Persona.of.telling['vigor+6']![0]!;
+    expect(apart.has(ill)).toBe(true);
+    const of = (at: Seen) => PersonaStory.of('Edwy', 'he', two, at).told;
+    expect(of(seen)).toContain('not been ill a day in his life');
+    expect(of({ ...seen, apart })).not.toContain('ill a day');
+    expect(of({ ...seen, apart })).not.toMatch(/undefined|\{|\[/);
+    // With nothing else that stands out in them, they are told by it all the same.
+    expect(PersonaStory.of('Edwy', 'he', { ...plain(), vigor: 6 }, { ...seen, apart }).told).toContain('ill a day');
+  });
   it('has every scale of six words, no word on two, each judged, and a line for each end of every word it tells', () => {
     const scales = Object.entries(Persona.of.words), words = scales.flatMap(([, w]) => w);
     expect(scales.map(([a, w]) => [a, w.length, Persona.of.well[a]!.length])).toEqual(scales.map(([a]) => [a, 6, 6]));

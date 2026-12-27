@@ -88,6 +88,19 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
       otherwise since 25 Dec (DR-415): three things that stand out in place of every word, the words under them
     When: M22-beta, Game
 
+  @OR-12761 @P3 @defect
+  Scenario: Two of a company are not told by one line where another fits
+    Wanted: Edwy "has not been ill a day in his life" beside Tilda "has not been ill a day in her life": each word at each of
+      its grades has its lines, the farthest grade often one, and each member was told with no thought of the others |
+      careful-reader-v3-13, P108, 27 December
+    Spec: test/small/persona-kept.test.ts
+    In: a person's persona
+    Test: is told of each of the company in lines of their own (OR-12761)
+    Status: closed (27 Dec, cold13-1227): each is told apart from those before them in the company, and one who would join
+      apart from all of it: another line of the same word, else the next word that stands out in them, else (nothing else
+      stands out) the line they share
+    When: M22-beta, Game
+
   Scenario: somebody is told by the three words farthest from the middle, each by a thing they do, and no word at the middle
     Spec: test/small/persona-story.test.ts
     In: somebody told by what stands out in them

@@ -1,5 +1,5 @@
 {
-  "about": "Someone is spoken to: how they take it, by whether they have spoken with the company before (moment first or again; heard, where they have only put in a word or greeted it, and it has yet to speak to them), who the company is to them (bond), their manner, and the hour. Said once, when the company turns its attention to them; what can be put to them follows. Someone whose question the company left unanswered (asking) asks it again, whatever else they are: {question} is the last of it. A greeting asks nothing the company has no way to answer. A stranger goes by what is seen of the company: the calling of the one who plays, a station other than a hero’s, one of the speaker’s own people among them, and what an innkeeper, a shopkeeper or a shrine’s keeper (house) looks for in each. What its words would be false of is under unless: a stranger’s are never a neighbour’s, a creditor’s, a friend’s or one’s own family’s (known). No speaker greets the company twice in the same words. Someone with a temper of their own (wary, territorial, defensive, as a place's dwellers are) takes it in that temper, whoever they are to the company. Someone fretting, grieving or angry (as what they are doing says: Odile pacing the terrace) takes it as they are, whatever their manner.",
+  "about": "Someone is spoken to: how they take it, by whether they have spoken with the company before (moment first or again; heard, where they have only put in a word or greeted it, and it has yet to speak to them), who the company is to them (bond), their manner, and the hour. Said once, when the company turns its attention to them; what can be put to them follows. Someone whose question the company left unanswered (asking) asks it again, whatever else they are: {question} is the last of it. A greeting asks nothing the company has no way to answer. A stranger goes by what is seen of the company: the calling of the one who plays, a station other than a hero’s, one of the speaker’s own people among them, and what an innkeeper, a shopkeeper or a shrine’s keeper (house) looks for in each. Nobody with nothing in hand (idle) leaves off work. What its words would be false of is under unless: a stranger’s are never a neighbour’s, a creditor’s, a friend’s or one’s own family’s (known). No speaker greets the company twice in the same words. Someone with a temper of their own (wary, territorial, defensive, as a place's dwellers are) takes it in that temper, whoever they are to the company. Someone fretting, grieving or angry (as what they are doing says: Odile pacing the terrace) takes it as they are, whatever their manner.",
   "kinds": [
     "address"
   ],
@@ -70,6 +70,7 @@
       "when": {
         "moment": "again"
       },
+      "unless": { "idle": "yes" },
       "text": "{Actor} leaves off work as you come."
     },
     {
@@ -230,6 +231,7 @@
         "moment": "again",
         "manner": "grim"
       },
+      "unless": { "idle": "yes" },
       "text": "{Actor} nods once, and works on until you speak."
     },
     {
@@ -246,6 +248,7 @@
         "moment": "first",
         "manner": "stoic"
       },
+      "unless": { "idle": "yes" },
       "text": "{Actor} finishes {their} work before looking round."
     },
     {
@@ -586,6 +589,7 @@
         "bond": "neighbour",
         "moment": "again"
       },
+      "unless": { "idle": "yes" },
       "text": "{Actor} [lift|lifts] a hand to you, and [go|goes] on with what {they} [were|was] doing."
     },
     {
@@ -810,6 +814,7 @@
         "owing": "yes",
         "moment": "first"
       },
+      "unless": { "idle": "yes" },
       "speech": true, "text": "{Actor} [set|sets] down what {they} [are|is] doing. ‘Well?’"
     },
     {

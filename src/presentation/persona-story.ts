@@ -12,8 +12,9 @@ import { Words } from './words';
 // people of one life seldom alike: bun scripts/people-told.ts measures it.
 // What of them can be seen: a trade they had, by its name; the armour worn and the weapon in hand, by theirs; and
 // their people and calling ("dwarf warrior"), told where there is none of the rest, unless it is nothing to tell (a
-// human of no calling): then that they go unarmed.
-export interface Seen { trade?: string; worn?: string; hand?: string; kind?: string }
+// human of no calling): then that they go unarmed. apart: the lines told of others of the company, which they are told
+// apart from (OR-12761: "has not been ill a day in his life" of Edwy, and "in her life" of Tilda beside him).
+export interface Seen { trade?: string; worn?: string; hand?: string; kind?: string; apart?: ReadonlySet<string> }
 // told: the whole of it, for their page; like: what they are like in a sentence, where what is seen of them stands
 // beside it already; words: every graded word they have, by its quarter.
 export interface PersonaShown { told: string; like: string; words: { quarter: string; words: string[] }[] }
@@ -36,8 +37,8 @@ export class PersonaStory {
     spiritual: 'Nature' };
   // Somebody's telling from their words' values (Persona.unpack's, as the world holds them).
   static of(name: string, pronouns: string | undefined, held: Record<string, number>, seen: Seen): PersonaShown {
-    const key = this.said.filter(a => !this.shared.includes(a)).map(a => held[a]).join('');
-    const traits = this.standing(held, key);
+    const key = this.key(held);
+    const traits = this.standing(held, key, seen.apart);
     const who = { actor: name, pronoun: pronouns ?? 'they', many: false, values: this.facts(seen) };
     const first = this.drawn(this.openings(seen, traits.length > 0), `${key}:seen`)!;
     // The shapes for the traits the first sentence leaves to tell: all of them, or all but the first.
@@ -47,12 +48,25 @@ export class PersonaStory {
       .map(text => VoiceWords.render(this.filled(text, traits), who));
     return { told: told!, like: like!, words: this.words(held) };
   }
+  // The lines told of each of some people in turn, each apart from those before them.
+  static apart(people: readonly Record<string, number>[]): Set<string> {
+    const told = new Set<string>();
+    for (const held of people) { this.standing(held, this.key(held), told).forEach(t => told.add(t.does)); }
+    return told;
+  }
+  private static key(held: Record<string, number>): string {
+    return this.said.filter(a => !this.shared.includes(a)).map(a => held[a]).join('');
+  }
   // The three farthest from the middle, one before another as far by a keyed draw; those well said of them together,
-  // so that a telling turns on a "but" once at most.
-  private static standing(held: Record<string, number>, key: string): Trait[] {
-    const far = this.farthest(held, key).slice(0, this.most).map((word): Trait => ({ word,
-      well: Persona.well(word, held[word]!),
-      does: this.drawn(Persona.of.telling[`${word}+${Persona.grade(held[word]!)}`]!, `${key}:${word}:does`)! }));
+  // so that a telling turns on a "but" once at most. A word whose every line is told of another already gives way to
+  // the next as far, but where they would have nothing told of them.
+  private static standing(held: Record<string, number>, key: string, apart?: ReadonlySet<string>): Trait[] {
+    const all = this.farthest(held, key).map((word): Trait & { again: boolean } => {
+      const lines = Persona.of.telling[`${word}+${Persona.grade(held[word]!)}`]!, own = lines.filter(l => !apart?.has(l));
+      return { word, well: Persona.well(word, held[word]!), again: !own.length,
+        does: this.drawn(own.length ? own : lines, `${key}:${word}:does`)! };
+    });
+    const own = all.filter(t => !t.again), far = (own.length ? own : all.slice(0, 1)).slice(0, this.most);
     const first = far[0]?.well;
     return [...far.filter(t => t.well === first), ...far.filter(t => t.well !== first)];
   }
