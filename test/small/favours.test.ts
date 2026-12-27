@@ -269,6 +269,8 @@ describe('a favour asked, and its answers', () => {
     await t.play(...Country.hours(3));
     expect(t.journey.latest).toContain('He never could count');
   }, 20_000);
+});
+describe('where and by whom a favour is answered', () => {
   it('can be asked about before it is answered, once', async () => {
     const about: Record<string, string> = { 'tin-bird': 'the tin bird', 'dark-lamp': 'his uncle', 'black-hand': 'the bite',
       'warm-egg': 'the nest', 'hares-in-the-wall': 'his father', 'white-horse': 'the woman at the fair',
@@ -288,8 +290,6 @@ describe('a favour asked, and its answers', () => {
     await dark.play('Tell Hob Ware there is no time for the lamp');
     expect(Country.standing(dark)).toBe(before);
   }, 30_000);
-});
-describe('where and by whom a favour is answered', () => {
   // A wall was gone over from a shrine a mile off, and its hare found there (OR-12501).
   it('is answered at the wall it is of, and from anywhere else by letting whoever asked go back', async () => {
     const t = await Country.asked('hares-in-the-wall'), offers = (l: string) => t.journey.offers(l);
