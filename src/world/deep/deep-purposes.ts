@@ -66,6 +66,8 @@ export interface DeepGroup {
   bargains?: boolean;
   // How it is heard from the next room, where it has a sound of its own (DeepSounds' otherwise); {room}, where it is.
   heard?: string;
+  // Who may stand with it and do something else in its fight (DeepSeconds: one, by the world's draw).
+  beside?: DeepGroup[];
 }
 import type { Alteration } from './deep-history';
 import type { Parley } from './deep-parley';

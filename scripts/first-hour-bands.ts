@@ -1,3 +1,4 @@
+import { Beside } from '../src/campaign/beside';
 import type { Campaign } from '../src/campaign/campaign';
 import type { Creature } from '../src/creature';
 import type { CombatEvent } from '../src/model';
@@ -77,9 +78,13 @@ export class FirstHourBands {
     run: { trials: number; policy: Policy; told?: boolean }): Banded[] {
     const { trials, policy } = run;
     const creatures = campaign.readout.creatures, world = campaign.world, party = campaign.playerActor!;
-    const foes = band.members.map(id => creatures.find(c => c.id === id)).filter((c): c is Creature => !!c);
-    const reading = NoviceMeeting.read(campaign, band, company);
-    if (reading.tolerated || !foes.length) { return []; }
+    // Fought with whoever stands beside it, as the game has it; one that stands beside another is read in the other's.
+    const foes = Beside.members(world, campaign.readout.inhabitants, band.id)
+      .map(id => creatures.find(c => c.id === id))
+      .filter((c): c is Creature => !!c && c.state.hp > 0);
+    const reading = NoviceMeeting.read(campaign, band, company), here = world.one('at', band.id);
+    if (reading.tolerated || !foes.length || (world.relates('beside') && world.related('beside', band.id)
+      .some(r => world.one('at', r.args[1]!) === here))) { return []; }
     const setup: Setup = { seed: `route:${band.id}`, catalog: campaign.catalog, company, foes, lead: company[0]!.id,
       prisoners: world.relates('takesPrisoners') && world.test(ModuleWriter.call('takesPrisoners', band.id)),
       place: NoviceFights.placed(world, party, company.map(c => c.id), band.id),

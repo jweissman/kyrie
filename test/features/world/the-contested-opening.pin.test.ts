@@ -315,10 +315,10 @@ describe('the contested opening, the oubliette under the mill', () => {
     // Dead, or broken when the first of them fell, as a wary band of beasts is (Morale.wary, 28 December).
     expect(['dead', 'routed'].some(x => j.holds(x, P('ud_barrow_back_stone_dwellers')))).toBe(true);
     expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
-    const [band, found] = ['dwellers', 'find0'].map(x => j.campaign.module.entities.find(e =>
-      e.id === P(`ud_barrow_back_stone_${x}`))!.name.split(', ')[0]!);
+    const [band, found, beside] = ['dwellers', 'find0', 'dwellers_beside'].map(x => j.campaign.module.entities.find(e =>
+      e.id === P(`ud_barrow_back_stone_${x}`))?.name.split(', ')[0]);
     expect(told()).toContain(`We put down ${band} and came up with ${found}.`);
-    expect([n('returns'), n('foes_home'), n('finds_home')]).toEqual([1, 1, 1]);
+    expect([n('returns'), n('foes_home'), n('finds_home')]).toEqual([1, beside ? 2 : 1, 1]);
     expect(j.holds(P('home_remembers'), P('ud_barrow_back_stone_find0'))).toBe(true);
     expect(told()).toContain('past the deepest level you have walked');
     await j.perform(`put_in(${P('ud_barrow_back_stone_find0')},${P('room_shelf')})`);

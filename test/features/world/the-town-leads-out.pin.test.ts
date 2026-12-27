@@ -82,11 +82,17 @@ describe('World › The town leads out', () => {
       await w.first(); await w.back('main');
       expect(found()).toEqual([]);
       expect(w.steps.filter(x => /waymark/.test(x.told.join(' '))).map(x => x.label)).toEqual([]);
+      // A night's sleep first, and what the first trip taught taken up: the barrow's fights keep a company longer since
+      // OR-12300, and one that sets out again weary, or by night, is led to a bed before the Lull.
+      await w.to('green'); await w.to('shrine');
+      await w.maybe('^Take a pallet|^Rest six hours|^Work for .* keep'); await w.maybe('^Wait until first light');
+      for (let i = 0; i < 4 && await w.maybe('^(Take|Have \\w+ take) (?!a pallet|your leave|up )'); i++) { /* */ }
       w.trip = 'waymark';
       await w.to('green'); await w.to('wood_edge'); await w.to('wood_ride');
       // Said where it lies, and its way offered under it: the Lull's, and no other of the sixteen off the ride.
       expect(w.said()).toContain('A waymark lies fallen where a track goes off north. ' + mark('the Lull'));
-      expect(w.rows().filter(x => /^To the way to /.test(x.label)).map(x => [x.id, x.aspects]))
+      // (Once each: a way is among the rows and among the ways on too.)
+      expect([...new Map(w.rows().filter(x => /^To the way to /.test(x.label)).map(x => [x.id, x.aspects]))])
         .toEqual([['exit:region__way_lull', ['exploration']]]);
       expect(found()).toEqual(['eelbell', 'lull']);
       expect(w.holds('region__gate_lull_lead_led', 'party')).toBe(false);

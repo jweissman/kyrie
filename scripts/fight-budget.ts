@@ -4,6 +4,8 @@ import type { CombatEvent } from '../src/model';
 import { PlayTool } from '../src/cli/play-tool';
 import { Advancement } from '../src/rules/advancement';
 import { ModuleWriter } from 'kyr-lang';
+import { Beside } from '../src/campaign/beside';
+import { DeepPurposes } from '../src/world/deep/deep-purposes';
 import { StockOpenings } from '../src/world/stock-openings';
 import { FirstHourBands } from './first-hour-bands';
 import { NoviceFights, type Setup } from './novice-fights';
@@ -18,10 +20,13 @@ import type { Band } from './novice-country';
 // rounds, the median hits the company took, the median share of its hit points lost, in how many trials anyone fell,
 // and in how many it won. The bands: the oubliette's race rats and Morrow (the opening's), the woods' wolves and boar,
 // and the barrow's first two levels (the passage-grave, the halls).
-//   bun scripts/fight-budget.ts [--callings warrior,thief,mage] [--levels 1,2,3] [--trials 12] [--json]
+// The country is s0's, whose first dungeon is a barrow, unless others are asked for: theirs may be the old workings,
+// the singing hill or the waterworks, whose levels are read the same way.
+//   bun scripts/fight-budget.ts [--worlds s0,s4] [--callings warrior,thief,mage] [--levels 1,2,3] [--trials 12]
+//   [--json]
 export interface Cost {
-  calling: string; level: number; band: string; name: string; depth: string; members: number; said: string;
-  rounds: number; hits: number; share: number; fell: number; won: number; trials: number;
+  world: string; calling: string; level: number; band: string; name: string; depth: string; members: number;
+  said: string; rounds: number; hits: number; share: number; fell: number; won: number; trials: number;
 }
 export class FightBudget {
   static readonly callings: Record<string, string> = { warrior: 'human/warrior/Wenna', thief: 'human/thief/Haze',
@@ -30,8 +35,15 @@ export class FightBudget {
   // The bands read outside the barrow, by id, with the depth said of them.
   static readonly outside: readonly (readonly [string, string])[] = [['oubliette__rats', 'oubliette'],
     ['oubliette__captain', 'oubliette'], ['region__s1_th_wolves', 'woods'], ['region__s1_wood_boar', 'woods']];
-  static readonly levels: readonly (readonly [string, string])[] = [['region__s1_ud_barrow', 'barrow 1'],
-    ['region__s1_ud_halls', 'barrow 2'], ['region__s1_ud_grave', 'barrow 3']];
+  // Where the first dungeon's places begin, and its first three levels by the depth said of them: the makers' level
+  // ids as written, whichever of the deeps lies there ("barrow 1", "mine 2").
+  static readonly under = 'region__s1_ud_';
+  static levels(places: readonly string[]): (readonly [string, string])[] {
+    const purpose = Object.values(DeepPurposes.all)
+      .find(p => places.some(at => at.startsWith(this.under + p.levels[0]!.id)));
+    return (purpose?.levels ?? []).slice(0, 3)
+      .map((l, i) => [this.under + l.id, `${purpose!.plan.id.replace('deep_', '')} ${i + 1}`] as const);
+  }
   static median(xs: number[]): number { return FirstHourBands.median(xs); }
   static option(args: string[], name: string, fallback: string): string {
     const at = args.indexOf(`--${name}`);
@@ -51,9 +63,12 @@ export class FightBudget {
     for (const r of world.related('memberOf')) { members.set(r.args[1]!, [...members.get(r.args[1]!) ?? [], r.args[0]!]); }
     const out = this.outside.filter(([id]) => members.has(id))
       .map(([id, depth]) => this.band(begun, members, { id, where: world.one('at', id) ?? 'nowhere', depth }));
+    const levels = this.levels(world.related('at').map(r => r.args[1]!));
+    // One that stands beside another is of the other's band, and is fought in it.
+    const second = new Set(world.relates('beside') ? world.related('beside').map(r => r.args[0]!) : []);
     for (const r of world.related('at')) {
-      const level = this.levels.find(([p]) => r.args[1]!.startsWith(p)), id = r.args[0]!;
-      if (!level || !members.has(id) || id === begun.playerActor || id === this.hire) { continue; }
+      const level = levels.find(([p]) => r.args[1]!.startsWith(p)), id = r.args[0]!;
+      if (!level || !members.has(id) || second.has(id) || id === begun.playerActor || id === this.hire) { continue; }
       out.push(this.band(begun, members, { id: r.args[0]!, where: r.args[1]!, depth: level[1] }));
     }
     return out;
@@ -63,7 +78,8 @@ export class FightBudget {
     const entities = begun.world.module.entities, { id, where, depth } = at;
     return { id, where, place: where, depth, installation: '', trouble: '', minutes: 0,
       name: entities.find(e => e.id === id)?.name ?? id,
-      members: (members.get(id) ?? []).map(m => entities.find(e => e.id === m)?.creatureId ?? m) };
+      members: Beside.groups(begun.world, id).flatMap(g => members.get(g) ?? [])
+        .map(m => entities.find(e => e.id === m)?.creatureId ?? m) };
   }
   static company(begun: Campaign, level: number): Creature[] {
     const creatures = begun.readout.creatures, world = begun.world;
@@ -73,7 +89,7 @@ export class FightBudget {
       .filter((c): c is Creature => !!c).map(c => this.raised(c, level));
   }
   static read(begun: Campaign, band: Band & { depth: string }, company: Creature[], trials: number):
-    Omit<Cost, 'calling' | 'level'> | undefined {
+    Omit<Cost, 'world' | 'calling' | 'level'> | undefined {
     const creatures = begun.readout.creatures, world = begun.world, party = begun.playerActor!;
     const foes = band.members.map(id => creatures.find(c => c.id === id)).filter((c): c is Creature => !!c)
       .map(c => FirstHourBands.whole(c));
@@ -102,25 +118,28 @@ export class FightBudget {
       said: NoviceFights.said(setup), rounds: this.median(rounds), hits: this.median(hits),
       share: Math.round(this.median(shares) * 100) / 100, fell, won, trials };
   }
+  // The countries with no origins to begin by, and no oubliette: a life there begins on the first town's green.
+  static readonly plain = new Set(['iscoed']);
   // The company read: as begun in the oubliette for its own bands; for the woods' and the barrow's, as begun in the
   // first town, armed and clad. Begun in the oubliette, whose warden keeps what the prisoner carried, the one who plays
   // had met every wolf and grave-robber with bare hands (OR-12230).
-  static async begun(calling: string, opening: string): Promise<Campaign> {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', this.callings[calling]!,
-      '--opening', opening, '--origin', 'wanderer']));
+  static async begun(calling: string, opening: string, world = 's0'): Promise<Campaign> {
+    const origins = this.plain.has(world) ? [] : ['--opening', opening, '--origin', 'wanderer'];
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', world, '--as', this.callings[calling]!,
+      ...origins]));
     return journey.session.campaign;
   }
-  static async study(callings: string[], levels: number[], trials: number): Promise<Cost[]> {
+  static async study(callings: string[], levels: number[], trials: number, world = 's0'): Promise<Cost[]> {
     const out: Cost[] = [];
     for (const calling of callings) {
-      for (const opening of ['oubliette', StockOpenings.none]) {
-        const begun = await this.begun(calling, opening);
+      for (const opening of this.plain.has(world) ? [StockOpenings.none] : ['oubliette', StockOpenings.none]) {
+        const begun = await this.begun(calling, opening, world);
         const bands = this.bands(begun).filter(b => (b.depth === 'oubliette') === (opening === 'oubliette'));
         for (const level of levels) {
           const company = this.company(begun, level);
           for (const band of bands) {
             const cost = this.read(begun, band, company, trials);
-            if (cost) { out.push({ calling, level, ...cost }); }
+            if (cost) { out.push({ world, calling, level, ...cost }); }
           }
         }
       }
@@ -128,24 +147,27 @@ export class FightBudget {
     return out;
   }
   static row(c: Cost): string {
-    return [c.calling.padEnd(7), `L${c.level}`, c.depth.padEnd(9), c.name.slice(0, 30).padEnd(30), String(c.members),
+    return [c.world.padEnd(6), c.calling.padEnd(7), `L${c.level}`, c.depth.padEnd(12), c.name.slice(0, 30).padEnd(30), String(c.members),
       c.said.padEnd(6), `r${c.rounds}`, `hits ${c.hits}`, `lost ${Math.round(c.share * 100)}%`.padEnd(9),
       `fell ${c.fell}/${c.trials}`, `won ${c.won}/${c.trials}`].join('  ');
   }
   // Per depth and level: the median share lost over its bands, and how many of them cost under a tenth.
   static summary(all: Cost[]): string[] {
-    const keys = [...new Set(all.map(c => `${c.depth}|${c.level}`))];
+    const keys = [...new Set(all.map(c => `${c.world}|${c.depth}|${c.level}`))];
     return keys.map(k => {
-      const [depth, level] = k.split('|'), xs = all.filter(c => c.depth === depth && String(c.level) === level);
+      const [world, depth, level] = k.split('|');
+      const xs = all.filter(c => c.world === world && c.depth === depth && String(c.level) === level);
       const trivial = xs.filter(c => c.share < 0.1).length, fell = xs.reduce((n, c) => n + c.fell, 0);
-      return `${depth!.padEnd(9)} L${level}  bands ${xs.length}  median lost ${Math.round(this.median(xs.map(c => c.share)) * 100)}%`
+      return `${world!.padEnd(6)}  ${depth!.padEnd(12)} L${level}  bands ${xs.length}  median lost ${Math.round(this.median(xs.map(c => c.share)) * 100)}%`
         + `  trivial ${trivial}  fell ${fell}/${xs.reduce((n, c) => n + c.trials, 0)}`;
     });
   }
   static async main(args: string[]): Promise<void> {
     const callings = this.option(args, 'callings', 'warrior,thief,mage').split(',');
     const levels = this.option(args, 'levels', '1,2,3').split(',').map(Number);
-    const all = await this.study(callings, levels, Number(this.option(args, 'trials', '12')));
+    const worlds = this.option(args, 'worlds', 's0').split(','), trials = Number(this.option(args, 'trials', '12'));
+    const all: Cost[] = [];
+    for (const world of worlds) { all.push(...await this.study(callings, levels, trials, world)); }
     if (args.includes('--json')) { console.log(JSON.stringify(all)); return; }
     for (const c of all) { console.log(this.row(c)); }
     for (const line of this.summary(all)) { console.log(line); }

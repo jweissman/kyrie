@@ -29,6 +29,26 @@ describe('a band that warns the company', () => {
     for (const m of met.slice(1)) { expect(m).not.toContain('The beetles are here'); }
     for (const m of met) { expect(m).toMatch(/In (?:\d+|a few) minutes they will be on you\./); }
   }, 20000);
+  // One that stands beside another who warns leaves it to them (OR-12300: the gnolls and their cur had each said it,
+  // and the news of whose room it had been was held back behind the second); alone, it warns for itself.
+  it('says it once for two that stand together, and the second says it where the first is gone', async () => {
+    for (const [where, who] of [['lane', 'The gnolls stand their ground'], ['loft', 'The cur stands its ground']] as const) {
+      const t = await Tiny.start(`
+      Place lane "The lane" is room.
+      Place hut "The hut" is room.
+      Place loft "The loft" is room.
+      Passage door "the hut's door" is door between lane and hut.
+      Company party "You" of 1 at hut.
+      Person toll "the gnolls" at ${where} { Role "gnolls". Ancestry gnoll. Calling commoner. Numbers 2. Temperament territorial. }
+      Person cur "the cur" at lane { Role "their cur". Species dog. Numbers 1. Level 1. Temperament territorial. }
+      Initially Assert beside(cur, toll).
+      Goal false.`, { horizon: ['inhabitants'] });
+      const said = await new Runner(t.session).ask(JSON.stringify({ act: 'go(t__door,t__lane)' }));
+      const told = 'scene' in said ? said.scene.lines.join(' ') : said.error;
+      expect(told).toContain(who);
+      expect(told.match(/ground and watch(es)? you/g)).toHaveLength(1);
+    }
+  }, 20000);
   // Why a journey stopped is the warning itself, told under it with their name gone into "They".
   it('is not told twice on the page a journey stops at', () => {
     const by = 'rule:temper_warns';

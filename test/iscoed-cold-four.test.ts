@@ -64,9 +64,9 @@ describe('the golden route, after the fourth cold play', () => {
     expect(fights[0]?.scene.lines.slice(0, 2)).toEqual([expect.stringMatching(/^You fail the persuasion check \(/),
       expect.stringMatching(opened)]);
     expect(fights[0]?.scene.lines.filter(l => l.includes('Two footpads come at you.'))).toHaveLength(1);
-    // The barrow's first, whoever holds its first gate by the world's draw (OR-11176), said as they come; and what is
-    // in a room said by what it is, as the ossuary's snakes were.
-    expect(told.slice(barrow).find(s => s.moment === 'fight')?.scene.lines[0]).toMatch(/^The [a-z ]+ come at you\.$/);
+    // The barrow's first, whoever holds its first gate by the world's draw (OR-11176), one or more, said as they come;
+    // and what is in a room said by what it is, as the ossuary's snakes were.
+    expect(told.slice(barrow).find(s => s.moment === 'fight')?.scene.lines[0]).toMatch(/^The [a-z ]+ comes? at you\.$/);
     expect(text(at('region__w8_barrow_chamber'))).toMatch(/The [a-z ]+ are here, each an? /);
   });
   // Defect 19: the torch had gone out in the fight with no word, and the dark come on after it. (A torch's own last

@@ -47,6 +47,9 @@ const differs = (a: Departure, b: Departure, trip: Trip, last: Trip): string[] =
     ...added.some(f => f.startsWith('forewarned(')) || a.bands !== b.bands ? ['danger'] : [],
     ...added.some(f => f.startsWith('knows(party,')) ? ['knowledge'] : []];
 };
+// A trip turned back by who stands in the way, told that they could end the company, with nobody fought and nothing
+// learned: the town has nothing new to answer it with (OR-12304). At most one of all the returns read.
+const idle = (t: Trip) => t.approach.turned === 'nothing on' && !t.fights && !t.changed.learned;
 const lives: Life[] = [];
 beforeAll(async () => {
   for (const seed of ['s0', 's4']) {
@@ -67,9 +70,10 @@ describe('a return to the first town', () => {
     for (const l of lives) {
       for (let k = 1; k < l.trips.length; k++) {
         const kinds = differs(l.departures[k - 1]!, l.departures[k]!, l.trips[k]!, l.trips[k - 1]!);
-        expect([l.seed, k, kinds.length > 0]).toEqual([l.seed, k, true]);
+        expect([l.seed, k, kinds.length > 0 || idle(l.trips[k - 1]!)]).toEqual([l.seed, k, true]);
       }
     }
+    expect(lives.flatMap(l => l.trips.slice(0, -1).filter(idle)).length).toBeLessThanOrEqual(1);
   });
   it('from deeper than the board has chalked, sets the next out to it in one act', () => {
     // A life that came home from below the first level and set out again has a place below made sure that its first

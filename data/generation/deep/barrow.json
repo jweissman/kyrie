@@ -19,7 +19,7 @@
       "names": ["the passage-grave", "under the mound"],
       "purpose": "Grey ash shows between the slabs: the Barrow-Kin's first dead.",
       "landmark": { "at": "chamber", "seen": "The cross-chamber's roof steps up to one great capstone, black with old smoke." },
-      "gate": "the portal stone", "holders": ["the robbers' captain", "the burned men", "the grave-spiders"],
+      "gate": "the portal stone", "holders": ["the robbers' captain", "the burned man", "the grave-spiders"],
       "spine": ["mouth", "passage", "chamber", "back_stone"],
       "branches": [
         { "at": "chamber", "roles": ["recess", "recess"] },
@@ -33,7 +33,7 @@
       "names": ["the halls of the dead", "the long halls"],
       "purpose": "The king's people were laid here in rows, to keep him company.",
       "landmark": { "at": "gallery", "seen": "In the long gallery they are painted on the walls, walking to his door." },
-      "gate": "the king's door", "holders": ["the great hound", "the mourners", "the king's grooms"],
+      "gate": "the king's door", "holders": ["the great hound", "the mourners", "the king's groom"],
       "round": { "from": "stair_foot", "to": "gallery", "kind": "crawl", "minutes": 20, "names": ["a robbers' crawl behind the niches"] },
       "spine": ["stair_foot", "bone_hall", "gallery", "kings_door"],
       "branches": [
@@ -87,20 +87,32 @@
     "deep_grave": { "names": ["the deep grave"], "scenes": ["Behind the ring a smooth-sided pit goes down into the rock. It smells of turned earth."] }
   },
   "dwellerHabitats": ["barrow", "cave", "ruin"],
-  "incomers": [{ "ancestry": "gnoll", "calling": "commoner", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside to dig at the dead", "temperament": "territorial", "variations": ["heavy_handed"] }],
+  "incomers": [{ "ancestry": "gnoll", "calling": "commoner", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside to dig at the dead", "temperament": "territorial", "variations": ["heavy_handed"],
+    "beside": [{ "species": "dog/drove", "count": 1, "label": "the cur", "role": "their cur", "temperament": "territorial" }] }],
   "dwellers": [
     { "depth": 0, "groups": [
       { "species": "rat/midden", "count": 3, "label": "the rats", "role": "rats that live on what the mound gives up", "temperament": "wary" },
-      { "species": "bat", "count": 4, "label": "the bats", "role": "bats that roost in the passage roof", "temperament": "wary" },
+      { "species": "bat", "count": 4, "label": "the bats", "role": "bats that roost in the passage roof", "temperament": "wary",
+        "beside": [{ "species": "rat/midden", "count": 1, "label": "the rat", "role": "a rat", "temperament": "wary" },
+          { "species": "centipede/long", "count": 1, "label": "the centipede", "role": "a centipede", "temperament": "wary" },
+          { "species": "beetle/fire", "count": 1, "label": "the beetle", "role": "a beetle", "temperament": "wary" }] },
       { "ancestry": "human", "calling": "thief", "count": 3, "label": "the grave-robbers", "role": "grave-robbers working the passage-grave", "temperament": "wary" },
-      { "species": "beetle/fire", "count": 2, "label": "the beetles", "role": "fire-beetles among the bones", "temperament": "territorial" },
-      { "species": "zombie", "count": 2, "label": "the dead of the mound", "role": "the barrow's dead, risen and going nowhere", "temperament": "savage" }
+      { "species": "beetle/fire", "count": 2, "label": "the beetles", "role": "fire-beetles among the bones", "temperament": "territorial",
+        "beside": [{ "species": "spider/pit", "count": 1, "label": "the spider", "role": "a spider", "temperament": "territorial" },
+          { "species": "centipede/long", "count": 1, "label": "the centipede", "role": "a centipede", "temperament": "territorial" }] },
+      { "species": "zombie", "count": 2, "label": "the dead of the mound", "role": "the barrow's dead, risen and going nowhere", "temperament": "savage",
+        "beside": [{ "species": "beetle/fire", "count": 1, "label": "the beetle", "role": "a beetle", "temperament": "territorial" },
+          { "species": "bat", "count": 2, "label": "the bats", "role": "bats", "temperament": "territorial" },
+          { "species": "spider/pit", "count": 1, "label": "the spider", "role": "a spider", "temperament": "territorial" },
+          { "species": "centipede/long", "count": 1, "label": "the centipede", "role": "a centipede", "temperament": "territorial" }] }
     ] },
     { "depth": 1, "groups": [
       { "species": "ghoul", "count": 3, "label": "the ghouls", "role": "things that came down for the dead and stayed, and wait in the dark of the halls for what comes after them", "temperament": "territorial" },
       { "species": "hound/skeletal", "count": 3, "label": "the bone hounds", "role": "hounds of knitted bone, that keep the halls", "temperament": "territorial" },
       { "species": "spirit", "count": 2, "label": "the restless dead", "role": "two of the laid dead, who do not lie still", "temperament": "savage" },
-      { "species": "wisp", "count": 3, "label": "the corpse-lights", "role": "lights that go before the dead and lead the living astray", "temperament": "territorial" }
+      { "species": "wisp", "count": 3, "label": "the corpse-lights", "role": "lights that go before the dead and lead the living astray", "temperament": "territorial",
+        "beside": [{ "species": "zombie", "count": 1, "label": "the dead man", "role": "one they led here", "temperament": "territorial" },
+          { "species": "bat", "count": 2, "label": "the bats", "role": "bats", "temperament": "territorial" }] }
     ] },
     { "depth": 2, "groups": [
       { "species": "revenant", "count": 3, "label": "the king's men", "role": "the king's own, laid with him and risen with him", "temperament": "territorial", "variations": ["sworn"] },
@@ -121,13 +133,19 @@
           "sign": "No smoke comes down the passage now. The robbers' fire is out.",
           "known": "The captain is waiting, sword out. A night was long enough to think over what you said you were after."
         } },
-      { "species": "zombie", "count": 2, "label": "the burned men", "role": "two zombies", "temperament": "territorial" },
+      { "species": "zombie", "count": 1, "label": "the burned man", "role": "a zombie", "temperament": "territorial",
+        "beside": [{ "species": "rat/midden", "count": 2, "label": "the rats", "role": "rats", "temperament": "territorial" },
+          { "species": "centipede/long", "count": 3, "label": "the centipedes", "role": "centipedes", "temperament": "territorial" },
+          { "species": "bat", "count": 4, "label": "the bats", "role": "bats", "temperament": "territorial" }] },
       { "species": "spider/pit", "count": 2, "label": "the grave-spiders", "role": "two spiders", "temperament": "territorial", "variations": ["springing"] }
     ] },
     { "depth": 1, "groups": [
       { "species": "hound/skeletal", "count": 1, "label": "the great hound", "role": "the king's own hound, knitted of bones bigger than a horse's", "temperament": "territorial", "heard": "Claws click on the stone in {room}, to and fro, with a great weight on them.", "variations": ["great"] },
       { "species": "banshee", "count": 2, "label": "the mourners", "role": "mourners who never stopped mourning, whose keening goes before them down the long halls", "temperament": "territorial" },
-      { "species": "zombie/mound", "count": 2, "label": "the king's grooms", "role": "zombies", "temperament": "territorial" }
+      { "species": "zombie/mound", "count": 1, "label": "the king's groom", "role": "a zombie", "temperament": "territorial",
+        "beside": [{ "species": "rat/midden", "count": 2, "label": "the rats", "role": "rats", "temperament": "territorial" },
+          { "species": "centipede/long", "count": 3, "label": "the centipedes", "role": "centipedes", "temperament": "territorial" },
+          { "species": "bat", "count": 4, "label": "the bats", "role": "bats", "temperament": "territorial" }] }
     ] },
     { "depth": 2, "groups": [
       { "species": "revenant", "count": 2, "label": "the king's champions", "role": "the champions who were laid on the guard-benches, and got up again", "temperament": "territorial", "heard": "Old mail creaks in {room}, as men get to their feet.", "variations": ["elder", "sworn"] },

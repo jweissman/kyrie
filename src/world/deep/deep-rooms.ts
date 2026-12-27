@@ -6,7 +6,7 @@ import { ItemNames } from 'kyr-lang';
 import { Draw } from '../land/draw';
 import { RegionMarvels, type Fragment } from '../region-marvels';
 import type { DeepContent, DeepDwellers } from './deep-pacing';
-import type { DeepPurpose } from './deep-purposes';
+import type { DeepGroup, DeepPurpose } from './deep-purposes';
 import type { DeepRoom } from './deep-layout';
 import { Counted } from '../../counted';
 import { KyrTemplates } from '../kyr-template';
@@ -67,7 +67,7 @@ export class DeepRooms {
   }
   private static dwellers(d: DeepDwellers, room: string): string[] {
     const q = this.q, g = d.group, label = this.label(d);
-    const who = g.species ? `Species ${g.species}.` : `Ancestry ${g.ancestry}. Calling ${g.calling ?? 'warrior'}.`;
+    const who = this.who(g);
     // A party's second kind stands beside the first, and is fought with it (data/rules/inhabitants.kyr, beside).
     const b = d.beside, varied = DeepRooms.varied;
     return [...this.section(d.holds ? 'holder' : 'dwellers', { id: d.id, label: q(label), room, role: q(g.role), who,
@@ -76,8 +76,14 @@ export class DeepRooms {
       ...d.holds ? { they: `T${label.slice(1)}`, s: g.count > 1 ? '' : 's', es: g.count > 1 ? '' : 'es',
         guards: d.holds.map(w => ` Guards ${w}.`).join('') } : {} }),
     ...b ? this.section('beside', { id: b.id, label: q(b.group.label), room, role: q(b.group.role),
-      species: b.group.species!, count: String(b.group.count), level: String(b.level),
+      who: this.who(b.group), count: String(b.group.count), level: String(b.level),
+      // One set beside by the purpose has the temper written for it; one a party was composed with, its kind's own.
+      temper: g.beside?.includes(b.group) ? ` Temperament ${b.group.temperament}.` : '',
       varied: varied(b.group.variations), by: d.id }) : []];
+  }
+  // Its kind, or its people and calling, as Kyr.
+  static who(g: DeepGroup): string {
+    return g.species ? `Species ${g.species}.` : `Ancestry ${g.ancestry}. Calling ${g.calling ?? 'warrior'}.`;
   }
   // What its kind is varied by, as a dweller's own words say it.
   static varied(this: void, ids?: string[]): string {

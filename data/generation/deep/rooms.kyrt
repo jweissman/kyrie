@@ -200,7 +200,7 @@
   Initially Assert barsFrom({id}, {room}).
 --- beside
   // A party's second kind stands beside the first ({by}), and is fought with it (data/rules/inhabitants.kyr, beside).
-  Person {id} {!label} at {room} { Role {!role}. Species {species}. Numbers {count}. Level {level}.{!varied} Lair {room}. }
+  Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}.{!temper}{!varied} Lair {room}. }
   Initially Assert beside({id}, {by}).
 // What stands in a room and is no one (a tomb's charge, a temple's ward: the purpose's `devices`, by its kind here): a
 // thing with its own acts, to be made safe, set off, broken or gone round, and never a foe. A charge had been fought,

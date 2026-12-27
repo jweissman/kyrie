@@ -45,7 +45,9 @@ describe('the gate of a makers\' level', () => {
           const level = layout.levels[depth]!, gate = DeepGates.gate(layout, level);
           const { dwellers } = plan.content.find(c => c.room.id === gate)!;
           expect(spec.holders).toContain(dwellers!.group.label);
-          expect([dwellers!.aspect, dwellers!.beside]).toEqual([undefined, undefined]);
+          expect(dwellers!.aspect).toBeUndefined();
+          // Nobody stands with it but those written for it (OR-10327).
+          if (dwellers!.beside) { expect(dwellers!.group.beside).toContain(dwellers!.beside.group); }
           expect(plan.bands.find(b => b.id === dwellers!.id)!.keeps).toBe(true);
           const held = (p: typeof plan) => p.content.filter(c => c.room.level === depth && c.dwellers);
           expect(held(plan).filter(c => c.dwellers!.group === dwellers!.group)).toHaveLength(1);

@@ -7,6 +7,11 @@
   Place {beyond} "the workings beyond" is room within {level}.
 --- band
   Person {id} "{label}" at {beyond} { Role "{role}". {!who} Numbers {count}. Level {rank}. Temperament {temperament}. }
+--- second
+  // Whoever stands with a band ({by}) waits with it beyond, goes in where it goes, and back with it.
+  Initially Assert beside({id}, {by}).
+  Rule {id}_goes when at({id}, {beyond}) and at({by}, ?r) and distinct(?r, {beyond}) { Retract at({id}, {beyond}). Assert at({id}, ?r). }
+  Rule {id}_returns when at({by}, {beyond}) and at({id}, ?r) and distinct(?r, {beyond}) and able({id}) { Retract at({id}, ?r). Assert at({id}, {beyond}). }
 --- bargain
   // Newcomers of a people that would rather bargain than fight a company that outmatches them (data/rules/inhabitants.kyr,
   // temper_yields; OR-8103): what they say, putting down their arms, their things and their purse (sheds), which lie in
@@ -29,6 +34,7 @@
   // A band moving in at the first dawn the company is off the level.
   Rule {rule} when {!when} and at({id}, {beyond}) and untilLight(clock) == 1 and not (at(party, ?p) and deepLevelOf(?p, {level})) { Retract at({id}, {beyond}). Assert at({id}, {!to}). Assert deepHeld({id}, {!to}). Set deepMoved({id}) to day(clock). }
 --- succession
-  Observe {seen}_routed at {room} when routed({gone}) and not dead({gone}) and at({id}, {room}) "{routed}".
-  Observe {id}_settled_{room} at {room} when dugIn({id}) and at({id}, {room}) and able({id}) and not yielded({id}, party) "{settled}".
-  Observe {seen} at {room} when dead({gone}) and at({id}, {room}) "{picked}".
+  // Signs, told whatever else is there: a band and its second had been said to be here, and not that they were new.
+  Observe {seen}_routed at {room} as sign when routed({gone}) and not dead({gone}) and at({id}, {room}) "{routed}".
+  Observe {id}_settled_{room} at {room} as sign when dugIn({id}) and at({id}, {room}) and able({id}) and not yielded({id}, party) "{settled}".
+  Observe {seen} at {room} as sign when dead({gone}) and at({id}, {room}) "{picked}".
