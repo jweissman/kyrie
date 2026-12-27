@@ -37,8 +37,13 @@
   :root .fight.layout-field.active-time > .slot > .sides { flex: none; min-height: 0; overflow: visible;
     padding-block: 3px 6px; }
   :root .fight.active-time > .slot > :is(.side.ours, .telling) { flex: none; }
-  :root .fight.layout-field.active-time.reading > .slot > .telling > .beat { flex: none; height: clamp(6rem, 18vh, 12rem);
-    max-height: none; }
+  /* The whole fight read has the room of its newest line, which it holds too, and of the company. */
+  :root .fight.layout-field.reading > .slot > .side.ours { display: none; }
+  .fight.layout-field.reading > .slot > .telling { flex: none; }
+  :root .fight.layout-field.reading > .slot > .telling > .beat { flex: 0 0 clamp(6rem, 18vh, 12rem);
+    align-self: stretch; max-height: none; }
+  .fight.layout-field.reading > .slot > .turn .fresh { display: none; }
+  :root .fight.layout-field.reading > .slot > .turn { flex: none; --turn-least: 36px; }
   :root .fight.layout-field.active-time > .slot > .turn { flex: 0 1 100px; height: auto; min-height: 58px; }
   :root .fight.layout-field.active-time > .slot > .moves { flex: none; margin-block: 0; padding-block: 6px 0; }
   :root .fight.layout-field.active-time > .slot > .moves::after { display: none; }

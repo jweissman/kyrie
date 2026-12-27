@@ -1,7 +1,9 @@
 import portraits from '../../data/paintings/pcs.json';
 import folk from '../../data/generation/scenes/folk.json';
 import { Canon } from '../canon/canon';
+import { CompanySitters, type Joining } from './company-sitters';
 import { Likeness } from './likeness';
+import { Sitters } from './sitters';
 import type { World } from 'kyr-lang';
 import type { Face } from '../ports/presentation-resources';
 export type { Face } from '../ports/presentation-resources';
@@ -19,8 +21,9 @@ export interface Sitting { classId?: string; raceId?: string; backgroundId?: str
   key: string }
 // The portrait as the page shows it is the installed presentation port's Face. The selector stays setting-owned.
 
-// The portrait of a member of the company, or of someone met who is not of the folk the old masters painted (see
-// Sittings): one of the paintings of player characters (data/paintings/pcs.json), of their calling, their people and
+// The portrait of a member of the company: one of the owner's sitters (CompanySitters, DR-487), for a people any of
+// them shows. For every other people, and for someone met who is not of the folk the old masters painted (see
+// Sittings), one of the paintings of player characters (data/paintings/pcs.json), of their calling, their people and
 // their presentation; one of no calling painted as the aristocrat or the commoner their background makes them. Where
 // a people has several of one calling and presentation (humans, elves and dwarves: the owner's sheets of 29 November),
 // the one that is theirs is drawn by who they are, so that the same person has the same portrait in every save and
@@ -51,6 +54,7 @@ export class CompanyPortraits {
   // the player's own face: Mission 20's second round); the face given is added to it.
   static member(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
     said: { pronoun?: string; likeness?: string }, taken = new Set<string>()): Face | undefined {
+    if (Sitters.folk.has(m.raceId)) { return this.sitter(m, said, taken); }
     // One met in one of these portraits keeps it once they have joined (Gesk, a lizardfolk met at Gatesend).
     const met = this.named(said.likeness);
     if (met) { taken.add(met.id); return this.face(met); }
@@ -62,6 +66,38 @@ export class CompanyPortraits {
     if (face && taken.has(face.id) && said.likeness) { return undefined; }
     if (face) { taken.add(face.id); }
     return face;
+  }
+  // As the sitter they were met as or chose to be, else as the best of those who fit them and nobody of the company is
+  // (DR-487): by the same name and calling at the making as on the road.
+  private static sitter(m: { id: string; name: string; classId?: string; backgroundId?: string },
+    said: { pronoun?: string; likeness?: string }, taken: Set<string>): Face | undefined {
+    const id = said.likeness && Sitters.is(said.likeness) ? said.likeness
+      : CompanySitters.of(this.joining(m, said), taken);
+    if (!id) { return undefined; }
+    taken.add(id);
+    return this.sat(id);
+  }
+  private static joining(m: { id: string; name: string; classId?: string; backgroundId?: string },
+    said: { pronoun?: string; likeness?: string }): Joining {
+    const sex = this.presentation({ ...said, name: m.name });
+    return { name: m.name, ...m.classId ? { classId: m.classId } : {},
+      ...m.backgroundId ? { backgroundId: m.backgroundId } : {}, ...sex ? { sex } : {}, key: m.name || m.id };
+  }
+  // The sitters a life could be given instead of its own (OR-12619), its own first; none of a people nobody has sat
+  // for.
+  static faces(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
+    said: { pronoun?: string }): string[] {
+    return Sitters.folk.has(m.raceId) ? CompanySitters.ofCalling(this.joining(m, said)) : [];
+  }
+  // A sitter as a face.
+  static sat(id: string): Face {
+    const { src, large, focus, across } = Likeness.portrait(id);
+    return { id, src: large, medium: src, figure: `paintings/figure/${id}.webp`, at: [across / 100, focus / 100] };
+  }
+  // One of a people who came at a foe's call, nobody the world holds and no one of a company: never a sitter's.
+  static stranger(m: { id: string; raceId: string; classId?: string }, taken: ReadonlySet<string>): Face | undefined {
+    const face = this.of({ ...m.classId ? { classId: m.classId } : {}, raceId: m.raceId, key: m.id }, taken);
+    return face && !taken.has(face.id) ? face : undefined;
   }
   // The portrait for whom it is wanted: of their calling (or station) and people; of how they present, else (where
   // their people has none of their calling so) of neither, else of the other (a people painted only as women lends its

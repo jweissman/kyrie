@@ -10,7 +10,8 @@ import { SheetTold } from '../../../src/frame/sheet-told';
 import { SheetFacts } from '../../../src/frame/sheet-facts';
 import { StoryTold, type StoryKind, type StoryPart } from '../../../src/frame/story-told';
 import { ZxScreen, type ZxGauge, type ZxLine } from './zx-screen';
-import { ZxField, type ZxFieldParts, type ZxFoe, type ZxOurs } from './zx-field';
+import type { ZxOurs } from './zx-company';
+import { ZxField, type ZxFieldParts, type ZxFoe } from './zx-field';
 import { ZxTree } from './zx-tree';
 import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
@@ -37,8 +38,8 @@ export class ZxSides {
   static Fight({ app }: { app: ReaderApp }) {
     const s = app.state, frame = s.frame!, combat = frame.combat!, [path, go] = ZxTree.usePath(frame);
     // A fight ended has no turn to name (its outcome is the winning side's id, "fighters", never words to show: the
-    // painted page names none either); the log says how it ended.
-    const turn = combat.whose ?? '';
+    // painted page names none either), and the log says how it ended; nor has its threshold.
+    const turn = combat.threshold && !path.length ? '' : combat.whose ?? '';
     const rows = s.pending ? [] : combat.outcome || combat.time?.running ? ZxTree.rows(app, app.menu.sections, { path, go })
       : ZxTree.hand(app, FightHand.asked(frame, app.menu.sections), { path, go });
     // Past the threshold, what was reckoned and known there is not told again: it had filled the log round after round.
@@ -47,7 +48,6 @@ export class ZxSides {
       // The engine's head first (CombatScreen.head, OR-7457): its sword in a cell of the machine's graphics and the
       // round in words, as the painted page has it; on a phone the head is clipped from its end.
       ...ZxSides.head(combat, frame.screen.place.name),
-      status: combat.allies.map(a => `${ZxPages.plain(Words.short(a.name)).toUpperCase()} ${a.down ? 'DOWN' : ZxSides.left(a)}`).join('  '),
       ...ZxPlay.picture(frame), diamond: ZxPlay.diamond(app, frame), ...turn ? { title: ZxPages.plain(turn) } : {},
       lines: [], rows, lit: 0, field: ZxSides.field(frame, { read, ...s.fight?.aim ? { aim: s.fight.aim } : {} }), ...ZxSides.shake(frame),
       ...path.length ? { back: () => go(path.slice(0, -1)) } : {},
@@ -80,16 +80,22 @@ export class ZxSides {
     // do out of the region's foot.
     const first = (f: CombatantRow) => combat.foes.find(x => x.line === f.line && !FightTold.out(x)) === f;
     return { foes: combat.foes.map(f => ZxSides.foe(f, { kind: first(f), next: f.id === next, dark: !!frame.screen.dark,
-      ...struck.has(f.id) ? { struck: { amount: struck.get(f.id)!, key: `struck:${combat.turn}:${last!.n}:${f.id}` } } : {} })),
-      company: combat.allies.map(a => ZxSides.ours(a)),
+      ...ZxSides.hit(struck.get(f.id), `${combat.turn}:${last?.n}:${f.id}`) })),
+      company: combat.allies.map(a => ({ ...ZxSides.ours(a), ...ZxSides.hit(struck.get(a.id), `${combat.turn}:${last?.n}:${a.id}`) })),
       log: threshold ? ZxSides.first([...at('told'), ...at('stands'), ...at('end')]) : [...at('told'), ...at('stands'),
         ...ZxSides.under(combat.allies).map(t => ({ text: ZxPages.plain(t), kind: 'worn' })), ...at('end')] };
   }
-  // One of the company, and what is left of them; at its widest, all of it.
+  private static hit(amount: number | undefined, key: string): Pick<ZxFoe, 'struck'> {
+    return amount === undefined ? {} : { struck: { amount, key: `struck:${key}` } };
+  }
+  // One of the company: the sitter who is them, else the portrait they have; and what is left of them.
   private static ours(a: CombatantRow): ZxOurs {
-    const name = ZxPages.plain(Words.short(a.name));
-    return { name, value: a.down ? 'down' : ZxSides.left(a), widest: name.length + 2 * String(a.maxHp).length + 2,
-      ...a.down ? { down: true } : {}, ...a.acting ? { acting: true } : {} };
+    return { ...ZxSides.stands(a, a.down ? 'down' : ZxSides.left(a)), ...a.down ? { down: true } : {},
+      ...a.acting ? { acting: true } : {} };
+  }
+  private static stands({ id, name, face }: Pick<MemberRow, 'id' | 'name' | 'face'>, value: string): ZxOurs {
+    return { id, name: ZxPages.plain(Words.short(name)), value,
+      ...face?.figure ? { figure: face.figure } : face ? { portrait: { src: face.medium, at: face.at ?? [.5, .3] } } : {} };
   }
   // At the threshold, who stands there and how it is reckoned before how it came to this: whether to engage turns on the
   // reckoning, which a phone's log had under its fold.
@@ -153,8 +159,8 @@ export class ZxSides {
       said: `${c.label}, ${c.note ?? ''}`, go: () => app.choose(c) }));
     return <ZxScreen.View parts={{ kind: 'book', id: `book:${s.view}:${s.member}:${page?.id ?? ''}:${frame.screen.elapsed}`,
       head: [page?.rehearsal ? 'REHEARSAL' : page?.inventory ? 'INVENTORY' : page?.study?.toUpperCase() ?? ZxSides.named[s.view] ?? 'YOUR CHARACTER'], status: `${p.coin} ${(p.currency ?? 'coin').toUpperCase()}  ${p.rations} ${p.rations === 1 ? 'RATION' : 'RATIONS'}`,
-      ...m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) }
-        : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
+      ...page?.rehearsal ? { company: frame.screen.party.map(x => ZxSides.stands(x, `${x.hp}/${x.maxHp}`)) }
+        : m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) } : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
       diamond: ZxPlay.diamond(app, frame), title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
       lines: [...first && m ? [...ZxSides.who(m), ...ZxSides.read(app, undefined), ...ZxSides.bonds(frame.screen)]
         : ZxSides.read(app, s.view === 'company' ? m : undefined), ...ZxSides.done(app)],

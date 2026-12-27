@@ -374,22 +374,36 @@ Feature: Paintings and portraits
 
   @OR-12616 @P1 @requirement
   Scenario: Whoever is of the company is painted as one of the sitters
+    Spec: test/company-from-the-sitters.test.ts
+    In: a company painted from the sitters
+    Test: is of one make, no face of theirs worn by another
     Wanted: "Player characters and recruitable party member portraits must be drawn from sitters." Acceptance: whoever is made at creation, hired or met as one who would come is painted as a sitter of their calling, sex and years, the same face in the talk, on the sheet, in the fight and at the camp; no two of a company share one, and nobody else of the world wears one of theirs; no human of a company is ever drawn in a portrait of another make | the owner, 27 December (asks/2026-12-27-the-company-from-the-sitters.md, DR-487)
-    Status: open (27 Dec)
-    How: the callings each sitter may stand for are written in the likeness record by looking at them; the census of callings by sex and years says what is thin, for the owner's next plates (OR-1096)
+    Status: closed (27 Dec, company-1227): 103 of the 108 sitters stand for a company, the callings each could be written down by looking at them (data/paintings/company.json). In worlds of three seeds the player's life and everyone human who could come to go with them is painted as one of these, of their calling and sex, and of their years where a sitter is left; no two share a face and nobody else in the world wears one of theirs, so that the face in the talk is the one on the sheet and in the fight. Who can be hired in a drawn country is OR-12618. The thin places, for the owner's next plates, are women as rangers and warriors, men as monks, and an old woman of any fighting calling
     When: M22-beta, Game
 
   @OR-12617 @P1 @requirement
-  Scenario: The company stands together as one picture, in the fight, on its own page and at the camp
-    Wanted: "So that we can compose the party cleanly in combat and backstage scenes." Acceptance: a company of one to six is drawn as cut figures on one ground, in one light and at one distance, side by side, in the fight, on the company's page and at the camp, in both dresses, at 1280 and at 390; each one's name, hurts and readiness stay theirs and readable; nothing stands over the words | the owner, 27 December (asks/2026-12-27-the-company-from-the-sitters.md, DR-487)
-    Status: open (27 Dec)
+  Scenario: The company stands together as one picture, in the fight and backstage
+    Spec: test/small/company-together.test.ts
+    In: a company standing together
+    Test: is the same picture in the fight and backstage, of one to six, each a sitter's figure
+    Wanted: "So that we can compose the party cleanly in combat and backstage scenes." Acceptance: a company of one to six is drawn as cut figures on one ground, in one light and at one distance, side by side, in the fight, on the company's page and over each one's sheet, in both dresses, at 1280 and at 390; each one's name, hurts and readiness stay theirs and readable; nothing stands over the words | the owner, 27 December (asks/2026-12-27-the-company-from-the-sitters.md, DR-487)
+    Status: closed (27 Dec, company-1227): each a sitter's figure cut out of its ground, all at one distance on one ground that runs into the page, their names and what is left of them at their feet. In the fight whoever acts stands forward (test/fight-fit-browser.test.ts, test/features/interface/spectrum-fight.pin.test.ts); on a sheet whoever it is of does, each of them chosen where they stand (test/roster-browser.test.ts); and the company's own page has them larger. In the Spectrum they are lit out of the dark in the same places. Someone of a people nobody has sat for has their portrait, its edge let go into the ground. A company seen where it sleeps out is OR-12750
     When: M22-beta, Game
 
   @OR-12619 @P2 @requirement
   Scenario: The face a life sets out with is chosen among those who fit it
+    Spec: test/small/another-face.test.ts
+    In: another face for a life
+    Test: gives each who fits in turn, its own first and round to it again
     Wanted: At creation the life's face is one of the sitters who fit its calling and how it presents, and the player may take another of them before setting out. Acceptance: the face shown is the one that sets out; another is taken by one press, with no page of its own; the choice is kept with the life | the lead, on DR-487 (asks/2026-12-27-the-company-from-the-sitters.md)
-    Status: open (27 Dec)
+    Status: closed (27 Dec, company-1227): a row of creation's last page, Another face, gives the next sitter who fits the life, and after the last its own again, on that page in both dresses. It is kept with the life that sets out (test/company-from-the-sitters.test.ts), and let go where the life is changed into one it does not fit. The terminal has no row for it, having no pictures
     When: M22-beta, Game
+
+  @OR-12750 @P3 @requirement
+  Scenario: A company that sleeps out is seen where it sleeps
+    Wanted: Where the company makes camp or rests in the open, its figures are in the place's painting, by the fire's light where there is one. Acceptance: at 1280 the company stands or sits in the resting scene's own painting, over none of its words and hiding nothing that can be chosen; on a phone the painting stays as it is where there is no room for them | the lead, split from OR-12617 (asks/2026-12-27-the-company-from-the-sitters.md, DR-487)
+    Status: open (27 Dec)
+    When: M22-gamma, Game
 
   @OR-6083 @P3 @direction
   Scenario: Glyphs for the major perks, and spells drawn by sub-school

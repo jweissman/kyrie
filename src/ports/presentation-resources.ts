@@ -4,7 +4,9 @@ import type { ItemCatalog } from '../item-catalog';
 import type { LandChart, Module, World } from 'kyr-lang';
 import { Installed } from './installed';
 
-export interface Face { id: string; src: string; medium: string; at?: [number, number] }
+// figure: their figure alone at the company's one distance, where they are one of the owner's sitters (DR-487,
+// scripts/sitters-figures.py): any six of them stand side by side as one picture.
+export interface Face { id: string; src: string; medium: string; figure?: string; at?: [number, number] }
 // focus: where the face sits down, across: where it sits across, each a percentage of the painting's height or width.
 // card: where the thing is a card of the arcana, its face as every page draws a card (CardPictures, OR-8188).
 // cut: a sitter's figure alone, its field let through, for the place to be seen behind them.
@@ -29,6 +31,11 @@ export interface CompanyPortraitResources {
   said(world: World, ref: string): string | undefined;
   member(member: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
     said: { pronoun?: string; likeness?: string }, taken?: Set<string>): Face | undefined;
+  // The likenesses a member could have instead of the one they are given, theirs first; none where there is no choice.
+  faces(member: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
+    said: { pronoun?: string }): string[];
+  // The face of one who is of no company and nobody the world holds (one who came at a foe's call).
+  stranger(member: { id: string; raceId: string; classId?: string }, taken: ReadonlySet<string>): Face | undefined;
 }
 export interface CreaturePortraitResources {
   face(catalog: ItemCatalog, raceId: string): Face | undefined;
@@ -112,6 +119,7 @@ export class PresentationResources {
   private static noPortrait(): Portrait | undefined { return undefined; }
   private static noSaid(): string | undefined { return undefined; }
   private static noMember(): Face | undefined { return undefined; }
+  private static noFaces(): string[] { return []; }
   private static noFace(): Face | undefined { return undefined; }
   private static noCreature(): Portrait | undefined { return undefined; }
   private static unpainted(): boolean { return false; }
@@ -153,7 +161,7 @@ export class PresentationResources {
       emblems: { sets: {} },
       paintingFit: { rules: [], paintings: {} },
       likeness: { ids: this.ids, src: this.noSrc, portrait: this.noPortrait },
-      companyPortraits: { said: this.noSaid, member: this.noMember },
+      companyPortraits: { said: this.noSaid, member: this.noMember, stranger: this.noMember, faces: this.noFaces },
       creaturePortraits: { face: this.noFace, of: this.noCreature },
       sittings: { painted: this.unpainted, of: this.noSitting, band: this.noBand, ready: this.unready,
         written: this.noneHung, given: this.unhung },

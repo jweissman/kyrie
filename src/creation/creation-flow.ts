@@ -69,9 +69,10 @@ export type CreationStepId = 'you' | 'sign' | 'standing' | 'calling' | 'specialt
 // (the names of a people). origin is where the life begins, named outside the making (a tester's ?origin=): no step
 // asks it (OB-16).
 // to: straight to a step by its id, as the review before setting out goes back to one (OR-1975).
-// face: a card of the draw turned over, to be read (CardDraw), by its id.
+// face: a card of the draw turned over, to be read (CardDraw), by its id. likeness: another of the faces the life could
+// have (CreationPortrait.another).
 export type CreationChoice = CreationStepId | 'trade' | 'weapon' | 'place' | 'reroll' | 'spells' | 'drawn' | 'back'
-  | 'onward' | 'roll' | 'origin' | 'to' | 'page' | 'face';
+  | 'onward' | 'roll' | 'origin' | 'to' | 'page' | 'face' | 'likeness';
 // One step of making the protagonist: its question, its cards, which is chosen, and for the name the names drawn.
 // cards: every card, the four the step leads with first (the owner, 14 November: four promoted on every surface, the
 // rest reachable); a client shows the first four and offers the rest, numbered as they stand, unless all (every card

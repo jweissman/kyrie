@@ -11,6 +11,7 @@ import { ZxAttention } from './zx-attention';
 import { ZxConsole } from './zx-console';
 import { ZxSky } from './zx-sky';
 import { ZxField, type ZxFieldParts } from './zx-field';
+import type { ZxOurs } from './zx-company';
 import { ZxColour } from './zx-colour';
 import { ZxJuice } from './zx-juice';
 import { ZxEmbers } from './zx-embers';
@@ -68,6 +69,8 @@ export interface ZxParts {
   gauges?: ZxGauge[];
   // The screen divided (the fight): the foes and the log in regions of their own, the words and rows in the actions'.
   field?: ZxFieldParts;
+  // The company standing together in the room beside the words, in a picture's place.
+  company?: readonly ZxOurs[];
   // The row lit as the screen comes, if any; something under way; what stands under the rows (a name being written).
   lit?: number; busy?: string; under?: ReactNode;
   // A heavy blow taken, as the engine says it (CombatScreen's struck, heavy): the moment's key, the painting shaken once.
@@ -148,12 +151,12 @@ export class ZxScreen {
         {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"
           focusable="false" shapeRendering="crispEdges"><path d={ZxScreen.cells(ZxScreen.udg[parts.emblem]!)} /></svg>}
         <span className="zx-where">{ZxScreen.where(parts, grid)}</span>
-        {parts.status && !ZxField.apart(grid, parts.head ?? [], parts.field?.company ?? [])
-          && <span className="zx-status" data-region="status">{parts.status}</span>}
+        {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
       </header>}
+      {parts.company && <ZxField.Gathered grid={grid} ours={parts.company} />}
       {parts.field
-        ? <ZxField.View grid={grid} field={parts.field} head={parts.head ?? []} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
-        : <ZxScreen.Box grid={grid} pictured={!!parts.picture} {...parts.named ? { named: parts.title ?? '' } : {}}>{text}
+        ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
+        : <ZxScreen.Box grid={grid} pictured={!!parts.picture || !!parts.company} {...parts.named ? { named: parts.title ?? '' } : {}}>{text}
           {parts.toast !== undefined && <p className="zx-toast" data-id="toasts" role="status">{parts.toast}</p>}
           <ZxScreen.Unkept />{menu}</ZxScreen.Box>}
       <p className="zx-console" data-region="console"><span className="zx-console-line">{useContext(ZxConsole.Line)}</span>
@@ -252,7 +255,7 @@ export class ZxScreen {
       </ol>
       {parts.under}
       {!parts.named && <ZxSaid.View said={at.said} rows={shown.rows} fixed={!!parts.field} />}
-      {!grid.phone && !parts.named && <p className="zx-foot">{ZxScreen.foot(parts, shown.pages)
+      {!grid.phone && !parts.named && !(parts.field && ZxGrids.low(grid)) && <p className="zx-foot">{ZxScreen.foot(parts, shown.pages)
         .map(k => <span key={k} className="zx-foot-item">{k}</span>)}</p>}
     </>;
   }

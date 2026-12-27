@@ -13,7 +13,8 @@ type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop
 // (HeroPage, DR-377: "a clean way to preview the character during creation"), its likeness beside its name, its
 // attributes and what it holds; and in the menu only the two real acts: setting out, held long and celebrated (SetOut,
 // OR-2228), and Change something, which asks which step to go back to, among the steps the engine lists, or to keep it
-// as it is. A caster has one more between them, which opens the choice of its first spells (CreationSpells, DR-383). The
+// as it is. Between them a caster has one that opens the choice of its first spells (CreationSpells, DR-383), and
+// every life one that gives it another of the faces it could have (CreationPortrait.another, DR-487). The
 // stages' rail over its name says the making is done.
 // Its parts, drawn by the step's own page frame (ComposedCreation.Step), so that setting out is the same page as every
 // step before it, its root the node it was (FM-01: drawn by a component of its own, the page had been made again from
@@ -34,6 +35,8 @@ export class ComposedGo {
       : [<SetOut.View key="go" name={`Set out into ${country}`} made={c?.made} go={() => app.opening.begin()} />,
         ...c?.learn ? [<ComposedRow.View key="learn" option={{ id: 'learn', name: c.learn.label }}
           onConsider={ComposedGo.none} onChoose={() => app.opening.to('learn')} />] : [],
+        ...c?.another ? [<ComposedRow.View key="another" option={{ id: 'another', name: c.another.label }}
+          onConsider={ComposedGo.none} onChoose={app.opening.faced} />] : [],
         <ComposedRow.View key="change" option={{ id: 'change', name: c?.change.label ?? 'Change something' }}
           onConsider={ComposedGo.none} onChoose={() => change(true)} />];
     const { className, attrs, rail, backdrop } = frame, shown = HeroPage.parts(hero);

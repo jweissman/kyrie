@@ -150,29 +150,10 @@
    follows their progress. On a phone the sheet reads down one column. ---- */
 :root [data-theme="folio"] .book-page:has(.character) { max-width: 78rem; padding-top: clamp(10px, 2vh, 18px); }
 :root [data-theme="folio"] .character { display: block; padding-bottom: 0; }
-/* The company by their faces, across the top: a likeness each, the one shown ringed in ink. */
-/* Its box the faces' own (width: fit-content): a block flex had stretched it the page's whole width, a band across the
-   head where the faces take a corner of it (OR-8746). */
-:root [data-theme="folio"] > .members.roster { position: static; display: flex; flex-wrap: wrap; gap: 10px;
-  width: fit-content; max-width: 100%;
-  margin: 0; padding: 12px var(--safe-r) 4px var(--safe-l); border: 0; background: none; backdrop-filter: none; }
-:root [data-theme="folio"] > .members.roster > .act { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center;
-  gap: 6px; width: 56px; }
-:root [data-theme="folio"] > .members.roster > .act::before,
-:root [data-theme="folio"] > .members.roster > .act::after { display: none; }
-:root [data-theme="folio"] > .members.roster > .act .face { width: 44px; box-shadow: 0 0 0 1px var(--edge); opacity: .8;
-  transition: opacity var(--quick); }
-:root [data-theme="folio"] > .members.roster > .act:is(:hover, :focus-visible, .sel, .here) .face { opacity: 1; }
-:root [data-theme="folio"] > .members.roster > .act .face.initial { display: grid; place-items: center; font: 400 var(--fs-subtitle)/1 var(--told);
-  color: var(--ink); }
-:root [data-theme="folio"] > .members.roster > .act > .n { position: static; transform: none; opacity: 1; max-width: 100%; overflow: hidden;
-  text-overflow: ellipsis; white-space: nowrap; padding: 0; background: none; font: 500 var(--fs-caption)/1.2 var(--do);
-  letter-spacing: .02em; color: var(--dim); }
-:root [data-theme="folio"] > .members.roster > .act:is(:hover, :focus-visible, .sel, .here) { outline: none; }
-:root [data-theme="folio"] > .members.roster > .act.here { box-shadow: none; }
-:root [data-theme="folio"] > .members.roster > .act.here .face { box-shadow: 0 0 0 2px var(--folio-paper), 0 0 0 3.5px var(--ink); }
-:root [data-theme="folio"] > .members.roster > .act.here > .n { color: var(--ink); }
-:root [data-theme="folio"] > .members.roster > .act:focus-visible .face { box-shadow: 0 0 0 2px var(--folio-paper), 0 0 0 3.5px var(--ink); }
+/* The company together over the page (DR-487; together.css), whoever it is of forward of the others. */
+:root [data-theme="folio"] > .members.roster { position: static; margin: 0; padding: 4px 0 4px var(--safe-l); border: 0;
+  background: none; backdrop-filter: none; }
+:root [data-theme="folio"] > .members.roster .together { --stand: clamp(104px, 21vh, 220px); width: fit-content; max-width: 100%; }
 /* A companion's portrait and condition on their profile. Their abilities and training open on their own leaves. */
 :root [data-theme="folio"] .character :is(.member-profile, .study-spread, .training) { max-width: 74rem; margin: 0 auto; }
 :root [data-theme="folio"] .character :is(.profile-details, .study-spread, .training) { display: grid;
@@ -183,8 +164,6 @@
 :root [data-theme="folio"] .character .member-profile .hero-bars { margin-block: 8px; }
 :root [data-theme="folio"] .character .portrait-words { max-width: 48ch; margin: .65em 0 0;
   font: italic 400 var(--fs-body)/1.4 var(--told); }
-:root [data-theme="folio"] .roster .member-hp { color: var(--dim); white-space: nowrap;
-  font: 400 var(--fs-caption)/1.2 var(--do); font-variant-numeric: tabular-nums; }
 :root [data-theme="folio"] .character :is(.body, .development, .does, .build, .kit, .stands) { min-width: 0; margin: 0 0 18px; padding: 0;
   border-top: 1px solid var(--edge); }
 :root [data-theme="folio"] .character .acts-of > .development + .does { margin-top: 0; }
@@ -192,9 +171,9 @@
   color: var(--dim); }
 /* A, the character and the body. A likeness is a round frame its painting covers, held by its face (LikenessFrames:
    the transform is the engine's). */
-:root [data-theme="folio"] :is(.character .likeness, .roster .face) { position: relative; display: block; overflow: hidden; aspect-ratio: 1;
+:root [data-theme="folio"] .character .likeness { position: relative; display: block; overflow: hidden; aspect-ratio: 1;
   border-radius: 50%; box-sizing: border-box; background: var(--raised); }
-:root [data-theme="folio"] :is(.character .likeness, .roster .face) > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+:root [data-theme="folio"] .character .likeness > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
   object-fit: cover; }
 :root [data-theme="folio"] .character .head-of { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 0 14px; margin: 0;
   padding: 12px 0 10px; border: 0; }
@@ -326,8 +305,9 @@
 }
 @media (max-width: 640px) {
   :root [data-theme="folio"] .character :is(.head-of, .member-profile .head-of) .likeness { width: 72px; }
-  :root [data-theme="folio"] > .members.roster > .act { width: 50px; }
-  :root [data-theme="folio"] > .members.roster > .act .face { width: 40px; }
+  :root [data-theme="folio"] > .members.roster { padding-right: var(--safe-r); }
+  :root [data-theme="folio"] > .members.roster .together { --stand: clamp(92px, 14.5vh, 150px); width: auto; }
+  .roster .together .line { font-size: 12px; }
   :root [data-theme="folio"] .character .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

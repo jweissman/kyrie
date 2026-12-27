@@ -26,7 +26,9 @@ export class Portraits {
   // been a woman bard on his own page, his name saying nothing of him (the owner's fresh session, 7 November).
   // A member's painting, where they have one of their own, and the likeness every client draws them by, held round by
   // its face (LikenessFrames): their painting's, else their calling's portrait's.
-  static on(portrait: Portrait | undefined, face: Face | undefined): Pick<MemberRow, 'portrait' | 'likeness'> {
+  // One of the owner's sitters (Face.figure) is their painting too, whatever else they were met in (DR-487).
+  static on(met: Portrait | undefined, face: Face | undefined): Pick<MemberRow, 'portrait' | 'likeness'> {
+    const portrait = face?.figure ? PresentationResources.likeness().portrait(face.id) : met;
     const likeness = LikenessFrames.of({ ...portrait ? { portrait } : {}, ...face ? { face } : {} });
     return { ...portrait ? { portrait } : {}, ...likeness ? { likeness } : {} };
   }
@@ -54,7 +56,7 @@ export class Portraits {
   // in): the likeness they were met in or chosen at creation, else the portrait of their calling (see MemberRow).
   static member(m: Pick<MemberRow, 'portrait' | 'face'>): Face | undefined {
     const p = m.portrait;
-    return p ? { id: p.src, src: p.src, medium: p.src } : m.face;
+    return m.face?.figure ? m.face : p ? { id: p.src, src: p.src, medium: p.src } : m.face;
   }
   // Each member's one face, by their id, for a fight's panels.
   static company(party: readonly MemberRow[]): [string, Face][] {

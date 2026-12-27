@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import type { Choice } from '../../../src/presentation/choice-list';
 import type { CombatantRow } from '../../../src/presentation/screen-types';
 import type { Beat } from '../../../src/ui/round-beats';
@@ -7,6 +7,7 @@ import type { Aiming } from './fight-moves';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { FightTold } from '../../../src/frame/fight-told';
+import { Together } from '../together';
 import { Act } from './act';
 import { FightPlay } from './fight-play';
 import { FightWorn } from './fight-worn';
@@ -24,11 +25,13 @@ import { FightWorn } from './fight-worn';
 export interface CardParts { fighter: CombatantRow; foe?: boolean; dark?: boolean; beat?: Beat | undefined;
   app?: ReaderApp; target?: Choice | undefined; next?: string | undefined }
 export class FightCard {
-  // A side of the fight, each of it a card, over its name to a reader.
+  // A side of the fight, each of it a card, over its name to a reader. The company stands together, one picture with
+  // each of them in their place in it, their words at their feet (DR-487, together.css).
   static Side({ fighters, foe, aiming, ...with_ }: Pick<CardParts, 'foe' | 'dark' | 'beat' | 'app' | 'next'> & {
     fighters: readonly CombatantRow[]; aiming?: Aiming | undefined }) {
-    return <ul className={`side ${foe ? 'foes' : 'ours'}`} aria-label={foe ? 'Against you' : 'The company'}
-      data-region={foe ? undefined : 'company'}>
+    return <ul className={foe ? 'side foes' : 'side ours together'}
+      style={foe ? undefined : { '--many': String(fighters.length) } as CSSProperties}
+      aria-label={foe ? 'Against you' : 'The company'} data-region={foe ? undefined : 'company'}>
       {fighters.map(f => <FightCard.View key={f.id} fighter={f} foe={!!foe} {...with_} target={aiming?.targets.get(f.id)} />)}
     </ul>;
   }
@@ -38,7 +41,7 @@ export class FightCard {
     const marks = [out ? ' down' : '', f.acting ? ' acting' : '', FightPlay.marks(beat, f.id),
       target ? ' target' : ''];
     return <li className={`fighter${marks.join('')}`} data-fighter={f.id} aria-current={f.acting || undefined}>
-      <FightCard.Face fighter={f} />
+      <Together.Face name={f.name} face={f.face} />
       <FightPlay.Cost beat={beat} id={f.id} />
       <div className="about">
         <p className="n"><b>{Typography.curl(FightCard.named(f, foe))}</b></p>
@@ -121,18 +124,5 @@ export class FightCard {
     if (!odds && !harm) { return null; }
     return <span className="chance">{odds ? <>Hits {Typography.curl(odds)}{harm && <span className="costs">, for {harm}</span>}</>
       : `For ${harm!}`}</span>;
-  }
-  // Their portrait (see CompanyPortraits), held about where its face sits across it and by its top, so that a panel wider
-  // than tall cuts the shoulders and never the crown; a foe's painting, with no such square, as the stylesheet says. One
-  // no portrait fits, or whose portrait does not come, by the first letter of their name in the same panel.
-  static Face({ fighter: f }: { fighter: CombatantRow }) {
-    const [failed, fail] = useState(false), painted = f.face && !failed, at = f.face?.at;
-    // A beast's or a monster's plate is the whole creature on its parchment, held by its middle; a person's portrait is
-    // held by the face.
-    const whole = painted && /(^|\/)(animals|monsters)\//.test(f.face!.medium);
-    return <span className={`face${painted ? whole ? ' whole' : '' : ' plate'}`} aria-hidden="true">
-      {painted ? <img src={f.face!.medium} alt="" decoding="async" onError={() => fail(true)}
-        style={at && !whole ? { objectPosition: `${Math.round(at[0] * 100)}% 0%` } : undefined} />
-        : <b>{f.name.replace(/^(the|an?) /i, '').charAt(0).toUpperCase()}</b>}</span>;
   }
 }

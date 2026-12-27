@@ -86,8 +86,8 @@
    likenesses fill their cards (fight-card.css).
    test/portrait-geometry-browser measures every one square. ---- */
 :root :is(.plate .face, .portraits .portrait .face, .character .head-of .likeness, .lens-face,
-  .signature .face, .roster .face) { aspect-ratio: 1; height: auto; border-radius: 50%; overflow: hidden; }
-:root :is(.plate .face, .portraits .portrait .face, .lens-face, .signature .face, .roster .face,
+  .signature .face) { aspect-ratio: 1; height: auto; border-radius: 50%; overflow: hidden; }
+:root :is(.plate .face, .portraits .portrait .face, .lens-face, .signature .face,
   .character .head-of .likeness) > img:not(.whole) { object-fit: cover; }
 :root .plates > li.lead .plate .face { width: 64px; }
 

@@ -1,0 +1,50 @@
+import { afterAll, describe, expect, it } from 'bun:test';
+import { Canon } from '../src/canon/canon';
+import { CompanySitters } from '../src/paintings/company-sitters';
+import { Joiners } from '../src/paintings/joiners';
+import { Likeness } from '../src/paintings/likeness';
+import { Sittings } from '../src/paintings/sittings';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { PlaySession } from '../src/session/play-session';
+import { ScreenModel } from '../src/ui/screen-model';
+import { WorldAssembler } from '../src/world/world-assembler';
+import '../src/ui/portraits';
+
+// In a drawn country the player's life, and everyone who could come to go with them, is painted as one of the owner's
+// sitters who stand for a company (DR-487, OR-12616), so that whoever they become stands with the others on one ground.
+// No two of them share a face, and nobody else in the world wears one of theirs: the face someone is met in is the
+// face they are hired with. Held in worlds of three seeds, never by who is in them.
+describe('a company painted from the sitters', () => {
+  const worlds: { remove?: () => unknown }[] = [];
+  afterAll(async () => { for (const w of worlds) { await w.remove?.(); } });
+  const seeds = ['a1', 's0', 'mere'];
+  it('is of one make, no face of theirs worn by another', async () => { for (const seed of seeds) { await one(seed); } }, 120000);
+  const one = async (seed: string) => {
+    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she' }] });
+    worlds.push(w as { remove?: () => unknown });
+    const { campaign } = await PlaySession.start(w.path, seed, w.source), { readout, module } = campaign;
+    const me = ScreenModel.build(campaign).party[0]!.face!.id;
+    expect(CompanySitters.stands.get(me)?.includes('warrior')).toBe(true);
+    const who = [...Joiners.of(campaign)].filter(id => id !== campaign.playerActor).flatMap(id => {
+      const [m, ...others] = readout.inhabitants[id] ?? [], c = readout.creatures.find(x => x.id === m);
+      return c && !others.length && c.raceId === 'human' && c.classId && Canon.classes[c.classId]?.adventuring !== false
+        ? [{ id, name: module.entities.find(e => e.id === id)!.name, face: Sittings.of(campaign, id) }] : [];
+    });
+    expect(who.length).toBeGreaterThan(3);
+    expect(who.filter(x => !x.face || !CompanySitters.stands.has(x.face) || !Likeness.sitter(x.face))).toEqual([]);
+    const faces = [me, ...who.map(x => x.face!)];
+    expect(faces.filter((f, i) => faces.indexOf(f) !== i)).toEqual([]);
+    const worn = Sittings.written(campaign).filter(([id, f]) => f && faces.includes(f) && !who.some(x => x.id === id));
+    expect(worn).toEqual([]);
+  };
+  it('sets out in the face chosen for it at creation (OR-12619)', async () => {
+    const chosen = CompanySitters.ofCalling({ classId: 'warrior', sex: 'woman', key: 'Wenna' })[3]!;
+    const w = await WorldAssembler.assemble('s0', NodeBundleSource.shared, { origin: 'wanderer',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she', likeness: chosen }] });
+    worlds.push(w as { remove?: () => unknown });
+    const { campaign } = await PlaySession.start(w.path, 's0', w.source), { face } = ScreenModel.build(campaign).party[0]!;
+    expect([face!.id, face!.figure]).toEqual([chosen, `paintings/figure/${chosen}.webp`]);
+    expect(Sittings.written(campaign).filter(([, f]) => f === chosen)).toEqual([]);
+  }, 60000);
+});

@@ -163,14 +163,23 @@
 .zx-foe.lit .zx-foe-bar i { background: var(--zx-paper); }
 /* The log by whole lines (its height rounded down to them, so that scrolled to its foot no line is cut), each told
    thing hanging from its first line. */
-.zx-log { flex: none; height: round(down, calc(var(--zx-h) - var(--zx-cell) - var(--zx-over, 0) * var(--zx-font) * 1.5),
-  calc(var(--zx-font) * 1.5)); }
-/* The company over it, where the status line does not hold them all (ZxField.apart): a line each rank of them. */
-.zx-log-region .zx-region-inner { gap: 0; }
-.zx-company { flex: none; list-style: none; margin: 0; padding: 0; display: grid; column-gap: 2ch; line-height: 1.5; }
-.zx-company li { min-width: 0; white-space: nowrap; }
-.zx-company .acting { color: var(--zx-bright); }
-.zx-company .down { color: var(--zx-dim); }
+.zx-log { flex: none; height: round(down, calc(var(--zx-h) - var(--zx-cell)), calc(var(--zx-font) * 1.5)); }
+.zx-company-region .zx-region-inner { padding-inline: 0; }
+/* The company, on the log's own ground (ZxCompany): each in a place of one width, the figures wider than it, so that one
+   stands before another; whoever acts before them all. */
+.zx-company { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, calc(var(--each) * var(--zx-cell)));
+  line-height: 1.25; text-align: center; }
+.zx-ours { position: relative; min-width: 0; display: flex; flex-direction: column; color: var(--zx-ink); }
+.zx-ours.acting { z-index: 1; }
+.zx-ours.acting::after { content: ''; position: absolute; inset: auto 1ch -0.25em; height: 0.125em; background: var(--zx-bright); }
+.zx-ours-sprite { position: relative; align-self: center; display: flex; justify-content: center; width: calc(var(--figure-w) * var(--zx-cell));
+  height: calc(var(--figure-h) * var(--zx-cell)); }
+.zx-ours-sprite .zx-sprite { height: 100%; width: auto; }
+.zx-ours .zx-gauge-name { overflow: hidden; white-space: nowrap; }
+.zx-ours .zx-gauge-value { text-align: center; }
+.zx-ours.acting > .zx-gauge-name { color: var(--zx-bright); }
+.zx-ours.down > :is(.zx-gauge-name, .zx-gauge-value) { color: var(--zx-dim); }
+.zx-ours.lit > :is(.zx-gauge-name, .zx-gauge-value) { background: var(--zx-ink); color: var(--zx-paper); }
 .zx-log .zx-line { margin: 0; line-height: 1.5; padding-left: 1ch; text-indent: -1ch; }
 .zx-foes-region .zx-line { margin: 0; line-height: 1.25; }
 .zx-region .zx-title { margin-bottom: 0; }

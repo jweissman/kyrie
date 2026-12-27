@@ -195,6 +195,8 @@ export class ReaderOpening {
   roll() { void this.chosen('roll', ''); }
   // A card of the draw turned over, to be read (CardDraw): the engine keeps which are face up.
   face(id: string) { void this.chosen('face', id); }
+  // Another of the faces the life could have (CreationPortrait.next, OR-12619).
+  readonly faced = (): void => { void this.chosen('likeness', ''); };
   // The step's next page of cards (More…), the engine's to hold (CreationPages, OR-2411).
   turn() { void this.chosen('page', ''); }
   // A way out of the making, by its act (CreationEdge, OR-2411): back a step, another country, or setting out now.

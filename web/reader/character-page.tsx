@@ -35,8 +35,9 @@ export class CharacterPage {
         </div> : page?.study === 'development' ? <div className="training">
           <CharacterPage.Development member={m} /><CharacterPage.Build member={m} /></div>
         : <div className="member-profile">
-          <header className={`head-of${m.likeness ? ' faced' : ''}`}>
-            {m.likeness && <CharacterPage.Likeness frame={m.likeness} className="likeness" img="sat" />}
+          {/* Pictured here when alone: a company stands together over the page (SheetRows.Roster). */}
+          <header className={`head-of${m.likeness && screen.party.length === 1 ? ' faced' : ''}`}>
+            {m.likeness && screen.party.length === 1 && <CharacterPage.Likeness frame={m.likeness} className="likeness" img="sat" />}
             <div className="who-is"><h2 className="who">{Typography.curl(m.name)}</h2>
               <p className="line-of">{Words.upper(m.line)}, level {m.level}</p>
               {m.background && <p className="line-of">{Typography.curl(SheetFacts.background(m)!)}</p>}</div>
