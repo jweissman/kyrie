@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { ModuleSource } from '../../src/world/kyr-values';
+import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { RegionShut } from '../../src/world/region-shut';
 import { SettlementWriter } from '../../src/world/settlement-writer';
 import { WorldAssembler } from '../../src/world/world-assembler';
@@ -8,11 +9,10 @@ import { Tiny } from '../support/tiny';
 
 // A town's keepers each keep something shut in the room they stand in (OR-12680): it can be forced before them, and is
 // answered by who they are (OR-12574); and something of theirs is in it.
+const written = (lines: string[]) => ModuleSource.text(lines).join('\n');
 const towns = Array.from({ length: 10 }, (_, n) => {
   const region = WorldAssembler.region(`shut-${n}`, [0, 0]), s = region.settlements[0]!;
-  const written = (lines: string[]) => ModuleSource.text(lines).join('\n');
-  const own = [...RegionShut.lines(region, s), ...RegionShut.inns({ ...region, settlements: [s] })];
-  return { region, s, text: written(own), begun: written(RegionShut.inns(region, s)) };
+  return { region, s, text: written([...RegionShut.lines(region, s), ...RegionShut.inn(region, s)]) };
 });
 describe('what a town\'s keepers keep shut', () => {
   it('is a thing each in the first town of every country, in the room they stand in, with something of theirs in it', () => {
@@ -32,11 +32,17 @@ describe('what a town\'s keepers keep shut', () => {
     }
     expect(drawn.size).toBeGreaterThan(4);
   });
-  // Its taproom has its fiddle and its cards: a row more had made its menu a page longer (test/one-menu-census).
-  it('is nothing in the inn of the town the company begins in, and is in the inns of the others', () => {
-    for (const { region, s, begun } of towns) {
-      expect(begun).not.toContain(`${s.id}_shut_`);
-      for (const other of region.settlements.slice(1)) { expect(begun).toContain(`Thing ${other.id}_shut_innkeeper `); }
+  // A taproom with its fiddle and its cards: a row more had made its menu a page longer (test/one-menu-census). The
+  // reference game's has neither.
+  it('is in the shop and not the inn of a town the company begins in: three things still, and none alike', () => {
+    for (const { region, s } of towns) {
+      const home = region.settlements[1]!, own = written(RegionShut.lines(region, home));
+      const begun = written(region.settlements.flatMap(t => RegionShut.inn(region, t, home)));
+      expect(begun).not.toContain(`${home.id}_shut_innkeeper`);
+      const there = [...`${own}\n${begun}`.matchAll(new RegExp(`Thing ${home.id}_shut_\\w+ "([^"]+)"`, 'g'))].map(m => m[1]);
+      expect([there.length, new Set(there).size]).toEqual([3, 3]);
+      expect(begun).toContain(`in ${home.id}_shut_second owned by ${home.id}_merchant.`);
+      expect(written(RegionShut.inn(region, s, s)).includes(`${s.id}_shut_innkeeper`)).toBe(ReferenceSettlement.is(region, s));
     }
   });
   it('is answered by its keeper when it is broken open before them, and what is in it is theirs still', async () => {
