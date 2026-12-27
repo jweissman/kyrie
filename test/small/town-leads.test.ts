@@ -42,10 +42,11 @@ describe('the town\'s leads', () => {
       const sign = new RegExp(`Observe ${id}_sign at ${t}_green as sign when ${t}_deepest\\(party\\) >= 1 and not ${id}_led\\(party\\)`
         + (i ? ` and \\(been\\(party, ${prev}\\) or been\\(party, ${was}\\)\\)` : ' and not \\(been'));
       expect([p.country, sign.test(text)]).toEqual([p.country, true]);
-      // Seen, an aim to ask about it, by the place its asker keeps: who that is, a company may not have met.
+      // Seen, an aim to ask about it, by the place its asker keeps: who that is, a company may not have met, and it had
+      // then known "of no way there" (OR-12372).
       const at = { innkeeper: 'taproom', merchant: 'shop', priest: 'shrine' }[l.ask];
       expect(text).toContain(`Objective ${id}_asking when knows(party, ${id}_seen) and not ${id}_led(party) and not `
-        + `(been(party, ${room}) or been(party, ${way})) toward ${t}_${l.ask} "Ask at {${t}_${at}} about ${l.about}.".`);
+        + `(been(party, ${room}) or been(party, ${way})) toward ${t}_${l.ask} by ${t}_${at} "Ask at {${t}_${at}} about ${l.about}.".`);
       expect([`region__${id}_asking`, `region__${id}_aim`, `region__${t}_job1_aim`].map(a => RegionIds.leadTo(a)))
         .toEqual([Provinces.install(p.country), Provinces.install(p.country), undefined]);
       // Asked of one person of the town's three, on the grounds seen.
