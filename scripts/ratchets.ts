@@ -90,6 +90,7 @@ if (import.meta.main) {
       'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
       'clause-load.heavy': { direction: 'min' as const, value: ClauseCensus.count(true).reduce((n, c) => n + c.heavy.length, 0) },
       'clause-load.pages': { direction: 'min' as const, value: ClauseCensus.pages(10).length },
+      'clause-load.chapters': { direction: 'min' as const, value: ClauseCensus.chapters(5).length },
       'answer-census.mean': { direction: 'min' as const, value: AnswerCensus.read().mean },
       'label-lint': { direction: 'min' as const, value: LabelLint.read().length },
       'perk-map.boosted': { direction: 'max' as const, value: perks.boosted },

@@ -8,7 +8,7 @@
 //   bun scripts/clause-census.ts [--top=20] [--show=3] [--first-hour]
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
-import { SceneModules, SceneProse } from 'kyr-lang';
+import { SceneModules, SceneProse, SceneScript } from 'kyr-lang';
 import { ClauseLoad } from '../src/presentation/clause-load';
 import { ScreenEconomy } from '../src/presentation/screen-economy';
 
@@ -53,6 +53,14 @@ export class ClauseCensus {
       .filter(f => this.authored(f) && this.firstHour.test(f));
     return files.flatMap(file => this.strings(file)
       .map(page => ({ file, page, clauses: ScreenEconomy.clausesOf([page]) }))).filter(p => p.clauses > bound);
+  }
+  // The openings of an adventure's chapters past so many clauses, by file and id: a chapter is told over the place it
+  // opens at, and beside the aim met by coming there, all on one screen (the Lull's first: OR-12585).
+  static chapters(bound: number): string[] {
+    return [...new Glob('data/adventures/*/*.scene').scanSync('.')].sort().flatMap(file =>
+      SceneScript.read(readFileSync(file, 'utf8'), file).pages.filter(p => p.kind === 'CHAPTER')
+        .filter(p => ScreenEconomy.clausesOf(p.beats.flatMap(b => b.kind === 'narration' ? [b.text] : [])) > bound)
+        .map(p => `${file} ${p.id}`));
   }
   static main(args: string[]): number {
     const top = Number(args.find(a => a.startsWith('--top='))?.slice(6) ?? 20);
