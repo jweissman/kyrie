@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { CampaignEvent } from '../record';
 import type { CreatureGenerationContext } from '../content';
-import { ModuleWriter, ModuleParser, type World, type Predicate, ObservationText, EndingOrder, Chapters } from 'kyr-lang';
+import { ModuleWriter, ModuleParser, type World, type Predicate, type Change, ObservationText, EndingOrder, Chapters } from 'kyr-lang';
 import type { Screen } from '../presentation/screen-types';
 import { ChoiceList } from '../presentation/choice-list';
 import { JourneyChoices } from './journey-choices';
@@ -327,13 +327,12 @@ export class Journey {
   }
   // For a test: a fact made so, someone put somewhere, a thing given to the company, without the steps that would
   // (Quittance's friction 8 and its A15: tests reached into the campaign's world, or spliced in a stand-in module).
-  assert(name: string, ...args: string[]) {
-    this.campaign.commitWorld(this.campaign.world.apply([{ kind: 'assert', call: this.named(name, args) }]));
-  }
+  assert(name: string, ...args: string[]) { this.made({ kind: 'assert', call: this.named(name, args) }); }
   // A measure made so: which way a die the world draws has fallen (Given measure weather() = 1.).
   set(name: string, value: number, ...args: string[]) {
-    this.campaign.commitWorld(this.campaign.world.apply([{ kind: 'set', call: this.named(name, args), value: ModuleWriter.number(value) }]));
+    this.made({ kind: 'set', call: this.named(name, args), value: ModuleWriter.number(value) });
   }
+  private made(change: Change) { this.campaign.commitWorld(this.campaign.world.apply([change])); }
   put(who: string, place: string) {
     const world = this.campaign.world, at = this.named('at', [who, place]);
     this.campaign.commitWorld(world.apply([...world.related('at', at.args[0]!)
