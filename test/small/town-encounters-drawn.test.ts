@@ -87,7 +87,12 @@ describe('the first town\'s encounters, drawn', () => {
     await act(t, 'go(party,t__town_gt_fold_way');
     await act(t, 'go(party,t__town_wood_path');
     await act(t, 'talk_to(party,t__town_gt_nell');
+    // She greets with the goat on her thatch, and is not then told that it is home (OR-12614).
+    const said = () => (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
+    expect(said()).toMatch(/on the thatch again/);
+    expect(t.journey.choices().map(c => c.label)).toContain('Tell Elspie you fetched her goat down');
     await act(t, 't__town_gt_thanks(');
+    expect(said()).toMatch(/I thought she walked in!/);
     expect(t.world.number(call('quantity', 'party', 'rations'))).toBe(3);
   }, 30000);
   // His offer had bound the company as it was heard, with no word of theirs (OR-11570).
