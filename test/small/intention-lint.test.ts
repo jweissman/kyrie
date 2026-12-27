@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { Tiny } from '../support/tiny';
 import { CampaignLint } from '../../src/cli/campaign-lint';
 import { AuthorLint } from '../../src/cli/author-lint';
@@ -63,6 +66,24 @@ describe('the intention lint', () => {
       'p: confided → p__own_confided to a spec or a save (test/fixtures/probes/shadow/site.kyr:10)',
       'p: fellow → p__own_fellow to a spec or a save (test/fixtures/probes/shadow/site.kyr:10)',
       'p: action light_lamp → p__own_light_lamp to a spec or a save (test/fixtures/probes/shadow/site.kyr:12)']);
+  });
+  // Four adventures were handed in with the pitch `bin/kyrie new` gives a new one to write over (OR-12782).
+  it('warns of a pitch that is still the template\'s, and no campaign has one', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'pitch-')), said = (text: string) => {
+      const path = join(dir, 'one.campaign.json');
+      writeFileSync(path, JSON.stringify({ pitch: { heading: 'One', text } }));
+      const own = new CampaignLint(path, session);
+      AuthorLint.pitch(own);
+      return own.findings.map(f => `${f.level} ${f.check}: ${f.message}`);
+    };
+    const session = (await Tiny.start(house('', 'not at(ghost, ?p)'))).session;
+    try {
+      expect(said(LintSource.blankPitch)).toEqual(['warning pitch: its pitch is still the template\'s own ("What is asked, '
+        + 'and why it matters."): say in two or three sentences what is happening there and to whom']);
+      expect(said('A cock has laid an egg.')).toEqual([]);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+    const all = readdirSync('data/campaigns').filter(f => f.endsWith('.json')).map(f => `data/campaigns/${f}`);
+    expect(all.filter(f => LintSource.pitchIsBlank(f))).toEqual([]);
   });
   it('locates a declaration in its author\'s files', () => {
     const quittance = 'data/campaigns/quittance.campaign.json';

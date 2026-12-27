@@ -14,6 +14,14 @@ export class LintSource {
   // The campaigns of drawn worlds being linted (`kyrie lint --world`): not files, but their standing scenarios'
   // declarations are in data/ (data/situations/walk/gathering.kyr), and found there.
   static readonly drawn = new Set<string>();
+  // What `bin/kyrie new` writes for an adventure's pitch, for its author to write over, and whether a campaign says it
+  // still (OR-12782: four adventures were handed in with it).
+  static readonly blankPitch = 'What is asked, and why it matters.';
+  static pitchIsBlank(campaign: string): boolean {
+    const path = resolve(this.root, campaign);
+    return campaign.endsWith('.json') && existsSync(path)
+      && (JSON.parse(readFileSync(path, 'utf8')) as { pitch?: { text?: string } }).pitch?.text === this.blankPitch;
+  }
   // `path:line: ` before the message, or nothing where it is not found once, or the campaign is not a file (a module
   // written in a spec) and not a drawn world's.
   static at(campaign: string, id: string, keyword: string): string {
