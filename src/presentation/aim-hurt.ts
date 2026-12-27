@@ -22,6 +22,8 @@ import type { Screen } from './screen-types';
 // fell at the foot of the stair (the first hour, 24 December). Read the same in every room, so that she is led out, and
 // not back in from the next. Read again once the lead has chosen its step (chosen), whether that is a way on or there
 // is none: at two of nine she had gone about the barrow's done rooms for ten moves. An act done here stands.
+// And outside the site as in it, where the aim goes on into it (sited): led out of the forecourt for her hurt, thorn's
+// warrior had been led straight in again from the stair, the forecourt a room she had seen, twice round (OR-12462).
 export class AimHurt {
   static readonly said = 'You are hurt: rest before you go on into what you have not seen.';
   static readonly braced = 'You are hurt, and your aim\'s way is at a risk: rest first.';
@@ -29,7 +31,8 @@ export class AimHurt {
   // Never a rest beside a danger: the mud elementals that had broken the first rest stood there, more than the company
   // could take, and it was led to lie down again.
   static rested(actor: string | undefined, screen: Pick<Screen, 'party' | 'exits' | 'path'> & Partial<Pick<Screen, 'people'>>,
-    at: { acts: Promoted[]; cands: Candidate[]; world: Pick<AimStand, 'braces'>; chosen?: true },
+    at: { acts: Promoted[]; cands: Candidate[]; world: Pick<AimStand, 'braces'>; chosen?: true;
+      sited?: () => boolean },
     bed: () => Candidate | undefined): { acts: Promoted[]; continuance: Continuance } | undefined {
     const gold = at.acts.find(a => a.continues), step = gold && at.cands.find(c => c.choice === gold.choice);
     const into = step?.exit && screen.exits.find(e => e.id === step.exit);
@@ -41,7 +44,7 @@ export class AimHurt {
     // The host may offer more than one service. Lead the lodging itself through the talk.
     // One's own bed is the same: come home to it at six of fourteen, s0's warrior was led out of it again, twice over.
     const host = open.find(c => c.leaves?.night || c.does === 'sleep_own_room');
-    const home = !into || screen.path.some(p => p.kind === 'site') || at.world.braces;
+    const home = !into || !!at.sited?.() || screen.path.some(p => p.kind === 'site') || at.world.braces;
     const tended = host ? undefined : this.tended(actor, screen, open);
     if (tended) {
       return { acts: this.first(tended, at.acts), continuance: { kind: 'gilded', witness: tended.choice,
