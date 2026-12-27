@@ -16,7 +16,7 @@
 // milestones and endings never reached. The author's path is doc/authoring/checklist.md.
 //   bin/kyrie verify <adventure> [--steps n] [--played "who, when, how far"]
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { KyrLint } from './kyr-lint';
 import { PlayTool } from './play-tool';
 import { Traces, type Kept } from './traces';
@@ -110,8 +110,11 @@ export class VerifyTool {
     return { check: 'repeats', held: true, said: found.length ? `found ${found.length}` : 'none' };
   }
   // An adventure's tests: its own folder's specs, as their runner plays them (OR-7224), and those of test/ by its name.
+  // A campaign's folder may have a name of its own (`tethys` installs data/adventures/tethys-halcyon): its specs had
+  // been said to be none (Tethys's papercut 10).
   static files(root: string, adventure: string): string[] {
-    return [...existsSync(join(root, 'data/adventures', adventure, 'specs')) ? ['test/adventures.test.ts'] : [],
+    const specs = this.folders(root, adventure).some(d => existsSync(join(d, 'specs')));
+    return [...specs ? ['test/adventures.test.ts'] : [],
       ...(existsSync(join(root, 'test')) ? readdirSync(join(root, 'test')) : []).filter(f => f === `${adventure}.test.ts`
         || (f.startsWith(`${adventure}-`) && f.endsWith('.test.ts'))).map(f => `test/${f}`)];
   }
@@ -122,7 +125,7 @@ export class VerifyTool {
       return { check: 'tests', held: true, said: 'none written' };
     }
     const run = Bun.spawnSync(['bun', 'test', ...files], { cwd: root, stdout: 'pipe', stderr: 'pipe',
-      env: { ...process.env, KYRIE_ADVENTURE: adventure } });
+      env: { ...process.env, KYRIE_ADVENTURE: this.folders(root, adventure).map(d => basename(d)).join(',') } });
     const said = `${run.stdout.toString()}${run.stderr.toString()}`;
     for (const line of said.split('\n').filter(l => l.startsWith('(fail)'))) { print(`  ${line}`); }
     const pass = this.count(said, 'pass'), fail = this.count(said, 'fail');

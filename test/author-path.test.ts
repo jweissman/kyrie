@@ -99,6 +99,11 @@ describe('the author\'s path', () => {
     // One begun by kyrie new has them from the start; one with none is said to have none.
     expect(VerifyTool.files(root, 'wellspring')).toEqual(['test/adventures.test.ts']);
     expect(VerifyTool.files(root, 'nowhere')).toEqual([]);
+    // A campaign whose folder has another name (`tethys`, of data/adventures/tethys-halcyon) has that folder's.
+    await mkdir(join(root, 'data/campaigns'), { recursive: true });
+    await writeFile(join(root, 'data/campaigns/plough.campaign.json'),
+      JSON.stringify({ modules: [{ id: 'plough', bundle: '../adventures/furrow/module.json' }] }));
+    expect(VerifyTool.files(root, 'plough')).toEqual(['test/adventures.test.ts']);
   });
   it('refuses an id another adventure\'s module has, or whose fixtures are there (AU-19), and leaves the bundle', async () => {
     await Path.add(root, 'otherfold', 'old.kyr', ['Module brindle "Brindle" {', '}']);

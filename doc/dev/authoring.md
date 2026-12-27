@@ -674,7 +674,7 @@ world (about 90 s). `bin/kyrie scene lint <file|dir>` lints scripts.
 **Play by the labels a player sees.**
 
 - `bin/kyrie play <campaign.json> [step …] --choices` plays, then lists every choice.
-- `--probe "state ditch__cart ditch__out"` asks a fact after the steps.
+- `--probe "state ditch__cart ditch__out"` asks a fact after the steps, and `--probe "hour clock"` a measure.
 - `bin/kyrie play --world <seed> ">region__s1_s4_way" …` travels straight to a place in a generated world (`>` means
   go there).
 - `bin/kyrie reach <campaign>` plays a curious player and lists what it never reached.

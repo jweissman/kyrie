@@ -9,4 +9,12 @@ describe('the play tool\'s choices', () => {
       ['Pack › a torch › Give to Chert', 'Pack › a torch › Give to Chert'], ['a torch: Light', 'a torch: Light']]))
       .toEqual(['Here: Talk to Peg', 'a torch: Light · Give to Chert']);
   });
+  // Tethys's papercut 11: a measure asked without its `#` ended in a stack trace.
+  it('answers a measure probed with its # or without, and says so where nothing has the name', async () => {
+    const said: string[] = [], campaign = 'test/fixtures/probes/counted/probe.campaign.json';
+    const args = ['Light a lamp here', '--probe', 'lamps', '--probe', '#lamps', '--probe', 'lamplit 1', '--probe', 'nosuch'];
+    expect(await PlayTool.main([campaign, ...args], l => said.push(l))).toBe(1);
+    expect(said.slice(-4)).toEqual(['lamps: 1', '#lamps: 1', 'lamplit 1: yes',
+      '! nosuch: Nothing in the world is called nosuch']);
+  });
 });

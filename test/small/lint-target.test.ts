@@ -17,4 +17,9 @@ describe('what lint is asked of', () => {
   it('is a file of templates as it stands', () => {
     expect(LintTarget.of('data/generation/works/renewal.kyrt')).toBe('data/generation/works/renewal.kyrt');
   });
+  it('gives play a campaign by its adventure\'s id, and nothing for any other word', () => {
+    expect(LintTarget.campaign('tethys')).toBe('data/campaigns/tethys.campaign.json');
+    expect([LintTarget.campaign('nosuch'), LintTarget.campaign('data/x.json'), LintTarget.campaign()])
+      .toEqual([undefined, undefined, undefined]);
+  });
 });

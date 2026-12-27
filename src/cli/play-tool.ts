@@ -34,6 +34,7 @@ import type { WorldReport } from '../world/world-assembler';
 import { Creation } from '../../web/engine/creation';
 import { CreationFlow } from '../creation/creation-flow';
 import type { Member } from '../creation/protocol';
+import { LintTarget } from './lint-target';
 import { PlayParts } from './play-parts';
 import { Earned } from 'kyr-lang';
 import { Traces, type Came } from './traces';
@@ -66,7 +67,8 @@ export class PlayTool {
     const world = flags.get('world')?.[0], into = flags.get('in')?.[0];
     const part = into && ['scene', 'character'].includes(rest[0] ?? '') ? { kind: rest[0]!, id: rest[1] ?? '', into,
       context: flags.get('context')?.[0] } : undefined;
-    return { campaign: world || part ? undefined : rest[0], steps: world ? rest : rest.slice(part ? 2 : 1), world, part,
+    return { campaign: world || part ? undefined : LintTarget.campaign(rest[0]) ?? rest[0],
+      steps: world ? rest : rest.slice(part ? 2 : 1), world, part,
       origin: flags.get('origin')?.[0], as: flags.get('as')?.[0], chain: flags.get('chain')?.[0],
       opening: flags.get('opening')?.[0], people: flags.get('people')?.[0], standing: flags.get('standing')?.[0],
       country: PlayTool.country(flags.get('country')?.[0]),
@@ -209,7 +211,10 @@ export class PlayTool {
       const held = j.campaign.world.related(name.slice(1)).filter(f => args.every((a, i) => f.args[i] === a));
       return `${probe}: ${held.map(f => `(${f.args.join(', ')})`).join(' ') || 'none'}`;
     }
-    return name.startsWith('#') ? `${probe}: ${j.measure(name.slice(1), ...args)}` : `${probe}: ${j.holds(name, ...args) ? 'yes' : 'no'}`;
+    // A measure is one by its name, `#` said or not: `hour clock` had ended in a stack trace (Tethys's papercut 11).
+    const bare = name.replace(/^#/, ''), { measures } = j.campaign.world.module;
+    const counted = bare !== name || measures.some(m => m.name === bare || m.name.endsWith(`__${bare}`));
+    return `${probe}: ${counted ? j.measure(bare, ...args) : j.holds(bare, ...args) ? 'yes' : 'no'}`;
   }
   static async main(args: string[], print: (line: string) => void = console.log): Promise<number> {
     const o = this.parse(args);
@@ -228,7 +233,9 @@ export class PlayTool {
       }
     }
     print(`-- watch ${j.watch()}, at ${j.at(j.campaign.playerActor ?? 'party') ?? 'nowhere'}`);
-    for (const p of o.probes) { print(this.probe(j, p)); }
+    for (const p of o.probes) {
+      try { print(this.probe(j, p)); } catch (e) { print(`! ${p}: ${(e as Error).message}`); failed = 1; }
+    }
     // A scene or someone played into shows what can be done there, or asked.
     if (o.choices || o.part) { for (const line of this.offered(j.choices().map(c => [c.full, c.label]))) { print(`  ${line}`); } }
     if (o.keep && !failed) {

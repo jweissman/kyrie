@@ -22,4 +22,11 @@ describe('a parse error', () => {
     expect(finished).not.toContain('"Milestone"');
     expect(finished).toMatch(/^data\/adventures\/x\/a\.kyr:3:/);
   });
+  // Tethys's papercut 1: `with` before `at` was answered `Expected "{" or "for"`.
+  it('says the order of an Action\'s head where its parts are said in another', () => {
+    const order = 'an Action says its parts in one order: its words, `once`, `at` its place, `with` or `before` whom';
+    expect(Parsed.error('Action pay "Pay them" with ann at a { }')).toContain(order);
+    expect(Parsed.error('Action pay "Pay them" at a once { }')).toContain(order);
+    expect(Parsed.error('Action pay "Pay them" at a { Bogus }')).not.toContain(order);
+  });
 });
