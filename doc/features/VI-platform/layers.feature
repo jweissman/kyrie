@@ -1208,14 +1208,15 @@ Feature: Architecture and layers
     When: M22-beta, Instruments
 
   @OR-8402 @P2 @defect
-  Scenario: Time spent or a check put in a talk or an event is refused at its line, never dropped
+  Scenario: Time spent or a check put in an event is refused at its line, never dropped
     Spec: test/small/scene-diagnostics.test.ts
     In: a scene script's diagnostics
-    Test: refuses time spent in a talk or an event, which it had dropped unsaid
+    Test: refuses time spent in an event, which it had dropped unsaid
     Sources: found in things-1210 (10 December): `(Time 3.)` in a talk's answer and `(Time 4.)` in an EVENT page
       lowered to nothing, in the Kyr and the values alike (an act that lies); none in the corpus
     Status: closed (10 Dec, things-1210): a talk's choice takes a check and no time; a talk's opening, its turns, an
-      EVENT page and a beat a page plays itself take neither; each says so at the act's own line (ScenePages.unspent)
+      EVENT page and a beat a page plays itself take neither; each says so at the act's own line (ScenePages.unspent). Since 27 December a talk's choice that takes time is an
+      act with them (OR-12777), and no longer refused
     When: M22-beta, Instruments
 
   @OR-8403 @P2 @requirement
