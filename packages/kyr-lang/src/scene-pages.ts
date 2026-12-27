@@ -68,13 +68,12 @@ export class ScenePages {
   // The page's condition, for the company (party) or whoever acts (actor).
   static conditions(head: Head, at: PageWhere, who: string): string[] {
     const said = (head.said ?? []).map(c => {
-      const read = SceneActs.condition(c.text, { ...at, who });
+      const read = SceneActs.condition(c.text, { ...at, who }) ?? (SceneHeads.reads(c.text) ? c.text : undefined);
       if (!read) {
-        throw new Error(`${at.file}:${c.line}: [${c.not ? 'unless' : 'if'} ${c.text}]: no condition phrase reads it `
-          + (c.text.includes('(') ? `(a condition of the world's is written [when ${c.not ? 'not ' : ''}${c.text}])`
-            : '(data/rules/scene.mercy: a Phrase with a need and no act)'));
+        throw new Error(`${at.file}:${c.line}: [${c.word} ${c.text}]: no condition phrase reads it, and it is not Kyr `
+          + '(data/rules/scene.mercy: a Phrase with a need and no act)');
       }
-      return c.not ? `not (${read})` : read;
+      return c.word === 'unless' ? `not (${read})` : read;
     });
     return [...head.when.map(w => SceneHeads.glossary ? w.replace(/\byou\b/g, who) : w), ...said, ...head.after.map(a => `${SceneLinks.flag(a, at.front)}_done(${who})`),
       ...at.open.has(at.page) ? [`${at.page}_open(${who})`] : []];
