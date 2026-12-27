@@ -279,6 +279,10 @@ unchanged: would a player willingly make a fifth expedition?
   if you outmatch them. Others go and tell, or offer to show you the quiet way (OR-12574).
 - **An aim several acts away is led along the whole of it.** Where a thing must be found, made or handed over first, the
   page leads to the first act that can be done, or says plainly what is lacking (OR-11332).
+- **A second outing reads plainer.** A long rest or act says how it ended, and then each thing that went by, once. A place
+  come to is always told of, even when it is fought in on the way in. A step into the next hex can be taken from the map
+  again, a journey to a town ends in the town, and at a door that asks a riddle the gold stops at the door (OR-12517,
+  OR-12522 to OR-12530, OR-12700).
 
 ## Next to land
 
