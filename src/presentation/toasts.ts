@@ -1,4 +1,4 @@
-import { Delta, EntityIndex } from 'kyr-lang';
+import { EntityIndex } from 'kyr-lang';
 import { CampaignReading } from './campaign-reading';
 import { DungeonCrossed } from './dungeon-crossed';
 import { NarratorWords } from './narrator-words';
@@ -94,7 +94,7 @@ export class Toasts {
     ...things.filter(t => !swapped.some(x => x.of === t.of))];
   }
   private static ate(campaign: Parameters<typeof ToldConsequences.of>[0], u: Unit): boolean {
-    return u.of.some(c => 'of' in c && ToldSearch.food(c.of)) && Delta.named(campaign.changed(u.event), 'nextMeal').length > 0;
+    return u.of.some(c => 'of' in c && ToldSearch.food(c.of)) && ToldConsequences.ate(campaign, u.event);
   }
   private static eaten(x: Sum): string {
     return `${x.n === -1 ? 'A ration' : Words.upper(Words.many(-x.n, 'ration'))} eaten (${x.left || 'none'} left)`;
