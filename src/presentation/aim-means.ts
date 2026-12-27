@@ -107,7 +107,13 @@ export class AimMeans {
     const carried = Carriers.kinds(campaign), purse = this.purse(campaign);
     const [sold] = this.nearest(campaign, Means.sources(campaign, short.needs).filter(s => !carried.has(s.kind)
       && CompanySenses.asks(campaign, s) <= purse));
-    return sold ? { aim: lead.aim, source: 'means', next: [sold.seller], kinds: [sold.kind], bar } : lead;
+    // Nobody known sells it: what shuts the way on is said all the same, from every room of its site (OR-12554).
+    return sold ? { aim: lead.aim, source: 'means', next: [sold.seller], kinds: [sold.kind], bar }
+      : lead.source === 'here' && bar.at !== stand.here ? { ...lead, bar } : lead;
+  }
+  // Whether a bar the company stands at has had all done to it that can be, and is one it has nothing to open.
+  static spent(campaign: CampaignView, bar: { thing: string; at: string }): boolean {
+    return !Shut.workable(campaign, bar.at, bar.thing) && !this.undone(campaign, bar);
   }
   // Whether something the company could do to a bar it stands at has not been done there: that first, the door pushed
   // at and listened at before a crowbar is gone for (Porthalen's press, in a mage's first quarter hour).
