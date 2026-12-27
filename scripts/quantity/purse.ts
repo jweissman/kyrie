@@ -78,8 +78,12 @@ export class QuantityPurse {
     }
     return Math.max(0, ...pays.values());
   }
-  private static gives(c: Change): number {
+  // What an effect puts in the company's own purse. A buyer's purse filled is no pay: who sent the company to a ruin
+  // sets the price of its treasure aside in the hearer's (works/renewal.kyrt's _wanted, 26 December), and that price is
+  // paid for the find, which the haul has counted already: iscoed's day had held 300 coin nobody is paid (OR-12233).
+  private static readonly paid = new Set(['actor', 'party']);
+  static gives(c: Change): number {
     return c.kind === 'increase' && c.call.name === 'quantity' && c.call.args[1] === 'gold' && c.value.kind === 'number'
-      ? c.value.value : 0;
+      && this.paid.has(c.call.args[0]!) ? c.value.value : 0;
   }
 }
