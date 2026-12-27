@@ -13,8 +13,10 @@ export interface Head { with?: string; at?: string; heard?: string; when: string
   after: string[]; aspect?: string; sense?: string; id?: string;
   // [teaches <words>]: the fact an observation teaches (OR-8097: the hanging seen from the yard).
   teaches?: string;
-  // [if …] and [unless …]: conditions said as an author says them, read by the scene's condition phrases.
-  said?: { text: string; not: boolean; line: number }[] }
+  // Conditions said as an author says them, read by the scene's condition phrases (SceneHeads.guard).
+  said?: SaidCondition[] }
+export interface SaidCondition { text: string; word: GuardWord; line: number }
+export type GuardWord = 'when' | 'if' | 'unless';
 export class SceneHeads {
   static read(page: ScenePage, front: Record<string, string>, at: { file: string; names: SceneNames;
     seams: Seam[] }): Head {
@@ -46,7 +48,20 @@ export class SceneHeads {
   static condition(text: string, head: Head, file: string, line: number): void {
     const after = /^after\s+([\w.-]+)$/.exec(text.trim());
     if (after) { head.after.push(after[1]!); return; }
-    head.when.push(this.said(text, file, line));
+    this.guard({ text, word: 'when', line }, head, file);
+  }
+  // A condition of the world's (Kyr) or one said in the condition phrases' words, after `when`, `if` or `unless` alike:
+  // which of them took which had been learned one lint error at a time (The Bumping at Fendley's friction). What is
+  // written with brackets is Kyr; `when` reads Kyr first, and what is neither is refused where it is read (conditions).
+  static guard(given: SaidCondition, head: Pick<Head, 'when' | 'said'>, file: string): void {
+    const { word, line } = given, text = given.text.trim(), called = text.includes('(');
+    if (word === 'when' ? this.glossary || called || this.reads(text) : called) {
+      const kyr = word === 'when' ? this.said(text, file, line) : this.checked(text, file, line);
+      head.when.push(word === 'unless' ? `not (${kyr})` : kyr);
+    } else { head.said = [...head.said ?? [], { text, word, line }]; }
+  }
+  static reads(text: string): boolean {
+    try { SceneConditions.piece(text); return true; } catch { return false; }
   }
   // A condition as Kyr: the glossary's words read where the script has one, else Kyr checked as written.
   static said(text: string, file: string, line: number): string {
@@ -69,12 +84,12 @@ export class SceneHeads {
       if (g.trim() === 'once') { out.once = true; } else if (g.trim() === 'once only') { out.once = true; out.only = true; }
       else if (m?.[1] === 'when') { this.condition(m[2]!, out, file, line); }
       else if (m?.[1] === 'if' || m?.[1] === 'unless') {
-        out.said = [...out.said ?? [], { text: m[2]!.trim(), not: m[1] === 'unless', line }];
+        this.guard({ text: m[2]!, word: m[1], line }, out, file);
       }
       else if (m?.[1] === 'as') { out.aspect = m[2]!.trim(); } else if (m?.[1] === 'by') { out.sense = m[2]!.trim(); }
       else if (m?.[1] === 'id' && /^\w+$/.test(m[2]!.trim())) { out.id = m[2]!.trim(); }
       else if (m?.[1] === 'teaches') { out.teaches = SceneNames.ident(m[2]!); }
-      else { throw new Error(`${file}:${line}: [${g}] is no guard: [when <Kyr>], [if …], [unless …], [once], [once only], [as <aspect>], [by <sense>], [id <name>]`); }
+      else { throw new Error(`${file}:${line}: [${g}] is no guard: [when …], [if …], [unless …], [once], [once only], [as <aspect>], [by <sense>], [id <name>]`); }
     }
     return out;
   }

@@ -50,4 +50,15 @@ describe('a Route', () => {
       when: { kind: 'compare', left: { kind: 'call', name: 'watch', args: ['clock'] }, right: { kind: 'number', value: 20 },
         operator: '>=' }, target: { kind: 'call', name: 'at', args: ['keeper', 'hill'] } }]);
   });
+  it('is several people\'s who go together, each leg from an hour of the day as the clock says it', () => {
+    const walk = (legs: string) => Hand.pursuits(`Module t "t" { Route walk for rector, mabyn priority 5 { ${legs} } }`);
+    const by = Hand.pursuits('Module t "t" { Route r for rector priority 5 { house at kitchen from watch 6. '
+      + 'ford at brook from watch 30. } }');
+    const two = walk('house at kitchen from hour 9. ford at brook from hour 13.');
+    expect(two.map(p => [p.id, p.actor])).toEqual([['walk_house_rector', 'rector'], ['walk_house_mabyn', 'mabyn'],
+      ['walk_ford_rector', 'rector'], ['walk_ford_mabyn', 'mabyn']]);
+    expect(two.filter(p => p.actor === 'rector').map(p => p.when)).toEqual(by.map(p => p.when));
+    expect(walk('back at kitchen from day 2 hour 9.')[0]!.when).toMatchObject({ right: { value: 150 } });
+    expect(() => walk('early at kitchen from hour 7.')).toThrow(/a story's first day begins at 8/);
+  });
 });

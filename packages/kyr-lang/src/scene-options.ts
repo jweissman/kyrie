@@ -4,7 +4,7 @@ import { SceneActNames } from './scene-act-names';
 import { SceneActs } from './scene-acts';
 import { SceneLinks } from './scene-links';
 import { SceneValues } from './scene-values';
-import { SceneHeads, type Head } from './scene-heads';
+import { SceneHeads, type GuardWord, type Head } from './scene-heads';
 import { ScenePages, type PageWhere } from './scene-pages';
 import { SceneNames } from './scene-names';
 import { SceneCounters } from './scene-counters';
@@ -94,15 +94,16 @@ export class SceneOptions {
       const check = /^(\w+)\s+against\s+(.+?)(?:\s+(\d+))?(?:,\s*or\s+(\d+)\s+when\s+(.+))?$/.exec(item);
       const spent = /^an?\s+(\w+)\s+spent(?:\s+either\s+way)?$/.exec(item);
       const time = /^(\d+)\s+(minutes?|hours?)$/.exec(item);
-      const said = /^(if|unless)\s+(.+)$/.exec(item);
+      const said = /^(when|if|unless)\s+(.+)$/.exec(item);
       if (SceneRisks.is(item)) {
         out.risk = SceneRisks.read(item, { file: at.file, line: option.line, declared: at.declared });
       }
       else if (/^id\s+\w+$/.test(item)) { out.id = item.slice(3).trim(); }
       else if (item === 'once') { out.once = true; }
       else if (item === 'watchful') { out.watch = true; }
-      else if (item.startsWith('when ')) { out.when.push(SceneHeads.said(item.slice(5), at.file, option.line)); }
-      else if (said) { out.said!.push({ text: said[2]!.trim(), not: said[1] === 'unless', line: option.line }); }
+      else if (said) {
+        SceneHeads.guard({ text: said[2]!, word: said[1] as GuardWord, line: option.line }, out, at.file);
+      }
       else if (time) { out.time = `Time ${time[1]} ${time[2]!.replace(/s$/, '')}${time[1] === '1' ? '' : 's'}.`; }
       else if (item === 'an hour') { out.time = 'Time 1 hour.'; }
       else if (check) {

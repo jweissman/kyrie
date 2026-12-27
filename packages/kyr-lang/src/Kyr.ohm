@@ -360,12 +360,14 @@ Kyr <: KyrEffect {
   // A round on the clock, lowered into a pursuit for each leg (see Routes).
   Route = "Route" RouteHead "{" RouteLegs
   RouteLegs = RouteLeg+ "}"
-  RouteHead = ident "for" ident RoutePriority
+  RouteHead = ident "for" NonemptyListOf<ident, ","> RoutePriority
   RoutePriority = "priority" integer RouteWhen?
   RouteWhen = "when" Predicate
   RouteLeg = ident string? RoutePlace "."
   RoutePlace = "at" ident RouteFrom
-  RouteFrom = "from" "watch" integer
+  RouteFrom = "from" "watch" integer -- watch
+    | "from" RouteDay? "hour" integer -- hour
+  RouteDay = "day" integer
   WorldRule = "Rule" ident RuleWhere? "when" Predicate RuleOnce? RuleSays? RuleTeaches? "{" Consequence* "}"
   // Only its words anchored: done wherever the company is, heard only there (QTC-A18, BOF-07).
   RuleWhere = "heard" Anchor -- heard

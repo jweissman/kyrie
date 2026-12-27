@@ -62,9 +62,18 @@ AMA. Stand back.
     expect(reads(text)).toBe(true);
     expect(() => kyr('SITUATION berth with ama\n> [if the moon is blue] Ask Ama\nAMA. No.\n'))
       .toThrow(/no condition phrase reads it/);
-    // A condition of the world's put where a phrase goes is told how it is written (The Long Line's friction).
-    expect(() => kyr('SITUATION berth with ama\n> [unless paid(party)] Ask Ama\nAMA. No.\n'))
-      .toThrow('written [when not paid(party)]');
+  });
+  // Which of the three words took which kind of condition had been learned one refusal at a time (The Long Line's
+  // friction, and The Bumping at Fendley's).
+  it('reads either kind of condition after when, if and unless alike', () => {
+    const ask = (guard: string) => kyr(`SITUATION berth with ama\n> [${guard}] Ask Ama for a berth\nAMA. No.\n`);
+    expect(ask('unless paid(party)')).toContain('not (paid(party))');
+    expect(ask('if paid(party)')).toBe(ask('when paid(party)'));
+    expect(ask('when you know tide_known')).toBe(ask('if you know tide_known'));
+    expect(kyr('SITUATION berth with ama when you know tide_known\n> Ask Ama\nAMA. No.\n'))
+      .toContain('knows(actor, tide_known)');
+    expect(() => ask('when the moon is blue')).toThrow(/\[when the moon is blue\]: no condition phrase reads it, and it is not Kyr/);
+    expect(() => ask('if paid(')).toThrow(/\[paid\(\] is not a Kyr condition/);
   });
   it('never reads a condition phrase as an act', () => {
     expect(kyr('SITUATION berth with ama\n> Pay Ama: She takes it. (paid)\n')).toContain('Assert paid(actor).');

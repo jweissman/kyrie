@@ -5,7 +5,7 @@ import { SemanticLowering } from './semantic-lowering';
 
 type Node = ohm.Node;
 interface LegSpec { id: string; label?: string; place: string; from: number }
-export interface RouteSpec { id: string; actor: string; priority: number; when?: Predicate; legs: LegSpec[];
+export interface RouteSpec { id: string; actors: string[]; priority: number; when?: Predicate; legs: LegSpec[];
   span?: Span }
 
 // Someone who keeps to a round on the clock: at one place from one watch, at the next from the next, while a
@@ -17,20 +17,24 @@ export interface RouteSpec { id: string; actor: string; priority: number; when?:
 //     scar "riding the Scar road" at lookout from watch 12.
 //     ford "riding down to the ford" at ford_stones from watch 80. }
 // is `Pursuit riders_scar for riders "riding the Scar road" priority 5 when watch(clock) >= 12 and watch(clock) < 80
-// and not riders_gone(party) seeks at(riders, lookout).`, and so on. A leg's watches must rise.
+// and not riders_gone(party) seeks at(riders, lookout).`, and so on. A leg's watches must rise. Several who go together
+// are one round (`Route walk for rector, osmund, mabyn priority 5 { … }`: a pursuit for each at each leg, its id ending
+// in who it is for), and a leg may begin at an hour, as `hour(clock)` counts it (`from hour 13`, `from day 2 hour 9`):
+// a procession had been an event for each leg, moving three people by hand (The Bumping at Fendley's friction).
 export class Routes {
   static readonly actions = { Route: Routes.parse, RouteLegs: Routes.legs, RouteHead: Routes.head,
     RoutePriority: Routes.priority, RouteWhen: Routes.second, RouteLeg: Routes.leg, RoutePlace: Routes.place,
-    RouteFrom: Routes.from, PursuitAim_company: Routes.company_aim };
+    RouteFrom_watch: Routes.from, RouteFrom_hour: Routes.hour, PursuitAim_company: Routes.company_aim };
   // Route = "Route" RouteHead "{" RouteLegs; RouteLegs = RouteLeg+ "}"
   static parse(_route: Node, head: Node, _open: Node, legs: Node) {
     return { field: 'route', value: { ...Routes.ast(head) as object, legs: Routes.ast(legs) as LegSpec[],
       span: SemanticRecords.span(_route) } };
   }
   static legs(legs: Node, _close: Node) { return legs.children.map(l => Routes.ast(l) as LegSpec); }
-  // RouteHead = ident "for" ident RoutePriority
-  static head(id: Node, _for: Node, actor: Node, priority: Node) {
-    return { id: id.sourceString, actor: actor.sourceString, ...Routes.ast(priority) as object };
+  // RouteHead = ident "for" NonemptyListOf<ident, ","> RoutePriority
+  static head(id: Node, _for: Node, actors: Node, priority: Node) {
+    return { id: id.sourceString, actors: actors.asIteration().children.map(a => a.sourceString),
+      ...Routes.ast(priority) as object };
   }
   // RoutePriority = "priority" integer RouteWhen?; RouteWhen = "when" Predicate
   static priority(_priority: Node, n: Node, when: Node) {
@@ -44,11 +48,20 @@ export class Routes {
     return { id: id.sourceString, ...text === undefined ? {} : { label: text },
       ...Routes.ast(place) as { place: string; from: number } };
   }
-  // RoutePlace = "at" ident RouteFrom; RouteFrom = "from" "watch" integer
+  // RoutePlace = "at" ident RouteFrom; RouteFrom = "from" "watch" integer | "from" RouteDay? "hour" integer
   static place(_at: Node, place: Node, from: Node) {
     return { place: place.sourceString, from: Routes.ast(from) as number };
   }
   static from(_from: Node, _watch: Node, n: Node) { return Number(n.sourceString); }
+  // An hour as the watch it begins on: a story's first day begins at eight in the morning, its watch 0.
+  static hour(_from: Node, day: Node, _hour: Node, n: Node): number {
+    const on = Number(/\d+/.exec(day.sourceString)?.[0] ?? 1), hour = Number(n.sourceString);
+    const watch = ((on - 1) * 24 + hour - 8) * 6;
+    if (hour > 23 || watch < 0) {
+      throw new Error(`No hour ${hour} on day ${on}: hours are 0 to 23, and a story's first day begins at 8`);
+    }
+    return watch;
+  }
   private static ast(node: Node): unknown { return (node as unknown as { ast(): unknown }).ast(); }
   static lower(module: Module, r: RouteSpec) {
     r.legs.forEach((leg, i) => {
@@ -56,18 +69,19 @@ export class Routes {
         throw new Error(`Route ${r.id}'s leg ${leg.id} begins at watch ${leg.from}, not after the leg before it`);
       }
     });
-    const pursuits = r.legs.map((leg, i) => Routes.pursuit(r, leg, r.legs[i + 1]));
+    const pursuits = r.legs.flatMap((leg, i) => r.actors.map(a => Routes.pursuit(r, a, leg, r.legs[i + 1])));
     (module.pursuits ??= []).push(...pursuits);
     SemanticLowering.route(module, r, pursuits);
   }
   // A leg as the pursuit an author had written for it: its window on the clock first, then the route's condition,
   // joined as the parser joins "a and b and c" (to the right), so that the two are one and the same.
-  private static pursuit(r: RouteSpec, leg: LegSpec, next: LegSpec | undefined): Pursuit {
+  private static pursuit(r: RouteSpec, actor: string, leg: LegSpec, next: LegSpec | undefined): Pursuit {
     const window = [Routes.watch('>=', leg.from), ...next ? [Routes.watch('<', next.from)] : []];
     const parts = [...window, ...r.when ? [r.when] : []];
     const when = parts.reduceRight((right, left) => ({ kind: 'and', left, right }));
-    return { id: `${r.id}_${leg.id}`, actor: r.actor, ...leg.label === undefined ? {} : { label: leg.label },
-      priority: r.priority, when, target: Routes.at(r.actor, leg.place) };
+    return { id: `${r.id}_${leg.id}${r.actors.length > 1 ? `_${actor}` : ''}`, actor,
+      ...leg.label === undefined ? {} : { label: leg.label }, priority: r.priority, when,
+      target: Routes.at(actor, leg.place) };
   }
   // PursuitAim = "the" "company" -- company: what a pursuit of the company seeks until its module is whole, anyone
   // anywhere (so a module read on its own, never joined, has it seek what already holds).

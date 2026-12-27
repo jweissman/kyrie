@@ -46,9 +46,9 @@ export class SemanticLowering {
     S.add(module, { input: { kind: 'route', spec: r },
       kind: 'route', name: r.id, words: r.legs.map(l => l.label ?? l.id).join(', then '),
       ...r.span ? { span: r.span } : {},
-      participants: [{ role: 'keeps it', id: r.actor }, ...r.legs.map(l => ({ role: `leg ${l.id}`, id: l.place }))],
+      participants: [...r.actors.map(id => ({ role: 'keeps it', id })), ...r.legs.map(l => ({ role: `leg ${l.id}`, id: l.place }))],
       phases: [{ id: 'before', said: 'not yet set out', holds: r.when ? S.all(before, r.when) : before },
-        ...r.legs.map((l, i) => ({ id: l.id, said: l.label ?? `at ${l.place}`, holds: pursuits[i]!.when })),
+        ...r.legs.map((l, i) => ({ id: l.id, said: l.label ?? `at ${l.place}`, holds: pursuits[i * r.actors.length]!.when })),
         ...r.when ? [{ id: 'stood_down', said: 'stood down', holds: S.not(r.when) }] : []],
       requires: r.when ? [r.when] : [], effects: [],
       lowered: { rules: [], pursuits: pursuits.map(p => p.id), objectives: [], entities: [] }, serves: [] });
