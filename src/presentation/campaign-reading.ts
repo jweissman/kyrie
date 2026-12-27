@@ -1,9 +1,11 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
-import { type Operator, WorldReads, EntityIndex } from 'kyr-lang';
+import { type Operator, WorldReads, EntityIndex, ModuleWriter } from 'kyr-lang';
 import { ReadoutReads } from '../campaign/readout-reads';
 import { Membership } from '../campaign/membership';
 import type { Creature } from '../creature';
 import { Roles } from '../ports/roles';
+import { FictionalTime } from '../time';
+import type { Screen } from './screen-types';
 
 // The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one
 // immutable value for as long as none of it changes, from which the rows, what is perceived and what is withheld are
@@ -102,6 +104,14 @@ export class CampaignReading {
     const began = !joined && !!first
       && EntityIndex.of(campaign.module.entities).byId.get(member)?.creatureId === first;
     return own ?? (began ? Membership.pronouns(world, company!) : undefined);
+  }
+  // When the company next must eat, and whether that is within the hour for having gone below: the hour had moved from
+  // eight in the evening to ten past one, and nothing said why (careful-reader-v3-13, P114; OR-12767).
+  static meal(world: CampaignView['world'], company: string, at: number, now: number):
+    Pick<Screen['expedition'], 'nextMeal' | 'mealAt' | 'hungryWork'> {
+    const sooner = at > now && at <= now + 6 && world.relates('hungryWork')
+      && world.test(ModuleWriter.call('hungryWork', company));
+    return { nextMeal: FictionalTime.clock(at), mealAt: at, ...sooner ? { hungryWork: true } : {} };
   }
   // Whether the campaign still stands as this reading read it (its world and parts the same): a reading kept past a
   // command (Commanded.projection) is read only while it does (ScreenModel.of).

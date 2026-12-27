@@ -129,7 +129,8 @@ export class PartyAside {
     const light: AsideFact[] = e.light || s.dark ? [{ id: 'light', label: 'Light', value: e.light ? Words.upper(e.light) : 'None',
       ...s.dark ? { pressing: true } : {} }] : [];
     const food: AsideFact = { id: 'food', label: 'Food', value: p.rations ? `${p.rations} ${p.rations === 1 ? 'ration' : 'rations'}`
-      : 'None', ...e.hungry ? { note: 'hungry' } : e.nextMeal ? { note: `next at ${e.nextMeal}` } : {},
+      : 'None', ...e.hungry ? { note: 'hungry' }
+      : e.nextMeal ? { note: `${e.hungryWork ? 'hungry work below, ' : ''}next at ${e.nextMeal}` } : {},
     ...e.hungry || !p.rations ? { pressing: true } : {} };
     return [...light, food, ...p.uncounted ? [] : [{ id: 'coin', label: 'Coin',
       value: `${p.coin} ${p.currency ?? 'coin'}` } as const]];
