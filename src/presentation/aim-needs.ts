@@ -1,5 +1,7 @@
+import { EntityIndex } from 'kyr-lang';
 import { AimAgain } from './aim-again';
 import { AimAnswer, type Answer } from './aim-answer';
+import { AimAside } from './aim-aside';
 import { AimCare } from './aim-care';
 import type { AimCase } from './aim-case';
 import { AimDemand } from './aim-demand';
@@ -17,6 +19,7 @@ import { CompanyLodging } from './company-lodging';
 import type { Promoted } from './glance-types';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
+import { SiteOutsides } from './site-outsides';
 import { WayPast } from './way-past';
 
 // What the company needs before its aim's way on, each a rule of the aim's order (AimOrder).
@@ -41,7 +44,13 @@ export class AimNeeds {
   // Hurt, a rest or a bed before what is not yet seen (AimHurt); chosen: read again once the lead has chosen its step.
   static hurt(c: AimCase, acts = c.acts, chosen?: true): Answer | undefined {
     return AimHurt.rested(c.campaign.playerActor, c.screen,
-      { acts, cands: c.cands, world: c.stand, ...chosen ? { chosen } : {} }, () => c.care().bed);
+      { acts, cands: c.cands, world: c.stand, sited: this.sited.bind(this, c), ...chosen ? { chosen } : {} },
+      () => c.care().bed);
+  }
+  // Whether the aim followed goes on to somewhere in a site.
+  private static sited(c: AimCase): boolean {
+    const to = AimAside.whither(c.campaign);
+    return !!to && !!SiteOutsides.siteOf(EntityIndex.of(c.campaign.module.entities).byId, to);
   }
   // A level earned, the night that takes it before the company sets out (AimGrown); never one that would take it past
   // the hour its aim waits for.

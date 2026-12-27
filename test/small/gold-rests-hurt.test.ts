@@ -250,6 +250,44 @@ describe('a company badly hurt, its aim held off', () => {
   }, 30000);
 });
 
+// Out of a site for a hurt, and on (OR-12462): from the forecourt of a barrow thorn's warrior was led out to the stair,
+// and from the stair, the forecourt being a room she had seen, straight in again, twice round, nothing said there.
+describe('the gold led out of a site for a hurt', () => {
+  const deep = workings.replace('  Company party', `
+  Place vault "the vault" is room within dig underground 1 down.
+  Passage arch "the arch" is path between mouth and vault.
+  Objective come when not been(party, vault) toward vault "Come to {vault}.".
+  Company party`);
+  const walked = async (...ways: string[]) => {
+    const t = (await Tiny.start(deep, { horizon: ['services', 'needs'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] })).follow('come');
+    for (const way of ['inn_door,t__inn', 'inn_door,t__yard', 'steps,t__stair', 'adit,t__mouth', ...ways]) {
+      await t.perform(`go(t__${way})`);
+    }
+    return t;
+  };
+  const low = (most: number) => Math.floor(most / 2) - 1;
+  it('leads out of its first room, and says why', async () => {
+    const t = Hurt.to(await walked(), low);
+    expect(t.gold.map(a => a.label)).toEqual(['Out to the stair under the stones']);
+    expect(t.glance.need).toContain(AimHurt.said);
+  }, 30000);
+  it('goes on to the bed from the page outside, saying why, and in again once mended', async () => {
+    const t = await walked('adit,t__stair'), led: string[] = [];
+    expect(t.gold.map(a => a.label)).toEqual(['Into the old workings']);
+    Hurt.to(t, low);
+    for (let n = 0; n < 6 && t.screen.party[0]!.hp < t.screen.party[0]!.maxHp; n++) {
+      expect(t.glance.need).toContain(AimHurt.said);
+      expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+      led.push(t.gold[0]!.label);
+      await t.perform(t.gold[0]!.for ?? t.gold[0]!.command!);
+    }
+    expect(led).toEqual(['Up to the yard', 'To the inn, for a bed', 'Talk to Branwen about a bed']);
+    await t.play('To the yard');
+    expect(t.gold.map(a => a.label)).toEqual(['Set out for the old workings']);
+  }, 30000);
+});
+
 // Come home hurt to one's own bed, it is the step there: the same warrior was led out of his loft again, twice over, by
 // the way he had come up.
 describe('the hurt in their own room', () => {
