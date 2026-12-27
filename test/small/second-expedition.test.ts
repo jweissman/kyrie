@@ -38,6 +38,18 @@ describe('the second expedition', () => {
     // Made sure (data/rules/passages.kyr's secured): gone down to from the town in one act (Descents; CI's walk).
     expect(T.holds(t, 'secured', 't__oak_ud_c')).toBe(true);
   });
+  // Met on the first trip and left lying, he had been said to be "not up" to the very company that had talked with him
+  // (OR-12171: three led lives of the three that came to him before they came to the keeper).
+  it('knows of a company come back that it has met him, and says what bringing him up is worth', async () => {
+    const t = await T.second();
+    await down(t); await go(t, 'oak_ud_d');
+    expect(T.told(t)).toMatch(/'Here,' says Swein Pendle/);
+    await go(t, 'oak_ud_c', 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green', 'oak_taproom');
+    expect(T.told(t)).toMatch(/'You are back, Wenna,' says Finnan\. 'Swein Pendle is still at the foot of the stair, then/);
+    expect(T.told(t)).toMatch(/Twenty coin if you bring him up/);
+    expect(T.told(t)).not.toMatch(/three days ago/);
+    expect(T.aims(t)).toContain('Get Swein Pendle up, and bring him out.');
+  });
   it('stands one of two, and the one not taken is closed where it is asked, saying why', async () => {
     for (const kit of ['hand', 'bless'] as const) {
       const t = await T.second({ hailed: true });
