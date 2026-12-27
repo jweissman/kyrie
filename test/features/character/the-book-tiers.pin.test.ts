@@ -30,11 +30,20 @@ describe('Character › A card in the book', () => {
     await t.play('Pack › Take the Masked Heart out of skills');
     expect(rows(t)).toContain('Pack › Set the Fool in skills');
   });
+  // A card with nothing to give there is offered in none: a card of Time had been in all five, and did nothing in any
+  // (OR-12415).
+  it('offers a card in no tier where it would do nothing', async () => {
+    const t = await bearer(['lesser_time', 'the_fool']);
+    expect(rows(t).filter(r => /Time/.test(r))).toEqual([]);
+    expect(rows(t)).toEqual(expect.arrayContaining(['skills', 'abilities', 'legend'].map(x => `Pack › Set the Fool in ${x}`)));
+    expect(rows(t).filter(r => /the Fool in (bonds|spells)/.test(r))).toEqual([]);
+  });
   it('in skills gives its skill, and in abilities its knack, for as long as it is set there', async () => {
     const t = await bearer();
     expect([holds(t, 'capable', 'party', 'deception'), holds(t, 'capable', 'party', 'climbing')]).toEqual([false, false]);
     await t.play('Pack › Set the Masked Heart in skills');
     await t.play('Pack › Set the Fool in abilities');
+    expect(t.journey.latest).toContain('Set there, the company has Climbing.');
     await t.play('Wait a while');
     expect([holds(t, 'capable', 'party', 'deception'), holds(t, 'capable', 'party', 'climbing')]).toEqual([true, true]);
     await t.play('Pack › Take the Masked Heart out of skills');

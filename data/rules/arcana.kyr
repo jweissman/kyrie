@@ -112,10 +112,17 @@ Module world_arcana "The arcana: cards that are charms" {
   Relation slotted(item, member, booktier). Relation setIn(group, itemkind, booktier).
   Query tierTaken(m: member, t: booktier) means slotted(?i, m, t).
   Query cardSet(i: item) means slotted(i, ?m, ?t).
+  // Offered only where the card does something: a skill or a knack of its own, its price held off or pledged where it has
+  // one, its name gone before where it has one. A card of Time had been offered in all five, took ten minutes and
+  // changed nothing in any (returner-v3-1, P180; OR-12415).
+  Relation pricing(booktier). Initially Assert pricing(tier_spells). Initially Assert pricing(tier_bonds).
+  Relation naming(booktier). Initially Assert naming(tier_legend).
+  Query cardBears(k: itemkind, t: booktier) means tierGives(k, t, ?a) or (blackCard(k) and pricing(t))
+    or (naming(t) and tierGives(k, tier_skills, ?b)).
   Action slot_card(actor: group, card: item, form: itemkind, bearer: member, tier: booktier) "Set {card} in {bearer}'s {tier}" {
-    Description "A card gives what its tier of the book is for: a skill in skills, a knack in abilities, its price held off in spells and effects, its second price made a name in legend, a pledge in bonds.".
+    Description "In skills or abilities a card lends one of its own. In spells and effects its price waits. In legend it makes you a name. In bonds it cannot be lost at cards.".
     Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
-      and itemKind(card, form) and arcanum(form) and not cardSet(card) and not tierTaken(bearer, tier).
+      and itemKind(card, form) and arcanum(form) and cardBears(form, tier) and not cardSet(card) and not tierTaken(bearer, tier).
     Time 1.
     On success { Assert slotted(card, bearer, tier). Assert setIn(actor, form, tier). }
     Result "{bearer} sets {card} in the book, among {tier}.".
@@ -138,7 +145,8 @@ Module world_arcana "The arcana: cards that are charms" {
   Initially Assert tierGives(aphrodite, tier_skills, persuasion). Initially Assert tierGives(aphrodite, tier_abilities, insight).
   Initially Assert tierGives(winter, tier_skills, woodcraft). Initially Assert tierGives(winter, tier_abilities, wayfinding).
   Initially Assert tierGives(the_fool, tier_skills, tumbling). Initially Assert tierGives(the_fool, tier_abilities, climbing).
-  Rule tier_gives when setIn(?c, ?k, ?t) and tierGives(?k, ?t, ?a) and not granted(?c, ?a) {
+  Rule tier_gives when setIn(?c, ?k, ?t) and tierGives(?k, ?t, ?a) and not granted(?c, ?a)
+    says "Set there, the company has {?a}." {
     Assert granted(?c, ?a). Assert tierGiven(?c, ?a).
   }
   Rule tier_taken_back when tierGiven(?c, ?a) and not tierSet(?c, ?a) {

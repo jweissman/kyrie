@@ -64,10 +64,10 @@ through the machinery beta leaves.
 | | Where it stands |
 |---|---|
 | What stopped an author (r5's seven gaps) | closed: a story, a generated chain and a new kind of place can be added in Kyr alone |
-| Trust | proved in structure: the clients agree, a command is whole or undone, and the nightly's walks and censuses look for a mark that breaks its promise. Not yet shown in play: the last two blind runs failed on the gold and on an aim's end, their rows closed since and the runs not played again |
+| Trust | proved in structure: the clients agree, a command is whole or undone, and the nightly's walks and censuses look for a mark that breaks its promise. Not yet shown in play: the last three blind runs failed, on the gold, on an aim's end, and on what the town and a cart said of a thing the player had changed; the rows are closed or being mended, and the runs not played again |
 | The first fifteen minutes with no P0, and no P1 that blocks | the gate reads none known; blind runs still meet new ones. Lives led by the page still walk back over their own ground, and six callings' first hours have been read as a listener hears them, the rest not. The iPad's hang is closed for now, on the owner's word |
 | Responsive play | a press is acknowledged in time; an ordinary act settles a little over its budget at a phone's size; a world made ahead opens at once; one drawn on the spot is far off its budget |
-| Played quality, by blind runs | open: three in a row above 60 of 100 are asked for, and none has been yet |
+| Played quality, by blind runs | open: three in a row above 60 of 100 are asked for, and none has been yet. The first blind second outing (27 December) failed with a wish to go on of 8 in 10, the highest yet: what the world gave back of the player's own acts moved them, and the people at home had too little to say of it |
 
 **Three directions lead the work** (the owner, 28 December; [DECISIONS.md](DECISIONS.md)):
 - **ten times the fights, and harder** (DR-397), read each night from led lives;

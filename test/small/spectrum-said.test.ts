@@ -162,6 +162,16 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     expect(ZxPlay.part(setting).map(l => l.text)).toEqual([setting.lines[0]!, setting.roll]);
     expect(ZxPlay.part({ ...setting, look: true })).toEqual([]);
   });
+  // An event told as the company came had been the answer, and brought into view with what the place is and what to do
+  // in it left above the box's head (the overturned cart, a man with an adze: returner-v3-1, P194; OR-12349).
+  it('reads a place first come to from its own first line, and one come back to from what has just happened', () => {
+    const told = [{ kind: 'setting', lines: ['A cart lies on its side.'], presence: [], held: [] },
+      { kind: 'happened', lines: [{ text: 'The man with the adze comes up with you.', kind: 'event' }] }];
+    const answer = (arrival: string) => ZxPlay.told({ state: {} } as ReaderApp,
+      { leaf: { glance: { arrival } }, question: { told } } as unknown as Frame).filter(l => l.now).map(l => l.text);
+    expect(answer('first')).toEqual(['A cart lies on its side.', 'The man with the adze comes up with you.']);
+    expect(answer('return')).toEqual(['The man with the adze comes up with you.']);
+  });
   // The engine had said why at each press ("You are hurt: rest before you go on", "To the choir: your aim's way, at a
   // risk"), drawn on the painted page and in the terminal and never in the Spectrum: the same presser was led round
   // three times over with no reason (OR-11883).
