@@ -26,6 +26,21 @@ describe('a journey to a town', () => {
   Passage lane "the lane" is path between edge and green taking 45 minutes.`);
     expect(await Road.gone(t)).toEqual([true, 't__green', ['Take the drove road to the wood\'s edge', 'Take the lane to the green']]);
   });
+  // From the river the stair under the fallen stones is nearer than the green: "Set out for Streamhold" had ended there,
+  // half an hour from it (OR-12525). A town that lies under the ground is come to there.
+  it('ends in the town, and never under it, but where the town itself lies there', async () => {
+    const t = await Road.start(`Place green "the green" is room within grove outdoors.
+  Place stair "the stair under the fallen stones" is room within grove underground 1 down.
+  Passage hole "the hole in the bank" is path between moor and stair taking 5 minutes.
+  Passage up "the stair" is path between stair and green taking 30 minutes.`);
+    expect((await Road.gone(t)).slice(0, 2)).toEqual([true, 't__green']);
+    const deep = await Tiny.start(`Place grove "Grovewatch" is settlement underground.
+  Place gate "the gate" is room within grove underground 1 down. Place hall "the hall" is room within grove underground 2 down.
+  Place moor "the moor" is room outdoors. Passage hole "the hole" is path between moor and gate taking 5 minutes.
+  Passage down "the stair" is path between gate and hall taking 30 minutes.
+  Company party "You" of 1 at moor. Goal false.`, { horizon: ['conflict'] });
+    expect((await Road.gone(deep)).slice(0, 2)).toEqual([true, 't__gate']);
+  });
   it('ends in what lies about it where no way is known further in', async () => {
     expect(await Road.gone(await Road.start(''))).toEqual([true, 't__edge', ['Take the drove road to the wood\'s edge']]);
   });

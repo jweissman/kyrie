@@ -421,12 +421,19 @@ export class KnownWays {
     return id === place || Spatial.ancestry(byId, id).some(e => e.id === place);
   }
   // Whether whoever stands in a place has come to another: it, or a place within it; and to a town only in the town
-  // itself, not in the woods or the works that lie about it, an hour from its market-place (OR-11594).
+  // itself, not in the woods or the works that lie about it, an hour from its market-place (OR-11594), nor under it:
+  // "Set out for Streamhold" had ended at the stair under the fallen stones, half an hour from its green (OR-12525).
   static comeTo(byId: Map<string, Entity>, id: string, place: string): boolean {
     const up = Spatial.ancestry(byId, id), at = up.findIndex(e => e.id === place);
-    return id === place || (at >= 0 && !(up[at]!.space?.kind === 'settlement' && up.slice(0, at).some(e => this.about(e))));
+    return id === place || (at >= 0 && !up.slice(0, at).some(e => this.about(e, up[at]!)));
   }
-  private static about(e: Entity): boolean { return e.space?.kind === 'site' || e.space?.kind === 'wilderness'; }
+  // Whether a place lies about a town, and is not of it: a site or wild country, or under the ground, where the town
+  // is not.
+  private static about(e: Entity, town: Entity): boolean {
+    return town.space?.kind === 'settlement' && (e.space?.kind === 'site' || e.space?.kind === 'wilderness'
+      || (this.below(e) && !this.below(town)));
+  }
+  private static below(e: Entity): boolean { return e.space?.shelter === 'underground'; }
   // The first place a tree settled that is a place or within it (see within; of a town, one of its own before any about
   // it: comeTo): each settled place's ancestry walked
   // once for the tree, not once for every place a journey is planned to (a screen plans to every lead, road, walk
@@ -437,11 +444,10 @@ export class KnownWays {
       const first = new Map<string, string>(), about = new Map<string, string>();
       for (const id of tree.order) {
         if (!first.has(id)) { first.set(id, id); }
-        let out = false;
-        for (const e of Spatial.ancestry(byId, id)) {
-          const to = out && e.space?.kind === 'settlement' ? about : first;
+        const up = Spatial.ancestry(byId, id);
+        for (const [i, e] of up.entries()) {
+          const to = e.space?.kind === 'settlement' && up.slice(0, i).some(x => this.about(x, e)) ? about : first;
           if (!to.has(e.id)) { to.set(e.id, id); }
-          out ||= this.about(e);
         }
       }
       for (const [town, id] of about) { if (!first.has(town)) { first.set(town, id); } }
