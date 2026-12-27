@@ -1,8 +1,8 @@
 import { PersonParts, type PersonPart } from 'kyr-lang';
-import table from '../../data/generation/tables/held.json';
+import table from '../../data/generation/scenes/held.json';
 
 interface Kind { said: string; gives: string; or: string[] }
-// What a description says someone has in hand or about them, as the catalog's kinds (data/generation/tables/held.json):
+// What a description says someone has in hand or about them, as the catalog's kinds (data/generation/scenes/held.json):
 // whoever is described with a thing has it (OR-12802: a woodcutter told of with a coil of rope on her shoulder and an
 // axe across her knees had fought with her fists, beside a gap that "needs climbing or a coil of rope"). A likeness
 // ("twisting it like a rope") has nothing in it, nor a name (the Lantern Company, a lantern-ranger), nor a thing the

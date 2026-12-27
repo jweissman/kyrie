@@ -15,7 +15,7 @@ import { Typography } from './typography';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences'; import { AimMet } from './aim-met';
-import { Spoken } from './spoken'; import { Hand } from './hand'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
+import { Spoken } from './spoken'; import { Hand } from './hand'; import { Acting } from '../narrative/acting'; import { PlayerView } from './player-view'; import { CampaignReading } from './campaign-reading'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Strangers } from './strangers'; import { Succession } from './succession'; import { Readings } from './readings'; import { WentBy } from './went-by'; import { RowsNamed } from './rows-named';
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
@@ -503,12 +503,19 @@ export class Narrator {
       ContestedOpening.holds(campaign));
     // Each speech its own paragraph, a speaker's turn three sentences, the rest owed (OR-2103: SpeechOwed).
     const { lines: out, owed } = this.spoken(campaign, turned, { ...event, informant, fight });
-    return { ...told.said ? { said: begun ? Narrator.begun(begun) : Hand.saying(campaign, event, told.said) } : {},
+    return { ...told.said ? { said: begun ? Narrator.begun(begun) : this.saying(campaign, event, told.said) } : {},
       lines: out, ...owed ? { owed } : {}, notes: noted.map(n => Noted.said(n)), ...noted.length ? { noted } : {},
       ...act ? { act } : {},
       tone: fight ? 'fight' : event.result === 'failure' ? 'fail' : 'act', ...feedback.taken?.length
         ? { aims: feedback.taken } : {}, ...feedback.fates?.after ? { down: feedback.fates.after } : {},
       ...Narration.placeFirst(true, out) ? {} : { struck: true } };
+  }
+  // The act as the page says it was done, by the words of the row it was chosen by: whoever did it for one who lies
+  // senseless is named (OR-12803); done to the one who plays, to them ("Aelric binds your wounds.").
+  private static saying(campaign: CampaignView, event: CampaignEvent, words: string): string {
+    const action = campaign.operator(event.action), by = Acting.did(campaign, event);
+    const who = by && action ? CampaignReading.player(campaign) : undefined;
+    return Hand.told(action, (who && PlayerView.yours(campaign, action!, who)) ?? Spoken.said(action, words), by);
   }
   // What stopped an activity is told among what happened, in its place, not first as the result as well: the wait's
   // last rule had been told before the rules written before it (A Winter in Carth's 3: the morning before the night
