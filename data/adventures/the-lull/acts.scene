@@ -6,7 +6,7 @@ CHAPTER ch_sixways: Sixways when at(party, ?p) and sixwaysRoom(?p) and not cameI
 *Everyone here lives by the Lull, a valley that opens one day in seven.*
 ---
 CHAPTER ch_first: The First Lullday when cameIn(party) and dayOne()
-*It is the holy day. It has been the holy day in this valley for fifty-seven years, which is four hundred of the world's, and nobody you meet here has done anything today that they did not mean to. The road you came in by will be there until midnight.*
+*It is the holy day. In this valley it has been the holy day for fifty-seven years, four hundred of the world's. Nobody you meet here has done anything today that they did not mean to. The road you came in by closes at midnight.*
 ---
 CHAPTER ch_second: The Second Lullday when dayTwo() and inLull(party) and not hesterDead(hester)
 *For the Lull it is the next morning. For you it is a week on, and you can see it in the way people look at you: the Lull-born notice a week on a face the way other people notice a haircut. The Long Table is being laid. The Weekday Club is on the broken bridge, talking low. The Working Day is the next Lullday.*

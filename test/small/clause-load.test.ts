@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { ClauseLoad } from '../../src/presentation/clause-load';
 import { ClauseCensus } from '../../scripts/clause-census';
+import { ScreenEconomy } from '../../src/presentation/screen-economy';
+import { Sentences } from '../../src/presentation/sentences';
 import kept from '../../ratchets.json';
 
 // What a sentence makes the reader carry (the owner, 14 November: empty words are an obstacle, and the long compound
@@ -27,5 +29,13 @@ describe('the clause load', () => {
   // they are cut; `bun -e` ClauseCensus.pages(10) lists them.
   it('crowds no more screens by one page than it did', () => {
     expect(ClauseCensus.pages(10).length).toBeLessThanOrEqual(kept['clause-load.pages'].value);
+  });
+  // The Lull's first page is a place and a chapter's opening at once, and the aim met by coming: eighteen clauses
+  // (OR-12585). The chapter leaves the valley its first sentence, and the two leave the aim its own.
+  it('leaves room on the Lull\'s first page for the valley, the day and the aim', async () => {
+    const said = async (file: string, by: string) => (await Bun.file(`data/adventures/the-lull/${file}.scene`).text())
+      .split(by)[1]!.split('*')[1]!;
+    const lines = [Sentences.first(await said('linger', '[id shoulder_first]')), await said('acts', 'CHAPTER ch_first:')];
+    expect(ScreenEconomy.clausesOf(lines)).toBeLessThanOrEqual(8);
   });
 });
