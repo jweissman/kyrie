@@ -17,7 +17,9 @@ import { SceneBudget } from './scene-budget';
 type Line = { id: string; text: string };
 // What a place newly lit is told by (LitPlace).
 export interface Lighting { here: string; module: Module; defs: Map<string, Observation>; traps: Map<string, boolean>;
-  recall: CompanyRecall; warns: (def: Observation) => boolean; contents: (at: { defs: Map<string, Observation>; told: (string | undefined)[] }) => Glance['contents'] }
+  recall: CompanyRecall; warns: (def: Observation) => boolean; contents: (at: { defs: Map<string, Observation>; told: (string | undefined)[] }) => Glance['contents'];
+  // Who is here, in their sentence, where the light has shown the company someone it had not seen.
+  who?: string }
 // lived: who the life is of, read whether or not its words are said (Lines.life is what is said).
 export interface Lines { sight?: Glance['sight']; life?: Glance['life']; contents?: Glance['contents']; changed: string[];
   pointed: Set<string>; lived?: string }
@@ -134,10 +136,12 @@ export class GlanceLines {
     return screen.observed.filter(o => traps.get(this.def(defs, o.id)?.about ?? '')).map(o => this.curl(FictionalTime.prose(o.text)));
   }
   // The reading a place newly lit is told by, where the act told lit it.
-  static lighting(campaign: CampaignView, screen: Screen, told?: { feedback: { lit?: true } }): Lighting | undefined {
+  static lighting(campaign: CampaignView, screen: Screen, told: { feedback: { lit?: true } } | undefined,
+    who?: string): Lighting | undefined {
     if (!told?.feedback.lit) { return undefined; }
+    const recall = CompanyRecall.of(campaign), shown = screen.people.some(p => !p.companion && !recall.sighted(p.id));
     return { here: screen.place.id, module: campaign.module, defs: CompanySenses.observations(campaign),
-      traps: CompanySenses.traps(campaign), recall: CompanyRecall.of(campaign),
+      traps: CompanySenses.traps(campaign), recall, ...who && shown ? { who } : {},
       warns: Keepers.warns.bind(Keepers, campaign),
       contents: this.contents.bind(this, campaign, screen) };
   }

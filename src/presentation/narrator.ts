@@ -125,7 +125,8 @@ export class Narrator {
     const { defs, shelter, known, kept, exchange } = this.came(campaign, screen, told, opening);
     // What has changed since the company was last here is told under that, not twice.
     const changed = known && told?.moved ? screen.fresh : [];
-    const echoed = new Set(LitPlace.told(GlanceLines.lighting(campaign, screen, told), exchange).map(l => l.text));
+    const who = told?.feedback.lit ? this.presence(screen).roll : undefined;
+    const echoed = new Set(LitPlace.told(GlanceLines.lighting(campaign, screen, told, who), exchange).map(l => l.text));
     // Nor is what it told again by another name, now that what it taught names it (a doorway seen from a tower, known
     // then for the ruin it is).
     const toldAs = new Set((told?.event.perceptions ?? [])
