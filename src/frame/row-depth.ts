@@ -169,8 +169,9 @@ export class RowDepth {
   }
   private static wanted(t: string): string | undefined {
     const led = DailyNeeds.parted(t), room = led ? this.width - led.tail.length : 0;
-    const head = led && this.intent(led.head, room);
-    return led && head && (head.length <= room ? `${head}${led.tail}` : led.alone);
+    if (!led?.alone) { return led?.head; }
+    const head = this.intent(led.head, room);
+    return head.length <= room ? `${head}${led.tail}` : led.alone;
   }
   // "South-east: open fields south-east of Brookfield" as "South-east: open fields": a bearing and what lies on it,
   // to its first phrase of place.
