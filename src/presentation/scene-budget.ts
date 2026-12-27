@@ -2,6 +2,7 @@ import type { Leaf, ExchangeLine } from './narrator';
 import type { CampaignEvent } from '../record';
 import type { Note } from './noted';
 import { Sentences } from './sentences';
+import { SpeechTurns } from './speech-turns';
 
 // What a scene tells at a glance, held to a budget (Mission 21: "a three-sentence initial narration budget, including
 // sensory detail, without enforcing repetitive writing formulas"; the M20 retrospective's measurement: a town's heart
@@ -62,9 +63,10 @@ export class SceneBudget {
     for (const l of split.filter(x => x.kind === 'standing' && x !== lead)) { SceneBudget.take(tally, l); }
     const told: (Budgeted['told'][number] & { group?: number })[] = [], held: { text: string; group?: number }[] = [];
     for (const l of split) {
-      const n = tally.keep.get(l.i) ?? 0, group = l.group === undefined ? {} : { group: l.group };
-      if (n > 0) { SceneBudget.join(told, { text: l.sentences.slice(0, n).join(' '), kind: l.kind, ...group }); }
-      if (n < l.sentences.length) { SceneBudget.join(held, { text: l.sentences.slice(n).join(' '), ...group }); }
+      const n = tally.keep.get(l.i) ?? 0, all = l.sentences.length;
+      const group = l.group === undefined ? {} : { group: l.group };
+      if (n > 0) { SceneBudget.join(told, { text: SpeechTurns.part(l.text, 0, n), kind: l.kind, ...group }); }
+      if (n < all) { SceneBudget.join(held, { text: SpeechTurns.part(l.text, n, all), ...group }); }
     }
     return { told: told.map(({ text, kind }) => ({ text, kind })), held: held.map(h => h.text), counted: tally.counted,
       always };

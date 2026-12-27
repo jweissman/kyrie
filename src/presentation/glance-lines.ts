@@ -1,5 +1,6 @@
 import { Words } from './words';
 import { Sentences } from './sentences';
+import { SpeechTurns } from './speech-turns';
 import type { CampaignView } from '../campaign-view';
 import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText, Senses, Delta,
   type WorldDelta } from 'kyr-lang';
@@ -90,7 +91,7 @@ export class GlanceLines {
     let room = SceneBudget.sentences - spent - (sight ? 1 : 0);
     const alive = life && (pressing || room > 0) ? life : undefined;
     room -= (alive ? 1 : 0) + (contents ? 1 : 0);
-    const seen = sight && room <= 0 ? { ...sight, text: this.sentences(sight.text)[0]! } : sight;
+    const seen = sight && room <= 0 ? { ...sight, text: SpeechTurns.part(sight.text, 0) } : sight;
     return { ...seen ? { sight: seen } : {}, ...alive ? { life: alive } : {}, ...contents ? { contents } : {} };
   }
   // Come back to, where the place, its life and what was heard on coming have had their three sentences (SceneBudget),
@@ -203,8 +204,8 @@ export class GlanceLines {
   // stands alone, in turn, as a detail noticed again (one that leans on the sentence before it, "Its pillars…", does
   // not), by how many times the company has seen the line as it came; so that every client recalls the same.
   static recalled(text: string, times: number): string {
-    const alone = this.sentences(text).filter((x, i) => i === 0 || !this.leaning.test(x));
-    return alone[Math.max(0, times - 1) % Math.max(1, alone.length)] ?? text;
+    const alone = this.sentences(text).flatMap((x, i) => i === 0 || !this.leaning.test(x) ? [i] : []);
+    return SpeechTurns.part(text, alone[Math.max(0, times - 1) % Math.max(1, alone.length)] ?? 0);
   }
   private static readonly leaning = new RegExp('^(It|Its|It’s|They|Them|Their|He|She|His|Her|This|That|These|Those|Here'
     + '|Beyond|Below|Above|Behind|Inside|Under|Over|Past|Then|And|But|Or|Each|One|Both)\\b');
@@ -225,9 +226,8 @@ export class GlanceLines {
   }
   // At most two sentences and fifty words: two that run longer are one; one sentence is never cut.
   static trim(text: string): string {
-    const [first, second] = this.sentences(text);
-    const two = second ? `${first} ${second}` : first!;
-    return second && two.split(/\s+/).length <= this.words ? two : first!;
+    const two = SpeechTurns.part(text, 0, 2);
+    return two.split(/\s+/).length <= this.words ? two : SpeechTurns.part(text, 0);
   }
   private static sentences(text: string): string[] { return Sentences.split(text); }
   // What is alive here, and with it someone who has an undertaking to give, known by their bearing before they are

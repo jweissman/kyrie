@@ -22,6 +22,15 @@ describe('speech in turns', () => {
     expect(SpeechMeasure.drawn('x'.repeat(40))).toBe(1);
     expect(SpeechMeasure.drawn(`${'word '.repeat(8)}word`)).toBe(2);
   });
+  // The loft of the Mint had opened "‘Dogs west first.", a quotation that never closed (returner-v3-1, P213: OR-12392).
+  it('closes a quotation that a glance cuts inside, and opens one it begins inside', () => {
+    const note = 'A note says, ‘Dogs west first. East shuts their gate.’ It is torn.';
+    expect(SpeechTurns.part(note, 0)).toBe('A note says, ‘Dogs west first.’');
+    expect(SpeechTurns.part(note, 1)).toBe('‘East shuts their gate.’');
+    expect(SpeechTurns.part(note, 0, 2)).toBe('A note says, ‘Dogs west first. East shuts their gate.’');
+    expect(SpeechTurns.part(note, 0, 3)).toBe(note);
+    expect(SpeechTurns.part('The burners’ fire is out. Nobody is here.', 0)).toBe('The burners’ fire is out.');
+  });
   it('cuts a speech before its fourth thing said, the narration between the words kept with its turn', () => {
     const said = '‘Have you been into the old woods?’ says Rudd, and looks at your boots. ‘Go up by the field path. '
       + 'Bring back woundwort. Keep away from the holly. Nobody goes there.’';

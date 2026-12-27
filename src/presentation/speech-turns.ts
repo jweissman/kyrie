@@ -58,6 +58,17 @@ export class SpeechTurns {
     const between = src.slice(after, from);
     return after && /^\s*[A-Z]/.test(between) && /[:,—–]\s*$/.test(between) ? after : from;
   }
+  // Some of a text's sentences, from one up to another, with the marks of a quotation the cut falls inside set again:
+  // "‘Dogs west first. East shuts their gate.’" cut at its first sentence had opened a quotation that never closed
+  // (returner-v3-1, P213: OR-12392).
+  static part(text: string, from: number, to = from + 1): string {
+    const parts = Sentences.split(text);
+    if (from <= 0 && to >= parts.length) { return text; }
+    const kept = parts.slice(Math.max(0, from), to).join(' '), start = text.indexOf(parts[Math.max(0, from)] ?? '');
+    const end = start + kept.length, said = this.spans(text).filter(s => s.quoted);
+    const opens = said.find(s => s.from < start && s.to >= start), shuts = said.find(s => s.from < end && s.to >= end);
+    return `${opens ? text.charAt(opens.from) : ''}${kept}${shuts ? text.charAt(shuts.to) : ''}`;
+  }
   // A line up to the first k sentences of one of its speeches, as a turn ending there would be drawn.
   private static upto(src: string, s: Span, parts: string[], k: number): string {
     return k === parts.length ? src.slice(0, s.to + 1)
