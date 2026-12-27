@@ -90,6 +90,6 @@ export class AimPlaces {
   // shepherd's boy after he came along, never his home, and no row led there for twenty acts (OR-11106).
   private static names(campaign: At['campaign'], def: Objective): Set<string> {
     const about = AimWords.promised(def) ? [] : Processes.of(campaign, def).about;
-    return new Set([...about, ...SupplySought.places(campaign, def)]);
+    return new Set([...about, ...SupplySought.places({ campaign }, def)]);
   }
 }
