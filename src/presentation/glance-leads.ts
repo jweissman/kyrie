@@ -15,6 +15,7 @@ import { LedWords } from './led-words';
 import { PlayerFrame } from './player-frame';
 import { Promotion } from './promotion';
 import { Readied } from './readied';
+import { Stranded } from './stranded';
 import { TalkWeight } from './talk-weight';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
@@ -38,7 +39,7 @@ export class GlanceLeads {
     // And what the company carries that someone in the town would buy, before it goes from there.
     'laden',
     // How they are said, and which of them on this page, in this order.
-    'worded', 'mapped', 'readied');
+    'worded', 'mapped', 'spared', 'readied');
   static of(page: GlancePage): Leads {
     return page.through(this.passes, { acts: Promotion.pick(page.rows.leadable, page.s) });
   }
@@ -101,6 +102,10 @@ export class GlanceLeads {
   // A row beyond the hex is the map's, led only as the aim's step, in gold to the map (DoableJourneys.beyond, OR-9840).
   static mapped(leads: Leads, { screen }: GlancePage): Leads {
     return { ...leads, acts: DoableJourneys.within(screen, leads.acts, true) };
+  }
+  // None first that could end the one who plays, with another beside it (Stranded.last).
+  static spared(leads: Leads, { screen, rows }: GlancePage): Leads {
+    return { ...leads, acts: Stranded.last(screen, leads.acts, rows.led) };
   }
   // Last, what makes the going safe before the going (Readied).
   static readied(leads: Leads, { rows }: GlancePage): Leads {

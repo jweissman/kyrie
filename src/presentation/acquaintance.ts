@@ -21,7 +21,7 @@ export class Acquaintance implements Acquainted {
   slight(band: string): boolean { return (DangerSense.there(this.campaign, band)?.danger ?? 'slight') === 'slight'; }
   where(who: string): string | undefined { return CompanyRecall.where(this.campaign, who); }
   met(who: string): boolean { return !!CompanyRecall.of(this.campaign).sawAt(who); }
-  held(): string | undefined { return AimAside.of(this.campaign, { place: { id: this.here } }, false)?.room; }
+  held(): string | undefined { return AimAside.keeper(this.campaign, { place: { id: this.here } })?.room; }
   // The site the aim goes into, or stands in, gone into already, with nothing more of it open from here (SiteRest).
   spent(): string | undefined {
     const lead = AimLeading.at(this.campaign, { place: { id: this.here } }), next = lead?.next[0];
@@ -43,6 +43,15 @@ export class Acquaintance implements Acquainted {
   way(to: string): { by?: string; journey: boolean } {
     const by = to === this.here ? undefined : WayPast.first(this.campaign, this.here, id => id === to);
     return { ...by ? { by } : {}, journey: Itineraries.destinations(this.campaign).some(d => d.id === to) };
+  }
+  // In the open alone: once within, the aim goes on. Led up from the undercroft for one at the landing, a warrior had
+  // not come to the vault a room off. Nor where something else holds the aim there, which the page says (AimMeanwhile).
+  away(by: string): boolean {
+    const { shelter = '' } = this.places.get(this.here)?.space ?? {};
+    const lead = AimLeading.at(this.campaign, { place: { id: this.here } });
+    const on = lead && AimLeading.along(this.campaign, lead, this.here)[0];
+    return !!on && !['indoors', 'underground'].includes(shelter) && on !== by
+      && !AimAside.otherwise(this.campaign, this.here);
   }
   private get campaign() { return this.now.campaign; }
   private get places() { return EntityIndex.of(this.campaign.module.entities).byId; }

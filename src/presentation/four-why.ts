@@ -32,8 +32,9 @@ export class FourWhys {
         + `the four held ${c.held.map(h => `${h.choice} (${h.duty})`).join(', ')}`)];
   }
   // What the aim followed wants more hands for, and by which act on offer: the record's own words, for an author.
-  private static asked({ by, what, why, hand }: Recourse): string {
+  private static asked({ by, what, why, hand, dear }: Recourse): string {
     return `> the aim's ${by} ${what} [${why}] ${hand ? `ask ${hand.who}, at ${hand.at}${hand.act ? `: ${hand.act}` : ''}`
+      : dear ? `${dear.who}, at ${dear.at}, asks ${dear.hire} coin, more than there is`
       : 'nobody known of to ask along'}`;
   }
   private static line(r: RowWhy): string {

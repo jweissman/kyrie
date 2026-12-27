@@ -57,8 +57,8 @@ export interface CampaignState {
   resume?: SetAside;
 }
 // Aims set aside, the latest last; and of each that waited then on more than the company was, where that was reckoned
-// from and how many the company were (AimAgain).
-export interface Waited { from: string; hands: number }
+// from, how many the company were, and whether whoever would go along asked more than they had (AimAgain).
+export interface Waited { from: string; hands: number; dear?: true }
 export interface SetAside { aside?: string[]; waited?: Record<string, Waited> }
 export interface CampaignSave {
   actionFormat?: 'schemas';

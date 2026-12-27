@@ -1,7 +1,7 @@
 import type { CampaignView } from '../campaign-view';
-import type { Candidate } from './promotion';
-import type { Why } from './glance-types';
-import type { Screen } from './screen-types';
+import { Promotion, type Candidate } from './promotion';
+import type { Promoted, Why } from './glance-types';
+import type { ExitRow, Screen } from './screen-types';
 import { KnownWays } from './known-ways';
 import { Guarded } from './guarded';
 import { Marks } from './marks';
@@ -42,6 +42,26 @@ export class Stranded {
       return !asked && (drop.lurks || !this.leaves(campaign, drop.destination.id, screen.place.id))
         ? { ...c, held: true } : c;
     });
+  }
+  // The four, none of them first that goes by a snare whose worst could end the one who plays as they stand, where one
+  // is beside it that does not, or another way stands open here (cands): at four hit points, in the runs under a town,
+  // a1's ranger had the culvert's bad air (1 to 4) for the first of his rows, the nest and the cellar after it, and
+  // died of it (OR-12516). Never what is done at the snare to be rid of it, which goes nowhere: only the row that asks
+  // as a trap (Marks) goes over it.
+  static last({ exits, party }: Screen, acts: Promoted[], cands: readonly Candidate[]): Promoted[] {
+    const you = party[0], ends = new Map(exits.filter(e => !!you && (e.worst ?? 0) >= you.hp).map(e => [e.id, e]));
+    const risks = ends.size ? acts.filter(a => a.marks.some(m => m.kind === 'trap')
+      && this.first(ends.get(a.exit ?? ''), a, party)) : [];
+    if (!risks.length || !risks.includes(acts[0]!)) { return acts; }
+    const rest = acts.filter(a => !risks.includes(a));
+    const way = rest.length ? undefined : cands.find(c => !!c.exit && !c.barred && !c.held && !ends.has(c.exit)
+      && !c.marks.some(m => !!m.ask));
+    return [...way ? [Promotion.ledFor(way, way.whys[0] ?? 'way')] : rest, ...risks];
+  }
+  // Whether that row sends the one who plays over it first: it names nobody else of the company.
+  private static first(exit: ExitRow | undefined, row: Pick<Candidate, 'command'>, party: Screen['party']): boolean {
+    const who = new Set(Object.values(exit?.acts.find(a => a.command === row.command)?.binds ?? {}));
+    return !!exit && !party.slice(1).some(m => who.has(m.ref ?? m.id));
   }
   // The acts that would draw another band out onto a company with one at hand already.
   static calling(screen: Pick<Screen, 'people'>): ReadonlySet<string | undefined> {

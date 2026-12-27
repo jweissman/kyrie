@@ -214,11 +214,13 @@ export class WaysLed {
   // (OR-7700). Nor where the page's step is to take up another aim, or one again (AimMeanwhile, AimAgain): that alone.
   // Nor where it says, as a need, that the aim waits: told at the stones that the burned men were beyond her, and to
   // look for hands at home, s0's cleric had the way back in to them gold, and went in and out nine times (OR-12503).
-  static aimed({ campaign, screen, reading: r, helped }: GlancePage, continuance?: View['continuance']):
+  // Whatever the page leads to meanwhile (a stop of the aim's, held): with the way home gold, for hands enough to face
+  // a she-bear, the way in to her was gold beside it (OR-12516).
+  static aimed({ campaign, screen, reading: r, helped, leads: { stop } }: GlancePage, continuance?: View['continuance']):
     Pick<View, 'aimed' | 'following' | 'lead' | 'continuance'> {
     const byId = EntityIndex.of(campaign.module.entities).byId, lead = AimLeading.at(campaign, screen);
     const turning = !!continuance && 'witness' in continuance && continuance.witness.startsWith('follow:');
-    const waits = continuance?.kind === 'frontier' && !!continuance.need;
+    const waits = !!continuance?.need && (continuance.kind === 'frontier' || !!stop?.held);
     const following = helped || turning || waits ? [] : AimStride.past(screen, continuance, this.going({ screen, r, byId }, r.named, 'toward'));
     const aimed = [...new Set([...following, ...this.going({ screen, r, byId }, r.held, 'held')])];
     return { aimed, ...following.length ? { following } : {}, ...lead ? { lead } : {},

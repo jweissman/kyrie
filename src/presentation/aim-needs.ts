@@ -17,6 +17,7 @@ import { Laden } from './laden';
 import { CompanyLight } from './company-light';
 import { CompanyLodging } from './company-lodging';
 import type { Promoted } from './glance-types';
+import { HandsSought } from './hands-sought';
 import { LightSought } from './light-sought';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
@@ -90,7 +91,7 @@ export class AimNeeds {
   // stays; with nothing but the bare ways on, the way toward the nearest town, where the notice or the next true lead
   // is (the coordinator's call on OR-411: not to and fro outside; see AimInstead.besides).
   static aside(c: AimCase): Answer | undefined {
-    return c.at.aside ? AimInstead.grown(c, AimInstead.said(c, c.at.aside)) : undefined;
+    return HandsSought.step(c) ?? (c.at.aside ? AimInstead.grown(c, AimInstead.said(c, c.at.aside)) : undefined);
   }
   // In the dark with nothing to see by and nothing to light, no way on into the dark is the aim's step: the way toward
   // the nearest light is (OR-590: on c3 the aim's gold had gone on from room to room under the town, the candle out).

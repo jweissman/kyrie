@@ -69,9 +69,11 @@ describe('who is to be asked along for an aim', () => {
     const t = await begun(), was = t.glance.recourse!;
     await t.perform('t__ring');
     expect(t.glance.recourse).toBe(was);
-    // The purse short of his price: nobody is known of to be asked, and the fight is no less beyond them.
+    // The purse short of his price: nobody is to be asked, he is still said, with his price, and the fight is no less
+    // beyond them (OR-12516).
     t.journey.coin(3);
-    expect(t.look().glance.recourse).toEqual({ of: 't__slay', by: 'band', what: 't__troll', why: 'beyond' });
+    expect(t.look().glance.recourse).toEqual({ of: 't__slay', by: 'band', what: 't__troll', why: 'beyond',
+      dear: { who: 't__hob', at: 't__green', hire: 4 } });
     t.journey.coin(4);
     expect(t.look().glance.recourse).toEqual(was);
     await t.perform('t__offend');

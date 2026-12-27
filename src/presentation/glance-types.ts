@@ -244,7 +244,8 @@ export interface Glance {
   // what cold play and an author's diagnostics read; no client draws it.
   why?: FourWhy;
   // What stands in the way of the aim followed that more of the company would get past, who is to be asked along for it
-  // and by what act on offer (the runtime's one record, Recourses, OR-8751): what the gold, the need, what stands
+  // and by what act on offer, or who would go for more than the company has (the runtime's one record, Recourses,
+  // OR-8751): what the gold, the need, what stands
   // beside the aim and the reasons above are each made from, given as it is to every client.
   recourse?: Recourse;
   // How the scene's rail of lenses is drawn at rest (OR-1084, the owner, 26 November: "fade the lenses rail in the
