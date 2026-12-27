@@ -10277,6 +10277,156 @@
    "station": "middling",
    "face": 33,
    "callings": "youth lad son brother nephew apprentice acolyte novice clerk page student pupil servant groom copyist scribe reader messenger footman porter printer farmer shepherd deacon curate digger researcher convert fiddler scholar man"
+  },
+  "sitting-apollo": {
+   "form": "portrait",
+   "shows": "young man with red-gold curls and a wreath of laurel, in a white shirt, an ochre mantle pinned at the shoulder and a red skirt of cloth, seated, looking off to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "high",
+   "face": 34,
+   "callings": "poet laureate singer musician harper lutenist actor player tragedian dancer performer entertainer archer champion athlete wrestler runner oracle augur seer model priest acolyte celebrant votary artist sculptor"
+  },
+  "sitting-ariadne": {
+   "form": "portrait",
+   "shows": "young woman with dark hair in a gold ribbon, in a grey-green gown with a broad ochre sash and white sleeves, standing, a ball of red wool in her hand and its thread in the other, looking down at it",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 36,
+   "callings": "spinner weaver dyer knitter embroiderer lacemaker needleworker seamstress mercer wool-merchant wool-woman silk-gatherer guide pathfinder delver mapmaker cartographer navigator daughter sister bride betrothed sweetheart princess abandoned lover priestess"
+  },
+  "sitting-beatrice": {
+   "form": "portrait",
+   "shows": "young woman with dark hair under a long white veil, in a red bodice and skirt with olive sleeves, standing, one hand over the other, looking up",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 33,
+   "callings": "bride betrothed wife novice nun postulant deaconess lay-sister acolyte votary almoner pilgrim penitent saint contemplative theologian cantor singer chorister lady gentlewoman noblewoman niece daughter sister muse guide mourner princess"
+  },
+  "sitting-child": {
+   "form": "portrait",
+   "shows": "small girl with red-brown curls and freckles in a white kerchief, a brown bodice and patched blue sleeves, seated, a loop of ribbon in her hands, looking up",
+   "era": "early",
+   "sex": "woman",
+   "age": "child",
+   "station": "labouring",
+   "face": 37,
+   "callings": "child girl lass daughter sister niece granddaughter ward orphan foundling goose-girl gooseherd urchin pupil gleaner scullion runner twin"
+  },
+  "sitting-circe": {
+   "form": "portrait",
+   "shows": "dark-haired woman with a gold earring, in a dark blue gown with rose sleeves, seated, a shallow brass cup in her hand, looking down past it",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "high",
+   "face": 36,
+   "callings": "enchantress sorceress witch wizard magus diviner oracle sibyl soothsayer alchemist apothecary poisoner herbalist herb-wife healer physician vintner cupbearer hostess innkeeper lady noblewoman countess courtesan mistress priestess queen spell-merchant charm-seller"
+  },
+  "sitting-duke": {
+   "form": "portrait",
+   "shows": "man with swept auburn hair and a pointed beard greying at the chin, in a white collar, a black velvet doublet with red sleeves and gold braid and a gold chain, standing, his gloves in his hand, looking off to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "high",
+   "face": 30,
+   "callings": "duke count viscount lord baron marquis nobleman noble prince regent governor castellan ambassador envoy chancellor treasurer marshal admiral commander captain knight courtier aristocrat patron collector landowner magnate banker shipowner alderman mayor"
+  },
+  "sitting-elegist": {
+   "form": "portrait",
+   "shows": "brown-skinned woman with dark curls under a blue headcloth, in a plum bodice mended at the shoulder and a grey-green skirt, seated in a chair, a hand on her stick, looking down to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "labouring",
+   "face": 38,
+   "callings": "elegist mourner keener widow storyteller singer poet chronicler layer-out sexton gravedigger wise-woman midwife nurse healer herb-wife herbwife aunt mother grandmother goodwife neighbour neighbor woman witness ferrywoman ferry-keeper keeper pilgrim beekeeper farmer weaver laundress salter"
+  },
+  "sitting-king": {
+   "form": "portrait",
+   "shows": "grey-bearded man in a gold crown, a red mantle collared in ermine and a dark brown doublet, seated, his hands on his knees, looking off to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "old",
+   "station": "high",
+   "face": 32,
+   "callings": "king monarch sovereign emperor overlord"
+  },
+  "sitting-narcissus": {
+   "form": "portrait",
+   "shows": "young man with dark curls in a white shirt with a gold hem, a grey-green cloak and a red-brown skirt of cloth, seated, a round brass mirror in his hand, looking down into it",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "middling",
+   "face": 38,
+   "callings": "model actor player dancer suitor lover sweetheart barber perfumer mirror-maker glassmaker glassblower goldsmith jeweller jeweler aristocrat dandy libertine heir gambler page diviner convalescent artist painter sculptor poet"
+  },
+  "sitting-orpheus": {
+   "form": "portrait",
+   "shows": "young man with dark curls and a short beard, in a grey-blue tunic with rust sleeves, seated, a small harp in his hands, looking down at it",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "middling",
+   "face": 37,
+   "callings": "harper musician minstrel bard singer lutenist troubadour poet fiddler piper entertainer performer player instrument-maker luthier storyteller mourner widower wanderer pilgrim cantor chorister songwriter"
+  },
+  "sitting-penelope": {
+   "form": "portrait",
+   "shows": "dark-haired woman in a white headcloth, a dark red bodice and skirt and olive sleeves, seated, drawing a thread from the cloth on her knee, looking down at it",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "middling",
+   "face": 38,
+   "callings": "weaver seamstress needlewoman needleworker embroiderer dressmaker mender tailor clothier draper lacemaker spinner sail-maker sailmaker net-maker ropemaker quilter housewife goodwife wife mother widow innkeeper hostess housekeeper mistress steward neighbour neighbor woman"
+  },
+  "sitting-prince": {
+   "form": "portrait",
+   "shows": "young brown-skinned man with black curls in a plumed black hat, a blue doublet panelled in gold and a gold chain, standing, a hand at his belt, looking off to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "high",
+   "face": 34,
+   "callings": "prince heir lord noble nobleman aristocrat courtier knight squire gentleman envoy ambassador emissary diplomat captain cavalier duellist swashbuckler fencing-master adventurer shipowner officer ensign suitor bridegroom count marquis"
+  },
+  "sitting-prospero": {
+   "form": "portrait",
+   "shows": "old man with a long white beard in a dark cap, a plum mantle lined in rust and a dark gown, seated, a hand on a closed book, looking off to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "old",
+   "station": "learned",
+   "face": 35,
+   "callings": "magus wizard sorcerer mage conjurer enchanter astrologer alchemist hermeticist esotericist kabbalist necromancer scholar sage bookseller librarian bibliophile archivist antiquary philosopher theologian magister professor tutor exile duke abbot chancellor advisor counsellor"
+  },
+  "sitting-psyche": {
+   "form": "portrait",
+   "shows": "young woman with dark curls pinned up, in a white blouse, a grey bodice and a rose shawl and skirt, standing, a small white moth on her raised finger, looking at it",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 35,
+   "callings": "naturalist gardener florist beekeeper silk-gatherer moth-keeper dreamer oneiromancer medium mystic fortune-teller seer dancer actress model bride betrothed sweetheart wife lover daughter sister novice apprentice maid maiden woman"
+  },
+  "sitting-satirist": {
+   "form": "portrait",
+   "shows": "weathered man with a short grizzled beard in a red cap and a patched drab tunic with blue sleeves, standing, a hand at his coat, looking up with half a smile",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "labouring",
+   "face": 32,
+   "callings": "satirist jester fool clown comedian balladeer ballad-singer pamphleteer playwright storyteller fixer informant gossip busker beggar vagabond vagrant tinker pedlar peddler rag-man ragman ferryman boatman carter hedger poacher cobbler labourer laborer sailor fisherman prompter showman puppeteer"
   }
  }
 }

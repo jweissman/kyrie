@@ -15,10 +15,10 @@ const ask = (role: string, more: Partial<Sought> = {}) =>
   Sitters.of({ role, sex: 'man', folk: 'human', key: `one ${role}`, ...more });
 describe('a sitter for whoever they fit', () => {
   it('has every sitter looked at, with a sex, an age and callings, served in both sizes and cut out', () => {
-    expect(ids.length).toBe(42);
+    expect(ids.length).toBe(57);
     for (const id of ids) {
       const s = Likeness.sitter(id)!;
-      expect([id, s.sex, s.age].join(' ')).toMatch(/^sitting-\w+ (?:man|woman) (?:young|adult|old)$/);
+      expect([id, s.sex, s.age].join(' ')).toMatch(/^sitting-\w+ (?:man|woman) (?:child|young|adult|old)$/);
       expect(Sitters.callings[id]!.size, id).toBeGreaterThan(4);
       for (const at of [id, `large/${id}`, `cut/${id}`]) { expect(existsSync(`web/reader/paintings/${at}.webp`), at).toBe(true); }
     }
@@ -61,6 +61,14 @@ describe('a sitter for whoever they fit', () => {
     // None shared with a child a country away; and nobody grown is given one.
     expect(Likeness.sitter(wat({ held: taken }))!.age).toBe('young');
     expect(Likeness.sitter(Likeness.of({ role: 'a young smith', sex: 'man', key: 'smith' })!)!.age).toBe('young');
+  });
+  // The first of the sitters who is one: a girl of eight on a green, and never a maid whose years nothing says.
+  it('is the child for a girl whose years are said, and for nobody else', () => {
+    expect(ask('a girl of eight with a goose under her arm', { sex: 'woman' })).toBe('sitting-child');
+    const others = ['a goose-girl', 'a girl of fifteen', 'the scullion', 'a daughter of the house', 'the mother of a girl of eight'];
+    for (const role of others) {
+      for (let i = 0; i < 20; i++) { expect(ask(role, { sex: 'woman', key: `${role} ${i}` }), role).not.toBe('sitting-child'); }
+    }
   });
   it('hangs for one person of a country, and for nobody a country away while the world holds them', () => {
     const taken = new Set<string>();

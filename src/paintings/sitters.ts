@@ -26,7 +26,8 @@ export class Sitters {
       .filter(f => f.rank >= 0);
     if (!fit.length) { return undefined; }
     const years = LikenessWords.years(at) ?? this.kin(called), parent = LikenessWords.parent(at);
-    return fit.filter(f => this.aged(Likeness.sitter(f.id)!.age as Years, years, parent)
+    const small = LikenessWords.small(at);
+    return fit.filter(f => this.aged(Likeness.sitter(f.id)!.age as Years, years, parent, small)
       && LikenessWords.shows(at, Likeness.sittings[f.id]!.shows))
       .map(f => ({ ...f, far: f.rank + Likeness.hash(`${at.key}:${f.id}`) / 2 ** 32 }))
       .sort((a, b) => a.far - b.far)[0]?.id;
@@ -49,8 +50,10 @@ export class Sitters {
   private static kin(called: readonly string[]): Years | undefined {
     return called.map(w => Likeness.kin[w] ? Likeness.ages[w] as Years | undefined : undefined).find(Boolean);
   }
-  // Whether a sitter's years are theirs: as said, where they are said; a parent never a young one; a child nobody's.
-  private static aged(sitter: Years, said: Years | undefined, parent: boolean): boolean {
+  // Whether a sitter's years are theirs: as said, where they are said; a parent never a young one; and the child a
+  // small child's alone, never somebody's whose years nothing says nor a girl of fifteen's.
+  private static aged(sitter: Years, said: Years | undefined, parent: boolean, small: boolean): boolean {
+    if (sitter === 'child') { return small && !parent; }
     if (parent) { return sitter !== 'young' && (said !== 'old' || sitter === 'old'); }
     return !said || sitter === said;
   }
