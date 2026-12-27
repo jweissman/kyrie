@@ -2,8 +2,7 @@ import { Glob } from 'bun';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { SceneNames } from '../packages/kyr-lang/src/scene-names';
-import { SceneScript } from '../packages/kyr-lang/src/scene-script';
+import { SceneNames, SceneScript } from 'kyr-lang';
 import { AdventureLed } from './support/adventure-led';
 
 // What a company led by the page alone is given to do in an adventure, from its road in to whoever answers for how it
