@@ -26,11 +26,8 @@ import { RegionIds } from '../region-ids';
 // same story's next part (asking Bask for the key, then going down for the rats): never a rumour that happened to
 // arise as it ended.
 export class Undertakings {
-  // The aims held (Processes.held), as their authors declared them: each asker gets its own list.
-  static held(campaign: CampaignView): Objective[] {
-    const held = new Set(Processes.held(campaign).map(p => p.id));
-    return (campaign.module.objectives ?? []).filter(o => held.has(o.id));
-  }
+  // The aims held, as their authors declared them (Processes.aims): each asker gets its own list.
+  static held(campaign: CampaignView): Objective[] { return [...Processes.aims(campaign)]; }
   // What the aim followed waits on; nothing, where none is followed.
   static waits(campaign: CampaignView): ProcessWaits {
     const def = this.followed(campaign);
