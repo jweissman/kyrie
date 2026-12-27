@@ -6,6 +6,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { ModuleWriter, type World } from 'kyr-lang';
 import { BeforeRooms } from './support/before-rooms';
 import { AsMeant } from './support/as-meant';
+import { Glanced } from './support/glanced';
 import { RunnerFind } from './support/runner-find';
 
 // The fifth cold play of the golden route (mission-22/cold/cold-5-report.md, the elf mage from Gatesend) and the
@@ -55,8 +56,11 @@ describe('Gatesend, after the fifth cold play', () => {
     let s = paid;
     for (const line of lines(5, 88).slice(77)) { const x = await AsMeant.ask(run.r, line); if (!('error' in x)) { s = x; } }
     expect(text(s)).toContain('The steward says you are put out of the house');
-    // Its 35: a second word with the cook had printed nothing at all.
-    expect(text(await run.ask('talk_to(region__s4_manor_cook)'))).toContain('Well?');
+    // Its 35: a second word with the cook had printed nothing at all. (Asked as the page's own press asks it: the
+    // runner calls her row by the box, a thing to do since the last word with her, and gives it at a press: OR-12411.)
+    await Glanced.of(run.journey.session).perform('talk_to(region__s4_manor_cook)');
+    expect(run.journey.session.campaign.history.at(-1)!.voiced?.map(v => v.text)).toEqual(
+      expect.arrayContaining([expect.stringMatching(/Well\?/)]));
     expect(text(await run.ask('region__s4_manor_cook_amends'))).toContain('The front door is open');
     const front = await run.ask('go(region__s4_manor_kdoor,region__s4_manor_front)');
     expect(labels(front)).toContain('To the great hall');

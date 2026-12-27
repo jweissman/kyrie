@@ -8,15 +8,17 @@ import type { Candidate } from './promotion';
 //   urgent:      what will not wait: a danger, a warning, an answer owed, the dark, someone down;
 //   purpose:     the aim followed's next honest step (the gold row's);
 //   need:        what feeds a hungry company or gives a worn one its sleep, and its own bed in its own room (DR-415);
-//   word:        whoever, met before, has something new for the company, until they are spoken to (Anew; OR-12411);
+//   word:        whoever, met before, has something new for the company, until they are spoken to (Anew; OR-12411),
+//                where no mark is drawn for it, after the acts one is drawn on (see Obligations.yields);
 //   opportunity: the best of what the Atlas marks here, or a way about the place;
 //   relevance:   anything else with a reason, where places are left.
 // Each duty is one row: the keeper's; one for each urgent subject; one of the purpose; one of the need; one of the
 // word; one of the opportunity. A duty the four do not hold takes the place of the last row owed less; where every
 // place is held by a row owed as much or more, the duty is not met and is said as a conflict (see Conflict), never
 // silently buried. Pure.
-// One row as obligations weigh it: its candidate, its reasons, its best, and whether its row bears an Atlas mark.
-export interface Weighed { c: Candidate; whys: Why[]; best: Why; marked: boolean }
+// One row as obligations weigh it: its candidate, its reasons, its best, whether its row bears an Atlas mark, and
+// whether one is drawn on it (not where it only goes somewhere not yet been).
+export interface Weighed { c: Candidate; whys: Why[]; best: Why; marked: boolean; drawn?: boolean }
 
 export class Obligations {
   static readonly order: readonly Duty[] = ['keeper', 'urgent', 'purpose', 'need', 'word',
@@ -78,15 +80,31 @@ export class Obligations {
         ? ranked.find(r => !r.c.together && !this.idle(r) && this.duty(r, down) === d && this.free(r, out))
         : this.free(x, out) ? x : undefined;
       if (!y) { continue; }
-      if (out.length < at.all && d !== 'opportunity'
-        && (d !== 'keeper' || out.length + 1 < at.all || !this.held(ranked, out))) {
+      const before = d === 'keeper' ? ranked : ranked.filter(r => this.yields(y, r));
+      if (out.length < at.all && d !== 'opportunity' && (out.length + 1 < at.all || !this.held(before, out))) {
         out = [...out, y]; continue;
       }
       const victim = d === 'keeper' ? this.yielding(out, down)
-        : [...out].reverse().find(o => !o.c.together && this.rank(this.duty(o, down)) > this.rank(d));
+        : [...out].reverse().find(o => !o.c.together && !this.yields(y, o)
+          && this.rank(this.duty(o, down)) > this.rank(d));
       if (victim) { out = out.map(o => o === victim ? y : o); }
     }
     return { four: out, conflict: this.unmet(duties, out, at) };
+  }
+  // Whether something new to say gives way to a row: said with no mark, to an act the page draws one on (the owner, 1
+  // December: marked acts are preferred for the four; your cousin's word on Streamhold's green had put the dues-receipt
+  // off it for ten turns of the warrior's walk) and to the player's own held aim; never to a way for no more than being
+  // untaken, which nothing is drawn on, nor to a plain act. With a mark of its own it is one of the marked (OR-12411).
+  private static yields(x: Weighed, to: Weighed): boolean {
+    return this.duty(x) === 'word' && !x.drawn && (!!to.drawn || to.whys.includes('held'));
+  }
+  // The four with something new to say that yields so standing after every row it yields to and before the rest, for a
+  // later step that puts the last out (the aim's gold come back: AimContinuity). first: what stands before any mark.
+  static said<T extends Weighed>(four: T[], first: (x: T) => boolean): T[] {
+    const word = four.find(x => this.duty(x) === 'word' && !x.drawn);
+    if (!word) { return four; }
+    const rest = four.filter(x => x !== word), to = rest.findLastIndex(x => first(x) || !!x.drawn) + 1;
+    return [...rest.slice(0, to), word, ...rest.slice(to)];
   }
   // The row whom the place is about takes the place of (the lead's ruling, 3 December, beside the owner's of 1 December
   // that marked acts are preferred for the four): the way owed least, a place to go; else the unmarked row owed least;

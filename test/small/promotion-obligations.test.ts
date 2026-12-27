@@ -44,6 +44,14 @@ describe('the four, by obligation', () => {
     const led = Promotion.pick([...talks, ...busy(), aim, wat], at);
     expect(led.map(p => p.choice)).toContain('wat');
     expect(led.find(p => p.choice === 'wat')!.aspects).toEqual([]);
+    // Said with no mark, it gives way to an act the page draws one on, and to an aim held (DR-054), first among the
+    // rest; with a mark of its own it is one of the marked.
+    const receipt = cand('receipt', 'act', ['own', 'asked'], { subject: 'receipt' });
+    const lit = [...talks, receipt, aim], bare = cand('nan', 'talk', ['anew'], { subject: 'nan' });
+    expect(four([...lit, wat])).toEqual(expect.not.arrayContaining(['wat']));
+    expect(four([...lit, wat])).toContain('receipt');
+    expect(four([...talks, aim, cand('weir', 'way', ['held'], { exit: 'weir' }), wat])).not.toContain('wat');
+    expect(four([talks[0]!, aim, cand('door', 'way', ['unvisited'], { exit: 'door' }), bare])).toContain('nan');
     // None is owed them for a question that was always there to ask.
     expect(four([...talks, ...busy(), aim, cand('wat', 'talk', ['asked'], { subject: 'wat' })])).not.toContain('wat');
   });

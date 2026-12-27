@@ -20,7 +20,8 @@ describe('the Hall, after the music box', () => {
     await AsMeant.play(r, lines.slice(0, 76));
     said(await r.ask(JSON.stringify({ act: 'region__s4_manor_cook_ratsdone' })));
     await AsMeant.play(r, lines.slice(77, 88));
-    said(await r.ask(JSON.stringify({ act: 'talk_to(region__s4_manor_cook)' })));
+    // Turned to as it was meant: she is led to for the box now, a thing to do since she was last spoken to (OR-12411).
+    said(await AsMeant.ask(r, JSON.stringify({ act: 'talk_to(region__s4_manor_cook)' })));
     expect(text(said(await r.ask(JSON.stringify({ act: 'region__s4_manor_cook_amends' }))))).toContain('The front door is open');
     said(await r.ask(JSON.stringify({ act: 'go(region__s4_manor_kdoor,region__s4_manor_front)' })));
     const hall = said(await r.ask(JSON.stringify({ act: 'go(region__s4_manor_door,region__s4_manor_hall)' })));

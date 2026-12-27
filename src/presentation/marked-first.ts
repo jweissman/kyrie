@@ -4,7 +4,8 @@ import type { Candidate, Situation } from './promotion';
 import type { Aspect, Why } from './glance-types';
 
 // all: every reason a row is drawn by, so that a way bears who is perceived along it.
-interface Stood { c: Candidate; all: Why[] }
+// best: the reason it is led for, which is something new to say of whoever is owed a place for that (Obligations).
+interface Stood { c: Candidate; all: Why[]; best?: Why }
 // all: how many the four are; fill: the four of a pool, as Promotion fills them; here: whether a row is of what is here
 // to be done.
 export interface Filled<T> { s: Situation; lone: boolean; all: number; here(x: T): boolean;
@@ -25,12 +26,16 @@ export class MarkedFirst {
   static borne(xs: readonly Stood[]): number { return xs.filter(x => this.bears(x)).length; }
   // Whether a mark is drawn on it.
   private static lit(x: Stood): boolean { return this.aspects(x).some(a => Emphasis.lights.includes(a)); }
+  // Both, as obligations weigh a row (Weighed).
+  static read(x: Stood): { marked: boolean; drawn: boolean } { return { marked: this.bears(x), drawn: this.lit(x) }; }
+  // Something new to say is of what is here to be done, though a place is owed to it after (Obligations.yields).
+  private static here<T extends Stood>(x: T, at: Filled<T>): boolean { return at.here(x) || x.best === 'anew'; }
   static of<T extends Stood>(led: T[], ranked: readonly T[], at: Filled<T>): T[] {
     let out = led;
     if (out.length < at.all) { return out; }
-    for (const m of ranked.filter(x => at.here(x) && this.lit(x))) {
+    for (const m of ranked.filter(x => this.here(x, at) && this.lit(x))) {
       if (out.some(x => x.c.choice === m.c.choice)) { continue; }
-      const plain = out.filter(x => at.here(x) && !this.aspects(x).length).reverse();
+      const plain = out.filter(x => this.here(x, at) && !this.aspects(x).length).reverse();
       const u = plain.find(p => at.fill(out.map(x => x === p ? m : x), at.s, at.lone).length === at.all);
       out = out.map(x => x === u ? m : x);
     }

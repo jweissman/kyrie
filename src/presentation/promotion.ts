@@ -72,7 +72,7 @@ export interface Situation { threat: boolean; warned: boolean; dark: boolean; se
 // at most one for each subject
 // (a danger may take two and the way back), two ways, and one of the place's own acts. Pure and deterministic.
 // A candidate as it is weighed: every reason it is drawn by (all), those it may be led with for (whys), the best.
-interface Fit { c: Candidate; all: Why[]; whys: Why[]; best: Why; marked: boolean }
+interface Fit { c: Candidate; all: Why[]; whys: Why[]; best: Why; marked: boolean; drawn: boolean }
 // An act within an opener, by the reasons it is for (Promoted.inside).
 type Within = NonNullable<Promoted['inside']>[number] & { whys: Why[] };
 // What the four have taken so far: ways, the place's own acts, talks (plates), rows past one of a choice's ways
@@ -122,7 +122,7 @@ export class Promotion {
     // led with in Explore, a companion there, and no companion on its row): all, the reasons it is drawn by.
     const eligible = cands.filter(c => !c.barred && !c.held && !c.spent).map(c => ({ c, all: this.allowed(c, s) }))
       .map(x => ({ ...x, whys: x.all.filter(w => w !== 'companion' || !this.way(x.c) || x.c.whys.includes('entry')) }))
-      .filter(x => x.whys.length).map(x => ({ ...x, best: this.best(x.whys), marked: MarkedFirst.bears(x) }));
+      .filter(x => x.whys.length).map(x => ({ ...x, best: this.best(x.whys), ...MarkedFirst.read(x) }));
     // A risk of the place's own (skittles) is led with only when there is nothing else.
     const choices = new Set(eligible.map(x => x.c.choice));
     const fit = eligible.filter(x => !(x.c.own && x.c.risk && x.best === 'own' && choices.size > 1));
@@ -135,7 +135,7 @@ export class Promotion {
   // The ways led with for no more than someone perceived along them (see fits), for a plain act's place.
   private static along(cands: Candidate[], s: Situation): Fit[] {
     return cands.filter(c => !c.barred && !c.held && !c.spent && this.way(c)).map(c => ({ c, all: this.allowed(c, s) }))
-      .filter(x => x.all.includes('companion')).map(x => ({ ...x, whys: x.all, best: 'companion', marked: true }));
+      .filter(x => x.all.includes('companion')).map(x => ({ ...x, whys: x.all, best: 'companion', marked: true, drawn: true }));
   }
   // Someone to talk to is led with as well, two at most, and they take none of the three places (after the notice at
   // Millholm the three job-givers had taken them all, and only the map was led: M19-24); four in all, never padded
@@ -227,8 +227,8 @@ export class Promotion {
   // Then what is owed a place before any score (see Obligations): whom the place is about, what will not wait, the
   // aim's step, the best of what is marked, each where the four had left it out, in place of a row owed less.
   private static obliged(out: Fit[], fit: Fit[], s: Situation): Fit[] {
-    return Obligations.meet(out, fit, { all: this.all, down: !!s.down }).four.map((x, i) => ({ x, i }))
-      .sort((a, b) => this.weight(a.x) - this.weight(b.x) || a.i - b.i).map(o => o.x);
+    return Obligations.said(Obligations.meet(out, fit, { all: this.all, down: !!s.down }).four.map((x, i) => ({ x, i }))
+      .sort((a, b) => this.weight(a.x) - this.weight(b.x) || a.i - b.i).map(o => o.x), x => !this.weight(x));
   }
   // Why the four are the four (FourWhys), for the glance to carry.
   static readonly why: (...a: Parameters<typeof FourWhys.of>) => FourWhy = (...a) => FourWhys.of(...a);

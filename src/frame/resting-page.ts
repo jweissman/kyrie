@@ -3,6 +3,7 @@ import type { Frame } from '../creation/protocol';
 import type { Offered } from '../presentation/offer';
 import { Attending } from '../presentation/attending';
 import { Doable } from '../presentation/doable';
+import { Emphasis } from '../presentation/emphasis';
 import { Obligations } from '../presentation/obligations';
 import { PerkAsked } from '../presentation/perk-asked';
 import { DoableJourneys } from '../presentation/doable-journeys';
@@ -71,6 +72,17 @@ export class RestingPage {
       const primary = this.frame.leaf.glance?.offer?.primary ?? [], n = primary.findIndex(o => o.whys?.includes('anew'));
       return n < 0 || PerkAsked.told(this.frame.screen, primary) ? undefined : this.led[n]?.[0];
     });
+  }
+  // Whether a row gives its place before the word does: never the word, nor, where no mark is drawn for the word, a row
+  // one is drawn on (Obligations.yields).
+  before(c: Choice): boolean {
+    const { word } = this;
+    return c !== word && !(word && !this.drawn(word) && this.drawn(c));
+  }
+  // Whether the page draws a mark on it, a colour or somebody who might join.
+  private drawn(c: Choice): boolean {
+    return (PlaceMarks.of(this.menu, [c])[c.id] ?? []).some(l => l.witnesses.some(w =>
+      w.aspects.some(a => Emphasis.lights.includes(a))));
   }
   // The first of what the engine offers because it will not wait (Obligations.urgent: an answer owed, a favour with its
   // hours). An arm with eight hours to be saved had led the page in the dark, and once a torch was lit gave its row to
