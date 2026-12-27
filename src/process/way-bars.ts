@@ -18,10 +18,26 @@ export class WayBars {
       ? w.related('blocksWhen').filter(b => w.test(ModuleWriter.call('state', b.args[0]!, b.args[1]!)))
         .map(b => b.args[0]!) : []));
   }
-  // Whether an act would set something in a state that blocks its way (a wall built back up across the stair).
+  // Whether an act would set something in a state that blocks its way (a wall built back up across the stair), and
+  // not a step nearer to open than it stands: a gate's rusted pawl oiled, the wheel still to be turned (OR-12566).
   static bars({ world: w }: At, action: Operator): boolean {
     return w.relates('blocksWhen') && (action.success ?? []).some(c => c.kind === 'assert' && c.call?.name === 'state'
-      && w.test(ModuleWriter.call('blocksWhen', ...c.call.args)));
+      && w.test(ModuleWriter.call('blocksWhen', ...c.call.args)) && !this.nearer(w, c.call.args[0]!, c.call.args[1]!));
+  }
+  private static nearer(w: World, thing: string, state: string): boolean {
+    const now = w.one('state', thing);
+    return !!now && this.toOpen(w, thing, state) < this.toOpen(w, thing, now);
+  }
+  // How many changes of a thing, one after another, bring it from a state to one that blocks no way; endless by none.
+  private static toOpen(w: World, thing: string, state: string): number {
+    const steps = w.related('changeOf').filter(r => r.args[1] === thing)
+      .map(({ args: [how] }) => [w.one('changeFrom', how!), w.one('changeTo', how!)] as const);
+    const far = new Map([[state, 0]]);
+    for (const [at, n] of far) {
+      if (!w.test(ModuleWriter.call('blocksWhen', thing, at))) { return n; }
+      for (const [from, to] of steps) { if (from === at && to && !far.has(to)) { far.set(to, n + 1); } }
+    }
+    return Infinity;
   }
   // A thing on a way from one place to the next, in a state that blocks it (the speaking door, sealed).
   static thing(at: At, from: string, to: string): string | undefined {

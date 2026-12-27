@@ -16,6 +16,7 @@ import { Words } from './words';
 import { type FrameRows, PlayerFrame } from './player-frame';
 import type { Screen } from './screen-types';
 import { AimLeading } from './aim-lead';
+import { AimWaits } from './aim-waits';
 import { Acts, Processes } from '../process';
 
 // What the aim followed waits on lies in a site the company has come to and found shut to it: every way in it knows
@@ -101,6 +102,8 @@ export class AimMeans {
   // Nan sells one, and led to neither (OR-11549, OR-11723).
   static opener(campaign: CampaignView, stand: Stand, lead: AimLead, there: (at: Stand) => AimLead): AimLead {
     if (!Shut.barring(campaign)) { return lead; }
+    const again = SiteRest.reopened({ campaign }, stand.here, lead, this.goal(campaign));
+    if (again) { return { aim: lead.aim, source: 'toward', next: [again] }; }
     const bar = this.barred(campaign, stand, lead, there), short = bar && Shut.short(campaign, bar), f = short?.found;
     if (!bar || !short || this.undone(campaign, bar)) { return lead; }
     if (f) { return { aim: lead.aim, source: 'means', next: [f.waits ?? f.teller ?? f.item] }; }
@@ -110,6 +113,11 @@ export class AimMeans {
     // Nobody known sells it: what shuts the way on is said all the same, from every room of its site (OR-12554).
     return sold ? { aim: lead.aim, source: 'means', next: [sold.seller], kinds: [sold.kind], bar }
       : lead.source === 'here' && bar.at !== stand.here ? { ...lead, bar } : lead;
+  }
+  // The place itself the aim goes to: never one where somebody is wanted, or a day waited for.
+  private static goal(campaign: CampaignView): string | undefined {
+    const def = Undertakings.followed(campaign);
+    return def && !AimWaits.dated(campaign, def) ? Processes.of(campaign, def).target?.actionAt : undefined;
   }
   // Whether a bar the company stands at has had all done to it that can be, and is one it has nothing to open.
   static spent(campaign: CampaignView, bar: { thing: string; at: string }): boolean {
@@ -130,7 +138,7 @@ export class AimMeans {
     if (lead.source === 'barred') { return { thing: lead.next[0]!, at: stand.here }; }
     // Here, or toward the site it names whole, with nothing else of that left to see: what shuts the way on to the rest
     // of it, stood before (OR-12181).
-    const stuck = SiteRest.stuck({ campaign }, stand.here, lead);
+    const stuck = SiteRest.stuck({ campaign }, stand.here, lead, this.goal(campaign));
     if (stuck) { return stuck; }
     const to = lead.source === 'means' ? undefined
       : lead.next.map(id => CompanyRecall.where(campaign, id) ?? id).find(id => id !== stand.here);
