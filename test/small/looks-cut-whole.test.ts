@@ -35,4 +35,9 @@ it('recalls a place by a sentence that stands alone', () => {
   expect(of(`${altar} Offerings of salt lie before it. ${roof}`)).toEqual([altar, roof, altar]);
   expect(of(`${altar} The town climbs behind it.`)).toEqual([altar, altar, altar]);
   expect(of(`${altar} A well stands there with a bucket beside it.`)[1]).toBe('A well stands there with a bucket beside it.');
+  // Nor by one that leans on the first by any other word: "Walkways run between them a hand above the surface", of
+  // pillars the page had not told of (six second outings, 27 December: OR-12528).
+  const pillars = 'A forest of pillars stands in the water.', head = 'On one walkway lies a bronze head off a staff.';
+  expect(of(`${pillars} Walkways run between them a hand above the surface. ${head}`)).toEqual([pillars, head, pillars]);
+  expect(of(`${pillars} Oak props hold its roof every few paces.`)).toEqual([pillars, pillars, pillars]);
 });

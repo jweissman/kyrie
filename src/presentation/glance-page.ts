@@ -43,7 +43,7 @@ export class GlancePage {
   get recall(): CompanyRecall { return this.once('recall', () => CompanyRecall.of(this.campaign)); }
   get arrival(): Arrival {
     return !this.told ? 'opening' : !this.told.moved ? 'stay'
-      : this.recall.been(this.here) || this.telling.known ? 'return' : 'first';
+      : this.recall.knew(this.here) || this.telling.known ? 'return' : 'first';
   }
   get lines(): ReturnType<typeof GlanceLines.of> {
     return this.once('lines', () => GlanceLines.of(this.campaign, this.screen, { ...this.telling,
