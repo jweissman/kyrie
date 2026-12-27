@@ -84,6 +84,9 @@ export class ActConsequences {
   // A way opened that the company saw open, by what is seen of it or of what barred it as it is now (an observation
   // about either, perceived as the act was told: "Where the arch was bricked there is a doorway"), is covered by those
   // words. Read as the act's perceptions are settled, and set on it (Campaign.execute).
+  // Before what is seen of a thing, the Event that says how it came to be so (happened): a switch set off at the pole's
+  // end is told by its going off, on nothing. "The hidden switch is spent" is what lies there after, unseen in the
+  // dark, and the record had named it: a change told, and read as told by nothing drawn.
   static perceived<P extends { id: string }>(event: { consequences?: ActConsequence[]; perceptions?: P[] },
     perceptions: P[] | undefined, module: Module): void {
     if (!perceptions) { return; }
@@ -106,6 +109,9 @@ export class ActConsequences {
       }
       // A Thing's new state can speak for itself. A coincident observation about the same
       // object is no witness unless it describes precisely the state the action produced.
+      const said = c.kind === 'changed' ? this.happened(module, heard, [c.thing])
+        : c.kind === 'opened' ? this.happened(module, heard, [c.way, ...c.through ?? []]) : undefined;
+      if (said) { return this.covered(c, `rule:${said}`); }
       if (c.kind === 'changed') {
         const state = module.observations?.find(o => heard.has(o.id) && o.about === c.thing
           && o.when?.kind === 'call' && o.when.name === 'state'
@@ -115,6 +121,16 @@ export class ActConsequences {
       const seen = c.kind === 'opened' ? [c.way, ...c.through ?? []].map(x => about.get(x)).find(x => x) : undefined;
       return seen ? this.covered(c, `observation:${seen}`) : c;
     });
+  }
+  // The Event heard that tells one of these come to its state, and nothing more (its own receipt apart): what it is
+  // now, the only one it could have been heard of.
+  private static happened(module: Module, heard: ReadonlyMap<string, string>, things: string[]): string | undefined {
+    const rule = (module.rules ?? []).find(({ id, say, when }) => {
+      const once = when.kind === 'and' && when.right.kind === 'not' && when.right.value.kind === 'call'
+        && when.right.value.name === 'receipt', of = once ? when.left : when;
+      return !!say && heard.has(id) && of.kind === 'call' && of.name === 'state' && things.includes(of.args[0]!);
+    });
+    return rule && heard.get(rule.id);
   }
   // Who a rule's instance was heard of (rule@who,where).
   private static bound(id: string): string[] { return id.split('@')[1]?.split(',') ?? []; }

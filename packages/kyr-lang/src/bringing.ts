@@ -25,7 +25,9 @@ export class Bringing {
         + '(Bring wolves to party)');
     }
     if (!module.relations.some(r => r.name === this.relation)) {
-      module.relations.push({ name: this.relation, types: ['entity', 'entity'], exclusive: false });
+      // Private, as every relation a lowering makes: taken off as they come, often an act later than the words that
+      // brought them, it told the player nothing and had no line to its name (a mage's hook-claw, over a music box).
+      module.relations.push({ name: this.relation, types: ['entity', 'entity'], exclusive: false, private: true });
     }
     if (rules.some(r => r.id === this.rule)) { return; }
     const brought = this.call(this.relation, '?who', '?to');
