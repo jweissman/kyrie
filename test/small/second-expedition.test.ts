@@ -144,7 +144,7 @@ describe('the second expedition', () => {
     expect(T.told(t)).toMatch(/did not come back,' says Swein Pendle\. 'When my leg mends, I go down with you/);
     expect(T.holds(t, 'knows', 'party', 't__oak_sw_story1')).toBe(true);
   });
-  // His sister sat there as he was brought in, and the page said nothing of her (a blind player, 27 December: OR-12613).
+  // His sister sat there as he was brought in, and the page said nothing of her (a blind player: OR-12613).
   it('shows the hurt man met by his sister, once', async () => {
     const t = await T.pendles(), met = /Juliana takes Swein's face in both hands\./;
     await down(t); await go(t, 'oak_ud_d');

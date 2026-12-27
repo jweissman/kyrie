@@ -36,14 +36,15 @@ export class IntentCatalogue {
     relationships: ['recruit', 'send_off', 'part_ways', 'pet', 'lead', 'hold_here', 'call_on', 'send_for', 'send_back'],
     conflict: ['attack', 'assail', 'face_down', 'try_art', 'office_at', 'dare', 'lie_still', 'risk'],
     reflection: ['wait', 'watch_sky', 'wait_hour', 'wait_watch', 'wait_for_dark', 'wait_for_light', 'rest', 'rest_unfed', 'camp',
-      'take_lodging', 'take_lodging_guest', 'take_lodging_on_word', 'sleep_own_room', 'take_healing', 'take_raising', 'take_restoration', 'take_feat_rest',
+      'take_lodging', 'take_lodging_guest', 'take_lodging_on_word', 'take_lodging_owed', 'sleep_own_room', 'take_healing', 'take_raising', 'take_restoration',
+      'take_feat_rest',
       'have_hurts_seen'],
     organization: ['raise_room', 'buy_goods', 'buy_item', 'sell', 'sell_valuable', 'sell_ware', 'change_thing_paying',
       'change_thing_spending', 'take_leave', 'guild_enrol', 'settle_bed'],
   };
   // Capabilities, not labels: schemas that only vary the thing acted on collapse to one.
   static readonly distinct: Record<string, string> = { take_lodging_guest: 'take_lodging',
-    take_lodging_on_word: 'take_lodging', settle_bed: 'take_lodging', light_item: 'light',
+    take_lodging_on_word: 'take_lodging', take_lodging_owed: 'take_lodging', settle_bed: 'take_lodging', light_item: 'light',
     light_lamp: 'light', change_thing_paying: 'change_thing', change_thing_spending: 'change_thing',
     appraise_beyond: 'appraise', wait_hour: 'wait', wait_watch: 'wait', rest_unfed: 'rest', sell_ware: 'sell',
     sell_valuable: 'sell', buy_item: 'buy_goods', haggle_wares: 'haggle', wait_for_dark: 'wait', wait_for_light: 'wait',

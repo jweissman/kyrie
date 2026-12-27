@@ -258,6 +258,8 @@ describe('an aim that has come to a stop', () => {
   // A hand of cards played in the room with whoever the aim is toward had left "Nothing at Aiden's house bears on your
   // aim now" to be said from the stair, of an aim that was to ask Aiden for work (the blind returner of 27 December,
   // P193 to P196; OR-12607).
+});
+describe('an aim at a table of cards', () => {
   it('is no stop that a hand of cards was played there, whose page has its own moves alone', async () => {
     const t = (await Tiny.start(town.replace('  Company party', `  Relation told(group). Entity hand: thing "the cards".
   Topic work with clerk "Ask {clerk} about work" when not told(party) once { Says "'None,' says {clerk}.".

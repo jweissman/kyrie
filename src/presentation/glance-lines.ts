@@ -205,8 +205,8 @@ export class GlanceLines {
   // not; nor "Offerings of salt lie before it", which had stood with no altar told of: OR-12609), by how many times the
   // company has seen the line as it came; so that every client recalls the same.
   static recalled(text: string, times: number): string {
-    const leans = (x: string) => this.leaning.test(x) || this.beside.test(x);
-    const alone = this.sentences(text).flatMap((x, i) => i === 0 || !leans(x) ? [i] : []);
+    const alone = this.sentences(text)
+      .flatMap((x, i) => i === 0 || !this.leaning.test(x) && !this.beside.test(x) ? [i] : []);
     return SpeechTurns.part(text, alone[Math.max(0, times - 1) % Math.max(1, alone.length)] ?? 0);
   }
   private static readonly leaning = new RegExp('^(It|Its|It’s|They|Them|Their|He|She|His|Her|This|That|These|Those|Here'

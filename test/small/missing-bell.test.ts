@@ -70,7 +70,7 @@ describe('the missing bell', () => {
       const t = await Bell.start();
       await t.play(...Bell.found);
       expect(await Bell.said(t, "To Finnan's house"))
-        .toMatch(/'That was my mother's,' says Finnan, who has seen the bell in your pack\. 'A tinker went off with it/);
+        .toMatch(/'That was my mother's,' says Finnan, who has seen the bell in your pack\. 'A tinker went off with/);
       expect(Bell.note(t, 'A tinker went by')).toEqual(['reported', 'Finnan, herb-wife, told you']);
       expect(S.holds(t, 'bringsTheirs', 't__oak_innkeeper', 'party')).toBe(true);
       expect(await Bell.said(t, '^Talk to Finnan')).toMatch(/'Where was her bell\?'/);

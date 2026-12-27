@@ -25,8 +25,8 @@ it('ends no creature\'s looks on a word that waits for the next', () => {
   expect(cut.filter(l => waits.test(l))).toEqual([]);
   expect([cut.length > 120, cut.filter(l => /\bmarsh\b/.test(l))]).toEqual([true, []]);
 });
-// Nor is a place recalled by a sentence set by a thing it does not name: come back to, the shrine had said only "Offerings
-// of salt lie before it" and the landing "The town climbs behind it" (a blind player, 27 December: OR-12609).
+// Nor is a place recalled by a sentence set by a thing it does not name: come back to, the shrine had said only
+// "Offerings of salt lie before it", the landing "The town climbs behind it" (a blind player, 27 December: OR-12609).
 it('recalls a place by a sentence that stands alone', () => {
   const of = (text: string) => [1, 2, 3].map(n => GlanceLines.recalled(text, n));
   const altar = 'A slab of old stone: the altar of Nodens.', roof = 'The thatch lets rain in, and a bucket stands under the drip.';
