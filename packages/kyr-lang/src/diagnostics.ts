@@ -13,9 +13,11 @@ export class Diagnostics {
     // The call it is wrong in, where the files write it as it is said; else the name alone, which had put a guard's
     // `at(ann, site)` at the first line of another file that says "site" (OR-11863), and told its author that a rule's
     // parameter has the name, which is no trouble to a name that is only used.
-    const call = /^Invalid argument \w+ in (\w+\([^()]*\))/.exec(message)?.[1];
-    const here = (call && this.line(authored, new RegExp(this.escape(call))))
-      || names.map(n => this.locate(authored, n)).find(Boolean);
+    // So a call no one declares, and whatever a refusal begins by naming: both had been refused with no place at all
+    // once the module was installed (OR-1843).
+    const call = /^(?:Invalid argument \w+ in|Unknown function or arity:) (\w+\([^()]*\))/.exec(message)?.[1];
+    const here = (call && this.line(authored, new RegExp(this.escape(call).replaceAll(', ', ',\\s*'))))
+      || [...names, ...this.about(message)].map(n => this.locate(authored, n)).find(Boolean);
     const also = names.flatMap(n => [this.collide(shared, n, !call), this.twice(authored, n)])
       .filter((x): x is string => !!x);
     // A name that collides is seldom the only one: every other is said with it, so that one load finds them all.
@@ -57,6 +59,11 @@ export class Diagnostics {
       if (m) { return m[1]!.split(/,\s*/).map(n => n.trim()).filter(Boolean); }
     }
     return [];
+  }
+  // What a refusal begins by naming: "Rule word_old teaches …", "seen is noticed by …".
+  private static about(message: string): string[] {
+    const m = new RegExp(`^(?:(?:${this.declares}|Observation) )?(\\w+)(?: is| teaches| speaks| cannot|:) `).exec(message);
+    return m ? [m[1]!] : [];
   }
   // Where the author declares a name, or else first uses it.
   private static locate(files: SourceFile[], name: string): string | undefined {

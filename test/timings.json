@@ -1812,6 +1812,7 @@
     "test/small/likeness-pip.test.ts": 223,
     "test/small/likenesses.test.ts": 716,
     "test/small/line-kinds-apart.test.ts": 474,
+    "test/small/lint-target.test.ts": 120,
     "test/small/list-tool.test.ts": 263,
     "test/small/lizardfolk-home.test.ts": 2206,
     "test/small/long-cell-draw.test.ts": 1058,

@@ -32,6 +32,7 @@ import { RegionElements } from '../world/region-elements';
 import { SpeechLint } from './speech-lint';
 import { CoverageLint } from './coverage-lint';
 import { AdventureSpecLint } from './adventure-spec-lint';
+import { LintTarget } from './lint-target';
 
 // An error fails the lint; a warning fails it in recommended content; advice is for the author to look at, and fails
 // nothing (a rule that may be meant: see CampaignLint.anchors).
@@ -236,7 +237,7 @@ export class KyrLint {
     }
     return results;
   }
-  static readonly usage = ['kyrie lint [<file>...] [--errors] [--verbose]   the files named (campaigns; templates, .kyrt), or everything',
+  static readonly usage = ['kyrie lint [<file>...] [--errors] [--verbose]   the files named (campaigns; an adventure, or a file of it; templates, .kyrt), or everything',
     'kyrie lint --world <seed>...                     generated worlds drawn from their seeds',
     'kyrie lint --inventory | --exports               what the corpus declares; every module\'s exports and roles'].join('\n');
   static async main(args: string[]): Promise<number> {
@@ -248,8 +249,10 @@ export class KyrLint {
     // Errors only, for an author who wants to know whether it loads and plays (the Book of Faces' BOF-14).
     const verbose = args.includes('--verbose'), only = args.includes('--errors');
     const seeds = args.flatMap((a, i) => args[i - 1] === '--world' ? [a] : []);
-    const results = seeds.length ? await this.worlds(seeds)
-      : await this.run(args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--world'));
+    let asked: string[] = [];
+    try { asked = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--world').map(a => LintTarget.of(a)); }
+    catch (error) { console.error((error as Error).message); return 1; }
+    const results = seeds.length ? await this.worlds(seeds) : await this.run([...new Set(asked)]);
     let failed = false;
     for (const [where, findings] of Object.entries(results)) {
       const errors = findings.filter(f => f.level === 'error').length;

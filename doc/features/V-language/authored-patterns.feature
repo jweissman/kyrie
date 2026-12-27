@@ -245,7 +245,11 @@ Feature: Generated stories that play authored patterns with local people, places
   Scenario: A speaker named by a common noun is not capitalised as a name
     Wanted: The cast "the carter" was told as "says Carter": a common noun taken for a proper name | the authoring
       guide's walk-through, 28 December (doc/dev/authoring.md; gamma's evidence)
-    Status: open (28 Dec)
+    Spec: test/small/scene-fendley.test.ts
+    In: what an author is told
+    Test: tags somebody called by what they are so, never as if it were a name (OR-10366)
+    Status: closed (26 Dec, friction3-1226): a speaker whose name is a common noun is tagged as it is said, "says the
+      carter", and one with a name by their name; a name made of an id alone gives way to the one their page has
     When: M22-beta, r5
 
   @OR-10367 @P2 @requirement

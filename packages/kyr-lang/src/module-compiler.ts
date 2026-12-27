@@ -178,7 +178,10 @@ export class ModuleCompiler {
     if (o.aspect && !ModuleCompiler.aspects.includes(o.aspect)) {
       throw new Error(`${o.id} is told as ${o.aspect}; an observation is one of ${ModuleCompiler.aspects.join(', ')}`);
     }
-    if (o.by && this.type(module, o.by) !== 'capability') { throw new Error(`${o.id} is noticed by ${o.by}, not a capability`); }
+    if (o.by && this.type(module, o.by) !== 'capability') {
+      throw new Error(`${o.id} is noticed by ${o.by}, not a capability`
+        + ModuleDiagnosticText.known(module, 'capability', o.by));
+    }
   }
   // An aim's condition and words, and what it is toward: entities, each of them.
   private objective(module: Module, o: NonNullable<Module['objectives']>[number]) {

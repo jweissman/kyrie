@@ -9,7 +9,8 @@ const titles = new Set(['Mr', 'Mrs', 'Miss', 'Ms', 'Dr', 'Doctor', 'Master', 'Mi
 // matter's `cast:`, each PERSON page, each Person a fence declares), the sets (each Place) and the things (each Thing).
 // A name is found by its id, by its name or a part of it ("Ysmay" for Ysmay Dreel), or by its role ("the crime boss"),
 // case aside and a leading "the" aside. What no entry answers is said where it is written, never guessed.
-interface Named { id: string; name: string; also: string[]; roles: string[] }
+// titled: named by nothing but its id yet.
+interface Named { id: string; name: string; also: string[]; roles: string[]; titled?: true }
 export class SceneNames {
   readonly cast: Named[] = [];
   readonly sets: Named[] = [];
@@ -43,7 +44,7 @@ export class SceneNames {
       const named = m?.[2] && /^[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)*$/.test(m[2].trim());
       if (m) {
         this.add(this.cast, m[1]!, named ? m[2]!.trim() : SceneNames.titled(m[1]!),
-          { roles: m[2] && !named ? [m[2]] : [] });
+          { roles: m[2] && !named ? [m[2]] : [], titled: !named });
       }
     }
     // `bound: merchant (the store-keeper)`: someone of the world around the script, bound to it by its installation
@@ -101,11 +102,15 @@ export class SceneNames {
       if (pronoun && !this.pronouns.has(id!)) { this.pronouns.set(id!, pronoun); }
     }
   }
-  private add(to: Named[], id: string, name: string, more: { also?: string[]; roles?: string[] } = {}): void {
-    const also = more.also ?? [], roles = more.roles ?? [];
+  private add(to: Named[], id: string, name: string,
+    more: { also?: string[]; roles?: string[]; titled?: boolean } = {}): void {
+    const also = more.also ?? [], roles = more.roles ?? [], titled = more.titled ? { titled: true as const } : {};
     const known = to.find(n => n.id === id);
-    if (known) { known.also.push(name, ...also); known.roles.push(...roles); return; }
-    to.push({ id, name, also, roles });
+    if (!known) { to.push({ id, name, also, roles, ...titled }); return; }
+    // A name made of an id alone gives way to the one their own page has (`cast: carter (the carter)`, then `PERSON
+    // carter: the carter`: "says Carter", OR-10366).
+    known.also.push(known.titled ? known.name : name, ...also); known.roles.push(...roles);
+    if (known.titled) { known.name = name; delete known.titled; }
   }
   static list(text: string): string[] {
     const out: string[] = [];
@@ -168,6 +173,10 @@ export class SceneNames {
     const own = words.map(w => parts.find(p => p.toLowerCase() === w));
     // Written by a title alone (`MR. The west road is long.`): their whole name, since no one is spoken of as "Mr".
     if (own.every(w => w && titles.has(w)) && parts.length > own.length) { return { id: who.id, tag: who.name }; }
+    // Called by what they are, "the carter", they are tagged so, and not as if it were a name.
+    if (own.every(Boolean) && who.name.startsWith('the ') && words[0] !== 'the') {
+      return { id: who.id, tag: `the ${own.join(' ')}` };
+    }
     return { id: who.id, tag: own.every(Boolean) ? own.join(' ')
       : words.map((w, i) => i && ['the', 'of', 'a'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))
         .join(' ').replace(/^The /, 'the ') };

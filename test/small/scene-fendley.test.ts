@@ -58,3 +58,25 @@ describe('a script\'s friction at Fendley', () => {
       .toBe('Ask the Rector of Fendley');
   });
 });
+
+// Four older points of the same kind, each proved on a fragment before it was mended.
+describe('what an author is told', () => {
+  const yard = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.';
+  const start = (kyr: string) => Tiny.start(`${yard}\n${kyr}`, { horizon: ['inhabitants', 'probing'] });
+  it('has the file and line, once the module is installed, of a call no one declares (OR-1843)', async () => {
+    await expect(start('Action go "Go" at yard { Requires nosuch(actor). On success { Assert at(actor, yard). } }'))
+      .rejects.toThrow(/site\.kyr:\d+: Unknown function or arity: nosuch\(actor\)/);
+  });
+  it('names the capabilities there are, for a skill of the catalog that is none (OR-4147)', async () => {
+    await expect(start('Observe seen at yard noticed by astronomy when true "The bear points north.".'))
+      .rejects.toThrow(/site\.kyr:\d+: seen is noticed by astronomy, not a capability.*\bwoodcraft\b.*\blore\b/);
+  });
+  it('tags somebody called by what they are so, never as if it were a name (OR-10366)', () => {
+    const carter = (name: string, line: string) => SceneLowering.texts([{ file: 'ruts.scene', text: ['---', 'id: a.ruts',
+      'title: The ruts', 'cast: carter (the carter)', 'where: yard', '---', '```kyr', yard, '```', '---',
+      `PERSON carter: ${name}, at yard`, 'Role "a carter". Ancestry human. Pronouns he. Peaceable.', '---', event, line,
+      ''].join('\n') }], phrases)[0]!.kyr;
+    expect(carter('the carter', 'CARTER. Mind the ruts.')).toContain("'Mind the ruts,' says the carter.");
+    expect(carter('Wat Tolley', 'WAT. Mind the ruts.')).toContain("'Mind the ruts,' says Wat.");
+  });
+});
