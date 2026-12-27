@@ -2,8 +2,9 @@
 
 26 December, for OR-11670 (gamma), which nobody has begun. DR-467 asks the same question at the close-out: whether a
 consequence is recognised and used over two outings. This page says what coin buys today, what a player is told of it,
-three small designs, and what a proof of one of them measured. For the lead and whoever builds it. Nothing here is in
-the game: the rules tried are written in one spec, test/small/on-account.
+three small designs, and what a proof of one of them measured. For the lead and whoever builds it. Of what is here
+only the finds led to a buyer are in the game (OR-12210, the last section but one); the rules tried for a thing on
+account are written in one spec, test/small/on-account.
 
 **In short.**
 
@@ -13,7 +14,8 @@ the game: the rules tried are written in one spec, test/small/on-account.
 - The proof half works. The errand holds in a tiny world, and careful players can pay: nine of twelve by the second
   homecoming. Players led by the page mostly come home too poor to begin, and of ten who owed 50 coin five paid.
 - The thing itself made no dependable difference to the outing after. It has to open an act, not add to a number.
-- So two pieces come first: finds led to a buyer (OR-12210), and an errand that is not dropped for other business.
+- So two pieces come first: finds led to a buyer (OR-12210, built the same day), and an errand that is not dropped for
+  other business.
 
 ## What coin buys today
 
@@ -63,7 +65,7 @@ Ten lives were led by the page alone, to four homecomings where they got so far.
   Raising, restoration, the loft outright, the still-room and the cellar are not named until the purse holds the price
   (OR-12211). The other large sums told are pay, not prices.
 - **Then nothing is done with the coin.** The page gives a use for it to one life only, the debtor's. Any other carries
-  its finds past the counter (OR-12210).
+  its finds past the counter (OR-12210; since mended, below).
 
 ## Three shapes
 
@@ -163,6 +165,39 @@ Not mended: there is no plain fault, and the one easy change would loosen it.
   the bar left at more than five, which is over a third. A quarter of 17 is five lives, and three would still fail it.
 - The count fell between 43fc24aedc and 7bc5f2c2df. The commit was not found. OR-11783 holds the defect.
 
+## A find led to its buyer (OR-12210)
+
+Built the same day, after the readings above. A company home with a thing somebody in the town would buy has a row for
+it among its four: "To Falkor's herb-shop, to sell the aquamarine", 125 coin. One rule of the engine's (Laden).
+
+- It is in a deal's green, and gold only where the aim followed is short of coin. No aim is made up for it.
+- It stands before the gold where the gold leaves the town, or goes down under it. Otherwise it stands after it.
+- It is not shown to the hurt, with one of the company down, with somebody to be freed or taken home, before an aim the
+  day would take, or with a debt's coin already in the purse. Nor for a thing that an aim held asks after, somebody's
+  own thing, or one worth under 3 coin to a dealer.
+
+The same ten lives, led by the page alone, before (ffef0cd58a) and after:
+
+| Life | Coin at each homecoming, before | After | What was sold, and to whom |
+|---|---|---|---|
+| kite warrior | 10, 10, 34, 25 | 10, 135, 140, 127 | the aquamarine, 125, to Falkor the herb-wife |
+| s7 warrior | 6, 49, 41 | 6, 49, 110, 130 | a jet necklace, 35, and an amethyst, 34, to Garret the storekeeper |
+| thorn warrior | 6, 24, 22, 16 | 6, 24, 52, 46 | a garnet, 30, to Leofric the apothecary |
+| thorn thief | 6, 4, 44 | 6, 4, 44 | a bronze mirror, 12, to Leofric |
+| s8 warrior | 6, 6, 2, 1 | 6, 6, 2, 4 | a keepsake, 3, to Taklinn the smith |
+| a1 mage | 6, and fell on day 4 | 6, 7, 4, 17 | nothing at home; a quartz and a moonstone, 7 each, to a salter in another town |
+| s2 thief | 6, 3, 1, 0 | the same | a song tablet worth 70 comes home at the last, where the reading ends |
+| a1 warrior | 6, 5, 17, 42 | the same | nothing to sell |
+| s0 warrior | 22, 16, 15, 14 | the same | nothing to sell |
+| kite mage | 10, 10 | the same | nothing to sell |
+
+- **Sold.** Five lives came home with a find worth 3 coin or more and set out again. Before, none of the five had sold
+  it, over ten settings-out; now all five sell it at the homecoming it comes home on.
+- **Thirty coin by the second homecoming.** One life had it on coming home, and now two. Counted on setting out again,
+  one had it and now three.
+- **What it does not do.** The other five had nothing to sell in their own town before the last homecoming, and are as
+  poor as they were.
+
 ## Not checked
 
 - No life was played with B's rules in a world of the game; questions 2 and 3 come at it from either side.
@@ -173,4 +208,5 @@ Not mended: there is no plain fault, and the one easy change would loosen it.
 - The bands were reasoned from these lives. The world gate was not run, nor CI, nor the full small suite.
 - Dear wares standing quiet in Trade is read from the code and its spec, not from a page.
 - Four specs set coin on the world as the void readings did (test/drove-answers, test/shops, test/sitting-out-the-night,
-  test/small/ways-kept). Whether each still tests its claim was not looked into.
+  test/small/ways-kept). Each was read since, and still tests its claim: it reads the page before any command that would
+  undo the change, or raises the member's own purse as well.
