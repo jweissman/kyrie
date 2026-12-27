@@ -3,6 +3,10 @@
 This is one path, in the order to take it. `bin/kyrie new` prints it after scaffolding and keeps it in the adventure's
 `NOTES.md`, and `bin/kyrie verify` runs it whole. Each step answers one question. None of them answers another's.
 
+**Before the first name, see what is told already:** `grep -h '"text"' data/campaigns/*.json`, and what is being written
+now, `git branch -r --list 'origin/adventure/*'`. The tale told most here is a small place's odd custom, due at dusk;
+begin from another trade, place or trouble.
+
 | # | Command | Answers |
 |---|---|---|
 | 1 | `bin/kyrie names <Surname> <Place> … --in <id>` | Is each name free? One world holds every adventure, so a surname or a place's name is one adventure's own. Ask before you write it, or draw free ones with `bin/kyrie suggest names`. |

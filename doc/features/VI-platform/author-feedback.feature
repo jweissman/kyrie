@@ -160,3 +160,13 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
       at its line (SceneTraps, test/small/scene-traps). One scene takes about two seconds; the library's 43, all of which
       stand, 24. The beast and the temperament are said of the file and not of the line
     When: M22-beta, Instruments
+
+  @OR-12781 @P3 @requirement
+  Scenario: A greeting that can never be said is told of by the lint
+    Wanted: a person's lines (`Speaks`, a SCENE's first line, a TOPIC) whose conditions no world can meet are named by
+      `bin/kyrie lint`, as an act nobody reaches is. The mornings after wrote a greeting for a sergeant who has always
+      gone by then, and only a reading of the file found it | both friction.md of the Straw King, 27 December
+    Status: open (27 Dec): `bin/kyrie reach` counts lines never heard over its own walks, which is a question of luck
+    How: the reading FactReach makes of acts, made of greetings: a line waiting on a fact nobody writes, or on a person
+      who by the facts it waits on stands elsewhere
+    When: M22-beta, Instruments

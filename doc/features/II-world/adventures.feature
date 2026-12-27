@@ -989,6 +989,11 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into bounds by its sign on the green
 
+  Scenario: leads a life from the first town into strawking by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into strawking by its sign on the green
+
   Scenario: the hill is kept: two remember, Eluned reads the name, the valley answers
     Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is kept: two remember, Eluned reads the name, the valley answers
@@ -1281,6 +1286,174 @@ Feature: Adventures and their endings
     Spec: data/adventures/crowle/specs/egg.kyr
     Test: a proxy at Gaunt is paid to walk for the cock, and he does not burn
 
+  Scenario: a stranger who comes late in the day sleeps by the oven, and is crowned in the morning
+    Spec: data/adventures/strawking/specs/after.kyr
+    Test: a stranger who comes late in the day sleeps by the oven, and is crowned in the morning
+
+  Scenario: Nest Tudwal walks as far as the milestone, and no house has burned its straw
+    Spec: data/adventures/strawking/specs/after.kyr
+    Test: Nest Tudwal walks as far as the milestone, and no house has burned its straw
+
+  Scenario: the smith's boy has gone to Dun Rì, and the smith is learning an R
+    Spec: data/adventures/strawking/specs/after.kyr
+    Test: the smith's boy has gone to Dun Rì, and the smith is learning an R
+
+  Scenario: the miller has not forgiven the King who gave her brother up, and the drummer has gone
+    Spec: data/adventures/strawking/specs/after.kyr
+    Test: the miller has not forgiven the King who gave her brother up, and the drummer has gone
+
+  Scenario: a Vesey sits on the edge of the trough in the sight of Amos Harrowgate's door
+    Spec: data/adventures/strawking/specs/after.kyr
+    Test: a Vesey sits on the edge of the trough in the sight of Amos Harrowgate's door
+
+  Scenario: Marged Hesp is asked to Dun Rì with a loaf, and one bean in it
+    Spec: data/adventures/strawking/specs/after.kyr
+    Test: Marged Hesp is asked to Dun Rì with a loaf, and one bean in it
+
+  Scenario: a King who goes to sleep in the crown is a King nobody walked out
+    Spec: data/adventures/strawking/specs/after.kyr
+    Test: a King who goes to sleep in the crown is a King nobody walked out
+
+  Scenario: a stranger who will not be crowned is let go by
+    Spec: data/adventures/strawking/specs/drum.kyr
+    Test: a stranger who will not be crowned is let go by
+
+  Scenario: a King who does nothing hears the drum stop when the knots are burned
+    Spec: data/adventures/strawking/specs/drum.kyr
+    Test: a King who does nothing hears the drum stop when the knots are burned
+
+  Scenario: where nothing is burned there is no smoke for the sergeant to search by
+    Spec: data/adventures/strawking/specs/drum.kyr
+    Test: where nothing is burned there is no smoke for the sergeant to search by
+
+  Scenario: an oath sworn in the Ass's head frees the drummer to march unhanged
+    Spec: data/adventures/strawking/specs/drum.kyr
+    Test: an oath sworn in the Ass's head frees the drummer to march unhanged
+
+  Scenario: a drummer given up without an oath is flogged in the road, when the peace is over
+    Spec: data/adventures/strawking/specs/drum.kyr
+    Test: a drummer given up without an oath is flogged in the road, when the peace is over
+
+  Scenario: and is not, that night, where the knots are given back
+    Spec: data/adventures/strawking/specs/drum.kyr
+    Test: and is not, that night, where the knots are given back
+
+  Scenario: a masked village lets a hare walk out by the road
+    Spec: data/adventures/strawking/specs/drum.kyr
+    Test: a masked village lets a hare walk out by the road
+
+  Scenario: told where the drummer is, the sergeant takes him
+    Spec: data/adventures/strawking/specs/drum.kyr
+    Test: told where the drummer is, the sergeant takes him
+
+  Scenario: a Reeve in an apron owns his letter, unsays it, and the sergeant lets the mill alone
+    Spec: data/adventures/strawking/specs/drum.kyr
+    Test: a Reeve in an apron owns his letter, unsays it, and the sergeant lets the mill alone
+
+  Scenario: the Reeve named before the barn is a Reeve no longer
+    Spec: data/adventures/strawking/specs/drum.kyr
+    Test: the Reeve named before the barn is a Reeve no longer
+
+  Scenario: a loaf and a cloth carried across the wall bring the widows out together
+    Spec: data/adventures/strawking/specs/houses.kyr
+    Test: a loaf and a cloth carried across the wall bring the widows out together
+
+  Scenario: one of them owning to it is enough to tell the other by
+    Spec: data/adventures/strawking/specs/houses.kyr
+    Test: one of them owning to it is enough to tell the other by
+
+  Scenario: neither widow will say what is on her sill, and a boy with a fishing-rod does
+    Spec: data/adventures/strawking/specs/houses.kyr
+    Test: neither widow will say what is on her sill, and a boy with a fishing-rod does
+
+  Scenario: a boy reads his father the last of eleven letters, and goes to Dun Rì
+    Spec: data/adventures/strawking/specs/houses.kyr
+    Test: a boy reads his father the last of eleven letters, and goes to Dun Rì
+
+  Scenario: a girl who is told that she is known says it herself, and the carter puts his hand down
+    Spec: data/adventures/strawking/specs/houses.kyr
+    Test: a girl who is told that she is known says it herself, and the carter puts his hand down
+
+  Scenario: a King who knows what a King once decreed hears the carter say it to the chair, and Marged Hesp answers
+    Spec: data/adventures/strawking/specs/houses.kyr
+    Test: a King who knows what a King once decreed hears the carter say it to the chair, and Marged Hesp answers
+
+  Scenario: in a year with no knot from the race, the widows' own grief is reason to ask whose joke it was
+    Spec: data/adventures/strawking/specs/houses.kyr
+    Test: in a year with no knot from the race, the widows' own grief is reason to ask whose joke it was
+
+  Scenario: told in front of the barn, a girl runs
+    Spec: data/adventures/strawking/specs/houses.kyr
+    Test: told in front of the barn, a girl runs
+
+  Scenario: a table shared and nothing said is a small peace
+    Spec: data/adventures/strawking/specs/houses.kyr
+    Test: a table shared and nothing said is a small peace
+
+  Scenario: three beans, and no fourth Edict
+    Spec: data/adventures/strawking/specs/houses.kyr
+    Test: three beans, and no fourth Edict
+
+  Scenario: the stranger bites the bean and is crowned, and four of the year's troubles are tied to the cloak
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: the stranger bites the bean and is crowned, and four of the year's troubles are tied to the cloak
+
+  Scenario: an Edict is asked again before it is said, and is one of three beans
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: an Edict is asked again before it is said, and is one of three beans
+
+  Scenario: told what Nest said, Eurig speaks to the sergeant of his own will and the paper is torn
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: told what Nest said, Eurig speaks to the sergeant of his own will and the paper is torn
+
+  Scenario: the steward whose wife's joke is known wears the ears, and unswears the complaint before the sergeant
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: the steward whose wife's joke is known wears the ears, and unswears the complaint before the sergeant
+
+  Scenario: the same Edict without Gwenllian's joke leaves the steward shamed, and he says so to the King's face
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: the same Edict without Gwenllian's joke leaves the steward shamed, and he says so to the King's face
+
+  Scenario: a son who speaks, widows who meet and a wife's joke worn bring the parish to the Stone with little to burn
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: a son who speaks, widows who meet and a wife's joke worn bring the parish to the Stone with little to burn
+
+  Scenario: Nest saved and nothing else mended: the knots burn, and little is different on Thursday
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: Nest saved and nothing else mended: the knots burn, and little is different on Thursday
+
+  Scenario: the same day, the knots untied and handed back
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: the same day, the knots untied and handed back
+
+  Scenario: left alone, the day ends in the knots burned, and the sergeant takes Nest
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: left alone, the day ends in the knots burned, and the sergeant takes Nest
+
+  Scenario: the knots are not burned, so the King's peace is not over, and the sergeant goes home without her
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: the knots are not burned, so the King's peace is not over, and the sergeant goes home without her
+
+  Scenario: Nest sent out on the grey mare in the rain is gone from the parish
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: Nest sent out on the grey mare in the rain is gone from the parish
+
+  Scenario: the same flight in a hard frost rings on the whole hill
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: the same flight in a hard frost rings on the whole hill
+
+  Scenario: and in a mask, in the same frost, it is a heron that is heard
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: and in a mask, in the same frost, it is a heron that is heard
+
+  Scenario: the King's cup, with Marged's posset in it, sends the sergeant to sleep and the mare is not followed
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: the King's cup, with Marged's posset in it, sends the sergeant to sleep and the mare is not followed
+
+  Scenario: under the Plain Day edict the steward says what he carries and is softened
+    Spec: data/adventures/strawking/specs/mare.kyr
+    Test: under the Plain Day edict the steward says what he carries and is softened
+
   Scenario: nobody settles it by dark, and the Bounds are seven years off
     Spec: data/adventures/bounds/specs/after.kyr
     Test: nobody settles it by dark, and the Bounds are seven years off
@@ -1572,6 +1745,22 @@ Feature: Adventures and their endings
       the Rector and Sibba Atery will speak for it; Wat Atery is met, and says when the stone by the elder was put there
     How: the corner drawn with the seed and each memory written for all three; the bout as a fight to a wetting; a
       Sunday at the ford a week after e_back
+    When: M22-beta, World
+
+  @OR-12783 @P3 @requirement
+  Scenario: The Straw King of Nanthaver's thin parts: its two sergeants never meet, and next year's cake is only told
+    Wanted: The Straw King of Nanthaver's thin parts. Four troubles of six are drawn a year, but where the drummer, the
+      list and the stair stand is the same in every world. Neither sergeant is met in the other's year. None of the
+      callings has a way of its own in it, and nobody is fought by the game's own rules: the Guard comes to the Stone or
+      does not. Next year's cake, and the paper that comes back for whoever was let go, are told and cannot be stood
+      beside. It has no painting of its own: its places are shown by kind. No person has played it | the friction.md of
+      both its villages (adventure/strawking, adventure/the-tuning-of-saint-orrin), integrated 27 December
+    Status: open (27 Dec): mended as the two were made one: what both told and neither kept is written to the world (who
+      was flogged, whose anger stands, who has gone, whose head hangs by the door), and is answered the morning after;
+      an Edict is asked again before it is said, and the three are held as three beans; a throw that fails shuts its way,
+      and there is another; the gold leads through each knot to the Stone, and which knot is next is the player's
+    How: the hiding places drawn with the seed; a sergeant met on the south road in the year that is not theirs; the
+      green a year on, by a day's jump
     When: M22-beta, World
 
   @OR-11309 @P2 @requirement

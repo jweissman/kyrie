@@ -3041,6 +3041,7 @@
     "test/small/finds-in-sentences.test.ts": 550,
     "test/company-from-the-sitters.test.ts": 24500,
     "test/small/fight-before-somebody.test.ts": 2780,
-    "test/small/things-kept-shut.test.ts": 1900
+    "test/small/things-kept-shut.test.ts": 1900,
+    "data/adventures/strawking/specs": 27000
   }
 }
