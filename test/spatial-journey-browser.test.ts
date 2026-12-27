@@ -86,7 +86,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a journey through the world, laid o
     // Out into the country by the map, the one map: raised over the stage, a hex beside the town chosen and set out
     // for; there the map is the whole stage, the hex described, entered by its button.
     await driver.mode('m');
-    expect(await w.page_()).toContain('scale-board');
+    await page.waitForSelector('.world-page.scale-board', { timeout: 30000 });
     await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 180000 });
     await page.waitForTimeout(4000);
     const you = (await page.locator('.board-you').boundingBox())!;
@@ -102,7 +102,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a journey through the world, laid o
     // Back to the map by the engine's own way to it (the page has no button of its own for it): M, as the menu's
     // "Open the world map".
     await page.keyboard.press('m');
-    expect(await w.page_()).toContain('scale-board');
+    await page.waitForSelector('.world-page.scale-board', { timeout: 30000 });
     // Back to the town from its card on the map: chosen, travelled to, come to, and entered by its large button.
     await page.waitForSelector('[data-action="map-place"][data-id="region__s2"]', { timeout: 120000 });
     await page.click('[data-action="map-place"][data-id="region__s2"]');
