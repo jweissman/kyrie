@@ -33,6 +33,10 @@ export class CompanyLodging {
     const near = this.near(screen), own = this.own(campaign), kept = near.find(d => own.has(d.id));
     if (own.has(screen.place.id)) { return {}; }
     if (kept) { return { bed: kept.id, home: true }; }
+    // Then a bed already the company's (services.kyr's onTheHouse), before any that is paid for: a keeper had said
+    // "Tonight's bed is paid for", and at night the page led to the shrine's, for coin (OR-12602).
+    const owed = this.owed(campaign), given = owed.has(screen.place.id) ? undefined : near.find(d => owed.has(d.id));
+    if (given) { return { bed: given.id }; }
     if (!w.relates('offers') || !w.relates('serviceOf') || this.let(schema)) { return {}; }
     const bed = this.host(campaign, near, (late || hungry) && !this.kept(schema));
     return bed ? { bed } : {};
@@ -48,6 +52,13 @@ export class CompanyLodging {
     const above = campaign.module.queries.some(q => q.name === 'genteel')
       && w.test(ModuleWriter.call('genteel', company)), worked = this.rooms(campaign, false);
     return above ? undefined : near.find(d => worked.has(d.id))?.id;
+  }
+  // Where whoever gives the company a bed is.
+  private static owed(campaign: CampaignView): Set<string | undefined> {
+    const w = campaign.world, company = campaign.playerActor ?? 'party';
+    return new Set(!w.relates('onTheHouse') ? [] : w.related('onTheHouse')
+      .filter(r => r.args[1] === company && w.test(ModuleWriter.call('able', r.args[0]!)))
+      .map(r => w.one('at', r.args[0]!)).filter(Boolean));
   }
   private static rooms(campaign: CampaignView, paid: boolean): Set<string | undefined> {
     const w = campaign.world;
@@ -103,7 +114,9 @@ export class CompanyLodging {
     return undefined;
   }
   // Whether the company has a night to go to at all: a room it keeps, or a host whose fee it has.
-  static payable(campaign: CampaignView): boolean { return !!this.own(campaign).size || !!this.hosts(campaign).length; }
+  static payable(campaign: CampaignView): boolean {
+    return !!this.own(campaign).size || !!this.owed(campaign).size || !!this.hosts(campaign).length;
+  }
   // Who lets a bed whose fee the company has; or, not paid, has not. Not one who will have none of the company, unless
   // they can be brought round (cold).
   private static hosts(campaign: CampaignView, paid = true): string[] {

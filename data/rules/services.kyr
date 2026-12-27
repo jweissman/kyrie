@@ -28,6 +28,18 @@ Module world_services "Lodging, goods and camping" {
       Set lastSlept(actor) to watch(clock) + untilMorning(clock). Retract weary(actor). }
     Result "You eat what is put in front of you, and sleep long, under a roof, and nobody will take your coin.".
   }
+  // A bed given by whoever lets none: a keeper is thanked with one (roles.kyr's show_wrong) in a house whose only beds are
+  // the shrine's, and it was to be had nowhere (OR-12602).
+  Query letsBed(h: group) means offers(h, ?s) and serviceOf(?s, lodging).
+  Action take_lodging_owed(actor: group, host: group, site: place) "Take the bed {host} has kept for you" {
+    Description "The company wakes rested, mended and fed.".
+    Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
+      and onTheHouse(host, actor) and not letsBed(host).
+    Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
+    On success { Retract onTheHouse(host, actor). Retract hungry(actor). Increase nextMeal(actor) by 144.
+      Set lastSlept(actor) to watch(clock) + untilMorning(clock). Retract weary(actor). }
+    Result "You eat, and sleep long, and nobody will take your coin.".
+  }
   // A room of one's own at an inn, kept by the week (the first-hour beat sheet's checkpoint 7, a home: the first town's
   // room, data/generation/town/room.kyrt): slept in on the week's rent, bed and board, and a better night than a
   // common bed: the company wakes rested, and is weary six hours later than after a night in the common room.
