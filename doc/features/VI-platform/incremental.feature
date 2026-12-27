@@ -976,8 +976,11 @@ Feature: Incremental computation
       where; and the act on offer that has them along or goes toward them. The gold, the need, the aside, the page's
       reasons, the session and a client's frame read that record, and the player answers only what the company knows and
       reckons (Acquaintance); Outmatched's and AimAside's own readings of it are deleted, and Companions is the
-      runtime's. Left: every other obstruction (the light, a place shut or unread, a demand, a keeper with nobody to be
-      asked, a hurt or a night wanted, the way on through rooms been to, what a way seeks), each still read in
+      runtime's. Fifth step (27 Dec, guidance3-1227): whoever holds the place the company stands in against the aim's
+      way on, and the act on offer that meets them, is a record of the same kind (Recourses.demand, src/process/
+      demands.ts); AimDemand is deleted, and the glance, its reasons and the frame carry every record that stands
+      (recourses). Left: every other obstruction (the light, a place shut or unread, a keeper with nobody to be asked,
+      a hurt or a night wanted, the way on through rooms been to, what a way seeks), each still read in
       src/presentation, AimAside's own topology with them
     When: M22-beta, Instruments
 
@@ -992,6 +995,18 @@ Feature: Incremental computation
     In: who is to be asked along for an aim
     Test: stands as it was after a change it does not turn on, and is made again for one that it does
     Sources: OR-8751; the owner's review of 27 December (DR-483)
+
+  Scenario: Whoever holds a place against the aim, and the act that meets them, is one record, whoever reads it
+    Spec: test/small/one-demand.test.ts
+    In: whoever holds a place against the aim
+    Test: is one record, with the act that meets them: the gold, the reasons, the client
+    Sources: OR-8751; OR-5903; the owner's review of 27 December (DR-483)
+
+  Scenario: The record of a demand stands through a change it does not turn on, and says so where nothing meets it
+    Spec: test/small/one-demand.test.ts
+    In: whoever holds a place against the aim
+    Test: stands as it was after a change it does not turn on, and is made again for one that it does
+    Sources: OR-8751; OR-5903; the owner's review of 27 December (DR-483)
 
   Scenario: How the aim followed goes on is one order of named rules, the first with an answer giving it (DR-429)
     Spec: test/small/aim-order.test.ts

@@ -6,6 +6,7 @@ export { Acts } from './acts';
 export { Comings } from './comings';
 export { Companions } from './companions';
 export { ContestedOpening } from './contested-opening';
+export { Demands } from './demands';
 export { Keepers } from './keepers';
 export { Processes } from './processes';
 export { Provocation } from './provocation';

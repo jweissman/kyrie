@@ -44,6 +44,13 @@ export class Acquaintance implements Acquainted {
     const by = to === this.here ? undefined : WayPast.first(this.campaign, this.here, id => id === to);
     return { ...by ? { by } : {}, journey: Itineraries.destinations(this.campaign).some(d => d.id === to) };
   }
+  onward(): readonly string[] | undefined {
+    const lead = AimLeading.at(this.campaign, { place: { id: this.here } });
+    const step = new Set(lead?.next.map(id => this.where(id) ?? id));
+    if (!lead || step.has(this.here)) { return undefined; }
+    const first = KnownWays.first(this.campaign, this.here, id => id !== this.here && step.has(id), { able: true });
+    return first && first === CompanyRecall.of(this.campaign).came ? undefined : lead.next;
+  }
   private get campaign() { return this.now.campaign; }
   private get places() { return EntityIndex.of(this.campaign.module.entities).byId; }
 }

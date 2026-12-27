@@ -2,6 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import { EntityIndex, ModuleWriter, Spatial, type Objective } from 'kyr-lang';
 import { Crossing } from '../campaign/crossing';
 import { Companions } from './companions';
+import { Demands } from './demands';
 import { Process } from './process';
 import { ProcessMemo } from './process-memo';
 
@@ -12,12 +13,15 @@ type From = Pick<CampaignView, 'world' | 'module' | 'installations' | 'playerAct
 // of a journey it can set out on. act: what is on offer that has them along: the asking, or the way toward them.
 export interface Hand { readonly who: string; readonly at: string; readonly paid?: true; readonly by?: string;
   readonly near?: true; readonly act?: string }
-// What stands between the company and an undertaking that more of them would get past: a band beyond it, or one that
-// it would beat and that would go better with somebody along; a site with nothing more of it open to one alone; the
-// way into one, gone into alone; or the keeper of a place on the way (what: its id). hand: whoever is to be asked, if
-// the company knows of anybody.
-export interface Recourse { readonly of: string; readonly by: 'band' | 'site' | 'way in' | 'keeper';
-  readonly what: string; readonly why: 'beyond' | 'better' | 'before'; readonly hand?: Hand }
+// What stands between the company and an undertaking (what: its id), and what would get it past.
+// - What more hands would: a band beyond it, or one that it would beat and that would go better with somebody along; a
+//   site with nothing more of it open to one alone; the way into one, gone into alone; or the keeper of a place on the
+//   way. hand: whoever is to be asked, if the company knows of anybody.
+// - Whoever holds the place it stands in and does not let it by, whose standing some act changes (a demand). act: the
+//   one on offer that would have them let it by, if there is one.
+export interface Recourse { readonly of: string; readonly by: 'band' | 'site' | 'way in' | 'keeper' | 'demand';
+  readonly what: string; readonly why: 'beyond' | 'better' | 'before' | 'held'; readonly hand?: Hand;
+  readonly act?: string }
 // What the company knows and what it reckons, the player's to say (src/presentation/acquaintance): asked for only as
 // far as the answer turns on it, a reckoning being fights fought out.
 export interface Acquainted {
@@ -30,24 +34,39 @@ export interface Acquainted {
   // whether it is a journey the company can set out on whole.
   where(who: string): string | undefined; met(who: string): boolean;
   way(to: string): { by?: string; journey: boolean };
+  // What the undertaking's next step is about, where it goes on from this place and not back the way the company came.
+  onward(): readonly string[] | undefined;
 }
 type Bar = Pick<Recourse, 'by' | 'what' | 'why'>;
 // What the world has of it: the bands the undertaking goes among, and which of them its situation builds toward.
 interface Grounds { readonly bands: readonly string[]; readonly cores: readonly string[]; readonly alone: boolean }
 
-// Who is to be asked along for an undertaking, and why (OR-8751; the owner's review of 27 December: "make the runtime
+// What stands in the way of an undertaking, and what gets the company past it: who is to be asked along for it, or by
+// which act whoever holds the place is met, and why (OR-8751; the owner's review of 27 December: "make the runtime
 // own one complete guidance decision"): decided here once, and read by the page's gold, by what stands beside the aim,
 // by the page's reasons, by the session and by whoever is sent the frame. Each of those had worked out whether a fight
 // was beyond the company and who would come. What the world has of it is carried from one world to the next while
 // nothing it read has been written there (ProcessMemo.carried), and what the company knows and reckons is asked of the
-// player (Acquainted). The record is the same one for as long as its answer is: a bell rung leaves it as it is, and a
-// purse emptied does not.
+// player (Acquainted). Each record is the same one for as long as its answer is: a bell rung leaves it as it is, and
+// a purse emptied does not.
 export class Recourses {
   static of(from: From, aim: Objective, known: Acquainted): Recourse | undefined {
     const first = this.first(from, known), bar = this.bar(from, aim, known, first);
     if (!bar) { return undefined; }
     const hand = first && { ...first, ...this.toward(from, first, known) };
-    const now: Recourse = { of: aim.id, ...bar, ...hand ? { hand } : {} };
+    return this.kept(from, { of: aim.id, ...bar, ...hand ? { hand } : {} });
+  }
+  // Whoever holds the place the company stands in against its going on (Demands; OR-5903), and the act that meets them.
+  // On s0 the road south to Thackrow had been gold past the deserters' bar, so that a life following the gold was left
+  // to the fight, which wiped it. Never where the undertaking is about them, nor where its step is here (the drain,
+  // where what it waits on is taught), nor back the way the company came: turning back is never running the bar.
+  static demand(from: From, aim: Objective, known: Acquainted): Recourse | undefined {
+    const all = Demands.keepers(from), on = all.length ? known.onward() : undefined;
+    const keepers = on ? all.filter(who => !on.includes(who)) : [], act = Demands.met(from, keepers);
+    return keepers.length ? this.kept(from, { of: aim.id, by: 'demand', what: keepers[0]!, why: 'held',
+      ...act ? { act } : {} }) : undefined;
+  }
+  private static kept(from: From, now: Recourse): Recourse {
     return ProcessMemo.carried(from, `recourse|${JSON.stringify(now)}`, () => now);
   }
   private static grounds(from: From, aim: Objective): Grounds {

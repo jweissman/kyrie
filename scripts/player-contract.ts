@@ -32,9 +32,9 @@ export class PlayerContract {
   // The contracts, and the names each exports.
   static readonly contracts: Readonly<Record<string, readonly string[]>> = {
     'src/process': ['Acquainted', 'Acts', 'Asking', 'ChainLink', 'Coming', 'Comings', 'Companions', 'ContestedOpening',
-      'Hand', 'Keepers', 'ProcessChain', 'ProcessStep', 'ProcessSupply', 'ProcessTarget', 'ProcessView', 'ProcessWait',
-      'ProcessWaits', 'Processes', 'Provocation', 'Recourse', 'Recourses', 'RefusalReasons', 'SpellCast', 'Spells',
-      'WayBars', 'WayFind', 'WayFinds', 'WayInfo', 'WayOn', 'WayOpening', 'WayStatus', 'Ways'],
+      'Demands', 'Hand', 'Keepers', 'ProcessChain', 'ProcessStep', 'ProcessSupply', 'ProcessTarget', 'ProcessView',
+      'ProcessWait', 'ProcessWaits', 'Processes', 'Provocation', 'Recourse', 'Recourses', 'RefusalReasons', 'SpellCast',
+      'Spells', 'WayBars', 'WayFind', 'WayFinds', 'WayInfo', 'WayOn', 'WayOpening', 'WayStatus', 'Ways'],
     'src/record': ['ActConsequence', 'Bodily', 'CampaignEvent', 'Condition', 'ConsequencesRead', 'CreatureDelta',
       'Health', 'Held', 'InertAct', 'JourneyLeg', 'SpellAct', 'SpellActs', 'Thing', 'ToldPlaces', 'ToldWitness'],
     'src/time': ['ActionTime', 'Calendar', 'CalendarStart', 'FictionalTime', 'Night'],
