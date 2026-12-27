@@ -1,3 +1,4 @@
+import type { World } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import type { ActConsequence } from './act-consequence';
 import type { CampaignEvent } from './command-event';
@@ -20,6 +21,11 @@ export class ToldWitness {
   static kind(source: string | undefined): string | undefined { return source?.split(':', 1)[0]; }
   // What somebody's coming where the company stands is known by, told in their own words (Arrivals).
   static coming(who: string): string { return `${who}__arrives`; }
+  // And whose coming it was, of one told.
+  static whose(world: World, told: string): string | undefined {
+    return !world.relates('arrival') ? undefined
+      : world.related('arrival').map(r => r.args[0]!).find(who => this.coming(who) === told);
+  }
   static act(action: string): Witness { return `act:${action.split('(')[0]!}`; }
   // What an event of the part's own record witnesses.
   static fight(e: CombatEvent): Witness[] {
