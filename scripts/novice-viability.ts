@@ -13,7 +13,6 @@ import { writeFileSync } from 'node:fs';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
 import type { Campaign } from '../src/campaign/campaign';
-import { Environment } from '../src/campaign/environment';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import type { Creature } from '../src/creature';
 import { ModuleWriter } from 'kyr-lang';
@@ -91,7 +90,7 @@ export class NoviceViability {
     const setup: Setup = { seed: `${country.seed}:${at.calling}:${at.company}:${band.id}`, catalog: campaign.catalog, company, foes,
       lead: at.ids[0]!, prisoners: world.relates('takesPrisoners')
         && world.test(ModuleWriter.call('takesPrisoners', band.id)),
-      place: Environment.encounter(world, party, at.ids, band.id),
+      place: NoviceFights.placed(world, party, at.ids, band.id),
       ...reading.moment ? { moment: reading.moment } : {} };
     const stand = NoviceFights.trials(setup, 'stand', run.trials), danger = NoviceFights.odds(stand);
     const said = reading.meeting === 'at once' ? NoviceFights.said(setup) : undefined;

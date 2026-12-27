@@ -8,6 +8,7 @@ import { PerformanceSynthesis, type PerformanceRow } from './performance';
 import { QualityBands } from '../quality/bands';
 import { AtomicFile } from '../../src/cli/atomic-file';
 import { HealthPageWriter } from './page-write';
+import { LastNight } from './last-night';
 import type { Reading } from './page';
 
 // M22-beta's exit conditions (doc/architecture/mission-22/beta/BRIEF.md §11), each read from the instruments that
@@ -97,6 +98,17 @@ export class MissionExit {
       : { passed: null, said: `not read since ${day} (${kept.from})` };
   }
   static readonly health = 'doc/architecture/health.json';
+  // The specs the conditions rest on, each a proof only where main's last run of it passed (LastNight): its file there
+  // is no proof, and until 26 December was taken for one (OR-12192).
+  static get proofs(): string[] { return [this.walks, this.transaction, this.traces, this.walked, this.lifecycle]; }
+  static proof(path: string): { met: boolean; said: string } {
+    const p = LastNight.read(this.root).proofs[path];
+    if (!this.has(path)) { return { met: false, said: 'no spec' }; }
+    return p ? { met: p.passed, said: `${path} ${p.passed ? 'passed' : 'failed'} on main, ${p.day} (run ${p.run})` }
+      : { met: false, said: `${path}: no run of main's read (bun scripts/health/last-night.ts <run>)` };
+  }
+  static readonly traces = 'test/traces.test.ts';
+  static readonly walked = 'test/features/world/the-reference-loop.pin.test.ts';
   // The walks a condition rests on beside its censuses: the adversary among the cheap players, every turn within the
   // invariants (BRIEF.md §11.2: "across representative and adversarial walks"), and the one transaction a command is.
   static readonly walks = 'test/escape-walks.test.ts';
@@ -105,26 +117,26 @@ export class MissionExit {
     const focus = this.count(`${this.beta}/focus-parity-baseline.json`, 'apart');
     const kinds = (this.json(`${this.beta}/client-decisions.json`)?.kinds ?? {}) as Record<string, Record<string, number>>;
     const decisions = Object.values(kinds).reduce((n, k) => n + Object.values(k).reduce((a, b) => a + b, 0), 0);
-    const atlas = this.atlas(), walks = this.has(this.walks), atomic = this.has(this.transaction);
-    const traces = readdirSync(join(this.root, 'test/fixtures/traces'))
+    const atlas = this.atlas(), walks = this.proof(this.walks), atomic = this.proof(this.transaction);
+    const replayed = this.proof(this.traces), traces = readdirSync(join(this.root, 'test/fixtures/traces'))
       .filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json')).length;
     return { n: 2, name: 'Trust and integrity', implemented: true, cold: null, human: null,
-      proved: focus === 0 && decisions === 0 && atlas.passed === true && traces > 0 && walks && atomic,
+      proved: focus === 0 && decisions === 0 && atlas.passed === true && traces > 0
+        && [replayed, walks, atomic].every(p => p.met),
       evidence: [`focus parity: ${focus} apart (${this.beta}/focus-parity-baseline.json; the target 0)`,
         `client decisions: ${decisions} (${this.beta}/client-decisions.json; the target 0)`,
         `the Atlas census (scripts/atlas-census.ts --strict): ${atlas.said}`,
-        `kept traces replayed: ${traces} (test/traces, CI's suite)`,
-        `the gold-follower, the wanderer and the adversary walked on from every escape's condition: ${walks
-          ? this.walks : 'no spec'} (CI's suite)`,
-        `one transaction a command: ${atomic ? this.transaction : 'no spec'}`],
+        `kept traces replayed: ${traces}; ${replayed.said}`,
+        `the gold-follower, the wanderer and the adversary walked on from every escape's condition: ${walks.said}`,
+        `one transaction a command: ${atomic.said}`],
       criteria: [this.criterion('focus parity, the clients apart', focus, '0', focus === 0),
         this.criterion('decisions a client makes for itself', decisions, '0', decisions === 0),
         this.criterion('the Atlas census\'s strict pass', atlas.passed === null ? atlas.said : atlas.passed ? 'passes'
           : 'fails', 'passes', atlas.passed === true),
-        this.criterion('kept traces replayed', traces, 'at least 1', traces > 0),
-        this.criterion('adversarial walks within the invariants', walks ? this.walks : 'no spec', 'its spec kept', walks),
-        this.criterion('a command one atomic transaction', atomic ? this.transaction : 'no spec', 'its spec kept',
-          atomic)] };
+        this.criterion('kept traces replayed', `${traces}; ${replayed.said}`, 'at least 1, passing',
+          traces > 0 && replayed.met),
+        this.criterion('adversarial walks within the invariants', walks.said, 'passing on main', walks.met),
+        this.criterion('a command one atomic transaction', atomic.said, 'passing on main', atomic.met)] };
   }
   // A kept reading older than this is stale: said, and not counted as measured (§11.3 asks the budgets measured, not
   // remembered: until 21 December a fresh start of 28 November and a browser's first act of 24 November stood as now).
@@ -134,7 +146,7 @@ export class MissionExit {
   }
   static budget(r: PerformanceRow, stale: boolean): string {
     return `${r.label}: ${PerformanceSynthesis.said(r)} against ${PerformanceSynthesis.target(r)}, ${this.met(r) ? 'met'
-      : `unmet (${r.status})`} (${r.source})${stale ? `; stale, measured more than ${this.stale} days ago` : ''}`;
+      : `unmet (${r.status})`} (${r.band ? `no reading of main's: ${r.source}` : r.source})${stale ? `; stale, measured more than ${this.stale} days ago` : ''}`;
   }
   static budgets(today: string): Condition {
     // The first act pressed at once read beside the first act (the owner's review of 21 December, item 5.7: "a faster
@@ -151,7 +163,9 @@ export class MissionExit {
     // met or unmet, as §11.3 asks, and the start shown to fall by deferral under compactification (OR-7850 closed on
     // its measured fall).
     const old = rows.filter(r => this.aged(r, today)).map(r => r.id);
-    const measured = rows.length > 0 && rows.every(r => r.reading !== null) && !old.length;
+    // A band stands in for a reading, and is none: said so, and the budget not measured.
+    const unread = rows.filter(r => r.band || r.reading === null).map(r => r.id);
+    const measured = rows.length > 0 && !unread.length && !old.length;
     const deferral = PlanningViews.rows().get(this.deferral), deferred = !!deferral && !PlanningViews.live(deferral);
     return { n: 3, name: 'Responsive play', implemented: rows.length > 0, proved: measured && deferred,
       cold: null, human: null, evidence: [...rows.map(r => this.budget(r, old.includes(r.id))), ...tails.map(r => `${r.label}: `
@@ -161,8 +175,8 @@ export class MissionExit {
       criteria: [...rows.map(r => this.criterion(r.label, `${PerformanceSynthesis.said(r)}${old.includes(r.id)
         ? ` (stale: ${r.date})` : ''}`, PerformanceSynthesis.target(r), this.met(r))),
       ...tails.map(r => this.criterion(r.label, PerformanceSynthesis.said(r), 'its ratchet', null)),
-      this.criterion('every budget measured within two weeks', old.length ? `${old.length} stale: ${old.join(', ')}`
-        : 'all', 'all', !old.length),
+      this.criterion('every budget measured within two weeks', [...old.length ? [`${old.length} stale: ${old.join(', ')}`]
+        : [], ...unread.length ? [`${unread.length} unread: ${unread.join(', ')}`] : []].join('; ') || 'all', 'all', measured),
       this.blocked(this.criterion('the start falls by deferral, measured on an equivalent workload',
         deferred ? `${this.deferral} closed` : `${this.deferral} open`, `${this.deferral} closed`, deferred),
       deferred ? [] : [this.deferral])] };
@@ -199,24 +213,23 @@ export class MissionExit {
     { id: 'OR-8558', why: 'the owner\'s report, a defect of the played row: a row\'s title one line, on every client' },
     { id: 'OR-8485', why: 'the owner\'s report, a defect of the played row: every row one height' }];
   static played(today: string, rows: Row[]): Condition {
-    const loop = 'test/features/world/the-reference-loop.pin.test.ts', walked = this.has(loop), { counting, above } = this
-      .rounds(today);
+    const loop = this.proof(this.walked), walked = loop.met, { counting, above } = this.rounds(today);
     const held = this.loop.map(c => ({ ...c, row: rows.find(r => r.id === c.id) }));
     // A criterion's row met once it is closed on its spec; a row not in the register is never met.
     const open = held.filter(c => !c.row || PlanningViews.live(c.row));
     const ids = new Set(this.loop.map(c => c.id));
     const others = this.owners(rows).filter(r => !ids.has(r.id) && (r.pri === 'P0' || r.pri === 'P1'));
-    return { n: 4, name: 'Played quality', implemented: walked, proved: walked && open.length === 0,
+    return { n: 4, name: 'Played quality', implemented: this.has(this.walked), proved: walked && open.length === 0,
       criteria: [this.criterion('engage a person, gather and use supplies, explore a significant dungeon: the '
-        + 'reference loop walked', walked ? loop : 'no spec', 'its spec kept', walked),
+        + 'reference loop walked', loop.said, 'passing on main', walked),
       ...held.map(c => this.blocked(this.criterion(`${c.why} (${c.id})`, !c.row ? 'not in the register'
         : PlanningViews.live(c.row) ? `${c.id} open` : `${c.id} closed`, `${c.id} closed`,
       !!c.row && !PlanningViews.live(c.row)), !c.row || PlanningViews.live(c.row) ? [c.id] : [])),
       this.criterion('cold rounds counting, each above 60 of 100', counting.length ? `${counting.length}, `
         + `${counting.filter(r => r.total > 60).length} above 60` : 'none', 'at least three, each above 60', above)],
       cold: above, human: null,
-      evidence: [`the reference loop walked (${loop}: trades, finds the way down, descends, retreats, recovers, `
-        + 'sells and descends again)', this.cold(today),
+      evidence: ['the reference loop walked (trades, finds the way down, descends, retreats, recovers, sells and '
+        + `descends again): ${loop.said}`, this.cold(today),
       `§11.4's criteria by id (the lead's ruling, 21 December): ${held.length - open.length} of ${held.length} closed`
         + `${open.length ? `, open: ${open.map(c => c.id).join(', ')}` : ''}`,
       ...others.length ? [`the owner's other reports open at P0 or P1, directions and not this condition's criteria: `
@@ -280,19 +293,19 @@ export class MissionExit {
     const edges = ledger
       ? entries.reduce((sum, [, entry]) => sum + (entry as { value: number }).value, 0) : NaN;
     const tethys = 'test/small/boundary-tethys.test.ts', allot = 'test/small/boundary-allotment.test.ts';
-    const leaks = 'test/small/boundary-leaks.test.ts', life = this.has(this.lifecycle);
+    const leaks = 'test/small/boundary-leaks.test.ts', life = this.proof(this.lifecycle);
     const pinned = this.has(leaks) ? readFileSync(join(this.root, leaks), 'utf8').match(/\bit\.failing\(/g)?.length ?? 0
       : NaN;
-    return { n: 6, name: 'Portable platform', implemented: this.has(tethys) || life,
-      proved: life && Number.isFinite(edges) && Number.isFinite(pinned), cold: null, human: null,
-      evidence: [`the shipped Tethys through the public lifecycle: ${life ? this.lifecycle : 'no spec'} (begun, played, `
-        + 'kept and taken up again by the engine host, no canon, no night, its own currency; CI\'s suite)',
+    return { n: 6, name: 'Portable platform', implemented: this.has(tethys) || this.has(this.lifecycle),
+      proved: life.met && Number.isFinite(edges) && Number.isFinite(pinned), cold: null, human: null,
+      evidence: ['the shipped Tethys through the public lifecycle (begun, played, kept and taken up again by the '
+        + `engine host, no canon, no night, its own currency): ${life.said}`,
       `on the fragment harness: ${[tethys, allot].filter(f => this.has(f)).join(', ')} (the Tethys expedition `
         + 'without Imbar; the allotment society on the platform alone)',
       `the debt enumerated: ${edges} wrong-way layer edges (ratchets.json; the target 0, unmet while any is left); `
         + `${pinned} leaks pinned failing (${leaks})`],
-      criteria: [this.criterion('a non-Westernesse scenario through the public lifecycle', life ? this.lifecycle
-        : 'no spec', 'its spec kept', life),
+      criteria: [this.criterion('a non-Westernesse scenario through the public lifecycle', life.said,
+        'passing on main', life.met),
       this.criterion('the remaining debt enumerated (wrong-way layer edges)', edges, 'counted', Number.isFinite(edges)),
       this.criterion('the leaks still pinned failing', pinned, 'counted', Number.isFinite(pinned))] };
   }

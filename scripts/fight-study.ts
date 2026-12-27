@@ -3,7 +3,6 @@ import type { Creature } from '../src/creature';
 import type { Battle } from '../src/battle';
 import type { Command } from '../src/model';
 import { PlayTool } from '../src/cli/play-tool';
-import { Environment } from '../src/campaign/environment';
 import { CombatChoices } from '../src/ui/combat-choices';
 import { CombatTelling } from '../src/ui/combat-telling';
 import { FoeIntents } from '../src/foe-intents';
@@ -74,7 +73,7 @@ export class FightStudy {
     if (reading.tolerated || !foes.length || !company.length) { return undefined; }
     const setup: Setup = { seed: `study:${band.id}`, catalog: campaign.catalog, company, foes, lead: company[0]!.id,
       prisoners: world.relates('takesPrisoners') && world.test(ModuleWriter.call('takesPrisoners', band.id)),
-      place: Environment.encounter(world, party, company.map(c => c.id), band.id),
+      place: NoviceFights.placed(world, party, company.map(c => c.id), band.id),
       ...reading.moment ? { moment: reading.moment } : {} };
     const ways = Object.fromEntries(this.ways.map(w => [w, [] as Bout[]])) as Record<Way, Bout[]>;
     for (let t = 0; t < trials; t++) {

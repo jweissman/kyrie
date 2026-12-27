@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { QualityBands } from '../quality/bands';
+import { LastNight } from './last-night';
 import type { Reading } from './page';
 
 // The performance synthesis (the owner, 28 November: "maybe you could take a cycle through synthesizing our performance
@@ -8,14 +9,19 @@ import type { Reading } from './page';
 // came. The experience gate's (scripts/quality), read tonight where the nightly gives its readings, else the CI
 // baseline kept from a night's; BRIEF.md §4's targets where it states one, else the gate's ratchet alone; and what the
 // performance instruments printed and a builder kept (scripts/performance/readings.json: the fresh start, the walked
-// lives' plateau, an act settled in the browser). Only the start is charged to the headline (HealthScoreModel.start).
+// lives' plateau, an act settled in the browser), a browser's by main's last run where one is taken in
+// (scripts/health/last-night.ts). Only the start is charged to the headline (HealthScoreModel.start).
 export interface Kept { id: string; label: string; unit: string; low: number; high: number; target?: number;
   date: string; source: string }
 export interface PerformanceRow { id: string; label: string; target: number | null; unit: string;
   reading: number | null; high?: number; status: string; source: string;
-  // When a kept reading was made (scripts/performance/readings.json); none for the gate's, read tonight or its band.
-  date?: string }
+  // When a reading was made (scripts/performance/readings.json, main's last runs); none for the gate's read tonight.
+  date?: string;
+  // No reading of main's at all: the gate's kept band stands in for one.
+  band?: true }
 
+// The gate's numbers of one night, its day, and how it is said.
+interface Tonight { numbers: Record<string, number>; said: string; date: string }
 export class PerformanceSynthesis {
   static readonly kept = 'scripts/performance/readings.json';
   static readonly quality = 'scripts/quality/baseline.json';
@@ -48,12 +54,17 @@ export class PerformanceSynthesis {
   // it is fresh: what a local reading takes before the kept band (OR-9223: the band's start read 4.73 s where the
   // nightly of 16 December had read 3.04 s). None where it is stale or keeps no numbers.
   static readonly health = 'doc/architecture/health.json';
-  static night(root: string, now = Date.now()): { numbers: Record<string, number>; said: string } | null {
+  static night(root: string, now = Date.now()): Tonight | null {
+    const page = this.paged(root, now), { gate } = LastNight.read(root);
+    if (!gate || (page && page.date > gate.day)) { return page; }
+    return { numbers: gate.numbers, said: `the experience gate on ${gate.day} (nightly run ${gate.run})`, date: gate.day };
+  }
+  private static paged(root: string, now: number): Tonight | null {
     const r = (this.json(join(root, this.health)) as { readings?: Record<string, Reading> } | null)?.readings
       ?.performance;
     if (!r?.numbers || (now - Date.parse(r.at)) / 86_400_000 > r.fresh) { return null; }
     const run = r.from.replace(/^experience gate, /, '');
-    return { numbers: r.numbers, said: `the experience gate on ${r.at.slice(0, 10)} (${run})` };
+    return { numbers: r.numbers, said: `the experience gate on ${r.at.slice(0, 10)} (${run})`, date: r.at.slice(0, 10) };
   }
   static rows(root: string, env = process.env, at = Date.now()): PerformanceRow[] {
     const read = this.json(env.QUALITY_READINGS) as Record<string, number | null> | null;
@@ -66,9 +77,14 @@ export class PerformanceSynthesis {
       const gate = { m: m.id, base: base[m.id], tonight: typeof now === 'number' };
       return [{ id: m.id, label, target, unit: m.unit, reading, status: this.status(reading, target, gate),
         source: typeof now !== 'number' ? `${this.quality}, ci.${m.id}` : night ? night.said
-          : 'the experience gate tonight' }];
+          : 'the experience gate tonight', ...typeof now !== 'number' ? { band: true as const }
+          : night ? { date: night.date } : {} }];
     });
-    const kept = (this.json(join(root, this.kept)) as { readings?: Kept[] } | null)?.readings ?? [];
+    const { speeds } = LastNight.read(root);
+    const kept = ((this.json(join(root, this.kept)) as { readings?: Kept[] } | null)?.readings ?? []).map(k => {
+      const s = speeds[k.id];
+      return s ? { ...k, low: s.low, high: s.high, date: s.day, source: `main's run ${s.run}` } : k;
+    });
     return [...gate, ...kept.map(k => ({ id: k.id, label: k.label, target: k.target ?? null, unit: k.unit,
       reading: k.low, ...k.high !== k.low ? { high: k.high } : {}, status: this.status(k.high, k.target ?? null),
       source: `${k.source}, ${k.date}`, date: k.date }))];

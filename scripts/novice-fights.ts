@@ -3,6 +3,8 @@ import { Battle } from '../src/battle';
 import { CreatureStore } from '../src/creature-store';
 import type { Creature } from '../src/creature';
 import type { CombatEvent, Command, Fighter, Moment } from '../src/model';
+import type { World } from 'kyr-lang';
+import { Environment } from '../src/campaign/environment';
 import { Content } from '../src/content';
 import { HarmAhead } from '../src/harm-ahead';
 import { Reckoned } from '../src/reckoned';
@@ -41,6 +43,15 @@ export type Policy = 'stand' | 'careful' | 'plain';
 export class NoviceFights {
   static readonly maxTurns = 150;
   static readonly beyond: ReadonlySet<Danger> = new Set<Danger>(['grave', 'deadly']);
+  // Where a band is fought: where it stands, as the page's own forecast has it (DangerSense.setup), and by no light of
+  // where the company stood when it was read. Every band had been fought where the read life begins: in the dark at the
+  // foot of the oubliette's stair (OR-12230), on the road into the first town (OR-12168).
+  static placed(world: World, party: string, company: string[], band: string):
+    Omit<ReturnType<typeof Environment.encounter>, 'dark'> {
+    const there = Environment.encounter(Environment.where(world, party, band), party, company, band);
+    delete there.dark;
+    return there;
+  }
   static empty(): Tally {
     return { trials: 0, won: 0, escaped: 0, died: 0, taken: 0, undecided: 0, declined: 0, fell: 0, tried: 0,
       attempts: 0, away: 0 };

@@ -106,7 +106,7 @@ export class Quality {
   static readonly screened: Screened[] = [...ScreenCensus.measures];
   static readonly held: Held[] = [...SimplicityCensus.measures];
   // What a run prints its readings after, for --from to find in its log.
-  static readonly said = 'quality readings: ';
+  static readonly said = QualityBands.said;
   static readonly labels: Record<Measure, string> = QualityBands.labels;
 
   static slice(): Reading {

@@ -3,7 +3,6 @@ import type { Creature } from '../src/creature';
 import type { CombatEvent } from '../src/model';
 import { DangerSense, type Danger } from '../src/presentation/danger-sense';
 import { Marks } from '../src/presentation/marks';
-import { Environment } from '../src/campaign/environment';
 import { ModuleWriter } from 'kyr-lang';
 import { NoviceCountry, type Band } from './novice-country';
 import { NoviceFights, type Policy, type Setup } from './novice-fights';
@@ -83,7 +82,7 @@ export class FirstHourBands {
     if (reading.tolerated || !foes.length) { return []; }
     const setup: Setup = { seed: `route:${band.id}`, catalog: campaign.catalog, company, foes, lead: company[0]!.id,
       prisoners: world.relates('takesPrisoners') && world.test(ModuleWriter.call('takesPrisoners', band.id)),
-      place: Environment.encounter(world, party, company.map(c => c.id), band.id),
+      place: NoviceFights.placed(world, party, company.map(c => c.id), band.id),
       ...reading.moment ? { moment: reading.moment } : {} };
     const said = (run.told ? DangerSense.reckon(campaign, band.id) : undefined) ?? NoviceFights.reckoned(setup);
     const out: Banded = { band: band.id, name: band.name, where: band.where, minutes: band.minutes,
