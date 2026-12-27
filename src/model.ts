@@ -121,7 +121,9 @@ export type CombatEvent = (
     // A touch spell's attack (see Touch), no weapon's: melee or ranged. image: it fell on one of the target's images,
     // and a success put that image out (see Images).
     touch?: 'melee' | 'ranged'; image?: true }
-  | { type: 'initiative'; turn: number; order: { id: string; roll: number }[] }
+  // name: of a foe made for the fight alone (a double of one of the company, in a standing glass), whom the world
+  // keeps no creature for, so that the fight is told by it once it is over (OR-12143).
+  | { type: 'initiative'; turn: number; order: { id: string; roll: number; name?: string }[] }
   | { type: 'flee'; turn: number; actor: string; success: boolean }
   | { type: 'save'; turn: number; actor: string; target: string; rolled: number; difficulty: number; success: boolean;
     stat?: string; die?: number; modifier?: number; kind?: string; level?: number; bonus?: number;

@@ -5,6 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Campaign } from '../../src/campaign/campaign';
 import { DreamOpponents } from '../../src/campaign/dream-opponents';
 import { EngineRehearsal } from '../../web/engine/engine-rehearsal';
+import { CombatPresenter } from '../../src/presentation/combat-presenter';
+import { Fought } from '../../src/presentation/fought';
 import { PlaySession } from '../../src/session/play-session';
 import { Tiny } from '../support/tiny';
 import { KyrTemplates } from '../../src/world/kyr-template';
@@ -104,6 +106,12 @@ describe('the hero page', () => {
     expect(foes()).toEqual([]);
     for (let i = 0; i < 10 && !foes().length; i++) { c.execute(glass, Campaign.autofight); }
     expect(foes().map(f => f.id)).toEqual(['mirror']);
+    // The fight told once it is over names the double, whom the world keeps no creature for, as the fight did, and as a
+    // foe: "Double_region__party_1 falls." (OR-12143).
+    const won = c.history.at(-1)!, told = Fought.told(c, [won]), { name } = c.creatureStore.peek(c.partyIds[0]!);
+    expect(won.combat.flatMap(e => e.type === 'death' ? [CombatPresenter.format(e, told)] : []))
+      .toContain(`${name}’s double falls.`);
+    expect(told.combatants.map(f => [f.name, f.team])).toEqual([[name, 'fighters'], [`${name}’s double`, 'goblins']]);
     c.execute(action('Ask the glass for a wish'));
     expect(c.creatureStore.peek(c.partyIds[0]!).traits).toContain('whims');
     expect(c.world.number(ModuleWriter.call('dreamExperience', c.playerActor!))).toBe(3);
