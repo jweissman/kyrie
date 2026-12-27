@@ -39,7 +39,7 @@ const turned = async (more?: string) => {
   for (const s of ['climb,t__track', 'scrub_path,t__scrub', 'scrub_path,t__track']) { await t.perform(`go(t__${s})`); }
   return t;
 };
-const kept = 'The heather scrub: the owlbear is beyond it, and beyond the company as it is; more hands, or more seasoning, first.';
+const kept = 'The heather scrub: the owlbear is there, and beyond the company as it is; more hands, or more seasoning, first.';
 describe('warned off the one way on it knows', () => {
   it('is told what keeps it from there wherever it stands, and led to other work in hand', async () => {
     const t = await turned(other), read = [[t.gold.map(a => a.label), t.glance.continuance?.said]];
