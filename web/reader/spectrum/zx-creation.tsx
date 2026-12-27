@@ -32,7 +32,7 @@ export class ZxCreation {
     const page = step.page, ids = new Set(page?.shown ?? step.cards.map(c => c.id)), n = page?.at ?? 0;
     const shown = step.cards.filter(c => ids.has(c.id));
     const rows: ZxRow[] = shown.map(c => ({ id: c.id, label: ZxPages.plain(c.name),
-      ...c.aside && !c.face ? { say: ZxPages.plain(`${c.name}: ${c.aside}. ${c.say ?? c.line ?? ''}`) }
+      ...c.aside && !c.face ? { say: ZxPages.plain(`${c.name}: ${c.whole ? '' : `${c.aside}. `}${c.say ?? c.line ?? ''}`) }
         : c.say ?? c.line ? { say: ZxPages.plain(c.say ?? c.line ?? '') } : {},
       ...c.shut ? { shut: c.shut } : {}, ...step.press && !c.face?.down ? { press: step.press } : {},
       ...c.figure && FigureMark.square(c.figure) ? { figure: c.figure } : {},
