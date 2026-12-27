@@ -113,9 +113,10 @@ Daze Monster needs none of these and is the SRD lane's to land.
 
 A report can give a company enough of a creature to dream it. At the inn, a drover’s scorched sheep bell brings a red
 dragon to mind. A fight also leaves a memory. Win or lose, the first full rehearsal of each opponent gives the company
-one dream XP. One, three and six distinct lessons bring the first three ranks of Oneiromancy. At the first rank the
-company can read the next opponent’s declared intention. Each rank reveals one more opponent in readiness order. Bodies, kit, the waking clock and ordinary experience
-stay as they stood when the company gathered.
+one dream XP. One, three and six distinct lessons bring the first three ranks of Oneiromancy. A rehearsal is fought as a
+fight in the world is, on the same page and by the same orders (DR-482), where every foe’s intention is already shown:
+the ranks no longer reveal any. Bodies, kit, the waking clock and ordinary experience stay as they stood when the
+company gathered, won, lost or fled.
 
 A silvered glass stands in the far room of the first depth beneath the woods or the town. Lowmouth’s undercroft holds it where the workings end. The company has to meet its own doubles there and win before it can call
 them back in rehearsal. With three dream XP, a return to the beaten glass lets one waking member learn Whims.

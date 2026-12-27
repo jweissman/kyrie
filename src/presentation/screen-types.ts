@@ -1,4 +1,5 @@
 import type { ConditionMark } from './condition-marks';
+import type { Choice } from './choice-list';
 import type { Held } from './press';
 import type { BondRow } from './bonds-shown';
 import type { QuarterRow } from './quarters';
@@ -557,6 +558,8 @@ export interface CombatScreen {
   // And what it cost each of the company, from the fight's own record (FightChange): how they stand, the harm taken
   // and the mending had, every client drawing these words (OR-10181).
   cost?: string[];
+  // The ways on from it, where they are more than going on at the place it was fought in (a rehearsal's).
+  onward?: Choice[];
 }
 export interface CombatantRow extends Stands {
   readiness?: { points: number; full: number; role: string };

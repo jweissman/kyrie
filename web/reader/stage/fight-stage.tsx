@@ -89,8 +89,8 @@ export class FightStage {
     // cut at the field's fold (the owner, 2 December); the company stands under it, always in view.
     Scrolled.useHeld(sides, '.foes', asked);
     // A fight the page never had to ask about (one foregone, fought through by the company's own tactics: BP-01) is
-    // told by its end, in a sentence or two, not shown as a fight page.
-    if (asked.outcome && (mark?.first ?? true)) { return <FightStage.Told app={app} log={log} show={show} />; }
+    // told by its end, in a sentence or two, not shown as a fight page; one rehearsed has its own ways on, and is.
+    if (asked.outcome && !asked.onward && (mark?.first ?? true)) { return <FightStage.Told app={app} log={log} show={show} />; }
     // A heavy blow taken shakes the field once (keyed by the blow, as the Spectrum's).
     const shake = FightStage.shaken(combat) ? ` shaken${(combat.exchanges.at(-1)?.n ?? 0) % 2 ? ' again' : ''}` : '';
     // The page in its regions (OR-8024, the owner, 8 December: the head had been "chaos", the round, the place, the

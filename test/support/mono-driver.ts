@@ -653,13 +653,14 @@ export class MonoDriver {
     if (!await this.page.locator(at).count()) { return; }
     await this.click(at); await this.page.waitForSelector('.fight.across'); await this.settle();
   }
-  async fight(strategy: (state: MonoInspection) => Promise<void> = () => this.key('t')) {
+  // Fought to its end, and on from it, unless it is to be left on its end's page (held).
+  async fight(strategy: (state: MonoInspection) => Promise<void> = () => this.key('t'), held = false) {
     for (let guard = 0; guard < 200; guard++) {
       const state = await this.inspect();
       if (state.mode !== 'combat') { return; }
       if (state.combat?.ours && !state.combat.outcome) { await strategy(state); }
       // A fight that has ended is held on its page until the player goes on.
-      else if (state.combat?.outcome) { await this.pick(c => c.id === 'onward', 'go on'); }
+      else if (state.combat?.outcome) { if (held) { return; } await this.pick(c => c.id === 'onward', 'go on'); }
       else { await this.page.waitForTimeout(20); }
     }
     throw new Error('Combat did not finish');

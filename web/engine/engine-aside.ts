@@ -12,6 +12,8 @@ import { ChoiceList } from '../../src/presentation/choice-list';
 import type { Screen } from '../../src/presentation/screen-types';
 import type { Question } from '../../src/frame/talk-question';
 
+// Whatever holds a grave move chosen once: the session, or a rehearsal.
+export type Arming = Pick<PlaySession, 'arm'>;
 // What the host answers to a command of the session's own, no act of the world (an aim followed, the focus), and the
 // question asked of each frame it tells, from the session's focus (OR-1451, engine-focus.md §4). The frame last told is
 // kept: a command of the focus alone (turning to someone, a page of the talk, the wares) is answered by it again, its
@@ -92,14 +94,16 @@ export class EngineAside {
     const way = ChoiceList.command(ChoiceList.ways(screen?.exits ?? []).choices, command);
     return way ? { said: way.label, move: true, named: false } : { said: '', move: false, named: true };
   }
+  // The place as it was last told, no fight's end nor episode put on again with it.
+  get rest(): Frame | undefined { return EngineAside.over(this.shown); }
   // The frame last told, if any (EngineHost.guarded: an act refused where no frame can be built).
   get last(): Frame | undefined { return this.shown; }
   // A grave move of a fight chosen once (focus:arm, OR-2802), armed within the battle's turn, where the session's
-  // command is under way and takes no other: true where it was one.
-  static arms(session: PlaySession, command: string): boolean {
+  // command is under way and takes no other: true where it was one. by: what holds it, the session or a rehearsal.
+  static arms(by: Arming, command: string): boolean {
     const asked = Focusing.parse(command);
     if (asked?.kind !== 'arm') { return false; }
-    session.arm(asked.command);
+    by.arm(asked.command);
     return true;
   }
   // An aim followed, told in a line on the frame alone (EngineHost.perform); and, as any act done where the company

@@ -1,14 +1,12 @@
-import { Portraits } from '../../src/ui/portraits'; import { ActWhole } from './act-whole';
-import { CompanyPortraits } from '../../src/paintings/company-portraits';
-import { PlaySession } from '../../src/session/play-session';
+import { ActWhole } from './act-whole'; import { PlaySession } from '../../src/session/play-session';
 import { SessionAttention } from '../../src/session/session-attention';
 import { PlayerView } from '../../src/presentation/player-view'; import { PlayerFrame } from '../../src/presentation/player-frame';
 import type { Commanded, Given } from '../../src/session/command-coordinator';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { FictionalTime } from '../../src/time/fictional-time';
 import { Undertakings } from '../../src/presentation/undertakings';
-import { ScreenModel } from '../../src/ui/screen-model'; import { CombatModel } from '../../src/ui/combat-model';
-import { FightFlow } from './fight-flow'; import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing'; import { FightStopped } from '../../src/ui/fight-stopped';
+import { ScreenModel } from '../../src/ui/screen-model'; import { FightFrame } from './fight-frame';
+import { FightFlow } from './fight-flow'; import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing';
 import type { Battle } from '../../src/battle'; import { Travel } from '../../src/session/travel';
 import type { Command } from '../../src/model';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -48,8 +46,6 @@ interface Context { said: string; move: boolean; named: boolean; way?: string; t
 // The engine's side of play. It holds the one PlaySession, carries out what the player chose, and answers with a
 // frame: everything the page draws. A fight pauses on each of the company's turns until the page sends a choice.
 export class EngineHost {
-  private readonly rehearsal = new EngineRehearsal(() => this.saving(),
-    () => this.post({ kind: 'frame', frame: this.settled() }));
   // Whether a game is kept after each frame. A spec worker keeps none unless it proves keeping: each keying held its
   // world for seconds, and a spec of many lives piled them to some 3 GB (OR-7963; test/support/lean-caches).
   static keeps = true; private session?: PlaySession;
@@ -94,7 +90,6 @@ export class EngineHost {
   get played(): PlaySession | undefined { return this.session; } warm() { this.starts.warmRules(); }
   async handle(request: Request): Promise<unknown> {
     if (EngineTakeUp.waits.has(request.kind)) { await this.up.settled(); }
-    if (request.kind === 'rehearsal') { return this.busy !== undefined || this.turn ? null : this.rehearsal.take(this.session, request); }
     EngineHost.live?.add(this); this.up.still = false;
     // What a developer needs to reproduce what the player sees (the oracle, OR-1151): asked, it changes nothing, not
     // even the danger reckoned ahead is let go for it.
@@ -122,13 +117,14 @@ export class EngineHost {
       case 'begin': return this.begin(request); case 'ready': this.starts.prepare(request); return null;
       case 'resume': return this.resume(request.saved, { world: request.world, apart: request.apart });
       // A grave move of a fight chosen once (OR-2802), within the battle's turn: armed, and the frame told again.
-      case 'perform': return this.turn && EngineAside.arms(this.session!, request.command) ? this.frame()
+      case 'perform': return this.turn && EngineAside.arms(this.rehearsal.arming!, request.command) ? this.frame()
         : this.command(() => this.repeats.stale(request) ?? this.repeats.pressed(request)
           ?? this.whole(request.command), request.command);
       case 'fight': if (!this.flow.held(request.choice, () => { this.pressing = false; this.post({ kind: 'frame', frame: this.frame() }); })) {
         this.pressing = !!request.through; this.fight(request.choice);
       } return null;
       case 'travel': return this.command(() => this.repeats.stale(request) ?? this.travel(request.destination));
+      case 'rehearsal': return this.command(() => this.rehearsal.take(request.move));
       case 'plan': this.sought = request.destination; this.ahead();
         return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
       // A journey given up: it is no longer held, nor shown.
@@ -138,7 +134,8 @@ export class EngineHost {
       // With the story so far, so that a game opened from the file has its Story page (the review's A24).
       // A save file says which build made it (COR-06: it had carried no stamp): it is checked as it is opened, as
       // any file brought in is, and one too old to open says whose it was.
-      case 'checkpoint': await this.working; await this.up.settled();
+      // A rehearsal under way is no command: the game is as it stood before it.
+      case 'checkpoint': if (!this.rehearsal.on) { await this.working; } await this.up.settled();
         return this.session ? JSON.stringify({ build: BuildStamp.current, checkpoint: this.session.checkpoint(true),
           log: this.log, ...this.bound ? { bound: this.bound } : {} }) : null;
       // Every surface earned (the oracle's; a spec's earned stage, OR-1245), and the frame drawn again with them.
@@ -268,7 +265,8 @@ export class EngineHost {
   // fight waiting on the player went unanswerable: the review's A2); nor refused, but answered (EngineUnderway).
   // pressed: the act asked for, which what is being taken up may be given up for (EngineTakeUp.yieldTo).
   private command<T>(run: () => Promise<T>, pressed?: string): Promise<T> {
-    const busy = this.busy === this.game && this.underway.answer(this.working, this.aside, this.turn && this.frame());
+    const busy = this.busy === this.game && this.underway.answer(this.working,
+      () => this.rehearsal.told ?? this.aside.last, this.turn && this.frame());
     if (busy) { return busy as Promise<T>; }
     const game = this.busy = this.game, asked = performance.now();
     const done = this.up.yieldTo(pressed).then(() => { this.waited = performance.now() - asked; return run(); })
@@ -291,6 +289,13 @@ export class EngineHost {
     return game === this.game ? this.controller(battle).finally(() => { this.choosing += performance.now() - since; })
       : Promise.resolve(Tactics.choose(battle.state, battle.plain(battle.legalCommands())));
   }
+  // A rehearsal's fight begun, opening so, or let go of whole; asked by the one controller every fight is.
+  rehearses(opening: string[] = []) {
+    this.opening = opening; this.turn = this.fought = undefined; this.pressing = false; this.choosing = 0;
+    return this.controlling(this.game);
+  }
+  // The place told as it stands, nothing done in it told again: come back to, it is not opened over again.
+  back(): Frame { this.crossed = true; return this.afresh(); }
   // A journey along known ways: each leg the command the page offers for it, told as it is made; the frame it ends
   // with says each leg (where it came, when, how the way went, what came of it), and why it stopped if it did.
   // Where the company set out for and has not come to: held until it arrives, sets out for somewhere else, or gives
@@ -374,6 +379,7 @@ export class EngineHost {
   // the company's fought by its own tactics, until the fight ends or the engine's one rule stops it (see PressOn),
   // which says why (Pressing.halted).
   private pressing = false; private readonly pressed = new Pressing(); private readonly flow = new FightFlow();
+  readonly fights = new FightFrame(this.pressed, this.flow);
   readonly controller = (battle: Battle) => new Promise<Command>(resolve => {
     // A fight begins where the company now is (it may have just come there), not where the page last showed it.
     if (!this.opening.length) {
@@ -393,7 +399,7 @@ export class EngineHost {
   private fight(choice?: string | Command) {
     const turn = this.turn; if (!turn) { return; }
     const chosen = typeof choice === 'object' ? choice : FightFlow.choice(turn.battle, choice);
-    this.turn = undefined; this.session?.arm(undefined); turn.resolve(chosen);
+    this.turn = undefined; this.rehearsal.arming?.arm(undefined); turn.resolve(chosen);
   }
   // An act and its frame, one (ActWhole): where the frame cannot be built, the act is taken back whole. A journey's
   // legs are each a command, kept as they are told (MT-31, whether a journey is one unit, is open).
@@ -423,17 +429,20 @@ export class EngineHost {
   // with it: taken up only once the world new to keep was keyed (rest), the page's first press had come before it and
   // paid for it within its act (take-up:factors,den and go, OR-8825).
   // And a press made meanwhile goes before the keep, which waits for its command (EngineTakeUp.clear, OR-7110).
-  private saving() { void this.up.clear(this, () => this.busy === this.game && this.working).then(() => this.keep()); }
+  saving() {
+    void this.up.clear(this, () => !this.rehearsal.on && this.busy === this.game && this.working)
+      .then(() => this.keep());
+  }
   private static held(session: PlaySession) { return session.campaign.world; }
   // What changed is kept; the world it happened in, only when it is new.
   private async keep() {
-    if (!this.session || this.turn) { return; } if (!EngineHost.keeps) { this.rest(); return; }
+    if (!this.session || this.turn && !this.rehearsal.on) { return; } if (!EngineHost.keeps) { this.rest(); return; }
     const session = this.session, game = this.game; let at = session.keeping(this.bound);
     try {
       if (!at) { this.rest(); return; }
       // A world new to keep is keyed first, a part at a time, an act pressed meanwhile answered between (WorldKeying).
       const checkpoint = await this.worlds.standing(session, () => this.session === session && game === this.game
-        && !this.turn && this.busy !== game, () => this.up.under, EngineHost.held);
+        && (this.rehearsal.on || !this.turn && this.busy !== game), () => this.up.under, EngineHost.held);
       at = session.keeping(this.bound);
       if (!checkpoint || !at) { return; }
       // Marked kept before it is packed: a second keep asked meanwhile (a followed aim's) finds nothing to keep.
@@ -503,6 +512,7 @@ export class EngineHost {
     return leaf;
   }
   private frame(): Frame {
+    const rehearsed = this.rehearsal.frame(this.turn?.battle, this.opening); if (rehearsed) { return rehearsed; }
     const session = this.session!, campaign = session.campaign;
     // With what the page's rows draw of the journeys and no more (Itineraries.framed, OR-7965): the map's chart is laid
     // once the frame has gone (EngineChart, OR-11326).
@@ -511,15 +521,6 @@ export class EngineHost {
     this.screen = ScreenViews.paged(campaign, Itineraries.framed(campaign, this.screen ?? ScreenModel.build(campaign)));
     // A generated world is named on the page for the region the company is in, as it goes on past the first.
     const region = this.frontier && this.screen.path.find(p => p.kind === 'region')?.name;
-    // In a fight, the company's own by their one face, as on their pages and on the scene (Portraits.member, OR-1070).
-    // A foe who is someone by their own likeness, as the company is (M19-78).
-    const faces = new Map([...this.turn || this.fought ? Portraits.foes(campaign) : [],
-      ...Portraits.company(this.screen.party)]);
-    // The words each of the company is spoken of in, for what they say and do in a fight (see Barks).
-    const said = new Map(this.screen.party.flatMap(m => {
-      const words = m.ref ? /pron_(he|she|they)$/.exec(CompanyPortraits.said(campaign.world, m.ref) ?? '')?.[1] : undefined;
-      return words ? [[m.id, words] as const] : [];
-    }));
     // Told before the story is sent: the opening is the story's first entry (see leaf). The journey held is read after
     // the page is told (coming to it lets it go), and goes on first of what the glance leads with.
     const leaf = this.leaf(), going = this.journeying();
@@ -531,11 +532,9 @@ export class EngineHost {
       entries: this.log.slice(-120), leaf,
       // A fight that ended the story is held too, ahead of the end: the last act chosen in it had gone unseen, the
       // page turning to the end as it was struck (the cold playtest's "my last strike's result never shown": CMB-02).
-      ...this.turn ? { combat: FightStopped.waits(CombatModel.build(this.turn.battle, BandNames.of(campaign), faces,
-        { said, quick: true, moving: this.flow.running }), this.turn.battle, this.pressed, BandNames.of(campaign)) }
-        : this.fought && this.told
-          ? { combat: CombatModel.ended(this.fought, this.told.event.combat,
-            { called: BandNames.of(campaign), faces, said }) } : {},
+      ...this.turn ? { combat: this.fights.waits(this.turn.battle, { campaign, party: this.screen.party }) }
+        : this.fought && this.told ? { combat: FightFrame.ended(this.fought, this.told.event.combat,
+          { campaign, party: this.screen.party }) } : {},
       opening: this.opening.filter(Boolean), atmosphere: Atmospheres.of(this.screen, Scenery.indoor(this.screen)),
       ...this.screen.running ? {} : { ending: Obituary.ending(campaign) },
       chronicle: PlayerView.chronicle(campaign)
@@ -545,6 +544,7 @@ export class EngineHost {
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
   protected readonly aside = new EngineAside(() => ({ session: this.session, screen: this.screen, acting: this.up.under
     || this.busy === this.game && !this.turn && this.working }), m => this.post(m), () => this.up.heard());
+  private readonly rehearsal = new EngineRehearsal(this, this.aside);
   // A command of the session's own done (an aim followed, the focus), held as the last, and the game kept.
   private readonly keeping = (done: Commanded) => { this.commanded = done; this.saving(); };
   protected asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }

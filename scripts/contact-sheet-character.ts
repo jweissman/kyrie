@@ -96,14 +96,17 @@ export class SheetCharacter {
     await cam.step('memories', `The company's remembered opponents, ${caption}`, async () => {
       await d.click('[data-choice="trial:memories"]'); await d.page.waitForSelector('[data-choice^="trial:foe:"]');
     });
-    await cam.step('rehearsal', `The company rehearses the dragon in the drover’s account, ${caption}`, async () => {
+    // The fight's own page (DR-482): its threshold, a turn of it by rounds, and its end with its ways on.
+    await cam.step('rehearsal', `The company rehearses the dragon in the drover’s account, ${caption}: the threshold`, async () => {
       await d.click('[data-choice="trial:foe:dragon/red_lineage"]');
-      await d.click('[data-choice="trial:start-hold"]'); await d.page.waitForSelector('.trial-field');
-      await d.click('[data-choice="trial:play"]'); await d.page.waitForSelector('.trial-exchanges li');
-      if (await d.page.locator('[data-choice="trial:pause"]').count()) {
-        await d.click('[data-choice="trial:pause"]');
-      }
-      await d.page.waitForSelector('[data-choice="trial:play"], [data-choice="trial:again"]');
+      await d.page.waitForSelector('.fight .hand-menu > *'); await d.settle();
+    });
+    await cam.step('rehearsal-turn', `The dragon rehearsed, ${caption}: a turn of it`, () => d.engage('rounds'));
+    await cam.step('rehearsal-end', `The dragon rehearsed, ${caption}: its end, and the ways on`, async () => {
+      await d.fight(() => d.key('t'), true); await d.page.waitForSelector('[data-choice="trial:company"]');
+    });
+    await cam.step('rehearsal-over', `Back from the dragon, ${caption}`, async () => {
+      await d.click('[data-choice="trial:company"]'); await d.page.waitForSelector('.company-gallery');
     });
   }
   static async walk(run: SheetRun): Promise<void> {

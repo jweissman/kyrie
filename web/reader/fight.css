@@ -276,6 +276,8 @@
   /* Ended, the hand is one row (the way on): the telling takes the room the hand's rows had, so that the last blows
      and how it ended stand in view together (the owner's playtest, 13 December, OR-8422). */
   :root .fight.layout-field.fight.ended { --rows: 1; }
+  /* A rehearsal's end has three ways on (DR-482). */
+  :root .fight.layout-field.fight.ended:has(.hand-menu > :nth-child(3)) { --rows: 3; }
 }
 /* A band of four or more stands two abreast where the page has the height, each an upright card with its picture over its
    words, so that six are no list of names (DR-482). --n: how many rows of them. */

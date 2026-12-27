@@ -134,8 +134,8 @@ unchanged: would a player willingly make a fifth expedition?
   (OR-11797).
 - **Spells to the ninth level** for every school and domain, metamagic chosen in the fight, dragon wardens, and a
   tenth-level site to be reached from the first town's inn with its warning said (the owner's arcane branch).
-- **The reading room:** a fight opens in active time, with "Fight by rounds" its last row; the rehearsal and the company
-  are watched, not commanded (DR-431); the sheet is read a page at a time and the encyclopedia is set as a shelf.
+- **The reading room:** a fight opens in active time, with "Fight by rounds" its last row; a rehearsal is
+  that same fight, with nothing lost by losing it (DR-482); the sheet is read a page at a time and the encyclopedia is set as a shelf.
 - **Gaddow Steps,** the owner's adventure of the orchard on the water; and an evening's play shared over a tailnet
   (PR #103).
 - **A led life costs half:** eighty moves took 70 seconds and take 32, every step the same (OR-8587, OR-11799). The first

@@ -1,74 +1,117 @@
+import type { Battle } from '../../src/battle';
+import type { Command, DreamOpponent } from '../../src/model';
+import { CompanyFight } from '../../src/company-fight';
+import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
-import type { Request } from '../../src/creation/protocol';
-import { PresentationResources } from '../../src/ports/presentation-resources';
+import { Focusing, type Focus } from '../../src/session/focus';
+import type { Screen } from '../../src/presentation/screen-types';
 import { CompanyMirror } from '../../src/campaign/company-mirror';
-import type { DreamOpponent } from '../../src/model';
 import { DreamOpponents } from '../../src/campaign/dream-opponents';
-import { CompanyRehearsal } from '../../src/ui/company-rehearsal';
+import { BandNames } from '../../src/narrative/band-names';
+import { Barks } from '../../src/narrative/barks';
 import { DreamBook } from '../../src/ui/dream-book';
-import type { RehearsalPage } from '../../src/presentation/rehearsal-view';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Arming, EngineAside } from './engine-aside';
+import { FightFrame } from './fight-frame';
 
-interface Desk {
-  session: PlaySession; revision: number; foes: DreamOpponent[]; page: RehearsalPage;
-  foe?: DreamOpponent; trial?: CompanyRehearsal;
+// What a rehearsal asks of the host: its session, and the game kept as it stands; its fight begun, and the controller
+// it is asked by; and the place come back to.
+export interface Stage {
+  readonly played: PlaySession | undefined; readonly fights: FightFrame;
+  rehearses: (opening?: string[]) => (battle: Battle) => Promise<Command>; back: () => Frame; saving: () => void;
 }
-type Move = Extract<Request, { kind: 'rehearsal' }>;
+// Under way: the place's frame the company left for it, its screen as the fight stands on it, and what the foes are
+// called; told: its frame last told; armed: a grave move of it chosen once.
+interface Under {
+  place: Frame; screen: Screen; called: ReadonlyMap<string, string>; told?: Frame; armed?: string | undefined;
+}
+type Fought = Pick<Under, 'called'> & { battle: Battle };
+
+// A fight rehearsed (the owner, 27 December: "identical to the combat experience, just without consequences for
+// losing"; DR-482): a foe the company has met or heard of, fought as a fight in the world is, by the host's one
+// controller, on the fight's own page. Both sides are copies (CompanyMirror), so that it writes nothing to the
+// campaign: its frames stand on the frame the company left the place on, no command is open, and the game is kept
+// through it as it stood before it. Its first bout with each foe, won or lost, leaves the dream's lesson.
 export class EngineRehearsal {
-  private serial = 0;
-  private current?: Desk;
-  private learned?: PlaySession;
-  constructor(private readonly kept?: () => void, private readonly wake?: () => void) {}
-  close() { this.current?.trial?.close(); this.current = undefined; }
-  take(session: PlaySession | undefined, r: Move): RehearsalPage | null {
-    return session?.campaign.within(() => this.move(session, r)) ?? null;
+  private static readonly left = 'That game is no longer under way.';
+  private tries = 0;
+  private under?: Under;
+  constructor(private readonly host: Stage, private readonly aside: EngineAside) {}
+  get on(): boolean { return !!this.under; }
+  // The frame last told of the one under way.
+  get told(): Frame | undefined { return this.under?.told; }
+  // What holds a move of a fight chosen once (Focus.armed): the session for one in the world, and this for one
+  // rehearsed, so that the game is the same through it.
+  get arming(): Arming | undefined { return this.under ? this : this.host.played; }
+  arm(command: string | undefined): void { if (this.under) { this.under.armed = command; } }
+  // The game left for another: nothing more is asked of its fight, nor told.
+  close(): void { this.under = undefined; }
+  private get place(): Frame { return this.aside.rest ?? this.host.back(); }
+  // A foe chosen is fought at once. Any other move is a page of the company's own: whom they can bring to mind, or the
+  // company gathered; and one no longer to be brought to mind, the list as it is now.
+  async take(move: string): Promise<Frame> {
+    const s = this.host.played;
+    if (!s) { throw new Error('No game is under way'); }
+    const c = s.campaign, foes = move === 'company' ? undefined : c.within(() => DreamOpponents.of(c));
+    const foe = foes?.find(f => `foe:${f.id}` === move);
+    if (foe) { return this.over(s, foe, await this.fought(s, foe)); }
+    this.host.saving();
+    return { ...this.place, rehearsal: foes ? DreamBook.page(foes, c.dreamLessons) : 'ready' };
   }
-  private move(s: PlaySession, r: Move): RehearsalPage | null {
-    if (this.current?.session !== s || this.current.revision !== s.revision) { this.close(); }
-    const desk = this.current;
-    if (r.move === 'memories' && r.bout === undefined && !desk) { return this.open(s); }
-    if (!desk || desk.page.bout !== r.bout) { return null; }
-    if (r.move === 'leave') {
-      this.close();
-      if (this.learned === s) { this.learned = undefined; this.wake?.(); }
-      return null;
+  // The fight, to its end.
+  private async fought(s: PlaySession, foe: DreamOpponent): Promise<Fought> {
+    const c = s.campaign, place = this.place;
+    // Drawn anew at each try, by its number, and never from the campaign's own draws.
+    const seed = ['rehearsal', s.seed, s.revision, foe.id, ++this.tries].join(':');
+    const battle = c.within(() => CompanyMirror.rehearsed(c, foe, seed));
+    battle.heard(Barks.before(c.history.flatMap(e => e.voiced ?? [])));
+    const called = new Map([...BandNames.of(c), ...battle.view.combatants.flatMap(f =>
+      foe.called && f.team !== 'fighters' ? [[f.id, foe.called] as const] : [])]);
+    const under = this.under = { place, called, screen: EngineRehearsal.staged(place.screen) };
+    const control = this.host.rehearses([DreamBook.opening(foe)]);
+    this.host.saving();
+    try {
+      await c.during(() => CompanyFight.through(battle, b => { this.held(under); return control(b); }));
+      this.held(under);
+    } finally {
+      battle.close();
+      if (this.under === under) { this.under = undefined; this.host.rehearses(); }
     }
-    const p = desk.page;
-    if (p.revision !== r.revision || !(p.rows.some(c => c.id === 'trial:' + r.move)
-      || r.move === 'pulse' && p.running)) { return p; }
-    if (r.move === 'memories') { return this.open(s); }
-    if (r.move.startsWith('foe:') || r.move === 'again') {
-      const foe = r.move === 'again' ? desk.foe : desk.foes.find(f => f.id === r.move.slice(4));
-      return foe ? this.open(s, foe) : p;
-    }
-    if (desk.foe && (r.move === 'start-strike' || r.move === 'start-hold')) {
-      const { battle } = CompanyMirror.of(s.campaign, desk.foe);
-      desk.trial = new CompanyRehearsal(battle, r.move === 'start-hold' ? 'hold' : 'strike',
-        { bout: ++this.serial, foe: desk.foe, rank: DreamBook.rank(s.campaign.dreamLessons.length) });
-      return desk.page = desk.trial.show();
-    }
-    if (!desk.trial) { return p; }
-    const next = desk.trial.take(r.move, p.revision);
-    if (next.outcome) {
-      const learned = desk.trial.finish(s.finishDream.bind(s));
-      const award = learned ? 'Earned 1 dream XP.' : desk.trial.withdrew
-        ? 'The company withdrew before the lesson was complete.' : 'Lesson already learned.';
-      next.study = award + ' ' + DreamBook.study(s.campaign.dreamLessons.length);
-      if (learned && s.campaign.dreamLessons.length === 1) { next.study += '. In dreams you can now read an opponent’s next intention.'; }
-      if (learned && s.campaign.dreamLessons.length === 3) {
-        next.study += '. A standing glass you have beaten can teach one of you Whim.';
-      }
-      desk.revision = s.revision;
-      if (learned) { this.learned = s; this.kept?.(); }
-    }
-    return desk.page = next;
+    return { battle, called };
   }
-  private open(session: PlaySession, foe?: DreamOpponent) {
-    this.close();
-    const foes = DreamOpponents.of(session.campaign);
-    const page = DreamBook.page(++this.serial, foes, session.campaign.dreamLessons, foe);
-    const race = foe?.body?.raceId ?? foe?.cast?.[0]?.raceId;
-    if (race) { page.plate = PresentationResources.creaturePortraits().face(session.campaign.catalog, race)?.medium; }
-    this.current = { session, foes, page, revision: session.revision, ...foe ? { foe } : {} };
-    return page;
+  private held(under: Under): void { if (this.under !== under) { throw new Error(EngineRehearsal.left); } }
+  // Its end, as a fight's is told, with the lesson it leaves and its ways on; the place told as it stands beneath it,
+  // not the act done before it over again.
+  private over(s: PlaySession, foe: DreamOpponent, { battle, called }: Fought): Frame {
+    const c = s.campaign;
+    const lesson = DreamBook.lesson(battle.record, () => s.finishDream(foe.id, battle), () => c.dreamLessons.length);
+    const back = this.host.back(), screen = EngineRehearsal.staged(back.screen);
+    return c.within(() => {
+      const combat = FightFrame.ended(battle, battle.events, { campaign: c, party: screen.party, called });
+      return EngineRehearsal.frame({ ...back, screen, opening: [], combat: { ...combat,
+        after: [...combat.after ?? [], ...lesson], onward: DreamBook.onward(foe) } }, { kind: 'place' });
+    });
+  }
+  // The frame of the one under way as it waits on the player (battle), told instead of the place; none, where none is.
+  frame(battle: Battle | undefined, opening: string[]): Frame | undefined {
+    const u = this.under, s = this.host.played;
+    if (!u || !s || !battle) { return u && (u.told ?? u.place); }
+    const c = s.campaign, focus = { ...Focusing.unarmed(s.focus), ...u.armed ? { armed: u.armed } : {} };
+    return u.told = c.within(() => EngineRehearsal.frame({ ...u.place, screen: u.screen, opening,
+      combat: this.host.fights.waits(battle, { campaign: c, party: u.screen.party, called: u.called }) }, focus));
+  }
+  // The place's screen with the rehearsal said for its name, and lit: what is brought to mind is seen.
+  private static staged(screen: Screen): Screen {
+    const lit = { ...screen, place: { ...screen.place, name: DreamBook.place } };
+    delete lit.dark;
+    return lit;
+  }
+  // The place's frame with the fight in it: the fight's own question, over the place's rows and books as last asked.
+  private static frame(frame: Frame, focus: Focus): Frame {
+    const { marks, ways, resting, books, lens } = frame.question ?? {}, asked = { ...frame };
+    delete asked.travel; delete asked.repeat;
+    return { ...asked, question: { ...marks ? { marks } : {}, ...ways ? { ways } : {},
+      ...resting ? { resting } : {}, ...books ? { books } : {}, ...lens ? { lens } : {},
+      ...MenuTree.question({ ...asked, rest: false }, focus) } };
   }
 }

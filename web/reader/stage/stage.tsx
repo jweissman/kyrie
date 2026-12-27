@@ -40,7 +40,7 @@ export class Stage {
         <div className="intentions" data-region="choices">
           {mode === 'prologue' && <PrologueStage.View app={app} />}
           {mode === 'fallen' && <BookStage.Ending app={app} />}
-          {mode === 'combat' && <FightStage.View app={app} />}
+          {mode === 'combat' && <FightStage.View key={s.fight?.bout} app={app} />}
           {mode === 'book' && (s.view === 'hero' ? <HeroPage.View app={app} /> : <BookStage.View app={app} />)}
           {mode === 'talk' && menu.talk && <TalkStage.View app={app} talk={menu.talk} />}
           {mode === 'explore' && <WorldStage.View app={app} />}

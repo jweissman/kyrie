@@ -296,7 +296,7 @@
   "knowledge-door.[\"src/ui/waylaid.ts\",\"rules\"]": {"direction":"min","value":1},
   "knowledge-door.[\"web/engine/bound-journey.ts\",\"facts\"]": {"direction":"min","value":1},
   "knowledge-door.[\"web/engine/bound-journey.ts\",\"world\"]": {"direction":"min","value":2},
-  "knowledge-door.[\"web/engine/engine-host.ts\",\"world\"]": {"direction":"min","value":2},
+  "knowledge-door.[\"web/engine/engine-host.ts\",\"world\"]": {"direction":"min","value":1},
   "knowledge-door.[\"web/engine/leg-told.ts\",\"world\"]": {"direction":"min","value":2},
   "kyr-modern.files.data/adventures/book-of-faces/cisterns.kyr": {"direction":"min","value":1},
   "kyr-modern.files.data/adventures/book-of-faces/warrior.kyr": {"direction":"min","value":1},

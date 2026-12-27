@@ -53,13 +53,14 @@ export class FightHand {
   }
   private static hand(sections: Section[], timed: boolean): Hand {
     const strike = this.choices(sections, 'strike'), levels: Record<string, HandPage[]> = {};
-    const onward = this.choices(sections, 'onward')[0] ?? this.choices(sections, 'clock')[0];
+    // What is chosen of a fight that is over (a rehearsal has more than its one Go on), or of one left to run.
+    const onward = ['onward', 'clock'].map(id => this.choices(sections, id)).find(rows => rows.length);
     const orders = this.choices(sections, 'orders');
     if (orders.length && !this.choices(sections, 'pace').length) {
       const flee = sections.flatMap(s => s.choices).filter(c => c.id === 'ability:flee');
       return { levels: { [this.top]: [{ title: 'Company orders', rows: [...orders, ...flee], to: {} }] } };
     }
-    if (onward) { return { levels: { [this.top]: [{ title: '', rows: [onward], to: {} }] } }; }
+    if (onward) { return { levels: { [this.top]: [{ title: '', rows: onward, to: {} }] } }; }
     // Each kind there is, its moves flat (a fold of "other abilities" opened in it, never a list in a list).
     // The fight fought on (FightPace.on), where it is offered, stands beside the blow, never under More…; the one
     // turn left to its fighter's own tactics is then among the other moves.

@@ -33,11 +33,11 @@ export class FightMoves {
     // page.
     const [leaf, turn] = useState(leafAt), [whom, turnWhom] = useState(0);
     const at = panel === FightHand.threshold ? panel : FightHand.top;
-    const first = FightHand.page(hand, at, 0), onward = sections.find(s => s.id === 'onward')?.choices[0];
-    if (onward) {
+    const first = FightHand.page(hand, at, 0), onward = sections.find(s => s.id === 'onward')?.choices;
+    if (onward?.length) {
       return <div className="hand ended"><div className="hand-menu" role="toolbar" aria-label="What you can do">
-        <ChoiceRow.Act choice={onward} draw={Act.draw(app)} className="move main"
-          label={Typography.curl(onward.alone || Words.shown(onward.label))} /></div></div>;
+        {onward.map((c, i) => <ChoiceRow.Act key={c.id} choice={c} draw={Act.draw(app)} className={i ? 'move' : 'move main'}
+          label={Typography.curl(c.alone || Words.shown(c.label))} />)}</div></div>;
     }
     const take = (c: Choice) => { turnWhom(0); FightMoves.take(app, c, aim, open); };
     // The move under the hand said until the hand goes to another (the owner, 2 December, OR-7182: the note "should

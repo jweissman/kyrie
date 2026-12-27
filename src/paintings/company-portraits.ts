@@ -126,6 +126,10 @@ export class CompanyPortraits {
     const group = joined ?? (world.relates('memberOf') ? world.one('memberOf', ref) : undefined);
     return world.one('pronouns', ref) ?? (group ? world.one('pronouns', group) : undefined);
   }
+  // Of those words, the one a fight speaks of them by: he, she or they (Barks).
+  static spoken({ world }: { world: World }, ref: string): string | undefined {
+    return /pron_(he|she|they)$/.exec(this.said(world, ref) ?? '')?.[1];
+  }
   // How someone presents, from what the world says of them: their pronouns; else the sitter of a likeness chosen for
   // them at creation; else a given name only men or only women are given. Nothing said, nothing assumed.
   static presentation(said: { pronoun?: string; likeness?: string; name?: string }): Presentation | undefined {

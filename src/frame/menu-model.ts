@@ -13,6 +13,7 @@ import { MenuTree, type Told } from './menu-tree';
 import { Surfaces } from '../presentation/surfaces';
 import { MapWays } from '../presentation/map-ways';
 import { RowPerson } from '../presentation/row-person';
+import { RehearsalRows } from '../presentation/rehearsal-view';
 import type { SheetPage } from './sheet-menu';
 
 // A journey under way: from where, to where, by what way and how long. Said while the engine works it out, never
@@ -253,9 +254,12 @@ export class MenuModel {
     return m ? { view: m[1]!, ...m[2] ? { at: m[2] } : {}, ...m[3] ? { page: m[3] } : {} } : undefined;
   }
   // What a row's command asks of the engine, for every client that plays the rows (the page, the health walk: OR-7100):
-  // a journey (travel:place) set out on leg by leg, a journey given up, else the act performed. hand: see Request.
+  // a journey (travel:place) set out on leg by leg, a journey given up, a fight rehearsed, else the act performed.
+  // hand: see Request.
   // at: the revision of the frame the row was chosen in (Frame.revision), where the client has it.
   static request(command: string, hand?: { again: boolean }, at?: number): Request {
+    const move = RehearsalRows.move(command);
+    if (move) { return { kind: 'rehearsal', move }; }
     const journey = ChoiceIds.journey(command), of = at === undefined ? {} : { at };
     return journey ? { kind: 'travel', destination: journey, ...of } : command === this.unbind ? { kind: 'unbind' }
       : { kind: 'perform', command, ...of, ...hand ? { hand: true, ...hand.again ? { again: true } : {} } : {} };

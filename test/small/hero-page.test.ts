@@ -4,10 +4,11 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Campaign } from '../../src/campaign/campaign';
 import { DreamOpponents } from '../../src/campaign/dream-opponents';
-import { EngineRehearsal } from '../../web/engine/engine-rehearsal';
+import type { DreamPage } from '../../src/presentation/rehearsal-view';
 import { CombatPresenter } from '../../src/presentation/combat-presenter';
 import { Fought } from '../../src/presentation/fought';
 import { PlaySession } from '../../src/session/play-session';
+import { Rehearsing } from '../support/rehearsing';
 import { Tiny } from '../support/tiny';
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { RegionUndertown } from '../../src/world/region-undertown';
@@ -46,37 +47,30 @@ describe('the hero page', () => {
       + 'Says "The drover came in tonight.". On discuss { Assert toldMatter(low_innkeeper, actor). } }'
       + KyrTemplates.written(RegionUndertown.template, 'dragon', { t: 'low', innkeeperat: 'yard' });
     const game = await Tiny.start(lesson.replace('of 2', 'of 1'), { horizon: ['discovery'] }), session = game.session;
-    const desk = new EngineRehearsal(), open = () => desk.take(session, { kind: 'rehearsal', move: 'memories' })!;
-    expect(open().rows).toEqual([]); desk.close();
-    expect(desk.take(session, { kind: 'rehearsal', move: 'start-hold' })).toBeNull();
+    const r = new Rehearsing(session), dragon = 'dragon/red_lineage';
+    const open = async () => (await r.page('memories')).rehearsal as DreamPage;
+    expect((await open()).rows).toEqual([]);
     await game.perform('t__low_innkeeper_matter');
-    const before = session.checkpoint(), dragon = 'foe:dragon/red_lineage';
-    let page = open();
-    const take = (move: string) => page = desk.take(session, { kind: 'rehearsal', move, revision: page.revision, bout: page.bout })!;
-    expect(page.rows.map(c => [c.id, c.note])).toEqual([['trial:' + dragon, 'Heard of']]);
-    expect(take('foe:mirror')).toEqual(page);
-    take(dragon); take('start-hold'); take('play'); take('pause');
-    const paused = page; expect(take('pulse')).toEqual(paused);
+    const before = session.checkpoint();
+    expect((await open()).rows.map(c => [c.id, c.note])).toEqual([['trial:foe:' + dragon, 'Heard of']]);
+    // One who cannot be brought to mind is not fought: the list is told again, as it is.
+    expect((await r.page('foe:mirror')).rehearsal).toEqual(await open());
     expect(session.checkpoint()).toEqual(before);
-    // Its order was chosen before it, and none is given in it, nor an act (OR-11600).
-    expect(page.rows.map(c => c.id)).toEqual(['trial:play', 'trial:next', 'trial:again']);
-    expect(take('strike')).toEqual(paused); take('play');
-    const finish = () => { for (let i = 0; i < 110 && page.kind === 'bout' && !page.outcome; i++) { take('pulse'); } };
-    finish(); expect(page.kind === 'bout' && page.study).toContain('Earned 1 dream XP');
+    const fought = async () => { await r.rehearse(dragon); return (await r.through()).combat!.after!.at(-1); };
+    expect(await fought()).toContain('Earned 1 dream XP');
     const after = session.checkpoint(), again = PlaySession.resume(before);
     expect(after.save.creatures).toEqual(before.save.creatures);
     expect(after.save.state.world.relations).toEqual(before.save.state.world.relations);
     const delta = session.campaign.world.delta(PlaySession.resume(before).campaign.world);
     expect(delta.changes.map(c => [c.name, c.value])).toEqual([['dreamExperience', 1]]);
     expect(after.save.state.elapsed).toEqual(before.save.state.elapsed);
-    expect(session.campaign.dreamLessons).toEqual(['dragon/red_lineage']);
+    expect(session.campaign.dreamLessons).toEqual([dragon]);
     await again.replay(session.transcript.steps.slice(before.transcript.steps.length));
     expect(again.campaign.dreamLessons).toEqual(session.campaign.dreamLessons);
     expect(PlaySession.resume(after).campaign.dreamLessons).toEqual(session.campaign.dreamLessons);
-    take('again'); take('start-strike'); take('play'); finish();
-    expect(page.kind === 'bout' && page.study).toContain('already learned');
+    expect((await open()).rows[0]!.note).toBe('Heard of · lesson learned');
+    expect(await fought()).toContain('already learned');
     expect(session.checkpoint()).toEqual(after);
-    desk.close();
   });
   it('unlocks the doubles only by winning the local glass and remembers the band from an ordinary fight', async () => {
     const game = await Tiny.start(yard.replace('of 2', 'of 1') + `

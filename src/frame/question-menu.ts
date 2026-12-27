@@ -17,7 +17,7 @@ import { SheetMenu, type SheetAt, type SheetPage } from './sheet-menu';
 // first where none is.
 export class QuestionMenu {
   static readonly none: Menu = { sections: [], choices: [] };
-  static drawn(frame: Pick<Frame, 'screen' | 'question' | 'combat'> | undefined, view: View, open: string[],
+  static drawn(frame: Pick<Frame, 'screen' | 'question' | 'combat' | 'rehearsal'> | undefined, view: View, open: string[],
     at: SheetAt = {}): Menu {
     if (!frame) { return this.none; }
     // A fight's own hand while it goes on, and its report's once it has ended, but for a page opened over the report.
@@ -33,11 +33,11 @@ export class QuestionMenu {
     return SheetTree.opened(fight ? q?.fight : this.book(q?.books, frame.screen, view, at.member), opened);
   }
   // The page shown of a sheet that is read over the scene; none for any other view.
-  private static sheet(frame: Pick<Frame, 'screen' | 'question'>, view: View, at: SheetAt): SheetPage | undefined {
+  private static sheet(frame: Pick<Frame, 'screen' | 'question' | 'rehearsal'>, view: View, at: SheetAt): SheetPage | undefined {
     const books = frame.question?.books;
     if (view === 'company') {
       const sections = this.book(books, frame.screen, view, at.member)?.sections ?? [];
-      return SheetMenu.character(frame.screen, sections, at, books?.notes);
+      return SheetMenu.character(frame.screen, sections, { ...at, dream: frame.rehearsal }, books?.notes);
     }
     return view === 'journal' ? SheetMenu.notes(books?.notes, at.page) : view === 'story' ? SheetMenu.log() : undefined;
   }
