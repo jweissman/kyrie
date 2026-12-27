@@ -19,9 +19,11 @@ describe('an expedition changed by what the last earned and spent', () => {
     // The first expedition the same: one ration eaten below, none bought before it, the same coin home.
     expect([a[0]!.eaten, a[0]!.coin, a[0]!.hungry]).toEqual([b[0]!.eaten, b[0]!.coin, b[0]!.hungry]);
     expect(a[0]!.eaten).toBeGreaterThan(0);
-    // The second: rations bought with the first's coin, eaten below, never hungry; or none bought, and hungry.
+    // The second: rations bought with the first's coin, eaten below, never hungry; or none bought beforehand, and
+    // hungry until one is had. What each eats in the whole of a trip may be the same: one ration each on 27 December,
+    // the one before the hunger and the other after seventeen acts of it.
     expect(a[1]!.spent.gear! - b[1]!.spent.gear!).toBeGreaterThan(0);
-    expect(a[1]!.eaten).toBeGreaterThan(b[1]!.eaten);
+    expect(a[1]!.eaten).toBeGreaterThanOrEqual(b[1]!.eaten);
     expect(a[1]!.hungry).toBe(0);
     expect(b[1]!.hungry).toBeGreaterThan(0);
   }, 400_000);
