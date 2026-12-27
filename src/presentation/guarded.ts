@@ -94,10 +94,11 @@ export class Guarded {
   // warning at their twenty-third move, whose going in wakes an army that marches on the town. The way stands on the
   // page for whoever would go, and the aim's own is still led.
   static readonly first = 3;
-  static warded(campaign: CampaignView, door: string): boolean {
+  // from: the place it is come to from, where the company stands or further on its way there (Stranded.shuns).
+  static warded(campaign: CampaignView, door: string, from = Knowing.here(campaign) ?? ''): boolean {
     const { byId } = EntityIndex.of(campaign.module.entities);
     if (!SiteOutsides.siteOf(byId, door) || !this.roofed(byId.get(door))
-      || this.roofed(byId.get(Knowing.here(campaign) ?? ''))) { return false; }
+      || this.roofed(byId.get(from))) { return false; }
     return PlayerRevision.of(campaign).reading(`warded|${door}`, () => {
       let met = 0;
       for (const room of SiteOutsides.rooms({ world: Guarded.world(campaign), byId }, door)) {

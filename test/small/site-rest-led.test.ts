@@ -183,3 +183,33 @@ describe('the rest of a site', () => {
     [['region__ride'], [], left], [['region__hollow'], [], left]]);
   });
 });
+// The way into a site whose first fights are each beyond the company is led into from nowhere, and is nothing more of
+// it to be seen first from further off either: in the king's forecourt a thief was told that what is left of the howe
+// lies past more than she can take, and at the ring of stones outside it that there was more of it to be seen, and was
+// led back in, to and fro, till nothing was led (OR-12562).
+describe('a site no company like this one has business in', () => {
+  it('is said to be past more than it can take from its own door and from outside alike', async () => {
+    const band = (n: number) => `Place r${n} "the chamber ${n}" is room within howe indoors.
+      Passage p${n} "the arch ${n}" is path between ${n > 1 ? `r${n - 1}` : 'gallery'} and r${n}.
+      Person k${n} "the king's men ${n}" at r${n} { Role "a troll". Species troll. Level 6. Pronouns they. }`;
+    const t = await Tiny.start(`Place holm "Holm" is settlement. Place green "the green" is room within holm outdoors.
+      Place rise "the heather rise" is room outdoors.
+      Place howe "the king's howe" is site. Place court "the forecourt" is room within howe outdoors.
+      Place gallery "the gallery" is room within howe indoors. ${[1, 2, 3].map(band).join('\n')}
+      Passage lane "the lane" is path between green and rise. Passage path "the path" is path between rise and court.
+      Passage stone "the great stone" is path between court and gallery.
+      Relation crowned(group). Objective king when not crowned(party) toward howe "Find the king.".
+      Company party "You" of 1 at green. Goal false.`, { horizon: ['conflict', 'inhabitants', 'probing', 'belongings'] });
+    t.follow('king');
+    const read: unknown[] = [];
+    for (const s of ['lane,t__rise', 'path,t__court', 'path,t__rise']) {
+      await t.perform(`go(t__${s})`);
+      read.push([t.where(), t.gold.map(a => a.label), t.glance.continuance?.said]);
+    }
+    const first = 'more hands, or more seasoning, first. Look for either at Holm.';
+    expect(read).toEqual([['t__rise', ['Into the king\'s howe'], undefined],
+      ['t__court', ['Out to the heather rise'],
+        `What is left of the king's howe lies past more than the company can take as it stands: ${first}`],
+      ['t__rise', ['Enter Holm'], `Nothing more of the king's howe is open to the company as it stands: ${first}`]]);
+  });
+});
