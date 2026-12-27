@@ -275,3 +275,8 @@ Feature: Jobs, debts and payoffs
     Spec: test/features/choice/first-aims-followed.pin.test.ts
     In: Choice and consequence › The First Aims followed
     Test: is gone on from, once done, by an aim followed or one offered, and the census breaks where there is neither
+
+  Scenario: knows of a company come back that it has met him, and says what bringing him up is worth
+    Spec: test/small/second-expedition.test.ts
+    In: the second expedition
+    Test: knows of a company come back that it has met him, and says what bringing him up is worth
