@@ -43,6 +43,8 @@ the people I would want to tell mostly do not."
 - Garrick's turning away: OR-12343, mended. The keeper named twice over: OR-12345, mended.
 - The cart's own words above the top of the page: OR-12349, mended.
 - Tolman cannot be asked of the man with the adze: OR-12410. Seven presses to reach Wat, and seven the shrine: OR-12411.
+- "Think back to the carvings", to one who had never seen them: the row asks for lore, and now says so ("Think what is
+  told of the makers' doors").
 - "Gather amaranth for the pedlar": OR-12413. "A grey", "A big": OR-12344, mended.
 - An offer of help with no task: OR-12347, mended. The menu before play: OR-12348, mended. Armour class explained the
   wrong way about: OR-12412, mended.
