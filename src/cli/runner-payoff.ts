@@ -16,7 +16,7 @@ export class RunnerPayoff {
   // a change counts where it touches the company or what the act was done to.
   private static readonly kept = new RegExp(`^[+-] (\\w+__)*(${['receipt\\(', 'heard_', 'toldBy', 'readIn', 'writtenIn',
     'learnedFrom', 'carried', 'goodsPrice', 'larder', 'wages', 'lingered', 'arrivedAt', 'tookWay', 'addressed', 'acquainted', 'tried',
-    'cameFrom', 'turnedBack', 'greeted', '\\w*answered', '\\w*asked', '\\w*noted',
+    'enteredFrom', 'wentBack', 'greeted', '\\w*answered', '\\w*asked', '\\w*noted',
     // What a member could be taught, every ability at once as the experience comes: 68 of them after one act, from
     // breathe_fire to bleat, read as the act's doing (cold play 3, CL-15); a lesson is offered by whoever teaches it.
     'canTrain',

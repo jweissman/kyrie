@@ -84,7 +84,7 @@ export class LedAgain {
   // eats next): no part of its story (a need come on is a reason of its own, see again). Nor are its creatures' own
   // bodies and packs (CreatureDelta, OR-10214: a wound, a slot spent, a thing carried), which a command's delta holds
   // beside the world's: what is led again is read from the world's story, as it was before they were joined to it.
-  static readonly passing = new Set(['at', 'stoodAt', 'cameFrom', 'turnedBack', 'tookWay', 'arrivedAt', 'lingered',
+  static readonly passing = new Set(['at', 'stoodAt', 'enteredFrom', 'wentBack', 'tookWay', 'arrivedAt', 'lingered',
     'warned', 'patience', 'hungry', 'nextMeal', 'weary', 'lastSlept', ...CreatureDelta.names]);
   // The reasons that are the aim's (see Why).
   static readonly aimed = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward', 'held', 'help']);
