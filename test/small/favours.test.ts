@@ -259,6 +259,16 @@ describe('a favour asked, and its answers', () => {
   }
   // Each has one question to it while it is not yet answered (OR-12410: the man with the adze an hour behind, and none
   // of Tolman's topics about him), once.
+  // The mage and the thief answered Thea in the last hour she wanted it by, and were told what lay behind the stone and
+  // what she had come to think of it in one breath, twelve clauses (OR-12584).
+  it('done in the last hour it was wanted by, comes back later and not in the same breath', async () => {
+    const t = await Country.asked('hares-in-the-wall'), over = 'Go over the wall with Hob Ware';
+    await t.play(...Country.hours(4), ...Array.from({ length: 3 }, () => 'Wait a while'), over);
+    expect(t.journey.latest).toMatch(/eleven coins in a child's shoe|a third with no ears/);
+    expect(t.journey.latest).not.toContain('He never could count');
+    await t.play(...Country.hours(2));
+    expect(t.journey.latest).toContain('He never could count');
+  }, 20_000);
   it('can be asked about before it is answered, once', async () => {
     const about: Record<string, string> = { 'tin-bird': 'the tin bird', 'dark-lamp': 'his uncle', 'black-hand': 'the bite',
       'warm-egg': 'the nest', 'hares-in-the-wall': 'his father', 'white-horse': 'the woman at the fair',
