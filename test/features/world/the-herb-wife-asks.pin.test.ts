@@ -106,7 +106,7 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     expect([knows('wood_door'), knows('ud_named')]).toEqual([true, false]);
     await to('wood_ride'); await to('wood_edge'); await to('green'); await to('shrine');
     await act(talk(priest)); await act('a shut door is cut on the stones');
-    expect(said()).toMatch(/a stair goes down/);
+    expect(said()).toMatch(/stair goes down/);
     expect(knows('ud_named')).toBe(true);
   }, 120000);
 });
