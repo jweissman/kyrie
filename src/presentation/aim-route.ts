@@ -142,6 +142,12 @@ export class AimRoute {
     const region = screen.region, area = region?.areas.find(a => a.id === (region.within[dest] ?? dest));
     return area?.kind === 'settlement' && !screen.path.some(p => p.id === area.id) ? area.name : undefined;
   }
+  // A way as it is said: into a town, by the town's name, where one way here goes into it. Where two do, each keeps its
+  // own words ("Enter Brookhold" had stood twice on the Pelham road, nine pages of fowigono's thief: OR-12174).
+  static said<C extends { label: string }>(screen: Screen, way: C, town?: string): C {
+    const into = town && screen.exits.filter(e => !e.crosses && this.entered(screen, e.destination.id) === town);
+    return into && into.length < 2 ? { ...way, label: `Enter ${town}` } : way;
+  }
   static town(screen: Screen): boolean {
     return screen.path.some(p => p.kind === 'settlement') && !screen.path.some(p => p.kind === 'site');
   }

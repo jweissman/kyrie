@@ -17,6 +17,9 @@ type Engagement = Pick<Screen, 'warned' | 'engaged'>;
 // found again on a row under it (AT-05, AT-06: the cart in the ditch and the corn-store padlock lit worth a look,
 // every act inside them plain). These are the reasons Affordances had left with no act of their own.
 export class Leaves {
+  // A box with nothing left to be done but to put things in it is done with: one an aim was toward took all a company
+  // carried, a press at a time, the crown it was opened for beside it (OR-12187).
+  static stowing(leaves: Choice[]): boolean { return leaves.length > 0 && leaves.every(c => c.does === 'put_in'); }
   // With no talk to open, the act that has someone join, where they could: one that enlists them outright first (the
   // rope thrown at Wenna's feet, OR-7728; Reading.enlists), else one not a risk, else any.
   static joining(choices: Choice[], r: Reading): Choice | undefined {

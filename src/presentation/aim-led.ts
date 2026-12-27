@@ -134,11 +134,15 @@ export class AimLed {
       { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} }) ?? this.onward(c, next);
     if (way) { return this.back(c, way) ?? AimAnswer.gold(AimAnswer.plain(c.acts), way, said, this.walk(c, way)); }
     if (unlit && !!next && unlit.has(next)) { return this.unlit(c); }
-    const risky = AimAside.risked(c.cands, AimAnswer.grave, x => c.to(x) === next);
+    // Its row is drawn, plain, with what it risks: at the gate-hall "Down to the pipe gallery by the great pipe: your
+    // aim's way, at a risk" had been said for three pages with no row to go down by (OR-12370).
+    const by = AimAside.risked(c.cands, AimAnswer.grave, x => c.to(x) === next);
+    const risky = by && AimAside.risky(by.label);
     // Said again from elsewhere, where there is no such row, by the place and never the row.
     const risks = risky && next ? { risks: next, said: `Your aim's way goes on by ${c.stand.ways.name(next)}, at a risk.` }
       : {};
-    const told = AimAnswer.stands(c.acts, risky ?? said, { stop: { held: !!risky, ...risks } });
+    const told = AimAnswer.stands(by ? AimAside.led(c.acts, Promotion.ledFor(by, 'deeper')).acts : c.acts, risky ?? said,
+      { stop: { held: !!risky, ...risks } });
     return !risky && AimAside.held(c.campaign, c.lead) ? AimInstead.grown(c, told) : told;
   }
   // Its step back through a room been to: gold as any, and why, said (SiteRest.turned).

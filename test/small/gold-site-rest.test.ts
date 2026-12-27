@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import { AimContinuity } from '../../src/presentation/aim-continuity';
+import type { Candidate, Situation } from '../../src/presentation/promotion';
 import { DeepSounds } from '../../src/world/deep/deep-sounds';
+import { GoldBreach } from '../support/gold-breach';
 import { Tiny } from '../support/tiny';
 
 // Gold on through a site's rooms been to, toward the rest of it (OR-7363). With the first deep varied by seed, lives
@@ -186,13 +189,26 @@ describe('gold on through a site\'s rooms been to', () => {
     expect(t.where()).toBe('t__hall');
     expect(golden(t)).toEqual([]);
     expect(t.glance.continuance?.said).toBe('Down to the den: your aim\'s way, at a risk.');
+    expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+    return t;
   };
-  it('leads on toward no room beyond the company where the one other way on is at a risk, and says so', () =>
-    risky('bear. Numbers 3'));
-  it('leads on toward no room at a risk where the one other way on is at a risk too', () =>
-    risky('goblin. Numbers 2. Level 1'));
-  it('leads on toward no room past one beyond the company where the one other way on is at a risk', () =>
-    risky('bear. Numbers 3', true));
+  it('leads on toward no room beyond the company where the one other way on is at a risk, and says so', async () => {
+    await risky('bear. Numbers 3');
+  });
+  // Fowigono's warrior, turned back by the gate-fishers, was told "Down to the pipe gallery by the great pipe: your
+  // aim's way, at a risk" in the gate-hall for three pages, and the rows were two finds and a notebook (OR-12370). So
+  // with that way among those the page may lead with, and none of the four.
+  it('leads on toward no room at a risk where the one other way on is at a risk too, and draws its row', async () => {
+    const t = await risky('goblin. Numbers 2. Level 1'), den = t.glance.acts.find(a => a.label === 'Down to the den')!;
+    const cand: Candidate = { ...den, kind: 'way', whys: [], order: 0, marks: den.marks };
+    const s: Situation = { threat: false, warned: false, dark: false, settled: true, open: false, aimed: true };
+    const four = AimContinuity.of(t.campaign, t.screen, { acts: [], cands: [cand], s });
+    expect([four.continuance?.said, four.acts.map(a => a.label)])
+      .toEqual(['Down to the den: your aim\'s way, at a risk.', ['Down to the den']]);
+  });
+  it('leads on toward no room past one beyond the company where the one other way on is at a risk', async () => {
+    await risky('bear. Numbers 3', true);
+  });
   // A mage had been led to the head of a cage's shaft, out of it and straight back, its wheel on no row led: the only
   // other way on went in among what could end her (OR-11102, s4's). What else is done in the wheel's room is no step:
   // she had put beads in a casket there and taken them out again, seven times over, in gold.
