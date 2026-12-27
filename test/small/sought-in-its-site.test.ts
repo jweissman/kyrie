@@ -48,3 +48,32 @@ describe('someone sought in the site they are in', () => {
       'Nothing here is known to hold what your aim waits on: the Deep is still to be explored.');
   }, 30000);
 });
+
+// Someone kept under a town, whose rooms lie in no site of their own (OR-12838; the held census, kite's mage and
+// cleric): sent by a churchyard after what a crypt lets up out of the ossuary past it, the crypt gone into and come up
+// from, the page at the churchyard had said "You know of the bone-picker of the ossuary, and of no way there from
+// here", with "Down to the crypt" on the same page.
+describe('someone sought under a town', () => {
+  const town = `
+    Place hythe "Hythe" is settlement.
+    Place green "the green" is room within hythe outdoors.
+    Place yard "the churchyard" is room within hythe outdoors.
+    Place crypt "the crypt" is room within hythe underground 1 down.
+    Place ossuary "the ossuary" is room within hythe underground 1 down.
+    Place charnel "the charnel passage" is room within hythe underground 1 down.
+    Passage gate "the lych-gate" is gate between green and yard.
+    Passage stair "the crypt stair" is stair between yard and crypt.
+    Passage arch "the arch" is arch between crypt and ossuary.
+    Passage low "a low arch" is passage between ossuary and charnel.
+    Person picker "the bone-picker" at charnel { Role "a picker of bones". Ancestry human. Peaceable. }
+    Company party "You" of 1 at green.
+    Objective pick when true toward picker by yard "Find what comes up out of {crypt} under {yard}.".
+    Goal false.`;
+  it('is gone after down through the rooms not yet seen, from wherever they were come away from', async () => {
+    const t = (await Tiny.start(town, { horizon: ['inhabitants'] })).follow('pick'), walked: string[][] = [];
+    const down = ['churchyard', 'crypt', 'churchyard', 'crypt', 'ossuary', 'crypt', 'ossuary', 'charnel'];
+    for (const way of down) { walked.push(gold(t)); await t.play(way); }
+    expect(walked).toEqual([['To the churchyard'], ['Down to the crypt'], ['To the ossuary'], ['Down to the crypt'],
+      ['To the ossuary'], ['To the charnel passage'], ['To the ossuary'], ['To the charnel passage']]);
+  }, 30000);
+});

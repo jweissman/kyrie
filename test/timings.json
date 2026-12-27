@@ -2124,7 +2124,7 @@
     "test/small/slice-stat-blocks.test.ts": 442,
     "test/small/soak-reading.test.ts": 370,
     "test/small/soft-prune.test.ts": 1051,
-    "test/small/sought-in-its-site.test.ts": 1100,
+    "test/small/sought-in-its-site.test.ts": 1600,
     "test/small/source-links.test.ts": 542,
     "test/small/spec-citers.test.ts": 36,
     "test/small/spec-horizons.test.ts": 586,
@@ -3061,7 +3061,7 @@
     "test/small/need-told-once.test.ts": 1600,
     "test/small/no-rest-in-reach.test.ts": 1800,
     "test/small/row-lit.test.ts": 1200,
-    "test/small/site-door-last.test.ts": 2400,
+    "test/small/site-door-last.test.ts": 2900,
     "test/small/trade-in-reach.test.ts": 2000,
     "test/small/scene-says-once.test.ts": 500,
     "test/small/one-story.test.ts": 2600
