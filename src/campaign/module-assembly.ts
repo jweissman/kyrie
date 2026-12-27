@@ -39,6 +39,7 @@ export type AdventureManifest = SituationManifest;
 
 // Combines declarative content and a reusable ruleset; contains no adventure-specific decisions.
 export class ModuleAssembly {
+  private static now(this: void, check: () => void): void { check(); }
   static compose(situationSource: string | Module, rulesSource: string | Module, manifest: AdventureManifest,
     at: { seed: string; kinds: Module['catalog']; vocabulary: import('kyr-lang').VocabularyContext;
       // What another installation declares, given it to be compiled against (ModuleExtension's header): what it
@@ -94,7 +95,7 @@ export class ModuleAssembly {
     }
     // Of the module as it is compiled: what it names of the canon is settled in it after (ModuleCanon.settle).
     const compiled = { ...instance.module };
-    (at.owing ?? ModuleCompiler.now)(() => { Discovery.validate(compiled, new World(compiled, instance.world),
+    (at.owing ?? this.now)(() => { Discovery.validate(compiled, new World(compiled, instance.world),
       at.declared ? [...manifest.imports ?? [], ...at.declared] : manifest.imports); });
     // Its schemas are its actions: the installation names each afresh (ModuleNamespace.action), and nothing between
     // reads them but to check them.
