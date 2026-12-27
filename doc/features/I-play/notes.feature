@@ -78,3 +78,18 @@ Feature: Notes, journal and recap
     Wanted: The Notes and the Story are two records (the Story's entries, the Notes' facts) joined only by the act's time: one record both project, or the ruling that two are right with what keeps them agreeing (split from NP-03, 20 November)
     Status: open (20 Nov)
     When: M22, lead
+
+  @OR-12764 @P2 @defect
+  Scenario: An aim is named and told in words that read where they stand
+    Wanted: "Follow Twelve coin says you will not go down…", "Follow Go down the stair" and "Your aim now: You have the
+      bell.": the row laid Follow before the aim's own first words whatever they were, and an aim was told by its first
+      sentence even where the second is the one that bids | careful-reader-v3-13, P76 and P113, 27 December
+    Spec: test/features/interface/your-encyclopedia.pin.test.ts
+    Spec: test/small/party-aside.test.ts
+    Spec: test/small/aim-met-said.test.ts
+    In: an aim met
+    Test: says what the aim it opened bids, where its first clause only says how things stand
+    Status: closed (27 Dec, cold13-1227): a row names the aim by what it bids ("Follow your aim to go down the stair"),
+      else by whom or what it is about ("Follow your aim about the old halls under the beeches"), else by its words after a
+      colon; and an aim is told as far as the sentence that bids ("Your aim now: You have the bell. Take it to Aiden.")
+    When: M22-beta, Game

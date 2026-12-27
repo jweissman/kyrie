@@ -1,5 +1,6 @@
 import type { Named, Screen } from '../presentation/screen-types';
 import { AimSaid } from '../presentation/aim-said';
+import { HeldActs } from '../presentation/held-acts';
 import { Surfaces } from '../presentation/surfaces';
 import { Words } from '../presentation/words';
 
@@ -10,7 +11,7 @@ import { Words } from '../presentation/words';
 // its knowledge with whom and where each thing names, what it has seen through): a page for each matter it means to
 // see to, each person and each place its knowledge names, and each word heard of nothing in particular; held up as the
 // encyclopedia's cards are (PageHints.present: the folio's cards), a page a card deep. Every row says what it acts on:
-// "Follow 50 coin by market day", never "Follow this"; each page's way back is its own row.
+// "Follow your aim to find the goat", never "Follow this"; each page's way back is its own row.
 export type NoteKind = 'matter' | 'person' | 'place' | 'word' | 'done';
 // What a row of a note's page does: follow the matter (its command, as the act is taken), see its place on the map,
 // or go back to the notes' cards.
@@ -70,12 +71,12 @@ export class Notebook {
     return [...deadlines, ...held.map(a => this.matter(screen, a))];
   }
   private static matter(screen: Screen, aim: NonNullable<Screen['aims']>[number] | { id: string; text: string }): Note {
-    const a = aim as NonNullable<Screen['aims']>[number], short = AimSaid.short(a.text), title = AimSaid.title(a.text);
+    const a = aim as NonNullable<Screen['aims']>[number], named = HeldActs.aimNamed(screen, a), title = AimSaid.title(a.text);
     const rest = this.rest(a.text, title), place = a.places?.map(id => screen.map.find(p => p.id === id))
       .find(p => !!p);
-    const follow: NoteRow[] = a.followed ? [{ id: `notes:follow:${a.id}`, label: `Following ${short}`,
+    const follow: NoteRow[] = a.followed ? [{ id: `notes:follow:${a.id}`, label: `Following ${named}`,
       act: { kind: 'follow', command: '' }, shut: true, chosen: true }]
-      : a.follow ? [{ id: `notes:follow:${a.id}`, label: `Follow ${short}`, act: { kind: 'follow', command: a.follow } }]
+      : a.follow ? [{ id: `notes:follow:${a.id}`, label: `Follow ${named}`, act: { kind: 'follow', command: a.follow } }]
         : [];
     const map: NoteRow[] = place && Surfaces.has(screen, 'the_map')
       ? [{ id: `notes:chart:${place.id}`, label: `${place.name}, on the map`, act: { kind: 'chart', place: place.id } }]

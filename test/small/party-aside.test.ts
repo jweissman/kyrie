@@ -101,7 +101,7 @@ describe('the party\'s aside', () => {
       return QuestionMenu.drawn(now, 'company', [], { member: book.at!, page: book.page! }).page!;
     };
     expect([page().ask, page().says]).toEqual(['What you mean to do', ['An aim: Find the miller. He is owed.']]);
-    expect(page().rows.map(r => r.label)).toEqual(['Follow Find the miller', 'Back']);
+    expect(page().rows.map(r => r.label)).toEqual(['Follow your aim to find the miller', 'Back']);
     held.follow('one');
     expect([page().ask, page().says]).toEqual(['What you mean to do', ['Followed: Find the miller. He is owed.']]);
     expect(page().rows.map(r => r.label)).toEqual(['Back']);
