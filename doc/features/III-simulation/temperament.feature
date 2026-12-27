@@ -124,7 +124,11 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       nature, their trade and whose the thing was. Acceptance: one door broken before three people is answered three
       ways, the page's next rows among them changed by it, and none of them is written for that door | the owner,
       27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
-    Status: open (27 Dec)
+    Status: closed (27 Dec, answers-1227): test/small/forced-before-somebody forces one door before different people, and
+      each answers the same turn by who they are, read from their nature, their trade and whose it was. Its owner will
+      not deal until it is paid for, or gives way when outmatched. Somebody steady goes and tells. A hand at locks offers
+      a lesson. An idle one lets it be. The page's next rows are changed by it, and none of it is written for that door.
+      In a drawn town: test/undertown-callings. What is taken or mended before somebody is OR-12682
     When: M22-beta, Game
 
   @OR-12575 @P3 @direction

@@ -275,6 +275,10 @@ unchanged: would a player willingly make a fifth expedition?
   men-at-arms (DR-379).
 - **A fight is trivial when it costs nothing however it is fought.** The world gate had asked only a company that turns
   every heavy blow; it now asks one that only presses Attack as well, and says what reading the foe saves (DR-486).
+- **A lock broken in front of somebody is answered.** Its owner will not deal with you until it is paid for, or backs away
+  if you outmatch them. Others go and tell, or offer to show you the quiet way (OR-12574).
+- **An aim several acts away is led along the whole of it.** Where a thing must be found, made or handed over first, the
+  page leads to the first act that can be done, or says plainly what is lacking (OR-11332).
 
 ## Next to land
 
