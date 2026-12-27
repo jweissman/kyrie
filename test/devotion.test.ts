@@ -3,6 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
+import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter } from 'kyr-lang';
 import { Canon } from '../src/canon/canon';
 import { RegionFaith } from '../src/world/region-faith';
@@ -66,7 +67,10 @@ describe('a shrine in a generated region', () => {
     const i = cults.findIndex(c => Canon.domains[c.domain]?.alignment !== 'good');
     GeneratedWorld.put(s, `${w.report.region.settlements[i]!.id}_shrine`);
     await Played.leg(s, 'wait');
-    const e = await Shrine.offer(s, 'member_party_2');
+    const before = PlayerView.observe(s.campaign), e = await Shrine.offer(s, 'member_party_2');
+    // And is told with why: "You take 2 radiant damage" had stood alone after an offering (OR-12147).
+    expect(ActionFeedbackView.read(s.campaign, e, before).immediate.map(l => l.text).join(' '))
+      .toMatch(/takes [12] radiant damage \([^)]*\)\. The hurt was the god's price, and .+ goes out with the favour/);
     expect((e.combat ?? []).some(x => x.type === 'damage' && x.target === 'region__party_2')).toBe(true);
     expect(Shrine.member(s, 'region__party_2').state.conditions.map(c => c.id)).toContain(`favor_${cults[i]!.domain}`);
   }, 60000);

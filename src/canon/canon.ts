@@ -178,7 +178,9 @@ export class Canon {
     return Object.fromEntries(Object.entries(blessings).filter(([id]) => domains[id]).map(([id, b]) => [`favor_${id}`, {
       name: `Favour of ${domains[id]!.name.toLowerCase()}`, lifetime: 'persistent', modifiers: b!.modifiers,
       stacking: 'source-refresh', description: `The favour of a god of ${domains[id]!.name.toLowerCase()}, asked for at a shrine.`,
-      begins: `{target} goes out with the favour of ${domains[id]!.name.toLowerCase()}.`,
+      // What another than a good god's shrine does first (Items.bless) is told with why: "You take 2 radiant damage"
+      // stood alone after an offering (OR-12147).
+      begins: `${domains[id]!.alignment === 'good' ? '' : 'The hurt was the god\'s price, and '}{target} goes out with the favour of ${domains[id]!.name.toLowerCase()}.`,
       ends: `{target}'s favour of ${domains[id]!.name.toLowerCase()} fades.`,
       source: { kyr: true, notes: `Orsino's shrine favour: the ${id} blessing of deityBlessings, for the turns the shrine gives.` },
     }]));
