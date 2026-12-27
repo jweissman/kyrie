@@ -52,12 +52,12 @@ describe('the aim\'s way out by a band met there', () => {
     const t = await back(2, 7, 4), rats = DangerSense.there(t.campaign, 't__rats');
     expect([rats?.danger, rats?.mortal, DangerSense.shuns(t.campaign, 't__rats')]).toEqual(['hard', true, false]);
     expect(t.glance.acts.map(a => `${a.why} ${a.label}`)).toEqual(['out To the chamber']);
-    expect(t.glance.continuance?.said).toBe('To the chamber: your aim\'s way, at a risk.');
+    expect(t.glance.continuance?.said).toBe('Your aim\'s way on is to the chamber, at a risk.');
   });
   it('does not lead one alone, nor a company too hurt to win it likely, and says what stands there', async () => {
     for (const t of [await back(1, 2, 4), await back(2, 7, 2)]) {
       expect(t.glance.acts[0]?.label).toBe('To the halls');
-      expect(t.glance.continuance?.said).toContain(`the rats are beyond it, and ${DangerSense.beyond(t.campaign, 't__rats')
+      expect(t.glance.continuance?.said).toContain(`the rats are there, and ${DangerSense.beyond(t.campaign, 't__rats')
         ? 'beyond the company as it is' : 'you could fall in that fight'}; more hands, or more seasoning, first.`);
     }
   });

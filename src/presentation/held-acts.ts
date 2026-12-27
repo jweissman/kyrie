@@ -1,10 +1,10 @@
 import { Marks } from './marks';
 import type { Screen } from './screen-types';
 import type { Continuance } from './aim-answer';
-import { AimAside } from './aim-aside';
 import { AimSaid } from './aim-said';
 import { Engaged } from './engaged';
 import type { Promoted } from './glance-types';
+import { Guarded } from './guarded';
 import { Promotion } from './promotion';
 
 // A row that may be a way: its command, its exit, its choice, and the aim it is drawn for.
@@ -95,7 +95,7 @@ export class HeldActs {
   // (OR-12370).
   private static named(a: Promoted, continuance?: Continuance): boolean {
     return !!continuance && ('witness' in continuance ? a.choice === continuance.witness
-      : AimAside.risky(a.label) === continuance.said);
+      : Guarded.risky(a.label, true) === continuance.said);
   }
   // Whether every act led is a way the aim to take up leads by.
   private static leading(acts: readonly Promoted[], pull: Promoted, screen?: Pick<Screen, 'aims'>): boolean {

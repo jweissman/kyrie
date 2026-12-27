@@ -32,7 +32,7 @@ describe('the weir route', () => {
     if (!paid) {
       // The old buck, reckoned to fell Ilse as the rats left her (OR-412), is not led into: the need says so, and the
       // player answers it as one would, by choosing the fight, asked.
-      expect(p.glanced.glance.need?.join(' ')).toMatch(/the old buck rat is beyond it/);
+      expect(p.glanced.glance.need?.join(' ')).toMatch(/the old buck rat is (there|beyond it)/);
       if (c.world.one('at', 'party') !== 'region__s4_u_nest') {
         expect(await r.ask(JSON.stringify({ act: 'go(region__s4_u_nest_way,region__s4_u_nest)' }))).not.toHaveProperty('error');
       }

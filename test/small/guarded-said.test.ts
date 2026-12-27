@@ -14,7 +14,7 @@ describe('a keeper beyond the company, said', () => {
       Goal false.`, { horizon: ['inhabitants'] });
     expect([Guarded.many(t.campaign, 'the wolves'), Guarded.many(t.campaign, 'the boar')]).toEqual([true, false]);
     expect(Guarded.said('the adit', 'the wolves', { many: true }))
-      .toBe('The adit: the wolves are beyond it, and beyond the company as it is; more hands, or more seasoning, first.');
+      .toBe('The adit: the wolves are there, and beyond the company as it is; more hands, or more seasoning, first.');
   });
   // The page had called a fight beyond the company whose own row said that the company would likely win it.
   it('is said to be beyond the company only where its own reckoning says so, else one you could fall in', async () => {
@@ -33,7 +33,7 @@ describe('a keeper beyond the company, said', () => {
       }
     }
     expect(Object.fromEntries([...said].map(([k, v]) => [k, [...v]]))).toEqual({
-      false: ['The long stope: the goblins are beyond it, and you could fall in that fight; more hands, or more seasoning, first.'],
-      true: ['The long stope: the goblins are beyond it, and beyond the company as it is; more hands, or more seasoning, first.'] });
+      false: ['The long stope: the goblins are there, and you could fall in that fight; more hands, or more seasoning, first.'],
+      true: ['The long stope: the goblins are there, and beyond the company as it is; more hands, or more seasoning, first.'] });
   }, 60000);
 });

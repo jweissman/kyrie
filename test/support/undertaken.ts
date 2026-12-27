@@ -153,15 +153,15 @@ export class Undertaken {
   // before it, said, is a wait: an answer somebody has a use for by an hour, an aim set aside that can be tried again.
   private static readonly waits = [AimWaits.slept, AimWaits.light, /^Your aim waits (for|until) /,
     /^Your aim wants \d+ coin/, /^You are (weary|hurt)/, /^You are ready for level/,
-    /^What is asked of you will not wait/, /can be tried again\.$/];
+    /^What .+ of you will not wait/, /can be tried again\.$/];
   private static readonly bars = [AimLed.dark, AimAside.unmapped, AimAside.forked,
     /^Your aim waits: (?!nothing)/, /^Your aim's fight is beyond/, / bars? the way/, /^The way on is held by/,
-    /^The way on, to .+ is held by/, /as it stands: /, /beyond (it|them|you), and beyond/,
-    /what keeps it is more than the company can/, /your aim's way\b.*, at a risk\.$/i, /that try did not come off/,
+    /^The way on, to .+ is held by/, /as it stands: /, /(beyond (it|them|you)|there), and (beyond|you could)/,
+    /what keeps it is more than the company can/, /^Your aim's way .*, at a risk\.$/, /that try did not come off/,
     / warns? you off/, / is down[,:]? /];
   private static readonly empty = [AimAside.unfound, AimAside.idled, AimWaits.now, /nothing here goes on along it now/,
-    /is still to be explored/, /^You have been everywhere in /, /^You do not know the way to/, /bears on your aim now/,
-    AimContinuity.unfollowed];
+    /(is|are) still to be explored/, /^You have been everywhere in /, /^You do not know the way to/,
+    /bears on your aim now/, AimContinuity.unfollowed];
   static told(said: string): Given {
     const has = (words: readonly (string | RegExp)[]) =>
       words.some(w => typeof w === 'string' ? w === said : w.test(said));

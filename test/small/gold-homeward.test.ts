@@ -67,7 +67,7 @@ describe('an aim that waits', () => {
     await t.play('Cover the dead carter with his sheet');
     // In gold since it is told where hands or seasoning are to be had (OR-11106, test/small/gold-meanwhile).
     expect(t.gold.map(a => a.to)).toEqual(['t__green']);
-    expect(t.glance.need?.join(' ')).toContain('Your aim waits: The round hall: the stone that moves is beyond it');
+    expect(t.glance.need?.join(' ')).toContain('Your aim waits: The round hall: the stone that moves is there');
     expect(lead(t)).toEqual(['exit:t__green']);
   });
 });

@@ -45,6 +45,10 @@ describe('an aim beyond the company as it stands', () => {
     expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} Look for either at Holm.`);
     await t.play('To the yard');
     expect(gold(t)).toEqual([]);
+    // Nor does the page mark the way back to it for the aim's: s0's cleric, told so, had gone in and out nine times
+    // by it (OR-12503).
+    expect(t.glance.continuance).toMatchObject({ kind: 'frontier', need: true });
+    expect([t.glance.following ?? [], t.glance.grounds?.['exit:t__mouth'] ?? []].flat()).toEqual([]);
   }, 30000);
   // Its own site first (OR-11621): in three led lives of twenty, its hands hired and still too few, an undertaking had
   // been set aside for work elsewhere with rooms of its site known of, open and never seen.

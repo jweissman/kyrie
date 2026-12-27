@@ -54,7 +54,7 @@ describe('the dead under the churchyard, followed', () => {
     g = Glanced.of(s);
     // Back out of the ossuary, its dead met there, who could end the one who plays as the company stands: the way
     // back in is not led (OR-412), and the need says what stands between (Guarded); nor is the crypt searched.
-    expect(g.glance.need?.join(' ')).toMatch(/beyond it, and beyond the company as it is/);
+    expect(g.glance.need?.join(' ')).toMatch(/(there|beyond it), and beyond the company as it is/);
     expect(g.glance.acts.map(a => a.label).join(' | ')).not.toMatch(/Search here/);
     // Its only gold another aim held, to be taken up meanwhile (OR-11106, AimMeanwhile), and drawn as it (OR-11543).
     expect(g.glance.acts.filter(a => a.continues).map(a => a.why)).toEqual(['held']);

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Runner } from '../../src/cli/runner';
 
 // An aim that ends on having a thing is led to whoever hands it over (The Bumping at Fendley's friction, 26 December:
 // "Ask Mabyn for the wand" `until holding(party, ud_wand)` was led to nobody, with her row that gives it on the page,
@@ -33,5 +34,22 @@ describe('an aim that ends on having a thing', () => {
     t.follow('child');
     expect(t.glance.continuance).toMatchObject({ kind: 'step', witness: 't__mabyn#talk' });
     expect(t.glance.acts.filter(a => a.subject === 't__spare' && a.continues)).toEqual([]);
+  });
+  // The shrine's bell carried up from under the stones: its aim held while it was carried, and led to talk to the
+  // priest, never to give it her, so that nobody who followed the page ever hung it (OR-12500).
+  it('is led to give the thing up, where carrying it is what holds the aim', async () => {
+    const t = await Tiny.start(world('carries(party, spare)', `Item spare "a spare wand" is wand at yard.
+      Topic back with mabyn "Give Mabyn the spare wand" when holding(actor, wand) once { Says "'That is my wand,' says Mabyn.".
+        On discuss { Spend spare from actor. } }`), { horizon: ['inhabitants', 'belongings', 'probing'] });
+    await t.play('^Take$');
+    t.follow('child');
+    // And back to her, from anywhere else.
+    await t.play('To the lane');
+    expect(t.gold.map(a => a.label)).toEqual(['To the yard']);
+    await t.play('To the yard', 'Talk to Mabyn Undler');
+    const { offer } = new Runner(t.session).said() as { offer: { primary: { label: string; aspects?: string[] }[] } };
+    expect(offer.primary.filter(o => o.aspects?.includes('undertaking')).map(o => o.label)).toEqual(['Give Mabyn the spare wand']);
+    await t.play('Give Mabyn the spare wand');
+    expect(t.screen.aims?.some(a => a.id === 't__child') ?? false).toBe(false);
   });
 });
