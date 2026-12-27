@@ -100,8 +100,11 @@
   }
   Place {t}_u_cellar "the corn-store cellar" is room within {t} underground 1 down.
   Passage {t}_u_trap "the trapdoor" is stair between {t}_u_store and {t}_u_cellar.
+  // From room to room down here takes two minutes, as in the deep below it (DeepShapes.goes). Until 26 December none of
+  // these ways said how long it was, and each took a watch: ten minutes to the next room, a candle gone in twelve, where
+  // the pit is five from the green (OR-12235).
   // The way on from the cellar, and its names, are each store trouble's own (the rats' runs, a crawl a man has swept).
-  Passage {t}_u_nest_shelf "a shelf above the water" is passage between {t}_u_nest and {t}_u_drain.
+  Passage {t}_u_nest_shelf "a shelf above the water" is passage between {t}_u_nest and {t}_u_drain taking 2 minutes.
   Place {t}_u_crypt "the crypt" is room within {t} underground 1 down.
   Passage {t}_u_crypt_stair "the stone stair under the churchyard" is stair between {t}_u_yard and {t}_u_crypt.
   Thing {t}_u_crypt_lock "the lock of the stone door" on {t}_u_crypt_stair {
@@ -117,7 +120,7 @@
   Place {t}_u_ossuary "the ossuary" is room within {t} underground 1 down.
   Passage {t}_u_bone_arch "an arch stacked round with skulls" is arch between {t}_u_crypt and {t}_u_ossuary.
   Place {t}_u_adit "the quarry adit" is room within {t} underground 1 down.
-  Passage {t}_u_adit_mouth "the gated adit" is passage between {t}_u_pit and {t}_u_adit.
+  Passage {t}_u_adit_mouth "the gated adit" is passage between {t}_u_pit and {t}_u_adit taking 2 minutes.
   Thing {t}_u_adit_lock "the padlock on the adit gate" on {t}_u_adit_mouth {
     State locked blocking "".
     State open "The adit gate's padlock hangs open on its chain.".
@@ -125,7 +128,7 @@
     Change force "Wrench the adit gate's padlock off its staple" from locked to open needing brawn.
   }
   Place {t}_u_gallery "the cut gallery" is room within {t} underground 1 down.
-  Passage {t}_u_gallery_way "the old cutting" is passage between {t}_u_adit and {t}_u_gallery.
+  Passage {t}_u_gallery_way "the old cutting" is passage between {t}_u_adit and {t}_u_gallery taking 2 minutes.
   // Behind the gallery, where the boy saw the big one: the spiders' mother and her eggs.
   Initially Assert unlit({t}_u_cellar). Initially Assert unlit({t}_u_warren). Initially Assert unlit({t}_u_crypt).
   Initially Assert unlit({t}_u_ossuary). Initially Assert unlit({t}_u_adit). Initially Assert unlit({t}_u_gallery).
@@ -149,9 +152,9 @@
   // The options of the store are drawn in the order they are written, the plainest last: the rats keep the most weight.
   Observe {t}_u_store_scene at {t}_u_store as fixture when true "Sacks are stacked to the rafters at the front, and there are fewer at the back than there should be. A trapdoor is in the floor. The boards round it are swept clean, though nothing else here is.".
   Place {t}_u_warren "the crawl behind the cellar wall" is room within {t} underground 1 down.
-  Passage {t}_u_runs "a hole in the cellar wall" is crawl between {t}_u_cellar and {t}_u_warren.
+  Passage {t}_u_runs "a hole in the cellar wall" is crawl between {t}_u_cellar and {t}_u_warren taking 2 minutes.
   Place {t}_u_nest "the shelf over the drain" is room within {t} underground 2 down.
-  Passage {t}_u_nest_way "a crawl going down" is crawl between {t}_u_warren and {t}_u_nest.
+  Passage {t}_u_nest_way "a crawl going down" is crawl between {t}_u_warren and {t}_u_nest taking 2 minutes.
   Observe {t}_u_cellar_scene at {t}_u_cellar as fixture when true "A low brick cellar under the corn-store, damp to the touch. Spilled grain lies over the floor, and the stair is worn pale.".
   Observe {t}_u_warren_scene at {t}_u_warren as fixture when true "A crawlway of earth and old brick runs behind the cellar wall. It is wide enough for a man bent double, and its floor is trodden hard.".
   Observe {t}_u_nest_scene at {t}_u_nest as fixture when true "A dry shelf above the drain water. A rope is tied off to an iron ring in the wall. Grain is spilled at its foot, as from a sack let down.".
@@ -262,9 +265,9 @@
   // two days, and then poison under the grain; laid, she is gone down the drain.
   Observe {t}_u_store_scene at {t}_u_store as fixture when true "Sacks are stacked to the rafters. Low at the back, three are slit along the seam, neatly, as a knife slits. A trapdoor is in the floor, with a crust of bread on its edge.".
   Place {t}_u_warren "the crawl behind the cellar wall" is room within {t} underground 1 down.
-  Passage {t}_u_runs "a hole in the cellar wall" is crawl between {t}_u_cellar and {t}_u_warren.
+  Passage {t}_u_runs "a hole in the cellar wall" is crawl between {t}_u_cellar and {t}_u_warren taking 2 minutes.
   Place {t}_u_nest "the shelf over the drain" is room within {t} underground 2 down.
-  Passage {t}_u_nest_way "a crawl going down" is crawl between {t}_u_warren and {t}_u_nest.
+  Passage {t}_u_nest_way "a crawl going down" is crawl between {t}_u_warren and {t}_u_nest taking 2 minutes.
   Observe {t}_u_cellar_scene at {t}_u_cellar as fixture when true "A low brick cellar under the corn-store, damp to the touch. Spilled grain is trodden into the floor, and there are no droppings in it.".
   Observe {t}_u_warren_scene at {t}_u_warren as fixture when true "A crawlway of earth and old brick runs behind the cellar wall. At its end, sacking is heaped into a bed, with a rag doll on it and the crusts of a loaf.".
   Observe {t}_u_nest_scene at {t}_u_nest as fixture when true "A dry shelf above the drain water. The ashes of a small fire are here, made more than once. The dust beside it is pressed flat where a small body slept.".
@@ -373,9 +376,9 @@
   // the section below).
   Observe {t}_u_store_scene at {t}_u_store as fixture when true "Sacks are stacked to the rafters, and the place smells of mice. A sack of grain weighs down a trapdoor in the floor, and every wall is gnawed through at its foot.".
   Place {t}_u_warren "the rat-runs" is room within {t} underground 1 down.
-  Passage {t}_u_runs "a hole gnawed through the cellar wall" is crawl between {t}_u_cellar and {t}_u_warren.
+  Passage {t}_u_runs "a hole gnawed through the cellar wall" is crawl between {t}_u_cellar and {t}_u_warren taking 2 minutes.
   Place {t}_u_nest "the nest" is room within {t} underground 2 down.
-  Passage {t}_u_nest_way "the rats' run down" is crawl between {t}_u_warren and {t}_u_nest.
+  Passage {t}_u_nest_way "the rats' run down" is crawl between {t}_u_warren and {t}_u_nest taking 2 minutes.
   Observe {t}_u_cellar_scene at {t}_u_cellar as fixture when true "A low brick cellar under the corn-store, damp to the touch. Spilled grain is trodden black on the floor, among the droppings of something bigger than mice.".
   Observe {t}_u_warren_scene at {t}_u_warren as fixture when true "A crawlway of earth and old brick runs behind the cellar wall, gnawed wider than any rat should need. It is littered with husks and bones, and stinks of a nest.".
   Person {t}_u_rats "the rats under the corn-store" at {t}_u_warren {
@@ -755,7 +758,7 @@
   Place {t}_u_brood "the brood-chamber" is room within {t} underground 1 down.
   Observe {t}_u_adit_scene at {t}_u_adit as fixture when true "The old quarry's adit runs straight into the hill, its walls bitten by picks. Grey threads of web cross it at the height of a face.".
   Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery cut square out of the rock, wider than it is high, where the stone was taken out in blocks. The roof is thick with web, and the web is thick with husks.".
-  Passage {t}_u_brood_way "a crack at the back of the gallery, hung with web" is crawl between {t}_u_gallery and {t}_u_brood.
+  Passage {t}_u_brood_way "a crack at the back of the gallery, hung with web" is crawl between {t}_u_gallery and {t}_u_brood taking 2 minutes.
   // The spiders: the quarry's gate is the inn's, given with the job; the Hobb boy who went in after his ferret saw the
   // mother at the back and dropped his father's knife; the spiders dead and their egg-sacs burned, the inn pays in what
   // a company going on needs, and the knife given back is the Hobbs' to repay.
@@ -874,7 +877,7 @@
   // bracken at the crack; or, by one who knows wild things, talked past, and left to take her cub over the hill.
   Observe {t}_u_pit_scene at {t}_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom a square adit goes back into the rock behind a barred gate. Claw-marks score the gate's bars at the height of a man's chest.".
   Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery cut square out of the rock, wider than it is high, where the stone was taken out in blocks. The floor is trodden to dust, and there are bones in the corners.".
-  Passage {t}_u_brood_way "a crack at the back of the gallery, smelling of animal" is crawl between {t}_u_gallery and {t}_u_brood.
+  Passage {t}_u_brood_way "a crack at the back of the gallery, smelling of animal" is crawl between {t}_u_gallery and {t}_u_brood taking 2 minutes.
   Observe {t}_u_den_scene at {t}_u_brood as fixture when true "A low cave at the back of the workings, bedded deep with bracken dragged in from the hill. It is warm, and it stinks.".
   Person {t}_u_dogs "{wolves} in the old workings" at {t}_u_gallery {
     Role "{wolfrole} the bear for what she leaves". Species wolf. Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_gallery.
@@ -928,7 +931,7 @@
   Rule {t}_u_bear_onward when ({t}_u_paid({t}_u_bear_job) or ({t}_u_done({t}_u_bear_job) and not {t}_u_given({t}_u_bear_job))) and not {t}_u_done({t}_u_onward) { Assert {t}_u_done({t}_u_onward). Assert {t}_u_onward_by({t}_u_gallery). }
 --- below
   Place {t}_u_drain "the old drain" is room within {t} underground 2 down.
-  Passage {t}_u_drain_way "a culvert going down" is crawl between {t}_u_warren and {t}_u_drain.
+  Passage {t}_u_drain_way "a culvert going down" is crawl between {t}_u_warren and {t}_u_drain taking 2 minutes.
   // A job done under the town is not the end of what is under it (the owner, 8 November: a dungeon is more than one or
   // two rooms; the undertown's three ways meet, and go on down, and nothing had said so). Each trouble, done, says the
   // old ways go on; the undercroft they meet in is the next place to go, its floor the next thing to try, its vault's
@@ -946,12 +949,12 @@
   Objective {t}_u_onward_sought_pit when {t}_u_done({t}_u_onward) and not been(party, {t}_u_undercroft) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_gallery) toward {t}_u_undercroft by {t}_u_gallery "{{t}_u_onward_told}".
   Objective {t}_u_floor_sought when knows(party, {t}_u_flag_seen) and not knows(party, {t}_u_vault_found) toward {t}_u_undercroft "Something is under the floor of {{t}_u_undercroft}: one flag cut with letters does not sit level. The same ring may be cut somewhere in the ways down to it.".
   Place {t}_u_undercroft "the undercroft" is room within {t} underground 2 down.
-  Passage {t}_u_drain_mouth "the mouth of the drain" is passage between {t}_u_drain and {t}_u_undercroft.
+  Passage {t}_u_drain_mouth "the mouth of the drain" is passage between {t}_u_drain and {t}_u_undercroft taking 2 minutes.
   // Each way down is more than the room its job ends in (the owner, 8 November: a dungeon is more than one or two
   // rooms): behind the bone-heaps a charnel passage (who is left standing in it is the yard's cause's to say), and off
   // the gallery the old working face, a beetles' nest now.
   Place {t}_u_charnel "the charnel passage" is room within {t} underground 2 down.
-  Passage {t}_u_charnel_arch "a low arch behind the bone-heaps" is passage between {t}_u_ossuary and {t}_u_charnel.
+  Passage {t}_u_charnel_arch "a low arch behind the bone-heaps" is passage between {t}_u_ossuary and {t}_u_charnel taking 2 minutes.
   Passage {t}_u_ossuary_steps "steps down behind the bone-heaps" is steps between {t}_u_charnel and {t}_u_undercroft.
   Initially Assert unlit({t}_u_charnel).
   Observe {t}_u_charnel_scene at {t}_u_charnel as fixture when true "A long low passage lined with shelves of the older dead, wrapped in cloth gone brown. Some of the shelves are empty, and the cloth on the floor under them is torn.".
@@ -962,8 +965,8 @@
   Item {t}_u_charnel_torc "an iron torc" is iron_torc at {t}_u_charnel hidden until {t}_u_charnel_goods.
   Item {t}_u_charnel_bracelet "a bronze bracelet" is bronze_bracelet at {t}_u_charnel hidden until {t}_u_charnel_goods.
   Place {t}_u_face "the old working face" is room within {t} underground 2 down.
-  Passage {t}_u_face_way "a cut going on past the web" is passage between {t}_u_gallery and {t}_u_face.
-  Passage {t}_u_gallery_breach "a breach in the gallery floor" is crawl between {t}_u_face and {t}_u_undercroft.
+  Passage {t}_u_face_way "a cut going on past the web" is passage between {t}_u_gallery and {t}_u_face taking 2 minutes.
+  Passage {t}_u_gallery_breach "a breach in the gallery floor" is crawl between {t}_u_face and {t}_u_undercroft taking 2 minutes.
   Initially Assert unlit({t}_u_face).
   // Nothing lives at the face (BP-07: fewer, more credible dangers): its beetles had no job and no story, a stocked
   // fight between the spiders' gallery and the undercroft. The face is the quarrymen's, and what they left.
