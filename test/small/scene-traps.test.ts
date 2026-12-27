@@ -41,6 +41,13 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
     const held = [...rules.matchAll(/Entity temper_(\w+): temperament/g)].map(m => m[1]!).sort();
     expect([...SceneCast.tempers].sort()).toEqual(held);
   });
+  it('warns of a wait for a band to have yielded, where nobody of the cast pleads', () => {
+    const at = (said: string, cast = '') => SceneTraps.of(SceneScript.read(['---', 'id: trap', 'cast: man (the man)', '---',
+      '## Glossary', `he is beaten: ${said}`, '---', '## Cast', 'MAN: the man (nowhere)', '    a human; he; yields', cast, '---',
+      'SCENE THE ROAD at road', '* Wait [1 minute]', '    *Nothing.*'].join('\n'), 'trap.scene')).map(t => [t.line, t.check]);
+    expect(at('yielded(man, you)')).toEqual([[6, 'script beaten']]);
+    expect([at('routed(man)'), at('yielded(you, man)'), at('yielded(man, you)', '    pleads: Enough.')]).toEqual([[], [], []]);
+  });
   // Two words apart are a breed and its kind (midden rats); a beast's own two are joined by a hyphen (OR-12483).
   it('casts a beast of two words by its hyphen, and a breed before its kind', () => {
     const cast = (who: string) => SceneLowering.lower([{ file: 'trap.scene', text: [...head, '## Cast',

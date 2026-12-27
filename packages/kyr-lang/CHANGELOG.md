@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.19.3: a script is warned of a glossary line that waits for a band to have yielded to the company where nobody of its cast pleads (`SceneTraps`, `script beaten`): a band beaten in a bout is routed.
 - 0.19.2: a beast whose name is two words is cast in a scene with a hyphen (`a hook-claw of the first level`: `Species hook_claw`); two words apart are a breed and its kind, as they were.
 - 0.19.1: what a list of a module joined from another holds that the other's does not is said wherever it stands (`ModuleLine.brought`), as `ModuleLine.added` says it of what was appended alone.
 - 0.19.0: a Route may be of several people who go together (`Route walk for vicar, clerk and child { … }`), each leg from an hour of the day as the clock says it (`from hour 13`, `from day 2 hour 9`): `RouteSpec.actors` is a list, where `RouteSpec.actor` was one (`Routes.hour` reads the hour); and a bracket's `when`, `if` and `unless` each take a condition of the world's or a phrase of the glossary.

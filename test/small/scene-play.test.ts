@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SceneLint } from '../../src/cli/scene-lint';
 import { ScenePlay } from '../../src/cli/scene-play';
+import { SceneTool } from '../../src/cli/scene-tool';
 
 // `bin/kyrie scene play <file> [--watch]` (OR-5636, the studio's first tier): a script played at once in the
 // terminal's plain lines from its head (the company put at its place), each step by the label a player sees, what is
@@ -98,4 +99,21 @@ CARTER. That will do.
     expect(lines.some(l => l.includes('street-debts.scene saved: played again from its head'))).toBe(true);
     expect(lines.at(-1)).toMatch(/street-debts\.scene:19:1: SONIA is no one the cast names/);
   });
+  // Linted clean, a brick is put in the same small world (OR-12484): writing six had met each of these only in the
+  // first specification that installed one.
+  it('is refused by the lint at its line where the brick would not install', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'scene-stands-'));
+    const said = async (brick: string, was: string, now: string) => {
+      const text = readFileSync(join(import.meta.dir, `../../data/situations/${brick}/situation.scene`), 'utf8');
+      const file = join(dir, 'situation.scene'), lines: string[] = [];
+      expect(text).toContain(was);
+      writeFileSync(file, text.replace(was, now));
+      expect(await SceneTool.stands([file], l => lines.push(l))).toBe(was === now ? 0 : 1);
+      return lines.join().replace(dir, '');
+    };
+    expect(await said('bad-tooth', '[brawn', '[brawn')).toBe('');
+    expect(await said('bad-tooth', '[brawn', '[strength')).toMatch(/^\/situation\.scene:37:21: error stand: Invalid argument strength/);
+    expect(await said('warm-egg', ', inhabitants', '')).toContain('add inhabitants to the scene\'s `rules:`');
+    expect(await said('warm-egg', 'a hook-claw of', 'a hook claw of')).toContain('unknown people or creature claw');
+  }, 30_000);
 });

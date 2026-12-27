@@ -29,7 +29,7 @@ export class SceneTool {
     if (mode === 'play') { return ScenePlay.main(rest); }
     if (!paths.length || !['lower', 'lint'].includes(mode ?? '')) { console.error(this.usage); return 1; }
     const files = this.files(paths);
-    if (mode === 'lint') { return this.lint(files) | await this.loads(paths); }
+    if (mode === 'lint') { return this.lint(files) || await this.loads(paths) | await this.stands(files); }
     let lowered: SceneLowered;
     try {
       lowered = SceneLowering.lower(files.map(f => ({ file: f, text: readFileSync(f, 'utf8') })),
@@ -67,6 +67,29 @@ export class SceneTool {
       }
     }
     return failed;
+  }
+  // A brick linted clean must also stand (OR-12484): it is put in the small world made for its sockets (BrickWorld), as
+  // `scene play` plays it, so that a skill or a beast there is none of, or a word of rules it does not ask for, is said
+  // here and not by the first specification that installs it. Yes where one does not.
+  static async stands(files: readonly string[], print: (line: string) => void = console.log): Promise<number> {
+    let failed = 0;
+    for (const file of files) {
+      try { await ScenePlay.alone(file); } catch (e) {
+        const first = (e as Error).message.split('\n')[0]!.replaceAll(`${NodeBundleSource.root}/`, '');
+        const said = `${first}${this.wanting(first)}`;
+        print(said.includes(basename(file)) ? said.replace(/^(\S+:\d+:\d+): /, '$1: error stand: ')
+          : `${file}: error stand: the scene does not load: ${said}`);
+        failed = 1;
+      }
+    }
+    return failed;
+  }
+  // The shared rules that have a word a scene uses and does not ask for (`rules:` in its head), said with the fault.
+  private static wanting(fault: string): string {
+    const word = /^Unknown function or arity: (\w+)\(/.exec(fault)?.[1], dir = join(NodeBundleSource.root, 'data/rules');
+    const has = word && readdirSync(dir).filter(f => f.endsWith('.kyr'))
+      .find(f => new RegExp(`\\b(?:Relation|Measure|Query) ${word}\\(`).test(readFileSync(join(dir, f), 'utf8')));
+    return has ? ` (a word of data/rules/${has}: add ${basename(has, '.kyr')} to the scene's \`rules:\`)` : '';
   }
   // Each act whose words claim a change now (ConsequenceCensus) of a kind it writes nowhere: told, not done.
   private static claims(lowered: SceneLowered): Seam[] {

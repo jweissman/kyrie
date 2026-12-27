@@ -10,13 +10,28 @@ import type { Beat, SceneFile, ScenePage } from './scene-types';
 //     parenthetical the lowering hears (ScenePages.heard: through, overhead, off, in the dark…) or an aspect of its
 //     own (`[as sound]`, `[as felt]`) makes it told. A warning, since a light of the company's own (a mage's) shows
 //     an unlit place: then the line is seen.
+//   - a glossary line that waits for a band's having yielded to the company, where nobody of the cast pleads: a band
+//     that `yields` is beaten in a bout, and is routed by it; only the company, or a band heard to plead, yields. The
+//     tin bird's man had never sat down (OR-12482).
 export interface SceneTrap { line: number; level: 'error' | 'warning'; check: string; message: string }
 export class SceneTraps {
   static of(file: SceneFile): SceneTrap[] {
     let glossary: SceneGlossary | undefined;
     try { glossary = SceneGlossary.of(file); } catch { return []; }
-    return file.pages.filter(p => p.kind === 'SITUATION' || SceneOptions.has(p))
-      .flatMap(p => this.unheard(p, file, glossary));
+    return [...this.beaten(file), ...file.pages.filter(p => p.kind === 'SITUATION' || SceneOptions.has(p))
+      .flatMap(p => this.unheard(p, file, glossary))];
+  }
+  private static beaten(file: SceneFile): SceneTrap[] {
+    if (this.lines(file, 'CAST').some(l => /^pleads\b/.test(l.text))) { return []; }
+    return this.lines(file, 'GLOSSARY').flatMap(l => {
+      const who = /\byielded\((?!you\b|party\b)(\w+),\s*(?:you|party)\)/.exec(l.text)?.[1];
+      return who ? [{ line: l.line, level: 'warning' as const, check: 'script beaten', message: `yielded(${who}, you) is `
+        + `never so: a band beaten in a bout is routed, and only one that pleads yields. Say routed(${who})` }] : [];
+    });
+  }
+  private static lines(file: SceneFile, kind: string): { line: number; text: string }[] {
+    return file.pages.filter(p => p.kind === kind).flatMap(p => p.beats)
+      .flatMap(b => 'line' in b && 'text' in b ? [{ line: b.line, text: b.text }] : []);
   }
   // The conditions that mean the dark: an unlit place, night (a NIGHT slugline's), the company benighted.
   private static readonly dark = /^(unlit\(\w+\)|dark\(\)|benighted\(\w+\))$/;
