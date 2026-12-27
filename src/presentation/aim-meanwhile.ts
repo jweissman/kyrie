@@ -19,6 +19,7 @@ import { LensKept } from './lens-kept';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
+import { RegionIds } from '../region-ids';
 import { SiteOutsides } from './site-outsides';
 import { SnareRound } from './snare-round';
 import { WayPast } from './way-past';
@@ -200,7 +201,7 @@ export class AimMeanwhile {
     const { campaign, screen, here, lead } = aim, { byId } = EntityIndex.of(campaign.module.entities);
     const recall = CompanyRecall.of(campaign), sites = AimAside.sites(campaign, lead.next);
     return WayPast.clear(campaign, here, id => sites.has(SiteOutsides.siteOf(byId, id) ?? '') && !recall.been(id)
-      && !CompanySenses.heardOnly(campaign, id), {
+      && !RegionIds.wayIn(id), {
       avoid: new Set(screen.exits.map(e => e.destination.id).filter(id => !by.has(id))),
       shuns: this.shuns.bind(this, aim) });
   }

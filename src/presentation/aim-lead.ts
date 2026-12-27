@@ -13,7 +13,7 @@ import { Passages } from './passages';
 import { PlayerRevision } from './player-revision';
 import { AimPlaced } from './aim-placed'; import { AimSought } from './aim-sought';
 import { AimWaits } from './aim-waits'; import { Guarded } from './guarded';
-import { SiteOutsides } from './site-outsides'; import { Shut } from './shut'; import { Stranded } from './stranded';
+import { RegionIds } from '../region-ids'; import { SiteOutsides } from './site-outsides'; import { Shut } from './shut'; import { Stranded } from './stranded';
 import { SiteRest } from './site-rest'; import { LeadBears, type Toward } from './lead-bears';
 import { Processes, type ProcessTarget } from '../process';
 
@@ -231,7 +231,7 @@ export class AimLeading {
     const byId = EntityIndex.of(campaign.module.entities).byId, recall = CompanyRecall.of(campaign);
     const here = SiteOutsides.siteOf(byId, stand.here), inward = stand.ways.filter(e => {
       const site = SiteOutsides.siteOf(byId, e.to);
-      const ours = !!site && (named.has(site) || named.has(stand.here) || site === here);
+      const ours = !!site && (named.has(site) || named.has(stand.here) || site === here) && !RegionIds.wayIn(e.to);
       return ours && !recall.been(e.to);
     });
     // Nothing it waits on is known to lie within, so the rooms are exploration, never gold (the lead's ruling of 13
@@ -240,7 +240,12 @@ export class AimLeading {
     const into = this.weighed(campaign, stand, inward).find(e => !e.barred), bar = inward.find(e => e.barred)?.bars;
     // What bars the only way in is the step, as any bar is (AT-14: a winch's wheel had been a 'deeper' lead, and the
     // gold went on elsewhere).
-    if (!into && bar) { return Shut.step(campaign, stand.here, aim, bar); }
+    // Tried, and wanting what the company has not got or has not learnt, the rest of the site first (OR-12554): the
+    // rods of a lock pushed and listened at, their order unknown, the page had stood at it, a vault open two rooms off.
+    if (!into && bar) {
+      const spent = AimMeans.spent(campaign, { thing: bar, at: stand.here });
+      return (spent ? this.unfinished(campaign, stand, aim) : undefined) ?? Shut.step(campaign, stand.here, aim, bar);
+    }
     // Nor in among dwellers that could end the one who plays while another room of the site is still to be gone to
     // past none: the rest of it first, back through rooms been to. A mage of four hit points and her friend had been
     // led down to the bone hounds with two rooms of the barrow over them unseen; and s4's warrior down the ore pass

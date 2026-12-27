@@ -112,7 +112,8 @@ export class AimLed {
     // stair up barred and dark, the gold had gone to the crypt and back nine times, nothing marked).
     const bare = c.acts.length > 0 && c.acts.every(a => a.why === 'way'), barred = c.lead.source === 'barred';
     // What bars the way is said for the bar it is, here or from before it (AimStops.before).
-    const bar = barred ? WaysOfAim.bar(c.campaign, { thing: c.lead.next[0]!, at: c.here }, tried) : c.stops.before();
+    const bar = barred ? WaysOfAim.bar(c.campaign, { thing: c.lead.next[0]!, at: c.here }, tried)
+      : c.stops.before() ?? (c.lead.source === 'here' ? c.lead.bar : undefined);
     const told = AimAnswer.stands(bare ? WayPast.townward(c.campaign, c.at) : c.acts,
       bar && !barred ? c.stops.still(bar) : c.lead.bar ? c.stops.still(c.lead.bar)
         : AimAside.frontier(c.campaign, c.here, c.lead, tried),

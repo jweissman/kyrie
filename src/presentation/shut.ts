@@ -18,12 +18,14 @@ import { Words } from './words';
 // found: a thing of a kind it wants, in the world: where it lies, or, still hidden, who tells where (OR-172: the old
 // press key on its nail behind the Hall kitchen's dresser, that Orla Pennick tells of).
 export interface Found { item: string; at?: string; teller?: string; waits?: string; telling?: string }
+// untold: it asks for nothing but to be told something (WayOpening).
 export interface Shutting {
   bar: string; name: string; needs: string[]; from: { seller: string; kind: string; at?: string }[]; found?: Found;
+  untold?: true;
 }
 // A thing that bars a way as the world has it, apart from where the company has been: what it needs, and in order each
 // thing of a kind it wants (WayFinds), the first of them somewhere been being the one found (see found).
-interface Barring { needs: string[]; finds: readonly WayFind[] }
+interface Barring { needs: string[]; finds: readonly WayFind[]; untold?: true }
 export class Shut {
   // ways: whether a way the company can take reaches the aim's place, and the places on the known way there, barred
   // ways and all (KnownWays, as AimContinuity.shut reads them).
@@ -102,9 +104,9 @@ export class Shut {
   // The same said of a bar the company has stood before, where it asks for something that could be had. The fall of
   // earth in Swallet's portal barred the way "and nothing here opens it yet", for want of a shovel sold in the town
   // (OR-11723).
-  static wants(campaign: CampaignView, bar: string, bars?: string): string | undefined {
+  static wants(campaign: CampaignView, bar: string, bars = 'bars the way'): string | undefined {
     const shut = this.wanting(campaign, campaign.playerActor ?? 'party', bar);
-    return shut?.needs.length ? this.said(campaign, shut, bars) : undefined;
+    return shut?.needs.length || shut?.untold ? this.said(campaign, shut, bars) : undefined;
   }
   // The same of the bar the company stands at. tried: something can be done to it here, though none of it the step yet.
   static stood(campaign: CampaignView, bar: string, tried: boolean): string {
@@ -120,7 +122,8 @@ export class Shut {
     const { needs } = barring, name = CompanySenses.label(campaign, bar);
     const been = VisitedPlaces.of(campaign, party), found = Shut.found(campaign, barring, been);
     return { bar, name, needs, from: Means.sources(campaign, needs).filter(s => s.at && been.has(s.at))
-      .map(s => ({ seller: s.seller, kind: s.kind, at: s.at! })), ...found ? { found } : {} };
+      .map(s => ({ seller: s.seller, kind: s.kind, at: s.at! })), ...found ? { found } : {},
+      ...barring.untold && !needs.length ? { untold: true } : {} };
   }
   // A thing barring a way, as the world has it (Barring), a node of the presenter graph keyed by the company and the
   // thing (OR-9743): held from one world to the next while nothing it read is written, where it had been worked out
@@ -133,7 +136,7 @@ export class Shut {
     const opening = WayBars.opening({ world: w }, party, bar);
     if (!opening || opening.able) { return undefined; }
     const needs = [...opening.needs];
-    return { needs, finds: WayFinds.of({ world: w }, party, needs) };
+    return { needs, finds: WayFinds.of({ world: w }, party, needs), ...opening.untold ? { untold: true } : {} };
   }
   // The first thing of a kind it wants found somewhere the company has been: where it lies, seen, or whoever tells
   // where (OR-172), and what telling waits on (worked out for that one alone, and only where it is asked: Shut.told
@@ -167,6 +170,7 @@ export class Shut {
   static said(campaign: CampaignView, s: Shutting, bars = 'bars the way'): string {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const label = CompanySenses.label.bind(CompanySenses, campaign);
+    if (s.untold) { return `${Shut.upper(s.name)} ${bars}, and what opens it is still to be learnt.`; }
     const named = s.needs.map(n => Means.item(campaign.catalog, n)
       ? ItemNames.called(Means.item(campaign.catalog, n)!)
       : (byId.has(n) ? label(n) : n.replace(/_/g, ' ')).toLowerCase());
