@@ -27,9 +27,16 @@ export class AimAsked {
     const rest = AimBesides.of(led.acts).filter(a => !late.some(c => c.choice === a.choice));
     const [answer, ...others] = late, plain = others.map(c => AimBesides.plain(Promotion.gild(c)));
     const grave = answer!.marks.some(m => !!m.ask), top = Promotion.gild(answer!);
+    const by = asks.get(answer!.command ?? '')?.by, asked = by ? `What ${by} asks` : 'What is asked';
     const acts = [grave ? AimBesides.plain(top) : top, ...plain, ...rest].slice(0, Promotion.all);
     return { ...led, acts: grave ? acts : Promotion.continued(acts),
-      continuance: { kind: grave ? 'led' : 'gilded', witness: answer!.choice, need: true, said: this.said } };
+      continuance: { kind: grave ? 'led' : 'gilded', witness: answer!.choice, need: true,
+        said: `${asked} of you will not wait that long.` } };
   }
-  private static readonly said = 'What is asked of you will not wait that long.';
+  // Whose each asking is, by name, for the page to say: "What is asked of you" had named nobody, two hours after they
+  // asked (OR-12507).
+  static named(asks: ReadonlyMap<string, Asking> | undefined, name: (who: string) => string)
+    : ReadonlyMap<string, Asking> | undefined {
+    return asks && new Map([...asks].map(([command, a]) => [command, a.by ? { ...a, by: name(a.by) } : a]));
+  }
 }

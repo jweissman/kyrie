@@ -74,11 +74,16 @@ Module world_bonds "Standing with people, and what each of them values" {
   // where the company stands (data/generation/scenes/fellows.kyrt), wanted by a watch (favourBy), somebody the worse if
   // it is not done by then. It is asked of a company that has stopped, ten minutes in one place or a night's rest, never
   // of one going by, nor with danger there; by somebody awake who has gone along an hour; and not within six hours of
-  // the last one asked (favourNext, the clock's).
+  // the last one asked (favourNext, the clock's). Whoever lies senseless is not answered, and nothing comes of it till they
+  // wake (pastAnswering): Thamior had been taken over a wall, and had smiled at it, with his wounds unbound (OR-12501).
   Relation askedFavour(group). Measure favourBy(group). Measure favourNext(clock). Measure alongSince(group).
   Rule goes_along when travelsWith(?r, ?c) and alongSince(?r) == 0 { Set alongSince(?r) to watch(clock). }
   Query hasStopped(c: group) means lingered(c) >= 1.
-  Query favourDue(who: group) means askedFavour(who) and watch(clock) >= favourBy(who).
+  Query pastAnswering(who: group) means joinedAs(?m, who) and not awake(?m).
+  Query favourDue(who: group) means askedFavour(who) and watch(clock) >= favourBy(who) and not pastAnswering(who).
+  // Done for them with less than three hours of it left: what comes of it waits those three (scene.mercy). Read here, for
+  // a story staged later counts the hours of its own conditions from its first morning (ClockShift).
+  Query answeredLate(who: group) means askedFavour(who) and favourBy(who) < watch(clock) + 18.
   Query mayAsk(who: group) means watch(clock) >= favourNext(clock) and not askedFavour(who) and alongSince(who) > 0
     and watch(clock) >= alongSince(who) + 6 and joinedAs(?m, who) and awake(?m)
     and travelsWith(who, ?c) and not threatened(?c).

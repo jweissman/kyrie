@@ -3,7 +3,8 @@ import { ProcessEnds } from './process-ends';
 import { ProcessMemo } from './process-memo';
 import type { ProcessSource } from './process-view';
 
-export interface Asking { here: boolean; left?: number }
+// by: who has asked it, where the hour is theirs.
+export interface Asking { here: boolean; left?: number; by?: string }
 
 // What somebody who goes with the company has put to it (a favour: OR-11135): a story whose core is theirs ("what
 // {asker} asks; of asker"). Each of its ends is an answer, waited for as the answer to a question just put is.
@@ -21,7 +22,7 @@ export class ProcessAsks {
       c.story === action.identity!.installation);
     const by = !world.relates('askedFavour') ? undefined : asks.flatMap(c => c.of).find(who =>
       world.test(ModuleWriter.call('askedFavour', who)));
-    return { here: asks.some(c => c.place && world.one('at', company!) === c.place), ...by ? { left:
+    return { here: asks.some(c => c.place && world.one('at', company!) === c.place), ...by ? { by, left:
       10 * (world.number(ModuleWriter.call('favourBy', by)) - world.number(ModuleWriter.call('watch', 'clock'))) } : {} };
   }
   // The stories, each by its installation, whose core is of one who goes with the company.

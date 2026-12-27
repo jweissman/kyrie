@@ -1,6 +1,7 @@
 import type { Aimed } from './aim-answer';
 import { AimAsked } from './aim-asked';
 import { AimContinuity } from './aim-continuity';
+import { CompanySenses } from './company-senses';
 import { DoableJourneys } from './doable-journeys';
 import { EmptyBelow } from './empty-below';
 import type { GlancePage, GlancePass } from './glance-page';
@@ -49,7 +50,8 @@ export class GlanceLeads {
   // What one who goes with the company has asked, where the step would run past its hour (AimAsked).
   static asked(leads: Leads, { campaign, reading, rows }: GlancePage): Leads {
     const frame = PlayerFrame.of(campaign);
-    return AimAsked.before(reading.asks, rows.led, leads, command => 10 * (frame.row(command)?.choice.time ?? 0));
+    const asks = AimAsked.named(reading.asks, who => CompanySenses.label(campaign, who));
+    return AimAsked.before(asks, rows.led, leads, command => 10 * (frame.row(command)?.choice.time ?? 0));
   }
   // A site emptied until others come in: a bed, where one is let (EmptyBelow).
   static emptied(leads: Leads, { reading, rows }: GlancePage): Leads {

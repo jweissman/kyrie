@@ -13,7 +13,7 @@ flags: told, calves, over
 // Two years in a coat, because asking anybody to read it was to say that one could not.
 ## Glossary
 it is new: not askedFavour(asker)
-nobody has answered: not told(asker) and not calves(asker) and not over(asker)
+nobody has answered: not told(asker) and not calves(asker) and not over(asker) and not pastAnswering(asker)
 it is read: told(asker)
 it is read kindly: calves(asker)
 it has sunk in: told(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)

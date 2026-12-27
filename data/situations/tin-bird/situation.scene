@@ -16,7 +16,7 @@ facts:
 // mark goes with the company, and the man whose house it was is three hours behind.
 ## Glossary
 it is new: not askedFavour(asker)
-nobody has answered: not paid(asker) and not refused(asker) and not metHim(asker) and not come(man)
+nobody has answered: not paid(asker) and not refused(asker) and not metHim(asker) and not come(man) and not pastAnswering(asker)
 he is paid: paid(asker)
 he has heard you out: metHim(asker)
 it is between the two of them: refused(asker)
