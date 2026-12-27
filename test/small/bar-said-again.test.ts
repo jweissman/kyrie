@@ -124,6 +124,25 @@ describe('a bar on the aim\'s way', () => {
     await t.play('To the bridge end');
     expect(t.gold.map(a => a.label)).toEqual(['Fill it']);
   });
+  // To them, and not to someone who might tell where one of the same kind lies hidden (OR-12565: s7's commoner, thirty
+  // coin in the purse, had been led for the gate's lamp oil past the store that sells it, across the country to Finnan,
+  // for the flask in the burners' hut he would speak of in another matter); to them where there is not the coin.
+  const hid = fall.replace('  Topic mend', `  Discovery shed "There is a shovel in the mill's shed." { Found by searching mill. }
+  Item spade "Ben's shovel" is shovel at mill hidden until shed.
+  Person ben "Ben" at green { Role "a carter". Peaceable. }
+  Topic tools with ben "Ask {ben} about his tools" when iron_told(party) once {
+    Says "'In the shed,' says {ben}.". On discuss { Assert knows(actor, shed). Assert toldBy(actor, ben, shed). } }
+$&`);
+  it('is led to whoever sells it before whoever would tell where one lies, where there is the coin', async () => {
+    const at = async (coin: number) => {
+      const t = (await Tiny.start(hid.replace('  Goal', `  Initially Set quantity(party, gold) to ${coin}.\n  Goal`),
+        { horizon: [...horizon] })).follow('day');
+      await t.play('To the bridge end');
+      return [t.glance.lead?.source, t.glance.lead?.next, t.glance.lead?.kinds];
+    };
+    expect(await at(5)).toEqual(['means', ['t__nan'], ['shovel']]);
+    expect(await at(1)).toEqual(['means', ['t__ben'], undefined]);
+  });
   // So from two places off, the aim's step there no more than the way back toward it (Goldford's strongroom, from the
   // town); not to one who will not serve it, once met; and where whoever sells it is out, no further, not round.
   const off = fall.replace('  Goal', '  Initially Set quantity(party, gold) to 5.\n  Goal').replace('toward end', 'toward yard')
@@ -143,38 +162,6 @@ $&`);
       'The gap in the bridge still bars the way: it wants a shovel, and the company has none; Nan, a pedlar, sells a shovel.']]);
     await t.play('To the lane', 'Ask Nan for credit');
     expect(led()).toEqual(['toward']);
-  });
-  // So from the other rooms of a site, with nothing else of it left to see (OR-12181: s1's ranger, led by the gold from
-  // a stair behind a pivot-door out toward a crowbar, and told in the next room that nothing there would further it).
-  it('is led from so from the other rooms of its site, once they have all been seen', async () => {
-    const works = `
-  Place yard "the yard" is room outdoors.
-  Place works "the old workings" is site.
-  ${[['mouth', 'the mouth'], ['gallery', 'the gallery'], ['head', 'the stair head'], ['foot', 'the stair foot']]
-    .map(([id, name]) => `Place ${id} "${name}" is room within works underground.`).join('\n  ')}
-  Passage way_in "the way in" is doorway between yard and mouth.
-  Passage arch "the arch" is passage between mouth and gallery.
-  Passage crack "the crack" is passage between gallery and head.
-  Passage stair "the stair" is stair between head and foot.
-  Thing door "a pivot-door" on stair is scenery {
-    State shut blocking "A door of stone stands across the stair.". State open "It stands open.".
-    Change lever "Lever it round" from shut to open needing crowbar.
-  }
-  Person nan "Nan" at yard { Role "a pedlar". Peaceable. Sells crowbar for 2 coin from 3. }
-  Initially Set quantity(party, gold) to 5.
-  Relation ended(group).
-  Objective vein when not ended(party) toward works "What is left of {works} is still to be found.".
-  Company party "You" of 1 at yard.
-  Goal ended(party).`;
-    const t = (await Tiny.start(works, { horizon: [...horizon, 'services'] })).follow('vein');
-    await t.play('Into the old workings', 'To the gallery', 'To the stair head');
-    const bar = { thing: 't__door', at: 't__head' };
-    for (const to of ['To the gallery', 'To the mouth', 'To the yard']) {
-      expect([t.glance.lead?.source, t.glance.lead?.bar, t.gold.map(a => a.label)])
-        .toEqual(['means', bar, [expect.stringMatching(/gallery|mouth|yard/)]]);
-      await t.play(to);
-    }
-    expect(t.gold.map(a => a.label)).toEqual(['Talk to Nan']);
   });
   // Where nothing it could know of opens it, another aim held that has a step to take is offered, in gold.
   it('gives way to another aim held, where nothing the company knows of opens it', async () => {
@@ -197,6 +184,75 @@ $&`);
     await t.play('To the long stair');
     expect([t.gold.map(a => a.label), t.glance.continuance?.said]).toEqual([[],
       'Black water still bars the way at the pillared hall, and nothing has opened it yet.']);
+  });
+});
+
+// And one that shuts off the rest of a site, wherever in it or before it the company stands.
+describe('a bar on the way to the rest of a site', () => {
+  const works = `
+  Place yard "the yard" is room outdoors.
+  Place works "the old workings" is site.
+  ${[['mouth', 'the mouth'], ['gallery', 'the gallery'], ['head', 'the stair head'], ['foot', 'the stair foot']]
+    .map(([id, name]) => `Place ${id} "${name}" is room within works underground.`).join('\n  ')}
+  Passage way_in "the way in" is doorway between yard and mouth.
+  Passage arch "the arch" is passage between mouth and gallery.
+  Passage crack "the crack" is passage between gallery and head.
+  Passage stair "the stair" is stair between head and foot.
+  Thing door "a pivot-door" on stair is scenery {
+    State shut blocking "A door of stone stands across the stair.". State open "It stands open.".
+    Change lever "Lever it round" from shut to open needing crowbar.
+  }
+  Person nan "Nan" at yard { Role "a pedlar". Peaceable. Sells crowbar for 2 coin from 3. }
+  Initially Set quantity(party, gold) to 5.
+  Relation ended(group).
+  Objective vein when not ended(party) toward works "What is left of {works} is still to be found.".
+  Company party "You" of 1 at yard.
+  Goal ended(party).`;
+  // So from the other rooms of a site, with nothing else of it left to see (OR-12181: s1's ranger, led by the gold from
+  // a stair behind a pivot-door out toward a crowbar, and told in the next room that nothing there would further it).
+  it('is led from so from the other rooms of its site, once they have all been seen', async () => {
+    const t = (await Tiny.start(works, { horizon: [...horizon, 'services'] })).follow('vein');
+    await t.play('Into the old workings', 'To the gallery', 'To the stair head');
+    const bar = { thing: 't__door', at: 't__head' };
+    for (const to of ['To the gallery', 'To the mouth', 'To the yard']) {
+      expect([t.glance.lead?.source, t.glance.lead?.bar, t.gold.map(a => a.label)])
+        .toEqual(['means', bar, [expect.stringMatching(/gallery|mouth|yard/)]]);
+      await t.play(to);
+    }
+    expect(t.gold.map(a => a.label)).toEqual(['Talk to Nan']);
+  });
+  const lane = works.replace('nan "Nan" at yard', 'nan "Nan" at lane').replace('toward works', 'toward yard')
+    .replace('of 1 at yard', 'of 1 at lane').replace('{works} is still', 'the old workings is still').replace('  Place works', `  Place lane "the lane" is room outdoors.
+  Passage row "the row" is path between lane and yard.\n$&`);
+  // So from the place its aim names, outside the site and its way in (OR-12564: s7's commoner, led from the rusted gate
+  // of Swallet's old road out to the portal it is gone into by, on the way to whoever sells the oil it wants, and told
+  // there that nothing that would further the aim could be done), and back in by it once there is what opens it.
+  it('is led from so from the way in to its site, where that is what the aim names, and back in to with what opens it', async () => {
+    const t = (await Tiny.start(lane, { horizon: [...horizon, 'services'] })).follow('vein');
+    await t.play('To the yard', 'Into the old workings', 'To the gallery', 'To the stair head', 'To the gallery', 'To the mouth',
+      'To the yard');
+    expect([t.glance.lead?.source, t.glance.lead?.bar, t.gold.map(a => a.label)])
+      .toEqual(['means', { thing: 't__door', at: 't__head' }, ['To the lane']]);
+    await t.play('To the lane');
+    await t.perform('buy_item(t__nan_crowbar_1,t__member_party_1)');
+    const gold: string[] = [];
+    for (const step of ['To the yard', 'Into the old workings', 'To the gallery', 'To the stair head', 'Lever it round']) {
+      gold.push(...t.gold.map(a => a.label));
+      await t.play(step);
+    }
+    // From the way in, the whole walk to the door at once.
+    expect(gold).toEqual(['To the yard', 'Into the old workings', 'To the stair head', 'To the stair head', 'Lever it round']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the stair foot']);
+  });
+  // Not where the aim only waits there for a day: what shuts the way on below is no business of its own.
+  it('is not, where what the aim wants there is a day to come', async () => {
+    const day = lane.replace('  Relation ended(group).',
+      '$&\n  Rule comes when watch(clock) >= 576 and not ended(party) { Assert ended(party). }');
+    const t = (await Tiny.start(day, { horizon: [...horizon, 'services'] })).follow('vein');
+    await t.play('To the yard', 'Into the old workings', 'To the gallery', 'To the stair head', 'To the gallery', 'To the mouth',
+      'To the yard');
+    expect([t.glance.lead?.source, t.gold.map(a => a.label), t.glance.need])
+      .toEqual(['here', [], [expect.stringMatching(/^Your aim waits for its day/)]]);
   });
 });
 

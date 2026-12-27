@@ -2,6 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import { EntityIndex, ItemNames, type World } from 'kyr-lang';
 import { Acts, WayBars, type WayFind, WayFinds } from '../process';
 import type { AimLead } from './aim-lead';
+import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
 import { Means } from './means';
 import { PresenterNode } from './presenter-graph';
@@ -120,8 +121,14 @@ export class Shut {
     const barring = Shut.barred.of(campaign.world, { party, bar });
     if (!barring) { return undefined; }
     const { needs } = barring, name = CompanySenses.label(campaign, bar);
-    const been = VisitedPlaces.of(campaign, party), found = Shut.found(campaign, barring, been);
-    return { bar, name, needs, from: Means.sources(campaign, needs).filter(s => s.at && been.has(s.at))
+    const been = VisitedPlaces.of(campaign, party), sold = Means.sources(campaign, needs);
+    const purse = Knowing.coin(campaign, party) ?? 0;
+    // What is to be had for the coin they have is bought, and never hunted for (OR-12565): lamp oil for a rusted gate,
+    // sold in the next street, had been gone for across the country to whoever might speak one day of a flask of it.
+    const had = new Set(sold.filter(s => s.at && CompanySenses.asks(campaign, s) <= purse).map(s => s.kind));
+    const finds = barring.finds.filter(f => !had.has(Knowing.kind(campaign, f.item) ?? ''));
+    const found = Shut.found(campaign, { ...barring, finds }, been);
+    return { bar, name, needs, from: sold.filter(s => s.at && been.has(s.at))
       .map(s => ({ seller: s.seller, kind: s.kind, at: s.at! })), ...found ? { found } : {},
       ...barring.untold && !needs.length ? { untold: true } : {} };
   }
