@@ -3,4 +3,6 @@ Module lull "The Lull" {
   Entity party: group "Your company".
   // What is said of the Lull in the country behind it: once the Working Day is over, it is old news there.
   Entity word: fact "What is said of the Lull in the country behind it.".
+  // Come home from it, the company is asked after it (bonds.kyr's outing).
+  Initially Assert peril(mill).
 }

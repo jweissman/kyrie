@@ -13,4 +13,6 @@ Module season "Hold One Season" {
   Entity word_seated: fact "What is said there of the Patient's heart seated.".
   Entity word_unbound: fact "What is said there of the Keeping unbound.".
   Query plateauSettled(p: place) means covered(ghessil) or rebound(corbel_site) or exiled(corbel_site) or seated(ghessil) or unbound(ghessil).
+  // Come home from it, the company is asked after it (bonds.kyr's outing).
+  Initially Assert peril(undersun).
 }

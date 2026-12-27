@@ -3,4 +3,6 @@ Module tessary "What Tessary Owes" {
   Entity party: group "Your company".
   // What is said of the Ossel delta in the country behind it: once it is seen through, it is old news there.
   Entity word: fact "What is said of Tessary and the Ossel in the country behind it.".
+  // Come home from it, the company is asked after it (bonds.kyr's outing).
+  Initially Assert peril(strongrooms).
 }
