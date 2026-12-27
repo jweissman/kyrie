@@ -169,9 +169,10 @@ describe('a country drawn', () => {
   });
   // Whoever offers coin for a thing has an aim that says so, which the page can offer (OR-12187): the ruin's treasure,
   // the works to be cleared again, a goat to be brought home and a lantern to be fetched had been asked for in talk
-  // alone. Not an offer: a hire paid in advance, a trouble met and ended on the road, and coins picked up.
+  // alone. Not an offer: a hire paid in advance, a trouble met and ended on the road, coins picked up, and the purse
+  // the head of whoever was behind the footpads gives to be let alone, which nobody promised (OR-12576).
   it('has an aim for whatever anybody would pay for', () => {
-    const paid = /_rivals_advance$|^wm\d+_\w+_thanks$|_coins_counted$/;
+    const paid = /_rivals_advance$|^wm\d+_\w+_thanks$|_coins_counted$|^wr\d+r_lost$/;
     expect(OffersAimed.without(s8).filter(id => !paid.test(id))).toEqual([]);
   });
 });

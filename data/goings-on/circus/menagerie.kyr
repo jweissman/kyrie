@@ -11,7 +11,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert menagerieOpen(wapshotts). Assert knows(actor, wonders_list). Give wonders_paper to actor. Assert knows(actor, list_given). Assert post(billie, rk_beasts). }
   }
   Kind wonders_list_kind "the Colonel's List of Wonders Wanted" is gear worth 0 weighing 0
-    described "A playbill with a list written on the back of it in the Colonel's huge looping hand: WONDERS WANTED. 1. The Basilisk (in hand; in crate; do not open). 2. The Glimmer-Fox, said to walk the water-meadows below the third town by night, burning cold. 3. A Hob, a genuine one, said to haunt the old fulling-mill at the second town, which is to be sold. 4. Some great Beast that is eating the bees in the orchards of the fair town, description various, all large. 5. A Tortoise of Antiquity, at the carrier's yard in the third town, to be had cheap, as nobody can move it. 6. A SERPENT, for Fipps, who will not stop asking. Under it, smaller: Billie says no cages for anything that can talk. Noted.".
+    described "A playbill, and on the back of it, in the Colonel's huge looping hand, six WONDERS WANTED.".
   Item wonders_paper is wonders_list_kind at tober_a hidden until list_given.
   Discovery list_given "The Colonel has given you his List of Wonders Wanted.".
   Action read_list(actor: group, site: place) "Read the Colonel's List of Wonders Wanted" {
@@ -80,7 +80,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Time 1 minute.
     Requires able(actor) and at(actor, site) and at(crate, site) and not knows(actor, sale_read).
     On success { Assert knows(actor, sale_read). Assert readIn(actor, sale_read). }
-    Result "A greasy half-sheet, tacked to the slats: ONE BASILISK, JUVENILE, OF THE COCKATRICE STRAIN, WITH CERTIFICATE. FED ON CORN. CROWS AT DAWN. It is signed with an X, and a thumb-print in green dye. There is no certificate.".
+    Result "A greasy half-sheet is tacked to the slats. {sale_read} There is no certificate.".
   }
   Observe crate_heard near crate when tried(crate, listening) and state(crate, sealed) "Something in the crate shifts its weight, and scratches, and makes a low, indignant, gargling noise. If you are honest with yourself, it sounds like a hen with opinions." teaches crate_clucks.
   Entity crate_clucks: fact "Whatever is in the basilisk's crate scratches, and gargles, like a hen with opinions.".

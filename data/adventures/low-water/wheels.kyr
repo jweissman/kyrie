@@ -64,7 +64,7 @@ Module lowwater "Low Water" {
     Says "Cantor Orr hears you out with her eyes on the floor. 'Its hands,' she says. 'The things on the landing, singing the Rising in my hymn's voices. Its hands, made of our water.' She looks up, and she is not frightened; she is furious. 'And Pell, in Corran, with his learned notes. Omit.' She stands. 'Then this is a war, and I've a choir. Tell me what to sing.'".
   }
   Discovery foundry_read "The slate in the Equals' foundry, read with the old script: MADE TO KEEP THE FLOOR LEVEL. MADE TO KEEP THE COUNT EVEN. MADE TO KEEP WHAT IS SET IN THE NINTH. IF IT WAKES, TAKE OFF WHATEVER WEIGHS IT TOWARD THE DOOR." {
-    Found by searching foundry with lore "The marks on the slate come clear with the glossary: MADE TO KEEP THE FLOOR LEVEL. MADE TO KEEP THE COUNT EVEN. MADE TO KEEP WHAT IS SET IN THE NINTH. IF IT WAKES, TAKE OFF WHATEVER WEIGHS IT TOWARD THE DOOR.".
+    Found by searching foundry with lore "The marks on the slate come clear with the glossary. {foundry_read}".
   }
   Item spare_hands "a pair of bronze hands" is weight_stone at foundry.
   Topic isaura_foundry with isaura travelling "Ask Isaura what the slate in the foundry means" when knows(actor, foundry_read) once {

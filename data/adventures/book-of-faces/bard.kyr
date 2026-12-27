@@ -114,7 +114,7 @@ Module ombra "The Book of Faces" {
     Requires not knows(actor, bd_footnote).
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, bd_footnote). }
-    Result "The print is Aenean law-hand, the letters tied to each other like a string of washing, and you read it down with a finger. 'In the Novena, when the city's hands are full, the pleasure of the Warden is stayed.' It says more than that, and it is a good deal more particular. A house may not be shut for a play it has not yet played, nor for one it has, until the Nine Days are out. And the last line: the Reader to be the judge of what is a play.".
+    Result "The print is Aenean law-hand, the letters tied to each other like a string of washing, and you read it down with a finger. {bd_footnote}".
     Otherwise "You read it until your eyes water and the words begin to move about on their own. It is law, and it is in a hand that was not meant to be read by anyone who was not already a lawyer.".
   }
   // ── Madame Orme: what she will say to whom ────────────────────────────────────────────────────────────────────────
@@ -413,7 +413,7 @@ Module ombra "The Book of Faces" {
     Requires bd_scraps_got(actor) and not bd_scraps_fit(actor) and carries(actor, bd_scraps).
     Resolve check(actor, lore, dc_fair).
     On success { Assert bd_scraps_fit(actor). Assert knows(actor, bd_stanza_known). }
-    Result "You lay them out on the dry foolscap like a game. It is a matter of the grain of the paper and the lie of a hand, and of verse, which is a kind of grain too. At the end of the hour you have the first stanza whole: 'They said the water would be kind to us / for the first time, as to the others. / The lamps were lit in the low islands / and the mothers counted the lamps.' Nothing after. The rest is the part he would have to write.".
+    Result "You lay them out on the dry foolscap like a game. It is a matter of the grain of the paper and the lie of a hand, and of verse, which is a kind of grain too. At the end of the hour you have some of it whole. {bd_stanza_known} Nothing after. The rest is the part he would have to write.".
     Otherwise "The pieces will not agree. You get four lines that scan, and three that do not, and a word that appears to be his own name, and the foolscap curls.".
   }
   Discovery bd_stanza_known "The first stanza of Finch's elegy, pieced from the scraps: 'They said the water would be kind to us / for the first time, as to the others. / The lamps were lit in the low islands / and the mothers counted the lamps.'".

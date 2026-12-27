@@ -35,7 +35,7 @@ Module longman "The Long Man" {
   Relation rung(entity).
   Discovery rod_fits "The square socket in the hub of the Water-House wheel is notched to the pattern of the dyke-reeve's rod: the rod is a key to it.".
   Discovery hesk_known "The words cut round the Water-House wall, read: WE GAVE THE LOW HOUSES TO THE WATER, SO THAT THE FIELDS WOULD BE DRY. WE WILL KEEP THE WALL AS WE KEPT THE HOUSES." {
-    Found by searching water_house with lore "The notches round the walls are writing, the writing of the Mower's breastplate. Round and round the room, as near as it can be read: WE GAVE THE LOW HOUSES TO THE WATER, SO THAT THE FIELDS WOULD BE DRY. WE WILL KEEP THE WALL AS WE KEPT THE HOUSES.".
+    Found by searching water_house with lore "The notches round the walls are writing, the writing of the Mower's breastplate, round and round the room. {hesk_known}".
   }
   Discovery town_known "Under Hollow Water stands a town of the people who built the Long Man, drowned by its own builders.".
   Observe street_teaches at drowned_street when true "Whoever lived here walked out of these doors uphill, and let the water in after them." teaches town_known.

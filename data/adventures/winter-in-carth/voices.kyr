@@ -28,7 +28,7 @@ Module gaunt "A Winter in Carth" {
     Requires daytime() and memberOf(m, actor) and hasCalling(m, calling_cleric) and awake(m) and not knows(actor, first_leaf).
     Time 6.
     On success { Assert knows(actor, first_leaf). }
-    Result "{m} stands at the first lectern with a finger under the rubric, and reads it a line at a time, under the breath, the way one reads a thing one has been taught as a boy and never needed. At her desk by the fire Dame Hawise has stopped writing. Nine lines. The year the Bishop went away: the keys, taken up to keep and not to have, until they be asked for. Thirty-two named; thirty-one received. A Minster of two towers, the one to carry the bell and the other the light, when it is asked for. To the poor of Gaunt the fallen wood, for ever. {m} reads the last word aloud, and nobody in the room moves. 'It does not say where he went,' {m} says. 'It does not say who is to ask.'".
+    Result "{m} stands at the first lectern with a finger under the rubric, and reads it a line at a time, under the breath, the way one reads a thing one has been taught as a boy and never needed. At her desk by the fire Dame Hawise has stopped writing. {first_leaf} {m} reads the last word aloud, and nobody in the room moves. 'It does not say where he went,' {m} says. 'It does not say who is to ask.'".
   }
   // The lone company's way: a bard cannot read the rubric, but a bard has an ear. The clerks mutter it as they copy, and
   // an ear can hold nine lines of sound it does not understand. What comes out is the grant, with the words not quite right,

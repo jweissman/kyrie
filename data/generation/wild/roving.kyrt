@@ -133,16 +133,15 @@
   }
   Action {r}_ask_sign(actor: group, host: group, site: place) "Ask {host} about {what}" {
     Speaker host. Time 5 minutes.
-    Requires able(actor) and company(actor) and knows(actor, {r}_sign) and not {r}_known(actor)
+    Requires able(actor) and company(actor) and knows(actor, {r}_sign) and not knows(actor, {r}_named)
       and at(actor, site) and at(host, site) and able(host) and keepsInn(host).
     On success { Assert knows(actor, {r}_named). }
     Result "{{r}_told}".
   }
-  Query {r}_known(c: group) means knows(c, {r}_named) or knows(c, {r}_asking).
-  Initially Assert leadsTo({r}_named, {seat}). Initially Assert leadsTo({r}_asking, {seat}).
+  Initially Assert leadsTo({r}_named, {seat}).
   Relation {r}_asked().
   Rule {r}_asked_after when stage({r}_account) == 1 and not {r}_asked() and at(party, ?p) and at(?k, ?p)
-    and keepsInn(?k) and able(?k) says "{{r}_heard}" teaches {r}_asking { Assert {r}_asked(). }
+    and keepsInn(?k) and able(?k) says "{{r}_heard}" teaches {r}_named { Assert {r}_asked(). }
   // They set out once a day, until it is settled one way or the other, and come up with the company by day wherever on
   // the roads it is (roams, as a rover's). They name their price as they come: a company cannot walk on past them.
   Relation {r}_abroad().
@@ -162,7 +161,7 @@
   Rule {r}_broken when stage({r}_account) >= 1 and not able({b}) and not foiled({r}_account) says "{{r}_end}" {
     Assert foiled({r}_account).
   }
-  Rule {r}_closed when (won({r}_account) or foiled({r}_account)) and not stale({r}_asking) { Assert stale({r}_asking). }
+  Rule {r}_closed when (won({r}_account) or foiled({r}_account)) and not stale({r}_named) { Assert stale({r}_named). }
   Rule {r}_home when {r}_abroad() and won({r}_account) and not together({b}, party) {
     Retract {r}_abroad(). Assert at({b}, {seat}_green).
   }
@@ -172,9 +171,8 @@
   // A society that takes a tenth of what is taken on the roads, and keeps count.
   Entity {r}_sign: fact "Each of them wears half a brass tally at the neck, notched down the broken side to fit another half.".
   Entity {r}_told: fact "'Put those away. That's the Tally. Anyone who robs on these roads pays it a tenth, and is let alone. A rope-seller keeps the other halves, at {seatname}.'".
-  Entity {r}_named: fact "The footpads paid a tenth to the Tally. A rope-seller at {seatname} keeps its count.".
-  Entity {r}_heard: fact "'Three people were in with a bag of brass halves,' says {?k}. 'Two they couldn't match. They wanted to know who had been along the road.'".
-  Entity {r}_asking: fact "The Tally is asking at the inns about its two footpads. A rope-seller at {seatname} keeps its count.".
+  Entity {r}_named: fact "The footpads paid a tenth to the Tally. A rope-seller at {seatname} keeps its count, and will miss them.".
+  Entity {r}_heard: fact "'Three people were in with a bag of brass halves,' says {?k}, 'and two they couldn't match.'".
   Entity {r}_comes: fact "Three people are waiting on a wall by the road. One tips two brass halves out of a bag. 'They'd have brought us twenty-five coin by harvest. You can pay it, or you can stop here.'".
   Entity {r}_end: fact "The tally-men's book lies open in the road. Yours is the last line in it, and there is no sum beside it.".
   Person {b} "the tally-men" at {seat}_green {
@@ -185,10 +183,7 @@
     Role "who keeps a barrow of rope, and is never seen to sell any". Ancestry {folk}. Peaceable. Pronouns she. Manner grim.
     Greets "The rope-seller goes on coiling. 'You don't want rope,' she says.".
   }
-  Topic {r}_owed with {h} "Ask the rope-seller about the two halves" when {r}_known(actor) and not won({r}_account) and not foiled({r}_account) once {
-    Says "'Two of mine went out and didn't come in,' says the rope-seller. 'That's twenty-five coin, paid here or out on the road.'".
-  }
-  Topic {r}_pay with {h} "Pay the rope-seller twenty-five coin for the two" when {r}_known(actor) and not won({r}_account) and not foiled({r}_account) and quantity(actor, gold) >= 25 once {
+  Topic {r}_pay with {h} "Pay the rope-seller twenty-five coin for the two" when knows(actor, {r}_named) and not won({r}_account) and not foiled({r}_account) and quantity(actor, gold) >= 25 once {
     Says "She counts it twice, and drops two brass halves down the well. 'That's square,' says the rope-seller.".
     On discuss { Decrease quantity(actor, gold) by 25. Increase quantity({h}, gold) by 25. Assert won({r}_account). Assert tolerates({b}, actor). }
   }
@@ -201,9 +196,8 @@
   // A family, and the old woman who sews for it.
   Entity {r}_sign: fact "The two have the same crooked nose, and the same blue hare stitched inside the collar. One hand sewed for both of them.".
   Entity {r}_told: fact "'That's Gammer Prewett's stitching. She has nineteen grandsons, and never a one in honest work. She's at {seatname}. She'll be wanting to hear about those two.'".
-  Entity {r}_named: fact "The footpads were grandsons of Gammer Prewett, at {seatname}, who sews a blue hare in every collar.".
-  Entity {r}_heard: fact "'Some Prewetts were in,' says {?k}. 'They wouldn't sit. They wanted to know who had been on the road the day their cousins stopped coming home.'".
-  Entity {r}_asking: fact "The Prewetts are asking at the inns about their two cousins. Gammer Prewett sends them, from {seatname}.".
+  Entity {r}_named: fact "The footpads were grandsons of Gammer Prewett, at {seatname}, and she will be asking after them.".
+  Entity {r}_heard: fact "'Some Prewetts were in,' says {?k}. 'They wanted to know who was on the road the day their cousins stopped coming home.'".
   Entity {r}_comes: fact "Three people in black armbands are walking towards you down the middle of the road. They all have the same nose, and they take off their hats. 'Gammer says twenty-five coin will bury the two of them,' says the eldest. 'She says if you'll not pay, we're to bring you instead.'".
   Entity {r}_end: fact "There is a blue hare inside each collar. The thread on the last of them is new.".
   Person {b} "the Prewett cousins" at {seat}_green {
@@ -214,10 +208,7 @@
     Role "a very small old woman, sewing on a bench where she can see the road". Ancestry {folk}. Peaceable. Pronouns she. Manner proud.
     Greets "'Stand where I can see you,' says Gammer Prewett. The needle does not stop.".
   }
-  Topic {r}_owed with {h} "Ask Gammer Prewett about her two grandsons" when {r}_known(actor) and not won({r}_account) and not foiled({r}_account) once {
-    Says "'They were bad boys, and they were mine,' says Gammer Prewett. 'Twenty-five coin buries the two of them.'".
-  }
-  Topic {r}_pay with {h} "Pay Gammer Prewett twenty-five coin to bury the two" when {r}_known(actor) and not won({r}_account) and not foiled({r}_account) and quantity(actor, gold) >= 25 once {
+  Topic {r}_pay with {h} "Pay Gammer Prewett twenty-five coin to bury the two" when knows(actor, {r}_named) and not won({r}_account) and not foiled({r}_account) and quantity(actor, gold) >= 25 once {
     Says "She puts the coin in her apron without counting it. 'Nobody of mine will trouble you,' says Gammer Prewett.".
     On discuss { Decrease quantity(actor, gold) by 25. Increase quantity({h}, gold) by 25. Assert won({r}_account). Assert tolerates({b}, actor). }
   }
@@ -230,9 +221,8 @@
   // A regiment nobody has paid or told to stop.
   Entity {r}_sign: fact "Under the rags both of them wear a soldier's belt with a nine burned into the leather. Both belts have been polished.".
   Entity {r}_told: fact "'That's the Ninth. The war stopped paying them, and nobody told them to go home. They still call the roll every night at {seatname}, quartermaster and all. They'll be two short.'".
-  Entity {r}_named: fact "The footpads were soldiers of the Ninth, an unpaid regiment that still calls its roll at {seatname}.".
-  Entity {r}_heard: fact "'There's a corporal going round the inns,' says {?k}. 'Very polite. Two men absent from roll, and would anybody have seen them?'".
-  Entity {r}_asking: fact "The Ninth, a regiment that still calls its roll at {seatname}, is asking at the inns about two missing men.".
+  Entity {r}_named: fact "The footpads were soldiers of the Ninth, an unpaid regiment that still calls its roll at {seatname}, and is two short.".
+  Entity {r}_heard: fact "'There's a corporal going round the inns,' says {?k}. 'Two men absent from roll, and has anybody seen them?'".
   Entity {r}_comes: fact "Three soldiers in patched coats come marching towards you in step, and halt. The corporal reads out two names. 'Twenty-five coin for the pair,' he says. 'Or you can answer for them here.'".
   Entity {r}_end: fact "The corporal's roll is in the road, much folded. Two names on it are marked absent in pencil.".
   Person {b} "the corporal's guard" at {seat}_green {
@@ -243,10 +233,7 @@
     Role "a stout man in half a uniform, with a roll of names under his arm". Ancestry {folk}. Peaceable. Pronouns he. Manner stoic.
     Greets "'Name?' says the quartermaster, and has the pencil out before he sees you are nobody of his.".
   }
-  Topic {r}_owed with {h} "Ask the quartermaster about the two men on the road" when {r}_known(actor) and not won({r}_account) and not foiled({r}_account) once {
-    Says "'If they're dead I have to send a corporal,' says the quartermaster. 'Paid for, at twenty-five coin the two, I can rule them off.'".
-  }
-  Topic {r}_pay with {h} "Pay the quartermaster twenty-five coin for the two" when {r}_known(actor) and not won({r}_account) and not foiled({r}_account) and quantity(actor, gold) >= 25 once {
+  Topic {r}_pay with {h} "Pay the quartermaster twenty-five coin for the two" when knows(actor, {r}_named) and not won({r}_account) and not foiled({r}_account) and quantity(actor, gold) >= 25 once {
     Says "He rules two lines through the roll. 'I never liked sending a corporal,' says the quartermaster.".
     On discuss { Decrease quantity(actor, gold) by 25. Increase quantity({h}, gold) by 25. Assert won({r}_account). Assert tolerates({b}, actor). }
   }

@@ -122,7 +122,7 @@ Module corrow "The Road the Star Came Down" {
     On discuss { Assert knows(actor, way_home_rite). }
   }
   Discovery iniry_named "In the Letting record of the Short Grey, among the lost: 'Iniry, of the old charge, Calde; went into the fog on the fortieth day with Brother Cosk, saying she would bring him back. Neither came.'".
-  Observe iniry_in_record near party when carries(party, short_grey) and knows(party, short_grey_syllable) and not knows(party, iniry_named) "Further on in the record, among the lost: 'Iniry, of the old charge, Calde; went into the fog on the fortieth day with Brother Cosk, saying she would bring him back. Neither came.'" teaches iniry_named.
+  Observe iniry_in_record near party when carries(party, short_grey) and knows(party, short_grey_syllable) and not knows(party, iniry_named) "Further on in the record you come on a name. {iniry_named}" teaches iniry_named.
   Action call_iniry "Say Iniry Calde's name aloud on the shore, as the record wrote it, and mean it" at grey_shore {
     Requires knows(actor, iniry_named) and state(iniry, forgotten).
     Time 1.

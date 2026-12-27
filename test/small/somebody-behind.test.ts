@@ -62,6 +62,8 @@ describe('somebody behind a band', () => {
     for (const b of who) {
       const t = await begun(b);
       await t.perform(toInn);
+      // Asked first whose the two were, the inn still tells of the asking.
+      await t.perform('t__pads_ask_sign(t__marl)');
       expect(said(await later(t))).toContain('says Marl');
       await later(t);
       expect(at(t, 't__padsb')).not.toBe(at(t, 'party'));
@@ -99,7 +101,7 @@ describe('somebody behind a band', () => {
       expect(t.journey.holds('foiled', 't__pads_account')).toBe(true);
       await t.perform(toSeat); await t.perform('t__pads_lost');
       expect(t.journey.measure('quantity', 'party', 'gold')).toBeGreaterThanOrEqual(85);
-      expect(t.journey.holds('knows', 'party', 't__pads_asking')).toBe(true);
+      expect(t.journey.holds('knows', 'party', 't__pads_named')).toBe(true);
     }
   }, 60000);
   it('is nobody in some countries, and then nobody asks and nobody comes', async () => {

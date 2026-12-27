@@ -69,7 +69,7 @@ Role "who kept the Ninth Lock for forty years". Ancestry human. Peaceable. Prono
 SCENE abel-rhyme with abel
 > [id abel_rhyme] [once] Ask Abel Tarrant for the Lock-Rhyme
 *Abel sits up straight, puts his hands on his knees, and says it as a boy says it in school, in a sing-song, with a little bounce on the beat.*
-ABEL (CONT'D). Upper to Dyer at the bell of six, / Dyer to vat when the third bell ticks; / Rise at the Sixth, and the Deep goes up, / Count at the Seventh, it takes its cup; / Grey from the Rim when the Mere is low, / And the high voice never, or down we go.
+ABEL (CONT'D). {lock_rhyme}
 *He beams.*
 ABEL. Forty keepers. Every one of them could say that backwards drunk. The children in the Ward skip to it.
 (learn lock_rhyme)
