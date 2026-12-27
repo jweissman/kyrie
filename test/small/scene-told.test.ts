@@ -106,6 +106,20 @@ describe('what the scene tells', () => {
     const happened = part(told, 'happened')!;
     expect(happened.lines.map(l => l.text)).toEqual(['You gain 30 coin.']);
   });
+  // One come to where the company came: the glance says it is here, and leaves its coming unsaid. The Spectrum said
+  // both, since each client had the unsaid to take away for itself (OR-12807).
+  it('says on no page what the glance leaves unsaid of a coming', async () => {
+    const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
+    t.look();
+    const coming = 'Something is coming along the lane toward you: the miller’s bull.', gone = 'Your torch gutters out.';
+    const leaf = { ...t.leaf, moved: true, exchange: { lines: [gone, coming].map(text => ({ kind: 'event', text })),
+      notes: [], tone: 'event' }, glanced: { situation: [], presence: [], held: [], unsaid: [coming] },
+    } as unknown as Frame['leaf'], question = asked(t, { leaf });
+    expect(part(question.told, 'happened')!.lines.map(l => l.text)).toEqual([gone]);
+    const said = ZxPlay.told({ state: {} } as never, { question, leaf } as never).map(l => l.text);
+    expect(said).toContain(gone);
+    expect(said.join(' ')).not.toContain('is coming along');
+  });
   // "Look closely at the sack" and "Put an ear to the humming stone" were rows of places whose telling, held to three
   // sentences, had left the sack and the stone out, and no page after said them (OR-11658; OR-11589's charge).
   it('says the thing a row of the page acts on, once in the stay, where the place\'s few sentences left it out', async () => {
