@@ -1,3 +1,4 @@
+import { ActionTime } from '../time/action-time';
 import type { Aimed } from './aim-answer';
 import { AimAsked } from './aim-asked';
 import { AimContinuity } from './aim-continuity';
@@ -10,6 +11,7 @@ import { HeldActs, type Held } from './held-acts';
 import { HeldLead } from './held-lead';
 import { LedUnchosen } from './led-unchosen';
 import { LedWords } from './led-words';
+import { PlayerFrame } from './player-frame';
 import { Promotion } from './promotion';
 import { Readied } from './readied';
 import { TalkWeight } from './talk-weight';
@@ -28,8 +30,8 @@ type LeadPass = GlancePass<Leads>;
 // anything, and how often: scripts/watched.ts.
 export class GlanceLeads {
   static readonly passes: readonly LeadPass[] = this.these(
-    // Which acts: the aim's step, before it what is asked and will not wait, then what there is where nothing leads.
-    'aimed', 'asked', 'emptied', 'otherwise', 'past',
+    // Which acts: the aim's step, or what there is where nothing leads; before either, what is asked and will not wait.
+    'aimed', 'emptied', 'otherwise', 'asked', 'past',
     // For what: the aim or the talk each is for; the aim to take up, folded into its act or beside the rest.
     'undertaken', 'weighed', 'folded', 'pulled',
     // How they are said, and which of them on this page, in this order.
@@ -43,8 +45,12 @@ export class GlanceLeads {
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
   }
   // What one who goes with the company has asked, where the step would run past its hour (AimAsked).
-  static asked(leads: Leads, { reading, rows }: GlancePage): Leads {
-    return AimAsked.before(reading.asks, rows.led, leads);
+  static asked(leads: Leads, { campaign, reading, rows }: GlancePage): Leads {
+    return AimAsked.before(reading.asks, rows.led, leads, command => GlanceLeads.lasts(campaign, command));
+  }
+  private static lasts(campaign: GlancePage['campaign'], command: string): number | undefined {
+    const row = PlayerFrame.of(campaign).rows.find(r => r.choice.id === command);
+    return row && ActionTime.minutes(row.action, campaign.world);
   }
   // A site emptied until others come in: a bed, where one is let (EmptyBelow).
   static emptied(leads: Leads, { reading, rows }: GlancePage): Leads {
