@@ -10,7 +10,7 @@ import { CombatProjection } from '../combat-projection';
 import { CreatureStore } from '../creature-store';
 import { Environment } from '../campaign/environment';
 import { FightOdds } from './fight-odds';
-import { ReckonSample } from './reckon-sample'; import { PlainBlows } from './plain-blows';
+import { ReckonSample } from './reckon-sample'; import { PlainBlows } from './plain-blows'; import { Words } from './words';
 import { Rehearsed, type Trial } from './rehearsed';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastScopes, type Scope, type WrittenForecast } from './forecast-scope';
@@ -563,8 +563,8 @@ export class DangerSense {
     // meets the foe as it is.
     const told = said[danger] + (fight.held && (danger === 'slight' || danger === 'fair')
       ? `, so long as you keep ${one ? 'them' : them} ${this.keeping[fight.held] ?? 'from fighting back'}` : '');
-    return { danger, text: (judge.id !== ours[0]!.id ? `${judge.name} reckons ${told}.`
-      : `${told.charAt(0).toUpperCase()}${told.slice(1)}.`) + this.grind(fight, them)
+    return { danger, text: Words.upper(judge.id !== ours[0]!.id ? `${judge.name} reckons ${told}.` : `${told}.`)
+      + this.grind(fight, them)
       + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It'))),
     ...fight.mortal ? { mortal: true } : {}, odds: this.odds(danger, likely, grave),
     ...danger === 'hard' || downed ? { falls: frail ?? 'someone' } : {} };
