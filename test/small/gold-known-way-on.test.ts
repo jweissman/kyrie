@@ -75,3 +75,28 @@ describe('an aim at a place nobody has found the way down to', () => {
     expect(await gold(false, '>t__edge')).toEqual(['To the old fold']);
   });
 });
+// But never out of the site to it: in Ironkeep, whose road the debt's aim is told by, the gold had led back out to a
+// village up that road, only heard of, with the keep's rooms unseen (CI on 27 December, four led walks; OR-12606).
+const keep = `
+  Place road "the road below the keep" is room outdoors.
+  Place village "Riverview" is room outdoors.
+  Place keep "the keep" is site.
+  Place gate "the gate-passage" is room within keep indoors.
+  Place yard "the inner yard" is room within keep indoors.
+  Passage arch "the gate" is door between road and gate.
+  Passage arcade "the arcade" is path between gate and yard.
+  Passage north "the north road" is path between road and village taking 60 minutes.
+  Entity heard: fact "Riverview is up the north road.".
+  Initially Assert leadsTo(heard, village). Initially Assert leadsVia(heard, north).
+  Initially Assert established(heard). Initially Assert knows(party, heard).
+  Entity paid: fact "The debt is paid.".
+  Company party "You" of 1 at road.
+  Objective debt when not knows(party, paid) toward road "Find something to pay the debt with in the keep.".
+  Goal false.`;
+describe('an aim told by the road before a site', () => {
+  it('leads on through the site from inside it, never out to a place up that road', async () => {
+    const t = await Tiny.start(keep, { party, horizon: ['inhabitants'] });
+    await t.play('>t__gate');
+    expect(t.follow('debt').glance.lead).toMatchObject({ source: 'deeper', next: ['t__yard'] });
+  });
+});
