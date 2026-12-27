@@ -114,19 +114,26 @@ export class QuantityLeads {
     }
     return { mouth, blank, blanks, moves: s.campaign.history.length };
   }
+  // Whatever the page asks of before it is done (a fight that could be lost: Offered.aside), only where nothing else is
+  // open. On the page a press on such a row does nothing but ask (Grave.press); the runner does it at once, so that the
+  // wanderer had answered yes to every question put to it, and twelve of the twenty lives ended at their eighth act on
+  // one that had said "more than you can take" (OR-12232).
   // A way not yet taken, else an act the page marks not yet done here, else the way least walked; and where there is no
   // way at all, a talk with nothing left to press, their leave, marked or not. The leave had been taken for its mark
   // alone, and once it bore none twelve of the twenty lives ended in the taproom at the seventh move (OR-10724).
   static wander(said: Said, here: string, walked: Map<string, number>, tried: Set<string>): string | undefined {
-    const rows = this.rows(said).filter(o => !/^(buy|sell|haggle)/.test(o.does ?? o.id));
+    const all = this.rows(said).filter(o => !/^(buy|sell|haggle)/.test(o.does ?? o.id));
+    const open = all.filter(o => !o.aside), rows = open.some(o => this.goes(o)) ? open : all;
     const ways = rows.filter(o => o.id.startsWith('exit:'));
     const fresh = ways.find(o => !walked.has(o.id));
     if (fresh) { return fresh.id; }
     const marked = rows.find(o => !o.id.startsWith('exit:') && !tried.has(`${here}|${o.id}`) && this.marked(o, true));
     if (marked) { return marked.id; }
     const least = [...ways].sort((a, b) => (walked.get(a.id) ?? 0) - (walked.get(b.id) ?? 0))[0];
-    return (least ?? rows.find(o => /^(take_leave\(|focus:place$)/.test(RunnerOffer.act(o))))?.id;
+    return (least ?? rows.find(o => this.leaves(o)))?.id;
   }
+  private static leaves(o: Offered): boolean { return /^(take_leave\(|focus:place$)/.test(RunnerOffer.act(o)); }
+  private static goes(o: Offered): boolean { return o.id.startsWith('exit:') || this.leaves(o); }
   private static rows(said: Said): Offered[] {
     return RunnerOffer.flat([...said.offer.primary, ...said.offer.rest]).filter(o => !o.opens?.length);
   }

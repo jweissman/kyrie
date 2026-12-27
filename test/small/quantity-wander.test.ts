@@ -23,6 +23,18 @@ describe('the world gate\'s wanderer', () => {
     expect(next(said(leave, way), [], [['exit:green', 3]])).toBe('exit:green');
     expect(next(said(row('wait')))).toBeUndefined();
   });
+  // On the page a press on a row that asks does nothing but ask; the runner does it at once. Twelve of the gate's
+  // twenty lives had died at their eighth act of a yes nobody gave (OR-12232).
+  it('says yes to no question the page puts while a way that asks nothing is open, and to one where none is', () => {
+    const asks = (id: string, aspects?: string[]): Offered => ({ ...row(id, aspects), aside: 'more than you can take' });
+    const back = row('exit:green');
+    expect(next(said(asks('exit:mint'), back), [], [['exit:green', 3]])).toBe('exit:green');
+    expect(next(said(asks('fight(ferrets)', ['danger']), leave))).toBe('take_leave(oswy)');
+    // Nothing else goes anywhere: the way that asks is taken, never a life ended for want of one.
+    expect(next(said(asks('exit:mint'), row('wait')))).toBe('exit:mint');
+    // One that asks nothing is taken as before, marked for a danger or not.
+    expect(next(said(row('exit:mint', ['danger']), back), [], [['exit:green', 3]])).toBe('exit:mint');
+  });
   it('counts what the page leads for without a mark as worth going to, and a plain row as nothing', () => {
     const glance = { acts: [{ choice: 'cart', command: 'tip(cart)', weighs: true }, { choice: 'wait' }],
       lenses: {} } as unknown as Glance;
