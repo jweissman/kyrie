@@ -90,6 +90,16 @@ Feature: Saving and loading
     In: the files of a play service's rooms
     Test: open with the very country they name or not at all, and none is made in its place
 
+  Scenario: A room changed on the disk is checked, and refused where its people are not what its world says
+    Spec: test/room-settled.test.ts
+    In: a room taken up again by the build that wrote it
+    Test: is checked, and refused, where it is not as it was written
+
+  Scenario: A room another build wrote is checked, whatever it says of itself
+    Spec: test/room-settled.test.ts
+    In: a room taken up again by the build that wrote it
+    Test: is checked where another build wrote it, whatever that one said of it
+
   Scenario: A play service killed as it writes has kept every command it answered
     Spec: test/room-files.test.ts
     In: a play service stopped as it writes
@@ -151,8 +161,9 @@ Feature: Saving and loading
       the digest of what it is, a room's file its own life alone (RoomCountries, KeptApart; test/room-files,
       test/room-country-lives): on s0 2.6 MB a room beside one country of 18.8, where each room was 21.4, and a later
       command 0.15 s where it was 0.8 (26 Dec, `bun scripts/performance/rooms.ts`). What is installed in a room after, a
-      country beyond a march among it, is written once too (OR-12121). Next: a restart, whose restore is 1.0 to 1.1 s of
-      the 2.1 to 2.6 a room takes to be answered (OR-12120)
+      country beyond a march among it, is written once too (OR-12121). A process begun again takes a room's facts as the
+      same build wrote them (OR-12120); of what is left the strings are the most (OR-12123), and the first page is the most
+      of the answer (OR-12124)
     Sources: doc/architecture/play-service.md; the owner, 25 Dec
 
   @OR-11597 @P3 @direction

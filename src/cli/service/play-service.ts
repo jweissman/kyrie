@@ -153,6 +153,7 @@ export class PlayService {
     const stored: StoredSession = { version: 1, id, ...PlayRooms.owned(access), createdAt: now, updatedAt: now,
       manifest, startKey: this.key(input),
       country: await this.repository.country?.(prepared), checkpoint: session.checkpoint(true), setup,
+      settled: session.campaign.settled,
       opening: PlayRecord.opening(current, runner), receipts: [], requests: {} };
     const live = { stored, runner, current };
     await this.repository.write(stored);
@@ -341,7 +342,10 @@ export class PlayService {
     if (!across && !this.current(stored.manifest.build)) {
       throw new Error('Incompatible build: resume with the recorded release, or (DM) resume_session with acrossBuilds');
     }
-    const session = PlaySession.resume(stored.checkpoint, { owned: true, trusted: true });
+    // Its facts as they were written, where this very build wrote them settled and the room is as it wrote it; worked
+    // out again of its creatures and checked in any other, whose rules or data may be others.
+    const settled = !!stored.settled && stored.manifest.build === PlayRecord.build();
+    const session = PlaySession.resume(stored.checkpoint, { owned: true, trusted: true, settled });
     const drawn = stored.checkpoint.transcript.drawn;
     if (drawn) { session.extend(new Frontier(session.seed, NodeBundleSource.shared, DrawnWorld.options(drawn))); }
     else { session.extend(new AwaitedStagings(NodeBundleSource.shared)); }
@@ -357,6 +361,7 @@ export class PlayService {
     try {
       // Not a copy: it is written out as it stands, before the room goes on.
       stored.checkpoint = runner.session.checkpoint(true);
+      stored.settled = runner.session.campaign.settled;
       stored.updatedAt = new Date().toISOString();
       for (const key of Object.keys(stored.requests).slice(0, -32)) { delete stored.requests[key]; }
       await this.repository.write(stored);
