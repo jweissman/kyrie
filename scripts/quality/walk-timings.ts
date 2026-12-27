@@ -20,14 +20,17 @@ import { Earned } from 'kyr-lang';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { StartSnapshots } from '../../src/session/start-snapshots';
 import { StartSnapshotPlan } from '../start-snapshots';
+import { CompiledCode } from './compiled-code';
 import { type Asked, ReadingsAsked } from './readings-asked';
 import { ShippedParses } from './shipped-parses';
 import { StartTogether } from './start-together';
 import { Played } from '../../test/support/played';
 
 export interface Reading { value: number | null; note: string }
+// The heap as read at a point of the walk, and how many functions stood compiled in it.
+interface Held { heap: number; functions: number }
 export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
-  | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau' | 'toFight' | 'compile' | 'bind' | 'country'
+  | 'page' | 'page95' | 'heap' | 'code' | 'wide' | 'begun' | 'plateau' | 'toFight' | 'compile' | 'bind' | 'country'
   | 'compose' | 'readings' | 'packless' | 'packlessFirst' | 'atOnce';
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
@@ -67,7 +70,9 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //               where it can be, else its frame built), median and p95, over the first journeys of a warrior on kite
 //               told of every town (as test/journey-receipt sets out): the runner's leg above is not the page's
 //               (OR-1361, whose double observe the runner never paid; OR-1435)
-//   heap:       what a turn keeps, in KB (the heap after the last turn less the heap after the first, each collected)
+//   heap:       what a turn keeps, in KB (the heap after the last turn less the heap after the first, each collected,
+//               and less the code the walk compiled on the way: CompiledCode)
+//   code:       that code, in MB: the program's reach, not a turn's keeping; reported, never a gate
 //   wide:       a count, not a time: the rows the walk's questions ask whose intent is wider than one of the four on a
 //               phone (scripts/row-depths.ts, OR-2223), each title once, read after each turn is timed
 //   begun:      the heap after the start and its first act, collected, in MB: what a world holds (OR-2287)
@@ -103,7 +108,7 @@ export class WalkTimings {
     const r = new Runner(journey.session);
     this.session = journey.session;
     r.said(); this.reading = 0;
-    const begun = performance.now() - t0 - ahead.ms, turns: Turn[] = [], held: number[] = [], depths = new RowDepths();
+    const begun = performance.now() - t0 - ahead.ms, turns: Turn[] = [], held: Held[] = [], depths = new RowDepths();
     // What the world held only through the first frame, taken up between frames as the page's host takes it up while
     // the player reads (EngineTakeUp, PlaySession.soon; OR-7850), counted with the reading, not with a turn.
     const between = performance.now();
@@ -123,14 +128,14 @@ export class WalkTimings {
         this.idle(r);
         await this.between(r);
         depths.take(journey.session.told?.question);
-        if (turns.length === 1) { held.push(this.heap()); }
+        if (turns.length === 1) { held.push(this.heldNow()); }
       }
     } finally { step.restore(); this.asked.end(); }
-    held.push(this.heap());
+    held.push(this.heldNow());
     const wide = depths.read();
     return { ...this.started(begun, turns, costs, taken), ...this.takenAhead(ahead.dir), ...this.turned(turns),
       ...this.decided(turns), ...this.legged(turns), ...this.toFight(turns),
-      ...this.compiled(costs), ...this.read(turns), heap: this.kept(held, turns.length), ...this.held(held),
+      ...this.compiled(costs), ...this.read(turns), ...this.kept(held, turns.length), ...this.held(held),
       ...await this.hosted(),
       packless: { value: packless.start,
         note: 'no pack and nothing parsed kept, a process of its own: reported, never a gate' },
@@ -314,16 +319,20 @@ export class WalkTimings {
     if (m.kind === 'frame' && m.frame.combat) { setTimeout(this.through.bind(this), 0); }
   }
   private static through(): void { void this.host?.handle({ kind: 'fight', through: true }); }
-  private static kept(held: number[], turns: number): Reading {
-    return { value: Math.round((held[1]! - held[0]!) / 1024 / Math.max(1, turns - 1)),
-      note: `${Math.round(held[0]! / 1048576)} → ${Math.round(held[1]! / 1048576)} MB over ${turns - 1} turns, `
-        + `rss ${Math.round(process.memoryUsage().rss / 1048576)} MB` };
+  // What a turn keeps of the world: the heap's growth less the code compiled on the way (CompiledCode).
+  private static kept([from, to]: Held[], turns: number): Record<'heap' | 'code', Reading> {
+    const compiled = (to!.functions - from!.functions) * CompiledCode.mean(), over = Math.max(1, turns - 1);
+    return { heap: { value: Math.round((to!.heap - from!.heap - compiled) / 1024 / over),
+      note: `${Math.round(from!.heap / 1048576)} → ${Math.round(to!.heap / 1048576)} MB over ${turns - 1} turns, `
+        + `${this.mb(compiled)} of it code, rss ${Math.round(process.memoryUsage().rss / 1048576)} MB` },
+    code: { value: this.mb(compiled), note: `${to!.functions - from!.functions} functions compiled as first reached` } };
   }
-  private static held(held: number[]): Pick<Record<Walked, Reading>, 'begun' | 'plateau'> {
-    return { begun: { value: this.mb(held[0]!), note: 'the heap after the start and its first act, collected' },
-      plateau: { value: this.mb(held[1]!),
+  private static held([from, to]: Held[]): Pick<Record<Walked, Reading>, 'begun' | 'plateau'> {
+    return { begun: { value: this.mb(from!.heap), note: 'the heap after the start and its first act, collected' },
+      plateau: { value: this.mb(to!.heap),
         note: 'the heap after the walk\'s last turn, collected: one life\'s plateau' } };
   }
+  private static heldNow(): Held { const heap = this.heap(); return { heap, functions: CompiledCode.count() }; }
   private static mb(bytes: number): number { return Math.round(bytes / 104857.6) / 10; }
   // The heap after a full collection, in bytes.
   static heap(): number { Bun.gc(true); return heapStats().heapSize; }

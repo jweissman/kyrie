@@ -154,11 +154,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
     // the targets standing where the hand's first rows stood, the hand and its details region unmoved (OR-1563).
     seen('aiming', await still());
     // Nothing made see-through to say who is aimed at or whose turn it is, and a foe's card no taller than the
-    // page gives it (OR-115, the owner's play of 18 November; DR-482), one of the company's about a tenth.
+    // page gives it (OR-115, the owner's play of 18 November; DR-482), one of the company, standing with the rest
+    // of it as one picture, about a fifth (DR-487).
     const looks = await page.evaluate(() => [...document.querySelectorAll('.fight .fighter')].map(f =>
       [+getComputedStyle(f).opacity, f.getBoundingClientRect().height, f.closest('.foes') ? 1 : 0]));
     expect(looks.filter(([o]) => o! < 1)).toEqual([]);
-    expect(looks.filter(([, h, foe]) => h! > height * (foe ? .31 : .11))).toEqual([]);
+    expect(looks.filter(([, h, foe]) => h! > height * (foe ? .31 : .22))).toEqual([]);
     if (process.env.KYRIE_SHOT) { await page.screenshot({ path: `${process.env.KYRIE_SHOT}/fight-${width}.png` }); }
     const targets = page.locator('.fight .foes .fighter.target');
     expect(await targets.count()).toBeGreaterThan(1);

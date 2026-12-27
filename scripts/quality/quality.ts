@@ -24,7 +24,8 @@
 //              things a turn", OR-8587), which may only fall
 //   heap:      what a turn of that walk keeps, in KB: the heap after its last turn less the heap after its first, each
 //              after a full collection, over the turns between (25 November: a walk had kept 1.5 MB a step, readings
-//              kept with the worlds they were made in; test/small/kept-holds-no-world)
+//              kept with the worlds they were made in; test/small/kept-holds-no-world), less the code compiled as the
+//              walk first reached it (code, in MB, reported beside it: scripts/quality/compiled-code.ts)
 //   wide:      a count from the same walk: the rows its questions ask whose intent is wider than one of the four on a
 //              phone (scripts/row-depths.ts, OR-2223)
 //   begun:     the heap after the walk's start and its first act, in MB, each collected: what a world holds; and

@@ -108,8 +108,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
       return [round, !name || p.right <= name.left + 0.5 || p.bottom <= name.top + 0.5];
     }));
     expect(await page.locator('.fight .ours .fighter').count()).toBe(3);
-    // A likeness is a plate on its card, never an oval (OR-1493): never over its words.
-    expect([...await panel('foes'), ...await panel('ours')].every(([, clear]) => clear)).toBe(true);
+    // A likeness is a plate on its card, never an oval (OR-1493): never over its words. The company stands together as
+    // one picture, each one's name on the ground at their feet (DR-487), inside their own place in it.
+    expect((await panel('foes')).every(([, clear]) => clear)).toBe(true);
+    expect(await page.locator('.ours .fighter').evaluateAll(cards => cards.every(c => {
+      const own = c.getBoundingClientRect(), name = c.querySelector('.n b')!.getBoundingClientRect();
+      return name.left >= own.left - 1 && name.right <= own.right + 1 && name.top > own.top + own.height / 2;
+    }))).toBe(true);
     // The first foe seen whole above the hand, on a phone and on a small laptop (at 1180 by 820 the third of the
     // company had been cut at the mouth, when it stood as cards).
     const seen = [await Reading.whole(page)];

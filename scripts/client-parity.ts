@@ -73,6 +73,13 @@ export class ClientParity {
     const does = a.command ?? '';
     return does.startsWith('talk_to(') && !Doable.one(frame.leaf.glance!, frame.screen, a.choice, does).for;
   }
+  // The act within it one of the four is led for: a talk's, the word its row is called by, which its press says
+  // (FourAsks: the aim's own before the first, OR-12752); any other's, the first.
+  private static led(frame: Frame, a: Promoted): string | undefined {
+    const does = a.command ?? '', first = a.inside?.[0]?.command;
+    if (!first || !does.startsWith('talk_to(')) { return first; }
+    return this.opened(frame, a) ? undefined : Doable.one(frame.leaf.glance!, frame.screen, a.choice, does).for ?? first;
+  }
   // What the page draws: the four, every lens's rows, the menu's every choice (what the keys and automation reach).
   static drawn(frame: Frame): { drawn: Drawn[]; app: ReaderApp; four: Promoted[] } {
     const menu = QuestionMenu.drawn(frame, 'here', []);
@@ -84,8 +91,7 @@ export class ClientParity {
     // journey led across the country as the world map's own row (the owner's P0, 20 November, OR-159), and the
     // measure, reading the glance's label, had seen nothing wrong.
     const drawn: Drawn[] = four.map(a => ({
-      act: this.charted(app, a) ?? (this.opened(frame, a) ? undefined : a.inside?.[0]?.command) ?? a.command
-        ?? a.choice,
+      act: this.charted(app, a) ?? this.led(frame, a) ?? a.command ?? a.choice,
       words: this.four(app, a), id: a.choice, where: 'four' as const }));
     type Lenses = NonNullable<typeof glance.lenses>;
     for (const [lens, lensed] of Object.entries(glance.lenses ?? {}) as [Lens, Lenses[Lens]][]) {

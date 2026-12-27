@@ -51,7 +51,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
       // holds no words, the name heads the exchange in its own column.
       await page.locator('ol.led [data-choice$="#talk"]').first().click(); await driver.settle();
       const painted = await Composed.read(page);
-      expect(await page.locator('.talk .sitter img').count()).toBe(1);
+      // One likeness; behind one of the owner's sitters, the place they are met in (OR-8557), as the carter is since
+      // the sittings of 27 December.
+      expect(await page.locator('.talk .sitter > img').count()).toBe(1);
       expect([painted.inDialogue, painted.overPainting, painted.seal]).toEqual([false, 0, undefined]);
       expect(parseFloat(painted.name!)).toBeLessThan(parseFloat(painted.heading));
       const card = painted.speaker!, words = painted.first!, line = painted.dialogue.x;

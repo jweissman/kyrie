@@ -28,14 +28,14 @@ export class ZxHex {
   };
   private static readonly pennant = ['#....', '####.', '#####', '####.', '#....', '#....', '#....', '#....'];
   static View({ hex, words }: { hex: AsideHex; words: (s: string) => string }) {
-    const [chosen, choose] = useState<string>(), { w, h } = ZxHex.size, placed = ZxHex.placed(hex.drawn.places);
-    const lit = placed.find(p => p.place.id === chosen), path = ZxHex.path.bind(ZxHex);
+    const [looked, look] = useState<string>(), { w, h } = ZxHex.size, placed = ZxHex.placed(hex.drawn.places);
+    const lit = placed.find(p => p.place.id === looked), path = ZxHex.path.bind(ZxHex);
     return <>
       <svg className="zx-hex" viewBox={`0 0 ${w} ${h}`} width={w * ZxHex.pixel} height={h * ZxHex.pixel} role="img"
-        aria-label={hex.said} shapeRendering="crispEdges" onMouseLeave={() => choose(undefined)}>
+        aria-label={hex.said} shapeRendering="crispEdges" onMouseLeave={() => look(undefined)}>
         <path className="edge" d={path(ZxHex.edge())} />
         <path className="ways" d={path(ZxHex.ways(hex.drawn, placed))} />
-        {placed.map(p => <ZxHex.Sign key={p.place.id} p={p} lit={p === lit} choose={choose} />)}
+        {placed.map(p => <ZxHex.Sign key={p.place.id} p={p} lit={p === lit} look={look} />)}
       </svg>
       <p className="zx-hex-said">{lit ? words(lit.place.name)
         : ZxHex.said(hex.drawn).map(line => <span key={line}>{words(line)}</span>)}</p>
@@ -46,9 +46,9 @@ export class ZxHex {
     const here = hex.places.find(p => p.here), aim = hex.places.find(p => p.aim && !p.here);
     return [...here ? [`Here: ${here.name}`] : [], ...aim ? [`Your aim: ${aim.name}`] : []];
   }
-  private static Sign({ p: { place, at: [x, y] }, lit, choose }: { p: Placed; lit: boolean;
-    choose: (id: string) => void }) {
-    const left = x - 3, top = y - 3, own = () => choose(place.id);
+  private static Sign({ p: { place, at: [x, y] }, lit, look }: { p: Placed; lit: boolean;
+    look: (id: string) => void }) {
+    const left = x - 3, top = y - 3, own = () => look(place.id);
     return <g className={`sign ${place.kind}`} data-place={place.id} data-here={place.here} data-been={place.been}
       data-lit={lit || undefined} onMouseEnter={own} onPointerDown={own}>
       <rect className="ground" x={left - 1} y={top - 1} width={9} height={9} />

@@ -29,7 +29,7 @@ export class QualityBands {
     country: 1.75, compose: 1.75, startSteady: 1.15 };
   static readonly slackOf = 1.5;
   static readonly walked = ['start', 'first', 'ahead', 'aheadFirst', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
-    'page', 'page95', 'heap', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose', 'readings',
+    'page', 'page95', 'heap', 'code', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose', 'readings',
     'packless', 'packlessFirst', 'atOnce'] as const;
   static readonly journeyed = ['legMove', 'legRules', 'legSchedule', 'legWorld', 'legDerived', 'headless', 'move',
     'commitment'] as const;
@@ -48,6 +48,7 @@ export class QualityBands {
     decision95: 'p95 decision, act and legal actions (headless ms)', leg: 'Median journey leg (headless ms)',
     leg95: 'p95 journey leg (headless ms)', page: 'Median journey leg, the page\'s host (headless ms)',
     page95: 'p95 journey leg, the page\'s host (headless ms)', heap: 'Heap kept a turn, warrior walk (KB)',
+    code: 'Code compiled as the walk first reached it (MB; reported, never a gate)',
     wide: 'Intents wider than one of the four on a phone, warrior walk',
     case: 'Corpus case, six steps of Ombra (headless ms)',
     fight: 'Rehearsed fight, three against three gnolls (headless ms)',

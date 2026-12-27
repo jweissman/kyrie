@@ -76,13 +76,17 @@ export class FightStage {
         // (OR-7360: in the field's narrower column the coming lines had pushed the newest blow above the log's top).
         // The first drawn: on an upright screen the newest are Fresh's, not the log's (data-fresh). Clear of the sign that
         // more stands above it or below (Scrolled.signed), which covers whatever line it would cut.
-        const latest = [...el.querySelectorAll<HTMLElement>('.told.latest')].find(e => e.getClientRects().length);
+        const newest = [...el.querySelectorAll<HTMLElement>('.told.latest')].filter(e => e.getClientRects().length), latest = newest[0];
         const top = el.getBoundingClientRect().top - el.scrollTop, clear = Scrolled.signed(el) + 2;
         const head = latest ? latest.getBoundingClientRect().top - top - clear : Infinity;
         // Before the company has first acted, the telling from as near its head as keeps the newest line whole in view:
         // the reckoning, its first line since OR-8024, had been cut at the top of the shorter log over the rows.
         const foot = latest && FightStage.unacted(combat) ? latest.getBoundingClientRect().bottom - top + clear - el.clientHeight : head;
-        el.scrollTop = Math.min(el.scrollHeight, head, Math.max(0, foot));
+        // Ended, on to what it cost, at the log's foot, but never past the blow that ended it: a long last round had left
+        // the cost under the fold of a log the company stands over (OR-12537).
+        const ending = combat.outcome ? newest.at(-1)?.getBoundingClientRect().top : undefined;
+        el.scrollTop = ending === undefined ? Math.min(el.scrollHeight, head, Math.max(0, foot))
+          : Math.max(head, Math.min(ending - top - clear, el.scrollHeight - el.clientHeight));
       }
     }, [combat.exchanges.length, combat.outcome, log, !beat]);
     // The field held in view over the hand to its last foe's foot, so that on a phone the hand never stands under a foe
