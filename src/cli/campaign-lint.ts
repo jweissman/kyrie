@@ -2,7 +2,7 @@ import { ActionSchemas } from '../campaign/action-schemas';
 import { PlaySession } from '../session/play-session';
 import { ItemCatalog } from '../item-catalog';
 import { Canon } from '../canon/canon';
-import { Spatial, parseAbility, type Entity, type Module, EndingOrder, Makings, type Making, type World } from 'kyr-lang';
+import { Spatial, parseAbility, type Entity, type Module, EndingOrder, Makings, type Making, type Call, type World } from 'kyr-lang';
 import { Effects } from '../effects';
 import { EffectShadows } from '../ports/effects';
 import { DrawnChoice } from './drawn-choice';
@@ -29,7 +29,9 @@ export class CampaignLint {
   add(level: Finding['level'], check: string, message: string) {
     this.findings.push({ level, check, where: this.path, message });
   }
-  relations(name: string) { return this.world.snapshot.relations.filter(r => r.name === name); }
+  // The facts of one relation (with this first argument, if given), for reading only: never the world's snapshot, which
+  // copies every fact there is. Asked of each way of a drawn country in turn, that was nine tenths of its lint.
+  relations(name: string, first?: string): readonly Call[] { return this.world.related(name, first); }
   identity() {
     for (const c of this.session.campaign.save().definition?.conflicts ?? []) { this.add('error', 'identity', c); }
   }
@@ -186,7 +188,7 @@ export class CampaignLint {
     }
   }
   private oneWay(way: string, a: string, b: string): boolean {
-    return !this.relations('connects').some(r => r.args[0] === way && r.args[1] === b && r.args[2] === a);
+    return !this.relations('connects', way).some(r => r.args[1] === b && r.args[2] === a);
   }
   // A fact of a module's own that something writes and nothing reads, in a condition, a value or a text: an unfinished
   // thread, said as advice (the Road's licensed, warmed, grieved and warnedChimed were found by hand: its friction's
@@ -234,8 +236,8 @@ export class CampaignLint {
   // What a way asks, and what stands on it: the Bound Howe's straight way across the grey grass, whose grass hurts, is
   // the other choice beside the sunwise way round, not its twin.
   private needs(way: string): string {
-    return [...this.relations('needs').filter(r => r.args[0] === way).map(r => r.args[1]),
-      ...this.relations('on').filter(r => r.args[1] === way).map(r => `on ${r.args[0]}`)].join(',');
+    return [...this.relations('needs', way).map(r => r.args[1]),
+      ...this.world.relatedTo('on', way).map(r => `on ${r.args[0]}`)].join(',');
   }
   passages() {
     const seen = new Map<string, string>(), kinds = new Set<string>();
@@ -262,7 +264,7 @@ export class CampaignLint {
   // Ice friction 17: such a climb could not be a ladder). A ladder is a climb wherever it goes, up onto a table or
   // into a loft of the same floor (Behind the Wainscot's 4, Quittance's 17: no kind for a way up that is no level).
   passageKind(way: string, a: string, b: string) {
-    const kind = this.relations('passageKind').find(r => r.args[0] === way)?.args[1] ?? '';
+    const kind = this.world.one('passageKind', way) ?? '';
     // So does one between the open or a house and somewhere underground, as the page says it (Down to the undercroft:
     // Passages.transition): a founding's well, a town's slab over its undercroft (MT-11); and one between two storeys
     // underground its author gives ("underground 2 down"): the vault under the town's undercroft.
@@ -296,7 +298,7 @@ export class CampaignLint {
       .map(c => c.call).filter(c => c.name === 'connects')];
     if (!connects.length) { return; }
     const company = this.session.campaign.playerActor;
-    const start = this.relations('at').find(r => r.args[0] === company)?.args[1];
+    const start = company && this.world.one('at', company);
     // A room the company is put in by a rule or an action is reached by it (Thrume's F7: an iron door dropped the
     // company into the oubliette by a rule, and a one-way drop was written only so that the lint would see the way).
     const moved = [...(this.module.rules ?? []).flatMap(r => r.effects), ...this.module.actions.flatMap(a => a.success)]
@@ -359,7 +361,7 @@ export class CampaignLint {
   }
   items() {
     for (const e of this.module.entities.filter(x => x.type === 'item')) {
-      const kind = this.relations('itemKind').find(r => r.args[0] === e.id)?.args[1];
+      const kind = this.world.one('itemKind', e.id);
       if (kind && !ItemCatalog.of(this.module.catalog).has(kind)) {
         this.add('error', 'item-identity', `${e.id} is of kind ${kind}, missing from the item catalog`);
       }

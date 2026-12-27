@@ -2517,7 +2517,7 @@
     "test/world-door-browser.test.ts": 526,
     "test/world-drawn-once.test.ts": 7706,
     "test/world-kept-once.test.ts": 1273,
-    "test/world-lint.test.ts": 144243,
+    "test/world-lint.test.ts": 109450,
     "test/world-reads.test.ts": 173,
     "test/world-shape.test.ts": 14340,
     "test/world-starts.test.ts": 24674,
