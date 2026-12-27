@@ -55,14 +55,19 @@ Module acquaintance "Somebody who knew you" {
   Entity keeper: group "Someone".
   Place room "Where they are found" is room.
   Relation tie_met(group). Relation tie_over(group). Measure tie_at(group). Measure tie_wait(group).
+  Relation tie_before(group) private.
   Initially Assert acquainted(keeper, party).
   // Whoever has questions for a stranger, or waits for a letter, has those first and knows the company {turns} turns later:
   // an innkeeper had said that they were not from here, and that he had served beside them, in one breath.
   Initially Set tie_wait(party) to {turns}.
   // And says it in no one else's talk, but a turn after it is over: it had stood in an answer of Oswy Hart's about his
-  // missus (OR-12148).
+  // missus (OR-12148). Whoever was in talk with the company before it turned to them is no one else's talk now
+  // (tie_before): turned to with no leave taken of a friend hired by the fire, they had never said it at all.
   Query tie_alone(c: group) means addressed(keeper, c) and not expects(keeper, c) and not tie_else(c).
-  Query tie_else(c: group) means addressed(?p, c) and distinct(?p, keeper).
+  Query tie_else(c: group) means addressed(?p, c) and distinct(?p, keeper) and not tie_before(?p).
+  Rule tie_turns when addressed(?p, party) and distinct(?p, keeper) and not addressed(keeper, party)
+    and not tie_before(?p) { Assert tie_before(?p). }
+  Rule tie_parts when tie_before(?p) and not addressed(?p, party) { Retract tie_before(?p). }
   Rule tie_meets when tie_alone(party) and tie_wait(party) <= 0 once says {!met} said by keeper {
     Assert tie_met(party). Set tie_at(party) to watch(clock).
   }
