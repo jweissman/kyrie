@@ -100,10 +100,11 @@ export class GlanceReading {
       ...Acquainted.of(page) };
   }
   // The way back from a danger: out of the site the company is in, toward the nearest place outside it, where there
-  // is one; else the way it came (OR-411: back the way it came had led a son at Windtower down into its dead end).
+  // is one; else the way it came (OR-411: back the way it came had led a son at Windtower down into its dead end);
+  // but from no more than a warning, never into a dead end, which there is no getting out of but by here (OR-12420).
   private static back(page: GlancePage) {
-    const came = page.recall.came, back = WaysLed.outOf(page)
-      ?? (came && page.screen.exits.find(e => e.destination.id === came)?.destination.id);
+    const came = page.screen.exits.find(e => e.destination.id === page.recall.came)?.destination.id;
+    const back = WaysLed.outOf(page) ?? (came && page.screen.warned && WaysLed.dead(page, came) ? undefined : came);
     return back ? { back } : {};
   }
   private static needs({ campaign, screen }: GlancePage, { schema, args }: Pick<Offered, 'schema' | 'args'>,

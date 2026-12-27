@@ -4,11 +4,13 @@ import { AimAdvances } from './aim-advances';
 import { AimAside } from './aim-aside';
 import type { Continuance } from './aim-answer';
 import { AimLeading } from './aim-lead';
+import { AimPlaced } from './aim-placed';
 import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { HeldActs, type Held } from './held-acts';
 import { KnownWays } from './known-ways';
+import { LedAgain } from './led-again';
 import { Processes } from '../process';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
@@ -19,6 +21,7 @@ import { RegionIds } from '../region-ids'; import { Undertakings } from './under
 
 // How the aim followed goes on from here, and whether one of the company is down.
 type Waiting = { s: { down?: boolean }; continuance?: Continuance | undefined };
+type Aims = NonNullable<Screen['aims']>;
 type Stepping = Pick<Candidate, 'command' | 'for' | 'subject' | 'does'> & { inside?: { command: string }[] };
 // The aim to follow (HeldActs.follow), held and nothing followed, whose next step is an act offered here: that act
 // takes the aim up (OR-466). On the green, "Ask Owain how many head came down" had stood twice, the aim to follow (a
@@ -99,7 +102,7 @@ export class HeldLead {
   static elsewhere(campaign: CampaignView, screen: Screen): Promoted | undefined {
     const open = this.instead(campaign, screen, true), here = screen.place.id;
     if (open) { return open; }
-    const aim = this.near(campaign, here, (screen.aims ?? []).filter(a => !a.followed))
+    const aim = this.near(campaign, here, this.others(campaign, screen))
       .find(a => !this.lost(campaign, here, a)
         && !!AimLeading.at(Undertakings.as(campaign, a.id), screen)?.next.length);
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
@@ -111,7 +114,7 @@ export class HeldLead {
     // Never one set aside for the aim that waits now: the spiders' nest to be burnt, with nothing to burn it, and the
     // finding of one's feet had been taken up in turn, from the brood-chamber to the green and back, for thirty acts.
     const aside = new Set(any ? [] : campaign.following?.aside);
-    const others = this.nearest(campaign, (screen.aims ?? []).filter(a => !a.followed && !aside.has(a.id)));
+    const others = this.nearest(campaign, this.others(campaign, screen).filter(a => !aside.has(a.id)));
     const aim = this.near(campaign, screen.place.id, others).find(a => this.open(campaign, screen, a.id)
       && !this.shutIn(campaign, screen.place.id, a.id));
     return this.raised(campaign, screen) ?? (aim && HeldActs.follow({ ...screen, aims: [aim] }));
@@ -125,6 +128,13 @@ export class HeldLead {
       : screen.aims?.find(a => by.has(a.id) && a.id !== followed && this.open(campaign, screen, a.id));
     const row = aim && HeldActs.follow({ ...screen, aims: [aim] });
     return row && { ...row, weighs: true };
+  }
+  // Those held besides the one followed; never one taken up, shown to go no further, and passed over for another with
+  // nothing happened since (OR-12420). The gate of a keep shut for the night, kite's cleric was offered in
+  // its chapel to resolve on a strongroom in one country, then on a castle in another, then on the strongroom again.
+  private static others(campaign: CampaignView, { aims = [] }: Screen): Aims {
+    const led = LedAgain.of(campaign);
+    return aims.filter(a => !a.followed && !led.ended(a.id));
   }
   // Whether it goes to someone the company knows no place of, from inside a site that the aim that waits leads out of
   // too: what stands on the way out is on the way to them. Colin Brook on her shoulder and the gate-fishers over the
@@ -197,10 +207,20 @@ export class HeldLead {
   private static open(campaign: CampaignView, screen: Screen, id: string): boolean {
     const as = Undertakings.as(campaign, id), lead = AimLeading.at(as, screen), here = screen.place.id;
     const aim = screen.aims?.find(a => a.id === id) ?? { id };
-    if (!lead?.next.length || this.stands(campaign, here, id) || this.lost(campaign, here, aim)) { return false; }
+    if (!lead?.next.length || this.stands(campaign, here, id) || this.lost(campaign, here, aim)
+      || this.shut(campaign, here, id)) { return false; }
     const rows = PlayerFrame.of(campaign).rows;
     return !['here', 'beyond', 'deeper'].includes(lead.source) || AimAdvances.of(as, rows).size > 0
       || AimAdvances.forked(as, rows);
+  }
+  // Whether every way known to where an aim goes is shut now, by its hour or by what stands in it, and nothing here
+  // waits that out: taken up, it had said no more than so (OR-12420: "The gate is shut for the night").
+  private static shut(campaign: CampaignView, here: string, id: string): boolean {
+    const def = Undertakings.held(campaign).find(o => o.id === id), { byId } = EntityIndex.of(campaign.module.entities);
+    if (!def || AimPlaced.waited(campaign, def)) { return false; }
+    const about = Processes.of(campaign, def).about;
+    return !KnownWays.way(campaign, here, at => [...about].some(to => KnownWays.within(byId, at, to)), { able: true })
+      && !!KnownWays.shut(campaign, here, about);
   }
   // Whether a row's words say the aim's act: the same words, or those words said further, as an aim's act is cut to
   // its title (AimSaid.short). "Ask Finnan, woodwright at Oakhythe, about the old woods: …" is said "Ask Finnan", and
