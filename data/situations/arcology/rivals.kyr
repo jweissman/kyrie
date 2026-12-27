@@ -261,7 +261,7 @@ Module arcology "The Numbered House" {
       and knows(actor, shift_known) and not state(winch_a, wound).
     Time 20 minutes.
     On success { Assert state(winch_a, wound). Assert state(winch_b, wound). Assert heardShift(actor). }
-    Result "{m} kneels at the foot of the capstans and says the office for the tenants of the third ring in the plain voice of someone who has said it for strangers, and the shift stops its leaning. Eleven grey heads turn. Then, together, as a man lifts a long-forgotten tool, the figures put their shoulders to the spokes, and the pawl clicks into the first notch, and the second, and the capstans turn, as they have not turned for a thousand years, easily, without a sound. At the last notch they all stop at once, and look at {m}, and the foremost of them bows from the waist, and goes out, and the rest after it, one by one, until the gantry is only a gantry. The chains are tight. Nobody has been hurt, and nothing has been broken, and the hum has not moved.".
+    Result "{m} kneels at the foot of the capstans and says the office for the tenants of the third ring in the plain voice of someone who has said it for strangers, and the shift stops its leaning. Eleven grey heads turn. Then, together, the figures put their shoulders to the spokes, and the capstans turn, as they have not turned for a thousand years, without a sound. At the last notch they all stop at once, and look at {m}, and the foremost of them bows from the waist, and goes out, and the rest after it, one by one, until the gantry is only a gantry. The chains are tight. Nobody has been hurt, and nothing has been broken.".
   }
 
   // --- the Ring-walk, worth the climb ------------------------------------------------------------------------------

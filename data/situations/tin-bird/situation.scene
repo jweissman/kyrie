@@ -26,7 +26,7 @@ he has come: come(man)
 the roof is up: helped(asker) and not sent(asker) and travelsWith(asker, you) and favourDue(asker) and at(you, ?p) and not indoors(?p)
 he has a hand with the roof: helped(asker)
 word has come: sent(asker)
-he is beaten: yielded(man, you) and not sat(man)
+he is beaten: routed(man) and not sat(man)
 he has sat down: sat(man)
 it is settled: paid(asker) or metHim(asker) or refused(asker) or come(man)
 ---

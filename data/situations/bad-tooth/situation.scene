@@ -1,0 +1,53 @@
+---
+id: bad-tooth
+title: The tooth
+order: complication
+stakes: preservation
+rules: core, bonds
+bound:
+  home: the room, a place
+  green: the green, a place
+  asker: somebody who goes with you
+flags: drawn, wrong, refused, over
+---
+// There is a smith on every green, and a pair of tongs in every smithy.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not drawn(asker) and not wrong(asker) and not refused(asker) and not over(asker)
+the tooth is out: drawn(asker)
+a tooth is out: wrong(asker)
+the tooth stays in: refused(asker)
+the face goes down: drawn(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+the face goes up: not drawn(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+it is over: over(asker)
+it is settled: drawn(asker) or wrong(asker) or refused(asker) or over(asker)
+---
+## Stakes
+THE FAVOUR: The tooth (at home)
+    core answer: what {asker} asks; of asker; resolved when the tooth is out or a tooth is out or the tooth stays in
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as sound] [when it is new] *{asker} has not eaten since yesterday. 'It is a tooth,' {they asker} says, out of one side. 'The smith on the green draws them for three coins. I would like somebody there, in case I hit him.'*
+---
+SCENE THE ANSWER with asker
+* Pay the smith, and hold {asker}'s hand [when nobody has answered; 30 minutes]
+    *{asker} does hit him. The smith has had worse, and gives {them asker} the tooth in a twist of paper.*
+    (the tooth is out) (pay 3 gold) ({asker} is obliged to you)
+* Draw it yourself [brawn against a good root 13; when nobody has answered; 10 minutes]
+    success: *It comes on the third pull, and you both sit down on the floor.* (the tooth is out) ({asker} is obliged to you)
+    failure: *You get a tooth. It is not the tooth.* (a tooth is out) ({asker} disliked that)
+* Tell {asker} it will pass [when nobody has answered]
+    *{asker} nods, carefully.*
+    (the tooth stays in) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} wants it within 6 hours)
+---
+EVENT sings when the face goes down
+*{asker} eats a whole onion, and sings for a mile. You had not known that {they asker} could.*
+(it is over) ({asker} likes you)
+---
+EVENT swells when the face goes up
+*{asker}'s jaw is the size of a turnip. What {they asker} says about it takes a long time, and none of it is words.*
+(it is over) ({asker} disliked that)

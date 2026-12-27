@@ -128,8 +128,11 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Status: open (26 Dec)
     When: M22-beta, World
 
-  @OR-12456 @P2 @requirement
-  Scenario: A companion's trouble is not the same one in every life
+  @OR-12456
+  Scenario: A companion's trouble is not the same one in every life (OR-12456)
+    Spec: test/small/favours
+    In: test/small/favours.test.ts
+    Test: comes back
     Wanted: Somebody who goes with the company asks a favour of it once on each kind of ground, and there is one favour
       for the road (the tin bird), one under a roof or the ground (the black hand) and one in a town (the dark lamp).
       Three first hours of four read on 27 December told the black hand at the same press, on the same ledge, in the
@@ -137,7 +140,14 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       that comes of it, drawn by the country and the one who asks. A blind player called the tin bird the best thing
       in the game. Acceptance: over twelve led lives no favour is met in more than a third of them | the first hours
       of pufopude, fowigono and nuvabefu, 27 December
-    Status: open (27 Dec)
+    Status: closed (27 Dec, batch-1227): three for each ground now, a town's as well, which had one: on the road the white
+      horse (a fortune told at a fair) and the bells over the hill (a wedding walked out of); under a roof or the ground
+      the egg in the blanket (what laid it follows) and the hares in the wall (a father's lie about two days); in a town
+      the tooth and the letter nobody has read. Each has its hour, a cost and something that comes of it whichever way it
+      is answered. The country draws one of three evenly for each ground, so that each is met in a third of lives in the
+      long run and not in every twelve: over the seventeen worlds we play, which had one set of three among them, there
+      are thirteen sets, and the commonest favour is in eight. The draw is the country's alone and takes no account of who
+      asks. The words were paid for by cutting twenty-eight speeches of the circus, the factors and the walk
 
   @OR-11788 @P3 @requirement
   Scenario: Who did a favour finds it kept in the Notes until what comes of it has come

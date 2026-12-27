@@ -1,0 +1,48 @@
+---
+id: left-wedding
+title: The bells over the hill
+order: complication
+stakes: belonging
+rules: core, bonds
+bound:
+  home: the road, a place
+  asker: somebody who goes with you
+flags: told, walked, over
+---
+// Somebody went out for some air.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not told(asker) and not walked(asker) and not over(asker)
+it is said to their faces: told(asker)
+you walk on: walked(asker)
+the fiddler comes by: told(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker) and at(you, ?p) and not indoors(?p)
+the shoes come after: not told(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker) and at(you, ?p) and not indoors(?p)
+it is over: over(asker)
+it is settled: told(asker) or walked(asker) or over(asker)
+---
+## Stakes
+THE FAVOUR: The bells over the hill (at home)
+    core answer: what {asker} asks; of asker; resolved when it is said to their faces or you walk on
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as sound] [when it is new] *Bells come over the hill. 'That is my wedding,' says {asker}. 'I said I was going out for some air. In three hours they will stop waiting.' {They asker} looks at you as if you had been to one before.*
+---
+SCENE THE ANSWER with asker
+* Send {asker} back to say it to their faces [persuasion against cold feet 12; when nobody has answered; an hour]
+    success: *{asker} is an hour gone, and comes back with one sleeve torn and most of a cake. 'They were relieved,' {they asker} says. 'Both families. There was clapping.'* (it is said to their faces) (+4 rations) ({asker} is obliged to you)
+    failure: *{asker} gets as far as the churchyard wall, looks over it, and comes back without {their asker} shoes.* (you walk on) ({asker} likes you)
+* Walk faster [when nobody has answered]
+    *{asker} takes off a pair of very good shoes, leaves them on a milestone, and walks faster than anybody.*
+    (you walk on) ({asker} likes you)
+---
+EVENT heard when it is new
+({asker} wants it within 3 hours)
+---
+EVENT fiddler when the fiddler comes by
+*A cart goes by with a fiddler on it, and two people in good clothes, waving. 'That is my cousin,' says {asker}, waving back. 'In my hat.'*
+(it is over)
+---
+EVENT shoes when the shoes come after
+*Somebody in wedding clothes comes up the road at a walk. They put a pair of good shoes down in front of {asker}, with the toes in line, and go away again. Nobody speaks for a mile.*
+(it is over)

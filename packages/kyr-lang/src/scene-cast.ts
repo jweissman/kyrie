@@ -31,9 +31,10 @@ export class SceneCast {
     cowardly: 'wary', fierce: 'savage', timid: 'wary', ambushing: 'ambush' };
   static readonly levels = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
   static readonly counts = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-  // Who they are and how many: `a human warrior of the second level`, `two rats`, `six human warriors`.
-  private static readonly who = new RegExp(String.raw`^(an?|one|two|three|four|five|six|seven|eight|nine|ten)\s+(\w+)`
-    + String.raw`(?:\s+(\w+))?(?:\s+of\s+the\s+(\w+)\s+level)?$`);
+  // Who they are and how many: `a human warrior of the second level`, `two rats`, `six human warriors`. A beast whose
+  // name is two words is written with a hyphen (`a hook-claw`: hook_claw): two words apart are a breed and its kind.
+  private static readonly who = new RegExp(String.raw`^(an?|one|two|three|four|five|six|seven|eight|nine|ten)\s+([\w-]+)`
+    + String.raw`(?:\s+([\w-]+))?(?:\s+of\s+the\s+(\w+)\s+level)?$`);
   static readonly lines: Record<string, string> = { joins: 'Joins', warns: 'Warns', comes: 'Comes', pleads: 'Pleads',
     arrives: 'Arrives', greets: 'Greets', farewell: 'Farewell' };
   static lower(file: SceneFile, names: SceneNames): string[] {
@@ -125,7 +126,7 @@ export class SceneCast {
     if (who) {
       const n = this.counts.indexOf(who[1]!), level = who[4] ? this.levels.indexOf(who[4]) : 0;
       if (n > 1) { SceneCast.add(parts, `Numbers ${n}.`, PersonFields.count(n)); }
-      const a = who[2]!.replace(/s$/, ''), c = who[3]?.replace(/s$/, '');
+      const [a, c] = [who[2]!, who[3]].map(w => w?.replace(/s$/, '').replaceAll('-', '_')) as [string, string?];
       // A breed before its kind (`two midden rats`): the kind and its variant (Variant midden).
       if (c && !this.ancestries.has(a) && !this.callings.has(c)) {
         SceneCast.add(parts, `Species ${c}.`, PersonFields.species(c)); SceneCast.add(parts, `Variant ${a}.`, PersonFields.variant('Variant', a));

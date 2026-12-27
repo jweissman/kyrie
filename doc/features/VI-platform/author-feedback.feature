@@ -142,3 +142,14 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
     Status: open (24 Dec)
     When: M22-beta, Instruments
 
+  @OR-12484 @P2 @requirement
+  Scenario: A scene that will not install is said so by its own lint
+    Wanted: Every fault of a scene that is known before play is said by `bin/kyrie scene lint` at the scene's line. Four
+      found in writing six favours passed it with no error, and each was met only when a specification installed the
+      scene: a skill the rules have not (strength, for brawn); a temperament in the cast with inhabitants not among its
+      `rules:`; a beast nobody has; and a condition nothing can ever make so (that a band yielded to the company, where
+      a band beaten is routed). Acceptance: each of the four, put back in a scene in memory, is refused or warned of at
+      its line by scene lint, in under ten seconds for one scene | the favours of OR-12456 and the friction they cost,
+      27 December
+    Status: open (27 Dec)
+    When: M22-beta, Instruments
