@@ -42,6 +42,16 @@ describe('the fight\'s pace', () => {
     expect(after[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual([FightHand.kindId('spells'), 'flee', FightHand.kindId('other'), FightHand.back]);
     expect(after.other![0]!.rows.map(r => r.id)).toEqual(['defend', 'fight:auto', FightHand.back]);
   });
+  // The rest's own further page had been "More more…" (a blind player, 27 December: OR-12612).
+  it('says More… for the rest of the rest', () => {
+    const section = (id: string, ids: string[]) => ({ id, title: id, tone: 'ability' as const, glyph: '',
+      choices: ids.map(x => ({ id: x, label: x, tone: 'ability' as const, command: x })) });
+    const levels = FightHand.of([section('strike', ['strike']), section('away', ['flee']), section('abilities', ['a1', 'a2', 'a3', 'a4']),
+      section('spells', ['s1', 's2', 's3', 's4']), section('other', ['defend']), section('orders', ['o1']), section('pace', ['fight:auto'])]).levels;
+    const pages = levels[FightHand.rest]!;
+    expect(pages.length).toBeGreaterThan(1);
+    expect(pages.flatMap(p => p.rows.map(r => r.label)).filter(l => /more/i.test(l))).toEqual(pages.map(() => 'More…'));
+  });
   it('is nothing when it is not the company\'s turn', () => {
     expect(pace(fight(10, 10, false))).toBeUndefined();
   });

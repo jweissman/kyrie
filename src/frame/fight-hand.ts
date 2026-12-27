@@ -109,7 +109,7 @@ export class FightHand {
     const first = Paging.of(rows, this.room - 1, 0);
     return Array.from({ length: first.pages }, (_, n) => {
       const p = Paging.of(rows, this.room - 1, n), more = p.pages > 1;
-      return { title, rows: [...p.shown, ...more ? [{ id: this.more, label: `More ${title.toLowerCase()}…`,
+      return { title, rows: [...p.shown, ...more ? [{ id: this.more, label: title === 'More' ? 'More…' : `More ${title.toLowerCase()}…`,
         tone: 'ability' as const, note: `${p.at + 1} of ${p.pages}` }] : [],
       { id: this.back, label: 'Back', tone: 'ability' as const }],
       to: { ...this.within(turns, p.shown), [this.back]: back } };

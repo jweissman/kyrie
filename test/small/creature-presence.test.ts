@@ -37,6 +37,6 @@ describe('a creature present', () => {
       Person crawlers "the forgotten centipedes" at green { Role "centipedes of the old drains". Species centipede.
         Numbers 2. Level 1. Temperament territorial. Lair green. }`,
     { horizon: ['probing', 'inhabitants'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
-    expect(t.look().glance.life?.text).toBe('The forgotten centipedes are here, each a long, many-legged centipede.');
+    expect(t.look().glance.life?.text).toBe('The forgotten centipedes are here, each long and many-legged.');
   });
 });
