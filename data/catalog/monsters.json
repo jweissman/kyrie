@@ -2480,14 +2480,14 @@
       "portrait": "monsters/grey_render",
       "statistics": {
         "attributes": "rolled",
+        "actions": 2,
         "hitDie": 12,
         "primary": "strength",
         "weapon": "claws",
         "armor": "hide_armor"
       },
       "abilities": [
-        "fear",
-        "charge"
+        "maul"
       ],
       "traits": [],
       "worth": {
@@ -2496,7 +2496,7 @@
       },
       "source": {
         "kyr": true,
-        "notes": "An author's own creation, added by its record alone (the owner, 6 November)."
+        "notes": "An author's own creation, added by its record alone (the owner, 6 November). It strikes twice a turn and gathers a blow that tears, as the SRD's gray render rends what it has bitten; the SRD's has no stare of dread. By one blow a turn it cost the first-level companies of s4 nothing (27 December, OR-12302)."
       }
     },
     "lillend": {
