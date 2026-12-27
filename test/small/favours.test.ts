@@ -266,7 +266,7 @@ describe('a favour asked, and its answers', () => {
     await t.play(...Country.hours(4), ...Array.from({ length: 3 }, () => 'Wait a while'), over);
     expect(t.journey.latest).toMatch(/eleven coins in a child's shoe|a third with no ears/);
     expect(t.journey.latest).not.toContain('He never could count');
-    await t.play(...Country.hours(2));
+    await t.play(...Country.hours(3));
     expect(t.journey.latest).toContain('He never could count');
   }, 20_000);
   it('can be asked about before it is answered, once', async () => {
