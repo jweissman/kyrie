@@ -878,3 +878,14 @@ Feature: Character creation
     Wanted: Tethys's callings and perks designed top down, six or seven (a combat telepath, a mechatronist, a programmer-at-arms…), conceived in their own right, then portraits commissioned by the owner; its peoples panhuman, with uplifted animal-folk and the Quen (proto-elves, engineered for biological immortality) | the owner, 21 December (asks/2026-12-16-tethys-counterpoint.md)
     Status: open (21 Dec): direction, with OR-9207's design
     When: M22-beta, World
+
+  @OR-12769 @P3 @defect
+  Scenario: A perk's page at creation says what it changes once
+    Wanted: Every perk's page said its effects twice, once in its sentence and once after it | careful-reader-v3-13, P23 to
+      P28, 27 December
+    Spec: test/small/creation-perk.test.ts
+    In: a perk chosen at creation
+    Test: is said once in the Spectrum's line for it, what it changes told in its sentence alone
+    Status: closed (27 Dec, cold13-1227): "Tactician: Sees the shape of a fight before it begins. +2 initiative: you act
+      sooner when a fight begins.", and nothing after it; the full page keeps its short list beside the row
+    When: M22-beta, Game
