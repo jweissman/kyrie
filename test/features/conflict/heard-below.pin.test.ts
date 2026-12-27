@@ -47,7 +47,8 @@ describe('Conflict › A band heard below, reckoned on the way down', () => {
   // One alone was warned of the revenant under the great pipe; the same way, with two more beside her, had nothing on it,
   // and it fell on the three of them as they came down (impatient-presser-v3-8, P104; OR-12811).
   it('marks the way down to it for a company that would beat it too, and does not ask them twice', async () => {
-    const strong = ['Wenna', 'Odo', 'Ulf'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const }));
+    const calling = { raceId: 'human' as const, classId: 'warrior' as const };
+    const strong = ['Wenna', 'Odo', 'Ulf'].map(name => ({ name, ...calling }));
     const t = await Tiny.start(world.replace(/Species spirit\. Numbers 2\. Level 2\./, 'Species rat. Level 1.')
       .replace('of 1 at top', 'of 3 at top'), { party: strong, horizon: ['inhabitants', 'canon'] });
     const screen = ScreenModel.build(t.campaign), [ways] = Marks.on(screen, [ChoiceList.ways(screen.exits)]);
