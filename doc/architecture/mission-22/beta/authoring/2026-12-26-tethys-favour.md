@@ -56,7 +56,9 @@ were looked at again for no line of the piece: to be sure that no page shows a m
 7. `Greets again` is not said at a first meeting, nor a second `Greets` at a later one, so words for both are written twice
    (data/origins/weir/origin.kyr does so for Nest). A rule says Dova's thanks instead.
 8. A spec may have one `Expect told`. Only failing says so.
+   *Said 26 December: authoring.md now lists every step and claim of a spec.*
 9. `Given state(shuttle, free).` did not open the shuttle's way on the next press.
+   *Said there too: what waits on a fact given answers with the press after, not at once.*
 10. `bin/kyrie verify` takes the campaign's name (`tethys`) and then finds no tests, the specs lying under the folder's
     (`tethys-halcyon`), a name it refuses.
     *Mended 26 December: a campaign's specs are those of the folders it installs.*

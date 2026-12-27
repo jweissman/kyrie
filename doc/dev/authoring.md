@@ -691,6 +691,39 @@ scene|item|chapter|character <id> --in <adventure>`, and `bin/kyrie verify <id>`
 repeats, tests, traces and reach, and keeps each kind of evidence apart ([checklist.md](../authoring/checklist.md)).
 `verify` takes an adventure id only, not a situation.
 
+**What an adventure's spec can say** (`data/adventures/<id>/specs/*.kyr`, run by `bin/kyrie test <id>`). A `Spec` begins
+a life on its seed and says one thing of it, names as the module writes them:
+
+```kyr
+Spec paid "the way down is shut until Malvane is paid" seed "halcyon-paid" {
+  Expect no choice "To the landing pad on Tethys IV".
+  Coin 12.
+  Play "Pay Malvane's berth fees".
+  Expect state(shuttle, free).
+}
+```
+
+| Step | Does |
+|---|---|
+| `Play "…", "…".` | takes each choice by its label, or a walk of `specs/walks.json` by its name (`Play arrive.`) |
+| `Fight "…".` | takes a choice that begins a fight, and fights it out |
+| `Roll pass.` / `fail.` / `free.` | how every check comes out from here on; `free` gives the die back |
+| `Coin 12.`, `Give lamp to party.` | the company's coin, or a thing, without the steps that would |
+| `Put party at cellar.` | someone set down somewhere |
+| `Given state(shuttle, free).` | a fact made so. A way or a rule that waits on it answers with the next press, not at once |
+| `Mark page.`, `Mark hour(clock).` | keeps where the page, or a measure, stands for a claim after |
+
+| Claim | Holds when |
+|---|---|
+| `Expect choice "…".`, `Expect no choice "…".`, `Expect 2 choices "…".` | the page offers it, or not, or so many of it |
+| `Expect state(shuttle, free) and not at(party, dock).` | any condition of Kyr's |
+| `Expect measure hour(clock) = 8.`, `… >= 2 more.`, `… = 5 less.` | a figure, a bound, or a change since its mark |
+| `Expect asked "…".` | the last step asked first, in these words (a `Grave`) |
+| `Expect told "…".`, `not told`, `told once`, `told since`, `not told since` | the page said it, or did not, once, or since `Mark page` |
+
+One claim of the page's words to a spec: what a line says is the author's to change, and the lint holds it. `Opening
+<name> with bard, warrior { … }` declares a beginning that specs share (`from <name>`).
+
 **What a content change moves, and how to keep its cost low.**
 
 - `bun scripts/test-changed.ts --list` says which specs a change reaches. Data is read at run time, so a change to one
