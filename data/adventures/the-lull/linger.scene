@@ -4,7 +4,7 @@ title: The Lull
 ---
 // ── The first sight of the valley ─────────────────────────────────────────────────────────────────────────────────
 SITUATION shoulder-first at tump_shoulder
-[id shoulder_first] [unless sawValley] [when lullOpen()] *The road comes over the shoulder of a round green hill and the whole valley is below you at once: beech woods on both slopes going copper, a tarn at the head of it like a dropped coin, a river, a grey town of long-windowed houses, and above the town a mill of seven storeys with every window dark. Smoke goes straight up from the chimneys. Nothing moves fast. The noise that comes up to you is birds, and a fiddle, and somebody laughing a long way off: no hammer, no wheel, no cart.*
+[id shoulder_first] [unless sawValley] [when lullOpen()] *The road comes over the shoulder of a round green hill and the whole valley is below you at once, a grey town under a mill with every window dark. The houses are long-windowed, and the mill is seven storeys high. The beech woods on both slopes are going copper, and a tarn lies at the head of them like a dropped coin. Smoke goes straight up from the chimneys. Nothing moves fast. The noise that comes up to you is birds, and a fiddle, and somebody laughing a long way off: no hammer, no wheel, no cart.*
 [id shoulder_scene] [if sawValley] [when lullOpen()] *The shoulder of the Tump, where the Lull road comes over and the valley opens below: the woods, the tarn, the town, the dark mill. A path goes up to the Strike Post on the top.*
 [id shoulder_dark] [when folded()] *The shoulder of the Tump in a dark with no stars in it. Below, where the town is, there is no light at all. Behind you the road goes up into the dark and does not come down anywhere.*
 ---
