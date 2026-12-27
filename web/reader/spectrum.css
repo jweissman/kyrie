@@ -146,9 +146,16 @@
 .zx-sprite { display: block; width: 4ch; height: 4.5em; image-rendering: pixelated; image-rendering: crisp-edges; }
 /* Four foes or more (ZxField.whole): each drawn smaller, three cells by three and a half, one under another, the cell
    that says who acts all that stands between its sprite and its words, so that "at Naivara, for 4 to 7" is one line of
-   the region at 1280 by 800, and there is room under them for what four together mean to do (OR-11631). */
-.zx-foes.many { --apart: 0em; }
-.zx-foes.many .zx-foe.sprited { grid-template-columns: 3ch 1ch minmax(0, 1fr) auto; column-gap: 0; min-height: 3.5em; }
+   the region at 1280 by 800, and there is room under them for what four together mean to do (OR-11631). Each is a
+   whole number of lines high, and so is the list, so that its foot falls between two of them: at 390 by 844 four foes
+   had stood three pixels past it, their last line cut and no sign that there was more (OR-12271). On a phone a quarter
+   of a cell is over them and under, not half, which gives them the line they lacked. */
+.zx-foes.many { --apart: 0em; --clear: var(--zx-cell);
+  max-height: round(down, calc(var(--zx-h) - var(--clear)), 1.25em); }
+.zx.phone .zx-foes.many { --clear: calc(var(--zx-cell) / 2); }
+.zx.phone .zx-foes-region .zx-region-inner:has(.many) { padding-block: calc(var(--zx-cell) / 4); }
+.zx-foes.many .zx-foe.sprited { grid-template-columns: 3ch 1ch minmax(0, 1fr) auto; column-gap: 0; min-height: 3.75em; }
+.zx-foes.many .zx-foe.sprited .zx-foe-marks { max-height: 2.5em; line-height: 1.25; }
 .zx-foes.many .zx-gauge-value { padding-left: 1ch; }
 .zx-foes.many :is(.zx-foe-sprite, .zx-sprite) { width: 3ch; height: 3.5em; }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);

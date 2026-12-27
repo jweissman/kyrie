@@ -35,4 +35,19 @@ describe('Interface › The Spectrum\'s foe card', () => {
       const room = region.height * grid.cell - grid.cell;
       expect([width, room >= 2 * card + gap]).toEqual([width, true]);
     });
+  // Three foes and whom each goes for, whole: at their full size where there is the height for it, else drawn small, on
+  // three lines each, a name and its numbers on one (OR-12272: at 1024 by 768 the third's name was never seen); and
+  // four on a phone, one of them on a line more (OR-12271: the last line had stood three pixels under the foot).
+  it('draws them small where the region is narrow and short, and has the room for them so', () => {
+    const at = (w: number, h: number, dpr = 1) => ZxGrids.field(ZxGrids.of(w, h, dpr)).foes;
+    const sizes = [[1280, 800], [1366, 650], [1024, 768], [820, 1180], [390, 844]] as const;
+    expect(sizes.map(([w, h]) => [w, ZxField.many(3, at(w, h))])).toEqual(
+      [[1280, false], [1366, false], [1024, true], [820, false], [390, false]]);
+    expect(em(rule('.zx-foes.many .zx-foe.sprited'), 'min-height')).toBe(3 * 1.25);
+    // In ems of the face, a cell two of them: the region's height less half a cell over and under, or on a phone less
+    // a quarter; a name of fourteen characters beside its sprite, its cell for who acts, and numbers of three.
+    expect(at(1024, 768).height * 2 - 2).toBeGreaterThanOrEqual(3 * 3.75);
+    expect(at(1024, 768).width * 2 - 2 - 4 - 'Grave-robber 3'.length).toBeGreaterThanOrEqual(' 5/5'.length);
+    for (const dpr of [1, 3]) { expect(at(390, 844, dpr).height * 2 - 1).toBeGreaterThanOrEqual(4 * 3.75 + 1.25); }
+  });
 });
