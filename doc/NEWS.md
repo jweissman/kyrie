@@ -270,6 +270,11 @@ unchanged: would a player willingly make a fifth expedition?
   a commoner told of a dagger has a dagger (OR-12640 to OR-12646).
 - **A favour about a wall is answered at the wall.** Away from it, one act on the page gives your companion the time to go
   back, and never in front of someone who would fall on you (OR-12586).
+- **Fifty-one more of the owner's sitters.** Over ten worlds nearly half the human people met are now painted by a sitter,
+  where it was under a third. Girls of eight and of eleven are painted as girls of those years, and men-at-arms as
+  men-at-arms (DR-379).
+- **A fight is trivial when it costs nothing however it is fought.** The world gate had asked only a company that turns
+  every heavy blow; it now asks one that only presses Attack as well, and says what reading the foe saves (DR-486).
 
 ## Next to land
 
