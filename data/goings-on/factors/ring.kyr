@@ -96,7 +96,7 @@ Module factors "The factor who buys old bronze" {
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert pressed(factor). Give box_key to actor. Assert knows(actor, counting_known). Assert knows(actor, lieutenant_named). Assert seenSearch(cell). }
     On failure { Assert suspects(factor, actor). }
-    Result "{factor} reads it to the end and squares it on the blotter. 'You have been in my cellar,' she says. 'Nine pound of weir-metal short on that sheet, by my book, and I should like to know how.' She reaches behind the chair without turning, and a key on a string swings from her finger. 'R is the only name he ever gave me. He keeps the coast for them, at Tolleth, where the road ends at the water, behind a chandler's. The House he serves is the House you are thinking of.' She drops the key in your palm, takes up the pen, and writes nothing with it.".
+    Result "{factor} reads it to the end and squares it on the blotter. 'You have been in my cellar,' she says. 'Nine pound of weir-metal short on that sheet, by my book, and I should like to know how.' She reaches behind the chair, and a key on a string swings from her finger. 'R is the only name he ever gave me. He keeps the coast for them, at Tolleth, where the road ends at the water, behind a chandler's. The House he serves is the House you are thinking of.' She drops the key in your palm, takes up the pen, and writes nothing with it.".
     Otherwise "'Cellars,' says {factor}, 'are damp.' The pen goes down. She is writing your description in the margin.".
   }
 
@@ -118,7 +118,7 @@ Module factors "The factor who buys old bronze" {
     Requires temper(lieutenant) == 1 and quantity(actor, gold) >= 20 and not toldPrincipal(lieutenant) and able(lieutenant).
     Time 1.
     On success { Decrease quantity(actor, gold) by 20. Increase quantity(lieutenant, gold) by 20. Assert tolerates(lieutenant, actor). Assert toldPrincipal(lieutenant). Assert talkedLieutenant(lieutenant). Assert knows(actor, principal_traced). }
-    Result "The man in the good coat counts it twice, with his lips moving. 'He goes round. The town, here, the Ness, home: two days, three days, never the same night twice. At the Ness he has a loft over the boiling-house, and the ladder goes up from Salt Row. If the lamp in the gable is lit by day he is up it. The Dorothea puts in there from the quay, for four coin, if you ask the captain nicely. That was an honest weight. Ask me what you like for the next half hour; after that I shall be a man who has never met you.'".
+    Result "The man in the good coat counts it twice, with his lips moving. 'He goes round. The town, here, the Ness, home: never the same night twice. At the Ness he has a loft over the boiling-house, and the ladder goes up from Salt Row. If the lamp in the gable is lit by day he is up it. The Dorothea puts in there from the quay, for four coin, if you ask the captain nicely. That was an honest weight. Ask me what you like for the next half hour; after that I shall be a man who has never met you.'".
   }
   Action lt_challenge(actor: group, site: place) "Tell {lieutenant} that a man of his rank should not be sitting at a chandler's table" with lieutenant {
     Requires temper(lieutenant) == 2 and not toldPrincipal(lieutenant) and able(lieutenant).
@@ -132,13 +132,13 @@ Module factors "The factor who buys old bronze" {
     Requires temper(lieutenant) == 3 and holding(actor, ring_leaf) and not toldPrincipal(lieutenant) and able(lieutenant).
     Time 1.
     On success { Assert tolerates(lieutenant, actor). Assert toldPrincipal(lieutenant). Assert talkedLieutenant(lieutenant). Assert knows(actor, principal_traced). }
-    Result "The man in the good coat reads the second hand in the margin, and sits down on a crate as if the crate had been pulled from under him. 'That is mine,' he says. 'That is my hand. He will see that. He sees everything that has a sum in it.' His mouth works. 'The Ness. He is at the Ness when he is not here. A loft over the boiling-house, the ladder from Salt Row, and a lamp in the gable, lit by day, if he is up it. The Dorothea will put you in.' He looks at the plank door. 'Put it down that I was frightened. I should like it on record that I was.'".
+    Result "The man in the good coat reads the second hand in the margin, and sits down on a crate. 'That is my hand,' he says. 'He sees everything that has a sum in it. The Ness. He is at the Ness when he is not here. A loft over the boiling-house, the ladder from Salt Row, and a lamp in the gable, lit by day, if he is up it. The Dorothea will put you in.' He looks at the plank door. 'Put it down that I was frightened. I should like it on record that I was.'".
   }
   Action lt_secret_skim(actor: group, site: place) "Put the margin of the leaf to {lieutenant}, line by line" before lieutenant {
     Requires secret(lieutenant) == 1 and holding(actor, ring_leaf) and not turned(lieutenant) and able(lieutenant).
     Time 2.
     On success { Assert turned(lieutenant). Assert tolerates(lieutenant, actor). Assert talkedLieutenant(lieutenant). Assert toldPrincipal(lieutenant). Assert knows(actor, principal_traced). }
-    Result "The man in the good coat goes through the margin with you, line by line, and by the eleventh he has stopped denying it. 'A tenth,' he says. 'A tenth off every lot, since the spring. He does not know. He will know when somebody who can add shows him.' He looks at the plank door, and at you. 'I should like that somebody not to be you, but if it must be: I will sign a paper, and I will be at the Ness when it is read. The loft over the boiling-house. Sooner than the ring knows I have gone over.'".
+    Result "The man in the good coat goes through the margin with you, and by the eleventh line he has stopped denying it. 'A tenth off every lot,' he says, 'since the spring. He does not know. He will know when somebody who can add shows him.' He looks at the plank door, and at you. 'I should like that somebody not to be you, but if it must be: I will sign a paper, and I will be at the Ness when it is read. The loft over the boiling-house. Sooner than the ring knows I have gone over.'".
   }
   Action lt_secret_school(actor: group, site: place) "Put the margin of the leaf to {lieutenant}, line by line" before lieutenant {
     Requires secret(lieutenant) == 2 and holding(actor, ring_leaf) and not turned(lieutenant) and able(lieutenant).

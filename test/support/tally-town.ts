@@ -71,7 +71,7 @@ export class TallyTown {
       'Place oak_shrine "the shrine" is room within oak indoors.',
       'Passage oak_shrine_door "the shrine\'s doorway" is doorway between oak_shrine and oak_green.',
       'Place oak_ud "the stair under the fallen stones" is room within oak underground.',
-      'Place oak_wood "the old woods" is site within oak.',
+      'Place oak_wood "the old woods" is site within oak.', 'Place oak_ud_site "the barrow" is site within oak.',
       'Initially Assert unlit(oak_ud).',
       'Passage oak_down "the steps down" is steps between oak_green and oak_ud.',
       ...this.layout.levels.map(l => `Place ${l.id} "${l.name}" is level within oak.`),

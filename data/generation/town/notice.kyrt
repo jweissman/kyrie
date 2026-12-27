@@ -229,6 +229,11 @@
   // The first return: at the board's house, the first level of the deep reached (the Company's tally, {t}_deepest). One
   // rule woken as the company moves; the meeting's below read what it set (due), never where the company is.
   Relation {t}_due(group).
+  // Its first journey below is named at home, and told to whoever keeps the board, by the meeting itself, never by its
+  // boots (bonds.kyr's outing_named).
+  Rule {t}_met_below when {t}_deepest(party) >= 1 and not outingNamed(party, {deep}_site) {
+    Assert outingNamed(party, {deep}_site). Assert heardOuting({keeper}, {deep}_site). Assert heardDeed({keeper}, {deep}_site).
+  }
   Rule {t}_home when at(party, {house}) and {t}_deepest(party) >= 1 and not {t}_due(party) { Assert {t}_due(party). }
   // Its three bring up nothing of the country round (bringsUp: the elements' stories) until the company has been below: a
   // first town is thin (the owner, 26 November, loosened for what is told once the company is back, 1 December).

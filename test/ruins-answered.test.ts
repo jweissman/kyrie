@@ -21,11 +21,11 @@ const tower = `
   Place town "Hythe" is settlement within region.
   Place t_green "the green" is room within town outdoors.
   Place elsewhere "somewhere else" is room.
-  Place w1 "Light Tower" is site within region.
+  Place w1_site "Light Tower" is site within region. Place w1 "Light Tower" is room within w1_site outdoors.
   Place w2 "the Long Barrow" is site within region.
-  Place foot "the foot of the tower" is room within w1 outdoors.
-  Place den "the guard-floor" is room within w1.
-  Place top "the ring-room" is room within w1.
+  Place foot "the foot of the tower" is room within w1_site outdoors.
+  Place den "the guard-floor" is room within w1_site.
+  Place top "the ring-room" is room within w1_site.
   Passage in "the door" is path between foot and den.
   Passage up "the stair" is stair between foot and top.
   Passage road "the track" is path between t_green and foot.
@@ -34,7 +34,7 @@ const tower = `
   Person panthers "the panthers" at elsewhere { Role "panthers". Peaceable. }
   Item gem "a moonstone" is moonstone at top.
   Entity w1_named: fact "Light Tower". Entity w2_named: fact "the Long Barrow". Entity w2_found: fact "where it lies".
-  Relation w1_smoked(). Relation cameShort().
+  Relation w1_smoked(). Initially Assert hearsTalk(keeper, town, inn_talk).
   Initially Assert established(w1_named).
   Initially Assert knows(party, w1_named).
   Objective w1_sought when knows(party, w1_named) and not been(party, top) toward top "Climb {w1}.".
@@ -57,7 +57,7 @@ const fell = 't__fell(party,t__den)', word = 'Tell Orsik you have ';
 const told = (t: Tiny) => ['been through Light Tower', 'dealt with the hounds'].map(w => t.journey.offers(word + w));
 const left = 'Tell Orsik you left the hounds be', done = 'Say you are done with the place';
 const purse = (t: Tiny) => t.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });
-const start = (more = '') => Tiny.start(tower.replace('  Goal false.', `  ${more}\n  Goal false.`), { horizon: ['belongings'] });
+const start = (more = '') => Tiny.start(tower.replace('  Goal false.', `  ${more}\n  Goal false.`), { horizon: ['belongings', 'bonds'] });
 const said = (t: Tiny) => JSON.stringify(t.leaf);
 describe('the end of a ruin', () => {
   it('is brought home to who told of it, who would pay for its treasure and knows of the next', async () => {
@@ -72,16 +72,14 @@ describe('the end of a ruin', () => {
   // Come away with the rest of it unseen, nobody at home had known the company was ever there (OR-12185: kite's debtor,
   // back from Winebridge with its strongroom shut).
   it('is seen on a company that came away short of it, once, and not on one that saw it all', async () => {
-    // A ruin's own ground is where a company comes to it (region__w5): here a site, with its foot.
-    const met = 'Initially Assert been(party, w1).', t = await start(met);
-    const short = '‘Light Tower, by your boots,’ says Orsik. ‘And not the far end of it, by your face.’';
+    const t = await start(), short = '‘You have been to Light Tower, by your boots,’ says Orsik. ‘Well?’';
     await t.perform(down[1]!);
     expect(said(t)).toContain(short);
     await t.perform(go('road', 't_green', 'foot')); await t.perform(down[1]!);
     expect(said(t)).not.toContain(short);
-    const all = await start(met);
+    const all = await start();
     await been(all);
-    expect(said(all)).not.toContain(short);
+    expect([said(all).includes(short), all.journey.offers('Tell Orsik of Light Tower')]).toEqual([false, false]);
   });
   it('is answered by what still lives there, met and left be', async () => {
     const t = await start();

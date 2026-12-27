@@ -109,12 +109,15 @@ export class VoiceContext {
   // Those who knew the company before it spoke to them, of whom nothing said to a stranger is true (OR-8043: a hand of
   // the salt-pans had his master take in his road dust, and "A stranger!" from the landing of his own town).
   private static readonly acquaintance: ReadonlySet<string> = new Set(['kin', 'neighbour', 'creditor', 'friend']);
-  // What the moment is to them besides: as they are left, whether anything they gave the company is still to do; and as
-  // they come along, whether they are in some plight that it takes them out of (OR-7995: a boy shut in an old drift
-  // with a beast between him and the day had joined with "It's not as if anything is keeping me here").
+  // What the moment is to them besides: as they are left, whether anything they gave the company is still to do, and
+  // they may be told of it; and as they come along, whether they are in some plight that it takes them out of
+  // (OR-7995: a boy shut in an old drift with a beast between him and the day had joined with "It's not as if anything
+  // is keeping me here").
   private static owes(campaign: CampaignView, h: Happening, shelter: string): { errand?: string; plight?: string } {
     const actor = h.actor ?? '';
-    if (h.kind === 'farewell') { return { errand: Processes.given(campaign, actor) ? 'out' : 'done' }; }
+    if (h.kind === 'farewell') {
+      return { errand: Processes.given(campaign, actor) && Processes.hears(campaign, actor) ? 'out' : 'done' };
+    }
     return h.kind === 'join' && (shelter === 'underground' || this.mood(campaign, actor).mood) ? { plight: 'yes' } : {};
   }
   private static home(campaign: CampaignView, company: string): string | undefined {
