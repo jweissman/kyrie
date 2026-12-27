@@ -185,8 +185,8 @@ export class TalkQuestion {
     // put Trade past its More…, its colour counted as none.
     const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
     const tail = trades && !leads ? ['trade' as const] : [], later = [...order, ...tail];
-    const said = this.stood(order, tail, { room, hues, shop: wares.length > 0,
-      kept: this.kept.bind(this, care, screen.paying ?? []) });
+    const said = this.stood(order, tail, { room, hues, shop: wares.length > 0, sold: use.wanted,
+      kept: this.kept.bind(this, care, screen) });
     const waits = owed.length > 0 && room === 1 && later.length > 1;
     // Beside an answer owed, what a colour promised, or else what the company needs of them (OR-11311: "Talk to
     // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…).
@@ -267,20 +267,25 @@ export class TalkQuestion {
     return [...head, ...tail];
   }
   // What can be said, Trade on its first page wherever more than a page of it is a shopkeeper's (OR-12758): in the
-  // place of the last there that bears no colour, else of the last that is not the aim's; never of care, nor of what
-  // pays. A reader who had bought at Ziven's counter turned four pages to find it again.
-  private static stood(asks: (Choice | 'trade')[], tail: 'trade'[], { room, hues, kept, shop }: { room: number;
-    shop: boolean; hues: (c: Choice | 'trade') => string[]; kept: (c: Choice | 'trade') => boolean }):
+  // place of the last there that bears no colour, else of the last whose every colour another of the page bears; never
+  // of care, nor of what pays or an aim sent them to ask. Where none gives way (Threads: no colour is past a plain
+  // row), it is first of the page after; and where what the company lacks is there to be bought (sold), that stands for
+  // it. A reader who had bought at Ziven's counter turned four pages to find it again.
+  private static stood(asks: (Choice | 'trade')[], tail: 'trade'[], { room, hues, kept, shop, sold }: { room: number;
+    shop: boolean; sold: Choice[]; hues: (c: Choice | 'trade') => string[]; kept: (c: Choice | 'trade') => boolean }):
     (Choice | 'trade')[] {
     const order = [...this.spread(asks, room, hues, kept), ...tail], n = Math.max(1, room - 1);
-    if (!shop || order.length <= room || order.indexOf('trade') < n) { return order; }
-    const first = order.slice(0, n), free = first.filter(c => !kept(c)).reverse();
-    const out = free.find(c => !hues(c).length) ?? free.find(c => !hues(c).includes('undertaking'));
-    return out ? [...first.filter(c => c !== out), 'trade', out, ...order.slice(n).filter(c => c !== 'trade')] : order;
+    const first = order.slice(0, n), others = first.map(c => first.filter(x => x !== c).flatMap(hues));
+    if (!shop || order.length <= room || first.some(c => c === 'trade' || sold.includes(c))) { return order; }
+    const free = first.filter(c => !kept(c)).reverse();
+    const out = free.find(c => !hues(c).length)
+      ?? free.find(c => hues(c).every(h => others[first.indexOf(c)]!.includes(h)));
+    return [...first.filter(c => c !== out), 'trade', ...out ? [out] : [], ...order.slice(n).filter(c => c !== 'trade')];
   }
-  // What gives its place to nothing: their care, and what pays.
-  private static kept(care: Choice[], paying: string[], c: Choice | 'trade'): boolean {
-    return c !== 'trade' && (care.includes(c) || TalkFocus.kept(c, paying));
+  // What gives its place to nothing: their care, what pays, and what an aim or a notice sent the company to ask.
+  private static kept(care: Choice[], { paying = [], weighty = [] }: Pick<Frame['screen'], 'paying' | 'weighty'>,
+    c: Choice | 'trade'): boolean {
+    return c !== 'trade' && (care.includes(c) || TalkFocus.weighty(c, weighty) || TalkFocus.kept(c, paying));
   }
   private static waiting<T>(order: T[], promised: T[], page: number): { shown: T[]; at: number; pages: number } {
     return promised.length ? { shown: promised, at: 0, pages: 1 } : this.rested(order, 3, page);
