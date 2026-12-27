@@ -4,7 +4,6 @@ import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
 import { Interruption } from '../campaign/interruption';
 import { Processes } from '../process';
-import { CampaignReading } from '../presentation/campaign-reading';
 import { Owed } from './owed';
 import type { CampaignView } from '../campaign-view';
 import type { Happening } from './happening';
@@ -187,7 +186,7 @@ export class VoiceContext {
     const many = (campaign.readout.inhabitants?.[actor]?.length ?? 1) > 1;
     if (many && actor === campaign.playerActor) { return 'they'; }
     // One of the company by what they were before they joined: "Thea sets their shoulder to it" (OR-12457).
-    const given = CampaignReading.pronoun(campaign, actor);
+    const given = Membership.pronouns(campaign.world, actor);
     if (given) { return given; }
     if (many) { return 'they'; }
     return kind === 'person' ? 'they' : 'it';
