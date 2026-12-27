@@ -56,7 +56,8 @@ export class Glance {
   // What the page says beside its rows: the aim, what is wanting, and what came of the act just done.
   private static said(page: GlancePage): Pick<View, 'aim' | 'goal' | 'need' | 'after'> {
     const { campaign, screen, told, reading, helped, rows: { cands }, leads: { acts, continuance, past } } = page;
-    const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred), !!reading.needs.dark),
+    const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred),
+      !!reading.needs.dark || !!reading.needs.shops),
       ...Threshold.barred(screen, reading.named, campaign), ...GoldSaid.drawn(continuance, helped, acts, past),
       ...EmptyBelow.said(PlayerRevision.of(campaign), screen, cands)];
     const aim = this.aim(page), after = told && this.after(page, told);

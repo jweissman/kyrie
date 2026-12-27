@@ -43,6 +43,7 @@ describe('the way into the dark, with nothing to see by', () => {
       Place shop "the chandler's" is room indoors.
       Passage shop_door "the chandler's door" is door between store and shop.
       Person nell "Nell" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she. Sells candle for 1 coin from 9. }
+      Initially Set quantity(party, gold) to 2.
       Goal false.`, { horizon: ['services', 'inhabitants'] });
     // Been in the chandler's already, doing nothing there: still the way to a light (a monk in the laboratory).
     for (let n = 0; n < 2; n++) {
@@ -91,6 +92,7 @@ describe('the way into the dark, with nothing to see by', () => {
       Initially Assert unlit(cellar).
       Company party "You" of 1 at green.
       Person nell "Nell" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she. Sells candle for 1 coin from 9. }
+      Initially Set quantity(party, gold) to 2.
       Objective rats when true toward cellar "Clear the rats out of {cellar}.".
       Goal false.`, { horizon: ['services'] });
     await t.perform('go(t__shop_door,t__shop)');
@@ -145,7 +147,7 @@ describe('the way into the dark, with nothing to see by', () => {
       Passage fall "the fall" is passage between adit and stope.
       Initially Assert unlit(adit). Initially Assert unlit(stope).
       Person nell "Nell" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she. Sells candle for 1 coin from 9. }
-      Company party "You" of 1 at green.
+      Company party "You" of 1 at green. Initially Set quantity(party, gold) to 2.
       Objective ore when not been(party, stope) toward mine "See the end of {mine}.".
       Goal false.`, { horizon: ['services', 'exploring'] });
     for (const way of ['shop_door,t__shop', 'shop_door,t__green', 'cart,t__road', 'track,t__mouth', 'timber,t__adit',

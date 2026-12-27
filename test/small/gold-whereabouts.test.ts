@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Stakes } from '../../src/presentation/stakes';
 import { Outmatched } from '../../src/presentation/outmatched';
-import { CompanyLight } from '../../src/presentation/company-light';
+import { LightSought } from '../../src/presentation/light-sought';
 import { CompanyRecall } from '../../src/presentation/company-recall';
 import { Means } from '../../src/presentation/means';
 import { AimWords } from '../../src/presentation/aim-words';
@@ -98,13 +98,14 @@ describe('whoever would go along', () => {
 describe('who sells what the company wants', () => {
   it('sells it at the shop the company knows they keep, never where they stand unseen', async () => {
     // Mabel gone out to the lane unseen, as the company comes to Hythe: her shop is known by its sign, she is not.
-    const t = await Tiny.start(hamlet(), { horizon: ['belongings'], party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', outfit: 'own' }] });
+    const t = await Tiny.start(hamlet(`Objective rats when true toward cellar "Clear the rats out of {cellar}.".
+      Initially Set quantity(party, gold) to 5.`), { horizon: ['belongings'], party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', outfit: 'own' }] });
+    t.follow('rats');
     t.campaign.commitWorld(t.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 't__mabel', 't__shop') },
       { kind: 'assert', call: ModuleWriter.call('at', 't__mabel', 't__lane') }]));
     t.look();
     // The dark ahead down the cellar stair, nothing to see by: Mabel sells a light, at her shop (before: the lane).
-    const light = CompanyLight.of(t.campaign, t.screen);
-    expect([light.sellers, light.shops]).toEqual([new Set(['t__mabel']), new Set(['t__shop'])]);
+    expect(LightSought.of(t.campaign, t.screen)).toEqual({ sellers: new Set(['t__mabel']), shops: new Set(['t__shop']) });
     expect(Means.sources(t.campaign, ['torch'])).toEqual([{ seller: 't__mabel', kind: 'torch', at: 't__shop' }]);
   }, 60000);
   it('is no one in a town the company has never been in', async () => {

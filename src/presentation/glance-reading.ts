@@ -22,6 +22,7 @@ import { Home } from './home';
 import { Knowing } from './knowing';
 import { Laden } from './laden';
 import { Leaves } from './leaves';
+import { LightSought } from './light-sought';
 import { Perception } from './perception';
 import { PlayerFrame } from './player-frame';
 import { PlayerRevision } from './player-revision';
@@ -44,7 +45,8 @@ export class GlanceReading {
     const { campaign, screen, here } = page, frame = PlayerFrame.of(campaign), args = frame.bound();
     const schema = new Map(frame.rows.map(r =>
       [r.choice.id, r.action.searchPlace ? 'search' : r.action.schema ?? r.action.id]));
-    const light = CompanyLight.of(campaign, screen, to => WayPast.light(campaign, here, to));
+    const light = { ...CompanyLight.of(campaign, screen, to => WayPast.light(campaign, here, to)),
+      ...LightSought.of(campaign, screen) };
     const aims = this.aims(page, light.sellers);
     return { ...this.done(page, frame.rows), ...this.offered(page, { rows: frame.rows, schema, args }),
       ...this.seen(page), ...this.about(page, aims), ...WaysLed.of(page, aims), ...this.back(page), here,

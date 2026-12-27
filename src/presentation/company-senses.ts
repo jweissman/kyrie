@@ -60,15 +60,23 @@ export class CompanySenses {
   static refused(campaign: CampaignView, seller: string): boolean {
     const w = campaign.world, party = campaign.playerActor ?? 'party';
     return w.relates('refusesService') && w.test(ModuleWriter.call('refusesService', seller, party))
-      && (CompanyRecall.of(campaign).sighted(seller) || w.one('at', seller) === w.one('at', party));
+      && this.met(campaign, seller);
   }
-  // What a thing of a kind is priced at on the shelf of a seller the company has met: known then, and not before.
+  // Whether the company has seen someone before, or stands beside them.
+  static met(campaign: CampaignView, who: string): boolean {
+    const w = campaign.world;
+    return CompanyRecall.of(campaign).sighted(who) || w.one('at', who) === w.one('at', campaign.playerActor ?? 'party');
+  }
+  // What a thing of a kind is priced at by a seller the company has met, on the shelf or a good of the module's own:
+  // known then, and not before.
   static priced(campaign: CampaignView, { seller, kind }: { seller: string; kind: string }): number | undefined {
-    const w = campaign.world, met = CompanyRecall.of(campaign).sighted(seller)
-      || w.one('at', seller) === w.one('at', campaign.playerActor ?? 'party');
-    const on = met && w.relates('soldBy') ? w.relatedTo('soldBy', seller).map(r => r.args[0]!)
+    if (!this.met(campaign, seller)) { return undefined; }
+    const w = campaign.world, on = w.relates('soldBy') ? w.relatedTo('soldBy', seller).map(r => r.args[0]!)
       .filter(i => w.one('itemKind', i) === kind && w.related('forSale', i).length > 0) : [];
-    return on.map(i => w.number(ModuleWriter.call('price', i))).sort((a, b) => a - b)[0];
+    const had = w.relates('sells') && w.test(ModuleWriter.call('sells', seller, kind))
+      && w.number(ModuleWriter.call('quantity', seller, kind)) >= 1;
+    return [...on.map(i => w.number(ModuleWriter.call('price', i))),
+      ...had ? [w.number(ModuleWriter.call('goodsPrice', seller, kind))] : []].sort((a, b) => a - b)[0];
   }
   // What a seller asks for a kind: that, or, as far as is known away from the counter, a good's price, or its worth.
   static asks(campaign: CampaignView, { seller, kind }: { seller: string; kind: string }): number {

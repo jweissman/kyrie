@@ -2,9 +2,10 @@ import type { CampaignView } from '../campaign-view';
 import { PresenterNode } from './presenter-graph';
 import { EntityIndex, ModuleWriter, type World } from 'kyr-lang';
 import { KnownWays } from './known-ways';
+import { PlayerRevision } from './player-revision';
 import { VisitedPlaces } from './visited-places';
 import type { Screen } from './screen-types';
-import { CompanyRecall } from './company-recall';
+import type { Ware } from './sellers-known';
 import { Ways } from '../process';
 
 // What the company has to see by: where none of it carries a light or has one going, the kinds of thing that light
@@ -14,11 +15,10 @@ import { Ways } from '../process';
 export class CompanyLight {
   // way: the first of the known way from here to the nearest place that answers (KnownWays.first), for lit.
   static of(campaign: CampaignView, screen: Screen, way?: (to: (id: string) => boolean) => string | undefined):
-    { unlit?: Set<string>; dark?: Set<string>; sellers?: Set<string>; shops?: Set<string>; lit?: string } {
+    { unlit?: Set<string>; dark?: Set<string>; lit?: string } {
     const without = this.without(campaign);
     if (!without) { return {}; }
-    const { w } = without;
-    const lights = new Set(w.related('lightsUp').map(r => r.args[0]!));
+    const { w } = without, lights = this.lights(w);
     // Only from somewhere lit: in the dark already, the way out is through it (fled to the undercroft with the candle
     // gone, the way up toward Mik had not been gold: the laboratory's lost turns).
     const dark = new Set(screen.dark ? [] : [...screen.exits.map(e => e.destination.id).filter(id => this.unlit(w, id)),
@@ -27,25 +27,43 @@ export class CompanyLight {
     // seed c3 the candle burned out in the undercroft, and the walk went on from room to room under the town, the
     // drain, the rat-runs, the nest, the charnel passage, never led up toward the town where a light is sold).
     const toward = screen.dark ? way?.(id => id !== screen.place.id && !this.unlit(w, id)) : undefined;
-    // And who sells a light, where the dark lies ahead: the aim's way goes by them (see Glance.reading).
-    // (A kind of the catalog is kept on a shelf; a good of the module's own, sold.)
-    const sellers = dark.size ? new Set([...campaign.module.initial.flatMap(c => c.kind === 'set'
-      && c.call.name === 'shelf' && lights.has(c.call.args[1]!) ? [c.call.args[0]!] : []),
-    ...w.relates('sells') ? w.related('sells').filter(r => lights.has(r.args[1]!)).map(r => r.args[0]!) : []]) : undefined;
-    // And where the company knows them to stand (where it last saw them, or the shop it knows they keep), for the ways
-    // and the walks about the town to lead there (Affordances): never where they stand unseen (OR-881).
-    const shops = new Set([...sellers ?? []].flatMap(p => CompanyRecall.shop(campaign, p) ?? []));
-    return { unlit: lights, ...dark.size ? { dark } : {}, ...sellers?.size ? { sellers, shops } : {},
-      ...toward ? { lit: toward } : {} };
+    return { unlit: lights, ...dark.size ? { dark } : {}, ...toward ? { lit: toward } : {} };
   }
+  // Everyone who sells a kind of thing that lights, for a company that carries none; none for one that does. (A kind of
+  // the catalog is kept on a shelf; a good of the module's own, sold.)
+  static wares(campaign: CampaignView): Ware[] | undefined {
+    const without = this.without(campaign);
+    if (!without) { return undefined; }
+    const { w } = without, lights = this.lights(w);
+    const sold = [...campaign.module.initial.flatMap(c => (c.kind === 'set' && c.call.name === 'shelf' ? [c.call] : [])),
+      ...w.relates('sells') ? w.related('sells') : []];
+    return sold.filter(({ args }) => lights.has(args[1]!)).map(({ args }) => ({ seller: args[0]!, kind: args[1]! }));
+  }
+  private static lights(w: World): Set<string> { return new Set(w.related('lightsUp').map(r => r.args[0]!)); }
   // The sites to set out for that the company has been in and found dark: with no light left, led down from the town to
   // one's court and out again, three trips and nothing new in the last (OR-12188).
   private static found(campaign: CampaignView, screen: Screen, w: World): string[] {
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const ends = [...screen.around ?? [], ...screen.destinations ?? []].map(d => d.id)
-      .filter(id => byId.get(id)?.space?.kind === 'site');
-    const been = ends.length ? [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')] : [];
-    return ends.filter(site => been.some(id => this.unlit(w, id) && KnownWays.within(byId, id, site)));
+    return [...screen.around ?? [], ...screen.destinations ?? []].map(d => d.id)
+      .filter(id => this.darkened(campaign, w, id));
+  }
+  // Whether a place is a site that the company has been in and found dark.
+  private static darkened(campaign: CampaignView, w: World, site: string): boolean {
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    return byId.get(site)?.space?.kind === 'site' && this.sunk(campaign, w).some(id => KnownWays.within(byId, id, site));
+  }
+  // The dark places it has been in.
+  private static sunk(campaign: CampaignView, w: World): readonly string[] {
+    return PlayerRevision.once({ campaign }, 'been in the dark', () =>
+      [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].filter(id => this.unlit(w, id)));
+  }
+  // Where the company knows it to be dark, from somewhere it can see and with nothing to see by: wherever it has been;
+  // of a way it would go, what it has stood a step from too; and of where that goes, a site found dark (OR-12551).
+  static shade(campaign: CampaignView, way: readonly string[], to: readonly string[]): ReadonlySet<string> | undefined {
+    const without = this.without(campaign);
+    if (!without || Ways.dark(without.w, without.party)) { return undefined; }
+    const { w } = without, been = VisitedPlaces.of(campaign, without.party);
+    return new Set([...this.sunk(campaign, w), ...to.filter(id => this.darkened(campaign, w, id)),
+      ...way.filter((id, i) => i > 0 && been.has(way[i - 1]!) && this.unlit(w, id))]);
   }
   // In the dark with nothing to see by, what would be somewhere to see again; none where it can see, or has a light.
   static wanted(campaign: CampaignView, here: string): ((id: string) => boolean) | undefined {

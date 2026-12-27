@@ -10,12 +10,17 @@ import { Laden, type Sale } from './laden';
 // "Talk to Levan". So where food is to be had is read beside where a bed is (CompanyLodging.needs), a row that meets
 // the need is owed a place among the four while the need is real (Obligations' need), and its label says what for.
 // want: what a way or a talk is led for, for its label; home: a bed of the company's own; sale: no need, but
-// said in the same way, whoever would buy what the company carries (Laden).
-export type Want = 'bed' | 'food' | 'board' | 'home' | 'sale';
+// said in the same way, whoever would buy what the company carries (Laden); light: something to see by, sold there
+// (LightSought).
+export type Want = 'bed' | 'food' | 'board' | 'home' | 'sale' | 'light';
 interface Needs { hungry: boolean; weary: boolean; bed?: string; food?: string; home?: true; sale?: Sale }
 export class DailyNeeds {
   private static readonly words: Record<Exclude<Want, 'sale'>, string> = { bed: 'a bed', food: 'food', board: 'a bed and supper',
-    home: 'your own bed' };
+    home: 'your own bed', light: 'a light' };
+  // A way to where a light is sold, or the talk in which it is bought, led for that.
+  static lit(c: Candidate): Candidate {
+    return { ...c, want: 'light', ...c.kind === 'talk' ? {} : { label: `${c.label}, for ${this.words.light}` } };
+  }
   // What the way to a place is worth for them, and the words of it.
   static whys(place: string, needs: Pick<Needs, 'bed' | 'food' | 'sale'>): Why[] {
     return [...place === needs.bed ? ['night' as const] : [], ...place === needs.food ? ['hungry' as const] : [],
@@ -54,7 +59,7 @@ export class DailyNeeds {
   // led for the bed or the food; or, the need real, for anything but a healing: beside someone down the priestess is
   // gone to for her dressing, and "about a bed" had been said of it (test/small/care-here).
   static asked(c: Candidate): { label: string; want?: Want } {
-    const { night, hungry, hurt } = c.leaves ?? {}, met = !!c.for && (c.for === night || c.for === hungry);
+    const { night, hungry, hurt, dark } = c.leaves ?? {}, met = !!c.for && [night, hungry, dark].includes(c.for);
     if (!c.want || (c.kind === 'talk' && !met && !(c.need && c.for !== hurt))) { return { label: c.label }; }
     return { want: c.want, label: c.kind === 'talk' && c.want !== 'sale' ? `${c.label} about ${this.words[c.want]}` : c.label };
   }
