@@ -62,6 +62,15 @@ describe('a row\'s intent', () => {
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
     for (const [, intent] of cases) { expect(RowDepth.wide(intent)).toBe(false); }
   });
+  it('names whoever is asked where the question says he, she or they (OR-12165)', () => {
+    const cases: [string, string][] = [
+      ['Sibyl Bywater: why she was left behind', 'Sibyl: why she was left behind'],
+      ['Ask Sibyl Bywater why she was left behind', 'Ask Sibyl why she was left behind'],
+      // Not where that is too long for the line, nor where nobody is meant by it.
+      ['Gek: the coin on the cord round her neck', 'Ask about the coin on the cord'],
+      ['Sibyl Bywater: what has happened in the town', 'Ask what has happened in the town']];
+    for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
+  });
   it('never leaves a word hanging at its end, nor cuts "to" before an act: a title no step brings in stays whole', () => {
     // "Tell Holgar the fuel boat is" would hang; "Ask Dai Probert" would lose what is asked.
     for (const t of ['Tell Holgar nobody hangs a man for four head of cattle at the quay',

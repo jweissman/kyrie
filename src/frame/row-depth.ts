@@ -242,15 +242,26 @@ export class RowDepth {
   private static asked(t: string): string | undefined {
     const m = /^([A-Z][^:]{0,40}): (.+)$/.exec(t);
     if (!m) { return undefined; }
-    const after = m[2]!;
+    const after = m[2]!, whose = this.meant(m[1]!, after);
+    if (whose && !this.wide(`${whose}: ${after}`)) { return `${whose}: ${after}`; }
     if (/^(what|whether|where|why|how|who|if|when)\b/.test(after)) { return `Ask ${after}`; }
     return /^(the|a|an|his|her|their|its|your|some)\b/.test(after) ? `Ask about ${after}` : this.upper(after);
+  }
+  // The first name of whoever is asked, where the question says he, she or they: with nobody named, "Ask why she was
+  // left behind" had asked it of no one on a phone ("Sibyl Bywater: why she was left behind"; OR-12165).
+  private static meant(name: string, after: string): string | undefined {
+    const first = /^([A-Z][\w'’-]*)(?: [A-Z][\w'’-]*)*$/.exec(name)?.[1];
+    return first && !/^(The|An?|Some)$/.test(first) && /\b(?:he|she|they|him|her|them|his|their)\b/.test(after) ? first
+      : undefined;
   }
   // "Ask the reeve about the sea-gate" as "Ask about the sea-gate": whom it is asked of is the page's to show. One
   // asked by name keeps it where what is asked about can be said shorter and still be known ("Ask Ziven about the
   // clerk", of "… the clerk with the chain"; never "about the way", of "… the way to the old halls": OR-11881).
   private static nameless(t: string): string | undefined {
     if (/^Help (?:[A-Z][\w'’-]* ){1,3}(?=[a-z])/.test(t)) { return t.replace(/^Help (?:[A-Z][\w'’-]* ){1,3}/, 'Help '); }
+    const m = /^(Ask|Tell) ((?:[A-Z][\w'’-]* )+)((?:about|how|why|what|whether|where|who|if|when) .+)$/.exec(t);
+    const whose = m && this.meant(m[2]!.trim(), m[3]!), said = whose && `${m[1]} ${whose} ${m[3]}`;
+    if (said && !this.wide(said)) { return said; }
     const kept = /^Ask [A-Z][\w'’-]* about /.test(t) ? this.shed(t) : undefined;
     if (kept && !this.wide(kept) && / about /.test(kept) && !/^ (?:to|of|for) /.test(t.slice(kept.length))) {
       return kept;

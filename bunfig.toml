@@ -9,6 +9,7 @@ preload = ["./src/boot/preload.ts"]
 smol = true
 # And every read of a relation no module declares fails the spec that makes it (MT-25; a read that may name another
 # module's relation says so: DeclaredReads.optional). And a spec worker keeps its caches lean (test/support/lean-caches),
-# and lets go of every engine host a spec asked anything of as it ends (test/support/hosts-let-go).
+# lets go of every engine host a spec asked anything of as it ends (test/support/hosts-let-go), and gives back the
+# temporary folders its specs made (test/support/temp-let-go).
 preload = ["./src/boot/preload.ts", "./test/support/declared-strict.ts", "./test/support/lean-caches.ts",
-  "./test/support/hosts-let-go.ts"]
+  "./test/support/hosts-let-go.ts", "./test/support/temp-let-go.ts"]
