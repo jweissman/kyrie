@@ -140,6 +140,33 @@ Feature: Markets and prices
       who buys it
     When: M22-beta, World
 
+  @OR-12210 @P2 @requirement
+  Scenario: Treasure carried home is led to someone who buys it, though no debt asks for the coin
+    Wanted: A company that comes home with something a dealer in that town pays for is led to the dealer, and hears
+      there what it would fetch. Only the debt's aims do so now ("What you have found would fetch coin", owing_laden in
+      data/origins/debt/origin.kyr); any other life carries its finds past the counter | lives led by the page alone,
+      26 December (doc/architecture/mission-22/beta/2026-12-26-worth-saving-for.md): kite's warrior had an aquamarine
+      worth 125 from the first outing to the fourth homecoming, day 5, with 10 to 34 coin, two rooms of the town buying
+      such things; thorn's warrior a garnet worth 30 from the second to the fourth; s7's warrior a necklace and an amethyst
+      worth 69 from the second to the fourth, its purse falling from 49 to 10
+    How: acceptance: the same three lives sell what they carry by the homecoming after they find it, held headlessly; no
+      aim made up by the engine (DR-467), so the word comes from a person who would buy, or from an aim an author wrote
+    Status: open (26 Dec, savings-1226)
+    When: M22-gamma, World
+
+  @OR-12211 @P3 @requirement
+  Scenario: A thing coin can open is told before the purse holds its price
+    Wanted: Raising the dead (150 coin), restoration (100), the loft bought outright (15), its still-room (40) and its
+      cellar (25) are each an act that asks for the coin before it is offered at all, and no line names them before. A
+      company cannot save for a thing it has not heard of. A keeper or a priest says in a sentence that it can be had
+      and for how much, as the teachers do ("Come back with 30 coin"); the act itself still waits for the coin (the
+      owner, 30 November: nothing offered that cannot be paid for) | read in the code, 26 December
+      (doc/architecture/mission-22/beta/2026-12-26-worth-saving-for.md)
+    How: acceptance: on a life with less than the price, each of the five is named with its price by whoever sells it,
+      and no act to buy it is drawn
+    Status: open (26 Dec, savings-1226)
+    When: M22-gamma, World
+
   @OR-610 @P2 @direction
   Scenario: A domain-tier buyer, and something to buy between the field and the domain
     Wanted: A domain-tier buyer, and something to buy between the field and the domain: a deep site's prize bought by

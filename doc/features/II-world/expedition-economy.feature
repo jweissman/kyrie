@@ -292,7 +292,11 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       (asks/2026-12-25-twenty-problems.md; DR-433, 19)
     How: one led life on the installed world, held by its receipts: the thing seen, the price, the purse at each
       homecoming (scripts/quantity/earnings.ts), the buying, and the act the thing made possible
-    Status: open (25 Dec): of a hundred lives, 69 can buy a new ware at their second homecoming, where 75 is asked
+    Status: open (25 Dec): of a hundred lives, 69 can buy a new ware at their second homecoming, where 75 is asked.
+      Derisked (26 Dec, savings-1226; doc/architecture/mission-22/beta/2026-12-26-worth-saving-for.md): a dear thing
+      taken on account, half down and half by market day, is recommended. Its errand holds in a tiny world
+      (test/small/on-account, its rules in the spec alone); careful lives pay by the second homecoming in 9 of 12; led
+      lives mostly come home too poor to begin, so OR-12210 comes first
     When: M22-gamma, World
 
   @OR-10693 @P3 @requirement
