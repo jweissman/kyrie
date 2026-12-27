@@ -24,6 +24,17 @@ EVENT plait_parts when day(clock) >= 4 and hour(clock) >= 6 and not state(walkwa
 *At first light the Plait parts, with a long sigh, strand after strand.*
 (walkway is parted) (dawnCame)
 ---
+// Whoever stood on the span is at the edge as it parts, not ten minutes after: a company that had crossed back as its aim
+// says found nobody there, and was led off to the barn (OR-12646).
+EVENT dawn_lip once when dawnCame(party)
+(pipit to lip_end) (sabra to lip_end) (fell to lip_end)
+---
+EVENT dawn_ketter_crossed once when dawnCame(party) and ketterCrosses(party)
+(osbel to lip_end) (tamsy to lip_end)
+---
+EVENT dawn_ketter_gone once when dawnCame(party) and not ketterCrosses(party)
+(osbel to green) (tamsy to green)
+---
 // ── Varnish's pins ─────────────────────────────────────────────────────────────────────────────────────────────
 THING pin_iron: Varnish's nine iron pins, nowhere
 Tries looking.
