@@ -126,7 +126,8 @@ export class Battle {
     if (this.terms.yields) { state.bout = true; } if (this.you) { state.you = this.you; }
     state.actor = actor; state.outcome = this.outcome; if (intents) { state.intents = intents; }
     if (this.active) { state.clock = this.active.clock.read(this.cursor, this.fighters, !!this.outcome); }
-    state.order = this.order.slice(this.cursor);
+    const order = this.order.slice(this.cursor);
+    state.order = this.active?.clock.coming(order, this.fighters, f => this.heavy(f.id)) ?? order;
     if (this.areas.any && !this.outcome) { state.areas = this.areas.read(); }
     if (barked.length) { state.barked = barked; }
     if (departed.length) { state.departed = departed.map(f => ({ id: f.id, name: f.name })); }
@@ -186,7 +187,7 @@ export class Battle {
     const tactics = this.active?.tactics ?? this.company?.using(order);
     if (tactics && actor.team === 'fighters' && this.playerControls(actor.id)) {
       return { ...tactics.choose(this.view, this.ungathered(this.plain(this.personal())),
-        order ?? this.company?.order ?? 'strike') };
+        order ?? this.company?.standing ?? 'strike') };
     }
     const intent = this.intents.get(actor.id);
     return intent && this.could(intent) ? { ...intent }

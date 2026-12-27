@@ -20,6 +20,24 @@ export class ReadyClock {
     const due = f.windup && this.owed.get(f.id);
     return !!due && all.some(x => x.hp > 0 && due.has(x.id));
   }
+  // The turns still to come of a round, as they will be played: less those of the fallen, and of one holding a blow it
+  // has gathered, or will gather in it (gathers), till each it was gathered before has had theirs (holds). Its slots
+  // had been told with the rest: "Coming up: Aelric, The white crocodile, Aelric, You", and it did not act till after
+  // you (impatient-presser-v3-8, P124; OR-12800). The first is whoever acts now.
+  coming(order: readonly string[], all: readonly Fighter[], gathers: (f: Fighter) => boolean): string[] {
+    const up = new Map(all.filter(f => f.hp > 0).map(f => [f.id, f])), done = new Set<string>();
+    const owed = new Map([...this.owed].filter(([id]) => up.get(id)?.windup).map(([id, due]) => [id, new Set(due)]));
+    return order.filter((id, i) => {
+      const f = up.get(id), due = owed.get(id);
+      if (i && (!f || (due && [...due].some(x => up.has(x))))) { return false; }
+      for (const each of owed.values()) { each.delete(id); }
+      if (f && !done.has(id) && !f.windup && gathers(f)) {
+        owed.set(id, new Set([...up.values()].filter(x => x.team !== f.team).map(x => x.id)));
+      } else { owed.delete(id); }
+      done.add(id);
+      return true;
+    });
+  }
   private meters = new Map<string, { start: number; rate: number; role: CombatRole }>();
   private slots: { id: string; at: number }[] = [];
   constructor(private readonly role: (fighter: Fighter) => CombatRole) {}
