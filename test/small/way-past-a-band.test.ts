@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { HonestPlayer } from '../support/honest-player';
 import { Tiny } from '../support/tiny';
 import type { CreatureStore } from '../../src/creature-store';
 
@@ -142,11 +141,12 @@ describe('the one way home past a band the company met there', () => {
       Place den "the den" is room underground 3 down.
       Rule comes when at(party, vault) once { Retract at(rook, den). Assert at(rook, yard). }`;
     const t = Below.hurt(await Below.under(later, 'yard', 'cellar', 'vault', 'cellar'));
-    const led = new HonestPlayer(t.session);
-    expect([await led.step(), await led.step()]).toEqual([true, true]);
-    expect(led.log.filter(l => l.startsWith('@'))).toEqual(['@t__cellar [out] Up to the yard',
-      '@t__yard [retreat] Down to the cellar']);
-    t.look();
+    const led: string[] = [];
+    for (let n = 0; n < 2; n++) {
+      led.push(Below.led(t)[0]!);
+      await t.perform(t.glance.acts[0]!.command!);
+    }
+    expect(led).toEqual(['Up to the yard', 'Down to the cellar']);
     expect(t.glance.need).toContain(out);
     expect(Below.led(t)).not.toContain('Up to the yard');
   });
