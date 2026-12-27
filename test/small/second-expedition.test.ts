@@ -46,8 +46,8 @@ describe('the second expedition', () => {
     expect(T.told(t)).toMatch(/'Here,' says Swein Pendle/);
     await go(t, 'oak_ud_c', 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green', 'oak_taproom');
     expect(T.told(t))
-      .toMatch(/'You are back, Wenna,' says Finnan\. 'Swein Pendle is still at the foot of the stair, then/);
-    expect(T.told(t)).toMatch(/Twenty coin if you bring him up/);
+      .toMatch(/'You are back, Wenna,' says Finnan\. 'Swein Pendle is still down there/);
+    expect(T.told(t)).toMatch(/Bring him up for twenty coin/);
     expect(T.told(t)).not.toMatch(/three days ago/);
     expect(T.aims(t)).toContain('Get Swein Pendle up, and bring him out.');
   });
