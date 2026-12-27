@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Pursuit } from '../../src/session/pursuit';
 import { Tiny } from '../support/tiny';
 
 // Where the rest of a site is gone to, led as one walk (SiteRest.way and AimStride, OR-11318): for a place in it
@@ -59,5 +60,126 @@ describe('the rest of a site', () => {
     }
     expect([t.where(), t.gold.map(a => a.label)]).toEqual(['t__store', []]);
     expect(t.glance.continuance?.said).not.toMatch(/Not yet seen|everywhere/);
+  });
+  // A lock whose twelve rods are rung by names nobody has told the company is no way to the rest of a site (OR-12554):
+  // in Tamaun the nearest room not yet seen was past one, and s4's mage went to it and back for forty presses, by every
+  // room about it, the vault the aim was in standing open beyond the stair she had come down by.
+  const rods = `
+  Place yard "the yard" is room outdoors.
+  Place halls "the old halls" is site.
+  ${[['ring', 'the ring'], ['stair', 'the stair foot'], ['gallery', 'the gallery'], ['lobby', 'the lobby'],
+    ['archive', 'the archive'], ['vault', 'the vault']]
+    .map(([id, name]) => `Place ${id} "${name}" is room within halls underground.`).join('\n  ')}
+  Passage way_in "the way in" is doorway between yard and ring.
+  Passage vault_door "the vault door" is doorway between ring and vault.
+  Passage steps "the steps" is path between ring and stair.
+  Passage arch "the arch" is path between stair and gallery.
+  Passage crack "the crack" is path between gallery and lobby.
+  Passage bronze "the bronze door" is doorway between lobby and archive.
+  Discovery names "The twelve names, in their order.".
+  Thing lock "the sounding lock" on bronze {
+    State shut blocking "Twelve rods stand in the frame.". State open "It stands open.".
+    Change ring_names "Ring the names in their order" from shut to open after learning names.
+  }
+  Relation found(group).
+  Objective bring when not found(party) toward halls "Bring him up out of {halls}.".
+  Company party "You" of 1 at yard.
+  Goal found(party).`;
+  const at = async (steps: string[], kyr = rods) => {
+    const t = (await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('bring');
+    for (const s of steps) { await t.perform(`go(t__${s})`); }
+    return t;
+  };
+  const below = ['way_in,t__ring', 'steps,t__stair', 'arch,t__gallery', 'crack,t__lobby'];
+  const all = ['way_in,t__ring', 'vault_door,t__vault', 'vault_door,t__ring', ...below.slice(1)];
+  it('is led to past no lock that wants words not yet learnt, another room of it open', async () => {
+    const t = await at(below), led = () => t.gold.map(a => a.label);
+    expect(led()).toEqual(['Push and pull at the sounding lock']);
+    await t.perform('push(t__lock)');
+    expect(led()).toEqual(['Listen at the bronze door']);
+    await t.perform('listen(t__lock)');
+    expect(led()).toEqual(['To the ring']);
+    await t.perform('go(t__crack,t__gallery)');
+    expect(led()).toEqual(['To the ring']);
+    await t.perform('travel:t__ring');
+    expect(led()).toEqual(['To the vault']);
+  });
+  it('is told to be past that lock, from every room of it, once nothing else of it is left', async () => {
+    const t = await at(all);
+    for (const act of ['push(t__lock)', 'listen(t__lock)']) { await t.perform(act); }
+    const said = [[t.gold.map(a => a.label), t.glance.continuance?.said]];
+    for (const s of ['crack,t__gallery', 'arch,t__stair', 'steps,t__ring']) {
+      await t.perform(`go(t__${s})`);
+      said.push([t.gold.map(a => a.label), t.glance.continuance?.said]);
+    }
+    expect(said).toEqual([[[], 'The sounding lock bars the way, and what opens it is still to be learnt.'],
+      ...Array.from({ length: 3 }, () =>
+        [[], 'The sounding lock still bars the way at the lobby, and what opens it is still to be learnt.'])]);
+  });
+  // Learnt, the way on is by it again.
+  it('is led to past that lock, once the company has learnt what opens it', async () => {
+    const t = await at(all, rods.replace('Company party', `Observe song at stair when been(party, lobby)
+    "Someone has scratched a counting rhyme here: twelve names in a ring." teaches names.
+  Company party`));
+    for (const act of ['push(t__lock)', 'listen(t__lock)', 'go(t__crack,t__gallery)']) { await t.perform(act); }
+    expect(t.gold).toEqual([]);
+    await t.perform('go(t__arch,t__stair)');
+    expect(t.gold.map(a => a.label)).toEqual(['To the lobby']);
+    await t.perform('travel:t__lobby');
+    expect(t.gold.map(a => a.label)).toEqual(['Ring the names in their order']);
+  });
+  // Nor is an adventure's way in from a wood, heard of, any of what is left of that wood (OR-12555): a wolf beyond her
+  // in the hollow her aim was for, s0's mage was led to the head of twenty-seven tracks out of the old woods, one after
+  // another, two days and nights. And the aim's own foe before her is said there to be beyond her, as it is from the
+  // next place on (OR-12556).
+  const woods = `Module region "The woods" {
+  Place green "the green" is room outdoors.
+  Place wood "the old woods" is site.
+  ${[['edge', "the wood's edge"], ['hollow', 'the wolf hollow'], ['ride', 'the old ride'], ['way_lull', 'the way to the Lull'],
+    ['way_tolt', 'the way to Tolt']].map(([id, name]) => `Place ${id} "${name}" is room within wood outdoors.`).join('\n  ')}
+  Passage path "the path" is path between green and edge.
+  Passage hollow_way "the hollow way" is path between edge and hollow.
+  Passage slope "the slope" is path between edge and ride.
+  Passage lull_track "a track" is path between edge and way_lull.
+  Passage tolt_track "a track" is path between ride and way_tolt.
+  ${['lull', 'tolt'].map(id => `Entity way_${id}_known: fact "A track goes to ${id}".
+  Initially Assert established(way_${id}_known). Initially Assert knows(party, way_${id}_known).`).join('\n  ')}
+  Person wolf "the wolf of the hollow" at hollow { Role "a wolf". Species wolf. Temperament territorial. Lair hollow. }
+  Objective wolves when able(wolf) toward hollow "Kill the hollow's wolf.".
+  Entity ewe: fact "Where the ewe lies". Objective ewes when not knows(party, ewe) toward wood "Find the ewe in the woods.".
+  Company party "You" of 1 at green.
+  Goal false.
+}`;
+  it('is none of the ways in to adventures that lie in it, and the foe there is said to be what the aim waits on', async () => {
+    const t = await Tiny.start(woods, { horizon: ['inhabitants', 'probing', 'belongings'],
+      party: [{ name: 'Sib', raceId: 'human', classId: 'mage' }] });
+    Pursuit.follow(t.campaign, 'region__wolves');
+    const read: unknown[] = [];
+    for (const s of ['path,region__edge', 'hollow_way,region__hollow', 'hollow_way,region__edge', 'slope,region__ride',
+      'slope,region__edge']) {
+      await t.perform(`go(region__${s})`);
+      read.push([t.gold.map(a => a.label), t.glance.continuance?.said]);
+    }
+    const first = 'beyond the company as it is; more hands, or more seasoning, first.';
+    const from = `Your aim waits: The wolf hollow: the wolf of the hollow is beyond it, and ${first}`;
+    const more = 'There is more of the old woods to be seen first.';
+    expect(read).toEqual([[['To the wolf hollow'], undefined],
+      [['To the wood\'s edge'], `The wolf of the hollow here is ${first} ${more}`], [['To the old ride'], `${from} ${more}`],
+      [[], from], [[], from]]);
+  });
+  it('nor of an aim to find something in the wood', async () => {
+    const t = await Tiny.start(woods, { horizon: ['inhabitants', 'probing', 'belongings'],
+      party: [{ name: 'Sib', raceId: 'human', classId: 'mage' }] });
+    Pursuit.follow(t.campaign, 'region__ewes');
+    const read: unknown[] = [];
+    for (const s of ['path,region__edge', 'slope,region__ride', 'slope,region__edge']) {
+      await t.perform(`go(region__${s})`);
+      read.push([t.glance.lead?.next, t.gold.map(a => a.label), t.glance.continuance?.said]);
+    }
+    const left = 'What is left of the old woods lies past more than the company can take as it stands: more hands, or more '
+      + 'seasoning, first.';
+    expect(read).toEqual([[['region__ride'], ['To the old ride'],
+      'Nothing here is known to hold what your aim waits on: the old woods is still to be explored.'],
+    [['region__ride'], [], left], [['region__hollow'], [], left]]);
   });
 });
