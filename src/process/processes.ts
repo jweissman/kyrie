@@ -81,11 +81,16 @@ export class Processes {
   // that she went down for the heart of the vein, and the country's aim is to bring it up).
   static taught(campaign: ProcessSource, aims: readonly Objective[], by: (rule: string) => boolean): Objective[] {
     const facts = new Set((campaign.module.rules ?? []).flatMap(r => r.teaches && by(r.id) ? [r.teaches] : []));
-    return aims.filter(o => {
-      let known = false;
-      ModuleWriter.conditionCalls(o.when, c => { known ||= c.name === 'knows' && facts.has(c.args[1]!); return c; });
-      return known;
-    });
+    return aims.filter(o => this.rests(o, fact => facts.has(fact)));
+  }
+  // Those of these aims held for knowing a thing, as the company does: heard of, and nothing taken on.
+  static heard(campaign: ProcessSource, aims: readonly Objective[], who: string): Objective[] {
+    return aims.filter(o => this.rests(o, fact => campaign.world.test(ModuleWriter.call('knows', who, fact))));
+  }
+  private static rests(aim: Objective, on: (fact: string) => boolean): boolean {
+    let known = false;
+    ModuleWriter.conditionCalls(aim.when, c => { known ||= c.name === 'knows' && on(c.args[1]!); return c; });
+    return known;
   }
   // Where whoever goes along to be taken home lives, who knows the way: a shepherd's son untied in the hobs' pens had
   // gone with a company twenty acts, its map open, and no page said where to set out for (OR-11106).

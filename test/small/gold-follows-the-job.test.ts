@@ -32,6 +32,10 @@ const town = `
     Requires able(actor) and at(actor, site) and at(actor, store) and given(actor) and not cleared(actor).
     On success { Assert cleared(actor). }
   }
+  Entity stone_story: fact "a stone in the old halls". Relation raised(group).
+  Topic old_halls_rumour with holgar "Ask Holgar what is in the old halls" when not knows(actor, stone_story) once {
+    Says "'A stone that hums,' says Holgar.". On discuss { Assert knows(actor, stone_story). } }
+  Objective old_halls_bring when knows(party, stone_story) and not raised(party) toward store "Bring up the stone.".
   Objective living when wages(party) < 20 toward shop "Earn your living at the salt-house.".
   Objective rats_job_aim when given(party) and not cleared(party) toward store "Clear the rats out of the corn-store.".
   Objective mill when heard(party) toward yard "Look into the light at the mill.".
@@ -63,6 +67,15 @@ describe('a job taken up', () => {
     const t = await start(), c = t.campaign;
     Pursuit.follow(t.campaign, 'standing__living'); t.look();
     await t.play('Talk to Holgar', 'for news');
+    expect(Undertakings.followed(c)?.id).toBe('standing__living');
+  }, 30000);
+  // Asked in passing, and the gold went off the aim followed (careful-reader-v3-13, P73; OR-12768): the two ids are
+  // alike, as a job's are, but nothing was taken on.
+  it('is not a rumour told alone either, whatever its id: that is held, and offered to be followed', async () => {
+    const t = await start(), c = t.campaign;
+    Pursuit.follow(t.campaign, 'standing__living'); t.look();
+    await t.play('Talk to Holgar', 'what is in the old halls');
+    expect(Undertakings.held(c).map(o => o.id)).toContain('standing__old_halls_bring');
     expect(Undertakings.followed(c)?.id).toBe('standing__living');
   }, 30000);
   it('can be set aside for any aim held, by the Follow rows of the company\'s menu', async () => {

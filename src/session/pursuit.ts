@@ -57,7 +57,9 @@ export class Pursuit {
     // is the errand the life itself sets (its standing's or its origin's: Earn your living, Bran's sale), which waits
     // in the background of every job. Edith, following "Earn your living", took the corn-store's rats from Holgar, and
     // every step of the job was "another aim", the gold leading back to the salt-house. Never a rumour a question let
-    // fall (Gesk at the windlass had told of the road-wood's writing, and the gold had gone off the sea-gate: CL-33);
+    // fall (Gesk at the windlass had told of the road-wood's writing, and the gold had gone off the sea-gate: CL-33),
+    // whatever its id, where the aim is held for knowing a thing alone (OR-12768: a storekeeper asked of the old halls
+    // had told of a stone in them, and the gold went off the wager, which nobody had chosen);
     // nor over a story's aim the player follows (a lead, an opening's drama: the monk following Captain Morrow, asked
     // for work at Finnan's, had gone round between the stair and the stones), which the Follow rows turn from.
     // A contested opening let go of (the mill's yard left behind, OR-9648): its drama had been followed unchosen
@@ -68,7 +70,8 @@ export class Pursuit {
       && !ContestedOpening.holds(campaign) && ContestedOpening.began(campaign)
       ? arisen.find(o => Undertakings.background(o)) : undefined;
     if (own) { current.following = { id: own.id, chosen: true }; return; }
-    const job = asked && arisen.length === 1 && Undertakings.part(arisen[0]!.id, asked) ? arisen[0] : undefined;
+    const taken = arisen.length === 1 && !Processes.heard(campaign, arisen, campaign.playerActor ?? 'party').length;
+    const job = asked && taken && Undertakings.part(arisen[0]!.id, asked) ? arisen[0] : undefined;
     const errand = followed && then.find(o => o.id === followed);
     if (job && errand && !gone.includes(errand.id) && Undertakings.background(errand)) {
       Pursuit.follow(campaign, job.id);

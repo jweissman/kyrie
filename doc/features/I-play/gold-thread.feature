@@ -981,6 +981,18 @@ Feature: Aims and the gold thread
       home, and a page come back to with nothing gained and no reason given fails the spec
     When: M22-beta, Game
 
+  @OR-12768 @P2 @defect
+  Scenario: A rumour a question let fall never takes the gold off the aim being followed
+    Wanted: A question asked in passing made "Bring the tuning-stone up…" the aim followed, over the one the reader was
+      walking for. OR-7985 rules that a job taken up is followed, "never a rumour a question let fall"; a rumour was known
+      from a job by the likeness of its id to the aim's, and this one's was like | careful-reader-v3-13, P73, 27 December
+    Spec: test/small/gold-follows-the-job.test.ts
+    In: a job taken up
+    Test: is not a rumour told alone either, whatever its id: that is held, and offered to be followed
+    Status: closed (27 Dec, cold13-1227): an aim that is held for having heard of a thing, and for nothing said or done
+      besides, is a rumour whatever its id: it is told as another aim, with the row to follow it
+    When: M22-beta, Game
+
   Scenario: A bed a keeper has promised is led to at nightfall, offered by them, and costs what was said
     Spec: test/promises-played.test.ts
     Test: is led to at nightfall, offered by them and costs what was said
