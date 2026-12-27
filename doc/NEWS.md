@@ -5,7 +5,7 @@ sprint, and the large initiatives, each in a few lines. `scripts/support status`
 from the tree. What is true of the product is [STATUS.md](STATUS.md); what is ruled is
 [DECISIONS.md](DECISIONS.md).*
 
-**As of 26 December 2026.**
+**As of 27 December 2026.**
 
 ## The mission: M22 beta, being closed out
 
@@ -202,6 +202,13 @@ unchanged: would a player willingly make a fifth expedition?
   OR-12188).
 - **An aim that leads no further** gives way to another in hand: past the march, where the dragon's aim ends for now, a
   led warrior had been told for forty pages of a hundred that nothing there bore on it, and is told so once (OR-12237).
+- **Coming home is answered further:** what is said to a company as it comes in can be asked after from the page, a letter
+  delivered and a ruin left half seen are spoken of, a rescue below is not set aside for an errand out by the same
+  stair, and the Company's hand comes along at the first asking (OR-12175 to OR-12189).
+- **Plain words where the plot is:** 126 lines of the Mint, the board and the town say who did what and what an act does,
+  where a reader had to guess (OR-12142 to OR-12148).
+- **A press made while the page works ahead** waits for less of it: what is taken up, read ahead, reckoned and kept each
+  goes by short turns, and the longest of them after a way is about 90 ms where it was 130 to 150 (OR-9363).
 - **The register read down:** of 544 live defects 349 were left, each set against the tree and ranked by the causes they
   share (DR-466).
 
