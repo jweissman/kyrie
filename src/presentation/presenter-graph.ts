@@ -87,8 +87,11 @@ export class PresenterNode<A, T> {
     return KeptReading.holds(world, entry.kept!) && ObservationText.held(world, entry.asked)
       && entry.deps.every(d => d.node.current(world, d.args as never).version === d.version);
   }
-  // Everything an entry read, noted in the reading under way: its own reads and those of every node under it.
+  // Everything an entry read, noted in the reading under way: its own reads and those of every node under it. Once in
+  // each reading, by when it was last checked, which is another for another world: a screen asks one search some fifty
+  // times, and each ask had gone through every node under it to note again what was noted (OR-12621).
   private noted(world: World, entry: Entry<A, T>): void {
+    if (entry.checked?.deref() === world && !WorldReads.fresh(entry.checked)) { return; }
     if (!entry.kept) { WorldReads.all(); return; }
     WorldReads.note(entry.kept.reads, entry.kept.picks);
     ObservationText.held(world, entry.asked);

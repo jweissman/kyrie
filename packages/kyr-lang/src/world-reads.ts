@@ -10,7 +10,7 @@
 // one fact or value of this key (picks). A name written since is then no matter where nothing written of it is among
 // what was picked (see KeptReading): a word with someone writes what the company knows, and a schema that asked only
 // whether it knows one thing (or a way only whether its secret is known) need not be read again.
-interface Open { names: Set<string>; picks: Map<string, Set<string>>; noted?: Set<readonly string[]> }
+interface Open { names: Set<string>; picks: Map<string, Set<string>>; noted?: Set<object> }
 export type Picks = ReadonlyMap<string, ReadonlySet<string>>;
 export class WorldReads {
   private static readonly open: Open[] = [];
@@ -43,14 +43,22 @@ export class WorldReads {
   static get depth(): number { return this.open.length; }
   // Everything asked of at once.
   static all(): void { this.saw(this.every); }
+  // Whether the reading under way has yet to be told of this, and it is told now: false where none is under way, for
+  // there is no one to tell. A reader that notes many readings, one under another, asks it of them all at once, by
+  // something of theirs that is another as soon as they are (OR-12621).
+  static fresh(of: object): boolean {
+    const reading = this.open[this.open.length - 1];
+    if (!reading || reading.noted?.has(of)) { return false; }
+    (reading.noted ??= new Set()).add(of);
+    return true;
+  }
   // Names read by a reading kept and used again (see the head), and what of them it picked. Noted once in each reading
   // under way, however often it is used again there (a screen plans a journey to every place it offers, each over the
   // one search kept for the world, whose reads are the country's ways: noted afresh each time, they were most of the
   // journeys' time).
   static note(names: readonly string[], picks?: Picks): void {
-    const reading = this.open[this.open.length - 1];
-    if (!reading || reading.noted?.has(names)) { return; }
-    (reading.noted ??= new Set()).add(names);
+    if (!this.fresh(names)) { return; }
+    const reading = this.open[this.open.length - 1]!;
     for (const name of names) {
       const picked = picks?.get(name);
       if (!picked) { reading.names.add(name); continue; }
