@@ -23,6 +23,9 @@ export interface Cut { said: string; rest?: string }
 // things. A turn is cut between sentences, never within one: its first sentence is always said, however much it
 // carries (the prose census's run-ons are the remedy for that one: scripts/speech-census.ts). What is left is the
 // company's to ask for ("Ask Rudd to go on": the question's row, SpeechOwed), and is said by the same bounds again.
+// Nor is a turn an echo alone, or a word: a short question a speech opens on ("‘Willow?’", asked where willow grows;
+// "‘Would you?’") goes with the sentence after it, whatever that one carries (OR-12509: the second outings of 27
+// December had three answers that were the question back, and the answer to be asked for again).
 // Nothing said is lost. Only what is said is counted as things: the narration between the marks ("says Finnan, and
 // looks at your boots") goes with the turn it follows, and is counted among its lines. One rule for every client,
 // said by the engine (Narrator's exchange).
@@ -34,22 +37,28 @@ export class SpeechTurns {
   static cut(text: string, room = SpeechTurns.things): Cut {
     const { line, src } = this.read(text), spans = this.spans(line);
     if (!spans.some(s => s.quoted)) { return this.plain(src, room); }
-    let said = 0, after = 0;
+    let said = 0, after = 0, count = 0, echo = false;
     for (const s of spans.filter(x => x.quoted)) {
       const parts = Sentences.split(src.slice(s.from + 1, s.to).trim());
       const open = src.charAt(s.from);
       for (let k = 0; k < parts.length; k++) {
         const things = SpeechMeasure.said(parts[k]!);
-        if (said && SpeechMeasure.over(said + things, this.upto(src, s, parts, k + 1), room)) {
+        const whole = !said || (echo && count === 1);
+        if (!whole && SpeechMeasure.over(said + things, this.upto(src, s, parts, k + 1), room)) {
           const at = this.before(src, after, s.from);
           return k === 0 ? this.parted(src, src.slice(0, at), src.slice(at))
             : this.parted(src, this.upto(src, s, parts, k), `${open}${parts.slice(k).join(' ')}${src.slice(s.to)}`);
         }
-        said += things;
+        echo ||= !count && this.echoes(parts[k]!);
+        said += things; count++;
       }
       after = s.to + 1;
     }
     return { said: text };
+  }
+  // A question short enough to be somebody's own back to them, or a word or two ("‘Father,’ she says.").
+  private static echoes(sentence: string): boolean {
+    return (sentence.endsWith('?') && SpeechMeasure.drawn(sentence) < 3) || sentence.split(/\s+/).length < 3;
   }
   // Where a turn ends before the words at `from`: there, or, where the narration since the last words is a sentence of
   // its own that introduces them ("Then, quieter:", "He looks at you, and says:"), before that narration, which goes
@@ -159,7 +168,9 @@ export class SpeechTurns {
   // Whether a turn is past the bounds: more than three things said, or more than five lines drawn up to its last
   // words said (the narration after them goes with the turn, as it is cut).
   static over(turn: string): boolean {
-    const line = Typography.curl(turn), last = this.spans(line).filter(s => s.quoted).at(-1);
+    const line = Typography.curl(turn), quoted = this.spans(line).filter(s => s.quoted), last = quoted.at(-1);
+    const parts = quoted.flatMap(s => Sentences.split(line.slice(s.from + 1, s.to).trim()));
+    if (parts.length === 2 && this.echoes(parts[0]!)) { return false; }
     return SpeechMeasure.over(this.said(turn), last ? line.slice(0, last.to + 1) : line);
   }
   // Cut between the two halves of a sentence somebody says ("‘For seven and a bear,’ says Eamon, ‘and the bear eats for

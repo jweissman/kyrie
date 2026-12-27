@@ -215,3 +215,12 @@ describe('how the aim followed goes on', () => {
     expect(t.glance.continuance?.kind).toBe('frontier');
   });
 });
+describe('the frontier of a site whose name is of many', () => {
+  // "The old stones above Glenwatch is still to be explored" (the second outings, 27 December, OR-12512).
+  it('is said of them', async () => {
+    const stones = hold(debt).replace('"the hold"', '"the old stones above Holm"');
+    const t = await Tiny.start(stones, { horizon: ['probing', 'inhabitants'] });
+    await t.follow('debt').play('To the hall');
+    expect(t.glance.continuance?.said).toEndWith('the old stones above Holm are still to be explored.');
+  });
+});

@@ -1,6 +1,7 @@
 import type { Battle } from './battle';
 import type { Fighter } from './model';
 import type { ItemCatalog } from './item-catalog';
+import { Counted } from './counted';
 import { Summoning } from './summoning';
 import { SettingPort, type SettingTelegraphs } from './ports/setting-port';
 
@@ -97,7 +98,8 @@ export class Telegraph {
     const { foe, ability, target, called } = at, who = called(foe), whom = called(target);
     const person = !Telegraph.book.type(foe.raceId), weapon = foe.equipment?.weapon?.name?.toLowerCase() ?? 'fist';
     const a = /^[aeiou]/.test(weapon) ? 'an' : 'a';
-    return line.replaceAll('{Who}', Telegraph.upper(who)).replaceAll('{who}', who)
+    return line.replaceAll("{Who}'s", Telegraph.upper(Counted.whose(who)))
+      .replaceAll('{Who}', Telegraph.upper(who)).replaceAll('{who}', who)
       .replaceAll('{at}', target.id === foe.id ? '' : ` at ${whom}`).replaceAll('{whom}', whom)
       .replaceAll('{its}', person ? 'their' : 'its').replaceAll('{a weapon}', `${a} ${weapon}`)
       .replaceAll('{weapon}', weapon).replaceAll('{ability}', ability.name.toLowerCase());

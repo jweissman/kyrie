@@ -63,7 +63,7 @@
       "called": "the humming thing",
       "_literary": "An enchanted thing is told as what it seems, an ordinary thing that hums, until it is understood: its \"something\" and \"whatever\" are what the company does not yet know.",
       "sign": "Something stands in the way that has no business there: an ordinary-looking thing that hums when you come near it.",
-      "seen": "It is a trap. It stands exactly where anyone going through must knock against it, and a knock sets it off. A pole would do it as well as a passing hip.",
+      "seen": "The humming thing is a trap. It stands exactly where anyone going through must knock against it, and a knock sets it off. A pole would do it as well as a passing hip.",
       "ways": [
         { "id": "spring", "label": "Knock it over with the pole, from well back", "needing": "pole", "to": "drawn" },
         { "id": "unsay", "label": "Say the quieting words over it", "needing": "lore", "to": "made_safe" },

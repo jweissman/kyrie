@@ -1281,7 +1281,7 @@
     "test/small/aim-below-gilded.test.ts": 900,
     "test/small/aim-by-known-ways.test.ts": 900,
     "test/small/aim-continuity.test.ts": 1135,
-    "test/small/aim-holding.test.ts": 1300,
+    "test/small/aim-holding.test.ts": 1650,
     "test/small/aim-lead.test.ts": 1292,
     "test/small/aim-reasons.test.ts": 2100,
     "test/small/aim-row-act.test.ts": 1392,
@@ -2233,7 +2233,7 @@
     "test/small/town-natures.test.ts": 1302,
     "test/small/town-roles-matter.test.ts": 212,
     "test/small/town-shapes-drawn.test.ts": 1300,
-    "test/small/town-standing.test.ts": 6313,
+    "test/small/town-standing.test.ts": 7000,
     "test/small/town-stands-for-its-rooms.test.ts": 732,
     "test/small/trace-kept-steps.test.ts": 398,
     "test/small/traces-verdict.test.ts": 864,
@@ -3021,6 +3021,8 @@
     "test/small/home-told.test.ts": 2900,
     "test/small/something-new.test.ts": 2957,
     "test/small/no-climb-out.test.ts": 2300,
-    "test/small/aims-by-turns.test.ts": 3700
+    "test/small/aims-by-turns.test.ts": 3700,
+    "test/small/errand-met-by-talk.test.ts": 1400,
+    "test/small/second-outing-words.test.ts": 600
   }
 }

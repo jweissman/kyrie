@@ -22,7 +22,8 @@ export class DeepGuarded {
   // A cache, as the hundred starts' census reads one (scripts/quantity/dungeon.ts, QuantityDungeon.cache: a day's
   // rations and a light several times over, in what a dealer pays for things of worth).
   static readonly cache = 25;
-  static readonly said = 'The stones they kept are there for the taking.';
+  // Of one snake as of a band (OR-12512).
+  static readonly said = 'The stones that were kept here can be taken now.';
   // The boss of a level: the leader who holds its gate, else the band drawn there that is strongest, or none where none
   // is drawn.
   static boss(contents: readonly DeepContent[], level: number): DeepContent | undefined {

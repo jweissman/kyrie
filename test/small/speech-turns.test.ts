@@ -70,6 +70,17 @@ describe('speech in turns', () => {
     expect(SpeechTurns.turns(line)).toEqual(['‘Four nights’ bed and board for seven and a bear,’ says Eamon.',
       '‘And the bear eats for three. Eight coin. They had it, too.’', '‘The whole town went to see them.’']);
   });
+  // "‘The cisterns at the old cisterns under the beeches?’" was all an innkeeper said of them until asked to go on
+  // (the second outings, 27 December, OR-12509).
+  it('is never the question back alone, nor a word', () => {
+    const long = 'The old folk held the springs in there, they say, behind gates of bronze, and you can hear the water running under the hill on a still night, '
+      + 'and the frogs, and the bell.';
+    const [first, ...rest] = SpeechTurns.turns(`‘The cisterns? ${long} Nobody goes past the first stair.’`);
+    expect([first, rest]).toEqual([`‘The cisterns? ${long}’`, ['‘Nobody goes past the first stair.’']]);
+    expect(SpeechTurns.turns(`‘Willow?’ says Roger. ‘${long}’`)).toEqual([`‘Willow?’ says Roger. ‘${long}’`]);
+    expect(SpeechTurns.turns(`‘Father,’ says Kezia. ‘${long}’`)).toEqual([`‘Father,’ says Kezia. ‘${long}’`]);
+    expect(SpeechTurns.over(first!)).toBe(false);
+  });
   it('says every first-hour speech in turns within the bounds, every word of it once', () => {
     const all = SpeechCorpus.lines(true).map(l => l.text);
     expect(all.length).toBeGreaterThan(900);

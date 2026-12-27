@@ -18,10 +18,14 @@ export class Counted {
   // A name whose head word, before any preposition, is plural ("the rats under the corn-store", "the hounds", "the
   // barrow-dead").
   static several(name: string): boolean {
-    const head = name.toLowerCase().split(/\s+(?:under|in|of|at|from|by|on|beneath|behind|near)\s+/)[0]!
-      .split(/\s+/).at(-1)?.split('-').at(-1) ?? '';
+    const head = name.toLowerCase().split(this.where)[0]!.split(/\s+/).at(-1)?.split('-').at(-1) ?? '';
     return /[^su]s$/.test(head) || ['men', 'folk', 'people', 'mice', 'geese', 'children', 'dead'].includes(head);
   }
+  private static readonly where =
+    /\s+(?:under|in|of|at|from|by|on|beneath|behind|near|above|below|over|beside|outside)\s+/;
+  // Whose a thing is: "Naivara's", "the wolves'", "the thing in the pipes'" (it had been "the pipes's wound":
+  // OR-12512).
+  static whose(name: string): string { return `${name}${/^the /i.test(name) && /[^siuo]s$/.test(name) ? '\'' : '\'s'}`; }
   static readonly irregular: Record<string, string> = { thief: 'thieves', wolf: 'wolves', elf: 'elves',
     dwarf: 'dwarves', knife: 'knives', loaf: 'loaves', leaf: 'leaves', sheaf: 'sheaves', half: 'halves',
     wife: 'wives', life: 'lives', shelf: 'shelves', calf: 'calves', scarf: 'scarves', man: 'men', woman: 'women' };

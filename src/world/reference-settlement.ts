@@ -163,7 +163,8 @@ export class ReferenceSettlement {
       SettlementWriter.observe(`${t}_day`, `${t}_green`, { aspect: 'fixture', when: 'not dark()',
         text: [SettlementScenes.green(region, i, cult.name), this.archetype(region).words.green].filter(Boolean).join(' '), teaches: `${t}_why` }),
       SettlementWriter.observe(`${t}_night`, `${t}_green`, { aspect: 'fixture', when: 'dark()',
-        text: SettlementScenes.night(region, i) }),
+        // It keeps no inn, as the first page says: a lamp had burned over the Howling Eagle's door (OR-12504).
+        text: `${s.name} is shuttered for the night. A lamp burns in ${this.house(s)}.` }),
       ModuleSource.entity(this.placed, `${t}_why`, 'fact', `${f.why} ${this.oldest(region, s)}`.trim()),
       ...RegionFaith.lines(s, cult, `${t}_shrine`),
       // A path to companionship with the town's people, proved on its shrine's keeper (OR-2520).
