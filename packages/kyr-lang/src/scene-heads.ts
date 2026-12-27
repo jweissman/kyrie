@@ -77,8 +77,8 @@ export class SceneHeads {
     }
     return text;
   }
-  // A line's guards: `when …`, `once`, `once only`, `as <aspect>`, `by <sense>`, `grave: <words>`, and `id <name>` (what
-  // a choice is called where something else names it: another module, a spec).
+  // A line's guards: `when …`, `once`, `once only`, `as <aspect>`, `by <sense>`, `grave: <words>`, and `id <name>`
+  // (what a choice is called where something else names it: another module, a spec).
   static guards(guards: readonly string[], head: Head, file: string, line: number): Head {
     const out: Head = { ...head, when: [...head.when], after: [...head.after] };
     for (const g of guards) {

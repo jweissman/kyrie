@@ -62,7 +62,8 @@ export class SpecPlay {
       case 'coin': j.coin(step.amount); return;
       case 'mark': this.marks.set(SpecPlay.key(step), this.measure(step)); return;
       case 'given':
-        if (step.value === undefined) { j.assert(step.name, ...step.args); } else { j.set(step.name, step.value, ...step.args); }
+        if (step.value === undefined) { j.assert(step.name, ...step.args); return; }
+        j.set(step.name, step.value, ...step.args);
         return;
       case 'put': SpecPlay.put(j, step.who, step.place); return;
       case 'give': j.give(step.item, step.to); return;

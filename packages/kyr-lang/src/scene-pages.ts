@@ -180,8 +180,9 @@ export class ScenePages {
     // Done once where the choice says so; where the page does, its predicament taken holds it (taken).
     this.emit(actor, choice.line, SceneValues.action({ id, label: choice.label, once: h.once && !head.once, site: true,
       requires, parts: [...new Set([...o.acts.parts, ...o.worse.parts])],
-      success: o.success, failure: o.failure, ...h.with ? { speaker: h.with } : {}, ...h.grave ? { grave: h.grave } : {},
-      ...o.told.text ? { result: o.told.text } : {}, ...o.failed.text ? { otherwise: o.failed.text } : {},
+      success: o.success, failure: o.failure, ...h.with ? { speaker: h.with } : {},
+      ...h.grave ? { grave: h.grave } : {}, ...o.told.text ? { result: o.told.text } : {},
+      ...o.failed.text ? { otherwise: o.failed.text } : {},
       ...won && o.failures ? { values: { success: won, failure: o.failures } } : {} }));
   }
   // The manners of a line only heard: from beyond a wall, a grate, a floor, out of sight.
@@ -240,7 +241,8 @@ export class ScenePages {
       this.emit(at, choice.line, SceneValues.topic({ id, with: withWho, label: choice.label,
         when, says: o.told.text || choice.label, discuss: o.success, resolve,
         ...o.changes ? { success: o.changes } : {}, ...h.once || q.asks ? { once: true } : {},
-        ...h.only ? { only: true } : {}, ...h.grave ? { grave: h.grave } : {}, ...q.answers ? { answers: q.answers } : {},
+        ...h.only ? { only: true } : {}, ...h.grave ? { grave: h.grave } : {},
+        ...q.answers ? { answers: q.answers } : {},
         ...o.failed.text ? { otherwise: o.failed.text } : {} }));
     }
   }

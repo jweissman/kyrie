@@ -132,8 +132,9 @@ Kyr <: KyrEffect {
   //   Given befell(ash_count_begun). Put party at cellar_arcade.
   // And a measure made so, a die the world draws among them, so that a spec says which way it fell:
   //   Given measure weather() = 1.
-  SpecGiven = "Given" "measure" SpecMeasured ("==" | "=") SpecFigure "." -- measure
+  SpecGiven = "Given" SpecMade "." -- measure
             | "Given" Call "." -- fact
+  SpecMade = "measure" SpecMeasured ("==" | "=") SpecFigure
   SpecPut = "Put" ident SpecWhere "."
   SpecWhere = "at" ident
   SpecGive = "Give" ident SpecWhom "."
