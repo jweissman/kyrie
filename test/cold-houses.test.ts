@@ -85,11 +85,12 @@ describe('a house that is cold to what somebody is', () => {
     expect([!!Cold.row(poor, 'pay_last('), !!Cold.row(poor, 'carry_water(')]).toEqual([false, true]);
   });
   // The page had led a warrior in from the green for a bed nine times over, where no bed is let to a warrior, and out
-  // again (OR-11777): what brings the keeper round is the step to it, first what their own calling notices there.
+  // again (OR-11777): what brings the keeper round is the step to it, first what their own calling notices there. (The
+  // act names the keeper first since OR-12765, as its row does: "Tell Finnan the lock has been picked at".)
   it('is led to for a bed by what brings its keeper round, and is let alone where nothing would', async () => {
     const t = await Cold.at('innkeeper', 'guardian', { more: 'Initially Assert weary(party).' });
     const lead = () => t.look().glance.acts[0]!;
-    expect([lead().label, lead().for]).toEqual(['Talk to Finnan about a bed', 'show_wrong(eye_lock,t__finnan)']);
+    expect([lead().label, lead().for]).toEqual(['Talk to Finnan about a bed', 'show_wrong(t__finnan,eye_lock)']);
     await t.perform(Cold.row(t, 'show_wrong(')!);
     expect([lead().label, lead().for]).toEqual(['Talk to Finnan about a bed', expect.stringMatching(/^take_lodging/)]);
     const payable = async (classId: string, more = '') => CompanyLodging.payable((await Cold.at('innkeeper', 'guardian',
