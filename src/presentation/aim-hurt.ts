@@ -42,14 +42,32 @@ export class AimHurt {
     // One's own bed is the same: come home to it at six of fourteen, s0's warrior was led out of it again, twice over.
     const host = open.find(c => c.leaves?.night || c.does === 'sleep_own_room');
     const home = !into || screen.path.some(p => p.kind === 'site') || at.world.braces;
+    const tended = host ? undefined : this.tended(actor, screen, open);
+    if (tended) {
+      return { acts: this.first(tended, at.acts), continuance: { kind: 'gilded', witness: tended.choice,
+        said: said.replace(/\brest(?= before| first)/, 'see to it'), need: true } };
+    }
     const rest = host ? CompanyLodging.letting(host) : home || !into.visited
       ? open.find(c => CompanyLodging.mends(c) && !screen.people?.some(p => Marks.threat(p))) ?? open.find(c => c.whys.includes('night'))
         ?? (home ? bed() : undefined)
       : undefined;
     if (!rest || rest.choice === gold?.choice) { return undefined; }
-    const others = AimBesides.of(at.acts).filter(a => a.choice !== rest.choice);
-    return { acts: Promotion.continued([Promotion.gild(rest), ...others].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: rest.choice, said, need: true } };
+    return { acts: this.first(rest, at.acts), continuance: { kind: 'gilded', witness: rest.choice, said, need: true } };
+  }
+  private static first(step: Candidate, acts: Promoted[]): Promoted[] {
+    const others = AimBesides.of(acts).filter(a => a.choice !== step.choice);
+    return Promotion.continued([Promotion.gild(step), ...others].slice(0, Promotion.all));
+  }
+  // What would mend them here and now, a spell of somebody's or a thing carried (Tending), before any walk to a bed:
+  // pufopude's warrior, at five of twelve in the gate-hall, was led out of the workings, down the ride and to the
+  // shrine's pallet, eight pages, with "Let Tolman tend you: cast Cure Light Wounds" the third of her rows at each of
+  // them (OR-12445). Never beside a danger, which will not wait for it.
+  static tended(actor: string | undefined, screen: Pick<Screen, 'party'> & Partial<Pick<Screen, 'people'>>,
+    cands: readonly Candidate[]): Candidate | undefined {
+    const me = this.me(actor, screen), low = this.low(actor, screen), who = low === true || !low ? me
+      : screen.party.find(m => m.name.split(', ')[0] === low);
+    return screen.people?.some(p => Marks.threat(p)) ? undefined
+      : cands.find(c => c.kind === 'tend' && !c.barred && !c.held && c.choice === `mend:${who?.id}`);
   }
   private static hurt(actor: string | undefined, screen: Pick<Screen, 'party'>, world: Pick<AimStand, 'braces'>):
     string | undefined {

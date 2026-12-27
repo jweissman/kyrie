@@ -38,7 +38,7 @@ export class FoeIntents {
         : FoeIntents.one(foe, ability, target, { catalog: battle.catalog, name });
       // And how much more breaks what it gathers, by one blow of the company's or several (HeavyBlow.need).
       out.push([line, felled ? `That could bring ${whom} down.` : '', foe.windup
-        ? `Hurt for ${HeavyBlow.need(foe)}, ${name(foe)} loses it.` : ''].filter(Boolean).join(' '));
+        ? `Hurt ${name(foe)} for ${HeavyBlow.need(foe)} or more, and it comes to nothing.` : ''].filter(Boolean).join(' '));
     }
     for (const [id, foes] of plain) {
       const target = state.combatants.find(f => f.id === id)!, whom = name(target), [one] = foes;

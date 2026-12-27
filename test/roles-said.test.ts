@@ -10,6 +10,10 @@ describe('a role said after a name', () => {
     expect(Narrator.who({ name: 'Cyril, pilgrim' })).toBe('Cyril, a pilgrim');
     // One that says where they are from takes no article (the Lull's 6: "an of the Old Shift").
     expect(Narrator.who({ name: 'Teg, of the Old Shift' })).toBe('Teg, of the Old Shift');
+    // "Elswith, a come down after a brother who went below, is here" (pufopude's ledge, OR-12447).
+    expect(Narrator.who({ name: 'Elswith, come down after a brother who went below' }))
+      .toBe('Elswith, come down after a brother who went below');
+    expect(Narrator.who({ name: 'Edda, hired for the winter by the ring' })).toBe('Edda, hired for the winter by the ring');
     expect(Narrator.who({ name: 'Ida, apothecary' })).toBe('Ida, an apothecary');
     expect(Narrator.who({ name: "Silas Kemble, Master Harker's clerk, thin and ink-stained" }))
       .toBe("Silas Kemble, Master Harker's clerk, thin and ink-stained");

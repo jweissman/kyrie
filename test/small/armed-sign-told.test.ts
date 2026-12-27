@@ -24,7 +24,7 @@ const works = (state: 'set' | 'sprung') => `
 const told = async (state: 'set' | 'sprung') => {
   const t = await Tiny.start(works(state), { horizon: ['conflict', 'probing', 'inhabitants'] });
   const { glanced, glance } = (await t.perform('go(t__way_in,t__shaft)')).leaf;
-  return { page: glanced!.situation.join(' '), held: glanced!.held.join(' '), terminal: glance!.contents?.text ?? '' };
+  return { page: glanced!.situation.join(' '), held: glanced!.held.join(' '), terminal: glance!.sight?.text ?? '' };
 };
 
 describe('a trap the company can see', () => {

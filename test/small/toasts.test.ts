@@ -135,6 +135,14 @@ describe('what an act came to', () => {
         'parted:bryn: Bryn left the company',
         'check:0:1:persuasion: Haggle with Ama: made, persuasion 22 against 13']);
   });
+  // A coin for a pallet at the shrine, and what a friend gave in the morning: "−1 coin for a dagger" (OR-12446).
+  it('never says a bed\'s coin was paid for what the night brought besides', () => {
+    const night = [{ kind: 'spent', of: 'gold', name: 'coin', quantity: 1, left: 5, ...engine },
+      { kind: 'acquired', item: 'tooth', name: 'a dagger', by: 'tam', owner: 'Tam', ...engine }] as ActConsequence[];
+    const slept = part(night, { action: 'take_lodging(party,hadrian,pallet,shrine)' } as Partial<CampaignEvent>);
+    expect(of(slept)).toEqual(['coin: −1 coin (5 now)', 'thing:acquired: Got a dagger']);
+    expect(of(part(night))).toEqual(['coin: −1 coin for a dagger']);
+  });
   // "Insight 14 against 4, missed", of no contest named (the owner, 25 December).
   it('is no roll that nothing says the act of, and is another\'s by their name', () => {
     const check = (actor: string) => part([], { combat: [{ type: 'check', turn: 0, actor, skill: 'insight', rolled: 14,

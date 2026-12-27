@@ -132,10 +132,13 @@ export class SceneBudget {
   // First, since the first is told whatever, what somebody there says that gives the company something to take up
   // (noted: an aim it is offered): "'Here,' says Payn Sallow, from a niche in the wall. 'My leg is broken'" had been
   // held behind the ground scuffed on the way on, and the page asked him along, of whom it had told nothing (OR-12441).
+  // After the act's own words, which say what was done (the climb out past Kell).
   private static first(lines: readonly ExchangeLine[], noted?: readonly Note[]): readonly ExchangeLine[] {
     if (!noted?.some(n => n.kind === 'offered')) { return lines; }
-    const calls = new Set(lines.filter(l => l.kind === 'speech' && !!l.source?.startsWith('rule:')));
-    return [...calls, ...lines.filter(l => !calls.has(l))];
+    return lines.toSorted((a, b) => this.rank(a) - this.rank(b));
+  }
+  private static rank(l: ExchangeLine): number {
+    return l.source?.startsWith('act:') ? 0 : l.kind === 'speech' && l.source?.startsWith('rule:') ? 1 : 2;
   }
   // How many sentences what came of coming here has told, for the glance's own lines to give way to
   // (GlanceLines.within).
