@@ -29,8 +29,13 @@ export class WaysShown {
       const goes = (r: { id: string; command?: string }) => r.id.startsWith(e.id)
         || e.acts.some(a => a.command === r.command);
       return !page.rows.some(goes)
-        && !(turned.some(goes) && more!.note!.includes(e.destination.name.replace(/^the /, '')));
+        && !turned.some(r => goes(r) && this.names(more!.note!, e.destination.name, r.label));
     }).map(e => e.destination.name);
+  }
+  // Named by the place it comes to, or in its row's own words, as the page has it there ("Into the barrow under the
+  // beeches by the way in", which comes to the forecourt).
+  private static names(note: string, place: string, row: string): boolean {
+    return note.includes(place.replace(/^the /, '')) || note.split(', ').includes(row.replace(/^To /, '').split(' — ')[0]!);
   }
   private static turned(at: { screen: Screen; leaf: Leaf }, by: Choice, further: boolean): Choice[] {
     const { rows } = this.page(at, Number(by.command!.replace('focus:page:', '')))!;
