@@ -26,8 +26,7 @@ export class ConditionAmount {
     const amount = (laid ?? 0) + (prior?.amount ?? 0);
     return amount ? { amount } : {};
   }
-  // What one held adds for its amount: each number of its perAmount (scores, saves, the numeric modifiers) that many
-  // times; the canon allows no other kind there (ModifierSet.uncounted).
+  // Scale each numeric modifier, score, save or flat resistance by the amount held.
   static added(per: Modifiers | undefined, held: ConditionInstance): Modifiers {
     if (!per || !held.amount) { return {}; }
     const n = held.amount, out: Record<string, unknown> = {};

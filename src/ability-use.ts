@@ -35,7 +35,7 @@ export class AbilityUse {
   // What an act may do with nobody it falls on.
   private static readonly aimless: ReadonlySet<Effect['kind']> = new Set(['defend', 'flee', 'travel']);
   // Category saves follow Orsino's handleSave: d20 (with allRolls) + the category's attribute modifier + level +
-  // saveVersus<Category> + saveVersusAll ≥ DC; immunity succeeds; a fourth success in one category fails. Attribute
+  // saveVersus<Category> + saveVersusAll ≥ DC; immunity succeeds; only local categories exhaust their saves. Attribute
   // saves (a Kyr hazard's "dexterity save") add the attribute modifier and saveVersusAll.
   static save(roll: { save: Save; target: Fighter; difficulty: number }, expressions: Expressions,
     context: EffectContext) {
@@ -105,7 +105,8 @@ export class AbilityUse {
     delete actor.channel;
     const remaining = (prior?.remaining ?? ability.spell?.sustain ?? 1) - 1;
     if (remaining > 0) {
-      actor.channel = { spell: ability.id, targets: [...prior?.targets ?? [], target], remaining };
+      actor.channel = { spell: ability.id, level: ability.spell!.level,
+        targets: [...prior?.targets ?? [], target], remaining };
     }
     // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
     if (ability.cooldown || !AbilityUse.weapon.includes(ability.id)) {

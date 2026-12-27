@@ -138,9 +138,10 @@ export class ModifierSet {
     }
     return out;
   }
-  // What a condition's perAmount names that cannot be counted (see ConditionAmount): only scores, saves and numbers.
+  // Only numbers and numeric maps supported by ConditionAmount may vary with the amount held.
   static uncounted(m: Modifiers | undefined): string[] {
-    return Object.entries(m ?? {}).filter(([k, v]) => !['attributes', 'saves', ...ModifierSet.numeric].includes(k)
+    const counted = ['attributes', 'saves', 'resist', ...ModifierSet.numeric];
+    return Object.entries(m ?? {}).filter(([k, v]) => !counted.includes(k)
       && !(ModifierSet.dice.includes(k as DiceModifier) && typeof v === 'number')).map(([k]) => k);
   }
   static validate(m: Modifiers, where: string, vocabulary: { saveKinds: string[]; damageTypes: string[] }) {

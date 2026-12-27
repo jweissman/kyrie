@@ -29,6 +29,34 @@ class Bout {
 }
 
 describe('the odds of a blow, and what a fight says', () => {
+  it('keeps automatic faces and forecasts across ordinary, fixed, melee and ranged touch rolls', () => {
+    const base = Effects.combatant(Bout.warrior('faces'));
+    for (const allRolls of [-50, 50]) {
+      const a = { ...base, modifiers: { allRolls } }, fixed = { ...a, weapon: { ...a.weapon, attackBonus: 0 } };
+      const d = { ...base, dexterity: allRolls < 0 ? 200 : 10, armorAc: 0, modifiers: {} };
+      const odds = allRolls < 0 ? 0.05 : 0.95;
+      for (let r = 1; r <= 20; r++) {
+        const hit = allRolls < 0 ? r === 20 : r !== 1;
+        for (const actor of [a, fixed]) {
+          expect(Fighting.attack(actor, d, () => r)).toMatchObject({ success: hit, critical: r === 20 });
+        }
+        for (const ranged of [true, false]) { expect(Fighting.touch(a, d, () => r, ranged).success).toBe(hit); }
+      }
+      expect([Fighting.chance(a, d), Fighting.chance(fixed, d), Fighting.touchChance(a, d, true),
+        Fighting.touchChance(a, d, false)]).toEqual([odds, odds, odds, odds]);
+    }
+  });
+  it('counts a single reroll of a natural one or a melee concealment miss in the odds', () => {
+    expect(Fighting.saveFailure(1, { rerollNaturalOnes: true })).toBeCloseTo(1 / 400);
+    expect(Fighting.saveFailure(99, { rerollNaturalOnes: true })).toBeCloseTo(379 / 400);
+    const base = Effects.combatant(Bout.warrior('blind'));
+    const a = { ...base, modifiers: { rerollConcealment: true, toHit: 50 } };
+    const d = { ...base, modifiers: { concealment: 50 } };
+    for (const missile of [true, false]) {
+      const actor = { ...a, weapon: { ...a.weapon, missile } };
+      expect(Fighting.chance(actor, d)).toBeCloseTo(0.95 * (missile ? 0.5 : 0.75));
+    }
+  });
   it('shows the chance the dice give', () => {
     const a = Effects.combatant(Bout.warrior('odds')), d = Effects.combatant(Bout.foe('wolf', 1));
     let landed = 0;

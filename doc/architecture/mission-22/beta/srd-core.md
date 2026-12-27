@@ -17,6 +17,51 @@ ordinary DC comparison, damage application, damage type vocabulary, healing cap,
 and slot-free cantrips. That is a conservative reading of those mechanics. It says nothing
 about every exception, every creature or the percentage of the entire rulebook implemented.
 
+## Follow-up on the Revised 3.5 rules
+
+The counts, matrix and original probe results below describe the baseline at `d18780879c`.
+The follow-up changes the following outcomes. It does not rescore the 5.2.1 glossary.
+
+- [Fortitude, Reflex and Will](../../../../src/rules/saving-throws.ts) are independent.
+  The fourth Will total of 10 now passes DC 3. All four [Meteor Swarm](../../../../test/arcane-corrections.test.ts)
+  collateral saves pass, including 120 against 25. Immunity spends no roll. Local categories
+  such as death still have the Orsino limit. Unclassified ability checks retain their own rules.
+- [Weapon and touch attacks](../../../../src/rules/fighting.ts) and the three saves use the
+  [3.5 automatic outcomes](https://www.d20srd.org/srd/combat/combatStatistics.htm).
+  Both attacks in the probe hit on 20. The attack preview now also accounts for Blind-Fight's
+  melee concealment reroll. Critical confirmation and damage still follow Kyrie's rules.
+- [Resist Fire](../../../../test/resist-energy.test.ts) now uses
+  [caster levels 7 and 11](https://dndtools.net/spells/players-handbook-v35--6/resist-energy--2357/)
+  to advance from 10 to 20 and 30 in both books. A matching absorption ward takes priority
+  for the entire hit that exhausts it. Resistance resumes on the next hit. The probe's Orsino
+  fractions remain additive. Flat energy resistance and fractional modifiers are different
+  systems. The pools still spend overlapping temporary grants together.
+- [Implosion](../../../../test/spell-studies.test.ts) uses an untrained Constitution check
+  to [maintain concentration after injury](https://www.d20srd.org/srd/skills/concentration.htm).
+  The DC is 10 plus the spell level and HP lost. Fully absorbed hits need no roll. Failure
+  ends further attempts and the spent slot stays spent. Continuous damage still uses the full
+  amount. Kyrie has no training ranks for this skill. The channel covers successive castings
+  of one sustained spell. Duration-only effects do not acquire a concentration check.
+
+### Remaining dependencies
+
+[Command's Fall option](https://www.d20srd.org/srd/spells/command.htm) allows action on
+the ground. The [current test](../../../../test/command-fall.test.ts) requires a lost turn.
+The [battle loop](../../../../src/battle.ts) also cancels a gathered blow and sustained magic
+on a skipped turn. [Pit hazards](../../../../test/small/held-then-fought.test.ts) rely on this
+behavior. Nine direct applications of Prone in the hand-authored ability catalog share it.
+Separate forced loss of action from posture before changing those encounters. A proving case
+should keep the victim's turn, apply the [melee and ranged modifiers](https://www.d20srd.org/srd/combat/combatModifiers.htm)
+to the forecast and blow, and allow standing when the effect permits it.
+
+[Formation reach](../../../../src/rules/formations.ts) can identify a long reach trait, but
+ordinary melee legality does not consult it. A rank changes when the last front fighter
+falls, even if no survivor moved. [Area occupancy](../../../../src/spell-areas.ts) and a
+voluntary departure from reach therefore need separate events. Start with a front casualty,
+a deliberate move past a guard, and entry into a symbol. Only the second should provoke a
+movement reaction. Preserve the shared area preview and replay each event before adding
+distances or new targeting controls.
+
 ## How to read the counts
 
 - **K** means the defining behavior named in the row matches in the stated scope.

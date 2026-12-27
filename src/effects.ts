@@ -1,6 +1,6 @@
 import { StrikeMagic } from './rules/strike-magic'; import { RuleConstants } from './ports/rule-constants';
 import { Flight } from './rules/flight'; import { Conditions } from './ports/conditions'; import { Traits } from './ports/traits';
-import { FixedStatBlock } from './rules/fixed-stat-block';
+import { SavingThrows } from './rules/saving-throws';
 import { ActorValues } from './rules/actor-values'; import { Spellcasting } from './rules/spellcasting';
 import { DailyUses } from './rules/daily-uses';
 import { Lesson, type Effect } from 'kyr-lang';
@@ -15,7 +15,7 @@ import type { Fighter } from './model';
 import type { EffectContext } from './effect-context';
 export type { EffectContext };
 import { Fighting, type Combatant } from './rules/fighting'; import { Targeting } from './rules/targeting';
-import { ModifierSet, type Dice, type Modifiers } from './rules/modifiers';
+import type { Dice, Modifiers } from './rules/modifiers';
 import { KindDefenses, type Hit } from './kind-defenses';
 import { PlaceLaws } from './rules/place-laws';
 import { GatheredModifiers } from './gathered-modifiers';
@@ -64,11 +64,7 @@ export class Effects {
     return StrikeMagic.combatant(fighter);
   }
   static saveModifier(fighter: Fighter, kind?: string): number {
-    const m = Effects.modifiers(fighter), block = kind ? FixedStatBlock.save(fighter, kind, this.scores(fighter)) : 0;
-    const quality = kind ? RuleConstants.saveKinds[kind] : undefined;
-    const base = quality && ModifierSet.broadSaves.find(name => RuleConstants.saveKinds[name] === quality);
-    const broad = base && base !== kind ? (m.saves?.[base] ?? 0) - (m.savesTwice?.[`${base}:${kind}`] ?? 0) : 0;
-    return (m.saveVersusAll ?? 0) + (kind ? m.saves?.[kind] ?? 0 : 0) + broad + block;
+    return SavingThrows.saveModifier(fighter, kind);
   }
   static immune(f: Fighter, kind: string): boolean { return Effects.modifiers(f).immune?.includes(kind) ?? false; }
   // Deem values for an actor's expressions (ActorValues): its scores, #level, #castingLevel and #bonusSpellDC.
@@ -151,26 +147,8 @@ export class Effects {
   }) {
     context.events.push({ ...data, turn: context.turn, actor: Effects.sourceId(context), target: target.id });
   }
-  // Commands.handleSave for a save category: d20 (with allRolls) ≥ DC − (attribute modifier + level + saveVersus<Kind>
-  // + saveVersusAll); immunity succeeds; after three successes in one category within an encounter, saves fail.
   static save(target: Fighter, kind: string, difficulty: number, context: EffectContext): boolean {
-    const actor = context.actor?.id ?? Effects.sourceId(context), turn = context.turn;
-    if (Effects.immune(target, kind)) {
-      context.events.push({ type: 'save', turn, actor, target: target.id, rolled: 0, difficulty, success: true,
-        kind, immune: true });
-      return true;
-    }
-    const attribute = RuleConstants.saveKinds[kind] as Attribute;
-    const die = Fighting.d20(() => context.expressions!.number('1d20'), Effects.modifiers(target));
-    const modifier = Fighting.statMod(Effects.scores(target)[attribute]);
-    const bonus = Effects.saveModifier(target, kind) + StrikeMagic.saveBonus(target, context);
-    const total = die + modifier + target.level + bonus;
-    const limit = (target.saved?.[kind] ?? 0) >= RuleConstants.saveLimit;
-    const success = !limit && total >= difficulty;
-    if (success) { (target.saved ??= {})[kind] = (target.saved[kind] ?? 0) + 1; }
-    context.events.push({ type: 'save', turn, actor, target: target.id, rolled: total, die, modifier, stat: attribute,
-      level: target.level, bonus, difficulty, success, kind, ...limit ? { limit: true } : {} });
-    return success;
+    return SavingThrows.save(target, kind, difficulty, context);
   }
   // Orsino's handleHit after the roll: the attacker's bonusDamage, resistance, damageReduction, then what stands before
   // its hit points.
@@ -194,10 +172,26 @@ export class Effects {
         ...Pools.total(kept) ? { kept } : {}, ...hit.critical ? { critical: hit.critical } : {},
         ...KindDefenses.account(mitigated) };
     }
-    if (applied > 0) { Dispel.breakOnDamage(target, context); }
+    if (applied > 0) {
+      Dispel.breakOnDamage(target, context);
+      if (target.channel) { Effects.concentrate(target, applied, context); }
+    }
     Effects.aftermath(target, type, context, applied > 0 && hit.triggers !== false);
     if (back > 0) { Effects.damage(actor!, { amount: back, type }, { ...context, actor: target, reflected: true }); }
     return applied;
+  }
+  // A wound while sustaining a spell calls for an untrained Constitution skill check. A skill check has
+  // no automatic success or failure. Keep its draws apart from the next attack or burst.
+  private static concentrate(target: Fighter, harm: number, context: EffectContext) {
+    const { channel } = target, { expressions, turn } = context;
+    if (!channel || !expressions) { return; }
+    const key = `concentration:${target.id}:${channel.spell}:${turn}`;
+    const die = Fighting.d20(() => expressions.numberAt(key, '1d20'), Effects.modifiers(target));
+    const modifier = Fighting.statMod(Effects.scores(target).constitution), rolled = die + modifier;
+    const difficulty = 10 + harm + channel.level, success = rolled >= difficulty;
+    context.events.push({ type: 'check', actor: target.id, turn, skill: 'concentration', die, modifier,
+      stat: 'constitution', rolled, difficulty, success });
+    if (!success) { delete target.channel; }
   }
   // The rest of handleHit. A creature brought to 0 saves vs death at DC 25 and stays at 1 hit point if it succeeds.
   // A survivor of damage of a triggering kind saves (DC 15) against each condition that kind triggers (piercing:

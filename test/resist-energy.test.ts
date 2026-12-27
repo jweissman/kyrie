@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { adept, trial } from './support/spell-trial';
 import { Battle } from '../src/arena';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
@@ -11,9 +12,7 @@ import type { CombatEvent, Fighter } from '../src/model';
 
 // Resist Energy against fire by the SRD's resolution
 // (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 38),
-// Orsino's Resist Fire: second level, abjuration beside Life, on the caster or one ally, ten off each blow of fire for
-// the fight (a flat resistance: the `resist` modifier), the better of two such and never both; Orsino's half of fire's
-// harm for three rounds gone. Its play-identity test.
+// Resist Fire grants flat resistance by caster level. The best flat resistance applies once per hit.
 const c = new Content('resist-energy'), physical = Canon.rules.physicalDamage;
 const resist = Content.abilities.find(a => a.id === 'resist_fire')!;
 const hardy = (f: Fighter): Fighter => ({ ...f, level: 3, hp: 300, maxHp: 300 });
@@ -25,7 +24,35 @@ describe('Resist Energy against fire, by the SRD\'s resolution', () => {
   it('is a second-level abjuration of Life, on the caster or one ally, for ten minutes a level', () => {
     expect(resist.spell).toEqual({ subschool: 'warding', tradition: 'divine', level: 2, domain: 'life', school: 'abjuration' });
     expect(resist.effects).toEqual([{ kind: 'apply', status: 'fire_resistant',
+      amount: expect.objectContaining({ kind: 'deem' }),
       duration: { kind: 'deem', expression: '100 * #castingLevel' }, target: 'ally' }]);
+  });
+  it('uses the caster level for the fire ward in either spellbook', () => {
+    for (const [level, amount] of [[3, 10], [6, 10], [7, 20], [10, 20], [11, 30], [20, 30]] as const) {
+      for (const id of ['resist_fire_arcane', 'resist_fire']) {
+        const caster = id === 'resist_fire' ? { ...cleric(), level } : adept([id], level);
+        const ally = { ...hardy(c.character('warrior', 'ally', 'fighters')), level: 1 };
+        const { cast, context } = trial(caster, [ally]);
+        cast(id, ally.id);
+        expect(Effects.damage(ally, { amount: 40, type: 'fire', triggers: false }, context)).toBe(40 - amount);
+      }
+    }
+  });
+  it('spends Protection from Fire before Resist Fire resumes, in either order', () => {
+    for (const first of [true, false]) {
+      const who = cleric(), context = trial(who, []).context;
+      context.expressions = new Expressions('wards');
+      context.castingLevel = 3;
+      const wards = ['fire_resistant', 'protected_from_fire'];
+      for (const status of first ? wards : wards.reverse()) {
+        Effects.condition({ kind: 'apply', status, target: 'self', duration: 10 }, who, context);
+      }
+      const fireHit = () => Effects.damage(who, { amount: 25, type: 'fire', triggers: false }, context);
+      expect(fireHit()).toBe(0);
+      expect(who.statuses.find(s => s.id === 'protected_from_fire')?.absorbs).toEqual({ fire: 11 });
+      expect(fireHit()).toBe(14);
+      expect(fireHit()).toBe(15);
+    }
   });
   it('takes ten off each blow of fire, after any fraction, the better of two and never both', () => {
     expect([fire(14, ['fire_resistant']), fire(7, ['fire_resistant']), fire(14, [])]).toEqual([4, 0, 14]);

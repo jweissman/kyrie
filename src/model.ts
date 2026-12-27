@@ -59,10 +59,10 @@ export interface Fighter {
   daily?: Daily;
   // Where it fights (urban, forest, cave...), for perks that hold only there.
   environment?: string;
-  // Successful category saves in this encounter; Orsino fails a fourth success of one category automatically.
+  // Successful saves in Orsino's limited categories. Fortitude, Reflex and Will never spend these.
   saved?: Record<string, number>;
   // Successive turns of a single casting. Each target can be attempted once, even on a save.
-  channel?: { spell: string; targets: string[]; remaining: number };
+  channel?: { spell: string; level: number; targets: string[]; remaining: number };
   cooldowns: Record<string, number>;
   // A big blow this creature is winding up, to land on its next turn unless it is interrupted; and the harm it has
   // taken since it began.

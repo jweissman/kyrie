@@ -13,7 +13,7 @@ type Pursuit = NonNullable<Condition['pursuit']>;
 type Attempt = { caster: Fighter; foe: Fighter; bonus: number; context: EffectContext };
 // Wards that depend on the two people in a blow. A hand follows the chosen enemy. Only its caster has cover.
 export class StrikeMagic {
-  static saveBonus(target: Fighter, context: EffectContext): number {
+  static saveBonus(target: Fighter, context: Pick<EffectContext, 'spell'>): number {
     if (!context.spell) { return 0; }
     return target.statuses.reduce((best, s) => Math.max(best, Conditions.of(s.id)?.spellSave ?? 0), 0);
   }

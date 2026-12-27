@@ -87,7 +87,17 @@ export class GatheredModifiers {
     const at = { ...fighter.environment ? { environment: fighter.environment } : {},
       ...fighter.equipment?.weapon ? { weapon: fighter.equipment.weapon } : {},
       ...fighter.equipment?.armor ? { armor: fighter.equipment.armor } : {} };
-    const list = [...conditions, ...counted, ...CatalogPort.domain.passives(fighter.traits, at).modifiers,
+    // Protection from Energy takes the whole hit before Resist Energy can help on a later hit.
+    // An exhausted pool expires immediately. Other elements, equipment and innate defenses still apply.
+    const wards = [...conditions, ...counted];
+    if (fighter.statuses.some(s => s.absorbs)) {
+      for (const [i, ward] of wards.entries()) {
+        if (!ward.resist) { continue; }
+        const free = Object.entries(ward.resist).filter(([type]) => !fighter.statuses.some(s => s.absorbs?.[type]));
+        wards[i] = { ...ward, resist: Object.fromEntries(free) };
+      }
+    }
+    const list = [...wards, ...CatalogPort.domain.passives(fighter.traits, at).modifiers,
       fighter.equipment?.modifiers ?? {}, ...KindDefenses.fractions(fighter)];
     const twice = ModifierSet.twice(list);
     return { ...ModifierSet.sum(list), ...Object.keys(twice).length ? { savesTwice: twice } : {} };

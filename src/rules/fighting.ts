@@ -107,9 +107,9 @@ export class Fighting {
     const need = this.need(attacker, defender);
     const natural = this.natural(roll, attacker.modifiers);
     const die = Math.max(1, natural + (attacker.modifiers.allRolls ?? 0));
-    const success = this.lands(natural, die, need, attacker.weapon.attackBonus !== undefined);
+    const success = this.passes(natural, die, need);
     if (!success) { return { die, need, toHit, armorClass, success: false, critical: false }; }
-    const critical = success && die >= 20 - (attacker.modifiers.criticalRangeIncrease ?? 0);
+    const critical = natural >= 20 - (attacker.modifiers.criticalRangeIncrease ?? 0);
     const result: AttackRoll = { die, need, toHit, armorClass, success, critical };
     const hidden = this.concealment(attacker, defender);
     if (success && hidden > 0 && percent) {
@@ -128,7 +128,7 @@ export class Fighting {
     }
     return result;
   }
-  // The chance an attack lands, before the die is thrown: the d20 (with allRolls) at or above the need and not a 1,
+  // The chance an attack lands, before the die is thrown: the same natural faces and rerolls,
   // and then not evaded. What the company sees on a blow it could strike.
   static chance(attacker: Combatant, defender: Combatant): number {
     const need = this.need(attacker, defender);
@@ -136,14 +136,16 @@ export class Fighting {
     let hits = 0, evades = 0;
     for (let r = 1; r <= 20; r++) {
       const die = Math.max(1, r + (attacker.modifiers.allRolls ?? 0));
-      if (this.lands(r, die, need, attacker.weapon.attackBonus !== undefined)) {
+      if (this.passes(r, die, need)) {
         hits += this.odds(r, attacker.modifiers);
       }
       if (evasion && Math.max(1, r + (defender.modifiers.allRolls ?? 0)) >= 20 - evasion) {
         evades += this.odds(r, defender.modifiers);
       }
     }
-    return (hits / 20) * (1 - Math.min(100, this.concealment(attacker, defender)) / 100) * (1 - evades / 20);
+    const miss = Math.min(100, this.concealment(attacker, defender)) / 100;
+    const hidden = attacker.modifiers.rerollConcealment && !attacker.weapon.missile ? miss * miss : miss;
+    return (hits / 20) * (1 - hidden) * (1 - evades / 20);
   }
   static concealment(attacker: Combatant, defender: Combatant): number {
     if (attacker.weapon.missile && attacker.modifiers.noMissiles) { return 100; }
@@ -156,9 +158,16 @@ export class Fighting {
   private static odds(face: number, m: Modifiers): number {
     return !m.rerollNaturalOnes ? 1 : face === 1 ? 1 / 20 : 21 / 20;
   }
-  private static lands(natural: number, die: number, need: number, fixed: boolean): boolean {
-    if (fixed && natural === 20) { return true; }
-    return (!fixed || natural !== 1) && die > 1 && die >= need;
+  // The natural face after a permitted reroll decides automatic hits and saves, before any bonuses.
+  static passes(natural: number, total: number, need: number): boolean {
+    return natural === 20 || (natural !== 1 && total >= need);
+  }
+  static saveFailure(need: number, modifiers: Modifiers): number {
+    let failures = 0;
+    for (let face = 1; face <= 20; face++) {
+      if (!this.passes(face, face + (modifiers.allRolls ?? 0), need)) { failures += this.odds(face, modifiers); }
+    }
+    return failures / 20;
   }
   // A touch (the SRD's melee and ranged touch attacks, srd-proving-cases.md case 35): the attack roll as a blow's, by
   // Strength for a touch and Dexterity for a ranged one, against the one touched as though it wore nothing: its armour,

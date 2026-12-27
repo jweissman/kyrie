@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: Every burst allows an independent Reflex save
+    Spec: test/arcane-corrections.test.ts
+    In: high arcane spells
+    Test: lets a bystander save against all four bursts of Meteor Swarm on every replay
+
+  Scenario: A wound can interrupt a sustained casting
+    Spec: test/spell-studies.test.ts
+    In: sustained magic
+    Test: tests concentration on actual injury and loses the rest of Implosion on failure
+
   Scenario: A globe protects its bearer against lesser spells in a burst
     Spec: test/arcane-migration.test.ts
     In: arcane migrations

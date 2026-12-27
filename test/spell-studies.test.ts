@@ -59,13 +59,21 @@ describe('the remaining Orsino spells and SRD words', () => {
   });
   it('caps a green ray and leaves five dice on a Fortitude save', () => {
     for (const [constitution, level, dice] of [[1, 12, 24], [1, 20, 40], [90, 12, 5]] as const) {
-      const victim = foe('foe', 1, constitution), beam = trial(adept(['disintegrate'], level), [victim]);
+      const victim = foe('foe', 1, constitution), beam = trial(adept(['disintegrate'], level), [victim], 'core');
       beam.cast('disintegrate', victim.id);
       expect(beam.context.events.find(e => e.type === 'save')).toMatchObject({
         kind: 'fortitude', success: constitution > 1, difficulty: 22 });
       expect(300 - victim.hp).toBeGreaterThanOrEqual(dice);
       expect(300 - victim.hp).toBeLessThanOrEqual(6 * dice);
     }
+  });
+  it('reduces Disintegrate to five dice when a natural twenty falls short of the DC', () => {
+    const victim = foe(), beam = trial(adept(['disintegrate'], 12), [victim]);
+    beam.cast('disintegrate', victim.id);
+    expect(beam.context.events.find(e => e.type === 'save')).toMatchObject({
+      kind: 'fortitude', die: 20, rolled: 16, success: true, difficulty: 22 });
+    expect(300 - victim.hp).toBeGreaterThanOrEqual(5);
+    expect(300 - victim.hp).toBeLessThanOrEqual(30);
   });
   it('kills a living target on a failed save and deals bounded harm on a success', () => {
     const weak = foe(), strong = foe('strong', 1, 90);
@@ -390,5 +398,31 @@ describe('high magic and its lesser forms', () => {
       expect(context.fighters).not.toContain(ally);
       expect(context.events.at(-1)).toMatchObject({ type: 'dismiss', target: ally.id });
     }
+  });
+});
+
+
+describe('sustained magic', () => {
+  it('tests concentration on actual injury and loses the rest of Implosion on failure', () => {
+    const mage = { ...adept(['implosion']), constitution: 12 };
+    mage.ready![8] = ['implosion'];
+    mage.slots![8] = 1;
+    const { cast, context } = trial(mage, [foe('a'), foe('b')]);
+    cast('implosion', 'a');
+    const dice = new Expressions('injury');
+    context.expressions = dice;
+    dice.numberAt = () => 20;
+    const wound = (amount: number) => Effects.damage(mage, { type: 'true', amount, triggers: false }, context);
+    mage.statuses.push({ id: 'protected_from_fire', remaining: 1, absorbs: { fire: 12 } });
+    Effects.damage(mage, { amount: 12, type: 'fire', triggers: false }, context);
+    const checks = () => context.events.filter(e => e.type === 'check' && e.skill === 'concentration');
+    expect(checks()).toHaveLength(0);
+    wound(2);
+    expect(mage.channel?.remaining).toBe(3);
+    wound(3);
+    expect(mage.channel).toBeUndefined();
+    expect(checks()).toMatchObject([{ difficulty: 21, rolled: 21, success: true },
+      { difficulty: 22, rolled: 21, success: false }]);
+    expect(() => cast('implosion', 'b')).toThrow('No ready slot');
   });
 });

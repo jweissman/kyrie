@@ -9,6 +9,7 @@ import { CombatProjection } from '../src/combat-projection';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { Images } from '../src/rules/images';
+import { Expressions } from '../src/rules/expressions';
 import { Effects } from '../src/effects';
 import { FieldUse } from '../src/campaign/field-use';
 import { ItemCatalog } from '../src/item-catalog';
@@ -145,6 +146,42 @@ describe('arcane spells in the field and the press', () => {
 });
 
 describe('high arcane spells', () => {
+  it('lets a bystander save against all four bursts of Meteor Swarm on every replay', () => {
+    const run = () => {
+      const mark = foe('mark'), other = { ...foe('other'), dexterity: 220, team: 'fighters' as const };
+      const { cast, context } = trial(adept(['meteor_swarm']), [mark, other]);
+      cast('meteor_swarm', mark.id);
+      return context.events.filter(e => e.type === 'save' && e.target === other.id);
+    };
+    const saves = run();
+    expect(saves).toEqual(run());
+    expect(saves).toHaveLength(4);
+    expect(saves.every(e => e.type === 'save' && e.kind === 'reflex' && e.difficulty === 25 && e.success)).toBe(true);
+  });
+  it('resolves each broad save on its own natural face for both characters and fixed creatures', () => {
+    for (const f of [foe(), content.creature('rat/cellar', 'rat', 'goblins', 5)]) {
+      const { context } = trial(adept([]), [f]);
+      const dice = new Expressions('faces');
+      context.expressions = dice;
+      for (const kind of ['fortitude', 'reflex', 'will']) {
+        for (const face of [1, 2, 3, 4, 5, 6, 19, 20]) {
+          dice.number = () => face;
+          expect(Effects.save(f, kind, face < 19 ? -100 : 100, context)).toBe(face !== 1 && face !== 19);
+        }
+      }
+      expect(f.saved).toBeUndefined();
+    }
+  });
+  it('checks immunity before rolling and keeps the local death save limit', () => {
+    const target = foe(), { context } = trial(adept([]), [target]);
+    target.equipment = { ...target.equipment, modifiers: { immune: ['will'] } };
+    expect(Effects.save(target, 'will', 99, context)).toBe(true);
+    expect(context.events.at(-1)).toMatchObject({ type: 'save', immune: true, rolled: 0 });
+    context.expressions = new Expressions('death');
+    context.expressions.number = () => 20;
+    expect([1, 2, 3, 4].map(() => Effects.save(target, 'death', 1, context))).toEqual([true, true, true, false]);
+    expect(context.events.at(-1)).toMatchObject({ type: 'save', kind: 'death', limit: true });
+  });
   it('distinguishes the two aims in one rank before paying for Meteor Swarm', () => {
     const mage = adept(['meteor_swarm']), one = foe('one'), two = foe('two');
     const fight = new Battle({ id: 'aim', combatants: [mage, one, two], abilities: Content.abilities }, 'aim');
