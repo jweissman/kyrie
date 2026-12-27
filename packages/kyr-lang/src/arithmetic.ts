@@ -7,10 +7,12 @@ export class Arithmetic {
   static readonly given = '#';
   // How many ways a condition holds, as the world answers it (count(…): the House That Grows kept a tally by hand at
   // every change to what it counted, HTH-06).
-  static count(ways: Iterator<unknown>): number {
-    let n = 0;
-    while (!ways.next().done) { n++; }
-    return n;
+  // Each answer once: a named condition's own unknown is not the asker's, and `count(met(?g))` had been two where Ann
+  // alone answered, known to two people (OR-11555).
+  static count(ways: Iterable<Record<string, string>>): number {
+    const seen = new Set<string>();
+    for (const way of ways) { seen.add(Object.keys(way).sort().map(k => `${k}=${way[k]}`).join(' ')); }
+    return seen.size;
   }
   static number(given: string): number {
     const n = Number(given);
