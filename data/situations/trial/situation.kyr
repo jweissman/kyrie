@@ -148,7 +148,7 @@ Module trial "A neighbour on trial" {
     Resolve check(actor, brawn, dc_bar).
     On success { Retract state(charge, pending). Assert state(charge, fled). Retract at(accused, lockup). Assert trial_fled(actor). }
     On failure { Decrease toBeat(dc_bar) by 2. }
-    Result "The staple comes out of the stone with a shriek. {accused} is past you before the bar hits the grass, and gone up the lane..".
+    Result "The staple comes out of the stone with a shriek. {accused} is past you before the bar hits the grass, and gone up the lane.".
     Otherwise "The bar bends in its staples, and holds. It is looser than it was.".
   }
 
