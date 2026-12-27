@@ -75,20 +75,23 @@ export class WayPast {
     return undefined;
   }
   // The ways from here that pass such a band with no way round: to a light, in the dark with none, and home.
-  static of(campaign: CampaignView, here: string | undefined = Knowing.here(campaign)): Past[] {
+  // waits: the aim followed goes no further from here (dreads).
+  static of(campaign: CampaignView, here = Knowing.here(campaign), waits = false): Past[] {
     if (!here || !this.enclosed(campaign, here)) { return []; }
-    return PlayerRevision.of(campaign).reading(`ways past|${Undertakings.followed(campaign)?.id ?? ''}|${here}`, () => {
+    const by = `ways past|${Undertakings.followed(campaign)?.id ?? ''}|${here}|${waits}`;
+    return PlayerRevision.of(campaign).reading(by, () => {
       const town = this.townly(campaign);
       const home = KnownWays.way(campaign, here, town, { able: true }) ? town : this.outside.bind(this, campaign);
       const lit = CompanyLight.wanted(campaign, here);
-      return [...lit ? [this.to(campaign, here, this.lighter(campaign, here, lit), 'The way to a light')] : [],
-        this.to(campaign, here, home, 'The way out')].filter(p => !!p);
+      return [...lit ? [this.to(campaign, here, this.lighter(campaign, here, lit),
+        { whither: 'The way to a light' })] : [],
+        this.to(campaign, here, home, { whither: 'The way out', waits })].filter(p => !!p);
     });
   }
-  private static to(campaign: CampaignView, here: string, to: (id: string) => boolean, whither: string):
-    Past | undefined {
+  private static to(campaign: CampaignView, here: string, to: (id: string) => boolean,
+    { whither, waits = false }: { whither: string; waits?: boolean }): Past | undefined {
     const legs = KnownWays.way(campaign, here, to, { able: true })?.legs ?? [];
-    const place = legs.map(l => l.to).find(id => this.dreads(campaign, id));
+    const place = legs.map(l => l.to).find(id => this.dreads(campaign, id, waits));
     if (!place || this.round(campaign, here, to)) { return undefined; }
     const band = Guarded.dreading(campaign, place)!;
     return { whither, first: legs[0]!.to, place, band, seen: CompanyRecall.where(campaign, band) === place };
@@ -106,11 +109,13 @@ export class WayPast {
     return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${Guarded.many(campaign, name) ? 'are' : 'is'}`;
   }
   // Where the company has been, and a band there that it reckons could end it; not one the aim followed is about, whose
-  // meeting is the aim's own (Morrow in the yard of the mill).
-  private static dreads(campaign: CampaignView, place: string): boolean {
+  // meeting is the aim's own (Morrow in the yard of the mill), unless the aim waits for that meeting: her aim a feast
+  // in a keep's hall, the hall's door-ward beyond her, kite's cleric stood in the chapel behind it for days, no way
+  // out led (OR-12420).
+  private static dreads(campaign: CampaignView, place: string, waits = false): boolean {
     if (!CompanyRecall.of(campaign).been(place)) { return false; }
     const band = Guarded.dreading(campaign, place), aim = band && Undertakings.followed(campaign);
-    const about = aim ? Processes.of(campaign, aim).about : undefined;
+    const about = aim && !waits ? Processes.of(campaign, aim).about : undefined;
     return !!band && !about?.has(band) && !about?.has(place);
   }
   static said(campaign: CampaignView, { whither, place, band, seen }: Past): string {
@@ -123,7 +128,8 @@ export class WayPast {
   // what would better the going. cands: every candidate, those held too, for a way in among them is (Marks.dreaded).
   static led(campaign: CampaignView, screen: Screen, at: Led & { cands: readonly Candidate[]; dying?: unknown }):
     Led & { said?: string } {
-    const { acts, continuance } = at, ways = campaign.fighting ? [] : this.of(campaign, screen.place.id);
+    const { acts, continuance } = at, waits = continuance?.kind === 'frontier';
+    const ways = campaign.fighting ? [] : this.of(campaign, screen.place.id, waits);
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id])), lead = to.get(acts[0]?.exit ?? '');
     // Nothing to lead by but bare ways into rooms already been to, a band here warning the company off or not: one not
     // yet tried still leads as it did. With a band at the way out itself, neither is stepping back in a way out: none

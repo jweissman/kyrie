@@ -204,12 +204,11 @@ export class LedAgain {
   stop(place: string, aim = this.aim): (Stop & { bore: number; times: number }) | undefined {
     return this.r.stops.get(`${aim}|${place}`);
   }
-  // Whether any aim, followed, was shown to go no further, on a page since the last command or before it, wherever that
-  // was, and that stands.
-  ended(aim: string): boolean {
+  // Whether any aim, followed at a place, was shown to go no further there, on a page since the last command or before
+  // it, and that stands.
+  ended(place: string, aim: string): boolean {
     const log = this.#campaign.history;
-    return !!LedAgain.leads.get(log)?.get(log.length)?.ends.has(aim) || [...this.r.stops.keys()]
-      .some(at => at.slice(0, at.lastIndexOf('|')) === aim && !!this.stopped(at.slice(at.lastIndexOf('|') + 1), aim));
+    return !!LedAgain.leads.get(log)?.get(log.length)?.ends.has(aim) || !!this.stopped(place, aim);
   }
   // Where the aim followed was stopped by what is beyond the company, or bars its way, then or now.
   get halts(): Set<string> {
