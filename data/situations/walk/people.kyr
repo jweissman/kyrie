@@ -38,7 +38,7 @@ Module walk "The Walk of the Milestones" {
   }
   Initially Assert state(orme_chest, locked).
   Person wenna "Someone" nowhere {
-    Arrives at green_a when at(band_a, green_a).
+    Arrives at green_a when at(band_a, green_a) and hour(clock) >= 7.
     Arrives "A girl in a curate's grey comes out of the shrine on the first town's green and stands on the step with her hands wrapped in her stole, looking at the singing walkers as one looks at a feast through a window.".
 
     Role "the first town's curate, a girl in grey with her stole on crooked". Calling cleric. Level 1. Peaceable. Manner compassionate. Pronouns she.

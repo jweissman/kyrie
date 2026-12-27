@@ -14,7 +14,7 @@ Module standing "A prince" {
   Initially Assert established(claim). Initially Assert knows(party, claim).
   Relation decided(group). Relation proven(group).
   Rule deed_done when stationOf(party, station_prince) and not proven(party) and been(party, deep) says "Word of what you did under {home} will reach the claimant." { Assert proven(party). }
-  Objective succession when stationOf(party, station_prince) and not proven(party) and not decided(party) "By the tenth day, do a deed below {home}: go down into the deep under it.".
+  Objective succession when stationOf(party, station_prince) and not proven(party) and not decided(party) toward deep by home "By the tenth day, do a deed below {home}: go down into the deep under it.".
   Event claim_held when watch(clock) >= 1296 and stationOf(party, station_prince) and proven(party) and not decided(party) "A rider brings the claimant's answer: the claim is withdrawn. The seat is yours." then {
     Assert decided(party). }
   Event claim_lost when watch(clock) >= 1296 and stationOf(party, station_prince) and not proven(party) and not decided(party) "A rider brings word: the seat has gone to the claimant. You keep your house's name, and no more." then {

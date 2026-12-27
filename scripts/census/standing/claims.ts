@@ -66,7 +66,9 @@ export class Claims {
     if (person) {
       return given.length > 2 && !given.includes('\'') && !this.stuff.has(given) ? [...new Set([whole, given])] : [whole];
     }
-    const head = whole.split(/ (?:of|in|on|at|to|under|with|from|by|for|up|down|that|who) /)[0]!.split(' ').at(-1)!;
+    // A word a value is written onto ("the hungry dead{deadman}": the dead, or a dead man) is that word.
+    const head = whole.split(/ (?:of|in|on|at|to|under|with|from|by|for|up|down|that|who) /)[0]!.split(' ').at(-1)!
+      .replace(/(?<=\w)\{\w+\}$/, '');
     return [...new Set([whole, ...head.length > 2 && !head.includes('{') && !this.stuff.has(head) ? [head] : []])];
   }
   // Each entity a line says something of now, with the sentence it says it in. said: whether the one a quotation is

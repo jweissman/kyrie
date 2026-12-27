@@ -15,8 +15,10 @@ type Fact = Pick<Changed, 'name' | 'args'>;
 // ended first; then what happened, in the order it came. A happening the company was told of (somebody come, a rule's
 // words) leaves the place seen otherwise, and the line that says so had told it over again under it: a night kept by a
 // sick child told of a pedlar's cart twice, of the dead on the green twice and of barefoot walkers four times, and in
-// the midst of them that the child was well (OR-12522). What stands because of what has just been told is there for
-// whoever looks; it is said with it only where it will show no more, being now known (a crier's paper, once read).
+// the midst of them that the child was well (OR-12522). Whoever has just been told of as come is there for whoever
+// looks; how they stand is said with it only where it will show no more, being now known (a crier's paper, once read).
+// What else a happening changed is told beside it (the words of a book carried into the Stacks have drifted, and then
+// what they now say).
 // What the act itself did is told as before by what came of it and then by how it is now (the water going down, the
 // well dry), as is whatever an act of less than an hour sets off, but for somebody's coming.
 export class WentBy {
@@ -50,8 +52,9 @@ export class WentBy {
       const [id, near] = p.id.split('@'), def = defs.get(id!), reads = def ? this.reads(def, near) : [];
       if (this.meet(reads, did)) { own.add(p.id); continue; }
       const from = happened.find(h => this.meet(reads, h.brought));
-      if (from) { of.set(p.id, from.source); }
-      if (from && !this.passing(def!)) { held.add(p.id); }
+      if (!from) { continue; }
+      of.set(p.id, from.source);
+      if (this.meet(reads, from.brought.filter(f => f.name === 'at')) && !this.passing(def!)) { held.add(p.id); }
     }
     return { own, of, held };
   }

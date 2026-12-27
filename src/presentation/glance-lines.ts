@@ -49,7 +49,7 @@ export class GlanceLines {
     const own = this.owned(charge ? charge.split(at.kept).told : at.kept, defs,
       { here: screen.place.id, present });
     const sight = at.arrival === 'stay' ? undefined : this.sight(screen, own, { defs, recall: at.recall,
-      back: ['return', 'resume'].includes(at.arrival) });
+      back: ['return', 'resume'].includes(at.arrival), opened: !!charge });
     // Staying, what was done leads: the place and its life are as they were.
     const lively = at.arrival === 'stay' ? undefined
       : this.lively(screen, { defs, present, kept: at.kept, own, sight, arrival: at.arrival, recall: at.recall,
@@ -198,12 +198,13 @@ export class GlanceLines {
   // Come back to, a line never seen here before (the night's, an authored "again") is told whole, and is no change; one
   // seen before is recalled by its first sentence.
   private static sight(screen: Screen, own: Line[], at: { defs: Map<string, Observation>; recall: CompanyRecall;
-    back: boolean }): Glance['sight'] {
+    back: boolean; opened?: boolean }): Glance['sight'] {
     const sensed = own.some(l => this.sensed(at.defs, l.id));
     const dark = screen.dark && !sensed ? screen.observed.find(o => o.id === PlayerView.darkness.id) : undefined;
     if (screen.dark && !dark) { return undefined; }
     const line = dark ?? own.find(l => (this.def(at.defs, l.id)?.aspect ?? 'fixture') === 'fixture')
-      ?? own.find(l => this.def(at.defs, l.id)?.aspect === 'ambience') ?? this.only(screen, own, at.defs);
+      ?? own.find(l => this.def(at.defs, l.id)?.aspect === 'ambience') ?? (at.opened ? undefined
+        : this.only(screen, own, at.defs));
     if (!line) { return undefined; }
     const text = Typography.curl(FictionalTime.prose(line.text));
     const recalled = at.back && !dark && at.recall.saw(line.id);
@@ -211,7 +212,8 @@ export class GlanceLines {
   }
   // Of a place with no such line of its own, what it is told by: a part of it worth a closer look, or whatever stands
   // in it, as it is told beside that. A walkers' camp whose look is a feature, and a big top told by its ring, had
-  // drawn a name and their ways (OR-12524).
+  // drawn a name and their ways (OR-12524). An opening has told its own ("You came here across the country, and have a
+  // map of it." had been set over the drove road's incident).
   private static only(screen: Screen, own: Line[], defs: Map<string, Observation>): Line | undefined {
     const things = new Set(screen.things.map(t => t.id));
     return own.find(l => this.def(defs, l.id)?.aspect === 'feature') ?? screen.observed.find(o => {
