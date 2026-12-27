@@ -141,7 +141,7 @@
     "opened": "The last stone falls away. A road runs under the roots."
   },
   "buried": {
-    "warning": "KEEP OUT. Only enter with four to six adventurers of at least tenth level. Enter the Court and {boss} will send troops against {town} in six hours.",
+    "warning": "A lead plate says, ‘KEEP OUT, if you are fewer than four or below the tenth level. Go in, and {boss}’s troops march on {town} in six hours.’",
     "aid": "A private stair runs from the court of arrears down to {room}. {person} in {town} can open it: ask there about {boss}.",
     "penny": "The disk is a penny with a boy in a cart stamped on it. Round the edge runs a name: {person}.",
     "die": "A boy waves from the last pane as it clears. The first die lies in the well. Take it back to {person} in {town}.",
@@ -152,7 +152,7 @@
   "alternates": [
     {
       "room": 13,
-      "seen": "Bubbles rise from a row of holes in one diver’s helmet. A fingernail scratches on the other man’s copper pipe. It leads to a shut air cock.",
+      "seen": "Two divers float face down in this pool, bubbles rising from a row of holes in one man’s helmet. A fingernail scratches on the other’s copper pipe, which leads to a shut air cock.",
       "answers": [
         "Haul up the one blowing bubbles",
         "Open the copper air cock"
@@ -162,7 +162,7 @@
     },
     {
       "room": 23,
-      "seen": "The broken ropes turn on drums. One turns twice as fast. Two slow coils and one quick one lie side by side under a dead man’s hand.",
+      "seen": "The broken ends of two ropes turn on drums in this ropewalk, one twice as fast as the other. Two slow coils and one quick one lie side by side under a dead man’s hand.",
       "answers": [
         "Join the ends one to one",
         "Double the slow rope before splicing"
@@ -172,7 +172,7 @@
     },
     {
       "room": 35,
-      "seen": "The traveller’s bowl has no bottom. A wet channel runs from the lip of the shadow’s bowl into the traveller’s cupped hands.",
+      "seen": "Two bowls wait beside this well, and the traveller’s has no bottom. A wet channel runs from the lip of the shadow’s bowl into the traveller’s cupped hands.",
       "answers": [
         "Divide the water between both bowls",
         "Fill the shadow’s bowl to overflowing"

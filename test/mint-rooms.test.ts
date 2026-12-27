@@ -1,9 +1,66 @@
 import { describe, expect, it } from 'bun:test';
+import key from '../data/generation/deep/mint.json';
+import book from '../data/generation/deep/mint-bonds.json';
+import hunts from '../data/generation/deep/mint-hunts.json';
+import { GlanceLines } from '../src/presentation/glance-lines';
+import { Sentences } from '../src/presentation/sentences';
+import { Typography } from '../src/presentation/typography';
 import { at, body, offered, play, start } from './support/mint';
 import type { Tiny } from './support/tiny';
 
+// The Mint's rooms read as places (returner-v3-1: "The mint has a wonderful idea and unreadable rooms"). A glance tells
+// two sentences of a place at most, and one where much came of coming there: the court's signet and the hall's drums
+// stood in a third, so the rows offered things no word on the page had named; and the loft was told by a note on its
+// wall, never what it is.
+const rooms = [...key.rooms, ...book.alternates.map(a => ({ ...a, id: a.room }))];
+const small = new Set(['the', 'and', 'with', 'from', 'both', 'back', 'down', 'through', 'between', 'before', 'into',
+  'your', 'one', 'out', 'for', 'that', 'its']);
 const told = (t: Tiny) => [t.glance.sight?.text, t.glance.life?.text, ...t.glance.changed,
   ...t.screen.observed.map(o => o.text), ...t.leaf.exchange?.lines.map(l => l.text) ?? []].join('\n');
+describe('the rooms of the Mint', () => {
+  it('are each told whole at a glance, and name what their rows would have done', () => {
+    const cut = rooms.filter(r => GlanceLines.trim(Typography.curl(r.seen)) !== Typography.curl(r.seen));
+    expect(cut.map(r => `${r.id}: ${r.seen}`)).toEqual([]);
+    // Where a sign stands too, the page has room for the place's first sentence alone (SceneBudget.typed).
+    const signed = new Set([2, ...hunts.watches.map(w => w.room)]);
+    const unnamed = rooms.flatMap(r => {
+      const seen = (signed.has(r.id) ? Sentences.first(r.seen) : r.seen).toLowerCase();
+      return r.answers.filter(a => !a.toLowerCase().split(/[^a-z]+/).slice(1).filter(w => w.length > 2)
+        .some(w => !small.has(w) && seen.includes(w.replace(/s$/, '')))).map(a => `${r.id}: ${a}`);
+    });
+    expect(unnamed).toEqual([]);
+  });
+  it('tell the court whole though the alarm is told first, the rope hand and the signet with it', async () => {
+    const t = await start('town_taproom');
+    await play(t, 'go(t__mint_road', 'go(t__mint_enter');
+    expect(t.glance.sight?.text).toContain('One hand holds a frayed end of cart rope, and another wears a signet');
+    expect(told(t)).toContain('The living are in the Court');
+    expect(told(t)).not.toContain('Orders by the door');
+    await play(t, '1_try0');
+    expect(told(t)).toContain('Orders by the door');
+  });
+  it('tell the loft by what it is, and its note whole beside it', async () => {
+    const t = await start('mint_1');
+    await play(t, 'go(t__mint_1_mint_2');
+    const page = t.leaf.glanced!.situation.join('\n');
+    expect(page).toContain('This pay loft has two drain boards');
+    expect(page).toContain('one marked with waves');
+    const note = t.screen.observed.find(o => o.id === 't__mint_posts')!.text;
+    expect(note).toMatch(/^By the chutes: ‘.*’\.?$/);
+  });
+  it('say which side of the west gate the hounds are shut on', async () => {
+    const early = await start('mint_2');
+    await play(early, 'dogs', 'birds');
+    expect(at(early, 'hounds')).toBe('t__mint_3');
+    expect(told(early)).toContain('You have shut the hounds in the hall of six');
+    const late = await start('mint_2');
+    await play(late, 'dogs', 'listen');
+    expect(told(late)).toContain('Nothing bars their way back');
+    await play(late, 'birds');
+    expect(at(late, 'hounds')).toBe('t__mint_4');
+    expect(told(late)).toContain('You have shut the hounds in the west vault, out of the hall of six');
+  });
+});
 
 const near = `Initially Assert established(mint_debt). Initially Assert knows(party, mint_debt).
   Passage deep "a way down" is passage between mint_1 and mint_6.`;
