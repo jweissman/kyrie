@@ -21,7 +21,7 @@ export type SpecStep =
   | { kind: 'roll'; die: 'pass' | 'fail' | 'free' }
   | { kind: 'coin'; amount: number }
   | { kind: 'mark'; name: string; args: string[] }
-  | { kind: 'given'; name: string; args: string[] }
+  | { kind: 'given'; name: string; args: string[]; value?: number }
   | { kind: 'put'; who: string; place: string }
   | { kind: 'give'; item: string; to: string }
   | { kind: 'page' }
@@ -55,7 +55,7 @@ export class AdventureSpecs {
     SpecMove_step: AdventureSpecs.step,
     SpecMove_walk: AdventureSpecs.walk, SpecFight: AdventureSpecs.fight, SpecRoll: AdventureSpecs.roll,
     SpecCoin: AdventureSpecs.coin, SpecMark_measure: AdventureSpecs.mark, SpecMark_page: AdventureSpecs.page,
-    SpecGiven: AdventureSpecs.given, SpecPut: AdventureSpecs.put, SpecGive: AdventureSpecs.give,
+    SpecGiven_fact: AdventureSpecs.given, SpecGiven_measure: AdventureSpecs.set, SpecPut: AdventureSpecs.put, SpecGive: AdventureSpecs.give,
     SpecExpect: AdventureSpecs.expect, Opening: AdventureSpecs.opening,
     SpecClaim_toldsince: AdventureSpecs.toldSince, SpecClaim_untoldsince: AdventureSpecs.untoldSince,
     SpecClaim_count: AdventureSpecs.count, SpecClaim_asked: AdventureSpecs.asked,
@@ -137,6 +137,9 @@ export class AdventureSpecs {
   static given(_given: Node, call: Node, _dot: Node): SpecStep {
     const { name, args } = AdventureSpecs.ast(call) as { name: string; args: string[] };
     return { kind: 'given', name, args };
+  }
+  static set(_given: Node, _measure: Node, measured: Node, _eq: Node, figure: Node, _dot: Node): SpecStep {
+    return { kind: 'given', ...AdventureSpecs.measured(measured), value: Number(figure.sourceString.replace(/\s+/g, '')) };
   }
   static put(_put: Node, who: Node, where: Node, _dot: Node): SpecStep {
     return { kind: 'put', who: who.sourceString, place: where.children[1]!.sourceString };

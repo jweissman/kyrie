@@ -23,7 +23,9 @@ class Shown {
   matches(label: string) { return this.offered.filter(o => o.includes(label)).map(o => ({ label: o })); }
   choices() { return this.offered.map(label => ({ label })); }
   minutes() { return this.clock; }
-  measure(): number { throw new Error('no measure here'); }
+  measured: Record<string, number> = {};
+  set(name: string, value: number) { this.measured[name] = value; }
+  measure(name: string): number { return this.measured[name] ?? (() => { throw new Error('no measure here'); })(); }
   check(): boolean { return false; }
   roll() { /* the die is the stand-in's to ignore */ }
   // Its pages are kept, whatever it is told (Journey.pagesAre).
@@ -49,6 +51,10 @@ describe('the spec dialect\'s later claims, played both ways', () => {
   it('counts the choices that match', async () => {
     await play('Expect 2 choices "Hold". Expect 1 choices "Sail". Expect 0 choices "Fly".');
     await fails('Expect 3 choices "Hold".');
+  });
+  it('sets a figure, a die the world draws, and reads it (OR-12778)', async () => {
+    await play('Given measure weather() = 3. Expect measure weather() = 3. Expect measure weather() == 3.');
+    await fails('Given measure weather() = 3. Expect measure weather() = 1.');
   });
   it('reads the warning the last grave act asked', async () => {
     await play('Play "Lend the loaf". Expect asked "lent and not given".');

@@ -20,4 +20,10 @@ describe('a rule', () => {
     expect(() => Writes.check('Rule r4 when at(?t, hall) and not marked(?t) { Assert marked(?t). }')).not.toThrow();
     expect(() => Writes.check('Rule r5 when at(?t, hall) or lit(?t) { Assert marked(?t). }')).not.toThrow();
   });
+  // Taken from a place nothing asks for, it is told how to find it (OR-12780: Stallow's author was not).
+  it('is told to ask what it takes back', () => {
+    expect(() => Writes.check('Rule r6 when lit(cup) { Retract at(ann, ?p). }'))
+      .toThrow(/writes \?p, which its condition does not bind \(ask what it takes back first, at\(ann, \?p\)/);
+    expect(() => Writes.check('Rule r7 when lit(cup) and at(ann, ?p) { Retract at(ann, ?p). }')).not.toThrow();
+  });
 });

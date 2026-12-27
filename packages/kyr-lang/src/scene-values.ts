@@ -124,14 +124,14 @@ export class SceneValues {
   // (resolve: the dialect's own part) or does what is not all values (success: none) is its Kyr.
   static topic(t: { id: string; with: string; label: string; when: When; says: string; discuss: string[];
     success?: Change[]; resolve?: string[]; once?: boolean; only?: boolean; otherwise?: string;
-    answers?: string }): string {
+    answers?: string; grave?: string }): string {
     const kyr = [`Topic ${t.id} with ${t.with} ${JSON.stringify(t.label)}${t.answers ? ` answering ${t.answers}` : ''} when ${this.words(t.when)}${t.once ? ' once' : ''}`
-      + `${t.only ? ' only' : ''} {`, ...(t.resolve ?? []).map(r => `  ${r}`), `  Says ${JSON.stringify(t.says)}.`,
+      + `${t.only ? ' only' : ''} {`, ...t.grave ? [`  Grave ${JSON.stringify(t.grave)}.`] : [], ...(t.resolve ?? []).map(r => `  ${r}`), `  Says ${JSON.stringify(t.says)}.`,
     ...t.otherwise ? [`  Otherwise ${JSON.stringify(t.otherwise)}.`] : [],
     ...t.discuss.length ? [`  On discuss { ${t.discuss.join(' ')} }`] : [], '}'].join('\n');
     if (!t.success || t.resolve?.length || /\{\w+\}/.test(this.words(t.when))) { return kyr; }
     const value = { id: t.id, name: t.label, description: '', speaker: t.with, topic: true, report: t.says,
-      ...t.once ? { once: true } : {}, ...t.only ? { only: true } : {}, ...t.answers ? { answers: t.answers } : {},
+      ...t.grave ? { grave: t.grave } : {}, ...t.once ? { once: true } : {}, ...t.only ? { only: true } : {}, ...t.answers ? { answers: t.answers } : {},
       ...t.otherwise ? { otherwise: t.otherwise } : {}, parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
       requires: { kind: 'and', left: TemplatedPredicates.topic(t.with, false, ModuleParser.predicate),
         right: this.condition(t.when) },
@@ -148,7 +148,7 @@ export class SceneValues {
   // Kyr alone where any of it is not values: a part the dialect's phrases give (parts), a time in hours, or what it
   // does (values: none).
   static action(a: { id: string; label: string; once: boolean; requires: When; parts: string[]; success: string[];
-    failure: string[]; speaker?: string; about?: string; press?: string; time?: string; resolve?: string;
+    failure: string[]; speaker?: string; about?: string; press?: string; grave?: string; time?: string; resolve?: string;
     result?: string; otherwise?: string; values?: { success: Change[]; failure: Change[] };
     // A predicament's choice (ScenePages' situation, OR-8395): at the place it stands, and what it does said always.
     // member: one of the company the act takes, the player choosing whom (a risk's, SceneRisks).
@@ -157,7 +157,7 @@ export class SceneValues {
       + `${JSON.stringify(a.label)}`
       + `${a.once ? ' once' : ''} {`,
     ...a.speaker ? [`  Speaker ${a.speaker}.`] : [], ...a.about ? [`  Description ${JSON.stringify(a.about)}.`] : [],
-    ...a.press ? [`  ${a.press}`] : [], `  Requires ${this.words(a.requires)}.`, ...a.time ? [`  ${a.time}`] : [],
+    ...a.press ? [`  ${a.press}`] : [], ...a.grave ? [`  Grave ${JSON.stringify(a.grave)}.`] : [], `  Requires ${this.words(a.requires)}.`, ...a.time ? [`  ${a.time}`] : [],
     ...a.resolve ? [`  ${a.resolve}`] : [], ...a.parts.map(x => `  ${x}`),
     ...a.success.length || a.site ? [`  On success { ${a.success.join(' ')} }`] : [],
     ...a.failure.length ? [`  On failure { ${a.failure.join(' ')} }`] : [],
@@ -176,6 +176,7 @@ export class SceneValues {
     if (a.speaker) { action.speaker = a.speaker; }
     if (a.about) { action.description = a.about; }
     if (press) { action.press = press; }
+    if (a.grave) { action.grave = a.grave; }
     action.requires = this.condition(a.requires);
     for (const [field, value] of parts as [string, unknown][]) { action[field] = value; }
     const bound = new Set(['actor', ...a.site ? ['site'] : [], ...a.member ? [a.member] : []]);

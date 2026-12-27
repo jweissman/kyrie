@@ -1,5 +1,5 @@
 {
- "version": "0.19.6",
+ "version": "0.20.0",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -287,7 +287,7 @@
   "SpecClaim": "type { kind: 'choice'; label: string; offered: boolean; } | { kind: 'told'; words: string; told: boolean; once?: boolean; since?: boolean; } | { kind: 'measure'; name: string; args: string[]; value: number; change?: 'more' | 'less'; bound?: Bound; } | { kind: 'choices'; label: string; count: number; } | { kind: 'asked'; words: string; } | { kind: 'holds'; predicate: Predicate; written: string; }",
   "SpecMember": "interface { backgroundId?, classId, level?, raceId }",
   "SpecOpening": "interface { id, party?, steps }",
-  "SpecStep": "type { kind: 'play'; moves: ({ step: string; } | { walk: string; })[]; } | { kind: 'fight'; step: string; } | { kind: 'roll'; die: 'pass' | 'fail' | 'free'; } | { kind: 'coin'; amount: number; } | { kind: 'mark'; name: string; args: string[]; } | { kind: 'given'; name: string; args: string[]; } | { kind: 'put'; who: string; place: string; } | { kind: 'give'; item: string; to: string; } | { kind: 'page'; } | { kind: 'expect'; claim: SpecClaim; }",
+  "SpecStep": "type { kind: 'play'; moves: ({ step: string; } | { walk: string; })[]; } | { kind: 'fight'; step: string; } | { kind: 'roll'; die: 'pass' | 'fail' | 'free'; } | { kind: 'coin'; amount: number; } | { kind: 'mark'; name: string; args: string[]; } | { kind: 'given'; name: string; args: string[]; value?: number; } | { kind: 'put'; who: string; place: string; } | { kind: 'give'; item: string; to: string; } | { kind: 'page'; } | { kind: 'expect'; claim: SpecClaim; }",
   "SpeciesMade": "interface { name }",
   "StagingRoles": "class { static bindings, static found, static misdeclared, static named, static wrong }",
   "StagingSpec": "interface { any?, at, bindings, conditions?, found?, given, id, of, span?, title, when?, written? }",

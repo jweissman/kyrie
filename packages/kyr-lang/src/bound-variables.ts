@@ -18,8 +18,14 @@ export class BoundVariables {
   static writes(id: string, when: Predicate, effects: Change[]) {
     const bound = this.binds(when);
     for (const v of this.written(effects)) {
-      if (!bound.has(v)) { throw new Error(`${id} writes ${v}, which its condition does not bind`); }
+      if (!bound.has(v)) { throw new Error(`${id} writes ${v}, which its condition does not bind${this.finding(v, effects)}`); }
     }
+  }
+  // How to bind it: the fact it takes back asked first (`Retract at(nan, ?p)` said nothing of it: OR-12780).
+  private static finding(v: string, effects: readonly Change[]): string {
+    const taken = effects.find(c => c.kind === 'retract' && c.call.args.includes(v))?.call;
+    return taken ? ` (ask what it takes back first, ${taken.name}(${taken.args.join(', ')}), in its Requires or its when; `
+      + 'who comes to a place leaves the last without it)' : '';
   }
   // An act's words say what it was asked for with, its parameters, and never what its condition finds: a stone found by
   // `misplaced(?s, ?q)` was said to the player as "?s, he says" (OR-11861). What is seen after may say it (Observe).

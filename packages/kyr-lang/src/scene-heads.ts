@@ -13,6 +13,8 @@ export interface Head { with?: string; at?: string; heard?: string; when: string
   after: string[]; aspect?: string; sense?: string; id?: string;
   // [teaches <words>]: the fact an observation teaches (OR-8097: the hanging seen from the yard).
   teaches?: string;
+  // [grave: <what cannot be undone>]: the page asks before the choice is taken, saying it (Kyr's Grave).
+  grave?: string;
   // Conditions said as an author says them, read by the scene's condition phrases (SceneHeads.guard).
   said?: SaidCondition[] }
 export interface SaidCondition { text: string; word: GuardWord; line: number }
@@ -75,13 +77,14 @@ export class SceneHeads {
     }
     return text;
   }
-  // A line's guards: `when …`, `once`, `once only`, `as <aspect>`, `by <sense>`, and `id <name>` (what a choice is
-  // called where something else names it: another module, a spec).
+  // A line's guards: `when …`, `once`, `once only`, `as <aspect>`, `by <sense>`, `grave: <words>`, and `id <name>` (what
+  // a choice is called where something else names it: another module, a spec).
   static guards(guards: readonly string[], head: Head, file: string, line: number): Head {
     const out: Head = { ...head, when: [...head.when], after: [...head.after] };
     for (const g of guards) {
-      const m = /^(when|as|by|id|if|unless|teaches)\s+(.+)$/.exec(g.trim());
-      if (g.trim() === 'once') { out.once = true; } else if (g.trim() === 'once only') { out.once = true; out.only = true; }
+      const m = /^(when|as|by|id|if|unless|teaches|grave:)\s+(.+)$/.exec(g.trim());
+      if (m?.[1] === 'grave:') { out.grave = m[2]!.trim(); }
+      else if (g.trim() === 'once') { out.once = true; } else if (g.trim() === 'once only') { out.once = true; out.only = true; }
       else if (m?.[1] === 'when') { this.condition(m[2]!, out, file, line); }
       else if (m?.[1] === 'if' || m?.[1] === 'unless') {
         this.guard({ text: m[2]!, word: m[1], line }, out, file);
@@ -89,7 +92,7 @@ export class SceneHeads {
       else if (m?.[1] === 'as') { out.aspect = m[2]!.trim(); } else if (m?.[1] === 'by') { out.sense = m[2]!.trim(); }
       else if (m?.[1] === 'id' && /^\w+$/.test(m[2]!.trim())) { out.id = m[2]!.trim(); }
       else if (m?.[1] === 'teaches') { out.teaches = SceneNames.ident(m[2]!); }
-      else { throw new Error(`${file}:${line}: [${g}] is no guard: [when …], [if …], [unless …], [once], [once only], [as <aspect>], [by <sense>], [id <name>]`); }
+      else { throw new Error(`${file}:${line}: [${g}] is no guard: [when …], [if …], [unless …], [once], [once only], [as <aspect>], [by <sense>], [grave: <what cannot be undone>], [id <name>]`); }
     }
     return out;
   }
