@@ -501,6 +501,8 @@ export class DangerSense {
   // How many of a company fall, on the mean, in the fights it wins before it is told one of them could (see judge):
   // the fight hard at a fifth, and one said to go down in a fight still fair at a tenth (ForecastCalibration.downed).
   static readonly falls = 0.2;
+  // The odds a fight is "no match" at, or better.
+  static readonly easy = 0.96;
   static readonly downed = 0.1;
   // Anyone falling in any of the fights played out makes it a hard one: one who falls may not get up. Who would
   // fall is said by name (Wenna, at seven hit points, where the beetles are no match for Tharash).
@@ -525,10 +527,14 @@ export class DangerSense {
     // And the one who plays falling in any fight played makes it a hard one too, said of them, and asked before it is
     // begun (OR-322): two fights in twelve with the robbers' captain at Holyking felled the warrior, and the company
     // was told only that Carlin could fall.
+    // Nor is one lost one time in twenty-five or more ever "no match": the fights won had been read for who fell, and a
+    // fight lost by one alone is that one's fall (talirawe's old wolf, a level 1 warrior's first fight underground:
+    // lost 12 fights of 192 to its one leap, said to be easily won, and lost on the second press; OR-12444).
+    const risked = fight.odds < DangerSense.easy;
     const falls = fight.fallen > (ours.length === 1 ? 0 : DangerSense.falls) || fight.mortal;
     const danger: Danger = fight.odds < 0.25 ? 'deadly' : fight.odds < grave ? 'grave'
       : fight.odds < 0.9 || falls || (ours.length === 1 && fight.worst > 0.6) ? 'hard'
-        : fight.hurt > 0.25 || fight.worst > 0.4 || fight.harmed || fight.fallen > 0 || !fight.sure ? 'fair' : 'slight';
+        : fight.hurt > 0.25 || fight.worst > 0.4 || fight.harmed || fight.fallen > 0 || !fight.sure || risked ? 'fair' : 'slight';
     // The most seasoned says it; of one who would fall, someone else does.
     const judge = [...ours].sort((a, b) => this.fails(a, fight, ours) - this.fails(b, fight, ours)
       || b.base.level - a.base.level || b.state.experience - a.state.experience)[0]!;
@@ -549,7 +555,8 @@ export class DangerSense {
       hard: `${likely ? `you would likely beat ${them}, but` : `you could beat ${them}, but it could go against you, and`} ${
         frail ?? 'someone'} could fall${ours.length === 1 ? ', with no one to get you up' : ''}`,
       fair: `you should beat ${them}${downed ? `, though ${frail ?? 'someone'} could go down`
-        : fight.hurt > 0.25 || fight.worst > 0.4 || fight.harmed || fight.fallen > 0 ? ', though not unhurt' : ''}`,
+        : risked ? `, though ${ours.length > 1 ? 'it could go against you' : `${one ?? (people ? 'they' : 'it')} could bring you down`}`
+          : fight.hurt > 0.25 || fight.worst > 0.4 || fight.harmed || fight.fallen > 0 ? ', though not unhurt' : ''}`,
       slight: `${they} no match for you`,
     };
     // An easy win that rests on keeping the foe from fighting back says so: the company that does not, or cannot,

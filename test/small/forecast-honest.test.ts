@@ -31,4 +31,17 @@ describe('the fight forecast, against the fights it forecasts', () => {
       }
     }
   });
+  // A fight one alone loses is that one's fall, and the end of the life: talirawe's old wolf, a level 1 warrior's
+  // first fight underground, was lost 12 times in the 192 it was reckoned by, to its one leap, and said to be easily
+  // won; it was lost on the second press (OR-12444). Fought as the reckoning fights it, by turns well played and by
+  // plain blows.
+  it('never says no match for one alone of what brings them down one time in twenty-five', () => {
+    const wolf = { calling: 'warrior', foe: 'wolf', count: 1 }, rat = { ...wolf, foe: 'rat' };
+    const said = (bout: typeof wolf) => DangerSense.of(Gauntlet.encounter(bout, 'reckon'));
+    const lost = (bout: typeof wolf) => 1 - Gauntlet.wins(bout, 200, 'mixed');
+    expect(lost(wolf)).toBeGreaterThan(0.04);
+    expect(said(wolf)).toMatchObject({ danger: 'fair', text: 'You should beat it, though it could bring you down.' });
+    expect(lost(rat)).toBe(0);
+    expect(said(rat).danger).toBe('slight');
+  });
 });
