@@ -19,6 +19,7 @@ import type { Screen } from './screen-types';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { Undertakings } from './undertakings';
+import { VisitedPlaces } from './visited-places';
 import { WayPast } from './way-past';
 
 type At = Pick<GlancePage, 'campaign' | 'screen'>;
@@ -183,6 +184,15 @@ export class WaysLed {
     if (!site) { return undefined; }
     const first = WayPast.first(campaign, screen.place.id, id => SiteOutsides.siteOf(byId, id) !== site);
     return first && screen.exits.some(e => e.destination.id === first && !e.blocked) ? first : undefined;
+  }
+  // Whether the room of a site the company came from is a dead end: every way on from it, but by here, comes only to
+  // rooms of the site it has been to (OR-12420). Warned off in a keep's hall, its gate shut for the night, kite's
+  // cleric was led back into the chapel, whose one other way goes down to the crypt, and out into the hall again.
+  static dead({ campaign, screen }: At, came: string): boolean {
+    const { byId } = EntityIndex.of(campaign.module.entities), site = SiteOutsides.siteOf(byId, screen.place.id);
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
+    return !!site && [came, ...KnownWays.tree(campaign, came, { barred: true, but: new Set([screen.place.id]) }).order]
+      .every(id => been.has(id) && SiteOutsides.siteOf(byId, id) === site);
   }
   // The first place on the way to a place: within the area when it lies in it, two legs away at most when not; by the
   // known ways (KnownWays), the quickest first, or only those the company can take now (able).

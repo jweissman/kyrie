@@ -196,13 +196,20 @@ export class LedAgain {
   // whatever is done meanwhile: the gold had gone back to the gap in the Shift Bridge after a tray carried and a ribbon
   // bought, eleven times in twenty lives (OR-11542).
   // Of one the world can be asked of, it is, and nothing counted (WaysOfAim.stopped).
-  stopped(place: string): Stop | undefined {
-    const stop = this.stop(place), shut = !!stop?.bar && !stop.bar.works;
-    return stop && (shut || (this.r.bore.get(this.aim) ?? 0) - stop.bore < 2 ** (stop.times - 1)) ? stop : undefined;
+  stopped(place: string, aim = this.aim): Stop | undefined {
+    const stop = this.stop(place, aim), shut = !!stop?.bar && !stop.bar.works;
+    return stop && (shut || (this.r.bore.get(aim) ?? 0) - stop.bore < 2 ** (stop.times - 1)) ? stop : undefined;
   }
   // The same, lapsed or not.
-  stop(place: string): (Stop & { bore: number; times: number }) | undefined {
-    return this.r.stops.get(`${this.aim}|${place}`);
+  stop(place: string, aim = this.aim): (Stop & { bore: number; times: number }) | undefined {
+    return this.r.stops.get(`${aim}|${place}`);
+  }
+  // Whether any aim, followed, was shown to go no further, on a page since the last command or before it, wherever that
+  // was, and that stands.
+  ended(aim: string): boolean {
+    const log = this.#campaign.history;
+    return !!LedAgain.leads.get(log)?.get(log.length)?.ends.has(aim) || [...this.r.stops.keys()]
+      .some(at => at.slice(0, at.lastIndexOf('|')) === aim && !!this.stopped(at.slice(at.lastIndexOf('|') + 1), aim));
   }
   // Where the aim followed was stopped by what is beyond the company, or bars its way, then or now.
   get halts(): Set<string> {
