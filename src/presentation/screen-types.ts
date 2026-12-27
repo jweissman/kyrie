@@ -216,6 +216,8 @@ export interface TargetRow {
   asked?: boolean;
   // Someone with an undertaking to give, as they show before they are spoken to (see Givers).
   gives?: boolean;
+  // Someone met before with words of their own for what has changed since (see Anew).
+  anew?: boolean;
   // Someone with something for the company now: a thing to be said to them, open now, that pays it (see Owed).
   owed?: boolean;
   // A creature's kind, for its entry in the encyclopedia: the base kind's id, and the kind's name to search by.

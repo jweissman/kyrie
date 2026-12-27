@@ -8,16 +8,19 @@ import type { Candidate } from './promotion';
 //   urgent:      what will not wait: a danger, a warning, an answer owed, the dark, someone down;
 //   purpose:     the aim followed's next honest step (the gold row's);
 //   need:        what feeds a hungry company or gives a worn one its sleep, and its own bed in its own room (DR-415);
+//   word:        whoever, met before, has something new for the company, until they are spoken to (Anew; OR-12411);
 //   opportunity: the best of what the Atlas marks here, or a way about the place;
 //   relevance:   anything else with a reason, where places are left.
 // Each duty is one row: the keeper's; one for each urgent subject; one of the purpose; one of the need; one of the
-// opportunity. A duty the four do not hold takes the place of the last row owed less; where every place is held by a
-// row owed as much or more, the duty is not met and is said as a conflict (see Conflict), never silently buried. Pure.
+// word; one of the opportunity. A duty the four do not hold takes the place of the last row owed less; where every
+// place is held by a row owed as much or more, the duty is not met and is said as a conflict (see Conflict), never
+// silently buried. Pure.
 // One row as obligations weigh it: its candidate, its reasons, its best, and whether its row bears an Atlas mark.
 export interface Weighed { c: Candidate; whys: Why[]; best: Why; marked: boolean }
 
 export class Obligations {
-  static readonly order: readonly Duty[] = ['keeper', 'urgent', 'purpose', 'need', 'opportunity', 'relevance'];
+  static readonly order: readonly Duty[] = ['keeper', 'urgent', 'purpose', 'need', 'word',
+    'opportunity', 'relevance'];
   // What will not wait (Promotion's first tier), a favour asked, and a hurt while someone of the company is senseless.
   static readonly urgent: readonly Why[] = ['helpless', 'dark', 'answer', 'danger', 'warned', 'retreat', 'opened',
     'favour'];
@@ -28,7 +31,7 @@ export class Obligations {
     if (x.whys.includes('keeper') && !x.c.need) { return 'keeper'; }
     if (x.whys.some(w => this.urgent.includes(w)) || (down && x.whys.includes('hurt'))) { return 'urgent'; }
     if (x.whys.some(w => this.purpose.includes(w))) { return 'purpose'; }
-    return x.c.need ? 'need' : x.marked || this.way(x.c) ? 'opportunity' : 'relevance';
+    return x.c.need ? 'need' : x.whys.includes('anew') ? 'word' : x.marked || this.way(x.c) ? 'opportunity' : 'relevance';
   }
   static rank(d: Duty): number { return this.order.indexOf(d); }
   // The rows owed a place, in the order they are owed: the keeper; the first of each urgent subject; the first of the
@@ -71,7 +74,7 @@ export class Obligations {
     for (const x of duties) {
       const d = this.duty(x, down);
       if (this.met(x, out, down)) { continue; }
-      const y = d === 'purpose' || d === 'need' || d === 'opportunity'
+      const y = ['purpose', 'need', 'word', 'opportunity'].includes(d)
         ? ranked.find(r => !r.c.together && !this.idle(r) && this.duty(r, down) === d && this.free(r, out))
         : this.free(x, out) ? x : undefined;
       if (!y) { continue; }

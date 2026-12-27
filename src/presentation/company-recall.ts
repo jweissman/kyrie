@@ -47,6 +47,9 @@ interface Read {
   cameOff: Map<string, Map<string, number>>;
   // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
   arrived: Set<string>; recalled: Map<string, number>;
+  // How many commands there had been when it last spoke with each, that one among them; and what each has said of their
+  // own (Greets …), by its words and whose they are (Anew).
+  lately: Map<string, number>; heard: Set<string>;
   // What it learned as it came where it now stands: what whoever is there said to it on coming in (OR-12177).
   met: string[];
 }
@@ -58,7 +61,7 @@ export class CompanyRecall {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], { r: Read; now?: Made }>();
   private constructor(private readonly r: Read, private readonly lastly: { talked: Set<string>; done: Set<string>;
     from?: string; came?: string; behind?: string; left?: string; acted?: boolean; grown: number; failed?: boolean;
-    eased?: boolean; met?: string[]; went: Map<string, string | undefined> }) {}
+    eased?: boolean; met?: string[]; heard: Set<string>; went: Map<string, string | undefined> }) {}
   get met(): readonly string[] { return this.lastly.met ?? this.r.met; }
   private static learned(delta: WorldDelta): string[] { return Delta.facts(delta, 'knows').map(args => args[1]!); }
   // In an enclosed place (indoors, under the ground, in a building or a site: one rule with the compass, see
@@ -100,7 +103,7 @@ export class CompanyRecall {
       talked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
       lit: false, behind: [], acts: 0, stay: 0, idle: new Map(),
       failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
-      recalled: new Map(), met: [] };
+      recalled: new Map(), lately: new Map(), heard: new Set(), met: [] };
     Beginnings.into(r.at, campaign.module);
     if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); this.sight(campaign, r); }
     return r;
@@ -120,7 +123,8 @@ export class CompanyRecall {
     const came = moved ? from : r.came, left = moved && !r.stay ? from : undefined;
     const went = last && from && !moved ? this.went(r, campaign.changed(last), from)
       : new Map<string, string | undefined>((to ? this.missing(r, to, gone) : []).map(id => [id, undefined]));
-    return new CompanyRecall(r, { talked, done, went, ...from ? { from } : {}, ...came ? { came } : {},
+    return new CompanyRecall(r, { talked, done, went, heard: new Set(last ? this.own(last) : []),
+      ...from ? { from } : {}, ...came ? { came } : {},
       ...behind ? { behind } : {}, ...left ? { left } : {},
       ...moved ? { met: this.learned(campaign.changed(last)) } : {},
       acted: !!last && !moved && CompanyRecall.news(campaign.changed(last)), grown: r.grown
@@ -130,7 +134,8 @@ export class CompanyRecall {
   // One command: what it was done to, where, and what it showed; and where it left the company.
   private static take(campaign: CampaignView, r: Read, event: CampaignEvent) {
     const here = r.at.get(r.actor), whom = this.whom(campaign, event), delta = campaign.changed(event);
-    if (whom) { r.talked.add(whom); }
+    if (whom) { r.talked.add(whom); r.lately.set(whom, r.read + 1); }
+    for (const own of this.own(event)) { r.heard.add(own); }
     if (whom && here) { r.spoke.set(whom, here); r.saw.set(whom, here); }
     if (here && event.result === 'failure') {
       r.failed.set(here, (r.failed.get(here) ?? new Map()).set(event.action, r.grown));
@@ -330,6 +335,18 @@ export class CompanyRecall {
   sighted(id: string): boolean { return this.r.sighted.has(id); }
   // Whether the company has spoken with them, the last command included.
   talkedTo(id: string): boolean { return this.r.talked.has(id) || this.lastly.talked.has(id); }
+  // How many commands there had been when it last spoke with them, that one among them, the last command included.
+  talkedAt(id: string): number | undefined {
+    return this.lastly.talked.has(id) ? this.r.read + 1 : this.r.lately.get(id);
+  }
+  // Whether they have said these words of their own to it, the last command included (Telling's, `own:`).
+  heard(words: string, who: string): boolean {
+    const own = `own:${words}:${who}`;
+    return this.r.heard.has(own) || this.lastly.heard.has(own);
+  }
+  private static own(event: CampaignEvent): string[] {
+    return (event.voiced ?? []).filter(v => v.kind === 'greet' || v.kind === 'address').map(v => `${v.id}:${v.actor ?? ''}`);
+  }
   // Whether it has done this here, the last command included.
   did(place: string, command: string): boolean {
     const done = [...this.r.done.get(place) ?? [], ...this.lastly.from === place ? this.lastly.done : []];

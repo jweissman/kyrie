@@ -103,7 +103,9 @@ export class HonestPlayer {
       if (sale) { this.log.push(`  trades: ${sale}`); await this.perform(sale); return true; }
       // An act on them led for itself (an ask past a danger, an arm-wrestle), as it is led; a talk, for what it is led
       // for: never another of their rows in its place (the man with the black candle had been talked to, and left).
-      const want = lead.for ?? (lead.command && !/^talk_to\(/.test(lead.command) ? lead.command : undefined);
+      // Whoever has words of their own for what has changed is turned to for those, as the page's press does (Anew).
+      const words = lead.why === 'anew' && !lead.inside?.some(i => i.whys?.includes('anew'));
+      const want = lead.for ?? (lead.command && (words || !/^talk_to\(/.test(lead.command)) ? lead.command : undefined);
       const gold = replies.filter(c => c.command === want);
       if (want && !gold.length && want === lead.command) { this.log.push(`  does: ${lead.label}`); await this.perform(want); return true; }
       // As the page puts them (TalkQuestion.asked): what the talk is marked for, and what pays the company, first.

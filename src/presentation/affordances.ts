@@ -1,7 +1,7 @@
 import type { Mark, Why } from './glance-types';
 import { ThreatBearing } from './threat-bearing'; import { Attending } from './attending';
 import type { Choice } from './choice-list';
-import { AimRoute } from './aim-route';
+import { Anew, type News } from './anew'; import { AimRoute } from './aim-route';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
 import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden';
 import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
@@ -64,7 +64,8 @@ export interface Reading {
   opened?: Set<string>;
   // The choices that teach what an aim held and not followed waits on, or where it lies (see Undertakings.serving).
   // And those whose answer would give the company an aim (Givers).
-  serves?: Set<string>; gives?: ReadonlySet<string>;
+  // anew: whoever has something new since the company last spoke with them, and the acts that bear it out (Anew).
+  serves?: Set<string>; gives?: ReadonlySet<string>; anew?: ReadonlyMap<string, News>;
   // Places about the company it left having done nothing there, with nothing done since: no aim leads back to them.
   idle?: Set<string>;
   // Where someone or something the aim names stands, still able (see Glance.occupied).
@@ -284,8 +285,9 @@ export class Affordances {
     // blue question, a rose pip and the recruiting unmarked).
     // Blue is for a question whose answer teaches the company something, not for any word to be had of them (the
     // wagoner's "Offer him a hand" had drawn him blue).
-    const learned = Leaves.learned(person ? fresh : leaves, r);
-    const next = this.next(s, r, learned, fresh), joining = leaves.find(c => r.schema.get(c.command!) === 'recruit')
+    // Of someone met before, a question that could not have been put to them then (Anew).
+    const anew = Anew.led(r.anew?.get(s.id), fresh), any = Leaves.learned(person ? fresh : leaves, r);
+    const learned = anew.learned ?? any, next = this.next(s, r, learned, fresh), joining = leaves.find(c => r.schema.get(c.command!) === 'recruit')
       ?? leaves.find(c => r.willing?.has(c.command!) && !r.done.has(c.command!));
     const whys: Why[] = [...answer ? ['answer' as const] : [], ...named ? ['named' as const] : [], ...kin ? ['kin' as const] : [],
       ...held ? ['held' as const] : [], ...Leaves.swaying(s, fresh, r).whys,
@@ -304,7 +306,7 @@ export class Affordances {
       ...this.ownWhy(all, r), ...r.signs.has(s.id) ? ['sign' as const] : [],
       // So with a thing to read that would tell the company something (the eel-wife's notice on Tessary's Landgate
       // board, the adventure's hook, had been only under `all`: M21's playability list, PL-16).
-      ...this.spokenWhys({ learned, next, unmet: person ? !!s.asked && !talked : true }),
+      ...anew.whys, ...this.spokenWhys({ learned, next, unmet: !person || !!anew.learned || !!s.asked && !talked }),
       ...feature && looked ? ['unlooked' as const] : [], ...marvel.whys, ...person && joining ? this.joins(s.id, r) : []];
     // A talk is never led for a sale (OR-7530); the sale is kept inside it as borne (Promotion.inside), its witness,
     // so that the talk drawn payoff has a row inside that is (Uriel's, the Atlas threads' holds).
@@ -316,7 +318,7 @@ export class Affordances {
     const within: Partial<Record<Why, string>> = { ...answer?.command ? { answer: answer.command } : {},
       ...this.kept(kept, asked), ...moving[0] ? { advance: moving[0].command! } : {},
       ...take ? { spoils: take, ...!moving[0] ? { advance: take } : {} } : {},
-      ...this.spoken({ learned, next }), ...joining ? { companion: joining.command! } : {},
+      ...this.spoken({ learned, next }), ...anew.leaves, ...joining ? { companion: joining.command! } : {},
       ...looked ? { unlooked: looked.command! } : {}, ...person ? this.owedFor(s, leaves, screen) : {},
       ...Leaves.sign(s, { opener: this.command(opener), looked, leaves, r }),
       // The place's own act within (AT-07: the cart in the ditch lit worth a look, and nothing inside it).

@@ -7,6 +7,7 @@ import { AimLeads } from './aim-leads';
 import { AimMeans } from './aim-means';
 import { AimPlaces } from './aim-places';
 import { Alternatives } from './alternatives';
+import { Anew } from './anew';
 import { Companions } from './companions';
 import { CompanyLight } from './company-light';
 import { CompanyLodging } from './company-lodging';
@@ -82,6 +83,7 @@ export class GlanceReading {
     return { schema, args, touches, ...alternatives.size ? { alternatives } : {},
       ...AimMeans.kit(campaign, screen, rows, args), authored: Leaves.authored(rows, this.changes, screen),
       serves: Undertakings.serving(campaign, rows), gives: new Set(Givers.of(PlayerFrame.of(campaign)).keys()),
+      anew: Anew.of(PlayerFrame.of(campaign)),
       ...RowSets.of(campaign, rows),
       deals: Deals.among(Knowing.worn.bind(Knowing, campaign), schema, args),
       companions: Companions.possible(campaign), ...Home.reading(campaign, screen) };

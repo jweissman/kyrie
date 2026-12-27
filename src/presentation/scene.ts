@@ -24,6 +24,8 @@ export interface SceneSubject {
   live?: boolean;
   // Someone with something written to be asked of them.
   asked?: boolean;
+  // Someone met before with words of their own for what has changed since (see Anew).
+  anew?: boolean;
   // Someone with something for the company now: thanks that pay, a payment, a thing to hand over (see Owed). The
   // page badges their likeness, apart from danger (the owner's own play, 7 November).
   owed?: boolean;
@@ -82,14 +84,15 @@ export class SceneModel {
     const [name, ...role] = s.title.split(', ');
     // Dead or down is said apart, in its colour, and not again in the note ("dead dead": the cold evaluation).
     const said = row?.state ? s.note?.replace(/(?:^| · )(?:dead|down)$/, '') : s.note;
-    const note = [role.join(', '), said].filter(Boolean).join(' · '), live = s.choices.some(c => SceneModel.live(c));
+    const note = [role.join(', '), said].filter(Boolean).join(' · '), live = !!row?.anew
+      || s.choices.some(c => SceneModel.live(c));
     return { id: s.id, kind, name: name!, ...note ? { note } : {}, ...s.about ? { about: s.about } : {},
       ...row?.reckoning ? { danger: ChoiceList.chances[row.reckoning.danger] } : {},
       ...row?.portrait ? { portrait: row.portrait } : {}, ...row?.emblem ? { emblem: row.emblem } : {},
       ...row?.says?.length ? { says: row.says } : {},
       ...row?.state ? { state: row.state } : {}, ...row?.recruit ? { recruit: row.recruit } : {},
       ...row?.stake && live ? { stake: true } : {}, ...row?.asked ? { asked: true } : {}, ...live ? { live } : {},
-      ...row?.owed && live ? { owed: true } : {},
+      ...row?.owed && live ? { owed: true } : {}, ...row?.anew ? { anew: true } : {},
       choices: s.choices.map(c => this.bare(c, name!)).map(c => row?.kind === 'animal' ? this.led(c) : c) };
   }
   // Something there is to say or do now (the owner, 7 November: a person ringed in gold after all they had to say was

@@ -24,6 +24,16 @@ Feature: Acts offered in a scene
     In: the rest past the four
     Test: puts a way an aim names first among its ways, a walk of the town's among them
 
+  Scenario: Somebody met before with something new to say is among the four until spoken to (OR-12411)
+    Spec: test/small/something-new.test.ts
+    In: somebody met before with something new to say
+    Test: is on the first page once their words have changed, with no mark, until they are spoken to
+
+  Scenario: Somebody met before is led to for a question newly to be asked, blue where it would teach something (OR-12411)
+    Spec: test/small/something-new.test.ts
+    In: somebody met before with something new to say
+    Test: is led to for a question that could not have been put to them then, drawn blue as it would teach something
+
   Scenario: A way the act just done told of leads the ways past the four (OR-8006)
     Spec: test/small/place-one-page-after.test.ts
     In: the rest past the four

@@ -8,7 +8,7 @@ import { Journeys } from './journeys';
 import { Days } from './days'; import { Answers } from './answers';
 import { NightSkies } from './night-skies';
 import { RuleWords } from './rule-words';
-import { ModuleWriter, ObservationText, EntityIndex, Delta } from 'kyr-lang';
+import { ModuleWriter, ObservationText, EntityIndex, Delta, type Call } from 'kyr-lang';
 
 export type Voiced = NonNullable<CampaignEvent['voiced']>[number];
 // What the company is told of what a command made happen, in the voice tables' words: chosen for the moment, never
@@ -198,13 +198,9 @@ export class Telling {
     // both said "Back for more of my wisdom", seven manners shared by thirty people (W18). Their own for a return
     // (Greets again) are said instead, if they have them: of several, the first whose when holds (R57).
     if (!question && (h.kind === 'greet' || h.kind === 'address')) {
-      const again = this.holding(campaign, this.words(campaign, 'regreeting', actor));
-      if (again && context.moment === 'again') { return this.own(campaign, h, again, speaking); }
-      // What they would say now that something has changed, where they have not said it yet, is said on a return too: a
-      // boy whose hero had killed the wolf since "turned to you" (returner-v3-1, P150; OR-12343).
-      if (own && this.timely(campaign, own) && !memory.pairs.has(`own:${own}:${actor}`)) {
-        return this.own(campaign, h, own, speaking);
-      }
+      const again = context.moment === 'again'
+        ? this.returning(campaign, actor, w => memory.pairs.has(`own:${w}:${actor}`)) : undefined;
+      if (again) { return this.own(campaign, h, again, speaking); }
       // With no words of their own for a return, they turn to the company, and that is said: "Talk to your cousin" had
       // printed nothing at all (cold play 6, CL-54).
       if (own || turned) { return { id: 'own-again', kind: h.kind, actor, text: Voice.render(Telling.turns, speaking) }; }
@@ -255,6 +251,22 @@ export class Telling {
   private static holding(campaign: CampaignView, words: string[]): string | undefined {
     return words.find(w => this.timely(campaign, w) && campaign.world.test(ModuleWriter.call(`${w}_when`)))
       ?? words.find(w => !this.timely(campaign, w));
+  }
+  // What someone met before says of their own as the company turns to them again: their words for a return, where some
+  // hold; else what they would say now that something has changed, where they have not said it yet (said): a boy whose
+  // hero had killed the wolf since "turned to you" (returner-v3-1, P150; OR-12343).
+  private static returning(campaign: CampaignView, actor: string, said: (words: string) => boolean):
+    string | undefined {
+    const again = this.holding(campaign, this.words(campaign, 'regreeting', actor));
+    const own = again ? undefined : this.holding(campaign, this.words(campaign, 'greeting', actor));
+    return again ?? (own && this.timely(campaign, own) && !said(own) ? own : undefined);
+  }
+  // What those words wait on, where they were written for a change and are not said yet (Anew, OR-12411): none while a
+  // question of theirs waits to be answered, which they put again instead.
+  static changed(campaign: CampaignView, actor: string, said: (words: string) => boolean): Call | undefined {
+    const words = this.returning(campaign, actor, said);
+    return words && this.timely(campaign, words) && !said(words) && !RuleWords.asked(campaign, actor)
+      ? ModuleWriter.call(`${words}_when`) : undefined;
   }
   private static timely(campaign: CampaignView, words: string): boolean {
     return campaign.world.module.queries.some(q => q.name === `${words}_when`);

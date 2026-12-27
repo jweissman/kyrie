@@ -34,6 +34,19 @@ describe('the four, by obligation', () => {
     expect(four([notice, dog, agent])[0]).toBe('agent');
     expect(four([notice, dog, agent, way]).indexOf('agent')).toBeGreaterThan(0);
   });
+  // The boy whose hero had been given his name back stood seven presses from the landing (returner-v3-1).
+  it('keeps a place for whoever has something new, after the aim\'s step and among no more than four (OR-12411)', () => {
+    const wat = cand('wat', 'talk', ['anew'], { subject: 'wat' }), aim = cand('road', 'way', ['toward'], { exit: 'road' });
+    expect(four([...busy(), aim, wat]).slice(0, 2)).toEqual(['road', 'wat']);
+    expect(four([...busy(), aim, wat])).toHaveLength(4);
+    // Though two others here have the places a talk may have, each marked.
+    const talks = ['ada', 'nan'].map(who => cand(who, 'talk', ['spoils'], { subject: who }));
+    const led = Promotion.pick([...talks, ...busy(), aim, wat], at);
+    expect(led.map(p => p.choice)).toContain('wat');
+    expect(led.find(p => p.choice === 'wat')!.aspects).toEqual([]);
+    // None is owed them for a question that was always there to ask.
+    expect(four([...talks, ...busy(), aim, cand('wat', 'talk', ['asked'], { subject: 'wat' })])).not.toContain('wat');
+  });
   it('keeps a sale inside a talk by its offer even when the commands suggest the opposite (OR-7530)', () => {
     const sale = 'barter(ring)', take = 'sell_story(chest)';
     const trader = cand('aldred', 'talk', ['spoils'], { sale, leaves: { spoils: sale } });

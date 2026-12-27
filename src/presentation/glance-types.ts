@@ -54,6 +54,9 @@ export type Why =
   // Whoever the company is talking with: what is next to ask them (the reeve's own topics had stood in the rest while
   // she was spoken to: cold play 4, CL-49).
   | 'talking'
+  // Someone spoken with before who has something new: words of their own for what has changed since, or a question that
+  // could not have been put to them then (Anew, OR-12411). It promises no more than that: what teaches is 'asked' too.
+  | 'anew'
   // What was won, put to use: someone here who buys a treasure the company carries; someone who adds to what it can do
   // (a lesson, a spell) for what it can pay.
   | 'spoils' | 'means'
@@ -292,8 +295,8 @@ export interface Successor { kind: 'consequence' | 'lead'; text: string; at?: st
 // who: the one perceived nearest along it (the first of them), for the way's row to name where the company knows them.
 export interface Sensed { to: string; aspect: Aspect; far: number; who?: string }
 // What a row is owed among the four, before any score (see Obligations): whom the place is about, what will not wait,
-// the aim's step, the best of what is marked, anything else.
-export type Duty = 'keeper' | 'urgent' | 'purpose' | 'need' | 'opportunity' | 'relevance';
+// the aim's step, whoever has something new for the company, the best of what is marked, anything else.
+export type Duty = 'keeper' | 'urgent' | 'purpose' | 'need' | 'word' | 'opportunity' | 'relevance';
 // A duty the four could not meet, and the rows that held them (see Obligations).
 // said: why, where it is not the four held full (a keeper's place kept while a marked act is held: OR-7362).
 export interface Conflict { duty: Duty; choice: string; label: string; held: { choice: string; duty: Duty }[];

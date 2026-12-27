@@ -35,8 +35,9 @@ export class Attending {
       // Someone with nothing to be said to them but goodbye is there, not someone to talk to (the owner, 9 November:
       // a likeness clicked, a conversation opened, and only "Take your leave" in it). What is done about them stays,
       // and a blow is done, not said: goblins talked round and talked to had held "Attack the goblins" alone, in a
-      // talk drawn as that blow (OR-698, cold plays 1 and 4).
-      if (rest.every(c => c.does === 'attack' && !c.children)) { return { ...s, choices: [...deeds, ...rest] }; }
+      // talk drawn as that blow (OR-698, cold plays 1 and 4). But one with words of their own for what has changed
+      // since is talked to for those (Anew).
+      if (rest.every(c => c.does === 'attack' && !c.children) && !(s.anew && talk)) { return { ...s, choices: [...deeds, ...rest] }; }
       return { ...s, choices: [{ id: `${s.id}#talk`, label: `Talk to ${this.called(s)}`, tone: 'person', opens: 'talk',
         ...talk?.command ? { command: talk.command, does: 'talk_to' } : {}, children: rest.length ? rest : [] }, ...deeds] };
     }

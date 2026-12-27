@@ -95,8 +95,9 @@ export class Promotion {
     hungry: [2, 0], hurt: [2, 1], night: [2, 2], exposed: [2, 3],
     companion: [3, -3], spoils: [3, -2], owed: [3, -2], sways: [3, -2],
     means: [3, -1], life: [3, 0], own: [3, 1], sign: [3, 2],
-    // Whoever is spoken to leads after one who would come along, a payment, what was won (CL-49).
-    talking: [3, -1.5], asked: [3, 3],
+    // Whoever is spoken to leads after one who would come along, a payment, what was won (CL-49); then whoever has
+    // something new since the company last spoke with them, once (Anew, OR-12411).
+    talking: [3, -1.5], anew: [3, -1.25], asked: [3, 3],
     // The ends a story here may come to: after who may yet tell of it, before any way on.
     unlooked: [3, 4], wonder: [3, 0], ends: [3, 3.5],
     // Whom the place is about: after what the place offers, so that the fill never leads them over a marked act, and
@@ -250,9 +251,9 @@ export class Promotion {
   // action slots as a general matter"): an unmarked need gives its place to a marked act, and stays in reach under
   // More. The mage's cold walk had led "Tend Gesk" unmarked for its last twenty turns while the Hall's ways deeper
   // were left out (41 of the census walks' 119 resting pages left a mark out for a bare row, 25 of them a need).
-  // Not whom the place is about, owed a place of its own (see Obligations).
+  // Not whom the place is about, nor whoever has something new for the company, each owed a place (see Obligations).
   private static opportunity(x: Fit): boolean {
-    return this.tiers[x.best][0] >= 2 && x.best !== 'talking' && x.best !== 'keeper';
+    return this.tiers[x.best][0] >= 2 && !['talking', 'anew', 'keeper'].includes(x.best);
   }
   // In the dark with an aim followed, the light is the aim's next step: nothing else can be done until it is made, and
   // the gold had gone out on every dark threshold the aim led over (the laboratory's blind walks: 89 turns of 2,520
@@ -565,7 +566,7 @@ export class Promotion {
       const command = c.leaves?.[w], borne = w === 'own' || (w === 'spoils' && command === c.sale);
       // What is next to ask whoever is spoken to, what they have just raised, and a room they let, are found inside
       // their talk, drawn by nothing of their own.
-      if (!command || (!Aspects.draws(w) && !['talking', 'opened', 'home'].includes(w))) { continue; }
+      if (!command || (!Aspects.draws(w) && !['talking', 'anew', 'opened', 'home'].includes(w))) { continue; }
       const had = out.get(command), drawn = { whys: [w], marks: [] };
       out.set(command, { command, aspects: [...new Set([...had?.aspects ?? [], ...Aspects.of(drawn)])],
         whys: [...new Set([...had?.whys ?? [], w])], ...borne && (!had || had.borne) ? { borne: true as const } : {},
