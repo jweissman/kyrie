@@ -17,8 +17,7 @@ import { ForecastScopes, type Scope, type WrittenForecast } from './forecast-sco
 import { ForecastCause } from './forecast-cause';
 import { Engagement } from '../campaign/engagement'; import { Muster } from '../muster';
 import type { Encounter } from '../campaign/encounters';
-import type { CampaignView } from '../campaign-view';
-import type { Creature } from '../creature';
+import type { CampaignView } from '../campaign-view'; import type { Creature } from '../creature';
 import type { CompanyOrder, Fighter, Moment } from '../model';
 
 export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
@@ -80,8 +79,7 @@ export class DangerSense {
   // kept by one key under two bars (OR-9403).
   private static forecast(set: Sides): Reckoning {
     return this.kept(set, () => {
-      const bar = set.place.moment ? ReckonSample.assault : ReckonSample.mortality;
-      const reckoning = this.judge(this.play(set, bar), set.ours, set.foes);
+      const reckoning = this.judge(this.play(set, this.bar(set)), set.ours, set.foes);
       return set.place.terms?.yields ? { ...reckoning, text: `${reckoning.text} ${DangerSense.bout}`, bout: true }
         : reckoning;
     });
@@ -107,18 +105,20 @@ export class DangerSense {
   // one into it). Always read of the fights in their order, never of a whole reckoning made before it, so that it is
   // the same whatever was reckoned first. It is the whole reckoning's answer (test/small/forecast-asks) but where the
   // first few fights put past doubt what the later ones undo: none of the 355 bands of fourteen lives.
-  static asks(campaign: CampaignView, group: string): boolean {
-    const set = this.setup(campaign, group);
+  // coming: as it falls on whoever comes in to it, held to an assault's bar, as the row of a way in is (assault).
+  static asks(campaign: CampaignView, group: string, coming = false): boolean {
+    const met = this.setup(campaign, group), set = met && coming ? this.joins(campaign, group, met) ?? met : met;
     if (!set) { return false; }
     const { id, canon } = set, line = this.lost(set), asked = this.scope.asked;
     let said = asked.get(id, canon);
     for (const played: Trial[] = []; said === undefined;) {
       for (let n = 0; n < this.trials; n++) { played.push(this.trial(set, played.length)); }
-      said = ReckonSample.asks(played, line);
+      said = ReckonSample.asks(played, line, this.bar(set));
       if (said !== undefined) { asked.set(id, canon, said); }
     }
     return said;
   }
+  private static bar({ place }: Sides): number { return place.moment ? ReckonSample.assault : ReckonSample.mortality; }
   // The odds under which a fight is said it could be lost: three in four alone, three in five together (see judge).
   private static lost(set: Sides): number { return set.ours.length === 1 ? 0.75 : 0.6; }
   // Whether a fight is beyond the company (grave or deadly: Outmatched), as reckon would say, by as few of the same
@@ -431,16 +431,17 @@ export class DangerSense {
   // the company comes otherwise than foreseen (hurt on the way, its light gone out), the fight joined has another key
   // and is reckoned there, as it would have been.
   private static braced(campaign: CampaignView, group: string, set: Sides): Reckoning | undefined {
+    const joined = this.joins(campaign, group, set);
+    return joined && this.forecast(joined);
+  }
+  private static joins(campaign: CampaignView, group: string, set: Sides): Sides | undefined {
     const moment = Engagement.moment(campaign, group), braced = this.scope.braced;
-    if (!moment) { return undefined; }
-    let joined = braced.get(set.id, set.canon);
-    if (!joined) {
-      const { catalog, ...where } = set.place, store = new CreatureStore(catalog, [...set.ours, ...set.foes]);
-      const battle = Battle.encounter(store, Muster.opposed(set.ours, set.foes),
-        { seed: `${set.key.seed}:braced`, ...where, moment, rehearsed: true });
-      joined = braced.set(set.id, set.canon, this.joining(battle));
-    }
-    return this.forecast(joined);
+    const made = moment && braced.get(set.id, set.canon);
+    if (!moment || made) { return made; }
+    const { catalog, ...where } = set.place, store = new CreatureStore(catalog, [...set.ours, ...set.foes]);
+    const battle = Battle.encounter(store, Muster.opposed(set.ours, set.foes),
+      { seed: `${set.key.seed}:braced`, ...where, moment, rehearsed: true });
+    return braced.set(set.id, set.canon, this.joining(battle));
   }
   // How the fight a band falls on the company with as it comes into its room would go, opening on the moment it gives
   // (braced): what a way into a band heard from here, that falls on whoever comes in, is reckoned by (ChoiceFight's
