@@ -324,7 +324,9 @@ Repeat the two-client walk above, stop and start the container with the same vol
 open another session. Request the branch's full CI run for the game and rules changes before landing. Leave the
 nightly and landing to the lead.
 
-Use the following only after choosing a Fly organization, budget and unique app name. Set APP and ORG in the
+fly.toml builds the Dockerfile's `hosted` target: the service, with OpenAI's tunnel client beside it when
+`CONTROL_PLANE_TUNNEL_ID` and `CONTROL_PLANE_API_KEY` are set (DR-476). The app prepared on 26 December, and who does
+what to try it, are in [hosted-table.md](../design/hosted-table.md), "Trying it on Fly". Use the following only after choosing a Fly organization, budget and unique app name. Set APP and ORG in the
 shell, replace the placeholder app in fly.toml and use the same region for the app and volume. Run with shell
 tracing disabled. The default mounts a single volume in iad. Do not scale out a file-backed writer.
 
