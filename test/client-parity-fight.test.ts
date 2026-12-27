@@ -20,7 +20,11 @@ class Pair {
     const host = new EngineHost((m: Message) => { if (m.kind === 'frame' && m.frame.combat) { turns++; } });
     await host.handle({ kind: 'begin', campaign: 'world', seed: 'a1', origin: 'wanderer',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
-    const held = host as unknown as { session: PlaySession }, kept = held.session.checkpoint(), save = kept.save;
+    const held = host as unknown as { session: PlaySession };
+    // What the world held through the first frame taken up first: a fight at once would go before it (OR-9363), and the
+    // page takes it up after between frames, the terminal at its next command.
+    await held.session.soon();
+    const kept = held.session.checkpoint(), save = kept.save;
     // Hardy enough to see the fight through, so both are compared after it and not at a death.
     for (const m of save.creatures.filter(x => save.state.partyIds.includes(x.id))) {
       m.base.maxHp = 300; m.state.hp = 300;
