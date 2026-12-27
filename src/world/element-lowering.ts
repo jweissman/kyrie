@@ -6,8 +6,8 @@ import { HoledKyr, type HoledField } from './holed-kyr';
 // What the parser's fields for the chain's constructs say, each where its own field has it.
 interface Fielded { id: string; name: string; space: { parent: string };
   sides: [string, string]; minutes: Numeral; place: string; aspect: string; text: string; role: string; raceId: string;
-  backgroundId: string; manner?: { text: string }[]; speaker: string; report: string; title: string; of: string;
-  at: string; when?: object; bindings: Record<string, string>; type: string; toward: string[];
+  backgroundId: string; gear?: string[]; manner?: { text: string }[]; speaker: string; report: string; title: string;
+  of: string; at: string; when?: object; bindings: Record<string, string>; type: string; toward: string[];
   call: { name: string; args: string[] }; requires: { right: { value?: unknown } }; say: string; teaches: string }
 
 // The one place an element's declarations meet the language: its author's Kyr read into them (read), and each made
@@ -26,8 +26,8 @@ export class ElementLowering {
     });
   }
   private static readonly shapes = 'a Place (a room within, outdoors), a Passage (a path, taking minutes), an '
-    + 'Observe (when true), a Person (Role, Ancestry, Background, Peaceable, Pronouns, Manner), a Topic (when, once, '
-    + 'that Says), a fact, an Initially Assert leadsTo or bringsUp of one, a Rule '
+    + 'Observe (when true), a Person (Role, Ancestry, Background, Carries, Peaceable, Pronouns, Manner), a Topic '
+    + '(when, once, that Says), a fact, an Initially Assert leadsTo or bringsUp of one, a Rule '
     + '(when it is brought up, that says and teaches it), an Objective (when, toward) or a Stage';
 
   // A country's line for a declaration of an element's, its holes filled: its value, with the Kyr it stands for.
@@ -52,8 +52,9 @@ export class ElementLowering {
       case 'sight': return ['observation', { id: d.id, place: d.place, when: { kind: 'boolean', value: true },
         text: d.text, aspect: d.as }];
       case 'person': return ['person', { id: d.id, name: d.name, place: d.at, raceId: d.folk, classId: 'commoner',
-        level: 1, actions: [], role: d.role, backgroundId: d.background, peaceable: true,
-        authored: ['raceId', 'backgroundId'],
+        level: 1, actions: [], role: d.role, backgroundId: d.background,
+        ...d.carries ? { gear: d.carries } : {}, peaceable: true,
+        authored: ['raceId', 'backgroundId', ...d.carries ? ['gear'] : []],
         spec: { id: d.id, name: d.name, type: 'group', states: [], changes: [] },
         manner: [{ kind: 'Pronouns', text: `pron_${d.pronouns}` }, { kind: 'Manner', text: `manner_${d.manner}` }] }];
       case 'answer': return ['action', { id: d.id, name: d.asked, description: '', speaker: d.of, topic: true,
@@ -85,7 +86,7 @@ export class ElementLowering {
       case 'passage': return { is: 'way', id, name, between: v.sides, minutes: v.minutes };
       case 'observation': return { is: 'sight', id, place: v.place, as: v.aspect, text: v.text };
       case 'person': return { is: 'person', id, name, at: v.place, role: v.role, folk: v.raceId,
-        background: v.backgroundId, pronouns, manner };
+        background: v.backgroundId, ...v.gear ? { carries: v.gear } : {}, pronouns, manner };
       case 'action': return { is: 'answer', id, of: v.speaker, asked: name, says: v.report,
         ...v.requires.right.value === true ? {} : { when: v.requires.right } };
       case 'entity': return v.type === 'fact' ? { is: 'fact', id, says: name } : undefined;

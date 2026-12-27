@@ -3,7 +3,7 @@ import { PersonFields } from './person-fields';
 type Field = { field: string; value: unknown };
 // A Person's part as a generator says it (OR-8067): its word and what follows the word, from which both the parser's
 // own field for it (PersonFields, as PersonParser's actions make it) and its Kyr are made, so the two never differ.
-export type PersonPart = ['Role', string] | ['Ancestry' | 'Profession' | 'Background' | 'Calling' | 'Pronouns'
+export type PersonPart = ['Role', string] | ['Ancestry' | 'Profession' | 'Background' | 'Calling' | 'Carries' | 'Pronouns'
   | 'Species' | 'Temperament' | 'Manner' | 'Lair' | 'Refuge' | 'Fears' | 'Variant', string] | ['Peaceable']
   | ['Numbers' | 'Level', number] | ['Offers', string, string, number] | ['Sells', string, number, number]
   | ['Buys', string, number];
@@ -30,6 +30,7 @@ export class PersonParts {
       case 'Buys': return { field: 'buys', value: { what: w[1], fee: w[2] } };
       case 'Ancestry': return PersonFields.race(w[1]);
       case 'Calling': return PersonFields.calling(w[1]);
+      case 'Carries': return PersonFields.carries(w[1]);
       case 'Profession': return { field: 'professionId', value: w[1] };
       case 'Background': return { field: 'backgroundId', value: w[1] };
       case 'Pronouns': return PersonFields.pronouns(w[1]);

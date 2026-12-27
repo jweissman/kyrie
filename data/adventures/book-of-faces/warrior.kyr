@@ -345,7 +345,7 @@ Module ombra "The Book of Faces" {
   }
   // ── 8. Fear: Second Hesk ──────────────────────────────────────────────────────────────────────────────────────────
   Person wr_rook "Second Pen Hesk" at wr_l8 {
-    Role "a boy of sixteen, sworn to the Guild last week, with a lamp put out". Ancestry human. Calling warrior. Level 1. Peaceable. Pronouns he. Manner cheerful.
+    Role "a boy of sixteen, sworn to the Guild last week, with a lamp put out". Carries lamp. Ancestry human. Calling warrior. Level 1. Peaceable. Pronouns he. Manner cheerful.
     State holding blocking "A boy is standing against the wall of the eighth landing with a sword held out in front of him in both hands, and the sword is shaking, and so is the rest of him, and he is between you and the flight above.".
     Guards wr_f9.
     Greets "'Hesk,' says the boy, and swallows, and starts again. 'Pen Hesk. Second. Of the Guild. A Second says his name before he strikes.' His voice breaks on 'strikes'. 'I am to ask you,' he says, with great care, as if reading it off the inside of his skull, 'whether you are afraid. And then I am to fight you. That is the eighth landing. I am very sorry about the lamp.'".

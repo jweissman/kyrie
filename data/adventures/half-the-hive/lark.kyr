@@ -13,7 +13,7 @@ Module hume "Half the Hive" {
     Objects "Squire Corve looks at the flask in your hands, and goes white, and then red, and says nothing at all, and goes out of the room.".
   }
   Person halse "Halse" at chantry_yard {
-    Role "the Larkhill bailiff: a big slow lowlander with a cudgel, who touches his hat to everyone".
+    Role "the Larkhill bailiff: a big slow lowlander with a cudgel, who touches his hat to everyone". Carries club.
     Ancestry human. Calling warrior. Level 3. Peaceable. Pronouns he. Manner stoic.
     Greets "A big man by the chantry gate touches his hat. 'Squire's in his study. Go in. He'll want to show you the drawings.' He sighs, very slightly. 'He'll want to show you all of them.'".
   }

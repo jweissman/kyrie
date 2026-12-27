@@ -1,0 +1,24 @@
+{
+  "about": "What a described person has in hand or about them, by the word their description names it with, as the catalog's kind they are given for it (gives), and the other kinds that are that thing too (or). Read of a trade's line as its person is written (src/world/held.ts), so that whoever is seen leaning on a spear has one; and by test/small/described-have-it, of every person the generation and the scenarios write. A word is a regular expression, whole words only. What the catalog has no kind for (a sickle, a billhook, a chisel) is under none, said so and given nothing.",
+  "held": [
+    { "said": "axe(?:s|-helve)?|hatchets?", "gives": "handaxe", "or": ["battleaxe"] },
+    { "said": "swords?", "gives": "shortsword", "or": ["longsword", "broadsword", "greatsword", "claymore", "falchion", "cutlass", "scimitar", "rapier", "katana", "wakizashi"] },
+    { "said": "blades?", "gives": "shortsword", "or": ["dagger", "longsword", "broadsword", "greatsword", "claymore", "falchion", "cutlass", "scimitar", "rapier", "katana", "wakizashi"] },
+    { "said": "knife|knives|daggers?", "gives": "dagger", "or": [] },
+    { "said": "(?:eel-|short )?spears?|pikes?", "gives": "spear", "or": ["pike", "pole_arm", "pilum", "javelin", "trident", "bident"] },
+    { "said": "sta(?:ff|ves)|crooks?", "gives": "staff", "or": ["quarterstaff"] },
+    { "said": "cudgels?|clubs?|sticks?", "gives": "club", "or": ["greatclub", "staff", "quarterstaff"] },
+    { "said": "(?<=(?:his|her|their) )bows?|bows?(?= in hand| and arrows)|longbows?|shortbows?", "gives": "shortbow", "or": ["longbow", "composite_bow"] },
+    { "said": "crossbows?", "gives": "light_crossbow", "or": ["heavy_crossbow"] },
+    { "said": "hammers?", "gives": "hammer", "or": ["light_warhammer", "heavy_warhammer"] },
+    { "said": "picks?", "gives": "light_pick", "or": ["heavy_pick"] },
+    { "said": "spades?|shovels?", "gives": "shovel", "or": [] },
+    { "said": "ropes?(?! and a wheel)", "gives": "rope", "or": ["rope_of_climbing"] },
+    { "said": "poles?", "gives": "pole", "or": [] },
+    { "said": "nets?", "gives": "fishing_net", "or": [] },
+    { "said": "lanterns?", "gives": "lantern", "or": [] },
+    { "said": "(?<=(?:with|trimming) (?:a|his|her|their) )lamps?", "gives": "lamp", "or": ["lantern"] },
+    { "said": "torch(?:es)?", "gives": "torch", "or": [] }
+  ],
+  "none": ["sickle", "billhook", "scythe-blade", "chisel", "mallet", "shears", "saw", "saws", "penknife", "flensing knife", "best sword", "hired swords", "knives ground", "lashed poles", "for (?:an?|the) [\\w-]+", "eel-men pole"]
+}

@@ -334,7 +334,7 @@
   Observe {t}_morwen_pack_soft near {t}_morwen when watch(clock) >= 576 "Morwen Ashlock's new cards have gone soft at the corners already.".
   Person {t}_morwen "Morwen Ashlock" at {t}_taproom {
     Role "an old boatwoman going down to her boat for the night" when at({t}_morwen, {t}_green).
-    Role "an old boatwoman playing patience at the window table". Ancestry human. Calling thief. Background laborer. Level 1. Peaceable. Manner stoic. Pronouns she.
+    Role "an old boatwoman playing patience at the window table". Carries lantern. Ancestry human. Calling thief. Background laborer. Level 1. Peaceable. Manner stoic. Pronouns she.
     // What she keeps of the company: a cheat or a black card caught at her table, a hand walked out on, or one played.
     Greets "Morwen Ashlock turns her cards face down as you come." when {t}_cards_caught(party).
     Greets "'You left your cards on my table,' says Morwen Ashlock. 'Sit, if you are sitting this time.'" when {t}_cards_walked(party).

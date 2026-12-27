@@ -41,7 +41,7 @@
   Rule {t}_theft_blamed_out when {t}_theft_wrong(party) { Assert noised({t}_theft_blamed, {t}, shrine_talk). }
   // ---- Escort: an old pilgrim who will walk to the place of his wife's coin whatever anyone says.
   Person {t}_pilgrim "Osmund Pyle" at {t}_taproom {
-    Role "an old man with a stick and a bad hip, who means to walk to the place his wife used to leave a coin, and has been told by everyone that he will not get there". Ancestry human. Peaceable. Manner stoic. Pronouns he.
+    Role "an old man with a stick and a bad hip, who means to walk to the place his wife used to leave a coin, and has been told by everyone that he will not get there". Carries club. Ancestry human. Peaceable. Manner stoic. Pronouns he.
     Greets "An old man puts a coin on the table by the door and does not look up from it. 'I am going,' says Osmund Pyle. 'I will go slowly, and I will go alone if I must, and I would rather not.'".
   }
   Initially Assert acceptsEscort({t}_pilgrim, party). Initially Set thanks({t}_pilgrim) to 14.

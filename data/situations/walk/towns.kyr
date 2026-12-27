@@ -16,7 +16,7 @@ Module walk "The Walk of the Milestones" {
   Initially Assert state(gate_bar_a, open).
   Measure fed_a(group). Measure mass_a(group).
   Person band_a "the walkers" nowhere {
-    Role "a band of the Walk, barefoot, with ash staves". Calling commoner. Numbers 8. Level 1. Peaceable. Manner cheerful.
+    Role "a band of the Walk, barefoot, with ash staves". Carries staff. Calling commoner. Numbers 8. Level 1. Peaceable. Manner cheerful.
     Arrives at green_a when day(clock) >= 2.
   }
   Thing chalk_a "the chalk on the well-stone" at green_a { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
@@ -45,7 +45,7 @@ Module walk "The Walk of the Milestones" {
   Initially Assert state(gate_bar_b, open).
   Measure fed_b(group). Measure mass_b(group).
   Person band_b "the walkers" nowhere {
-    Role "a band of the Walk, barefoot, with ash staves". Calling commoner. Numbers 10. Level 1. Peaceable. Manner cheerful.
+    Role "a band of the Walk, barefoot, with ash staves". Carries staff. Calling commoner. Numbers 10. Level 1. Peaceable. Manner cheerful.
     Arrives at green_b when day(clock) >= 4.
   }
   Thing chalk_b "the chalk on the well-stone" at green_b { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
@@ -69,7 +69,7 @@ Module walk "The Walk of the Milestones" {
   Initially Assert state(gate_bar_c, open).
   Measure fed_c(group). Measure mass_c(group).
   Person band_c "the walkers" nowhere {
-    Role "a band of the Walk, barefoot, with ash staves". Calling commoner. Numbers 10. Level 1. Peaceable. Manner cheerful.
+    Role "a band of the Walk, barefoot, with ash staves". Carries staff. Calling commoner. Numbers 10. Level 1. Peaceable. Manner cheerful.
     Arrives at green_c when day(clock) >= 6.
   }
   Thing chalk_c "the chalk on the well-stone" at green_c { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
@@ -93,7 +93,7 @@ Module walk "The Walk of the Milestones" {
   Initially Assert state(gate_bar_d, open).
   Measure fed_d(group). Measure mass_d(group).
   Person band_d "the walkers" nowhere {
-    Role "a band of the Walk, barefoot, with ash staves". Calling commoner. Numbers 10. Level 1. Peaceable. Manner cheerful.
+    Role "a band of the Walk, barefoot, with ash staves". Carries staff. Calling commoner. Numbers 10. Level 1. Peaceable. Manner cheerful.
     Arrives at green_d when day(clock) >= 8.
   }
   Thing chalk_d "the chalk on the well-stone" at green_d { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }

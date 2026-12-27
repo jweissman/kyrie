@@ -12,6 +12,7 @@ import type { Region } from '../region-writer';
 import type { Animal, Community, Resident, Workplace } from './community';
 import { Features } from '../features';
 import { Foundings } from '../founding';
+import { Held } from '../held';
 import { Likeness } from '../../paintings/likeness';
 import { Portraits } from '../../paintings/portraits';
 import type { Sought } from '../../paintings/sitters';
@@ -117,6 +118,7 @@ export class CommunityWriter {
       ancestry: r.ancestry, background: r.work.background,
       profession: Overlays.has(r.work.background, 'profession') ? 'yes' : '',
       calling: this.calling(r.work.background), likeness: this.likeness(region, r),
+      carries: Held.carried(r.seen, tavern ? r.tavern : ''),
       sells: (r.work.sells ?? []).map(([kind, price, count]) => ` Sells ${kind} for ${price} coin from ${count}.`).join(''),
       pronoun: r.pronoun, manner: r.manner, seen: this.met(r.seen, r, s.name),
       tavern: tavern ? this.met(r.tavern, r, s.name) : '',

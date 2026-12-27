@@ -42,7 +42,7 @@ Module arcology "The Numbered House" {
 
   // --- the man in the cage -------------------------------------------------------------------------------------
   Person salvager "Someone" at cage {
-    Role "salvager". Level 2. Peaceable. Pronouns he.
+    Role "salvager". Carries lantern. Level 2. Peaceable. Pronouns he.
     Greets "A man sits in the corner of the cage with one leg stuck out stiff before him, bound in a strip of tent-cloth and a splint made from a tent-pole. He lifts his head, and does not seem to believe what he sees. 'I am very glad,' he says, 'that you are not the Usher.'".
     State trapped "The man in the cage has a splint on his leg and a face the colour of dough. A tin lantern with its wick burned down sits by his hand.".
     State freed "The salvager leans on your shoulder, grey, grateful and talkative.".

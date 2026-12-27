@@ -97,7 +97,7 @@ Module ravine "Fallen into the ravine" {
   Event teague_heard at ravine when state(cut, tried) and at(teague, further) and able(teague) and not knows(party, held) "Grit comes down from the lip, and a man looks over against the strip of sky, a coil of rope on his shoulder. 'Hurt, are you?' he calls. 'Give up the copper, and you get the rope.' {fellow} spits. 'Teague. My partner, till this morning.'" teaches held then { }
   // Gone from the rope, he leaves it where he stood: let down, or coiled at the top for a climber to reach.
   Person teague "Teague" at further {
-    Role "Teague, the salvager's partner, who keeps the rope at the lip of the cut". Ancestry human. Numbers 1. Level 1. Temperament territorial. Lair further. Pronouns he.
+    Role "Teague, the salvager's partner, who keeps the rope at the lip of the cut". Carries rope. Ancestry human. Numbers 1. Level 1. Temperament territorial. Lair further. Pronouns he.
     Carries club.
     Warns "At the lip of the cut stands a salvager with a coil of rope on his shoulder and a club in his fist. He does not put either down.".
     Comes "Teague comes at you with the club.".

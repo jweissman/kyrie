@@ -22,6 +22,7 @@ import { RegionKey } from './region-key';
 import { ColdHouses } from './cold-houses';
 import { TownStanding } from './town-standing';
 import { Surveyors } from './surveyors';
+import { Held } from './held';
 import { SettlementArchetypes, type SettlementArchetype } from './settlement-archetypes';
 import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 
@@ -250,7 +251,8 @@ export class ReferenceSettlement {
       .map(([what, fee]) => ['Buys', what, fee] as PersonPart);
     return SettlementWriter.purse(ModuleSource.person(this.made, { id: `${t}_innkeeper`, name: s.innkeeper,
       at: `${t}_taproom`, parts: [['Role', `${words.role ?? own.role} at ${s.name}, who ${words.dealer}`],
-        SettlementWriter.of(s, 'innkeeper', region), ['Profession', 'herbalist'], ['Peaceable'],
+        SettlementWriter.of(s, 'innkeeper', region), ['Profession', 'herbalist'],
+        ...Held.parts(words.dealer), ['Peaceable'],
         ...SettlementWriter.pronoun(s, 'innkeeper', f), ...this.sells([...local, ...this.remedies, ...this.chest]),
         ...buys] }), { who: `${t}_innkeeper`, coin: 200, generator: 'reference-settlement',
       deals: [...RegionShops.dealing(`${t}_innkeeper`, 'remedies'), ...RegionShops.dealing(`${t}_innkeeper`, 'rare')] });

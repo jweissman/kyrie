@@ -35,7 +35,7 @@ Module brood_hollow "A brood under the hill" {
   }
   Person garth "Garth" at pasture {
     Role "shepherd". Ancestry human. Peaceable. Pronouns he. Uses go, change_thing. Plans 6 steps.
-    Carries torch. Carries rope.
+    Carries torch. Carries rope. Carries staff.
     State worried "{garth} leans on his crook, counting sheep that are not there.".
     State angry "{garth} has a torch through his belt and a set to his jaw.".
     State easy "{garth} is easy about the flock now, and for once he does not count them.".

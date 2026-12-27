@@ -63,7 +63,7 @@
 --- reeds
   Observe {e}_scene at {lakeside} as feature when true "Reeds stand thick along the north side. A heron works the edge of them.".
 --- fisherman widowed 1
-  Person {e} "{name}" at {hut} { Role "a fisher mending nets at the door". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner stoic. }
+  Person {e} "{name}" at {hut} { Role "a fisher mending nets at the door". Ancestry {folk}. Background laborer. Carries fishing_net. Peaceable. Pronouns {he}. Manner stoic. }
   Topic {e}_life with {e} "Ask {name} about living out here" when true once {
     Says "'Two of us built it,' says {name}. 'The other is in the churchyard. I still lay out two bowls, some nights.'".
   }

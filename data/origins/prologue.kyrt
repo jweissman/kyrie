@@ -300,7 +300,7 @@
   Query onDoor() means at(brother, {approach}) and not (wayIn(brother_carried) or wayIn(brother_hired)).
   Person woodcutter "the woodcutter" at {approach} {
     Role "a woman pulling a door along the road by a rope" when onDoor().
-    Role "a woman with a coil of rope on her shoulder". Ancestry {folk}. Peaceable. Pronouns she. Manner grim.
+    Role "a woman with a coil of rope on her shoulder". Carries handaxe. Carries rope. Ancestry {folk}. Peaceable. Pronouns she. Manner grim.
     Greets "'Take the other end or mind out of the way,' says the woodcutter." when not answered(party).
   }
   Person brother "the woodcutter's brother" at {approach} {
