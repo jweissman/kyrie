@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { LedAgain } from '../../src/presentation/led-again';
 import { Tiny } from '../support/tiny';
 
 // A place that opens only at its hour is waited for (OR-10561). Following the gold at Sixways while the Lull was shut,
@@ -110,9 +111,46 @@ describe('an aim that waits for its day', () => {
   it('leads by its own place while that is new, plain, and with nothing else to do waits the time out', async () => {
     const t = (await Tiny.start(hearing, { horizon: ['needs'] })).follow('plead');
     const rows = () => t.glance.acts.map(a => [a.label, a.why, !!a.continues]);
-    expect(rows()).toEqual([['To the hall', 'unvisited', false], ['Wait until dark', 'night', false]]);
+    expect(rows()).toEqual([['To the hall', 'unvisited', false]]);
     await t.play('To the hall', 'To the yard');
     expect(rows()).toEqual([['Wait until dark', 'night', false], ['To the hall', 'way', false]]);
+  }, 30000);
+  // Beside anything else to do it is not waited: a hand-line to be rigged on a guide-rope, and other work held, had
+  // been passed over for the wait, night and day by turns.
+  it('waits nothing out where there is an act to do here, or another aim to take up', async () => {
+    const bell = `Relation rung(place). Action ring(actor: group, site: place) "Ring the handbell" {
+      Requires able(actor) and at(actor, site) and at(actor, yard) and not rung(site). Time 1.
+      On success { Assert rung(site). } Result "It rings.". }
+    Goal false.`;
+    const other = `Place shed "the shed" is room within town indoors.
+    Passage gap "the gap" is path between yard and shed. Item comb "a horn comb" is torch at shed.
+    Objective fetch when not carries(party, comb) toward comb "Bring the comb.".
+    Goal false.`;
+    for (const [more, row] of [[bell, 'Ring the handbell'], [other, 'Resolve to bring the comb']] as const) {
+      const t = (await Tiny.start(hearing.replace('Goal false.', more), { horizon: ['needs'] })).follow('plead');
+      const rows = () => t.glance.offer!.primary.map(o => o.label);
+      for (let n = 0; n < 8 && (t.where() !== 't__yard' || rows()[0]!.startsWith('To ')); n++) {
+        await t.play(t.where() === 't__yard' ? rows()[0]! : 'To the yard');
+      }
+      expect(rows()[0]).toBe(row);
+      expect(rows().filter(r => r.startsWith('Wait'))).toEqual([]);
+    }
+  }, 30000);
+  // Each wait brings the day nearer, though nothing else comes of it, and is no round (OR-417): the same row led at the
+  // same place again is led with more of the story gone by (LedAgain.mark).
+  it('is waited out by the page alone, day by day, till its place leads', async () => {
+    const t = (await Tiny.start(hearing.replace('to 336', 'to 1008'), { horizon: [] })).follow('plead');
+    const led: string[] = [], marks = new Set<string>();
+    for (let n = 0; n < 40 && !(n > 4 && t.where() === 't__hall'); n++) {
+      const [act] = t.glance.acts;
+      led.push(`[${act!.why}] ${act!.label}`);
+      marks.add(`${led.at(-1)} ${LedAgain.of(t.campaign).mark}`);
+      await t.perform(act!.command!);
+    }
+    expect(led.slice(0, 4)).toEqual(['[unvisited] To the hall', '[way] To the yard', '[night] Wait until dark',
+      '[night] Wait until first light']);
+    expect(led.slice(-3)).toEqual(['[night] Wait an hour', '[night] Wait an hour', '[named] To the hall']);
+    expect(marks.size).toBe(led.length);
   }, 30000);
   // Come to on the morning of the day, the hall had said to wait till noon; and past noon the gold had gone all round
   // the Ward and never back, for the hall had stopped the aim there, till the sitting was over.

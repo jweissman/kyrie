@@ -99,30 +99,34 @@ export class AimMeanwhile {
     return way ? [...acts, way] : acts;
   }
   // Its day or its hour still to come (AimWaits.hence), the way into a place it names is a way like any other never
-  // taken, though nothing is to be had for the aim there yet; and the time can be waited out, first where no row is but
-  // ways gone along; under the ground, the way toward the town is led first. At the head of the Stair over Ammerlin,
-  // seven days to the Hearing, the page had no row: the way down into the city was the aim's, and dropped with it
-  // (OR-12375).
+  // taken, though nothing is to be had for the aim there yet: at the head of the Stair over Ammerlin, seven days to the
+  // Hearing, the page had no row, the way down into the city being the aim's, and dropped with it (OR-12375). And where
+  // nothing else would be led, no act here nor a way not gone along since anything happened, another aim is taken up,
+  // or, with none, the time waited out; under the ground, the way toward the town is led before either. Never a wait
+  // beside anything else: led on every page of such an aim, it had stood unchosen in the Lull for eighteen, and been
+  // taken before a hand-line that was the aim's own.
   static until(aim: AimCase, told: Said): Said {
-    const hence = AimWaits.hence(aim.campaign);
-    if (hence === undefined) { return { ...told, acts: this.passing(aim, told.acts) }; }
-    const on = told.acts.length >= Promotion.all || told.acts.some(a => this.goes(a));
-    const into = on ? undefined : this.leading(aim, c => !aim.exits.get(c.exit!)?.visited
+    const { campaign, screen } = aim, hence = AimWaits.hence(campaign), led = this.passing(aim, told.acts);
+    if (hence === undefined || led.length >= Promotion.all || !led.every(a => this.back.has(a.why))) {
+      return { ...told, acts: led };
+    }
+    const into = this.leading(aim, c => !aim.exits.get(c.exit!)?.visited
       && c.whys.some(w => LensKept.continuing.includes(w)));
-    const acts = into ? [...told.acts, Promotion.ledFor(into, 'unvisited')] : this.passing(aim, told.acts);
-    const gone = acts.every(a => this.back.has(a.why)), under = aim.screen.place.underground;
-    const up = gone && under ? WayPast.townward(aim.campaign, { ...aim.at, acts }) : [];
-    const wait = under && (up.length || !gone) ? [] : this.waited(aim, hence);
-    return { ...told, acts: up.length ? up : (gone ? [...wait, ...acts] : [...acts, ...wait]).slice(0, Promotion.all) };
+    if (into) { return { ...told, acts: [...led, Promotion.ledFor(into, 'unvisited')] }; }
+    const up = screen.place.underground ? WayPast.townward(campaign, { ...aim.at, acts: led }) : [];
+    if (up.length) { return { ...told, acts: up }; }
+    if (!led.every(a => aim.cands.find(c => c.choice === a.choice)?.taken)) { return { ...told, acts: led }; }
+    const other = HeldLead.instead(campaign, screen, !led.length), said = told.continuance?.said;
+    if (other) { return led.length && said ? { ...told, ...this.taking(other, told, said) } : { ...told, acts: led }; }
+    return { ...told, acts: [...this.waited(aim, hence), ...led].slice(0, Promotion.all) };
   }
-  // The longest wait that does not go past it.
+  // The longest wait that does not go past it (hence: in tens of minutes).
   private static waited({ open }: AimCase, hence: number): Promoted[] {
-    const waits = hence > this.day ? ['wait_for_light', 'wait_for_dark'] : hence >= this.hour ? ['wait_hour'] : ['wait'];
-    const wait = waits.flatMap(does => open.find(c => c.does === does && !c.barred) ?? [])[0];
+    const waits = open.filter(c => this.waits.has(c.does ?? '') && !c.barred && (c.minutes ?? 0) <= hence * 10);
+    const wait = waits.toSorted((a, b) => (b.minutes ?? 0) - (a.minutes ?? 0))[0];
     return wait ? [Promotion.ledFor(wait, 'night')] : [];
   }
-  private static readonly hour = 6;
-  private static readonly day = 24 * 6;
+  private static readonly waits = new Set(['wait', 'wait_hour', 'wait_for_light', 'wait_for_dark']);
   // From a room whose way on comes to such a stop, the stop said as it was there: the same hands (OR-11544: told in the
   // barrow's cross-chamber to ask one at the inn, the way out gold, s0's wizard came into the long passage, nothing
   // gold there, and went to and fro between the two).
