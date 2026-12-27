@@ -632,10 +632,11 @@ origins, not adventures.
 An author's own choice goes under `places` in `scenery.json`. Indoors and underground places are painted from within. A
 person's portrait is chosen by calling (`Role`), not by name: portraits show callings. Commission a painting only for a
 calling the corpus lacks. The owner's sitters (`assets/sittings`) are chosen before the old masters for whoever they
-fit: record what a new one shows and the callings it sits for in `data/paintings/seen.json`, and count what goes against
-people's words with `bun scripts/likeness-census.ts`. `bin/kyrie suggest paintings [--terrain t]` lists painted places
-no place uses yet. The images live in `assets/` (not in sparse worktrees); [the registry](../paintings/registry.md) is
-generated.
+fit: record what a new one shows and the callings it sits for in `data/paintings/seen.json` (and a child's years, the
+fewest and the most: a child sits only for somebody whose words say a number between them), cut it out with
+`python3 scripts/sitters-cut.py`, look at the copy over light and dark, and count what goes against people's words with
+`bun scripts/likeness-census.ts`. `bin/kyrie suggest paintings [--terrain t]` lists painted places no place uses yet.
+The images live in `assets/` (not in sparse worktrees); [the registry](../paintings/registry.md) is generated.
 
 **The books' opening plates.** A picture in `assets/illustrations` opens one chapter of the encyclopedia: name it in
 `data/paintings/openings.json` with what it shows, then print it in the books' ink with

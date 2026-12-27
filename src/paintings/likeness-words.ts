@@ -15,7 +15,7 @@ export class LikenessWords {
     'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
   static readonly grown = 16;
   private static readonly counted = new RegExp(`(?:^|\\b(?:girl|boy|lad|lass|child|youth) of |, )(${
-    this.numbers.join('|')})(?=,|$| who| (?:in|with)\\b)`, 'i');
+    this.numbers.join('|')})(?: or so)?(?=,|$| who| (?:in|with)\\b)`, 'i');
   static readonly ages: [RegExp, Years][] = [
     [/\b(?:old|oldest|elderly|aged|white-haired|gr[ea]y-haired|gr[ea]y (?:wo)?man|crone|grandmother|grandfather|gaffer|gammer)\b/i, 'old'],
     [/\b(?:young|youth|lad|lass|boy|girl)\b/i, 'young'], [/\b(?:middle-aged|grown)\b/i, 'adult']];
@@ -57,9 +57,10 @@ export class LikenessWords {
     return role.replace(/\b(?:old |young )?[\w-]+['’]s\b/gi, ' ')
       .split(/\b(?:of|at|in|on|from|by|for|to|with|who|whose|that|come|and)\b/)[0]!;
   }
-  // Their years as a role says them in a number, five to nineteen; and whether it is a small child's, who is painted as
-  // one (a girl of fourteen is not).
-  private static numbered(at: Said): number | undefined {
+  // Their years as a role says them in a number, five to nineteen ("a girl of ten or so"): a sitter who is a child is
+  // somebody's only by it (Sitters); and whether it is a small child's, who is painted as one by an old master (a girl
+  // of fourteen is not).
+  static numbered(at: Said): number | undefined {
     const n = this.numbers.indexOf(this.counted.exec(at.role ?? '')?.[1]?.toLowerCase() ?? '');
     return n < 0 ? undefined : n + 5;
   }

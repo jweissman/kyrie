@@ -54,6 +54,16 @@ Feature: Paintings and portraits
     In: a sitter for whoever they fit
     Test: is never against their years, their looks or their people
 
+  Scenario: A girl whose years are said is painted as a girl of those years, and nobody else as a child
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: is a child for a girl whose years are said, the one of those years, and for nobody else
+
+  Scenario: Whoever goes by a calling of several words, a man-at-arms, is painted as one of that calling
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: reads a calling of several words whole
+
   @OR-11096
   Scenario: Whoever no sitter fits is drawn by an old master of the years said of them, in their role or as they are met
     Spec: test/small/sitters.test.ts

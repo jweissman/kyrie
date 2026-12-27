@@ -12,8 +12,9 @@ export interface Asked { own?: string; background?: string; profession?: string;
   // The lines a player reads of them when they are met, which may say their years ("A small grey woman sits …").
   seen?: readonly string[] }
 export interface Sitter { sex: 'man' | 'woman'; age?: string; station?: string; era: string; face: number }
-// A sitter painted for the talk page: the callings they sit for, a space between, and what the painting shows.
-export interface Sitting { callings: string; shows: string }
+// A sitter painted for the talk page: the callings they sit for, a space between, and what the painting shows; and a
+// child's years, the fewest and the most they could be, since a girl of six and one of twelve are two pictures.
+export interface Sitting { callings: string; shows: string; years?: number[] }
 // Whom a painting is wanted for: as much as the world knows of them.
 export interface Wanted { sex?: 'man' | 'woman'; age?: string; stations?: string[]; concept?: string; mourning?: boolean;
   homely?: boolean;
@@ -167,7 +168,7 @@ export class Likeness {
       ...parent ? { elder: true } : {},
       ...said === 'young' || words.some(w => this.youths.has(w)) ? { youth: true } : {} };
     // A child is painted as a child where a painting of one is left that nobody has, whatever its station (OR-11571: a
-    // boy of eight had been a bald young man; the sitters of the talk page show none, Sitters.aged).
+    // boy of eight had been a bald young man; the talk page's own sitters show two girls and no boy, Sitters.child).
     const child = sex && LikenessWords.small(at) && this.best({ sex, years: 'child', stations: [painted] },
       at.key ?? words.join(' '), { taken: new Set([...at.taken ?? [], ...at.held ?? []]) });
     if (child) { return child; }

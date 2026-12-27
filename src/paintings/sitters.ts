@@ -26,8 +26,9 @@ export class Sitters {
       .filter(f => f.rank >= 0);
     if (!fit.length) { return undefined; }
     const years = LikenessWords.years(at) ?? this.kin(called), parent = LikenessWords.parent(at);
-    const small = LikenessWords.small(at);
-    return fit.filter(f => this.aged(Likeness.sitter(f.id)!.age as Years, years, parent, small)
+    const number = LikenessWords.numbered(at);
+    return fit.filter(f => (Likeness.sitter(f.id)!.age === 'child' ? !parent && this.child(f.id, number)
+      : this.aged(Likeness.sitter(f.id)!.age as Years, years, parent))
       && LikenessWords.shows(at, Likeness.sittings[f.id]!.shows))
       .map(f => ({ ...f, far: f.rank + Likeness.hash(`${at.key}:${f.id}`) / 2 ** 32 }))
       .sort((a, b) => a.far - b.far)[0]?.id;
@@ -41,7 +42,7 @@ export class Sitters {
   }
   private static head(text: string): string[] {
     const clause = text.toLowerCase().replace(/[\w-]+['’]s\b/g, ' ').replace(/^\W*who /, '')
-      .split(/,|\b(?:of|at|in|on|from|by|for|to|with|who|whose|that)\b/).find(c => /[a-z]{3}/.test(c)) ?? '';
+      .split(/,|(?<!-)\b(?:of|at|in|on|from|by|for|to|with|who|whose|that)\b(?!-)/).find(c => /[a-z]{3}/.test(c)) ?? '';
     return clause.split(/[^a-z-]+/).filter(w => w.length > 2 && !this.idle.has(w)).reverse();
   }
   // Words of a role's head that name no calling.
@@ -50,10 +51,15 @@ export class Sitters {
   private static kin(called: readonly string[]): Years | undefined {
     return called.map(w => Likeness.kin[w] ? Likeness.ages[w] as Years | undefined : undefined).find(Boolean);
   }
-  // Whether a sitter's years are theirs: as said, where they are said; a parent never a young one; and the child a
-  // small child's alone, never somebody's whose years nothing says nor a girl of fifteen's.
-  private static aged(sitter: Years, said: Years | undefined, parent: boolean, small: boolean): boolean {
-    if (sitter === 'child') { return small && !parent; }
+  // Whether a child who sat is of somebody's years: only where a number says them, and it is one of those the painting
+  // shows (a girl of eight is the small one, one of eleven the taller), never where nothing does, nor a girl of
+  // fifteen's.
+  private static child(id: string, said: number | undefined): boolean {
+    const [least, most] = Likeness.sittings[id]!.years ?? [];
+    return said !== undefined && least !== undefined && most !== undefined && said >= least && said <= most;
+  }
+  // Whether a grown sitter's years are theirs: as said, where they are said; and a parent's never a young one's.
+  private static aged(sitter: Years, said: Years | undefined, parent: boolean): boolean {
     if (parent) { return sitter !== 'young' && (said !== 'old' || sitter === 'old'); }
     return !said || sitter === said;
   }
