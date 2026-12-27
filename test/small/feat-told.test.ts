@@ -49,6 +49,16 @@ describe('a calling\'s own act', () => {
     expect(feat?.text).toMatch(/^(Haze|It is an old, stiff lock\. Haze) /);
     expect(feat?.text).not.toMatch(/\b[Yy]ou (work|take)\b/);
   });
+  it('is told in the pronouns of whoever joined the company and did it (OR-12457)', async () => {
+    const t = await start(`
+      Person thea "Thea" at lane { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns she. }
+      ${store.replace('Goal false.', 'Initially Assert willing(thea, party). Initially Set hire(thea) to 0. Goal false.')}`,
+    { party: [{ name: 'Iselde', raceId: 'elf', classId: 'mage' }] });
+    await t.perform('recruit(t__thea)');
+    await t.perform('change_thing(t__lock_wrench)');
+    expect((t.campaign.history.at(-1)?.voiced ?? []).find(v => v.kind === 'feat')?.text)
+      .toStartWith('Thea sets her shoulder to it and heaves');
+  });
   it('is never told as the act of someone outside the company who brings the skill (cold play 1 and 3, 25 November)', async () => {
     // "Samwise sets their shoulder to it and heaves", Samwise in no company of the player's: a hand waiting to be hired
     // brings brawn, and whoever brought it anywhere in the world was taken for the one who did it. Here the company has
