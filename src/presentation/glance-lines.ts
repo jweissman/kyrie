@@ -136,10 +136,12 @@ export class GlanceLines {
       && !works.has(t.id) && (byId.get(t.id)?.type === 'item' || (byId.get(t.id)?.type === 'thing' && lined.has(t.id))));
     const ranked = [...here.filter(t => lined.has(t.id)), ...here.filter(t => !lined.has(t.id) && t.valuable),
       ...here.filter(t => !lined.has(t.id) && !t.valuable)].slice(0, this.listed);
-    if (!ranked.length) { return undefined; }
-    const names = ranked.map(t => Typography.plain(t.name));
+    return ranked.length ? this.seen(ranked) : undefined;
+  }
+  static seen(things: readonly Pick<TargetRow, 'id' | 'name'>[]): NonNullable<Glance['contents']> {
+    const names = things.map(t => Typography.plain(t.name));
     const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]!;
-    return { text: this.curl(`You see ${list}.`), subjects: ranked.map(t => t.id) };
+    return { text: this.curl(`You see ${list}.`), subjects: things.map(t => t.id) };
   }
   // What a trap that would hurt the company as it stands says of itself, whole, after the place's own sentence: see
   // PlaceParagraphs (OR-12442).
@@ -201,11 +203,22 @@ export class GlanceLines {
     const dark = screen.dark && !sensed ? screen.observed.find(o => o.id === PlayerView.darkness.id) : undefined;
     if (screen.dark && !dark) { return undefined; }
     const line = dark ?? own.find(l => (this.def(at.defs, l.id)?.aspect ?? 'fixture') === 'fixture')
-      ?? own.find(l => this.def(at.defs, l.id)?.aspect === 'ambience');
+      ?? own.find(l => this.def(at.defs, l.id)?.aspect === 'ambience') ?? this.only(screen, own, at.defs);
     if (!line) { return undefined; }
     const text = Typography.curl(FictionalTime.prose(line.text));
     const recalled = at.back && !dark && at.recall.saw(line.id);
     return { id: line.id, text: recalled ? this.recalled(text, at.recall.seenOnArrival(line.id)) : this.trim(text) };
+  }
+  // Of a place with no such line of its own, what it is told by: a part of it worth a closer look, or whatever stands
+  // in it, as it is told beside that. A walkers' camp whose look is a feature, and a big top told by its ring, had
+  // drawn a name and their ways (OR-12524).
+  private static only(screen: Screen, own: Line[], defs: Map<string, Observation>): Line | undefined {
+    const things = new Set(screen.things.map(t => t.id));
+    return own.find(l => this.def(defs, l.id)?.aspect === 'feature') ?? screen.observed.find(o => {
+      const def = this.def(defs, o.id);
+      return def?.anchor === 'near' && SceneBudget.standing.has(def.aspect ?? 'fixture')
+        && things.has(o.id.split('@')[1] ?? def.place);
+    });
   }
   // Which of a place's sentences a return recalls (OR-5444: the wanderer on s0 heard "A quay of grey stone, green with
   // weed…" fifteen times in 120 turns): the first, the first time it is come back to, and after that the next that
@@ -219,10 +232,10 @@ export class GlanceLines {
   }
   private static readonly leaning = new RegExp('^(It|Its|It’s|They|Them|Their|He|She|His|Her|This|That|These|Those|Here'
     + '|Beyond|Below|Above|Behind|Inside|Under|Over|Past|Then|And|But|Or|Each|One|Both)\\b');
-  // One clause set by a thing it does not name ("The town climbs behind it"); of a clause that has, or is with, a thing
-  // of its own ("a well with a bucket beside it"), it may be said.
-  private static readonly beside = new RegExp('^(?!.*\\b(?:with|has|have|had)\\b)[^,;:]*\\b(?:before|behind|beside|beneath'
-    + '|under|over|above|below|round|around|on|in|at|from|to|by|through|against|of) (?:it|them)\\b', 'i');
+  // One that says "it" or "them" in its first clause, of a thing it does not name ("The town climbs behind it";
+  // "Walkways run between them a hand above the surface", come back to with no pillars told of: OR-12528); of a
+  // sentence that has, or is with, a thing of its own ("a well with a bucket beside it"), it may be said.
+  private static readonly beside = /^(?!.*\b(?:with|has|have|had)\b)[^,;:]*\b(?:it|its|they|them|their)\b/i;
   // In the dark, what its author wrote to be heard or felt in the dark here is told alone, not under "It is pitch
   // dark" (see sight): the place's telling as the narrator keeps it (Narrator.leaf), for every client that draws it
   // whole. A sound heard whatever the light (a deep's dwellers, heard from the next room) leaves the dark said.

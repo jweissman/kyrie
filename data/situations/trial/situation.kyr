@@ -61,7 +61,7 @@ Module trial "A neighbour on trial" {
   }
   // What was found, kept in a sack by the door for the justice: the cord on it is hers, which her answer tells, and no
   // row, aim or fact before it (OR-11687: "Show Isot her own cord on the sack" had given the riddle's answer away).
-  Thing evidence "the sack by the door" at lockup {
+  Thing evidence "the sack by the lock-up's door" at lockup {
     State kept "A sack lies by the lock-up's door, tied at the neck: what was found {hidden}, kept for the justice to see.".
     Tries looking.
   }
@@ -169,7 +169,7 @@ Module trial "A neighbour on trial" {
   Milestone m_cleared "cleared a man of the town of a charge" worth 100 when trial_cleared(party).
 
   // ── What the company is after, once it has been to the lock-up ──────────────────────────────────────────────────
-  Objective trial_look when knows(party, charge_known) and state(charge, pending) and not knows(party, cord_known) toward evidence by lockup "{accused} is held for taking {stolen}. Look in the sack by the door.".
+  Objective trial_look when knows(party, charge_known) and state(charge, pending) and not knows(party, cord_known) toward evidence by lockup "{accused} is held for taking {stolen}. Look in the sack by the lock-up's door.".
   Objective trial_shame when knows(party, cord_known) and at(accuser, green) and not accuserDeaf(party) until not state(charge, pending) toward accuser "Ask {accuser} whose washing-line the sack's cord was cut from.".
   // Refused by his neighbour, what is left is said (a gold-ignorer's cold play on tafofuwe: "one try" at her had closed
   // the aim with no word of what could be done next): the keeper's word before the justice, who comes.

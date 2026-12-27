@@ -52,6 +52,8 @@ interface Read {
   lately: Map<string, number>; heard: Set<string>;
   // What it learned as it came where it now stands: what whoever is there said to it on coming in (OR-12177).
   met: string[];
+  // Whether where it now stands was new to it as it came.
+  fresh?: boolean;
 }
 // The memory last made of a log, for as long as its last command and what is declared are what they were, all that it
 // reads: a page asks where each trader and each thing of an aim was last seen, and had put the last command together
@@ -151,6 +153,7 @@ export class CompanyRecall {
     for (const p of event.perceptions ?? []) { r.seen.add(p.id); r.texts.add(p.text); }
     VisitedPlaces.moves(delta, r.at);
     const there = r.at.get(r.actor);
+    if (there && there !== here) { r.fresh = !r.visited.has(there); }
     if (there) { r.visited.add(there); }
     if (there && there !== here) {
       r.met = this.learned(delta);
@@ -269,6 +272,19 @@ export class CompanyRecall {
   }
   // Whether the company had been here before the last command.
   been(place: string): boolean { return this.r.visited.has(place); }
+  // Whether it had been here before it came: set upon as it came in, the fight is a command after the coming, and the
+  // place is told once it is over, for the first time (the pipe gallery, a crocodile springing out of it, had been told
+  // as a place come back to: its bronze warden told nowhere and to be pushed over by the first row; OR-12528).
+  knew(place: string): boolean {
+    return this.been(place) && !(this.r.fresh && this.r.at.get(this.r.actor) === place);
+  }
+  // What the company had perceived before the last command; or, that having brought it somewhere (moved), before it
+  // came there, though it was set upon as it came in and fought since.
+  static past(campaign: CampaignView, moved: boolean): NonNullable<CampaignEvent['perceptions']> {
+    const log = campaign.history, actor = campaign.playerActor ?? 'party', here = campaign.world.one('at', actor);
+    const came = moved ? log.findLastIndex(e => Delta.has(campaign.changed(e), '+', 'at', [actor, here ?? ''])) : -1;
+    return log.slice(0, came < 0 ? -1 : came).flatMap(e => e.perceptions ?? []);
+  }
   // Where the company stood when the last command was given, and where it had come there from (or, the last command
   // having brought it here, where it came from).
   get from(): string | undefined { return this.lastly.from; }

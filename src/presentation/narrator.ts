@@ -17,7 +17,7 @@ import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences'; import { AimMet } from './aim-met';
 import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
-import { Strangers } from './strangers'; import { Succession } from './succession'; import { Readings } from './readings'; import { WentBy } from './went-by';
+import { Strangers } from './strangers'; import { Succession } from './succession'; import { Readings } from './readings'; import { WentBy } from './went-by'; import { RowsNamed } from './rows-named';
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
 import { ToldOnce } from './told-once'; import { FightFates } from './fight-fates'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
@@ -191,7 +191,7 @@ export class Narrator {
     const glance = Costs.time('glance', () => Glance.of(campaign, screen, told, { kept,
       known, changed: fresh, gone, ...spent === undefined ? {} : { spent }, opened: !!opening,
       ...opening ? { apart: this.apart(screen, opening) } : {} }));
-    const whole = { ...ToldOnce.changed(Introduced.warned(glance, leaf, screen), leaf),
+    const whole = { ...ToldOnce.changed(Introduced.warned(RowsNamed.with(glance, screen), leaf, screen), leaf),
       ...Succession.next(campaign, screen, told),
       ...Compass.of(campaign, screen, glance) };
     return LedPages.with({ ...Introduced.said(leaf, whole, screen), ...Toasts.on(campaign, told?.event, leaf),
@@ -203,7 +203,7 @@ export class Narrator {
   private static came(campaign: CampaignView, screen: Pick<Screen, 'place' | 'observed'>, told?: Told, opening?: Opening) {
     const defs = this.defs(campaign), shelter = PlaceShelter.of(campaign, screen.place.id);
     const delta = told && campaign.changed(told.event), turned = this.skyTurned(delta);
-    const seenBefore = this.seenBefore(campaign);
+    const past = CompanyRecall.past(campaign, !!told?.moved), seenBefore = new Set(past.map(p => p.id));
     const known = [...seenBefore].some(id => Narrator.def(defs, id)?.place === screen.place.id);
     // The sky is told when the company comes out under it (from indoors, or at the start), or when it turns; walking on
     // from one place to the next under the same sky, it is not told again.
@@ -256,7 +256,7 @@ export class Narrator {
   // told in full.
   private static recalled<T extends { id: string; text: string }>(campaign: CampaignView, lines: T[],
     defs: Map<string, Observation>): T[] | undefined {
-    const before = new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.text)));
+    const before = new Set(CompanyRecall.past(campaign, true).map(p => p.text));
     const lasting = lines.filter(l => !this.passing(Narrator.def(defs, l.id)));
     if (!lasting.length || lasting.some(l => !before.has(l.text))) { return undefined; }
     const times = CompanyRecall.of(campaign).seenOnArrival(lasting[0]!.id);
@@ -323,9 +323,6 @@ export class Narrator {
     const grows = CompanySenses.growing(campaign, screen.things.map(t => t.id)), r = CompanyRecall.of(campaign);
     return new Set(screen.things.flatMap(t => (t.says ?? []).filter(text => grows.has(t.id) ? r.told(text)
       : back && !['person', 'creature'].includes(t.kind) && r.cameTo(screen.place.id, text))));
-  }
-  private static seenBefore(campaign: CampaignView): Set<string> {
-    return new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
   }
   // Whether the company has just come out from under a roof (or the ground): where it was before the command.
   private static cameOut(campaign: CampaignView, event: CampaignEvent): boolean {
