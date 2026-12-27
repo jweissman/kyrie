@@ -899,3 +899,14 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
     Test: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
+
+  @OR-12763 @P3 @defect
+  Scenario: A key's answer goes once the page it was said of is another
+    Wanted: "Nothing stands out here." still stood under the rows after an aim was taken up and one of them had gone gold: the
+      screen was the same one, and kept the words until the light moved | careful-reader-v3-13, P50, 27 December
+    Spec: test/small/spectrum-said.test.ts
+    In: what a press costs, risks or asks, in the Spectrum
+    Test: is what a key said only while the page it was said of stands
+    Status: closed (27 Dec, cold13-1227): the words are kept with the page they were said of (its rows, their colours, what
+      its diamond holds), and shown while it stands
+    When: M22-beta, Game
