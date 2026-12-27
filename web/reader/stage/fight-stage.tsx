@@ -117,7 +117,7 @@ export class FightStage {
             over answer; on a phone its heading stands over the newest lines (Fresh), the log before it a scroll away. */}
         <div className="telling" data-region="telling">
           <FightStage.TellingHead log={log} show={show} />
-          <div className="beat" aria-live="polite" ref={told}>{log ? <FightLog.Memo exchanges={combat.exchanges} />
+          <div className="beat" aria-live="polite" ref={told}>{log ? <FightLog.Memo exchanges={combat.exchanges} began={s.frame!.opening} />
             : <FightStage.Field app={app} combat={combat} first={first} across={across} />}</div>
         </div>
         {/* Fresh's newest lines not while the whole fight is read: they are the log's own, and said twice beside it
@@ -186,7 +186,7 @@ export class FightStage {
             `${Words.listed(fell)} ${down.length > 1 ? 'are' : 'is'} down.`))}</p>}
           {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
           <FightStage.Aftermath app={app} />
-          {log && <FightLog.Memo exchanges={combat.exchanges} />}
+          {log && <FightLog.Memo exchanges={combat.exchanges} began={app.state.frame!.opening} />}
           <p className="fight-told-foot">
             {onward && <ChoiceRow.Act choice={onward} draw={draw} label={Typography.curl(onward.label)} />}
             <FightStage.LogMark log={log} show={show} words={log ? 'Put it away' : 'The fight, blow by blow'} />

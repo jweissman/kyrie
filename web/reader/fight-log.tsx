@@ -5,21 +5,23 @@ import { Typography } from '../../src/presentation/typography';
 // The fight so far, round by round, newest last: shown in place of what just happened when asked for. It scrolls on
 // its own, so reading back never moves the foes or the choices. Each blow with how it fell, its dice, as the engine
 // keeps them (the exchange's detail): the fight's log is where they are looked at, never a fold beside the telling
-// (OR-2081).
+// (OR-2081). began: how it began, in the engine's words, at its head: opened before the first blow it had said that
+// nothing had happened, the foe's coming on told beside it.
 export class FightLog {
-  static View({ exchanges }: { exchanges: CombatScreen['exchanges'] }) {
+  static View({ exchanges, began = [] }: { exchanges: CombatScreen['exchanges']; began?: readonly string[] }) {
     const list = useRef<HTMLDivElement>(null);
     useLayoutEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight }); }, [exchanges.length]);
-    const rounds = [...new Set(exchanges.map(e => e.round))];
+    const rounds = [...new Set(exchanges.map(e => e.round))], first = began.filter(Boolean);
     return (
       <div className="fight-log" ref={list} aria-label="The fight so far">
+        {first.map((l, i) => <p key={`b${i}`} className="began">{Typography.curl(l)}</p>)}
         {rounds.map(r => (
           <section key={r} className="round">
             <h2>Round {r}</h2>
             {exchanges.filter(e => e.round === r).map(e => <FightLog.Line key={e.n} exchange={e} dice />)}
           </section>
         ))}
-        {!exchanges.length && <p className="none">Nothing has happened yet.</p>}
+        {!exchanges.length && !first.length && <p className="none">Nothing has happened yet.</p>}
       </div>
     );
   }
