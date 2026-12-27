@@ -44,8 +44,7 @@ export interface Reading {
   // A sign perceived here and not seen before, by whom or what it is of ('' for the place's own).
   signs: Map<string, string>;
   // The marvels in view its author declares (`Marvel.`: marvel(thing)), by id (Knowing.marvels).
-  marvels?: ReadonlySet<string>;
-  life?: string; pointed: Set<string>; done: Set<string>; talked: Set<string>;
+  marvels?: ReadonlySet<string>; life?: string; pointed: Set<string>; done: Set<string>; talked: Set<string>;
   asks?: ReadonlyMap<string, Asking>;
   // Whom the company has met, or has by name (see Acquainted): anyone else is led as talking to them (Doable.called).
   known?: Set<string>;
@@ -412,6 +411,7 @@ export class Affordances {
     // An act that would bar the way is no step along it, unless the aim waits on it: toward the heart of the vein, the
     // gold had led to wall the stair up, and break the wall down again (OR-10540).
     if (!exit || (!!c.command && !!r.bars?.has(c.command) && !r.advances?.has(c.command))) { return []; }
+    if (Leaves.shuts(c, exit, r)) { return [this.candidate(c, { kind: 'act', whys: ['advance'], r })]; }
     const dest = exit.destination.id, tried = c.id !== exit.id && !!exit.blocked;
     // Back the way it came, in the dark with a light to hand and a way on not yet taken (thorn's adit: OR-326).
     const first = tried && this.firstTry(c, exit), turned = dest === r.back && exit.visited && !!screen.dark

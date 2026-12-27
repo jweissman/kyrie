@@ -238,6 +238,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **The dragon's aim no longer walks a new company to the march and home.** It says where the high country lies, and an
   aim that leads nowhere is not offered to be taken up (OR-6127). The players' reckoning is an aim once somebody has said
   what they owe (OR-2016). Somebody who knew you says so, whoever you spoke to first.
+- **An aim is led to what ends it.** The howe's door is shut behind you when that is the aim (OR-12490), a seller who will
+  not deal with you is first won round (OR-12491), and an aim that can only wait says so, and leads nowhere (OR-12492).
 - **How many verbs a page asks of the player** is now held page by page, ten at most and six at the median; over four first
   hours together they are only counted (DR-481).
 - **Whoever has something new to say** has a place among the first page's four until spoken to, after the acts the page

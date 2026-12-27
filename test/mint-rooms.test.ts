@@ -114,5 +114,7 @@ describe('Senn and the dead carter', () => {
     expect(into()).toEqual([]);
     await play(t, 'wages_due');
     expect(into()).toEqual([]);
+    // The page says so, and never that it is still to be found (OR-12492).
+    expect(t.glance.continuance?.said).toMatch(/^Your aim waits: there is nothing to do for it yet\./);
   });
 });

@@ -177,7 +177,8 @@ export class AimWaits {
   static dated(campaign: CampaignView, def: Objective): boolean {
     return !!Processes.of(campaign, def).waitsOn.due || this.only(campaign, def);
   }
-  private static only(campaign: CampaignView, def: Objective): boolean {
+  // Whether it only waits: written toward the company itself.
+  static only(campaign: CampaignView, def: Objective): boolean {
     return !!def.toward?.includes(campaign.playerActor ?? 'party');
   }
   // What stands, said: how long until its day, and the coin it wants then.

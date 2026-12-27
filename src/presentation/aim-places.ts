@@ -1,6 +1,7 @@
 import { EntityIndex, Spatial, type Objective } from 'kyr-lang';
 import { AimLeads } from './aim-leads';
 import { AimRoute } from './aim-route';
+import { AimWaits } from './aim-waits';
 import { AimWords } from './aim-words';
 import { CompanyRecall } from './company-recall';
 import type { GlancePage } from './glance-page';
@@ -76,10 +77,13 @@ export class AimPlaces {
   }
   // Where the company stands, where the words of the aim followed say it: "the den in the quarry adit under the old
   // quarry pit", the adit reached, is the aim's place, and its ways on its way (down in thorn's adit nothing had led on
-  // to the den, and the gold had gone back up to the pit: OR-326).
+  // to the den, and the gold had gone back up to the pit: OR-326). Never of an aim that only waits (AimWaits.only): a
+  // novice at the dead carter's side, his penny down in a Mint for a company of the tenth level, was led in to it, and
+  // died in its first room (OR-12492).
   private static saidHere({ campaign, screen }: At): string[] {
     const def = Undertakings.followed(campaign), here = screen.place.id;
-    return def && Processes.of(campaign, def).words.places.includes(here) ? [here] : [];
+    if (!def || AimWaits.only(campaign, def)) { return []; }
+    return Processes.of(campaign, def).words.places.includes(here) ? [here] : [];
   }
   // Nor whoever a promise was made to (AimWords.promised): it is kept by its deed, and the way back to them is no step.
   // Asked of the world as it stands, which keeps it (Process.about): kept once for a module, it had gone on naming the

@@ -117,4 +117,28 @@ describe('gold at the place the aim names', () => {
     }
     expect(t.glance.acts.filter(a => /wall/i.test(a.label)).map(a => a.label)).toEqual([]);
   });
+  // But what the aim itself is to have shut is its step, though the way stands open: the bound howe's last aim, to shut
+  // the door behind the company, said at its door that nothing to further it could be done there (OR-12490).
+  it('is on the shutting of an open way, where that is what the aim waits on', async () => {
+    const t = await start(`
+  Place howe "the howe" is site.
+  Place court "the forecourt" is room within howe outdoors.
+  Place gallery "the gallery" is room within howe indoors.
+  Company party "You" of 1 at gallery.
+  Relation kept(group).
+  Passage door "the door" is passage between court and gallery taking 1 minutes.
+  Thing stone "the great stone" on door {
+    State rolled "The stone stands rolled aside in its groove.".
+    State set blocking "The stone stands in its groove.".
+    Change shut "Heave the stone back into its groove" from rolled to set at court.
+  }
+  Rule keeping when state(stone, set) and not kept(party) says "The stone settles into its groove." { Assert kept(party). }
+  Objective close when not kept(party) toward court "Shut the door behind you.".
+  Goal false.`);
+    t.follow('close');
+    await t.play('To the forecourt$');
+    expect(golden(t)).toEqual([expect.stringMatching(/heave the stone back/i)]);
+    await t.play('heave the stone back');
+    expect(t.world.test({ kind: 'call', name: 't__kept', args: ['party'] })).toBe(true);
+  });
 });

@@ -398,8 +398,8 @@ Module bound_howe "The Bound Howe" {
     Change rite "Speak the rites of the dead at the seal-stone and ask, in the king's name, to be let in" from set to rolled needing rites.
     Change hail "Give the king's greeting to the seal-stone" from set to rolled after learning kin_greeting.
     Change roll "Put your shoulders to the seal-stone and heave it aside" from set to forced needing brawn.
-    Change shut_rolled "Heave the seal-stone back into its groove" from rolled to set needing brawn.
-    Change shut_forced "Heave the seal-stone back into its groove" from forced to set needing brawn.
+    Change shut_rolled "Heave the seal-stone back into its groove" from rolled to set needing brawn at forecourt.
+    Change shut_forced "Heave the seal-stone back into its groove" from forced to set needing brawn at forecourt.
     Tries pushing.
   }
   Rule seal_known_broken when fate(howe, fate_broken) and state(seal, set) and not seal_fate_applied() { Assert state(seal, forced). Assert seal_fate_applied(). }

@@ -25,7 +25,16 @@ export class ProcessWaiting implements ProcessWaits {
   // Those, with where the things among them lie hidden, and what would bring its facts about: what an act is held
   // against (ProcessActs).
   get wanted(): readonly Wanted[] {
-    return this.once('wanted', () => [...this.calls, ...this.hidden(), ...this.shown()]);
+    return this.once('wanted', () => [...this.calls, ...this.hidden(), ...this.shown(), ...this.refusing()]);
+  }
+  // Whoever sells what it wants and will not deal with the company is first brought round (roles.kyr's brought_round):
+  // herbs a coin on the herb-man's shelf, and he sour on mages, a mage sent for them had been led in and out of his
+  // shop, and told for fifty pages that nothing in the town bore on it (OR-12491).
+  private refusing(): Wanted[] {
+    const { world: w } = this.at, sellers = new Set(this.supply.sold.flatMap(s => s.by ?? []));
+    return (w.relates('refusesService') ? [...sellers] : [])
+      .map(by => ({ ...ModuleWriter.call('refusesService', by, this.player), way: 'down' as const })).filter(c => w.test(c))
+      .flatMap(c => [c, { ...ModuleWriter.call('sweetened', ...c.args), way: 'up' as const }]);
   }
   get searched(): readonly string[] { return this.once('searched', () => this.hidden().map(c => c.args[1]!)); }
   // A thing it waits on that is hidden until something is found is first searched for where it is found: the

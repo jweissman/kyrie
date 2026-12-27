@@ -7,7 +7,7 @@ import { Delta, type WorldDelta } from 'kyr-lang';
 import type { Reading } from './affordances';
 import type { Candidate, Kind } from './promotion';
 import type { SceneSubject } from './scene';
-import type { Screen } from './screen-types';
+import type { ExitRow, Screen } from './screen-types';
 
 // Whether the company is warned off, or engaged in an occasion, where it stands.
 type Engagement = Pick<Screen, 'warned' | 'engaged'>;
@@ -35,6 +35,12 @@ export class Leaves {
   // What the aim followed waits on, where it is this act and it is not done yet: the aim's step (Reading.advances).
   static advance(c: Choice, r: Reading): Why[] {
     return c.command && r.advances?.has(c.command) && !r.done.has(c.command) ? ['advance'] : [];
+  }
+  // What the aim waits on, done about an open way and no going by it: the great stone heaved back into its groove
+  // behind the company, its aim to shut the howe's door, had been weighed as the way in, and the page had said beside
+  // it that nothing to further the aim could be done there (OR-12490).
+  static shuts(c: Choice, exit: Pick<ExitRow, 'id' | 'blocked'>, r: Reading): boolean {
+    return c.id !== exit.id && !exit.blocked && !c.disabled && c.does !== 'go' && this.advance(c, r).length > 0;
   }
   // The place's own act, not done yet (not a topic: what is asked of someone is theirs).
   // An act writing of the company alone (watering the drove: watered(actor)), a care and no discovery: never worth a

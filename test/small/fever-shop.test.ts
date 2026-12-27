@@ -36,4 +36,16 @@ describe('the fever\'s gold, with herbs sold in the town', () => {
     expect(buys()).toEqual([]);
     expect(t.gold.map(a => a.label)).toContain('To the green at Hythe');
   });
+  // He took a mage's coin in the spring, and by noon it was a leaf: he sells this company nothing till he is brought
+  // round, and a mage sent for herbs had been led in and out of his shop, and nothing said of it (OR-12491).
+  it('brings a seller round first who will not deal with the company', async () => {
+    const t = await start(fever.replace('Goal false.', `Initially Assert refusesService(herbalist, party).
+  Initially Assert soured(herbalist, party). Goal false.`), { horizon: ['belongings', 'services', 'roles'] });
+    t.follow('fever');
+    await t.play('To the herb-shop');
+    const steps = () => t.gold.flatMap(a => [a.command ?? '', a.for ?? '']).filter(Boolean);
+    expect(steps().some(c => /^(pay_last|carry_water)\(/.test(c))).toBe(true);
+    await t.play('three coin for the last one');
+    expect(steps().some(c => /^buy_item\(/.test(c))).toBe(true);
+  });
 });

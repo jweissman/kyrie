@@ -407,7 +407,7 @@
   // Nobody the signpost turns back is led past it: for them the aim waits (returner-v3-1, P177).
   Query mint_fit() means memberOf(?m, party) and levelOf(?m) >= 10.
   Objective mint_to_cart when knows(party, mint_debt) until been(party, mint_stone) or mint_freed() toward mint_stone "Lay the dead carter to rest. Senn has him at his cart on the Mint road.".
-  Objective mint_waits when knows(party, mint_debt) and been(party, mint_stone) and not mint_freed() until mint_fit() toward mint_senn "Lay the dead carter to rest: his penny goes in the stone king’s mouth, down in the Mint of the Dead. That wants four of the tenth level.".
+  Objective mint_waits when knows(party, mint_debt) and been(party, mint_stone) and not mint_freed() until mint_fit() toward party "Lay the dead carter to rest: his penny goes in the stone king’s mouth, down in the Mint of the Dead. That wants four of the tenth level.".
   Objective mint_to_penny when knows(party, mint_debt) and been(party, mint_stone) and mint_fit() until mint_1_solved() or mint_freed() toward mint_1 "Lay the dead carter to rest: find the penny with his face on it, just inside the Mint of the Dead.".
   Objective mint_to_king when knows(party, mint_debt) and mint_1_solved() and mint_fit() until mint_freed() toward mint_6 "Lay the dead carter to rest: roll his penny into the stone king’s mouth, past the hall of six.".
   Objective mint_to_grave when mint_freed() until mint_burial() or dead(mint_senn) toward mint_stone "Lay the dead carter to rest: help Senn bury him, at his cart.".
