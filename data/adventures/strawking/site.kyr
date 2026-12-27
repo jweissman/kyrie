@@ -69,7 +69,7 @@ Module strawking "The Straw King of Nanthaver" {
   Query tinYear() means spared() != 3.
   Query morning() means hour(clock) >= 5 and hour(clock) < 11.
 
-  Relation refused(group). Relation crowned(group). Relation tied(group). Relation bellRung(group). Relation heardOut(group). Relation saidOut(group). Relation unspent(group). Relation pursed(group).
+  Relation refused(group). Relation crowned(group). Relation tied(group). Relation bellRung(group). Relation heardOut(group). Relation saidOut(group). Relation satOut(group). Relation unspent(group). Relation pursed(group).
   Relation laidOut(group). Relation burned(group). Relation givenBack(group). Relation walkedOff(group). Relation wentHome(group). Relation homeAgain(group).
   Query decided() means burned(party) or givenBack(party).
   Query over() means decided() or walkedOff(party) or refused(party).
@@ -235,6 +235,24 @@ Module strawking "The Straw King of Nanthaver" {
   Discovery letters_tin "The tin on the forge shelf holds eleven letters from Dai Penrose's wife in Dun Rì, each sealed in the wax of the Harp Tower, and Dai cannot read.".
   Discovery ifor_read "Ifor Penrose learned his letters in secret, at nine, and has read all eleven letters through the wax.".
   Discovery ifor_song "Ifor Penrose has a harp with a rag round it, and a song that his father has never heard to the end.".
+  // What is said in passing, and is worth the having: each is in the Book once it has been said.
+  Discovery bad_king "Marged Hesp says that there was a bad Straw King, six years ago, and no more than that.".
+  Discovery best_edict "The best Straw King Elis Garner remembers ordered that the last to quarrel on the green be the first to speak. Nobody went home.".
+  Discovery cwm_king "At Cwm Eiros the Straw King read each knot by the fire before it was burned, and said that he had never been so heavy.".
+  Discovery gwen_chair "There is a chair by the hearth of the steward's hall that Cadwy Mabbot will not look at.".
+  Discovery mare_manor "Cadwy Mabbot holds that a gift is a gift to a house, and that the grey mare is the manor's still.".
+  Discovery nest_sorry "Nest Tudwal is afraid of dying, of being sorry for Eurig Mabbot, and for the mare.".
+  Discovery efa_unwilling "Efa Llewer does not want to do the work that she has come to Nanthaver for.".
+  Discovery mill_promise "Ismay Skene promised her father that the mill would never be sold to the Reeve.".
+  Discovery loft_guarded "Ismay Skene says that there are sacks over the stones, and takes care not to look at the ladder.".
+  Discovery kit_wants "Kit Yelland wants to walk about by day, and to have his drum again. It is the rope that keeps him in the loft.".
+  Discovery letter_sent "Somebody wrote to Sergeant Thackwray that the deserter was in Nanthaver. She will not say who.".
+  Discovery rope_known "A deserter who is taken back to the muster is hanged if the colonel is awake, and flogged if he is not.".
+  Discovery oath_kept "Sergeant Thackwray would take the drummer back without the rope, if it were said somewhere that it would be kept.".
+  Discovery veseys_unspoken "No Vesey has a place at the King's feast, and the Reeve does not discuss it.".
+  Discovery col_bets "Col Harrowgate would take any bet. His father says so.".
+  Discovery amos_blames "Amos Harrowgate knows whose joke it was. The tinker is gone, and the girl who held his boy's coat is here.".
+  Discovery harp_wall "A harp hung once on the wall of the forge. Dai Penrose says that it was not his.".
   Entity seat_witness: fact "Marged Hesp will bake for the claimants at Dun Rì, with one bean in the batch. Whoever bites it is to sit and be told to their face by the whole town what it thinks of them, and the seat goes to nobody who answers back.".
 
   Kind posset "Marged's posset" is treasure worth 1 weighing 1 described "A stoppered horn cup of something warm and brown, smelling of nutmeg and poppy-heads. Marged Hesp says it is for gout.".

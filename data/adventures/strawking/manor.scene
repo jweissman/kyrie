@@ -25,10 +25,12 @@ SCENE cadwy-talk with cadwy when reignOn()
 CADWY. A gift is a gift to a house. The house changed. The mare is the manor's, and she was taken from its stable, at night, by a person who knew the latch. I will not discuss the person.
 *He aligns the edge of one cuff with the edge of the other.*
 CADWY. It is not vindictiveness. If a thing is given and taken back at will, there is nothing in the parish that is anybody's.
+(learn mare_manor)
 > [id c_hall] [once] [when at(cadwy, manor)] Ask Cadwy about the chair by the hearth
 *He does not look at it. It is an achievement, how he does not.*
 CADWY. It is a chair.
 *He waits for you to find something else to ask.*
+(learn gwen_chair)
 > [id c_plain] [once] [when plainDay(party)] [unless cadwySoft] Ask Cadwy, under the Edict, what he is carrying
 CADWY. She died in March. I have been very orderly since. I put the apron on the chair so I would not have to put it anywhere else. I did not want the Lady's knot tied by a stranger, so I did not allow it to be tied by anyone, and I did not hang the ears.
 *He stops. He puts his hand flat against his coat.*

@@ -43,10 +43,12 @@ NEST. I'd sooner hang. That's not pride. It's arithmetic. I'd have to be gratefu
 NEST. Llewer. She's all right. She came to see me when she came in, and looked at the lock, and said she'd seen better, and sat on that bench and ate half my cake. She doesn't want to do it. That's worse. When they want to, you can hate them.
 *She shrugs.*
 NEST. She said the man who swore it could unswear it. I said, you'd need a hammer.
+(learn efa_unwilling)
 > [id n_plain] [once] [when plainDay(party) and not nestSettled()] Ask Nest what she is afraid of
 NEST. Dying, mostly. Being sorry for him. The mare. In that order, and then the mare again.
 *It is not a thing she would have said on any other day. She sees you notice, and looks away, furious.*
 NEST. It's the Edict. I'd have said it to a horse.
+(learn nest_sorry)
 ---
 // ── Eurig Mabbot, who feeds the mare ────────────────────────────────────────────────────────────────────────────────
 PERSON eurig: Eurig Mabbot, nowhere
@@ -145,6 +147,7 @@ EFA. Or if the son of the house stands up and says the mare was given. That's no
 EFA. We walked out a drover. He carried nine knots, and he read every one by the fire at the Stone before it was burned, which nobody does. He said afterward he'd never been so heavy. He said a King who doesn't read his load is a donkey.
 *She puts the rowan in her pocket.*
 EFA. I've thought about it since. I read my papers, now.
+(learn cwm_king)
 > [id f_cup] [once] [when not nestSettled()] Ask Efa whether she will take a cup with the King
 EFA. On duty?
 *She thinks about it, and she is a woman who thinks about things.*
@@ -154,6 +157,7 @@ EFA. The King's cup isn't refused. That's the one bit of Upturn I know the whole
 EFA. I'd like not to be here. I'd like the girl to have a horse and the steward to have a bad night. I'd like to go home by the river road, and not have to decide whether a thing I'm paid to do is a thing I'd do for nothing.
 *She hears herself.*
 EFA. It's a very clear Edict. I'm not of the parish, mind. I'm only agreeing with it.
+(learn efa_unwilling)
 ---
 SITUATION efa-cup with efa
 > [id cup_efa] [when reignOn() and efaHere() and holding(party, posset) and not efaWary(party) and not nestSettled()] Pour the King's cup for Efa

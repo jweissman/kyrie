@@ -122,7 +122,8 @@ MARGED. She said he was keeping the day too tidy. She said it as if it were a th
 > [id m_last] [once] [if you know custom_known] Ask Marged about the last Straw Kings
 MARGED. A pedlar, last year. He decreed every dog in Nanthaver be called Sir. They answer to it yet. Before him a drover, who had the sexton and the pig change places for a day. The pig did very well.
 *She smiles with half her mouth.*
-MARGED. Before him there was a bad one.
+MARGED. Six years back there was a bad one.
+(learn bad_king)
 > [id m_nest] [once] [if you know knot_mare] Ask Marged who is in the lock-up
 MARGED. Nest Tudwal. Horse-dealer's girl; the father's dead. The steward's sworn she stole a mare. I'll tell you what I know, which is that the whole parish saw Eurig Mabbot give her that halter on this green at midsummer, and the whole parish has since forgotten.
 *She goes at the cake-board with the knife.*
@@ -156,4 +157,5 @@ SCENE marged-after with marged when over()
 MARGED. They've a seat to fill, and more backsides than seat. They've asked me up with a loaf.
 *She holds up a dry bean, between finger and thumb, for you to look at.*
 MARGED. I'm to bake for all of them that want it, and put this in one. Whoever bites it sits in the big chair for a day, and every soul in the town may say what they like to that face, and it's not to answer. I said, that'll thin them out.
+MARGED. The Ash sent me a sack of flour, to go in theirs. It's good flour. It's gone in everybody's.
 (learn seat_witness)

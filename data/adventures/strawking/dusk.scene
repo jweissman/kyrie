@@ -41,6 +41,9 @@ MARGED. That's it, then. Out by the road, Majesty. And don't look round, they ha
 EVENT say_bean once when heardOut(party) and sayingOn() and unspent(party)
 *'You'd a bean left,' says the old man, to your face. 'I counted. I've a roof wants doing. I'd have had that bean for a roof.'*
 ---
+EVENT say_sat once when heardOut(party) and sayingOn() and satOut(party) and mended() < 1
+*'You sat in it very well,' says a woman by the ale, to your face. 'We'd a cat that sat in it very well.'*
+---
 EVENT say_table once when heardOut(party) and sayingOn() and tabled(party)
 *'I sat next to my brother today,' a man with a carter's neck tells you. 'First time since our father's will. He still chews.'*
 ---
@@ -189,7 +192,7 @@ EVENT kit_plays when at(party, stone) and decided() and drumYear() and not kitFa
 ---
 EVENT purse when decided() and not pursed(party)
 *Marged Hesp lifts the crown off you with both hands, as one lifts a lid. She gives you a purse and a loaf and tells you not to come back this side of the year, and then, because it is a night when rules are not entirely rules, she says it in a voice that means the opposite.*
-(pursed) (+20 gold) (+2 rations)
+(pursed) (20 gold more) (+2 rations)
 ---
 // A King who is not there: gone out of the country with the crown on, or never come to the Stone by midnight.
 EVENT walked_off when tied(party) and not over() and watch(clock) >= bellAt(party) + 30

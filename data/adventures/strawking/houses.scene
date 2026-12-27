@@ -39,12 +39,15 @@ ELIS. Rain. Off the north. By three it'll be thick, and by the bell it'll have r
 ELIS. The worst I'll not say, and you'll not ask me. But there was a chandler, in my father's time. He said, Let all walk backward to church. Aye! And we did. The vicar did, hat and all. It's done still, on Upturn. Nobody remembers why; everybody's very strict about it.
 *He cackles.*
 ELIS. And the best, a woman. She said, Let the last man to quarrel on this green be the first to speak to the one he's quarrelled with. We were an hour on that green. Nobody went home.
-> [id el_read] [once] [if you know ifor_read] Ask Elis about teaching Ifor to read
+(learn best_edict)
+> [id el_read] [once] [if you know letters_tin] [unless you know ifor_read] Ask Elis who there is in Nanthaver that can read
 *The old man's face does something delicate.*
-ELIS. Eh. I never said. The boy came up here with a tin lid and asked me what it said on it, and I said, ask your father. He said he couldn't. So we did the bell-book, the candle-marks, the grave-slabs. Three winters. He's quick. Don't you tell Dai I knew.
+ELIS. Eh. I never said. Dai's boy came up here with a tin lid and asked me what it said on it, and I said, ask your father. He said he couldn't. So we did the bell-book, the candle-marks, the grave-slabs. Three winters. He's quick. Don't you tell Dai I knew.
+(learn ifor_read)
 > [id el_ring] [once] [when bellLate(party)] Ask Elis about ringing late
 ELIS. Two hours! I'll have the whole of the parish at its supper, wondering. I'll ring it so slowly they'll think it a funeral. I'll give them a peal in the dark.
 *He rubs his hands.*
+(Assert grateful(elis, party).)
 ---
 // ── Lowri and Anwen Moelwyn, who share a wall ───────────────────────────────────────────────────────────────────────
 SITUATION bridge-scene at bridge
@@ -168,6 +171,7 @@ AMOS. From the green, and from the sight of my door. There was a boy. He is in t
 *He is quiet a while. The pump creaks.*
 AMOS. Quick. Would take any bet. He'd have walked off the church tower for a pie.
 *He stops, hears what he has said, and does not take it back.*
+(learn col_bets)
 > [id a_wren] [once] [if you know wren_dared] Tell Amos what Wren Vesey told you
 AMOS. I know about the dare. Col's friends told me that week. Six years, I've known.
 YOU. Does she know that you know?
@@ -179,6 +183,7 @@ AMOS. You don't say it to a child. And then it has been too long to say it at al
 AMOS. A tinker. I know whose joke it was. He's in Farrowby or in a ditch. What do I do, then, bury him? The girl was here. The girl held the coat.
 *He breathes out through his nose.*
 AMOS. A man has to put it somewhere.
+(learn amos_blames)
 ---
 SCENE amos-feast with amos when sayingOn() and heardOut(party)
 > [id a_feast_speak] [once] [if you know tinker_decree] [when not amosSpoke(party)] Tell Amos the King will hear what he would say to the tinker
@@ -209,7 +214,8 @@ WREN. What?
 ---
 SCENE wren-talk with wren when reignOn()
 > [id w_why] [once] Ask why she sits at the pond
-WREN. It's the only water in Nanthaver I'm allowed at, because he can't see it from his door. It's the only place I'm not told to be somewhere else.
+WREN. It's the only water in Nanthaver I'm allowed at, because Amos Harrowgate can't see it from his door. It's the only place I'm not told to be somewhere else.
+(learn veseys_barred)
 > [id w_dare] [once] [if wrenTrusts] [if you know col_drowned] Ask about the day Col drowned
 WREN. I held his coat. That's all anybody needs to know. It was the King's day, and the King said jump the race, and everybody did.
 *She skims a stone. It sinks at once.*
@@ -275,6 +281,7 @@ SCENE dai-talk with dai when reignOn()
 DAI. Not mine.
 *He scours.*
 DAI. If it's about Dun Rì: they sing there. Sing all you like, I said. Not there.
+(learn harp_wall)
 > [id d_tin] [once] [if you know letters_tin] [when not daiOpen(party)] Ask Dai about the tin on the shelf
 *He puts down the bucket. It is the first time he has put it down.*
 DAI. Don't.
