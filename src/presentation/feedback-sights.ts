@@ -53,11 +53,24 @@ export class FeedbackSights {
       .filter(x => !said.has(x.t));
     return { observations: kept.map(x => x.t), ...feedback.viewed ? { viewed: kept.map(x => x.v) } : {} };
   }
-  // The lines seen, each with its part of a view where it has one (Readings: what was seen where the company stayed).
-  static lines(feedback: ActionFeedback): { text: string; kind: 'change'; sight?: SightPart }[] {
+  // The lines seen, each with its part of a view where it has one (Readings: what was seen where the company stayed);
+  // whose knowledge made one out runs on after it (credited).
+  static lines(feedback: ActionFeedback): { text: string; kind: 'change'; sight?: SightPart; run?: string }[] {
     return feedback.observations.map((text, i) => {
       const sight = feedback.viewed?.[i];
-      return { text, kind: 'change' as const, ...sight ? { sight } : {} };
+      const of = this.credited(feedback, i) ? i - 1 : this.credited(feedback, i + 1) ? i : -1;
+      return { text, kind: 'change' as const, ...sight ? { sight } : {}, ...of < 0 ? {} : { run: `seen:${of}` } };
     });
+  }
+  // What was seen on coming here and shows no more (Leaf.gone), of those kept: whose knowledge made one out said after
+  // it, in one ("Your insight makes it out." had been a line of its own: OR-12581).
+  static gone(feedback: ActionFeedback, kept: (text: string) => boolean): string[] {
+    const { observations: seen } = feedback;
+    return seen.flatMap((text, i) => !kept(text) || (this.credited(feedback, i) && kept(seen[i - 1]!)) ? []
+      : [this.credited(feedback, i + 1) && kept(seen[i + 1]!) ? `${text} ${seen[i + 1]!}` : text]);
+  }
+  // Whether the line seen there is whose knowledge made out the one before it, which is no part of a view.
+  private static credited({ viewed }: ActionFeedback, i: number): boolean {
+    return i > 0 && viewed?.[i]?.part === 'credit' && !viewed[i - 1];
   }
 }

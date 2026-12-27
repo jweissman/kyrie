@@ -6,7 +6,8 @@ import { GroundRules } from './ground-rules';
 // one of these is never held behind the place's others: "Ask whose boots stand at the stair · seen for yourself" had
 // stood on a page where no boots were told of (careful-reader-v3-8, #105: OR-10877). Read from the topics' own
 // conditions, as a row's ground is.
-export type Part = { text: string; teaches?: string; aspect?: string; asked?: true };
+// over: told over by something else on the same page, so held for a look (a trap's sign: MadeOut).
+export type Part = { text: string; teaches?: string; aspect?: string; asked?: true; over?: true };
 export class AskedAbout {
   static marked<P extends { parts: Part[] }>(of: { module: { actions: readonly Operator[] } }, paragraphs: P[]): P[] {
     if (!paragraphs.some(p => p.parts.some(x => x.teaches))) { return paragraphs; }

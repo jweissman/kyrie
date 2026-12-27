@@ -70,6 +70,9 @@ export interface Typed {
   // used: of a condition begun by using up a thing (a torch lit: Items.consume), the thing, so that the act's own words
   // that name it tell its beginning already (OR-8400), never by the two lines' words compared (OR-5203).
   used?: string;
+  // run: the one thing told that this line and those beside it are of (a fight fought through, a sight and whose
+  // knowledge made it out, a place newly lit), told as one paragraph by every client (ToldLines.paragraphs).
+  run?: string;
 }
 export class LineMoments {
   // Who fell, as a line says them: the company's first is the one who plays, said "you".

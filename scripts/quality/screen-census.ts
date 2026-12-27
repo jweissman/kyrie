@@ -111,7 +111,10 @@ export class ScreenCensus {
         out.set(x, sense!);
       }
     }
-    for (const l of leaf.exchange?.lines ?? []) { if (this.done(l)) { out.set(Typography.plain(l.text), 'done'); } }
+    // And a sentence at a time, where what tells one thing is told as one paragraph (ToldLines.paragraphs).
+    for (const l of (leaf.exchange?.lines ?? []).filter(x => this.done(x))) {
+      for (const x of [l.text, ...Sentences.split(l.text)]) { out.set(Typography.plain(x), 'done'); }
+    }
     return out;
   }
   private static done(l: ExchangeLine): boolean {

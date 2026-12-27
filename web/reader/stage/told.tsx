@@ -180,7 +180,9 @@ export class Told {
     // invents no controls).
     const lines = ToldLines.said(exchange.lines, looked ?? app?.state.exploring === 'look', room);
     const moments = Moments.of(lines.filter(l => !left.has(l.text))), { sights, ended, levels } = moments;
-    const [plain, rest] = [moments.plain, moments.rest].map(ls => fought ? ls.filter(l => l.kind !== 'fight') : ls);
+    // Each a paragraph, what tells one thing run on in it (ToldLines.paragraphs).
+    const [plain, rest] = [moments.plain, moments.rest].map(ls => ToldLines.paragraphs(fought
+      ? ls.filter(l => l.kind !== 'fight') : ls));
     // Its notes by their kind (AR-05), the aims among them said from the aims themselves (one folded into another is
     // something known of it: see folded): here only whether there is anything to tell at all.
     const notes = Told.folded(app, Panorama.unsaid(exchange.noted ?? [], sights))
