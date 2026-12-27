@@ -35,7 +35,7 @@ export class VoiceContext {
       // Whether the company can see them: in the pitch dark they are a voice, never a look or a turned back (OR-9931:
       // Wenna "looks at you for longer than is comfortable" in the oubliette's dark).
       ...Interruption.dark(world, company) ? { sight: 'dark' } : {},
-      ...this.free(campaign, actor, company),
+      ...this.free(campaign, actor, company), ...this.idle(campaign, actor, shelter) ? { idle: 'yes' } : {},
       ...['greet', 'address'].includes(h.kind) && kind === 'person' ? this.seen(campaign, actor, company) : {},
       shelter,
       moment: kept ? 'again' : this.moment(h, pairs), ...h.cause ? { cause: h.cause } : {},
@@ -80,6 +80,16 @@ export class VoiceContext {
     return { ...this.holds(campaign, 'travelsWith', actor, company) || this.holds(campaign, 'following', actor, company)
       ? { going: 'with' } : {}, ...bound ? { held: 'bound' } : this.holds(campaign, 'hobbled', actor) ? { held: 'lame' } : {} };
   }
+  // Whether they have nothing in hand, for the lines that suppose work: somebody underground, or who would hire out,
+  // but for whoever keeps a house or a counter. Edwy, come down a stair in the dark after his brother, had finished
+  // "his work before looking round" (careful-reader-v3-13, P107; OR-12762).
+  private static idle(campaign: CampaignView, actor: string, shelter: string): boolean {
+    const serves = ['hearsTalk', 'offers', 'sells'].some(r => !!this.given(campaign, r, actor));
+    return !serves && (shelter === 'underground' || this.hires(campaign.world, actor));
+  }
+  private static hires(world: CampaignView['world'], actor: string): boolean {
+    return world.number(ModuleWriter.call('hire', actor)) > 0;
+  }
   // Whether somebody holds them: a captive, by their state or by who took them.
   static held(campaign: CampaignView, actor: string): boolean {
     const w = campaign.world, state = this.given(campaign, 'state', actor);
@@ -93,17 +103,16 @@ export class VoiceContext {
   // of the country who would come for nothing, someone of the place they grew up in, or a stranger. An animal is
   // never family, expected, a creditor, a friend or a neighbour, however glad of you it is: those are said in words.
   static bond(campaign: CampaignView, actor: string, company: string): string {
-    const person = !this.species(campaign, actor);
+    const person = !this.species(campaign, actor), world = campaign.world;
     if (person && (this.holds(campaign, 'kin', company, actor) || this.holds(campaign, 'kin', actor, company))) { return 'kin'; }
     if (person && this.holds(campaign, 'expects', actor, company)) { return 'expected'; }
     if (person && this.holds(campaign, 'inDebtTo', company, actor)) { return 'creditor'; }
     if (person && this.holds(campaign, 'grateful', actor, company)) { return 'friend'; }
     // And one whose standing with the company is of trust (data/rules/bonds.kyr's trustsYou: six): the shrine's keeper
     // asked along at the end of the path to companionship (OR-2520), never "nothing is keeping me here".
-    if (person && campaign.world.module.measures.some(r => r.name === 'standingWith')
-      && campaign.world.number(ModuleWriter.call('standingWith', actor, company)) >= 6) { return 'friend'; }
-    const world = campaign.world;
-    if (world.number(ModuleWriter.call('hire', actor)) > 0) { return 'hire'; }
+    if (person && world.module.measures.some(r => r.name === 'standingWith')
+      && world.number(ModuleWriter.call('standingWith', actor, company)) >= 6) { return 'friend'; }
+    if (this.hires(world, actor)) { return 'hire'; }
     if (this.holds(campaign, 'acceptsEscort', actor, company)) { return 'escort'; }
     if (Membership.references(world, actor).some(m => this.holds(campaign, 'fellow', m))) { return 'fellow'; }
     return person && this.neighbour(campaign, actor, company) ? 'neighbour' : 'stranger';

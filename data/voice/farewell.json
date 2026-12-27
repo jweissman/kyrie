@@ -2,7 +2,7 @@
   "about": "The company takes its leave of someone it was speaking with: how they let it go, by their manner, who the company is to them, and the hour; or, before any of these, that it goes with their question unanswered (asking). What looks forward to hearing of it is said only while something they gave the company is still to do (errand). Not said when the company simply walks off.",
   "kinds": ["farewell"],
   "lines": [
-    { "id": "farewell.1", "text": "{Actor} nods, and goes back to what {they} [were|was] doing." },
+    { "id": "farewell.1", "unless": { "idle": "yes" }, "text": "{Actor} nods, and goes back to what {they} [were|was] doing." },
     { "id": "farewell.2", "speech": true, "text": "‘Go well,’ [say|says] {actor}." },
     { "id": "farewell.3", "text": "{Actor} watches you go, then turns away." },
     { "id": "farewell.night", "when": { "time": "night" }, "speech": true, "text": "‘Mind how you go in the dark,’ [say|says] {actor}." },

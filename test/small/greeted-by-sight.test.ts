@@ -27,6 +27,31 @@ class Greeted {
     return said;
   }
 }
+// Edwy, come down a stair in the dark after his brother, had finished "his work before looking round"
+// (careful-reader-v3-13, P107; OR-12762).
+describe('a line that supposes work', () => {
+  const below = `Place hole "the hole" is room underground 1 down. Passage stair "the stair" is path between green and hole.
+    Person edwy "Edwy" at hole { Role "come down after a brother". Ancestry human. Peaceable. Manner stoic. }
+    Person cook "Cook" at hole { Role "a cook". Ancestry human. Peaceable. }
+    Initially Assert hearsTalk(cook, hole, inn_talk).
+    Person naivara "Naivara" at green { Role "a charcoal-burner". Ancestry human. Peaceable. }
+    Initially Set hire(naivara) to 6.`;
+  it('is said of nobody below ground or looking for work, but of whoever keeps a house there, or works above', async () => {
+    const t = await Tiny.start(world(below), { horizon: ['station', 'dominion', 'bonds', 'people'] });
+    await t.play('>t__hole');
+    const idle = (who: string) => VoiceContext.of(t.campaign, { kind: 'address', actor: `t__${who}` } as never, new Set()).idle;
+    expect(['edwy', 'cook'].map(idle)).toEqual(['yes', undefined]);
+    await t.play('>t__green');
+    expect(['naivara', 'wend'].map(idle)).toEqual(['yes', undefined]);
+  });
+  it('asks that there is some', () => {
+    for (const kind of ['address', 'farewell']) {
+      const lines = Voice.table(kind)!.lines
+        .filter(l => /\bwork\b(?! a )|\b(?:is|are|was|were)\]? doing\b/.test(l.text) && !l.when?.station);
+      expect([kind, lines.length > 0, lines.filter(l => l.unless?.idle !== 'yes').map(l => l.id)]).toEqual([kind, true, []]);
+    }
+  });
+});
 describe('a greeting', () => {
   it('is by the calling of whoever comes, as the keeper of that house takes it', async () => {
     for (const calling of ['warrior', 'mage', 'thief', 'cleric', 'monk', 'ranger']) {

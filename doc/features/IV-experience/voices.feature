@@ -112,3 +112,14 @@ Feature: Voices and dialogue
     How: RegionShut says each keeper's manner as a fact already; draw it by the country there, and re-read the specs that
       quote a keeper's greeting
     When: M22-gamma, World
+
+  @OR-12762 @P3 @defect
+  Scenario: A line that supposes work is said only of somebody with work in hand
+    Wanted: "Edwy finishes his work before looking round", of a man sitting on a stair in the dark, looking for his brother |
+      careful-reader-v3-13, P107, 27 December
+    Spec: test/small/greeted-by-sight.test.ts
+    In: a line that supposes work
+    Test: is said of nobody below ground or looking for work, but of whoever keeps a house there, or works above
+    Status: closed (27 Dec, cold13-1227): the voice tables read whether they are idle (below ground, or for hire, and
+      keeping no house or counter), and the six lines that suppose work are not said of the idle
+    When: M22-beta, World
