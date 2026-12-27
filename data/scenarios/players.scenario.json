@@ -12,7 +12,7 @@
       "id": "players",
       "bundle": "../goings-on/players/module.json",
       "imports": { "party": "@party", "town": "@town", "green": "@town.green", "edge": "@town.edge_quarter",
-        "keeper": "@town.innkeeper",
+        "keeper": "@town.innkeeper", "inn": "@town.taproom",
         "priest": "@town.priest", "trader": "@town.merchant" }
     }
   ],

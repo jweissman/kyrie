@@ -18,8 +18,8 @@ const going = 'goes out of Hythe on the west road';
 class Players {
   static async start(): Promise<Journey> {
     const a = await Alone.start({ id: 'players', bundle: '../../data/goings-on/players/module.json', host,
-      exports: ['town', 'green', 'keeper', 'priest', 'trader'],
-      imports: { town: 'town', green: 'green', edge: 'green', keeper: 'keeper', priest: 'priest', trader: 'trader' } });
+      exports: ['town', 'green', 'taproom', 'keeper', 'priest', 'trader'],
+      imports: { town: 'town', green: 'green', edge: 'green', inn: 'taproom', keeper: 'keeper', priest: 'priest', trader: 'trader' } });
     a.journey.assert('reckoned', 'gosse');
     return a.journey;
   }
