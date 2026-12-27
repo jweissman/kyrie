@@ -679,15 +679,58 @@ Feature: Start-up and loading
 
   @OR-12120 @P2 @requirement
   Scenario: A room the same build wrote is opened again without its facts being worked out again
+    Spec: test/room-settled.test.ts
+    In: a room taken up again by the build that wrote it
+    Test: has its facts as they were written, and is the same life as one whose facts were checked
     Wanted: A process begun again answers from a room kept on disk in 2.1 to 2.6 s, and about 1.0 s of it is the room
       restored (`rooms.ts --openings`, s0, a1, kite and iscoed). Over a third of that is every creature's facts worked out
       again to check the ones the same build wrote (CreatureFacts.saved). A room of the same build, known to be as it was
       written, is taken as settled: some 0.35 to 0.4 s less, by the profile and not yet tried | OR-11899's reading, 26
       December
+    Status: closed (26 Dec, settled-1226): a room's facts are taken as they were written where three things hold, and in
+      any other case are worked out again of its creatures and refused where they are not the same, as before.
+      The build is the one that wrote it (PlayRecord.build, one hash of the engine, the language, the rules and all the
+      data but the paintings and the sources the catalog is made from): any other rule or datum is another build. The room
+      is as it was written: its file begins with the digest of the rest, and its country and what was installed there are
+      known by theirs. And the facts were settled then: each time a room is written its game is asked whether everyone's
+      are what their creatures project (Campaign.settled), and the digest is written only where they are.
+      Measured by a process begun again on each room, five runs a side after one uncounted, sides in turn, load 9 to 11,
+      medians on s0, a1, kite and iscoed. The facts: 302, 354, 387 and 259 ms -> 11, 24, 18 and 10. The country's digest,
+      which each read had worked out twice: 137, 150, 157 and 88 -> 59, 74, 78 and 41. The room answered, whole: 1862,
+      2188, 2203 and 1743 -> 1487, 1726, 1629 and 1355; and the first press after it 1104, 921, 1066 and 741 -> 986, 798,
+      823 and 722. The ranges of these last two overlap, those of the parts do not
+    How: the same acts of every kind on both sides, 158 over the four seeds: the same digest after each, the facts found
+      settled at each, and a projection of everyone afresh the same each time (Projection.against). Asking costs 0.1 ms a
+      command and the digest 2 to 3. A checked room is taken as settled too once its facts are found the same, so that the
+      first act after does not project everyone again. test/room-settled holds a room changed on the disk refused, and one
+      another build wrote checked, whatever it says of itself
+    When: M22-beta, Instruments
+
+  @OR-12123 @P3 @requirement
+  Scenario: A room is opened again without a quarter of a second going to its strings
+    Wanted: Every string of a room read back is made one with its likes before the game is made of it (SharedStrings,
+      OR-10681): 208, 234, 254 and 141 ms of a restart on s0, a1, kite and iscoed (medians of five, OR-12120's), now the
+      largest part of the restore. Nothing before the first press asks for it, and it is for memory alone: with it a room
+      holds 104, 128, 129 and 93 MB, and without it 108, 132, 133 and 96 (medians of three, after a collection), so that it
+      buys 3 to 4 MB | settled-1226, 26 December
     Status: open (26 Dec)
-    How: a digest on the room's own file first, its country's being known by one already, so that a damaged room, or one
-      another build wrote, is still checked and refused as now. Then: the same room opened both ways is the same byte for
-      byte, Projection.against finds nothing, and a restart's restore is shorter by what it saves, on the same seeds
+    How: not begun. To be chosen between: left out where one room is taken up, if 3 to 4 MB in 130 is not worth it; or done
+      for the room's own file alone, its country being shared by every room opened in it. Acceptance: a restart shorter by
+      what it saves on the same seeds, the game the same byte for byte, and the memory of one room and of several said
+    When: M22-beta, Instruments
+
+  @OR-12124 @P3 @requirement
+  Scenario: The first page after a restart is told as quickly as one told later
+    Wanted: The first frame told to a room by a process begun again is the largest part of its answer: 743, 973, 897 and
+      882 ms on s0, a1, kite and iscoed (medians of five, OR-12120's), of 1.4 to 1.7 s. About half of it is the screen
+      made (ScreenModel: 417 to 598 ms in twelve readings of 776 to 1391), then the glance and what may be done. About
+      half is the process's own first time: the same room taken up a fourth time in one process is told in 429 to 674 ms,
+      where its first was 807 to 1254 (medians of three, another run) | settled-1226, 26 December
+    Status: open (26 Dec)
+    How: not begun. What is slow of the first time is not yet known by its parts (code run cold, or tables made once), and
+      is to be profiled before anything is built. A start made ahead keeps its forecasts and paintings beside it
+      (StartSnapshots), and a room keeps neither. Acceptance: the first frame after a restart shorter on the same seeds, the
+      same frame word for word
     When: M22-beta, Instruments
 
   @OR-9360 @P2 @requirement

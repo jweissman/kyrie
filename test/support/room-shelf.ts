@@ -1,6 +1,6 @@
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { Campaign } from '../../src/campaign/campaign';
 import type { Apart } from '../../src/kept/kept-apart';
 import type { RoomGround } from '../../src/cli/service/room-ground';
@@ -23,7 +23,10 @@ export class RoomShelf {
       ...this.countries, ...this.installed];
   }
   text(file: string): string { return readFileSync(join(this.directory, file), 'utf8'); }
-  put(file: string, text: string): void { writeFileSync(join(this.directory, file), text); }
+  put(file: string, text: string): void {
+    mkdirSync(dirname(join(this.directory, file)), { recursive: true });
+    writeFileSync(join(this.directory, file), text);
+  }
   remove(file: string): void { rmSync(join(this.directory, file)); }
   // What a room's own file holds of a module and its definition, told apart from what is kept beside it (KeptApart).
   own(file: string): unknown[] {

@@ -386,7 +386,10 @@ offline archives between restarts, each with the files it names.
 
 - `sessions/<room>.json` is one room's life: what was done and said there, where everyone stands, and what has changed
   in its world. A command writes this file again and, unless it installs something, no other but `index.json`, which can
-  be deleted.
+  be deleted. It begins with `settled`, the SHA-256 of the rest of it, where everyone's facts were as the build projects
+  them, and the same build then opens it without working them out again. A room changed by hand, or written by another
+  build, is not taken at its word: its facts are worked out and it is refused where they differ, so never write
+  `settled` yourself.
 - `sessions/countries/<digest>.json` is a country as it was prepared, before anyone came into it, named by the SHA-256
   of the file. Every room opened in it names it under `country`. It is written once, before the first of them, and never
   changed. A generated country is the same file whoever comes; an authored campaign's holds its company, so one opened
