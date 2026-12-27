@@ -181,10 +181,11 @@
   Rule {k}_sours when comesIn(party) and at(party, {room}) and at({k}, {room}) and alert({k}) and not turnedAway(party) and not acquainted({k}, party) and memberOf(?m, party) and awake(?m) and not companion(?m) and ({!for}) says "'Not you,' says {{k}}, and goes on wiping down the counter. {{k}_cold}" said by {k} teaches {k}_cold {
     Assert refusesService({k}, party). Assert soured({k}, party).
   }
-// A thing kept shut in each of three rooms, where whoever keeps the room stands by day, with something of theirs in it
-// (src/world/region-shut.ts; OR-12680; the owner, 27 December: "If I break something in front of you, it could be
-// intimidating, or make you annoyed at me"). Broken open or picked before anybody, it is answered by them, by who they
-// are (roles.kyr, OR-12574); and what is taken out of it is its owner's still (belongings.kyr). The town draws which.
+// A thing kept shut in a town's inn, shop and shrine, where whoever keeps the room stands by day, with something of
+// theirs in it (src/world/region-shut.ts, which leaves out the first town's inn; OR-12680; the owner, 27 December: "If
+// I break something in front of you, it could be intimidating, or make you annoyed at me"). Broken open or picked
+// before anybody, it is answered by them, by who they are (roles.kyr, OR-12574); and what is taken out of it is its
+// owner's still (belongings.kyr). The town draws which.
 --- shut_innkeeper pledges 3
   Thing {t}_shut_innkeeper "the pledge-box" at {innkeeperat} {
     State locked closed "". State open "".

@@ -78,7 +78,7 @@ export class CountryLines {
     yield StrategicAtlas.lines(region); yield region.settlements.flatMap(s => this.economy(s, region));
     // Where its ordinary gear and clothing are bought, kept by people named apart from everyone the country has.
     yield GeneralStores.lines(region, new Set(StoryPeople.country(region)));
-    // What each town's keepers keep shut in their rooms, to be forced before them or behind their backs (OR-12680).
+    // What each town's shop and shrine keep shut, to be forced before their keepers or behind their backs (OR-12680).
     yield region.settlements.flatMap(s => RegionShut.lines(region, s));
   }
   // Trade comes and goes by the roads. While anyone tolls a road into a settlement its inn's meal is dearer and
