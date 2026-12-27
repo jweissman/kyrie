@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { LedAgain } from '../../src/presentation/led-again';
 import { AimStops } from '../../src/presentation/aim-stops';
+import { AimLeading } from '../../src/presentation/aim-lead';
+import { WaysOfAim } from '../../src/presentation/ways-of-aim';
 import type { Screen } from '../../src/presentation/screen-types';
 
 // Where the aim followed came to a stop, its gold leads back from nowhere until something that bears on it has
@@ -254,5 +256,22 @@ describe('an aim that has come to a stop', () => {
     };
     expect(await after('Ask the smith about lead')).toBe('More hands first.');
     expect(await after('Ask the smith along')).toBeUndefined();
+  });
+});
+
+// Each row that bears on the aim is asked where it stops on the way to the aim's step (OR-12623).
+describe('the way to the aim\'s step', () => {
+  it('is laid once from each place for all the rows of a glance, and again at the next', async () => {
+    const t = await start(), c = t.campaign;
+    await t.play('To the store', 'To the loft');
+    const lead = AimLeading.at(c, { place: { id: 't__loft' } })!, laid = spyOn(AimLeading, 'along');
+    try {
+      const ways = WaysOfAim.of(c, 't__loft', lead), from = () => ['t__loft', 't__store', 't__loft'].map(ways.from);
+      const on = [['t__store', 't__green'], ['t__green'], ['t__store', 't__green']];
+      expect([from(), from()]).toEqual([on, on]);
+      expect(laid.mock.calls.map(([, , place]) => place)).toEqual(['t__loft', 't__store']);
+      WaysOfAim.of(c, 't__loft', lead).from('t__loft');
+      expect(laid).toHaveBeenCalledTimes(3);
+    } finally { laid.mockRestore(); }
   });
 });

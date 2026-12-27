@@ -28,11 +28,19 @@ export class WaysOfAim {
     const { byId } = EntityIndex.of(campaign.module.entities);
     return { name: CompanySenses.label.bind(CompanySenses, campaign), been: been.has.bind(been),
       within: KnownWays.within.bind(KnownWays, byId),
-      from: AimLeading.along.bind(AimLeading, campaign, lead), falls: Guarded.fallOn.bind(Guarded, campaign),
+      from: this.from.bind(this, campaign, lead, new Map()), falls: Guarded.fallOn.bind(Guarded, campaign),
       over: this.over.bind(this, campaign, lead), called: this.called.bind(this, campaign, byId, here),
       stopped: this.stopped.bind(this, campaign), ends: this.ends.bind(this, campaign, lead),
       waits: this.waits.bind(this, campaign), wants: Shut.wants.bind(Shut, campaign),
       ...lead.bar ? { wanted: lead.bar } : {} };
+  }
+  // Read once from each place for the aim's case at a glance: each row that bears on the aim is asked where it stops on
+  // that way, and the way had been laid again for each, some eleven times a turn (OR-12623).
+  private static from(campaign: Campaign, lead: AimLead, laid: Map<string, readonly string[]>, place: string):
+    readonly string[] {
+    const on = laid.get(place) ?? AimLeading.along(campaign, lead, place);
+    laid.set(place, on);
+    return on;
   }
   private static waits(campaign: Campaign): string | undefined {
     const def = Undertakings.followed(campaign);
