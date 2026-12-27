@@ -235,6 +235,11 @@ unchanged: would a player willingly make a fifth expedition?
   it is led to whoever is rowing on the tarn, out by the weir and the Gap, and back to the stone (OR-12488). Nobody is
   told as at their work when they are away from it (OR-12487). A weary company is no longer led to a bed that would sleep
   past the hour its aim waits for that day (OR-12489).
+- **The dragon's aim no longer walks a new company to the march and home.** It says where the high country lies, and an
+  aim that leads nowhere is not offered to be taken up (OR-6127). The players' reckoning is an aim once somebody has said
+  what they owe (OR-2016). Somebody who knew you says so, whoever you spoke to first.
+- **How many verbs a page asks of the player** is now held page by page, ten at most and six at the median; over four first
+  hours together they are only counted (DR-481).
 
 ## Next to land
 
