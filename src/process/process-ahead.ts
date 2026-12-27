@@ -22,11 +22,10 @@ export class ProcessAhead {
     const now = [this.alone(at, ends), this.allowed(at, ends)].filter(x => x !== undefined);
     return now.sort((a, b) => a - b)[0];
   }
-  // Taken from the company by time alone within the day: what it is held by comes to hold no longer, with nobody doing
-  // anything (OR-12210: what presses comes before a sale).
+  // Taken from the company by time alone within the day, and not given back with the next: what it is held by comes to
+  // hold no longer, with nobody doing anything (OR-12210: what presses comes before a sale).
   static lost(at: ProcessSource, of: Objective): number | undefined {
-    const gone: Predicate = { kind: 'not', value: of.when };
-    return ClockAhead.first(at, [gone], [gone], 1);
+    return ClockAhead.lasting(at, { kind: 'not', value: of.when }, 1);
   }
   // Ended by time alone; none where an act that waits for no day would end it too (a gate to be mended before the
   // spring tide: the tide is no day to wait for).

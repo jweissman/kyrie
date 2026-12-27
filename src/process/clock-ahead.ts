@@ -24,16 +24,32 @@ export class ClockAhead {
   // parts of them that time is to turn, where the rest is so already.
   static first(source: ProcessSource, wants: readonly Predicate[], turned = wants, days = this.days):
     number | undefined {
+    for (const { at, ahead } of this.hours(source, turned, days)) { if (wants.some(p => ahead.test(p))) { return at; } }
+    return undefined;
+  }
+  // The first watch within the days from which this holds for a whole day on: what an evening takes and the morning
+  // gives back is not taken (a wood that may be gathered in by daylight alone).
+  static lasting(source: ProcessSource, want: Predicate, days: number): number | undefined {
+    const day = 24 * this.hour, by = source.world.number(ModuleWriter.call('watch', 'clock')) + days * day;
+    let since: number | undefined;
+    for (const { at, ahead } of this.hours(source, [want], days + 1)) {
+      since = ahead.test(want) ? since ?? at : undefined;
+      if (since === undefined ? at >= by : at - since >= day) { return since; }
+    }
+    return undefined;
+  }
+  // The world as time alone has it at each hour from now, for so many days; none where nothing asked is turned by time.
+  private static *hours(source: ProcessSource, turned: readonly Predicate[], days: number):
+    Generator<{ at: number; ahead: World }> {
     const { module, world } = source, { rules, clocked } = this.turning(source, turned);
-    if (!clocked) { return undefined; }
+    if (!clocked) { return; }
     const now = world.number(ModuleWriter.call('watch', 'clock')), night = this.night(world, now);
     const last = now + days * 24 * this.hour;
     let ahead = world;
     for (let at = (Math.floor(now / this.hour) + 1) * this.hour; at <= last; at += this.hour) {
       ahead = this.passed(ahead.apply(this.set(module, at, night)), rules);
-      if (wants.some(p => ahead.test(p))) { return at; }
+      yield { at, ahead };
     }
-    return undefined;
   }
   // Whether a condition waits on a count of days: something it asks beside the rest reads the count, or is brought
   // about by rules alone, every one of which waits on a count itself (the captain sups where she has come, and she

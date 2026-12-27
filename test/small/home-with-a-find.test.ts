@@ -62,6 +62,13 @@ describe('a company home with a find worth coin', () => {
   it('is led to its buyer before it goes down under the town, whose ground that is', async () => {
     expect(four(await home('down')).slice(0, 2)).toEqual(["To Mabel's shop, to sell the aquamarine", '*Down to the mine']);
   });
+  it('is led to its buyer before an aim of the daylight, which the evening takes and the morning gives back', async () => {
+    const t = await home('sloes', `Relation light(group).
+      Rule dawn when hour(clock) >= 7 and hour(clock) < 18 and not light(party) { Assert light(party). }
+      Rule dusk when (hour(clock) < 7 or hour(clock) >= 18) and light(party) { Retract light(party). }
+      Objective sloes when light(party) and not been(party, mill) toward mill "Pick the sloes at {mill} by daylight.".`);
+    expect(four(t).slice(0, 2)).toEqual(["To Mabel's shop, to sell the aquamarine", '*To the old mill']);
+  });
   it('is led there beside a step the aim has in the town, and with none followed', async () => {
     expect(four(await home('word'))).toEqual(['*To the Bell', 'Down to the mine', "To Mabel's shop, to sell the aquamarine"]);
     const t = await home(undefined);
