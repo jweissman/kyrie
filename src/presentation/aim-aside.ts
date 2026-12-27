@@ -146,12 +146,8 @@ export class AimAside {
     }
     return undefined;
   }
-  // Where a keeper met bars the aim's way and someone could go along: them, and where they are, to lead to first (the
-  // owner's call on OR-411: help to be had leads; OR-417: a mage with the hand along had been led in and out of the
-  // Hall cellar past its rats, with Arlen in the taproom).
-  // Whoever would go along, where the aim's fight is beyond the company (Outmatched) or a keeper met bars its way.
   // Whether the aim followed stands open to the company where it stands, as the world has it (OR-8712): the need that
-  // holds it back, said, or none. Help to be had that a known way reaches leads (Outmatched); else a keeper met (of),
+  // holds it back, said, or none. Help to be had that a known way reaches leads (Recourses); else a keeper met (of),
   // its place shut, unread or beyond the company, the first way there into a keeper beyond it, its site spent, or its
   // step across the hex with no map. Never the company's own state (dark, someone down, weary), which is what to do
   // first, not a step beyond it: the session goes back to a set-aside aim by it (Pursuit.resume), as the page's
