@@ -1,10 +1,9 @@
 import { type Operator, ModuleWriter, type World } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import { ProcessMemo } from './process-memo';
+import type { Ware } from './sellers';
 
 type From = Pick<CampaignView, 'world' | 'module' | 'playerActor'>;
-// A kind of thing, and one who sells it.
-export interface Ware { readonly seller: string; readonly kind: string }
 // What a company has to see by, and who sells it: as the world has it. Where it knows it to be dark is the player's
 // (CompanyLight), and whether the dark stands in the way of an undertaking the record's (Recourses.light).
 export class Lights {

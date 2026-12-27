@@ -39,10 +39,10 @@ export class LightSought {
   private static said(campaign: Campaign, at: Recourse | undefined): string | undefined {
     if (at?.why !== 'dear') { return undefined; }
     const dark = AimLed.dark.slice(0, -1), { byId } = EntityIndex.of(campaign.module.entities);
-    if (!at.price) { return `${dark}, nor the coin for a light.`; }
-    const { who, kind, coin } = at.price, seller = Words.seller(byId.get(who)?.name ?? who);
+    if (!at.asks) { return `${dark}, nor the coin for a light.`; }
+    const { seller: who, kind, price } = at.asks, seller = Words.seller(byId.get(who)?.name ?? who);
     const thing = ItemNames.called(Means.item(campaign.catalog, kind) ?? kind);
-    return `${dark}: ${seller} sells ${thing} at ${coin} coin, more than the company has.`;
+    return `${dark}: ${seller} sells ${thing} at ${price} coin, more than the company has.`;
   }
   // The talk here in which it is bought, or the way to whoever sells it.
   static step(c: AimCase): Answer | undefined {

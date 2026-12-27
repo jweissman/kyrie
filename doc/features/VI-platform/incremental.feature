@@ -982,7 +982,7 @@ Feature: Incremental computation
       (recourses). Sixth step (the same day and branch): the dark with nothing to see by, about the company or on the
       aim's way, is a record too (Recourses.light): the way out of it, or whoever may yet be asked for a light, or the
       least price known where there is not the coin. Whether the company has a light in hand and who sells one is the
-      runtime's (src/process/lights.ts); SellersKnown is deleted, with CompanyLight's own reading of either and
+      runtime's (src/process/lights.ts, sellers.ts); SellersKnown is deleted, with CompanyLight's own reading of either and
       LightSought's choice of a seller, and what is known to be dark stays the player's (Acquaintance). Seventh step
       (the same): what the aim waits on to be learned in a thing nothing the company has would change is a record
       (Recourses.unread), with what it wants; Unread has its words alone. Left: every other obstruction (a place

@@ -72,7 +72,7 @@ describe('the dark on an aim\'s way, with nothing to see by', () => {
     await t.perform('go(t__shop_door,t__green)');
     await t.perform('go(t__store_door,t__store)');
     expect(light(t)).toEqual({ of: 't__see', by: 'dark', what: 't__adit', why: 'dear',
-      price: { who: 't__nell', kind: 'candle', coin: 2 } } as typeof was);
+      asks: { seller: 't__nell', kind: 'candle', price: 2 } } as typeof was);
     expect(gold(t)).toEqual([]);
     expect(t.glance.need).toContain('Your aim\'s way goes into the dark, and you have nothing to see by: '
       + 'Nell, a chandler, sells a candle at 2 coin, more than the company has.');
