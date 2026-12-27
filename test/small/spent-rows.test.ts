@@ -82,6 +82,15 @@ describe('Spent: done here with nothing new to give', () => {
     expect(Spent.mark(t.journey.campaign, screen, { aimed: true }, [c])[0]!.spent).toBeUndefined();
     expect(Spent.mark(t.journey.campaign, screen, { aimed: false }, [c])[0]!.spent).toBe(true);
   });
+  // Pufopude's warrior, 104 to 140: the hut was read as a place with nothing more, and the gold led there (OR-12533).
+  it('is never the row the aim is led by, nor is the place it goes, whatever is read of the place', () => {
+    const way = (to: string) => ({ choice: `travel:${to}`, command: `travel:${to}`, label: to, kind: 'travel', whys: [],
+      order: 0, marks: [], spent: true }) as unknown as Candidate, rows = [way('hut'), way('barn')], idle = new Set(['hut', 'barn']);
+    expect(Spent.said(rows, idle)).toEqual({ idle: ['hut', 'barn'], spent: ['travel:hut', 'travel:barn'] });
+    for (const kind of ['gilded', 'led'] as const) {
+      expect(Spent.said(rows, idle, { kind, witness: 'travel:hut' } as never)).toEqual({ idle: ['barn'], spent: ['travel:barn'] });
+    }
+  });
   it('is drawn grey by every client: the runner says it, the terminal greys it or says so, the page and the Spectrum '
     + 'dim its words in a neutral ink', async () => {
     const t = await Tiny.start(loft, { pages: true, party, horizon: ['probing'] });
