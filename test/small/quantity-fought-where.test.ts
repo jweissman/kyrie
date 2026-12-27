@@ -35,6 +35,15 @@ describe('a turn\'s fights', () => {
   });
 });
 
+// A hurt company led to sleep in the cellar under a town spent 11 of its 18 hours below asleep there (OR-12497).
+describe('the hours at a combat place', () => {
+  it('are those the company was awake', () => {
+    expect(QuantityPlaces.slept([{ action: 'rest(party,t__cellar)' }])).toBe(true);
+    expect(QuantityPlaces.slept([{ action: 'camp(party,t__nest)' }])).toBe(true);
+    expect(QuantityPlaces.slept([{ action: 'go(t__stair,t__drain)' }, { action: 'wait(party)' }])).toBe(false);
+  });
+});
+
 // A town's buyer who has set the price of a find aside is paid by nobody but the company's own find (OR-12233).
 describe('what a day\'s job pays', () => {
   it('is what comes into the company\'s own purse, never what fills a buyer\'s', async () => {

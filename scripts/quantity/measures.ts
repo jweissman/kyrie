@@ -59,7 +59,8 @@ export class QuantityMeasures {
   static readonly all: Measure[] = [
     { id: 'places', label: '1. Fights per game hour at combat places, walked', kind: 'band', floor: 0.5, ceiling: 4,
       why: 'combat dense in specific places: in a site or under a town, a fight at least every two hours and not '
-        + 'more than one every quarter hour (the owner, 24 November, OR-321)', read: 'places' },
+        + 'more than one every quarter hour (the owner, 24 November, OR-321); hours slept there left out (OR-12497)',
+      read: 'places' },
     { id: 'delved', label: '1. Fights per game hour delving the first dungeon (a delver)', kind: 'up',
       why: 'what a player meets who goes down into the first dungeon, the reference game\'s whole point (the owner, 26 '
         + 'November: "3-10x more combat"); the golden walk and the gold-follower never go down; may only rise. Read over '

@@ -39,7 +39,8 @@ export class QuantityPlaces {
   static turn(c: Campaign, g: Grounds, at: { from: string; to: string; minutes: number; events: CampaignEvent[];
     gold: number }) {
     const ground = this.ground(c, at.from), fought = this.fought(at.from, at.events, c.playerActor);
-    if (ground !== 'town') { g[ground].minutes += at.minutes; }
+    // (Hours slept at a combat place are no hours among its fights: OR-12497.)
+    if (ground === 'road' || (ground === 'place' && !this.slept(at.events))) { g[ground].minutes += at.minutes; }
     if (g.below && this.below(c, at.from)) { g.below.minutes += at.minutes; }
     for (const where of fought) {
       const on = this.ground(c, where);
@@ -54,6 +55,10 @@ export class QuantityPlaces {
       open.reward ||= reward;
     }
     if (now && now !== was) { g.expeditions.push({ place: now, fights: 0, reward: false }); }
+  }
+  // Whether a turn went in sleep, in a safe room or a camp made.
+  static slept(events: readonly Pick<CampaignEvent, 'action'>[]): boolean {
+    return events.some(e => e.action.startsWith('rest(') || e.action.startsWith('camp('));
   }
   // Where each of a turn's fights was fought: where the company had come to by then. One met on coming in is of the
   // place come into (a1's crawler and dogs, four rooms and seven into the workings under the town, had been two fights

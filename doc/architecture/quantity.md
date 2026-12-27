@@ -172,7 +172,7 @@ Each measure is one of three kinds:
 
 | # | Measure | Kind | Why |
 |---|---|---|---|
-| 1 | Fights per game hour at combat places, on each walk | band 0.5–4 | Combat is dense in specific places (the owner, 24 November, OR-321): a combat place is inside a site, or under a town (its undertown and the deep site below, one place). Read over each walk's time there, on walks with half an hour or more there. |
+| 1 | Fights per game hour at combat places, on each walk | band 0.5–4 | Combat is dense in specific places (the owner, 24 November, OR-321): a combat place is inside a site, or under a town (its undertown and the deep site below, one place). Read over each walk's waking time there, on walks with half an hour or more there: a night slept in a cellar is no hour among its fights (OR-12497). |
 | 1 | Fights per game hour on the roads, on each walk | report | Roads with a little more danger: one band of footpads to a country, going up and down a stretch of its roads, met now and then on a leg and warning first (roving.kyrt's road group). Said, not held. |
 | 1 | Combat places quests return a company to, near the first town | band ≥ 2 | A combat place within four hours of the start, with three bands or more in it, that two of the country's aims or more send the company to. |
 | 1 | Expeditions back to a combat place that still meet a fight and reward | band ≥ 1 | Over every walk: an expedition (going into a combat place until coming out) to a place gone into before, which met a fight and brought something home (coin, or a valuable taken up). |
