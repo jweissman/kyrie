@@ -1,7 +1,7 @@
 import { PresentationResources, type SceneryTable } from '../ports/presentation-resources';
 import type { Screen } from '../presentation/screen-types';
 import { RegionIds } from '../region-ids';
-import { SceneKinds, type Named } from './scene-kinds';
+import { SceneKinds, type Named, type SceneKind } from './scene-kinds';
 import { Fits } from './fits';
 import { Commissioned } from './commissioned';
 
@@ -67,7 +67,8 @@ export class Scenery {
     const id = screen.place.id, own = this.places[id] ?? this.places[RegionIds.own(id)]
       ?? this.places[id.replace(/^region__s\d+_([a-z]+)_(\w+)$/, '$1__$2')];
     const season = /; (\w+)$/.exec(screen.date?.long ?? '')?.[1];
-    return this.seasonal([own ?? []].flat(), season).find(p => Fits.fits(screen, p));
+    // Of those that fit, one in the sky's own weather where there is one, as any kind's are (own).
+    return this.own(screen, this.seasonal([own ?? []].flat(), season).filter(p => Fits.fits(screen, p)))[0];
   }
   // Under a roof (a room of a building, anywhere within a level of a site not said to be open, or a room whose kind
   // is seen from within: a shop off the market-place), no country is painted: the Hall cellar at Merrow had opened on
@@ -80,7 +81,7 @@ export class Scenery {
     const night = Commissioned.first(this.views[`night:${this.where(screen)}`], this.views.night);
     if (screen.dark) { return this.pick(this.seasonal(night, season), screen.place.id, screen); }
     if (own) { return own; }
-    const where = this.where(screen), named = SceneKinds.of(screen);
+    const where = this.where(screen), named = this.named(screen);
     const known = named && SceneKinds.views(named, { roofed: false, underground: false });
     // A kind seen from within (a taproom, a cellar) is not painted as the country, nor is one with nothing to show.
     if (known && (!named!.kind.ground || !known.length)) { return undefined; }
@@ -120,6 +121,14 @@ export class Scenery {
     }
     return undefined;
   }
+  // The kind a place is painted by. One said to be under the open sky is no room: a kind seen only from within (a
+  // counting-house, a cell) does not name it, whatever a word of its name or its id says, and it is painted by what it
+  // lies in, its weather over it. An overturned cart out on a road had been a counting-house with a tall window, by the
+  // "mint" of its id (returner-v3-1, P200: OR-12394). A part a site paints its own way (a barrow's forecourt) stays.
+  private static named(screen: Screen, fits?: (kind: SceneKind) => boolean): Named | undefined {
+    const named = SceneKinds.of(screen, fits), kind = named?.kind;
+    return kind && screen.place.open && !named.part && !kind.ground && !kind.unpainted ? undefined : named;
+  }
   // Under a roof or under the ground, a painting of a room of the kind, not of the country (the owner, 4 November:
   // the cellar's page had only words where a picture should be): a taproom by a tankard on its shelf, a crypt by a
   // skull, a tower's hall by its stair; none where nothing in the corpus is of the kind (a forge, the rat-runs, a
@@ -129,7 +138,7 @@ export class Scenery {
     const own = this.authored(screen);
     if (own) { return own; }
     const at = { roofed: this.roofed(screen), underground: !!screen.place.underground };
-    const named = SceneKinds.of(screen, k => !!SceneKinds.painted(k, at));
+    const named = this.named(screen, k => !!SceneKinds.painted(k, at));
     // A room's paintings keep to the season as the country's do (a tower's top in frost had stood for a summer room).
     const season = /; (\w+)$/.exec(screen.date?.long ?? '')?.[1];
     const known = named && SceneKinds.views(named, at);
@@ -171,7 +180,7 @@ export class Scenery {
   // shown as the land it lies in, so its sky is seen (OR-10375).
   static indoor(screen: Screen): boolean {
     if (this.roofed(screen)) { return true; }
-    const lit = screen.dark ? { ...screen, dark: false } : screen, named = SceneKinds.of(lit);
+    const lit = screen.dark ? { ...screen, dark: false } : screen, named = this.named(lit);
     if (named && !named.kind.ground && !named.kind.unpainted) { return true; }
     return !this.of(lit) && !!this.inside(lit);
   }
