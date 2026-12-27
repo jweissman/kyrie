@@ -105,6 +105,12 @@ export class CampaignReading {
       && EntityIndex.of(campaign.module.entities).byId.get(member)?.creatureId === first;
     return own ?? (began ? Membership.pronouns(world, company!) : undefined);
   }
+  // Those of the company before one of them, or all of it, for one not of it: each read by its stamp (ReadoutReads), so
+  // that a sheet told apart from theirs is kept while none of them changes (OR-12761).
+  static before(campaign: CampaignView, id: string): Creature[] {
+    const all = ReadoutReads.inhabitants(campaign, campaign.playerActor ?? 'party') ?? [], at = all.indexOf(id);
+    return (at < 0 ? all : all.slice(0, at)).flatMap(m => ReadoutReads.creature(campaign, m) ?? []);
+  }
   // When the company next must eat, and whether that is within the hour for having gone below: the hour had moved from
   // eight in the evening to ten past one, and nothing said why (careful-reader-v3-13, P114; OR-12767).
   static meal(world: CampaignView['world'], company: string, at: number, now: number):
