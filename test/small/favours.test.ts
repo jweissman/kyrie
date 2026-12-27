@@ -119,6 +119,37 @@ describe('a companion asks a favour of the company', () => {
     // he had never sat down (OR-12482).
     expect(left.journey.latest).toContain('The man with the adze sits down in the road');
   }, 30_000);
+  // Beaten, he sat in the road with four coins before him, and no row spoke to him or gave him anything (OR-12600).
+  it('one beaten for it is talked with, paid or helped up where he sits, and is gone once the company goes on', async () => {
+    const sits = 'sits by the road with four coins', roof = 'Help him up, and hold the other end of his roof';
+    const faced = async () => {
+      const t = await Country.asked('tin-bird');
+      t.journey.roll('fail');
+      const from = t.campaign.elapsed;
+      await t.perform(t.journey.find('Walk back with Hob Ware and face him')!.command);
+      t.journey.roll();
+      // An hour, as its row says, and then the fight; and he is beaten and yields in one line of it (OR-12601).
+      expect(t.campaign.elapsed - from).toBe(7);
+      const told = (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
+      expect(told).toContain('The man with the adze is beaten, and yields.');
+      expect(told).not.toMatch(/adze falls|They yield/);
+      expect(Country.led(t).slice(0, 2)).toEqual(['Add six coins to the four', roof]);
+      return t;
+    };
+    const paid = await faced();
+    await paid.play('Ask about the house');
+    expect(paid.journey.latest).toContain('My father built it');
+    await paid.play('Ask Hob Ware about the man with the adze', 'Add six coins to the four');
+    expect(paid.journey.latest).toContain('leaves a tin bird in the road');
+    expect([paid.journey.measure('quantity', 'party', 'gold'), paid.journey.offers(roof)]).toEqual([3, false]);
+    const helped = await faced();
+    await helped.play(roof, ...Country.hours(3));
+    expect(helped.journey.latest).toContain('the ridge-piece is on');
+    const gone = await faced();
+    await gone.play('To the green', 'To the moor');
+    expect([gone.where('tfavour__man'), gone.journey.offers(roof), gone.journey.latest.includes(sits)])
+      .toEqual([undefined, false, false]);
+  }, 40_000);
   it('a lamp lit brings an old man in; one left dark costs the company whoever asked', async () => {
     // By night, whenever it was lit: held for him at four in the afternoon, he had come in by its light at once
     // (OR-12502).

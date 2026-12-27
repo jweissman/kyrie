@@ -8,7 +8,7 @@ bound:
   home: the road, a place
   asker: somebody who goes with you
 cast: man (the man with the adze)
-flags: paid, refused, metHim, helped, sent, come, sat
+flags: paid, refused, metHim, helped, sent, come, sat, up
 facts:
   bird paid: The man whose house burned under a tin bird has had his ten coins back.
 ---
@@ -27,18 +27,23 @@ the roof is up: helped(asker) and not sent(asker) and travelsWith(asker, you) an
 he has a hand with the roof: helped(asker)
 word has come: sent(asker)
 he is beaten: routed(man) and not sat(man)
+he sits in the road: sat(man) and not up(man) and at(you, ?p) and at(man, ?p)
+you have gone on: sat(man) and not up(man) and at(man, ?p) and not at(you, ?p)
+he is up: up(man)
+{asker} is awake: joinedAs(?m, asker) and awake(?m)
+he goes home: not at(man, ?p)
+it is settled: (paid(asker) or metHim(asker) or refused(asker) or come(man)) and (not sat(man) or up(man))
 he has sat down: sat(man)
-it is settled: paid(asker) or metHim(asker) or refused(asker) or come(man)
 ---
 ## Stakes
 THE FAVOUR: The man on the road behind (at home)
-    core answer: what {asker} asks; of asker; resolved when he is paid or he has heard you out or it is between the two of them
+    core answer: what {asker} asks; of asker; resolved when it is settled
     done when it is settled
 ---
 ## Cast
 MAN: the man with the adze, whose house burned (nowhere)
     a human warrior of the second level; he; with a handaxe; grim; yields
-    seen when he has sat down: The man with the adze sits by the road with four coins in front of him.
+    seen when he sits in the road: The man with the adze sits by the road with four coins in front of him.
 ---
 SCENE THE ASKING at home
 [as sound] [when it is new] *'There is a man on the road behind us,' says {asker}. 'I sold him a tin bird to hang over his hearth, the mark of a fire-office that had shut. His house burned on Sunday. In three hours he will be here, with an adze. He paid me ten coins. I have four.'*
@@ -53,10 +58,22 @@ SCENE THE ANSWER with asker
 * Tell {asker} it is no debt of yours [when nobody has answered]
     *{asker} looks behind, and walks nearer the middle of you.*
     (it is between the two of them) ({asker} is refused)
+* Add six coins to the four [when he sits in the road]
+    *He picks up all ten, and leaves a tin bird in the road where they were.*
+    (he is up) (the man with the adze goes) (pay 6 gold) ({asker} is obliged to you)
+* Help him up, and hold the other end of his roof [when he sits in the road and {asker} is awake; an hour]
+    *He gives {asker} the adze to carry.*
+    (he is up) (the man with the adze goes) (he has a hand with the roof) ({asker} is obliged to you)
 ---
 SCENE THE QUESTION with asker
 > [once] [when nobody has answered] Ask {asker} about the tin bird
 ASKER. It keeps off fire. I told him so because the man I had the sack of them from told me. There were eleven more.
+> [once] [when he sits in the road] Ask {asker} about the man with the adze
+ASKER. He has the bird on him. He has cleaned the soot off it.
+---
+SCENE THE ROAD with man
+> [once] [when he sits in the road] Ask about the house
+*'My father built it,' he says. 'He never hung anything over the hearth.'*
 ---
 EVENT heard when it is new
 ({asker} wants it within 3 hours)
@@ -76,3 +93,6 @@ EVENT struck when he comes for whoever sold it
 EVENT beaten when he is beaten
 *The man with the adze sits down in the road. {asker} counts four coins into his hand, and he lets them lie there.*
 (he has sat down)
+---
+EVENT behind when you have gone on
+(he is up) (he goes home)
