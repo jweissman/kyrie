@@ -5,7 +5,7 @@ import type { Exchange, ExchangeLine } from './narrator';
 import type { PlayerSnapshot } from './player-view';
 import { Presence } from './presence';
 import { SceneBudget } from './scene-budget';
-import { Sentences } from './sentences';
+import { SpeechTurns } from './speech-turns';
 
 type Seen = { line: ExchangeLine; def: Observation };
 // A place first seen by a light lit where the company stands is told as a place come to is, in its three sentences
@@ -43,7 +43,7 @@ export class LitPlace {
     const news = lines.filter(l => !l.update && l.kind !== 'telling' && !seen.some(s => s.line === l));
     const spent = [...news, ...whole.map(s => s.line)].reduce((n, l) => n + SceneBudget.count(l.text), 0);
     const trimmed = GlanceLines.trim(scene.line.text);
-    const text = spent + SceneBudget.count(trimmed) > SceneBudget.sentences ? Sentences.split(trimmed)[0]! : trimmed;
+    const text = spent + SceneBudget.count(trimmed) > SceneBudget.sentences ? SpeechTurns.part(trimmed, 0) : trimmed;
     let room = SceneBudget.sentences - spent - SceneBudget.count(text);
     const held = new Set(others.filter(s => {
       const fits = whole.includes(s) || SceneBudget.count(s.line.text) <= room;
