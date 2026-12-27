@@ -2751,7 +2751,7 @@
     "test/small/contact-sheet-camera.test.ts": 700,
     "test/small/condemned.test.ts": 4104,
     "test/small/page-read-only.test.ts": 900,
-    "test/sitters-cut-images.test.ts": 7000,
+    "test/sitters-cut-images.test.ts": 14000,
     "test/small/serial-stage.test.ts": 1200,
     "test/small/keeper-roused-by-delay.test.ts": 2800,
     "test/small/deep-shapes.test.ts": 3300,

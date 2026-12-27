@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { KyrLint } from '../src/cli/kyr-lint';
+import { Sittings } from '../src/paintings/sittings';
 import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
@@ -220,6 +221,8 @@ describe("Wapshott's dangers, muddles and rivals", () => {
     await t.play(...onGround, 'Ask Lusk about his canvasmen', 'Ask Lusk how the canvas is');
     t.stage(['set', 'regard', 'lusk', '1']);
     await t.play('Ask Lusk whether he has family', '=day 4 16:00', '>' + c('aske_cottage_b'), '?Ask Mrs Aske to bring Nell');
+    // Nell is eight by the words she goes by, and is met as the small girl who sat, not as a woman grown.
+    expect(Sittings.of(t.j.campaign, c('nell'))).toBe('sitting-child');
     if (t.holds('nellAtShow', 'nell')) {
       await t.play('>' + c('tober_b'), 'Buy a ticket', '>' + c('ring_b'), '=day 4 19:30');
       expect(t.page).toContain('a very large man has taken off his cap');

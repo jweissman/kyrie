@@ -11,24 +11,36 @@ size a field's brightest channel is 0 or 1, a black silk cloak's mostly 5 to 12.
 FIELD there, let through only where it is joined to the edge; gaps narrower than a fold are closed first, so that it
 never runs in along a crease. Two were painted on a ground a little lit, and are cut at a level of their own (LIT).
 
+Some want more, each found by looking (27 December), and are cut at the field's own level, 1, where the least paint is
+known from it (but music's, whose field is grained): a black cap, a hat, dark hair or a steel shoulder that the slow
+fade below had eaten into is kept to its outline (WHOLE); ringlets and a ribbon thinner than a fold are kept by where
+there is paint (CURLS); and the ground shut in between an arm and the body, or a face and the hand it leans on, is let
+through as the rest is (GAPS).
+
 No edge is a step (the owner, 28 December: "jagged/gross doesn't meet the aesthetic bar"). The outline is drawn as one
 smooth line and fades inward, over a few pixels where there is paint and slowly where the paint is itself black, a
 curl's shade or a hat's; hair and lace that catch the light beyond it are kept by their own light; and a little of the
 painter's own dark stays about the sitter and thins into the place (DARK), as the light falls off in the picture. The
-copy is as large as the sitting, under web/reader/paintings/cut.
+copy is as large as the sitting, under web/reader/paintings/cut, by the sitter's id (data/paintings/sources.json).
 
 A development aid and the images lane's check (test/sitters-cut-images): the game reads the copies. Needs Pillow, numpy.
 """
-import glob, os, sys
+import glob, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SITTINGS = os.path.join(ROOT, 'assets/sittings')
 OUT = os.path.join(ROOT, 'web/reader/paintings/cut')
-FIELD, REACH, DARK = 4, 7, .62
+FIELD, REACH, DARK, GAP = 4, 7, .62, 225
 STEP = 90
-LIT = {'listener': 14, 'persuader': 10}
+WHOLE = set('''athena bradamante courtier faith galahad green-knight hades hector hermes justice lady-of-the-lake lancelot
+    mercy morgan princess prudence temperance tristan wisdom'''.split())
+CURLS = set('hope music'.split())
+GAPS = set('''artemis atalanta cassandra courtier lady-in-waiting lady-of-the-lake lancelot lover music
+    percival princess'''.split())
+LIT = {'listener': 14, 'persuader': 10,
+    **{n: 1 for n in (WHOLE | CURLS | GAPS | {'arthur', 'persephone'}) - {'music'}}}
 
 def disc(on, r):
     """Every point within r of one that is on, a row's shift at a time."""
@@ -55,7 +67,27 @@ def field(big, level):
     pad = Image.new('L', (w + 2, h + 2), 0); pad.paste(half, (1, 1))
     ImageDraw.Draw(pad).line([(0, h + 1), (w + 2, h + 1)], fill=255)
     ImageDraw.floodfill(pad, (0, 0), 128, thresh=0)
-    return np.array(pad)[1:-1, 1:-1] == 128
+    # What is not joined to the sitter, a speck of light or a mark in a corner, is the field's.
+    form = Image.fromarray(((np.array(pad)[1:-1, 1:-1] != 128) * 255).astype('uint8')).copy()
+    ImageDraw.floodfill(form, (w // 2, h * 3 // 5), 128, thresh=0)
+    return np.array(form) != 128
+
+def gaps(big, level):
+    """Where the ground is shut in by the sitter, at half its size: black through and through, of some size, joined to no edge."""
+    lit = Image.fromarray(((np.array(big).max(2) <= level) * 255).astype('uint8'))
+    half = lit.resize((big.width // 2, big.height // 2), Image.BOX).point(lambda v: 255 if v > 200 else 0)
+    w, h = half.size
+    pad = Image.new('L', (w + 2, h + 2), 255); pad.paste(half, (1, 1))
+    ImageDraw.Draw(pad).line([(0, h + 1), (w + 2, h + 1)], fill=0)
+    ImageDraw.floodfill(pad, (0, 0), 128, thresh=0)
+    out = np.zeros((h + 2, w + 2), bool)
+    core = np.array(pad.point(lambda v: 255 if v == 255 else 0).filter(ImageFilter.MinFilter(5))) > 0
+    while core.any():
+        y, x = np.unravel_index(np.argmax(core), core.shape)
+        ImageDraw.floodfill(pad, (int(x), int(y)), 100, thresh=0)
+        one = np.array(pad) == 100; pad = pad.point(lambda v: 0 if v == 100 else v); core &= ~one
+        if one.sum() > GAP: out |= one
+    return out[1:-1, 1:-1]
 
 def blur(a, r):
     return np.array(Image.fromarray((a.clip(0, 1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r))) / 255.0
@@ -65,18 +97,21 @@ def ramp(a, lo, hi):
 
 def cut(name):
     big = Image.open(os.path.join(SITTINGS, name + '.png')).convert('RGB'); level = LIT.get(name, FIELD); p = 90
-    solid = Image.fromarray((~field(big, level) * 255).astype('uint8')).resize(big.size, Image.BICUBIC)
+    ground = field(big, level) | gaps(big, level) if name in GAPS else field(big, level)
+    solid = Image.fromarray((~ground * 255).astype('uint8')).resize(big.size, Image.BICUBIC)
     # On a sheet wider than the picture, its edges carried on, so that no blur lifts the foot or a sleeve at the side.
     paint = np.pad(np.array(big).astype(float), ((p, p), (p, p), (0, 0)), mode='edge'); lit = paint.max(2)
     form = (blur(np.pad(np.array(solid) / 255.0, p, mode='edge'), 7) > .5).astype(float)
     # Over a few pixels inward where there is paint; where the paint is black itself, over some thirty.
     seen = ramp(blur(lit / 255, 3) * 255, level + 8, level + 38)
-    tight, slow = ramp(blur(form, 4), .5, .98), ramp(blur(form, 13), .52, 1)
-    body = seen * tight + (1 - seen) * np.minimum(tight, slow)
+    tight, slow = ramp(blur(form, 4), .5, .98), ramp(blur(form, 6), .42, 1) if name in WHOLE else ramp(blur(form, 13), .52, 1)
+    body = seen * tight + (1 - seen) * (slow if name in WHOLE else np.minimum(tight, slow))
     # A hollow near the outline, between a loose curl and the cheek, closed with the folds above, is the field still.
     field_in = 1 - ramp(blur(lit.clip(0, 31) / 31, 4) * 31, .3 * level, .9 * level)
     body = body * (1 - field_in * (1 - ramp(blur(form, 26), .78, .97)))
     wisp = ((lit - level - 8) / 70).clip(0, 1) * ramp(blur(form, 14), .04, .35)
+    if name in CURLS:
+        wisp = np.maximum(wisp, ramp(blur((lit > 5).astype(float), 2.6), .25, .85) * ramp(blur(form, 14), .04, .35))
     own = np.maximum(body, wisp)
     laid = np.minimum(np.minimum(255, paint * 1.6), paint / np.where(body >= wisp, 1, wisp).clip(.02, 1)[..., None])
     alpha = own + (1 - own) * DARK * ramp(blur(form, 44), .02, .75)
@@ -84,7 +119,12 @@ def cut(name):
     return Image.fromarray(out, 'RGBA'), float((alpha[p:-p, p:-p] < .03).mean())
 
 def names(): return sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(SITTINGS, '*.png')))
-def copy(name): return os.path.join(OUT, f'sitting-{name}.webp')
+def ids():
+    """Each sitting's id by its file's name, which may be spelled another way."""
+    with open(os.path.join(ROOT, 'data/paintings/sources.json')) as f: known = json.load(f)['sources']
+    return {os.path.basename(s['path'])[:-4]: i for i, s in known.items() if s['path'].startswith('assets/sittings/')}
+IDS = ids()
+def copy(name): return os.path.join(OUT, IDS.get(name, f'sitting-{name}') + '.webp')
 
 def main(args):
     asked = [a for a in args if not a.startswith('--')] or names(); bad = 0

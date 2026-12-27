@@ -351,7 +351,8 @@ export class Sittings {
     const w = campaign.world, entities = this.entities(campaign), member = this.member(campaign, id, creatures);
     const [name, ...rest] = entities.get(id)?.name.split(', ') ?? [];
     const kinship = w.relates('kinship') ? w.one('kinship', id) : undefined;
-    const role = [rest.join(' '), kinship && entities.get(kinship)?.name].filter(Boolean).join(', ');
+    // As it is written, its commas kept: they end its first clause ("a girl of eight, Lusk's daughter" is eight).
+    const role = [rest.join(', '), kinship && entities.get(kinship)?.name].filter(Boolean).join(', ');
     const pronoun = w.relates('pronouns') ? w.one('pronouns', id) : undefined;
     const sex = /pron_he$/.test(pronoun ?? '') ? 'man' as const : /pron_she$/.test(pronoun ?? '') ? 'woman' as const
       : undefined;

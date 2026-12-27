@@ -25,7 +25,7 @@ export interface Seen {
   form: 'portrait' | 'group' | 'scene' | 'landscape' | 'interior' | 'object' | 'animal'; shows: string;
   era: 'early' | 'late' | 'modern'; sex?: 'man' | 'woman' | 'mixed'; age?: 'child' | 'young' | 'adult' | 'old';
   station?: 'labouring' | 'middling' | 'high' | 'religious' | 'martial' | 'learned' | 'artist' | 'player';
-  face?: number; callings?: string; light?: string; season?: 'spring' | 'summer' | 'autumn' | 'winter'; weather?: string;
+  face?: number; callings?: string; years?: [number, number]; light?: string; season?: 'spring' | 'summer' | 'autumn' | 'winter'; weather?: string;
 }
 
 // Reads a JPEG's own metadata, segment by segment, and makes what it says into an attribution: the Web Gallery of Art

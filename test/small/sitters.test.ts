@@ -15,10 +15,10 @@ const ask = (role: string, more: Partial<Sought> = {}) =>
   Sitters.of({ role, sex: 'man', folk: 'human', key: `one ${role}`, ...more });
 describe('a sitter for whoever they fit', () => {
   it('has every sitter looked at, with a sex, an age and callings, served in both sizes and cut out', () => {
-    expect(ids.length).toBe(57);
+    expect(ids.length).toBe(108);
     for (const id of ids) {
       const s = Likeness.sitter(id)!;
-      expect([id, s.sex, s.age].join(' ')).toMatch(/^sitting-\w+ (?:man|woman) (?:child|young|adult|old)$/);
+      expect([id, s.sex, s.age].join(' ')).toMatch(/^sitting-[\w-]+ (?:man|woman) (?:child|young|adult|old)$/);
       expect(Sitters.callings[id]!.size, id).toBeGreaterThan(4);
       for (const at of [id, `large/${id}`, `cut/${id}`]) { expect(existsSync(`web/reader/paintings/${at}.webp`), at).toBe(true); }
     }
@@ -62,13 +62,30 @@ describe('a sitter for whoever they fit', () => {
     expect(Likeness.sitter(wat({ held: taken }))!.age).toBe('young');
     expect(Likeness.sitter(Likeness.of({ role: 'a young smith', sex: 'man', key: 'smith' })!)!.age).toBe('young');
   });
-  // The first of the sitters who is one: a girl of eight on a green, and never a maid whose years nothing says.
-  it('is the child for a girl whose years are said, and for nobody else', () => {
-    expect(ask('a girl of eight with a goose under her arm', { sex: 'woman' })).toBe('sitting-child');
-    const others = ['a goose-girl', 'a girl of fifteen', 'the scullion', 'a daughter of the house', 'the mother of a girl of eight'];
-    for (const role of others) {
-      for (let i = 0; i < 20; i++) { expect(ask(role, { sex: 'woman', key: `${role} ${i}` }), role).not.toBe('sitting-child'); }
+  // The two sitters who are children: a small girl, for one of five to nine, and a taller, for one of ten to thirteen,
+  // by the number their words say; and never a maid whose years nothing says, nor anybody's mother.
+  it('is a child for a girl whose years are said, the one of those years, and for nobody else', () => {
+    const girl = (role: string, more: Partial<Sought> = {}) => ask(role, { sex: 'woman', ...more });
+    expect(girl('a girl of eight with a goose under her arm')).toBe('sitting-child');
+    for (const role of ['a girl of ten or so', 'a girl of eleven, with a sandglass', 'a girl of thirteen']) {
+      expect(girl(role), role).toBe('sitting-innocence');
     }
+    // Where the one of her years hangs for somebody else, she has no sitter: not the smaller girl, nor a grown one.
+    expect(girl('a girl of eleven, with a sandglass', { taken: new Set(['sitting-innocence']) })).toBeUndefined();
+    const others = ['a goose-girl', 'a girl of fifteen', 'the scullion', 'a daughter of the house', 'a girl', 'an apprentice',
+      'a companion', 'the mother of a girl of eight', 'the mother of a girl of twelve'];
+    for (const role of others) {
+      for (let i = 0; i < 20; i++) {
+        const by = girl(role, { key: `${role} ${i}` });
+        expect(by && Likeness.sitter(by)!.age, role).not.toBe('child');
+      }
+    }
+  });
+  // A calling said with a hyphen is one word: a man-at-arms had been cut short at his "at", and sat for by nobody.
+  it('reads a calling of several words whole', () => {
+    expect(Sitters.called({ role: 'a man-at-arms in the castellan\'s colours, set at the foot of the stair' })[0]).toBe('man-at-arms');
+    expect(Sitters.called({ role: 'a master-at-arms, who teaches for 20 coin a lesson' })[0]).toBe('master-at-arms');
+    expect(Sitters.called({ role: 'a steward at the hall' })[0]).toBe('steward');
   });
   it('hangs for one person of a country, and for nobody a country away while the world holds them', () => {
     const taken = new Set<string>();

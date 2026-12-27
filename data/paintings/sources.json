@@ -2405,13 +2405,45 @@
    "path": "assets/sittings/ariadne.png",
    "sha1": "0237d467214cc80b9b8abe831ea3e6e91371f451"
   },
+  "sitting-artemis": {
+   "path": "assets/sittings/artemis.png",
+   "sha1": "063317b236de578398ffbff035cb7936f67d5def"
+  },
+  "sitting-arthur": {
+   "path": "assets/sittings/arthur.png",
+   "sha1": "3175caebabb21108433ee5cd55208e0c00722cd8"
+  },
   "sitting-artist": {
    "path": "assets/sittings/artist.png",
    "sha1": "e7f2a08bf52a6cfce3a43c9ddcd1ce4984eef3bb"
   },
+  "sitting-atalanta": {
+   "path": "assets/sittings/atalanta.png",
+   "sha1": "eb926972387f70544309996e17cfe745949329e4"
+  },
+  "sitting-athena": {
+   "path": "assets/sittings/athena.png",
+   "sha1": "21e2babecbf1c06a6c827b48e7f7115faa377642"
+  },
   "sitting-beatrice": {
    "path": "assets/sittings/beatrice.png",
    "sha1": "266ae0206e9308729caf7783fbfb21a4b018541c"
+  },
+  "sitting-bradamante": {
+   "path": "assets/sittings/bradamante.png",
+   "sha1": "0546eca3ca4d68d04b36337670ea42125806319b"
+  },
+  "sitting-cassandra": {
+   "path": "assets/sittings/cassandra.png",
+   "sha1": "fb25ac3a9596bf1aeb0e222dc3e940369c04cd76"
+  },
+  "sitting-charity": {
+   "path": "assets/sittings/charity.png",
+   "sha1": "83f3c68742ff2b300d75e81754983ed80b641041"
+  },
+  "sitting-chastity": {
+   "path": "assets/sittings/chastity.png",
+   "sha1": "44af277d499404f418fda3a412f37511e7ace623"
   },
   "sitting-child": {
    "path": "assets/sittings/child.png",
@@ -2425,6 +2457,22 @@
    "path": "assets/sittings/contemplative.png",
    "sha1": "d92b568c9bfbe77bb31226dedb1dccf587d07b25"
   },
+  "sitting-courtier": {
+   "path": "assets/sittings/courtier.png",
+   "sha1": "9386558c1d10f07865b54a5befce61dee7d9e5d6"
+  },
+  "sitting-daedalus": {
+   "path": "assets/sittings/daedalus.png",
+   "sha1": "80e587080b0da96b72057b9d0e407461cfd99f02"
+  },
+  "sitting-demeter": {
+   "path": "assets/sittings/demeter.png",
+   "sha1": "119f84e453f419f240246bce04298fc1d5af35bf"
+  },
+  "sitting-dionysus": {
+   "path": "assets/sittings/dionysus.png",
+   "sha1": "60230455c00dc9e8811caa7cfa1c53e7757f960d"
+  },
   "sitting-drover": {
    "path": "assets/sittings/drover.png",
    "sha1": "df234b5de162b00c3de23a65f650efa8413e7381"
@@ -2436,6 +2484,10 @@
   "sitting-earl": {
    "path": "assets/sittings/earl.png",
    "sha1": "dacc1a893e830717913ff55b8f3c22daede76515"
+  },
+  "sitting-elaine": {
+   "path": "assets/sittings/elaine.png",
+   "sha1": "1669b9d2f6f61df0141059679a9d161a6f848242"
   },
   "sitting-elder": {
    "path": "assets/sittings/elder.png",
@@ -2453,6 +2505,22 @@
    "path": "assets/sittings/factor.png",
    "sha1": "0153c907654ddaae8939a4cf9bf9910bfa09193c"
   },
+  "sitting-faith": {
+   "path": "assets/sittings/faith.png",
+   "sha1": "15cca287fc657c8191ff02d907bdb593f887a4b7"
+  },
+  "sitting-fortitude": {
+   "path": "assets/sittings/fortitude.png",
+   "sha1": "7da7cadab054337860a3c517cdd932331da59e8b"
+  },
+  "sitting-galahad": {
+   "path": "assets/sittings/galahad.png",
+   "sha1": "26ec6c83dfa39c8a09a453c097d3a4a3664adea6"
+  },
+  "sitting-gawain": {
+   "path": "assets/sittings/gawain.png",
+   "sha1": "164368864aa5bbb94c184c71660d730f105eab11"
+  },
   "sitting-gentleman": {
    "path": "assets/sittings/gentleman.png",
    "sha1": "d46dc561eb693e1851e0345ff0c623efbd00f024"
@@ -2465,9 +2533,33 @@
    "path": "assets/sittings/governess.png",
    "sha1": "beaba6f36e5e69c5787296708ef700915e1f621a"
   },
+  "sitting-grace": {
+   "path": "assets/sittings/grace.png",
+   "sha1": "e53e83f24ef1c2ef0e931ca05136b34294c11fcb"
+  },
+  "sitting-green-knight": {
+   "path": "assets/sittings/green-knight.png",
+   "sha1": "268eb41776063a90aff06df60fe20d1edabca6d5"
+  },
+  "sitting-guinevere": {
+   "path": "assets/sittings/guinevere.png",
+   "sha1": "5843558af19f6ba709066da6d085bb6a96b6c5e1"
+  },
+  "sitting-hades": {
+   "path": "assets/sittings/hades.png",
+   "sha1": "a94363dbb116226de2b91f9c6343c44520d31526"
+  },
   "sitting-healer": {
    "path": "assets/sittings/healer.png",
    "sha1": "15375db38a590cb06b6d8fcc435733cdb3af95bc"
+  },
+  "sitting-hector": {
+   "path": "assets/sittings/hector.png",
+   "sha1": "03197382c8fbdadc4f68066fe75be4224d718c7f"
+  },
+  "sitting-hephaestus": {
+   "path": "assets/sittings/hepaestus.png",
+   "sha1": "8734a577a4456ef7e77faeda03b84bfd2f94ef6f"
   },
   "sitting-herald": {
    "path": "assets/sittings/herald.png",
@@ -2477,37 +2569,109 @@
    "path": "assets/sittings/herbwife.png",
    "sha1": "11c0bfb3e434bc1fbe2d6e789e10eeefcf67a276"
   },
+  "sitting-hermes": {
+   "path": "assets/sittings/hermes.png",
+   "sha1": "c179ed59de45432747a60b0bfdc12cac46bb20e4"
+  },
   "sitting-homilist": {
    "path": "assets/sittings/homilist.png",
    "sha1": "3ff23a37b554d3ec67c7af1e5892de0b01b6bd4c"
+  },
+  "sitting-hope": {
+   "path": "assets/sittings/hope.png",
+   "sha1": "61fc20aa108be8447e0b32b8dccc7c150abf1f7c"
+  },
+  "sitting-humility": {
+   "path": "assets/sittings/humility.png",
+   "sha1": "e4aa143b6f22ba2e11bf42b4f2ab20c3c6539bb7"
+  },
+  "sitting-innocence": {
+   "path": "assets/sittings/innocence.png",
+   "sha1": "ff63c69a28feeca310bff18a2c9151cf423a969f"
+  },
+  "sitting-iseult": {
+   "path": "assets/sittings/iseult.png",
+   "sha1": "a38f2d345ef9b87bd3520747e705e1d9081763e3"
+  },
+  "sitting-justice": {
+   "path": "assets/sittings/justice.png",
+   "sha1": "2f62e5ef8b14dddd3ac071033031f6e778bcab0d"
   },
   "sitting-king": {
    "path": "assets/sittings/king.png",
    "sha1": "4eb0d4f0b7b0a0ef954a1eb7be034940f2dac70e"
   },
+  "sitting-lady-in-waiting": {
+   "path": "assets/sittings/lady-in-waiting.png",
+   "sha1": "05b5e2d0b23284444fc28dec7a888b68b0090298"
+  },
+  "sitting-lady-of-the-lake": {
+   "path": "assets/sittings/lady-of-the-lake.png",
+   "sha1": "fad21c98b6ec79d75cf0e82d421296874f2be14b"
+  },
   "sitting-lady": {
    "path": "assets/sittings/lady.png",
    "sha1": "3fd1de9a51250f22904c1ee7e8b6c3b394e2f639"
+  },
+  "sitting-lancelot": {
+   "path": "assets/sittings/lancelot.png",
+   "sha1": "e191bb3ff902aacad4508eb6e3c2c7a45798cdc9"
   },
   "sitting-listener": {
    "path": "assets/sittings/listener.png",
    "sha1": "2eb8295e176fd9aa91a8203fdd8153dbe88a3fc7"
   },
+  "sitting-lover": {
+   "path": "assets/sittings/lover.png",
+   "sha1": "1f03b30c6e6102a252707102b07be12cefd14aac"
+  },
+  "sitting-lyrist": {
+   "path": "assets/sittings/lyrist.png",
+   "sha1": "7459a2dab1b34605621fd5d2a114f06ce0ed18a3"
+  },
+  "sitting-melancholy": {
+   "path": "assets/sittings/melancholy.png",
+   "sha1": "d8ea1a265ea78082bec0d8bfe54a38594c3d3d87"
+  },
   "sitting-merchant": {
    "path": "assets/sittings/merchant.png",
    "sha1": "1267662f88126b89b72f90ae247eda55a4e85d49"
+  },
+  "sitting-mercy": {
+   "path": "assets/sittings/mercy.png",
+   "sha1": "aebfef9ff7b090a541c7dbe9ef9701e24daa71f1"
+  },
+  "sitting-merlin": {
+   "path": "assets/sittings/merlin.png",
+   "sha1": "30880c16f0aada93f84d5c87a3b57cb3ec99d226"
   },
   "sitting-miscreant": {
    "path": "assets/sittings/miscreant.png",
    "sha1": "ad174ee4b73f016a66cd784c4a4c7f9ce30b1c74"
   },
+  "sitting-morgan": {
+   "path": "assets/sittings/morgan.png",
+   "sha1": "d5adcf9d5d35fe835e7df886162b295121e9ae36"
+  },
+  "sitting-music": {
+   "path": "assets/sittings/music.png",
+   "sha1": "bb11335b3f2e9c5040b2aed46bd4013715fe5456"
+  },
   "sitting-narcissus": {
    "path": "assets/sittings/narcissus.png",
    "sha1": "a94aa2f72e2e5cc080a3227a3747fe38f25157ad"
   },
+  "sitting-nobleman": {
+   "path": "assets/sittings/nobleman.png",
+   "sha1": "780bacaf58650db57cec46f4b6f657e86a1beb51"
+  },
   "sitting-noblewoman": {
    "path": "assets/sittings/noblewoman.png",
    "sha1": "a0e9123ba8f637b5e622b5ee0f18ff11738341f8"
+  },
+  "sitting-odysseus": {
+   "path": "assets/sittings/odysseus.png",
+   "sha1": "16b6cd314abf10efb3f565c797cf40a3936b8c92"
   },
   "sitting-orpheus": {
    "path": "assets/sittings/orpheus.png",
@@ -2517,9 +2681,21 @@
    "path": "assets/sittings/partner.png",
    "sha1": "d1cf955e763e4dbf75eb8216456278cd4a90b2c3"
   },
+  "sitting-patience": {
+   "path": "assets/sittings/patience.png",
+   "sha1": "656d9eef3d47a803c6e86701315584de51307171"
+  },
   "sitting-penelope": {
    "path": "assets/sittings/penelope.png",
    "sha1": "5bdcff4dba20ed1c4ba7d510042b04dcb4439c5d"
+  },
+  "sitting-percival": {
+   "path": "assets/sittings/percival.png",
+   "sha1": "f98e095efbf9b825896a0aab435f43c2c44c8ee6"
+  },
+  "sitting-persephone": {
+   "path": "assets/sittings/persephone.png",
+   "sha1": "5aba425ee53273338e760762060fedae527ebd43"
   },
   "sitting-persuader": {
    "path": "assets/sittings/persuader.png",
@@ -2533,9 +2709,17 @@
    "path": "assets/sittings/plaintiff.png",
    "sha1": "fbb0ef028c2b5d49f20daede7f05d377bae3303e"
   },
+  "sitting-poverty": {
+   "path": "assets/sittings/poverty.png",
+   "sha1": "cead51cb7d8cb5e6e1d40a84b7ae43007d64a404"
+  },
   "sitting-prince": {
    "path": "assets/sittings/prince.png",
    "sha1": "7f9d076eee2cf744653e9a9e99259c274ef83d4c"
+  },
+  "sitting-princess": {
+   "path": "assets/sittings/princess.png",
+   "sha1": "61a1c3e7756156d789632b0cca70e507db052916"
   },
   "sitting-professor": {
    "path": "assets/sittings/professor.png",
@@ -2544,6 +2728,10 @@
   "sitting-prospero": {
    "path": "assets/sittings/prospero.png",
    "sha1": "1f6dbed2efebc50169840d4ea61b0c7913744818"
+  },
+  "sitting-prudence": {
+   "path": "assets/sittings/prudence.png",
+   "sha1": "e3c8ee7e7999a7e3155b7dce60f7a709552bd8c9"
   },
   "sitting-psyche": {
    "path": "assets/sittings/psyche.png",
@@ -2589,9 +2777,17 @@
    "path": "assets/sittings/tailor.png",
    "sha1": "484e35e9a756daf8b510b9f6693b05f0f45f3659"
   },
+  "sitting-temperance": {
+   "path": "assets/sittings/temperance.png",
+   "sha1": "20acb177bb5d1423a5a4baa426faa98992af0a96"
+  },
   "sitting-thinker": {
    "path": "assets/sittings/thinker.png",
    "sha1": "b945f7b80a955dc95ac4a5f2752604c39ca2f5a8"
+  },
+  "sitting-time": {
+   "path": "assets/sittings/time.png",
+   "sha1": "c83b42c81e9f77125064b5e5941bce06ebdac302"
   },
   "sitting-tinker": {
    "path": "assets/sittings/tinker.png",
@@ -2601,9 +2797,17 @@
    "path": "assets/sittings/trader.png",
    "sha1": "e08401a5fd4bfa36856ee7c760658cc8e48b4866"
   },
+  "sitting-tristan": {
+   "path": "assets/sittings/tristan.png",
+   "sha1": "fa67b6df147dc1c10589f1f3d5c5c29207e0e2ed"
+  },
   "sitting-uncle": {
    "path": "assets/sittings/uncle.png",
    "sha1": "76ceda11d4fc8c04fef15339919d0d2d52547f73"
+  },
+  "sitting-wisdom": {
+   "path": "assets/sittings/wisdom.png",
+   "sha1": "00977fadec9c5c679fa35df99df81f414af579fc"
   },
   "sitting-woman": {
    "path": "assets/sittings/woman.png",
