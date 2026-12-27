@@ -351,7 +351,17 @@ export class AimLeading {
   private static sought(campaign: CampaignView, stand: Stand, def: Objective): AimLead | undefined {
     const { target } = Processes.of(campaign, def), known = this.foundAt(campaign, target);
     const site = AimSought.comeTo(campaign.module, stand, target, known);
-    return site ? this.deeper(campaign, stand, new Set([site]), def.id) : undefined;
+    return site ? this.deeper(campaign, stand, new Set([site]), def.id) ?? this.beneath(campaign, stand, site, def.id)
+      : undefined;
+  }
+  // The same under a town, whose rooms lie in no site of their own: the nearest of them not yet been in, by the ways
+  // known. The bone-picker of an ossuary sought by the churchyard, the crypt once gone into and come up from, the page
+  // at the churchyard had said that it knew no way to them, "Down to the crypt" standing beside it (OR-12838).
+  private static beneath(campaign: CampaignView, { here }: Stand, site: string, aim: string): AimLead | undefined {
+    const byId = EntityIndex.of(campaign.module.entities).byId, recall = CompanyRecall.of(campaign);
+    const next = this.gone(campaign, here, id => AimSought.site(byId, id) === site && !recall.been(id)
+      && !Guarded.dreaded(campaign, id)).at(-1);
+    return next ? { aim, source: 'toward', next: [next] } : undefined;
   }
   private static foundAt(campaign: CampaignView, t?: ProcessTarget): string | undefined {
     return t?.actionAt ?? (t?.subject ? CompanyRecall.where(campaign, t.subject) : undefined);

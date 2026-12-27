@@ -124,7 +124,9 @@ describe('the aim followed and its next step', () => {
     const r = new Runner(t.session), said = r.said();
     expect(said.led?.map(id => said.offer.primary.find(o => RunnerOffer.act(o) === id)?.label))
       .toEqual(['To the churchyard']);
+    // Then the nearest room under the town not yet been in, whoever is sought being somewhere past it (27 December,
+    // OR-12838: it had been the dead themselves, whom no known way led to).
     await t.play('To the churchyard');
-    expect(t.glance.lead).toEqual({ aim: 't__crypt', source: 'toward', next: ['t__dead'] });
+    expect(t.glance.lead).toEqual({ aim: 't__crypt', source: 'toward', next: ['t__crypt'] });
   });
 });

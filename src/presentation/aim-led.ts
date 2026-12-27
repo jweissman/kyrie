@@ -77,7 +77,7 @@ export class AimLed {
   // Its way comes to a stop further on (AimStops): that said here as it was there, and what leads besides, or the way
   // to the hands it waits on there (AimInstead.past).
   static ended(c: AimCase): Said | undefined {
-    const at = c.at.ended ?? c.stops.ended(c.acting(c.able));
+    const on = c.acting(c.able), at = c.at.ended ?? c.stops.ended(on) ?? (on.length ? undefined : c.stops.behind());
     return at && AimInstead.past(c, at);
   }
   // The step just tried here and not come off, where nothing led it again (a fresh try at the aim's step is led, and
