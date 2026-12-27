@@ -3,7 +3,7 @@ import type { CampaignView } from '../campaign-view';
 import { EntityIndex } from 'kyr-lang';
 import { PlayerFrame, type FrameRow } from './player-frame';
 import { AimLeads } from './aim-leads';
-import { Companions } from '../process';
+import { Companions, Demands } from '../process';
 import { Deals } from './deals';
 import { CompanyRecall } from './company-recall';
 import { Knowing } from './knowing';
@@ -75,7 +75,7 @@ export class ArrivalAttention {
     const signs = AttentionReads.signs(campaign);
     let schemas = AttentionReads.schemas(campaign, signs), rows = this.some(campaign, schemas);
     // Someone here who could be fought: and what is done to them.
-    const more = campaign.operators.families.on(campaign, Knowing.threats(campaign, rows));
+    const more = campaign.operators.families.on(campaign, Demands.threats(campaign, rows.map(r => r.action)));
     if ([...more].some(s => !schemas.has(s))) {
       schemas = new Set([...schemas, ...more]); rows = this.some(campaign, schemas);
     }
@@ -96,7 +96,7 @@ export class ArrivalAttention {
   private static asked(campaign: CampaignView, frame: Rows, signs: () => string[]): AttentionReason[] {
     const rows = frame.rows, on = ArrivalAttention.on.bind(ArrivalAttention, frame);
     const bound = new Set([...frame.bound.values()].flat());
-    const threats = Knowing.threats(campaign, rows).filter(g => on(g).length > 0);
+    const threats = Demands.threats(campaign, rows.map(r => r.action)).filter(g => on(g).length > 0);
     const reasons: [AttentionReason, boolean][] = [
       ['threat', threats.length > 0],
       // One of them warning the company off where it stands, and something to be done toward them besides the fight.

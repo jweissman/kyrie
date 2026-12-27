@@ -11,7 +11,7 @@ import { AimContinuity } from '../src/presentation/aim-continuity';
 import { AimLeading, type AimLead } from '../src/presentation/aim-lead';
 import { Outmatched } from '../src/presentation/outmatched';
 import { AimAside } from '../src/presentation/aim-aside';
-import { AimDemand } from '../src/presentation/aim-demand';
+import { AimRecourses } from '../src/presentation/aim-recourses';
 import { Guarded } from '../src/presentation/guarded';
 import { KnownWays } from '../src/presentation/known-ways';
 import { CompanyRecall } from '../src/presentation/company-recall';
@@ -21,6 +21,7 @@ import type { Screen } from '../src/presentation/screen-types';
 import type { Candidate } from '../src/presentation/promotion';
 import type { Promoted } from '../src/presentation/glance-types';
 import type { Campaign } from '../src/campaign/campaign';
+import { Demands } from '../src/process';
 import type { Stand } from '../src/presentation/stand';
 import { PlayerFrame } from '../src/presentation/player-frame';
 import type { Change } from 'kyr-lang';
@@ -75,12 +76,11 @@ export class AimFrontierOracle {
   }
   private static way(c: Candidate): boolean { return !!c.exit || c.kind === 'travel' || c.choice.startsWith('travel:'); }
   private static worldDemand(c: Campaign, at: Both): string | undefined {
-    const held = AimDemand.stands(c, at.stand, at.lead);
-    return held?.said ? `held by ${held.keepers[0]}` : undefined;
+    const held = AimRecourses.demand(c, at.stand.here);
+    return held && !held.act ? `held by ${held.what}` : undefined;
   }
   private static keepers(c: Campaign, lead: AimLead): string[] {
-    return AimDemand.keepers(c, PlayerFrame.of(c)).filter(g => !lead.next.includes(g)
-      && c.module.actions.some(a => this.tolerated(a.success ?? [], [g])));
+    return Demands.keepers(c).filter(g => !lead.next.includes(g));
   }
   private static tolerated(success: readonly Change[], who: string[]): boolean {
     return success.some(x => x.kind === 'assert' && x.call.name.replace(/^.*__/, '') === 'tolerates'

@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { AimAside } from '../../src/presentation/aim-aside';
 import { FourWhys } from '../../src/presentation/four-why';
-import type { Glance } from '../../src/presentation/glance-types';
 import { PlayerFrame } from '../../src/presentation/player-frame';
-import type { PlaySession } from '../../src/session/play-session';
-import { EngineHost } from '../../web/engine/engine-host';
+import { Sent } from '../support/sent';
 import { Tiny } from '../support/tiny';
 
 // One decision about who is to be asked along for an aim, and why (Recourses, OR-8751; the owner's review of 27
@@ -41,58 +39,53 @@ const begun = async () => {
 const asked = { of: 't__slay', by: 'band', what: 't__troll', why: 'beyond',
   hand: { who: 't__hob', at: 't__green', paid: true, near: true } };
 
-// The frame a client is sent, by the page's own host: what crosses to it is the message alone.
-const sent = async (session: PlaySession): Promise<Glance> => {
-  const host = new EngineHost(() => undefined);
-  (host as unknown as { session: PlaySession }).session = session;
-  const frame = JSON.stringify(await host.handle({ kind: 'unbind' }));
-  return (JSON.parse(frame) as { leaf: { glance: Glance } }).leaf.glance;
-};
+// What the glance has of whoever is to be asked along: all that stands in the aim's way here.
+const help = (t: Tiny) => t.glance.recourses?.[0];
 
 // The acts the gold's rows are, as the campaign does them.
 const gold = (t: Tiny) => t.gold.map(a => PlayerFrame.of(t.campaign).row(a.for ?? a.command ?? a.choice)?.action.id);
 
 describe('who is to be asked along for an aim', () => {
   it('is one record, whoever reads it: the gold, the need, the aside, the reasons, the client', async () => {
-    const t = await begun(), { recourse } = t.glance;
+    const t = await begun(), recourse = help(t);
     expect(recourse).toMatchObject(asked);
     const act = recourse!.hand!.act!;
     expect(t.campaign.offered().find(o => o.id === act)).toMatchObject({ schema: 'recruit', speaker: 't__hob' });
     expect(gold(t)).toEqual([act]);
     expect(t.glance.continuance?.said).toBe('Your aim\'s fight is beyond you alone: ask Hob, at the green, to go with you.');
     expect(AimAside.helped(t.campaign, { here: 't__green' })).toBe(recourse!);
-    expect(t.glance.why!.recourse).toBe(recourse!);
+    expect(t.glance.why!.recourses![0]).toBe(recourse!);
     expect(FourWhys.lines(t.glance.why!)[0]).toBe(`> the aim's band t__troll [beyond] ask t__hob, at t__green: ${act}`);
-    expect((await sent(t.session)).recourse).toEqual(recourse!);
+    expect((await Sent.glance(t.session)).recourses).toEqual([recourse!]);
   }, 60000);
   it('stands as it was after a change it does not turn on, and is made again for one that it does', async () => {
-    const t = await begun(), was = t.glance.recourse!;
+    const t = await begun(), was = help(t)!;
     await t.perform('t__ring');
-    expect(t.glance.recourse).toBe(was);
+    expect(help(t)).toBe(was);
     // The purse short of his price: nobody is known of to be asked, and the fight is no less beyond them.
     t.journey.coin(3);
-    expect(t.look().glance.recourse).toEqual({ of: 't__slay', by: 'band', what: 't__troll', why: 'beyond' });
+    expect(help(t.look())).toEqual({ of: 't__slay', by: 'band', what: 't__troll', why: 'beyond' });
     t.journey.coin(4);
-    expect(t.look().glance.recourse).toEqual(was);
+    expect(help(t.look())).toEqual(was);
     await t.perform('t__offend');
-    expect(t.glance.recourse!.hand).toBeUndefined();
+    expect(help(t)!.hand).toBeUndefined();
     expect(gold(t)).not.toContain(was.hand!.act);
   }, 60000);
   it('has the way to them where they are elsewhere, and nobody once they are along', async () => {
     const t = await begun();
     await t.perform('go(t__track,t__mouth)');
-    const { hand } = t.glance.recourse!;
+    const { hand } = help(t)!;
     expect(hand).toMatchObject({ who: 't__hob', at: 't__green', by: 't__green', near: true });
     expect(hand!.act).toBe('go(party,t__track,t__mouth,t__green)');
     expect(gold(t)).toEqual([hand!.act]);
     // Two ways off, toward them by the first; and not said to be at hand, so that the gold does not lead there yet
     // (OR-12661).
     await t.perform('go(t__spur,t__ridge)');
-    expect(t.glance.recourse!.hand).toEqual({ who: 't__hob', at: 't__green', paid: true, by: 't__mouth',
+    expect(help(t)!.hand).toEqual({ who: 't__hob', at: 't__green', paid: true, by: 't__mouth',
       act: 'go(party,t__spur,t__ridge,t__mouth)' });
     await t.perform('go(t__spur,t__mouth)');
     await t.perform('go(t__track,t__green)');
     await t.perform('recruit(t__hob)');
-    expect(t.glance.recourse?.hand).toBeUndefined();
+    expect(help(t)?.hand).toBeUndefined();
   }, 60000);
 });

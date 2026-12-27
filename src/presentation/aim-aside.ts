@@ -24,7 +24,7 @@ import { CompanySenses } from './company-senses';
 import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
 import { WaysRound } from './ways-round';
-import { AimDemand } from './aim-demand';
+import { AimRecourses } from './aim-recourses';
 import { AimHurt } from './aim-hurt';
 import { AimStand, type Standing } from './aim-stand'; import { WaysOfAim } from './ways-of-aim';
 import { Processes, type Recourse } from '../process'; import { FictionalTime } from '../time';
@@ -243,7 +243,7 @@ export class AimAside {
       case 'shut': return this.shut(campaign, stand, lead);
       case 'far': return this.far(campaign, stand, lead);
       case 'spent': return this.spent(campaign, stand, lead);
-      case 'demand': return AimDemand.stands(campaign, stand, lead);
+      case 'demand': return AimRecourses.demand(campaign, stand.here);
       case 'across': return this.across(campaign, stand, lead);
       case 'lies': return AimLeading.lies(campaign, stand);
       case 'within': return this.within(campaign, stand, lead);

@@ -7,13 +7,15 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Knowing } from '../../src/presentation/knowing';
+import { Demands } from '../../src/process';
 import type { Glance } from '../../src/presentation/glance-types';
 
 // The gold at a bar on the aim's road (OR-5903): on s0 the road south to Thackrow had been gold past the deserters'
 // toll at the s3–s4 way, charted as "Open the map", and the map opened over it marked nothing; fought, the deserters
-// wiped the company. A demand on the aim's way (AimDemand): someone here who does not let the company be, and an act
-// that would have them let it (its success asserts that they tolerate it), is the step before the way on. The
-// toll-road kit's deserters alone on a road of two rooms and a bar (see Alone; test/small/toll-stops-once).
+// wiped the company. A demand on the aim's way (the runtime's record of it, Recourses.demand): someone here who does
+// not let the company be, and an act that would have them let it (its success asserts that they tolerate it), is the
+// step before the way on. The toll-road kit's deserters alone on a road of two rooms and a bar (see Alone;
+// test/small/toll-stops-once).
 const host = `
   Place town "Hythe" is settlement.
   Place green "the green" is room within town outdoors.
@@ -46,11 +48,9 @@ class Bar {
 describe('the gold at a bar on the road an aim takes', () => {
   it('recognises an opponent by the grounded act even if the public choices trade ids', async () => {
     const { campaign } = await Bar.start(20), rows = PlayerFrame.of(campaign).rows;
-    const fight = rows.find(r => r.action.schema === 'attack')!;
-    const other = { ...fight, action: { ...fight.action, schema: 'parley' } };
-    const renamed = { ...fight, choice: { ...fight.choice, id: 'stand' } };
-    expect(Knowing.threats(campaign, [renamed])).toEqual([fight.action.bindings!.opponent!]);
-    expect(Knowing.threats(campaign, [other])).toEqual([]);
+    const { action } = rows.find(r => r.action.schema === 'attack')!;
+    expect(Demands.threats(campaign, [{ ...action, id: 'stand' }])).toEqual([action.bindings!.opponent!]);
+    expect(Demands.threats(campaign, [{ ...action, schema: 'parley' }])).toEqual([]);
   });
   it('is on paying the toll, not on the road on past it', async () => {
     const j = await Bar.start(20);

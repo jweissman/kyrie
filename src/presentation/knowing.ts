@@ -4,7 +4,7 @@ import type { ItemCatalog } from '../item-catalog';
 import { ItemKnown } from './item-known';
 import { Beliefs } from '../narrative/beliefs';
 import { Valuable } from '../narrative/valuable';
-import { Processes } from '../process';
+import { Demands, Processes } from '../process';
 import type { CampaignView } from '../campaign-view';
 import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, PutQuestions,
   WorldReceipts, type World } from 'kyr-lang';
@@ -192,18 +192,9 @@ export class Knowing {
   get foresight(): { teaches: (a: Operator) => boolean; sways: (a: Operator) => boolean } {
     return { teaches: this.teaches.bind(this), sways: this.sways.bind(this) };
   }
-  // The same opponents hold up a journey and an aim. The public choice id may be shortened or
-  // disambiguated, while the grounded schema and the opponent it binds are stable.
-  static threats(campaign: CampaignView, rows: readonly { action: Operator }[]): string[] {
-    return rows.filter(r => r.action.schema === 'attack').map(r => r.action.bindings?.opponent ?? '')
-      .filter(g => g && !this.tolerates(campaign, g));
-  }
-  // Whether one who could be fought here lets the company be, as it shows (tolerates the company): no threat to it.
-  // Read of the world as it stands, without working out what is perceived (so a leg's reading costs no perception).
-  static tolerates(campaign: CampaignView, group: string): boolean {
-    const w = campaign.world, actor = campaign.playerActor ?? 'party';
-    return w.relates('tolerates') && w.test(ModuleWriter.call('tolerates', group, actor));
-  }
+  // Whether one who could be fought here lets the company be, as it shows: read of the world as it stands, without
+  // working out what is perceived (so a leg's reading costs no perception).
+  static tolerates(campaign: CampaignView, group: string): boolean { return Demands.tolerated(campaign, group); }
   // Whether one here warns the company off (warned: data/rules/inhabitants.kyr; how long they wait is Patience's).
   static warns(campaign: CampaignView, group: string): boolean {
     const w = campaign.world, actor = campaign.playerActor ?? 'party';

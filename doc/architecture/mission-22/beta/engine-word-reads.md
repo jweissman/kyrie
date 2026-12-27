@@ -352,7 +352,7 @@ act-by-spelling. This closes the measurement gap. Their migration remains in OR-
 
 ## Opponents on the road (OR-9547)
 
-ArrivalAttention and AimDemand now share Knowing.threats. Both use the attack
+ArrivalAttention and the runtime's record of a demand share Demands.threats. Both use the attack
 schema and the opponent it binds. A renamed attack still stops travel and a row
 that merely looks like one cannot do so. The toll road and arrival specs exercise
 both consumers. The escaped count falls from 11 to 9, bringing the total to 59.
