@@ -1,7 +1,7 @@
 Module silent_lord "The silent lord" {
   // ---- The gate, and the porter. Shut from nine to six; asked nicely, or paid, he opens the wicket.
   Topic porter_gate with porter "Ask {porter} about the gate" when true once {
-    Says "'Shut at nine and open at six,' says {porter}, 'and I open it for nobody between, which the castellan said, and the marshal said, and the herald said he would be sorry to hear. There is the bell, if you must. I am a poor sort of porter if I cannot be woken. A person could ask me civilly.' He rubs his neck. 'Or pay me. I am not proud.' A glance at the north wall. 'Whatever you do, keep out of the ditch on that side. It floods foul and the dogs will not go near it.'".
+    Says "'Shut at nine and open at six,' says {porter}, 'and I open it for nobody between, which the castellan said, and the marshal said, and the herald said he would be sorry to hear. There is the bell, if you must. A person could ask me civilly. Or pay me. I am not proud.' A glance at the north wall. 'Whatever you do, keep out of the ditch on that side. It floods foul and the dogs will not go near it.'".
   }
   Action ring_bell "Ring the bell and ask the porter to open the wicket" at outside {
     Requires (hour(clock) >= 21 or hour(clock) < 6)
@@ -31,7 +31,7 @@ Module silent_lord "The silent lord" {
 
   // ---- The kennels. The hounds are loosed at curfew; the houndsman's trust opens the dogs and the way in.
   Topic hounds_ask with houndsman "Ask {houndsman} about the dogs" when true once {
-    Says "'They are loosed in the ward at the bell,' says {houndsman}, 'and called in at dawn, and they do not know a stranger from a thief, and nor do I.' She jerks her chin at a brindled old dog lying across the end pen. 'That one was his lordship's. He has howled at the chapel nine nights. Nobody has thought to ask him why.' She takes a bone out of the pail, looks at it, puts it back. 'A marrow-bone would quiet the lot of them. The cook will give you one, if she likes you.'".
+    Says "'They are loosed in the ward at the bell,' says {houndsman}, 'and called in at dawn, and they do not know a stranger from a thief, and nor do I.' She jerks her chin at a brindled old dog lying across the end pen. 'That one was his lordship's. He has howled at the chapel nine nights. Nobody has thought to ask him why. A marrow-bone would quiet the lot of them. The cook will give you one, if she likes you.'".
     On discuss { Assert knows(actor, hounds_bone). Assert knows(actor, dog_howls). }
   }
   Action make_much "Sit with the lord's old dog in the straw" at kennels before old_dog {
@@ -55,7 +55,7 @@ Module silent_lord "The silent lord" {
   Rule hounds_slain heard near hounds when dead(hounds) and not grudge(houndsman) says "From the dark by the kennels a woman's voice says, quite quietly, a single word, and then nothing." { Assert grudge(houndsman). Retract warms_to(houndsman, party). }
   Relation grudge(group). Relation cross(group).
   Topic porter_regency with porter "Ask {porter} how the keep stands, with the banner low" when state(banner, regency) once {
-    Says "'Half-mast till the burial,' says {porter}, 'and the chaplain tolls from dawn. I am to say that the household keeps open house for the lord's funeral, and that the castellan is regent for the lord's ward, who is on her way.' He lowers his voice. 'There was a day I thought we were done. I would not like to say what held it, but I have my guesses, and they are not far from where you are standing.'".
+    Says "'Half-mast till the burial,' says {porter}, 'and the chaplain tolls from dawn. I am to say that the household keeps open house for the lord's funeral, and that the castellan is regent for the lord's ward, who is on her way.' He lowers his voice. 'There was a day I thought we were done. Somebody held it together, and is not far from where you are standing.'".
   }
   Topic porter_hushed with porter "Ask {porter} how the keep stands, with the herald gone" when state(banner, hushed) once {
     Says "'The same as ever,' says {porter}, not quite meeting your eye. 'The herald left and the lord is indisposed. The castellan signs for him. I am to say all is well, and so I say it.' A pause. 'It will not keep, you know. A thing like this does not. But it will keep until the next court.'".
@@ -69,7 +69,7 @@ Module silent_lord "The silent lord" {
 
   // ---- The kitchen. The cook knows what a house knows, and counts the monkshood.
   Topic cook_herald with cook "Ask {cook} what the kitchen makes of the herald" when true once {
-    Says "'He sends his plate back if it is not hot enough to scald him,' says {cook}, 'and he thanks me for it as if I had been born to be thanked by him. The two with him eat like horses and look at the doors.' She sets her knife down. 'And I take his lordship's tray up twice a day and it comes down untouched. A man does not stop eating for a cold in the head. You may think what you like. I do not say what I think.'".
+    Says "'He sends his plate back if it is not hot enough to scald him,' says {cook}, 'and he thanks me for it as if I had been born to be thanked by him. The two with him eat like horses and look at the doors. And I take his lordship's tray up twice a day and it comes down untouched. A man does not stop eating for a cold in the head.'".
     On discuss { Assert knows(actor, lord_trays). }
   }
   Topic cook_bone with cook "Ask {cook} for a marrow-bone for the dogs" when knows(actor, hounds_bone) and not holding(actor, bone_kind) once {
@@ -117,7 +117,7 @@ Module silent_lord "The silent lord" {
     Says "'Two hundred and twelve bushels, on the board, as I have chalked it every Saturday,' says {steward}, and his hand goes to the ring at his belt. 'If you doubt the board, doubt it to the castellan, who will tell you what the castellan tells everyone.'".
   }
   Topic steward_confront with steward "Put the shortfall and the ledger to {steward}, quietly" when knows(actor, granary_short) and knows(actor, ledger_sold) and not confessed(steward) once {
-    Says "{steward} looks at the door, and at you, and then he sits down on a sack. 'The levy corn,' he says. 'Forty bushels, at the fair, to a factor who asked no questions. The garrison had not had a penny since midsummer, and the marshal would not ask, and I watched thirty men eat bread and go on. It paid a month.' He looks up. 'I wrote it down. I have never taken a farthing of it. I would like that understood before I am hanged.'".
+    Says "{steward} sits down on a sack. 'The levy corn,' he says. 'Forty bushels, at the fair, to a factor who asked no questions. The garrison had not had a penny since midsummer, and the marshal would not ask, and I watched thirty men eat bread and go on. It paid a month. I wrote it down. I have never taken a farthing of it. I would like that understood before I am hanged.'".
     On discuss { Assert confessed(steward). }
   }
   Relation confessed(group). Relation shamed(group). Relation steward_hears(group).
@@ -144,7 +144,7 @@ Module silent_lord "The silent lord" {
     On discuss { Assert knows(actor, lord_dead). Assert befriended(chaplain, actor). Assert knows(actor, heir_sought). }
   }
   Topic chaplain_told with chaplain "Tell {chaplain} you have seen the lord on his bier" when knows(actor, lord_dead) and not befriended(chaplain, actor) once {
-    Says "{chaplain} sits down on the altar step, slowly, like a woman setting something heavy down. 'Eleven days,' she says. 'He died at table. The castellan said: not before the herald has gone. Then the herald stayed.' She presses the heel of her hand to her eyes. 'His will is in the press in the chancery. He made it the day before. His ward, {heir}, is at the abbey; I have written, in my own hand, and not said why. Whatever you mean to do, do it so that he is buried. Let him be buried. Let the bell be rung.'".
+    Says "{chaplain} sits down on the altar step. 'Eleven days,' she says. 'He died at table. The castellan said: not before the herald has gone. Then the herald stayed. His will is in the press in the chancery. He made it the day before. His ward, {heir}, is at the abbey; I have written, in my own hand, and not said why. Whatever you mean to do, let him be buried. Let the bell be rung.'".
     On discuss { Assert befriended(chaplain, actor). Assert knows(actor, heir_sought). }
   }
   Topic chaplain_key with chaplain "Ask {chaplain} for the key to the chapel lock on the strong-room" when befriended(chaplain, actor) and not holding(actor, chaplain_key_kind) once {
