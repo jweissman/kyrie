@@ -19,10 +19,11 @@ const store = (more = '') => `
   Topic rain with ziven "Ask Ziven about the rain" when true { Says "'Rain by dark,' says Ziven.". }
   ${more}
   Goal false.`;
-const start = async (kyr: string) => {
+const start = async (kyr: string, asked: { weighty?: string[]; paying?: string[] } = {}) => {
   const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'belongings', 'services'] });
   await t.perform('talk_to(party,t__ziven,t__shop)');
-  const talk = () => QuestionAsked.drawn(t.session, { screen: ScreenModel.build(t.campaign), leaf: t.leaf })
+  const talk = () => QuestionAsked.drawn(t.session, { screen: { ...ScreenModel.build(t.campaign), ...asked },
+    leaf: t.leaf })
     .question.talk!;
   const rows = () => talk().rows.map(r => r.label);
   const press = async (label: string) => {
@@ -57,5 +58,16 @@ describe('a shopkeeper\'s talk', () => {
     expect(await press('Back')).toEqual(first);
     for (const label of ['Ask about the halls', 'Ask Ziven to go on']) { await press(label); }
     expect(rows()).toContain('Trade');
+  });
+  // At Myriil's the work on the board, which pays, and a plain question an aim had sent the company with, both held
+  // their rows against Trade, and the second held its row against the blue question too, which fell past the page.
+  it('keeps a question an aim sent the company with from Trade, and never from a colour the page would lose', async () => {
+    const blue = `Entity rains: fact "It rains at dark.".
+      Topic dark with ziven "Ask Ziven about the dark" when true
+        { Says "'Dark by six.'". On discuss { Assert knows(party, rains). } }`;
+    const first = async (paying: string[]) =>
+      (await start(store(blue), { weighty: ['t__matter'], paying })).rows().slice(0, 2);
+    expect(await first([])).toEqual(['Ask what the matter is', 'Ask about the dark']);
+    expect(await first(['t__halls'])).toEqual(['Ask about the halls', 'Ask about the dark']);
   });
 });
