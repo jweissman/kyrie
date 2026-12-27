@@ -36,7 +36,7 @@ const fields = {
     'gold', 'abilities', 'besides', 'playable', 'adventuring', 'standing', 'skills', 'learns', 'practice', 'specializations', 'weapons', 'armor',
     'startingGear', 'features', 'proficiencies', 'slots',
     'spellcasting', 'powers', 'drawn', 'rank', 'omits', 'source', 'mystical', 'difficult'],
-  skill: ['name', 'description', 'source', 'rests', 'means'],
+  skill: ['name', 'description', 'source', 'rests', 'means', 'several'],
   plant: ['name', 'looks', 'habitats', 'source', 'portrait', 'uses', 'abundance', 'stand', 'yields', 'gathered',
     'count', 'cut', 'grounds', 'climates'],
   deity: ['name', 'epithet', 'domains', 'gender', 'observance', 'blessing', 'source'],
