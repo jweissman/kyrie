@@ -113,7 +113,7 @@ export class VoiceContext {
   // And one written as acquainted with the company before the first page, an old tie of whoever plays (OldTies):
   // "'A stranger!' says Naivara", and the next thing said was the surveyor's road they had walked together (OR-12610).
   private static tied(campaign: CampaignView, h: Happening, company: string): boolean {
-    return ['greet', 'address'].includes(h.kind) && campaign.world.module.initial.some(c => c.kind === 'assert'
+    return ['greet', 'address'].includes(h.kind) && campaign.module.initial.some(c => c.kind === 'assert'
       && c.call.name === 'acquainted' && c.call.args[0] === h.actor && c.call.args[1] === company);
   }
   // What the moment is to them besides: as they are left, whether anything they gave the company is still to do, and
