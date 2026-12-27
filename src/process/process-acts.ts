@@ -36,17 +36,21 @@ export class ProcessActs {
     return ProcessMemo.of(module, `might|${coin}|${id}`, () => {
       const names = new Set([...calls.map(c => c.name), 'searched']);
       return new Set(module.actions.filter(a => ['combat', 'acquire'].includes(a.resolve?.name ?? '')
-        || (coin && !!a.parameters?.some(p => p.name === 'buyer'))
-        || WorldMade.written(a.success ?? []).some(c => c.call && names.has(c.call.name))).map(a => a.id));
+        || (coin && !!a.parameters?.some(p => p.name === 'buyer')) || this.writes(a, names)).map(a => a.id));
     });
+  }
+  // Whether its changes name one of these relations, or move a thing so that one does (Handing).
+  private static writes(schema: Operator, names: ReadonlySet<string>): boolean {
+    const handed = ['holding', 'carries'].some(n => names.has(n));
+    return WorldMade.written(schema.success ?? []).some(c => !!c.call && (names.has(c.call.name)
+      || (handed && Handing.of({ call: c.call, way: Bearing.way(c.kind) }).some(h => names.has(h.call.name)))));
   }
   // Whether what it brings names a relation waited on at all, asked before it is told over: of the twelve
   // hundred acts of the golden walk's world some ten do, and a set of wants had cost 6 ms where it costs 2.
   private static names(schema: Operator, names: ReadonlySet<string>): boolean {
-    const by = schema.resolve?.name, holding = names.has('holding');
-    return (by === 'acquire' && (names.has('carries') || holding)) || (by === 'combat' && (names.has('able') || names.has('dead')))
-      || WorldMade.written(schema.success ?? []).some(c => !!c.call && (names.has(c.call.name)
-        || (holding && !!Handing.of({ call: c.call, way: Bearing.way(c.kind) }))));
+    const by = schema.resolve?.name;
+    return (by === 'acquire' && ['holding', 'carries'].some(n => names.has(n)))
+      || (by === 'combat' && (names.has('able') || names.has('dead'))) || this.writes(schema, names);
   }
   // Whether an act of this schema could bring about one of these, as match has it of what it brings: a call of the
   // same relation whose every argument is one of its parameters (bound to anything) or meets.
@@ -122,14 +126,13 @@ export class ProcessActs {
   }
   // Each, and whoever holds one of its kind by it (Handing).
   private static held(brought: Brought[], world?: World): Brought[] {
-    return brought.flatMap(c => {
-      const h = Handing.of(c, world);
-      return h ? [c, { ...h, kind: h.way === 'up' ? 'assert' : 'retract' }] : [c];
-    });
+    return brought.flatMap(c => [c, ...Handing.of(c, world)
+      .map(h => ({ ...h, kind: h.way === 'up' ? 'assert' : 'retract' }))]);
   }
-  // Whether the world holds a call, an unknown of it standing for anything.
+  // Whether the world holds a call, an unknown of it standing for anything. What is held and what is carried are
+  // worked out from what each owns, and no relation keeps them.
   static holds(world: World, c: Call): boolean {
-    if (c.name === 'holding' && c.args.every(a => !a.startsWith('?'))) { return world.test(c); }
+    if (['holding', 'carries'].includes(c.name) && c.args.every(a => !a.startsWith('?'))) { return world.test(c); }
     return world.relates(c.name) && world.related(c.name).some(r => Bringing.meets(r, c));
   }
 }

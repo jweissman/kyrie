@@ -14,7 +14,7 @@ describe('where the mill leads', () => {
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/^Bank the fire/)]);
     await t.play('Bank the fire');
     expect([t.gold, t.leaf.glance!.continuance]).toEqual([[], expect.objectContaining({ kind: 'led',
-      said: 'Take Kell as he steps off the ladder: your aim\'s way, at a risk.' })]);
+      said: 'Your aim\'s way on is to take Kell as he steps off the ladder, at a risk.' })]);
   });
   // The silver in the pack and his debt known, the aim to tell him of it leads to that, and not to paying him
   // (OR-11083). And coming up before him with the Hales and all there is to tell of it, his question is put on the page

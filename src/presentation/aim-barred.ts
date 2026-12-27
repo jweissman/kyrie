@@ -30,7 +30,8 @@ export class AimBarred {
     const out = WayPast.past(campaign, AimInstead.nearer(c.acts), c.cands);
     if (out) { return AimAside.led([], out); }
     return AimAnswer.stands(gold && back ? this.without(c, gold, back.id) : AimInstead.besides(c),
-      back ? Guarded.said(back.way ?? back.name, guard.keeper, Guarded.held(campaign, guard.room, guard.keeper))
+      back ? Guarded.said(back.way ?? back.name, guard.keeper,
+        { ...Guarded.held(campaign, guard.room, guard.keeper), past: !!back.way })
         : Guarded.at(campaign, { room: guard.room, here: c.here }, guard.keeper), { need: true, stop: { held: true } });
   }
   // The four without the way into a keeper beyond the company; where that leaves nothing, the way home, plain, out

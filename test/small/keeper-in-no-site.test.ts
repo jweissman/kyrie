@@ -31,7 +31,7 @@ describe('an aim whose room in no site a keeper met bars', () => {
     t.follow('pawl');
     expect(t.gold).toEqual([]);
     expect(t.glance.continuance).toMatchObject({ kind: 'frontier', need: true,
-      said: expect.stringMatching(/^Your aim waits: The gate-well: the conger in the gate-well is beyond it/) });
+      said: expect.stringMatching(/^Your aim waits: The gate-well: the conger in the gate-well is there/) });
     await t.perform('go(t__gatedoor,t__gatehouse)');
     t.follow('pawl');
     expect(t.gold).toEqual([]);

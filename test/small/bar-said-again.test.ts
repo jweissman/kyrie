@@ -222,7 +222,7 @@ describe('a wheel held by what is beyond the company', () => {
       await t.play(step);
     }
     expect([...said, t.glance.continuance?.said]).toEqual(Array.from({ length: 4 }, () =>
-      expect.stringMatching(/^Your aim waits: The wheel-room: the hounds are beyond it/)));
+      expect.stringMatching(/^Your aim waits: The wheel-room: the hounds are there/)));
     expect([t.gold, t.glance.idle]).toEqual([[], ['t__fell']]);
     Wounded.company(t.campaign, c => c.base.maxHp);
     t.look(true);

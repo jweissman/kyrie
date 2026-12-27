@@ -3,10 +3,17 @@ import { type Call, type Way, type World, ModuleWriter } from 'kyr-lang';
 // What a thing changing hands makes so: whoever has it now is holding one of its kind. `Give wand to party.` writes
 // that the wand is handed to the party, and `holding(party, wand)` is asked of what they own; an aim that ended on
 // having it had been led to nobody, with the row that gives it on the page (Fendley's friction, 26 December).
+// And a thing used up is carried no more: `Spend bell from actor.` writes that the bell is used up, and an aim held
+// while the bell is carried had been led to talk to the priest and never to give it her (OR-12500).
 type Moves = { call: Call; way?: Way | undefined };
 export class Handing {
   // What kind a thing is, a world says; without one, a thing bought or taken is of any.
-  static of({ call, way }: Moves, world?: World): { call: Call; way: Way } | undefined {
+  static of(moved: Moves, world?: World): { call: Call; way: Way }[] {
+    const [who, thing] = moved.call.args, held = this.held(moved, world);
+    return [...held ? [held] : [], ...moved.call.name === 'usesUp' && moved.way === 'up' && who && thing
+      ? [{ call: ModuleWriter.call('carries', who, thing), way: 'down' as const }] : []];
+  }
+  private static held({ call, way }: Moves, world?: World): { call: Call; way: Way } | undefined {
     const [a, b] = call.args;
     if (!way || !a || !b) { return undefined; }
     switch (call.name) {
@@ -19,6 +26,6 @@ export class Handing {
   }
   // Each thing moved, and what is held by it after.
   static with<M extends Moves>(moved: readonly M[]): (M | { call: Call; way: Way })[] {
-    return moved.flatMap(m => [m, ...[this.of(m)].filter(h => h !== undefined)]);
+    return moved.flatMap(m => [m, ...this.of(m)]);
   }
 }

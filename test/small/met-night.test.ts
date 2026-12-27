@@ -30,7 +30,7 @@ describe('what led lives meet, read every night', () => {
   // An intention made and its thread lost (OR-11282): what the page said of it, most first.
   it('counts the acts with an aim held and nothing leading toward it, by why, and those with no aim', () => {
     expect(MetNight.unled(Lives.three)).toEqual([['beyond the company', 29], ['other', 4]]);
-    expect(['The adit: the goblins are beyond it, and beyond the company as it is; more hands, or more seasoning, first.',
+    expect(['The adit: the goblins are there, and beyond the company as it is; more hands, or more seasoning, first.',
       'You do not know the way to the light-box yet.', 'Your aim waits for Hob, who is not here now.', undefined]
       .map(said => Met.unled(said))).toEqual(['beyond the company', 'no way known', 'other', 'unsaid']);
   });

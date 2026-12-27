@@ -1,3 +1,4 @@
+import { Counted } from '../counted';
 import type { CampaignView } from '../campaign-view';
 import { type Objective, EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { PlayerRevision } from './player-revision';
@@ -228,9 +229,9 @@ export class AimAside {
       const first = AimGrown.first(CompanyLodging.earned(campaign));
       return SiteRest.held(CompanySenses.label(campaign, on), first);
     }
-    const site = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))
-      .find(e => e.space?.kind === 'site');
-    return `Nothing here is known to hold what your aim waits on: ${site?.name ?? 'this place'} is still to be explored.`;
+    const name = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))
+      .find(e => e.space?.kind === 'site')?.name ?? 'this place', are = Counted.several(name) ? 'are' : 'is';
+    return `Nothing here is known to hold what your aim waits on: ${name} ${are} still to be explored.`;
   }
   // The aim's Stand where the company stands (AimStand, OR-8751), each of its readings this class's, made when asked.
   static standing(campaign: CampaignView, screen: { place: { id: string } }, lead: AimLead): AimStand {
@@ -449,9 +450,8 @@ export class AimAside {
   // (OR-10562: a dragon challenged, "Attack Avarrax: your aim's way, at a risk", and no such row).
   static led(acts: Promoted[], row: Promoted): { acts: Promoted[]; continuance: Continuance } {
     return { acts: acts.some(a => a.choice === row.choice) ? acts : [...acts.slice(0, Promotion.all - 1), row],
-      continuance: { kind: 'led', witness: row.choice, said: this.risky(row.label) } };
+      continuance: { kind: 'led', witness: row.choice, said: Guarded.risky(row.label, !!row.exit && !!row.to) } };
   }
-  static risky(way: string): string { return `${way.split(' · ')[0]}: your aim's way, at a risk.`; }
   // The way on to the aim's step, but into a fight that could end the company, or with no coming back: that said, never
   // that the site is still to be explored.
   static risked(cands: Candidate[], grave: readonly string[], to: (c: Candidate) => boolean): Candidate | undefined {

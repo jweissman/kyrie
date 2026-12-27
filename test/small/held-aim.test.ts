@@ -56,7 +56,7 @@ describe('an aim of elsewhere, in an adventure', () => {
     // beside the errand. The step stays where it leads; the way at a risk is after whatever else there is.
     const named = (continuance: object) => rows(HeldActs.with({ acts: [way('hill'), green], pull: offered,
       continuance: continuance as never }, screen(true)));
-    const risk = (to: string) => ({ kind: 'frontier', said: `exit:${to}: your aim's way, at a risk.` });
+    const risk = (to: string) => ({ kind: 'frontier', said: `Your aim's way on is exit:${to}, at a risk.` });
     const kept = ['follow:rescue', 'exit:hill', 'exit:green'], left = ['follow:rescue', 'exit:hill'];
     expect([named(risk('green')), named(risk('hill'))]).toEqual([kept, left]);
     const found = act('gem#look', 'spoils', 3), first = HeldActs.with({ acts: [green, found], pull: offered,

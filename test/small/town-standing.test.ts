@@ -176,3 +176,14 @@ describe('the path to companionship with the first town', () => {
     expect([S.holds(t, 'grateful', 't__oak_merchant', 'party'), price()]).toEqual([true, 1]);
   });
 });
+describe('what the shrine is short of, asked once the bell hangs again', () => {
+  // "The bell went the night the last keeper did. Ask Elara who had it", with the bell over the door (OR-12506).
+  it('is not said to be the bell, and the rest is there to give', async () => {
+    const t = await S.start(teacher);
+    await t.play('To the green', '>t__oak_ud', 'Search here', 'Take', '>t__oak_green', 'To the shrine of Lugh');
+    await t.play('?^Talk to Samwise', '^Give Samwise the bell from under the stones');
+    await t.play('?^Talk to Samwise', '^Ask Samwise what the matter is');
+    expect(S.labels(t).some(l => /short of/.test(l))).toBe(false);
+    expect(S.labels(t)).toContain('Give Samwise 5 coin for the shrine');
+  });
+});

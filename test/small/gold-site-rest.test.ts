@@ -188,7 +188,7 @@ describe('gold on through a site\'s rooms been to', () => {
     for (const to of [...round, 'way_in,t__door', 'way_in,t__hall']) { await t.perform(`go(t__${to})`); }
     expect(t.where()).toBe('t__hall');
     expect(golden(t)).toEqual([]);
-    expect(t.glance.continuance?.said).toBe('Down to the den: your aim\'s way, at a risk.');
+    expect(t.glance.continuance?.said).toBe('Your aim\'s way on is down to the den, at a risk.');
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
     return t;
   };
@@ -204,7 +204,7 @@ describe('gold on through a site\'s rooms been to', () => {
     const s: Situation = { threat: false, warned: false, dark: false, settled: true, open: false, aimed: true };
     const four = AimContinuity.of(t.campaign, t.screen, { acts: [], cands: [cand], s });
     expect([four.continuance?.said, four.acts.map(a => a.label)])
-      .toEqual(['Down to the den: your aim\'s way, at a risk.', ['Down to the den']]);
+      .toEqual(['Your aim\'s way on is down to the den, at a risk.', ['Down to the den']]);
   });
   it('leads on toward no room past one beyond the company where the one other way on is at a risk', async () => {
     await risky('bear. Numbers 3', true);

@@ -47,7 +47,7 @@ describe('a journey through country something holds', () => {
   it('is not led where no way goes round: the page says who holds it, and where to look for help', async () => {
     const { t, gold } = await turned(false);
     expect(gold).toEqual(['Enter Stonekeep']);
-    expect(t.glance.continuance?.said).toContain('The heath: the three-horn are beyond it');
+    expect(t.glance.continuance?.said).toContain('The heath: the three-horn are there');
   }, 30000);
   it('goes straight through, once what is there lets the company be', async () => {
     const { by, gold } = await turned(true, 'Initially Assert tolerates(horn, party).');

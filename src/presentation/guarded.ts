@@ -13,7 +13,8 @@ import { CompanySenses } from './company-senses';
 import { KnownWays, type Over, type Way } from './known-ways';
 
 // How a keeper so named holds a way: as many, as one that could only fell the one who plays, and what is wanted first.
-interface Held { many?: boolean; felling?: boolean; first?: string }
+// past: named by the way to it, which it is beyond, and not by the place it holds.
+interface Held { many?: boolean; felling?: boolean; first?: string; past?: boolean }
 // What stands between the company and where its aim goes, met there already: a keeper that warned it off, still at
 // its post, that the company reckons beyond it (DangerSense: grave or deadly). The World agent's walk of the first
 // quarter hour (iscoed, the debt, a warrior): at the sealed vault the keeper warned; the company drew back to the
@@ -21,6 +22,13 @@ interface Held { many?: boolean; felling?: boolean; first?: string }
 // between. Now the way back in is no step of the aim's (AimContinuity), and the need says why, as a barred way's does
 // (Threshold): in the vault itself, engaged, the answer to the keeper is what is offered, the attack among it.
 export class Guarded {
+  // The aim's way on where it is a risk, by the row that goes there (goes) or does it, said as a sentence (OR-12514:
+  // "To a warden's cell: your aim's way, at a risk.").
+  static readonly on = 'Your aim\'s way on is ';
+  static risky(label: string, goes: boolean): string {
+    const row = label.split(' · ')[0]!;
+    return `${this.on}${goes ? '' : 'to '}${row.charAt(0).toLowerCase()}${row.slice(1)}, at a risk.`;
+  }
   // The keeper beyond a way, by name, where the company has been there, it warns, and it is beyond the company.
   static beyond(campaign: CampaignView, place: string): string | undefined {
     const keeper = Guarded.keeper(campaign, place);
@@ -158,15 +166,16 @@ export class Guarded {
     return Keepers.at(campaign, place).some(g => !Knowing.tolerates(campaign, g) && Keepers.answered(campaign, g));
   }
   // Said as a need, of the way: "The stair under the lettered flag: the keeper of the vault is beyond it, and beyond
-  // the company as it is; more hands, or more seasoning, first."
-  // A band said as many ("the goblins are beyond it": impatient-presser-v3-1, P79 had "the goblins is").
+  // the company as it is; more hands, or more seasoning, first."; and of the place it holds, that it is there: "The
+  // gate-hall: the eels are beyond it" had led a life past the gate-hall to look for them (OR-12511).
+  // A band said as many ("the goblins are there": impatient-presser-v3-1, P79 had "the goblins is").
   // first: what the company wants before them (AimGrown.first: a level earned is taken before more seasoning).
   // felling: a band the company would likely beat, which could end the one who plays in the fight (Guarded.felling):
   // said so, as the band's own row says it, never as beyond the company.
-  static said(way: string, keeper: string, how: Held = {}): string {
-    const { many = false, felling = false, first = AimGrown.more } = how;
-    return `${Guarded.upper(way)}: ${keeper} ${many ? 'are' : 'is'} beyond it, and ${felling ? this.fell
-      : 'beyond the company as it is'}; ${first}`;
+  static said(where: string, keeper: string, how: Held = {}): string {
+    const { many = false, felling = false, first = AimGrown.more, past = false } = how;
+    return `${Guarded.upper(where)}: ${keeper} ${many ? 'are' : 'is'} ${past ? 'beyond it' : 'there'}, and ${felling
+      ? this.fell : 'beyond the company as it is'}; ${first}`;
   }
   private static readonly fell = 'you could fall in that fight';
   // The same of a room by its id; and where the company stands in it among them, said of them as they are, here
@@ -179,7 +188,7 @@ export class Guarded {
   }
   // How the keeper so named holds a room: many or one, whether it could only fell the one who plays, and what the
   // company wants first.
-  static held(campaign: CampaignView, room: string, keeper: string): Required<Held> {
+  static held(campaign: CampaignView, room: string, keeper: string): Required<Omit<Held, 'past'>> {
     const there = Keepers.bands(campaign, room).filter(g => Guarded.named(campaign, g) === keeper);
     return { many: Guarded.many(campaign, keeper), first: AimGrown.first(CompanyLodging.earned(campaign)),
       felling: there.length > 0 && !there.some(g => DangerSense.beyond(campaign, g)) };

@@ -155,7 +155,7 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
   it('says the way at a risk whole, and leads out of the site for no hurt', async () => {
     const t = await walked(most => most);
     expect(t.gold).toEqual([]);
-    expect(t.glance.continuance?.said).toMatch(/your aim's way, at a risk\.$/);
+    expect(t.glance.continuance?.said).toMatch(/^Your aim's way on is to the pit, at a risk\.$/);
     // Read the same from where no known way joins the site: the monk, led to the shrine in the town, had been led
     // straight back in, unhealed.
     for (const from of ['t__hall', 't__yard', 't__isle']) {
@@ -243,7 +243,7 @@ describe('a company badly hurt, its aim held off', () => {
       party: ['Tam', 'Hob'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) })).follow('come');
     for (const to of ['steps,t__stair', 'adit,t__mouth', 'arch,t__hall', 'arch,t__mouth']) { await t.perform(`go(t__${to})`); }
     const led = () => t.glance.acts.map(a => a.label);
-    expect(t.glance.need?.join()).toContain('the troll is beyond it, and beyond the company as it is');
+    expect(t.glance.need?.join()).toContain('the troll is there, and beyond the company as it is');
     expect(led()).toEqual(['To the stope']);
     Hurt.to(t, most => Math.floor(most / 2) - 1);
     expect(led()).toEqual(['Out to the stair under the stones', 'To the stope']);

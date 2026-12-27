@@ -137,7 +137,7 @@ export class AimLed {
     // Its row is drawn, plain, with what it risks: at the gate-hall "Down to the pipe gallery by the great pipe: your
     // aim's way, at a risk" had been said for three pages with no row to go down by (OR-12370).
     const by = AimAside.risked(c.cands, AimAnswer.grave, x => c.to(x) === next);
-    const risky = by && AimAside.risky(by.label);
+    const risky = by && Guarded.risky(by.label, true);
     // Said again from elsewhere, where there is no such row, by the place and never the row.
     const risks = risky && next ? { risks: next, said: `Your aim's way goes on by ${c.stand.ways.name(next)}, at a risk.` }
       : {};

@@ -40,7 +40,8 @@ describe('an act that outlasts a keeper\'s patience', () => {
     expect(act.marks).toEqual([expect.objectContaining({ kind: 'fight', ask: true,
       said: 'The spiders will not wait for it, and it means a fight: A fight with them could be lost.' })]);
     expect(t.gold).toEqual([]);
-    expect(t.glance.continuance).toMatchObject({ kind: 'led', said: 'Break the wall down: your aim\'s way, at a risk.' });
+    const said = 'Your aim\'s way on is to break the wall down, at a risk.';
+    expect(t.glance.continuance).toMatchObject({ kind: 'led', said });
   });
   it('is gold still where the fight is no danger, its row saying who will not wait', async () => {
     const { act, row } = await come('"the rat" at head { Role "a rat". Species rat. Numbers 1. Level 1.', 6);
