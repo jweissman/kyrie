@@ -1,5 +1,7 @@
 import { Marks } from './marks';
 import type { Screen } from './screen-types';
+import type { Continuance } from './aim-answer';
+import { AimAside } from './aim-aside';
 import { AimSaid } from './aim-said';
 import { Engaged } from './engaged';
 import type { Promoted } from './glance-types';
@@ -15,7 +17,8 @@ export interface Host { bound?: { id: string; name: string; minutes: number }; r
 // What the glance leads with, the aim to take up, and, where that aim comes after the place's own leads, the reasons of
 // the acts it still comes before: one of elsewhere than the adventure the company is in (HeldActs.bare), or one beside
 // an aim followed that waits (HeldActs.idle; HeldLead.fold). And whether whoever is spoken to is heard out before it.
-export interface Held { acts: Promoted[]; pull?: Promoted; before?: ReadonlySet<string>; heard?: true }
+export interface Held { acts: Promoted[]; pull?: Promoted; before?: ReadonlySet<string>; heard?: true;
+  continuance?: Continuance }
 
 // The acts the host leads the glance with: the journey set out on, and the aim to follow.
 export class HeldActs {
@@ -31,9 +34,9 @@ export class HeldActs {
   // gold once it is taken up, and two rows of the four had led to the fallen stones on the lost sister's first page
   // ("Your sister went into the fallen stones", "To the fallen stones under the beeches"). The way is still the
   // place's, among its ways.
-  static with({ acts, pull, before, heard }: Held, screen?: Pick<Screen, 'aims'>): Promoted[] {
+  static with({ acts, pull, before, heard, continuance }: Held, screen?: Pick<Screen, 'aims'>): Promoted[] {
     if (!pull) { return acts; }
-    const beside = this.beside(acts, pull, screen), kept = acts.filter(a => !beside.has(a.choice));
+    const beside = this.beside({ acts, continuance }, pull, screen), kept = acts.filter(a => !beside.has(a.choice));
     // After what is urgent (tier 0: a danger, an answer), never before it.
     // After what the place itself leads with, before its ways back and out and last of the four at most, an aim of
     // elsewhere in an adventure or at its way in, or one beside an aim that waits (OR-8125): at the way into the vale
@@ -64,7 +67,8 @@ export class HeldActs {
   }
   // Of the acts led, the ways the aim to take up leads by (by choice): left out of the four, and never filled back in
   // (Offers.scene), the way led for the aim known only here (Promoted.aim; a candidate has none).
-  static beside(acts: readonly Promoted[], pull?: Promoted, screen?: Pick<Screen, 'aims'>): ReadonlySet<string> {
+  static beside({ acts, continuance }: Pick<Held, 'acts' | 'continuance'>, pull?: Promoted, screen?: Pick<Screen, 'aims'>):
+    ReadonlySet<string> {
     if (!pull) { return new Set(); }
     // Only beside the row that takes the aim up as a decision: folded into an act (HeldLead.fold), the aim is that act
     // (asking Owain), and a way the aim also leads by (the customs-house) is another act, not the same one twice.
@@ -72,8 +76,11 @@ export class HeldActs {
     // Nor every lead there is, where the aim is offered beside one followed that waits: whoever keeps to theirs had
     // been left with nothing but the offer (at the fallen stones, the way back to the landing, for the ring tower).
     if (screen?.aims?.some(a => a.followed) && this.leading(acts, pull, screen)) { return new Set(); }
+    // Nor the way the page says is the followed aim's, at a risk (AimLed.inward): "To the back-stone: your aim's way,
+    // at a risk" had no row beside another errand that goes by it (OR-12370).
     const places = HeldActs.own(screen, pull.aim);
-    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, places)).map(a => a.choice));
+    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, places)
+      && AimAside.risky(a.label) !== continuance?.said).map(a => a.choice));
   }
   // Whether every act led is a way the aim to take up leads by.
   private static leading(acts: readonly Promoted[], pull: Promoted, screen?: Pick<Screen, 'aims'>): boolean {
@@ -87,9 +94,9 @@ export class HeldActs {
     return new Set(first ? [first] : []);
   }
   // Those acts themselves, for the offer's rest (Offers.scene).
-  static aside(acts: readonly Promoted[], pull?: Promoted, screen?: Pick<Screen, 'aims'>): Promoted[] {
-    const beside = this.beside(acts, pull, screen);
-    return acts.filter(a => beside.has(a.choice));
+  static aside(at: Pick<Held, 'acts' | 'continuance'>, pull?: Promoted, screen?: Pick<Screen, 'aims'>): Promoted[] {
+    const beside = this.beside(at, pull, screen);
+    return at.acts.filter(a => beside.has(a.choice));
   }
   // A way (a journey or a way out of here) led for the aim, or into the place it is about.
   static leadsBy(a: Way, pull: Pick<Promoted, 'aim' | 'choice'>, places: ReadonlySet<string>): boolean {

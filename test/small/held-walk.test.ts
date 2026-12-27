@@ -40,18 +40,21 @@ describe('an undertaking held to from the page', () => {
     expect(new Set(walk.presses.map(p => p.kept))).toEqual(new Set(['step']));
   }, 20_000);
   // A job asked for is not followed over a story's aim the player follows (gold-follows-the-job), and its gold is that
-  // aim's: PursuitWalk, which takes any gold, reads such a walk as never lost.
+  // aim's: PursuitWalk, which takes any gold, reads such a walk as never lost. Asked for, it has a row to be taken up
+  // by while the company is there (Undertakings.raised), and none once it goes out after the other.
   it('is lost at the first press whose gold is another aim\'s, with the place, the rows and why', async () => {
     const t = await T.start(Board.key('mark'), 30, ['Objective vigil when not been(party, oak_shrine) toward oak_shrine "Sit the vigil at the shrine.".']);
     await t.play(Board.matter);
     Pursuit.follow(t.campaign, 't__vigil');
-    const player = new HonestPlayer(t.session);
+    const asking = new HonestPlayer(t.session);
     const ask = PlayerView.choices(t.campaign).find(r => r.choice.name === 'Ask Finnan what work there is')!;
-    const work = (await Undertaken.by(player.glanced, ask.choice.id))!, walk = await HeldWalk.of(player, work, 1);
-    expect(player.glanced.glance.acts.some(a => a.continues)).toBe(true);
-    expect(walk.lost).toMatchObject({ n: 0, place: 't__oak_taproom', follows: 't__vigil',
+    const work = (await Undertaken.by(asking.glanced, ask.choice.id))!;
+    expect(work.given(asking.glanced)).toMatchObject({ kept: 'step', by: expect.stringMatching(/^Resolve to/) });
+    await t.play('To the green');
+    const player = new HonestPlayer(t.session), walk = await HeldWalk.of(player, work, 1);
+    expect(walk.lost).toMatchObject({ n: 0, place: 't__oak_green', follows: 't__vigil',
       by: 'held, in the Notes alone; the page follows t__vigil' });
-    expect(walk.lost!.rows).toContain('*To the green');
+    expect(walk.lost!.rows).toContain('*To the shrine');
   }, 20_000);
   // The perk a level brings is asked for first on every page until it is taken, before the aim's own row, and a led
   // life held to never took one: the rest of it was read so.

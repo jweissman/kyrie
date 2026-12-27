@@ -53,7 +53,7 @@
   Objective {t}_manor_cook_down when {t}_manor_ratsasked() and able({t}_manor_rats) toward {t}_manor_rats by {t}_manor_cellar "Clear {{t}_manor_cellar} of rats: eight coin.".
   Objective {t}_manor_cook_owes when {t}_manor_ratsasked() and not able({t}_manor_rats) until {t}_manor_ratsdone(party) toward {t}_manor_cook by {t}_manor_kitchen "Tell {{t}_manor_cook} the cellar is clear.".
   Topic {t}_manor_cook_ratsdone with {t}_manor_cook "Tell {{t}_manor_cook} the cellar is clear" when not able({t}_manor_rats) and at(party, {t}_manor_kitchen) once {
-    Says "'Well,' says {{t}_manor_cook}, and counts out eight coin, and then a mutton pie. 'Nobody in this house has said thank you in nine years. Have the pie instead.'".
+    Says "'Well,' says {{t}_manor_cook}, and counts out eight coin. 'Nobody in this house has said thank you in nine years. Have a mutton pie instead.'".
     On discuss { Give 8 gold to actor. Give rations to actor. Assert {t}_manor_ratsdone(party). }
   }
   Relation {t}_manor_ratsdone(group). Relation {t}_manor_keyknown(group).

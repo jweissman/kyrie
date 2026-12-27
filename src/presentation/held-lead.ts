@@ -117,12 +117,14 @@ export class HeldLead {
     return this.raised(campaign, screen) ?? (aim && HeldActs.follow({ ...screen, aims: [aim] }));
   }
   // One that whoever is here has spoken of (Undertakings.raised), with a step to take now: offered while the company
-  // stays, whatever else it follows, and before any other.
+  // stays, whatever else it follows, and before any other. It is said to somebody who waits for it, as an answer is, so
+  // it ranks among the marked, and is drawn plain (weighs).
   private static raised(campaign: CampaignView, screen: Screen): Promoted | undefined {
-    const by = Undertakings.raised(campaign);
+    const by = Undertakings.raised(campaign), followed = by.size ? Undertakings.followed(campaign)?.id : undefined;
     const aim = !by.size ? undefined
-      : screen.aims?.find(a => by.has(a.id) && !a.followed && this.open(campaign, screen, a.id));
-    return aim && HeldActs.follow({ ...screen, aims: [aim] });
+      : screen.aims?.find(a => by.has(a.id) && a.id !== followed && this.open(campaign, screen, a.id));
+    const row = aim && HeldActs.follow({ ...screen, aims: [aim] });
+    return row && { ...row, weighs: true };
   }
   // Whether it goes to someone the company knows no place of, from inside a site that the aim that waits leads out of
   // too: what stands on the way out is on the way to them. Colin Brook on her shoulder and the gate-fishers over the

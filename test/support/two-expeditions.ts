@@ -219,7 +219,9 @@ export class TwoExpeditions {
     this.told.stands = this.steps.at(-1)!.told.join(' ');
     if (choice === 'hand') {
       this.scene = 'taken-hand';
-      await this.act(`to go down with you, on the Company|^Talk to ${this.name('cohand')}`);
+      const down = 'to go down with you, on the Company';
+      await this.act(`${down}|^Talk to ${this.name('cohand')}`);
+      if (!this.holds(TwoExpeditions.P('kit'), 'party')) { await this.act(down); }
     } else {
       await this.to('green'); await this.to('shrine');
       this.scene = 'taken-blessing';
@@ -257,8 +259,8 @@ export class TwoExpeditions {
     this.trip = 'town3';
     await this.to('taproom');
     this.told.home = this.steps.at(-1)!.told.join(' ');
-    await this.act(`^Ask ${this.name('overdue')} about`);
-    this.told.owed = this.steps.at(-1)!.told.join(' ');
+    // Said as he is set down there, unasked (OR-12371).
+    this.told.owed = this.told.home;
   }
   // The board's own second trip, for the census: the next job taken, gone down to, done and paid.
   async next(): Promise<void> {
