@@ -1,0 +1,6 @@
+revision: f41b4e3a
+address: https://jweissman.github.io/kyrie/?world=talirawe (deployed; built 2026-12-27T11:42:08.056Z)
+world: talirawe
+render: the page's own default
+viewport: 1280x800
+begun: 2026-12-27T11:46:21.115Z

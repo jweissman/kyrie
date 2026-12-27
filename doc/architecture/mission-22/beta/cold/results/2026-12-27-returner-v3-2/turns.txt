@@ -1,0 +1,269 @@
+> look
+> look
+> press #1
+> look
+> shot
+> press New Game
+> press Create a character
+> press A woman
+> press More
+> press More
+> press The Hearth
+> hold The Hearth
+> press Hero
+> press Aristocrat
+> hold Hero
+> hold Warrior
+> press More
+> shot
+> hold Sabine
+> press More
+> press More
+> press More
+> press Keen-eyed
+> press Flamebearer
+> hold Flamebearer
+> press More
+> press More
+> press More
+> press Set out into Thornwood
+> shot
+> press Go on
+> press Go on
+> press Face the dogs down
+> press Go on
+> press Resolve to search
+> shot
+> press To the landing
+> press Ask where her goat went
+> press Take your leave
+> press Ways, things
+> press Next page
+> press Things
+> press Back
+> press Back
+> press To the clockmaker
+> press People, things
+> press Talk to Ada
+> press Ask about the clock
+> press Take your leave
+> press things and time
+> press Search here
+> press Back to the landing
+> press To Aiden's house
+> press Ask whether she would
+> press Ask Naivara to go on
+> press Mend the map
+> press ◆
+> press Ask Naivara to join
+> press Ask about the old woods
+> press Something else
+> press Something else
+> press Ask where the friend lies
+> press Something else
+> press Ask where the friend lies
+> press Take your leave
+> press Read Senn's notice
+> press Talk to the gatherer
+> press Sit with the gatherer
+> press Ask the gatherer to join
+> press Take your leave
+> press Talk to Aiden
+> press Say you are going up
+> press Say you go together
+> press Something else
+> press Name the plant
+> press Ask what the old folk say
+> press Something else
+> press Ask Aiden to go on
+> look
+> press Something else
+> press Show the rotten door-bar
+> press Ask what the matter is
+> press Trade
+> press Ask what work there is
+> press Take your leave
+> press Read Senn's notice
+> press Oswy Hart
+> press Ask what he hunts
+> press Take your leave
+> press To the landing
+> press Ways, things
+> press To the shrine
+> press Talk to Clovis
+> press Ask what the matter is
+> press Ask what the shrine is short of
+> press Ask for news
+> press Tell Clovis what troubles
+> press Take your leave
+> press The party and your aim
+> press See your aims
+> press Back
+> press To the landing at
+> press Back
+> key Escape
+> press The party and your aim
+> press To the landing at
+> press Into the old woods
+> press To the old fold
+> press Coax
+> press Ways, people
+> press Talk to Naivara
+> press Something else
+> press Ask about the tin bird
+> press Take your leave
+> press Walk back with Naivara
+> press People and time
+> press Talk to Naivara
+> press Something else
+> press Ask about home
+> press Take your leave
+> press To the fallen stones
+> press Put an ear
+> press Down to the stair
+> press Fill and light
+> shot
+> press Talk to Edwy
+> press Ask whether he would
+> press Take your leave
+> press Into the old halls
+> press Gather up
+> press To the hall of doors
+> press Drive off
+> press Light a torch
+> press Ways, people
+> press Gather up the coins
+> press More ways
+> press Back
+> press Ways, people
+> press Read the words
+> press Back to the mouth
+> press Back to the stair
+> press Talk to Edwy
+> look
+> press Ask Edwy to join
+> press Ask where his brother
+> press Ask about his brother
+> press Take your leave
+> press Into the old halls
+> press To the hall of doors
+> press To the echoing gallery
+> press Attack the centipedes
+> press The coffer
+> press To the head of the stair
+> press Attack
+> press More
+> shot
+> press Back
+> press Strike with
+> press Press on to the end
+> press Yourself
+> press Go on
+> press Yourself
+> press What Sabine carries
+> press Your character
+> press What Sabine carries
+> press A +1 longsword
+> press Back
+> press A battleaxe
+> press Give to the gatherer
+> press A +1 longsword
+> key d
+> key Escape
+> key Escape
+> key Escape
+> press Yourself
+> press More
+> press More
+> press Back
+> press Gather up the coins
+> press Yourself: back
+> press Gather up the coins
+> press Lift the settled door
+> press Down to the foot
+> press People, things
+> press Talk to Payn
+> press Ask him to come
+> press Take your leave
+> press To the landing at Brookland
+> press Tell Elspie
+> press Take your leave
+> press To Aiden's house
+> press Tell Aiden of the lamp
+> press Say you found no one
+> press Claim from Aiden
+> press Something else
+> press Take your leave
+> press Ways, people
+> press Ways
+> look
+> press People
+> press Talk to Payn
+> press Ask about the door
+> press Take your leave
+> press Sit down across from Morwen
+> press Watch her hands
+> press Watch her hands
+> press Play the trick straight
+> press To the bare room
+> press Hang one pair
+> press Go over the wall with Edwy
+> press Ways, people
+> press People
+> press Talk to Bet Hart
+> press Take your leave
+> press Back to Aiden's house
+> press Ways, people
+> press Ways ›
+> press Next page
+> look
+> press People
+> press #5
+> press Next page
+> press #5
+> press Next page
+> press Wait and watch
+> press To the shrine of Nodens
+> press Talk to Clovis about a bed
+> press Give 5 coin
+> press Take a pallet
+> press To Aiden's house
+> press Go after the elk
+> press Ways, people
+> press To the fallen stones
+> press Back to the charcoal-burners
+> press Ways, people
+> press #5
+> press People
+> press Search here
+> press Ways, people
+> press #5
+> press Talk to Naivara
+> press Take your leave
+> press Ways, people
+> press To the fallen stones
+> press Down to the stair
+> press Ways, people
+> press Down to the stair
+> press People, things
+> press Things
+> press Search here
+> press Collect a bronze
+> press Out to the landing
+> press To Aiden's house
+> press Ask Aiden what work
+> press Something else
+> press Take your leave
+> press Ways, people
+> press Back
+> press To the landing at
+> press Ways, people
+> press To the shrine of Nodens
+> press Next page
+> press Next page
+> press To the shrine of Nodens
+> press Ways, people
+> press #5
+> press Talk to Clovis
+> press Give the bell
+> shot
