@@ -50,4 +50,17 @@ describe('gold at the place an aim is about', () => {
     }
     expect([t.where(), gold(t)]).toEqual(['t__store', []]);
   });
+  // Sent to the undercroft by the churchyard, a company in the crypt had been led up to it again, and down, the charnel
+  // passage beyond the crypt never tried (OR-12374, kite's warrior).
+  it('is never back on that place from under the ground gone into by it', async () => {
+    const t = await start(green.replace(/toward dead by yard/, 'toward cellar by yard').replace('  Goal false.', `
+      Place charnel "the charnel passage" is room within hythe underground. Place cellar "the undercroft" is room within hythe underground.
+      Passage arch "a low arch" is passage between crypt and charnel. Passage steps "the steps" is steps between charnel and cellar.
+      Goal false.`).replace('Species zombie.', 'Species zombie. Peaceable.'));
+    await t.follow('crypt').play('To the churchyard', 'Down to the crypt');
+    const row = (way: string) => t.glance.acts.find(a => a.label.includes(way));
+    expect([!!row('churchyard')?.continues, !!row('charnel')]).toEqual([false, true]);
+    await t.play('charnel');
+    expect(t.glance.acts[0]!.label).toMatch(/undercroft/);
+  });
 });

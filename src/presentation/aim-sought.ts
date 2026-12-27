@@ -28,6 +28,13 @@ export class AimSought {
     const site = lies && this.site(byId, lies);
     return site && (stand.here === t.routeTo || this.site(byId, stand.here) === site) ? site : undefined;
   }
+  // Gone in by the way its author says, to the one site its place is in, whether or not a way there is known: sent to
+  // the undercroft by the churchyard, a company in the ossuary had been led back up to it, and down, and up, the
+  // charnel passage beside it never tried (OR-12374).
+  static within(byId: Map<string, Entity>, here: string, at: string, by?: string): boolean {
+    const site = this.site(byId, at);
+    return !!site && !!by && this.site(byId, here) === site && this.site(byId, by) !== site;
+  }
   // Whether whoever its author says it is toward is with the company now.
   static found(stand: Stand, t?: ProcessTarget, known?: string): boolean {
     return t?.source === 'authored' && !t.actionAt && known === stand.here;
