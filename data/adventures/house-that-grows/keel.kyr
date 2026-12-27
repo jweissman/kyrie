@@ -91,10 +91,10 @@ Module hhg "The House That Grows" {
   }
   // ---- The lamp store and the boy hiding in it ----
   Discovery lamps_found "Beyond the glinting door off the Long Hall is a store of burnt-out Ithren lamps.".
-  Observe lamp_scene at lamp_store as fixture when true "Shelves to the ceiling, and on them, in rows, thousands of lamps of selm-glass the size of pears, every one burnt out and grey. Among them, newer, bundles in netting: pots, a cradle, a rolled rug, tied with Netters' knots." teaches lamps_found.
+  Observe lamp_scene at lamp_store as fixture when true "Shelves go up to the ceiling. Among what is on them, newer, are bundles in netting: pots, a cradle, a rolled rug, tied with Netters' knots." teaches lamps_found.
   Thing lamp_shelves "the lamp shelves" at lamp_store {
     Holds.
-    State rows "Lamps, thousands of them, in rows.".
+    State rows "Lamps of selm-glass the size of pears stand on the shelves in rows, thousands of them, every one burnt out and grey.".
   }
   Item lamp_a "a burnt-out Ithren lamp" is ithren_lamp in lamp_shelves.
   Item lamp_b "a burnt-out Ithren lamp" is ithren_lamp in lamp_shelves.

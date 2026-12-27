@@ -163,7 +163,7 @@ Module hhg "The House That Grows" {
   Observe well_scene at haddo_well as fixture when true "A stone well-head in the corner of the field, a bucket on a chain, and the turf round it trodden bare by forty households waiting their turn.".
   Observe well_warm at haddo_well as revelation when grown(root_cellar) >= 2 "The water in Haddo's well is warm, and brown seams thread the stones of the shaft a little below the rim, soft when you press them." teaches well_reached.
   Discovery well_reached "The house's root cellar has grown into Haddo's well. There is a way into the house there that nobody on the stools is watching.".
-  Observe bedroom_scene at bedroom as fixture when true "A giant's bedroom for a child: a bed the size of a hay wagon with its blanket folded at the foot, a chair you would need a ladder for, the green light of the glass, and the warm brown seams between the panes. Through the walls you can see the barley, and the watchers on their stools.".
+  Observe bedroom_scene at bedroom as fixture when true "A giant's bedroom for a child: a bed the size of a hay wagon, a chair you would need a ladder for, and the green light of the glass. Through the walls you can see the barley, and the watchers on their stools.".
   Thing bed "the great bed" at bedroom {
     State folded "The blanket at the foot of the bed lies in seven folds.".
     State eight "The blanket at the foot of the bed lies in eight folds. There were seven.".
