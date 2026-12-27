@@ -48,4 +48,16 @@ describe('the rest of a site', () => {
       .replace('been(party, pit) toward pit', 'rung(party) toward works'));
     expect(t.gold.map(a => [a.command, a.label])).toEqual([['travel:t__hall', 'To the hall']]);
   });
+  // Every other room of it seen, that drop is no way on: a thief was led to the head of a pipe for "Not yet seen: the
+  // pipe gallery", where no row led down it, and out again, till the page led nowhere (OR-12380, fowigono's thief).
+  it('is never led back to the head of a drop there is no coming back by', async () => {
+    const t = await led(works.replace('  Passage drop "the drop" is path between nook and pit.',
+      '  Passage drop "the great pipe" is shaft between nook and pit one way. Relation rung(group).')
+      .replace('been(party, pit) toward pit', 'rung(party) toward works'));
+    for (const s of ['door,t__store', 'arch,t__hall', 'crack,t__nook', 'crack,t__hall', 'arch,t__store']) {
+      await t.perform(`go(t__${s})`);
+    }
+    expect([t.where(), t.gold.map(a => a.label)]).toEqual(['t__store', []]);
+    expect(t.glance.continuance?.said).not.toMatch(/Not yet seen|everywhere/);
+  });
 });

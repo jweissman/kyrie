@@ -15,7 +15,9 @@ interface Leg { from: string; to: string }
 // What is left of a site to be gone to: the way to it; how many rooms of it are past what the company can take; and
 // whether the first is past a fight the one who plays could fall in. over: the nearest room passed by for such a fight.
 // stuck: with none, nor any past what it can take, what shuts the way to the rest of it, that it has stood before.
-interface Rest { way?: string[]; shunned: number; risk?: boolean; over?: string; stuck?: { thing: string; at: string } }
+// drops: how many rooms of it are down a drop there is no coming back by.
+interface Rest { way?: string[]; shunned: number; drops: number; risk?: boolean; over?: string;
+  stuck?: { thing: string; at: string } }
 // The rest of a site, as the company knows it: where it goes on to, what keeps it from it, and what is said of that.
 export class SiteRest {
   // The rest of a site still to be gone to (OR-2430): the nearest room of it the company knows of and has not been in,
@@ -86,12 +88,13 @@ export class SiteRest {
       const room = way?.legs.at(-1)?.to;
       if (!way || !room) { break; }
       const legs = way.legs.map(l => l.to), all = [here, ...legs];
-      // Down a drop there is no coming back by, only where nothing else is left (Stranded.on): at the head of the ore
-      // pass, a dead end but for it, nothing had been gold, the rest of the workings the other way (OR-11778).
+      // Never down a drop there is no coming back by (Stranded.on), as no page leads down one (Stranded.hold): a thief
+      // was led to the head of a pipe for the gallery at its foot, and out again, till nothing was led (OR-12380).
       const last = Stranded.shuns(campaign, all) ? shunned : way.legs.some(l => this.sealed({ campaign }, l)) ? shut
         : Stranded.on(campaign, all) ? drops : legs.some(id => Guarded.dreading(campaign, id)) ? risky : undefined;
       if (!last) {
-        return { way: legs, shunned: shunned.length, ...this.feared({ campaign }, [...risky, ...shunned]) };
+        return { way: legs, shunned: shunned.length, drops: drops.length,
+          ...this.feared({ campaign }, [...risky, ...shunned]) };
       }
       read.add(room);
       last.push(legs);
@@ -100,7 +103,7 @@ export class SiteRest {
     // wants a crowbar, and every room of the adit had led to the shaft, whose head led out again (OR-11324: sixty of a
     // life's ninety presses). Before it, it is what bars the way, and is said.
     const past = shut.find(w => !this.met({ campaign }, been, w));
-    const way = risky[0] ?? drops[0] ?? past ?? shut.find(w => this.fought({ campaign }, here, w));
+    const way = risky[0] ?? past ?? shut.find(w => this.fought({ campaign }, here, w));
     // Shut by a band it could lose to is past what the company can take too (the barrow's stair, the burned men before
     // it: from the robbers' camp, all else seen, "nothing that would further it can be done here now").
     const kept = way ? [] : shut.filter(w => this.legs(here, w)
@@ -108,8 +111,8 @@ export class SiteRest {
     const left = way || shunned.length || kept.length ? [] : shut.flatMap(w => this.met({ campaign }, been, w) ?? []);
     const [stuck] = left.flatMap(l => KnownWays.stand(campaign, l.from).ways
       .flatMap(w => w.to === l.to && w.bars ? [{ thing: w.bars, at: l.from }] : []));
-    return { way, shunned: shunned.length + kept.length, risk: risky.length > 0, ...this.feared({ campaign }, risky),
-      ...stuck ? { stuck } : {} };
+    return { way, shunned: shunned.length + kept.length, drops: drops.length, risk: risky.length > 0,
+      ...this.feared({ campaign }, risky), ...stuck ? { stuck } : {} };
   }
   // The first leg of a way that the company has stood before and found shut.
   private static met(at: Read, been: ReadonlySet<string>, way: string[]): Leg | undefined {
@@ -163,8 +166,8 @@ export class SiteRest {
   static seen(at: Read, here: string, about: ReadonlySet<string>): string | undefined {
     const site = SiteOutsides.siteOf(EntityIndex.of(at.campaign.module.entities).byId, here);
     if (!site || !about.has(site)) { return undefined; }
-    const { way, shunned, stuck } = this.of(at, here, site);
-    return way || shunned || stuck ? undefined : `You have been everywhere in ${CompanySenses.label(at.campaign, site)} `
+    const { way, shunned, drops, stuck } = this.of(at, here, site);
+    return way || shunned || drops || stuck ? undefined : `You have been everywhere in ${CompanySenses.label(at.campaign, site)} `
       + 'that you know a way to: what your aim waits on is still to be found.';
   }
   // Said where nothing of a site the aim goes to is left for the company to go to as it stands.
