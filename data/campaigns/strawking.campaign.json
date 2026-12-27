@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Straw King of Stallow",
+  "pitch": {
+    "heading": "The Straw King of Stallow",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "strawking",
+      "bundle": "../adventures/strawking/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+---
+id: strawking
+title: The Straw King of Stallow
+---
+// ── Nan Cottle, Marshal of Misrule ──────────────────────────────────────────────────────────────────────────────
+PERSON cottle: Nan Cottle, at road
+Role "Marshal of Misrule". Ancestry human. Calling commoner. Level 2. Peaceable. Manner acerbic. Pronouns she.
+*An old woman sits on the milestone with a plait of straw across her knee and a pig's bladder on a stick. She has the look of someone who has been there since dawn and means to be there at dusk.*
+COTTLE. You're early. Or late; I've stopped telling which. You'll do. You've feet, you came by the road, and you've never been here. Those are the three qualifications.
+Greets "Nan Cottle is sitting on the Straw Chair with her hands folded, watching Stallow do as it is told." when open().
+Greets again "Nan Cottle looks at the barn doors, and then at you, and for once says nothing." when feastOn(party).
+AGAIN:
+*Nan Cottle looks you up and down, as she would look at a hen she had bought.*
+COTTLE. Well?
+---
+SCENE cottle-talk with cottle
+> [id c_what] [once] Ask what you have been chosen for
+COTTLE. King of Stallow, till the dusk bell. Whatever you decree, we do. Three decrees, no more, so choose them as if they mattered.
+*She taps the bladder on her palm.*
+COTTLE. At dusk there's a feast in the long barn. Nothing said at the feast can be answered by a blow, a writ or a lock until morning. Then you walk out of the gate and we're not obliged to look at you again.
+(learn day_rules)
+> [id c_why] [once] Ask why it has to be a stranger
+COTTLE. A neighbour's decree is a neighbour's grudge. You've had no time to acquire one.
+*She looks at the road behind you.*
+COTTLE. And a stranger leaves. That's most of the point. Don't say I said so.
+> [id c_last] [once] Ask about the last Straw Kings
+COTTLE. A pedlar, last year. He decreed every dog in Stallow be called Sir. They answer to it yet. Before him a drover, who had the Reeve and the pig change places for a day. The pig did very well.
+*She smiles with half her mouth.*
+COTTLE. Before him there was a bad one.
+> [id c_tinker] [once] [if you know col_drowned] Ask what the King decreed the day Col Harrowgate drowned
+*Her hands stop on the bladder.*
+COTTLE. Who's been talking at the pond?
+YOU. Nobody has said what the decree was.
+COTTLE. A tinker. Sat in that chair like a bishop and thought himself funny. Decreed every boy in Stallow should jump the mill-race at noon, for the Reeve to see them wet. Fourteen boys on the bank. Thirteen came out laughing.
+*She looks at the straw in her lap.*
+COTTLE. I picked him. I've picked every one. He went at dusk, singing, and he never knew. Nobody wrote to tell him, and nobody was brave enough to want to.
+(learn tinker_decree)
+> [id c_mask_chest] [once] [when open()] Ask where the masks are kept
+COTTLE. In the chest under the chair. Forty, and not one with a face anybody would know. People are wonderful brave behind a heron.
+---
+// ── Hannah Thackwray, sergeant of the Ash's muster ──────────────────────────────────────────────────────────────
+PERSON thackwray: Hannah Thackwray, at inn
+Role "a sergeant of the Ash's muster". Ancestry human. Calling warrior. Level 4. Peaceable. Manner stoic. Pronouns she.
+*A woman in a grey coat sits with her back to the wall and her boots on the settle, eating soup. A tally-board is slung on the next chair, chalked in fives. Two privates in grey sit at the far table, not speaking.*
+THACKWRAY. If you are the King, I am told to give you the settle. I would rather finish the soup.
+Greets "Thackwray has the tally-board across her knees, and is rubbing out a stroke, and writing it again." when open() and not decAss(party).
+Greets again "The Ass's head is a good deal larger than the sergeant. She wears it as she would wear any order." when decAss(party) and open().
+Greets again "Thackwray stands by the barn doors, with her head under her arm and her face closed." when feastOn(party).
+AGAIN:
+*Thackwray does not look up from the board.*
+THACKWRAY. Sir.
+---
+SCENE thackwray-talk with thackwray
+> [id t_what] [once] Ask the sergeant what she wants in Stallow
+THACKWRAY. A man. The whole inn knows it, so I may as well. A drummer, nineteen, who walked off from the muster at Calx Ford. I count heads. Mine is one short.
+(learn sergeant_seeks)
+> [id t_king] [once] Ask whether she will obey the Straw King
+THACKWRAY. On the green, in the day, in the matter of masks and pies: gladly. In the matter of the muster I answer to the muster. Be clear which you are asking.
+> [id t_letter] [once] [if you know sergeant_seeks] [unless decAss] Ask how she knew the drummer was in Stallow
+THACKWRAY. A letter.
+YOU. Whose?
+THACKWRAY. I do not discuss letters. It is a rule I have. It has kept me alive.
+> [id t_a_letter] [once] [if decAss] [when open()] Ask who wrote to her
+*The head nods, solemnly, on its own weight. Thackwray's mouth moves, and she hears what she says.*
+THACKWRAY. The Reeve of Stallow. His clerk wrote it and he put his thumb to it. My clerk said he cried a little at the thumb.
+(learn reeve_wrote)
+> [id t_a_rope] [once] [if decAss] [when open()] Ask what she will do with him when she finds him
+THACKWRAY. Take him back. If the colonel is awake, hang him. If not, flog him. I have seen it both ways and I do not want to see it a third time.
+> [id t_a_why] [once] [if decAss] [when open()] Ask why one drummer matters so much
+THACKWRAY. Because I have lost three in a month. A column that cannot hear its drum breaks step, and a column that breaks step breaks. I do not need a hanging. I need a boy who can keep time.
+(learn sergeant_needs)
+> [id t_a_would] [once] [if decAss] [if you know sergeant_needs] [when open()] Ask whether she would take him without the rope
+THACKWRAY. In a minute.
+*She stops. The head, which was nodding, is still.*
+THACKWRAY. I could not write it. A thing like that has to be said somewhere that is kept. I know nowhere it would be kept.
+---
+SCENE thackwray-feast with thackwray when feastOn(party)
+> [id t_f_head] [once] [if decAss] Ask her how it is, to say true things in a donkey's head
+THACKWRAY. It is the first time since I joined that nobody has asked me to say a thing I did not mean. I find I dislike it exactly as much as I expected, and I would like another day.
+---
+// ── Osric Sallender, Reeve ───────────────────────────────────────────────────────────────────────────────────────
+PERSON sallender: Osric Sallender, at barn
+Role "the Reeve of Stallow". Ancestry human. Calling commoner. Level 2. Peaceable. Manner proud. Pronouns he.
+*A big man in a chain of office is shouting at two boys about trestles. He stops when he sees the crown and bows, rather too low, with one eye on the barn door.*
+SALLENDER. Your Majesty. Your Grace. Whichever it is on the day. You will want the head of the table; it has the good chair.
+Greets "The Reeve is counting spoons, aloud, twice, and getting a different number each time." when open() and not decServe(party).
+Greets again "The Reeve is in an apron with a tray of pies, scarlet to the ears, and serves the King first." when decServe(party) and open().
+Greets again "The Reeve sits at the foot of the long table with his chain off, and looks at it." when feastOn(party) and decServe(party).
+Greets again "The Reeve keeps to the wall of the barn with his chain on, like a man waiting for a horse to stop." when feastOn(party) and not decServe(party).
+AGAIN:
+SALLENDER. Majesty.
+---
+SCENE sallender-talk with sallender
+> [id s_feast] [once] Ask the Reeve how the feast will go
+SALLENDER. Seating by custom. The King at the head, the Marshal at his right, the Reeve at his left, the sergeant wherever the soup is. Harrowgates by the door; Veseys do not come into it.
+YOU. Why not?
+SALLENDER. We do not discuss the Veseys.
+> [id s_serving] [once] [if decServe] [when open()] Ask the Reeve, with a tray in his hands, why the sergeant is here
+*He opens his mouth to say nothing, and finds he has pies in both hands and no dignity to put down.*
+SALLENDER. Because I told her. There. I sent to the Ash about the deserter, and I put my thumb to the letter, and I have not slept since.
+(learn reeve_wrote)
+> [id s_afraid] [once] [if you know reeve_wrote] Tell the Reeve that you know whose thumb is on the letter
+*He sits on a trestle that is not ready to be sat on, and it holds.*
+SALLENDER. Last Lammas the Ash fined us a fifth of the barley for a short count of men. They said the next time it would be the barn. We had a deserter in the village and I was told to say so, if we had. What was I to do? It is sixty families.
+(learn reeve_afraid)
+(reeveTalked)
+> [id s_unsay] [once] [if you know reeve_afraid] [when open()] Ask the Reeve to go to the sergeant and unsay the letter
+SALLENDER. Unsay it. To her.
+*He looks at the door. He looks at the chain on his chest.*
+SALLENDER. If I walk in and say it was a mistake she will have the barn anyway. She is a woman who counts.
+YOU. She counts what she is shown. Show her a man who is sorry and a village with nothing in it.
+SALLENDER (after a time). I could say I misheard a drum.
+(learn reeve_unsays)
+---
+// ── Ismay Skene, miller ─────────────────────────────────────────────────────────────────────────────────────────
+PERSON ismay: Ismay Skene, at floor
+Role "the miller". Ancestry human. Calling commoner. Level 2. Peaceable. Manner grim. Pronouns she.
+*A broad woman in a flour-grey apron stands with her back to a ladder, and a sack across the foot of it. The stones are idle. Today is the one day the mill does not run.*
+ISMAY. Nothing's grinding. It's the Straw King's. You can read the sign on the door as easily as I.
+Greets "Ismay Skene is sweeping flour that has already been swept." when open().
+Greets again "Ismay's hand is on the ladder, as if she'd been holding it up for some time." when kitFate().
+AGAIN:
+ISMAY. Sir. Majesty. I don't know which.
+---
+SCENE ismay-talk with ismay
+> [id i_mill] [once] Ask Ismay Skene how the mill does
+ISMAY. It does. Four stones, one race, thirty years. My father made me promise I'd never let it be sold to the Reeve. I'd have promised him anything; I was nine.
+> [id i_loft] [once] Ask what is up the ladder
+ISMAY. Sacks.
+*She says it very evenly, and does not turn to look at the ladder, which is the sort of thing a person does when it is not sacks.*
+> [id i_drum] [once] [if you know drum_heard] [unless ismayTrusts] Tell her you heard a drum on a sack
+*The sweeping stops. She puts the broom down, standing it against the wall as carefully as if it might wake somebody.*
+ISMAY. He's nineteen. He's my brother, by my mother's second. He had a drum, and they took it off him and gave him a pike, and he walked home forty miles in a day and a night. Go and tell her, then. She's at the inn.
+YOU. I have not said I would.
+ISMAY. No.
+*She moves the sack from the foot of the ladder.*
+(ismayTrusts) (learn kit_known)
+> [id i_king] [once] [if ismayTrusts] Ask what she would have the King do
+ISMAY. A King can't hide a man. Nobody can, not in a place this small. A King can make everyone look somewhere else.
+*She nods at the loft.*
+ISMAY. And at dusk the whole of Stallow goes into the barn. Every soul but him. That is the one hour the village is looking the other way on purpose.
+> [id i_sergeant] [once] [if ismayTrusts] [if you know sergeant_needs] Tell her what the sergeant is short of
+*She hears it with her arms folded. When you finish she unfolds them, and holds them in front of her, as if for something to put in them.*
+ISMAY. A drum.
+ISMAY (slowly). He'd go. He'd go for that, if nobody was going to hang him.
+---
+// ── Kit Yelland, the drummer in the loft ───────────────────────────────────────────────────────────────────────
+PERSON kit: Kit Yelland, at loft
+Role "a deserter from the Ash's muster". Ancestry human. Calling bard. Level 1. Peaceable. Manner compassionate. Pronouns he.
+*A thin young man sits on a pile of sacks in the half-dark with two drumsticks in his lap. He has been using his knees. He stops, and puts the sticks behind his back, as if it were the sticks that gave him away.*
+KIT. I didn't hear anybody come up. Sorry. I do that. Is it a King?
+Greets "Kit has his fingers going silently on his knees, a roll that stops when you look." when not kitFate().
+AGAIN:
+KIT. Yes?
+---
+SCENE kit-talk with kit
+> [id k_why] [once] Ask why he left the muster
+KIT. They took my drum at Calx Ford and gave me a pike. The colonel said every man in five carries one. I stood in the line with it, and everybody was looking at the sky, because that's what you do before. I've never hit anything but a skin.
+*He lowers his voice.*
+KIT. I put it down and walked. Nobody stopped me. That's the part I think about. Nobody looked.
+(learn kit_why)
+> [id k_want] [once] Ask what he wants
+KIT. To walk out into the yard in the daytime. That's all. I've been up here nine days and I know every knot in the roof.
+*His fingers go on the sack.*
+KIT. And I'd like my drum.
+> [id k_hear] [once] [if you know sergeant_needs] [unless kitWilling] Tell Kit the sergeant has lost three drummers in a month
+KIT (very slowly). Three.
+*He looks at his sticks. He turns one over, as if it might have the other side to it.*
+KIT. She'd want a drum, then. Not a man. If nobody was going to hang me for it I'd march behind a drum all the way to the sea.
+(kitWilling)
+> [id k_run] [once] [if you know kit_why] [unless kitWilling] Ask whether he'd rather be out of Stallow altogether
+KIT. Anywhere. I've an aunt at Wennock who thinks I'm in the army, and a trade I can do anywhere there's a feast.
+(kitWantsOut)
+---
+// ── Amos Harrowgate ──────────────────────────────────────────────────────────────────────────────────────────────
+PERSON amos: Amos Harrowgate, at green
+Role "a carter". Ancestry human. Calling commoner. Level 2. Peaceable. Manner grim. Pronouns he.
+*A broad, silent man stands by the pump with his arms folded. There is a space of three paces round him that nobody walks across, and the children of Stallow have learned it as they learned the ditch.*
+AMOS. King, is it. They always are.
+Greets "Amos Harrowgate stands in his three paces, and looks at the barn." when open().
+Greets again "Amos Harrowgate stands at the barn door and does not go in." when feastOn(party) and not dayEnds(party).
+AGAIN:
+AMOS. Majesty.
+---
+SCENE amos-talk with amos
+> [id a_why] [once] Ask Amos Harrowgate why nobody stands near him
+AMOS. They stand where they like. Nobody has barred them from anywhere. It is the Veseys who are barred. Six years.
+YOU. From the green?
+AMOS. From the green and from the pond-path, and from the sight of my door. There was a boy. He is in the churchyard. If you want it told, ask at the pond.
+(learn col_drowned)
+> [id a_col] [once] [if you know col_drowned] Ask what Col was like
+*He is quiet a while. The pump creaks.*
+AMOS. Quick. Would take any bet. He'd have walked off the church tower for a pie.
+*He stops, hears what he has said, and does not take it back.*
+> [id a_wren] [once] [if you know wren_dared] Tell Amos what Wren Vesey told you
+AMOS. I know about the dare. Col's friends told me that week. Six years, I've known.
+YOU. Does she know that you know?
+AMOS. I should think not. I've given her no cause to think anything else.
+*He looks at the pump handle.*
+AMOS. You don't say it to a child. And then it has been too long to say it at all.
+(learn amos_knows)
+> [id a_tinker] [once] [if you know tinker_decree] Tell Amos whose joke it was
+AMOS. A tinker. I know whose joke it was. He's in Wennock or in a ditch. What do I do, then, bury him? The girl was here. The girl held the coat.
+*He breathes out through his nose.*
+AMOS. A man has to put it somewhere.
+---
+SCENE amos-feast with amos when feastOn(party) and not dayEnds(party)
+> [id a_feast_speak] [once] [if you know tinker_decree] [if you know col_drowned] Tell Amos the King will hear what he would say to the tinker
+*The barn goes quiet in rows, from the table out. Nobody told it to. Amos comes forward three paces, which is all the room there is.*
+AMOS. He'd have been in that chair. Where you are. He'd have laughed at me too, if I'd said it. So say it to the chair, then.
+AMOS (low). Fourteen boys on the bank and I was in the field. I heard it from the pump. I thought it was the music. It was the music.
+*He looks at the straw crown.*
+AMOS. I hated a girl for six years because she was here and he was not. And that is not right, and I know it is not, and I have not known what to do with it. There. That is all.
+(amosSpoke) (learn amos_knows)
+---
+// ── Wren Vesey ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON wren: Wren Vesey, at pond
+Role "a girl of fifteen". Ancestry human. Calling commoner. Level 1. Peaceable. Manner acerbic. Pronouns she.
+*A girl sits on the bank with her boots off and a heap of flat stones beside her. She skims one without looking at it. It goes seven times and she does not count.*
+WREN. You're the King. Don't decree me anything. I'm not allowed on the green.
+Greets "Wren skims a stone, and watches it all the way across." when open() and not wrenTrusts(party).
+Greets again "Wren has put her boots on, and tied them, and looks like someone who has not been told what to do next." when wrenWilling(party) and open().
+AGAIN:
+WREN. What?
+---
+SCENE wren-talk with wren
+> [id w_why] [once] Ask why she sits at the pond
+WREN. It's the only water in Stallow I'm allowed at, because he can't see it from his door. It's the only place I'm not told to be somewhere else.
+> [id w_dare] [once] [if wrenTrusts] [if you know col_drowned] Ask about the day Col drowned
+WREN. I held his coat. That's all anybody needs to know. It was the King's day, and the King said jump the race, and everybody did.
+*She skims a stone. It sinks at once.*
+WREN. Not everybody. He did it to win something. I said, I'll give you my pie if you do it from the high bank, not the low. It was my idea of the high bank. I stood on the stone there and held his coat, and he looked at me from the top, and I said go on.
+(learn wren_dared)
+> [id w_tell] [once] [if you know wren_dared] [if you know amos_knows] Tell Wren that Amos has always known
+*She does not move. She is looking at the water so hard it might be an exam.*
+WREN. He's known.
+YOU. Since that week.
+WREN. And he's never said. He walks past my father's gate like it's a stone.
+*Her voice goes very small.*
+WREN. Then he doesn't hate me because of the dare. He hates me for something worse.
+YOU. Perhaps he's never found a place to put it.
+(learn amos_knows)
+> [id w_speak] [once] [if you know amos_knows] [if you know wren_dared] [if wrenTrusts] Ask Wren to say it aloud in the barn tonight
+WREN. In front of the whole of Stallow. With him there.
+YOU. With him there. Nothing said at the feast can be answered till the morning.
+*She turns a flat stone over in her hand, twice, and then puts it in her pocket instead of throwing it.*
+WREN. I'll come. I'll sit by the door. If it goes wrong, I'm running.
+YOU. Then I'll hold the door.
+(wrenWilling)
+---

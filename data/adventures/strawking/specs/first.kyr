@@ -1,0 +1,75 @@
+Module strawking_first "The Straw King of Stallow, the journeys" {
+  Spec refuses "a stranger who will not be crowned is let go by" seed strawking {
+    Play "Say that you are only passing through".
+    Expect reached(e_passed).
+  }
+  Spec found "a King who does nothing finds the sergeant has searched the mill at dusk" seed strawking {
+    Play crown, "=until feastOn(party)", "Ring out the day".
+    Expect reached(e_found).
+  }
+  Spec oath "an oath sworn in the Ass's head frees the drummer to march unhanged" seed strawking {
+    Play crown, toGreen, ass.
+    Play sergeantTruth.
+    Expect knows(party, sergeant_needs) and knows(party, reeve_wrote).
+    Play ">green", ">floor", "Tell her you heard a drum".
+    Expect knows(party, kit_known).
+    Play ">loft", kitHear.
+    Expect kitWilling(party).
+    Play dusk, "Put an oath in the Ass's mouth", "Ring out the day".
+    Expect reached(e_sworn).
+  }
+
+  Spec marches "a drummer given up to a sergeant who has been made to say what she needs marches, and is flogged" seed strawking {
+    Play crown, toGreen, ass, sergeantTruth, hearDrum, ">loft", kitHear.
+    Play "Walk Kit down to the sergeant".
+    Expect kitMarches(party).
+    Play dusk, "Ring out the day".
+    Expect reached(e_marches).
+  }
+  Spec escape "a masked village lets a hare walk out of the gate" seed strawking {
+    Play crown, toGreen, masks, hearDrum, ">loft", "Ask why he left the muster", "Ask whether he'd rather be out".
+    Play "Put a mask on Kit".
+    Expect kitEscaped(party).
+    Play dusk, "Ring out the day".
+    Expect reached(e_escaped).
+  }
+  Spec taken "told where the drummer is, the sergeant takes him" seed strawking {
+    Play crown, hearDrum, ">green", ">inn", "Tell the sergeant where the drummer is".
+    Expect kitTaken(party).
+    Play dusk, "Ring out the day".
+    Expect reached(e_taken).
+  }
+  Spec recants "a Reeve in an apron owns his letter, unsays it, and the sergeant lets the mill alone" seed strawking {
+    Play crown, toGreen, serve, "Ask the Reeve, with a tray", "Tell the Reeve that you know whose thumb", "Ask the Reeve to go to the sergeant".
+    Expect knows(party, reeve_unsays).
+    Play "Walk the Reeve to the inn".
+    Expect reeveRecants(party).
+    Play dusk, "Ring out the day".
+    Expect reached(e_hid) and not reeveShamed(party).
+  }
+  Spec mended "a girl who is told that she is known says it herself, and the carter puts his hand down" seed strawking {
+    Play crown, amosA, wrenFull, ">green", amosB, wrenTell.
+    Expect wrenWilling(party).
+    Play dusk, "Ask Wren to say what she told you", "Ring out the day".
+    Expect wrenSpoke(party) and feudMended(party).
+  }
+  Spec heard "a King who knows what a King once decreed hears the carter say it to the chair, and the Marshal answers" seed strawking {
+    Play crown, toGreen, table, amosA, cottleT.
+    Expect knows(party, tinker_decree).
+    Play dusk, "Tell Amos the King will hear", "Ask Nan Cottle to say what she told you", "Ring out the day".
+    Expect amosSpoke(party) and cottleSpoke(party) and feudMended(party) and customTold(party).
+  }
+  Spec burst "told in front of the barn, a girl runs" seed strawking {
+    Play crown, toGreen, table, amosA, wrenFull.
+    Play dusk, "Tell the barn what Wren Vesey did", "Ring out the day".
+    Expect feudBurst(party) and not feudMended(party).
+  }
+  Spec thaw "a table shared and nothing said is a small peace" seed strawking {
+    Play crown, toGreen, table, dusk, "Ring out the day".
+    Expect feudThaw(party).
+  }
+  Spec exposed "the Reeve named before the barn is a Reeve no longer" seed strawking {
+    Play crown, toGreen, serve, "Ask the Reeve, with a tray", dusk, "Name the Reeve before Stallow", "Ring out the day".
+    Expect reeveExposed(party) and reeveLeft(party).
+  }
+}

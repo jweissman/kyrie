@@ -1,0 +1,76 @@
+Module strawking "The Straw King of Stallow" {
+  // Stallow keeps one day in the year when a stranger off the road is crowned with straw and may decree. Nobody asks
+  // why it must be a stranger. The day has an unwritten second half: at the dusk feast the village may say anything to
+  // the King's face, and the King may not answer. Six years ago a King's joke drowned a boy, and nobody has used that
+  // half since.
+  Description "Stallow, a village on a hill road that crowns the first stranger of the day with straw, and obeys him until dusk. A sergeant of the Ash's muster is lodged at the inn, hunting a deserter.".
+  Place country "the Stallow country" is region within imbar.
+  Place stallow "Stallow" is settlement within country.
+  Place road "the road into Stallow" is room within stallow outdoors.
+  Place green "Stallow green" is room within stallow outdoors.
+  Place inn "the Ass and Anchor" is room within stallow.
+  Place barn "Sallender's long barn" is room within stallow.
+  Place mill "Skene's mill" is building within stallow.
+  Place floor "the mill floor" is room within mill.
+  Place loft "the loft over the stones" is room within mill.
+  Place pond "the mill pond" is room within stallow outdoors.
+  Passage street "the street" is road between road and green taking 5 minutes opening when crowned(party) "Nan Cottle has put the milestone across the way, and sits on it.".
+  Passage inn_door "the inn door" is door between green and inn taking 2 minutes.
+  Passage barn_doors "the barn doors" is door between green and barn taking 3 minutes.
+  Passage mill_lane "the mill lane" is path between green and floor taking 8 minutes.
+  Passage mill_door "the back door of the mill" is door between floor and pond taking 2 minutes.
+  Passage ladder "the ladder to the loft" is ladder between floor and loft taking 1 minute hidden until kit_known.
+
+  // The day: crowned at the road, ten hours to the dusk bell, three decrees of the four on offer.
+  Relation crowned(group). Relation refused(group). Relation feastOn(group). Relation dayEnds(group). Relation daySettled(group).
+  Measure duskWatch(group). Measure decreesLeft(group).
+  Relation decMasks(group). Relation decAss(group). Relation decTable(group). Relation decServe(group).
+  Query open() means crowned(party) and not feastOn(party).
+  Query wrenHere() means decTable(party) or wrenWilling(party).
+
+  // Kit Yelland, the drummer in the loft, and what comes of him.
+  Relation ismayTrusts(group). Relation kitWilling(group). Relation kitWantsOut(group).
+  Relation kitTaken(group). Relation kitFound(group). Relation kitEscaped(group). Relation kitSworn(group). Relation kitMarches(group). Relation kitHid(group).
+  Query kitFate() means kitTaken(party) or kitFound(party) or kitEscaped(party) or kitSworn(party) or kitMarches(party) or kitHid(party).
+  Query kitGone() means kitTaken(party) or kitEscaped(party) or kitSworn(party) or kitMarches(party).
+
+  // The Reeve's letter.
+  Relation reeveRecants(group). Relation reeveShamed(group). Relation reeveLeft(group). Relation reeveExposed(group). Relation reeveTalked(group).
+
+  // Col Harrowgate, six years in the mill pond; the Veseys barred from the green.
+  Relation wrenTrusts(group). Relation wrenWilling(group). Relation wrenSpoke(group). Relation amosSpoke(group). Relation wrenExposed(group).
+  Relation cottleSpoke(group). Relation customTold(group). Relation feudMended(group). Relation feudThaw(group). Relation feudBurst(group).
+
+  Discovery day_rules "Until the dusk bell the Straw King's word is the law of Stallow, in three decrees. At the dusk feast the village may say anything to the King's face, and he may not answer, and nothing said may be answered by a blow, a writ or a lock until the morning.".
+  Discovery sergeant_seeks "Sergeant Hannah Thackwray of the Ash's muster is lodged at the Ass and Anchor, hunting a deserter. She will search where she is told to.".
+  Discovery drum_heard "Somewhere over the mill floor, so soft it could be rain, someone is playing a drum-roll on a sack.".
+  Discovery kit_known "Kit Yelland, a drummer deserted from the Ash's muster, is Ismay Skene's half-brother, and hides in the loft over the stones.".
+  Discovery kit_why "Kit deserted when the muster took his drum and gave him a pike. He was nineteen, and has never struck anything but a skin.".
+  Discovery sergeant_needs "Thackwray's company has lost three drummers in a month. A column without a drum breaks step and then breaks.".
+  Discovery reeve_wrote "Osric Sallender, the Reeve, sent word to the muster that a deserter was in Stallow. He put his thumb to the letter and a clerk wrote it.".
+  Discovery reeve_unsays "The Reeve might say to the sergeant that he misheard a drum, and that Stallow has nobody of that name.".
+  Discovery reeve_afraid "The Ash fined Stallow a fifth of its barley last Lammas for a short count of men. The Reeve was told the next short count would cost the barn.".
+  Discovery tinker_decree "Six years ago the Straw King, a tinker, decreed for a joke that every boy of Stallow should jump the mill-race at noon. Col Harrowgate, eleven, did, and drowned. The tinker left at dusk and never knew.".
+  Discovery col_drowned "Col Harrowgate drowned in the mill pond on the Straw King's day, six years ago. His father has barred every Vesey from the green since.".
+  Discovery wren_dared "Wren Vesey dared Col to jump the race, with her pie for a stake, and held his coat. She has told nobody.".
+  Discovery amos_knows "Amos Harrowgate has known about the dare for six years. Col's friends told him that week. He has never said so.".
+
+  // What there is to do.
+  Objective find_chair when crowned(party) and not feastOn(party) and decreesLeft(party) > 0 toward green "You are King of Stallow until the dusk bell. The Straw Chair is on the green, and a decree is what it is for.".
+  Objective ask_sergeant when open() and not knows(party, sergeant_seeks) toward inn "A sergeant of the Ash is lodged at the Ass and Anchor. Ask what she wants.".
+  Objective hear_drum when open() and knows(party, sergeant_seeks) and not knows(party, kit_known) toward floor "Somebody is drumming, very softly, at Skene's mill.".
+  Objective mind_loft when open() and knows(party, kit_known) and not kitFate() toward loft "The sergeant means to search the mill. Kit Yelland is in the loft over the stones.".
+  Objective ask_amos when open() and not knows(party, col_drowned) toward green "Amos Harrowgate stands apart on the green, and nobody stands near him. Ask why.".
+  Objective find_wren when open() and knows(party, col_drowned) and not wrenTrusts(party) toward pond "A Vesey girl sits at the mill pond, outside the bounds Amos Harrowgate has set. Ask her why.".
+  Objective ask_reeve when open() and knows(party, sergeant_seeks) and not knows(party, reeve_wrote) toward barn "The sergeant did not find Stallow's deserter by herself. Ask in the long barn who told her.".
+  Objective be_at_feast when feastOn(party) and not dayEnds(party) toward barn "It is dusk. The feast is in the long barn. Stallow has things to say to its King.".
+
+  Milestone m_crowned "took the straw crown" worth 20 when crowned(party).
+  Milestone m_kit "found the drummer in the mill loft" worth 40 when knows(party, kit_known).
+  Milestone m_reeve "learned who wrote to the sergeant" worth 40 when knows(party, reeve_wrote).
+  Milestone m_tinker "learned what a Straw King once decreed" worth 60 when knows(party, tinker_decree).
+  Milestone m_wren "heard what Wren Vesey told nobody" worth 40 when knows(party, wren_dared).
+  Milestone m_mended "heard Amos Harrowgate say it to a King" worth 100 when amosSpoke(party) or wrenSpoke(party).
+  Milestone m_cottle "heard the Marshal say what the day is for" worth 60 when cottleSpoke(party).
+  Milestone m_oath "put an oath in an ass's mouth" worth 100 when kitSworn(party).
+}

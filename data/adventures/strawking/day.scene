@@ -1,0 +1,210 @@
+---
+id: strawking
+title: The Straw King of Stallow
+---
+// ── The road, and the crown ──────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+*The road comes up the hill between hedges hung with ribbon. At the top a milestone, and an old woman sitting on it.*
+[id road_gone] [when refused(party)] *Behind you the gate stays shut, and nobody comes to it.*
+---
+SITUATION crown-acts with cottle
+> [id take_crown] [unless crowned] [unless refused] Take the straw crown
+*She stands, which takes some time, and sets the crown on your head with both hands, as one settles a lid. It is plaited straw and smells of last year's barley. She puts the bladder in your fist.*
+COTTLE. That's the bauble. Don't hit anyone with it you aren't prepared to marry.
+*She gets down off the milestone, and drags it across the road behind you, and sits on it again. Down at the green a drum begins. It is not a very good drum.*
+(crowned) (Set decreesLeft(party) to 3.) (Set duskWatch(party) to watch(clock) + 60.) (cottle to green)
+> [id refuse_crown] [unless crowned] [unless refused] Say that you are only passing through
+COTTLE. Of course you are. Everybody is.
+*She does not move off the milestone. She is looking down the road, at the next one.*
+COTTLE. The gate'll be open tomorrow. Today it's the King's.
+(refused)
+---
+// ── The green, the Chair, the decrees ───────────────────────────────────────────────────────────────────────────
+SITUATION green-scene at green
+*A pump, a lime tree with ribbons in it, and the Straw Chair, which is an ordinary chair with a great deal of straw bound to it. The barn doors stand open on one side of the green, the inn on another, and the mill lane runs off down the third.*
+[id green_masks] [when decMasks(party) and open()] *Every face on the green is covered. The baker is a heron, and the schoolmistress a bear, and a child who is certainly somebody's child goes about as a fox, taking pies from the table and handing them to people at random.*
+[id green_table] [when decTable(party) and open()] *Two long trestles have been put end to end across the middle of the green, and nobody has been told yet who is sitting at which.*
+[id green_serve] [when decServe(party) and open()] *The Reeve goes between the tables in an apron, with a tray, and nobody gives him a thing to do that he is able to do well.*
+---
+SITUATION chair-acts at green
+> [id d_masks] [if crowned] [unless decMasks] [when decreesLeft(party) > 0 and open()] Decree that all Stallow goes masked until the bell
+*Nan Cottle opens the chest under the chair and begins to hand out faces. There is a heron and a bear and a hare, and a sort of pig. She says nothing while she does it. In a quarter of an hour nobody on the green can be told from anybody else.*
+COTTLE. They'll say worse things behind a mask. Or kinder. Never the same ones.
+(10 minutes) (decMasks) (Decrease decreesLeft(party) by 1.)
+> [id d_ass] [if crowned] [unless decAss] [when decreesLeft(party) > 0 and open()] Decree that the sergeant wears the Ass's head, and tells no lie until the bell
+*Two boys bring the Ass's head down from the inn loft, a thing of laths and paper the size of a bushel basket, with ears. The sergeant comes out of the inn after it. She has not been asked. She has heard.*
+THACKWRAY. Is this the matter of masks and pies, or the matter of the muster?
+COTTLE. It's the Ass. Whoever wears the head says what's so.
+*Thackwray looks at the head for what seems a long time. Then she puts it on, and settles it, and stands as if she were on parade.*
+(15 minutes) (decAss) (Decrease decreesLeft(party) by 1.) (thackwray to green)
+> [id d_table] [if crowned] [unless decTable] [when decreesLeft(party) > 0 and open()] Decree that a Harrowgate and a Vesey shall sit at one table
+*Nan Cottle goes still. Then she lays the bladder on the Chair, quite gently, and nods.*
+COTTLE. That's not a joke.
+YOU. No.
+COTTLE. Then I'll see to the chairs.
+(5 minutes) (decTable) (Decrease decreesLeft(party) by 1.)
+> [id d_serve] [if crowned] [unless decServe] [when decreesLeft(party) > 0 and open()] Decree that the Reeve takes off his chain and serves the table
+*The Reeve is brought. He takes the chain off over his head and gives it to the nearest child, who does not know what to do with it and hangs it on the lime tree. He is handed an apron.*
+SALLENDER (not looking at anyone). Your Majesty is very kind.
+(10 minutes) (decServe) (Decrease decreesLeft(party) by 1.) (sallender to green)
+---
+// ── The inn ─────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION inn-scene at inn
+*A low room with a settle by the fire and a table by the door. A grey greatcoat is hung on a nail with a tally-board under it. Today the cask is free, by custom, and nobody has touched it.*
+---
+SITUATION thackwray-acts with thackwray
+> [id name_kit] [if at(kit, ?p)] [if you know kit_known] [unless kitFate()] [when open() or feastOn(party)] Tell the sergeant where the drummer is
+*She does not smile. She writes it on the board, under the stroke that is waiting, and rubs it with her thumb to be sure of it. Then she gets her coat.*
+THACKWRAY. He is in the loft, you say. I did not ask whose loft.
+*She looks at you with something close to respect, and nothing at all like thanks.*
+(kitTaken) (Retract at(kit, ?p).)
+> [id oath] [if at(kit, ?p)] [if decAss] [if kitWilling] [if you know sergeant_needs] [unless kitFate()] [when feastOn(party) and not dayEnds(party)] Put an oath in the Ass's mouth
+*You rise at the head of the table, with the bladder. The barn goes quiet in rows.*
+YOU. The Ass will swear. By the head she wears, and the Straw King's word, to the whole of Stallow.
+*Thackwray stands. The Ass's head nods on her shoulders, and she holds it still with both hands.*
+THACKWRAY. I, Hannah Thackwray, sergeant of the muster, in an ass's head, swear that Kit Yelland shall march with my company as its drummer, unhanged and unflogged, written present and never straggler. If I break it I will wear this to the colonel.
+*Nobody breathes. Somewhere under the loft stairs a stick taps once on a stool, and Ismay Skene, in a bear, puts her hand over her mask.*
+THACKWRAY (quietly, to you). I would have been a better sergeant if I had been made to say things in it.
+(kitSworn) (Retract at(kit, ?p).)
+---
+// ── The mill, the loft, and the pond ────────────────────────────────────────────────────────────────────────────
+SITUATION floor-scene at floor
+*The four stones stand idle under their hoppers. A ladder goes up through a hatch in the roof of the floor. The race runs below, and the whole building hums with it.*
+[id floor_drum] [teaches drum_heard] [unless you know kit_known] [as feature] [when open()] *Somewhere over your head, so soft it might be rain on the roof, someone is playing a roll on a sack.*
+---
+SITUATION loft-scene at loft
+*Sacks, a slatted window that looks over the pond, a nest of blankets. A drum would fit in the nest, and there isn't one.*
+---
+SITUATION pond-scene at pond
+*The pond lies flat under the mill, brown with leaf, with a rim of reeds and a stone at the high bank. Nobody has put a bench here.*
+---
+SITUATION wren-sit with wren
+> [id w_sit] [unless wrenTrusts] [when open()] Sit down on the bank, and skim stones with her
+*She makes a place for you without looking. You throw badly. She corrects your wrist once and then says nothing for a dozen stones. The sun moves a hand's breadth on the water.*
+(30 minutes) (wrenTrusts)
+---
+SITUATION kit-acts with kit
+> [id k_give] [if at(kit, ?p)] [if kitWilling] [unless kitFate()] [when open()] Walk Kit down to the sergeant, and give him up
+*He gets down the ladder slowly, with his sticks. At the door of the mill he stops and looks at the sky, which is large and blue and entirely empty of men with pikes.*
+KIT. It is a good day for it. Isn't it.
+*You walk him up the lane. On the green they have stopped playing. At the inn door Thackwray stands, and looks at him, and at the sticks in his belt.*
+THACKWRAY. You'll keep time. You'll carry a drum and nothing else. And you'll take twenty at the first halt, so that the line sees it, because I am a sergeant. Do you understand?
+KIT. Yes, Sergeant.
+(40 minutes) (kitMarches) (Retract at(kit, ?p).)
+> [id k_mask] [if at(kit, ?p)] [if decMasks] [if kitWantsOut] [unless kitFate()] [when open()] Put a mask on Kit, and walk him out through the gate
+*Ismay brings the hare. It is too large; she stuffs the ears with rag. He is handed down the ladder in it like a parcel. You walk him up the mill lane at your own pace, past a heron, a bear and a pig, and nobody looks at the hare twice. At the road Nan Cottle is sitting on the milestone. She does not turn round.*
+COTTLE. I never saw a hare. I've told them for forty years there's no such creature.
+*Kit stops where the road forks, and takes off the mask, and gives it to you. He cannot say anything. He plays a roll on his own chest, and goes down the hill.*
+(40 minutes) (kitEscaped) (Retract at(kit, ?p).)
+---
+// ── The Reeve ───────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION sallender-acts with sallender
+> [id recant] [if you know reeve_unsays] [unless reeveRecants] [unless kitFate()] [when open()] Walk the Reeve to the inn
+*He goes with his hand on the chain, as if the chain might leave. On the step of the Ass and Anchor he says what he has to say, which is that he thinks he misheard a drum, and the village is very sorry, and there is nobody in Stallow of that name.*
+*Thackwray listens to all of it, with the tally-board on her knee.*
+THACKWRAY. You have changed your mind.
+SALLENDER. I have, Sergeant.
+THACKWRAY. A man who changes his mind is a man who has been frightened twice. Well. I will be here until the morning, and I will not go looking in a village that has been so civil.
+(30 minutes) (reeveRecants)
+> [id name_reeve] [if you know reeve_wrote] [unless reeveExposed] [when feastOn(party) and not dayEnds(party)] Name the Reeve before Stallow
+*You rise, and say it, and all the barn turns round. It does not take long. The Reeve does not deny it. He stands up to hear it, with the apron on, and when you finish he takes off the apron and folds it.*
+*Somebody in a heron's mask says: the stocks. Somebody says: the barley. It goes round the barn like a cough.*
+(reeveExposed)
+---
+// ── The long barn, and the feast ───────────────────────────────────────────────────────────────────────────────
+SITUATION barn-scene at barn
+*A long barn cleared to its walls, with trestles down the middle and a lantern at every post. The sheaves have been stacked as seats, and the best chair at the head is the Straw Chair's cousin.*
+[id barn_feast] [when feastOn(party) and not dayEnds(party)] *Stallow is in, and eating, and nobody is looking at the King. They are looking at one another, with great attention, in the way of people waiting for a bell.*
+---
+EVENT feast_begins when crowned(party) and watch(clock) >= duskWatch(party) and not feastOn(party)
+*The bell goes at the church, and Stallow turns for the barn as one animal. There are lanterns on the posts and the long trestle is loaded. You are taken along, and put in the chair at the head.*
+(feastOn) (party to barn) (cottle to barn) (sallender to barn) (amos to barn) (thackwray to barn) (ismay to barn) 
+---
+EVENT wren_comes when feastOn(party) and wrenHere() and at(wren, pond)
+*A girl in a borrowed cloak stands in the doorway, and then comes in, and sits where she was put.*
+(wren to barn)
+---
+SITUATION wren-acts with wren when feastOn(party) and not dayEnds(party)
+> [id f_wren_speak] [if wrenWilling] [unless wrenSpoke] Ask Wren to say what she told you
+*She stands up, and the bench scrapes, and Stallow looks round. Amos Harrowgate is at the next table, with his hands flat on the boards.*
+WREN. I held his coat. I said go on. I said it so I'd have the high bank and he'd have the pie. He was going to do it anyway, for the Reeve, for the King. But I said go on.
+*Nobody says anything. Wren goes on looking at Amos.*
+WREN. I'm sorry. I've never said it. I've said it every night.
+AMOS (after a long time). I know you did. I could hear it from the gate.
+*He does not get up. But his hand comes off the table, and lies palm up on the board, which is the whole of what he does.*
+(wrenSpoke)
+> [id f_expose_wren] [if at(wren, ?p)] [if you know wren_dared] [unless wrenSpoke] [unless wrenExposed] Tell the barn what Wren Vesey did
+*You say it plainly, to the whole barn, with a girl at the end of a table who has not been told that you would. She goes white. She looks for the door.*
+AMOS. I know.
+*The barn cannot decide who he is speaking to. Wren is already running. The door bangs behind her, and then the barn does, with a hundred people deciding not to follow her.*
+(wrenExposed) (Retract at(wren, ?p).)
+---
+SITUATION cottle-feast with cottle when feastOn(party) and not dayEnds(party)
+> [id f_cottle] [if amosSpoke] [unless cottleSpoke] Ask Nan Cottle to say what she told you
+*She gets up from the bench, which takes some time, and the barn waits for her.*
+COTTLE. I picked the tinker. I have picked every King since. I told each of them there was a feast and said nothing of the other half, because nobody had used it, and I was afraid of what they would hear.
+*She looks at Amos, and then, with some difficulty, at the Straw King's chair.*
+COTTLE. Next year the King is told at the gate. What the day is for. And I will stand where the King can see me.
+(cottleSpoke)
+> [id f_bell] [unless dayEnds] Ring out the day
+*Nan Cottle puts the bell in your hand, a dull brass thing with a crack, and you ring it. It is not a good bell. The whole barn stands, in their masks and out of them, and for a moment nobody is anyone's King.*
+COTTLE. That's it, then. Out by the gate, Majesty. And don't look round, they hate it.
+(dayEnds)
+---
+// ── The morning after: what the day settled ──────────────────────────────────────────────────────────────────────
+EVENT end_kit_found when dayEnds(party) and not kitFate() and not reeveRecants(party) and at(kit, ?p)
+*An hour past the bell Thackwray puts down her cup, and rises, and goes to the mill with her two privates. Nobody follows her. Nobody has to. The roll of a drum stops half through a bar, and that is all that is heard.*
+(kitFound) (Retract at(kit, ?p).)
+---
+EVENT end_kit_hid when dayEnds(party) and not kitFate() and reeveRecants(party)
+*The sergeant does not go to the mill. She sits at the inn all night in her coat and listens to the village go home, and at dawn she goes out of Stallow by the north road with her board, short one. Above the mill, for the whole of the next day, somebody plays very softly on a sack.*
+(kitHid)
+---
+EVENT end_feud_mended when dayEnds(party) and (wrenSpoke(party) or (amosSpoke(party) and wrenHere())) and not feudMended(party)
+*At the foot of the table, Amos Harrowgate has moved up the bench, which is not a great distance. Wren Vesey sits at the other end of it with her boots off under the table. They have not spoken. A pie goes between them, and nobody touches it, and later somebody has.*
+(feudMended)
+---
+EVENT end_feud_thaw when dayEnds(party) and decTable(party) and not feudMended(party) and not wrenExposed(party) and not feudThaw(party)
+*The Harrowgate and the Vesey sit at one table for the length of a feast, and look at their plates. It is no sort of peace. But it is the first time in six years that a Vesey has sat in the sight of Amos Harrowgate and he has not stood up.*
+(feudThaw)
+---
+EVENT end_feud_burst when dayEnds(party) and wrenExposed(party) and not feudBurst(party)
+*They find Wren at the pond, at dawn. She has taken off her boots again. Amos Harrowgate sits down on the bank a long way from her, and the two of them look at the water, and nobody says what he has said, if he has said it.*
+(feudBurst)
+---
+EVENT end_reeve_shamed when dayEnds(party) and not reeveExposed(party) and not reeveRecants(party) and decServe(party) and not reeveShamed(party)
+*The Reeve serves the table until the last plate is gone and eats nothing himself. It is generally agreed that he did it well. Nobody asks him anything.*
+(reeveShamed)
+---
+EVENT end_reeve_gone when dayEnds(party) and reeveExposed(party) and not reeveShamed(party) and not reeveLeft(party)
+*By the morning the Reeve's chain is on the lime tree, where the child hung it, and nobody has the nerve to take it down. The barley is a different argument, and Stallow has it all the next week.*
+(reeveLeft)
+---
+EVENT end_custom when dayEnds(party) and cottleSpoke(party) and not customTold(party)
+*On the green, in the morning, somebody has chalked a line on the Chair, at the height of a King's chest. Nobody will say who. Children touch it going to school.*
+(customTold)
+---
+EVENT end_settled when dayEnds(party) and kitFate() and not daySettled(party)
+(daySettled)
+---
+ENDING e_passed: Gone By when refused(party)
+*You go by Stallow, because it is a road, and roads go by things. The gate stays shut until the morning, and you hear nothing from behind it. You hear, later, from a carter on the north road, that in Stallow they crowned a ladle, and it was not much of a day.*
+---
+ENDING e_sworn: An Ass Swears when kitSworn(party) and daySettled(party)
+*Kit Yelland marches in the morning, in the middle of the column, with a drum that Ismay bought from a carter at midnight, and plays it all the way to the Calx. Thackwray's company does not break step. In the Ass's head, in a barn in Stallow, in front of the whole village, a sergeant said what she meant. It is the best thing she has ever done and she tells nobody.*
+---
+ENDING e_escaped: A Hare on the Hill Road when kitEscaped(party) and daySettled(party)
+*He will be at Wennock by dark, in a mask he does not know how to take off. Thackwray counts her company at dawn and is one short, and writes it down, and sighs. You are not asked to account for a hare. Stallow keeps the Straw King's day, and you leave it by the gate, and do not look round.*
+---
+ENDING e_marches: Twenty at the First Halt when kitMarches(party) and daySettled(party)
+*It is twenty, as she said, at the first halt, and he is on his feet for the next. He drums them out of the Calx country into the grey line of the Ash, and he is alive, and he has his drum. Ismay Skene has never forgiven you, and brings you a loaf at the gate.*
+---
+ENDING e_taken: A Tally Under the Fifth when kitTaken(party) and daySettled(party)
+*They take him out of the loft at noon, in his stockings, with the sticks still in his hand. The colonel is awake that week. Ismay Skene stands at the door of her mill and does not look at the road, and when you pass she does not look at you either. The Ash is one more in its count. It is not a good day for the King of Stallow.*
+---
+ENDING e_found: Found at Dusk when kitFound(party) and daySettled(party)
+*She finds him in the loft, and he does not run. They take him in the dark by the north road, drumming him out of the village, because he asked them to. The day was the King's. The night was the muster's. You did what a King does, and a stranger, and left.*
+---
+ENDING e_hid: A Village That Was Very Civil when kitHid(party) and daySettled(party)
+*Kit Yelland does not leave the loft that winter. Thackwray's column goes on to the Calx without him, and the drum it has is not a good one. Ismay carries up his bread, and carries down his sticks to be mended. Stallow knows. It will have to know, now, for a long time.*
+---

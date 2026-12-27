@@ -1,0 +1,91 @@
+{
+  "crown": [
+    "Take the straw crown"
+  ],
+  "toGreen": [
+    ">green"
+  ],
+  "ass": [
+    "Decree that the sergeant wears the Ass"
+  ],
+  "masks": [
+    "Decree that all Stallow goes masked"
+  ],
+  "table": [
+    "Decree that a Harrowgate and a Vesey"
+  ],
+  "serve": [
+    "Decree that the Reeve takes off his chain"
+  ],
+  "inn": [
+    ">inn"
+  ],
+  "sergeantTruth": [
+    "Ask who wrote to her",
+    "Ask why one drummer matters",
+    "Ask whether she would take him"
+  ],
+  "mill": [
+    ">floor",
+    "Tell her you heard a drum"
+  ],
+  "kitUp": [
+    ">loft"
+  ],
+  "kitHear": [
+    "Tell Kit the sergeant has lost three drummers"
+  ],
+  "dusk": [
+    "=until feastOn(party)"
+  ],
+  "pondWalk": [
+    ">pond",
+    "Sit down on the bank",
+    "Ask about the day Col drowned"
+  ],
+  "amosWhy": [
+    "Ask Amos Harrowgate why nobody"
+  ],
+  "cottleTinker": [
+    "Ask what the King decreed the day Col"
+  ],
+  "sit": [
+    ">pond",
+    "Sit down on the bank"
+  ],
+  "wrenFull": [
+    ">pond",
+    "Sit down on the bank",
+    "Ask about the day Col drowned"
+  ],
+  "amosA": [
+    ">green",
+    "Ask Amos Harrowgate why nobody"
+  ],
+  "amosB": [
+    "Tell Amos what Wren Vesey told you"
+  ],
+  "wrenTell": [
+    ">pond",
+    "Tell Wren that Amos has always known",
+    "Ask Wren to say it aloud"
+  ],
+  "cottleT": [
+    "Ask what the King decreed the day Col"
+  ],
+  "hearDrum": [
+    ">floor",
+    "Tell her you heard a drum"
+  ],
+  "ismayKing": [
+    "Ask what she would have the King do"
+  ],
+  "reeveWhy": [
+    ">barn",
+    "Ask the Reeve, with a tray"
+  ],
+  "reeveAfraid": [
+    "Tell the Reeve that you know whose thumb",
+    "Ask the Reeve to go to the sergeant"
+  ]
+}
