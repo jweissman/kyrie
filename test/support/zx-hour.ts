@@ -59,6 +59,11 @@ export class ZxHour {
         const r = e.getBoundingClientRect(), region = e.closest('[data-region]')?.getBoundingClientRect();
         return e.scrollWidth > e.clientWidth + 1 || (r.height > 0 && !!region && r.bottom > region.bottom + 0.5);
       }).map(e => `cut: ${(e.textContent ?? '').slice(0, 40)}`);
+      // Nor a row's words squeezed to a few letters a line by what stands beside them (OR-12539).
+      const squeezed = [...document.querySelectorAll<HTMLElement>('.zx-row .zx-words')].filter(e => {
+        const letter = parseFloat(getComputedStyle(e).fontSize), { width } = e.getBoundingClientRect();
+        return width > 0 && width < 8 * letter && (e.textContent ?? '').length > 8;
+      }).map(e => `squeezed: ${(e.textContent ?? '').slice(0, 40)}`);
       // Every row inside the window (the owner, 29 November: nothing hidden by overflowing the area).
       const outside = [...document.querySelectorAll<HTMLElement>('.zx-row')].filter(e => {
         const r = e.getBoundingClientRect();
@@ -80,7 +85,7 @@ export class ZxHour {
       return { ...face ? { face } : {}, template: zx?.dataset.template ?? null, where: document.querySelector('.zx-where')?.textContent ?? '', fallback: !zx || !!document.querySelector('.shell'),
         blank: !zx || (!words && !rows && !zx.getAttribute('aria-busy')), rows,
         diamond: !!(box && d && Math.abs(d.right - box.right) < 1 && Math.abs(d.bottom - box.bottom) < 1),
-        overflow: [...wide, ...cut, ...outside, ...mores > 1 ? [`${mores} More… rows`] : [],
+        overflow: [...wide, ...cut, ...squeezed, ...outside, ...mores > 1 ? [`${mores} More… rows`] : [],
           ...document.documentElement.scrollWidth > innerWidth ? ['the page scrolls sideways'] : []] };
     });
     const out = { at, ...read };

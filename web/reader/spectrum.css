@@ -213,6 +213,12 @@
 /* Of several parts ("one try · an even chance"), on a phone, under the row's words: kept beside them, it had left them
    four letters a line, and broken the longer (OR-12275). */
 .zx.phone .zx-row:has(.zx-price.parts) { grid-template-columns: 1ch minmax(0, 1fr); }
+/* And at a desk, beside the words only while they keep fourteen cells: "1h · one try · an even chance" in a page's narrow
+   box had left them one letter a line, and the keys and the next row's hours cut (OR-12539). */
+.zx:not(.phone) .zx-row:has(.zx-price.parts) { display: flex; flex-wrap: wrap; }
+.zx:not(.phone) .zx-row:has(.zx-price.parts) > .zx-bar { flex: none; }
+.zx:not(.phone) .zx-row:has(.zx-price.parts) > .zx-words { flex: 1 1 14ch; }
+.zx:not(.phone) .zx-price.parts { flex: 0 1 auto; margin-left: auto; white-space: normal; }
 .zx.phone .zx-price.parts { grid-column: 2; white-space: normal; text-align: left; }
 .zx-row.shut { cursor: default; color: var(--zx-dim); }
 /* Done here with nothing new to give (Spent, OR-6700): the dim ink, still taken. */

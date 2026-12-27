@@ -17,11 +17,12 @@ import { Met } from './met';
 //   lost      the first press that gave nothing toward it: where, why, the rows shown and what stood said (never a
 //             favour's, whose answer is all that was asked);
 //   untrue    the first that said it waits, or is beyond them, over an act there that would have moved it on;
-//   ended     over, stopped (the page led nowhere, or round: why), left where it was after so many presses, or fell;
+//   ended     over, waits (all that is left of it only waits, on no day), stopped (the page led nowhere, or round:
+//             why), left where it was after so many presses, or fell;
 //   told      as it was over, what the page told: its end acknowledged, or what was to come of a favour come;
 //   after     and what the page led on to.
 //   bun scripts/census/held.ts [--moves=160] [--most=60] [--callings=warrior,mage] [s0 s1 …]   (a life to a line, JSON)
-export type Ended = 'over' | 'stopped' | 'left' | 'fell';
+export type Ended = 'over' | 'waits' | 'stopped' | 'left' | 'fell';
 export interface HeldTo {
   id: string; kind: Undertaken['kind']; of: string; promised: string; at: number; noted?: true; presses: number;
   kept: Partial<Record<Kept, number>>; lost?: string; untrue?: string; ended: Ended; why?: string; told?: string;
@@ -72,6 +73,13 @@ export class Held {
     const c = this.h.s.campaign, def = Undertakings.held(c).find(o => o.id === id);
     return !!def && AimWaits.ahead(c, def) === AimWaits.meanwhile;
   }
+  // Whether all that is left of one taken up only waits, at whatever part of it that began: seven lives of sixteen,
+  // sent by a daughter to her dead father's cart, had stood there sixty presses each for want of the tenth level
+  // (OR-12499's rule, which was asked before the first part alone).
+  private idle(taken: Undertaken): boolean {
+    const own = Undertakings.held(this.h.s.campaign).filter(o => taken.own(o.id));
+    return own.length > 0 && own.every(o => this.waits(o.id));
+  }
   // What stands offered here to take up, of those not yet tried: a favour's answer, a question that gives work, an aim.
   private offered(): string | undefined {
     const c = this.h.s.campaign, held = new Set(Undertakings.held(c).map(o => o.id));
@@ -85,12 +93,13 @@ export class Held {
   // An undertaking by its act, whichever way it is put.
   private static stem(command: string): string { return command.replace(/^(\w+\()(\w+).*$/, '$1$2'); }
   private async hold(taken: Undertaken, most: number): Promise<void> {
-    const at = this.moves, noted = await this.follow(taken), walk = await HeldWalk.of(this.h, taken, most);
+    const at = this.moves, noted = await this.follow(taken);
+    const walk = await HeldWalk.of(this.h, taken, most, () => taken.over || this.idle(taken));
     const { presses, stopped, untrue } = walk, kept: HeldTo['kept'] = {}, { running } = this.h.s.campaign;
     const lost = taken.kind === 'favour' ? undefined : walk.lost, { id, kind, of, promised } = taken;
     for (const p of presses) { kept[p.kept] = (kept[p.kept] ?? 0) + 1; }
     this.moves += presses.length;
-    const ended: Ended = taken.over ? 'over' : !running ? 'fell' : stopped ? 'stopped' : 'left';
+    const ended: Ended = taken.over ? 'over' : !running ? 'fell' : stopped ? 'stopped' : this.idle(taken) ? 'waits' : 'left';
     this.undertaken.push({ id, kind, of, promised, at, ...noted ? { noted } : {}, presses: presses.length, kept,
       ...lost ? { lost: Held.press(lost, lost.rows.join(' / '), lost.said) } : {},
       ...untrue ? { untrue: Held.press(untrue, untrue.passed ?? '') } : {},

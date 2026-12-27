@@ -16,21 +16,23 @@ export class HeldNight {
   static asked(lives: readonly HeldLife[]): HeldTo[] {
     return lives.flatMap(l => l.undertaken).filter(u => u.kind !== 'favour');
   }
-  // Those held to for as long as they were to be: not the last of a life, cut off by its end.
+  // Those held to for as long as they were to be: not the last of a life, cut off by its end, nor one with nothing left
+  // of it but a wait.
   private static whole(lives: readonly HeldLife[], most: number): HeldTo[] {
-    return this.asked(lives).filter(u => u.ended !== 'left' || u.presses >= most);
+    return this.asked(lives).filter(u => u.ended !== 'waits' && (u.ended !== 'left' || u.presses >= most));
   }
   private static share(n: number, of: number): number { return Math.round((100 * n) / Math.max(1, of)); }
   // taken: aims and jobs held to; over: of a hundred held to for as long as they were to be, those that came to their
   // end; lost: of a hundred, those that came to a press with nothing toward them; empty: such presses, of a hundred;
   // untrue: those told to wait beside an act that would have moved them on; stopped: those the page led nowhere, or
-  // round, before their end.
+  // round, before their end; waits: those let go of once all that was left of them was a wait (not held to a number).
   static read(lives: readonly HeldLife[], most = 60): Record<string, number> {
     const all = this.asked(lives), whole = this.whole(lives, most);
     const presses = all.reduce((n, u) => n + u.presses, 0), empty = all.reduce((n, u) => n + (u.kept.nothing ?? 0), 0);
     return { taken: all.length, over: this.share(whole.filter(u => u.ended === 'over').length, whole.length),
       lost: this.share(all.filter(u => u.lost).length, all.length), empty: this.share(empty, presses),
-      untrue: all.filter(u => u.untrue).length, stopped: all.filter(u => u.ended === 'stopped').length };
+      untrue: all.filter(u => u.untrue).length, stopped: all.filter(u => u.ended === 'stopped').length,
+      waits: all.filter(u => u.ended === 'waits').length };
   }
   static ledger(now: Record<string, number>): RatchetLedger {
     return Object.fromEntries([...this.rising, ...this.falling].map(k => [`held.${k}`,

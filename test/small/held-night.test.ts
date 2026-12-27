@@ -18,7 +18,13 @@ class Undertook {
 }
 describe('what is undertaken, read every night', () => {
   it('counts aims and jobs, and no favour, of those held to for as long as they were to be', () => {
-    expect(HeldNight.read(Undertook.lives)).toEqual({ taken: 4, over: 33, lost: 25, empty: 33, untrue: 1, stopped: 1 });
+    expect(HeldNight.read(Undertook.lives)).toEqual({ taken: 4, over: 33, lost: 25, empty: 33, untrue: 1, stopped: 1,
+      waits: 0 });
+  });
+  it('counts one let go of, all that was left of it a wait, apart: neither come to its end nor short of it', () => {
+    const [warrior, mage] = Undertook.lives as [HeldLife, HeldLife];
+    const waits = { ...warrior, undertaken: [...warrior.undertaken, Undertook.one({ presses: 3, kept: { step: 3 }, ended: 'waits' })] };
+    expect(HeldNight.read([waits, mage])).toMatchObject({ taken: 5, over: 33, waits: 1 });
   });
   it('fails a night on which more is lost or less comes to its end, by more than a tenth, and names each thread lost', () => {
     const now = HeldNight.read(Undertook.lives);
