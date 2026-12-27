@@ -165,7 +165,7 @@ export interface Catalog {
     figure?: Figure; arcanum?: CardFace }[];
   // The standings a life may begin in (data/standing/standings.json), where the setting offers them: each by
   // name, what it holds and owes in a line and a sentence, the reference's facts of it, and what it carries in hand
-  // where that is not the calling's weapon (a commoner's knife); and the calling it takes in place of the heroic ones,
+  // where that is not the calling's weapon (a commoner's dagger); and the calling it takes in place of the heroic ones,
   // where it names one (the aristocrat's: StandingCallings).
   standings?: { id: string; name: string; line: string; say: string; facts: [string, string][]; carries?: string;
     calling?: string; difficult?: string }[];

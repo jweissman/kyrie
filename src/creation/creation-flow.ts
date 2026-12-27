@@ -408,7 +408,7 @@ export class CreationFlow {
         ?? catalog.standings?.find(x => x.id === m.standing)?.carries ?? weapon?.name.toLowerCase())];
   }
   // What is in hand as setting out tells it: what a loadout puts there (LoadoutGear: a bishop's mace, before any
-  // other, unless the calling fights with none), the standing's own (a commoner's knife), else the calling's weapon.
+  // other, unless the calling fights with none), the standing's own (a commoner's dagger), else the calling's weapon.
   private static hand(held?: string): string { return held ? `${Words.upper(Words.article(held))} in hand.` : 'Bare hands.'; }
   private kindOf(background?: string): string | undefined {
     return this.catalog.backgrounds.find(b => b.id === background)?.kind;

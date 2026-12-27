@@ -83,7 +83,7 @@ export class Creation {
       cards: CreationArcana.cards(),
       // The standings a life may begin in (Standings), as the setting offers them.
       standings: Standings.all.map(x => ({ id: x.id, name: x.name, line: x.line, say: x.say,
-        facts: x.facts.map(([h, v]) => [h, v] as [string, string]), ...x.carries ? { carries: x.carries } : {},
+        facts: x.facts.map(([h, v]) => [h, v] as [string, string]), ...Creation.inHand(x.kit),
         ...x.calling ? { calling: x.calling } : {}, ...Creation.difficult(x.difficult) })),
       campaigns: [...Scenarios.list.map(s => ({ id: s.manifest, title: s.title, note: s.note, detail: s.detail,
         seed: s.seed, ...s.recommended ? { recommended: true } : {}, ...s.world ? { standalone: s.world } : {} })),
@@ -91,6 +91,11 @@ export class Creation {
         note: 'Deem draws a region (its towns, people, faith and wild places) and the assembler sets adventures in it.',
         detail: 'Three settlements and three adventures' }],
     };
+  }
+  // What a standing's own kit puts in hand (Standings.kit), by the name it has in play: told as a knife from words kept
+  // apart from the kit, the commoner's was a dagger in the pack and in the first blow (OR-12644).
+  private static inHand(kit?: readonly string[]): { carries?: string } {
+    return kit?.[0] ? { carries: ItemCatalog.canon.get(kit[0]).name.toLowerCase() } : {};
   }
   // A people as creation offers it: its words, the callings it follows and the ways shut to it, its qualities and its
   // gifts by birth, and why it is a difficult choice where it is one.
