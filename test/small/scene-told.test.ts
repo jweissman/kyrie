@@ -47,6 +47,17 @@ describe('what the scene tells', () => {
     expect(roll({ glance, roll: 'Bask, a corn-factor, is here.' })).toBeUndefined();
     expect(roll({})).toBe(leaf.roll);
   });
+  // The scene's budget had left the first of the roll among what is about, and the roll beside it named her again
+  // (careful-reader-v3-13, P94: "Elspie, a girl of ten with a crook taller than she is, is here." twice running).
+  it('leaves the roll out of what is about, whole or cut short (OR-12759)', async () => {
+    const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
+    t.look();
+    const roll = 'Bask, a corn-factor, is here. Wynn, a carter, is here.';
+    const glanced = { situation: [], presence: ['Bask, a corn-factor, is here.', 'The miller’s cart is here.'],
+      held: ['Wynn, a carter, is here.'] };
+    const setting = part(asked(t, { leaf: { ...t.leaf, roll, glanced } }).told, 'setting')!;
+    expect([setting.presence, setting.roll]).toEqual([['The miller’s cart is here.'], roll]);
+  });
   it('is asked only at the place: in a talk, none', async () => {
     const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
     t.look();

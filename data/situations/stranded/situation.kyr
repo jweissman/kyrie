@@ -41,7 +41,7 @@ Module stranded "A beast in the race" {
     Says "'{beast}, wedged under the wheel,' says {house}. 'The miller's boy carries it {fodder}. It wants feeding before it can swim, and the reeve will have it if nobody helps it.'".
     On discuss { Assert knows(actor, fed_known). }
   }
-  Observe race_scene at race as fixture when true "The race runs black under the mill, between walls of dressed stone. Above it the sluice-gate holds back the pond.".
+  Observe race_scene at race as fixture when true "The race runs black under the mill, between walls of dressed stone.".
   Thing beast "the beast" at race {
     State wedged "{beast} is wedged in the race below the wheel, the water piling white against it. It turns its head to watch you.".
     State gone "The race runs clear, and the wheel goes round over it.".

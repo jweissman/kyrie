@@ -986,3 +986,26 @@ Feature: Narration
     Wanted: The first hour has been read as a listener by its writer alone, and for six callings. The rest of the callings' first lives, the jobs below the first level, and the news the innkeepers bring of the country ("They say …") have not been read aloud in order; and whoever wrote the lines knows what they mean. A cold listener given three lives (s0 mage in debt, s5 ranger, s3 bard) could say from the opening what each was there to do, and lost forty-seven lines after it. The worst were mended the same day; those left are of a few kinds: a fight whose foes nothing has said ("You hit Zombie 2 with the longsword, for 4"); whoever waits at a deep's stair, met as if known (Hob, Adrie Meliamne); a throw that does not say what is resisted ("You fail to resist (dexterity)"); an aim met where the trouble is not (the lost sister's pin found, and nothing said of her); a word of the town's that asks nothing (the penned heifer); a thing named and never described (the humming stone, the dark vessel); a place come back to, recalled by a sentence that leans on one not said again ("Cold air comes up them", mended; GlanceLines.leaning reads only how a sentence begins) | split from OR-11198, 24 December; the cold listener, the same day
     Status: open (24 Dec): acceptance: a cold reader, given only what is told in the first hour of each calling not yet read, says after each telling who, what and what is asked; each line they cannot follow is written again at its source, and heard-lint learns the kinds that can be counted
     When: M22-beta, World
+
+  @OR-12759 @P2 @defect
+  Scenario: Who is here is told once, though the scene has no room for all of them
+    Wanted: "Elspie, a girl of ten with a crook taller than she is, is here." twice running: the scene's budget had kept the
+      first of the roll among what is about, and the roll beside it named her again | careful-reader-v3-13, P94, 27 December
+    Spec: test/small/scene-told.test.ts
+    In: what the scene tells
+    Test: leaves the roll out of what is about, whole or cut short (OR-12759)
+    Status: closed (27 Dec, cold13-1227): the roll is told apart from what is about (SceneTold), whole or as much of it as the
+      budget left
+    When: M22-beta, Game
+
+  @OR-12760 @P3 @defect
+  Scenario: A place's own line does not tell of a thing that says for itself how it stands
+    Wanted: The great clock open on the clockmaker's bench was told in the shop's words and again in its own, and the shop
+      would have told of it on the bench once it hung over the shrine's door | careful-reader-v3-13, P95, 27 December
+    Spec: test/small/scene-says-once.test.ts
+    In: a place and what stands in it
+    Test: are told apart, each thing by its own line alone
+    Status: closed (27 Dec, cold13-1227): read in every file of the content: the clock, the sluice-gate of the beast in the
+      race (said to hold back the pond after it was raised), and the lamps, the bed and the seams of The House That Grows
+      are each told by their own line alone, and a spec holds the rest
+    When: M22-beta, World

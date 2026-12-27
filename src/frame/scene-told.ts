@@ -270,10 +270,11 @@ export class SceneTold {
     return Typography.curl(line).split(/(?<=[.!?][’”]?)\s+/).map(s => s.trim()).filter(Boolean);
   }
   // Who is about, as the narrator says it, less what is said beside them (a danger's first line, someone's doings),
-  // and less the roll of who is here, which their likenesses show (AR-05).
+  // and less the roll of who is here, which their likenesses show (AR-05), whole or as much of it as the scene's
+  // budget left (OR-12759).
   private static presence({ leaf, subjects }: ToldOf, lines: readonly string[]): string[] {
     const beside = this.beside(subjects), roll = leaf.roll && Typography.curl(leaf.roll);
-    return lines.filter(l => Typography.curl(l) !== roll).map(l => beside.reduce((rest, said) => rest.replace(said, ''),
+    return lines.filter(l => !roll?.includes(Typography.curl(l))).map(l => beside.reduce((rest, said) => rest.replace(said, ''),
       Typography.curl(l)).replace(/\s{2,}/g, ' ').trim()).filter(Boolean);
   }
   // A game taken up again: what the company is about and the last thing it did, once, first, whether the frame is told
