@@ -3,6 +3,7 @@ import type { Choice } from './choice-list';
 import { CompanyRecall } from './company-recall';
 import type { Why } from './glance-types';
 import { Keeper } from './keeper';
+import { Knowing } from './knowing';
 import type { FrameRow, FrameRows, PlayerFrame } from './player-frame';
 import type { Since } from './telling';
 
@@ -45,10 +46,10 @@ export class Anew {
   }
   // Who would put a question were they spoken to now. One met before has not had it to put till now, or would have.
   private static puts(frame: PlayerFrame): string[] {
-    const { knowing } = frame, recall = CompanyRecall.of(frame.campaign);
+    const { campaign } = frame, recall = CompanyRecall.of(campaign);
     return frame.rows.flatMap(r => r.action.schema === 'talk_to' ? [r.action.bindings?.person ?? ''] : [])
-      .filter(who => knowing.puts(who) && (recall.talkedAt(who) !== undefined
-        || knowing.puts(who, this.changed(frame, who, 0))));
+      .filter(who => Knowing.puts(campaign, who) && (recall.talkedAt(who) !== undefined
+        || Knowing.puts(campaign, who, this.changed(frame, who, 0))));
   }
   private static asked(frame: PlayerFrame): [string, string][] {
     const [first, then]: [FrameRows[number][], FrameRows[number][]] = [[], []];
