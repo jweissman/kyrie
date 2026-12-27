@@ -1358,6 +1358,67 @@
         "notes": "The SRD's concealment (srd-proving-cases.md, cases 49 and 57), as Blur lays it: a 20 % miss chance, thrown on d100 after a blow lands (exact; it had been Westernesse's evasion of 3, four hits in twenty turned)."
       }
     },
+    "negative_vigour": {
+      "name": "Negative vigour",
+      "description": "Negative energy shields an undead body with temporary hit points for one hour.",
+      "lifetime": "persistent",
+      "modifiers": {"tempHp": "5 * (2d4)"},
+      "begins": "A dark sheen covers {target}.",
+      "ends": "The sheen fades from {target}.",
+      "source": {"kyr": true, "srd35": "spell:energy-drain", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "Only a willing undead ally receives the temporary hit points."}
+    },
+    "mind_blank": {
+      "name": "Mind Blank",
+      "description": "Blocks mind-affecting spells from other casters in battle. Halves psychic damage and grants +2 on Will saves.",
+      "lifetime": "encounter",
+      "modifiers": {"resistances": {"psychic": 0.5}, "saves": {"will": 2}, "immune": ["charm", "insanity", "fear", "sleep"]},
+      "stopsSpell": [
+        "aid", "bless", "calm_emotions", "cause_fear_arcane", "charm",
+        "charm_monster", "color_spray", "command", "confuse", "confusion",
+        "confusion_divine", "crushing_despair", "daze", "daze_monster", "death",
+        "deep_slumber", "dominate_monster", "dominate_person", "domination", "doom",
+        "fear_cone", "feeblemind", "greater_heroism", "heroism", "hideous_laughter",
+        "hold_animal", "hold_monster", "hold_monster_law", "hold_monster_mass", "hold_person",
+        "hold_person_arcane", "hold_person_mass", "hypnotic_pattern", "insanity", "irresistible_dance",
+        "mass_charm", "mass_curse", "nightmare", "nightmare_arcane", "phantasmal_killer",
+        "power_word_blind", "power_word_blind_divine", "power_word_kill", "power_word_stun", "power_word_stun_divine",
+        "prayer", "rage", "rainbow_pattern", "scare", "scintillating_pattern",
+        "sleep", "symbol_of_insanity", "symbol_of_insanity_divine", "terror", "touch_of_idiocy",
+        "weird"
+      ],
+      "source": {"orsino": "status:mind_blank", "fidelity": "adapted", "notes": "The ward checks the spell before any save, including power words and friendly morale spells. World divination is outside this combat ward."}
+    },
+    "prescient_aim": {
+      "name": "Moment of Prescience",
+      "description": "Add the caster level, up to 25, to the next attack roll.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "perAmount": {"toHit": 1},
+      "hooks": {"onAttackResolved": [{"kind": "remove", "status": "prescient_aim", "target": "self"}]},
+      "begins": "{target} glimpses an opening.",
+      "ends": "The glimpse fades.",
+      "source": {"kyr": true, "srd35": "spell:moment-of-prescience", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "Committed to the next attack at casting."}
+    },
+    "pattern_unconscious": {
+      "name": "Unconscious",
+      "description": "Unable to act until the colours fade to a stunned daze.",
+      "lifetime": "encounter",
+      "modifiers": {"noActions": true, "evasion": -10},
+      "hooks": {"onExpire": [{"kind": "apply", "target": "self", "status": "pattern_stunned", "duration": {"kind": "deem", "expression": "1d4"}}]},
+      "begins": "{target} collapses under the shifting colours.",
+      "ends": "{target} stirs.",
+      "source": {"kyr": true}
+    },
+    "pattern_stunned": {
+      "name": "Stunned by colours",
+      "description": "Unable to act. Confusion follows the stun.",
+      "lifetime": "encounter",
+      "modifiers": {"noActions": true, "allRolls": -2},
+      "hooks": {"onExpire": [{"kind": "apply", "target": "self", "status": "confused", "duration": {"kind": "deem", "expression": "1d4"}}]},
+      "begins": "{target} stands stunned.",
+      "ends": "{target} looks about in confusion.",
+      "source": {"kyr": true}
+    },
     "true_strike_focus": {
       "name": "True Strike",
       "description": "The next attack is guided and ignores ordinary concealment.",

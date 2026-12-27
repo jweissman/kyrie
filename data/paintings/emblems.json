@@ -454,10 +454,12 @@
         ],
         "worn_stunned": [
           "stun",
+          "pattern_stunned",
           "srd_dancing",
           "dazed",
           "dazzled",
           "color_unconscious",
+          "pattern_unconscious",
           "color_blinded"
         ],
         "worn_held": [
@@ -560,6 +562,7 @@
           "false_life",
           "borrowed_life",
           "lesser_false_life",
+          "negative_vigour",
           "major_false_life",
           "srd_agile",
           "srd_splendid",
@@ -693,6 +696,7 @@
         "sight": [
           "augured",
           "foresight_ward",
+          "prescient_aim",
           "major_augured",
           "clarity",
           "major_clarity",

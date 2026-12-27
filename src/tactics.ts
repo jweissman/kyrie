@@ -107,6 +107,7 @@ export class Tactics {
           break;
         case 'enervate': score += target.team !== actor.team ? 15 : 0; break;
         case 'heal': score += Math.min(target.maxHp - target.hp, known.mean(effect.amount), 10) * 3; break;
+        case 'dismiss': score += 30 * (caught?.length ?? 1); break;
         case 'revive': score += 40; break;
         case 'remove': score += target.statuses.some(s => s.id === effect.status) ? 20 : 0; break;
         case 'apply':

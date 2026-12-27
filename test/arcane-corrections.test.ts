@@ -1,3 +1,7 @@
+import { CombatModel } from '../src/ui/combat-model';
+import { HarmAhead } from '../src/harm-ahead';
+import { Reckoned } from '../src/reckoned';
+import { FightOptions } from '../src/fight-options';
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/arena';
 import { AbilityUse } from '../src/ability-use';
@@ -9,7 +13,7 @@ import { Effects } from '../src/effects';
 import { FieldUse } from '../src/campaign/field-use';
 import { ItemCatalog } from '../src/item-catalog';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
-import { adept, foe, lookup, trial } from './support/spell-trial';
+import { adept, content, foe, lookup, trial } from './support/spell-trial';
 
 describe('arcane spells in the field and the press', () => {
   it('carries the last rounds of Dancing Lights out of a fight for one watch', () => {
@@ -138,14 +142,81 @@ describe('arcane spells in the field and the press', () => {
     expect(() => trial(mage, [bull]).cast('maze', 'bull')).toThrow('No eligible');
   });
 
-  it('sends four meteor impacts to the same four foes that make Reflex saves', () => {
-    const { cast, context } = trial(adept(['meteor_swarm']), Array.from({ length: 6 }, (_, i) => foe('f' + i)));
-    cast('meteor_swarm');
-    const impacts = context.events.flatMap(e => e.type === 'attack' && e.touch === 'ranged' ? [e.target] : []);
-    const saves = context.events.flatMap(e => e.type === 'save' && e.kind === 'reflex' && e.difficulty === 25
-      ? [e.target] : []);
-    expect(new Set(impacts).size).toBe(4);
-    expect(saves).toEqual(impacts);
+});
+
+describe('high arcane spells', () => {
+  it('distinguishes the two aims in one rank before paying for Meteor Swarm', () => {
+    const mage = adept(['meteor_swarm']), one = foe('one'), two = foe('two');
+    const fight = new Battle({ id: 'aim', combatants: [mage, one, two], abilities: Content.abilities }, 'aim');
+    const spell = CombatModel.build(fight).abilities.find(a => a.id === 'meteor_swarm')!;
+    expect(spell.targets.map(t => t.id).sort()).toEqual(['one', 'two']);
+    expect(new Set(spell.targets.map(t => t.name)).size).toBe(2);
+    expect(spell.targets.map(t => t.harm)).toEqual([[12, 192], [12, 192]]);
+    const events = fight.step(fight.legalCommands().find(c => c.ability === 'meteor_swarm' && c.target === 'two')!);
+    expect(events.flatMap(e => e.type === 'attack' ? [e.target] : [])).toEqual(['two', 'two', 'two', 'two']);
+  });
+  it('bursts four times at the chosen foe and allows a save only against a missed shot or collateral fire', () => {
+    const outcomes = new Set<boolean>();
+    for (const dexterity of [1, 220]) {
+      const mage = adept(['meteor_swarm']), mark = { ...foe(), dexterity };
+      const friend = { ...foe('friend'), team: 'fighters' as const }, rear = { ...foe('other'), classId: 'mage' };
+      expect(HarmAhead.of(lookup('meteor_swarm'), new Reckoned(mage), mark)).toEqual([12, 192]);
+      const { cast, context } = trial(mage, [mark, friend, rear]);
+      cast('meteor_swarm', mark.id);
+      const hits = context.events.flatMap(e => e.type === 'attack' && e.touch === 'ranged'
+        && e.target === mark.id ? [e.success] : []);
+      expect(hits).toHaveLength(4);
+      hits.forEach(hit => outcomes.add(hit));
+      for (const f of [mark, friend]) {
+        const saves = context.events.filter(e => e.type === 'save' && e.target === f.id && e.difficulty === 25);
+        expect(saves).toHaveLength(f === mark ? hits.filter(hit => !hit).length : 4);
+        const harm = context.events.flatMap(e => e.type === 'damage' && e.target === f.id ? [e.damageType] : []);
+        expect(harm.filter(t => t === 'fire')).toHaveLength(4);
+        expect(harm.filter(t => t === 'bludgeoning')).toHaveLength(f === mark ? hits.filter(Boolean).length : 0);
+      }
+      expect([mage.hp, rear.hp, mage.slots![8]]).toEqual([200, 300, 1]);
+    }
+    expect(outcomes.size).toBe(2);
+  });
+
+  it('keeps the remaining explosions in the original rank when the first impact kills its last defender', () => {
+    const mage = adept(['meteor_swarm']), mark = { ...foe(), hp: 1 };
+    const friend = { ...foe('friend'), team: 'fighters' as const }, rear = { ...foe('other'), classId: 'mage' };
+    const { cast, context } = trial(mage, [mark, friend, rear]);
+    cast('meteor_swarm', mark.id);
+    expect([mark.hp, rear.hp]).toEqual([0, 300]);
+    expect(context.events.filter(e => e.type === 'save' && e.target === friend.id)).toHaveLength(4);
+  });
+
+  it('hands a living beast to the caster until domination lifts and lets Will prevent the change', () => {
+    for (const wisdom of [1, 100]) {
+      const mage = adept(['dominate_monster']), beast = { ...content.creature('wolf', 'beast', 'goblins'), wisdom };
+      const { cast, context } = trial(mage, [beast]);
+      expect(FightOptions.control(beast)).toBe(false);
+      cast('dominate_monster', beast.id);
+      expect(FightOptions.control(beast)).toBe(wisdom === 1);
+      if (wisdom === 1) {
+        expect(beast.statuses.find(s => s.id === 'dominated')?.remaining).toBe(17 * 14400);
+        Effects.apply({ kind: 'remove', target: 'enemy', status: 'dominated' }, beast, 0, context);
+        expect(FightOptions.control(beast)).toBe(false);
+      }
+    }
+  });
+
+  it('keeps the warning of Foresight for one watch per caster level', () => {
+    const mage = adept(['foresight']);
+    trial(mage, [foe()]).cast('foresight');
+    const store = new CreatureStore(ItemCatalog.canon, [CombatProjection.creature(mage)]);
+    const bonuses = () => {
+      const f = CombatProjection.fighter(ItemCatalog.canon, store.get('mage'), 'fighters');
+      const m = Effects.modifiers(f);
+      return [m.ac ?? 0, Effects.saveModifier(f, 'reflex'), m.initiative ?? 0];
+    };
+    const warned = bonuses();
+    for (let watch = 1; watch < 17; watch++) { FieldUse.advance(store, watch, []); }
+    expect(bonuses()).toEqual(warned);
+    FieldUse.advance(store, 17, []);
+    expect(bonuses()).toEqual(warned.map((n, i) => n + (i ? -2 : 2)));
   });
 
   it('blinds low Hit Dice creatures in the spray before resolving a ray for each victim', () => {

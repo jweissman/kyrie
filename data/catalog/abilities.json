@@ -19,6 +19,49 @@
       "spell": {"tradition": "arcane", "level": 3, "school": "enchantment", "subschool": "compulsion"},
       "source": {"kyr": true, "srd35": "spell:rage", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing allies in one rank. Uses the duration after concentration ends. No extra hit points or skill restrictions."}
     },
+    "banishment": {
+      "name": "Banishment",
+      "kind": "spell",
+      "description": "Send summoned foes home, up to two Hit Dice per caster level in one rank. Choose the first, then take the weakest. Will negates for each.",
+      "effects": [{"kind": "dismiss", "target": "enemy", "group": {"hitDicePerLevel": 2}, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "abjuration", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:banishment", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Timed summons stand for extraplanar visitors. No opposed objects or permanent residents. A successful save still spends the creature’s share."}
+    },
+    "planar_gate": {
+      "name": "Gate",
+      "kind": "spell",
+      "description": "Open a gate to a place you have visited on another plane. The company crosses together and the gate closes behind you.",
+      "effect": "Travel to destination.",
+      "world": true,
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "conjuration"},
+      "source": {"kyr": true, "srd35": "spell:gate", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The travel use only. A visited open destination on another plane, one crossing for the whole company. No sustained portal or calling."}
+    },
+    "moment_of_prescience": {
+      "name": "Moment of Prescience",
+      "kind": "spell",
+      "description": "Add your caster level, up to 25, to your next attack roll within one hour per level. Hit or miss, the insight fades.",
+      "effects": [{"kind": "apply", "target": "self", "status": "prescient_aim", "clock": "world-time", "duration": {"kind": "deem", "expression": "6 * #castingLevel"}, "amount": {"kind": "deem", "expression": "cappedLevel(25)"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "divination"},
+      "source": {"kyr": true, "srd35": "spell:moment-of-prescience", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The caster commits to the next attack. Kyr omits reactive use on checks, saves and defence."}
+    },
+    "scintillating_pattern": {
+      "name": "Scintillating Pattern",
+      "kind": "spell",
+      "description": "Catch sighted creatures in a burst, lowest Hit Dice first, up to your level in Hit Dice (maximum 20). At 6 or fewer they fall unconscious, at 12 or fewer they suffer stun, and all end confused. Each stage lasts 1d4 rounds.",
+      "effects": [
+        {"kind": "apply", "target": "enemies", "status": "pattern_unconscious", "duration": {"kind": "deem", "expression": "1d4"}, "targetHitDice": {"max": 6}, "targetTrait": "living", "targetWithoutStatus": "blinded", "rolledHitDice": {"kind": "deem", "expression": "cappedLevel(20)"}},
+        {"kind": "apply", "target": "enemies", "status": "pattern_stunned", "duration": {"kind": "deem", "expression": "1d4"}, "targetHitDice": {"max": 6}, "targetWithoutTrait": "living", "targetWithoutStatus": "blinded"},
+        {"kind": "apply", "target": "enemies", "status": "pattern_stunned", "duration": {"kind": "deem", "expression": "1d4"}, "targetHitDice": {"min": 7, "max": 12}, "targetWithoutStatus": "blinded"},
+        {"kind": "apply", "target": "enemies", "status": "confused", "duration": {"kind": "deem", "expression": "1d4"}, "targetHitDice": {"min": 13}, "targetWithoutStatus": "blinded"}
+      ],
+      "area": "burst",
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "illusion", "subschool": "pattern", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:scintillating-pattern", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One exposure at casting. Encounter order breaks ties in the rank. Unconsciousness prevents actions without a separate helpless state. Nonliving subjects start stunned."}
+    },
     "hypnotic_pattern": {
       "name": "Hypnotic Pattern",
       "kind": "spell",
@@ -576,11 +619,14 @@
     "energy_drain_spell": {
       "name": "Energy Drain",
       "kind": "spell",
-      "description": "A ray drains 2d4 levels from a living foe on a ranged touch. Restoration returns them.",
-      "effects": [{"kind": "enervate", "target": "enemy", "targetTrait": "living", "touch": "ranged", "amount": {"kind": "deem", "expression": "2d4"}}],
+      "description": "Drain 2d4 levels from a living foe on a ranged touch until restoration, or give an undead ally 2d4 × 5 temporary hit points for one hour.",
+      "effects": [
+        {"kind": "enervate", "target": "enemy", "targetTrait": "living", "touch": "ranged", "amount": {"kind": "deem", "expression": "2d4"}},
+        {"kind": "apply", "target": "ally", "targetTrait": "undead", "status": "negative_vigour", "clock": "world-time", "duration": 6, "dispellable": false}
+      ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 9, "school": "necromancy", "resistance": true},
-      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:energy-drain", "conversion": "srd35-westernesse-v1", "notes": "Uses the same drain and restoration as a wraith. Delayed saves, permanent level loss and temporary hit points for undead are omitted."}
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:energy-drain", "conversion": "srd35-westernesse-v1", "notes": "Uses the same drain and restoration as a wraith. No delayed saves or permanent level loss. A willing undead ally accepts the ray without an attack roll."}
     },
     "freezing_sphere": {
       "name": "Freezing Sphere",
@@ -1855,15 +1901,15 @@
     "power_word_blind": {
       "name": "Power Word Blind",
       "kind": "spell",
-      "description": "Blind one foe for the fight at 50 hit points or fewer, for 1d4+1 minutes at 51–100, or for 1d4+1 rounds at 101–200.",
+      "description": "Blind one foe permanently at 50 hit points or fewer, for 1d4+1 minutes at 51–100, or for 1d4+1 rounds at 101–200.",
       "effects": [
-        {"kind": "apply", "status": "blinded", "target": "enemy", "duration": 1000, "targetHp": {"min": 1, "max": 50}},
+        {"kind": "apply", "status": "blinded", "target": "enemy", "duration": 1, "clock": "until-removed", "targetHp": {"min": 1, "max": 50}},
         {"kind": "apply", "status": "blinded", "target": "enemy", "duration": {"kind": "deem", "expression": "10 * (1d4 + 1)"}, "targetHp": {"min": 51, "max": 100}},
         {"kind": "apply", "status": "blinded", "target": "enemy", "duration": {"kind": "deem", "expression": "1d4 + 1"}, "targetHp": {"min": 101, "max": 200}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 7, "school": "enchantment", "resistance": true},
-      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:power-word-blind", "conversion": "srd35-westernesse-v1", "notes": "Use current hit points at casting. Spell resistance applies once. The longest blindness lasts to the end of the encounter, capped at 1000 rounds."}
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:power-word-blind", "conversion": "srd35-westernesse-v1", "notes": "Use current hit points at casting. Spell resistance applies once. The longest blindness lasts until removed, including after the fight."}
     },
     "spell_resistance": {
       "name": "Spell Resistance",
@@ -2170,7 +2216,7 @@
     "mind_blank": {
       "name": "Mind Blank",
       "kind": "spell",
-      "description": "For a day, grant +2 Will, halve psychic damage and block charm, fear, insanity and sleep.",
+      "description": "For a day, block mind-affecting spells from others in combat, including blessings. Grant +2 Will and halve psychic damage.",
       "effects": [{"kind": "apply", "status": "mind_blank", "duration": 144, "target": "ally", "clock": "world-time"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 8, "school": "abjuration"},
@@ -5677,14 +5723,15 @@
     "meteor_swarm": {
       "name": "Meteor Swarm",
       "kind": "spell",
-      "description": "Hurl four meteors at distinct foes. Each explosion deals 6d6 fire damage, halved by Reflex. A direct hit adds 2d6 bludgeoning damage.",
+      "description": "Aim four meteors at one foe. Each ranged touch deals 2d6 bludgeoning on a hit. Hit or miss, each burst deals 6d6 fire to friend and foe in that rank except you. Reflex halves fire unless struck directly.",
       "effects": [
-        {"kind": "damage", "target": "random enemies", "damageType": "fire", "amount": {"kind": "deem", "expression": "6d6"}, "triggers": false, "count": {"kind": "literal", "value": 4}, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
-        {"kind": "damage", "target": "random enemies", "damageType": "bludgeoning", "amount": {"kind": "deem", "expression": "2d6"}, "triggers": false, "count": {"kind": "literal", "value": 4}, "touch": "ranged"}
+        {"kind": "damage", "target": "enemy", "damageType": "bludgeoning", "amount": {"kind": "deem", "expression": "2d6"}, "triggers": false, "count": {"kind": "literal", "value": 4}, "touch": "ranged"},
+        {"kind": "damage", "target": "enemies", "damageType": "fire", "amount": {"kind": "deem", "expression": "6d6"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
       ],
+      "area": "burst",
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 9, "school": "evocation", "resistance": true},
-      "source": {"orsino": "arcaneSpell:meteor_swarm", "fidelity": "adapted", "srd35": "spell:meteor-swarm", "conversion": "srd35-westernesse-v1", "notes": "Each meteor has one foe. The ranged touches can miss. Kyr omits overlapping spreads and allows the fire save on direct hits."}
+      "source": {"orsino": "arcaneSpell:meteor_swarm", "fidelity": "adapted", "srd35": "spell:meteor-swarm", "conversion": "srd35-westernesse-v1", "notes": "The four meteors share one aim. Each explodes in the original rank even on a miss. The caster stands clear as for other bursts."}
     },
     "polar_ray": {
       "name": "Polar Ray",
@@ -5919,15 +5966,15 @@
     "sunburst": {
       "name": "Sunburst",
       "kind": "spell",
-      "description": "A flash blinds and burns for 6d6 radiant damage, or 1d6 per level against undead up to 25d6. Reflex halves the damage and preserves sight.",
+      "description": "A flash blinds until cured and burns for 6d6 radiant damage, or 1d6 per level against undead and oozes up to 25d6. Reflex halves the damage and preserves sight.",
       "effects": [
-        {"kind": "damage", "target": "enemies", "damageType": "radiant", "amount": {"kind": "deem", "expression": "6d6"}, "triggers": false, "onResist": "half", "against": {"kinds": ["undead"], "amount": {"kind": "deem", "expression": "roll(cappedLevel(25), 6)"}}},
-        {"kind": "apply", "status": "blinded", "target": "enemies", "duration": 1000, "onResist": "negate"}
+        {"kind": "damage", "target": "enemies", "damageType": "radiant", "amount": {"kind": "deem", "expression": "6d6"}, "triggers": false, "onResist": "half", "against": {"kinds": ["undead", "ooze", "slime", "fungus", "mold"], "amount": {"kind": "deem", "expression": "roll(cappedLevel(25), 6)"}}},
+        {"kind": "apply", "status": "blinded", "target": "enemies", "duration": 1, "clock": "until-removed", "dispellable": false, "onResist": "negate"}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 8, "school": "evocation", "domain": "light", "resistance": true},
       "resist": {"kind": "reflex", "difficulty": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
-      "source": {"orsino": "divineSpell:sunburst", "fidelity": "adapted", "srd35": "spell:sunburst", "conversion": "srd35-westernesse-v1", "notes": "Blindness lasts through the encounter. Light sensitivity, destruction by sunlight, fungi, oozes and darkness dispelling are omitted."}
+      "source": {"orsino": "divineSpell:sunburst", "fidelity": "adapted", "srd35": "spell:sunburst", "conversion": "srd35-westernesse-v1", "notes": "The flash leaves blindness until cured. Light sensitivity, destruction by sunlight and darkness dispelling are omitted."}
     },
     "dominate_person": {
       "name": "Dominate Person",

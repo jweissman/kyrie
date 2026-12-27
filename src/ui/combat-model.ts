@@ -14,6 +14,7 @@ import { Fighting } from '../rules/fighting';
 import { AbilityUse } from '../ability-use';
 import { HarmAhead } from '../harm-ahead';
 import { Reckoned } from '../reckoned'; import { Summoning } from '../summoning';
+import { Volley } from '../rules/volley';
 import { HitDicePool } from '../rules/hit-dice-pool';
 import { Touch } from '../rules/touch';
 import { Targeting } from '../rules/targeting';
@@ -353,8 +354,13 @@ export class CombatModel {
     const picked = group ? SpellTargets.pick(group, actor, id, { fighters: state.combatants, area })
       : area ? Positions.caught(actor, id, area, state.combatants) : undefined;
     const where = area ? Positions.where(Positions.zone(target, state.combatants), actor) + ': ' : '';
-    const name = picked ? where + (pool ? HitDicePool.candidates(pool, picked, actor) : picked)
-      .map(f => f.id === state.you ? 'you' : told.get(f.id) ?? f.name).join(', ') : told.get(id) ?? aimed?.name ?? id;
+    const focus = !!Volley.burst(effects, area);
+    const caught = picked && (HitDicePool.bands(effects) ? HitDicePool.preview(effects, picked, actor)
+      : pool ? HitDicePool.candidates(pool, picked, actor) : picked);
+    const name = caught ? where + caught.map(f => {
+      const who = f.id === state.you ? 'you' : told.get(f.id) ?? f.name;
+      return focus && f.id === id ? who + ' (aim)' : who;
+    }).join(', ') : told.get(id) ?? aimed?.name ?? id;
     const harm = target && HarmAhead.of(ability, known, target);
     return { id, name, ...guard ? { meets: told.get(guard.id) ?? guard.name } : {}, ...against ? { against } : {},
       ...odds !== undefined ? { odds } : {}, ...harm ? { harm } : {} };

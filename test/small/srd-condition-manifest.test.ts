@@ -14,8 +14,9 @@ describe('Conflict › Fights that cost', () => {
     // with what Obscuring Mist, Silent Image and Enlarge Person lay (OR-11120); ninety-three with the SRD's ward
     // against fire and its skin of stone (OR-11181); ninety-five with the stances of Power Attack and Combat Expertise
     // (OR-7738). Lesser False Life adds a temporary reserve for the caster. Two more with the SRD spider's venom,
-    // which takes from Strength as the centipede's does from Dexterity (OR-10321).
-    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(156);
+    // which takes from Strength as the centipede's does from Dexterity (OR-10321). Mind Blank now has a hand entry,
+    // alongside the two pattern stages, Prescience and negative vigour.
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(161);
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'lesser_false_life'))
       .toMatchObject({ source: 'Kyrie', srd: [] });
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'dazed'))

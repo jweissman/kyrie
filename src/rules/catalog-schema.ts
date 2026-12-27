@@ -49,7 +49,7 @@ export interface Condition {
   // A ward answers a melee hit. A hand follows one opponent, keeping its caster's identity.
   interposes?: true;
   // Against a particular spell, or spells through a given level. Other saves are unchanged.
-  stopsSpell?: string | number; spellSave?: number;
+  stopsSpell?: string | string[] | number; spellSave?: number;
   fixes?: Partial<Record<Attribute, number>>; missileWard?: number; supersedes?: string; breakOnDamage?: boolean;
   // An ongoing force attacks the marked creature once each round.
   rear?: true;

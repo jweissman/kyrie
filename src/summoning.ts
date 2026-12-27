@@ -105,12 +105,18 @@ export class Summoning {
     return Object.entries(Bestiary.habitats).find(([id, h]) => id === environment || h.terrains?.includes(environment)
       || h.sites?.includes(environment))?.[0];
   }
+  // A timed summons can be sent home early. A companion or an answering band stays.
+  static dismiss(f: Fighter, context: EffectContext) {
+    const at = context.fighters.indexOf(f);
+    if (at < 0 || !f.summoner || f.summonedRounds === undefined) { return; }
+    context.fighters.splice(at, 1);
+    context.events.push({ type: 'dismiss', turn: context.turn, actor: f.summoner, target: f.id, detail: f.name });
+  }
   // Summons enter the next initiative roll. A one-round ally gets that round in full.
   static tick(context: EffectContext) {
     for (const f of [...context.fighters]) {
       if (f.summonedRounds === undefined || !f.summoner || f.hp <= 0 || f.summonedRounds-- > 0) { continue; }
-      context.fighters.splice(context.fighters.indexOf(f), 1);
-      context.events.push({ type: 'dismiss', turn: context.turn, actor: f.summoner, target: f.id, detail: f.name });
+      this.dismiss(f, context);
     }
   }
   // Past the limit the oldest go back whence they came, and leave the fight.

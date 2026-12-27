@@ -68,7 +68,8 @@ describe('the ratchet', () => {
     // Each has a field act in the shared rules, including loose_at for object spells (field-magic.test.ts).
     expect(Content.abilities.filter(a => a.world).map(a => a.id).sort())
       .toEqual(['create_poison', 'detect_thoughts_divine', 'empathy', 'goodberry', 'greater_teleport',
-        'greater_teleport_travel', 'make_whole', 'mend_object', 'mend_object_divine', 'mind_reading', 'word_of_recall']);
+        'greater_teleport_travel', 'make_whole', 'mend_object', 'mend_object_divine', 'mind_reading',
+        'planar_gate', 'planar_gate_divine', 'word_of_recall']);
   });
   it('has no more unsupported mechanics than it had', () => {
     const families = [Canon.abilities, Canon.conditions, Canon.traits, Canon.items] as Record<string,

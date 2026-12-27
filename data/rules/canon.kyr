@@ -37,6 +37,24 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     and not escortHere(c, s).
   Query knownArrival(c: group, s: place, d: place) means at(c, s) and been(c, d) and settled(d) and not indoors(d)
     and not closed(d) and distinct(s, d) and samePlane(s, d).
+  Query gateArrival(c: group, s: place, d: place) means at(c, s) and been(c, d) and not closed(d)
+    and samePlane(s, s) and samePlane(d, d) and not samePlane(s, d) and not escortHere(c, s).
+  Action planar_gate(actor: group, caster: member, arrival: place, site: place) "Have {caster} open a Gate to {arrival}" {
+    Time 1 minute.
+    Description "Cross together to a known place on another plane.".
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, planar_gate) and gateArrival(actor, site, arrival).
+    Resolve invoke(planar_gate, caster, arrival).
+    Result "The last of the company steps through. The gate shuts behind you.".
+  }
+  Action planar_gate_divine(actor: group, caster: member, arrival: place, site: place) "Have {caster} pray for a Gate to {arrival}" {
+    Time 1 minute.
+    Description "Cross together to a known place on another plane.".
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, planar_gate_divine) and gateArrival(actor, site, arrival).
+    Resolve invoke(planar_gate_divine, caster, arrival).
+    Result "The last of the company steps through. The gate shuts behind you.".
+  }
   Action greater_teleport(actor: group, caster: member, arrival: place, site: place) "Have {caster} cast Greater Teleport to {arrival}" {
     Time 1 minute.
     Description "One companion per three levels.".

@@ -41,16 +41,19 @@ export class Targeting {
   // Negative energy can hurt a living foe or mend an undead ally. Either audience suffices.
   static wounds(effects: readonly Effect[]): boolean {
     const [harm, cure] = effects;
-    return effects.length === 2 && harm?.kind === 'damage' && harm.damageType === 'necrotic'
-      && cure?.kind === 'heal'
-      && harm.targetTrait === 'living' && cure.targetTrait === 'undead'
+    if (effects.length !== 2 || harm?.targetTrait !== 'living' || cure?.targetTrait !== 'undead') { return false; }
+    if (harm.kind === 'enervate' && cure.kind === 'apply') {
+      return harm.target === 'enemy' && cure.target === 'ally';
+    }
+    return harm.kind === 'damage' && harm.damageType === 'necrotic' && cure.kind === 'heal'
       && ((harm.target === 'enemy' && cure.target === 'ally')
         || (harm.target === 'enemies' && cure.target === 'allies'));
   }
   // Whether every one of an ability's effects needs a kind of whom it falls on (charm on people, turn undead on the
   // dead, a weapon spell on one with a weapon in hand).
   private static kinds(effects: Effects): boolean {
-    return effects.every(e => e.targetTrait || e.targetWithoutTrait || e.targetWithoutRace || WeaponMagic.binds(e));
+    return effects.every(e => e.kind === 'dismiss' || e.targetTrait || e.targetWithoutTrait
+      || e.targetWithoutRace || WeaponMagic.binds(e));
   }
   // Whom an ability can be aimed at: each its aimed effects could all fall on, of the kind they need when the whole
   // ability needs one; none if any of its effects reaches no one, when the ability is not offered at all. undefined
@@ -118,6 +121,7 @@ export class Targeting {
     return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
   private static matches(effect: Effect, fighter: Fighter): boolean {
+    if (effect.kind === 'dismiss' && (!fighter.summoner || fighter.summonedRounds === undefined)) { return false; }
     if (WeaponMagic.binds(effect) && !WeaponMagic.eligible(fighter.equipment?.weapon)) { return false; }
     // A mass infliction reserves its limited places for creatures it can help or hurt.
     if (effect.kind === 'heal' && effect.targetTrait === 'undead' && fighter.hp >= fighter.maxHp) { return false; }

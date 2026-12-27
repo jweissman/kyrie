@@ -143,8 +143,13 @@ describe('the remaining Orsino spells and SRD words', () => {
         const held = victim.statuses.filter(s => s.id === (cap === 150 ? 'stun' : 'blinded'));
         expect(held, id).toHaveLength(1);
         const low = hp <= 50, mid = hp <= 100;
-        const min = cap === 150 ? (low ? 4 : mid ? 2 : 1) : (low ? 1000 : mid ? 20 : 2);
-        const max = cap === 150 ? min * 4 : (low ? 1000 : mid ? 50 : 5);
+        if (cap === 200 && low) {
+          expect(held[0]).toMatchObject({ clock: 'until-removed', dispellable: true });
+          expect(Effects.lasting(held[0]!)).toBe(true);
+          continue;
+        }
+        const min = cap === 150 ? (low ? 4 : mid ? 2 : 1) : (mid ? 20 : 2);
+        const max = cap === 150 ? min * 4 : (mid ? 50 : 5);
         expect(held[0]!.remaining).toBeGreaterThanOrEqual(min);
         expect(held[0]!.remaining).toBeLessThanOrEqual(max);
       }

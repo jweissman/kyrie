@@ -1,3 +1,4 @@
+import { Volley } from '../rules/volley';
 import { Conditions } from '../ports/conditions';
 import { WeaponMagic } from '../rules/weapon-magic';
 import type { Area, ArenaAbility, Effect } from 'kyr-lang';
@@ -7,13 +8,20 @@ import { Targeting } from '../rules/targeting';
 // The targets and saves of an ability belong to the whole sequence of effects.
 export class EffectSummary {
   // The short effect template cannot express a group limit, alternate harm or a conditional escape.
+  static detailed(ability: ArenaAbility) {
+    return Targeting.wounds(ability.effects) || !!Volley.burst(ability.effects, ability.area)
+      || ability.effects.some(e => e.kind === 'dismiss' || e.rolledHitDice || e.targetHp);
+  }
   static complex(ability: ArenaAbility): boolean {
-    return !!(ability.world && ability.spell) || !!ability.spell?.sustain || !!ability.spell?.zoneDuration
+    return !!Volley.burst(ability.effects, ability.area) || !!(ability.world && ability.spell)
+      || (ability.effects[0]?.kind === 'enervate' && Targeting.wounds(ability.effects))
+      || !!ability.spell?.sustain || !!ability.spell?.zoneDuration
       || ability.effects.some(e =>
         (e.kind === 'remove' && e.dispel && e.dispel !== true) || e.targetHitDice?.casterMinus !== undefined ||
         e.save?.lesserStatus || e.rolledHitDice ||
         (e.kind === 'apply' && (Conditions.of(e.status)?.strike || Conditions.of(e.status)?.interposes
-          || Conditions.of(e.status)?.pursuit || Conditions.of(e.status)?.stopsSpell !== undefined)) ||
+          || Conditions.of(e.status)?.hooks?.onAttackResolved || Conditions.of(e.status)?.pursuit
+          || Conditions.of(e.status)?.stopsSpell !== undefined)) ||
         WeaponMagic.binds(e) || e.group || 'against' in e || 'survive' in e || 'escape' in e || e.targetWithoutRace);
   }
   // Whom an area catches where it is aimed (see Positions).
@@ -40,6 +48,7 @@ export class EffectSummary {
     // "it" after.
     if (Targeting.wounds(ability.effects)) {
       const [harm, cure] = ability.effects, mass = harm!.target === 'enemies';
+      if (harm?.kind === 'enervate') { return ability.description ?? 'Drain levels or fortify an undead ally'; }
       const hurt = render({ ...harm!, targetTrait: undefined, touch: undefined },
         mass ? 'living enemies' : 'a living enemy on a melee touch');
       const heal = render({ ...cure!, targetTrait: undefined }, mass ? 'undead allies' : 'an undead ally');

@@ -1,4 +1,8 @@
-import type { Effect } from 'kyr-lang';
+import type { EffectContext } from '../effect-context';
+import type { Expressions } from './expressions';
+import { Effecting } from './effecting';
+import { Positions } from './positions';
+import type { Area, Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
 
 // A harm with a count aimed at one chosen foe is a volley (Magic Missile: rules/magic-missile.md): so many separate
@@ -13,5 +17,43 @@ export class Volley {
   static next(chosen: Fighter, fighters: Fighter[]): Fighter | undefined {
     if (chosen.hp > 0) { return chosen; }
     return fighters.find(f => f.team === chosen.team && f.hp > 0);
+  }
+  // Whom a volley lands on (Volley), each of its blows as it is about to be dealt: the chosen foe until it falls and
+  // then the next standing, read one blow at a time, after the last landed.
+  static *targets(effect: Effect, targets: Fighter[], expressions: Expressions, context: EffectContext) {
+    for (const aimed of targets) {
+      const blows = expressions.amount(effect.count!, Effecting.given.context(context.actor!, context.castingLevel));
+      for (let n = 0; n < blows; n++) {
+        if (effect.target === 'self' && aimed.hp <= 0) { return; }
+        const target = Volley.next(aimed, context.fighters);
+        if (!target) { return; }
+        yield target;
+      }
+    }
+  }
+  // A volley of ranged touches followed by a burst. All shots keep the same point of aim,
+  // even if the first kills its target or collapses the front rank.
+  static burst(effects: readonly Effect[], area?: Area) {
+    const [shot, blast] = effects;
+    if (area === 'burst' && effects.length === 2 && shot?.kind === 'damage' && shot.target === 'enemy'
+      && shot.touch === 'ranged' && shot.count && blast?.kind === 'damage' && blast.target === 'enemies'
+      && blast.save?.success === 'half') { return { shot, blast, count: shot.count }; }
+    return;
+  }
+  static explode({ shot, blast, count }: NonNullable<ReturnType<typeof Volley.burst>>, actor: Fighter,
+    context: EffectContext, strike: (effect: Effect, target: Fighter) => boolean) {
+    const aim = context.aim!.at;
+    const caught = Positions.caught(actor, aim, 'burst', context.fighters)
+      .filter(f => !Effecting.given.modifiers(f).untargetable);
+    const primary = caught.find(f => f.id === aim);
+    const shots = context.expressions!.amount(count, Effecting.given.context(actor, context.castingLevel));
+    const direct = { ...blast };
+    delete direct.save;
+    for (let i = 0; i < shots; i++) {
+      const hit = primary && primary.hp > 0 && strike(shot, primary);
+      for (const f of caught) {
+        if (f.hp > 0) { strike(hit && f === primary ? direct : blast, f); }
+      }
+    }
   }
 }

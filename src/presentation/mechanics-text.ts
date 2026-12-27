@@ -12,7 +12,6 @@ import { Deem } from 'deem';
 import { Bestiary } from '../ports/bestiary';
 import type { Amount, ArenaAbility, Effect, Save, Target } from 'kyr-lang';
 import { EffectSummary } from './effect-summary';
-import { Targeting } from '../rules/targeting';
 import { PoolsTold } from './pools-told';
 import type { Modifiers } from '../rules/modifiers';
 import type { Hooks } from '../rules/catalog-schema';
@@ -84,7 +83,7 @@ export class MechanicsText {
   // 3 turns · again after 3 turns", "heal yourself for 1d10 + 1 (2–11) · again after 3 turns". The cards had said
   // only a blow's odds, alike for Strike, Cleave and Sweep, and nothing at all of Second Wind (the OWN-28 diagnosis).
   static gist(ability: ArenaAbility, actor?: Record<string, number>): string {
-    if (EffectSummary.shared(ability) || Targeting.wounds(ability.effects)) {
+    if (EffectSummary.shared(ability) || EffectSummary.detailed(ability)) {
       return [this.ability(ability, actor).summary, this.waits(ability)].filter(Boolean).join(' · ');
     }
     const struck = ability.effects.some(e => e.kind === 'attack');
@@ -133,6 +132,7 @@ export class MechanicsText {
           + (e.stun ? ' and stun for one round' : '') : `slay ${to}`;
         case 'gain': return `give ${to} ${amount} ${e.resource}`;
         case 'learn': return `teach ${to} ${Abilities.of(e.ability)?.name ?? e.ability}`;
+        case 'dismiss': return `send ${to} back to its plane`;
         case 'summon': return MechanicsText.summon(e, actor);
         case 'travel': return 'leave the fight';
         case 'try': return `try ${e.verb} on ${to}`;

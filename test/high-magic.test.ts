@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'bun:test';
+import { Battle } from '../src/arena';
+import { Content } from '../src/content';
 import { HarmAhead } from '../src/harm-ahead';
 import { Reckoned } from '../src/reckoned';
 import { Canon } from '../src/canon/canon';
 import snapshot from '../data/sources/orsino/registry.json';
+import { AbilityUse } from '../src/ability-use';
+import { Creation } from '../src/rules/creation';
 import { Effects } from '../src/effects';
 import { SpellTargets } from '../src/rules/spell-targets';
 import { HitDicePool } from '../src/rules/hit-dice-pool';
@@ -14,6 +18,25 @@ const target = (level: number, id = 'victim'): Fighter => ({ ...foe(id), level, 
 const priest = (id: string) => ({ ...adept([id]), classId: 'cleric', wisdom: 22 });
 
 describe('high magic of the two spellbooks', () => {
+  it('breaks Mass Invisibility for the offensive caster alone', () => {
+    const mage = adept(['mass_invisibility', 'magic_missile']), ally = { ...foe('ally'), team: mage.team };
+    const enemy = foe(), { cast } = trial(mage, [ally, enemy]);
+    cast('mass_invisibility');
+    for (const f of [ally, mage]) {
+      expect(f.statuses).toContainEqual(expect.objectContaining({ id: 'invisible', remaining: 170 }));
+    }
+    expect(Effects.modifiers(enemy).invisible).toBeFalsy();
+    cast('magic_missile', enemy.id);
+    expect(Effects.modifiers(mage).invisible).toBeFalsy();
+    expect(Effects.modifiers(ally).invisible).toBe(true);
+  });
+  it('keeps the strongest alternative damage for an ooze even when its bestiary type is aberration', () => {
+    const mage = adept(['sunburst_arcane']), ooze = content.creature('ooze', 'ooze', 'goblins');
+    const sun = lookup('sunburst_arcane').effects[0]!;
+    if (sun.kind !== 'damage') { throw new Error('Missing sunlight'); }
+    expect(new Reckoned(mage).highest(SpellTargets.damage(sun, ooze))).toBe(102);
+    expect(new Reckoned(mage).highest(SpellTargets.damage(sun, foe()))).toBe(36);
+  });
   it('keeps both Orsino techniques and every spell in the two source lists playable', () => {
     const all = new Map(Canon.allAbilities().map(([id, a]) => [a.source?.orsino, id]));
     const records = snapshot.entries.filter(e => ['arcaneSpell', 'divineSpell'].includes(e.family));
@@ -24,6 +47,106 @@ describe('high magic of the two spellbooks', () => {
       expect(!!ability.spell, id).toBe(!['divineSpell:chant', 'divineSpell:meditate'].includes(id));
     }
   });
+  it('blocks spells by their mental effect even without a save, while leaving other targets exposed', () => {
+    for (const ward of ['mind_blank', 'mind_blank_divine']) {
+      const bearer = { ...foe(), hp: 45 }, other = { ...foe('other'), hp: 45 };
+      const guardian = { ...adept([ward]), team: bearer.team, id: 'guard' };
+      trial(guardian, [bearer]).cast(ward, bearer.id);
+      expect(bearer.statuses[0]).toMatchObject({ id: 'mind_blank', remaining: 144, clock: 'world-time' });
+      for (const spell of ['power_word_kill', 'dominate_monster', 'insanity', 'scintillating_pattern']) {
+        const { cast, context } = trial(adept([spell]), [bearer, other]);
+        cast(spell, bearer.id);
+        expect(context.events).toContainEqual(expect.objectContaining({ type: 'intercept', actor: bearer.id }));
+        expect(context.events.some(e => e.type === 'save' && e.target === bearer.id)).toBe(false);
+        expect(names(bearer)).toEqual(['mind_blank']);
+        expect(bearer.hp).toBe(45);
+      }
+      expect(names(other)).toContain('pattern_unconscious');
+      trial(adept(['magic_missile']), [bearer]).cast('magic_missile', bearer.id);
+      expect(bearer.hp).toBeLessThan(45);
+    }
+  });
+  it('leaves insanity until a restoration even when the original magic is dispelled', () => {
+    for (const id of ['insanity', 'symbol_of_insanity', 'symbol_of_insanity_divine']) {
+      const victim = foe(), mage = adept([id]);
+      trial(mage, [victim]).cast(id, victim.id);
+      expect(victim.statuses[0]).toMatchObject({ id: 'insane', clock: 'until-removed' });
+      trial(adept(['greater_dispel_magic']), [victim]).cast('greater_dispel_magic', victim.id);
+      expect(names(victim)).toContain('insane');
+      victim.team = 'fighters';
+      trial(priest('major_restoration'), [victim]).cast('major_restoration', victim.id);
+      expect(names(victim)).toEqual([]);
+    }
+  });
+  it('banishes only timed summons in the chosen rank, counting even a creature that saves', () => {
+    for (const id of ['banishment', 'banishment_divine']) {
+      const mage = id.endsWith('divine') ? priest(id) : adept([id]);
+      const called = (name: string, level: number) => ({ ...target(level, name), summoner: 'master', summonedRounds: 3 });
+      const first = { ...called('first', 12), wisdom: 100 }, weak = called('weak', 5), large = called('large', 10);
+      const master = foe('master'), kin = { ...foe('kin'), summoner: master.id };
+      const rear = { ...called('rear', 1), classId: 'mage' };
+      const { context, cast } = trial(mage, [first, large, master, weak, kin, rear]);
+      context.castingLevel = 13;
+      expect(() => cast(id, master.id)).toThrow('No eligible ability target');
+      cast(id, first.id);
+      expect(context.fighters.map(f => f.id)).toEqual(['mage', 'first', 'large', 'master', 'kin', 'rear']);
+      expect(context.events.flatMap(e => e.type === 'save' ? [[e.target, e.difficulty]] : []))
+        .toEqual([['first', id === 'banishment' ? 23 : 22], ['weak', id === 'banishment' ? 23 : 22]]);
+      expect(context.events.filter(e => e.type === 'dismiss')).toMatchObject([{ target: 'weak' }]);
+      expect(weak.hp).toBe(300);
+      expect(mage.slots![id === 'banishment' ? 6 : 5]).toBe(1);
+    }
+  });
+  it('spends one Moment of Prescience on the next attack, including a miss', () => {
+    expect(Creation.spellbook('arcane', 8, 'divination')).toContain('moment_of_prescience');
+    const mage = adept(['moment_of_prescience', 'polar_ray']), enemy = { ...foe(), dexterity: 300 };
+    const before = Effects.modifiers(mage).toHit ?? 0;
+    const { cast, context } = trial(mage, [enemy]);
+    cast('moment_of_prescience');
+    expect(Effects.modifiers(mage).toHit).toBe(before + 17);
+    expect(mage.statuses.find(s => s.id === 'prescient_aim')).toMatchObject({ clock: 'world-time', remaining: 102 });
+    context.castingLevel = 30;
+    cast('moment_of_prescience');
+    expect(Effects.modifiers(mage).toHit).toBe(before + 25);
+    cast('polar_ray', enemy.id);
+    expect(context.events).toContainEqual(expect.objectContaining({ type: 'attack', success: false }));
+    expect(Effects.modifiers(mage).toHit ?? 0).toBe(before);
+  });
+  it('shares the pattern across bands, spends no dice on the blind and rolls each recovery separately', () => {
+    const id = 'scintillating_pattern', mage = adept([id]);
+    expect(Creation.spellbook('arcane', 8, 'illusion')).toContain(id);
+    const low = target(6, 'low'), middle = target(7, 'middle'), beyond = target(8, 'beyond');
+    const blind = target(1, 'blind'), dead = { ...target(4, 'dead'), traits: ['undead'] };
+    blind.statuses.push({ id: 'blinded', remaining: 8 });
+    const { cast, context } = trial(mage, [beyond, middle, dead, blind, low]);
+    context.lapse = AbilityUse.lapse;
+    cast(id, beyond.id);
+    expect([beyond, middle, dead, blind, low].map(names)).toEqual([[], ['pattern_stunned'], ['pattern_stunned'],
+      ['blinded'], ['pattern_unconscious']]);
+    expect(context.events.some(e => e.type === 'save')).toBe(false);
+    for (const next of ['pattern_stunned', 'confused']) {
+      const held = low.statuses[0]!;
+      expect(held.remaining).toBeGreaterThanOrEqual(1);
+      expect(held.remaining).toBeLessThanOrEqual(4);
+      held.remaining = 0;
+      Effects.expire(low, () => true, context);
+      expect(names(low)).toEqual([next]);
+    }
+  });
+  it('starts a thirteen-die target confused and caps the entire pattern at twenty dice', () => {
+    const id = 'scintillating_pattern', mage = adept([id]);
+    for (const level of [13, 20, 21]) {
+      const victim = target(level);
+      const { cast, context } = trial(mage, [victim]);
+      context.castingLevel = 25;
+      expect(HitDicePool.aims(lookup(id), mage, [victim], context.fighters)).toHaveLength(level <= 17 ? 1 : 0);
+      cast(id, victim.id);
+      expect(names(victim)).toEqual(level === 21 ? [] : ['confused']);
+    }
+  });
+});
+
+describe('damage and defences of the two spellbooks', () => {
   it('caps Freezing Sphere at fifteen dice and uses eights against water elementals', () => {
     const mage = adept(['freezing_sphere']), man = foe();
     const water = content.creature('elemental/water_element', 'water', 'goblins', 4);
@@ -72,6 +195,26 @@ describe('high magic of the two spellbooks', () => {
     expect(aims()).toEqual([]);
     expect(() => HitDicePool.validateRange({ ...lookup('holy').effects[0]!, targetHitDice: { casterMinus: -1 } }))
       .toThrow('Invalid caster level threshold');
+  });
+  it('offers the ray to an undead ally at full health and spends its temporary hit points before health', () => {
+    for (const id of ['energy_drain_spell', 'energy_drain_divine']) {
+      const mage = id === 'energy_drain_spell' ? adept([id]) : priest(id);
+      const friend = { ...foe('ally'), traits: ['undead'], team: mage.team };
+      const foe1 = foe(), dead = { ...foe('dead'), traits: ['undead'] };
+      const all = [friend, dead, foe1];
+      const battle = new Battle({ id, combatants: [mage, ...all], abilities: Content.abilities }, 'ray');
+      expect(battle.legalCommands().filter(c => c.ability === id).map(c => c.target).sort()).toEqual(['ally', 'foe']);
+      const { cast, context } = trial(mage, all);
+      cast(id, friend.id);
+      const ward = friend.statuses.find(s => s.id === 'negative_vigour')!;
+      expect(ward).toMatchObject({ clock: 'world-time', remaining: 6 });
+      const hp = ward.tempHp!;
+      expect(hp % 5).toBe(0);
+      expect(hp).toBeGreaterThanOrEqual(10);
+      expect(hp).toBeLessThanOrEqual(40);
+      Effects.damage(friend, { type: 'true', amount: hp + 2 }, context);
+      expect([friend.hp, friend.level, mage.slots![8]]).toEqual([298, 1, 1]);
+    }
   });
   it('drains two to eight levels by touch and respects Death Ward', () => {
     for (const id of ['energy_drain_spell', 'energy_drain_divine']) {

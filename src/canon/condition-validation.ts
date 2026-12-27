@@ -5,11 +5,16 @@ import type { Condition } from '../rules/catalog-schema';
 // What is wrong with a condition as its author wrote it (CanonValidation): a lifetime, a kind of harm, an armour or an
 // ability it names that there is none of.
 export class ConditionValidation {
+  private static exclusion(stop: Condition['stopsSpell']) {
+    if (stop === undefined) { return true; }
+    if (typeof stop === 'number') { return Number.isInteger(stop) && stop >= 0 && stop <= 9; }
+    const ids = Array.isArray(stop) ? stop : [stop];
+    return ids.length > 0 && ids.every(id => typeof id === 'string' && !!Canon.abilities[id]?.spell);
+  }
   static of(c: Condition): string[] {
     const armours = Object.values(Canon.items).map(i => i.armor?.type);
     return [['persistent', 'encounter'].includes(c.lifetime) ? '' : `unknown lifetime ${c.lifetime}`,
-      c.stopsSpell === undefined || (typeof c.stopsSpell === 'string' ? !!Canon.abilities[c.stopsSpell]
-        : Number.isInteger(c.stopsSpell) && c.stopsSpell >= 0 && c.stopsSpell <= 9) ? '' : 'invalid spell exclusion',
+      this.exclusion(c.stopsSpell) ? '' : 'invalid spell exclusion',
       !c.supersedes || Canon.conditions[c.supersedes] ? '' : 'unknown lesser condition',
       c.missileWard === undefined || (Number.isInteger(c.missileWard) && c.missileWard > 0) ? '' : 'invalid missile ward',
       c.breakOnDamage === undefined || typeof c.breakOnDamage === 'boolean' ? '' : 'invalid release on damage',

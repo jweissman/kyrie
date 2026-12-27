@@ -84,7 +84,8 @@ describe('clerical prayers in the press', () => {
     const { cast, context } = trial(priest('sunburst'), [dead, quick]);
     cast('sunburst', dead.id);
     expect(context.events.filter(e => e.type === 'save')).toHaveLength(2);
-    expect(holds(dead)).toContain('blinded');
+    expect(dead.statuses.find(s => s.id === 'blinded')).toMatchObject({ clock: 'until-removed' });
+    expect(dead.statuses.find(s => s.id === 'blinded')?.dispellable).toBeFalsy();
     expect(holds(quick)).not.toContain('blinded');
     expect(dead.hp).toBeLessThan(264);
     expect(quick.hp).toBeGreaterThanOrEqual(282);

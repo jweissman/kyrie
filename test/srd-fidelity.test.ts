@@ -184,6 +184,39 @@ describe('SRD fidelity rows', () => {
     const off = { ...listed, spell: { ...listed.spell, level: listed.spell.level + 1 } };
     expect(SpellFidelity.row('fireball', 'fireball', off).level.verdict).toBe('differs');
   });
+});
+
+describe('multi-part SRD spell resolution', () => {
+  it('rejects a lost meteor, a weaker explosion and a gap in the power word table', () => {
+    const swarm = structuredClone(Canon.abilities.meteor_swarm!);
+    const read = () => SpellFidelity.row('meteor_swarm', 'meteor-swarm', swarm);
+    expect(read().grades.resolution).toBe('pass');
+    expect(read().target.verdict).toBe('converted');
+    swarm.effects![0]!.count = { kind: 'literal', value: 3 };
+    expect(read().dice.verdict).toBe('differs');
+    swarm.effects![0]!.count = { kind: 'literal', value: 4 };
+    const fire = swarm.effects![1]!;
+    if (fire.kind !== 'damage') { throw new Error('Missing fire'); }
+    fire.amount = { kind: 'deem', expression: '5d6' };
+    expect(read().dice.verdict).toBe('differs');
+    for (const id of ['power_word_blind', 'power_word_stun']) {
+      const word = structuredClone(Canon.abilities[id]!);
+      const duration = () => SpellFidelity.row(id, SpellFidelity.map[id]!, word).duration;
+      expect(duration().verdict).toBe('exact');
+      word.effects![1]!.targetHp!.min = 52;
+      expect(duration().verdict).toBe('differs');
+    }
+  });
+});
+
+describe('SRD durations and resolution grades', () => {
+  it('measures the instant drain separately from the hour of temporary hit points', () => {
+    for (const id of ['energy_drain_spell', 'energy_drain_divine']) {
+      const row = SpellFidelity.row(id, 'energy-drain');
+      expect(row.duration.verdict).toBe('exact');
+      expect(row.save.verdict).toBe('differs');
+    }
+  });
   it('compares durations at four casting levels instead of calling every long duration equal', () => {
     expect(SpellFidelity.row('sleep', 'sleep').duration)
       .toEqual({ verdict: 'exact', ours: '10/50/100/200 rounds', theirs: '10/50/100/200 rounds' });
@@ -224,6 +257,8 @@ describe('SRD fidelity rows', () => {
     expect(cloudkill.dc).toEqual({ verdict: 'differs', ours: '18', theirs: 'not on Clr list' });
     expect(cloudkill.target).toEqual({ verdict: 'exact', ours: 'burst', theirs: 'burst' });
     // Shocking Grasp touches since case 35, Ray of Frost by a ranged touch since case 45; Orsino's Weakness rolls none.
+    expect(SpellFidelity.row('irresistible_dance', 'irresistible-dance').attack)
+      .toEqual({ verdict: 'exact', ours: 'melee touch', theirs: 'melee touch' });
     expect(SpellFidelity.row('shocking_grasp', 'shocking-grasp').attack)
       .toEqual({ verdict: 'exact', ours: 'melee touch', theirs: 'melee touch' });
     expect(SpellFidelity.row('ray_of_frost', 'ray-of-frost').attack)
@@ -256,7 +291,7 @@ describe('SRD fidelity rows', () => {
       'harm', 'heal', 'mass_heal', 'create_darkness', 'daylight', 'holy_wrath', 'sunburst',
       'bulls_strength_mass', 'owls_wisdom_mass', 'eagles_splendor_mass',
       'dancing_lights', 'disintegrate',
-      'confusion', 'contagion', 'glyph_of_warding', 'meteor_swarm', 'prismatic_spray', 'flare', 'finger_of_death', 'ice_storm', 'maze', 'slow', 'mass_charm', 'control_undead',
+      'confusion', 'contagion', 'glyph_of_warding', 'dominate_monster', 'foresight', 'meteor_swarm', 'prismatic_spray', 'flare', 'finger_of_death', 'ice_storm', 'maze', 'slow', 'mass_charm', 'control_undead',
       'minor_image', 'image', 'polymorph', 'spell_resistance',
       'power_word_blind', 'power_word_stun', 'power_word_blind_divine', 'power_word_stun_divine',
       'power_word_kill', 'death', 'goodberry', 'mind_reading',
@@ -284,7 +319,9 @@ describe('SRD fidelity rows', () => {
       'reduce_person', 'reduce_person_mass', 'remove_curse', 'resist_fire_arcane',
       'scare', 'see_invisibility', 'touch_of_fatigue', 'touch_of_idiocy',
       'transformation', 'undeath_to_death',
-      'animal_growth', 'rage', 'hypnotic_pattern', 'rainbow_pattern', 'solid_fog', 'stinking_cloud',
+      'insanity', 'symbol_of_insanity', 'symbol_of_insanity_divine', 'mind_blank', 'mind_blank_divine',
+      'banishment', 'banishment_divine', 'planar_gate', 'planar_gate_divine', 'mass_invisibility', 'plane_shift',
+      'scintillating_pattern', 'moment_of_prescience', 'animal_growth', 'rage', 'hypnotic_pattern', 'rainbow_pattern', 'solid_fog', 'stinking_cloud',
       'greater_magic_weapon', 'greater_magic_weapon_divine', 'greater_teleport', 'greater_teleport_travel',
       'magic_weapon', 'magic_weapon_divine', 'make_whole', 'mend_object', 'mend_object_divine', 'word_of_recall',
       'acid_fog', 'fog_cloud', 'incendiary_cloud', 'acid_fog_ocean', 'fog_cloud_ocean',

@@ -2914,6 +2914,14 @@ The owner: "Please integrate `play-qol-1227` and restart the local play service 
 
 Source: asks/2026-12-27-play-qol.md. Adds to: DR-006, DR-468, DR-470. Capability: V-language/three-interfaces.feature.
 
+### DR-491 · High arcane spells lead the SRD work · 2026-12-26 · active
+
+The sustained priority is high-level arcane magic. Carry shared rules into divine magic and other
+parts of the catalog as they arise. Keep the source comparison and a focused test beside each
+change. A test of an adaptation proves only the play it exercises.
+
+Source: asks/2026-12-26-high-arcane.md. Adds to: DR-022. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

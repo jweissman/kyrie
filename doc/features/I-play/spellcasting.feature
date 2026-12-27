@@ -201,7 +201,7 @@ Feature: Spellcasting
 
   Scenario: A word can strike friends as well as enemies
     Spec: test/high-magic.test.ts
-    In: high magic of the two spellbooks
+    In: damage and defences of the two spellbooks
     Test: compares each listener with the caster and spares creatures of the word’s alignment
 
   Scenario: All the domains of the gods have a way and a full cycle of prayers
@@ -231,7 +231,7 @@ Feature: Spellcasting
 
   Scenario: Death Ward protects against both forms of Energy Drain
     Spec: test/high-magic.test.ts
-    In: high magic of the two spellbooks
+    In: damage and defences of the two spellbooks
     Test: drains two to eight levels by touch and respects Death Ward
 
   Scenario: An evoker can learn and cast Gravity Press
@@ -372,7 +372,27 @@ Feature: Spellcasting
   Scenario: signature Meteor Swarm impacts exercise scale and area
     Spec: test/spellcasting.test.ts
     In: SRD alignment and signature spells
-    Test: pins signature Meteor Swarm impacts across distinct seeded enemies
+    Test: pins the four aimed Meteor Swarm impacts and their burst
+
+  Scenario: One foe takes the impacts and everyone in the rank faces each explosion
+    Spec: test/arcane-corrections.test.ts
+    In: high arcane spells
+    Test: bursts four times at the chosen foe and allows a save only against a missed shot or collateral fire
+
+  Scenario: A shared pool of Hit Dice governs every stage of Scintillating Pattern
+    Spec: test/high-magic.test.ts
+    In: high magic of the two spellbooks
+    Test: shares the pattern across bands, spends no dice on the blind and rolls each recovery separately
+
+  Scenario: A summons sent home leaves no corpse
+    Spec: test/high-magic.test.ts
+    In: high magic of the two spellbooks
+    Test: banishes only timed summons in the chosen rank, counting even a creature that saves
+
+  Scenario: A gate crosses planes
+    Spec: test/field-magic.test.ts
+    In: travel by a prepared spell
+    Test: opens a Gate only to a visited open place across planes and carries the whole company
 
   Scenario: signature group summon exercises side-owned high-level creatures
     Spec: test/spellcasting.test.ts
@@ -414,7 +434,7 @@ Feature: Spellcasting
 
   Scenario: SRD spell durations distinguish rounds, minutes and hours and scale with the caster
     Spec: test/srd-fidelity.test.ts
-    In: SRD fidelity rows
+    In: SRD durations and resolution grades
     Test: compares durations at four casting levels instead of calling every long duration equal
 
   @OR-1328 @P1 @requirement

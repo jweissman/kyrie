@@ -92,7 +92,8 @@ export class HarmAhead {
       const through = this.through(KindDefenses.blow(e, amount, e.kind === 'drain' ? 'necrotic' : undefined), end);
       return e.save?.leaveOne && end === 'least' ? Math.min(through, this.target.hp - 1) : through;
     });
-    const times = Volley.of(e) ? this.known.highest(e.count!) : 1;
+    const burst = Volley.burst(this.ability.effects, this.ability.area);
+    const times = burst ? this.known.highest(burst.count) : Volley.of(e) ? this.known.highest(e.count!) : 1;
     return Array.from({ length: times }, () => ({ harm, sure }));
   }
   private ends(of: (end: End) => number): Harm { return [of('least'), of('highest')]; }

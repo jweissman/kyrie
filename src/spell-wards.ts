@@ -14,8 +14,14 @@ export class SpellTurning {
     for (const s of target.statuses) {
       const c = Conditions.of(s.id), stop = c?.stopsSpell;
       if (stop === undefined) { continue; }
-      if (typeof stop === 'string' ? stop === Metamagic.original(a.id) : a.spell.level <= stop
-        && !a.effects.some(e => e.kind === 'remove' && e.dispel && e.target === 'creature')) { return c!.name; }
+      if (typeof stop === 'number') {
+        if (a.spell.level <= stop && !a.effects.some(e => e.kind === 'remove' && e.dispel && e.target === 'creature')) {
+          return c!.name;
+        }
+      } else {
+        const id = Metamagic.original(a.id);
+        if (typeof stop === 'string' ? stop === id : stop.includes(id)) { return c!.name; }
+      }
     }
     return;
   }

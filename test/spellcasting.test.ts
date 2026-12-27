@@ -331,15 +331,15 @@ describe('SRD alignment and signature spells', () => {
     expect([evil, good].filter(fighter => Targeting.bears(fighter, 'good'))
       .map(fighter => fighter.id)).toEqual(['good-target']);
   });
-  it('pins signature Meteor Swarm impacts across distinct seeded enemies', () => {
+  it('pins the four aimed Meteor Swarm impacts and their burst', () => {
     const spell = Content.abilities.find(ability => ability.id === 'meteor_swarm')!;
     expect(spell.spell).toEqual({ subschool: 'fire', tradition: 'arcane', level: 9, school: 'evocation', resistance: true });
     expect(spell.effects.map(effect => effect.kind === 'damage' ? {
       amount: effect.amount, damageType: effect.damageType, target: effect.target,
       count: effect.count,
     } : null)).toEqual([
-      expect.objectContaining({ damageType: 'fire', target: 'random enemies' }),
-      expect.objectContaining({ damageType: 'bludgeoning', target: 'random enemies' }),
+      expect.objectContaining({ damageType: 'bludgeoning', target: 'enemy', count: { kind: 'literal', value: 4 } }),
+      expect.objectContaining({ damageType: 'fire', target: 'enemies' }),
     ]);
   });
   it('pins a grouped summon as side-owned high-level creatures', () => {

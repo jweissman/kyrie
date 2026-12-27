@@ -186,7 +186,7 @@ export class SrdPages {
       .filter(t => /touch attack/i.test(t) && !/opening|passage|arrow slit/i.test(t));
     if (/\bray/i.test(spell.targets) || said.some(t => /ranged touch attack/i.test(t))) { return 'ranged touch'; }
     const harms = /^touch/i.test(spell.range) && !/harmless/i.test(spell.save)
-      && !/^object touched$/i.test(spell.targets) && /damage|negative energy/i.test(body);
+      && !/^object touched$/i.test(spell.targets) && /damage|negative energy|penalty to Armor Class/i.test(body);
     return harms || said.some(t => /melee touch attack/i.test(t)) ? 'melee touch' : 'none';
   }
   static said(ps: string[], label: string): string {

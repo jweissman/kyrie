@@ -11,12 +11,11 @@ lesson against the spells a seventeenth-level caster knows or can learn.
 
 See [high magic](srd-high-magic.md) for the wizard and cleric comparison at slots 7–9.
 
-Of 375 Sor/Wiz titles, 189 have an arcane version at the listed level. The latest pass added
-39 titles and opened seven existing spells to wizards. The wizard table in the generated
-SRD manifest lists the remaining 186 by level. It includes the five universal spells. The
-largest gaps by school are Transmutation (37), Illusion (29), Conjuration (27) and Divination
-(24). Among the remaining titles, 15 need remote perception, 15 need object interactions
-and 14 need triggers. A triggered ward needs a place to stay, a test for its victim and a
+Of 375 Sor/Wiz titles, 193 have an arcane version at the listed level. Banishment, Gate,
+Scintillating Pattern and Moment of Prescience account for the latest four. The wizard table
+in the generated SRD manifest lists the remaining 182 by level. It includes the five universal
+spells. The largest gaps by school are Transmutation (37), Illusion (28), Conjuration (26)
+and Divination (23). A triggered ward needs a place to stay, a test for its victim and a
 way to disarm it. Blight needs a plant creature to target.
 
 A sixth-level wizard can Scare two creatures of at most five Hit Dice each. A successful

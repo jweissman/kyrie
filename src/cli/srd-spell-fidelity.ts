@@ -1,6 +1,7 @@
 import srd from '../../data/sources/srd35/spells.json';
 import concordance from '../../data/sources/srd35/concordance.json';
 import { Conditions } from '../ports/conditions';
+import { Volley } from '../rules/volley';
 import { Amounts } from '../rules/amounts';
 import { Lasting } from '../rules/lasting';
 import { CanonRuntime } from '../canon/canon-runtime';
@@ -59,11 +60,40 @@ export class SpellFidelity {
         : this.measured(difficulty), attack: this.measured(r.attack(ability, s)),
       resist: this.resist(ability, s),
       target: this.measured(r.target(id, ability, s)), duration: this.same(this.lasts(ability), this.theirs(s)) };
+    // These source headers defer to tables or combine an impact with a second damage roll.
+    if (s.name === 'Meteor Swarm') { this.meteors(ability, fields); }
+    if (s.name === 'Power Word Stun' || s.name === 'Power Word Blind') {
+      fields.duration = this.words(ability, s.name);
+    }
     for (const [field, rule] of Object.entries(this.conversions[id] ?? {})) {
       const f = fields[field as keyof typeof fields];
       if (f?.verdict === 'differs') { fields[field as keyof typeof fields] = { verdict: 'converted', ours: rule, theirs: f.theirs }; }
     }
     return { id, srd: key, ...fields, grades: this.graded(id, ability, fields) };
+  }
+  // SRD 3.5, Power Word Blind and Power Word Stun. Compare all ranges including the last eligible HP.
+  private static words(a: Ability, name: string) {
+    const ours = (a.effects ?? []).map(e => {
+      if (e.kind !== 'apply') { return e.kind; }
+      const time = e.clock === 'until-removed' ? 'permanent' : e.clock ? e.clock : typeof e.duration === 'number'
+        ? String(e.duration) : Amounts.text(e.duration).replace(/\s/g, '');
+      return `${e.targetHp?.min}-${e.targetHp?.max} ${time}`;
+    }).join(', ');
+    return this.same(ours, name === 'Power Word Stun'
+      ? '1-50 4d4, 51-100 2d4, 101-150 1d4' : '1-50 permanent, 51-100 10*(1d4+1), 101-200 1d4+1');
+  }
+  // SRD 3.5, Meteor Swarm. The extracted damage combines the impact dice with the fire descriptor.
+  private static meteors(a: Ability, fields: Pick<SpellRow, 'dice' | 'type' | 'save' | 'target'>) {
+    const damage = (a.effects ?? []).filter(e => e.kind === 'damage');
+    const n = damage[0]?.count;
+    const count = n ? Amounts.text(n) : '1';
+    fields.dice = this.same(count + ' × ' + damage.map(e => Amounts.text(e.amount)).join(' + '), '4 × 2d6 + 6d6');
+    fields.type = this.same(damage.map(e => e.damageType).join(' + '), 'bludgeoning + fire');
+    const burst = Volley.burst(a.effects ?? [], a.area);
+    const save = burst && !burst.shot.save && !a.resist ? burst.blast.save?.kind : undefined;
+    fields.save = this.same(save ? `direct none, ${save} half otherwise` : '', 'direct none, reflex half otherwise');
+    fields.target = { verdict: burst ? 'converted' : 'differs', ours: burst ? 'one shared aim' : fields.target.ours,
+      theirs: 'four independently aimed spreads' };
   }
   private static measured(m: { ours: string; theirs: string }): Field { return this.same(m.ours, m.theirs); }
   private static passes(f: Record<string, Field>, keys: readonly string[]): boolean {
@@ -179,6 +209,8 @@ export class SpellFidelity {
     const zone = a.spell?.zoneDuration;
     if (zone) { return this.duration(this.levels.map(level => Lasting.at(zone, level))); }
     if (a.spell?.sustain) { return `concentration (up to ${a.spell.sustain} rounds)`; }
+    // The ray drains immediately. Its alternate gift to an undead ally has its own clock.
+    if (a.effects?.[0]?.kind === 'enervate') { return 'instant'; }
     const laid = a.effects?.find(e => e.kind === 'apply' || e.kind === 'summon' && e.duration !== undefined);
     if (!laid || !('duration' in laid) || !laid.duration) { return 'instant'; }
     if (laid.kind === 'apply' && laid.clock === 'until-removed') { return 'permanent'; }

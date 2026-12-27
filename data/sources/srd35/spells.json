@@ -5142,7 +5142,7 @@
    "duration": "1d4+1 rounds",
    "save": "None",
    "sr": "Yes",
-   "attack": "none"
+   "attack": "melee touch"
   },
   "jump": {
    "name": "Jump",

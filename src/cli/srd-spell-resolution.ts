@@ -23,7 +23,7 @@ export class SpellResolution {
     const said = a.resist?.difficulty ?? effect?.save?.difficulty;
     const text = typeof said === 'string' ? said : said && typeof said === 'object' ? this.text(said) : '';
     const ours = text ? this.value(text, level) : '';
-    return { ours, theirs: /^(Fortitude|Reflex|Will)/i.test(s.save) ? String(10 + level + 3) : '' };
+    return { ours, theirs: /^(Fortitude|Reflex|Will|None or Reflex half)/i.test(s.save) ? String(10 + level + 3) : '' };
   }
   private static text(amount: object): string {
     const a = amount as { kind: string; expression?: string; value?: number };

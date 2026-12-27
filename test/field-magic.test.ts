@@ -34,7 +34,7 @@ const press = async (t: Tiny, id: string) => {
   expect(cmd, id + ' among ' + t.journey.choices().map(c => c.command).join(' ')).toBeDefined();
   await t.perform(cmd!);
 };
-const road = (divine = false, n = 2) => Tiny.start(`
+const road = (divine = false, n = 2, level = 13) => Tiny.start(`
   Place vale "the valley" is region within imbar.
   Place home "Larch" is settlement within vale.
   Place green "the green" is room within home outdoors.
@@ -48,6 +48,10 @@ const road = (divine = false, n = 2) => Tiny.start(`
   Place outpost "the outpost" is settlement within county.
   Place hillside "the hillside" is room within outpost outdoors.
   Initially Assert been(party, hillside).
+  Place summit "the summit" is room within outpost outdoors.
+  Place barred "the barred tower" is room within outpost indoors.
+  Initially Assert been(party, barred).
+  Initially Assert closed(barred).
   Passage path "the path" is path between green and cave.
   Company party "You" of ${n} at green.
   Initially Assert been(party, shrine).
@@ -55,11 +59,26 @@ const road = (divine = false, n = 2) => Tiny.start(`
   Initially Assert been(party, shut).
   Initially Assert closed(shut).
   Goal false.`, { horizon: ['conflict', 'canon'], canon: ['imbar', 'inner_fire_threshold'],
-  party: [{ name: 'Jen', raceId: 'human', classId: divine ? 'cleric' : 'mage', level: 13,
+  party: [{ name: 'Jen', raceId: 'human', classId: divine ? 'cleric' : 'mage', level,
     traits: [divine ? 'oceanist' : 'conjurer'] }, ...Array.from({ length: n - 1 }, (_, i) => ({
     name: 'Ed' + i, raceId: 'human', classId: 'warrior', level: 1 }))] });
 
 describe('travel by a prepared spell', () => {
+  it('opens a Gate only to a visited open place across planes and carries the whole company', async () => {
+    for (const id of ['planar_gate', 'planar_gate_divine']) {
+      const t = await road(id.endsWith('divine'), 2, 17);
+      await prepare(t, id);
+      const choices = t.journey.choices().map(c => c.command).filter(c => c.startsWith(id + '('));
+      expect(choices).toHaveLength(1);
+      expect(choices[0]).toContain('t__hillside');
+      await t.perform(choices[0]!);
+      expect(t.where()).toBe('t__hillside');
+      expect(storeOf(t).get(owner).state.ready![8]).toEqual([]);
+      expect(t.campaign.events.at(-1)!.combat.filter(e => e.type === 'travel'))
+        .toMatchObject([{ actor: owner, detail: 't__hillside' }]);
+      expect(offered(t, id + '(')).toBeUndefined();
+    }
+  });
   it('lands both lists at a visited open square on this plane for one slot', async () => {
     for (const id of ['greater_teleport', 'greater_teleport_travel']) {
       const t = await road(id.endsWith('travel'));

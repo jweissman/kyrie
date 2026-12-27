@@ -1,5 +1,40 @@
 # High magic against the Revised 3.5 SRD
 
+## First implementation pass
+
+The same census now finds 48 of 94 wizard titles at levels 7–9. Of these, 33 pass the fields
+and have a focused spec. The other 15 still have a discrepancy. A pass can include a conversion.
+For example, all four meteors still share one point of aim.
+
+| List | Slot | Source | Book | Pass | Pass with spec |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sor/Wiz | 7 | 35 | 16 | 11 | 11 |
+| Sor/Wiz | 8 | 35 | 17 | 11 | 11 |
+| Sor/Wiz | 9 | 24 | 15 | 11 | 11 |
+| Clr | 7–9 | 46 | 23 | 12 | 9 |
+
+- [Meteor Swarm](https://www.d20srd.org/srd/spells/meteorSwarm.htm) rolls each touch and
+  explosion separately. A miss still bursts. A direct hit skips the fire save for that sphere
+  alone. The census checks both damage rolls and the HP bands of Power Word Blind and Stun.
+  [Irresistible Dance](https://www.d20srd.org/srd/spells/irresistibleDance.htm) already used
+  a melee touch. The reader now recognises its armour penalty as hostile under the
+  [touch spell rules](https://www.d20srd.org/srd/combat/actionsInCombat.htm).
+- Banishment spends two Hit Dice per caster level on timed summons. Native planes for
+  other creatures and opposed objects remain open. Gate carries the company once to a
+  visited open place on another plane. Calling a creature and holding a portal open remain open.
+  Both spells also enter the cleric book.
+- Scintillating Pattern shares a pool across the stages of one exposure. It does not keep
+  drawing creatures under concentration. Moment of Prescience spends its bonus on the next
+  attack. Choosing the roll or using the bonus in defence remains open.
+- Mind Blank blocks the listed mental spells. Divination outside combat still needs its own
+  test. Energy Drain grants temporary hit points to an undead ally. Living victims keep
+  recoverable negative levels without the next day's Fortitude checks.
+- Insanity persists through dispelling. Symbol of Insanity still fires on casting. The next
+  shared world rule is a rune that survives a save and reload and fires on a later entry.
+  The next combat tests should cover separate meteor destinations and fire resistance.
+
+## Baseline before implementation
+
 Review of `5512079211`, 26 December 2026. See also [spell studies](spell-studies.md).
 
 **Start with Meteor Swarm for combat and Symbol of Insanity for the world.** The first has

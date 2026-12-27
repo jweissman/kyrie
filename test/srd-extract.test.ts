@@ -74,6 +74,10 @@ describe('SRD spell extraction', () => {
     expect(spells.get('mass')?.duration).toBe('1 min./level');
   });
   it('inherits harmful touch and energy while keeping an explicit save and fixed damage', () => {
+    const target = { range: 'Touch', targets: 'Living creature touched', save: 'None' };
+    const harm = 'A dancing creature suffers a penalty to Armor Class.';
+    expect(SrdPages.aimed(harm, target)).toBe('melee touch');
+    expect(SrdPages.aimed(harm, { ...target, save: 'Will negates (harmless)' })).toBe('none');
     const rows = SrdPages.spells('test', '<h2 id="touch">Touch of Pain</h2><p>Necromancy</p><p>Level: Clr 1</p>'
       + '<p>Range: Touch</p><p>Target: Creature touched</p><p>Saving Throw: Will half</p>'
       + '<p>Negative energy that deals 1d8 points of damage.</p>'

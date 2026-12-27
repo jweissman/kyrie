@@ -32,6 +32,28 @@ export class HitDicePool {
       throw new Error(`Invalid target ${unit} range`);
     }
   }
+  // A burst with several Hit Dice bands spends the first effect's pool once across all bands.
+  // Reserve recipients before resistance or any change in their conditions.
+  static bands(effects: readonly Effect[]): boolean {
+    return effects.length > 1 && !!effects[0]?.rolledHitDice
+      && effects.every(e => e.target === 'enemies' && e.targetHitDice);
+  }
+  static eligible(effects: readonly Effect[], caught: Fighter[], actor: Fighter, level?: number) {
+    return caught.filter(f => !Effecting.given.modifiers(f).untargetable
+      && effects.some(e => Targeting.eligible(e, f, actor, level)));
+  }
+  static preview(effects: readonly Effect[], caught: Fighter[], actor: Fighter) {
+    const pool = effects[0]!.rolledHitDice!, eligible = this.eligible(effects, caught, actor);
+    const values = Effecting.given.context(actor), hitDice = Amounts.mean(pool, values);
+    if (Amounts.dice(pool).length || Amounts.mean(Amounts.maximum(pool), values) !== hitDice) { return eligible; }
+    return this.held({ hitDice }, eligible);
+  }
+  static reserve(effects: readonly Effect[], context: EffectContext) {
+    const { actor, aim } = context;
+    if (!actor || !aim || !this.bands(effects)) { return; }
+    const caught = Positions.caught(actor, aim.at, aim.area, context.fighters);
+    aim.caught = this.roll(effects[0]!, this.eligible(effects, caught, actor, context.castingLevel), context);
+  }
   // Once per burst, after payment. A preview has no right to draw from the caster's stream.
   static roll(effect: Effect, fighters: Fighter[], context: EffectContext): Fighter[] {
     if (!effect.rolledHitDice) { return fighters; }
@@ -76,6 +98,7 @@ export class HitDicePool {
     const area = Positions.area(ability);
     return targets.filter(target => {
       const caught = area ? Positions.caught(actor, target.id, area, fighters) : [target];
+      if (this.bands(ability.effects)) { return this.preview(ability.effects, caught, actor).length > 0; }
       if (pool && !this.candidates(pool, caught, actor).length) { return false; }
       return !ranged || ability.effects.some(effect => caught.some(f => Targeting.eligible(effect, f, actor)));
     });

@@ -23,7 +23,7 @@ export class IntentCatalogue {
     perception: ['look_closely', 'look_down', 'examine', 'listen', 'read_item', 'appraise', 'appraise_beyond', 'look_over', 'ask_worth'],
     discovery: ['search', 'explore', 'prod', 'pry', 'experiment', 'guild_survey', 'guild_no_lead'],
     movement: ['go', 'arrive', 'depart', 'slip_past', 'steal_by', 'plane_shift', 'greater_teleport',
-      'greater_teleport_travel', 'word_of_recall'],
+      'greater_teleport_travel', 'planar_gate', 'planar_gate_divine', 'word_of_recall'],
     social: ['talk_to', 'ask', 'tell', 'hear_word_of', 'talk_round', 'pass_off', 'sing_supper', 'pay_tribute',
       'make_offering', 'keep_as_kin', 'haggle', 'haggle_wares', 'read_feeling', 'read_thought', 'pay_way', 'smooth_over',
       'show_wrong', 'pay_last', 'answer_for', 'carry_water', 'play_to_room', 'offer_help', 'take_put_by', 'tell_outing'],

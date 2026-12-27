@@ -37,6 +37,7 @@ export class SpellKinds {
       case 'damage': case 'drain': case 'attack': case 'kill': return 'harm';
       case 'heal': case 'gain': return 'heal';
       case 'revive': return e.traits?.includes('undead') ? 'summon' : 'heal';
+      case 'dismiss': return 'ward';
       case 'summon': return 'summon';
       case 'remove': return this.friends.includes(e.target) ? 'heal' : 'sight';
       case 'travel': case 'flee': return 'move';

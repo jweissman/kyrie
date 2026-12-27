@@ -152,6 +152,29 @@ export class AbilityUse {
     const resisted = AbilityUse.resisted({ ability, effects: landed, targetId, expressions, context,
       area: !!area || !whole }); let applied = 0, failed = 0;
     const touched = new Set<string>(), blocked = new Set<string>(), alive = context.fighters.filter(f => f.hp > 0);
+    this.resolve({ landed, first, whole, targetId, expressions, context, actor, split }, (effect, target) => {
+      if (!SpellTurning.admitted(ability, target, context, blocked)) { return false; }
+      touched.add(target.id);
+      const took = !Wounds.none(effect, target, context.events) && AbilityUse.effectOn(effect, target, {
+        expressions, context, resisted: resisted.has(target.id), ability: Metamagic.original(ability.id) });
+      if (took) { applied++; }
+      if (took !== 'full') { failed++; }
+      return !!took;
+    });
+    if (applied) { PerkTriggers.after(ability, actor, alive, context); }
+    context.spell = priorSpell; context.spellCastId = priorCastId;
+    if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context); }
+    context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
+    return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
+      actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
+  }
+  private static resolve({ landed, first, whole, targetId, expressions, context, actor, split }: {
+    landed: Effect[]; first: Fighter[] | undefined; whole: boolean; targetId: string; expressions: Expressions;
+    context: EffectContext; actor: Fighter | undefined; split: boolean;
+  }, strike: (effect: Effect, target: Fighter) => boolean) {
+    const burst = Volley.burst(landed, context.aim?.area);
+    if (burst && actor) { return Volley.explode(burst, actor, context, strike); }
+    HitDicePool.reserve(landed, context);
     for (const [i, effect] of landed.entries()) {
       // The first falls on whom it was found to: but a chain is thrown for again as it leaps, one turned back falls on
       // another, and a cloud on whoever it was laid over.
@@ -160,23 +183,12 @@ export class AbilityUse {
       let success = !targets.length && AbilityUse.aimless.has(effect.kind);
       if (success) { Effects.apply(effect, actor!, 0, context); }
       for (const target of AbilityUse.struck(effect, targets, expressions, context)) {
-        if (!SpellTurning.admitted(ability, target, context, blocked)) { continue; }
-        touched.add(target.id);
-        const took = !Wounds.none(effect, target, context.events) && AbilityUse.effectOn(effect, target, {
-          expressions, context, resisted: resisted.has(target.id), ability: Metamagic.original(ability.id) });
-        if (took) { success = true; applied++; }
-        if (took !== 'full') { failed++; }
+        if (strike(effect, target)) { success = true; }
       }
       // What follows a blow that missed is not done, unless it is a blow of the body's own (a bite after the blade:
       // the SRD's full attack, each blow its own roll).
       if (!success && !split && !SaveOutcome.independent(effect, landed[i + 1])) { break; }
     }
-    if (applied) { PerkTriggers.after(ability, actor, alive, context); }
-    context.spell = priorSpell; context.spellCastId = priorCastId;
-    if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context); }
-    context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
-    return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
-      actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
   }
   private static resisted(options: { ability: ArenaAbility; effects: Effect[]; targetId: string;
     expressions: Expressions; context: EffectContext; area: boolean }): Set<string> {
@@ -194,28 +206,17 @@ export class AbilityUse {
   }
   // Whom an effect strikes, of those it falls on: as many as the Hit Dice thrown for it hold, each once; or a volley's.
   private static struck(effect: Effect, targets: Fighter[], expressions: Expressions, context: EffectContext) {
-    const held = HitDicePool.roll(effect, targets, context);
-    return Volley.of(effect) && context.actor ? AbilityUse.volley(effect, held, expressions, context) : held;
-  }
-  // Whom a volley lands on (Volley), each of its blows as it is about to be dealt: the chosen foe until it falls and
-  // then the next standing, read one blow at a time, after the last landed.
-  private static *volley(effect: Effect, targets: Fighter[], expressions: Expressions, context: EffectContext) {
-    for (const aimed of targets) {
-      const blows = expressions.amount(effect.count!, Effects.context(context.actor!, context.castingLevel));
-      for (let n = 0; n < blows; n++) {
-        if (effect.target === 'self' && aimed.hp <= 0) { return; }
-        const target = Volley.next(aimed, context.fighters);
-        if (!target) { return; }
-        yield target;
-      }
-    }
+    const held = context.aim?.caught ? targets : HitDicePool.roll(effect, targets, context);
+    return Volley.of(effect) && context.actor ? Volley.targets(effect, held, expressions, context) : held;
   }
   // A blow aimed at one enemy who is guarded strikes the guard instead, while the guard stands and can act: who, if
   // anyone, stands in its way. What cannot touch the guard goes by them (a ray that harms the dead alone, past a living
   // guard, to the corpse behind).
   static guard(ability: ArenaAbility, actor: Fighter, targetId: string, fighters: readonly Fighter[]):
     Fighter | undefined {
-    const target = ability.effects.some(e => e.target === 'enemy' && !e.group) ? fighters.find(f => f.id === targetId) : undefined;
+    if (Volley.burst(ability.effects, ability.area)) { return; }
+    const target = ability.effects.some(e => e.target === 'enemy' && !e.group)
+      ? fighters.find(f => f.id === targetId) : undefined;
     if (!target || target.team === actor.team) { return undefined; }
     return target.statuses.filter(s => s.by && Conditions.of(s.id)?.guard)
       .map(s => fighters.find(f => f.id === s.by))

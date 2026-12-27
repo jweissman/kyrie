@@ -13,7 +13,7 @@ import { Perks } from './rules/perks';
 import type { Condition, HookKey } from './rules/catalog-schema';
 import type { Fighter } from './model';
 import type { EffectContext } from './effect-context';
-export type { EffectContext } from './effect-context';
+export type { EffectContext };
 import { Fighting, type Combatant } from './rules/fighting'; import { Targeting } from './rules/targeting';
 import { ModifierSet, type Dice, type Modifiers } from './rules/modifiers';
 import { KindDefenses, type Hit } from './kind-defenses';
@@ -83,7 +83,7 @@ export class Effects {
   }
   static validate(effect: Effect, abilities: string[]) {
     if (!['attack', 'damage', 'heal', 'drain', 'enervate', 'revive', 'defend', 'flee', 'apply', 'remove', 'kill', 'gain',
-      'learn', 'summon', 'travel', 'random', 'cycle', 'cast', 'try'].includes(effect.kind)) { throw new Error('Unknown typed effect'); }
+      'learn', 'summon', 'dismiss', 'travel', 'random', 'cycle', 'cast', 'try'].includes(effect.kind)) { throw new Error('Unknown typed effect'); }
     if (effect.kind === 'random' || effect.kind === 'cycle') { effect.effects.forEach(e => Effects.validate(e, abilities)); }
     if (!['enemy', 'ally', 'self', 'dead ally', 'enemies', 'allies', 'party', 'all', 'random enemy', 'random enemies', 'it',
       'creature', 'here'].includes(effect.target)) { throw new Error('Unknown effect target'); }
@@ -366,11 +366,11 @@ export class Effects {
       }
       case 'gain': Effects.gain(effect, target, rolled, context); break;
       case 'learn': Effects.learn(effect, target, context); break;
-      case 'summon': {
+      case 'dismiss': Summoning.dismiss(target, context); break;
+      case 'summon':
         if (!actor) { throw new Error('Summoning requires a creature actor'); }
         Summoning.call(effect, actor, context);
         break;
-      }
       case 'travel': context.location = effect.location; Effects.detail(context, target, { type: 'travel', detail: effect.location }); break;
     }
   }
