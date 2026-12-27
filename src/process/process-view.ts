@@ -60,12 +60,15 @@ export interface ProcessWaits {
   // Where what is to be handed to whoever it is toward is said to be had, while the company has none of it.
   readonly fetched: readonly string[];
   // Whether it is short of coin, now or by the day it ends on; and that day, where only a day ends it.
-  readonly coin: boolean; readonly due?: ProcessDue;
+  // short: whether more coin than is in the purse is what it wants; never one that waits on the coin's being paid over.
+  readonly coin: boolean; readonly short: boolean; readonly due?: ProcessDue;
   // The watch before which nothing can end it, where all that would wants what only that hour brings (ProcessDays).
   readonly opens?: number;
   // The watch at which time alone brings its end, or an act for it that could be done here but for the hour
   // (ProcessAhead).
   readonly comes?: number;
+  // The watch, within the next day, at which time alone takes it from the company (someone called for, or carried off).
+  readonly lapses?: number;
 }
 // Something open in a situation it is part of: the situation's record, the incident and its words, whether it is of
 // the situation's core, and who or what it is of.

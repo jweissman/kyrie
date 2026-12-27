@@ -8,6 +8,7 @@ import { GlanceSituation } from './glance-situation';
 import type { Promoted } from './glance-types';
 import { HeldActs, type Held } from './held-acts';
 import { HeldLead } from './held-lead';
+import { Laden } from './laden';
 import { LedUnchosen } from './led-unchosen';
 import { LedWords } from './led-words';
 import { PlayerFrame } from './player-frame';
@@ -33,6 +34,8 @@ export class GlanceLeads {
     'aimed', 'emptied', 'otherwise', 'asked', 'past',
     // For what: the aim or the talk each is for; the aim to take up, folded into its act or beside the rest.
     'undertaken', 'weighed', 'folded', 'pulled',
+    // And what the company carries that someone in the town would buy, before it goes from there.
+    'laden',
     // How they are said, and which of them on this page, in this order.
     'worded', 'mapped', 'readied');
   static of(page: GlancePage): Leads {
@@ -86,6 +89,9 @@ export class GlanceLeads {
   // That aim among the acts, where its weight puts it (HeldActs.with).
   static pulled(leads: Leads, { screen }: GlancePage): Leads {
     return { ...leads, acts: HeldActs.with(leads, screen) };
+  }
+  static laden(leads: Leads, page: GlancePage): Leads {
+    return { ...leads, acts: Laden.led(leads.acts, page.rows.led, page.reading.needs.sale, page) };
   }
   static worded(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: LedWords.with(page, leads.acts) };

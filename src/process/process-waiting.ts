@@ -1,4 +1,5 @@
-import { type Objective, type Wanted, type Way, EntityIndex, KyrObjectives, ModuleWriter } from 'kyr-lang';
+import { type Objective, type Wanted, type Way, Bearing, EntityIndex, KyrObjectives, ModuleWriter, QueryIndex }
+  from 'kyr-lang';
 import { ProcessActs } from './process-acts';
 import { ProcessAhead } from './process-ahead';
 import { ProcessBars } from './process-bars';
@@ -104,6 +105,12 @@ export class ProcessWaiting implements ProcessWaits {
       .some(p => ProcessNeeds.reads(p).some(c => c.name === 'quantity' && c.args[1] === 'gold'))
       || (this.due?.coin !== undefined && this.purse() < this.due.coin));
   }
+  // To be over, it wants the purse to come to more: "You owe forty, and have thirty", never "You have the forty".
+  get short(): boolean {
+    return this.once('short', () => (this.due?.coin !== undefined && this.purse() < this.due.coin)
+      || Bearing.asked(this.of.when, 'down', name => QueryIndex.of(this.at.module, name))
+        .some(c => c.name === 'quantity' && c.args[1] === 'gold' && c.way === 'up'));
+  }
   private purse(): number {
     const w = this.at.world;
     return w.measures('quantity') ? w.number(ModuleWriter.call('quantity', this.player, 'gold')) : 0;
@@ -113,4 +120,7 @@ export class ProcessWaiting implements ProcessWaits {
   }
   get opens(): number | undefined { return this.once('opens', () => ProcessDays.of(this.at, this.of)); }
   get comes(): number | undefined { return this.once('comes', () => ProcessAhead.of(this.at, this.of)); }
+  get lapses(): number | undefined {
+    return this.once('lapses', () => this.comes === undefined ? ProcessAhead.lost(this.at, this.of) : undefined);
+  }
 }

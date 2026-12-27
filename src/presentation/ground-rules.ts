@@ -137,7 +137,8 @@ export class GroundRules {
         op?.id === 'change_thing' ? 'coin' : name ?? 'it'}, yours for the taking` };
     }
     if (whys.includes('spoils')) {
-      return { source: 'inference', signal: 'inferred', said: `${name ?? 'they'} would buy what you carry` };
+      return { source: 'inference', signal: 'inferred', said: `${name ?? (c.exit || c.choice.startsWith('travel:')
+        ? 'someone there' : 'they')} would buy what you carry` };
     }
     if (whys.includes('means')) {
       return { source: 'perception', signal: 'inferred', said: `${name ?? 'they'} would teach, for coin` };

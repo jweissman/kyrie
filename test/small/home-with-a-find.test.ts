@@ -1,0 +1,117 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { HonestPlayer } from '../support/honest-player';
+import type { CreatureStore } from '../../src/creature-store';
+import { RowDepth } from '../../src/frame/row-depth';
+
+// A company home with a find worth coin is led to whoever in the town would buy it (OR-12210): a row beside the others,
+// said by what the thing is and what it would bring, in a deal's green, and gold only where the aim followed is short
+// of coin. Kite's warrior had carried an aquamarine worth a hundred and twenty-five coin past its buyer four
+// times over, ten coin in her purse (test/town-return).
+const hythe = (...facts: string[]) => `
+  Place hythe "Hythe" is settlement. Place green "the green" is room within hythe outdoors.
+  Place shop "Mabel's shop" is room within hythe indoors. Place inn "the Bell" is room within hythe indoors.
+  Place den "the den" is region outdoors. Place mill "the old mill" is region outdoors.
+  Passage shop_door "the shop door" is door between green and shop.
+  Passage inn_door "the inn door" is door between green and inn.
+  Place mine "the mine" is room within hythe underground 1 down.
+  Passage adit "the adit" is path between green and mine.
+  Passage track "the track" is path between green and den taking 20 minutes.
+  Passage road "the road" is road between green and mill taking 60 minutes.
+  Person mabel "Mabel" at shop { Role "a jeweller". Ancestry human. Peaceable. Pronouns she. }
+  Person hob "Hob" at inn { Role "innkeeper". Ancestry human. Peaceable. Pronouns he. }
+  Topic loan with hob "Pay Hob the thirty coin" when quantity(party, gold) >= 30 and not paid(party) once {
+    Says "'That is that,' says Hob.". On discuss { Assert paid(party). Decrease quantity(party, gold) by 30. } }
+  Relation paid(group). Relation drowned(entity). Relation raised(group).
+  Initially Assert buysValuables(mabel). Initially Set quantity(mabel, gold) to 500.
+  Item gem is aquamarine at den.
+  Company party "You" of 2 at den. Initially Set quantity(party, gold) to 10.
+  Objective far when not been(party, mill) toward mill "Go to {mill}.".
+  Objective down when not been(party, mine) toward mine "Go down {mine}.".
+  Objective word when not raised(party) toward inn "Have a word at {inn}.".
+  ${facts.join('\n  ')}
+  Goal false.`;
+const start = (...facts: string[]) => Tiny.start(hythe(...facts), { horizon: ['services', 'inhabitants', 'people'],
+  party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) });
+// Home on the green, the gem in the pack.
+const home = async (aim: string | undefined, ...facts: string[]) => {
+  const t = await start(...facts);
+  await t.play('^Take|^Pick up|^Collect', '^To the green|^To Hythe|^Enter Hythe');
+  expect(t.where()).toBe('t__green');
+  return t.follow(aim);
+};
+const four = (t: Tiny) => t.glance.acts.map(a => `${a.continues ? '*' : ''}${a.label}`);
+const sale = (t: Tiny) => t.glance.acts.find(a => /to sell|Talk to Mabel/.test(a.label));
+const purse = (t: Tiny) => t.journey.measure('quantity', 'party', 'gold');
+
+describe('a company home with a find worth coin', () => {
+  it('is led to its buyer before it leaves the town, by what the thing is and what it brings, and in green', async () => {
+    const t = await home('far');
+    expect(four(t).slice(0, 2)).toEqual(["To Mabel's shop, to sell the aquamarine", '*To the old mill']);
+    expect([sale(t)!.note, sale(t)!.aspects[0]]).toEqual(['125 coin', 'payoff']);
+    // By the page alone: there, sold, and on to the mill with the coin.
+    const h = new HonestPlayer(t.session), been: string[] = [];
+    for (let i = 0; i < 8 && been.at(-1) !== 't__mill'; i++) { expect(await h.step()).toBe(true); been.push(t.where()!); }
+    expect(been).toEqual(['t__shop', 't__shop', 't__green', 't__mill']);
+    expect(purse(t)).toBe(135);
+  });
+  it('says what is to be sold where the row is too narrow for the place too', () => {
+    const row = "To Letice's jewel-shop, to sell the sack of grave-goods";
+    expect([RowDepth.intent(row, RowDepth.desk), RowDepth.intent(row)]).toEqual([row, 'To sell the sack of grave-goods']);
+  });
+  it('is led to its buyer before it goes down under the town, whose ground that is', async () => {
+    expect(four(await home('down')).slice(0, 2)).toEqual(["To Mabel's shop, to sell the aquamarine", '*Down to the mine']);
+  });
+  it('is led there beside a step the aim has in the town, and with none followed', async () => {
+    expect(four(await home('word'))).toEqual(['*To the Bell', 'Down to the mine', "To Mabel's shop, to sell the aquamarine"]);
+    const t = await home(undefined);
+    expect(sale(t)?.aspects[0]).toBe('payoff');
+    expect(t.gold).toEqual([]);
+  });
+  it('has the sale in gold where the aim is short of coin, and none of it once the coin is there', async () => {
+    const owed = 'Objective short when not paid(party) and quantity(party, gold) < 30 toward inn "You owe thirty at {inn}.".'
+      + ' Objective ready when not paid(party) and quantity(party, gold) >= 30 toward inn "Pay the thirty at {inn}.".';
+    const t = await home('short', owed);
+    expect(four(t)[0]).toBe("*To Mabel's shop, to sell the aquamarine");
+    t.journey.coin(40);
+    expect(sale(t.follow('ready'))).toBeUndefined();
+    expect(four(t)[0]).toBe('*To the Bell');
+  });
+});
+describe('a sale is not led', () => {
+  const none = async (t: Tiny) => { expect(sale(t)).toBeUndefined(); };
+  // One of the company brought to so many hit points, and slain or not.
+  const brought = (t: Tiny, n: number, hp: number, slain = false): Tiny => {
+    const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
+    const lease = store.acquire([...t.campaign.readout.partyIds]), { state } = lease.creatures[n]!;
+    try {
+      state.hp = hp;
+      if (slain) { state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' }); }
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    t.campaign.refreshProjection();
+    return t.look();
+  };
+  it('to the hurt, or with one of the company down, as it is with one dead', async () => {
+    await none(brought(await home('far'), 0, 2));
+    await none(brought(await home('far'), 1, 0));
+    expect(sale(brought(await home('far'), 1, 0, true))).toBeDefined();
+  });
+  it('before an aim that the day would take', async () => {
+    // The tide takes the boy at that watch, and Hob could be sent for him before it: today, or ten days on.
+    const tide = (watch: number) => `Entity boy: entity "the boy".
+      Rule tide when watch(clock) >= ${watch} and not drowned(boy) { Assert drowned(boy). }
+      Topic sent with hob "Send Hob for the boy" when not raised(party) once {
+        Says "'I'll go,' says Hob.". On discuss { Assert raised(party). } }
+      Objective save when not drowned(boy) and not raised(party) toward mill "The boy is at {mill}, and the tide due.".`;
+    const now = (await home('far')).journey.measure('watch', 'clock');
+    await none(await home('save', tide(now + 12)));
+    expect(sale(await home('save', tide(now + 1440)))).toBeDefined();
+  });
+  it('of what an aim held asks after, nor of somebody\'s own, nor to one who has not the coin or will not deal', async () => {
+    await none(await home('far', 'Objective back when carries(party, gem) and not raised(party) toward hob "Give {hob} the stone.".'));
+    await none(await home('far', 'Initially Assert owns(hob, gem).'));
+    await none(await home('far', 'Initially Set quantity(mabel, gold) to 100.'));
+    await none(await home('far', 'Initially Assert refusesService(mabel, party).'));
+  });
+});

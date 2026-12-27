@@ -11,6 +11,7 @@ import { AimMeanwhile } from './aim-meanwhile';
 import { AimStandoff } from './aim-standoff';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
+import { Laden } from './laden';
 import { CompanyLight } from './company-light';
 import { CompanyLodging } from './company-lodging';
 import type { Promoted } from './glance-types';
@@ -108,4 +109,6 @@ export class AimNeeds {
   // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
   // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).
   static waits(c: AimCase): Answer | undefined { return AimWaits.led(c.campaign, c.at); }
+  // Short of coin, the way to whoever would buy what the company carries (Laden).
+  static laden(c: AimCase): Answer | undefined { return Laden.step(c); }
 }

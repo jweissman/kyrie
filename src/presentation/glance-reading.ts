@@ -19,6 +19,7 @@ import type { GlancePage } from './glance-page';
 import { Guarded } from './guarded';
 import { Home } from './home';
 import { Knowing } from './knowing';
+import { Laden } from './laden';
 import { Leaves } from './leaves';
 import { Perception } from './perception';
 import { PlayerFrame } from './player-frame';
@@ -46,7 +47,7 @@ export class GlanceReading {
     const aims = this.aims(page, light.sellers);
     return { ...this.done(page, frame.rows), ...this.offered(page, { rows: frame.rows, schema, args }),
       ...this.seen(page), ...this.about(page, aims), ...WaysLed.of(page, aims), ...this.back(page), here,
-      needs: { ...this.needs(page, { schema, args }), ...light } };
+      needs: { ...this.needs(page, { schema, args }, aims.named), ...light } };
   }
   // What the aims are about: the one followed, those held beside it, and what of the places here has nothing more for
   // the company.
@@ -103,13 +104,15 @@ export class GlanceReading {
       ?? (came && page.screen.exits.find(e => e.destination.id === came)?.destination.id);
     return back ? { back } : {};
   }
-  private static needs({ campaign, screen }: GlancePage, { schema, args }: Pick<Offered, 'schema' | 'args'>) {
+  private static needs({ campaign, screen }: GlancePage, { schema, args }: Pick<Offered, 'schema' | 'args'>,
+    named: ReadonlySet<string>) {
     const { expedition: e, party } = screen, night = e.daylight === 'night', weary = !!e.weary;
     const emptied = EmptyBelow.until(PlayerRevision.of(campaign), screen, schema);
     const hurt = AimAside.hurt(campaign, screen);
     const needed = hurt.size > 0 || emptied === 'bed' || party.some(CompanyLodging.grown);
+    const sale = Laden.of({ campaign, screen }, { named, hurt: hurt.size > 0 });
     return { hungry: e.hungry, rations: screen.purse.rations, weary, hurt, abed: night || weary || needed,
-      ...emptied ? { emptied } : {}, night, settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
+      ...emptied ? { emptied } : {}, ...sale ? { sale } : {}, night, settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
       open: screen.exits.some(x => !!x.bearing), alone: party.length === 1,
       ...CompanyLodging.needs(campaign, screen, { schema, args, needed }), ...CompanyLodging.cold(campaign) };
   }

@@ -3,7 +3,7 @@ import { ThreatBearing } from './threat-bearing'; import { Attending } from './a
 import type { Choice } from './choice-list';
 import { AimRoute } from './aim-route';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
-import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations';
+import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden';
 import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
 import { WalkRows } from './walk-rows';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
@@ -75,7 +75,8 @@ export interface Reading {
     // Where in the settlement a bed is to be had, a step from here, when there is none here (home: the company's own);
     // and for a hungry company, where it is fed, when nothing here feeds it (DailyNeeds).
     // cold: who lets a bed here, and has turned the company away for what it is.
-    bed?: string; home?: true; food?: string; cold?: string;
+    // sale: who in the town would buy what the company carries, and where (Laden).
+    bed?: string; home?: true; food?: string; cold?: string; sale?: Sale;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
     unlit?: Set<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).

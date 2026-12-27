@@ -74,11 +74,15 @@ export class VoiceContext {
   // speak"; Gilbert Thorne, his leg broken and gone along with the company, had said "Look after yourself" to it
   // (careful-reader-v3-8, #33, #38; impatient-presser-v3-4, P75, P76: OR-10875).
   private static free(campaign: CampaignView, actor: string, company: string): { going?: string; held?: string } {
-    const w = campaign.world, state = this.given(campaign, 'state', actor);
-    const bound = w.relates('captured') && w.related('captured').some(r => r.args[1] === actor)
-      || !!state && this.captive.has(state);
+    const bound = this.held(campaign, actor);
     return { ...this.holds(campaign, 'travelsWith', actor, company) || this.holds(campaign, 'following', actor, company)
       ? { going: 'with' } : {}, ...bound ? { held: 'bound' } : this.holds(campaign, 'hobbled', actor) ? { held: 'lame' } : {} };
+  }
+  // Whether somebody holds them: a captive, by their state or by who took them.
+  static held(campaign: CampaignView, actor: string): boolean {
+    const w = campaign.world, state = this.given(campaign, 'state', actor);
+    return w.relates('captured') && w.related('captured').some(r => r.args[1] === actor)
+      || !!state && this.captive.has(state);
   }
   private static readonly captive: ReadonlySet<string> = new Set(['penned', 'chained', 'bound', 'tied', 'captive',
     'shackled', 'caged']);

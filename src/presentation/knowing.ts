@@ -4,6 +4,7 @@ import type { ItemCatalog } from '../item-catalog';
 import { ItemKnown } from './item-known';
 import { Beliefs } from '../narrative/beliefs';
 import { Valuable } from '../narrative/valuable';
+import { Processes } from '../process';
 import type { CampaignView } from '../campaign-view';
 import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, WorldReceipts, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
@@ -210,6 +211,38 @@ export class Knowing {
       && w.number(call('quantity', who!, goods)) >= 1 && w.number(call('goodsPrice', who!, goods)) <= purse
       && !(w.relates('refusesService') && w.test(call('refusesService', who!, company))))
       .flatMap(r => w.one('at', r.args[0]!) ?? []));
+  }
+  // What the company carries, its own, on nobody and in nobody's hand, that someone awake to deal would buy with the
+  // coin they have, by the rules' own terms (belongings.kyr's sell and sell_valuable: Deals.schemas): for the price
+  // they have named for such a thing (named), else, of a treasure, a dealer in valuables' half of its worth.
+  static sales(campaign: CampaignView): { item: string; kind: string; buyer: string; coin: number; named: boolean }[] {
+    const w = campaign.world, company = campaign.playerActor ?? 'party';
+    if (!w.relates('ownedItem') || !w.relates('buysValuables') || !w.measures('pays')) { return []; }
+    const packed = w.relatedTo('memberOf', company).filter(m => this.so(w, 'awake', m.args[0]!))
+      .flatMap(m => w.relatedTo('ownedItem', m.args[0]!)).map(r => r.args[0]!).filter(i => !this.worn(campaign, i)
+        && !this.theirs(w, i, company))
+      .flatMap(item => { const kind = this.kindIn(w, item); return kind ? [{ item, kind }] : []; });
+    if (!packed.length) { return []; }
+    const dealers = new Set(w.related('buysValuables').map(r => r.args[0]!)), kinds = new Set(packed.map(p => p.kind));
+    const named = w.measured('pays').filter(m => m.value >= 1 && kinds.has(m.call.args[1]!)).map(m => m.call.args[0]!);
+    const buyers = [...new Set([...dealers, ...named])].filter(who => this.so(w, 'able', who)
+      && !this.so(w, 'refusesService', who, company));
+    return packed.flatMap(({ item, kind }) => buyers.flatMap(buyer => {
+      const price = this.much(w, 'pays', buyer, kind), coin = price >= 1 ? price
+        : dealers.has(buyer) && this.so(w, 'valuable', kind) ? this.much(w, 'dealerPays', kind) : 0;
+      return coin >= 1 && this.much(w, 'quantity', buyer, 'gold') >= coin && !this.so(w, 'wontBuy', buyer, item)
+        ? [{ item, kind, buyer, coin, named: price >= 1 }] : [];
+    }));
+  }
+  // Whether somebody goes along to be taken home (Processes.homes).
+  static escorts(campaign: CampaignView): boolean {
+    return Processes.homes(campaign.world, campaign.playerActor ?? 'party').length > 0;
+  }
+  private static so(w: World, relation: string, ...args: string[]): boolean {
+    return w.relates(relation) && w.test(ModuleWriter.call(relation, ...args));
+  }
+  private static much(w: World, name: string, ...args: string[]): number {
+    return w.measures(name) ? w.number(ModuleWriter.call(name, ...args)) : 0;
   }
   // Whether a thing lies loose where the company stands, to be gathered up with the rest of what lies there (the
   // rules' loose: seen, no one's, not for sale, not in an unfriendly keeper's lair; OR-1870's pile).

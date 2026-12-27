@@ -22,11 +22,12 @@ export class ClockAhead {
   private static readonly clock = ['watch', 'hour', 'day'];
   // The first watch from now at which one of these holds; none where none comes to within the days read. turned: the
   // parts of them that time is to turn, where the rest is so already.
-  static first(source: ProcessSource, wants: readonly Predicate[], turned = wants): number | undefined {
+  static first(source: ProcessSource, wants: readonly Predicate[], turned = wants, days = this.days):
+    number | undefined {
     const { module, world } = source, { rules, clocked } = this.turning(source, turned);
     if (!clocked) { return undefined; }
     const now = world.number(ModuleWriter.call('watch', 'clock')), night = this.night(world, now);
-    const last = now + this.days * 24 * this.hour;
+    const last = now + days * 24 * this.hour;
     let ahead = world;
     for (let at = (Math.floor(now / this.hour) + 1) * this.hour; at <= last; at += this.hour) {
       ahead = this.passed(ahead.apply(this.set(module, at, night)), rules);

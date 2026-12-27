@@ -2,26 +2,29 @@ import { CompanyLodging } from './company-lodging';
 import type { Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import type { Why } from './glance-types';
+import { Laden, type Sale } from './laden';
 
 // The day's needs met where they arise (DR-415; OR-11311: the owner on 25 December, "it's still not obvious how to eat
 // or rest"). A company hungry or worn had been told so, and no row of the page said food nor a bed: the way to the
 // shrine stood among the ways with a bed for its reason and none in its words, and a store that sold rations was
 // "Talk to Levan". So where food is to be had is read beside where a bed is (CompanyLodging.needs), a row that meets
 // the need is owed a place among the four while the need is real (Obligations' need), and its label says what for.
-// want: what a way or a talk is led for, for its label; home: a bed of the company's own.
-export type Want = 'bed' | 'food' | 'board' | 'home';
-interface Needs { hungry: boolean; weary: boolean; bed?: string; food?: string; home?: true }
+// want: what a way or a talk is led for, for its label; home: a bed of the company's own; sale: no need, but
+// said in the same way, whoever would buy what the company carries (Laden).
+export type Want = 'bed' | 'food' | 'board' | 'home' | 'sale';
+interface Needs { hungry: boolean; weary: boolean; bed?: string; food?: string; home?: true; sale?: Sale }
 export class DailyNeeds {
-  private static readonly words: Record<Want, string> = { bed: 'a bed', food: 'food', board: 'a bed and supper',
+  private static readonly words: Record<Exclude<Want, 'sale'>, string> = { bed: 'a bed', food: 'food', board: 'a bed and supper',
     home: 'your own bed' };
   // What the way to a place is worth for them, and the words of it.
-  static whys(place: string, needs: Pick<Needs, 'bed' | 'food'>): Why[] {
-    return [...place === needs.bed ? ['night' as const] : [], ...place === needs.food ? ['hungry' as const] : []];
+  static whys(place: string, needs: Pick<Needs, 'bed' | 'food' | 'sale'>): Why[] {
+    return [...place === needs.bed ? ['night' as const] : [], ...place === needs.food ? ['hungry' as const] : [],
+      ...place === needs.sale?.at ? ['spoils' as const] : []];
   }
-  static notes(place: string, needs: Parameters<typeof CompanyLodging.toBed>[0] & { bed?: string }):
-    { night: string; hungry: string } {
-    const night = CompanyLodging.toBed(needs);
-    return { night, hungry: place === needs.bed ? night : 'you are hungry' };
+  static notes(place: string, needs: Parameters<typeof CompanyLodging.toBed>[0] & Pick<Needs, 'bed' | 'sale'>):
+    Partial<Record<Why, string>> {
+    const night = CompanyLodging.toBed(needs), coin = place === needs.sale?.at && Laden.said(needs.sale);
+    return { night, hungry: place === needs.bed ? night : 'you are hungry', ...coin ? { spoils: coin, advance: coin } : {} };
   }
   // Whether a row led for a need meets one that is real (hungry, or weary), or is the company's own bed, in its own
   // room: owed a place among the four (Obligations), and never for the night alone, which is no want.
@@ -32,9 +35,14 @@ export class DailyNeeds {
   static wanted(c: Candidate, needs: Needs & Parameters<typeof CompanyLodging.toBed>[0], purpose: readonly Why[]):
     Candidate {
     const bed = c.whys.includes('night'), food = c.whys.includes('hungry'), own = c.does === 'sleep_own_room';
+    const { sale } = needs, way = ['way', 'travel'].includes(c.kind);
+    // One the aim goes by for something else keeps its own words.
+    if (sale && way && !bed && !food && c.whys.includes('spoils') && (sale.short || !c.whys.some(w => purpose.includes(w)))) {
+      return { ...c, want: 'sale', label: Laden.label(c.label, sale) };
+    }
     if (!own && !bed && !food && !c.whys.includes('exposed')) { return c; }
     const real = needs.hungry || needs.weary, need = real || own ? { need: true as const } : {};
-    const talk = c.kind === 'talk', goes = ['way', 'travel'].includes(c.kind) && (real || !c.whys.some(w => purpose.includes(w)));
+    const talk = c.kind === 'talk', goes = way && (real || !c.whys.some(w => purpose.includes(w)));
     if (!(bed || food) || !(talk || goes)) { return { ...c, ...need }; }
     const want = !bed ? 'food' : needs.home && !talk ? 'home' : needs.hungry ? 'board' : 'bed';
     if (talk) { return { ...c, want, ...need }; }
@@ -48,14 +56,15 @@ export class DailyNeeds {
   static asked(c: Candidate): { label: string; want?: Want } {
     const { night, hungry, hurt } = c.leaves ?? {}, met = !!c.for && (c.for === night || c.for === hungry);
     if (!c.want || (c.kind === 'talk' && !met && !(c.need && c.for !== hurt))) { return { label: c.label }; }
-    return { want: c.want, label: c.kind === 'talk' ? `${c.label} about ${this.words[c.want]}` : c.label };
+    return { want: c.want, label: c.kind === 'talk' && c.want !== 'sale' ? `${c.label} about ${this.words[c.want]}` : c.label };
   }
   // The label's need, to be kept where the label is made shorter (RowDepth): what it is led for, and the rest of it.
   static parted(title: string): { head: string; tail: string; alone: string } | undefined {
     const m = this.tail.exec(title);
-    return m ? { head: m[1]!, tail: m[2]!, alone: m[3] ? `Go for ${m[3]}` : `Ask about ${m[4]!}` } : undefined;
+    return m ? { head: m[1]!, tail: m[2]!, alone: m[3] ? `Go for ${m[3]}`
+      : m[4] ? `Ask about ${m[4]}` : `To sell ${m[5]!}` } : undefined;
   }
-  private static readonly tail = (all => new RegExp(`^(.+?)(, for (${all})| about (${all}))$`))(
+  private static readonly tail = (all => new RegExp(`^(.+?)(, for (${all})| about (${all})|, to sell (.+))$`))(
     Object.values(DailyNeeds.words).join('|'));
   // The journey back to the town, where nothing nearer feeds the company (Itineraries.bed lays it).
   static journey(screen: Screen, needs: Needs): Candidate[] {

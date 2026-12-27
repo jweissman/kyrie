@@ -140,19 +140,17 @@ Feature: Markets and prices
       who buys it
     When: M22-beta, World
 
-  @OR-12210 @P2 @requirement
-  Scenario: Treasure carried home is led to someone who buys it, though no debt asks for the coin
-    Wanted: A company that comes home with something a dealer in that town pays for is led to the dealer, and hears
-      there what it would fetch. Only the debt's aims do so now ("What you have found would fetch coin", owing_laden in
-      data/origins/debt/origin.kyr); any other life carries its finds past the counter | lives led by the page alone,
-      26 December (doc/architecture/mission-22/beta/2026-12-26-worth-saving-for.md): kite's warrior had an aquamarine
-      worth 125 from the first outing to the fourth homecoming, day 5, with 10 to 34 coin, two rooms of the town buying
-      such things; thorn's warrior a garnet worth 30 from the second to the fourth; s7's warrior a necklace and an amethyst
-      worth 69 from the second to the fourth, its purse falling from 49 to 10
-    How: acceptance: the same three lives sell what they carry by the homecoming after they find it, held headlessly; no
-      aim made up by the engine (DR-467), so the word comes from a person who would buy, or from an aim an author wrote
-    Status: open (26 Dec, savings-1226)
-    When: M22-gamma, World
+  @OR-12210 @P2
+  Scenario: A find worth coin, brought home, is led to whoever buys it, though no debt asks for the coin
+    Spec: test/small/home-with-a-find.test.ts
+    In: a company home with a find worth coin
+    Test: is led to its buyer before it leaves the town, by what the thing is and what it brings, and in green
+    Status: closed (26 Dec, savings-1226: kite's warrior had carried an aquamarine worth 125 past its buyer four times,
+      10 coin in her purse). One rule of the engine's (Laden) adds the row to the four, "To Falkor's herb-shop, to sell
+      the aquamarine", 125 coin: in a deal's green, before the gold where the gold leaves the town, and gold only where
+      the aim followed is short of coin. Not to the hurt, nor with somebody to be taken home or freed, nor before an aim
+      the day would take. Kite's life itself is held in test/town-return; the other nine lives read are in
+      doc/architecture/mission-22/beta/2026-12-26-worth-saving-for.md
 
   @OR-12211 @P3 @requirement
   Scenario: A thing coin can open is told before the purse holds its price

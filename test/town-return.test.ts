@@ -5,6 +5,9 @@ import type { CreatureStore } from '../src/creature-store';
 import type { PlaySession } from '../src/session/play-session';
 import { Pursuit } from '../src/session/pursuit';
 import { Played } from './support/played';
+import { HonestPlayer } from './support/honest-player';
+import { PlayTool } from '../src/cli/play-tool';
+import { StockOpenings } from '../src/world/stock-openings';
 
 // Back in town with what was won, the page leads with what it can be put to: someone here who buys a treasure the
 // company carries, someone who teaches what it has earned and can pay for (a company back from a site was shown
@@ -31,6 +34,33 @@ describe('back in town with what was won', () => {
   it('leads with whoever buys a treasure the company carries, and what it fetches', async () => {
     expect((await Back.at('region__s1_shop', { rings: true }))[0]).toBe('spoils: Talk to Falkor — sell a cord of grave rings, 7 coin');
   }, 120000);
+  // Kite's warrior takes an aquamarine out of the spring-head on her first day, and a dealer of her first town gives a
+  // hundred and twenty-five coin for it. Following the page she had come home with it four times and gone out with it
+  // four times, ten coin in her purse, for nothing led to the counter. The rule by itself: test/small/home-with-a-find.
+  it('leads to whoever buys a find brought home, before the company leaves the town again (OR-12210)', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'kite', '--as', 'human/warrior/Wenna',
+      '--opening', StockOpenings.none, '--origin', 'wanderer']));
+    const c = journey.session.campaign, h = new HonestPlayer(journey.session), led: string[] = [];
+    h.perks = true;
+    const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
+    const gem = () => c.world.relatedTo('memberOf', 'party').some(m => c.world.relatedTo('ownedItem', m.args[0]!)
+      .some(r => c.world.one('itemKind', r.args[0]!) === 'aquamarine'));
+    const inTown = () => h.glanced.screen.path.some(p => p.kind === 'settlement');
+    let homes = 0, sold: { homes: number; coin: number } | undefined;
+    for (let i = 0; i < 60 && !sold; i++) {
+      const [had, was, purse] = [gem(), inTown(), coin()], first = h.glanced.glance.acts[0];
+      if (had && was && first?.why === 'spoils') {
+        led.push(`${first.label} (${first.note})${first.continues ? ' gold' : ''}`);
+      }
+      expect(await h.step()).toBe(true);
+      if (had && !was && inTown()) { homes++; }
+      if (had && !gem()) { sold = { homes, coin: coin() - purse }; }
+    }
+    expect(sold).toEqual({ homes: 1, coin: 125 });
+    // Said by what it is and what it brings, and no aim of the company's, so never in gold.
+    expect(led.length).toBeGreaterThan(0);
+    for (const row of led) { expect(row).toMatch(/aquamarine.*125 coin\)$/); }
+  }, 300000);
   it('leads with a lesson the company has earned and can pay for, and not one it cannot', async () => {
     expect((await Back.at('region__s1_drill', { gold: 80, experience: 60 }))[0]).toBe('means: Talk to Randal — a lesson in Dirty Trick');
     expect((await Back.at('region__s1_drill', { gold: 5, experience: 60 })).some(a => a.startsWith('means'))).toBe(false);
