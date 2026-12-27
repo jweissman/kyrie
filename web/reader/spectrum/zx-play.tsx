@@ -20,6 +20,7 @@ import { RailMarks } from '../../../src/frame/rail-marks';
 import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
 import { ZxTold } from './zx-told';
+import { SceneTold } from '../../../src/frame/scene-told';
 import { WhereTold } from '../../../src/frame/where-told';
 import { TalkLines, type TalkLine } from '../../../src/frame/talk-lines';
 import type { Screen } from '../../../src/presentation/screen-types';
@@ -120,10 +121,7 @@ export class ZxPlay {
     const asked = frame.question?.armed?.said, opens = WhereTold.heading(frame.leaf);
     const told = [...opens ? ZxPlay.lines('heading', [opens]) : [], ...(frame.question?.told ?? [])
       .filter(p => p.kind !== 'asked' || p.text !== asked).flatMap(p => ZxPlay.part(p))];
-    // Come to for the first time, a place is all of it news, and is read from its own first line: what happened there as
-    // the company came had been brought into view, and what the place is and what to do in it left above the box's head
-    // (the overturned cart: returner-v3-1, P194; OR-12349).
-    return [...error, ...frame.leaf.glance?.arrival === 'first' ? ZxPlay.now(told) : told];
+    return [...error, ...SceneTold.fresh(frame.leaf.glance) ? ZxPlay.now(told) : told];
   }
   // Each line as said, marked where the engine's telling names it sure (ToldPart's sure: the Atlas's deep blue beside
   // it, OR-4915), never read from the words here.

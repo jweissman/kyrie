@@ -1,6 +1,7 @@
 import type { Exchange, ExchangeLine, Leaf } from '../presentation/narrator';
 import type { SceneSubject } from '../presentation/scene';
 import type { Screen } from '../presentation/screen-types';
+import type { Glance } from '../presentation/glance-types';
 import type { Focus } from '../session/focus';
 import { Illumination } from '../ui/illumination';
 import { Typography } from '../presentation/typography';
@@ -49,6 +50,13 @@ export type ToldPart =
 export interface ToldOf { screen: Screen; leaf: Leaf; subjects: readonly SceneSubject[]; bound?: unknown;
   travel?: unknown }
 export class SceneTold {
+  // Whether all that is told is news: a life's first page, or a place come to for the first time. It is read from its
+  // own first line, in every dress: what happened there as the company came had been brought into view, and what the
+  // place is and what to do in it left above the box's head (the overturned cart: returner-v3-1, P194; OR-12349), and
+  // a life's first page had opened partway down its story, at the aim.
+  static fresh(glance: Pick<Glance, 'arrival'> | undefined): boolean {
+    return glance?.arrival === 'first' || glance?.arrival === 'opening';
+  }
   // In the dark with nothing to see by, said with what a light costs and where it is had: a dark room had not said
   // that a light is cheap, nor where it is sold (the authors' AB-05).
   static readonly unlit = 'It is dark here. You have no light to see by. A torch or a candle is a coin at a chandler’s or a general store.';
