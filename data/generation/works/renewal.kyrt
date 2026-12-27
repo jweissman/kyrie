@@ -15,10 +15,12 @@
 // none will; refused, whatever moves in is told them. `told if wanted` is where the work holds a rich thing of its
 // makers' ({treasure}, of the kind {rich}, called {richname}), for which they then pay {price}, its worth; `next` is
 // each of the two works nearest ({next}, {nextwhere}), spoken of where the company has yet to see it ({open}), which
-// the telling makes known ({known}).
+// the telling makes known ({known}). Been to and come away from short of its far room, nobody at home had said a word
+// of it (OR-12185): the innkeeper reads it off the company, the first time in the country ({w}_short).
 --- region
   Relation emptied(place) private. Measure nightsEmpty(place) private. Relation cleared(place).
   Place elsewhere "somewhere else" is room.
+  Relation cameShort().
 --- work
   Person {comers} {!name} at elsewhere {
     Role "{role}, moved into {site} while it stood empty". Species {species}. Numbers {count}. Level {level}. Temperament territorial. Lair {lair}.
@@ -39,6 +41,7 @@
   Relation {w}_answered().
   Relation {w}_onward().
   Objective {w}_word when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() toward {hearer} by {town}_green "Bring {{hearer}} word of {{w}}.".
+  Rule {w}_short heard at {keeperat} when been(party, {w}) and not been(party, {far}) and at(party, {keeperat}) and at({keeper}, {keeperat}) and not cameShort() says "'{{w}}, by your boots,' says {{keeper}}. 'And not the far end of it, by your face.'" said by {keeper} { Assert cameShort(). }
 --- told unless dweller
   Topic {w}_home with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() once {
     Says "'To the far end of it?' {{hearer}} has it from you room by room.".

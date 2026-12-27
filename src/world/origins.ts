@@ -245,6 +245,12 @@ export class Origins {
       : key;
   }
   private static inn(s: Settlement): [string, string] { return [`region.${s.id}_taproom`, 'place']; }
+  // The inn and whoever keeps it; in a town with none, the shop and its merchant.
+  private static house(region: Region, s: Settlement): Bound['imports'] {
+    return SettlementWriter.rooms(region, s).taproom
+      ? { inn: this.inn(s), keeper: [`region.${s.id}_innkeeper`, 'group'] }
+      : { inn: [`region.${s.id}_shop`, 'place'], keeper: [`region.${s.id}_merchant`, 'group'] };
+  }
   // A name as it can stand in the module's text: no braces (which would name an entity, or be filled again as a
   // template word) and its quotes and backslashes escaped (Wen"na and {creditor} broke Begin: the architecture
   // review's A12).
@@ -323,11 +329,8 @@ export class Origins {
       lost: (tables.lost as Record<string, string>)[s.trade] ?? 'a cartload of goods', ...drawn.values },
     start: { place: `${s.id}_shop` }, imports: { shop: [`region.${s.id}_shop`, 'place'],
       // Where the creditor says work is asked after; a town with no inn, the shop itself.
-      ...inn
-        ? { inn: this.inn(s), keeper: [`region.${s.id}_innkeeper`, 'group'] as [string, string],
-          told: [`region.${s.id}_country_told`, 'fact'] as [string, string],
-          ...drawn.shape === 'salvage' ? near : {} }
-        : { inn: [`region.${s.id}_shop`, 'place'] as [string, string], keeper: [`region.${s.id}_merchant`, 'group'] as [string, string] },
+      ...this.house(region, s), ...inn ? { told: [`region.${s.id}_country_told`, 'fact'] as [string, string],
+        ...drawn.shape === 'salvage' ? near : {} } : {},
       creditor: [`region.${s.id}_merchant`, 'group'], ...after.imports, ...drawn.imports } };
   }
   // The nearest of the old places the innkeeper tells of, for the debt's aim once told (see RegionRumours), and the
@@ -479,7 +482,7 @@ export class Origins {
       trade: SettlementWriter.trade(dest).role, after: after.said };
     return { values, start,
       imports: { approach, dest: [`region.${dest.id}`, 'place'], addressee: [`region.${dest.id}_merchant`, 'group'],
-        ...after.imports } };
+        ...this.house(region, s), ...after.imports } };
   }
   // A scenario's fact (module.fact, as its hooks name it) where the placement installed it: its modules take their
   // own ids, numbered after the first instance (as WorldAssembler installs them).

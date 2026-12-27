@@ -11,7 +11,7 @@ import { Tiny } from './support/tiny';
 // after one tower, and kite's four lives thirteen to thirty after two others. And it is answered by what was done
 // (OR-12078; DR-471): what lived there dead, or left be, or never met; its treasure in hand, or not; and of the dead
 // one thing more is asked, which may be refused, and is remembered as it was answered.
-const values = { w: 'w1', far: 'top', hearer: 'keeper', town: 't', rich: 'moonstone', richname: 'a moonstone',
+const values = { w: 'w1', far: 'top', hearer: 'keeper', keeper: 'keeper', keeperat: 't_green', town: 't', rich: 'moonstone', richname: 'a moonstone',
   price: '30', wanted: 'yes', treasure: 'gem', next: 'w2', nextwhere: 'the north fells', n: '1',
   open: 'not been(party, w2)', dweller: 'hounds', seen: 'den',
   lair: 'den', comers: 'panthers', told: 'The panthers', thanks: '40',
@@ -36,7 +36,7 @@ const tower = `
   Person panthers "the panthers" at elsewhere { Role "panthers". Peaceable. }
   Item gem "a moonstone" is moonstone at top.
   Entity w1_named: fact "Light Tower". Entity w2_named: fact "the Long Barrow". Entity w2_found: fact "where it lies".
-  Relation w1_smoked().
+  Relation w1_smoked(). Relation cameShort().
   Initially Assert established(w1_named).
   Initially Assert knows(party, w1_named).
   Objective w1_sought when knows(party, w1_named) and not been(party, top) toward top "Climb {w1}.".
@@ -58,7 +58,8 @@ const fell = 't__fell(party,t__den)', word = 'Tell Orsik you have ';
 const told = (t: Tiny) => ['been through Light Tower', 'dealt with the hounds'].map(w => t.journey.offers(word + w));
 const left = 'Tell Orsik you left the hounds be', done = 'Say you are done with the place';
 const purse = (t: Tiny) => t.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });
-const start = () => Tiny.start(tower, { horizon: ['belongings'] });
+const start = (more = '') => Tiny.start(tower.replace('  Goal false.', `  ${more}\n  Goal false.`), { horizon: ['belongings'] });
+const said = (t: Tiny) => JSON.stringify(t.leaf);
 describe('the end of a ruin', () => {
   it('is brought home to who told of it, who would pay for its treasure and knows of the next', async () => {
     const t = await start();
@@ -68,6 +69,20 @@ describe('the end of a ruin', () => {
     await t.play(`${word}been through Light Tower`);
     expect(aims(t)).toEqual(['w2_sought']);
     expect(t.campaign.world.number({ kind: 'call', name: 'pays', args: ['t__keeper', 'moonstone'] })).toBe(30);
+  });
+  // Come away with the rest of it unseen, nobody at home had known the company was ever there (OR-12185: kite's debtor,
+  // back from Winebridge with its strongroom shut).
+  it('is seen on a company that came away short of it, once, and not on one that saw it all', async () => {
+    // A ruin's own ground is where a company comes to it (region__w5): here a site, with its foot.
+    const met = 'Initially Assert been(party, w1).', t = await start(met);
+    const short = '‘Light Tower, by your boots,’ says Orsik. ‘And not the far end of it, by your face.’';
+    await t.perform(down[1]!);
+    expect(said(t)).toContain(short);
+    await t.perform(go('road', 't_green', 'foot')); await t.perform(down[1]!);
+    expect(said(t)).not.toContain(short);
+    const all = await start(met);
+    await been(all);
+    expect(said(all)).not.toContain(short);
   });
   it('is answered by what still lives there, met and left be', async () => {
     const t = await start();

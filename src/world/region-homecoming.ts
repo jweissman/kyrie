@@ -27,7 +27,8 @@ export class RegionHomecoming {
     const treasure = module.initial.flatMap(c => c.kind === 'assert' && c.call.name === 'itemKind'
       && c.call.args[1] === values.rich ? [c.call.args[0]!] : [])[0];
     const near = this.near(region, site, at.taken), to = { w, far, hearer, town: values.town! };
-    return [...this.declared('told', { ...to, known: near.map(n => n.known).join(' '),
+    const { keeper, keeperat } = values as { keeper: string; keeperat: string };
+    return [...this.declared('told', { ...to, keeper, keeperat, known: near.map(n => n.known).join(' '),
       ...this.lived(region, site, at.plan, kyr),
       ...treasure ? { wanted: 'yes', treasure, rich: values.rich!, richname: values.richname!,
         price: values.richworth! } : {} }),
