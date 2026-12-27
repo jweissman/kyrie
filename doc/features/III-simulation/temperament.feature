@@ -119,6 +119,9 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
 
   @OR-12574 @P2 @requirement
   Scenario: An act done in front of somebody is answered by them, by who they are
+    Spec: test/small/forced-before-somebody.test.ts
+    In: a door forced before somebody
+    Test: is answered by whose it is, who has nothing more for the company until it is paid for
     Wanted: "If I break something in front of you, it could be intimidating, or make you annoyed at me". Something broken,
       forced, taken or mended while somebody stands by is answered in the same turn by what they do, read from their
       nature, their trade and whose the thing was. Acceptance: one door broken before three people is answered three
