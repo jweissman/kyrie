@@ -13,13 +13,16 @@ type From = Pick<CampaignView, 'world' | 'module' | 'installations' | 'playerAct
   | 'offered'>;
 // Someone who would go along, and where the company knows them to be; paid: they come for coin. by: the first place of
 // the way to them, where the company stands elsewhere and knows one; near: they are here, one way off, or at the end
-// of a journey it can set out on. act: what is on offer that has them along: the asking, or the way toward them.
+// of a journey it can set out on; or any way off, where the undertaking's own way goes on from there, away from them,
+// to a fight beyond one alone. act: what is on offer that has them along: the asking, or the way toward them.
 export interface Hand { readonly who: string; readonly at: string; readonly paid?: true; readonly by?: string;
   readonly near?: true; readonly act?: string }
 // What stands between the company and an undertaking (what: its id), and what would get it past.
 // - What more hands would: a band beyond it, or one that it would beat and that would go better with somebody along; a
 //   site with nothing more of it open to one alone; the way into one, gone into alone; or the keeper of a place on the
-//   way. hand: whoever is to be asked, if the company knows of anybody.
+//   way. hand: whoever is to be asked, if the company knows of anybody. dear: with nobody to be had for a fight
+//   beyond one alone, whoever it has met that would go for more than it has, the least asked first, where they are
+//   and for what coin.
 // - Whoever holds the place it stands in and does not let it by, whose standing some act changes (a demand). act: the
 //   one on offer that would have them let it by, if there is one.
 // - The dark, with nothing to see by: about the company (within; act: the way toward where it can see again), or on
@@ -30,8 +33,9 @@ export interface Hand { readonly who: string; readonly at: string; readonly paid
 export interface Recourse { readonly of: string;
   readonly by: 'band' | 'site' | 'way in' | 'keeper' | 'demand' | 'dark' | 'thing'; readonly what: string;
   readonly why: 'beyond' | 'better' | 'before' | 'held' | 'within' | 'ahead' | 'dear' | 'unread';
-  readonly hand?: Hand; readonly others?: readonly Hand[]; readonly act?: string; readonly asks?: Priced;
-  readonly needs?: readonly string[] }
+  readonly hand?: Hand; readonly dear?: Dear; readonly others?: readonly Hand[]; readonly act?: string;
+  readonly asks?: Priced; readonly needs?: readonly string[] }
+interface Dear { readonly who: string; readonly at: string; readonly hire: number }
 // What the company knows and what it reckons, the player's to say (src/presentation/acquaintance): asked for only as
 // far as the answer turns on it, a reckoning being fights fought out.
 export interface Acquainted {
@@ -44,6 +48,8 @@ export interface Acquainted {
   // whether it is a journey the company can set out on whole.
   where(who: string): string | undefined; met(who: string): boolean;
   way(to: string): { by?: string; journey: boolean };
+  // Whether the undertaking's own way goes on from here in the open, and not by that place.
+  away(by: string): boolean;
   // What the undertaking's next step is about, where it goes on from this place and not back the way the company came.
   onward(): readonly string[] | undefined;
   // Where that step is, as far as it knows, unless the step is what bars the way there, or the means past it.
@@ -67,10 +73,11 @@ interface Grounds { readonly bands: readonly string[]; readonly cores: readonly 
 // a purse emptied does not.
 export class Recourses {
   static of(from: From, aim: Objective, known: Acquainted): Recourse | undefined {
-    const first = this.first(from, known), bar = this.bar(from, aim, known, first);
+    const { first, dear } = this.sought(from, known), bar = this.bar(from, aim, known, first);
     if (!bar) { return undefined; }
-    const hand = this.led(from, first, known);
-    return this.kept(from, { of: aim.id, ...bar, ...hand ? { hand } : {} });
+    const alone = bar.by === 'band' && bar.why === 'beyond' && this.grounds(from, aim).alone;
+    const led = this.led(from, first, known), hand = led && alone ? this.near(led, known) : led;
+    return this.kept(from, { of: aim.id, ...bar, ...hand ? { hand } : alone && dear ? { dear } : {} });
   }
   // Whoever holds the place the company stands in against its going on (Demands; OR-5903), and the act that meets them.
   // On s0 the road south to Thackrow had been gold past the deserters' bar, so that a life following the gold was left
@@ -183,7 +190,7 @@ export class Recourses {
   // met, then one it was only told of: on kite's market-place, Ide Godsell beside her, a cleric had been sent to the
   // inn for one a rumour had named (OR-11544).
   static hand(from: From, known: Acquainted): Hand | undefined {
-    return this.led(from, this.first(from, known), known);
+    return this.led(from, this.sought(from, known).first, known);
   }
   // Whoever would go along, with the act that has them along, or the word that would make them willing to.
   private static led(from: From, first: Hand | undefined, known: Acquainted): Hand | undefined {
@@ -193,15 +200,26 @@ export class Recourses {
       return (asks.find(o => Companions.enlists(o)) ?? asks[0])?.id;
     }) };
   }
-  private static first(from: From, known: Acquainted): Hand | undefined {
+  // That one; and, of those met who would go for more than the company has, the one who asks least.
+  private static sought(from: From, known: Acquainted): { first: Hand | undefined; dear: Dear | undefined } {
     const here = this.here(from), purse = Companions.purse(from.world, from.playerActor ?? 'party');
-    const ranked: Hand[][] = [[], [], []];
-    for (const who of Companions.possible(from)) {
+    const ranked: Hand[][] = [[], [], []], { possible, dear } = Companions.among(from);
+    for (const who of possible) {
       const at = known.where(who), hire = at ? Companions.hire(from.world, who) : 0;
       if (!at || hire > purse) { continue; }
       ranked[at === here ? 0 : known.met(who) ? 1 : 2]!.push({ who, at, ...hire > 0 ? { paid: true as const } : {} });
     }
-    return ranked.flat()[0];
+    const more = dear.flatMap(who => {
+      const at = known.met(who) ? known.where(who) : undefined;
+      return at ? [{ who, at, hire: Companions.hire(from.world, who) }] : [];
+    }).toSorted((a, b) => a.hire - b.hire);
+    return { first: ranked.flat()[0], dear: more[0] };
+  }
+  // The gold goes back to whoever would go from any way off, where the undertaking's step is on to a fight beyond one
+  // alone and away from them: in the pit, his hour's work there paid, a ranger was led down to the den, the one at the
+  // landing his for a coin (OR-12516). Where they lie on its way, it goes on by them.
+  private static near(hand: Hand, known: Acquainted): Hand {
+    return !hand.near && hand.by && known.away(hand.by) ? { ...hand, near: true } : hand;
   }
   // Where they are here, what is asked of them; else the way toward them, a journey there before its first leg.
   private static toward(from: From, { at }: Hand, known: Acquainted, ask: () => string | undefined):

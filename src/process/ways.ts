@@ -12,8 +12,9 @@ export interface WayInfo {
   reason?: string; via?: string;
   // Open to this company only because it holds what opens the thing that bars it (its key): said where it is looked at.
   keyed?: boolean;
-  // What a hazard on it does to whoever goes first, on an average roll (see Harm); and the thing that does it.
-  harm?: number; snare?: string;
+  // What a hazard on it does to whoever goes first, on an average roll and on the worst (see Harm); and the thing that
+  // does it.
+  harm?: number; worst?: number; snare?: string;
 }
 
 // A way on from where the company stands: where it goes, whether nothing open crosses it, and then what bars it, where
@@ -211,7 +212,7 @@ export class Ways {
       const h = hazard['?h']!;
       const effect = (this.entities.get(this.world.one('hurtsWith', h) ?? '') as { effect?: string } | undefined)?.effect;
       return { ...base, status: 'hazard', via: this.label(h), reason: this.describe(h) ?? `${this.label(h)} is dangerous.`,
-        ...effect ? { harm: Harm.average(effect), snare: h } : {} };
+        ...effect ? { harm: Harm.average(effect), worst: Harm.worst(effect), snare: h } : {} };
     }
     // A way that needs something is open to a company with any one of what it needs (climbing, or a rope), and one
     // that needs something going to this end only, so too (GTR-X08).
