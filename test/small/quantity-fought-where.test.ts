@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { QuantityPlaces } from '../../scripts/quantity/places';
+import { QuantityPurse } from '../../scripts/quantity/purse';
 import type { CampaignEvent } from '../../src/record/command-event';
+import type { Change } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
 // The world gate reads combats a game day off the first dungeon. A band met some rooms down into it is the dungeon's,
@@ -30,5 +32,24 @@ describe('a turn\'s fights', () => {
     // Fled from the nest to the drain, and fought again there.
     const fled = { ...met, changes: down.changes };
     expect(QuantityPlaces.fought('t__nest', [fled, met])).toEqual(['t__nest', 't__drain']);
+  });
+});
+
+// A town's buyer who has set the price of a find aside is paid by nobody but the company's own find (OR-12233).
+describe('what a day\'s job pays', () => {
+  it('is what comes into the company\'s own purse, never what fills a buyer\'s', async () => {
+    const t = await Tiny.start(`
+      Place shop "the shop" is room indoors.
+      Person mabel "Mabel" at shop { Role "a chandler". Peaceable. }
+      Topic paid with mabel "Take your pay" when true once { Says "'Ten coin.'". On discuss { Increase quantity(actor, gold) by 10. } }
+      Topic shown with mabel "Show Mabel the dagger" when true once {
+        Says "'Three hundred, if you'll part with it.'". On discuss { Increase quantity(mabel, gold) by 300. } }
+      Rule found when at(party, shop) { Increase quantity(party, gold) by 2. }
+      Company party "You" of 1 at shop.
+      Goal false.`, { horizon: ['belongings'] });
+    const gives = (xs: readonly Change[]) => xs.reduce((n, x) => n + QuantityPurse.gives(x), 0);
+    const of = (id: string) => gives(t.campaign.module.actions.find(a => a.id === `t__${id}`)!.success);
+    expect([of('paid'), of('shown')]).toEqual([10, 0]);
+    expect(gives(t.campaign.module.rules!.find(r => r.id === 't__found')!.effects)).toBe(2);
   });
 });
