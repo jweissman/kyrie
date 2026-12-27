@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { SecondPerson } from 'kyr-lang';
-import { MenuTree } from '../../src/frame/menu-tree';
-import { Hand } from '../../src/presentation/hand';
-import { Tiny } from '../support/tiny';
-import { Wounded } from '../support/wounded';
+import { MenuTree } from '../../../src/frame/menu-tree';
+import { Hand } from '../../../src/presentation/hand';
+import { Tiny } from '../../support/tiny';
+import { Wounded } from '../../support/wounded';
 
 // Whoever acts for the company is named, in the row and in what is told, while the one who plays lies senseless
 // (OR-12803): a warrior at 0 of 12 had been told "You ask Colin Brook to come with you", and he "gets up against you";
