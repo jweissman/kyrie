@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { NoviceFights } from '../../scripts/novice-fights';
+import { QuantityBudget } from '../../scripts/quantity/budget';
+import type { Readings } from '../../scripts/quantity/measures';
 import { Environment } from '../../src/campaign/environment';
 import { Tiny } from '../support/tiny';
 
@@ -21,5 +23,12 @@ describe('a band read for what it costs', () => {
     expect([here.ground, here.dark]).toEqual(['stair', ['a']]);
     const there = NoviceFights.placed(t.world, 'party', ['a'], 't__wolf');
     expect([there.ground, 'dark' in there]).toEqual([undefined, false]);
+  });
+  // The robbers' captain gathers one blow: turned, he costs nothing; let fall, it puts somebody down (OR-12301).
+  it('is trivial only where it costs nothing however it is fought', () => {
+    const cost = (share: number, plain: number) => ({ depth: 'barrow 1', calling: 'thief', share, plain });
+    const read = { budget: [cost(0, 0.05), cost(0, 0.38), cost(0.05, 0.6), cost(0.4, 0.4)] } as unknown as Readings;
+    expect(QuantityBudget.trivialShare(read).value).toBe(25);
+    expect(QuantityBudget.turnedShare(read).value).toBe(75);
   });
 });

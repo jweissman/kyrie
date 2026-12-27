@@ -2868,6 +2868,16 @@ Source: asks/2026-12-27-simple-title-and-a-world-that-answers.md. Supersedes: DR
 
 Source: asks/2026-12-27-simple-title-and-a-world-that-answers.md. Adds to: DR-045. Capability: III-simulation/temperament.feature, III-simulation/witnesses.feature. Rows: OR-12573, OR-12574, OR-12575, OR-12576, OR-12577, OR-12578.
 
+### DR-486 · A fight is trivial when it costs nothing however it is fought · 2026-12-27 · active
+
+The world gate counted the bands that cost a first-level company under a tenth of its hit points, as fought by the game's own tactics. Since a heavy blow is seen gathering (DR-441), those tactics turn every one, and a captain or a hound who fells whoever does not answer had read as costing nothing: 39 in 100 on s0, against 26 before there was anything to answer. The lead's call, which can be taken back:
+
+- **Two companies are asked.** One turns every gathered blow; the other only presses Attack. A band is trivial when it costs both under a tenth: 14 in 100 on s0, and the gate holds it there.
+- **What playing well saves is said beside it.** The first company's share stays in the gate's report, held to nothing.
+- **The bands cheap to both stay a defect** (OR-12302): the first hour's are left so on purpose, the rest are not.
+
+Source: the lead, on OR-12301 (fights-1226). Adds to: DR-441. Capability: VI-platform/testing.feature. Rows: OR-12301, OR-12302.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

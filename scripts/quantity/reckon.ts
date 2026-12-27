@@ -320,6 +320,7 @@ export class Reckon {
   }
   // What the reference game's bands cost a first-level company (QuantityBudget).
   static trivial(r: Readings): Reading { return QuantityBudget.trivialShare(r); }
+  static turned(r: Readings): Reading { return QuantityBudget.turnedShare(r); }
   static costs(r: Readings): Reading { return QuantityBudget.cost(r); }
   static texts(r: Readings): Reading {
     const t = r.texts;

@@ -51,7 +51,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
   | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts' | 'words'
   | 'terrains' | 'beginnings' | 'inhex' | 'basics' | 'unusual' | 'apart' | 'sites' | 'staged' | 'deepkinds' | 'bosses'
-  | 'caches' | 'trivial' | 'costs' | 'differs';
+  | 'caches' | 'trivial' | 'turned' | 'costs' | 'differs';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -113,7 +113,11 @@ export class QuantityMeasures {
       why: 'danger is genuine (OR-8129, the owner, 9 December: "Combat is quite trivial"): of the oubliette\'s, the '
         + 'woods\' and the first dungeon\'s first two levels\' bands, fought by a warrior\'s, a thief\'s and a mage\'s '
         + 'company with Lambert at the first level (scripts/fight-budget.ts), those whose median cost is under a '
-        + 'tenth of the company\'s hit points; may only fall', read: 'trivial' },
+        + 'tenth of the company\'s hit points, both to a company that turns every gathered blow and to one that only '
+        + 'presses Attack (DR-486); may only fall', read: 'trivial' },
+    { id: 'turned', label: '2. The same, to a company that turns every gathered blow (%)', kind: 'report',
+      why: 'what answering the foe saves: the more of these that are not trivial above, the more a fight is won by '
+        + 'reading it (DR-486, OR-12301)', read: 'turned' },
     { id: 'costs', label: '2. What a reference band costs a first-level company (median %)', kind: 'band', floor: 15,
       ceiling: 60, why: 'the DMG\'s yardstick (OR-8129): a fight at the company\'s level costs about a quarter of what '
         + 'it has for the day; each calling\'s median over the same bands, neither trivial nor every fight a '

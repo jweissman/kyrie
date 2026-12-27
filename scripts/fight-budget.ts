@@ -8,7 +8,7 @@ import { Beside } from '../src/campaign/beside';
 import { DeepPurposes } from '../src/world/deep/deep-purposes';
 import { StockOpenings } from '../src/world/stock-openings';
 import { FirstHourBands } from './first-hour-bands';
-import { NoviceFights, type Setup } from './novice-fights';
+import { NoviceFights, type Policy, type Setup } from './novice-fights';
 import { NoviceMeeting } from './novice-meeting';
 import type { Band } from './novice-country';
 
@@ -18,7 +18,9 @@ import type { Band } from './novice-country';
 // first dungeon's hire), raised together to the level read, whole; each band is fought to its end by the game's own
 // tactics (NoviceFights' stand), over seeded trials. Per band: the reckoning said before it (DangerSense), the median
 // rounds, the median hits the company took, the median share of its hit points lost, in how many trials anyone fell,
-// and in how many it won. The bands: the oubliette's race rats and Morrow (the opening's), the woods' wolves and boar,
+// and in how many it won; and the share lost by a company that only presses Attack (NoviceFights' plain), since the
+// game's tactics turn every blow that is gathered, and a captain who fells whoever does not had read as costing nothing
+// (OR-12301). The bands: the oubliette's race rats and Morrow (the opening's), the woods' wolves and boar,
 // and the barrow's first two levels (the passage-grave, the halls).
 // The country is s0's, whose first dungeon is a barrow, unless others are asked for: theirs may be the old workings,
 // the singing hill or the waterworks, whose levels are read the same way.
@@ -27,6 +29,7 @@ import type { Band } from './novice-country';
 export interface Cost {
   world: string; calling: string; level: number; band: string; name: string; depth: string; members: number;
   said: string; rounds: number; hits: number; share: number; fell: number; won: number; trials: number;
+  plain: number; plainFell: number;
 }
 export class FightBudget {
   static readonly callings: Record<string, string> = { warrior: 'human/warrior/Wenna', thief: 'human/thief/Haze',
@@ -99,12 +102,21 @@ export class FightBudget {
       prisoners: world.relates('takesPrisoners') && world.test(ModuleWriter.call('takesPrisoners', band.id)),
       place: NoviceFights.placed(world, party, company.map(c => c.id), band.id),
       ...reading.moment ? { moment: reading.moment } : {} };
-    const ours = new Set(company.map(c => c.id)), whole = company.reduce((n, c) => n + c.base.maxHp, 0);
+    const { rounds, hits, shares, fell, won } = this.fought(setup, 'stand', trials);
+    const plain = this.fought(setup, 'plain', trials);
+    return { band: band.id, name: band.name, depth: band.depth, members: foes.length,
+      said: NoviceFights.said(setup), rounds: this.median(rounds), hits: this.median(hits), share: this.lost(shares),
+      fell, won, trials, plain: this.lost(plain.shares), plainFell: plain.fell };
+  }
+  private static lost(shares: number[]): number { return Math.round(this.median(shares) * 100) / 100; }
+  // One band's trials by one way of playing them.
+  private static fought(setup: Setup, policy: Policy, trials: number) {
+    const ours = new Set(setup.company.map(c => c.id)), whole = setup.company.reduce((n, c) => n + c.base.maxHp, 0);
     const rounds: number[] = [], hits: number[] = [], shares: number[] = [];
     let fell = 0, won = 0;
     for (let t = 0; t < trials; t++) {
       const battle = NoviceFights.battle(setup, `${setup.seed}:${t}`), told: CombatEvent[] = [];
-      while (!battle.state.outcome) { told.push(...battle.step(NoviceFights.next(battle, setup, 'stand'))); }
+      while (!battle.state.outcome) { told.push(...battle.step(NoviceFights.next(battle, setup, policy))); }
       rounds.push(told.filter(x => x.type === 'initiative').length);
       hits.push(told.filter(x => x.type === 'damage' && ours.has(x.target) && x.amount > 0).length);
       const left = battle.state.combatants.filter(f => ours.has(f.id)).reduce((n, f) => n + Math.max(0, f.hp), 0);
@@ -114,9 +126,7 @@ export class FightBudget {
       if (battle.state.outcome === 'fighters' || (battle.state.outcome === 'escaped' && end?.type === 'end'
         && end.fled?.team === 'goblins')) { won++; }
     }
-    return { band: band.id, name: band.name, depth: band.depth, members: foes.length,
-      said: NoviceFights.said(setup), rounds: this.median(rounds), hits: this.median(hits),
-      share: Math.round(this.median(shares) * 100) / 100, fell, won, trials };
+    return { rounds, hits, shares, fell, won };
   }
   // The countries with no origins to begin by, and no oubliette: a life there begins on the first town's green.
   static readonly plain = new Set(['iscoed']);
@@ -149,15 +159,17 @@ export class FightBudget {
   static row(c: Cost): string {
     return [c.world.padEnd(6), c.calling.padEnd(7), `L${c.level}`, c.depth.padEnd(12), c.name.slice(0, 30).padEnd(30), String(c.members),
       c.said.padEnd(6), `r${c.rounds}`, `hits ${c.hits}`, `lost ${Math.round(c.share * 100)}%`.padEnd(9),
-      `fell ${c.fell}/${c.trials}`, `won ${c.won}/${c.trials}`].join('  ');
+      `fell ${c.fell}/${c.trials}`, `won ${c.won}/${c.trials}`,
+      `attack alone: lost ${Math.round(c.plain * 100)}%, fell ${c.plainFell}/${c.trials}`].join('  ');
   }
-  // Per depth and level: the median share lost over its bands, and how many of them cost under a tenth.
+  // Per depth and level: the median share lost over its bands, and how many of them cost under a tenth
+  // however they are fought.
   static summary(all: Cost[]): string[] {
     const keys = [...new Set(all.map(c => `${c.world}|${c.depth}|${c.level}`))];
     return keys.map(k => {
       const [world, depth, level] = k.split('|');
       const xs = all.filter(c => c.world === world && c.depth === depth && String(c.level) === level);
-      const trivial = xs.filter(c => c.share < 0.1).length, fell = xs.reduce((n, c) => n + c.fell, 0);
+      const trivial = xs.filter(c => c.share < 0.1 && c.plain < 0.1).length, fell = xs.reduce((n, c) => n + c.fell, 0);
       return `${world!.padEnd(6)}  ${depth!.padEnd(12)} L${level}  bands ${xs.length}  median lost ${Math.round(this.median(xs.map(c => c.share)) * 100)}%`
         + `  trivial ${trivial}  fell ${fell}/${xs.reduce((n, c) => n + c.trials, 0)}`;
     });
