@@ -68,7 +68,7 @@ export class CompanySenses {
       || w.one('at', seller) === w.one('at', campaign.playerActor ?? 'party');
     const on = met && w.relates('soldBy') ? w.relatedTo('soldBy', seller).map(r => r.args[0]!)
       .filter(i => w.one('itemKind', i) === kind && w.related('forSale', i).length > 0) : [];
-    return on.length ? Math.min(...on.map(i => w.number(ModuleWriter.call('price', i)))) : undefined;
+    return on.map(i => w.number(ModuleWriter.call('price', i))).sort((a, b) => a - b)[0];
   }
   // What a seller asks for a kind: that, or, as far as is known away from the counter, a good's price, or its worth.
   static asks(campaign: CampaignView, { seller, kind }: { seller: string; kind: string }): number {
