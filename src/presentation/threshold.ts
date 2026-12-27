@@ -5,6 +5,7 @@ import { Undertakings } from './undertakings';
 import { Means, type Lead } from './means';
 import { CompanyRecall } from './company-recall';
 import { WayNames } from './way-names';
+import { WayOut } from './way-out';
 import { Words } from './words';
 
 // The threshold of the place the followed aim is about: what bars the way on, and the ways that leave it.
@@ -40,7 +41,10 @@ export class Threshold {
   private static ways(screen: Screen, named: Set<string>, campaign?: CampaignView): Screen['exits'] {
     const site = screen.path.some(p => p.kind === 'site'), at = named.has(screen.place.id);
     if (!at && !site && !campaign) { return []; }
-    return screen.exits.filter(e => !e.visited && !e.crosses && !e.acts.some(a => a.moves && !a.disabled)
+    // Or, been by before or not, the one way out from here that the company could take if it had what it wants.
+    const out = campaign && WayOut.wanting(campaign, screen.place.id);
+    return screen.exits.filter(e => (!e.visited || e.destination.id === out) && !e.crosses
+      && !e.acts.some(a => a.moves && !a.disabled)
       && (e.acts.some(a => a.disabled) || (!e.acts.length && !!e.blocked))
       && (site || !campaign || (at && this.toward(campaign, screen, named, e.destination.id))
         || this.into(campaign, e.destination.id)));
