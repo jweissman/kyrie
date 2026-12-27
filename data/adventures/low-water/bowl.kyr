@@ -4,7 +4,7 @@ Module lowwater "Low Water" {
   Place bowl "the Bowl of Ammerlin" is region.
   Place ammerlin "Ammerlin" is settlement within bowl.
   Place merebed "the bed of the Mere" is wilderness within bowl.
-  Place undercroft "the Undercroft" is site within bowl.
+  Place undercroft "the Undercroft" is site within bowl. Initially Assert peril(undercroft).
   Initially Assert terrain(bowl, hills).
   // A place the company has been and left is familiar: it is told again in a line, not in full.
   Relation familiar(place).

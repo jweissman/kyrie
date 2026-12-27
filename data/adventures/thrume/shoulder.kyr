@@ -1,6 +1,6 @@
 Module thrume "Thrume" {
   Place scree "the scree road" is wilderness within fells.
-  Place hold "the Shoulder Hall" is site within fells.
+  Place hold "the Shoulder Hall" is site within fells. Initially Assert peril(hold).
   Place glacier "the Shoulder glacier" is wilderness within fells.
   Place cellars "the glacier cellars" is level within hold.
   Place scree_road "the top of the scree road" is room within scree.

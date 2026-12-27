@@ -3,6 +3,4 @@ Module thrume "Thrume" {
   Entity party: group "Your company".
   // What is said of Thrume in the country behind it: once it is seen through, it is old news there.
   Entity word: fact "What is said of Thrume and Saltgrave in the country behind it.".
-  // Come home from it, the company is asked after it (bonds.kyr's outing).
-  Initially Assert peril(tomb). Initially Assert peril(hold).
 }

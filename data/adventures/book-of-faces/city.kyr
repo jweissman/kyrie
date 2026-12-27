@@ -21,7 +21,7 @@ Module ombra "The Book of Faces" {
   Place hill_sleeve "Quiet Hill" is settlement within ombra_delta.
   Place drip_sleeve "the Drip" is settlement within ombra_delta.
   Place heronry "the Heronry" is wilderness within ombra_delta.
-  Place cisterns "the cisterns under the Drip" is site within drip_sleeve.
+  Place cisterns "the cisterns under the Drip" is site within drip_sleeve. Initially Assert peril(cisterns).
   Place duelling_stair "the Duelling Stair" is site within hill_sleeve.
 
   // ── Buildings ─────────────────────────────────────────────────────────────────────────────────────────────────────

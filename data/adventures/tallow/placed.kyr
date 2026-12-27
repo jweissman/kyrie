@@ -5,6 +5,4 @@ Module tallow "Tallow Deep" {
   Entity word: fact "What is said of Tallow Edge in the country behind it.".
   // And which: the old road open under the ridge, which the village hears of at once.
   Entity word_road: fact "That the old road under Tallow Edge is open.".
-  // Come home from it, the company is asked after it (bonds.kyr's outing).
-  Initially Assert peril(deep).
 }

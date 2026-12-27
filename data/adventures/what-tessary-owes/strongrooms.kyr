@@ -4,7 +4,7 @@ Module tessary "What Tessary Owes" {
   // rooms that weigh whoever stands in them, and at the bottom the Balance, which makes a sworn promise binding in the
   // prima materium. The Scruples keep it. They were the drowned city's clerks; a thousand years beside the Balance have
   // made them pale, long-lived, unable to lie, and ruled like paper. Each pledged their name to it at birth.
-  Place strongrooms "the Strongrooms" is site within ossel.
+  Place strongrooms "the Strongrooms" is site within ossel. Initially Assert peril(strongrooms).
   Place sr_head "the stair-head" is level within strongrooms.
   Place sr_halls "the halls of the Scruples" is level within strongrooms.
   Place sr_deep "the deep rooms" is level within strongrooms.

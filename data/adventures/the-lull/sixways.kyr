@@ -14,7 +14,7 @@ Module lull "The Lull" {
   Place fold "the Fold" is wilderness within lull_country.
   Place tump "the Tump" is wilderness within lull_country.
   Place linger "Linger" is settlement within lull_country.
-  Place mill "the Wrought Mill" is site within lull_country.
+  Place mill "the Wrought Mill" is site within lull_country. Initially Assert peril(mill).
   Place tarn "Lammas Tarn" is wilderness within lull_country.
   Place hangers "the Hangers" is wilderness within lull_country.
   Place swallow "the Swallow" is wilderness within lull_country.

@@ -3,7 +3,7 @@ Module dorothea "The Dorothea" {
   // and wrote law about it. Its plaque is their claim to have built it, and is to be read as their claim.
   // ── The way down: shut by a seal while the ring stood ──────────────────────────────────────────────────────────────
   Place oil_store "the oil store under the tower" is room within pharos_site.
-  Place lamp_below "the Lamp Below" is site within skerrow.
+  Place lamp_below "the Lamp Below" is site within skerrow. Initially Assert peril(lamp_below).
   Place lb_head "the foot of the trap stair" is room within lamp_below.
   Place lb_stair "the black stair" is room within lamp_below.
   Place lb_gate "the keepers' gate" is room within lamp_below.

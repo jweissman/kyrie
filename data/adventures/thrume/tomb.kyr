@@ -1,5 +1,5 @@
 Module thrume "Thrume" {
-  Place tomb "the Heart-Tomb" is site within fells.
+  Place tomb "the Heart-Tomb" is site within fells. Initially Assert peril(tomb).
   Place tomb_outer "the outer tomb" is level within tomb.
   Place tomb_halls "the halls of the tomb" is level within tomb.
   Place tomb_pit "the oubliette" is level within tomb.
