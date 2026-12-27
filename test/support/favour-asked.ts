@@ -3,10 +3,11 @@ import type { CampaignEvent } from '../../src/record';
 import type { HonestPlayer } from './honest-player';
 
 // What answers one who goes with the company and has asked a favour of it (OR-11135), the first of its answers, as the
-// page leads them. A kept walk with somebody along answers there, as a player would: left, it comes back on them.
+// page leads them, and never the question that may be put about it first (OR-12410). A kept walk with somebody along
+// answers there, as a player would: left, it comes back on them.
 export class FavourAsked {
   static answer<Row extends Pick<Offered, 'id' | 'does'>>(rows: readonly Row[]): Row | undefined {
-    return rows.find(o => /favour(?:town|road|indoors)__/.test(o.does ?? o.id));
+    return rows.find(o => /favour(?:town|road|indoors)__(?!question_)/.test(o.does ?? o.id));
   }
   // Answered so, where the turn just said led with it; and whether it was.
   static async answered(r: Runner, said?: Said | { error: string }): Promise<boolean> {
