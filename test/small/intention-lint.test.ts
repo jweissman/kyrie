@@ -68,7 +68,7 @@ describe('the intention lint', () => {
       'p: action light_lamp → p__own_light_lamp to a spec or a save (test/fixtures/probes/shadow/site.kyr:12)']);
   });
   // Four adventures were handed in with the pitch `bin/kyrie new` gives a new one to write over (OR-12782).
-  it('warns of a pitch that is still the template\'s, and no campaign has one', async () => {
+  it('tells of a pitch that is still the template\'s, and no campaign has one', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'pitch-')), said = (text: string) => {
       const path = join(dir, 'one.campaign.json');
       writeFileSync(path, JSON.stringify({ pitch: { heading: 'One', text } }));
@@ -78,7 +78,7 @@ describe('the intention lint', () => {
     };
     const session = (await Tiny.start(house('', 'not at(ghost, ?p)'))).session;
     try {
-      expect(said(LintSource.blankPitch)).toEqual(['warning pitch: its pitch is still the template\'s own ("What is asked, '
+      expect(said(LintSource.blankPitch)).toEqual(['advice pitch: its pitch is still the template\'s own ("What is asked, '
         + 'and why it matters."): say in two or three sentences what is happening there and to whom']);
       expect(said('A cock has laid an egg.')).toEqual([]);
     } finally { rmSync(dir, { recursive: true, force: true }); }
