@@ -178,7 +178,7 @@
     On discuss { Assert knows(actor, {t}_u_apprentice_job). Assert {t}_u_given({t}_u_apprentice_job). Give corn_store_key to actor. Assert keyholder(actor, {t}_u_store_lock). Set {t}_u_store_given_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_apprentice_rats with {t}_u_apprentice "Ask the apprentice about the rats" when knows(actor, {t}_u_apprentice_job) and not {t}_u_apprentice_caught({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) once {
-    Says "'Rats,' says the apprentice, to the shelf. 'Big ones. I'd not go down there at night.'".
+    Says "'Rats, big ones,' says the apprentice, to the shelf. 'I'd not go down there at night.'".
   }
   Observe {t}_u_apprentice_path at {t}_u_cellar as sign when not knows(party, {t}_u_apprentice_swept) and not {t}_u_done({t}_u_apprentice_job) "There are no droppings in the spilled grain, and no gnawing on the stair. A broom has swept a path through it to a hole in the far wall." teaches {t}_u_apprentice_swept.
   Observe {t}_u_apprentice_greased at {t}_u_store as sign noticed by lockwork when not knows(party, {t}_u_apprentice_bolt) and not {t}_u_done({t}_u_apprentice_job) "The trapdoor's bolt is greased, and the grease is new. Rats do not grease bolts." teaches {t}_u_apprentice_bolt.

@@ -3,7 +3,7 @@ import { Doable } from '../../src/presentation/doable';
 import { Tiny } from '../support/tiny';
 
 // What whoever is in a place says to the company as it comes in raises a question of them, and while the company stays
-// the page has a row that asks it (OR-12177; AskedAbout.raised). "Colin Brook's party is not up", said Alarion, and the
+// the page has a row that asks it (OR-12177; TalkWeight.raised). "Colin Brook's party is not up", said Alarion, and the
 // rows were for a man who would come along, an old woman with a price and a notice: of eight led lives none asked.
 const inn = `
   Place yard "the yard" is room outdoors.

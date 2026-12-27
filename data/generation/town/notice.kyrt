@@ -456,7 +456,7 @@
     On discuss { Assert knows(actor, {t}_sw_story2). }
   }
   Topic {t}_sw_tell3 with {lost} "Ask {{lost}} about his leg" when travelsWith({lost}, actor) once {
-    Says "'It set crooked,' says {lostfirst}. 'I will not run again. I can still stand.'".
+    Says "'It set crooked,' says {lostfirst}. 'I will not run again, but I can stand.'".
     On discuss { Assert knows(actor, {t}_sw_story3). }
   }
   Action {t}_sw_quest(actor: group, member: member, site: place) "Look for the three nicks with {lostname}" {

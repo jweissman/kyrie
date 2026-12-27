@@ -95,8 +95,17 @@ export class HeldLead {
     // finding of one's feet had been taken up in turn, from the brood-chamber to the green and back, for thirty acts.
     const aside = new Set(any ? [] : campaign.following?.aside);
     const others = this.nearest(campaign, (screen.aims ?? []).filter(a => !a.followed && !aside.has(a.id)));
-    const aim = this.near(campaign, screen.place.id, others).find(a => this.open(campaign, screen, a.id));
+    const aim = this.near(campaign, screen.place.id, others).find(a => this.open(campaign, screen, a.id)
+      && !this.shutIn(campaign, screen.place.id, a.id));
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
+  }
+  // Whether it goes to someone the company knows no place of, from inside a site that the aim that waits leads out of
+  // too: what stands on the way out is on the way to them. Colin Brook on her shoulder and the gate-fishers over the
+  // stair, fowigono's thief was led to ask after spices at a store in the town, and his rescue set aside (OR-12189).
+  private static shutIn(campaign: CampaignView, here: string, id: string): boolean {
+    const { byId } = EntityIndex.of(campaign.module.entities), site = SiteOutsides.siteOf(byId, here);
+    const out = site && !AimAside.whither(Undertakings.as(campaign, id)) ? AimAside.whither(campaign) : undefined;
+    return !!out && SiteOutsides.siteOf(byId, out) !== site;
   }
   // The others by how far each lies from the site of the aim that waits, from where the company first came into it, by
   // the ways it knows, the nearest first: by it the company comes to what is about that place, another way in or

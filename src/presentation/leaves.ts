@@ -133,7 +133,7 @@ export class Leaves {
   }
   // What the last act opened, by command, and who came on the company in it (roved, exploring.kyr): a shepherd come on
   // by an hour's exploring had been put off the page by two ways on (OR-8560). On coming somewhere every row is new,
-  // and what is opened is what was said to the company there, while it stays (raised: AskedAbout).
+  // and what is opened is what was said to the company there, while it stays (raised: TalkWeight).
   static brought(told: Told | undefined, delta: WorldDelta | undefined, raised: readonly string[] = []): Set<string> {
     const come = delta ? Delta.facts(delta, 'roved') : [];
     return new Set([...told?.feedback.opened ?? [], ...come.map(args => args[0]!), ...raised]);

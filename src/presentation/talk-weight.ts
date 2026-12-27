@@ -1,11 +1,15 @@
 import type { CampaignView } from '../campaign-view';
 import { type Change, type Objective, EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
+import { AskedAbout } from './asked-about';
 import { Outcome } from './outcome';
 import { AimAdvances } from './aim-advances';
 import { PlayerFrame, type FrameRows } from './player-frame';
 import { Undertakings } from './undertakings';
 import { Knowing } from './knowing';
 import type { Promoted } from './glance-types';
+
+// The world, and the aims not held in it.
+type Idle = { w: World; aims: Objective[] };
 
 // What the company has come to say or to settle with someone, by what saying it does, never by its words: what bears
 // on an aim it holds (the rats' report to Bask, the debt paid to Tuck), asking someone to come along (willing), and
@@ -46,31 +50,42 @@ export class TalkWeight {
     return this.aiming(campaign, rows.filter(r => named.has(r.action.speaker!)));
   }
   // Those of the questions open to the company whose asking would give it an aim it does not hold.
-  static aiming(campaign: CampaignView, rows: FrameRows = PlayerFrame.of(campaign).spoken) {
-    const w = campaign.world, idle = rows.length ? (campaign.module.objectives ?? []).filter(o => !w.test(o.when)) : [];
-    return rows.filter(r => this.begins(w, r.action.success ?? [], idle));
+  private static aiming(campaign: CampaignView, rows: FrameRows) {
+    if (!rows.length) { return rows; }
+    const idle = this.idle(campaign);
+    return rows.filter(r => this.begun(idle, r.action.success ?? []));
   }
-  private static begins(w: World, success: Change[], idle: Objective[]): boolean {
-    return !!this.begun(w, success, idle);
+  // The questions raised by what the company learned as it came where it stands (CompanyRecall.met), each by its row
+  // and by whom it is put to: open to it now, resting on what it was told there, and by its asking giving it an aim.
+  // "Colin Brook's party is not up", said Alarion, and of eight led lives none was shown a row to ask after him
+  // (OR-12177).
+  static raised(campaign: CampaignView, learned: readonly string[]): string[] {
+    const on = new Set(!learned.length ? [] : campaign.module.actions.filter(a => a.speaker
+      && AskedAbout.facts(a).some(f => learned.includes(f))).map(a => a.id));
+    return !on.size ? [] : this.aiming(campaign, PlayerFrame.of(campaign).spoken
+      .filter(r => on.has(r.action.schema ?? ''))).flatMap(r => [r.choice.id, r.action.speaker!]);
+  }
+  private static idle(campaign: CampaignView): Idle {
+    const w = campaign.world;
+    return { w, aims: (campaign.module.objectives ?? []).filter(o => !w.test(o.when)) };
   }
   // The aim asking it would make. By what it does, not what it tells: taking on work (the merchant's job given), never
   // hearing of a place, which a rumour's aim arises from (the old kingdom's hook, asked of the same merchant).
-  private static begun(w: World, success: Change[], idle: Objective[]): Objective | undefined {
+  private static begun({ w, aims }: Idle, success: Change[]): Objective | undefined {
     const changes = success.filter(c => (c.kind === 'assert' || c.kind === 'retract')
       && !Outcome.learnt.has(c.call.name));
     if (!changes.length) { return undefined; }
     const after = w.apply(changes);
-    return idle.find(o => after.test(o.when));
+    return aims.find(o => after.test(o.when));
   }
   // A talk led for the question a lead sent the company to ask (Affordances, OR-199) is held for the aim that asking
   // would make, and says so, as one held for an aim already taken up does (Undertakings.heldFor).
   static heldFor(campaign: CampaignView, acts: Promoted[]): Promoted[] {
     if (!acts.some(a => a.why === 'held' && !a.aim && a.for)) { return acts; }
-    const rows = PlayerFrame.of(campaign).spoken, w = campaign.world;
-    const idle = (campaign.module.objectives ?? []).filter(o => !w.test(o.when));
+    const rows = PlayerFrame.of(campaign).spoken, idle = this.idle(campaign);
     return acts.map(a => {
       const row = a.why === 'held' && !a.aim ? rows.find(r => r.choice.id === a.for) : undefined;
-      const aim = row && this.begun(w, row.action.success ?? [], idle)?.id;
+      const aim = row && this.begun(idle, row.action.success ?? [])?.id;
       return aim ? { ...a, aim } : a;
     });
   }
