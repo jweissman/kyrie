@@ -59,6 +59,12 @@ TELLER. Then it was pans. I have called that man a thief in here every spring.
 *{teller} takes your cup away.*
 TELLER. Then I have called the wrong man a thief.
 (the tinker is let off) ({teller} disliked that)
+// Theirs to put, before anything of their own that they want done: they had seen their mother's bell come home, and
+// talked of herbs (OR-12604).
+> [id lay] [asks] [when you have the bell and {teller} has seen the bell and the tinker is blamed] Where it was
+TELLER. Where was her bell?
+> [answers lay] Say it was under the bottom step
+TELLER. Then he followed her down.
 ---
 SCENE AT THE COUNTER with trader
 > [once] [when you have heard of the tinker] Ask {trader} about the tinker
@@ -73,8 +79,13 @@ EVENT hung once when the bell hangs
 ({keeper} sleeps on it)
 ---
 SCENE IN THE ROOM at room when {teller} is there
-* when you have the bell and the tinker is blamed: [id spotted]
+// Told of the tinker or not: to who had never heard of one, "So the tinker threw it away" was said of nobody
+// (OR-12603).
+* when you have the bell and you have heard of the tinker and the tinker is blamed and not {teller} has seen the bell: [id spotted]
     TELLER (says {teller}, who has seen the bell in your pack). So the tinker threw it away. Take it to {keeper}.
+    ({teller} sleeps on it) ({teller} has seen the bell)
+* when you have the bell and not you have heard of the tinker and the tinker is blamed: [id known; teaches tinker told]
+    TELLER (says {teller}, who has seen the bell in your pack). That was my mother's. A tinker went off with it. Take it to {keeper}.
     ({teller} sleeps on it) ({teller} has seen the bell)
 * when {teller} has slept on it and the tinker is blamed: [id shunned]
     TELLER (says {teller}). The tinker was by. I shut the door on him.

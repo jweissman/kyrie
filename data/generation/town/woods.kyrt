@@ -171,7 +171,8 @@
   Initially Assert {t}_wood_up({t}_wood).
   // Said by them, not asked of them: a question among a dozen others had been put by no life of a week.
   Rule {t}_wood_morning when been(party, {w}) and untilLight(clock) == 1 and not {t}_wood_due(party) { Assert {t}_wood_due(party). }
-  Event {t}_wood_draught near {dealer} when addressed({dealer}, party) and {t}_wood_due(party) and not {t}_wood_steeps(party) "'{herb} closes cuts,' says {{dealer}}. '{grows} Bring me a bunch, and I'll make you a draught.'" teaches {t}_wood_wort then { Assert {t}_wood_steeps(party). Assert {t}_wood_met(party). }
+  // Not to a company with their mother's bell in its pack, until it is the shrine's again (OR-12604).
+  Event {t}_wood_draught near {dealer} when addressed({dealer}, party) and not bringsTheirs({dealer}, party) and {t}_wood_due(party) and not {t}_wood_steeps(party) "'{herb} closes cuts,' says {{dealer}}. '{grows} Bring me a bunch, and I'll make you a draught.'" teaches {t}_wood_wort then { Assert {t}_wood_steeps(party). Assert {t}_wood_met(party). }
   Rule {t}_wood_growing when not {t}_wood_up({t}_wood) and untilLight(clock) == 1 and {t}_wood_regrow({t}_wood) > 0 { Decrease {t}_wood_regrow({t}_wood) by 1. }
   Rule {t}_wood_grown when not {t}_wood_up({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 { Assert {t}_wood_up({t}_wood). Assert {t}_wood_grownback({t}_wood). }
   Rule {t}_wood_inhand when {t}_wood_fresh(?c) and holding(?c, herbs) and not {t}_wood_had(?c) { Assert {t}_wood_had(?c). }
@@ -189,7 +190,7 @@
     On success { Spend herbs from actor. Retract {t}_wood_fresh(actor). Assert {t}_wood_steeped(actor). Give minor_healing_potion to actor. }
     Result "{{dealer}} stoppers it hot.".
   }
-  Objective {t}_wood_ask when {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) until {t}_wood_steeps(party) or holding(party, minor_healing_potion) toward {dealer} "Find a draught: ask {{dealer}}.".
+  Objective {t}_wood_ask when {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) and not bringsTheirs({dealer}, party) until {t}_wood_steeps(party) or holding(party, minor_healing_potion) toward {dealer} "Find a draught: ask {{dealer}}.".
   Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) until {t}_wood_fresh(party) or holding(party, minor_healing_potion) toward {t}_wood_ride "Pick the {bunch}, for {{dealer}} to steep.".
   // Until they are steeped, not until any draught is held: the draught had for coin besides, whatever pays was the aim's,
   // and three led lives of three claimed a bounty, let a loft, haggled, and sold the bunch for a coin (OR-12173).
