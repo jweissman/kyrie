@@ -163,7 +163,9 @@ describe('gold on through a site\'s rooms been to', () => {
   // back for the robbers' camp, a fight either of two could fall in, round (OR-11102, s7's commoner).
   // Nor for one whose fight its own row would ask of again (the last two presses of the walk): s4's warrior went from
   // the haulage way, beside the shaft bottom, to the winze's foot for the ore bin, and back for the shaft bottom.
-  const risky = async (pit: string) => {
+  // Nor for one past a room beyond the company that it has been in (beyond): from an adit's crossing, one room of
+  // it left, a warrior was led off by the old stope toward stores past a hall of goblins, and straight back.
+  const risky = async (pit: string, beyond = false) => {
     const band = (id: string, at: string, by: string, of: string) => `
   Person ${id} "the ${id}" at ${at} { Role "a band". Species ${of}. Temperament territorial. Lair ${at}. }
   Initially Assert drawable(${id}).
@@ -173,12 +175,15 @@ describe('gold on through a site\'s rooms been to', () => {
   Passage chute "the chute" is shaft between crack and pit.
   Place den "the den" is room within hold underground.
   Passage gap "the gap" is path between hall and den.
+  ${beyond ? 'Place bins "the bins" is room within hold underground. Passage sill "a sill" is path between pit and bins.' : ''}
   ${band('others', 'pit', 'crack', pit)}
   ${band('goblins', 'den', 'hall', 'goblin. Numbers 2. Level 1')}
   Company party`), { horizon: ['probing', 'inhabitants'], party: [{ name: 'Sib', raceId: 'human', classId: 'mage' },
       { name: 'Car', raceId: 'human', classId: 'warrior' }] });
     await t.follow('jar').play('To the hall', 'To the passage', 'To the store', 'To the passage', 'To the hall', 'To a spy-crack', 'To the hall');
-    for (const to of ['door', 'hall']) { await t.perform(`go(t__way_in,t__${to})`); }
+    const round = beyond ? ['cleft,t__crack', 'chute,t__pit', 'chute,t__crack', 'cleft,t__hall'] : [];
+    for (const to of [...round, 'way_in,t__door', 'way_in,t__hall']) { await t.perform(`go(t__${to})`); }
+    expect(t.where()).toBe('t__hall');
     expect(golden(t)).toEqual([]);
     expect(t.glance.continuance?.said).toBe('Down to the den: your aim\'s way, at a risk.');
   };
@@ -186,6 +191,8 @@ describe('gold on through a site\'s rooms been to', () => {
     risky('bear. Numbers 3'));
   it('leads on toward no room at a risk where the one other way on is at a risk too', () =>
     risky('goblin. Numbers 2. Level 1'));
+  it('leads on toward no room past one beyond the company where the one other way on is at a risk', () =>
+    risky('bear. Numbers 3', true));
   // A mage had been led to the head of a cage's shaft, out of it and straight back, its wheel on no row led: the only
   // other way on went in among what could end her (OR-11102, s4's). What else is done in the wheel's room is no step:
   // she had put beads in a casket there and taken them out again, seven times over, in gold.

@@ -216,6 +216,11 @@ export class ActionFeedbackView {
     const member = before.party.find(p => p.id === target);
     return !!member && !member.conditions.includes(status);
   }
+  // Whether one of the company before the act is of it no longer: the carter gone home with his uncle's body had been
+  // told as mending in the night beside the company he had left ("Hamo recovers 2 HP.").
+  private static parted(before: PlayerSnapshot, id: string, now: At['names']): boolean {
+    return before.party.some(p => p.id === id) && now.combatants.find(f => f.id === id)?.team !== 'fighters';
+  }
   private static taught(campaign: CampaignView, event: CampaignEvent): Taught[] {
     // Whatever the command taught, a mark with no words included (the brother kneeling by the cart, seen once).
     const learned = new Set(Delta.facts(campaign.changed(event), 'knows').flatMap(a => a.length === 2 ? [a[1]!] : []));
@@ -319,7 +324,8 @@ export class ActionFeedbackView {
     // wolf misses Wynn (rolled 5, needed 14)" (the laboratory's matrix: 33 arrivals past six sentences, all retreats).
     const told = events.filter(e => e.type !== 'action' && e.type !== 'initiative'
       && !('amount' in e && e.amount === 0 && e.type !== 'damage')
-      && !(e.type === 'remove' && ActionFeedbackView.lacked(before, e.target, e.detail)));
+      && !(e.type === 'remove' && ActionFeedbackView.lacked(before, e.target, e.detail))
+      && !(e.type === 'heal' && ActionFeedbackView.parted(before, e.target, was.names)));
     // Out of a fight only: in one, each turn's heat is told as the turn's.
     return events.some(e => e.type === 'initiative') ? told.map(e => this.line(e, at, false)) : this.laws(told, at);
   }

@@ -18,6 +18,7 @@ import { Promotion, type Candidate } from './promotion';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { SnareRound } from './snare-round';
+import { Stranded } from './stranded';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 
@@ -165,8 +166,12 @@ export class AimLed {
     // cross-chamber past it, and the passage back for the robbers' camp (s7's commoner, round four times). Nor toward
     // one whose fight its own row would ask of again (Guarded.dreading): from beside the shaft bottom s4's warrior was
     // led to the winze's foot for the ore bin, whose row asked there, and back for the shaft's (25 December).
-    const first = led ?? KnownWays.first(campaign, here, id => !recall.been(id) && !grave.has(id)
-      && SiteOutsides.siteOf(byId, id) === site && !Guarded.refused(campaign, id), { able: true });
+    // Nor by a way through such a room, or over a snare that would fell the company (Stranded.shuns): from the crossing
+    // of an adit, the spring its one room left, a warrior was led round by the old stope toward stores past a hall of
+    // goblins beyond him, and from the stope straight back.
+    const legs = led ? [] : KnownWays.way(campaign, here, id => !recall.been(id) && !grave.has(id)
+      && SiteOutsides.siteOf(byId, id) === site && !Guarded.refused(campaign, id), { able: true })?.legs ?? [];
+    const first = led ?? (Stranded.shuns(campaign, [here, ...legs.map(l => l.to)]) ? undefined : legs[0]?.to);
     if (first === undefined || (first === recall.came && this.round(c, !!led))) { return undefined; }
     return ways.find(x => x.kind === 'way' && !!x.exit && c.to(x) === first && !AimAnswer.risky(x));
   }

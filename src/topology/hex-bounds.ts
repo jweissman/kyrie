@@ -16,6 +16,10 @@ export class HexBounds {
   static of(module: Module): readonly HexSide[] {
     return HexBoundary.kept(module, 'sides', () => this.read(module));
   }
+  // The ways those walks go by.
+  static ways(module: Module): ReadonlySet<string> {
+    return HexBoundary.kept(module, 'walks', () => new Set(this.of(module).flatMap(s => s.walk.map(l => l.way.id))));
+  }
   // What going on from one place of a side's walk to the next costs, there and back: none where no side's walk goes on
   // from the one to the other.
   static cost(module: Module, from: string, to: string): WalkCost | undefined {
