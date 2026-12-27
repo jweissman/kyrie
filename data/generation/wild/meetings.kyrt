@@ -47,7 +47,7 @@
     Role "an old boar with one tusk broken, rooting for mast". Species boar. Variant wild. Numbers 1. Level 1. Temperament territorial. Lair {tract}.
     Warns "A boar comes out of the holly with its head low, and stands, and blows. It does not mean to go round you.".
   }
-  Initially Set encounterXp({m}_boar) to 20.
+  Initially Set encounterXp({m}_boar) to 20. Initially Assert peril({m}_boar).
   Observe {m}_pack_seen at {tract} when not wildSpent({m}_pack) "Trampled into the bracken by the rooting lies a pack, its strap broken, as if dropped by someone running.".
   Entity {m}_pack: fact "A pack trampled into the bracken.".
   Action {m}_pack_open "Go through the pack trampled into the bracken" at {tract} {
@@ -128,7 +128,7 @@
     Role "a lean grey wolf, alone and hungry, over its kill". Species wolf. Numbers 1. Level 1. Temperament territorial. Lair {tract}.
     Warns "A grey wolf gets up from behind the stones with blood to the eyes, and does not run. Its lip goes back from its teeth.".
   }
-  Initially Set encounterXp({m}_wolf) to 20.
+  Initially Set encounterXp({m}_wolf) to 20. Initially Assert peril({m}_wolf).
   Observe {m}_mark at {tract} when not able({m}_wolf) and not wildSpent({m}_mark) "The dead ewe has a shepherd's mark on her fleece, red ruddle on the shoulder: the shepherd on the fell will want to know.".
   Entity {m}_mark: fact "A wolf killed a marked ewe on the fell.".
   Action {m}_fleece "Cut the ruddled fleece off the dead ewe, to show whose she was" at {tract} {
@@ -200,7 +200,7 @@
     Seen when hour(clock) >= 18 or hour(clock) < 6.
     Warns "The light comes nearer over the water, and is not a candle, and there is no one holding it. The reeds hiss.".
   }
-  Initially Set encounterXp({m}_wisp) to 20.
+  Initially Set encounterXp({m}_wisp) to 20. Initially Assert peril({m}_wisp).
   Observe {m}_drowned at {tract} when not able({m}_wisp) and not wildSpent({m}_drowned) "Where the light went to and fro, a pack floats snagged in the reeds: someone it led in, a long while ago.".
   Entity {m}_drowned: fact "A pack snagged in the reeds where the light was.".
   Action {m}_drowned_open "Pull the snagged pack out of the reeds" at {tract} {

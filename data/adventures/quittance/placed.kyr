@@ -5,4 +5,6 @@ Module quittance "Quittance" {
   // What the country below says of the city (its keepers' rumour of the blank Receipt): once Reckoning has come, one way
   // or another, it is old news there, and they say so to whoever comes back down the north road.
   Entity word: fact "What is said of Quittance in the country below.".
+  // Come home from it, the company is asked after it (bonds.kyr's outing).
+  Initially Assert peril(sunk).
 }

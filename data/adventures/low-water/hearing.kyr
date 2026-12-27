@@ -24,7 +24,7 @@ Module lowwater "Low Water" {
     Requires able(actor) and at(actor, site) and at(actor, moot_hall) and giving(actor) and promised(actor, sella) and not laid(ex_hands).
     Time 1.
     On success { Assert laid(ex_hands). Increase credence(council) by 1. }
-    Result "You say it first, as you promised: four hundred people, Lammas, the charter. It is not what the hall expected. At the back Sella Quenby folds her arms and nods once. On the front bench Harrow Quill stops smiling for the first time.".
+    Result "You say it first, as you promised: four hundred people, Lammas, the charter. At the back Sella Quenby folds her arms and nods once. On the front bench Harrow Quill stops smiling for the first time.".
   }
   Action lay_channel(actor: group, site: place) "Lay before the Council the Channel's draw: twenty-two ells a day" {
     Requires able(actor) and at(actor, site) and at(actor, moot_hall) and giving(actor) and knows(actor, channel_measured) and not laid(ex_channel).

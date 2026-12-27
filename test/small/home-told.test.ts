@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
+import { AdventureGrounds } from '../support/adventure-grounds';
 import { Played } from '../support/played';
 import { Tiny } from '../support/tiny';
 
@@ -35,10 +36,14 @@ const town = (foe = '') => `
   Goal false.`;
 const rats = `Person rats "the mint rats" at gallery { Role "rats". Species rat. Numbers 1. Level 1.
     Lair gallery. }`;
+const wolves = `Person wolves "the wolves" at hollow { Role "wolves". Species wolf. Numbers 2. Level 1. Lair hollow. }`;
 class Home {
   static start(foe?: string): Promise<Tiny> {
     return Tiny.start(town(foe), { horizon: ['bonds', 'conflict'], seed: 'home',
       party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level: 8 } as never] });
+  }
+  static async beaten(t: Tiny): Promise<void> {
+    for (let n = 0; n < 12 && t.journey.offers('Attack'); n++) { await t.play('Attack'); }
   }
   // The first of what can be said to them.
   static async first(t: Tiny, who: string): Promise<string | undefined> {
@@ -83,10 +88,40 @@ describe('home from a journey', () => {
     await t.play('To the gallery', 'To the green', 'To the inn', 'Talk to Elara', 'Tell Elara of the mint of the dead');
     expect(t.journey.latest).toContain('Out of the mint of the dead, and on your own feet');
     await t.play('To the green', 'To the gallery');
-    for (let n = 0; n < 12 && t.journey.offers('Attack'); n++) { await t.play('Attack'); }
+    await Home.beaten(t);
     await t.play('To the green', 'To the inn', 'Talk to Elara', 'Tell Elara of the mint of the dead');
     expect(t.journey.latest).toContain('goes quiet to hear of the mint of the dead');
     expect(t.journey.offers('Tell Elara')).toBe(false);
+  });
+  // OR-12379: a foe put down on the road, once the last journey has been told; and one its story keeps quiet, never.
+  it('is asked of a band of the road put down on the way, once, when the place has been told', async () => {
+    const t = await Home.start(`${wolves} Initially Assert peril(wolves).`);
+    await t.play('To the gallery', 'To the green', 'To the wolf');
+    await Home.beaten(t);
+    await t.play('To the green', 'To the inn');
+    expect([t.journey.latest.includes('the mint of the dead, by your boots'), t.journey.latest.includes('let you by')]).toEqual([true, false]);
+    await t.play('Talk to Elara', 'Tell Elara of the mint of the dead');
+    expect(t.journey.latest).toContain("'So the wolves let you by,' says Elara. 'Well?'");
+    await t.play('Tell Elara of the wolves');
+    expect(t.journey.latest).toContain('goes quiet to hear of the wolves');
+    await t.play('Take your leave', 'To the green', 'To the inn');
+    expect([t.journey.latest.includes('let you by'), t.journey.offers('Tell Elara')]).toEqual([false, false]);
+  });
+  it('names no foe put down that is not written as one to be told of', async () => {
+    const t = await Home.start(wolves);
+    await t.play('To the wolf');
+    await Home.beaten(t);
+    await t.play('To the green', 'To the inn', 'Talk to Elara');
+    expect([t.journey.latest.includes('let you by'), t.journey.offers('Tell Elara')]).toEqual([false, false]);
+  });
+  // An adventure's own ground where a foe lives is such a place, or is named here with why it is not.
+  it('asks after an adventure\'s own ground where a foe lives', () => {
+    const apart: Record<string, string> = { 'patient-star/tamaun': 'a city', 'what-tessary-owes/lowtide': 'a quarter',
+      'wrayford/bridge': 'a street of houses', 'the-grand-tour/berth': 'a quay', 'house-that-grows/offstage': 'nowhere',
+      'parliament-of-books/vask_site': 'in a book', 'thrume/palace': 'in a dream', 'thrume/body': 'in a giant' };
+    const found = AdventureGrounds.all();
+    expect(found.length).toBeGreaterThan(15);
+    expect(found.filter(g => !g.peril && !apart[g.id]).map(g => g.id)).toEqual([]);
   });
   it('is asked for at parting only by one who can be told', async () => {
     const t = await Home.start();

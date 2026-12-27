@@ -7,4 +7,6 @@ Module hhg "The House That Grows" {
   Entity word_free: fact "What is said there of the girl who came down.".
   Entity word_chair: fact "What is said there of the boy in the chair.".
   Entity word_sold: fact "What is said there of the sale.".
+  // Come home from it, the company is asked after it (bonds.kyr's outing).
+  Initially Assert peril(keel).
 }

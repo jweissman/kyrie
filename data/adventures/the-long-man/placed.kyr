@@ -9,4 +9,6 @@ Module longman "The Long Man" {
   // does not write what she does with them. Standing alone, the dale has no such factor, and the barge carries them
   // off as it always has.
   Entity factor: group "The factor who buys old bronze in the country below.".
+  // Come home from it, the company is asked after it (bonds.kyr's outing).
+  Initially Assert peril(long_man).
 }
