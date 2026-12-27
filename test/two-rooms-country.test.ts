@@ -68,8 +68,8 @@ describe('two rooms opened in one generated country', () => {
     expect(JSON.stringify(await rooms.kept('a')) === JSON.stringify(a)).toBe(true);
     const digest = Digest.of(PlaySession.resume(await rooms.kept('b')).campaign);
     expect(digest).not.toBe(Digest.of(PlaySession.resume(a).campaign));
-    const choices = [{ step: 'to', value: 'you' }, { step: 'you', value: 'human' },
-      { step: 'to', value: 'calling' }, { step: 'calling', value: 'cleric' },
+    // Of a country whose people are all of one kind no people is asked (DR-487).
+    const choices = [{ step: 'to', value: 'calling' }, { step: 'calling', value: 'cleric' },
       { step: 'specialty', value: 'shadowmancer' }, { step: 'to', value: 'name' }, { step: 'name', value: 'Fen' }];
     const preview = await rooms.service.call({ operation: 'creation_flow', input: { seed: 's0', choices } },
       { role: 'dm' }) as { details: { weapons: { id: string }[]; weapon: string;

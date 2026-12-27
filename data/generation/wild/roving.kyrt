@@ -176,11 +176,11 @@
   Entity {r}_comes: fact "Three people are waiting on a wall by the road. One tips two brass halves out of a bag. 'They'd have brought us twenty-five coin by harvest. You can pay it, or you can stop here.'".
   Entity {r}_end: fact "The tally-men's book lies open in the road. Yours is the last line in it, and there is no sum beside it.".
   Person {b} "the tally-men" at {seat}_green {
-    Role "three collectors, with cudgels under their coats and a book". Ancestry {folk}. Numbers 3. Level 2. Temperament proud.
+    Role "three collectors in long coats, with a brass-bound book". Ancestry {folk}. Numbers 3. Level 2. Temperament proud.
     Seen when {r}_abroad().
   }
   Person {h} "the rope-seller" at {seat}_green {
-    Role "who keeps a barrow of rope, and is never seen to sell any". Ancestry {folk}. Peaceable. Pronouns she. Manner grim.
+    Role "who keeps a barrow of rope, and is never seen to sell any". Carries rope. Ancestry {folk}. Peaceable. Pronouns she. Manner grim.
     Greets "The rope-seller goes on coiling. 'You don't want rope,' she says.".
   }
   Topic {r}_pay with {h} "Pay the rope-seller twenty-five coin for the two" when knows(actor, {r}_named) and not won({r}_account) and not foiled({r}_account) and quantity(actor, gold) >= 25 once {

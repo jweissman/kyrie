@@ -143,6 +143,18 @@ describe('the four, by obligation', () => {
     expect(FourWhys.of([...full, keeper], at, Promotion.pick([...full, keeper], at)).conflict?.map(c => c.duty))
       .toEqual(['keeper']);
   });
+  it('give whom the place is about the place of a second one here who would come along (OR-12852)', () => {
+    const hire = (who: string) => cand(`${who}#talk`, 'talk', ['companion', 'sways'], { subject: who });
+    const keeper = cand('levan#talk', 'talk', ['keeper'], { subject: 'levan' });
+    const way = cand('landing', 'way', ['toward'], { exit: 'landing' });
+    // Two of them lead with room to spare, a third held out by the two talks: the keeper has the place left.
+    expect(four([hire('averne'), hire('miles'), hire('joyce'), way, keeper])).toContain('levan#talk');
+    // With the four full it is the second's place that is theirs, never the first's nor the way's.
+    const led = four([hire('averne'), hire('miles'), way, cand('door', 'way', ['deeper'], { exit: 'door' }), keeper]);
+    expect(led.toSorted()).toEqual(['averne#talk', 'door', 'landing', 'levan#talk']);
+    // And where nobody keeps it, both.
+    expect(four([hire('averne'), hire('miles'), way])).toEqual(expect.arrayContaining(['averne#talk', 'miles#talk']));
+  });
   // Whoever warns the company off waits so long and no longer (Patience): a look, or an act of the place's own, that
   // would spend the last of it is not led, though it is offered (OR-8125: at the Rim Gauge the one row led had been the
   // channel head, set back before the Guild's bailiffs, and a commoner led there was cut down). What answers them is.

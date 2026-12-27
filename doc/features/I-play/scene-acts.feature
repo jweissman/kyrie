@@ -200,6 +200,17 @@ Feature: Acts offered in a scene
     In: the four, by obligation
     Test: give whom the place is about a way's place, never a marked act's (the lead's ruling, 3 December)
 
+  @OR-12852
+  Scenario: A shop's keeper is among its four though two stand there who would come along for hire
+    Spec: test/small/promotion-obligations.test.ts
+    In: the four, by obligation
+    Test: give whom the place is about the place of a second one here who would come along (OR-12852)
+    Wanted: with those for hire standing in the first town's store (OR-12618), its keeper was led under More ways in two
+      first towns of five: the keeper is among the four, and the second for hire waits below | the lead, 27 December
+    Status: closed (27 Dec, batch-1227g): Obligations gives the keeper the place of a second one for hire, before an aim
+      to take up is put in; the keeper is among the four in five first towns of five
+    When: M22-beta, Game
+
   @OR-7362 @P2 @direction
   Scenario: The keeper's place against marked acts held by the cap
     Wanted: The keeper's place against marked acts held by the cap: the ratchet "marked acts left out of a full four"

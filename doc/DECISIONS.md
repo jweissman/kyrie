@@ -2904,6 +2904,16 @@ The owner, of `adventure/the-tuning-of-saint-orrin` and `adventure/strawking`: "
 
 Source: asks/2026-12-27-two-straw-kings.md. Adds to: DR-003, DR-034, DR-480. Capability: II-world/adventures.feature.
 
+### DR-490 · Whoever plays through the service is made as the page makes them, and nothing of a room is public but by its DM · 2026-12-27 · active
+
+The owner: "Please integrate `play-qol-1227` and restart the local play service when you can too". What the branch settles, as it was read before it was taken in:
+
+- **Creation is asked by the engine's own questions,** over the service as on the page (`creation_flow`): what the page does not offer is refused there too. The shortcut by name stays, and takes a specialization by its id, name or title, refused where two would answer.
+- **A sheet and a painting can be read by whoever is in the room; only its DM can give out a link.** A link is a snapshot, readable by anyone who holds it, for an hour, until the room closes or the service stops. None is given out unless the host has named the address it is reached at (`KYRIE_SHARE_BASE_URL`).
+- **Only what the company can see is pictured:** the scene it stands in and the people in it, never in the middle of a fight.
+
+Source: asks/2026-12-27-play-qol.md. Adds to: DR-006, DR-468, DR-470. Capability: V-language/three-interfaces.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

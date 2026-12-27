@@ -4,7 +4,8 @@ import type { Candidate } from './promotion';
 // What a row is owed among the four, before any score (the architecture review the owner adopted, 3 December; OR-7260:
 // a trader in their own shop had been three pages deep while three ways led for being unvisited). The four are filled
 // in this order:
-//   keeper:      whom the place is about, its seller, host or keeper (see Keeper);
+//   keeper:      whom the place is about, its seller, host or keeper (see Keeper), before a second one here who would
+//                come along (Obligations.second);
 //   urgent:      what will not wait: a danger, a warning, an answer owed, the dark, someone down;
 //   purpose:     the aim followed's next honest step (the gold row's);
 //   need:        what feeds a hungry company or gives a worn one its sleep, and its own bed in its own room (DR-415);
@@ -80,6 +81,10 @@ export class Obligations {
         ? ranked.find(r => !r.c.together && !this.idle(r) && this.duty(r, down) === d && this.free(r, out))
         : this.free(x, out) ? x : undefined;
       if (!y) { continue; }
+      // Theirs before a second one's here who would come along, though a place is left: an aim to take up has that one,
+      // and had put the keeper out again.
+      const apart = d === 'keeper' ? out.filter(o => !this.second(o, out)) : out;
+      if (apart.length < out.length) { out = [...apart, y]; continue; }
       const before = d === 'keeper' ? ranked : ranked.filter(r => this.yields(y, r));
       if (out.length < at.all && d !== 'opportunity' && (out.length + 1 < at.all || !this.held(before, out))) {
         out = [...out, y]; continue;
@@ -119,8 +124,16 @@ export class Obligations {
   // about takes no place left free that would make the four full, only a way's or a bare row's; a place that leaves
   // the four short of full is theirs (the lead's rulings, 3 December; OR-7362).
   static held<T extends Weighed>(ranked: T[], four: T[]): T | undefined {
-    return ranked.find(r => r.marked && this.free(r, four));
+    return ranked.find(r => r.marked && this.free(r, four) && !this.second(r, four));
   }
+  // One of several here who would come along, another of them led: the shop is its keeper's before a second stranger's
+  // for hire (two who stood in a first town's store had left the storekeeper under More ways, in two towns of five; the
+  // lead, 27 December, OR-12852).
+  private static second(x: Weighed, four: Weighed[]): boolean {
+    const at = four.indexOf(x), before = at < 0 ? four : four.slice(0, at);
+    return this.hired(x) && before.some(o => this.hired(o));
+  }
+  private static hired(x: Weighed): boolean { return x.best === 'companion' && x.c.kind === 'talk'; }
   // The row owed least, the last of those owed alike.
   private static least<T extends Weighed>(xs: T[], down: boolean): T | undefined {
     return xs.map((x, i) => ({ x, i })).sort((a, b) => this.rank(this.duty(b.x, down)) - this.rank(this.duty(a.x, down))

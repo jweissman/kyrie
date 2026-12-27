@@ -22,6 +22,30 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Test: refuses to adjudicate while anyone in the company has fallen: a fall, a death and a system shock are the dice's
     Sources: the owner, 26 December (asks/2026-12-26-dm-fidelity-and-ground-rules.md); DR-469
 
+  Scenario: Somebody is made over the play service by the page's own questions, and what it does not offer is refused
+    Spec: test/play-service.test.ts
+    In: the common play service
+    Test: replays offered creation choices on the same engine and refuses closed choices
+    Sources: the owner, 27 December (asks/2026-12-27-play-qol.md); DR-490
+
+  Scenario: A calling's specialization is asked for by its name, and one that is closed or could be two is refused
+    Spec: test/play-service.test.ts
+    In: the common play service
+    Test: resolves specialization names and rejects invalid or forbidden choices in a draft
+    Sources: the owner, 27 December (asks/2026-12-27-play-qol.md); DR-490
+
+  Scenario: A sheet or a painting given out is a snapshot that ends within the hour, and with its room
+    Spec: test/play-service.test.ts
+    In: the common play service
+    Test: limits share snapshots, expires them and revokes a room's links
+    Sources: the owner, 27 December (asks/2026-12-27-play-qol.md); DR-490
+
+  Scenario: Nothing of a room is read without a credential but what its DM has given out
+    Spec: test/play-service-mcp.test.ts
+    In: remote play authentication
+    Test: serves only explicitly shared snapshots without a credential
+    Sources: the owner, 27 December (asks/2026-12-27-play-qol.md); DR-490
+
   @OR-8136 @P2 @requirement
   Scenario: Minimal Studio: from a scene on the page to its source line, edited, linted and replayed
     Wanted: On the page in a dev mode each line and row carries its source (bound identity's file and line, OR-7968); open

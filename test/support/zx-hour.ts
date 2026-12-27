@@ -196,7 +196,8 @@ export class ZxHour {
       await this.find(/store$/);
     }
     await this.look('the store');
-    await this.find(/^Talk to/);
+    // Its keeper, before whoever else is in it for hire.
+    await this.find(/^Talk to Levan/);
     await this.look('the keeper talked to');
     await this.find(/^Trade$/);
     await this.look('the trade');

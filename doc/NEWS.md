@@ -313,6 +313,13 @@ unchanged: would a player willingly make a fifth expedition?
   blow, and nobody is bleeding and unhurt at once. While you lie senseless, whoever acts for the company is named.
   Whoever is described with a tool or a weapon has it: the woodcutter fights with her axe and carries her rope (OR-12800
   to OR-12809, OR-12811).
+- **At a table elsewhere, you are made as the page makes you.** Over the play service a life is begun by the same questions
+  the page asks, down to the weapon and which roll goes where, and a calling's specialization can be asked for by name.
+  Anyone in the room can read a sheet or see what is painted there, and its DM can give out a link that lasts an hour
+  (DR-490).
+- **The gold does not send you back and forth.** It leaves a door of a place till last where there is more to see
+  inside, says which way is lit, and advises rest only where rest can be had. A warning is said once. A lost sister is
+  looked for until there is word of her (OR-12830 to OR-12837).
 
 ## Next to land
 
