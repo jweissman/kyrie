@@ -47,6 +47,14 @@ class Country {
     t.campaign.refreshProjection();
     return t.look();
   }
+  // Hob Ware brought down, as by a blow.
+  static fell(t: Tiny): Tiny {
+    const { creatures } = t.campaign as unknown as { creatures: CreatureStore };
+    const lease = creatures.acquire([t.campaign.readout.partyIds.find(id => id.includes('hob'))!]);
+    try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
+    t.campaign.refreshProjection();
+    return t.look();
+  }
   private static staged(brick: string): string {
     return `Stage favour "a favour" of ${brick} at ?here when travelsWith(?who, party)
     and at(party, ?here) and hasStopped(party) and mayAsk(?who) {
@@ -112,12 +120,16 @@ describe('a companion asks a favour of the company', () => {
     expect(left.journey.latest).toContain('The man with the adze sits down in the road');
   }, 30_000);
   it('a lamp lit brings an old man in; one left dark costs the company whoever asked', async () => {
+    // By night, whenever it was lit: held for him at four in the afternoon, he had come in by its light at once
+    // (OR-12502).
     const lit = await Country.asked('dark-lamp');
     await lit.play('Go out and hold the ladder for Hob Ware', ...Country.hours(5));
+    expect(lit.journey.latest).not.toContain('He came in by the lamp');
+    await lit.play(...Country.hours(9));
     expect(lit.journey.latest).toContain('He came in by the lamp');
     expect(Country.along(lit)).toBe(true);
     const dark = await Country.asked('dark-lamp');
-    await dark.play('Tell Hob Ware there is no time for the lamp', ...Country.hours(5));
+    await dark.play('Tell Hob Ware there is no time for the lamp', ...Country.hours(14));
     expect(dark.journey.latest).toContain('goes home to bury him');
     expect([Country.along(dark), dark.where('hob')]).toEqual([false, 't__green']);
   }, 30_000);
@@ -166,6 +178,8 @@ describe('a companion asks a favour of the company', () => {
     expect(led(t)).toEqual([...answers, 'Talk to Ruth Coll about a bed']);
     await t.play('To the green', 'Take Ansa Pell on', ...Country.hours(2));
     expect(led(Country.hurt(t))).toEqual([...answers, 'Rest six hours']);
+    // And says whose asking it is that will not wait (OR-12507).
+    expect(t.glance.continuance?.said).toBe('What Hob Ware asks of you will not wait that long.');
   }, 30_000);
   // A brick's place is its `home`, which is a word of the shared rules too (home(group, place)): bound to a place, it
   // had renamed theirs, and a second module at that place was refused, the life with it (OR-11164).
@@ -231,4 +245,32 @@ describe('a companion asks a favour of the company', () => {
     await dark.play('Tell Hob Ware there is no time for the lamp');
     expect(Country.standing(dark)).toBe(before);
   }, 30_000);
+});
+describe('where and by whom a favour is answered', () => {
+  // A wall was gone over from a shrine a mile off, and its hare found there (OR-12501).
+  it('is answered at the wall it is of, and from anywhere else by letting whoever asked go back', async () => {
+    const t = await Country.asked('hares-in-the-wall'), offers = (l: string) => t.journey.offers(l);
+    const over = 'Go over the wall with Hob Ware';
+    const back = 'Give Hob Ware two hours to go back to the wall', keep = 'Tell Hob Ware the wall will keep';
+    expect([over, back, keep].map(offers)).toEqual([true, false, true]);
+    await t.play('To the mine');
+    expect([over, back, keep].map(offers)).toEqual([false, true, true]);
+    // Answered at the last of its hours, what comes of it comes after a while, not in the same breath.
+    await t.play(...Country.hours(3), back);
+    expect(t.journey.latest).toContain("comes back with a child's shoe");
+    expect(t.journey.latest).not.toContain('out of nothing');
+    await t.play(...Country.hours(3));
+    expect(t.journey.latest).toContain('out of nothing');
+    const tooth = await Country.asked('bad-tooth');
+    await tooth.play('To the mine');
+    const smith = tooth.journey.offers("Pay the smith, and hold Hob Ware's hand");
+    expect([smith, tooth.journey.offers('Draw it yourself')]).toEqual([false, true]);
+  }, 20_000);
+  it('is not answered by, nor comes back on, whoever lies senseless, until they wake', async () => {
+    const t = await Country.asked('hares-in-the-wall'), keep = 'Tell Hob Ware the wall will keep';
+    Country.fell(t);
+    expect(t.journey.offers(keep)).toBe(false);
+    await t.play(...Country.hours(6));
+    expect(t.journey.latest).not.toContain('going back to look at that wall');
+  }, 20_000);
 });

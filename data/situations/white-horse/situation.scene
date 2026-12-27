@@ -12,7 +12,7 @@ flags: ahead, refused, over
 // A fortune told at a fair, for a penny, which was too much.
 ## Glossary
 it is new: not askedFavour(asker)
-nobody has answered: not ahead(asker) and not refused(asker) and not over(asker)
+nobody has answered: not ahead(asker) and not refused(asker) and not over(asker) and not pastAnswering(asker)
 you walk in front: ahead(asker)
 it is nonsense: refused(asker)
 the horse finds you in front: ahead(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker) and at(you, ?p) and not indoors(?p)

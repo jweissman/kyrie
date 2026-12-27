@@ -17,12 +17,14 @@ facts:
 // wicks goes with the company, and the lamplighter is out on the hill.
 ## Glossary
 it is new: not askedFavour(asker)
-nobody has answered: not lit(asker) and not refused(asker) and not come(uncle)
+nobody has answered: not lit(asker) and not refused(asker) and not come(uncle) and not pastAnswering(asker)
+you are by the green: at(you, home) or at(you, green) or (at(you, ?p) and connects(?way, ?p, green))
+you are gone on: not at(you, home) and not at(you, green) and not (at(you, ?p) and connects(?way, ?p, green))
 the lamp is lit: lit(asker)
 the lamp stays dark: refused(asker)
 the post is dark: not lit(asker) and not come(uncle)
-he is in: lit(asker) and not come(uncle) and favourDue(asker)
-he is not in: travelsWith(asker, you) and not lit(asker) and not come(uncle) and favourDue(asker) and at(you, ?p) and not indoors(?p)
+he is in: lit(asker) and not come(uncle) and favourDue(asker) and dark()
+he is not in: travelsWith(asker, you) and not lit(asker) and not come(uncle) and favourDue(asker) and dark() and at(you, ?p) and not indoors(?p)
 word can reach you: lit(asker) and come(uncle) and travelsWith(asker, you) and not thanked(you) and at(you, ?p) and not indoors(?p)
 it is over: come(uncle)
 the lamp burns late: come(uncle) and not lit(asker)
@@ -40,16 +42,19 @@ UNCLE: the old man with the pack, who lit the lamps once (nowhere)
 ---
 SCENE THE POST at green
 [as feature] [when the post is dark] *A lamp-post stands on the green with its glass black.*
-[as feature] [when the lamp is lit] *The lamp on the post burns. The glass is clean, and there is a new wick in it.*
-[as feature] [when the lamp burns late] *The lamp on the post burns, though it is late for that. There is a pair of cut boots at the foot of it.*
+[as feature] [when the lamp is lit] *The lamp on the post burns. The glass is clean, the wick new.*
+[as feature] [when the lamp burns late] *The lamp on the post burns, though it is late for that. Cut boots stand at the foot of it.*
 ---
 SCENE THE ASKING at home
-[as sound] [when it is new] *'My uncle is coming over the hill,' says {asker}. 'He sees nothing after sundown, and the lamp on the green has been out for years. He will be on the quarry path in four hours. I have his wicks. Hold the ladder for me.'*
+[as sound] [when it is new] *'My uncle is coming over the hill,' says {asker}. 'He sees nothing after sundown, and the lamp on the green has been out for years. He will be on the quarry path tonight. I have his wicks. Hold the ladder for me.'*
 ---
 SCENE THE ANSWER with asker
-* Go out and hold the ladder for {asker} [when nobody has answered; 30 minutes]
-    *{asker} wipes the glass, sets the wick and lights it, and stays up the ladder a while longer than the work needs.*
+* Go out and hold the ladder for {asker} [when nobody has answered and you are by the green; 30 minutes]
+    *{asker} wipes the glass, sets the wick and lights it, and is a long while coming down.*
     (the lamp is lit) ({asker} is obliged to you) (the inns hear of lamp lit)
+* Let {asker} go back and light the lamp [when nobody has answered and you are gone on; 2 hours]
+    *{asker} comes back with black hands. 'It burns,' {they asker} says.*
+    (the lamp is lit) ({asker} likes you) (the inns hear of lamp lit)
 * Tell {asker} there is no time for the lamp [when nobody has answered]
     *{asker} puts the wicks away.*
     (the lamp stays dark) ({asker} is refused)
@@ -59,7 +64,7 @@ SCENE THE QUESTION with asker
 ASKER. He lit every lamp in this town once. He still looks up at each one as he goes by.
 ---
 EVENT heard when it is new
-({asker} wants it within 4 hours)
+({asker} wants it within 8 hours)
 ---
 EVENT in when he is in
 (it is over) (the old man with the pack is brought to home)

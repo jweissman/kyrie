@@ -12,7 +12,7 @@ flags: told, walked, over
 // Somebody went out for some air.
 ## Glossary
 it is new: not askedFavour(asker)
-nobody has answered: not told(asker) and not walked(asker) and not over(asker)
+nobody has answered: not told(asker) and not walked(asker) and not over(asker) and not pastAnswering(asker)
 it is said to their faces: told(asker)
 you walk on: walked(asker)
 the fiddler comes by: told(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker) and at(you, ?p) and not indoors(?p)

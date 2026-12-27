@@ -13,7 +13,7 @@ flags: given, kept, come, over
 // Somebody has taken an egg out of a nest, and what laid it is following.
 ## Glossary
 it is new: not askedFavour(asker)
-nobody has answered: not given(asker) and not kept(asker) and not come(mother)
+nobody has answered: not given(asker) and not kept(asker) and not come(mother) and not pastAnswering(asker)
 the egg is put down: given(asker)
 the egg is kept: kept(asker)
 nobody follows: given(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)

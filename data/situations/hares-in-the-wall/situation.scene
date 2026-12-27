@@ -12,7 +12,9 @@ flags: looked, refused, over
 // Somebody's father was here before them, for longer than he told.
 ## Glossary
 it is new: not askedFavour(asker)
-nobody has answered: not looked(asker) and not refused(asker) and not over(asker)
+nobody has answered: not looked(asker) and not refused(asker) and not over(asker) and not pastAnswering(asker)
+you are at the wall: at(you, home)
+you are gone on: not at(you, home)
 you have looked: looked(asker)
 you have gone by: refused(asker)
 it is thought over: looked(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
@@ -29,9 +31,12 @@ SCENE THE ASKING at home
 [as sound] [when it is new] *{asker} has stopped at the wall. Forty short marks are cut in it, and under them a hare. 'My father cut hares on everything,' {they asker} says. 'He told us he was two days in here. Give me an hour with it.'*
 ---
 SCENE THE ANSWER with asker
-* Go over the wall with {asker} [perception against forty years of dust 12; when nobody has answered; an hour]
+* Go over the wall with {asker} [perception against forty years of dust 12; when nobody has answered and you are at the wall; an hour]
     success: *Low down is a stone with a hare on it, and it turns. Behind it are eleven coins in a child's shoe. 'That was mine,' says {asker}. 'I was beaten for losing it.'* (you have looked) (+11 gold) ({asker} is obliged to you)
-    failure: *You find a second hare, a better one, and a long way under it a third with no ears.* (you have looked) ({asker} likes you)
+    failure: *You find a second hare, a better one, and a long way under it a third with no ears.* (you have looked) ({asker} likes you) ({asker} thinks it over)
+* Give {asker} two hours to go back to the wall [when nobody has answered and you are gone on; 2 hours]
+    *{asker} comes back with a child's shoe. 'Mine,' {they asker} says. 'It was behind the hare.'*
+    (you have looked) ({asker} is obliged to you)
 * Tell {asker} the wall will keep [when nobody has answered]
     *{asker} scratches a hare beside his, badly, and comes on.*
     (you have gone by) ({asker} is refused)

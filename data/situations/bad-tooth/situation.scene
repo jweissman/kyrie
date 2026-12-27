@@ -13,7 +13,8 @@ flags: drawn, wrong, refused, over
 // There is a smith on every green, and a pair of tongs in every smithy.
 ## Glossary
 it is new: not askedFavour(asker)
-nobody has answered: not drawn(asker) and not wrong(asker) and not refused(asker) and not over(asker)
+nobody has answered: not drawn(asker) and not wrong(asker) and not refused(asker) and not over(asker) and not pastAnswering(asker)
+you are by the green: at(you, home) or at(you, green) or (at(you, ?p) and connects(?way, ?p, green))
 the tooth is out: drawn(asker)
 a tooth is out: wrong(asker)
 the tooth stays in: refused(asker)
@@ -31,7 +32,7 @@ SCENE THE ASKING at home
 [as sound] [when it is new] *{asker} has not eaten since yesterday. 'It is a tooth,' {they asker} says, out of one side. 'The smith on the green draws them for three coins. I would like somebody there, in case I hit him.'*
 ---
 SCENE THE ANSWER with asker
-* Pay the smith, and hold {asker}'s hand [when nobody has answered; 30 minutes]
+* Pay the smith, and hold {asker}'s hand [when nobody has answered and you are by the green; 30 minutes]
     *{asker} does hit him. The smith has had worse, and gives {them asker} the tooth in a twist of paper.*
     (the tooth is out) (pay 3 gold) ({asker} is obliged to you)
 * Draw it yourself [brawn against a good root 13; when nobody has answered; 10 minutes]

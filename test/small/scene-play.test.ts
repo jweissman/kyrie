@@ -112,7 +112,11 @@ CARTER. That will do.
       return lines.join().replace(dir, '');
     };
     expect(await said('bad-tooth', '[brawn', '[brawn')).toBe('');
-    expect(await said('bad-tooth', '[brawn', '[strength')).toMatch(/^\/situation\.scene:37:21: error stand: Invalid argument strength/);
+    // At the line the scene has it on now, whatever is written above it.
+    const tooth = readFileSync(join(import.meta.dir, '../../data/situations/bad-tooth/situation.scene'), 'utf8');
+    const line = tooth.split('\n').findIndex(l => l.includes('[brawn')) + 1;
+    expect(await said('bad-tooth', '[brawn', '[strength'))
+      .toStartWith(`/situation.scene:${line}:21: error stand: Invalid argument strength`);
     expect(await said('warm-egg', ', inhabitants', '')).toContain('add inhabitants to the scene\'s `rules:`');
     expect(await said('warm-egg', 'a hook-claw of', 'a hook claw of')).toContain('unknown people or creature claw');
   }, 30_000);

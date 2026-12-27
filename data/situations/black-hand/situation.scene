@@ -12,7 +12,7 @@ flags: cut, maimed, refused, over
 // Somebody with nobody else to ask, who was bitten before the company met them and has said nothing.
 ## Glossary
 it is new: not askedFavour(asker)
-nobody has answered: not cut(asker) and not refused(asker) and not over(asker)
+nobody has answered: not cut(asker) and not refused(asker) and not over(asker) and not pastAnswering(asker)
 the bite is out: cut(asker)
 the fingers are gone: maimed(asker)
 the glove stays on: refused(asker)
