@@ -161,7 +161,7 @@ describe('the rest of a site', () => {
       read.push([t.gold.map(a => a.label), t.glance.continuance?.said]);
     }
     const first = 'beyond the company as it is; more hands, or more seasoning, first.';
-    const from = `Your aim waits: The wolf hollow: the wolf of the hollow is beyond it, and ${first}`;
+    const from = `Your aim waits: The wolf hollow: the wolf of the hollow is there, and ${first}`;
     const more = 'There is more of the old woods to be seen first.';
     expect(read).toEqual([[['To the wolf hollow'], undefined],
       [['To the wood\'s edge'], `The wolf of the hollow here is ${first} ${more}`], [['To the old ride'], `${from} ${more}`],
@@ -179,7 +179,7 @@ describe('the rest of a site', () => {
     const left = 'What is left of the old woods lies past more than the company can take as it stands: more hands, or more '
       + 'seasoning, first.';
     expect(read).toEqual([[['region__ride'], ['To the old ride'],
-      'Nothing here is known to hold what your aim waits on: the old woods is still to be explored.'],
+      'Nothing here is known to hold what your aim waits on: the old woods are still to be explored.'],
     [['region__ride'], [], left], [['region__hollow'], [], left]]);
   });
 });
