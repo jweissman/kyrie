@@ -146,7 +146,7 @@ export class TalkQuestion {
       weighty: screen.weighty ?? [], paying: screen.paying ?? [], coloured });
     const trades = wares.length > 0 || focused.services.length > 0 || (counter?.buys.length ?? 0) > 0;
     // Asking them to go on stands over the page, as the leave does, and takes a row of its four.
-    const on = focus.owed?.with === who ? SpeechOwed.row(focus.owed) : undefined;
+    const { on, past } = SpeechOwed.rows(focus.owed, who);
     // Three rows beside the leave, everything counted (doc/design/menu-items.md rule 2: owed speech takes a slot).
     const { owed, first, room } = this.answered(focused.answers, on ? 2 : 3);
     const { sales, rest: services } = TalkFocus.parted(focused.services);
@@ -166,13 +166,13 @@ export class TalkQuestion {
     const [news, own] = [true, false].map(n => focused.salient.filter(c => !!c.news === n)) as [Choice[], Choice[]];
     const wanted = trades && !leads ? use.wanted.filter(c => !care.includes(c)) : [];
     const salient = [...first, ...care, ...own, ...wanted, ...news];
-    const order: (Choice | 'trade')[] = leads && bears
+    const order = this.after(past, asked, leads && bears
       ? [...salient.filter(bearing), 'trade', ...salient.filter(c => !bearing(c)), ...focused.more]
-      : [...salient, ...leads ? ['trade' as const] : [], ...focused.more];
+      : [...salient, ...leads ? ['trade' as const] : [], ...focused.more]);
     // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
     // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside
     // it unchosen for ten turns.
-    const spent = !salient.length && !leads && !focused.answers.length && !on && order.length > 0
+    const spent = !salient.length && !leads && !focused.answers.length && !on && !past.length && order.length > 0
       && order.every(c => c !== 'trade' && this.spent(asked, c));
     // What Trade bears is what is had within it, as its row's mark is (marks): a talk green for what they would buy had
     // put Trade past its More…, its colour counted as none.
@@ -200,6 +200,11 @@ export class TalkQuestion {
       marks: this.marks(rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
         leave: this.left(g, who, talk, replies),
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
+  }
+  // The rest of an earlier answer (SpeechOwed.past): after what has not been asked, before what only says itself again.
+  private static after(past: Choice[], asked: string[], asks: (Choice | 'trade')[]): (Choice | 'trade')[] {
+    const at = asks.findLastIndex(c => c === 'trade' || !this.spent(asked, c)) + 1;
+    return [...asks.slice(0, at), ...past, ...asks.slice(at)];
   }
   // How the trade opens, and what they buy; or, where they will not deal with the company, why.
   private static dealt(who: string, trade: Trading, { counter, campaign, drawn }: { counter?: Counter;
