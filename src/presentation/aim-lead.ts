@@ -120,7 +120,8 @@ export class AimLeading {
       return unshut ?? within ?? AimMeans.lead(campaign, def, named) ?? { aim, source: 'here', next: [stand.here] };
     }
     const among = this.among(campaign, stand, this.addressed(campaign, def, named));
-    if (!among && !this.entered(campaign, stand, named)) {
+    const home = !among && AimSought.home(campaign, stand, def, named).length > 0;
+    if (home || (!among && !this.entered(campaign, stand, named))) {
       return unshut ?? within ?? this.sought(campaign, stand, def) ?? AimMeans.lead(campaign, def, named)
         ?? { aim, source: 'toward', next: [...named] };
     }
