@@ -293,6 +293,9 @@ unchanged: would a player willingly make a fifth expedition?
   it. In the Spectrum the country about you is a small drawn map, under your aim and what is left to eat and to burn. A
   ranger has a bow. The face you liked beside the names is the one you set out with (OR-12751 to OR-12756, OR-12535,
   OR-12536).
+- **Sent back is not the end of it.** Come home from a band that sent you back, and whoever keeps the inn names it and
+  says how to go in on it; the second time, the Company's old hand will go down with you for half her hire. A band drawn
+  out of a room brings whoever stands beside it, and the grey render strikes twice (OR-12302, OR-12304, OR-12305).
 
 ## Next to land
 
