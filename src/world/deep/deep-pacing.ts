@@ -11,6 +11,7 @@ import type { DeepLayout, DeepLevel, DeepLink, DeepRoom } from './deep-layout';
 import { Stones, type DeepStone } from './stones';
 import { DeepPlacement } from './deep-placement';
 import { DeepGates } from './deep-gates';
+import { DeepSeconds } from './deep-seconds';
 import { Challenge } from '../challenge';
 
 // Who is met in a room: a group of a depth's dwellers, at a level, perhaps with an aspect; an elite is fewer and
@@ -115,7 +116,8 @@ export class DeepPacing {
     // level is sure of them.
     const lived = this.doored(this.secured(DeepPlacement.settled(drawn, layout, level), path), layout, kept);
     const guarded = held ? DeepGates.held(lived, held) : lived;
-    return this.assured(spec, DeepPlacement.hoarded(guarded, hoards), { depth: level.index,
+    const joined = DeepSeconds.joined(DeepPlacement.hoarded(guarded, hoards), level, { path, feet, key });
+    return this.assured(spec, joined, { depth: level.index,
       draw: new Draw(`${key}:${level.id}:assured`), kept, order, laid });
   }
   // Whoever is dealt to a room: the deep's own, or on the first level under a country it was not written for the
@@ -235,7 +237,7 @@ export class DeepPacing {
   // an entrance, whoever holds it of the level's own danger and no more. By its place in the run from the main one, a
   // second way's foot had held a party a level graver than the stair's, a bear and what lay in wait beside it, met by
   // a first-level company at the last rung (talirawe's haulage; OR-10700).
-  private static feet(layout: DeepLayout, level: DeepLevel): Set<string> {
+  static feet(layout: DeepLayout, level: DeepLevel): Set<string> {
     const ids = new Set(level.rooms.map(r => r.id));
     const above = new Set(layout.levels.filter(l => l.index < level.index).flatMap(l => l.rooms.map(r => r.id)));
     return new Set(layout.links.flatMap(l => l.between && ids.has(l.b) && above.has(l.a) ? [l.b] : []));

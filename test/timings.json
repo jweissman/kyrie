@@ -3006,6 +3006,8 @@
     "test/small/every-danger-said.test.ts": 1200,
     "test/small/left-company.test.ts": 1550,
     "test/small/first-hour-lines.test.ts": 490,
-    "test/mint-rooms.test.ts": 6970
+    "test/mint-rooms.test.ts": 6970,
+    "test/small/deep-seconds.test.ts": 1800,
+    "test/small/first-foe.test.ts": 1100
   }
 }

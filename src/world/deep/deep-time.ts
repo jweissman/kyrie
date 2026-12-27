@@ -8,6 +8,7 @@ import type { DeepLayout, DeepLevel } from './deep-layout';
 import { DeepKnown } from './deep-known';
 import { DeepParley } from './deep-parley';
 import { DeepRooms } from './deep-rooms';
+import { DeepSeconds } from './deep-seconds';
 import { DeepSounds } from './deep-sounds';
 import { DeepCarried } from './deep-carried';
 
@@ -15,8 +16,10 @@ import { DeepCarried } from './deep-carried';
 // place among those they may move into (n).
 interface Succession { id: string; beyond: string; level: string; gone: string; room: string; n: number;
   first: boolean }
-// A band of newcomers: its id, its kind, the rank it comes in at, and the band it follows (none for the first).
-export interface Wave { id: string; group: DeepGroup; rank: number; after?: string }
+// A band of newcomers: its id, its kind, the rank it comes in at, the band it follows (none for the first), and who
+// stands with it (DeepSeconds), of the level's own rank.
+export interface Wave { id: string; group: DeepGroup; rank: number; after?: string;
+  second?: Pick<Wave, 'id' | 'group' | 'rank'> }
 
 // What a deep site does while the company is away. Its levels are not emptied for good: on each, bands from deeper
 // in wait beyond the workings, one after another. The first dawn after the company has killed a room's dwellers and
@@ -72,16 +75,19 @@ export class DeepTime {
       const group = new Draw(`${key}:newcomers:${level.index}:${n}`).pick(from);
       waves.push({ id: `${level.id}_newcomers${n + 1}`, group, rank: rank + n, after: waves.at(-1)!.id });
     }
-    return waves;
+    // Of no kind come in with another: by then the level's own are going.
+    const met = DeepSeconds.kinds(waves);
+    return waves.map(w => {
+      const group = DeepSeconds.of(w.group, met, `${key}:${w.id}`);
+      return group ? { ...w, second: { id: `${w.id}_beside`, group, rank } } : w;
+    });
   }
   private static wave(w: Wave, at: { layout: DeepLayout; level: DeepLevel; beyond: string; held: DeepContent[];
     purpose: DeepPurpose; key: string }): string[] {
-    const { layout, level, beyond, held } = at, { id, group } = w;
-    const who = (group.species ? `Species ${group.species}.` : `Ancestry ${group.ancestry}. Calling ${group.calling ?? 'warrior'}.`)
-      + DeepRooms.varied(group.variations);
+    const { layout, level, beyond, held } = at, { id, group, second } = w;
     const kind = group.species ? Canon.creature(group.species).type : undefined;
-    return [...this.kyr('band', { id, label: group.label, beyond, role: group.role, who, count: String(group.count),
-      rank: String(w.rank), temperament: group.temperament }),
+    return [...this.band(w, beyond),
+    ...second ? [...this.band(second, beyond), ...this.kyr('second', { id: second.id, by: id, beyond })] : [],
     // Newcomers of a people, who talk, would rather bargain than fight a company that outmatches them (OR-8103).
     ...group.bargains ?? !!group.ancestry ? this.kyr('bargain', { id, label: group.label, beyond }) : [],
     ...DeepParley.spoken(id, group),
@@ -112,6 +118,11 @@ export class DeepTime {
     picked: 'The dead you left here have been dragged into a corner and picked over, and the place smells of something'
       + ' else now: whoever lives here came after you went.',
   };
+  private static band({ id, group, rank }: Pick<Wave, 'id' | 'group' | 'rank'>, beyond: string): string[] {
+    return this.kyr('band', { id, label: group.label, beyond, role: group.role, count: String(group.count),
+      who: DeepRooms.who(group) + DeepRooms.varied(group.variations), rank: String(rank),
+      temperament: group.temperament });
+  }
   static readonly template = KyrTemplates.parse(text);
   private static kyr(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.group(this.template, group, values, 'deep time');

@@ -35,8 +35,9 @@ class Newcomers {
   static beaten(c: Campaign): number {
     const read = c.readout, here = c.world.one('at', 'party'), standing = (g: string) => c.world.one('at', g) === here
       && c.world.test({ kind: 'call', name: 'able', args: [g] } as never);
-    const foes = Object.keys(read.inhabitants).filter(standing)
-      .flatMap(g => Beside.members(c.world, read.inhabitants, g)).filter(id => !read.partyIds.includes(id))
+    // (Each once: the gnolls and their cur stand there as two bands, each beside the other.)
+    const foes = [...new Set(Object.keys(read.inhabitants).filter(standing)
+      .flatMap(g => Beside.members(c.world, read.inhabitants, g)))].filter(id => !read.partyIds.includes(id))
       .map(id => read.creatures.find(x => x.id === id)!);
     const us = read.partyIds.map(id => read.creatures.find(x => x.id === id)!).filter(x => x.state.hp > 0);
     expect(foes.length).toBeGreaterThan(0);

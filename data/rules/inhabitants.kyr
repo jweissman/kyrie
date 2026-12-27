@@ -196,8 +196,10 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // the company no longer, and does not come on.
   Rule temper_let_go when warned(?g, ?c) and (not together(?g, ?c) or not sees(?c, ?g)) { Retract warned(?g, ?c). }
   // The first meeting: a warning stops the company where it stands, whatever it was doing, and it must answer.
+  // One that stands beside another who warns leaves it to them, and is fought with them (OR-12300: "The gnolls stand
+  // their ground and watch you. The cur stands its ground and watches you.", and the news of the room held back).
   Rule temper_warns when faced() and facing(?g) and temperament(?g, ?t) and warnsFirst(?t) and company(?c) and confronts(?g, ?c) and not warned(?g, ?c)
-    and warning(?g, ?w) says "{?w}" again "{temper_words_warned}" then "{temper_words_warned_more}" {
+    and not (beside(?g, ?l) and temperament(?l, ?u) and warnsFirst(?u) and confronts(?l, ?c)) and warning(?g, ?w) says "{?w}" again "{temper_words_warned}" then "{temper_words_warned_more}" {
     Assert warned(?g, ?c). Assert halts(?g, ?c). Set patience(?g) to watch(clock) + 1.
   }
   Relation warnsFirst(temperament).

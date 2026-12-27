@@ -39,8 +39,8 @@ describe('two fights in one', () => {
       moved: false };
     const leaf = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign), told);
     const lines = (leaf.exchange?.lines ?? []).map(l => l.text);
-    // Whatever keeps the shaft bottom (the world's own draw, OR-11175).
-    const keeper = s.campaign.module.entities.find(e => e.id === hounds)!.name.replace(/^the /, '').split(' ').at(-1)!;
+    // Whatever keeps the shaft bottom (the world's own draw, OR-11175), by its name's last word, without its role.
+    const keeper = s.campaign.module.entities.find(e => e.id === hounds)!.name.split(',')[0]!.split(' ').at(-1)!;
     expect(lines.some(l => l.toLowerCase().includes(keeper.replace(/s$/, '').toLowerCase()))).toBe(true);
     // Each fight's end told once, the rats' and then the keepers' (OR-8701: the second's had been dropped as said).
     // Each in its own words, over whom it was won (FightEnd: the fight's own end, never the other's).

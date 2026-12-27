@@ -24,9 +24,10 @@ export class DeepPlans {
     const { purpose, layout, key } = laid, content = DeepPacing.plan(purpose, layout, key);
     const { id, heart } = this.kept(layout), k = purpose.keeper;
     return { ...laid, content, bands: [...content.flatMap(c => this.dwelling(c)),
-      ...layout.levels.flatMap(level => DeepTime.coming(purpose, level, content, { key, waves: at.waves }).map(w => ({
-        id: w.id, name: w.group.label, room: DeepTime.beyond(level), level: level.index, rank: w.rank,
-        count: w.group.count, ...this.kind(w.group), beyond: true as const }))),
+      ...layout.levels.flatMap(level => DeepTime.coming(purpose, level, content, { key, waves: at.waves })
+        .flatMap(w => w.second ? [w, w.second] : [w]).map(w => ({
+          id: w.id, name: w.group.label, room: DeepTime.beyond(level), level: level.index, rank: w.rank,
+          count: w.group.count, ...this.kind(w.group), beyond: true as const }))),
       { id, name: k.label, room: heart.id, level: heart.level, rank: k.level, count: 1, ...this.kind(k),
         keeps: true },
       ...(at.below ? DeepBelow.wardens(purpose, layout, key) : []).map(({ warden, ...w }) => ({ id: w.id,
