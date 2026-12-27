@@ -3053,10 +3053,10 @@
     "test/small/held-way-down.test.ts": 3000,
     "test/small/town-hires.test.ts": 3700,
     "data/adventures/strawking/specs": 27000,
-    "test/features/conflict/company-holds.pin.test.ts": 1287,
-    "test/features/conflict/hand-named.pin.test.ts": 1513,
-    "test/features/conflict/meal-before-a-fight.pin.test.ts": 1264,
-    "test/features/conflict/turns-told.pin.test.ts": 1561,
-    "test/features/world/described-have-it.pin.test.ts": 2196
+    "test/company-holds.test.ts": 1287,
+    "test/described-have-it.test.ts": 2196,
+    "test/hand-named.test.ts": 1513,
+    "test/meal-before-a-fight.test.ts": 1264,
+    "test/turns-told.test.ts": 1561
   }
 }

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
-import { Battle } from '../../../src/arena';
-import { CompanyFight } from '../../../src/company-fight';
-import { Content } from '../../../src/content';
-import type { Command, CompanyOrder } from '../../../src/model';
-import { ChoiceList } from '../../../src/presentation/choice-list';
-import { CombatModel } from '../../../src/ui/combat-model';
-import { Tactics } from '../../../src/tactics';
+import { Battle } from '../src/arena';
+import { CompanyFight } from '../src/company-fight';
+import { Content } from '../src/content';
+import type { Command, CompanyOrder } from '../src/model';
+import { ChoiceList } from '../src/presentation/choice-list';
+import { CombatModel } from '../src/ui/combat-model';
+import { Tactics } from '../src/tactics';
 
 // "Company, hold" is a word kept (impatient-presser-v3-8, P125; OR-12801): a company told to hold strikes no blow. It
 // had been answered with "Aelric strikes at the white crocodile and misses.", since one with nobody to cover or tend

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { SecondPerson } from 'kyr-lang';
-import { MenuTree } from '../../../src/frame/menu-tree';
-import { Hand } from '../../../src/presentation/hand';
-import { Tiny } from '../../support/tiny';
-import { Wounded } from '../../support/wounded';
+import { MenuTree } from '../src/frame/menu-tree';
+import { Acting } from '../src/narrative/acting';
+import { Hand } from '../src/presentation/hand';
+import { Tiny } from './support/tiny';
+import { Wounded } from './support/wounded';
 
 // Whoever acts for the company is named, in the row and in what is told, while the one who plays lies senseless
 // (OR-12803): a warrior at 0 of 12 had been told "You ask Colin Brook to come with you", and he "gets up against you";
@@ -46,8 +47,8 @@ describe('the acts of a company whose own player is down', () => {
     await t.perform('bind_wounds(t__member_party_1)');
     expect(t.leaf.exchange?.said).toBe('Odile binds your wounds.');
     await t.perform('lead(t__colin)');
-    const asked = Hand.saying(t.campaign, t.campaign.history.at(-1)!, 'Ask Colin Brook to come with you');
-    expect(asked).toBe('Aelric asks Colin Brook to come with you.');
+    const act = t.campaign.history.at(-1)!, by = Acting.did(t.campaign, act);
+    expect(Hand.told(t.campaign.operator(act.action), 'Ask Colin Brook to come with you', by)).toBe('Aelric asks Colin Brook to come with you.');
     const told = t.leaf.exchange!.lines.map(l => l.text).join(' ');
     expect(told).toMatch(/Colin Brook/);
     expect(told.replace(/[‘'][^’]*[.,!?]’/g, '')).not.toMatch(/\byou\b/i);

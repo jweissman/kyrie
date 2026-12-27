@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
-import { CanonVocabulary } from '../../../src/canon/canon-vocabulary';
-import { NodeBundleSource } from '../../../src/campaign/node-bundle-source';
-import { Overlays } from '../../../src/overlays';
-import { Held } from '../../../src/world/held';
-import { RegionWriter } from '../../../src/world/region-writer';
-import { WorldDrawings } from '../../../src/world/world-drawings';
+import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { Overlays } from '../src/overlays';
+import { Held } from '../src/world/held';
+import { RegionWriter } from '../src/world/region-writer';
+import { WorldDrawings } from '../src/world/world-drawings';
 
 // Whoever is described with a tool or a weapon has it (OR-12802). A woodcutter told of with a coil of rope on her
 // shoulder and an axe over her knees had neither: she fought with her fists, and a gap that asked for a rope offered

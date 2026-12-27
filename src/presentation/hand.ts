@@ -1,12 +1,7 @@
 import { SecondPerson, type Operator } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view';
-import type { CampaignEvent } from '../record';
 import { Acting } from '../narrative/acting';
-import { CampaignReading } from './campaign-reading';
 import { ChoiceKind } from './choice-kind';
 import type { Choice } from './choice-list';
-import { PlayerView } from './player-view';
-import { Spoken } from './spoken';
 import { Words } from './words';
 
 interface Member { name: string; hp: number }
@@ -26,13 +21,6 @@ export class Hand {
     return !by || !row.command || row.tone === 'way' || row.moves || ChoiceKind.time.has(row.does ?? '')
       || /^focus:(?!talk:|ask:)|^view:/.test(row.command) || words.includes(by) || words.includes(': ') ? words
       : `${Words.upper(by)}: ${words.charAt(0).toLowerCase()}${words.slice(1)}`;
-  }
-  // The act as the page says it was done, by the words of the row it was chosen by; done to the one who plays, to
-  // them ("Aelric binds your wounds.").
-  static saying(campaign: CampaignView, event: CampaignEvent, words: string): string {
-    const action = campaign.operator(event.action), said = Spoken.said(action, words), by = Acting.did(campaign, event);
-    const who = by && action ? CampaignReading.player(campaign) : undefined;
-    return this.told(action, (who && PlayerView.yours(campaign, action!, who)) ?? said, by);
   }
   // An act as it is told, of whoever did it: "Aelric asks Colin Brook to come with you."; the company's own as it is.
   static told(action: Operator | undefined, words: string, by: string | undefined): string {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { Tiny } from '../../support/tiny';
+import { Tiny } from './support/tiny';
 
 // The day's meal, had on the way into a fight, is told as eaten (OR-12805): the last telling of the fight said "You
 // give up a ration (1 left).", the meal's own mark being in the part of the command before it, and none in the fight's.
