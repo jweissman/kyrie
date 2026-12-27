@@ -56,6 +56,15 @@ describe('the walk out of a site', () => {
       while (led.log.length < 6 && await led.step()) { expect(led.log.join('\n')).not.toContain('You would need'); }
     });
 
+  it('says what the climb wants beside what bars the stair there', async () => {
+    const slab = `Relation raised(group). Passage stair "the stair" is stair between chamber and mouth
+      opening when raised(party) "A slab stands down across the stair.".`;
+    const t = await Tiny.start(mound(`${band} ${slab}`), { horizon });
+    await t.play(...down, 'Wait a while');
+    expect(t.glance.need?.[0]).toBe('The stair: a slab stands down across the stair; or by the chimney: needs climbing '
+      + 'or a coil of rope; Mik, a storekeeper, sells a coil of rope');
+  });
+
   it('goes up the climb with a rope to climb by', async () => {
     const t = await Tiny.start(mound(band), { horizon });
     await t.play("To Mik's store", 'Talk to Mik', 'Buy a coil of rope', 'To the green', ...down, 'Wait a while');
