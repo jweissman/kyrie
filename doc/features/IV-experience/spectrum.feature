@@ -874,3 +874,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
     Test: says a fight in active time: whether time runs, who acts and what falls next (OR-11903)
+
+  Scenario: draws them small where the region is narrow and short, and has the room for them so
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foe card
+    Test: draws them small where the region is narrow and short, and has the room for them so
