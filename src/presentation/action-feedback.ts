@@ -1,7 +1,7 @@
 import { FeedbackResources } from './feedback-resources';
 import { LineMoments, type SightPart } from './line-moments'; import { FeedbackSights } from './feedback-sights';
 import { CharacterFacts } from '../rules/character-facts';
-import { Narration, type Tidied } from './narration'; import { FightFates } from './fight-fates';
+import { Narration, type Tidied } from './narration'; import { FightFates } from './fight-fates'; import { YieldTold } from './yield-told';
 import { Conditions } from '../ports/conditions';
 import { Undertakings } from './undertakings';
 import { Sentences } from './sentences';
@@ -322,7 +322,7 @@ export class ActionFeedbackView {
     const at = { ...was, used: LineMoments.used(events) };
     // Without who moved first nor a blow's dice: a flight had been told "Initiative: the third wolf 14, … The third
     // wolf misses Wynn (rolled 5, needed 14)" (the laboratory's matrix: 33 arrivals past six sentences, all retreats).
-    const told = events.filter(e => e.type !== 'action' && e.type !== 'initiative'
+    const told = YieldTold.once(events).filter(e => e.type !== 'action' && e.type !== 'initiative'
       && !('amount' in e && e.amount === 0 && e.type !== 'damage')
       && !(e.type === 'remove' && ActionFeedbackView.lacked(before, e.target, e.detail))
       && !(e.type === 'heal' && ActionFeedbackView.parted(before, e.target, was.names)));

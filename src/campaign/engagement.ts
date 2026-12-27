@@ -1,7 +1,7 @@
 import { EventDelta } from '../record/event-delta';
 import { Counted } from '../counted';
 import { Interruption, type BrokenBy } from './interruption';
-import { Delta, ModuleWriter, type Change, type Operator } from 'kyr-lang';
+import { Delta, ModuleWriter, type Change, type Operator, type World } from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
 import type { Moment } from '../model';
 import type { TickHost } from './campaign-tick';
@@ -19,8 +19,15 @@ export interface EngagementHost extends TickHost {
 // assailant can fight, stops whatever the company was doing; the fight that follows is an attack the company did not
 // choose, fought there and then. Afterwards the assault is spent, and a company that ran is back where it came from.
 export class Engagement {
-  // The group falling on the company now, if any.
-  static foe(host: TickHost): string | undefined { return this.foes(host)[0]; }
+  // The group falling on the company now, if any; but for one that waits its time (brought).
+  static foe(host: TickHost, but?: string): string | undefined { return this.foes(host).find(f => f !== but); }
+  // Whoever an act has just set on the company (before: the world before it), who falls on it when the act is over, its
+  // time taken as its row said: an hour's walk back to face a man had come to blows in ten minutes of it (OR-12601).
+  // They may not stand there yet (Bring, which the act's first watch does).
+  static brought({ world, playerActor }: TickHost, before: World): string | undefined {
+    return !world.relates('assails') ? undefined : world.related('assails').find(r => r.args[1] === playerActor
+      && !before.test(ModuleWriter.call('assails', ...r.args)))?.args[0];
+  }
   // Every group falling on the company where it stands.
   static foes(host: TickHost): string[] {
     const player = host.playerActor, world = host.world;

@@ -73,6 +73,7 @@ export class WatchLoop {
     // A company asleep puts its lights out (see FieldUse.advance), and so does one sitting out the hours.
     const asleep = ['recover', 'rough'].includes(action.resolve?.name ?? '')
       || (Transitions.watch(action)?.meanwhile ?? []).some(call => WatchLoop.lightless.includes(call.name));
+    const own = host.persistent ? Engagement.brought(host, before) : undefined;
     for (let tick = 0; tick < watches && !why; tick++) {
       if (journey && tick === watches - 1) { journey.arrive(); }
       host.advanceWatch(combat, asleep);
@@ -88,7 +89,8 @@ export class WatchLoop {
         Consequences.slay(host);
         host.settleWatch(combat);
         // Someone falling on the company stops whatever it was doing, interruptible or not.
-        const foe = Engagement.foe(host), halted = foe ? undefined : Engagement.halt(host);
+        const foe = Engagement.foe(host, tick < watches - 1 ? own : undefined);
+        const halted = foe ? undefined : Engagement.halt(host);
         if (foe) { return { npc, happenings, interrupted: Engagement.announced(host, foe, happenings.slice(said)) }; }
         // What stopped it is told once, among what happened; the response says only that it was stopped.
         // A warning given as the company is stopped is what stopped it: it is told once, not 'X stops you' as well.
