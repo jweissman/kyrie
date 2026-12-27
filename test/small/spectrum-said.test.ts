@@ -14,7 +14,8 @@ import { RowDepth, type Depth, type Why } from '../../src/frame/row-depth';
 import { SceneTold } from '../../src/frame/scene-told';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 import { ZxSaid } from '../../web/reader/spectrum/zx-said';
-import { ZxRows } from '../../web/reader/spectrum/zx-rows';
+import { ZxRows, type ZxRow } from '../../web/reader/spectrum/zx-rows';
+import { ZxKeys } from '../../web/reader/spectrum/zx-keys';
 import { ZxScreen, type ZxParts } from '../../web/reader/spectrum/zx-screen';
 
 // What a press costs, risks or asks is never cut in the Spectrum (OR-11206, the wanderer's run of 24 December, at
@@ -63,6 +64,15 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
       .toBe('To learn more: Beatrix told you some of it');
     expect(said({ source: 'perception', said: 'a closer look would tell you something' }))
       .toBe('To learn: a closer look would tell you something');
+  });
+  // Asked of a page with nothing to say, and left standing once an aim was taken up there (OR-12763).
+  it('is what a key said only while the page it was said of stands', () => {
+    const go = () => undefined, landing = { id: 'go', label: 'To the landing', go };
+    const parts = (rows: ZxRow[], words: string[] = []) => ({ rows, diamond: { words } }) as unknown as ZxParts;
+    const asked = parts([{ id: 'aim', label: 'Take up this aim', go }, landing]);
+    const kept = ZxSaid.keeps(ZxKeys.why(asked, asked.rows[0]), asked);
+    expect(ZxSaid.still(kept, parts([...asked.rows]))).toBe('Nothing stands out here.');
+    expect(ZxSaid.still(kept, parts([{ ...landing, tone: 'undertaking' }], ['your aim']))).toBeUndefined();
   });
   it('has its room under the rows whichever row is lit, a held row\'s asking and all, and is never cut there', () => {
     const card = { id: 'card', label: 'The Wick', say: 'Gift: you never grow weary. Price: no candle lit is ever yours.',
