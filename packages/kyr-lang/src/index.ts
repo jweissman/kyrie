@@ -49,7 +49,7 @@ export { ModuleParser } from './module-parser';
 export type { BoundUnit, ConformedModule, ParsedUnit } from './module-phases';
 export { ModuleSource, type Declared, type DeclaredField, type FileSource, type Provenance, type TopicSpec
 } from './module-source';
-export type { PersonPart } from './person-parts';
+export { PersonParts, type PersonPart } from './person-parts';
 export { ModuleWriter } from './module-writer';
 export { ObservationText, type Said } from './observation-text';
 export { AbilityParser, parseAbility, type Amount, type Area, type ArenaAbility, type Effect, type Save, type Target,

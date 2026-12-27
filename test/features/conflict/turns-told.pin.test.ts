@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { Battle } from '../../src/arena';
-import { Content } from '../../src/content';
-import type { Command } from '../../src/model';
-import { ReadyClock } from '../../src/ready-clock';
+import { Battle } from '../../../src/arena';
+import { Content } from '../../../src/content';
+import type { Command } from '../../../src/model';
+import { ReadyClock } from '../../../src/ready-clock';
 
 // The order of turns a fight in active time tells ("Coming up": FightTold.order) is the order that is played
 // (impatient-presser-v3-8, P99, P124, P135; OR-12800): a foe holding a blow it has gathered has no turn till each it

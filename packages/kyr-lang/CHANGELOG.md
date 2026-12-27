@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.21.0: a generator may say of a person what they carry (`PersonPart`'s `Carries`), and the Kyr of a person's parts is written by the language (`PersonParts.kyr`); `SecondPerson.other` says of one by name what was written of "you", and `SecondPerson.third` a verb as it is said of them.
 - 0.20.0: a script's choice says what cannot be taken back, asked before it is done (`[grave: That is one of your three.]`); a talk's choice that takes time, or does something where its check fails, is an act with them, which had been refused; two `>` choices of one page cut alike at a colon are refused at the second; and a spec sets a figure (`Given measure wrongStone() = 3.`; `SpecStep` `given`'s `value`).
 - 0.19.6: `PutQuestions.by` gives the questions put in a module's rules by who puts them, and `PutQuestions.greeting` what it is to have spoken to somebody, which is when they put theirs.
 - 0.19.5: whether the reading under way has yet to be told of a thing, and it is told now (`WorldReads.fresh`): a reader that notes many readings, one under another, notes them all once in each reading.

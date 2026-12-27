@@ -3052,6 +3052,11 @@
     "test/small/seller-one-off.test.ts": 1300,
     "test/small/held-way-down.test.ts": 3000,
     "test/small/town-hires.test.ts": 3700,
-    "data/adventures/strawking/specs": 27000
+    "data/adventures/strawking/specs": 27000,
+    "test/features/conflict/company-holds.pin.test.ts": 1287,
+    "test/features/conflict/hand-named.pin.test.ts": 1513,
+    "test/features/conflict/meal-before-a-fight.pin.test.ts": 1264,
+    "test/features/conflict/turns-told.pin.test.ts": 1561,
+    "test/features/world/described-have-it.pin.test.ts": 2196
   }
 }

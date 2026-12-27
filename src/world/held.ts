@@ -1,4 +1,4 @@
-import type { PersonPart } from 'kyr-lang';
+import { PersonParts, type PersonPart } from 'kyr-lang';
 import table from '../../data/generation/tables/held.json';
 
 interface Kind { said: string; gives: string; or: string[] }
@@ -18,10 +18,12 @@ export class Held {
   }
   // As a Person's own Kyr (" Carries staff."), for whoever is written from a line of a table.
   static carried(...texts: string[]): string {
-    return [...new Set(texts.flatMap(t => this.of(t)))].map(k => ` Carries ${k}.`).join('');
+    return this.parts(...texts).map(w => ` ${PersonParts.kyr(w)}`).join('');
   }
   // As parts of a Person made as a value (ModuleSource.person).
-  static parts(text: string): PersonPart[] { return this.of(text).map(k => ['Carries', k]); }
+  static parts(...texts: string[]): PersonPart[] {
+    return [...new Set(texts.flatMap(t => this.of(t)))].map(k => ['Carries', k]);
+  }
   private static named(text: string): Kind[] {
     const said = text.replace(this.none, '');
     return this.kinds.filter(k => k.words.test(said));
