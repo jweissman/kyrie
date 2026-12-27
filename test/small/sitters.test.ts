@@ -56,7 +56,7 @@ describe('a sitter for whoever they fit', () => {
       taken.add(id);
     }
     // As the boy on the road in is, by the words his meeting gives him (OR-12166: a grown man with a moustache).
-    const road = 'a boy of ten with a hare in a snare, down in the bracken';
+    const road = 'a boy of ten with a hare in a snare';
     expect(Likeness.sitter(Likeness.of({ role: road, name: 'the boy', sex: 'man', key: 'boy' })!)!.age).toBe('child');
     // None shared with a child a country away; and nobody grown is given one.
     expect(Likeness.sitter(wat({ held: taken }))!.age).toBe('young');
