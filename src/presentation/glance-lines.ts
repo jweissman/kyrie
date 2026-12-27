@@ -121,10 +121,17 @@ export class GlanceLines {
       && !works.has(t.id) && (byId.get(t.id)?.type === 'item' || (byId.get(t.id)?.type === 'thing' && lined.has(t.id))));
     const ranked = [...here.filter(t => lined.has(t.id)), ...here.filter(t => !lined.has(t.id) && t.valuable),
       ...here.filter(t => !lined.has(t.id) && !t.valuable)].slice(0, this.listed);
-    if (!ranked.length) { return undefined; }
+    const armed = this.armed(campaign, screen, at.defs);
+    if (!ranked.length) { return armed.length ? { text: armed.join(' '), subjects: [] } : undefined; }
     const names = ranked.map(t => Typography.plain(t.name));
     const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]!;
-    return { text: this.curl(`You see ${list}.`), subjects: ranked.map(t => t.id) };
+    return { text: [...armed, this.curl(`You see ${list}.`)].join(' '), subjects: ranked.map(t => t.id) };
+  }
+  // What a trap that would hurt the company as it stands says of itself, whole, before what lies here: see
+  // Narrator.paragraphs (OR-12442).
+  private static armed(campaign: CampaignView, screen: Screen, defs: Map<string, Observation>): string[] {
+    const traps = CompanySenses.traps(campaign);
+    return screen.observed.filter(o => traps.get(this.def(defs, o.id)?.about ?? '')).map(o => this.curl(FictionalTime.prose(o.text)));
   }
   // The reading a place newly lit is told by, where the act told lit it.
   static lighting(campaign: CampaignView, screen: Screen, told?: { feedback: { lit?: true } }): Lighting | undefined {
