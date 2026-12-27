@@ -117,6 +117,35 @@ describe('gold at the place the aim names', () => {
     }
     expect(t.glance.acts.filter(a => /wall/i.test(a.label)).map(a => a.label)).toEqual([]);
   });
+  // And what is done first of two to open a way is a step along it, though the way is shut still when it is done
+  // (OR-12566: the pawl of the Calx Gate, oiled, turns, and then the wheel is turned; the oil fetched for it, s7's
+  // commoner stood before the gate with nothing led but an ear to it). To bolt a door shut already is none.
+  it('is on the first of two things that open a way, and never on what shuts it further', async () => {
+    const t = await start(`
+  Place road "the old workings" is site.
+  Place near "the hither end" is room within road indoors.
+  Place far "the gate-house" is room within road indoors.
+  Company party "You" of 1 at near.
+  Passage gateway "the gate" is gate between near and far.
+  Thing gate "the portcullis" on gateway {
+    State rusted blocking "The wheel's pawl is a lump of rust.".
+    State freed blocking "The pawl is black with oil.".
+    State wedged blocking "A wedge is driven under the wheel.".
+    State raised "It has gone up into its slot.".
+    Change wedge "Drive a wedge under the wheel" from rusted to wedged.
+    Change draw "Draw the wedge out" from wedged to rusted.
+    Change oil "Free the pawl" from rusted to freed.
+    Change turn "Turn the wheel" from freed to raised.
+  }
+  Objective through when not been(party, far) toward far "Get to {far}.".
+  Goal false.`);
+    t.follow('through');
+    expect(t.journey.choices().some(c => /drive a wedge/i.test(c.label))).toBe(true);
+    for (const step of ['Free the pawl', 'Turn the wheel', 'To the gate-house']) {
+      expect([golden(t), t.glance.acts.filter(a => /wedge/i.test(a.label))]).toEqual([[step], []]);
+      await t.perform(t.gold[0]!.for ?? t.gold[0]!.command!);
+    }
+  });
   // But what the aim itself is to have shut is its step, though the way stands open: the bound howe's last aim, to shut
   // the door behind the company, said at its door that nothing to further it could be done there (OR-12490).
   it('is on the shutting of an open way, where that is what the aim waits on', async () => {
