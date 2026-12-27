@@ -115,9 +115,9 @@ Module world_bonds "Standing with people, and what each of them values" {
   Relation heardOuting(group, entity). Relation heardDeed(group, entity). Relation askedAfter(group, entity) private.
   Query mayBeTold(g: group) means hearsTalk(g, ?town, ?talk).
   Query wonAt(c: group, s: entity) means felled(c, s) or (felled(c, ?g) and lair(?g, ?p) and within(?p, s)).
-  Query untold(c: group) means outing(c, ?s) and not heardOuting(?k, ?s).
+  Query outingUntold(c: group) means outing(c, ?s) and not heardOuting(?k, ?s).
   Rule outing_begun when peril(?s) and company(?c) and at(?c, ?p) and within(?p, ?s) and not outing(?c, ?s) { Assert outing(?c, ?s). }
-  Rule outing_won when peril(?g) and company(?c) and felled(?c, ?g) and not outingNamed(?c, ?g) and not untold(?c) { Assert outing(?c, ?g). }
+  Rule outing_won when peril(?g) and company(?c) and felled(?c, ?g) and not outingNamed(?c, ?g) and not outingUntold(?c) { Assert outing(?c, ?g). }
   Rule foe_named heard near ?k when company(?c) and outing(?c, ?g) and felled(?c, ?g) and not outingNamed(?c, ?g) and hearsTalk(?k, ?t, inn_talk)
     and together(?c, ?k) and alert(?k) and not hostile(?k, ?c) says "'So {?g} let you by,' says {?k}. 'Well?'" {
     Assert outingNamed(?c, ?g). Assert askedAfter(?k, ?g).
