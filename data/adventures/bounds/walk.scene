@@ -2,11 +2,78 @@
 id: bounds
 title: The Bumping at Fendley
 ---
-EVENT leg_house when hour(clock) >= 9 and not atHouse(party)
-(Assert atHouse(party).) (rector to kitchen) (osmund to kitchen) (mabyn to kitchen)
+// ── The hours of the Bounds: each leg takes its people along with it ────────────────────────────────────────────
+EVENT leg_night when come(party) and not over() and not abed(party) and (eve() and hour(clock) >= 21 or theDay() and hour(clock) < 6)
+(abed) (rector to homes) (osmund to homes) (mabyn to homes) (hob to homes) (sibba to homes) (wat to homes)
 ---
-EVENT leg_meadow when hour(clock) >= 11 and not atMeadow(party)
-(Assert atMeadow(party).) (rector to elder_corner) (osmund to elder_corner) (mabyn to elder_corner)
+EVENT leg_morning when abed(party) and theDay() and hour(clock) >= 6
+(no longer abed) (rector to green) (osmund to green) (mabyn to green) (hob to green) (sibba to ford) (wat to ford)
 ---
-EVENT leg_ford when hour(clock) >= 13 and not atFord(party)
-(Assert atFord(party).) (rector to ford) (osmund to ford) (mabyn to ford) (bram to ford)
+EVENT leg_house when theDay() and not abed(party) and hour(clock) >= 9 and hour(clock) < 11 and not atHouse(party)
+(atHouse) (rector to kitchen) (osmund to kitchen) (mabyn to kitchen)
+---
+EVENT leg_meadow when theDay() and not abed(party) and hour(clock) >= 11 and hour(clock) < 13 and not atMeadow(party)
+(atHouse) (atMeadow) (Assert stale(leg_salers).) (rector to elder_corner) (osmund to elder_corner) (mabyn to elder_corner)
+---
+EVENT leg_ford when theDay() and not abed(party) and hour(clock) >= 13 and not atFord(party) and not over()
+(atHouse) (atMeadow) (atFord) (Assert stale(leg_salers).) (Assert stale(leg_elder).) (rector to ford) (osmund to ford) (mabyn to ford) (bram to ford)
+---
+// Where Mabyn is bumped, once the line is settled: on the true stone, in the open or at dusk; or by the elder.
+EVENT gather_open when (lineWell(party) or lineBack(party)) and not atStone(party)
+(atStone) (Assert stale(leg_halfway).) (rector to culvert_corner) (osmund to culvert_corner) (mabyn to culvert_corner) (sibba to culvert_corner) (wat to culvert_corner)
+---
+EVENT gather_quiet when lineQuiet(party) and hour(clock) >= 18 and not atStone(party)
+(atStone) (Assert stale(leg_halfway).) (mabyn to culvert_corner) (sibba to culvert_corner) (wat to culvert_corner)
+---
+EVENT gather_elder when (boutWon(party) or boutLost(party)) and not atStone(party)
+(atStone) (Assert stale(leg_halfway).) (rector to elder_corner) (osmund to elder_corner) (mabyn to elder_corner)
+---
+SITUATION bump-mabyn at culvert_corner
+[id stone_up] [when atStone(party) and (lineWell(party) or lineBack(party)) and not mabynBumped(party)] *Twenty men from two parishes have had the Kneeler out of the ground, in a mutter of advice, and stood it on its end. Everybody has read the letters on it. Nobody has said anything.*
+[id stone_turf] [if turfCut] [when atStone(party) and not mabynBumped(party)] *Sibba Atery looks at the turfs along the bank, and at your hands, and gives you the spade.*
+[id stone_dusk] [when atStone(party) and lineQuiet(party) and not mabynBumped(party)] *The parishes have gone home to their beer. The Kneeler comes up grey and cold in the long light, and Mabyn finds the T. U., and puts her fingers in it.*
+> [id k_dusk] [when lineQuiet(party) and not atStone(party) and hour(clock) < 18] Cut the turf, and wait for dusk
+*You lift the turfs in the corner one by one and lay them on the bank. The shadow of the hedge comes over the garlic.*
+(Time until hour 18.) (turfCut)
+> [id k_bump] [when onKneeler() and at(mabyn, site) and not mabynBumped(party)] Bump Mabyn on the Kneeler
+SIBBA (to Mabyn). Brace yourself. It's very rude.
+*You take her by the collar and the sash. One. Two. On the third she goes white, and holds on to your sleeve, and does not cry until she has found out that she need not.*
+MABYN. It knows me. (beat) It's got me.
+*Wat Atery is next. They are both extremely sick. Each of them thinks the other the more disgusting, and Sibba Atery has to go and look at the hedge.*
+(20 minutes) (mabynBumped)
+---
+SITUATION bump-elder at elder_corner
+> [id e_bump] [when (boutWon(party) or boutLost(party)) and at(mabyn, site) and not mabynBumped(party)] Bump Mabyn on the elder stone
+*Osmund cannot meet anybody's eye, so it is you who take her by the collar and the sash. One. Two. Three. It is a firm, even, respectful bump, and the stone does nothing at all.*
+*She stands up, and brushes herself down.*
+MABYN (to the ground). It didn't know me.
+(20 minutes) (mabynBumped)
+---
+// The Bounds are finished by dark, whether the stranger comes to the stone or not.
+EVENT bumped_without when resolved() and (day(clock) > boundsDay(party) or hour(clock) >= 20) and not mabynBumped(party)
+(mabynBumped)
+---
+EVENT gone_home when over() and (day(clock) > boundsDay(party) or hour(clock) >= 21) and not goneHome(party)
+(goneHome) (Assert stale(leg_halfway).) (rector to homes) (osmund to homes) (mabyn to homes) (hob to homes) (sibba to homes) (wat to homes) (bram to homes)
+---
+EVENT morning_after when goneHome(party) and day(clock) > boundsDay(party) and hour(clock) >= 6 and not homeAgain(party)
+(homeAgain) (rector to green) (osmund to green) (mabyn to green) (hob to green) (sibba to ford) (wat to ford)
+---
+// ── Endings ─────────────────────────────────────────────────────────────────────────────────────────────────────
+ENDING e_well: The Well Is the Mark when lineWell(party) and mabynBumped(party) and within(party, country)
+*They drive the new stake into the Lady Well's mossed lip that same day, with the wands of both parishes crossed over it and Osmund reading the new words off a slate. Warsh does not need the water. Warsh drinks it anyway, on the first dry day, with ceremony. Fendley, which has gone seven years without saying thank you, finds that it has several.*
+---
+ENDING e_back: Forty Yards when lineBack(party) and mabynBumped(party) and within(party, country)
+*The Lady Well goes back to Warsh by the evening, and Warsh puts a gate on it, and Fendley does not forgive you until Michaelmas. On the Sunday after, Mabyn Undler goes down to the ford alone with a bucket and stands on the Fendley bank. 'Please may we have the water,' she says. Sibba Atery looks at the bucket for some time. 'You may,' she says. 'Now go on. Next week, ask again.'*
+---
+ENDING e_quiet: The Stone That Knew Her when lineQuiet(party) and mabynBumped(party) and within(party, country)
+*They fill the hole in. Every other child in Fendley has been bumped on a gatepost, and it took none of them, and that is all that anybody saw. Fendley keeps its water, and its stone, and its lie, which is a parish's own business. Four people know where the other one is. Two of them are children, and will know it for a very long time.*
+---
+ENDING e_brook_won: Settled in the Brook when boutWon(party) and mabynBumped(party) and within(party, country)
+*The elder stone stands, and the Lady Well is Fendley's by right of a wet stranger. Nobody on that side of the brook can think of a thing to say to Mabyn Undler. Sibba Atery went home before the cheering started. Her wand is on the Halfway stone, half peeled. She has never before left one unfinished.*
+---
+ENDING e_brook_lost: Settled by Warsh when boutLost(party) and mabynBumped(party) and within(party, country)
+*By custom the line goes where Warsh wills it, and Warsh, to the surprise of nearly everyone, wills it at the elder stone. 'Fair's fair,' says Bram Oxley, wringing out your coat for you. 'It's got a hole in it, but it's got a ribbon.' Mabyn Undler goes home in somebody's jacket to a house with her grandfather's chair in it. Sibba Atery watches her go from Halfway, with her feet in the water and her mouth set.*
+---
+ENDING e_lapsed: Seven More Years when lapsed(party) and within(party, country)
+*The sun goes down on Fendley and Warsh on opposite banks of the brook, each side very certain, and neither prepared to be the first to leave. Then both of them light lanterns, and begin quietly to go home. The Bounds are not finished, which has not happened in living memory. Mabyn Undler is carried back asleep with a wand in each fist. In seven years she will be sixteen, and too old to be bumped.*

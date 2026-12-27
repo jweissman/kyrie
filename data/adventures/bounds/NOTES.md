@@ -12,7 +12,7 @@ The author's path (doc/authoring/checklist.md), in this order:
   bin/kyrie inspect --why fact data/campaigns/bounds.campaign.json "<fact>"   why is something so, or not?
   bin/kyrie reach data/campaigns/bounds.campaign.json --detail   what does a curious player never reach?
   bin/kyrie voice repeats data/adventures/bounds   which of your phrases come again and again?
-  bun test test/bounds.test.ts   do its journeys play as written?
+  KYRIE_ADVENTURE=bounds bun test test/adventures.test.ts   do its specs play as written?
   bin/kyrie verify bounds [--played "who, when, how far"]   all of it at once, before you hand it in
 People or scenes in files of their own, if you like: bin/kyrie new character <id> --in bounds [--major|--companion|…], bin/kyrie new scene <id> --in bounds.
 ```

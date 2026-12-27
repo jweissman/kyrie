@@ -70,8 +70,7 @@ const seeds = ['s0', 'a1', 'kite', 'iscoed', 's22', 'wren', 'thorn', 'mere', 'em
 const from = [...seeds.map(seed => [seed, 'a wanderer', { origin: 'wanderer' }] as const),
   ['s0', 'the oubliette', { opening: 'oubliette' }] as const];
 const impossible = JSON.stringify({ version: 1, id: 'nowhere', name: 'nowhere', about: 'A hold ten days from every road.',
-  slots: { road: { is: 'waypoint(?road)', requires: ['onRoad(?road)'] },
-    hold: { is: 'waypoint(?hold)', requires: ['hours(?road, ?hold) >= 240'] } },
+  slots: { hold: { is: 'waypoint(?hold)', requires: ['onRoad(?road)', 'hours(?road, ?hold) >= 240'] } },
   provides: ['holds(@band, ?hold)'], claims: ['hold'], modules: [] });
 const said = ({ ledger, trace, ...rest }: Composed) => ({ ...rest, commitments: ledger.commitments, ways: ledger.ways,
   trace: trace.entries });
