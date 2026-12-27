@@ -19,3 +19,32 @@ Feature: Witnesses who remember faces, names and what happened, imperfectly
     How: witnessed accounts as claims with a time, a vantage and a teller's reasons (OR-8158, OR-8160); a
       confrontation an act that reads them
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12680 @P2 @requirement
+  Scenario: A town's rooms hold things that can be broken before somebody
+    Wanted: What is forced is answered by whoever sees or hears it (OR-12574), and a town has next to nothing to force:
+      s0's first town none, a1's three locks out of doors (doc/design/2026-12-27-a-world-that-answers.md). A chest, a
+      cupboard, a shutter or a till in the rooms people keep, each with whose it is (keyholder) and what is in it.
+      Acceptance: in each of ten countries the first town has three things that can be forced, one of them in a room
+      with its keeper in it by day, and each holds something | the builder's study, 27 December
+    Status: open (27 Dec)
+    When: M22-beta, World
+
+  @OR-12681 @P2 @requirement
+  Scenario: An attack on somebody is answered by the people who saw it
+    Wanted: The engine keeps everybody who saw the company strike a band (witnessedAttack, src/campaign/witnesses.ts) and
+      no drawn or shared rule reads it. Acceptance: a peaceable person struck down before two others changes a row of
+      each of them, differently by who they are, and a band of robbers put down before the same two changes them the
+      other way | the builder's study, 27 December
+    Status: open (27 Dec)
+    How: the answers of OR-12574 (roles.kyr), read off witnessedAttack as they are off knowsForced
+    When: M22-beta, Game
+
+  @OR-12682 @P3 @requirement
+  Scenario: A thing taken or mended before somebody is answered by who they are
+    Wanted: Every owner says "That is mine" and is the company's enemy, a child or a captain alike (belongings.kyr's
+      owner_objects), and nobody looks up at a thing set right. Acceptance: one thing taken before three owners is
+      answered three ways, one of them without a fight; and a broken thing of somebody's, mended before them, is thanked
+      | the builder's study, 27 December
+    Status: open (27 Dec)
+    When: M22-gamma, Game

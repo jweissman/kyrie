@@ -32,7 +32,7 @@ export class IntentCatalogue {
       'douse_light', 'push', 'burn', 'loose_at', 'destroy_source', 'bury_companion', 'raise_quality', 'change_thing'],
     practice: ['learn_skill', 'learn_spell', 'learn_reward', 'train_member', 'take_feat', 'take_perk', 'prepare_spell',
       'gather', 'make_remedy', 'make_plain', 'make_venom', 'make_goodberry', 'name_sanctuary', 'work_keep', 'field_spell', 'bind_wounds', 'learn_card', 'learn_wick',
-      'slot_card', 'unslot_card', 'find_food', 'work_trade', 'see_to_hurts', 'teach_companion', 'learn_from'],
+      'slot_card', 'unslot_card', 'find_food', 'work_trade', 'see_to_hurts', 'teach_companion', 'learn_from', 'show_quiet'],
     relationships: ['recruit', 'send_off', 'part_ways', 'pet', 'lead', 'hold_here', 'call_on', 'send_for', 'send_back'],
     conflict: ['attack', 'assail', 'face_down', 'try_art', 'office_at', 'dare', 'lie_still', 'risk'],
     reflection: ['wait', 'watch_sky', 'wait_hour', 'wait_watch', 'wait_for_dark', 'wait_for_light', 'rest', 'rest_unfed', 'camp',
@@ -49,7 +49,7 @@ export class IntentCatalogue {
     appraise_beyond: 'appraise', wait_hour: 'wait', wait_watch: 'wait', rest_unfed: 'rest', sell_ware: 'sell',
     sell_valuable: 'sell', buy_item: 'buy_goods', haggle_wares: 'haggle', wait_for_dark: 'wait', wait_for_light: 'wait',
     take_raising: 'take_healing', take_restoration: 'take_healing', have_hurts_seen: 'take_healing', learn_from: 'learn_skill',
-    ask_worth: 'appraise', rouse: 'draw_out', office_at: 'try_art', guild_no_lead: 'guild_survey' };
+    show_quiet: 'learn_skill', ask_worth: 'appraise', rouse: 'draw_out', office_at: 'try_art', guild_no_lead: 'guild_survey' };
   // The proof a family has, a spec in which the player meets, recognizes, does and is told the result of its intent
   // (an authoritative fixture or a real walk); none, and the family is named as unproven, not claimed. (15 November)
   static readonly pins: Record<Family, string | undefined> = {

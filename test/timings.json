@@ -3029,6 +3029,7 @@
     "test/small/made-out.test.ts": 1900,
     "test/small/rehearsal-fight.test.ts": 5000,
     "test/bell-come-home.test.ts": 7000,
-    "test/promises-played.test.ts": 5300
+    "test/promises-played.test.ts": 5300,
+    "test/small/forced-before-somebody.test.ts": 4700
   }
 }

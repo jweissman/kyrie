@@ -33,7 +33,7 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
   // Opening by hand wants lockwork; so a spell that tries it does whatever asks lockwork of whoever does it
   // (src/campaign/spell-answers.ts: Knock at a lock an act asks lockwork for, with no author's edit).
   Initially Assert needs(prodding, pole). Initially Assert needs(prying, crowbar). Initially Assert needs(burning, flame).
-  Initially Assert needs(opening, lockwork). Initially Assert needs(tracing, catches).
+  Initially Assert needs(opening, lockwork). Initially Assert needs(tracing, catches). Initially Assert forceful(crowbar).
   Initially Assert needs(treating, mending).
   Goal false.
   Action look_closely(actor: group, target: entity, site: place) "Look closely at {target}" {

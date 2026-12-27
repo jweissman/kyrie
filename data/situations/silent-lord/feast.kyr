@@ -7,7 +7,7 @@ Module silent_lord "The silent lord" {
     Change pick "Pick the armoury door's lock" from locked to open needing lockwork.
     Change force "Force the armoury door with a crowbar" from locked to open needing crowbar.
   }
-  Initially Assert state(armoury_lock, open).
+  Initially Assert state(armoury_lock, open). Initially Assert keyholder(marshal, armoury_lock).
   Rule armoury_locked_at_night when state(armoury_lock, open) and (now(p_night) or now(p_dead)) and not at(party, armoury) and at(marshal, armoury) { Assert state(armoury_lock, locked). }
   Thing crypt_door "the iron door to the crypt stair" on crypt_stair {
     State locked blocking "An iron door shuts the crypt stair. It has a chapel lock, and the chaplain wears the key.".
@@ -16,6 +16,7 @@ Module silent_lord "The silent lord" {
     Change pick "Pick the crypt door's lock" from locked to open needing lockwork.
     Change force "Force the crypt door with a crowbar" from locked to open needing crowbar.
   }
+  Initially Assert keyholder(chaplain, crypt_door).
   Observe crypt_bier at crypt as feature when true "The cloth over the bier is lifted at one corner, as by someone who comes to look and cannot stay. Under it, a man of sixty, laid out in his good coat, with his hands folded on a sword and a cord of keys across his chest. He has been dead some days, and has been kept cold, and is not at all changed." teaches lord_dead.
   Observe crypt_fall at crypt as sign when death(fall) "The lord's collar has been undone, and his whole left side is one bruise, from hip to shoulder. A man who went off a horse at a gallop, and was a long while dying of it." teaches lord_dead.
   Observe crypt_fever at crypt as sign when death(fever) "The lord's face has fallen in, and the lips are cracked and black. There is no mark on him. It was the winter fever that took the last of three households in the march, and it took him in nine days, the way it takes the old." teaches lord_dead.
