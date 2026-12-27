@@ -38,3 +38,40 @@ describe('a known way toward a site', () => {
     expect(led.slice(0, 3)).toEqual(['exit:t__edge', 'exit:t__ride', 'exit:t__mouth']);
   });
 });
+// For the lamp on the ledge under the fallen stones, the stones on the dead man's map, the gold led from the woods'
+// edge up to an old fold, the nearer of two ways not yet seen, and from the fold back down to the edge (the blind
+// returner of 27 December, P99 and P100; OR-12606).
+const woods = (told: boolean) => `
+  Place town "Brookland" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place wood "the old woods" is site.
+  Place edge "the edge of the woods" is room within wood outdoors.
+  Place fold "the old fold" is room within wood outdoors.
+  Place ride "the old ride" is room within wood outdoors.
+  Place stones "the fallen stones" is room within wood outdoors.
+  Place stair "the stair under the fallen stones" is room within town underground.
+  Passage path "the path up" is path between green and edge taking 20 minutes.
+  Passage foldway "the path out to the fold" is path between edge and fold taking 20 minutes.
+  Passage into "the way under the trees" is path between edge and ride taking 30 minutes.
+  Passage beeches "the deer-path" is path between ride and stones taking 30 minutes.
+  Entity slot: fact "Between two of the stones a slot goes down.".
+  Passage down "the slot" is stair between stones and stair hidden until slot.
+  Entity marked: fact "The dead man's map marks the fallen stones.".
+  Initially Assert leadsTo(marked, stones). Initially Assert leadsVia(marked, into).
+  Initially Assert leadsVia(marked, beeches).
+  ${told ? 'Initially Assert established(marked). Initially Assert knows(party, marked).' : ''}
+  Company party "You" of 1 at green.
+  Objective lamp when not been(party, stair) toward stair "Light the lamp on the ledge under the fallen stones.".
+  Goal false.`;
+describe('an aim at a place nobody has found the way down to', () => {
+  const gold = async (told: boolean, ...way: string[]) => {
+    const t = await Tiny.start(woods(told), { party, horizon: ['inhabitants'] });
+    await t.play(...way);
+    return t.follow('lamp').gold.map(a => a.label);
+  };
+  it('leads to where it is gone down from, once that is told of, and not up another way unseen', async () => {
+    expect(await gold(true, '>t__edge')).toEqual(['To the old ride']);
+    // Not told of, the woods are still to be looked through, and nothing says where the way down is.
+    expect(await gold(false, '>t__edge')).toEqual(['To the old fold']);
+  });
+});

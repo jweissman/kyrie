@@ -127,7 +127,7 @@ export class AimLeading {
       // No room is explored for what only a day will bring (AimWaits.dated), nor past whoever its author says it is
       // toward, come to at last (Garret in the ninth vault's light, whom the gold had gone back out from: OR-11775).
       ?? (AimWaits.dated(campaign, def) || AimSought.found(stand, target, this.foundAt(campaign, target)) ? undefined
-        : this.deeper(campaign, stand, named, aim))
+        : (among ? undefined : this.toldOf(campaign, stand, named, aim)) ?? this.deeper(campaign, stand, named, aim))
       ?? AimMeans.lead(campaign, def, named)
       ?? { aim, source: 'here', next: [stand.here] };
   }
@@ -183,6 +183,17 @@ export class AimLeading {
       site = SiteOutsides.siteOf(byId, here);
     const way = site && been.size ? KnownWays.way(campaign, here, id => been.has(id)) : undefined;
     return way && this.stays(campaign, site!, way.legs) ? { aim, source: 'toward', next: [...been] } : undefined;
+  }
+  // Not at what it names, nor with a way known to it, a place that is gone to it from, told of and not yet been to:
+  // before any other room not yet seen. For the lamp under the fallen stones, the stones on the dead man's map, the
+  // gold had led from the woods' edge up to an old fold, the nearer of two ways unseen, and from there back down
+  // (OR-12606).
+  private static toldOf(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>, aim: string):
+    AimLead | undefined {
+    const joins = this.joins(campaign), recall = CompanyRecall.of(campaign);
+    const from = new Set([...named].flatMap(id => joins.get(id) ?? []).filter(id => !recall.been(id)));
+    const to = from.size ? KnownWays.way(campaign, stand.here, id => from.has(id))?.legs.at(-1)?.to : undefined;
+    return to ? { aim, source: 'toward', next: [to] } : undefined;
   }
   // Whether a way stays in a site until it comes where it goes, or leaves it going down out of the open air: the stair
   // under the fallen stones is declared within the town, not the woods, yet the way down to it is no way back out (the
