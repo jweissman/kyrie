@@ -196,7 +196,12 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   }
   // Gone from it, or no longer seen by it (the lights in the dome, seen only after dark, at sunrise: OR-8041), it warns
   // the company no longer, and does not come on.
-  Rule temper_let_go when warned(?g, ?c) and (not together(?g, ?c) or not sees(?c, ?g)) { Retract warned(?g, ?c). }
+  // Left where it stands for the place the company had come in from (core.kyr's turnedBack), it has sent the company
+  // back (conflict.kyr's sentBack). Gone on past, it has not.
+  Query backedOff(c: group, g: group) means turnedBack(c, ?p) and at(g, ?p) and not together(g, c).
+  Rule temper_let_go when warned(?g, ?c) and (not together(?g, ?c) or not sees(?c, ?g)) {
+    Retract warned(?g, ?c). If backedOff(?c, ?g), Assert sentBack(?c, ?g). If not backedOff(?c, ?g), Retract sentBack(?c, ?g).
+  }
   // The first meeting: a warning stops the company where it stands, whatever it was doing, and it must answer.
   // One that stands beside another who warns leaves it to them, and is fought with them (OR-12300: "The gnolls stand
   // their ground and watch you. The cur stands its ground and watches you.", and the news of the room held back).

@@ -48,7 +48,7 @@ export class TownReturn {
     const v = at.veteran;
     if (!v) { return []; }
     const vet = { vet: `${at.t}_veteran`, vetname: v.name, vethe: v.he ? 'he' : 'she', vetfee: String(this.fee),
-      beyond: `${at.layout.levels[0]!.id}_beyond` };
+      vethalf: String(this.fee / 2), beyond: `${at.layout.levels[0]!.id}_beyond` };
     return [...this.put(values, 'veteran', vet), ...this.arc(values, { ...vet, vethis: v.he ? 'his' : 'her' })];
   }
   private static given(name: string): string { return name.split(' ')[0] ?? name; }

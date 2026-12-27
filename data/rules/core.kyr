@@ -149,11 +149,15 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // more): a creature that strikes if it lingers, a crowd that notices it under the rail, a door that opens to whoever
   // waits. The Third Night could say none of them without keeping when it came by hand (its friction 15, TTN-15).
   Relation stoodAt(group, place) exclusive. Measure arrivedAt(group). Measure lingered(group).
+  // Where it came in from; and that it left a place for there again (sent back by what warned it off there, if anything
+  // did: inhabitants.kyr's temper_let_go).
+  Relation cameFrom(group, place) exclusive private. Relation turnedBack(group, place) exclusive private.
   // Where it stood as the world began, it has stood since the first watch; anywhere else, since it came.
   // Whether the company has stood anywhere yet, asked before where it stands: once it has, no move wakes it again.
   Rule stood_first when company(?c) and not stoodAt(?c, ?q) and at(?c, ?p) { Assert stoodAt(?c, ?p). }
   Rule came_here when company(?c) and at(?c, ?p) and stoodAt(?c, ?q) and distinct(?p, ?q) {
-    Assert stoodAt(?c, ?p). Set arrivedAt(?c) to watch(clock).
+    If cameFrom(?c, ?p), Assert turnedBack(?c, ?q). If not cameFrom(?c, ?p), Retract turnedBack(?c, ?q).
+    Assert cameFrom(?c, ?q). Assert stoodAt(?c, ?p). Set arrivedAt(?c) to watch(clock).
   }
   Rule lingers when company(?c) and stoodAt(?c, ?p) and lingered(?c) != watch(clock) - arrivedAt(?c) {
     Set lingered(?c) to watch(clock) - arrivedAt(?c).

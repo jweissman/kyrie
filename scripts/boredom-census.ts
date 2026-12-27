@@ -39,8 +39,8 @@ interface Walk {
 export class BoredomCensus {
   // What a player would not count as a change: where the company stands, the clock and its dice, who has addressed
   // whom, the engine's own marks of having been, lingered, tried or searched (what a search finds is counted apart).
-  static readonly kept = new Set(['at', 'stoodAt', 'visitedNow', 'visitedBefore', 'tookWay', 'arrivedAt', 'acquainted',
-    'addressed', 'dice', 'hour', 'untilDark', 'untilShow', 'untilLight', 'untilMorning', 'watch', 'been', 'seen',
+  static readonly kept = new Set(['at', 'stoodAt', 'cameFrom', 'turnedBack', 'visitedNow', 'visitedBefore', 'tookWay',
+    'arrivedAt', 'acquainted', 'addressed', 'dice', 'hour', 'untilDark', 'untilShow', 'untilLight', 'untilMorning', 'watch', 'been', 'seen',
     'awake', 'lastAte', 'lastSlept', 'greeted', 'noticed', 'looked', 'answered', 'asked', 'lingered', 'tried',
     'searched', 'tolerates', 'wary']);
   static readonly looks = /^(\w+__)?(examine|read|look|listen|prod|search|study|inspect|watch|feel|smell)\w*\(?/;

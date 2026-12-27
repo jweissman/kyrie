@@ -17,7 +17,12 @@ import type { PlaySession } from '../src/session/play-session';
 // never again. Now (OR-9342) each return from a level with a way on down that the board has not chalked is met by
 // its keeper's chalk, and the next departure goes down to it in one act. About a minute and a half, two lives of five
 // expeditions: CI's suite and the night's.
-interface Departure { secured: Set<string>; company: string[]; levels: string; facts: Set<string>; bands: number }
+// And on s2 (27 December, OR-12304), whose company is turned back at the foot of the stair by the same band, trip after
+// trip: it had set out again as it had come, the town with nothing to say of it (a return of eight had been let by here
+// until then). Each such return is answered at the inn before the next departure: how the band is gone in on, and, sent
+// back by it again, the Company's old hand for half her hire.
+interface Departure { secured: Set<string>; company: string[]; levels: string; facts: Set<string>; bands: number;
+  unanswered: string[] }
 interface Life { seed: string; trips: Trip[]; departures: Departure[]; told: string[] }
 const below = (s: PlaySession) => s.campaign.module.entities.filter(e => e.id.startsWith('region__s1_ud_')
   && s.campaign.world.test({ kind: 'call', name: 'secured', args: [e.id] })).map(e => e.id);
@@ -35,7 +40,8 @@ const depart = (s: PlaySession): Departure => {
   const r = s.campaign.readout, us = r.partyIds.flatMap(x => r.creatures.filter(c => c.id === x));
   return { secured: new Set(below(s)), company: us.map(c => c.name).sort(), levels: us.map(c => c.base.level).join(','),
     facts: facts(s), bands: s.campaign.module.entities.filter(e => e.type === 'group' && e.id.startsWith('region__s1_ud_')
-      && s.campaign.world.test({ kind: 'call', name: 'able', args: [e.id] })).length };
+      && s.campaign.world.test({ kind: 'call', name: 'able', args: [e.id] })).length,
+    unanswered: s.campaign.world.related('sentBack').map(x => x.args[1]!) };
 };
 // What differs at the next departure, by kind.
 const differs = (a: Departure, b: Departure, trip: Trip, last: Trip): string[] => {
@@ -47,12 +53,9 @@ const differs = (a: Departure, b: Departure, trip: Trip, last: Trip): string[] =
     ...added.some(f => f.startsWith('forewarned(')) || a.bands !== b.bands ? ['danger'] : [],
     ...added.some(f => f.startsWith('knows(party,')) ? ['knowledge'] : []];
 };
-// A trip turned back by who stands in the way, told that they could end the company, with nobody fought and nothing
-// learned: the town has nothing new to answer it with (OR-12304). At most one of all the returns read.
-const idle = (t: Trip) => t.approach.turned === 'nothing on' && !t.fights && !t.changed.learned;
 const lives: Life[] = [];
 beforeAll(async () => {
-  for (const seed of ['s0', 's4']) {
+  for (const seed of ['s0', 's4', 's2']) {
     const departures: Departure[] = [];
     const trips = await QuantityExpeditions.run(5, { grammar: true }, seed, {
       start() { /* read at each departure */ }, on(s) { departures.push(depart(s)); return true; } });
@@ -70,10 +73,19 @@ describe('a return to the first town', () => {
     for (const l of lives) {
       for (let k = 1; k < l.trips.length; k++) {
         const kinds = differs(l.departures[k - 1]!, l.departures[k]!, l.trips[k]!, l.trips[k - 1]!);
-        expect([l.seed, k, kinds.length > 0 || idle(l.trips[k - 1]!)]).toEqual([l.seed, k, true]);
+        expect([l.seed, k, kinds.length > 0]).toEqual([l.seed, k, true]);
       }
     }
-    expect(lives.flatMap(l => l.trips.slice(0, -1).filter(idle)).length).toBeLessThanOrEqual(1);
+  });
+  it('sent back by who stands in the way, is answered before the next departure', () => {
+    expect(lives.flatMap(l => l.departures.flatMap(d => d.unanswered))).toEqual([]);
+    const twice = lives.filter(l => l.told.some(x => /^'So it was .+ again,'/.test(x)));
+    expect(twice.length).toBeGreaterThan(0);
+    for (const l of twice) {
+      // Named the first time and answered; and the second, a hand is offered whom the company could pay.
+      expect(l.told.some(x => x.includes('sent you back,'))).toBe(true);
+      expect(new Set(l.departures.map(d => d.company.length)).size).toBeGreaterThan(1);
+    }
   });
   it('from deeper than the board has chalked, sets the next out to it in one act', () => {
     // A life that came home from below the first level and set out again has a place below made sure that its first
