@@ -70,6 +70,7 @@ export class AdventureNames {
   static main(args: string[]): number {
     const i = args.indexOf('--in'), own = i < 0 ? undefined : args[i + 1];
     const words = i < 0 ? args : [...args.slice(0, i), ...args.slice(i + 2)];
+    if (!words.length) { return this.owned(own); }
     const names = [...this.read(this.root, true)], given = this.firsts(this.root, true), lines = words.map(w => {
       const all = names.filter(([n]) => n.replace(/^\w+: /, '').toLowerCase() === w.toLowerCase()).flatMap(([, m]) => [...m]);
       const by = all.filter(([a]) => a !== own).map(([a, said]) => `${said} (${a})`);
@@ -82,6 +83,21 @@ export class AdventureNames {
     });
     console.log([...lines, ...own ? this.alike(own).map(a => `nearly alike: ${a}`) : []].join('\n'));
     return lines.some(l => l.includes(': taken by ') || l.includes("not for an adventure's own")) ? 1 : 0;
+  }
+  // Asked of an adventure and no name (`names --in bounds` had printed nothing, which read as all free): each of its
+  // own names that another has too, and any two alike; asked of neither, how it is asked.
+  private static owned(own?: string): number {
+    if (!own || !existsSync(join(this.root, own))) {
+      console.log(own ? `There is no adventure ${own}` : 'usage: kyrie names <Surname> <Place> ... [--in <adventure>]');
+      return 1;
+    }
+    const mine = [...this.read(this.root, true)].filter(([, by]) => by.has(own));
+    const taken = mine.map(([n, by]) => [n.replace(/^\w+: /, ''), by] as const)
+      .filter(([n, by]) => by.size > 1 && !this.shared.has(n)).map(([n, by]) =>
+        `${n}: taken by ${[...by].filter(([a]) => a !== own).map(([a, said]) => `${said} (${a})`).join(', ')}`);
+    console.log([...taken, ...this.alike(own).map(a => `nearly alike: ${a}`),
+      `${mine.length} names of ${own}'s own, ${taken.length || 'none'} of them another's too`].join('\n'));
+    return taken.length ? 1 : 0;
   }
   // Two people of one adventure whose surnames are a letter apart, and so read as one or as kin: "Bram Undley, Mabyn
   // Undler".

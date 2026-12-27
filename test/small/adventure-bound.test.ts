@@ -13,4 +13,11 @@ describe('the spec files in test/ bound to an adventure', () => {
     expect(grown).toEqual([]);
     expect(now.count).toBeLessThanOrEqual(kept.count);
   });
+  // `bounds` is an adventure and a word: a spec of curious bounds is not its own (Fendley's friction, OR-12295).
+  it('are not told by an ordinary word an adventure took for its id', () => {
+    expect(AdventureBound.named('bounds', 'curious-bounds', 'it asks what the curious ask')).toBe(false);
+    expect(AdventureBound.named('bounds', 'curious-bounds', "Adventure.of('bounds')")).toBe(true);
+    expect(AdventureBound.named('bounds', 'bounds-placed', '')).toBe(true);
+    expect(AdventureBound.named('patient-star', 'reach-patient-star', '')).toBe(true);
+  });
 });

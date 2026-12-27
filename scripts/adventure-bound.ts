@@ -24,12 +24,18 @@ export class AdventureBound {
     for (const file of [...new Glob('test/**/*.test.ts').scanSync(root)].sort()) {
       if (file === 'test/adventures.test.ts') { continue; }
       const name = basename(file).replace(/\.test\.ts$/, ''), text = readFileSync(join(root, file), 'utf8');
-      const id = ids.find(i => new RegExp(`(^|-)${i}(-|\\.|$)`).test(name))
+      const id = ids.find(i => this.named(i, name, text))
         ?? ids.find(i => [`adventures/${i}/`, `campaigns/${i}.campaign`, `fixtures/${i}/`, `support/${i}'`]
           .some(p => text.includes(p)));
       if (id) { out.set(file, id); }
     }
     return out;
+  }
+  // A spec named for an adventure: its name begins with the id, or holds an id of several words; a word an adventure
+  // took for its id (curious-bounds, and `bounds`: Fendley's friction) is its own only where the spec says the id too.
+  static named(id: string, name: string, text: string): boolean {
+    return new RegExp(`(^|-)${id}(-|\\.|$)`).test(name) && (name.startsWith(id) || id.includes('-')
+      || new RegExp(`['"\`/]${id}['"\`/.]|\\b${id}__`).test(text));
   }
   static count(root = this.root): Baseline {
     const by: Record<string, number> = {};

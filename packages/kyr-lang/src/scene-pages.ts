@@ -316,14 +316,17 @@ export class ScenePages {
     this.emit(at, page.line, SceneValues.told({ id: at.page, ...anchor ? { heard: anchor } : {},
       when: [...this.conditions(head, at, 'party'), ...o.acts.needs], once: head.once, ...taught,
       ...o.told.text ? { say: o.told.text } : {},
-      ...o.changes ? { effects: o.changes.filter(c => c.kind !== 'assert' || c.call.name !== 'knows') } : {} }));
+      ...o.changes ? { effects: o.changes.filter(c => !this.known(c)) } : {} }));
+  }
+  private static known(c: Change): string | undefined {
+    return c.kind === 'assert' && c.call.name === 'knows' ? c.call.args[1] : undefined;
   }
   // What an EVENT's words teach (`(learn stone_gone)`): the rule's own `teaches`, never knowledge it asserts, which the
   // engine keeps to itself (OR-12290). One page teaches one fact, by what it says.
   private static taught(page: ScenePage, at: PageWhere, success: readonly string[])
     : { discuss: string[]; teaches?: string } {
-    const facts = success.map(line => /^Assert knows\(party, (\w+)\)\.$/.exec(line)?.[1]);
-    const [teaches, second] = facts.filter(f => f !== undefined);
+    const facts = success.map(line => SceneValues.fact(line)).map(c => c && this.known(c));
+    const [teaches, second] = facts.filter(f => !!f);
     if (second) {
       throw new Error(`${at.file}:${page.line}: an EVENT teaches one fact by what it tells, and ${page.id} teaches `
         + `${teaches} and ${second}: tell the second in an EVENT of its own`);

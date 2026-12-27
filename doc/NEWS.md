@@ -173,6 +173,17 @@ unchanged: would a player willingly make a fifth expedition?
 - **Drumble and Crowle,** two new adventures, each heard of in the first town and led to an ending.
 - **The default page says what the painted one does:** a contract holds the two dresses to the same words, and
   what only one of them said, both say (OR-11900 to OR-11919).
+- **Fifteen more sitters,** the owner's paintings, the first child among them, who sits only for a small girl whose
+  years are said (DR-379).
+- **The rest of an answer** cut short by another question may still be asked for: "Ask Rudd to go on about the old
+  woods" (OR-12162).
+- **A room of several players** writes what was installed in it once, and keeps its country beside it: on one world a
+  command after a march writes 1.1 MB where it had written 10.9, and is answered in 184 ms where it took 407 (OR-12121).
+- **A hosted table is prepared, and not put up:** what a narrator can reach, a check for a ruling, and the tunnel beside
+  the service (PR #104, DR-477 to DR-479). When it opens is the owner's word (DR-474).
+- **An adventure's friction is mended as it comes in** (DR-480). Fendley's author wrote down some twenty points: a
+  procession is one Route, a guard takes a condition or a phrase, a clue nothing teaches is said by the lint, an EVENT
+  may teach, and an aim may end in having a thing (OR-12280 to OR-12294).
 - **Two rooms of one world:** the second opens in about half the first's time and two thirds of its memory (OR-11960).
   Each is kept as its own life with their country once beside them: two take 24 MB of disk where they took 43 (OR-7740).
 - **The register read down:** of 544 live defects 349 were left, each set against the tree and ranked by the causes they

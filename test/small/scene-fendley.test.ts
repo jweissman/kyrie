@@ -46,7 +46,7 @@ describe('a script\'s friction at Fendley', () => {
   it('says how someone declared nowhere is put there, of a place called nowhere', async () => {
     await expect(Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
       Person mara "Mara" at yard { Ancestry human. Peaceable. }
-      Action go "Send her off" at yard { On success { Assert at(mara, nowhere). } }`))
+      Action go "Send her off" at yard { On success { Assert at(mara, nowhere). } }`, { horizon: ['inhabitants', 'probing'] }))
       .rejects.toThrow(/no place is called nowhere; who is to be nowhere is taken from where they are/);
   });
   it('gives a role that is an age no article', () => {

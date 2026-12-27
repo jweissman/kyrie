@@ -21,8 +21,8 @@ export class ModuleDiagnosticText {
     return of.length && of.length <= 12 ? `: no ${kind} of that name; the ${kind}s are ${of.join(', ')}` : '';
   }
   // To be nowhere is to be taken from where one is, not a place to be put at (OR-12291).
-  private static readonly nowhere = 'no place is called nowhere; who is to be nowhere is taken from where they are, '
-    + '`Retract at(who, place).`, in a scene `(Aled is taken from the cellar)`';
+  private static readonly nowhere = 'no place is called nowhere; who is to be nowhere is taken from where they are '
+    + '(their `at` retracted; in a scene, `(Aled is taken from the cellar)`)';
   static unrun(vocabulary: VocabularyContext, arg: string, kind: string | undefined): string | undefined {
     const ability = kind === 'ability' ? vocabulary.ability(arg) : undefined;
     return ability?.unsupported ? `: ${ability.name} is Orsino's, and Kyr cannot run it (${Object.values(ability.unsupported)

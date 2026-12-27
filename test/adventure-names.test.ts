@@ -61,8 +61,12 @@ describe('the names of the adventures one world holds', () => {
     console.log = (line: string) => { said.push(line); };
     try {
       expect([AdventureNames.main(['Coyle', '--in', 'let-one-remember']), AdventureNames.main(['Coyle'])]).toEqual([0, 1]);
+      // Asked of an adventure and no name, its own are read; it had printed nothing, as if all were free (OR-12295).
+      expect([AdventureNames.main(['--in', 'crowle']), AdventureNames.main([])]).toEqual([0, 1]);
     } finally { console.log = log; }
     expect(said[0]).toMatch(/^Coyle: yours/);
+    expect(said.slice(-2)).toEqual([expect.stringMatching(/names of crowle's own, none of them another's too$/),
+      expect.stringMatching(/^usage: kyrie names/)]);
     const root = mkdtempSync(join(tmpdir(), 'kyrie-alike-'));
     try {
       mkdirSync(join(root, 'fendley'));
