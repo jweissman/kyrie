@@ -1,5 +1,6 @@
 import type { Call, Changed, Observation, Predicate, Value } from 'kyr-lang';
 import { RuleWords } from '../narrative/rule-words';
+import { ToldWitness } from '../record';
 import { FictionalTime } from '../time';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
@@ -21,12 +22,12 @@ type Fact = Pick<Changed, 'name' | 'args'>;
 export class WentBy {
   private static readonly hour = 60 / FictionalTime.minutesPerTick;
   static told({ campaign }: Read, told: Told, lines: ExchangeLine[]): ExchangeLine[] {
-    if (!lines.some(l => l.source?.startsWith('observation:'))) { return lines; }
+    if (!lines.some(l => this.sight(l))) { return lines; }
     const { own, of, held } = this.signs({ campaign }, told);
     const perceived = new Map(this.seen(told).map(p => [FictionalTime.prose(p.text), p.id]));
     const outcome: ExchangeLine[] = [], after = new Map<string, ExchangeLine[]>();
     const left = lines.filter(l => {
-      const id = l.source?.startsWith('observation:') ? perceived.get(l.text) ?? '' : '', source = of.get(id);
+      const id = this.sight(l) ? perceived.get(l.text) ?? '' : '', source = of.get(id);
       if (own.has(id)) { outcome.push(l); }
       if (source && !held.has(id)) { after.set(source, [...after.get(source) ?? [], l]); }
       return !own.has(id) && !source;
@@ -54,20 +55,19 @@ export class WentBy {
     }
     return { own, of, held };
   }
+  private static sight(l: ExchangeLine): boolean { return ToldWitness.kind(l.source) === 'observation'; }
   private static seen(told: Told) { return (told.event.perceptions ?? []).filter(p => p.kind === 'observation'); }
   // The act's own outcome after its words, and what is said with a happening after it.
   private static placed(lines: ExchangeLine[], own: ExchangeLine[], after: Map<string, ExchangeLine[]>) {
-    const ended = lines.findLastIndex(l => l.source?.startsWith('act:'));
+    const ended = lines.findLastIndex(l => ToldWitness.kind(l.source) === 'act');
     return [...ended < 0 ? own : [], ...lines.flatMap((l, i) => [l, ...i === ended ? own : [],
       ...l.source && lines.findLastIndex(x => x.source === l.source) === i ? after.get(l.source) ?? [] : []])];
   }
   // What a happening told brought: whoever came, here; what a rule wrote, where it is not what the act set off.
   private static brought({ campaign }: Read, id: string,
     { changes, did, long }: { changes: readonly Changed[]; did: Fact[]; long: boolean }): Fact[] {
-    if (id.endsWith('__arrives')) {
-      const who = id.slice(0, -'__arrives'.length), here = Knowing.here(campaign);
-      return here ? [{ name: 'at', args: [who, here] }] : [];
-    }
+    const who = CompanySenses.arrived(campaign, id), here = Knowing.here(campaign);
+    if (who) { return here ? [{ name: 'at', args: [who, here] }] : []; }
     const rule = long ? CompanySenses.rule(campaign, id) : undefined;
     return !rule || this.meet(this.calls(rule.when), did) ? [] : this.come(rule.effects.filter(c => c.kind !== 'retract')
       .map(c => c.call), changes);
