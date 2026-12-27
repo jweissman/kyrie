@@ -101,7 +101,7 @@ Module lab "The undercroft at Lowmouth" {
   }
   Place low_u_cellar "the corn-store cellar" is room within low underground 1 down.
   Passage low_u_trap "the trapdoor" is stair between low_u_store and low_u_cellar.
-  Passage low_u_nest_shelf "a shelf above the water" is passage between low_u_nest and low_u_drain.
+  Passage low_u_nest_shelf "a shelf above the water" is passage between low_u_nest and low_u_drain taking 2 minutes.
   Place low_u_crypt "the crypt" is room within low underground 1 down.
   Passage low_u_crypt_stair "the stone stair under the churchyard" is stair between low_u_yard and low_u_crypt.
   Thing low_u_crypt_lock "the lock of the stone door" on low_u_crypt_stair {
@@ -113,7 +113,7 @@ Module lab "The undercroft at Lowmouth" {
   Place low_u_ossuary "the ossuary" is room within low underground 1 down.
   Passage low_u_bone_arch "an arch stacked round with skulls" is arch between low_u_crypt and low_u_ossuary.
   Place low_u_adit "the quarry adit" is room within low underground 1 down.
-  Passage low_u_adit_mouth "the gated adit" is passage between low_u_pit and low_u_adit.
+  Passage low_u_adit_mouth "the gated adit" is passage between low_u_pit and low_u_adit taking 2 minutes.
   Thing low_u_adit_lock "the padlock on the adit gate" on low_u_adit_mouth {
     State locked blocking "".
     State open "The adit gate's padlock hangs open on its chain.".
@@ -121,7 +121,7 @@ Module lab "The undercroft at Lowmouth" {
     Change force "Wrench the adit gate's padlock off its staple" from locked to open needing brawn.
   }
   Place low_u_gallery "the cut gallery" is room within low underground 1 down.
-  Passage low_u_gallery_way "the old cutting" is passage between low_u_adit and low_u_gallery.
+  Passage low_u_gallery_way "the old cutting" is passage between low_u_adit and low_u_gallery taking 2 minutes.
   Initially Assert unlit(low_u_cellar). Initially Assert unlit(low_u_warren). Initially Assert unlit(low_u_crypt).
   Initially Assert unlit(low_u_ossuary). Initially Assert unlit(low_u_adit). Initially Assert unlit(low_u_gallery).
   Initially Assert unlit(low_u_nest).
@@ -132,9 +132,9 @@ Module lab "The undercroft at Lowmouth" {
   Rule low_u_hurt_talk when memberOf(?m, party) and needsCare(?m) and at(party, low_taproom) and at(low_innkeeper, low_taproom) and not low_u_hurt_told() says "'Sit,' says {low_innkeeper}, and pulls out a chair without being asked. 'Bleed on my floor and I'll charge you for the sand.'" said by low_innkeeper { Assert low_u_hurt_told(). }
   Observe low_u_store_scene at low_u_store as fixture when true "Sacks are stacked to the rafters, and the place smells of mice. A sack of grain weighs down a trapdoor in the floor, and every wall is gnawed through at its foot.".
   Place low_u_warren "the rat-runs" is room within low underground 1 down.
-  Passage low_u_runs "a hole gnawed through the cellar wall" is crawl between low_u_cellar and low_u_warren.
+  Passage low_u_runs "a hole gnawed through the cellar wall" is crawl between low_u_cellar and low_u_warren taking 2 minutes.
   Place low_u_nest "the nest" is room within low underground 2 down.
-  Passage low_u_nest_way "the rats' run down" is crawl between low_u_warren and low_u_nest.
+  Passage low_u_nest_way "the rats' run down" is crawl between low_u_warren and low_u_nest taking 2 minutes.
   Observe low_u_cellar_scene at low_u_cellar as fixture when true "A low brick cellar under the corn-store, damp to the touch. Spilled grain is trodden black on the floor, among the droppings of something bigger than mice.".
   Observe low_u_warren_scene at low_u_warren as fixture when true "A crawlway of earth and old brick runs behind the cellar wall, gnawed wider than any rat should need. It is littered with husks and bones, and stinks of a nest.".
   Person low_u_rats "the rats under the corn-store" at low_u_warren {
@@ -363,7 +363,7 @@ Module lab "The undercroft at Lowmouth" {
   Place low_u_brood "the brood-chamber" is room within low underground 1 down.
   Observe low_u_adit_scene at low_u_adit as fixture when true "The old quarry's adit runs straight into the hill, its walls bitten by picks. Grey threads of web cross it at the height of a face.".
   Observe low_u_gallery_scene at low_u_gallery as fixture when true "A gallery cut square out of the rock, wider than it is high, where the stone was taken out in blocks. The roof is thick with web, and the web is thick with husks.".
-  Passage low_u_brood_way "a crack at the back of the gallery, hung with web" is crawl between low_u_gallery and low_u_brood.
+  Passage low_u_brood_way "a crack at the back of the gallery, hung with web" is crawl between low_u_gallery and low_u_brood taking 2 minutes.
   Observe low_u_pit_scene at low_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom a square adit goes back into the rock behind a barred gate. A board on the gate says KEEP OUT in three hands.".
   Observe low_u_husks at low_u_adit when able(low_u_spiders) "Things hang in the web across the cutting ahead, wrapped grey and sucked dry. A fox, a dog, something the size of a calf. Whatever strung it takes prey that big.".
   Person low_u_spiders "the spider in the old workings" at low_u_gallery {
@@ -449,7 +449,7 @@ Module lab "The undercroft at Lowmouth" {
   }
   Hazard low_u_cutting_fall "Stone falling from the cutting's roof" means "Deal (1d6) physical damage to ally unless dexterity save against (11).".
   Place low_u_drain "the old drain" is room within low underground 2 down.
-  Passage low_u_drain_way "a culvert going down" is crawl between low_u_warren and low_u_drain.
+  Passage low_u_drain_way "a culvert going down" is crawl between low_u_warren and low_u_drain taking 2 minutes.
   Entity low_u_onward: fact "".
   Entity low_u_onward_told: fact "The old ways under Lowmouth go on past the corn-store's cellar. The rat-runs lead into an old drain. Steps go down behind the ossuary's bone-heaps, and a breach opens in the quarry gallery's floor. They meet below, in {low_u_undercroft}.".
   Objective low_u_onward_sought when low_u_done(low_u_onward) and not been(party, low_u_undercroft) and not low_u_restock_held() and low_u_onward_by(low_u_warren) toward low_u_undercroft by low_u_warren "{low_u_onward_told}".
@@ -457,9 +457,9 @@ Module lab "The undercroft at Lowmouth" {
   Objective low_u_onward_sought_pit when low_u_done(low_u_onward) and not been(party, low_u_undercroft) and not low_u_restock_held() and low_u_onward_by(low_u_gallery) toward low_u_undercroft by low_u_gallery "{low_u_onward_told}".
   Objective low_u_floor_sought when knows(party, low_u_flag_seen) and not knows(party, low_u_vault_found) toward low_u_undercroft "Something is under the floor of {low_u_undercroft}: one flag cut with letters does not sit level. The same ring may be cut somewhere in the ways down to it.".
   Place low_u_undercroft "the undercroft" is room within low underground 2 down.
-  Passage low_u_drain_mouth "the mouth of the drain" is passage between low_u_drain and low_u_undercroft.
+  Passage low_u_drain_mouth "the mouth of the drain" is passage between low_u_drain and low_u_undercroft taking 2 minutes.
   Place low_u_charnel "the charnel passage" is room within low underground 2 down.
-  Passage low_u_charnel_arch "a low arch behind the bone-heaps" is passage between low_u_ossuary and low_u_charnel.
+  Passage low_u_charnel_arch "a low arch behind the bone-heaps" is passage between low_u_ossuary and low_u_charnel taking 2 minutes.
   Passage low_u_ossuary_steps "steps down behind the bone-heaps" is steps between low_u_charnel and low_u_undercroft.
   Initially Assert unlit(low_u_charnel).
   Observe low_u_charnel_scene at low_u_charnel as fixture when true "A long low passage lined with shelves of the older dead, wrapped in cloth gone brown. Some of the shelves are empty, and the cloth on the floor under them is torn.".
@@ -470,8 +470,8 @@ Module lab "The undercroft at Lowmouth" {
   Item low_u_charnel_torc "an iron torc" is iron_torc at low_u_charnel hidden until low_u_charnel_goods.
   Item low_u_charnel_bracelet "a bronze bracelet" is bronze_bracelet at low_u_charnel hidden until low_u_charnel_goods.
   Place low_u_face "the old working face" is room within low underground 2 down.
-  Passage low_u_face_way "a cut going on past the web" is passage between low_u_gallery and low_u_face.
-  Passage low_u_gallery_breach "a breach in the gallery floor" is crawl between low_u_face and low_u_undercroft.
+  Passage low_u_face_way "a cut going on past the web" is passage between low_u_gallery and low_u_face taking 2 minutes.
+  Passage low_u_gallery_breach "a breach in the gallery floor" is crawl between low_u_face and low_u_undercroft taking 2 minutes.
   Initially Assert unlit(low_u_face).
   Observe low_u_face_scene at low_u_face as fixture when true "Where the quarrymen stopped: a face of stone with the pick-marks still on it, and a rotten ladder. In one corner the floor is broken through into somewhere older underneath. Nothing has moved the spoil since they left it.".
   Discovery low_u_face_tools "Under the ladder is a quarryman's bag, left when the face was given up. In it are his tools, and his wages, never collected." {
