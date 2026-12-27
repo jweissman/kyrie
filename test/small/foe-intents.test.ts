@@ -105,6 +105,24 @@ describe('a killing blow said only where it is a chance worth weighing', () => {
     const battle = swarm(4);
     expect(FoeIntents.lines(battle).join(' ')).toMatch(/could bring .+ down\./);
   });
+  // Four bats of one hit point each, two of the company before them in the order (OR-12806): told of as "no match for
+  // you" and, straight under it, "You could fall to the blows coming", as if nobody would have struck a bat by then.
+  it('is reckoned by who will still be up to strike it', () => {
+    const chance = (order: string[]) => {
+      const ours = ['w', 'v'].map(id => new Content(id).character('warrior', id, 'fighters', 'human'));
+      ours[0]!.equipment.armorAc = 0; ours[0]!.hp = 6;
+      const bats = [0, 1, 2, 3].map(i => new Content(`f${i}`).creature('bat', `f${i}`, 'goblins', 1));
+      for (const b of bats) { b.hp = b.maxHp = 1; }
+      const battle = new Battle({ id: 'bout', combatants: [...ours, ...bats], abilities: Content.abilities }, 'bats');
+      const intents = Object.fromEntries(bats.map(b => [b.id, { actor: b.id, ability: 'melee', target: 'w' }]));
+      const told = Object.create(battle, { view: { value: { ...battle.view, order, intents } } }) as Battle;
+      return Peril.chance(told, ours[0]!, bats);
+    };
+    const last = ['w', 'v', 'f0', 'f1', 'f2', 'f3'], first = ['f0', 'f1', 'f2', 'f3', 'w', 'v'];
+    expect(chance(first)).toBeGreaterThan(Peril.worth);
+    expect(chance(last)).toBeGreaterThan(0);
+    expect(chance(last)).toBeLessThan(chance(first) * 0.75);
+  });
   it('is said of a bear at a mage', () => {
     const battle = bear(), w = battle.state.combatants.find(f => f.id === 'w')!;
     expect(Peril.chance(battle, w, Peril.aimed(battle, w))).toBeGreaterThanOrEqual(Peril.worth);
