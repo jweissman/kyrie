@@ -25,8 +25,8 @@ export class Companions {
   });
   private static read(world: World, actor: string): Set<string> {
     const ours = new Set(world.related('travelsWith').map(r => r.args[0]!));
-    // The willing at a price the company can pay; one whose answer is still to be asked, whatever their price now
-    // (the answer sets the terms: Juliana Pendle's, on the Company, sets hers to nothing).
+    // The willing at a price the company can pay; one whose answer is still to be asked, whatever their price now,
+    // for the answer sets the terms.
     const willing = world.related('willing').filter(r => r.args[1] === actor).map(r => r.args[0]!)
       .filter(w => CompanySenses.affordable(world, actor, w));
     const asked = Companions.speakers(world).filter(o => Companions.askable(world, o, actor)).map(o => o.speaker!);
