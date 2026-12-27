@@ -36,7 +36,7 @@ export class ZxField {
   // aimed: the fighter the lit row is aimed at, as the engine's row says it; children: the actions' own.
   static View({ grid, field, aimed, children }: { grid: ZxGrid; field: ZxFieldParts; aimed?: string;
     children: ReactNode }) {
-    const at = ZxGrids.field(grid), coming = field.coming ?? [], many = field.foes.length > ZxField.whole;
+    const at = ZxGrids.field(grid), coming = field.coming ?? [], many = ZxField.many(field.foes.length, at.foes);
     const foes = useRef<HTMLUListElement>(null);
     Scrolled.useCue(foes, field.foes.map(f => `${f.id} ${f.means ?? ''}`).join());
     return <>
@@ -92,7 +92,11 @@ export class ZxField {
   }
   // How many foes are drawn at their whole size; where there are more each is drawn smaller, in the same proportions
   // (three cells by three and a half: spectrum.css), so that what they mean to do has room under them (OR-11631).
+  // Three too, where the region is narrow and has not five cells of height for each of them (1024 by 768: OR-12272).
   static readonly whole = 3;
+  static many(foes: number, room: ZxRect): boolean {
+    return foes > ZxField.whole || (room.width <= ZxGrids.foes && room.height < foes * 5);
+  }
   static readonly small: [number, number] = [24, 28];
   // What someone is under, in a line of words, a count never parted from the name it counts.
   static marks(marks: readonly string[]): string {
