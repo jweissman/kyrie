@@ -76,6 +76,8 @@ describe('the old woods', () => {
     t.follow('n_wood_bring');
     await t.play('>t__n_wood_edge', '>t__n_green');
     expect(gold()).toEqual(['Talk to Sable']);
+    // For the steeping, not for whatever else pays or is asked there (OR-12173).
+    expect(t.glance.acts[0]).toMatchObject({ label: 'Talk to Sable', for: 't__n_wood_steep' });
     // The week's reading sees what the company carries (scripts/five-loops.ts).
     const held = () => { const h = ColourHoldings.holdings(t); return [h.green.size, h.draughts]; };
     expect(held()).toEqual([1, 0]);
