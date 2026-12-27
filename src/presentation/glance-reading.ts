@@ -1,3 +1,4 @@
+import { AskedAbout } from './asked-about';
 import { AimActing } from './aim-acting';
 import { Acquainted } from './acquainted';
 import type { Reading } from './affordances';
@@ -89,7 +90,9 @@ export class GlanceReading {
     const { campaign, screen, told, lines: { lived: life, pointed } } = page;
     const here = [...screen.people, ...screen.things].map(t => t.id);
     return { sensed: Perception.notes(campaign, page.sensed), lairs: Guarded.lairs(campaign, screen.exits),
-      opened: Leaves.brought(told, told && campaign.changed(told.event)), pointed, signs: this.signs(page),
+      opened: Leaves.brought(told, told && campaign.changed(told.event),
+        AskedAbout.raised(campaign, page.recall.met)),
+      pointed, signs: this.signs(page),
       marvels: Knowing.marvels(campaign, here), ...life ? { life } : {}, ...TalkingWith.of(told),
       ...Acquainted.of(page) };
   }

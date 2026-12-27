@@ -2994,6 +2994,7 @@
     "test/small/budget-fought-where.test.ts": 1350,
     "test/room-settled.test.ts": 2700,
     "test/small/keeper-off-the-way.test.ts": 1700,
-    "test/generated-text.test.ts": 3400
+    "test/generated-text.test.ts": 3400,
+    "test/small/raised-question.test.ts": 1700
   }
 }

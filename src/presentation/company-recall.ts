@@ -47,6 +47,8 @@ interface Read {
   cameOff: Map<string, Map<string, number>>;
   // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
   arrived: Set<string>; recalled: Map<string, number>;
+  // What it learned as it came where it now stands: what whoever is there said to it on coming in (OR-12177).
+  met: string[];
 }
 // The memory last made of a log, for as long as its last command and what is declared are what they were, all that it
 // reads: a page asks where each trader and each thing of an aim was last seen, and had put the last command together
@@ -56,7 +58,9 @@ export class CompanyRecall {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], { r: Read; now?: Made }>();
   private constructor(private readonly r: Read, private readonly lastly: { talked: Set<string>; done: Set<string>;
     from?: string; came?: string; behind?: string; left?: string; acted?: boolean; grown: number; failed?: boolean;
-    eased?: boolean; went: Map<string, string | undefined> }) {}
+    eased?: boolean; met?: string[]; went: Map<string, string | undefined> }) {}
+  get met(): readonly string[] { return this.lastly.met ?? this.r.met; }
+  private static learned(delta: WorldDelta): string[] { return Delta.facts(delta, 'knows').map(args => args[1]!); }
   // In an enclosed place (indoors, under the ground, in a building or a site: one rule with the compass, see
   // Itineraries.enclosed), the way the company came, open to it, for the page to keep in sight beside Go… (PR-08: five
   // cold players in three rounds could not find the way back or up, and walked out step by step through Go…; inside a
@@ -96,7 +100,7 @@ export class CompanyRecall {
       talked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
       lit: false, behind: [], acts: 0, stay: 0, idle: new Map(),
       failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
-      recalled: new Map() };
+      recalled: new Map(), met: [] };
     Beginnings.into(r.at, campaign.module);
     if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); this.sight(campaign, r); }
     return r;
@@ -118,6 +122,7 @@ export class CompanyRecall {
       : new Map<string, string | undefined>((to ? this.missing(r, to, gone) : []).map(id => [id, undefined]));
     return new CompanyRecall(r, { talked, done, went, ...from ? { from } : {}, ...came ? { came } : {},
       ...behind ? { behind } : {}, ...left ? { left } : {},
+      ...moved ? { met: this.learned(campaign.changed(last)) } : {},
       acted: !!last && !moved && CompanyRecall.news(campaign.changed(last)), grown: r.grown
         + (last && this.grew(campaign.changed(last)) ? 1 : 0), ...last?.result === 'failure' ? { failed: true } : {},
       ...last && this.eased(campaign, last) ? { eased: true } : {} });
@@ -143,6 +148,7 @@ export class CompanyRecall {
     const there = r.at.get(r.actor);
     if (there) { r.visited.add(there); }
     if (there && there !== here) {
+      r.met = this.learned(delta);
       this.met(r, there);
       for (const p of event.perceptions ?? []) {
         r.arrived.add(CompanyRecall.come(there, p.text));

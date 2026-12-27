@@ -43,10 +43,12 @@ export class TalkWeight {
       const text = byId.get(r.args[1]!)?.name ?? '';
       ObservationText.map(text, () => '', id => { named.add(id); return ''; });
     }
-    const asked = rows.filter(r => named.has(r.action.speaker!));
-    if (!asked.length) { return []; }
-    const idle = (campaign.module.objectives ?? []).filter(o => !w.test(o.when));
-    return asked.filter(r => this.begins(w, r.action.success ?? [], idle));
+    return this.aiming(campaign, rows.filter(r => named.has(r.action.speaker!)));
+  }
+  // Those of the questions open to the company whose asking would give it an aim it does not hold.
+  static aiming(campaign: CampaignView, rows: FrameRows = PlayerFrame.of(campaign).spoken) {
+    const w = campaign.world, idle = rows.length ? (campaign.module.objectives ?? []).filter(o => !w.test(o.when)) : [];
+    return rows.filter(r => this.begins(w, r.action.success ?? [], idle));
   }
   private static begins(w: World, success: Change[], idle: Objective[]): boolean {
     return !!this.begun(w, success, idle);

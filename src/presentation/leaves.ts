@@ -122,7 +122,7 @@ export class Leaves {
   // And whoever the company's last act brought (brought), while there is anything to say to them.
   static swaying(s: SceneSubject, fresh: Choice[], r: Reading): { whys: Why[]; leaves: Candidate['leaves'] } {
     const said = s.kind === 'person' ? fresh : [], c = said.find(x => x.sways)?.command;
-    const come = r.opened?.has(s.id) ? said[0]?.command : undefined;
+    const come = r.opened?.has(s.id) ? (said.find(x => r.opened!.has(x.command!)) ?? said[0])?.command : undefined;
     return { whys: [...come ? ['opened' as const] : [], ...c ? ['sways' as const] : []],
       leaves: { ...come ? { opened: come } : {}, ...c ? { sways: c } : {} } };
   }
@@ -132,10 +132,11 @@ export class Leaves {
     return all.length && all.every(c => c.folds || c.news) ? { news: true } : {};
   }
   // What the last act opened, by command, and who came on the company in it (roved, exploring.kyr): a shepherd come on
-  // by an hour's exploring had been put off the page by two ways on (OR-8560).
-  static brought(told: Told | undefined, delta: WorldDelta | undefined): Set<string> {
+  // by an hour's exploring had been put off the page by two ways on (OR-8560). On coming somewhere every row is new,
+  // and what is opened is what was said to the company there, while it stays (raised: AskedAbout).
+  static brought(told: Told | undefined, delta: WorldDelta | undefined, raised: readonly string[] = []): Set<string> {
     const come = delta ? Delta.facts(delta, 'roved') : [];
-    return new Set([...told?.feedback.opened ?? [], ...come.map(args => args[0]!)]);
+    return new Set([...told?.feedback.opened ?? [], ...come.map(args => args[0]!), ...raised]);
   }
   // Whether an act meets a marvel, by what it does (OR-2431): one that is not a look, and not spent, a try made here
   // before that writes nothing of its own and would teach nothing not known (the humming stone, listened at, left, and
