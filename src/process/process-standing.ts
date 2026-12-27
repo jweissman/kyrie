@@ -2,6 +2,7 @@ import { type Module, type Objective, type WorldRule, KyrObjectives, ModuleWrite
 import { InstalledBy } from '../installed-by';
 import { ProcessMemo } from './process-memo';
 import type { ProcessSource } from './process-view';
+import { Writers } from './writers';
 
 // Where what a process waits on comes true by the company standing somewhere (CL-65: the barrow's crown, held, is
 // "brought up" by a rule that wants only the company in daylight with it: Rule _brought when at(party, ?p) and not
@@ -18,7 +19,7 @@ export class ProcessStanding {
     // Only an author's own relation (an installation's): the shared rules' (been, where anyone has stood) are true
     // wherever the company goes, and had led the survey of a hold out of it.
     const own = new Set(module.relations.filter(r => reads.has(r.name) && InstalledBy.of(r)).map(r => r.name));
-    return (module.rules ?? []).filter(r => r.effects.some(e => e.kind === 'assert' && own.has(e.call.name))
+    return Writers.rules(module, own).filter(r => r.effects.some(e => e.kind === 'assert' && own.has(e.call.name))
       && this.stands(r, actor));
   }
   private static stands(r: WorldRule, actor: string): boolean {

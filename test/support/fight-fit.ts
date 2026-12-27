@@ -143,10 +143,10 @@ export class FightFit {
       }).map(f => `a card under the field's fold: ${(f.textContent ?? '').trim().slice(0, 30)}`);
     });
   }
-  // Each card a picture with the fight beside it, foe and friend (OR-11132, OR-11336; the owner, 28 December: "pictures
-  // should take up the entire height and be pinned to the lhs -- no borders"): the picture from the card's head to its
-  // foot at its left edge, or, of an upright card, from side to side over the words and the greater part of it (DR-482);
-  // with no edge or ground of its own, the card bare of a border too.
+  // Each card a picture with the fight beside it, foe and friend (OR-11132, OR-11336; the owner, 28 December:
+  // "pictures should take up the entire height and be pinned to the lhs -- no borders"): from the card's head to its
+  // foot at its left edge, or, of an upright card, from side to side over the words and the greater part of it
+  // (DR-482); with no edge or ground of its own, the card bare of a border too.
   static async pictures(page: Page): Promise<string[]> {
     return page.evaluate(() => [...document.querySelectorAll('.fight .fighter')].flatMap(f => {
       const face = f.querySelector(':scope > .face'), who = (f.textContent ?? '').trim().slice(0, 30);
