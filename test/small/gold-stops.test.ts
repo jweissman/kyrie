@@ -255,4 +255,20 @@ describe('an aim that has come to a stop', () => {
     expect(await after('Ask the smith about lead')).toBe('More hands first.');
     expect(await after('Ask the smith along')).toBeUndefined();
   });
+  // A hand of cards played in the room with whoever the aim is toward had left "Nothing at Aiden's house bears on your
+  // aim now" to be said from the stair, of an aim that was to ask Aiden for work (the blind returner of 27 December,
+  // P193 to P196; OR-12607).
+  it('is no stop that a hand of cards was played there, whose page has its own moves alone', async () => {
+    const t = (await Tiny.start(town.replace('  Company party', `  Relation told(group). Entity hand: thing "the cards".
+  Topic work with clerk "Ask {clerk} about work" when not told(party) once { Says "'None,' says {clerk}.".
+    On discuss { Assert told(actor). } }
+  Action sit "Sit down to a hand" at green { On success { Assert engaged_in(actor, hand). } }
+  Action lay(actor: group, site: place) "Lay your cards down" {
+    Requires at(actor, site) and engaged_in(actor, hand). On success { Retract engaged_in(actor, hand). } }
+  Objective job when not told(party) toward clerk "Ask the clerk what work there is.".
+  Company party`), { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('job');
+    // A page at a time, as each is shown.
+    for (const act of ['Sit down to a hand', 'Lay your cards down', 'To the store']) { await t.play(act); }
+    expect([t.gold.map(a => a.label), t.glance.need]).toEqual([['To the market-place'], undefined]);
+  });
 });
