@@ -20,10 +20,14 @@ export class LitPlace {
     const [was, now] = [before, after].map(s => s.observations.some(o => o.id === Presence.darkness.id));
     return before.location?.id === after.location?.id && was && !now ? { lit: true } : {};
   }
-  // What came of an act (exchange), its lines so told where it lit the place, and as they are anywhere else.
+  // What came of an act (exchange), its lines so told where it lit the place, and as they are anywhere else. Whoever
+  // the light has shown is said to be there: on the ledge under talirawe's stones "Talk to someone" had become "Talk to
+  // Laucian Siannodel", and the page had not said that anyone was there (OR-12443).
   static told(at?: Lighting, exchange?: Exchange): ExchangeLine[] {
     if (!exchange) { return []; }
-    if (at) { exchange.lines = this.glanced(at, exchange.lines); }
+    if (at) {
+      exchange.lines = [...this.glanced(at, exchange.lines), ...at.who ? [{ text: at.who, kind: 'change' as const }] : []];
+    }
     return exchange.lines;
   }
   private static glanced(at: Lighting, lines: ExchangeLine[]): ExchangeLine[] {

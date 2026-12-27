@@ -47,6 +47,21 @@ describe('a room first seen by a light lit in it', () => {
     for (const held of ['Far down, water lies still.', 'Its makers cut their name in it.']) { expect(whole).toContain(held); }
   });
 });
+// And whoever the light shows there is said to be there, as a row names them (OR-12443): on talirawe's ledge "Talk
+// to someone" had become "Talk to Laucian Siannodel", and no line had said that anyone was there.
+describe('someone first seen by a light', () => {
+  it('is said to be there, the first time', async () => {
+    const t = await Tiny.start(vault.replace('  Goal false.', `  Person laucian "Laucian" at vault {
+      Role "a digger's child". Level 1. Species human. }
+      Goal false.`), { horizon: ['belongings', 'inhabitants'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+    await t.perform('go(t__door,t__vault)');
+    expect(told(t).join(' ')).not.toContain('Laucian');
+    await t.perform('light_item(t__party_1__torch)');
+    expect(told(t).at(-1)).toBe('Laucian, a digger’s child, is here.');
+    await t.perform('go(t__door,t__yard)'); await t.perform('go(t__door,t__vault)');
+    expect(told(t).join(' ')).not.toContain('Laucian');
+  });
+});
 // And what warns of a band is told, whatever else waits for a look: a candle lit in the old quarry's adit had shown the
 // company the gallery and the stones over it, and not the husks hung in the web ahead (test/placements-a1).
 const slay = (t: Tiny, id: string) => {
