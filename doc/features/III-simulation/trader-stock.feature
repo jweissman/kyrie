@@ -34,11 +34,11 @@ Feature: Traders with real stock, means, tastes and ways to restock
     Spec: test/small/trade-in-reach.test.ts
     In: a shopkeeper's talk
     Test: has Trade on its first page, after what there is to say, and every page counted
-    Status: closed (27 Dec, cold13-1227): Trade stands on the first page of whoever has wares, after what leads it, in
-      the place of the last row that bears no colour, else of the last that is not the aim's; never of the aim's gold, of
-      care or of what pays. The turn says "Something else… (1 of 3)", and "Ask Ziven to go on" stands on the first page
-      alone, so that the pages after hold two things and not one. Adds to DR-405, which gave Trade the first page only
-      where there was room
+    Status: closed (27 Dec, cold13-1227): Trade stands on the first page of whoever has wares, in the place of the last
+      row there that bears no colour, else of the last whose colours other rows of the page bear too; never of care, of
+      what pays, or of a question that weighs. Where none can give way it leads the second page, and where the page sells
+      a thing the company lacks, that row stands for it. The turn says "Something else… (1 of 2)", and "Ask Ziven to go
+      on" stands on the first page alone. Adds to DR-405, which gave Trade the first page only where there was room
     When: M22-beta, Game
 
   Scenario: A deal is marked from the talk to the sale itself
