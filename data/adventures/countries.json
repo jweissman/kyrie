@@ -2492,7 +2492,7 @@
    "late": true,
    "bundle": "bounds/placed.json",
    "entry": "road",
-   "marker": "mabyn",
+   "marker": "sibba",
    "eponym": true,
    "side": "east",
    "beside": [
