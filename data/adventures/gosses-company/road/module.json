@@ -3,6 +3,6 @@
   "source": "village.kyr",
   "rules": ["world"],
   "globals": ["party"],
-  "exports": { "party": "party", "town": "wending", "green": "cross_green", "keeper": "thackeray", "priest": "ivy",
+  "exports": { "party": "party", "town": "wending", "green": "cross_green", "keeper": "thackeray", "inn": "sheaf_taproom", "priest": "ivy",
     "trader": "cobbet", "road_out": "road_out" }
 }

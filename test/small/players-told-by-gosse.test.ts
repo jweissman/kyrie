@@ -15,8 +15,8 @@ const host = `
   Person trader "Wat" at green { Role "a merchant". Ancestry human. Peaceable. Pronouns he. }
   Company party "You" of 1 at green.`;
 const start = async () => (await Alone.start({ id: 'players', bundle: '../../data/goings-on/players/module.json', host,
-  exports: ['town', 'green', 'keeper', 'priest', 'trader'],
-  imports: { town: 'town', green: 'green', edge: 'green', keeper: 'keeper', priest: 'priest', trader: 'trader' } })).journey;
+  exports: ['town', 'green', 'taproom', 'keeper', 'priest', 'trader'],
+  imports: { town: 'town', green: 'green', edge: 'green', inn: 'taproom', keeper: 'keeper', priest: 'priest', trader: 'trader' } })).journey;
 
 describe('the players\' trouble told by Gosse', () => {
   it('opens the reckoning and the town\'s talk of the players, which wait until then', async () => {

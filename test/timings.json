@@ -3000,6 +3000,7 @@
     "test/small/on-account.test.ts": 2500,
     "test/small/home-with-a-find.test.ts": 4300,
     "test/small/checks-after-frame.test.ts": 1900,
-    "test/small/role-line.test.ts": 20
+    "test/small/role-line.test.ts": 20,
+    "test/small/players-aim.test.ts": 1800
   }
 }

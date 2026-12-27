@@ -22,7 +22,7 @@
     "party": "wending.party",
     "town": "wending.town",
     "green": "wending.green", "edge": "wending.green",
-    "keeper": "wending.keeper",
+    "keeper": "wending.keeper", "inn": "wending.inn",
     "priest": "wending.priest",
     "trader": "wending.trader"
    }

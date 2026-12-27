@@ -1,9 +1,10 @@
 Module players "The players on the green" {
-  Description "A company of travelling players, on their way west over the march to the Trial of the Wheel at Pentrice, is stuck in a town on the west road: their chain-man has gone off with the takings, and whoever keeps travellers here has chained their wagon to a post until the reckoning is paid.".
+  Description "A company of players, on their way west to the Trial of the Wheel, is stuck in a town: their chain-man has gone off with the takings, and whoever keeps travellers has chained their wagon until the reckoning is paid.".
   Entity party: group "Your company".
   Place town "The town" is settlement.
   Place green "The green" is room.
   Place edge "The edge of town" is room.
+  Place inn "The inn" is room.
   Entity keeper: group "Whoever keeps travellers".
   Entity priest: group "Whoever keeps the god".
   Entity trader: group "Whoever sells".
@@ -205,7 +206,13 @@ Module players "The players on the green" {
     Assert stale(on_green). }
   Rule lem_leaves when lemSent(lem) and at(lem, kiln) { Retract at(lem, kiln). }
 
-  Objective players when knows(party, on_green) and not gone(gosse) until not stuck(gosse) "Pay the players' reckoning, or find who will: Gosse's Company are stuck at {town} until someone does.".
+  // Paid by whoever has the eight coin, at the inn, whose keeper chained the wagon and says the price (OR-12440: with no
+  // word of where it is paid, the aim named the town alone, and a new life's eighth press was answered that nothing
+  // there would further it). With less, and told where Lem went, the takings are the way; with the hat, Gosse.
+  Query seekHat() means knows(party, lem_where) and quantity(party, gold) < 8.
+  Objective players when knows(party, on_green) and not gone(gosse) and not carries(party, hat) and not seekHat() until not stuck(gosse) toward keeper by inn "Pay the players' reckoning: Gosse's Company are stuck at {town} until someone does.".
+  Objective players_hat when knows(party, on_green) and not gone(gosse) and not carries(party, hat) and seekHat() until not stuck(gosse) toward lem by kiln "Find Lem Coyle and the hat: the players' reckoning was in it.".
+  Objective players_home when knows(party, on_green) and not gone(gosse) and carries(party, hat) until not stuck(gosse) toward gosse "Take Gosse his hat.".
   // Taken into the company, what is said of it is kept among what is known (joined): Pentrice and its Painted Moon lie in
   // no country this module knows, so it is no aim to follow (an aim Follow this led nowhere by: M21's PL-14).
   // Once the reckoning is paid the word of them stuck is old: Fenwick at Elmham had still told of the wagon chained, hours
