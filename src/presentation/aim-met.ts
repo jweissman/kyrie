@@ -17,8 +17,11 @@ export class AimMet {
   static of(before: PlayerSnapshot, after: PlayerSnapshot, events: () => readonly CampaignEvent[]):
     Pick<ActionFeedback, 'met' | 'turned' | 'past'> {
     const was = before.followed, now = after.objectives ?? [];
-    if (!was || now.some(o => o.id === was)) { return {}; }
-    const ended = events().flatMap(e => ToldConsequences.all(e))
+    // Held still and another followed in its place, that is said: an errand taken had put the lamp under the stones
+    // before the dead man's map, and no line said so (OR-12608).
+    const kept = now.some(o => o.id === was);
+    if (!was || (kept && (!after.followed || after.followed === was))) { return {}; }
+    const ended = kept ? undefined : events().flatMap(e => ToldConsequences.all(e))
       .flatMap(c => c.kind === 'aim' && c.aim === was ? [c.ended] : [])[0];
     // None after the story's own end: the Warm Wall's drove goes down in the morning, and there is no morning to play
     // (OR-12045).
