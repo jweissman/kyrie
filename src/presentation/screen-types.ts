@@ -112,9 +112,10 @@ export interface Act {
   // A deed someone speaks (Speaker), not a Topic: done at the place, and said to them in their talk too (OR-8659).
   spoken?: boolean;
   // A fight it begins (a challenge to single combat), weighed up before it is chosen, as an attack is; or, failed, one
-  // it brings on (failed: words to a band that talks, OR-2091). band: whose it is.
+  // it brings on (failed: words to a band that talks, OR-2091). band: whose it is. heard: one the company should win,
+  // heard where a way goes: the way's mark is what is heard there (Marks), and the aim still leads by it (OR-12811).
   reckoned?: { danger: Danger; text: string; mortal?: boolean; failed?: true; bout?: true; cause?: string;
-    band?: string; odds?: readonly [number, number] };
+    band?: string; heard?: true; odds?: readonly [number, number] };
 }
 // underground: below the ground (a cellar, a crypt, a mine), where the town's walks and the map are not to hand; and
 // how many storeys down (see Depth). dungeon: that ground is a dungeon's, laid out in levels, and which it is, counted

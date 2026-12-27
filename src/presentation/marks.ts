@@ -68,7 +68,7 @@ export class Marks {
     }
     if (exit?.warded && c.command) { marks.push(this.ward); }
     else if (exit && c.command && exit.lurks) { marks.push({ kind: 'lurks', said: 'Something lies in wait in there.' }); }
-    else if (exit && c.command && this.heard(exit)) { marks.push({ kind: 'heard', said: Marks.sound }); }
+    else if (exit && c.command && this.heard(exit)) { marks.push(this.met(act?.reckoned)); }
     const warned = this.warned(c, s, here);
     if (warned) { marks.push(warned); }
     if (exit && c.command && (c.minutes ?? 0) > 10 && this.journey(here.screen.elapsed, c.minutes!)) {
@@ -91,7 +91,7 @@ export class Marks {
   private static fight(c: Choice, s: Section, here: Here, act?: Act): Mark | undefined {
     const row = here.screen.people.find(p => p.id === s.id);
     const reckoning = act?.reckoned ?? (row?.reckoning && c.label === 'Attack' ? row.reckoning : undefined);
-    if (!reckoning || !c.command) { return undefined; }
+    if (!reckoning || !c.command || 'heard' in reckoning && reckoning.heard) { return undefined; }
     const help = 'help' in reckoning && reckoning.help ? [reckoning.help] : [];
     // A word whose failure is a fight says the failure first, its chances with it (ChoiceFight.falls).
     const failed = 'failed' in reckoning && reckoning.failed;
@@ -151,6 +151,11 @@ export class Marks {
   // the threshold (OR-1854: the forecourt's dead had come at a company as it went in, the way in saying only
   // "Something is in there"). Said by what the way's acts are, as every mark is, never by what the world holds.
   static readonly sound = 'What is in there may come at you as you go in.';
+  // And how the fight would go, where the company should win it and the row has no fight's mark to say it (OR-12811).
+  private static met(r: Act['reckoned']): Mark {
+    return r?.heard ? { kind: 'heard', said: `${Marks.sound} ${r.text}`, danger: r.danger, brief: ChoiceList.chances[r.danger] }
+      : { kind: 'heard', said: Marks.sound };
+  }
   // Something to be drawn out of the way in is something heard there (see ChoiceGrouping's draw_out).
   private static heard(exit: ExitRow): boolean {
     return this.leaves(exit.acts).some(a => this.meets(a));
