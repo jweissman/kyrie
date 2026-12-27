@@ -35,6 +35,18 @@ describe('what the scene tells', () => {
     expect(setting.presence.join(' ')).not.toContain('Bask, a corn-factor');
     expect(setting.look).toBeUndefined();
   });
+  // Come home, the keeper with something to ask was told to be here twice over, in the same words, one paragraph above
+  // the other (returner-v3-1, P131 and P233; OR-12345).
+  it('names nobody twice: whoever is told of first is left out of the roll beside it', async () => {
+    const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
+    t.look();
+    const leaf = { ...t.leaf, roll: 'Bask, a corn-factor, is here. Wynn, a carter, is here.' };
+    const glance = { ...leaf.glance!, life: { text: 'Bask, a corn-factor, is here.', subject: 't__bask' } };
+    const roll = (l: Partial<typeof leaf>) => part(asked(t, { leaf: { ...leaf, ...l } }).told, 'setting')!.roll;
+    expect(roll({ glance })).toBe('Wynn, a carter, is here.');
+    expect(roll({ glance, roll: 'Bask, a corn-factor, is here.' })).toBeUndefined();
+    expect(roll({})).toBe(leaf.roll);
+  });
   it('is asked only at the place: in a talk, none', async () => {
     const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
     t.look();

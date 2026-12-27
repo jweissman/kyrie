@@ -91,10 +91,16 @@ export class Scrolled {
       if (r.bottom > at.foot) { cut.foot = Math.max(cut.foot, view.bottom - r.top); }
       if (r.top < at.head) { cut.head = Math.max(cut.head, r.bottom - view.top); }
     }
-    for (const [side, px] of Object.entries(cut)) { el.style.setProperty(`--cut-${side}`, `${Math.ceil(px / zoom)}px`); }
+    for (const [side, px] of Object.entries(cut)) { Scrolled.write(el, `--cut-${side}`, Math.ceil(px / zoom)); }
     // What covers them reaches the column's edge, over its padding, which a sticky band would else keep within.
-    el.style.setProperty('--pad-foot', `${parseFloat(own.paddingBottom)}px`);
-    el.style.setProperty('--pad-head', `${parseFloat(own.paddingTop)}px`);
+    Scrolled.write(el, '--pad-foot', parseFloat(own.paddingBottom));
+    Scrolled.write(el, '--pad-head', parseFloat(own.paddingTop));
+  }
+  // A measure written on what is drawn, and only where it is another than was written: the same four written again a
+  // moment after a page had settled had it laid out once more for nothing (OR-12346).
+  private static write(el: HTMLElement, name: string, px: number): void {
+    const value = `${px}px`;
+    if (el.style.getPropertyValue(name) !== value) { el.style.setProperty(name, value); }
   }
   // What of it is in view: within its borders, and beneath whatever stays over it as it goes by (under: a speaker's
   // name on a phone).
@@ -189,7 +195,7 @@ export class Scrolled {
     const own = last ? getComputedStyle(last) : undefined;
     const need = Math.ceil(last && own ? last.offsetHeight + parseFloat(own.marginTop) + parseFloat(own.marginBottom)
       + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) : 0);
-    el.style.setProperty('--newest', `${need}px`);
+    Scrolled.write(el, '--newest', need);
     return need;
   }
   // How tall the column would stand to show all it holds, the margins of its first and last lines counted, whichever
@@ -230,7 +236,7 @@ export class Scrolled {
     // In the page's own measure, not the glass's: with its words set larger it is drawn larger than it is written.
     const drawn = held.getBoundingClientRect().bottom - el.getBoundingClientRect().top;
     const foot = drawn / (el.currentCSSZoom || 1) + el.scrollTop + parseFloat(getComputedStyle(el).paddingBottom);
-    el.style.setProperty('--held', `${Math.ceil(foot)}px`);
+    Scrolled.write(el, '--held', Math.ceil(foot));
   }
   // How tall a part stands, written on what holds it (--name), for the stage to keep what is placed over the painting
   // clear of it: who is here had been drawn at a fixed depth under the place's name, over the purse once the name and
@@ -247,6 +253,6 @@ export class Scrolled {
     }, [at, name]);
   }
   private static tall(el: HTMLElement, host: HTMLElement, name: string) {
-    host.style.setProperty(name, `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    Scrolled.write(host, name, Math.ceil(el.getBoundingClientRect().height));
   }
 }

@@ -104,6 +104,7 @@
     Greets "'They still come calling,' says Garrick Thorne. 'I let them.'" when conviction({t}_th_wat, {t}_th_hero) >= 3.
     Greets "'You told them,' says Garrick Thorne. 'Twenty years, and you told them in an afternoon. Sit, then.'" when reasoned({t}_th_wat, {t}_th_hero) and not {t}_th_owned({t}_th_garrick).
     Greets "'I teach them to run now,' says Garrick Thorne. 'It is the better half of it.'" when {t}_th_owned({t}_th_garrick).
+    Farewell "Garrick Thorne lifts his cup to you, in both hands.".
   }
   Topic {t}_th_ask with {t}_th_garrick "Ask Garrick Thorne about the Blackwater wolf" when knows(actor, {t}_th_legend) once {
     Says "'Twenty winters ago, on the Blackwater ice!' says Garrick Thorne, and his cup rattles. 'It came for the miller's girl, and I put my spear down its throat.'".
@@ -150,7 +151,9 @@
   Topic {t}_th_kids with {t}_th_garrick "Ask Garrick Thorne about the children" when knows(actor, {t}_th_wolves_known) once {
     Says "'At my step every morning,' says Garrick Thorne. 'Show us the spear, Garrick! Tell the ice again!'".
   }
-  Topic {t}_th_game with {t}_th_wat "Ask Wat about the wolf game" when knows(actor, {t}_th_legend) once {
+  // Not asked again once the wolf is dead by one telling or another: "He promised!" is over (returner-v3-1, P152).
+  Topic {t}_th_game with {t}_th_wat "Ask Wat about the wolf game" when knows(actor, {t}_th_legend)
+    and conviction({t}_th_wat, {t}_th_hero) == 2 once {
     Says "'I'm Garrick, and Tom's the wolf,' says Wat. 'The real Garrick's going up to kill the hollow wolf soon. He promised!'".
   }
   Person {t}_th_wat "Wat" at {t}_green {

@@ -22,7 +22,7 @@ export class SheetFacts {
     const s = m.sheet;
     if (!s) { return []; }
     const skills = s.skills.filter(k => !k.means), held = s.skills.filter(k => k.means), b = s.battle;
-    return [...this.said('armour', 'Armour class', b && `${b.armour}, ${b.worn ?? 'none worn'}.`),
+    return [...this.said('armour', 'Armour class', b && `${b.armour}, ${b.worn ?? 'none worn'}. Lower is harder to hit.`),
       ...this.said('skills', 'Knows', skills.length > 0 && `${skills.map(k => this.skill(k)).join(', ')}.`),
       ...this.said('means', 'Holds', held.length > 0 && `${held.map(k => k.name.toLowerCase()).join(', ')}.`),
       ...this.said('saves', 'Saves:', s.saves.length > 0 && `${s.saves.map(x => this.save(x)).join('; ')}.`),

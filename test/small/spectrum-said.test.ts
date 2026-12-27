@@ -141,7 +141,8 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     const said = ZxPlay.talk(app).lines.map(l => l.text);
     expect(said[0]).toBe('A ranger out of the fens');
     expect(said.join(' ')).toContain('asking 6 coin, more than you have');
-    expect(said.at(-1)).toMatch(/^Shortbow 1d6 · armour class 7, leather · 8 hit points\. Knows woodcraft\./);
+    expect(said.at(-1)).toStartWith('Shortbow 1d6 · armour class 7 (lower is better), leather · 8 hit points. '
+      + 'Knows woodcraft.');
   });
   it('is asked whole with the scene, last of what is told, the row saying to choose it again and moving nothing', () => {
     const calm = Said.row(false), row = Said.row(true), asked = Grave.said(Said.wolves)!;

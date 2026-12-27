@@ -212,9 +212,11 @@ export class SceneTold {
     const life = leaf.glance?.life?.text, about = life && Typography.curl(life);
     const presence = this.presence(at, glanced.presence
       .filter(l => !about || !about.includes(this.first(Typography.curl(l)))));
-    // The roll beside them, for a client that draws no likeness of who is here (the Spectrum: OR-11881).
+    // The roll beside them, for a client that draws no likeness of who is here (the Spectrum: OR-11881); less whoever
+    // is told to be here just above it, in the same words (the keeper, at every coming home: OR-12345).
+    const roll = about && leaf.roll ? Typography.curl(leaf.roll).replace(about, '').trim() : leaf.roll;
     return { kind: 'setting', lines, presence, held: glanced.held, ...this.sure(leaf, [...lines, ...glanced.held]),
-      ...leaf.roll ? { roll: leaf.roll } : {} };
+      ...roll ? { roll } : {} };
   }
   // What the company sees first on coming, where the place's telling does not say it: a line changed since the company
   // was last here is left out of the place's telling as what has changed, and out of what has changed as the glance's

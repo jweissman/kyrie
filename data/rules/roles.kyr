@@ -149,13 +149,14 @@ Module world_roles "What people are at heart" {
   }
   // One who is a champion at heart offers a town's keepers their help, in place of asking them what the matter is
   // (TownMatters): each tells it, and thinks the better of whoever offered, twice over where they esteem a cause taken up
-  // (OR-11095). Once with each keeper.
+  // (OR-11095). Once with each keeper, and not where what the matter is has been told already: the offer had then been
+  // answered with nothing to do (returner-v3-1, P140; OR-12347).
   Relation takenUp(group, group).
   Action offer_help(actor: group, townkeeper: group, site: place) "Offer {townkeeper} your help" {
     Speaker townkeeper.
     Time 3 minutes.
     Requires able(actor) and companyHolds(actor, born_champion) and at(actor, site) and at(townkeeper, site)
-      and firstWord(townkeeper, ?w) and not takenUp(townkeeper, actor) and able(townkeeper) and distinct(actor, townkeeper).
+      and firstWord(townkeeper, ?w) and not toldMatter(townkeeper, actor) and not takenUp(townkeeper, actor) and able(townkeeper) and distinct(actor, townkeeper).
     On success { Assert takenUp(townkeeper, actor). Assert acquainted(townkeeper, actor).
       Increase standingWith(townkeeper, actor) by 1.
       If esteemed(townkeeper, deed_cause), Increase standingWith(townkeeper, actor) by 1. }
