@@ -139,8 +139,8 @@ export class Campaign implements WatchHost {
       const { actors, ...populated } = ModuleInstallations.populate(next, this.creatures, this.current,
         { part: !!draft.part, prior: this.definition, draft }), was = JoinOrder.joined(this);
       // Taken up after the world was assembled, set where the world installed whole holds it (JoinOrder).
-      const { definition, world, store } = Costs.time('join', () => this.joins.place(request.id, was, populated,
-        { ...next, own: draft.instance.module }));
+      const { definition, world, store } = Costs.time('join', () => (this.joins = this.joins.taking(request.id))
+        .place(request.id, was, populated, { ...next, own: draft.instance.module }));
       this.definition = definition; this.creatures = store;
       this.commit(world); this.current.deadline = next.budget;
       // What a command brought in, its result says; not what the world held back and had from its start (begun).
@@ -313,7 +313,8 @@ export class Campaign implements WatchHost {
     return { creatures: this.creatures.with(this.catalog, []), world: this.world,
       current: Membership.kept({ ...this.current, world: undefined }), definition: this.definition,
       vocabulary: this.vocabulary.fork(), observations: structuredClone(this.observations),
-      events: this.record.entries.length, encounter: this.encounter, was: undefined as CreatureStore | undefined };
+      events: this.record.entries.length, encounter: this.encounter, joins: this.joins,
+      was: undefined as CreatureStore | undefined };
   }
   // The last command undone, with all that came of it: a session whose command failed after the campaign had carried
   // it out (drawing the country beyond) keeps nothing of it (Mission 15's independent audit, F3).
@@ -328,7 +329,7 @@ export class Campaign implements WatchHost {
   // A command that throws commits nothing: combat damage taken before the error is discarded with it.
   private rollback(battle: Battle | undefined, checkpoint: ReturnType<Campaign['checkpoint']>) {
     battle?.close();
-    this.vocabulary = checkpoint.vocabulary;
+    this.vocabulary = checkpoint.vocabulary; this.joins = checkpoint.joins;
     this.definition = checkpoint.definition;
     this.creatures = checkpoint.creatures; this.current = { ...checkpoint.current, world: this.current.world };
     this.observations = checkpoint.observations; this.record.back(checkpoint.events);

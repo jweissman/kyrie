@@ -70,8 +70,10 @@ describe('a game kept by the page\'s host', () => {
 
 // The first press of a new life goes before the work that can wait (OR-7110): once what the world held through its
 // first frame is taken up, a press is heard before what the next frame would read is worked out and before the game is
-// first written out. Whenever it is made, the game is the same, step for step and digest for digest; the game is kept
-// after it; and whatever was last kept when the page is closed opens as a state the game had committed.
+// first written out. Whenever it is made, the game is the same, its steps too but for which of the two came first: a
+// press that turns to a page of the opening goes before what the world held is taken up, where that is not done yet
+// (TakingUp.first). The game is kept after it; and whatever was last kept when the page is closed opens as a state the
+// game had committed.
 type Saved = Extract<Message, { kind: 'saved' }>;
 interface Played { frame: string; steps: string; digest: string; saved: Saved[]; before: number; waited: number }
 const until = async (done: () => boolean) => {
@@ -104,7 +106,8 @@ describe('the first press of a new life', () => {
     const [frame] = await Promise.all([host.handle(press), ...twice ? [host.handle(press)] : []]) as Frame[];
     const waited = performance.now() - from, session = host.played!;
     await until(() => saved.length > before);
-    const out = { frame: FirstKept.said(frame!), steps: JSON.stringify(session.transcript.steps),
+    const said = FirstKept.said({ ...frame!, transcript: { ...frame!.transcript, steps: [] } });
+    const out = { frame: said, steps: session.transcript.steps.map(x => x.command).sort().join(' '),
       digest: Digest.of(session.campaign), saved, before, waited };
     await host.letGo();
     return out;

@@ -5,6 +5,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import type { Message } from '../src/creation/protocol';
 import { PlayerView } from '../src/presentation/player-view';
+import { Digest } from '../src/session/digest';
 import type { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { EngineHost } from '../web/engine/engine-host';
@@ -106,6 +107,19 @@ describe('the first page of a life in a1', () => {
     await later();
     await up.yieldTo('wait_hour');
     expect([await taking, s.holding(), s.campaign.world.key(), told(s)]).toEqual([false, true, ...was]);
+  }, 120000);
+  // Given up part-way and made again they had joined in another order, 551 of a1's 748 creatures out of their places:
+  // the give-up had put back the world and not where each joins it, so a replay's digest was not the game's (OR-12299).
+  it('are the same however often they were given up, and wherever', async () => {
+    const one = await begun(), whole = one.copy();
+    await whole.soon();
+    for (const at of [1, 3]) {
+      let asked = 0;
+      const s = one.copy(), given = s.soon(() => Promise.resolve(asked++ >= at));
+      expect([await given.then(() => 'made', () => 'given up'), s.holding()]).toEqual(['given up', true]);
+      await s.soon();
+      expect([at, Digest.of(s.campaign)]).toEqual([at, Digest.of(whole.campaign)]);
+    }
   }, 120000);
   const hosted = async (post: (m: Message) => void = () => undefined) => {
     const s = await begun(), host = new EngineHost(post);

@@ -322,7 +322,7 @@ export class PlaySession {
     if (this.replaying && command.startsWith('dream:')) { return this.own(this.aside(command)); }
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (PlaySession.taking(command)) { return this.own(await this.takingUp(command)); }
-    if (command.startsWith('follow:') || Focusing.is(command)) { return this.own(this.aside(command)); }
+    if (Focusing.own(command)) { return this.own(this.aside(command)); }
     const began = performance.now(), resolved = Costs.time('resolve', () => this.resolving(command, id));
     const open = this.last = new OpenCommand(command, performance.now() - began);
     try {

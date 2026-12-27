@@ -38,17 +38,18 @@ export class TakingUp {
     if (due.length) { await this.taken(due); }
   }
   // Whether a command may be done before what waited through the first frame is taken up (PendingPlacements.first,
-  // OR-9363): an act, by its own id or its row's, as either may be asked; and, wherever any may, turning to someone, a
-  // page of their talk or taking leave (Focusing), which no part of the world changes by: leave taken of the carter as
-  // the town's stories were made had waited two seconds for them. Told while it still waits, since the page asks it of
-  // a press made as it is being taken up (EngineTakeUp.soon).
+  // OR-9363): an act, by its own id or its row's, as either may be asked; and, wherever any may, a command of the
+  // session's own, which no part of the world changes by: turning to someone, a page of their talk or taking leave
+  // (Focusing), and an aim taken up, the commonest first press of all. Leave taken of the carter as the town's stories
+  // were made had waited two seconds for them. Told while it still waits, since the page asks it of a press made as it
+  // is being taken up (EngineTakeUp.soon).
   first(): (command: string) => boolean {
     const { campaign, acting } = this.session, acts = acting ? new Set<string>() : PendingPlacements.first(campaign);
     return TakingUp.goes.bind(null, acts.size ? new Set([...acts, ...PlayerFrame.of(campaign).rows
       .filter(r => acts.has(r.action.id)).map(r => r.choice.id)]) : acts);
   }
   private static goes(acts: ReadonlySet<string>, command: string): boolean {
-    return acts.has(command) || (acts.size > 0 && Focusing.is(command));
+    return acts.has(command) || (acts.size > 0 && Focusing.own(command));
   }
   // Whether the world holds anything through the first frame (PendingPlacements.soon) that this session can take up;
   // holding: and could take it up now, no command open.

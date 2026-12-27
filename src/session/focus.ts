@@ -50,6 +50,8 @@ export class Focusing {
   // Ten-minute turns: past six hours, whatever was being said is over (as the page's conversation had held it).
   static readonly night = 36;
   static is(command: string): boolean { return command.startsWith(this.prefix); }
+  // A command of the session's own, no act of the world: the focus, or an aim followed or let go.
+  static own(command: string): boolean { return command.startsWith('follow:') || this.is(command); }
   // A grave act chosen once (OR-2802): the command that arms it, taking no time.
   static arm(command: string): string { return `${this.prefix}arm:${command}`; }
   // The focus with nothing armed in it.

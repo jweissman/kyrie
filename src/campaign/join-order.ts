@@ -31,7 +31,7 @@ export class JoinOrder {
   // What was placed by a module taken up, by the rank of its slot: entries of the world and of its lists.
   private readonly ranks = new Map<unknown, number>();
   // What was read of the lists placed, for the next placement (see JoinLookups).
-  private readonly look = new JoinLookups();
+  private look = new JoinLookups();
   // What was read of the slots' lists as they were last kept, for them all; begun again where a slot is taken up, whose
   // join writes the lists anyway.
   private read = new SlotsRead();
@@ -117,6 +117,16 @@ export class JoinOrder {
     for (const [id, slot] of this.slots) { copy.slots.set(id, slot); }
     for (const [k, rank] of this.ranks) { copy.ranks.set(k, rank); }
     return copy;
+  }
+  // This, for a module to be placed (place takes its slot and ranks what it brought): one of its own where it holds
+  // the module's slot, so that a mark of the campaign keeps the order as it stood and a take-up undone part-way joins
+  // where it would have when it is taken up again (OR-12299). What was read of the lists is shared: it is checked
+  // against the list at each reading.
+  taking(id: string): JoinOrder {
+    if (!this.slots.has(id)) { return this; }
+    const own = this.fork();
+    own.look = this.look;
+    return own;
   }
   // A module taken up (id), joined: what it brought (in `now` and not in `was`), and what it declares that no module
   // before it had but one after it brought first (a kind of thing a part's cache holds, declared by the den held back:
