@@ -84,7 +84,7 @@ export class GlanceLeads {
     if (pull?.choice.startsWith('follow:') && held.acts.length && LedUnchosen.stood(campaign, screen.place.id, pull)) {
       return { ...leads, acts: held.acts };
     }
-    return { ...leads, ...held, aside: HeldActs.aside(held.acts, held.pull, screen) };
+    return { ...leads, ...held, aside: HeldActs.aside({ acts: held.acts, continuance }, held.pull, screen) };
   }
   // That aim among the acts, where its weight puts it (HeldActs.with).
   static pulled(leads: Leads, { screen }: GlancePage): Leads {

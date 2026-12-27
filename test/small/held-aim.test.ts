@@ -52,6 +52,11 @@ describe('an aim of elsewhere, in an adventure', () => {
     expect(held([green], false)).toEqual(['follow:rescue']);
     // And comes before a way led only as the way on to what has not been.
     expect(held([way('hill', 'onward')], true)).toEqual(['follow:rescue', 'exit:hill']);
+    // Nor the way that the page says is the followed aim's, at a risk (OR-12370): it had no row beside the errand.
+    const named = (said: string) => rows(HeldActs.with({ acts: [way('hill'), green], pull: offered,
+      continuance: { kind: 'frontier', said } as never }, screen(true)));
+    expect([named('exit:green: your aim\'s way, at a risk.'), named('exit:hill: your aim\'s way, at a risk.')])
+      .toEqual([['follow:rescue', 'exit:hill', 'exit:green'], ['follow:rescue', 'exit:hill']]);
   });
   it('has the way toward it behind the way on too, and a way within the adventure where it was', () => {
     const way = (to: string, why: Promoted['why']) => act(`exit:${to}`, why, 1);
