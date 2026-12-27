@@ -46,6 +46,14 @@ describe('an aim met', () => {
     () => [{ consequences: [{ kind: 'aim', aim: 'pin', ended: 'met', by: 'm_pin', handled: 'covered', witness: 'pin' }] }] as never))
       .toEqual({ met: { on: 'Bring the crown up out of the barrow under the beeches.' } });
   });
+  // An errand taken is followed in place of the company's own, which it holds still (the blind returner of 27 December,
+  // P76 and P77; OR-12608).
+  it('says what is followed now where an errand taken has put it before an aim held still', () => {
+    const map = { id: 'map', text: 'Search the fallen stones.' }, lamp = { id: 'lamp', text: 'Light the lamp.' };
+    const said = (followed?: string) => AimMet.of({ followed: 'map', objectives: [map] } as never,
+      { ...followed ? { followed } : {}, objectives: [map, lamp] } as never, () => []);
+    expect([said('lamp'), said('map'), said()]).toEqual([{ turned: { on: 'Light the lamp.' } }, {}, {}]);
+  });
   // An aim whose first clause says how things stand is told with what it bids the player do (OR-11695: "Your aim now:
   // The Lull opens one day in seven.", and no word of the inn).
   it('says what the aim it opened bids, where its first clause only says how things stand', () => {
