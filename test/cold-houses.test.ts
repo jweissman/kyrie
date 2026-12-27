@@ -8,12 +8,13 @@ import { RefusalReading } from '../src/presentation/refusal-reading';
 import { MenuTree } from '../src/frame/menu-tree';
 import type { Frame } from '../src/creation/protocol';
 import { Tiny } from './support/tiny';
+import undertown from '../data/generation/town/undertown.kyrt' with { type: 'text' };
 
 // Whoever keeps an inn or a shop and will not deal with a company for what it is (OR-11386): said as it comes in, the
 // reason given on what is refused, and mended by coin, by work, or by what that calling notices in the house.
 class Cold {
-  static async at(role: string, nature: string, of: { classId?: string; gold?: number; more?: string } = {}):
-    Promise<Tiny> {
+  static async at(role: string, nature: string,
+    of: { classId?: string; gold?: number; more?: string; after?: string } = {}): Promise<Tiny> {
     const talk = role === 'innkeeper' ? 'inn_talk' : 'shop_talk';
     const rules = ModuleSource.text(ModuleSource.written(() => ColdHouses.write(role, nature, { k: 'finnan', room: 'house' })));
     const t = await Tiny.start(`
@@ -25,6 +26,7 @@ class Cold {
         Offers lodging "a bed" for 1 coin. }
       Initially Assert hearsTalk(finnan, lane, ${talk}). Initially Set quantity(party, gold) to ${of.gold ?? 9}. ${of.more ?? ''}
       ${rules.join('\n')}
+      ${of.after ?? ''}
       Goal false.`, { horizon: ['roles', 'station'],
       party: [{ name: 'Averil', raceId: 'human', classId: of.classId ?? 'thief', level: 1 }] });
     await t.perform(this.row(t, 'go(')!);
@@ -100,6 +102,19 @@ describe('a house that is cold to what somebody is', () => {
       const t = await Cold.at('innkeeper', 'guardian', { more: `Initially Assert ${more}.` });
       expect([more, Cold.holds(t, 'refusesService')]).toEqual([more, false]);
     }
+  });
+  // "'Not you,' says Sable", and in the same breath "'Sit,' says Sable, and pulls out a chair" (OR-12175). The chair is
+  // the undertown's line, written after the settlement's as it is in a country.
+  it('pulls out no chair for a hurt company it will not deal with, till it is brought round', async () => {
+    const chair = undertown.split('\n').find(l => l.includes('_u_hurt_talk '))!.replaceAll('{t}_innkeeper', 'finnan')
+      .replaceAll('{innkeeperat}', 'house').replaceAll('{t}', 'yarn').replace('needsCare(?m)', 'hurt(?m)');
+    const hurt = `Relation yarn_u_hurt_told(). Query hurt(m: member) means memberOf(m, party). ${chair}`;
+    const t = await Cold.at('innkeeper', 'guardian', { after: hurt }), told = () => JSON.stringify(t.leaf);
+    expect([told().includes('Not you'), told().includes('pulls out a chair')]).toEqual([true, false]);
+    await t.perform(Cold.row(t, 'show_wrong(')!);
+    expect(told()).toContain('pulls out a chair');
+    const mage = await Cold.at('innkeeper', 'guardian', { classId: 'mage', after: hurt });
+    expect(JSON.stringify(mage.leaf)).toContain('pulls out a chair');
   });
   it('is met by every calling and both stations, in some towns and not in most', async () => {
     const met: Record<string, number> = {}, towns = 400;
