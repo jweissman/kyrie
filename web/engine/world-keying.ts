@@ -1,4 +1,5 @@
 import type { PlaySession, SessionCheckpoint } from '../../src/session/play-session';
+import type { World } from 'kyr-lang';
 import { KeptGame, type Keyed, type WorldPart } from './kept-game';
 import { SaveCodec } from './save-codec';
 
@@ -22,15 +23,16 @@ export class WorldKeying {
   // it stands once it is; none where it is no longer the host's to keep (mine: another game, a fight waiting, an act
   // under way, which keeps it when it ends).
   // under: what is being taken up as it is keyed, if anything, waited for: nothing is kept of a world half made.
-  async standing(session: PlaySession, mine: () => boolean, under: () => Promise<unknown> | undefined):
-    Promise<SessionCheckpoint | undefined> {
+  // live: its facts as they are held, read once keyed.
+  async standing(session: PlaySession, mine: () => boolean, under: () => Promise<unknown> | undefined,
+    live: (session: PlaySession) => World): Promise<SessionCheckpoint | undefined> {
     const checkpoint = session.checkpoint(true);
     if (this.held && KeptGame.still(this.held, checkpoint)) { return checkpoint; }
     const keyed = await this.keyed(checkpoint);
     // How the game differs from it, worked out a relation at a time and kept with it (KeptGame.split), in a turn of
     // its own: with the checkpoint after it and the state's text, 100 to 140 ms that a press had waited (OR-12075).
     await WorldKeying.turn();
-    KeptGame.differing(keyed, session.campaign.world);
+    KeptGame.differing(keyed, live(session));
     await WorldKeying.turn();
     for (let up = under(); up; up = under()) { await up; }
     if (!mine()) { return undefined; }

@@ -424,6 +424,7 @@ export class EngineHost {
   // paid for it within its act (take-up:factors,den and go, OR-8825).
   // And a press made meanwhile goes before the keep, which waits for its command (EngineTakeUp.clear, OR-7110).
   private saving() { void this.up.clear(this, () => this.busy === this.game && this.working).then(() => this.keep()); }
+  private static held(session: PlaySession) { return session.campaign.world; }
   // What changed is kept; the world it happened in, only when it is new.
   private async keep() {
     if (!this.session || this.turn) { return; } if (!EngineHost.keeps) { this.rest(); return; }
@@ -432,14 +433,14 @@ export class EngineHost {
       if (!at) { this.rest(); return; }
       // A world new to keep is keyed first, a part at a time, an act pressed meanwhile answered between (WorldKeying).
       const checkpoint = await this.worlds.standing(session, () => this.session === session && game === this.game
-        && !this.turn && this.busy !== game, () => this.up.under);
+        && !this.turn && this.busy !== game, () => this.up.under, EngineHost.held);
       at = session.keeping(this.bound);
       if (!checkpoint || !at) { return; }
       // Marked kept before it is packed: a second keep asked meanwhile (a followed aim's) finds nothing to keep.
       session.kept(at);
       const world = this.worlds.of(checkpoint);
       const save = session.spend('checkpoint', () => JSON.stringify({ ...KeptGame.split(checkpoint, world, this.log,
-        session.campaign.world), ...this.bound ? { bound: this.bound } : {} }));
+        EngineHost.held(session)), ...this.bound ? { bound: this.bound } : {} }));
       // The world goes with the state until the page says it has kept it (see WorldKeying.acknowledged).
       const summary = KeptGame.summary(session.campaign, this.screen?.place.name ?? '', this.frontier && session.seed);
       const fresh = world.kept || world.sent ? undefined : { key: world.key, text: await WorldKeying.packed(world) };
@@ -447,8 +448,7 @@ export class EngineHost {
       // Left for another while it was packed, it is kept nowhere: the one begun is the game this page keeps.
       if (this.session !== session) { return; }
       this.post({ kind: 'saved', save: packed, summary, key: world.key, ...fresh ? { world: fresh } : {} });
-      if (fresh) { world.sent = true; }
-      this.unkept.kept();
+      if (fresh) { world.sent = true; } this.unkept.kept();
     } catch (error) {
       if (at) { session.kept(''); }
       // A command begun before the game could be kept: it is kept after that one. Anything else is said to the page,
