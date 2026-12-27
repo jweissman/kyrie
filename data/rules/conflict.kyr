@@ -8,6 +8,11 @@ Module world_conflict "Falling on another, and the fight it starts" {
   // Who brought a band down, the last of it in a fight of theirs: the deed itself, whatever else it died of
   // (Aftermath.felled). The fight's own lines tell it.
   Relation felled(group, group) private.
+  // Who sent a company back (OR-12304): the last band that warned it off and was left by the way it had come in by
+  // (inhabitants.kyr's temper_let_go), or that it ran from (Aftermath), for as long as that band stands and does not let
+  // it be. Heard of at home (bonds.kyr's sent_home), it is answered there.
+  Relation sentBack(group, group) exclusive private.
+  Rule sent_back_over when sentBack(?c, ?g) and (not able(?g) or tolerates(?g, ?c)) { Retract sentBack(?c, ?g). }
   // Who saw whom fall on whom (Witnesses).
   Relation witnessedAttack(group, group, group).
   // One the company is bound not to strike first (a card's vow: data/rules/arcana.kyr): it is not attacked while it

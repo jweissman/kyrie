@@ -302,7 +302,7 @@
     Requires at({t}_u_runaway, {t}_u_warren) and quantity(actor, rations) >= 1 and not {t}_u_runaway_trusts({t}_u_runaway_job).
     Time 3.
     On success { Decrease quantity(actor, rations) by 1. Assert {t}_u_runaway_trusts({t}_u_runaway_job). }
-    Result "You sit down on the earth with the bread on your open hand, and wait. It is a long time. Then she comes, a step at a time, and takes it. She eats it where she stands. When it is gone she sits down, out of reach, and looks at you.".
+    Result "You sit down on the earth with the bread on your open hand, and wait. Then she comes, a step at a time, and takes it. She eats it where she stands. When it is gone she sits down, out of reach, and looks at you.".
   }
   Action {t}_u_runaway_coaxed "Tell the girl you are not from the mill, and mean her no harm" at {t}_u_warren {
     Requires at({t}_u_runaway, {t}_u_warren) and not {t}_u_runaway_trusts({t}_u_runaway_job).
@@ -731,7 +731,7 @@
     Requires holding(actor, grave_goods) and able({t}_u_pickers) and not {t}_u_done({t}_u_pickers).
     Time 2.
     On success { Spend grave_goods from actor. Retract at({t}_u_pickers, {t}_u_ossuary). Assert {t}_u_done({t}_u_pickers). }
-    Result "You lay the pins and plates back in the cut cloth, shelf by shelf. You put each as near as you can to where it lay. Nothing comes at you while you do it. When the last is down, what was eating there goes back down the charnel stairs, and does not come up.".
+    Result "You lay the pins and plates back in the cut cloth, shelf by shelf. Nothing comes at you. When the last is down, what was eating there goes back down the charnel stairs, and does not come up.".
   }
   Action {t}_u_pickers_rested "Say the rite of rest over the opened shelves" at {t}_u_ossuary {
     Requires able({t}_u_pickers) and not {t}_u_done({t}_u_pickers) and capable(actor, rites).
@@ -911,7 +911,7 @@
     Requires holding(actor, lamp_oil) and able({t}_u_bear) and not {t}_u_bear_gone().
     Time 1.
     On success { Spend lamp_oil from actor. Assert {t}_u_bear_gone(). Retract at({t}_u_bear, {t}_u_brood). }
-    Result "The bracken catches and smokes thick and yellow. The draught takes the smoke in through the crack. A long while nothing happens. Then there is a cough like a man's. She comes out past you at a run with the cub at her heels, away up the adit into the light.".
+    Result "The bracken catches and smokes thick and yellow. The draught takes the smoke in through the crack. Then there is a cough like a man's. She comes out past you at a run with the cub at her heels, away up the adit into the light.".
   }
   Action {t}_u_bear_let_by "Stand aside from the crack, slowly, and let the she-bear take her cub out" at {t}_u_brood {
     Requires able({t}_u_bear) and not {t}_u_bear_gone() and knows(actor, {t}_u_bear_cub) and capable(actor, woodcraft).

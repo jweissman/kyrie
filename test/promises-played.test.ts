@@ -61,7 +61,7 @@ class Outing {
       .some(c => !Outing.passing.has(c.name) && c.args[0] !== 'clock')));
   }
   // What going about changes, and the hour: nothing gained by it.
-  private static readonly passing = new Set(['at', 'stoodAt', 'been', 'tookWay', 'arrivedAt', 'lingered']);
+  private static readonly passing = new Set(['at', 'stoodAt', 'cameFrom', 'turnedBack', 'been', 'tookWay', 'arrivedAt', 'lingered']);
   private seen(told: string, gained: boolean): void {
     const { t } = this, { glance } = t.look(), aim = t.campaign.following?.id;
     this.pages.push({ at: t.where()!, told, coin: t.screen.purse.coin, gained, ...aim ? { aim } : {},

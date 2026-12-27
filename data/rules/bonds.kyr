@@ -123,12 +123,30 @@ Module world_bonds "Standing with people, and what each of them values" {
   Query outingUntold(c: group) means outing(c, ?s) and not heardOuting(?k, ?s).
   Rule outing_begun when peril(?s) and company(?c) and at(?c, ?p) and within(?p, ?s) and not outing(?c, ?s) { Assert outing(?c, ?s). }
   Rule outing_won when peril(?g) and company(?c) and felled(?c, ?g) and not outingNamed(?c, ?g) and not outingUntold(?c) { Assert outing(?c, ?g). }
+  // Sent back by a band that stands yet (conflict.kyr's sentBack; OR-12304): whoever keeps the inn the company comes home
+  // to names it, unasked, once a band, and tells how it is gone in on, so that the company meets it ready (core.kyr's
+  // forewarned). Where the company has been is asked first, and it is a band of the road, or of a site that is a peril,
+  // alone. It is told of from then as an outing is; put down, it is asked after. Sent back by it again, a town answers
+  // with a hand (data/generation/town/notice.kyrt's {vet}_half).
+  Relation sentHome(group, entity).
+  Query ofPeril(g: group) means peril(g) or (peril(?s) and at(g, ?p) and within(?p, ?s)).
+  Query inPeril(c: group) means peril(?s) and at(c, ?p) and within(?p, ?s).
+  Query unasked(c: group) means outing(c, ?s) and not outingNamed(c, ?s) and not sentHome(c, ?s) and not felled(c, ?s).
+  Rule sent_home heard near ?k when sentBack(?c, ?g) and not sentHome(?c, ?g) and company(?c) and hearsTalk(?k, ?t, inn_talk)
+    and together(?c, ?k) and alert(?k) and not hostile(?k, ?c) and not holdsNews(?k) and not unasked(?c) and ofPeril(?g)
+    says "'So {?g} sent you back,' says {?k}. 'Go in there with your weapons out, and the first blow is yours.'"
+    again "'And now {?g},' says {?k}. 'Weapons out, and strike first.'" {
+    If not outingUntold(?c), Assert outing(?c, ?g).
+    Retract sentBack(?c, ?g). Assert sentHome(?c, ?g). Assert forewarned(?c, ?g). Assert heardOuting(?k, ?g).
+  }
+  Rule sent_home_answered when sentHome(?c, ?g) and felled(?c, ?g) and not outingNamed(?c, ?g) and not outingUntold(?c)
+    and not outing(?c, ?g) and not inPeril(?c) { Assert outing(?c, ?g). }
   Rule foe_named heard near ?k when company(?c) and outing(?c, ?g) and felled(?c, ?g) and not outingNamed(?c, ?g) and hearsTalk(?k, ?t, inn_talk)
     and together(?c, ?k) and alert(?k) and not hostile(?k, ?c) says "'So {?g} let you by,' says {?k}. 'Well?'" {
     Assert outingNamed(?c, ?g). Assert askedAfter(?k, ?g).
   }
-  Rule outing_named heard near ?k when company(?c) and outing(?c, ?s) and not felled(?c, ?s) and not outingNamed(?c, ?s) and hearsTalk(?k, ?t, inn_talk)
-    and together(?c, ?k) and alert(?k) and not hostile(?k, ?c) says "'You have been to {?s}, by your boots,' says {?k}. 'Well?'" {
+  Rule outing_named heard near ?k when company(?c) and outing(?c, ?s) and not felled(?c, ?s) and not outingNamed(?c, ?s) and not sentHome(?c, ?s)
+    and hearsTalk(?k, ?t, inn_talk) and together(?c, ?k) and alert(?k) and not hostile(?k, ?c) says "'You have been to {?s}, by your boots,' says {?k}. 'Well?'" {
     Assert outingNamed(?c, ?s). Assert askedAfter(?k, ?s).
   }
   Action tell_outing(actor: group, person: group, trip: entity, site: place) "Tell {person} of {trip}" {

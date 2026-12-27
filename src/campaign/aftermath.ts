@@ -8,7 +8,16 @@ import type { CombatEvent } from '../model';
 export class Aftermath {
   static record(before: World, after: World, action: Operator, events: CombatEvent[]): World {
     const seen = Exposure.record(before, Witnesses.record(before, after, action, events), action, events);
-    return this.wordBroken(this.felled(this.rout(seen, action, events), action, events), action);
+    return this.wordBroken(this.ranFrom(this.felled(this.rout(seen, action, events), action, events), action, events),
+      action);
+  }
+  // A band the company ran from has sent it back (the shared rules' sentBack(group, group), conflict.kyr).
+  static ranFrom(world: World, action: Operator, events: CombatEvent[]): World {
+    const opponent = action.resolve?.name === 'combat' ? action.resolve.args[0] : undefined;
+    const end = events.find(e => e.type === 'end');
+    return opponent && action.actor && end?.type === 'end' && end.outcome === 'escaped' && end.fled?.team !== 'goblins'
+      && world.relates('sentBack')
+      ? world.apply([{ kind: 'assert', call: ModuleWriter.call('sentBack', action.actor, opponent) }]) : world;
   }
   // A blow struck at one who had given their word to let the company by is the end of the word, however the fight goes
   // (inhabitants' admits): fled from, or lost to, Morrow had kept his for a company that had drawn on him (OR-11081).

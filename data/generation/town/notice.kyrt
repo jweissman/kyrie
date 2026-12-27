@@ -351,7 +351,8 @@
 // night the company first comes back, who goes down again only for real money. Her price is said at the fire once the
 // company has been met; she is taken on (people.kyr's recruit) only once the purse holds it, so that what the trips
 // bring home has somewhere to go that changes the next: a third below, and a healer. Until then she is away below, in
-// the workings off the first level ({beyond}). {vet} and {vetname}, {vethe} and {vethis}; {vetfee} her hire.
+// the workings off the first level ({beyond}). {vet} and {vetname}, {vethe} and {vethis}; {vetfee} her hire,
+// {vethalf} half of it.
 // Each level from the second with a way on down (OR-9342: a later return changes the next departure; the owner's
 // archaeology of 21 December, A06): chalked on the board by the keeper's one rule (returnhail's charted) at the first
 // return after the company has been in {room}, the level itself the thing that makes it sure (passages.kyr's secured),
@@ -364,9 +365,12 @@
   Initially Set hire({vet}) to {vetfee}.
   Rule {vet}_back when {t}_hail(party) and at({vet}, {beyond}) { Retract at({vet}, {beyond}). Assert at({vet}, {house}). }
   Topic {vet}_ask with {vet} "Ask {{vet}} whether {vethe} would go down with you" when {t}_hail(actor) once {
-    Says "'I have been to {farname} and back,' says {{vet}}. 'I go down again for {vetfee} coin, and stay with you as long as you go down.'".
+    Says "'I have been to {farname} and back,' says {{vet}}. 'I go down again for {hire({vet})} coin, and stay with you as long as you go down.'".
     On discuss { Assert willing({vet}, actor). }
   }
+  // Sent back twice by one band (OR-12304; bonds.kyr's sent_home answers the first): the Company stands half her hire.
+  Rule {vet}_half heard at {house} when sentBack(party, ?g) and sentHome(party, ?g) and at(party, {house}) and at({vet}, {house}) and hire({vet}) >= {vetfee} says "'So it was {?g} again,' says {{keeper}}. 'Take {vetname} down with you. The Company pays half, and you pay {vethalf} coin.'" said by {keeper} {
+    Set hire({vet}) to {vethalf}. Assert willing({vet}, party). Retract sentBack(party, ?g). }
 // The first return met, by name and by deed: the strongest band of the first level the company put down, else where it
 // reached. Each guarded by the one before it, in order, so that one is said. One that met {lostname} on that first
 // trip and left him lying is not told that he is not up as if it had not (_met; OR-12171: three led lives of three).
